@@ -12,6 +12,8 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continu
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Contraction
 
+set_option doc.verso true
+
 /-!
 # Intertwining self-adjoint elements through the real functional calculus
 
@@ -51,7 +53,7 @@ As `εₙ → 0`, `H_n → h` uniformly on the quasispectrum, so `y_n` converges
 
 ## References
 
-* Jacques Dixmier, *Traces sur les C*-algèbres*, Ann. Inst. Fourier (Grenoble) 13 (1963),
+* Jacques Dixmier, _Traces sur les C\*-algèbres_, Ann. Inst. Fourier (Grenoble) 13 (1963),
   219–262. Chapitre I: Lemme 3, p. 226.
 -/
 
@@ -65,8 +67,9 @@ variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℝ A] [IsScalarTowe
 variable [SMulCommClass ℝ A A] [TopologicalSpace A]
 variable [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [IsTopologicalRing A] [T2Space A]
 
-/-- **Intertwining through the real functional calculus.** If `x a = b x` for self-adjoint `a`
-and `b`, then `x g(a) = g(b) x` for every real function `g` continuous on both quasispectra. -/
+/-- *Intertwining through the real functional calculus.* If $`x a = b x` for self-adjoint {lean}`a`
+and {lean}`b`, then $`x g(a) = g(b) x` for every real function {lean}`g` continuous on both
+quasispectra. -/
 theorem SemiconjBy.mul_cfcₙ_real {x a b : A} (h : SemiconjBy x a b) (g : ℝ → ℝ)
     (hga : ContinuousOn g (quasispectrum ℝ a) := by cfc_cont_tac)
     (hgb : ContinuousOn g (quasispectrum ℝ b) := by cfc_cont_tac)
@@ -124,8 +127,8 @@ theorem SemiconjBy.mul_cfcₙ_real {x a b : A} (h : SemiconjBy x a b) (g : ℝ �
 
 namespace TauCeti
 
-/-- **`x` intertwines `x⋆x` and `xx⋆` through the real functional calculus**:
-`x g(x⋆x) = g(xx⋆) x` for every real function `g`. -/
+/-- *{lean}`x` intertwines $`x^\star x` and $`x x^\star` through the real functional calculus*:
+$`x g(x^\star x) = g(x x^\star) x` for every real function {lean}`g`. -/
 theorem mul_cfcₙ_star_mul_self (x : A) (g : ℝ → ℝ) :
     x * cfcₙ g (star x * x) = cfcₙ g (x * star x) * x := by
   have hσ : quasispectrum ℝ (star x * x) = quasispectrum ℝ (x * star x) :=
@@ -136,7 +139,8 @@ theorem mul_cfcₙ_star_mul_self (x : A) (g : ℝ → ℝ) :
       cfcₙ_apply_of_not_continuousOn _ (hσ ▸ hg : ¬ ContinuousOn g _), mul_zero, zero_mul]
 
 omit [IsTopologicalRing A] [T2Space A] in
-/-- For `c` with nonnegative quasispectrum, `k(c)² c = H(c)²` with `H(t) = √t k(t)`. -/
+/-- For {lean}`c` with nonnegative quasispectrum, $`k(c)^2 c = H(c)^2` with $`H(t) = \sqrt{t} k(t)`.
+-/
 private theorem cfcₙ_mul_self_mul_eq {c : A} (hnn : ∀ t ∈ quasispectrum ℝ c, 0 ≤ t) {k : ℝ → ℝ}
     (hk : ContinuousOn k (quasispectrum ℝ c)) (hk0 : k 0 = 0) (hc : IsSelfAdjoint c := by cfc_tac) :
     cfcₙ (fun t ↦ k t * k t) c * c = cfcₙ (fun t ↦ √t * k t) c * cfcₙ (fun t ↦ √t * k t) c := by
@@ -150,7 +154,7 @@ private theorem cfcₙ_mul_self_mul_eq {c : A} (hnn : ∀ t ∈ quasispectrum �
     _ = _ := cfcₙ_mul _ _ (hf := hsk) (hf0 := by simp [hk0]) (hg := hsk) (hg0 := by simp [hk0])
 
 omit [IsTopologicalRing A] [T2Space A] in
-/-- For `a = x⋆x` and `y = x k(a)`, `y⋆y = H(a)²` with `H(t) = √t k(t)`. -/
+/-- For $`a = x^\star x` and $`y = x k(a)`, $`y^\star y = H(a)^2` with $`H(t) = \sqrt{t} k(t)`. -/
 private theorem star_mul_self_mul_cfcₙ {x : A} (hnn : ∀ t ∈ quasispectrum ℝ (star x * x), 0 ≤ t)
     {k : ℝ → ℝ} (hk : ContinuousOn k (quasispectrum ℝ (star x * x))) (hk0 : k 0 = 0) :
     star (x * cfcₙ k (star x * x)) * (x * cfcₙ k (star x * x)) =
@@ -165,7 +169,8 @@ private theorem star_mul_self_mul_cfcₙ {x : A} (hnn : ∀ t ∈ quasispectrum 
           cfcₙ_mul k k (star x * x) (hf := hk) (hf0 := hk0) (hg := hk) (hg0 := hk0)]
     _ = _ := cfcₙ_mul_self_mul_eq hnn hk hk0
 
-/-- For `b = xx⋆` and `y = x k(x⋆x)`, `yy⋆ = H(b)²` with `H(t) = √t k(t)`. -/
+/-- For $`b = x x^\star` and $`y = x k(x^\star x)`, $`y y^\star = H(b)^2` with
+$`H(t) = \sqrt{t} k(t)`. -/
 private theorem mul_star_self_mul_cfcₙ {x : A} (hnn : ∀ t ∈ quasispectrum ℝ (star x * x), 0 ≤ t)
     {k : ℝ → ℝ} (hk : ContinuousOn k (quasispectrum ℝ (star x * x))) (hk0 : k 0 = 0) :
     (x * cfcₙ k (star x * x)) * star (x * cfcₙ k (star x * x)) =
@@ -190,7 +195,9 @@ variable {A : Type*} [NonUnitalCStarAlgebra A]
 
 open Filter Topology
 
-/-- For `y_i = x k_i(x⋆x)`, `‖y_1 - y_2‖ = ‖H_1(x⋆x) - H_2(x⋆x)‖` with `H_i(t) = √t k_i(t)`. -/
+/-- For $`y_i = x k_i(x^\star x)`, $`\|y_1 - y_2\| = \|H_1(x^\star x) - H_2(x^\star x)\|` with
+$`H_i(t) = \sqrt{t} k_i(t)`.
+-/
 private theorem dist_mul_cfcₙ {x : A} (hnn : ∀ t ∈ quasispectrum ℝ (star x * x), 0 ≤ t)
     {k₁ k₂ : ℝ → ℝ}
     (hk₁ : ContinuousOn k₁ (quasispectrum ℝ (star x * x))) (hk₁0 : k₁ 0 = 0)
@@ -217,8 +224,9 @@ private theorem dist_mul_cfcₙ {x : A} (hnn : ∀ t ∈ quasispectrum ℝ (star
   rw [CStarRing.norm_star_mul_self, hsa.norm_mul_self, ← sq] at h1
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h1
 
-/-- The functions `H ε t = √t h(t) / √(max t ε)` converge to `h` uniformly on a set of
-nonnegative reals as `ε → 0`, for `h` continuous at `0` with `h 0 = 0`. -/
+/-- The functions $`H \varepsilon t = \sqrt{t} h(t) / \sqrt{\max t \varepsilon}` converge to
+{lean}`h` uniformly on a set of nonnegative reals as $`\varepsilon \to 0`, for {lean}`h` continuous
+at $`0` with {lean}`h 0 = 0`. -/
 private theorem tendstoUniformlyOn_sqrt_mul_div {s : Set ℝ} (hs : ∀ t ∈ s, 0 ≤ t)
     {h : ℝ → ℝ} (hh : ContinuousWithinAt h s 0) (hh0 : h 0 = 0) {ε : ℕ → ℝ}
     (hε : ∀ n, 0 < ε n) (hε0 : Tendsto ε atTop (𝓝 0)) :
@@ -246,9 +254,9 @@ private theorem tendstoUniformlyOn_sqrt_mul_div {s : Set ℝ} (hs : ∀ t ∈ s,
     calc |h t| * (1 - √t / √(max t (ε n))) ≤ |h t| * 1 := by gcongr; linarith
       _ < δ := by rwa [mul_one]
 
-/-- **`h(x⋆x)²` and `h(xx⋆)²` are `y⋆y` and `yy⋆`.** For every real function `h` continuous on
-the quasispectrum of `x⋆x` with `h 0 = 0`, there is `y` with `y⋆y = h(x⋆x)²` and
-`yy⋆ = h(xx⋆)²`. -/
+/-- *$`h(x^\star x)^2` and $`h(x x^\star)^2` are $`y^\star y` and $`y y^\star`.* For every real
+function {lean}`h` continuous on the quasispectrum of $`x^\star x` with {lean}`h 0 = 0`, there is
+$`y` with $`y^\star y = h(x^\star x)^2` and $`y y^\star = h(x x^\star)^2`. -/
 theorem exists_star_mul_self_eq_and_mul_star_self_eq (x : A) (h : ℝ → ℝ)
     (hh : ContinuousOn h (quasispectrum ℝ (star x * x))) (hh0 : h 0 = 0) :
     ∃ y : A, star y * y = cfcₙ (fun t ↦ h t * h t) (star x * x) ∧
@@ -309,8 +317,8 @@ variable {A : Type*} [NonUnitalRing A] [StarRing A] [Module ℝ A] [IsScalarTowe
 variable [SMulCommClass ℝ A A] [TopologicalSpace A] [PartialOrder A] [StarOrderedRing A]
 variable [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [IsTopologicalRing A] [T2Space A]
 
-/-- **Intertwining square roots.** If `x a = b x` for positive `a` and `b`, then
-`x √a = √b x`. -/
+/-- *Intertwining square roots.* If $`x a = b x` for positive {lean}`a` and {lean}`b`, then
+$`x \sqrt{a} = \sqrt{b} x`. -/
 theorem SemiconjBy.sqrt {x a b : A} (h : SemiconjBy x a b) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     SemiconjBy x (CFC.sqrt a) (CFC.sqrt b) := by
   rw [CFC.sqrt_eq_real_sqrt a ha, CFC.sqrt_eq_real_sqrt b hb]
@@ -322,9 +330,10 @@ section Defect
 
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- **The defect operators are intertwined**: `x √(1 - x⋆x) = √(1 - xx⋆) x` for every `x` of a
-unital C⋆-algebra. When `‖x‖ ≤ 1` the two square roots are the defect operators of the contraction
-`x`; when `‖x‖ > 1` neither `1 - x⋆x` nor `1 - xx⋆` is positive and both sides are `0`. -/
+/-- *The defect operators are intertwined*: $`x \sqrt{1 - x^\star x} = \sqrt{1 - x x^\star} x` for
+every {lean}`x` of a unital C⋆-algebra. When $`\|x\| \le 1` the two square roots are the defect
+operators of the contraction {lean}`x`; when $`\|x\| > 1` neither $`1 - x^\star x` nor
+$`1 - x x^\star` is positive and both sides are $`0`. -/
 theorem CStarAlgebra.mul_sqrt_one_sub_star_mul_self (x : A) :
     x * CFC.sqrt (1 - star x * x) = CFC.sqrt (1 - x * star x) * x := by
   by_cases hx : ‖x‖ ≤ 1
@@ -333,18 +342,21 @@ theorem CStarAlgebra.mul_sqrt_one_sub_star_mul_self (x : A) :
   · rw [CFC.sqrt_of_not_nonneg (mt one_sub_star_mul_self_nonneg_iff.1 hx),
       CFC.sqrt_of_not_nonneg (mt one_sub_mul_star_self_nonneg_iff.1 hx), mul_zero, zero_mul]
 
-/-- **The defect operators are intertwined**, starred form: `√(1 - x⋆x) x⋆ = x⋆ √(1 - xx⋆)` for
-every `x` of a unital C⋆-algebra. -/
+/-- *The defect operators are intertwined*, starred form:
+$`\sqrt{1 - x^\star x} x^\star = x^\star \sqrt{1 - x x^\star}` for every {lean}`x` of a unital
+C⋆-algebra. -/
 theorem CStarAlgebra.sqrt_one_sub_star_mul_self_mul_star (x : A) :
     CFC.sqrt (1 - star x * x) * star x = star x * CFC.sqrt (1 - x * star x) := by
   simpa only [star_star] using (mul_sqrt_one_sub_star_mul_self (star x)).symm
 
-/-- The defect operator `√(1 - x⋆x)` of a contraction `x` squares to `1 - x⋆x`. -/
+/-- The defect operator $`\sqrt{1 - x^\star x}` of a contraction {lean}`x` squares to
+$`1 - x^\star x`. -/
 theorem CStarAlgebra.sqrt_mul_sqrt_one_sub_star_mul_self {x : A} (hx : ‖x‖ ≤ 1) :
     CFC.sqrt (1 - star x * x) * CFC.sqrt (1 - star x * x) = 1 - star x * x :=
   CFC.sqrt_mul_sqrt_self _ (one_sub_star_mul_self_nonneg hx)
 
-/-- The defect operator `√(1 - xx⋆)` of a contraction `x` squares to `1 - xx⋆`. -/
+/-- The defect operator $`\sqrt{1 - x x^\star}` of a contraction {lean}`x` squares to
+$`1 - x x^\star`. -/
 theorem CStarAlgebra.sqrt_mul_sqrt_one_sub_mul_star_self {x : A} (hx : ‖x‖ ≤ 1) :
     CFC.sqrt (1 - x * star x) * CFC.sqrt (1 - x * star x) = 1 - x * star x :=
   CFC.sqrt_mul_sqrt_self _ (one_sub_mul_star_self_nonneg hx)

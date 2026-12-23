@@ -7,38 +7,41 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.InductiveLimit.Basic
 public import TauCeti.Analysis.CStarAlgebra.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed ideals of C⋆-inductive limits
 
-Let `L = CStarInductiveLimit A f` be the C⋆-inductive limit of a directed system of C⋆-algebras
-`A i` with possibly noninjective connecting maps. Every closed two-sided ideal `J` of `L` is the
-closure of the union of the images of its preimages: writing `J_i` for the preimage of `J` under the
-canonical map `of i : A i → L`,
-`J = closure (⋃ i, of i (J_i))`.
+Let $`L = \operatorname{CStarInductiveLimit}(A, f)` be the C⋆-inductive limit of a directed system
+of C⋆-algebras $`A i` with possibly noninjective connecting maps. Every closed two-sided ideal $`J`
+of $`L` is the closure of the union of the images of its preimages: writing $`J_i` for the preimage
+of $`J` under the canonical map $`of i : A i \to L`,
+$`J = \operatorname{closure}\left(\bigcup_i \operatorname{of}(i)(J_i)\right)`.
 
-The inclusion `⊇` holds because `J` is closed. For `⊆`, approximate `x ∈ J` by `of i a`. The
-⋆-homomorphism `A i → L → L ⧸ J` has kernel `J_i`, so it dominates the quotient map
-`A i → A i ⧸ J_i` in norm (`NonUnitalStarAlgHom.norm_apply_le_norm_apply_of_ker_le`); hence the
-distance from `a` to `J_i` is at most `‖of i a - x‖`
-(`NonUnitalStarAlgHom.exists_mem_comap_norm_sub_lt`), and a nearby `b ∈ J_i` gives `of i b ∈ J`
-close to `x`.
+The inclusion $`\supseteq` holds because $`J` is closed. For $`\subseteq`, approximate $`x \in J` by
+$`\operatorname{of}(i)(a)`. The ⋆-homomorphism $`A i \to L \to L / J` has kernel $`J_i`, so it
+dominates the quotient map $`A i \to A i / J_i` in norm
+({name}`NonUnitalStarAlgHom.norm_apply_le_norm_apply_of_ker_le`); hence the distance from $`a` to
+$`J_i` is at most $`\|of i a - x\|` ({name}`NonUnitalStarAlgHom.exists_mem_comap_norm_sub_lt`), and
+a nearby $`b \in J_i` gives $`of i b \in J` close to $`x`.
 
-As a consequence, an inductive limit of simple C⋆-algebras (only `⊥` and `⊤` are closed two-sided
-ideals) is simple, also when the connecting maps are not injective: if a closed ideal `J` is not
-`⊥`, some `J_i` is `⊤` with `of i ≠ 0`, and then every later `J_j` is `⊤`, so `J` contains the
-dense union of the ranges.
+As a consequence, an inductive limit of simple C⋆-algebras (only $`\bot` and $`\top` are closed
+two-sided ideals) is simple, also when the connecting maps are not injective: if a closed ideal $`J`
+is not $`\bot`, some $`J_i` is $`\top` with $`of i \ne 0`, and then every later $`J_j` is $`\top`,
+so $`J` contains the dense union of the ranges.
 
 ## Main statements
 
-* `TauCeti.CStarInductiveLimit.coe_eq_closure_iUnion_image_comap`: a closed two-sided ideal of
-  the limit is the closure of the union of the images of its preimages in the stages.
-* `TauCeti.CStarInductiveLimit.forall_isClosed_eq_bot_or_eq_top`: an inductive limit of simple
-  C⋆-algebras is simple.
+* {forward}`TauCeti.CStarInductiveLimit.coe_eq_closure_iUnion_image_comap`: a closed two-sided ideal
+  of the limit is the closure of the union of the images of its preimages in the stages.
+* {forward}`TauCeti.CStarInductiveLimit.forall_isClosed_eq_bot_or_eq_top`: an inductive limit of
+  simple C⋆-algebras is simple.
 
 ## References
 
-* B. Blackadar, *Operator Algebras*, Encyclopaedia of Mathematical Sciences 122, Springer (2006),
+* B. Blackadar, _Operator Algebras_, Encyclopaedia of Mathematical Sciences 122, Springer (2006),
   II.8.2.
 -/
 
@@ -58,8 +61,8 @@ variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] {A : ι �
   [∀ i j (h : i ≤ j), NonUnitalAlgHomClass (T h) ℂ (A i) (A j)]
   [∀ i j (h : i ≤ j), StarHomClass (T h) (A i) (A j)] [DirectedSystem A (f · · ·)]
 
-/-- **Closed ideals of an inductive limit.** A closed two-sided ideal `J` of the C⋆-inductive
-limit is the closure of the union of the images of its preimages `J_i` in the stages. The
+/-- *Closed ideals of an inductive limit.* A closed two-sided ideal {lean}`J` of the C⋆-inductive
+limit is the closure of the union of the images of its preimages $`J_i` in the stages. The
 connecting maps need not be injective. -/
 theorem coe_eq_closure_iUnion_image_comap (J : TwoSidedIdeal (CStarInductiveLimit A f))
     (hJ : IsClosed (J : Set (CStarInductiveLimit A f))) :
@@ -84,8 +87,8 @@ theorem coe_eq_closure_iUnion_image_comap (J : TwoSidedIdeal (CStarInductiveLimi
     rintro _ ⟨b, hb, rfl⟩
     exact (TwoSidedIdeal.mem_comap _).1 hb
 
-/-- **An inductive limit of simple C⋆-algebras is simple.** If every stage has only `⊥` and `⊤`
-as closed two-sided ideals, so does the C⋆-inductive limit. The connecting maps need not be
+/-- *An inductive limit of simple C⋆-algebras is simple.* If every stage has only $`\bot` and
+$`\top` as closed two-sided ideals, so does the C⋆-inductive limit. The connecting maps need not be
 injective. -/
 theorem forall_isClosed_eq_bot_or_eq_top
     (hA : ∀ i, ∀ I : TwoSidedIdeal (A i), IsClosed (I : Set (A i)) → I = ⊥ ∨ I = ⊤)

@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Normed
 
+set_option doc.verso true
+
 /-!
 # Integrated covariant ⋆-representations
 
 The vector-integrated form of a covariant representation preserves the twisted involution:
-`(π ⋊ U)(f*) = ((π ⋊ U)(f))*`. Together with multiplicativity, this gives a nonunital complex
-⋆-algebra homomorphism from the compact-support convolution algebra to bounded operators, which
-extends by continuity to a contractive nonunital ⋆-algebra homomorphism
-`CovariantRepresentation.integratedStarAlgHomL1` on the twisted L¹ completion
-`UniformSpace.Completion (ConvolutionAlgebra α μ)`. This is the representation used to define the
-universal crossed-product norm.
+$`(\pi \rtimes U)(f^*) = ((\pi \rtimes U)(f))^*`. Together with multiplicativity, this gives a
+nonunital complex ⋆-algebra homomorphism from the compact-support convolution algebra to bounded
+operators, which extends by continuity to a contractive nonunital ⋆-algebra homomorphism
+{forward}`TauCeti.CStarAction.CovariantRepresentation.integratedStarAlgHomL1` on the twisted L¹
+completion, the {name}`UniformSpace.Completion` of
+{name (full := TauCeti.CStarAction.ConvolutionAlgebra)}`ConvolutionAlgebra` for $`\alpha` and
+$`\mu`. This is the representation used to define the universal crossed-product norm.
 
 For any left-invariant measure finite on compact sets, integrals of compactly supported continuous
 functions are scalar multiples of Haar integrals, where Haar inversion cancels the modular weight
-`c(g) = Δ(g)⁻¹`. All integrands tested in matrix coefficients have compact support, so neither full
-support (`IsOpenPosMeasure`), global σ-finiteness, separability, nor operator-norm continuity of
-the unitary representation is required. Coefficient representations may be degenerate and
+$`c(g) = \Delta(g)^{-1}`. All integrands tested in matrix coefficients have compact support, so
+neither full support ({name (full := MeasureTheory.Measure.IsOpenPosMeasure)}`IsOpenPosMeasure`),
+global σ-finiteness, separability, nor operator-norm continuity of the unitary representation is
+required. Coefficient representations may be degenerate and
 coefficient algebras may be nonunital or zero.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2. The
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2. The
 matrix-coefficient argument follows the existing scalar construction
-`ContRepresentation.adjoint_integratedOperatorL1`, with covariance and the Haar modular factor
+{name}`ContRepresentation.adjoint_integratedOperatorL1`, with covariance and the Haar modular factor
 in place of invariance under additive negation.
 -/
 
@@ -105,7 +109,7 @@ theorem norm_integratedStarAlgHom_le_norm (f : ConvolutionAlgebra α μ) :
     ‖P.integratedStarAlgHom μ f‖ ≤ ‖f‖ := by
   simpa [ConvolutionAlgebra.norm_eq_integral_norm] using P.norm_integratedOperator_le μ f.ofConv
 
-/-- The L¹ integrated form preserves the `⋆`-involution on the twisted L¹ completion. -/
+/-- The L¹ integrated form preserves the $`\star`-involution on the twisted L¹ completion. -/
 @[simp]
 theorem integratedOperatorL1_star (x : Completion (ConvolutionAlgebra α μ)) :
     P.integratedOperatorL1 μ (star x) = star (P.integratedOperatorL1 μ x) := by
@@ -118,8 +122,8 @@ theorem integratedOperatorL1_star (x : Completion (ConvolutionAlgebra α μ)) :
     rw [← Completion.coe_star, P.integratedOperatorL1_coe, P.integratedOperatorL1_coe,
       ConvolutionAlgebra.ofConv_star, P.integratedOperator_twistedInvolution]
 
-/-- The integrated form on `Completion (ConvolutionAlgebra α μ)` bundled as a nonunital complex
-`⋆`-algebra homomorphism. -/
+/-- The integrated form on {lean}`Completion (ConvolutionAlgebra α μ)` bundled as a nonunital
+complex $`\star`-algebra homomorphism. -/
 def integratedStarAlgHomL1 :
     Completion (ConvolutionAlgebra α μ) →⋆ₙₐ[ℂ] (H →L[ℂ] H) where
   __ := P.integratedOperatorL1 μ
@@ -135,12 +139,12 @@ theorem toNonUnitalAlgHom_integratedStarAlgHomL1 :
     (P.integratedStarAlgHomL1 μ).toNonUnitalAlgHom = P.integratedOperatorL1 μ :=
   (rfl)
 
-/-- The L¹ integrated `⋆`-homomorphism is continuous. -/
+/-- The L¹ integrated $`\star`-homomorphism is continuous. -/
 @[fun_prop]
 theorem continuous_integratedStarAlgHomL1 : Continuous (P.integratedStarAlgHomL1 μ) :=
   P.continuous_integratedOperatorL1 μ
 
-/-- The L¹ integrated `⋆`-homomorphism is a contraction on the twisted L¹ completion. -/
+/-- The L¹ integrated $`\star`-homomorphism is a contraction on the twisted L¹ completion. -/
 theorem norm_integratedStarAlgHomL1_le (x : Completion (ConvolutionAlgebra α μ)) :
     ‖P.integratedStarAlgHomL1 μ x‖ ≤ ‖x‖ :=
   P.norm_integratedOperatorL1_le μ x

@@ -9,48 +9,54 @@ public import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Defect
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic multiplicative domains of nets of c.p.c. maps into matrices
 
-Let `(φᵢ)` be a family of completely positive contractions `φᵢ : A → M_{kᵢ}` from a possibly
-nonunital C⋆-algebra into matrix algebras of varying sizes, indexed along a filter `l` (for
-instance a net). Its *asymptotic 2-norm multiplicative domain* `D₂` consists of the `a ∈ A` with
-`d₂(φᵢ, a) → 0` and `d₂(φᵢ, a⋆) → 0`, and its *asymptotic norm multiplicative domain* `D_∞` is
-defined in the same way with the norm defect `d_∞` (see
-`TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Defect`).
+Let $`(\varphi_i)` be a family of completely positive contractions $`\varphi_i : A \to M_{k_i}` from
+a possibly nonunital C⋆-algebra into matrix algebras of varying sizes, indexed along a filter $`l`
+(for instance a net). Its _asymptotic 2-norm multiplicative domain_ $`D_2` consists of the
+$`a \in A` with $`d_2(\varphi_i, a) \to 0` and $`d_2(\varphi_i, a^{\star}) \to 0`, and its
+_asymptotic norm multiplicative domain_ $`D_{\infty}` is defined in the same way with the norm
+defect $`d_{\infty}` (see {module}`TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Defect`).
 
-Both are closed nonunital star subalgebras of `A`, that is, C⋆-subalgebras. The square roots of
-the defects are subadditive, satisfy the product rule
-`d(φ, ab)^{1/2} ≤ ‖b‖ d(φ, a)^{1/2} + ‖a‖ d(φ, b)^{1/2}` and are `1`-Lipschitz, which gives
-closure under sums, products and limits, and they are homogeneous, `d(φ, c • a) = |c|² d(φ, a)`
-(`CompletelyPositiveMap.twoNormDefect_smul`, `CompletelyPositiveMap.normDefect_smul`).
-By the product estimates, the net is asymptotically multiplicative against an element of the
-domain on either side: for `a ∈ D₂` and every `b ∈ A`, `‖φᵢ(ab) - φᵢ(a)φᵢ(b)‖₂ → 0` and
-`‖φᵢ(ba) - φᵢ(b)φᵢ(a)‖₂ → 0`, and in norm for `D_∞`.
+Both are closed nonunital star subalgebras of $`A`, that is, C⋆-subalgebras. The square roots of the
+defects are subadditive, satisfy the product rule
+$`d(\varphi, ab)^{1/2} \le \|b\| d(\varphi, a)^{1/2} + \|a\| d(\varphi, b)^{1/2}` and are
+$`1`-Lipschitz, which gives closure under sums, products and limits, and they are homogeneous,
+$`d(\varphi, c \cdot a) = |c|^2 d(\varphi, a)` ({name}`CompletelyPositiveMap.twoNormDefect_smul`,
+{name}`CompletelyPositiveMap.normDefect_smul`). By the product estimates, the net is asymptotically
+multiplicative against an element of the domain on either side: for $`a \in D_2` and every
+$`b \in A`, $`\|\varphi_i(ab) - \varphi_i(a)\varphi_i(b)\|_2 \to 0` and
+$`\|\varphi_i(ba) - \varphi_i(b)\varphi_i(a)\|_2 \to 0`, and in norm for $`D_{\infty}`.
 
-Since `d₂(φ, s) ≤ ‖φ(s⋆s) - φ(s⋆)φ(s)‖₂`, asymptotic multiplicativity on the pairs `(s⋆, s)` and
-`(s, s⋆)` puts `s` in `D₂`. Hence if this holds for every `s` in a set `S` generating `A` as a
-C⋆-algebra, then `D₂ = A` and the net is asymptotically multiplicative on all pairs. This is the
-generating-set criterion, for instance for a spanning set of unitaries.
+Since $`d_2(\varphi, s) \le \|\varphi(s^{\star}s) - \varphi(s^{\star})\varphi(s)\|_2`, asymptotic
+multiplicativity on the pairs $`(s^{\star}, s)` and $`(s, s^{\star})` puts $`s` in $`D_2`. Hence if
+this holds for every $`s` in a set $`S` generating $`A` as a C⋆-algebra, then $`D_2 = A` and the net
+is asymptotically multiplicative on all pairs. This is the generating-set criterion, for instance
+for a spanning set of unitaries.
 
 ## Main definitions
 
-* `TauCeti.asymptoticTwoNormDomain`: the C⋆-subalgebra `D₂`.
-* `TauCeti.asymptoticNormDomain`: the C⋆-subalgebra `D_∞`.
+* {forward}`TauCeti.asymptoticTwoNormDomain`: the C⋆-subalgebra $`D_2`.
+* {forward}`TauCeti.asymptoticNormDomain`: the C⋆-subalgebra $`D_{\infty}`.
 
 ## Main results
 
-* `TauCeti.isClosed_asymptoticTwoNormDomain`,
-  `TauCeti.isClosed_asymptoticNormDomain`: both domains are closed.
-* `TauCeti.tendsto_normalizedTwoNorm_map_mul_sub_of_mem` and its `'` version:
-  two-sided asymptotic multiplicativity on `D₂`, and the norm versions for `D_∞`.
-* `TauCeti.tendsto_normalizedTwoNorm_map_mul_sub_of_adjoin`,
-  `TauCeti.tendsto_norm_map_mul_sub_of_adjoin`: the generating-set criterion.
+* {forward}`TauCeti.isClosed_asymptoticTwoNormDomain`,
+  {forward}`TauCeti.isClosed_asymptoticNormDomain`: both domains are closed.
+* {forward}`TauCeti.tendsto_normalizedTwoNorm_map_mul_sub_of_mem` and its
+  {forward}`TauCeti.tendsto_normalizedTwoNorm_map_mul_sub_of_mem'` version: two-sided asymptotic
+  multiplicativity on $`D_2`, and the norm versions for $`D_{\infty}`.
+* {forward}`TauCeti.tendsto_normalizedTwoNorm_map_mul_sub_of_adjoin`,
+  {forward}`TauCeti.tendsto_norm_map_mul_sub_of_adjoin`: the generating-set criterion.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), proof of Theorem 3.1.6.
 -/
 
@@ -73,8 +79,8 @@ section Domain
 
 variable {ι : Type*} (l : Filter ι)
 
-/-- The elements `a` with `s i a → 0` and `s i a⋆ → 0` along `l`, for a family `s` of nonnegative,
-subadditive, homogeneous functions satisfying the product rule. -/
+/-- The elements $`a` with $`s i a \to 0` and $`s(i, a^{\star}) \to 0` along {lean}`l`, for a family
+{lean}`s` of nonnegative, subadditive, homogeneous functions satisfying the product rule. -/
 private def domainOf (s : ι → A → ℝ) (hs0 : ∀ i a, 0 ≤ s i a)
     (hadd : ∀ i a b, s i (a + b) ≤ s i a + s i b)
     (hmul : ∀ i a b, s i (a * b) ≤ ‖b‖ * s i a + ‖a‖ * s i b)
@@ -116,9 +122,10 @@ private theorem isClosed_domainOf {s : ι → A → ℝ} {hs0 hadd hmul hsmul}
 variable {l} [PartialOrder A] [StarOrderedRing A] {n : ι → Type*} [∀ i, Fintype (n i)]
   {φ : ∀ i, A →CP CStarMatrix (n i) (n i) ℂ}
 
-/-- The **asymptotic 2-norm multiplicative domain** `D₂` of a family of completely positive
-contractions `φᵢ : A → M_{kᵢ}` along a filter `l`: the C⋆-subalgebra of the `a` with
-`d₂(φᵢ, a) → 0` and `d₂(φᵢ, a⋆) → 0` (`TauCeti.mem_asymptoticTwoNormDomain_iff`). -/
+/-- The *asymptotic 2-norm multiplicative domain* $`D_2` of a family of completely positive
+contractions $`\varphi_i : A \to M_{k_i}` along a filter {lean}`l`: the C⋆-subalgebra of the $`a`
+with $`d_2(\varphi_i, a) \to 0` and $`d_2(\varphi_i, a^{\star}) \to 0`
+({forward}`TauCeti.mem_asymptoticTwoNormDomain_iff`). -/
 def asymptoticTwoNormDomain (l : Filter ι) (φ : ∀ i, A →CP CStarMatrix (n i) (n i) ℂ)
     (hφ : ∀ i a, ‖φ i a‖ ≤ ‖a‖) : NonUnitalStarSubalgebra ℂ A :=
   domainOf l (fun i a ↦ √((φ i).twoNormDefect a)) (fun _ _ ↦ Real.sqrt_nonneg _)
@@ -126,9 +133,10 @@ def asymptoticTwoNormDomain (l : Filter ι) (φ : ∀ i, A →CP CStarMatrix (n 
     (fun i c a ↦ by
       rw [twoNormDefect_smul, Real.sqrt_mul (by positivity), Real.sqrt_sq (norm_nonneg c)])
 
-/-- The **asymptotic norm multiplicative domain** `D_∞` of a family of completely positive
-contractions `φᵢ : A → M_{kᵢ}` along a filter `l`: the C⋆-subalgebra of the `a` with
-`d_∞(φᵢ, a) → 0` and `d_∞(φᵢ, a⋆) → 0` (`TauCeti.mem_asymptoticNormDomain_iff`). -/
+/-- The *asymptotic norm multiplicative domain* $`D_{\infty}` of a family of completely positive
+contractions $`\varphi_i : A \to M_{k_i}` along a filter {lean}`l`: the C⋆-subalgebra of the $`a`
+with $`d_{\infty}(\varphi_i, a) \to 0` and $`d_{\infty}(\varphi_i, a^{\star}) \to 0`
+({forward}`TauCeti.mem_asymptoticNormDomain_iff`). -/
 def asymptoticNormDomain (l : Filter ι) (φ : ∀ i, A →CP CStarMatrix (n i) (n i) ℂ)
     (hφ : ∀ i a, ‖φ i a‖ ≤ ‖a‖) : NonUnitalStarSubalgebra ℂ A :=
   domainOf l (fun i a ↦ √((φ i).normDefect a)) (fun _ _ ↦ Real.sqrt_nonneg _)
@@ -180,8 +188,8 @@ theorem asymptoticNormDomain_le_asymptoticTwoNormDomain :
     squeeze_zero (fun i ↦ twoNormDefect_nonneg (hφ i) (star a))
       (fun i ↦ (φ i).twoNormDefect_le_normDefect (star a)) ha.2⟩
 
-/-- **Asymptotic multiplicativity on the 2-norm domain, on the left.** For `a ∈ D₂` and every
-`b`, `‖φᵢ(ab) - φᵢ(a)φᵢ(b)‖₂ → 0`. -/
+/-- *Asymptotic multiplicativity on the 2-norm domain, on the left.* For $`a \in D_2` and every
+{lean}`b`, $`\|\varphi_i(ab) - \varphi_i(a)\varphi_i(b)\|_2 \to 0`. -/
 theorem tendsto_normalizedTwoNorm_map_mul_sub_of_mem {a : A}
     (ha : a ∈ asymptoticTwoNormDomain l φ hφ) (b : A) :
     Tendsto (fun i ↦ normalizedTwoNorm (φ i (a * b) - φ i a * φ i b)) l (𝓝 0) :=
@@ -189,8 +197,8 @@ theorem tendsto_normalizedTwoNorm_map_mul_sub_of_mem {a : A}
     (fun i ↦ normalizedTwoNorm_map_mul_sub_le' (hφ i) a b)
     (by simpa using ((mem_asymptoticTwoNormDomain_iff hφ).1 ha).2.sqrt.mul_const ‖b‖)
 
-/-- **Asymptotic multiplicativity on the 2-norm domain, on the right.** For `a ∈ D₂` and every
-`b`, `‖φᵢ(ba) - φᵢ(b)φᵢ(a)‖₂ → 0`. -/
+/-- *Asymptotic multiplicativity on the 2-norm domain, on the right.* For $`a \in D_2` and every
+{lean}`b`, $`\|\varphi_i(ba) - \varphi_i(b)\varphi_i(a)\|_2 \to 0`. -/
 theorem tendsto_normalizedTwoNorm_map_mul_sub_of_mem' {a : A}
     (ha : a ∈ asymptoticTwoNormDomain l φ hφ) (b : A) :
     Tendsto (fun i ↦ normalizedTwoNorm (φ i (b * a) - φ i b * φ i a)) l (𝓝 0) :=
@@ -198,23 +206,25 @@ theorem tendsto_normalizedTwoNorm_map_mul_sub_of_mem' {a : A}
     (fun i ↦ normalizedTwoNorm_map_mul_sub_le (hφ i) b a)
     (by simpa using ((mem_asymptoticTwoNormDomain_iff hφ).1 ha).1.sqrt.const_mul ‖b‖)
 
-/-- **Asymptotic multiplicativity on the norm domain, on the left.** For `a ∈ D_∞` and every
-`b`, `‖φᵢ(ab) - φᵢ(a)φᵢ(b)‖ → 0`. -/
+/-- *Asymptotic multiplicativity on the norm domain, on the left.* For $`a \in D_{\infty}` and every
+{lean}`b`, $`\|\varphi_i(ab) - \varphi_i(a)\varphi_i(b)\| \to 0`. -/
 theorem tendsto_norm_map_mul_sub_of_mem {a : A} (ha : a ∈ asymptoticNormDomain l φ hφ) (b : A) :
     Tendsto (fun i ↦ ‖φ i (a * b) - φ i a * φ i b‖) l (𝓝 0) :=
   squeeze_zero (fun _ ↦ norm_nonneg _) (fun i ↦ norm_map_mul_sub_le' (hφ i) a b)
     (by simpa using ((mem_asymptoticNormDomain_iff hφ).1 ha).2.sqrt.mul_const ‖b‖)
 
-/-- **Asymptotic multiplicativity on the norm domain, on the right.** For `a ∈ D_∞` and every
-`b`, `‖φᵢ(ba) - φᵢ(b)φᵢ(a)‖ → 0`. -/
+/-- *Asymptotic multiplicativity on the norm domain, on the right.* For $`a \in D_{\infty}` and
+every {lean}`b`, $`\|\varphi_i(ba) - \varphi_i(b)\varphi_i(a)\| \to 0`. -/
 theorem tendsto_norm_map_mul_sub_of_mem' {a : A} (ha : a ∈ asymptoticNormDomain l φ hφ) (b : A) :
     Tendsto (fun i ↦ ‖φ i (b * a) - φ i b * φ i a‖) l (𝓝 0) :=
   squeeze_zero (fun _ ↦ norm_nonneg _) (fun i ↦ norm_map_mul_sub_le (hφ i) b a)
     (by simpa using ((mem_asymptoticNormDomain_iff hφ).1 ha).1.sqrt.const_mul ‖b‖)
 
-/-- **The generating-set criterion in 2-norm.** If `‖φᵢ(s⋆s) - φᵢ(s⋆)φᵢ(s)‖₂ → 0` and
-`‖φᵢ(ss⋆) - φᵢ(s)φᵢ(s⋆)‖₂ → 0` for every `s` in a set `S` generating `A` as a C⋆-algebra, then
-`‖φᵢ(ab) - φᵢ(a)φᵢ(b)‖₂ → 0` for all `a, b ∈ A`. -/
+/-- *The generating-set criterion in 2-norm.* If
+$`\|\varphi_i(s^{\star}s) - \varphi_i(s^{\star})\varphi_i(s)\|_2 \to 0` and
+$`\|\varphi_i(ss^{\star}) - \varphi_i(s)\varphi_i(s^{\star})\|_2 \to 0` for every $`s` in a set
+{lean}`S` generating {lean}`A` as a C⋆-algebra, then
+$`\|\varphi_i(ab) - \varphi_i(a)\varphi_i(b)\|_2 \to 0` for all $`a, b \in A`. -/
 theorem tendsto_normalizedTwoNorm_map_mul_sub_of_adjoin {S : Set A}
     (hS : (NonUnitalStarAlgebra.adjoin ℂ S).topologicalClosure = ⊤)
     (hS₁ : ∀ s ∈ S,
@@ -236,9 +246,11 @@ theorem tendsto_normalizedTwoNorm_map_mul_sub_of_adjoin {S : Set A}
     simpa using hS₂ s hs
   exact hle (by rw [hS]; exact NonUnitalStarAlgebra.mem_top)
 
-/-- **The generating-set criterion in norm.** If `‖φᵢ(s⋆s) - φᵢ(s⋆)φᵢ(s)‖ → 0` and
-`‖φᵢ(ss⋆) - φᵢ(s)φᵢ(s⋆)‖ → 0` for every `s` in a set `S` generating `A` as a C⋆-algebra, then
-`‖φᵢ(ab) - φᵢ(a)φᵢ(b)‖ → 0` for all `a, b ∈ A`. -/
+/-- *The generating-set criterion in norm.* If
+$`\|\varphi_i(s^{\star}s) - \varphi_i(s^{\star})\varphi_i(s)\| \to 0` and
+$`\|\varphi_i(ss^{\star}) - \varphi_i(s)\varphi_i(s^{\star})\| \to 0` for every $`s` in a set
+{lean}`S` generating {lean}`A` as a C⋆-algebra, then
+$`\|\varphi_i(ab) - \varphi_i(a)\varphi_i(b)\| \to 0` for all $`a, b \in A`. -/
 theorem tendsto_norm_map_mul_sub_of_adjoin {S : Set A}
     (hS : (NonUnitalStarAlgebra.adjoin ℂ S).topologicalClosure = ⊤)
     (hS₁ : ∀ s ∈ S, Tendsto (fun i ↦ ‖φ i (star s * s) - φ i (star s) * φ i s‖) l (𝓝 0))

@@ -12,30 +12,34 @@ import Mathlib.Topology.Covering.FundamentalGroupCircle
 import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Topology.Homotopy.AddCircle
 
-/-!
-# Contractibility of cones and non-contractibility of the suspension of `ℂ`
+set_option doc.verso true
 
-The cone `CStarCone A = C₀((0, 1], A)` of a C⋆-algebra is contractible through
-`φ_t(f)(s) = f(s - t)` for `s > t` and `0` otherwise, so the inclusion of the suspension
-`CStarSuspension A` into the cone is null-homotopic. The suspension `CStarSuspension ℂ` itself,
-and hence `C₀(ℝ, ℂ)`, is not contractible: a null-homotopy would transport the winding-number-`1`
-loop `s ↦ exp(2πis)` to a null-homotopy in the circle (Blackadar, *Operator Algebras*,
+/-!
+# Contractibility of cones and non-contractibility of the suspension of $`\mathbb{C}`
+
+The cone $`C_0((0, 1], A)` of a C⋆-algebra $`A` ({name}`TauCeti.CStarCone`) is contractible
+through $`\varphi_t(f)(s) = f(s - t)` for $`s > t` and $`0` otherwise, so the inclusion of the
+suspension of $`A` ({name}`TauCeti.CStarSuspension`) into the cone is null-homotopic. The
+suspension {lean}`TauCeti.CStarSuspension ℂ` itself, and hence $`C_0(\mathbb{R}, \mathbb{C})`, is
+not contractible: a null-homotopy would transport the winding-number-$`1` loop
+$`s \mapsto \exp(2\pi i s)` to a null-homotopy in the circle (Blackadar, _Operator Algebras_,
 II.5.5.11).
 
 ## Main declarations
 
-* `TauCeti.CStarCone.contractionHomotopy` and `TauCeti.CStarCone.isContractibleCStarAlgebra`: the
-  explicit contraction of `CStarCone A`.
-* `TauCeti.CStarSuspension.toConeContractionHomotopy` and
-  `TauCeti.CStarSuspension.toCone_homotopic_zero`: the suspension is subcontractible inside the
-  cone.
-* `TauCeti.CStarSuspension.not_isContractibleCStarAlgebra_complex` and
-  `TauCeti.not_isContractibleCStarAlgebra_zeroAtInfty_real`: `CStarSuspension ℂ` and `C₀(ℝ, ℂ)`
-  are not contractible.
+* {forward}`TauCeti.CStarCone.contractionHomotopy` and
+  {forward}`TauCeti.CStarCone.isContractibleCStarAlgebra`: the explicit contraction of the cone
+  {name}`TauCeti.CStarCone`.
+* {forward}`TauCeti.CStarSuspension.toConeContractionHomotopy` and
+  {forward}`TauCeti.CStarSuspension.toCone_homotopic_zero`: the suspension is subcontractible inside
+  the cone.
+* {forward}`TauCeti.CStarSuspension.not_isContractibleCStarAlgebra_complex` and
+  {forward}`TauCeti.not_isContractibleCStarAlgebra_zeroAtInfty_real`:
+  {lean}`TauCeti.CStarSuspension ℂ` and $`C_0(\mathbb{R}, \mathbb{C})` are not contractible.
 
 ## References
 
-* Bruce Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* Bruce Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   II.5.5.11.
 -/
 
@@ -52,13 +56,13 @@ open NonUnitalStarAlgHom
 
 section Contraction
 
-/-- Truncated shift `(t, s) ↦ max (s - t) 0` on `unitInterval × unitInterval`. -/
+/-- Truncated shift $`(t, s) \mapsto \max (s - t) 0` on {lean}`unitInterval × unitInterval`. -/
 private noncomputable def truncatedShift : C(I × I, I) where
   toFun p := Set.projIcc (0 : ℝ) 1 zero_le_one ((p.2 : ℝ) - (p.1 : ℝ))
   continuous_toFun := continuous_projIcc.comp
     ((continuous_subtypeVal.comp continuous_snd).sub (continuous_subtypeVal.comp continuous_fst))
 
-/-- The real value of `truncatedShift p` is `max (p.2 - p.1) 0`. -/
+/-- The real value of {lean}`truncatedShift p` is {lean}`max ((p.2 : ℝ) - p.1) 0`. -/
 @[simp] private theorem coe_truncatedShift (p : I × I) :
     (truncatedShift p : ℝ) = max ((p.2 : ℝ) - (p.1 : ℝ)) 0 := by
   simp [truncatedShift, Set.coe_projIcc,
@@ -75,8 +79,8 @@ private noncomputable def truncatedShift : C(I × I, I) where
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- Continuous family `t ↦ φ_t(f)` in `CStarCone A` induced by precomposing
-`toUnitIntervalMap f` with `truncatedShift`. -/
+/-- Continuous family $`t \mapsto \varphi_t(f)` in {lean}`CStarCone A` induced by precomposing
+{lean}`toUnitIntervalMap f` with {name}`truncatedShift`. -/
 private noncomputable def contractionMap (f : CStarCone A) : C(I, CStarCone A) where
   toFun t := ofUnitIntervalMap
     (((toUnitIntervalMap f).comp truncatedShift).curry t) (by
@@ -91,8 +95,8 @@ private noncomputable def contractionMap (f : CStarCone A) : C(I, CStarCone A) w
       toUnitIntervalMap f (truncatedShift (t, Set.inclusion Ioc_subset_Icc_self s)) := by
   simp [contractionMap]
 
-/-- Explicit contraction homotopy on `CStarCone A` given by `φ_t(f)(s) = f(s - t)` for `s > t` and
-`0` for `s ≤ t` (Blackadar, II.5.5.11). -/
+/-- Explicit contraction homotopy on {lean}`CStarCone A` given by $`\varphi_t(f)(s) = f(s - t)` for
+$`s > t` and $`0` for $`s \le t` (Blackadar, II.5.5.11). -/
 noncomputable def contractionHomotopy :
     NonUnitalStarAlgHom.Homotopy (.id ℂ (CStarCone A)) (0 : CStarCone A →⋆ₙₐ[ℂ] CStarCone A) where
   toHom :=
@@ -128,7 +132,7 @@ theorem contractionHomotopy_toHom_apply_of_le (f : CStarCone A) (t : I) (s : Ioc
     ext; simp [max_eq_right (sub_nonpos.mpr hst)]
   rw [contractionHomotopy_toHom_apply, hshift, toUnitIntervalMap_apply_zero]
 
-/-- Every cone C⋆-algebra `CStarCone A` is contractible. -/
+/-- Every cone C⋆-algebra {lean}`CStarCone A` is contractible. -/
 theorem isContractibleCStarAlgebra (A : Type*) [NonUnitalCStarAlgebra A] :
     IsContractibleCStarAlgebra (CStarCone A) := ⟨contractionHomotopy⟩
 
@@ -142,7 +146,7 @@ section Homotopic
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- The inclusion `CStarSuspension A →⋆ₙₐ[ℂ] CStarCone A` is null-homotopic (the suspension is
+/-- The inclusion {lean}`CStarSuspension A →⋆ₙₐ[ℂ] CStarCone A` is null-homotopic (the suspension is
 subcontractible inside the cone). -/
 noncomputable def toConeContractionHomotopy :
     NonUnitalStarAlgHom.Homotopy (toCone (A := A)) 0 where
@@ -150,15 +154,15 @@ noncomputable def toConeContractionHomotopy :
   toHom_apply_zero _ := by simp
   toHom_apply_one _ := by simp
 
-/-- Evaluating `toConeContractionHomotopy` at time `t` equals `CStarCone.contractionHomotopy.eval t`
-restricted along `toCone`. -/
+/-- Evaluating {name}`toConeContractionHomotopy` at time {lean}`t` equals
+{lean}`(CStarCone.contractionHomotopy (A := A)).eval t` restricted along {name}`toCone`. -/
 @[simp] theorem eval_toConeContractionHomotopy (t : I) :
     (toConeContractionHomotopy (A := A)).eval t =
       ((CStarCone.contractionHomotopy (A := A)).eval t).comp toCone := by
   ext f; simp [toConeContractionHomotopy]
 
-/-- The canonical inclusion `toCone : CStarSuspension A →⋆ₙₐ[ℂ] CStarCone A` is homotopic to zero
-(even though `CStarSuspension A` itself need not be contractible). -/
+/-- The canonical inclusion {lean}`toCone : CStarSuspension A →⋆ₙₐ[ℂ] CStarCone A` is homotopic to
+zero (even though {lean}`CStarSuspension A` itself need not be contractible). -/
 theorem toCone_homotopic_zero : NonUnitalStarAlgHom.Homotopic (toCone (A := A)) 0 :=
   ⟨toConeContractionHomotopy⟩
 
@@ -166,7 +170,8 @@ end Homotopic
 
 section NonContractibleComplex
 
-/-- The winding-number-`1` loop on `unitInterval` shifted by `-1`, vanishing at `0` and `1`. -/
+/-- The winding-number-$`1` loop on {name}`unitInterval` shifted by $`-1`, vanishing at $`0` and
+$`1`. -/
 private noncomputable def windingQuasiUnitaryMap : C(I, ℂ) where
   toFun s := ((AddCircle.homeomorphCircle one_ne_zero
     (AddCircle.zsmulLoop (1 : ℝ) 0 1 s) : Circle) : ℂ) - 1
@@ -178,7 +183,7 @@ private theorem windingQuasiUnitaryMap_zero : windingQuasiUnitaryMap 0 = 0 := by
 private theorem windingQuasiUnitaryMap_one : windingQuasiUnitaryMap 1 = 0 := by
   simp [windingQuasiUnitaryMap, AddCircle.homeomorphCircle_apply]
 
-/-- The winding-number-`1` quasi-unitary generator in `CStarSuspension ℂ`. -/
+/-- The winding-number-$`1` quasi-unitary generator in {lean}`CStarSuspension ℂ`. -/
 private noncomputable def windingQuasiUnitary : CStarSuspension ℂ :=
   ofUnitIntervalMap windingQuasiUnitaryMap windingQuasiUnitaryMap_zero
     windingQuasiUnitaryMap_one
@@ -204,8 +209,9 @@ section NullHomotopy
 variable (H : NonUnitalStarAlgHom.Homotopy (.id ℂ (CStarSuspension ℂ))
   (0 : CStarSuspension ℂ →⋆ₙₐ[ℂ] CStarSuspension ℂ))
 
-/-- Complex-valued continuous square `(t, s) ↦ toUnitIntervalMap (H_t(windingQuasiUnitary)) s`
-induced by a null-homotopy `H` of `CStarSuspension ℂ`. -/
+/-- Complex-valued continuous square
+$`(t, s) \mapsto \operatorname{toUnitIntervalMap}(H_t(\operatorname{windingQuasiUnitary}))(s)`
+induced by a null-homotopy {lean}`H` of {lean}`CStarSuspension ℂ`. -/
 private noncomputable def windingComplexSquare : C(I × I, ℂ) :=
   ((ContinuousMap.compNonUnitalStarAlgHom I (toUnitIntervalMap (A := ℂ))
       (map_continuous (toUnitIntervalMap (A := ℂ))))
@@ -223,8 +229,9 @@ private theorem windingComplexSquare_relation (p : I × I) :
     mul_apply, ContinuousMap.star_apply, zero_apply,
     NonUnitalStarAlgHom.Homotopy.eval_apply, ← windingComplexSquare_apply] using hrel
 
-/-- Circle-valued continuous square `(t, s) ↦ toUnitIntervalMap (H_t(windingQuasiUnitary)) s + 1`
-induced by a null-homotopy `H` of `CStarSuspension ℂ`. -/
+/-- Circle-valued continuous square
+$`(t, s) \mapsto \operatorname{toUnitIntervalMap}(H_t(\operatorname{windingQuasiUnitary}))(s) + 1`
+induced by a null-homotopy {lean}`H` of {lean}`CStarSuspension ℂ`. -/
 private noncomputable def windingCircleSquare : C(I × I, Circle) :=
   ⟨fun p => ⟨windingComplexSquare H p + 1, by
     have hmul : star (windingComplexSquare H p + 1) * (windingComplexSquare H p + 1) = 1 := by
@@ -238,8 +245,9 @@ private theorem coe_windingCircleSquare (t s : I) :
     (windingCircleSquare H (t, s) : ℂ) = toUnitIntervalMap (H.toHom windingQuasiUnitary t) s + 1 :=
   congrArg (· + 1) (windingComplexSquare_apply H (t, s))
 
-/-- Transport a null-homotopy of `.id ℂ (CStarSuspension ℂ)` along `windingQuasiUnitary` to a
-path homotopy from the winding-number-`1` loop on `AddCircle 1` to the constant loop. -/
+/-- Transport a null-homotopy of {lean}`NonUnitalStarAlgHom.id ℂ (CStarSuspension ℂ)` along
+{name}`windingQuasiUnitary` to a path homotopy from the winding-number-$`1` loop on
+{lean}`AddCircle (1 : ℝ)` to the constant loop. -/
 private noncomputable def windingNullHomotopy :
     Path.Homotopy (AddCircle.zsmulLoop (1 : ℝ) 0 1)
       (Path.refl ((0 : ℝ) : AddCircle (1 : ℝ))) := by
@@ -268,9 +276,10 @@ private noncomputable def windingNullHomotopy :
 
 end NullHomotopy
 
-/-- `CStarSuspension ℂ = C₀((0, 1), ℂ)` is not contractible (Blackadar, II.5.5.11): any homotopy
-from `.id` to `0` transports the quasi-unitary loop `s ↦ exp(2πis) - 1` to a null-homotopy of the
-winding-number-`1` loop in `AddCircle 1`. -/
+/-- $`\operatorname{CStarSuspension}(\mathbb{C}) = C_0((0, 1), \mathbb{C})` is not contractible
+(Blackadar, II.5.5.11): any homotopy from {name}`NonUnitalStarAlgHom.id` to $`0` transports the
+quasi-unitary loop $`s \mapsto \exp(2\pi i s) - 1` to a null-homotopy of the winding-number-$`1`
+loop in {lean}`AddCircle (1 : ℝ)`. -/
 theorem not_isContractibleCStarAlgebra_complex :
     ¬IsContractibleCStarAlgebra (CStarSuspension ℂ) := by
   rintro ⟨H⟩
@@ -282,7 +291,7 @@ end NonContractibleComplex
 
 end CStarSuspension
 
-/-- `C₀(ℝ, ℂ)` is not contractible. -/
+/-- $`C_0(\mathbb{R}, \mathbb{C})` is not contractible. -/
 theorem not_isContractibleCStarAlgebra_zeroAtInfty_real : ¬IsContractibleCStarAlgebra C₀(ℝ, ℂ) :=
   fun h =>
     CStarSuspension.not_isContractibleCStarAlgebra_complex

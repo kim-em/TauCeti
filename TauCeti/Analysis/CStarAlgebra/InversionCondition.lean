@@ -10,25 +10,29 @@ public import TauCeti.Analysis.Calculus.FDeriv.RelativeCondition
 public import TauCeti.Analysis.Normed.Ring.StableSequence
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.CStarAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The condition number of inversion in a C⋆-ring
 
-The derivative of inversion at a unit `a` of a complete normed algebra is `E ↦ -a⁻¹ E a⁻¹`. In a
-C⋆-ring the operator norm of `E ↦ b E b` is `‖b‖ ^ 2`
-(`ContinuousLinearMap.opNorm_mulLeftRight_apply_apply_self`). With Rice's formula
-`TauCeti.relativeCondition_eq`, the relative condition number of inversion at `a` is
-`‖a⁻¹‖ ^ 2 ‖a‖ / ‖a⁻¹‖ = ‖a‖ ‖a⁻¹‖`, the condition number `TauCeti.conditionNumber a`.
+The derivative of inversion at a unit $`a` of a complete normed algebra is
+$`E \mapsto -a^{-1} E a^{-1}`. In a C⋆-ring the operator norm of $`E \mapsto b E b` is $`\|b\|^2`
+({name}`ContinuousLinearMap.opNorm_mulLeftRight_apply_apply_self`). With Rice's formula
+{name}`TauCeti.relativeCondition_eq`, the relative condition number of inversion at $`a` is
+$`\|a^{-1}\|^2 \|a\| / \|a^{-1}\| = \|a\| \|a^{-1}\|`, the condition number
+{name}`TauCeti.conditionNumber` of $`a`.
 
 ## Main results
 
-* `TauCeti.relativeCondition_ringInverse`: the relative condition number of `Ring.inverse` at
-  `a` in a C⋆-ring that is a normed algebra with summable geometric series is
-  `TauCeti.conditionNumber a`.
+* {forward}`TauCeti.relativeCondition_ringInverse`: the relative condition number of
+  {name}`Ring.inverse` at $`a` in a C⋆-ring that is a normed algebra with summable geometric series
+  is {name}`TauCeti.conditionNumber` of $`a`.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, Theorem 3.1,
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, Theorem 3.1,
   p. 56 (Rice's formula).
 -/
 
@@ -38,9 +42,9 @@ open ContinuousLinearMap
 
 namespace TauCeti
 
-/-- The relative condition number of inversion at an element `a` of a C⋆-ring that is a normed
-algebra with summable geometric series over a densely normed field `𝕜` is the condition number
-`‖a‖ ‖a⁻¹‖`. At a non-unit both sides are `0`. -/
+/-- The relative condition number of inversion at an element {lean}`a` of a C⋆-ring that is a normed
+algebra with summable geometric series over a densely normed field {lean}`𝕜` is the condition number
+$`\|a\| \|a^{-1}\|`. At a non-unit both sides are $`0`. -/
 theorem relativeCondition_ringInverse (𝕜 : Type*) {R : Type*} [DenselyNormedField 𝕜]
     [NormedRing R] [StarRing R] [CStarRing R] [NormedAlgebra 𝕜 R] [HasSummableGeomSeries R]
     (a : R) : relativeCondition Ring.inverse a = ENNReal.ofReal (conditionNumber a) := by

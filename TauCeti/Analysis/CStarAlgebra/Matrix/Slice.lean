@@ -14,20 +14,24 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
 import TauCeti.Analysis.InnerProductSpace.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Operator matrices of slices of an operator on `H ⊗₂ F`
+# Operator matrices of slices of an operator on $`H \otimes_2 F`
 
-Let `T` be a bounded operator on the completed Hilbert tensor product `H ⊗₂ F` of a complex Hilbert
-space `H` and a complex inner product space `F`. For a finite orthonormal family `e₁, …, eₙ` in
-`F`, the right slices `TensorProduct.sliceRight (eₗ) (eₖ) T ∈ B(H)` form an operator matrix in
-`Mₙ(B(H))`: the compression of `T` to the subspace `H ⊗ span {eₖ}`. This file shows that the norm
-of `T` is the supremum of the norms of these operator matrices:
+Let $`T` be a bounded operator on the completed Hilbert tensor product $`H \otimes_2 F` of a complex
+Hilbert space $`H` and a complex inner product space $`F`. For a finite orthonormal family
+$`e_1, \ldots, e_n` in $`F`, the right slices $`\operatorname{sliceRight}(e_l, e_k, T) \in B(H)`
+(see {name}`TensorProduct.sliceRight`) form an operator matrix in $`M_n(B(H))`: the compression of
+$`T` to the subspace $`H \otimes \operatorname{span}\{e_k\}`. This file shows that the norm of $`T`
+is the supremum of the norms of these operator matrices:
 
-* `TensorProduct.norm_ofMatrix_sliceRight_le`: each such matrix has norm at most `‖T‖`;
-* `TensorProduct.opNorm_le_of_forall_norm_ofMatrix_sliceRight_le`: conversely, `‖T‖` is at most
-  any common bound on their norms, because every pair of vectors of the algebraic tensor product
-  `H ⊗ F` lies in `H ⊗ V` for a finite-dimensional subspace `V` of `F`.
+* {forward}`TensorProduct.norm_ofMatrix_sliceRight_le`: each such matrix has norm at most $`\|T\|`;
+* {forward}`TensorProduct.opNorm_le_of_forall_norm_ofMatrix_sliceRight_le`: conversely, $`\|T\|` is
+  at most any common bound on their norms, because every pair of vectors of the algebraic tensor
+  product $`H \otimes F` lies in $`H \otimes V` for a finite-dimensional subspace $`V` of $`F`.
 -/
 
 public section
@@ -42,7 +46,7 @@ namespace TensorProduct
 variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- The vector `∑ᵢ ξᵢ ⊗ eᵢ` of the completed tensor product. -/
+/-- The vector $`\sum_i \xi_i \otimes e_i` of the completed tensor product. -/
 private def tensorSum {ι : Type*} [Fintype ι] (e : ι → F) (ξ : ι → H) :
     Completion (H ⊗[ℂ] F) :=
   ∑ i, ((ξ i ⊗ₜ[ℂ] e i : H ⊗[ℂ] F) : Completion (H ⊗[ℂ] F))
@@ -60,8 +64,9 @@ private theorem norm_tensorSum_sq {ι : Type*} [Fintype ι] {e : ι → F} (he :
   simp only [inner_self_eq_norm_sq_to_K] at h
   exact_mod_cast h
 
-/-- On vectors `∑ₗ ξₗ ⊗ eₗ`, the matrix coefficients of `T` are those of the operator matrix
-`[sliceRight (eₗ) (eₖ) T]ₖₗ`. -/
+/-- On vectors $`\sum_l \xi_l \otimes e_l`, the matrix coefficients of {lean}`T` are those of the
+operator matrix $`[\operatorname{sliceRight}(e_l, e_k, T)]_{kl}` (see
+{name}`TensorProduct.sliceRight`). -/
 private theorem inner_tensorSum_apply {ι : Type*} [Fintype ι] {e : ι → F} (he : Orthonormal ℂ e)
     (T : Completion (H ⊗[ℂ] F) →L[ℂ] Completion (H ⊗[ℂ] F)) (ζ ξ : ι → H) :
     ⟪tensorSum e ζ, T (tensorSum e ξ)⟫_ℂ =
@@ -70,8 +75,9 @@ private theorem inner_tensorSum_apply {ι : Type*} [Fintype ι] {e : ι → F} (
   simp only [tensorSum, map_sum, sum_inner, inner_sum, inner_sliceRight_apply]
   exact Finset.sum_comm
 
-/-- For an orthonormal family `e`, the operator matrix `[sliceRight (eₗ) (eₖ) T]ₖₗ` is a
-compression of `T`, so its norm is at most `‖T‖`. -/
+/-- For an orthonormal family {lean}`e`, the operator matrix
+$`[\operatorname{sliceRight}(e_l, e_k, T)]_{kl}` (see {name}`TensorProduct.sliceRight`) is a
+compression of {lean}`T`, so its norm is at most $`\|T\|`. -/
 theorem norm_ofMatrix_sliceRight_le {ι : Type*} [Fintype ι] {e : ι → F} (he : Orthonormal ℂ e)
     (T : Completion (H ⊗[ℂ] F) →L[ℂ] Completion (H ⊗[ℂ] F)) :
     ‖CStarMatrix.ofMatrix fun k l ↦ sliceRight (e l) (e k) T‖ ≤ ‖T‖ := by
@@ -92,8 +98,9 @@ theorem norm_ofMatrix_sliceRight_le {ι : Type*} [Fintype ι] {e : ι → F} (he
   have h3 := pow_le_pow_left₀ (norm_nonneg _) h2 2
   rwa [mul_pow, norm_tensorSum_sq he, norm_tensorSum_sq he] at h3
 
-/-- The norm of `T` is at most any bound `C` on the norms of the operator matrices
-`[sliceRight (eₗ) (eₖ) T]ₖₗ` over all finite orthonormal families `e` in `F`. -/
+/-- The norm of {lean}`T` is at most any bound {lean}`C` on the norms of the operator matrices
+$`[\operatorname{sliceRight}(e_l, e_k, T)]_{kl}` (see {name}`TensorProduct.sliceRight`) over all
+finite orthonormal families $`e` in {lean}`F`. -/
 theorem opNorm_le_of_forall_norm_ofMatrix_sliceRight_le
     (T : Completion (H ⊗[ℂ] F) →L[ℂ] Completion (H ⊗[ℂ] F)) {C : ℝ}
     (h : ∀ (n : ℕ) (e : Fin n → F), Orthonormal ℂ e →

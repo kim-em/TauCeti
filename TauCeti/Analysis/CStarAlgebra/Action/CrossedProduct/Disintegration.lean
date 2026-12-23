@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Representation
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Multiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate representations of the full crossed product come from covariant pairs
@@ -47,7 +50,7 @@ No unit, separability or σ-finiteness is assumed, and the Hilbert space may lie
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 2.40, whose proof we follow
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 2.40, whose proof we follow
   through the canonical multipliers `FullCrossedProduct.coefficientMultiplier` and
   `FullCrossedProduct.groupMultiplier` and the multiplier extension of a nondegenerate
   representation.
@@ -72,9 +75,9 @@ variable {G : Type u} {A : Type v} [Group G] [TopologicalSpace G] [MeasurableSpa
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   (L : FullCrossedProduct α μ →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (hL : L.IsNondegenerate)
 
-/-- The covariant pair `(L' ∘ i_A, L' ∘ i_G)` of a nondegenerate representation `L` of the full
-crossed product, where `L'` is the extension of `L` to the multiplier algebra. Its integrated form
-is `L` (`integratedFull_toCovariantRepresentation`). -/
+/-- The covariant pair $`(L' \circ i_A, L' \circ i_G)` of a nondegenerate representation {lean}`L`
+of the full crossed product, where $`L'` is the extension of {lean}`L` to the multiplier algebra.
+Its integrated form is {lean}`L` ({forward}`integratedFull_toCovariantRepresentation`). -/
 def toCovariantRepresentation : CovariantRepresentation α H where
   coefficient := (L.multiplierExtension hL).toNonUnitalStarAlgHom.comp (coefficientMultiplier α μ)
   group := .ofMonoidHom <| (L.multiplierExtension hL).toMonoidHom.comp
@@ -91,24 +94,24 @@ def toCovariantRepresentation : CovariantRepresentation α H where
     rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp] at h
     exact h
 
-/-- The coefficient representation of `L.toCovariantRepresentation hL` is the multiplier
-extension of `L` composed with the canonical coefficient map. -/
+/-- The coefficient representation of {lean}`L.toCovariantRepresentation hL` is the multiplier
+extension of {lean}`L` composed with the canonical coefficient map. -/
 @[simp]
 theorem toCovariantRepresentation_coefficient_apply (a : A) :
     (L.toCovariantRepresentation hL).coefficient a =
       L.multiplierExtension hL (coefficientMultiplier α μ a) :=
   (rfl)
 
-/-- The group representation of `L.toCovariantRepresentation hL` is the multiplier extension of
-`L` composed with the canonical group map. -/
+/-- The group representation of {lean}`L.toCovariantRepresentation hL` is the multiplier extension
+of {lean}`L` composed with the canonical group map. -/
 @[simp]
 theorem toCovariantRepresentation_group_apply (r : G) :
     (L.toCovariantRepresentation hL).group r =
       L.multiplierExtension hL (groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)) :=
   (rfl)
 
-/-- The extended integrated form of the covariant pair of a nondegenerate representation `L` of
-the full crossed product is `L`. -/
+/-- The extended integrated form of the covariant pair of a nondegenerate representation {lean}`L`
+of the full crossed product is {lean}`L`. -/
 @[simp]
 theorem integratedFull_toCovariantRepresentation :
     (L.toCovariantRepresentation hL).integratedFull μ = L := by
@@ -133,7 +136,7 @@ theorem isNondegenerate_toCovariantRepresentation_coefficient :
   exact hL
 
 /-- On compactly supported functions, the integrated form of the covariant pair of a nondegenerate
-representation `L` of the full crossed product is `L`. -/
+representation {lean}`L` of the full crossed product is {lean}`L`. -/
 @[simp]
 theorem integratedOperator_toCovariantRepresentation (f : C_c(G, A)) :
     (L.toCovariantRepresentation hL).integratedOperator μ f =
@@ -143,9 +146,9 @@ theorem integratedOperator_toCovariantRepresentation (f : C_c(G, A)) :
     congr($(integratedFull_toCovariantRepresentation L hL)
       (of α μ (ConvolutionAlgebra.toConv f)))
 
-/-- The covariant pair of a nondegenerate representation `L` of the full crossed product is the
-unique covariant pair with nondegenerate coefficient representation whose integrated form is
-`L`. -/
+/-- The covariant pair of a nondegenerate representation {lean}`L` of the full crossed product is
+the unique covariant pair with nondegenerate coefficient representation whose integrated form is
+{lean}`L`. -/
 theorem eq_toCovariantRepresentation_iff {P : CovariantRepresentation α H} :
     P = L.toCovariantRepresentation hL ↔
       P.coefficient.IsNondegenerate ∧ P.integratedFull μ = L :=
@@ -182,7 +185,8 @@ theorem toCovariantRepresentation_integratedFull (P : CovariantRepresentation α
   ((NonUnitalStarAlgHom.eq_toCovariantRepresentation_iff _ hP).2
     ⟨(isNondegenerate_integratedFull_iff μ P).1 hP, rfl⟩).symm
 
-/-- Applying `P.integratedFull`'s multiplier extension to `i_A(a)` recovers `P.coefficient a`. -/
+/-- Applying {lean}`P.integratedFull μ`'s multiplier extension to $`i_A(a)` recovers
+{lean}`P.coefficient a`. -/
 @[simp]
 theorem multiplierExtension_integratedFull_coefficientMultiplier (P : CovariantRepresentation α H)
     (hP : (P.integratedFull μ).IsNondegenerate) (a : A) :
@@ -191,7 +195,8 @@ theorem multiplierExtension_integratedFull_coefficientMultiplier (P : CovariantR
   simpa only [NonUnitalStarAlgHom.toCovariantRepresentation_coefficient_apply] using
     congrArg (·.coefficient a) (P.toCovariantRepresentation_integratedFull hP)
 
-/-- Applying `P.integratedFull`'s multiplier extension to `i_G(r)` recovers `P.group r`. -/
+/-- Applying {lean}`P.integratedFull μ`'s multiplier extension to $`i_G(r)` recovers
+{lean}`P.group r`. -/
 @[simp]
 theorem multiplierExtension_integratedFull_groupMultiplier (P : CovariantRepresentation α H)
     (hP : (P.integratedFull μ).IsNondegenerate) (r : G) :
@@ -200,9 +205,9 @@ theorem multiplierExtension_integratedFull_groupMultiplier (P : CovariantReprese
   simpa only [NonUnitalStarAlgHom.toCovariantRepresentation_group_apply] using
     congrArg (·.group r) (P.toCovariantRepresentation_integratedFull hP)
 
-/-- Universal property of `(A ⋊_α G, i_A, i_G)` for nondegenerate Hilbert-space representations:
-`L = P.integratedFull μ` iff `L.multiplierExtension hL` sends `i_A` to `P.coefficient` and `i_G` to
-`P.group`. -/
+/-- Universal property of $`(A \rtimes_\alpha G, i_A, i_G)` for nondegenerate Hilbert-space
+representations: {lean}`L = P.integratedFull μ` iff {lean}`L.multiplierExtension hL` sends $`i_A` to
+{lean}`P.coefficient` and $`i_G` to {lean}`P.group`. -/
 theorem eq_integratedFull_iff {P : CovariantRepresentation α H}
     {L : FullCrossedProduct α μ →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hL : L.IsNondegenerate) :
     L = P.integratedFull μ ↔

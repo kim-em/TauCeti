@@ -13,49 +13,55 @@ import TauCeti.Analysis.CStarAlgebra.Projection.Commutator
 import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Isometry
 import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Pythagoras
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity defects of compressions and commutators with projections
 
-Let `K` be a finite-dimensional subspace of a Hilbert space `H`, with orthogonal projection `P`,
-`Q = 1 - P` the projection onto `Kᗮ`, and an orthonormal basis `e₁, …, eₙ` of `K`. The
-compression `φ_P(T) = (⟪eᵢ, T eⱼ⟫)ᵢⱼ` of `B(H)` to `M_n` (`CompletelyPositiveMap.compression`) is
-the map `T ↦ PTP` written in this basis. Its multiplicativity defect at `T` is the Gram matrix of
-the vectors `Q T eᵢ`, the part of `T eᵢ` that `T` moves out of `K`:
-`φ_P(T⋆T) - φ_P(T)⋆φ_P(T) = (⟪Q T eᵢ, Q T eⱼ⟫)ᵢⱼ`
-(`CompletelyPositiveMap.compression_star_mul_sub_star_mul_apply`). Hence the 2-norm defect
-`CompletelyPositiveMap.twoNormDefect` and the norm defect `CompletelyPositiveMap.normDefect` are
+Let $`K` be a finite-dimensional subspace of a Hilbert space $`H`, with orthogonal projection $`P`,
+$`Q = 1 - P` the projection onto $`K^\perp`, and an orthonormal basis $`e_1, \ldots, e_n` of $`K`.
+The compression $`\varphi_P(T) = (\langle e_i, T e_j \rangle)_{ij}` of $`B(H)` to $`M_n`
+({name}`CompletelyPositiveMap.compression`) is the map $`T \mapsto PTP` written in this basis. Its
+multiplicativity defect at $`T` is the Gram matrix of the vectors $`Q T e_i`, the part of $`T e_i`
+that $`T` moves out of $`K`:
+$`\varphi_P(T^\star T) - \varphi_P(T)^\star \varphi_P(T) = (\langle Q T e_i, Q T e_j \rangle)_{ij}`
+({forward}`CompletelyPositiveMap.compression_star_mul_sub_star_mul_apply`). Hence the 2-norm defect
+{name}`CompletelyPositiveMap.twoNormDefect` and the norm defect
+{name}`CompletelyPositiveMap.normDefect` are
 
-* `d₂(φ_P, T) = n⁻¹ Σᵢ ‖Q T eᵢ‖² = ‖Q T P‖²_HS / Tr(P)`
-  (`CompletelyPositiveMap.twoNormDefect_compression` and
-  `CompletelyPositiveMap.twoNormDefect_compression_eq_sq_hilbertSchmidtNorm`);
-* `d_∞(φ_P, T) = ‖Q T P‖²` (`CompletelyPositiveMap.normDefect_compression`).
+* $`d_2(\varphi_P, T) = n^{-1} \sum_i \|Q T e_i\|^2 = \|Q T P\|_{HS}^2 / \operatorname{Tr}(P)`
+  ({forward}`CompletelyPositiveMap.twoNormDefect_compression` and
+  {forward}`CompletelyPositiveMap.twoNormDefect_compression_eq_sq_hilbertSchmidtNorm`);
+* $`d_\infty(\varphi_P, T) = \|Q T P\|^2` ({forward}`CompletelyPositiveMap.normDefect_compression`).
 
-Since the commutator `PT - TP` splits into the off-diagonal blocks `P T Q` and `Q T P`, whose
+Since the commutator $`PT - TP` splits into the off-diagonal blocks $`P T Q` and $`Q T P`, whose
 Hilbert–Schmidt norms add in squares and whose operator norms combine by a maximum, this gives
 the identities of N. P. Brown's Lemma 2.1:
 
-* `‖PT - TP‖²_HS / Tr(P) = d₂(φ_P, T) + d₂(φ_P, T⋆)`
-  (`CompletelyPositiveMap.sq_hilbertSchmidtNorm_commutator_div_finrank`);
-* `‖PT - TP‖² = max (d_∞(φ_P, T)) (d_∞(φ_P, T⋆))`
-  (`CompletelyPositiveMap.sq_norm_commutator_eq_max`).
+* $`\|PT - TP\|_{HS}^2 / \operatorname{Tr}(P) = d_2(\varphi_P, T) + d_2(\varphi_P, T^\star)`
+  ({forward}`CompletelyPositiveMap.sq_hilbertSchmidtNorm_commutator_div_finrank`);
+* $`\|PT - TP\|^2 = \max(d_\infty(\varphi_P, T), d_\infty(\varphi_P, T^\star))`
+  ({forward}`CompletelyPositiveMap.sq_norm_commutator_eq_max`).
 
-Consequently, along a net of finite-dimensional subspaces `Kᵢ` whose projections `Pᵢ` almost
-commute with `T` in the normalized Hilbert–Schmidt norm, `‖PᵢT - TPᵢ‖_HS / ‖Pᵢ‖_HS → 0` (note
-`‖Pᵢ‖²_HS = Tr(Pᵢ)`), the operator `T` lies in the asymptotic 2-norm multiplicative domain
-`TauCeti.asymptoticTwoNormDomain` of the compressions `φ_{Pᵢ}`
-(`TauCeti.mem_asymptoticTwoNormDomain_compression`), so they are asymptotically multiplicative in
-2-norm against `T` on either side. As that domain is a C⋆-subalgebra, it suffices to check the
-condition on a generating set
-(`TauCeti.topologicalClosure_adjoin_le_asymptoticTwoNormDomain_compression`). In operator norm,
-projections with `‖PᵢT - TPᵢ‖ → 0` give the same conclusions for the asymptotic norm
-multiplicative domain (`TauCeti.mem_asymptoticNormDomain_compression`,
-`TauCeti.topologicalClosure_adjoin_le_asymptoticNormDomain_compression`). These are the
+Consequently, along a net of finite-dimensional subspaces $`K_i` whose projections $`P_i` almost
+commute with $`T` in the normalized Hilbert–Schmidt norm,
+$`\|P_i T - T P_i\|_{HS} / \|P_i\|_{HS} \to 0` (note $`\|P_i\|_{HS}^2 = \operatorname{Tr}(P_i)`),
+the operator $`T` lies in the asymptotic 2-norm multiplicative domain
+{name}`TauCeti.asymptoticTwoNormDomain` of the compressions $`\varphi_{P_i}`
+({forward}`TauCeti.mem_asymptoticTwoNormDomain_compression`), so they are asymptotically
+multiplicative in 2-norm against $`T` on either side. As that domain is a C⋆-subalgebra, it suffices
+to check the condition on a generating set
+({forward}`TauCeti.topologicalClosure_adjoin_le_asymptoticTwoNormDomain_compression`). In operator
+norm, projections with $`\|P_i T - T P_i\| \to 0` give the same conclusions for the asymptotic norm
+multiplicative domain ({forward}`TauCeti.mem_asymptoticNormDomain_compression`,
+{forward}`TauCeti.topologicalClosure_adjoin_le_asymptoticNormDomain_compression`). These are the
 compressions to Følner-type nets of projections.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), no. 865; [arXiv:math/0304009v2](https://arxiv.org/abs/math/0304009v2),
   Lemma 2.1 and the proof of Theorem 3.1.6.
 -/
@@ -74,9 +80,10 @@ namespace CompletelyPositiveMap
 variable {n : Type*} [Fintype n] {K : Submodule ℂ H} [K.HasOrthogonalProjection]
   (b : OrthonormalBasis n ℂ K) (T : H →L[ℂ] H)
 
-/-- **The defect of a compression is a Gram matrix.** For an orthonormal basis `(eᵢ)` of `K`,
-the entries of `φ(T⋆T) - φ(T)⋆φ(T)` for the compression `φ` by `(eᵢ)` are the inner products
-`⟪Q T eᵢ, Q T eⱼ⟫`, where `Q` is the projection onto `Kᗮ`. -/
+/-- *The defect of a compression is a Gram matrix.* For an orthonormal basis $`(e_i)` of {lean}`K`,
+the entries of $`\varphi(T^\star T) - \varphi(T)^\star \varphi(T)` for the compression $`\varphi` by
+$`(e_i)` are the inner products $`\langle Q T e_i, Q T e_j \rangle`, where $`Q` is the projection
+onto {lean}`Kᗮ`. -/
 theorem compression_star_mul_sub_star_mul_apply (i j : n) :
     (compression (fun k ↦ (b k : H)) (star T * T) -
         star (compression (fun k ↦ (b k : H)) T) * compression (fun k ↦ (b k : H)) T) i j =
@@ -94,8 +101,9 @@ theorem compression_star_mul_sub_star_mul_apply (i j : n) :
     compression_apply, hsum, hQ, mul_apply_eq_comp, star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_right]
 
-/-- **The 2-norm defect of a compression.** For an orthonormal basis `(eᵢ)` of `K` and the
-projection `Q` onto `Kᗮ`, `d₂(φ, T) = (dim K)⁻¹ Σᵢ ‖Q T eᵢ‖²` for the compression `φ` by `(eᵢ)`. -/
+/-- *The 2-norm defect of a compression.* For an orthonormal basis $`(e_i)` of {lean}`K` and the
+projection $`Q` onto {lean}`Kᗮ`, $`d_2(\varphi, T) = (\dim K)^{-1} \sum_i \|Q T e_i\|^2` for the
+compression $`\varphi` by $`(e_i)`. -/
 theorem twoNormDefect_compression :
     (compression (fun i ↦ (b i : H))).twoNormDefect T =
       (Module.finrank ℂ K : ℝ)⁻¹ * ∑ i, ‖Kᗮ.starProjection (T (b i))‖ ^ 2 := by
@@ -104,9 +112,9 @@ theorem twoNormDefect_compression :
   simp only [compression_star_mul_sub_star_mul_apply, inner_self_eq_norm_sq_to_K]
   simp [← Complex.ofReal_pow]
 
-/-- **The 2-norm defect of a compression in Hilbert–Schmidt form.** For the compression `φ` by an
-orthonormal basis of `K`, with `P` the projection onto `K` and `Q` the projection onto `Kᗮ`,
-`d₂(φ, T) = ‖Q T P‖²_HS / dim K`. -/
+/-- *The 2-norm defect of a compression in Hilbert–Schmidt form.* For the compression $`\varphi` by
+an orthonormal basis of {lean}`K`, with $`P` the projection onto {lean}`K` and $`Q` the projection
+onto {lean}`Kᗮ`, $`d_2(\varphi, T) = \|Q T P\|_{HS}^2 / \dim K`. -/
 theorem twoNormDefect_compression_eq_sq_hilbertSchmidtNorm :
     (compression (fun i ↦ (b i : H))).twoNormDefect T =
       (Kᗮ.starProjection * T * K.starProjection).hilbertSchmidtNorm ^ 2 /
@@ -116,8 +124,9 @@ theorem twoNormDefect_compression_eq_sq_hilbertSchmidtNorm :
     sq_hilbertSchmidtNorm_eq_sum _ b, div_eq_inv_mul]
   simp
 
-/-- **The norm defect of a compression.** For the compression `φ` by an orthonormal basis of `K`,
-with `P` the projection onto `K` and `Q` the projection onto `Kᗮ`, `d_∞(φ, T) = ‖Q T P‖²`. -/
+/-- *The norm defect of a compression.* For the compression $`\varphi` by an orthonormal basis of
+{lean}`K`, with $`P` the projection onto {lean}`K` and $`Q` the projection onto {lean}`Kᗮ`,
+$`d_\infty(\varphi, T) = \|Q T P\|^2`. -/
 theorem normDefect_compression :
     (compression (fun i ↦ (b i : H))).normDefect T =
       ‖Kᗮ.starProjection * T * K.starProjection‖ ^ 2 := by
@@ -147,9 +156,9 @@ theorem normDefect_compression :
   rw [normDefect_def, hdefect, ← CStarMatrix.norm_toEuclideanCLM, StarAlgEquiv.apply_symm_apply,
     norm_adjoint_comp_self, hWnorm, sq]
 
-/-- **Brown's commutator identity in 2-norm.** For the orthogonal projection `P` onto `K` and the
-compression `φ` by an orthonormal basis of `K`,
-`‖PT - TP‖²_HS / dim K = d₂(φ, T) + d₂(φ, T⋆)`. -/
+/-- *Brown's commutator identity in 2-norm.* For the orthogonal projection $`P` onto {lean}`K` and
+the compression $`\varphi` by an orthonormal basis of {lean}`K`,
+$`\|PT - TP\|_{HS}^2 / \dim K = d_2(\varphi, T) + d_2(\varphi, T^\star)`. -/
 theorem sq_hilbertSchmidtNorm_commutator_div_finrank :
     (K.starProjection * T - T * K.starProjection).hilbertSchmidtNorm ^ 2 /
         Module.finrank ℂ K =
@@ -160,9 +169,9 @@ theorem sq_hilbertSchmidtNorm_commutator_div_finrank :
     twoNormDefect_compression_eq_sq_hilbertSchmidtNorm,
     twoNormDefect_compression_eq_sq_hilbertSchmidtNorm, star_eq_adjoint]
 
-/-- **Brown's commutator identity in norm.** For the orthogonal projection `P` onto `K` and the
-compression `φ` by an orthonormal basis of `K`,
-`‖PT - TP‖² = max (d_∞(φ, T)) (d_∞(φ, T⋆))`. -/
+/-- *Brown's commutator identity in norm.* For the orthogonal projection $`P` onto {lean}`K` and the
+compression $`\varphi` by an orthonormal basis of {lean}`K`,
+$`\|PT - TP\|^2 = \max(d_\infty(\varphi, T), d_\infty(\varphi, T^\star))`. -/
 theorem sq_norm_commutator_eq_max :
     ‖K.starProjection * T - T * K.starProjection‖ ^ 2 =
       max ((compression (fun i ↦ (b i : H))).normDefect T)
@@ -182,9 +191,10 @@ variable {ι : Type*} {l : Filter ι} {n : ι → Type*} [∀ i, Fintype (n i)]
   {K : ι → Submodule ℂ H} [∀ i, (K i).HasOrthogonalProjection]
   (b : ∀ i, OrthonormalBasis (n i) ℂ (K i))
 
-/-- **Compressions to a Følner net in 2-norm.** If the projections `Pᵢ` onto `Kᵢ` satisfy
-`‖PᵢT - TPᵢ‖²_HS / dim Kᵢ → 0`, that is `‖PᵢT - TPᵢ‖_HS / ‖Pᵢ‖_HS → 0`, then `T` lies in the
-asymptotic 2-norm multiplicative domain of the compressions by orthonormal bases of the `Kᵢ`. -/
+/-- *Compressions to a Følner net in 2-norm.* If the projections $`P_i` onto $`K_i` satisfy
+$`\|P_i T - T P_i\|_{HS}^2 / \dim K_i \to 0`, that is
+$`\|P_i T - T P_i\|_{HS} / \|P_i\|_{HS} \to 0`, then {lean}`T` lies in the asymptotic 2-norm
+multiplicative domain of the compressions by orthonormal bases of the $`K_i`. -/
 theorem mem_asymptoticTwoNormDomain_compression {T : H →L[ℂ] H}
     (hT : Tendsto (fun i ↦ ((K i).starProjection * T - T * (K i).starProjection).hilbertSchmidtNorm
       ^ 2 / Module.finrank ℂ (K i)) l (𝓝 0)) :
@@ -201,9 +211,9 @@ theorem mem_asymptoticTwoNormDomain_compression {T : H →L[ℂ] H}
   exact ⟨squeeze_zero (fun i ↦ h0 i T) (fun i ↦ le_add_of_nonneg_right (h0 i _)) hsum,
     squeeze_zero (fun i ↦ h0 i _) (fun i ↦ le_add_of_nonneg_left (h0 i T)) hsum⟩
 
-/-- **Compressions to a Følner net in norm.** If the projections `Pᵢ` onto `Kᵢ` satisfy
-`‖PᵢT - TPᵢ‖ → 0`, then `T` lies in the asymptotic norm multiplicative domain of the compressions
-by orthonormal bases of the `Kᵢ`. -/
+/-- *Compressions to a Følner net in norm.* If the projections $`P_i` onto $`K_i` satisfy
+$`\|P_i T - T P_i\| \to 0`, then {lean}`T` lies in the asymptotic norm multiplicative domain of the
+compressions by orthonormal bases of the $`K_i`. -/
 theorem mem_asymptoticNormDomain_compression {T : H →L[ℂ] H}
     (hT : Tendsto (fun i ↦ ‖(K i).starProjection * T - T * (K i).starProjection‖) l (𝓝 0)) :
     T ∈ asymptoticNormDomain l (fun i ↦ compression (fun j ↦ (b i j : H)))
@@ -216,10 +226,12 @@ theorem mem_asymptoticNormDomain_compression {T : H →L[ℂ] H}
   exact ⟨squeeze_zero (fun i ↦ normDefect_nonneg _ _) (fun i ↦ le_max_left _ _) hmax,
     squeeze_zero (fun i ↦ normDefect_nonneg _ _) (fun i ↦ le_max_right _ _) hmax⟩
 
-/-- **Compressions to a Følner net are asymptotically multiplicative in 2-norm.** If
-`‖PᵢT - TPᵢ‖²_HS / dim Kᵢ → 0` for every `T` in a set `S`, then the C⋆-algebra generated by `S`
-lies in the asymptotic 2-norm multiplicative domain of the compressions by orthonormal bases of
-the `Kᵢ`: they are asymptotically multiplicative in 2-norm against each of its elements. -/
+/-- *Compressions to a Følner net are asymptotically multiplicative in 2-norm.* If
+$`\|P_i T - T P_i\|_{HS}^2 / \dim K_i \to 0` for every $`T` in a set {lean}`S`, then the C⋆-algebra
+generated by {lean}`S` lies in the asymptotic 2-norm multiplicative domain of the compressions by
+orthonormal bases of the $`K_i`: they are asymptotically multiplicative in 2-norm against each of
+its elements.
+-/
 theorem topologicalClosure_adjoin_le_asymptoticTwoNormDomain_compression
     {S : Set (H →L[ℂ] H)}
     (hS : ∀ T ∈ S, Tendsto (fun i ↦
@@ -233,9 +245,10 @@ theorem topologicalClosure_adjoin_le_asymptoticTwoNormDomain_compression
     (NonUnitalStarAlgebra.adjoin_le fun T hT ↦ mem_asymptoticTwoNormDomain_compression b (hS T hT))
     (isClosed_asymptoticTwoNormDomain _)
 
-/-- **Compressions to a Følner net are asymptotically multiplicative in norm.** If
-`‖PᵢT - TPᵢ‖ → 0` for every `T` in a set `S`, then the C⋆-algebra generated by `S` lies in the
-asymptotic norm multiplicative domain of the compressions by orthonormal bases of the `Kᵢ`. -/
+/-- *Compressions to a Følner net are asymptotically multiplicative in norm.* If
+$`\|P_i T - T P_i\| \to 0` for every $`T` in a set {lean}`S`, then the C⋆-algebra generated by
+{lean}`S` lies in the asymptotic norm multiplicative domain of the compressions by orthonormal bases
+of the $`K_i`. -/
 theorem topologicalClosure_adjoin_le_asymptoticNormDomain_compression {S : Set (H →L[ℂ] H)}
     (hS : ∀ T ∈ S,
       Tendsto (fun i ↦ ‖(K i).starProjection * T - T * (K i).starProjection‖) l (𝓝 0)) :

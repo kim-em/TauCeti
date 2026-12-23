@@ -8,42 +8,54 @@ module
 public import TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Basic
 public import TauCeti.Analysis.CStarAlgebra.GNS.VonNeumannAlgebra
 public import TauCeti.Analysis.InnerProductSpace.ConjOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating the GNS von Neumann algebra by the modular conjugation
 
-Let `f` be a tracial positive functional on a possibly nonunital C⋆-algebra `A`, with GNS
-representation `π`, right representation `πᵒᵖ`, `πᵒᵖ(bᵒᵖ)[c] = [c b]`, and modular conjugation
-`J`, `J [a] = [a⋆]`. Since `J` is conjugate linear, `x ↦ J x J` maps complex linear operators of
-the GNS space to complex linear operators; it is a conjugate-linear isometric equivalence of the
-operator algebra, `PositiveLinearMap.gnsConjOperator`, the case of `J` of the general conjugation
-`LinearIsometryEquiv.conjOperator`. It is involutive, unital, multiplicative and compatible with
-adjoints, and it exchanges the two representations: `J π(b) J = πᵒᵖ(b⋆ᵒᵖ)` and
-`J πᵒᵖ(bᵒᵖ) J = π(b⋆)`, so `πᵒᵖ(bᵒᵖ) = J π(b⋆) J`. Consequently `J M_f J ⊆ M_f'` for the GNS von
-Neumann algebra `M_f = π(A)''`: for `x ∈ M_f`, the operator `J x J` commutes with `π(a)` because
-`x` commutes with `J π(a) J = πᵒᵖ(a⋆ᵒᵖ)`, which lies in `M_f'`. For unital `A`, with GNS vector
-`Ω = [1]`, `J` acts on `M_f Ω` by `J x Ω = x⋆ Ω`: the vector functionals `x ↦ ⟪J u, x Ω⟫` and
-`x ↦ ⟪Ω, x u⟫` agree on `π(A)` by traciality, hence on `M_f`.
+Let $`f` be a tracial positive functional on a possibly nonunital C⋆-algebra $`A`, with GNS
+representation $`\pi`, right representation $`\pi^{\mathrm{op}}`,
+$`\pi^{\mathrm{op}}(b^{\mathrm{op}})[c] = [c b]`, and modular conjugation $`J`,
+$`J [a] = [a^{\star}]`. Since $`J` is conjugate linear, $`x \mapsto J x J` maps complex linear
+operators of the GNS space to complex linear operators; it is a conjugate-linear isometric
+equivalence of the operator algebra, {forward}`PositiveLinearMap.gnsConjOperator`, the case of $`J`
+of the general conjugation {name}`LinearIsometryEquiv.conjOperator`. It is involutive, unital,
+multiplicative and compatible with adjoints, and it exchanges the two representations:
+$`J \pi(b) J = \pi^{\mathrm{op}}((b^{\star})^{\mathrm{op}})` and
+$`J \pi^{\mathrm{op}}(b^{\mathrm{op}}) J = \pi(b^{\star})`, so
+$`\pi^{\mathrm{op}}(b^{\mathrm{op}}) = J \pi(b^{\star}) J`. Consequently $`J M_f J \subseteq M_f'`
+for the GNS von Neumann algebra $`M_f = \pi(A)''`: for $`x \in M_f`, the operator $`J x J` commutes
+with $`\pi(a)` because $`x` commutes with
+$`J \pi(a) J = \pi^{\mathrm{op}}((a^{\star})^{\mathrm{op}})`, which lies in $`M_f'`. For unital
+$`A`, with GNS vector $`\Omega = [1]`, $`J` acts on $`M_f \Omega` by
+$`J x \Omega = x^{\star} \Omega`: the vector functionals $`x \mapsto \langle J u, x \Omega \rangle`
+and $`x \mapsto \langle \Omega, x u \rangle` agree on $`\pi(A)` by traciality, hence on $`M_f`.
 
 ## Main definitions
 
-* `PositiveLinearMap.gnsConjOperator f hf`: the conjugate-linear isometric equivalence
-  `x ↦ J x J`.
+* {forward}`PositiveLinearMap.gnsConjOperator`, applied to $`f` and its traciality hypothesis:
+  the conjugate-linear isometric equivalence $`x \mapsto J x J`.
 
 ## Main results
 
-* `PositiveLinearMap.gnsConjOperator_gnsNonUnitalStarAlgHom`: `J π(b) J = πᵒᵖ(b⋆ᵒᵖ)`.
-* `PositiveLinearMap.gnsConjOperator_gnsRightNonUnitalStarAlgHom`: `J πᵒᵖ(bᵒᵖ) J = π(b⋆)`.
-* `PositiveLinearMap.gnsRightNonUnitalStarAlgHom_eq_gnsConjOperator`: `πᵒᵖ(bᵒᵖ) = J π(b⋆) J`.
-* `PositiveLinearMap.gnsConjOperator_mem_commutant`: `J M_f J ⊆ M_f'`.
-* `PositiveLinearMap.gnsConj_apply_apply_gnsVector_of_mem`: `J x Ω = x⋆ Ω` for `x ∈ M_f`.
-* `PositiveLinearMap.gnsConj_apply_apply_gnsVector_of_mem_commutant`: `J R Ω = R⋆ Ω` for
-  `R ∈ M_f'`.
-* `PositiveLinearMap.gnsConjOperator_mem_gnsVonNeumannAlgebra`: `J M_f' J ⊆ M_f`.
+* {forward}`PositiveLinearMap.gnsConjOperator_gnsNonUnitalStarAlgHom`:
+  $`J \pi(b) J = \pi^{\mathrm{op}}((b^{\star})^{\mathrm{op}})`.
+* {forward}`PositiveLinearMap.gnsConjOperator_gnsRightNonUnitalStarAlgHom`:
+  $`J \pi^{\mathrm{op}}(b^{\mathrm{op}}) J = \pi(b^{\star})`.
+* {forward}`PositiveLinearMap.gnsRightNonUnitalStarAlgHom_eq_gnsConjOperator`:
+  $`\pi^{\mathrm{op}}(b^{\mathrm{op}}) = J \pi(b^{\star}) J`.
+* {forward}`PositiveLinearMap.gnsConjOperator_mem_commutant`: $`J M_f J \subseteq M_f'`.
+* {forward}`PositiveLinearMap.gnsConj_apply_apply_gnsVector_of_mem`:
+  $`J x \Omega = x^{\star} \Omega` for $`x \in M_f`.
+* {forward}`PositiveLinearMap.gnsConj_apply_apply_gnsVector_of_mem_commutant`:
+  $`J R \Omega = R^{\star} \Omega` for $`R \in M_f'`.
+* {forward}`PositiveLinearMap.gnsConjOperator_mem_gnsVonNeumannAlgebra`: $`J M_f' J \subseteq M_f`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), Chapter 2, for the GNS representation of a tracial state.
 -/
 
@@ -57,54 +69,54 @@ namespace PositiveLinearMap
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   (f : A →ₚ[ℂ] ℂ) (hf : ∀ a b, f (a * b) = f (b * a))
 
-/-- The conjugation `x ↦ J x J` of operators of the GNS space of a tracial functional by the
-modular conjugation `J`, the general conjugation `LinearIsometryEquiv.conjOperator` of operators by
-a conjugate-linear isometric equivalence; each `J x J` is complex linear, `J` being conjugate
-linear. -/
+/-- The conjugation $`x \mapsto J x J` of operators of the GNS space of a tracial functional by the
+modular conjugation $`J`, the general conjugation {name}`LinearIsometryEquiv.conjOperator` of
+operators by a conjugate-linear isometric equivalence; each $`J x J` is complex linear, $`J` being
+conjugate linear. -/
 noncomputable def gnsConjOperator :
     (f.GNS →L[ℂ] f.GNS) ≃ₗᵢ⋆[ℂ] (f.GNS →L[ℂ] f.GNS) :=
   (gnsConj f hf).conjOperator
 
-/-- Defining formula for `PositiveLinearMap.gnsConjOperator`. -/
+/-- Defining formula for {name}`PositiveLinearMap.gnsConjOperator`. -/
 theorem gnsConjOperator_def : gnsConjOperator f hf = (gnsConj f hf).conjOperator :=
   (rfl)
 
-/-- The operator `J x J` acts by `y ↦ J (x (J y))`. -/
+/-- The operator $`J x J` acts by $`y \mapsto J(x(J(y)))`. -/
 @[simp]
 theorem gnsConjOperator_apply (x : f.GNS →L[ℂ] f.GNS) (y : f.GNS) :
     gnsConjOperator f hf x y = gnsConj f hf (x (gnsConj f hf y)) := by
   simp [gnsConjOperator, gnsConj_symm]
 
-/-- Conjugation by `J` is its own inverse. -/
+/-- Conjugation by $`J` is its own inverse. -/
 @[simp]
 theorem gnsConjOperator_symm : (gnsConjOperator f hf).symm = gnsConjOperator f hf := by
   rw [gnsConjOperator, LinearIsometryEquiv.conjOperator_symm, gnsConj_symm]
 
-/-- Conjugation by `J` is an involution. -/
+/-- Conjugation by $`J` is an involution. -/
 @[simp]
 theorem gnsConjOperator_gnsConjOperator (x : f.GNS →L[ℂ] f.GNS) :
     gnsConjOperator f hf (gnsConjOperator f hf x) = x := by
   simpa only [gnsConjOperator_symm] using (gnsConjOperator f hf).symm_apply_apply x
 
-/-- Conjugation by `J` fixes the identity operator. -/
+/-- Conjugation by $`J` fixes the identity operator. -/
 @[simp]
 theorem gnsConjOperator_one : gnsConjOperator f hf 1 = 1 :=
   (gnsConj f hf).conjOperator_one
 
-/-- Conjugation by `J` is multiplicative. -/
+/-- Conjugation by $`J` is multiplicative. -/
 @[simp]
 theorem gnsConjOperator_mul (x y : f.GNS →L[ℂ] f.GNS) :
     gnsConjOperator f hf (x * y) = gnsConjOperator f hf x * gnsConjOperator f hf y :=
   (gnsConj f hf).conjOperator_mul x y
 
-/-- Conjugation by `J` commutes with adjoints: `J x⋆ J = (J x J)⋆`. -/
+/-- Conjugation by $`J` commutes with adjoints: $`J x^{\star} J = (J x J)^{\star}`. -/
 @[simp]
 theorem gnsConjOperator_star (x : f.GNS →L[ℂ] f.GNS) :
     gnsConjOperator f hf (star x) = star (gnsConjOperator f hf x) :=
   (gnsConj f hf).conjOperator_star x
 
 /-- Conjugating the GNS representation by the modular conjugation gives the right
-representation: `J π(b) J = πᵒᵖ(b⋆ᵒᵖ)`. -/
+representation: $`J \pi(b) J = \pi^{\mathrm{op}}((b^{\star})^{\mathrm{op}})`. -/
 @[simp]
 theorem gnsConjOperator_gnsNonUnitalStarAlgHom (b : A) :
     gnsConjOperator f hf (f.gnsNonUnitalStarAlgHom b) =
@@ -116,7 +128,7 @@ theorem gnsConjOperator_gnsNonUnitalStarAlgHom (b : A) :
     rightMulMapPreGNS_apply]
 
 /-- Conjugating the right representation by the modular conjugation gives the GNS
-representation: `J πᵒᵖ(bᵒᵖ) J = π(b⋆)`. -/
+representation: $`J \pi^{\mathrm{op}}(b^{\mathrm{op}}) J = \pi(b^{\star})`. -/
 @[simp]
 theorem gnsConjOperator_gnsRightNonUnitalStarAlgHom (b : Aᵐᵒᵖ) :
     gnsConjOperator f hf (f.gnsRightNonUnitalStarAlgHom hf b) =
@@ -125,14 +137,15 @@ theorem gnsConjOperator_gnsRightNonUnitalStarAlgHom (b : Aᵐᵒᵖ) :
     gnsConjOperator_gnsNonUnitalStarAlgHom, star_star, op_unop]
 
 /-- The right representation is the conjugate of the GNS representation by the modular
-conjugation: `πᵒᵖ(bᵒᵖ) = J π(b⋆) J`. -/
+conjugation: $`\pi^{\mathrm{op}}(b^{\mathrm{op}}) = J \pi(b^{\star}) J`. -/
 theorem gnsRightNonUnitalStarAlgHom_eq_gnsConjOperator (b : A) :
     f.gnsRightNonUnitalStarAlgHom hf (op b) =
       gnsConjOperator f hf (f.gnsNonUnitalStarAlgHom (star b)) := by
   rw [gnsConjOperator_gnsNonUnitalStarAlgHom, star_star]
 
-/-- **`J M_f J ⊆ M_f'`.** Conjugating an element of the GNS von Neumann algebra `M_f = π(A)''` of a
-tracial functional by the modular conjugation gives an element of its commutant. -/
+/-- *$`J M_f J \subseteq M_f'`.* Conjugating an element of the GNS von Neumann algebra
+$`M_f = \pi(A)''` of a tracial functional by the modular conjugation gives an element of its
+commutant. -/
 theorem gnsConjOperator_mem_commutant {x : f.GNS →L[ℂ] f.GNS}
     (hx : x ∈ f.gnsVonNeumannAlgebra) :
     gnsConjOperator f hf x ∈ f.gnsVonNeumannAlgebra.commutant := by
@@ -152,8 +165,9 @@ section Unital
 variable {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   (g : B →ₚ[ℂ] ℂ) (hg : ∀ a b, g (a * b) = g (b * a))
 
-/-- **`J x Ω = x⋆ Ω` on the GNS von Neumann algebra.** For a tracial positive functional on a
-unital C⋆-algebra and `x ∈ M_g`, the modular conjugation sends `x Ω` to `x⋆ Ω`. -/
+/-- *$`J x \Omega = x^{\star} \Omega` on the GNS von Neumann algebra.* For a tracial positive
+functional on a unital C⋆-algebra and $`x \in M_g`, the modular conjugation sends $`x \Omega` to
+$`x^{\star} \Omega`. -/
 theorem gnsConj_apply_apply_gnsVector_of_mem {x : g.GNS →L[ℂ] g.GNS}
     (hx : x ∈ g.gnsVonNeumannAlgebra) :
     gnsConj g hg (x g.gnsVector) = star x g.gnsVector := by
@@ -182,8 +196,9 @@ theorem gnsConj_apply_apply_gnsVector_of_mem {x : g.GNS →L[ℂ] g.GNS}
         rw [inner_gnsConj_gnsConj, inner_conj_symm]
     _ = inner ℂ (x u) g.gnsVector := by rw [h, inner_conj_symm]
 
-/-- **`J R Ω = R⋆ Ω` on the GNS commutant.** For a tracial positive functional on a unital
-C⋆-algebra and `R ∈ M_g'`, the modular conjugation sends `R Ω` to `R⋆ Ω`. -/
+/-- *$`J R \Omega = R^{\star} \Omega` on the GNS commutant.* For a tracial positive functional on a
+unital C⋆-algebra and $`R \in M_g'`, the modular conjugation sends $`R \Omega` to
+$`R^{\star} \Omega`. -/
 theorem gnsConj_apply_apply_gnsVector_of_mem_commutant {R : g.GNS →L[ℂ] g.GNS}
     (hR : R ∈ g.gnsVonNeumannAlgebra.commutant) :
     gnsConj g hg (R g.gnsVector) = star R g.gnsVector := by
@@ -205,8 +220,8 @@ theorem gnsConj_apply_apply_gnsVector_of_mem_commutant {R : g.GNS →L[ℂ] g.GN
           ContinuousLinearMap.adjoint_inner_right]
         simp [ρ, toGNS_apply, gnsVector_def]
 
-/-- **`J M_g' J ⊆ M_g`.** Conjugating an operator in the commutant `M_g'` of a tracial positive
-functional on a unital C⋆-algebra by the modular conjugation gives an element of `M_g`. -/
+/-- *$`J M_g' J \subseteq M_g`.* Conjugating an operator in the commutant $`M_g'` of a tracial
+positive functional on a unital C⋆-algebra by the modular conjugation gives an element of $`M_g`. -/
 theorem gnsConjOperator_mem_gnsVonNeumannAlgebra {R : g.GNS →L[ℂ] g.GNS}
     (hR : R ∈ g.gnsVonNeumannAlgebra.commutant) :
     gnsConjOperator g hg R ∈ g.gnsVonNeumannAlgebra := by

@@ -9,23 +9,26 @@ public import Mathlib.Algebra.Order.Star.Prod
 public import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
+set_option doc.verso true
+
 /-!
 # C⋆-conditional expectations
 
-A conditional expectation onto a unital inclusion `ι : B →⋆ₐ[ℂ] A` is a unital positive
-complex-linear map `E : A → B` satisfying the left and right `B`-module identities. The
-inclusion is a parameter, so the same interface applies to concrete subalgebras and to abstract
-factor embeddings. The identities imply that `E` retracts `ι`, hence that `ι` is injective.
+A conditional expectation onto a unital inclusion $`\iota` of $`B` into $`A`, a {name}`StarAlgHom`
+over $`\mathbb{C}`, is a unital positive complex-linear map $`E : A \to B` satisfying the left and
+right $`B`-module identities. The inclusion is a parameter, so the same interface applies to
+concrete subalgebras and to abstract factor embeddings. The identities imply that $`E` retracts
+$`\iota`, hence that $`\iota` is injective.
 
 The centered-square identity gives the Schwarz inequality and contractivity. We also establish
-positivity of the `B`-valued quadratic forms of the Gram matrices `E (aᵢ* aⱼ)`, and of their
+positivity of the $`B`-valued quadratic forms of the Gram matrices $`E (a_i^* a_j)`, and of their
 centered versions. These are the positivity identities used to construct expectation-GNS
 modules. No faithfulness or trace is assumed.
 
 ## References
 
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Chapter 2.
-* D. V. Voiculescu, K. J. Dykema, A. Nica, *Free Random Variables*, §3.8.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Chapter 2.
+* D. V. Voiculescu, K. J. Dykema, A. Nica, _Free Random Variables_, §3.8.
 -/
 
 public section
@@ -39,7 +42,7 @@ namespace TauCeti
 variable {A B : Type*} [CStarAlgebra A] [PartialOrder A]
   [CStarAlgebra B] [PartialOrder B]
 
-/-- A unital positive `B`-bimodule retraction of a unital inclusion `ι : B →⋆ₐ[ℂ] A`.
+/-- A unital positive {lean}`B`-bimodule retraction of a unital inclusion {lean}`ι : B →⋆ₐ[ℂ] A`.
 The retraction property follows from unitality and either module identity. -/
 structure CStarConditionalExpectation (ι : B →⋆ₐ[ℂ] A)
     [StarOrderedRing A] [StarOrderedRing B] extends A →ₚ[ℂ] B where
@@ -192,14 +195,14 @@ theorem norm_eq_one [Nontrivial B] (E : CStarConditionalExpectation ι) :
     have : Nontrivial A := E.inclusion_injective.nontrivial
     simpa using h
 
-/-- Positivity of all `B`-valued quadratic forms of the matrix `E (aᵢ* aⱼ)`. -/
+/-- Positivity of all {lean}`B`-valued quadratic forms of the matrix $`E (a_i^* a_j)`. -/
 theorem sum_star_mul_map_mul_nonneg (E : CStarConditionalExpectation ι) {κ : Type*}
     (s : Finset κ) (a : κ → A) (b : κ → B) :
     0 ≤ ∑ i ∈ s, ∑ j ∈ s, star (b i) * E (star (a i) * a j) * b j := by
   rw [E.sum_star_mul_map_mul]
   exact map_nonneg E (star_mul_self_nonneg _)
 
-/-- The centered Gram matrix also has positive `B`-valued quadratic forms. This is the
+/-- The centered Gram matrix also has positive {lean}`B`-valued quadratic forms. This is the
 positivity of the covariance remaining after projection onto the target algebra. -/
 theorem sum_star_mul_covariance_mul_nonneg (E : CStarConditionalExpectation ι) {κ : Type*}
     (s : Finset κ) (a : κ → A) (b : κ → B) :

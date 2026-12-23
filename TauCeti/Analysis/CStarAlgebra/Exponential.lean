@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint and images of an exponential unitary
 
-Let `A` be a complete normed complex algebra with a continuous star structure and `h` a
-self-adjoint element of `A`. The adjoint of the unitary `selfAdjoint.expUnitary h` is
-`expUnitary (-h)`, `selfAdjoint.star_expUnitary`, whose underlying element is `exp (-(I • h))`.
-A continuous unital star algebra homomorphism `φ` sends `expUnitary h` to `expUnitary (φ h)`,
-`selfAdjoint.map_expUnitary`.
+Let $`A` be a complete normed complex algebra with a continuous star structure and $`h` a
+self-adjoint element of $`A`. The adjoint of the unitary {name}`selfAdjoint.expUnitary` of $`h` is
+$`\operatorname{expUnitary}(-h)`, {forward}`selfAdjoint.star_expUnitary`, whose underlying element
+is $`\exp (-(I \cdot h))`. A continuous unital star algebra homomorphism $`\varphi` sends
+$`\operatorname{expUnitary}(h)` to $`\operatorname{expUnitary}(\varphi(h))`,
+{forward}`selfAdjoint.map_expUnitary`.
 
 ## Main declarations
 
-* `selfAdjoint.star_expUnitary`: the adjoint of `expUnitary`.
-* `selfAdjoint.map_expUnitary`: continuous unital star algebra homomorphisms commute with
-  `expUnitary`.
+* {forward}`selfAdjoint.star_expUnitary`: the adjoint of {name}`selfAdjoint.expUnitary`.
+* {forward}`selfAdjoint.map_expUnitary`: continuous unital star algebra homomorphisms commute with
+  {name}`selfAdjoint.expUnitary`.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*, second edition,
-Section 2.5.3, for the one-parameter group `t ↦ exp (ith)` of a self-adjoint element.
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_, second edition,
+Section 2.5.3, for the one-parameter group $`t \mapsto \exp(ith)` of a self-adjoint element.
 -/
 
 public section
@@ -37,14 +41,14 @@ namespace selfAdjoint
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [StarRing A] [ContinuousStar A]
   [CompleteSpace A] [StarModule ℂ A]
 
-/-- The adjoint of `expUnitary` is `expUnitary` of the negative. -/
+/-- The adjoint of {name}`expUnitary` is {name}`expUnitary` of the negative. -/
 @[simp]
 theorem star_expUnitary (b : selfAdjoint A) : star (expUnitary b) = expUnitary (-b) := by
   rw [Unitary.star_eq_inv, inv_eq_of_mul_eq_one_right]
   rw [← Commute.expUnitary_add (Commute.refl (b : A)).neg_right, add_neg_cancel, expUnitary_zero]
 
 /-- A continuous unital star algebra homomorphism commutes with exponential unitaries:
-`φ (exp (i h)) = exp (i φ(h))`. -/
+$`\varphi(\exp(i h)) = \exp(i \varphi(h))`. -/
 theorem map_expUnitary {B F : Type*} [NormedRing B] [NormedAlgebra ℂ B] [StarRing B]
     [ContinuousStar B] [CompleteSpace B] [StarModule ℂ B] [FunLike F A B] [AlgHomClass F ℂ A B]
     [StarHomClass F A B] [ContinuousMapClass F A B] (φ : F) (h : selfAdjoint A) :

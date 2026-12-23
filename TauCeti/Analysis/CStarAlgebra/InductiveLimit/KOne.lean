@@ -12,56 +12,62 @@ import TauCeti.Analysis.Matrix.GeneralLinearGroup.StableComponent
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Analysis.Normed.Algebra.Unitization.Continuity
 import TauCeti.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of `K₁` along C⋆-inductive limits
+# Continuity of $`K_1` along C⋆-inductive limits
 
-Let `(A i, f i j)` be a directed system of C⋆-algebras, possibly without unit and with connecting
-maps that need not be injective, and `L = CStarInductiveLimit A f` its C⋆-inductive limit with
-canonical maps `of i : A i → L`. The stable component group `π₀GL_∞(L⁺)` of the unitization, which
-is the nonunital `K₁(L)` (`TauCeti.UnitizationKOne.eq_top`), is the colimit of those of the
-stages:
+Let $`(A(i), f(i, j))` be a directed system of C⋆-algebras, possibly without unit and with
+connecting maps that need not be injective, and $`L` =
+{name (full := TauCeti.CStarInductiveLimit)}`CStarInductiveLimit` $`A` $`f` its C⋆-inductive limit
+with canonical maps $`of i : A i \to L`. The stable component group
+$`\pi_0\operatorname{GL}_{\infty}(L^+)` of the unitization, which is the nonunital $`K_1(L)`
+({name}`TauCeti.UnitizationKOne.eq_top`), is the colimit of those of the stages:
 
-* every invertible matrix over `L⁺` has the class of the image of an invertible matrix over some
-  `(A i)⁺` (`TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_of_eq`);
-* an invertible matrix over `(A i)⁺` whose image has trivial class over `L⁺` already has trivial
-  class over some later `(A j)⁺`
-  (`TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_f_eq_one_of_map_of_eq_one`).
+* every invertible matrix over $`L^+` has the class of the image of an invertible matrix over some
+  $`(A i)^+` ({forward}`TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_of_eq`);
+* an invertible matrix over $`(A i)^+` whose image has trivial class over $`L^+` already has trivial
+  class over some later $`(A j)^+`
+  ({forward}`TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_f_eq_one_of_map_of_eq_one`).
 
-The same statements for `TauCeti.UnitizationKOne` are
-`TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_of_eq` and
-`TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_f_eq_one_of_map_of_eq_one`. The maps
-induced by the canonical maps are compatible with those induced by the connecting maps, on
-matrices, invertible matrices, `π₀GL_∞` and `TauCeti.UnitizationKOne`
-(`TauCeti.CStarInductiveLimit.unitizationKOne_map_of_map_f` and its companions).
+The same statements for {name}`TauCeti.UnitizationKOne` are
+{forward}`TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_of_eq` and
+{forward}`TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_f_eq_one_of_map_of_eq_one`. The
+maps induced by the canonical maps are compatible with those induced by the connecting maps, on
+matrices, invertible matrices, $`\pi_0\operatorname{GL}_{\infty}` and
+{name}`TauCeti.UnitizationKOne` ({forward}`TauCeti.CStarInductiveLimit.unitizationKOne_map_of_map_f`
+and its companions).
 
-The proofs perturb, for the `L∞` operator norm on matrices. Every element of `L` is approximated
-by images of elements of a stage, and an element of `(A i)⁺` whose image in `L⁺` is small has small
-images in the later stages (`TauCeti.CStarInductiveLimit.norm_of`), since its scalar part is
-bounded by the norm of its image. For the surjectivity, an invertible `u` and its inverse are
-approximated by images of matrices `x`, `y` over a stage; in a later stage `x y` and `y x` are
-within `1` of the identity, so `x` is invertible there, and its image is within `‖u⁻¹‖⁻¹` of `u`,
-hence in the component of `u`. For the injectivity, an invertible matrix in the identity component
-over `L⁺` is a finite product of exponentials; approximating the exponents from a stage gives a
-matrix `w` in the identity component of that stage whose image is close to the given one, and the
-quotient becomes within `1` of the identity in a later stage.
+The proofs perturb, for the $`L^\infty` operator norm on matrices. Every element of $`L` is
+approximated by images of elements of a stage, and an element of $`(A i)^+` whose image in $`L^+` is
+small has small images in the later stages ({name}`TauCeti.CStarInductiveLimit.norm_of`), since its
+scalar part is bounded by the norm of its image. For the surjectivity, an invertible $`u` and its
+inverse are approximated by images of matrices $`x`, $`y` over a stage; in a later stage $`x y` and
+$`y x` are within $`1` of the identity, so $`x` is invertible there, and its image is within
+$`\|u^{-1}\|^{-1}` of $`u`, hence in the component of $`u`. For the injectivity, an invertible
+matrix in the identity component over $`L^+` is a finite product of exponentials; approximating the
+exponents from a stage gives a matrix $`w` in the identity component of that stage whose image is
+close to the given one, and the quotient becomes within $`1` of the identity in a later stage.
 
 ## Main definitions
 
-* `TauCeti.CStarInductiveLimit.unitizedOf`, `TauCeti.CStarInductiveLimit.unitizedF`: the canonical
-  and connecting maps on unitizations, as ring homomorphisms.
+* {forward}`TauCeti.CStarInductiveLimit.unitizedOf`,
+  {forward}`TauCeti.CStarInductiveLimit.unitizedF`: the canonical and connecting maps on
+  unitizations, as ring homomorphisms.
 
 ## Main statements
 
-* `TauCeti.CStarInductiveLimit.exists_mk_units_map_unitizedOf_eq`
-* `TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_of_eq`
-* `TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_f_eq_one_of_map_of_eq_one`
-* `TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_of_eq`
-* `TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_f_eq_one_of_map_of_eq_one`
+* {forward}`TauCeti.CStarInductiveLimit.exists_mk_units_map_unitizedOf_eq`
+* {forward}`TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_of_eq`
+* {forward}`TauCeti.CStarInductiveLimit.exists_stableComponentGroup_map_f_eq_one_of_map_of_eq_one`
+* {forward}`TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_of_eq`
+* {forward}`TauCeti.CStarInductiveLimit.exists_unitizationKOne_map_f_eq_one_of_map_of_eq_one`
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   8.1.5.
 -/
 
@@ -84,12 +90,12 @@ variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι] {A : ι �
 /-! ### Unitized canonical and connecting maps -/
 
 variable (A f) in
-/-- The canonical map `(A i)⁺ → L⁺` on unitizations, as a ring homomorphism. -/
+/-- The canonical map $`(A i)^+ \to L^+` on unitizations, as a ring homomorphism. -/
 def unitizedOf (i : ι) : Unitization ℂ (A i) →+* Unitization ℂ (CStarInductiveLimit A f) :=
   (Unitization.starMap (of A f i) : Unitization ℂ (A i) →⋆ₐ[ℂ] _)
 
 variable (A f) in
-/-- The connecting map `(A i)⁺ → (A j)⁺` on unitizations, as a ring homomorphism. -/
+/-- The connecting map $`(A i)^+ \to (A j)^+` on unitizations, as a ring homomorphism. -/
 def unitizedF {i j : ι} (h : i ≤ j) : Unitization ℂ (A i) →+* Unitization ℂ (A j) :=
   (Unitization.starMap (NonUnitalStarAlgHom.ofClass (f i j h)) : Unitization ℂ (A i) →⋆ₐ[ℂ] _)
 
@@ -215,8 +221,8 @@ theorem units_map_unitizedF_units_map_unitizedF {i j l : ι} (hij : i ≤ j) (hj
 
 end Compatibility
 
-/-- The maps induced on `π₀GL_∞` of the unitizations by the canonical maps are compatible with the
-connecting maps. -/
+/-- The maps induced on $`\pi_0\operatorname{GL}_{\infty}` of the unitizations by the canonical maps
+are compatible with the connecting maps. -/
 theorem stableComponentGroup_map_unitizedOf_map_unitizedF {i j : ι} (hij : i ≤ j)
     (y : StableComponentGroup (Unitization ℂ (A i))) :
     StableComponentGroup.map (unitizedOf A f j) (continuous_unitizedOf j)
@@ -225,7 +231,8 @@ theorem stableComponentGroup_map_unitizedOf_map_unitizedF {i j : ι} (hij : i �
   simp
 
 omit [IsDirectedOrder ι] [Nonempty ι] in
-/-- The maps induced on `π₀GL_∞` of the unitizations by the connecting maps compose. -/
+/-- The maps induced on $`\pi_0\operatorname{GL}_{\infty}` of the unitizations by the connecting
+maps compose. -/
 theorem stableComponentGroup_map_unitizedF_map_unitizedF {i j l : ι} (hij : i ≤ j) (hjl : j ≤ l)
     (y : StableComponentGroup (Unitization ℂ (A i))) :
     StableComponentGroup.map (unitizedF A f hjl) (continuous_unitizedF hjl)
@@ -234,7 +241,7 @@ theorem stableComponentGroup_map_unitizedF_map_unitizedF {i j l : ι} (hij : i �
   simp
 
 open NonUnitalStarAlgHom (ofClass) in
-/-- The maps induced on `K₁` by the canonical maps are compatible with the connecting maps. -/
+/-- The maps induced on $`K_1` by the canonical maps are compatible with the connecting maps. -/
 @[simp]
 theorem unitizationKOne_map_of_map_f {i j : ι} (hij : i ≤ j) (y : UnitizationKOne ℂ (A i)) :
     UnitizationKOne.map (of A f j) (UnitizationKOne.map (ofClass (f i j hij)) y) =
@@ -245,7 +252,7 @@ theorem unitizationKOne_map_of_map_f {i j : ι} (hij : i ≤ j) (y : Unitization
 
 omit [IsDirectedOrder ι] [Nonempty ι] in
 open NonUnitalStarAlgHom (ofClass) in
-/-- The maps induced on `K₁` by the connecting maps compose. -/
+/-- The maps induced on $`K_1` by the connecting maps compose. -/
 @[simp]
 theorem unitizationKOne_map_f_map_f {i j l : ι} (hij : i ≤ j) (hjl : j ≤ l)
     (y : UnitizationKOne ℂ (A i)) :
@@ -257,8 +264,8 @@ theorem unitizationKOne_map_f_map_f {i j l : ι} (hij : i ≤ j) (hjl : j ≤ l)
 
 /-! ### Estimates -/
 
-/-- If finitely many elements of `(A i)⁺` have images of norm `< δ` in `L⁺`, their images in some
-later stage all have norm `< 3 δ`. -/
+/-- If finitely many elements of $`(A i)^+` have images of norm $`< \delta` in $`L^+`, their images
+in some later stage all have norm $`< 3 \delta`. -/
 private theorem exists_forall_norm_unitizedF_lt {β : Type*} [Finite β] {i : ι}
     (z : β → Unitization ℂ (A i)) {δ : ℝ} (h : ∀ b, ‖unitizedOf A f i (z b)‖ < δ) :
     ∃ j, ∃ hij : i ≤ j, ∀ b, ‖unitizedF A f hij (z b)‖ < 3 * δ := by
@@ -282,8 +289,8 @@ private theorem exists_forall_norm_unitizedF_lt {β : Type*} [Finite β] {i : ι
     _ < 3 * δ := by linarith [h b, hfst b, hj b]
 
 open scoped Matrix.Norms.Operator in
-/-- If finitely many matrices over `(A i)⁺` have images of norm `< δ` over `L⁺`, their images over
-some later stage all have norm at most `3 k δ`. -/
+/-- If finitely many matrices over $`(A i)^+` have images of norm $`< \delta` over $`L^+`, their
+images over some later stage all have norm at most $`3 k \delta`. -/
 private theorem exists_forall_norm_mapMatrix_unitizedF_le {β : Type*} [Finite β] {k : ℕ}
     {i : ι} (M : β → Matrix (Fin k) (Fin k) (Unitization ℂ (A i))) {δ : ℝ}
     (h : ∀ b, ‖(unitizedOf A f i).mapMatrix (M b)‖ < δ) :
@@ -299,7 +306,7 @@ private theorem exists_forall_norm_mapMatrix_unitizedF_le {β : Type*} [Finite �
   simpa only [Fintype.card_fin] using linfty_opNorm_le_card_mul_of_norm_apply_le
     (A := (unitizedF A f hij).mapMatrix (M b)) hδ fun a c ↦ (hj (b, a, c)).le
 
-/-- The entries of the difference between the image of a lift of `M` and `M`. -/
+/-- The entries of the difference between the image of a lift of {lean}`M` and {lean}`M`. -/
 private theorem mapMatrix_unitizedOf_lift_sub_apply {k : ℕ} {j : ι}
     (M : Matrix (Fin k) (Fin k) (Unitization ℂ (CStarInductiveLimit A f)))
     (a : Fin k → Fin k → A j) (r s : Fin k) :
@@ -312,8 +319,9 @@ private theorem mapMatrix_unitizedOf_lift_sub_apply {k : ℕ} {j : ι}
   ext <;> simp
 
 open scoped Matrix.Norms.Operator in
-/-- **Uniform approximation of matrices.** Finitely many matrices over `L⁺` are within `k ε` of
-images of matrices over a common stage `(A j)⁺`, with `j` above any given index. -/
+/-- *Uniform approximation of matrices.* Finitely many matrices over $`L^+` are within
+$`k \varepsilon` of images of matrices over a common stage $`(A j)^+`, with $`j` above any given
+index. -/
 private theorem exists_forall_norm_mapMatrix_unitizedOf_sub_le {β : Type*} [Finite β] {k : ℕ}
     (M : β → Matrix (Fin k) (Fin k) (Unitization ℂ (CStarInductiveLimit A f))) (i₀ : ι) {ε : ℝ}
     (hε : 0 < ε) :
@@ -336,8 +344,8 @@ private theorem nat_mul_three_mul_lt_one (k : ℕ) : (k : ℝ) * (3 * (1 / (3 * 
   linarith
 
 open scoped Matrix.Norms.Operator in
-/-- **Invertibility in a later stage.** If the images over `L⁺` of `x y - 1` and `y x - 1` are
-small, then `x` becomes invertible over some later stage. -/
+/-- *Invertibility in a later stage.* If the images over $`L^+` of $`x y - 1` and $`y x - 1` are
+small, then $`x` becomes invertible over some later stage. -/
 private theorem exists_isUnit_mapMatrix_unitizedF {k : ℕ} {i : ι}
     {X Y : Matrix (Fin k) (Fin k) (Unitization ℂ (A i))}
     (hXY : ‖(unitizedOf A f i).mapMatrix (X * Y - 1)‖ < 1 / (3 * (k + 1)))
@@ -358,9 +366,9 @@ private theorem exists_isUnit_mapMatrix_unitizedF {k : ℕ} {i : ι}
 /-! ### Surjectivity -/
 
 open scoped Matrix.Norms.Operator in
-/-- **Every invertible matrix over `L⁺` comes from a stage up to the identity component.** For an
-invertible matrix `u` over `L⁺` there is an invertible matrix `v` over some `(A i)⁺` whose image
-has the class of `u` in `π₀GL_∞(L⁺)`. -/
+/-- *Every invertible matrix over $`L^+` comes from a stage up to the identity component.* For an
+invertible matrix {lean}`u` over $`L^+` there is an invertible matrix $`v` over some $`(A i)^+`
+whose image has the class of {lean}`u` in $`\pi_0\operatorname{GL}_{\infty}(L^+)`. -/
 theorem exists_mk_units_map_unitizedOf_eq (n : ℕ)
     (u : GL (Fin n) (Unitization ℂ (CStarInductiveLimit A f))) :
     ∃ i, ∃ v : GL (Fin n) (Unitization ℂ (A i)),
@@ -409,7 +417,7 @@ theorem exists_mk_units_map_unitizedOf_eq (n : ℕ)
   rw [map_mul, map_inv, inv_mul_eq_one] at this
   exact this.symm
 
-/-- **Every class of `π₀GL_∞(L⁺)` comes from a stage.** -/
+/-- *Every class of $`\pi_0\operatorname{GL}_{\infty}(L^+)` comes from a stage.* -/
 theorem exists_stableComponentGroup_map_of_eq
     (x : StableComponentGroup (Unitization ℂ (CStarInductiveLimit A f))) :
     ∃ i, ∃ y : StableComponentGroup (Unitization ℂ (A i)),
@@ -425,9 +433,9 @@ section Injectivity
 attribute [local instance] normedAlgebraRatOfReal
 
 open scoped Matrix.Norms.Operator in
-/-- **The identity component over `L⁺` is approximated from the stages.** Every neighbourhood of an
-invertible matrix in the identity component over `L⁺` contains the image of an invertible matrix in
-the identity component over some stage `(A j)⁺`, with `j` above any given index. -/
+/-- *The identity component over $`L^+` is approximated from the stages.* Every neighbourhood of an
+invertible matrix in the identity component over $`L^+` contains the image of an invertible matrix
+in the identity component over some stage $`(A j)^+`, with $`j` above any given index. -/
 private theorem exists_units_map_unitizedOf_mem_of_mem_connectedComponentOfOne {k : ℕ}
     {G : GL (Fin k) (Unitization ℂ (CStarInductiveLimit A f))}
     (hG : G ∈ Subgroup.connectedComponentOfOne _)
@@ -477,8 +485,8 @@ private theorem exists_units_map_unitizedOf_mem_of_mem_connectedComponentOfOne {
     exact hball hmem
 
 open scoped Matrix.Norms.Operator in
-/-- **Triviality descends to a stage.** An invertible matrix over `(A i)⁺` whose image lies in the
-identity component over `L⁺` lies in the identity component over some later stage. -/
+/-- *Triviality descends to a stage.* An invertible matrix over $`(A i)^+` whose image lies in the
+identity component over $`L^+` lies in the identity component over some later stage. -/
 private theorem exists_units_map_unitizedF_mem_connectedComponentOfOne {k : ℕ} {i : ι}
     (g : GL (Fin k) (Unitization ℂ (A i)))
     (hg : Units.map (unitizedOf A f i).mapMatrix.toMonoidHom g ∈
@@ -530,7 +538,7 @@ private theorem exists_units_map_unitizedF_mem_connectedComponentOfOne {k : ℕ}
   rw [e]
   exact mul_mem hw' (inv_mem hz')
 
-/-- **A class trivial in the limit is trivial in a stage.** -/
+/-- *A class trivial in the limit is trivial in a stage.* -/
 theorem exists_stableComponentGroup_map_f_eq_one_of_map_of_eq_one {i : ι}
     {y : StableComponentGroup (Unitization ℂ (A i))}
     (h : StableComponentGroup.map (unitizedOf A f i) (continuous_unitizedOf i) y = 1) :
@@ -547,16 +555,16 @@ theorem exists_stableComponentGroup_map_f_eq_one_of_map_of_eq_one {i : ι}
 
 end Injectivity
 
-/-! ### Nonunital `K₁` -/
+/-! ### Nonunital $`K_1` -/
 
-/-- **Every class of `K₁(L)` comes from a stage.** -/
+/-- *Every class of $`K_1(L)` comes from a stage.* -/
 theorem exists_unitizationKOne_map_of_eq (x : UnitizationKOne ℂ (CStarInductiveLimit A f)) :
     ∃ i, ∃ y : UnitizationKOne ℂ (A i), UnitizationKOne.map (of A f i) y = x := by
   obtain ⟨i, y, hy⟩ := exists_stableComponentGroup_map_of_eq (A := A) (f := f) x.val
   exact ⟨i, ⟨y, by rw [UnitizationKOne.eq_top]; trivial⟩,
     Subtype.ext (by rw [UnitizationKOne.coe_map]; exact hy)⟩
 
-/-- **A class of `K₁(A i)` trivial in `K₁(L)` is trivial in a later stage.** -/
+/-- *A class of $`K_1(A i)` trivial in $`K_1(L)` is trivial in a later stage.* -/
 theorem exists_unitizationKOne_map_f_eq_one_of_map_of_eq_one {i : ι} {y : UnitizationKOne ℂ (A i)}
     (h : UnitizationKOne.map (of A f i) y = 1) :
     ∃ j, ∃ hij : i ≤ j, UnitizationKOne.map (NonUnitalStarAlgHom.ofClass (f i j hij)) y = 1 := by

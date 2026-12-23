@@ -7,26 +7,34 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.ContinuousMap
 public import TauCeti.Analysis.CStarAlgebra.Action.KMS.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # KMS states of the rotation of the circle
 
-Evaluation states on `C(S¹, ℂ)` are `0`-KMS states of every real action,
-`isKMSState_zero_ofClass_evalStarAlgHom`, but for the rotation action of the real line they are
-not invariant, `exists_ofClass_evalStarAlgHom_rotation_ne`. So a `0`-KMS state need not be
-invariant, in contrast with `IsKMSState.apply_action` for nonzero inverse temperature.
+Evaluation states on $`C(S^1, \mathbb{C})` are $`0`-KMS states of every real action,
+{name (full := TauCeti.CStarAction.isKMSState_zero_ofClass_evalStarAlgHom)}`isKMSState_zero_ofClass_evalStarAlgHom`,
+but for the rotation action of the real line they are not invariant,
+{forward (full := TauCeti.CStarAction.exists_ofClass_evalStarAlgHom_rotation_ne)}`exists_ofClass_evalStarAlgHom_rotation_ne`.
+So a $`0`-KMS state need not be invariant, in contrast with
+{name (full := TauCeti.CStarAction.IsKMSState.apply_action)}`IsKMSState.apply_action` for nonzero
+inverse temperature.
 
-At nonzero inverse temperature the rotation action has no KMS states at all: the β-KMS states
-of `rotation` are exactly the states for `β = 0` and there are none otherwise,
-`isKMSState_rotation_iff`. The coordinate function `u(z) = z` satisfies
-`α_t(u) = exp (-i t) u`, so it is entire analytic with `α_{iβ}(u) = exp β • u`. Since `u⋆ u = 1`
-and multiplication is commutative, the analytic KMS identity `ω (u⋆ α_{iβ}(u)) = ω (u u⋆)` reads
-`exp β = 1`.
+At nonzero inverse temperature the rotation action has no KMS states at all: the β-KMS states of
+{forward_lean (ns := TauCeti.CStarAction)}`rotation` are exactly the states for $`\beta = 0` and
+there are none otherwise,
+{forward (full := TauCeti.CStarAction.isKMSState_rotation_iff)}`isKMSState_rotation_iff`. The
+coordinate function $`u(z) = z` satisfies $`\alpha_t(u) = \exp(-i(t), u)`, so it is entire analytic
+with $`\alpha_{i\beta}(u) = \exp(\beta) \cdot u`. Since $`u^\star u = 1` and multiplication is
+commutative, the analytic KMS identity $`\omega(u^\star \alpha_{i\beta}(u)) = \omega(u u^\star)`
+reads $`\exp \beta = 1`.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
-Definition 5.3.1, for the KMS condition at `β = 0`.
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
+Definition 5.3.1, for the KMS condition at $`\beta = 0`.
 -/
 
 public section
@@ -38,8 +46,8 @@ namespace TauCeti.CStarAction
 
 open Circle (coordinate coordinate_mul_star star_coordinate_mul)
 
-/-- Evaluation states are not invariant under the rotation action, although they are `0`-KMS
-states by `isKMSState_zero_ofClass_evalStarAlgHom`. -/
+/-- Evaluation states are not invariant under the rotation action, although they are $`0`-KMS
+states by {name}`isKMSState_zero_ofClass_evalStarAlgHom`. -/
 theorem exists_ofClass_evalStarAlgHom_rotation_ne (x : Circle) :
     ∃ t f,
       PositiveContinuousLinearMap.ofClass (ContinuousMap.evalStarAlgHom ℂ ℂ x) (rotation t f) ≠
@@ -47,8 +55,9 @@ theorem exists_ofClass_evalStarAlgHom_rotation_ne (x : Circle) :
   refine ⟨.ofAdd Real.pi, coordinate, fun h => ?_⟩
   simp [CharZero.neg_eq_self_iff] at h
 
-/-- **KMS states of the rotation action.** A state of `C(S¹, ℂ)` is a β-KMS state of the rotation
-action exactly when `β = 0`: every state is tracial, and there are no β-KMS states for `β ≠ 0`. -/
+/-- *KMS states of the rotation action.* A state of $`C(S^1, \mathbb{C})` is a β-KMS state of the
+rotation action exactly when $`\beta = 0`: every state is tracial, and there are no β-KMS states for
+$`\beta \ne 0`. -/
 theorem isKMSState_rotation_iff {β : ℝ} {ω : C(Circle, ℂ) →P[ℂ] ℂ} :
     rotation.IsKMSState β ω ↔ β = 0 ∧ ‖(ω : C(Circle, ℂ) →L[ℂ] ℂ)‖ = 1 := by
   refine ⟨fun hω => ⟨?_, hω.norm_eq_one⟩, fun ⟨hβ, h⟩ => hβ ▸ isKMSState_zero_iff_of_comm.mpr h⟩

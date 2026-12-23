@@ -20,64 +20,73 @@ import TauCeti.Algebra.Star.Basic
 import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Compression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spectral order and positivity by quadratic forms on `CStarMatrix`
+# Spectral order and positivity by quadratic forms on {name}`CStarMatrix`
 
-For a non-unital C⋆-algebra `A` and a finite type `n`, Mathlib makes `CStarMatrix n n A` a
-C⋆-algebra and orders it by the spectral order. This file proves that a matrix `M` is positive in
-this order exactly when its finite quadratic forms are positive in `A`:
+For a non-unital C⋆-algebra $`A` and a finite type $`n`, Mathlib makes
+{forward_lean}`CStarMatrix n n A` a C⋆-algebra and orders it by the spectral order. This file proves
+that a matrix $`M` is positive in this order exactly when its finite quadratic forms are positive in
+$`A`:
 
-`0 ≤ M ↔ ∀ x : n → A, 0 ≤ ∑ i, ∑ j, star (x i) * M i j * x j`.
+$`0 \le M \iff \forall x : n \to A,\ 0 \le \sum_i \sum_j x_i^\star M_{ij} x_j`.
 
 No self-adjointness hypothesis is needed for the converse: positivity of all the quadratic forms
-already forces `M` to be self-adjoint, by polarization over `ℂ`. The criterion is the standard way
-to recognise positive matrices over a C⋆-algebra, for instance Gram matrices of vectors in a
-Hilbert C⋆-module.
+already forces $`M` to be self-adjoint, by polarization over $`\mathbb{C}`. The criterion is the
+standard way to recognise positive matrices over a C⋆-algebra, for instance Gram matrices of vectors
+in a Hilbert C⋆-module.
 
-For scalar matrices `CStarMatrix n n ℂ`, the spectral order agrees with the positive-semidefinite
-order on ordinary complex matrices: the algebraic star equivalence between the two carriers
-preserves and reflects order, independently of their different norm instances.
+For scalar matrices {forward_lean}`CStarMatrix n n ℂ`, the spectral order agrees with the
+positive-semidefinite order on ordinary complex matrices: the algebraic star equivalence between the
+two carriers preserves and reflects order, independently of their different norm instances.
 
-More generally, for a complex Hilbert space `H`, `M : CStarMatrix n n (H →L[ℂ] H)` is positive in
-the spectral order if and only if all vector quadratic forms `∑ i, ∑ j, ⟪ξ i, M i j (ξ j)⟫_ℂ` are
-nonnegative in `ℂ`. Consequently the C⋆-norm of such an operator matrix is its norm acting on
-`Hⁿ`: `‖M‖ ≤ C` if and only if `∑ₖ ‖∑ₗ Mₖₗ ξₗ‖² ≤ C² ∑ₗ ‖ξₗ‖²` for all `ξ`
-(`CStarMatrix.norm_le_iff_forall_sum_norm_sq_le`, `CStarMatrix.sum_norm_sq_le`).
+More generally, for a complex Hilbert space $`H`, $`M`, an $`n \times n` {name}`CStarMatrix` whose
+entries are continuous $`\mathbb{C}`-linear operators on $`H`, is positive in the spectral order if
+and only if all vector quadratic forms
+$`\sum_i \sum_j \langle \xi_i, M_{ij}(\xi_j) \rangle_{\mathbb{C}}` are nonnegative in $`\mathbb{C}`.
+Consequently the C⋆-norm of such an operator matrix is its norm acting on $`H^n`: $`\|M\| \le C` if
+and only if $`\sum_k \|\sum_l M_{kl} \xi_l\|^2 \le C^2 \sum_l \|\xi_l\|^2` for all $`\xi`
+({forward}`CStarMatrix.norm_le_iff_forall_sum_norm_sq_le`, {forward}`CStarMatrix.sum_norm_sq_le`).
 
-A complex C⋆-matrix has finite real spectrum (`CStarMatrix.finite_real_spectrum`).
+A complex C⋆-matrix has finite real spectrum ({forward}`CStarMatrix.finite_real_spectrum`).
 
 ## Main declarations
 
-* `CStarMatrix.sum_star_mul_mul_eq_dotProduct_mulVec`: rewriting a quadratic form as a
-  dot product with `mulVec`.
-* `CStarMatrix.isSelfAdjoint_of_forall_isSelfAdjoint_sum`: a matrix all of whose quadratic forms
-  are self-adjoint is self-adjoint. This is purely algebraic, and holds over any complex
+* {forward}`CStarMatrix.sum_star_mul_mul_eq_dotProduct_mulVec`: rewriting a quadratic form as a
+  dot product with {name}`Matrix.mulVec`.
+* {forward}`CStarMatrix.isSelfAdjoint_of_forall_isSelfAdjoint_sum`: a matrix all of whose quadratic
+  forms are self-adjoint is self-adjoint. This is purely algebraic, and holds over any complex
   star-algebra whose star is proper.
-* `CStarMatrix.nonneg_iff_forall_sum_nonneg`: the quadratic-form criterion for positivity, with
-  `CStarMatrix.ofMatrix_smul_nonneg` (`[pᵢⱼ b]` is positive for positive `[pᵢⱼ]` and `b`) and
-  `CStarMatrix.star_left_conjugate_unitization_nonneg` (compressing a positive matrix over `A⁺¹`
-  by `e ∈ A` gives a positive matrix over `A`).
-* `CStarMatrix.diag_nonneg_of_nonneg`: the diagonal entries of a positive matrix are positive.
-* `CStarMatrix.submatrix_nonneg` and `CStarMatrix.extend_nonneg`: reindexing a positive matrix
-  along any map of indices, or extending it by zero along an injective one, gives a positive
-  matrix.
-* `CStarMatrix.map_fromBlocks_inl_nonneg` and `CStarMatrix.map_toBlocks₂₂_nonneg`: embedding a
-  block matrix into the top-left corner and extracting the bottom-right block preserve positivity.
-* `CStarMatrix.norm_sq_smul_sub_mulLeft_nonneg`: positivity of the matrix
-  `(‖c‖ ^ 2 • (star (a i) * a j) - star (c * a i) * (c * a j))`.
-* `CStarMatrix.nonneg_iff_posSemidef`: positivity in `CStarMatrix n n ℂ` is ordinary positive
-  semidefiniteness.
-* `CStarMatrix.nonneg_iff_forall_sum_inner_nonneg`: positivity in `CStarMatrix n n (H →L[ℂ] H)`
+* {forward}`CStarMatrix.nonneg_iff_forall_sum_nonneg`: the quadratic-form criterion for positivity,
+  with {forward}`CStarMatrix.ofMatrix_smul_nonneg` ($`[p_{ij} b]` is positive for positive
+  $`[p_{ij}]` and $`b`) and {forward}`CStarMatrix.star_left_conjugate_unitization_nonneg`
+  (compressing a positive matrix over $`A^{+1}` by $`e \in A` gives a positive matrix over $`A`).
+* {forward}`CStarMatrix.diag_nonneg_of_nonneg`: the diagonal entries of a positive matrix are
+  positive.
+* {forward}`CStarMatrix.submatrix_nonneg` and {forward}`CStarMatrix.extend_nonneg`: reindexing a
+  positive matrix along any map of indices, or extending it by zero along an injective one, gives a
+  positive matrix.
+* {forward}`CStarMatrix.map_fromBlocks_inl_nonneg` and {forward}`CStarMatrix.map_toBlocks₂₂_nonneg`:
+  embedding a block matrix into the top-left corner and extracting the bottom-right block preserve
+  positivity.
+* {forward}`CStarMatrix.norm_sq_smul_sub_mulLeft_nonneg`: positivity of the matrix
+  $`(\|c\|^2 \cdot (a_i^\star a_j) - (c a_i)^\star (c a_j))`.
+* {forward}`CStarMatrix.nonneg_iff_posSemidef`: positivity in {forward_lean}`CStarMatrix n n ℂ` is
+  ordinary positive semidefiniteness.
+* {forward}`CStarMatrix.nonneg_iff_forall_sum_inner_nonneg`: positivity in $`n \times n`
+  {name}`CStarMatrix` matrices whose entries are continuous $`\mathbb{C}`-linear operators on $`H`
   by vector quadratic forms.
-* `CStarMatrix.norm_le_iff_forall_sum_norm_sq_le`, `CStarMatrix.sum_norm_sq_le`: C⋆-norm of an
-  operator matrix acting on `Hⁿ`.
-* `CStarMatrix.finite_real_spectrum`: a complex C⋆-matrix has finite real spectrum.
+* {forward}`CStarMatrix.norm_le_iff_forall_sum_norm_sq_le`, {forward}`CStarMatrix.sum_norm_sq_le`:
+  C⋆-norm of an operator matrix acting on $`H^n`.
+* {forward}`CStarMatrix.finite_real_spectrum`: a complex C⋆-matrix has finite real spectrum.
 
 ## References
 
-* E. C. Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Lemma 4.1.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Lemma 3.1.
+* E. C. Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Lemma 4.1.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Lemma 3.1.
 -/
 
 public section
@@ -90,8 +99,8 @@ section QuadraticForm
 
 open Matrix
 
-/-- The quadratic form `∑ i, ∑ j, star (x i) * M i j * x j` written as the matrix-vector
-product `star x ⬝ᵥ (ofMatrix.symm M *ᵥ x)`. -/
+/-- The quadratic form {lean}`∑ i, ∑ j, star (x i) * M i j * x j` written as the matrix-vector
+product {lean}`star x ⬝ᵥ (ofMatrix.symm M *ᵥ x)`. -/
 theorem sum_star_mul_mul_eq_dotProduct_mulVec {n A : Type*} [Fintype n] [NonUnitalSemiring A]
     [Star A] (M : CStarMatrix n n A) (x : n → A) :
     ∑ i, ∑ j, star (x i) * M i j * x j = star x ⬝ᵥ (ofMatrix.symm M *ᵥ x) := by
@@ -207,8 +216,8 @@ theorem extend_nonneg {m : Type*} [Fintype m] {f : m → n} (hf : Function.Injec
   · simp [hf.extend_apply, Function.extend_apply' _ _ _ (by simpa using hl : ¬∃ a, f a = l)]
   simp [hf.extend_apply]
 
-/-- Embedding a positive block matrix `M : CStarMatrix k k (CStarMatrix n n A)` into the top-left
-block of `CStarMatrix k k (CStarMatrix (n ⊕ m) (n ⊕ m) A)` preserves positivity. -/
+/-- Embedding a positive block matrix {lean}`M : CStarMatrix k k (CStarMatrix n n A)` into the
+top-left block of {lean}`CStarMatrix k k (CStarMatrix (n ⊕ m) (n ⊕ m) A)` preserves positivity. -/
 theorem map_fromBlocks_inl_nonneg {k m : Type*} [Fintype k] [Fintype m]
     {M : CStarMatrix k k (CStarMatrix n n A)} (hM : 0 ≤ M) :
     0 ≤ M.map fun B =>
@@ -231,7 +240,7 @@ theorem map_fromBlocks_inl_nonneg {k m : Type*} [Fintype k] [Fintype m]
   · simp [e₂, e₁]
 
 /-- Extracting the bottom-right block of each entry of a positive block matrix
-`M : CStarMatrix k k (CStarMatrix (n ⊕ m) (n ⊕ m) A)` preserves positivity. -/
+{lean}`M : CStarMatrix k k (CStarMatrix (n ⊕ m) (n ⊕ m) A)` preserves positivity. -/
 theorem map_toBlocks₂₂_nonneg {k m : Type*} [Fintype k] [Fintype m]
     {M : CStarMatrix k k (CStarMatrix (n ⊕ m) (n ⊕ m) A)} (hM : 0 ≤ M) :
     0 ≤ M.map fun B => ofMatrix (ofMatrix.symm B).toBlocks₂₂ := by
@@ -243,8 +252,9 @@ theorem map_toBlocks₂₂_nonneg {k m : Type*} [Fintype k] [Fintype m]
   ext ⟨i, p⟩ ⟨j, q⟩
   simp [e₃, e₂, Matrix.toBlocks₂₂]
 
-/-- For any `c : A` and finite family `a : n → A`, the matrix with `(i, j)`-entry
-`‖c‖ ^ 2 • (star (a i) * a j) - star (c * a i) * (c * a j)` is positive in `CStarMatrix n n A`. -/
+/-- For any $`c : A` and finite family $`a : n \to A`, the matrix with $`(i, j)`-entry
+{lean}`fun i j => ‖c‖ ^ 2 • (star (a i) * a j) - star (c * a i) * (c * a j)` is positive in
+{lean}`CStarMatrix n n A`. -/
 theorem norm_sq_smul_sub_mulLeft_nonneg (c : A) (a : n → A) :
     0 ≤ ofMatrix (Matrix.of fun i j =>
       (‖c‖ ^ 2 : ℝ) • (star (a i) * a j) - star (c * a i) * (c * a j)) := by
@@ -266,8 +276,8 @@ theorem norm_sq_smul_sub_mulLeft_nonneg (c : A) (a : n → A) :
   rw [sub_nonneg, sq, ← CStarRing.norm_star_mul_self (x := c)]
   simpa only [← mul_assoc] using CStarAlgebra.star_left_conjugate_le_norm_smul (a ⬝ᵥ y) (star c * c)
 
-/-- The Kronecker product `[pᵢⱼ b]` of a positive scalar matrix `[pᵢⱼ]` and a positive element `b`
-is a positive matrix. -/
+/-- The Kronecker product $`[p_{ij} b]` of a positive scalar matrix $`[p_{ij}]` and a positive
+element {lean}`b` is a positive matrix. -/
 theorem ofMatrix_smul_nonneg {P : CStarMatrix n n ℂ} (hP : 0 ≤ P) {b : A} (hb : 0 ≤ b) :
     0 ≤ ofMatrix (Matrix.of fun i j => P i j • b) := by
   obtain ⟨R, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hP
@@ -283,9 +293,10 @@ theorem ofMatrix_smul_nonneg {P : CStarMatrix n n ℂ} (hP : 0 ≤ P) {b : A} (h
   rw [h]
   exact Finset.sum_nonneg fun k _ => star_left_conjugate_nonneg hb _
 
-/-- Compressing a positive matrix `[λᵢⱼ + aᵢⱼ]` over the unitization `A⁺¹` by `e ∈ A` gives the
-positive matrix `[e⋆ aᵢⱼ e + λᵢⱼ e⋆ e]` over `A`: it is the conjugate `diag(e)⋆ M diag(e)`, whose
-entries lie in `A`. -/
+/-- Compressing a positive matrix $`[\lambda_{ij} + a_{ij}]` over the unitization $`A^{+1}` by
+$`e \in A` gives the positive matrix $`[e^\star a_{ij} e + \lambda_{ij} e^\star e]` over {lean}`A`:
+it is the conjugate $`\operatorname{diag}(e)^\star M \operatorname{diag}(e)`, whose entries lie in
+{lean}`A`. -/
 theorem star_left_conjugate_unitization_nonneg {M : CStarMatrix n n (Unitization ℂ A)}
     (hM : 0 ≤ M) (e : A) : 0 ≤ ofMatrix
       (Matrix.of fun i j => star e * (M i j).snd * e + (M i j).fst • (star e * e)) := by
@@ -308,8 +319,10 @@ theorem nonneg_iff_posSemidef {n : Type*} [Fintype n]
     (map_le_map_iff (ofMatrixStarAlgEquiv (n := n) (A := ℂ))
       (a := 0) (b := ofMatrix.symm M))
 
-/-- The quadratic form of `M⋆ M` on a family of vectors `ξ` is the squared norm of `M ξ`:
-`∑ᵢ ∑ⱼ ⟪ξᵢ, (M⋆ M)ᵢⱼ ξⱼ⟫ = ∑ₖ ‖∑ₗ Mₖₗ ξₗ‖²`. -/
+/-- The quadratic form of {lean}`star M * M` on a family of vectors {lean}`ξ` is the squared norm of
+$`M \xi`:
+$`\sum_i \sum_j \langle \xi_i, (M^\star M)_{ij} \xi_j \rangle = \sum_k \|\sum_l M_{kl} \xi_l\|^2`.
+-/
 theorem sum_inner_star_mul_self_apply {n H : Type*} [Fintype n]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (M : CStarMatrix n n (H →L[ℂ] H)) (ξ : n → H) :
@@ -324,7 +337,7 @@ theorem sum_inner_star_mul_self_apply {n H : Type*} [Fintype n]
   rw [hrew]
   exact Finset.sum_congr rfl fun _ _ => inner_self_eq_norm_sq_to_K _
 
-/-- The quadratic form of the scalar matrix `c • 1` is `c ∑ᵢ ‖ξᵢ‖²`. -/
+/-- The quadratic form of the scalar matrix $`c \cdot 1` is $`c \sum_i \|\xi_i\|^2`. -/
 theorem sum_inner_algebraMap_apply {n H : Type*} [Fintype n] [DecidableEq n]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] (c : ℝ) (ξ : n → H) :
     ∑ i, ∑ j, ⟪ξ i, (algebraMap ℝ (CStarMatrix n n (H →L[ℂ] H)) c) i j (ξ j)⟫_ℂ =
@@ -337,7 +350,7 @@ theorem sum_inner_algebraMap_apply {n H : Type*} [Fintype n] [DecidableEq n]
   simp [← Complex.coe_smul, inner_smul_right, inner_self_eq_norm_sq_to_K]
 
 /-- An operator matrix over a complex Hilbert space is positive in the spectral order if and only
-if all of its vector quadratic forms are nonnegative in `ℂ`. -/
+if all of its vector quadratic forms are nonnegative in $`\mathbb{C}`. -/
 theorem nonneg_iff_forall_sum_inner_nonneg {n H : Type*} [Fintype n]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {M : CStarMatrix n n (H →L[ℂ] H)} :
@@ -355,9 +368,9 @@ theorem nonneg_iff_forall_sum_inner_nonneg {n H : Type*} [Fintype n]
         ContinuousLinearMap.adjoint_inner_right] using hξ fun i => X i v
     exact ⟨(Complex.eq_re_of_ofReal_le hv).symm, (RCLike.nonneg_iff.mp hv).1⟩
 
-/-- The C⋆-norm of an operator matrix `M` over a complex Hilbert space `H` is its norm acting on
-families `ξ : n → H`: for `0 ≤ C`, `‖M‖ ≤ C` if and only if
-`∑ₖ ‖∑ₗ Mₖₗ ξₗ‖² ≤ C² ∑ₗ ‖ξₗ‖²` for all `ξ`. -/
+/-- The C⋆-norm of an operator matrix {lean}`M` over a complex Hilbert space {lean}`H` is its norm
+acting on families $`\xi : n \to H`: for $`0 \le C`, $`\|M\| \le C` if and only if
+$`\sum_k \|\sum_l M_{kl} \xi_l\|^2 \le C^2 \sum_l \|\xi_l\|^2` for all $`\xi`. -/
 theorem norm_le_iff_forall_sum_norm_sq_le {n H : Type*} [Fintype n]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {M : CStarMatrix n n (H →L[ℂ] H)} {C : ℝ} (hC : 0 ≤ C) :
@@ -375,8 +388,9 @@ theorem norm_le_iff_forall_sum_norm_sq_le {n H : Type*} [Fintype n]
     ← sub_nonneg, nonneg_iff_forall_sum_inner_nonneg]
   exact forall_congr' key
 
-/-- An operator matrix `M` over a complex Hilbert space `H` acts on families `ξ : n → H` with norm
-at most `‖M‖`: `∑ₖ ‖∑ₗ Mₖₗ ξₗ‖² ≤ ‖M‖² ∑ₗ ‖ξₗ‖²`. -/
+/-- An operator matrix {lean}`M` over a complex Hilbert space {lean}`H` acts on families
+$`\xi : n \to H` with norm at most $`\|M\|`:
+$`\sum_k \|\sum_l M_{kl} \xi_l\|^2 \le \|M\|^2 \sum_l \|\xi_l\|^2`. -/
 theorem sum_norm_sq_le {n H : Type*} [Fintype n]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (M : CStarMatrix n n (H →L[ℂ] H)) (ξ : n → H) :

@@ -8,26 +8,30 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Basic
 public import TauCeti.Analysis.CStarAlgebra.Multiplier.Basic
 
+set_option doc.verso true
+
 /-!
 # The induced action on the multiplier algebra
 
-A point-norm continuous action `α` of `G` on a C⋆-algebra `A` extends to an action
-`α.multiplier : G →* (𝓜(ℂ, A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A))` on the multiplier algebra, where `g` acts by
-the unique extension `DoubleCentralizer.congr (α g)` of `α g`. On a multiplier `(L, R)` it is
-given by `(α g ∘ L ∘ α g⁻¹, α g ∘ R ∘ α g⁻¹)`, and it restricts to `α` on `A`.
+A point-norm continuous action $`\alpha` of $`G` on a C⋆-algebra $`A` extends to an action
+$`\bar\alpha` ({forward}`TauCeti.CStarAction.multiplier`), a monoid homomorphism from $`G` to the
+complex star-algebra automorphisms of the multiplier algebra $`\mathcal{M}(A)`, where $`g` acts by
+the unique extension {name}`DoubleCentralizer.congr` of $`\alpha(g)`. On a multiplier $`(L, R)` it
+is given by $`(\alpha(g) \circ L \circ \alpha(g^{-1}), \alpha(g) \circ R \circ \alpha(g^{-1}))`, and
+it restricts to $`\alpha` on $`A`.
 
 The extended action is generally not point-norm continuous; for instance, translation on
-`C₀(ℝ)` does not act norm-continuously on `C_b(ℝ)`. It is strictly continuous: for every
-multiplier `m` and every `a : A`, both `g ↦ α.multiplier g m * a` and
-`g ↦ a * α.multiplier g m` are norm continuous.
-Mathlib has no strict topology on `𝓜(ℂ, A)`, so this continuity is stated pointwise. No
-continuity of inversion in `G` is assumed. This is the form in which multiplier-valued
+$`C_0(\mathbb{R})` does not act norm-continuously on $`C_b(\mathbb{R})`. It is strictly continuous:
+for every multiplier $`m` and every $`a \in A`, both $`g \mapsto \bar\alpha(g)(m) \cdot a` and
+$`g \mapsto a \cdot \bar\alpha(g)(m)` are norm continuous.
+Mathlib has no strict topology on $`\mathcal{M}(A)`, so this continuity is stated pointwise. No
+continuity of inversion in $`G` is assumed. This is the form in which multiplier-valued
 covariant homomorphisms and unitary group maps into multiplier algebras are compared with
 actions.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the extension of
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the extension of
   dynamical systems to multiplier algebras and its strict continuity.
 -/
 
@@ -41,7 +45,8 @@ namespace TauCeti.CStarAction
 
 variable {G A : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
 
-/-- The action induced on the multiplier algebra: `g` acts by the unique extension of `α g`. -/
+/-- The action induced on the multiplier algebra: $`g` acts by the unique extension of $`\alpha g`.
+-/
 def multiplier (α : CStarAction G A) : G →* (𝓜(ℂ, A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A)) :=
   DoubleCentralizer.congrAut.comp α.toMonoidHom
 
@@ -70,14 +75,14 @@ theorem multiplier_symm_apply (α : CStarAction G A) (g : G) (m : 𝓜(ℂ, A)) 
     (α.multiplier g).symm m = α.multiplier g⁻¹ m := by
   rw [map_inv, StarAlgEquiv.aut_inv]
 
-/-- The induced action restricts to the original action on `A`. -/
+/-- The induced action restricts to the original action on {lean}`A`. -/
 @[simp]
 theorem multiplier_coe (α : CStarAction G A) (g : G) (a : A) :
     α.multiplier g (a : 𝓜(ℂ, A)) = (α g a : 𝓜(ℂ, A)) := by
   simp [multiplier_apply]
 
-/-- The induced action is the unique action on `𝓜(ℂ, A)` by star-algebra automorphisms that
-restricts to `α` on `A`. -/
+/-- The induced action is the unique action on $`\mathcal{M}(\mathbb{C}, A)` by star-algebra
+automorphisms that restricts to {lean}`α` on {lean}`A`. -/
 theorem eq_multiplier_of_apply_coe (α : CStarAction G A)
     (β : G →* (𝓜(ℂ, A) ≃⋆ₐ[ℂ] 𝓜(ℂ, A))) (hβ : ∀ g (a : A), β g a = (α g a : 𝓜(ℂ, A))) :
     β = α.multiplier :=
@@ -96,7 +101,7 @@ theorem continuous_multiplier_apply_snd (α : CStarAction G A) (m : 𝓜(ℂ, A)
   simp only [multiplier_apply_snd]
   exact α.continuous_apply continuous_id (m.snd.continuous.comp (α.continuous_inv_apply a))
 
-/-- Strict continuity of the induced action: right products with elements of `A` vary norm
+/-- Strict continuity of the induced action: right products with elements of {lean}`A` vary norm
 continuously. -/
 theorem continuous_multiplier_apply_mul_coe (α : CStarAction G A) (m : 𝓜(ℂ, A)) (a : A) :
     Continuous fun g => α.multiplier g m * (a : 𝓜(ℂ, A)) := by
@@ -104,7 +109,7 @@ theorem continuous_multiplier_apply_mul_coe (α : CStarAction G A) (m : 𝓜(ℂ
   exact DoubleCentralizer.isometry_coe.continuous.comp
     (α.continuous_multiplier_apply_fst m a)
 
-/-- Strict continuity of the induced action: left products with elements of `A` vary norm
+/-- Strict continuity of the induced action: left products with elements of {lean}`A` vary norm
 continuously. -/
 theorem continuous_coe_mul_multiplier_apply (α : CStarAction G A) (m : 𝓜(ℂ, A)) (a : A) :
     Continuous fun g => (a : 𝓜(ℂ, A)) * α.multiplier g m := by

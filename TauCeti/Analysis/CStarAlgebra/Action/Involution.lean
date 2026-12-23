@@ -9,23 +9,26 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Basic
 public import TauCeti.MeasureTheory.Group.ModularCharacter
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
 
+set_option doc.verso true
+
 /-!
 # The twisted involution on compactly supported coefficient functions
 
-For a point-norm continuous action `α` on a possibly nonunital C⋆-algebra, the twisted
-involution sends `f` to `s ↦ c(s) • α s (star (f s⁻¹))`, where `c` is Mathlib's modular
-character. It preserves continuity and compact support, is conjugate-linear, and squares
-to the identity. Its support is exactly the inverse of the original support.
+For a point-norm continuous action $`\alpha` on a possibly nonunital C⋆-algebra, the twisted
+involution sends $`f` to $`s \mapsto c(s) \cdot \alpha_s(f(s^{-1})^*)`, where $`c` is
+Mathlib's modular character. It preserves continuity and compact support, is
+conjugate-linear, and squares to the identity. Its support is exactly the inverse of the
+original support.
 
-The operation is named rather than installed as a `Star` instance: compactly supported
+The operation is named rather than installed as a {name}`Star` instance: compactly supported
 continuous maps already carry a different, pointwise star operation. These functions and
 this involution are the dense coefficient space for crossed-product convolution algebras.
 Compatibility with twisted convolution is proved in
-`TauCeti.Analysis.CStarAlgebra.Action.Convolution.Algebra`; this file says nothing about the
-`L¹` norm.
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Action.Convolution.Algebra`; this file says
+nothing about the $`L^1` norm.
 
-The convention follows Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2:
-Mathlib's `c(s)` is Williams's `Δ(s)⁻¹`.
+The convention follows Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2:
+Mathlib's $`c(s)` is Williams's $`\Delta(s)^{-1}`.
 -/
 
 public section
@@ -91,7 +94,7 @@ theorem norm_twistedInvolution_apply (α : CStarAction G A) (f : C_c(G, A)) (s :
     ‖α.twistedInvolution f s‖ = (Measure.modularCharacter s : ℝ) * ‖f s⁻¹‖ := by
   simp [norm_smul, StarAlgEquiv.norm_map]
 
-/-- Involution vanishes at `s` exactly when the original function vanishes at `s⁻¹`. -/
+/-- Involution vanishes at {lean}`s` exactly when the original function vanishes at $`s^{-1}`. -/
 @[simp↓]
 theorem twistedInvolution_apply_eq_zero_iff (α : CStarAction G A) (f : C_c(G, A)) (s : G) :
     α.twistedInvolution f s = 0 ↔ f s⁻¹ = 0 := by

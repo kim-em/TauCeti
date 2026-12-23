@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of full crossed products
@@ -18,25 +21,29 @@ commutes with its extended integrated form; in particular, an extended integrate
 on the range of the induced map precisely when the coefficient representation vanishes on the
 range of the coefficient map.
 
-We use the full-seminorm estimate `Hom.fullSeminorm_convolutionMap_le` to extend the
-compact-support map by continuity. Both coefficient algebras lie in the same universe, so the
-source and target full seminorms use the same indexing universe for covariant representations.
+We use the full-seminorm estimate
+{name (full := TauCeti.CStarAction.Hom.fullSeminorm_convolutionMap_le)}`Hom.fullSeminorm_convolutionMap_le`
+to extend the compact-support map by continuity. Both coefficient algebras lie in the same
+universe, so the source and target full seminorms use the same indexing universe for covariant
+representations.
 No nondegeneracy, unitality, separability or global σ-finiteness is assumed.
 
 ## Main definitions and results
 
-* `TauCeti.CStarAction.Hom.fullCrossedProductMap`: the induced homomorphism.
-* `TauCeti.CStarAction.Hom.fullCrossedProductMap_of`: its compact-support formula.
-* `TauCeti.CStarAction.Hom.fullCrossedProductMap_id` and
-  `TauCeti.CStarAction.Hom.fullCrossedProductMap_comp`: the functor laws.
-* `TauCeti.CStarAction.CovariantRepresentation.integratedFull_fullCrossedProductMap_apply`:
+* {forward}`TauCeti.CStarAction.Hom.fullCrossedProductMap`: the induced homomorphism.
+* {forward}`TauCeti.CStarAction.Hom.fullCrossedProductMap_of`: its compact-support formula.
+* {forward}`TauCeti.CStarAction.Hom.fullCrossedProductMap_id` and
+  {forward}`TauCeti.CStarAction.Hom.fullCrossedProductMap_comp`: the functor laws.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull_fullCrossedProductMap_apply`:
   compatibility with integration of covariant pairs.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for functoriality of full
-crossed products. The constructions extend Tau Ceti's `Hom.convolutionMap` and use
-`CovariantRepresentation.comap` for the universal-seminorm estimate.
+Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2, for functoriality of full
+crossed products. The constructions extend Tau Ceti's
+{name (full := TauCeti.CStarAction.Hom.convolutionMap)}`Hom.convolutionMap` and use
+{name (full := TauCeti.CStarAction.CovariantRepresentation.comap)}`CovariantRepresentation.comap`
+for the universal-seminorm estimate.
 -/
 
 public section
@@ -64,7 +71,7 @@ variable (φ : Hom α β)
 
 /-- The nonunital star-algebra homomorphism of full crossed products induced by an equivariant
 coefficient homomorphism. Its value on compact-support coefficients is given by
-`fullCrossedProductMap_of`. -/
+{forward}`fullCrossedProductMap_of`. -/
 def fullCrossedProductMap : FullCrossedProduct α μ →⋆ₙₐ[ℂ] FullCrossedProduct β μ :=
   lift ((of β μ).comp (φ.convolutionMap μ))
     (fun f => by simpa using φ.fullSeminorm_convolutionMap_le μ f)
@@ -117,15 +124,15 @@ theorem fullCrossedProductMap_comp_fullCrossedProductMap_eq_zero (ψ : Hom β γ
   exact (ψ.comp φ).fullCrossedProductMap_eq_zero_of_forall_eq_zero μ
     fun a => (ψ.comp_apply φ a).trans (h a)
 
-/-- Pointwise form of `fullCrossedProductMap_comp_fullCrossedProductMap_eq_zero`. -/
+/-- Pointwise form of {name}`fullCrossedProductMap_comp_fullCrossedProductMap_eq_zero`. -/
 theorem fullCrossedProductMap_fullCrossedProductMap_eq_zero (ψ : Hom β γ)
     (h : ∀ a, ψ (φ a) = 0) (x : FullCrossedProduct α μ) :
     ψ.fullCrossedProductMap μ (φ.fullCrossedProductMap μ x) = 0 :=
   DFunLike.congr_fun (φ.fullCrossedProductMap_comp_fullCrossedProductMap_eq_zero μ ψ h) x
 
-/-- A closed nonunital star subalgebra of `FullCrossedProduct β μ` contains the range of
-`φ.fullCrossedProductMap μ` precisely when it contains the image of every compactly supported
-element under `φ.convolutionMap μ`. -/
+/-- A closed nonunital star subalgebra of {lean}`FullCrossedProduct β μ` contains the range of
+{lean}`φ.fullCrossedProductMap μ` precisely when it contains the image of every compactly supported
+element under {lean}`φ.convolutionMap μ`. -/
 theorem range_fullCrossedProductMap_le_iff
     {J : NonUnitalStarSubalgebra ℂ (FullCrossedProduct β μ)}
     (hJ : IsClosed (J : Set (FullCrossedProduct β μ))) :
@@ -140,8 +147,8 @@ theorem range_fullCrossedProductMap_le_iff
   | hp => exact hJ.preimage (map_continuous (φ.fullCrossedProductMap μ))
   | ih f => simpa only [Set.mem_preimage, SetLike.mem_coe, fullCrossedProductMap_of] using h f
 
-/-- The range of `φ.fullCrossedProductMap μ` is contained in the topological closure of the
-compactly supported elements coming from `φ.convolutionMap μ`. -/
+/-- The range of {lean}`φ.fullCrossedProductMap μ` is contained in the topological closure of the
+compactly supported elements coming from {lean}`φ.convolutionMap μ`. -/
 theorem range_fullCrossedProductMap_le_topologicalClosure :
     (φ.fullCrossedProductMap μ).range ≤
       ((of β μ).comp (φ.convolutionMap μ)).range.topologicalClosure :=
@@ -175,8 +182,8 @@ theorem integratedFull_fullCrossedProductMap_apply (x : FullCrossedProduct α μ
     P.integratedFull μ (φ.fullCrossedProductMap μ x) = (P.comap φ).integratedFull μ x :=
   DFunLike.congr_fun (P.integratedFull_comp_fullCrossedProductMap μ φ) x
 
-/-- An extended integrated form vanishes after `φ.fullCrossedProductMap μ` precisely when the
-coefficient representation vanishes on the range of `φ`. -/
+/-- An extended integrated form vanishes after {lean}`φ.fullCrossedProductMap μ` precisely when the
+coefficient representation vanishes on the range of {lean}`φ`. -/
 theorem integratedFull_comp_fullCrossedProductMap_eq_zero_iff :
     (P.integratedFull μ).comp (φ.fullCrossedProductMap μ) = 0 ↔
       ∀ a, P.coefficient (φ a) = 0 := by
@@ -185,8 +192,8 @@ theorem integratedFull_comp_fullCrossedProductMap_eq_zero_iff :
   simp only [comap_coefficient, NonUnitalStarAlgHom.comp_apply, Hom.coe_toNonUnitalStarAlgHom,
     NonUnitalStarAlgHom.zero_apply]
 
-/-- An extended integrated form vanishes on the range of `φ.fullCrossedProductMap μ` precisely
-when the coefficient representation vanishes on the range of `φ`. -/
+/-- An extended integrated form vanishes on the range of {lean}`φ.fullCrossedProductMap μ` precisely
+when the coefficient representation vanishes on the range of {lean}`φ`. -/
 theorem forall_mem_range_fullCrossedProductMap_integratedFull_eq_zero_iff :
     (∀ y ∈ (φ.fullCrossedProductMap μ).range, P.integratedFull μ y = 0) ↔
       ∀ a, P.coefficient (φ a) = 0 := by

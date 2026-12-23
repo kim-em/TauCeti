@@ -15,53 +15,60 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.CStarAlgebra.ApproximateUnit.Basic
 import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitization of completely positive contractions
 
-A complex-linear map `φ : A → B` between possibly nonunital C⋆-algebras extends to the
-unitizations `A⁺¹ → B⁺¹` by `λ + a ↦ t λ + φ a` for any scalar `t`. If `φ` is `n`-positive and
-`‖φ p‖ ≤ t` for every positive contraction `p`, then the extension is `n`-positive. In
-particular the unital extension `λ + a ↦ λ + φ a` of a completely positive contraction is a
-unital completely positive map (Blackadar II.6.9.5).
+A complex-linear map $`\varphi : A \to B` between possibly nonunital C⋆-algebras extends to the
+unitizations $`A^{+1} \to B^{+1}` by $`\lambda + a \mapsto t\lambda + \varphi(a)` for any scalar
+$`t`. If $`\varphi` is $`n`-positive and $`\|\varphi p\| \le t` for every positive contraction $`p`,
+then the extension is $`n`-positive. In particular the unital extension
+$`\lambda + a \mapsto \lambda + \varphi(a)` of a completely positive contraction is a unital
+completely positive map (Blackadar II.6.9.5).
 
-The proof compresses a positive matrix `[λᵢⱼ + aᵢⱼ]` over `A⁺¹` by an increasing approximate unit
-`e` of `A`. The compression `[e aᵢⱼ e + λᵢⱼ e²]` lies in `M_n(A)` and is positive, so its image
-`[φ(e aᵢⱼ e) + λᵢⱼ φ(e²)]` is positive. Adding the positive matrix `[λᵢⱼ (t - φ(e²))]` gives
-`[φ(e aᵢⱼ e) + t λᵢⱼ]`, which tends to `[φ(aᵢⱼ) + t λᵢⱼ]`.
+The proof compresses a positive matrix $`[\lambda_{ij} + a_{ij}]` over $`A^{+1}` by an increasing
+approximate unit $`e` of $`A`. The compression $`[e a_{ij} e + \lambda_{ij} e^2]` lies in $`M_n(A)`
+and is positive, so its image $`[\varphi(e a_{ij} e) + \lambda_{ij} \varphi(e^2)]` is positive.
+Adding the positive matrix $`[\lambda_{ij} (t - \varphi(e^2))]` gives
+$`[\varphi(e a_{ij} e) + t \lambda_{ij}]`, which tends to $`[\varphi(a_{ij}) + t \lambda_{ij}]`.
 
-Applied with `n = 2`, the unital Kadison–Schwarz bound for the extension shows that a `2`-positive
-map with `‖φ p‖ ≤ t` on positive contractions satisfies `‖φ a‖ ≤ t ‖a‖`. Hence the norm of a
-continuous `2`-positive map is the limit of `‖φ e‖` along any increasing approximate unit `e`
-(Blackadar II.6.9.5), the nonunital form of `‖φ‖ = ‖φ 1‖`.
+Applied with $`n = 2`, the unital Kadison–Schwarz bound for the extension shows that a $`2`-positive
+map with $`\|\varphi p\| \le t` on positive contractions satisfies $`\|\varphi a\| \le t \|a\|`.
+Hence the norm of a continuous $`2`-positive map is the limit of $`\|\varphi e\|` along any
+increasing approximate unit $`e` (Blackadar II.6.9.5), the nonunital form of
+$`\|\varphi\| = \|\varphi 1\|`.
 
 ## Main declarations
 
-* `TauCeti.IsNPositive.unitizationLinearMap`: the extension `Unitization.linearMap t φ`,
-  `λ + a ↦ t λ + φ a`, of an `n`-positive map that is bounded by `t` on positive contractions is
-  `n`-positive.
-* `TauCeti.IsNPositive.norm_apply_le_of_forall_nonneg`: a `2`-positive map bounded by `t` on
-  positive contractions is bounded by `t`.
-* `TauCeti.IsNPositive.tendsto_norm_nhds_opNorm`: for a continuous `2`-positive map `ψ`,
-  `‖ψ e‖ → ‖ψ‖` along an increasing approximate unit, with the class version
-  `CompletelyPositiveMapClass.tendsto_norm_nhds_opNorm_ofClass`.
-* `CompletelyPositiveMap.unitization`: the unital completely positive extension `A⁺¹ →CP B⁺¹` of
-  a completely positive contraction.
-* `CompletelyPositiveMap.norm_unitization_apply_le`: the unital extension of a completely positive
-  contraction is a contraction.
-* `CompletelyPositiveMap.unitization_id`, `CompletelyPositiveMap.unitization_comp`: unital extension
-  preserves identities and commutes with composition.
-* `CompletelyPositiveMap.unitalExtension`: the unital completely positive extension
-  `A⁺¹ →CP B` when the target is already unital.
-* `CompletelyPositiveMap.unitalExtension_unique`: this is the unique unital completely positive
-  map agreeing with the original map on the embedded algebra.
-* `CompletelyPositiveMap.unitizationCompression`: for `e ∈ A`, the completely positive compression
-  `x ↦ e⋆ x e` of `A⁺¹` into the ideal `A`, a contraction when `e` is
-  (`CompletelyPositiveMap.norm_unitizationCompression_apply_le`).
+* {forward}`TauCeti.IsNPositive.unitizationLinearMap`: the extension {name}`Unitization.linearMap`,
+  $`\lambda + a \mapsto t\lambda + \varphi(a)`, of an $`n`-positive map that is bounded by $`t` on
+  positive contractions is $`n`-positive.
+* {forward}`TauCeti.IsNPositive.norm_apply_le_of_forall_nonneg`: a $`2`-positive map bounded by $`t`
+  on positive contractions is bounded by $`t`.
+* {forward}`TauCeti.IsNPositive.tendsto_norm_nhds_opNorm`: for a continuous $`2`-positive map
+  $`\psi`, $`\|\psi e\| \to \|\psi\|` along an increasing approximate unit, with the class version
+  {forward}`CompletelyPositiveMapClass.tendsto_norm_nhds_opNorm_ofClass`.
+* {forward}`CompletelyPositiveMap.unitization`: the unital completely positive extension
+  $`A^{+1} \to B^{+1}` of a completely positive contraction.
+* {forward}`CompletelyPositiveMap.norm_unitization_apply_le`: the unital extension of a completely
+  positive contraction is a contraction.
+* {forward}`CompletelyPositiveMap.unitization_id`,
+  {forward}`CompletelyPositiveMap.unitization_comp`: unital extension preserves identities and
+  commutes with composition.
+* {forward}`CompletelyPositiveMap.unitalExtension`: the unital completely positive extension
+  $`A^{+1} \to B` when the target is already unital.
+* {forward}`CompletelyPositiveMap.unitalExtension_unique`: this is the unique unital completely
+  positive map agreeing with the original map on the embedded algebra.
+* {forward}`CompletelyPositiveMap.unitizationCompression`: for $`e \in A`, the completely positive
+  compression $`x \mapsto e^\star x e` of $`A^{+1}` into the ideal $`A`, a contraction when $`e` is
+  ({forward}`CompletelyPositiveMap.norm_unitizationCompression_apply_le`).
 
 ## References
 
-* B. Blackadar, *Operator Algebras*, II.6.9.5.
+* B. Blackadar, _Operator Algebras_, II.6.9.5.
 -/
 
 public section
@@ -74,8 +81,8 @@ namespace TauCeti
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- The extension `λ + a ↦ t λ + φ a` of an `n`-positive map `φ` with `‖φ p‖ ≤ t` for every
-positive contraction `p` is `n`-positive. -/
+/-- The extension $`\lambda + a \mapsto t\lambda + \varphi(a)` of an {lean}`n`-positive map
+{lean}`φ` with $`\|\varphi p\| \le t` for every positive contraction $`p` is {lean}`n`-positive. -/
 theorem IsNPositive.unitizationLinearMap {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ : IsNPositive n φ) {t : ℝ}
     (ht : ∀ p, 0 ≤ p → ‖p‖ ≤ 1 → ‖φ p‖ ≤ t) : IsNPositive n (Unitization.linearMap (t : ℂ) φ) := by
   refine isNPositive_iff.mpr fun M hM => ?_
@@ -122,16 +129,16 @@ theorem IsNPositive.unitizationLinearMap {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ :
   congr 2
   ext <;> simp [map_add, map_smul, Unitization.inl_mul, mul_comm]
 
-/-- A `2`-positive map with `‖φ p‖ ≤ t` for every positive contraction `p` satisfies
-`‖φ a‖ ≤ t ‖a‖`. -/
+/-- A $`2`-positive map with $`\|\varphi p\| \le t` for every positive contraction $`p` satisfies
+$`\|\varphi a\| \le t \|a\|`. -/
 theorem IsNPositive.norm_apply_le_of_forall_nonneg {φ : A →ₗ[ℂ] B} (hφ : IsNPositive 2 φ)
     {t : ℝ} (ht : ∀ p, 0 ≤ p → ‖p‖ ≤ 1 → ‖φ p‖ ≤ t) (a : A) : ‖φ a‖ ≤ t * ‖a‖ := by
   have h0 : 0 ≤ t := by simpa using ht 0 le_rfl (by simp)
   simpa [Unitization.norm_inr, ← Unitization.algebraMap_eq_inl, norm_algebraMap',
     abs_of_nonneg h0] using (hφ.unitizationLinearMap ht).norm_apply_le (a : A⁺¹)
 
-/-- The norm of a continuous `2`-positive map `ψ` is the limit of `‖ψ e‖` along any increasing
-approximate unit. -/
+/-- The norm of a continuous $`2`-positive map {lean}`ψ` is the limit of $`\|\psi e\|` along any
+increasing approximate unit. -/
 theorem IsNPositive.tendsto_norm_nhds_opNorm {ψ : A →L[ℂ] B} (hψ : IsNPositive 2 (ψ : A →ₗ[ℂ] B))
     {l : Filter A} (hl : l.IsIncreasingApproximateUnit) :
     Tendsto (fun e => ‖ψ e‖) l (𝓝 ‖ψ‖) := by
@@ -167,8 +174,8 @@ variable {A B F : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [LinearMapClass F ℂ A B] [CompletelyPositiveMapClass F A B]
 
 /-- The norm of a completely positive map, made continuous by
-`PositiveContinuousLinearMap.ofClass`, is the limit of `‖φ e‖` along any increasing approximate
-unit. -/
+{name}`PositiveContinuousLinearMap.ofClass`, is the limit of $`\|\varphi e\|` along any increasing
+approximate unit. -/
 theorem tendsto_norm_nhds_opNorm_ofClass (φ : F) {l : Filter A}
     (hl : l.IsIncreasingApproximateUnit) :
     Tendsto (fun e => ‖φ e‖) l
@@ -187,13 +194,14 @@ variable {A B C : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [NonUnitalCStarAlgebra C] [PartialOrder C] [StarOrderedRing C]
 
-/-- The unital extension `λ + a ↦ λ + φ a` of a completely positive contraction `φ : A → B` is a
-unital completely positive map `A⁺¹ →CP B⁺¹`. -/
+/-- The unital extension $`\lambda + a \mapsto \lambda + \varphi(a)` of a completely positive
+contraction $`\varphi : A \to B` is a unital completely positive map {lean}`A⁺¹ →CP B⁺¹`. -/
 noncomputable def unitization (φ : A →CP B) (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) : A⁺¹ →CP B⁺¹ :=
   ofIsNPositive (Unitization.linearMap 1 φ.toLinearMap) fun n => by
     simpa using (φ.isNPositive n).unitizationLinearMap (t := 1) fun p _ hp => (hφ p).trans hp
 
-/-- The underlying linear map of `φ.unitization hφ` is `Unitization.linearMap 1 φ`. -/
+/-- The underlying linear map of {lean}`φ.unitization hφ` is
+{lean}`Unitization.linearMap 1 φ.toLinearMap`. -/
 theorem toLinearMap_unitization (φ : A →CP B) (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) :
     (φ.unitization hφ).toLinearMap = Unitization.linearMap 1 φ.toLinearMap := by
   ext x <;> simp [unitization]
@@ -251,8 +259,8 @@ end
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- The extension `λ + a ↦ λ • 1 + φ a` of a completely positive contraction to the unitization
-of its domain, with values in its original unital target. -/
+/-- The extension $`\lambda + a \mapsto \lambda \cdot 1 + \varphi(a)` of a completely positive
+contraction to the unitization of its domain, with values in its original unital target. -/
 noncomputable def unitalExtension (φ : A →CP B) (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) : A⁺¹ →CP B :=
   (CompletelyPositiveMap.ofClass
     (Unitization.starLift (NonUnitalStarAlgHom.id ℂ B))).comp (φ.unitization hφ)
@@ -273,7 +281,7 @@ theorem unitalExtension_apply_one (φ : A →CP B) (hφ : ∀ a, ‖φ a‖ ≤ 
     φ.unitalExtension hφ 1 = 1 := by
   simp
 
-/-- A unital completely positive map agreeing with `φ` on the embedded algebra is its unital
+/-- A unital completely positive map agreeing with {lean}`φ` on the embedded algebra is its unital
 extension. -/
 theorem unitalExtension_unique (φ : A →CP B) (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖)
     {ψ : A⁺¹ →CP B} (hψ : ψ 1 = 1) (hφψ : ∀ a : A, ψ (a : A⁺¹) = φ a) :
@@ -309,10 +317,10 @@ section Compression
 
 open Unitization
 
-/-- For `e ∈ A`, the compression `x ↦ e⋆ x e` of the unitization `A⁺¹` into `A`, as a completely
-positive map: the products `e⋆ x e` lie in the ideal `A` of `A⁺¹`, and compressing a positive
-matrix over `A⁺¹` gives a positive matrix over `A`
-(`CStarMatrix.star_left_conjugate_unitization_nonneg`). -/
+/-- For $`e \in A`, the compression $`x \mapsto e^\star x e` of the unitization $`A^{+1}` into
+{lean}`A`, as a completely positive map: the products $`e^\star x e` lie in the ideal {lean}`A` of
+$`A^{+1}`, and compressing a positive matrix over $`A^{+1}` gives a positive matrix over {lean}`A`
+({name}`CStarMatrix.star_left_conjugate_unitization_nonneg`). -/
 noncomputable def unitizationCompression (e : A) : A⁺¹ →CP A where
   toLinearMap := sndHom ℂ ℂ A ∘ₗ LinearMap.mulLeftRight ℂ (star (e : A⁺¹), (e : A⁺¹))
   map_cstarMatrix_nonneg' k M hM := by
@@ -329,7 +337,7 @@ theorem unitizationCompression_apply_inr (e a : A) :
     unitizationCompression e (a : A⁺¹) = star e * a * e := by
   simp [unitizationCompression_apply, ← inr_star, ← inr_mul]
 
-/-- For a contraction `e`, the compression `x ↦ e⋆ x e` is a contraction. -/
+/-- For a contraction {lean}`e`, the compression $`x \mapsto e^\star x e` is a contraction. -/
 theorem norm_unitizationCompression_apply_le {e : A} (he : ‖e‖ ≤ 1) (x : A⁺¹) :
     ‖unitizationCompression e x‖ ≤ ‖x‖ := by
   rw [← norm_inr (𝕜 := ℂ), unitizationCompression_apply, inr_snd_of_fst_eq_zero (by simp)]

@@ -10,31 +10,39 @@ public import TauCeti.Analysis.CStarAlgebra.Homotopy.KTheory
 public import TauCeti.Analysis.CStarAlgebra.Projection.KZero.Exact
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Exact
 import TauCeti.Algebra.Exact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exactness of the mapping-cone sequences in `K`-theory
+# Exactness of the mapping-cone sequences in $`K`-theory
 
-For a `⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] B` of C⋆-algebras with mapping cone
-`C_φ = TauCeti.CStarMappingCone φ`, this file proves that the sequences
+For a non-unital $`\star`-homomorphism $`\varphi : A \to B` over $`\mathbb{C}` of C⋆-algebras
+with mapping cone
+$`C_{\varphi}` $`=` {name}`TauCeti.CStarMappingCone` $`\varphi`, this file proves that the sequences
 
-`K_i(SB) → K_i(C_φ) → K_i(A) → K_i(B)`, for `i = 0, 1`,
+$`K_i(SB) \to K_i(C_{\varphi}) \to K_i(A) \to K_i(B)`, for $`i = 0, 1`,
 
-are exact at `K_i(C_φ)` and at `K_i(A)`. Exactness at `K_i(C_φ)` is half-exactness of `K_i` for
-the extension `0 → SB → C_φ → A → 0`. Exactness at `K_i(A)` is half-exactness for the mapping
-cylinder extension `0 → C_φ → Z_φ → B → 0`, transported along the homotopy equivalence `Z_φ ≃ A`
-under which evaluation at `0` becomes `φ` (`TauCeti.CStarMappingCylinder.fstHomotopyEquiv`,
-`TauCeti.CStarMappingCylinder.evalHomotopy`).
+are exact at $`K_i(C_{\varphi})` and at $`K_i(A)`. Exactness at $`K_i(C_{\varphi})` is
+half-exactness of $`K_i` for the extension $`0 \to SB \to C_{\varphi} \to A \to 0`. Exactness at
+$`K_i(A)` is half-exactness for the mapping cylinder extension
+$`0 \to C_{\varphi} \to Z_{\varphi} \to B \to 0`, transported along the homotopy equivalence
+$`Z_{\varphi} \simeq A` under which evaluation at $`0` becomes $`\varphi`
+({name}`TauCeti.CStarMappingCylinder.fstHomotopyEquiv`,
+{name}`TauCeti.CStarMappingCylinder.evalHomotopy`).
 
 ## Main statements
 
-* `TauCeti.CStarMappingCone.range_unitizationKZero_map_inr_eq_ker`,
-  `range_unitizationKOne_map_inr_eq_ker`: exactness at `K_i(C_φ)`.
-* `TauCeti.CStarMappingCone.range_unitizationKZero_map_fstHom_eq_ker`,
-  `range_unitizationKOne_map_fstHom_eq_ker`: exactness at `K_i(A)`.
+* {forward}`TauCeti.CStarMappingCone.range_unitizationKZero_map_inr_eq_ker`,
+  {forward (full := TauCeti.CStarMappingCone.range_unitizationKOne_map_inr_eq_ker)}`range_unitizationKOne_map_inr_eq_ker`:
+  exactness at $`K_i(C_{\varphi})`.
+* {forward}`TauCeti.CStarMappingCone.range_unitizationKZero_map_fstHom_eq_ker`,
+  {forward (full := TauCeti.CStarMappingCone.range_unitizationKOne_map_fstHom_eq_ker)}`range_unitizationKOne_map_fstHom_eq_ker`:
+  exactness at $`K_i(A)`.
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Theorem 8.2.2 and Corollary 8.2.3.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Theorem 8.2.2 and Corollary 8.2.3.
 -/
 
 public section
@@ -45,22 +53,22 @@ namespace CStarMappingCone
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B] (φ : A →⋆ₙₐ[ℂ] B)
 
-/-- **Exactness at `K₀(C_φ)`.** `K₀(SB) → K₀(C_φ) → K₀(A)` is exact. -/
+/-- *Exactness at $`K_0(C_{\varphi})`.* $`K_0(SB) \to K_0(C_{\varphi}) \to K_0(A)` is exact. -/
 theorem range_unitizationKZero_map_inr_eq_ker :
     (UnitizationKZero.map (inr φ)).range =
       (UnitizationKZero.map (CStarPullback.fstHom φ CStarCone.evalOne)).ker :=
   UnitizationKZero.range_map_eq_ker_map (inr_injective φ)
     (CStarPullback.fstHom_surjective φ CStarCone.evalOne_surjective) (exact_inr_fstHom φ)
 
-/-- **Exactness at `K₁(C_φ)`.** `K₁(SB) → K₁(C_φ) → K₁(A)` is exact. -/
+/-- *Exactness at $`K_1(C_{\varphi})`.* $`K_1(SB) \to K_1(C_{\varphi}) \to K_1(A)` is exact. -/
 theorem range_unitizationKOne_map_inr_eq_ker :
     (UnitizationKOne.map (inr φ)).range =
       (UnitizationKOne.map (CStarPullback.fstHom φ CStarCone.evalOne)).ker :=
   UnitizationKOne.range_map_eq_ker_map (inr_injective φ)
     (CStarPullback.fstHom_surjective φ CStarCone.evalOne_surjective) (exact_inr_fstHom φ)
 
-/-- **Exactness at `K₀(A)`.** `K₀(C_φ) → K₀(A) → K₀(B)` is exact: a class of `K₀(A)` killed by
-`φ` comes from the mapping cone. -/
+/-- *Exactness at $`K_0(A)`.* $`K_0(C_{\varphi}) \to K_0(A) \to K_0(B)` is exact: a class of
+$`K_0(A)` killed by {lean}`φ` comes from the mapping cone. -/
 theorem range_unitizationKZero_map_fstHom_eq_ker :
     (UnitizationKZero.map (CStarPullback.fstHom φ CStarCone.evalOne)).range =
       (UnitizationKZero.map φ).ker := by
@@ -78,8 +86,8 @@ theorem range_unitizationKZero_map_fstHom_eq_ker :
     (CStarMappingCylinder.ofCone_injective φ) (CStarMappingCylinder.evalZero_surjective φ)
     (CStarMappingCylinder.exact_ofCone_evalZero φ)) e.unitizationKZero_map_toFun_bijective.2
 
-/-- **Exactness at `K₁(A)`.** `K₁(C_φ) → K₁(A) → K₁(B)` is exact: a class of `K₁(A)` killed by
-`φ` comes from the mapping cone. -/
+/-- *Exactness at $`K_1(A)`.* $`K_1(C_{\varphi}) \to K_1(A) \to K_1(B)` is exact: a class of
+$`K_1(A)` killed by {lean}`φ` comes from the mapping cone. -/
 theorem range_unitizationKOne_map_fstHom_eq_ker :
     (UnitizationKOne.map (CStarPullback.fstHom φ CStarCone.evalOne)).range =
       (UnitizationKOne.map φ).ker := by

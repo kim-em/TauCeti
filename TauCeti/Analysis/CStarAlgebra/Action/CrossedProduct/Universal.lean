@@ -10,28 +10,35 @@ public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Disintegration
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Functoriality
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Nondegenerate
 
+set_option doc.verso true
+
 /-!
 # The multiplier universal property of full crossed products
 
-For an action `α` of a locally compact group `G : Type u` on a C⋆-algebra `A : Type v` with left
-Haar measure `μ`, `coefficientMultiplier` and `groupMultiplier` form
-`FullCrossedProduct.covariantMultiplierHom α μ`, whose strict Bochner integrated form on `C_c(G, A)`
-is the inclusion into `A ⋊_α G ⊆ 𝓜(ℂ, A ⋊_α G)`
-(`FullCrossedProduct.integratedMultiplier_covariantMultiplierHom`,
-`FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_snd`). Every
-`CovariantMultiplierHom` into `𝓜(ℂ, B)` (`B : Type w` in any universe) integrates to
-`CovariantMultiplierHom.integratedFull : A ⋊_α G →⋆ₙₐ[ℂ] 𝓜(ℂ, B)`, inverse to
-`NonUnitalStarAlgHom.toCovariantMultiplierHom` on nondegenerate homomorphisms
-(`NonUnitalStarAlgHom.integratedFull_toCovariantMultiplierHom`,
-`CovariantMultiplierHom.toCovariantMultiplierHom_integratedFull`,
-`CovariantMultiplierHom.eq_integratedFull_iff`,
-`CovariantMultiplierHom.existsUnique_isMultiplierNondegenerate_extendToMultiplier_eq`,
-`NonUnitalStarAlgHom.IsMultiplierNondegenerate.existsUnique_covariantMultiplierHom_integratedFull`).
+For an action $`\alpha` of a locally compact group $`G : \operatorname{Type} u` on a C⋆-algebra
+$`A : \operatorname{Type} v` with left Haar measure $`\mu`,
+{name}`TauCeti.CStarAction.FullCrossedProduct.coefficientMultiplier` and
+{name}`TauCeti.CStarAction.FullCrossedProduct.groupMultiplier` form
+{forward}`TauCeti.CStarAction.FullCrossedProduct.covariantMultiplierHom` for $`\alpha` and $`\mu`,
+whose strict Bochner integrated form on $`C_c(G, A)` is the inclusion into
+$`A \rtimes_\alpha G \subseteq \mathcal{M}(\mathbb{C}, A \rtimes_\alpha G)`
+({forward}`TauCeti.CStarAction.FullCrossedProduct.integratedMultiplier_covariantMultiplierHom`,
+{forward}`TauCeti.CStarAction.FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_snd`).
+Every {name}`TauCeti.CStarAction.CovariantMultiplierHom` into $`\mathcal{M}(\mathbb{C}, B)`
+($`B : \operatorname{Type} w` in any universe) integrates to
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.integratedFull`, a non-unital
+$`\mathbb{C}`-linear ⋆-homomorphism $`A \rtimes_\alpha G \to \mathcal{M}(\mathbb{C}, B)`, inverse to
+{forward}`NonUnitalStarAlgHom.toCovariantMultiplierHom` on nondegenerate homomorphisms
+({forward}`NonUnitalStarAlgHom.integratedFull_toCovariantMultiplierHom`,
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.toCovariantMultiplierHom_integratedFull`,
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.eq_integratedFull_iff`,
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.existsUnique_isMultiplierNondegenerate_extendToMultiplier_eq`,
+{forward}`NonUnitalStarAlgHom.IsMultiplierNondegenerate.existsUnique_covariantMultiplierHom_integratedFull`).
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 2.39 and Theorem 2.61.
-* Iain Raeburn, *On crossed products and Takai duality*, Proc. Edinburgh Math. Soc. 31 (1988),
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 2.39 and Theorem 2.61.
+* Iain Raeburn, _On crossed products and Takai duality_, Proc. Edinburgh Math. Soc. 31 (1988),
   321–330.
 -/
 
@@ -53,7 +60,9 @@ namespace TauCeti.CStarAction
 namespace FullCrossedProduct
 
 variable (α μ) in
-/-- The canonical maps `i_A` and `i_G` into `𝓜(ℂ, A ⋊_α G)` as a `CovariantMultiplierHom`. -/
+/-- The canonical maps $`i_A` and $`i_G` into $`\mathcal{M}(\mathbb{C}, A \rtimes_\alpha G)` as a
+{name}`CovariantMultiplierHom`.
+-/
 def covariantMultiplierHom : CovariantMultiplierHom α (FullCrossedProduct α μ) where
   coefficient := coefficientMultiplier α μ
   group := groupMultiplier α μ
@@ -68,7 +77,8 @@ theorem covariantMultiplierHom_coefficient :
 theorem covariantMultiplierHom_group :
     (covariantMultiplierHom α μ).group = groupMultiplier α μ := (rfl)
 
-/-- Composing `(i_A, i_G)` with `L.multiplierExtension hL` yields `L.toCovariantRepresentation`. -/
+/-- Composing $`(i_A, i_G)` with {lean}`L.multiplierExtension hL` yields
+{lean}`L.toCovariantRepresentation`. -/
 @[simp]
 theorem toCovariantRepresentation_covariantMultiplierHom {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -76,7 +86,8 @@ theorem toCovariantRepresentation_covariantMultiplierHom {H : Type*} [NormedAddC
     (covariantMultiplierHom α μ).toCovariantRepresentation hL = L.toCovariantRepresentation hL :=
   CovariantRepresentation.ext (by ext; simp) (DFunLike.ext _ _ fun _ => by simp)
 
-/-- The strict integrated form of `(i_A, i_G)` on `C_c(G, A)` is the inclusion into `𝓜(ℂ, A ⋊_α G)`.
+/-- The strict integrated form of $`(i_A, i_G)` on $`C_c(G, A)` is the inclusion into
+$`\mathcal{M}(\mathbb{C}, A \rtimes_\alpha G)`.
 -/
 @[simp]
 theorem integratedMultiplier_covariantMultiplierHom (f : C_c(G, A)) :
@@ -86,12 +97,14 @@ theorem integratedMultiplier_covariantMultiplierHom (f : C_c(G, A)) :
     simpa using integral_coefficientMultiplier_mul_groupMultiplier_fst
       (ConvolutionAlgebra.toConv f) x
 
-/-- The integrated ⋆-homomorphism of `(i_A, i_G)` is `of α μ` into `𝓜(ℂ, A ⋊_α G)`. -/
+/-- The integrated ⋆-homomorphism of $`(i_A, i_G)` is {lean}`of α μ` into
+$`\mathcal{M}(\mathbb{C}, A \rtimes_\alpha G)`. -/
 theorem integratedStarAlgHom_covariantMultiplierHom (f : ConvolutionAlgebra α μ) :
     (covariantMultiplierHom α μ).integratedStarAlgHom μ f =
       (of α μ f : 𝓜(ℂ, FullCrossedProduct α μ)) := by simp
 
-/-- Right multiplication by `of α μ f` equals `∫ s, (i_A(f s) i_G(s)).snd y ∂μ`. -/
+/-- Right multiplication by {lean}`of α μ f` equals the integral over $`s` (against $`\mu`) of the
+right centralizer of $`i_A(f(s))\, i_G(s)` applied to $`y`. -/
 theorem integral_coefficientMultiplier_mul_groupMultiplier_snd (f : ConvolutionAlgebra α μ)
     (y : FullCrossedProduct α μ) :
     ∫ s, (coefficientMultiplier α μ (f.ofConv s) *
@@ -102,7 +115,8 @@ theorem integral_coefficientMultiplier_mul_groupMultiplier_snd (f : ConvolutionA
     CovariantMultiplierHom.integratedMultiplier_snd_apply, covariantMultiplierHom_coefficient,
     covariantMultiplierHom_group]
 
-/-- Left centralizers of integrated canonical multipliers have dense span in `A ⋊_α G`. -/
+/-- Left centralizers of integrated canonical multipliers have dense span in $`A \rtimes_\alpha G`.
+-/
 theorem dense_span_integratedMultiplier_covariantMultiplierHom :
     Dense (Submodule.span ℂ
       (⋃ f : C_c(G, A), Set.range ((covariantMultiplierHom α μ).integratedMultiplier μ f).fst) :
@@ -121,7 +135,8 @@ open FullCrossedProduct
 variable (M : CovariantMultiplierHom α B)
 
 variable (μ) in
-/-- Continuous extension of `M.integratedStarAlgHom μ` to `FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B)`.
+/-- Continuous extension of {lean}`M.integratedStarAlgHom μ` to
+{lean}`FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B)`.
 -/
 def integratedFull : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B) :=
   FullCrossedProduct.lift (M.integratedStarAlgHom μ) (M.norm_integratedStarAlgHom_le_fullSeminorm μ)
@@ -137,8 +152,8 @@ theorem integratedFull_comp_of :
   NonUnitalStarAlgHom.ext M.integratedFull_of
 
 variable (μ) in
-/-- Composing `M.integratedFull μ` with `ρ.multiplierExtension hρ` gives `integratedFull` of
-`M.toCovariantRepresentation hρ`. -/
+/-- Composing {lean}`M.integratedFull μ` with {lean}`ρ.multiplierExtension hρ` gives
+{name}`integratedFull` of {lean}`M.toCovariantRepresentation hρ`. -/
 @[simp]
 theorem multiplierExtension_comp_integratedFull {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
@@ -156,7 +171,8 @@ theorem multiplierExtension_integratedFull_apply {H : Type*} [NormedAddCommGroup
   DFunLike.congr_fun (M.multiplierExtension_comp_integratedFull μ hρ) x
 
 variable (μ) in
-/-- `ψ.extendToMultiplier hψ ∘ M.integratedFull μ` equals `(M.map hψ).integratedFull μ`. -/
+/-- {lean}`ψ.extendToMultiplier hψ ∘ M.integratedFull μ` equals {lean}`(M.map hψ).integratedFull μ`.
+-/
 @[simp]
 theorem extendToMultiplier_comp_integratedFull {C : Type*} [NonUnitalCStarAlgebra C]
     {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)} (hψ : ψ.IsMultiplierNondegenerate) :
@@ -164,7 +180,7 @@ theorem extendToMultiplier_comp_integratedFull {C : Type*} [NonUnitalCStarAlgebr
       (M.map hψ).integratedFull μ :=
   FullCrossedProduct.starAlgHom_ext <| NonUnitalStarAlgHom.ext fun _ => by simp
 
-/-- Pointwise form of `extendToMultiplier_comp_integratedFull`. -/
+/-- Pointwise form of {name}`extendToMultiplier_comp_integratedFull`. -/
 @[simp]
 theorem extendToMultiplier_integratedFull_apply {C : Type*} [NonUnitalCStarAlgebra C]
     {ψ : B →⋆ₙₐ[ℂ] 𝓜(ℂ, C)} (hψ : ψ.IsMultiplierNondegenerate) (x : FullCrossedProduct α μ) :
@@ -172,7 +188,8 @@ theorem extendToMultiplier_integratedFull_apply {C : Type*} [NonUnitalCStarAlgeb
   DFunLike.congr_fun (M.extendToMultiplier_comp_integratedFull μ hψ) x
 
 variable (μ) in
-/-- Naturality of `CovariantMultiplierHom.integratedFull` under equivariant coefficient maps. -/
+/-- Naturality of {name}`CovariantMultiplierHom.integratedFull` under equivariant coefficient maps.
+-/
 @[simp]
 theorem integratedFull_comp_fullCrossedProductMap {A' : Type v} [NonUnitalCStarAlgebra A']
     {α' : CStarAction G A'} (φ : Hom α' α) :
@@ -185,7 +202,7 @@ theorem integratedFull_fullCrossedProductMap_apply {A' : Type v} [NonUnitalCStar
     M.integratedFull μ (φ.fullCrossedProductMap μ x) = (M.comap φ).integratedFull μ x :=
   DFunLike.congr_fun (M.integratedFull_comp_fullCrossedProductMap μ φ) x
 
-/-- `M.integratedFull μ` vanishes if and only if `M.coefficient = 0`. -/
+/-- {lean}`M.integratedFull μ` vanishes if and only if {lean}`M.coefficient = 0`. -/
 @[simp]
 theorem integratedFull_eq_zero_iff : M.integratedFull μ = 0 ↔ M.coefficient = 0 :=
   ⟨fun h => NonUnitalStarAlgHom.ext fun a =>
@@ -199,8 +216,8 @@ theorem integratedFull_eq_zero_iff : M.integratedFull μ = 0 ↔ M.coefficient =
       DoubleCentralizer.ext_fst fun _ => by simp [h]⟩
 
 variable (μ) in
-/-- `M.integratedFull μ` vanishes after `φ.fullCrossedProductMap μ` precisely when `M.coefficient`
-vanishes on the range of `φ`. -/
+/-- {lean}`M.integratedFull μ` vanishes after {lean}`φ.fullCrossedProductMap μ` precisely when
+{lean}`M.coefficient` vanishes on the range of {lean}`φ`. -/
 theorem integratedFull_comp_fullCrossedProductMap_eq_zero_iff
     {A' : Type v} [NonUnitalCStarAlgebra A'] {α' : CStarAction G A'} (φ : Hom α' α) :
     (M.integratedFull μ).comp (φ.fullCrossedProductMap μ) = 0 ↔
@@ -211,8 +228,8 @@ theorem integratedFull_comp_fullCrossedProductMap_eq_zero_iff
     NonUnitalStarAlgHom.zero_apply]
 
 variable (μ) in
-/-- `M.integratedFull μ` vanishes on `(φ.fullCrossedProductMap μ).range` precisely when
-`M.coefficient` vanishes on the range of `φ`. -/
+/-- {lean}`M.integratedFull μ` vanishes on {lean}`(φ.fullCrossedProductMap μ).range` precisely when
+{lean}`M.coefficient` vanishes on the range of {lean}`φ`. -/
 theorem forall_mem_range_fullCrossedProductMap_integratedFull_eq_zero_iff
     {A' : Type v} [NonUnitalCStarAlgebra A'] {α' : CStarAction G A'} (φ : Hom α' α) :
     (∀ y ∈ (φ.fullCrossedProductMap μ).range, M.integratedFull μ y = 0) ↔
@@ -221,21 +238,25 @@ theorem forall_mem_range_fullCrossedProductMap_integratedFull_eq_zero_iff
   simp only [NonUnitalStarAlgHom.mem_range, forall_exists_index, forall_apply_eq_imp_iff,
     NonUnitalStarAlgHom.comp_apply, NonUnitalStarAlgHom.zero_apply]
 
-/-- `M.integratedFull μ` sends `(i_A(a)).fst x` to `M.coefficient a * M.integratedFull μ x`. -/
+/-- {lean}`M.integratedFull μ` sends $`(i_A(a))_{\mathrm{fst}}(x)` to
+{lean}`M.coefficient a * M.integratedFull μ x`. -/
 @[simp]
 theorem integratedFull_coefficientMultiplier_fst (a : A) (x : FullCrossedProduct α μ) :
     M.integratedFull μ ((coefficientMultiplier α μ a).fst x) =
       M.coefficient a * M.integratedFull μ x :=
   FullCrossedProduct.induction_on x (isClosed_eq (by fun_prop) (by fun_prop)) fun _ => by simp
 
-/-- `M.integratedFull μ` sends `(i_G(r)).fst x` to `M.group r * M.integratedFull μ x`. -/
+/-- {lean}`M.integratedFull μ` sends $`(i_G(r))_{\mathrm{fst}}(x)` to
+{lean}`M.group r * M.integratedFull μ x`.
+-/
 @[simp]
 theorem integratedFull_groupMultiplier_fst (r : G) (x : FullCrossedProduct α μ) :
     M.integratedFull μ ((groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)).fst x) =
       M.group r * M.integratedFull μ x :=
   FullCrossedProduct.induction_on x (isClosed_eq (by fun_prop) (by fun_prop)) fun _ => by simp
 
-/-- `M.integratedFull μ` sends `(i_A(a)).snd x` to `M.integratedFull μ x * M.coefficient a`. -/
+/-- {lean}`M.integratedFull μ` sends $`(i_A(a))_{\mathrm{snd}}(x)` to
+{lean}`M.integratedFull μ x * M.coefficient a`. -/
 @[simp]
 theorem integratedFull_coefficientMultiplier_snd (a : A) (x : FullCrossedProduct α μ) :
     M.integratedFull μ ((coefficientMultiplier α μ a).snd x) =
@@ -243,7 +264,9 @@ theorem integratedFull_coefficientMultiplier_snd (a : A) (x : FullCrossedProduct
   FullCrossedProduct.induction_on x (isClosed_eq (by fun_prop) (by fun_prop)) fun _ => by
     simp [map_star, star_mul]
 
-/-- `M.integratedFull μ` sends `(i_G(r)).snd x` to `M.integratedFull μ x * M.group r`. -/
+/-- {lean}`M.integratedFull μ` sends $`(i_G(r))_{\mathrm{snd}}(x)` to
+{lean}`M.integratedFull μ x * M.group r`.
+-/
 @[simp]
 theorem integratedFull_groupMultiplier_snd (r : G) (x : FullCrossedProduct α μ) :
     M.integratedFull μ ((groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)).snd x) =
@@ -252,7 +275,8 @@ theorem integratedFull_groupMultiplier_snd (r : G) (x : FullCrossedProduct α μ
     simp [map_star, star_mul, ← Unitary.star_eq_inv]
 
 variable (μ) in
-/-- `M.integratedFull μ` spans the same closed essential subspace of `B` as `M.coefficient`. -/
+/-- {lean}`M.integratedFull μ` spans the same closed essential subspace of {lean}`B` as
+{lean}`M.coefficient`. -/
 theorem topologicalClosure_span_integratedFull :
     (Submodule.span ℂ (⋃ x, Set.range (M.integratedFull μ x).fst)).topologicalClosure =
       (Submodule.span ℂ (⋃ a, Set.range (M.coefficient a).fst)).topologicalClosure := by
@@ -262,7 +286,8 @@ theorem topologicalClosure_span_integratedFull :
     ConvolutionAlgebra.ofConv_toConv] using M.topologicalClosure_span_integratedMultiplier μ
 
 variable (μ) in
-/-- `M.integratedFull μ` is multiplier-nondegenerate if and only if `M.coefficient` is. -/
+/-- {lean}`M.integratedFull μ` is multiplier-nondegenerate if and only if {lean}`M.coefficient` is.
+-/
 @[simp]
 theorem isMultiplierNondegenerate_integratedFull_iff :
     (M.integratedFull μ).IsMultiplierNondegenerate ↔ M.coefficient.IsMultiplierNondegenerate := by
@@ -273,7 +298,9 @@ end CovariantMultiplierHom
 
 namespace FullCrossedProduct
 
-/-- Integrating `(i_A, i_G)` yields the canonical embedding `A ⋊_α G →⋆ₙₐ[ℂ] 𝓜(ℂ, A ⋊_α G)`. -/
+/-- Integrating $`(i_A, i_G)` yields the canonical embedding of $`A \rtimes_\alpha G` into
+$`\mathcal{M}(\mathbb{C}, A \rtimes_\alpha G)` (a non-unital $`\mathbb{C}`-linear ⋆-homomorphism).
+-/
 @[simp]
 theorem integratedFull_covariantMultiplierHom :
     (covariantMultiplierHom α μ).integratedFull μ =
@@ -287,7 +314,7 @@ namespace Hom
 open FullCrossedProduct
 
 variable (μ) in
-/-- `φ.fullCrossedProductMap μ` intertwines left canonical coefficient multipliers. -/
+/-- {lean}`φ.fullCrossedProductMap μ` intertwines left canonical coefficient multipliers. -/
 @[simp]
 theorem fullCrossedProductMap_coefficientMultiplier_fst
     {A' : Type v} [NonUnitalCStarAlgebra A'] {α' : CStarAction G A'}
@@ -305,7 +332,7 @@ theorem fullCrossedProductMap_coefficientMultiplier_fst
     simp
 
 variable (μ) in
-/-- `φ.fullCrossedProductMap μ` intertwines left canonical group multipliers. -/
+/-- {lean}`φ.fullCrossedProductMap μ` intertwines left canonical group multipliers. -/
 @[simp]
 theorem fullCrossedProductMap_groupMultiplier_fst
     {A' : Type v} [NonUnitalCStarAlgebra A'] {α' : CStarAction G A'}
@@ -334,12 +361,16 @@ namespace NonUnitalStarAlgHom
 
 open TauCeti TauCeti.CStarAction TauCeti.CStarAction.FullCrossedProduct
 
-/-- Disintegrate a nondegenerate `Φ : A ⋊_α G →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` into a `CovariantMultiplierHom`. -/
+/-- Disintegrate a nondegenerate $`\Phi` from $`A \rtimes_\alpha G` to $`\mathcal{M}(\mathbb{C}, B)`
+(a non-unital $`\mathbb{C}`-linear ⋆-homomorphism) into a {name}`CovariantMultiplierHom`. -/
 def toCovariantMultiplierHom (Φ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B))
     (hΦ : Φ.IsMultiplierNondegenerate) : CovariantMultiplierHom α B :=
   (covariantMultiplierHom α μ).map hΦ
 
-/-- Disintegrating the canonical inclusion `A ⋊_α G →⋆ₙₐ[ℂ] 𝓜(ℂ, A ⋊_α G)` recovers `(i_A, i_G)`. -/
+/-- Disintegrating the canonical inclusion of $`A \rtimes_\alpha G` into
+$`\mathcal{M}(\mathbb{C}, A \rtimes_\alpha G)` (a non-unital $`\mathbb{C}`-linear ⋆-homomorphism)
+recovers $`(i_A, i_G)`.
+-/
 @[simp]
 theorem toCovariantMultiplierHom_coeHom
     (h : (DoubleCentralizer.coeHom (𝕜 := ℂ) :
@@ -360,13 +391,14 @@ theorem coe_toCovariantMultiplierHom_group (r : G) :
     ((Φ.toCovariantMultiplierHom hΦ).group r : 𝓜(ℂ, B)) =
       Φ.extendToMultiplier hΦ (groupMultiplier α μ r) := by simp [toCovariantMultiplierHom]
 
-/-- `Φ.toCovariantMultiplierHom hΦ` has a multiplier-nondegenerate coefficient map. -/
+/-- {lean}`Φ.toCovariantMultiplierHom hΦ` has a multiplier-nondegenerate coefficient map. -/
 theorem isMultiplierNondegenerate_toCovariantMultiplierHom_coefficient :
     (Φ.toCovariantMultiplierHom hΦ).coefficient.IsMultiplierNondegenerate :=
   toCovariantMultiplierHom_coefficient hΦ ▸
     hΦ.extendToMultiplier_comp isMultiplierNondegenerate_coefficientMultiplier
 
-/-- Disintegrating `(ψ.extendToMultiplier hψ) ∘ Φ` equals `(Φ.toCovariantMultiplierHom hΦ).map hψ`.
+/-- Disintegrating {lean}`(ψ.extendToMultiplier hψ) ∘ Φ` equals
+{lean}`(Φ.toCovariantMultiplierHom hΦ).map hψ`.
 -/
 @[simp]
 theorem toCovariantMultiplierHom_extendToMultiplier_comp {C : Type*} [NonUnitalCStarAlgebra C]
@@ -375,7 +407,8 @@ theorem toCovariantMultiplierHom_extendToMultiplier_comp {C : Type*} [NonUnitalC
     ((ψ.extendToMultiplier hψ).toNonUnitalStarAlgHom.comp Φ).toCovariantMultiplierHom h =
       (Φ.toCovariantMultiplierHom hΦ).map hψ := by simp [toCovariantMultiplierHom]
 
-/-- `(Φ.toCovariantMultiplierHom hΦ).toCovariantRepresentation hρ` disintegrates `ρ' ∘ Φ`. -/
+/-- {lean}`(Φ.toCovariantMultiplierHom hΦ).toCovariantRepresentation hρ` disintegrates
+$`\rho' \circ \Phi`. -/
 @[simp]
 theorem toCovariantRepresentation_toCovariantMultiplierHom {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ρ : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hρ : ρ.IsNondegenerate) :
@@ -398,8 +431,9 @@ theorem integratedStarAlgHom_toCovariantMultiplierHom :
     (Φ.toCovariantMultiplierHom hΦ).integratedStarAlgHom μ = Φ.comp (of α μ) :=
   NonUnitalStarAlgHom.ext fun _ => by simp [CovariantMultiplierHom.integratedStarAlgHom_apply]
 
-/-- Uniqueness of multiplier disintegration: any `M` with `M.integratedStarAlgHom μ = Φ ∘ of α μ`
-has nondegenerate `M.coefficient` and equals `Φ.toCovariantMultiplierHom hΦ`. -/
+/-- Uniqueness of multiplier disintegration: any {lean}`M` with
+{lean}`M.integratedStarAlgHom μ = Φ ∘ of α μ` has nondegenerate {lean}`M.coefficient` and equals
+{lean}`Φ.toCovariantMultiplierHom hΦ`. -/
 theorem eq_toCovariantMultiplierHom_of_integratedStarAlgHom_eq {M : CovariantMultiplierHom α B}
     (hM : M.integratedStarAlgHom μ = Φ.comp (of α μ)) : M = Φ.toCovariantMultiplierHom hΦ := by
   have hint (f : C_c(G, A)) :
@@ -413,7 +447,7 @@ theorem eq_toCovariantMultiplierHom_of_integratedStarAlgHom_eq {M : CovariantMul
   exact M.eq_of_integratedStarAlgHom_eq μ hMnd
     (hM.trans (integratedStarAlgHom_toCovariantMultiplierHom hΦ).symm)
 
-/-- Integrating `Φ.toCovariantMultiplierHom hΦ` recovers `Φ`. -/
+/-- Integrating {lean}`Φ.toCovariantMultiplierHom hΦ` recovers {lean}`Φ`. -/
 @[simp]
 theorem integratedFull_toCovariantMultiplierHom :
     (Φ.toCovariantMultiplierHom hΦ).integratedFull μ = Φ :=
@@ -421,7 +455,8 @@ theorem integratedFull_toCovariantMultiplierHom :
     (Φ.toCovariantMultiplierHom hΦ).integratedFull_comp_of.trans
       (integratedStarAlgHom_toCovariantMultiplierHom hΦ)
 
-/-- For nondegenerate `Φ`, `M = Φ.toCovariantMultiplierHom hΦ` iff `M.integratedFull μ = Φ`. -/
+/-- For nondegenerate {lean}`Φ`, {lean}`M = Φ.toCovariantMultiplierHom hΦ` iff
+{lean}`M.integratedFull μ = Φ`. -/
 theorem eq_toCovariantMultiplierHom_iff {M : CovariantMultiplierHom α B} :
     M = Φ.toCovariantMultiplierHom hΦ ↔ M.integratedFull μ = Φ :=
   ⟨fun h => h ▸ integratedFull_toCovariantMultiplierHom hΦ, fun h =>
@@ -429,8 +464,10 @@ theorem eq_toCovariantMultiplierHom_iff {M : CovariantMultiplierHom α B} :
       (M.integratedFull_comp_of.symm.trans (congrArg (·.comp (of α μ)) h))⟩
 
 include hΦ in
-/-- Every nondegenerate `Φ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is `M.integratedFull μ` for a
-unique `M : CovariantMultiplierHom α B`, which has nondegenerate `M.coefficient`. -/
+/-- Every nondegenerate {lean}`Φ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` is
+{name}`TauCeti.CStarAction.CovariantMultiplierHom.integratedFull` of $`M` with respect to μ for a
+unique $`M` of type {lean}`CovariantMultiplierHom α B`, which has nondegenerate
+{name}`TauCeti.CStarAction.CovariantMultiplierHom.coefficient` of $`M`. -/
 theorem IsMultiplierNondegenerate.existsUnique_covariantMultiplierHom_integratedFull :
     ∃! M : CovariantMultiplierHom α B, M.integratedFull μ = Φ :=
   ⟨Φ.toCovariantMultiplierHom hΦ, integratedFull_toCovariantMultiplierHom hΦ,
@@ -444,7 +481,7 @@ namespace TauCeti.CStarAction.CovariantMultiplierHom
 
 open FullCrossedProduct
 
-/-- Disintegrating `M.integratedFull μ` recovers `M`. -/
+/-- Disintegrating {lean}`M.integratedFull μ` recovers {lean}`M`. -/
 @[simp]
 theorem toCovariantMultiplierHom_integratedFull (M : CovariantMultiplierHom α B)
     (h : (M.integratedFull μ).IsMultiplierNondegenerate) :
@@ -452,7 +489,8 @@ theorem toCovariantMultiplierHom_integratedFull (M : CovariantMultiplierHom α B
   (NonUnitalStarAlgHom.eq_toCovariantMultiplierHom_of_integratedStarAlgHom_eq h
     M.integratedFull_comp_of.symm).symm
 
-/-- Applying the extension of `M.integratedFull μ` to `i_A(a)` recovers `M.coefficient a`. -/
+/-- Applying the extension of {lean}`M.integratedFull μ` to $`i_A(a)` recovers
+{lean}`M.coefficient a`. -/
 @[simp]
 theorem extendToMultiplier_integratedFull_coefficientMultiplier (M : CovariantMultiplierHom α B)
     (h : (M.integratedFull μ).IsMultiplierNondegenerate) (a : A) :
@@ -461,7 +499,7 @@ theorem extendToMultiplier_integratedFull_coefficientMultiplier (M : CovariantMu
     NonUnitalStarAlgHom.comp_apply, StarAlgHom.coe_toNonUnitalStarAlgHom] using
       DFunLike.congr_fun (congrArg (·.coefficient) (M.toCovariantMultiplierHom_integratedFull h)) a
 
-/-- Applying the extension of `M.integratedFull μ` to `i_G(r)` recovers `M.group r`. -/
+/-- Applying the extension of {lean}`M.integratedFull μ` to $`i_G(r)` recovers {lean}`M.group r`. -/
 @[simp]
 theorem extendToMultiplier_integratedFull_groupMultiplier (M : CovariantMultiplierHom α B)
     (h : (M.integratedFull μ).IsMultiplierNondegenerate) (r : G) :
@@ -469,9 +507,9 @@ theorem extendToMultiplier_integratedFull_groupMultiplier (M : CovariantMultipli
   simpa only [NonUnitalStarAlgHom.coe_toCovariantMultiplierHom_group] using
     congrArg (fun N => (N.group r : 𝓜(ℂ, B))) (M.toCovariantMultiplierHom_integratedFull h)
 
-/-- Universal property of `(A ⋊_α G, i_A, i_G)`: a nondegenerate
-`Φ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` equals `M.integratedFull μ` iff `Φ.extendToMultiplier`
-sends `i_A` to `M.coefficient` and `i_G` to `M.group`. -/
+/-- Universal property of $`(A \rtimes_\alpha G, i_A, i_G)`: a nondegenerate
+{lean}`Φ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` equals {lean}`M.integratedFull μ` iff
+{lean}`Φ.extendToMultiplier` sends $`i_A` to {lean}`M.coefficient` and $`i_G` to {lean}`M.group`. -/
 theorem eq_integratedFull_iff {M : CovariantMultiplierHom α B}
     {Φ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B)} (hΦ : Φ.IsMultiplierNondegenerate) :
     Φ = M.integratedFull μ ↔
@@ -489,9 +527,9 @@ theorem eq_integratedFull_iff {M : CovariantMultiplierHom α B}
           rw [NonUnitalStarAlgHom.coe_toCovariantMultiplierHom_group, hG])⟩
 
 variable (μ) in
-/-- Universal property of `(A ⋊_α G, i_A, i_G)` (Williams, Theorem 2.61): for `M` with
-nondegenerate `M.coefficient`, `M.integratedFull μ` is the unique nondegenerate `Φ` whose extension
-sends `i_A` to `M.coefficient` and `i_G` to `M.group`. -/
+/-- Universal property of $`(A \rtimes_\alpha G, i_A, i_G)` (Williams, Theorem 2.61): for {lean}`M`
+with nondegenerate {lean}`M.coefficient`, {lean}`M.integratedFull μ` is the unique nondegenerate
+$`\Phi` whose extension sends $`i_A` to {lean}`M.coefficient` and $`i_G` to {lean}`M.group`. -/
 theorem existsUnique_isMultiplierNondegenerate_extendToMultiplier_eq
     (M : CovariantMultiplierHom α B) (hM : M.coefficient.IsMultiplierNondegenerate) :
     ∃! Φ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] 𝓜(ℂ, B), ∃ hΦ : Φ.IsMultiplierNondegenerate,

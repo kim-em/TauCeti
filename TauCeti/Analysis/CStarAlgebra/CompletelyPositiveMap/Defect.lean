@@ -12,44 +12,54 @@ import TauCeti.Analysis.CStarAlgebra.Matrix.HilbertSchmidt
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.InnerProductSpace.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity defects of completely positive contractions into matrices
 
-For a completely positive contraction (c.p.c.) `φ : A → M_k` from a possibly nonunital
-C⋆-algebra, the *2-norm defect* and the *norm defect* at `a` are
-`d₂(φ, a) = Re tr_k(φ(a⋆a) - φ(a)⋆φ(a))` (`CompletelyPositiveMap.twoNormDefect`) and
-`d_∞(φ, a) = ‖φ(a⋆a) - φ(a)⋆φ(a)‖` (`CompletelyPositiveMap.normDefect`). The matrix
-`φ(a⋆a) - φ(a)⋆φ(a)` is positive by the Kadison–Schwarz inequality for c.p.c. maps,
-`CompletelyPositiveMap.star_map_mul_map_le_of_norm_map_le` (from the operator version
-`CompletelyPositiveMap.star_map_mul_map_le_of_opNorm_le_one`), so both defects are nonnegative and
-`d₂ ≤ d_∞`.
+For a completely positive contraction (c.p.c.) $`\varphi : A \to M_k` from a possibly nonunital
+C⋆-algebra, the _2-norm defect_ and the _norm defect_ at $`a` are
+$`d_2(\varphi, a) = \operatorname{Re} \operatorname{tr}_k(\varphi(a^\star a) - \varphi(a)^\star \varphi(a))`
+({forward}`CompletelyPositiveMap.twoNormDefect`) and
+$`d_{\infty}(\varphi, a) = \|\varphi(a^\star a) - \varphi(a)^\star \varphi(a)\|`
+({forward}`CompletelyPositiveMap.normDefect`). The matrix
+$`\varphi(a^\star a) - \varphi(a)^\star \varphi(a)` is positive by the Kadison–Schwarz inequality
+for c.p.c. maps, {forward}`CompletelyPositiveMap.star_map_mul_map_le_of_norm_map_le` (from the
+operator version {name}`CompletelyPositiveMap.star_map_mul_map_le_of_opNorm_le_one`), so both
+defects are nonnegative and $`d_2 \le d_{\infty}`.
 
-The estimates come from a Stinespring dilation. Identify `M_k` with the operators on
-`ℂᵏ = EuclideanSpace ℂ n` through `CStarMatrix.toEuclideanCLM`, and dilate `φ = V⋆π(·)V` with
-`‖V‖ ≤ 1`. With `S = (1 - VV⋆)^{1/2}`, the *defect operator* `T(a) = Sπ(a)V` satisfies
-`φ(a⋆b) - φ(a)⋆φ(b) = T(a)⋆T(b)`, so `d_∞(φ, a) = ‖T(a)‖²` and `d₂(φ, a)` is the squared
-normalized Hilbert–Schmidt norm `k⁻¹ ‖T(a)‖²_HS` of `T(a)`
-(`ContinuousLinearMap.hilbertSchmidtNorm`). Since `T` is linear, `‖T(a)‖ ≤ ‖a‖`, and
-`T(ab) = T(a)φ(b) + Sπ(a)S T(b)`, this gives:
+The estimates come from a Stinespring dilation. Identify $`M_k` with the operators on
+$`\mathbb{C}^k`, that is {forward_lean (ns := CompletelyPositiveMap)}`EuclideanSpace ℂ n` through
+{name}`CStarMatrix.toEuclideanCLM`, and dilate $`\varphi = V^\star \pi(\cdot) V` with
+$`\|V\| \le 1`. With $`S = (1 - VV^\star)^{1/2}`, the _defect operator_ $`T(a) = S\pi(a)V` satisfies
+$`\varphi(a^\star b) - \varphi(a)^\star \varphi(b) = T(a)^\star T(b)`, so
+$`d_{\infty}(\varphi, a) = \|T(a)\|^2` and $`d_2(\varphi, a)` is the squared normalized
+Hilbert–Schmidt norm $`k^{-1} \|T(a)\|_{\mathrm{HS}}^2` of $`T(a)`
+({name}`ContinuousLinearMap.hilbertSchmidtNorm`). Since $`T` is linear, $`\|T(a)\| \le \|a\|`, and
+$`T(ab) = T(a)\varphi(b) + S\pi(a)S\,T(b)`, this gives:
 
-* the product estimates `‖φ(ab) - φ(a)φ(b)‖ ≤ ‖a‖ d_∞(φ, b)^{1/2}` and
-  `‖φ(ab) - φ(a)φ(b)‖ ≤ d_∞(φ, a⋆)^{1/2} ‖b‖` (`CompletelyPositiveMap.norm_map_mul_sub_le` and
-  its `'` version), and `‖φ(ab) - φ(a)φ(b)‖₂ ≤ ‖a‖ d₂(φ, b)^{1/2}` and
-  `‖φ(ab) - φ(a)φ(b)‖₂ ≤ d₂(φ, a⋆)^{1/2} ‖b‖`
-  (`CompletelyPositiveMap.normalizedTwoNorm_map_mul_sub_le` and its `'` version);
-* for `d = d₂` and for `d = d_∞`, subadditivity
-  `d(φ, a + b)^{1/2} ≤ d(φ, a)^{1/2} + d(φ, b)^{1/2}`, the product rule
-  `d(φ, ab)^{1/2} ≤ ‖b‖ d(φ, a)^{1/2} + ‖a‖ d(φ, b)^{1/2}` and the Lipschitz bound
-  `|d(φ, a)^{1/2} - d(φ, b)^{1/2}| ≤ ‖a - b‖`.
+* the product estimates
+  $`\|\varphi(ab) - \varphi(a)\varphi(b)\| \le \|a\| d_{\infty}(\varphi, b)^{1/2}` and
+  $`\|\varphi(ab) - \varphi(a)\varphi(b)\| \le d_{\infty}(\varphi, a^\star)^{1/2} \|b\|`
+  ({forward}`CompletelyPositiveMap.norm_map_mul_sub_le` and its primed version), and
+  $`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 \le \|a\| d_2(\varphi, b)^{1/2}` and
+  $`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 \le d_2(\varphi, a^\star)^{1/2} \|b\|`
+  ({forward}`CompletelyPositiveMap.normalizedTwoNorm_map_mul_sub_le` and its primed version);
+* for $`d = d_2` and for $`d = d_{\infty}`, subadditivity
+  $`d(\varphi, a + b)^{1/2} \le d(\varphi, a)^{1/2} + d(\varphi, b)^{1/2}`, the product rule
+  $`d(\varphi, ab)^{1/2} \le \|b\| d(\varphi, a)^{1/2} + \|a\| d(\varphi, b)^{1/2}` and the
+  Lipschitz bound $`|d(\varphi, a)^{1/2} - d(\varphi, b)^{1/2}| \le \|a - b\|`.
 
-Finally `d₂(φ, a) ≤ ‖φ(a⋆a) - φ(a⋆)φ(a)‖₂`, star homomorphisms have zero defects, and both
-defects are homogeneous of degree two, `d(φ, c • a) = |c|² d(φ, a)`
-(`CompletelyPositiveMap.normDefect_smul`, `CompletelyPositiveMap.twoNormDefect_smul`).
+Finally $`d_2(\varphi, a) \le \|\varphi(a^\star a) - \varphi(a^\star)\varphi(a)\|_2`, star
+homomorphisms have zero defects, and both defects are homogeneous of degree two,
+$`d(\varphi, c \cdot a) = |c|^2 d(\varphi, a)` ({forward}`CompletelyPositiveMap.normDefect_smul`,
+{forward}`CompletelyPositiveMap.twoNormDefect_smul`).
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), Lemma 3.1.5 and the proof of Theorem 3.1.6.
 -/
 
@@ -70,22 +80,24 @@ variable {n : Type*} [Fintype n]
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- The **norm defect** `d_∞(φ, a) = ‖φ(a⋆a) - φ(a)⋆φ(a)‖` of a completely positive map into
-matrices. -/
+/-- The *norm defect*
+$`d_{\infty}(\varphi, a) = \|\varphi(a^\star a) - \varphi(a)^\star \varphi(a)\|` of a completely
+positive map into matrices. -/
 def normDefect (φ : A →CP CStarMatrix n n ℂ) (a : A) : ℝ :=
   ‖φ (star a * a) - star (φ a) * φ a‖
 
-/-- Unfolding lemma for `normDefect`. -/
+/-- Unfolding lemma for {name}`normDefect`. -/
 theorem normDefect_def (φ : A →CP CStarMatrix n n ℂ) (a : A) :
     φ.normDefect a = ‖φ (star a * a) - star (φ a) * φ a‖ :=
   (rfl)
 
-/-- The **2-norm defect** `d₂(φ, a) = Re tr_k(φ(a⋆a) - φ(a)⋆φ(a))` of a completely positive map
-into matrices. -/
+/-- The *2-norm defect*
+$`d_2(\varphi, a) = \operatorname{Re} \operatorname{tr}_k(\varphi(a^\star a) - \varphi(a)^\star \varphi(a))`
+of a completely positive map into matrices. -/
 def twoNormDefect (φ : A →CP CStarMatrix n n ℂ) (a : A) : ℝ :=
   (normalizedTrace (φ (star a * a) - star (φ a) * φ a)).re
 
-/-- Unfolding lemma for `twoNormDefect`. -/
+/-- Unfolding lemma for {name}`twoNormDefect`. -/
 theorem twoNormDefect_def (φ : A →CP CStarMatrix n n ℂ) (a : A) :
     φ.twoNormDefect a = (normalizedTrace (φ (star a * a) - star (φ a) * φ a)).re :=
   (rfl)
@@ -94,17 +106,19 @@ theorem twoNormDefect_def (φ : A →CP CStarMatrix n n ℂ) (a : A) :
 theorem normDefect_nonneg (φ : A →CP CStarMatrix n n ℂ) (a : A) : 0 ≤ φ.normDefect a :=
   norm_nonneg _
 
-/-- `d₂(φ, a) ≤ d_∞(φ, a)`, as `|tr_k(x)| ≤ ‖x‖`. -/
+/-- $`d_2(\varphi, a) \le d_{\infty}(\varphi, a)`, as $`|tr_k(x)| \le \|x\|`. -/
 theorem twoNormDefect_le_normDefect (φ : A →CP CStarMatrix n n ℂ) (a : A) :
     φ.twoNormDefect a ≤ φ.normDefect a :=
   (Complex.re_le_norm _).trans (norm_normalizedTrace_le_norm _)
 
-/-- `d_∞(φ, a) = ‖φ(a⋆a) - φ(a⋆)φ(a)‖`, as `φ` preserves the star. -/
+/-- $`d_{\infty}(\varphi, a) = \|\varphi(a^\star a) - \varphi(a^\star)\varphi(a)\|`, as {lean}`φ`
+preserves the star. -/
 theorem normDefect_eq_norm_map_star (φ : A →CP CStarMatrix n n ℂ) (a : A) :
     φ.normDefect a = ‖φ (star a * a) - φ (star a) * φ a‖ := by
   rw [normDefect_def, φ.map_star]
 
-/-- `d₂(φ, a) ≤ ‖φ(a⋆a) - φ(a⋆)φ(a)‖₂`, as `|tr_k(x)| ≤ ‖x‖₂`. -/
+/-- $`d_2(\varphi, a) \le \|\varphi(a^\star a) - \varphi(a^\star)\varphi(a)\|_2`, as
+$`|\operatorname{tr}_k(x)| \le \|x\|_2`. -/
 theorem twoNormDefect_le_normalizedTwoNorm (φ : A →CP CStarMatrix n n ℂ) (a : A) :
     φ.twoNormDefect a ≤ normalizedTwoNorm (φ (star a * a) - φ (star a) * φ a) := by
   rw [φ.map_star]
@@ -131,12 +145,14 @@ private theorem map_star_smul_mul_smul_sub (c : ℂ) (a : A) :
       ((‖c‖ ^ 2 : ℝ) : ℂ) • (φ (star a * a) - star (φ a) * φ a) := by
   simp [smul_mul_smul_comm, smul_sub, Complex.conj_mul']
 
-/-- The norm defect is homogeneous of degree two: `d_∞(φ, c • a) = |c|² d_∞(φ, a)`. -/
+/-- The norm defect is homogeneous of degree two:
+$`d_{\infty}(\varphi, c \cdot a) = |c|^2 d_{\infty}(\varphi, a)`. -/
 theorem normDefect_smul (c : ℂ) (a : A) : φ.normDefect (c • a) = ‖c‖ ^ 2 * φ.normDefect a := by
   rw [normDefect_def, map_star_smul_mul_smul_sub, norm_smul]
   simp [normDefect_def]
 
-/-- The 2-norm defect is homogeneous of degree two: `d₂(φ, c • a) = |c|² d₂(φ, a)`. -/
+/-- The 2-norm defect is homogeneous of degree two:
+$`d_2(\varphi, c \cdot a) = |c|^2 d_2(\varphi, a)`. -/
 theorem twoNormDefect_smul (c : ℂ) (a : A) :
     φ.twoNormDefect (c • a) = ‖c‖ ^ 2 * φ.twoNormDefect a := by
   rw [twoNormDefect_def, map_star_smul_mul_smul_sub, map_smul, smul_eq_mul, Complex.re_ofReal_mul,
@@ -148,7 +164,7 @@ section Dilation
 
 variable [DecidableEq n] (φ : A →CP CStarMatrix n n ℂ)
 
-/-- `φ` as a completely positive map into the operators on `ℂᵏ`. -/
+/-- {lean}`φ` as a completely positive map into the operators on $`\mathbb{C}^k`. -/
 private def toOp : A →CP (EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) :=
   (CompletelyPositiveMap.ofClass
     (toEuclideanCLM (n := n))).comp φ
@@ -156,15 +172,15 @@ private def toOp : A →CP (EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n)
 private theorem toOp_apply (a : A) : toOp φ a = toEuclideanCLM (φ a) := by
   simp [toOp]
 
-/-- The operator `1 - VV⋆` on the Stinespring space. -/
+/-- The operator $`1 - VV^\star` on the Stinespring space. -/
 private def defectProj : (toOp φ).Stinespring →L[ℂ] (toOp φ).Stinespring :=
   1 - (toOp φ).stinespringOp ∘L (toOp φ).stinespringOp.adjoint
 
-/-- The operator `S = (1 - VV⋆)^{1/2}` on the Stinespring space. -/
+/-- The operator $`S = (1 - VV^\star)^{1/2}` on the Stinespring space. -/
 private def defectSqrt : (toOp φ).Stinespring →L[ℂ] (toOp φ).Stinespring :=
   CFC.sqrt (defectProj φ)
 
-/-- The defect operator `T(a) = Sπ(a)V`. -/
+/-- The defect operator $`T(a) = S\pi(a)V`. -/
 private def defectOp : A →ₗ[ℂ] (EuclideanSpace ℂ n →L[ℂ] (toOp φ).Stinespring) where
   toFun a := defectSqrt φ ∘L (toOp φ).stinespringHom a ∘L (toOp φ).stinespringOp
   map_add' a b := by simp [ContinuousLinearMap.add_comp, ContinuousLinearMap.comp_add]
@@ -210,17 +226,17 @@ private theorem defectProj_nonneg : 0 ≤ defectProj φ := by
   rw [defectProj, sub_nonneg]
   exact (CStarAlgebra.norm_le_one_iff_of_nonneg _ hpos).mp hnorm
 
-/-- `SS = 1 - VV⋆`. -/
+/-- $`SS = 1 - VV^\star`. -/
 private theorem defectSqrt_comp_self : defectSqrt φ ∘L defectSqrt φ = defectProj φ := by
   rw [← ContinuousLinearMap.mul_def, defectSqrt]
   exact CFC.sqrt_mul_sqrt_self _ (defectProj_nonneg hφ)
 
-/-- `S⋆S = 1 - VV⋆`. -/
+/-- $`S^\star S = 1 - VV^\star`. -/
 private theorem adjoint_defectSqrt_comp_self :
     (defectSqrt φ).adjoint ∘L defectSqrt φ = defectProj φ := by
   rw [adjoint_defectSqrt, defectSqrt_comp_self hφ]
 
-/-- `‖S‖ ≤ 1`. -/
+/-- $`\|S\| \le 1`. -/
 private theorem norm_defectSqrt_le : ‖defectSqrt φ‖ ≤ 1 := by
   have hP : ‖defectProj φ‖ ≤ 1 := by
     rw [CStarAlgebra.norm_le_one_iff_of_nonneg _ (defectProj_nonneg hφ), defectProj,
@@ -231,7 +247,7 @@ private theorem norm_defectSqrt_le : ‖defectSqrt φ‖ ≤ 1 := by
   nlinarith [norm_nonneg (defectSqrt φ)]
 
 omit hφ in
-/-- `‖Sπ(a)X‖ ≤ ‖a‖` for operators `S` and `X` of norm at most `1`. -/
+/-- $`\|S\pi(a)X\| \le \|a\|` for operators {lean}`S` and {lean}`X` of norm at most $`1`. -/
 private theorem norm_comp_stinespringHom_comp_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] {S : (toOp φ).Stinespring →L[ℂ] (toOp φ).Stinespring}
     {X : E →L[ℂ] (toOp φ).Stinespring} (hS : ‖S‖ ≤ 1) (hX : ‖X‖ ≤ 1) (a : A) :
@@ -251,7 +267,7 @@ private theorem norm_defectSqrt_comp_le (a : A) :
 private theorem norm_defectOp_le (a : A) : ‖defectOp φ a‖ ≤ ‖a‖ :=
   norm_comp_stinespringHom_comp_le (norm_defectSqrt_le hφ) (norm_stinespringOp_toOp_le hφ) a
 
-/-- The defect identity `φ(a⋆b) - φ(a)⋆φ(b) = T(a)⋆T(b)`. -/
+/-- The defect identity $`\varphi(a^\star b) - \varphi(a)^\star \varphi(b) = T(a)^\star T(b)`. -/
 private theorem toEuclideanCLM_map_star_mul_sub (a b : A) :
     toEuclideanCLM (φ (star a * b) - star (φ a) * φ b) =
       (defectOp φ a).adjoint ∘L defectOp φ b := by
@@ -281,7 +297,7 @@ private theorem map_star_mul_sub_eq (a b : A) :
       toEuclideanCLM.symm ((defectOp φ a).adjoint ∘L defectOp φ b) := by
   rw [← toEuclideanCLM_map_star_mul_sub hφ, StarAlgEquiv.symm_apply_apply]
 
-/-- The product rule for the defect operator: `T(ab) = T(a)φ(b) + Sπ(a)S T(b)`. -/
+/-- The product rule for the defect operator: $`T(ab) = T(a)\varphi(b) + S\pi(a)S\,T(b)`. -/
 private theorem defectOp_mul (a b : A) :
     defectOp φ (a * b) = defectOp φ a ∘L toEuclideanCLM (φ b) +
       (defectSqrt φ ∘L (toOp φ).stinespringHom a ∘L defectSqrt φ) ∘L defectOp φ b := by
@@ -308,7 +324,7 @@ private theorem sqrt_twoNormDefect_eq (a : A) :
   rw [twoNormDefect_eq hφ, Real.sqrt_mul (by positivity),
     Real.sqrt_sq (defectOp φ a).hilbertSchmidtNorm_nonneg]
 
-/-- `φ(ab) - φ(a)φ(b) = T(a⋆)⋆T(b)`. -/
+/-- $`\varphi(ab) - \varphi(a)\varphi(b) = T(a^\star)^\star T(b)`. -/
 private theorem map_mul_sub_eq (a b : A) :
     φ (a * b) - φ a * φ b =
       toEuclideanCLM.symm ((defectOp φ (star a)).adjoint ∘L defectOp φ b) := by
@@ -320,8 +336,8 @@ end Dilation
 variable {φ : A →CP CStarMatrix n n ℂ} (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖)
 include hφ
 
-/-- **Kadison–Schwarz inequality** for a completely positive contraction into matrices:
-`φ(a)⋆φ(a) ≤ φ(a⋆a)`. -/
+/-- *Kadison–Schwarz inequality* for a completely positive contraction into matrices:
+$`\varphi(a)^\star \varphi(a) \le \varphi(a^\star a)`. -/
 theorem star_map_mul_map_le_of_norm_map_le (a : A) : star (φ a) * φ a ≤ φ (star a * a) := by
   classical
   rw [← toEuclideanCLM_le_toEuclideanCLM_iff, map_mul, map_star, ← toOp_apply, ← toOp_apply]
@@ -333,7 +349,8 @@ theorem twoNormDefect_nonneg (a : A) : 0 ≤ φ.twoNormDefect a := by
   rw [twoNormDefect_eq hφ]
   positivity
 
-/-- The norm product estimate `‖φ(ab) - φ(a)φ(b)‖ ≤ ‖a‖ d_∞(φ, b)^{1/2}`. -/
+/-- The norm product estimate
+$`\|\varphi(ab) - \varphi(a)\varphi(b)\| \le \|a\| d_{\infty}(\varphi, b)^{1/2}`. -/
 theorem norm_map_mul_sub_le (a b : A) :
     ‖φ (a * b) - φ a * φ b‖ ≤ ‖a‖ * √(φ.normDefect b) := by
   classical
@@ -343,7 +360,8 @@ theorem norm_map_mul_sub_le (a b : A) :
   rw [ContinuousLinearMap.adjoint.norm_map]
   exact mul_le_mul_of_nonneg_right (by simpa using norm_defectOp_le hφ (star a)) (norm_nonneg _)
 
-/-- The norm product estimate `‖φ(ab) - φ(a)φ(b)‖ ≤ d_∞(φ, a⋆)^{1/2} ‖b‖`. -/
+/-- The norm product estimate
+$`\|\varphi(ab) - \varphi(a)\varphi(b)\| \le d_{\infty}(\varphi, a^\star)^{1/2} \|b\|`. -/
 theorem norm_map_mul_sub_le' (a b : A) :
     ‖φ (a * b) - φ a * φ b‖ ≤ √(φ.normDefect (star a)) * ‖b‖ := by
   classical
@@ -353,7 +371,8 @@ theorem norm_map_mul_sub_le' (a b : A) :
   rw [ContinuousLinearMap.adjoint.norm_map]
   exact mul_le_mul_of_nonneg_left (norm_defectOp_le hφ b) (norm_nonneg _)
 
-/-- The 2-norm product estimate `‖φ(ab) - φ(a)φ(b)‖₂ ≤ ‖a‖ d₂(φ, b)^{1/2}`. -/
+/-- The 2-norm product estimate
+$`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 \le \|a\| d_2(\varphi, b)^{1/2}`. -/
 theorem normalizedTwoNorm_map_mul_sub_le (a b : A) :
     normalizedTwoNorm (φ (a * b) - φ a * φ b) ≤ ‖a‖ * √(φ.twoNormDefect b) := by
   classical
@@ -365,7 +384,8 @@ theorem normalizedTwoNorm_map_mul_sub_le (a b : A) :
   exact mul_le_mul_of_nonneg_right (by simpa using norm_defectOp_le hφ (star a))
     (ContinuousLinearMap.hilbertSchmidtNorm_nonneg _)
 
-/-- The 2-norm product estimate `‖φ(ab) - φ(a)φ(b)‖₂ ≤ d₂(φ, a⋆)^{1/2} ‖b‖`. -/
+/-- The 2-norm product estimate
+$`\|\varphi(ab) - \varphi(a)\varphi(b)\|_2 \le d_2(\varphi, a^\star)^{1/2} \|b\|`. -/
 theorem normalizedTwoNorm_map_mul_sub_le' (a b : A) :
     normalizedTwoNorm (φ (a * b) - φ a * φ b) ≤ √(φ.twoNormDefect (star a)) * ‖b‖ := by
   classical
@@ -379,14 +399,14 @@ theorem normalizedTwoNorm_map_mul_sub_le' (a b : A) :
   exact mul_le_mul_of_nonneg_right (norm_defectOp_le hφ b)
     (ContinuousLinearMap.hilbertSchmidtNorm_nonneg _)
 
-/-- Subadditivity of `d_∞(φ, ·)^{1/2}`. -/
+/-- Subadditivity of $`d_{\infty}(\varphi, \cdot)^{1/2}`. -/
 theorem sqrt_normDefect_add_le (a b : A) :
     √(φ.normDefect (a + b)) ≤ √(φ.normDefect a) + √(φ.normDefect b) := by
   classical
   simp only [sqrt_normDefect_eq hφ, map_add]
   exact norm_add_le (E := EuclideanSpace ℂ n →L[ℂ] (toOp φ).Stinespring) _ _
 
-/-- Subadditivity of `d₂(φ, ·)^{1/2}`. -/
+/-- Subadditivity of $`d_2(\varphi, \cdot)^{1/2}`. -/
 theorem sqrt_twoNormDefect_add_le (a b : A) :
     √(φ.twoNormDefect (a + b)) ≤ √(φ.twoNormDefect a) + √(φ.twoNormDefect b) := by
   classical
@@ -394,7 +414,9 @@ theorem sqrt_twoNormDefect_add_le (a b : A) :
   gcongr
   exact hilbertSchmidtNorm_add_le_of_finiteDimensional _ _
 
-/-- The product rule `d_∞(φ, ab)^{1/2} ≤ ‖b‖ d_∞(φ, a)^{1/2} + ‖a‖ d_∞(φ, b)^{1/2}`. -/
+/-- The product rule
+$`d_{\infty}(\varphi, ab)^{1/2} \le \|b\| d_{\infty}(\varphi, a)^{1/2} + \|a\| d_{\infty}(\varphi, b)^{1/2}`.
+-/
 theorem sqrt_normDefect_mul_le (a b : A) :
     √(φ.normDefect (a * b)) ≤ ‖b‖ * √(φ.normDefect a) + ‖a‖ * √(φ.normDefect b) := by
   classical
@@ -408,7 +430,8 @@ theorem sqrt_normDefect_mul_le (a b : A) :
   · refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
     exact mul_le_mul_of_nonneg_right (norm_defectSqrt_comp_le hφ a) (norm_nonneg _)
 
-/-- The product rule `d₂(φ, ab)^{1/2} ≤ ‖b‖ d₂(φ, a)^{1/2} + ‖a‖ d₂(φ, b)^{1/2}`. -/
+/-- The product rule
+$`d_2(\varphi, ab)^{1/2} \le \|b\| d_2(\varphi, a)^{1/2} + \|a\| d_2(\varphi, b)^{1/2}`. -/
 theorem sqrt_twoNormDefect_mul_le (a b : A) :
     √(φ.twoNormDefect (a * b)) ≤ ‖b‖ * √(φ.twoNormDefect a) + ‖a‖ * √(φ.twoNormDefect b) := by
   classical
@@ -423,17 +446,18 @@ theorem sqrt_twoNormDefect_mul_le (a b : A) :
     exact mul_le_mul_of_nonneg_right (norm_defectSqrt_comp_le hφ a)
       (ContinuousLinearMap.hilbertSchmidtNorm_nonneg _)
 
-/-- `d_∞(φ, a)^{1/2} ≤ ‖a‖`. -/
+/-- $`d_{\infty}(\varphi, a)^{1/2} \le \|a\|`. -/
 theorem sqrt_normDefect_le (a : A) : √(φ.normDefect a) ≤ ‖a‖ := by
   classical
   rw [sqrt_normDefect_eq hφ]
   exact norm_defectOp_le hφ a
 
-/-- `d₂(φ, a)^{1/2} ≤ ‖a‖`. -/
+/-- $`d_2(\varphi, a)^{1/2} \le \|a\|`. -/
 theorem sqrt_twoNormDefect_le (a : A) : √(φ.twoNormDefect a) ≤ ‖a‖ :=
   (Real.sqrt_le_sqrt (φ.twoNormDefect_le_normDefect a)).trans (sqrt_normDefect_le hφ a)
 
-/-- The Lipschitz bound `|d_∞(φ, a)^{1/2} - d_∞(φ, b)^{1/2}| ≤ ‖a - b‖`. -/
+/-- The Lipschitz bound
+$`|d_{\infty}(\varphi, a)^{1/2} - d_{\infty}(\varphi, b)^{1/2}| \le \|a - b\|`. -/
 theorem abs_sqrt_normDefect_sub_le (a b : A) :
     |√(φ.normDefect a) - √(φ.normDefect b)| ≤ ‖a - b‖ := by
   classical
@@ -442,7 +466,7 @@ theorem abs_sqrt_normDefect_sub_le (a b : A) :
   rw [← map_sub]
   exact norm_defectOp_le hφ _
 
-/-- The Lipschitz bound `|d₂(φ, a)^{1/2} - d₂(φ, b)^{1/2}| ≤ ‖a - b‖`. -/
+/-- The Lipschitz bound $`|d_2(\varphi, a)^{1/2} - d_2(\varphi, b)^{1/2}| \le \|a - b\|`. -/
 theorem abs_sqrt_twoNormDefect_sub_le (a b : A) :
     |√(φ.twoNormDefect a) - √(φ.twoNormDefect b)| ≤ ‖a - b‖ := by
   have hab := sqrt_twoNormDefect_add_le hφ (a - b) b

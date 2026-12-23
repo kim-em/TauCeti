@@ -10,25 +10,28 @@ public import TauCeti.Analysis.CStarAlgebra.Category.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Order, congruence, and operator-order bounds
 
-In a C*-category `C`, each endomorphism algebra `CategoryTheory.End X` carries the spectral
-partial order `CStarAlgebra.spectralOrder (End X)`. This file proves:
+In a C\*-category $`C`, each endomorphism algebra $`\operatorname{End}(X)` carries the spectral
+partial order {name}`CStarAlgebra.spectralOrder`. This file proves:
 
 * congruence positivity and monotonicity across arbitrary objects
-  `a ↦ End.of (f ≫ a.asHom ≫ dagger f)` and `a ↦ End.of (dagger g ≫ a.asHom ≫ g)`;
-* operator-order composition bounds `CategoryTheory.End.self_comp_dagger_comp_le` and
-  `CategoryTheory.End.dagger_comp_self_comp_le` in `End X` (whose specializations
-  `self_comp_dagger_comp_le f (dagger g)` and `dagger_comp_self_comp_le (dagger f) g` give the
+  $`a \mapsto f \gg a \gg f^\dagger` and $`a \mapsto g^\dagger \gg a \gg g`;
+* operator-order composition bounds {forward}`CategoryTheory.End.self_comp_dagger_comp_le` and
+  {forward}`CategoryTheory.End.dagger_comp_self_comp_le` in $`\operatorname{End}(X)` (whose
+  specializations to the arguments $`(f, g^\dagger)` and $`(f^\dagger, g)` respectively give the
   categorical Cauchy–Schwarz inequalities);
-* `TauCeti.CStarCategory.self_comp_dagger_eq_norm_sq_smul_id` and
-  `TauCeti.CStarCategory.dagger_comp_self_eq_norm_sq_smul_id`: when the source (respectively
-  target) of `f` has scalar endomorphisms, `f ≫ dagger f` (respectively `dagger f ≫ f`) is
-  `‖f‖ ^ 2` times the identity;
-* `TauCeti.CStarCategory.ofSpectrumNonneg`: constructing a `TauCeti.CStarCategory` instance from
-  spectral nonnegativity of `End.of (f ≫ dagger f)` over `ℂ` instead of explicit square-root
-  witnesses `exists_self_comp_dagger_eq`.
+* {forward}`TauCeti.CStarCategory.self_comp_dagger_eq_norm_sq_smul_id` and
+  {forward}`TauCeti.CStarCategory.dagger_comp_self_eq_norm_sq_smul_id`: when the source
+  (respectively target) of $`f` has scalar endomorphisms, $`f \gg f^\dagger` (respectively
+  $`f^\dagger \gg f`) is $`\|f\|^2` times the identity;
+* {forward}`TauCeti.CStarCategory.ofSpectrumNonneg`: constructing a {name}`TauCeti.CStarCategory`
+  instance from spectral nonnegativity of $`f \gg f^\dagger` in $`\operatorname{End}(X)` over
+  $`\mathbb{C}` instead of explicit square-root witnesses
+  {name}`TauCeti.CStarCategory.exists_self_comp_dagger_eq`.
 
 ## References
 
@@ -51,26 +54,28 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 variable {X Y Z : C}
 
-/-- Congruence `a ↦ End.of (f ≫ a.asHom ≫ dagger f)` sends positive elements of `End Y` to
-positive elements of `End X` for any `f : X ⟶ Y`. -/
+/-- Congruence {lean}`fun a : End Y => End.of (f ≫ a.asHom ≫ dagger f)` sends positive elements of
+{lean}`End Y` to positive elements of {lean}`End X` for any $`f : X \longrightarrow Y`. -/
 theorem comp_comp_dagger_nonneg (f : X ⟶ Y) {a : End Y} (ha : 0 ≤ a) :
     0 ≤ End.of (f ≫ a.asHom ≫ dagger f) := by
   simpa using comp_comp_dagger_mono f ha
 
-/-- Dual congruence `a ↦ End.of (dagger g ≫ a.asHom ≫ g)` sends positive elements of `End X` to
-positive elements of `End Y` for any `g : X ⟶ Y`. -/
+/-- Dual congruence {lean}`fun a : End X => End.of (dagger g ≫ a.asHom ≫ g)` sends positive elements
+of {lean}`End X` to positive elements of {lean}`End Y` for any $`g : X \longrightarrow Y`. -/
 theorem dagger_comp_comp_nonneg (g : X ⟶ Y) {a : End X} (ha : 0 ≤ a) :
     0 ≤ End.of (dagger g ≫ a.asHom ≫ g) := by
   simpa only [dagger_dagger] using comp_comp_dagger_nonneg (dagger g) ha
 
-/-- Dual congruence `a ↦ End.of (dagger g ≫ a.asHom ≫ g)` is monotone from `End X` to `End Y`. -/
+/-- Dual congruence {lean}`fun a : End X => End.of (dagger g ≫ a.asHom ≫ g)` is monotone from
+{lean}`End X` to {lean}`End Y`. -/
 theorem dagger_comp_comp_mono (g : X ⟶ Y) {a b : End X} (hab : a ≤ b) :
     End.of (dagger g ≫ a.asHom ≫ g) ≤ End.of (dagger g ≫ b.asHom ≫ g) := by
   simpa only [dagger_dagger] using comp_comp_dagger_mono (dagger g) hab
 
-/-- Categorical operator-order bound: `End.of ((f ≫ g) ≫ dagger (f ≫ g))` is bounded in `End X` by
-`(‖g‖ ^ 2) • End.of (f ≫ dagger f)`. Specializing `g` to `dagger h` gives the operator-order
-Cauchy–Schwarz inequality for `f ≫ dagger h`. -/
+/-- Categorical operator-order bound: {lean}`End.of ((f ≫ g) ≫ dagger (f ≫ g))` is bounded in
+{lean}`End X` by {lean}`(‖g‖ ^ 2) • End.of (f ≫ dagger f)`. Specializing {lean}`g` to
+$`\operatorname{dagger}(h)` gives the operator-order Cauchy–Schwarz inequality for
+$`f \gg \operatorname{dagger}(h)`. -/
 theorem self_comp_dagger_comp_le (f : X ⟶ Y) (g : Y ⟶ Z) :
     End.of ((f ≫ g) ≫ dagger (f ≫ g)) ≤ (‖g‖ ^ 2) • End.of (f ≫ dagger f) := by
   simpa only [Category.assoc, dagger_comp, End.norm_of,
@@ -78,9 +83,9 @@ theorem self_comp_dagger_comp_le (f : X ⟶ Y) (g : Y ⟶ Z) :
     End.comp_comp_dagger_le_norm_smul f (End.of (g ≫ dagger g))
       (End.self_comp_dagger_nonneg g).isSelfAdjoint
 
-/-- Dual operator-order bound: `End.of (dagger (f ≫ g) ≫ (f ≫ g))` is bounded in `End Z` by
-`(‖f‖ ^ 2) • End.of (dagger g ≫ g)`. Specializing `f` to `dagger h` gives the operator-order
-Cauchy–Schwarz inequality for `dagger h ≫ g`. -/
+/-- Dual operator-order bound: {lean}`End.of (dagger (f ≫ g) ≫ (f ≫ g))` is bounded in {lean}`End Z`
+by {lean}`(‖f‖ ^ 2) • End.of (dagger g ≫ g)`. Specializing {lean}`f` to $`\operatorname{dagger}(h)`
+gives the operator-order Cauchy–Schwarz inequality for $`\operatorname{dagger}(h) \gg g`. -/
 theorem dagger_comp_self_comp_le (f : X ⟶ Y) (g : Y ⟶ Z) :
     End.of (dagger (f ≫ g) ≫ (f ≫ g)) ≤ (‖f‖ ^ 2) • End.of (dagger g ≫ g) := by
   simpa only [dagger_comp, dagger_dagger, CStarCategory.norm_dagger] using
@@ -97,8 +102,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 variable {X Y : C}
 
-/-- If `X` has scalar endomorphisms, then `f ≫ dagger f = ‖f‖ ^ 2 • 𝟙 X` for every
-`f : X ⟶ Y`. -/
+/-- If {lean}`X` has scalar endomorphisms, then {lean}`f ≫ dagger f = ‖f‖ ^ 2 • 𝟙 X` for every
+$`f : X \longrightarrow Y`. -/
 theorem self_comp_dagger_eq_norm_sq_smul_id (f : X ⟶ Y)
     (hX : Function.Surjective (algebraMap ℂ (End X))) :
     f ≫ dagger f = (‖f‖ : ℂ) ^ 2 • 𝟙 X := by
@@ -107,8 +112,8 @@ theorem self_comp_dagger_eq_norm_sq_smul_id (f : X ⟶ Y)
   simpa only [End.algebraMap_asHom, End.norm_of, CStarCategory.norm_self_comp_dagger,
     Complex.ofReal_pow] using h
 
-/-- If `Y` has scalar endomorphisms, then `dagger f ≫ f = ‖f‖ ^ 2 • 𝟙 Y` for every
-`f : X ⟶ Y`. -/
+/-- If {lean}`Y` has scalar endomorphisms, then {lean}`dagger f ≫ f = ‖f‖ ^ 2 • 𝟙 Y` for every
+$`f : X \longrightarrow Y`. -/
 theorem dagger_comp_self_eq_norm_sq_smul_id (f : X ⟶ Y)
     (hY : Function.Surjective (algebraMap ℂ (End Y))) :
     dagger f ≫ f = (‖f‖ : ℂ) ^ 2 • 𝟙 Y := by
@@ -117,8 +122,9 @@ theorem dagger_comp_self_eq_norm_sq_smul_id (f : X ⟶ Y)
 
 end ScalarEnd
 
-/-- Construct a `CStarCategory` from spectral nonnegativity of `End.of (f ≫ dagger f)` over `ℂ`
-instead of providing explicit square-root witnesses `exists_self_comp_dagger_eq`. -/
+/-- Construct a {name}`CStarCategory` from spectral nonnegativity of
+{lean}`fun {X Y : C} (f : X ⟶ Y) => End.of (f ≫ dagger f)` over $`\mathbb{C}` instead of providing
+explicit square-root witnesses {name}`exists_self_comp_dagger_eq`. -/
 theorem ofSpectrumNonneg {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
     [∀ X Y : C, Norm (X ⟶ Y)]

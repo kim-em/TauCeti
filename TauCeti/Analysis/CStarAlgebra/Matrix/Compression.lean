@@ -8,32 +8,39 @@ module
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar compression of C⋆-matrices
 
-This file defines scalar compression `CStarMatrix.compress` of a matrix over a non-unital
+This file defines scalar compression {forward}`CStarMatrix.compress` of a matrix over a non-unital
 C⋆-algebra by families of scalar vectors, and proves its norm, positivity, and unitary-conjugation
 properties.
 
 ## Main declarations
 
-* `WithCStarModule.norm_equiv_symm_pi_smul`: the vector `(vᵢ a)ᵢ` of the Hilbert `A`-module `Aᵐ`
-  has norm `‖v‖ ‖a‖`.
-* `WithCStarModule.norm_sq_eq_sum`: `‖v‖ ^ 2 = ∑ i, ‖vᵢ‖ ^ 2` for `v` in the Hilbert space `ℂᵐ`.
-* `WithCStarModule.norm_equiv_symm_sum_smul_le`: multiplying by pairwise orthogonal scalar columns
-  of norm at most `1` is a contraction `Aⁿ → Aᵐ` of Hilbert `A`-modules.
-* `CStarMatrix.norm_sum_smul_le`: compressing `x ∈ M_{m,n}(A)` by scalar vectors `v`, `w` gives
-  `‖∑ i j, (vᵢ wⱼ*) xᵢⱼ‖ ≤ ‖v‖ ‖x‖ ‖w‖`. The proof tests `x` against the vectors `(vᵢ a)ᵢ` and
-  `(wⱼ b)ⱼ` of `Aᵐ` and `Aⁿ`, which bounds `‖a z b*‖` for the compression `z`, and takes `a = z*`,
-  `b = z* z`; no unit is needed.
-* `CStarMatrix.compress`, `CStarMatrix.norm_compress_le`: compressing `x ∈ M_{m,n}(A)` by pairwise
-  orthogonal scalar vectors of norm at most `1` does not increase norms.
-* `CStarMatrix.compress_self_nonneg`: compressing a positive matrix by the same scalar vectors on
-  both sides gives a positive matrix, `0 ≤ e x e⋆`.
-* `CStarMatrix.star_compress_one_mul_self`, `CStarMatrix.compress_one_mul_star_self`: for
-  `z = R u⋆ = compress 1 u R` with `R ∈ M_n(A)` and `u ∈ M_n(ℂ)`, `z⋆z = u (R⋆R) u⋆`, and
-  `zz⋆ = RR⋆` when `u⋆u = 1`.
+* {forward}`WithCStarModule.norm_equiv_symm_pi_smul`: the vector $`(v_i a)_i` of the Hilbert
+  $`A`-module $`A^m` has norm $`\|v\| \|a\|`.
+* {forward}`WithCStarModule.norm_sq_eq_sum`: $`\|v\|^2 = \sum_i \|v_i\|^2` for $`v` in the Hilbert
+  space $`\mathbb{C}^m`.
+* {forward}`WithCStarModule.norm_equiv_symm_sum_smul_le`: multiplying by pairwise orthogonal scalar
+  columns of norm at most $`1` is a contraction $`A^n \to A^m` of Hilbert $`A`-modules.
+* {forward}`CStarMatrix.norm_sum_smul_le`: compressing $`x \in M_{m,n}(A)` by scalar vectors $`v`,
+  $`w` gives $`\left\|\sum_{i,j} (v_i w_j^*) x_{ij}\right\| \le \|v\| \|x\| \|w\|`. The proof tests
+  $`x` against the vectors $`(v_i a)_i` and $`(w_j b)_j` of $`A^m` and $`A^n`, which bounds
+  $`\|a z b^*\|` for the compression $`z`, and takes $`a = z^*`, $`b = z^* z`; no unit is needed.
+* {forward}`CStarMatrix.compress`, {forward}`CStarMatrix.norm_compress_le`: compressing
+  $`x \in M_{m,n}(A)` by pairwise orthogonal scalar vectors of norm at most $`1` does not increase
+  norms.
+* {forward}`CStarMatrix.compress_self_nonneg`: compressing a positive matrix by the same scalar
+  vectors on both sides gives a positive matrix, $`0 \le e x e^\star`.
+* {forward}`CStarMatrix.star_compress_one_mul_self`,
+  {forward}`CStarMatrix.compress_one_mul_star_self`: for
+  $`z = R u^\star = \operatorname{compress}(1, u, R)` with $`R \in M_n(A)` and
+  $`u \in M_n(\mathbb{C})`, $`z^\star z = u (R^\star R) u^\star`, and $`z z^\star = R R^\star` when
+  $`u^\star u = 1`.
 -/
 
 public section
@@ -50,8 +57,8 @@ open scoped InnerProductSpace ComplexOrder
 variable {m n A : Type*} [Fintype m] [Fintype n] [NonUnitalCStarAlgebra A] [PartialOrder A]
   [StarOrderedRing A]
 
-/-- The vector `(v i • a)ᵢ` of the Hilbert `A`-module `Aᵐ` has norm `‖v‖ ‖a‖`, for a vector `v`
-of the Hilbert space `ℂᵐ` and `a ∈ A`. -/
+/-- The vector $`(v i \cdot a)_i` of the Hilbert {lean}`A`-module $`A^m` has norm $`\|v\| \|a\|`,
+for a vector {lean}`v` of the Hilbert space $`\mathbb{C}^m` and $`a \in A`. -/
 theorem _root_.WithCStarModule.norm_equiv_symm_pi_smul (v : C⋆ᵐᵒᵈ(ℂ, m → ℂ)) (a : A) :
     ‖(equiv A (m → A)).symm fun i => v i • a‖ = ‖v‖ * ‖a‖ := by
   rw [← sq_eq_sq₀ (norm_nonneg _) (by positivity), mul_pow, norm_sq_eq A, norm_sq_eq ℂ,
@@ -59,7 +66,8 @@ theorem _root_.WithCStarModule.norm_equiv_symm_pi_smul (v : C⋆ᵐᵒᵈ(ℂ, m
   simp only [equiv_symm_pi_apply, inner_def, smul_mul_smul_comm, star_smul, ← Finset.sum_smul,
     norm_smul, CStarRing.norm_self_mul_star, sq]
 
-/-- For a vector `v` of the Hilbert space `ℂᵐ`, `‖v‖ ^ 2 = ∑ i, ‖v i‖ ^ 2`. -/
+/-- For a vector {lean}`v` of the Hilbert space $`\mathbb{C}^m`, {lean}`‖v‖ ^ 2 = ∑ i, ‖v i‖ ^ 2`.
+-/
 theorem _root_.WithCStarModule.norm_sq_eq_sum (v : C⋆ᵐᵒᵈ(ℂ, m → ℂ)) :
     ‖v‖ ^ 2 = ∑ i, ‖v i‖ ^ 2 := by
   rw [pi_norm_sq]
@@ -67,9 +75,10 @@ theorem _root_.WithCStarModule.norm_sq_eq_sum (v : C⋆ᵐᵒᵈ(ℂ, m → ℂ)
   norm_cast
   exact Real.norm_of_nonneg (by positivity)
 
-/-- The vector `(∑ t, e t i • a t)ᵢ` of the Hilbert `A`-module `Aᵐ`, for pairwise orthogonal
-scalar vectors `e t ∈ ℂᵐ` of norm at most `1`, has norm at most `‖a‖`: the map `a ↦ (∑ t, e t i •
-a t)ᵢ` is a contraction `Aⁿ → Aᵐ`. -/
+/-- The vector $`\left(\sum_t e(t, i) \cdot a(t)\right)_i` of the Hilbert {lean}`A`-module $`A^m`,
+for pairwise orthogonal scalar vectors $`e t \in \mathbb{C}^m` of norm at most $`1`, has norm at
+most $`\|a\|`: the map $`a \mapsto \left(\sum_t e(t, i) \cdot a(t)\right)_i` is a contraction
+$`A^n \to A^m`. -/
 theorem _root_.WithCStarModule.norm_equiv_symm_sum_smul_le {e : n → m → ℂ}
     (he : ∀ t t', t ≠ t' → ∑ i, e t i * star (e t' i) = 0) (he₁ : ∀ t, ∑ i, ‖e t i‖ ^ 2 ≤ 1)
     (a : C⋆ᵐᵒᵈ(A, n → A)) :
@@ -94,7 +103,7 @@ theorem _root_.WithCStarModule.norm_equiv_symm_sum_smul_le {e : n → m → ℂ}
     (Finset.sum_nonneg fun t _ => smul_nonneg (by positivity) (mul_star_self_nonneg _))
 
 /-- Compressing a matrix over a C⋆-algebra by scalar vectors does not increase norms:
-`‖∑ i j, (vᵢ wⱼ*) xᵢⱼ‖ ≤ ‖v‖ ‖x‖ ‖w‖`. -/
+$`\left\|\sum_{i,j} (v_i w_j^*) x_{ij}\right\| \le \|v\| \|x\| \|w\|`. -/
 theorem norm_sum_smul_le (x : CStarMatrix m n A) (v : C⋆ᵐᵒᵈ(ℂ, m → ℂ))
     (w : C⋆ᵐᵒᵈ(ℂ, n → ℂ)) :
     ‖∑ i, ∑ j, (v i * star (w j)) • x i j‖ ≤ ‖v‖ * ‖x‖ * ‖w‖ := by
@@ -125,8 +134,11 @@ theorem norm_sum_smul_le (x : CStarMatrix m n A) (v : C⋆ᵐᵒᵈ(ℂ, m → �
   have h3 : 0 < ‖z‖ * (‖z‖ * ‖z‖) := by positivity
   nlinarith
 
-/-- The compression `[∑ k l, (e t k * star (f t' l)) • x k l]_{t t'}` of `x ∈ M_{m,n}(A)` to
-`M_{ι,ι'}(A)` by the scalar vectors `e t ∈ ℂᵐ` and `f t' ∈ ℂⁿ`. -/
+/-- The compression
+$`\left[\sum_{k,l} \left(e(t, k) \cdot f(t', l)^*\right) \cdot x(k, l)\right]_{t t'}` of
+$`x \in M_{m,n}(A)` to $`M_{\iota,\iota'}(A)` by the scalar vectors $`e t \in \mathbb{C}^m` and
+$`f t' \in \mathbb{C}^n`.
+-/
 def compress {ι ι' : Type*} (e : ι → m → ℂ) (f : ι' → n → ℂ) (x : CStarMatrix m n A) :
     CStarMatrix ι ι' A :=
   ofMatrix (Matrix.of fun t t' => ∑ k, ∑ l, (e t k * star (f t' l)) • x k l)
@@ -138,15 +150,16 @@ theorem compress_apply {ι ι' : Type*} (e : ι → m → ℂ) (f : ι' → n �
   (rfl)
 
 omit [PartialOrder A] [StarOrderedRing A] in
-/-- Compressing by the standard basis on the left multiplies by `f⋆` on the right:
-`compress 1 f x = x f⋆`. -/
+/-- Compressing by the standard basis on the left multiplies by $`f^\star` on the right:
+$`\operatorname{compress}(1, f, x) = x f^\star`. -/
 theorem compress_one_apply [DecidableEq m] {ι' : Type*} (f : ι' → n → ℂ) (x : CStarMatrix m n A)
     (k : m) (t' : ι') : compress (1 : CStarMatrix m m ℂ) f x k t' = ∑ l, star (f t' l) • x k l := by
   simp [compress_apply (1 : CStarMatrix m m ℂ) f, one_apply, ite_smul]
 
 omit [PartialOrder A] [StarOrderedRing A] in
-/-- For `R ∈ M_n(A)` and `u ∈ M_n(ℂ)`, the product `z = R u⋆ = compress 1 u R` satisfies
-`z⋆z = u (R⋆R) u⋆ = compress u u (R⋆R)`. -/
+/-- For $`R \in M_n(A)` and $`u \in M_n(\mathbb{C})`, the product
+$`z = R u^\star = \operatorname{compress}(1, u, R)` satisfies
+$`z^\star z = u (R^\star R) u^\star = \operatorname{compress}(u, u, R^\star R)`. -/
 theorem star_compress_one_mul_self [DecidableEq n] (u : CStarMatrix n n ℂ)
     (R : CStarMatrix n n A) :
     star (compress (1 : CStarMatrix n n ℂ) u R) * compress (1 : CStarMatrix n n ℂ) u R =
@@ -158,8 +171,8 @@ theorem star_compress_one_mul_self [DecidableEq n] (u : CStarMatrix n n ℂ)
   exact Finset.sum_comm_cycle.trans (Finset.sum_congr rfl fun _ _ => Finset.sum_comm)
 
 omit [PartialOrder A] [StarOrderedRing A] in
-/-- For `R ∈ M_n(A)` and `u ∈ M_n(ℂ)` with `u⋆u = 1`, the product `z = R u⋆ = compress 1 u R`
-satisfies `zz⋆ = RR⋆`. -/
+/-- For $`R \in M_n(A)` and $`u \in M_n(\mathbb{C})` with $`u^\star u = 1`, the product
+$`z = R u^\star = \operatorname{compress}(1, u, R)` satisfies $`z z^\star = R R^\star`. -/
 theorem compress_one_mul_star_self [DecidableEq n] {u : CStarMatrix n n ℂ} (hu : star u * u = 1)
     (R : CStarMatrix n n A) :
     compress (1 : CStarMatrix n n ℂ) u R * star (compress (1 : CStarMatrix n n ℂ) u R) =
@@ -174,8 +187,8 @@ theorem compress_one_mul_star_self [DecidableEq n] {u : CStarMatrix n n ℂ} (hu
   simp_rw [← Finset.sum_smul, h, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
     Finset.mem_univ, ite_true]
 
-/-- **Compression preserves positivity**: `0 ≤ x` gives `0 ≤ compress e e x` for any scalar
-vectors `e t ∈ ℂⁿ`, i.e. `0 ≤ e x e⋆`. -/
+/-- *Compression preserves positivity*: $`0 \le x` gives {lean}`0 ≤ compress e e x` for any scalar
+vectors $`e t \in \mathbb{C}^n`, i.e. $`0 \le e x e^\star`. -/
 theorem compress_self_nonneg {ι : Type*} [Fintype ι] (e : ι → n → ℂ) {x : CStarMatrix n n A}
     (hx : 0 ≤ x) : 0 ≤ compress e e x := by
   refine nonneg_iff_forall_sum_nonneg.mpr fun y => ?_
@@ -191,7 +204,7 @@ theorem compress_self_nonneg {ι : Type*} [Fintype ι] (e : ι → n → ℂ) {x
     rw [mul_comm (e _ _)]
 
 /-- Compressing a matrix over a C⋆-algebra by pairwise orthogonal scalar vectors of norm at most
-`1` does not increase norms: `‖compress e f x‖ ≤ ‖x‖`. -/
+$`1` does not increase norms: {lean}`‖compress e f x‖ ≤ ‖x‖`. -/
 theorem norm_compress_le {ι ι' : Type*} [Fintype ι] [Fintype ι'] {e : ι → m → ℂ}
     {f : ι' → n → ℂ} (he : ∀ t t', t ≠ t' → ∑ k, e t k * star (e t' k) = 0)
     (he₁ : ∀ t, ∑ k, ‖e t k‖ ^ 2 ≤ 1) (hf : ∀ t t', t ≠ t' → ∑ l, f t l * star (f t' l) = 0)

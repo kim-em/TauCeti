@@ -8,16 +8,21 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.HilbertSum
 
+set_option doc.verso true
+
 /-!
 # Full integrated representations and Hilbert direct sums
 
 Integration on the full crossed product commutes with arbitrary Hilbert direct sums of
 covariant representations. The coordinatewise identity for vector integrals extends from
 the dense compact-support algebra by continuity. Both the index type and summand Hilbert
-spaces lie in the universe supported by `CovariantRepresentation.integratedFull`.
+spaces lie in the universe supported by
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedFull`.
 
-This extends the direct-sum compatibility of `integratedOperator` to `integratedFull`,
-following Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+This extends the direct-sum compatibility of
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedOperator` to
+{name}`TauCeti.CStarAction.CovariantRepresentation.integratedFull`,
+following Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section

@@ -8,11 +8,18 @@ public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 public import TauCeti.Analysis.CStarAlgebra.ConditionalExpectation.Basic
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 /-! # Complete positivity of C⋆-conditional expectations
 
-Every `CStarConditionalExpectation` `E : A → B` onto `ι : B →⋆ₐ[ℂ] A` is completely positive
-(`CompletelyPositiveMapClass (CStarConditionalExpectation ι) A B`), hence preserves positivity on
-`CStarMatrix n n A` (Paulsen, Theorem 3.4; Takesaki, *Theory of Operator Algebras I*, IV.3.4). -/
+Every {name (full := TauCeti.CStarConditionalExpectation)}`CStarConditionalExpectation`
+$`E : A \to B` onto
+{forward_lean (ns := TauCeti)}`fun {A B : Type} [CStarAlgebra A] [CStarAlgebra B] (ι : B →⋆ₐ[ℂ] A) => ι`
+is completely positive
+({forward_lean (ns := TauCeti)}`∀ {A B : Type} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B] (ι : B →⋆ₐ[ℂ] A), CompletelyPositiveMapClass (CStarConditionalExpectation ι) A B`),
+hence preserves positivity on {forward_lean}`CStarMatrix n n A` (Paulsen, Theorem 3.4; Takesaki,
+_Theory of Operator Algebras I_, IV.3.4). -/
 public section
 open scoped CStarAlgebra
 namespace TauCeti.CStarConditionalExpectation

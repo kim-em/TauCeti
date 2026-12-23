@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.Convex.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order properties of star-ordered algebras with a continuous functional calculus
 
-In a star-ordered algebra `A` carrying a continuous functional calculus over a star-ordered
-scalar semiring `R`, `TauCeti.starModule_of_cfc` gives `StarModule R A`, so `A` is an ordered
-`R`-module (`TauCeti.isOrderedModule_of_cfc`) without needing a separate `StarModule R A`
-assumption.
+In a star-ordered algebra $`A` carrying a continuous functional calculus over a star-ordered scalar
+semiring $`R`, {name}`TauCeti.starModule_of_cfc` gives {name}`StarModule` $`R` $`A`, so $`A` is an
+ordered $`R`-module ({forward}`TauCeti.isOrderedModule_of_cfc`) without needing a separate
+{name}`StarModule` $`R` $`A` assumption.
 
-Over `ℝ`, the square-root congruence argument also generalizes Mathlib's C⋆-algebra theorems
-`IsStrictlyPositive.add_nonneg` and `IsStrictlyPositive.nonneg_add` to arbitrary star-ordered
-algebras with a real continuous functional calculus (`IsStrictlyPositive.add_nonneg_of_cfc`,
-`IsStrictlyPositive.nonneg_add_of_cfc`): if `a` is strictly positive and `0 ≤ b`, then
-`a + b = √a (1 + √a⁻¹ b √a⁻¹) √a` is strictly positive. Consequently the cone
-`{p : A | IsStrictlyPositive p}` of strictly positive elements is convex over `ℝ`
-(`TauCeti.convex_setOf_isStrictlyPositive`).
+Over $`\mathbb{R}`, the square-root congruence argument also generalizes Mathlib's C⋆-algebra
+theorems {name}`IsStrictlyPositive.add_nonneg` and {name}`IsStrictlyPositive.nonneg_add` to
+arbitrary star-ordered algebras with a real continuous functional calculus
+({forward}`IsStrictlyPositive.add_nonneg_of_cfc`, {forward}`IsStrictlyPositive.nonneg_add_of_cfc`):
+if $`a` is strictly positive and $`0 \le b`, then
+$`a + b = \sqrt{a}\,(1 + \sqrt{a}^{-1} b \sqrt{a}^{-1})\,\sqrt{a}` is strictly positive.
+Consequently the cone $`\{p \in A \mid \operatorname{IsStrictlyPositive}(p)\}` of strictly positive
+elements is convex over $`\mathbb{R}` ({forward}`TauCeti.convex_setOf_isStrictlyPositive`).
 
 ## Main declarations
 
-* `TauCeti.isOrderedModule_of_cfc`: a star-ordered algebra with a continuous functional calculus
-  over a star-ordered scalar semiring `R` is an ordered `R`-module.
-* `IsStrictlyPositive.add_nonneg_of_cfc`, `IsStrictlyPositive.nonneg_add_of_cfc`: adding a
-  nonnegative element to a strictly positive element (on either side) yields a strictly positive
-  element in any real-CFC star-ordered algebra.
-* `TauCeti.convex_setOf_isStrictlyPositive`: `{p : A | IsStrictlyPositive p}` is convex over `ℝ`.
-* `IsSelfAdjoint.le_norm_smul_one`: a self-adjoint element of a unital C⋆-algebra is at most
-  its norm times `1`.
+* {forward}`TauCeti.isOrderedModule_of_cfc`: a star-ordered algebra with a continuous functional
+  calculus over a star-ordered scalar semiring $`R` is an ordered $`R`-module.
+* {forward}`IsStrictlyPositive.add_nonneg_of_cfc`, {forward}`IsStrictlyPositive.nonneg_add_of_cfc`:
+  adding a nonnegative element to a strictly positive element (on either side) yields a strictly
+  positive element in any real-CFC star-ordered algebra.
+* {forward}`TauCeti.convex_setOf_isStrictlyPositive`:
+  $`\{p \in A \mid \operatorname{IsStrictlyPositive}(p)\}` is convex over $`\mathbb{R}`.
+* {forward}`IsSelfAdjoint.le_norm_smul_one`: a self-adjoint element of a unital C⋆-algebra is at
+  most its norm times $`1`.
 -/
 
 public section
@@ -48,9 +53,9 @@ variable {R A : Type*} [CommSemiring R] [PartialOrder R] [StarRing R] [StarOrder
   [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A]
   [TopologicalSpace A] [Algebra R A]
 
-/-- In a star-ordered algebra carrying a continuous functional calculus over a star-ordered
-scalar semiring `R`, the scalar action makes `A` an ordered `R`-module without requiring an
-explicit `StarModule R A` instance. -/
+/-- In a star-ordered algebra carrying a continuous functional calculus over a star-ordered scalar
+semiring {lean}`R`, the scalar action makes {lean}`A` an ordered {lean}`R`-module without requiring
+an explicit {lean}`StarModule R A` instance. -/
 theorem isOrderedModule_of_cfc {p : A → Prop} [ContinuousFunctionalCalculus R A p] :
     IsOrderedModule R A :=
   have : StarModule R A := starModule_of_cfc (p := p)
@@ -66,9 +71,10 @@ variable {A : Type*} [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A]
   [TopologicalSpace A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [NonnegSpectrumClass ℝ A] [IsSemitopologicalRing A] [T2Space A]
 
-/-- Adding a nonnegative element `b` to a strictly positive element `a` in a real-CFC star-ordered
-algebra yields a strictly positive element `a + b` (generalizing `IsStrictlyPositive.add_nonneg`
-from C⋆-algebras to any algebra with a real continuous functional calculus). -/
+/-- Adding a nonnegative element {lean}`b` to a strictly positive element {lean}`a` in a real-CFC
+star-ordered algebra yields a strictly positive element $`a + b` (generalizing
+{name}`IsStrictlyPositive.add_nonneg` from C⋆-algebras to any algebra with a real continuous
+functional calculus). -/
 theorem IsStrictlyPositive.add_nonneg_of_cfc {a b : A} (ha : IsStrictlyPositive a) (hb : 0 ≤ b) :
     IsStrictlyPositive (a + b) := by
   have hs : IsStrictlyPositive (CFC.sqrt a) := ha.sqrt
@@ -95,14 +101,16 @@ theorem IsStrictlyPositive.add_nonneg_of_cfc {a b : A} (ha : IsStrictlyPositive 
   rw [← hconj]
   exact IsStrictlyPositive.conjugate_of_isUnit_of_isSelfAdjoint (1 + q) (u : A) u.isUnit hu_sa h1q
 
-/-- Adding a strictly positive element `b` to a nonnegative element `a` in a real-CFC star-ordered
-algebra yields a strictly positive element `a + b` (generalizing `IsStrictlyPositive.nonneg_add`
-from C⋆-algebras to any algebra with a real continuous functional calculus). -/
+/-- Adding a strictly positive element {lean}`b` to a nonnegative element {lean}`a` in a real-CFC
+star-ordered algebra yields a strictly positive element $`a + b` (generalizing
+{name}`IsStrictlyPositive.nonneg_add` from C⋆-algebras to any algebra with a real continuous
+functional calculus). -/
 theorem IsStrictlyPositive.nonneg_add_of_cfc {a b : A} (ha : 0 ≤ a) (hb : IsStrictlyPositive b) :
     IsStrictlyPositive (a + b) :=
   add_comm b a ▸ hb.add_nonneg_of_cfc ha
 
-/-- The cone `{p : A | IsStrictlyPositive p}` of strictly positive elements is convex over `ℝ`. -/
+/-- The cone {lean}`{p : A | IsStrictlyPositive p}` of strictly positive elements is convex over
+$`\mathbb{R}`. -/
 theorem TauCeti.convex_setOf_isStrictlyPositive : Convex ℝ {p : A | IsStrictlyPositive p} := by
   have : IsOrderedModule ℝ A := TauCeti.isOrderedModule_of_cfc
   rw [convex_iff_forall_pos]
@@ -111,8 +119,8 @@ theorem TauCeti.convex_setOf_isStrictlyPositive : Convex ℝ {p : A | IsStrictly
 
 end StrictPositivity
 
-/-- A self-adjoint element of a unital C⋆-algebra is at most its norm times `1`: the scalar
-multiplication form of `IsSelfAdjoint.le_algebraMap_norm_self`. -/
+/-- A self-adjoint element of a unital C⋆-algebra is at most its norm times $`1`: the scalar
+multiplication form of {name}`IsSelfAdjoint.le_algebraMap_norm_self`. -/
 theorem IsSelfAdjoint.le_norm_smul_one {A : Type*} [CStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] {a : A} (ha : IsSelfAdjoint a) : a ≤ ‖a‖ • (1 : A) := by
   rw [← Algebra.algebraMap_eq_smul_one]

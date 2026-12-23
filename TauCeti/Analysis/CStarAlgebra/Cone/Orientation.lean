@@ -8,30 +8,36 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Cone.Basic
 public import TauCeti.Analysis.CStarAlgebra.Homotopy.KTheory
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orientation reversal on `K₁` of suspensions
+# Orientation reversal on $`K_1` of suspensions
 
-A continuous map `γ : I → I` of the unit interval sending each endpoint to an endpoint induces a
-`⋆`-endomorphism `f ↦ f ∘ γ` of the suspension `SA = CStarSuspension A`, viewed as the loops
-`I → A` vanishing at `0` and `1` (`TauCeti.CStarSuspension.reparam`). Reparametrizations along a
-homotopy of such maps are homotopic (`TauCeti.CStarSuspension.reparamHomotopy`), so they induce
-the same maps on `K₀(SA)` and `K₁(SA)`.
+A continuous map $`\gamma : I \to I` of the unit interval sending each endpoint to an endpoint
+induces a $`\star`-endomorphism $`f \mapsto f \circ \gamma` of the suspension $`SA =`
+{name}`TauCeti.CStarSuspension` $`A`, viewed as the loops $`I \to A` vanishing at $`0` and $`1`
+({name}`TauCeti.CStarSuspension.reparam`). Reparametrizations along a homotopy of such maps are
+homotopic ({forward}`TauCeti.CStarSuspension.reparamHomotopy`), so they induce the same maps on
+$`K_0(SA)` and $`K_1(SA)`.
 
-The orientation reversal `TauCeti.CStarSuspension.symmEquiv`, `f ↦ (t ↦ f (1 - t))`, is the
-reparametrization along `t ↦ 1 - t`, and it acts on `K₁(SA)` by inversion
-(`TauCeti.CStarSuspension.unitizationKOne_map_symmEquiv`). The proof deforms the identity and the
-reversal to the reparametrizations along `a(t) = min(1, 2t)` and `b(t) = min(1, 2 - 2t)`, which
-have orthogonal ranges in `SA` and add up to the reparametrization along `t ↦ 1 - |1 - 2t|`; the
-latter contracts to the zero map. On `K₁` the orthogonal sum is the product of the two maps
-(`TauCeti.UnitizationKOne.map_apply_eq_mul_of_mul_eq_zero`), so `[u] · [u ∘ (1 - ·)] = 1`.
+The orientation reversal {name}`TauCeti.CStarSuspension.symmEquiv`,
+$`f \mapsto (t \mapsto f (1 - t))`, is the reparametrization along $`t \mapsto 1 - t`, and it acts
+on $`K_1(SA)` by inversion ({forward}`TauCeti.CStarSuspension.unitizationKOne_map_symmEquiv`). The
+proof deforms the identity and the reversal to the reparametrizations along $`a(t) = \min(1, 2t)`
+and $`b(t) = \min(1, 2 - 2t)`, which have orthogonal ranges in $`SA` and add up to the
+reparametrization along $`t \mapsto 1 - |1 - 2t|`; the latter contracts to the zero map. On $`K_1`
+the orthogonal sum is the product of the two maps
+({name}`TauCeti.UnitizationKOne.map_apply_eq_mul_of_mul_eq_zero`), so
+$`[u] \cdot [u \circ (1 - \cdot)] = 1`.
 
 ## Main declarations
 
-* `TauCeti.CStarSuspension.reparamHomotopy`: the homotopy between the reparametrizations along the
-  two ends of a homotopy of maps of the unit interval.
-* `TauCeti.CStarSuspension.unitizationKOne_map_symmEquiv`: orientation reversal acts by inversion
-  on `K₁(SA)`.
+* {forward}`TauCeti.CStarSuspension.reparamHomotopy`: the homotopy between the reparametrizations
+  along the two ends of a homotopy of maps of the unit interval.
+* {forward}`TauCeti.CStarSuspension.unitizationKOne_map_symmEquiv`: orientation reversal acts by
+  inversion on $`K_1(SA)`.
 -/
 
 public section
@@ -49,8 +55,8 @@ variable {A : Type*} [NonUnitalCStarAlgebra A]
 section Reparam
 
 variable (A) in
-/-- The homotopy of `⋆`-endomorphisms of `SA` given by reparametrizing along each stage
-`Γ.curry s` of a homotopy `Γ` of maps sending `0` and `1` to endpoints. -/
+/-- The homotopy of $`\star`-endomorphisms of $`SA` given by reparametrizing along each stage
+{lean}`Γ.curry` $`s` of a homotopy {lean}`Γ` of maps sending $`0` and $`1` to endpoints. -/
 def reparamHomotopy (Γ : C(I × I, I))
     (h0 : ∀ s, Γ.curry s 0 = 0 ∨ Γ.curry s 0 = 1)
     (h1 : ∀ s, Γ.curry s 1 = 0 ∨ Γ.curry s 1 = 1) :
@@ -65,7 +71,8 @@ def reparamHomotopy (Γ : C(I × I, I))
   toHom_apply_zero _ := by rw [ContinuousMap.nonUnitalStarAlgHomOfPointwise_apply]; rfl
   toHom_apply_one _ := by rw [ContinuousMap.nonUnitalStarAlgHomOfPointwise_apply]; rfl
 
-/-- At time `s`, `reparamHomotopy` sends `f` to its reparametrization along `Γ.curry s`. -/
+/-- At time {lean}`s`, {name}`reparamHomotopy` sends {lean}`f` to its reparametrization along
+{lean}`Γ.curry s`. -/
 @[simp]
 theorem reparamHomotopy_toHom_apply (Γ : C(I × I, I))
     (h0 : ∀ s, Γ.curry s 0 = 0 ∨ Γ.curry s 0 = 1)
@@ -73,7 +80,8 @@ theorem reparamHomotopy_toHom_apply (Γ : C(I × I, I))
     (reparamHomotopy A Γ h0 h1).toHom f s = reparam A (Γ.curry s) (h0 s) (h1 s) f := by
   rw [reparamHomotopy, ContinuousMap.nonUnitalStarAlgHomOfPointwise_apply]; rfl
 
-/-- The stage of `reparamHomotopy` at time `s` is the reparametrization along `Γ.curry s`. -/
+/-- The stage of {name}`reparamHomotopy` at time {lean}`s` is the reparametrization along
+{lean}`Γ.curry s`. -/
 @[simp]
 theorem eval_reparamHomotopy (Γ : C(I × I, I))
     (h0 : ∀ s, Γ.curry s 0 = 0 ∨ Γ.curry s 0 = 1)
@@ -86,18 +94,19 @@ end Reparam
 
 section Orientation
 
-/-- The homotopy `(s, t) ↦ min(1, (2 - s) t)` from `t ↦ min(1, 2t)` to the identity. -/
+/-- The homotopy $`(s, t) \mapsto \min(1, (2 - s) t)` from $`t \mapsto \min(1, 2t)` to the identity.
+-/
 private def homotopyLeft : C(I × I, I) :=
   ⟨fun p ↦ projIcc (0 : ℝ) 1 zero_le_one ((2 - p.1) * p.2),
     continuous_projIcc.comp (by fun_prop)⟩
 
-/-- The homotopy `(s, t) ↦ min(1, (2 - s)(1 - t))` from `t ↦ min(1, 2 - 2t)` to
-`t ↦ 1 - t`. -/
+/-- The homotopy $`(s, t) \mapsto \min(1, (2 - s)(1 - t))` from $`t \mapsto \min(1, 2 - 2t)` to
+$`t \mapsto 1 - t`. -/
 private def homotopyRight : C(I × I, I) :=
   ⟨fun p ↦ projIcc (0 : ℝ) 1 zero_le_one ((2 - p.1) * (1 - p.2)),
     continuous_projIcc.comp (by fun_prop)⟩
 
-/-- The homotopy `(s, t) ↦ (1 - s)(1 - |1 - 2t|)` from `t ↦ 1 - |1 - 2t|` to `0`. -/
+/-- The homotopy $`(s, t) \mapsto (1 - s)(1 - |1 - 2t|)` from $`t \mapsto 1 - |1 - 2t|` to $`0`. -/
 private def homotopyTent : C(I × I, I) :=
   ⟨fun p ↦ projIcc (0 : ℝ) 1 zero_le_one ((1 - (p.1 : ℝ)) * (1 - |1 - 2 * (p.2 : ℝ)|)),
     continuous_projIcc.comp (by fun_prop)⟩
@@ -167,8 +176,9 @@ private theorem homotopyTent_curry_one : homotopyTent.curry 1 = 0 := by
   rw [ContinuousMap.curry_apply, homotopyTent_apply, zero_apply]
   exact projIcc_of_le_left _ (by norm_num)
 
-/-- At `s = 0`, at every time one of the reparametrizations along `homotopyLeft` and
-`homotopyRight` is at the endpoint `1`, and `homotopyTent` agrees with the other one. -/
+/-- At $`s = 0`, at every time one of the reparametrizations along {name}`homotopyLeft` and
+{name}`homotopyRight` is at the endpoint $`1`, and {name}`homotopyTent` agrees with the other one.
+-/
 private theorem left_right_tent (t : I) :
     (homotopyLeft (0, t) = 1 ∧ homotopyTent (0, t) = homotopyRight (0, t)) ∨
       (homotopyRight (0, t) = 1 ∧ homotopyTent (0, t) = homotopyLeft (0, t)) := by
@@ -182,8 +192,9 @@ private theorem left_right_tent (t : I) :
     rw [abs_of_nonpos (by linarith)]
     ring_nf
 
-/-- **Orientation reversal acts by inversion on `K₁` of a suspension.** For a class `x` of
-`K₁(SA)`, the reversal `symmEquiv : f ↦ (t ↦ f (1 - t))` sends `x` to `x⁻¹`. -/
+/-- *Orientation reversal acts by inversion on $`K_1` of a suspension.* For a class {lean}`x` of
+$`K_1(SA)`, the reversal {name}`symmEquiv` $`: f \mapsto (t \mapsto f(1 - t))` sends {lean}`x` to
+$`x^{-1}`. -/
 theorem unitizationKOne_map_symmEquiv (x : UnitizationKOne ℂ (CStarSuspension A)) :
     UnitizationKOne.map (symmEquiv ℂ A).toNonUnitalStarAlgHom x = x⁻¹ := by
   set α := reparam A (homotopyLeft.curry 0) (homotopyLeft_zero 0) (homotopyLeft_one 0)

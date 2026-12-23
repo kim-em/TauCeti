@@ -16,42 +16,48 @@ import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Nuclear.Unitization
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative C⋆-algebras are nuclear
 
-For a compact Hausdorff space `X`, the identity of `C(X, ℂ)` is a nuclear completely positive
-contraction (`TauCeti.CStarAlgebra.isNuclear_continuousMap`). Given finitely many functions `F`
-and `ε > 0`, cover `X` by finitely many open sets `U_k`, `k ∈ t`, on each of which every `f ∈ F`
-varies by less than `ε / 2` around its value at a point `x_k`, and take a partition of unity
-`g_k` subordinate to the cover. The evaluation `α f = diag(f(x_k))` is a star homomorphism
-`C(X, ℂ) → M_t(ℂ)`, and `β M = Σ_k M_kk g_k` (`TauCeti.CStarAlgebra.diagSumSMul`) is a positive
-map into a commutative C⋆-algebra, hence completely positive, with `β 1 = Σ_k g_k = 1`. Then
-`β (α f) = Σ_k f(x_k) g_k` is within `ε / 2` of `f` for `f ∈ F`, and `β ∘ α` factors through the
-nuclear algebra `M_t(ℂ)`.
+For a compact Hausdorff space $`X`, the identity of $`C(X, \mathbb{C})` is a nuclear completely
+positive contraction ({forward}`TauCeti.CStarAlgebra.isNuclear_continuousMap`). Given finitely many
+functions $`F` and $`\varepsilon > 0`, cover $`X` by finitely many open sets $`U_k`, $`k \in t`, on
+each of which every $`f \in F` varies by less than $`\varepsilon / 2` around its value at a point
+$`x_k`, and take a partition of unity $`g_k` subordinate to the cover. The evaluation
+$`\alpha(f) = \operatorname{diag}(f(x_k))` is a star homomorphism
+$`C(X, \mathbb{C}) \to M_t(\mathbb{C})`, and $`\beta(M) = \Sigma_k M_{kk} g_k`
+({forward}`TauCeti.CStarAlgebra.diagSumSMul`) is a positive map into a commutative C⋆-algebra, hence
+completely positive, with $`\beta 1 = \Sigma_k g_k = 1`. Then
+$`\beta(\alpha(f)) = \Sigma_k f(x_k) g_k` is within $`\varepsilon / 2` of $`f` for $`f \in F`, and
+$`\beta \circ \alpha` factors through the nuclear algebra $`M_t(\mathbb{C})`.
 
 Through the Gelfand transform every commutative unital C⋆-algebra is nuclear
-(`TauCeti.CStarAlgebra.isNuclear_of_commCStarAlgebra`). In particular the identity of `C[0,1]`
-is a nuclear completely positive map. Since the unitization of a commutative C⋆-algebra is
+({forward}`TauCeti.CStarAlgebra.isNuclear_of_commCStarAlgebra`). In particular the identity of
+$`C[0,1]` is a nuclear completely positive map. Since the unitization of a commutative C⋆-algebra is
 commutative and unital, and a C⋆-algebra with nuclear unitization is nuclear, every commutative
 C⋆-algebra, unital or not, is nuclear
-(`TauCeti.CStarAlgebra.isNuclear_of_nonUnitalCommCStarAlgebra`).
+({forward}`TauCeti.CStarAlgebra.isNuclear_of_nonUnitalCommCStarAlgebra`).
 
 ## Main declarations
 
-* `TauCeti.CStarAlgebra.diagSumSMul`: for positive `b_k` in a commutative C⋆-algebra, the
-  completely positive map `M ↦ Σ_k M_kk • b_k` on `M_ι(ℂ)`, with
-  `TauCeti.CStarAlgebra.norm_diagSumSMul_apply_le`: it is contractive when `Σ_k b_k = 1`.
-* `TauCeti.CStarAlgebra.isNuclear_continuousMap`: `C(X, ℂ)` is nuclear for compact Hausdorff
-  `X`.
-* `TauCeti.CStarAlgebra.isNuclear_of_commCStarAlgebra`: commutative unital C⋆-algebras are
+* {forward}`TauCeti.CStarAlgebra.diagSumSMul`: for positive $`b_k` in a commutative C⋆-algebra, the
+  completely positive map $`M \mapsto \Sigma_k M_{kk} \cdot b_k` on $`M_{\iota}(\mathbb{C})`, with
+  {forward}`TauCeti.CStarAlgebra.norm_diagSumSMul_apply_le`: it is contractive when
+  $`\Sigma_k b_k = 1`.
+* {forward}`TauCeti.CStarAlgebra.isNuclear_continuousMap`: $`C(X, \mathbb{C})` is nuclear for
+  compact Hausdorff $`X`.
+* {forward}`TauCeti.CStarAlgebra.isNuclear_of_commCStarAlgebra`: commutative unital C⋆-algebras are
   nuclear.
-* `TauCeti.CStarAlgebra.isNuclear_of_nonUnitalCommCStarAlgebra`: commutative C⋆-algebras are
-  nuclear, unital or not.
+* {forward}`TauCeti.CStarAlgebra.isNuclear_of_nonUnitalCommCStarAlgebra`: commutative C⋆-algebras
+  are nuclear, unital or not.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   Encyclopaedia of Mathematical Sciences 122, Springer (2006), IV.3.1.4 and II.9.4.4.
 -/
 
@@ -67,9 +73,10 @@ section DiagSumSMul
 
 variable {ι B : Type*} [Fintype ι]
 
-/-- For positive `b : ι → B` in a commutative C⋆-algebra, the completely positive map
-`M ↦ Σ_k M_kk • b_k` from `M_ι(ℂ)` to `B`. It is positive because the diagonal entries of a
-positive matrix are positive, and so completely positive since `B` is commutative. -/
+/-- For positive $`b : \iota \to B` in a commutative C⋆-algebra, the completely positive map
+$`M \mapsto \Sigma_k M_{kk} \cdot b_k` from $`M_{\iota}(\mathbb{C})` to {lean}`B`. It is positive
+because the diagonal entries of a positive matrix are positive, and so completely positive since
+{lean}`B` is commutative. -/
 noncomputable def diagSumSMul [NonUnitalCommCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     (b : ι → B) (hb : ∀ k, 0 ≤ b k) : CStarMatrix ι ι ℂ →CP B :=
   PositiveLinearMap.toCompletelyPositiveMapOfCommCodomain <| .mk₀
@@ -87,8 +94,8 @@ theorem diagSumSMul_apply [NonUnitalCommCStarAlgebra B] [PartialOrder B] [StarOr
   -- positivity the map is `M ↦ Σ_k M_kk • b_k` by definition.
   congrFun (PositiveLinearMap.coe_toCompletelyPositiveMapOfCommCodomain _) M
 
-/-- If the positive `b_k` sum to `1`, the map `M ↦ Σ_k M_kk • b_k` is unital, hence
-contractive. -/
+/-- If the positive $`b_k` sum to $`1`, the map $`M \mapsto \Sigma_k M_{kk} \cdot b_k` is unital,
+hence contractive. -/
 theorem norm_diagSumSMul_apply_le [CommCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     (b : ι → B) (hb : ∀ k, 0 ≤ b k) (hsum : ∑ k, b k = 1) (M : CStarMatrix ι ι ℂ) :
     ‖diagSumSMul b hb M‖ ≤ ‖M‖ := by
@@ -103,7 +110,7 @@ end DiagSumSMul
 
 variable (X : Type*) [TopologicalSpace X] [CompactSpace X] [T2Space X]
 
-/-- **`C(X, ℂ)` is nuclear** for every compact Hausdorff space `X`. -/
+/-- *$`C(X, \mathbb{C})` is nuclear* for every compact Hausdorff space {lean}`X`. -/
 instance isNuclear_continuousMap : IsNuclear C(X, ℂ) := by
   classical
   refine ⟨IsNuclearContraction.of_forall_exists fun F ε hε ↦ ?_⟩
@@ -151,14 +158,16 @@ instance isNuclear_continuousMap : IsNuclear C(X, ℂ) := by
     rw [Metric.mem_closedBall, dist_eq_norm, finsum_eq_sum_of_fintype, ← hβα] at hy
     simpa using hy
 
-/-- **Commutative unital C⋆-algebras are nuclear**, through the Gelfand transform
-`A ≃⋆ₐ C(X, ℂ)` onto the continuous functions on the character space. -/
+/-- *Commutative unital C⋆-algebras are nuclear*, through the Gelfand transform
+$`A \simeq_{\star\mathrm{a}} C(X, \mathbb{C})` onto the continuous functions on the character space.
+-/
 instance isNuclear_of_commCStarAlgebra (A : Type*) [CommCStarAlgebra A] [PartialOrder A]
     [StarOrderedRing A] : IsNuclear A :=
   .of_starAlgEquiv (gelfandStarTransform A)
 
-/-- **Commutative C⋆-algebras are nuclear**, unital or not: the unitization of a commutative
-C⋆-algebra is commutative and unital (`TauCeti.CStarAlgebra.isNuclear_of_commCStarAlgebra`). -/
+/-- *Commutative C⋆-algebras are nuclear*, unital or not: the unitization of a commutative
+C⋆-algebra is commutative and unital ({name}`TauCeti.CStarAlgebra.isNuclear_of_commCStarAlgebra`).
+-/
 instance isNuclear_of_nonUnitalCommCStarAlgebra (B : Type*) [NonUnitalCommCStarAlgebra B]
     [PartialOrder B] [StarOrderedRing B] : IsNuclear B := by
   have : IsNuclear B⁺¹ := isNuclear_of_commCStarAlgebra B⁺¹

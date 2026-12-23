@@ -10,24 +10,27 @@ public import TauCeti.Analysis.CStarAlgebra.GNS.Basic
 import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.Normed.Operator.Dense
 
+set_option doc.verso true
+
 /-!
 # Contractive GNS implementers of completely positive maps
 
-A subunital completely positive map `φ : A →CP B` with `g ∘ φ ≤ f` on positive elements
-induces a contraction `f.GNS →L[ℂ] g.GNS` sending the class of `a` to that of `φ a`.
-For tracial functionals this is the `L²` implementer used to formulate compact approximation
-properties of finite von Neumann algebras. Neither faithfulness nor normalization of the
-functionals is required: the norm estimate makes the map descend through the null spaces.
+A subunital completely positive map $`\varphi \colon A \to B` with $`g \circ \varphi \le f` on
+positive elements induces a contraction continuous $`\mathbb{C}`-linear map from the GNS space of
+$`f` to the GNS space of $`g` sending the class of $`a` to that of $`\varphi a`. For tracial
+functionals this is the $`L^2` implementer used to formulate compact approximation properties of
+finite von Neumann algebras. Neither faithfulness nor normalization of the functionals is required:
+the norm estimate makes the map descend through the null spaces.
 
-The implementer is uniquely determined by its action on algebra classes. It respects identity
-maps and composition. Strong convergence to the identity can be checked on algebra classes.
-The construction uses `LinearMap.extendOfNorm`, as does the domination
-operator in `PositiveLinearMap.gnsDominationMap`, but here the algebra element itself is mapped
-by `φ`.
+The implementer is uniquely determined by its action on algebra classes. It respects identity maps
+and composition. Strong convergence to the identity can be checked on algebra classes. The
+construction uses {name}`LinearMap.extendOfNorm`, as does the domination operator in
+{name (scope := "TauCeti.Analysis.CStarAlgebra.GNS.RadonNikodym")}`PositiveLinearMap.gnsDominationMap`,
+but here the algebra element itself is mapped by $`\varphi`.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, §16.2.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, §16.2.
 -/
 
 public section
@@ -55,13 +58,13 @@ theorem norm_toGNS_map_le (φ : A →CP B) (f : A →ₚ[ℂ] ℂ) (g : B →ₚ
   have hsq : ‖g.toGNS (φ a)‖ ^ 2 ≤ ‖f.toGNS a‖ ^ 2 := by exact_mod_cast hle
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
-/-- The GNS extension of `a ↦ φ a`. Its evaluation and contraction laws hold when `φ` is
-subunital and the target functional composed with `φ` is dominated by the source functional
-on positive elements. -/
+/-- The GNS extension of $`a \mapsto \varphi a`. Its evaluation and contraction laws hold when
+{lean}`φ` is subunital and the target functional composed with {lean}`φ` is dominated by the source
+functional on positive elements. -/
 def gnsMap (φ : A →CP B) (f : A →ₚ[ℂ] ℂ) (g : B →ₚ[ℂ] ℂ) : f.GNS →L[ℂ] g.GNS :=
   (g.toGNS.toLinearMap.comp φ.toLinearMap).extendOfNorm f.toGNS.toLinearMap
 
-/-- The GNS implementer sends the class of `a` to the class of `φ a`. -/
+/-- The GNS implementer sends the class of {lean}`a` to the class of {lean}`φ a`. -/
 -- Not a simp lemma: `toGNS_apply` already rewrites algebra classes to completion embeddings.
 theorem gnsMap_apply_toGNS (φ : A →CP B) (f : A →ₚ[ℂ] ℂ) (g : B →ₚ[ℂ] ℂ)
     (hφ : φ 1 ≤ 1) (hfg : ∀ a, 0 ≤ a → g (φ a) ≤ f a) (a : A) :
@@ -132,7 +135,7 @@ theorem gnsMap_apply_gnsVector (φ : A →CP B) (f : A →ₚ[ℂ] ℂ) (g : B �
 
 /-- For subunital maps decreasing a positive functional, convergence to the identity on GNS
 classes is equivalent to strong convergence of their contractive implementers. In particular,
-pointwise `L²` convergence of tracial maps can be checked on the original algebra. -/
+pointwise $`L^2` convergence of tracial maps can be checked on the original algebra. -/
 theorem tendsto_gnsMap_apply_iff {ι : Type*} {l : Filter ι}
     (φ : ι → A →CP A) (f : A →ₚ[ℂ] ℂ)
     (hφ : ∀ i, φ i 1 ≤ 1) (hff : ∀ i a, 0 ≤ a → f (φ i a) ≤ f a) :

@@ -8,27 +8,32 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Basic
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Matrix
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Nuclear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nuclearity does not depend on the scaling
 
-A completely positive map `φ` is nuclear (`CompletelyPositiveMap.IsNuclear`) when it is a
-nonnegative multiple `c • ψ` of a nuclear contraction `ψ`. For a unital domain `A` the scaling
-can always be taken to be `‖φ‖ = ‖φ 1‖`: a nuclear map with `‖φ 1‖ ≤ 1` is itself a nuclear
-contraction (`CompletelyPositiveMap.IsNuclear.isNuclearContraction`), and so `φ` is nuclear
-exactly when its normalization `‖φ 1‖⁻¹ • φ` is a nuclear contraction
-(`CompletelyPositiveMap.isNuclear_iff_isNuclearContraction_inv_nnnorm_map_one_smul`).
+A completely positive map $`\varphi` is nuclear ({name}`CompletelyPositiveMap.IsNuclear`) when it is
+a nonnegative multiple $`c \cdot \psi` of a nuclear contraction $`\psi`. For a unital domain $`A`
+the scaling can always be taken to be $`\|\varphi\| = \|\varphi 1\|`: a nuclear map with
+$`\|\varphi 1\| \le 1` is itself a nuclear contraction
+({forward}`CompletelyPositiveMap.IsNuclear.isNuclearContraction`), and so $`\varphi` is nuclear
+exactly when its normalization $`\|\varphi(1)\|^{-1} \cdot \varphi` is a nuclear contraction
+({forward}`CompletelyPositiveMap.isNuclear_iff_isNuclearContraction_inv_nnnorm_map_one_smul`).
 
-The approximants of `c • ψ` are composites `c • β ∘ α` through matrix algebras, but `c • β` may
-have norm up to `c`. By the Choi–Effros factorization
-(`CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt`), `α = h α' h` with `h = α(1)^{1/2}`
-and `α'` unital. Then `β' = c • β(h · h)` satisfies `β' ∘ α' = c • β ∘ α`, and, as a completely
-positive map on a unital algebra, has norm `‖β' 1‖ = ‖c • β (α 1)‖`, close to `‖φ 1‖ ≤ 1`; a
-slight rescaling of `β'` gives the required contractions.
+The approximants of $`c \cdot \psi` are composites $`c \cdot \beta \circ \alpha` through matrix
+algebras, but $`c \cdot \beta` may have norm up to $`c`. By the Choi–Effros factorization
+({name}`CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt`), $`\alpha = h \alpha' h` with
+$`h = \alpha(1)^{1/2}` and $`\alpha'` unital. Then $`\beta' = c \cdot \beta(h \cdot h)` satisfies
+$`\beta' \circ \alpha' = c \cdot \beta \circ \alpha`, and, as a completely positive map on a unital
+algebra, has norm $`\|\beta' 1\| = \|c \cdot \beta (\alpha 1)\|`, close to $`\|\varphi 1\| \le 1`; a
+slight rescaling of $`\beta'` gives the required contractions.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   Encyclopaedia of Mathematical Sciences 122, Springer (2006), IV.3.1.4.
 -/
 
@@ -41,7 +46,8 @@ namespace CompletelyPositiveMap
 variable {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- The choice of tolerance `δ = ε / (2 (c + 1) (c M + 1))` in the approximation step. -/
+/-- The choice of tolerance $`\delta = \varepsilon / (2 (c + 1) (c M + 1))` in the approximation
+step. -/
 private theorem mul_div_mul_lt {c M ε : ℝ} (hc : 0 ≤ c) (hM : 0 ≤ M) (hε : 0 < ε) :
     c * (ε / (2 * (c + 1) * (c * M + 1))) * (c * M) + c * (ε / (2 * (c + 1) * (c * M + 1))) <
       ε := by
@@ -50,9 +56,10 @@ private theorem mul_div_mul_lt {c M ε : ℝ} (hc : 0 ≤ c) (hM : 0 ≤ M) (hε
     _ = ε / 2 := by field_simp
     _ < ε := half_lt_self hε
 
-/-- One approximation step: for a nuclear contraction `ψ`, a scalar `c` with `‖c • ψ 1‖ ≤ 1`, a
-finite set `F` and `ε > 0`, the map `c • ψ` is approximated on `F` within `ε` by a composite of
-completely positive contractions through a matrix algebra. -/
+/-- One approximation step: for a nuclear contraction {lean}`ψ`, a scalar {lean}`c` with
+{lean}`‖c • ψ 1‖ ≤ 1`, a finite set {lean}`F` and $`\varepsilon > 0`, the map $`c \cdot \psi` is
+approximated on {lean}`F` within {lean}`ε` by a composite of completely positive contractions
+through a matrix algebra. -/
 private theorem exists_approx [Nontrivial A] {ψ : A →CP B} (hψ : ψ.IsNuclearContraction)
     (c : ℝ≥0) (h1 : ‖(c • ψ) 1‖ ≤ 1) (F : Finset A) {ε : ℝ} (hε : 0 < ε) :
     ∃ (n : ℕ) (α : A →CP CStarMatrix (Fin n) (Fin n) ℂ)
@@ -108,9 +115,9 @@ private theorem exists_approx [Nontrivial A] {ψ : A →CP B} (hψ : ψ.IsNuclea
         exact add_le_add (mul_le_mul (by field_simp; nlinarith) hX (norm_nonneg _) hcδ) hXY
     _ < ε := mul_div_mul_lt hc hM hε
 
-/-- **Independence of the scaling.** On a unital C⋆-algebra, a nuclear completely positive map
-`φ` with `‖φ 1‖ ≤ 1` (equivalently, a nuclear map that is itself contractive) is a nuclear
-contraction: its approximants through matrix algebras can be taken to be completely positive
+/-- *Independence of the scaling.* On a unital C⋆-algebra, a nuclear completely positive map
+{lean}`φ` with {lean}`‖φ 1‖ ≤ 1` (equivalently, a nuclear map that is itself contractive) is a
+nuclear contraction: its approximants through matrix algebras can be taken to be completely positive
 contractions. -/
 theorem IsNuclear.isNuclearContraction {φ : A →CP B} (hφ : φ.IsNuclear) (h1 : ‖φ 1‖ ≤ 1) :
     φ.IsNuclearContraction := by
@@ -121,15 +128,15 @@ theorem IsNuclear.isNuclearContraction {φ : A →CP B} (hφ : φ.IsNuclear) (h1
   exact isNuclearContraction_iff.mpr fun F ε hε ↦ exists_approx hψ c h1 F hε
 
 /-- On a unital C⋆-algebra, a nuclear completely positive map is a nuclear contraction exactly
-when `‖φ 1‖ ≤ 1`. -/
+when {lean}`‖φ 1‖ ≤ 1`. -/
 theorem isNuclearContraction_iff_isNuclear_and_norm_map_one_le_one {φ : A →CP B} :
     φ.IsNuclearContraction ↔ φ.IsNuclear ∧ ‖φ 1‖ ≤ 1 := by
   refine ⟨fun h ↦ ⟨h.isNuclear, ?_⟩, fun h ↦ h.1.isNuclearContraction h.2⟩
   exact (h.norm_apply_le 1).trans CStarRing.norm_one_le
 
-/-- **Normalization.** On a unital C⋆-algebra, a completely positive map `φ` is nuclear exactly
-when its normalization `‖φ 1‖⁻¹ • φ` is a nuclear contraction. (When `φ 1 = 0`, `φ = 0` and the
-normalization is `0`.) -/
+/-- *Normalization.* On a unital C⋆-algebra, a completely positive map {lean}`φ` is nuclear exactly
+when its normalization $`\|\varphi(1)\|^{-1} \cdot \varphi` is a nuclear contraction. (When
+{lean}`φ 1 = 0`, $`\varphi = 0` and the normalization is $`0`.) -/
 theorem isNuclear_iff_isNuclearContraction_inv_nnnorm_map_one_smul {φ : A →CP B} :
     φ.IsNuclear ↔ (‖φ 1‖₊⁻¹ • φ).IsNuclearContraction := by
   refine ⟨fun h ↦ (h.smul _).isNuclearContraction ?_, fun h ↦ ?_⟩

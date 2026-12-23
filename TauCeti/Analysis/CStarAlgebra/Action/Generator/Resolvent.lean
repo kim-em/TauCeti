@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Generator.Basic
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 import TauCeti.Analysis.Semigroups.Group.Resolvent
 
+set_option doc.verso true
+
 /-!
 # Resolvents of generators of C⋆-algebra actions
 
@@ -19,12 +21,13 @@ left half-plane, with norm bounded by the reciprocal of the absolute real part.
 Taking star conjugates the spectral parameter.
 
 The Laplace integrals use the complex semigroup resolvent of
-`StronglyContinuousSemigroup.resolvent_complexGenerator_apply`; time reversal supplies
-the left half-plane. These formulas apply also to nonunital and zero algebras.
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.resolvent_complexGenerator_apply)}`StronglyContinuousSemigroup.resolvent_complexGenerator_apply`;
+time reversal supplies the left half-plane. These formulas apply also to nonunital and zero
+algebras.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_,
 second edition, Section 3.1, Proposition 3.1.6 and the following group discussion
 (pp. 166--169), for the Laplace resolvent formula and growth bound. Section 3.2.4,
 Theorem 3.2.50(A1), gives the generator's star identity; resolvent star compatibility

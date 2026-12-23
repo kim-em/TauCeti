@@ -12,21 +12,25 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 import TauCeti.Analysis.Normed.Algebra.Spectrum
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Renormalizing an element close to `1` by `k^{-1/2}`
+# Renormalizing an element close to $`1` by $`k^{-1/2}`
 
-A self-adjoint element `k` of a C⋆-algebra with `‖k - 1‖ ≤ ε ≤ 1/4` has its spectrum in
-`[3/4, 5/4]` (`spectrum.norm_sub_one_le_of_mem`), where `t ↦ t^{-1/2}` moves a point by at
-most its distance to `1` (`Real.abs_one_sub_inv_sqrt_le_abs_sub_one`). So the continuous
-functional calculus gives a self-adjoint `g = k^{-1/2}` with `gkg = 1` and `‖g - 1‖ ≤ ε`.
-Applied to `k = QhQ + (1 - Q)` for a projection `Q` commuting with a self-adjoint `h` close to
-`Q`, this renormalizes the compression `QhQ` to `Q`.
+A self-adjoint element $`k` of a C⋆-algebra with $`\|k - 1\| \le \varepsilon \le 1/4` has its
+spectrum in $`[3/4, 5/4]` ({name}`spectrum.norm_sub_one_le_of_mem`), where $`t \mapsto t^{-1/2}`
+moves a point by at most its distance to $`1` ({name}`Real.abs_one_sub_inv_sqrt_le_abs_sub_one`). So
+the continuous functional calculus gives a self-adjoint $`g = k^{-1/2}` with $`gkg = 1` and
+$`\|g - 1\| \le \varepsilon`. Applied to $`k = QhQ + (1 - Q)` for a projection $`Q` commuting with a
+self-adjoint $`h` close to $`Q`, this renormalizes the compression $`QhQ` to $`Q`.
 
 ## Main declarations
 
-* `IsSelfAdjoint.exists_isSelfAdjoint_mul_mul_eq_one`: the renormalizing element `g = k^{-1/2}`.
-* `IsStarProjection.exists_isSelfAdjoint_mul_compress_mul_eq`: renormalizing a compression.
+* {forward}`IsSelfAdjoint.exists_isSelfAdjoint_mul_mul_eq_one`: the renormalizing element
+  $`g = k^{-1/2}`.
+* {forward}`IsStarProjection.exists_isSelfAdjoint_mul_compress_mul_eq`: renormalizing a compression.
 -/
 
 public section
@@ -37,9 +41,9 @@ namespace TauCeti
 
 variable {B : Type*} [CStarAlgebra B]
 
-/-- **Renormalizing an element close to `1`.** A self-adjoint `k` with `‖k - 1‖ ≤ ε ≤ 1/4` has
-a self-adjoint `g = k^{-1/2}` with `gkg = 1` and `‖g - 1‖ ≤ ε`, commuting with everything that
-commutes with `k`. -/
+/-- *Renormalizing an element close to $`1`.* A self-adjoint {lean}`k` with
+$`\|k - 1\| \le \varepsilon \le 1/4` has a self-adjoint $`g = k^{-1/2}` with $`gkg = 1` and
+$`\|g - 1\| \le \varepsilon`, commuting with everything that commutes with {lean}`k`. -/
 theorem _root_.IsSelfAdjoint.exists_isSelfAdjoint_mul_mul_eq_one {k : B} (hk : IsSelfAdjoint k)
     {ε : ℝ} (hε : ‖k - 1‖ ≤ ε) (hε4 : ε ≤ 1 / 4) :
     ∃ g : B, IsSelfAdjoint g ∧ g * k * g = 1 ∧ ‖g - 1‖ ≤ ε ∧
@@ -67,9 +71,10 @@ theorem _root_.IsSelfAdjoint.exists_isSelfAdjoint_mul_mul_eq_one {k : B} (hk : I
     rw [abs_sub_comm]
     exact (Real.abs_one_sub_inv_sqrt_le_abs_sub_one t (by linarith)).trans (hspec t ht)
 
-/-- **Renormalizing a compression.** If `Q` is a projection commuting with a self-adjoint `h`
-with `‖h - Q‖ ≤ ε ≤ 1/4`, then some self-adjoint `g` commuting with `Q`, with `‖g - 1‖ ≤ ε`,
-renormalizes the compression: `g(QhQ)g = Q`. Here `g = k^{-1/2}` for `k = QhQ + (1 - Q)`. -/
+/-- *Renormalizing a compression.* If {lean}`Q` is a projection commuting with a self-adjoint
+{lean}`h` with $`\|h - Q\| \le \varepsilon \le 1/4`, then some self-adjoint $`g` commuting with
+{lean}`Q`, with $`\|g - 1\| \le \varepsilon`, renormalizes the compression: $`g(QhQ)g = Q`. Here
+$`g = k^{-1/2}` for $`k = QhQ + (1 - Q)`. -/
 theorem _root_.IsStarProjection.exists_isSelfAdjoint_mul_compress_mul_eq {Q h : B}
     (hQ : IsStarProjection Q) (hh : IsSelfAdjoint h) (hQh : Commute Q h) {ε : ℝ}
     (hε : ‖h - Q‖ ≤ ε) (hε4 : ε ≤ 1 / 4) :

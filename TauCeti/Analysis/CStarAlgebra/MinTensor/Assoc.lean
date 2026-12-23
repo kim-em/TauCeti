@@ -10,6 +10,8 @@ import TauCeti.Analysis.CStarAlgebra.Quotient
 import TauCeti.Analysis.CStarAlgebra.Representation.GNS
 import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion.Equiv
 
+set_option doc.verso true
+
 /-!
 # Associativity of the minimal C*-tensor product
 
@@ -46,7 +48,7 @@ action on elementary tensors (`TauCeti.MinTensorProduct.eq_assoc`), since maps o
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C_-Algebras and von Neumann Algebras*,
   II.9.2.5–II.9.2.6.
 -/
 
@@ -74,15 +76,16 @@ variable {A B C : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NonUnitalCStarAlgebra C]
 
 /-- The elements of the image of the algebraic tensor product span a dense subspace of
-`A ⊗min B`. -/
+$`A \otimes\min B`. -/
 private theorem dense_span_range_of :
     Dense (Submodule.span ℂ (Set.range (of (minCStarTensorNorm A B))) :
       Set (MinTensorProduct A B)) :=
   denseRange_of.mono Submodule.subset_span
 
-/-- Two faithful representations of `(A ⊗min B) ⊗min C` and of `A ⊗min (B ⊗min C)` on the same
-Hilbert space that agree on `(a ⊗ b) ⊗ c` and `a ⊗ (b ⊗ c)` give a star isomorphism between the two
-tensor products intertwining them. -/
+/-- Two faithful representations of $`(A \otimes\min B) \otimes\min C` and of
+$`A \otimes\min(B \otimes\min C)` on the same Hilbert space that agree on $`(a \otimes b) \otimes c`
+and $`a \otimes (b \otimes c)` give a star isomorphism between the two tensor products intertwining
+them. -/
 private theorem exists_starAlgEquiv_of_realizations {K : Type*} [NormedAddCommGroup K]
     [InnerProductSpace ℂ K] [CompleteSpace K]
     (κ₁ : MinTensorProduct (MinTensorProduct A B) C →⋆ₙₐ[ℂ] (K →L[ℂ] K))
@@ -118,8 +121,8 @@ private theorem exists_starAlgEquiv_of_realizations {K : Type*} [NormedAddCommGr
   · obtain ⟨u, hu⟩ := (NonUnitalStarAlgHom.mem_range κ₁).1 (hsup v)
     exact ⟨u, h₂ ((hφ u).trans hu)⟩
 
-/-- Conjugation by the Hilbert-space associator carries `(π a ⊗ ρ b) ⊗ σ c` to
-`π a ⊗ (ρ b ⊗ σ c)`. -/
+/-- Conjugation by the Hilbert-space associator carries $`(\pi a \otimes \rho b) \otimes \sigma c`
+to $`\pi a \otimes (\rho b \otimes \sigma c)`. -/
 private theorem conj_spatialTensorHom_spatialTensorHom_of_of_tmul {E F G : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -134,7 +137,8 @@ private theorem conj_spatialTensorHom_spatialTensorHom_of_of_tmul {E F G : Type*
   ext w
   simp [← TensorProduct.mapLCompletion_mapLCompletion_assocIsometryCompletion]
 
-/-- The associator `(A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)` exists. -/
+/-- The associator $`(A \otimes\min B) \otimes\min C \simeq A \otimes\min(B \otimes\min C)` exists.
+-/
 private theorem exists_assoc : ∃ e : MinTensorProduct (MinTensorProduct A B) C ≃⋆ₐ[ℂ]
     MinTensorProduct A (MinTensorProduct B C), ∀ (a : A) (b : B) (c : C),
       e (of (minCStarTensorNorm _ C) (of (minCStarTensorNorm A B) (a ⊗ₜ b) ⊗ₜ c)) =
@@ -155,21 +159,21 @@ private theorem exists_assoc : ∃ e : MinTensorProduct (MinTensorProduct A B) C
   exact conj_spatialTensorHom_spatialTensorHom_of_of_tmul π ρ σ a b c
 
 variable (A B C) in
-/-- **Associativity of the minimal C*-tensor product**: the star isomorphism
+/-- *Associativity of the minimal C*-tensor product*: the star isomorphism
 `(A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)` sending `(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`
 (`TauCeti.MinTensorProduct.assoc_of_of_tmul`). -/
 def assoc : MinTensorProduct (MinTensorProduct A B) C ≃⋆ₐ[ℂ]
     MinTensorProduct A (MinTensorProduct B C) :=
   exists_assoc.choose
 
-/-- The associator sends `(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`. -/
+/-- The associator sends $`(a \otimes b) \otimes c` to $`a \otimes (b \otimes c)`. -/
 @[simp]
 theorem assoc_of_of_tmul (a : A) (b : B) (c : C) :
     assoc A B C (of (minCStarTensorNorm _ C) (of (minCStarTensorNorm A B) (a ⊗ₜ b) ⊗ₜ c)) =
       of (minCStarTensorNorm A _) (a ⊗ₜ of (minCStarTensorNorm B C) (b ⊗ₜ c)) :=
   exists_assoc.choose_spec a b c
 
-/-- The inverse of the associator sends `a ⊗ (b ⊗ c)` to `(a ⊗ b) ⊗ c`. -/
+/-- The inverse of the associator sends $`a \otimes (b \otimes c)` to $`(a \otimes b) \otimes c`. -/
 @[simp]
 theorem assoc_symm_of_tmul_of (a : A) (b : B) (c : C) :
     (assoc A B C).symm
@@ -177,8 +181,9 @@ theorem assoc_symm_of_tmul_of (a : A) (b : B) (c : C) :
       of (minCStarTensorNorm _ C) (of (minCStarTensorNorm A B) (a ⊗ₜ b) ⊗ₜ c) := by
   rw [StarAlgEquiv.symm_apply_eq, assoc_of_of_tmul]
 
-/-- The associator is the only star isomorphism `(A ⊗min B) ⊗min C ≃ A ⊗min (B ⊗min C)` sending
-`(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`. -/
+/-- The associator is the only star isomorphism
+$`(A \otimes\min B) \otimes\min C \simeq A \otimes\min(B \otimes\min C)` sending
+$`(a \otimes b) \otimes c` to $`a \otimes (b \otimes c)`. -/
 theorem eq_assoc {e : MinTensorProduct (MinTensorProduct A B) C ≃⋆ₐ[ℂ]
       MinTensorProduct A (MinTensorProduct B C)}
     (he : ∀ (a : A) (b : B) (c : C),
@@ -194,7 +199,9 @@ section Map
 variable {A' B' C' : Type*} [NonUnitalCStarAlgebra A'] [NonUnitalCStarAlgebra B']
   [NonUnitalCStarAlgebra C']
 
-/-- **Naturality of the associator**: `assoc ∘ ((φ ⊗ ψ) ⊗ χ) = (φ ⊗ (ψ ⊗ χ)) ∘ assoc`. -/
+/-- *Naturality of the associator*:
+$`\operatorname{assoc} \circ ((\varphi \otimes \psi) \otimes \chi) = (\varphi \otimes (\psi \otimes \chi)) \circ \operatorname{assoc}`.
+-/
 theorem assoc_map (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B') (χ : C →⋆ₙₐ[ℂ] C')
     (u : MinTensorProduct (MinTensorProduct A B) C) :
     assoc A' B' C' (map (map φ ψ) χ u) = map φ (map ψ χ) (assoc A B C u) := by
@@ -204,8 +211,9 @@ theorem assoc_map (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B') (�
       simp
   exact DFunLike.congr_fun h u
 
-/-- **Naturality of the inverse associator**:
-`assoc⁻¹ ∘ (φ ⊗ (ψ ⊗ χ)) = ((φ ⊗ ψ) ⊗ χ) ∘ assoc⁻¹`. -/
+/-- *Naturality of the inverse associator*:
+$`\operatorname{assoc}^{-1} \circ (\varphi \otimes (\psi \otimes \chi)) = ((\varphi \otimes \psi) \otimes \chi) \circ \operatorname{assoc}^{-1}`.
+-/
 theorem assoc_symm_map (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B') (χ : C →⋆ₙₐ[ℂ] C')
     (u : MinTensorProduct A (MinTensorProduct B C)) :
     (assoc A' B' C').symm (map φ (map ψ χ) u) = map (map φ ψ) χ ((assoc A B C).symm u) := by

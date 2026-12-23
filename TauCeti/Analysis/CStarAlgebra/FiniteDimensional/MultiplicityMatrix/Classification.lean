@@ -15,44 +15,51 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.EuclideanCLM
 import TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classification of `⋆`-homomorphisms of matrix direct sums up to unitary conjugacy
+# Classification of $`\star`-homomorphisms of matrix direct sums up to unitary conjugacy
 
-Building on `TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix.Basic`, this file
-proves that `⋆`-homomorphisms between finite direct sums of full complex matrix C⋆-algebras are
-classified up to unitary conjugacy (and approximate unitary equivalence) by their multiplicity
-matrices, and that composition multiplies multiplicity matrices.
+Building on {module}`TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix.Basic`, this
+file proves that $`\star`-homomorphisms between finite direct sums of full complex matrix
+C⋆-algebras are classified up to unitary conjugacy (and approximate unitary equivalence) by their
+multiplicity matrices, and that composition multiplies multiplicity matrices.
 
 ## Main results
 
-* **Standard block-diagonal form**: every `⋆`-homomorphism `φ` is unitarily conjugate in the target
-  to `TauCeti.cstarMatrixPiBlockHom φ.multiplicityMatrix f`
-  (`NonUnitalStarAlgHom.exists_unitary_conj_cstarMatrixPiBlockHom`).
-* **Unitary conjugacy and approximate unitary equivalence**: two `⋆`-homomorphisms have equal
+* *Standard block-diagonal form*: every $`\star`-homomorphism $`\varphi` is unitarily conjugate in
+  the target to
+  $`\operatorname{cstarMatrixPiBlockHom}(\operatorname{multiplicityMatrix}(\varphi), f)`
+  ({forward}`NonUnitalStarAlgHom.exists_unitary_conj_cstarMatrixPiBlockHom`).
+* *Unitary conjugacy and approximate unitary equivalence*: two $`\star`-homomorphisms have equal
   multiplicity matrices if and only if they are unitarily conjugate in the target
-  (`NonUnitalStarAlgHom.exists_unitary_conj_iff_multiplicityMatrix_eq`,
-  `StarAlgHom.exists_unitary_conj_iff_multiplicityMatrix_eq`), and if and only if they are
+  ({forward}`NonUnitalStarAlgHom.exists_unitary_conj_iff_multiplicityMatrix_eq`,
+  {forward}`StarAlgHom.exists_unitary_conj_iff_multiplicityMatrix_eq`), and if and only if they are
   approximately unitarily equivalent
-  (`NonUnitalStarAlgHom.approximatelyUnitarilyEquivalent_iff_multiplicityMatrix_eq`).
-* **Functoriality**: composition of `⋆`-homomorphisms multiplies their multiplicity matrices
-  (`NonUnitalStarAlgHom.multiplicityMatrix_comp`, `StarAlgHom.multiplicityMatrix_comp`).
-* **Specified block models**: if `H` vanishes on empty source blocks, rewrite the multiplicity
-  matrix of `TauCeti.cstarMatrixPiBlockHom H f` to `H` using
-  `TauCeti.multiplicityMatrix_cstarMatrixPiBlockHom_of_forall_isEmpty_eq_zero`.
-  Use `NonUnitalStarAlgHom.multiplicityMatrix_comp` to compute the matrix of a map composed
-  after the block model, and `NonUnitalStarAlgHom.exists_unitary_conj_iff_multiplicityMatrix_eq`
-  to test conjugacy to the block model, without requiring `f` to be surjective.
-* **Single-block corollaries**: a unital `⋆`-homomorphism
-  `CStarMatrix n n ℂ →⋆ₐ[ℂ] CStarMatrix m m ℂ` exists if and only if
-  `Fintype.card n ∣ Fintype.card m` (`TauCeti.nonempty_starAlgHom_cstarMatrix_iff`), and any two
-  such unital maps are unitarily conjugate (`StarAlgHom.exists_unitary_conj_cstarMatrix`).
+  ({forward}`NonUnitalStarAlgHom.approximatelyUnitarilyEquivalent_iff_multiplicityMatrix_eq`).
+* *Functoriality*: composition of $`\star`-homomorphisms multiplies their multiplicity matrices
+  ({forward}`NonUnitalStarAlgHom.multiplicityMatrix_comp`,
+  {forward}`StarAlgHom.multiplicityMatrix_comp`).
+* *Specified block models*: if $`H` vanishes on empty source blocks, rewrite the multiplicity matrix
+  of $`\operatorname{cstarMatrixPiBlockHom}(H, f)` to $`H` using
+  {name}`TauCeti.multiplicityMatrix_cstarMatrixPiBlockHom_of_forall_isEmpty_eq_zero`. Use
+  {forward}`NonUnitalStarAlgHom.multiplicityMatrix_comp` to compute the matrix of a map composed
+  after the block model, and
+  {forward}`NonUnitalStarAlgHom.exists_unitary_conj_iff_multiplicityMatrix_eq` to test conjugacy to
+  the block model, without requiring $`f` to be surjective.
+* *Single-block corollaries*: a unital $`\star`-homomorphism from
+  $`\operatorname{CStarMatrix}(n, n, \mathbb{C})` to $`\operatorname{CStarMatrix}(m, m, \mathbb{C})`
+  exists if and only if {name}`Fintype.card` $`n` divides {name}`Fintype.card` $`m`
+  ({forward}`TauCeti.nonempty_starAlgHom_cstarMatrix_iff`), and any two such unital maps are
+  unitarily conjugate ({forward}`StarAlgHom.exists_unitary_conj_cstarMatrix`).
 
 ## References
 
-* Mikael Rørdam, *Classification of Nuclear C⋆-Algebras*, Section 1.1.
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Section 7.2.
-* Kenneth R. Davidson, *C⋆-Algebras by Example*, Section III.2.
+* Mikael Rørdam, _Classification of Nuclear C⋆-Algebras_, Section 1.1.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Section 7.2.
+* Kenneth R. Davidson, _C⋆-Algebras by Example_, Section III.2.
 -/
 
 public section
@@ -333,9 +340,10 @@ private theorem exists_unitary_conj_cstarMatrixBlockHom [Fintype ι]
     _ = CStarMatrix.toEuclideanCLM (φ x j) := by
         rw [Unitary.mul_star_self_of_mem uH.prop, mul_one, evalEuclideanHom_apply]
 
-/-- **Standard block-diagonal form up to unitary conjugacy**: every `⋆`-homomorphism `φ` is
-unitarily conjugate in the target to `TauCeti.cstarMatrixPiBlockHom φ.multiplicityMatrix f` for any
-family of injections `f j : (Σ i, n i × Fin (φ.multiplicityMatrix j i)) ↪ m j`. -/
+/-- *Standard block-diagonal form up to unitary conjugacy*: every $`\star`-homomorphism {lean}`φ` is
+unitarily conjugate in the target to {lean}`TauCeti.cstarMatrixPiBlockHom φ.multiplicityMatrix f`
+for any family of injections {lean}`(f : ∀ j, (Σ i, n i × Fin (φ.multiplicityMatrix j i)) ↪ m j)`.
+-/
 theorem exists_unitary_conj_cstarMatrixPiBlockHom [Fintype ι]
     [∀ i, Fintype (n i)] [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
@@ -348,7 +356,7 @@ theorem exists_unitary_conj_cstarMatrixPiBlockHom [Fintype ι]
   refine ⟨⟨fun j ↦ u j, Pi.mem_unitary_iff.mpr fun j ↦ (u j).prop⟩, fun x ↦ funext fun j ↦ ?_⟩
   simpa only [Pi.mul_apply, Pi.star_apply, TauCeti.cstarMatrixPiBlockHom_apply] using hu j x
 
-/-- Unitary conjugation in the target leaves `multiplicityMatrix` invariant. -/
+/-- Unitary conjugation in the target leaves {name}`multiplicityMatrix` invariant. -/
 @[simp high]
 theorem multiplicityMatrix_conjStarAlgAut_comp [∀ i, Fintype (n i)]
     [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
@@ -368,7 +376,7 @@ theorem multiplicityMatrix_conjStarAlgAut_comp [∀ i, Fintype (n i)]
       Pi.mul_apply, Pi.star_apply] using
       CStarMatrix.trace_ofMatrix_symm_unitary_conj (Pi.mem_unitary_iff.mp u.prop j) _
 
-/-- Unitary conjugation in the source leaves `multiplicityMatrix` invariant. -/
+/-- Unitary conjugation in the source leaves {name}`multiplicityMatrix` invariant. -/
 @[simp high]
 theorem multiplicityMatrix_comp_conjStarAlgAut
     [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] [∀ j, Fintype (m j)]
@@ -387,8 +395,8 @@ theorem multiplicityMatrix_comp_conjStarAlgAut
     · simp [Unitary.conjStarAlgAut_apply, Pi.single_eq_of_ne hi]
   simp [multiplicityMatrix_apply, hunit]
 
-/-- Entrywise formula for the multiplicity matrix of a unitary inner automorphism: `1` on the
-diagonal at nonempty blocks, and `0` elsewhere. -/
+/-- Entrywise formula for the multiplicity matrix of a unitary inner automorphism: $`1` on the
+diagonal at nonempty blocks, and $`0` elsewhere. -/
 theorem multiplicityMatrix_conjStarAlgAut_apply [DecidableEq ι]
     [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
     (u : unitary (∀ i, CStarMatrix (n i) (n i) ℂ)) (i' i : ι) :
@@ -400,7 +408,7 @@ theorem multiplicityMatrix_conjStarAlgAut_apply [DecidableEq ι]
       (Unitary.conjStarAlgAut ℂ _ u).toNonUnitalStarAlgHom.comp (.id ℂ _) := by ext; simp
   rw [hcomp, multiplicityMatrix_conjStarAlgAut_comp, multiplicityMatrix_id_apply]
 
-/-- When every block index type `n i` is nonempty, a unitary inner automorphism has the identity
+/-- When every block index type $`n(i)` is nonempty, a unitary inner automorphism has the identity
 multiplicity matrix. -/
 @[simp]
 theorem multiplicityMatrix_conjStarAlgAut [DecidableEq ι]
@@ -418,7 +426,7 @@ private def canonicalBlockEmbedding [Fintype ι] [∀ i, Fintype (n i)] [∀ j, 
     simpa [Fintype.card_sigma, Fintype.card_prod, mul_comm] using
       φ.sum_multiplicityMatrix_mul_card_le j
 
-/-- **Classification up to unitary conjugacy**: two `⋆`-homomorphisms between finite products of
+/-- *Classification up to unitary conjugacy*: two $`\star`-homomorphisms between finite products of
 complex matrix C⋆-algebras are unitarily conjugate in the target if and only if they have the same
 multiplicity matrix. -/
 theorem exists_unitary_conj_iff_multiplicityMatrix_eq [Finite ι] [∀ i, Fintype (n i)]
@@ -465,9 +473,11 @@ section ApproximateUnitaryEquivalence
 
 open scoped ComplexOrder
 
-/-- Two `⋆`-homomorphisms between finite products of complex matrix C⋆-algebras are approximately
-unitarily equivalent in the target if and only if they have the same multiplicity matrix (hence, by
-`exists_unitary_conj_iff_multiplicityMatrix_eq`, if and only if they are unitarily conjugate). -/
+/-- Two $`\star`-homomorphisms between finite products of complex matrix C⋆-algebras are
+approximately unitarily equivalent in the target if and only if they have the same multiplicity
+matrix (hence, by {name}`exists_unitary_conj_iff_multiplicityMatrix_eq`, if and only if they are
+unitarily conjugate).
+-/
 theorem approximatelyUnitarilyEquivalent_iff_multiplicityMatrix_eq
     {ι κ : Type*} {n : ι → Type*} {m : κ → Type*} [Fintype ι] [Fintype κ] [∀ i, Fintype (n i)]
     [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
@@ -553,8 +563,9 @@ private theorem multiplicityMatrix_comp_singleFunUnique_apply [DecidableEq ι]
   rw [multiplicityMatrix_apply, multiplicityMatrix_apply, comp_apply]
   simp
 
-/-- **Functoriality of the multiplicity matrix**: composition of `⋆`-homomorphisms between products
-of complex matrix C⋆-algebras corresponds to matrix multiplication of their multiplicity matrices.
+/-- *Functoriality of the multiplicity matrix*: composition of $`\star`-homomorphisms between
+products of complex matrix C⋆-algebras corresponds to matrix multiplication of their multiplicity
+matrices.
 -/
 @[simp]
 theorem multiplicityMatrix_comp [Fintype κ]
@@ -580,8 +591,8 @@ namespace StarAlgHom
 
 variable {ι κ μ : Type*} {n : ι → Type*} {m : κ → Type*} {l : μ → Type*}
 
-/-- Unitary conjugation in the target leaves the multiplicity matrix of a unital `⋆`-homomorphism
-invariant. -/
+/-- Unitary conjugation in the target leaves the multiplicity matrix of a unital
+$`\star`-homomorphism invariant. -/
 theorem multiplicityMatrix_conjStarAlgAut_comp [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
     [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
@@ -591,8 +602,8 @@ theorem multiplicityMatrix_conjStarAlgAut_comp [∀ i, Fintype (n i)] [∀ i, De
   rw [toNonUnitalStarAlgHom_comp, StarAlgEquiv.toNonUnitalStarAlgHom_toStarAlgHom,
     NonUnitalStarAlgHom.multiplicityMatrix_conjStarAlgAut_comp]
 
-/-- Unitary conjugation in the source leaves the multiplicity matrix of a unital `⋆`-homomorphism
-invariant. -/
+/-- Unitary conjugation in the source leaves the multiplicity matrix of a unital
+$`\star`-homomorphism invariant. -/
 theorem multiplicityMatrix_comp_conjStarAlgAut [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
     [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
@@ -602,9 +613,9 @@ theorem multiplicityMatrix_comp_conjStarAlgAut [∀ i, Fintype (n i)] [∀ i, De
   rw [toNonUnitalStarAlgHom_comp, StarAlgEquiv.toNonUnitalStarAlgHom_toStarAlgHom,
     NonUnitalStarAlgHom.multiplicityMatrix_comp_conjStarAlgAut]
 
-/-- **Classification of unital `⋆`-homomorphisms up to unitary conjugacy**: two unital
-`⋆`-homomorphisms between finite products of complex matrix C⋆-algebras are unitarily conjugate in
-the target if and only if their multiplicity matrices coincide. -/
+/-- *Classification of unital $`\star`-homomorphisms up to unitary conjugacy*: two unital
+$`\star`-homomorphisms between finite products of complex matrix C⋆-algebras are unitarily conjugate
+in the target if and only if their multiplicity matrices coincide. -/
 theorem exists_unitary_conj_iff_multiplicityMatrix_eq [Finite ι] [∀ i, Fintype (n i)]
     [∀ i, DecidableEq (n i)] [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
     (φ ψ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) :
@@ -616,7 +627,7 @@ theorem exists_unitary_conj_iff_multiplicityMatrix_eq [Finite ι] [∀ i, Fintyp
   exact φ.toNonUnitalStarAlgHom.exists_unitary_conj_iff_multiplicityMatrix_eq
     ψ.toNonUnitalStarAlgHom
 
-/-- Composition of unital `⋆`-homomorphisms multiplies their multiplicity matrices. -/
+/-- Composition of unital $`\star`-homomorphisms multiplies their multiplicity matrices. -/
 theorem multiplicityMatrix_comp [Fintype κ] [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
     [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)] [∀ k, Fintype (l k)] [∀ k, DecidableEq (l k)]
     (ψ : (∀ j, CStarMatrix (m j) (m j) ℂ) →⋆ₐ[ℂ] (∀ k, CStarMatrix (l k) (l k) ℂ))
@@ -629,9 +640,9 @@ end StarAlgHom
 
 namespace TauCeti
 
-/-- **Divisibility criterion for unital matrix embeddings**: a unital `⋆`-homomorphism
-`CStarMatrix n n ℂ →⋆ₐ[ℂ] CStarMatrix m m ℂ` exists if and only if
-`Fintype.card n ∣ Fintype.card m`. -/
+/-- *Divisibility criterion for unital matrix embeddings*: a unital $`\star`-homomorphism
+{lean}`CStarMatrix n n ℂ →⋆ₐ[ℂ] CStarMatrix m m ℂ` exists if and only if
+{lean}`Fintype.card n ∣ Fintype.card m`. -/
 theorem nonempty_starAlgHom_cstarMatrix_iff {n m : Type*} [Fintype n] [DecidableEq n]
     [Fintype m] [DecidableEq m] :
     Nonempty (CStarMatrix n n ℂ →⋆ₐ[ℂ] CStarMatrix m m ℂ) ↔ Fintype.card n ∣ Fintype.card m := by
@@ -654,9 +665,9 @@ end TauCeti
 
 namespace StarAlgHom
 
-/-- **Uniqueness of unital matrix embeddings up to unitary conjugacy**: any two unital
-`⋆`-homomorphisms `CStarMatrix n n ℂ →⋆ₐ[ℂ] CStarMatrix m m ℂ` are unitarily conjugate in
-`CStarMatrix m m ℂ`. -/
+/-- *Uniqueness of unital matrix embeddings up to unitary conjugacy*: any two unital
+$`\star`-homomorphisms {lean}`CStarMatrix n n ℂ →⋆ₐ[ℂ] CStarMatrix m m ℂ` are unitarily conjugate in
+{lean}`CStarMatrix m m ℂ`. -/
 theorem exists_unitary_conj_cstarMatrix {n m : Type*} [Fintype n] [DecidableEq n]
     [Fintype m] [DecidableEq m] (φ ψ : CStarMatrix n n ℂ →⋆ₐ[ℂ] CStarMatrix m m ℂ) :
     ∃ u : unitary (CStarMatrix m m ℂ), ∀ x,

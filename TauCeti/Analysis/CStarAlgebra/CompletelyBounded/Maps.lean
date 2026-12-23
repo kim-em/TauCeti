@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyBounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Banach space `CB(A, B)` of completely bounded maps
+# The Banach space $`\operatorname{CB}(A, B)` of completely bounded maps
 
-For C⋆-algebras `A` and `B`, the completely bounded linear maps `A → B` form a complex vector
-space `CB(A, B)`, here the submodule `LinearMap.completelyBounded A B` of `A →ₗ[ℂ] B`. The cb norm
-`‖φ‖_cb = sup_n ‖φₙ‖` makes it a normed space, and it is complete: a Cauchy sequence of
-completely bounded maps converges pointwise, and the uniform estimates on the amplifications pass
-to the limit.
+For C⋆-algebras $`A` and $`B`, the completely bounded linear maps $`A \to B` form a complex vector
+space $`\operatorname{CB}(A, B)`, here the submodule {forward}`LinearMap.completelyBounded`
+(applied to $`A` and $`B`) of the space $`A \to_{\mathbb{C}} B` of $`\mathbb{C}`-linear maps.
+The cb norm $`\|\varphi\|_{cb} = \sup_n \|\varphi_n\|` makes it a normed space, and it
+is complete: a Cauchy sequence of completely bounded maps converges pointwise, and the uniform
+estimates on the amplifications pass to the limit.
 
 ## Main declarations
 
-* `LinearMap.completelyBounded`: the submodule `CB(A, B)` of completely bounded maps.
-* `LinearMap.completelyBounded.instNormedAddCommGroup`,
-  `LinearMap.completelyBounded.instNormedSpace`: the cb norm on `CB(A, B)`.
-* `LinearMap.completelyBounded.instCompleteSpace`: `CB(A, B)` is a Banach space.
+* {forward}`LinearMap.completelyBounded`: the submodule $`\operatorname{CB}(A, B)` of completely
+  bounded maps.
+* {forward}`LinearMap.completelyBounded.instNormedAddCommGroup`,
+  {forward}`LinearMap.completelyBounded.instNormedSpace`: the cb norm on $`\operatorname{CB}(A, B)`.
+* {forward}`LinearMap.completelyBounded.instCompleteSpace`: $`\operatorname{CB}(A, B)` is a Banach
+  space.
 
 ## References
 
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Chapter 3.
-* G. Pisier, *Introduction to Operator Space Theory*, §1.2.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Chapter 3.
+* G. Pisier, _Introduction to Operator Space Theory_, §1.2.
 -/
 
 public section
@@ -39,8 +45,8 @@ namespace LinearMap
 variable (A B : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- The space `CB(A, B)` of completely bounded linear maps between C⋆-algebras, as a submodule
-of `A →ₗ[ℂ] B`. It carries the cb norm. -/
+/-- The space $`\operatorname{CB}(A, B)` of completely bounded linear maps between C⋆-algebras, as a
+submodule of {lean}`A →ₗ[ℂ] B`. It carries the cb norm. -/
 def completelyBounded : Submodule ℂ (A →ₗ[ℂ] B) where
   carrier := {φ | φ.IsCompletelyBounded}
   add_mem' := IsCompletelyBounded.add
@@ -56,7 +62,7 @@ theorem mem_completelyBounded {φ : A →ₗ[ℂ] B} :
 
 namespace completelyBounded
 
-/-- The norm on `CB(A, B)` is the cb norm. -/
+/-- The norm on $`\operatorname{CB}(A, B)` is the cb norm. -/
 noncomputable instance instNorm : Norm (completelyBounded A B) :=
   ⟨fun φ => cbNorm (φ : A →ₗ[ℂ] B)⟩
 
@@ -67,7 +73,7 @@ theorem isCompletelyBounded (φ : completelyBounded A B) :
     (φ : A →ₗ[ℂ] B).IsCompletelyBounded :=
   φ.property
 
-/-- The cb norm is a norm on `CB(A, B)`. -/
+/-- The cb norm is a norm on $`\operatorname{CB}(A, B)`. -/
 theorem normedSpaceCore : NormedSpace.Core ℂ (completelyBounded A B) where
   norm_nonneg φ := cbNorm_nonneg _
   norm_smul c φ := cbNorm_smul c _
@@ -81,18 +87,19 @@ noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (completelyBo
 noncomputable instance instNormedSpace : NormedSpace ℂ (completelyBounded A B) :=
   .ofCore normedSpaceCore
 
-/-- Every amplification of `φ ∈ CB(A, B)` is bounded by `‖φ‖`. -/
+/-- Every amplification of $`\varphi \in \operatorname{CB}(A, B)` is bounded by $`\|\varphi\|`. -/
 theorem norm_map_le_norm_mul (φ : completelyBounded A B) {κ : Type*} [Fintype κ]
     (x : CStarMatrix κ κ A) : ‖x.map (φ : A →ₗ[ℂ] B)‖ ≤ ‖φ‖ * ‖x‖ :=
   norm_map_le_cbNorm_mul φ.property x
 
-/-- The level-one bound `‖φ a‖ ≤ ‖φ‖ ‖a‖` on `CB(A, B)`. -/
+/-- The level-one bound $`\|\varphi a\| \le \|\varphi\| \|a\|` on $`\operatorname{CB}(A, B)`. -/
 theorem norm_apply_le_norm_mul (φ : completelyBounded A B) (a : A) :
     ‖(φ : A →ₗ[ℂ] B) a‖ ≤ ‖φ‖ * ‖a‖ :=
   norm_apply_le_cbNorm_mul φ.property a
 
-/-- Uniform estimates on the amplifications of `φₙ - φ` along a pointwise convergent sequence:
-if `‖(φₙ - φₘ)ₖ‖ ≤ b N` whenever `N ≤ n, m`, then `‖(φₙ - φ)ₖ‖ ≤ b N` for `N ≤ n`. -/
+/-- Uniform estimates on the amplifications of $`\varphi_n - \varphi` along a pointwise convergent
+sequence: if $`\|(\varphi_n - \varphi_m)_k\| \le b N` whenever $`N \le n, m`, then
+$`\|(\varphi_n - \varphi)_k\| \le b N` for $`N \le n`. -/
 private theorem norm_map_sub_limit_le {u : ℕ → A →ₗ[ℂ] B} {φ : A →ₗ[ℂ] B}
     (hφ : ∀ a, Tendsto (fun m => u m a) atTop (𝓝 (φ a))) {b : ℕ → ℝ}
     (hb : ∀ N n m, N ≤ n → N ≤ m → ∀ (k : ℕ) (x : CStarMatrix (Fin k) (Fin k) A),
@@ -104,7 +111,7 @@ private theorem norm_map_sub_limit_le {u : ℕ → A →ₗ[ℂ] B} {φ : A →�
       simpa using tendsto_const_nhds.sub (hφ (x i j))
   exact le_of_tendsto hlim.norm (eventually_atTop.mpr ⟨N, fun m hm => hb N n m hn hm k x⟩)
 
-/-- **`CB(A, B)` is complete.** -/
+/-- *$`\operatorname{CB}(A, B)` is complete.* -/
 instance instCompleteSpace : CompleteSpace (completelyBounded A B) := by
   refine Metric.complete_of_cauchySeq_tendsto fun u hu => ?_
   obtain ⟨b, hb0, hb, hb_lim⟩ := cauchySeq_iff_le_tendsto_0.mp hu

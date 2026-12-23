@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full
 public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
 import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Intertwiner
 
+set_option doc.verso true
+
 /-!
 # Covariant representations and the full crossed product
 
@@ -26,10 +28,16 @@ universe.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2. We extend Tau Ceti's compact-support
-results `topologicalClosure_span_integratedOperator`, `comp_integratedOperator_iff` and
-`ext_integratedOperator` along the dense map `FullCrossedProduct.of`, using the characteristic
-equation `CovariantRepresentation.integratedFull_of`.
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2. We extend Tau Ceti's compact-support
+results
+{name (full := TauCeti.CStarAction.CovariantRepresentation.topologicalClosure_span_integratedOperator)}`topologicalClosure_span_integratedOperator`,
+{name (full := TauCeti.CStarAction.CovariantRepresentation.comp_integratedOperator_iff)}`comp_integratedOperator_iff`
+and
+{name (full := TauCeti.CStarAction.CovariantRepresentation.ext_integratedOperator)}`ext_integratedOperator`
+along the dense map
+{name (full := TauCeti.CStarAction.FullCrossedProduct.of)}`FullCrossedProduct.of`, using the
+characteristic equation
+{name (full := TauCeti.CStarAction.CovariantRepresentation.integratedFull_of)}`CovariantRepresentation.integratedFull_of`.
 -/
 
 public section

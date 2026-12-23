@@ -10,54 +10,60 @@ public import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic
 public import Mathlib.Topology.MetricSpace.Equicontinuity
 public import TauCeti.Analysis.CStarAlgebra.Spectrum.Basic
 public import TauCeti.Analysis.Normed.Algebra.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological properties of C⋆-algebra homomorphisms and equivalences
 
-A `⋆`-algebra homomorphism between complex C⋆-algebras is automatically continuous, so its
-two-sided ideal kernel is closed (`NonUnitalStarAlgHom.isClosed_ker`, stated for any morphism
-class, so it covers unital `⋆`-homomorphisms and `⋆`-equivalences as well).
-A `⋆`-homomorphism between complex C⋆-algebras is contractive, so it bundles as a continuous
-linear map `NonUnitalStarAlgHom.toContinuousLinearMap` of norm at most `1`.
-A `⋆`-algebra equivalence of complex C⋆-algebras is isometric (`StarAlgEquiv.isometry`), and so
-preserves the extended norm (`StarAlgEquiv.eNorm_map`). It therefore bundles as a continuous
-linear equivalence `StarAlgEquiv.toContinuousLinearEquiv` and as a linear isometric equivalence
-`StarAlgEquiv.toLinearIsometryEquiv`, whose restriction to self-adjoint elements is the
-real-linear isometric equivalence `StarAlgEquiv.selfAdjointLinearIsometryEquiv`.
+A $`\star`-algebra homomorphism between complex C⋆-algebras is automatically continuous, so its
+two-sided ideal kernel is closed ({forward}`NonUnitalStarAlgHom.isClosed_ker`, stated for any
+morphism class, so it covers unital $`\star`-homomorphisms and $`\star`-equivalences as well). A
+$`\star`-homomorphism between complex C⋆-algebras is contractive, so it bundles as a continuous
+linear map {forward}`NonUnitalStarAlgHom.toContinuousLinearMap` of norm at most $`1`. A
+$`\star`-algebra equivalence of complex C⋆-algebras is isometric ({name}`StarAlgEquiv.isometry`),
+and so preserves the extended norm ({forward}`StarAlgEquiv.eNorm_map`). It therefore bundles as a
+continuous linear equivalence {forward}`StarAlgEquiv.toContinuousLinearEquiv` and as a linear
+isometric equivalence {forward}`StarAlgEquiv.toLinearIsometryEquiv`, whose restriction to
+self-adjoint elements is the real-linear isometric equivalence
+{forward}`StarAlgEquiv.selfAdjointLinearIsometryEquiv`.
 
-Since `⋆`-homomorphisms between C⋆-algebras are contractive, any family of them is
-equicontinuous. Pointwise convergence of such a family to a `⋆`-homomorphism, along any filter,
-therefore passes from a set to the closure of the `⋆`-subalgebra it generates
-(`NonUnitalStarAlgHom.tendsto_of_dense_adjoin`): it suffices to check it on generators.
+Since $`\star`-homomorphisms between C⋆-algebras are contractive, any family of them is
+equicontinuous. Pointwise convergence of such a family to a $`\star`-homomorphism, along any filter,
+therefore passes from a set to the closure of the $`\star`-subalgebra it generates
+({forward}`NonUnitalStarAlgHom.tendsto_of_dense_adjoin`): it suffices to check it on generators.
 
-Contractivity (`NonUnitalStarAlgHom.dist_apply_le`, or
-`NonUnitalStarAlgHom.norm_apply_le_add_norm_sub` for norms) also shows that a sequence of them
-that is pointwise Cauchy on a dense set converges pointwise to a `⋆`-homomorphism
-(`NonUnitalStarAlgHom.exists_tendsto_of_cauchySeq`), and that pointwise convergence passes to
-convergent arguments (`NonUnitalStarAlgHom.tendsto_apply_of_tendsto`).
-These are the limit steps of approximate intertwining arguments.
+Contractivity ({forward}`NonUnitalStarAlgHom.dist_apply_le`, or
+{forward}`NonUnitalStarAlgHom.norm_apply_le_add_norm_sub` for norms) also shows that a sequence of
+them that is pointwise Cauchy on a dense set converges pointwise to a $`\star`-homomorphism
+({forward}`NonUnitalStarAlgHom.exists_tendsto_of_cauchySeq`), and that pointwise convergence passes
+to convergent arguments ({forward}`NonUnitalStarAlgHom.tendsto_apply_of_tendsto`). These are the
+limit steps of approximate intertwining arguments.
 
-If a `⋆`-homomorphism `Φ` carries a `⋆`-algebra `X` bijectively onto a C⋆-algebra, then every
-`⋆`-homomorphism `Ψ` from `X` into a C⋆-algebra satisfies `‖Ψ x‖ ≤ ‖Φ x‖`
-(`NonUnitalStarAlgHom.norm_apply_le_of_bijective`), with equality when `Ψ` is injective
-(`NonUnitalStarAlgHom.norm_apply_eq_of_bijective`): `Ψ ∘ Φ⁻¹` is a `⋆`-homomorphism between
-C⋆-algebras, hence contractive, and isometric when injective.
+If a $`\star`-homomorphism $`\Phi` carries a $`\star`-algebra $`X` bijectively onto a C⋆-algebra,
+then every $`\star`-homomorphism $`\Psi` from $`X` into a C⋆-algebra satisfies
+$`\|\Psi x\| \le \|\Phi x\|` ({forward}`NonUnitalStarAlgHom.norm_apply_le_of_bijective`), with
+equality when $`\Psi` is injective ({forward}`NonUnitalStarAlgHom.norm_apply_eq_of_bijective`):
+$`\Psi \circ \Phi^{-1}` is a $`\star`-homomorphism between C⋆-algebras, hence contractive, and
+isometric when injective.
 
-Contractivity does not need a C⋆-algebra as source. For a `⋆`-homomorphism `φ` from any complex
-star algebra into a C⋆-algebra, with no continuity assumed, the C⋆-identity and the fact that
-algebra homomorphisms shrink quasispectra give
-`‖φ a‖ ^ 2 ≤ spectralRadius ℂ (star a * a)`
-(`NonUnitalStarAlgHom.eNorm_apply_sq_le_spectralRadius_star_mul_self`). On a Banach star algebra
-(more generally, one with summable geometric series) the spectral radius is at most the norm, so
-`‖φ a‖ ^ 2 ≤ ‖star a * a‖` (`NonUnitalStarAlgHom.norm_apply_sq_le_norm_star_mul_self`). Hence
-`φ` is contractive when the involution is isometric
-(`NonUnitalStarAlgHom.norm_apply_le_of_normedStarGroup`). Some completeness is needed: on the
-polynomials with the supremum norm on `[0, 1]`, evaluation at `2` is a `⋆`-homomorphism into `ℂ`
-sending the unit vectors `X ^ n` to `2 ^ n`.
+Contractivity does not need a C⋆-algebra as source. For a $`\star`-homomorphism $`\varphi` from any
+complex star algebra into a C⋆-algebra, with no continuity assumed, the C⋆-identity and the fact
+that algebra homomorphisms shrink quasispectra give
+$`\|\varphi(a)\|^2 \le \operatorname{spectralRadius}(\mathbb{C}, \operatorname{star}(a) \cdot a)`
+({forward}`NonUnitalStarAlgHom.eNorm_apply_sq_le_spectralRadius_star_mul_self`). On a Banach star
+algebra (more generally, one with summable geometric series) the spectral radius is at most the
+norm, so $`\|\varphi(a)\|^2 \le \|\operatorname{star}(a) \cdot a\|`
+({forward}`NonUnitalStarAlgHom.norm_apply_sq_le_norm_star_mul_self`). Hence $`\varphi` is
+contractive when the involution is isometric
+({forward}`NonUnitalStarAlgHom.norm_apply_le_of_normedStarGroup`). Some completeness is needed: on
+the polynomials with the supremum norm on $`[0, 1]`, evaluation at $`2` is a $`\star`-homomorphism
+into $`\mathbb{C}` sending the unit vectors $`X^n` to $`2^n`.
 
 ## References
 
-* J. Dixmier, *C⋆-Algebras*, Proposition 1.3.7.
+* J. Dixmier, _C⋆-Algebras_, Proposition 1.3.7.
 -/
 
 public section
@@ -68,15 +74,15 @@ variable {F A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B] (φ : F)
 
 open scoped CStarAlgebra in
-/-- The two-sided ideal kernel of any `⋆`-homomorphism between C⋆-algebras (unital or not, and
+/-- The two-sided ideal kernel of any $`\star`-homomorphism between C⋆-algebras (unital or not, and
 in any morphism class) is closed. -/
 instance isClosed_ker : IsClosed (TwoSidedIdeal.ker φ : Set A) :=
   TwoSidedIdeal.isClosed_ker (map_continuous φ)
 
 open Filter Topology CStarAlgebra in
-/-- Pointwise convergence of a family of `⋆`-homomorphisms between C⋆-algebras to a
-`⋆`-homomorphism, along any filter, holds everywhere once it holds on a set whose generated
-`⋆`-subalgebra is dense. -/
+/-- Pointwise convergence of a family of $`\star`-homomorphisms between C⋆-algebras to a
+$`\star`-homomorphism, along any filter, holds everywhere once it holds on a set whose generated
+$`\star`-subalgebra is dense. -/
 theorem tendsto_of_dense_adjoin {ι : Type*} {l : Filter ι} {f : ι → A →⋆ₙₐ[ℂ] B}
     {g : A →⋆ₙₐ[ℂ] B} {s : Set A} (hs : Dense (NonUnitalStarAlgebra.adjoin ℂ s : Set A))
     (h : ∀ a ∈ s, Tendsto (fun i ↦ f i a) l (𝓝 (g a))) (a : A) :
@@ -106,8 +112,8 @@ namespace NonUnitalStarAlgHom
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- A `⋆`-homomorphism between C⋆-algebras as a continuous linear map. It has norm at most `1`
-because `⋆`-homomorphisms between C⋆-algebras are contractive. -/
+/-- A $`\star`-homomorphism between C⋆-algebras as a continuous linear map. It has norm at most $`1`
+because $`\star`-homomorphisms between C⋆-algebras are contractive. -/
 def toContinuousLinearMap (φ : A →⋆ₙₐ[ℂ] B) : A →L[ℂ] B :=
   LinearMap.mkContinuous (φ : A →ₗ[ℂ] B) 1 fun a => by
     simpa using NonUnitalStarAlgHom.norm_apply_le φ a
@@ -121,7 +127,7 @@ theorem coe_toContinuousLinearMap (φ : A →⋆ₙₐ[ℂ] B) : ⇑φ.toContinu
   ext a
   simp only [coe_toContinuousLinearMap, _root_.zero_apply, zero_apply]
 
-/-- A `⋆`-homomorphism between C⋆-algebras has norm at most `1` as a continuous linear map. -/
+/-- A $`\star`-homomorphism between C⋆-algebras has norm at most $`1` as a continuous linear map. -/
 theorem norm_toContinuousLinearMap_le (φ : A →⋆ₙₐ[ℂ] B) : ‖φ.toContinuousLinearMap‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 
@@ -148,18 +154,19 @@ def toContinuousLinearEquiv (e : A ≃⋆ₐ[ℂ] B) : A ≃L[ℂ] B where
   continuous_toFun := (StarAlgEquiv.isometry e).continuous
   continuous_invFun := (StarAlgEquiv.isometry e.symm).continuous
 
-/-- `StarAlgEquiv.toContinuousLinearEquiv` acts by the underlying star-algebra equivalence. -/
+/-- {name}`StarAlgEquiv.toContinuousLinearEquiv` acts by the underlying star-algebra equivalence. -/
 @[simp]
 theorem coe_toContinuousLinearEquiv (e : A ≃⋆ₐ[ℂ] B) : ⇑e.toContinuousLinearEquiv = e :=
   (rfl)
 
-/-- Taking the inverse commutes with `StarAlgEquiv.toContinuousLinearEquiv`. -/
+/-- Taking the inverse commutes with {name}`StarAlgEquiv.toContinuousLinearEquiv`. -/
 @[simp]
 theorem toContinuousLinearEquiv_symm (e : A ≃⋆ₐ[ℂ] B) :
     e.toContinuousLinearEquiv.symm = e.symm.toContinuousLinearEquiv :=
   (rfl)
 
-/-- A star-algebra equivalence of complex C⋆-algebras as a `ℂ`-linear isometric equivalence. -/
+/-- A star-algebra equivalence of complex C⋆-algebras as a $`\mathbb{C}`-linear isometric
+equivalence. -/
 noncomputable def toLinearIsometryEquiv (e : A ≃⋆ₐ[ℂ] B) : A ≃ₗᵢ[ℂ] B where
   toFun := e
   invFun := e.symm
@@ -169,31 +176,31 @@ noncomputable def toLinearIsometryEquiv (e : A ≃⋆ₐ[ℂ] B) : A ≃ₗᵢ[�
   map_smul' := map_smul e
   norm_map' := StarAlgEquiv.norm_map e
 
-/-- `StarAlgEquiv.toLinearIsometryEquiv` acts by the underlying star-algebra equivalence. -/
+/-- {name}`StarAlgEquiv.toLinearIsometryEquiv` acts by the underlying star-algebra equivalence. -/
 @[simp]
 theorem coe_toLinearIsometryEquiv (e : A ≃⋆ₐ[ℂ] B) : ⇑e.toLinearIsometryEquiv = e :=
   (rfl)
 
-/-- Evaluating `StarAlgEquiv.toLinearIsometryEquiv` applies the star-algebra equivalence. -/
+/-- Evaluating {name}`StarAlgEquiv.toLinearIsometryEquiv` applies the star-algebra equivalence. -/
 theorem toLinearIsometryEquiv_apply (e : A ≃⋆ₐ[ℂ] B) (a : A) :
     e.toLinearIsometryEquiv a = e a :=
   (rfl)
 
-/-- Taking the inverse commutes with `StarAlgEquiv.toLinearIsometryEquiv`. -/
+/-- Taking the inverse commutes with {name}`StarAlgEquiv.toLinearIsometryEquiv`. -/
 @[simp]
 theorem toLinearIsometryEquiv_symm (e : A ≃⋆ₐ[ℂ] B) :
     e.toLinearIsometryEquiv.symm = e.symm.toLinearIsometryEquiv :=
   (rfl)
 
-/-- Coercing `StarAlgEquiv.toLinearIsometryEquiv` to a continuous linear equivalence recovers
-`StarAlgEquiv.toContinuousLinearEquiv`. -/
+/-- Coercing {name}`StarAlgEquiv.toLinearIsometryEquiv` to a continuous linear equivalence recovers
+{name}`StarAlgEquiv.toContinuousLinearEquiv`. -/
 @[simp]
 theorem toContinuousLinearEquiv_toLinearIsometryEquiv (e : A ≃⋆ₐ[ℂ] B) :
     e.toLinearIsometryEquiv.toContinuousLinearEquiv = e.toContinuousLinearEquiv :=
   (rfl)
 
 /-- Restricting a star-algebra equivalence of complex C⋆-algebras to the self-adjoint elements gives
-an `ℝ`-linear isometric equivalence `selfAdjoint A ≃ₗᵢ[ℝ] selfAdjoint B`. -/
+an $`\mathbb{R}`-linear isometric equivalence {lean}`selfAdjoint A ≃ₗᵢ[ℝ] selfAdjoint B`. -/
 noncomputable def selfAdjointLinearIsometryEquiv (e : A ≃⋆ₐ[ℂ] B) :
     selfAdjoint A ≃ₗᵢ[ℝ] selfAdjoint B where
   toFun a := ⟨e a.val, a.property.map e⟩
@@ -205,25 +212,25 @@ noncomputable def selfAdjointLinearIsometryEquiv (e : A ≃⋆ₐ[ℂ] B) :
     simp only [RingHom.id_apply, selfAdjoint.val_smul, ← Complex.coe_smul, map_smul]
   norm_map' a := StarAlgEquiv.norm_map e a.val
 
-/-- The underlying element of `e.selfAdjointLinearIsometryEquiv a` is `e a`. -/
+/-- The underlying element of {lean}`e.selfAdjointLinearIsometryEquiv a` is {lean}`e a`. -/
 @[simp]
 theorem coe_selfAdjointLinearIsometryEquiv_apply (e : A ≃⋆ₐ[ℂ] B) (a : selfAdjoint A) :
     (e.selfAdjointLinearIsometryEquiv a : B) = e a.val :=
   (rfl)
 
-/-- Taking the inverse commutes with `StarAlgEquiv.selfAdjointLinearIsometryEquiv`. -/
+/-- Taking the inverse commutes with {name}`StarAlgEquiv.selfAdjointLinearIsometryEquiv`. -/
 @[simp]
 theorem selfAdjointLinearIsometryEquiv_symm (e : A ≃⋆ₐ[ℂ] B) :
     e.selfAdjointLinearIsometryEquiv.symm = e.symm.selfAdjointLinearIsometryEquiv :=
   (rfl)
 
-/-- On unital C⋆-algebras, `selfAdjointLinearIsometryEquiv` preserves `1`. -/
+/-- On unital C⋆-algebras, {name}`selfAdjointLinearIsometryEquiv` preserves $`1`. -/
 @[simp]
 theorem selfAdjointLinearIsometryEquiv_one {A B : Type*} [CStarAlgebra A] [CStarAlgebra B]
     (e : A ≃⋆ₐ[ℂ] B) : e.selfAdjointLinearIsometryEquiv 1 = 1 :=
   Subtype.ext (map_one e)
 
-/-- On commutative C⋆-algebras, `selfAdjointLinearIsometryEquiv` preserves multiplication. -/
+/-- On commutative C⋆-algebras, {name}`selfAdjointLinearIsometryEquiv` preserves multiplication. -/
 @[simp]
 theorem selfAdjointLinearIsometryEquiv_mul {A B : Type*} [NonUnitalCommCStarAlgebra A]
     [NonUnitalCommCStarAlgebra B] (e : A ≃⋆ₐ[ℂ] B) (a₁ a₂ : selfAdjoint A) :
@@ -240,18 +247,19 @@ open Filter Topology
 variable {F A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- A `⋆`-homomorphism between C⋆-algebras is `1`-Lipschitz: it does not increase distances. -/
+/-- A $`\star`-homomorphism between C⋆-algebras is $`1`-Lipschitz: it does not increase distances.
+-/
 theorem dist_apply_le (φ : F) (x y : A) : dist (φ x) (φ y) ≤ dist x y := by
   simpa only [dist_eq_norm, ← map_sub] using norm_apply_le φ (x - y)
 
-/-- Moving the argument of a `⋆`-homomorphism between C⋆-algebras from `x` to `y` raises the norm
-of its value by at most `‖y - x‖`. -/
+/-- Moving the argument of a $`\star`-homomorphism between C⋆-algebras from {lean}`x` to {lean}`y`
+raises the norm of its value by at most $`\|y - x\|`. -/
 theorem norm_apply_le_add_norm_sub (φ : F) (x y : A) : ‖φ y‖ ≤ ‖φ x‖ + ‖y - x‖ :=
   (norm_le_insert' (φ y) (φ x)).trans <| add_le_add le_rfl <| by
     simpa only [dist_eq_norm] using dist_apply_le φ y x
 
-/-- A sequence of `⋆`-homomorphisms between C⋆-algebras that is pointwise Cauchy on a dense set
-converges pointwise on the whole source, and the pointwise limit is a `⋆`-homomorphism. -/
+/-- A sequence of $`\star`-homomorphisms between C⋆-algebras that is pointwise Cauchy on a dense set
+converges pointwise on the whole source, and the pointwise limit is a $`\star`-homomorphism. -/
 theorem exists_tendsto_of_cauchySeq {f : ℕ → F} {S : Set A} (hS : Dense S)
     (hf : ∀ a ∈ S, CauchySeq fun n ↦ f n a) :
     ∃ θ : A →⋆ₙₐ[ℂ] B, ∀ a, Tendsto (fun n ↦ f n a) atTop (𝓝 (θ a)) := by
@@ -280,9 +288,9 @@ theorem exists_tendsto_of_cauchySeq {f : ℕ → F} {S : Set A} (hS : Dense S)
       map_star' x := tendsto_nhds_unique (hg (star x)) (by simpa [map_star] using (hg x).star) },
     fun a ↦ by simpa using hg a⟩
 
-/-- Pointwise convergence of `⋆`-homomorphisms between C⋆-algebras passes to convergent
-arguments: if `f i` tends to `g` pointwise and `x i` tends to `a`, then `f i (x i)` tends to
-`g a`. -/
+/-- Pointwise convergence of $`\star`-homomorphisms between C⋆-algebras passes to convergent
+arguments: if $`f(i)` tends to {lean}`g` pointwise and $`x(i)` tends to {lean}`a`, then
+$`f(i)(x(i))` tends to {lean}`g a`. -/
 theorem tendsto_apply_of_tendsto {ι : Type*} {l : Filter ι} {f : ι → F} {g : A → B}
     (hf : ∀ a, Tendsto (fun i ↦ f i a) l (𝓝 (g a))) {x : ι → A} {a : A}
     (hx : Tendsto x l (𝓝 a)) : Tendsto (fun i ↦ f i (x i)) l (𝓝 (g a)) := by
@@ -302,17 +310,18 @@ namespace NonUnitalStarAlgHom
 variable {X C D : Type*} [NonUnitalNonAssocSemiring X] [DistribMulAction ℂ X] [Star X]
   [NonUnitalCStarAlgebra C] [NonUnitalCStarAlgebra D] {Φ : X →⋆ₙₐ[ℂ] D}
 
-/-- If a `⋆`-homomorphism `Φ` carries `X` bijectively onto a C⋆-algebra, every `⋆`-homomorphism
-`Ψ` from `X` into a C⋆-algebra satisfies `‖Ψ x‖ ≤ ‖Φ x‖`: `Ψ ∘ Φ⁻¹` is contractive. -/
+/-- If a $`\star`-homomorphism {lean}`Φ` carries {lean}`X` bijectively onto a C⋆-algebra, every
+$`\star`-homomorphism {lean}`Ψ` from {lean}`X` into a C⋆-algebra satisfies {lean}`‖Ψ x‖ ≤ ‖Φ x‖`:
+$`\Psi \circ \Phi^{-1}` is contractive. -/
 theorem norm_apply_le_of_bijective (Ψ : X →⋆ₙₐ[ℂ] C) (hΦ : Function.Bijective Φ) (x : X) :
     ‖Ψ x‖ ≤ ‖Φ x‖ := by
   let e := StarAlgEquiv.ofBijective Φ hΦ
   have hg : (.ofClass e.symm : D →⋆ₙₐ[ℂ] X) (Φ x) = x := e.symm_apply_apply x
   simpa only [comp_apply, hg] using norm_apply_le (Ψ.comp (.ofClass e.symm)) (Φ x)
 
-/-- If a `⋆`-homomorphism `Φ` carries `X` bijectively onto a C⋆-algebra, every injective
-`⋆`-homomorphism `Ψ` from `X` into a C⋆-algebra satisfies `‖Ψ x‖ = ‖Φ x‖`: `Ψ ∘ Φ⁻¹` is
-isometric. -/
+/-- If a $`\star`-homomorphism {lean}`Φ` carries {lean}`X` bijectively onto a C⋆-algebra, every
+injective $`\star`-homomorphism {lean}`Ψ` from {lean}`X` into a C⋆-algebra satisfies
+{lean}`‖Ψ x‖ = ‖Φ x‖`: $`\Psi \circ \Phi^{-1}` is isometric. -/
 theorem norm_apply_eq_of_bijective {Ψ : X →⋆ₙₐ[ℂ] C} (hΨ : Function.Injective Ψ)
     (hΦ : Function.Bijective Φ) (x : X) : ‖Ψ x‖ = ‖Φ x‖ := by
   let e := StarAlgEquiv.ofBijective Φ hΦ
@@ -329,8 +338,10 @@ section Algebraic
 variable {F A B : Type*} [NonUnitalRing A] [Module ℂ A] [Star A] [NonUnitalCStarAlgebra B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- A `⋆`-homomorphism `φ` from a complex star algebra into a C⋆-algebra, with no continuity
-assumed, satisfies `‖φ a‖ ^ 2 ≤ spectralRadius ℂ (star a * a)`. -/
+/-- A $`\star`-homomorphism {lean}`φ` from a complex star algebra into a C⋆-algebra, with no
+continuity assumed, satisfies
+$`\|\varphi(a)\|^2 \le \operatorname{spectralRadius}(\mathbb{C}, \operatorname{star}(a) \cdot a)`.
+-/
 theorem eNorm_apply_sq_le_spectralRadius_star_mul_self (φ : F) (a : A) :
     ‖φ a‖ₑ ^ 2 ≤ spectralRadius ℂ (star a * a) := by
   calc ‖φ a‖ₑ ^ 2 = ‖star (φ a) * φ a‖ₑ := by
@@ -347,8 +358,8 @@ section Banach
 variable {F A B : Type*} [NonUnitalNormedRing A] [NormedSpace ℂ A] [HasSummableGeomSeries A]
   [NonUnitalCStarAlgebra B] [FunLike F A B]
 
-/-- A `⋆`-homomorphism `φ` from a complex Banach star algebra into a C⋆-algebra, with no
-continuity assumed, satisfies `‖φ a‖ ^ 2 ≤ ‖star a * a‖`. -/
+/-- A $`\star`-homomorphism {lean}`φ` from a complex Banach star algebra into a C⋆-algebra, with no
+continuity assumed, satisfies {lean}`‖φ a‖ ^ 2 ≤ ‖star a * a‖`. -/
 theorem norm_apply_sq_le_norm_star_mul_self [Star A] [NonUnitalAlgHomClass F ℂ A B]
     [StarHomClass F A B] (φ : F) (a : A) : ‖φ a‖ ^ 2 ≤ ‖star a * a‖ := by
   have h := (eNorm_apply_sq_le_spectralRadius_star_mul_self φ a).trans
@@ -356,7 +367,7 @@ theorem norm_apply_sq_le_norm_star_mul_self [Star A] [NonUnitalAlgHomClass F ℂ
   rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm, ← ENNReal.coe_pow, ENNReal.coe_le_coe] at h
   exact_mod_cast h
 
-/-- A `⋆`-homomorphism from a complex Banach star algebra with isometric involution into a
+/-- A $`\star`-homomorphism from a complex Banach star algebra with isometric involution into a
 C⋆-algebra is contractive; no continuity of the homomorphism is assumed. -/
 theorem norm_apply_le_of_normedStarGroup [StarAddMonoid A] [NormedStarGroup A]
     [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B] (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by

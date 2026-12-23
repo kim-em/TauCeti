@@ -10,22 +10,26 @@ public import TauCeti.Analysis.CStarAlgebra.Hom
 public import TauCeti.Analysis.CStarAlgebra.Ideal
 public import TauCeti.Topology.ContinuousMap.Star
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evaluation kernels in `C(X, A)` and `C₀(Y, A)` as closed ideals
+# Evaluation kernels in $`C(X, A)` and $`C_0(Y, A)` as closed ideals
 
-For a non-unital complex C⋆-algebra `A`, the kernel `TwoSidedIdeal.ker φ` of a `⋆`-homomorphism
-`φ` is a closed two-sided ideal, hence itself a `⋆`-algebra (`TwoSidedIdeal.instStar`). This file
-identifies the kernels of point evaluations with the evaluation-kernel subalgebras of
-`TauCeti.Topology.ContinuousMap.Ideals` and with `C₀` of an open subspace omitting one point.
+For a non-unital complex C⋆-algebra $`A`, the kernel $`\ker \varphi` of a $`\star`-homomorphism
+$`\varphi` is a closed two-sided ideal, hence itself a $`\star`-algebra
+({name}`TwoSidedIdeal.instStar`). This file identifies the kernels of point evaluations with the
+evaluation-kernel subalgebras of {module}`TauCeti.Topology.ContinuousMap.Ideals` and with $`C_0` of
+an open subspace omitting one point.
 
 ## Main declarations
 
-* `ContinuousMap.evalKerSubalgebraEquivKerEval`: for compact `X` and `x : X`,
-  `evalKerSubalgebra ℂ A x ≃⋆ₐ[ℂ] TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x)`.
-* `ZeroAtInftyContinuousMap.equivKerEvalOfRangeComplSingleton`: for an open embedding
-  `e : X → Y` into an `R₁` space whose range omits only `y₀`, extension by zero gives
-  `C₀(X, A) ≃⋆ₐ[ℂ] TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A y₀)`.
+* {forward}`ContinuousMap.evalKerSubalgebraEquivKerEval`: for compact $`X` and $`x : X`,
+  $`\operatorname{evalKerSubalgebra}(\mathbb{C}, A, x) \simeq_{\star\mathrm{a}[\mathbb{C}]} \ker(\operatorname{evalNonUnitalStarAlgHom}(\mathbb{C}, A, x))`.
+* {forward}`ZeroAtInftyContinuousMap.equivKerEvalOfRangeComplSingleton`: for an open embedding
+  $`e : X \to Y` into an $`R_1` space whose range omits only $`y_0`, extension by zero gives
+  $`C_0(X, A) \simeq_{\star\mathrm{a}[\mathbb{C}]} \ker(\operatorname{evalNonUnitalStarAlgHom}(\mathbb{C}, A, y_0))`.
 -/
 
 public section
@@ -35,9 +39,9 @@ open scoped ZeroAtInfty
 
 namespace ContinuousMap
 
-/-- For a compact space `X` and `x : X`, `ContinuousMap.evalKerSubalgebra ℂ A x` is
-`⋆`-isomorphic to the closed two-sided kernel ideal
-`TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x)`. -/
+/-- For a compact space {lean}`X` and $`x : X`, {lean}`ContinuousMap.evalKerSubalgebra ℂ A x` is
+$`\star`-isomorphic to the closed two-sided kernel ideal
+{lean}`TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x)`. -/
 def evalKerSubalgebraEquivKerEval (X A : Type*) [TopologicalSpace X] [CompactSpace X]
     [NonUnitalCStarAlgebra A] (x : X) :
     evalKerSubalgebra ℂ A x ≃⋆ₐ[ℂ] TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A x) where
@@ -70,8 +74,9 @@ namespace ZeroAtInftyContinuousMap
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [R1Space Y]
   {e : X → Y} {y₀ : Y}
 
-/-- When an open embedding `e : X → Y` into an `R₁` space misses only the point `y₀`, extension by
-zero identifies `C₀(X, A)` with `TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A y₀)`. -/
+/-- When an open embedding $`e : X \to Y` into an $`R_1` space misses only the point {lean}`y₀`,
+extension by zero identifies $`C_0(X, A)` with
+{lean}`TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A y₀)`. -/
 noncomputable def equivKerEvalOfRangeComplSingleton (A : Type*) [NonUnitalCStarAlgebra A]
     (he : IsOpenEmbedding e) (hcompl : ∀ y, y ∉ range e ↔ y = y₀) :
     C₀(X, A) ≃⋆ₐ[ℂ] TwoSidedIdeal.ker (evalNonUnitalStarAlgHom ℂ A y₀) :=

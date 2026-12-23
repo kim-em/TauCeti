@@ -31,61 +31,77 @@ import TauCeti.Analysis.LocallyConvex.Mazur
 import TauCeti.Analysis.Normed.Operator.Dense
 import TauCeti.Analysis.Normed.Ring.Lipschitz
 import TauCeti.Topology.Instances.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly positive elements and σ-unital C⋆-algebras
 
-An element `h` of a (possibly nonunital) complex C⋆-algebra `A` is *strictly positive*
-(`TauCeti.CStarAlgebra.IsStrictlyPositive h`, defined in
-`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`) if `0 ≤ h` and the corner `h * A * h`
-is dense in `A`. This generalizes the unital notion `_root_.IsStrictlyPositive` (`0 ≤ h ∧ IsUnit h`,
-recovered in `TauCeti.CStarAlgebra.isStrictlyPositive_iff_of_unital` in
-`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`), and provides the
+An element $`h` of a (possibly nonunital) complex C⋆-algebra $`A` is _strictly positive_
+({name}`TauCeti.CStarAlgebra.IsStrictlyPositive`, defined in
+{module}`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`) if $`0 \le h` and the corner $`hAh`
+is dense in $`A`. This generalizes the unital notion {name}`_root_.IsStrictlyPositive`
+($`0 \le h` and $`h` is a unit, recovered in
+{name}`TauCeti.CStarAlgebra.isStrictlyPositive_iff_of_unital` in
+{module}`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`), and provides the
 standard characterization of σ-unital C⋆-algebras (those admitting a countable approximate unit).
 
-For any `0 ≤ h`, the continuous functional calculus yields the monotone sequence of positive strict
-contractions
-`strictlyPositiveApproximateUnit h n = cfcₙ (fun t : ℝ≥0 => t * (((n + 1 : ℕ) : ℝ≥0)⁻¹ + t)⁻¹) h`,
-which satisfies `‖h - h * eₙ‖ ≤ (n + 1)⁻¹`, `eₙ * h → h`, `h * eₙ → h`, and `eₙ * a ∈ h * A` for
-every `a : A`. When `h` is strictly positive, `eₙ` is an increasing approximate unit of `A`.
+For any $`0 \le h`, the continuous functional calculus yields the monotone sequence of positive
+strict contractions
+$`e_n = \operatorname{cfc}_n\bigl(t \mapsto t\,((n+1)^{-1} + t)^{-1}\bigr)(h)`, with $`t` ranging
+over $`\mathbb{R}_{\ge 0}`
+(this is {forward}`TauCeti.CStarAlgebra.strictlyPositiveApproximateUnit` $`h\ n`),
+which satisfies $`\lVert h - h e_n \rVert \le (n+1)^{-1}`, $`e_n h \to h`, $`h e_n \to h`, and
+$`e_n a \in hA` for every $`a \in A`. When $`h` is strictly positive, $`e_n` is an increasing
+approximate unit of $`A`.
 
 ## Main definitions and results
 
-* `TauCeti.CStarAlgebra.strictlyPositiveApproximateUnit`: the canonical monotone sequence
-  `h * ((n + 1)⁻¹ + h)⁻¹` built via the nonunital continuous functional calculus, together with
-  `strictlyPositiveApproximateUnit_def`, `inr_strictlyPositiveApproximateUnit_eq`,
-  `map_strictlyPositiveApproximateUnit`, `tendsto_strictlyPositiveApproximateUnit_mul_self`, and
-  `tendsto_mul_strictlyPositiveApproximateUnit_self`.
-* `TauCeti.CStarAlgebra.isStrictlyPositive_tfae`: for `0 ≤ h`, the five standard conditions
-  (Blackadar II.4.2.1) are equivalent:
-  1. `IsStrictlyPositive h`;
-  2. `Dense (Set.range (h * ·))`;
-  3. `Dense (Set.range (· * h))`;
-  4. `∀ φ : A →P[ℂ] ℂ, φ ≠ 0 → 0 < (φ h).re`;
-  5. `(Filter.atTop.map (strictlyPositiveApproximateUnit h)).IsIncreasingApproximateUnit`.
-* `TauCeti.CStarAlgebra.IsStrictlyPositive.of_le`, `add_nonneg`, `nonneg_add`, `smul`, `map`,
-  `dense_range_of_isNondegenerate`, and
-  `tendsto_apply_strictlyPositiveApproximateUnit_of_isNondegenerate`:
-  order, cone, dense-range *-homomorphism permanence, and nondegenerate-representation actions
+* {forward}`TauCeti.CStarAlgebra.strictlyPositiveApproximateUnit`: the canonical monotone sequence
+  $`h\,((n+1)^{-1} + h)^{-1}` built via the nonunital continuous functional calculus, together
+  with {forward}`TauCeti.CStarAlgebra.strictlyPositiveApproximateUnit_def`,
+  {forward}`TauCeti.CStarAlgebra.inr_strictlyPositiveApproximateUnit_eq`,
+  {forward}`TauCeti.CStarAlgebra.map_strictlyPositiveApproximateUnit`,
+  {forward}`TauCeti.CStarAlgebra.tendsto_strictlyPositiveApproximateUnit_mul_self`, and
+  {forward}`TauCeti.CStarAlgebra.tendsto_mul_strictlyPositiveApproximateUnit_self`.
+* {forward}`TauCeti.CStarAlgebra.isStrictlyPositive_tfae`: for $`0 \le h`, the five standard
+  conditions (Blackadar II.4.2.1) are equivalent:
+  1. $`h` is strictly positive ({name}`TauCeti.CStarAlgebra.IsStrictlyPositive`);
+  2. $`hA` is dense in $`A`;
+  3. $`Ah` is dense in $`A`;
+  4. $`\operatorname{Re} \varphi(h) > 0` for every nonzero positive linear functional
+     $`\varphi : A \to \mathbb{C}`;
+  5. the image of {name}`Filter.atTop` under $`n \mapsto e_n` is an increasing approximate unit
+     ({name}`Filter.IsIncreasingApproximateUnit`).
+* {forward}`TauCeti.CStarAlgebra.IsStrictlyPositive.of_le`,
+  {forward}`TauCeti.CStarAlgebra.IsStrictlyPositive.add_nonneg`,
+  {forward}`TauCeti.CStarAlgebra.IsStrictlyPositive.nonneg_add`,
+  {forward}`TauCeti.CStarAlgebra.IsStrictlyPositive.smul`,
+  {forward}`TauCeti.CStarAlgebra.IsStrictlyPositive.map`,
+  {forward}`TauCeti.CStarAlgebra.IsStrictlyPositive.dense_range_of_isNondegenerate`, and
+  {forward}`TauCeti.CStarAlgebra.IsStrictlyPositive.tendsto_apply_strictlyPositiveApproximateUnit_of_isNondegenerate`:
+  order, cone, dense-range \*-homomorphism permanence, and nondegenerate-representation actions
   of strict positivity.
-* `TauCeti.CStarAlgebra.isStrictlyPositive_tsum_of_forall_apply_eq_zero_imp_eq_zero` and
-  `exists_isStrictlyPositive_of_forall_apply_eq_zero_imp_eq_zero`: constructing strictly positive
-  elements from positive families not jointly annihilated by any nonzero positive functional.
-* `TauCeti.CStarAlgebra.exists_isStrictlyPositive_iff_exists_seq_isIncreasingApproximateUnit`,
-  `exists_isStrictlyPositive_iff_exists_seq_monotone_isIncreasingApproximateUnit`,
-  `exists_isStrictlyPositive_iff_exists_seq_tendsto_mul_right`, and
-  `exists_isStrictlyPositive_iff_exists_seq_tendsto_mul_left`: characterizations of σ-unital
-  C⋆-algebras (Blackadar II.4.2.4).
-* `TauCeti.CStarAlgebra.exists_isStrictlyPositive_of_separableSpace` and
-  `exists_seq_monotone_isIncreasingApproximateUnit_of_separableSpace`: every separable C⋆-algebra
-  is σ-unital.
+* {forward}`TauCeti.CStarAlgebra.isStrictlyPositive_tsum_of_forall_apply_eq_zero_imp_eq_zero` and
+  {forward}`TauCeti.CStarAlgebra.exists_isStrictlyPositive_of_forall_apply_eq_zero_imp_eq_zero`:
+  constructing strictly positive elements from positive families not jointly annihilated by any
+  nonzero positive functional.
+* {forward}`TauCeti.CStarAlgebra.exists_isStrictlyPositive_iff_exists_seq_isIncreasingApproximateUnit`,
+  {forward}`TauCeti.CStarAlgebra.exists_isStrictlyPositive_iff_exists_seq_monotone_isIncreasingApproximateUnit`,
+  {forward}`TauCeti.CStarAlgebra.exists_isStrictlyPositive_iff_exists_seq_tendsto_mul_right`, and
+  {forward}`TauCeti.CStarAlgebra.exists_isStrictlyPositive_iff_exists_seq_tendsto_mul_left`:
+  characterizations of σ-unital C⋆-algebras (Blackadar II.4.2.4).
+* {forward}`TauCeti.CStarAlgebra.exists_isStrictlyPositive_of_separableSpace` and
+  {forward}`TauCeti.CStarAlgebra.exists_seq_monotone_isIncreasingApproximateUnit_of_separableSpace`:
+  every separable C⋆-algebra is σ-unital.
 
 ## References
 
-* Bruce Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* Bruce Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   Propositions II.4.2.1 and II.4.2.4.
-* Gert K. Pedersen, *C*-Algebras and their Automorphism Groups*, Proposition 3.10.5.
-* Gerard J. Murphy, *C*-Algebras and Operator Theory*, Section 3.1.
+* Gert K. Pedersen, _C\*-Algebras and their Automorphism Groups_, Proposition 3.10.5.
+* Gerard J. Murphy, _C\*-Algebras and Operator Theory_, Section 3.1.
 -/
 
 public section
@@ -105,21 +121,21 @@ theorem IsStrictlyPositive.dense_range_mul_mul {h : A} (hh : CStarAlgebra.IsStri
     Dense (Set.range fun a : A => h * a * h) :=
   dense_iff_closure_eq.mpr hh.closure_range_eq_univ
 
-/-- If `h` is strictly positive, then `h * A` is dense in `A`. -/
+/-- If {lean}`h` is strictly positive, then $`h \cdot A` is dense in {lean}`A`. -/
 theorem IsStrictlyPositive.dense_range_mul_left {h : A} (hh : CStarAlgebra.IsStrictlyPositive h) :
     Dense (Set.range fun a : A => h * a) := by
   refine hh.dense_range_mul_mul.mono ?_
   rintro _ ⟨a, rfl⟩
   exact ⟨a * h, (mul_assoc h a h).symm⟩
 
-/-- If `h` is strictly positive, then `A * h` is dense in `A`. -/
+/-- If {lean}`h` is strictly positive, then $`A \cdot h` is dense in {lean}`A`. -/
 theorem IsStrictlyPositive.dense_range_mul_right {h : A} (hh : CStarAlgebra.IsStrictlyPositive h) :
     Dense (Set.range fun a : A => a * h) := by
   refine hh.dense_range_mul_mul.mono ?_
   rintro _ ⟨a, rfl⟩
   exact ⟨h * a, rfl⟩
 
-/-- `0 : A` is strictly positive if and only if `A` is subsingleton (the zero C⋆-algebra). -/
+/-- $`0 : A` is strictly positive if and only if {lean}`A` is subsingleton (the zero C⋆-algebra). -/
 @[simp]
 theorem isStrictlyPositive_zero_iff :
     CStarAlgebra.IsStrictlyPositive (0 : A) ↔ Subsingleton A := by
@@ -151,14 +167,14 @@ section NonUnital
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- The canonical sequence `h * ((n + 1)⁻¹ + h)⁻¹` associated with an element `h : A` via the
-nonunital continuous functional calculus. For `0 ≤ h`, this is a monotone increasing sequence of
-positive strict contractions that forms an increasing approximate unit of `A` if and only if `h` is
-strictly positive. -/
+/-- The canonical sequence $`h \cdot ((n + 1)^{-1} + h)^{-1}` associated with an element $`h : A`
+via the nonunital continuous functional calculus. For $`0 \le h`, this is a monotone increasing
+sequence of positive strict contractions that forms an increasing approximate unit of {lean}`A` if
+and only if {lean}`h` is strictly positive. -/
 def strictlyPositiveApproximateUnit (h : A) (n : ℕ) : A :=
   cfcₙ (fun t : ℝ≥0 => t * (((n + 1 : ℕ) : ℝ≥0)⁻¹ + t)⁻¹) h
 
-/-- Definitional characterization of `strictlyPositiveApproximateUnit` via `cfcₙ`. -/
+/-- Definitional characterization of {name}`strictlyPositiveApproximateUnit` via {name}`cfcₙ`. -/
 theorem strictlyPositiveApproximateUnit_def (h : A) (n : ℕ) :
     strictlyPositiveApproximateUnit h n =
       cfcₙ (fun t : ℝ≥0 => t * (((n + 1 : ℕ) : ℝ≥0)⁻¹ + t)⁻¹) h :=
@@ -169,20 +185,20 @@ theorem strictlyPositiveApproximateUnit_zero (n : ℕ) :
     strictlyPositiveApproximateUnit (0 : A) n = 0 := by
   simp [strictlyPositiveApproximateUnit]
 
-/-- At a nonpositive element, every term of `strictlyPositiveApproximateUnit` vanishes. -/
+/-- At a nonpositive element, every term of {name}`strictlyPositiveApproximateUnit` vanishes. -/
 @[simp]
 theorem strictlyPositiveApproximateUnit_of_not_nonneg {h : A} (hh : ¬ 0 ≤ h) (n : ℕ) :
     strictlyPositiveApproximateUnit h n = 0 := by
   rw [strictlyPositiveApproximateUnit_def]
   exact cfcₙ_apply_of_not_predicate _ hh
 
-/-- Each term of `strictlyPositiveApproximateUnit h` is nonnegative. -/
+/-- Each term of {lean}`strictlyPositiveApproximateUnit h` is nonnegative. -/
 @[simp]
 theorem strictlyPositiveApproximateUnit_nonneg (h : A) (n : ℕ) :
     0 ≤ strictlyPositiveApproximateUnit h n :=
   cfcₙ_nonneg_of_predicate
 
-/-- Each term of `strictlyPositiveApproximateUnit h` has norm strictly less than `1`. -/
+/-- Each term of {lean}`strictlyPositiveApproximateUnit h` has norm strictly less than $`1`. -/
 @[simp]
 theorem norm_strictlyPositiveApproximateUnit_lt_one (h : A) (n : ℕ) :
     ‖strictlyPositiveApproximateUnit h n‖ < 1 := by
@@ -194,13 +210,13 @@ theorem norm_strictlyPositiveApproximateUnit_lt_one (h : A) (n : ℕ) :
     exact lt_add_of_pos_left t hc
   exact_mod_cast hlt
 
-/-- Each term of `strictlyPositiveApproximateUnit h` has norm at most `1`. -/
+/-- Each term of {lean}`strictlyPositiveApproximateUnit h` has norm at most $`1`. -/
 @[simp]
 theorem norm_strictlyPositiveApproximateUnit_le_one (h : A) (n : ℕ) :
     ‖strictlyPositiveApproximateUnit h n‖ ≤ 1 :=
   (norm_strictlyPositiveApproximateUnit_lt_one h n).le
 
-/-- The sequence `strictlyPositiveApproximateUnit h` is monotone increasing. -/
+/-- The sequence {lean}`strictlyPositiveApproximateUnit h` is monotone increasing. -/
 theorem strictlyPositiveApproximateUnit_monotone (h : A) :
     Monotone (strictlyPositiveApproximateUnit h) := by
   intro m n hmn
@@ -210,13 +226,13 @@ theorem strictlyPositiveApproximateUnit_monotone (h : A) :
   refine cfcₙ_mono (a := h) (fun t _ => ?_) (hcont m) (hcont n) (by simp) (by simp)
   gcongr
 
-/-- Every element `h` commutes with every `strictlyPositiveApproximateUnit h n`. -/
+/-- Every element {lean}`h` commutes with every {lean}`strictlyPositiveApproximateUnit h n`. -/
 theorem commute_strictlyPositiveApproximateUnit (h : A) (n : ℕ) :
     Commute h (strictlyPositiveApproximateUnit h n) :=
   ((Commute.refl h).cfcₙ_nnreal _).symm
 
-/-- Nonunital *-algebra homomorphisms preserve `strictlyPositiveApproximateUnit` on nonnegative
-elements. -/
+/-- Nonunital \*-algebra homomorphisms preserve {name}`strictlyPositiveApproximateUnit` on
+nonnegative elements. -/
 theorem map_strictlyPositiveApproximateUnit {B F : Type*} [NonUnitalCStarAlgebra B]
     [PartialOrder B] [StarOrderedRing B] [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B]
     [StarHomClass F A B] (f : F) {h : A} (hh : 0 ≤ h) (n : ℕ) :
@@ -226,8 +242,8 @@ theorem map_strictlyPositiveApproximateUnit {B F : Type*} [NonUnitalCStarAlgebra
     (NNReal.continuous_mul_inv_add (by positivity : (0 : ℝ≥0) < ((n + 1 : ℕ) : ℝ≥0)⁻¹)).continuousOn
     (by simp) (map_continuous f) hh (map_nonneg f hh)
 
-/-- Algebraic `cfcₙ` identity for the approximation error
-`h - h * strictlyPositiveApproximateUnit h n`. -/
+/-- Algebraic {name}`cfcₙ` identity for the approximation error
+{lean}`h - h * strictlyPositiveApproximateUnit h n`. -/
 private theorem sub_mul_strictlyPositiveApproximateUnit_eq {h : A} (hh : 0 ≤ h) (n : ℕ) :
     h - h * strictlyPositiveApproximateUnit h n =
       cfcₙ (fun t : ℝ≥0 =>
@@ -261,8 +277,8 @@ private theorem sub_mul_strictlyPositiveApproximateUnit_eq {h : A} (hh : 0 ≤ h
       _ = t := mul_one t
   rw [hmul, sub_eq_iff_eq_add', hsum]
 
-/-- Quantitative right-approximation error on `h`:
-`‖h - h * strictlyPositiveApproximateUnit h n‖ ≤ (n + 1)⁻¹`. -/
+/-- Quantitative right-approximation error on {lean}`h`:
+{lean}`‖h - h * strictlyPositiveApproximateUnit h n‖ ≤ ((n + 1 : ℕ) : ℝ)⁻¹`. -/
 theorem norm_sub_mul_strictlyPositiveApproximateUnit_le {h : A} (hh : 0 ≤ h) (n : ℕ) :
     ‖h - h * strictlyPositiveApproximateUnit h n‖ ≤ ((n + 1 : ℕ) : ℝ)⁻¹ := by
   let c : ℝ≥0 := ((n + 1 : ℕ) : ℝ≥0)⁻¹
@@ -278,14 +294,15 @@ theorem norm_sub_mul_strictlyPositiveApproximateUnit_le {h : A} (hh : 0 ≤ h) (
       _ = c := mul_one c
   exact_mod_cast hle
 
-/-- Quantitative left-approximation error on `h`:
-`‖h - strictlyPositiveApproximateUnit h n * h‖ ≤ (n + 1)⁻¹`. -/
+/-- Quantitative left-approximation error on {lean}`h`:
+{lean}`‖h - strictlyPositiveApproximateUnit h n * h‖ ≤ ((n + 1 : ℕ) : ℝ)⁻¹`. -/
 theorem norm_sub_strictlyPositiveApproximateUnit_mul_le {h : A} (hh : 0 ≤ h) (n : ℕ) :
     ‖h - strictlyPositiveApproximateUnit h n * h‖ ≤ ((n + 1 : ℕ) : ℝ)⁻¹ := by
   rw [← (commute_strictlyPositiveApproximateUnit h n).eq]
   exact norm_sub_mul_strictlyPositiveApproximateUnit_le hh n
 
-/-- For `0 ≤ h`, `strictlyPositiveApproximateUnit h n * h` converges to `h` in norm. -/
+/-- For $`0 \le h`, {lean}`fun n : ℕ => strictlyPositiveApproximateUnit h n * h` converges to
+{lean}`h` in norm. -/
 theorem tendsto_strictlyPositiveApproximateUnit_mul_self {h : A} (hh : 0 ≤ h) :
     Tendsto (fun n => strictlyPositiveApproximateUnit h n * h) atTop (𝓝 h) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
@@ -295,15 +312,16 @@ theorem tendsto_strictlyPositiveApproximateUnit_mul_self {h : A} (hh : 0 ≤ h) 
   simpa only [Nat.cast_add, Nat.cast_one] using
     norm_sub_strictlyPositiveApproximateUnit_mul_le hh n
 
-/-- For `0 ≤ h`, `h * strictlyPositiveApproximateUnit h n` converges to `h` in norm. -/
+/-- For $`0 \le h`, $`h \cdot \operatorname{strictlyPositiveApproximateUnit}(h, n)` converges to
+{lean}`h` in norm. -/
 theorem tendsto_mul_strictlyPositiveApproximateUnit_self {h : A} (hh : 0 ≤ h) :
     Tendsto (fun n => h * strictlyPositiveApproximateUnit h n) atTop (𝓝 h) :=
   (tendsto_strictlyPositiveApproximateUnit_mul_self hh).congr fun n =>
     (commute_strictlyPositiveApproximateUnit h n).symm.eq
 
-/-- Factorization of `strictlyPositiveApproximateUnit h n` in the unitization `A⁺¹`:
-`(eₙ : A⁺¹) = (h : A⁺¹) * rₙ = rₙ * (h : A⁺¹)` where
-`rₙ = cfc (fun t => ((n + 1)⁻¹ + t)⁻¹) (h : A⁺¹)`. -/
+/-- Factorization of {lean}`strictlyPositiveApproximateUnit h n` in the unitization $`A^{+1}`:
+$`(e_n : A^{+1}) = (h : A^{+1}) \cdot r_n = r_n \cdot (h : A^{+1})` where
+$`r_n = \operatorname{cfc}(t \mapsto ((n + 1)^{-1} + t)^{-1}, (h : A^{+1}))`. -/
 theorem inr_strictlyPositiveApproximateUnit_eq (h : A) (n : ℕ) :
     ((strictlyPositiveApproximateUnit h n : A) : A⁺¹) =
         (h : A⁺¹) * cfc (fun t : ℝ≥0 => (((n + 1 : ℕ) : ℝ≥0)⁻¹ + t)⁻¹) (h : A⁺¹) ∧
@@ -324,7 +342,7 @@ theorem inr_strictlyPositiveApproximateUnit_eq (h : A) (n : ℕ) :
   · simp [strictlyPositiveApproximateUnit_of_not_nonneg hh,
       cfc_apply_of_not_predicate _ fun h1 => hh ((Unitization.inr_nonneg_iff ℂ).mp h1)]
 
-/-- Every left multiple `strictlyPositiveApproximateUnit h n * a` belongs to `h * A`. -/
+/-- Every left multiple {lean}`strictlyPositiveApproximateUnit h n * a` belongs to $`h \cdot A`. -/
 theorem strictlyPositiveApproximateUnit_mul_mem_range (h : A) (n : ℕ) (a : A) :
     strictlyPositiveApproximateUnit h n * a ∈ Set.range fun b : A => h * b := by
   let r : A⁺¹ := cfc (fun t : ℝ≥0 => (((n + 1 : ℕ) : ℝ≥0)⁻¹ + t)⁻¹) (h : A⁺¹)
@@ -332,7 +350,7 @@ theorem strictlyPositiveApproximateUnit_mul_mem_range (h : A) (n : ℕ) (a : A) 
   rw [Unitization.inr_mul, Unitization.inr_mul,
     (inr_strictlyPositiveApproximateUnit_eq h n).1, mul_assoc, Unitization.mul_inr r a]
 
-/-- Every right multiple `a * strictlyPositiveApproximateUnit h n` belongs to `A * h`. -/
+/-- Every right multiple {lean}`a * strictlyPositiveApproximateUnit h n` belongs to $`A \cdot h`. -/
 theorem mul_strictlyPositiveApproximateUnit_mem_range (h : A) (n : ℕ) (a : A) :
     a * strictlyPositiveApproximateUnit h n ∈ Set.range fun b : A => b * h := by
   let r : A⁺¹ := cfc (fun t : ℝ≥0 => (((n + 1 : ℕ) : ℝ≥0)⁻¹ + t)⁻¹) (h : A⁺¹)
@@ -341,8 +359,8 @@ theorem mul_strictlyPositiveApproximateUnit_mem_range (h : A) (n : ℕ) (a : A) 
     (inr_strictlyPositiveApproximateUnit_eq h n).2, ← mul_assoc, Unitization.inr_mul_eq_inr a r]
 
 /-- Every corner element
-`strictlyPositiveApproximateUnit h n * a * strictlyPositiveApproximateUnit h n` belongs to
-`h * A * h`. -/
+{lean}`strictlyPositiveApproximateUnit h n * a * strictlyPositiveApproximateUnit h n` belongs to
+$`h \cdot A \cdot h`. -/
 theorem strictlyPositiveApproximateUnit_mul_mul_mem_range (h : A) (n : ℕ) (a : A) :
     strictlyPositiveApproximateUnit h n * a * strictlyPositiveApproximateUnit h n ∈
       Set.range fun b : A => h * b * h := by
@@ -359,7 +377,8 @@ theorem strictlyPositiveApproximateUnit_mul_mul_mem_range (h : A) (n : ℕ) (a :
     _ = ((strictlyPositiveApproximateUnit h n : A) : A⁺¹) * (a : A⁺¹) *
           ((strictlyPositiveApproximateUnit h n : A) : A⁺¹) := by rw [← hL, ← hR]
 
-/-- For every `a ∈ closure (h * A)`, `strictlyPositiveApproximateUnit h n * a → a` in norm. -/
+/-- For every $`a \in \operatorname{closure}(h \cdot A)`,
+{lean}`Tendsto (fun n => strictlyPositiveApproximateUnit h n * a) atTop (𝓝 a)` in norm. -/
 theorem tendsto_strictlyPositiveApproximateUnit_mul_of_mem_closure_range_mul_left {h : A}
     (hh : 0 ≤ h) {a : A} (ha : a ∈ closure (Set.range fun b : A => h * b)) :
     Tendsto (fun n => strictlyPositiveApproximateUnit h n * a) atTop (𝓝 a) :=
@@ -368,7 +387,8 @@ theorem tendsto_strictlyPositiveApproximateUnit_mul_of_mem_closure_range_mul_lef
       exact_mod_cast norm_strictlyPositiveApproximateUnit_le_one h n))
     (tendsto_map'_iff.mpr (tendsto_strictlyPositiveApproximateUnit_mul_self hh)) ha
 
-/-- For every `a ∈ closure (A * h)`, `a * strictlyPositiveApproximateUnit h n → a` in norm. -/
+/-- For every $`a \in \operatorname{closure}(A \cdot h)`,
+$`a \cdot \operatorname{strictlyPositiveApproximateUnit}(h, n) \to a` in norm. -/
 theorem tendsto_mul_strictlyPositiveApproximateUnit_of_mem_closure_range_mul_right {h : A}
     (hh : 0 ≤ h) {a : A} (ha : a ∈ closure (Set.range fun b : A => b * h)) :
     Tendsto (fun n => a * strictlyPositiveApproximateUnit h n) atTop (𝓝 a) :=
@@ -386,8 +406,9 @@ private theorem eq_zero_of_forall_re_apply_pos {h : A}
   rw [hφh, Complex.zero_re] at hlt
   exact lt_irrefl 0 hlt
 
-/-- If `0 ≤ h` is strictly positive on every nonzero positive functional of `A`, then `π h` has
-dense range in any nondegenerate Hilbert-space representation `π` of `A`. -/
+/-- If $`0 \le h` is strictly positive on every nonzero positive functional of {lean}`A`, then
+{lean}`π h` has dense range in any nondegenerate Hilbert-space representation {lean}`π` of
+{lean}`A`. -/
 private theorem dense_range_of_forall_re_apply_pos {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (hπ : π.IsNondegenerate) {h : A} (hh : 0 ≤ h)
@@ -415,9 +436,9 @@ private theorem dense_range_of_forall_re_apply_pos {H : Type*}
     exact hval
   exact inner_self_eq_zero.mp hinner0
 
-/-- If `0 ≤ h` is strictly positive on every nonzero positive functional of `A`, then in any
-nondegenerate Hilbert-space representation `π` of `A`, `π (strictlyPositiveApproximateUnit h n)`
-converges strongly to the identity. -/
+/-- If $`0 \le h` is strictly positive on every nonzero positive functional of {lean}`A`, then in
+any nondegenerate Hilbert-space representation {lean}`π` of {lean}`A`,
+$`\pi(\operatorname{strictlyPositiveApproximateUnit}(h, n))` converges strongly to the identity. -/
 private theorem tendsto_apply_strictlyPositiveApproximateUnit_of_forall_re_apply_pos {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (hπ : π.IsNondegenerate) {h : A} (hh : 0 ≤ h)
@@ -435,8 +456,8 @@ private theorem tendsto_apply_strictlyPositiveApproximateUnit_of_forall_re_apply
     (((map_continuous π).tendsto h).comp (tendsto_strictlyPositiveApproximateUnit_mul_self hh))
   simpa [Function.comp_def, map_mul] using hlim
 
-/-- If `0 ≤ h` is strictly positive on every nonzero positive functional of `A`, then `h * A` is
-dense in `A`. -/
+/-- If $`0 \le h` is strictly positive on every nonzero positive functional of {lean}`A`, then
+$`h \cdot A` is dense in {lean}`A`. -/
 private theorem dense_range_mul_left_of_forall_pos {h : A} (hh : 0 ≤ h)
     (hpos : ∀ φ : A →P[ℂ] ℂ, φ ≠ 0 → 0 < (φ h).re) :
     Dense (Set.range fun b : A => h * b) := by
@@ -473,10 +494,11 @@ private theorem dense_range_mul_left_of_forall_pos {h : A} (hh : 0 ≤ h)
   refine hinner.congr fun n => ?_
   rw [← hvec, map_mul, mul_apply_eq_comp]
 
-/-- Characterizations of strictly positive elements in a (possibly nonunital) C⋆-algebra
-(Blackadar II.4.2.1): for `0 ≤ h`, strict positivity, density of `h * A`, density of `A * h`,
+/-- Characterizations of strictly positive elements in a (possibly nonunital) C⋆-algebra (Blackadar
+II.4.2.1): for $`0 \le h`, strict positivity, density of $`h \cdot A`, density of $`A \cdot h`,
 strict positivity under every nonzero positive linear functional, and
-`strictlyPositiveApproximateUnit h` being an increasing approximate unit are all equivalent. -/
+{lean}`strictlyPositiveApproximateUnit h` being an increasing approximate unit are all equivalent.
+-/
 theorem isStrictlyPositive_tfae {h : A} (hh : 0 ≤ h) :
     List.TFAE
       [ CStarAlgebra.IsStrictlyPositive h,
@@ -515,24 +537,26 @@ theorem isStrictlyPositive_tfae {h : A} (hh : 0 ≤ h) :
       (Eventually.of_forall fun n => strictlyPositiveApproximateUnit_mul_mul_mem_range h n a)
   tfae_finish
 
-/-- A nonnegative element `h` is strictly positive if and only if `h * A` is dense in `A`. -/
+/-- A nonnegative element {lean}`h` is strictly positive if and only if $`h \cdot A` is dense in
+{lean}`A`. -/
 theorem isStrictlyPositive_iff_dense_range_mul_left {h : A} (hh : 0 ≤ h) :
     CStarAlgebra.IsStrictlyPositive h ↔ Dense (Set.range fun a : A => h * a) :=
   (isStrictlyPositive_tfae hh).out 1 2
 
-/-- A nonnegative element `h` is strictly positive if and only if `A * h` is dense in `A`. -/
+/-- A nonnegative element {lean}`h` is strictly positive if and only if $`A \cdot h` is dense in
+{lean}`A`. -/
 theorem isStrictlyPositive_iff_dense_range_mul_right {h : A} (hh : 0 ≤ h) :
     CStarAlgebra.IsStrictlyPositive h ↔ Dense (Set.range fun a : A => a * h) :=
   (isStrictlyPositive_tfae hh).out 1 3
 
-/-- A nonnegative element `h` is strictly positive if and only if every nonzero positive continuous
-linear functional takes a strictly positive real value on `h`. -/
+/-- A nonnegative element {lean}`h` is strictly positive if and only if every nonzero positive
+continuous linear functional takes a strictly positive real value on {lean}`h`. -/
 theorem isStrictlyPositive_iff_forall_positiveContinuousLinearMap_pos {h : A} (hh : 0 ≤ h) :
     CStarAlgebra.IsStrictlyPositive h ↔ ∀ φ : A →P[ℂ] ℂ, φ ≠ 0 → 0 < (φ h).re :=
   (isStrictlyPositive_tfae hh).out 1 4
 
-/-- An element `h` is strictly positive if and only if `strictlyPositiveApproximateUnit h`
-forms an increasing approximate unit of `A`. -/
+/-- An element {lean}`h` is strictly positive if and only if
+{lean}`strictlyPositiveApproximateUnit h` forms an increasing approximate unit of {lean}`A`. -/
 theorem isStrictlyPositive_iff_isIncreasingApproximateUnit {h : A} :
     CStarAlgebra.IsStrictlyPositive h ↔
       (atTop.map (strictlyPositiveApproximateUnit h)).IsIncreasingApproximateUnit := by
@@ -558,15 +582,15 @@ theorem IsStrictlyPositive.eq_zero_of_apply_eq_zero {h : A}
     (hh : CStarAlgebra.IsStrictlyPositive h) {φ : A →P[ℂ] ℂ} (hφh : φ h = 0) : φ = 0 :=
   eq_zero_of_forall_re_apply_pos (fun _ hne => hh.re_apply_pos_of_ne_zero hne) hφh
 
-/-- If `h` is strictly positive, then `strictlyPositiveApproximateUnit h` is an increasing
-approximate unit of `A`. -/
+/-- If {lean}`h` is strictly positive, then {lean}`strictlyPositiveApproximateUnit h` is an
+increasing approximate unit of {lean}`A`. -/
 theorem IsStrictlyPositive.isIncreasingApproximateUnit {h : A}
     (hh : CStarAlgebra.IsStrictlyPositive h) :
     (atTop.map (strictlyPositiveApproximateUnit h)).IsIncreasingApproximateUnit :=
   isStrictlyPositive_iff_isIncreasingApproximateUnit.mp hh
 
-/-- If `h` is strictly positive, then `π h` has dense range in any nondegenerate Hilbert-space
-representation `π` of `A`. -/
+/-- If {lean}`h` is strictly positive, then {lean}`π h` has dense range in any nondegenerate
+Hilbert-space representation {lean}`π` of {lean}`A`. -/
 theorem IsStrictlyPositive.dense_range_of_isNondegenerate {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {h : A} (hh : CStarAlgebra.IsStrictlyPositive h)
@@ -574,8 +598,9 @@ theorem IsStrictlyPositive.dense_range_of_isNondegenerate {H : Type*}
     Dense (Set.range (π h)) :=
   dense_range_of_forall_re_apply_pos π hπ hh.nonneg fun _ hφ => hh.re_apply_pos_of_ne_zero hφ
 
-/-- If `h` is strictly positive, then in any nondegenerate Hilbert-space representation `π` of `A`,
-`π (strictlyPositiveApproximateUnit h n)` converges strongly to the identity. -/
+/-- If {lean}`h` is strictly positive, then in any nondegenerate Hilbert-space representation
+{lean}`π` of {lean}`A`, $`\pi(\operatorname{strictlyPositiveApproximateUnit}(h, n))` converges
+strongly to the identity. -/
 theorem IsStrictlyPositive.tendsto_apply_strictlyPositiveApproximateUnit_of_isNondegenerate
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {h : A} (hh : CStarAlgebra.IsStrictlyPositive h)
@@ -612,7 +637,7 @@ theorem IsStrictlyPositive.smul {h : A} (hh : CStarAlgebra.IsStrictlyPositive h)
   simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
   rw [mul_assoc c⁻¹, inv_mul_cancel₀ hc.ne', mul_one, mul_inv_cancel₀ hc.ne', one_smul]
 
-/-- A nonunital *-algebra homomorphism with dense range sends strictly positive elements to
+/-- A nonunital \*-algebra homomorphism with dense range sends strictly positive elements to
 strictly positive elements. -/
 theorem IsStrictlyPositive.map {B F : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B]
     [StarOrderedRing B] [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
@@ -623,8 +648,9 @@ theorem IsStrictlyPositive.map {B F : Type*} [NonUnitalCStarAlgebra B] [PartialO
   rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
   exact ⟨f a, by simp [map_mul]⟩
 
-/-- If `b : ι → A` is a summable family of nonnegative elements such that no nonzero positive
-continuous linear functional vanishes on every `b i`, then `∑' i, b i` is strictly positive. -/
+/-- If $`b : \iota \to A` is a summable family of nonnegative elements such that no nonzero positive
+continuous linear functional vanishes on every $`b(i)`, then {lean}`∑' i, b i` is strictly positive.
+-/
 theorem isStrictlyPositive_tsum_of_forall_apply_eq_zero_imp_eq_zero {ι : Type*} {b : ι → A}
     (hb : ∀ i, 0 ≤ b i) (hsum : Summable b)
     (hsep : ∀ φ : A →P[ℂ] ℂ, (∀ i, φ (b i) = 0) → φ = 0) :
@@ -649,10 +675,10 @@ theorem isStrictlyPositive_tsum_of_forall_apply_eq_zero_imp_eq_zero {ι : Type*}
     exact PositiveLinearMap.map_eq_zero_of_re_eq_zero φ (hb i) hre0
   exact hφ (hsep φ hterm0)
 
-/-- If `b : ι → A` is a countable family of nonnegative elements such that no nonzero positive
-continuous linear functional vanishes on every `b i`, then `A` admits a strictly positive element;
-see `isStrictlyPositive_tsum_of_forall_apply_eq_zero_imp_eq_zero` for an explicit `tsum`
-construction. -/
+/-- If $`b : \iota \to A` is a countable family of nonnegative elements such that no nonzero
+positive continuous linear functional vanishes on every $`b(i)`, then {lean}`A` admits a strictly
+positive element; see {name}`isStrictlyPositive_tsum_of_forall_apply_eq_zero_imp_eq_zero` for an
+explicit {name}`tsum` construction. -/
 theorem exists_isStrictlyPositive_of_forall_apply_eq_zero_imp_eq_zero {ι : Type*} [Countable ι]
     {b : ι → A} (hb : ∀ i, 0 ≤ b i) (hsep : ∀ φ : A →P[ℂ] ℂ, (∀ i, φ (b i) = 0) → φ = 0) :
     ∃ h : A, CStarAlgebra.IsStrictlyPositive h := by

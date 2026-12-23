@@ -16,8 +16,9 @@ set_option doc.verso true
 
 For a point-norm continuous action $`\alpha` of a topological group $`G` on a possibly nonunital
 C⋆-algebra $`A` and an $`\alpha`-invariant positive functional $`f`, the GNS Radon–Nikodym operator
-$`\operatorname{gnsRadonNikodym}_f(g)` of any $`\alpha`-invariant positive functional $`g` dominated by a scalar
-multiple of $`f` commutes with the GNS implementing unitary group $`\operatorname{gnsImplementingGroup}(\alpha, hf)`
+$`\operatorname{gnsRadonNikodym}_f(g)` of any $`\alpha`-invariant positive functional $`g` dominated
+by a scalar multiple of $`f` commutes with the GNS implementing unitary group
+$`\operatorname{gnsImplementingGroup}(\alpha, hf)`
 ({forward}`TauCeti.CStarAction.gnsImplementingGroup_commute_gnsRadonNikodym`).
 
 ## Main statements

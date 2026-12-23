@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order and compression by projections
 
-Compression by a star projection preserves positivity, but need not decrease a positive element.
-It decreases a positive element exactly when the projection commutes with that element.
-The key zero-corner criterion, Mathlib's `star_left_conjugate_eq_zero_iff`, says that
-`star b * a * b = 0` for positive `a` exactly when `a * b = 0`; thus a vanishing positive corner
-forces the off-diagonal terms to vanish too.
-Similarly, a self-adjoint element `a` is positive once no compression `star c * a * c` equals a
-nonzero negative square `-(star b * b)` (`IsSelfAdjoint.nonneg_of_star_mul_mul_eq_neg_imp_eq_zero`),
-encapsulating the negative-part vanishing argument for quadratic-form positivity criteria.
+Compression by a star projection preserves positivity, but need not decrease a positive element. It
+decreases a positive element exactly when the projection commutes with that element. The key
+zero-corner criterion, Mathlib's {name}`star_left_conjugate_eq_zero_iff`, says that
+{forward_lean}`star b * a * b = 0` for positive $`a` exactly when $`a \cdot b = 0`; thus a vanishing
+positive corner forces the off-diagonal terms to vanish too. Similarly, a self-adjoint element $`a`
+is positive once no compression $`\operatorname{star}(c) \cdot a \cdot c` equals a nonzero negative
+square {forward_lean}`-(star b * b)`
+({forward}`IsSelfAdjoint.nonneg_of_star_mul_mul_eq_neg_imp_eq_zero`), encapsulating the
+negative-part vanishing argument for quadratic-form positivity criteria.
 -/
 
 public section
@@ -29,8 +33,9 @@ namespace IsSelfAdjoint
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- A self-adjoint element `a` of a C⋆-algebra is positive if whenever a compression
-`star c * a * c` equals `-(star b * b)`, the factor `b` vanishes. -/
+/-- A self-adjoint element {lean}`a` of a C⋆-algebra is positive if whenever a compression
+$`\operatorname{star}(c) \cdot a \cdot c` equals {forward_lean}`-(star b * b)`, the factor $`b`
+vanishes. -/
 theorem nonneg_of_star_mul_mul_eq_neg_imp_eq_zero {a : A} (ha : IsSelfAdjoint a)
     (h : ∀ b c : A, star c * a * c = -(star b * b) → b = 0) : 0 ≤ a := by
   refine CStarAlgebra.nonneg_iff_isSelfAdjoint_and_negPart_eq_zero.mpr ⟨ha, ?_⟩

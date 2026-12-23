@@ -17,73 +17,89 @@ import TauCeti.Analysis.CStarAlgebra.Matrix.LinearMap
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
 import TauCeti.LinearAlgebra.Matrix.HomMultiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized trace and 2-norm on matrix algebras
 
-On the matrix C⋆-algebra `CStarMatrix n n ℂ` over a finite index type `n` with `k` elements, with
-its operator norm, this file defines the normalized trace `tr_k(x) = k⁻¹ Tr(x)` and the normalized
-2-norm `‖x‖₂ = tr_k(x⋆x)^{1/2}`, and proves the comparison inequalities between `‖·‖₂` and the
-operator norm `‖·‖` that are used to measure multiplicativity defects of completely positive maps
-into matrix algebras. The matrix algebra `M_k` is the case `n = Fin k`.
+On the matrix C⋆-algebra {forward_lean}`CStarMatrix n n ℂ` over a finite index type $`n` with $`k`
+elements, with its operator norm, this file defines the normalized trace
+$`tr_k(x) = k^{-1} \operatorname{Tr}(x)` and the normalized 2-norm
+$`\|x\|_2 = tr_k(x^\star x)^{1/2}`, and proves the comparison inequalities between $`\|\cdot\|_2`
+and the operator norm $`\|\cdot\|` that are used to measure multiplicativity defects of completely
+positive maps into matrix algebras. The matrix algebra $`M_k` is the case {forward_lean}`n = Fin k`.
 
-The 2-norm is `k^{-1/2}` times the Frobenius norm, and `tr_k(x⋆y) = k⁻¹⟪x, y⟫_F` for the complex
-Frobenius inner product `Matrix.frobeniusInnerProductSpace`, so the norm axioms and the
-Cauchy–Schwarz inequality come from that inner product space. The comparisons with the operator
-norm come from the C⋆-order: `y⋆(x⋆x)y ≤ ‖x‖² y⋆y` and the trace is monotone.
+The 2-norm is $`k^{-1/2}` times the Frobenius norm, and
+$`tr_k(x^\star y) = k^{-1}\langle x, y\rangle_F` for the complex Frobenius inner product
+{name}`Matrix.frobeniusInnerProductSpace`, so the norm axioms and the Cauchy–Schwarz inequality come
+from that inner product space. The comparisons with the operator norm come from the C⋆-order:
+$`y^\star(x^\star x)y \le \|x\|^2 y^\star y` and the trace is monotone.
 
 ## Main declarations
 
-* `CStarMatrix.normalizedTrace`: the normalized trace `tr_k` as a positive continuous linear
-  functional, with `tr_k(1) = 1` for `k ≠ 0`, tracial (`CStarMatrix.normalizedTrace_mul_comm`),
-  of norm at most `1` (`CStarMatrix.opNorm_normalizedTrace_le`), with equality for `k ≠ 0`, and
-  invariant under reindexing (`CStarMatrix.normalizedTrace_comp_reindexₐ`);
-  `CStarMatrix.normalizedTrace_matrixUnit` evaluates it on matrix units.
-* `CStarMatrix.normalizedTrace_blockDiagonal'`: the normalized trace of a block-diagonal matrix
-  weights the block `i` by `|n i| / |Σ i, n i|`, and so does
-  `CStarMatrix.normalizedTwoNorm_blockDiagonal'_sq` for `‖·‖₂²`; hence
-  `CStarMatrix.normalizedTwoNorm_blockDiagonal'_le`: `‖diag(x_i)‖₂ ≤ c` when every `‖x_i‖₂ ≤ c`.
-* `CStarMatrix.normalizedTwoNorm`: the normalized 2-norm `‖x‖₂`.
-* `CStarMatrix.normalizedTwoNorm_eq_inv_sqrt_mul_frobenius_norm`: `‖x‖₂ = k^{-1/2}‖x‖_F`.
-* `CStarMatrix.normalizedTwoNorm_matrixUnit`: `‖e_ij‖₂ = k^{-1/2}`.
-* `CStarMatrix.normalizedTwoNormAddGroupNorm`: `‖·‖₂` as an additive group norm; its complex
-  homogeneity is `CStarMatrix.normalizedTwoNorm_smul`.
-* `CStarMatrix.norm_normalizedTrace_star_mul_le`: Cauchy–Schwarz `|tr_k(x⋆y)| ≤ ‖x‖₂‖y‖₂`, and
-  `CStarMatrix.norm_normalizedTrace_le_normalizedTwoNorm`: `|tr_k(x)| ≤ ‖x‖₂`.
-* `CStarMatrix.normalizedTwoNorm_mul_le_norm_mul_normalizedTwoNorm`,
-  `CStarMatrix.normalizedTwoNorm_mul_le_normalizedTwoNorm_mul_norm`,
-  `CStarMatrix.normalizedTwoNorm_le_norm`, `CStarMatrix.normalizedTwoNorm_star`:
-  `‖xy‖₂ ≤ ‖x‖‖y‖₂`, `‖xy‖₂ ≤ ‖x‖₂‖y‖`, `‖x‖₂ ≤ ‖x‖` and `‖x⋆‖₂ = ‖x‖₂`.
-* `CStarMatrix.normalizedTrace_conj_of_mul_eq_one`,
-  `CStarMatrix.normalizedTwoNorm_mul_left_of_star_mul_self`,
-  `CStarMatrix.normalizedTwoNorm_mul_right_of_mul_star_self`: invariance of `tr_k` under
-  conjugation and of `‖·‖₂` under multiplication by isometries and coisometries.
-* `CStarMatrix.normalizedTwoNorm_sub_mul_mul_le`: `‖x - cxd‖₂ ≤ ‖x‖(‖c - 1‖₂ + ‖c‖‖d - 1‖₂)`, and
-  `CStarMatrix.normalizedTwoNorm_sub_mul_mul_le_of_norm_le_one`: `‖x - cxc‖₂ ≤ 2‖x‖‖c - 1‖₂` for a
-  contraction `c`; `CStarMatrix.normalizedTwoNorm_sub_one_sq_le`: `‖h - 1‖₂² ≤ re tr_k(1 - h²)`
-  for a positive contraction `h`.
-* `CStarMatrix.normalizedTwoNorm_map_mul_sub_le_of_normalizedTwoNorm_sub_le`: contractive maps
-  into `M_k` that are close in `‖·‖₂` have close multiplicativity defects.
-* `CStarMatrix.normalizedTrace_map_eq_mul`: `tr_l(f x) = tr_l(f 1) tr_k(x)` for every linear
-  multiplicative map `f : M_k → M_l`, such as a corner embedding.
-* `CStarMatrix.normalizedTrace_reindexₐ`, `CStarMatrix.normalizedTwoNorm_reindexₐ`: `tr_k` and
-  `‖·‖₂` do not depend on the labelling of the index type, so the statements below over `n ⊕ m`
-  and `n × m` give those over `Fin (k + l)` and `Fin (k * l)`.
-* `CStarMatrix.normalizedTrace_fromBlocks`, `CStarMatrix.normalizedTwoNorm_fromBlocks_sq`: block
-  additivity `tr_{k+l}(x ⊕ y) = (k tr_k(x) + l tr_l(y))/(k + l)`, and the same for `‖·‖₂²`; the
-  `simp` forms `CStarMatrix.normalizedTrace_ofMatrix_fromBlocks` and
-  `CStarMatrix.normalizedTwoNorm_ofMatrix_fromBlocks_sq` take `Matrix` blocks.
-* `CStarMatrix.normalizedTrace_kronecker`, `CStarMatrix.normalizedTwoNorm_kronecker`: tensor
-  multiplicativity `tr_{kl}(x ⊗ y) = tr_k(x) tr_l(y)` and `‖x ⊗ y‖₂ = ‖x‖₂‖y‖₂` for the Kronecker
-  product; the `simp` forms `CStarMatrix.normalizedTrace_ofMatrix_kronecker` and
-  `CStarMatrix.normalizedTwoNorm_ofMatrix_kronecker` take `Matrix` arguments.
+* {forward}`CStarMatrix.normalizedTrace`: the normalized trace $`tr_k` as a positive continuous
+  linear functional, with $`tr_k(1) = 1` for $`k \ne 0`, tracial
+  ({forward}`CStarMatrix.normalizedTrace_mul_comm`), of norm at most $`1`
+  ({forward}`CStarMatrix.opNorm_normalizedTrace_le`), with equality for $`k \ne 0`, and invariant
+  under reindexing ({forward}`CStarMatrix.normalizedTrace_comp_reindexₐ`);
+  {forward}`CStarMatrix.normalizedTrace_matrixUnit` evaluates it on matrix units.
+* {forward}`CStarMatrix.normalizedTrace_blockDiagonal'`: the normalized trace of a block-diagonal
+  matrix weights the block $`i` by $`|n i| / |\Sigma i, n i|`, and so does
+  {forward}`CStarMatrix.normalizedTwoNorm_blockDiagonal'_sq` for $`\|\cdot\|_2^2`; hence
+  {forward}`CStarMatrix.normalizedTwoNorm_blockDiagonal'_le`:
+  $`\|\operatorname{diag}(x_i)\|_2 \le c` when every $`\|x_i\|_2 \le c`.
+* {forward}`CStarMatrix.normalizedTwoNorm`: the normalized 2-norm $`\|x\|_2`.
+* {forward}`CStarMatrix.normalizedTwoNorm_eq_inv_sqrt_mul_frobenius_norm`:
+  $`\|x\|_2 = k^{-1/2}\|x\|_F`.
+* {forward}`CStarMatrix.normalizedTwoNorm_matrixUnit`: $`\|e_{ij}\|_2 = k^{-1/2}`.
+* {forward}`CStarMatrix.normalizedTwoNormAddGroupNorm`: $`\|\cdot\|_2` as an additive group norm;
+  its complex homogeneity is {forward}`CStarMatrix.normalizedTwoNorm_smul`.
+* {forward}`CStarMatrix.norm_normalizedTrace_star_mul_le`: Cauchy–Schwarz
+  $`|tr_k(x^\star y)| \le \|x\|_2\|y\|_2`, and
+  {forward}`CStarMatrix.norm_normalizedTrace_le_normalizedTwoNorm`: $`|tr_k(x)| \le \|x\|_2`.
+* {forward}`CStarMatrix.normalizedTwoNorm_mul_le_norm_mul_normalizedTwoNorm`,
+  {forward}`CStarMatrix.normalizedTwoNorm_mul_le_normalizedTwoNorm_mul_norm`,
+  {forward}`CStarMatrix.normalizedTwoNorm_le_norm`, {forward}`CStarMatrix.normalizedTwoNorm_star`:
+  $`\|xy\|_2 \le \|x\|\|y\|_2`, $`\|xy\|_2 \le \|x\|_2\|y\|`, $`\|x\|_2 \le \|x\|` and
+  $`\|x^\star\|_2 = \|x\|_2`.
+* {forward}`CStarMatrix.normalizedTrace_conj_of_mul_eq_one`,
+  {forward}`CStarMatrix.normalizedTwoNorm_mul_left_of_star_mul_self`,
+  {forward}`CStarMatrix.normalizedTwoNorm_mul_right_of_mul_star_self`: invariance of $`tr_k` under
+  conjugation and of $`\|\cdot\|_2` under multiplication by isometries and coisometries.
+* {forward}`CStarMatrix.normalizedTwoNorm_sub_mul_mul_le`:
+  $`\|x - cxd\|_2 \le \|x\|(\|c - 1\|_2 + \|c\|\|d - 1\|_2)`, and
+  {forward}`CStarMatrix.normalizedTwoNorm_sub_mul_mul_le_of_norm_le_one`:
+  $`\|x - cxc\|_2 \le 2\|x\|\|c - 1\|_2` for a contraction $`c`;
+  {forward}`CStarMatrix.normalizedTwoNorm_sub_one_sq_le`:
+  $`\|h - 1\|_2^2 \le \operatorname{re} tr_k(1 - h^2)` for a positive contraction $`h`.
+* {forward}`CStarMatrix.normalizedTwoNorm_map_mul_sub_le_of_normalizedTwoNorm_sub_le`: contractive
+  maps into $`M_k` that are close in $`\|\cdot\|_2` have close multiplicativity defects.
+* {forward}`CStarMatrix.normalizedTrace_map_eq_mul`: $`tr_l(f x) = tr_l(f 1) tr_k(x)` for every
+  linear multiplicative map $`f : M_k \to M_l`, such as a corner embedding.
+* {forward}`CStarMatrix.normalizedTrace_reindexₐ`,
+  {forward}`CStarMatrix.normalizedTwoNorm_reindexₐ`: $`tr_k` and $`\|\cdot\|_2` do not depend on the
+  labelling of the index type, so the statements below over $`n \oplus m` and $`n \times m` give
+  those over {forward_lean}`Fin (k + l)` and {forward_lean}`Fin (k * l)`.
+* {forward}`CStarMatrix.normalizedTrace_fromBlocks`,
+  {forward}`CStarMatrix.normalizedTwoNorm_fromBlocks_sq`: block additivity
+  $`tr_{k+l}(x \oplus y) = (k tr_k(x) + l tr_l(y))/(k + l)`, and the same for $`\|\cdot\|_2^2`; the
+  {tactic}`simp` forms {forward}`CStarMatrix.normalizedTrace_ofMatrix_fromBlocks` and
+  {forward}`CStarMatrix.normalizedTwoNorm_ofMatrix_fromBlocks_sq` take {name}`Matrix` blocks.
+* {forward}`CStarMatrix.normalizedTrace_kronecker`,
+  {forward}`CStarMatrix.normalizedTwoNorm_kronecker`: tensor multiplicativity
+  $`tr_{kl}(x \otimes y) = tr_k(x) tr_l(y)` and $`\|x \otimes y\|_2 = \|x\|_2\|y\|_2` for the
+  Kronecker product; the {tactic}`simp` forms
+  {forward}`CStarMatrix.normalizedTrace_ofMatrix_kronecker` and
+  {forward}`CStarMatrix.normalizedTwoNorm_ofMatrix_kronecker` take {name}`Matrix` arguments.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*,
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_,
   Mem. Amer. Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2 (numbering cited), Chapter 2
   and the proof of Lemma 2.7.
-* A. Tikuisis, S. White, W. Winter, *Quasidiagonality of nuclear C⋆-algebras*, Ann. of Math. 185
+* A. Tikuisis, S. White, W. Winter, _Quasidiagonality of nuclear C⋆-algebras_, Ann. of Math. 185
   (2017), §1.
 -/
 
@@ -98,9 +114,9 @@ namespace CStarMatrix
 
 variable {n : Type*} [Fintype n]
 
-/-- The normalized trace `tr_k(x) = k⁻¹ Σᵢ xᵢᵢ` on `CStarMatrix n n ℂ`, where `k` is the
-cardinality of `n`, as a positive continuous linear functional: the unique tracial state for
-`k ≥ 1`, and `0` for `k = 0`. In `M_2`, `tr_2(1) = 1` and `tr_2(e₁₁) = 1/2`. -/
+/-- The normalized trace $`tr_k(x) = k^{-1} \Sigma_i x_{ii}` on {lean}`CStarMatrix n n ℂ`, where
+$`k` is the cardinality of {lean}`n`, as a positive continuous linear functional: the unique tracial
+state for $`k \ge 1`, and $`0` for $`k = 0`. In $`M_2`, $`tr_2(1) = 1` and $`tr_2(e_{11}) = 1/2`. -/
 def normalizedTrace : CStarMatrix n n ℂ →P[ℂ] ℂ :=
   PositiveLinearMap.toPositiveContinuousLinearMap <| .mk₀
     ((Fintype.card n : ℂ)⁻¹ • traceLinearMap n ℂ ℂ)
@@ -108,7 +124,7 @@ def normalizedTrace : CStarMatrix n n ℂ →P[ℂ] ℂ :=
       rw [LinearMap.smul_apply, traceLinearMap_apply, smul_eq_mul]
       exact mul_nonneg (by simp) (nonneg_iff_posSemidef.mp hx).trace_nonneg
 
-/-- The normalized trace of `x` is `k⁻¹ Tr(x)`. -/
+/-- The normalized trace of {lean}`x` is $`k^{-1} \operatorname{Tr}(x)`. -/
 theorem normalizedTrace_apply (x : CStarMatrix n n ℂ) :
     normalizedTrace x = (Fintype.card n : ℂ)⁻¹ * (ofMatrix.symm x).trace := by
   rw [normalizedTrace, PositiveLinearMap.toPositiveContinuousLinearMap_apply]
@@ -121,14 +137,14 @@ theorem normalizedTrace_eq_sum (x : CStarMatrix n n ℂ) :
     normalizedTrace x = (Fintype.card n : ℂ)⁻¹ * ∑ i, x i i := by
   simp [normalizedTrace_apply, Matrix.trace]
 
-/-- The normalized trace of the identity is `1` for a nonempty index type. -/
+/-- The normalized trace of the identity is $`1` for a nonempty index type. -/
 @[simp]
 theorem normalizedTrace_one [DecidableEq n] [Nonempty n] :
     normalizedTrace (1 : CStarMatrix n n ℂ) = 1 := by
   rw [normalizedTrace_apply, ofMatrix_symm_one, Matrix.trace_one]
   exact inv_mul_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
 
-/-- The normalized trace of the matrix unit `e_ij` is `1/k` if `i = j` and `0` otherwise. -/
+/-- The normalized trace of the matrix unit $`e_{ij}` is $`1/k` if $`i = j` and $`0` otherwise. -/
 @[simp]
 theorem normalizedTrace_matrixUnit [DecidableEq n] (i j : n) :
     normalizedTrace (matrixUnit i j) = if i = j then (Fintype.card n : ℂ)⁻¹ else 0 := by
@@ -148,8 +164,8 @@ theorem normalizedTrace_mul_comm (x y : CStarMatrix n n ℂ) :
   rw [normalizedTrace_apply, normalizedTrace_apply, ofMatrix_symm_mul, ofMatrix_symm_mul,
     Matrix.trace_mul_comm]
 
-/-- The normalized trace is invariant under conjugation `x ↦ uxv` by a left-invertible pair
-`vu = 1`. -/
+/-- The normalized trace is invariant under conjugation $`x \mapsto uxv` by a left-invertible pair
+$`vu = 1`. -/
 theorem normalizedTrace_conj_of_mul_eq_one [DecidableEq n] {u v : CStarMatrix n n ℂ}
     (h : v * u = 1) (x : CStarMatrix n n ℂ) : normalizedTrace (u * x * v) = normalizedTrace x := by
   rw [normalizedTrace_mul_comm, ← mul_assoc, h, one_mul]
@@ -167,24 +183,24 @@ theorem normalizedTrace_unitary_conj [DecidableEq n] {u : CStarMatrix n n ℂ}
     normalizedTrace (u * x * star u) = normalizedTrace x :=
   normalizedTrace_conj_of_mul_eq_one (Unitary.star_mul_self_of_mem hu) x
 
-/-- `tr_k(x⋆y) = k⁻¹⟪x, y⟫_F` for the complex Frobenius inner product. -/
+/-- $`tr_k(x^\star y) = k^{-1}\langle x, y\rangle_F` for the complex Frobenius inner product. -/
 theorem normalizedTrace_star_mul_eq_inv_mul_frobenius_inner (x y : CStarMatrix n n ℂ) :
     normalizedTrace (star x * y) =
       (Fintype.card n : ℂ)⁻¹ * ⟪ofMatrix.symm x, ofMatrix.symm y⟫_ℂ := by
   rw [normalizedTrace_apply, frobenius_inner_eq_trace_conjTranspose_mul, ofMatrix_symm_mul,
     ofMatrix_symm_star]
 
-/-- The normalized 2-norm `‖x‖₂ = tr_k(x⋆x)^{1/2}` on `CStarMatrix n n ℂ`, `k^{-1/2}` times the
-Frobenius norm. In `M_2`, `‖e₁₁‖₂ = 2^{-1/2}`. -/
+/-- The normalized 2-norm $`\|x\|_2 = tr_k(x^\star x)^{1/2}` on {lean}`CStarMatrix n n ℂ`,
+$`k^{-1/2}` times the Frobenius norm. In $`M_2`, $`\|e_{11}\|_2 = 2^{-1/2}`. -/
 def normalizedTwoNorm (x : CStarMatrix n n ℂ) : ℝ :=
   Real.sqrt (normalizedTrace (star x * x)).re
 
-/-- Unfolding lemma for `normalizedTwoNorm`. -/
+/-- Unfolding lemma for {name}`normalizedTwoNorm`. -/
 theorem normalizedTwoNorm_def (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm x = Real.sqrt (normalizedTrace (star x * x)).re :=
   (rfl)
 
-/-- The normalized 2-norm is `k^{-1/2}` times the Frobenius norm. -/
+/-- The normalized 2-norm is $`k^{-1/2}` times the Frobenius norm. -/
 theorem normalizedTwoNorm_eq_inv_sqrt_mul_frobenius_norm (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm x = (Real.sqrt (Fintype.card n))⁻¹ * ‖ofMatrix.symm x‖ := by
   have h : normalizedTrace (star x * x) =
@@ -205,18 +221,18 @@ theorem abs_normalizedTwoNorm (x : CStarMatrix n n ℂ) :
     |normalizedTwoNorm x| = normalizedTwoNorm x :=
   abs_of_nonneg (normalizedTwoNorm_nonneg x)
 
-/-- `tr_k(x⋆x) = ‖x‖₂²`. -/
+/-- $`tr_k(x^\star x) = \|x\|_2^2`. -/
 theorem normalizedTrace_star_mul_self (x : CStarMatrix n n ℂ) :
     normalizedTrace (star x * x) = ((normalizedTwoNorm x ^ 2 : ℝ) : ℂ) := by
   rw [normalizedTrace_star_mul_eq_inv_mul_frobenius_inner, inner_self_eq_norm_sq_to_K]
   simp [normalizedTwoNorm_eq_inv_sqrt_mul_frobenius_norm, mul_pow]
 
-/-- `‖x‖₂² = Re tr_k(x⋆x)`. -/
+/-- $`\|x\|_2^2 = \operatorname{Re} tr_k(x^\star x)`. -/
 theorem normalizedTwoNorm_sq (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm x ^ 2 = (normalizedTrace (star x * x)).re := by
   rw [normalizedTrace_star_mul_self, Complex.ofReal_re]
 
-/-- `‖0‖₂ = 0`. -/
+/-- $`\|0\|_2 = 0`. -/
 @[simp]
 theorem normalizedTwoNorm_zero : normalizedTwoNorm (0 : CStarMatrix n n ℂ) = 0 := by
   simp [normalizedTwoNorm_def]
@@ -238,13 +254,15 @@ theorem normalizedTwoNorm_eq_zero_iff {x : CStarMatrix n n ℂ} :
     rw [normalizedTwoNorm_eq_inv_sqrt_mul_frobenius_norm, mul_eq_zero, or_iff_right this,
       norm_eq_zero, ← ofMatrix_symm_zero, ofMatrix.symm.injective.eq_iff]
 
-/-- The normalized trace is faithful: `tr_k(x⋆x) = 0` only for `x = 0`. -/
+/-- The normalized trace is faithful: $`tr_k(x^\star x) = 0` only for $`x = 0`. -/
 theorem normalizedTrace_star_mul_self_eq_zero_iff {x : CStarMatrix n n ℂ} :
     normalizedTrace (star x * x) = 0 ↔ x = 0 := by
   simp [normalizedTrace_star_mul_self]
 
-/-- The Schwarz defect of the normalized trace at `x` is `tr_k(y⋆y)` for `y = x - tr_k(x)·1`:
-`tr_k(x⋆x) - conj (tr_k x) tr_k(x) = tr_k((x - tr_k(x)·1)⋆(x - tr_k(x)·1))`. -/
+/-- The Schwarz defect of the normalized trace at {lean}`x` is $`tr_k(y^\star y)` for
+$`y = x - tr_k(x)\cdot1`:
+$`tr_k(x^\star x) - \operatorname{conj}(tr_k(x))\, tr_k(x) = tr_k((x - tr_k(x)\cdot 1)^\star(x - tr_k(x)\cdot 1))`.
+-/
 theorem normalizedTrace_star_mul_self_sub [DecidableEq n] (x : CStarMatrix n n ℂ) :
     normalizedTrace (star x * x) - star (normalizedTrace x) * normalizedTrace x =
       normalizedTrace (star (x - normalizedTrace x • 1) * (x - normalizedTrace x • 1)) := by
@@ -268,20 +286,20 @@ theorem normalizedTwoNorm_smul (c : ℂ) (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm_eq_inv_sqrt_mul_frobenius_norm, ofMatrix_symm_smul, norm_smul,
     mul_left_comm]
 
-/-- `‖-x‖₂ = ‖x‖₂`. -/
+/-- $`\|-x\|_2 = \|x\|_2`. -/
 @[simp]
 theorem normalizedTwoNorm_neg (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm (-x) = normalizedTwoNorm x := by
   simpa using normalizedTwoNorm_smul (-1) x
 
-/-- `‖x - y‖₂ = ‖y - x‖₂`. -/
+/-- $`\|x - y\|_2 = \|y - x\|_2`. -/
 theorem normalizedTwoNorm_sub_comm (x y : CStarMatrix n n ℂ) :
     normalizedTwoNorm (x - y) = normalizedTwoNorm (y - x) := by
   rw [← neg_sub, normalizedTwoNorm_neg]
 
 variable (n) in
-/-- The normalized 2-norm as an additive group norm on `CStarMatrix n n ℂ`. It is not registered
-as an instance, since `CStarMatrix n n ℂ` carries its operator norm. -/
+/-- The normalized 2-norm as an additive group norm on {lean}`CStarMatrix n n ℂ`. It is not
+registered as an instance, since {lean}`CStarMatrix n n ℂ` carries its operator norm. -/
 def normalizedTwoNormAddGroupNorm : AddGroupNorm (CStarMatrix n n ℂ) where
   toFun := normalizedTwoNorm
   map_zero' := normalizedTwoNorm_zero
@@ -289,7 +307,7 @@ def normalizedTwoNormAddGroupNorm : AddGroupNorm (CStarMatrix n n ℂ) where
   neg' := normalizedTwoNorm_neg
   eq_zero_of_map_eq_zero' _ := normalizedTwoNorm_eq_zero_iff.mp
 
-/-- `normalizedTwoNormAddGroupNorm n` evaluates to the normalized 2-norm. -/
+/-- {lean}`normalizedTwoNormAddGroupNorm n` evaluates to the normalized 2-norm. -/
 @[simp]
 theorem normalizedTwoNormAddGroupNorm_apply (x : CStarMatrix n n ℂ) :
     normalizedTwoNormAddGroupNorm n x = normalizedTwoNorm x :=
@@ -310,7 +328,7 @@ theorem normalizedTwoNorm_sum_le {ι : Type*} (s : Finset ι) (x : ι → CStarM
     normalizedTwoNorm (∑ i ∈ s, x i) ≤ ∑ i ∈ s, normalizedTwoNorm (x i) :=
   Finset.le_sum_of_subadditive _ normalizedTwoNorm_zero.le normalizedTwoNorm_add_le s x
 
-/-- The Cauchy–Schwarz inequality `|tr_k(x⋆y)| ≤ ‖x‖₂‖y‖₂`. -/
+/-- The Cauchy–Schwarz inequality $`|tr_k(x^\star y)| \le \|x\|_2\|y\|_2`. -/
 theorem norm_normalizedTrace_star_mul_le (x y : CStarMatrix n n ℂ) :
     ‖normalizedTrace (star x * y)‖ ≤ normalizedTwoNorm x * normalizedTwoNorm y := by
   rw [normalizedTrace_star_mul_eq_inv_mul_frobenius_inner,
@@ -320,24 +338,24 @@ theorem norm_normalizedTrace_star_mul_le (x y : CStarMatrix n n ℂ) :
   simp only [norm_mul, norm_inv, Complex.norm_natCast]
   exact mul_le_mul_of_nonneg_left (norm_inner_le_norm _ _) (by positivity)
 
-/-- `‖1‖₂ = 1` for a nonempty index type. -/
+/-- $`\|1\|_2 = 1` for a nonempty index type. -/
 @[simp]
 theorem normalizedTwoNorm_one [DecidableEq n] [Nonempty n] :
     normalizedTwoNorm (1 : CStarMatrix n n ℂ) = 1 := by
   simp [normalizedTwoNorm_def]
 
-/-- `‖1‖₂ ≤ 1` for every finite index type; see `normalizedTwoNorm_one` for the equality when
-the index type is nonempty. -/
+/-- $`\|1\|_2 \le 1` for every finite index type; see {name}`normalizedTwoNorm_one` for the equality
+when the index type is nonempty. -/
 theorem normalizedTwoNorm_one_le [DecidableEq n] : normalizedTwoNorm (1 : CStarMatrix n n ℂ) ≤ 1 :=
   by cases isEmpty_or_nonempty n <;> simp
 
-/-- `‖e_ij‖₂ = k^{-1/2}`. -/
+/-- $`\|e_{ij}\|_2 = k^{-1/2}`. -/
 @[simp]
 theorem normalizedTwoNorm_matrixUnit [DecidableEq n] (i j : n) :
     normalizedTwoNorm (matrixUnit i j) = (√(Fintype.card n))⁻¹ := by
   simp [normalizedTwoNorm_def, Real.sqrt_inv]
 
-/-- `|tr_k(x)| ≤ ‖x‖₂`, Cauchy–Schwarz against the identity. -/
+/-- $`|tr_k(x)| \le \|x\|_2`, Cauchy–Schwarz against the identity. -/
 theorem norm_normalizedTrace_le_normalizedTwoNorm (x : CStarMatrix n n ℂ) :
     ‖normalizedTrace x‖ ≤ normalizedTwoNorm x := by
   classical
@@ -350,7 +368,7 @@ theorem normalizedTwoNorm_star (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm (star x) = normalizedTwoNorm x := by
   rw [normalizedTwoNorm_def, normalizedTwoNorm_def, star_star, normalizedTrace_mul_comm]
 
-/-- `‖xy‖₂ ≤ ‖x‖‖y‖₂`. -/
+/-- $`\|xy\|_2 \le \|x\|\|y\|_2`. -/
 theorem normalizedTwoNorm_mul_le_norm_mul_normalizedTwoNorm (x y : CStarMatrix n n ℂ) :
     normalizedTwoNorm (x * y) ≤ ‖x‖ * normalizedTwoNorm y := by
   have h : star (x * y) * (x * y) ≤ ((‖x‖ ^ 2 : ℝ) : ℂ) • (star y * y) := by
@@ -363,19 +381,19 @@ theorem normalizedTwoNorm_mul_le_norm_mul_normalizedTwoNorm (x y : CStarMatrix n
   exact pow_le_pow_iff_left₀ (normalizedTwoNorm_nonneg _)
     (mul_nonneg (norm_nonneg _) (normalizedTwoNorm_nonneg _)) two_ne_zero |>.mp h2
 
-/-- `‖xy‖₂ ≤ ‖x‖₂‖y‖`. -/
+/-- $`\|xy\|_2 \le \|x\|_2\|y\|`. -/
 theorem normalizedTwoNorm_mul_le_normalizedTwoNorm_mul_norm (x y : CStarMatrix n n ℂ) :
     normalizedTwoNorm (x * y) ≤ normalizedTwoNorm x * ‖y‖ := by
   rw [← normalizedTwoNorm_star, star_mul, mul_comm, ← norm_star y, ← normalizedTwoNorm_star x]
   exact normalizedTwoNorm_mul_le_norm_mul_normalizedTwoNorm _ _
 
-/-- `‖x‖₂ ≤ ‖x‖`. -/
+/-- $`\|x\|_2 \le \|x\|`. -/
 theorem normalizedTwoNorm_le_norm (x : CStarMatrix n n ℂ) : normalizedTwoNorm x ≤ ‖x‖ := by
   classical
   simpa using (normalizedTwoNorm_mul_le_norm_mul_normalizedTwoNorm x 1).trans
     (mul_le_of_le_one_right (norm_nonneg x) normalizedTwoNorm_one_le)
 
-/-- The normalized 2-norm is `1`-Lipschitz for the operator norm. -/
+/-- The normalized 2-norm is $`1`-Lipschitz for the operator norm. -/
 theorem lipschitzWith_normalizedTwoNorm :
     LipschitzWith 1 (normalizedTwoNorm : CStarMatrix n n ℂ → ℝ) :=
   LipschitzWith.of_dist_le_mul fun x y ↦ by
@@ -386,19 +404,19 @@ theorem lipschitzWith_normalizedTwoNorm :
 theorem continuous_normalizedTwoNorm : Continuous (normalizedTwoNorm : CStarMatrix n n ℂ → ℝ) :=
   lipschitzWith_normalizedTwoNorm.continuous
 
-/-- `|tr_k(x)| ≤ ‖x‖`. -/
+/-- $`|tr_k(x)| \le \|x\|`. -/
 theorem norm_normalizedTrace_le_norm (x : CStarMatrix n n ℂ) : ‖normalizedTrace x‖ ≤ ‖x‖ :=
   (norm_normalizedTrace_le_normalizedTwoNorm x).trans (normalizedTwoNorm_le_norm x)
 
 variable (n) in
-/-- The normalized trace has operator norm at most `1`. -/
+/-- The normalized trace has operator norm at most $`1`. -/
 theorem opNorm_normalizedTrace_le :
     ‖(normalizedTrace : CStarMatrix n n ℂ →P[ℂ] ℂ).toContinuousLinearMap‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ by
     simpa using norm_normalizedTrace_le_norm x
 
 variable (n) in
-/-- The normalized trace has operator norm `1` for a nonempty index type. -/
+/-- The normalized trace has operator norm $`1` for a nonempty index type. -/
 theorem opNorm_normalizedTrace [Nonempty n] :
     ‖(normalizedTrace : CStarMatrix n n ℂ →P[ℂ] ℂ).toContinuousLinearMap‖ = 1 := by
   classical
@@ -406,21 +424,22 @@ theorem opNorm_normalizedTrace [Nonempty n] :
   simpa [CStarRing.norm_one] using
     (normalizedTrace : CStarMatrix n n ℂ →P[ℂ] ℂ).toContinuousLinearMap.le_opNorm 1
 
-/-- Left multiplication by an isometry `u⋆u = 1` preserves the normalized 2-norm. -/
+/-- Left multiplication by an isometry {lean}`star u * u = 1` preserves the normalized 2-norm. -/
 theorem normalizedTwoNorm_mul_left_of_star_mul_self [DecidableEq n] {u : CStarMatrix n n ℂ}
     (hu : star u * u = 1) (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm (u * x) = normalizedTwoNorm x := by
   rw [normalizedTwoNorm_def, normalizedTwoNorm_def, star_mul, ← mul_assoc, mul_assoc (star x),
     hu, mul_one]
 
-/-- Right multiplication by a coisometry `uu⋆ = 1` preserves the normalized 2-norm. -/
+/-- Right multiplication by a coisometry $`uu^\star = 1` preserves the normalized 2-norm. -/
 theorem normalizedTwoNorm_mul_right_of_mul_star_self [DecidableEq n] {u : CStarMatrix n n ℂ}
     (hu : u * star u = 1) (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm (x * u) = normalizedTwoNorm x := by
   rw [normalizedTwoNorm_def, normalizedTwoNorm_def, star_mul, ← mul_assoc, mul_assoc (star u),
     normalizedTrace_conj_of_mul_eq_one hu]
 
-/-- Conjugation `x ↦ uxu⋆` by an isometry `u⋆u = 1` preserves the normalized 2-norm. -/
+/-- Conjugation $`x \mapsto uxu^\star` by an isometry {lean}`star u * u = 1` preserves the
+normalized 2-norm. -/
 theorem normalizedTwoNorm_conj_of_star_mul_self [DecidableEq n] {u : CStarMatrix n n ℂ}
     (hu : star u * u = 1) (x : CStarMatrix n n ℂ) :
     normalizedTwoNorm (u * x * star u) = normalizedTwoNorm x := by
@@ -433,8 +452,8 @@ theorem normalizedTwoNorm_unitary_conj [DecidableEq n] {u : CStarMatrix n n ℂ}
     normalizedTwoNorm (u * x * star u) = normalizedTwoNorm x :=
   normalizedTwoNorm_conj_of_star_mul_self (Unitary.star_mul_self_of_mem hu) x
 
-/-- `‖x - cxd‖₂ ≤ ‖x‖(‖c - 1‖₂ + ‖c‖‖d - 1‖₂)`: the estimate behind Brown (2006), proof of
-Lemma 2.7. -/
+/-- $`\|x - cxd\|_2 \le \|x\|(\|c - 1\|_2 + \|c\|\|d - 1\|_2)`: the estimate behind Brown (2006),
+proof of Lemma 2.7. -/
 theorem normalizedTwoNorm_sub_mul_mul_le [DecidableEq n] (x c d : CStarMatrix n n ℂ) :
     normalizedTwoNorm (x - c * x * d) ≤
       ‖x‖ * (normalizedTwoNorm (c - 1) + ‖c‖ * normalizedTwoNorm (d - 1)) := by
@@ -450,8 +469,8 @@ theorem normalizedTwoNorm_sub_mul_mul_le [DecidableEq n] (x c d : CStarMatrix n 
   rw [hdecomp, mul_add]
   exact (normalizedTwoNorm_add_le _ _).trans (add_le_add h1 h2)
 
-/-- `‖x - cxc‖₂ ≤ 2‖x‖‖c - 1‖₂` for a contraction `c`; Brown (2006), proof of Lemma 2.7, applies
-it to a positive contraction. -/
+/-- $`\|x - cxc\|_2 \le 2\|x\|\|c - 1\|_2` for a contraction {lean}`c`; Brown (2006), proof of Lemma
+2.7, applies it to a positive contraction. -/
 theorem normalizedTwoNorm_sub_mul_mul_le_of_norm_le_one [DecidableEq n] (x : CStarMatrix n n ℂ)
     {c : CStarMatrix n n ℂ} (hc : ‖c‖ ≤ 1) :
     normalizedTwoNorm (x - c * x * c) ≤ 2 * ‖x‖ * normalizedTwoNorm (c - 1) := by
@@ -460,8 +479,8 @@ theorem normalizedTwoNorm_sub_mul_mul_le_of_norm_le_one [DecidableEq n] (x : CSt
   gcongr
   exact mul_le_of_le_one_left (normalizedTwoNorm_nonneg _) hc
 
-/-- For `0 ≤ h` with `‖h‖ ≤ 1`, `‖h - 1‖₂² ≤ re tr_k(1 - h²)`, since
-`(1 - h)² = (1 - h²) - 2(h - h²)` and `h² ≤ h`; Brown (2006), proof of Lemma 2.7. -/
+/-- For $`0 \le h` with $`\|h\| \le 1`, $`\|h - 1\|_2^2 \le \operatorname{re} tr_k(1 - h^2)`, since
+$`(1 - h)^2 = (1 - h^2) - 2(h - h^2)` and $`h^2 \le h`; Brown (2006), proof of Lemma 2.7. -/
 theorem normalizedTwoNorm_sub_one_sq_le [DecidableEq n] {h : CStarMatrix n n ℂ} (h0 : 0 ≤ h)
     (h1 : ‖h‖ ≤ 1) : normalizedTwoNorm (h - 1) ^ 2 ≤ (normalizedTrace (1 - h * h)).re := by
   rw [normalizedTwoNorm_sq]
@@ -473,9 +492,9 @@ theorem normalizedTwoNorm_sub_one_sq_le [DecidableEq n] {h : CStarMatrix n n ℂ
   rw [e]
   exact sub_le_self _ (nsmul_nonneg (sub_nonneg.2 hle) 2)
 
-/-- **Close maps have close multiplicativity defects.** If `φ, ψ : A → M_k` are contractive and
-`‖ψ(x) - φ(x)‖₂ ≤ c‖x‖` for every `x`, then
-`‖ψ(ab) - ψ(a)ψ(b)‖₂ ≤ ‖φ(ab) - φ(a)φ(b)‖₂ + 3c‖a‖‖b‖`. -/
+/-- *Close maps have close multiplicativity defects.* If $`\varphi, \psi : A \to M_k` are
+contractive and $`\|\psi(x) - \varphi(x)\|_2 \le c\|x\|` for every $`x`, then
+$`\|\psi(ab) - \psi(a)\psi(b)\|_2 \le \|\varphi(ab) - \varphi(a)\varphi(b)\|_2 + 3c\|a\|\|b\|`. -/
 theorem normalizedTwoNorm_map_mul_sub_le_of_normalizedTwoNorm_sub_le {A : Type*}
     [NonUnitalNormedRing A] {φ ψ : A → CStarMatrix n n ℂ} (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖)
     (hψ : ∀ a, ‖ψ a‖ ≤ ‖a‖) {c : ℝ} (h : ∀ a, normalizedTwoNorm (ψ a - φ a) ≤ c * ‖a‖)
@@ -520,7 +539,7 @@ theorem normalizedTwoNorm_map_mul_sub_le_of_normalizedTwoNorm_sub_le {A : Type*}
         (c * ‖a‖ * ‖b‖ + c * ‖a‖ * ‖b‖) := by gcongr
     _ = normalizedTwoNorm (φ (a * b) - φ a * φ b) + 3 * c * ‖a‖ * ‖b‖ := by ring
 
-/-- `k tr_k(x) = Tr(x)`, also for `k = 0`, where both sides vanish. -/
+/-- $`k tr_k(x) = \operatorname{Tr}(x)`, also for $`k = 0`, where both sides vanish. -/
 theorem card_mul_normalizedTrace (x : CStarMatrix n n ℂ) :
     (Fintype.card n : ℂ) * normalizedTrace x = (ofMatrix.symm x).trace := by
   cases isEmpty_or_nonempty n
@@ -547,16 +566,16 @@ theorem normalizedTrace_reindexₐ_symm (x : CStarMatrix n n ℂ) (e : m ≃ n) 
 
 open scoped CStarAlgebra in
 /-- The normalized trace is invariant under reindexing: its pullback along the reindexing star
-isomorphism of an equivalence `n ≃ m` is the normalized trace on `CStarMatrix n n ℂ`. -/
+isomorphism of an equivalence $`n \simeq m` is the normalized trace on {lean}`CStarMatrix n n ℂ`. -/
 @[simp]
 theorem normalizedTrace_comp_reindexₐ (e : n ≃ m) :
     normalizedTrace.comp (.ofClass (reindexₐ ℂ ℂ e)) = normalizedTrace := by
   ext x
   simp
 
-/-- **The normalized trace along a homomorphism of matrix algebras.** For a linear multiplicative
-map `f : M_k → M_l`, not necessarily unital (for instance the embedding of `M_k` as a corner of
-`M_l`), `tr_l(f x) = tr_l(f 1) tr_k(x)`. -/
+/-- *The normalized trace along a homomorphism of matrix algebras.* For a linear multiplicative
+map $`f : M_k \to M_l`, not necessarily unital (for instance the embedding of $`M_k` as a corner of
+$`M_l`), $`tr_l(f x) = tr_l(f 1) tr_k(x)`. -/
 theorem normalizedTrace_map_eq_mul [DecidableEq m] {F : Type*}
     [FunLike F (CStarMatrix m m ℂ) (CStarMatrix n n ℂ)]
     [NonUnitalAlgHomClass F ℂ (CStarMatrix m m ℂ) (CStarMatrix n n ℂ)] (f : F)
@@ -598,9 +617,9 @@ theorem normalizedTwoNorm_reindexₐ_symm (x : CStarMatrix n n ℂ) (e : m ≃ n
     normalizedTwoNorm ((reindexₐ ℂ ℂ e).symm x) = normalizedTwoNorm x := by
   rw [← reindexₐ_symm, normalizedTwoNorm_reindexₐ]
 
-/-- **Block additivity of the normalized trace**, for a block matrix with diagonal blocks
-`A ∈ M_k` and `D ∈ M_l`: `tr_{k+l} = (k tr_k(A) + l tr_l(D))/(k + l)`; the off-diagonal blocks do
-not contribute. -/
+/-- *Block additivity of the normalized trace*, for a block matrix with diagonal blocks $`A \in M_k`
+and $`D \in M_l`: $`tr_{k+l} = (k tr_k(A) + l tr_l(D))/(k + l)`; the off-diagonal blocks do not
+contribute. -/
 @[simp]
 theorem normalizedTrace_ofMatrix_fromBlocks (A : Matrix n n ℂ) (b : Matrix n m ℂ)
     (c : Matrix m n ℂ) (D : Matrix m m ℂ) :
@@ -612,9 +631,9 @@ theorem normalizedTrace_ofMatrix_fromBlocks (A : Matrix n n ℂ) (b : Matrix n m
     Equiv.symm_apply_apply, Equiv.symm_apply_apply, Equiv.symm_apply_apply,
     Matrix.trace_fromBlocks, Fintype.card_sum, Nat.cast_add, inv_mul_eq_div]
 
-/-- **Block additivity of the normalized trace.** For the block matrix with diagonal blocks
-`x ∈ M_k` and `y ∈ M_l`, `tr_{k+l} = (k tr_k(x) + l tr_l(y))/(k + l)`; the off-diagonal blocks do
-not contribute. -/
+/-- *Block additivity of the normalized trace.* For the block matrix with diagonal blocks
+$`x \in M_k` and $`y \in M_l`, $`tr_{k+l} = (k tr_k(x) + l tr_l(y))/(k + l)`; the off-diagonal
+blocks do not contribute. -/
 theorem normalizedTrace_fromBlocks (x : CStarMatrix n n ℂ) (b : Matrix n m ℂ) (c : Matrix m n ℂ)
     (y : CStarMatrix m m ℂ) :
     normalizedTrace (ofMatrix (Matrix.fromBlocks (ofMatrix.symm x) b c (ofMatrix.symm y))) =
@@ -622,8 +641,8 @@ theorem normalizedTrace_fromBlocks (x : CStarMatrix n n ℂ) (b : Matrix n m ℂ
         (Fintype.card n + Fintype.card m) := by
   rw [normalizedTrace_ofMatrix_fromBlocks, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **Block additivity of the normalized 2-norm**, for the block-diagonal matrix `A ⊕ D` with
-`A ∈ M_k` and `D ∈ M_l`: `‖A ⊕ D‖₂² = (k‖A‖₂² + l‖D‖₂²)/(k + l)`. -/
+/-- *Block additivity of the normalized 2-norm*, for the block-diagonal matrix $`A \oplus D` with
+$`A \in M_k` and $`D \in M_l`: $`\|A \oplus D\|_2^2 = (k\|A\|_2^2 + l\|D\|_2^2)/(k + l)`. -/
 @[simp]
 theorem normalizedTwoNorm_ofMatrix_fromBlocks_sq (A : Matrix n n ℂ) (D : Matrix m m ℂ) :
     normalizedTwoNorm (ofMatrix (Matrix.fromBlocks A 0 0 D)) ^ 2 =
@@ -639,16 +658,16 @@ theorem normalizedTwoNorm_ofMatrix_fromBlocks_sq (A : Matrix n n ℂ) (D : Matri
     normalizedTrace_star_mul_self]
   norm_cast
 
-/-- **Block additivity of the normalized 2-norm.** For the block-diagonal matrix `x ⊕ y` with
-`x ∈ M_k` and `y ∈ M_l`, `‖x ⊕ y‖₂² = (k‖x‖₂² + l‖y‖₂²)/(k + l)`. -/
+/-- *Block additivity of the normalized 2-norm.* For the block-diagonal matrix $`x \oplus y` with
+$`x \in M_k` and $`y \in M_l`, $`\|x \oplus y\|_2^2 = (k\|x\|_2^2 + l\|y\|_2^2)/(k + l)`. -/
 theorem normalizedTwoNorm_fromBlocks_sq (x : CStarMatrix n n ℂ) (y : CStarMatrix m m ℂ) :
     normalizedTwoNorm (ofMatrix (Matrix.fromBlocks (ofMatrix.symm x) 0 0 (ofMatrix.symm y))) ^ 2 =
       (Fintype.card n * normalizedTwoNorm x ^ 2 + Fintype.card m * normalizedTwoNorm y ^ 2) /
         (Fintype.card n + Fintype.card m) := by
   rw [normalizedTwoNorm_ofMatrix_fromBlocks_sq, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **Tensor multiplicativity of the normalized trace**, for matrices `A ∈ M_k` and `B ∈ M_l`:
-`tr_{kl}(A ⊗ B) = tr_k(A) tr_l(B)`. -/
+/-- *Tensor multiplicativity of the normalized trace*, for matrices $`A \in M_k` and $`B \in M_l`:
+$`tr_{kl}(A \otimes B) = tr_k(A) tr_l(B)`. -/
 @[simp]
 theorem normalizedTrace_ofMatrix_kronecker (A : Matrix n n ℂ) (B : Matrix m m ℂ) :
     normalizedTrace (ofMatrix (A ⊗ₖ B)) =
@@ -658,15 +677,15 @@ theorem normalizedTrace_ofMatrix_kronecker (A : Matrix n n ℂ) (B : Matrix m m 
   push_cast
   ring
 
-/-- **Tensor multiplicativity of the normalized trace.** For the Kronecker product of `x ∈ M_k`
-and `y ∈ M_l`, `tr_{kl}(x ⊗ y) = tr_k(x) tr_l(y)`. -/
+/-- *Tensor multiplicativity of the normalized trace.* For the Kronecker product of $`x \in M_k`
+and $`y \in M_l`, $`tr_{kl}(x \otimes y) = tr_k(x) tr_l(y)`. -/
 theorem normalizedTrace_kronecker (x : CStarMatrix n n ℂ) (y : CStarMatrix m m ℂ) :
     normalizedTrace (ofMatrix (ofMatrix.symm x ⊗ₖ ofMatrix.symm y)) =
       normalizedTrace x * normalizedTrace y := by
   rw [normalizedTrace_ofMatrix_kronecker, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **Tensor multiplicativity of the normalized 2-norm**, for matrices `A ∈ M_k` and `B ∈ M_l`:
-`‖A ⊗ B‖₂ = ‖A‖₂‖B‖₂`. -/
+/-- *Tensor multiplicativity of the normalized 2-norm*, for matrices $`A \in M_k` and $`B \in M_l`:
+$`\|A \otimes B\|_2 = \|A\|_2\|B\|_2`. -/
 @[simp]
 theorem normalizedTwoNorm_ofMatrix_kronecker (A : Matrix n n ℂ) (B : Matrix m m ℂ) :
     normalizedTwoNorm (ofMatrix (A ⊗ₖ B)) =
@@ -682,8 +701,8 @@ theorem normalizedTwoNorm_ofMatrix_kronecker (A : Matrix n n ℂ) (B : Matrix m 
     normalizedTrace_star_mul_self]
   norm_cast
 
-/-- **Tensor multiplicativity of the normalized 2-norm.** For the Kronecker product of `x ∈ M_k`
-and `y ∈ M_l`, `‖x ⊗ y‖₂ = ‖x‖₂‖y‖₂`. -/
+/-- *Tensor multiplicativity of the normalized 2-norm.* For the Kronecker product of $`x \in M_k`
+and $`y \in M_l`, $`\|x \otimes y\|_2 = \|x\|_2\|y\|_2`. -/
 theorem normalizedTwoNorm_kronecker (x : CStarMatrix n n ℂ) (y : CStarMatrix m m ℂ) :
     normalizedTwoNorm (ofMatrix (ofMatrix.symm x ⊗ₖ ofMatrix.symm y)) =
       normalizedTwoNorm x * normalizedTwoNorm y := by
@@ -699,8 +718,8 @@ section BlockDiagonal
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → Type*} [∀ i, Fintype (n i)]
 
-/-- The normalized trace of a block-diagonal matrix weights the normalized trace of the block `i`
-by `|n i| / |Σ i, n i|`. -/
+/-- The normalized trace of a block-diagonal matrix weights the normalized trace of the block $`i`
+by $`|n i| / |\Sigma i, n i|`. -/
 @[simp]
 theorem normalizedTrace_blockDiagonal' (x : ∀ i, CStarMatrix (n i) (n i) ℂ) :
     normalizedTrace (ofMatrix (Matrix.blockDiagonal' fun i => ofMatrix.symm (x i))) =
@@ -713,8 +732,8 @@ theorem normalizedTrace_blockDiagonal' (x : ∀ i, CStarMatrix (n i) (n i) ℂ) 
     simp [Matrix.trace]
   · field_simp
 
-/-- The normalized trace of the corner embedding at `i` is that of the block, weighted by
-`|n i| / |Σ i, n i|`. -/
+/-- The normalized trace of the corner embedding at {lean}`i` is that of the block, weighted by
+$`|n i| / |\Sigma i, n i|`. -/
 @[simp]
 theorem normalizedTrace_blockDiagonalSingle (i : ι) (x : CStarMatrix (n i) (n i) ℂ) :
     normalizedTrace (blockDiagonalSingle ℂ ℂ i x) =
@@ -724,8 +743,8 @@ theorem normalizedTrace_blockDiagonalSingle (i : ι) (x : CStarMatrix (n i) (n i
     Fintype.sum_eq_single i (fun j hj => by simp [hj]), Pi.single_eq_same] at h
   exact h
 
-/-- **Block additivity of the normalized 2-norm** for a block-diagonal matrix:
-`‖diag(x_i)‖₂² = Σᵢ (|n i| / |Σ i, n i|) ‖x_i‖₂²`. -/
+/-- *Block additivity of the normalized 2-norm* for a block-diagonal matrix:
+$`\|\operatorname{diag}(x_i)\|_2^2 = \sum_i (|n(i)| / |\Sigma i, n(i)|) \|x_i\|_2^2`. -/
 theorem normalizedTwoNorm_blockDiagonal'_sq (x : ∀ i, CStarMatrix (n i) (n i) ℂ) :
     normalizedTwoNorm (ofMatrix (Matrix.blockDiagonal' fun i => ofMatrix.symm (x i))) ^ 2 =
       ∑ i, (Fintype.card (n i) / Fintype.card (Σ i, n i) : ℝ) * normalizedTwoNorm (x i) ^ 2 := by
@@ -739,8 +758,9 @@ theorem normalizedTwoNorm_blockDiagonal'_sq (x : ∀ i, CStarMatrix (n i) (n i) 
   rw [normalizedTrace_star_mul_self, ← Complex.ofReal_natCast, ← Complex.ofReal_natCast,
     ← Complex.ofReal_div, ← Complex.ofReal_mul, Complex.ofReal_re]
 
-/-- A block-diagonal matrix whose blocks all have normalized 2-norm at most `c` has normalized
-2-norm at most `c`: `‖diag(x_i)‖₂²` is a weighted average of the `‖x_i‖₂²`. -/
+/-- A block-diagonal matrix whose blocks all have normalized 2-norm at most {lean}`c` has normalized
+2-norm at most {lean}`c`: $`\|\operatorname{diag}(x_i)\|_2^2` is a weighted average of the
+$`\|x_i\|_2^2`. -/
 theorem normalizedTwoNorm_blockDiagonal'_le {x : ∀ i, CStarMatrix (n i) (n i) ℂ} {c : ℝ}
     (hc : 0 ≤ c) (h : ∀ i, normalizedTwoNorm (x i) ≤ c) :
     normalizedTwoNorm (ofMatrix (Matrix.blockDiagonal' fun i => ofMatrix.symm (x i))) ≤ c := by

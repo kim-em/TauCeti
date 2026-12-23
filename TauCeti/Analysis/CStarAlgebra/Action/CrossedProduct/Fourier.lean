@@ -12,11 +12,14 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import Mathlib.Analysis.Normed.Operator.Extend
 
+set_option doc.verso true
+
 /-!
 # Fourier coefficients of discrete regular crossed products
 
-For a faithful representation `ρ`, coefficient evaluation extends to a contractive linear
-map `fourierCoeff` from the concrete regular crossed product to `A`. The coefficients
+For a faithful representation $`\rho`, coefficient evaluation extends to a contractive linear
+map {forward}`TauCeti.CStarAction.RegularCrossedProduct.fourierCoeff` from the concrete regular
+crossed product to $`A`. The coefficients
 recover all operator matrix entries and therefore determine an element uniquely. The
 construction uses counting measure on an arbitrary discrete group, including uncountable
 groups, and permits nonunital coefficients and degenerate faithful representations.
@@ -24,8 +27,9 @@ groups, and permits nonunital coefficients and degenerate faithful representatio
 This supplies the coefficient maps independently of representation-independence of the
 regular norm. The coefficient at the identity is not yet bundled as a conditional expectation.
 
-The construction follows Dana Williams, *Crossed Products of C*-Algebras*, Chapter 7,
-using `RegularCrossedProduct.of` and `LinearMap.extendOfNorm`.
+The construction follows Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 7,
+using {name (full := TauCeti.CStarAction.RegularCrossedProduct.of)}`RegularCrossedProduct.of` and
+{name}`LinearMap.extendOfNorm`.
 -/
 
 public section
@@ -54,8 +58,8 @@ private theorem norm_coefficientEval_le (hρ : Function.Injective ρ) (g : G)
   exact (CovariantRepresentation.norm_apply_le_norm_integratedOperator_regular
     α ρ hρ f.ofConv g).trans_eq (norm_of α ρ Measure.count f).symm
 
-/-- The Fourier coefficient at `g`, extending `f ↦ f g` continuously from compactly supported
-coefficients to the concrete regular crossed product. -/
+/-- The Fourier coefficient at {lean}`g`, extending $`f \mapsto f g` continuously from compactly
+supported coefficients to the concrete regular crossed product. -/
 def fourierCoeff (_hρ : Function.Injective ρ) (g : G) :
     regularAlgebra α ρ Measure.count →L[ℂ] A :=
   (coefficientEval α g).extendOfNorm (Eₗ := regularAlgebra α ρ Measure.count)

@@ -10,37 +10,42 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.Algebra.Star.Unitary
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Analysis.Normed.Operator.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit and unitary norms in C⋆-rings
 
 In a C⋆-ring, left and right multiplication by a unitary element preserve the norm
-(`CStarRing.norm_coe_unitary_mul`, `CStarRing.norm_mul_coe_unitary`), so unitary conjugation
-`x ↦ u * x * star u` preserves norms and norms of differences (`CStarRing.norm_unitary_conj`,
-`CStarRing.norm_unitary_conj_sub`).
+({name}`CStarRing.norm_coe_unitary_mul`, {name}`CStarRing.norm_mul_coe_unitary`), so unitary
+conjugation $`x \mapsto u \cdot x \cdot \operatorname{star}(u)` preserves norms and norms of
+differences ({forward}`CStarRing.norm_unitary_conj`, {forward}`CStarRing.norm_unitary_conj_sub`).
 
-That every unitary element has norm at most one, and that the unitary group of a proper C⋆-ring
-is compact, are Mathlib's `CStarRing.norm_le_one_of_mem_unitary` and `isCompact_unitary`.
+That every unitary element has norm at most one, and that the unitary group of a proper C⋆-ring is
+compact, are Mathlib's {name}`CStarRing.norm_le_one_of_mem_unitary` and {name}`isCompact_unitary`.
 
 ## Main results
 
-* `IsStarProjection.norm_eq_one`: a nonzero star projection of a C⋆-ring has norm `1`.
-* `CStarRing.norm_one_le`: `‖1‖ ≤ 1` in any unital C⋆-ring, including the trivial one, where
-  Mathlib's `CStarRing.norm_one` (which needs `Nontrivial`) does not apply.
-* `CStarRing.norm_unitary_conj`: unitary conjugation preserves the norm in a C⋆-ring.
-* `CStarRing.norm_unitary_conj_sub`: unitary conjugation preserves the norm of a difference in a
-  C⋆-ring.
-* `CStarRing.norm_average_unitary_conj_le`: an average of unitary conjugates is a contraction.
-* `CStarRing.norm_inv_norm_sq_smul_star_mul_self`: normalizing `x⋆ x` by `‖x‖ ^ 2` gives an
-  element of norm `1`.
-* `CStarRing.norm_self_mul_star_mul_self`: `‖a * star a * a‖ = ‖a‖ ^ 3` in a C⋆-ring.
-* `ContinuousLinearMap.opNorm_mulLeftRight_apply_apply_self`: the operator norm of
-  `E ↦ a * E * a` is `‖a‖ ^ 2` in a C⋆-ring.
+* {forward}`IsStarProjection.norm_eq_one`: a nonzero star projection of a C⋆-ring has norm $`1`.
+* {forward}`CStarRing.norm_one_le`: $`\|1\| \le 1` in any unital C⋆-ring, including the trivial one,
+  where Mathlib's {name}`CStarRing.norm_one` (which needs {name}`Nontrivial`) does not apply.
+* {forward}`CStarRing.norm_unitary_conj`: unitary conjugation preserves the norm in a C⋆-ring.
+* {forward}`CStarRing.norm_unitary_conj_sub`: unitary conjugation preserves the norm of a difference
+  in a C⋆-ring.
+* {forward}`CStarRing.norm_average_unitary_conj_le`: an average of unitary conjugates is a
+  contraction.
+* {forward}`CStarRing.norm_inv_norm_sq_smul_star_mul_self`: normalizing $`x^\star x` by $`\|x\|^2`
+  gives an element of norm $`1`.
+* {forward}`CStarRing.norm_self_mul_star_mul_self`:
+  $`\|a \cdot \operatorname{star}(a) \cdot a\| = \|a\|^3` in a C⋆-ring.
+* {forward}`ContinuousLinearMap.opNorm_mulLeftRight_apply_apply_self`: the operator norm of
+  $`E \mapsto a \cdot E \cdot a` is $`\|a\|^2` in a C⋆-ring.
 -/
 
 public section
 
-/-- A nonzero star projection of a C⋆-ring has norm `1`: `‖e‖ = ‖e⋆ e‖ = ‖e‖ ^ 2`. -/
+/-- A nonzero star projection of a C⋆-ring has norm $`1`: $`\|e\| = \|e^\star e\| = \|e\|^2`. -/
 theorem IsStarProjection.norm_eq_one {E : Type*} [NonUnitalNormedRing E] [StarRing E]
     [CStarRing E] {e : E} (he : IsStarProjection e) (h : e ≠ 0) : ‖e‖ = 1 := by
   have h' : ‖e‖ * ‖e‖ = ‖e‖ := by
@@ -51,7 +56,8 @@ namespace CStarRing
 
 variable {E : Type*} [NormedRing E] [StarRing E] [CStarRing E]
 
-/-- The unit of a C⋆-ring has norm at most `1`; it is `0` in the trivial ring and `1` otherwise. -/
+/-- The unit of a C⋆-ring has norm at most $`1`; it is $`0` in the trivial ring and $`1` otherwise.
+-/
 theorem norm_one_le : ‖(1 : E)‖ ≤ 1 := by
   rcases subsingleton_or_nontrivial E with hE | hE
   · simp [Subsingleton.elim (1 : E) 0]
@@ -69,7 +75,8 @@ theorem norm_unitary_conj_sub (u : unitary E) (x y : E) :
     ‖(u : E) * x * star (u : E) - (u : E) * y * star (u : E)‖ = ‖x - y‖ := by
   rw [← sub_mul, ← mul_sub, norm_unitary_conj]
 
-/-- In a C⋆-ring, an average of unitary conjugates is a contraction: it has norm at most `‖x‖`. -/
+/-- In a C⋆-ring, an average of unitary conjugates is a contraction: it has norm at most $`\|x\|`.
+-/
 theorem norm_average_unitary_conj_le {𝕜 ι : Type*} [RCLike 𝕜] [NormedAlgebra 𝕜 E] (x : E)
     (U : ι → unitary E) (s : Finset ι) :
     ‖(s.card : 𝕜)⁻¹ • ∑ i ∈ s, (U i : E) * x * star (U i : E)‖ ≤ ‖x‖ := by
@@ -81,12 +88,12 @@ theorem norm_average_unitary_conj_le {𝕜 ι : Type*} [RCLike 𝕜] [NormedAlge
       ≤ ∑ i ∈ s, ‖(U i : E) * x * star (U i : E)‖ := norm_sum_le _ _
     _ = s.card * ‖x‖ := by simp only [norm_unitary_conj, Finset.sum_const, nsmul_eq_mul]
 
-/-- Normalizing `x⋆ x` by `‖x‖ ^ 2` gives an element of norm `1`. -/
+/-- Normalizing $`x^\star x` by $`\|x\|^2` gives an element of norm $`1`. -/
 theorem norm_inv_norm_sq_smul_star_mul_self [NormedSpace ℝ E] {x : E} (hx : x ≠ 0) :
     ‖(‖x‖ ^ 2)⁻¹ • (star x * x)‖ = 1 := by
   simp [norm_smul, norm_star_mul_self, ← sq, hx]
 
-/-- In a C⋆-ring, `‖a * star a * a‖ = ‖a‖ ^ 3`. -/
+/-- In a C⋆-ring, {lean}`‖a * star a * a‖ = ‖a‖ ^ 3`. -/
 theorem norm_self_mul_star_mul_self {R : Type*} [NonUnitalNormedRing R] [StarRing R]
     [CStarRing R] (a : R) : ‖a * star a * a‖ = ‖a‖ ^ 3 := by
   refine le_antisymm ?_ ?_
@@ -104,7 +111,7 @@ theorem norm_self_mul_star_mul_self {R : Type*} [NonUnitalNormedRing R] [StarRin
     _ = ‖a * star a * a‖ * ‖a‖ := by rw [norm_star]
 
 open ContinuousLinearMap in
-/-- In a C⋆-ring, the operator norm of `E ↦ a * E * a` is `‖a‖ ^ 2`. -/
+/-- In a C⋆-ring, the operator norm of $`E \mapsto a \cdot E \cdot a` is $`\|a\|^2`. -/
 theorem _root_.ContinuousLinearMap.opNorm_mulLeftRight_apply_apply_self {R : Type*}
     [NonUnitalNormedRing R] [StarRing R] [CStarRing R] (𝕜 : Type*) [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 R] [IsScalarTower 𝕜 R R] [SMulCommClass 𝕜 R R] (a : R) :

@@ -11,62 +11,69 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.FullSeminorm
 public import TauCeti.Analysis.CStarAlgebra.Completion
 import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Nondegenerate
 import TauCeti.Analysis.Normed.Group.NearbyNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full crossed product of a C⋆-dynamical system
 
-Let `α` be a point-norm continuous action of a locally compact group `G : Type u` on a possibly
-nonunital C⋆-algebra `A : Type v`, and let `μ` be a left Haar measure on `G`. The *full crossed
-product* `A ⋊_α G` is the completion of the twisted convolution algebra `C_c(G, A)` in the full
-C⋆-seminorm `‖f‖ᵤ = sup ‖(π ⋊ U)(f)‖`, the supremum over covariant representations `(π, U)` on
-Hilbert spaces in the universe `max u v`.
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` in universe $`u` on
+a possibly nonunital C⋆-algebra $`A` in universe $`v`, and let $`\mu` be a left Haar measure on
+$`G`. The _full crossed product_ $`A \rtimes_\alpha G` is the completion of the twisted convolution
+algebra $`C_c(G, A)` in the full C⋆-seminorm $`\|f\|_u = \sup \|(\pi \rtimes U)(f)\|`, the supremum
+over covariant representations $`(\pi, U)` on Hilbert spaces in the universe $`\max(u, v)`.
 
-The twisted convolution algebra already carries its L¹ norm, so the full seminorm lives on the
-type synonym `FullConvolutionAlgebra α μ`. Since the full seminorm is a submultiplicative,
-star-invariant seminorm satisfying the C⋆-identity, the completion
-`FullCrossedProduct α μ` is a nonunital C⋆-algebra. The canonical ⋆-homomorphism
-`FullCrossedProduct.of` from the twisted convolution algebra has dense range, and
-`‖of f‖ = ‖f‖ᵤ`. It is injective whenever `A` has a faithful representation and `μ` is inner
-regular for compact sets on sets of finite measure
-(`μ.InnerRegularCompactLTTop`).
+The twisted convolution algebra already carries its L¹ norm, so the full seminorm lives on the type
+synonym {forward}`TauCeti.CStarAction.FullConvolutionAlgebra`. Since the full
+seminorm is a submultiplicative, star-invariant seminorm satisfying the C⋆-identity, the completion
+{forward}`TauCeti.CStarAction.FullCrossedProduct` is a nonunital C⋆-algebra. The
+canonical ⋆-homomorphism {forward}`TauCeti.CStarAction.FullCrossedProduct.of` from the twisted
+convolution algebra has dense range, and $`\|\operatorname{of}(f)\| = \|f\|_u`. It is injective
+whenever $`A` has a faithful representation and $`\mu` is inner regular for compact sets on sets of
+finite measure ($`\mu` satisfies
+{name (full := MeasureTheory.Measure.InnerRegularCompactLTTop)}`Measure.InnerRegularCompactLTTop`).
 
-Every integrated form `π ⋊ U` of a covariant representation, on a Hilbert space in any universe,
-extends uniquely to a ⋆-homomorphism `CovariantRepresentation.integratedFull` on the full crossed
-product. The norm of `A ⋊_α G` is the supremum of the norms of these extensions,
-`FullCrossedProduct.norm_le_iff`. No unit, separability, σ-finiteness or nondegeneracy is
-assumed.
+Every integrated form $`\pi \rtimes U` of a covariant representation, on a Hilbert space in any
+universe, extends uniquely to a ⋆-homomorphism
+{forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull` on the full crossed product.
+The norm of $`A \rtimes_\alpha G` is the supremum of the norms of these extensions,
+{forward}`TauCeti.CStarAction.FullCrossedProduct.norm_le_iff`. No unit, separability, σ-finiteness
+or nondegeneracy is assumed.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.FullConvolutionAlgebra`: the twisted convolution algebra with the full
-  C⋆-seminorm.
-* `TauCeti.CStarAction.FullCrossedProduct`: the full crossed product `A ⋊_α G`, a nonunital
-  C⋆-algebra.
-* `TauCeti.CStarAction.FullCrossedProduct.of`: the canonical ⋆-homomorphism from the twisted
-  convolution algebra, with dense range.
-* `TauCeti.CStarAction.FullCrossedProduct.lift`: extension of a ⋆-homomorphism bounded by the
-  full seminorm to the full crossed product.
-* `TauCeti.CStarAction.CovariantRepresentation.integratedFull`: the extension of the integrated
-  form of a covariant representation to the full crossed product.
+* {forward}`TauCeti.CStarAction.FullConvolutionAlgebra`: the twisted convolution algebra with the
+  full C⋆-seminorm.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct`: the full crossed product $`A \rtimes_\alpha G`,
+  a nonunital C⋆-algebra.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.of`: the canonical ⋆-homomorphism from the
+  twisted convolution algebra, with dense range.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.lift`: extension of a ⋆-homomorphism bounded by
+  the full seminorm to the full crossed product.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull`: the extension of the
+  integrated form of a covariant representation to the full crossed product.
 
 ## Main statements
 
-* `TauCeti.CStarAction.FullCrossedProduct.norm_of`: `‖of f‖ = ‖f‖ᵤ`.
-* `TauCeti.CStarAction.FullCrossedProduct.of_injective`: given a faithful representation of `A`
-  and `μ.InnerRegularCompactLTTop`, the canonical map is injective.
-* `TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext`: ⋆-homomorphisms out of the full
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.norm_of`: $`\|\operatorname{of}(f)\| = \|f\|_u`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.of_injective`: given a faithful representation of
+  $`A` and
+  {name (full := MeasureTheory.Measure.InnerRegularCompactLTTop)}`Measure.InnerRegularCompactLTTop`
+  for $`\mu`, the canonical map is injective.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.starAlgHom_ext`: ⋆-homomorphisms out of the full
   crossed product are determined on the twisted convolution algebra.
-* `TauCeti.CStarAction.FullCrossedProduct.norm_le_iff`: the norm of the full crossed product is
-  the least bound for the integrated forms of covariant representations.
-* `TauCeti.CStarAction.FullCrossedProduct.of_eq_of_iff`: two elements of the twisted convolution
-  algebra have the same image in the full crossed product exactly when all their integrated forms
-  agree.
-* `TauCeti.CStarAction.CovariantRepresentation.integratedFull_eq_zero_iff`: an extended integrated
-  form vanishes precisely when its coefficient representation is zero.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.norm_le_iff`: the norm of the full crossed
+  product is the least bound for the integrated forms of covariant representations.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.of_eq_of_iff`: two elements of the twisted
+  convolution algebra have the same image in the full crossed product exactly when all their
+  integrated forms agree.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull_eq_zero_iff`: an extended
+  integrated form vanishes precisely when its coefficient representation is zero.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2 (the universal norm and the full
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2 (the universal norm and the full
   crossed product).
 -/
 
@@ -84,10 +91,10 @@ variable {G : Type u} {A : Type v} [Group G] [TopologicalSpace G] [MeasurableSpa
   [NonUnitalCStarAlgebra A] {α : CStarAction G A} {μ : Measure G}
 
 variable (α μ) in
-/-- The twisted convolution algebra `C_c(G, A)` of `(A, G, α)`, with the full C⋆-seminorm
-`ConvolutionAlgebra.fullSeminorm α μ` in place of the L¹ norm. Its completion is the full crossed
-product `FullCrossedProduct α μ`. Use `FullConvolutionAlgebra.toFull` and
-`FullConvolutionAlgebra.ofFull` to pass to and from `ConvolutionAlgebra α μ`. -/
+/-- The twisted convolution algebra $`C_c(G, A)` of $`(A, G, \alpha)`, with the full C⋆-seminorm
+{name}`ConvolutionAlgebra.fullSeminorm` in place of the L¹ norm. Its completion is the full crossed
+product {forward}`FullCrossedProduct`. Use {forward}`FullConvolutionAlgebra.toFull` and
+{forward}`FullConvolutionAlgebra.ofFull` to pass to and from {lean}`ConvolutionAlgebra α μ`. -/
 @[expose] def FullConvolutionAlgebra : Type (max u v) :=
   ConvolutionAlgebra α μ
 
@@ -197,7 +204,7 @@ theorem ofFull_star (f : FullConvolutionAlgebra α μ) : ofFull (star f) = star 
   (rfl)
 
 variable (α μ) in
-/-- `FullConvolutionAlgebra.toFull` as an isomorphism of ⋆-algebras. -/
+/-- {name}`FullConvolutionAlgebra.toFull` as an isomorphism of ⋆-algebras. -/
 def toFullStarAlgEquiv : ConvolutionAlgebra α μ ≃⋆ₐ[ℂ] FullConvolutionAlgebra α μ where
   __ := toFull
   map_mul' _ _ := (rfl)
@@ -264,9 +271,11 @@ open FullConvolutionAlgebra
 variable [IsTopologicalGroup G] [LocallyCompactSpace G] [BorelSpace G] [μ.IsHaarMeasure]
 
 variable (α μ) in
-/-- The full crossed product `A ⋊_α G` of the C⋆-dynamical system `(A, G, α)`: the completion of
-the twisted convolution algebra in the full C⋆-seminorm. It is a nonunital C⋆-algebra, and
-the canonical map `FullCrossedProduct.of` from the twisted convolution algebra has dense range. -/
+/-- The full crossed product $`A \rtimes_\alpha G` of the C⋆-dynamical system $`(A, G, \alpha)`: the
+completion of the twisted convolution algebra in the full C⋆-seminorm. It is a nonunital C⋆-algebra,
+and the canonical map {forward}`FullCrossedProduct.of` from the twisted convolution algebra has
+dense range.
+-/
 @[expose] def FullCrossedProduct : Type (max u v) :=
   Completion (FullConvolutionAlgebra α μ)
 
@@ -286,20 +295,22 @@ product. -/
 def of : ConvolutionAlgebra α μ →⋆ₙₐ[ℂ] FullCrossedProduct α μ :=
   (Completion.coeNonUnitalStarAlgHom ℂ).comp (toFullStarAlgEquiv α μ).toNonUnitalStarAlgHom
 
-/-- The image of `f` under the completion map of `FullConvolutionAlgebra α μ` is `of α μ f`. -/
+/-- The image of {lean}`f` under the completion map of {lean}`FullConvolutionAlgebra α μ` is
+{lean}`of α μ f`. -/
 @[simp]
 theorem coe_toFull_eq_of (f : ConvolutionAlgebra α μ) :
     ((toFull f : Completion (FullConvolutionAlgebra α μ)) : FullCrossedProduct α μ) = of α μ f :=
   (congrFun (Completion.coe_coeNonUnitalStarAlgHom ℂ) (toFull f)).symm
 
-/-- The norm of the image of `f` in the full crossed product is its full seminorm `‖f‖ᵤ`. -/
+/-- The norm of the image of {lean}`f` in the full crossed product is its full seminorm $`\|f\|_u`.
+-/
 @[simp]
 theorem norm_of (f : ConvolutionAlgebra α μ) :
     ‖of α μ f‖ = ConvolutionAlgebra.fullSeminorm α μ f := by
   rw [← coe_toFull_eq_of]
   exact Completion.norm_coe (toFull f)
 
-/-- The image of `f` in the full crossed product has norm at most its L¹ norm. -/
+/-- The image of {lean}`f` in the full crossed product has norm at most its L¹ norm. -/
 theorem norm_of_le (f : ConvolutionAlgebra α μ) : ‖of α μ f‖ ≤ ‖f‖ :=
   (norm_of f).trans_le (ConvolutionAlgebra.fullSeminorm_le_norm f)
 
@@ -315,8 +326,8 @@ theorem denseRange_of : DenseRange (of α μ) := by
     funext fun f ↦ (coe_toFull_eq_of f).symm]
   exact Completion.denseRange_coe.comp toFull.surjective.denseRange (Completion.continuous_coe _)
 
-/-- Compactly supported continuous functions `C_c(G, A)` map densely into
-`FullCrossedProduct α μ`. -/
+/-- Compactly supported continuous functions $`C_c(G, A)` map densely into
+{lean}`FullCrossedProduct α μ`. -/
 theorem denseRange_of_comp_toConv :
     DenseRange ((of α μ) ∘ ConvolutionAlgebra.toConv) := by
   rw [DenseRange, (Function.RightInverse.surjective ConvolutionAlgebra.toConv_ofConv).range_comp]
@@ -329,9 +340,9 @@ theorem induction_on {p : FullCrossedProduct α μ → Prop} (x : FullCrossedPro
     (hp : IsClosed {x | p x}) (ih : ∀ f, p (of α μ f)) : p x :=
   Completion.induction_on (p := p) x hp fun f => coe_toFull_eq_of (ofFull f) ▸ ih (ofFull f)
 
-/-- If `A` has a faithful representation on a Hilbert space `H` and `μ` is inner regular for compact
-sets on sets of finite measure, the canonical map from the twisted convolution algebra into the full
-crossed product is injective. -/
+/-- If {lean}`A` has a faithful representation on a Hilbert space {lean}`H` and {lean}`μ` is inner
+regular for compact sets on sets of finite measure, the canonical map from the twisted convolution
+algebra into the full crossed product is injective. -/
 theorem of_injective [μ.InnerRegularCompactLTTop] {H : Type w} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)}
     (hρ : Function.Injective ρ) : Function.Injective (of α μ) :=
@@ -361,8 +372,8 @@ variable {D : Type*} [NonUnitalCStarAlgebra D]
   (hρ : ∀ f, ‖ρ f‖ ≤ ConvolutionAlgebra.fullSeminorm α μ f)
 
 /-- Extend a ⋆-homomorphism bounded by the full seminorm to the full crossed product.
-Its values on compactly supported coefficients are given by `lift_of`, and these determine
-it uniquely by `starAlgHom_ext`. -/
+Its values on compactly supported coefficients are given by {forward}`lift_of`, and these determine
+it uniquely by {name}`starAlgHom_ext`. -/
 def lift : FullCrossedProduct α μ →⋆ₙₐ[ℂ] D :=
   (ρ.comp (toFullStarAlgEquiv α μ).symm.toNonUnitalStarAlgHom).fromCompletion <|
     AddMonoidHomClass.continuous_of_bound _ 1 fun f => by simpa [norm_def] using hρ (ofFull f)
@@ -389,8 +400,8 @@ variable {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [CompleteSpace H] (P : CovariantRepresentation α H)
 
 variable (μ) in
-/-- The integrated form `π ⋊ U` of a covariant representation on a Hilbert space in any universe,
-extended by continuity to a ⋆-homomorphism on the full crossed product. -/
+/-- The integrated form $`\pi \rtimes U` of a covariant representation on a Hilbert space in any
+universe, extended by continuity to a ⋆-homomorphism on the full crossed product. -/
 def integratedFull : FullCrossedProduct α μ →⋆ₙₐ[ℂ] (H →L[ℂ] H) :=
   lift (P.integratedStarAlgHom μ)
     (ConvolutionAlgebra.norm_integratedStarAlgHom_le_fullSeminorm P)
@@ -402,7 +413,7 @@ theorem integratedFull_of (f : ConvolutionAlgebra α μ) :
   lift_of _ _ f
 
 /-- The vector formula for the extended integrated form on the twisted convolution algebra:
-`(π ⋊ U)(f) ξ = ∫ π(f(s)) U_s ξ dμ(s)`. -/
+$`(\pi \rtimes U)(f)\xi = \int \pi(f(s)) U_s \xi \, d\mu(s)`. -/
 theorem integratedFull_of_apply (f : ConvolutionAlgebra α μ) (ξ : H) :
     P.integratedFull μ (of α μ f) ξ = ∫ s, P.coefficient (f.ofConv s) (P.group s ξ) ∂μ := by
   rw [integratedFull_of, integratedStarAlgHom_apply, integratedOperator_apply]
@@ -429,7 +440,7 @@ end CovariantRepresentation
 namespace FullCrossedProduct
 
 /-- The norm of the full crossed product is the least bound for the extended
-integrated forms of covariant representations on Hilbert spaces in the universe `max u v`. -/
+integrated forms of covariant representations on Hilbert spaces in the universe $`\max(u, v)`. -/
 theorem norm_le_iff {x : FullCrossedProduct α μ} {c : ℝ} :
     ‖x‖ ≤ c ↔
       ∀ (H : Type (max u v)) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -450,7 +461,7 @@ theorem norm_le_iff {x : FullCrossedProduct α μ} {c : ℝ} :
 
 /-- Two elements of the twisted convolution algebra have the same image in the full crossed
 product exactly when their integrated forms agree for every covariant representation on a
-Hilbert space in the universe `max u v`. -/
+Hilbert space in the universe $`\max(u, v)`. -/
 theorem of_eq_of_iff {f g : ConvolutionAlgebra α μ} :
     of α μ f = of α μ g ↔
       ∀ (H : Type (max u v)) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

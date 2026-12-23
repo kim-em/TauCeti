@@ -11,28 +11,34 @@ public import TauCeti.Analysis.CStarAlgebra.State.Pure
 public import TauCeti.LinearAlgebra.Projectivization.HermitianProjector
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector states of matrix algebras
 
-For a vector `ξ : n → ℂ`, the vector functional `a ↦ ⟪ξ, a ξ⟫ = star ξ ⬝ᵥ (a *ᵥ ξ)` on the matrix
-C⋆-algebra `CStarMatrix n n ℂ` is a state when `ξ` is a unit vector. It is pure: the rank-one
-projection `ξ ξ⋆ = TauCeti.rankOneHermitianProjector ξ` compresses every matrix `a` to
-`⟪ξ, a ξ⟫ ξ ξ⋆`, so `TauCeti.mem_extremePoints_stateSpace_of_mul_mul_eq_smul` applies. The
-normalized trace, a state of `M_n` for `n` nonempty, is the average of the vector states of the
-standard basis vectors.
+For a vector $`\xi : n \to \mathbb{C}`, the vector functional
+$`a \mapsto \langle \xi, a \xi \rangle = \operatorname{star}(\xi) \cdot (a \xi)` on the matrix
+C⋆-algebra {forward_lean}`CStarMatrix n n ℂ` is a state when $`\xi` is a unit vector. It is pure:
+the rank-one projection $`\xi \xi^\star`, which is {name}`TauCeti.rankOneHermitianProjector` at
+$`\xi`, compresses every matrix $`a` to $`\langle \xi, a \xi \rangle \, \xi \xi^\star`, so
+{name}`TauCeti.mem_extremePoints_stateSpace_of_mul_mul_eq_smul` applies. The normalized trace, a
+state of $`M_n` for $`n` nonempty, is the average of the vector states of the standard basis
+vectors.
 
 ## Main declarations
 
-* `CStarMatrix.vectorFunctional`: the vector functional of `ξ`.
-* `CStarMatrix.ofMatrix_rankOneHermitianProjector_mul_mul`: for a unit vector `ξ`, the projection
-  `ξ ξ⋆` compresses `a` to `⟪ξ, a ξ⟫ ξ ξ⋆`.
-* `CStarMatrix.vectorFunctional_mem_stateSpace`: the vector functional of a unit vector is a state.
-* `CStarMatrix.vectorFunctional_mem_extremePoints_stateSpace`: it is a pure state.
-* `CStarMatrix.normalizedTraceFunctional`: the normalized trace in the weak-* dual, a state for
-  `n` nonempty (`CStarMatrix.normalizedTraceFunctional_mem_stateSpace`).
-* `CStarMatrix.normalizedTraceFunctional_eq_sum_smul_vectorFunctional`: the normalized trace is
-  the average of the vector states of the standard basis vectors.
+* {forward}`CStarMatrix.vectorFunctional`: the vector functional of $`\xi`.
+* {forward}`CStarMatrix.ofMatrix_rankOneHermitianProjector_mul_mul`: for a unit vector $`\xi`, the
+  projection $`\xi \xi^\star` compresses $`a` to $`\langle \xi, a \xi \rangle \, \xi \xi^\star`.
+* {forward}`CStarMatrix.vectorFunctional_mem_stateSpace`: the vector functional of a unit vector is
+  a state.
+* {forward}`CStarMatrix.vectorFunctional_mem_extremePoints_stateSpace`: it is a pure state.
+* {forward}`CStarMatrix.normalizedTraceFunctional`: the normalized trace in the weak-\* dual, a
+  state for $`n` nonempty ({forward}`CStarMatrix.normalizedTraceFunctional_mem_stateSpace`).
+* {forward}`CStarMatrix.normalizedTraceFunctional_eq_sum_smul_vectorFunctional`: the normalized
+  trace is the average of the vector states of the standard basis vectors.
 -/
 
 public section
@@ -46,7 +52,8 @@ namespace CStarMatrix
 
 variable {n : Type*} [Fintype n]
 
-/-- The vector functional `a ↦ ⟪ξ, a ξ⟫ = star ξ ⬝ᵥ (a *ᵥ ξ)` on `CStarMatrix n n ℂ`. -/
+/-- The vector functional $`a \mapsto \langle \xi, a \xi \rangle`, i.e.
+{lean}`fun a : Matrix n n ℂ => star ξ ⬝ᵥ (a *ᵥ ξ)` on {lean}`CStarMatrix n n ℂ`. -/
 def vectorFunctional (ξ : n → ℂ) : WeakDual ℂ (CStarMatrix n n ℂ) :=
   StrongDual.toWeakDual <| LinearMap.toContinuousLinearMap
     { toFun a := star ξ ⬝ᵥ (ofMatrix.symm a *ᵥ ξ)
@@ -65,8 +72,9 @@ theorem vectorFunctional_single [DecidableEq n] (i : n) (a : CStarMatrix n n ℂ
     vectorFunctional (Pi.single i 1) a = a i i := by
   simp
 
-/-- For a unit vector `ξ`, the rank-one projection `ξ ξ⋆ = rankOneHermitianProjector ξ` compresses
-every matrix to a multiple of itself: `(ξ ξ⋆) a (ξ ξ⋆) = ⟪ξ, a ξ⟫ ξ ξ⋆`. -/
+/-- For a unit vector {lean}`ξ`, the rank-one projection $`\xi \xi^\star` (that is,
+{lean}`rankOneHermitianProjector ξ`) compresses every matrix to a multiple of itself:
+$`(\xi \xi^\star)\, a\, (\xi \xi^\star) = \langle \xi, a \xi \rangle\, \xi \xi^\star`. -/
 theorem ofMatrix_rankOneHermitianProjector_mul_mul {ξ : n → ℂ} (hξ : star ξ ⬝ᵥ ξ = 1)
     (a : CStarMatrix n n ℂ) :
     ofMatrix (rankOneHermitianProjector ξ) * a * ofMatrix (rankOneHermitianProjector ξ) =
@@ -84,8 +92,8 @@ theorem vectorFunctional_mem_stateSpace {ξ : n → ℂ} (hξ : star ξ ⬝ᵥ �
     exact (nonneg_iff_posSemidef.1 ha).dotProduct_mulVec_nonneg ξ
   · rw [vectorFunctional_apply, ofMatrix_symm_one, one_mulVec, hξ]
 
-/-- **Vector states are pure.** The vector state of a unit vector is an extreme point of the
-state space of `M_n`. -/
+/-- *Vector states are pure.* The vector state of a unit vector is an extreme point of the
+state space of $`M_n`. -/
 theorem vectorFunctional_mem_extremePoints_stateSpace {ξ : n → ℂ} (hξ : star ξ ⬝ᵥ ξ = 1) :
     vectorFunctional ξ ∈ Set.extremePoints ℝ (stateSpace (CStarMatrix n n ℂ)) := by
   classical
@@ -95,12 +103,12 @@ theorem vectorFunctional_mem_extremePoints_stateSpace {ξ : n → ℂ} (hξ : st
   simp [← ofMatrix_eq_ofMatrixStarAlgEquiv, rankOneHermitianProjector_def, hξ, vecMulVec_mulVec]
 
 variable (n) in
-/-- The normalized trace as a functional in the weak-* dual. It is a state for a nonempty index
-type, by `CStarMatrix.normalizedTraceFunctional_mem_stateSpace`. -/
+/-- The normalized trace as a functional in the weak-\* dual. It is a state for a nonempty index
+type, by {forward}`CStarMatrix.normalizedTraceFunctional_mem_stateSpace`. -/
 def normalizedTraceFunctional : WeakDual ℂ (CStarMatrix n n ℂ) :=
   StrongDual.toWeakDual (normalizedTrace (n := n)).toContinuousLinearMap
 
-/-- `normalizedTraceFunctional n` evaluates to the normalized trace. -/
+/-- {lean}`normalizedTraceFunctional n` evaluates to the normalized trace. -/
 @[simp]
 theorem normalizedTraceFunctional_apply (x : CStarMatrix n n ℂ) :
     normalizedTraceFunctional n x = normalizedTrace x := by
@@ -113,7 +121,7 @@ theorem normalizedTraceFunctional_mem_stateSpace [Nonempty n] :
     normalizedTraceFunctional n ∈ stateSpace (CStarMatrix n n ℂ) :=
   (normalizedTrace (n := n)).toWeakDual_mem_stateSpace_iff.2 (opNorm_normalizedTrace n)
 
-/-- The normalized trace of `M_n` is the average of the vector states of the standard basis
+/-- The normalized trace of $`M_n` is the average of the vector states of the standard basis
 vectors. -/
 theorem normalizedTraceFunctional_eq_sum_smul_vectorFunctional [DecidableEq n] :
     normalizedTraceFunctional n =

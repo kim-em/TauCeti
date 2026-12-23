@@ -17,77 +17,100 @@ import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.LinearAlgebra.Matrix.PartialIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Algebraic, structural, and norm API for `CStarMatrix`
+# Algebraic, structural, and norm API for {name}`CStarMatrix`
 
 We record associativity and conjugate-transpose identities for rectangular C⋆-matrices, together
 with their conversion to ordinary matrices, and basic algebraic, structural, and norm API for
-`CStarMatrix` that Mathlib lacks: entries of finite sums and of `1 × 1` matrices, entrywise images
-under sums and scalar multiples of linear maps, the transpose as a linear map, the star algebra
-isomorphism `M_m(M_n(A)) ≃ M_{m × n}(A)`, the diagonal embeddings `b ↦ diag(b, …, b)` and
-`d ↦ diag(d₁, …, dₙ)`, corner embeddings into block-diagonal matrices, norms of diagonal and
-block-diagonal matrices, and topological identifications with `GL n A` and unitary matrices.
+{name}`CStarMatrix` that Mathlib lacks: entries of finite sums and of $`1 \times 1` matrices,
+entrywise images under sums and scalar multiples of linear maps, the transpose as a linear map, the
+star algebra isomorphism $`M_m(M_n(A)) \simeq M_{m \times n}(A)`, the diagonal embeddings
+$`b \mapsto \operatorname{diag}(b, \ldots, b)` and
+$`d \mapsto \operatorname{diag}(d_1, \ldots, d_n)`, corner embeddings into block-diagonal matrices,
+norms of diagonal and block-diagonal matrices, and topological identifications with
+$`\operatorname{GL}(n, A)` and unitary matrices.
 
-For matrix-unit identities and the scalar matrix units `eᵢⱼ`, see
-`TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit`. For the quadratic-form positivity criterion and
-positivity-preserving matrix operations, see `TauCeti.Analysis.CStarAlgebra.Matrix.Order`. For
-scalar compression of C⋆-matrices, see `TauCeti.Analysis.CStarAlgebra.Matrix.Compression`.
+For matrix-unit identities and the scalar matrix units $`e_{ij}`, see
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit`. For the quadratic-form
+positivity criterion and positivity-preserving matrix operations, see
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Matrix.Order`. For scalar compression of
+C⋆-matrices, see {module -checked}`TauCeti.Analysis.CStarAlgebra.Matrix.Compression`.
 
 ## Main declarations
 
-* `CStarMatrix.instNonUnitalContinuousFunctionalCalculusReal`: the real continuous functional
-  calculus of `CStarMatrix n n A`, which instance search does not find on its own.
-* `CStarMatrix.instIsSimpleRing`: square matrices over a simple ring form a simple ring.
-* `CStarMatrix.instSeparableSpace`: finite matrices over a separable C⋆-algebra form a separable
-  space.
-* `CStarMatrix.instModuleFinite`: `CStarMatrix m n A` is a finite module over finite index
-  types when `A` is finite, so `CStarMatrix m n ℂ` is finite-dimensional.
-* `CStarMatrix.ofMatrix_symm_mul`, `CStarMatrix.ofMatrix_symm_conjTranspose`,
-  `CStarMatrix.ofMatrix_symm_star`: reading a C⋆-matrix as an ordinary matrix preserves
-  rectangular multiplication and conjugate transpose, and sends `star` to conjugate transpose; the
-  companions `CStarMatrix.ofMatrix_symm_zero`, `ofMatrix_symm_one`, `ofMatrix_symm_add`,
-  `ofMatrix_symm_neg`, `ofMatrix_symm_sub`, `ofMatrix_symm_smul`, `ofMatrix_symm_sum`,
-  `CStarMatrix.ofMatrixL_symm_apply`, `CStarMatrix.trace_ofMatrix_symm_unitary_conj`, and
-  `CStarMatrix.continuous_trace_ofMatrix_symm` do the same for the other algebraic operations,
-  `CStarMatrix.ofMatrixL.symm`, and unitary invariance and continuity of the matrix trace.
-* `Matrix.GeneralLinearGroup.toCStarMatrixUnits`: invertible matrices over a unital C⋆-algebra
-  `A` as the invertible elements of `CStarMatrix n n A`, an isomorphism of topological groups.
-* `Matrix.toCStarMatrixUnitary`: unitary matrices over a unital C⋆-algebra `A` as the unitaries
-  of `CStarMatrix n n A`, a homeomorphism.
-* `CStarMatrix.isStarProjection_ofMatrix_symm_iff`, `CStarMatrix.isStarProjection_ofMatrix_iff`:
-  a C⋆-matrix is a star projection exactly when the underlying matrix is; companions
-  `CStarMatrix.isSelfAdjoint_ofMatrix_iff` and `CStarMatrix.ofMatrix_mem_unitary_iff` do the same
-  for self-adjoint and unitary matrices.
-* `CStarMatrix.mul_eq_self_of_conjTranspose_mul_eq`: over a star-ordered ring with proper star,
-  a rectangular matrix is supported on its initial projection.
-* `CStarMatrix.sum_apply`, `CStarMatrix.toOneByOne_apply`, `CStarMatrix.reindexₐ_apply_apply`:
-  entries of finite sums, of `1 × 1` C⋆-matrices and of reindexed matrices, with
-  `CStarMatrix.norm_toOneByOne`: `‖[a]‖ = ‖a‖`, and
-  `CStarMatrix.norm_map_toOneByOne_linearMap`: `‖[φ a]‖ = ‖φ a‖` for a linear map `φ`.
-* `CStarMatrix.norm_map_reindexₐ_linearMap`: reindexing preserves the norm of the entrywise
+* {forward}`CStarMatrix.instNonUnitalContinuousFunctionalCalculusReal`: the real continuous
+  functional calculus of {forward_lean}`CStarMatrix n n A`, which instance search does not find on
+  its own.
+* {forward}`CStarMatrix.instIsSimpleRing`: square matrices over a simple ring form a simple ring.
+* {forward}`CStarMatrix.instSeparableSpace`: finite matrices over a separable C⋆-algebra form a
+  separable space.
+* {forward}`CStarMatrix.instModuleFinite`: {forward_lean}`CStarMatrix m n A` is a finite module over
+  finite index types when $`A` is finite, so {forward_lean}`CStarMatrix m n ℂ` is
+  finite-dimensional.
+* {forward}`CStarMatrix.ofMatrix_symm_mul`, {forward}`CStarMatrix.ofMatrix_symm_conjTranspose`,
+  {forward}`CStarMatrix.ofMatrix_symm_star`: reading a C⋆-matrix as an ordinary matrix preserves
+  rectangular multiplication and conjugate transpose, and sends {name}`star` to conjugate transpose;
+  the companions {forward}`CStarMatrix.ofMatrix_symm_zero`,
+  {forward (full := CStarMatrix.ofMatrix_symm_one)}`ofMatrix_symm_one`,
+  {forward (full := CStarMatrix.ofMatrix_symm_add)}`ofMatrix_symm_add`,
+  {forward (full := CStarMatrix.ofMatrix_symm_neg)}`ofMatrix_symm_neg`,
+  {forward (full := CStarMatrix.ofMatrix_symm_sub)}`ofMatrix_symm_sub`,
+  {forward (full := CStarMatrix.ofMatrix_symm_smul)}`ofMatrix_symm_smul`,
+  {forward (full := CStarMatrix.ofMatrix_symm_sum)}`ofMatrix_symm_sum`,
+  {forward}`CStarMatrix.ofMatrixL_symm_apply`,
+  {forward}`CStarMatrix.trace_ofMatrix_symm_unitary_conj`, and
+  {forward}`CStarMatrix.continuous_trace_ofMatrix_symm` do the same for the other algebraic
+  operations, the inverse {name}`ContinuousLinearEquiv.symm` of {name}`CStarMatrix.ofMatrixL`, and
+  unitary invariance and continuity of the matrix trace.
+* {forward}`Matrix.GeneralLinearGroup.toCStarMatrixUnits`: invertible matrices over a unital
+  C⋆-algebra $`A` as the invertible elements of {forward_lean}`CStarMatrix n n A`, an isomorphism of
+  topological groups.
+* {forward}`Matrix.toCStarMatrixUnitary`: unitary matrices over a unital C⋆-algebra $`A` as the
+  unitaries of {forward_lean}`CStarMatrix n n A`, a homeomorphism.
+* {forward}`CStarMatrix.isStarProjection_ofMatrix_symm_iff`,
+  {forward}`CStarMatrix.isStarProjection_ofMatrix_iff`: a C⋆-matrix is a star projection exactly
+  when the underlying matrix is; companions {forward}`CStarMatrix.isSelfAdjoint_ofMatrix_iff` and
+  {forward}`CStarMatrix.ofMatrix_mem_unitary_iff` do the same for self-adjoint and unitary matrices.
+* {forward}`CStarMatrix.mul_eq_self_of_conjTranspose_mul_eq`: over a star-ordered ring with proper
+  star, a rectangular matrix is supported on its initial projection.
+* {forward}`CStarMatrix.sum_apply`, {forward}`CStarMatrix.toOneByOne_apply`,
+  {forward}`CStarMatrix.reindexₐ_apply_apply`: entries of finite sums, of $`1 \times 1` C⋆-matrices
+  and of reindexed matrices, with {forward}`CStarMatrix.norm_toOneByOne`: $`\|[a]\| = \|a\|`, and
+  {forward}`CStarMatrix.norm_map_toOneByOne_linearMap`: $`\|[\varphi a]\| = \|\varphi a\|` for a
+  linear map $`\varphi`.
+* {forward}`CStarMatrix.norm_map_reindexₐ_linearMap`: reindexing preserves the norm of the entrywise
   image under a linear map.
-* `CStarMatrix.transposeₗ`: the transpose of C⋆-matrices, as a linear map.
-* `CStarMatrix.compStarAlgEquiv`: `Matrix.comp` as a star algebra isomorphism
-  `M_m(M_n(A)) ≃ M_{m × n}(A)`.
-* `CStarMatrix.piStarAlgEquiv`: a matrix over a product is the family of its components,
-  `M_m(Π B_i) ≃ Π M_m(B_i)`, as a star algebra isomorphism.
-* `CStarMatrix.diagonalNonUnitalStarAlgHom`: the diagonal embedding `b ↦ diag(b, …, b)` of `B`
-  in `M_n(B)`, with `CStarMatrix.norm_diagonalNonUnitalStarAlgHom_le` and
-  `CStarMatrix.norm_map_toSpanSingleton_le`: `‖[xᵢⱼ • a]‖ ≤ ‖x‖ ‖a‖` for a scalar matrix `x`.
-* `CStarMatrix.diagonalStarAlgHom`: the diagonal embedding `d ↦ diag(d₁, …, dₙ)` of `n → A` in
-  `M_n(A)`, as a star algebra homomorphism.
-* `CStarMatrix.blockDiagonalSingle`: the corner embedding of `M_{n i}(B)` as the `i`-th diagonal
-  block of `M_{Σ i, n i}(B)`, with `CStarMatrix.sum_blockDiagonalSingle`: a block-diagonal matrix
-  is the sum of its corner embeddings.
-* `CStarMatrix.blockDiagonalNonUnitalStarAlgHom`: the block-diagonal embedding
-  `Π i, M_{n i}(B) → M_{Σ i, n i}(B)`, `x ↦ diag(x_i)`, an injective star homomorphism.
-* `CStarMatrix.map_zero_linearMap`, `CStarMatrix.map_add_linearMap`,
-  `CStarMatrix.map_smul_linearMap`: applying `0`, `f + g` or `c • f` to every entry.
-* `CStarMatrix.norm_ofMatrix_diagonal`: a diagonal matrix `diag(d₁, …, dₙ)` over a C⋆-algebra has
-  norm `maxᵢ ‖dᵢ‖`, the sup norm of `d`; `CStarMatrix.norm_ofMatrix_diagonal_fin_two` is the
-  `2 × 2` case `‖diag(a, b)‖ = max ‖a‖ ‖b‖`, and `CStarMatrix.norm_ofMatrix_blockDiagonal'` the
-  block-diagonal case `‖diag(x_i)‖ = maxᵢ ‖x_i‖`.
+* {forward}`CStarMatrix.transposeₗ`: the transpose of C⋆-matrices, as a linear map.
+* {forward}`CStarMatrix.compStarAlgEquiv`: {name}`Matrix.comp` as a star algebra isomorphism
+  $`M_m(M_n(A)) \simeq M_{m \times n}(A)`.
+* {forward}`CStarMatrix.piStarAlgEquiv`: a matrix over a product is the family of its components,
+  $`M_m(\Pi B_i) \simeq \Pi M_m(B_i)`, as a star algebra isomorphism.
+* {forward}`CStarMatrix.diagonalNonUnitalStarAlgHom`: the diagonal embedding
+  $`b \mapsto \operatorname{diag}(b, \ldots, b)` of $`B` in $`M_n(B)`, with
+  {forward}`CStarMatrix.norm_diagonalNonUnitalStarAlgHom_le` and
+  {forward}`CStarMatrix.norm_map_toSpanSingleton_le`: $`\|[x_{ij} \cdot a]\| \le \|x\| \|a\|` for a
+  scalar matrix $`x`.
+* {forward}`CStarMatrix.diagonalStarAlgHom`: the diagonal embedding
+  $`d \mapsto \operatorname{diag}(d_1, \ldots, d_n)` of $`n \to A` in $`M_n(A)`, as a star algebra
+  homomorphism.
+* {forward}`CStarMatrix.blockDiagonalSingle`: the corner embedding of $`M_{n i}(B)` as the $`i`-th
+  diagonal block of $`M_{\Sigma i, n i}(B)`, with {forward}`CStarMatrix.sum_blockDiagonalSingle`: a
+  block-diagonal matrix is the sum of its corner embeddings.
+* {forward}`CStarMatrix.blockDiagonalNonUnitalStarAlgHom`: the block-diagonal embedding
+  $`\Pi i, M_{n i}(B) \to M_{\Sigma i, n i}(B)`, $`x \mapsto \operatorname{diag}(x_i)`, an injective
+  star homomorphism.
+* {forward}`CStarMatrix.map_zero_linearMap`, {forward}`CStarMatrix.map_add_linearMap`,
+  {forward}`CStarMatrix.map_smul_linearMap`: applying $`0`, $`f + g` or $`c \cdot f` to every entry.
+* {forward}`CStarMatrix.norm_ofMatrix_diagonal`: a diagonal matrix
+  $`\operatorname{diag}(d_1, \ldots, d_n)` over a C⋆-algebra has norm $`\max_i \|d_i\|`, the sup
+  norm of $`d`; {forward}`CStarMatrix.norm_ofMatrix_diagonal_fin_two` is the $`2 \times 2` case
+  $`\|\operatorname{diag}(a, b)\| = \max(\|a\|, \|b\|)`, and
+  {forward}`CStarMatrix.norm_ofMatrix_blockDiagonal'` the block-diagonal case
+  $`\|\operatorname{diag}(x_i)\| = \max_i \|x_i\|`.
 -/
 
 public section
@@ -100,9 +123,10 @@ section Comp
 
 variable (R m n A : Type*) [Fintype m] [Fintype n] [AddCommMonoid A] [Mul A] [Star A] [SMul R A]
 
-/-- An `m × m` matrix of `n × n` matrices is an `(m × n) × (m × n)` matrix: `Matrix.comp` as a
-star algebra isomorphism of C⋆-matrices. Multiplication of C⋆-matrices is multiplication of the
-underlying matrices, so it is preserved by `Matrix.compRingEquiv`. -/
+/-- An $`m \times m` matrix of $`n \times n` matrices is an $`(m \times n) \times (m \times n)`
+matrix: {name}`Matrix.comp` as a star algebra isomorphism of C⋆-matrices. Multiplication of
+C⋆-matrices is multiplication of the underlying matrices, so it is preserved by
+{name}`Matrix.compRingEquiv`. -/
 def compStarAlgEquiv :
     CStarMatrix m m (CStarMatrix n n A) ≃⋆ₐ[R] CStarMatrix (m × n) (m × n) A where
   toFun M := ofMatrix (Matrix.comp m m n n A M)
@@ -131,7 +155,7 @@ theorem compStarAlgEquiv_symm_apply (M : CStarMatrix (m × n) (m × n) A) (i j :
     (compStarAlgEquiv R m n A).symm M i j k l = M (i, k) (j, l) :=
   (rfl)
 
-/-- Applying a map entrywise commutes with `compStarAlgEquiv`. -/
+/-- Applying a map entrywise commutes with {name}`compStarAlgEquiv`. -/
 theorem compStarAlgEquiv_map {B : Type*} [AddCommMonoid B] [Mul B] [Star B] [SMul R B]
     (M : CStarMatrix m m (CStarMatrix n n A)) (f : A → B) :
     compStarAlgEquiv R m n B (M.map (·.map f)) = (compStarAlgEquiv R m n A M).map f :=
@@ -144,8 +168,8 @@ section Pi
 variable (R m : Type*) {ι : Type*} (B : ι → Type*) [Fintype m] [∀ i, AddCommMonoid (B i)]
   [∀ i, Mul (B i)] [∀ i, Star (B i)] [∀ i, SMul R (B i)]
 
-/-- A matrix over a product is the family of its components: `M_m(Π B_i) ≃ Π M_m(B_i)`, as a
-star algebra isomorphism of C⋆-matrices (`Matrix.piRingEquiv` with the star structure). -/
+/-- A matrix over a product is the family of its components: $`M_m(\Pi B_i) \simeq \Pi M_m(B_i)`, as
+a star algebra isomorphism of C⋆-matrices ({name}`Matrix.piRingEquiv` with the star structure). -/
 def piStarAlgEquiv : CStarMatrix m m (∀ i, B i) ≃⋆ₐ[R] ∀ i, CStarMatrix m m (B i) where
   toFun M i := M.map (· i)
   invFun f := ofMatrix (Matrix.of fun j l i ↦ f i j l)
@@ -177,9 +201,9 @@ section Diagonal
 variable (R n B : Type*) [Fintype n] [DecidableEq n] [Monoid R] [NonUnitalNonAssocSemiring B]
   [StarAddMonoid B] [DistribMulAction R B]
 
-/-- The diagonal embedding `b ↦ diag(b, …, b)` of `B` in `CStarMatrix n n B`. The operations of
-C⋆-matrices are those of the underlying matrices, so each field is the corresponding identity
-for `Matrix.diagonal`. -/
+/-- The diagonal embedding $`b \mapsto \operatorname{diag}(b, \ldots, b)` of {lean}`B` in
+{lean}`CStarMatrix n n B`. The operations of C⋆-matrices are those of the underlying matrices, so
+each field is the corresponding identity for {name}`Matrix.diagonal`. -/
 def diagonalNonUnitalStarAlgHom : B →⋆ₙₐ[R] CStarMatrix n n B where
   toFun b := ofMatrix (Matrix.diagonal fun _ => b)
   map_smul' c b := congrArg ofMatrix (Matrix.diagonal_smul c fun _ : n => b)
@@ -202,9 +226,9 @@ section DiagonalStarAlgHom
 variable (R n A : Type*) [Fintype n] [DecidableEq n] [CommSemiring R] [Semiring A] [StarRing A]
   [Algebra R A]
 
-/-- The diagonal embedding `d ↦ diag(d₁, …, dₙ)` of `n → A` in `CStarMatrix n n A`, as a star
-algebra homomorphism: `Matrix.diagonalAlgHom` commutes with `star` by
-`Matrix.diagonal_conjTranspose`. -/
+/-- The diagonal embedding $`d \mapsto \operatorname{diag}(d_1, \ldots, d_n)` of $`n \to A` in
+{lean}`CStarMatrix n n A`, as a star algebra homomorphism: {name}`Matrix.diagonalAlgHom` commutes
+with {name}`star` by {name}`Matrix.diagonal_conjTranspose`. -/
 def diagonalStarAlgHom : (n → A) →⋆ₐ[R] CStarMatrix n n A where
   toAlgHom := Matrix.diagonalAlgHom R
   map_star' d := congrArg ofMatrix (Matrix.diagonal_conjTranspose d).symm
@@ -222,20 +246,20 @@ section Algebraic
 
 variable {n R A : Type*}
 
-/-- Scalars commute past matrix multiplication on the left, as for `Matrix`. -/
+/-- Scalars commute past matrix multiplication on the left, as for {name}`Matrix`. -/
 instance instIsScalarTowerSelf [Fintype n] [Monoid R] [NonUnitalNonAssocSemiring A]
     [DistribMulAction R A] [IsScalarTower R A A] :
     IsScalarTower R (CStarMatrix n n A) (CStarMatrix n n A) :=
   ⟨fun r M N => smul_mul r M N⟩
 
-/-- Scalars commute past matrix multiplication on the right, as for `Matrix`. -/
+/-- Scalars commute past matrix multiplication on the right, as for {name}`Matrix`. -/
 instance instSMulCommClassSelf [Fintype n] [Monoid R] [NonUnitalNonAssocSemiring A]
     [DistribMulAction R A] [SMulCommClass R A A] :
     SMulCommClass R (CStarMatrix n n A) (CStarMatrix n n A) :=
   ⟨fun r M N => (mul_smul M r N).symm⟩
 
 /-- Matrices over finite index types with entries in a finite module form a finite module. In
-particular `CStarMatrix m n ℂ` is finite-dimensional. -/
+particular {lean}`CStarMatrix m n ℂ` is finite-dimensional. -/
 instance instModuleFinite {m : Type*} [Finite m] [Finite n] [Semiring R] [AddCommMonoid A]
     [Module R A] [Module.Finite R A] : Module.Finite R (CStarMatrix m n A) :=
   inferInstanceAs (Module.Finite R (m → n → A))
@@ -251,16 +275,16 @@ lemma ofMatrix_symm_mul {m k : Type*} [Fintype n] [Mul A] [AddCommMonoid A]
 lemma ofMatrix_symm_conjTranspose {m : Type*} [Star A] (M : CStarMatrix m n A) :
     ofMatrix.symm M.conjTranspose = (ofMatrix.symm M)ᴴ := (rfl)
 
-/-- Reading a C⋆-matrix as an ordinary matrix sends `star` to the conjugate transpose. -/
+/-- Reading a C⋆-matrix as an ordinary matrix sends {name}`star` to the conjugate transpose. -/
 @[simp]
 lemma ofMatrix_symm_star [Star A] (M : CStarMatrix n n A) :
     ofMatrix.symm (star M) = (ofMatrix.symm M)ᴴ := (rfl)
 
-/-- Reading a C⋆-matrix as an ordinary matrix sends `0` to `0`. -/
+/-- Reading a C⋆-matrix as an ordinary matrix sends $`0` to $`0`. -/
 @[simp]
 lemma ofMatrix_symm_zero {m : Type*} [Zero A] : ofMatrix.symm (0 : CStarMatrix m n A) = 0 := (rfl)
 
-/-- Reading a C⋆-matrix as an ordinary matrix sends `1` to `1`. -/
+/-- Reading a C⋆-matrix as an ordinary matrix sends $`1` to $`1`. -/
 @[simp]
 lemma ofMatrix_symm_one [DecidableEq n] [Zero A] [One A] :
     ofMatrix.symm (1 : CStarMatrix n n A) = 1 := (rfl)
@@ -295,12 +319,12 @@ lemma ofMatrix_symm_mapₙₐ {B : Type*} [Fintype n] [Semiring R]
     ofMatrix.symm (mapₙₐ f M) = (ofMatrix.symm M).map (NonUnitalStarRingHom.ofClass f) :=
   (rfl)
 
-/-- `CStarMatrix.ofMatrixₗ` is `CStarMatrix.ofMatrix`. -/
+/-- {name}`CStarMatrix.ofMatrixₗ` is {name}`CStarMatrix.ofMatrix`. -/
 @[simp]
 lemma ofMatrixₗ_apply {m : Type*} [AddCommMonoid A] [Semiring R] [Module R A]
     (M : Matrix m n A) : ofMatrixₗ (R := R) M = ofMatrix M := (rfl)
 
-/-- The inverse of `CStarMatrix.ofMatrixₗ` is the inverse of `CStarMatrix.ofMatrix`. -/
+/-- The inverse of {name}`CStarMatrix.ofMatrixₗ` is the inverse of {name}`CStarMatrix.ofMatrix`. -/
 @[simp]
 lemma ofMatrixₗ_symm_apply {m : Type*} [AddCommMonoid A] [Semiring R] [Module R A]
     (M : CStarMatrix m n A) : (ofMatrixₗ (R := R)).symm M = ofMatrix.symm M := (rfl)
@@ -350,8 +374,9 @@ lemma isStarProjection_ofMatrix_iff [Fintype n] [NonUnitalSemiring A] [StarRing 
     {M : Matrix n n A} : IsStarProjection (ofMatrix M) ↔ IsStarProjection M := by
   rw [← isStarProjection_ofMatrix_symm_iff, Equiv.symm_apply_apply]
 
-/-- An element `v` of `CStarMatrix n n A` with `v⋆v = p` and `vv⋆ = q` makes the underlying
-matrices of the projections `p` and `q` Murray–von Neumann equivalent. -/
+/-- An element {lean}`v` of {lean}`CStarMatrix n n A` with {lean}`star v * v = p` and
+$`v v^\star = q` makes the underlying matrices of the projections {lean}`p` and {lean}`q` Murray–von
+Neumann equivalent. -/
 theorem isMurrayVonNeumannEquivalent_of_star_mul_self_eq [Fintype n] [NonUnitalSemiring A]
     [StarRing A] {p q v : CStarMatrix n n A} (hp : IsStarProjection p) (hq : IsStarProjection q)
     (h₁ : star v * v = p) (h₂ : v * star v = q) :
@@ -386,7 +411,7 @@ lemma ofMatrix_symm_mem_unitary_iff [Fintype n] [DecidableEq n] [Semiring A] [St
   Iff.rfl
 
 /-- Over a star-ordered ring with proper star, a rectangular matrix whose initial Gram matrix is
-an idempotent `p` is supported on `p`. -/
+an idempotent {lean}`p` is supported on {lean}`p`. -/
 lemma mul_eq_self_of_conjTranspose_mul_eq {m : Type*} [Fintype m] [Fintype n] [NonUnitalRing A]
     [StarRing A] [PartialOrder A] [StarOrderedRing A] [IsProperStar A] {p : CStarMatrix m m A}
     (v : CStarMatrix n m A) (hp : IsIdempotentElem p) (hv : v.conjTranspose * v = p) :
@@ -406,16 +431,17 @@ theorem sum_apply {m : Type*} [AddCommMonoid A] {ι : Type*} (s : Finset ι)
     (f : ι → CStarMatrix m n A) (i : m) (j : n) : (∑ k ∈ s, f k) i j = ∑ k ∈ s, f k i j :=
   Matrix.sum_apply i j s f
 
-/-- The entry of the `1 × 1` C⋆-matrix associated to `a`. -/
+/-- The entry of the $`1 \times 1` C⋆-matrix associated to {lean}`a`. -/
 @[simp]
 theorem toOneByOne_apply [Unique n] [Semiring R] [AddCommMonoid A] [Mul A] [Star A] [Module R A]
     (a : A) (i j : n) : toOneByOne n R A a i j = a :=
   rfl
 
-/-- The entries of a reindexed C⋆-matrix. Mathlib's `CStarMatrix.reindexₐ_apply` has right-hand
-side `Matrix.reindex e e M i j` with `M` a `CStarMatrix`, which is not type-correct at instance
-transparency, so neither `simp` nor `rw` can continue from it to `Matrix.reindex_apply`; this
-states the entry directly, and `simp` tries it first. -/
+/-- The entries of a reindexed C⋆-matrix. Mathlib's {name}`CStarMatrix.reindexₐ_apply` has
+right-hand side {lean}`Matrix.reindex e e M i j` with {lean}`M` a {name}`CStarMatrix`, which is not
+type-correct at instance transparency, so neither {tactic}`simp` nor {tactic}`rw` can continue from
+it to {name}`Matrix.reindex_apply`; this states the entry directly, and {tactic}`simp` tries it
+first. -/
 @[simp high]
 theorem reindexₐ_apply_apply {m : Type*} [Fintype m] [Fintype n] [Semiring R] [AddCommMonoid A]
     [Mul A] [Star A] [Module R A] (e : m ≃ n) (M : CStarMatrix m m A) (i j : n) :
@@ -435,7 +461,7 @@ theorem transposeₗ_apply {m : Type*} [Semiring R] [AddCommMonoid A] [Module R 
     (M : CStarMatrix m n A) : transposeₗ R M = M.transpose :=
   (rfl)
 
-/-- Applying a map entrywise commutes with `reindexₐ`. -/
+/-- Applying a map entrywise commutes with {name}`reindexₐ`. -/
 theorem reindexₐ_map {m B : Type*} [Fintype m] [Fintype n] [Semiring R] [AddCommMonoid A] [Mul A]
     [Star A] [Module R A] [AddCommMonoid B] [Mul B] [Star B] [Module R B] (e : m ≃ n)
     (M : CStarMatrix m m A) (f : A → B) :
@@ -476,9 +502,9 @@ variable {R B : Type*} [Monoid R] [NonUnitalNonAssocSemiring B] [StarAddMonoid B
   [DistribMulAction R B]
 
 variable (R B) in
-/-- The corner embedding `x ↦ diag(0, …, x, …, 0)` of `CStarMatrix (n i) (n i) B` as the `i`-th
-diagonal block of `CStarMatrix (Σ i, n i) (Σ i, n i) B`, as a non-unital star algebra
-homomorphism. -/
+/-- The corner embedding $`x \mapsto \operatorname{diag}(0, \ldots, x, \ldots, 0)` of
+{lean}`CStarMatrix (n i) (n i) B` as the {lean}`i`-th diagonal block of
+{lean}`CStarMatrix (Σ i, n i) (Σ i, n i) B`, as a non-unital star algebra homomorphism. -/
 def blockDiagonalSingle [Fintype ι] (i : ι) :
     CStarMatrix (n i) (n i) B →⋆ₙₐ[R] CStarMatrix (Σ i, n i) (Σ i, n i) B where
   toFun x := ofMatrix (Matrix.blockDiagonal' (Pi.single i (ofMatrix.symm x)))
@@ -497,19 +523,19 @@ def blockDiagonalSingle [Fintype ι] (i : ι) :
     · subst h; simp
     · simp [h]
 
-/-- The corner embedding places `x` as the block `i` of a block-diagonal matrix. -/
+/-- The corner embedding places {lean}`x` as the block {lean}`i` of a block-diagonal matrix. -/
 theorem blockDiagonalSingle_apply [Fintype ι] (i : ι) (x : CStarMatrix (n i) (n i) B) :
     blockDiagonalSingle R B i x =
       ofMatrix (Matrix.blockDiagonal' (Pi.single i (ofMatrix.symm x))) :=
   (rfl)
 
-/-- The block `i` of the corner embedding at `i` is `x`. -/
+/-- The block {lean}`i` of the corner embedding at {lean}`i` is {lean}`x`. -/
 @[simp]
 theorem blockDiagonalSingle_apply_same [Fintype ι] (i : ι) (x : CStarMatrix (n i) (n i) B)
     (j k : n i) : blockDiagonalSingle R B i x ⟨i, j⟩ ⟨i, k⟩ = x j k := by
   simp [blockDiagonalSingle_apply, ofMatrix_apply, Matrix.blockDiagonal'_apply_eq]
 
-/-- The corner embedding at `i` vanishes on the diagonal blocks `j ≠ i`. -/
+/-- The corner embedding at {lean}`i` vanishes on the diagonal blocks $`j \ne i`. -/
 @[simp]
 theorem blockDiagonalSingle_apply_diag_of_ne [Fintype ι] {i j : ι} (h : j ≠ i)
     (x : CStarMatrix (n i) (n i) B) (p q : n j) :
@@ -545,9 +571,9 @@ theorem sum_blockDiagonalSingle [Fintype ι] (x : ∀ i, CStarMatrix (n i) (n i)
   exact (map_sum (Matrix.blockDiagonal'AddMonoidHom n n B) _ _).symm
 
 variable (R B) in
-/-- The **block-diagonal embedding** `x ↦ diag(x_i)` of `Π i, CStarMatrix (n i) (n i) B` into
-`CStarMatrix (Σ i, n i) (Σ i, n i) B`, as a non-unital star algebra homomorphism: the
-C⋆-matrix form of `Matrix.blockDiagonal'RingHom`. -/
+/-- The *block-diagonal embedding* $`x \mapsto \operatorname{diag}(x_i)` of
+{lean}`Π i, CStarMatrix (n i) (n i) B` into {lean}`CStarMatrix (Σ i, n i) (Σ i, n i) B`, as a
+non-unital star algebra homomorphism: the C⋆-matrix form of {name}`Matrix.blockDiagonal'RingHom`. -/
 def blockDiagonalNonUnitalStarAlgHom [Fintype ι] :
     (Π i, CStarMatrix (n i) (n i) B) →⋆ₙₐ[R] CStarMatrix (Σ i, n i) (Σ i, n i) B where
   toFun x := ofMatrix (Matrix.blockDiagonal' fun i => ofMatrix.symm (x i))
@@ -569,7 +595,7 @@ def blockDiagonalNonUnitalStarAlgHom [Fintype ι] :
     simp only [Pi.star_apply, ofMatrix_symm_star, Equiv.symm_apply_apply,
       Matrix.blockDiagonal'_conjTranspose]
 
-/-- The block-diagonal embedding sends `x` to the block-diagonal matrix with blocks `x i`. -/
+/-- The block-diagonal embedding sends {lean}`x` to the block-diagonal matrix with blocks $`x_i`. -/
 @[simp]
 theorem blockDiagonalNonUnitalStarAlgHom_apply [Fintype ι] (x : Π i, CStarMatrix (n i) (n i) B) :
     blockDiagonalNonUnitalStarAlgHom R B x =
@@ -608,10 +634,11 @@ instance instSeparableSpace {m n A : Type*} [Finite m] [Finite n] [NonUnitalCSta
 
 variable {n A : Type*} [Fintype n] [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-! The real continuous functional calculus of the C⋆-algebra `CStarMatrix n n A` is not found by
-instance search, because the real scalar action on `CStarMatrix n n A` is the entrywise one rather
-than the restriction of the complex action through which the general C⋆-algebra instances are
-stated. The two actions agree definitionally, so we register the instances directly. -/
+/-! The real continuous functional calculus of the C⋆-algebra {forward_lean}`CStarMatrix n n A` is
+not found by instance search, because the real scalar action on {forward_lean}`CStarMatrix n n A` is
+the entrywise one rather than the restriction of the complex action through which the general
+C⋆-algebra instances are stated. The two actions agree definitionally, so we register the instances
+directly. -/
 
 instance instNonUnitalContinuousFunctionalCalculusReal :
     NonUnitalContinuousFunctionalCalculus ℝ (CStarMatrix n n A) IsSelfAdjoint :=
@@ -620,12 +647,12 @@ instance instNonUnitalContinuousFunctionalCalculusReal :
 instance instNonnegSpectrumClassReal : NonnegSpectrumClass ℝ (CStarMatrix n n A) :=
   inferInstance
 
-/-- The diagonal matrix `diag(a, …, a)` has norm at most `‖a‖`. -/
+/-- The diagonal matrix $`\operatorname{diag}(a, \ldots, a)` has norm at most $`\|a\|`. -/
 theorem norm_diagonalNonUnitalStarAlgHom_le [DecidableEq n] (a : A) :
     ‖diagonalNonUnitalStarAlgHom ℂ n A a‖ ≤ ‖a‖ :=
   NonUnitalStarAlgHom.norm_apply_le _ a
 
-/-- The `1 × 1` C⋆-matrix associated to `a` has norm `‖a‖`. -/
+/-- The $`1 \times 1` C⋆-matrix associated to {lean}`a` has norm $`\|a\|`. -/
 @[simp]
 theorem norm_toOneByOne {ι : Type*} [Unique ι] (a : A) : ‖toOneByOne ι ℂ A a‖ = ‖a‖ :=
   StarAlgEquiv.norm_map (toOneByOne ι ℂ A) a
@@ -639,8 +666,8 @@ theorem norm_map_reindexₐ_linearMap {κ ι B : Type*} [Fintype κ] [Fintype ι
   rw [← reindexₐ_map, StarAlgEquiv.norm_map]
 
 omit [PartialOrder A] [StarOrderedRing A] in
-/-- The entrywise image of the `1 × 1` C⋆-matrix `[a]` under a linear map `φ` has norm
-`‖φ a‖`. -/
+/-- The entrywise image of the $`1 \times 1` C⋆-matrix $`[a]` under a linear map {lean}`φ` has norm
+{lean}`‖φ a‖`. -/
 @[simp]
 theorem norm_map_toOneByOne_linearMap {ι B : Type*} [Unique ι] [NonUnitalCStarAlgebra B]
     [PartialOrder B] [StarOrderedRing B] (a : A) (φ : A →ₗ[ℂ] B) :
@@ -651,9 +678,10 @@ theorem norm_map_toOneByOne_linearMap {ι B : Type*} [Unique ι] [NonUnitalCStar
   rw [hmap, norm_toOneByOne]
 
 open scoped ComplexOrder in
-/-- The entrywise image of the scalar matrix `x` under `z ↦ z • a` has norm at most `‖x‖ ‖a‖`.
-In matrices over the unitization of `A` it is the product of `x` and `diag(a, …, a)`, and the
-inclusion of `A` in its unitization is isometric on matrices. -/
+/-- The entrywise image of the scalar matrix {lean}`x` under $`z \mapsto z \cdot a` has norm at most
+$`\|x\| \|a\|`. In matrices over the unitization of {lean}`A` it is the product of {lean}`x` and
+$`\operatorname{diag}(a, \ldots, a)`, and the inclusion of {lean}`A` in its unitization is isometric
+on matrices. -/
 theorem norm_map_toSpanSingleton_le (a : A) (x : CStarMatrix n n ℂ) :
     ‖x.map (LinearMap.toSpanSingleton ℂ A a)‖ ≤ ‖x‖ * ‖a‖ := by
   classical
@@ -679,7 +707,7 @@ variable {n A : Type*} [Fintype n] [DecidableEq n] [NonUnitalCStarAlgebra A] [Pa
   [StarOrderedRing A]
 
 /-- A diagonal matrix over a C⋆-algebra has norm the largest norm of its diagonal entries: the
-diagonal matrices form a copy of `Aⁿ` with the sup norm. -/
+diagonal matrices form a copy of $`A^n` with the sup norm. -/
 theorem norm_ofMatrix_diagonal (d : n → A) : ‖ofMatrix (diagonal d)‖ = ‖d‖ := by
   refine le_antisymm ?_ ((pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => ?_)
   · rw [norm_def]
@@ -705,7 +733,8 @@ theorem norm_ofMatrix_diagonal (d : n → A) : ‖ofMatrix (diagonal d)‖ = ‖
           rw [← Finset.smul_sum, norm_smul, Real.norm_of_nonneg (by positivity)]
   · simpa using norm_entry_le_norm (M := ofMatrix (diagonal d)) (i := i) (j := i)
 
-/-- A `2 × 2` diagonal matrix `diag(a, b)` over a C⋆-algebra has norm `max ‖a‖ ‖b‖`. -/
+/-- A $`2 \times 2` diagonal matrix $`\operatorname{diag}(a, b)` over a C⋆-algebra has norm
+$`\max \|a\| \|b\|`. -/
 theorem norm_ofMatrix_diagonal_fin_two (a b : A) :
     ‖ofMatrix (diagonal ![a, b])‖ = max ‖a‖ ‖b‖ := by
   rw [norm_ofMatrix_diagonal]
@@ -714,8 +743,8 @@ theorem norm_ofMatrix_diagonal_fin_two (a b : A) :
   fin_cases i <;> simp
 
 /-- A block-diagonal matrix over a C⋆-algebra has norm the largest norm of its diagonal blocks:
-`‖diag(x_i)‖ = maxᵢ ‖x_i‖`, the sup norm of `x`, since the block-diagonal embedding is an injective
-star homomorphism of C⋆-algebras. -/
+$`\|\operatorname{diag}(x_i)\| = \max_i \|x_i\|`, the sup norm of {lean}`x`, since the
+block-diagonal embedding is an injective star homomorphism of C⋆-algebras. -/
 theorem norm_ofMatrix_blockDiagonal' {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → Type*}
     [∀ i, Fintype (n i)] (x : Π i, CStarMatrix (n i) (n i) A) :
     ‖ofMatrix (Matrix.blockDiagonal' fun i => ofMatrix.symm (x i))‖ = ‖x‖ :=
@@ -723,13 +752,13 @@ theorem norm_ofMatrix_blockDiagonal' {ι : Type*} [Fintype ι] [DecidableEq ι] 
 
 end DiagonalNorm
 
-/-- The inverse of `CStarMatrix.ofMatrixL` agrees with `CStarMatrix.ofMatrix.symm`. -/
+/-- The inverse of {name}`CStarMatrix.ofMatrixL` agrees with {lean}`CStarMatrix.ofMatrix.symm`. -/
 @[simp]
 lemma ofMatrixL_symm_apply {m n A : Type*} [NonUnitalCStarAlgebra A] (M : CStarMatrix m n A) :
     ofMatrixL.symm M = ofMatrix.symm M :=
   ofMatrixL.symm_apply_eq.mpr <| by rw [← ofMatrix_eq_ofMatrixL, Equiv.apply_symm_apply]
 
-/-- The matrix trace on `CStarMatrix n n A` is invariant under unitary conjugation. -/
+/-- The matrix trace on {lean}`CStarMatrix n n A` is invariant under unitary conjugation. -/
 theorem trace_ofMatrix_symm_unitary_conj {n A : Type*} [Fintype n] [DecidableEq n]
     [CommSemiring A] [StarRing A] {u : CStarMatrix n n A}
     (hu : u ∈ unitary (CStarMatrix n n A)) (x : CStarMatrix n n A) :
@@ -738,7 +767,8 @@ theorem trace_ofMatrix_symm_unitary_conj {n A : Type*} [Fintype n] [DecidableEq 
     ← ofMatrix_symm_star, ← ofMatrix_symm_mul, Unitary.star_mul_self_of_mem hu,
     ofMatrix_symm_one, Matrix.one_mul]
 
-/-- The matrix trace `x ↦ Matrix.trace (ofMatrix.symm x)` on `CStarMatrix n n A` is continuous. -/
+/-- The matrix trace {lean}`fun x : CStarMatrix n n A ↦ Matrix.trace (ofMatrix.symm x)` on
+{lean}`CStarMatrix n n A` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_trace_ofMatrix_symm {n A : Type*} [Fintype n] [NonUnitalCStarAlgebra A] :
     Continuous fun x : CStarMatrix n n A ↦ Matrix.trace (ofMatrix.symm x) := by
@@ -750,8 +780,8 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A]
 
-/-- Invertible matrices over a unital C⋆-algebra `A` are the invertible elements of the
-C⋆-algebra `CStarMatrix n n A`, as an isomorphism of topological groups. -/
+/-- Invertible matrices over a unital C⋆-algebra {lean}`A` are the invertible elements of the
+C⋆-algebra {lean}`CStarMatrix n n A`, as an isomorphism of topological groups. -/
 noncomputable def toCStarMatrixUnits : GL n A ≃ₜ* (CStarMatrix n n A)ˣ :=
   Units.mapContinuousMulEquiv
     { CStarMatrix.ofMatrixRingEquiv.toMulEquiv with
@@ -775,8 +805,8 @@ namespace Matrix
 
 variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A]
 
-/-- Unitary matrices over a unital C⋆-algebra `A` are the unitaries of the C⋆-algebra
-`CStarMatrix n n A`, as a homeomorphism. -/
+/-- Unitary matrices over a unital C⋆-algebra {lean}`A` are the unitaries of the C⋆-algebra
+{lean}`CStarMatrix n n A`, as a homeomorphism. -/
 noncomputable def toCStarMatrixUnitary : unitary (Matrix n n A) ≃ₜ unitary (CStarMatrix n n A) where
   toFun w := ⟨CStarMatrix.ofMatrix w, CStarMatrix.ofMatrix_mem_unitary_iff.2 w.prop⟩
   invFun w := ⟨CStarMatrix.ofMatrix.symm w, CStarMatrix.ofMatrix_symm_mem_unitary_iff.2 w.prop⟩

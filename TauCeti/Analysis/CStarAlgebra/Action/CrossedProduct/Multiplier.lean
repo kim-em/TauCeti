@@ -8,59 +8,68 @@ module
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full
 public import TauCeti.Analysis.CStarAlgebra.Multiplier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical multipliers of the full crossed product
 
-Let `α` be a point-norm continuous action of a locally compact group `G` on a possibly nonunital
-C⋆-algebra `A`, and let `μ` be a left Haar measure on `G`. The coefficient algebra and the group
-act on the twisted convolution algebra `C_c(G, A)` by the left multipliers
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` on a possibly
+nonunital C⋆-algebra $`A`, and let $`\mu` be a left Haar measure on $`G`. The coefficient algebra
+and the group act on the twisted convolution algebra $`C_c(G, A)` by the left multipliers
 
-`(i_A(a) f)(s) = a * f(s)` and `(i_G(r) f)(s) = α r (f (r⁻¹ * s))`.
+$`(i_A(a) f)(s) = a f(s)` and $`(i_G(r) f)(s) = \alpha_r(f(r^{-1} s))`.
 
 These actions are bounded for the full C⋆-seminorm, so they extend to the full crossed product
-`A ⋊_α G`. Their adjoints for the pairing `(x, y) ↦ x⋆ * y` are `i_A(a⋆)` and `i_G(r⁻¹)`, which
-makes them left centralizers of multipliers of `A ⋊_α G`. This gives
+$`A \rtimes_\alpha G`. Their adjoints for the pairing $`(x, y) \mapsto x^\star y` are
+$`i_A(a^\star)` and $`i_G(r^{-1})`, which makes them left centralizers of multipliers of
+$`A \rtimes_\alpha G`. This gives
 
-* the canonical coefficient map `FullCrossedProduct.coefficientMultiplier`, a ⋆-homomorphism
-  `A →⋆ₙₐ[ℂ] 𝓜(ℂ, A ⋊_α G)`;
-* the canonical group map `FullCrossedProduct.groupMultiplier`, a group homomorphism from `G` into
-  the unitary multipliers of `A ⋊_α G`.
+* the canonical coefficient map
+  {forward}`TauCeti.CStarAction.FullCrossedProduct.coefficientMultiplier`, a non-unital
+  ⋆-algebra homomorphism over $`\mathbb{C}` from $`A` to $`\mathcal{M}(A \rtimes_\alpha G)`;
+* the canonical group map {forward}`TauCeti.CStarAction.FullCrossedProduct.groupMultiplier`, a
+  group homomorphism from $`G` into the unitary multipliers of $`A \rtimes_\alpha G`.
 
-The two maps are covariant, `i_G(r) i_A(a) = i_A(α r a) i_G(r)`, and the group map is strictly
-continuous: for every `x` in the crossed product, both `r ↦ i_G(r) x` and `r ↦ x i_G(r)` are norm
-continuous. Under the extension `π ⋊ U` of the integrated form of a covariant representation
-`(π, U)`, the left actions of `i_A(a)` and `i_G(r)` become left multiplication by `π(a)` and
-`U_r`, and their right actions become right multiplication by them.
+The two maps are covariant, $`i_G(r)\, i_A(a) = i_A(\alpha_r(a))\, i_G(r)`, and the group map is
+strictly continuous: for every $`x` in the crossed product, both $`r \mapsto i_G(r)\, x` and
+$`r \mapsto x\, i_G(r)` are norm continuous. Under the extension $`\pi \rtimes U` of the integrated
+form of a covariant representation $`(\pi, U)`, the left actions of $`i_A(a)` and $`i_G(r)` become
+left multiplication by $`\pi(a)` and $`U_r`, and their right actions become right multiplication
+by them.
 
 No unit, separability, σ-finiteness or nondegeneracy is assumed.
 
 ## Main definitions
 
-* `TauCeti.CStarAction.FullCrossedProduct.coefficientMultiplier`: the canonical coefficient map
-  `A →⋆ₙₐ[ℂ] 𝓜(ℂ, A ⋊_α G)`.
-* `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier`: the canonical unitary group map
-  `G →* unitary 𝓜(ℂ, A ⋊_α G)`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.coefficientMultiplier`: the canonical
+  coefficient map, a non-unital ⋆-algebra homomorphism over $`\mathbb{C}` from $`A` to
+  $`\mathcal{M}(A \rtimes_\alpha G)`.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.groupMultiplier`: the canonical unitary group
+  map, a group homomorphism from $`G` to the unitary group of $`\mathcal{M}(A \rtimes_\alpha G)`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.FullCrossedProduct.groupMultiplier_mul_coefficientMultiplier`: covariance.
-* `TauCeti.CStarAction.FullCrossedProduct.continuous_groupMultiplier_fst_apply` and
-  `TauCeti.CStarAction.FullCrossedProduct.continuous_groupMultiplier_snd_apply`: strict continuity
-  of the group map.
-* `TauCeti.CStarAction.FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_fst`:
-  the integral formula `∫ i_A(f(s)) i_G(s) y dμ(s) = f * y` for `f` compactly supported, a Bochner
-  integral in the full crossed product.
-* `TauCeti.CStarAction.CovariantRepresentation.integratedFull_coefficientMultiplier_fst` and
-  `TauCeti.CStarAction.CovariantRepresentation.integratedFull_groupMultiplier_fst`, with their
-  right-action counterparts `integratedFull_coefficientMultiplier_snd` and
-  `integratedFull_groupMultiplier_snd`: the extended integrated forms turn the canonical
-  multipliers into the given covariant pair.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.groupMultiplier_mul_coefficientMultiplier`:
+  covariance.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.continuous_groupMultiplier_fst_apply` and
+  {forward}`TauCeti.CStarAction.FullCrossedProduct.continuous_groupMultiplier_snd_apply`: strict
+  continuity of the group map.
+* {forward}`TauCeti.CStarAction.FullCrossedProduct.integral_coefficientMultiplier_mul_groupMultiplier_fst`:
+  the integral formula $`\int i_A(f(s))\, i_G(s)\, y \, d\mu(s) = f * y` for $`f` compactly
+  supported, a Bochner integral in the full crossed product.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull_coefficientMultiplier_fst`
+  and {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull_groupMultiplier_fst`,
+  with their right-action counterparts
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull_coefficientMultiplier_snd`
+  and {forward}`TauCeti.CStarAction.CovariantRepresentation.integratedFull_groupMultiplier_snd`:
+  the extended integrated forms turn the canonical multipliers into the given covariant pair.
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2 (the canonical maps `i_A` and
-  `i_G` of the full crossed product into its multiplier algebra).
+* Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2 (the canonical maps $`i_A` and
+  $`i_G` of the full crossed product into its multiplier algebra).
 -/
 
 public section
@@ -98,8 +107,8 @@ private theorem extendCLM_of (T : ConvolutionAlgebra α μ →ₗ[ℂ] Convoluti
   rw [← coe_toFull_eq_of, ← coe_toFull_eq_of, extendCLM]
   exact (ContinuousLinearMap.completion_apply_coe _ _).trans (by simp [-coe_toFull_eq_of])
 
-/-- Extended operators are adjoint for the pairing `(x, y) ↦ x⋆ * y` as soon as their integrated
-forms are adjoint on the twisted convolution algebra. -/
+/-- Extended operators are adjoint for the pairing $`(x, y) \mapsto x^\star y` as soon as their
+integrated forms are adjoint on the twisted convolution algebra. -/
 private theorem star_extendCLM_mul {T T' : ConvolutionAlgebra α μ →ₗ[ℂ] ConvolutionAlgebra α μ}
     {C C' : ℝ} {hT : ∀ f, fullSeminorm α μ (T f) ≤ C * fullSeminorm α μ f}
     {hT' : ∀ f, fullSeminorm α μ (T' f) ≤ C' * fullSeminorm α μ f}
@@ -124,7 +133,7 @@ private theorem multiplier_ext {m n : 𝓜(ℂ, FullCrossedProduct α μ)}
     (h : ∀ f, m.fst (of α μ f) = n.fst (of α μ f)) : m = n :=
   DoubleCentralizer.ext_fst fun x => congr($(continuousLinearMap_ext h) x)
 
-/-! ### The coefficient map -/
+/-! # The coefficient map -/
 
 /-- Left multiplication by a coefficient, extended to the full crossed product. -/
 private def coefficientCLM (a : A) : FullCrossedProduct α μ →L[ℂ] FullCrossedProduct α μ :=
@@ -135,15 +144,15 @@ private theorem coefficientCLM_of (a : A) (f : ConvolutionAlgebra α μ) :
     coefficientCLM a (of α μ f) = of α μ (coefficientMul a f) := by
   rw [coefficientCLM, extendCLM_of, ContinuousLinearMap.coe_coe]
 
-/-- The adjoint of left multiplication by `a⋆` is left multiplication by `a`. -/
+/-- The adjoint of left multiplication by {lean}`star a` is left multiplication by {lean}`a`. -/
 private theorem star_coefficientCLM_mul (a : A) (x y : FullCrossedProduct α μ) :
     star (coefficientCLM (star a) x) * y = star x * coefficientCLM a y :=
   star_extendCLM_mul (fun f g H _ _ _ P => by simp [map_star, mul_assoc]) x y
 
 variable (α μ) in
-/-- The canonical coefficient map `i_A` of `A` into the multiplier algebra of the full crossed
-product. The multiplier `i_A(a)` acts on the left of the twisted convolution algebra by
-`(i_A(a) f)(s) = a * f(s)`. -/
+/-- The canonical coefficient map $`i_A` of {lean}`A` into the multiplier algebra of the full
+crossed product. The multiplier $`i_A(a)` acts on the left of the twisted convolution algebra by
+$`(i_A(a) f)(s) = a f(s)`. -/
 def coefficientMultiplier : A →⋆ₙₐ[ℂ] 𝓜(ℂ, FullCrossedProduct α μ) where
   toFun a := .ofAdjoint (coefficientCLM a) (coefficientCLM (star a)) (star_coefficientCLM_mul a)
   map_smul' c a := multiplier_ext fun f => by simp [coefficientCLM_of]
@@ -161,22 +170,22 @@ private theorem coefficientMultiplier_snd_apply (a : A) (x : FullCrossedProduct 
     (coefficientMultiplier α μ a).snd x = star (coefficientCLM (star a) (star x)) :=
   DoubleCentralizer.ofAdjoint_snd_apply x
 
-/-- The canonical coefficient multiplier `i_A(a)` multiplies an element of the twisted
-convolution algebra pointwise on the left by `a`. -/
+/-- The canonical coefficient multiplier $`i_A(a)` multiplies an element of the twisted
+convolution algebra pointwise on the left by {lean}`a`. -/
 @[simp]
 theorem coefficientMultiplier_fst_of (a : A) (f : ConvolutionAlgebra α μ) :
     (coefficientMultiplier α μ a).fst (of α μ f) = of α μ (coefficientMul a f) := by
   rw [coefficientMultiplier_fst, coefficientCLM_of]
 
-/-- The right action of the canonical coefficient multiplier `i_A(a)` on the twisted convolution
-algebra is the adjoint of left multiplication by `a⋆`. -/
+/-- The right action of the canonical coefficient multiplier $`i_A(a)` on the twisted convolution
+algebra is the adjoint of left multiplication by {lean}`star a`. -/
 @[simp]
 theorem coefficientMultiplier_snd_of (a : A) (f : ConvolutionAlgebra α μ) :
     (coefficientMultiplier α μ a).snd (of α μ f) =
       star (of α μ (coefficientMul (star a) (star f))) := by
   rw [coefficientMultiplier_snd_apply, ← map_star (of α μ), coefficientCLM_of]
 
-/-! ### The group map -/
+/-! # The group map -/
 
 /-- Twisted left translation, extended to the full crossed product. -/
 private def translateCLM (r : G) : FullCrossedProduct α μ →L[ℂ] FullCrossedProduct α μ :=
@@ -201,7 +210,7 @@ private theorem norm_translateCLM_apply (r : G) (x : FullCrossedProduct α μ) :
   | hp => exact isClosed_eq (by fun_prop) continuous_norm
   | ih f => simp [translateCLM_of]
 
-/-- The adjoint of translation by `r⁻¹` is translation by `r`. -/
+/-- The adjoint of translation by $`r^{-1}` is translation by {lean}`r`. -/
 private theorem star_translateCLM_mul (r : G) (x y : FullCrossedProduct α μ) :
     star (translateCLM r⁻¹ x) * y = star x * translateCLM r y :=
   star_extendCLM_mul (fun f g H _ _ _ P => by
@@ -211,7 +220,7 @@ private theorem star_translateCLM_mul (r : G) (x y : FullCrossedProduct α μ) :
     rw [ContinuousLinearMap.star_eq_adjoint (P.group r⁻¹), P.isUnitary.adjoint_eq_inv, inv_inv])
     x y
 
-/-- The multiplier with left centralizer the extended translation by `r`. -/
+/-- The multiplier with left centralizer the extended translation by {lean}`r`. -/
 private def groupMultiplierAux (r : G) : 𝓜(ℂ, FullCrossedProduct α μ) :=
   .ofAdjoint (translateCLM r) (translateCLM r⁻¹) (star_translateCLM_mul r)
 
@@ -222,9 +231,9 @@ private theorem groupMultiplierAux_mem_unitary (r : G) :
     simp [groupMultiplierAux, ← translateCLM_mul, translateCLM_one]
 
 variable (α μ) in
-/-- The canonical group map `i_G` of `G` into the unitary multipliers of the full crossed
-product. The multiplier `i_G(r)` acts on the left of the twisted convolution algebra by twisted
-left translation, `(i_G(r) f)(s) = α r (f (r⁻¹ * s))`. -/
+/-- The canonical group map $`i_G` of {lean}`G` into the unitary multipliers of the full crossed
+product. The multiplier $`i_G(r)` acts on the left of the twisted convolution algebra by twisted
+left translation, $`(i_G(r) f)(s) = \alpha(r)(f(r^{-1} s))`. -/
 def groupMultiplier : G →* unitary 𝓜(ℂ, FullCrossedProduct α μ) where
   toFun r := ⟨groupMultiplierAux r, groupMultiplierAux_mem_unitary r⟩
   map_one' := Subtype.ext <| DoubleCentralizer.ext_fst fun x => by
@@ -241,7 +250,7 @@ private theorem groupMultiplier_snd_apply (r : G) (x : FullCrossedProduct α μ)
       star (translateCLM r⁻¹ (star x)) :=
   DoubleCentralizer.ofAdjoint_snd_apply x
 
-/-- The canonical group multiplier `i_G(r)` acts on the twisted convolution algebra by twisted
+/-- The canonical group multiplier $`i_G(r)` acts on the twisted convolution algebra by twisted
 left translation. -/
 @[simp]
 theorem groupMultiplier_fst_of (r : G) (f : ConvolutionAlgebra α μ) :
@@ -249,8 +258,8 @@ theorem groupMultiplier_fst_of (r : G) (f : ConvolutionAlgebra α μ) :
       of α μ (translateLIE r f) := by
   rw [groupMultiplier_fst, translateCLM_of]
 
-/-- The right action of the canonical group multiplier `i_G(r)` on the twisted convolution
-algebra is the adjoint of twisted left translation by `r⁻¹`. -/
+/-- The right action of the canonical group multiplier $`i_G(r)` on the twisted convolution
+algebra is the adjoint of twisted left translation by $`r^{-1}`. -/
 @[simp]
 theorem groupMultiplier_snd_of (r : G) (f : ConvolutionAlgebra α μ) :
     (groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)).snd (of α μ f) =
@@ -258,15 +267,15 @@ theorem groupMultiplier_snd_of (r : G) (f : ConvolutionAlgebra α μ) :
   rw [groupMultiplier_snd_apply, ← map_star (of α μ), translateCLM_of]
 
 /-- The canonical coefficient and group maps are covariant:
-`i_G(r) i_A(a) = i_A(α r a) i_G(r)`. -/
+$`i_G(r) i_A(a) = i_A(\alpha r a) i_G(r)`. -/
 theorem groupMultiplier_mul_coefficientMultiplier (r : G) (a : A) :
     (groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)) * coefficientMultiplier α μ a =
       coefficientMultiplier α μ (α r a) * groupMultiplier α μ r :=
   multiplier_ext fun f => by
     simp [groupMultiplier_fst, translateCLM_of, translateLIE_coefficientMul]
 
-/-- The canonical group map is strictly continuous on the left: `r ↦ i_G(r) x` is norm
-continuous for every `x` in the full crossed product. -/
+/-- The canonical group map is strictly continuous on the left: $`r \mapsto i_G(r) x` is norm
+continuous for every {lean}`x` in the full crossed product. -/
 theorem continuous_groupMultiplier_fst_apply (x : FullCrossedProduct α μ) :
     Continuous fun r => (groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)).fst x := by
   simp only [groupMultiplier_fst]
@@ -283,8 +292,8 @@ theorem continuous_groupMultiplier_fst_apply (x : FullCrossedProduct α μ) :
     simp only [ContinuousAt, translateCLM_of]
     exact (continuous_of.comp (continuous_translateLIE f)).continuousAt
 
-/-- The canonical group map is strictly continuous on the right: `r ↦ x i_G(r)` is norm
-continuous for every `x` in the full crossed product. -/
+/-- The canonical group map is strictly continuous on the right: $`r \mapsto x i_G(r)` is norm
+continuous for every {lean}`x` in the full crossed product. -/
 theorem continuous_groupMultiplier_snd_apply (x : FullCrossedProduct α μ) :
     Continuous fun r => (groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)).snd x := by
   simp only [groupMultiplier_snd_apply]
@@ -301,8 +310,8 @@ open FullCrossedProduct
 variable {H : Type (max u v)} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [CompleteSpace H] (P : CovariantRepresentation α H)
 
-/-- The extended integrated form turns the canonical coefficient multiplier `i_A(a)` into the
-coefficient representation: `(π ⋊ U)(i_A(a) x) = π(a) (π ⋊ U)(x)`. -/
+/-- The extended integrated form turns the canonical coefficient multiplier $`i_A(a)` into the
+coefficient representation: $`(\pi \rtimes U)(i_A(a) x) = \pi(a) (\pi \rtimes U)(x)`. -/
 @[simp]
 theorem integratedFull_coefficientMultiplier_fst (a : A) (x : FullCrossedProduct α μ) :
     P.integratedFull μ ((coefficientMultiplier α μ a).fst x) =
@@ -314,8 +323,8 @@ theorem integratedFull_coefficientMultiplier_fst (a : A) (x : FullCrossedProduct
       (continuous_const.mul (map_continuous _))
   | ih f => simp
 
-/-- The extended integrated form turns the canonical group multiplier `i_G(r)` into the group
-representation: `(π ⋊ U)(i_G(r) x) = U_r (π ⋊ U)(x)`. -/
+/-- The extended integrated form turns the canonical group multiplier $`i_G(r)` into the group
+representation: $`(\pi \rtimes U)(i_G(r) x) = U_r (\pi \rtimes U)(x)`. -/
 @[simp]
 theorem integratedFull_groupMultiplier_fst (r : G) (x : FullCrossedProduct α μ) :
     P.integratedFull μ ((groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)).fst x) =
@@ -328,8 +337,8 @@ theorem integratedFull_groupMultiplier_fst (r : G) (x : FullCrossedProduct α μ
   | ih f => simp
 
 /-- The extended integrated form turns the right action of the canonical coefficient multiplier
-`i_A(a)` into right multiplication by the coefficient representation:
-`(π ⋊ U)(x i_A(a)) = (π ⋊ U)(x) π(a)`. -/
+$`i_A(a)` into right multiplication by the coefficient representation:
+$`(\pi \rtimes U)(x i_A(a)) = (\pi \rtimes U)(x) \pi(a)`. -/
 @[simp]
 theorem integratedFull_coefficientMultiplier_snd (a : A) (x : FullCrossedProduct α μ) :
     P.integratedFull μ ((coefficientMultiplier α μ a).snd x) =
@@ -341,8 +350,8 @@ theorem integratedFull_coefficientMultiplier_snd (a : A) (x : FullCrossedProduct
   simp [star_mul, map_star (P.integratedFull μ), map_star P.coefficient]
 
 /-- The extended integrated form turns the right action of the canonical group multiplier
-`i_G(r)` into right multiplication by the group representation:
-`(π ⋊ U)(x i_G(r)) = (π ⋊ U)(x) U_r`. -/
+$`i_G(r)` into right multiplication by the group representation:
+$`(\pi \rtimes U)(x i_G(r)) = (\pi \rtimes U)(x) U_r`. -/
 @[simp]
 theorem integratedFull_groupMultiplier_snd (r : G) (x : FullCrossedProduct α μ) :
     P.integratedFull μ ((groupMultiplier α μ r : 𝓜(ℂ, FullCrossedProduct α μ)).snd x) =
@@ -358,8 +367,8 @@ end CovariantRepresentation
 
 namespace FullCrossedProduct
 
-/-- The integrand `s ↦ i_A(f(s)) i_G(s) y` of the integral formula
-`integral_coefficientMultiplier_mul_groupMultiplier_fst` is continuous. -/
+/-- The integrand $`s \mapsto i_A(f(s)) i_G(s) y` of the integral formula
+{forward}`integral_coefficientMultiplier_mul_groupMultiplier_fst` is continuous. -/
 theorem continuous_coefficientMultiplier_mul_groupMultiplier_fst
     (f : ConvolutionAlgebra α μ) (y : FullCrossedProduct α μ) :
     Continuous fun s => (coefficientMultiplier α μ (f.ofConv s) *
@@ -370,8 +379,8 @@ theorem continuous_coefficientMultiplier_mul_groupMultiplier_fst
   exact (hfst.comp ((map_continuous (coefficientMultiplier α μ)).comp
     f.ofConv.continuous)).clm_apply (continuous_groupMultiplier_fst_apply y)
 
-/-- The integrand `s ↦ i_A(f(s)) i_G(s) y` of the integral formula
-`integral_coefficientMultiplier_mul_groupMultiplier_fst` is integrable. -/
+/-- The integrand $`s \mapsto i_A(f(s)) i_G(s) y` of the integral formula
+{forward}`integral_coefficientMultiplier_mul_groupMultiplier_fst` is integrable. -/
 theorem integrable_coefficientMultiplier_mul_groupMultiplier_fst
     (f : ConvolutionAlgebra α μ) (y : FullCrossedProduct α μ) :
     Integrable (fun s => (coefficientMultiplier α μ (f.ofConv s) *
@@ -381,7 +390,7 @@ theorem integrable_coefficientMultiplier_mul_groupMultiplier_fst
   simp [hzero]
 
 /-- An element of the twisted convolution algebra acts on the full crossed product as the
-integral of its canonical multipliers: `∫ i_A(f(s)) i_G(s) y dμ(s) = f * y`. -/
+integral of its canonical multipliers: $`\int i_A(f(s))\, i_G(s)\, y \, d\mu(s) = f * y`. -/
 theorem integral_coefficientMultiplier_mul_groupMultiplier_fst (f : ConvolutionAlgebra α μ)
     (y : FullCrossedProduct α μ) :
     ∫ s, (coefficientMultiplier α μ (f.ofConv s) *

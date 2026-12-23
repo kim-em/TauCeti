@@ -10,10 +10,12 @@ public import TauCeti.Analysis.CStarAlgebra.Category.Functor
 public import TauCeti.CategoryTheory.Dagger.Monoidal
 public import TauCeti.CategoryTheory.Monoidal.Rigid.Basic
 
-/-!
-# Norms of tensor products in C*-tensor categories
+set_option doc.verso true
 
-Let `C` be a C*-category with a bilinear dagger monoidal structure, that is a C*-tensor
+/-!
+# Norms of tensor products in C\*-tensor categories
+
+Let `C` be a C\*-category with a bilinear dagger monoidal structure, that is a C\*-tensor
 category. Whiskering by an object is a complex linear dagger functor, so it is automatically
 contractive, and tensor products of arrows satisfy the cross-norm bound
 `‖f ⊗ g‖ ≤ ‖f‖ ‖g‖`. Tensor products of positive endomorphisms are positive.
@@ -21,7 +23,7 @@ contractive, and tensor products of arrows satisfy the cross-norm bound
 Suppose every endomorphism of the unit is a scalar, as when the unit is simple. Then whiskering
 by `X` is faithful as soon as some morphism `W ⊗ X ⟶ 𝟙_ C` (respectively `X ⊗ W ⟶ 𝟙_ C`) is
 nonzero: closing up `(W ⊗ X) ◁ f` with such a cap and its adjoint gives `𝟙_ C ◁ f` multiplied by
-a nonzero scalar, by positivity of the C*-category. In particular whiskering by a nonzero object
+a nonzero scalar, by positivity of the C\*-category. In particular whiskering by a nonzero object
 with a right dual is faithful, hence isometric: tensoring an identity of such an object onto a
 morphism keeps its norm. Without a scalar unit this fails: in a multitensor category whose unit
 has two simple summands, whiskering by one summand kills the identity of the other.
@@ -49,10 +51,10 @@ Roberts.
 
 ## References
 
-* R. Longo and J. E. Roberts, *A theory of dimension*, K-Theory 11 (1997), 103–159, §2.
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*,
+* R. Longo and J. E. Roberts, _A theory of dimension_, K-Theory 11 (1997), 103–159, §2.
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_,
   Cours Spécialisés 20, Société Mathématique de France (2013), §2.1–2.2.
-* D. Penneys, *Unitary dual functors for unitary multitensor categories*,
+* D. Penneys, _Unitary dual functors for unitary multitensor categories_,
   Higher Structures 4 (2020), 22–56, §2.
 -/
 
@@ -69,7 +71,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear ℂ C]
 
-/-! ### Tensor norm bounds -/
+/-! # Tensor norm bounds -/
 
 section TensorNorm
 
@@ -92,15 +94,15 @@ theorem norm_tensorHom_le {X₁ Y₁ X₂ Y₂ : C} (f : X₁ ⟶ Y₁) (g : X�
 
 end TensorNorm
 
-/-! ### Faithfulness of whiskering over a scalar unit -/
+/-! # Faithfulness of whiskering over a scalar unit -/
 
 section Faithful
 
 variable (hC : Function.Surjective (algebraMap ℂ (End (𝟙_ C))))
 include hC
 
-/-- Over a scalar unit, whiskering on the left by `X` is faithful as soon as some morphism
-`W ⊗ X ⟶ 𝟙_ C` is nonzero. -/
+/-- Over a scalar unit, whiskering on the left by {lean}`X` is faithful as soon as some morphism
+$`W \otimes X \longrightarrow 𝟙_C` is nonzero. -/
 theorem faithful_tensorLeft_of_ne_zero {W X : C} {e : W ⊗ X ⟶ 𝟙_ C} (he : e ≠ 0) :
     (tensorLeft X).Faithful where
   map_injective {A B} g h hgh := by
@@ -115,8 +117,8 @@ theorem faithful_tensorLeft_of_ne_zero {W X : C} {e : W ⊗ X ⟶ 𝟙_ C} (he :
     have h1 : 𝟙_ C ◁ g = 𝟙_ C ◁ h := (smul_right_inj hc0).1 (by rw [← key, ← key, hWX])
     simpa using h1
 
-/-- Over a scalar unit, whiskering on the right by `X` is faithful as soon as some morphism
-`X ⊗ W ⟶ 𝟙_ C` is nonzero. -/
+/-- Over a scalar unit, whiskering on the right by {lean}`X` is faithful as soon as some morphism
+$`X \otimes W \longrightarrow 𝟙_C` is nonzero. -/
 theorem faithful_tensorRight_of_ne_zero {W X : C} {e : X ⊗ W ⟶ 𝟙_ C} (he : e ≠ 0) :
     (tensorRight X).Faithful where
   map_injective {A B} g h hgh := by
@@ -164,12 +166,12 @@ theorem norm_whiskerRight (Y : C) [ExactPairing X Y] (hX : ¬IsZero X) {A B : C}
 
 end Faithful
 
-/-! ### Norms of evaluations and coevaluations -/
+/-! # Norms of evaluations and coevaluations -/
 
 variable [DaggerMonoidalCategory C] {X Y : C} [ExactPairing X Y]
 
-/-- The zigzag equation bounds the norm of `𝟙 X` by the product of the norms of the coevaluation
-and the evaluation of an exact pairing. -/
+/-- The zigzag equation bounds the norm of {lean}`𝟙 X` by the product of the norms of the
+coevaluation and the evaluation of an exact pairing. -/
 theorem norm_id_le_norm_coevaluation_mul_norm_evaluation :
     ‖𝟙 X‖ ≤ ‖η_ X Y‖ * ‖ε_ X Y‖ := by
   have hz := ExactPairing.evaluation_coevaluation X Y
@@ -184,7 +186,7 @@ theorem norm_id_le_norm_coevaluation_mul_norm_evaluation :
           (norm_nonneg _)
 
 /-- The coevaluation and evaluation of an exact pairing with a nonzero left member have norms
-with product at least `1`. -/
+with product at least $`1`. -/
 theorem one_le_norm_coevaluation_mul_norm_evaluation (hX : ¬IsZero X) :
     1 ≤ ‖η_ X Y‖ * ‖ε_ X Y‖ :=
   (norm_id hX).symm.le.trans norm_id_le_norm_coevaluation_mul_norm_evaluation

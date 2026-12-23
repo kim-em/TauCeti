@@ -8,15 +8,17 @@ module
 public import TauCeti.Analysis.CStarAlgebra.MaxTensor.Product
 public import TauCeti.Analysis.CStarAlgebra.TensorProduct.Unital
 
-/-!
-# The maximal tensor product of unital C*-algebras
+set_option doc.verso true
 
-Let `A` and `B` be unital C*-algebras. Like every C*-tensor product of unital C*-algebras, the
-maximal tensor product `A ⊗max B` (`TauCeti.MaxTensorProduct A B`) is a unital C*-algebra with unit
+/-!
+# The maximal tensor product of unital C⋆-algebras
+
+Let `A` and `B` be unital C⋆-algebras. Like every C⋆-tensor product of unital C⋆-algebras, the
+maximal tensor product `A ⊗max B` (`TauCeti.MaxTensorProduct A B`) is a unital C⋆-algebra with unit
 `1 ⊗ 1` (`TauCeti.CStarTensorProduct.instCStarAlgebra`), with the unital star homomorphisms
 `a ↦ a ⊗ 1` and `b ↦ 1 ⊗ b` (`TauCeti.CStarTensorProduct.includeLeft`,
 `TauCeti.CStarTensorProduct.includeRight`). For unital commuting star homomorphisms
-`φ : A → C` and `ψ : B → C` into a unital C*-algebra, the extension
+`φ : A → C` and `ψ : B → C` into a unital C⋆-algebra, the extension
 `TauCeti.MaxTensorProduct.lift φ ψ` of the universal property is unital
 (`TauCeti.MaxTensorProduct.liftStarAlgHom`), and it restricts to `φ` and `ψ` along the two
 inclusions.
@@ -27,7 +29,7 @@ inclusions.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   II.9.2.1–II.9.2.3 (the maximal tensor product and its universal property).
 -/
 
@@ -50,8 +52,8 @@ open CStarTensorProduct
 variable {C : Type (max u v)} [CStarAlgebra C] (φ : A →⋆ₐ[ℂ] C) (ψ : B →⋆ₐ[ℂ] C)
   (h : ∀ a b, Commute (φ a) (ψ b))
 
-/-- **The universal property for unital algebras.** Commuting unital star homomorphisms
-`φ : A → C` and `ψ : B → C` into a unital C*-algebra `C` in the universe `max u v` extend to the
+/-- *The universal property for unital algebras.* Commuting unital star homomorphisms
+`φ : A → C` and `ψ : B → C` into a unital C⋆-algebra `C` in the universe `max u v` extend to the
 unital star homomorphism `A ⊗max B → C` sending `a ⊗ b` to `φ a * ψ b`. -/
 def liftStarAlgHom : MaxTensorProduct A B →⋆ₐ[ℂ] C where
   __ := lift φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom h
@@ -60,8 +62,8 @@ def liftStarAlgHom : MaxTensorProduct A B →⋆ₐ[ℂ] C where
     simpa [Algebra.algebraMap_eq_smul_one] using
       congrArg (r • ·) (lift_of_tmul φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom h 1 1)
 
-/-- On `A ⊗[ℂ] B`, the unital extension is the integrated form `a ⊗ b ↦ φ a * ψ b`, Mathlib's
-`Algebra.TensorProduct.lift`. -/
+/-- On $`A \otimes_{\mathbb{C}} B`, the unital extension is the integrated form
+$`a \otimes b \mapsto \varphi(a) \psi(b)`, Mathlib's {name}`Algebra.TensorProduct.lift`. -/
 @[simp]
 theorem liftStarAlgHom_of (x : A ⊗[ℂ] B) :
     liftStarAlgHom φ ψ h (of (maxCStarTensorNorm A B) x) =
@@ -70,18 +72,18 @@ theorem liftStarAlgHom_of (x : A ⊗[ℂ] B) :
   | tmul a b => exact lift_of_tmul φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom h a b
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- The unital extension sends `a ⊗ b` to `φ a * ψ b`. -/
+/-- The unital extension sends $`a \otimes b` to {lean}`φ a * ψ b`. -/
 theorem liftStarAlgHom_of_tmul (a : A) (b : B) :
     liftStarAlgHom φ ψ h (of (maxCStarTensorNorm A B) (a ⊗ₜ b)) = φ a * ψ b :=
   lift_of_tmul φ.toNonUnitalStarAlgHom ψ.toNonUnitalStarAlgHom h a b
 
-/-- The unital extension restricts to `φ` along `a ↦ a ⊗ 1`. -/
+/-- The unital extension restricts to {lean}`φ` along $`a \mapsto a \otimes 1`. -/
 @[simp]
 theorem liftStarAlgHom_comp_includeLeft :
     (liftStarAlgHom φ ψ h).comp (includeLeft (maxCStarTensorNorm A B)) = φ :=
   StarAlgHom.ext fun a ↦ by simp
 
-/-- The unital extension restricts to `ψ` along `b ↦ 1 ⊗ b`. -/
+/-- The unital extension restricts to {lean}`ψ` along $`b \mapsto 1 \otimes b`. -/
 @[simp]
 theorem liftStarAlgHom_comp_includeRight :
     (liftStarAlgHom φ ψ h).comp (includeRight (maxCStarTensorNorm A B)) = ψ :=

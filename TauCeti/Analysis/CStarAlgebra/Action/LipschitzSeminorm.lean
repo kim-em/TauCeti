@@ -13,51 +13,73 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import TauCeti.Analysis.CStarAlgebra.Action.Basic
 import TauCeti.Analysis.CStarAlgebra.Hom
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lipschitz seminorm of an action on a C⋆-algebra
 
-For a group `G` with a length function `ℓ`, given as a Mathlib `GroupNorm`, and an action `α`
-of `G` on a C⋆-algebra `A` by star automorphisms, the *action seminorm* of an element `a` is
+For a group $`G` with a length function $`\mathcal{l}`, given as a Mathlib {name}`GroupNorm`, and an
+action $`\alpha` of $`G` on a C⋆-algebra $`A` by star automorphisms, the _action seminorm_ of an
+element $`a` is
 
-`α.actionLip ℓ a = ⨆ g, ‖α g a - a‖ₑ / ℓ g`,
+$`\operatorname{actionLip}(\alpha, \ell, a) = \sup_g \|\alpha(g, a) - a\|_e / \ell(g)`,
 
-the least `C ∈ ℝ≥0∞` with `‖α g a - a‖ ≤ C ℓ g` for every `g`. The term at `g = 1` vanishes,
-so this is the supremum over `g ≠ 1` of Rieffel's definition. Elements whose orbits are not
-Lipschitz have value `∞`, so `actionLip` is an extended seminorm on the whole algebra rather
-than a Mathlib `Seminorm`.
+the least $`C \in \mathbb{R}\ge0\infty` with $`\|\alpha g a - a\| \le C \mathcal{l} g` for every
+$`g`. The term at $`g = 1` vanishes, so this is the supremum over $`g \ne 1` of Rieffel's
+definition. Elements whose orbits are not Lipschitz have value $`\infty`, so
+{forward (full := TauCeti.CStarAction.actionLip)}`actionLip` is an extended seminorm on the whole
+algebra rather than a Mathlib {name}`Seminorm`.
 
 This file proves the algebraic and topological laws of the action seminorm:
 
-* the evaluation estimate `‖α g a - a‖ₑ ≤ α.actionLip ℓ a * ℓ g` and the description of its
-  sublevel sets, `CStarAction.actionLip_le_iff`, with the real forms
-  `norm_apply_sub_le_toReal_actionLip_mul` and `actionLip_le_ofReal`;
-* the seminorm laws: `actionLip_zero`, `actionLip_neg`, `actionLip_add_le`, homogeneity for
-  complex and real scalars `actionLip_smul` and `actionLip_real_smul`, and invariance under the
-  star operation, `actionLip_star`;
-* the Leibniz inequality `actionLip_mul_le` and, for a unital algebra, the inverse estimate
-  `actionLip_inv_le` for units;
-* the zero set: `actionLip_eq_zero_iff` identifies it with the fixed points of the action, and
-  `actionLip_add_of_forall_apply_eq` shows invariance under translation by fixed points;
-* lower semicontinuity, `lowerSemicontinuous_actionLip`, so every sublevel set is norm closed;
-* the unital star subalgebra `CStarAction.lipStarSubalgebra` of elements of finite action
-  seminorm, and its density `dense_lipStarSubalgebra` for a compact group with a continuous
-  length function.
+* the evaluation estimate
+  $`\|\alpha(g, a) - a\|_e \le \operatorname{actionLip}(\alpha, \ell, a) \cdot \ell(g)` and the
+  description of its sublevel sets,
+  {forward (full := TauCeti.CStarAction.actionLip_le_iff)}`CStarAction.actionLip_le_iff`, with the
+  real forms
+  {forward (full := TauCeti.CStarAction.norm_apply_sub_le_toReal_actionLip_mul)}`norm_apply_sub_le_toReal_actionLip_mul`
+  and {forward (full := TauCeti.CStarAction.actionLip_le_ofReal)}`actionLip_le_ofReal`;
+* the seminorm laws: {forward (full := TauCeti.CStarAction.actionLip_zero)}`actionLip_zero`,
+  {forward (full := TauCeti.CStarAction.actionLip_neg)}`actionLip_neg`,
+  {forward (full := TauCeti.CStarAction.actionLip_add_le)}`actionLip_add_le`, homogeneity for
+  complex and real scalars {forward (full := TauCeti.CStarAction.actionLip_smul)}`actionLip_smul`
+  and {forward (full := TauCeti.CStarAction.actionLip_real_smul)}`actionLip_real_smul`, and
+  invariance under the star operation,
+  {forward (full := TauCeti.CStarAction.actionLip_star)}`actionLip_star`;
+* the Leibniz inequality {forward (full := TauCeti.CStarAction.actionLip_mul_le)}`actionLip_mul_le`
+  and, for a unital algebra, the inverse estimate
+  {forward (full := TauCeti.CStarAction.actionLip_inv_le)}`actionLip_inv_le` for units;
+* the zero set: {forward (full := TauCeti.CStarAction.actionLip_eq_zero_iff)}`actionLip_eq_zero_iff`
+  identifies it with the fixed points of the action, and
+  {forward (full := TauCeti.CStarAction.actionLip_add_of_forall_apply_eq)}`actionLip_add_of_forall_apply_eq`
+  shows invariance under translation by fixed points;
+* lower semicontinuity,
+  {forward (full := TauCeti.CStarAction.lowerSemicontinuous_actionLip)}`lowerSemicontinuous_actionLip`,
+  so every sublevel set is norm closed;
+* the unital star subalgebra
+  {forward (full := TauCeti.CStarAction.lipStarSubalgebra)}`CStarAction.lipStarSubalgebra` of
+  elements of finite action seminorm, and its density
+  {forward (full := TauCeti.CStarAction.dense_lipStarSubalgebra)}`dense_lipStarSubalgebra` for a
+  compact group with a continuous length function.
 
-For the density theorem, averaging an orbit against a continuous weight `f` on `G` gives an
-element of finite action seminorm when the left translates of `f` move by at most a multiple
-of `ℓ` (`actionLip_integral_smul_le`), and the average is close to `a` when `f` is a
-probability density concentrated near `1` (`norm_integral_smul_sub_le`). The weights used are
-the normalized bumps `g ↦ max (δ - ℓ g) 0`.
+For the density theorem, averaging an orbit against a continuous weight $`f` on $`G` gives an
+element of finite action seminorm when the left translates of $`f` move by at most a multiple of
+$`\mathcal{l}`
+({forward (full := TauCeti.CStarAction.actionLip_integral_smul_le)}`actionLip_integral_smul_le`),
+and the average is close to $`a` when $`f` is a probability density concentrated near $`1`
+({forward (full := TauCeti.CStarAction.norm_integral_smul_sub_le)}`norm_integral_smul_sub_le`). The
+weights used are the normalized bumps $`g \mapsto \max(\delta - \ell(g), 0)`.
 
-These are the properties of `actionLip` used, together with a compactness argument for ergodic
-actions of compact groups with a continuous length function, to show that its restriction to the
-self-adjoint part is a closed Lip-norm in Rieffel's sense. That compactness argument is not part
-of this file.
+These are the properties of {forward (full := TauCeti.CStarAction.actionLip)}`actionLip` used,
+together with a compactness argument for ergodic actions of compact groups with a continuous length
+function, to show that its restriction to the self-adjoint part is a closed Lip-norm in Rieffel's
+sense. That compactness argument is not part of this file.
 
 ## References
 
-* M. A. Rieffel, *Metrics on states from actions of compact groups*, Doc. Math. 3 (1998),
+* M. A. Rieffel, _Metrics on states from actions of compact groups_, Doc. Math. 3 (1998),
   215–229, §2 (the definition, its seminorm and Leibniz laws, and Proposition 2.2 on density).
 -/
 
@@ -75,26 +97,27 @@ section NonUnital
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- The action seminorm `⨆ g, ‖α g a - a‖ₑ / ℓ g` of an element `a` for a length function `ℓ`
-on `G`: by `actionLip_le_iff`, the least `C ∈ ℝ≥0∞` with `‖α g a - a‖ₑ ≤ C * ℓ g` for every
-`g`. -/
+/-- The action seminorm {lean}`⨆ g, ‖α g a - a‖ₑ / ENNReal.ofReal (ℓ g)` of an element {lean}`a` for
+a length function {lean}`ℓ` on {lean}`G`: by {forward}`actionLip_le_iff`, the least
+$`C \in \mathbb{R}\ge0\infty` with $`\|\alpha(g, a) - a\|_e \le C \cdot \ell(g)` for every $`g`. -/
 noncomputable def actionLip (α : CStarAction G A) (ℓ : GroupNorm G) (a : A) : ℝ≥0∞ :=
   ⨆ g, ‖α g a - a‖ₑ / ENNReal.ofReal (ℓ g)
 
 variable (α : CStarAction G A) (ℓ : GroupNorm G)
 
-/-- Unfolding lemma for `actionLip`. -/
+/-- Unfolding lemma for {name}`actionLip`. -/
 theorem actionLip_def (a : A) :
     α.actionLip ℓ a = ⨆ g, ‖α g a - a‖ₑ / ENNReal.ofReal (ℓ g) :=
   (rfl)
 
-/-- Each quotient `‖α g a - a‖ₑ / ℓ g` is bounded by the action seminorm. -/
+/-- Each quotient {lean}`‖α g a - a‖ₑ / ENNReal.ofReal (ℓ g)` is bounded by the action seminorm. -/
 theorem eNorm_apply_sub_div_le_actionLip (g : G) (a : A) :
     ‖α g a - a‖ₑ / ENNReal.ofReal (ℓ g) ≤ α.actionLip ℓ a :=
   le_iSup (fun g ↦ ‖α g a - a‖ₑ / ENNReal.ofReal (ℓ g)) g
 
-/-- The sublevel sets of the action seminorm: `L(a) ≤ r` exactly when `‖α g a - a‖ ≤ r ℓ g`
-for every `g`. This holds for every `r`, including `r = ∞`. -/
+/-- The sublevel sets of the action seminorm: $`L(a) \le r` exactly when
+$`\|\alpha g a - a\| \le r \mathcal{l} g` for every $`g`. This holds for every {lean}`r`, including
+$`r = \infty`. -/
 theorem actionLip_le_iff {a : A} {r : ℝ≥0∞} :
     α.actionLip ℓ a ≤ r ↔ ∀ g, ‖α g a - a‖ₑ ≤ r * ENNReal.ofReal (ℓ g) := by
   refine iSup_le_iff.trans (forall_congr' fun g ↦ ?_)
@@ -103,8 +126,8 @@ theorem actionLip_le_iff {a : A} {r : ℝ≥0∞} :
   · exact ENNReal.div_le_iff (ENNReal.ofReal_pos.2 (map_pos_of_ne_one ℓ hg)).ne'
       ENNReal.ofReal_ne_top
 
-/-- The evaluation estimate: the displacement of `a` by `g` is at most the action seminorm of
-`a` times the length of `g`. -/
+/-- The evaluation estimate: the displacement of {lean}`a` by {lean}`g` is at most the action
+seminorm of {lean}`a` times the length of {lean}`g`. -/
 theorem eNorm_apply_sub_le_actionLip_mul (g : G) (a : A) :
     ‖α g a - a‖ₑ ≤ α.actionLip ℓ a * ENNReal.ofReal (ℓ g) :=
   (α.actionLip_le_iff ℓ).1 le_rfl g
@@ -117,7 +140,8 @@ theorem norm_apply_sub_le_toReal_actionLip_mul {a : A} (ha : α.actionLip ℓ a 
     ENNReal.ofReal_le_ofReal_iff (mul_nonneg ENNReal.toReal_nonneg (apply_nonneg ℓ g))] at h
   exact h
 
-/-- A real Lipschitz bound `‖α g a - a‖ ≤ K ℓ g` for every `g` bounds the action seminorm. -/
+/-- A real Lipschitz bound $`\|\alpha g a - a\| \le K \mathcal{l} g` for every $`g` bounds the
+action seminorm. -/
 theorem actionLip_le_ofReal {a : A} {K : ℝ} (h : ∀ g, ‖α g a - a‖ ≤ K * ℓ g) :
     α.actionLip ℓ a ≤ ENNReal.ofReal K :=
   (α.actionLip_le_iff ℓ).2 fun g ↦ by
@@ -175,7 +199,7 @@ theorem actionLip_add_of_forall_apply_eq {b : A} (hb : ∀ g, α g b = b) (a : A
     α.actionLip ℓ (a + b) = α.actionLip ℓ a := by
   simp only [actionLip, map_add, hb, add_sub_add_right_eq_sub]
 
-/-- The Leibniz inequality `L(ab) ≤ L(a) ‖b‖ + ‖a‖ L(b)` for the action seminorm `L`. -/
+/-- The Leibniz inequality $`L(ab) \le L(a) \|b\| + \|a\| L(b)` for the action seminorm $`L`. -/
 theorem actionLip_mul_le (a b : A) :
     α.actionLip ℓ (a * b) ≤ α.actionLip ℓ a * ‖b‖ₑ + ‖a‖ₑ * α.actionLip ℓ b := by
   refine (α.actionLip_le_iff ℓ).2 fun g ↦ ?_
@@ -222,8 +246,10 @@ section Measure
 
 variable [MeasurableSpace G] (μ : Measure G) [IsFiniteMeasure μ]
 
-/-- Averaging the orbit of `a` against a continuous weight `f` whose left translates satisfy
-`|f (h⁻¹ * g) - f g| ≤ C ℓ h` gives an element of action seminorm at most `C ‖a‖ μ(G)`. -/
+/-- Averaging the orbit of {lean}`a` against a continuous weight {lean}`f` whose left translates
+satisfy {lean}`∀ h g, |f (h⁻¹ * g) - f g| ≤ C * ℓ h` gives an element of action seminorm at most
+$`C \|a\| \mu(G)`.
+-/
 theorem actionLip_integral_smul_le [BorelSpace G] [ContinuousMul G] [μ.IsMulLeftInvariant]
     {f : G → ℝ} (hf : Continuous f) {C : ℝ} (hC : ∀ h g, |f (h⁻¹ * g) - f g| ≤ C * ℓ h) (a : A) :
     α.actionLip ℓ (∫ g, f g • α g a ∂μ) ≤ ENNReal.ofReal (C * ‖a‖ * μ.real Set.univ) := by
@@ -244,8 +270,9 @@ theorem actionLip_integral_smul_le [BorelSpace G] [ContinuousMul G] [μ.IsMulLef
           exact mul_le_mul_of_nonneg_right (hC h g) (norm_nonneg a)
     _ = C * ‖a‖ * μ.real Set.univ * ℓ h := by ring
 
-/-- For a weight `f ≥ 0` of total mass one, the average of the orbit of `a` against `f`
-differs from `a` by at most the `f`-average of the displacements `‖α g a - a‖`. -/
+/-- For a weight $`f \ge 0` of total mass one, the average of the orbit of {lean}`a` against
+{lean}`f` differs from {lean}`a` by at most the {lean}`f`-average of the displacements
+$`\|\alpha g a - a\|`. -/
 theorem norm_integral_smul_sub_le [OpensMeasurableSpace G] {f : G → ℝ} (hf : Continuous f)
     (hf₀ : 0 ≤ f) (hf₁ : ∫ g, f g ∂μ = 1) (a : A) :
     ‖(∫ g, f g • α g a ∂μ) - a‖ ≤ ∫ g, f g * ‖α g a - a‖ ∂μ := by
@@ -328,7 +355,7 @@ theorem actionLip_algebraMap (c : ℂ) : α.actionLip ℓ (algebraMap ℂ A c) =
 theorem actionLip_one : α.actionLip ℓ 1 = 0 :=
   (α.actionLip_eq_zero_iff ℓ).2 fun g ↦ map_one (α g)
 
-/-- The inverse estimate `L(u⁻¹) ≤ ‖u⁻¹‖² L(u)` for a unit `u` of the algebra. -/
+/-- The inverse estimate $`L(u^{-1}) \le \|u^{-1}\|^2 L(u)` for a unit {lean}`u` of the algebra. -/
 theorem actionLip_inv_le (u : Aˣ) :
     α.actionLip ℓ ↑u⁻¹ ≤ ‖(↑u⁻¹ : A)‖ₑ ^ 2 * α.actionLip ℓ u := by
   refine (α.actionLip_le_iff ℓ).2 fun g ↦ ?_
@@ -360,7 +387,7 @@ noncomputable def lipStarSubalgebra : StarSubalgebra ℂ A where
 theorem mem_lipStarSubalgebra {a : A} : a ∈ α.lipStarSubalgebra ℓ ↔ α.actionLip ℓ a ≠ ∞ :=
   Iff.rfl
 
-/-- The carrier of `lipStarSubalgebra` is the finite domain of the action seminorm. -/
+/-- The carrier of {name}`lipStarSubalgebra` is the finite domain of the action seminorm. -/
 theorem coe_lipStarSubalgebra :
     (α.lipStarSubalgebra ℓ : Set A) = {a | α.actionLip ℓ a ≠ ∞} :=
   (rfl)

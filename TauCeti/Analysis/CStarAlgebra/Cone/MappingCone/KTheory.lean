@@ -9,44 +9,59 @@ public import TauCeti.Analysis.CStarAlgebra.Cone.MappingCone.Homotopy
 public import TauCeti.Analysis.CStarAlgebra.Homotopy.KTheory
 public import TauCeti.Analysis.CStarAlgebra.Projection.KZero.Prod
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K`-theory of mapping cones
+# $`K`-theory of mapping cones
 
-For a `⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] B` of C⋆-algebras, the mapping cone
-`C_φ = TauCeti.CStarMappingCone φ` sits in the extension `0 → SB → C_φ → A → 0`. This file
-records the `K`-theoretic consequences of the homotopy theory of mapping cones:
+For a $`\star`-homomorphism $`\varphi` from $`A` to $`B` (non-unital, $`\mathbb{C}`-linear) of
+C⋆-algebras, the mapping cone $`C_\varphi` = {name}`TauCeti.CStarMappingCone` $`\varphi` sits in the
+extension $`0 \to SB \to C_\varphi \to A \to 0`. This file records the $`K`-theoretic consequences
+of the homotopy theory of mapping cones:
 
-* homotopic maps have isomorphic mapping-cone `K`-groups: a homotopy `Φ` from `φ₀` to `φ₁`
-  induces `K₀(C_φ₀) ≃+ K₀(C_φ₁)` and `K₁(C_φ₀) ≃* K₁(C_φ₁)` through the homotopy equivalence
-  `CStarMappingCone.homotopyEquiv Φ` (as `(homotopyEquiv Φ).unitizationKZeroEquiv` and
-  `(homotopyEquiv Φ).unitizationKOneEquiv`);
-* the mapping cone of the identity is contractible, so `K₀(C_id) = 0` and `K₁(C_id) = 0`;
-* the mapping cone of the zero map splits, `K₀(C_0) ≃+ K₀(A) × K₀(SB)` and
-  `K₁(C_0) ≃* K₁(A) × K₁(SB)`, and hence the same holds for every `φ` homotopic to zero;
-* the composite `SB → C_φ → A` of the extension maps induces zero on `K`-theory.
+* homotopic maps have isomorphic mapping-cone $`K`-groups: a homotopy $`\Phi` from $`\varphi_0` to
+  $`\varphi_1` induces $`K_0(C_{\varphi_0}) \simeq_{+} K_0(C_{\varphi_1})` and
+  $`K_1(C_{\varphi_0}) \simeq_{*} K_1(C_{\varphi_1})` through the homotopy equivalence
+  {name}`TauCeti.CStarMappingCone.homotopyEquiv` Φ (as
+  {name}`TauCeti.StarHomotopyEquiv.unitizationKZeroEquiv` of
+  {name (full := TauCeti.CStarMappingCone.homotopyEquiv)}`homotopyEquiv` Φ and
+  {name}`TauCeti.StarHomotopyEquiv.unitizationKOneEquiv` of
+  {name (full := TauCeti.CStarMappingCone.homotopyEquiv)}`homotopyEquiv` Φ);
+* the mapping cone of the identity is contractible, so $`K_0(C_{\mathrm{id}}) = 0` and
+  $`K_1(C_{\mathrm{id}}) = 0`;
+* the mapping cone of the zero map splits, $`K_0(C_0) \simeq_{+} K_0(A) \times K_0(SB)` and
+  $`K_1(C_0) \simeq_{*} K_1(A) \times K_1(SB)`, and hence the same holds for every $`\varphi`
+  homotopic to zero;
+* the composite $`SB \to C_\varphi \to A` of the extension maps induces zero on $`K`-theory.
 
-These are first `K`-theoretic properties of the cone and mapping-cone exact sequences.
+These are first $`K`-theoretic properties of the cone and mapping-cone exact sequences.
 
 ## Main declarations
 
-* `TauCeti.CStarMappingCone.nonempty_unitizationKZeroEquiv_of_homotopic`,
-  `nonempty_unitizationKOneEquiv_of_homotopic`: homotopic maps have isomorphic mapping-cone
-  `K₀`- and `K₁`-groups.
-* `TauCeti.CStarMappingCone.subsingleton_unitizationKZero_id`, `subsingleton_unitizationKOne_id`:
-  `K₀(C_id) = 0` and `K₁(C_id) = 0`.
-* `TauCeti.CStarMappingCone.zeroUnitizationKZeroEquiv`, `zeroUnitizationKOneEquiv`:
-  `K_i(C_0) ≅ K_i(A) × K_i(SB)`.
-* `TauCeti.CStarMappingCone.nonempty_unitizationKZeroEquiv_prod_of_homotopic_zero`,
-  `nonempty_unitizationKOneEquiv_prod_of_homotopic_zero`: for `φ` homotopic to zero there exist
-  isomorphisms `K_i(C_φ) ≅ K_i(A) × K_i(SB)`.
-* `TauCeti.CStarMappingCone.unitizationKZero_map_fstHom_comp_map_inr`,
-  `unitizationKOne_map_fstHom_comp_map_inr`, `unitizationKZero_map_fstHom_map_inr`,
-  `unitizationKOne_map_fstHom_map_inr`: `SB → C_φ → A` induces zero.
+* {forward}`TauCeti.CStarMappingCone.nonempty_unitizationKZeroEquiv_of_homotopic`,
+  {forward (full := TauCeti.CStarMappingCone.nonempty_unitizationKOneEquiv_of_homotopic)}`nonempty_unitizationKOneEquiv_of_homotopic`:
+  homotopic maps have isomorphic mapping-cone $`K_0`- and $`K_1`-groups.
+* {forward}`TauCeti.CStarMappingCone.subsingleton_unitizationKZero_id`,
+  {forward (full := TauCeti.CStarMappingCone.subsingleton_unitizationKOne_id)}`subsingleton_unitizationKOne_id`:
+  $`K_0(C_{\mathrm{id}}) = 0` and $`K_1(C_{\mathrm{id}}) = 0`.
+* {forward}`TauCeti.CStarMappingCone.zeroUnitizationKZeroEquiv`,
+  {forward (full := TauCeti.CStarMappingCone.zeroUnitizationKOneEquiv)}`zeroUnitizationKOneEquiv`:
+  $`K_i(C_0) \cong K_i(A) \times K_i(SB)`.
+* {forward}`TauCeti.CStarMappingCone.nonempty_unitizationKZeroEquiv_prod_of_homotopic_zero`,
+  {forward (full := TauCeti.CStarMappingCone.nonempty_unitizationKOneEquiv_prod_of_homotopic_zero)}`nonempty_unitizationKOneEquiv_prod_of_homotopic_zero`:
+  for $`\varphi` homotopic to zero there exist isomorphisms
+  $`K_i(C_\varphi) \cong K_i(A) \times K_i(SB)`.
+* {forward}`TauCeti.CStarMappingCone.unitizationKZero_map_fstHom_comp_map_inr`,
+  {forward (full := TauCeti.CStarMappingCone.unitizationKOne_map_fstHom_comp_map_inr)}`unitizationKOne_map_fstHom_comp_map_inr`,
+  {forward (full := TauCeti.CStarMappingCone.unitizationKZero_map_fstHom_map_inr)}`unitizationKZero_map_fstHom_map_inr`,
+  {forward (full := TauCeti.CStarMappingCone.unitizationKOne_map_fstHom_map_inr)}`unitizationKOne_map_fstHom_map_inr`:
+  $`SB \to C_\varphi \to A` induces zero.
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Theorem 8.2.2 and Corollary 8.2.3.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Theorem 8.2.2 and Corollary 8.2.3.
 -/
 
 public section
@@ -63,13 +78,13 @@ section Homotopy
 
 variable {φ₀ φ₁ : A →⋆ₙₐ[ℂ] B}
 
-/-- Homotopic maps have isomorphic mapping-cone `K₀`-groups. -/
+/-- Homotopic maps have isomorphic mapping-cone $`K_0`-groups. -/
 theorem nonempty_unitizationKZeroEquiv_of_homotopic (h : φ₀.Homotopic φ₁) :
     Nonempty (UnitizationKZero ℂ (CStarMappingCone φ₀) ≃+
       UnitizationKZero ℂ (CStarMappingCone φ₁)) :=
   h.nonempty_starHomotopyEquiv_cStarMappingCone.map StarHomotopyEquiv.unitizationKZeroEquiv
 
-/-- Homotopic maps have isomorphic mapping-cone `K₁`-groups. -/
+/-- Homotopic maps have isomorphic mapping-cone $`K_1`-groups. -/
 theorem nonempty_unitizationKOneEquiv_of_homotopic (h : φ₀.Homotopic φ₁) :
     Nonempty (UnitizationKOne ℂ (CStarMappingCone φ₀) ≃*
       UnitizationKOne ℂ (CStarMappingCone φ₁)) :=
@@ -81,14 +96,14 @@ section Identity
 
 variable (A)
 
-/-- **`K₀` of the mapping cone of the identity vanishes**, since `C_id ≅ CStarCone A` is
-contractible. -/
+/-- *$`K_0` of the mapping cone of the identity vanishes*, since $`C_{\mathrm{id}}` ≅
+{lean}`CStarCone A` is contractible. -/
 instance subsingleton_unitizationKZero_id :
     Subsingleton (UnitizationKZero ℂ (CStarMappingCone (.id ℂ A))) :=
   (isContractibleCStarAlgebra_id A).subsingleton_unitizationKZero
 
-/-- **`K₁` of the mapping cone of the identity vanishes**, since `C_id ≅ CStarCone A` is
-contractible. -/
+/-- *$`K_1` of the mapping cone of the identity vanishes*, since $`C_{\mathrm{id}}` ≅
+{lean}`CStarCone A` is contractible. -/
 instance subsingleton_unitizationKOne_id :
     Subsingleton (UnitizationKOne ℂ (CStarMappingCone (.id ℂ A))) :=
   (isContractibleCStarAlgebra_id A).subsingleton_unitizationKOne
@@ -99,8 +114,8 @@ section Zero
 
 variable (A B)
 
-/-- **`K₀` of the mapping cone of the zero map**: `K₀(C_0) ≃+ K₀(A) × K₀(SB)`, through the
-splitting `C_0 ≃⋆ₐ A × SB`. -/
+/-- *$`K_0` of the mapping cone of the zero map*: $`K_0(C_0) \simeq_{+} K_0(A) \times K_0(SB)`,
+through the splitting $`C_0 \simeq_{\star\mathrm{a}} A \times SB`. -/
 def zeroUnitizationKZeroEquiv :
     UnitizationKZero ℂ (CStarMappingCone (0 : A →⋆ₙₐ[ℂ] B)) ≃+
       UnitizationKZero ℂ A × UnitizationKZero ℂ (CStarSuspension B) :=
@@ -115,8 +130,8 @@ theorem zeroUnitizationKZeroEquiv_apply
         (UnitizationKZero.map (zeroEquivProd A B).toNonUnitalStarAlgHom x) := by
   simp [zeroUnitizationKZeroEquiv]
 
-/-- **`K₁` of the mapping cone of the zero map**: `K₁(C_0) ≃* K₁(A) × K₁(SB)`, through the
-splitting `C_0 ≃⋆ₐ A × SB`. -/
+/-- *$`K_1` of the mapping cone of the zero map*: $`K_1(C_0) \simeq_{*} K_1(A) \times K_1(SB)`,
+through the splitting $`C_0 \simeq_{\star\mathrm{a}} A \times SB`. -/
 def zeroUnitizationKOneEquiv :
     UnitizationKOne ℂ (CStarMappingCone (0 : A →⋆ₙₐ[ℂ] B)) ≃*
       UnitizationKOne ℂ A × UnitizationKOne ℂ (CStarSuspension B) :=
@@ -132,7 +147,7 @@ theorem zeroUnitizationKOneEquiv_apply
 
 variable {A B}
 
-/-- If `φ` is homotopic to zero, then `K₀(C_φ) ≅ K₀(A) × K₀(SB)`. -/
+/-- If {lean}`φ` is homotopic to zero, then $`K_0(C_\varphi) \cong K_0(A) \times K_0(SB)`. -/
 theorem nonempty_unitizationKZeroEquiv_prod_of_homotopic_zero {φ : A →⋆ₙₐ[ℂ] B}
     (h : φ.Homotopic 0) :
     Nonempty (UnitizationKZero ℂ (CStarMappingCone φ) ≃+
@@ -140,7 +155,7 @@ theorem nonempty_unitizationKZeroEquiv_prod_of_homotopic_zero {φ : A →⋆ₙ�
   (nonempty_unitizationKZeroEquiv_of_homotopic h).map
     fun e ↦ e.trans (zeroUnitizationKZeroEquiv A B)
 
-/-- If `φ` is homotopic to zero, then `K₁(C_φ) ≅ K₁(A) × K₁(SB)`. -/
+/-- If {lean}`φ` is homotopic to zero, then $`K_1(C_\varphi) \cong K_1(A) \times K_1(SB)`. -/
 theorem nonempty_unitizationKOneEquiv_prod_of_homotopic_zero {φ : A →⋆ₙₐ[ℂ] B}
     (h : φ.Homotopic 0) :
     Nonempty (UnitizationKOne ℂ (CStarMappingCone φ) ≃*
@@ -154,32 +169,32 @@ section Extension
 
 variable (φ : A →⋆ₙₐ[ℂ] B)
 
-/-- The composite `SB → C_φ → A` of the maps of the mapping-cone extension induces zero on
-`K₀`. -/
+/-- The composite $`SB \to C_\varphi \to A` of the maps of the mapping-cone extension induces zero
+on $`K_0`. -/
 @[simp]
 theorem unitizationKZero_map_fstHom_comp_map_inr :
     (UnitizationKZero.map (CStarPullback.fstHom φ CStarCone.evalOne)).comp
         (UnitizationKZero.map (inr φ)) = 0 := by
   rw [← UnitizationKZero.map_comp, fstHom_comp_inr, UnitizationKZero.map_zero]
 
-/-- The composite `SB → C_φ → A` of the maps of the mapping-cone extension sends every class in
-`K₀(SB)` to zero. -/
+/-- The composite $`SB \to C_\varphi \to A` of the maps of the mapping-cone extension sends every
+class in $`K_0(SB)` to zero. -/
 @[simp]
 theorem unitizationKZero_map_fstHom_map_inr (x : UnitizationKZero ℂ (CStarSuspension B)) :
     UnitizationKZero.map (CStarPullback.fstHom φ CStarCone.evalOne)
         (UnitizationKZero.map (inr φ) x) = 0 :=
   DFunLike.congr_fun (unitizationKZero_map_fstHom_comp_map_inr φ) x
 
-/-- The composite `SB → C_φ → A` of the maps of the mapping-cone extension induces the trivial map
-on `K₁`. -/
+/-- The composite $`SB \to C_\varphi \to A` of the maps of the mapping-cone extension induces the
+trivial map on $`K_1`. -/
 @[simp]
 theorem unitizationKOne_map_fstHom_comp_map_inr :
     (UnitizationKOne.map (CStarPullback.fstHom φ CStarCone.evalOne)).comp
         (UnitizationKOne.map (inr φ)) = 1 := by
   rw [← UnitizationKOne.map_comp, fstHom_comp_inr, UnitizationKOne.map_zero_eq_one]
 
-/-- The composite `SB → C_φ → A` of the maps of the mapping-cone extension sends every class in
-`K₁(SB)` to the identity. -/
+/-- The composite $`SB \to C_\varphi \to A` of the maps of the mapping-cone extension sends every
+class in $`K_1(SB)` to the identity. -/
 @[simp]
 theorem unitizationKOne_map_fstHom_map_inr (x : UnitizationKOne ℂ (CStarSuspension B)) :
     UnitizationKOne.map (CStarPullback.fstHom φ CStarCone.evalOne)

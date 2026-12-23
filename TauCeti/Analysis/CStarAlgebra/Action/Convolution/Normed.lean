@@ -14,12 +14,14 @@ set_option doc.verso true
 /-!
 # The L¹ norm on the twisted convolution algebra
 
-Equip {lean}`TauCeti.CStarAction.ConvolutionAlgebra α μ` with the seminorm {lean}`∫ s, ‖f s‖ ∂μ`, by
-pulling back the norm of the Bochner $`L^1` space. For a left-invariant measure the convolution
-estimate makes this a nonunital seminormed ring. If every nonempty open set has positive measure, as
-for Haar measure, it is a nonunital normed ring: continuous functions that agree almost everywhere
-agree everywhere. The scalar action makes it a complex normed space. For a left-invariant measure
-the twisted involution is an L¹ isometry, $`\|f^*\|_1 = \|f\|_1`, because the modular weight in
+Equip the convolution algebra
+{name (full := TauCeti.CStarAction.ConvolutionAlgebra)}`CStarAction.ConvolutionAlgebra` of $`\alpha`
+and $`\mu` with the seminorm $`f \mapsto \int \|f(s)\|\,d\mu(s)`, by pulling back the norm of the
+Bochner $`L^1` space. For a left-invariant measure the convolution estimate makes this a nonunital
+seminormed ring. If every nonempty open set has positive measure, as for Haar measure, it is a
+nonunital normed ring: continuous functions that agree almost everywhere agree everywhere. The
+scalar action makes it a complex normed space. For a left-invariant measure the twisted involution
+is an L¹ isometry, $`\|f^*\|_1 = \|f\|_1`, because the modular weight in
 $`f^*(s) = c(s) \cdot \alpha_s(f(s^{-1})^*)` is the density of the inverted Haar measure.
 
 These structures give the compact-support convolution algebra its L¹ topology, used for extending
@@ -28,11 +30,12 @@ bounded integrated representations and completing the algebra. The map
 coefficient-valued Bochner space; {forward}`TauCeti.CStarAction.ConvolutionAlgebra.toL1LI` is its
 linear isometric version. Multiplication in that Bochner space is not the pointwise product.
 
-The completion {lean}`UniformSpace.Completion (CStarAction.ConvolutionAlgebra α μ)` is the twisted
-L¹ Banach ⋆-algebra, Williams's $`L^1(G, A)`. The instances of
-{module}`TauCeti.Analysis.Normed.Ring.Completion`, {module}`TauCeti.Topology.Algebra.UniformRing`
-and {module}`TauCeti.Analysis.CStarAlgebra.Completion` make it a complete nonunital normed ring and
-⋆-ring with isometric star. The canonical map from the compactly supported functions has dense
+The completion of the convolution algebra, its {name}`UniformSpace.Completion`, is the twisted L¹
+Banach ⋆-algebra, Williams's $`L^1(G, A)`. The instances of
+{module -checked}`TauCeti.Analysis.Normed.Ring.Completion`,
+{module -checked}`TauCeti.Topology.Algebra.UniformRing` and
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Completion` make it a complete nonunital normed ring
+and ⋆-ring with isometric star. The canonical map from the compactly supported functions has dense
 image; it is an embedding when every nonempty open set has positive measure, so that the L¹
 seminorm is a norm.
 

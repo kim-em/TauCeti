@@ -9,29 +9,35 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cauchy–Schwarz bounds for finite sums in a C⋆-algebra
 
-For elements `aₖ, bₖ` of a non-unital C⋆-algebra `D` indexed by a finite set, this file proves
+For elements $`a_k, b_k` of a non-unital C⋆-algebra $`D` indexed by a finite set, this file proves
 
-`‖∑ aₖ bₖ‖² ≤ ‖∑ aₖ aₖ⋆‖ ‖∑ bₖ⋆ bₖ‖`,
+$`\|\sum a_k b_k\|^2 \le \|\sum a_k a_k^\star\| \, \|\sum b_k^\star b_k\|`,
 
-and its consequence `‖∑ aₖ x bₖ‖² ≤ ‖∑ aₖ aₖ⋆‖ ‖x‖² ‖∑ bₖ⋆ bₖ‖`. The sum `∑ aₖ bₖ` is the inner
-product of the columns `(bₖ⋆)` and `(aₖ)` of the Hilbert `D`-module `C⋆ᵐᵒᵈ(D, ι → D)`, so the
-bound is the Cauchy–Schwarz inequality of that module. The three-factor bound follows by applying
-the two-factor bound to `aₖ x` in place of `aₖ`. When `D` is unital, setting `x = 1` in the
-three-factor bound recovers the two-factor one; since `D` need not be unital, the two-factor bound
-is proved first.
+and its consequence
+$`\|\sum a_k x b_k\|^2 \le \|\sum a_k a_k^\star\| \, \|x\|^2 \, \|\sum b_k^\star b_k\|`. The sum
+$`\sum a_k b_k` is the inner product of the columns $`(b_k^\star)` and $`(a_k)` of the Hilbert
+$`D`-module $`C^\star_{\mathrm{mod}}(D, \iota \to D)`, so the bound is the Cauchy–Schwarz inequality
+of that module. The three-factor bound follows by applying the two-factor bound to $`a_k x` in place
+of $`a_k`. When $`D` is unital, setting $`x = 1` in the three-factor bound recovers the two-factor
+one; since $`D` need not be unital, the two-factor bound is proved first.
 
 ## Main declarations
 
-* `Finset.norm_sum_mul_sq_le`: `‖∑ aₖ bₖ‖² ≤ ‖∑ aₖ aₖ⋆‖ ‖∑ bₖ⋆ bₖ‖`.
-* `Finset.norm_sum_mul_mul_sq_le`: `‖∑ aₖ x bₖ‖² ≤ ‖∑ aₖ aₖ⋆‖ ‖x‖² ‖∑ bₖ⋆ bₖ‖`.
+* {forward}`Finset.norm_sum_mul_sq_le`:
+  $`\|\sum a_k b_k\|^2 \le \|\sum a_k a_k^\star\| \, \|\sum b_k^\star b_k\|`.
+* {forward}`Finset.norm_sum_mul_mul_sq_le`:
+  $`\|\sum a_k x b_k\|^2 \le \|\sum a_k a_k^\star\| \, \|x\|^2 \, \|\sum b_k^\star b_k\|`.
 
 ## References
 
-* E. C. Lance, *Hilbert C⋆-Modules: A Toolkit for Operator Algebraists*, Proposition 1.1.
+* E. C. Lance, _Hilbert C⋆-Modules: A Toolkit for Operator Algebraists_, Proposition 1.1.
 -/
 
 public section
@@ -42,7 +48,8 @@ namespace Finset
 
 variable {D ι : Type*} [NonUnitalCStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
 
-/-- The bound `‖∑ aₖ bₖ‖² ≤ ‖∑ aₖ aₖ⋆‖ ‖∑ bₖ⋆ bₖ‖` for sums over a finite type. -/
+/-- The bound $`\|\sum a_k b_k\|^2 \le \|\sum a_k a_k^\star\| \, \|\sum b_k^\star b_k\|` for sums
+over a finite type. -/
 private theorem norm_sum_mul_sq_le_of_fintype [Fintype ι] (a b : ι → D) :
     ‖∑ k, a k * b k‖ ^ 2 ≤ ‖∑ k, a k * star (a k)‖ * ‖∑ k, star (b k) * b k‖ := by
   let u : C⋆ᵐᵒᵈ(D, ι → D) := (WithCStarModule.equiv D (ι → D)).symm fun k => star (b k)
@@ -57,7 +64,8 @@ private theorem norm_sum_mul_sq_le_of_fintype [Fintype ι] (a b : ι → D) :
   gcongr
   exact CStarModule.norm_inner_le (C⋆ᵐᵒᵈ(D, ι → D))
 
-/-- The Cauchy–Schwarz bound `‖∑ aₖ bₖ‖² ≤ ‖∑ aₖ aₖ⋆‖ ‖∑ bₖ⋆ bₖ‖` for finite sums in a
+/-- The Cauchy–Schwarz bound
+$`\|\sum a_k b_k\|^2 \le \|\sum a_k a_k^\star\| \, \|\sum b_k^\star b_k\|` for finite sums in a
 C⋆-algebra. -/
 theorem norm_sum_mul_sq_le (s : Finset ι) (a b : ι → D) :
     ‖∑ k ∈ s, a k * b k‖ ^ 2 ≤ ‖∑ k ∈ s, a k * star (a k)‖ * ‖∑ k ∈ s, star (b k) * b k‖ := by
@@ -65,8 +73,9 @@ theorem norm_sum_mul_sq_le (s : Finset ι) (a b : ι → D) :
   rwa [s.sum_coe_sort (fun k => a k * b k), s.sum_coe_sort (fun k => a k * star (a k)),
     s.sum_coe_sort (fun k => star (b k) * b k)] at this
 
-/-- The Cauchy–Schwarz bound `‖∑ aₖ x bₖ‖² ≤ ‖∑ aₖ aₖ⋆‖ ‖x‖² ‖∑ bₖ⋆ bₖ‖` for finite sums in a
-C⋆-algebra. -/
+/-- The Cauchy–Schwarz bound
+$`\|\sum a_k x b_k\|^2 \le \|\sum a_k a_k^\star\| \, \|x\|^2 \, \|\sum b_k^\star b_k\|` for finite
+sums in a C⋆-algebra. -/
 theorem norm_sum_mul_mul_sq_le (s : Finset ι) (a b : ι → D) (x : D) :
     ‖∑ k ∈ s, a k * x * b k‖ ^ 2 ≤
       ‖∑ k ∈ s, a k * star (a k)‖ * ‖x‖ ^ 2 * ‖∑ k ∈ s, star (b k) * b k‖ := by

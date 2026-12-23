@@ -11,31 +11,33 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.Matrix.GeneralLinearGroup.StableComponent.Countable
 public import TauCeti.Analysis.Matrix.GeneralLinearGroup.Unitization.Basic
 
+set_option doc.verso true
+
 /-!
 # Approximate unitary equivalence preserves K₁
 
 Approximately unitarily equivalent homomorphisms induce equal maps on the stable component
 groups of unital C⋆-algebras. Applying this to their unital extensions proves invariance of
-`UnitizationKOne` for possibly nonunital homomorphisms, with implementing unitaries in the
-target or its minimal unitization. No separability hypothesis is needed: for each invertible
-matrix only its finitely many entries need to be approximated.
+{name (full := TauCeti.UnitizationKOne)}`UnitizationKOne` for possibly nonunital homomorphisms,
+with implementing unitaries in the target or its minimal unitization. No separability hypothesis
+is needed: for each invertible matrix only its finitely many entries need to be approximated.
 
 The argument transports an invertible matrix to the invertible C⋆-matrices
-(`Matrix.GeneralLinearGroup.toCStarMatrixUnits`), whose topology is induced by the matrices
-themselves (`Units.isOpenEmbedding_val`). There the class of an invertible matrix is locally
-constant (`TauCeti.StableComponentGroup.isLocallyConstant_mk`), and matrix amplification of the
-equivalence (`TauCeti.ApproximatelyUnitarilyEquivalent.matrix_map`) conjugates the image of one
-homomorphism into any such neighbourhood of the other. Conjugation acts trivially on the abelian
-stable component group, so the implementing unitaries need not lie in the identity component.
-The unital extensions are compared through
-`TauCeti.ApproximatelyUnitarilyEquivalent.starMap_iff_unitization`.
+({name}`Matrix.GeneralLinearGroup.toCStarMatrixUnits`), whose topology is induced by the matrices
+themselves ({name}`Units.isOpenEmbedding_val`). There the class of an invertible matrix is locally
+constant ({name}`TauCeti.StableComponentGroup.isLocallyConstant_mk`), and matrix amplification of
+the equivalence ({name}`TauCeti.ApproximatelyUnitarilyEquivalent.matrix_map`) conjugates the
+image of one homomorphism into any such neighbourhood of the other. Conjugation acts trivially on
+the abelian stable component group, so the implementing unitaries need not lie in the identity
+component. The unital extensions are compared through
+{name}`TauCeti.ApproximatelyUnitarilyEquivalent.starMap_iff_unitization`.
 
 ## References
 
-* M. Rørdam, *Classification of nuclear, simple C*-algebras*, in *Classification of Nuclear
-  C*-Algebras. Entropy in Operator Algebras*, Encyclopaedia Math. Sci. 126, Springer, 2002,
+* M. Rørdam, _Classification of nuclear, simple C⋆-algebras_, in _Classification of Nuclear
+  C⋆-Algebras. Entropy in Operator Algebras_, Encyclopaedia Math. Sci. 126, Springer, 2002,
   Definition 1.1.15.
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Cambridge University Press,
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Cambridge University Press,
   1998, §8.1.
 -/
 

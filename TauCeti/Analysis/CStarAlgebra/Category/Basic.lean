@@ -12,64 +12,77 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 public import TauCeti.CategoryTheory.Dagger.Basic
 import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
 import TauCeti.CategoryTheory.Dagger.Polarization
 import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
-# C*-categories
+# C\*-categories
 
-A C*-category is a complex linear dagger category whose Hom spaces are Banach spaces, with
-contractive composition, the C*-identity `‖f†f‖ = ‖f‖²`, and `f†f` positive in `End X` for
-every arrow `f` out of `X`. Here `f†f` denotes the operator-order composite, which is
-`f ≫ dagger f` in categorical notation.
+A C\*-category is a complex linear dagger category whose Hom spaces are Banach spaces, with
+contractive composition, the C\*-identity $`\|f^\dagger f\| = \|f\|^2`, and $`f^\dagger f` positive
+in $`\operatorname{End}(X)` for every arrow $`f` out of $`X`. Here $`f^\dagger f` denotes the
+operator-order composite, which is $`f \gg \operatorname{dagger}(f)` in categorical notation.
 
-`TauCeti.CStarCategory` adds this analytic structure to Mathlib's native `Preadditive` and
-`Linear ℂ` carriers and to a conjugate-linear `TauCeti.DaggerCategory`. Positivity of `f†f`
-is stated as `f ≫ dagger f = g ≫ dagger g` for an endomorphism `g` of `X`; in the C*-algebra
-`End X` this is equivalent to `0 ≤ f†f` (`CategoryTheory.End.nonneg_iff`).
+{forward}`TauCeti.CStarCategory` adds this analytic structure to Mathlib's native
+{name (full := CategoryTheory.Preadditive)}`Preadditive` and
+{name (full := CategoryTheory.Linear)}`Linear` (over $`\mathbb{C}`) carriers and to a
+conjugate-linear {name}`TauCeti.DaggerCategory`. Positivity of $`f^\dagger f` is stated as
+$`f \gg \operatorname{dagger}(f) = g \gg \operatorname{dagger}(g)` for an endomorphism $`g` of $`X`;
+in the C\*-algebra $`\operatorname{End}(X)` this is equivalent to $`0 \le f^\dagger f`
+({forward}`CategoryTheory.End.nonneg_iff`).
 
 ## Main declarations
 
-* `TauCeti.CStarCategory`: the C*-category axioms on given Hom norms.
-* `TauCeti.CStarCategory.norm_dagger` and `TauCeti.CStarCategory.norm_self_comp_dagger`: the
-  dagger is isometric and the C*-identity holds with equality.
-* `TauCeti.CStarCategory.norm_comp_dagger_sq_le` and `TauCeti.CStarCategory.norm_dagger_comp_sq_le`:
-  norm Cauchy–Schwarz inequalities.
-* `TauCeti.CStarCategory.norm_comp_dagger_le_polarization`: polarization norm bound.
-* `TauCeti.CStarCategory.exists_ne_zero_smul_id_eq_dagger_comp`: if the endomorphisms of `Y`
-  are scalars, `dagger e ≫ e` is a nonzero multiple of `𝟙 Y` for nonzero `e` into `Y`.
-* `TauCeti.CStarCategory.norm_id`, `TauCeti.CStarCategory.isZero_iff_norm_id_eq_zero`, and
-  `TauCeti.CStarCategory.not_isZero_iff_norm_id_eq_one`: zero-object vs nonzero identity norms,
-  together with norm formulas for unitary arrows.
-* `TauCeti.CStarCategory.norm_comp_sq_of_dagger_comp_eq_smul_id` and
-  `TauCeti.CStarCategory.norm_comp_sq_of_comp_dagger_eq_smul_id`: composing with an arrow `u`
-  with `dagger u ≫ u = c • 𝟙` (respectively `u ≫ dagger u = c • 𝟙`) multiplies squared norms
-  by `‖c‖`.
-* `CategoryTheory.End.instCStarAlgebra`: each endomorphism algebra `End X` is a unital
-  C*-algebra, with Mathlib's operator-order multiplication and the dagger as star.
-* `CategoryTheory.End.nonneg_iff`: the positive elements of `End X` are exactly the composites
-  `f ≫ dagger f` for arrows `f` out of `X`.
-* `CategoryTheory.End.comp_comp_dagger_mono`: conjugation `a ↦ g†ag` by an arrow `g` is
-  monotone.
-* `CategoryTheory.End.comp_comp_dagger_le_norm_smul`: `g†ag ≤ ‖a‖ g†g` for self-adjoint `a`.
-* `CategoryTheory.Iso.norm_endStarAlgEquiv`, `CategoryTheory.Iso.nnNorm_endStarAlgEquiv`, and
-  `CategoryTheory.Iso.endStarAlgEquiv_nonneg_iff`: conjugation by a unitary isomorphism is
-  isometric and an order isomorphism on endomorphism C*-algebras.
+* {forward}`TauCeti.CStarCategory`: the C\*-category axioms on given Hom norms.
+* {forward}`TauCeti.CStarCategory.norm_dagger` and
+  {forward}`TauCeti.CStarCategory.norm_self_comp_dagger`: the dagger is isometric and the
+  C\*-identity holds with equality.
+* {forward}`TauCeti.CStarCategory.norm_comp_dagger_sq_le` and
+  {forward}`TauCeti.CStarCategory.norm_dagger_comp_sq_le`: norm Cauchy–Schwarz inequalities.
+* {forward}`TauCeti.CStarCategory.norm_comp_dagger_le_polarization`: polarization norm bound.
+* {forward}`TauCeti.CStarCategory.exists_ne_zero_smul_id_eq_dagger_comp`: if the endomorphisms of
+  $`Y` are scalars, $`\operatorname{dagger}(e) \gg e` is a nonzero multiple of $`\mathbb{1}_Y` for
+  nonzero $`e` into $`Y`.
+* {forward}`TauCeti.CStarCategory.norm_id`,
+  {forward}`TauCeti.CStarCategory.isZero_iff_norm_id_eq_zero`, and
+  {forward}`TauCeti.CStarCategory.not_isZero_iff_norm_id_eq_one`: zero-object vs nonzero identity
+  norms, together with norm formulas for unitary arrows.
+* {forward}`TauCeti.CStarCategory.norm_comp_sq_of_dagger_comp_eq_smul_id` and
+  {forward}`TauCeti.CStarCategory.norm_comp_sq_of_comp_dagger_eq_smul_id`: composing with an arrow
+  $`u` with $`\operatorname{dagger}(u) \gg u = c \cdot \mathbb{1}` (respectively
+  $`u \gg \operatorname{dagger}(u) = c \cdot \mathbb{1}`) multiplies squared norms by $`\|c\|`.
+* {forward}`CategoryTheory.End.instCStarAlgebra`: each endomorphism algebra
+  $`\operatorname{End}(X)` is a unital C\*-algebra, with Mathlib's operator-order multiplication and
+  the dagger as star.
+* {forward}`CategoryTheory.End.nonneg_iff`: the positive elements of $`\operatorname{End}(X)` are
+  exactly the composites $`f \gg \operatorname{dagger}(f)` for arrows $`f` out of $`X`.
+* {forward}`CategoryTheory.End.comp_comp_dagger_mono`: conjugation $`a \mapsto g^\dagger a g` by an
+  arrow $`g` is monotone.
+* {forward}`CategoryTheory.End.comp_comp_dagger_le_norm_smul`:
+  $`g^\dagger a g \le \|a\| \, g^\dagger g` for self-adjoint $`a`.
+* {forward}`CategoryTheory.Iso.norm_endStarAlgEquiv`,
+  {forward}`CategoryTheory.Iso.nnNorm_endStarAlgEquiv`, and
+  {forward}`CategoryTheory.Iso.endStarAlgEquiv_nonneg_iff`: conjugation by a unitary isomorphism is
+  isometric and an order isomorphism on endomorphism C\*-algebras.
 
 ## Implementation notes
 
-As for Mathlib's `CStarModule`, the class takes the Hom norms as `Norm` parameters and asks for
-a `NormedSpace.Core`, rather than registering `NormedAddCommGroup` instances on Hom types: a
-concrete category such as Hilbert spaces already carries normed structures on its Hom types,
-whose uniformities need not be definitionally those induced by the norm. The abbreviations
-`TauCeti.CStarCategory.normedAddCommGroup` and `TauCeti.CStarCategory.normedSpace` provide
-these structures when no others are present. The type `End X` has no prior norm, so its
-normed and C*-algebra structures are global instances.
+As for Mathlib's {name (scope := "Mathlib.Analysis.CStarAlgebra.Module.Defs")}`CStarModule`, the
+class takes the Hom norms as {name}`Norm` parameters and asks for a {name}`NormedSpace.Core`, rather
+than registering {name}`NormedAddCommGroup` instances on Hom types: a concrete category such as
+Hilbert spaces already carries normed structures on its Hom types, whose uniformities need not be
+definitionally those induced by the norm. The abbreviations
+{forward}`TauCeti.CStarCategory.normedAddCommGroup` and {forward}`TauCeti.CStarCategory.normedSpace`
+provide these structures when no others are present. The type $`\operatorname{End}(X)` has no prior
+norm, so its normed and C\*-algebra structures are global instances.
 
 ## References
 
-* P. Ghez, R. Lima, J. E. Roberts, *W*-categories*, Pacific J. Math. 120 (1985), 79–109.
-* P. D. Mitchener, *C*-categories*, Proc. London Math. Soc. 84 (2002), 375–404.
+* P. Ghez, R. Lima, J. E. Roberts, _W\*-categories_, Pacific J. Math. 120 (1985), 79–109.
+* P. D. Mitchener, _C\*-categories_, Proc. London Math. Soc. 84 (2002), 375–404.
 -/
 
 public section
@@ -82,10 +95,11 @@ universe v u
 
 namespace TauCeti
 
-/-- A *C*-category* structure on given norms of the Hom spaces of a complex linear dagger
+/-- A _C\*-category_ structure on given norms of the Hom spaces of a complex linear dagger
 category: the Hom spaces are complex Banach spaces, composition is contractive, the
-C*-inequality `‖f‖² ≤ ‖f†f‖` holds, and `f†f` has the form `g†g` for an endomorphism `g`
-of the source of `f`. Here `f†f` is the operator-order composite `f ≫ dagger f`. -/
+C\*-inequality $`\|f\|^2 \le \|f^\dagger f\|` holds, and $`f^\dagger f` has the form $`g^\dagger g`
+for an endomorphism $`g` of the source of $`f`. Here $`f^\dagger f` is the operator-order composite
+$`f \gg \operatorname{dagger}(f)`. -/
 class CStarCategory (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
     [∀ X Y : C, Norm (X ⟶ Y)] : Prop where
@@ -97,9 +111,11 @@ class CStarCategory (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
     CompleteSpace (X ⟶ Y)
   /-- Composition is contractive. -/
   norm_comp_le {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : ‖f ≫ g‖ ≤ ‖f‖ * ‖g‖
-  /-- The C*-inequality; equality follows (`TauCeti.CStarCategory.norm_self_comp_dagger`). -/
+  /-- The C\*-inequality; equality follows
+  ({forward}`TauCeti.CStarCategory.norm_self_comp_dagger`). -/
   norm_mul_self_le {X Y : C} (f : X ⟶ Y) : ‖f‖ * ‖f‖ ≤ ‖f ≫ dagger f‖
-  /-- Positivity of `f†f` in `End X`: it is `g†g` for some endomorphism `g` of `X`. -/
+  /-- Positivity of $`f^\dagger f` in {lean}`End X`: it is $`g^\dagger g` for some endomorphism $`g`
+  of {lean}`X`. -/
   exists_self_comp_dagger_eq {X Y : C} (f : X ⟶ Y) :
     ∃ g : X ⟶ X, f ≫ dagger f = g ≫ dagger g
 
@@ -109,13 +125,13 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
-/-- The normed group structure of a Hom space of a C*-category. This is not an instance:
+/-- The normed group structure of a Hom space of a C\*-category. This is not an instance:
 a Hom type may already carry a normed structure with a better uniformity. -/
 abbrev normedAddCommGroup (X Y : C) : NormedAddCommGroup (X ⟶ Y) :=
   .ofCore (normedSpaceCore X Y)
 
-/-- The complex normed space structure of a Hom space of a C*-category. This is not an
-instance, for the same reason as `TauCeti.CStarCategory.normedAddCommGroup`. -/
+/-- The complex normed space structure of a Hom space of a C\*-category. This is not an
+instance, for the same reason as {name}`TauCeti.CStarCategory.normedAddCommGroup`. -/
 abbrev normedSpace (X Y : C) :
     letI := normedAddCommGroup X Y
     NormedSpace ℂ (X ⟶ Y) :=
@@ -148,7 +164,7 @@ theorem norm_add_le (f g : X ⟶ Y) : ‖f + g‖ ≤ ‖f‖ + ‖g‖ :=
 @[simp] theorem norm_neg (f : X ⟶ Y) : ‖-f‖ = ‖f‖ := by
   simpa using norm_smul (-1 : ℂ) f
 
-/-- The dagger of a C*-category is isometric. -/
+/-- The dagger of a C\*-category is isometric. -/
 @[simp] theorem norm_dagger (f : X ⟶ Y) : ‖dagger f‖ = ‖f‖ := by
   -- `‖f‖² ≤ ‖f ≫ dagger f‖ ≤ ‖f‖ ‖dagger f‖` gives `‖f‖ ≤ ‖dagger f‖`, for `f` and `dagger f`.
   have key : ∀ {X Y : C} (f : X ⟶ Y), ‖f‖ ≤ ‖dagger f‖ := by
@@ -160,26 +176,26 @@ theorem norm_add_le (f g : X ⟶ Y) : ‖f + g‖ ≤ ‖f‖ + ‖g‖ :=
     · exact le_of_mul_le_mul_left h hf
   exact le_antisymm (by simpa using key (dagger f)) (key f)
 
-/-- The C*-identity: `‖f†f‖ = ‖f‖²`, where `f†f` is `f ≫ dagger f`. -/
+/-- The C\*-identity: $`\|f^\dagger f\| = \|f\|^2`, where $`f^\dagger f` is {lean}`f ≫ dagger f`. -/
 theorem norm_self_comp_dagger (f : X ⟶ Y) : ‖f ≫ dagger f‖ = ‖f‖ ^ 2 := by
   rw [pow_two]
   refine le_antisymm ?_ (norm_mul_self_le f)
   simpa using norm_comp_le f (dagger f)
 
-/-- The C*-identity for `f f†`, where `f f†` is `dagger f ≫ f`. -/
+/-- The C\*-identity for $`f f^\dagger`, where $`f f^\dagger` is {lean}`dagger f ≫ f`. -/
 theorem norm_dagger_comp_self (f : X ⟶ Y) : ‖dagger f ≫ f‖ = ‖f‖ ^ 2 := by
   simpa using norm_self_comp_dagger (dagger f)
 
-/-- An arrow `f` with `f†f = 0`, that is `f ≫ dagger f = 0`, is zero. -/
+/-- An arrow {lean}`f` with $`f^\dagger f = 0`, that is {lean}`f ≫ dagger f = 0`, is zero. -/
 @[simp] theorem self_comp_dagger_eq_zero {f : X ⟶ Y} : f ≫ dagger f = 0 ↔ f = 0 := by
   rw [← norm_eq_zero, norm_self_comp_dagger, pow_eq_zero_iff two_ne_zero, norm_eq_zero]
 
-/-- An arrow `f` with `f f† = 0`, that is `dagger f ≫ f = 0`, is zero. -/
+/-- An arrow {lean}`f` with $`f f^\dagger = 0`, that is {lean}`dagger f ≫ f = 0`, is zero. -/
 @[simp] theorem dagger_comp_self_eq_zero {f : X ⟶ Y} : dagger f ≫ f = 0 ↔ f = 0 := by
   rw [← norm_eq_zero, norm_dagger_comp_self, pow_eq_zero_iff two_ne_zero, norm_eq_zero]
 
-/-- If every endomorphism of `Y` is a scalar, then `dagger e ≫ e` is a nonzero multiple of the
-identity of `Y` for every nonzero `e : Z ⟶ Y`. -/
+/-- If every endomorphism of {lean}`Y` is a scalar, then {lean}`dagger e ≫ e` is a nonzero multiple
+of the identity of {lean}`Y` for every nonzero $`e : Z \longrightarrow Y`. -/
 theorem exists_ne_zero_smul_id_eq_dagger_comp (hY : Function.Surjective (algebraMap ℂ (End Y)))
     {e : Z ⟶ Y} (he : e ≠ 0) : ∃ c : ℂ, c ≠ 0 ∧ c • 𝟙 Y = dagger e ≫ e := by
   obtain ⟨c, hc⟩ := End.exists_smul_id_eq_of_surjective hY (dagger e ≫ e)
@@ -187,8 +203,8 @@ theorem exists_ne_zero_smul_id_eq_dagger_comp (hY : Function.Surjective (algebra
   rintro rfl
   exact he (dagger_comp_self_eq_zero.1 (by simpa using hc.symm))
 
-/-- Norm Cauchy–Schwarz inequality for `f ≫ dagger g`:
-`‖f ≫ dagger g‖ ^ 2 ≤ ‖f ≫ dagger f‖ * ‖g ≫ dagger g‖`. -/
+/-- Norm Cauchy–Schwarz inequality for {lean}`f ≫ dagger g`:
+{lean}`‖f ≫ dagger g‖ ^ 2 ≤ ‖f ≫ dagger f‖ * ‖g ≫ dagger g‖`. -/
 theorem norm_comp_dagger_sq_le (f : X ⟶ Y) (g : Z ⟶ Y) :
     ‖f ≫ dagger g‖ ^ 2 ≤ ‖f ≫ dagger f‖ * ‖g ≫ dagger g‖ := by
   calc
@@ -198,13 +214,13 @@ theorem norm_comp_dagger_sq_le (f : X ⟶ Y) (g : Z ⟶ Y) :
     _ = ‖f ≫ dagger f‖ * ‖g ≫ dagger g‖ := by
       rw [norm_self_comp_dagger, norm_self_comp_dagger]
 
-/-- Norm Cauchy–Schwarz inequality for `dagger f ≫ g`:
-`‖dagger f ≫ g‖ ^ 2 ≤ ‖dagger f ≫ f‖ * ‖dagger g ≫ g‖`. -/
+/-- Norm Cauchy–Schwarz inequality for {lean}`dagger f ≫ g`:
+{lean}`‖dagger f ≫ g‖ ^ 2 ≤ ‖dagger f ≫ f‖ * ‖dagger g ≫ g‖`. -/
 theorem norm_dagger_comp_sq_le (f : Y ⟶ X) (g : Y ⟶ Z) :
     ‖dagger f ≫ g‖ ^ 2 ≤ ‖dagger f ≫ f‖ * ‖dagger g ≫ g‖ := by
   simpa only [dagger_dagger] using norm_comp_dagger_sq_le (dagger f) (dagger g)
 
-/-- Polarization norm bound on `f ≫ dagger g` in terms of the four polarized combinations. -/
+/-- Polarization norm bound on {lean}`f ≫ dagger g` in terms of the four polarized combinations. -/
 theorem norm_comp_dagger_le_polarization (f g : X ⟶ Y) :
     ‖f ≫ dagger g‖ ≤
       (4 : ℝ)⁻¹ * (‖f + g‖ ^ 2 + ‖f - g‖ ^ 2 +
@@ -248,14 +264,15 @@ section Transport
 
 variable [Preadditive C] {X : C} [Norm (X ⟶ X)]
 
-/-- Transport `NormedSpace.Core` from `X ⟶ X` to `End X` along `End.asHom`. -/
+/-- Transport {name}`NormedSpace.Core` from $`X \longrightarrow X` to {lean}`End X` along
+{name}`End.asHom`. -/
 theorem normedSpaceCoreOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X)) : NormedSpace.Core 𝕜 (End X) :=
   hcore.induced (End.linearEquiv (R := 𝕜)).toLinearMap
     (End.linearEquiv (R := 𝕜)).injective fun _ => rfl
 
-/-- Transport `NormedRing` on `End X` from a `NormedSpace.Core` on `X ⟶ X` and submultiplicative
-composition. -/
+/-- Transport {name}`NormedRing` on {lean}`End X` from a {name}`NormedSpace.Core` on
+$`X \longrightarrow X` and submultiplicative composition. -/
 @[expose, instance_reducible]
 def normedRingOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X))
@@ -265,8 +282,8 @@ def normedRingOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
   norm_mul_le a b := by
     simpa only [norm_def, mul_asHom, mul_comm ‖a.asHom‖] using hcomp b.asHom a.asHom
 
-/-- Transport `NormedAlgebra` on `End X` from a `NormedSpace.Core` on `X ⟶ X` and
-submultiplicative composition. -/
+/-- Transport {name}`NormedAlgebra` on {lean}`End X` from a {name}`NormedSpace.Core` on
+$`X \longrightarrow X` and submultiplicative composition. -/
 @[expose, instance_reducible]
 def normedAlgebraOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X))
@@ -276,7 +293,8 @@ def normedAlgebraOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
   letI := normedRingOf hcore hcomp
   ⟨fun c a => ((normedSpaceCoreOf hcore).norm_smul c a).le⟩
 
-/-- Transport `End X ≃ₗᵢ[𝕜] (X ⟶ X)` from a `NormedSpace.Core` on `X ⟶ X`. -/
+/-- Transport a linear isometric equivalence over $`\Bbbk` between $`\operatorname{End}(X)` and
+$`X \longrightarrow X` from a {name}`NormedSpace.Core` on $`X \longrightarrow X`. -/
 def linearIsometryEquivOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X)) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf hcore)
@@ -287,28 +305,29 @@ def linearIsometryEquivOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
   { toLinearEquiv := End.linearEquiv
     norm_map' _ := rfl }
 
-/-- Forward evaluation of `End.linearIsometryEquivOf`. -/
+/-- Forward evaluation of {name}`End.linearIsometryEquivOf`. -/
 @[simp] theorem linearIsometryEquivOf_apply {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X)) (a : End X) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf hcore)
     letI := NormedAddCommGroup.ofCore hcore
     linearIsometryEquivOf hcore a = a.asHom := (rfl)
 
-/-- Inverse evaluation of `End.linearIsometryEquivOf`. -/
+/-- Inverse evaluation of {name}`End.linearIsometryEquivOf`. -/
 @[simp] theorem linearIsometryEquivOf_symm_apply {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X)) (f : X ⟶ X) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf hcore)
     letI := NormedAddCommGroup.ofCore hcore
     (linearIsometryEquivOf hcore).symm f = End.of f := (rfl)
 
-/-- Forgetting the norm from `End.linearIsometryEquivOf` recovers `End.linearEquiv`. -/
+/-- Forgetting the norm from {name}`End.linearIsometryEquivOf` recovers {name}`End.linearEquiv`. -/
 @[simp] theorem linearIsometryEquivOf_toLinearEquiv {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X)) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf hcore)
     letI := NormedAddCommGroup.ofCore hcore
     (linearIsometryEquivOf hcore).toLinearEquiv = End.linearEquiv := (rfl)
 
-/-- Transport completeness from `X ⟶ X` to `End X` along `End.linearIsometryEquivOf`. -/
+/-- Transport completeness from $`X \longrightarrow X` to {lean}`End X` along
+{name}`End.linearIsometryEquivOf`. -/
 theorem completeSpaceOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X))
     (hcomplete : letI := NormedAddCommGroup.ofCore hcore; CompleteSpace (X ⟶ X)) :
@@ -319,8 +338,8 @@ theorem completeSpaceOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
   letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf hcore)
   (linearIsometryEquivOf hcore).toIsometryEquiv.completeSpace
 
-/-- Transport `CStarRing` on `End X` from a `NormedSpace.Core` on `X ⟶ X`, submultiplicative
-composition, and the C*-inequality on `X ⟶ X`. -/
+/-- Transport {name}`CStarRing` on {lean}`End X` from a {name}`NormedSpace.Core` on {lean}`X ⟶ X`,
+submultiplicative composition, and the C\*-inequality on {lean}`X ⟶ X`. -/
 theorem cstarRingOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
     [DaggerCategory C] [DaggerPreadditive C]
     (hcore : NormedSpace.Core 𝕜 (X ⟶ X))
@@ -331,8 +350,8 @@ theorem cstarRingOf {𝕜 : Type*} [NormedField 𝕜] [Linear 𝕜 C]
   letI := normedRingOf hcore hcomp
   ⟨fun a => by simpa only [norm_def, mul_asHom, star_asHom] using hmul_self a.asHom⟩
 
-/-- Transport `CStarAlgebra` on `End X` from a complex `NormedSpace.Core`, completeness,
-submultiplicative composition, and the C*-inequality on `X ⟶ X`. -/
+/-- Transport {name}`CStarAlgebra` on {lean}`End X` from a complex {name}`NormedSpace.Core`,
+completeness, submultiplicative composition, and the C\*-inequality on {lean}`X ⟶ X`. -/
 @[expose, instance_reducible]
 def cstarAlgebraOf [Linear ℂ C] [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
     (hcore : NormedSpace.Core ℂ (X ⟶ X))
@@ -351,58 +370,59 @@ end Transport
 variable [Preadditive C] [Linear ℂ C] [DaggerCategory C] [DaggerPreadditive C]
   [DaggerLinear ℂ C] [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C] {X : C}
 
-/-- The normed space axioms for `End X`, transported from the Hom space of `X`. -/
+/-- The normed space axioms for {lean}`End X`, transported from the Hom space of {lean}`X`. -/
 theorem normedSpaceCore (X : C) : NormedSpace.Core ℂ (End X) :=
   normedSpaceCoreOf (CStarCategory.normedSpaceCore X X)
 
-/-- `End X` is a normed group for the norm of its underlying arrows. -/
+/-- {lean}`End X` is a normed group for the norm of its underlying arrows. -/
 instance instNormedAddCommGroup : NormedAddCommGroup (End X) :=
   .ofCore (normedSpaceCore X)
 
-/-- `End X` is a normed ring: its operator-order multiplication is submultiplicative. -/
+/-- {lean}`End X` is a normed ring: its operator-order multiplication is submultiplicative. -/
 instance instNormedRing : NormedRing (End X) :=
   normedRingOf (CStarCategory.normedSpaceCore X X) (fun f g => CStarCategory.norm_comp_le f g)
 
-/-- `End X` is a normed complex algebra. -/
+/-- {lean}`End X` is a normed complex algebra. -/
 instance instNormedAlgebra : NormedAlgebra ℂ (End X) :=
   normedAlgebraOf (CStarCategory.normedSpaceCore X X) (fun f g => CStarCategory.norm_comp_le f g)
 
-/-- `End X` is complete, since the Hom space of `X` is. -/
+/-- {lean}`End X` is complete, since the Hom space of {lean}`X` is. -/
 instance instCompleteSpace : CompleteSpace (End X) :=
   completeSpaceOf (CStarCategory.normedSpaceCore X X) (CStarCategory.completeSpace X X)
 
-/-- The C*-identity in `End X`, from the C*-inequality of the category. -/
+/-- The C\*-identity in {lean}`End X`, from the C\*-inequality of the category. -/
 instance instCStarRing : CStarRing (End X) :=
   cstarRingOf (CStarCategory.normedSpaceCore X X) (fun f g => CStarCategory.norm_comp_le f g)
     (fun f => CStarCategory.norm_mul_self_le f)
 
-/-- Each endomorphism algebra of a C*-category is a unital C*-algebra, with the dagger as
+/-- Each endomorphism algebra of a C\*-category is a unital C\*-algebra, with the dagger as
 star and Mathlib's operator-order multiplication. -/
 instance instCStarAlgebra : CStarAlgebra (End X) :=
   cstarAlgebraOf (CStarCategory.normedSpaceCore X X) (CStarCategory.completeSpace X X)
     (fun f g => CStarCategory.norm_comp_le f g) (fun f => CStarCategory.norm_mul_self_le f)
 
-/-- The positive cone of the C*-algebra `End X`: self-adjoint elements with nonnegative
+/-- The positive cone of the C\*-algebra {lean}`End X`: self-adjoint elements with nonnegative
 spectrum. -/
 instance instPartialOrder : PartialOrder (End X) := CStarAlgebra.spectralOrder (End X)
 
-/-- The order of `End X` is the C*-algebra order. -/
+/-- The order of {lean}`End X` is the C\*-algebra order. -/
 instance instStarOrderedRing : StarOrderedRing (End X) :=
   CStarAlgebra.spectralOrderedRing (End X)
 
-/-- For an arrow `f` out of `X`, the endomorphism `f†f`, that is `f ≫ dagger f`, is
-positive in the C*-algebra `End X`. -/
+/-- For an arrow {lean}`f` out of {lean}`X`, the endomorphism $`f^\dagger f`, that is
+{lean}`f ≫ dagger f`, is positive in the C\*-algebra {lean}`End X`. -/
 theorem self_comp_dagger_nonneg {Y : C} (f : X ⟶ Y) : 0 ≤ End.of (f ≫ dagger f) := by
   obtain ⟨g, hg⟩ := CStarCategory.exists_self_comp_dagger_eq f
   rw [hg]
   exact star_mul_self_nonneg (End.of g)
 
-/-- For an arrow `f : X ⟶ Y`, the endomorphism `dagger f ≫ f` is positive in `End Y`. -/
+/-- For an arrow $`f : X \longrightarrow Y`, the endomorphism {lean}`dagger f ≫ f` is positive in
+{lean}`End Y`. -/
 theorem dagger_comp_self_nonneg {Y : C} (f : X ⟶ Y) : 0 ≤ End.of (dagger f ≫ f) := by
   simpa only [dagger_dagger] using self_comp_dagger_nonneg (dagger f)
 
-/-- The positive elements of `End X` are exactly the endomorphisms `f ≫ dagger f`, for arrows
-`f` out of `X`. -/
+/-- The positive elements of {lean}`End X` are exactly the endomorphisms
+$`f \gg \operatorname{dagger}(f)`, for arrows $`f` out of {lean}`X`. -/
 theorem nonneg_iff {a : End X} : 0 ≤ a ↔ ∃ (Y : C) (f : X ⟶ Y), a = End.of (f ≫ dagger f) := by
   refine ⟨fun ha => ?_, ?_⟩
   · obtain ⟨b, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 ha
@@ -410,8 +430,9 @@ theorem nonneg_iff {a : End X} : 0 ≤ a ↔ ∃ (Y : C) (f : X ⟶ Y), a = End.
   · rintro ⟨Y, f, rfl⟩
     exact self_comp_dagger_nonneg f
 
-/-- Conjugation by an arrow `g : X ⟶ Y` is monotone from `End Y` to `End X`: `a ≤ b` implies
-`g†ag ≤ g†bg`, that is `g ≫ a ≫ dagger g ≤ g ≫ b ≫ dagger g`. -/
+/-- Conjugation by an arrow $`g : X \longrightarrow Y` is monotone from {lean}`End Y` to
+{lean}`End X`: $`a \le b` implies $`g^\dagger a g \le g^\dagger b g`, that is
+$`g \gg a \gg \operatorname{dagger}(g) \le g \gg b \gg \operatorname{dagger}(g)`. -/
 theorem comp_comp_dagger_mono {Y : C} (g : X ⟶ Y) {a b : End Y} (hab : a ≤ b) :
     End.of (g ≫ a.asHom ≫ dagger g) ≤ End.of (g ≫ b.asHom ≫ dagger g) := by
   obtain ⟨h, hh⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 (sub_nonneg.2 hab)
@@ -424,8 +445,9 @@ theorem comp_comp_dagger_mono {Y : C} (g : X ⟶ Y) {a b : End Y} (hab : a ≤ b
   rw [← sub_nonneg, key]
   exact self_comp_dagger_nonneg _
 
-/-- For a self-adjoint `a : End Y` and an arrow `g : X ⟶ Y`, the conjugate `g†ag`, that is
-`g ≫ a ≫ dagger g`, is at most `‖a‖ g†g` in `End X`. -/
+/-- For a self-adjoint {lean}`a : End Y` and an arrow $`g : X \longrightarrow Y`, the conjugate
+$`g^\dagger a g`, that is $`g \gg a \gg \operatorname{dagger}(g)`, is at most
+$`\|a\| \, g^\dagger g` in {lean}`End X`. -/
 theorem comp_comp_dagger_le_norm_smul {Y : C} (g : X ⟶ Y) (a : End Y)
     (ha : IsSelfAdjoint a := by cfc_tac) :
     End.of (g ≫ a.asHom ≫ dagger g) ≤ ‖a‖ • End.of (g ≫ dagger g) := by
@@ -442,9 +464,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 variable {W X Y Z : C}
 
-/-! ### Identity, unitary, and zero-object norm formulas -/
+/-! # Identity, unitary, and zero-object norm formulas -/
 
-/-- The identity arrow of any object in a C*-category has norm `0` or `1`. -/
+/-- The identity arrow of any object in a C\*-category has norm $`0` or $`1`. -/
 theorem norm_id_eq_zero_or_one (X : C) : ‖(𝟙 X : X ⟶ X)‖ = 0 ∨ ‖(𝟙 X : X ⟶ X)‖ = 1 := by
   by_cases hX : (𝟙 X : X ⟶ X) = 0
   · left; simp [hX]
@@ -462,45 +484,45 @@ theorem norm_id {X : C} (hX : ¬ Limits.IsZero X) : ‖𝟙 X‖ = 1 :=
     (IsStarProjection.one (End X)).norm_eq_one
       (mt (congrArg End.asHom) (mt (Limits.IsZero.iff_id_eq_zero X).mpr hX))
 
-/-- Every arrow out of a zero object has norm `0`. -/
+/-- Every arrow out of a zero object has norm $`0`. -/
 theorem _root_.CategoryTheory.Limits.IsZero.norm_hom_left (hX : Limits.IsZero X) (f : X ⟶ Y) :
     ‖f‖ = 0 := by
   rw [hX.eq_of_src f 0, norm_zero]
 
-/-- Every arrow into a zero object has norm `0`. -/
+/-- Every arrow into a zero object has norm $`0`. -/
 theorem _root_.CategoryTheory.Limits.IsZero.norm_hom_right (hY : Limits.IsZero Y) (f : X ⟶ Y) :
     ‖f‖ = 0 := by
   rw [hY.eq_of_tgt f 0, norm_zero]
 
-/-- The identity arrow of a zero object has norm `0`. -/
+/-- The identity arrow of a zero object has norm $`0`. -/
 theorem _root_.CategoryTheory.Limits.IsZero.norm_id (hX : Limits.IsZero X) :
     ‖(𝟙 X : X ⟶ X)‖ = 0 :=
   hX.norm_hom_left (𝟙 X)
 
-/-- An object in a C*-category is a zero object precisely when its identity arrow has norm `0`. -/
+/-- An object in a C\*-category is a zero object precisely when its identity arrow has norm $`0`. -/
 theorem isZero_iff_norm_id_eq_zero (X : C) : Limits.IsZero X ↔ ‖(𝟙 X : X ⟶ X)‖ = 0 := by
   rw [Limits.IsZero.iff_id_eq_zero, norm_eq_zero]
 
-/-- An object in a C*-category is nonzero precisely when its identity arrow has norm `1`. -/
+/-- An object in a C\*-category is nonzero precisely when its identity arrow has norm $`1`. -/
 theorem not_isZero_iff_norm_id_eq_one (X : C) : ¬ Limits.IsZero X ↔ ‖(𝟙 X : X ⟶ X)‖ = 1 := by
   rw [isZero_iff_norm_id_eq_zero]
   rcases norm_id_eq_zero_or_one X with h | h <;> simp [h]
 
-/-- If `X ⟶ X` is nontrivial, the identity arrow `𝟙 X` has norm `1`. -/
+/-- If $`X \longrightarrow X` is nontrivial, the identity arrow {lean}`𝟙 X` has norm $`1`. -/
 @[simp] theorem norm_id_of_nontrivial (X : C) [Nontrivial (X ⟶ X)] :
     ‖(𝟙 X : X ⟶ X)‖ = 1 := by
   refine (not_isZero_iff_norm_id_eq_one X).mp fun hX => ?_
   obtain ⟨f, g, hfg⟩ := exists_pair_ne (X ⟶ X)
   exact hfg (hX.eq_of_src f g)
 
-/-- In a C*-category with a chosen zero object `0`, `‖𝟙 (0 : C)‖ = 0`. -/
+/-- In a C\*-category with a chosen zero object $`0`, $`\|\mathbb{1}_0\| = 0`. -/
 theorem norm_id_zero_object [Limits.HasZeroObject C] :
     open scoped ZeroObject in
     ‖(𝟙 (0 : C) : (0 : C) ⟶ 0)‖ = 0 :=
   (Limits.isZero_zero C).norm_id
 
-/-- Pre-composing with an arrow satisfying `dagger u ≫ u = c • 𝟙 Y` multiplies squared norms
-by `‖c‖`. -/
+/-- Pre-composing with an arrow satisfying {lean}`dagger u ≫ u = c • 𝟙 Y` multiplies squared norms
+by $`\|c\|`. -/
 theorem norm_comp_sq_of_dagger_comp_eq_smul_id {u : X ⟶ Y} {c : ℂ}
     (hu : dagger u ≫ u = c • 𝟙 Y) (g : Y ⟶ Z) : ‖u ≫ g‖ ^ 2 = ‖c‖ * ‖g‖ ^ 2 := by
   have hcomp : dagger (u ≫ g) ≫ (u ≫ g) = c • (dagger g ≫ g) := by
@@ -511,20 +533,20 @@ theorem norm_comp_sq_of_dagger_comp_eq_smul_id {u : X ⟶ Y} {c : ℂ}
         rw [hu, Linear.smul_comp, Linear.comp_smul, Category.id_comp]
   rw [← norm_dagger_comp_self, hcomp, norm_smul, norm_dagger_comp_self]
 
-/-- Post-composing with an arrow satisfying `u ≫ dagger u = c • 𝟙 X` multiplies squared norms
-by `‖c‖`. -/
+/-- Post-composing with an arrow satisfying {lean}`u ≫ dagger u = c • 𝟙 X` multiplies squared norms
+by $`\|c\|`. -/
 theorem norm_comp_sq_of_comp_dagger_eq_smul_id {u : X ⟶ Y} {c : ℂ}
     (hu : u ≫ dagger u = c • 𝟙 X) (f : W ⟶ X) : ‖f ≫ u‖ ^ 2 = ‖c‖ * ‖f‖ ^ 2 := by
   rw [← norm_dagger, dagger_comp,
     norm_comp_sq_of_dagger_comp_eq_smul_id (by rwa [dagger_dagger]) (dagger f), norm_dagger]
 
-/-- Pre-composing with an arrow satisfying `dagger u ≫ u = 𝟙 Y` preserves norms. -/
+/-- Pre-composing with an arrow satisfying {lean}`dagger u ≫ u = 𝟙 Y` preserves norms. -/
 theorem norm_comp_of_dagger_comp_id {u : X ⟶ Y} (hu : dagger u ≫ u = 𝟙 Y) (g : Y ⟶ Z) :
     ‖u ≫ g‖ = ‖g‖ :=
   (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp <| by
     simpa using norm_comp_sq_of_dagger_comp_eq_smul_id (c := 1) (by rwa [one_smul]) g
 
-/-- Post-composing with an arrow satisfying `u ≫ dagger u = 𝟙 X` preserves norms. -/
+/-- Post-composing with an arrow satisfying {lean}`u ≫ dagger u = 𝟙 X` preserves norms. -/
 theorem norm_comp_of_comp_dagger_id {u : X ⟶ Y} (hu : u ≫ dagger u = 𝟙 X) (f : W ⟶ X) :
     ‖f ≫ u‖ = ‖f‖ :=
   (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp <| by
@@ -540,8 +562,8 @@ theorem norm_comp_of_comp_dagger_id {u : X ⟶ Y} (hu : u ≫ dagger u = 𝟙 X)
     (f : W ⟶ X) : ‖f ≫ u‖ = ‖f‖ :=
   norm_comp_of_comp_dagger_id hu.hom_dagger_id f
 
-/-- The norm of a unitary arrow `u : X ⟶ Y` equals `‖𝟙 X‖` (`1` when `X` is nonzero, `0` when `X`
-is a zero object). -/
+/-- The norm of a unitary arrow $`u : X \longrightarrow Y` equals $`\|𝟙 X\|` ($`1` when {lean}`X` is
+nonzero, $`0` when {lean}`X` is a zero object). -/
 theorem _root_.TauCeti.IsUnitary.norm_eq_norm_id {u : X ⟶ Y} (hu : IsUnitary u) :
     ‖u‖ = ‖(𝟙 X : X ⟶ X)‖ := by
   calc
@@ -549,11 +571,11 @@ theorem _root_.TauCeti.IsUnitary.norm_eq_norm_id {u : X ⟶ Y} (hu : IsUnitary u
     _ = ‖u ≫ dagger u‖ := (hu.norm_comp_left (dagger u)).symm
     _ = ‖(𝟙 X : X ⟶ X)‖ := by rw [hu.hom_dagger_id]
 
-/-- Every unitary arrow is a contraction (`‖u‖ ≤ 1`). -/
+/-- Every unitary arrow is a contraction ($`\|u\| \le 1`). -/
 theorem _root_.TauCeti.IsUnitary.norm_le_one {u : X ⟶ Y} (hu : IsUnitary u) : ‖u‖ ≤ 1 :=
   hu.norm_eq_norm_id.trans_le (norm_id_le_one X)
 
-/-- A unitary arrow out of an object with nontrivial endomorphisms has norm `1`. -/
+/-- A unitary arrow out of an object with nontrivial endomorphisms has norm $`1`. -/
 theorem _root_.TauCeti.IsUnitary.norm_eq_one {u : X ⟶ Y} (hu : IsUnitary u)
     [Nontrivial (X ⟶ X)] : ‖u‖ = 1 := by
   rw [hu.norm_eq_norm_id, norm_id_of_nontrivial]
@@ -568,21 +590,21 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [CategoryTheory.Linear �
   [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
-/-- Conjugation by a unitary isomorphism is isometric on endomorphism C*-algebras. -/
+/-- Conjugation by a unitary isomorphism is isometric on endomorphism C\*-algebras. -/
 @[simp] theorem norm_endStarAlgEquiv {R : Type*} [Semiring R] [CategoryTheory.Linear R C]
     {X Y : C} (e : X ≅ Y) (he : IsUnitary e.hom) (a : End X) :
     ‖e.endStarAlgEquiv R he a‖ = ‖a‖ := by
   rw [End.norm_def, endStarAlgEquiv_apply_asHom, he.dagger.norm_comp_left,
     he.norm_comp_right, ← End.norm_def]
 
-/-- Nonnegative-norm version of `CategoryTheory.Iso.norm_endStarAlgEquiv`. -/
+/-- Nonnegative-norm version of {name}`CategoryTheory.Iso.norm_endStarAlgEquiv`. -/
 @[simp] theorem nnNorm_endStarAlgEquiv {R : Type*} [Semiring R] [CategoryTheory.Linear R C]
     {X Y : C} (e : X ≅ Y) (he : IsUnitary e.hom) (a : End X) :
     ‖e.endStarAlgEquiv R he a‖₊ = ‖a‖₊ :=
   NNReal.eq (e.norm_endStarAlgEquiv he a)
 
 /-- Conjugation by a unitary isomorphism preserves and reflects positivity in endomorphism
-C*-algebras. -/
+C\*-algebras. -/
 @[simp] theorem endStarAlgEquiv_nonneg_iff {R : Type*} [Semiring R] [CategoryTheory.Linear R C]
     {X Y : C} (e : X ≅ Y) (he : IsUnitary e.hom) {a : End X} :
     0 ≤ e.endStarAlgEquiv R he a ↔ 0 ≤ a := by

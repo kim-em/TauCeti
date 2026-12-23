@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Nuclear
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.CompletelyBounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix amplification of nuclear completely positive contractions
 
-The amplification `φₙ : M_n(A) → M_n(B)` of a completely positive map, applying `φ` entrywise
-(`CompletelyPositiveMap.mapCStarMatrix`), is completely positive, and a contraction when `φ` is
-(`CompletelyPositiveMap.norm_mapCStarMatrix_apply_le`).
+The amplification $`\varphi_n : M_n(A) \to M_n(B)` of a completely positive map, applying $`\varphi`
+entrywise ({name}`CompletelyPositiveMap.mapCStarMatrix`), is completely positive, and a contraction
+when $`\varphi` is ({name}`CompletelyPositiveMap.norm_mapCStarMatrix_apply_le`).
 
-If `φ` is a nuclear contraction, so is every amplification
-(`CompletelyPositiveMap.IsNuclearContraction.mapCStarMatrix`): a net of factorizations
-`βᵢ ∘ αᵢ` through `M_k` converging to `φ` pointwise amplifies to factorizations
-`(βᵢ)ₙ ∘ (αᵢ)ₙ` through `M_n(M_k) ≅ M_{n × k}`, a nuclear C⋆-algebra, converging to `φₙ`
-entrywise, hence in norm, since the norm of `M_n(B)` induces the product topology.
+If $`\varphi` is a nuclear contraction, so is every amplification
+({forward}`CompletelyPositiveMap.IsNuclearContraction.mapCStarMatrix`): a net of factorizations
+$`\beta_i \circ \alpha_i` through $`M_k` converging to $`\varphi` pointwise amplifies to
+factorizations $`(\beta_i)_n \circ (\alpha_i)_n` through $`M_n(M_k) \cong M_{n \times k}`, a nuclear
+C⋆-algebra, converging to $`\varphi_n` entrywise, hence in norm, since the norm of $`M_n(B)` induces
+the product topology.
 
 ## Main declarations
 
-* `CompletelyPositiveMap.IsNuclearContraction.mapCStarMatrix`: amplifications of nuclear
+* {forward}`CompletelyPositiveMap.IsNuclearContraction.mapCStarMatrix`: amplifications of nuclear
   contractions are nuclear contractions.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   Encyclopaedia of Mathematical Sciences 122, Springer (2006), IV.3.1.4.
 -/
 
@@ -44,8 +48,8 @@ variable {A B : Type*}
   [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- **Amplifications of nuclear contractions.** If `φ : A → B` is a nuclear contraction, so is its
-amplification `φₙ : M_n(A) → M_n(B)`. -/
+/-- *Amplifications of nuclear contractions.* If $`\varphi : A \to B` is a nuclear contraction, so
+is its amplification $`\varphi_n : M_n(A) \to M_n(B)`. -/
 theorem IsNuclearContraction.mapCStarMatrix {φ : A →CP B} (h : φ.IsNuclearContraction)
     (n : Type*) [Fintype n] : (φ.mapCStarMatrix n).IsNuclearContraction := by
   classical

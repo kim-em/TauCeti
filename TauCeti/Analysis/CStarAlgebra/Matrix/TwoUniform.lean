@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Schatten
 import TauCeti.Analysis.CStarAlgebra.Matrix.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of two-uniform convexity and smoothness for the Schatten gauges of matrices
 
-For conjugate exponents `1 < p, q` and `0 < c`, the Schatten gauge `‖·‖ₚ`
-(`TauCeti.matrixLpGauge`) on `CStarMatrix n n ℂ` satisfies the two-uniform convexity inequality
-`‖u‖ₚ ^ 2 + c ‖v‖ₚ ^ 2 ≤ (‖u + v‖ₚ ^ 2 + ‖u - v‖ₚ ^ 2) / 2` for all `u` and `v` exactly when
-`‖·‖_q` satisfies the two-uniform smoothness inequality
-`(‖x + y‖_q ^ 2 + ‖x - y‖_q ^ 2) / 2 ≤ ‖x‖_q ^ 2 + c⁻¹ ‖y‖_q ^ 2` for all `x` and `y`. With
-`c = p - 1`, so that `c⁻¹ = q - 1`, these are the two Ball–Carlen–Lieb inequalities: the one for
-the exponent `1 < p ≤ 2` is equivalent to the reversed one for the dual exponent `2 ≤ q`, in each
-matrix size. This is the matrix case of the duality between the two notions
-(`TauCeti.isTwoUniformlySmooth_strongDual_iff`), which does not apply directly because
-`matrixLpGauge` is not the norm of `CStarMatrix n n ℂ`; the trace pairing and Hölder duality of
-`TauCeti.Analysis.CStarAlgebra.Matrix.Holder` take the place of the dual space.
+For conjugate exponents $`1 < p, q` and $`0 < c`, the Schatten gauge $`\|\cdot\|_p`
+({name}`TauCeti.matrixLpGauge`) on {forward_lean}`CStarMatrix n n ℂ` satisfies the two-uniform
+convexity inequality $`\|u\|_p^2 + c \|v\|_p^2 \le (\|u + v\|_p^2 + \|u - v\|_p^2) / 2` for all $`u`
+and $`v` exactly when $`\|\cdot\|_q` satisfies the two-uniform smoothness inequality
+$`(\|x + y\|_q^2 + \|x - y\|_q^2) / 2 \le \|x\|_q^2 + c^{-1} \|y\|_q^2` for all $`x` and $`y`. With
+$`c = p - 1`, so that $`c^{-1} = q - 1`, these are the two Ball–Carlen–Lieb inequalities: the one
+for the exponent $`1 < p \le 2` is equivalent to the reversed one for the dual exponent $`2 \le q`,
+in each matrix size. This is the matrix case of the duality between the two notions
+({name (scope := "TauCeti.Analysis.Convex.Uniform.TwoUniform")}`TauCeti.isTwoUniformlySmooth_strongDual_iff`),
+which does not apply directly because {name (full := TauCeti.matrixLpGauge)}`matrixLpGauge` is not
+the norm of {forward_lean}`CStarMatrix n n ℂ`; the trace pairing and Hölder duality of
+{module}`TauCeti.Analysis.CStarAlgebra.Matrix.Holder` take the place of the dual space.
 
 ## Proof
 
-For the smoothness of `‖·‖_q`, pair `x + y` and `x - y` with dual elements `u` and `v`, so that
-`‖x + y‖_q ^ 2 + ‖x - y‖_q ^ 2 = re tr (u (x + y)) + re tr (v (x - y))`. Writing `u = a + b` and
-`v = a - b`, the right side is `2 re tr (a x) + 2 re tr (b y)`, which Hölder's inequality and
-`2 s t ≤ s ^ 2 + t ^ 2` bound by `‖a‖ₚ ^ 2 + c ‖b‖ₚ ^ 2 + ‖x‖_q ^ 2 + c⁻¹ ‖y‖_q ^ 2`, and the
-convexity inequality bounds `‖a‖ₚ ^ 2 + c ‖b‖ₚ ^ 2` by half the left side. The converse pairs `u`
-and `v` with dual elements `x` and `c⁻¹ y` in the same way.
+For the smoothness of $`\|\cdot\|_q`, pair $`x + y` and $`x - y` with dual elements $`u` and $`v`,
+so that
+$`\|x + y\|_q^2 + \|x - y\|_q^2 = \operatorname{re} \operatorname{tr}(u (x + y)) + \operatorname{re} \operatorname{tr}(v (x - y))`.
+Writing $`u = a + b` and $`v = a - b`, the right side is
+$`2 \operatorname{re} \operatorname{tr}(a x) + 2 \operatorname{re} \operatorname{tr}(b y)`, which
+Hölder's inequality and $`2 s t \le s^2 + t^2` bound by
+$`\|a\|_p^2 + c \|b\|_p^2 + \|x\|_q^2 + c^{-1} \|y\|_q^2`, and the convexity inequality bounds
+$`\|a\|_p^2 + c \|b\|_p^2` by half the left side. The converse pairs $`u` and $`v` with dual
+elements $`x` and $`c^{-1} y` in the same way.
 
 ## Main statements
 
-* `TauCeti.forall_matrixLpGauge_twoUniformlyConvex_iff_forall_twoUniformlySmooth`: the duality
-  for a general constant `0 < c`.
-* `TauCeti.forall_matrixLpGauge_twoUniformlyConvex_sub_one_iff_forall_twoUniformlySmooth_sub_one`:
-  the Ball–Carlen–Lieb constants `p - 1` and `q - 1`.
+* {forward}`TauCeti.forall_matrixLpGauge_twoUniformlyConvex_iff_forall_twoUniformlySmooth`: the
+  duality for a general constant $`0 < c`.
+* {forward}`TauCeti.forall_matrixLpGauge_twoUniformlyConvex_sub_one_iff_forall_twoUniformlySmooth_sub_one`:
+  the Ball–Carlen–Lieb constants $`p - 1` and $`q - 1`.
 
 ## References
 
@@ -56,7 +63,8 @@ namespace TauCeti
 variable {n : Type*} [Fintype n]
 
 /-- The real trace pairing turns the two polarizations into a sum:
-`re tr ((a + b) (x + y)) + re tr ((a - b) (x - y)) = 2 re tr (a x) + 2 re tr (b y)`. -/
+$`\operatorname{re} \operatorname{tr}((a + b) (x + y)) + \operatorname{re} \operatorname{tr}((a - b) (x - y)) = 2 \operatorname{re} \operatorname{tr}(a x) + 2 \operatorname{re} \operatorname{tr}(b y)`.
+-/
 private theorem re_trace_add_mul_add_add_re_trace_sub_mul_sub (a b x y : CStarMatrix n n ℂ) :
     (Matrix.trace (CStarMatrix.ofMatrix.symm ((a + b) * (x + y)))).re +
         (Matrix.trace (CStarMatrix.ofMatrix.symm ((a - b) * (x - y)))).re =
@@ -67,8 +75,8 @@ private theorem re_trace_add_mul_add_add_re_trace_sub_mul_sub (a b x y : CStarMa
     Complex.sub_re]
   ring
 
-/-- Two-uniform convexity of `‖·‖ₚ` with constant `c` gives two-uniform smoothness of the dual
-gauge `‖·‖_q` with constant `c⁻¹`. -/
+/-- Two-uniform convexity of $`\|\cdot\|_p` with constant {lean}`c` gives two-uniform smoothness of
+the dual gauge $`\|\cdot\|_q` with constant $`c^{-1}`. -/
 private theorem twoUniformlySmooth_of_twoUniformlyConvex {p q : ℝ≥0} (hpq : p.HolderConjugate q)
     {c : ℝ} (hc : 0 < c)
     (h : ∀ u v : CStarMatrix n n ℂ, matrixLpGauge p u ^ 2 + c * matrixLpGauge p v ^ 2 ≤
@@ -99,8 +107,8 @@ private theorem twoUniformlySmooth_of_twoUniformlyConvex {p q : ℝ≥0} (hpq : 
   --   ≤ ‖a‖ₚ ^ 2 + c ‖b‖ₚ ^ 2 + ‖x‖_q ^ 2 + c⁻¹ ‖y‖_q ^ 2 ≤ S / 2 + ‖x‖_q ^ 2 + c⁻¹ ‖y‖_q ^ 2`.
   linarith
 
-/-- Two-uniform smoothness of `‖·‖_q` with constant `c` gives two-uniform convexity of the dual
-gauge `‖·‖ₚ` with constant `c⁻¹`. -/
+/-- Two-uniform smoothness of $`\|\cdot\|_q` with constant {lean}`c` gives two-uniform convexity of
+the dual gauge $`\|\cdot\|_p` with constant $`c^{-1}`. -/
 private theorem twoUniformlyConvex_of_twoUniformlySmooth {p q : ℝ≥0} (hpq : p.HolderConjugate q)
     {c : ℝ} (hc : 0 < c)
     (h : ∀ x y : CStarMatrix n n ℂ,
@@ -138,10 +146,11 @@ private theorem twoUniformlyConvex_of_twoUniformlySmooth {p q : ℝ≥0} (hpq : 
   -- bounds the last two terms by `‖u‖ₚ ^ 2 + c⁻¹ ‖v‖ₚ ^ 2`.
   linarith
 
-/-- **Duality of two-uniform convexity and smoothness for the Schatten gauges.** For conjugate
-exponents `p` and `q` and `0 < c`, `‖u‖ₚ ^ 2 + c ‖v‖ₚ ^ 2 ≤ (‖u + v‖ₚ ^ 2 + ‖u - v‖ₚ ^ 2) / 2` for
-all `u` and `v` exactly when `(‖x + y‖_q ^ 2 + ‖x - y‖_q ^ 2) / 2 ≤ ‖x‖_q ^ 2 + c⁻¹ ‖y‖_q ^ 2` for
-all `x` and `y`. -/
+/-- *Duality of two-uniform convexity and smoothness for the Schatten gauges.* For conjugate
+exponents {lean}`p` and {lean}`q` and $`0 < c`,
+$`\|u\|_p^2 + c \|v\|_p^2 \le (\|u + v\|_p^2 + \|u - v\|_p^2) / 2` for all $`u` and $`v` exactly
+when $`(\|x + y\|_q^2 + \|x - y\|_q^2) / 2 \le \|x\|_q^2 + c^{-1} \|y\|_q^2` for all $`x` and $`y`.
+-/
 theorem forall_matrixLpGauge_twoUniformlyConvex_iff_forall_twoUniformlySmooth {p q : ℝ≥0}
     (hpq : p.HolderConjugate q) {c : ℝ} (hc : 0 < c) :
     (∀ u v : CStarMatrix n n ℂ, matrixLpGauge p u ^ 2 + c * matrixLpGauge p v ^ 2 ≤
@@ -152,10 +161,10 @@ theorem forall_matrixLpGauge_twoUniformlyConvex_iff_forall_twoUniformlySmooth {p
   refine ⟨twoUniformlySmooth_of_twoUniformlyConvex hpq hc, fun h ↦ ?_⟩
   simpa only [inv_inv] using twoUniformlyConvex_of_twoUniformlySmooth hpq (inv_pos.mpr hc) h
 
-/-- **Duality of the Ball–Carlen–Lieb inequalities for matrices.** For conjugate exponents `p`
-and `q`, `‖u‖ₚ ^ 2 + (p - 1) ‖v‖ₚ ^ 2 ≤ (‖u + v‖ₚ ^ 2 + ‖u - v‖ₚ ^ 2) / 2` for all `u` and `v`
-exactly when `(‖x + y‖_q ^ 2 + ‖x - y‖_q ^ 2) / 2 ≤ ‖x‖_q ^ 2 + (q - 1) ‖y‖_q ^ 2` for all `x`
-and `y`. -/
+/-- *Duality of the Ball–Carlen–Lieb inequalities for matrices.* For conjugate exponents {lean}`p`
+and {lean}`q`, $`\|u\|_p^2 + (p - 1) \|v\|_p^2 \le (\|u + v\|_p^2 + \|u - v\|_p^2) / 2` for all $`u`
+and $`v` exactly when $`(\|x + y\|_q^2 + \|x - y\|_q^2) / 2 \le \|x\|_q^2 + (q - 1) \|y\|_q^2` for
+all $`x` and $`y`. -/
 theorem forall_matrixLpGauge_twoUniformlyConvex_sub_one_iff_forall_twoUniformlySmooth_sub_one
     {p q : ℝ≥0} (hpq : p.HolderConjugate q) :
     (∀ u v : CStarMatrix n n ℂ, matrixLpGauge p u ^ 2 + ((p : ℝ) - 1) * matrixLpGauge p v ^ 2 ≤

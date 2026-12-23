@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.GaussianSmearing
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
 
+set_option doc.verso true
+
 /-!
 # Entire analytic elements form a core for the generator
 
 For a point-norm continuous real action on a possibly nonunital C⋆-algebra, Gaussian smearing
 commutes with the infinitesimal generator on its domain. Consequently the smearings of a domain
 element converge to it together with their generator values. Thus the entire analytic subalgebra
-is a core in the sense of `LinearPMap.HasCore`: closing the restriction of the generator to
+is a core in the sense of {name}`LinearPMap.HasCore`: closing the restriction of the generator to
 this subalgebra recovers the full generator.
 
 This graph approximation allows identities involving the generator to be extended from entire
@@ -23,7 +25,7 @@ No unitality or countability assumption is needed.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*, second edition,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_, second edition,
 Section 2.5.3, for Gaussian approximation by entire analytic elements.
 -/
 

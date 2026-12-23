@@ -10,35 +10,42 @@ public import TauCeti.Analysis.CStarAlgebra.Action.KMS.Basic
 public import TauCeti.Analysis.VonNeumannAlgebra.Adjoin
 import TauCeti.Analysis.CStarAlgebra.Action.GaussianSmearing
 import TauCeti.Analysis.CStarAlgebra.GNS.VonNeumannAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The GNS vector of a KMS state is separating
 
-Let `α` be a point-norm continuous real action on a unital C⋆-algebra `A`, and let `ω` be a
-β-KMS state of `α` for some real `β`. Write `π_ω` for the GNS representation of `ω` on the
-Hilbert space `H_ω`, `[a]` for the class of `a ∈ A` in `H_ω`, and `Ω = [1]` for the cyclic
-vector. The vector `Ω` is *separating* for the von Neumann algebra `M = π_ω(A)''`: an operator
-`x ∈ M` with `x Ω = 0` is zero,
-`TauCeti.CStarAction.IsKMSState.eq_zero_of_apply_toPreGNS_one_eq_zero`. Since `Ω` is also cyclic
-for `M`, the pair `(M, Ω)` is the input of Tomita–Takesaki modular theory.
+Let $`\alpha` be a point-norm continuous real action on a unital C⋆-algebra $`A`, and let $`\omega`
+be a β-KMS state of $`\alpha` for some real $`\beta`. Write $`\pi_{\omega}` for the GNS
+representation of $`\omega` on the Hilbert space $`H_{\omega}`, $`[a]` for the class of $`a \in A`
+in $`H_{\omega}`, and $`\Omega = [1]` for the cyclic vector. The vector $`\Omega` is _separating_
+for the von Neumann algebra $`M = \pi_{\omega}(A)''`: an operator $`x \in M` with $`x \Omega = 0` is
+zero, {forward}`TauCeti.CStarAction.IsKMSState.eq_zero_of_apply_toPreGNS_one_eq_zero`. Since
+$`\Omega` is also cyclic for $`M`, the pair $`(M, \Omega)` is the input of Tomita–Takesaki modular
+theory.
 
-The first step extends the analytic KMS identity `ω (a⋆ c α_{iβ}(b)) = ω (b a⋆ c)` from
-`π_ω(c)` to every `x ∈ M`: `⟪[a], x [α_{iβ}(b)]⟫ = ⟪[a b⋆], x Ω⟫` for `a ∈ A` and entire
-analytic `b`, `TauCeti.CStarAction.IsKMSState.inner_apply_toPreGNS_entireExtension_mul_I`. Both
-sides are vector functionals of `x` and agree on `π_ω(A)`, so they agree on `M` by the von
-Neumann density theorem, `PositiveLinearMap.inner_apply_eq_of_mem_gnsVonNeumannAlgebra`.
+The first step extends the analytic KMS identity
+$`\omega(a^{\star} c \, \alpha_{i\beta}(b)) = \omega(b \, a^{\star} c)` from $`\pi_{\omega}(c)` to
+every $`x \in M`:
+$`\langle [a], x [\alpha_{i\beta}(b)] \rangle = \langle [a b^{\star}], x \Omega \rangle` for
+$`a \in A` and entire analytic $`b`,
+{forward}`TauCeti.CStarAction.IsKMSState.inner_apply_toPreGNS_entireExtension_mul_I`. Both sides are
+vector functionals of $`x` and agree on $`\pi_{\omega}(A)`, so they agree on $`M` by the von Neumann
+density theorem, {name}`PositiveLinearMap.inner_apply_eq_of_mem_gnsVonNeumannAlgebra`.
 
-If `x Ω = 0`, the identity makes `x [α_{iβ}(b)]` orthogonal to every class `[a]`. The classes are
-dense in `H_ω`, so `x [α_{iβ}(b)] = 0`. Every entire analytic element has the form `α_{iβ}(b)`,
-namely for `b = α_{-iβ}(c)`, and the entire analytic elements are dense in `A`, so `x` vanishes on
-the dense subspace of classes and `x = 0`.
+If $`x \Omega = 0`, the identity makes $`x [\alpha_{i\beta}(b)]` orthogonal to every class $`[a]`.
+The classes are dense in $`H_{\omega}`, so $`x [\alpha_{i\beta}(b)] = 0`. Every entire analytic
+element has the form $`\alpha_{i\beta}(b)`, namely for $`b = \alpha_{-i\beta}(c)`, and the entire
+analytic elements are dense in $`A`, so $`x` vanishes on the dense subspace of classes and $`x = 0`.
 
-The argument uses neither invariance of `ω` nor the condition `β ≠ 0`. At `β = 0` the KMS states
-are the tracial states, so the GNS vector of a tracial state is separating as well.
+The argument uses neither invariance of $`\omega` nor the condition $`\beta \ne 0`. At $`\beta = 0`
+the KMS states are the tracial states, so the GNS vector of a tracial state is separating as well.
 
 ## References
 
-Bratteli–Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+Bratteli–Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
 Corollary 5.3.9, for the separating property of the GNS vector of a KMS state.
 -/
 
@@ -52,11 +59,13 @@ namespace TauCeti.CStarAction
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {α : CStarAction (Multiplicative ℝ) A} {β : ℝ} {ω : A →P[ℂ] ℂ}
 
-/-- **The KMS condition on the GNS von Neumann algebra.** Let `ω` be a β-KMS state on a unital
-C⋆-algebra, with GNS representation `π_ω`, classes `[a]` and GNS vector `Ω = [1]`. For every
-operator `x` in the von Neumann algebra `π_ω(A)''`, every `a` and every entire analytic `b`,
-`⟪[a], x [α_{iβ}(b)]⟫ = ⟪[a b⋆], x Ω⟫`. For `x = π_ω(c)` this is the analytic KMS identity
-`ω (a⋆ c α_{iβ}(b)) = ω (b a⋆ c)`. -/
+/-- *The KMS condition on the GNS von Neumann algebra.* Let {lean}`ω` be a β-KMS state on a unital
+C⋆-algebra, with GNS representation $`\pi_{\omega}`, classes $`[a]` and GNS vector $`\Omega = [1]`.
+For every operator {lean}`x` in the von Neumann algebra $`\pi_{\omega}(A)''`, every {lean}`a` and
+every entire analytic {lean}`b`,
+$`\langle [a], x [\alpha_{i\beta}(b)] \rangle = \langle [a b^{\star}], x \Omega \rangle`. For
+$`x = \pi_{\omega}(c)` this is the analytic KMS identity
+$`\omega(a^{\star} c \, \alpha_{i\beta}(b)) = \omega(b \, a^{\star} c)`. -/
 theorem IsKMSState.inner_apply_toPreGNS_entireExtension_mul_I (hω : α.IsKMSState β ω)
     {x : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
     (hx : x ∈ VonNeumannAlgebra.adjoin (Set.range ω.toPositiveLinearMap.gnsStarAlgHom))
@@ -79,9 +88,9 @@ theorem IsKMSState.inner_apply_toPreGNS_entireExtension_mul_I (hω : α.IsKMSSta
   rw [hπ, hπ, hinner, hinner, mul_one, ← mul_assoc,
     hω.apply_mul_entireExtension_mul_I _ hb, star_mul, star_star, mul_assoc]
 
-/-- **The GNS vector of a KMS state is separating.** Let `ω` be a β-KMS state on a unital
-C⋆-algebra, with GNS representation `π_ω` and GNS vector `Ω = [1]`. An operator `x` in the von
-Neumann algebra `π_ω(A)''` with `x Ω = 0` is zero. -/
+/-- *The GNS vector of a KMS state is separating.* Let {lean}`ω` be a β-KMS state on a unital
+C⋆-algebra, with GNS representation $`\pi_{\omega}` and GNS vector $`\Omega = [1]`. An operator
+{lean}`x` in the von Neumann algebra $`\pi_{\omega}(A)''` with $`x \Omega = 0` is zero. -/
 theorem IsKMSState.eq_zero_of_apply_toPreGNS_one_eq_zero (hω : α.IsKMSState β ω)
     {x : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
     (hx : x ∈ VonNeumannAlgebra.adjoin (Set.range ω.toPositiveLinearMap.gnsStarAlgHom))

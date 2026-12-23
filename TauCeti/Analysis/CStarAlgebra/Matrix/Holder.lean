@@ -10,44 +10,50 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 import TauCeti.Analysis.InnerProductSpace.KyFan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder duality for the Schatten gauges of matrices
 
-For conjugate exponents `1 < p, q` (`p⁻¹ + q⁻¹ = 1`) and `x, u : CStarMatrix n n ℂ`, the trace
-pairing satisfies Hölder's inequality `‖tr (u x)‖ ≤ ‖u‖ₚ ‖x‖_q` for the Schatten gauges
-`‖x‖ₚ = tr(|x|ᵖ) ^ (1 / p)` (`TauCeti.matrixLpGauge`, with the unnormalized trace), and it is
-sharp: every `x` has a dual element `u` with `‖u‖ₚ = ‖x‖_q` and `re tr (u x) = ‖x‖_q ^ 2`. So
-`‖x‖_q` is the largest value of `re tr (u x)` over the unit ball of `‖·‖ₚ`. This is the matrix
-case of the duality `Lᵖ(M)* = L^q(M)` of noncommutative `Lᵖ` spaces; the endpoint `p = ∞`,
-`q = 1` (operator norm against trace norm) is
-`TauCeti.norm_trace_mul_le_norm_mul_matrixLpGauge_one`.
+For conjugate exponents $`1 < p, q` ($`p^{-1} + q^{-1} = 1`) and
+$`x, u \in \operatorname{CStarMatrix}(n, n, \mathbb{C})`, the trace pairing satisfies Hölder's
+inequality $`\|\operatorname{tr}(u x)\| \le \|u\|_p \|x\|_q` for the Schatten gauges
+$`\|x\|_p = \operatorname{tr}(|x|^p)^{1 / p}` ({name}`TauCeti.matrixLpGauge`, with the unnormalized
+trace), and it is sharp: every $`x` has a dual element $`u` with $`\|u\|_p = \|x\|_q` and
+$`\operatorname{re} \operatorname{tr}(u x) = \|x\|_q^2`. So $`\|x\|_q` is the largest value of
+$`\operatorname{re} \operatorname{tr}(u x)` over the unit ball of $`\|\cdot\|_p`. This is the matrix
+case of the duality $`L^p(M)^* = L^q(M)` of noncommutative $`L^p` spaces; the endpoint
+$`p = \infty`, $`q = 1` (operator norm against trace norm) is
+{name}`TauCeti.norm_trace_mul_le_norm_mul_matrixLpGauge_one`.
 
 ## Proof
 
 Hölder's inequality follows from von Neumann's trace inequality
-`re tr (u x) ≤ ∑ᵢ σᵢ(u) σᵢ(x)`
-(`LinearMap.re_trace_comp_le_sum_singularValues_mul_singularValues`) and the scalar Hölder
-inequality for the singular values. For the dual element, write `h = x⋆x` and
-`g(t) = t ^ ((q - 2) / 2)` through the functional calculus of `h`, and take `u = g(h) x⋆`. Then
-`u x = g(h) h = h ^ (q / 2)` and `u u⋆ = g(h) h g(h) = h ^ (q - 1)`, so
-`re tr (u x) = ‖x‖_q ^ q` and `‖u‖ₚ ^ p = tr h ^ ((q - 1) p / 2) = ‖x‖_q ^ q`; a scalar multiple
-normalizes it. Since `h` has finitely many eigenvalues, `g` need not be continuous at `0`, where
-it may be unbounded when `q < 2`.
+$`\operatorname{re} \operatorname{tr}(u x) \le \sum_i \sigma_i(u) \sigma_i(x)`
+({name}`LinearMap.re_trace_comp_le_sum_singularValues_mul_singularValues`) and the scalar Hölder
+inequality for the singular values. For the dual element, write $`h = x^\star x` and
+$`g(t) = t^{(q - 2) / 2}` through the functional calculus of $`h`, and take $`u = g(h) x^\star`.
+Then $`u x = g(h) h = h^{q / 2}` and $`u u^\star = g(h) h g(h) = h^{q - 1}`, so
+$`\operatorname{re} \operatorname{tr}(u x) = \|x\|_q^q` and
+$`\|u\|_p^p = \operatorname{tr} h^{(q - 1) p / 2} = \|x\|_q^q`; a scalar multiple normalizes it.
+Since $`h` has finitely many eigenvalues, $`g` need not be continuous at $`0`, where it may be
+unbounded when $`q < 2`.
 
 ## Main statements
 
-* `TauCeti.re_trace_mul_le_matrixLpGauge_mul_matrixLpGauge`,
-  `TauCeti.norm_trace_mul_le_matrixLpGauge_mul_matrixLpGauge`: Hölder's inequality.
-* `TauCeti.exists_matrixLpGauge_eq_and_re_trace_mul_eq`: the dual element.
-* `TauCeti.isGreatest_re_trace_mul_matrixLpGauge`: `‖x‖_q` as a maximum over the unit ball
-  of `‖·‖ₚ`.
+* {forward}`TauCeti.re_trace_mul_le_matrixLpGauge_mul_matrixLpGauge`,
+  {forward}`TauCeti.norm_trace_mul_le_matrixLpGauge_mul_matrixLpGauge`: Hölder's inequality.
+* {forward}`TauCeti.exists_matrixLpGauge_eq_and_re_trace_mul_eq`: the dual element.
+* {forward}`TauCeti.isGreatest_re_trace_mul_matrixLpGauge`: $`\|x\|_q` as a maximum over the unit
+  ball of $`\|\cdot\|_p`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, GTM 169, Springer, 1997, Section IV.2 (Hölder's inequality and
+* R. Bhatia, _Matrix Analysis_, GTM 169, Springer, 1997, Section IV.2 (Hölder's inequality and
   duality for the Schatten norms).
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -60,8 +66,8 @@ namespace TauCeti
 
 variable {n : Type*} [Fintype n]
 
-/-- **Hölder's inequality for the Schatten gauges**, real-part form: for conjugate exponents `p`
-and `q`, `re tr (u x) ≤ ‖u‖ₚ ‖x‖_q`. -/
+/-- *Hölder's inequality for the Schatten gauges*, real-part form: for conjugate exponents {lean}`p`
+and {lean}`q`, $`\operatorname{re} \operatorname{tr}(u x) \le \|u\|_p \|x\|_q`. -/
 theorem re_trace_mul_le_matrixLpGauge_mul_matrixLpGauge {p q : ℝ≥0} (hpq : p.HolderConjugate q)
     (u x : CStarMatrix n n ℂ) :
     (Matrix.trace (CStarMatrix.ofMatrix.symm (u * x))).re ≤
@@ -81,8 +87,8 @@ theorem re_trace_mul_le_matrixLpGauge_mul_matrixLpGauge {p q : ℝ≥0} (hpq : p
     (Real.inner_le_Lp_mul_Lq_of_nonneg _ (NNReal.holderConjugate_coe_iff.mpr hpq)
       (fun _ _ ↦ B.singularValues_nonneg _) fun _ _ ↦ A.singularValues_nonneg _)
 
-/-- **Hölder's inequality for the Schatten gauges**: for conjugate exponents `p` and `q`,
-`‖tr (u x)‖ ≤ ‖u‖ₚ ‖x‖_q`. -/
+/-- *Hölder's inequality for the Schatten gauges*: for conjugate exponents {lean}`p` and {lean}`q`,
+$`\|\operatorname{tr}(u x)\| \le \|u\|_p \|x\|_q`. -/
 theorem norm_trace_mul_le_matrixLpGauge_mul_matrixLpGauge {p q : ℝ≥0}
     (hpq : p.HolderConjugate q) (u x : CStarMatrix n n ℂ) :
     ‖Matrix.trace (CStarMatrix.ofMatrix.symm (u * x))‖ ≤
@@ -103,15 +109,15 @@ theorem norm_trace_mul_le_matrixLpGauge_mul_matrixLpGauge {p q : ℝ≥0}
     ring
   rwa [hcz, Complex.ofReal_re] at h
 
-/-- The unnormalized dual element `g(x⋆x) x⋆` of `x` for the exponent `q`, with
-`g(t) = t ^ ((q - 2) / 2)` applied through the functional calculus of Hermitian matrices. -/
+/-- The unnormalized dual element $`g(x^\star x) x^\star` of {lean}`x` for the exponent {lean}`q`,
+with $`g(t) = t^{(q - 2) / 2}` applied through the functional calculus of Hermitian matrices. -/
 private def dualElement [DecidableEq n] (q : ℝ≥0) (x : CStarMatrix n n ℂ) : CStarMatrix n n ℂ :=
   CStarMatrix.ofMatrix (cfc (fun t : ℝ ↦ t ^ (((q : ℝ) - 2) / 2))
     ((CStarMatrix.ofMatrix.symm x)ᴴ * CStarMatrix.ofMatrix.symm x) *
       (CStarMatrix.ofMatrix.symm x)ᴴ)
 
-/-- `‖g(x⋆x) x⋆‖ₚ ^ p = ‖x‖_q ^ q`: indeed `u u⋆ = g(x⋆x) x⋆x g(x⋆x) = (x⋆x) ^ (q - 1)`, and
-`(q - 1) p = q`. -/
+/-- $`\|g(x^\star x) x^\star\|_p^p = \|x\|_q^q`: indeed
+$`u u^\star = g(x^\star x) x^\star x g(x^\star x) = (x^\star x)^{q - 1}`, and $`(q - 1) p = q`. -/
 private theorem matrixLpGauge_dualElement_rpow [DecidableEq n] {p q : ℝ≥0}
     (hpq : p.HolderConjugate q) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p (dualElement q x) ^ (p : ℝ) = matrixLpGauge q x ^ (q : ℝ) := by
@@ -145,7 +151,8 @@ private theorem matrixLpGauge_dualElement_rpow [DecidableEq n] {p q : ℝ≥0}
     congr 1
     linear_combination hpq'.sub_one_mul_conj / 2
 
-/-- `re tr (g(x⋆x) x⋆ x) = ‖x‖_q ^ q`, since `g(t) t = t ^ (q / 2)` for `t ≥ 0`. -/
+/-- $`\operatorname{re} \operatorname{tr}(g(x^\star x) x^\star x) = \|x\|_q^q`, since
+$`g(t) t = t^{q / 2}` for $`t \ge 0`. -/
 private theorem re_trace_dualElement_mul [DecidableEq n] {q : ℝ≥0} (hq : 0 < q)
     (x : CStarMatrix n n ℂ) :
     (Matrix.trace (CStarMatrix.ofMatrix.symm (dualElement q x * x))).re =
@@ -164,9 +171,11 @@ private theorem re_trace_dualElement_mul [DecidableEq n] {q : ℝ≥0} (hq : 0 <
   · rw [← Real.rpow_add_one ht.ne']
     ring_nf
 
-/-- **The dual element of the Schatten gauges.** For conjugate exponents `p` and `q`, every `x`
-has some `u` with `‖u‖ₚ = ‖x‖_q` and `re tr (u x) = ‖x‖_q ^ 2`, so Hölder's inequality
-`TauCeti.re_trace_mul_le_matrixLpGauge_mul_matrixLpGauge` is an equality at `u`. -/
+/-- *The dual element of the Schatten gauges.* For conjugate exponents {lean}`p` and {lean}`q`,
+every {lean}`x` has some $`u` with $`\|u\|_p = \|x\|_q` and
+$`\operatorname{re} \operatorname{tr}(u x) = \|x\|_q^2`, so Hölder's inequality
+{name}`TauCeti.re_trace_mul_le_matrixLpGauge_mul_matrixLpGauge` is an equality at $`u`.
+-/
 theorem exists_matrixLpGauge_eq_and_re_trace_mul_eq {p q : ℝ≥0} (hpq : p.HolderConjugate q)
     (x : CStarMatrix n n ℂ) :
     ∃ u : CStarMatrix n n ℂ, matrixLpGauge p u = matrixLpGauge q x ∧
@@ -193,8 +202,8 @@ theorem exists_matrixLpGauge_eq_and_re_trace_mul_eq {p q : ℝ≥0} (hpq : p.Hol
       Complex.re_ofReal_mul, hux, ← Real.rpow_add hN, ← Real.rpow_natCast]
     norm_num
 
-/-- **Duality of the Schatten gauges.** For conjugate exponents `p` and `q`, `‖x‖_q` is the
-largest value of `re tr (u x)` over `‖u‖ₚ ≤ 1`. -/
+/-- *Duality of the Schatten gauges.* For conjugate exponents {lean}`p` and {lean}`q`, $`\|x\|_q` is
+the largest value of $`\operatorname{re} \operatorname{tr}(u x)` over $`\|u\|_p \le 1`. -/
 theorem isGreatest_re_trace_mul_matrixLpGauge {p q : ℝ≥0} (hpq : p.HolderConjugate q)
     (x : CStarMatrix n n ℂ) :
     IsGreatest ((fun u ↦ (Matrix.trace (CStarMatrix.ofMatrix.symm (u * x))).re) ''

@@ -7,37 +7,44 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 import TauCeti.Topology.Algebra.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous functional calculus on eigenvectors
 
-For a point `μ`, let `g x = (f x - f μ) / (x - μ)` be the difference quotient of `f` at `μ`. The
-scalar identity `f x = g x (x - μ) + f μ` (valid at `x = μ` as well, since division by zero is
-zero) passes to the continuous functional calculus whenever `g` is continuous on the spectrum
-of `a`:
+For a point $`\mu`, let $`g x = (f x - f \mu) / (x - \mu)` be the difference quotient of $`f` at
+$`\mu`. The scalar identity $`f x = g x (x - \mu) + f \mu` (valid at $`x = \mu` as well, since
+division by zero is zero) passes to the continuous functional calculus whenever $`g` is continuous
+on the spectrum of $`a`:
 
-`cfc f a - f(μ) = cfc g a * (a - μ)`.
+$`\operatorname{cfc}(f, a) - f(\mu) = \operatorname{cfc}(g, a) \cdot (a - \mu)`.
 
-The hypothesis holds for every `f` when the spectrum of `a` is finite (`Set.Finite.continuousOn`),
-and for every `f` continuous on the spectrum when `μ` lies outside it.
+The hypothesis holds for every $`f` when the spectrum of $`a` is finite
+({name}`Set.Finite.continuousOn`), and for every $`f` continuous on the spectrum when $`\mu` lies
+outside it.
 
-Consequently `cfc f a` acts as multiplication by `f μ` on every eigenvector of `a` for the
-eigenvalue `μ`, in any module over the algebra. This is the description of the functional
-calculus through eigenvectors, which is exact in finite dimension: the main examples of elements
-with finite spectrum are the bounded operators on a finite-dimensional normed space, whose
+Consequently $`\operatorname{cfc}(f, a)` acts as multiplication by $`f \mu` on every eigenvector of
+$`a` for the eigenvalue $`\mu`, in any module over the algebra. This is the description of the
+functional calculus through eigenvectors, which is exact in finite dimension: the main examples of
+elements with finite spectrum are the bounded operators on a finite-dimensional normed space, whose
 spectrum is finite over every field of scalars acting compatibly
-(`ContinuousLinearMap.finite_spectrum`). There the eigenvector action identifies the continuous
-functional calculus with any spectral construction acting by `f μ` on the eigenvectors for `μ`.
+({name (scope := "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional")}`ContinuousLinearMap.finite_spectrum`).
+There the eigenvector action identifies the continuous functional calculus with any spectral
+construction acting by $`f \mu` on the eigenvectors for $`\mu`.
 
 ## Main results
 
-* `TauCeti.cfc_sub_algebraMap_eq_mul`: `cfc f a - f(μ) = cfc g a * (a - μ)` for the difference
-  quotient `g` of `f` at `μ`, whenever `g` is continuous on the spectrum of `a`.
-* `TauCeti.cfc_smul_of_smul_eq_algebraMap_smul`: if `a • m = μ • m` and the difference quotient
-  of `f` at `μ` is continuous on the spectrum of `a`, then `cfc f a • m = f(μ) • m`.
-* `TauCeti.cfc_indicator_smul_of_smul_eq_algebraMap_smul`: the spectral projection
-  `cfc (s.indicator 1) a` fixes every eigenvector of `a` for an eigenvalue `μ ∈ s`, when the
-  frontier of `s` misses the spectrum of `a`.
+* {forward}`TauCeti.cfc_sub_algebraMap_eq_mul`:
+  $`\operatorname{cfc}(f, a) - f(\mu) = \operatorname{cfc}(g, a) \cdot (a - \mu)` for the difference
+  quotient $`g` of $`f` at $`\mu`, whenever $`g` is continuous on the spectrum of $`a`.
+* {forward}`TauCeti.cfc_smul_of_smul_eq_algebraMap_smul`: if $`a \cdot m = \mu \cdot m` and the
+  difference quotient of $`f` at $`\mu` is continuous on the spectrum of $`a`, then
+  $`\operatorname{cfc}(f, a) \cdot m = f(\mu) \cdot m`.
+* {forward}`TauCeti.cfc_indicator_smul_of_smul_eq_algebraMap_smul`: the spectral projection
+  $`\operatorname{cfc}(\mathbf{1}_s, a)` fixes every eigenvector of $`a` for an eigenvalue
+  $`\mu \in s`, when the frontier of $`s` misses the spectrum of $`a`.
 -/
 
 public section
@@ -48,10 +55,11 @@ variable {R A : Type*} {p : A → Prop} [Field R] [StarRing R] [MetricSpace R]
   [IsTopologicalRing R] [ContinuousStar R] [TopologicalSpace A] [Ring A] [StarRing A]
   [Algebra R A] [ContinuousFunctionalCalculus R A p]
 
-/-- **Factoring out an eigenvalue.** For any point `μ`, if the difference quotient of `f` at `μ`
-is continuous on the spectrum of `a`, then `cfc f a - f(μ)` factors through `a - μ` via that
-difference quotient. The hypothesis holds for every `f` when the spectrum is finite
-(`Set.Finite.continuousOn`), and for `f` continuous on the spectrum when `μ` lies outside it. -/
+/-- *Factoring out an eigenvalue.* For any point {lean}`μ`, if the difference quotient of {lean}`f`
+at {lean}`μ` is continuous on the spectrum of {lean}`a`, then $`\operatorname{cfc}(f, a) - f(\mu)`
+factors through $`a - \mu` via that difference quotient. The hypothesis holds for every {lean}`f`
+when the spectrum is finite ({name}`Set.Finite.continuousOn`), and for {lean}`f` continuous on the
+spectrum when {lean}`μ` lies outside it. -/
 theorem cfc_sub_algebraMap_eq_mul (f : R → R) (a : A) (μ : R)
     (hg : ContinuousOn (fun x ↦ (f x - f μ) / (x - μ)) (spectrum R a) := by cfc_cont_tac)
     (ha : p a := by cfc_tac) :
@@ -67,10 +75,10 @@ theorem cfc_sub_algebraMap_eq_mul (f : R → R) (a : A) (μ : R)
   rw [cfc_add .., cfc_const .., cfc_mul .., cfc_sub .., cfc_id' .., cfc_const ..,
     add_sub_cancel_right]
 
-/-- **Eigenvector action.** If `a • m = μ • m` in a module over the algebra and the difference
-quotient of `f` at `μ` is continuous on the spectrum of `a`, then `cfc f a • m = f(μ) • m`. When
-the spectrum of `a` is finite, the hypothesis holds for every scalar function `f`
-(`Set.Finite.continuousOn`). -/
+/-- *Eigenvector action.* If $`a \cdot m = \mu \cdot m` in a module over the algebra and the
+difference quotient of {lean}`f` at {lean}`μ` is continuous on the spectrum of {lean}`a`, then
+$`\operatorname{cfc}(f, a) \cdot m = f(\mu) \cdot m`. When the spectrum of {lean}`a` is finite, the
+hypothesis holds for every scalar function {lean}`f` ({name}`Set.Finite.continuousOn`). -/
 theorem cfc_smul_of_smul_eq_algebraMap_smul {M : Type*} [AddCommGroup M] [Module A M]
     (f : R → R) {a : A} {μ : R} {m : M} (hm : a • m = algebraMap R A μ • m)
     (hg : ContinuousOn (fun x ↦ (f x - f μ) / (x - μ)) (spectrum R a) := by cfc_cont_tac)
@@ -79,9 +87,9 @@ theorem cfc_smul_of_smul_eq_algebraMap_smul {M : Type*} [AddCommGroup M] [Module
   rw [← sub_eq_zero, ← sub_smul, cfc_sub_algebraMap_eq_mul f a μ hg, mul_smul, sub_smul,
     hm, sub_self, smul_zero]
 
-/-- **Spectral projections fix eigenvectors.** If `a • m = μ • m` in a module over the algebra for
-some `μ ∈ s`, and the frontier of `s` misses the spectrum of `a`, then the spectral projection
-`cfc (s.indicator 1) a` fixes `m`. -/
+/-- *Spectral projections fix eigenvectors.* If $`a \cdot m = \mu \cdot m` in a module over the
+algebra for some $`\mu \in s`, and the frontier of {lean}`s` misses the spectrum of {lean}`a`, then
+the spectral projection {lean}`cfc (s.indicator 1) a` fixes {lean}`m`. -/
 theorem cfc_indicator_smul_of_smul_eq_algebraMap_smul [ContinuousInv₀ R] {M : Type*}
     [AddCommGroup M] [Module A M] {s : Set R} {a : A} {μ : R} {m : M}
     (hm : a • m = algebraMap R A μ • m) (hμ : μ ∈ s) (hs : Disjoint (frontier s) (spectrum R a))

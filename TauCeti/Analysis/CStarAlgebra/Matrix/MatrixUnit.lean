@@ -11,30 +11,36 @@ import Mathlib.Algebra.GroupWithZero.Pi
 import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrix units in `CStarMatrix`
+# Matrix units in {name}`CStarMatrix`
 
-This file develops matrix-unit identities for `CStarMatrix`:
+This file develops matrix-unit identities for {name}`CStarMatrix`:
 
-* `CStarMatrix.ofMatrix_single_mul_ofMatrix_single_same`,
-  `CStarMatrix.ofMatrix_single_mul_ofMatrix_single_of_ne`,
-  `CStarMatrix.ofMatrix_single_mul_mul_ofMatrix_single`,
-  `CStarMatrix.conjTranspose_ofMatrix_single`, `CStarMatrix.star_ofMatrix_single`,
-  `CStarMatrix.isIdempotentElem_ofMatrix_single_one`,
-  `CStarMatrix.sum_ofMatrix_single_one`, `CStarMatrix.eq_sum_ofMatrix_single`,
-  `CStarMatrix.eq_sum_smul_ofMatrix_single_one`, and their `Pi.single` product forms
-  `CStarMatrix.piSingle_ofMatrix_single_mul_same`,
-  `CStarMatrix.piSingle_ofMatrix_single_mul_of_ne`, `CStarMatrix.star_piSingle_ofMatrix_single`,
-  `CStarMatrix.piSingle_one_eq_sum_ofMatrix_single`,
-  `CStarMatrix.eq_sum_piSingle_ofMatrix_single`, and
-  `CStarMatrix.eq_sum_smul_piSingle_ofMatrix_single_one`: matrix-unit multiplication, adjoint, and
-  spanning identities for C⋆-matrices and their products.
-* `CStarMatrix.matrixUnit`: the matrix units `e_ij` of `M_n(ℂ)`, with
-  `CStarMatrix.ofMatrix_symm_matrixUnit`, `CStarMatrix.star_matrixUnit`,
-  `CStarMatrix.matrixUnit_mul_matrixUnit`, `CStarMatrix.isStarProjection_matrixUnit` (`e_ii` is a
-  projection), `CStarMatrix.norm_matrixUnit`: `‖e_ij‖ = 1`, and
-  `CStarMatrix.ofMatrix_of_matrixUnit_nonneg`: the block matrix `[e_ij]_ij` is positive.
+* {forward}`CStarMatrix.ofMatrix_single_mul_ofMatrix_single_same`,
+  {forward}`CStarMatrix.ofMatrix_single_mul_ofMatrix_single_of_ne`,
+  {forward}`CStarMatrix.ofMatrix_single_mul_mul_ofMatrix_single`,
+  {forward}`CStarMatrix.conjTranspose_ofMatrix_single`, {forward}`CStarMatrix.star_ofMatrix_single`,
+  {forward}`CStarMatrix.isIdempotentElem_ofMatrix_single_one`,
+  {forward}`CStarMatrix.sum_ofMatrix_single_one`, {forward}`CStarMatrix.eq_sum_ofMatrix_single`,
+  {forward}`CStarMatrix.eq_sum_smul_ofMatrix_single_one`, and their {name}`Pi.single` product forms
+  {forward}`CStarMatrix.piSingle_ofMatrix_single_mul_same`,
+  {forward}`CStarMatrix.piSingle_ofMatrix_single_mul_of_ne`,
+  {forward}`CStarMatrix.star_piSingle_ofMatrix_single`,
+  {forward}`CStarMatrix.piSingle_one_eq_sum_ofMatrix_single`,
+  {forward}`CStarMatrix.eq_sum_piSingle_ofMatrix_single`, and
+  {forward}`CStarMatrix.eq_sum_smul_piSingle_ofMatrix_single_one`: matrix-unit multiplication,
+  adjoint, and spanning identities for C⋆-matrices and their products.
+* {forward}`CStarMatrix.matrixUnit`: the matrix units $`e_{ij}` of $`M_n(\mathbb{C})`, with
+  {forward}`CStarMatrix.ofMatrix_symm_matrixUnit`, {forward}`CStarMatrix.star_matrixUnit`,
+  {forward}`CStarMatrix.matrixUnit_mul_matrixUnit`,
+  {forward}`CStarMatrix.isStarProjection_matrixUnit` ($`e_{ii}` is a projection),
+  {forward}`CStarMatrix.norm_matrixUnit`: $`\|e_{ij}\| = 1`, and
+  {forward}`CStarMatrix.ofMatrix_of_matrixUnit_nonneg`: the block matrix $`[e_{ij}]_{ij}` is
+  positive.
 -/
 
 public section
@@ -65,7 +71,7 @@ theorem ofMatrix_single_mul_ofMatrix_single_of_ne {l m k : Type*} [Fintype m]
     ofMatrix (Matrix.single i j c) * ofMatrix (Matrix.single j' p d) = 0 :=
   ofMatrix.symm.injective (by simp [h])
 
-/-- Sandwiching a C⋆-matrix between two matrix units extracts the `(i', j')` entry. -/
+/-- Sandwiching a C⋆-matrix between two matrix units extracts the $`(i', j')` entry. -/
 theorem ofMatrix_single_mul_mul_ofMatrix_single {l m k o : Type*} [Fintype m] [Fintype k]
     [DecidableEq l] [DecidableEq m] [DecidableEq k] [DecidableEq o]
     [NonUnitalNonAssocSemiring A] (i : l) (i' : m) (j' : k) (j : o) (a : A)
@@ -74,13 +80,13 @@ theorem ofMatrix_single_mul_mul_ofMatrix_single {l m k o : Type*} [Fintype m] [F
       ofMatrix (Matrix.single i j (a * M i' j' * b)) :=
   ofMatrix.symm.injective (by simp)
 
-/-- Every diagonal unit C⋆-matrix unit `ofMatrix (Matrix.single p p 1)` is idempotent. -/
+/-- Every diagonal unit C⋆-matrix unit {lean}`ofMatrix (Matrix.single p p 1)` is idempotent. -/
 theorem isIdempotentElem_ofMatrix_single_one [Fintype n] [DecidableEq n] [NonAssocSemiring A]
     (p : n) :
     IsIdempotentElem (ofMatrix (Matrix.single p p (1 : A))) := by
   rw [IsIdempotentElem, ofMatrix_single_mul_ofMatrix_single_same, mul_one]
 
-/-- The conjugate transpose of a C⋆-matrix unit swaps its indices and applies `star` to the
+/-- The conjugate transpose of a C⋆-matrix unit swaps its indices and applies {name}`star` to the
 entry. -/
 @[simp]
 theorem conjTranspose_ofMatrix_single {m : Type*} [DecidableEq m] [DecidableEq n]
@@ -88,7 +94,7 @@ theorem conjTranspose_ofMatrix_single {m : Type*} [DecidableEq m] [DecidableEq n
     (ofMatrix (Matrix.single i j a)).conjTranspose = ofMatrix (Matrix.single j i (star a)) :=
   ofMatrix.symm.injective (by simp)
 
-/-- The star of a square C⋆-matrix unit swaps its indices and applies `star` to the entry. -/
+/-- The star of a square C⋆-matrix unit swaps its indices and applies {name}`star` to the entry. -/
 @[simp]
 theorem star_ofMatrix_single [DecidableEq n] [AddMonoid A] [StarAddMonoid A]
     (i j : n) (a : A) :
@@ -109,7 +115,7 @@ theorem eq_sum_ofMatrix_single {m : Type*} [Fintype m] [Fintype n]
     exact Matrix.matrix_eq_sum_single (ofMatrix.symm M)
 
 /-- Every C⋆-matrix over a semiring expands as a linear combination of the unit matrix units
-`ofMatrix (Matrix.single i j 1)`. -/
+{lean}`fun (i : m) (j : n) => ofMatrix (Matrix.single i j (1 : A))`. -/
 theorem eq_sum_smul_ofMatrix_single_one {m : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] [Semiring A] (M : CStarMatrix m n A) :
     M = ∑ i : m, ∑ j : n, M i j • ofMatrix (Matrix.single i j (1 : A)) := by
@@ -117,8 +123,8 @@ theorem eq_sum_smul_ofMatrix_single_one {m : Type*} [Fintype m] [Fintype n]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   simp [smul_eq_mul]
 
-/-- Multiplying two single-block C⋆-matrix units in the same coordinate `i` with matching inner
-index `b` yields a single-block matrix unit with the product of their entries. -/
+/-- Multiplying two single-block C⋆-matrix units in the same coordinate {lean}`i` with matching
+inner index {lean}`b` yields a single-block matrix unit with the product of their entries. -/
 @[simp]
 theorem piSingle_ofMatrix_single_mul_same {ι : Type*} [DecidableEq ι] {n : ι → Type*}
     [∀ i, Fintype (n i)] [NonUnitalNonAssocSemiring A] (i : ι) [DecidableEq (n i)]
@@ -128,8 +134,8 @@ theorem piSingle_ofMatrix_single_mul_same {ι : Type*} [DecidableEq ι] {n : ι 
       Pi.single i (ofMatrix (Matrix.single a c (x * y))) := by
   rw [← Pi.single_mul, ofMatrix_single_mul_ofMatrix_single_same]
 
-/-- Multiplying two single-block C⋆-matrix units in the same coordinate `i` with distinct inner
-indices yields zero. -/
+/-- Multiplying two single-block C⋆-matrix units in the same coordinate {lean}`i` with distinct
+inner indices yields zero. -/
 @[simp]
 theorem piSingle_ofMatrix_single_mul_of_ne {ι : Type*} [DecidableEq ι] {n : ι → Type*}
     [∀ i, Fintype (n i)] [NonUnitalNonAssocSemiring A] (i : ι) [DecidableEq (n i)]
@@ -138,8 +144,8 @@ theorem piSingle_ofMatrix_single_mul_of_ne {ι : Type*} [DecidableEq ι] {n : ι
       Pi.single i (ofMatrix (Matrix.single b' c y)) = 0 := by
   rw [← Pi.single_mul, ofMatrix_single_mul_ofMatrix_single_of_ne a h c x y, Pi.single_zero]
 
-/-- The star of a single-block C⋆-matrix unit swaps its matrix indices and applies `star` to its
-entry. -/
+/-- The star of a single-block C⋆-matrix unit swaps its matrix indices and applies {name}`star` to
+its entry. -/
 theorem star_piSingle_ofMatrix_single {ι : Type*} [DecidableEq ι] {n : ι → Type*}
     [AddMonoid A] [StarAddMonoid A] (i : ι) [DecidableEq (n i)] (p q : n i) (a : A) :
     star (Pi.single i (ofMatrix (Matrix.single p q a)) :
@@ -147,8 +153,8 @@ theorem star_piSingle_ofMatrix_single {ι : Type*} [DecidableEq ι] {n : ι → 
       Pi.single i (ofMatrix (Matrix.single q p (star a))) := by
   simp
 
-/-- The `i`-th block identity in a product of C⋆-matrix algebras is the sum of the diagonal unit
-single-block matrix units at coordinate `i`. -/
+/-- The {lean}`i`-th block identity in a product of C⋆-matrix algebras is the sum of the diagonal
+unit single-block matrix units at coordinate {lean}`i`. -/
 theorem piSingle_one_eq_sum_ofMatrix_single {ι : Type*} [DecidableEq ι] {n : ι → Type*}
     [AddCommMonoid A] [One A] (i : ι) [Fintype (n i)] [DecidableEq (n i)] :
     (Pi.single i (1 : CStarMatrix (n i) (n i) A) : ∀ i', CStarMatrix (n i') (n i') A) =
@@ -171,7 +177,8 @@ theorem eq_sum_piSingle_ofMatrix_single {ι : Type*} [Fintype ι] [DecidableEq �
 
 /-- Every element of a finite product of C⋆-matrix algebras over a semiring expands as a linear
 combination of the unit single-block matrix units
-`Pi.single i (ofMatrix (Matrix.single p q 1))`. -/
+{lean}`fun (i : ι) (p q : n i) => (Pi.single i (ofMatrix (Matrix.single p q (1 : A))) : ∀ i', CStarMatrix (n i') (n i') A)`.
+-/
 theorem eq_sum_smul_piSingle_ofMatrix_single_one {ι : Type*} [Fintype ι] [DecidableEq ι]
     {n : ι → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] [Semiring A]
     (x : ∀ i, CStarMatrix (n i) (n i) A) :
@@ -189,32 +196,33 @@ section MatrixUnit
 
 variable {n : Type*} [DecidableEq n]
 
-/-- The matrix unit `e_ij` of `M_n(ℂ)`, with entry `1` at `(i, j)` and `0` elsewhere. -/
+/-- The matrix unit $`e_{ij}` of $`M_n(\mathbb{C})`, with entry $`1` at $`(i, j)` and $`0`
+elsewhere. -/
 def matrixUnit (i j : n) : CStarMatrix n n ℂ :=
   ofMatrix (Matrix.single i j 1)
 
-/-- Reading `e_ij` as an ordinary matrix gives `Matrix.single i j 1`. -/
+/-- Reading $`e_{ij}` as an ordinary matrix gives {lean}`Matrix.single i j 1`. -/
 @[simp]
 theorem ofMatrix_symm_matrixUnit (i j : n) :
     ofMatrix.symm (matrixUnit i j) = Matrix.single i j 1 :=
   (rfl)
 
-/-- The entries of `e_ij`. -/
+/-- The entries of $`e_{ij}`. -/
 theorem matrixUnit_apply (i j k l : n) :
     matrixUnit i j k l = if i = k ∧ j = l then 1 else 0 := by
   simp [matrixUnit, Matrix.single_apply]
 
-/-- The `(i, j)` entry of `e_ij` is `1`. -/
+/-- The $`(i, j)` entry of $`e_{ij}` is $`1`. -/
 @[simp]
 theorem matrixUnit_apply_same (i j : n) : matrixUnit i j i j = 1 := by
   simp [matrixUnit_apply]
 
-/-- The entries of `e_ij` away from `(i, j)` vanish. -/
+/-- The entries of $`e_{ij}` away from $`(i, j)` vanish. -/
 @[simp]
 theorem matrixUnit_apply_of_ne {i j k l : n} (h : ¬(i = k ∧ j = l)) : matrixUnit i j k l = 0 := by
   simp [matrixUnit_apply, h]
 
-/-- The adjoint of `e_ij` is `e_ji`. -/
+/-- The adjoint of $`e_{ij}` is $`e_{ji}`. -/
 @[simp]
 theorem star_matrixUnit (i j : n) : star (matrixUnit i j) = matrixUnit j i := by
   ext r s
@@ -222,31 +230,33 @@ theorem star_matrixUnit (i j : n) : star (matrixUnit i j) = matrixUnit j i := by
 
 variable [Fintype n]
 
-/-- `e_ij` is the image of `Matrix.single i j 1` under `CStarMatrix.ofMatrixStarAlgEquiv`. -/
+/-- $`e_{ij}` is the image of {lean}`Matrix.single i j 1` under
+{name}`CStarMatrix.ofMatrixStarAlgEquiv`. -/
 theorem matrixUnit_eq_ofMatrixStarAlgEquiv (i j : n) :
     matrixUnit i j = ofMatrixStarAlgEquiv (Matrix.single i j 1) :=
   (rfl)
 
-/-- Matrix units multiply as `e_ij e_jk = e_ik`. -/
+/-- Matrix units multiply as $`e_{ij} e_{jk} = e_{ik}`. -/
 @[simp]
 theorem matrixUnit_mul_matrixUnit (i j k : n) :
     matrixUnit i j * matrixUnit j k = matrixUnit i k := by
   rw [matrixUnit_eq_ofMatrixStarAlgEquiv, matrixUnit_eq_ofMatrixStarAlgEquiv,
     matrixUnit_eq_ofMatrixStarAlgEquiv, ← map_mul, single_mul_single_same, one_mul]
 
-/-- Matrix units multiply as `e_ij e_kl = 0` when `j ≠ k`. -/
+/-- Matrix units multiply as $`e_{ij} e_{kl} = 0` when $`j \ne k`. -/
 @[simp]
 theorem matrixUnit_mul_matrixUnit_of_ne (i : n) {j k : n} (l : n) (h : j ≠ k) :
     matrixUnit i j * matrixUnit k l = 0 := by
   rw [matrixUnit_eq_ofMatrixStarAlgEquiv, matrixUnit_eq_ofMatrixStarAlgEquiv, ← map_mul,
     single_mul_single_of_ne _ _ _ _ h, map_zero]
 
-/-- The diagonal matrix unit `e_ii` is a self-adjoint idempotent. -/
+/-- The diagonal matrix unit $`e_{ii}` is a self-adjoint idempotent. -/
 theorem isStarProjection_matrixUnit (i : n) : IsStarProjection (matrixUnit i i) :=
   ⟨matrixUnit_mul_matrixUnit i i i, star_matrixUnit i i⟩
 
 open scoped ComplexOrder in
-/-- A matrix unit has norm one: `e_jj` is a nonzero projection and `e_ij⋆ e_ij = e_jj`. -/
+/-- A matrix unit has norm one: $`e_{jj}` is a nonzero projection and
+$`e_{ij}^\star e_{ij} = e_{jj}`. -/
 @[simp]
 theorem norm_matrixUnit (i j : n) : ‖matrixUnit i j‖ = 1 := by
   have hp : ‖matrixUnit j j‖ = 1 :=
@@ -257,8 +267,8 @@ theorem norm_matrixUnit (i j : n) : ‖matrixUnit i j‖ = 1 := by
   nlinarith [norm_nonneg (matrixUnit i j)]
 
 open scoped ComplexOrder in
-/-- The block matrix `[e_ij]_ij` of the matrix units of `M_n(ℂ)` is positive. Flattened, it is the
-outer product of the vector `∑ i, e_i ⊗ e_i` with itself. -/
+/-- The block matrix $`[e_{ij}]_{ij}` of the matrix units of $`M_n(\mathbb{C})` is positive.
+Flattened, it is the outer product of the vector $`\sum_i e_i \otimes e_i` with itself. -/
 theorem ofMatrix_of_matrixUnit_nonneg :
     0 ≤ ofMatrix (Matrix.of fun i j => matrixUnit i j : Matrix n n (CStarMatrix n n ℂ)) := by
   let w : n × n → ℂ := fun p => if p.1 = p.2 then 1 else 0

@@ -9,24 +9,30 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 public import Mathlib.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous functional calculus of an element with finite spectrum
 
-If the spectrum of `a` is finite, every scalar function is continuous on it, so `cfc f a` is
-the genuine functional calculus of `a` for every `f`. When the spectrum lies in a finite set `s`,
-the functional calculus is Lagrange interpolation on the nodes `s`:
-`cfc f a = ∑ μ ∈ s, f μ • ℓ_μ(a)`, where `ℓ_μ` is the Lagrange basis polynomial that is `1` at `μ`
-and `0` at the other nodes. The elements `ℓ_μ(a)` do not depend on `f`, so every `cfc f a` is a
-fixed linear combination of polynomials in `a`, with coefficients the values of `f`.
+If the spectrum of $`a` is finite, every scalar function is continuous on it, so
+$`\operatorname{cfc}(f, a)` is the genuine functional calculus of $`a` for every $`f`. When the
+spectrum lies in a finite set $`s`, the functional calculus is Lagrange interpolation on the nodes
+$`s`: $`\operatorname{cfc}(f, a) = \sum_{\mu \in s} f(\mu) \cdot \mathcal{l}_{\mu}(a)`, where
+$`\mathcal{l}_{\mu}` is the Lagrange basis polynomial that is $`1` at $`\mu` and $`0` at the other
+nodes. The elements $`\mathcal{l}_{\mu}(a)` do not depend on $`f`, so every
+$`\operatorname{cfc}(f, a)` is a fixed linear combination of polynomials in $`a`, with coefficients
+the values of $`f`.
 
 ## Main results
 
-* `TauCeti.cfc_eq_sum_smul_aeval_lagrangeBasis`: if the spectrum of `a` lies in the finite set `s`,
-  then `cfc f a = ∑ μ ∈ s, f μ • ℓ_μ(a)` for the Lagrange basis polynomials `ℓ_μ` of `s`.
-* `TauCeti.exists_support_projection_of_finite_spectrum`: a positive element `x` of a unital
-  C⋆-algebra with finite spectrum has a star projection `p` and a self-adjoint `g` with
-  `x^{1/2} g = g x^{1/2} = g x g = p` and `x^{1/2} (1 - p) = x (1 - p) = 0`.
+* {forward}`TauCeti.cfc_eq_sum_smul_aeval_lagrangeBasis`: if the spectrum of $`a` lies in the finite
+  set $`s`, then $`\operatorname{cfc}(f, a) = \sum_{\mu \in s} f(\mu) \cdot \mathcal{l}_{\mu}(a)`
+  for the Lagrange basis polynomials $`\mathcal{l}_{\mu}` of $`s`.
+* {forward}`TauCeti.exists_support_projection_of_finite_spectrum`: a positive element $`x` of a
+  unital C⋆-algebra with finite spectrum has a star projection $`p` and a self-adjoint $`g` with
+  $`x^{1/2} g = g x^{1/2} = g x g = p` and $`x^{1/2} (1 - p) = x (1 - p) = 0`.
 -/
 
 public section
@@ -37,9 +43,11 @@ variable {R A : Type*} {p : A → Prop} [Field R] [StarRing R] [MetricSpace R]
   [IsTopologicalRing R] [ContinuousStar R] [TopologicalSpace A] [Ring A] [StarRing A]
   [Algebra R A] [ContinuousFunctionalCalculus R A p]
 
-/-- **The functional calculus as Lagrange interpolation.** If the spectrum of `a` lies in the
-finite set `s`, then `cfc f a = ∑ μ ∈ s, f μ • ℓ_μ(a)`, where `ℓ_μ = Lagrange.basis s id μ` is
-the Lagrange basis polynomial of the nodes `s` that is `1` at `μ` and `0` at the other nodes. -/
+/-- *The functional calculus as Lagrange interpolation.* If the spectrum of {lean}`a` lies in the
+finite set {lean}`s`, then
+$`\operatorname{cfc}(f, a) = \sum_{\mu \in s} f(\mu) \cdot \mathcal{l}_{\mu}(a)`, where
+$`\ell_{\mu}`, the value of {lean}`Lagrange.basis s id` at $`\mu`, is the Lagrange basis
+polynomial of the nodes {lean}`s` that is $`1` at $`\mu` and $`0` at the other nodes. -/
 theorem cfc_eq_sum_smul_aeval_lagrangeBasis [DecidableEq R] (f : R → R) {a : A} {s : Finset R}
     (hs : spectrum R a ⊆ s) (ha : p a := by cfc_tac) :
     cfc f a = ∑ μ ∈ s, f μ • Polynomial.aeval a (Lagrange.basis s id μ) := by
@@ -52,9 +60,9 @@ section SupportProjection
 
 variable {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- **The support projection of a positive element with finite spectrum.** A positive element `x`
-with finite spectrum has a star projection `p` and a self-adjoint `g` with
-`x^{1/2} g = g x^{1/2} = g x g = p` and `x^{1/2} (1 - p) = x (1 - p) = 0`. -/
+/-- *The support projection of a positive element with finite spectrum.* A positive element
+{lean}`x` with finite spectrum has a star projection $`p` and a self-adjoint $`g` with
+$`x^{1/2} g = g x^{1/2} = g x g = p` and $`x^{1/2} (1 - p) = x (1 - p) = 0`. -/
 theorem exists_support_projection_of_finite_spectrum {x : B} (hx : 0 ≤ x)
     (hfin : (spectrum ℝ x).Finite) :
     ∃ p g : B, IsStarProjection p ∧ IsSelfAdjoint g ∧ CFC.sqrt x * g = p ∧ g * CFC.sqrt x = p ∧

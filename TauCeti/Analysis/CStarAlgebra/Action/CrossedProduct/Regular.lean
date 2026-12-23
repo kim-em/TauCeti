@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full
 
+set_option doc.verso true
+
 /-!
 # Concrete regular crossed products
 
@@ -27,7 +29,7 @@ No nondegeneracy, separability, second countability or global σ-finiteness is a
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 7, for the concrete regular
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 7, for the concrete regular
 realization of reduced crossed products. The construction uses
 `CovariantRepresentation.regular` and its vector-integrated form, and Mathlib's topological
 closure of a nonunital star subalgebra.
@@ -51,8 +53,8 @@ variable {G : Type u} {A : Type v} {H : Type w}
   (α : CStarAction G A) (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (μ : Measure G)
   [μ.IsHaarMeasure] [μ.InnerRegularCompactLTTop]
 
-/-- The concrete regular crossed-product algebra associated to `ρ`: the norm closure of the
-integrated regular representation of compactly supported coefficients on `L²(G, H)`. -/
+/-- The concrete regular crossed-product algebra associated to {lean}`ρ`: the norm closure of the
+integrated regular representation of compactly supported coefficients on $`L^2(G, H)`. -/
 def regularAlgebra : NonUnitalStarSubalgebra ℂ (Lp H 2 μ →L[ℂ] Lp H 2 μ) :=
   ((CovariantRepresentation.regular α ρ μ).integratedStarAlgHom μ).range.topologicalClosure
 

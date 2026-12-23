@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm estimates for cutdowns and compressions in the functional calculus
 
-For a function `f` that is nonnegative on the quasispectrum of `a` and `ε ≥ 0`, truncating `f` by
-`max (f · - ε) 0` moves `cfcₙ f a` by at most `ε` (`TauCeti.norm_cfcₙ_sub_cfcₙ_max_sub_zero_le`).
-In particular, for a positive element `a` of a (possibly nonunital) C⋆-algebra, the cutdown
-`(a - ε)₊ = cfcₙ (fun t ↦ max (t - ε) 0) a` lies within `ε` of `a`
-(`TauCeti.norm_sub_cfcₙ_max_sub_zero_le`).
+For a function $`f` that is nonnegative on the quasispectrum of $`a` and $`\varepsilon \ge 0`,
+truncating $`f` by $`\max (f \cdot - \varepsilon) 0` moves $`\operatorname{cfc}_n(f, a)` by at most
+$`\varepsilon` ({forward}`TauCeti.norm_cfcₙ_sub_cfcₙ_max_sub_zero_le`). In particular, for a
+positive element $`a` of a (possibly nonunital) C⋆-algebra, the cutdown
+$`(a - \varepsilon)_+ = \operatorname{cfc}_n(t \mapsto \max(t - \varepsilon, 0), a)` lies within
+$`\varepsilon` of $`a` ({forward}`TauCeti.norm_sub_cfcₙ_max_sub_zero_le`).
 
-For a positive `b` and a function `μ` with `μ 0 = 0`, `0 ≤ μ ≤ 1` on the quasispectrum of `b` and
-`μ = 1` on `[η, ∞)`, the element `m = cfcₙ μ b` acts as a right unit on `b` up to `η`:
-`‖b - b m‖ ≤ η` (`TauCeti.norm_sub_mul_cfcₙ_le`).
+For a positive $`b` and a function $`\mu` with $`\mu 0 = 0`, $`0 \le \mu \le 1` on the quasispectrum
+of $`b` and $`\mu = 1` on $`[\eta, \infty)`, the element $`m = \operatorname{cfc}_n(\mu, b)` acts as
+a right unit on $`b` up to $`\eta`: $`\|b - b m\| \le \eta`
+({forward}`TauCeti.norm_sub_mul_cfcₙ_le`).
 
-For any nonunital continuous functional calculus, compressions are given by the functional
-calculus: `cfcₙ (fun t ↦ g t * t * g t) a = cfcₙ g a * a * cfcₙ g a`
-(`TauCeti.cfcₙ_mul_id_mul`).
+For any nonunital continuous functional calculus, compressions are given by the functional calculus:
+$`\operatorname{cfc}_n(t \mapsto g(t)\, t\, g(t), a) = \operatorname{cfc}_n(g, a)\, a\, \operatorname{cfc}_n(g, a)`
+({forward}`TauCeti.cfcₙ_mul_id_mul`).
 
-For a positive `x`, `ε ≥ 0` and a cut-off `k` with `|k| ≤ 1` that vanishes on `(-∞, ε]` and equals
-`1` on `[2ε, ∞)`, the element `w = c x c - ε c²` with `c = cfcₙ k x` is positive and lies within
-`2ε` of `x`, and `‖c c‖ ≤ 1` (`TauCeti.cfcₙ_mul_mul_sub_smul_mul_spec`).
+For a positive $`x`, $`\varepsilon \ge 0` and a cut-off $`k` with $`|k| \le 1` that vanishes on
+$`(-\infty, \varepsilon]` and equals $`1` on $`[2\varepsilon, \infty)`, the element
+$`w = c x c - \varepsilon c^2` with $`c = \operatorname{cfc}_n(k, x)` is positive and lies within
+$`2\varepsilon` of $`x`, and $`\|c c\| \le 1` ({forward}`TauCeti.cfcₙ_mul_mul_sub_smul_mul_spec`).
 -/
 
 public section
@@ -41,8 +47,8 @@ variable {R A : Type*} {p : A → Prop} [CommSemiring R] [Nontrivial R] [StarRin
   [TopologicalSpace A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
   [NonUnitalContinuousFunctionalCalculus R A p]
 
-/-- The compression of `a` by `cfcₙ g a` is given by the functional calculus:
-`cfcₙ (fun t ↦ g t * t * g t) a = cfcₙ g a * a * cfcₙ g a`. -/
+/-- The compression of {lean}`a` by {lean}`cfcₙ g a` is given by the functional calculus:
+{lean}`cfcₙ (fun t ↦ g t * t * g t) a = cfcₙ g a * a * cfcₙ g a`. -/
 theorem cfcₙ_mul_id_mul (g : R → R) (a : A)
     (hg : ContinuousOn g (quasispectrum R a) := by cfc_cont_tac)
     (hg0 : g 0 = 0 := by cfc_zero_tac) (ha : p a := by cfc_tac) :
@@ -54,8 +60,8 @@ end Algebra
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- Truncating a function `f ≥ 0` by `max (f · - ε) 0`, for `ε ≥ 0`, moves `cfcₙ f a` by at most
-`ε`: `‖cfcₙ f a - cfcₙ (fun t ↦ max (f t - ε) 0) a‖ ≤ ε`. -/
+/-- Truncating a function $`f \ge 0` by {lean}`max (f · - ε) 0`, for $`\varepsilon \ge 0`, moves
+{lean}`cfcₙ f a` by at most {lean}`ε`: {lean}`‖cfcₙ f a - cfcₙ (fun t ↦ max (f t - ε) 0) a‖ ≤ ε`. -/
 theorem norm_cfcₙ_sub_cfcₙ_max_sub_zero_le {a : A} {f : ℝ → ℝ}
     (hfnn : ∀ t ∈ quasispectrum ℝ a, 0 ≤ f t) {ε : ℝ} (hε : 0 ≤ ε)
     (hf : ContinuousOn f (quasispectrum ℝ a) := by cfc_cont_tac)
@@ -71,16 +77,18 @@ theorem norm_cfcₙ_sub_cfcₙ_max_sub_zero_le {a : A} {f : ℝ → ℝ}
 
 variable [PartialOrder A] [StarOrderedRing A]
 
-/-- For positive `a` and `ε ≥ 0`, the cutdown `(a - ε)₊ = cfcₙ (fun t ↦ max (t - ε) 0) a` lies
-within `ε` of `a`. -/
+/-- For positive {lean}`a` and $`\varepsilon \ge 0`, the cutdown
+$`(a - \varepsilon)_+ = \operatorname{cfc}_n(t \mapsto \max(t - \varepsilon, 0), a)` lies within
+{lean}`ε` of {lean}`a`. -/
 theorem norm_sub_cfcₙ_max_sub_zero_le {a : A} (ha : 0 ≤ a) {ε : ℝ} (hε : 0 ≤ ε) :
     ‖a - cfcₙ (fun t : ℝ ↦ max (t - ε) 0) a‖ ≤ ε := by
   simpa only [cfcₙ_id' ℝ a] using norm_cfcₙ_sub_cfcₙ_max_sub_zero_le (f := fun t ↦ t)
     (fun t ht ↦ NonnegSpectrumClass.nonneg_of_mem_quasispectrum ha ht) hε
 
-/-- Let `b` be positive and let `μ` satisfy `μ 0 = 0`, be continuous with `0 ≤ μ ≤ 1` on the
-quasispectrum of `b`, and equal `1` on the part of the quasispectrum in `[η, ∞)`, where `η ≥ 0`.
-Then `m = cfcₙ μ b` is a right unit for `b` up to `η`: `‖b - b m‖ ≤ η`. -/
+/-- Let {lean}`b` be positive and let {lean}`μ` satisfy {lean}`μ 0 = 0`, be continuous with
+$`0 \le \mu \le 1` on the quasispectrum of {lean}`b`, and equal $`1` on the part of the
+quasispectrum in $`[\eta, \infty)`, where $`\eta \ge 0`. Then $`m = \operatorname{cfc}_n(\mu, b)` is
+a right unit for {lean}`b` up to {lean}`η`: $`\|b - b m\| \le \eta`. -/
 theorem norm_sub_mul_cfcₙ_le {b : A} (hb : 0 ≤ b) {μ : ℝ → ℝ}
     (hμc : ContinuousOn μ (quasispectrum ℝ b)) (hμ0 : μ 0 = 0)
     (hμnn : ∀ t ∈ quasispectrum ℝ b, 0 ≤ μ t) (hμ1 : ∀ t ∈ quasispectrum ℝ b, μ t ≤ 1) {η : ℝ}
@@ -98,9 +106,10 @@ theorem norm_sub_mul_cfcₙ_le {b : A} (hb : 0 ≤ b) {μ : ℝ → ℝ}
     exact hη
   · nlinarith [hμnn t ht]
 
-/-- Pointwise estimates behind `TauCeti.cfcₙ_mul_mul_sub_smul_mul_spec`: for `t ≥ 0`, `ε ≥ 0` and
-`|K| ≤ 1` with `K = 0` if `t ≤ ε` and `K = 1` if `2ε ≤ t`, the value `K² (t - ε)` is nonnegative
-and lies between `t - 2ε` and `t`. -/
+/-- Pointwise estimates behind {forward}`TauCeti.cfcₙ_mul_mul_sub_smul_mul_spec`: for $`t \ge 0`,
+$`\varepsilon \ge 0` and $`|K| \le 1` with $`K = 0` if $`t \le \varepsilon` and $`K = 1` if
+$`2\varepsilon \le t`, the value $`K^2 (t - \varepsilon)` is nonnegative and lies between
+$`t - 2\varepsilon` and {lean}`t`. -/
 private theorem sq_mul_sub_bounds {t ε K : ℝ} (ht : 0 ≤ t) (hε : 0 ≤ ε) (hK : |K| ≤ 1)
     (hKε : t ≤ ε → K = 0) (hK2ε : 2 * ε ≤ t → K = 1) :
     0 ≤ K ^ 2 * (t - ε) ∧ t - 2 * ε ≤ K ^ 2 * (t - ε) ∧ K ^ 2 * (t - ε) ≤ t := by
@@ -115,10 +124,11 @@ private theorem sq_mul_sub_bounds {t ε K : ℝ} (ht : 0 ≤ t) (hε : 0 ≤ ε)
     · rw [hK2ε ht2]
       linarith
 
-/-- Let `x` be positive and `ε ≥ 0`, and let `k` be continuous on the quasispectrum of `x` with
-`|k| ≤ 1` there, vanishing on its part in `(-∞, ε]` and equal to `1` on its part in `[2ε, ∞)`.
-Then for `c = cfcₙ k x`, the element `c x c - ε c²` is positive and lies within `2ε` of `x`,
-and `‖c c‖ ≤ 1`. -/
+/-- Let {lean}`x` be positive and $`\varepsilon \ge 0`, and let {lean}`k` be continuous on the
+quasispectrum of {lean}`x` with $`|k| \le 1` there, vanishing on its part in
+$`(-\infty, \varepsilon]` and equal to $`1` on its part in $`[2\varepsilon, \infty)`. Then for
+$`c = \operatorname{cfc}_n(k, x)`, the element $`c x c - \varepsilon c^2` is positive and lies
+within $`2\varepsilon` of {lean}`x`, and $`\|c c\| \le 1`. -/
 theorem cfcₙ_mul_mul_sub_smul_mul_spec {x : A} (hx : 0 ≤ x) {ε : ℝ} (hε : 0 ≤ ε) {k : ℝ → ℝ}
     (hkc : ContinuousOn k (quasispectrum ℝ x)) (hk1 : ∀ t ∈ quasispectrum ℝ x, |k t| ≤ 1)
     (hkε : ∀ t ∈ quasispectrum ℝ x, t ≤ ε → k t = 0)

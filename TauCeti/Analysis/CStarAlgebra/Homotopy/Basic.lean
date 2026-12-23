@@ -13,34 +13,48 @@ import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Path
 import TauCeti.Analysis.Normed.Ring.Basic
 
-/-!
-# Path algebras, homotopies of `⋆`-homomorphisms, and contractible C⋆-algebras
+set_option doc.verso true
 
-For a topological `⋆`-algebra `B`, the path algebra `C(unitInterval, B)` carries pointwise
-`⋆`-algebra operations (and, when `B` is a C⋆-algebra, a `NonUnitalCStarAlgebra` / `CStarAlgebra`
-instance from `Mathlib.Analysis.CStarAlgebra.ContinuousMap`). A homotopy between two non-unital
-`⋆`-homomorphisms `φ₀, φ₁ : A →⋆ₙₐ[𝕜] B` is a non-unital `⋆`-homomorphism
-`Φ : A →⋆ₙₐ[𝕜] C(unitInterval, B)` whose endpoint evaluations at `0` and `1` agree with `φ₀` and
-`φ₁` (Blackadar, *Operator Algebras*, II.5.5.10).
+/-!
+# Path algebras, homotopies of ⋆-homomorphisms, and contractible C⋆-algebras
+
+For a topological ⋆-algebra $`B`, the path algebra $`C([0,1], B)` carries pointwise
+⋆-algebra operations (and, when $`B` is a C⋆-algebra, a {name}`NonUnitalCStarAlgebra` or
+{name}`CStarAlgebra` instance from {module}`Mathlib.Analysis.CStarAlgebra.ContinuousMap`). A
+homotopy between two non-unital ⋆-homomorphisms $`\varphi_0, \varphi_1 \colon A \to B` over $`𝕜`
+is a non-unital ⋆-homomorphism $`\Phi \colon A \to C([0,1], B)` whose endpoint evaluations at
+$`0` and $`1` agree with $`\varphi_0` and $`\varphi_1` (Blackadar, _Operator Algebras_,
+II.5.5.10).
 
 ## Main declarations
 
-* `NonUnitalStarAlgHom.Homotopy` and `NonUnitalStarAlgHom.Homotopic`: bundled homotopies and the
-  homotopy equivalence relation on `A →⋆ₙₐ[𝕜] B`, with `refl`, `symm`, `trans`, `eval`, `compRight`,
-  `compLeft`, and `prod`.
-* `NonUnitalStarAlgHom.Homotopy.apply_eq_zero_iff_of_isIdempotentElem` and
-  `NonUnitalStarAlgHom.Homotopy.eq_zero_of_isIdempotentElem`: homotopic `⋆`-homomorphisms into a
-  non-unital normed ring vanish on the same idempotents, so a homotopy from `.id` to `0` forces
-  every idempotent element to vanish.
-* `TauCeti.StarHomotopyEquiv`: extensional homotopy equivalences between C⋆-algebras (`refl`,
-  `symm`, `trans`), together with `StarAlgEquiv.toStarHomotopyEquiv`.
-* `TauCeti.IsContractibleCStarAlgebra`: contractibility of a C⋆-algebra (`id` homotopic to `0`),
-  preserved under `StarHomotopyEquiv`, characterized on products (`prod_iff`), and refuted for
+* {forward}`NonUnitalStarAlgHom.Homotopy` and {forward}`NonUnitalStarAlgHom.Homotopic`: bundled
+  homotopies and the homotopy equivalence relation on non-unital ⋆-homomorphisms $`A \to B` over
+  $`𝕜`, with {forward (full := NonUnitalStarAlgHom.Homotopy.refl)}`refl`,
+  {forward (full := NonUnitalStarAlgHom.Homotopy.symm)}`symm`,
+  {forward (full := NonUnitalStarAlgHom.Homotopy.trans)}`trans`,
+  {forward (full := NonUnitalStarAlgHom.Homotopy.eval)}`eval`,
+  {forward (full := NonUnitalStarAlgHom.Homotopy.compRight)}`compRight`,
+  {forward (full := NonUnitalStarAlgHom.Homotopy.compLeft)}`compLeft`, and
+  {forward (full := NonUnitalStarAlgHom.Homotopy.prod)}`prod`.
+* {forward}`NonUnitalStarAlgHom.Homotopy.apply_eq_zero_iff_of_isIdempotentElem` and
+  {forward}`NonUnitalStarAlgHom.Homotopy.eq_zero_of_isIdempotentElem`: homotopic ⋆-homomorphisms
+  into a non-unital normed ring vanish on the same idempotents, so a homotopy from
+  {name}`NonUnitalStarAlgHom.id` to $`0` forces every idempotent element to vanish.
+* {forward}`TauCeti.StarHomotopyEquiv`: extensional homotopy equivalences between C⋆-algebras
+  ({forward (full := TauCeti.StarHomotopyEquiv.refl)}`refl`,
+  {forward (full := TauCeti.StarHomotopyEquiv.symm)}`symm`,
+  {forward (full := TauCeti.StarHomotopyEquiv.trans)}`trans`), together with
+  {forward}`StarAlgEquiv.toStarHomotopyEquiv`.
+* {forward}`TauCeti.IsContractibleCStarAlgebra`: contractibility of a C⋆-algebra (the identity
+  {name}`NonUnitalStarAlgHom.id` homotopic to $`0`), preserved under
+  {forward (full := TauCeti.StarHomotopyEquiv)}`StarHomotopyEquiv`, characterized on products
+  ({forward (full := TauCeti.IsContractibleCStarAlgebra.prod_iff)}`prod_iff`), and refuted for
   nontrivial unital C⋆-algebras.
 
 ## References
 
-* Bruce Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.5.5.10.
+* Bruce Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_, II.5.5.10.
 -/
 
 public section
@@ -56,19 +70,23 @@ variable {𝕜 A B : Type*} [Monoid 𝕜]
   [TopologicalSpace B] [NonUnitalNonAssocSemiring B] [IsTopologicalSemiring B]
   [DistribMulAction 𝕜 B] [ContinuousConstSMul 𝕜 B] [Star B] [ContinuousStar B]
 
-/-- A homotopy between two non-unital `⋆`-algebra homomorphisms `φ₀, φ₁ : A →⋆ₙₐ[𝕜] B` is a
-non-unital `⋆`-algebra homomorphism `toHom : A →⋆ₙₐ[𝕜] C(unitInterval, B)` evaluating to `φ₀` at `0`
-and to `φ₁` at `1`. -/
+/-- A homotopy between two non-unital $`\star`-algebra homomorphisms {lean}`φ₀ : A →⋆ₙₐ[𝕜] B` and
+{lean}`φ₁ : A →⋆ₙₐ[𝕜] B` is a non-unital $`\star`-algebra homomorphism
+{name (full := NonUnitalStarAlgHom.Homotopy.toHom)}`toHom` of type
+{lean}`A →⋆ₙₐ[𝕜] C(unitInterval, B)` evaluating to {lean}`φ₀` at $`0` and to {lean}`φ₁` at $`1`. -/
 @[ext]
 structure Homotopy (φ₀ φ₁ : A →⋆ₙₐ[𝕜] B) where
-  /-- The underlying path-algebra `⋆`-homomorphism `A →⋆ₙₐ[𝕜] C(unitInterval, B)`. -/
+  /-- The underlying path-algebra $`\star`-homomorphism {lean}`A →⋆ₙₐ[𝕜] C(unitInterval, B)`. -/
   toHom : A →⋆ₙₐ[𝕜] C(I, B)
-  /-- At `t = 0`, `toHom` agrees with `φ₀`. -/
+  /-- At $`t = 0`, {name (full := NonUnitalStarAlgHom.Homotopy.toHom)}`toHom` agrees with
+  {lean}`φ₀`. -/
   toHom_apply_zero : ∀ a, toHom a 0 = φ₀ a
-  /-- At `t = 1`, `toHom` agrees with `φ₁`. -/
+  /-- At $`t = 1`, {name (full := NonUnitalStarAlgHom.Homotopy.toHom)}`toHom` agrees with
+  {lean}`φ₁`. -/
   toHom_apply_one : ∀ a, toHom a 1 = φ₁ a
 
-/-- Two non-unital `⋆`-algebra homomorphisms are homotopic if there is a `Homotopy` between them. -/
+/-- Two non-unital $`\star`-algebra homomorphisms are homotopic if there is a {name}`Homotopy`
+between them. -/
 abbrev Homotopic (φ₀ φ₁ : A →⋆ₙₐ[𝕜] B) : Prop := Nonempty (Homotopy φ₀ φ₁)
 
 namespace Homotopy
@@ -77,7 +95,7 @@ variable {φ₀ φ₁ φ₂ : A →⋆ₙₐ[𝕜] B}
 
 attribute [simp] toHom_apply_zero toHom_apply_one
 
-/-- Evaluate a homotopy of `⋆`-homomorphisms at time `t : unitInterval`. -/
+/-- Evaluate a homotopy of $`\star`-homomorphisms at time {lean}`t : unitInterval`. -/
 def eval (H : Homotopy φ₀ φ₁) (t : I) : A →⋆ₙₐ[𝕜] B :=
   (ContinuousMap.evalNonUnitalStarAlgHom 𝕜 B t).comp H.toHom
 
@@ -88,13 +106,13 @@ def eval (H : Homotopy φ₀ φ₁) (t : I) : A →⋆ₙₐ[𝕜] B :=
 
 @[simp] theorem eval_one (H : Homotopy φ₀ φ₁) : H.eval 1 = φ₁ := by ext a; simp
 
-/-- Evaluating a homotopy at a fixed element `a : A` is continuous in the time parameter `t`. -/
+/-- Evaluating a homotopy at a fixed element $`a : A` is continuous in the time parameter $`t`. -/
 @[continuity, fun_prop]
 theorem continuous_eval_apply (H : Homotopy φ₀ φ₁) (a : A) :
     Continuous (fun t => H.eval t a) := by
   simpa only [eval_apply] using (H.toHom a).continuous
 
-/-- Constant homotopy from `φ` to itself. -/
+/-- Constant homotopy from {lean}`φ` to itself. -/
 def refl (φ : A →⋆ₙₐ[𝕜] B) : Homotopy φ φ where
   toHom := (ContinuousMap.constNonUnitalStarAlgHom 𝕜 I B).comp φ
   toHom_apply_zero _ := by simp
@@ -108,7 +126,7 @@ theorem refl_toHom_apply (φ : A →⋆ₙₐ[𝕜] B) (a : A) (t : I) : (refl �
 theorem eval_refl (φ : A →⋆ₙₐ[𝕜] B) (t : I) : (refl φ).eval t = φ := by
   ext a; simp
 
-/-- Reverse a homotopy using `unitInterval.symmHomeomorph` (`t ↦ 1 - t`). -/
+/-- Reverse a homotopy using {name}`unitInterval.symmHomeomorph` ($`t \mapsto 1 - t`). -/
 def symm (H : Homotopy φ₀ φ₁) : Homotopy φ₁ φ₀ where
   toHom := (unitInterval.symmHomeomorph.compNonUnitalStarAlgEquiv' 𝕜 B).toNonUnitalStarAlgHom.comp
     H.toHom
@@ -123,7 +141,8 @@ def symm (H : Homotopy φ₀ φ₁) : Homotopy φ₁ φ₀ where
 
 @[simp] theorem symm_symm (H : Homotopy φ₀ φ₁) : H.symm.symm = H := by ext a t; simp
 
-/-- The path from `φ₀ a` to `φ₁ a` traced out by a homotopy `H : Homotopy φ₀ φ₁` at `a : A`. -/
+/-- The path from {lean}`φ₀ a` to {lean}`φ₁ a` traced out by a homotopy {lean}`H : Homotopy φ₀ φ₁`
+at $`a : A`. -/
 def toPath (H : Homotopy φ₀ φ₁) (a : A) : Path (φ₀ a) (φ₁ a) where
   toContinuousMap := H.toHom a
   source' := H.toHom_apply_zero a
@@ -132,7 +151,7 @@ def toPath (H : Homotopy φ₀ φ₁) (a : A) : Path (φ₀ a) (φ₁ a) where
 @[simp]
 theorem toPath_apply (H : Homotopy φ₀ φ₁) (a : A) (t : I) : H.toPath a t = H.toHom a t := (rfl)
 
-/-- Concatenate two homotopies `H₀ : Homotopy φ₀ φ₁` and `H₁ : Homotopy φ₁ φ₂`. -/
+/-- Concatenate two homotopies {lean}`H₀ : Homotopy φ₀ φ₁` and {lean}`H₁ : Homotopy φ₁ φ₂`. -/
 noncomputable def trans (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ φ₂) : Homotopy φ₀ φ₂ where
   toHom := ContinuousMap.nonUnitalStarAlgHomOfPointwise
     (fun a => ((H₀.toPath a).trans (H₁.toPath a)).toContinuousMap) fun t => by
@@ -146,8 +165,8 @@ noncomputable def trans (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ φ�
   toHom_apply_zero a := by simp
   toHom_apply_one a := by simp
 
-/-- At `a : A`, the concatenated homotopy `H₀.trans H₁` traces out the concatenation of the paths
-`H₀.toPath a` and `H₁.toPath a`. -/
+/-- At $`a : A`, the concatenated homotopy {lean}`H₀.trans H₁` traces out the concatenation of the
+paths {lean}`H₀.toPath a` and {lean}`H₁.toPath a`. -/
 theorem trans_toHom_apply_eq_extend (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ φ₂) (a : A) (t : I) :
     (H₀.trans H₁).toHom a t = ((H₀.toPath a).trans (H₁.toPath a)).extend t := by
   simp only [trans, ContinuousMap.nonUnitalStarAlgHomOfPointwise_apply, Path.coe_toContinuousMap,
@@ -163,8 +182,8 @@ theorem trans_toHom_apply (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ �
   rw [trans_toHom_apply_eq_extend, Path.extend_extends', Path.trans_apply]
   simp only [one_div, toPath_apply]
 
-/-- On the first half `t ≤ 2⁻¹`, `H₀.trans H₁` evaluates `H₀` at `2 * t` (stated with `2⁻¹` for
-`simp` normal form). -/
+/-- On the first half $`t \le 2^{-1}`, {lean}`H₀.trans H₁` evaluates {lean}`H₀` at $`2 \cdot t`
+(stated with $`2^{-1}` for {tactic}`simp` normal form). -/
 @[simp]
 theorem trans_toHom_apply_of_le_half (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ φ₂) (a : A) {t : I}
     (ht : (t : ℝ) ≤ 2⁻¹) :
@@ -173,8 +192,8 @@ theorem trans_toHom_apply_of_le_half (H₀ : Homotopy φ₀ φ₁) (H₁ : Homot
   rw [trans_toHom_apply_eq_extend, Path.extend_trans_of_le_half _ _ (by linarith)]
   exact Path.extend_apply _ _
 
-/-- On the first half `t ≤ 2⁻¹`, evaluating `H₀.trans H₁` at `t` gives `H₀.eval (2 * t)` (stated
-with `2⁻¹` for `simp` normal form). -/
+/-- On the first half $`t \le 2^{-1}`, evaluating {lean}`H₀.trans H₁` at {lean}`t` gives
+{lean}`H₀.eval` at $`2 \cdot t` (stated with $`2^{-1}` for {tactic}`simp` normal form). -/
 @[simp]
 theorem eval_trans_of_le_half (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ φ₂) {t : I}
     (ht : (t : ℝ) ≤ 2⁻¹) :
@@ -182,8 +201,8 @@ theorem eval_trans_of_le_half (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ�
       H₀.eval ⟨2 * t, mul_nonneg zero_le_two (nonneg t), by linarith⟩ := by
   ext a; simp [ht]
 
-/-- On the second half `2⁻¹ ≤ t`, `H₀.trans H₁` evaluates `H₁` at `2 * t - 1` (stated with `2⁻¹`
-for `simp` normal form). -/
+/-- On the second half $`2^{-1} \le t`, {lean}`H₀.trans H₁` evaluates {lean}`H₁` at $`2 \cdot t - 1`
+(stated with $`2^{-1}` for {tactic}`simp` normal form). -/
 @[simp]
 theorem trans_toHom_apply_of_half_le (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ φ₂) (a : A) {t : I}
     (ht : 2⁻¹ ≤ (t : ℝ)) :
@@ -192,8 +211,8 @@ theorem trans_toHom_apply_of_half_le (H₀ : Homotopy φ₀ φ₁) (H₁ : Homot
   rw [trans_toHom_apply_eq_extend, Path.extend_trans_of_half_le _ _ (by linarith)]
   exact Path.extend_apply _ _
 
-/-- On the second half `2⁻¹ ≤ t`, evaluating `H₀.trans H₁` at `t` gives `H₁.eval (2 * t - 1)`
-(stated with `2⁻¹` for `simp` normal form). -/
+/-- On the second half $`2^{-1} \le t`, evaluating {lean}`H₀.trans H₁` at {lean}`t` gives
+{lean}`H₁.eval` at $`2 \cdot t - 1` (stated with $`2^{-1}` for {tactic}`simp` normal form). -/
 @[simp]
 theorem eval_trans_of_half_le (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ₁ φ₂) {t : I}
     (ht : 2⁻¹ ≤ (t : ℝ)) :
@@ -201,7 +220,7 @@ theorem eval_trans_of_half_le (H₀ : Homotopy φ₀ φ₁) (H₁ : Homotopy φ�
       H₁.eval ⟨2 * t - 1, by linarith, by linarith [le_one t]⟩ := by
   ext a; simp [ht]
 
-/-- Precompose a homotopy `H : Homotopy φ₀ φ₁` on the right with `ψ : C →⋆ₙₐ[𝕜] A`. -/
+/-- Precompose a homotopy {lean}`H : Homotopy φ₀ φ₁` on the right with {lean}`ψ : C →⋆ₙₐ[𝕜] A`. -/
 def compRight {C : Type*} [NonUnitalNonAssocSemiring C] [DistribMulAction 𝕜 C] [Star C]
     (H : Homotopy φ₀ φ₁) (ψ : C →⋆ₙₐ[𝕜] A) : Homotopy (φ₀.comp ψ) (φ₁.comp ψ) where
   toHom := H.toHom.comp ψ
@@ -218,7 +237,8 @@ theorem eval_compRight {C : Type*} [NonUnitalNonAssocSemiring C] [DistribMulActi
     (H : Homotopy φ₀ φ₁) (ψ : C →⋆ₙₐ[𝕜] A) (t : I) :
     (H.compRight ψ).eval t = (H.eval t).comp ψ := (rfl)
 
-/-- Postcompose a homotopy `H : Homotopy φ₀ φ₁` on the left with a continuous `ψ : B →⋆ₙₐ[𝕜] C`. -/
+/-- Postcompose a homotopy {lean}`H : Homotopy φ₀ φ₁` on the left with a continuous
+{lean}`ψ : B →⋆ₙₐ[𝕜] C`. -/
 def compLeft {C : Type*} [TopologicalSpace C] [NonUnitalNonAssocSemiring C]
     [IsTopologicalSemiring C] [DistribMulAction 𝕜 C] [ContinuousConstSMul 𝕜 C]
     [Star C] [ContinuousStar C]
@@ -241,8 +261,8 @@ theorem compLeft_toHom_apply {C : Type*} [TopologicalSpace C] [NonUnitalNonAssoc
     (H : Homotopy φ₀ φ₁) (ψ : B →⋆ₙₐ[𝕜] C) (hψ : Continuous ψ) (t : I) :
     (H.compLeft ψ hψ).eval t = ψ.comp (H.eval t) := by ext a; simp
 
-/-- Pair two homotopies `H : Homotopy φ₀ φ₁` and `H' : Homotopy ψ₀ ψ₁` with a common domain into a
-homotopy between the products `φ₀.prod ψ₀` and `φ₁.prod ψ₁`. -/
+/-- Pair two homotopies {lean}`H : Homotopy φ₀ φ₁` and {lean}`H' : Homotopy ψ₀ ψ₁` with a common
+domain into a homotopy between the products {lean}`φ₀.prod ψ₀` and {lean}`φ₁.prod ψ₁`. -/
 def prod {C : Type*} [TopologicalSpace C] [NonUnitalNonAssocSemiring C]
     [IsTopologicalSemiring C] [DistribMulAction 𝕜 C] [ContinuousConstSMul 𝕜 C]
     [Star C] [ContinuousStar C] {ψ₀ ψ₁ : A →⋆ₙₐ[𝕜] C}
@@ -285,26 +305,28 @@ theorem symm {φ₀ φ₁ : A →⋆ₙₐ[𝕜] B} : Homotopic φ₀ φ₁ → 
 theorem trans {φ₀ φ₁ φ₂ : A →⋆ₙₐ[𝕜] B} :
     Homotopic φ₀ φ₁ → Homotopic φ₁ φ₂ → Homotopic φ₀ φ₂ := fun ⟨H₀⟩ ⟨H₁⟩ => ⟨H₀.trans H₁⟩
 
-/-- Homotopy is an equivalence relation on non-unital `⋆`-algebra homomorphisms `A →⋆ₙₐ[𝕜] B`. -/
+/-- Homotopy is an equivalence relation on non-unital $`\star`-algebra homomorphisms
+{lean}`A →⋆ₙₐ[𝕜] B`.
+-/
 theorem equivalence : Equivalence (Homotopic (𝕜 := 𝕜) (A := A) (B := B)) := ⟨refl, symm, trans⟩
 
-/-- Precomposition with any `ψ : C →⋆ₙₐ[𝕜] A` preserves homotopy (no continuity hypothesis on `ψ`
-is needed). -/
+/-- Precomposition with any {lean}`ψ : C →⋆ₙₐ[𝕜] A` preserves homotopy (no continuity hypothesis on
+{lean}`ψ` is needed). -/
 theorem compRight {C : Type*} [NonUnitalNonAssocSemiring C] [DistribMulAction 𝕜 C] [Star C]
     {φ₀ φ₁ : A →⋆ₙₐ[𝕜] B} (h : Homotopic φ₀ φ₁) (ψ : C →⋆ₙₐ[𝕜] A) :
     Homotopic (φ₀.comp ψ) (φ₁.comp ψ) := let ⟨H⟩ := h; ⟨H.compRight ψ⟩
 
-/-- Postcomposition preserves homotopy under the explicit continuity hypothesis `hψ : Continuous ψ`,
-which is needed so that postcomposing a continuous path in `B` by `ψ` yields a continuous path in
-`C`. -/
+/-- Postcomposition preserves homotopy under the explicit continuity hypothesis
+{lean}`hψ : Continuous ψ`, which is needed so that postcomposing a continuous path in {lean}`B` by
+{lean}`ψ` yields a continuous path in {lean}`C`. -/
 theorem compLeft {C : Type*} [TopologicalSpace C] [NonUnitalNonAssocSemiring C]
     [IsTopologicalSemiring C] [DistribMulAction 𝕜 C] [ContinuousConstSMul 𝕜 C]
     [Star C] [ContinuousStar C]
     {φ₀ φ₁ : A →⋆ₙₐ[𝕜] B} (h : Homotopic φ₀ φ₁) (ψ : B →⋆ₙₐ[𝕜] C) (hψ : Continuous ψ) :
     Homotopic (ψ.comp φ₀) (ψ.comp φ₁) := let ⟨H⟩ := h; ⟨H.compLeft ψ hψ⟩
 
-/-- Composition of `⋆`-homomorphisms preserves homotopy under the explicit continuity hypothesis
-`hψ₀ : Continuous ψ₀` on the outer map. -/
+/-- Composition of $`\star`-homomorphisms preserves homotopy under the explicit continuity
+hypothesis {lean}`hψ₀ : Continuous ψ₀` on the outer map. -/
 theorem comp {C : Type*} [TopologicalSpace C] [NonUnitalNonAssocSemiring C]
     [IsTopologicalSemiring C] [DistribMulAction 𝕜 C] [ContinuousConstSMul 𝕜 C]
     [Star C] [ContinuousStar C]
@@ -312,7 +334,8 @@ theorem comp {C : Type*} [TopologicalSpace C] [NonUnitalNonAssocSemiring C]
     (hψ : Homotopic ψ₀ ψ₁) (hφ : Homotopic φ₀ φ₁) (hψ₀ : Continuous ψ₀) :
     Homotopic (ψ₀.comp φ₀) (ψ₁.comp φ₁) := (hφ.compLeft ψ₀ hψ₀).trans (hψ.compRight φ₁)
 
-/-- Pairing preserves homotopy: if `φ₀ ≃ φ₁` and `ψ₀ ≃ ψ₁`, then `φ₀.prod ψ₀ ≃ φ₁.prod ψ₁`. -/
+/-- Pairing preserves homotopy: if $`\varphi_0 \simeq \varphi_1` and $`\psi_0 \simeq \psi_1`, then
+{lean}`φ₀.prod ψ₀` $`\simeq` {lean}`φ₁.prod ψ₁`. -/
 theorem prod {C : Type*} [TopologicalSpace C] [NonUnitalNonAssocSemiring C]
     [IsTopologicalSemiring C] [DistribMulAction 𝕜 C] [ContinuousConstSMul 𝕜 C]
     [Star C] [ContinuousStar C] {φ₀ φ₁ : A →⋆ₙₐ[𝕜] B} {ψ₀ ψ₁ : A →⋆ₙₐ[𝕜] C}
@@ -325,7 +348,7 @@ end Homotopy
 
 section NormedIdempotent
 
-/-- Homotopic `⋆`-homomorphisms into a non-unital normed ring vanish on the same idempotent
+/-- Homotopic $`\star`-homomorphisms into a non-unital normed ring vanish on the same idempotent
 elements. -/
 theorem Homotopy.apply_eq_zero_iff_of_isIdempotentElem {𝕜 A B : Type*} [Monoid 𝕜]
     [NonUnitalNonAssocSemiring A] [DistribMulAction 𝕜 A] [Star A]
@@ -351,8 +374,8 @@ theorem Homotopy.apply_eq_zero_iff_of_isIdempotentElem {𝕜 A B : Type*} [Monoi
   rw [Homotopy.eval_apply, ht] at hle
   norm_num at hle
 
-/-- In any non-unital normed `⋆`-algebra, a homotopy from the identity homomorphism to `0` forces
-every idempotent element to vanish. -/
+/-- In any non-unital normed $`\star`-algebra, a homotopy from the identity homomorphism to $`0`
+forces every idempotent element to vanish. -/
 theorem Homotopy.eq_zero_of_isIdempotentElem {𝕜 A : Type*} [Monoid 𝕜] [NonUnitalNormedRing A]
     [DistribMulAction 𝕜 A] [ContinuousConstSMul 𝕜 A] [StarAddMonoid A] [ContinuousStar A]
     (H : Homotopy (.id 𝕜 A) (0 : A →⋆ₙₐ[𝕜] A)) {e : A} (he : IsIdempotentElem e) : e = 0 :=
@@ -366,18 +389,24 @@ namespace TauCeti
 
 open scoped CStarAlgebra
 
-/-- A homotopy equivalence between complex C⋆-algebras consists of `⋆`-homomorphisms
-`toFun : A →⋆ₙₐ[ℂ] B` and `invFun : B →⋆ₙₐ[ℂ] A` such that both composites are homotopic to the
-respective identity `⋆`-homomorphisms, modeled on `ContinuousMap.HomotopyEquiv`. -/
+/-- A homotopy equivalence between complex C⋆-algebras consists of $`\star`-homomorphisms
+{name (full := TauCeti.StarHomotopyEquiv.toFun)}`toFun` of type {lean}`A →⋆ₙₐ[ℂ] B` and
+{name (full := TauCeti.StarHomotopyEquiv.invFun)}`invFun` of type {lean}`B →⋆ₙₐ[ℂ] A` such that both
+composites are homotopic to the respective identity $`\star`-homomorphisms, modeled on
+{name (scope := "Mathlib.Topology.Homotopy.Equiv")}`ContinuousMap.HomotopyEquiv`. -/
 @[ext]
 structure StarHomotopyEquiv (A B : Type*) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B] where
-  /-- Forward `⋆`-homomorphism `A →⋆ₙₐ[ℂ] B`. -/
+  /-- Forward $`\star`-homomorphism {lean}`A →⋆ₙₐ[ℂ] B`. -/
   toFun : A →⋆ₙₐ[ℂ] B
-  /-- Backward `⋆`-homomorphism `B →⋆ₙₐ[ℂ] A`. -/
+  /-- Backward $`\star`-homomorphism {lean}`B →⋆ₙₐ[ℂ] A`. -/
   invFun : B →⋆ₙₐ[ℂ] A
-  /-- `invFun.comp toFun` is homotopic to `.id ℂ A`. -/
+  /-- the composite {name}`NonUnitalStarAlgHom.comp` of {forward}`TauCeti.StarHomotopyEquiv.invFun`
+  with {forward}`TauCeti.StarHomotopyEquiv.toFun` is homotopic to
+  {lean}`NonUnitalStarAlgHom.id ℂ A`. -/
   left_inv : (invFun.comp toFun).Homotopic (.id ℂ A)
-  /-- `toFun.comp invFun` is homotopic to `.id ℂ B`. -/
+  /-- the composite {name}`NonUnitalStarAlgHom.comp` of {forward}`TauCeti.StarHomotopyEquiv.toFun`
+  with {forward}`TauCeti.StarHomotopyEquiv.invFun` is homotopic to
+  {lean}`NonUnitalStarAlgHom.id ℂ B`. -/
   right_inv : (toFun.comp invFun).Homotopic (.id ℂ B)
 
 namespace StarHomotopyEquiv
@@ -441,7 +470,7 @@ open TauCeti
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- Every `⋆`-algebra isomorphism `A ≃⋆ₐ[ℂ] B` induces a C⋆-homotopy equivalence. -/
+/-- Every $`\star`-algebra isomorphism {lean}`A ≃⋆ₐ[ℂ] B` induces a C⋆-homotopy equivalence. -/
 def toStarHomotopyEquiv (e : A ≃⋆ₐ[ℂ] B) : StarHomotopyEquiv A B where
   toFun := e.toNonUnitalStarAlgHom
   invFun := e.symm.toNonUnitalStarAlgHom
@@ -464,7 +493,8 @@ namespace TauCeti
 
 open scoped CStarAlgebra
 
-/-- A C⋆-algebra `A` is contractible if its identity `⋆`-homomorphism is homotopic to `0`. -/
+/-- A C⋆-algebra {lean}`A` is contractible if its identity $`\star`-homomorphism is homotopic to
+$`0`. -/
 abbrev IsContractibleCStarAlgebra (A : Type*) [NonUnitalCStarAlgebra A] : Prop :=
   NonUnitalStarAlgHom.Homotopic (.id ℂ A) (0 : A →⋆ₙₐ[ℂ] A)
 
@@ -476,23 +506,24 @@ variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 theorem eq_zero_of_isIdempotentElem (hA : IsContractibleCStarAlgebra A) {e : A}
     (he : IsIdempotentElem e) : e = 0 := let ⟨H⟩ := hA; H.eq_zero_of_isIdempotentElem he
 
-/-- Every `⋆`-homomorphism that factors through a contractible C⋆-algebra is homotopic to `0`. -/
+/-- Every $`\star`-homomorphism that factors through a contractible C⋆-algebra is homotopic to $`0`.
+-/
 theorem homotopic_comp_zero {C D : Type*} [NonUnitalCStarAlgebra C] [NonUnitalCStarAlgebra D]
     (hA : IsContractibleCStarAlgebra A) (φ : C →⋆ₙₐ[ℂ] A) (ψ : A →⋆ₙₐ[ℂ] D) :
     (ψ.comp φ).Homotopic 0 := by
   convert (hA.compRight φ).compLeft ψ (map_continuous ψ) using 1 <;> ext <;> simp
 
-/-- Contractibility is preserved along `StarHomotopyEquiv`. -/
+/-- Contractibility is preserved along {name}`StarHomotopyEquiv`. -/
 theorem of_starHomotopyEquiv (e : StarHomotopyEquiv A B) (hA : IsContractibleCStarAlgebra A) :
     IsContractibleCStarAlgebra B :=
   e.right_inv.symm.trans (hA.homotopic_comp_zero e.invFun e.toFun)
 
-/-- Contractibility of C⋆-algebras is invariant under `StarHomotopyEquiv`. -/
+/-- Contractibility of C⋆-algebras is invariant under {name}`StarHomotopyEquiv`. -/
 theorem iff_of_starHomotopyEquiv (e : StarHomotopyEquiv A B) :
     IsContractibleCStarAlgebra A ↔ IsContractibleCStarAlgebra B :=
   ⟨of_starHomotopyEquiv e, of_starHomotopyEquiv e.symm⟩
 
-/-- Contractibility of C⋆-algebras is invariant under `⋆`-algebra isomorphism. -/
+/-- Contractibility of C⋆-algebras is invariant under $`\star`-algebra isomorphism. -/
 theorem iff_of_starAlgEquiv (e : A ≃⋆ₐ[ℂ] B) :
     IsContractibleCStarAlgebra A ↔ IsContractibleCStarAlgebra B :=
   iff_of_starHomotopyEquiv e.toStarHomotopyEquiv

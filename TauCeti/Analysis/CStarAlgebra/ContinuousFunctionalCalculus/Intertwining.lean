@@ -11,44 +11,50 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Algebra.Star.UnitaryStarAlgAut
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
+set_option doc.verso true
+
 /-!
 # Intertwining operators through the continuous functional calculus
 
-Let `X : E →L[𝕜] F` be a bounded operator between Hilbert spaces which intertwines operators
-`a` on `E` and `b` on `F`, in the sense that `X a = b X`, and which also intertwines their
-adjoints. Then `X` intertwines every continuous function of `a` and `b`:
+Let $`X`, a continuous $`\Bbbk`-linear map from $`E` to $`F`, be a bounded operator between Hilbert
+spaces which intertwines operators $`a` on $`E` and $`b` on $`F`, in the sense that $`X a = b X`,
+and which also intertwines their adjoints. Then $`X` intertwines every continuous function of $`a`
+and $`b`:
 
-`X (f a) = (f b) X`.
+$`X f(a) = f(b) X`.
 
-Both `a` and `b` are evaluated on the compact set `spectrum a ∪ spectrum b`, where the
-symbols satisfying this identity form a closed subalgebra containing the identity and its
-conjugate. By the Stone–Weierstrass theorem this subalgebra is everything. This is the
-two-space form of Mathlib's `Commute.cfc`, and the proof follows that of `Commute.cfcHom`.
+Both $`a` and $`b` are evaluated on the compact set
+$`\operatorname{spectrum}(a) \cup \operatorname{spectrum}(b)`, where the symbols satisfying this
+identity form a closed subalgebra containing the identity and its conjugate. By the
+Stone–Weierstrass theorem this subalgebra is everything. This is the two-space form of Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute")}`Commute.cfc`,
+and the proof follows that of
+{name (scope := "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute")}`Commute.cfcHom`.
 
 For unitary operators the adjoint hypothesis is automatic, since the adjoint is the inverse;
-more generally it suffices that `a` is a coisometry and `b` an isometry.
+more generally it suffices that $`a` is a coisometry and $`b` an isometry.
 For normal operators it is the content of the Fuglede–Putnam–Rosenblum theorem, which Mathlib
-proves as `SemiconjBy.star_right` for elements of a single C⋆-algebra.
+proves as {name}`SemiconjBy.star_right` for elements of a single C⋆-algebra.
 
-Within a single C⋆-algebra, a unitary `u` that anticommutes with a self-adjoint `a` conjugates
-`a` to `-a`, so it anticommutes with `f(a)` for every odd real function `f`. This is how a grading
-passes through the functional calculus of an odd operator.
+Within a single C⋆-algebra, a unitary $`u` that anticommutes with a self-adjoint $`a` conjugates
+$`a` to $`-a`, so it anticommutes with $`f(a)` for every odd real function $`f`. This is how a
+grading passes through the functional calculus of an odd operator.
 
 ## Main results
 
-* `ContinuousLinearMap.comp_cfc_eq_cfc_comp`: an operator intertwining `a, b` and their adjoints
-  intertwines `cfc f a` and `cfc f b`.
-* `ContinuousLinearMap.comp_star_eq_star_comp_of_mul_star_self_of_star_mul_self`: an operator
-  intertwining a coisometry and an isometry, in particular two unitaries, intertwines their
-  adjoints.
-* `Unitary.mul_cfc_eq_neg_cfc_mul`: a unitary anticommuting with a self-adjoint `a` anticommutes
-  with `cfc f a` for every odd `f`.
+* {forward}`ContinuousLinearMap.comp_cfc_eq_cfc_comp`: an operator intertwining $`a`, $`b` and
+  their adjoints intertwines $`f(a)` and $`f(b)`.
+* {forward}`ContinuousLinearMap.comp_star_eq_star_comp_of_mul_star_self_of_star_mul_self`: an
+  operator intertwining a coisometry and an isometry, in particular two unitaries, intertwines
+  their adjoints.
+* {forward}`Unitary.mul_cfc_eq_neg_cfc_mul`: a unitary anticommuting with a self-adjoint $`a`
+  anticommutes with $`f(a)` for every odd $`f`.
 
 ## References
 
-* B. Fuglede, *A commutativity theorem for normal operators*, Proc. Nat. Acad. Sci. U.S.A. 36
+* B. Fuglede, _A commutativity theorem for normal operators_, Proc. Nat. Acad. Sci. U.S.A. 36
   (1950), 35–40.
-* C. R. Putnam, *On normal operators in Hilbert space*, Amer. J. Math. 73 (1951), 357–362.
+* C. R. Putnam, _On normal operators in Hilbert space_, Amer. J. Math. 73 (1951), 357–362.
 -/
 
 public section
@@ -61,9 +67,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Intertwining through the continuous functional calculus.** If `X` intertwines `a` and `b`
-and also their adjoints, then it intertwines `cfc f a` and `cfc f b` for every symbol `f`
-continuous on both spectra. -/
+/-- *Intertwining through the continuous functional calculus.* If {lean}`X` intertwines {lean}`a`
+and {lean}`b` and also their adjoints, then it intertwines {lean}`cfc f a` and {lean}`cfc f b` for
+every symbol {lean}`f` continuous on both spectra. -/
 theorem comp_cfc_eq_cfc_comp {p : (E →L[𝕜] E) → Prop} {q : (F →L[𝕜] F) → Prop}
     [ContinuousFunctionalCalculus 𝕜 (E →L[𝕜] E) p]
     [ContinuousFunctionalCalculus 𝕜 (F →L[𝕜] F) q]
@@ -117,8 +123,8 @@ theorem comp_cfc_eq_cfc_comp {p : (E →L[𝕜] E) → Prop} {q : (F →L[𝕜] 
     exact congrArg (cfcHom hb) (ContinuousMap.ext fun _ => rfl)
   rw [hfa', hfb', key]
 
-/-- If `X` intertwines a coisometry `u` and an isometry `v`, then it also intertwines their
-adjoints. In particular this holds for unitaries `u` and `v`. -/
+/-- If {lean}`X` intertwines a coisometry {lean}`u` and an isometry {lean}`v`, then it also
+intertwines their adjoints. In particular this holds for unitaries {lean}`u` and {lean}`v`. -/
 theorem comp_star_eq_star_comp_of_mul_star_self_of_star_mul_self (X : E →L[𝕜] F)
     {u : E →L[𝕜] E} {v : F →L[𝕜] F} (hu : u * star u = 1) (hv : star v * v = 1)
     (h : X ∘L u = v ∘L X) : X ∘L star u = star v ∘L X :=
@@ -135,9 +141,9 @@ variable {A : Type*} [CStarAlgebra A]
 
 namespace Unitary
 
-/-- **A unitary anticommuting with `a` anticommutes with odd functions of `a`.** If `u` is a
-unitary that anticommutes with a self-adjoint `a`, then `u` anticommutes with `f(a)` for every odd
-real function `f`. -/
+/-- *A unitary anticommuting with {lean}`a` anticommutes with odd functions of {lean}`a`.* If
+{lean}`u` is a unitary that anticommutes with a self-adjoint {lean}`a`, then {lean}`u` anticommutes
+with $`f(a)` for every odd real function {lean}`f`. -/
 theorem mul_cfc_eq_neg_cfc_mul {u a : A} (hu : u ∈ unitary A) (ha : IsSelfAdjoint a)
     (hua : u * a = -(a * u)) {f : ℝ → ℝ} (hf : ∀ x, f (-x) = -f x) :
     u * cfc f a = -(cfc f a * u) := by

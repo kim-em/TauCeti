@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.MaxTensor.Map
 public import TauCeti.Analysis.CStarAlgebra.MaxTensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functoriality and the flip of the maximal C*-tensor product
+# Functoriality and the flip of the maximal C\*-tensor product
 
-Let `A`, `A'` and `B`, `B'` be C*-algebras. Star homomorphisms `φ : A → A'` and `ψ : B → B'`
+Let `A`, `A'` and `B`, `B'` be C\*-algebras. Star homomorphisms `φ : A → A'` and `ψ : B → B'`
 give the star homomorphism `φ ⊗ ψ : A ⊗[ℂ] B → A' ⊗[ℂ] B'`, which is contractive for the maximal
 norms (`TauCeti.maxTensorNorm_mapNonUnitalStarAlgHom_le`). It therefore extends to the maximal
 tensor products, `TauCeti.MaxTensorProduct.map φ ψ : A ⊗max B → A' ⊗max B'`, sending `a ⊗ b` to
@@ -39,8 +42,8 @@ and `B, B' : Type v`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
-  II.9.2.5–II.9.2.6 (functoriality of C*-tensor products).
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
+  II.9.2.5–II.9.2.6 (functoriality of C\*-tensor products).
 -/
 
 public section
@@ -53,7 +56,7 @@ universe u v
 
 namespace TauCeti
 
-/-- The maximal C*-norm is invariant under the flip `A ⊗[ℂ] B ≃ B ⊗[ℂ] A`. -/
+/-- The maximal C\*-norm is invariant under the flip `A ⊗[ℂ] B ≃ B ⊗[ℂ] A`. -/
 theorem maxCStarTensorNorm_comm {A : Type u} {B : Type v} [NonUnitalCStarAlgebra A]
     [NonUnitalCStarAlgebra B] (x : A ⊗[ℂ] B) :
     maxCStarTensorNorm B A (TensorProduct.comm ℂ A B x) = maxCStarTensorNorm A B x := by
@@ -69,10 +72,10 @@ variable {A A' A'' : Type u} {B B' B'' : Type v} [NonUnitalCStarAlgebra A]
   [NonUnitalCStarAlgebra A'] [NonUnitalCStarAlgebra A''] [NonUnitalCStarAlgebra B]
   [NonUnitalCStarAlgebra B'] [NonUnitalCStarAlgebra B'']
 
-/-- **Functoriality of the maximal tensor product.** Star homomorphisms `φ : A → A'` and
-`ψ : B → B'` induce the star homomorphism `A ⊗max B → A' ⊗max B'` sending `a ⊗ b` to
-`φ a ⊗ ψ b` (`TauCeti.MaxTensorProduct.map_of_tmul`): the extension of `φ ⊗ ψ`, which is
-contractive for the maximal norms. -/
+/-- *Functoriality of the maximal tensor product.* Star homomorphisms $`\varphi : A \to A'` and
+$`\psi : B \to B'` induce the star homomorphism $`A \otimes\max B \to A' \otimes\max B'` sending
+$`a \otimes b` to $`\varphi a \otimes \psi b` ({forward}`TauCeti.MaxTensorProduct.map_of_tmul`): the
+extension of $`\varphi \otimes \psi`, which is contractive for the maximal norms. -/
 def map (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B') :
     MaxTensorProduct A B →⋆ₙₐ[ℂ] MaxTensorProduct A' B' :=
   extend ((of (maxCStarTensorNorm A' B')).comp
@@ -81,21 +84,21 @@ def map (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B') :
 
 variable (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B')
 
-/-- On `A ⊗[ℂ] B`, the induced map is `φ ⊗ ψ`. -/
+/-- On $`A \otimes_{\mathbb{C}} B`, the induced map is $`\varphi \otimes \psi`. -/
 @[simp]
 theorem map_of (x : A ⊗[ℂ] B) :
     map φ ψ (of (maxCStarTensorNorm A B) x) =
       of (maxCStarTensorNorm A' B') (Algebra.TensorProduct.mapNonUnitalStarAlgHom φ ψ x) :=
   extend_of _ _ x
 
-/-- The induced map sends `a ⊗ b` to `φ a ⊗ ψ b`. -/
+/-- The induced map sends $`a \otimes b` to $`\varphi a \otimes \psi b`. -/
 theorem map_of_tmul (a : A) (b : B) :
     map φ ψ (of (maxCStarTensorNorm A B) (a ⊗ₜ b)) =
       of (maxCStarTensorNorm A' B') (φ a ⊗ₜ ψ b) := by
   rw [map_of, Algebra.TensorProduct.mapNonUnitalStarAlgHom_tmul]
 
-/-- Composing the induced map with the canonical map of `A ⊗[ℂ] B` gives `φ ⊗ ψ` followed by the
-canonical map of `A' ⊗[ℂ] B'`. -/
+/-- Composing the induced map with the canonical map of $`A \otimes_{\mathbb{C}} B` gives
+$`\varphi \otimes \psi` followed by the canonical map of $`A' \otimes_{\mathbb{C}} B'`. -/
 @[simp]
 theorem map_comp_of :
     (map φ ψ).comp (of (maxCStarTensorNorm A B)) =
@@ -119,9 +122,9 @@ theorem map_map (φ' : A' →⋆ₙₐ[ℂ] A'') (ψ' : B' →⋆ₙₐ[ℂ] B''
     map φ' ψ' (map φ ψ x) = map (φ'.comp φ) (ψ'.comp ψ) x := by
   rw [map_comp, NonUnitalStarAlgHom.comp_apply]
 
-/-- **Compatibility with the universal property.** If `φ' : A' → C` and `ψ' : B' → C` commute,
-then so do `φ' ∘ φ` and `ψ' ∘ ψ`, and the extension of the latter pair is the extension of the
-former composed with `map φ ψ`. -/
+/-- *Compatibility with the universal property.* If $`\varphi' : A' \to C` and $`\psi' : B' \to C`
+commute, then so do $`\varphi' \circ \varphi` and $`\psi' \circ \psi`, and the extension of the
+latter pair is the extension of the former composed with {lean}`map φ ψ`. -/
 theorem lift_comp_map {C : Type (max u v)} [NonUnitalCStarAlgebra C] (φ' : A' →⋆ₙₐ[ℂ] C)
     (ψ' : B' →⋆ₙₐ[ℂ] C) (h : ∀ a b, Commute (φ' a) (ψ' b)) :
     (lift φ' ψ' h).comp (map φ ψ) =
@@ -131,8 +134,8 @@ theorem lift_comp_map {C : Type (max u v)} [NonUnitalCStarAlgebra C] (φ' : A' �
     rw [NonUnitalStarAlgHom.comp_apply, map_of_tmul, lift_of_tmul]
     exact (lift_of_tmul (φ'.comp φ) (ψ'.comp ψ) _ a b).symm
 
-/-- Star isomorphisms `e : A ≃ A'` and `f : B ≃ B'` induce a star isomorphism
-`A ⊗max B ≃ A' ⊗max B'`, sending `a ⊗ b` to `e a ⊗ f b`. -/
+/-- Star isomorphisms $`e : A \simeq A'` and $`f : B \simeq B'` induce a star isomorphism
+$`A \otimes\max B \simeq A' \otimes\max B'`, sending $`a \otimes b` to $`e a \otimes f b`. -/
 def congr (e : A ≃⋆ₐ[ℂ] A') (f : B ≃⋆ₐ[ℂ] B') :
     MaxTensorProduct A B ≃⋆ₐ[ℂ] MaxTensorProduct A' B' :=
   .ofNonUnitalStarAlgHom (map e.toNonUnitalStarAlgHom f.toNonUnitalStarAlgHom)
@@ -169,13 +172,13 @@ section CommMap
 variable {A A' : Type u} {B B' : Type v} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra A']
   [NonUnitalCStarAlgebra B] [NonUnitalCStarAlgebra B'] (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B')
 
-/-- **Naturality of the flip.** Flipping after `map φ ψ` is `map ψ φ` after flipping. -/
+/-- *Naturality of the flip.* Flipping after {lean}`map φ ψ` is {lean}`map ψ φ` after flipping. -/
 theorem commHom_comp_map :
     (commHom (maxCStarTensorNorm_comm (A := A') (B := B'))).comp (map φ ψ) =
       (map ψ φ).comp (commHom maxCStarTensorNorm_comm) :=
   starAlgHom_ext fun a b ↦ by simp
 
-/-- **Naturality of the flip**, pointwise. -/
+/-- *Naturality of the flip*, pointwise. -/
 theorem commHom_map (x : MaxTensorProduct A B) :
     commHom (maxCStarTensorNorm_comm (A := A') (B := B')) (map φ ψ x) =
       map ψ φ (commHom maxCStarTensorNorm_comm x) :=

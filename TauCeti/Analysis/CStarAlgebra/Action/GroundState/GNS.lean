@@ -8,27 +8,32 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.GNS
 public import TauCeti.Analysis.CStarAlgebra.Action.GroundState.Basic
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ground states and the GNS Hamiltonian
 
-Let `α` be a point-norm continuous real action on a possibly nonunital C⋆-algebra `A`. An
-invariant state `ω` has a GNS Hamiltonian `CStarAction.gnsHamiltonian`, the self-adjoint
-generator `H` of its GNS implementing group, `U_t = exp (i t H)`. The classes `[a]` of the
-elements `a` of the domain of the generator `δ` of `α` form a core for `H`,
-`CStarAction.gnsHamiltonian_hasCore`, on which `⟪[a], H [a]⟫ = -i ω (a⋆ δ(a))`.
+Let $`\alpha` be a point-norm continuous real action on a possibly nonunital C⋆-algebra $`A`. An
+invariant state $`\omega` has a GNS Hamiltonian
+{name (full := TauCeti.CStarAction.gnsHamiltonian)}`CStarAction.gnsHamiltonian`, the self-adjoint
+generator $`H` of its GNS implementing group, $`U_t = \exp(i(t, H))`. The classes $`[a]` of the
+elements $`a` of the domain of the generator $`\delta` of $`\alpha` form a core for $`H`,
+{name (full := TauCeti.CStarAction.gnsHamiltonian_hasCore)}`CStarAction.gnsHamiltonian_hasCore`, on
+which $`\langle [a], H[a] \rangle = -i\,\omega(a^\star \delta(a))`.
 
-A ground state `ω` is invariant, and its GNS Hamiltonian is nonnegative,
-`CStarAction.IsGroundState.inner_gnsHamiltonian_nonneg`: by the generator inequality
-`-i ω (a⋆ δ(a)) ≥ 0` the quadratic form of `H` is nonnegative on the core, hence on the closed
-graph of `H`. Conversely an invariant state with nonnegative GNS Hamiltonian satisfies the
-generator inequality, and so is a ground state. Thus the ground states are exactly the invariant
-states with nonnegative GNS Hamiltonian,
-`CStarAction.isGroundState_iff_exists_inner_gnsHamiltonian_nonneg`.
+A ground state $`\omega` is invariant, and its GNS Hamiltonian is nonnegative,
+{forward (full := TauCeti.CStarAction.IsGroundState.inner_gnsHamiltonian_nonneg)}`CStarAction.IsGroundState.inner_gnsHamiltonian_nonneg`:
+by the generator inequality $`-i\,\omega(a^\star \delta(a)) \ge 0` the quadratic form of $`H` is
+nonnegative on the core, hence on the closed graph of $`H`. Conversely an invariant state with
+nonnegative GNS Hamiltonian satisfies the generator inequality, and so is a ground state. Thus the
+ground states are exactly the invariant states with nonnegative GNS Hamiltonian,
+{forward (full := TauCeti.CStarAction.isGroundState_iff_exists_inner_gnsHamiltonian_nonneg)}`CStarAction.isGroundState_iff_exists_inner_gnsHamiltonian_nonneg`.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
 Proposition 5.3.19, for the equivalence of the ground-state condition, the generator inequality,
 and invariance with a positive GNS Hamiltonian.
 -/
@@ -45,7 +50,8 @@ namespace TauCeti.CStarAction
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {α : CStarAction (Multiplicative ℝ) A} {ω : A →P[ℂ] ℂ}
 
-/-- **The GNS Hamiltonian of a ground state is nonnegative**: `0 ≤ ⟪ξ, H ξ⟫` on its domain. -/
+/-- *The GNS Hamiltonian of a ground state is nonnegative*: $`0 \le \langle \xi, H\xi \rangle` on
+its domain. -/
 theorem IsGroundState.inner_gnsHamiltonian_nonneg (hω : α.IsGroundState ω)
     (hf : ∀ t a, (ω : A →ₚ[ℂ] ℂ) (α t a) = (ω : A →ₚ[ℂ] ℂ) a)
     (ξ : (α.gnsHamiltonian hf).domain) :
@@ -65,9 +71,9 @@ theorem IsGroundState.inner_gnsHamiltonian_nonneg (hω : α.IsGroundState ω)
     ContinuousLinearMap.coe_coe, toGNS_apply, inner_toPreGNS_gnsHamiltonian_apply_toPreGNS]
   simpa using hω.neg_I_mul_apply_star_mul_generator_nonneg ⟨a, ha⟩
 
-/-- **Ground states are the invariant states with nonnegative GNS Hamiltonian.** A state `ω` is a
-ground state of `α` exactly when it is `α`-invariant and its GNS Hamiltonian `H` satisfies
-`0 ≤ ⟪ξ, H ξ⟫` on its domain. -/
+/-- *Ground states are the invariant states with nonnegative GNS Hamiltonian.* A state {lean}`ω` is
+a ground state of {lean}`α` exactly when it is {lean}`α`-invariant and its GNS Hamiltonian $`H`
+satisfies $`0 \le \langle \xi, H\xi \rangle` on its domain. -/
 theorem isGroundState_iff_exists_inner_gnsHamiltonian_nonneg :
     α.IsGroundState ω ↔ ‖(ω : A →L[ℂ] ℂ)‖ = 1 ∧
       ∃ hf : ∀ t a, (ω : A →ₚ[ℂ] ℂ) (α t a) = (ω : A →ₚ[ℂ] ℂ) a,

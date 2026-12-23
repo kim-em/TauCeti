@@ -7,35 +7,41 @@ module
 
 public import Mathlib.Algebra.Colimit.Module
 public import TauCeti.Analysis.CStarAlgebra.InductiveLimit.KZero.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection monoid of a C⋆-inductive limit is the direct limit
 
-Let `(A i, f i j)` be a directed system of C⋆-algebras, possibly without unit and with connecting
-maps that need not be injective, and `L = CStarInductiveLimit A f` its C⋆-inductive limit. The
-projection monoids `V(A i) = TauCeti.ProjectionMonoid (A i)` form a directed system of commutative
-monoids along the induced maps (`TauCeti.CStarInductiveLimit.projectionMonoidSystem`), and the maps
-induced by the canonical maps `of i : A i → L` assemble to an isomorphism
+Let $`(A(i), f(i, j))` be a directed system of C⋆-algebras, possibly without unit and with
+connecting maps that need not be injective, and $`L = \operatorname{CStarInductiveLimit}(A, f)` its
+C⋆-inductive limit. The projection monoids $`V(A(i))`, the monoid {name}`TauCeti.ProjectionMonoid`
+of $`A(i)` form a directed system of commutative monoids along the induced maps
+({forward}`TauCeti.CStarInductiveLimit.projectionMonoidSystem`), and the maps induced by the
+canonical maps $`of i : A i \to L` assemble to an isomorphism
 
-`TauCeti.CStarInductiveLimit.projectionMonoidDirectLimitEquiv :
-  AddCommGroup.DirectLimit (fun i ↦ ProjectionMonoid (A i)) _ ≃+ ProjectionMonoid L`
+{forward}`TauCeti.CStarInductiveLimit.projectionMonoidDirectLimitEquiv` :
+$`\varinjlim_i V(A(i)) \simeq_{+} V(L)`
 
-of commutative monoids, sending the class of `y : V(A i)` to the image of `y` under `of i`
-(`AddCommGroup.DirectLimit` is the direct limit of commutative additive monoids). Surjectivity and
-injectivity are the element-wise continuity statements for `V`
-(`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_of_eq`,
-`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_f_eq_of_map_of_eq`). Unlike the group
-case, injectivity is not a kernel statement: two classes of a stage with the same image in `V(L)`
+of commutative monoids, sending the class of $`y \in V(A(i))` to the image of $`y` under
+$`\operatorname{of}(i)` ({name}`AddCommGroup.DirectLimit` is the direct limit of commutative
+additive monoids). Surjectivity and injectivity are the element-wise continuity statements for $`V`
+({name}`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_of_eq`,
+{name}`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_f_eq_of_map_of_eq`). Unlike the group
+case, injectivity is not a kernel statement: two classes of a stage with the same image in $`V(L)`
 become equal at a later stage.
 
 ## Main declarations
 
-* `TauCeti.CStarInductiveLimit.projectionMonoidSystem`: the directed system of projection monoids.
-* `TauCeti.CStarInductiveLimit.projectionMonoidDirectLimitEquiv`: `lim V(A i) ≃+ V(L)`.
+* {forward}`TauCeti.CStarInductiveLimit.projectionMonoidSystem`: the directed system of projection
+  monoids.
+* {forward}`TauCeti.CStarInductiveLimit.projectionMonoidDirectLimitEquiv`:
+  $`\lim V(A(i)) \simeq_{+} V(L)`.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   5.2.4.
 -/
 
@@ -81,7 +87,7 @@ instance directedSystem_projectionMonoidSystem :
 variable [IsDirectedOrder ι] [Nonempty ι] [DecidableEq ι]
 
 variable (A f) in
-/-- The homomorphism `lim V(A i) → V(L)` induced by the canonical maps `of i : A i → L`. -/
+/-- The homomorphism $`\lim V(A i) \to V(L)` induced by the canonical maps $`of i : A i \to L`. -/
 def projectionMonoidDirectLimitHom :
     AddCommGroup.DirectLimit (fun i ↦ ProjectionMonoid (A i)) (projectionMonoidSystem A f) →+
       ProjectionMonoid (CStarInductiveLimit A f) :=
@@ -94,13 +100,13 @@ theorem projectionMonoidDirectLimitHom_of (i : ι) (y : ProjectionMonoid (A i)) 
       ProjectionMonoid.map (ofClass (of A f i)) y :=
   AddCommGroup.DirectLimit.lift_of _ _ _ _ _
 
-/-- Every element of `V(L)` comes from a stage. -/
+/-- Every element of $`V(L)` comes from a stage. -/
 theorem projectionMonoidDirectLimitHom_surjective :
     Function.Surjective (projectionMonoidDirectLimitHom A f) := fun x ↦ by
   obtain ⟨i, y, rfl⟩ := exists_projectionMonoid_map_of_eq x
   exact ⟨_, projectionMonoidDirectLimitHom_of i y⟩
 
-/-- Two elements of the direct limit with the same image in `V(L)` are equal: represented at a
+/-- Two elements of the direct limit with the same image in $`V(L)` are equal: represented at a
 common stage, they become equal at a later stage. -/
 theorem projectionMonoidDirectLimitHom_injective :
     Function.Injective (projectionMonoidDirectLimitHom A f) := by
@@ -120,9 +126,10 @@ theorem projectionMonoidDirectLimitHom_injective :
   rw [hj]
 
 variable (A f) in
-/-- **Continuity of the projection monoid.** For a directed system of C⋆-algebras with
-C⋆-inductive limit `L`, the maps induced by the canonical maps `of i : A i → L` give an isomorphism
-`lim V(A i) ≃+ V(L)` of commutative monoids from the direct limit of the projection monoids. -/
+/-- *Continuity of the projection monoid.* For a directed system of C⋆-algebras with C⋆-inductive
+limit $`L`, the maps induced by the canonical maps $`of i : A i \to L` give an isomorphism
+$`\lim V(A(i)) \simeq_{+} V(L)` of commutative monoids from the direct limit of the projection
+monoids. -/
 def projectionMonoidDirectLimitEquiv :
     AddCommGroup.DirectLimit (fun i ↦ ProjectionMonoid (A i)) (projectionMonoidSystem A f) ≃+
       ProjectionMonoid (CStarInductiveLimit A f) :=
@@ -135,7 +142,7 @@ theorem projectionMonoidDirectLimitEquiv_of (i : ι) (y : ProjectionMonoid (A i)
       ProjectionMonoid.map (ofClass (of A f i)) y :=
   projectionMonoidDirectLimitHom_of i y
 
-/-- The inverse isomorphism sends the image of `y : V(A i)` to the class of `y`. -/
+/-- The inverse isomorphism sends the image of $`y \in V(A(i))` to the class of {lean}`y`. -/
 @[simp]
 theorem projectionMonoidDirectLimitEquiv_symm_map_of (i : ι) (y : ProjectionMonoid (A i)) :
     (projectionMonoidDirectLimitEquiv A f).symm (ProjectionMonoid.map (ofClass (of A f i)) y) =

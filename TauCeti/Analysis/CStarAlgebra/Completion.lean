@@ -12,43 +12,47 @@ public import Mathlib.Analysis.Normed.Module.Completion
 public import Mathlib.Topology.Algebra.LinearMapCompletion
 public import TauCeti.Analysis.Normed.Ring.Completion
 public import TauCeti.Topology.Algebra.Star.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric star operations and the C⋆-identity on completions
 
 The norm of the completion of a seminormed additive group extends the norm of the group by
-continuity, and the star operation extends through `UniformSpace.Completion.map`. An isometric
+continuity, and the star operation extends through {name}`UniformSpace.Completion.map`. An isometric
 star operation therefore stays isometric on the completion. Together with
-`UniformSpace.Completion.instNonUnitalNormedRing` and `UniformSpace.Completion.instStarRing`, this
-makes the completion of a nonunital seminormed ⋆-ring with isometric star, such as an `L¹`
-convolution algebra on compactly supported functions, a nonunital Banach ⋆-algebra.
+{name}`UniformSpace.Completion.instNonUnitalNormedRing` and
+{name}`UniformSpace.Completion.instStarRing`, this makes the completion of a nonunital seminormed
+⋆-ring with isometric star, such as an $`L^1` convolution algebra on compactly supported functions,
+a nonunital Banach ⋆-algebra.
 
-The C⋆-identity `‖x⋆ * x‖ = ‖x‖ * ‖x‖` also extends by continuity. Completing a ⋆-algebra in a
-C⋆-seminorm, such as the full crossed-product seminorm on a twisted convolution algebra, therefore
-gives a C⋆-ring.
+The C⋆-identity $`\|x^\star x\| = \|x\| \, \|x\|` also extends by continuity. Completing a ⋆-algebra
+in a C⋆-seminorm, such as the full crossed-product seminorm on a twisted convolution algebra,
+therefore gives a C⋆-ring.
 
 A continuous ⋆-homomorphism into a complete normed ⋆-algebra extends by continuity to a
-⋆-homomorphism out of the completion of its domain, `NonUnitalStarAlgHom.fromCompletion` (unital
-when the original is, `StarAlgHom.fromCompletion`). This is how ⋆-homomorphisms bounded by a
-universal C⋆-seminorm pass to the universal C⋆-algebra.
+⋆-homomorphism out of the completion of its domain, {forward}`NonUnitalStarAlgHom.fromCompletion`
+(unital when the original is, {forward}`StarAlgHom.fromCompletion`). This is how ⋆-homomorphisms
+bounded by a universal C⋆-seminorm pass to the universal C⋆-algebra.
 
 ## Main results
 
-* `UniformSpace.Completion.instNormedStarGroup`: an isometric star operation stays isometric on
-  the completion.
-* `UniformSpace.Completion.cstarRing`: the completion of a seminormed ⋆-ring whose seminorm
+* {forward}`UniformSpace.Completion.instNormedStarGroup`: an isometric star operation stays
+  isometric on the completion.
+* {forward}`UniformSpace.Completion.cstarRing`: the completion of a seminormed ⋆-ring whose seminorm
   satisfies the C⋆-identity is a C⋆-ring.
-* `UniformSpace.Completion.coeNonUnitalStarAlgHom`: the embedding of a seminormed ⋆-algebra into
-  its completion, as a ⋆-homomorphism.
-* `NonUnitalStarAlgHom.fromCompletion`, `StarAlgHom.fromCompletion`: the extension of a continuous
-  ⋆-homomorphism to the completion of its domain.
+* {forward}`UniformSpace.Completion.coeNonUnitalStarAlgHom`: the embedding of a seminormed ⋆-algebra
+  into its completion, as a ⋆-homomorphism.
+* {forward}`NonUnitalStarAlgHom.fromCompletion`, {forward}`StarAlgHom.fromCompletion`: the extension
+  of a continuous ⋆-homomorphism to the completion of its domain.
 -/
 
 public section
 
 open UniformSpace
 
-/-- **An isometric star operation on a seminormed group stays isometric on its completion.** -/
+/-- *An isometric star operation on a seminormed group stays isometric on its completion.* -/
 instance UniformSpace.Completion.instNormedStarGroup {E : Type*} [SeminormedAddCommGroup E]
     [StarAddMonoid E] [NormedStarGroup E] : NormedStarGroup (Completion E) where
   norm_star_le x := by
@@ -56,10 +60,10 @@ instance UniformSpace.Completion.instNormedStarGroup {E : Type*} [SeminormedAddC
     | hp => exact isClosed_le (by fun_prop) (by fun_prop)
     | ih a => rw [← Completion.coe_star, Completion.norm_coe, Completion.norm_coe, norm_star]
 
-/-- **The completion of a seminormed ⋆-ring satisfying the C⋆-identity is a C⋆-ring.** The
-inequality `‖x‖ * ‖x‖ ≤ ‖x⋆ * x‖` on `E` passes to the completion by continuity. This is not an
-instance because `CStarRing` is only defined for normed rings, so the hypothesis cannot be stated
-as a class on the seminormed ring `E`. -/
+/-- *The completion of a seminormed ⋆-ring satisfying the C⋆-identity is a C⋆-ring.* The inequality
+$`\|x\| \, \|x\| \le \|x^\star x\|` on {lean}`E` passes to the completion by continuity. This is not
+an instance because {name}`CStarRing` is only defined for normed rings, so the hypothesis cannot be
+stated as a class on the seminormed ring {lean}`E`. -/
 theorem UniformSpace.Completion.cstarRing {E : Type*} [NonUnitalSeminormedRing E] [StarRing E]
     [NormedStarGroup E] (h : ∀ x : E, ‖x‖ * ‖x‖ ≤ ‖star x * x‖) : CStarRing (Completion E) where
   norm_mul_self_le x := by
@@ -96,8 +100,8 @@ variable {𝕜 E D : Type*} [NormedField 𝕜] [NonUnitalSeminormedRing E] [Norm
   [StarRing E] [ContinuousStar E] [NonUnitalNormedRing D] [NormedSpace 𝕜 D] [StarRing D]
   [ContinuousStar D] [CompleteSpace D]
 
-/-- The extension by continuity of a continuous ⋆-homomorphism `φ : E → D` into a complete normed
-⋆-algebra to the completion of `E`. -/
+/-- The extension by continuity of a continuous ⋆-homomorphism $`\varphi : E \to D` into a complete
+normed ⋆-algebra to the completion of {lean}`E`. -/
 def fromCompletion (φ : E →⋆ₙₐ[𝕜] D) (hφ : Continuous φ) : Completion E →⋆ₙₐ[𝕜] D where
   toFun := (⟨(φ : E →ₗ[𝕜] D), hφ⟩ : E →L[𝕜] D).fromCompletion
   map_smul' := map_smul _
@@ -116,7 +120,7 @@ def fromCompletion (φ : E →⋆ₙₐ[𝕜] D) (hφ : Continuous φ) : Complet
       simp only [← Completion.coe_star, ContinuousLinearMap.fromCompletion_apply_coe]
       exact map_star φ a
 
-/-- The extension agrees with the original ⋆-homomorphism on `E`. -/
+/-- The extension agrees with the original ⋆-homomorphism on {lean}`E`. -/
 @[simp]
 theorem fromCompletion_apply_coe (φ : E →⋆ₙₐ[𝕜] D) (hφ : Continuous φ) (x : E) :
     φ.fromCompletion hφ x = φ x :=
@@ -136,8 +140,8 @@ variable {𝕜 E D : Type*} [NormedField 𝕜] [SeminormedRing E] [NormedAlgebra
   [ContinuousStar E] [NormedRing D] [NormedAlgebra 𝕜 D] [StarRing D] [ContinuousStar D]
   [CompleteSpace D]
 
-/-- The extension by continuity of a continuous unital ⋆-homomorphism `φ : E → D` into a complete
-normed ⋆-algebra to the completion of `E`. -/
+/-- The extension by continuity of a continuous unital ⋆-homomorphism $`\varphi : E \to D` into a
+complete normed ⋆-algebra to the completion of {lean}`E`. -/
 def fromCompletion (φ : E →⋆ₐ[𝕜] D) (hφ : Continuous φ) : Completion E →⋆ₐ[𝕜] D where
   toFun := φ.toNonUnitalStarAlgHom.fromCompletion hφ
   map_one' := by
@@ -151,7 +155,7 @@ def fromCompletion (φ : E →⋆ₐ[𝕜] D) (hφ : Continuous φ) : Completion
     exact (φ.toNonUnitalStarAlgHom.fromCompletion_apply_coe hφ _).trans (AlgHomClass.commutes φ r)
   map_star' := map_star (φ.toNonUnitalStarAlgHom.fromCompletion hφ)
 
-/-- The extension agrees with the original ⋆-homomorphism on `E`. -/
+/-- The extension agrees with the original ⋆-homomorphism on {lean}`E`. -/
 @[simp]
 theorem fromCompletion_apply_coe (φ : E →⋆ₐ[𝕜] D) (hφ : Continuous φ) (x : E) :
     φ.fromCompletion hφ x = φ x :=

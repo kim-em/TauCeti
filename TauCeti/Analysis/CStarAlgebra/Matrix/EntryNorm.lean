@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise bounds for the norm of a C⋆-matrix
 
-* `CStarMatrix.norm_le_sum_norm_entry`: `‖M‖ ≤ Σ j, Σ i, ‖M i j‖`.
-* `CStarMatrix.norm_le_card_mul_of_forall_norm_entry_le`: if every entry of `M` has norm at most
-  `ε`, then `‖M‖ ≤ card m * card n * ε`.
+* {forward}`CStarMatrix.norm_le_sum_norm_entry`: $`\|M\| \le \Sigma j, \Sigma i, \|M i j\|`.
+* {forward}`CStarMatrix.norm_le_card_mul_of_forall_norm_entry_le`: if every entry of $`M` has norm
+  at most $`\varepsilon`, then
+  $`\|M\| \le \operatorname{card} m \cdot \operatorname{card} n \cdot \varepsilon`.
 -/
 
 public section
@@ -25,8 +29,9 @@ variable {m n A : Type*} [Fintype m] [Fintype n] [NonUnitalCStarAlgebra A] [Part
   [StarOrderedRing A]
 
 /-- The norm of a matrix over a C⋆-algebra is at most the sum of the norms of its entries. The
-statement and proof are the first step of the private `CStarMatrix.antilipschitzWith_toMatrixAux`
-in `Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean`. -/
+statement and proof are the first step of the private
+{name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix.antilipschitzWith_toMatrixAux`
+in {module}`Mathlib.Analysis.CStarAlgebra.CStarMatrix`. -/
 theorem norm_le_sum_norm_entry (M : CStarMatrix m n A) : ‖M‖ ≤ ∑ j, ∑ i, ‖M i j‖ := by
   rw [norm_def]
   refine (toCLM M).opNorm_le_bound (by positivity) fun v => ?_
@@ -40,7 +45,8 @@ theorem norm_le_sum_norm_entry (M : CStarMatrix m n A) : ‖M‖ ≤ ∑ j, ∑ 
   gcongr
   exact norm_apply_le_norm v i
 
-/-- If every entry of a matrix has norm at most `ε`, its norm is at most `card m * card n * ε`. -/
+/-- If every entry of a matrix has norm at most {lean}`ε`, its norm is at most
+$`\operatorname{card} m \cdot \operatorname{card} n \cdot \varepsilon`. -/
 theorem norm_le_card_mul_of_forall_norm_entry_le (M : CStarMatrix m n A) {ε : ℝ}
     (h : ∀ i j, ‖M i j‖ ≤ ε) : ‖M‖ ≤ Fintype.card m * Fintype.card n * ε := by
   refine (norm_le_sum_norm_entry M).trans ?_

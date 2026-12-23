@@ -8,32 +8,37 @@ module
 public import Mathlib.Analysis.Convex.PathConnected
 public import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path-connectedness and affine paths in the strictly positive cone
 
-In an algebra `A` with a real continuous functional calculus and compatible star order, the set
-`{p : A | IsStrictlyPositive p}` of strictly positive elements is convex
-(`TauCeti.convex_setOf_isStrictlyPositive`) and contains `1`, hence is path-connected
-(`TauCeti.isPathConnected_setOf_isStrictlyPositive`).
+In an algebra $`A` with a real continuous functional calculus and compatible star order, the set
+$`\{p \in A \mid p \text{ strictly positive}\}` of strictly positive elements is convex
+({name}`TauCeti.convex_setOf_isStrictlyPositive`) and contains $`1`, hence is path-connected
+({forward}`TauCeti.isPathConnected_setOf_isStrictlyPositive`).
 
-When `A` is a complete normed `ℝ`-algebra, `Units.val : Aˣ → A` is an open embedding onto
-`{a : A | IsUnit a}`, so the affine interpolation `(1 - t) • 1 + t • p` lifts to an explicit path
-`IsStrictlyPositive.linePathToOne` from `1` to `p.isUnit.unit` inside `Aˣ`.
+When $`A` is a complete normed $`\mathbb{R}`-algebra, the coercion $`A^x \to A` is an open embedding
+onto the set of $`a \in A` satisfying {name}`IsUnit`, so the affine interpolation
+$`(1 - t) \cdot 1 + t \cdot p` lifts to an explicit path {forward}`IsStrictlyPositive.linePathToOne`
+from $`1` to $`p` as a unit ({name}`IsUnit.unit` of {name}`IsStrictlyPositive.isUnit`) inside
+$`A^x`.
 
 ## Main declarations
 
-* `TauCeti.isPathConnected_setOf_isStrictlyPositive`: `{p : A | IsStrictlyPositive p}` is
-  path-connected.
-* `IsStrictlyPositive.linePathToOne`: the straight-line path `t ↦ (1 - t) • 1 + t • p` from `1` to
-  `hp.isUnit.unit` in `Aˣ`.
-* `IsStrictlyPositive.val_linePathToOne_apply`,
-  `IsStrictlyPositive.isStrictlyPositive_linePathToOne_apply`: evaluation and strict positivity
-  along `IsStrictlyPositive.linePathToOne`.
+* {forward}`TauCeti.isPathConnected_setOf_isStrictlyPositive`:
+  $`\{p \in A \mid p \text{ strictly positive}\}` is path-connected.
+* {forward}`IsStrictlyPositive.linePathToOne`: the straight-line path
+  $`t \mapsto (1 - t) \cdot 1 + t \cdot p` from $`1` to $`p` viewed as a unit in $`A^x`.
+* {forward}`IsStrictlyPositive.val_linePathToOne_apply`,
+  {forward}`IsStrictlyPositive.isStrictlyPositive_linePathToOne_apply`: evaluation and strict
+  positivity along {forward}`IsStrictlyPositive.linePathToOne`.
 
 ## References
 
-* R. G. Douglas, *Banach Algebra Techniques in Operator Theory*, 2nd ed., Springer (1998),
+* R. G. Douglas, _Banach Algebra Techniques in Operator Theory_, 2nd ed., Springer (1998),
   Proposition 4.29 and Corollary 4.30.
 -/
 
@@ -50,7 +55,7 @@ variable {A : Type*} [Ring A] [PartialOrder A] [StarRing A] [StarOrderedRing A]
   [TopologicalSpace A] [Algebra ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [NonnegSpectrumClass ℝ A] [IsSemitopologicalRing A] [T2Space A]
 
-/-- The set of strictly positive elements in `A` is path-connected. -/
+/-- The set of strictly positive elements in {lean}`A` is path-connected. -/
 theorem TauCeti.isPathConnected_setOf_isStrictlyPositive [ContinuousSMul ℝ A] :
     IsPathConnected {p : A | IsStrictlyPositive p} :=
   TauCeti.convex_setOf_isStrictlyPositive.isPathConnected ⟨1, isStrictlyPositive_one⟩
@@ -69,8 +74,8 @@ private theorem isStrictlyPositive_line {p : A} (hp : IsStrictlyPositive p) (t :
   TauCeti.convex_setOf_isStrictlyPositive isStrictlyPositive_one hp (sub_nonneg.2 t.property.2)
     t.property.1 (sub_add_cancel (1 : ℝ) t)
 
-/-- The straight-line path `t ↦ (1 - t) • 1 + t • p` in `Aˣ` from `1` to `hp.isUnit.unit` for a
-strictly positive element `p : A`. -/
+/-- The straight-line path $`t \mapsto (1 - t) \cdot 1 + t \cdot p` in $`A^x` from $`1` to
+{lean}`hp.isUnit.unit` for a strictly positive element $`p : A`. -/
 def IsStrictlyPositive.linePathToOne {p : A} (hp : IsStrictlyPositive p) :
     Path (1 : Aˣ) hp.isUnit.unit where
   toFun t := (isStrictlyPositive_line hp t).isUnit.unit
@@ -86,13 +91,14 @@ def IsStrictlyPositive.linePathToOne {p : A} (hp : IsStrictlyPositive p) :
   source' := Units.ext <| by simp
   target' := Units.ext <| by simp
 
-/-- Coercing `hp.linePathToOne t` to `A` gives the affine combination `(1 - t) • 1 + t • p`. -/
+/-- Coercing {lean}`hp.linePathToOne t` to {lean}`A` gives the affine combination
+$`(1 - t) \cdot 1 + t \cdot p`. -/
 @[simp]
 theorem IsStrictlyPositive.val_linePathToOne_apply {p : A} (hp : IsStrictlyPositive p) (t : I) :
     (hp.linePathToOne t : A) = (1 - (t : ℝ)) • (1 : A) + (t : ℝ) • p :=
   IsUnit.unit_spec _
 
-/-- Every point along `hp.linePathToOne` is strictly positive in `A`. -/
+/-- Every point along {lean}`hp.linePathToOne` is strictly positive in {lean}`A`. -/
 theorem IsStrictlyPositive.isStrictlyPositive_linePathToOne_apply {p : A}
     (hp : IsStrictlyPositive p) (t : I) :
     IsStrictlyPositive (hp.linePathToOne t : A) := by

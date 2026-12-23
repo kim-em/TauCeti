@@ -8,8 +8,10 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Category.Standard
 public import TauCeti.Analysis.CStarAlgebra.Category.Monoidal
 
+set_option doc.verso true
+
 /-!
-# Intrinsic dimension in C*-tensor categories
+# Intrinsic dimension in C\*-tensor categories
 
 The intrinsic dimension of a dualizable object is the infimum of the products of the
 norms of evaluation and coevaluation, over all exact pairings with that object as left
@@ -23,8 +25,8 @@ endomorphisms, a positive rescaling supplies such a standard pairing.
 
 ## References
 
-* R. Longo and J. E. Roberts, *A theory of dimension*, §3.
-* S. Neshveyev and L. Tuset, *Compact Quantum Groups and Their Representation Categories*,
+* R. Longo and J. E. Roberts, _A theory of dimension_, §3.
+* S. Neshveyev and L. Tuset, _Compact Quantum Groups and Their Representation Categories_,
   §2.2.
 -/
 
@@ -41,7 +43,7 @@ variable {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
   [MonoidalCategory C]
 
-/-- Norm products of exact pairings with `X` as left member. -/
+/-- Norm products of exact pairings with {lean}`X` as left member. -/
 def TauCeti.pairingNormProducts (X : C) : Set ℝ :=
   {d : ℝ | ∃ (Y : C) (P : ExactPairing X Y),
     d = ‖@ExactPairing.coevaluation C _ _ X Y P‖ * ‖@ExactPairing.evaluation C _ _ X Y P‖}
@@ -170,8 +172,8 @@ theorem CategoryTheory.ExactPairing.IsStandard.intrinsicDimension_eq_norm_coeval
   rw [P.intrinsicDimension_eq_norm_coevaluation_mul_norm_evaluation hX,
     hP.norm_coevaluation_eq_norm_evaluation, sq]
 
-/-- Over a scalar tensor unit, an object with scalar endomorphisms paired with `Y` admits
-a standard pairing with `Y` attaining intrinsic dimension with squared coevaluation norm. -/
+/-- Over a scalar tensor unit, an object with scalar endomorphisms paired with {lean}`Y` admits
+a standard pairing with {lean}`Y` attaining intrinsic dimension with squared coevaluation norm. -/
 theorem CategoryTheory.ExactPairing.exists_isStandard_intrinsicDimension_eq_norm_coevaluation_sq
     (P : ExactPairing X Y)
     (hUnit : Function.Surjective (algebraMap ℂ (End (𝟙_ C))))

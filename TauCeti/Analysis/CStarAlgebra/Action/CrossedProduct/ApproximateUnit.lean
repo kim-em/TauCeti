@@ -9,15 +9,18 @@ public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Full
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.ApproximateUnit
 public import TauCeti.Analysis.Normed.Ring.ApproximateUnit
 
+set_option doc.verso true
+
 /-!
 # Coefficient-compatible approximate units of the full crossed product
 
-The elementary functions `s ↦ φ s • e`, where `φ` has integral one and support shrinking to the
-identity and `e` runs through an increasing approximate unit of the coefficient algebra, remain
-an approximate unit after passage to the full crossed product. Their images are eventually in
-the closed unit ball. Thus these particular compact-support approximants, not just an abstract
-approximate unit of the completed C⋆-algebra, approximate every crossed-product element on both
-sides. This supplies the approximation used to study nondegenerate integrated representations.
+The elementary functions $`s \mapsto \varphi(s) \cdot e`, where $`\varphi` has integral one and
+support shrinking to the identity and $`e` runs through an increasing approximate unit of the
+coefficient algebra, remain an approximate unit after passage to the full crossed product. Their
+images are eventually in the closed unit ball. Thus these particular compact-support approximants,
+not just an abstract approximate unit of the completed C⋆-algebra, approximate every crossed-product
+element on both sides. This supplies the approximation used to study nondegenerate integrated
+representations.
 
 The transfer theorem also applies to any bounded approximate unit of the L¹-normed convolution
 algebra. The argument uses the dense canonical map and its norm bound; no faithful coefficient
@@ -25,9 +28,9 @@ representation, separability, or global σ-finiteness is needed.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
 The compact-support approximate units are constructed in
-`TauCeti.Analysis.CStarAlgebra.Action.Convolution.ApproximateUnit`.
+{module}`TauCeti.Analysis.CStarAlgebra.Action.Convolution.ApproximateUnit`.
 -/
 
 public section

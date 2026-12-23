@@ -8,49 +8,58 @@ module
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import TauCeti.Analysis.CStarAlgebra.Category.Basic
 public import TauCeti.Analysis.CStarAlgebra.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Idempotents and their range projections in C*-categories
+# Idempotents and their range projections in C\*-categories
 
-An idempotent arrow `e : X ⟶ X` of a C*-category need not be self-adjoint. Its range projection
-`TauCeti.CStarCategory.idempotentRangeProjection e` is the range projection of `e` in the
-C*-algebra `End X`: the unique self-adjoint idempotent `p` with `p ≫ e = p` and `e ≫ p = e`, that
-is, with the range of `e` (in operator notation `e p = p` and `p e = e`). The idempotent `e` is
-similar to `p` through an automorphism of `X`.
+An idempotent arrow $`e \colon X \to X` of a C\*-category need not be self-adjoint. Its range
+projection {forward}`TauCeti.CStarCategory.idempotentRangeProjection` of $`e` is the range
+projection of $`e` in the C\*-algebra $`\operatorname{End}(X)`: the unique self-adjoint idempotent
+$`p` with $`p \gg e = p` and $`e \gg p = e`, that is, with the range of $`e` (in operator notation
+$`e p = p` and $`p e = e`). The idempotent $`e` is similar to $`p` through an automorphism of
+$`X`.
 
-Splittings of `e` and of `p` through a given object `Y` correspond. A *unitary splitting* of a
-self-adjoint idempotent `p` through `Y` is an isometry `v : Y ⟶ X`, that is
-`v ≫ dagger v = 𝟙 Y`, whose range projection `dagger v ≫ v` is `p`. If `v` is one for the range
-projection of `e`, then `v` and `e ≫ dagger v` split `e`. Conversely, if `i : Y ⟶ X` and
-`r : X ⟶ Y` split `e`, then `a = i ≫ dagger i` is invertible in `End Y`
-(`CategoryTheory.End.isStrictlyPositive_self_comp_dagger_iff`), and `a ^ (-1/2) ≫ i` is a unitary
-splitting of the range projection. Unitary splittings of one projection through two objects differ
-by a unique unitary (`TauCeti.isUnitary_comp_dagger_of_dagger_comp_eq`); this conjugacy holds for
-unitary splittings of self-adjoint projections only, not for arbitrary splittings of idempotents.
+Splittings of $`e` and of $`p` through a given object $`Y` correspond. A _unitary splitting_ of a
+self-adjoint idempotent $`p` through $`Y` is an isometry $`v \colon Y \to X`, that is
+$`v \gg \operatorname{dagger}(v) = \mathbb{1}_Y`, whose range projection
+$`\operatorname{dagger}(v) \gg v` is $`p`. If $`v` is one for the range projection of $`e`, then
+$`v` and $`e \gg \operatorname{dagger}(v)` split $`e`. Conversely, if $`i \colon Y \to X` and
+$`r \colon X \to Y` split $`e`, then $`a = i \gg \operatorname{dagger}(i)` is invertible in
+$`\operatorname{End}(Y)`
+({forward}`CategoryTheory.End.isStrictlyPositive_self_comp_dagger_iff`), and $`a^{-1/2} \gg i` is
+a unitary splitting of the range projection. Unitary splittings of one projection through two
+objects differ by a unique unitary ({name}`TauCeti.isUnitary_comp_dagger_of_dagger_comp_eq`); this
+conjugacy holds for unitary splittings of self-adjoint projections only, not for arbitrary
+splittings of idempotents.
 
-Hence a C*-category is idempotent complete in Mathlib's sense, the property characterizing
-categories equivalent to their `Karoubi` envelope, exactly when every self-adjoint idempotent has a
-unitary splitting.
+Hence a C\*-category is idempotent complete in Mathlib's sense, the property characterizing
+categories equivalent to their
+{name (scope := "Mathlib.CategoryTheory.Idempotents.Karoubi") (full := CategoryTheory.Idempotents.Karoubi)}`Karoubi`
+envelope, exactly when every self-adjoint idempotent has a unitary splitting.
 
 ## Main declarations
 
-* `TauCeti.CStarCategory.idempotentRangeProjection`: the range projection of an endomorphism.
-* `TauCeti.CStarCategory.eq_idempotentRangeProjection_iff`: its characterization as the
-  self-adjoint arrow `q` with `q ≫ e = q` and `e ≫ q = e`.
-* `TauCeti.CStarCategory.exists_iso_inv_comp_idempotentRangeProjection_comp_hom_eq`: an idempotent
-  is similar to its range projection.
-* `CategoryTheory.End.isStrictlyPositive_self_comp_dagger_iff`: `f ≫ dagger f` is invertible
-  exactly when `f` is a split monomorphism.
-* `TauCeti.CStarCategory.exists_split_iff`: an idempotent splits through `Y` exactly when its
-  range projection has a unitary splitting through `Y`.
-* `TauCeti.CStarCategory.isIdempotentComplete_iff`: a C*-category is idempotent complete exactly
-  when all self-adjoint idempotents have unitary splittings.
+* {forward}`TauCeti.CStarCategory.idempotentRangeProjection`: the range projection of an
+  endomorphism.
+* {forward}`TauCeti.CStarCategory.eq_idempotentRangeProjection_iff`: its characterization as the
+  self-adjoint arrow $`q` with $`q \gg e = q` and $`e \gg q = e`.
+* {forward}`TauCeti.CStarCategory.exists_iso_inv_comp_idempotentRangeProjection_comp_hom_eq`: an
+  idempotent is similar to its range projection.
+* {forward}`CategoryTheory.End.isStrictlyPositive_self_comp_dagger_iff`:
+  $`f \gg \operatorname{dagger}(f)` is invertible exactly when $`f` is a split monomorphism.
+* {forward}`TauCeti.CStarCategory.exists_split_iff`: an idempotent splits through $`Y` exactly when
+  its range projection has a unitary splitting through $`Y`.
+* {forward}`TauCeti.CStarCategory.isIdempotentComplete_iff`: a C\*-category is idempotent complete
+  exactly when all self-adjoint idempotents have unitary splittings.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Proposition 4.6.2.
-* P. Ghez, R. Lima, J. E. Roberts, *W*-categories*, Pacific J. Math. 120 (1985), 79–109.
+* P. Ghez, R. Lima, J. E. Roberts, _W\*-categories_, Pacific J. Math. 120 (1985), 79–109.
 -/
 
 public section
@@ -74,19 +83,21 @@ section Dagger
 
 variable [Preadditive C] [DaggerCategory C] [DaggerPreadditive C] {X : C} {e q : X ⟶ X}
 
-/-- The **range projection** of an arrow `e : X ⟶ X`: the range projection
-`TauCeti.idempotentRangeProjection` of `e` in the star ring `End X`. For an idempotent `e` of a
-C*-category it is the unique self-adjoint idempotent with the range of `e`
-(`TauCeti.CStarCategory.eq_idempotentRangeProjection_iff`); for other arrows it carries no
-meaning. -/
+/-- The _range projection_ of an arrow {lean}`e : X ⟶ X`: the range projection
+{name}`TauCeti.idempotentRangeProjection` of {lean}`e` in the star ring {lean}`End X`. For an
+idempotent {lean}`e` of a C\*-category it is the unique self-adjoint idempotent with the range of
+{lean}`e` ({forward}`TauCeti.CStarCategory.eq_idempotentRangeProjection_iff`); for other arrows it
+carries no meaning. -/
 def idempotentRangeProjection (e : X ⟶ X) : X ⟶ X :=
   (TauCeti.idempotentRangeProjection (End.of e)).asHom
 
-/-- As an endomorphism, the range projection of `e` is that of `End.of e` in `End X`. -/
+/-- As an endomorphism, the range projection of {lean}`e` is that of {lean}`End.of e` in
+{lean}`End X`. -/
 @[simp] theorem of_idempotentRangeProjection (e : X ⟶ X) :
     End.of (idempotentRangeProjection e) = TauCeti.idempotentRangeProjection (End.of e) := (rfl)
 
-/-- The range projection `p` of an idempotent `e` lies in the range of `e`: `p ≫ e = p`. -/
+/-- The range projection $`p` of an idempotent {lean}`e` lies in the range of {lean}`e`:
+$`p \gg e = p`. -/
 @[simp, reassoc] theorem idempotentRangeProjection_comp (he : e ≫ e = e) :
     idempotentRangeProjection e ≫ e = idempotentRangeProjection e :=
   congrArg End.asHom (isIdempotentElem_of he).mul_idempotentRangeProjection
@@ -115,20 +126,22 @@ variable {X Y : C} {e q : X ⟶ X}
   congrArg End.asHom
     (isIdempotentElem_of he).isStarProjection_idempotentRangeProjection.isIdempotentElem
 
-/-- The range of an idempotent `e` lies in that of its range projection `p`: `e ≫ p = e`. -/
+/-- The range of an idempotent {lean}`e` lies in that of its range projection $`p`: $`e \gg p = e`.
+-/
 @[simp, reassoc] theorem comp_idempotentRangeProjection (he : e ≫ e = e) :
     e ≫ idempotentRangeProjection e = e :=
   congrArg End.asHom (isIdempotentElem_of he).idempotentRangeProjection_mul
 
-/-- The range projection of an idempotent `e` is the only self-adjoint arrow `q` with
-`q ≫ e = q` and `e ≫ q = e`. -/
+/-- The range projection of an idempotent {lean}`e` is the only self-adjoint arrow {lean}`q` with
+$`q \gg e = q` and $`e \gg q = e`. -/
 theorem eq_idempotentRangeProjection_iff (he : e ≫ e = e) (hq : dagger q = q) :
     q = idempotentRangeProjection e ↔ q ≫ e = q ∧ e ≫ q = e := by
   have := (isIdempotentElem_of he).eq_idempotentRangeProjection_iff (q := End.of q) (End.ext hq)
   simpa only [End.ext_iff, End.mul_asHom, idempotentRangeProjection] using this
 
-/-- An idempotent `e` is similar to its range projection `p`: `e = u⁻¹ p u` for an automorphism
-`u` of `X`, written `u.inv ≫ p ≫ u.hom = e` in categorical composition order. -/
+/-- An idempotent {lean}`e` is similar to its range projection $`p`: $`e = u^{-1} p u` for an
+automorphism $`u` of {lean}`X`, written {lean}`∀ (u : X ≅ X) (p : X ⟶ X), u.inv ≫ p ≫ u.hom = e` in
+categorical composition order. -/
 theorem exists_iso_inv_comp_idempotentRangeProjection_comp_hom_eq (he : e ≫ e = e) :
     ∃ u : X ≅ X, u.inv ≫ idempotentRangeProjection e ≫ u.hom = e := by
   obtain ⟨c, hc⟩ := (isIdempotentElem_of he).isConj_idempotentRangeProjection
@@ -149,9 +162,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 variable {X Y : C}
 
-/-- For an arrow `f : Y ⟶ X` of a C*-category, the positive endomorphism `f†f`, that is
-`f ≫ dagger f`, is strictly positive, equivalently invertible in `End Y`, exactly when `f` is a
-split monomorphism. -/
+/-- For an arrow {lean}`f : Y ⟶ X` of a C\*-category, the positive endomorphism $`f^\dagger f`,
+that is {lean}`f ≫ dagger f`, is strictly positive, equivalently invertible in {lean}`End Y`,
+exactly when {lean}`f` is a split monomorphism. -/
 theorem isStrictlyPositive_self_comp_dagger_iff (f : Y ⟶ X) :
     IsStrictlyPositive (End.of (f ≫ dagger f)) ↔ IsSplitMono f := by
   refine ⟨fun ha => ?_, fun _ => ?_⟩
@@ -193,10 +206,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 variable {X Y : C} {e : X ⟶ X}
 
-/-- A splitting of an idempotent `e` gives a unitary splitting of its range projection through the
-same object: if `i ≫ r = 𝟙 Y` and `r ≫ i = e`, then the polar part `a ^ (-1/2) ≫ i` of `i`, for
-the invertible positive endomorphism `a = i ≫ dagger i` of `Y`, is an isometry with range
-projection `idempotentRangeProjection e`. -/
+/-- A splitting of an idempotent {lean}`e` gives a unitary splitting of its range projection through
+the same object: if $`i \gg r = 𝟙 Y` and $`r \gg i = e`, then the polar part $`a^{-1/2} \gg i` of
+{lean}`i`, for the invertible positive endomorphism $`a = i \gg \operatorname{dagger}(i)` of
+{lean}`Y`, is an isometry with range projection {lean}`idempotentRangeProjection e`. -/
 theorem exists_isometry_of_split {i : Y ⟶ X} {r : X ⟶ Y} (hir : i ≫ r = 𝟙 Y) (hri : r ≫ i = e) :
     ∃ v : Y ⟶ X, v ≫ dagger v = 𝟙 Y ∧ dagger v ≫ v = idempotentRangeProjection e := by
   have he : e ≫ e = e := by rw [← hri, Category.assoc, reassoc_of% hir]
@@ -229,9 +242,10 @@ theorem exists_isometry_of_split {i : Y ⟶ X} {r : X ⟶ Y} (hir : i ≫ r = �
           rw [← hri, ← Category.assoc t.inv.asHom, reassoc_of% hts, Category.assoc]
       _ = e := by rw [hvv, reassoc_of% hts, hri]
 
-/-- An idempotent `e` splits through `Y` exactly when its range projection has a unitary splitting
-through `Y`: an isometry `v : Y ⟶ X`, with `v ≫ dagger v = 𝟙 Y`, whose range projection
-`dagger v ≫ v` is `idempotentRangeProjection e`. -/
+/-- An idempotent {lean}`e` splits through {lean}`Y` exactly when its range projection has a unitary
+splitting through {lean}`Y`: an isometry $`v : Y \longrightarrow X`, with
+$`v \gg \operatorname{dagger}(v) = 𝟙 Y`, whose range projection $`\operatorname{dagger}(v) \gg v` is
+{lean}`idempotentRangeProjection e`. -/
 theorem exists_split_iff (he : e ≫ e = e) (Y : C) :
     (∃ (i : Y ⟶ X) (r : X ⟶ Y), i ≫ r = 𝟙 Y ∧ r ≫ i = e) ↔
       ∃ v : Y ⟶ X, v ≫ dagger v = 𝟙 Y ∧ dagger v ≫ v = idempotentRangeProjection e := by
@@ -243,9 +257,10 @@ theorem exists_split_iff (he : e ≫ e = e) (Y : C) :
   exact ⟨v, e ≫ dagger v, by rw [reassoc_of% hve, hv], by
     rw [Category.assoc, hvp, comp_idempotentRangeProjection he]⟩
 
-/-- A C*-category is idempotent complete exactly when it has unitary splittings: every self-adjoint
-idempotent `p : X ⟶ X` has an isometry `v : Y ⟶ X`, with `v ≫ dagger v = 𝟙 Y`, such that
-`dagger v ≫ v = p`. -/
+/-- A C\*-category is idempotent complete exactly when it has unitary splittings: every
+self-adjoint idempotent $`p \colon X \to X` has an isometry $`v \colon Y \to X`, with
+$`v \gg \operatorname{dagger}(v) = \mathbb{1}_Y`, such that
+$`\operatorname{dagger}(v) \gg v = p`. -/
 theorem isIdempotentComplete_iff : IsIdempotentComplete C ↔ HasUnitarySplittings C := by
   rw [hasUnitarySplittings_iff]
   refine ⟨fun h X p hp hpp => ?_, fun h => ⟨fun X e he => ?_⟩⟩

@@ -9,25 +9,31 @@ public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Fourier
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 
+set_option doc.verso true
+
 /-!
 # Positivity and faithfulness of the identity Fourier coefficient
 
 For a discrete group, the identity Fourier coefficient on the concrete regular crossed
-product is positive and faithful. Its quadratic form on `x* x` is the squared norm of
-`x` applied to a singleton-supported vector. Varying the singleton shows faithfulness,
+product is positive and faithful. Its quadratic form on $`x^* x` is the squared norm of
+$`x` applied to a singleton-supported vector. Varying the singleton shows faithfulness,
 without a countability assumption on the group or nondegeneracy of the faithful inducing
 representation. Coefficients may be nonunital.
 
-The identity coefficient `RegularCrossedProduct.fourierCoeff α ρ hρ 1` is the canonical
-conditional expectation from the regular crossed product to `A`. Its retraction and bimodule
-laws over `RegularCrossedProduct.coefficient` are established in `CrossedProduct.Coefficient`;
-here we prove positivity and faithfulness.
+The identity coefficient, the value at $`1` of
+{name (full := TauCeti.CStarAction.RegularCrossedProduct.fourierCoeff)}`RegularCrossedProduct.fourierCoeff`,
+is the canonical conditional expectation from the regular crossed product to $`A`. Its
+retraction and bimodule laws over
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Coefficient")}`TauCeti.CStarAction.RegularCrossedProduct.coefficient`
+are established in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Coefficient`; here we prove
+positivity and faithfulness.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 7, for the regular representation
+Dana Williams, _Crossed Products of $`C^*`-Algebras_, Chapter 7, for the regular representation
 and its canonical expectation. The proofs use the matrix-entry formula
-`RegularCrossedProduct.inner_single_fourierCoeff`.
+{name (full := TauCeti.CStarAction.RegularCrossedProduct.inner_single_fourierCoeff)}`RegularCrossedProduct.inner_single_fourierCoeff`.
 -/
 
 public section
@@ -44,8 +50,9 @@ variable {G A H : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   (α : CStarAction G A) (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (hρ : Function.Injective ρ)
 
-/-- Diagonal matrix entries of `x* x` are squared norms of its columns. In coefficient
-notation the diagonal at `s` is `ρ (α s⁻¹ (fourierCoeff 1 (x* x)))`. -/
+/-- Diagonal matrix entries of {lean}`x* x` are squared norms of its columns. In coefficient
+notation the diagonal at {lean}`s` is
+$`\rho(\alpha(s^{-1}, \operatorname{fourierCoeff}(1, x^*(x))))`. -/
 theorem inner_fourierCoeff_one_star_mul_self (x : regularAlgebra α ρ Measure.count)
     (s : G) (v : H) :
     ⟪v, ρ (α s⁻¹ (fourierCoeff α ρ hρ 1 (star x * x))) v⟫_ℂ =
@@ -60,7 +67,7 @@ theorem inner_fourierCoeff_one_star_mul_self (x : regularAlgebra α ρ Measure.c
     ContinuousLinearMap.adjoint_inner_right, inner_self_eq_norm_sq_to_K,
     RCLike.ofReal_eq_complex_ofReal]
 
-/-- The identity coefficient detects vanishing of `x* x`. This is faithfulness in the
+/-- The identity coefficient detects vanishing of {lean}`x* x`. This is faithfulness in the
 usual C⋆-algebraic sense and does not require a chosen order on the coefficient algebra. -/
 theorem fourierCoeff_one_star_mul_self_eq_zero_iff
     (x : regularAlgebra α ρ Measure.count) :

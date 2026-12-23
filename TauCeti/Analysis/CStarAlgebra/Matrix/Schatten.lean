@@ -14,51 +14,64 @@ import TauCeti.Analysis.CStarAlgebra.Matrix.LinearMap
 import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Duality
 import TauCeti.Analysis.InnerProductSpace.FunctionalCalculusComparison
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Schatten `p`-gauge on matrix C⋆-algebras
+# The Schatten $`p`-gauge on matrix C⋆-algebras
 
-For a finite type `n` and `0 < p`, the **Schatten `p`-gauge** on `CStarMatrix n n ℂ` is
-`matrixLpGauge p x = (tr(|x|^p)).re ^ (1 / p)` with `|x| = √(x⋆ x)`. Via
-`CStarMatrix.toEuclideanCLM` and the right singular basis, `matrixLpGauge p x = (∑ᵢ σᵢ(x)^p)^(1/p)`
-for `0 < p`, and `matrixLpGauge p x ^ p = Re tr (x⋆ x)^(p / 2)` in the functional calculus of
-`Matrix n n ℂ`; at `p = 0`, `matrixLpGauge 0 x = 1` is a totalization convention from Lean's
-`1 / 0 = 0` and `r ^ 0 = 1`. Star invariance holds for all `p`; faithfulness, complex homogeneity,
-operator-norm comparison, and the two-sided ideal bounds hold for `0 < p`; for `1 ≤ p`, agreement
-with `UnitarilyInvariantSeminorm.schatten` gives subadditivity and `matrixLpSeminorm`. At `p = 1`,
-we prove trace-norm duality. Using the column stacking operator `columnEuclideanLM` from
-`TauCeti.Analysis.CStarAlgebra.Matrix.SquareFunction`, we also establish the Schatten realizations
-(`1 ≤ p`), subadditivity (`1 ≤ p`), homogeneity (`0 < p`), and restriction bounds (`0 < p`) of
-`matrixLpGauge p ∘ columnSquare` and `matrixLpGauge p ∘ rowSquare`, and their trace-pairing duality
-at `p = 1`.
+For a finite type $`n` and $`0 < p`, the *Schatten $`p`-gauge* on {forward_lean}`CStarMatrix n n ℂ`
+is $`\operatorname{matrixLpGauge}(p, x) = \operatorname{Re}(\operatorname{tr}(|x|^p))^{1 / p}` with
+$`|x| = \sqrt{x^\star x}`. Via {name}`CStarMatrix.toEuclideanCLM` and the right singular basis,
+$`\operatorname{matrixLpGauge}(p, x) = \left(\sum_i \sigma_i(x)^p\right)^{1/p}` for $`0 < p`, and
+$`\operatorname{matrixLpGauge}(p, x)^p = \operatorname{Re}\operatorname{tr}((x^\star x)^{p / 2})` in
+the functional calculus of {forward_lean}`Matrix n n ℂ`; at $`p = 0`,
+$`\operatorname{matrixLpGauge}(0, x) = 1` is a totalization convention from Lean's $`1 / 0 = 0` and
+$`r^0 = 1`. Star invariance holds for all $`p`; faithfulness, complex homogeneity, operator-norm
+comparison, and the two-sided ideal bounds hold for $`0 < p`; for $`1 \le p`, agreement with
+{name (full := TauCeti.UnitarilyInvariantSeminorm.schatten)}`UnitarilyInvariantSeminorm.schatten`
+gives subadditivity and {forward (full := TauCeti.matrixLpSeminorm)}`matrixLpSeminorm`. At $`p = 1`,
+we prove trace-norm duality. Using the column stacking operator {name}`TauCeti.columnEuclideanLM`
+from {module}`TauCeti.Analysis.CStarAlgebra.Matrix.SquareFunction`, we also establish the Schatten
+realizations ($`1 \le p`), subadditivity ($`1 \le p`), homogeneity ($`0 < p`), and restriction
+bounds ($`0 < p`) of $`\operatorname{matrixLpGauge}(p, \cdot) \circ \operatorname{columnSquare}` and
+$`\operatorname{matrixLpGauge}(p, \cdot) \circ \operatorname{rowSquare}`, and their trace-pairing
+duality at $`p = 1`.
 
 ## Main declarations
 
-* `TauCeti.matrixLpGauge`, `TauCeti.matrixLpGauge_eq_singularValues_sum`,
-  `TauCeti.matrixLpGauge_rpow_eq_sum_eigenvalues`, `TauCeti.matrixLpGauge_rpow_eq_re_trace_cfc`,
-  `TauCeti.matrixLpGauge_of_isStarProjection`
-* `TauCeti.matrixLpGauge_eq_schatten`, `TauCeti.matrixLpGauge_one_eq_nuclear`,
-  `TauCeti.matrixLpSeminorm`
-* `TauCeti.matrixLpGauge_unitary_mul`, `TauCeti.matrixLpGauge_mul_unitary`,
-  `TauCeti.matrixLpGauge_le_mul_of_singularValues_le`,
-  `TauCeti.matrixLpGauge_le_mul_of_norm_apply_le`
-* `TauCeti.norm_trace_mul_le_norm_mul_matrixLpGauge_one`,
-  `TauCeti.exists_norm_le_one_and_trace_mul_eq_matrixLpGauge_one`
-* `TauCeti.matrixLpGauge_columnSquare_eq_schatten`,
-  `TauCeti.matrixLpGauge_rowSquare_eq_schatten`, `TauCeti.matrixLpGauge_columnSquare_add_le`,
-  `TauCeti.matrixLpGauge_columnSquare_smul`, `TauCeti.matrixLpGauge_rowSquare_add_le`,
-  `TauCeti.matrixLpGauge_rowSquare_smul`, `TauCeti.matrixLpGauge_columnSquare_comp_le`,
-  `TauCeti.matrixLpGauge_rowSquare_comp_le`, `TauCeti.matrixLpGauge_two_columnSquare_sq`,
-  `TauCeti.matrixLpGauge_two_rowSquare_sq`, `TauCeti.matrixLpGauge_columnSquare_rankOne`
-* `TauCeti.norm_sum_trace_mul_le_norm_rowSquare_mul_matrixLpGauge_one_columnSquare`,
-  `TauCeti.norm_sum_trace_mul_le_norm_columnSquare_mul_matrixLpGauge_one_rowSquare`,
-  `TauCeti.norm_rowSquare_le_of_forall_norm_sum_trace_mul_le`,
-  `TauCeti.norm_columnSquare_le_of_forall_norm_sum_trace_mul_le`
+* {forward}`TauCeti.matrixLpGauge`, {forward}`TauCeti.matrixLpGauge_eq_singularValues_sum`,
+  {forward}`TauCeti.matrixLpGauge_rpow_eq_sum_eigenvalues`,
+  {forward}`TauCeti.matrixLpGauge_rpow_eq_re_trace_cfc`,
+  {forward}`TauCeti.matrixLpGauge_of_isStarProjection`
+* {forward}`TauCeti.matrixLpGauge_eq_schatten`, {forward}`TauCeti.matrixLpGauge_one_eq_nuclear`,
+  {forward}`TauCeti.matrixLpSeminorm`
+* {forward}`TauCeti.matrixLpGauge_unitary_mul`, {forward}`TauCeti.matrixLpGauge_mul_unitary`,
+  {forward}`TauCeti.matrixLpGauge_le_mul_of_singularValues_le`,
+  {forward}`TauCeti.matrixLpGauge_le_mul_of_norm_apply_le`
+* {forward}`TauCeti.norm_trace_mul_le_norm_mul_matrixLpGauge_one`,
+  {forward}`TauCeti.exists_norm_le_one_and_trace_mul_eq_matrixLpGauge_one`
+* {forward}`TauCeti.matrixLpGauge_columnSquare_eq_schatten`,
+  {forward}`TauCeti.matrixLpGauge_rowSquare_eq_schatten`,
+  {forward}`TauCeti.matrixLpGauge_columnSquare_add_le`,
+  {forward}`TauCeti.matrixLpGauge_columnSquare_smul`,
+  {forward}`TauCeti.matrixLpGauge_rowSquare_add_le`,
+  {forward}`TauCeti.matrixLpGauge_rowSquare_smul`,
+  {forward}`TauCeti.matrixLpGauge_columnSquare_comp_le`,
+  {forward}`TauCeti.matrixLpGauge_rowSquare_comp_le`,
+  {forward}`TauCeti.matrixLpGauge_two_columnSquare_sq`,
+  {forward}`TauCeti.matrixLpGauge_two_rowSquare_sq`,
+  {forward}`TauCeti.matrixLpGauge_columnSquare_rankOne`
+* {forward}`TauCeti.norm_sum_trace_mul_le_norm_rowSquare_mul_matrixLpGauge_one_columnSquare`,
+  {forward}`TauCeti.norm_sum_trace_mul_le_norm_columnSquare_mul_matrixLpGauge_one_rowSquare`,
+  {forward}`TauCeti.norm_rowSquare_le_of_forall_norm_sum_trace_mul_le`,
+  {forward}`TauCeti.norm_columnSquare_le_of_forall_norm_sum_trace_mul_le`
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, GTM 169, Springer, 1997, Section IV.2.
-* G. Pisier and Q. Xu, *Non-commutative `Lᵖ`-spaces*, *Handbook of the Geometry of Banach Spaces*,
+* R. Bhatia, _Matrix Analysis_, GTM 169, Springer, 1997, Section IV.2.
+* G. Pisier and Q. Xu, _Non-commutative $`L^p`-spaces_, _Handbook of the Geometry of Banach Spaces_,
   Vol. 2, North-Holland, 2003, §1–2.
 -/
 
@@ -75,19 +88,21 @@ section Gauge
 
 variable {n : Type*} [Fintype n]
 
-/-- For `0 < p`, the Schatten `p`-gauge `(tr(|x|^p)).re ^ (1 / p)` of `x : CStarMatrix n n ℂ`
-with respect to the unnormalized matrix trace, where `|x| = √(x⋆ x)`. At `p = 0`, it evaluates
-to `1` by totalization (`1 / 0 = 0` and `r ^ 0 = 1`). -/
+/-- For $`0 < p`, the Schatten {lean}`p`-gauge
+$`\operatorname{Re}(\operatorname{tr}(|x|^p))^{1 / p}` of {lean}`x : CStarMatrix n n ℂ` with respect
+to the unnormalized matrix trace, where $`|x| = \sqrt{x^\star x}`. At $`p = 0`, it evaluates to $`1`
+by totalization ($`1 / 0 = 0` and $`r^0 = 1`). -/
 def matrixLpGauge (p : ℝ≥0) (x : CStarMatrix n n ℂ) : ℝ :=
   (Matrix.trace (CStarMatrix.ofMatrix.symm
     (CFC.nnrpow (CFC.sqrt (star x * x)) p))).re ^ (1 / (p : ℝ))
 
-/-- Unfolding definition of `matrixLpGauge`. -/
+/-- Unfolding definition of {name}`matrixLpGauge`. -/
 theorem matrixLpGauge_def (p : ℝ≥0) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p x = (Matrix.trace (CStarMatrix.ofMatrix.symm
       (CFC.nnrpow (CFC.sqrt (star x * x)) p))).re ^ (1 / (p : ℝ)) := (rfl)
 
-/-- For `0 < p`, `tr(|x|^p)` equals `∑ᵢ σᵢ(x)^p` for the singular values of `toEuclideanCLM x`. -/
+/-- For $`0 < p`, $`tr(|x|^p)` equals $`\sum_i \sigma_i(x)^p` for the singular values of
+$`\operatorname{toEuclideanCLM}(x)`. -/
 theorem trace_nnrpow_sqrt_star_mul_self [DecidableEq n] {p : ℝ≥0} (hp : 0 < p)
     (x : CStarMatrix n n ℂ) :
     Matrix.trace (CStarMatrix.ofMatrix.symm (CFC.nnrpow (CFC.sqrt (star x * x)) p)) =
@@ -120,14 +135,14 @@ theorem trace_nnrpow_sqrt_star_mul_self [DecidableEq n] {p : ℝ≥0} (hp : 0 < 
     ContinuousLinearMap.cfc_apply_of_apply_eq_smul (μ := A.singularValues i ^ 2) _ heig, hrpow]
   simp [Complex.real_smul]
 
-/-- Taking the real part of `tr(|x|^p)` gives `∑ᵢ σᵢ(x)^p` for `0 < p`. -/
+/-- Taking the real part of $`tr(|x|^p)` gives $`\sum_i \sigma_i(x)^p` for $`0 < p`. -/
 theorem re_trace_nnrpow_sqrt_star_mul_self [DecidableEq n] {p : ℝ≥0} (hp : 0 < p)
     (x : CStarMatrix n n ℂ) :
     (Matrix.trace (CStarMatrix.ofMatrix.symm (CFC.nnrpow (CFC.sqrt (star x * x)) p))).re =
       ((CStarMatrix.toEuclideanCLM x).toLinearMap.singularValues.sum fun _ s => s ^ (p : ℝ)) := by
   rw [trace_nnrpow_sqrt_star_mul_self hp x, Complex.ofReal_re]
 
-/-- For every `p : ℝ≥0`, the real part of `tr(|x|^p)` is nonnegative. -/
+/-- For every $`p : \mathbb{R}\ge0`, the real part of $`tr(|x|^p)` is nonnegative. -/
 theorem re_trace_nnrpow_sqrt_star_mul_self_nonneg (p : ℝ≥0) (x : CStarMatrix n n ℂ) :
     0 ≤ (Matrix.trace (CStarMatrix.ofMatrix.symm (CFC.nnrpow (CFC.sqrt (star x * x)) p))).re := by
   classical
@@ -137,20 +152,22 @@ theorem re_trace_nnrpow_sqrt_star_mul_self_nonneg (p : ℝ≥0) (x : CStarMatrix
     exact Finsupp.sum_nonneg fun i _ =>
       Real.rpow_nonneg ((CStarMatrix.toEuclideanCLM x).toLinearMap.singularValues_nonneg i) _
 
-/-- The Schatten `p`-gauge is nonnegative. -/
+/-- The Schatten {lean}`p`-gauge is nonnegative. -/
 theorem matrixLpGauge_nonneg (p : ℝ≥0) (x : CStarMatrix n n ℂ) : 0 ≤ matrixLpGauge p x :=
   Real.rpow_nonneg (re_trace_nnrpow_sqrt_star_mul_self_nonneg p x) _
 
-/-- Raising `matrixLpGauge p x` to the power `p` recovers `(tr(|x|^p)).re` when `0 < p`. -/
+/-- Raising {lean}`matrixLpGauge p x` to the power {lean}`p` recovers
+$`\operatorname{Re}(\operatorname{tr}(|x|^p))` when $`0 < p`. -/
 theorem matrixLpGauge_rpow {p : ℝ≥0} (hp : 0 < p) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p x ^ (p : ℝ) =
       (Matrix.trace (CStarMatrix.ofMatrix.symm (CFC.nnrpow (CFC.sqrt (star x * x)) p))).re := by
   rw [matrixLpGauge_def, one_div,
     Real.rpow_inv_rpow (re_trace_nnrpow_sqrt_star_mul_self_nonneg p x) (NNReal.coe_pos.mpr hp).ne']
 
-/-- **Trace form of the Schatten gauge.** For `0 < p`, `‖x‖ₚᵖ = Re tr (x⋆x) ^ (p / 2)`, where
-`x⋆x` is read as an ordinary matrix and `t ↦ t ^ (p / 2)` is applied through the continuous
-functional calculus of Hermitian matrices. -/
+/-- *Trace form of the Schatten gauge.* For $`0 < p`,
+$`\|x\|_p^p = \operatorname{Re}\operatorname{tr}((x^\star x)^{p / 2})`, where $`x^\star x` is read
+as an ordinary matrix and $`t \mapsto t^{p / 2}` is applied through the continuous functional
+calculus of Hermitian matrices. -/
 theorem matrixLpGauge_rpow_eq_re_trace_cfc [DecidableEq n] {p : ℝ≥0} (hp : 0 < p)
     (x : CStarMatrix n n ℂ) :
     matrixLpGauge p x ^ (p : ℝ) =
@@ -172,21 +189,25 @@ theorem matrixLpGauge_rpow_eq_re_trace_cfc [DecidableEq n] {p : ℝ≥0} (hp : 0
       (Real.zero_rpow hp2.ne')]
   simp
 
-/-- At exponent `0`, `matrixLpGauge 0 x` evaluates to `1` through `1 / 0 = 0` and `r ^ 0 = 1`. -/
+/-- At exponent $`0`, {lean}`matrixLpGauge 0 x` evaluates to $`1` through $`1 / 0 = 0` and
+$`r^0 = 1`. -/
 @[simp] theorem matrixLpGauge_zero_left (x : CStarMatrix n n ℂ) : matrixLpGauge 0 x = 1 := by
   simp [matrixLpGauge_def]
 
-/-- At `p = 1`, `matrixLpGauge 1 x` is the real part of `tr(|x|)`. -/
+/-- At $`p = 1`, {lean}`matrixLpGauge 1 x` is the real part of $`\operatorname{tr}(|x|)`. -/
 theorem matrixLpGauge_one (x : CStarMatrix n n ℂ) :
     matrixLpGauge 1 x = (Matrix.trace (CStarMatrix.ofMatrix.symm (CFC.sqrt (star x * x)))).re := by
   simp [matrixLpGauge_def, CFC.nnrpow_one]
 
-/-- For a positive element `0 ≤ x` of `CStarMatrix n n ℂ`, `matrixLpGauge 1 x = (tr x).re`. -/
+/-- For a positive element $`0 \le x` of {lean}`CStarMatrix n n ℂ`,
+$`\operatorname{matrixLpGauge}(1, x) = \operatorname{Re}(\operatorname{tr}(x))`.
+-/
 theorem matrixLpGauge_one_of_nonneg {x : CStarMatrix n n ℂ} (hx : 0 ≤ x) :
     matrixLpGauge 1 x = (Matrix.trace (CStarMatrix.ofMatrix.symm x)).re := by
   rw [matrixLpGauge_one, hx.star_eq, CFC.sqrt_mul_self x hx]
 
-/-- For `0 < p`, the Schatten `p`-gauge of a star projection `x` equals `(tr x).re ^ (1 / p)`. -/
+/-- For $`0 < p`, the Schatten {lean}`p`-gauge of a star projection {lean}`x` equals
+$`\operatorname{Re}(\operatorname{tr}(x))^{1 / p}`. -/
 theorem matrixLpGauge_of_isStarProjection {p : ℝ≥0} (hp : 0 < p) {x : CStarMatrix n n ℂ}
     (hx : IsStarProjection x) :
     matrixLpGauge p x = (Matrix.trace (CStarMatrix.ofMatrix.symm x)).re ^ (1 / (p : ℝ)) := by
@@ -202,23 +223,26 @@ theorem matrixLpGauge_of_isStarProjection {p : ℝ≥0} (hp : 0 < p) {x : CStarM
     · exact Real.one_rpow _
   rw [matrixLpGauge_def, hsqrt, hnnrpow]
 
-/-- At `p = 2`, `matrixLpGauge 2 x ^ 2 = (tr(x⋆ x)).re`. -/
+/-- At $`p = 2`,
+$`\operatorname{matrixLpGauge}(2, x)^2 = \operatorname{Re}(\operatorname{tr}(x^\star x))`. -/
 theorem matrixLpGauge_two_sq (x : CStarMatrix n n ℂ) :
     matrixLpGauge 2 x ^ 2 = (Matrix.trace (CStarMatrix.ofMatrix.symm (star x * x))).re := by
   have h := matrixLpGauge_rpow (p := 2) (by norm_num) x
   norm_num at h
   rw [h, CFC.nnrpow_one (star x * x) (star_mul_self_nonneg x)]
 
-/-- **Singular-value formula for `matrixLpGauge`.** For `0 < p`, `matrixLpGauge p x` equals
-`(∑ᵢ σᵢ(x)^p) ^ (1 / p)`, where `σᵢ(x)` are the singular values of `toEuclideanCLM x`. -/
+/-- *Singular-value formula for {name}`matrixLpGauge`.* For $`0 < p`, {lean}`matrixLpGauge p x`
+equals $`\left(\sum_i \sigma_i(x)^p\right)^{1 / p}`, where $`\sigma_i(x)` are the singular values of
+$`\operatorname{toEuclideanCLM}(x)`. -/
 theorem matrixLpGauge_eq_singularValues_sum [DecidableEq n] {p : ℝ≥0} (hp : 0 < p)
     (x : CStarMatrix n n ℂ) :
     matrixLpGauge p x = ((CStarMatrix.toEuclideanCLM x).toLinearMap.singularValues.sum
       fun _ s => s ^ (p : ℝ)) ^ (1 / (p : ℝ)) := by
   rw [matrixLpGauge_def, re_trace_nnrpow_sqrt_star_mul_self hp x]
 
-/-- **Eigenvalue formula for `matrixLpGauge`.** For `0 < p`, `matrixLpGauge p x ^ p` is the sum
-of the `p / 2`-th powers of the eigenvalues of `T⋆ T`, for `T` the Euclidean operator of `x`. -/
+/-- *Eigenvalue formula for {name}`matrixLpGauge`.* For $`0 < p`,
+{lean}`matrixLpGauge p x ^ (p : ℝ)` is the sum of the $`p / 2`-th powers of the eigenvalues of
+$`T^\star T`, for $`T` the Euclidean operator of {lean}`x`. -/
 theorem matrixLpGauge_rpow_eq_sum_eigenvalues [DecidableEq n] {p : ℝ≥0} (hp : 0 < p)
     (x : CStarMatrix n n ℂ) :
     matrixLpGauge p x ^ (p : ℝ) = ∑ i : Fin (Module.finrank ℂ (EuclideanSpace ℂ n)),
@@ -231,8 +255,8 @@ theorem matrixLpGauge_rpow_eq_sum_eigenvalues [DecidableEq n] {p : ℝ≥0} (hp 
   rw [← A.sq_singularValues_fin rfl i, ← Real.rpow_natCast,
     ← Real.rpow_mul (A.singularValues_nonneg _), Nat.cast_ofNat, mul_div_cancel₀ _ two_ne_zero]
 
-/-- For `1 ≤ p`, `matrixLpGauge p` agrees with the Schatten `p`-seminorm on
-`EuclideanSpace ℂ n`. -/
+/-- For $`1 \le p`, {lean}`matrixLpGauge (n := n) p` agrees with the Schatten {lean}`p`-seminorm on
+{lean}`EuclideanSpace ℂ n`. -/
 theorem matrixLpGauge_eq_schatten [DecidableEq n] (p : ℝ≥0) [Fact (1 ≤ (p : ℝ≥0∞))]
     (x : CStarMatrix n n ℂ) :
     matrixLpGauge p x =
@@ -243,7 +267,9 @@ theorem matrixLpGauge_eq_schatten [DecidableEq n] (p : ℝ≥0) [Fact (1 ≤ (p 
     UnitarilyInvariantSeminorm.schatten_apply_of_ne_top (p : ℝ≥0∞) ENNReal.coe_ne_top]
   simp
 
-/-- At `p = 1`, `matrixLpGauge 1` agrees with the nuclear seminorm on `EuclideanSpace ℂ n`. -/
+/-- At $`p = 1`, {lean}`matrixLpGauge (n := n) 1` agrees with the nuclear seminorm on
+{lean}`EuclideanSpace ℂ n`.
+-/
 theorem matrixLpGauge_one_eq_nuclear [DecidableEq n] (x : CStarMatrix n n ℂ) :
     matrixLpGauge 1 x =
       UnitarilyInvariantSeminorm.nuclear ℂ (EuclideanSpace ℂ n) (EuclideanSpace ℂ n)
@@ -251,12 +277,12 @@ theorem matrixLpGauge_one_eq_nuclear [DecidableEq n] (x : CStarMatrix n n ℂ) :
   let : Fact (1 ≤ ((1 : ℝ≥0) : ℝ≥0∞)) := ⟨le_rfl⟩
   simpa using matrixLpGauge_eq_schatten 1 x
 
-/-- For `0 < p`, the zero matrix has `matrixLpGauge p 0 = 0`. -/
+/-- For $`0 < p`, the zero matrix has {lean}`matrixLpGauge p (0 : CStarMatrix n n ℂ) = 0`. -/
 @[simp] theorem matrixLpGauge_zero {p : ℝ≥0} (hp : 0 < p) :
     matrixLpGauge p (0 : CStarMatrix n n ℂ) = 0 := by
   simp [matrixLpGauge_def, Real.zero_rpow (inv_ne_zero (NNReal.coe_pos.mpr hp).ne')]
 
-/-- For `0 < p`, `matrixLpGauge p x = 0` if and only if `x = 0`. -/
+/-- For $`0 < p`, {lean}`matrixLpGauge p x = 0` if and only if $`x = 0`. -/
 @[simp] theorem matrixLpGauge_eq_zero_iff {p : ℝ≥0} (hp : 0 < p) {x : CStarMatrix n n ℂ} :
     matrixLpGauge p x = 0 ↔ x = 0 := by
   classical
@@ -273,11 +299,11 @@ theorem matrixLpGauge_one_eq_nuclear [DecidableEq n] (x : CStarMatrix n n ℂ) :
   exact CStarMatrix.toEuclideanCLM.injective
     ((ContinuousLinearMap.coe_inj.mp (A.singularValues_eq_zero_iff.mp hsv)).trans (map_zero _).symm)
 
-/-- The Schatten `p`-gauge is invariant under negation. -/
+/-- The Schatten {lean}`p`-gauge is invariant under negation. -/
 @[simp] theorem matrixLpGauge_neg (p : ℝ≥0) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p (-x) = matrixLpGauge p x := by simp [matrixLpGauge_def]
 
-/-- The Schatten `p`-gauge is invariant under the C⋆-algebra involution `star`. -/
+/-- The Schatten {lean}`p`-gauge is invariant under the C⋆-algebra involution {name}`star`. -/
 @[simp] theorem matrixLpGauge_star (p : ℝ≥0) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p (star x) = matrixLpGauge p x := by
   classical
@@ -287,8 +313,8 @@ theorem matrixLpGauge_one_eq_nuclear [DecidableEq n] (x : CStarMatrix n n ℂ) :
       map_star, ContinuousLinearMap.star_eq_adjoint, ← ContinuousLinearMap.adjoint_toLinearMap,
       LinearMap.singularValues_adjoint]
 
-/-- For `0 < p`, a pointwise singular-value bound `σᵢ(x) ≤ c * σᵢ(y)` (with `0 ≤ c`) lifts to
-`matrixLpGauge p x ≤ c * matrixLpGauge p y`. -/
+/-- For $`0 < p`, a pointwise singular-value bound $`\sigma_i(x) \le c \cdot \sigma_i(y)` (with
+$`0 \le c`) lifts to {lean}`matrixLpGauge p x ≤ c * matrixLpGauge p y`. -/
 theorem matrixLpGauge_le_mul_of_singularValues_le [DecidableEq n] {p : ℝ≥0} (hp : 0 < p)
     {x y : CStarMatrix n n ℂ} {c : ℝ} (hc : 0 ≤ c)
     (hσ : ∀ i : ℕ, (CStarMatrix.toEuclideanCLM x).toLinearMap.singularValues i ≤
@@ -297,8 +323,8 @@ theorem matrixLpGauge_le_mul_of_singularValues_le [DecidableEq n] {p : ℝ≥0} 
   rw [matrixLpGauge_eq_singularValues_sum hp, matrixLpGauge_eq_singularValues_sum hp]
   exact LinearMap.singularValues_rpow_sum_le_mul (NNReal.coe_pos.mpr hp) _ _ hc hσ
 
-/-- For `0 < p`, a pointwise Euclidean operator bound `‖x ξ‖ ≤ c * ‖y ξ‖` (with `0 ≤ c`) lifts to
-`matrixLpGauge p x ≤ c * matrixLpGauge p y`. -/
+/-- For $`0 < p`, a pointwise Euclidean operator bound $`\|x \xi\| \le c \cdot \|y \xi\|` (with
+$`0 \le c`) lifts to {lean}`matrixLpGauge p x ≤ c * matrixLpGauge p y`. -/
 theorem matrixLpGauge_le_mul_of_norm_apply_le [DecidableEq n] {p : ℝ≥0} (hp : 0 < p)
     {x y : CStarMatrix n n ℂ} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ ξ : EuclideanSpace ℂ n,
@@ -307,7 +333,7 @@ theorem matrixLpGauge_le_mul_of_norm_apply_le [DecidableEq n] {p : ℝ≥0} (hp 
   matrixLpGauge_le_mul_of_singularValues_le hp hc fun i =>
     LinearMap.singularValues_le_mul_of_norm_apply_le h i
 
-/-- For `1 ≤ p`, `matrixLpGauge p` is subadditive. -/
+/-- For $`1 \le p`, {lean}`matrixLpGauge (n := n) p` is subadditive. -/
 theorem matrixLpGauge_add_le {p : ℝ≥0} (hp : 1 ≤ p) (x y : CStarMatrix n n ℂ) :
     matrixLpGauge p (x + y) ≤ matrixLpGauge p x + matrixLpGauge p y := by
   classical
@@ -315,7 +341,7 @@ theorem matrixLpGauge_add_le {p : ℝ≥0} (hp : 1 ≤ p) (x y : CStarMatrix n n
   simp only [matrixLpGauge_eq_schatten p, map_add, ContinuousLinearMap.toLinearMap_add]
   exact map_add_le_add _ _ _
 
-/-- For `0 < p`, `matrixLpGauge p` is absolutely homogeneous over `ℂ`. -/
+/-- For $`0 < p`, {lean}`matrixLpGauge (n := n) p` is absolutely homogeneous over $`\mathbb{C}`. -/
 theorem matrixLpGauge_smul {p : ℝ≥0} (hp : 0 < p) (c : ℂ) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p (c • x) = ‖c‖ * matrixLpGauge p x := by
   classical
@@ -324,30 +350,33 @@ theorem matrixLpGauge_smul {p : ℝ≥0} (hp : 0 < p) (c : ℂ) (x : CStarMatrix
   exact LinearMap.singularValues_rpow_sum_eq_mul (NNReal.coe_pos.mpr hp) _ _ (norm_nonneg c)
     fun i => by rw [LinearMap.singularValues_smul, smul_apply, smul_eq_mul]
 
-/-- If `0 ≤ y` and `y * y = star x * x`, then `matrixLpGauge p y = matrixLpGauge p x`. -/
+/-- If $`0 \le y` and {lean}`y * y = star x * x`, then
+{lean}`matrixLpGauge p y = matrixLpGauge p x`. -/
 theorem matrixLpGauge_eq_of_mul_self (p : ℝ≥0) {y x : CStarMatrix n n ℂ} (hy : 0 ≤ y)
     (hsq : y * y = star x * x) : matrixLpGauge p y = matrixLpGauge p x := by
   rw [matrixLpGauge_def, matrixLpGauge_def, hy.star_eq, hsq]
 
-/-- The Schatten `p`-gauge of `√(star x * x)` equals `matrixLpGauge p x`. -/
+/-- The Schatten {lean}`p`-gauge of {forward_lean}`√(star x * x)` equals {lean}`matrixLpGauge p x`.
+-/
 @[simp] theorem matrixLpGauge_sqrt_star_mul_self (p : ℝ≥0) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p (CFC.sqrt (star x * x)) = matrixLpGauge p x :=
   matrixLpGauge_eq_of_mul_self p (CFC.sqrt_nonneg _)
     (CFC.sqrt_mul_sqrt_self _ (star_mul_self_nonneg x))
 
-/-- The Schatten `p`-gauge of `√(x * star x)` equals `matrixLpGauge p x`. -/
+/-- The Schatten {lean}`p`-gauge of {forward_lean}`√(x * star x)` equals {lean}`matrixLpGauge p x`.
+-/
 @[simp] theorem matrixLpGauge_sqrt_mul_star_self (p : ℝ≥0) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p (CFC.sqrt (x * star x)) = matrixLpGauge p x := by
   simpa only [star_star, matrixLpGauge_star] using matrixLpGauge_sqrt_star_mul_self p (star x)
 
-/-- Left multiplication by a unitary matrix preserves `matrixLpGauge`. -/
+/-- Left multiplication by a unitary matrix preserves {name}`matrixLpGauge`. -/
 theorem matrixLpGauge_unitary_mul [DecidableEq n] (p : ℝ≥0) {u : CStarMatrix n n ℂ}
     (hu : u ∈ unitary (CStarMatrix n n ℂ)) (x : CStarMatrix n n ℂ) :
     matrixLpGauge p (u * x) = matrixLpGauge p x := by
   rw [matrixLpGauge_def, matrixLpGauge_def, star_mul, mul_assoc, ← mul_assoc (star u),
     Unitary.star_mul_self_of_mem hu, one_mul]
 
-/-- Right multiplication by a unitary matrix preserves `matrixLpGauge`. -/
+/-- Right multiplication by a unitary matrix preserves {name}`matrixLpGauge`. -/
 theorem matrixLpGauge_mul_unitary [DecidableEq n] (p : ℝ≥0) (x : CStarMatrix n n ℂ)
     {u : CStarMatrix n n ℂ} (hu : u ∈ unitary (CStarMatrix n n ℂ)) :
     matrixLpGauge p (x * u) = matrixLpGauge p x := by
@@ -355,7 +384,8 @@ theorem matrixLpGauge_mul_unitary [DecidableEq n] (p : ℝ≥0) (x : CStarMatrix
     matrixLpGauge_unitary_mul p (Unitary.star_mem hu), matrixLpGauge_star]
 
 variable (n) in
-/-- For `1 ≤ p`, `matrixLpGauge p` bundled as a `ℂ`-seminorm on `CStarMatrix n n ℂ`. -/
+/-- For $`1 \le p`, {lean}`matrixLpGauge (n := n) p` bundled as a $`\mathbb{C}`-seminorm on
+{lean}`CStarMatrix n n ℂ`. -/
 def matrixLpSeminorm (p : ℝ≥0) (hp : 1 ≤ p) : Seminorm ℂ (CStarMatrix n n ℂ) :=
   Seminorm.of (matrixLpGauge p) (matrixLpGauge_add_le hp)
     (matrixLpGauge_smul (zero_lt_one.trans_le hp))
@@ -363,7 +393,7 @@ def matrixLpSeminorm (p : ℝ≥0) (hp : 1 ≤ p) : Seminorm ℂ (CStarMatrix n 
 @[simp] theorem matrixLpSeminorm_apply (p : ℝ≥0) (hp : 1 ≤ p) (x : CStarMatrix n n ℂ) :
     matrixLpSeminorm n p hp x = matrixLpGauge p x := (rfl)
 
-/-- For `0 < p`, the operator norm is bounded by `matrixLpGauge p`. -/
+/-- For $`0 < p`, the operator norm is bounded by {lean}`matrixLpGauge (n := n) p`. -/
 theorem norm_le_matrixLpGauge {p : ℝ≥0} (hp : 0 < p) (x : CStarMatrix n n ℂ) :
     ‖x‖ ≤ matrixLpGauge p x := by
   classical
@@ -382,7 +412,8 @@ theorem norm_le_matrixLpGauge {p : ℝ≥0} (hp : 0 < p) (x : CStarMatrix n n �
     Real.rpow_le_rpow (Real.rpow_nonneg (A.singularValues_nonneg 0) _) hle
       (by positivity : (0 : ℝ) ≤ 1 / (p : ℝ))
 
-/-- **Left ideal inequality.** For `0 < p`, `matrixLpGauge p (x * y) ≤ ‖x‖ * matrixLpGauge p y`. -/
+/-- *Left ideal inequality.* For $`0 < p`,
+{lean}`matrixLpGauge p (x * y) ≤ ‖x‖ * matrixLpGauge p y`. -/
 theorem matrixLpGauge_mul_le_left {p : ℝ≥0} (hp : 0 < p) (x y : CStarMatrix n n ℂ) :
     matrixLpGauge p (x * y) ≤ ‖x‖ * matrixLpGauge p y := by
   classical
@@ -392,15 +423,18 @@ theorem matrixLpGauge_mul_le_left {p : ℝ≥0} (hp : 0 < p) (x y : CStarMatrix 
     LinearMap.singularValues_comp_le (CStarMatrix.toEuclideanCLM x).toLinearMap
       (CStarMatrix.toEuclideanCLM y).toLinearMap (CStarMatrix.toEuclideanCLM x).le_opNorm i
 
-/-- **Right ideal inequality.** For `0 < p`, `matrixLpGauge p (x * y) ≤ matrixLpGauge p x * ‖y‖`. -/
+/-- *Right ideal inequality.* For $`0 < p`,
+{lean}`matrixLpGauge p (x * y) ≤ matrixLpGauge p x * ‖y‖`. -/
 theorem matrixLpGauge_mul_le_right {p : ℝ≥0} (hp : 0 < p) (x y : CStarMatrix n n ℂ) :
     matrixLpGauge p (x * y) ≤ matrixLpGauge p x * ‖y‖ := by
   rw [← matrixLpGauge_star p (x * y), star_mul, ← matrixLpGauge_star p x, ← norm_star y, mul_comm]
   exact matrixLpGauge_mul_le_left hp (star y) (star x)
 
-/-! ### Trace-norm duality at `p = 1` -/
+/-! ### Trace-norm duality at $`p = 1` -/
 
-/-- **Trace-norm Hölder inequality** (`(∞, 1)` endpoint): `‖tr(b x)‖ ≤ ‖b‖ * matrixLpGauge 1 x`. -/
+/-- *Trace-norm Hölder inequality* ($`(\infty, 1)` endpoint):
+$`\|\operatorname{tr}(b x)\| \le \|b\| \cdot \operatorname{matrixLpGauge}(1, x)`.
+-/
 theorem norm_trace_mul_le_norm_mul_matrixLpGauge_one (b x : CStarMatrix n n ℂ) :
     ‖Matrix.trace (CStarMatrix.ofMatrix.symm (b * x))‖ ≤ ‖b‖ * matrixLpGauge 1 x := by
   classical
@@ -413,13 +447,15 @@ theorem norm_trace_mul_le_norm_mul_matrixLpGauge_one (b x : CStarMatrix n n ℂ)
         rw [T.kyFanSum_eq_nuclear (Submodule.finrank_le _), matrixLpGauge_one_eq_nuclear]
     _ ≤ ‖b‖ * matrixLpGauge 1 x := matrixLpGauge_mul_le_left zero_lt_one b x
 
-/-- Real-part form of trace-norm Hölder: `|(tr(b x)).re| ≤ ‖b‖ * matrixLpGauge 1 x`. -/
+/-- Real-part form of trace-norm Hölder:
+$`|\operatorname{Re}(\operatorname{tr}(b x))| \le \|b\| \cdot \operatorname{matrixLpGauge}(1, x)`.
+-/
 theorem abs_re_trace_mul_le_norm_mul_matrixLpGauge_one (b x : CStarMatrix n n ℂ) :
     |(Matrix.trace (CStarMatrix.ofMatrix.symm (b * x))).re| ≤ ‖b‖ * matrixLpGauge 1 x :=
   (Complex.abs_re_le_norm _).trans (norm_trace_mul_le_norm_mul_matrixLpGauge_one b x)
 
-/-- **Trace-norm duality attainment**: there exists `u` (`‖u‖ ≤ 1`) with
-`tr(u x) = matrixLpGauge 1 x`. -/
+/-- *Trace-norm duality attainment*: there exists $`u` ($`\|u\| \le 1`) with
+$`\operatorname{tr}(u(x)) = \operatorname{matrixLpGauge}(1, x)`. -/
 theorem exists_norm_le_one_and_trace_mul_eq_matrixLpGauge_one (x : CStarMatrix n n ℂ) :
     ∃ u : CStarMatrix n n ℂ, ‖u‖ ≤ 1 ∧
       Matrix.trace (CStarMatrix.ofMatrix.symm (u * x)) = (matrixLpGauge 1 x : ℂ) := by
@@ -441,8 +477,8 @@ section ColumnRow
 
 variable {ι m : Type*} [Fintype m] [DecidableEq m]
 
-/-- For `1 ≤ p`, `matrixLpGauge p (columnSquare b)` equals the Schatten `p`-seminorm of the column
-stacking operator `columnEuclideanLM b`. -/
+/-- For $`1 \le p`, {lean}`matrixLpGauge p (columnSquare b)` equals the Schatten {lean}`p`-seminorm
+of the column stacking operator {lean}`columnEuclideanLM b`. -/
 theorem matrixLpGauge_columnSquare_eq_schatten [Fintype ι] (p : ℝ≥0) [Fact (1 ≤ (p : ℝ≥0∞))]
     (b : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (columnSquare b) = UnitarilyInvariantSeminorm.schatten ℂ
@@ -451,8 +487,8 @@ theorem matrixLpGauge_columnSquare_eq_schatten [Fintype ι] (p : ℝ≥0) [Fact 
     UnitarilyInvariantSeminorm.schatten_apply, UnitarilyInvariantSeminorm.schatten_apply]
   simp_rw [(columnEuclideanLM b).singularValues_operatorAbs]
 
-/-- For `1 ≤ p`, `matrixLpGauge p (rowSquare c)` equals the Schatten `p`-seminorm of the adjoint
-column stacking operator `(columnEuclideanLM (fun k => star (c k))).adjoint`. -/
+/-- For $`1 \le p`, {lean}`matrixLpGauge p (rowSquare c)` equals the Schatten {lean}`p`-seminorm of
+the adjoint column stacking operator {lean}`(columnEuclideanLM (fun k => star (c k))).adjoint`. -/
 theorem matrixLpGauge_rowSquare_eq_schatten [Fintype ι] (p : ℝ≥0) [Fact (1 ≤ (p : ℝ≥0∞))]
     (c : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (rowSquare c) = UnitarilyInvariantSeminorm.schatten ℂ
@@ -462,7 +498,8 @@ theorem matrixLpGauge_rowSquare_eq_schatten [Fintype ι] (p : ℝ≥0) [Fact (1 
     UnitarilyInvariantSeminorm.schatten_apply_adjoint]
 
 omit [DecidableEq m] in
-/-- Subadditivity of `b ↦ matrixLpGauge p (columnSquare b)` for `1 ≤ p`. -/
+/-- Subadditivity of {lean}`fun (b : ι → CStarMatrix m m ℂ) ↦ matrixLpGauge p (columnSquare b)` for
+$`1 \le p`. -/
 theorem matrixLpGauge_columnSquare_add_le [Fintype ι] {p : ℝ≥0} (hp : 1 ≤ p)
     (b₁ b₂ : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (columnSquare (b₁ + b₂)) ≤
@@ -472,7 +509,8 @@ theorem matrixLpGauge_columnSquare_add_le [Fintype ι] {p : ℝ≥0} (hp : 1 ≤
   simp only [matrixLpGauge_columnSquare_eq_schatten p, map_add]; exact map_add_le_add _ _ _
 
 omit [DecidableEq m] in
-/-- Absolute homogeneity of `b ↦ matrixLpGauge p (columnSquare b)` for `0 < p`. -/
+/-- Absolute homogeneity of
+{lean}`fun (b : ι → CStarMatrix m m ℂ) ↦ matrixLpGauge p (columnSquare b)` for $`0 < p`. -/
 theorem matrixLpGauge_columnSquare_smul [Fintype ι] {p : ℝ≥0} (hp : 0 < p) (c : ℂ)
     (b : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (columnSquare (c • b)) = ‖c‖ * matrixLpGauge p (columnSquare b) := by
@@ -480,7 +518,8 @@ theorem matrixLpGauge_columnSquare_smul [Fintype ι] {p : ℝ≥0} (hp : 0 < p) 
     Real.norm_of_nonneg (norm_nonneg c)]
 
 omit [DecidableEq m] in
-/-- Subadditivity of `c ↦ matrixLpGauge p (rowSquare c)` for `1 ≤ p`. -/
+/-- Subadditivity of {lean}`fun (c : ι → CStarMatrix m m ℂ) ↦ matrixLpGauge p (rowSquare c)` for
+$`1 \le p`. -/
 theorem matrixLpGauge_rowSquare_add_le [Fintype ι] {p : ℝ≥0} (hp : 1 ≤ p)
     (c₁ c₂ : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (rowSquare (c₁ + c₂)) ≤
@@ -489,7 +528,8 @@ theorem matrixLpGauge_rowSquare_add_le [Fintype ι] {p : ℝ≥0} (hp : 1 ≤ p)
   exact matrixLpGauge_columnSquare_add_le hp _ _
 
 omit [DecidableEq m] in
-/-- Absolute homogeneity of `c ↦ matrixLpGauge p (rowSquare c)` for `0 < p`. -/
+/-- Absolute homogeneity of {lean}`fun (c : ι → CStarMatrix m m ℂ) ↦ matrixLpGauge p (rowSquare c)`
+for $`0 < p`. -/
 theorem matrixLpGauge_rowSquare_smul [Fintype ι] {p : ℝ≥0} (hp : 0 < p) (z : ℂ)
     (c : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (rowSquare (z • c)) = ‖z‖ * matrixLpGauge p (rowSquare c) := by
@@ -497,8 +537,8 @@ theorem matrixLpGauge_rowSquare_smul [Fintype ι] {p : ℝ≥0} (hp : 0 < p) (z 
     Real.norm_of_nonneg (norm_nonneg z)]
 
 omit [DecidableEq m] in
-/-- Restricting a family along an injection does not increase `matrixLpGauge p (columnSquare ·)`
-for `0 < p`. -/
+/-- Restricting a family along an injection does not increase
+$`\operatorname{matrixLpGauge}(p, \operatorname{columnSquare}(\cdot))` for $`0 < p`. -/
 theorem matrixLpGauge_columnSquare_comp_le [Fintype ι] {κ : Type*} [Fintype κ] {f : κ → ι}
     (hf : Function.Injective f) {p : ℝ≥0} (hp : 0 < p) (b : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (columnSquare (b ∘ f)) ≤ matrixLpGauge p (columnSquare b) := by
@@ -511,8 +551,8 @@ theorem matrixLpGauge_columnSquare_comp_le [Fintype ι] {κ : Type*} [Fintype κ
     (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun _ _ _ => sq_nonneg _)
 
 omit [DecidableEq m] in
-/-- Restricting a family along an injection does not increase `matrixLpGauge p (rowSquare ·)` for
-`0 < p`. -/
+/-- Restricting a family along an injection does not increase
+$`\operatorname{matrixLpGauge}(p, \operatorname{rowSquare}(\cdot))` for $`0 < p`. -/
 theorem matrixLpGauge_rowSquare_comp_le [Fintype ι] {κ : Type*} [Fintype κ] {f : κ → ι}
     (hf : Function.Injective f) {p : ℝ≥0} (hp : 0 < p) (c : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (rowSquare (c ∘ f)) ≤ matrixLpGauge p (rowSquare c) := by
@@ -520,8 +560,8 @@ theorem matrixLpGauge_rowSquare_comp_le [Fintype ι] {κ : Type*} [Fintype κ] {
   exact matrixLpGauge_columnSquare_comp_le hf hp (fun i => star (c i))
 
 omit [DecidableEq m] in
-/-- At `p = 2`, the squared Schatten gauge of `columnSquare a` equals
-`∑ k, matrixLpGauge 2 (a k) ^ 2`. -/
+/-- At $`p = 2`, the squared Schatten gauge of {lean}`columnSquare a` equals
+{lean}`∑ k, matrixLpGauge 2 (a k) ^ 2`. -/
 theorem matrixLpGauge_two_columnSquare_sq [Fintype ι] (a : ι → CStarMatrix m m ℂ) :
     matrixLpGauge 2 (columnSquare a) ^ 2 = ∑ k, matrixLpGauge 2 (a k) ^ 2 := by
   rw [matrixLpGauge_two_sq, (columnSquare_nonneg a).star_eq, columnSquare_mul_self]
@@ -529,15 +569,15 @@ theorem matrixLpGauge_two_columnSquare_sq [Fintype ι] (a : ι → CStarMatrix m
     matrixLpGauge_two_sq]
 
 omit [DecidableEq m] in
-/-- At `p = 2`, the squared Schatten gauge of `rowSquare a` equals
-`∑ k, matrixLpGauge 2 (a k) ^ 2`. -/
+/-- At $`p = 2`, the squared Schatten gauge of {lean}`rowSquare a` equals
+{lean}`∑ k, matrixLpGauge 2 (a k) ^ 2`. -/
 theorem matrixLpGauge_two_rowSquare_sq [Fintype ι] (a : ι → CStarMatrix m m ℂ) :
     matrixLpGauge 2 (rowSquare a) ^ 2 = ∑ k, matrixLpGauge 2 (a k) ^ 2 := by
   simp only [rowSquare_eq_columnSquare_star, matrixLpGauge_two_columnSquare_sq, matrixLpGauge_star]
 
 omit [DecidableEq m] in
 /-- On a single-element index type,
-`matrixLpGauge p (columnSquare a) = matrixLpGauge p (a default)`. -/
+{lean}`matrixLpGauge p (columnSquare a) = matrixLpGauge p (a default)`. -/
 theorem matrixLpGauge_columnSquare_unique [Fintype ι] [Unique ι] (p : ℝ≥0)
     (a : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (columnSquare a) = matrixLpGauge p (a default) :=
@@ -545,14 +585,14 @@ theorem matrixLpGauge_columnSquare_unique [Fintype ι] [Unique ι] (p : ℝ≥0)
 
 omit [DecidableEq m] in
 /-- On a single-element index type,
-`matrixLpGauge p (rowSquare a) = matrixLpGauge p (a default)`. -/
+{lean}`matrixLpGauge p (rowSquare a) = matrixLpGauge p (a default)`. -/
 theorem matrixLpGauge_rowSquare_unique [Fintype ι] [Unique ι] (p : ℝ≥0)
     (a : ι → CStarMatrix m m ℂ) :
     matrixLpGauge p (rowSquare a) = matrixLpGauge p (a default) := by
   rw [rowSquare_eq_columnSquare_star, matrixLpGauge_columnSquare_unique, matrixLpGauge_star]
 
-/-- For `0 < p`, the Schatten `p`-gauge of `columnSquare` of a family of rank-one operators with
-common unit source vector `ξ` is `√(∑ k, ‖η k‖ ^ 2)`. -/
+/-- For $`0 < p`, the Schatten {lean}`p`-gauge of {name}`columnSquare` of a family of rank-one
+operators with common unit source vector {lean}`ξ` is {lean}`√(∑ k, ‖η k‖ ^ 2)`. -/
 theorem matrixLpGauge_columnSquare_rankOne [Fintype ι] {p : ℝ≥0} (hp : 0 < p)
     (η : ι → EuclideanSpace ℂ m) {ξ : EuclideanSpace ℂ m} (hξ : ‖ξ‖ = 1) :
     matrixLpGauge p (columnSquare fun k =>
@@ -580,8 +620,9 @@ theorem matrixLpGauge_columnSquare_rankOne [Fintype ι] {p : ℝ≥0} (hp : 0 < 
     Complex.norm_real, Real.norm_of_nonneg hs_nonneg, hP_gauge, mul_one]
 
 omit [DecidableEq m] in
-/-- **Column-row trace-pairing Hölder inequality**:
-`‖∑ k, tr(x k * b k)‖ ≤ ‖rowSquare x‖ * matrixLpGauge 1 (columnSquare b)`. -/
+/-- *Column-row trace-pairing Hölder inequality*:
+$`\left\|\sum_k \operatorname{tr}(x(k) b(k))\right\| \le \|\operatorname{rowSquare}(x)\| \cdot \operatorname{matrixLpGauge}(1, \operatorname{columnSquare}(b))`.
+-/
 theorem norm_sum_trace_mul_le_norm_rowSquare_mul_matrixLpGauge_one_columnSquare [Fintype ι]
     (x b : ι → CStarMatrix m m ℂ) :
     ‖∑ k, Matrix.trace (CStarMatrix.ofMatrix.symm (x k * b k))‖ ≤
@@ -597,8 +638,9 @@ theorem norm_sum_trace_mul_le_norm_rowSquare_mul_matrixLpGauge_one_columnSquare 
       (mul_le_of_le_one_right (norm_nonneg _) hu_norm)) (matrixLpGauge_nonneg 1 _)
 
 omit [DecidableEq m] in
-/-- **Row-column trace-pairing Hölder inequality**:
-`‖∑ k, tr(x k * c k)‖ ≤ ‖columnSquare x‖ * matrixLpGauge 1 (rowSquare c)`. -/
+/-- *Row-column trace-pairing Hölder inequality*:
+$`\left\|\sum_k \operatorname{tr}(x(k) c(k))\right\| \le \|\operatorname{columnSquare}(x)\| \cdot \operatorname{matrixLpGauge}(1, \operatorname{rowSquare}(c))`.
+-/
 theorem norm_sum_trace_mul_le_norm_columnSquare_mul_matrixLpGauge_one_rowSquare [Fintype ι]
     (x c : ι → CStarMatrix m m ℂ) :
     ‖∑ k, Matrix.trace (CStarMatrix.ofMatrix.symm (x k * c k))‖ ≤
@@ -609,8 +651,9 @@ theorem norm_sum_trace_mul_le_norm_columnSquare_mul_matrixLpGauge_one_rowSquare 
       (fun k => star (x k)) (fun k => star (c k))
 
 omit [DecidableEq m] in
-/-- **Converse trace-pairing bound (row norm)**: if
-`‖∑ k, tr(x k * b k)‖ ≤ C * matrixLpGauge 1 (columnSquare b)` for all `b`, then `‖rowSquare x‖ ≤ C`.
+/-- *Converse trace-pairing bound (row norm)*: if
+$`\left\|\sum_k \operatorname{tr}(x(k) b(k))\right\| \le C \cdot \operatorname{matrixLpGauge}(1, \operatorname{columnSquare}(b))`
+for all $`b`, then {lean}`‖rowSquare x‖ ≤ C`.
 -/
 theorem norm_rowSquare_le_of_forall_norm_sum_trace_mul_le [Fintype ι]
     {x : ι → CStarMatrix m m ℂ} {C : ℝ} (hC : 0 ≤ C)
@@ -640,8 +683,9 @@ theorem norm_rowSquare_le_of_forall_norm_sum_trace_mul_le [Fintype ι]
   exact (norm_nonneg (R ξ)).eq_or_lt.elim (fun h0 => by linarith) (le_of_mul_le_mul_right hbound)
 
 omit [DecidableEq m] in
-/-- **Converse trace-pairing bound (column norm)**: if
-`‖∑ k, tr(x k * c k)‖ ≤ C * matrixLpGauge 1 (rowSquare c)` for all `c`, then `‖columnSquare x‖ ≤ C`.
+/-- *Converse trace-pairing bound (column norm)*: if
+$`\left\|\sum_k \operatorname{tr}(x(k) c(k))\right\| \le C \cdot \operatorname{matrixLpGauge}(1, \operatorname{rowSquare}(c))`
+for all $`c`, then {lean}`‖columnSquare x‖ ≤ C`.
 -/
 theorem norm_columnSquare_le_of_forall_norm_sum_trace_mul_le [Fintype ι]
     {x : ι → CStarMatrix m m ℂ} {C : ℝ} (hC : 0 ≤ C)

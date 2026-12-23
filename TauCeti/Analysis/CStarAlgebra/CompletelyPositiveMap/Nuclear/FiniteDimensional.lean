@@ -11,18 +11,22 @@ import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Nuclear.Unitization
 import TauCeti.Analysis.CStarAlgebra.ConditionalExpectation.CompletelyPositive
 import TauCeti.Analysis.CStarAlgebra.ConditionalExpectation.Matrix
 import TauCeti.Analysis.CStarAlgebra.GNS.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional C⋆-algebras are nuclear
 
-A finite-dimensional unital C⋆-algebra `A` embeds unitally in some matrix algebra `M_d(ℂ)`
-(`TauCeti.CStarAlgebra.exists_injective_starAlgHom_cstarMatrix`). The trace-orthogonal
-conditional expectation `M_d(ℂ) → A` of `StarAlgHom.cstarMatrixConditionalExpectation` is a
-completely positive contraction retracting this embedding, so the identity of `A` factors exactly
-through one matrix algebra and `A` is nuclear. A finite-dimensional C⋆-algebra given without a
-unit has a finite-dimensional unitization, which is therefore nuclear, and nuclearity passes from
-the unitization back to the algebra (`TauCeti.CStarAlgebra.IsNuclear.of_unitization`), so every
-finite-dimensional C⋆-algebra is nuclear (`TauCeti.CStarAlgebra.IsNuclear.of_finiteDimensional`).
+A finite-dimensional unital C⋆-algebra $`A` embeds unitally in some matrix algebra
+$`M_d(\mathbb{C})` ({name}`TauCeti.CStarAlgebra.exists_injective_starAlgHom_cstarMatrix`). The
+trace-orthogonal conditional expectation $`M_d(\mathbb{C}) \to A` of
+{name}`StarAlgHom.cstarMatrixConditionalExpectation` is a completely positive contraction retracting
+this embedding, so the identity of $`A` factors exactly through one matrix algebra and $`A` is
+nuclear. A finite-dimensional C⋆-algebra given without a unit has a finite-dimensional unitization,
+which is therefore nuclear, and nuclearity passes from the unitization back to the algebra
+({name}`TauCeti.CStarAlgebra.IsNuclear.of_unitization`), so every finite-dimensional C⋆-algebra is
+nuclear ({forward}`TauCeti.CStarAlgebra.IsNuclear.of_finiteDimensional`).
 -/
 
 public section
@@ -41,8 +45,8 @@ private theorem isNuclear_of_finiteDimensional_of_unital {A : Type*} [CStarAlgeb
     (CompletelyPositiveMap.ofClass E)
     (NonUnitalStarAlgHom.norm_apply_le π) E.norm_map_le E.map_inclusion
 
-/-- **Finite-dimensional C⋆-algebras are nuclear**, with or without a unit: the unitization is
-finite-dimensional and unital, hence nuclear, and nuclearity passes to `A`. -/
+/-- *Finite-dimensional C⋆-algebras are nuclear*, with or without a unit: the unitization is
+finite-dimensional and unital, hence nuclear, and nuclearity passes to {lean}`A`. -/
 instance IsNuclear.of_finiteDimensional {A : Type*} [NonUnitalCStarAlgebra A]
     [FiniteDimensional ℂ A] [PartialOrder A] [StarOrderedRing A] : IsNuclear A := by
   have : IsNuclear (Unitization ℂ A) := isNuclear_of_finiteDimensional_of_unital

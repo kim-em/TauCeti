@@ -10,26 +10,33 @@ public import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Order
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cone operations, compression, and the completely positive order on `A₁ →CP A₂`
+# Cone operations, compression, and the completely positive order on completely positive maps from
+$`A_1` to $`A_2`
 
-Completely positive maps between C⋆-algebras are closed under addition, `ℝ≥0`-scaling, identity,
-composition, algebra conjugation `CompletelyPositiveMap.conj` (`a ↦ star b * a * b`), and operator
-compression `ContinuousLinearMap.conjAdjoint` (`V.conjAdjoint : T ↦ V† ∘L T ∘L V`). Every positive
-linear functional is completely positive (`PositiveLinearMap.toCompletelyPositiveMap`), and so is
-`a ↦ ω a • 1` into any unital C⋆-algebra (`PositiveLinearMap.toCompletelyPositiveMapOfId`).
-Every completely positive map is a nonnegative multiple of a completely positive contraction
-(`CompletelyPositiveMap.exists_norm_apply_le_and_eq_smul`).
-Equipping `A₁ →CP A₂` with the *completely positive order* `ψ ≤ φ ↔ ∃ θ : A₁ →CP A₂, φ = ψ + θ`
-makes it a partially ordered cancellative `ℝ≥0`-cone with bottom element `0`, used in Arveson's
-Radon–Nikodym theorem.
+Completely positive maps between C⋆-algebras are closed under addition, $`\mathbb{R}\ge0`-scaling,
+identity, composition, algebra conjugation {forward}`CompletelyPositiveMap.conj`
+($`a \mapsto \operatorname{star}(b) * a * b`), and operator compression
+{forward}`ContinuousLinearMap.conjAdjoint` ($`T \mapsto V^\dagger \circ T \circ V`). Every positive
+linear functional is completely positive ({forward}`PositiveLinearMap.toCompletelyPositiveMap`), and
+so is $`a \mapsto \omega a \cdot 1` into any unital C⋆-algebra
+({forward}`PositiveLinearMap.toCompletelyPositiveMapOfId`). Every completely positive map is a
+nonnegative multiple of a completely positive contraction
+({forward}`CompletelyPositiveMap.exists_norm_apply_le_and_eq_smul`). Equipping completely positive
+maps from $`A_1` to $`A_2` with the _completely positive order_
+$`\psi \le \varphi \iff \varphi = \psi + \theta` for some completely positive map $`\theta` from
+$`A_1` to $`A_2` makes it a partially ordered cancellative $`\mathbb{R}\ge0`-cone with bottom
+element $`0`, used in Arveson's Radon–Nikodym theorem.
 
 ## References
 
-* W. F. Stinespring, *Positive functions on C⋆-algebras*, Proc. Amer. Math. Soc. 6 (1955), Thm. 3.
-* W. B. Arveson, *Subalgebras of C⋆-algebras*, Acta Math. 123 (1969), §1.4.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Chapter 3.
+* W. F. Stinespring, _Positive functions on C⋆-algebras_, Proc. Amer. Math. Soc. 6 (1955), Thm. 3.
+* W. B. Arveson, _Subalgebras of C⋆-algebras_, Acta Math. 123 (1969), §1.4.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Chapter 3.
 -/
 
 public section
@@ -139,8 +146,8 @@ noncomputable instance instModuleNNReal : Module ℝ≥0 (A₁ →CP A₂) :=
     { toFun := toLinearMap, map_zero' := toLinearMap_zero, map_add' := toLinearMap_add }
     toLinearMap_smul
 
-/-- Every completely positive map is a nonnegative multiple `K • ψ'` of a completely positive
-contraction `ψ'`, since positive maps between C⋆-algebras are bounded. -/
+/-- Every completely positive map is a nonnegative multiple $`K \cdot \psi'` of a completely
+positive contraction $`\psi'`, since positive maps between C⋆-algebras are bounded. -/
 theorem exists_norm_apply_le_and_eq_smul (ψ : A₁ →CP A₂) :
     ∃ (K : ℝ≥0) (ψ' : A₁ →CP A₂), (∀ a, ‖ψ' a‖ ≤ ‖a‖) ∧ ψ = K • ψ' := by
   obtain ⟨K, hK⟩ := PositiveLinearMap.exists_norm_apply_le (.ofClass ψ)
@@ -190,7 +197,7 @@ def comp (ψ : A₂ →CP A₃) (φ : A₁ →CP A₂) : A₁ →CP A₃ :=
   ext x i j
   simp
 
-/-- The amplification of an `ℝ≥0`-multiple is the same multiple of the amplification. -/
+/-- The amplification of an $`\mathbb{R}\ge0`-multiple is the same multiple of the amplification. -/
 @[simp] theorem mapCStarMatrix_smul (c : ℝ≥0) (φ : A₁ →CP A₂) (n : Type*) [Fintype n] :
     (c • φ).mapCStarMatrix n = c • φ.mapCStarMatrix n :=
   ext fun x ↦ by
@@ -209,18 +216,18 @@ composes the converted maps. -/
         (CompletelyPositiveMap.ofClass φ) :=
   ext fun _ ↦ rfl
 
-/-- Composition is compatible with `ℝ≥0`-scaling on the left factor. -/
+/-- Composition is compatible with $`\mathbb{R}\ge0`-scaling on the left factor. -/
 @[simp] theorem smul_comp (c : ℝ≥0) (ψ : A₂ →CP A₃) (φ : A₁ →CP A₂) :
     (c • ψ).comp φ = c • ψ.comp φ :=
   ext fun _ ↦ rfl
 
-/-- Composition is compatible with `ℝ≥0`-scaling on the right factor. -/
+/-- Composition is compatible with $`\mathbb{R}\ge0`-scaling on the right factor. -/
 @[simp] theorem comp_smul (c : ℝ≥0) (ψ : A₂ →CP A₃) (φ : A₁ →CP A₂) :
     ψ.comp (c • φ) = c • ψ.comp φ :=
   ext fun a ↦ LinearMapClass.map_smul_of_tower ψ c (φ a)
 
-/-- The *completely positive order* on `A₁ →CP A₂`: `ψ ≤ φ` means `φ = ψ + θ` for some
-`θ : A₁ →CP A₂`. -/
+/-- The _completely positive order_ on {lean}`A₁ →CP A₂`: $`\psi \le \varphi` means
+$`\varphi = \psi + \theta` for some $`\theta` in {lean}`A₁ →CP A₂`. -/
 instance instPartialOrder : PartialOrder (A₁ →CP A₂) where
   le ψ φ := ∃ θ : A₁ →CP A₂, φ = ψ + θ
   le_refl φ := ⟨0, (add_zero φ).symm⟩
@@ -252,7 +259,8 @@ theorem zero_le (φ : A₁ →CP A₂) : 0 ≤ φ := bot_le
 instance : IsOrderedAddMonoid (A₁ →CP A₂) where
   add_le_add_left ψ _ h χ := by obtain ⟨θ, rfl⟩ := h; exact ⟨θ, add_right_comm ψ θ χ⟩
 
-/-- Conjugation `a ↦ star b * a * b` on a C⋆-algebra as a completely positive map. -/
+/-- Conjugation $`a \mapsto \operatorname{star}(b) * a * b` on a C⋆-algebra as a completely positive
+map. -/
 def conj (b : A₁) : A₁ →CP A₁ where
   toLinearMap := LinearMap.mulLeftRight ℂ (star b, b)
   map_cstarMatrix_nonneg' k M hM := by
@@ -276,8 +284,8 @@ end General
 
 section UnitalDomain
 
-/-- A completely positive map from a unital C⋆-algebra attains its operator norm at `1`:
-`‖φ.toContinuousLinearMap‖ = ‖φ 1‖`. -/
+/-- A completely positive map from a unital C⋆-algebra attains its operator norm at $`1`:
+{lean}`‖φ.toContinuousLinearMap‖ = ‖φ 1‖`. -/
 @[simp] theorem norm_toContinuousLinearMap {D A₂ : Type*}
     [CStarAlgebra D] [PartialOrder D] [StarOrderedRing D]
     [NonUnitalCStarAlgebra A₂] [PartialOrder A₂] [StarOrderedRing A₂]
@@ -294,8 +302,8 @@ variable {H K : Type*}
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
-/-- Operator compression `T ↦ V† ∘L T ∘L V` as a completely positive map
-`(K →L[ℂ] K) →CP (H →L[ℂ] H)`. -/
+/-- Operator compression $`T \mapsto V^\dagger \circ T \circ V` as a completely positive map
+{lean}`(K →L[ℂ] K) →CP (H →L[ℂ] H)`. -/
 noncomputable def conjAdjoint (V : H →L[ℂ] K) : (K →L[ℂ] K) →CP (H →L[ℂ] H) where
   toLinearMap :=
     { toFun T := V.adjoint.comp (T.comp V)
@@ -316,7 +324,7 @@ namespace PositiveLinearMap
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- Every positive linear functional `ω : A →ₚ[ℂ] ℂ` is completely positive
+/-- Every positive linear functional {lean}`ω : A →ₚ[ℂ] ℂ` is completely positive
 (Stinespring 1955, Theorem 3). -/
 noncomputable def toCompletelyPositiveMap (ω : A →ₚ[ℂ] ℂ) : A →CP ℂ where
   toLinearMap := ω.toLinearMap
@@ -345,8 +353,9 @@ noncomputable def toCompletelyPositiveMap (ω : A →ₚ[ℂ] ℂ) : A →CP ℂ
     ω.toCompletelyPositiveMap a = ω a := (rfl)
 
 variable (B : Type*) [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B] in
-/-- A positive linear functional `ω : A →ₚ[ℂ] ℂ` viewed as a completely positive map
-`a ↦ ω a • 1` into a unital C⋆-algebra `B`, i.e. `ω` followed by `StarAlgHom.ofId ℂ B`. -/
+/-- A positive linear functional {lean}`ω : A →ₚ[ℂ] ℂ` viewed as a completely positive map
+$`a \mapsto \omega a \cdot 1` into a unital C⋆-algebra {lean}`B`, i.e. {lean}`ω` followed by
+{lean}`StarAlgHom.ofId ℂ B`. -/
 noncomputable def toCompletelyPositiveMapOfId (ω : A →ₚ[ℂ] ℂ) : A →CP B :=
   CompletelyPositiveMap.comp
     (CompletelyPositiveMap.ofClass (StarAlgHom.ofId ℂ B))
@@ -356,14 +365,14 @@ section OfId
 
 variable {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- `ω.toCompletelyPositiveMapOfId B a` is `ω a` times the identity of `B`. -/
+/-- {lean}`ω.toCompletelyPositiveMapOfId B a` is {lean}`ω a` times the identity of {lean}`B`. -/
 @[simp] theorem toCompletelyPositiveMapOfId_apply (ω : A →ₚ[ℂ] ℂ) (a : A) :
     ω.toCompletelyPositiveMapOfId B a = ω a • (1 : B) := by
   rw [toCompletelyPositiveMapOfId, CompletelyPositiveMap.comp_apply,
     CompletelyPositiveMapClass.coe_toCompletelyPositiveLinearMap, toCompletelyPositiveMap_apply,
     StarAlgHom.ofId_apply, Algebra.algebraMap_eq_smul_one]
 
-/-- The norm of `ω.toCompletelyPositiveMapOfId B a` is `‖ω a‖`. -/
+/-- The norm of {lean}`ω.toCompletelyPositiveMapOfId B a` is {lean}`‖ω a‖`. -/
 theorem norm_toCompletelyPositiveMapOfId_apply [NormOneClass B] (ω : A →ₚ[ℂ] ℂ) (a : A) :
     ‖ω.toCompletelyPositiveMapOfId B a‖ = ‖ω a‖ := by
   rw [toCompletelyPositiveMapOfId_apply, norm_smul, norm_one, mul_one]

@@ -9,29 +9,33 @@ public import TauCeti.Analysis.CStarAlgebra.MaxTensor.Map
 import Mathlib.Algebra.Star.Orthogonal
 import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 
+set_option doc.verso true
+
 /-!
-# The maximal C*-norm distributes over direct sums
+# The maximal C\*-norm distributes over direct sums
 
-For C*-algebras `A`, `A'` and `B`, an element `x` of `(A × A') ⊗[ℂ] B` has the components
-`x₁ = (fst ⊗ id) x ∈ A ⊗[ℂ] B` and `x₂ = (snd ⊗ id) x ∈ A' ⊗[ℂ] B`, and its maximal norm is
-`‖x‖_max = max ‖x₁‖_max ‖x₂‖_max` (`TauCeti.maxTensorNorm_prod`).
+For C\*-algebras $`A`, $`A'` and $`B`, an element $`x` of $`(A \times A') \otimes_{\mathbb{C}} B`
+has the components $`x_1 = (\mathrm{fst} \otimes \mathrm{id})(x) \in A \otimes_{\mathbb{C}} B` and
+$`x_2 = (\mathrm{snd} \otimes \mathrm{id})(x) \in A' \otimes_{\mathbb{C}} B`, and its maximal norm
+is $`\|x\|_{\max} = \max(\|x_1\|_{\max}, \|x_2\|_{\max})` ({forward}`TauCeti.maxTensorNorm_prod`).
 
-The inequality `≥` is functoriality (`TauCeti.maxTensorNorm_mapNonUnitalStarAlgHom_le`). For `≤`,
-`x = (inl ⊗ id) x₁ + (inr ⊗ id) x₂` in `(A × A') ⊗[ℂ] B`, and the two summands are
-star-orthogonal there, since `(a, 0) (0, a') = 0`
-(`Algebra.TensorProduct.isStarOrtho_mapNonUnitalStarAlgHom_inl_inr`). The integrated form of a
-commuting pair of `A × A'` and `B` keeps them star-orthogonal, so the norm of its value at `x` is
-the maximum of the norms of the two summands, which are the values of the pulled-back commuting
-pairs of `A` and `B` and of `A'` and `B` at `x₁` and `x₂`.
+The inequality $`\ge` is functoriality ({name}`TauCeti.maxTensorNorm_mapNonUnitalStarAlgHom_le`).
+For $`\le`, $`x = (\mathrm{inl} \otimes \mathrm{id})(x_1) + (\mathrm{inr} \otimes \mathrm{id})(x_2)`
+in $`(A \times A') \otimes_{\mathbb{C}} B`, and the two summands are star-orthogonal there, since
+$`(a, 0)(0, a') = 0`
+({name}`Algebra.TensorProduct.isStarOrtho_mapNonUnitalStarAlgHom_inl_inr`). The integrated form
+of a commuting pair of $`A \times A'` and $`B` keeps them star-orthogonal, so the norm of its value
+at $`x` is the maximum of the norms of the two summands, which are the values of the pulled-back
+commuting pairs of $`A` and $`B` and of $`A'` and $`B` at $`x_1` and $`x_2`.
 
 ## Main declarations
 
-* `TauCeti.maxTensorNorm_prod`: `‖x‖_max = max ‖x₁‖_max ‖x₂‖_max`.
+* {forward}`TauCeti.maxTensorNorm_prod`: $`\|x\|_{\max} = \max(\|x_1\|_{\max}, \|x_2\|_{\max})`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
-  II.9.2.5–II.9.2.6 (functoriality of C*-tensor products).
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
+  II.9.2.5–II.9.2.6 (functoriality of C\*-tensor products).
 -/
 
 public section
@@ -47,8 +51,10 @@ namespace TauCeti
 variable {A A' : Type u} {B : Type v} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra A']
   [NonUnitalCStarAlgebra B]
 
-/-- **Distributivity of the maximal norm over direct sums**: for `x ∈ (A × A') ⊗[ℂ] B`,
-`‖x‖_max = max ‖(fst ⊗ id) x‖_max ‖(snd ⊗ id) x‖_max`. -/
+/-- *Distributivity of the maximal norm over direct sums*: for
+$`x \in (A \times A') \otimes_{\mathbb{C}} B`,
+$`\|x\|_{\max} = \max\left(\|(\operatorname{fst} \otimes \operatorname{id})(x)\|_{\max}, \|(\operatorname{snd} \otimes \operatorname{id})(x)\|_{\max}\right)`.
+-/
 theorem maxTensorNorm_prod (x : (A × A') ⊗[ℂ] B) :
     maxTensorNorm (A × A') B x =
       max (maxTensorNorm A B

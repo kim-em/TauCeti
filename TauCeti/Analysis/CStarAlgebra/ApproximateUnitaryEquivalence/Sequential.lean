@@ -11,6 +11,8 @@ public import Mathlib.Topology.MetricSpace.Equicontinuity
 public import Mathlib.Topology.DenseEmbedding
 import TauCeti.Analysis.CStarAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Sequential implementation of approximate unitary equivalence
 
@@ -20,8 +22,8 @@ This replaces finite-set tests by sequences when constructing approximate intert
 maps. The converse and closure under point-norm limits work for any net along a
 nontrivial filter, without separability.
 
-The diagonal argument follows Kirchberg–Phillips, *Embedding of exact C*-algebras in
-the Cuntz algebra O₂*, Definition 0.5 and the paragraph immediately following it.
+The diagonal argument follows Kirchberg–Phillips, _Embedding of exact C\*-algebras in
+the Cuntz algebra O₂_, Definition 0.5 and the paragraph immediately following it.
 Contractivity of star homomorphisms and Mathlib's equicontinuous convergence theorem
 extend convergence from a countable dense sequence to the whole source.
 -/

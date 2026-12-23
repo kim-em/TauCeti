@@ -14,13 +14,15 @@ import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 import TauCeti.Analysis.Complex.PhragmenLindelof.Basic
 import TauCeti.Analysis.SpecificLimits.SqLeMulDoubling
 
+set_option doc.verso true
+
 /-!
 # Ground states of C⋆-algebra dynamics
 
 Let `α` be a point-norm continuous real action on a possibly nonunital C⋆-algebra `A`. For a
-continuous linear functional `φ` and `a b : A`, a *ground-state function* is a bounded
+continuous linear functional `φ` and `a b : A`, a _ground-state function_ is a bounded
 continuous function `F` on the closed upper half-plane, holomorphic on the open upper
-half-plane, with boundary values `F t = φ (a α_t(b))` on the real axis. A *ground state* is a
+half-plane, with boundary values `F t = φ (a α_t(b))` on the real axis. A _ground state_ is a
 state, a positive continuous functional of norm one, admitting a ground-state function for
 every pair `a, b`. This is the zero-temperature limit of the KMS condition: the strip
 `0 ≤ im z ≤ β` becomes the upper half-plane and the second boundary condition disappears.
@@ -56,13 +58,13 @@ inequality turns this into the analytic bound `‖ω (a α_z(b))‖ ≤ ‖a‖ 
 exactly the states satisfying the generator inequality on the generator domain,
 `isGroundState_iff_neg_I_mul_apply_star_mul_generator_nonneg`.
 
-Weak-* limits of β-KMS states as `β → +∞` are ground states whenever the limit is a state,
+Weak-\* limits of β-KMS states as `β → +∞` are ground states whenever the limit is a state,
 `IsGroundState.of_tendsto_isKMSState`; on a unital algebra the limit is automatically a state,
 `IsGroundState.of_tendsto_isKMSState_of_unital`.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
 Section 5.3.1, from Definition 5.3.18 on, for ground states, their analytic characterization,
 their invariance, the generator inequality (Proposition 5.3.19), and the zero-temperature limit
 of KMS states.
@@ -77,9 +79,9 @@ namespace TauCeti.CStarAction
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- `F` is a ground-state function for the functional `φ` and the pair `a, b`: it is bounded
-and continuous on the closed upper half-plane, holomorphic on the open upper half-plane, and
-has the boundary values `F t = φ (a α_t(b))` on the real axis. -/
+/-- {lean}`F` is a ground-state function for the functional {lean}`φ` and the pair $`a, b`: it is
+bounded and continuous on the closed upper half-plane, holomorphic on the open upper half-plane, and
+has the boundary values $`F t = \varphi (a \alpha_t(b))` on the real axis. -/
 structure IsGroundStateFunction (α : CStarAction (Multiplicative ℝ) A) (φ : A →L[ℂ] ℂ)
     (a b : A) (F : ℂ → ℂ) : Prop where
   continuousOn : ContinuousOn F {z | 0 ≤ z.im}
@@ -106,7 +108,7 @@ theorem eqOn_of_apply_ofReal (hF : α.IsGroundStateFunction φ a b F)
     (fun w _ hw => ?_) ⟨mem_univ z, hz⟩
   rw [← re_add_im w, hw, ofReal_zero, zero_mul, add_zero, hF.apply_ofReal, hG, sub_self]
 
-/-- **Uniqueness of ground-state functions.** Two ground-state functions of the same pair
+/-- *Uniqueness of ground-state functions.* Two ground-state functions of the same pair
 agree on the closed upper half-plane. -/
 theorem eqOn (hF : α.IsGroundStateFunction φ a b F) (hG : α.IsGroundStateFunction φ a b G) :
     EqOn F G {z | 0 ≤ z.im} :=
@@ -124,8 +126,8 @@ theorem sub_right {c : A} (hF : α.IsGroundStateFunction φ a b F)
       G z, mem_image_of_mem G hz, rfl⟩)
   apply_ofReal t := by simp [hF.apply_ofReal, hG.apply_ofReal, mul_sub]
 
-/-- **Norm bound.** A ground-state function is bounded on the closed upper half-plane by
-`‖φ‖ ‖a‖ ‖b‖`. -/
+/-- *Norm bound.* A ground-state function is bounded on the closed upper half-plane by
+$`\|\varphi\| \|a\| \|b\|`. -/
 theorem norm_le (hF : α.IsGroundStateFunction φ a b F) (hz : 0 ≤ z.im) :
     ‖F z‖ ≤ ‖φ‖ * ‖a‖ * ‖b‖ := by
   refine PhragmenLindelof.upper_half_plane_of_isBounded
@@ -136,8 +138,8 @@ theorem norm_le (hF : α.IsGroundStateFunction φ a b F) (hz : 0 ≤ z.im) :
   refine (φ.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg φ))
   exact (norm_mul_le _ _).trans_eq (by rw [StarAlgEquiv.norm_map])
 
-/-- For an entire analytic `b`, the ground-state function of the pair `a, b` is
-`z ↦ φ (a α_z(b))`. -/
+/-- For an entire analytic {lean}`b`, the ground-state function of the pair $`a, b` is
+$`z \mapsto \varphi (a \alpha_z(b))`. -/
 theorem apply_eq_apply_mul_entireExtension (hF : α.IsGroundStateFunction φ a b F)
     (hb : α.IsEntireAnalytic b) (hz : 0 ≤ z.im) : F z = φ (a * α.entireExtension b z) :=
   hF.eqOn_of_apply_ofReal (differentiable_apply_mul_entireExtension α φ a b).continuous.continuousOn
@@ -146,8 +148,9 @@ theorem apply_eq_apply_mul_entireExtension (hF : α.IsGroundStateFunction φ a b
 
 end IsGroundStateFunction
 
-/-- For an entire analytic `b`, the function `z ↦ φ (a α_z(b))` is a ground-state function of
-the pair `a, b` exactly when it is bounded on the closed upper half-plane. -/
+/-- For an entire analytic {lean}`b`, the function $`z \mapsto \varphi (a \alpha_z(b))` is a
+ground-state function of the pair $`a, b` exactly when it is bounded on the closed upper half-plane.
+-/
 theorem isGroundStateFunction_apply_mul_entireExtension_iff (hb : α.IsEntireAnalytic b) :
     α.IsGroundStateFunction φ a b (fun z => φ (a * α.entireExtension b z)) ↔
       Bornology.IsBounded ((fun z => φ (a * α.entireExtension b z)) '' {z | 0 ≤ z.im}) :=
@@ -156,7 +159,7 @@ theorem isGroundStateFunction_apply_mul_entireExtension_iff (hb : α.IsEntireAna
       (differentiable_apply_mul_entireExtension α φ a b).differentiableOn, h,
       fun t => by rw [hb.entireExtension_ofReal]⟩⟩
 
-/-! ### Closedness in the second coefficient -/
+/-! # Closedness in the second coefficient -/
 
 private theorem exists_isGroundStateFunction_of_tendsto {u : ℕ → A} {F : ℕ → ℂ → ℂ}
     (hu : Tendsto u atTop (𝓝 b)) (hF : ∀ n, α.IsGroundStateFunction φ a (u n) (F n)) :
@@ -208,15 +211,15 @@ theorem exists_isGroundStateFunction_of_dense {s : Set A} (hs : Dense s)
     ∃ F, α.IsGroundStateFunction φ a b F :=
   (isClosed_setOf_exists_isGroundStateFunction α φ a).closure_subset_iff.mpr h (hs b)
 
-/-! ### Ground states -/
+/-! # Ground states -/
 
 variable [PartialOrder A]
 
-/-- A *ground state* of the real action `α` is a state `ω`, a positive continuous functional of
-norm one, such that every pair `a, b` has a ground-state function: a bounded continuous function
-on the closed upper half-plane, holomorphic on the open upper half-plane, with boundary values
-`ω (a α_t(b))` on the real axis. Positivity is for the C⋆-algebra order; it makes `ω`
-hermitian, which the invariance of ground states uses. -/
+/-- A _ground state_ of the real action {lean}`α` is a state {lean}`ω`, a positive continuous
+functional of norm one, such that every pair $`a, b` has a ground-state function: a bounded
+continuous function on the closed upper half-plane, holomorphic on the open upper half-plane, with
+boundary values $`\omega (a \alpha_t(b))` on the real axis. Positivity is for the C⋆-algebra order;
+it makes {lean}`ω` hermitian, which the invariance of ground states uses. -/
 structure IsGroundState [StarOrderedRing A] (α : CStarAction (Multiplicative ℝ) A)
     (ω : A →P[ℂ] ℂ) : Prop where
   norm_eq_one : ‖(ω : A →L[ℂ] ℂ)‖ = 1
@@ -224,8 +227,8 @@ structure IsGroundState [StarOrderedRing A] (α : CStarAction (Multiplicative �
 
 variable [StarOrderedRing A] {ω : A →P[ℂ] ℂ}
 
-/-- For a ground state `ω` and an entire analytic `b`, `‖ω (a α_z(b))‖ ≤ ‖a‖ ‖b‖` on the closed
-upper half-plane. -/
+/-- For a ground state {lean}`ω` and an entire analytic {lean}`b`,
+$`\|\omega (a \alpha_z(b))\| \le \|a\| \|b\|` on the closed upper half-plane. -/
 theorem IsGroundState.norm_apply_mul_entireExtension_le (hω : α.IsGroundState ω) (a : A)
     (hb : α.IsEntireAnalytic b) (hz : 0 ≤ z.im) :
     ‖ω (a * α.entireExtension b z)‖ ≤ ‖a‖ * ‖b‖ := by
@@ -233,9 +236,9 @@ theorem IsGroundState.norm_apply_mul_entireExtension_le (hω : α.IsGroundState 
   have := hF.norm_le hz
   rwa [hω.norm_eq_one, one_mul, hF.apply_eq_apply_mul_entireExtension hb hz] at this
 
-/-- **Analytic characterization of ground states.** A positive functional `ω` is a ground state
-exactly when it has norm one and `‖ω (a α_z(b))‖ ≤ ‖a‖ ‖b‖` for every `a`, every entire analytic
-`b` and every `z` in the closed upper half-plane. -/
+/-- *Analytic characterization of ground states.* A positive functional {lean}`ω` is a ground state
+exactly when it has norm one and $`\|\omega (a \alpha_z(b))\| \le \|a\| \|b\|` for every $`a`, every
+entire analytic $`b` and every $`z` in the closed upper half-plane. -/
 theorem isGroundState_iff_norm_apply_mul_entireExtension_le :
     α.IsGroundState ω ↔ ‖(ω : A →L[ℂ] ℂ)‖ = 1 ∧ ∀ a b, α.IsEntireAnalytic b →
       ∀ z : ℂ, 0 ≤ z.im → ‖ω (a * α.entireExtension b z)‖ ≤ ‖a‖ * ‖b‖ := by
@@ -257,11 +260,12 @@ theorem isGroundState_trivial_iff :
   rw [entireExtension_trivial]
   exact ((ω : A →L[ℂ] ℂ).le_opNorm _).trans (by rw [hnorm, one_mul]; exact norm_mul_le a b)
 
-/-! ### Invariance of ground states -/
+/-! # Invariance of ground states -/
 
-/-- For a ground state `ω` and an entire analytic `b`, `‖ω (α_z(b))‖ ≤ ‖b‖` on the closed upper
-half-plane: the bound of `IsGroundState.norm_apply_mul_entireExtension_le` with the first factor
-running through an approximate unit. -/
+/-- For a ground state {lean}`ω` and an entire analytic {lean}`b`,
+$`\|\omega (\alpha_z(b))\| \le \|b\|` on the closed upper half-plane: the bound of
+{name}`IsGroundState.norm_apply_mul_entireExtension_le` with the first factor running through an
+approximate unit. -/
 private theorem IsGroundState.norm_apply_entireExtension_le (hω : α.IsGroundState ω)
     (hb : α.IsEntireAnalytic b) (hz : 0 ≤ z.im) : ‖ω (α.entireExtension b z)‖ ≤ ‖b‖ := by
   have hl := CStarAlgebra.increasingApproximateUnit A
@@ -270,8 +274,9 @@ private theorem IsGroundState.norm_apply_entireExtension_le (hω : α.IsGroundSt
   exact (hω.norm_apply_mul_entireExtension_le e hb hz).trans
     (mul_le_of_le_one_left (norm_nonneg b) he)
 
-/-- **Ground states are invariant on entire analytic elements.** A ground state `ω` satisfies
-`ω (α_z(b)) = ω b` for every entire analytic `b` and every complex time `z`. -/
+/-- *Ground states are invariant on entire analytic elements.* A ground state {lean}`ω` satisfies
+$`\omega (\alpha_z(b)) = \omega b` for every entire analytic {lean}`b` and every complex time
+{lean}`z`. -/
 @[simp]
 theorem IsGroundState.apply_entireExtension (hω : α.IsGroundState ω)
     (hb : α.IsEntireAnalytic b) (z : ℂ) : ω (α.entireExtension b z) = ω b := by
@@ -289,8 +294,8 @@ theorem IsGroundState.apply_entireExtension (hω : α.IsGroundState ω)
       rwa [entireExtension_star α b, Complex.conj_conj, map_star, norm_star, norm_star] at h
   simpa [hg_def, hb.entireExtension_apply_zero] using hg.apply_eq_apply_of_bounded hrange z 0
 
-/-- **Ground states are invariant.** Every ground state `ω` is invariant under the dynamics:
-`ω (α_t(a)) = ω a`. -/
+/-- *Ground states are invariant.* Every ground state {lean}`ω` is invariant under the dynamics:
+$`\omega (\alpha_t(a)) = \omega a`. -/
 @[simp]
 theorem IsGroundState.apply_action (hω : α.IsGroundState ω) (t : Multiplicative ℝ) (a : A) :
     ω (α t a) = ω a := by
@@ -301,10 +306,12 @@ theorem IsGroundState.apply_action (hω : α.IsGroundState ω) (t : Multiplicati
   have := hω.apply_entireExtension hb (Multiplicative.toAdd t : ℝ)
   rwa [hb.entireExtension_ofReal, ofAdd_toAdd] at this
 
-/-! ### Imaginary-time correlations and the generator -/
+/-! # Imaginary-time correlations and the generator -/
 
-/-- **Imaginary-time correlations of a ground state are dominated by their value at `0`.** For a
-ground state `ω`, an entire analytic `a` and `s ≥ 0`, `ω (a⋆ α_{is}(a)) ≤ ω (a⋆ a)`. -/
+/-- *Imaginary-time correlations of a ground state are dominated by their value at $`0`.* For a
+ground state {lean}`ω`, an entire analytic {lean}`a` and $`s \ge 0`,
+$`\omega(a^\star \alpha_{is}(a)) \le \omega(a^\star a)`.
+-/
 theorem IsGroundState.apply_star_mul_entireExtension_mul_I_le (hω : α.IsGroundState ω)
     (ha : α.IsEntireAnalytic a) {s : ℝ} (hs : 0 ≤ s) :
     ω (star a * α.entireExtension a (s * I)) ≤ ω (star a * a) := by
@@ -338,8 +345,8 @@ theorem IsGroundState.apply_star_mul_entireExtension_mul_I_le (hω : α.IsGround
     _ ≤ g 0 := Complex.real_le_real.mpr hle
     _ = ω (star a * a) := (hGg 0).symm.trans hG0
 
-/-- A ground state satisfies the generator inequality `-i ω (a⋆ δ(a)) ≥ 0` on entire analytic
-elements `a`. -/
+/-- A ground state satisfies the generator inequality $`-i\,\omega(a^\star \delta(a)) \ge 0` on
+entire analytic elements {lean}`a`. -/
 private theorem IsGroundState.neg_I_mul_apply_star_mul_generator_nonneg_of_isEntireAnalytic
     (hω : α.IsGroundState ω) (ha : α.IsEntireAnalytic a) :
     0 ≤ -I * ω (star a * α.generator ⟨a, ha.mem_generator_domain⟩) := by
@@ -364,8 +371,10 @@ private theorem IsGroundState.neg_I_mul_apply_star_mul_generator_nonneg_of_isEnt
     exact smul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr ht.le) (sub_nonpos.mpr h)
   rwa [neg_mul, mul_comm, neg_nonneg]
 
-/-- **Ground states satisfy the generator inequality.** For a ground state `ω`, with `δ` the
-generator of the dynamics, `-i ω (a⋆ δ(a)) ≥ 0` for every `a` in the domain of `δ`. -/
+/-- *Ground states satisfy the generator inequality.* For a ground state {lean}`ω`, with $`\delta`
+the generator of the dynamics, $`-i\,\omega(a^\star \delta(a)) \ge 0` for every {lean}`a` in the
+domain of $`\delta`.
+-/
 theorem IsGroundState.neg_I_mul_apply_star_mul_generator_nonneg (hω : α.IsGroundState ω)
     (a : α.generator.domain) : 0 ≤ -I * ω (star (a : A) * α.generator a) := by
   -- Gaussian smearings are entire analytic and converge to `a` in the graph of `δ`
@@ -374,10 +383,10 @@ theorem IsGroundState.neg_I_mul_apply_star_mul_generator_nonneg (hω : α.IsGrou
     .of_forall fun c => hω.neg_I_mul_apply_star_mul_generator_nonneg_of_isEntireAnalytic
       (α.isEntireAnalytic_gaussianSmear c a)
 
-/-- Under the generator inequality, `t ↦ ω ((α_{tv}(b))⋆ α_{tv}(b))` is antitone for every
-direction `v` in the closed upper half-plane: its derivative is `2 re (v ω (x⋆ δ(x)))` at
-`x = α_{tv}(b)`, and the generator inequality says that `ω (x⋆ δ(x))` is `i` times a nonnegative
-real number. -/
+/-- Under the generator inequality, $`t \mapsto \omega((\alpha_{tv}(b))^\star \alpha_{tv}(b))` is
+antitone for every direction {lean}`v` in the closed upper half-plane: its derivative is
+$`2 \operatorname{re}(v\,\omega(x^\star \delta(x)))` at $`x = \alpha_{tv}(b)`, and the generator
+inequality says that $`\omega(x^\star \delta(x))` is $`i` times a nonnegative real number. -/
 private theorem antitone_re_apply_star_entireExtension_mul_entireExtension
     (h : ∀ a (ha : α.IsEntireAnalytic a),
       0 ≤ -I * ω (star a * α.generator ⟨a, ha.mem_generator_domain⟩))
@@ -412,9 +421,9 @@ private theorem antitone_re_apply_star_entireExtension_mul_entireExtension
     rw [show W.re = 0 by linarith [hW.2]]
     linarith [mul_nonneg hv hW.1]
 
-/-- **The generator inequality characterizes ground states.** A positive functional `ω` of norm
-one is a ground state as soon as `-i ω (a⋆ δ(a)) ≥ 0` for every entire analytic `a`, where `δ` is
-the generator of the dynamics. -/
+/-- *The generator inequality characterizes ground states.* A positive functional {lean}`ω` of norm
+one is a ground state as soon as $`-i\,\omega(a^\star \delta(a)) \ge 0` for every entire analytic
+$`a`, where $`\delta` is the generator of the dynamics. -/
 theorem IsGroundState.of_neg_I_mul_apply_star_mul_generator_nonneg
     (hnorm : ‖(ω : A →L[ℂ] ℂ)‖ = 1)
     (h : ∀ a (ha : α.IsEntireAnalytic a),
@@ -446,9 +455,9 @@ theorem IsGroundState.of_neg_I_mul_apply_star_mul_generator_nonneg
     _ ≤ ‖a‖ ^ 2 * ‖b‖ ^ 2 := mul_le_mul ha hx (norm_nonneg _) (by positivity)
     _ = (‖a‖ * ‖b‖) ^ 2 := (mul_pow _ _ _).symm
 
-/-- **Ground states are the states satisfying the generator inequality.** A positive functional
-`ω` is a ground state exactly when it has norm one and `-i ω (a⋆ δ(a)) ≥ 0` for every `a` in the
-domain of the generator `δ` of the dynamics. -/
+/-- *Ground states are the states satisfying the generator inequality.* A positive functional
+{lean}`ω` is a ground state exactly when it has norm one and $`-i\,\omega(a^\star \delta(a)) \ge 0`
+for every $`a` in the domain of the generator $`\delta` of the dynamics. -/
 theorem isGroundState_iff_neg_I_mul_apply_star_mul_generator_nonneg :
     α.IsGroundState ω ↔ ‖(ω : A →L[ℂ] ℂ)‖ = 1 ∧
       ∀ a : α.generator.domain, 0 ≤ -I * ω (star (a : A) * α.generator a) :=
@@ -456,12 +465,12 @@ theorem isGroundState_iff_neg_I_mul_apply_star_mul_generator_nonneg :
     .of_neg_I_mul_apply_star_mul_generator_nonneg hnorm fun a ha =>
       h ⟨a, ha.mem_generator_domain⟩⟩
 
-/-! ### Zero-temperature limits of KMS states -/
+/-! # Zero-temperature limits of KMS states -/
 
-/-- **Zero-temperature limits of KMS states are ground states.** If `β i → +∞`, the states
+/-- *Zero-temperature limits of KMS states are ground states.* If `β i → +∞`, the states
 `ω' i` are eventually `β i`-KMS states, and they converge pointwise to a positive functional `ω`
 of norm one, then `ω` is a ground state. The norm condition cannot be dropped for nonunital
-`A`, where states may converge weak-* to `0`. -/
+`A`, where states may converge weak-\* to `0`. -/
 theorem IsGroundState.of_tendsto_isKMSState {ι : Type*} {l : Filter ι} [l.NeBot] {β : ι → ℝ}
     (hβ : Tendsto β l atTop) {ω' : ι → A →P[ℂ] ℂ}
     (hω' : ∀ᶠ i in l, α.IsKMSState (β i) (ω' i))
@@ -476,9 +485,9 @@ theorem IsGroundState.of_tendsto_isKMSState {ι : Type*} {l : Filter ι} [l.NeBo
   have := hF.norm_le hzs
   rwa [hi.norm_eq_one, one_mul, hF.apply_eq_apply_mul_entireExtension hb hzs] at this
 
-/-- **Zero-temperature limits of KMS states on unital algebras.** On a unital C⋆-algebra, a
-pointwise limit of `β i`-KMS states with `β i → +∞` is a ground state as soon as it is positive:
-it is automatically of norm one. -/
+/-- *Zero-temperature limits of KMS states on unital algebras.* On a unital C⋆-algebra, a pointwise
+limit of $`\beta i`-KMS states with $`\beta i \to +\infty` is a ground state as soon as it is
+positive: it is automatically of norm one. -/
 theorem IsGroundState.of_tendsto_isKMSState_of_unital {B : Type*} [CStarAlgebra B]
     [PartialOrder B] [StarOrderedRing B] {γ : CStarAction (Multiplicative ℝ) B} {ω : B →P[ℂ] ℂ}
     {ι : Type*} {l : Filter ι} [l.NeBot] {β : ι → ℝ} (hβ : Tendsto β l atTop)

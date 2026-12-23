@@ -10,30 +10,33 @@ import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 import Mathlib.Algebra.Order.Star.Unitization
 import TauCeti.Analysis.CStarAlgebra.CompletelyBounded.Isometry
 import Mathlib.Analysis.CStarAlgebra.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely bounded maps into commutative C⋆-algebras
 
-A bounded linear map `u : A → B` from a C⋆-algebra into a commutative C⋆-algebra is completely
-bounded, and its cb norm equals its norm: `‖u‖_cb = ‖u‖`. This extends the scalar case
-`ContinuousLinearMap.cbNorm_toLinearMap`.
+A bounded linear map $`u : A \to B` from a C⋆-algebra into a commutative C⋆-algebra is completely
+bounded, and its cb norm equals its norm: $`\|u\|_{cb} = \|u\|`. This extends the scalar case
+{name}`ContinuousLinearMap.cbNorm_toLinearMap`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.isCompletelyBounded_toLinearMap_of_comm`,
-  `ContinuousLinearMap.cbNorm_toLinearMap_of_comm`: a bounded map into a commutative C⋆-algebra
-  is completely bounded with `‖u‖_cb = ‖u‖`.
+* {forward}`ContinuousLinearMap.isCompletelyBounded_toLinearMap_of_comm`,
+  {forward}`ContinuousLinearMap.cbNorm_toLinearMap_of_comm`: a bounded map into a commutative
+  C⋆-algebra is completely bounded with $`\|u\|_{cb} = \|u\|`.
 
 ## Implementation notes
 
-For a commutative unital target `B`, the Gelfand transform reduces the norm of
-`⟪w, uₘ(x) v⟫ ∈ B` to its values under characters `χ`, and `χ ∘ u` is a bounded functional, whose
-cb norm is its norm by `ContinuousLinearMap.cbNorm_toLinearMap`. A nonunital target embeds
-isometrically in its unitization, which is commutative and unital.
+For a commutative unital target $`B`, the Gelfand transform reduces the norm of
+$`\langle w, u_m(x) v \rangle \in B` to its values under characters $`\chi`, and $`\chi \circ u` is
+a bounded functional, whose cb norm is its norm by {name}`ContinuousLinearMap.cbNorm_toLinearMap`. A
+nonunital target embeds isometrically in its unitization, which is commutative and unital.
 
 ## References
 
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Chapter 3.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Chapter 3.
 -/
 
 public section
@@ -104,7 +107,7 @@ theorem isCompletelyBounded_toLinearMap_of_comm (u : A →L[ℂ] B) :
   LinearMap.isCompletelyBounded_iff_exists_bound.mpr
     ⟨‖u‖, fun _ x => norm_map_le_opNorm_mul_of_comm u x⟩
 
-/-- **A bounded linear map into a commutative C⋆-algebra has cb norm equal to its norm.** -/
+/-- *A bounded linear map into a commutative C⋆-algebra has cb norm equal to its norm.* -/
 theorem cbNorm_toLinearMap_of_comm (u : A →L[ℂ] B) : (u : A →ₗ[ℂ] B).cbNorm = ‖u‖ :=
   le_antisymm
     (LinearMap.cbNorm_le_of_bound (norm_nonneg u) fun _ x => norm_map_le_opNorm_mul_of_comm u x) <|

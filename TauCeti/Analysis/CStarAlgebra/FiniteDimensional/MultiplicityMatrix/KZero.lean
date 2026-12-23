@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.FiniteDimensional.KZero
 public import TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `K₀`-map of a multiplicity matrix
+# The $`K_0`-map of a multiplicity matrix
 
-Let `φ : ∀ i, CStarMatrix (n i) (n i) ℂ →⋆ₙₐ[ℂ] ∀ j, CStarMatrix (m j) (m j) ℂ` be a
-`⋆`-homomorphism between finite direct sums of full complex matrix algebras with nonempty blocks.
-In the minimal-projection coordinates `K₀ ≃+ ℤ^ι` and `K₀ ≃+ ℤ^κ` of
-`TauCeti.ProjectionKZero.cstarMatrixPiRankEquiv`, the homomorphism `K₀(φ)` is multiplication by
-the multiplicity matrix of `φ`: a minimal projection of the `i`-th source summand is sent to a
-projection of rank `φ.multiplicityMatrix j i` in the `j`-th target summand. This is compatible with
-composition, where multiplicity matrices multiply (`NonUnitalStarAlgHom.multiplicityMatrix_comp`).
+Let a non-unital $`\star`-algebra homomorphism $`\varphi` over $`\mathbb{C}` from
+$`\prod_i \operatorname{CStarMatrix}(n_i, n_i, \mathbb{C})` to
+$`\prod_j \operatorname{CStarMatrix}(m_j, m_j, \mathbb{C})` be a $`\star`-homomorphism between
+finite direct sums of full complex matrix algebras with nonempty blocks. In the minimal-projection
+coordinates $`K_0 \simeq_{+} \mathbb{Z}^\iota` and $`K_0 \simeq_{+} \mathbb{Z}^\kappa` of
+{name}`TauCeti.ProjectionKZero.cstarMatrixPiRankEquiv`, the homomorphism $`K_0(\varphi)` is
+multiplication by the multiplicity matrix of $`\varphi`: a minimal projection of the $`i`-th source
+summand is sent to a projection of rank $`\operatorname{multiplicityMatrix}(\varphi)_{j i}` in the
+$`j`-th target summand. This is compatible with composition, where multiplicity matrices multiply
+({name (scope := "TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix.Classification")}`NonUnitalStarAlgHom.multiplicityMatrix_comp`).
 
 ## Main statements
 
-* `NonUnitalStarAlgHom.cstarMatrixPiRankEquiv_map`: `K₀(φ)` in minimal-projection coordinates is
-  `x ↦ φ.multiplicityMatrix *ᵥ x`.
+* {forward}`NonUnitalStarAlgHom.cstarMatrixPiRankEquiv_map`: $`K_0(\varphi)` in minimal-projection
+  coordinates is $`x \mapsto \operatorname{multiplicityMatrix}(\varphi) \cdot x`.
 
 ## References
 
-* M. Rørdam, *Classification of Nuclear C⋆-Algebras*, Encyclopaedia of Mathematical Sciences 126,
+* M. Rørdam, _Classification of Nuclear C⋆-Algebras_, Encyclopaedia of Mathematical Sciences 126,
   Springer (2002), Section 1.1.
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   Section 7.2.
 -/
 
@@ -42,11 +48,11 @@ variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq
   {m : κ → Type*} [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] [∀ i, Nonempty (n i)]
   [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)] [∀ j, Nonempty (m j)]
 
-/-- **The `K₀`-map of a `⋆`-homomorphism of matrix direct sums is its multiplicity matrix.** In the
-minimal-projection coordinates of `TauCeti.ProjectionKZero.cstarMatrixPiRankEquiv`, the
-homomorphism `K₀(φ)` induced by
-`φ : ∀ i, CStarMatrix (n i) (n i) ℂ →⋆ₙₐ[ℂ] ∀ j, CStarMatrix (m j) (m j) ℂ` is multiplication by
-`φ.multiplicityMatrix`. -/
+/-- *The $`K_0`-map of a $`\star`-homomorphism of matrix direct sums is its multiplicity matrix.* In
+the minimal-projection coordinates of {name}`TauCeti.ProjectionKZero.cstarMatrixPiRankEquiv`, the
+homomorphism $`K_0(\varphi)` induced by
+{lean}`φ : ∀ i, CStarMatrix (n i) (n i) ℂ →⋆ₙₐ[ℂ] ∀ j, CStarMatrix (m j) (m j) ℂ` is multiplication
+by {lean}`φ.multiplicityMatrix`. -/
 @[simp]
 theorem cstarMatrixPiRankEquiv_map
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))

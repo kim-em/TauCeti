@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.GNS.Unitization.Basic
 public import TauCeti.Analysis.CStarAlgebra.GNS.VonNeumannAlgebra
 public import TauCeti.Analysis.VonNeumannAlgebra.Cyclic
 
+set_option doc.verso true
+
 /-!
 # GNS von Neumann algebras under unitization
 

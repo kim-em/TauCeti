@@ -11,21 +11,24 @@ public import TauCeti.Analysis.Normed.Module.Essential
 import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
 import TauCeti.Analysis.Normed.Module.CohenFactorization.Basic
 
+set_option doc.verso true
+
 /-!
 # Cohen–Hewitt factorization for Banach left modules over C⋆-algebras
 
-Instantiates `ContinuousLinearMap.exists_apply_eq_of_mem_essentialSubmodule` and
-`ContinuousLinearMap.coe_essentialSubmodule_eq_range` from
-`TauCeti.Analysis.Normed.Module.CohenFactorization.Basic` along the canonical approximate unit
-`CStarAlgebra.increasingApproximateUnit A`, formulated in terms of `L.essentialSubmodule` and
-`⋃ a, Set.range (L a)` to match the essential-subspace convention for C⋆-algebra representations
-and multiplier homomorphisms.
+Instantiates {name}`ContinuousLinearMap.exists_apply_eq_of_mem_essentialSubmodule` and
+{name}`ContinuousLinearMap.coe_essentialSubmodule_eq_range` from
+{module}`TauCeti.Analysis.Normed.Module.CohenFactorization.Basic` along the canonical approximate
+unit {name}`CStarAlgebra.increasingApproximateUnit` of $`A`, formulated in terms of
+{name (full := ContinuousLinearMap.essentialSubmodule)}`essentialSubmodule` of $`L` and
+$`\bigcup_a \operatorname{range}(L(a))` to match the essential-subspace convention for
+C⋆-algebra representations and multiplier homomorphisms.
 
 ## References
 
-* P. J. Cohen, *Factorization in group algebras*, Duke Math. J. 26 (1959), 199–205.
-* E. Hewitt, *The ranges of certain convolution operators*, Math. Scand. 15 (1964), 147–155.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, Theorem 2.9.24.
+* P. J. Cohen, _Factorization in group algebras_, Duke Math. J. 26 (1959), 199–205.
+* E. Hewitt, _The ranges of certain convolution operators_, Math. Scand. 15 (1964), 147–155.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, Theorem 2.9.24.
 -/
 
 public section
@@ -37,9 +40,9 @@ namespace ContinuousLinearMap
 variable {A E : Type*} [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Cohen–Hewitt factorization for Banach left modules over a C⋆-algebra.** Every `x` in
-`L.essentialSubmodule` factors as `x = L a y` with `‖a‖ ≤ 1`,
-`y ∈ closure (Set.range fun b => L b x)`, and `‖y - x‖ < ε`. -/
+/-- *Cohen–Hewitt factorization for Banach left modules over a C⋆-algebra.* Every {lean}`x` in
+{lean}`L.essentialSubmodule` factors as $`x = L(a)(y)` with $`\|a\| \le 1`,
+$`y` in {lean}`closure (Set.range fun b => L b x)`, and $`\|y - x\| < \varepsilon`. -/
 theorem exists_norm_le_one_apply_eq_of_mem_essentialSubmodule (L : A →L[ℂ] E →L[ℂ] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) {x : E}
     (hx : x ∈ L.essentialSubmodule) {ε : ℝ} (hε : 0 < ε) :
@@ -49,8 +52,9 @@ theorem exists_norm_le_one_apply_eq_of_mem_essentialSubmodule (L : A →L[ℂ] E
   exact L.exists_apply_eq_of_mem_essentialSubmodule hL
     hl.eventually_norm hl.tendsto_mul_right hx hε
 
-/-- Over a C⋆-algebra `A`, the set `⋃ a, Set.range (L a)` of products for a bounded left action
-`L : A →L[ℂ] E →L[ℂ] E` on a complex Banach space `E` already equals `L.essentialSubmodule`. -/
+/-- Over a C⋆-algebra {lean}`A`, the set {lean}`⋃ a, Set.range (L a)` of products for a bounded left
+action {lean}`L : A →L[ℂ] E →L[ℂ] E` on a complex Banach space {lean}`E` already equals
+{lean}`L.essentialSubmodule`. -/
 theorem coe_essentialSubmodule_eq_iUnion_range (L : A →L[ℂ] E →L[ℂ] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) :
     (L.essentialSubmodule : Set E) = ⋃ a, Set.range (L a) := by

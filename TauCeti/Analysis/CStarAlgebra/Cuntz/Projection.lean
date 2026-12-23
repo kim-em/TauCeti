@@ -11,31 +11,37 @@ public import TauCeti.Analysis.CStarAlgebra.Cuntz.Subequivalence
 import TauCeti.Analysis.CStarAlgebra.Projection.Approximate
 import TauCeti.Analysis.Normed.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Cuntz subequivalence of projections
 
-For projections `p` and `q` of a C⋆-algebra, Cuntz subequivalence `p ≼ q` is Murray–von Neumann
-subequivalence: `p ≼ q` iff some `v` has `v⋆v = p` and `vv⋆ ≤ q`
-(`TauCeti.cuntzLE_iff_exists_star_mul_self_eq_and_mul_star_self_le`, Rørdam, §4.1).
+For projections $`p` and $`q` of a C⋆-algebra, Cuntz subequivalence $`p \preccurlyeq q` is
+Murray–von Neumann subequivalence: $`p \preccurlyeq q` iff some $`v` has $`v^\star v = p` and
+$`v v^\star \le q`
+({forward}`TauCeti.cuntzLE_iff_exists_star_mul_self_eq_and_mul_star_self_le`, Rørdam, §4.1).
 
-* If `v⋆v = p` and `vv⋆ ≤ q`, then `v` is a partial isometry with `q v = v`, so
-  `v⋆ q v = v⋆v = p` (`IsStarPartialIsometry.star_mul_mul_eq`) exhibits
-  `p` as an element `x⋆ q x` (`TauCeti.cuntzLE_of_star_mul_self_eq_of_mul_star_self_le`).
-* Conversely, a single `x` with `‖x⋆ q x - p‖ < 1` already gives such a `v`
-  (`TauCeti.exists_star_mul_self_eq_and_mul_star_self_le_of_norm_star_mul_mul_sub_lt_one`): the
-  compression `w = q x p` has `w⋆w = p (x⋆ q x) p` within distance `1` of `p`, and the polar part
-  `v` of `w` has `v⋆v = p` and `q v = v`.
+* If $`v^\star v = p` and $`v v^\star \le q`, then $`v` is a partial isometry with $`q v = v`, so
+  $`v^\star q v = v^\star v = p` ({name}`IsStarPartialIsometry.star_mul_mul_eq`) exhibits
+  $`p` as an element $`x^\star q x`
+  ({forward}`TauCeti.cuntzLE_of_star_mul_self_eq_of_mul_star_self_le`).
+* Conversely, a single $`x` with $`\|x^\star q x - p\| < 1` already gives such a $`v`
+  ({forward}`TauCeti.exists_star_mul_self_eq_and_mul_star_self_le_of_norm_star_mul_mul_sub_lt_one`):
+  the compression $`w = q x p` has $`w^\star w = p (x^\star q x) p` within distance $`1` of $`p`,
+  and the polar part $`v` of $`w` has $`v^\star v = p` and $`q v = v`.
 
-So for projections the closure in the definition of `≼` is not needed: `p ≼ q` iff `p = x⋆ q x`
-for some `x` (`TauCeti.cuntzLE_iff_exists_star_mul_mul_eq`), iff `‖x⋆ q x - p‖ < 1` for some `x`
-(`TauCeti.cuntzLE_iff_exists_norm_star_mul_mul_sub_lt_one`). Murray–von Neumann equivalent
-projections `v⋆v` and `vv⋆` are mutually Cuntz subequivalent, as are `x⋆ x` and `x x⋆` for any
-`x` (`TauCeti.antisymmRel_cuntzLE_star_mul_self_mul_star_self`).
+So for projections the closure in the definition of $`\preccurlyeq` is not needed:
+$`p \preccurlyeq q` iff $`p = x^\star q x` for some $`x`
+({forward}`TauCeti.cuntzLE_iff_exists_star_mul_mul_eq`), iff $`\|x^\star q x - p\| < 1` for some
+$`x` ({forward}`TauCeti.cuntzLE_iff_exists_norm_star_mul_mul_sub_lt_one`). Murray–von Neumann
+equivalent projections $`v^\star v` and $`v v^\star` are mutually Cuntz subequivalent, as are
+$`x^\star x` and $`x x^\star` for any $`x`
+({name}`TauCeti.antisymmRel_cuntzLE_star_mul_self_mul_star_self`).
 
 ## References
 
-* Rørdam, Part I of Rørdam–Størmer, *Classification of Nuclear C*-Algebras. Entropy in Operator
-  Algebras*, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
+* Rørdam, Part I of Rørdam–Størmer, _Classification of Nuclear C⋆-Algebras. Entropy in Operator
+  Algebras_, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
 -/
 
 public section
@@ -44,16 +50,18 @@ namespace TauCeti
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- **Murray–von Neumann subequivalence implies Cuntz subequivalence.** For projections `p` and
-`q`, if some `v` has `v⋆v = p` and `vv⋆ ≤ q`, then `p ≼ q`, realized exactly as `p = v⋆ q v`. -/
+/-- *Murray–von Neumann subequivalence implies Cuntz subequivalence.* For projections {lean}`p` and
+{lean}`q`, if some {lean}`v` has $`v^\star v = p` and $`v v^\star \le q`, then $`p \preccurlyeq q`,
+realized exactly as $`p = v^\star q v`. -/
 theorem cuntzLE_of_star_mul_self_eq_of_mul_star_self_le {p q v : A} (hp : IsStarProjection p)
     (hq : IsStarProjection q) (hv : star v * v = p) (hvq : v * star v ≤ q) :
     CuntzLE ⟨p, hp.nonneg⟩ ⟨q, hq.nonneg⟩ := by
   convert cuntzLE_star_mul_mul v ⟨q, hq.nonneg⟩ using 2
   rw [(IsStarPartialIsometry.of_star_mul_self_eq hp hv).star_mul_mul_eq hq hvq, hv]
 
-/-- **A compression close to a projection gives a subequivalence.** For projections `p` and `q`,
-if `‖x⋆ q x - p‖ < 1` for some `x`, then some `v` has `v⋆v = p` and `vv⋆ ≤ q`. -/
+/-- *A compression close to a projection gives a subequivalence.* For projections {lean}`p` and
+{lean}`q`, if $`\|x^\star q x - p\| < 1` for some {lean}`x`, then some $`v` has $`v^\star v = p` and
+$`v v^\star \le q`. -/
 theorem exists_star_mul_self_eq_and_mul_star_self_le_of_norm_star_mul_mul_sub_lt_one {p q x : A}
     (hp : IsStarProjection p) (hq : IsStarProjection q) (hx : ‖star x * q * x - p‖ < 1) :
     ∃ v : A, star v * v = p ∧ v * star v ≤ q := by
@@ -77,8 +85,9 @@ theorem exists_star_mul_self_eq_and_mul_star_self_le_of_norm_star_mul_mul_sub_lt
   have hvv := (IsStarPartialIsometry.of_star_mul_self_eq hp hv₁).isStarProjection_mul_star_self
   rw [hvv.le_iff_mul_eq_right hq, ← mul_assoc, hqv]
 
-/-- **Cuntz subequivalence of projections is Murray–von Neumann subequivalence.** For
-projections `p` and `q`, `p ≼ q` iff some `v` has `v⋆v = p` and `vv⋆ ≤ q`. -/
+/-- *Cuntz subequivalence of projections is Murray–von Neumann subequivalence.* For projections
+{lean}`p` and {lean}`q`, $`p \preccurlyeq q` iff some $`v` has $`v^\star v = p` and
+$`v v^\star \le q`. -/
 theorem cuntzLE_iff_exists_star_mul_self_eq_and_mul_star_self_le {p q : A}
     (hp : IsStarProjection p) (hq : IsStarProjection q) :
     CuntzLE ⟨p, hp.nonneg⟩ ⟨q, hq.nonneg⟩ ↔ ∃ v : A, star v * v = p ∧ v * star v ≤ q := by
@@ -88,7 +97,8 @@ theorem cuntzLE_iff_exists_star_mul_self_eq_and_mul_star_self_le {p q : A}
   rw [dist_comm, dist_eq_norm] at hx
   exact exists_star_mul_self_eq_and_mul_star_self_le_of_norm_star_mul_mul_sub_lt_one hp hq hx
 
-/-- For projections, Cuntz subequivalence is attained: `p ≼ q` iff `p = x⋆ q x` for some `x`. -/
+/-- For projections, Cuntz subequivalence is attained: $`p \preccurlyeq q` iff $`p = x^\star q x`
+for some $`x`. -/
 theorem cuntzLE_iff_exists_star_mul_mul_eq {p q : A} (hp : IsStarProjection p)
     (hq : IsStarProjection q) :
     CuntzLE ⟨p, hp.nonneg⟩ ⟨q, hq.nonneg⟩ ↔ ∃ x : A, star x * q * x = p := by
@@ -98,7 +108,9 @@ theorem cuntzLE_iff_exists_star_mul_mul_eq {p q : A} (hp : IsStarProjection p)
   · convert cuntzLE_star_mul_mul x ⟨q, hq.nonneg⟩ using 2
     exact hx.symm
 
-/-- For projections, `p ≼ q` iff some compression `x⋆ q x` lies within distance `1` of `p`. -/
+/-- For projections, $`p \preccurlyeq q` iff some compression $`x^\star q x` lies within distance
+$`1` of {lean}`p`.
+-/
 theorem cuntzLE_iff_exists_norm_star_mul_mul_sub_lt_one {p q : A} (hp : IsStarProjection p)
     (hq : IsStarProjection q) :
     CuntzLE ⟨p, hp.nonneg⟩ ⟨q, hq.nonneg⟩ ↔ ∃ x : A, ‖star x * q * x - p‖ < 1 := by

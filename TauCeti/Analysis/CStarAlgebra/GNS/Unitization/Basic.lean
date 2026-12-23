@@ -11,25 +11,29 @@ public import TauCeti.Analysis.CStarAlgebra.State.Unitization
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import TauCeti.Algebra.Algebra.Unitization
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitization of the GNS representation
 
-For a positive functional `τ` on a possibly nonunital C⋆-algebra `A`, the classes of an
-increasing approximate unit of `A` converge to the class of the unit in the GNS space of the
-norm-preserving extension `τ.unitization`. The distance estimate gives this convergence using
-Mathlib's `PositiveContinuousLinearMap.tendsto_nhds_opNorm`, which supplies the scalar limit
-of `τ` on the approximate unit. Thus the classes from `A` are already dense there.
+For a positive functional $`\tau` on a possibly nonunital C⋆-algebra $`A`, the classes of an
+increasing approximate unit of $`A` converge to the class of the unit in the GNS space of the
+norm-preserving extension {name (full := PositiveContinuousLinearMap.unitization)}`unitization`
+of $`\tau`. The distance estimate gives this convergence using Mathlib's
+{name}`PositiveContinuousLinearMap.tendsto_nhds_opNorm`, which supplies the scalar limit of $`\tau`
+on the approximate unit. Thus the classes from $`A` are already dense there.
 
-The resulting unitary `PositiveContinuousLinearMap.gnsEquivUnitization` identifies the two
-GNS representations on `A`. Pulling the class of the unit back gives a cyclic vector for the
-original representation, realizing `τ` even when `A` has no unit. For a tracial functional
+The resulting unitary {forward}`PositiveContinuousLinearMap.gnsEquivUnitization` identifies the two
+GNS representations on $`A`. Pulling the class of the unit back gives a cyclic vector for the
+original representation, realizing $`\tau` even when $`A` has no unit. For a tracial functional
 this vector is also cyclic for the right action. The construction uses
-`PositiveLinearMap.gnsEquiv`, the uniqueness theorem for cyclic realizations.
+{name}`PositiveLinearMap.gnsEquiv`, the uniqueness theorem for cyclic realizations.
 
 ## References
 
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
 -/
 
 public section
@@ -85,7 +89,7 @@ def gnsEquivUnitization : τ.GNS ≃ₗᵢ[ℂ] τ.unitization.GNS :=
         (τ.tendsto_unitization_toGNS (CStarAlgebra.increasingApproximateUnit A)))
     (by simp)
 
-/-- The unitization unitary sends the class of `a` to the class of its inclusion. -/
+/-- The unitization unitary sends the class of {lean}`a` to the class of its inclusion. -/
 @[simp]
 theorem gnsEquivUnitization_apply_coe (a : A) :
     τ.gnsEquivUnitization (τ.toPreGNS a : τ.GNS) =
@@ -110,7 +114,8 @@ theorem gnsEquivUnitization_intertwines (a : A) (v : τ.GNS) :
       τ.unitization.gnsNonUnitalStarAlgHom a (τ.gnsEquivUnitization v) := by
   simp [gnsEquivUnitization]
 
-/-- The inverse unitization unitary sends the class of the inclusion of `a` to the class of `a`. -/
+/-- The inverse unitization unitary sends the class of the inclusion of {lean}`a` to the class of
+{lean}`a`. -/
 @[simp]
 theorem gnsEquivUnitization_symm_apply_coe (a : A) :
     τ.gnsEquivUnitization.symm
@@ -196,7 +201,7 @@ theorem tendsto_toGNS_gnsNonUnitalVector {l : Filter A} {C : ℝ}
   simpa only [gnsNonUnitalStarAlgHom_apply_gnsNonUnitalVector, ContinuousLinearMap.id_apply,
     ← PositiveLinearMap.toGNS_apply] using hstrong
 
-/-- Pairing the canonical vector with the class of `a` recovers the original functional. -/
+/-- Pairing the canonical vector with the class of {lean}`a` recovers the original functional. -/
 @[simp]
 theorem inner_gnsNonUnitalVector_coe (a : A) :
     ⟪τ.gnsNonUnitalVector, (τ.toPreGNS a : τ.GNS)⟫_ℂ = τ a := by

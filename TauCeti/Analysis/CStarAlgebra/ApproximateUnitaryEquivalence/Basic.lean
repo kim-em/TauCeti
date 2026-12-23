@@ -11,6 +11,8 @@ import TauCeti.Algebra.Star.MonoidHom
 import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.Normed.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Approximate unitary equivalence in a unital target
 
@@ -18,14 +20,15 @@ Two possibly nonunital star homomorphisms into a unital C⋆-algebra are approxi
 unitarily equivalent when conjugation by target unitaries approximates one by the other
 on every finite set. This file proves the equivalence-relation laws and compatibility
 with composition: precomposition preserves the relation unconditionally, and postcomposition by any
-possibly nonunital map `ρ` between unital C⋆-algebras (`postcomp`) pushes unitaries along the
-corner-unitized `⋆`-monoid homomorphism `ρ u + (1 - ρ 1)`. The relation preserves pointwise
-norms, hence injectivity, as well as the condition of mapping an idempotent (in particular, a
-source unit) to the target unit; consequently, approximate unitary equivalence of `ψ ∘ φ` with
-`id` forces `ψ` to be unital.
+possibly nonunital map $`\rho` between unital C⋆-algebras
+({forward (full := TauCeti.ApproximatelyUnitarilyEquivalent.postcomp)}`postcomp`) pushes unitaries
+along the corner-unitized $`\star`-monoid homomorphism $`u \mapsto \rho u + (1 - \rho 1)`.
+The relation preserves pointwise norms, hence injectivity, as well as the condition of mapping an
+idempotent (in particular, a source unit) to the target unit; consequently, approximate unitary
+equivalence of $`\psi \circ \varphi` with $`\mathrm{id}` forces $`\psi` to be unital.
 
-The convention is that of Kirchberg–Phillips, *Embedding of exact C*-algebras in the
-Cuntz algebra O₂*, Definition 0.5, extended to possibly nonunital source maps.
+The convention is that of Kirchberg–Phillips, _Embedding of exact C⋆-algebras in the
+Cuntz algebra O₂_, Definition 0.5, extended to possibly nonunital source maps.
 This is the target-unitary relation, not the multiplier- or unitization-unitary relation.
 -/
 
@@ -82,7 +85,7 @@ theorem symm (h : ApproximatelyUnitarilyEquivalent φ ψ) :
       Unitary.conjStarAlgAut_apply, norm_sub_rev] using hn
   simpa only [Unitary.coe_star, star_star] using heq.trans_lt (hu a ha)
 
-/-- Postcomposing with the inner `⋆`-automorphism of a target unitary gives an approximately
+/-- Postcomposing with the inner $`\star`-automorphism of a target unitary gives an approximately
 unitarily equivalent map. -/
 theorem conjStarAlgAut_comp (u : unitary B) (φ : A →⋆ₙₐ[ℂ] B) :
     ApproximatelyUnitarilyEquivalent
@@ -124,9 +127,9 @@ theorem precomp [NonUnitalCStarAlgebra C] (h : ApproximatelyUnitarilyEquivalent 
   obtain ⟨u, hu⟩ := h (F.image ρ) ε hε
   exact ⟨u, fun a ha ↦ hu (ρ a) (Finset.mem_image.mpr ⟨a, ha, rfl⟩)⟩
 
-/-- Postcomposition with a possibly nonunital `⋆`-homomorphism between unital C⋆-algebras preserves
-approximate unitary equivalence, implemented by pushing unitaries along
-`NonUnitalStarAlgHom.unitizeStarMonoidHom` (`u ↦ ρ u + (1 - ρ 1)`). -/
+/-- Postcomposition with a possibly nonunital $`\star`-homomorphism between unital C⋆-algebras
+preserves approximate unitary equivalence, implemented by pushing unitaries along
+{name}`NonUnitalStarAlgHom.unitizeStarMonoidHom` ($`u \mapsto \rho u + (1 - \rho 1)`). -/
 theorem postcomp [CStarAlgebra C] (h : ApproximatelyUnitarilyEquivalent φ ψ)
     (ρ : B →⋆ₙₐ[ℂ] C) : ApproximatelyUnitarilyEquivalent (ρ.comp φ) (ρ.comp ψ) := by
   intro F ε hε
@@ -136,8 +139,9 @@ theorem postcomp [CStarAlgebra C] (h : ApproximatelyUnitarilyEquivalent φ ψ)
     ρ.unitizeStarMonoidHom_mul_apply_mul_star, ← map_sub]
   exact (NonUnitalStarAlgHom.norm_apply_le ρ _).trans_lt (hu a ha)
 
-/-- Postcomposition along a factorization `ρ ∘ ι = κ` carries approximate unitary equivalence of
-the composites with `ι` to approximate unitary equivalence of the composites with `κ`. -/
+/-- Postcomposition along a factorization $`\rho \circ \iota = \kappa` carries approximate unitary
+equivalence of the composites with {lean}`ι` to approximate unitary equivalence of the composites
+with {lean}`κ`. -/
 theorem postcomp_of_comp_eq [CStarAlgebra C] {D : Type*} [NonUnitalCStarAlgebra D]
     {φ ψ : A →⋆ₙₐ[ℂ] D} {ι : D →⋆ₙₐ[ℂ] B} {κ : D →⋆ₙₐ[ℂ] C}
     (h : ApproximatelyUnitarilyEquivalent (ι.comp φ) (ι.comp ψ)) (ρ : B →⋆ₙₐ[ℂ] C)
@@ -146,8 +150,9 @@ theorem postcomp_of_comp_eq [CStarAlgebra C] {D : Type*} [NonUnitalCStarAlgebra 
   subst hρ
   simpa only [NonUnitalStarAlgHom.comp_assoc] using h.postcomp ρ
 
-/-- Given `g ∘ f ≈_u h` and a unitary `w` of the intermediate algebra, any finite subset admits a
-target unitary `u` conjugating `g ∘ conj_w ∘ f` within `ε` of `h`. -/
+/-- Given $`g \circ f \approx_u h` and a unitary {lean}`w` of the intermediate algebra, any finite
+subset admits a target unitary $`u` conjugating $`g \circ \operatorname{conj}_w \circ f` within
+{lean}`ε` of {lean}`h`. -/
 theorem exists_norm_conjStarAlgAut_comp_sub_lt {X Y Z : Type*} [NonUnitalCStarAlgebra X]
     [CStarAlgebra Y] [CStarAlgebra Z] {f : X →⋆ₙₐ[ℂ] Y} {g : Y →⋆ₙₐ[ℂ] Z} {h : X →⋆ₙₐ[ℂ] Z}
     (hgf : ApproximatelyUnitarilyEquivalent (g.comp f) h)
@@ -181,8 +186,8 @@ theorem injective_iff (h : ApproximatelyUnitarilyEquivalent φ ψ) :
   exact forall_congr' fun a ↦ by rw [← norm_eq_zero (a := φ a),
     ← norm_eq_zero (a := ψ a), h.norm_eq]
 
-/-- Approximate unitary equivalence preserves whether an idempotent is sent to `1`, since any
-idempotent within norm distance `1` of `1` equals `1`. -/
+/-- Approximate unitary equivalence preserves whether an idempotent is sent to $`1`, since any
+idempotent within norm distance $`1` of $`1` equals $`1`. -/
 theorem map_eq_one_iff_of_isIdempotentElem (h : ApproximatelyUnitarilyEquivalent φ ψ) {e : A}
     (he : IsIdempotentElem e) : φ e = 1 ↔ ψ e = 1 := by
   have himp {φ ψ : A →⋆ₙₐ[ℂ] B} (h : ApproximatelyUnitarilyEquivalent φ ψ) (hφ : φ e = 1) :
@@ -194,14 +199,14 @@ theorem map_eq_one_iff_of_isIdempotentElem (h : ApproximatelyUnitarilyEquivalent
   exact ⟨himp h, himp h.symm⟩
 
 /-- For a unital source, approximately unitarily equivalent maps are unital together: the
-image of the unit is a projection, and a projection within distance less than `1` of the unit
+image of the unit is a projection, and a projection within distance less than $`1` of the unit
 is the unit. -/
 theorem map_one_eq_one_iff {D : Type*} [CStarAlgebra D] {f g : D →⋆ₙₐ[ℂ] B}
     (h : ApproximatelyUnitarilyEquivalent f g) : f 1 = 1 ↔ g 1 = 1 :=
   h.map_eq_one_iff_of_isIdempotentElem .one
 
-/-- If `ψ ∘ φ` is approximately unitarily equivalent to a map `χ` sending `1` to `1` between unital
-C⋆-algebras, then `ψ` maps `1` to `1`. -/
+/-- If $`\psi \circ \varphi` is approximately unitarily equivalent to a map {lean}`χ` sending $`1`
+to $`1` between unital C⋆-algebras, then {lean}`ψ` maps $`1` to $`1`. -/
 theorem map_one_of_comp_of_map_one {D E F : Type*} [CStarAlgebra D] [CStarAlgebra E]
     [CStarAlgebra F] {φ : D →⋆ₙₐ[ℂ] E} {ψ : E →⋆ₙₐ[ℂ] F} {χ : D →⋆ₙₐ[ℂ] F}
     (h : ApproximatelyUnitarilyEquivalent (ψ.comp φ) χ) (hχ : χ 1 = 1) : ψ 1 = 1 := by
@@ -213,8 +218,8 @@ theorem map_one_of_comp_of_map_one {D E F : Type*} [CStarAlgebra D] [CStarAlgebr
     _ = ψ (φ 1) := by rw [one_mul]
     _ = 1 := h1
 
-/-- If `g ∘ f` is approximately unitarily equivalent to the identity of a unital C⋆-algebra,
-then `g` is unital. -/
+/-- If $`g \circ f` is approximately unitarily equivalent to the identity of a unital C⋆-algebra,
+then {lean}`g` is unital. -/
 theorem map_one_of_comp {D : Type*} [CStarAlgebra D] {f : D →⋆ₙₐ[ℂ] B} {g : B →⋆ₙₐ[ℂ] D}
     (h : ApproximatelyUnitarilyEquivalent (g.comp f) (NonUnitalStarAlgHom.id ℂ D)) :
     g 1 = 1 :=
@@ -230,9 +235,9 @@ private theorem symm_comp_of_comp {D E : Type*} [CStarAlgebra D] [CStarAlgebra E
     simp
   simpa only [hcomp] using h'
 
-/-- If a `⋆`-isomorphism `θ : D ≃⋆ₐ[ℂ] E` between unital C⋆-algebras is approximately unitarily
-equivalent to `φ` and `φ ∘ ψ` is approximately unitarily equivalent to `id`, then `θ.symm` is
-approximately unitarily equivalent to `ψ`. -/
+/-- If a $`\star`-isomorphism {lean}`θ : D ≃⋆ₐ[ℂ] E` between unital C⋆-algebras is approximately
+unitarily equivalent to {lean}`φ` and $`\varphi \circ \psi` is approximately unitarily equivalent to
+{name}`id`, then {lean}`θ.symm` is approximately unitarily equivalent to {lean}`ψ`. -/
 theorem symm_of_comp_id {D E : Type*} [CStarAlgebra D] [CStarAlgebra E]
     {θ : D ≃⋆ₐ[ℂ] E} {φ : D →⋆ₙₐ[ℂ] E} {ψ : E →⋆ₙₐ[ℂ] D}
     (hθ : ApproximatelyUnitarilyEquivalent θ.toNonUnitalStarAlgHom φ)
@@ -247,8 +252,8 @@ end TauCeti
 
 namespace StarAlgEquiv
 
-/-- Postcomposing by `θ.symm` moves a `⋆`-isomorphism `θ : D ≃⋆ₐ[ℂ] E` between unital C⋆-algebras
-across approximate unitary equivalence. -/
+/-- Postcomposing by {lean}`θ.symm` moves a $`\star`-isomorphism {lean}`θ : D ≃⋆ₐ[ℂ] E` between
+unital C⋆-algebras across approximate unitary equivalence. -/
 theorem approximatelyUnitarilyEquivalent_symm_comp_iff {A D E : Type*}
     [NonUnitalCStarAlgebra A] [CStarAlgebra D] [CStarAlgebra E]
     (θ : D ≃⋆ₐ[ℂ] E) {ξ : A →⋆ₙₐ[ℂ] D} {η : A →⋆ₙₐ[ℂ] E} :

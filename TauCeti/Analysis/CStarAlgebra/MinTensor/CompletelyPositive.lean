@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Product
 public import TauCeti.Analysis.CStarAlgebra.Stinespring.Basic
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring completely positive maps on the minimal tensor product
@@ -19,7 +22,7 @@ linear map `TauCeti.MinTensorProduct.rTensorCP φ : A ⊗min B → A' ⊗min B` 
 The same holds for `id ⊗ ψ` (`TauCeti.MinTensorProduct.lTensorCP`) and for `φ ⊗ ψ`, with the
 product bound `‖φ ⊗ ψ‖ ≤ ‖φ‖ ‖ψ‖` (`TauCeti.MinTensorProduct.mapCP`).
 
-**Proof.** Represent `A'` and `B` faithfully, by `ι : A' → B(H)` and `ρ : B → B(F)`, so that the
+*Proof.* Represent `A'` and `B` faithfully, by `ι : A' → B(H)` and `ρ : B → B(F)`, so that the
 minimal norm on `A' ⊗[ℂ] B` is the spatial norm of `ι ⊗ ρ`. Stinespring's theorem writes the
 completely positive map `ι ∘ φ : A → B(H)` as `V† π(·) V` with `π : A → B(K)` a representation and
 `‖V‖² = ‖ι ∘ φ‖`. Then `(ι ∘ φ) ⊗ ρ = (V ⊗ 1)† (π ⊗ ρ)(·) (V ⊗ 1)` on `A ⊗[ℂ] B`
@@ -43,7 +46,7 @@ minimal norm dominates every spatial norm.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C_-Algebras and von Neumann Algebras*,
   II.9.7.2–II.9.7.3.
 -/
 
@@ -65,8 +68,8 @@ variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- If `φ a = V† π(a) V` for a representation `π : A → B(K)` and `V : H → K`, then for every
-representation `ρ : B → B(F)` the spatial operator of `(φ ⊗ ρ) x` is
+/-- If `φ a = V† π(a) V` for a representation $`\pi : A \to B(K)` and $`V : H \to K`, then for every
+representation $`\rho : B \to B(F)` the spatial operator of $`(\varphi \otimes \rho) x` is
 `(V ⊗ 1)† (π ⊗ ρ)(x) (V ⊗ 1)`. -/
 theorem spatialTensorLinearMap_map_eq_adjoint_comp {φ : A →ₗ[ℂ] (H →L[ℂ] H)}
     {π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)} {V : H →L[ℂ] K} (hφ : ∀ a, φ a = V.adjoint ∘L π a ∘L V)
@@ -82,8 +85,8 @@ theorem spatialTensorLinearMap_map_eq_adjoint_comp {φ : A →ₗ[ℂ] (H →L[�
     simp [spatialTensorLinearMap_tmul, adjoint_mapLCompletion, ← mapLCompletion_comp, hφ,
       ContinuousLinearMap.adjoint_id]
 
-/-- For a completely positive map `φ : A → B(H)` and a representation `ρ : B → B(F)`, the spatial
-operator of `(φ ⊗ ρ) x` has norm at most `‖φ‖ ‖x‖_min`. -/
+/-- For a completely positive map $`\varphi : A \to B(H)` and a representation $`\rho : B \to B(F)`,
+the spatial operator of $`(\varphi \otimes \rho) x` has norm at most `‖φ‖ ‖x‖_min`. -/
 theorem norm_spatialTensorLinearMap_map_le_mul_minTensorNorm [PartialOrder A]
     [StarOrderedRing A] (φ : A →CP (H →L[ℂ] H)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)) (x : A ⊗[ℂ] B) :
     ‖spatialTensorLinearMap ℂ H F H F
@@ -119,8 +122,8 @@ variable {A A' B B' : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra A'
   [StarOrderedRing B']
 
 omit [PartialOrder B] [StarOrderedRing B] in
-/-- **Completely positive maps tensor boundedly on the minimal norm**: for a completely positive
-`φ : A → A'`, `‖(φ ⊗ id) x‖_min ≤ ‖φ‖ ‖x‖_min`. -/
+/-- *Completely positive maps tensor boundedly on the minimal norm*: for a completely positive
+$`\varphi : A \to A'`, `‖(φ ⊗ id) x‖_min ≤ ‖φ‖ ‖x‖_min`. -/
 theorem minTensorNorm_rTensor_le (φ : A →CP A') (x : A ⊗[ℂ] B) :
     minTensorNorm A' B (φ.toLinearMap.rTensor B x) ≤
       ‖φ.toContinuousLinearMap‖ * minTensorNorm A B x := by
@@ -141,14 +144,14 @@ theorem minTensorNorm_rTensor_le (φ : A →CP A') (x : A ⊗[ℂ] B) :
     (mul_le_mul_of_nonneg_right hψ (minTensorNorm_nonneg x))
 
 omit [PartialOrder A] [StarOrderedRing A] [PartialOrder A'] [StarOrderedRing A'] in
-/-- For a completely positive `ψ : B → B'`, `‖(id ⊗ ψ) x‖_min ≤ ‖ψ‖ ‖x‖_min`. -/
+/-- For a completely positive $`\psi : B \to B'`, `‖(id ⊗ ψ) x‖_min ≤ ‖ψ‖ ‖x‖_min`. -/
 theorem minTensorNorm_lTensor_le (ψ : B →CP B') (x : A ⊗[ℂ] B) :
     minTensorNorm A B' (ψ.toLinearMap.lTensor A x) ≤
       ‖ψ.toContinuousLinearMap‖ * minTensorNorm A B x := by
   rw [← minTensorNorm_comm, ← minTensorNorm_comm x, ← LinearMap.rTensor_comm]
   exact minTensorNorm_rTensor_le ψ _
 
-/-- **Product bound**: for completely positive `φ : A → A'` and `ψ : B → B'`,
+/-- *Product bound*: for completely positive $`\varphi : A \to A'` and $`\psi : B \to B'`,
 `‖(φ ⊗ ψ) x‖_min ≤ ‖φ‖ ‖ψ‖ ‖x‖_min`. -/
 theorem minTensorNorm_map_le (φ : A →CP A') (ψ : B →CP B') (x : A ⊗[ℂ] B) :
     minTensorNorm A' B' (TensorProduct.map φ.toLinearMap ψ.toLinearMap x) ≤
@@ -175,9 +178,10 @@ variable [PartialOrder A] [StarOrderedRing A] [PartialOrder A'] [StarOrderedRing
   [PartialOrder A''] [StarOrderedRing A'']
 
 variable (B) in
-/-- **`φ ⊗ id` on the minimal tensor product**: a completely positive `φ : A → A'` gives the
-bounded linear map `MinTensorProduct A B → MinTensorProduct A' B` extending `φ ⊗ id`, of norm at
-most `‖φ‖` (`TauCeti.MinTensorProduct.norm_rTensorCP_le`). -/
+/-- *$`\varphi \otimes id` on the minimal tensor product*: a completely positive
+$`\varphi : A \to A'` gives the bounded linear map
+{lean}`MinTensorProduct A B → MinTensorProduct A' B` extending $`\varphi \otimes id`, of norm at
+most $`\|\varphi\|` ({forward}`TauCeti.MinTensorProduct.norm_rTensorCP_le`). -/
 def rTensorCP (φ : A →CP A') : MinTensorProduct A B →L[ℂ] MinTensorProduct A' B :=
   extendLinear _
     ((LinearMap.ofClass (of (minCStarTensorNorm A' B))).comp (φ.toLinearMap.rTensor B))
@@ -199,7 +203,7 @@ theorem rTensorCP_of_tmul (φ : A →CP A') (a : A) (b : B) :
       of (minCStarTensorNorm A' B) (φ a ⊗ₜ b) := by
   simp
 
-/-- `‖φ ⊗ id‖ ≤ ‖φ‖` on the minimal tensor product. -/
+/-- $`\|\varphi \otimes id\| \le \|\varphi\|` on the minimal tensor product. -/
 theorem norm_rTensorCP_le (φ : A →CP A') :
     ‖rTensorCP B φ‖ ≤ ‖φ.toContinuousLinearMap‖ :=
   norm_extendLinear_le (norm_nonneg _) (norm_of_rTensor_le φ)
@@ -249,8 +253,8 @@ theorem tendsto_rTensorCP_apply {ι : Type*} {l : Filter ι} {φ : ι → A →C
   | add z₁ z₂ h₁ h₂ =>
     simpa only [map_add] using h₁.add h₂
 
-/-- On a star homomorphism, viewed as a completely positive map, `rTensorCP` is the minimal
-tensor product map `π ⊗ id`. -/
+/-- On a star homomorphism, viewed as a completely positive map, {name}`rTensorCP` is the minimal
+tensor product map $`\pi \otimes id`. -/
 @[simp]
 theorem rTensorCP_toCompletelyPositiveLinearMap_apply (π : A →⋆ₙₐ[ℂ] A')
     (x : MinTensorProduct A B) :
@@ -269,9 +273,10 @@ variable [PartialOrder B] [StarOrderedRing B] [PartialOrder B'] [StarOrderedRing
   [PartialOrder B''] [StarOrderedRing B'']
 
 variable (A) in
-/-- **`id ⊗ ψ` on the minimal tensor product**: a completely positive `ψ : B → B'` gives the
-bounded linear map `MinTensorProduct A B → MinTensorProduct A B'` extending `id ⊗ ψ`, of norm at
-most `‖ψ‖` (`TauCeti.MinTensorProduct.norm_lTensorCP_le`). -/
+/-- *$`id \otimes \psi` on the minimal tensor product*: a completely positive $`\psi : B \to B'`
+gives the bounded linear map {lean}`MinTensorProduct A B → MinTensorProduct A B'` extending
+$`id \otimes \psi`, of norm at most $`\|\psi\|`
+({forward}`TauCeti.MinTensorProduct.norm_lTensorCP_le`). -/
 def lTensorCP (ψ : B →CP B') : MinTensorProduct A B →L[ℂ] MinTensorProduct A B' :=
   extendLinear _
     ((LinearMap.ofClass (of (minCStarTensorNorm A B'))).comp (ψ.toLinearMap.lTensor A))
@@ -293,7 +298,7 @@ theorem lTensorCP_of_tmul (ψ : B →CP B') (a : A) (b : B) :
       of (minCStarTensorNorm A B') (a ⊗ₜ ψ b) := by
   simp
 
-/-- `‖id ⊗ ψ‖ ≤ ‖ψ‖` on the minimal tensor product. -/
+/-- $`\|id \otimes \psi\| \le \|\psi\|` on the minimal tensor product. -/
 theorem norm_lTensorCP_le (ψ : B →CP B') :
     ‖lTensorCP A ψ‖ ≤ ‖ψ.toContinuousLinearMap‖ :=
   norm_extendLinear_le (norm_nonneg _) (norm_of_lTensor_le ψ)
@@ -314,9 +319,10 @@ variable [PartialOrder A] [StarOrderedRing A] [PartialOrder A'] [StarOrderedRing
   [PartialOrder B] [StarOrderedRing B] [PartialOrder B'] [StarOrderedRing B']
   [PartialOrder A''] [StarOrderedRing A''] [PartialOrder B''] [StarOrderedRing B'']
 
-/-- **`φ ⊗ ψ` on the minimal tensor product**: completely positive `φ : A → A'` and
-`ψ : B → B'` give the bounded linear map `MinTensorProduct A B → MinTensorProduct A' B'`
-extending `φ ⊗ ψ`, of norm at most `‖φ‖ ‖ψ‖` (`TauCeti.MinTensorProduct.norm_mapCP_le`). -/
+/-- *$`\varphi \otimes \psi` on the minimal tensor product*: completely positive
+$`\varphi : A \to A'` and $`\psi : B \to B'` give the bounded linear map
+{lean}`MinTensorProduct A B → MinTensorProduct A' B'` extending $`\varphi \otimes \psi`, of norm at
+most $`\|\varphi\| \|\psi\|` ({forward}`TauCeti.MinTensorProduct.norm_mapCP_le`). -/
 def mapCP (φ : A →CP A') (ψ : B →CP B') : MinTensorProduct A B →L[ℂ] MinTensorProduct A' B' :=
   extendLinear _
     ((LinearMap.ofClass (of (minCStarTensorNorm A' B'))).comp
@@ -339,12 +345,13 @@ theorem mapCP_of_tmul (φ : A →CP A') (ψ : B →CP B') (a : A) (b : B) :
       of (minCStarTensorNorm A' B') (φ a ⊗ₜ ψ b) := by
   simp
 
-/-- `‖φ ⊗ ψ‖ ≤ ‖φ‖ ‖ψ‖` on the minimal tensor product. -/
+/-- $`\|\varphi \otimes \psi\| \le \|\varphi\| \|\psi\|` on the minimal tensor product. -/
 theorem norm_mapCP_le (φ : A →CP A') (ψ : B →CP B') :
     ‖mapCP φ ψ‖ ≤ ‖φ.toContinuousLinearMap‖ * ‖ψ.toContinuousLinearMap‖ :=
   norm_extendLinear_le (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (norm_of_map_le φ ψ)
 
-/-- `φ ⊗ ψ = (φ ⊗ id) ∘ (id ⊗ ψ)` on the minimal tensor product. -/
+/-- $`\varphi \otimes \psi = (\varphi \otimes id) \circ (id \otimes \psi)` on the minimal tensor
+product. -/
 theorem mapCP_eq_rTensorCP_comp_lTensorCP (φ : A →CP A') (ψ : B →CP B') :
     mapCP φ ψ = rTensorCP B' φ ∘L lTensorCP A ψ :=
   continuousLinearMap_ext fun a b ↦ by simp
@@ -357,7 +364,7 @@ theorem mapCP_comp (φ' : A' →CP A'') (ψ' : B' →CP B'') (φ : A →CP A') (
     mapCP (φ'.comp φ) (ψ'.comp ψ) = mapCP φ' ψ' ∘L mapCP φ ψ :=
   continuousLinearMap_ext fun a b ↦ by simp
 
-/-- For a star homomorphism, `φ ⊗ ψ` is `TauCeti.MinTensorProduct.map`. -/
+/-- For a star homomorphism, $`\varphi \otimes \psi` is {name}`TauCeti.MinTensorProduct.map`. -/
 @[simp]
 theorem mapCP_toCompletelyPositiveLinearMap_apply (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B')
     (u : MinTensorProduct A B) :

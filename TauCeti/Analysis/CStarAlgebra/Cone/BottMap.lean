@@ -11,62 +11,69 @@ public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
 public import TauCeti.Analysis.Normed.Algebra.Exponential.BottLoop
 import TauCeti.Analysis.CStarAlgebra.Projection.Perturbation
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The positive Bott map `K₀(A) → K₁(SA)`
+# The positive Bott map $`K_0(A) \to K_1(SA)`
 
-For a C⋆-algebra `A`, possibly without unit, with forced unitization `A⁺` and suspension
-`SA = C₀((0, 1), A)` (`TauCeti.CStarSuspension A`), the **positive Bott map**
-`b_A : K₀(A) → K₁(SA)` (`TauCeti.UnitizationKZero.bott`) is defined on unitization
+For a C⋆-algebra $`A`, possibly without unit, with forced unitization $`A^+` and suspension
+$`SA = C_0((0, 1), A)` ({name}`TauCeti.CStarSuspension` of $`A`), the *positive Bott map*
+$`b_A : K_0(A) \to K_1(SA)` ({forward}`TauCeti.UnitizationKZero.bott`) is defined on unitization
 representatives through the loops
 
-`f_e(t) = exp(2πit) e + (1 - e)`, `b_A([e] - [p]) = [f_e f_p⁻¹]`,
+$`f_e(t) = \exp(2\pi i t) e + (1 - e)`, $`b_A([e] - [p]) = [f_e f_p^{-1}]`,
 
-for a matrix projection `e` over `A⁺` with scalar part `p`. Here `f_e(t)` is unitary, equal to `1`
-at `t = 0` and `t = 1`, and `f_e f_p⁻¹ = f_e f_p⋆` has scalar part `1`, so it is an invertible
-matrix over `(SA)⁺`.
+for a matrix projection $`e` over $`A^+` with scalar part $`p`. Here $`f_e(t)` is unitary, equal to
+$`1` at $`t = 0` and $`t = 1`, and $`f_e f_p^{-1} = f_e f_p^{\star}` has scalar part $`1`, so it is
+an invertible matrix over $`(SA)^+`.
 
-The loop `f_e f_p⋆` over `(SA)⁺` is the **Bott loop** `Matrix.suspensionBottLoop e`, the matrix
-`1 + x` whose components `x` in `SA` are `t ↦ (f_e(t) f_p(t)⋆ - 1)` read in `A`. Its value at
-`t ∈ (0, 1)` is `f_e(t) f_p(-t) = f_e(t) f_p(t)⋆` (`IsStarProjection.suspensionBottLoop_map_eval`),
-where `f_e = TauCeti.bottLoop e` is the positive Bott loop of `e` in the algebra `Mₙ(A⁺)` and
-`p` is the image of `e` under the scalar part `Unitization.starMap 0`. It is unitary
-(`IsStarProjection.suspensionBottLoop_mem_unitary`), depends continuously on `e`
-(`Matrix.continuous_suspensionBottLoop`), is compatible with block sums, relabelling and star
-homomorphisms, and is the identity for scalar projections
-(`IsStarProjection.suspensionBottLoop_map_algebraMap`).
+The loop $`f_e f_p^{\star}` over $`(SA)^+` is the *Bott loop* {forward}`Matrix.suspensionBottLoop`
+of $`e`, the matrix $`1 + x` whose components $`x` in $`SA` are
+$`t \mapsto (f_e(t) f_p(t)^{\star} - 1)` read in $`A`. Its value at $`t \in (0, 1)` is
+$`f_e(t) f_p(-t) = f_e(t) f_p(t)^{\star}` ({forward}`IsStarProjection.suspensionBottLoop_map_eval`),
+where $`f_e` ({name}`TauCeti.bottLoop` of $`e`) is the positive Bott loop of $`e` in the algebra
+$`M_n(A^+)` and $`p` is the image of $`e` under the scalar part {name}`Unitization.starMap` applied
+to $`0`. It is unitary ({forward}`IsStarProjection.suspensionBottLoop_mem_unitary`), depends
+continuously on $`e` ({forward}`Matrix.continuous_suspensionBottLoop`), is compatible with block
+sums, relabelling and star homomorphisms, and is the identity for scalar projections
+({forward}`IsStarProjection.suspensionBottLoop_map_algebraMap`).
 
-The class of the Bott loop of `e` in `π₀GL_∞((SA)⁺)` depends only on the Murray–von Neumann class of
-`e`: equivalent projections become homotopic after stabilization
-(`Matrix.IsMurrayVonNeumannEquivalent.exists_path_fromBlocks`), and a path of projections gives a
-path of Bott loops. Block sums go to products, so the class is additive and induces a homomorphism
-on `K₀(A⁺)` (`TauCeti.ProjectionKZero.bott`), which vanishes on scalar classes. Restricted to
-`K₀(A) ⊆ K₀(A⁺)` and read in `K₁(SA) = π₀GL_∞((SA)⁺)` it is `b_A`. It is natural for star
-homomorphisms: `b_B ∘ φ_* = (Sφ)_* ∘ b_A` (`TauCeti.UnitizationKZero.bott_comp_map`).
+The class of the Bott loop of $`e` in $`\pi_0 \mathrm{GL}_\infty((SA)^+)` depends only on the
+Murray–von Neumann class of $`e`: equivalent projections become homotopic after stabilization
+({name}`Matrix.IsMurrayVonNeumannEquivalent.exists_path_fromBlocks`), and a path of projections
+gives a path of Bott loops. Block sums go to products, so the class is additive and induces a
+homomorphism on $`K_0(A^+)` ({forward}`TauCeti.ProjectionKZero.bott`), which vanishes on scalar
+classes. Restricted to $`K_0(A) \subseteq K_0(A^+)` and read in
+$`K_1(SA) = \pi_0 \mathrm{GL}_\infty((SA)^+)` it is $`b_A`. It is natural for star homomorphisms:
+$`b_B \circ \varphi_* = (S\varphi)_* \circ b_A` ({forward}`TauCeti.UnitizationKZero.bott_comp_map`).
 
 ## Main definitions
 
-* `Matrix.suspensionBottLoop`: the Bott loop `f_e f_p⋆` of a matrix over `A⁺`, as a matrix over
-  `(SA)⁺`.
-* `TauCeti.ProjectionKZero.bott`: the positive Bott map on `K₀(A⁺)`.
-* `TauCeti.UnitizationKZero.bott`: the positive Bott map `b_A : K₀(A) → K₁(SA)`.
+* {forward}`Matrix.suspensionBottLoop`: the Bott loop $`f_e f_p^{\star}` of a matrix over $`A^+`, as
+  a matrix over $`(SA)^+`.
+* {forward}`TauCeti.ProjectionKZero.bott`: the positive Bott map on $`K_0(A^+)`.
+* {forward}`TauCeti.UnitizationKZero.bott`: the positive Bott map $`b_A : K_0(A) \to K_1(SA)`.
 
 ## Main statements
 
-* `IsStarProjection.suspensionBottLoop_map_eval`,
-  `IsStarProjection.suspensionBottLoop_mem_unitary`: the values of the Bott loop of a projection,
-  and its unitarity.
-* `TauCeti.ProjectionKZero.bott_of_mk`, `TauCeti.UnitizationKZero.coe_toMul_bott_of_coe_eq_sub`:
-  the Bott map on representatives.
-* `TauCeti.ProjectionKZero.bott_comp_inl`: the Bott map vanishes on `K₀(ℂ) ⊆ K₀(A⁺)`.
-* `TauCeti.ProjectionKZero.bott_comp_map`, `TauCeti.UnitizationKZero.bott_comp_map`: naturality.
+* {forward}`IsStarProjection.suspensionBottLoop_map_eval`,
+  {forward}`IsStarProjection.suspensionBottLoop_mem_unitary`: the values of the Bott loop of a
+  projection, and its unitarity.
+* {forward}`TauCeti.ProjectionKZero.bott_of_mk`,
+  {forward}`TauCeti.UnitizationKZero.coe_toMul_bott_of_coe_eq_sub`: the Bott map on representatives.
+* {forward}`TauCeti.ProjectionKZero.bott_comp_inl`: the Bott map vanishes on
+  $`K_0(\mathbb{C}) \subseteq K_0(A^+)`.
+* {forward}`TauCeti.ProjectionKZero.bott_comp_map`,
+  {forward}`TauCeti.UnitizationKZero.bott_comp_map`: naturality.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*, London
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_, London
   Mathematical Society Student Texts 49, Cambridge University Press (2000), Section 11.1 (the
   Bott map).
-* B. Blackadar, *K-Theory for Operator Algebras*, second edition, Mathematical Sciences Research
+* B. Blackadar, _K-Theory for Operator Algebras_, second edition, Mathematical Sciences Research
   Institute Publications 5, Cambridge University Press (1998), Definition 9.1.1.
 -/
 
@@ -80,8 +87,8 @@ namespace TauCeti
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The pointwise loop `t ↦ f_x(t) f_{s(x)}(-t)`, where `f_y = TauCeti.bottLoop y` is the positive
-Bott loop and `s(x)` is the scalar part of `x`. -/
+/-- The pointwise loop $`t \mapsto f_x(t) f_{s(x)}(-t)`, where $`f_y` ({name}`TauCeti.bottLoop` of
+$`y`) is the positive Bott loop and $`s(x)` is the scalar part of {lean}`x`. -/
 private def loopAt (x : Matrix n n (Unitization ℂ A)) (t : ℝ) : Matrix n n (Unitization ℂ A) :=
   bottLoop x t * bottLoop (x.map (Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A))) (-t)
 
@@ -156,7 +163,7 @@ private theorem continuous_loopEntryI (x : Matrix n n (Unitization ℂ A)) (i j 
   have h' := (continuous_loopAt_apply (A := A) i j).comp h
   exact h'
 
-/-- The component in `A` of the entry `(i, j)` of the loop, on `[0, 1]`. -/
+/-- The component in {lean}`A` of the entry $`(i, j)` of the loop, on $`[0, 1]`. -/
 private def loopEntryI (x : Matrix n n (Unitization ℂ A)) (i j : n) : C(I, A) :=
   ⟨fun t : I ↦ (loopAt x t i j).snd, continuous_loopEntryI x i j⟩
 
@@ -168,7 +175,8 @@ private theorem loopEntryI_one (x : Matrix n n (Unitization ℂ A)) (i j : n) :
     loopEntryI x i j 1 = 0 :=
   loopAt_snd_eq_zero (loopAt_one x) i j
 
-/-- The component in `A` of the entry `(i, j)` of the loop, as an element of the suspension. -/
+/-- The component in {lean}`A` of the entry $`(i, j)` of the loop, as an element of the suspension.
+-/
 private def loopEntry (x : Matrix n n (Unitization ℂ A)) (i j : n) : CStarSuspension A :=
   CStarSuspension.ofUnitIntervalMap (loopEntryI x i j) (loopEntryI_zero x i j)
     (loopEntryI_one x i j)
@@ -212,10 +220,11 @@ open TauCeti
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The Bott loop** of a square matrix `x` over `A⁺`: the matrix over `(SA)⁺` whose value at
-`t ∈ (0, 1)` is `f_x(t) f_p(t)⋆` when `x` is a projection with scalar part `p`, where
-`f_y(t) = exp(2πit) y + (1 - y)` (`IsStarProjection.suspensionBottLoop_map_eval`). It is the
-identity matrix plus the matrix over `SA` of the components in `A` of `t ↦ f_x(t) f_p(t)⋆`. -/
+/-- *The Bott loop* of a square matrix {lean}`x` over $`A^+`: the matrix over $`(SA)^+` whose value
+at $`t \in (0, 1)` is $`f_x(t) f_p(t)^{\star}` when {lean}`x` is a projection with scalar part $`p`,
+where $`f_y(t) = \exp(2\pi i t) y + (1 - y)`
+({forward}`IsStarProjection.suspensionBottLoop_map_eval`). It is the identity matrix plus the matrix
+over $`SA` of the components in {lean}`A` of $`t \mapsto f_x(t) f_p(t)^{\star}`. -/
 def suspensionBottLoop (x : Matrix n n (Unitization ℂ A)) :
     Matrix n n (Unitization ℂ (CStarSuspension A)) :=
   1 + (Matrix.of fun i j ↦ loopEntry x i j).map ((↑) : CStarSuspension A → _)
@@ -233,9 +242,11 @@ private theorem suspensionBottLoop_map_eval' (x : Matrix n n (Unitization ℂ A)
   ext i j : 1
   simp [suspensionBottLoop, Matrix.one_apply, apply_ite, loopEntry_apply]
 
-/-- **Evaluation of the Bott loop.** At `t ∈ (0, 1)`, the Bott loop of a matrix projection `e` over
-`A⁺` is `f_e(t) f_p(-t) = f_e(t) f_p(t)⁻¹`, where `p` is the scalar part of `e` and
-`f_e = TauCeti.bottLoop e` is the positive Bott loop `f_e(t) = exp(2πit) e + (1 - e)`. -/
+/-- *Evaluation of the Bott loop.* At $`t \in (0, 1)`, the Bott loop of a matrix projection
+{lean}`e` over $`A^+` is $`f_e(t) f_p(-t) = f_e(t) f_p(t)^{-1}`, where $`p` is the scalar part of
+{lean}`e` and $`f_e` ({name}`TauCeti.bottLoop` of $`e`) is the positive Bott loop
+$`f_e(t) = \exp(2\pi i t) e + (1 - e)`.
+-/
 theorem _root_.IsStarProjection.suspensionBottLoop_map_eval {e : Matrix n n (Unitization ℂ A)}
     (he : IsStarProjection e) (t : Ioo (0 : ℝ) 1) :
     e.suspensionBottLoop.map
@@ -243,7 +254,7 @@ theorem _root_.IsStarProjection.suspensionBottLoop_map_eval {e : Matrix n n (Uni
       bottLoop e t * bottLoop (e.map (Unitization.starMap (0 : A →⋆ₙₐ[ℂ] A))) (-t) := by
   rw [suspensionBottLoop_map_eval', Matrix.one_add_map_inr_map_snd (map_fst_loopAt he t), loopAt]
 
-/-- **The Bott loop of a projection is unitary.** -/
+/-- *The Bott loop of a projection is unitary.* -/
 theorem _root_.IsStarProjection.suspensionBottLoop_mem_unitary {e : Matrix n n (Unitization ℂ A)}
     (he : IsStarProjection e) :
     e.suspensionBottLoop ∈ unitary (Matrix n n (Unitization ℂ (CStarSuspension A))) := by
@@ -315,9 +326,9 @@ theorem suspensionBottLoop_fromBlocks {m : Type*} [Fintype m] [DecidableEq m]
       loopEntry_congr fun t ↦ by rw [h, fromBlocks_apply₂₂]
     simp [suspensionBottLoop_apply, hij, Matrix.one_apply]
 
-/-- **Naturality of the Bott loop.** The Bott loop of the entrywise image of `x` under the
-unitization of a star homomorphism `φ` is the entrywise image of the Bott loop of `x` under the
-unitization of the suspension of `φ`. -/
+/-- *Naturality of the Bott loop.* The Bott loop of the entrywise image of {lean}`x` under the
+unitization of a star homomorphism {lean}`φ` is the entrywise image of the Bott loop of {lean}`x`
+under the unitization of the suspension of {lean}`φ`. -/
 @[simp]
 theorem suspensionBottLoop_map_starMap {B : Type*} [NonUnitalCStarAlgebra B] (φ : A →⋆ₙₐ[ℂ] B)
     (x : Matrix n n (Unitization ℂ A)) :
@@ -357,7 +368,8 @@ open Matrix
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- The class in `π₀GL_∞((SA)⁺)` of the Bott loop of a projection in `Mₖ(A⁺)`. -/
+/-- The class in $`\pi_0 \mathrm{GL}_\infty((SA)^+)` of the Bott loop of a projection in
+$`M_k(A^+)`. -/
 private def bottClass {k : ℕ} (e : Matrix (Fin k) (Fin k) (Unitization ℂ A))
     (he : IsStarProjection e) : StableComponentGroup (Unitization ℂ (CStarSuspension A)) :=
   StableComponentGroup.mk _ k
@@ -368,7 +380,8 @@ private theorem bottClass_zero (k : ℕ) :
   rw [bottClass, ← map_one (StableComponentGroup.mk (Unitization ℂ (CStarSuspension A)) k)]
   exact congrArg _ (Units.ext (by simp))
 
-/-- A block sum of projections, relabelled by `Fin k ⊕ Fin l ≃ Fin (k + l)`, is a projection. -/
+/-- A block sum of projections, relabelled by {lean}`Fin k ⊕ Fin l ≃ Fin (k + l)`, is a projection.
+-/
 private theorem isStarProjection_reindex_fromBlocks {k l : ℕ}
     {e : Matrix (Fin k) (Fin k) (Unitization ℂ A)} {f : Matrix (Fin l) (Fin l) (Unitization ℂ A)}
     (he : IsStarProjection e) (hf : IsStarProjection f) :
@@ -405,7 +418,7 @@ private theorem bottClass_eq_of_path {k : ℕ} {e f : Matrix (Fin k) (Fin k) (Un
   rw [stabilizeGL_refl, MonoidHom.id_apply]
   exact hpath.inv_mul_mem_connectedComponentOfOne
 
-/-- **Murray–von Neumann equivalent projections have Bott loops with the same class.** -/
+/-- *Murray–von Neumann equivalent projections have Bott loops with the same class.* -/
 private theorem bottClass_eq_of_isMurrayVonNeumannEquivalent {k l : ℕ}
     {e : Matrix (Fin k) (Fin k) (Unitization ℂ A)} {f : Matrix (Fin l) (Fin l) (Unitization ℂ A)}
     (he : IsStarProjection e) (hf : IsStarProjection f) (h : IsMurrayVonNeumannEquivalent e f) :
@@ -419,7 +432,7 @@ private theorem bottClass_eq_of_isMurrayVonNeumannEquivalent {k l : ℕ}
     bottClass_zero, bottClass_zero, mul_one, one_mul] at hcl
 
 variable (A) in
-/-- The Bott map on the projection monoid `V(A⁺)`. -/
+/-- The Bott map on the projection monoid $`V(A^+)`. -/
 private noncomputable def bottProjectionMonoid :
     ProjectionMonoid (Unitization ℂ A) →+
       Additive (StableComponentGroup (Unitization ℂ (CStarSuspension A))) where
@@ -439,14 +452,16 @@ private noncomputable def bottProjectionMonoid :
 namespace ProjectionKZero
 
 variable (A) in
-/-- **The positive Bott map on `K₀(A⁺)`**, with values in `π₀GL_∞((SA)⁺)`: the class of a matrix
-projection `e` over `A⁺` goes to the class of its Bott loop `Matrix.suspensionBottLoop e`. -/
+/-- *The positive Bott map on $`K_0(A^+)`*, with values in $`\pi_0 \mathrm{GL}_\infty((SA)^+)`: the
+class of a matrix projection $`e` over $`A^+` goes to the class of its Bott loop
+{forward}`Matrix.suspensionBottLoop` of $`e`. -/
 noncomputable def bott :
     ProjectionKZero (Unitization ℂ A) →+
       Additive (StableComponentGroup (Unitization ℂ (CStarSuspension A))) :=
   GrothendieckAddGroup.lift (bottProjectionMonoid A)
 
-/-- The positive Bott map sends the class of a projection `e` to the class of its Bott loop. -/
+/-- The positive Bott map sends the class of a projection {lean}`e` to the class of its Bott loop.
+-/
 theorem bott_of_mk {k : ℕ} {e : Matrix (Fin k) (Fin k) (Unitization ℂ A)}
     (he : IsStarProjection e) :
     bott A (GrothendieckAddGroup.of (ProjectionMonoid.mk e he)) =
@@ -464,7 +479,7 @@ theorem bott_of_mk_map_algebraMap {k : ℕ} {q : Matrix (Fin k) (Fin k) ℂ}
   rw [bott_of_mk, ← ofMul_one, ← map_one (StableComponentGroup.mk _ k)]
   exact congrArg _ (congrArg _ (Units.ext hq₀.suspensionBottLoop_map_algebraMap))
 
-/-- The positive Bott map vanishes on the image of `K₀(ℂ)` under the scalar inclusion. -/
+/-- The positive Bott map vanishes on the image of $`K_0(\mathbb{C})` under the scalar inclusion. -/
 @[simp]
 theorem bott_comp_inl : (bott A).comp (UnitizationKZero.inl ℂ A) = 0 :=
   GrothendieckAddGroup.addHom_ext fun x ↦ by
@@ -473,7 +488,7 @@ theorem bott_comp_inl : (bott A).comp (UnitizationKZero.inl ℂ A) = 0 :=
       AddMonoidHom.zero_apply]
     exact bott_of_mk_map_algebraMap _
 
-/-- **Naturality of the positive Bott map** on `K₀` of unitizations. -/
+/-- *Naturality of the positive Bott map* on $`K_0` of unitizations. -/
 theorem bott_comp_map (φ : A →⋆ₙₐ[ℂ] B) :
     (bott B).comp (ProjectionKZero.map (NonUnitalStarRingHom.ofClass (Unitization.starMap φ))) =
       (MonoidHom.toAdditive (StableComponentGroup.map
@@ -490,21 +505,22 @@ end ProjectionKZero
 
 namespace UnitizationKZero
 
-/-- **The positive Bott map** `b_A : K₀(A) → K₁(SA)`. -/
+/-- *The positive Bott map* $`b_A : K_0(A) \to K_1(SA)`. -/
 noncomputable def bott :
     UnitizationKZero ℂ A →+ Additive (UnitizationKOne ℂ (CStarSuspension A)) :=
   (MonoidHom.toAdditive UnitizationKOne.equivStableComponentGroup.symm.toMonoidHom).comp
     ((ProjectionKZero.bott A).comp (UnitizationKZero ℂ A).subtype)
 
-/-- The class underlying `b_A(x)` is the value of the positive Bott map on `K₀(A⁺)`. -/
+/-- The class underlying $`b_A(x)` is the value of the positive Bott map on $`K_0(A^+)`. -/
 @[simp]
 theorem coe_toMul_bott (x : UnitizationKZero ℂ A) :
     ((bott x).toMul : StableComponentGroup (Unitization ℂ (CStarSuspension A))) =
       (ProjectionKZero.bott A x).toMul :=
   UnitizationKOne.coe_equivStableComponentGroup_symm_apply _
 
-/-- **The positive Bott map on representatives.** If `x = [e] - [q]` for a matrix projection
-`e` over `A⁺` and a scalar projection `q`, then `b_A(x)` is the class of the Bott loop of `e`. -/
+/-- *The positive Bott map on representatives.* If $`x = [e] - [q]` for a matrix projection
+{lean}`e` over $`A^+` and a scalar projection {lean}`q`, then $`b_A(x)` is the class of the Bott
+loop of {lean}`e`. -/
 theorem coe_toMul_bott_of_coe_eq_sub {x : UnitizationKZero ℂ A} {k l : ℕ}
     {e : Matrix (Fin k) (Fin k) (Unitization ℂ A)} (he : IsStarProjection e)
     {q : Matrix (Fin l) (Fin l) ℂ}
@@ -518,7 +534,7 @@ theorem coe_toMul_bott_of_coe_eq_sub {x : UnitizationKZero ℂ A} {k l : ℕ}
   rw [coe_toMul_bott, hx, map_sub, ProjectionKZero.bott_of_mk,
     ProjectionKZero.bott_of_mk_map_algebraMap, sub_zero, toMul_ofMul]
 
-/-- **Naturality of the positive Bott map**: `b_B ∘ φ_* = (Sφ)_* ∘ b_A`. -/
+/-- *Naturality of the positive Bott map*: $`b_B \circ \varphi_* = (S\varphi)_* \circ b_A`. -/
 theorem bott_comp_map (φ : A →⋆ₙₐ[ℂ] B) :
     bott.comp (map φ) =
       (MonoidHom.toAdditive (UnitizationKOne.map (CStarSuspension.map φ))).comp bott := by

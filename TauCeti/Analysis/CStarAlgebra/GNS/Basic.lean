@@ -10,32 +10,37 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 public import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 import Mathlib.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.CStarAlgebra.PositiveLinearFunctional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The GNS class map and cyclic vector
 
-For a positive linear functional `f` on a possibly nonunital C⋆-algebra `A`, Mathlib's
-`PositiveLinearMap.PreGNS` is `A` with the semi-inner product `⟪a, b⟫ = f (a⋆ b)`. Positive
-functionals on C⋆-algebras are bounded, `PositiveLinearMap.exists_norm_apply_le`, so
-`‖[a]‖ ^ 2 = f (a⋆ a) ≤ C ‖a‖ ^ 2` and the class map `f.toPreGNS : A → f.PreGNS` is continuous.
-This lets norm-continuous families in `A`, such as orbits of point-norm continuous actions, be
-transported to the GNS space. Composed with the embedding into the completion, it is the
-continuous linear class map `f.toGNS : A →L[ℂ] f.GNS`, `a ↦ [a]`, which has dense range.
-For a faithful functional on a finite-dimensional algebra it is bijective
-(`PositiveLinearMap.toGNS_bijective_of_finiteDimensional`).
-Its norm is at most the square root of the norm of `f`, so for a norm-one functional
-`‖[a]‖ ≤ ‖a‖`. If `A` is separable, this dense continuous image makes `f.GNS` separable.
-The GNS representation acts on classes by left multiplication, `π(a)[b] = [a * b]`.
+For a positive linear functional $`f` on a possibly nonunital C⋆-algebra $`A`, Mathlib's
+{name}`PositiveLinearMap.PreGNS` is $`A` with the semi-inner product
+$`\langle a, b\rangle = f(a^\star b)`. Positive functionals on C⋆-algebras are bounded,
+{name}`PositiveLinearMap.exists_norm_apply_le`, so $`\|[a]\|^2 = f(a^\star a) \le C \|a\|^2` and the
+class map $`A \to \operatorname{PreGNS}(f)`, {name}`PositiveLinearMap.toPreGNS`, is continuous.
+This lets norm-continuous families in $`A`, such as orbits of point-norm continuous actions, be
+transported to the GNS space. Composed with the embedding into the completion, it is the continuous
+linear class map $`A \to_{L[\mathbb{C}]} \operatorname{GNS}(f)`, {name}`PositiveLinearMap.toGNS`,
+$`a \mapsto [a]`, which has dense range. For a faithful functional on a finite-dimensional algebra
+it is bijective ({forward}`PositiveLinearMap.toGNS_bijective_of_finiteDimensional`). Its norm is at
+most the square root of the norm of $`f`, so for a norm-one functional $`\|[a]\| \le \|a\|`. If $`A`
+is separable, this dense continuous image makes {name}`PositiveLinearMap.GNS` of $`f` separable. The
+GNS representation acts on classes by left multiplication, $`\pi(a)[b] = [a \cdot b]`.
 
-For a unital algebra, `PositiveLinearMap.gnsVector` is the class of the unit. Its orbit under
-Mathlib's GNS representation is dense and its vector functional recovers the original positive
-functional. Its squared norm—and the squared operator norm of `toSpanSingleton ℂ f.gnsVector`—equals
-the operator norm of `f`, so it has norm one when the functional is normalized. This identifies a
+For a unital algebra, {forward}`PositiveLinearMap.gnsVector` is the class of the unit. Its orbit
+under Mathlib's GNS representation is dense and its vector functional recovers the original positive
+functional. Its squared norm—and the squared operator norm of
+{name}`ContinuousLinearMap.toSpanSingleton` over $`\mathbb{C}` applied to it—equals
+the operator norm of $`f`, so it has norm one when the functional is normalized. This identifies a
 state with a concrete vector state, allowing comparison of scalar laws with spectral measures.
 
 ## References
 
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
 -/
 
 public section
@@ -65,8 +70,8 @@ is continuous. -/
 theorem continuous_toPreGNS (f : A →ₚ[ℂ] ℂ) : Continuous (f.toPreGNS : A → f.PreGNS) :=
   AddMonoidHomClass.continuous_of_bound f.toPreGNS _ (f.norm_toPreGNS_le)
 
-/-- The class map `a ↦ [a]` of a positive linear functional on a C⋆-algebra into its GNS Hilbert
-space, as a continuous linear map. -/
+/-- The class map $`a \mapsto [a]` of a positive linear functional on a C⋆-algebra into its GNS
+Hilbert space, as a continuous linear map. -/
 noncomputable def toGNS (f : A →ₚ[ℂ] ℂ) : A →L[ℂ] f.GNS :=
   UniformSpace.Completion.toComplL.comp ⟨f.toPreGNS.toLinearMap, f.continuous_toPreGNS⟩
 
@@ -74,7 +79,7 @@ noncomputable def toGNS (f : A →ₚ[ℂ] ℂ) : A →L[ℂ] f.GNS :=
 theorem toGNS_apply (f : A →ₚ[ℂ] ℂ) (a : A) : f.toGNS a = (f.toPreGNS a : f.GNS) :=
   (rfl)
 
-/-- The classes of elements of `A` are dense in the GNS Hilbert space. -/
+/-- The classes of elements of {lean}`A` are dense in the GNS Hilbert space. -/
 theorem denseRange_toGNS (f : A →ₚ[ℂ] ℂ) : DenseRange f.toGNS :=
   UniformSpace.Completion.denseRange_coe.comp f.toPreGNS.surjective.denseRange
     (UniformSpace.Completion.continuous_coe _)
@@ -107,7 +112,7 @@ instance (f : A →ₚ[ℂ] ℂ) [TopologicalSpace.SeparableSpace A] :
     TopologicalSpace.SeparableSpace f.GNS :=
   f.denseRange_toGNS.separableSpace f.toGNS.continuous
 
-/-- The squared norm of a GNS class is the value of the functional on `a⋆a`. -/
+/-- The squared norm of a GNS class is the value of the functional on {lean}`star a * a`. -/
 theorem norm_toGNS_sq (f : A →ₚ[ℂ] ℂ) (a : A) :
     (‖f.toGNS a‖ ^ 2 : ℂ) = f (star a * a) := by
   simp [preGNS_norm_sq]
@@ -127,7 +132,7 @@ theorem toGNS_eq_zero_iff (f : A →ₚ[ℂ] ℂ) (a : A) :
     norm_eq_zero]
 
 /-- For a faithful positive functional on a finite-dimensional C⋆-algebra, the GNS class map
-`A → L²(A, f)` is bijective. -/
+$`A \to L^2(A, f)` is bijective. -/
 theorem toGNS_bijective_of_finiteDimensional (f : A →ₚ[ℂ] ℂ) [FiniteDimensional ℂ A]
     (hfaith : ∀ a, f (star a * a) = 0 → a = 0) : Function.Bijective f.toGNS := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun a ha ↦ hfaith a ((f.toGNS_eq_zero_iff a).1 ha), ?_⟩
@@ -137,7 +142,7 @@ theorem toGNS_bijective_of_finiteDimensional (f : A →ₚ[ℂ] ℂ) [FiniteDime
     rwa [LinearMap.coe_range, ContinuousLinearMap.coe_coe] at h
   exact Set.range_eq_univ.1 (hc.closure_eq ▸ f.denseRange_toGNS.closure_range)
 
-/-- The GNS representation acts on classes by left multiplication: `π(a)[b] = [a * b]`. -/
+/-- The GNS representation acts on classes by left multiplication: $`\pi(a)[b] = [a \cdot b]`. -/
 -- Not a simp lemma: `toGNS_apply` already rewrites the class map to the completion embedding.
 theorem gnsNonUnitalStarAlgHom_apply_toGNS (f : A →ₚ[ℂ] ℂ) (a b : A) :
     f.gnsNonUnitalStarAlgHom a (f.toGNS b) = f.toGNS (a * b) := by
@@ -155,7 +160,7 @@ noncomputable def gnsVector (f : B →ₚ[ℂ] ℂ) : f.GNS :=
 /-- The canonical GNS vector is the class of the unit. -/
 theorem gnsVector_def (f : B →ₚ[ℂ] ℂ) : f.gnsVector = (f.toPreGNS 1 : f.GNS) := (rfl)
 
-/-- The canonical GNS vector is the image of the unit under the class map `f.toGNS`. -/
+/-- The canonical GNS vector is the image of the unit under the class map {lean}`f.toGNS`. -/
 theorem gnsVector_eq_toGNS_one (f : B →ₚ[ℂ] ℂ) : f.gnsVector = f.toGNS 1 := (rfl)
 
 /-- Acting on the canonical GNS vector produces the class of the acting element. -/
@@ -178,8 +183,9 @@ theorem inner_gnsStarAlgHom_gnsVector (f : B →ₚ[ℂ] ℂ) (a b : B) :
       f (star a * b) := by
   simp [preGNS_inner_def]
 
-/-- Pairing the canonical GNS vector with the class of `a` recovers the functional at `a`.
-Together with the action formula, this identifies the functional with its GNS vector state. -/
+/-- Pairing the canonical GNS vector with the class of {lean}`a` recovers the functional at
+{lean}`a`. Together with the action formula, this identifies the functional with its GNS vector
+state. -/
 @[simp]
 theorem inner_gnsVector_coe (f : B →ₚ[ℂ] ℂ) (a : B) :
     inner ℂ f.gnsVector (f.toPreGNS a : f.GNS) = f a := by
@@ -227,7 +233,7 @@ theorem norm_gnsVector (f : B →ₚ[ℂ] ℂ) (hf : f 1 = 1) : ‖f.gnsVector�
   rw [hf, ← Complex.ofReal_pow, Complex.ofReal_eq_one] at h
   nlinarith [norm_nonneg f.gnsVector]
 
-/-- `‖f.gnsVector‖ ^ 2` equals the operator norm of `f`. -/
+/-- {lean}`‖f.gnsVector‖ ^ 2` equals the operator norm of {lean}`f`. -/
 theorem norm_gnsVector_sq_eq_opNorm (f : B →ₚ[ℂ] ℂ) :
     ‖f.gnsVector‖ ^ 2 = ‖(PositiveContinuousLinearMap.ofClass (R := ℂ) f : B →L[ℂ] ℂ)‖ := by
   let g : B →P[ℂ] ℂ := PositiveContinuousLinearMap.ofClass (R := ℂ) f
@@ -235,7 +241,8 @@ theorem norm_gnsVector_sq_eq_opNorm (f : B →ₚ[ℂ] ℂ) :
   have hsq : ((‖f.gnsVector‖ ^ 2 : ℝ) : ℂ) = f 1 := by simpa using f.norm_gnsVector_sq
   exact Complex.ofReal_inj.mp (hsq.trans hg1.symm)
 
-/-- The squared operator norm of `toSpanSingleton ℂ f.gnsVector` equals the operator norm of `f`. -/
+/-- The squared operator norm of {lean}`ContinuousLinearMap.toSpanSingleton ℂ f.gnsVector` equals
+the operator norm of {lean}`f`. -/
 theorem norm_toSpanSingleton_gnsVector_sq (f : B →ₚ[ℂ] ℂ) :
     ‖ContinuousLinearMap.toSpanSingleton ℂ f.gnsVector‖ ^ 2 =
       ‖(PositiveContinuousLinearMap.ofClass (R := ℂ) f : B →L[ℂ] ℂ)‖ := by
@@ -249,8 +256,8 @@ end PositiveLinearMap
 
 namespace PositiveContinuousLinearMap
 
-/-- For a positive contraction `e`, the squared distance from its GNS class to the class of
-the unit is at most the norm of the functional minus the real part of its value at `e`. -/
+/-- For a positive contraction {lean}`e`, the squared distance from its GNS class to the class of
+the unit is at most the norm of the functional minus the real part of its value at {lean}`e`. -/
 theorem norm_gnsVector_sub_toGNS_sq_le {A : Type*}
     [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
     (f : A →P[ℂ] ℂ) {e : A} (he : 0 ≤ e) (he₁ : ‖e‖ ≤ 1) :

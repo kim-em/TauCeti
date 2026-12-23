@@ -13,43 +13,61 @@ set_option doc.verso true
 /-!
 # Quotient descent of covariant representations and multiplier homomorphisms
 
-Let `q : CStarAction.Hom α β` be a surjective equivariant `⋆`-homomorphism from `(A, G, α)` onto
-`(B, G, β)` (for instance, the canonical quotient projection `α.quotientMkHom I hI` modulo a closed
-`α`-invariant two-sided ideal `I`).
+Let $`q` be a surjective equivariant $`\star`-homomorphism ({name}`TauCeti.CStarAction.Hom`
+$`\alpha \to \beta`) from $`(A, G, \alpha)` onto $`(B, G, \beta)` (for instance, the canonical
+quotient projection {name}`TauCeti.CStarAction.quotientMkHom` $`\alpha \to \alpha/I` modulo a closed
+$`\alpha`-invariant two-sided ideal $`I`).
 
-* Every covariant representation `P : CovariantRepresentation α H` whose coefficient representation
-  annihilates `ker q` descends uniquely to `P.descend q hq hker : CovariantRepresentation β H` on
-  the same Hilbert space `H`, keeping `P.group` unchanged and satisfying
-  `(P.descend q hq hker).comap q = P`.
-* Every multiplier-valued covariant homomorphism `M : CovariantMultiplierHom α C` into `𝓜(ℂ, C)`
-  whose coefficient map annihilates `ker q` descends uniquely to
-  `M.descend q hq hker : CovariantMultiplierHom β C` with `(M.descend q hq hker).comap q = M`,
-  preserving multiplier nondegeneracy, pushforwards along nondegenerate multiplier homomorphisms,
-  Hilbert-space extensions, and Bochner integration on `C_c(G, A)`.
+* Every covariant representation $`P` of $`\alpha` on $`H`
+  ({name}`TauCeti.CStarAction.CovariantRepresentation`) whose coefficient representation
+  annihilates $`\ker q` descends uniquely to a covariant representation
+  ({forward}`TauCeti.CStarAction.CovariantRepresentation.descend`) of $`\beta` on the same
+  Hilbert space $`H`, keeping the group representation
+  ({name}`TauCeti.CStarAction.CovariantRepresentation.group`) unchanged, whose pullback
+  ({name}`TauCeti.CStarAction.CovariantRepresentation.comap`) along $`q` is $`P`.
+* Every multiplier-valued covariant homomorphism $`M` of $`\alpha` into
+  $`\mathcal{M}(\mathbb{C}, C)` ({name}`TauCeti.CStarAction.CovariantMultiplierHom`) whose
+  coefficient map annihilates $`\ker q` descends uniquely to a multiplier-valued covariant
+  homomorphism ({forward}`TauCeti.CStarAction.CovariantMultiplierHom.descend`) of $`\beta` into
+  $`\mathcal{M}(\mathbb{C}, C)` whose pullback
+  ({name}`TauCeti.CStarAction.CovariantMultiplierHom.comap`) along $`q` is $`M`, preserving
+  multiplier nondegeneracy, pushforwards along nondegenerate multiplier homomorphisms,
+  Hilbert-space extensions, and Bochner integration on $`C_c(G, A)`.
 
-Specializing `q` to `α.quotientMkHom I hI` gives `CovariantRepresentation.quotientLift` and
-`CovariantMultiplierHom.quotientLift` on concrete quotient actions `α.quotient I hI`,
-characterizing Hilbert-space and multiplier-valued covariant pairs of `α` whose coefficient map
-vanishes on `I` (with no universe restriction on `H` or `C`) and supplying the representation-level
-input for exactness in the middle of the full crossed-product sequence.
+Specializing $`q` to {name}`TauCeti.CStarAction.quotientMkHom` gives
+{forward}`TauCeti.CStarAction.CovariantRepresentation.quotientLift` and
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.quotientLift` on concrete quotient actions
+{name}`TauCeti.CStarAction.quotient` $`\alpha/I`, characterizing Hilbert-space and
+multiplier-valued covariant pairs of $`\alpha` whose coefficient map vanishes on $`I` (with no
+universe restriction on $`H` or $`C`) and supplying the representation-level input for exactness
+in the middle of the full crossed-product sequence.
 
 ## Main declarations
 
-* `TauCeti.CStarAction.CovariantRepresentation.descend` and
-  `TauCeti.CStarAction.CovariantRepresentation.quotientLift`: descent of Hilbert-space covariant
-  representations along surjective equivariant homomorphisms and C⋆-quotients, with uniqueness
-  (`eq_descend_iff`, `exists_comap_eq_iff`, `eq_quotientLift_iff`,
-  `exists_comap_quotientMkHom_eq_iff`) and integration compatibility.
-* `TauCeti.CStarAction.CovariantMultiplierHom.descend` and
-  `TauCeti.CStarAction.CovariantMultiplierHom.quotientLift`: descent of multiplier-valued covariant
-  homomorphisms into `𝓜(ℂ, C)`, with uniqueness (`eq_descend_iff`, `exists_comap_eq_iff`,
-  `eq_quotientLift_iff`, `exists_comap_quotientMkHom_eq_iff`), pushforward compatibility
-  (`map_descend`, `toCovariantRepresentation_descend`, `map_quotientLift`,
-  `toCovariantRepresentation_quotientLift`), and strict Bochner integration compatibility.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.descend` and
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.quotientLift`: descent of Hilbert-space
+  covariant representations along surjective equivariant homomorphisms and C⋆-quotients, with
+  uniqueness ({forward}`TauCeti.CStarAction.CovariantRepresentation.eq_descend_iff`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.exists_comap_eq_iff`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.eq_quotientLift_iff`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.exists_comap_quotientMkHom_eq_iff`) and
+  integration compatibility.
+* {forward}`TauCeti.CStarAction.CovariantMultiplierHom.descend` and
+  {forward}`TauCeti.CStarAction.CovariantMultiplierHom.quotientLift`: descent of
+  multiplier-valued covariant homomorphisms into $`\mathcal{M}(\mathbb{C}, C)`, with uniqueness
+  ({forward}`TauCeti.CStarAction.CovariantMultiplierHom.eq_descend_iff`,
+  {forward}`TauCeti.CStarAction.CovariantMultiplierHom.exists_comap_eq_iff`,
+  {forward}`TauCeti.CStarAction.CovariantMultiplierHom.eq_quotientLift_iff`,
+  {forward}`TauCeti.CStarAction.CovariantMultiplierHom.exists_comap_quotientMkHom_eq_iff`),
+  pushforward compatibility ({forward}`TauCeti.CStarAction.CovariantMultiplierHom.map_descend`,
+  {forward}`TauCeti.CStarAction.CovariantMultiplierHom.toCovariantRepresentation_descend`,
+  {forward}`TauCeti.CStarAction.CovariantMultiplierHom.map_quotientLift`,
+  {forward}`TauCeti.CStarAction.CovariantMultiplierHom.toCovariantRepresentation_quotientLift`),
+  and strict Bochner integration compatibility.
 
 ## References
 
-* Dana Williams, _Crossed Products of C_-Algebras*, Proposition 3.19.
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Proposition 3.19.
 * Iain Raeburn, _On crossed products and Takai duality_, Proc. Edinburgh Math. Soc. 31 (1988),
   321–330.
 -/
@@ -63,7 +81,7 @@ open scoped CStarAlgebra MultiplierAlgebra
 
 namespace TauCeti.CStarAction
 
-/-! ### Descent of Hilbert-space covariant representations -/
+/-! # Descent of Hilbert-space covariant representations -/
 
 namespace CovariantRepresentation
 
@@ -329,7 +347,7 @@ end Integration
 
 end CovariantRepresentation
 
-/-! ### Descent of multiplier-valued covariant homomorphisms -/
+/-! # Descent of multiplier-valued covariant homomorphisms -/
 
 namespace CovariantMultiplierHom
 

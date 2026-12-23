@@ -7,52 +7,64 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.ApproximateIntertwining.Basic
 public import TauCeti.Analysis.CStarAlgebra.ApproximateUnitaryEquivalence.Sequential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliott's approximate intertwining from approximate unitary equivalence
 
-Given sequential inductive systems of separable unital C⋆-algebras `A₀ →[α₀] A₁ →[α₁] ⋯` and
-`B₀ →[β₀] B₁ →[β₁] ⋯` together with (possibly non-unital) stage maps `φ₀ n : A n →⋆ₙₐ[ℂ] B (n + 1)`
-and `ψ₀ n : B n →⋆ₙₐ[ℂ] A n` whose triangles `(ψ₀ (n + 1)).comp (φ₀ n)` and `(φ₀ n).comp (ψ₀ n)`
-are approximately unitarily equivalent to `α n` and `β n`, a recursive zig-zag of inner
-automorphisms replaces `φ₀ n` and `ψ₀ n` by unitarily conjugate maps `φ n` and `ψ n` that form an
-honest norm-approximate intertwining (`IsApproximateIntertwining`) on propagating finite subsets
-with geometric tolerances `(1 / 2) ^ n`. Because postcomposition with any (even non-unital)
-`⋆`-homomorphism `ρ` between unital C⋆-algebras preserves approximate unitary equivalence via the
-corner unitization `ρ u + (1 - ρ 1)`, neither the connecting maps `α n`, `β n` nor the stage maps
-`φ₀ n`, `ψ₀ n` need be unital.
+Given sequential inductive systems of separable unital C⋆-algebras
+$`A_0 \xrightarrow{\alpha_0} A_1 \xrightarrow{\alpha_1} \cdots` and
+$`B_0 \xrightarrow{\beta_0} B_1 \xrightarrow{\beta_1} \cdots` together with (possibly non-unital)
+stage maps $`\varphi_0(n) : A(n) \to B(n + 1)` (a non-unital $`\star`-homomorphism over
+$`\mathbb{C}`) and $`\psi_0(n) : B(n) \to A(n)` (a non-unital $`\star`-homomorphism over
+$`\mathbb{C}`) whose triangles $`\psi_0(n + 1) \circ \varphi_0(n)` and
+$`\varphi_0(n) \circ \psi_0(n)` are approximately unitarily equivalent to $`\alpha n` and
+$`\beta n`, a recursive zig-zag of inner automorphisms replaces $`\varphi_0 n` and $`\psi_0 n` by
+unitarily conjugate maps $`\varphi n` and $`\psi n` that form an honest norm-approximate
+intertwining ({name (full := TauCeti.IsApproximateIntertwining)}`IsApproximateIntertwining`) on
+propagating finite subsets with geometric tolerances $`(1 / 2)^n`. Because postcomposition with any
+(even non-unital) $`\star`-homomorphism $`\rho` between unital C⋆-algebras preserves approximate
+unitary equivalence via the corner unitization $`\rho u + (1 - \rho 1)`, neither the connecting maps
+$`\alpha n`, $`\beta n` nor the stage maps $`\varphi_0 n`, $`\psi_0 n` need be unital.
 
-Passing to sequential colimit cocones into unital C⋆-algebras `C` and `D` and using closure of
+Passing to sequential colimit cocones into unital C⋆-algebras $`C` and $`D` and using closure of
 approximate unitary equivalence under point-norm limits
-(`ApproximatelyUnitarilyEquivalent.of_tendsto_left`) yields
-`IsApproximateCocone.approximatelyUnitarilyEquivalent_hom_comp` and hence a `⋆`-isomorphism
-`θ : C ≃⋆ₐ[ℂ] D` whose stage restrictions are approximately unitarily equivalent to
-`(ιB (n + 1)).comp (φ₀ n)` in the forward direction and `(ιA n).comp (ψ₀ n)` in the backward
-direction (`elliott_intertwining_of_isSeqColimitCocone`), generalizing the two-algebra theorem
-`TauCeti.elliott_intertwining` to sequential colimit cocones without unitality assumptions on the
-connecting or stage maps.
+({name (full := TauCeti.ApproximatelyUnitarilyEquivalent.of_tendsto_left)}`ApproximatelyUnitarilyEquivalent.of_tendsto_left`)
+yields
+{forward (full := TauCeti.IsApproximateCocone.approximatelyUnitarilyEquivalent_hom_comp)}`IsApproximateCocone.approximatelyUnitarilyEquivalent_hom_comp`
+and hence a $`\star`-isomorphism $`\theta : C \simeq_{\star\mathrm{a}[\mathbb{C}]} D` whose stage
+restrictions are approximately unitarily equivalent to $`\iota_B(n + 1) \circ \varphi_0(n)` in the
+forward direction and $`\iota_A(n) \circ \psi_0(n)` in the backward direction
+({forward (full := TauCeti.elliott_intertwining_of_isSeqColimitCocone)}`elliott_intertwining_of_isSeqColimitCocone`),
+generalizing the two-algebra theorem {forward}`TauCeti.elliott_intertwining` to sequential colimit
+cocones without unitality assumptions on the connecting or stage maps.
 
 ## Main results
 
-* `TauCeti.IsApproximateCocone.approximatelyUnitarilyEquivalent_hom_comp`: when an approximate
-  cocone `ξ` into a unital C⋆-algebra `D` commutes with `α` up to approximate unitary equivalence,
-  its induced colimit homomorphism satisfies `(hc.hom hι).comp (ι n) ≈_u ξ n`.
-* `TauCeti.IsApproximateIntertwining.exists_of_approximatelyUnitarilyEquivalent`: recursive
+* {forward}`TauCeti.IsApproximateCocone.approximatelyUnitarilyEquivalent_hom_comp`: when an
+  approximate cocone $`\xi` into a unital C⋆-algebra $`D` commutes with $`\alpha` up to approximate
+  unitary equivalence, its induced colimit homomorphism satisfies
+  $`\operatorname{hom}(hc, h\iota) \circ \iota(n) \approx_u \xi(n)`.
+* {forward}`TauCeti.IsApproximateIntertwining.exists_of_approximatelyUnitarilyEquivalent`: recursive
   zig-zag unitary conjugation turning an approximately unitarily commuting diagram of separable
-  unital C⋆-systems into an `IsApproximateIntertwining` on finite sets with geometric tolerances
-  `(1 / 2) ^ n`.
-* `TauCeti.elliott_intertwining_of_isSeqColimitCocone`: sequential colimit `⋆`-isomorphism
-  `C ≃⋆ₐ[ℂ] D` preserving stagewise approximate unitary equivalence in both directions.
-* `TauCeti.elliott_intertwining`: constant-system specialization to a `⋆`-isomorphism `A ≃⋆ₐ[ℂ] B`
-  approximately unitarily equivalent to `φ`.
+  unital C⋆-systems into an
+  {name (full := TauCeti.IsApproximateIntertwining)}`IsApproximateIntertwining` on finite sets with
+  geometric tolerances $`(1 / 2)^n`.
+* {forward}`TauCeti.elliott_intertwining_of_isSeqColimitCocone`: sequential colimit
+  $`\star`-isomorphism $`C \simeq_{\star\mathrm{a}[\mathbb{C}]} D` preserving stagewise approximate
+  unitary equivalence in both directions.
+* {forward}`TauCeti.elliott_intertwining`: constant-system specialization to a $`\star`-isomorphism
+  $`A \simeq_{\star\mathrm{a}[\mathbb{C}]} B` approximately unitarily equivalent to $`\varphi`.
 
 ## References
 
-* G. A. Elliott, *On the classification of C⋆-algebras of real rank zero*, J. Reine Angew. Math.
+* G. A. Elliott, _On the classification of C⋆-algebras of real rank zero_, J. Reine Angew. Math.
   443 (1993), Theorem 2.2.
-* E. Kirchberg and N. C. Phillips, *Embedding of exact C⋆-algebras in the Cuntz algebra O₂*,
+* E. Kirchberg and N. C. Phillips, _Embedding of exact C⋆-algebras in the Cuntz algebra O₂_,
   J. Reine Angew. Math. 525 (2000), Lemma 0.6.
-* M. Rørdam, *Classification of Nuclear C⋆-Algebras*, Encyclopaedia of Mathematical Sciences 126,
+* M. Rørdam, _Classification of Nuclear C⋆-Algebras_, Encyclopaedia of Mathematical Sciences 126,
   Springer (2002), §2.3, Theorem 2.3.3 and Corollary 2.3.4.
 -/
 
@@ -63,10 +75,11 @@ open scoped CStarAlgebra
 
 namespace TauCeti
 
-/-- If an approximate cocone `ξ` from a sequential C⋆-system `(A, α)` into a unital C⋆-algebra `D`
-commutes with each connecting map `α n` up to approximate unitary equivalence, then the induced
-colimit `⋆`-homomorphism `hc.hom hι` restricts on stage `n` to a map approximately unitarily
-equivalent to `ξ n`. Neither the stages `A n` nor the colimit `C` need be unital or separable. -/
+/-- If an approximate cocone {lean}`ξ` from a sequential C⋆-system $`(A, \alpha)` into a unital
+C⋆-algebra {lean}`D` commutes with each connecting map {lean}`α n` up to approximate unitary
+equivalence, then the induced colimit $`\star`-homomorphism {lean}`hc.hom hι` restricts on stage
+{lean}`n` to a map approximately unitarily equivalent to {lean}`ξ n`. Neither the stages {lean}`A n`
+nor the colimit {lean}`C` need be unital or separable. -/
 theorem IsApproximateCocone.approximatelyUnitarilyEquivalent_hom_comp
     {A : ℕ → Type*} [∀ n, NonUnitalCStarAlgebra (A n)]
     {C D : Type*} [NonUnitalCStarAlgebra C] [CStarAlgebra D]
@@ -88,11 +101,14 @@ theorem IsApproximateCocone.approximatelyUnitarilyEquivalent_hom_comp
     (Φ := fun k ↦ (ξ (n + k)).comp (seqTransHom α (Nat.le_add_right n k)))
     (Eventually.of_forall hiter) (fun a ↦ hc.tendsto_hom hι n a)
 
-/-- Given sequential systems `(A, α)` and `(B, β)` of separable unital C⋆-algebras and stage maps
-`φ₀ n : A n →⋆ₙₐ[ℂ] B (n + 1)` and `ψ₀ n : B n →⋆ₙₐ[ℂ] A n` whose triangles commute up to
-approximate unitary equivalence, a recursive zig-zag of target unitaries `u n : unitary (A n)` and
-`v n : unitary (B (n + 1))` conjugates `φ₀` and `ψ₀` into an `IsApproximateIntertwining` on finite
-subsets `F n` and `G n` with geometric tolerances `(1 / 2) ^ n` (Rørdam, Theorem 2.3.3). -/
+/-- Given sequential systems $`(A, \alpha)` and $`(B, \beta)` of separable unital C⋆-algebras and
+stage maps $`\varphi_0(n) : A(n) \to B(n + 1)` (a non-unital $`\star`-homomorphism over
+$`\mathbb{C}`) and $`\psi_0(n) : B(n) \to A(n)` (a non-unital $`\star`-homomorphism over
+$`\mathbb{C}`) whose triangles commute up to approximate unitary equivalence, a recursive zig-zag of
+target unitaries $`u(n) : \operatorname{unitary}(A(n))` and
+$`v(n) : \operatorname{unitary}(B(n + 1))` conjugates {lean}`φ₀` and {lean}`ψ₀` into an
+{name}`IsApproximateIntertwining` on finite subsets $`F(n)` and $`G(n)` with geometric tolerances
+$`(1 / 2)^n` (Rørdam, Theorem 2.3.3). -/
 theorem IsApproximateIntertwining.exists_of_approximatelyUnitarilyEquivalent
     {A B : ℕ → Type*} [∀ n, CStarAlgebra (A n)] [∀ n, CStarAlgebra (B n)]
     [∀ n, TopologicalSpace.SeparableSpace (A n)] [∀ n, TopologicalSpace.SeparableSpace (B n)]
@@ -126,11 +142,14 @@ theorem IsApproximateIntertwining.exists_of_approximatelyUnitarilyEquivalent
 section ColimitIntertwining
 
 /-- Elliott's approximate-intertwining theorem for sequential colimit cocones of separable unital
-C⋆-algebras into unital C⋆-algebras `C` and `D` (Rørdam, Theorem 2.3.3 and Corollary 2.3.4): if
-stage maps `φ₀ n : A n →⋆ₙₐ[ℂ] B (n + 1)` and `ψ₀ n : B n →⋆ₙₐ[ℂ] A n` satisfy
-`(ψ₀ (n + 1)).comp (φ₀ n) ≈_u α n` and `(φ₀ n).comp (ψ₀ n) ≈_u β n`, then there exists a
-`⋆`-isomorphism `θ : C ≃⋆ₐ[ℂ] D` whose stage restrictions are approximately unitarily equivalent
-to `(ιB (n + 1)).comp (φ₀ n)` and `(ιA n).comp (ψ₀ n)` for every `n`. -/
+C⋆-algebras into unital C⋆-algebras {lean}`C` and {lean}`D` (Rørdam, Theorem 2.3.3 and Corollary
+2.3.4): if stage maps $`\varphi_0(n) : A(n) \to B(n + 1)` (a non-unital $`\star`-homomorphism over
+$`\mathbb{C}`) and $`\psi_0(n) : B(n) \to A(n)` (a non-unital $`\star`-homomorphism over
+$`\mathbb{C}`) satisfy $`\psi_0(n + 1) \circ \varphi_0(n) \approx_u \alpha(n)` and
+$`\varphi_0(n) \circ \psi_0(n) \approx_u \beta(n)`, then there exists a $`\star`-isomorphism
+$`\theta : C \simeq_{\star\mathrm{a}[\mathbb{C}]} D` whose stage restrictions are approximately
+unitarily equivalent to $`\iota_B(n + 1) \circ \varphi_0(n)` and $`\iota_A(n) \circ \psi_0(n)` for
+every $`n`. -/
 theorem elliott_intertwining_of_isSeqColimitCocone
     {A B : ℕ → Type*} [∀ n, CStarAlgebra (A n)] [∀ n, CStarAlgebra (B n)]
     [∀ n, TopologicalSpace.SeparableSpace (A n)] [∀ n, TopologicalSpace.SeparableSpace (B n)]
@@ -173,12 +192,13 @@ theorem elliott_intertwining_of_isSeqColimitCocone
   rw [← NonUnitalStarAlgHom.comp_assoc, ← hιB.comp_eq n]
   exact ((hθ n).precomp (ψ₀ n)).trans ((hφψ n).postcomp (ιB (n + 1)))
 
-/-- **Elliott's approximate intertwining theorem.** Let `A` and `B` be separable unital
-C⋆-algebras and `φ : A → B`, `ψ : B → A` be `⋆`-homomorphisms such that `ψ ∘ φ` is
-approximately unitarily equivalent to the identity of `A` and `φ ∘ ψ` to the identity of
-`B`, with implementing unitaries in `A` and in `B` respectively. Then there is a
-`⋆`-isomorphism `A ≃ B` approximately unitarily equivalent to `φ`. The hypotheses force `φ`
-and `ψ` to be unital (`ApproximatelyUnitarilyEquivalent.map_one_of_comp`). -/
+/-- *Elliott's approximate intertwining theorem.* Let {lean}`A` and {lean}`B` be separable unital
+C⋆-algebras and $`\varphi : A \to B`, $`\psi : B \to A` be $`\star`-homomorphisms such that
+$`\psi \circ \varphi` is approximately unitarily equivalent to the identity of {lean}`A` and
+$`\varphi \circ \psi` to the identity of {lean}`B`, with implementing unitaries in {lean}`A` and in
+{lean}`B` respectively. Then there is a $`\star`-isomorphism $`A \simeq B` approximately unitarily
+equivalent to {lean}`φ`. The hypotheses force {lean}`φ` and {lean}`ψ` to be unital
+({name}`ApproximatelyUnitarilyEquivalent.map_one_of_comp`). -/
 theorem elliott_intertwining {A B : Type*} [CStarAlgebra A] [CStarAlgebra B]
     [TopologicalSpace.SeparableSpace A] [TopologicalSpace.SeparableSpace B]
     {φ : A →⋆ₙₐ[ℂ] B} {ψ : B →⋆ₙₐ[ℂ] A}

@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.MaxTensor.Unital
 
+set_option doc.verso true
+
 /-!
-# Associativity of the maximal tensor product of unital C*-algebras
+# Associativity of the maximal tensor product of unital C\*-algebras
 
-For unital C*-algebras `A`, `B`, `C` in one universe the maximal tensor product is associative:
-there is a star isomorphism
-`TauCeti.MaxTensorProduct.assoc : (A ⊗max B) ⊗max C ≃ A ⊗max (B ⊗max C)` sending `(a ⊗ b) ⊗ c` to
-`a ⊗ (b ⊗ c)`.
+For unital C\*-algebras $`A`, $`B`, $`C` in one universe the maximal tensor product is
+associative: there is a star isomorphism {forward}`TauCeti.MaxTensorProduct.assoc`,
+$`(A \otimes_{\max} B) \otimes_{\max} C \simeq_{\star} A \otimes_{\max} (B \otimes_{\max} C)`,
+sending $`(a \otimes b) \otimes c` to $`a \otimes (b \otimes c)`.
 
-Both maps come from the unital universal property `TauCeti.MaxTensorProduct.liftStarAlgHom`. In
-`A ⊗max (B ⊗max C)` the three inclusions `a ↦ a ⊗ 1`, `b ↦ 1 ⊗ (b ⊗ 1)` and `c ↦ 1 ⊗ (1 ⊗ c)`
-commute pairwise; the first two integrate to a unital star homomorphism
-`A ⊗max B → A ⊗max (B ⊗max C)` whose range commutes with the third
-(`TauCeti.CStarTensorProduct.commute_of_forall_tmul`: a star homomorphism out of a C*-tensor
-product whose values on elementary tensors commute with `y` has all its values commuting with
-`y`), so the universal property applies again. The inverse is built in the same way, and the two
-composites are the identity by `TauCeti.CStarTensorProduct.starAlgHom_ext'`.
-The algebras share a universe because the universal property `TauCeti.MaxTensorProduct.lift` maps
-into C*-algebras in the universe of `A ⊗max B`.
+Both maps come from the unital universal property
+{name}`TauCeti.MaxTensorProduct.liftStarAlgHom`. In $`A \otimes_{\max} (B \otimes_{\max} C)` the
+three inclusions $`a \mapsto a \otimes 1`, $`b \mapsto 1 \otimes (b \otimes 1)` and
+$`c \mapsto 1 \otimes (1 \otimes c)` commute pairwise; the first two integrate to a unital star
+homomorphism $`A \otimes_{\max} B \to A \otimes_{\max} (B \otimes_{\max} C)` whose range commutes
+with the third ({name}`TauCeti.CStarTensorProduct.commute_of_forall_tmul`: a star homomorphism out
+of a C\*-tensor product whose values on elementary tensors commute with $`y` has all its values
+commuting with $`y`), so the universal property applies again. The inverse is built in the same
+way, and the two composites are the identity by
+{name}`TauCeti.CStarTensorProduct.starAlgHom_ext'`.
+The algebras share a universe because the universal property {name}`TauCeti.MaxTensorProduct.lift`
+maps into C\*-algebras in the universe of $`A \otimes_{\max} B`.
 
 ## Main declarations
 
-* `TauCeti.MaxTensorProduct.assoc`: the associator for unital `A`, `B`, `C`.
+* {forward}`TauCeti.MaxTensorProduct.assoc`: the associator for unital $`A`, $`B`, $`C`.
 
 ## Main statements
 
-* `TauCeti.MaxTensorProduct.assoc_of_of_tmul`: the associator on elementary tensors.
-* `TauCeti.MaxTensorProduct.assoc_symm_of_tmul_of`: its inverse on elementary tensors.
+* {forward}`TauCeti.MaxTensorProduct.assoc_of_of_tmul`: the associator on elementary tensors.
+* {forward}`TauCeti.MaxTensorProduct.assoc_symm_of_tmul_of`: its inverse on elementary tensors.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.2.1–II.9.2.3 (the maximal tensor product and its universal property).
 -/
 
@@ -58,14 +62,15 @@ open CStarTensorProduct
 
 variable {A B C : Type u} [CStarAlgebra A] [CStarAlgebra B] [CStarAlgebra C]
 
-/-- The unital star homomorphism `A ⊗max B → A ⊗max (B ⊗max C)`, `a ⊗ b ↦ a ⊗ (b ⊗ 1)`. -/
+/-- The unital star homomorphism $`A \otimes\max B \to A \otimes\max(B \otimes\max C)`,
+$`a \otimes b \mapsto a \otimes (b \otimes 1)`. -/
 private def assocLeft :
     MaxTensorProduct A B →⋆ₐ[ℂ] MaxTensorProduct A (MaxTensorProduct B C) :=
   liftStarAlgHom (includeLeft _)
     ((includeRight (maxCStarTensorNorm A (MaxTensorProduct B C))).comp (includeLeft _))
     fun _ _ ↦ by rw [StarAlgHom.comp_apply]; exact commute_includeLeft_includeRight _ _
 
-/-- The inclusion `C → A ⊗max (B ⊗max C)`, `c ↦ 1 ⊗ (1 ⊗ c)`. -/
+/-- The inclusion $`C \to A \otimes\max(B \otimes\max C)`, $`c \mapsto 1 \otimes (1 \otimes c)`. -/
 private def assocRight : C →⋆ₐ[ℂ] MaxTensorProduct A (MaxTensorProduct B C) :=
   (includeRight (maxCStarTensorNorm A (MaxTensorProduct B C))).comp (includeRight _)
 
@@ -87,16 +92,18 @@ private theorem commute_assocLeft_assocRight (x : MaxTensorProduct A B) (c : C) 
     ((commute_includeLeft_includeRight (N := maxCStarTensorNorm B C) b c).map
       (includeRight (maxCStarTensorNorm A (MaxTensorProduct B C))))
 
-/-- The unital star homomorphism `(A ⊗max B) ⊗max C → A ⊗max (B ⊗max C)`. -/
+/-- The unital star homomorphism
+$`(A \otimes\max B) \otimes\max C \to A \otimes\max(B \otimes\max C)`. -/
 private def assocHom :
     MaxTensorProduct (MaxTensorProduct A B) C →⋆ₐ[ℂ] MaxTensorProduct A (MaxTensorProduct B C) :=
   liftStarAlgHom assocLeft assocRight commute_assocLeft_assocRight
 
-/-- The inclusion `A → (A ⊗max B) ⊗max C`, `a ↦ (a ⊗ 1) ⊗ 1`. -/
+/-- The inclusion $`A \to (A \otimes\max B) \otimes\max C`, $`a \mapsto (a \otimes 1) \otimes 1`. -/
 private def assocSymmLeft : A →⋆ₐ[ℂ] MaxTensorProduct (MaxTensorProduct A B) C :=
   (includeLeft (maxCStarTensorNorm (MaxTensorProduct A B) C)).comp (includeLeft _)
 
-/-- The unital star homomorphism `B ⊗max C → (A ⊗max B) ⊗max C`, `b ⊗ c ↦ (1 ⊗ b) ⊗ c`. -/
+/-- The unital star homomorphism $`B \otimes\max C \to (A \otimes\max B) \otimes\max C`,
+$`b \otimes c \mapsto (1 \otimes b) \otimes c`. -/
 private def assocSymmRight :
     MaxTensorProduct B C →⋆ₐ[ℂ] MaxTensorProduct (MaxTensorProduct A B) C :=
   liftStarAlgHom ((includeLeft (maxCStarTensorNorm (MaxTensorProduct A B) C)).comp
@@ -121,7 +128,8 @@ private theorem commute_assocSymmLeft_assocSymmRight (a : A) (x : MaxTensorProdu
       (includeLeft (maxCStarTensorNorm (MaxTensorProduct A B) C))).symm)
     (commute_includeLeft_includeRight _ c).symm
 
-/-- The unital star homomorphism `A ⊗max (B ⊗max C) → (A ⊗max B) ⊗max C`. -/
+/-- The unital star homomorphism
+$`A \otimes\max(B \otimes\max C) \to (A \otimes\max B) \otimes\max C`. -/
 private def assocSymmHom :
     MaxTensorProduct A (MaxTensorProduct B C) →⋆ₐ[ℂ] MaxTensorProduct (MaxTensorProduct A B) C :=
   liftStarAlgHom assocSymmLeft assocSymmRight commute_assocSymmLeft_assocSymmRight
@@ -137,9 +145,10 @@ private theorem assocHom_comp_assocSymmHom :
     simp [assocHom, assocSymmHom, assocLeft, assocRight, assocSymmLeft, assocSymmRight]
 
 variable (A B C) in
-/-- **Associativity of the maximal tensor product** of unital C*-algebras: the star isomorphism
-`(A ⊗max B) ⊗max C ≃ A ⊗max (B ⊗max C)` sending `(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`
-(`TauCeti.MaxTensorProduct.assoc_of_of_tmul`). -/
+/-- _Associativity of the maximal tensor product_ of unital C\*-algebras: the star isomorphism
+$`(A \otimes_{\max} B) \otimes_{\max} C \simeq_{\star} A \otimes_{\max} (B \otimes_{\max} C)`
+sending $`(a \otimes b) \otimes c` to $`a \otimes (b \otimes c)`
+({forward}`TauCeti.MaxTensorProduct.assoc_of_of_tmul`). -/
 def assoc :
     MaxTensorProduct (MaxTensorProduct A B) C ≃⋆ₐ[ℂ] MaxTensorProduct A (MaxTensorProduct B C) :=
   StarAlgEquiv.ofStarAlgHom assocHom assocSymmHom assocSymmHom_comp_assocHom
@@ -151,14 +160,14 @@ private theorem assoc_apply (x : MaxTensorProduct (MaxTensorProduct A B) C) :
     assoc A B C x = assocHom x :=
   rfl
 
-/-- The associator sends `(a ⊗ b) ⊗ c` to `a ⊗ (b ⊗ c)`. -/
+/-- The associator sends $`(a \otimes b) \otimes c` to $`a \otimes (b \otimes c)`. -/
 @[simp]
 theorem assoc_of_of_tmul (a : A) (b : B) (c : C) :
     assoc A B C (of (maxCStarTensorNorm _ C) (of (maxCStarTensorNorm A B) (a ⊗ₜ b) ⊗ₜ c)) =
       of (maxCStarTensorNorm A _) (a ⊗ₜ of (maxCStarTensorNorm B C) (b ⊗ₜ c)) := by
   simp [assoc_apply, assocHom, assocLeft_of_tmul, assocRight_apply, ← map_mul]
 
-/-- The inverse of the associator sends `a ⊗ (b ⊗ c)` to `(a ⊗ b) ⊗ c`. -/
+/-- The inverse of the associator sends $`a \otimes (b \otimes c)` to $`(a \otimes b) \otimes c`. -/
 @[simp]
 theorem assoc_symm_of_tmul_of (a : A) (b : B) (c : C) :
     (assoc A B C).symm

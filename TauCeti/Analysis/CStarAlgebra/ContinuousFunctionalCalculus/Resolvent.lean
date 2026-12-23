@@ -7,32 +7,37 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 import TauCeti.Algebra.Algebra.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent in the continuous functional calculus
 
-For an element `a` satisfying the predicate of a continuous functional calculus and a point `z` of
-its resolvent set, the function `w ↦ (z - w)⁻¹` is continuous on the spectrum of `a`, and its
-functional calculus is the resolvent `(z - a)⁻¹`. Likewise, for a self-adjoint `a` and a real `k`
-with `1 + k a` invertible, `a (1 + k a)⁻¹` is the image of `a` under the fractional linear function
-`x ↦ x / (1 + k x)`.
+For an element $`a` satisfying the predicate of a continuous functional calculus and a point $`z` of
+its resolvent set, the function $`w \mapsto (z - w)^{-1}` is continuous on the spectrum of $`a`, and
+its functional calculus is the resolvent $`(z - a)^{-1}`. Likewise, for a self-adjoint $`a` and a
+real $`k` with $`1 + k a` invertible, $`a (1 + k a)^{-1}` is the image of $`a` under the fractional
+linear function $`x \mapsto x / (1 + k x)`.
 
 ## Main results
 
-* `TauCeti.continuousOn_inv_sub_of_mem_resolventSet`: `w ↦ (z - w)⁻¹` is continuous on the
-  spectrum of `a` for `z` in the resolvent set of `a`.
-* `TauCeti.cfc_inv_sub_eq_resolvent`: `cfc (fun w ↦ (z - w)⁻¹) a = resolvent a z` for `z` in the
-  resolvent set of `a`.
-* `IsSelfAdjoint.cfc_div_one_add_mul`: `cfc (fun x ↦ x / (1 + k x)) a = a (1 + k a)⁻¹` when
-  `1 + k a` is invertible.
+* {forward}`TauCeti.continuousOn_inv_sub_of_mem_resolventSet`: $`w \mapsto (z - w)^{-1}` is
+  continuous on the spectrum of $`a` for $`z` in the resolvent set of $`a`.
+* {forward}`TauCeti.cfc_inv_sub_eq_resolvent`:
+  $`\operatorname{cfc}(w \mapsto (z - w)^{-1}, a) = \operatorname{resolvent}(a, z)` for $`z` in the
+  resolvent set of $`a`.
+* {forward}`IsSelfAdjoint.cfc_div_one_add_mul`:
+  $`\operatorname{cfc}(x \mapsto x / (1 + k x), a) = a (1 + k a)^{-1}` when $`1 + k a` is
+  invertible.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- For `z` in the resolvent set of `a`, the function `w ↦ (z - w)⁻¹` is continuous on the
-spectrum of `a`, since `z - w` does not vanish there. -/
+/-- For {lean}`z` in the resolvent set of {lean}`a`, the function $`w \mapsto (z - w)^{-1}` is
+continuous on the spectrum of {lean}`a`, since $`z - w` does not vanish there. -/
 theorem continuousOn_inv_sub_of_mem_resolventSet {R A : Type*} [Field R] [TopologicalSpace R]
     [IsTopologicalRing R] [ContinuousInv₀ R] [Ring A] [Algebra R A] {a : A} {z : R}
     (hz : z ∈ resolventSet R a) : ContinuousOn (fun w ↦ (z - w)⁻¹) (spectrum R a) :=
@@ -43,8 +48,9 @@ variable {R A : Type*} {p : A → Prop} [Field R] [StarRing R] [MetricSpace R]
   [IsTopologicalRing R] [ContinuousStar R] [ContinuousInv₀ R] [TopologicalSpace A] [Ring A]
   [StarRing A] [Algebra R A] [ContinuousFunctionalCalculus R A p]
 
-/-- **The resolvent through the functional calculus.** For `z` in the resolvent set of
-`a`, the functional calculus of `w ↦ (z - w)⁻¹` at `a` is the resolvent `(z - a)⁻¹`. -/
+/-- *The resolvent through the functional calculus.* For {lean}`z` in the resolvent set of
+{lean}`a`, the functional calculus of $`w \mapsto (z - w)^{-1}` at {lean}`a` is the resolvent
+$`(z - a)^{-1}`. -/
 theorem cfc_inv_sub_eq_resolvent {a : A} {z : R} (hz : z ∈ resolventSet R a)
     (ha : p a := by cfc_tac) : cfc (fun w ↦ (z - w)⁻¹) a = resolvent a z := by
   have hne : ∀ w ∈ spectrum R a, z - w ≠ 0 := fun w hw h0 =>
@@ -59,8 +65,8 @@ namespace IsSelfAdjoint
 variable {A : Type*} [Ring A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A}
 
-/-- For a self-adjoint `a` with `1 + k a` invertible, `a (1 + k a)⁻¹` is the image of `a` under the
-fractional linear function `x ↦ x / (1 + k x)`. -/
+/-- For a self-adjoint {lean}`a` with $`1 + k a` invertible, $`a (1 + k a)^{-1}` is the image of
+{lean}`a` under the fractional linear function $`x \mapsto x / (1 + k x)`. -/
 theorem cfc_div_one_add_mul (ha : IsSelfAdjoint a) {k : ℝ} (hk : IsUnit (1 + k • a)) :
     cfc (fun x : ℝ ↦ x / (1 + k * x)) a = a * Ring.inverse (1 + k • a) := by
   have hne := spectrum.isUnit_one_add_smul_iff.1 hk

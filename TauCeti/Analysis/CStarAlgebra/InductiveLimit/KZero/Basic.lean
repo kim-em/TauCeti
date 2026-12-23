@@ -11,50 +11,54 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.EntryNorm
 import TauCeti.Analysis.CStarAlgebra.Projection.Approximate
 import TauCeti.Analysis.CStarAlgebra.Projection.Perturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of `V` and `K₀` along C⋆-inductive limits
+# Continuity of $`V` and $`K_0` along C⋆-inductive limits
 
-Let `(A i, f i j)` be a directed system of C⋆-algebras, possibly without unit and with connecting
-maps that need not be injective, and `L = CStarInductiveLimit A f` its C⋆-inductive limit with
-canonical maps `of i : A i → L`. The projection monoid `V(L)` and its Grothendieck group `K₀(L)`
-are the colimits of those of the stages:
+Let $`(A_i, f_{ij})` be a directed system of C⋆-algebras, possibly without unit and with connecting
+maps that need not be injective, and $`L = \operatorname{CStarInductiveLimit}(A, f)` its
+C⋆-inductive limit with canonical maps $`of i : A i \to L`. The projection monoid $`V(L)` and its
+Grothendieck group $`K_0(L)` are the colimits of those of the stages:
 
-* every matrix projection over `L` is Murray–von Neumann equivalent to the image of a matrix
+* every matrix projection over $`L` is Murray–von Neumann equivalent to the image of a matrix
   projection over some stage
-  (`TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_of`);
-* matrix projections over `A i` whose images in `L` are equivalent become equivalent in some
-  later stage (`TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_f`).
+  ({forward}`TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_of`);
+* matrix projections over $`A_i` whose images in $`L` are equivalent become equivalent in some
+  later stage ({forward}`TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_f`).
 
-Consequently every element of `V(L)` and of `K₀(L)` comes from a stage, and two elements of
-`V(A i)`, or of `K₀(A i)`, with the same image in `V(L)`, or `K₀(L)`, have the same image in some
-later stage (`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_of_eq`,
-`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_f_eq_of_map_of_eq` and their
-`ProjectionKZero` versions). For a directed system of unital C⋆-algebras along unital maps,
-`TauCeti.ProjectionKZero` is the operator `K₀`-group, so this is the continuity of `K₀`.
+Consequently every element of $`V(L)` and of $`K_0(L)` comes from a stage, and two elements of
+$`V(A_i)`, or of $`K_0(A i)`, with the same image in $`V(L)`, or $`K_0(L)`, have the same image in
+some later stage ({forward}`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_of_eq`,
+{forward}`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_f_eq_of_map_of_eq` and their
+{forward_lean (ns := TauCeti.CStarInductiveLimit)}`ProjectionKZero` versions). For a directed system
+of unital C⋆-algebras along unital maps, {name}`TauCeti.ProjectionKZero` is the operator
+$`K_0`-group, so this is the continuity of $`K_0`.
 
-The proofs perturb. A projection `P` over `L` is approximated by the image of a self-adjoint
-matrix `x` over a stage, whose defect `x - x * x` becomes small in a later stage since the norm in
-`L` of an element of a stage is the infimum of the norms of its images in the later stages; the
-rounding of `x` (`TauCeti.exists_isStarProjection_norm_sub_le`) is then a projection whose image
-is within distance `1` of `P`, hence equivalent to `P`. For the injectivity, the projections are
-padded to ones of the same size; a partial isometry implementing the equivalence in `L` is
-approximated from a stage and compressed between the two projections, and the resulting
-approximate partial isometry becomes good enough in a later stage to give an exact equivalence
-there (`IsStarProjection.exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one`).
+The proofs perturb. A projection $`P` over $`L` is approximated by the image of a self-adjoint
+matrix $`x` over a stage, whose defect $`x - x \cdot x` becomes small in a later stage since the
+norm in $`L` of an element of a stage is the infimum of the norms of its images in the later stages;
+the rounding of $`x` ({name}`TauCeti.exists_isStarProjection_norm_sub_le`) is then a projection
+whose image is within distance $`1` of $`P`, hence equivalent to $`P`. For the injectivity, the
+projections are padded to ones of the same size; a partial isometry implementing the equivalence in
+$`L` is approximated from a stage and compressed between the two projections, and the resulting
+approximate partial isometry becomes good enough in a later stage to give an exact equivalence there
+({name}`IsStarProjection.exists_star_mul_self_eq_of_norm_star_mul_self_sub_lt_one`).
 
 ## Main statements
 
-* `TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_of`
-* `TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_f`
-* `TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_of_eq`
-* `TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_f_eq_of_map_of_eq`
-* `TauCeti.CStarInductiveLimit.exists_projectionKZero_map_of_eq`
-* `TauCeti.CStarInductiveLimit.exists_projectionKZero_map_f_eq_zero_of_map_of_eq_zero`
+* {forward}`TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_of`
+* {forward}`TauCeti.CStarInductiveLimit.exists_isMurrayVonNeumannEquivalent_map_f`
+* {forward}`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_of_eq`
+* {forward}`TauCeti.CStarInductiveLimit.exists_projectionMonoid_map_f_eq_of_map_of_eq`
+* {forward}`TauCeti.CStarInductiveLimit.exists_projectionKZero_map_of_eq`
+* {forward}`TauCeti.CStarInductiveLimit.exists_projectionKZero_map_f_eq_zero_of_map_of_eq_zero`
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   5.2.4.
 -/
 
@@ -94,8 +98,9 @@ private theorem mapₙₐ_f_mapₙₐ_f {i j k : ι} (hij : i ≤ j) (hjk : j �
       CStarMatrix.mapₙₐ (NonUnitalStarAlgHom.ofClass (f i k (hij.trans hjk))) M :=
   CStarMatrix.ext fun _ _ => DirectedSystem.map_map (f := (f · · ·)) hij hjk _
 
-/-- The numerical facts behind the perturbation estimates: for `n ≥ 0`, `c = n² + 1`,
-`ε = 1 / (64 c²)` and `η = n² ε`, we have `0 < ε`, `η ≤ 1/64` and `n² η ≤ 1/64`. -/
+/-- The numerical facts behind the perturbation estimates: for $`n \ge 0`, $`c = n^2 + 1`,
+$`\varepsilon = 1 / (64 c^2)` and $`\eta = n^2 \varepsilon`, we have $`0 < \varepsilon`,
+$`\eta \le 1/64` and $`n^2 \eta \le 1/64`. -/
 private theorem estimates (n : ℝ) (hn : 0 ≤ n) :
     0 < 1 / (64 * (n * n + 1) * (n * n + 1)) ∧
       n * n * (1 / (64 * (n * n + 1) * (n * n + 1))) ≤ 1 / 64 ∧
@@ -114,8 +119,9 @@ private theorem estimates (n : ℝ) (hn : 0 ≤ n) :
       ≤ (n * n + 1) * (1 / (64 * (n * n + 1))) := by gcongr
     _ = 1 / 64 := by field_simp
 
-/-- **Approximating matrices over the limit.** A matrix over the C⋆-inductive limit is within
-`card N ^ 2 * ε` of the image of a matrix over a stage, which can be taken above any index. -/
+/-- *Approximating matrices over the limit.* A matrix over the C⋆-inductive limit is within
+$`\operatorname{card} N^2 \cdot \varepsilon` of the image of a matrix over a stage, which can be
+taken above any index. -/
 private theorem exists_norm_mapₙₐ_sub_le (M : CStarMatrix N N (CStarInductiveLimit A f))
     (i₀ : ι) {ε : ℝ} (hε : 0 < ε) :
     ∃ k, i₀ ≤ k ∧ ∃ Y : CStarMatrix N N (A k),
@@ -124,9 +130,9 @@ private theorem exists_norm_mapₙₐ_sub_le (M : CStarMatrix N N (CStarInductiv
   exact ⟨k, hk, CStarMatrix.ofMatrix (Matrix.of fun a b => y (a, b)),
     CStarMatrix.norm_le_card_mul_of_forall_norm_entry_le _ fun a b => (hy (a, b)).le⟩
 
-/-- **Uniform decay of matrices.** If finitely many matrices over `A k` have images of norm
-`< c` over the C⋆-inductive limit, their images over some later stage have norm at most
-`card N ^ 2 * c`. -/
+/-- *Uniform decay of matrices.* If finitely many matrices over {lean}`A k` have images of norm
+$`< c` over the C⋆-inductive limit, their images over some later stage have norm at most
+$`\operatorname{card} N^2 \cdot c`. -/
 private theorem exists_forall_norm_mapₙₐ_le [∀ i, PartialOrder (A i)]
     [∀ i, StarOrderedRing (A i)] {β : Type*} [Finite β] {k : ι}
     (E : β → CStarMatrix N N (A k)) {c : ℝ}
@@ -141,8 +147,8 @@ private theorem exists_forall_norm_mapₙₐ_le [∀ i, PartialOrder (A i)]
   exact ⟨j, hkj, fun b => CStarMatrix.norm_le_card_mul_of_forall_norm_entry_le _
     fun a a' => (hj (b, a, a')).le⟩
 
-/-- **Lifting projections, matrix form.** A projection `P` over the C⋆-inductive limit is within
-distance `1` of the image of a projection over some stage. -/
+/-- *Lifting projections, matrix form.* A projection {lean}`P` over the C⋆-inductive limit is within
+distance $`1` of the image of a projection over some stage. -/
 private theorem exists_isStarProjection_norm_mapₙₐ_sub_lt_one
     {P : CStarMatrix N N (CStarInductiveLimit A f)} (hP : IsStarProjection P) :
     ∃ i, ∃ p : CStarMatrix N N (A i), IsStarProjection p ∧
@@ -194,9 +200,9 @@ private theorem exists_isStarProjection_norm_mapₙₐ_sub_lt_one
         rwa [norm_sub_rev]
     _ < 1 := by linarith
 
-/-- **Approximate equivalence descends, matrix form.** If projections `p` and `q` over `A i` have
-images in the C⋆-inductive limit that are equivalent through a partial isometry `v`, they become
-equivalent in some later stage. -/
+/-- *Approximate equivalence descends, matrix form.* If projections {lean}`p` and {lean}`q` over
+{lean}`A i` have images in the C⋆-inductive limit that are equivalent through a partial isometry
+{lean}`v`, they become equivalent in some later stage. -/
 private theorem exists_star_mul_self_eq_mapₙₐ_f {i : ι}
     {p q : CStarMatrix N N (A i)} (hp : IsStarProjection p) (hq : IsStarProjection q)
     {v : CStarMatrix N N (CStarInductiveLimit A f)}
@@ -250,7 +256,7 @@ private theorem exists_star_mul_self_eq_mapₙₐ_f {i : ι}
       (by linarith) (by linarith)
   exact ⟨j, hik.trans hkj, u, by rw [hu₁, hχψ], by rw [hu₂, hχψ]⟩
 
-/-- **Lifting projections.** Every matrix projection over the C⋆-inductive limit is
+/-- *Lifting projections.* Every matrix projection over the C⋆-inductive limit is
 Murray–von Neumann equivalent to the image of a matrix projection of the same size over some
 stage. -/
 theorem exists_isMurrayVonNeumannEquivalent_map_of {P : Matrix N N (CStarInductiveLimit A f)}
@@ -267,9 +273,9 @@ theorem exists_isMurrayVonNeumannEquivalent_map_of {P : Matrix N N (CStarInducti
     ?_⟩
   simpa using CStarMatrix.isMurrayVonNeumannEquivalent_of_star_mul_self_eq hφp hP' hv₁ hv₂
 
-/-- **Equivalence descends, same size.** If matrix projections `p` and `q` over `A i` of the same
-size have Murray–von Neumann equivalent images in the C⋆-inductive limit, their images in some
-later stage are equivalent. -/
+/-- *Equivalence descends, same size.* If matrix projections {lean}`p` and {lean}`q` over
+{lean}`A i` of the same size have Murray–von Neumann equivalent images in the C⋆-inductive limit,
+their images in some later stage are equivalent. -/
 private theorem exists_isMurrayVonNeumannEquivalent_map_f_of_same_size {i : ι}
     {p q : Matrix N N (A i)} (hp : IsStarProjection p) (hq : IsStarProjection q)
     (h : IsMurrayVonNeumannEquivalent (p.map (of A f i)) (q.map (of A f i))) :
@@ -291,9 +297,9 @@ private theorem exists_isMurrayVonNeumannEquivalent_map_f_of_same_size {i : ι}
   simpa using
     CStarMatrix.isMurrayVonNeumannEquivalent_of_star_mul_self_eq (hp'.map _) (hq'.map _) hu₁ hu₂
 
-/-- **Equivalence descends.** If matrix projections `p` and `q` over `A i`, of possibly different
-sizes, have Murray–von Neumann equivalent images in the C⋆-inductive limit, their images in some
-later stage are equivalent. -/
+/-- *Equivalence descends.* If matrix projections {lean}`p` and {lean}`q` over {lean}`A i`, of
+possibly different sizes, have Murray–von Neumann equivalent images in the C⋆-inductive limit, their
+images in some later stage are equivalent. -/
 theorem exists_isMurrayVonNeumannEquivalent_map_f {m n : Type*} [Fintype m] [Fintype n] {i : ι}
     {p : Matrix m m (A i)} {q : Matrix n n (A i)} (hp : IsStarProjection p)
     (hq : IsStarProjection q)
@@ -321,7 +327,7 @@ section ProjectionMonoid
 
 open NonUnitalStarRingHom (ofClass)
 
-/-- The maps induced on `V` by the canonical maps are compatible with the connecting maps. -/
+/-- The maps induced on $`V` by the canonical maps are compatible with the connecting maps. -/
 @[simp]
 theorem projectionMonoid_map_of_map_f {i j : ι} (hij : i ≤ j) (y : ProjectionMonoid (A i)) :
     ProjectionMonoid.map (ofClass (of A f j)) (ProjectionMonoid.map (ofClass (f i j hij)) y) =
@@ -332,7 +338,7 @@ theorem projectionMonoid_map_of_map_f {i j : ι} (hij : i ≤ j) (y : Projection
   exact of_f hij a
 
 omit [IsDirectedOrder ι] [Nonempty ι] in
-/-- The maps induced on `V` by the connecting maps compose. -/
+/-- The maps induced on $`V` by the connecting maps compose. -/
 @[simp]
 theorem projectionMonoid_map_f_map_f {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k)
     (y : ProjectionMonoid (A i)) :
@@ -343,7 +349,7 @@ theorem projectionMonoid_map_f_map_f {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k
   ext a
   exact DirectedSystem.map_map (f := (f · · ·)) hij hjk a
 
-/-- The maps induced on `K₀` by the canonical maps are compatible with the connecting maps. -/
+/-- The maps induced on $`K_0` by the canonical maps are compatible with the connecting maps. -/
 @[simp]
 theorem projectionKZero_map_of_map_f {i j : ι} (hij : i ≤ j) (y : ProjectionKZero (A i)) :
     ProjectionKZero.map (ofClass (of A f j)) (ProjectionKZero.map (ofClass (f i j hij)) y) =
@@ -354,7 +360,7 @@ theorem projectionKZero_map_of_map_f {i j : ι} (hij : i ≤ j) (y : ProjectionK
   exact of_f hij a
 
 omit [IsDirectedOrder ι] [Nonempty ι] in
-/-- The maps induced on `K₀` by the connecting maps compose. -/
+/-- The maps induced on $`K_0` by the connecting maps compose. -/
 @[simp]
 theorem projectionKZero_map_f_map_f {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k)
     (y : ProjectionKZero (A i)) :
@@ -365,7 +371,7 @@ theorem projectionKZero_map_f_map_f {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k)
   ext a
   exact DirectedSystem.map_map (f := (f · · ·)) hij hjk a
 
-/-- **Continuity of `V`, surjectivity.** Every element of the projection monoid of the
+/-- *Continuity of $`V`, surjectivity.* Every element of the projection monoid of the
 C⋆-inductive limit is the image of an element of the projection monoid of some stage. -/
 theorem exists_projectionMonoid_map_of_eq (x : ProjectionMonoid (CStarInductiveLimit A f)) :
     ∃ i, ∃ y : ProjectionMonoid (A i), ProjectionMonoid.map (ofClass (of A f i)) y = x := by
@@ -376,7 +382,7 @@ theorem exists_projectionMonoid_map_of_eq (x : ProjectionMonoid (CStarInductiveL
       rw [ProjectionMonoid.map_mk]
       exact (ProjectionMonoid.mk_eq_mk_iff _ _).2 h⟩
 
-/-- **Continuity of `V`, injectivity.** Two elements of the projection monoid of a stage with the
+/-- *Continuity of $`V`, injectivity.* Two elements of the projection monoid of a stage with the
 same image in the projection monoid of the C⋆-inductive limit have the same image in some later
 stage. -/
 theorem exists_projectionMonoid_map_f_eq_of_map_of_eq {i : ι} {y z : ProjectionMonoid (A i)}
@@ -392,8 +398,8 @@ theorem exists_projectionMonoid_map_f_eq_of_map_of_eq {i : ι} {y z : Projection
   rw [ProjectionMonoid.map_mk, ProjectionMonoid.map_mk, ProjectionMonoid.mk_eq_mk_iff]
   exact hj
 
-/-- **Continuity of `K₀`, surjectivity.** Every element of the projection `K₀`-group of the
-C⋆-inductive limit is the image of an element of the projection `K₀`-group of some stage. -/
+/-- *Continuity of $`K_0`, surjectivity.* Every element of the projection $`K_0`-group of the
+C⋆-inductive limit is the image of an element of the projection $`K_0`-group of some stage. -/
 theorem exists_projectionKZero_map_of_eq (x : ProjectionKZero (CStarInductiveLimit A f)) :
     ∃ i, ∃ y : ProjectionKZero (A i), ProjectionKZero.map (ofClass (of A f i)) y = x := by
   obtain ⟨a, b, rfl⟩ := Algebra.GrothendieckAddGroup.exists_eq_sub_of x
@@ -405,7 +411,7 @@ theorem exists_projectionKZero_map_of_eq (x : ProjectionKZero (CStarInductiveLim
   rw [map_sub, ProjectionKZero.map_of, ProjectionKZero.map_of, projectionMonoid_map_of_map_f,
     projectionMonoid_map_of_map_f]
 
-/-- **Continuity of `K₀`, injectivity.** An element of the projection `K₀`-group of a stage
+/-- *Continuity of $`K_0`, injectivity.* An element of the projection $`K_0`-group of a stage
 that vanishes in the C⋆-inductive limit vanishes in some later stage. -/
 theorem exists_projectionKZero_map_f_eq_zero_of_map_of_eq_zero {i : ι}
     {y : ProjectionKZero (A i)} (h : ProjectionKZero.map (ofClass (of A f i)) y = 0) :

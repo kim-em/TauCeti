@@ -8,38 +8,44 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Category.Basic
 public import TauCeti.CategoryTheory.Dagger.Biproduct
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orthogonal sums in C*-categories
+# Orthogonal sums in C\*-categories
 
-In a C*-category every finite biproduct can be made orthogonal without changing its point. For a
-finite bicone `c` of a family `F`, the endomorphism `h = ∑ j, π_j† π_j` of `c.pt` (in categorical
-order `∑ j, c.π j ≫ dagger (c.π j)`) is positive in the C*-algebra `End c.pt`. With `u` its
-positive square root, the inclusions `c.ι j ≫ u` and the projections `u ≫ dagger (c.ι j)` form an
-orthogonal bicone `c.orthogonalize` on the same point. When `c` is a limit bicone, `h` is
-invertible with inverse `∑ j, ι_j ι_j†`, and `c.orthogonalize` is again a limit bicone.
+In a C\*-category every finite biproduct can be made orthogonal without changing its point. For a
+finite bicone $`c` of a family $`F`, the endomorphism $`h = \sum_j \pi_j^\dagger \pi_j` of
+$`c.\mathrm{pt}` (in categorical order
+$`\sum_j c.\pi(j) \gg \operatorname{dagger}(c.\pi(j))`) is positive in the C\*-algebra
+$`\operatorname{End}(c.\mathrm{pt})`. With $`u` its positive square root, the inclusions
+$`c.\iota(j) \gg u` and the projections $`u \gg \operatorname{dagger}(c.\iota(j))` form an
+orthogonal bicone $`c.\operatorname{orthogonalize}` on the same point. When $`c` is a limit
+bicone, $`h` is invertible with inverse $`\sum_j \iota_j \iota_j^\dagger`, and
+$`c.\operatorname{orthogonalize}` is again a limit bicone.
 
-Hence a finite family of objects of a C*-category has an orthogonal sum exactly when it has a
-native biproduct (`TauCeti.CStarCategory.hasOrthogonalBiproduct_iff`), and by
-`CategoryTheory.Limits.Bicone.IsOrthogonal.isUnitary_conePointUniqueUpToIso_hom` this orthogonal
-sum is unique up to a unitary isomorphism. An orthogonal bicone is left unchanged by the
-construction (`CategoryTheory.Limits.Bicone.orthogonalize_eq_self`).
+Hence a finite family of objects of a C\*-category has an orthogonal sum exactly when it has a
+native biproduct ({forward}`TauCeti.CStarCategory.hasOrthogonalBiproduct_iff`), and by
+{name}`CategoryTheory.Limits.Bicone.IsOrthogonal.isUnitary_conePointUniqueUpToIso_hom` this
+orthogonal sum is unique up to a unitary isomorphism. An orthogonal bicone is left unchanged by
+the construction ({forward}`CategoryTheory.Limits.Bicone.orthogonalize_eq_self`).
 
 ## Main declarations
 
-* `CategoryTheory.Limits.Bicone.orthogonalize`: the orthogonal bicone on the point of a finite
-  bicone in a C*-category.
-* `CategoryTheory.Limits.Bicone.isBilimitOrthogonalize`: it is a limit bicone when the original
-  bicone is.
-* `TauCeti.CStarCategory.hasOrthogonalBiproduct_iff`: orthogonal sums and native biproducts of
-  finite families exist together; in particular a finite family with a biproduct has an
-  orthogonal sum, as an instance.
-* `TauCeti.CStarCategory.hasFiniteOrthogonalBiproducts_iff`: a C*-category has finite orthogonal
-  sums exactly when it has finite biproducts, again with the corresponding instance.
+* {forward}`CategoryTheory.Limits.Bicone.orthogonalize`: the orthogonal bicone on the point of a
+  finite bicone in a C\*-category.
+* {forward}`CategoryTheory.Limits.Bicone.isBilimitOrthogonalize`: it is a limit bicone when the
+  original bicone is.
+* {forward}`TauCeti.CStarCategory.hasOrthogonalBiproduct_iff`: orthogonal sums and native
+  biproducts of finite families exist together; in particular a finite family with a biproduct
+  has an orthogonal sum, as an instance.
+* {forward}`TauCeti.CStarCategory.hasFiniteOrthogonalBiproducts_iff`: a C\*-category has finite
+  orthogonal sums exactly when it has finite biproducts, again with the corresponding instance.
 
 ## References
 
-* P. Ghez, R. Lima, J. E. Roberts, *W*-categories*, Pacific J. Math. 120 (1985), 79–109.
+* P. Ghez, R. Lima, J. E. Roberts, _W\*-categories_, Pacific J. Math. 120 (1985), 79–109.
 -/
 
 public section
@@ -58,8 +64,8 @@ namespace CategoryTheory.Limits.Bicone
 
 variable {J : Type w} [Fintype J] {F : J → C}
 
-/-- The positive endomorphism `∑ j, π_j† π_j` of the point of a finite bicone, written
-`∑ j, c.π j ≫ dagger (c.π j)` in categorical order. -/
+/-- The positive endomorphism $`\sum_j \pi_j^\dagger \pi_j` of the point of a finite bicone, written
+{lean}`∑ j, c.π j ≫ dagger (c.π j)` in categorical order. -/
 private def gram (c : Bicone F) : End c.pt :=
   ∑ j, End.of (c.π j ≫ dagger (c.π j))
 
@@ -73,8 +79,8 @@ private theorem gram_nonneg (c : Bicone F) : 0 ≤ gram c :=
   Finset.sum_nonneg fun j _ => End.self_comp_dagger_nonneg (c.π j)
 
 omit [Linear ℂ C] [DaggerLinear ℂ C] [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C] in
-/-- The endomorphism `∑ j, π_j† π_j` sends the adjoint of an inclusion to the corresponding
-projection: `(∑ j, c.π j ≫ dagger (c.π j)) ≫ dagger (c.ι k) = c.π k`. -/
+/-- The endomorphism $`\sum_j \pi_j^\dagger \pi_j` sends the adjoint of an inclusion to the
+corresponding projection: {lean}`(∑ j, c.π j ≫ dagger (c.π j)) ≫ dagger (c.ι k) = c.π k`. -/
 @[reassoc]
 private theorem gram_asHom_comp_dagger_ι (c : Bicone F) (k : J) :
     (gram c).asHom ≫ dagger (c.ι k) = c.π k := by
@@ -86,15 +92,15 @@ private theorem gram_asHom_comp_dagger_ι (c : Bicone F) (k : J) :
       Limits.comp_zero]
   · simp
 
-/-- The adjoint form of `gram_asHom_comp_dagger_ι`: `c.ι k ≫ ∑ j, c.π j ≫ dagger (c.π j)` is
-`dagger (c.π k)`. -/
+/-- The adjoint form of {name}`gram_asHom_comp_dagger_ι`:
+{lean}`c.ι k ≫ ∑ j, c.π j ≫ dagger (c.π j)` is {lean}`dagger (c.π k)`. -/
 private theorem ι_comp_gram_asHom (c : Bicone F) (k : J) :
     c.ι k ≫ (gram c).asHom = dagger (c.π k) := by
   rw [← dagger_dagger (c.ι k ≫ _), dagger_comp, ← End.star_asHom,
     (gram_nonneg c).isSelfAdjoint.star_eq, gram_asHom_comp_dagger_ι]
 
-/-- The positive square root of `∑ j, π_j† π_j`, an automorphism of the point when `c` is a
-limit bicone, used to make `c` orthogonal. -/
+/-- The positive square root of $`\sum_j \pi_j^\dagger \pi_j`, an automorphism of the point when
+{lean}`c` is a limit bicone, used to make {lean}`c` orthogonal. -/
 private def sqrtGram (c : Bicone F) : End c.pt :=
   CFC.sqrt (gram c)
 
@@ -107,16 +113,17 @@ private theorem sqrtGram_asHom_comp_sqrtGram_asHom (c : Bicone F) :
     (sqrtGram c).asHom ≫ (sqrtGram c).asHom = (gram c).asHom := by
   rw [← End.mul_asHom, sqrtGram, CFC.sqrt_mul_sqrt_self _ (gram_nonneg c)]
 
-/-- The square root `CFC.sqrt (∑ k, End.of (c.π k ≫ dagger (c.π k)))` in the definition of
-`orthogonalize` is `sqrtGram c`. -/
+/-- The square root {lean}`CFC.sqrt (∑ k, End.of (c.π k ≫ dagger (c.π k)))` in the definition of
+{forward}`orthogonalize` is {lean}`sqrtGram c`. -/
 private theorem sqrt_sum_eq_sqrtGram (c : Bicone F) :
     CFC.sqrt (∑ k, End.of (c.π k ≫ dagger (c.π k))) = sqrtGram c :=
   rfl
 
-/-- The orthogonal bicone on the point of a finite bicone `c` of a C*-category. With `u` the
-positive square root of `∑ j, π_j† π_j`, its inclusions are `c.ι j ≫ u` and its projections are
-their daggers `u ≫ dagger (c.ι j)`. It is a limit bicone when `c` is
-(`CategoryTheory.Limits.Bicone.isBilimitOrthogonalize`). -/
+/-- The orthogonal bicone on the point of a finite bicone {lean}`c` of a C\*-category. With
+$`u` the positive square root of $`\sum_j \pi_j^\dagger \pi_j`, its inclusions are
+$`c.\iota(j) \gg u` and its projections are their daggers
+$`u \gg \operatorname{dagger}(c.\iota(j))`. It is a limit bicone when {lean}`c` is
+({forward}`CategoryTheory.Limits.Bicone.isBilimitOrthogonalize`). -/
 @[expose]
 def orthogonalize (c : Bicone F) : Bicone F where
   pt := c.pt
@@ -129,22 +136,24 @@ def orthogonalize (c : Bicone F) : Bicone F where
 /-- The orthogonalization of a bicone has the same point. -/
 @[simp] theorem orthogonalize_pt (c : Bicone F) : c.orthogonalize.pt = c.pt := (rfl)
 
-/-- The inclusions of the orthogonalization of `c` are `c.ι j ≫ u`, with `u` the positive square
-root of `∑ k, c.π k ≫ dagger (c.π k)` in the C*-algebra `End c.pt`. -/
+/-- The inclusions of the orthogonalization of {lean}`c` are $`c.\iota(j) \gg u`, with $`u` the
+positive square root of {lean}`∑ k, c.π k ≫ dagger (c.π k)` in the C\*-algebra {lean}`End c.pt`.
+-/
 @[simp, reassoc]
 theorem orthogonalize_ι (c : Bicone F) (j : J) :
     c.orthogonalize.ι j = c.ι j ≫ (CFC.sqrt (∑ k, End.of (c.π k ≫ dagger (c.π k)))).asHom :=
   (rfl)
 
-/-- The projections of the orthogonalization of `c` are `u ≫ dagger (c.ι j)`, with `u` the
-positive square root of `∑ k, c.π k ≫ dagger (c.π k)` in the C*-algebra `End c.pt`. -/
+/-- The projections of the orthogonalization of {lean}`c` are
+$`u \gg \operatorname{dagger}(c.\iota(j))`, with $`u` the positive square root of
+{lean}`∑ k, c.π k ≫ dagger (c.π k)` in the C\*-algebra {lean}`End c.pt`. -/
 @[simp, reassoc]
 theorem orthogonalize_π (c : Bicone F) (j : J) :
     c.orthogonalize.π j = (CFC.sqrt (∑ k, End.of (c.π k ≫ dagger (c.π k)))).asHom ≫
       dagger (c.ι j) :=
   (rfl)
 
-/-- The orthogonalization of a finite bicone in a C*-category is orthogonal. -/
+/-- The orthogonalization of a finite bicone in a C\*-category is orthogonal. -/
 theorem isOrthogonal_orthogonalize (c : Bicone F) : c.orthogonalize.IsOrthogonal :=
   (isOrthogonal_iff _).mpr fun j => by
     rw [orthogonalize_π, orthogonalize_ι, sqrt_sum_eq_sqrtGram]
@@ -153,12 +162,13 @@ theorem isOrthogonal_orthogonalize (c : Bicone F) : c.orthogonalize.IsOrthogonal
       rw [dagger_dagger]
       exact congrArg (c.ι j ≫ ·) (dagger_sqrtGram_asHom c)
 
-/-- The endomorphism `∑ j, ι_j ι_j†` of the point of a finite bicone, written
-`∑ j, dagger (c.ι j) ≫ c.ι j` in categorical order. -/
+/-- The endomorphism $`\sum_j \iota_j \iota_j^\dagger` of the point of a finite bicone, written
+{lean}`∑ j, dagger (c.ι j) ≫ c.ι j` in categorical order. -/
 private def coGram (c : Bicone F) : End c.pt :=
   ∑ j, End.of (dagger (c.ι j) ≫ c.ι j)
 
-/-- For a limit bicone, `∑ j, ι_j ι_j†` is a two-sided inverse of `∑ j, π_j† π_j`. -/
+/-- For a limit bicone, $`\sum_j \iota_j \iota_j^\dagger` is a two-sided inverse of
+$`\sum_j \pi_j^\dagger \pi_j`. -/
 private theorem gram_mul_coGram (c : Bicone F) (hc : c.IsBilimit) :
     gram c * coGram c = 1 ∧ coGram c * gram c = 1 := by
   constructor
@@ -170,7 +180,7 @@ private theorem gram_mul_coGram (c : Bicone F) (hc : c.IsBilimit) :
     simp only [End.mul_asHom, End.one_asHom, coGram, End.sum_asHom, Preadditive.comp_sum,
       gram_asHom_comp_dagger_ι_assoc, IsBilimit.total hc]
 
-/-- The orthogonalization of a finite limit bicone in a C*-category is a limit bicone. -/
+/-- The orthogonalization of a finite limit bicone in a C\*-category is a limit bicone. -/
 def isBilimitOrthogonalize {c : Bicone F} (hc : c.IsBilimit) : c.orthogonalize.IsBilimit :=
   isBilimitOfTotal _ <| by
     -- With `u = √h` and `g = h⁻¹ = ∑ j, ι_j ι_j†`, the total is `u g u = g h = 1`.
@@ -215,7 +225,7 @@ namespace TauCeti.CStarCategory
 
 variable {J : Type w} [Finite J] {F : J → C}
 
-/-- A finite family of objects of a C*-category has an orthogonal sum exactly when it has a
+/-- A finite family of objects of a C\*-category has an orthogonal sum exactly when it has a
 biproduct. -/
 theorem hasOrthogonalBiproduct_iff : HasOrthogonalBiproduct F ↔ HasBiproduct F := by
   refine ⟨fun _ => HasOrthogonalBiproduct.hasBiproduct F, fun _ => ?_⟩
@@ -223,18 +233,18 @@ theorem hasOrthogonalBiproduct_iff : HasOrthogonalBiproduct F ↔ HasBiproduct F
   exact ⟨⟨⟨_, Bicone.isBilimitOrthogonalize (biproduct.isBilimit F)⟩,
     (biproduct.bicone F).isOrthogonal_orthogonalize⟩⟩
 
-/-- A finite family of objects of a C*-category with a biproduct has an orthogonal sum. -/
+/-- A finite family of objects of a C\*-category with a biproduct has an orthogonal sum. -/
 instance [HasBiproduct F] : HasOrthogonalBiproduct F :=
   hasOrthogonalBiproduct_iff.mpr ‹_›
 
 variable (C) in
-/-- A C*-category has finite orthogonal sums exactly when it has finite biproducts. -/
+/-- A C\*-category has finite orthogonal sums exactly when it has finite biproducts. -/
 theorem hasFiniteOrthogonalBiproducts_iff :
     HasFiniteOrthogonalBiproducts C ↔ HasFiniteBiproducts C :=
   ⟨fun _ => HasFiniteOrthogonalBiproducts.hasFiniteBiproducts C,
     fun _ => ⟨fun _ _ => inferInstance⟩⟩
 
-/-- A C*-category with finite biproducts has finite orthogonal sums. -/
+/-- A C\*-category with finite biproducts has finite orthogonal sums. -/
 instance [HasFiniteBiproducts C] : HasFiniteOrthogonalBiproducts C :=
   (hasFiniteOrthogonalBiproducts_iff C).mpr ‹_›
 

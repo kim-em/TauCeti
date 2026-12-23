@@ -7,42 +7,51 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Cone.MappingCone.Basic
 import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of mapping cones
 
-For a homotopy `Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁` between `⋆`-homomorphisms
-`φ₀, φ₁ : A →⋆ₙₐ[ℂ] B`, the endpoint evaluations
-`evalZeroMap Φ : CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₀` and
-`evalOneMap Φ : CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₁` are `⋆`-homotopy
-equivalences. Hence homotopic `⋆`-homomorphisms have `⋆`-homotopy-equivalent mapping cones
-(Blackadar, *Operator Algebras*, II.5.5.10–II.5.5.11).
+For a homotopy $`\Phi` (a {name}`NonUnitalStarAlgHom.Homotopy`) between $`\star`-homomorphisms
+$`\varphi_0, \varphi_1 \colon A \to B`, the endpoint evaluations
+{forward}`TauCeti.CStarMappingCone.evalZeroMap` and {forward}`TauCeti.CStarMappingCone.evalOneMap`
+at $`\Phi`, non-unital $`\star`-homomorphisms over $`\mathbb{C}` from the mapping cone
+({name}`TauCeti.CStarMappingCone`) of {name}`NonUnitalStarAlgHom.Homotopy.toHom` $`\Phi` to the
+mapping cones of $`\varphi_0` and $`\varphi_1` respectively, are $`\star`-homotopy
+equivalences. Hence homotopic $`\star`-homomorphisms have $`\star`-homotopy-equivalent mapping cones
+(Blackadar, _Operator Algebras_, II.5.5.10–II.5.5.11).
 
-The homotopy inverse of `evalZeroMap Φ` rescales and concatenates: it sends `(a, f)` to
-`(a, F)`, where `F(s)(t)` follows the cone path `f` at time `s(1 + t)` until `s(1 + t) = 1`, and
-then the path `Φ a` at time `s(1 + t) - 1`.
+The homotopy inverse of {forward}`TauCeti.CStarMappingCone.evalZeroMap` at $`\Phi` rescales and
+concatenates: it sends $`(a, f)` to $`(a, F)`, where $`F(s)(t)` follows the cone path $`f` at time
+$`s(1 + t)` until $`s(1 + t) = 1`, and then the path $`\Phi(a)` at time $`s(1 + t) - 1`.
 
 ## Main declarations
 
-* `TauCeti.CStarMappingCone.evalMap`, `evalZeroMap`, `evalOneMap`: evaluation of the path
-  coordinate of `C_Φ` at a time `t`, and at the endpoints.
-* `TauCeti.CStarMappingCone.fstHom_comp_evalMap`, `evalMap_comp_inr` (and the endpoint forms):
-  evaluation is the identity on the quotient `A` and evaluation at `t` on the kernel
-  `CStarSuspension C(unitInterval, B)`.
-* `TauCeti.CStarMappingCone.inclZeroMap`: the rescaling-and-concatenation inverse, with
-  `evalZeroMap_comp_inclZeroMap`.
-* `TauCeti.CStarMappingCone.evalZeroHomotopyEquiv`, `symmEquiv`, `evalOneHomotopyEquiv`,
-  `homotopyEquiv`: homotopy invariance of mapping cones.
-* `NonUnitalStarAlgHom.Homotopic.nonempty_starHomotopyEquiv_cStarMappingCone`: homotopic
-  `⋆`-homomorphisms have `⋆`-homotopy-equivalent mapping cones.
+* {forward}`TauCeti.CStarMappingCone.evalMap`, {forward}`TauCeti.CStarMappingCone.evalZeroMap`,
+  {forward}`TauCeti.CStarMappingCone.evalOneMap`: evaluation of the path coordinate of $`C_\Phi`
+  at a time $`t`, and at the endpoints.
+* {forward}`TauCeti.CStarMappingCone.fstHom_comp_evalMap`,
+  {forward}`TauCeti.CStarMappingCone.evalMap_comp_inr` (and the endpoint forms): evaluation is the
+  identity on the quotient $`A` and evaluation at $`t` on the kernel, the suspension
+  ({name}`TauCeti.CStarSuspension`) of $`C([0, 1], B)`.
+* {forward}`TauCeti.CStarMappingCone.inclZeroMap`: the rescaling-and-concatenation inverse, with
+  {forward}`TauCeti.CStarMappingCone.evalZeroMap_comp_inclZeroMap`.
+* {forward}`TauCeti.CStarMappingCone.evalZeroHomotopyEquiv`,
+  {forward}`TauCeti.CStarMappingCone.symmEquiv`,
+  {forward}`TauCeti.CStarMappingCone.evalOneHomotopyEquiv`,
+  {forward}`TauCeti.CStarMappingCone.homotopyEquiv`: homotopy invariance of mapping cones.
+* {forward}`NonUnitalStarAlgHom.Homotopic.nonempty_starHomotopyEquiv_cStarMappingCone`: homotopic
+  $`\star`-homomorphisms have $`\star`-homotopy-equivalent mapping cones.
 
 The construction follows the mapping-cone homotopy invariance of the Tau Ceti contributors in
 https://github.com/TauCetiProject/TauCeti/pull/41355 (paths, cones, suspensions, mapping cones and
-homotopies of C⋆-algebras), rebuilt on `TauCeti.CStarMappingCone`.
+homotopies of C⋆-algebras), rebuilt on {name}`TauCeti.CStarMappingCone`.
 
 ## References
 
-* Bruce Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* Bruce Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   II.5.5.10–II.5.5.11.
 -/
 
@@ -59,7 +68,8 @@ namespace CStarMappingCone
 
 section Reparametrization
 
-/-- Clamped rescaling `(s, t) ↦ min (s * (1 + t)) 1` on `unitInterval × unitInterval`. -/
+/-- Clamped rescaling $`(s, t) \mapsto \min(s \cdot (1 + t), 1)` on
+{lean}`unitInterval × unitInterval`. -/
 private def scaleClamp : C(I × I, I) where
   toFun p := Set.projIcc (0 : ℝ) 1 zero_le_one ((p.1 : ℝ) * (1 + (p.2 : ℝ)))
   continuous_toFun := continuous_projIcc.comp
@@ -84,7 +94,8 @@ private theorem scaleClamp_zero_left (t : I) : scaleClamp (0, t) = 0 := by simp 
 @[simp]
 private theorem scaleClamp_zero_right (s : I) : scaleClamp (s, 0) = s := by simp [scaleClamp]
 
-/-- Clamped shift `(s, t) ↦ max (s * (1 + t) - 1) 0` on `unitInterval × unitInterval`. -/
+/-- Clamped shift $`(s, t) \mapsto \max(s \cdot (1 + t) - 1, 0)` on
+{lean}`unitInterval × unitInterval`. -/
 private def shiftClamp : C(I × I, I) where
   toFun p := Set.projIcc (0 : ℝ) 1 zero_le_one ((p.1 : ℝ) * (1 + (p.2 : ℝ)) - 1)
   continuous_toFun := continuous_projIcc.comp
@@ -110,9 +121,10 @@ private theorem shiftClamp_one_left (t : I) : shiftClamp (1, t) = t := by simp [
 @[simp] private theorem shiftClamp_zero_right (s : I) : shiftClamp (s, 0) = 0 :=
   shiftClamp_of_le_one (by simpa using s.property.2)
 
-/-- Linear homotopy `((r, s), t) ↦ (Set.Icc.convexComb (scaleClamp (s, t)) s r,
-Set.Icc.convexComb (shiftClamp (s, t)) t r)` from `(scaleClamp (s, t), shiftClamp (s, t))` at
-`r = 0` to `(s, t)` at `r = 1`. -/
+/-- Linear homotopy
+{lean}`fun (((r, s), t) : (unitInterval × unitInterval) × unitInterval) => (Set.Icc.convexComb (scaleClamp (s, t)) s r, Set.Icc.convexComb (shiftClamp (s, t)) t r)`
+from $`(\operatorname{scaleClamp}(s, t), \operatorname{shiftClamp}(s, t))` at $`r = 0` to $`(s, t)`
+at $`r = 1`. -/
 private def warpHomotopy : C((I × I) × I, I × I) where
   toFun q :=
     (Set.Icc.convexComb (scaleClamp (q.1.2, q.2)) q.1.2 q.1.1,
@@ -144,8 +156,8 @@ section HomotopyInvariance
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   {φ₀ φ₁ : A →⋆ₙₐ[ℂ] B}
 
-/-- Evaluation `CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone (Φ.eval t)` of the path
-coordinate at `t : unitInterval`. -/
+/-- Evaluation {lean}`CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone (Φ.eval t)` of the path
+coordinate at {lean}`t : unitInterval`. -/
 def evalMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) (t : I) :
     CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone (Φ.eval t) :=
   map (.id ℂ A) (ContinuousMap.evalNonUnitalStarAlgHom ℂ B t) <| by ext a; simp
@@ -159,19 +171,20 @@ theorem snd_evalMap_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) (t : I
     (x : CStarMappingCone Φ.toHom) (s : Ioc (0 : ℝ) 1) : (evalMap Φ t x).snd s = x.snd s t := by
   simp [evalMap]
 
-/-- On the quotient `A`, `evalMap Φ t` is the identity. -/
+/-- On the quotient {lean}`A`, {lean}`evalMap Φ t` is the identity. -/
 @[simp] theorem fstHom_comp_evalMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) (t : I) :
     (CStarPullback.fstHom (Φ.eval t) CStarCone.evalOne).comp (evalMap Φ t) =
       CStarPullback.fstHom Φ.toHom CStarCone.evalOne :=
   (fstHom_comp_map _ _ _).trans (NonUnitalStarAlgHom.id_comp _)
 
-/-- On the kernel `CStarSuspension C(unitInterval, B)`, `evalMap Φ t` is evaluation at `t`. -/
+/-- On the kernel {lean}`CStarSuspension C(unitInterval, B)`, {lean}`evalMap Φ t` is evaluation at
+{lean}`t`. -/
 theorem evalMap_comp_inr (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) (t : I) :
     (evalMap Φ t).comp (inr Φ.toHom) =
       (inr (Φ.eval t)).comp (CStarSuspension.map (ContinuousMap.evalNonUnitalStarAlgHom ℂ B t)) :=
   map_comp_inr _ _ _ _
 
-/-- Endpoint evaluation `CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₀` at `t = 0`. -/
+/-- Endpoint evaluation {lean}`CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₀` at $`t = 0`. -/
 def evalZeroMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₀ :=
   map (ψ := φ₀) (.id ℂ A) (ContinuousMap.evalNonUnitalStarAlgHom ℂ B 0) <| by
@@ -186,19 +199,20 @@ theorem snd_evalZeroMap_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁)
     (x : CStarMappingCone Φ.toHom) (s : Ioc (0 : ℝ) 1) :
     (evalZeroMap Φ x).snd s = x.snd s 0 := by simp [evalZeroMap]
 
-/-- On the quotient `A`, `evalZeroMap Φ` is the identity. -/
+/-- On the quotient {lean}`A`, {lean}`evalZeroMap Φ` is the identity. -/
 @[simp] theorem fstHom_comp_evalZeroMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (CStarPullback.fstHom φ₀ CStarCone.evalOne).comp (evalZeroMap Φ) =
       CStarPullback.fstHom Φ.toHom CStarCone.evalOne :=
   (fstHom_comp_map _ _ _).trans (NonUnitalStarAlgHom.id_comp _)
 
-/-- On the kernel `CStarSuspension C(unitInterval, B)`, `evalZeroMap Φ` is evaluation at `0`. -/
+/-- On the kernel {lean}`CStarSuspension C(unitInterval, B)`, {lean}`evalZeroMap Φ` is evaluation at
+$`0`. -/
 theorem evalZeroMap_comp_inr (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (evalZeroMap Φ).comp (inr Φ.toHom) =
       (inr φ₀).comp (CStarSuspension.map (ContinuousMap.evalNonUnitalStarAlgHom ℂ B 0)) :=
   map_comp_inr _ _ _ _
 
-/-- Endpoint evaluation `CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₁` at `t = 1`. -/
+/-- Endpoint evaluation {lean}`CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₁` at $`t = 1`. -/
 def evalOneMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     CStarMappingCone Φ.toHom →⋆ₙₐ[ℂ] CStarMappingCone φ₁ :=
   map (ψ := φ₁) (.id ℂ A) (ContinuousMap.evalNonUnitalStarAlgHom ℂ B 1) <| by
@@ -213,36 +227,37 @@ theorem snd_evalOneMap_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁)
     (x : CStarMappingCone Φ.toHom) (s : Ioc (0 : ℝ) 1) :
     (evalOneMap Φ x).snd s = x.snd s 1 := by simp [evalOneMap]
 
-/-- On the quotient `A`, `evalOneMap Φ` is the identity. -/
+/-- On the quotient {lean}`A`, {lean}`evalOneMap Φ` is the identity. -/
 @[simp] theorem fstHom_comp_evalOneMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (CStarPullback.fstHom φ₁ CStarCone.evalOne).comp (evalOneMap Φ) =
       CStarPullback.fstHom Φ.toHom CStarCone.evalOne :=
   (fstHom_comp_map _ _ _).trans (NonUnitalStarAlgHom.id_comp _)
 
-/-- On the kernel `CStarSuspension C(unitInterval, B)`, `evalOneMap Φ` is evaluation at `1`. -/
+/-- On the kernel {lean}`CStarSuspension C(unitInterval, B)`, {lean}`evalOneMap Φ` is evaluation at
+$`1`. -/
 theorem evalOneMap_comp_inr (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (evalOneMap Φ).comp (inr Φ.toHom) =
       (inr φ₁).comp (CStarSuspension.map (ContinuousMap.evalNonUnitalStarAlgHom ℂ B 1)) :=
   map_comp_inr _ _ _ _
 
-/-- Reparametrization `(s, t) ↦ s * (1 + t) / 2` of `unitInterval × unitInterval` into
-`unitInterval`. -/
+/-- Reparametrization $`(s, t) \mapsto s \cdot (1 + t) / 2` of {lean}`unitInterval × unitInterval`
+into {name}`unitInterval`. -/
 private def inclZeroHalfScale : C(I × I, I) where
   toFun p := ⟨(p.1 : ℝ) * (1 + (p.2 : ℝ)) / 2,
     div_nonneg (mul_nonneg p.1.property.1 (by linarith [p.2.property.1])) zero_le_two,
     by nlinarith [p.1.property.1, p.1.property.2, p.2.property.1, p.2.property.2]⟩
   continuous_toFun := by fun_prop
 
-/-- The concatenated path from `0` to `φ₁ x.fst` made of the cone path `x.snd` and the path
-`Φ.toHom x.fst`. -/
+/-- The concatenated path from $`0` to {lean}`φ₁ x.fst` made of the cone path {lean}`x.snd` and the
+path {lean}`Φ.toHom x.fst`. -/
 private def inclZeroPath (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) (x : CStarMappingCone φ₀) :
     Path (0 : B) (φ₁ x.fst) :=
   (Path.mk (CStarCone.toUnitIntervalMap x.snd) (CStarCone.toUnitIntervalMap_apply_zero x.snd)
       ((CStarCone.toUnitIntervalMap_apply_one x.snd).trans x.condition.symm)).trans
     (Φ.toPath x.fst)
 
-/-- The square `(s, t) ↦ f(s(1 + t))` for `s(1 + t) ≤ 1` and `Φ_a(s(1 + t) - 1)` for
-`s(1 + t) ≥ 1`, a reparametrization of `inclZeroPath`. -/
+/-- The square $`(s, t) \mapsto f(s(1 + t))` for $`s(1 + t) \le 1` and $`\Phi_a(s(1 + t) - 1)` for
+$`s(1 + t) \ge 1`, a reparametrization of {name}`inclZeroPath`. -/
 private def inclZeroSquareFun (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁)
     (x : CStarMappingCone φ₀) : C(I × I, B) :=
   (inclZeroPath Φ x).toContinuousMap.comp inclZeroHalfScale
@@ -268,8 +283,8 @@ private theorem inclZeroSquareFun_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀
     exact congrArg (Φ.toHom x.fst) <| Subtype.ext <| by
       simp [inclZeroHalfScale, coe_shiftClamp_of_one_le (not_le.mp hp).le]; ring
 
-/-- The square of `inclZeroSquareFun` as a `⋆`-homomorphism
-`CStarMappingCone φ₀ →⋆ₙₐ[ℂ] C(unitInterval × unitInterval, B)`. -/
+/-- The square of {name}`inclZeroSquareFun` as a $`\star`-homomorphism
+{lean}`CStarMappingCone φ₀ →⋆ₙₐ[ℂ] C(unitInterval × unitInterval, B)`. -/
 private def inclZeroSquare (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     CStarMappingCone φ₀ →⋆ₙₐ[ℂ] C(I × I, B) :=
   ContinuousMap.nonUnitalStarAlgHomOfPointwise (inclZeroSquareFun Φ) fun p => by
@@ -309,7 +324,8 @@ private theorem inclZeroSquare_one_left (Φ : NonUnitalStarAlgHom.Homotopy φ₀
       Φ.toHom_apply_zero]
   · rw [shiftClamp_one_left]
 
-/-- The cone coordinate of `inclZeroMap`, as a `⋆`-homomorphism into `CStarCone C(I, B)`. -/
+/-- The cone coordinate of {forward}`inclZeroMap`, as a $`\star`-homomorphism into
+{lean}`CStarCone C(I, B)`. -/
 private def inclZeroConeHom (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     CStarMappingCone φ₀ →⋆ₙₐ[ℂ] CStarCone C(I, B) where
   toFun x := CStarCone.ofUnitIntervalMap ((inclZeroSquare Φ x).curry)
@@ -325,11 +341,12 @@ private theorem inclZeroConeHom_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ �
     inclZeroConeHom Φ x s = (inclZeroSquare Φ x).curry (Set.inclusion Ioc_subset_Icc_self s) :=
   CStarCone.ofUnitIntervalMap_apply _ _ s
 
-/-- The rescaling-and-concatenation `⋆`-homomorphism
-`CStarMappingCone φ₀ →⋆ₙₐ[ℂ] CStarMappingCone Φ.toHom`, a `⋆`-homotopy inverse of
-`evalZeroMap Φ`. Its first coordinate is `x.fst`; its second coordinate at `(s, t)` follows the
-cone path of `x.snd` at time `s * (1 + t)` up to `s * (1 + t) = 1`, and then the path
-`Φ.toHom x.fst` at time `s * (1 + t) - 1`. -/
+/-- The rescaling-and-concatenation $`\star`-homomorphism
+{lean}`CStarMappingCone φ₀ →⋆ₙₐ[ℂ] CStarMappingCone Φ.toHom`, a $`\star`-homotopy inverse of
+{lean}`evalZeroMap Φ`. Its first coordinate is the first coordinate of $`x`; its second coordinate
+at $`(s, t)` follows the cone path given by the second coordinate of $`x` at time
+$`s \cdot (1 + t)` up to $`s \cdot (1 + t) = 1`, and then the path obtained by applying
+{lean}`Φ.toHom` to the first coordinate of $`x` at time $`s \cdot (1 + t) - 1`. -/
 def inclZeroMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     CStarMappingCone φ₀ →⋆ₙₐ[ℂ] CStarMappingCone Φ.toHom :=
   CStarPullback.lift Φ.toHom CStarCone.evalOne (CStarPullback.fstHom φ₀ CStarCone.evalOne)
@@ -342,8 +359,9 @@ def inclZeroMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
 theorem fst_inclZeroMap_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁)
     (x : CStarMappingCone φ₀) : (inclZeroMap Φ x).fst = x.fst := by simp [inclZeroMap]
 
-/-- The second coordinate of `inclZeroMap Φ x`: the cone path of `x.snd` at time `s * (1 + t)` up
-to `s * (1 + t) = 1`, and then the path `Φ.toHom x.fst` at time `s * (1 + t) - 1`. -/
+/-- The second coordinate of {lean}`inclZeroMap Φ x`: the cone path of {lean}`x.snd` at time
+$`s \cdot (1 + t)` up to $`s \cdot (1 + t) = 1`, and then the path {lean}`Φ.toHom x.fst` at time
+$`s \cdot (1 + t) - 1`. -/
 theorem snd_inclZeroMap_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁)
     (x : CStarMappingCone φ₀) (s : Ioc (0 : ℝ) 1) (t : I) :
     (inclZeroMap Φ x).snd s t =
@@ -361,7 +379,7 @@ theorem snd_inclZeroMap_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁)
   · congr 1; ext
     exact coe_shiftClamp_of_one_le (p := (Set.inclusion Ioc_subset_Icc_self s, t)) (not_le.mp h).le
 
-/-- `inclZeroMap Φ` is a strict right inverse of `evalZeroMap Φ`. -/
+/-- {lean}`inclZeroMap Φ` is a strict right inverse of {lean}`evalZeroMap Φ`. -/
 @[simp] theorem evalZeroMap_comp_inclZeroMap (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (evalZeroMap Φ).comp (inclZeroMap Φ) = .id ℂ (CStarMappingCone φ₀) := by
   ext x : 1
@@ -377,16 +395,18 @@ theorem snd_inclZeroMap_apply (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁)
     ext; simp
   rw [hsub, CStarCone.toUnitIntervalMap_apply_inclusion]
 
-/-- The family of paths `r ↦ (s ↦ (t ↦ G(warpHomotopy ((r, s), t))))` underlying
-`warpConeMap G`. -/
+/-- The family of paths
+$`r \mapsto (s \mapsto (t \mapsto G(\operatorname{warpHomotopy}((r, s), t))))` underlying
+{lean}`warpConeMap G`. -/
 private def warpSquare (G : CStarCone C(I, B)) : C(I, C(I, C(I, B))) :=
   (((CStarCone.toUnitIntervalMap G).uncurry.comp warpHomotopy).curry).curry
 
 private theorem warpSquare_apply_zero (G : CStarCone C(I, B)) (r : I) : warpSquare G r 0 = 0 := by
   ext t; simp [warpSquare, ContinuousMap.curry_apply, Function.uncurry]
 
-/-- The continuous family `r ↦ G_r` in `CStarCone C(I, B)` deforming
-`(s, t) ↦ G(scaleClamp (s, t), shiftClamp (s, t))` at `r = 0` to `G` at `r = 1`. -/
+/-- The continuous family $`r \mapsto G_r` in {lean}`CStarCone C(I, B)` deforming
+$`(s, t) \mapsto G(\operatorname{scaleClamp}(s, t), \operatorname{shiftClamp}(s, t))` at $`r = 0` to
+{lean}`G` at $`r = 1`. -/
 private def warpConeMap (G : CStarCone C(I, B)) : C(I, CStarCone C(I, B)) where
   toFun r := CStarCone.ofUnitIntervalMap (warpSquare G r) (warpSquare_apply_zero G r)
   continuous_toFun :=
@@ -430,8 +450,8 @@ private theorem snd_inclZeroMap_evalZeroMap_apply (Φ : NonUnitalStarAlgHom.Homo
     exact (coe_shiftClamp_of_one_le (p := (Set.inclusion Ioc_subset_Icc_self s, t))
       (not_le.mp hs).le).symm
 
-/-- A homotopy from `(inclZeroMap Φ).comp (evalZeroMap Φ)` to the identity of
-`CStarMappingCone Φ.toHom`. -/
+/-- A homotopy from {lean}`(inclZeroMap Φ).comp (evalZeroMap Φ)` to the identity of
+{lean}`CStarMappingCone Φ.toHom`. -/
 private def inclZeroCompEvalZeroHomotopy (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     NonUnitalStarAlgHom.Homotopy ((inclZeroMap Φ).comp (evalZeroMap Φ))
       (.id ℂ (CStarMappingCone Φ.toHom)) where
@@ -458,8 +478,8 @@ private def inclZeroCompEvalZeroHomotopy (Φ : NonUnitalStarAlgHom.Homotopy φ�
     refine CStarPullback.ext (by simp) ?_; ext s t
     simp
 
-/-- Endpoint evaluation at `0` is a `⋆`-homotopy equivalence
-`CStarMappingCone Φ.toHom → CStarMappingCone φ₀`, with inverse `inclZeroMap Φ`. -/
+/-- Endpoint evaluation at $`0` is a $`\star`-homotopy equivalence
+{lean}`CStarMappingCone Φ.toHom → CStarMappingCone φ₀`, with inverse {lean}`inclZeroMap Φ`. -/
 def evalZeroHomotopyEquiv (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     StarHomotopyEquiv (CStarMappingCone Φ.toHom) (CStarMappingCone φ₀) where
   toFun := evalZeroMap Φ
@@ -473,9 +493,9 @@ def evalZeroHomotopyEquiv (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
 @[simp] theorem evalZeroHomotopyEquiv_invFun (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (evalZeroHomotopyEquiv Φ).invFun = inclZeroMap Φ := (rfl)
 
-/-- The time-reversal `⋆`-isomorphism
-`CStarMappingCone Φ.toHom ≃⋆ₐ[ℂ] CStarMappingCone Φ.symm.toHom`, which intertwines `evalOneMap Φ`
-with `evalZeroMap Φ.symm`. -/
+/-- The time-reversal $`\star`-isomorphism
+{lean}`CStarMappingCone Φ.toHom ≃⋆ₐ[ℂ] CStarMappingCone Φ.symm.toHom`, which intertwines
+{lean}`evalOneMap Φ` with {lean}`evalZeroMap Φ.symm`. -/
 def symmEquiv (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     CStarMappingCone Φ.toHom ≃⋆ₐ[ℂ] CStarMappingCone Φ.symm.toHom :=
   StarAlgEquiv.ofNonUnitalStarAlgHom
@@ -509,8 +529,8 @@ theorem evalOneMap_eq_evalZeroMap_comp_symmEquiv (Φ : NonUnitalStarAlgHom.Homot
     evalOneMap Φ = (evalZeroMap Φ.symm).comp (symmEquiv Φ).toNonUnitalStarAlgHom := by
   ext x : 1; refine CStarPullback.ext (by simp) ?_; ext s; simp
 
-/-- Endpoint evaluation at `1` is a `⋆`-homotopy equivalence
-`CStarMappingCone Φ.toHom → CStarMappingCone φ₁`. -/
+/-- Endpoint evaluation at $`1` is a $`\star`-homotopy equivalence
+{lean}`CStarMappingCone Φ.toHom → CStarMappingCone φ₁`. -/
 def evalOneHomotopyEquiv (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     StarHomotopyEquiv (CStarMappingCone Φ.toHom) (CStarMappingCone φ₁) where
   toFun := evalOneMap Φ
@@ -531,8 +551,8 @@ def evalOneHomotopyEquiv (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (evalOneHomotopyEquiv Φ).invFun =
       (symmEquiv Φ).symm.toNonUnitalStarAlgHom.comp (inclZeroMap Φ.symm) := (rfl)
 
-/-- The time-reversed inverse `(symmEquiv Φ).symm ∘ inclZeroMap Φ.symm` is a strict right inverse
-of `evalOneMap Φ`. -/
+/-- The time-reversed inverse {lean}`(symmEquiv Φ).symm ∘ inclZeroMap Φ.symm` is a strict right
+inverse of {lean}`evalOneMap Φ`. -/
 @[simp] theorem evalOneMap_comp_symmEquiv_symm_comp_inclZeroMap
     (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     (evalOneMap Φ).comp ((symmEquiv Φ).symm.toNonUnitalStarAlgHom.comp (inclZeroMap Φ.symm)) =
@@ -543,8 +563,8 @@ of `evalOneMap Φ`. -/
     StarAlgEquiv.apply_symm_apply]
   exact DFunLike.congr_fun (evalZeroMap_comp_inclZeroMap Φ.symm) x
 
-/-- A homotopy `Φ` from `φ₀` to `φ₁` induces a `⋆`-homotopy equivalence between
-`CStarMappingCone φ₀` and `CStarMappingCone φ₁`. -/
+/-- A homotopy {lean}`Φ` from {lean}`φ₀` to {lean}`φ₁` induces a $`\star`-homotopy equivalence
+between {lean}`CStarMappingCone φ₀` and {lean}`CStarMappingCone φ₁`. -/
 def homotopyEquiv (Φ : NonUnitalStarAlgHom.Homotopy φ₀ φ₁) :
     StarHomotopyEquiv (CStarMappingCone φ₀) (CStarMappingCone φ₁) :=
   (evalZeroHomotopyEquiv Φ).symm.trans (evalOneHomotopyEquiv Φ)
@@ -565,7 +585,8 @@ end TauCeti
 
 namespace NonUnitalStarAlgHom.Homotopic
 
-/-- Homotopic `⋆`-homomorphisms of C⋆-algebras have `⋆`-homotopy-equivalent mapping cones. -/
+/-- Homotopic $`\star`-homomorphisms of C⋆-algebras have $`\star`-homotopy-equivalent mapping cones.
+-/
 theorem nonempty_starHomotopyEquiv_cStarMappingCone {A B : Type*} [NonUnitalCStarAlgebra A]
     [NonUnitalCStarAlgebra B] {φ₀ φ₁ : A →⋆ₙₐ[ℂ] B} (h : φ₀.Homotopic φ₁) :
     Nonempty (TauCeti.StarHomotopyEquiv (TauCeti.CStarMappingCone φ₀)

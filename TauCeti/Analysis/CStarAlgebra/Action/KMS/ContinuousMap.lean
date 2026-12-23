@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.KMS.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `0`-KMS states on algebras of continuous functions
+# $`0`-KMS states on algebras of continuous functions
 
-On a commutative C⋆-algebra every state is tracial, hence a `0`-KMS state of every dynamics,
-`isKMSState_zero_iff_of_comm`. In particular, for a compact space `X` the evaluation state
-`f ↦ f x` on `C(X, ℂ)` is a `0`-KMS state of every real action on `C(X, ℂ)`,
-`isKMSState_zero_ofClass_evalStarAlgHom`.
+On a commutative C⋆-algebra every state is tracial, hence a $`0`-KMS state of every dynamics,
+{name (full := TauCeti.CStarAction.isKMSState_zero_iff_of_comm)}`isKMSState_zero_iff_of_comm`. In
+particular, for a compact space $`X` the evaluation state $`f \mapsto f x` on $`C(X, \mathbb{C})` is
+a $`0`-KMS state of every real action on $`C(X, \mathbb{C})`,
+{forward (full := TauCeti.CStarAction.isKMSState_zero_ofClass_evalStarAlgHom)}`isKMSState_zero_ofClass_evalStarAlgHom`.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
-Definition 5.3.1, for the KMS condition at `β = 0`.
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
+Definition 5.3.1, for the KMS condition at $`\beta = 0`.
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti.CStarAction
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 
-/-- Evaluation at a point is a `0`-KMS state of every real action on `C(X, ℂ)`. -/
+/-- Evaluation at a point is a $`0`-KMS state of every real action on $`C(X, \mathbb{C})`. -/
 theorem isKMSState_zero_ofClass_evalStarAlgHom (α : CStarAction (Multiplicative ℝ) C(X, ℂ))
     (x : X) : α.IsKMSState 0 (.ofClass (ContinuousMap.evalStarAlgHom ℂ ℂ x)) := by
   refine isKMSState_zero_iff_of_comm.mpr (ofReal_injective ?_)

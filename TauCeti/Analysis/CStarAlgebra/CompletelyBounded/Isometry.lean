@@ -7,43 +7,53 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyBounded.Maps
 import Mathlib.Analysis.CStarAlgebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complete contractions, complete isometries and `CB(ℂ, B) ≃ B`
+# Complete contractions, complete isometries and $`\operatorname{CB}(\mathbb{C}, B) \simeq B`
 
-A linear map `φ : A → B` between C⋆-algebras is a **complete contraction** when every matrix
-amplification `φₙ : M_n(A) → M_n(B)` is contractive, and a **complete isometry** when every
-amplification is isometric, for the C⋆-norms of `CStarMatrix`. A complete contraction is the same
-as a completely bounded map of cb norm at most `1`, and a complete isometry is a complete
+A linear map $`\varphi : A \to B` between C⋆-algebras is a *complete contraction* when every matrix
+amplification $`\varphi_n : M_n(A) \to M_n(B)` is contractive, and a *complete isometry* when every
+amplification is isometric, for the C⋆-norms of {name}`CStarMatrix`. A complete contraction is the
+same as a completely bounded map of cb norm at most $`1`, and a complete isometry is a complete
 contraction.
 
 An injective star homomorphism of C⋆-algebras is a complete isometry: its amplifications are
 injective star homomorphisms, hence isometric.
 
-For `E = ℂ`, the map `b ↦ (z ↦ z • b)` is an isometric isomorphism `B ≃ₗᵢ CB(ℂ, B)` for every
-C⋆-algebra `B`, with inverse evaluation at `1`. The amplification of `z ↦ z • b` sends a scalar
-matrix `x` to `[xᵢⱼ • b]`; in matrices over the unitization of `B` this is the product of the
-scalar matrix `x` and the diagonal matrix `diag(b, …, b)`, so its norm is at most `‖x‖ ‖b‖`
-(`CStarMatrix.norm_map_toSpanSingleton_le`).
+For $`E = \mathbb{C}`, the map $`b \mapsto (z \mapsto z \cdot b)` is an isometric isomorphism
+$`B \simeq_{\ell i} \operatorname{CB}(\mathbb{C}, B)` for every C⋆-algebra $`B`, with inverse
+evaluation at $`1`. The amplification of $`z \mapsto z \cdot b` sends a scalar matrix $`x` to
+$`[x_{ij} \cdot b]`; in matrices over the unitization of $`B` this is the product of the scalar
+matrix $`x` and the diagonal matrix $`\operatorname{diag}(b, \ldots, b)`, so its norm is at most
+$`\|x\| \|b\|` ({name}`CStarMatrix.norm_map_toSpanSingleton_le`).
 
 ## Main declarations
 
-* `LinearMap.IsCompleteContraction`, `LinearMap.isCompleteContraction_iff`: complete contractions
-  are the completely bounded maps of cb norm at most `1`.
-* `LinearMap.IsCompleteIsometry`, `LinearMap.IsCompleteIsometry.isCompleteContraction`.
-* `LinearMap.IsCompleteContraction.norm_map_le`, `LinearMap.IsCompleteIsometry.norm_map`: the
-  defining bounds for matrices over any finite index type; `norm_apply_le`, `norm_apply` and
-  `LinearMap.IsCompleteIsometry.isometry` give the level-one consequences.
-* `LinearMap.IsCompleteContraction.comp`, `LinearMap.IsCompleteIsometry.comp`: both classes are
-  closed under composition and contain the identity.
-* `NonUnitalStarAlgHom.isCompleteIsometry`: an injective star homomorphism is a complete isometry.
-* `LinearMap.cbNorm_toSpanSingleton`: `‖z ↦ z • b‖_cb = ‖b‖`.
-* `LinearMap.completelyBounded.toSpanSingletonLIE`: `B ≃ₗᵢ[ℂ] CB(ℂ, B)`, `b ↦ (z ↦ z • b)`.
+* {forward}`LinearMap.IsCompleteContraction`, {forward}`LinearMap.isCompleteContraction_iff`:
+  complete contractions are the completely bounded maps of cb norm at most $`1`.
+* {forward}`LinearMap.IsCompleteIsometry`,
+  {forward}`LinearMap.IsCompleteIsometry.isCompleteContraction`.
+* {forward}`LinearMap.IsCompleteContraction.norm_map_le`,
+  {forward}`LinearMap.IsCompleteIsometry.norm_map`: the defining bounds for matrices over any finite
+  index type; {forward (full := LinearMap.IsCompleteContraction.norm_apply_le)}`norm_apply_le`,
+  {forward (full := LinearMap.IsCompleteIsometry.norm_apply)}`norm_apply` and
+  {forward}`LinearMap.IsCompleteIsometry.isometry` give the level-one consequences.
+* {forward}`LinearMap.IsCompleteContraction.comp`, {forward}`LinearMap.IsCompleteIsometry.comp`:
+  both classes are closed under composition and contain the identity.
+* {forward}`NonUnitalStarAlgHom.isCompleteIsometry`: an injective star homomorphism is a complete
+  isometry.
+* {forward}`LinearMap.cbNorm_toSpanSingleton`: $`\|z \mapsto z \cdot b\|_{\mathrm{cb}} = \|b\|`.
+* {forward}`LinearMap.completelyBounded.toSpanSingletonLIE`:
+  $`B \simeq_{\ell i}[\mathbb{C}] \operatorname{CB}(\mathbb{C}, B)`,
+  $`b \mapsto (z \mapsto z \cdot b)`.
 
 ## References
 
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Chapter 3.
-* G. Pisier, *Introduction to Operator Space Theory*, §1.2.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Chapter 3.
+* G. Pisier, _Introduction to Operator Space Theory_, §1.2.
 -/
 
 public section
@@ -55,13 +65,13 @@ namespace LinearMap
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- A linear map between C⋆-algebras is a **complete contraction** when all of its matrix
-amplifications are contractive, for the C⋆-norms of `CStarMatrix`. -/
+/-- A linear map between C⋆-algebras is a *complete contraction* when all of its matrix
+amplifications are contractive, for the C⋆-norms of {name}`CStarMatrix`. -/
 def IsCompleteContraction (φ : A →ₗ[ℂ] B) : Prop :=
   ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ ≤ ‖x‖
 
-/-- A linear map between C⋆-algebras is a **complete isometry** when all of its matrix
-amplifications are isometric, for the C⋆-norms of `CStarMatrix`. -/
+/-- A linear map between C⋆-algebras is a *complete isometry* when all of its matrix
+amplifications are isometric, for the C⋆-norms of {name}`CStarMatrix`. -/
 def IsCompleteIsometry (φ : A →ₗ[ℂ] B) : Prop :=
   ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ = ‖x‖
 
@@ -73,7 +83,7 @@ theorem isCompleteIsometry_def {φ : A →ₗ[ℂ] B} :
     IsCompleteIsometry φ ↔ ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ = ‖x‖ :=
   (Iff.rfl)
 
-/-- A complete contraction is a completely bounded map of cb norm at most `1`. -/
+/-- A complete contraction is a completely bounded map of cb norm at most $`1`. -/
 theorem isCompleteContraction_iff {φ : A →ₗ[ℂ] B} :
     IsCompleteContraction φ ↔ IsCompletelyBounded φ ∧ cbNorm φ ≤ 1 := by
   refine ⟨fun h ↦ ⟨isCompletelyBounded_def.2 ⟨1, zero_le_one, fun n x ↦ by simpa using h n x⟩,
@@ -188,7 +198,7 @@ variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing
 
 namespace LinearMap
 
-/-- The map `z ↦ z • b` from `ℂ` to a C⋆-algebra is completely bounded. -/
+/-- The map $`z \mapsto z \cdot b` from $`\mathbb{C}` to a C⋆-algebra is completely bounded. -/
 @[simp, grind .]
 theorem isCompletelyBounded_toSpanSingleton (b : B) :
     (toSpanSingleton ℂ B b).IsCompletelyBounded :=
@@ -196,7 +206,7 @@ theorem isCompletelyBounded_toSpanSingleton (b : B) :
     ⟨‖b‖, norm_nonneg b, fun _ x ↦
       (CStarMatrix.norm_map_toSpanSingleton_le b x).trans_eq (mul_comm _ _)⟩
 
-/-- The map `z ↦ z • b` from `ℂ` to a C⋆-algebra has cb norm `‖b‖`. -/
+/-- The map $`z \mapsto z \cdot b` from $`\mathbb{C}` to a C⋆-algebra has cb norm $`\|b\|`. -/
 @[simp, grind =]
 theorem cbNorm_toSpanSingleton (b : B) : (toSpanSingleton ℂ B b).cbNorm = ‖b‖ :=
   le_antisymm
@@ -206,9 +216,10 @@ theorem cbNorm_toSpanSingleton (b : B) : (toSpanSingleton ℂ B b).cbNorm = ‖b
 
 namespace completelyBounded
 
-/-- **`CB(ℂ, B) ≃ B`.** The map `b ↦ (z ↦ z • b)` is an isometric isomorphism from the
-C⋆-algebra `B` onto the completely bounded maps `ℂ → B`, with inverse evaluation at `1`. This is
-the completely bounded analogue of `ContinuousLinearMap.toSpanSingletonLIE`. -/
+/-- *$`\operatorname{CB}(\mathbb{C}, B) \simeq B`.* The map $`b \mapsto (z \mapsto z \cdot b)` is an
+isometric isomorphism from the C⋆-algebra {lean}`B` onto the completely bounded maps
+$`\mathbb{C} \to B`, with inverse evaluation at $`1`. This is the completely bounded analogue of
+{name}`ContinuousLinearMap.toSpanSingletonLIE`. -/
 noncomputable def toSpanSingletonLIE : B ≃ₗᵢ[ℂ] completelyBounded ℂ B where
   toFun b :=
     ⟨toSpanSingleton ℂ B b, mem_completelyBounded.2 (isCompletelyBounded_toSpanSingleton b)⟩

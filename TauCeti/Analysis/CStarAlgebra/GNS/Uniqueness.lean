@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.GNS.Basic
 import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary uniqueness of the cyclic GNS representation
 
 A cyclic vector representation of a positive functional is unitarily equivalent to its
-canonical GNS representation. `PositiveLinearMap.gnsEquiv` sends the class of `a` to
-`π a ξ`, intertwines the representations, and is uniquely characterized by this class-map
+canonical GNS representation. {forward}`PositiveLinearMap.gnsEquiv` sends the class of $`a` to
+$`\pi a \xi`, intertwines the representations, and is uniquely characterized by this class-map
 formula. This construction also applies to nonunital C⋆-algebras, provided the orbit of the
 given vector is dense. Neither faithfulness nor normalization of the functional is required.
 
-For a unital representation, `PositiveLinearMap.existsUnique_gnsEquiv` gives the usual
+For a unital representation, {forward}`PositiveLinearMap.existsUnique_gnsEquiv` gives the usual
 uniqueness statement in terms of the cyclic vector and the intertwining identity. Thus
 concrete cyclic models can be identified with GNS without choosing bases or representatives
 of null classes. Zero functionals and zero Hilbert spaces are included.
 
 ## References
 
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
 -/
 
 public section
@@ -54,7 +57,7 @@ theorem norm_apply_eq_norm_toGNS (a : A) : ‖π a ξ‖ = ‖f.toGNS a‖ := by
         ofPreGNS_toPreGNS]
 
 /-- The unitary from the canonical GNS space to a cyclic vector realization of the same
-positive functional. It sends the class of `a` to `π a ξ`. -/
+positive functional. It sends the class of $`a` to $`\pi a \xi`. -/
 noncomputable def gnsEquiv : f.GNS ≃ₗᵢ[ℂ] H :=
   (LinearEquiv.refl ℂ A).extendOfIsometry f.toGNS.toLinearMap
     ((ContinuousLinearMap.apply ℂ H ξ).toLinearMap.comp (LinearMap.ofClass π))

@@ -10,12 +10,14 @@ public import TauCeti.Analysis.CStarAlgebra.Matrix.EuclideanCLM
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.RangeProjection
 
+set_option doc.verso true
+
 /-!
 # Full matrix algebras as projection corners
 
-For a projection of rank `r` in a full matrix algebra, an orthonormal basis of its range identifies
-the supported corner with `M_r(ℂ)`. Compression into that basis is completely positive and
-extension by zero embeds `M_r(ℂ)` as the corner by a star homomorphism.
+For a projection of rank $`r` in a full matrix algebra, an orthonormal basis of its range identifies
+the supported corner with $`M_r(\mathbb{C})`. Compression into that basis is completely positive and
+extension by zero embeds $`M_r(\mathbb{C})` as the corner by a star homomorphism.
 -/
 
 public section
@@ -30,8 +32,9 @@ open ContinuousLinearMap
 
 variable {n : Type*} [Fintype n] {Q : CStarMatrix n n ℂ}
 
-/-- A rank-`r` projection `Q` determines a corner embedding of `M_r(ℂ)` with a completely positive
-compression in the other direction. Embedding the compression is the operation `X ↦ Q X Q`. -/
+/-- A rank-$`r` projection {lean}`Q` determines a corner embedding of $`M_r(\mathbb{C})` with a
+completely positive compression in the other direction. Embedding the compression is the operation
+$`X \mapsto Q X Q`. -/
 theorem exists_projectionCorner (hQ : IsStarProjection Q) :
     let r := (ofMatrix.symm Q).rank
     ∃ (ι : CStarMatrix (Fin r) (Fin r) ℂ →⋆ₙₐ[ℂ] CStarMatrix n n ℂ)

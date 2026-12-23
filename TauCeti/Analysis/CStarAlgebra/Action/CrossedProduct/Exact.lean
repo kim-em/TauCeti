@@ -9,45 +9,54 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Covariant.Quotient
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Ideal
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Surjective
 
+set_option doc.verso true
+
 /-!
 # Exactness and quotient isomorphism of full crossed products
 
-Let `α` be a point-norm continuous action of a locally compact group `G` on a (possibly nonunital)
-C⋆-algebra `A` with left Haar measure `μ`, and let `I` be a closed `α`-invariant two-sided ideal of
-`A`. Dana Williams's Proposition 3.19 states that the induced full crossed-product homomorphisms
+Let $`\alpha` be a point-norm continuous action of a locally compact group $`G` on a (possibly
+nonunital) C⋆-algebra $`A` with left Haar measure $`\mu`, and let $`I` be a closed
+$`\alpha`-invariant two-sided ideal of $`A`. Dana Williams's Proposition 3.19 states that the
+induced full crossed-product homomorphisms
 
-`0 → I ⋊_α G → A ⋊_α G → (A ⧸ I) ⋊_α G → 0`
+$`0 \to I \rtimes_\alpha G \to A \rtimes_\alpha G \to (A / I) \rtimes_\alpha G \to 0`
 
 form a short exact sequence of C⋆-algebras.
 
 Isometric injectivity on the left
-(`TauCeti.CStarAction.Hom.isometry_fullCrossedProductMap_of_injective`,
-`IsInvariant.isometry_fullCrossedProductMap_subtypeHom`,
-`IsInvariant.isometry_fullCrossedProductMap_idealSubtypeHom`) and surjectivity on the right
-(`TauCeti.CStarAction.Hom.surjective_fullCrossedProductMap`) were established separately. Here we
-prove exactness in the middle for any right-exact sequence `D --(φ)--> A --(q)--> B → 0` of
-`G`-C⋆-algebras (without requiring `φ` to be injective), deduce exactness for the quotient action
-`α.quotient I hI`, identify the two-sided ideal kernel of `q.fullCrossedProductMap μ` for any
-surjective `q`, and construct the canonical `⋆`-isomorphism
-`(A ⋊_α G) ⧸ (ker q ⋊_α G) ≃⋆ₐ[ℂ] B ⋊_β G`.
+({name}`TauCeti.CStarAction.Hom.isometry_fullCrossedProductMap_of_injective`,
+{name}`IsInvariant.isometry_fullCrossedProductMap_subtypeHom`,
+{name}`IsInvariant.isometry_fullCrossedProductMap_idealSubtypeHom`) and surjectivity on the right
+({name}`TauCeti.CStarAction.Hom.surjective_fullCrossedProductMap`) were established separately.
+Here we prove exactness in the middle for any right-exact sequence
+$`D \xrightarrow{\varphi} A \xrightarrow{q} B \to 0` of $`G`-C⋆-algebras (without requiring
+$`\varphi` to be injective), deduce exactness for the quotient action
+({name}`TauCeti.CStarAction.quotient`), identify the two-sided ideal kernel of the induced map
+({name}`TauCeti.CStarAction.Hom.fullCrossedProductMap`) of any surjective $`q`, and construct the
+canonical $`\star`-isomorphism
+$`(A \rtimes_\alpha G) / (\ker q \rtimes_\alpha G) \simeq_{\star\mathrm{a}[\mathbb{C}]} B \rtimes_\beta G`.
 
-None of the results require `T2Space G`, separability, σ-finiteness, or unitality. The resulting
-`StarAlgEquiv` between C⋆-algebras is automatically isometric via `StarAlgEquiv.isometry`.
+None of the results require {name}`T2Space` on $`G`, separability, σ-finiteness, or unitality. The
+resulting {name}`StarAlgEquiv` between C⋆-algebras is automatically isometric via
+{name}`StarAlgEquiv.isometry`.
 
 ## Main declarations
 
-* `TauCeti.CStarAction.Hom.fullCrossedProductMap_exact` and
-  `TauCeti.CStarAction.fullCrossedProductMap_idealSubtypeHom_quotientMkHom_exact`: exactness in the
-  middle of full crossed-product sequences (Williams, Proposition 3.19).
-* `TauCeti.CStarAction.Hom.ker_fullCrossedProductMap`: two-sided ideal kernel identification for
-  surjective induced crossed-product maps.
-* `TauCeti.CStarAction.Hom.quotientKerFullCrossedProductEquiv`: canonical `⋆`-isomorphism
-  `(A ⋊_α G) ⧸ (ker q ⋊_α G) ≃⋆ₐ[ℂ] B ⋊_β G` for a surjective equivariant `q : Hom α β`.
+* {forward}`TauCeti.CStarAction.Hom.fullCrossedProductMap_exact` and
+  {forward}`TauCeti.CStarAction.fullCrossedProductMap_idealSubtypeHom_quotientMkHom_exact`:
+  exactness in the middle of full crossed-product sequences (Williams, Proposition 3.19).
+* {forward}`TauCeti.CStarAction.Hom.ker_fullCrossedProductMap`: two-sided ideal kernel
+  identification for surjective induced crossed-product maps.
+* {forward}`TauCeti.CStarAction.Hom.quotientKerFullCrossedProductEquiv`: canonical
+  $`\star`-isomorphism
+  $`(A \rtimes_\alpha G) / (\ker q \rtimes_\alpha G) \simeq_{\star\mathrm{a}[\mathbb{C}]} B \rtimes_\beta G`
+  for a surjective equivariant homomorphism $`q` from $`\alpha` to $`\beta`
+  ({name}`TauCeti.CStarAction.Hom`).
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 3.19.
-* Iain Raeburn, *On crossed products and Takai duality*, Proc. Edinburgh Math. Soc. 31 (1988),
+* Dana Williams, _Crossed Products of C⋆-Algebras_, Proposition 3.19.
+* Iain Raeburn, _On crossed products and Takai duality_, Proc. Edinburgh Math. Soc. 31 (1988),
   321–330.
 -/
 
@@ -60,7 +69,7 @@ open scoped CStarAlgebra MultiplierAlgebra
 
 universe u v w
 
-/-! ### Exactness in the middle and two-sided ideal kernels -/
+/-! # Exactness in the middle and two-sided ideal kernels -/
 
 namespace TauCeti.CStarAction
 
@@ -77,8 +86,9 @@ variable {G : Type u} {A B : Type v} [Group G] [TopologicalSpace G]
   [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   {α : CStarAction G A} {β : CStarAction G B} (μ : Measure G) [μ.IsHaarMeasure]
 
-/-- Any dense-range `⋆`-homomorphism `ψ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] C` annihilating an
-equivariantly embedded crossed product vanishes on `ker (q.fullCrossedProductMap μ)`. -/
+/-- Any dense-range $`\star`-homomorphism {lean}`ψ : FullCrossedProduct α μ →⋆ₙₐ[ℂ] C` annihilating
+an equivariantly embedded crossed product vanishes on the kernel of
+{lean}`q.fullCrossedProductMap μ`. -/
 private theorem map_eq_zero_of_fullCrossedProductMap_eq_zero {D : Type v} {C : Type w}
     [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra C] {γ : CStarAction G D}
     (φ : Hom γ α) (q : Hom α β) (hq : Function.Surjective q)
@@ -108,9 +118,10 @@ private theorem map_eq_zero_of_fullCrossedProductMap_eq_zero {D : Type v} {C : T
 
 namespace Hom
 
-/-- **Exactness of full crossed products** (Williams, Proposition 3.19). For any equivariant
-homomorphism `φ : Hom γ α` and surjective equivariant homomorphism `q : Hom α β` forming an exact
-pair `Function.Exact φ q`, the induced maps `D ⋊_γ G → A ⋊_α G → B ⋊_β G` form an exact pair. -/
+/-- *Exactness of full crossed products* (Williams, Proposition 3.19). For any equivariant
+homomorphism {lean}`φ : Hom γ α` and surjective equivariant homomorphism {lean}`q : Hom α β` forming
+an exact pair {lean}`Function.Exact φ q`, the induced maps
+$`D \rtimes_\gamma G \to A \rtimes_\alpha G \to B \rtimes_\beta G` form an exact pair. -/
 theorem fullCrossedProductMap_exact
     {D : Type v} [NonUnitalCStarAlgebra D] {γ : CStarAction G D}
     (φ : Hom γ α) (q : Hom α β) (hq : Function.Surjective q) (hker : Function.Exact φ q) :
@@ -138,12 +149,12 @@ theorem fullCrossedProductMap_exact
   exact (hmemJ x).mp <| TwoSidedIdeal.Quotient.eq_zero_iff_mem.mp <|
     (TwoSidedIdeal.Quotient.mkStarAlgHom_apply J x).symm.trans hmk
 
-/-! ### Kernel identification and canonical quotient `⋆`-isomorphism -/
+/-! # Kernel identification and canonical quotient $`\star`-isomorphism -/
 
 open FullCrossedProduct
 
-/-- For any surjective equivariant homomorphism `q : Hom α β`, the kernel of
-`q.fullCrossedProductMap μ` is the embedded crossed product of `ker q`. -/
+/-- For any surjective equivariant homomorphism {lean}`q : Hom α β`, the kernel of
+{lean}`q.fullCrossedProductMap μ` is the embedded crossed product of $`\ker q`. -/
 theorem ker_fullCrossedProductMap (q : Hom α β) (hq : Function.Surjective q) :
     TwoSidedIdeal.ker (q.fullCrossedProductMap μ) =
       (IsInvariant.ker q).idealFullCrossedProductIdeal μ := by
@@ -153,8 +164,9 @@ theorem ker_fullCrossedProductMap (q : Hom α β) (hq : Function.Surjective q) :
   exact (IsInvariant.ker q).idealSubtypeHom.fullCrossedProductMap_exact μ q hq
     (fun a => by simp [TwoSidedIdeal.mem_ker]) x
 
-/-- Canonical `⋆`-isomorphism `(A ⋊_α G) ⧸ (ker q ⋊_α G) ≃⋆ₐ[ℂ] B ⋊_β G` induced by a surjective
-equivariant homomorphism `q : Hom α β`. -/
+/-- Canonical $`\star`-isomorphism
+$`(A \rtimes_\alpha G) / (\ker q \rtimes_\alpha G) \simeq_{\star\mathrm{a}[\mathbb{C}]} B \rtimes_\beta G`
+induced by a surjective equivariant homomorphism {lean}`q : Hom α β`. -/
 def quotientKerFullCrossedProductEquiv (q : Hom α β) (hq : Function.Surjective q) :
     (FullCrossedProduct α μ) ⧸ (IsInvariant.ker q).idealFullCrossedProductIdeal μ ≃⋆ₐ[ℂ]
       FullCrossedProduct β μ :=
@@ -205,8 +217,8 @@ theorem quotientKerFullCrossedProductEquiv_symm_comp_fullCrossedProductMap
 
 end Hom
 
-/-- Exactness of `I ⋊_α G → A ⋊_α G → (A ⧸ I) ⋊_α G` for any closed `α`-invariant two-sided ideal
-`I`. -/
+/-- Exactness of $`I \rtimes_\alpha G \to A \rtimes_\alpha G \to (A / I) \rtimes_\alpha G` for any
+closed {lean}`α`-invariant two-sided ideal {lean}`I`. -/
 theorem fullCrossedProductMap_idealSubtypeHom_quotientMkHom_exact (α : CStarAction G A)
     (I : TwoSidedIdeal A) [IsClosed (I : Set A)]
     (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A)) :

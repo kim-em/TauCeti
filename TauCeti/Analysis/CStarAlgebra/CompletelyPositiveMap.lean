@@ -14,65 +14,77 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
 import TauCeti.Analysis.CStarAlgebra.PositiveLinearMap
 
+set_option doc.verso true
+
 /-!
-# `n`-positive maps and the Kadison–Schwarz inequality
+# $`n`-positive maps and the Kadison–Schwarz inequality
 
-A complex-linear map `φ : A → B` between C⋆-algebras is `n`-positive when its entrywise
-amplification `M_n(A) → M_n(B)` is positive, with `M_n(A) = CStarMatrix (Fin n) (Fin n) A`
-ordered as a C⋆-algebra. Mathlib's completely positive maps `A →CP B` are exactly the maps that
-are `n`-positive for every `n`.
+A complex-linear map $`\varphi : A \to B` between C⋆-algebras is $`n`-positive when its entrywise
+amplification $`M_n(A) \to M_n(B)` is positive, with
+$`M_n(A)` = {forward_lean}`CStarMatrix (Fin n) (Fin n) A` ordered as a C⋆-algebra. Mathlib's
+completely positive maps $`A \to_{\mathrm{CP}} B` ({name}`CompletelyPositiveMap`) are exactly the
+maps that are $`n`-positive for every $`n`.
 
-For a `2`-positive map with unital domain, positivity of the image of the matrix
-`[[a⋆a, a⋆], [a, 1]] = [[a, 1], [0, 0]]⋆ [[a, 1], [0, 0]]` gives the **Kadison–Schwarz
-inequality**
+For a $`2`-positive map with unital domain, positivity of the image of the matrix
+$`\begin{pmatrix} a^\star a & a^\star \\ a & 1 \end{pmatrix} = X^\star X`, where
+$`X = \begin{pmatrix} a & 1 \\ 0 & 0 \end{pmatrix}`, gives the *Kadison–Schwarz inequality*
 
-`φ(a)⋆ φ(a) ≤ ‖φ 1‖ • φ(a⋆a)`,
+$$`\varphi(a)^\star \varphi(a) \le \lVert\varphi(1)\rVert \cdot \varphi(a^\star a)`,
 
-and `φ(a)⋆ φ(a) ≤ φ(a⋆a)` when the codomain is unital and `φ 1 = 1`. A non-unital codomain `B`
-is handled through its unitization `B⁺¹`. Together with the bound `‖φ p‖ ≤ ‖φ 1‖ ‖p‖` for
-positive `p`, this gives `‖φ a‖ ≤ ‖φ 1‖ ‖a‖`, so the operator norm of a continuous `2`-positive map
-with unital domain is `‖φ 1‖`.
+and $`\varphi(a)^\star \varphi(a) \le \varphi(a^\star a)` when the codomain is unital and
+$`\varphi(1) = 1`. A non-unital codomain $`B` is handled through its unitization $`B^{+1}`
+({name}`Unitization`). Together with the bound
+$`\lVert\varphi(p)\rVert \le \lVert\varphi(1)\rVert \lVert p\rVert` for positive $`p`, this gives
+$`\lVert\varphi(a)\rVert \le \lVert\varphi(1)\rVert \lVert a\rVert`, so the operator norm of a
+continuous $`2`-positive map with unital domain is $`\lVert\varphi(1)\rVert`.
 
 ## Main declarations
 
-* `TauCeti.IsNPositive`: `n`-positivity of a complex-linear map, with
-  `CompletelyPositiveMap.isNPositive` and `CompletelyPositiveMap.ofIsNPositive`: a linear map is
-  completely positive exactly when it is `n`-positive for every `n`.
-* `TauCeti.IsNPositive.mono`: an `n`-positive map is `m`-positive for `m ≤ n`, and
-  `TauCeti.isNPositive_one_iff`: `1`-positivity is positivity.
-* `TauCeti.IsNPositive.map_cstarMatrix_nonneg_of_card_le`: an `n`-positive map is positive on
-  matrices indexed by any finite type with at most `n` elements.
-* `TauCeti.IsNPositive.toPositiveLinearMap`: an `n`-positive map with `0 < n` is positive.
-* `TauCeti.IsNPositive.eq_zero_of_map_one_eq_zero`: an `n`-positive map with `0 < n` on a unital
-  C⋆-algebra that vanishes at `1` is zero.
-* `TauCeti.IsNPositive.star_map_mul_map_le`: the Kadison–Schwarz inequality
-  `φ(a)⋆ φ(a) ≤ ‖φ 1‖ • φ(a⋆a)` for `2`-positive maps,
-  `TauCeti.IsNPositive.star_map_mul_map_le_of_map_one_le` for subunital (`φ 1 ≤ 1`) ones, and
-  `TauCeti.IsNPositive.star_map_mul_map_le_of_map_one` for unital ones.
-* `TauCeti.IsNPositive.norm_apply_le`: `‖φ a‖ ≤ ‖φ 1‖ * ‖a‖` for `2`-positive maps, and
-  `TauCeti.IsNPositive.opNorm_eq_norm_map_one`: `‖ψ‖ = ‖ψ 1‖` for continuous ones.
-* `TauCeti.IsNPositive.norm_map_one_le_one_iff`: a `2`-positive map with unital domain is
-  contractive exactly when `‖φ 1‖ ≤ 1`, and then
-  `TauCeti.IsNPositive.star_map_mul_map_le_of_norm_map_one_le_one` gives `φ(a)⋆ φ(a) ≤ φ(a⋆a)`.
-* `TauCeti.IsNPositive.map_mul_eq_zero_of_map_one_mul_eq_zero`: `φ 1 q = 0` implies `φ a q = 0`,
-  and `TauCeti.IsNPositive.mul_map_eq_zero_of_mul_map_one_eq_zero` on the other side.
-* `CompletelyPositiveMapClass.star_map_mul_map_le`,
-  `CompletelyPositiveMapClass.star_map_mul_map_le_of_map_one_le`,
-  `CompletelyPositiveMapClass.star_map_mul_map_le_of_map_one` and
-  `CompletelyPositiveMapClass.opNorm_ofClass_eq_norm_map_one`: the Schwarz inequality for
-  completely positive maps, and `‖φ‖ = ‖φ 1‖`.
-* `CompletelyPositiveMapClass.norm_map_le_of_map_one`: a unital completely positive map is
-  contractive.
-* `CompletelyPositiveMap.mapCStarMatrix`: the amplification `φₙ : M_n(A) → M_n(B)` of a completely
-  positive map is completely positive, since `M_k(M_n(A))` and `M_{k × n}(A)` are star isomorphic
-  (`CStarMatrix.compStarAlgEquiv`).
+* {forward}`TauCeti.IsNPositive`: $`n`-positivity of a complex-linear map, with
+  {forward}`CompletelyPositiveMap.isNPositive` and {forward}`CompletelyPositiveMap.ofIsNPositive`:
+  a linear map is completely positive exactly when it is $`n`-positive for every $`n`.
+* {forward}`TauCeti.IsNPositive.mono`: an $`n`-positive map is $`m`-positive for $`m \le n`, and
+  {forward}`TauCeti.isNPositive_one_iff`: $`1`-positivity is positivity.
+* {forward}`TauCeti.IsNPositive.map_cstarMatrix_nonneg_of_card_le`: an $`n`-positive map is
+  positive on matrices indexed by any finite type with at most $`n` elements.
+* {forward}`TauCeti.IsNPositive.toPositiveLinearMap`: an $`n`-positive map with $`0 < n` is
+  positive.
+* {forward}`TauCeti.IsNPositive.eq_zero_of_map_one_eq_zero`: an $`n`-positive map with $`0 < n`
+  on a unital C⋆-algebra that vanishes at $`1` is zero.
+* {forward}`TauCeti.IsNPositive.star_map_mul_map_le`: the Kadison–Schwarz inequality
+  $`\varphi(a)^\star \varphi(a) \le \lVert\varphi(1)\rVert \cdot \varphi(a^\star a)` for
+  $`2`-positive maps, {forward}`TauCeti.IsNPositive.star_map_mul_map_le_of_map_one_le` for
+  subunital ($`\varphi(1) \le 1`) ones, and
+  {forward}`TauCeti.IsNPositive.star_map_mul_map_le_of_map_one` for unital ones.
+* {forward}`TauCeti.IsNPositive.norm_apply_le`:
+  $`\lVert\varphi(a)\rVert \le \lVert\varphi(1)\rVert \lVert a\rVert` for $`2`-positive maps,
+  and {forward}`TauCeti.IsNPositive.opNorm_eq_norm_map_one`:
+  $`\lVert\psi\rVert = \lVert\psi(1)\rVert` for continuous ones.
+* {forward}`TauCeti.IsNPositive.norm_map_one_le_one_iff`: a $`2`-positive map with unital domain
+  is contractive exactly when $`\lVert\varphi(1)\rVert \le 1`, and then
+  {forward}`TauCeti.IsNPositive.star_map_mul_map_le_of_norm_map_one_le_one` gives
+  $`\varphi(a)^\star \varphi(a) \le \varphi(a^\star a)`.
+* {forward}`TauCeti.IsNPositive.map_mul_eq_zero_of_map_one_mul_eq_zero`: $`\varphi(1) q = 0`
+  implies $`\varphi(a) q = 0`, and
+  {forward}`TauCeti.IsNPositive.mul_map_eq_zero_of_mul_map_one_eq_zero` on the other side.
+* {forward}`CompletelyPositiveMapClass.star_map_mul_map_le`,
+  {forward}`CompletelyPositiveMapClass.star_map_mul_map_le_of_map_one_le`,
+  {forward}`CompletelyPositiveMapClass.star_map_mul_map_le_of_map_one` and
+  {forward}`CompletelyPositiveMapClass.opNorm_ofClass_eq_norm_map_one`: the Schwarz inequality
+  for completely positive maps, and $`\lVert\varphi\rVert = \lVert\varphi(1)\rVert`.
+* {forward}`CompletelyPositiveMapClass.norm_map_le_of_map_one`: a unital completely positive map
+  is contractive.
+* {forward}`CompletelyPositiveMap.mapCStarMatrix`: the amplification
+  $`\varphi_n : M_n(A) \to M_n(B)` of a completely positive map is completely positive, since
+  $`M_k(M_n(A))` and $`M_{k \times n}(A)` are star isomorphic
+  ({name}`CStarMatrix.compStarAlgEquiv`).
 
 ## References
 
-* M.-D. Choi, *A Schwarz inequality for positive linear maps on C*-algebras*, Illinois J. Math. 18
+* M.-D. Choi, _A Schwarz inequality for positive linear maps on C⋆-algebras_, Illinois J. Math. 18
   (1974), 565–574.
-* B. Blackadar, *Operator Algebras*, II.6.9.4 and II.6.9.14.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Proposition 3.3 and
+* B. Blackadar, _Operator Algebras_, II.6.9.4 and II.6.9.14.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Proposition 3.3 and
   Exercise 3.4.
 -/
 
@@ -89,9 +101,9 @@ section NonUnital
 variable [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- A complex-linear map `φ : A → B` between C⋆-algebras is **`n`-positive** when its entrywise
-amplification to `n × n` matrices, ordered as the C⋆-algebras `CStarMatrix (Fin n) (Fin n) _`,
-sends positive matrices to positive matrices. -/
+/-- A complex-linear map $`\varphi : A \to B` between C⋆-algebras is *{lean}`n`-positive* when its
+entrywise amplification to $`n \times n` matrices, ordered as the C⋆-algebras
+{lean}`CStarMatrix (Fin n) (Fin n) _`, sends positive matrices to positive matrices. -/
 def IsNPositive (n : ℕ) (φ : A →ₗ[ℂ] B) : Prop :=
   ∀ M : CStarMatrix (Fin n) (Fin n) A, 0 ≤ M → 0 ≤ M.map φ
 
@@ -99,18 +111,18 @@ theorem isNPositive_iff {n : ℕ} {φ : A →ₗ[ℂ] B} :
     IsNPositive n φ ↔ ∀ M : CStarMatrix (Fin n) (Fin n) A, 0 ≤ M → 0 ≤ M.map φ :=
   Iff.rfl
 
-/-- An `n`-positive map sends positive `n × n` matrices to positive matrices. -/
+/-- An {lean}`n`-positive map sends positive $`n \times n` matrices to positive matrices. -/
 theorem IsNPositive.map_cstarMatrix_nonneg {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ : IsNPositive n φ)
     {M : CStarMatrix (Fin n) (Fin n) A} (hM : 0 ≤ M) : 0 ≤ M.map φ :=
   hφ M hM
 
-/-- A completely positive map is `n`-positive for every `n`. -/
+/-- A completely positive map is {lean}`n`-positive for every {lean}`n`. -/
 @[simp]
 theorem _root_.CompletelyPositiveMap.isNPositive (φ : A →CP B) (n : ℕ) :
     IsNPositive n φ.toLinearMap :=
   φ.map_cstarMatrix_nonneg' n
 
-/-- A map in a class of completely positive maps is `n`-positive for every `n`. -/
+/-- A map in a class of completely positive maps is {lean}`n`-positive for every {lean}`n`. -/
 @[simp]
 theorem _root_.CompletelyPositiveMapClass.isNPositive {F : Type*} [FunLike F A B]
     [LinearMapClass F ℂ A B] [CompletelyPositiveMapClass F A B] (φ : F) (n : ℕ) :
@@ -121,7 +133,7 @@ theorem _root_.CompletelyPositiveMapClass.isNPositive {F : Type*} [FunLike F A B
 theorem _root_.CompletelyPositiveMap.coe_toLinearMap (φ : A →CP B) : ⇑φ.toLinearMap = φ :=
   (rfl)
 
-/-- A linear map that is `n`-positive for every `n`, as a completely positive map. -/
+/-- A linear map that is $`n`-positive for every $`n`, as a completely positive map. -/
 def _root_.CompletelyPositiveMap.ofIsNPositive (φ : A →ₗ[ℂ] B) (hφ : ∀ n, IsNPositive n φ) :
     A →CP B where
   toLinearMap := φ
@@ -143,28 +155,28 @@ theorem _root_.CompletelyPositiveMap.ofIsNPositive_toLinearMap (φ : A →CP B)
     CompletelyPositiveMap.ofIsNPositive φ.toLinearMap hφ = φ :=
   (rfl)
 
-/-- Every linear map is `0`-positive. -/
+/-- Every linear map is $`0`-positive. -/
 @[simp]
 theorem isNPositive_zero (φ : A →ₗ[ℂ] B) : IsNPositive 0 φ :=
   fun _ _ => (CStarMatrix.ext fun i _ => i.elim0).ge
 
-/-- The identity is `n`-positive. -/
+/-- The identity is {lean}`n`-positive. -/
 @[simp]
 theorem IsNPositive.id (n : ℕ) : IsNPositive n (LinearMap.id : A →ₗ[ℂ] A) :=
   fun M hM => by simpa using hM
 
-/-- The zero map is `n`-positive. -/
+/-- The zero map is {lean}`n`-positive. -/
 @[simp]
 theorem IsNPositive.zero (n : ℕ) : IsNPositive n (0 : A →ₗ[ℂ] B) :=
   fun M _ => (CStarMatrix.map_zero_linearMap M).ge
 
-/-- The sum of `n`-positive maps is `n`-positive. -/
+/-- The sum of {lean}`n`-positive maps is {lean}`n`-positive. -/
 theorem IsNPositive.add {n : ℕ} {φ ψ : A →ₗ[ℂ] B} (hφ : IsNPositive n φ) (hψ : IsNPositive n ψ) :
     IsNPositive n (φ + ψ) := fun M hM => by
   rw [CStarMatrix.map_add_linearMap]
   exact add_nonneg (hφ M hM) (hψ M hM)
 
-/-- The composition of `n`-positive maps is `n`-positive. -/
+/-- The composition of {lean}`n`-positive maps is {lean}`n`-positive. -/
 theorem IsNPositive.comp [NonUnitalCStarAlgebra C] [PartialOrder C] [StarOrderedRing C] {n : ℕ}
     {ψ : B →ₗ[ℂ] C} {φ : A →ₗ[ℂ] B} (hψ : IsNPositive n ψ) (hφ : IsNPositive n φ) :
     IsNPositive n (ψ ∘ₗ φ) := fun M hM => by
@@ -172,7 +184,7 @@ theorem IsNPositive.comp [NonUnitalCStarAlgebra C] [PartialOrder C] [StarOrdered
   rw [h]
   exact hψ _ (hφ M hM)
 
-/-- An `n`-positive map is `m`-positive for every `m ≤ n`. -/
+/-- An {lean}`n`-positive map is {lean}`m`-positive for every $`m \le n`. -/
 theorem IsNPositive.mono {m n : ℕ} {φ : A →ₗ[ℂ] B} (hmn : m ≤ n) (hφ : IsNPositive n φ) :
     IsNPositive m φ := fun M hM => by
   -- Pad `M` with zeros to an `n × n` matrix, apply `φ`, and restrict back.
@@ -182,8 +194,8 @@ theorem IsNPositive.mono {m n : ℕ} {φ : A →ₗ[ℂ] B} (hmn : m ≤ n) (hφ
   ext i j
   simp [hf.extend_apply]
 
-/-- An `n`-positive map sends positive matrices indexed by any finite type with at most `n`
-elements to positive matrices. -/
+/-- An {lean}`n`-positive map sends positive matrices indexed by any finite type with at most
+{lean}`n` elements to positive matrices. -/
 theorem IsNPositive.map_cstarMatrix_nonneg_of_card_le {n : ℕ} {φ : A →ₗ[ℂ] B}
     (hφ : IsNPositive n φ) {ι : Type*} [Fintype ι] (hι : Fintype.card ι ≤ n)
     {M : CStarMatrix ι ι A} (hM : 0 ≤ M) : 0 ≤ M.map φ := by
@@ -194,7 +206,7 @@ theorem IsNPositive.map_cstarMatrix_nonneg_of_card_le {n : ℕ} {φ : A →ₗ[�
   ext i j
   simp
 
-/-- An `n`-positive map with `0 < n` sends positive elements to positive elements. -/
+/-- An {lean}`n`-positive map with $`0 < n` sends positive elements to positive elements. -/
 theorem IsNPositive.map_nonneg {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ : IsNPositive n φ) (hn : 0 < n)
     {a : A} (ha : 0 ≤ a) : 0 ≤ φ a := by
   -- `a` sits in a corner of the positive diagonal matrix `diag(a, 0, …, 0)`.
@@ -207,7 +219,7 @@ theorem IsNPositive.map_nonneg {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ : IsNPositi
   simpa [M, CStarMatrix.map_apply, CStarMatrix.ofMatrix_apply] using
     CStarMatrix.diag_nonneg_of_nonneg (hφ M hM) i₀
 
-/-- An `n`-positive map with `0 < n`, as a positive linear map. -/
+/-- An {lean}`n`-positive map with $`0 < n`, as a positive linear map. -/
 def IsNPositive.toPositiveLinearMap {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ : IsNPositive n φ)
     (hn : 0 < n) : A →ₚ[ℂ] B :=
   .mk₀ φ fun _ ha => hφ.map_nonneg hn ha
@@ -222,29 +234,29 @@ theorem IsNPositive.toLinearMap_toPositiveLinearMap {n : ℕ} {φ : A →ₗ[ℂ
     (hφ : IsNPositive n φ) (hn : 0 < n) : (hφ.toPositiveLinearMap hn).toLinearMap = φ :=
   (rfl)
 
-/-- An `n`-positive map with `0 < n` is continuous. -/
+/-- An {lean}`n`-positive map with $`0 < n` is continuous. -/
 theorem IsNPositive.continuous {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ : IsNPositive n φ) (hn : 0 < n) :
     Continuous φ :=
   map_continuous (hφ.toPositiveLinearMap hn)
 
-/-- An `n`-positive map with `0 < n` preserves `star`. -/
+/-- An {lean}`n`-positive map with $`0 < n` preserves {name}`star`. -/
 theorem IsNPositive.map_star {n : ℕ} {φ : A →ₗ[ℂ] B} (hφ : IsNPositive n φ) (hn : 0 < n)
     (a : A) : φ (star a) = star (φ a) :=
   StarHomClass.map_star (hφ.toPositiveLinearMap hn) a
 
-/-- A linear map is `1`-positive exactly when it is positive. -/
+/-- A linear map is $`1`-positive exactly when it is positive. -/
 theorem isNPositive_one_iff {φ : A →ₗ[ℂ] B} : IsNPositive 1 φ ↔ ∀ a, 0 ≤ a → 0 ≤ φ a := by
   refine ⟨fun hφ _ ha => hφ.map_nonneg one_pos ha, fun h M hM => ?_⟩
   refine CStarMatrix.nonneg_iff_forall_sum_nonneg.mpr fun x => ?_
   simpa using star_left_conjugate_nonneg (h _ (CStarMatrix.diag_nonneg_of_nonneg hM 0)) (x 0)
 
-/-- A positive linear map is `1`-positive. -/
+/-- A positive linear map is $`1`-positive. -/
 @[simp]
 theorem _root_.OrderHomClass.isNPositive_one {F : Type*} [FunLike F A B] [LinearMapClass F ℂ A B]
     [OrderHomClass F A B] (φ : F) : IsNPositive 1 (φ : A →ₗ[ℂ] B) :=
   isNPositive_one_iff.mpr fun _ ha => map_nonneg φ ha
 
-/-- A positive linear map is `1`-positive. -/
+/-- A positive linear map is $`1`-positive. -/
 @[simp]
 theorem _root_.PositiveLinearMap.isNPositive_one (φ : A →ₚ[ℂ] B) :
     IsNPositive 1 φ.toLinearMap :=
@@ -258,7 +270,7 @@ variable [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {φ : A →ₗ[ℂ] B}
 
-/-- An `n`-positive map with `0 < n` whose value at `1` vanishes is zero. -/
+/-- An {lean}`n`-positive map with $`0 < n` whose value at $`1` vanishes is zero. -/
 theorem IsNPositive.eq_zero_of_map_one_eq_zero {n : ℕ} (hφ : IsNPositive n φ) (hn : 0 < n)
     (h1 : φ 1 = 0) : φ = 0 := by
   rw [← hφ.toLinearMap_toPositiveLinearMap hn,
@@ -273,8 +285,9 @@ variable [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {φ : A →ₗ[ℂ] B}
 
-/-- For a `2`-positive map `φ`, the quadratic form at `(x, y)` of the image
-`[[φ(a⋆a), φ(a)⋆], [φ(a), φ 1]]` of the positive matrix `[[a⋆a, a⋆], [a, 1]]` is positive. -/
+/-- For a $`2`-positive map {lean}`φ`, the quadratic form at $`(x, y)` of the image
+{lean}`!![φ (star a * a), star (φ a); φ a, φ 1]` of the positive matrix
+{lean}`!![star a * a, star a; a, (1 : A)]` is positive. -/
 private theorem IsNPositive.quadratic_nonneg (hφ : IsNPositive 2 φ) (a : A) (x y : B) :
     0 ≤ star x * φ (star a * a) * x + star x * star (φ a) * y + star y * φ a * x +
       star y * φ 1 * y := by
@@ -293,8 +306,8 @@ private theorem IsNPositive.quadratic_nonneg (hφ : IsNPositive 2 φ) (a : A) (x
     hφ.map_star two_pos a,
     add_assoc] using this
 
-/-- The Kadison–Schwarz inequality `φ(a)⋆ φ(a) ≤ ‖φ 1‖ • φ(a⋆a)` for a `2`-positive map with
-unital domain and codomain. -/
+/-- The Kadison–Schwarz inequality {lean}`star (φ a) * φ a ≤ ‖φ 1‖ • φ (star a * a)` for a
+$`2`-positive map with unital domain and codomain. -/
 private theorem IsNPositive.star_map_mul_map_le_of_unital (hφ : IsNPositive 2 φ) (a : A) :
     star (φ a) * φ a ≤ ‖φ 1‖ • φ (star a * a) := by
   set c := ‖φ 1‖
@@ -330,21 +343,22 @@ variable [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {φ : A →ₗ[ℂ] B}
 
-/-- Composing with the inclusion `B → B⁺¹` into the unitization preserves `n`-positivity. -/
+/-- Composing with the inclusion $`B \to B^{+1}` into the unitization preserves
+{lean}`n`-positivity. -/
 private theorem IsNPositive.inr {n : ℕ} (hφ : IsNPositive n φ) :
     IsNPositive n ((Unitization.inrNonUnitalStarAlgHom ℂ B : B →ₗ[ℂ] B⁺¹) ∘ₗ φ) :=
   (CompletelyPositiveMap.ofClass
     (Unitization.inrNonUnitalStarAlgHom ℂ B) |>.isNPositive n).comp hφ
 
-/-- **Kadison–Schwarz inequality** for a `2`-positive map with unital domain:
-`φ(a)⋆ φ(a) ≤ ‖φ 1‖ • φ(a⋆a)`. -/
+/-- *Kadison–Schwarz inequality* for a $`2`-positive map with unital domain:
+{lean}`star (φ a) * φ a ≤ ‖φ 1‖ • φ (star a * a)`. -/
 theorem IsNPositive.star_map_mul_map_le (hφ : IsNPositive 2 φ) (a : A) :
     star (φ a) * φ a ≤ ‖φ 1‖ • φ (star a * a) := by
   have := hφ.inr.star_map_mul_map_le_of_unital a
   rw [← Unitization.inr_le_inr_iff ℂ]
   simpa [Unitization.norm_inr, Unitization.inr_smul] using this
 
-/-- A `2`-positive map with unital domain is bounded by `‖φ 1‖`. -/
+/-- A $`2`-positive map with unital domain is bounded by {lean}`‖φ 1‖`. -/
 theorem IsNPositive.norm_apply_le (hφ : IsNPositive 2 φ) (a : A) : ‖φ a‖ ≤ ‖φ 1‖ * ‖a‖ := by
   have h : ‖φ a‖ * ‖φ a‖ ≤ (‖φ 1‖ * ‖a‖) * (‖φ 1‖ * ‖a‖) := by
     rw [← CStarRing.norm_star_mul_self]
@@ -360,7 +374,7 @@ theorem IsNPositive.norm_apply_le (hφ : IsNPositive 2 φ) (a : A) : ‖φ a‖ 
       _ = (‖φ 1‖ * ‖a‖) * (‖φ 1‖ * ‖a‖) := by rw [CStarRing.norm_star_mul_self]; ring
   exact (mul_self_le_mul_self_iff (norm_nonneg _) (by positivity)).mpr h
 
-/-- The operator norm of a continuous `2`-positive map with unital domain is `‖ψ 1‖`. -/
+/-- The operator norm of a continuous $`2`-positive map with unital domain is {lean}`‖ψ 1‖`. -/
 theorem IsNPositive.opNorm_eq_norm_map_one {ψ : A →L[ℂ] B} (hψ : IsNPositive 2 (ψ : A →ₗ[ℂ] B)) :
     ‖ψ‖ = ‖ψ 1‖ := by
   refine le_antisymm (ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) hψ.norm_apply_le) ?_
@@ -368,7 +382,7 @@ theorem IsNPositive.opNorm_eq_norm_map_one {ψ : A →L[ℂ] B} (hψ : IsNPositi
   · simp [Subsingleton.elim (1 : A) 0]
   simpa using ψ.le_opNorm 1
 
-/-- A `2`-positive map with unital domain is contractive exactly when `‖φ 1‖ ≤ 1`. -/
+/-- A $`2`-positive map with unital domain is contractive exactly when {lean}`‖φ 1‖ ≤ 1`. -/
 theorem IsNPositive.norm_map_one_le_one_iff (hφ : IsNPositive 2 φ) :
     ‖φ 1‖ ≤ 1 ↔ ∀ a, ‖φ a‖ ≤ ‖a‖ := by
   refine ⟨fun h a => (hφ.norm_apply_le a).trans (mul_le_of_le_one_left (norm_nonneg a) h),
@@ -376,8 +390,8 @@ theorem IsNPositive.norm_map_one_le_one_iff (hφ : IsNPositive 2 φ) :
   nontriviality A
   exact CStarRing.norm_one.le
 
-/-- **The contractive Kadison–Schwarz inequality.** A `2`-positive map `φ` with unital domain and
-`‖φ 1‖ ≤ 1` satisfies `φ(a)⋆ φ(a) ≤ φ(a⋆a)`. -/
+/-- *The contractive Kadison–Schwarz inequality.* A $`2`-positive map {lean}`φ` with unital domain
+and {lean}`‖φ 1‖ ≤ 1` satisfies {lean}`star (φ a) * φ a ≤ φ (star a * a)`. -/
 theorem IsNPositive.star_map_mul_map_le_of_norm_map_one_le_one (hφ : IsNPositive 2 φ)
     (h : ‖φ 1‖ ≤ 1) (a : A) : star (φ a) * φ a ≤ φ (star a * a) := by
   refine (hφ.star_map_mul_map_le a).trans ?_
@@ -385,8 +399,8 @@ theorem IsNPositive.star_map_mul_map_le_of_norm_map_one_le_one (hφ : IsNPositiv
         smul_le_smul_of_nonneg_right h (hφ.map_nonneg two_pos (star_mul_self_nonneg a))
     _ = φ (star a * a) := one_smul ℝ _
 
-/-- If `φ 1 q = 0` for a `2`-positive map `φ` with unital domain, then `φ a q = 0` for every
-`a`. -/
+/-- If $`\varphi 1 q = 0` for a $`2`-positive map {lean}`φ` with unital domain, then
+$`\varphi a q = 0` for every {lean}`a`. -/
 theorem IsNPositive.map_mul_eq_zero_of_map_one_mul_eq_zero (hφ : IsNPositive 2 φ) {q : B}
     (h : φ 1 * q = 0) (a : A) : φ a * q = 0 := by
   -- By the Kadison–Schwarz inequality, `q⋆ φ(a)⋆ φ(a) q ≤ ‖φ 1‖ ‖a⋆a‖ q⋆ φ(1) q = 0`.
@@ -403,8 +417,9 @@ theorem IsNPositive.map_mul_eq_zero_of_map_one_mul_eq_zero (hφ : IsNPositive 2 
     simpa [star_mul, mul_assoc] using h2
   exact star_mul_self_eq_zero.mp (le_antisymm h0 (star_mul_self_nonneg _))
 
-/-- If `q φ 1 = 0` for a `2`-positive map `φ` with unital domain, then `q φ a = 0` for every `a`.
-This is the adjoint of `TauCeti.IsNPositive.map_mul_eq_zero_of_map_one_mul_eq_zero`. -/
+/-- If $`q \varphi 1 = 0` for a $`2`-positive map {lean}`φ` with unital domain, then
+$`q \varphi a = 0` for every {lean}`a`. This is the adjoint of
+{name}`TauCeti.IsNPositive.map_mul_eq_zero_of_map_one_mul_eq_zero`. -/
 theorem IsNPositive.mul_map_eq_zero_of_mul_map_one_eq_zero (hφ : IsNPositive 2 φ) {q : B}
     (h : q * φ 1 = 0) (a : A) : q * φ a = 0 := by
   have hsa : IsSelfAdjoint (φ 1) := (hφ.map_nonneg two_pos zero_le_one).isSelfAdjoint
@@ -420,14 +435,15 @@ variable [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {φ : A →ₗ[ℂ] B}
 
-/-- **Kadison–Schwarz inequality** (subunital form) for a `2`-positive map: if `φ 1 ≤ 1`, then
-`φ(a)⋆ φ(a) ≤ φ(a⋆a)`. -/
+/-- *Kadison–Schwarz inequality* (subunital form) for a $`2`-positive map: if {lean}`φ 1 ≤ 1`, then
+{lean}`star (φ a) * φ a ≤ φ (star a * a)`. -/
 theorem IsNPositive.star_map_mul_map_le_of_map_one_le (hφ : IsNPositive 2 φ) (h1 : φ 1 ≤ 1)
     (a : A) : star (φ a) * φ a ≤ φ (star a * a) :=
   hφ.star_map_mul_map_le_of_norm_map_one_le_one
     ((CStarAlgebra.norm_le_one_iff_of_nonneg _ (hφ.map_nonneg two_pos zero_le_one)).mpr h1) a
 
-/-- **Kadison–Schwarz inequality** for a unital `2`-positive map: `φ(a)⋆ φ(a) ≤ φ(a⋆a)`. -/
+/-- *Kadison–Schwarz inequality* for a unital $`2`-positive map:
+{lean}`star (φ a) * φ a ≤ φ (star a * a)`. -/
 theorem IsNPositive.star_map_mul_map_le_of_map_one (hφ : IsNPositive 2 φ) (h1 : φ 1 = 1)
     (a : A) : star (φ a) * φ a ≤ φ (star a * a) :=
   hφ.star_map_mul_map_le_of_map_one_le h1.le a
@@ -447,61 +463,61 @@ section NonUnital
 variable [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B] [FunLike F A B]
   [LinearMapClass F ℂ A B] [CompletelyPositiveMapClass F A B]
 
-/-- **Kadison–Schwarz inequality** for a completely positive map with unital domain:
-`φ(a)⋆ φ(a) ≤ ‖φ 1‖ • φ(a⋆a)`. -/
+/-- *Kadison–Schwarz inequality* for a completely positive map with unital domain:
+{lean}`star (φ a) * φ a ≤ ‖φ 1‖ • φ (star a * a)`. -/
 theorem star_map_mul_map_le (φ : F) (a : A) :
     star (φ a) * φ a ≤ ‖φ 1‖ • φ (star a * a) :=
   (isNPositive φ 2).star_map_mul_map_le a
 
-/-- A completely positive map with unital domain is bounded by `‖φ 1‖`. -/
+/-- A completely positive map with unital domain is bounded by {lean}`‖φ 1‖`. -/
 theorem norm_apply_le (φ : F) (a : A) : ‖φ a‖ ≤ ‖φ 1‖ * ‖a‖ :=
   (isNPositive φ 2).norm_apply_le a
 
 /-- The operator norm of a completely positive map with unital domain, made continuous by
-`PositiveContinuousLinearMap.ofClass`, is `‖φ 1‖`. -/
+{name}`PositiveContinuousLinearMap.ofClass`, is {lean}`‖φ 1‖`. -/
 theorem opNorm_ofClass_eq_norm_map_one (φ : F) :
     ‖((PositiveContinuousLinearMap.ofClass φ : A →P[ℂ] B) : A →L[ℂ] B)‖ = ‖φ 1‖ :=
   (isNPositive φ 2).opNorm_eq_norm_map_one
 
-/-- A completely positive map with unital domain is contractive exactly when `‖φ 1‖ ≤ 1`. -/
+/-- A completely positive map with unital domain is contractive exactly when {lean}`‖φ 1‖ ≤ 1`. -/
 theorem norm_map_one_le_one_iff (φ : F) : ‖φ 1‖ ≤ 1 ↔ ∀ a, ‖φ a‖ ≤ ‖a‖ :=
   (isNPositive φ 2).norm_map_one_le_one_iff
 
-/-- **The contractive Kadison–Schwarz inequality.** A completely positive map `φ` with unital
-domain and `‖φ 1‖ ≤ 1` satisfies `φ(a)⋆ φ(a) ≤ φ(a⋆a)`. -/
+/-- *The contractive Kadison–Schwarz inequality.* A completely positive map {lean}`φ` with unital
+domain and {lean}`‖φ 1‖ ≤ 1` satisfies {lean}`star (φ a) * φ a ≤ φ (star a * a)`. -/
 theorem star_map_mul_map_le_of_norm_map_one_le_one (φ : F) (h : ‖φ 1‖ ≤ 1) (a : A) :
     star (φ a) * φ a ≤ φ (star a * a) :=
   (isNPositive φ 2).star_map_mul_map_le_of_norm_map_one_le_one h a
 
-/-- If `φ 1 q = 0` for a completely positive map `φ` with unital domain, then `φ a q = 0` for
-every `a`. -/
+/-- If $`\varphi 1 q = 0` for a completely positive map {lean}`φ` with unital domain, then
+$`\varphi a q = 0` for every {lean}`a`. -/
 theorem map_mul_eq_zero_of_map_one_mul_eq_zero (φ : F) {q : B} (h : φ 1 * q = 0) (a : A) :
     φ a * q = 0 :=
   (isNPositive φ 2).map_mul_eq_zero_of_map_one_mul_eq_zero h a
 
-/-- If `q φ 1 = 0` for a completely positive map `φ` with unital domain, then `q φ a = 0` for
-every `a`. -/
+/-- If $`q \varphi 1 = 0` for a completely positive map {lean}`φ` with unital domain, then
+$`q \varphi a = 0` for every {lean}`a`. -/
 theorem mul_map_eq_zero_of_mul_map_one_eq_zero (φ : F) {q : B} (h : q * φ 1 = 0) (a : A) :
     q * φ a = 0 :=
   (isNPositive φ 2).mul_map_eq_zero_of_mul_map_one_eq_zero h a
 
 end NonUnital
 
-/-- **Kadison–Schwarz inequality** (subunital form) for a completely positive map: if `φ 1 ≤ 1`,
-then `φ(a)⋆ φ(a) ≤ φ(a⋆a)`. -/
+/-- *Kadison–Schwarz inequality* (subunital form) for a completely positive map: if {lean}`φ 1 ≤ 1`,
+then {lean}`star (φ a) * φ a ≤ φ (star a * a)`. -/
 theorem star_map_mul_map_le_of_map_one_le [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     [FunLike F A B] [LinearMapClass F ℂ A B] [CompletelyPositiveMapClass F A B] (φ : F)
     (hφ : φ 1 ≤ 1) (a : A) : star (φ a) * φ a ≤ φ (star a * a) :=
   (isNPositive φ 2).star_map_mul_map_le_of_map_one_le hφ a
 
-/-- **Kadison–Schwarz inequality** for a unital completely positive map:
-`φ(a)⋆ φ(a) ≤ φ(a⋆a)`. -/
+/-- *Kadison–Schwarz inequality* for a unital completely positive map:
+{lean}`star (φ a) * φ a ≤ φ (star a * a)`. -/
 theorem star_map_mul_map_le_of_map_one [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     [FunLike F A B] [LinearMapClass F ℂ A B] [CompletelyPositiveMapClass F A B] (φ : F)
     (hφ : φ 1 = 1) (a : A) : star (φ a) * φ a ≤ φ (star a * a) :=
   star_map_mul_map_le_of_map_one_le φ hφ.le a
 
-/-- A unital completely positive map is contractive: `‖φ a‖ ≤ ‖a‖` when `φ 1 = 1`. -/
+/-- A unital completely positive map is contractive: {lean}`‖φ a‖ ≤ ‖a‖` when {lean}`φ 1 = 1`. -/
 theorem norm_map_le_of_map_one [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
     [FunLike F A B] [LinearMapClass F ℂ A B] [CompletelyPositiveMapClass F A B] (φ : F)
     (hφ : φ 1 = 1) (a : A) : ‖φ a‖ ≤ ‖a‖ :=
@@ -514,8 +530,8 @@ namespace CompletelyPositiveMap
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- The amplification `φₙ : M_n(A) → M_n(B)` of a completely positive map `φ : A → B`, applying
-`φ` entrywise, is completely positive. -/
+/-- The amplification $`\varphi_n : M_n(A) \to M_n(B)` of a completely positive map
+$`\varphi : A \to B`, applying {lean}`φ` entrywise, is completely positive. -/
 def mapCStarMatrix (φ : A →CP B) (n : Type*) [Fintype n] :
     CStarMatrix n n A →CP CStarMatrix n n B where
   toLinearMap := CStarMatrix.mapₗ φ.toLinearMap

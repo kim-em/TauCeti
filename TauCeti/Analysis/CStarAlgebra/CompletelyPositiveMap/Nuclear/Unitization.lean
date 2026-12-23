@@ -10,37 +10,42 @@ public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Unitization
 import Mathlib.Tactic.FinCases
 import TauCeti.Analysis.CStarAlgebra.ApproximateUnit.Basic
 import TauCeti.Algebra.Algebra.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitization of nuclear completely positive contractions
 
-The unital extension `λ + a ↦ λ + φ a` of a completely positive contraction `φ : A → B`
-(`CompletelyPositiveMap.unitization`) is a unital completely positive map `A⁺¹ → B⁺¹`, hence a
-contraction (`CompletelyPositiveMap.norm_unitization_apply_le`). If `φ` is a nuclear contraction,
-so is its unital extension (`CompletelyPositiveMap.IsNuclearContraction.unitization`): for an
-approximate factorization `φ ≈ β ∘ α` through `M_n`, the unital extensions give
-`φ⁺ ≈ β⁺ ∘ α⁺` through `M_n⁺`, with the same error, and `M_n⁺ ≅ M_n × ℂ` is nuclear, being a finite
-direct sum of matrix algebras. In particular the unitization of a nuclear C⋆-algebra is nuclear
-(`TauCeti.CStarAlgebra.isNuclear_unitization`).
+The unital extension $`\lambda + a \mapsto \lambda + \varphi(a)` of a completely positive
+contraction $`\varphi : A \to B` ({name}`CompletelyPositiveMap.unitization`) is a unital completely
+positive map $`A^{+1} \to B^{+1}`, hence a contraction
+({name}`CompletelyPositiveMap.norm_unitization_apply_le`). If $`\varphi` is a nuclear contraction,
+so is its unital extension ({forward}`CompletelyPositiveMap.IsNuclearContraction.unitization`): for
+an approximate factorization $`\varphi \approx \beta \circ \alpha` through $`M_n`, the unital
+extensions give $`\varphi^+ \approx \beta^+ \circ \alpha^+` through $`M_n^+`, with the same error,
+and $`M_n^+ \cong M_n \times \mathbb{C}` is nuclear, being a finite direct sum of matrix algebras.
+In particular the unitization of a nuclear C⋆-algebra is nuclear
+({forward}`TauCeti.CStarAlgebra.isNuclear_unitization`).
 
 Conversely, a C⋆-algebra with nuclear unitization is nuclear
-(`TauCeti.CStarAlgebra.IsNuclear.of_unitization`). Along an increasing approximate unit `e`, the
-composites `A → A⁺¹ → A` of the inclusion, a nuclear approximation of the identity of `A⁺¹` and
-the contractive completely positive compression `x ↦ e⋆ x e`
-(`CompletelyPositiveMap.unitizationCompression`) are nuclear contractions converging pointwise to
-the identity of `A`.
+({forward}`TauCeti.CStarAlgebra.IsNuclear.of_unitization`). Along an increasing approximate unit
+$`e`, the composites $`A \to A^{+1} \to A` of the inclusion, a nuclear approximation of the identity
+of $`A^{+1}` and the contractive completely positive compression $`x \mapsto e^\star x e`
+({name}`CompletelyPositiveMap.unitizationCompression`) are nuclear contractions converging pointwise
+to the identity of $`A`.
 
 ## Main declarations
 
-* `CompletelyPositiveMap.IsNuclearContraction.unitization`: the unital extension of a nuclear
-  contraction is a nuclear contraction.
-* `TauCeti.CStarAlgebra.isNuclear_unitization`: `A⁺¹` is nuclear when `A` is.
-* `TauCeti.CStarAlgebra.IsNuclear.of_unitization`, `TauCeti.CStarAlgebra.isNuclear_unitization_iff`:
-  `A` is nuclear iff `A⁺¹` is.
+* {forward}`CompletelyPositiveMap.IsNuclearContraction.unitization`: the unital extension of a
+  nuclear contraction is a nuclear contraction.
+* {forward}`TauCeti.CStarAlgebra.isNuclear_unitization`: $`A^{+1}` is nuclear when $`A` is.
+* {forward}`TauCeti.CStarAlgebra.IsNuclear.of_unitization`,
+  {forward}`TauCeti.CStarAlgebra.isNuclear_unitization_iff`: $`A` is nuclear iff $`A^{+1}` is.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   Encyclopaedia of Mathematical Sciences 122, Springer (2006), IV.3.1.4.
 -/
 
@@ -50,7 +55,8 @@ open scoped CStarAlgebra ComplexOrder
 
 namespace TauCeti.CStarAlgebra
 
-/-- `M_n × ℂ` as the finite direct sum `Π i : Fin 2, M_{k i}` with `k = ![n, 1]`. -/
+/-- $`M_n \times \mathbb{C}` as the finite direct sum $`\prod_{i : \operatorname{Fin} 2} M_{k(i)}`
+with {forward_lean}`k = ![n, 1]`. -/
 private noncomputable def prodComplexStarAlgEquiv (n : ℕ) :
     CStarMatrix (Fin n) (Fin n) ℂ × ℂ ≃⋆ₐ[ℂ]
       ∀ i : Fin 2, CStarMatrix (Fin (![n, 1] i)) (Fin (![n, 1] i)) ℂ where
@@ -83,7 +89,7 @@ private noncomputable def prodComplexStarAlgEquiv (n : ℕ) :
     · rfl
     · exact map_smul (CStarMatrix.toOneByOne (Fin 1) ℂ ℂ) c p.2
 
-/-- The unitization `M_n⁺¹ ≅ M_n × ℂ` of a full matrix algebra is nuclear. -/
+/-- The unitization $`M_n^{+1} \cong M_n \times \mathbb{C}` of a full matrix algebra is nuclear. -/
 private theorem isNuclear_unitization_cstarMatrix (n : ℕ) :
     IsNuclear (CStarMatrix (Fin n) (Fin n) ℂ)⁺¹ :=
   .of_starAlgEquiv ((Unitization.prodStarAlgEquiv ℂ _).trans (prodComplexStarAlgEquiv n))
@@ -96,8 +102,9 @@ variable {A B : Type*}
   [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- **Unitization of nuclear contractions.** The unital extension `λ + a ↦ λ + φ a` of a nuclear
-contraction `φ` is a nuclear contraction. -/
+/-- *Unitization of nuclear contractions.* The unital extension
+$`\lambda + a \mapsto \lambda + \varphi(a)` of a nuclear contraction {lean}`φ` is a nuclear
+contraction. -/
 theorem IsNuclearContraction.unitization {φ : A →CP B} (h : φ.IsNuclearContraction) :
     (φ.unitization h.norm_apply_le).IsNuclearContraction := by
   classical
@@ -120,15 +127,16 @@ namespace TauCeti.CStarAlgebra
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- **The unitization of a nuclear C⋆-algebra is nuclear.** The unital extension of the identity
-of `A` is the identity of `A⁺¹`. -/
+/-- *The unitization of a nuclear C⋆-algebra is nuclear.* The unital extension of the identity
+of {lean}`A` is the identity of $`A^{+1}`. -/
 instance isNuclear_unitization [IsNuclear A] : IsNuclear A⁺¹ :=
   ⟨by simpa using (IsNuclear.isNuclearContraction_id (A := A)).unitization⟩
 
 open CompletelyPositiveMap in
-/-- **A C⋆-algebra with nuclear unitization is nuclear.** For `e` in an increasing approximate
-unit, the composite `A → A⁺¹ → A` of the inclusion and the compression `x ↦ e x e` is a nuclear
-contraction, since the identity of `A⁺¹` is, and it converges pointwise to the identity of `A`. -/
+/-- *A C⋆-algebra with nuclear unitization is nuclear.* For $`e` in an increasing approximate unit,
+the composite $`A \to A^{+1} \to A` of the inclusion and the compression $`x \mapsto e x e` is a
+nuclear contraction, since the identity of $`A^{+1}` is, and it converges pointwise to the identity
+of {lean}`A`. -/
 theorem IsNuclear.of_unitization [IsNuclear A⁺¹] : IsNuclear A := by
   refine ⟨IsNuclearContraction.of_forall_exists fun F ε hε ↦ ?_⟩
   have hl := _root_.CStarAlgebra.increasingApproximateUnit A

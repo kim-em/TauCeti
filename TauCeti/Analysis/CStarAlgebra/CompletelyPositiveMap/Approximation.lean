@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix approximation by completely positive contractions
 
-`TauCeti.ApproxBy` expresses approximation of finite test sets by completely positive contractions
-into matrix algebras, with a chosen multiplicativity-defect measure and recovery clause. Its
-monotonicity and transport lemmas do not require any trace structure.
+{forward}`TauCeti.ApproxBy` expresses approximation of finite test sets by completely positive
+contractions into matrix algebras, with a chosen multiplicativity-defect measure and recovery
+clause. Its monotonicity and transport lemmas do not require any trace structure.
 -/
 
 public section
@@ -23,8 +26,9 @@ namespace TauCeti
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- Matrix approximation by completely positive contractions into `M_k` whose multiplicativity
-defect, measured by `d`, is `< ε` on `F` and which satisfy the recovery clause `R F ε`. -/
+/-- Matrix approximation by completely positive contractions into $`M_k` whose multiplicativity
+defect, measured by {lean}`d`, is $`< \varepsilon` on {lean}`F` and which satisfy the recovery
+clause {lean}`R F ε`. -/
 def ApproxBy (d : ∀ k : ℕ, CStarMatrix (Fin k) (Fin k) ℂ → ℝ)
     (R : Finset A → ℝ → ∀ k : ℕ, (A →CP CStarMatrix (Fin k) (Fin k) ℂ) → Prop)
     (F : Finset A) (ε : ℝ) : Prop :=
@@ -39,8 +43,9 @@ theorem approxBy_iff {d : ∀ k : ℕ, CStarMatrix (Fin k) (Fin k) ℂ → ℝ}
         (∀ a ∈ F, ∀ b ∈ F, d k (φ (a * b) - φ a * φ b) < ε) ∧ R F ε k φ :=
   Iff.rfl
 
-/-- An approximant for `(F', ε')` is one for every `F ⊆ F'` and `ε' ≤ ε`, as soon as the recovery
-clause passes from this larger set and smaller error to the requested pair. -/
+/-- An approximant for $`(F', \varepsilon')` is one for every $`F \subseteq F'` and
+$`\varepsilon' \le \varepsilon`, as soon as the recovery clause passes from this larger set and
+smaller error to the requested pair. -/
 theorem ApproxBy.mono {d : ∀ k : ℕ, CStarMatrix (Fin k) (Fin k) ℂ → ℝ}
     {R : Finset A → ℝ → ∀ k : ℕ, (A →CP CStarMatrix (Fin k) (Fin k) ℂ) → Prop}
     {F F' : Finset A} {ε ε' : ℝ} (h : ApproxBy d R F' ε')
@@ -71,9 +76,10 @@ theorem ApproxBy.transport {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B
   refine ⟨l, ψ, hψ, fun a ha b hb => (hdefect a ha b hb).trans_lt ?_, hrec'⟩
   exact (hmul _ (Finset.mem_image_of_mem f ha) _ (Finset.mem_image_of_mem f hb)).trans_le hδε
 
-/-- Composing an approximant `φ` for `(S.image f, ε)` with a star homomorphism `f : A → B` gives an
-approximant for `(S, ε)`, for any measure `d` of the multiplicativity defect, as soon as the
-recovery clause passes from `φ` on `S.image f` to `φ ∘ f` on `S`. -/
+/-- Composing an approximant $`\varphi` for {lean}`(S.image f, ε)` with a star homomorphism
+$`f : A \to B` gives an approximant for $`(S, \varepsilon)`, for any measure {lean}`d` of the
+multiplicativity defect, as soon as the recovery clause passes from $`\varphi` on {lean}`S.image f`
+to $`\varphi \circ f` on {lean}`S`. -/
 theorem ApproxBy.comp {B H : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B]
     [StarOrderedRing B] {d : ∀ k : ℕ, CStarMatrix (Fin k) (Fin k) ℂ → ℝ}
     {RA : Finset A → ℝ → ∀ k : ℕ, (A →CP CStarMatrix (Fin k) (Fin k) ℂ) → Prop}
@@ -88,8 +94,8 @@ theorem ApproxBy.comp {B H : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B]
     fun a _ b _ => by simp,
     hR hrec⟩
 
-/-- On `M_k` the identity map is an exact approximant: it is a contraction, its multiplicativity
-defect is `d k 0`, and it satisfies any recovery clause that holds for it. -/
+/-- On $`M_k` the identity map is an exact approximant: it is a contraction, its multiplicativity
+defect is {lean}`d k 0`, and it satisfies any recovery clause that holds for it. -/
 theorem ApproxBy.id {k : ℕ} {d : ∀ k : ℕ, CStarMatrix (Fin k) (Fin k) ℂ → ℝ}
     {R : Finset (CStarMatrix (Fin k) (Fin k) ℂ) → ℝ →
       ∀ l : ℕ, (CStarMatrix (Fin k) (Fin k) ℂ →CP CStarMatrix (Fin l) (Fin l) ℂ) → Prop}

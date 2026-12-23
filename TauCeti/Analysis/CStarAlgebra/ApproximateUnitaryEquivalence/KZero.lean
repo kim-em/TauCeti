@@ -9,16 +9,21 @@ public import TauCeti.Analysis.CStarAlgebra.ApproximateUnitaryEquivalence.Matrix
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.KZero
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Projection.Perturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate unitary equivalence and projection K-theory
 
 Approximately unitarily equivalent maps into a unital C⋆-algebra induce the same map on the
-projection monoid and on its Grothendieck group `ProjectionKZero`, by finite matrix amplification
-and perturbation of close projections.
+projection monoid and on its Grothendieck group
+{forward_lean (ns := TauCeti.ApproximatelyUnitarilyEquivalent)}`ProjectionKZero`, by finite matrix
+amplification and perturbation of close projections.
 
 The source algebra and the homomorphisms may be nonunital. For unital source algebras,
-`ProjectionKZero` is operator `K₀`. The nonunital operator `K₀` construction uses unitization.
+{forward_lean (ns := TauCeti.ApproximatelyUnitarilyEquivalent)}`ProjectionKZero` is operator $`K_0`.
+The nonunital operator $`K_0` construction uses unitization.
 -/
 
 public section
@@ -71,8 +76,8 @@ theorem projectionMonoid_map_eq (h : ApproximatelyUnitarilyEquivalent φ ψ) :
     rw [heqM] at h₂
     exact ProjectionMonoid.mk_eq_mk (h₁.trans h₂)
 
-/-- Approximately unitarily equivalent maps induce equal maps on the projection `K₀`-group.
-For unital source algebras this is the induced map on operator `K₀`. -/
+/-- Approximately unitarily equivalent maps induce equal maps on the projection $`K_0`-group.
+For unital source algebras this is the induced map on operator $`K_0`. -/
 theorem projectionKZero_map_eq (h : ApproximatelyUnitarilyEquivalent φ ψ) :
     ProjectionKZero.map (NonUnitalStarRingHom.ofClass φ) =
       ProjectionKZero.map (NonUnitalStarRingHom.ofClass ψ) := by

@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Order
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely positive maps into finite products
 
-A family of completely positive maps `φ_i : A → B_i` into finitely many C⋆-algebras assembles to
-a completely positive map `a ↦ (φ_i(a))_i` into the product (`CompletelyPositiveMap.pi`): a matrix
-over the product is positive exactly when each of its components is
-(`CStarMatrix.piStarAlgEquiv`).
+A family of completely positive maps $`\varphi_i : A \to B_i` into finitely many C⋆-algebras
+assembles to a completely positive map $`a \mapsto (\varphi_i(a))_i` into the product
+({forward}`CompletelyPositiveMap.pi`): a matrix over the product is positive exactly when each of
+its components is ({name}`CStarMatrix.piStarAlgEquiv`).
 -/
 
 public section
@@ -29,7 +32,7 @@ variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing
   {ι : Type*} [Fintype ι] {B : ι → Type*} [∀ i, NonUnitalCStarAlgebra (B i)]
   [∀ i, PartialOrder (B i)] [∀ i, StarOrderedRing (B i)]
 
-/-- The completely positive map `a ↦ (φ_i(a))_i` into a finite product. -/
+/-- The completely positive map $`a \mapsto (\varphi_i(a))_i` into a finite product. -/
 def pi (φ : ∀ i, A →CP B i) : A →CP ∀ i, B i where
   toLinearMap := LinearMap.pi fun i ↦ (φ i).toLinearMap
   map_cstarMatrix_nonneg' k M hM := by
@@ -41,7 +44,7 @@ def pi (φ : ∀ i, A →CP B i) : A →CP ∀ i, B i where
 theorem pi_apply (φ : ∀ i, A →CP B i) (a : A) (i : ι) : pi φ a i = φ i a :=
   (rfl)
 
-/-- `a ↦ (φ_i(a))_i` is contractive when each `φ_i` is. -/
+/-- $`a \mapsto (\varphi_i(a))_i` is contractive when each $`\varphi_i` is. -/
 theorem norm_pi_apply_le {φ : ∀ i, A →CP B i} (hφ : ∀ i a, ‖φ i a‖ ≤ ‖a‖) (a : A) :
     ‖pi φ a‖ ≤ ‖a‖ :=
   (pi_norm_le_iff_of_nonneg (norm_nonneg a)).2 fun i ↦ hφ i a

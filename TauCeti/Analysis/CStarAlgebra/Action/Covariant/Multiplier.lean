@@ -17,15 +17,23 @@ set_option doc.verso true
 /-!
 # Multiplier-valued covariant homomorphisms and their integrated forms
 
-A _covariant multiplier homomorphism_ of `(A, G, α)` into a C⋆-algebra `B` consists of
-`π : A →⋆ₙₐ[ℂ] 𝓜(ℂ, B)` and `u : G →* unitary 𝓜(ℂ, B)` with norm-continuous `r ↦ u_r b` and
-`u_r π(a) = π(α_r(a)) u_r`; on a topological group `r ↦ b u_r` follows by taking adjoints.
-For a measure `μ` finite on compacts, `f : C_c(G, A)` integrates strictly to `integratedMultiplier`
-acting by `b ↦ ∫ r, (π(f r) u_r).fst b ∂μ` and `b ↦ ∫ r, (π(f r) u_r).snd b ∂μ`. Nondegenerate
-representations of `B` send `integratedMultiplier` to `integratedOperator`, transferring
-convolution multiplicativity, star preservation, functoriality, `eq_of_integratedMultiplier_eq`,
-and `norm_integratedStarAlgHom_le_fullSeminorm`, while peak functions yield
-`topologicalClosure_span_integratedMultiplier` and `dense_span_integratedMultiplier_iff`.
+A _covariant multiplier homomorphism_ of $`(A, G, \alpha)` into a C⋆-algebra $`B` consists of a
+non-unital ⋆-algebra homomorphism $`\pi \colon A \to \mathcal{M}(B)` into the multiplier algebra
+and a group homomorphism $`u \colon G \to \mathcal{U}(\mathcal{M}(B))` into its unitaries, with
+norm-continuous $`r \mapsto u_r b` and $`u_r \pi(a) = \pi(\alpha_r(a)) u_r`; on a topological group
+$`r \mapsto b u_r` follows by taking adjoints. For a measure $`\mu` finite on compacts,
+$`f \in C_c(G, A)` integrates strictly to
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.integratedMultiplier`, acting by
+$`b \mapsto \int \operatorname{fst}(\pi(f(r)) u_r)(b) \, d\mu(r)` and
+$`b \mapsto \int \operatorname{snd}(\pi(f(r)) u_r)(b) \, d\mu(r)`. Nondegenerate representations of
+$`B` send {forward}`TauCeti.CStarAction.CovariantMultiplierHom.integratedMultiplier` to
+{name (full := TauCeti.CStarAction.CovariantRepresentation.integratedOperator)}`integratedOperator`,
+transferring convolution multiplicativity, star preservation, functoriality,
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.eq_of_integratedMultiplier_eq`, and
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.norm_integratedStarAlgHom_le_fullSeminorm`,
+while peak functions yield
+{forward}`TauCeti.CStarAction.CovariantMultiplierHom.topologicalClosure_span_integratedMultiplier`
+and {forward}`TauCeti.CStarAction.CovariantMultiplierHom.dense_span_integratedMultiplier_iff`.
 
 ## References
 

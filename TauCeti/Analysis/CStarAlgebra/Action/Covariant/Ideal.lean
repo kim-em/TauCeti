@@ -14,33 +14,45 @@ set_option doc.verso true
 /-!
 # Extending covariant representations from closed invariant ideals
 
-For any covariant representation `(π, U)` of a C⋆-dynamical system `(A, G, α)`, the unitary group
-operators `U g` leave both the essential subspace `π.essentialSubspace` and its orthogonal
-complement invariant, so `π.essentialSubspace` reduces `U g`.
+For any covariant representation $`(\pi, U)` of a C⋆-dynamical system $`(A, G, \alpha)`, the
+unitary group operators $`U(g)` leave both the essential subspace
+{name}`NonUnitalStarAlgHom.essentialSubspace` of $`\pi` and its orthogonal complement invariant,
+so the essential subspace of $`\pi` reduces $`U(g)`.
 
-Now let `I` be a closed `α`-invariant two-sided star ideal of `A`, equipped with the restricted
-action `hI.restrict : CStarAction G I`. Every covariant representation `P` of `hI.restrict` on a
-Hilbert space `H` extends canonically to a covariant representation `P.idealExtension hmul` of `α`
-on the _same_ Hilbert space `H`, keeping the unitary group representation `P.group` unchanged and
-extending `P.coefficient` via `NonUnitalStarAlgHom.idealExtension`. Pulling back along the
-equivariant inclusion `hI.subtypeHom` recovers `P`, and when `P.coefficient` is nondegenerate on
-`I` this extension is unique among all covariant representations of `α` pulling back to `P`.
+Now let $`I` be a closed $`\alpha`-invariant two-sided star ideal of $`A`, equipped with the
+restricted action {name}`IsInvariant.restrict` of $`G` on $`I`. Every covariant
+representation $`P` of this restricted action on a Hilbert space $`H`
+extends canonically to a covariant representation
+{forward (full := TauCeti.CStarAction.CovariantRepresentation.idealExtension)}`CovariantRepresentation.idealExtension`
+of $`P` for $`\alpha` on the _same_ Hilbert space $`H`, keeping the unitary group representation
+{name (full := TauCeti.CStarAction.CovariantRepresentation.group)}`CovariantRepresentation.group`
+of $`P` unchanged and extending its coefficient representation
+{name (full := TauCeti.CStarAction.CovariantRepresentation.coefficient)}`CovariantRepresentation.coefficient`
+via {name}`NonUnitalStarAlgHom.idealExtension`. Pulling back along the equivariant inclusion
+{name}`IsInvariant.subtypeHom` recovers $`P`, and when the coefficient representation of $`P` is
+nondegenerate on $`I` this extension is unique among all covariant representations of $`\alpha`
+pulling back to $`P`.
 
-Because `I` and `A` live in the same universe, extending covariant representations on Hilbert
-spaces in `Type (max u v)` shows that `hI.subtypeHom.convolutionMap μ` preserves the full
-C⋆-seminorm `ConvolutionAlgebra.fullSeminorm` identically.
+Because $`I` and $`A` live in the same universe, extending covariant representations on Hilbert
+spaces in $`\operatorname{Type}(\max(u, v))` shows that the map
+{name (full := TauCeti.CStarAction.Hom.convolutionMap)}`Hom.convolutionMap` induced by
+{name}`IsInvariant.subtypeHom` preserves the full C⋆-seminorm
+{name (full := TauCeti.CStarAction.ConvolutionAlgebra.fullSeminorm)}`ConvolutionAlgebra.fullSeminorm`
+identically.
 
 ## Main definitions and results
 
-* `TauCeti.CStarAction.CovariantRepresentation.isReducing_essentialSubspace_group`: the essential
-  subspace of the coefficient representation reduces every group operator `P.group g`.
-* `TauCeti.CStarAction.CovariantRepresentation.idealExtension`: canonical extension of a covariant
-  representation from a closed invariant two-sided star ideal `I` to `A` on the same Hilbert space.
-* `TauCeti.CStarAction.CovariantRepresentation.comap_idealExtension_subtypeHom`,
-  `TauCeti.CStarAction.CovariantRepresentation.eq_idealExtension_iff`, and
-  `TauCeti.CStarAction.CovariantRepresentation.eq_idealExtension_of_comap_eq`: pullback recovery
-  and uniqueness of the extended covariant pair.
-* `IsInvariant.fullSeminorm_convolutionMap_subtypeHom`: the equivariant
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.isReducing_essentialSubspace_group`: the
+  essential subspace of the coefficient representation reduces every group operator of a covariant
+  representation.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.idealExtension`: canonical extension of a
+  covariant representation from a closed invariant two-sided star ideal $`I` to $`A` on the same
+  Hilbert space.
+* {forward}`TauCeti.CStarAction.CovariantRepresentation.comap_idealExtension_subtypeHom`,
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.eq_idealExtension_iff`, and
+  {forward}`TauCeti.CStarAction.CovariantRepresentation.eq_idealExtension_of_comap_eq`: pullback
+  recovery and uniqueness of the extended covariant pair.
+* {forward}`IsInvariant.fullSeminorm_convolutionMap_subtypeHom`: the equivariant
   inclusion of a closed invariant two-sided star ideal is isometric for the full C⋆-seminorm on
   compactly supported functions.
 

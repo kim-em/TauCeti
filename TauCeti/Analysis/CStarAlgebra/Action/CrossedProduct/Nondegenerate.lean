@@ -10,23 +10,27 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.CoefficientApprox
 public import TauCeti.Analysis.CStarAlgebra.Multiplier.Nondegenerate
 public import TauCeti.Analysis.Normed.Operator.Dense
 
+set_option doc.verso true
+
 /-!
 # Nondegeneracy of the canonical coefficient map
 
-The canonical map `i_A : A → M(A ⋊ G)` is nondegenerate
-(`FullCrossedProduct.isMultiplierNondegenerate_coefficientMultiplier`): the linear span of
-`i_A(a) x` is dense in the full crossed product. More precisely, an increasing approximate unit `e`
-of `A` satisfies `i_A(e) x → x` and `x i_A(e) → x` in norm for every `x`. Thus coefficient
-approximate units converge strictly to the identity multiplier, even for nonunital coefficients.
+The canonical map $`i_A : A \to M(A \rtimes G)` is nondegenerate
+({forward}`TauCeti.CStarAction.FullCrossedProduct.isMultiplierNondegenerate_coefficientMultiplier`):
+the linear span of $`i_A(a) x` is dense in the full crossed product. More precisely, an increasing
+approximate unit $`e` of $`A` satisfies $`i_A(e) x \to x` and $`x \, i_A(e) \to x` in norm for
+every $`x`. Thus coefficient approximate units converge strictly to the identity multiplier, even
+for nonunital coefficients.
 
 No faithful representation, separability, or global σ-finiteness is needed.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for nondegeneracy of the canonical
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for nondegeneracy of the canonical
 coefficient map. We use the canonical multipliers and dense compact-support inclusion of
-`FullCrossedProduct`, and the compact-range approximation
-`ConvolutionAlgebra.tendsto_coefficientMul`.
+{name (full := TauCeti.CStarAction.FullCrossedProduct)}`FullCrossedProduct`, and the compact-range
+approximation
+{name (full := TauCeti.CStarAction.ConvolutionAlgebra.tendsto_coefficientMul)}`ConvolutionAlgebra.tendsto_coefficientMul`.
 -/
 
 public section
@@ -58,7 +62,8 @@ theorem tendsto_coefficientMultiplier_fst [PartialOrder A] {l : Filter A}
     exact hd f
 
 /-- Coefficient approximate units act as the identity in norm on the right of the full crossed
-product. Together with `tendsto_coefficientMultiplier_fst`, this is strict convergence to one. -/
+product. Together with {name}`tendsto_coefficientMultiplier_fst`, this is strict convergence to one.
+-/
 theorem tendsto_coefficientMultiplier_snd [PartialOrder A] [StarOrderedRing A] {l : Filter A}
     (hl : l.IsIncreasingApproximateUnit) (x : FullCrossedProduct α μ) :
     Tendsto (fun e => (coefficientMultiplier α μ e).snd x) l (𝓝 x) := by
@@ -72,7 +77,7 @@ theorem tendsto_coefficientMultiplier_snd [PartialOrder A] [StarOrderedRing A] {
     (DoubleCentralizer.star_snd (coefficientMultiplier α μ e) x).symm
 
 /-- The canonical coefficient map into crossed-product multipliers is nondegenerate:
-the vectors `i_A(a) x` linearly span a dense subspace of the full crossed product. -/
+the vectors $`i_A(a) x` linearly span a dense subspace of the full crossed product. -/
 theorem dense_span_range_coefficientMultiplier_fst :
     Dense (Submodule.span ℂ (⋃ a : A, Set.range (coefficientMultiplier α μ a).fst) :
       Set (FullCrossedProduct α μ)) := by
@@ -84,8 +89,10 @@ theorem dense_span_range_coefficientMultiplier_fst :
   exact mem_closure_of_tendsto (tendsto_coefficientMultiplier_fst hl x) <|
     .of_forall fun e => Submodule.subset_span <| Set.mem_iUnion.2 ⟨e, x, rfl⟩
 
-/-- The canonical coefficient map `i_A : A →⋆ₙₐ[ℂ] 𝓜(ℂ, A ⋊_α G)` is multiplier-nondegenerate:
-the elements `i_A(a) x` span a norm-dense subspace of `A ⋊_α G`. -/
+/-- The canonical coefficient map $`i_A`, a non-unital $`\star`-algebra homomorphism over
+$`\mathbb{C}` from $`A` to the multiplier algebra $`\mathcal{M}(\mathbb{C}, A \rtimes_\alpha G)` is
+multiplier-nondegenerate: the elements $`i_A(a) x` span a norm-dense subspace of
+$`A \rtimes_\alpha G`. -/
 @[simp]
 theorem isMultiplierNondegenerate_coefficientMultiplier :
     (coefficientMultiplier α μ).IsMultiplierNondegenerate :=

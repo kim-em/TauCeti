@@ -9,19 +9,22 @@ public import TauCeti.Analysis.CStarAlgebra.SpatialNorm
 public import TauCeti.Analysis.CStarAlgebra.Representation.GNS
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import TauCeti.Analysis.CStarAlgebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal C*-norm on an algebraic tensor product of C*-algebras
+# The maximal C\*-norm on an algebraic tensor product of C\*-algebras
 
-Let `A` and `B` be (possibly non-unital) C*-algebras. A **commuting pair of representations**
+Let `A` and `B` be (possibly non-unital) C\*-algebras. A _commuting pair of representations_
 of `A` and `B` (`TauCeti.CommutingRepresentationPair A B`) is a Hilbert space `H` with star
 homomorphisms `π : A → B(H)` and `ρ : B → B(H)` whose ranges commute. Such a pair integrates to
 the star homomorphism `A ⊗[ℂ] B → B(H)`, `a ⊗ b ↦ π a * ρ b`
-(`TauCeti.CommutingRepresentationPair.tensorHom`). The **maximal norm** of `x : A ⊗[ℂ] B` is
+(`TauCeti.CommutingRepresentationPair.tensorHom`). The *maximal norm* of `x : A ⊗[ℂ] B` is
 the supremum of `‖(π × ρ) x‖` over all commuting pairs (`TauCeti.maxTensorNorm`). The Hilbert
 spaces range over the universe `max u v` when `A : Type u` and `B : Type v`; this universe
 contains the Hilbert tensor product of faithful representations of `A` and `B`, which is what
-makes the supremum a norm. A **pair of representations** (`TauCeti.RepresentationPair A B`) is
+makes the supremum a norm. A *pair of representations* (`TauCeti.RepresentationPair A B`) is
 a pair `π : A → B(E)`, `ρ : B → B(F)` on Hilbert spaces in the universes of `A` and `B`; its
 spatial pair `a ↦ π a ⊗ 1`, `b ↦ 1 ⊗ ρ b` on `E ⊗₂ F` is a commuting pair.
 
@@ -29,9 +32,9 @@ The norm properties hold for the supremum `TauCeti.supTensorNorm f` of `‖(f i)
 any family `f` of commuting pairs, and the maximal norm is the case of all commuting pairs. The
 minimal norm `TauCeti.minTensorNorm` is the case of the spatial pairs.
 
-The supremum is finite: a star homomorphism between C*-algebras is contractive, so
+The supremum is finite: a star homomorphism between C\*-algebras is contractive, so
 `‖(π × ρ)(Σ aᵢ ⊗ bᵢ)‖ ≤ Σ ‖aᵢ‖ ‖bᵢ‖` (`TauCeti.maxTensorNorm_le_sum`). The maximal norm is a
-submultiplicative star norm with the C*-identity `‖x⋆ x‖_max = ‖x‖_max ^ 2`
+submultiplicative star norm with the C\*-identity `‖x⋆ x‖_max = ‖x‖_max ^ 2`
 (`TauCeti.maxTensorNorm_star_mul_self`), and a cross norm, `‖a ⊗ b‖_max = ‖a‖ ‖b‖`
 (`TauCeti.maxTensorNorm_tmul`). It vanishes only at `0`
 (`TauCeti.maxTensorNorm_eq_zero_iff`): faithful representations `A ⊆ B(E)` and `B ⊆ B(F)`
@@ -41,10 +44,10 @@ representations (`TauCeti.CommutingRepresentationPair.tensorHom_spatial_injectiv
 
 The maximal norm dominates every norm obtained from a commuting pair in the universe `max u v`
 (`TauCeti.norm_tensorHom_le_maxTensorNorm`), every norm obtained from commuting star homomorphisms
-into a C*-algebra in that universe (`TauCeti.norm_liftNonUnitalStarAlgHom_le_maxTensorNorm`), and
+into a C\*-algebra in that universe (`TauCeti.norm_liftNonUnitalStarAlgHom_le_maxTensorNorm`), and
 the supremum over any family of commuting pairs (`TauCeti.supTensorNorm_le_maxTensorNorm`).
 
-If a star homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C*-algebra, every supremum over
+If a star homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C\*-algebra, every supremum over
 a family containing a commuting pair with injective integrated form, in particular the maximal
 norm, is `‖Φ x‖` (`TauCeti.supTensorNorm_eq_norm_of_bijective`,
 `TauCeti.maxTensorNorm_eq_norm_of_bijective`).
@@ -57,14 +60,14 @@ norm, is `‖Φ x‖` (`TauCeti.supTensorNorm_eq_norm_of_bijective`,
 * `TauCeti.RepresentationPair A B`: pairs of representations, with the spatial commuting pair
   `TauCeti.RepresentationPair.spatial`.
 * `TauCeti.supTensorNorm f`: the supremum of the norms of a family of commuting pairs.
-* `TauCeti.maxTensorNorm A B`: the maximal C*-norm on `A ⊗[ℂ] B`.
+* `TauCeti.maxTensorNorm A B`: the maximal C\*-norm on `A ⊗[ℂ] B`.
 
-The completion `A ⊗max B`, its universal property, the comparison of an arbitrary C*-norm with
+The completion `A ⊗max B`, its universal property, the comparison of an arbitrary C\*-norm with
 the minimal and maximal norms and the functoriality of `A ⊗max B` are not in this file.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C\*-Algebras and von Neumann Algebras_,
   II.9.2.1–II.9.2.3.
 -/
 
@@ -80,8 +83,10 @@ namespace TauCeti
 
 variable (A : Type u) (B : Type v) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- A **commuting pair of representations** of `A` and `B`: a complex Hilbert space `H` in the
-universe `max u v` with star homomorphisms `left : A → B(H)` and `right : B → B(H)` whose ranges
+/-- A *commuting pair of representations* of {lean}`A` and {lean}`B`: a complex Hilbert space
+{forward (full := TauCeti.CommutingRepresentationPair.H)}`H` in the universe $`\max(u, v)` with star
+homomorphisms {forward (full := TauCeti.CommutingRepresentationPair.left)}`left` $`: A \to B(H)` and
+{forward (full := TauCeti.CommutingRepresentationPair.right)}`right` $`: B \to B(H)` whose ranges
 commute. -/
 structure CommutingRepresentationPair where
   /-- The Hilbert space. -/
@@ -92,9 +97,9 @@ structure CommutingRepresentationPair where
   [instInnerProductSpace : InnerProductSpace ℂ H]
   /-- The Hilbert space is complete. -/
   [instCompleteSpace : CompleteSpace H]
-  /-- The representation of `A`. -/
+  /-- The representation of {lean}`A`. -/
   left : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)
-  /-- The representation of `B`. -/
+  /-- The representation of {lean}`B`. -/
   right : B →⋆ₙₐ[ℂ] (H →L[ℂ] H)
   /-- The two representations commute. -/
   commute (a : A) (b : B) : Commute (left a) (right b)
@@ -106,12 +111,13 @@ namespace CommutingRepresentationPair
 
 variable {A B}
 
-/-- The integrated form `A ⊗[ℂ] B → B(H)`, `a ⊗ b ↦ π a * ρ b`, of a commuting pair. -/
+/-- The integrated form $`A \otimes_{\mathbb{C}} B \to B(H)`, $`a \otimes b \mapsto \pi(a) \rho(b)`,
+of a commuting pair. -/
 def tensorHom (p : CommutingRepresentationPair A B) :
     A ⊗[ℂ] B →⋆ₙₐ[ℂ] (p.H →L[ℂ] p.H) :=
   Algebra.TensorProduct.liftNonUnitalStarAlgHom p.left p.right p.commute
 
-/-- Unfolding `TauCeti.CommutingRepresentationPair.tensorHom`. -/
+/-- Unfolding {name}`TauCeti.CommutingRepresentationPair.tensorHom`. -/
 theorem tensorHom_def (p : CommutingRepresentationPair A B) :
     p.tensorHom = Algebra.TensorProduct.liftNonUnitalStarAlgHom p.left p.right p.commute :=
   (rfl)
@@ -121,7 +127,8 @@ theorem tensorHom_tmul (p : CommutingRepresentationPair A B) (a : A) (b : B) :
     p.tensorHom (a ⊗ₜ b) = p.left a * p.right b :=
   Algebra.TensorProduct.liftNonUnitalStarAlgHom_tmul _ _ _
 
-/-- The integrated form of a commuting pair is bounded by `Σ ‖aᵢ‖ ‖bᵢ‖` on `Σ aᵢ ⊗ bᵢ`. -/
+/-- The integrated form of a commuting pair is bounded by $`\Sigma \|a_i\| \|b_i\|` on
+$`\Sigma a_i \otimes b_i`. -/
 theorem norm_tensorHom_sum_le (p : CommutingRepresentationPair A B) {ι : Type*} (s : Finset ι)
     (a : ι → A) (b : ι → B) :
     ‖p.tensorHom (∑ i ∈ s, a i ⊗ₜ b i)‖ ≤ ∑ i ∈ s, ‖a i‖ * ‖b i‖ := by
@@ -131,7 +138,8 @@ theorem norm_tensorHom_sum_le (p : CommutingRepresentationPair A B) {ι : Type*}
   exact (norm_mul_le _ _).trans (mul_le_mul (NonUnitalStarAlgHom.norm_apply_le _ _)
     (NonUnitalStarAlgHom.norm_apply_le _ _) (norm_nonneg _) (norm_nonneg _))
 
-/-- For each `x`, the norms `‖(π × ρ) x‖` over all commuting pairs are bounded. -/
+/-- For each {lean}`x`, the norms $`\|(\pi \times \rho) x\|` over all commuting pairs are bounded.
+-/
 theorem bddAbove_range_norm_tensorHom (x : A ⊗[ℂ] B) :
     BddAbove (Set.range fun p : CommutingRepresentationPair A B ↦ ‖p.tensorHom x‖) := by
   obtain ⟨S, rfl⟩ := TensorProduct.exists_finset x
@@ -144,12 +152,13 @@ section Spatial
 variable {E : Type u} {F : Type v} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- The **spatial pair** of representations `π : A → B(E)` and `ρ : B → B(F)`: the commuting
-amplifications `a ↦ π a ⊗ 1` and `b ↦ 1 ⊗ ρ b` on the Hilbert tensor product `E ⊗₂ F`.
+/-- The *spatial pair* of representations $`\pi : A \to B(E)` and $`\rho : B \to B(F)`: the
+commuting amplifications $`a \mapsto \pi a \otimes 1` and $`b \mapsto 1 \otimes \rho b` on the
+Hilbert tensor product $`E \otimes_2 F`.
 
-It is an abbreviation so that `simp` and instance search see its Hilbert space as
-`Completion (E ⊗[ℂ] F)` with its own instances, and so can apply the lemmas about operators on
-that space (such as `NonUnitalStarAlgHom.spatialTensorHom_tmul`) to its operators. -/
+It is an abbreviation so that {tactic}`simp` and instance search see its Hilbert space as
+{lean}`Completion (E ⊗[ℂ] F)` with its own instances, and so can apply the lemmas about operators on
+that space (such as {name}`NonUnitalStarAlgHom.spatialTensorHom_tmul`) to its operators. -/
 abbrev spatial (π : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)) :
     CommutingRepresentationPair A B where
   H := Completion (E ⊗[ℂ] F)
@@ -157,31 +166,32 @@ abbrev spatial (π : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)) (ρ : B →⋆ₙₐ[�
   right := ρ.lTensorCompletion E
   commute := π.commute_rTensorCompletion_lTensorCompletion ρ
 
-/-- The left representation of the spatial pair is `a ↦ π a ⊗ 1`. -/
+/-- The left representation of the spatial pair is $`a \mapsto \pi a \otimes 1`. -/
 theorem spatial_left_apply (π : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)) (a : A) :
     (spatial π ρ).left a = (π a).rTensorCompletion F :=
   π.rTensorCompletion_apply a
 
-/-- The right representation of the spatial pair is `b ↦ 1 ⊗ ρ b`. -/
+/-- The right representation of the spatial pair is $`b \mapsto 1 \otimes \rho b`. -/
 theorem spatial_right_apply (π : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)) (b : B) :
     (spatial π ρ).right b = (ρ b).lTensorCompletion E :=
   ρ.lTensorCompletion_apply b
 
-/-- The integrated form of the spatial pair is the spatial tensor homomorphism of `π` and `ρ`:
-both are `Algebra.TensorProduct.liftNonUnitalStarAlgHom` of the same two amplifications. -/
+/-- The integrated form of the spatial pair is the spatial tensor homomorphism of {lean}`π` and
+{lean}`ρ`: both are {name}`Algebra.TensorProduct.liftNonUnitalStarAlgHom` of the same two
+amplifications. -/
 @[simp]
 theorem tensorHom_spatial (π : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)) :
     (spatial π ρ).tensorHom = π.spatialTensorHom ρ := by
   rw [tensorHom_def, NonUnitalStarAlgHom.spatialTensorHom_def]
 
-/-- The integrated form of the spatial pair sends `a ⊗ b` to `π a ⊗ ρ b`. -/
+/-- The integrated form of the spatial pair sends $`a \otimes b` to $`\pi a \otimes \rho b`. -/
 theorem tensorHom_spatial_tmul (π : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F))
     (a : A) (b : B) :
     (spatial π ρ).tensorHom (a ⊗ₜ b) = mapLCompletion (π a) (ρ b) :=
   (DFunLike.congr_fun (tensorHom_spatial π ρ) (a ⊗ₜ b)).trans
     (NonUnitalStarAlgHom.spatialTensorHom_tmul π ρ a b)
 
-/-- The integrated form of the spatial pair has norm `‖π a‖ ‖ρ b‖` at `a ⊗ b`. -/
+/-- The integrated form of the spatial pair has norm $`\|\pi a\| \|\rho b\|` at $`a \otimes b`. -/
 theorem norm_tensorHom_spatial_tmul (π : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)) (ρ : B →⋆ₙₐ[ℂ] (F →L[ℂ] F))
     (a : A) (b : B) : ‖(spatial π ρ).tensorHom (a ⊗ₜ b)‖ = ‖π a‖ * ‖ρ b‖ := by
   rw [tensorHom_spatial_tmul]
@@ -198,28 +208,31 @@ end Spatial
 
 end CommutingRepresentationPair
 
-/-- A **pair of representations** of `A` and `B`: star homomorphisms `left : A → B(E)` and
-`right : B → B(F)` on complex Hilbert spaces `E` and `F` in the universes of `A` and `B`. -/
+/-- A *pair of representations* of {lean}`A` and {lean}`B`: star homomorphisms
+{forward (full := TauCeti.RepresentationPair.left)}`left` $`: A \to B(E)` and
+{forward (full := TauCeti.RepresentationPair.right)}`right` $`: B \to B(F)` on complex Hilbert
+spaces {forward (full := TauCeti.RepresentationPair.E)}`E` and
+{forward (full := TauCeti.RepresentationPair.F)}`F` in the universes of {lean}`A` and {lean}`B`. -/
 structure RepresentationPair where
-  /-- The Hilbert space of the representation of `A`. -/
+  /-- The Hilbert space of the representation of {lean}`A`. -/
   E : Type u
-  /-- The Hilbert space of the representation of `B`. -/
+  /-- The Hilbert space of the representation of {lean}`B`. -/
   F : Type v
-  /-- The norm of `E`. -/
+  /-- The norm of {name (full := TauCeti.RepresentationPair.E)}`E`. -/
   [instNormedAddCommGroupE : NormedAddCommGroup E]
-  /-- The inner product of `E`. -/
+  /-- The inner product of {name (full := TauCeti.RepresentationPair.E)}`E`. -/
   [instInnerProductSpaceE : InnerProductSpace ℂ E]
-  /-- `E` is complete. -/
+  /-- {name (full := TauCeti.RepresentationPair.E)}`E` is complete. -/
   [instCompleteSpaceE : CompleteSpace E]
-  /-- The norm of `F`. -/
+  /-- The norm of {name (full := TauCeti.RepresentationPair.F)}`F`. -/
   [instNormedAddCommGroupF : NormedAddCommGroup F]
-  /-- The inner product of `F`. -/
+  /-- The inner product of {name (full := TauCeti.RepresentationPair.F)}`F`. -/
   [instInnerProductSpaceF : InnerProductSpace ℂ F]
-  /-- `F` is complete. -/
+  /-- {name (full := TauCeti.RepresentationPair.F)}`F` is complete. -/
   [instCompleteSpaceF : CompleteSpace F]
-  /-- The representation of `A`. -/
+  /-- The representation of {lean}`A`. -/
   left : A →⋆ₙₐ[ℂ] (E →L[ℂ] E)
-  /-- The representation of `B`. -/
+  /-- The representation of {lean}`B`. -/
   right : B →⋆ₙₐ[ℂ] (F →L[ℂ] F)
 
 attribute [instance] RepresentationPair.instNormedAddCommGroupE
@@ -231,14 +244,14 @@ namespace RepresentationPair
 
 variable {A B}
 
-/-- The commuting spatial pair `a ↦ π a ⊗ 1`, `b ↦ 1 ⊗ ρ b` on `E ⊗₂ F` of a pair of
-representations. -/
+/-- The commuting spatial pair $`a \mapsto \pi a \otimes 1`, $`b \mapsto 1 \otimes \rho b` on
+$`E \otimes_2 F` of a pair of representations. -/
 abbrev spatial (p : RepresentationPair A B) : CommutingRepresentationPair A B :=
   CommutingRepresentationPair.spatial p.left p.right
 
 variable (A B) in
 /-- There is a pair of representations whose spatial commuting pair has injective integrated
-form, with norm `‖a‖ ‖b‖` at every `a ⊗ b`: a pair of faithful representations. -/
+form, with norm $`\|a\| \|b\|` at every $`a \otimes b`: a pair of faithful representations. -/
 theorem exists_tensorHom_spatial_injective_and_norm_tensorHom_spatial_tmul :
     ∃ p : RepresentationPair A B, Function.Injective p.spatial.tensorHom ∧
       ∀ a b, ‖p.spatial.tensorHom (a ⊗ₜ b)‖ = ‖a‖ * ‖b‖ := by
@@ -256,8 +269,8 @@ end RepresentationPair
 
 namespace CommutingRepresentationPair
 
-/-- There is a commuting pair whose integrated form is injective and has norm `‖a‖ ‖b‖` at every
-`a ⊗ b`: the spatial pair of faithful representations. -/
+/-- There is a commuting pair whose integrated form is injective and has norm $`\|a\| \|b\|` at
+every $`a \otimes b`: the spatial pair of faithful representations. -/
 theorem exists_tensorHom_injective_and_norm_tensorHom_tmul :
     ∃ p : CommutingRepresentationPair A B, Function.Injective p.tensorHom ∧
       ∀ a b, ‖p.tensorHom (a ⊗ₜ b)‖ = ‖a‖ * ‖b‖ :=
@@ -283,13 +296,15 @@ section SupTensorNorm
 
 variable {A B} {ι : Sort*} (f : ι → CommutingRepresentationPair A B)
 
-/-- The supremum `⨆ i, ‖(f i).tensorHom x‖` of the norms on `A ⊗[ℂ] B` coming from a family `f`
-of commuting pairs. The maximal norm `TauCeti.maxTensorNorm` is the supremum over all commuting
-pairs, and the minimal norm `TauCeti.minTensorNorm` the supremum over the spatial pairs. -/
+/-- The supremum {lean}`⨆ i, ‖(f i).tensorHom x‖` of the norms on $`A \otimes_{\mathbb{C}} B` coming
+from a family {lean}`f` of commuting pairs. The maximal norm {forward}`TauCeti.maxTensorNorm` is the
+supremum over all commuting pairs, and the minimal norm
+{name (scope := "TauCeti.Analysis.CStarAlgebra.MinTensor.Norm")}`TauCeti.minTensorNorm` the supremum
+over the spatial pairs. -/
 def supTensorNorm (x : A ⊗[ℂ] B) : ℝ :=
   ⨆ i, ‖(f i).tensorHom x‖
 
-/-- Unfolding `TauCeti.supTensorNorm`. -/
+/-- Unfolding {name}`TauCeti.supTensorNorm`. -/
 theorem supTensorNorm_def (x : A ⊗[ℂ] B) : supTensorNorm f x = ⨆ i, ‖(f i).tensorHom x‖ :=
   (rfl)
 
@@ -299,7 +314,7 @@ theorem norm_tensorHom_le_supTensorNorm (i : ι) (x : A ⊗[ℂ] B) :
   let ⟨c, hc⟩ := bddAbove_range_norm_tensorHom x
   le_ciSup (f := fun i ↦ ‖(f i).tensorHom x‖) ⟨c, by rintro _ ⟨j, rfl⟩; exact hc ⟨f j, rfl⟩⟩ i
 
-/-- To bound the supremum by `c ≥ 0` it suffices to bound every member of the family. -/
+/-- To bound the supremum by $`c \ge 0` it suffices to bound every member of the family. -/
 theorem supTensorNorm_le_of_forall {x : A ⊗[ℂ] B} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ i, ‖(f i).tensorHom x‖ ≤ c) : supTensorNorm f x ≤ c :=
   Real.iSup_le h hc
@@ -307,7 +322,7 @@ theorem supTensorNorm_le_of_forall {x : A ⊗[ℂ] B} {c : ℝ} (hc : 0 ≤ c)
 theorem supTensorNorm_nonneg (x : A ⊗[ℂ] B) : 0 ≤ supTensorNorm f x :=
   Real.iSup_nonneg fun _ ↦ norm_nonneg _
 
-/-- The supremum at `Σ aᵢ ⊗ bᵢ` is at most `Σ ‖aᵢ‖ ‖bᵢ‖`. -/
+/-- The supremum at $`\Sigma a_i \otimes b_i` is at most $`\Sigma \|a_i\| \|b_i\|`. -/
 theorem supTensorNorm_le_sum {κ : Type*} (s : Finset κ) (a : κ → A) (b : κ → B) :
     supTensorNorm f (∑ i ∈ s, a i ⊗ₜ b i) ≤ ∑ i ∈ s, ‖a i‖ * ‖b i‖ :=
   supTensorNorm_le_of_forall f (by positivity) fun i ↦ (f i).norm_tensorHom_sum_le s a b
@@ -348,7 +363,7 @@ theorem supTensorNorm_mul_le (x y : A ⊗[ℂ] B) :
       exact (norm_mul_le _ _).trans (mul_le_mul (norm_tensorHom_le_supTensorNorm f i x)
         (norm_tensorHom_le_supTensorNorm f i y) (norm_nonneg _) (supTensorNorm_nonneg f x))
 
-/-- **The C*-identity** for the supremum of the norms of a family of commuting pairs. -/
+/-- _The C\*-identity_ for the supremum of the norms of a family of commuting pairs. -/
 theorem supTensorNorm_star_mul_self (x : A ⊗[ℂ] B) :
     supTensorNorm f (star x * x) = supTensorNorm f x ^ 2 := by
   have hp (i : ι) : ‖(f i).tensorHom (star x * x)‖ = ‖(f i).tensorHom x‖ ^ 2 := by
@@ -365,7 +380,7 @@ theorem supTensorNorm_star_mul_self (x : A ⊗[ℂ] B) :
       _ = supTensorNorm f (star x * x) := Real.sq_sqrt (supTensorNorm_nonneg f _)
 
 /-- If the family contains a commuting pair with injective integrated form, the supremum is
-definite: it vanishes only at `0`. -/
+definite: it vanishes only at $`0`. -/
 theorem supTensorNorm_eq_zero_iff (hf : ∃ i, Function.Injective (f i).tensorHom)
     {x : A ⊗[ℂ] B} : supTensorNorm f x = 0 ↔ x = 0 := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ hx ▸ supTensorNorm_zero f⟩
@@ -374,13 +389,13 @@ theorem supTensorNorm_eq_zero_iff (hf : ∃ i, Function.Injective (f i).tensorHo
   rw [map_zero, ← norm_eq_zero]
   exact le_antisymm (hx ▸ norm_tensorHom_le_supTensorNorm f i x) (norm_nonneg _)
 
-/-- If some member of the family has norm `‖a‖ ‖b‖` at `a ⊗ b`, so does the supremum. -/
+/-- If some member of the family has norm $`\|a\| \|b\|` at $`a \otimes b`, so does the supremum. -/
 theorem supTensorNorm_tmul {a : A} {b : B} (h : ∃ i, ‖(f i).tensorHom (a ⊗ₜ b)‖ = ‖a‖ * ‖b‖) :
     supTensorNorm f (a ⊗ₜ b) = ‖a‖ * ‖b‖ := by
   obtain ⟨i, hi⟩ := h
   exact le_antisymm (supTensorNorm_tmul_le f a b) (hi ▸ norm_tensorHom_le_supTensorNorm f i _)
 
-/-- If a star homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C*-algebra, the supremum
+/-- If a star homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C\*-algebra, the supremum
 over a family of commuting pairs one of which has injective integrated form is `‖Φ x‖`. -/
 theorem supTensorNorm_eq_norm_of_bijective {D : Type*} [NonUnitalCStarAlgebra D]
     {Φ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (hΦ : Function.Bijective Φ)
@@ -396,13 +411,13 @@ end SupTensorNorm
 
 /-! ### The maximal norm -/
 
-/-- The **maximal C*-norm** `‖x‖_max` on `A ⊗[ℂ] B`: the supremum of `‖(π × ρ) x‖` over all
+/-- The _maximal C\*-norm_ `‖x‖_max` on `A ⊗[ℂ] B`: the supremum of `‖(π × ρ) x‖` over all
 commuting pairs of representations `π` of `A` and `ρ` of `B` on Hilbert spaces in the universe
 `max u v`. -/
 def maxTensorNorm (x : A ⊗[ℂ] B) : ℝ :=
   supTensorNorm id x
 
-/-- Unfolding `TauCeti.maxTensorNorm`. -/
+/-- Unfolding {name}`TauCeti.maxTensorNorm`. -/
 theorem maxTensorNorm_def (x : A ⊗[ℂ] B) :
     maxTensorNorm A B x = ⨆ p : CommutingRepresentationPair A B, ‖p.tensorHom x‖ :=
   (rfl)
@@ -429,7 +444,7 @@ theorem supTensorNorm_le_maxTensorNorm {ι : Sort*} (f : ι → CommutingReprese
   supTensorNorm_le_of_forall f (maxTensorNorm_nonneg x) fun i ↦
     norm_tensorHom_le_maxTensorNorm (f i) x
 
-/-- The maximal norm of `Σ aᵢ ⊗ bᵢ` is at most `Σ ‖aᵢ‖ ‖bᵢ‖`. -/
+/-- The maximal norm of $`\Sigma a_i \otimes b_i` is at most $`\Sigma \|a_i\| \|b_i\|`. -/
 theorem maxTensorNorm_le_sum {ι : Type*} (s : Finset ι) (a : ι → A) (b : ι → B) :
     maxTensorNorm A B (∑ i ∈ s, a i ⊗ₜ b i) ≤ ∑ i ∈ s, ‖a i‖ * ‖b i‖ :=
   supTensorNorm_le_sum id s a b
@@ -461,31 +476,31 @@ theorem maxTensorNorm_mul_le (x y : A ⊗[ℂ] B) :
     maxTensorNorm A B (x * y) ≤ maxTensorNorm A B x * maxTensorNorm A B y :=
   supTensorNorm_mul_le id x y
 
-/-- **The C*-identity** for the maximal norm. -/
+/-- _The C\*-identity_ for the maximal norm. -/
 theorem maxTensorNorm_star_mul_self (x : A ⊗[ℂ] B) :
     maxTensorNorm A B (star x * x) = maxTensorNorm A B x ^ 2 :=
   supTensorNorm_star_mul_self id x
 
-/-- The maximal norm is definite: it vanishes only at `0`. -/
+/-- The maximal norm is definite: it vanishes only at $`0`. -/
 @[simp]
 theorem maxTensorNorm_eq_zero_iff {x : A ⊗[ℂ] B} : maxTensorNorm A B x = 0 ↔ x = 0 :=
   supTensorNorm_eq_zero_iff id (exists_tensorHom_injective A B)
 
-/-- The maximal norm is a **cross norm**: `‖a ⊗ b‖_max = ‖a‖ ‖b‖`. -/
+/-- The maximal norm is a *cross norm*: $`\|a \otimes b\|_{\max} = \|a\| \|b\|`. -/
 @[simp]
 theorem maxTensorNorm_tmul (a : A) (b : B) : maxTensorNorm A B (a ⊗ₜ b) = ‖a‖ * ‖b‖ :=
   supTensorNorm_tmul id <|
     (exists_tensorHom_injective_and_norm_tensorHom_tmul A B).imp fun _ h ↦ h.2 a b
 
-/-- If a star homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C*-algebra, the maximal norm
+/-- If a star homomorphism `Φ` carries `A ⊗[ℂ] B` bijectively onto a C\*-algebra, the maximal norm
 is `‖Φ x‖`. -/
 theorem maxTensorNorm_eq_norm_of_bijective {D : Type*} [NonUnitalCStarAlgebra D]
     {Φ : A ⊗[ℂ] B →⋆ₙₐ[ℂ] D} (hΦ : Function.Bijective Φ) (x : A ⊗[ℂ] B) :
     maxTensorNorm A B x = ‖Φ x‖ :=
   supTensorNorm_eq_norm_of_bijective id hΦ (exists_tensorHom_injective A B) x
 
-/-- **Universal bound.** Commuting star homomorphisms `φ : A → C` and `ψ : B → C` into a
-C*-algebra `C` in the universe `max u v` integrate to a star homomorphism `A ⊗[ℂ] B → C` bounded
+/-- *Universal bound.* Commuting star homomorphisms `φ : A → C` and `ψ : B → C` into a
+C\*-algebra `C` in the universe `max u v` integrate to a star homomorphism `A ⊗[ℂ] B → C` bounded
 by the maximal norm. -/
 theorem norm_liftNonUnitalStarAlgHom_le_maxTensorNorm {C : Type (max u v)} [NonUnitalCStarAlgebra C]
     (φ : A →⋆ₙₐ[ℂ] C) (ψ : B →⋆ₙₐ[ℂ] C) (h : ∀ a b, Commute (φ a) (ψ b)) (x : A ⊗[ℂ] B) :

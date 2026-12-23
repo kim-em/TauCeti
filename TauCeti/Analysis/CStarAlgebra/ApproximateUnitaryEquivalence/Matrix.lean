@@ -10,6 +10,8 @@ public import TauCeti.Analysis.CStarAlgebra.ApproximateUnitaryEquivalence.Basic
 import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 
+set_option doc.verso true
+
 /-!
 # Matrix amplification of approximate unitary equivalence
 

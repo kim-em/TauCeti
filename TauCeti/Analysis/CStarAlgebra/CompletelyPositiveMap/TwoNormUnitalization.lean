@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Matrix
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-norm unitalization of a completely positive contraction into a matrix algebra
 
-Let `φ : A → M_k` be a completely positive contraction on a nonzero unital C⋆-algebra and
-`h = φ(1)^{1/2}`. The Choi–Effros factorization
-(`CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt`) writes `φ(a) = h ψ(a) h` with `ψ`
-unital completely positive. If `tr_k φ(1) ≥ 1 - δ`, then `ψ` is close to `φ` in the normalized
-2-norm: `‖ψ(x) - φ(x)‖₂ ≤ 2‖x‖δ^{1/2}`, from `‖1 - h‖₂² ≤ 1 - tr_k φ(1)`, which holds because
-`(1 - h)² ≤ 1 - h²` for `0 ≤ h ≤ 1` (`CStarMatrix.normalizedTwoNorm_sub_one_sq_le`).
-Consequently `|tr_k ψ(x) - tr_k φ(x)| ≤ 2‖x‖δ^{1/2}` and
-`‖ψ(ab) - ψ(a)ψ(b)‖₂ ≤ ‖φ(ab) - φ(a)φ(b)‖₂ + 6‖a‖‖b‖δ^{1/2}`
-(`CStarMatrix.normalizedTwoNorm_map_mul_sub_le_of_normalizedTwoNorm_sub_le`).
+Let $`\varphi : A \to M_k` be a completely positive contraction on a nonzero unital C⋆-algebra and
+$`h = \varphi(1)^{1/2}`. The Choi–Effros factorization
+({name}`CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt`) writes
+$`\varphi(a) = h \psi(a) h` with $`\psi` unital completely positive. If
+$`tr_k \varphi(1) \ge 1 - \delta`, then $`\psi` is close to $`\varphi` in the normalized 2-norm:
+$`\|\psi(x) - \varphi(x)\|_2 \le 2\|x\|\delta^{1/2}`, from $`\|1 - h\|_2^2 \le 1 - tr_k \varphi(1)`,
+which holds because $`(1 - h)^2 \le 1 - h^2` for $`0 \le h \le 1`
+({name}`CStarMatrix.normalizedTwoNorm_sub_one_sq_le`). Consequently
+$`|tr_k \psi(x) - tr_k \varphi(x)| \le 2\|x\|\delta^{1/2}` and
+$`\|\psi(ab) - \psi(a)\psi(b)\|_2 \le \|\varphi(ab) - \varphi(a)\varphi(b)\|_2 + 6\|a\|\|b\|\delta^{1/2}`
+({name}`CStarMatrix.normalizedTwoNorm_map_mul_sub_le_of_normalizedTwoNorm_sub_le`).
 
 ## Main statements
 
-* `CompletelyPositiveMap.normalizedTwoNorm_sub_le_of_eq_sqrt_mul_mul_sqrt`: the 2-norm, trace and
-  product estimates for any unital factor `ψ` with `φ(a) = h ψ(a) h`.
-* `CompletelyPositiveMap.exists_unital_normalizedTwoNorm_sub_le`: the 2-norm unitalization, with
-  its trace and product estimates.
+* {forward}`CompletelyPositiveMap.normalizedTwoNorm_sub_le_of_eq_sqrt_mul_mul_sqrt`: the 2-norm,
+  trace and product estimates for any unital factor $`\psi` with $`\varphi(a) = h \psi(a) h`.
+* {forward}`CompletelyPositiveMap.exists_unital_normalizedTwoNorm_sub_le`: the 2-norm unitalization,
+  with its trace and product estimates.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2, Lemma 2.7.
 -/
 
@@ -45,11 +50,14 @@ open CStarMatrix
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] [Nontrivial A]
   {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The 2-norm estimates for a unital Choi–Effros factor** (Brown, Lemma 2.7). If `φ : A → M_k`
-is a completely positive contraction on a nonzero unital C⋆-algebra with `re tr_k φ(1) ≥ 1 - δ`,
-and `ψ` is any unital completely positive map with `φ(a) = h ψ(a) h` for `h = φ(1)^{1/2}`, then
-`‖ψ(x) - φ(x)‖₂ ≤ 2‖x‖δ^{1/2}`, `|tr_k ψ(x) - tr_k φ(x)| ≤ 2‖x‖δ^{1/2}` and
-`‖ψ(ab) - ψ(a)ψ(b)‖₂ ≤ ‖φ(ab) - φ(a)φ(b)‖₂ + 6‖a‖‖b‖δ^{1/2}`. -/
+/-- *The 2-norm estimates for a unital Choi–Effros factor* (Brown, Lemma 2.7). If
+$`\varphi : A \to M_k` is a completely positive contraction on a nonzero unital C⋆-algebra with
+$`re tr_k \varphi(1) \ge 1 - \delta`, and {lean}`ψ` is any unital completely positive map with
+$`\varphi(a) = h \psi(a) h` for $`h = \varphi(1)^{1/2}`, then
+$`\|\psi(x) - \varphi(x)\|_2 \le 2\|x\|\delta^{1/2}`,
+$`|tr_k \psi(x) - tr_k \varphi(x)| \le 2\|x\|\delta^{1/2}` and
+$`\|\psi(ab) - \psi(a)\psi(b)\|_2 \le \|\varphi(ab) - \varphi(a)\varphi(b)\|_2 + 6\|a\|\|b\|\delta^{1/2}`.
+-/
 theorem normalizedTwoNorm_sub_le_of_eq_sqrt_mul_mul_sqrt (φ ψ : A →CP CStarMatrix n n ℂ)
     (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) (hψ1 : ψ 1 = 1)
     (hψ : ∀ a, φ a = CFC.sqrt (φ 1) * ψ a * CFC.sqrt (φ 1)) {δ : ℝ}
@@ -85,12 +93,13 @@ theorem normalizedTwoNorm_sub_le_of_eq_sqrt_mul_mul_sqrt (φ ψ : A →CP CStarM
       (c := 2 * √δ) (fun x => (h2 x).trans_eq (by ring)) a b).trans_eq ?_
     ring
 
-/-- **The 2-norm unitalization** (Brown, Lemma 2.7). A completely positive contraction
-`φ : A → M_k` on a nonzero unital C⋆-algebra with `re tr_k φ(1) ≥ 1 - δ` factors as
-`φ(a) = h ψ(a) h` with `h = φ(1)^{1/2}` and `ψ` unital completely positive, and then
-`‖ψ(x) - φ(x)‖₂ ≤ 2‖x‖δ^{1/2}`, `|tr_k ψ(x) - tr_k φ(x)| ≤ 2‖x‖δ^{1/2}` and
-`‖ψ(ab) - ψ(a)ψ(b)‖₂ ≤ ‖φ(ab) - φ(a)φ(b)‖₂ + 6‖a‖‖b‖δ^{1/2}`
-(`CompletelyPositiveMap.normalizedTwoNorm_sub_le_of_eq_sqrt_mul_mul_sqrt`). -/
+/-- *The 2-norm unitalization* (Brown, Lemma 2.7). A completely positive contraction
+$`\varphi : A \to M_k` on a nonzero unital C⋆-algebra with $`re tr_k \varphi(1) \ge 1 - \delta`
+factors as $`\varphi(a) = h \psi(a) h` with $`h = \varphi(1)^{1/2}` and $`\psi` unital completely
+positive, and then $`\|\psi(x) - \varphi(x)\|_2 \le 2\|x\|\delta^{1/2}`,
+$`|tr_k \psi(x) - tr_k \varphi(x)| \le 2\|x\|\delta^{1/2}` and
+$`\|\psi(ab) - \psi(a)\psi(b)\|_2 \le \|\varphi(ab) - \varphi(a)\varphi(b)\|_2 + 6\|a\|\|b\|\delta^{1/2}`
+({name}`CompletelyPositiveMap.normalizedTwoNorm_sub_le_of_eq_sqrt_mul_mul_sqrt`). -/
 theorem exists_unital_normalizedTwoNorm_sub_le (φ : A →CP CStarMatrix n n ℂ)
     (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) {δ : ℝ} (hδ : 1 - δ ≤ (normalizedTrace (φ 1)).re) :
     ∃ ψ : A →CP CStarMatrix n n ℂ, ψ 1 = 1 ∧

@@ -9,38 +9,61 @@ public import Mathlib.Analysis.CStarAlgebra.Hom
 public import TauCeti.Algebra.Star.DirectedSystem
 public import TauCeti.Analysis.CStarAlgebra.InductiveLimit.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential colimit cocones of C⋆-algebras
 
-Given a sequential inductive system `A₀ →[α₀] A₁ →[α₁] ⋯` of (possibly non-unital) C⋆-algebras
-with possibly non-injective connecting maps, a compatible family of `⋆`-homomorphisms
-`ι : ∀ n, A n →⋆ₙₐ[ℂ] C` into a C⋆-algebra `C` is a *sequential colimit cocone*
-(`IsSeqColimitCocone α ι`) when the union of stage images `⋃ n, Set.range (ι n)` is dense in `C`
-and the stage seminorms `k ↦ ‖seqTransHom α _ a‖` converge to `‖ι n a‖` as `k → ∞`.
+Given a sequential inductive system $`A_0 \xrightarrow{\alpha_0} A_1 \xrightarrow{\alpha_1} \cdots`
+of (possibly non-unital) C⋆-algebras with possibly non-injective connecting maps, a compatible
+family of $`\star`-homomorphisms $`\iota`, with each $`\iota(n)` a non-unital $`\mathbb{C}`-linear
+$`\star`-homomorphism defined on $`A(n)`, into a C⋆-algebra $`C` is a _sequential colimit cocone_
+({forward (full := TauCeti.IsSeqColimitCocone)}`IsSeqColimitCocone` α ι) when the union of stage
+images $`\bigcup_n \operatorname{range}(\iota(n))` is dense in $`C` and the stage seminorms
+$`k \mapsto \|\operatorname{seqTransHom}(\alpha, \_, a)\|` converge to $`\|\iota n a\|` as
+$`k \to \infty`.
 
-Identifying `C` with `CStarInductiveLimit A (fun _ _ h ↦ seqTransHom α h)` transfers the
-universal property `CStarInductiveLimit.lift` to any sequential colimit cocone
-(`hι.lift ξ hξ : C →⋆ₙₐ[ℂ] D`), and yields the canonical `⋆`-isomorphism
-`hι.equiv hι₂ : C ≃⋆ₐ[ℂ] D` between two realizations.
+Identifying $`C` with the inductive limit
+{name (full := TauCeti.CStarInductiveLimit)}`CStarInductiveLimit` of $`A` along the maps
+$`\operatorname{seqTransHom}(\alpha, h)` transfers the universal property
+{name (full := TauCeti.CStarInductiveLimit.lift)}`CStarInductiveLimit.lift` to any sequential
+colimit cocone (the lift {forward}`TauCeti.IsSeqColimitCocone.lift` of $`\xi`, a non-unital
+$`\mathbb{C}`-linear $`\star`-homomorphism from $`C` to $`D`), and yields the canonical
+$`\star`-isomorphism from $`C` to $`D` ({forward}`TauCeti.IsSeqColimitCocone.equiv`) between two
+realizations.
 
 ## Main definitions and results
 
-* `TauCeti.norm_seqTransHom_antitone`: contractivity makes `k ↦ ‖seqTransHom α _ a‖` antitone.
-* `TauCeti.IsSeqColimitCocone`: predicate characterizing a sequential C⋆-algebra colimit cocone,
-  with the `⨅`-seminorm formula `norm_eq_ciInf` / `of_norm_eq_ciInf`, constructors `of_isometry`,
-  `const`, and `of_nonUnitalStarSubalgebra`, and extensionality principles `hom_ext` and
-  `hom_ext_of_approx`.
-* `TauCeti.IsSeqColimitCocone.lift`: universal lift `C →⋆ₙₐ[ℂ] D` of any compatible cocone `ξ`,
-  characterized by `lift_apply`, `lift_comp`, `lift_unique`, `lift_self`, and `comp_lift`, and
-  the canonical comparison `⋆`-isomorphism `IsSeqColimitCocone.equiv` between two colimit
+* {forward}`TauCeti.norm_seqTransHom_antitone`: contractivity makes
+  $`k \mapsto \|\operatorname{seqTransHom}(\alpha, \_, a)\|` antitone.
+* {forward}`TauCeti.IsSeqColimitCocone`: predicate characterizing a sequential C⋆-algebra colimit
+  cocone, with the $`\inf`-seminorm formula
+  {forward (full := TauCeti.IsSeqColimitCocone.norm_eq_ciInf)}`norm_eq_ciInf` /
+  {forward (full := TauCeti.IsSeqColimitCocone.of_norm_eq_ciInf)}`of_norm_eq_ciInf`, constructors
+  {forward (full := TauCeti.IsSeqColimitCocone.of_isometry)}`of_isometry`,
+  {forward (full := TauCeti.IsSeqColimitCocone.const)}`const`, and
+  {forward (full := TauCeti.IsSeqColimitCocone.of_nonUnitalStarSubalgebra)}`of_nonUnitalStarSubalgebra`,
+  and extensionality principles {forward (full := TauCeti.IsSeqColimitCocone.hom_ext)}`hom_ext` and
+  {forward (full := TauCeti.IsSeqColimitCocone.hom_ext_of_approx)}`hom_ext_of_approx`.
+* {forward}`TauCeti.IsSeqColimitCocone.lift`: universal lift from $`C` to $`D`, a non-unital
+  $`\mathbb{C}`-linear $`\star`-homomorphism, of any compatible cocone $`\xi`, characterized by
+  {forward (full := TauCeti.IsSeqColimitCocone.lift_apply)}`lift_apply`,
+  {forward (full := TauCeti.IsSeqColimitCocone.lift_comp)}`lift_comp`,
+  {forward (full := TauCeti.IsSeqColimitCocone.lift_unique)}`lift_unique`,
+  {forward (full := TauCeti.IsSeqColimitCocone.lift_self)}`lift_self`, and
+  {forward (full := TauCeti.IsSeqColimitCocone.comp_lift)}`comp_lift`, and the canonical comparison
+  $`\star`-isomorphism
+  {forward (full := TauCeti.IsSeqColimitCocone.equiv)}`IsSeqColimitCocone.equiv` between two colimit
   realizations.
-* `TauCeti.CStarInductiveLimit.isSeqColimitCocone_of`: `CStarInductiveLimit.of` for the system
-  `seqTransHom α` forms a sequential colimit cocone.
+* {forward}`TauCeti.CStarInductiveLimit.isSeqColimitCocone_of`:
+  {name (full := TauCeti.CStarInductiveLimit.of)}`CStarInductiveLimit.of` for the system
+  $`\operatorname{seqTransHom}(\alpha)` forms a sequential colimit cocone.
 
 ## References
 
-* M. Rørdam, *Classification of Nuclear C⋆-Algebras*, Encyclopaedia of Mathematical Sciences 126,
+* M. Rørdam, _Classification of Nuclear C⋆-Algebras_, Encyclopaedia of Mathematical Sciences 126,
   Springer (2002), §2.3; M. Rørdam, F. Larsen, and N. Laustsen, *An Introduction to K-Theory for
   C⋆-Algebras*, LMSST 49, Cambridge University Press (2000), §6.2.
 -/
@@ -55,8 +78,9 @@ namespace TauCeti
 variable {A : ℕ → Type*} [∀ n, NonUnitalCStarAlgebra (A n)]
   {C : Type*} [NonUnitalCStarAlgebra C]
 
-/-- For any sequential system of C⋆-algebras, the seminorm `k ↦ ‖seqTransHom α _ a‖` is
-antitone because `⋆`-homomorphisms between C⋆-algebras are contractive. -/
+/-- For any sequential system of C⋆-algebras, the seminorm
+$`k \mapsto \|\operatorname{seqTransHom}(\alpha, \_, a)\|` is antitone because
+$`\star`-homomorphisms between C⋆-algebras are contractive. -/
 theorem norm_seqTransHom_antitone (α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)) (n : ℕ) (a : A n) :
     Antitone (fun k ↦ ‖seqTransHom α (Nat.le_add_right n k) a‖) := by
   intro i j hij
@@ -77,15 +101,16 @@ private theorem ciInf_norm_seqTransHom_eq (α : ∀ n, A n →⋆ₙₐ[ℂ] A (
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
     exact ciInf_le hbdd₂ k
 
-/-- A compatible cocone `ι : ∀ n, A n →⋆ₙₐ[ℂ] C` from a sequential system of C⋆-algebras
-`(A, α)` into `C` is a *sequential colimit cocone* when `(ι (n + 1)).comp (α n) = ι n` for every
-`n`, the union `⋃ n, Set.range (ι n)` is dense in `C`, and `‖seqTransHom α _ a‖ → ‖ι n a‖` as
-the offset tends to infinity. Connecting maps `α n` need not be injective. -/
+/-- A compatible cocone {lean}`ι : ∀ n, A n →⋆ₙₐ[ℂ] C` from a sequential system of C⋆-algebras
+$`(A, \alpha)` into {lean}`C` is a _sequential colimit cocone_ when
+{lean}`∀ n, (ι (n + 1)).comp (α n) = ι n` for every $`n`, the union {lean}`⋃ n, Set.range (ι n)` is
+dense in {lean}`C`, and $`\|\operatorname{seqTransHom}(\alpha, \_, a)\| \to \|\iota(n, a)\|` as the
+offset tends to infinity. Connecting maps $`\alpha n` need not be injective. -/
 structure IsSeqColimitCocone (α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1))
     (ι : ∀ n, A n →⋆ₙₐ[ℂ] C) : Prop where
   /-- Compatibility of the cocone maps with the connecting maps. -/
   comp_eq (n : ℕ) : (ι (n + 1)).comp (α n) = ι n
-  /-- Density of the algebraic union of stage images inside `C`. -/
+  /-- Density of the algebraic union of stage images inside {lean}`C`. -/
   dense_iUnion_range : Dense (⋃ n, Set.range (ι n))
   /-- Asymptotic seminorm formula along the connecting maps. -/
   tendsto_norm (n : ℕ) (a : A n) :
@@ -112,7 +137,7 @@ theorem comp_seqTransHom_apply (hι : IsSeqColimitCocone α ι) {m n : ℕ} (h :
     ι n (seqTransHom α h a) = ι m a :=
   DFunLike.congr_fun (hι.comp_seqTransHom h) a
 
-/-- In a sequential colimit cocone, the norm in `C` of a stage element is the infimum of its
+/-- In a sequential colimit cocone, the norm in {lean}`C` of a stage element is the infimum of its
 forward norms along the system. -/
 theorem norm_eq_ciInf (hι : IsSeqColimitCocone α ι) (n : ℕ) (a : A n) :
     ‖ι n a‖ = ⨅ k, ‖seqTransHom α (Nat.le_add_right n k) a‖ := by
@@ -121,7 +146,8 @@ theorem norm_eq_ciInf (hι : IsSeqColimitCocone α ι) (n : ℕ) (a : A n) :
   rintro _ ⟨k, rfl⟩
   exact norm_nonneg _
 
-/-- Constructor for `IsSeqColimitCocone` from the `⨅`-characterization of the limit norm. -/
+/-- Constructor for {name}`IsSeqColimitCocone` from the $`\inf`-characterization of the limit norm.
+-/
 theorem of_norm_eq_ciInf (hcomp : ∀ n, (ι (n + 1)).comp (α n) = ι n)
     (hdense : Dense (⋃ n, Set.range (ι n)))
     (hnorm : ∀ n a, ‖ι n a‖ = ⨅ k, ‖seqTransHom α (Nat.le_add_right n k) a‖) :
@@ -133,7 +159,7 @@ theorem of_norm_eq_ciInf (hcomp : ∀ n, (ι (n + 1)).comp (α n) = ι n)
     exact tendsto_atTop_ciInf (norm_seqTransHom_antitone α n a)
       ⟨0, by rintro _ ⟨k, rfl⟩; exact norm_nonneg _⟩
 
-/-- Any compatible cocone of isometric `⋆`-homomorphisms whose ranges have dense union is a
+/-- Any compatible cocone of isometric $`\star`-homomorphisms whose ranges have dense union is a
 sequential colimit cocone. -/
 theorem of_isometry (hcomp : ∀ n, (ι (n + 1)).comp (α n) = ι n)
     (hdense : Dense (⋃ n, Set.range (ι n))) (hiso : ∀ n, Isometry (ι n)) :
@@ -148,15 +174,16 @@ theorem of_isometry (hcomp : ∀ n, (ι (n + 1)).comp (α n) = ι n)
     simp_rw [hnorm]
     exact tendsto_const_nhds
 
-/-- The constant system `C →[id] C →[id] ⋯` with identity cocone maps is a sequential colimit
-cocone. -/
+/-- The constant system
+$`C \xrightarrow{\operatorname{id}} C \xrightarrow{\operatorname{id}} \cdots` with identity cocone
+maps is a sequential colimit cocone. -/
 theorem const (C : Type*) [NonUnitalCStarAlgebra C] :
     IsSeqColimitCocone (A := fun _ ↦ C) (fun _ ↦ .id ℂ C) (fun _ ↦ .id ℂ C) :=
   of_isometry (fun _ ↦ NonUnitalStarAlgHom.comp_id _) (by simp [Set.iUnion_const])
     (fun _ ↦ isometry_id)
 
-/-- An increasing sequence of closed non-unital `⋆`-subalgebras with dense union forms a sequential
-colimit cocone under subtype inclusions. -/
+/-- An increasing sequence of closed non-unital $`\star`-subalgebras with dense union forms a
+sequential colimit cocone under subtype inclusions. -/
 theorem of_nonUnitalStarSubalgebra {S : ℕ → NonUnitalStarSubalgebra ℂ C}
     [∀ n, IsClosed (S n : Set C)] (hS : Monotone S) (hdense : Dense (⋃ n, (S n : Set C))) :
     IsSeqColimitCocone (fun n ↦ NonUnitalStarSubalgebra.inclusion (hS (Nat.le_succ n)))
@@ -171,8 +198,8 @@ theorem of_nonUnitalStarSubalgebra {S : ℕ → NonUnitalStarSubalgebra ℂ C}
   simp_rw [hr]
   exact hdense
 
-/-- If stage subsets `F n ⊆ A n` asymptotically approximate every stage element along `α`, then
-the union of their stage images `⋃ n, ι n '' F n` is dense in `C`. -/
+/-- If stage subsets $`F n \subseteq A n` asymptotically approximate every stage element along
+{lean}`α`, then the union of their stage images {lean}`⋃ n, ι n '' F n` is dense in {lean}`C`. -/
 theorem dense_iUnion_image_of_approx (hι : IsSeqColimitCocone α ι) {F : ∀ n, Set (A n)}
     (happrox : ∀ n (a : A n) (r : ℝ),
       0 < r → ∃ k, ∃ x ∈ F (n + k), ‖seqTransHom α (Nat.le_add_right n k) a - x‖ < r) :
@@ -185,8 +212,8 @@ theorem dense_iUnion_image_of_approx (hι : IsSeqColimitCocone α ι) {F : ∀ n
   rw [dist_eq_norm, ← hι.comp_seqTransHom_apply (Nat.le_add_right n k) a, ← map_sub]
   exact (NonUnitalStarAlgHom.norm_apply_le _ _).trans_lt hax
 
-/-- Two `⋆`-homomorphisms out of `C` that agree on stage subsets `F n ⊆ A n` asymptotically
-approximating every stage element along `α` are equal. -/
+/-- Two $`\star`-homomorphisms out of {lean}`C` that agree on stage subsets $`F n \subseteq A n`
+asymptotically approximating every stage element along {lean}`α` are equal. -/
 theorem hom_ext_of_approx {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColimitCocone α ι)
     {F : ∀ n, Set (A n)}
     (happrox : ∀ n (a : A n) (r : ℝ),
@@ -200,8 +227,8 @@ theorem hom_ext_of_approx {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColi
   ext x
   exact heq (hι.dense_iUnion_image_of_approx happrox x)
 
-/-- Two `⋆`-homomorphisms out of `C` that agree on every stage of a sequential colimit cocone are
-equal. -/
+/-- Two $`\star`-homomorphisms out of {lean}`C` that agree on every stage of a sequential colimit
+cocone are equal. -/
 theorem hom_ext {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColimitCocone α ι)
     {Φ₁ Φ₂ : C →⋆ₙₐ[ℂ] D} (h : ∀ n a, Φ₁ (ι n a) = Φ₂ (ι n a)) : Φ₁ = Φ₂ :=
   hι.hom_ext_of_approx (F := fun _ ↦ Set.univ)
@@ -225,7 +252,9 @@ private theorem equivInductiveLimitHom_bijective (hι : IsSeqColimitCocone α ι
       hι.dense_iUnion_range.closure_eq]
   exact ⟨hiso.injective, hsurj⟩
 
-/-- Canonical `⋆`-isomorphism identifying the canonical `CStarInductiveLimit` with `C`. -/
+/-- Canonical $`\star`-isomorphism identifying the canonical {name}`CStarInductiveLimit` with
+{lean}`C`.
+-/
 private noncomputable def equivInductiveLimit (hι : IsSeqColimitCocone α ι) :
     CStarInductiveLimit A (fun _ _ h ↦ seqTransHom α h) ≃⋆ₐ[ℂ] C :=
   StarAlgEquiv.ofBijective hι.equivInductiveLimitHom hι.equivInductiveLimitHom_bijective
@@ -242,13 +271,15 @@ private theorem equivInductiveLimit_symm_apply (hι : IsSeqColimitCocone α ι) 
   hι.equivInductiveLimit.symm_apply_eq.mpr (hι.equivInductiveLimit_apply n a).symm
 
 /-- Universal property of a sequential colimit cocone: any compatible family of stage
-`⋆`-homomorphisms `ξ : ∀ n, A n →⋆ₙₐ[ℂ] D` descends to a `⋆`-homomorphism `C →⋆ₙₐ[ℂ] D`. -/
+$`\star`-homomorphisms {lean}`ξ : ∀ n, A n →⋆ₙₐ[ℂ] D` descends to a $`\star`-homomorphism
+{lean}`C →⋆ₙₐ[ℂ] D`.
+-/
 noncomputable def lift {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColimitCocone α ι)
     (ξ : ∀ n, A n →⋆ₙₐ[ℂ] D) (hξ : ∀ n, (ξ (n + 1)).comp (α n) = ξ n) : C →⋆ₙₐ[ℂ] D :=
   (CStarInductiveLimit.lift ξ (fun _ _ h a ↦ comp_seqTransHom_apply_of_comp_eq hξ h a)).comp
     hι.equivInductiveLimit.symm.toNonUnitalStarAlgHom
 
-/-- Evaluating `hι.lift ξ hξ` on a stage element `ι n a` recovers `ξ n a`. -/
+/-- Evaluating {lean}`hι.lift ξ hξ` on a stage element {lean}`ι n a` recovers {lean}`ξ n a`. -/
 @[simp]
 theorem lift_apply {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColimitCocone α ι)
     (ξ : ∀ n, A n →⋆ₙₐ[ℂ] D) (hξ : ∀ n, (ξ (n + 1)).comp (α n) = ξ n) (n : ℕ) (a : A n) :
@@ -256,14 +287,14 @@ theorem lift_apply {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColimitCoco
   simp only [lift, NonUnitalStarAlgHom.comp_apply, StarAlgEquiv.toNonUnitalStarAlgHom_apply,
     hι.equivInductiveLimit_symm_apply, CStarInductiveLimit.lift_of]
 
-/-- Composing `hι.lift ξ hξ` with the `n`-th cocone map recovers `ξ n`. -/
+/-- Composing {lean}`hι.lift ξ hξ` with the {lean}`n`-th cocone map recovers {lean}`ξ n`. -/
 @[simp]
 theorem lift_comp {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColimitCocone α ι)
     (ξ : ∀ n, A n →⋆ₙₐ[ℂ] D) (hξ : ∀ n, (ξ (n + 1)).comp (α n) = ξ n) (n : ℕ) :
     (hι.lift ξ hξ).comp (ι n) = ξ n :=
   NonUnitalStarAlgHom.ext (hι.lift_apply ξ hξ n)
 
-/-- Uniqueness of the lifted `⋆`-homomorphism out of a sequential colimit cocone. -/
+/-- Uniqueness of the lifted $`\star`-homomorphism out of a sequential colimit cocone. -/
 theorem lift_unique {D : Type*} [NonUnitalCStarAlgebra D] (hι : IsSeqColimitCocone α ι)
     {ξ : ∀ n, A n →⋆ₙₐ[ℂ] D} (hξ : ∀ n, (ξ (n + 1)).comp (α n) = ξ n)
     {Φ : C →⋆ₙₐ[ℂ] D} (hΦ : ∀ n a, Φ (ι n a) = ξ n a) :
@@ -276,7 +307,7 @@ theorem lift_self (hι : IsSeqColimitCocone α ι) :
     hι.lift ι hι.comp_eq = .id ℂ C :=
   (hι.lift_unique hι.comp_eq fun _ _ ↦ by simp only [NonUnitalStarAlgHom.coe_id, id_eq]).symm
 
-/-- Postcomposing `hι.lift ξ hξ` with `Ψ` equals the lift of the postcomposed cocone. -/
+/-- Postcomposing {lean}`hι.lift ξ hξ` with {lean}`Ψ` equals the lift of the postcomposed cocone. -/
 theorem comp_lift {D E : Type*} [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra E]
     (hι : IsSeqColimitCocone α ι) (ξ : ∀ n, A n →⋆ₙₐ[ℂ] D)
     (hξ : ∀ n, (ξ (n + 1)).comp (α n) = ξ n) (Ψ : D →⋆ₙₐ[ℂ] E) :
@@ -284,13 +315,14 @@ theorem comp_lift {D E : Type*} [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra
       rw [NonUnitalStarAlgHom.comp_assoc, hξ n]) := by
   simp only [lift, ← NonUnitalStarAlgHom.comp_assoc, CStarInductiveLimit.comp_lift]
 
-/-- Canonical `⋆`-isomorphism between two sequential colimit realizations of the same system. -/
+/-- Canonical $`\star`-isomorphism between two sequential colimit realizations of the same system.
+-/
 noncomputable def equiv {D : Type*} [NonUnitalCStarAlgebra D] {ι₂ : ∀ n, A n →⋆ₙₐ[ℂ] D}
     (hι : IsSeqColimitCocone α ι) (hι₂ : IsSeqColimitCocone α ι₂) : C ≃⋆ₐ[ℂ] D :=
   hι.equivInductiveLimit.symm.trans hι₂.equivInductiveLimit
 
-/-- Applying the canonical comparison `⋆`-isomorphism `hι.equiv hι₂` to a stage image `ι n a`
-yields `ι₂ n a`. -/
+/-- Applying the canonical comparison $`\star`-isomorphism {lean}`hι.equiv hι₂` to a stage image
+{lean}`ι n a` yields {lean}`ι₂ n a`. -/
 @[simp]
 theorem equiv_apply {D : Type*} [NonUnitalCStarAlgebra D] {ι₂ : ∀ n, A n →⋆ₙₐ[ℂ] D}
     (hι : IsSeqColimitCocone α ι) (hι₂ : IsSeqColimitCocone α ι₂) (n : ℕ) (a : A n) :
@@ -298,7 +330,8 @@ theorem equiv_apply {D : Type*} [NonUnitalCStarAlgebra D] {ι₂ : ∀ n, A n �
   simp only [equiv, StarAlgEquiv.trans_apply, hι.equivInductiveLimit_symm_apply,
     hι₂.equivInductiveLimit_apply]
 
-/-- Applying the inverse `(hι.equiv hι₂).symm` to a stage image `ι₂ n a` yields `ι n a`. -/
+/-- Applying the inverse {lean}`(hι.equiv hι₂).symm` to a stage image {lean}`ι₂ n a` yields
+{lean}`ι n a`. -/
 @[simp]
 theorem equiv_symm_apply {D : Type*} [NonUnitalCStarAlgebra D] {ι₂ : ∀ n, A n →⋆ₙₐ[ℂ] D}
     (hι : IsSeqColimitCocone α ι) (hι₂ : IsSeqColimitCocone α ι₂) (n : ℕ) (a : A n) :
@@ -306,7 +339,9 @@ theorem equiv_symm_apply {D : Type*} [NonUnitalCStarAlgebra D] {ι₂ : ∀ n, A
   simp only [equiv, StarAlgEquiv.symm_trans_apply, StarAlgEquiv.symm_symm,
     hι₂.equivInductiveLimit_symm_apply, hι.equivInductiveLimit_apply]
 
-/-- The forward `⋆`-homomorphism underlying `hι.equiv hι₂` is `hι.lift ι₂ hι₂.comp_eq`. -/
+/-- The forward $`\star`-homomorphism underlying {lean}`hι.equiv hι₂` is
+{lean}`hι.lift ι₂ hι₂.comp_eq`.
+-/
 @[simp]
 theorem toNonUnitalStarAlgHom_equiv {D : Type*} [NonUnitalCStarAlgebra D]
     {ι₂ : ∀ n, A n →⋆ₙₐ[ℂ] D} (hι : IsSeqColimitCocone α ι) (hι₂ : IsSeqColimitCocone α ι₂) :
@@ -314,7 +349,8 @@ theorem toNonUnitalStarAlgHom_equiv {D : Type*} [NonUnitalCStarAlgebra D]
   hι.hom_ext fun n a ↦ by
     simp only [StarAlgEquiv.toNonUnitalStarAlgHom_apply, equiv_apply, lift_apply]
 
-/-- The inverse `⋆`-homomorphism underlying `(hι.equiv hι₂).symm` is `hι₂.lift ι hι.comp_eq`. -/
+/-- The inverse $`\star`-homomorphism underlying {lean}`(hι.equiv hι₂).symm` is
+{lean}`hι₂.lift ι hι.comp_eq`. -/
 @[simp]
 theorem toNonUnitalStarAlgHom_equiv_symm {D : Type*} [NonUnitalCStarAlgebra D]
     {ι₂ : ∀ n, A n →⋆ₙₐ[ℂ] D} (hι : IsSeqColimitCocone α ι) (hι₂ : IsSeqColimitCocone α ι₂) :
@@ -324,9 +360,9 @@ theorem toNonUnitalStarAlgHom_equiv_symm {D : Type*} [NonUnitalCStarAlgebra D]
 
 end IsSeqColimitCocone
 
-/-- The concrete C⋆-inductive limit `CStarInductiveLimit` of the sequential system generated by
-`α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)` forms a sequential colimit cocone under its canonical stage maps
-`CStarInductiveLimit.of`. -/
+/-- The concrete C⋆-inductive limit {name}`CStarInductiveLimit` of the sequential system generated
+by {lean}`α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)` forms a sequential colimit cocone under its canonical
+stage maps {name}`CStarInductiveLimit.of`. -/
 theorem CStarInductiveLimit.isSeqColimitCocone_of (α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)) :
     IsSeqColimitCocone α (CStarInductiveLimit.of A (fun _ _ h ↦ seqTransHom α h)) := by
   refine IsSeqColimitCocone.of_norm_eq_ciInf (fun n ↦ ?_)

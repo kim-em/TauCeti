@@ -18,6 +18,8 @@ import TauCeti.Analysis.CStarAlgebra.OrderUnit
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+
 /-!
 # Extreme KMS states and factor states
 
@@ -26,7 +28,7 @@ Let `α` be a point-norm continuous real action on a unital C⋆-algebra `A`, le
 `M = ω.toPositiveLinearMap.gnsVonNeumannAlgebra`, whose centre is `Z = M ⊓ M.commutant`.
 
 This file proves Bratteli–Robinson's characterization of the extreme points of `α.kmsStates β` in
-the weak-* dual: `ω` is extreme if and only if `M` is a factor (`M.IsFactor`), i.e., `1 ≠ 0` and
+the weak-\* dual: `ω` is extreme if and only if `M` is a factor (`M.IsFactor`), i.e., `1 ≠ 0` and
 `Z = ℂ · 1` (for every `β : ℝ`, including `β = 0`). Central operators produce KMS vector
 functionals via the separating KMS identity on `M`; conversely, Tomita commutation
 (`TomitaCommutation`) forces the GNS Radon–Nikodym operator of any dominated β-KMS functional to lie
@@ -43,7 +45,7 @@ in `Z`.
 
 ## References
 
-* O. Bratteli and D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*,
+* O. Bratteli and D. W. Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_,
   second edition, Theorem 5.3.30.
 -/
 
@@ -59,9 +61,10 @@ namespace TauCeti.CStarAction
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {α : CStarAction (Multiplicative ℝ) A} {β : ℝ} {ω : A →P[ℂ] ℂ}
 
-/-- **Central operators preserve the analytic KMS identity.** For a β-KMS state `ω` and an
-operator `z` in the centre `M_ω ⊓ M_ω'`, the vector functional `a ↦ ⟪Ω, z π_ω(a) Ω⟫`
-satisfies `φ (a α_{iβ}(b)) = φ (b a)` for every `a : A` and entire analytic `b : A`. -/
+/-- *Central operators preserve the analytic KMS identity.* For a β-KMS state {lean}`ω` and an
+operator {lean}`z` in the centre $`M_{\omega} \sqcap M_{\omega}'`, the vector functional
+$`a \mapsto \langle \Omega, z \pi_{\omega}(a) \Omega \rangle` satisfies
+$`\varphi(a \alpha_{i\beta}(b)) = \varphi(b a)` for every $`a : A` and entire analytic $`b : A`. -/
 theorem IsKMSState.gnsVectorFunctional_mul_entireExtension_mul_I (hω : α.IsKMSState β ω)
     {z : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
     (hz : z ∈ ω.toPositiveLinearMap.gnsVonNeumannAlgebra ⊓
@@ -87,8 +90,9 @@ theorem IsKMSState.gnsVectorFunctional_mul_entireExtension_mul_I (hω : α.IsKMS
     _ = f.gnsVectorFunctional z (b * a) := by
         rw [← gnsVectorFunctional_star_mul f hz_comm (star (b * a)) 1, star_star, mul_one]
 
-/-- If `T := f.gnsRadonNikodym φ` satisfies `B := J₀ T J₀ ∈ M_ω` and `B Ω = T Ω`, then `B`
-commutes with `π_ω(α_{iβ}(b))` for every entire analytic `b`. -/
+/-- If $`T :=` {name}`PositiveLinearMap.gnsRadonNikodym` of $`f` and $`\varphi` satisfies
+$`B := J_0 T J_0 \in M_{\omega}` and $`B \Omega = T \Omega`, then $`B` commutes with
+$`\pi_{\omega}(\alpha_{i\beta}(b))` for every entire analytic {lean}`b`. -/
 private theorem comm_entireExtension_mul_I_of_gnsRadonNikodym (hω : α.IsKMSState β ω)
     {φ : A →ₚ[ℂ] ℂ} {C : ℝ} (hφ : ∀ a, 0 ≤ a → φ a ≤ (C : ℂ) * ω a)
     (hkms : ∀ a, α.IsEntireAnalytic a → ∀ b, α.IsEntireAnalytic b →
@@ -134,9 +138,10 @@ private theorem comm_entireExtension_mul_I_of_gnsRadonNikodym (hω : α.IsKMSSta
     _ = ⟪f.toGNS (a : A), (π c * B) (f.toPreGNS 1)⟫_ℂ := by
         rw [← hT_comm _ ⟨c, rfl⟩, mul_apply_eq_comp, mul_apply_eq_comp, ← gnsVector_def, hBΩ]
 
-/-- **Dominated KMS functionals have central Radon–Nikodym operators.** If `ω` is a β-KMS state
-and `φ` is a positive linear functional dominated by a scalar multiple of `ω` that satisfies the
-analytic β-KMS identity, then its GNS Radon–Nikodym operator lies in the centre `M_ω ⊓ M_ω'`. -/
+/-- *Dominated KMS functionals have central Radon–Nikodym operators.* If {lean}`ω` is a β-KMS state
+and {lean}`φ` is a positive linear functional dominated by a scalar multiple of {lean}`ω` that
+satisfies the analytic β-KMS identity, then its GNS Radon–Nikodym operator lies in the centre
+$`M_{\omega} \sqcap M_{\omega}'`. -/
 theorem IsKMSState.gnsRadonNikodym_mem_inf_commutant (hω : α.IsKMSState β ω) {φ : A →ₚ[ℂ] ℂ}
     {C : ℝ} (hφ : ∀ a, 0 ≤ a → φ a ≤ (C : ℂ) * ω a)
     (hkms : ∀ a, α.IsEntireAnalytic a → ∀ b, α.IsEntireAnalytic b →
@@ -225,8 +230,8 @@ private theorem IsKMSState.norm_gnsVector (hω : α.IsKMSState β ω) :
     simpa using (PositiveContinuousLinearMap.ofReal_opNorm_eq_map_one ω).symm.trans
       (by rw [hω.norm_eq_one, Complex.ofReal_one]))
 
-/-- A central operator bounded between `(1 / 4) • 1` and `(3 / 4) • 1` for an extreme β-KMS state
-is a scalar multiple of the identity. -/
+/-- A central operator bounded between $`(1 / 4) \cdot 1` and $`(3 / 4) \cdot 1` for an extreme
+β-KMS state is a scalar multiple of the identity. -/
 private theorem eq_smul_one_of_mem_extremePoints_of_bounds (hω : α.IsKMSState β ω)
     (hext : StrongDual.toWeakDual (ω : A →L[ℂ] ℂ) ∈ Set.extremePoints ℝ (α.kmsStates β))
     {y : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
@@ -332,7 +337,7 @@ private theorem eq_smul_one_of_mem_extremePoints_of_isSelfAdjoint (hω : α.IsKM
   simpa [smul_smul, mul_inv_cancel₀ (Complex.ofReal_ne_zero.mpr hr.ne')] using
     congrArg (fun S : f.GNS →L[ℂ] f.GNS => (r : ℂ) • S) hrz
 
-/-- A β-KMS factor state is an extreme point of `α.kmsStates β`. -/
+/-- A β-KMS factor state is an extreme point of {lean}`α.kmsStates β`. -/
 private theorem mem_extremePoints_kmsStates_of_isFactor (hω : α.IsKMSState β ω)
     (hfactor : ω.toPositiveLinearMap.gnsVonNeumannAlgebra.IsFactor) :
     StrongDual.toWeakDual (ω : A →L[ℂ] ℂ) ∈ Set.extremePoints ℝ (α.kmsStates β) := by
@@ -367,9 +372,9 @@ private theorem mem_extremePoints_kmsStates_of_isFactor (hω : α.IsKMSState β 
   simp only [StrongDual.toWeakDual_apply, PositiveContinuousLinearMap.coe_toContinuousLinearMap]
   exact mul_left_cancel₀ (Complex.ofReal_ne_zero.mpr hs.ne') (by rw [hval a, hcs])
 
-/-- **Extreme KMS states are factor states (Bratteli–Robinson 2, Theorem 5.3.30).** For a unital
+/-- *Extreme KMS states are factor states (Bratteli–Robinson 2, Theorem 5.3.30).* For a unital
 C⋆-dynamical system `(A, α)` and any real `β` (including `β = 0`), a β-KMS state `ω` is an
-extreme point of `α.kmsStates β` in the weak-* dual if and only if its GNS von Neumann algebra
+extreme point of `α.kmsStates β` in the weak-\* dual if and only if its GNS von Neumann algebra
 `ω.toPositiveLinearMap.gnsVonNeumannAlgebra` is a factor. -/
 theorem mem_extremePoints_kmsStates_iff (α : CStarAction (Multiplicative ℝ) A) (β : ℝ)
     (ω : A →P[ℂ] ℂ) (hω : α.IsKMSState β ω) :

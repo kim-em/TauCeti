@@ -11,42 +11,49 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import TauCeti.Algebra.Group.Idempotent
 import TauCeti.Algebra.Star.Projection.Commute
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dagger Karoubi envelope of a C*-category
+# The dagger Karoubi envelope of a C\*-category
 
-The dagger Karoubi envelope `TauCeti.DaggerKaroubi C` of a C*-category `C`, whose objects are
-pairs `(X, p)` of an object and a self-adjoint idempotent, is again a C*-category. A morphism
-`(X, p) ⟶ (Y, q)` is an arrow `f : X ⟶ Y` with `p ≫ f ≫ q = f`, and its norm is the norm of `f`.
-These arrows form a closed subspace of the Hom space of `C`, and for such `f` the positive
-endomorphism `f†f` of `X` commutes with `p`, so its square root does too and lies in the corner
-of `End X` cut out by `p`.
+The dagger Karoubi envelope $`\operatorname{DaggerKaroubi}(C)` ({name}`TauCeti.DaggerKaroubi`) of a
+C\*-category $`C`, whose objects are pairs $`(X, p)` of an object and a self-adjoint idempotent, is
+again a C\*-category. A morphism $`(X, p) \to (Y, q)` is an arrow $`f \colon X \to Y` with
+$`p \gg f \gg q = f`, and its norm is the norm of $`f`. These arrows form a closed subspace of the
+Hom space of $`C`, and for such $`f` the positive endomorphism $`f^\dagger f` of $`X` commutes with
+$`p`, so its square root does too and lies in the corner of $`\operatorname{End}(X)` cut out by
+$`p`.
 
-In a C*-category every idempotent `e` is isomorphic in `Karoubi C` to its range projection `p`:
-the arrows `e` and `p` are mutually inverse isomorphisms `(X, e) ≅ (X, p)`. Hence the inclusion of
-`DaggerKaroubi C` into the idempotent completion `Karoubi C` is an equivalence of categories, and
-`DaggerKaroubi C` is idempotent complete. The embedding `TauCeti.toDaggerKaroubi C` is an
-equivalence exactly when `C` is idempotent complete, and then every object of the envelope is
-unitarily isomorphic to an object of `C`.
+In a C\*-category every idempotent $`e` is isomorphic in $`\operatorname{Karoubi}(C)` to its range
+projection $`p`: the arrows $`e` and $`p` are mutually inverse isomorphisms
+$`(X, e) \cong (X, p)`. Hence the inclusion of $`\operatorname{DaggerKaroubi}(C)` into the
+idempotent completion $`\operatorname{Karoubi}(C)` is an equivalence of categories, and
+$`\operatorname{DaggerKaroubi}(C)` is idempotent complete. The embedding
+{name}`TauCeti.toDaggerKaroubi` of $`C` is an equivalence exactly when $`C` is idempotent complete,
+and then every object of the envelope is unitarily isomorphic to an object of $`C`.
 
 ## Main declarations
 
-* `TauCeti.DaggerKaroubi.instCStarCategory`: the dagger Karoubi envelope of a C*-category is a
-  C*-category, with the norms of the underlying arrows.
-* `CategoryTheory.Idempotents.Karoubi.isoRangeProjection`: in a C*-category, an object `(X, e)`
-  of `Karoubi C` is isomorphic to `(X, p)` for the range projection `p` of `e`.
-* `TauCeti.CStarCategory.daggerKaroubiEquivalence`: the equivalence `DaggerKaroubi C ≌ Karoubi C`
-  given by the inclusion.
-* `TauCeti.CStarCategory.hasUnitarySplittings_of_isIdempotentComplete`: an idempotent
-  complete C*-category has unitary splittings, so every object of the envelope is unitarily
-  isomorphic to an object of `C`.
-* `TauCeti.CStarCategory.isEquivalence_toDaggerKaroubi_iff`: the embedding `toDaggerKaroubi C`
-  is an equivalence exactly when `C` is idempotent complete.
+* {forward}`TauCeti.DaggerKaroubi.instCStarCategory`: the dagger Karoubi envelope of a
+  C\*-category is a C\*-category, with the norms of the underlying arrows.
+* {forward}`CategoryTheory.Idempotents.Karoubi.isoRangeProjection`: in a C\*-category, an object
+  $`(X, e)` of $`\operatorname{Karoubi}(C)` is isomorphic to $`(X, p)` for the range projection
+  $`p` of $`e`.
+* {forward}`TauCeti.CStarCategory.daggerKaroubiEquivalence`: the equivalence of categories
+  $`\operatorname{DaggerKaroubi}(C) \simeq \operatorname{Karoubi}(C)` given by the inclusion.
+* {forward}`TauCeti.CStarCategory.hasUnitarySplittings_of_isIdempotentComplete`: an idempotent
+  complete C\*-category has unitary splittings, so every object of the envelope is unitarily
+  isomorphic to an object of $`C`.
+* {forward}`TauCeti.CStarCategory.isEquivalence_toDaggerKaroubi_iff`: the embedding
+  {name}`TauCeti.toDaggerKaroubi` of $`C` is an equivalence exactly when $`C` is idempotent
+  complete.
 
 ## References
 
-* P. Ghez, R. Lima, J. E. Roberts, *W*-categories*, Pacific J. Math. 120 (1985), 79–109.
-* P. Selinger, *Idempotents in dagger categories*, Electron. Notes Theor. Comput. Sci. 210
+* P. Ghez, R. Lima, J. E. Roberts, _W\*-categories_, Pacific J. Math. 120 (1985), 79–109.
+* P. Selinger, _Idempotents in dagger categories_, Electron. Notes Theor. Comput. Sci. 210
   (2008), 107–122.
 -/
 
@@ -79,7 +86,7 @@ variable [Preadditive C] [Linear ℂ C] [DaggerPreadditive C] [DaggerLinear ℂ 
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
 /-- The normed space axioms for the Hom spaces of the dagger Karoubi envelope, transported from
-those of `C`. -/
+those of {lean}`C`. -/
 theorem normedSpaceCore (P Q : DaggerKaroubi C) : NormedSpace.Core ℂ (P ⟶ Q) :=
   (CStarCategory.normedSpaceCore P.obj.X Q.obj.X).induced
     { toFun := fun f => f.hom.f
@@ -88,7 +95,7 @@ theorem normedSpaceCore (P Q : DaggerKaroubi C) : NormedSpace.Core ℂ (P ⟶ Q)
     (fun _ _ h => hom_ext h) fun _ => rfl
 
 /-- The Hom spaces of the dagger Karoubi envelope are complete: they are isometric to the closed
-subspaces of arrows `f` of `C` with `p ≫ f ≫ q = f`. -/
+subspaces of arrows $`f` of {lean}`C` with $`p \gg f \gg q = f`. -/
 private theorem completeSpace (P Q : DaggerKaroubi C) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCore P Q)
     CompleteSpace (P ⟶ Q) := by
@@ -114,9 +121,10 @@ private theorem completeSpace (P Q : DaggerKaroubi C) :
   rw [completeSpace_iff_isComplete_range hι.isUniformInducing, hrange]
   exact (isClosed_eq hφ continuous_id).isComplete
 
-/-- Positivity of `f†f` in the dagger Karoubi envelope. For `f : (X, p) ⟶ (Y, q)` the positive
-endomorphism `a = f ≫ dagger f` of `X` commutes with `p`, hence so does its square root `s`, and
-`g = s ≫ p` is an endomorphism of `(X, p)` with `g ≫ dagger g = a`. -/
+/-- Positivity of $`f^\dagger f` in the dagger Karoubi envelope. For
+$`f : (X, p) \longrightarrow (Y, q)` the positive endomorphism $`a = f \gg \operatorname{dagger}(f)`
+of $`X` commutes with $`p`, hence so does its square root $`s`, and $`g = s \gg p` is an
+endomorphism of $`(X, p)` with $`g \gg \operatorname{dagger}(g) = a`. -/
 private theorem exists_self_comp_dagger_eq {P Q : DaggerKaroubi C} (f : P ⟶ Q) :
     ∃ g : P ⟶ P, f ≫ dagger f = g ≫ dagger g := by
   obtain ⟨a, ha⟩ : ∃ a : End P.obj.X, a = End.of (f.hom.f ≫ dagger f.hom.f) := ⟨_, rfl⟩
@@ -151,7 +159,7 @@ private theorem exists_self_comp_dagger_eq {P Q : DaggerKaroubi C} (f : P ⟶ Q)
       ObjectProperty.homMk_hom] using
       congrArg End.asHom hgg.symm
 
-/-- The dagger Karoubi envelope of a C*-category is a C*-category, with the norms of the
+/-- The dagger Karoubi envelope of a C\*-category is a C\*-category, with the norms of the
 underlying arrows. -/
 instance instCStarCategory : CStarCategory (DaggerKaroubi C) where
   normedSpaceCore := normedSpaceCore
@@ -170,8 +178,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
-/-- In a C*-category, an object `(X, e)` of `Karoubi C` is isomorphic to `(X, p)` for the range
-projection `p` of `e`: the arrows `e` and `p` are mutually inverse morphisms. -/
+/-- In a C\*-category, an object $`(X, e)` of {lean}`Karoubi C` is isomorphic to $`(X, p)` for the
+range projection $`p` of $`e`: the arrows $`e` and $`p` are mutually inverse morphisms. -/
 def isoRangeProjection (P : Karoubi C) :
     P ≅ ⟨P.X, idempotentRangeProjection P.p, idempotentRangeProjection_comp_self P.idem⟩ where
   hom := ⟨P.p, by simp [comp_idempotentRangeProjection P.idem]⟩
@@ -183,11 +191,11 @@ def isoRangeProjection (P : Karoubi C) :
     ext
     exact idempotentRangeProjection_comp P.idem
 
-/-- The isomorphism `(X, e) ≅ (X, p)` has underlying arrow `e`. -/
+/-- The isomorphism $`(X, e) \cong (X, p)` has underlying arrow $`e`. -/
 @[simp] theorem isoRangeProjection_hom_f (P : Karoubi C) :
     (isoRangeProjection P).hom.f = P.p := (rfl)
 
-/-- The inverse isomorphism `(X, p) ≅ (X, e)` has underlying arrow `p`. -/
+/-- The inverse isomorphism $`(X, p) \cong (X, e)` has underlying arrow {name}`p`. -/
 @[simp] theorem isoRangeProjection_inv_f (P : Karoubi C) :
     (isoRangeProjection P).inv.f = idempotentRangeProjection P.p := (rfl)
 
@@ -199,40 +207,40 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
-/-- In a C*-category, every object of `Karoubi C` is isomorphic to one with a self-adjoint
+/-- In a C\*-category, every object of {lean}`Karoubi C` is isomorphic to one with a self-adjoint
 idempotent. -/
 instance : (isSelfAdjointKaroubi C).ι.EssSurj where
   mem_essImage P :=
     ⟨⟨⟨P.X, idempotentRangeProjection P.p, idempotentRangeProjection_comp_self P.idem⟩,
       dagger_idempotentRangeProjection P.idem⟩, ⟨P.isoRangeProjection.symm⟩⟩
 
-/-- In a C*-category, the inclusion of the dagger Karoubi envelope into `Karoubi C` is an
+/-- In a C\*-category, the inclusion of the dagger Karoubi envelope into {lean}`Karoubi C` is an
 equivalence. -/
 instance : (isSelfAdjointKaroubi C).ι.IsEquivalence where
 
 variable (C) in
-/-- The dagger Karoubi envelope of a C*-category is equivalent to its idempotent completion
-`Karoubi C`, through the inclusion. -/
+/-- The dagger Karoubi envelope of a C\*-category is equivalent to its idempotent completion
+{lean}`Karoubi C`, through the inclusion. -/
 def daggerKaroubiEquivalence : DaggerKaroubi C ≌ Karoubi C :=
   (isSelfAdjointKaroubi C).ι.asEquivalence
 
-/-- The functor of `daggerKaroubiEquivalence C` is the inclusion. -/
+/-- The functor of {lean}`daggerKaroubiEquivalence C` is the inclusion. -/
 @[simp] theorem daggerKaroubiEquivalence_functor :
     (daggerKaroubiEquivalence C).functor = (isSelfAdjointKaroubi C).ι := (rfl)
 
-/-- The dagger Karoubi envelope of a C*-category is idempotent complete. -/
+/-- The dagger Karoubi envelope of a C\*-category is idempotent complete. -/
 instance : IsIdempotentComplete (DaggerKaroubi C) :=
   (isIdempotentComplete_iff_of_equivalence (daggerKaroubiEquivalence C)).2 inferInstance
 
-/-- An idempotent complete C*-category has unitary splittings. In particular `toDaggerKaroubi C`
-is then an equivalence. -/
+/-- An idempotent complete C\*-category has unitary splittings. In particular
+{lean}`toDaggerKaroubi C` is then an equivalence. -/
 instance hasUnitarySplittings_of_isIdempotentComplete [IsIdempotentComplete C] :
     HasUnitarySplittings C :=
   isIdempotentComplete_iff.1 ‹_›
 
 variable (C) in
-/-- The embedding of a C*-category into its dagger Karoubi envelope is an equivalence exactly when
-the C*-category is idempotent complete. -/
+/-- The embedding of a C\*-category into its dagger Karoubi envelope is an equivalence exactly when
+the C\*-category is idempotent complete. -/
 theorem isEquivalence_toDaggerKaroubi_iff :
     (toDaggerKaroubi C).IsEquivalence ↔ IsIdempotentComplete C :=
   ⟨fun _ => (isIdempotentComplete_iff_of_equivalence (toDaggerKaroubi C).asEquivalence).2

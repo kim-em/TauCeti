@@ -10,23 +10,28 @@ public import TauCeti.Analysis.Semigroups.Group.Generator
 public import TauCeti.Analysis.Semigroups.Generator.ComplexLinear
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 public import Mathlib.Analysis.Calculus.Deriv.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of C⋆-algebra actions
 
 The generator of a point-norm continuous real action on a possibly nonunital C⋆-algebra
-is a closed, densely defined complex `LinearPMap`. Its domain is a nonunital star
+is a closed, densely defined complex {name}`LinearPMap`. Its domain is a nonunital star
 subalgebra, and the generator satisfies the Leibniz rule and commutes with star.
 The domain is invariant under the action, which commutes with the generator.
 
-Time is written as `Multiplicative ℝ` to use the existing `CStarAction` interface.
-The construction uses `StronglyContinuousGroup` and its forward semigroup's
-`complexGenerator` to connect the derivation with the existing unbounded-operator API.
-Domain membership is characterized by differentiability of the orbit at zero.
+Time is written as {lean}`Multiplicative ℝ` to use the existing
+{forward_lean (ns := TauCeti.CStarAction)}`CStarAction` interface. The construction uses
+{name}`TauCeti.Semigroups.StronglyContinuousGroup` and its forward semigroup's
+{name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.complexGenerator)}`complexGenerator`
+to connect the derivation with the existing unbounded-operator API. Domain membership is
+characterized by differentiability of the orbit at zero.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_,
 second edition, Section 5.3, for generators of one-parameter automorphism groups.
 -/
 

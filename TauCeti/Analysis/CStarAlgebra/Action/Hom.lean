@@ -9,6 +9,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Basic
 public import TauCeti.Analysis.CStarAlgebra.Quotient
 public import Mathlib.Dynamics.Flow
 
+set_option doc.verso true
+
 /-!
 # Equivariant homomorphisms and invariant C⋆-subalgebras
 
@@ -19,12 +21,12 @@ and their topological closures remain invariant.
 
 A closed invariant star subalgebra inherits the restricted point-norm continuous action, and its
 canonical inclusion into the ambient algebra is equivariant. Every equivariant homomorphism
-restricts in codomain onto its closed invariant range (`TauCeti.CStarAction.Hom.rangeRestrict`),
-with an equivariant inverse (`TauCeti.CStarAction.Hom.rangeRestrictInv`) when injective. These
-constructions are the coefficient-side input for functoriality and ideal exact sequences of
-crossed products.
+restricts in codomain onto its closed invariant range
+({forward}`TauCeti.CStarAction.Hom.rangeRestrict`), with an equivariant inverse
+({forward}`TauCeti.CStarAction.Hom.rangeRestrictInv`) when injective. These constructions are the
+coefficient-side input for functoriality and ideal exact sequences of crossed products.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section
@@ -314,8 +316,8 @@ variable {G A B : Type*} [Group G] [TopologicalSpace G]
   [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   {α : CStarAction G A} {β : CStarAction G B}
 
-/-- Restrict the codomain of an equivariant homomorphism `f : Hom α β` to its closed invariant
-`⋆`-subalgebra range. -/
+/-- Restrict the codomain of an equivariant homomorphism {lean}`f : Hom α β` to its closed invariant
+$`\star`-subalgebra range. -/
 def rangeRestrict (f : Hom α β) : Hom α (IsInvariant.range f).restrict where
   toNonUnitalStarAlgHom := f.toNonUnitalStarAlgHom.rangeRestrict
   map_action' g a := Subtype.ext <| by simp
@@ -338,8 +340,8 @@ theorem subtypeHom_comp_rangeRestrict (f : Hom α β) :
 theorem rangeRestrict_surjective (f : Hom α β) : Function.Surjective f.rangeRestrict :=
   f.toNonUnitalStarAlgHom.rangeRestrict_surjective
 
-/-- For an injective equivariant homomorphism `f : Hom α β`, the inverse `⋆`-isomorphism from its
-closed invariant range back to `A` is equivariant. -/
+/-- For an injective equivariant homomorphism {lean}`f : Hom α β`, the inverse $`\star`-isomorphism
+from its closed invariant range back to {lean}`A` is equivariant. -/
 def rangeRestrictInv (f : Hom α β) (hf : Function.Injective f) :
     Hom (IsInvariant.range f).restrict α where
   toNonUnitalStarAlgHom :=

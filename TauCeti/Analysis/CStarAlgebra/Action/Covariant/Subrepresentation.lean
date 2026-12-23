@@ -12,6 +12,8 @@ import TauCeti.Analysis.CStarAlgebra.Representation.Compression
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Small
 import TauCeti.Topology.Sequences.Small
 
+set_option doc.verso true
+
 /-!
 # Covariant subrepresentations and the size of their Hilbert spaces
 
@@ -35,7 +37,7 @@ covariant representations, see `ConvolutionAlgebra.norm_integratedStarAlgHom_le_
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2, for the reduction of the universal
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2, for the reduction of the universal
 norm to a set of cyclic covariant representations of bounded size.
 -/
 
@@ -53,8 +55,8 @@ variable {G A H K : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   {α : CStarAction G A} {P : CovariantRepresentation α H} {V : K →ₗᵢ[ℂ] H}
 
-/-- The covariant representation on `K` obtained by compressing `(π, U)` along a linear isometry
-`V : K → H` whose range is invariant under every `π(a)` and every `U_g`. -/
+/-- The covariant representation on {lean}`K` obtained by compressing $`(\pi, U)` along a linear
+isometry $`V : K \to H` whose range is invariant under every $`\pi(a)` and every $`U_g`. -/
 def restrict (hπ : ∀ a, Set.MapsTo (P.coefficient a) (Set.range V) (Set.range V))
     (hU : ∀ g, Set.MapsTo (P.group g) (Set.range V) (Set.range V)) :
     CovariantRepresentation α K where
@@ -116,8 +118,8 @@ theorem restrict_integratedOperator_apply [MeasurableSpace G] [OpensMeasurableSp
 universe u v w
 
 /-- Every vector of a covariant representation lies in the range of a linear isometry from a
-Hilbert space in the universe `max u v` whose range is invariant under the representation, where
-`G : Type u` and `A : Type v`. -/
+Hilbert space in the universe $`\max(u, v)` whose range is invariant under the representation, where
+{lean}`G : Type u` and {lean}`A : Type v`. -/
 theorem exists_isometry_mapsTo_mem_range {G : Type u} {A : Type v} {H : Type w} [Group G]
     [TopologicalSpace G] [NonUnitalCStarAlgebra A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {α : CStarAction G A}

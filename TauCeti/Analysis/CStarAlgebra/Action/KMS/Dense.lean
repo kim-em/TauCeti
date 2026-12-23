@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.KMS.Basic
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.CStarAlgebra.Action.GaussianSmearing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dense analytic criterion for KMS states
@@ -22,9 +25,9 @@ second coefficient gives uniformly Cauchy KMS functions. Their limit retains con
 holomorphy, boundedness, and both boundary values. This argument works for either sign of
 the inverse temperature, including zero, and for nonunital algebras.
 
-For nonzero inverse temperature `β`, any positive linear functional satisfying the analytic
+For nonzero inverse temperature $`\beta`, any positive linear functional satisfying the analytic
 β-KMS identity on entire elements is invariant under the action
-(`TauCeti.CStarAction.apply_action_of_analytic_kms`).
+({forward}`TauCeti.CStarAction.apply_action_of_analytic_kms`).
 
 The criterion follows Bratteli--Robinson, *Operator Algebras and Quantum Statistical
 Mechanics 2*, second edition, Section 5.3.
@@ -107,7 +110,7 @@ theorem exists_isKMSFunction_of_dense {s : Set A} (hs : Dense s)
 
 variable [PartialOrder A] [StarOrderedRing A] {ω : A →P[ℂ] ℂ}
 
-/-- **Dense analytic KMS criterion.** A state is β-KMS if and only if the analytic KMS
+/-- *Dense analytic KMS criterion.* A state is β-KMS if and only if the analytic KMS
 identity holds for pairs in a norm-dense invariant set of entire analytic elements.
 In particular, the set can be a norm-dense invariant star subalgebra. -/
 theorem isKMSState_iff_of_dense {s : Set A} (hs : Dense s)
@@ -144,14 +147,14 @@ theorem isKMSState_iff_forall_isEntireAnalytic :
         (mem_entireAnalytic.mp hb).apply (Multiplicative.toAdd t)))
     (fun b hb => mem_entireAnalytic.mp hb)
 
-/-- For the trivial action the β-KMS states are the tracial states, for every `β`. -/
+/-- For the trivial action the β-KMS states are the tracial states, for every {lean}`β`. -/
 theorem isKMSState_trivial_iff :
     (trivial : CStarAction _ A).IsKMSState β ω ↔
       ‖(ω : A →L[ℂ] ℂ)‖ = 1 ∧ ∀ a b, ω (a * b) = ω (b * a) := by
   simp [isKMSState_iff_forall_isEntireAnalytic, isEntireAnalytic_trivial]
 
-/-- For `β ≠ 0`, any positive linear functional on a C⋆-algebra satisfying the analytic β-KMS
-identity on entire analytic elements is invariant under `α`. -/
+/-- For $`\beta \ne 0`, any positive linear functional on a C⋆-algebra satisfying the analytic β-KMS
+identity on entire analytic elements is invariant under {lean}`α`. -/
 theorem apply_action_of_analytic_kms {φ : A →ₚ[ℂ] ℂ} (hβ : β ≠ 0)
     (hkms : ∀ a, α.IsEntireAnalytic a → ∀ b, α.IsEntireAnalytic b →
       φ (a * α.entireExtension b (β * I)) = φ (b * a))

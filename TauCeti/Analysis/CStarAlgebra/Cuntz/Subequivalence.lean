@@ -13,10 +13,12 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Cutdown
 import TauCeti.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Cuntz subequivalence
 
-For positive elements `a, b` of a C⋆-algebra `A`, `a` is **Cuntz subequivalent** to `b`,
+For positive elements `a, b` of a C⋆-algebra `A`, `a` is *Cuntz subequivalent* to `b`,
 `TauCeti.CuntzLE a b`, if there are `xₙ ∈ A` with `xₙ⋆ b xₙ → a` in norm (Rørdam, §4.1). The
 relation lives on the positive-element subtype `{a : A // 0 ≤ a}`; we define it as membership of
 `a` in the closure of `{x⋆ b x : x ∈ A}` and prove the sequential form
@@ -53,9 +55,9 @@ instance `1` and `2` are mutually subequivalent (`TauCeti.antisymmRel_cuntzLE_on
 
 ## References
 
-* Rørdam, Part I of Rørdam–Størmer, *Classification of Nuclear C*-Algebras. Entropy in Operator
-  Algebras*, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
-* E. Kirchberg and M. Rørdam, *Non-simple purely infinite C*-algebras*, Amer. J. Math. 122
+* Rørdam, Part I of Rørdam–Størmer, _Classification of Nuclear $`C^*`-Algebras. Entropy in
+  Operator Algebras_, Encyclopaedia of Mathematical Sciences 126, Springer, 2002, §4.1.
+* E. Kirchberg and M. Rørdam, _Non-simple purely infinite $`C^*`-algebras_, Amer. J. Math. 122
   (2000), 637–666, Lemma 2.2 and Proposition 2.6.
 -/
 
@@ -68,8 +70,8 @@ namespace TauCeti
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A]
 
-/-- **Cuntz subequivalence** `CuntzLE a b` of positive elements: `a` is a norm limit of elements
-`x⋆ b x` (Rørdam, §4.1). -/
+/-- *Cuntz subequivalence* {lean}`CuntzLE a b` of positive elements: {lean}`a` is a norm limit of
+elements $`x^\star b x` (Rørdam, §4.1). -/
 def CuntzLE (a b : {a : A // 0 ≤ a}) : Prop :=
   (a : A) ∈ closure (Set.range fun x : A ↦ star x * b * x)
 
@@ -77,8 +79,8 @@ theorem cuntzLE_def {a b : {a : A // 0 ≤ a}} :
     CuntzLE a b ↔ (a : A) ∈ closure (Set.range fun x : A ↦ star x * b * x) :=
   Iff.rfl
 
-/-- The sequential form of Cuntz subequivalence: `CuntzLE a b` iff `xₙ⋆ b xₙ → a` for some
-sequence. -/
+/-- The sequential form of Cuntz subequivalence: {lean}`CuntzLE a b` iff $`x_n^\star b x_n \to a`
+for some sequence. -/
 theorem cuntzLE_iff_exists_tendsto {a b : {a : A // 0 ≤ a}} :
     CuntzLE a b ↔ ∃ x : ℕ → A, Tendsto (fun n ↦ star (x n) * b * x n) atTop (𝓝 (a : A)) := by
   rw [cuntzLE_def, mem_closure_iff_seq_limit]
@@ -89,19 +91,19 @@ theorem cuntzLE_iff_exists_tendsto {a b : {a : A // 0 ≤ a}} :
   · rintro ⟨x, hx⟩
     exact ⟨_, fun n ↦ ⟨x n, rfl⟩, hx⟩
 
-/-- Only `0` is Cuntz subequivalent to `0`. -/
+/-- Only $`0` is Cuntz subequivalent to $`0`. -/
 @[simp]
 theorem cuntzLE_zero_right_iff {a : {a : A // 0 ≤ a}} :
     CuntzLE a ⟨0, le_rfl⟩ ↔ a = ⟨0, le_rfl⟩ := by
   simp [cuntzLE_def, Subtype.ext_iff]
 
-/-- The positive elements Cuntz subequivalent to a fixed `b` form a closed set. -/
+/-- The positive elements Cuntz subequivalent to a fixed {lean}`b` form a closed set. -/
 theorem isClosed_setOf_cuntzLE (b : {a : A // 0 ≤ a}) : IsClosed {a | CuntzLE a b} := by
   simp_rw [cuntzLE_def]
   exact isClosed_closure.preimage continuous_subtypeVal
 
-/-- A positive element approximated in norm by positive elements Cuntz subequivalent to `b` is
-Cuntz subequivalent to `b`. -/
+/-- A positive element approximated in norm by positive elements Cuntz subequivalent to {lean}`b` is
+Cuntz subequivalent to {lean}`b`. -/
 theorem cuntzLE_of_forall_exists_norm_sub_lt {a b : {a : A // 0 ≤ a}}
     (h : ∀ ε > 0, ∃ c, CuntzLE c b ∧ ‖(a : A) - c‖ < ε) : CuntzLE a b := by
   rw [cuntzLE_def, ← closure_closure, Metric.mem_closure_iff]
@@ -111,7 +113,8 @@ theorem cuntzLE_of_forall_exists_norm_sub_lt {a b : {a : A // 0 ≤ a}}
 
 variable [StarOrderedRing A] [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- For positive `b` and any `x`, the compression `x⋆ b x` is Cuntz subequivalent to `b`. -/
+/-- For positive {lean}`b` and any {lean}`x`, the compression $`x^\star b x` is Cuntz subequivalent
+to {lean}`b`. -/
 theorem cuntzLE_star_mul_mul (x : A) (b : {a : A // 0 ≤ a}) :
     CuntzLE ⟨star x * b * x, star_left_conjugate_nonneg b.property x⟩ b :=
   subset_closure ⟨x, rfl⟩
@@ -125,7 +128,7 @@ theorem CuntzLE.refl (a : {a : A // 0 ≤ a}) : CuntzLE a a := by
       simp only [he]
   exact mem_closure_of_tendsto this (.of_forall fun e ↦ ⟨e, rfl⟩)
 
-/-- If `b` is Cuntz subequivalent to `c`, so is every compression `x⋆ b x`. -/
+/-- If {lean}`b` is Cuntz subequivalent to {lean}`c`, so is every compression $`x^\star b x`. -/
 theorem CuntzLE.star_mul_mul {b c : {a : A // 0 ≤ a}} (h : CuntzLE b c) (x : A) :
     CuntzLE ⟨star x * b * x, star_left_conjugate_nonneg b.property x⟩ c := by
   have hcont : Continuous fun z : A ↦ star x * z * x := by fun_prop
@@ -158,14 +161,15 @@ theorem CuntzLE.map {F : Type*} [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B]
   rintro _ ⟨_, ⟨x, rfl⟩, rfl⟩
   exact ⟨φ x, by simp [map_star]⟩
 
-/-- `0` is Cuntz subequivalent to every positive element. -/
+/-- $`0` is Cuntz subequivalent to every positive element. -/
 @[simp]
 theorem cuntzLE_zero_left (b : {a : A // 0 ≤ a}) : CuntzLE ⟨0, le_rfl⟩ b := by
   convert cuntzLE_star_mul_mul 0 b
   simp
 
-/-- For `f ≥ 0` on the quasispectrum of `b` and vanishing near `0` there, `cfcₙ f b = x⋆ b x` for
-`x = cfcₙ (fun t ↦ √(f t / t)) b`. -/
+/-- For $`f \ge 0` on the quasispectrum of {lean}`b` and vanishing near $`0` there,
+$`\operatorname{cfc}_n(f, b) = x^\star b x` for
+$`x = \operatorname{cfc}_n(t \mapsto \sqrt{f(t) / t}, b)`. -/
 private theorem cuntzLE_cfcₙ_of_eventuallyEq_zero (b : {a : A // 0 ≤ a}) {f : ℝ → ℝ}
     (hfnn : ∀ t ∈ quasispectrum ℝ (b : A), 0 ≤ f t) (hf : ContinuousOn f (quasispectrum ℝ (b : A)))
     (hf0 : f =ᶠ[𝓝[quasispectrum ℝ (b : A)] 0] 0) :
@@ -187,9 +191,9 @@ private theorem cuntzLE_cfcₙ_of_eventuallyEq_zero (b : {a : A // 0 ≤ a}) {f 
   · simp [hg0, hf0.self_of_nhdsWithin (quasispectrum.zero_mem ℝ _)]
   · exact (Real.sqrt_div_mul_mul_sqrt_div (div_nonneg (hfnn t ht) htpos.le) htpos.ne').symm
 
-/-- **Functional calculus**: for positive `b` and a function `f` with `f 0 = 0`, continuous and
-nonnegative on the quasispectrum of `b`, the positive element `cfcₙ f b` is Cuntz subequivalent
-to `b`. -/
+/-- *Functional calculus*: for positive {lean}`b` and a function {lean}`f` with {lean}`f 0 = 0`,
+continuous and nonnegative on the quasispectrum of {lean}`b`, the positive element
+{lean}`cfcₙ f (b : A)` is Cuntz subequivalent to {lean}`b`. -/
 theorem cuntzLE_cfcₙ (b : {a : A // 0 ≤ a}) {f : ℝ → ℝ}
     (hfnn : ∀ t ∈ quasispectrum ℝ (b : A), 0 ≤ f t)
     (hf : ContinuousOn f (quasispectrum ℝ (b : A)) := by cfc_cont_tac)
@@ -207,21 +211,23 @@ theorem cuntzLE_cfcₙ (b : {a : A // 0 ≤ a}) {f : ℝ → ℝ}
   refine ⟨_, cuntzLE_cfcₙ_of_eventuallyEq_zero b (fun _ _ ↦ le_max_right _ _) hfδ hfδ0', ?_⟩
   exact (norm_cfcₙ_sub_cfcₙ_max_sub_zero_le hfnn (by positivity)).trans_lt (half_lt_self hδ)
 
-/-- **Cutdown**: for positive `a` and `ε ≥ 0`, the cutdown
-`(a - ε)₊ = cfcₙ (fun t ↦ max (t - ε) 0) a` is Cuntz subequivalent to `a`. -/
+/-- *Cutdown*: for positive {lean}`a` and $`\varepsilon \ge 0`, the cutdown
+$`(a - \varepsilon)_+ = \operatorname{cfc}_n(t \mapsto \max(t - \varepsilon, 0), a)` is Cuntz
+subequivalent to {lean}`a`. -/
 theorem cuntzLE_cfcₙ_max_sub_zero (a : {a : A // 0 ≤ a}) {ε : ℝ} (hε : 0 ≤ ε) :
     CuntzLE ⟨cfcₙ (fun t : ℝ ↦ max (t - ε) 0) (a : A), cfcₙ_nonneg fun _ _ ↦ le_max_right _ _⟩
       a :=
   cuntzLE_cfcₙ a (fun _ _ ↦ le_max_right _ _) (hf0 := max_eq_right (by linarith))
 
-/-- A nonnegative multiple `c • a` of a positive element `a` is Cuntz subequivalent to `a`. -/
+/-- A nonnegative multiple $`c \cdot a` of a positive element {lean}`a` is Cuntz subequivalent to
+{lean}`a`. -/
 theorem cuntzLE_smul (a : {a : A // 0 ≤ a}) {c : ℝ} (hc : 0 ≤ c) :
     CuntzLE ⟨c • (a : A), smul_nonneg hc a.property⟩ a := by
   convert cuntzLE_cfcₙ a (f := (c * ·)) (fun t ht ↦ mul_nonneg hc
     (NonnegSpectrumClass.nonneg_of_mem_quasispectrum a.property ht)) using 2
   exact (cfcₙ_const_mul_id c (a : A)).symm
 
-/-- A positive element `a` and its square `a * a` are mutually Cuntz subequivalent. -/
+/-- A positive element {lean}`a` and its square $`a \cdot a` are mutually Cuntz subequivalent. -/
 theorem antisymmRel_cuntzLE_mul_self (a : {a : A // 0 ≤ a}) :
     AntisymmRel CuntzLE ⟨(a : A) * a, a.property.isSelfAdjoint.mul_self_nonneg⟩ a := by
   refine ⟨?_, ?_⟩
@@ -232,7 +238,8 @@ theorem antisymmRel_cuntzLE_mul_self (a : {a : A // 0 ≤ a}) :
     rw [← CFC.sqrt_eq_real_sqrt _ a.property.isSelfAdjoint.mul_self_nonneg,
       CFC.sqrt_mul_self _ a.property]
 
-/-- For every `x`, the positive element `x⋆ x` is Cuntz subequivalent to `x x⋆`. -/
+/-- For every {lean}`x`, the positive element {lean}`star x * x` is Cuntz subequivalent to
+{lean}`x * star x`. -/
 theorem cuntzLE_star_mul_self_mul_star_self (x : A) :
     CuntzLE ⟨star x * x, star_mul_self_nonneg x⟩ ⟨x * star x, mul_star_self_nonneg x⟩ := by
   -- `x⋆ x ≼ (x⋆ x)² = x⋆ (x x⋆) x ≼ x x⋆`.
@@ -240,14 +247,17 @@ theorem cuntzLE_star_mul_self_mul_star_self (x : A) :
   convert cuntzLE_star_mul_mul x ⟨x * star x, mul_star_self_nonneg x⟩ using 2
   simp only [mul_assoc]
 
-/-- For every `x`, the positive elements `x⋆ x` and `x x⋆` are mutually Cuntz subequivalent. -/
+/-- For every {lean}`x`, the positive elements {lean}`star x * x` and {lean}`x * star x` are
+mutually Cuntz subequivalent.
+-/
 theorem antisymmRel_cuntzLE_star_mul_self_mul_star_self (x : A) :
     AntisymmRel CuntzLE (⟨star x * x, star_mul_self_nonneg x⟩ : {a : A // 0 ≤ a})
       ⟨x * star x, mul_star_self_nonneg x⟩ := by
   refine ⟨cuntzLE_star_mul_self_mul_star_self x, ?_⟩
   convert cuntzLE_star_mul_self_mul_star_self (star x) using 2 <;> simp
 
-/-- **Order implies subequivalence**: if `a ≤ b` then `a` is Cuntz subequivalent to `b`. -/
+/-- *Order implies subequivalence*: if $`a \le b` then {lean}`a` is Cuntz subequivalent to
+{lean}`b`. -/
 theorem CuntzLE.of_le {a b : {a : A // 0 ≤ a}} (h : a ≤ b) : CuntzLE a b := by
   refine cuntzLE_of_forall_exists_norm_sub_lt fun ε hε ↦ ?_
   -- For a ramp `μ` vanishing on `(-∞, ε / 8]` and equal to `1` on `[ε / 4, ∞)`, the element
@@ -290,8 +300,9 @@ theorem CuntzLE.of_le {a b : {a : A // 0 ≤ a}} (h : a ≤ b) : CuntzLE a b := 
   rw [hra]
   linarith
 
-/-- **Perturbation**: if `‖a - b‖ < ε`, the cutdown `(a - ε)₊` is Cuntz subequivalent to `b`.
-Kirchberg–Rørdam, Lemma 2.2, sharpen this to `(a - ε)₊ = d⋆ b d` for a contraction `d`. -/
+/-- *Perturbation*: if $`\|a - b\| < \varepsilon`, the cutdown $`(a - \varepsilon)_+` is Cuntz
+subequivalent to {lean}`b`. Kirchberg–Rørdam, Lemma 2.2, sharpen this to
+$`(a - \varepsilon)_+ = d^\star b d` for a contraction $`d`. -/
 theorem cuntzLE_cfcₙ_max_sub_zero_of_norm_sub_lt {a b : {a : A // 0 ≤ a}} {ε : ℝ}
     (h : ‖(a : A) - b‖ < ε) :
     CuntzLE ⟨cfcₙ (fun t : ℝ ↦ max (t - ε) 0) (a : A), cfcₙ_nonneg fun _ _ ↦ le_max_right _ _⟩
@@ -339,7 +350,8 @@ theorem cuntzLE_cfcₙ_max_sub_zero_of_norm_sub_lt {a b : {a : A // 0 ≤ a}} {�
   · convert cuntzLE_star_mul_mul x b using 2
     rw [hx.star_eq]
 
-/-- `a` is Cuntz subequivalent to `b` exactly when every cutdown `(a - ε)₊`, `ε > 0`, is. -/
+/-- {lean}`a` is Cuntz subequivalent to {lean}`b` exactly when every cutdown $`(a - \varepsilon)_+`,
+$`\varepsilon > 0`, is. -/
 theorem cuntzLE_iff_forall_cfcₙ_max_sub_zero {a b : {a : A // 0 ≤ a}} :
     CuntzLE a b ↔ ∀ ε > 0, CuntzLE
       ⟨cfcₙ (fun t : ℝ ↦ max (t - ε) 0) (a : A), cfcₙ_nonneg fun _ _ ↦ le_max_right _ _⟩ b := by
@@ -347,8 +359,9 @@ theorem cuntzLE_iff_forall_cfcₙ_max_sub_zero {a b : {a : A // 0 ≤ a}} :
     cuntzLE_of_forall_exists_norm_sub_lt fun ε hε ↦ ⟨_, h (ε / 2) (by positivity), ?_⟩⟩
   exact (norm_sub_cfcₙ_max_sub_zero_le a.property (by positivity)).trans_lt (half_lt_self hε)
 
-/-- If `a` is Cuntz subequivalent to `b`, then for every `ε > 0` some `δ > 0` has
-`(a - ε)₊` Cuntz subequivalent to `(b - δ)₊` (Kirchberg–Rørdam, Proposition 2.6). -/
+/-- If {lean}`a` is Cuntz subequivalent to {lean}`b`, then for every $`\varepsilon > 0` some
+$`\delta > 0` has $`(a - \varepsilon)_+` Cuntz subequivalent to $`(b - \delta)_+` (Kirchberg–Rørdam,
+Proposition 2.6). -/
 theorem CuntzLE.exists_cfcₙ_max_sub_zero {a b : {a : A // 0 ≤ a}} (h : CuntzLE a b) {ε : ℝ}
     (hε : 0 < ε) : ∃ δ > 0, CuntzLE
       ⟨cfcₙ (fun t : ℝ ↦ max (t - ε) 0) (a : A), cfcₙ_nonneg fun _ _ ↦ le_max_right _ _⟩
@@ -380,8 +393,9 @@ theorem CuntzLE.exists_cfcₙ_max_sub_zero {a b : {a : A // 0 ≤ a}} (h : Cuntz
     _ < ε / 2 + ε / 2 := add_lt_add_of_lt_of_le hx (hbδ.trans hδε.le)
     _ = ε := add_halves ε
 
-/-- `a` is Cuntz subequivalent to `b` exactly when for every `ε > 0` some `δ > 0` has
-`(a - ε)₊` Cuntz subequivalent to `(b - δ)₊` (Kirchberg–Rørdam, Proposition 2.6). -/
+/-- {lean}`a` is Cuntz subequivalent to {lean}`b` exactly when for every $`\varepsilon > 0` some
+$`\delta > 0` has $`(a - \varepsilon)_+` Cuntz subequivalent to $`(b - \delta)_+` (Kirchberg–Rørdam,
+Proposition 2.6). -/
 theorem cuntzLE_iff_forall_exists_cfcₙ_max_sub_zero {a b : {a : A // 0 ≤ a}} :
     CuntzLE a b ↔ ∀ ε > 0, ∃ δ > 0, CuntzLE
       ⟨cfcₙ (fun t : ℝ ↦ max (t - ε) 0) (a : A), cfcₙ_nonneg fun _ _ ↦ le_max_right _ _⟩
@@ -391,8 +405,8 @@ theorem cuntzLE_iff_forall_exists_cfcₙ_max_sub_zero {a b : {a : A // 0 ≤ a}}
   obtain ⟨δ, hδ, hab⟩ := h ε hε
   exact hab.trans (cuntzLE_cfcₙ_max_sub_zero b hδ.le)
 
-/-- In `ℂ`, a positive scalar `a` is Cuntz subequivalent to a positive scalar `b` exactly when
-`b ≠ 0` or `a = 0`. -/
+/-- In $`\mathbb{C}`, a positive scalar {lean}`a` is Cuntz subequivalent to a positive scalar
+{lean}`b` exactly when $`b \ne 0` or $`a = 0`. -/
 theorem cuntzLE_complex_iff {a b : {z : ℂ // 0 ≤ z}} :
     CuntzLE a b ↔ (b : ℂ) ≠ 0 ∨ a = ⟨0, le_rfl⟩ := by
   rcases eq_or_ne (b : ℂ) 0 with hb | hb
@@ -406,12 +420,12 @@ theorem cuntzLE_complex_iff {a b : {z : ℂ // 0 ≤ z}} :
   rw [← hra, ← hsb]
   simpa using congrArg Complex.ofReal (Real.sqrt_div_mul_mul_sqrt_div (div_nonneg hr hs) hs0).symm
 
-/-- In `ℂ`, any two nonzero positive scalars are mutually Cuntz subequivalent. -/
+/-- In $`\mathbb{C}`, any two nonzero positive scalars are mutually Cuntz subequivalent. -/
 theorem antisymmRel_cuntzLE_complex {a b : {z : ℂ // 0 ≤ z}} (ha : (a : ℂ) ≠ 0)
     (hb : (b : ℂ) ≠ 0) : AntisymmRel CuntzLE a b :=
   ⟨cuntzLE_complex_iff.mpr (.inl hb), cuntzLE_complex_iff.mpr (.inl ha)⟩
 
-/-- In `ℂ`, the positive scalars `1` and `2` are mutually Cuntz subequivalent, so mutual
+/-- In $`\mathbb{C}`, the positive scalars $`1` and $`2` are mutually Cuntz subequivalent, so mutual
 subequivalence is coarser than equality. -/
 theorem antisymmRel_cuntzLE_one_two :
     AntisymmRel CuntzLE (⟨1, zero_le_one⟩ : {z : ℂ // 0 ≤ z}) ⟨2, zero_le_two⟩ :=

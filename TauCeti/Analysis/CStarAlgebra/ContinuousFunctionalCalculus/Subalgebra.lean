@@ -7,47 +7,52 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous functional calculus of a closed star subalgebra
 
-Let `B` be a Banach `⋆`-algebra over `𝕜 = ℝ` or `ℂ` carrying a continuous functional calculus
-for the elements satisfying a predicate `q`, and let `S` be a closed star subalgebra of `B`.
-Mathlib's `cfc_mem` says that `cfc f x` lies in `S` whenever `x` does. This file draws the two
-consequences of that fact.
+Let $`B` be a Banach $`\star`-algebra over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` carrying a
+continuous functional calculus for the elements satisfying a predicate $`q`, and let $`S` be a
+closed star subalgebra of $`B`. Mathlib's {name}`cfc_mem` says that $`\operatorname{cfc}(f, x)` lies
+in $`S` whenever $`x` does. This file draws the two consequences of that fact.
 
-* **Spectral permanence.** For `x ∈ S` with `q x`, the spectrum of `x` in `S` equals its
-  spectrum in `B` (`StarSubalgebra.spectrum_eq_of_predicate`): if `r - x` is invertible in `B`,
-  its inverse is `cfc (fun t ↦ (r - t)⁻¹) x`, which lies in `S`. This needs no norm on `B`.
-* **The calculus restricts.** `S` carries a continuous functional calculus for the elements
-  satisfying `q` in `B` (`StarSubalgebra.continuousFunctionalCalculus`), computed by the
-  calculus of `B` (`StarSubalgebra.coe_cfc`).
+* *Spectral permanence.* For $`x \in S` with $`q(x)`, the spectrum of $`x` in $`S` equals its
+  spectrum in $`B` ({forward}`StarSubalgebra.spectrum_eq_of_predicate`): if $`r - x` is invertible
+  in $`B`, its inverse is $`\operatorname{cfc}(t \mapsto (r - t)^{-1}, x)`, which lies in $`S`. This
+  needs no norm on $`B`.
+* *The calculus restricts.* $`S` carries a continuous functional calculus for the elements
+  satisfying $`q` in $`B` ({forward}`StarSubalgebra.continuousFunctionalCalculus`), computed by the
+  calculus of $`B` ({forward}`StarSubalgebra.coe_cfc`).
 
 Transferring the second statement along a star algebra isomorphism onto the range gives the form
-used in practice: a unital `⋆`-homomorphism `φ : A →⋆ₐ[𝕜] B` that is a closed embedding pulls the
-continuous functional calculus of `B` back to `A`
-(`StarAlgHom.continuousFunctionalCalculus_of_isClosedEmbedding`), and then commutes with it
-(`StarAlgHom.map_cfc`). The motivating instance is a real `C⋆`-algebra embedded isometrically in
-a complex one, such as the bounded operators on a real Hilbert space inside the bounded operators
-on its complexification: the self-adjoint elements of the real algebra acquire a real continuous
-functional calculus, which Mathlib constructs only for complex `C⋆`-algebras.
+used in practice: a unital $`\star`-homomorphism $`\varphi` from $`A` to $`B` over $`\mathbb{k}`
+that is a closed embedding pulls the continuous functional calculus of $`B` back to $`A`
+({forward}`StarAlgHom.continuousFunctionalCalculus_of_isClosedEmbedding`), and then commutes with it
+({name}`StarAlgHom.map_cfc`). The motivating instance is a real $`C^\star`-algebra embedded
+isometrically in a complex one, such as the bounded operators on a real Hilbert space inside the
+bounded operators on its complexification: the self-adjoint elements of the real algebra acquire a
+real continuous functional calculus, which Mathlib constructs only for complex $`C^\star`-algebras.
 
-Mathlib's `StarSubalgebra.spectrum_eq` is the analogous spectral permanence statement for closed
-complex star subalgebras of a complex `C⋆`-algebra, where it holds for every element. Here only the
-calculus of `B` is used, so the statement covers real subalgebras, but it is restricted to the
-elements on which that calculus is defined.
+Mathlib's {name (scope := "Mathlib.Analysis.CStarAlgebra.Spectrum")}`StarSubalgebra.spectrum_eq` is
+the analogous spectral permanence statement for closed complex star subalgebras of a complex
+$`C^\star`-algebra, where it holds for every element. Here only the calculus of $`B` is used, so the
+statement covers real subalgebras, but it is restricted to the elements on which that calculus is
+defined.
 
 ## Main declarations
 
-* `StarSubalgebra.spectrum_eq_of_predicate`: spectral permanence for the elements of a closed star
-  subalgebra satisfying the predicate of the calculus.
-* `StarSubalgebra.continuousFunctionalCalculus`: a closed star subalgebra inherits the continuous
-  functional calculus.
-* `StarSubalgebra.coe_cfc`: the inherited calculus is computed in the ambient algebra.
-* `StarAlgHom.spectrum_apply_eq_of_injective_of_isClosed_range`: spectral permanence along an
-  injective `⋆`-homomorphism with closed range.
-* `StarAlgHom.continuousFunctionalCalculus_of_isClosedEmbedding`: a closed embedding of
-  `⋆`-algebras pulls the continuous functional calculus back.
+* {forward}`StarSubalgebra.spectrum_eq_of_predicate`: spectral permanence for the elements of a
+  closed star subalgebra satisfying the predicate of the calculus.
+* {forward}`StarSubalgebra.continuousFunctionalCalculus`: a closed star subalgebra inherits the
+  continuous functional calculus.
+* {forward}`StarSubalgebra.coe_cfc`: the inherited calculus is computed in the ambient algebra.
+* {forward}`StarAlgHom.spectrum_apply_eq_of_injective_of_isClosed_range`: spectral permanence along
+  an injective $`\star`-homomorphism with closed range.
+* {forward}`StarAlgHom.continuousFunctionalCalculus_of_isClosedEmbedding`: a closed embedding of
+  $`\star`-algebras pulls the continuous functional calculus back.
 -/
 
 public section
@@ -62,9 +67,9 @@ variable {𝕜 B : Type*} {q : B → Prop} [RCLike 𝕜] [Ring B] [StarRing B] [
 
 namespace StarSubalgebra
 
-/-- **Spectral permanence** for a closed star subalgebra `S`: an element `x ∈ S` on which the
-continuous functional calculus of the ambient algebra is defined has the same spectrum in `S` as
-in the ambient algebra. -/
+/-- *Spectral permanence* for a closed star subalgebra {lean}`S`: an element $`x \in S` on which the
+continuous functional calculus of the ambient algebra is defined has the same spectrum in {lean}`S`
+as in the ambient algebra. -/
 theorem spectrum_eq_of_predicate (S : StarSubalgebra 𝕜 B) [IsClosed (S : Set B)] {x : S}
     (hx : q x) : spectrum 𝕜 x = spectrum 𝕜 (x : B) := by
   refine (Set.Subset.antisymm (spectrum.subset_subalgebra x) fun r hr ↦ ?_).symm
@@ -84,9 +89,10 @@ end StarSubalgebra
 
 variable {A : Type*} [Ring A] [StarRing A] [Algebra 𝕜 A]
 
-/-- **Spectral permanence** along an injective unital `⋆`-homomorphism `φ` with closed range: if
-the continuous functional calculus of `B` is defined at `φ a`, then `φ a` has the same spectrum
-as `a`. No topology on the domain of `φ` is involved. -/
+/-- *Spectral permanence* along an injective unital $`\star`-homomorphism {lean}`φ` with closed
+range: if the continuous functional calculus of {lean}`B` is defined at {lean}`φ a`, then
+{lean}`φ a` has the same spectrum as {lean}`a`. No topology on the domain of {lean}`φ` is involved.
+-/
 theorem StarAlgHom.spectrum_apply_eq_of_injective_of_isClosed_range (φ : A →⋆ₐ[𝕜] B)
     (hφ : Function.Injective φ) (hφr : IsClosed (Set.range φ)) {a : A} (ha : q (φ a)) :
     spectrum 𝕜 (φ a) = spectrum 𝕜 a := by
@@ -108,9 +114,9 @@ namespace StarSubalgebra
 
 variable (S : StarSubalgebra 𝕜 B) [hS : IsClosed (S : Set B)]
 
-/-- A closed star subalgebra `S` inherits the continuous functional calculus of the ambient
-algebra, for the elements satisfying the same predicate there: the calculus of `x ∈ S` is the
-ambient calculus of `x`, which takes values in `S` by `cfc_mem`. -/
+/-- A closed star subalgebra {lean}`S` inherits the continuous functional calculus of the ambient
+algebra, for the elements satisfying the same predicate there: the calculus of $`x \in S` is the
+ambient calculus of $`x`, which takes values in {lean}`S` by {name}`cfc_mem`. -/
 theorem continuousFunctionalCalculus : ContinuousFunctionalCalculus 𝕜 S (fun x ↦ q x) where
   predicate_zero := by simpa using ContinuousFunctionalCalculus.predicate_zero (R := 𝕜) (A := B)
   compactSpace_spectrum x := by
@@ -159,10 +165,10 @@ theorem coe_cfc (f : 𝕜 → 𝕜) (x : S) :
 
 end StarSubalgebra
 
-/-- A unital `⋆`-homomorphism `φ : A →⋆ₐ[𝕜] B` which is a closed embedding pulls the continuous
-functional calculus of `B` back to `A`, for elements `a` such that `φ a` satisfies the predicate
-of the calculus of `B`. The calculus of `A` is then intertwined with that of `B` by
-`StarAlgHom.map_cfc`. -/
+/-- A unital $`\star`-homomorphism {lean}`φ : A →⋆ₐ[𝕜] B` which is a closed embedding pulls the
+continuous functional calculus of {lean}`B` back to {lean}`A`, for elements $`a` such that
+$`\varphi a` satisfies the predicate of the calculus of {lean}`B`. The calculus of {lean}`A` is then
+intertwined with that of {lean}`B` by {name}`StarAlgHom.map_cfc`. -/
 theorem StarAlgHom.continuousFunctionalCalculus_of_isClosedEmbedding (φ : A →⋆ₐ[𝕜] B)
     (hφ : IsClosedEmbedding φ) (hpq : ∀ a, p a ↔ q (φ a)) : ContinuousFunctionalCalculus 𝕜 A p :=
   have : IsClosed (φ.range : Set B) := hφ.isClosed_range

@@ -11,22 +11,27 @@ public import TauCeti.Analysis.CStarAlgebra.Representation.Nondegenerate
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
 import Mathlib.Analysis.InnerProductSpace.StarOrder
 import TauCeti.Analysis.CStarAlgebra.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy and faithfulness of GNS representations
 
 The GNS representation of every positive functional on a possibly nonunital C⋆-algebra is
-nondegenerate, and its multiplier extension acts on classes `[b]` as `[m.fst b]`
-(`PositiveLinearMap.multiplierExtension_gnsNonUnitalStarAlgHom_toGNS`). Its closed C⋆-subalgebra
-image `f.gnsNonUnitalStarAlgHom.range` inherits `StarOrderedRing` from `f.GNS →L[ℂ] f.GNS`
-(`PositiveLinearMap.instStarOrderedRingRangeGNSNonUnitalStarAlgHom`), so positive functionals can
-be considered directly on the GNS range. Conversely, every element
-in the kernel of the GNS representation lies in the null space `{a | f (a⋆a) = 0}`
-(`PositiveLinearMap.map_star_mul_self_eq_zero_of_gnsNonUnitalStarAlgHom_eq_zero`). If the
-functional is faithful, in the sense that `f (a⋆a) = 0` forces `a = 0`, its GNS representation is
-injective (`PositiveLinearMap.gnsNonUnitalStarAlgHom_injective`). These results allow faithful
-positive functionals to produce faithful nondegenerate representations without assuming a unit or a
-canonical cyclic vector.
+nondegenerate, and its multiplier extension acts on classes $`[b]` as $`[\operatorname{fst}(m)(b)]`
+({forward}`PositiveLinearMap.multiplierExtension_gnsNonUnitalStarAlgHom_toGNS`). Its closed
+C⋆-subalgebra image the {name}`NonUnitalStarAlgHom.range` of
+{name}`PositiveLinearMap.gnsNonUnitalStarAlgHom` of $`f` inherits {name}`StarOrderedRing` from the
+algebra of continuous $`\mathbb{C}`-linear operators on {name}`PositiveLinearMap.GNS` of $`f`
+({forward}`PositiveLinearMap.instStarOrderedRingRangeGNSNonUnitalStarAlgHom`), so positive
+functionals can be considered directly on the GNS range. Conversely, every element in the kernel of
+the GNS representation lies in the null space $`\{a \mid f(a^\star a) = 0\}`
+({forward}`PositiveLinearMap.map_star_mul_self_eq_zero_of_gnsNonUnitalStarAlgHom_eq_zero`). If the
+functional is faithful, in the sense that $`f(a^\star a) = 0` forces $`a = 0`, its GNS
+representation is injective ({forward}`PositiveLinearMap.gnsNonUnitalStarAlgHom_injective`). These
+results allow faithful positive functionals to produce faithful nondegenerate representations
+without assuming a unit or a canonical cyclic vector.
 
 The zero functional is included: its GNS Hilbert space is zero and the representation is
 still nondegenerate. Faithfulness is sufficient, not necessary, for injectivity of the GNS
@@ -34,7 +39,7 @@ representation.
 
 ## References
 
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §3.3.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §3.3.
 -/
 
 public section
@@ -61,7 +66,8 @@ theorem isNondegenerate_gnsNonUnitalStarAlgHom (f : A →ₚ[ℂ] ℂ) :
   exact .of_forall fun e => Submodule.subset_span <|
     Set.mem_iUnion.mpr ⟨e, f.toGNS a, by simp⟩
 
-/-- The multiplier extension of the GNS representation sends `f.toGNS b` to `f.toGNS (m.fst b)`. -/
+/-- The multiplier extension of the GNS representation sends {lean}`f.toGNS b` to
+{lean}`f.toGNS (m.fst b)`. -/
 theorem multiplierExtension_gnsNonUnitalStarAlgHom_toGNS (f : A →ₚ[ℂ] ℂ) (m : 𝓜(ℂ, A)) (b : A) :
     f.gnsNonUnitalStarAlgHom.multiplierExtension f.isNondegenerate_gnsNonUnitalStarAlgHom m
       (f.toGNS b) = f.toGNS (m.fst b) := by
@@ -73,8 +79,8 @@ theorem multiplierExtension_gnsNonUnitalStarAlgHom_toGNS (f : A →ₚ[ℂ] ℂ)
     (((hcont.tendsto b).comp (hl.tendsto_mul_right b)).congr fun e => by
       simp [DoubleCentralizer.fst_mul])
 
-/-- On representatives `f.toPreGNS b`, the multiplier extension of the GNS representation acts as
-`f.toPreGNS (m.fst b)`. -/
+/-- On representatives {lean}`f.toPreGNS b`, the multiplier extension of the GNS representation acts
+as {lean}`f.toPreGNS (m.fst b)`. -/
 @[simp]
 theorem multiplierExtension_gnsNonUnitalStarAlgHom_apply_coe (f : A →ₚ[ℂ] ℂ) (m : 𝓜(ℂ, A))
     (b : A) :
@@ -82,8 +88,8 @@ theorem multiplierExtension_gnsNonUnitalStarAlgHom_apply_coe (f : A →ₚ[ℂ] 
       (f.toPreGNS b : f.GNS) = (f.toPreGNS (m.fst b) : f.GNS) := by
   simpa only [toGNS_apply] using f.multiplierExtension_gnsNonUnitalStarAlgHom_toGNS m b
 
-/-- If the GNS operator of `a` vanishes, then `f (star a * a) = 0`. No unit or traciality is
-required. -/
+/-- If the GNS operator of {lean}`a` vanishes, then {lean}`f (star a * a) = 0`. No unit or
+traciality is required. -/
 theorem map_star_mul_self_eq_zero_of_gnsNonUnitalStarAlgHom_eq_zero (f : A →ₚ[ℂ] ℂ) {a : A}
     (ha : f.gnsNonUnitalStarAlgHom a = 0) : f (star a * a) = 0 := by
   -- Along an increasing approximate unit `e`, `f.toGNS (a * e) = π_f a (f.toGNS e) = 0` tends to
@@ -108,8 +114,8 @@ theorem gnsNonUnitalStarAlgHom_injective (f : A →ₚ[ℂ] ℂ)
   have hmul : a * star a = 0 := hclass (by simpa using hzero)
   exact mul_star_self_eq_zero.mp hmul
 
-/-- The closed C⋆-subalgebra image `f.gnsNonUnitalStarAlgHom.range` inherits `StarOrderedRing` from
-`f.GNS →L[ℂ] f.GNS`. -/
+/-- The closed C⋆-subalgebra image {lean}`f.gnsNonUnitalStarAlgHom.range` inherits
+{name}`StarOrderedRing` from {lean}`f.GNS →L[ℂ] f.GNS`. -/
 instance instStarOrderedRingRangeGNSNonUnitalStarAlgHom (f : A →ₚ[ℂ] ℂ) :
     StarOrderedRing f.gnsNonUnitalStarAlgHom.range :=
   Subtype.starOrderedRing (𝕜 := ℂ) f.gnsNonUnitalStarAlgHom.range

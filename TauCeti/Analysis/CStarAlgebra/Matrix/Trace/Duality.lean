@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.LinearAlgebra.Matrix.Trace.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trace duality on `CStarMatrix`
+# Trace duality on {name}`CStarMatrix`
 
-This file proves linear trace duality on `CStarMatrix`
-(`CStarMatrix.existsUnique_trace_mul_eq` and `CStarMatrix.existsUnique_sum_trace_mul_eq`),
-records that taking both adjoints conjugates the trace pairing (`CStarMatrix.trace_star_mul_star`:
-`tr(x⋆ * y⋆) = (tr(x * y))⋆`), and deduces adjoint invariance of the trace-pairing norm
-(`CStarMatrix.norm_sum_trace_star_mul_star`).
+This file proves linear trace duality on {name}`CStarMatrix`
+({forward}`CStarMatrix.existsUnique_trace_mul_eq` and
+{forward}`CStarMatrix.existsUnique_sum_trace_mul_eq`), records that taking both adjoints conjugates
+the trace pairing ({forward}`CStarMatrix.trace_star_mul_star`:
+$`\operatorname{tr}(x^\star \cdot y^\star) = (\operatorname{tr}(x \cdot y))^\star`), and deduces
+adjoint invariance of the trace-pairing norm ({forward}`CStarMatrix.norm_sum_trace_star_mul_star`).
 -/
 
 public section
@@ -24,8 +28,8 @@ namespace CStarMatrix
 
 section TraceDuality
 
-/-- **Trace duality on `CStarMatrix`.** Every linear functional on `CStarMatrix n n R` is
-`M ↦ tr(ρ * M)` for a unique `ρ : CStarMatrix n n R`. -/
+/-- *Trace duality on {name}`CStarMatrix`.* Every linear functional on {lean}`CStarMatrix n n R` is
+$`M \mapsto tr(\rho \cdot M)` for a unique $`\rho` in {lean}`CStarMatrix n n R`. -/
 theorem existsUnique_trace_mul_eq {n R : Type*} [Fintype n] [CommSemiring R]
     (φ : CStarMatrix n n R →ₗ[R] R) :
     ∃! ρ : CStarMatrix n n R, ∀ M, φ M = Matrix.trace (ofMatrix.symm (ρ * M)) := by
@@ -35,8 +39,9 @@ theorem existsUnique_trace_mul_eq {n R : Type*} [Fintype n] [CommSemiring R]
       rw [Equiv.symm_apply_apply]
       exact huniq (ofMatrix.symm ρ') fun M => by simpa [ofMatrix_symm_mul] using hρ' (ofMatrix M)⟩
 
-/-- **Trace duality on finite families of `CStarMatrix`.** Every linear functional on
-`ι → CStarMatrix n n R` is `b ↦ ∑ k, tr(x k * b k)` for a unique family `x`. -/
+/-- *Trace duality on finite families of {name}`CStarMatrix`.* Every linear functional on
+{lean}`ι → CStarMatrix n n R` is $`b \mapsto \sum_k tr(x(k) \cdot b(k))` for a unique family $`x`.
+-/
 theorem existsUnique_sum_trace_mul_eq {ι n R : Type*} [Fintype ι] [Fintype n] [CommSemiring R]
     (φ : (ι → CStarMatrix n n R) →ₗ[R] R) :
     ∃! x : ι → CStarMatrix n n R, ∀ b, φ b = ∑ k, Matrix.trace (ofMatrix.symm (x k * b k)) := by
@@ -51,7 +56,9 @@ theorem existsUnique_sum_trace_mul_eq {ι n R : Type*} [Fintype ι] [Fintype n] 
       (fun hk => absurd (Finset.mem_univ k) hk)] at h
     simpa [emb] using h
 
-/-- For a commutative star-semiring `A`, `tr(x⋆ * y⋆) = (tr(x * y))⋆` on `CStarMatrix n n A`. -/
+/-- For a commutative star-semiring {lean}`A`,
+$`\operatorname{tr}(x^\star \cdot y^\star) = (\operatorname{tr}(x \cdot y))^\star` on
+{lean}`CStarMatrix n n A`. -/
 theorem trace_star_mul_star {n A : Type*} [Fintype n] [CommSemiring A] [StarRing A]
     (x y : CStarMatrix n n A) :
     Matrix.trace (ofMatrix.symm (star x * star y)) =
@@ -59,7 +66,8 @@ theorem trace_star_mul_star {n A : Type*} [Fintype n] [CommSemiring A] [StarRing
   rw [ofMatrix_symm_mul, ofMatrix_symm_star, ofMatrix_symm_star, ← Matrix.conjTranspose_mul,
     Matrix.trace_conjTranspose, Matrix.trace_mul_comm, ofMatrix_symm_mul]
 
-/-- Adjoint invariance of the trace-pairing norm for finite families in `CStarMatrix n n A`. -/
+/-- Adjoint invariance of the trace-pairing norm for finite families in {lean}`CStarMatrix n n A`.
+-/
 theorem norm_sum_trace_star_mul_star {ι n A : Type*} [Fintype ι] [Fintype n] [NormedCommRing A]
     [StarRing A] [NormedStarGroup A] (x y : ι → CStarMatrix n n A) :
     ‖∑ k, Matrix.trace (ofMatrix.symm (star (x k) * star (y k)))‖ =

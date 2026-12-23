@@ -11,16 +11,19 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.CStarAlgebra.GNS.Basic
 import TauCeti.Analysis.CStarAlgebra.GNS.Nondegenerate
 import TauCeti.Analysis.CStarAlgebra.State.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional C⋆-algebras embed in matrix algebras
 
-A finite-dimensional unital C⋆-algebra `A` is separable, so it has a faithful positive functional
-(`TauCeti.CStarAlgebra.exists_faithful_positiveLinearMap`). Its GNS representation is injective
-(`PositiveLinearMap.gnsNonUnitalStarAlgHom_injective`) and acts on a finite-dimensional Hilbert
-space (`PositiveLinearMap.toGNS_bijective_of_finiteDimensional`), whose operators an orthonormal
-basis identifies with a matrix algebra. So `A` embeds unitally in some `M_d(ℂ)`
-(`TauCeti.CStarAlgebra.exists_injective_starAlgHom_cstarMatrix`).
+A finite-dimensional unital C⋆-algebra $`A` is separable, so it has a faithful positive functional
+({name}`TauCeti.CStarAlgebra.exists_faithful_positiveLinearMap`). Its GNS representation is
+injective ({name}`PositiveLinearMap.gnsNonUnitalStarAlgHom_injective`) and acts on a
+finite-dimensional Hilbert space ({name}`PositiveLinearMap.toGNS_bijective_of_finiteDimensional`),
+whose operators an orthonormal basis identifies with a matrix algebra. So $`A` embeds unitally in
+some $`M_d(\mathbb{C})` ({forward}`TauCeti.CStarAlgebra.exists_injective_starAlgHom_cstarMatrix`).
 -/
 
 public section
@@ -29,7 +32,7 @@ namespace TauCeti.CStarAlgebra
 
 variable {A : Type*} [CStarAlgebra A] [FiniteDimensional ℂ A]
 
-/-- **A finite-dimensional unital C⋆-algebra embeds unitally in a matrix algebra.** -/
+/-- *A finite-dimensional unital C⋆-algebra embeds unitally in a matrix algebra.* -/
 theorem exists_injective_starAlgHom_cstarMatrix :
     ∃ (d : ℕ) (π : A →⋆ₐ[ℂ] CStarMatrix (Fin d) (Fin d) ℂ), Function.Injective π := by
   let := _root_.CStarAlgebra.spectralOrder A

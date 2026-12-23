@@ -8,16 +8,20 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Product
 import TauCeti.Analysis.Normed.Ring.ApproximateUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate units of the minimal tensor product
 
-Along approximate units `d` of `A` and `f` of `B`, the elementary tensors `d ⊗ f` form a right
-approximate unit of `MinTensorProduct A B`: `y (d ⊗ f) → y` for every `y`
-(`TauCeti.MinTensorProduct.tendsto_mul_of_tmul_approximateUnit`). On an elementary tensor
-`a ⊗ b` this is `(a d) ⊗ (b f) → a ⊗ b`; it extends to the dense image of `A ⊗[ℂ] B` by
-additivity, and to all of `MinTensorProduct A B` because `‖d ⊗ f‖ = ‖d‖ ‖f‖` is eventually at
-most `1` (`TauCeti.tendsto_mul_of_mem_closure`).
+Along approximate units $`d` of $`A` and $`f` of $`B`, the elementary tensors $`d \otimes f` form a
+right approximate unit of $`\operatorname{MinTensorProduct}(A, B)`: $`y (d \otimes f) \to y` for every $`y`
+({forward}`TauCeti.MinTensorProduct.tendsto_mul_of_tmul_approximateUnit`). On an elementary tensor
+$`a \otimes b` this is $`(a d) \otimes (b f) \to a \otimes b`; it extends to the dense image of
+$`A \otimes_{\mathbb{C}} B` by additivity, and to all of $`\operatorname{MinTensorProduct}(A, B)` because
+$`\|d \otimes f\| = \|d\| \|f\|` is eventually at most $`1`
+({name}`TauCeti.tendsto_mul_of_mem_closure`).
 -/
 
 public section
@@ -31,8 +35,8 @@ open _root_.CStarAlgebra (approximateUnit increasingApproximateUnit)
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- Along approximate units `d` of `A` and `f` of `B`, `y (d ⊗ f) → y` for every
-`y ∈ MinTensorProduct A B`. -/
+/-- Along approximate units $`d` of {lean}`A` and $`f` of {lean}`B`, $`y (d \otimes f) \to y` for
+every {lean}`y` in {lean}`MinTensorProduct A B`. -/
 theorem tendsto_mul_of_tmul_approximateUnit [PartialOrder A] [StarOrderedRing A] [PartialOrder B]
     [StarOrderedRing B] (y : MinTensorProduct A B) :
     Tendsto (fun p : A × B ↦ y * of (minCStarTensorNorm A B) (p.1 ⊗ₜ p.2))

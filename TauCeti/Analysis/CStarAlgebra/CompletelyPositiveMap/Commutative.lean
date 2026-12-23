@@ -15,48 +15,54 @@ import TauCeti.Analysis.CStarAlgebra.ApproximateUnit.Basic
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Order
 import TauCeti.Analysis.CStarAlgebra.GelfandDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive maps with commutative domain or commutative codomain are completely positive
 
-A positive linear map `φ : A → B` between C⋆-algebras is completely positive as soon as `A` is
-commutative, or `B` is commutative.
+A positive linear map $`\varphi : A \to B` between C⋆-algebras is completely positive as soon as
+$`A` is commutative, or $`B` is commutative.
 
-*Commutative codomain* (`B` commutative, possibly nonunital). Positivity in `B` is tested by
-characters (`TauCeti.nonneg_iff_forall_characterSpace_nonneg`, in
-`TauCeti.Analysis.CStarAlgebra.GelfandDuality`). For a character `χ` of `B`, the quadratic form
-`∑ᵢⱼ zᵢ⋆ φ(aᵢⱼ) zⱼ` of `[φ(aᵢⱼ)]` maps to the quadratic form `∑ᵢⱼ ξᵢ⋆ ω(aᵢⱼ) ξⱼ` of the
-positive functional `ω = χ ∘ φ`, with `ξᵢ = χ(zᵢ)`, and positive functionals are completely
-positive (`PositiveLinearMap.toCompletelyPositiveMap`).
+_Commutative codomain_ ($`B` commutative, possibly nonunital). Positivity in $`B` is tested by
+characters ({name}`TauCeti.nonneg_iff_forall_characterSpace_nonneg`, in
+{module}`TauCeti.Analysis.CStarAlgebra.GelfandDuality`). For a character $`\chi` of $`B`, the
+quadratic form $`\sum_{i,j} z_i^\star \varphi(a_{ij}) z_j` of $`[\varphi(a_{ij})]` maps to the
+quadratic form $`\sum_{i,j} \xi_i^\star \omega(a_{ij}) \xi_j` of the positive functional
+$`\omega = \chi \circ \varphi`, with $`\xi_i = \chi(z_i)`, and positive functionals are completely
+positive ({name}`PositiveLinearMap.toCompletelyPositiveMap`).
 
-*Commutative unital domain* (`A` commutative and unital; Stinespring 1955, Theorem 4). Through the
-Gelfand transform, `A = C(X)` for the compact character space `X`. Given a positive matrix
-`[aᵢⱼ]` and `ε > 0`, cover `X` by finitely many sets on which every `aᵢⱼ` varies by less than
-`ε` around its value at a point `xₖ`, and take a subordinate partition of unity `gₖ`. Then
-`[∑ₖ aᵢⱼ(xₖ) gₖ]` is within `ε` of `[aᵢⱼ]` entrywise, and its image `∑ₖ [aᵢⱼ(xₖ)] ⊗ φ(gₖ)` is a
-sum of Kronecker products of positive scalar matrices with positive elements, which are positive
-(`CStarMatrix.ofMatrix_smul_nonneg`). Letting `ε → 0` gives the positivity of `[φ(aᵢⱼ)]`.
+_Commutative unital domain_ ($`A` commutative and unital; Stinespring 1955, Theorem 4). Through the
+Gelfand transform, $`A = C(X)` for the compact character space $`X`. Given a positive matrix
+$`[a_{ij}]` and $`\varepsilon > 0`, cover $`X` by finitely many sets on which every $`a_{ij}` varies
+by less than $`\varepsilon` around its value at a point $`x_k`, and take a subordinate partition of
+unity $`g_k`. Then $`[\sum_k a_{ij}(x_k) g_k]` is within $`\varepsilon` of $`[a_{ij}]` entrywise,
+and its image $`\sum_k [a_{ij}(x_k)] \otimes \varphi(g_k)` is a sum of Kronecker products of
+positive scalar matrices with positive elements, which are positive
+({name}`CStarMatrix.ofMatrix_smul_nonneg`). Letting $`\varepsilon \to 0` gives the positivity of
+$`[\varphi(a_{ij})]`.
 
-*Commutative domain* (`A` commutative, possibly nonunital). For `h ≥ 0` in `A`, the compression
-`x ↦ φ (h x h)` is a positive map on the commutative unital unitization of `A`, hence completely
-positive by the unital case, so `[φ (h aᵢⱼ h)]` is positive for every positive `[aᵢⱼ]`. Along an
-increasing approximate unit `h aᵢⱼ h → aᵢⱼ` (`Filter.IsIncreasingApproximateUnit.tendsto_mul_self`),
-and the positive cone is closed.
+_Commutative domain_ ($`A` commutative, possibly nonunital). For $`h \ge 0` in $`A`, the compression
+$`x \mapsto \varphi(h x h)` is a positive map on the commutative unital unitization of $`A`, hence
+completely positive by the unital case, so $`[\varphi(h a_{ij} h)]` is positive for every positive
+$`[a_{ij}]`. Along an increasing approximate unit $`h a_{ij} h \to a_{ij}`
+({name}`Filter.IsIncreasingApproximateUnit.tendsto_mul_self`), and the positive cone is closed.
 
 ## Main declarations
 
-* `TauCeti.isNPositive_of_commCodomain` and
-  `PositiveLinearMap.toCompletelyPositiveMapOfCommCodomain`: a positive map into a commutative
-  C⋆-algebra is completely positive.
-* `TauCeti.isNPositive_of_commDomain` and
-  `PositiveLinearMap.toCompletelyPositiveMapOfCommDomain`: a positive map on a commutative,
+* {forward}`TauCeti.isNPositive_of_commCodomain` and
+  {forward}`PositiveLinearMap.toCompletelyPositiveMapOfCommCodomain`: a positive map into a
+  commutative C⋆-algebra is completely positive.
+* {forward}`TauCeti.isNPositive_of_commDomain` and
+  {forward}`PositiveLinearMap.toCompletelyPositiveMapOfCommDomain`: a positive map on a commutative,
   possibly nonunital, C⋆-algebra is completely positive.
 
 ## References
 
-* W. F. Stinespring, *Positive functions on C⋆-algebras*, Proc. Amer. Math. Soc. 6 (1955),
+* W. F. Stinespring, _Positive functions on C⋆-algebras_, Proc. Amer. Math. Soc. 6 (1955),
   211–216, Theorem 4.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Chapter 3.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Chapter 3.
 -/
 
 public section
@@ -71,7 +77,7 @@ section CommCodomain
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- A positive map into a commutative C⋆-algebra is `n`-positive for every `n`. -/
+/-- A positive map into a commutative C⋆-algebra is {lean}`n`-positive for every {lean}`n`. -/
 theorem isNPositive_of_commCodomain [NonUnitalCommCStarAlgebra B] [PartialOrder B]
     [StarOrderedRing B] {φ : A →ₗ[ℂ] B} (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) (n : ℕ) :
     IsNPositive n φ := by
@@ -94,8 +100,8 @@ section UnitalCommDomain
 
 variable {A B : Type*} [CommCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- A matrix over a commutative unital C⋆-algebra is approximated entrywise, to within `ε`, by a
-matrix `[∑ₖ aᵢⱼ(xₖ) gₖ]` for finitely many characters `xₖ` and positive `gₖ`. -/
+/-- A matrix over a commutative unital C⋆-algebra is approximated entrywise, to within {lean}`ε`, by
+a matrix $`[\sum_k a_{ij}(x_k) g_k]` for finitely many characters $`x_k` and positive $`g_k`. -/
 private theorem exists_sum_smul_approx {n : ℕ} (M : CStarMatrix (Fin n) (Fin n) A) {ε : ℝ}
     (hε : 0 < ε) : ∃ (t : Finset (characterSpace ℂ A)) (g : t → A), (∀ k, 0 ≤ g k) ∧
       ∀ i j, ‖M i j - ∑ k : t, (k : characterSpace ℂ A) (M i j) • g k‖ ≤ ε := by
@@ -148,7 +154,7 @@ private theorem exists_sum_smul_approx {n : ℕ} (M : CStarMatrix (Fin n) (Fin n
     _ = ε := by
         rw [← Finset.sum_mul, show ∑ k, ρ k y = 1 by exact_mod_cast hsum y, one_mul]
 
-/-- A positive map on a commutative unital C⋆-algebra is `n`-positive for every `n`
+/-- A positive map on a commutative unital C⋆-algebra is {lean}`n`-positive for every {lean}`n`
 (Stinespring). -/
 private theorem isNPositive_of_commDomain_of_unital [NonUnitalCStarAlgebra B] [PartialOrder B]
     [StarOrderedRing B] {φ : A →ₗ[ℂ] B} (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) (n : ℕ) : IsNPositive n φ := by
@@ -189,8 +195,8 @@ variable {A B : Type*} [NonUnitalCommCStarAlgebra A] [PartialOrder A] [StarOrder
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
 open Unitization in
-/-- For `h ≥ 0`, the compressions `[φ (h aᵢⱼ h)]` of a positive matrix `[aᵢⱼ]` over a
-commutative C⋆-algebra are positive. -/
+/-- For $`h \ge 0`, the compressions $`[\varphi(h a_{ij} h)]` of a positive matrix $`[a_{ij}]` over
+a commutative C⋆-algebra are positive. -/
 private theorem map_mul_mul_nonneg {φ : A →ₗ[ℂ] B} (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a) {n : ℕ}
     {M : CStarMatrix (Fin n) (Fin n) A} (hM : 0 ≤ M) {h : A} (hh : 0 ≤ h) :
     0 ≤ M.map fun a => φ (h * a * h) := by
@@ -213,8 +219,8 @@ private theorem map_mul_mul_nonneg {φ : A →ₗ[ℂ] B} (hφ : ∀ a, 0 ≤ a 
   ext i j
   simp [c, ← inr_mul]
 
-/-- A positive map on a commutative, possibly nonunital, C⋆-algebra is `n`-positive for every
-`n` (Stinespring). -/
+/-- A positive map on a commutative, possibly nonunital, C⋆-algebra is {lean}`n`-positive for every
+{lean}`n` (Stinespring). -/
 theorem isNPositive_of_commDomain {φ : A →ₗ[ℂ] B} (hφ : ∀ a, 0 ≤ a → 0 ≤ φ a)
     (n : ℕ) : IsNPositive n φ := by
   refine isNPositive_iff.mpr fun M hM => CStarMatrix.nonneg_iff_forall_sum_nonneg.mpr fun w => ?_

@@ -10,58 +10,68 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Inner
 public import TauCeti.Analysis.CStarAlgebra.Action.Multiplier
 public import TauCeti.Analysis.ODE.DysonSeries
 import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded perturbations of C⋆-dynamics
 
-Let `τ` be a point-norm continuous real action on a possibly nonunital C⋆-algebra `A` and let
-`P ∈ A`. The perturbation cocycle `Γ t` is the time-ordered exponential of the path
-`s ↦ i τ_s(P)` in the multiplier algebra `𝓜(ℂ, A)`, given by the norm-convergent Dyson series
+Let $`\tau` be a point-norm continuous real action on a possibly nonunital C⋆-algebra $`A` and let
+$`P \in A`. The perturbation cocycle $`\Gamma t` is the time-ordered exponential of the path
+$`s \mapsto i \tau_s(P)` in the multiplier algebra $`\mathcal{M}(\mathbb{C}, A)`, given by the
+norm-convergent Dyson series
 
-`Γ t = 1 + Σ_{n ≥ 1} iⁿ ∫_{0 ≤ s₁ ≤ ⋯ ≤ sₙ ≤ t} τ_{s₁}(P) ⋯ τ_{sₙ}(P) ds` for `t ≥ 0`.
+$`\Gamma t = 1 + \Sigma_{n \ge 1} i^n \int_{0 \le s_1 \le \cdots \le s_n \le t} \tau_{s_1}(P) \cdots \tau_{s_n}(P) ds`
+for $`t \ge 0`.
 
-For `t < 0` the `n`-th term instead integrates over `t ≤ sₙ ≤ ⋯ ≤ s₁ ≤ 0`, with an extra
-factor `(-1)ⁿ`.
+For $`t < 0` the $`n`-th term instead integrates over $`t \le s_n \le \cdots \le s_1 \le 0`, with an
+extra factor $`(-1)^n`.
 
-It is the unique solution of `Γ' t = i Γ t τ_t(P)` with `Γ 0 = 1`. When `P` is self-adjoint,
-each `Γ t` is unitary, and the family satisfies the cocycle identity
-`Γ (s + t) = Γ s τ_s(Γ t)` for the induced action on multipliers.
+It is the unique solution of $`\Gamma' t = i \Gamma t \tau_t(P)` with $`\Gamma 0 = 1`. When $`P` is
+self-adjoint, each $`\Gamma t` is unitary, and the family satisfies the cocycle identity
+$`\Gamma (s + t) = \Gamma s \tau_s(\Gamma t)` for the induced action on multipliers.
 
-For self-adjoint `P`, the cocycle identity makes `τ^P_t(a) = Γ t τ_t(a) Γ t⋆` a point-norm
-continuous real action on `A`, the perturbed dynamics. Its generator is `δ + i[P, ·]` on the
-domain of the generator `δ` of `τ`; in particular the perturbation does not change the
-domain. Perturbing `τ^P` by `-P` recovers `τ`, its cocycle being `Γ t⋆`.
+For self-adjoint $`P`, the cocycle identity makes
+$`\tau^P_t(a) = \Gamma(t) \tau_t(a) \Gamma(t)^\star` a point-norm continuous real action on $`A`,
+the perturbed dynamics. Its generator is $`\delta + i[P, \cdot]` on the domain of the generator
+$`\delta` of $`\tau`; in particular the perturbation does not change the domain. Perturbing
+$`\tau^P` by $`-P` recovers $`\tau`, its cocycle being $`\Gamma(t)^\star`.
 
-When `A` is unital and `τ = Ad exp(ith)` is the inner dynamics of a self-adjoint `h`, the
-cocycle is `Γ t = exp (it(h + P)) exp (-ith)`, and for self-adjoint `P` the perturbed dynamics is
-the inner dynamics `Ad exp(it(h + P))`: adding the bounded energy `P` to the Hamiltonian `h` adds
-`i[P, ·]` to the generator.
+When $`A` is unital and $`\tau = \operatorname{Ad} \exp(ith)` is the inner dynamics of a
+self-adjoint $`h`, the cocycle is $`\Gamma(t) = \exp(it(h + P)) \exp(-ith)`, and for self-adjoint
+$`P` the perturbed dynamics is the inner dynamics $`\operatorname{Ad} \exp(it(h + P))`: adding the
+bounded energy $`P` to the Hamiltonian $`h` adds $`i[P, \cdot]` to the generator.
 
-A multiplier-valued cocycle is used so that `A` need not be unital; the path itself is
-norm-continuous because `P` lies in `A`. Since `A` is an ideal in `𝓜(ℂ, A)`, conjugation by the
-unitary `Γ t` maps `A` to itself.
+A multiplier-valued cocycle is used so that $`A` need not be unital; the path itself is
+norm-continuous because $`P` lies in $`A`. Since $`A` is an ideal in $`\mathcal{M}(\mathbb{C}, A)`,
+conjugation by the unitary $`\Gamma t` maps $`A` to itself.
 
 ## Main declarations
 
-* `TauCeti.CStarAction.perturbationCocycle`: the cocycle `Γ` of the perturbation `P`.
-* `TauCeti.CStarAction.hasDerivAt_perturbationCocycle`: `Γ' t = Γ t * (i τ_t(P))`.
-* `TauCeti.CStarAction.eq_perturbationCocycle`: uniqueness of this initial value problem.
-* `TauCeti.CStarAction.perturbationCocycle_mem_unitary`: unitarity for self-adjoint `P`.
-* `TauCeti.CStarAction.perturbationCocycle_add`: the cocycle identity.
-* `TauCeti.CStarAction.perturbationCocycle_neg`: `Γ (-t) = τ_{-t}(Γ t⋆)`.
-* `TauCeti.CStarAction.perturbed`: the perturbed dynamics `τ^P`.
-* `TauCeti.CStarAction.generator_perturbed`: its generator is `δ + i[P, ·]`.
-* `TauCeti.CStarAction.perturbed_perturbed_neg`: perturbing `τ^P` by `-P` gives back `τ`.
-* `TauCeti.CStarAction.perturbed_zero`: perturbing by `0` gives back `τ`.
-* `selfAdjoint.perturbationCocycle_cstarAction`: the cocycle of an inner dynamics.
-* `selfAdjoint.perturbed_cstarAction`: perturbing the inner dynamics of `h` by `P` gives the
-  inner dynamics of `h + P`.
+* {forward}`TauCeti.CStarAction.perturbationCocycle`: the cocycle $`\Gamma` of the perturbation
+  $`P`.
+* {forward}`TauCeti.CStarAction.hasDerivAt_perturbationCocycle`:
+  $`\Gamma'(t) = \Gamma(t) (i \tau_t(P))`.
+* {forward}`TauCeti.CStarAction.eq_perturbationCocycle`: uniqueness of this initial value problem.
+* {forward}`TauCeti.CStarAction.perturbationCocycle_mem_unitary`: unitarity for self-adjoint $`P`.
+* {forward}`TauCeti.CStarAction.perturbationCocycle_add`: the cocycle identity.
+* {forward}`TauCeti.CStarAction.perturbationCocycle_neg`:
+  $`\Gamma(-t) = \tau_{-t}(\Gamma(t)^\star)`.
+* {forward}`TauCeti.CStarAction.perturbed`: the perturbed dynamics $`\tau^P`.
+* {forward}`TauCeti.CStarAction.generator_perturbed`: its generator is $`\delta + i[P, \cdot]`.
+* {forward}`TauCeti.CStarAction.perturbed_perturbed_neg`: perturbing $`\tau^P` by $`-P` gives back
+  $`\tau`.
+* {forward}`TauCeti.CStarAction.perturbed_zero`: perturbing by $`0` gives back $`\tau`.
+* {forward}`selfAdjoint.perturbationCocycle_cstarAction`: the cocycle of an inner dynamics.
+* {forward}`selfAdjoint.perturbed_cstarAction`: perturbing the inner dynamics of $`h` by $`P` gives
+  the inner dynamics of $`h + P`.
 
 ## References
 
-* Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+* Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
   Section 5.4.1, for the perturbation cocycle, its Dyson expansion, and the perturbed dynamics
-  with generator `δ + i[P, ·]`.
+  with generator $`\delta + i[P, \cdot]`.
 -/
 
 public section
@@ -74,8 +84,8 @@ namespace TauCeti.CStarAction
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- The path `s ↦ i τ_s(P)` in the multiplier algebra whose time-ordered exponential is the
-perturbation cocycle. -/
+/-- The path $`s \mapsto i \tau_s(P)` in the multiplier algebra whose time-ordered exponential is
+the perturbation cocycle. -/
 private def perturbationPath (α : CStarAction (Multiplicative ℝ) A) (P : A) (s : ℝ) :
     𝓜(ℂ, A) :=
   Complex.I • ((α (Multiplicative.ofAdd s) P : A) : 𝓜(ℂ, A))
@@ -86,8 +96,8 @@ private theorem continuous_perturbationPath (α : CStarAction (Multiplicative �
   exact (DoubleCentralizer.isometry_coe.continuous.comp
     ((α.continuous_orbit P).comp continuous_ofAdd)).const_smul Complex.I
 
-/-- The perturbation cocycle of `P ∈ A` for a real dynamics `α`: the Dyson series of the
-path `s ↦ i α_s(P)` in `𝓜(ℂ, A)`. -/
+/-- The perturbation cocycle of $`P \in A` for a real dynamics {lean}`α`: the Dyson series of the
+path $`s \mapsto i \alpha_s(P)` in $`\mathcal{M}(\mathbb{C}, A)`. -/
 def perturbationCocycle (α : CStarAction (Multiplicative ℝ) A) (P : A) (t : ℝ) : 𝓜(ℂ, A) :=
   dysonSeries (perturbationPath α P) t
 
@@ -104,7 +114,7 @@ theorem hasSum_perturbationCocycle (t : ℝ) :
 theorem perturbationCocycle_zero : α.perturbationCocycle P 0 = 1 :=
   dysonSeries_zero _
 
-/-- The perturbation cocycle solves `Γ' t = Γ t * (i α_t(P))`. -/
+/-- The perturbation cocycle solves $`\Gamma'(t) = \Gamma(t) (i \alpha_t(P))`. -/
 theorem hasDerivAt_perturbationCocycle (t : ℝ) :
     HasDerivAt (α.perturbationCocycle P)
       (α.perturbationCocycle P t * Complex.I • ((α (Multiplicative.ofAdd t) P : A) : 𝓜(ℂ, A)))
@@ -115,8 +125,8 @@ theorem hasDerivAt_perturbationCocycle (t : ℝ) :
 theorem continuous_perturbationCocycle : Continuous (α.perturbationCocycle P) :=
   continuous_dysonSeries (continuous_perturbationPath α P)
 
-/-- The perturbation cocycle is the unique solution of `Γ' t = Γ t * (i α_t(P))` with
-`Γ 0 = 1`. -/
+/-- The perturbation cocycle is the unique solution of $`\Gamma'(t) = \Gamma(t) (i \alpha_t(P))`
+with $`\Gamma 0 = 1`. -/
 theorem eq_perturbationCocycle {f : ℝ → 𝓜(ℂ, A)} (hf₀ : f 0 = 1)
     (hf : ∀ t, HasDerivAt f
       (f t * Complex.I • ((α (Multiplicative.ofAdd t) P : A) : 𝓜(ℂ, A))) t) :
@@ -131,7 +141,8 @@ theorem perturbationCocycle_mem_unitary {P : A} (hP : IsSelfAdjoint P) (t : ℝ)
   dysonSeries_mem_unitary (continuous_perturbationPath α P) (fun s => by
     simp [perturbationPath, star_smul, ← DoubleCentralizer.coe_star, ← map_star, hP.star_eq]) t
 
-/-- The cocycle identity `Γ (s + t) = Γ s * α_s(Γ t)`, for the action induced on multipliers. -/
+/-- The cocycle identity $`\Gamma(s + t) = \Gamma(s) \cdot \alpha_s(\Gamma(t))`, for the action
+induced on multipliers. -/
 theorem perturbationCocycle_add (s t : ℝ) :
     α.perturbationCocycle P (s + t) =
       α.perturbationCocycle P s *
@@ -158,7 +169,8 @@ theorem perturbationCocycle_add (s t : ℝ) :
     (by simp)
   exact congrFun key t
 
-/-- The cocycle at negative times: `Γ (-t) = α_{-t}(Γ t⋆)` for self-adjoint `P`. -/
+/-- The cocycle at negative times: $`\Gamma(-t) = \alpha_{-t}(\Gamma(t)^\star)` for self-adjoint
+{lean}`P`. -/
 theorem perturbationCocycle_neg {P : A} (hP : IsSelfAdjoint P) (t : ℝ) :
     α.perturbationCocycle P (-t) =
       α.multiplier (Multiplicative.ofAdd (-t)) (star (α.perturbationCocycle P t)) := by
@@ -185,10 +197,11 @@ variable {P : A} (hP : IsSelfAdjoint P)
 private def perturbationUnitary (t : ℝ) : unitary 𝓜(ℂ, A) :=
   ⟨α.perturbationCocycle P t, α.perturbationCocycle_mem_unitary hP t⟩
 
-/-- The **perturbed dynamics** of `α` by a self-adjoint `P ∈ A`:
-`α^P_t(a) = Γ t α_t(a) (Γ t)⋆`, where `Γ` is the perturbation cocycle of `P`. It is a group
-of automorphisms by the cocycle identity, and its generator is `δ + i[P, ·]`, where `δ` is the
-generator of `α` (`generator_perturbed`). -/
+/-- The *perturbed dynamics* of {lean}`α` by a self-adjoint $`P \in A`:
+$`\alpha^P_t(a) = \Gamma(t) \alpha_t(a) \Gamma(t)^\star`, where $`\Gamma` is the perturbation
+cocycle of {lean}`P`. It is a group of automorphisms by the cocycle identity, and its generator is
+$`\delta + i[P, \cdot]`, where $`\delta` is the generator of {lean}`α`
+({forward}`generator_perturbed`). -/
 def perturbed : CStarAction (Multiplicative ℝ) A where
   toMonoidHom :=
     { toFun t := DoubleCentralizer.conjStarAlgAut (perturbationUnitary α hP t.toAdd) * α t
@@ -212,8 +225,8 @@ def perturbed : CStarAction (Multiplicative ℝ) A where
       StarAlgEquiv.mul_apply, DoubleCentralizer.coe_conjStarAlgAut_apply, perturbationUnitary,
       toMonoidHom_apply]
 
-/-- The perturbed dynamics is `α^P_t(a) = Γ t α_t(a) (Γ t)⋆`, computed in the multiplier
-algebra. -/
+/-- The perturbed dynamics is $`\alpha^P_t(a) = \Gamma(t) \alpha_t(a) \Gamma(t)^\star`, computed in
+the multiplier algebra. -/
 @[simp]
 theorem coe_perturbed_apply (t : Multiplicative ℝ) (a : A) :
     ((α.perturbed hP t a : A) : 𝓜(ℂ, A)) =
@@ -221,13 +234,13 @@ theorem coe_perturbed_apply (t : Multiplicative ℝ) (a : A) :
         star (α.perturbationCocycle P t.toAdd) :=
   DoubleCentralizer.coe_conjStarAlgAut_apply _ _
 
-/-- The perturbation cocycle has derivative `i P` at time zero. -/
+/-- The perturbation cocycle has derivative $`i P` at time zero. -/
 private theorem hasDerivAt_perturbationCocycle_zero :
     HasDerivAt (α.perturbationCocycle P) (Complex.I • (P : 𝓜(ℂ, A))) 0 := by
   simpa using α.hasDerivAt_perturbationCocycle P 0
 
-/-- On the generator domain of `α`, the orbits of the perturbed dynamics have derivative
-`δ a + i[P, a]` at time zero. -/
+/-- On the generator domain of {lean}`α`, the orbits of the perturbed dynamics have derivative
+$`\delta a + i[P, a]` at time zero. -/
 private theorem hasDerivAt_perturbed_zero (a : α.generator.domain) :
     HasDerivAt (fun t : ℝ => α.perturbed hP (Multiplicative.ofAdd t) a)
       (α.generator a + Complex.I • (P * a - a * P)) 0 := by
@@ -235,8 +248,8 @@ private theorem hasDerivAt_perturbed_zero (a : α.generator.domain) :
     (hasDerivAt_perturbationCocycle_zero α)
     (fun t => α.coe_perturbed_apply hP (Multiplicative.ofAdd t) a) (α.hasDerivAt_zero a)
 
-/-- The perturbation cocycle of `-P` for the perturbed dynamics `α^P` is the adjoint of the
-perturbation cocycle of `P` for `α`. -/
+/-- The perturbation cocycle of $`-P` for the perturbed dynamics $`\alpha^P` is the adjoint of the
+perturbation cocycle of {lean}`P` for {lean}`α`. -/
 theorem perturbationCocycle_perturbed_neg (t : ℝ) :
     (α.perturbed hP).perturbationCocycle (-P) t = star (α.perturbationCocycle P t) := by
   refine congrFun ((α.perturbed hP).eq_perturbationCocycle (-P)
@@ -248,7 +261,7 @@ theorem perturbationCocycle_perturbed_neg (t : ℝ) :
     Complex.conj_I, mul_smul_comm, ← mul_assoc, Unitary.star_mul_self_of_mem hu, one_mul, neg_smul,
     mul_neg, smul_neg]
 
-/-- Perturbing the perturbed dynamics `α^P` by `-P` recovers `α`. -/
+/-- Perturbing the perturbed dynamics $`\alpha^P` by $`-P` recovers {lean}`α`. -/
 @[simp]
 theorem perturbed_perturbed_neg : (α.perturbed hP).perturbed hP.neg = α := by
   ext t a
@@ -270,8 +283,8 @@ theorem generator_perturbed_domain :
   · exact ((α.perturbed hP).mem_generator_domain_iff_differentiableAt a).2
       (hasDerivAt_perturbed_zero α hP ⟨a, ha⟩).differentiableAt
 
-/-- The generator of the perturbed dynamics is `δ + i[P, ·]`, on the domain of the generator `δ`
-of `α`. -/
+/-- The generator of the perturbed dynamics is $`\delta + i[P, \cdot]`, on the domain of the
+generator $`\delta` of {lean}`α`. -/
 theorem generator_perturbed :
     (α.perturbed hP).generator =
       (Complex.I • (LinearMap.mulLeft ℂ P - LinearMap.mulRight ℂ P)) +ᵥ α.generator := by
@@ -301,8 +314,8 @@ attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
 variable {A : Type*} [CStarAlgebra A] (h : selfAdjoint A) {P : A}
 
-/-- The perturbation cocycle of `P` for the inner dynamics of a self-adjoint `h` is
-`Γ t = exp (it(h + P)) exp (-ith)`. -/
+/-- The perturbation cocycle of {lean}`P` for the inner dynamics of a self-adjoint {lean}`h` is
+$`\Gamma(t) = \exp(it(h + P)) \exp(-ith)`. -/
 theorem perturbationCocycle_cstarAction (P : A) (t : ℝ) :
     (cstarAction h).perturbationCocycle P t =
       ((exp ((I * t) • ((h : A) + P)) * exp (-(I * t) • (h : A)) : A) : 𝓜(ℂ, A)) := by
@@ -327,9 +340,9 @@ theorem perturbationCocycle_cstarAction (P : A) (t : ℝ) :
     mul_assoc, hcancel]
   abel
 
-/-- **Bounded perturbations of inner dynamics are inner.** Perturbing the inner dynamics of a
-self-adjoint `h` by a self-adjoint `P` gives the inner dynamics of `h + P`. In particular the
-perturbed dynamics has generator `i [h + P, ·] = δ + i [P, ·]`. -/
+/-- *Bounded perturbations of inner dynamics are inner.* Perturbing the inner dynamics of a
+self-adjoint {lean}`h` by a self-adjoint {lean}`P` gives the inner dynamics of $`h + P`. In
+particular the perturbed dynamics has generator $`i [h + P, \cdot] = \delta + i [P, \cdot]`. -/
 @[simp]
 theorem perturbed_cstarAction (hP : IsSelfAdjoint P) :
     (cstarAction h).perturbed hP = cstarAction (h + ⟨P, hP⟩) := by

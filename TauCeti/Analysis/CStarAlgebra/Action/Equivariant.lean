@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Basic
 
+set_option doc.verso true
+
 /-!
 # Equivariant maps of C⋆-algebra actions
 
@@ -20,7 +22,7 @@ equivariant maps. A closed invariant nonunital star subalgebra inherits a contin
 its canonical inclusion is equivariant. These constructions are the functorial foundation for
 invariant ideals, quotient actions, and crossed-product maps.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C⋆-Algebras_, Chapter 2.
 -/
 
 public section

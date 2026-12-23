@@ -15,53 +15,57 @@ import TauCeti.Analysis.CStarAlgebra.Representation.HilbertSum
 import TauCeti.Analysis.CStarAlgebra.State.Series
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 import TauCeti.Analysis.Normed.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Faithful representations of separable C⋆-algebras on separable Hilbert space and `ℓ²`
+# Faithful representations of separable C⋆-algebras on separable Hilbert space and $`\mathcal{l}^2`
 
-Every separable complex C⋆-algebra `A` (possibly nonunital and possibly zero) admits a faithful
-nondegenerate `⋆`-representation on a separable complete complex Hilbert space in the same
-universe (`TauCeti.exists_injective_nondegenerate_representation_separable`): the GNS Hilbert
-space of a faithful positive functional (`TauCeti.CStarAlgebra.exists_faithful_positiveLinearMap`),
-which is the zero Hilbert space when `A` is zero. When `A` is nontrivial, this functional can be
-taken of norm one (`TauCeti.CStarAlgebra.exists_faithful_positiveContinuousLinearMap`). For a
-unital separable C⋆-algebra, the GNS representation also carries a canonical cyclic vector, of norm
-one when `A` is nontrivial
-(`TauCeti.exists_injective_starAlgHom_cyclic_separable`,
-`TauCeti.exists_injective_starAlgHom_unit_cyclic_separable`).
+Every separable complex C⋆-algebra $`A` (possibly nonunital and possibly zero) admits a faithful
+nondegenerate $`\star`-representation on a separable complete complex Hilbert space in the same
+universe ({forward}`TauCeti.exists_injective_nondegenerate_representation_separable`): the GNS
+Hilbert space of a faithful positive functional
+({name}`TauCeti.CStarAlgebra.exists_faithful_positiveLinearMap`), which is the zero Hilbert space
+when $`A` is zero. When $`A` is nontrivial, this functional can be taken of norm one
+({name}`TauCeti.CStarAlgebra.exists_faithful_positiveContinuousLinearMap`). For a unital separable
+C⋆-algebra, the GNS representation also carries a canonical cyclic vector, of norm one when $`A` is
+nontrivial ({forward}`TauCeti.exists_injective_starAlgHom_cyclic_separable`,
+{forward}`TauCeti.exists_injective_starAlgHom_unit_cyclic_separable`).
 
-For every nontrivial separable complex C⋆-algebra `A` (including finite-dimensional ones such as
-`ℂ` or `Mₙ(ℂ)`), taking the countable Hilbert sum `NonUnitalStarAlgHom.hilbertSum (fun _ : ℕ => π)`
-of a faithful nondegenerate representation on a nonzero separable Hilbert space `H` produces a
-faithful nondegenerate representation on the infinite-dimensional separable Hilbert space
-`lp (fun _ : ℕ => H) 2`. Transporting along a unitary equivalence with `lp (fun _ : ℕ => ℂ) 2`
-(`TauCeti.nonempty_linearIsometryEquiv_lp_nat_iff`) yields a faithful nondegenerate representation
-directly on `lp (fun _ : ℕ => ℂ) 2`
-(`TauCeti.exists_injective_nondegenerate_representation_lp`), and a faithful unital representation
-when `A` is unital (`TauCeti.exists_injective_starAlgHom_lp`).
+For every nontrivial separable complex C⋆-algebra $`A` (including finite-dimensional ones such as
+$`\mathbb{C}` or $`M_n(\mathbb{C})`), taking the countable Hilbert sum
+$`\bigoplus_{n \in \mathbb{N}} \pi` of a faithful nondegenerate representation on a
+nonzero separable Hilbert space $`H` produces a faithful nondegenerate representation on the
+infinite-dimensional separable Hilbert space $`\ell^2(\mathbb{N}, H)`. Transporting along a unitary
+equivalence with {lean}`lp (fun _ : ℕ => ℂ) 2`
+({name}`TauCeti.nonempty_linearIsometryEquiv_lp_nat_iff`) yields a faithful nondegenerate
+representation directly on {lean}`lp (fun _ : ℕ => ℂ) 2`
+({forward}`TauCeti.exists_injective_nondegenerate_representation_lp`), and a faithful unital
+representation when $`A` is unital ({forward}`TauCeti.exists_injective_starAlgHom_lp`).
 
-For a zero algebra (`Subsingleton A`), because `lp (fun _ : ℕ => ℂ) 2` is nontrivial
-(`lp.instNontrivial`), no representation on it is nondegenerate
-(`NonUnitalStarAlgHom.not_isNondegenerate_of_subsingleton_domain`), and no unital representation
-into any nontrivial algebra exists (any unital homomorphism forces `1 = 0` in the codomain), so the
-nontriviality assumption is sharp.
+For a zero algebra ({forward_lean}`Subsingleton A`), because {lean}`lp (fun _ : ℕ => ℂ) 2` is
+nontrivial ({name}`lp.instNontrivial`), no representation on it is nondegenerate
+({name}`NonUnitalStarAlgHom.not_isNondegenerate_of_subsingleton_domain`), and no unital
+representation into any nontrivial algebra exists (any unital homomorphism forces $`1 = 0` in the
+codomain), so the nontriviality assumption is sharp.
 
 ## Main declarations
 
-* `TauCeti.exists_injective_nondegenerate_representation_separable`: faithful nondegenerate
+* {forward}`TauCeti.exists_injective_nondegenerate_representation_separable`: faithful nondegenerate
   representation of any separable C⋆-algebra on a separable Hilbert space in the same universe.
-* `TauCeti.exists_injective_starAlgHom_unit_cyclic_separable`,
-  `TauCeti.exists_injective_starAlgHom_cyclic_separable`: unital faithful separable representations
-  with a cyclic vector.
-* `TauCeti.exists_injective_nondegenerate_representation_lp`: faithful nondegenerate representation
-  of any nontrivial separable C⋆-algebra on `lp (fun _ : ℕ => ℂ) 2`.
-* `TauCeti.exists_injective_starAlgHom_lp`: faithful unital representation of any nontrivial
-  separable unital C⋆-algebra on `lp (fun _ : ℕ => ℂ) 2`.
+* {forward}`TauCeti.exists_injective_starAlgHom_unit_cyclic_separable`,
+  {forward}`TauCeti.exists_injective_starAlgHom_cyclic_separable`: unital faithful separable
+  representations with a cyclic vector.
+* {forward}`TauCeti.exists_injective_nondegenerate_representation_lp`: faithful nondegenerate
+  representation of any nontrivial separable C⋆-algebra on {lean}`lp (fun _ : ℕ => ℂ) 2`.
+* {forward}`TauCeti.exists_injective_starAlgHom_lp`: faithful unital representation of any
+  nontrivial separable unital C⋆-algebra on {lean}`lp (fun _ : ℕ => ℂ) 2`.
 
 ## References
 
-* J. Peterson, *Notes on Operator Algebras*, Propositions 4.1.4–4.1.5 and Corollary 4.1.7.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, Sections 3.3–3.4.
+* J. Peterson, _Notes on Operator Algebras_, Propositions 4.1.4–4.1.5 and Corollary 4.1.7.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, Sections 3.3–3.4.
 -/
 
 public section
@@ -74,9 +78,9 @@ universe u
 
 namespace TauCeti
 
-/-- Every separable complex C⋆-algebra `A : Type u` (possibly nonunital and possibly zero) admits
-an injective nondegenerate `⋆`-representation on a separable complete complex Hilbert space in
-`Type u`. -/
+/-- Every separable complex C⋆-algebra {lean}`A : Type u` (possibly nonunital and possibly zero)
+admits an injective nondegenerate $`\star`-representation on a separable complete complex Hilbert
+space in {lean}`Type u`. -/
 theorem exists_injective_nondegenerate_representation_separable (A : Type u)
     [NonUnitalCStarAlgebra A] [TopologicalSpace.SeparableSpace A] :
     ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
@@ -90,9 +94,9 @@ theorem exists_injective_nondegenerate_representation_separable (A : Type u)
     f.gnsNonUnitalStarAlgHom, f.gnsNonUnitalStarAlgHom_injective hf,
     f.isNondegenerate_gnsNonUnitalStarAlgHom⟩
 
-/-- Every nontrivial separable unital complex C⋆-algebra `A : Type u` admits an injective unital
-`⋆`-representation on a separable complete complex Hilbert space in `Type u` with a unit cyclic
-vector. -/
+/-- Every nontrivial separable unital complex C⋆-algebra {lean}`A : Type u` admits an injective
+unital $`\star`-representation on a separable complete complex Hilbert space in {lean}`Type u` with
+a unit cyclic vector. -/
 theorem exists_injective_starAlgHom_unit_cyclic_separable (A : Type u)
     [CStarAlgebra A] [TopologicalSpace.SeparableSpace A] [Nontrivial A] :
     ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
@@ -113,9 +117,9 @@ theorem exists_injective_starAlgHom_unit_cyclic_separable (A : Type u)
       f.eq_zero_of_faithful_apply_star_mul_self hfaith,
     f.norm_gnsVector hf1, f.denseRange_gnsStarAlgHom_gnsVector⟩
 
-/-- Every separable unital complex C⋆-algebra `A : Type u` (possibly zero) admits an injective
-unital `⋆`-representation on a separable complete complex Hilbert space in `Type u` with a cyclic
-vector. -/
+/-- Every separable unital complex C⋆-algebra {lean}`A : Type u` (possibly zero) admits an injective
+unital $`\star`-representation on a separable complete complex Hilbert space in {lean}`Type u` with
+a cyclic vector. -/
 theorem exists_injective_starAlgHom_cyclic_separable (A : Type u)
     [CStarAlgebra A] [TopologicalSpace.SeparableSpace A] :
     ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
@@ -134,7 +138,7 @@ theorem exists_injective_starAlgHom_cyclic_separable (A : Type u)
     exact ⟨H, inferInstance, inferInstance, inferInstance, inferInstance, π, ξ, hinj, hcyc⟩
 
 /-- Every nontrivial separable complex C⋆-algebra (possibly nonunital, including finite-dimensional
-ones) admits an injective nondegenerate `⋆`-representation on `lp (fun _ : ℕ => ℂ) 2`. -/
+ones) admits an injective nondegenerate $`\star`-representation on {lean}`lp (fun _ : ℕ => ℂ) 2`. -/
 theorem exists_injective_nondegenerate_representation_lp (A : Type*)
     [NonUnitalCStarAlgebra A] [TopologicalSpace.SeparableSpace A] [Nontrivial A] :
     ∃ π : A →⋆ₙₐ[ℂ] (lp (fun _ : ℕ => ℂ) 2 →L[ℂ] lp (fun _ : ℕ => ℂ) 2),
@@ -167,7 +171,7 @@ theorem exists_injective_nondegenerate_representation_lp (A : Type*)
     (ρ.isNondegenerate_conjStarAlgEquiv_comp_iff U).2 hρ_nondeg⟩
 
 /-- Every nontrivial separable unital complex C⋆-algebra admits an injective unital
-`⋆`-representation on `lp (fun _ : ℕ => ℂ) 2`. -/
+$`\star`-representation on {lean}`lp (fun _ : ℕ => ℂ) 2`. -/
 theorem exists_injective_starAlgHom_lp (A : Type*)
     [CStarAlgebra A] [TopologicalSpace.SeparableSpace A] [Nontrivial A] :
     ∃ π : A →⋆ₐ[ℂ] (lp (fun _ : ℕ => ℂ) 2 →L[ℂ] lp (fun _ : ℕ => ℂ) 2),

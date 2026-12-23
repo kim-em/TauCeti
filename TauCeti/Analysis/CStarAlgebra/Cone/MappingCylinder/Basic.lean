@@ -7,34 +7,48 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Cone.MappingCone.Basic
 public import TauCeti.Analysis.CStarAlgebra.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping cylinders of C⋆-algebra homomorphisms
 
-For a `⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] B` of C⋆-algebras, the mapping cylinder is
-`Z_φ = {(a, f) ∈ A × C([0, 1], B) | φ a = f 1}`, the pullback of `φ` and evaluation at `1`. It
-sits in the extension `0 → C_φ → Z_φ → B → 0`, where `C_φ = TauCeti.CStarMappingCone φ` is the
-mapping cone (the paths `f` with `f 0 = 0`) and `Z_φ → B` is evaluation at `0`. The first
-projection `Z_φ → A` is a `⋆`-homotopy equivalence, with homotopy inverse `a ↦ (a, φ a)` (constant
-path), and evaluation at `0` is homotopic to `φ` composed with the first projection. So up to
-homotopy, `C_φ → Z_φ → B` is the sequence `C_φ → A → B`. This is the route from half-exactness to
-the exactness of `K_*(C_φ) → K_*(A) → K_*(B)`, in `Cone/MappingCone/Exact.lean`.
+For a $`\star`-homomorphism $`\varphi \colon A \to B` (a {name}`NonUnitalStarAlgHom` over
+$`\mathbb{C}`) of C⋆-algebras, the mapping cylinder is
+$`Z_{\varphi} = \{(a, f) \in A \times C([0, 1], B) \mid \varphi(a) = f(1)\}`, the pullback of
+$`\varphi` and evaluation at $`1`. It sits in the extension
+$`0 \to C_{\varphi} \to Z_{\varphi} \to B \to 0`, where $`C_{\varphi}`, the algebra
+TauCeti.CStarMappingCone of $`\varphi`, is the mapping cone (the paths $`f` with $`f(0) = 0`) and
+$`Z_{\varphi} \to B` is evaluation at $`0`. The first projection $`Z_{\varphi} \to A` is a
+$`\star`-homotopy equivalence, with homotopy inverse $`a \mapsto (a, \varphi a)` (constant path),
+and evaluation at $`0` is homotopic to $`\varphi` composed with the first projection. So up to
+homotopy, $`C_{\varphi} \to Z_{\varphi} \to B` is the sequence $`C_{\varphi} \to A \to B`. This is
+the route from half-exactness to the exactness of $`K_*(C_{\varphi}) \to K_*(A) \to K_*(B)`, in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Cone.MappingCone.Exact`.
 
 ## Main declarations
 
-* `TauCeti.CStarMappingCylinder φ`: the mapping cylinder, a C⋆-algebra.
-* `TauCeti.CStarMappingCylinder.evalZero`, `ofCone`: evaluation at `0` and the inclusion of the
-  mapping cone, with `ofCone_injective`, `evalZero_surjective`, the exactness
-  `exact_ofCone_evalZero` and `mem_range_ofCone_iff`.
-* `TauCeti.CStarMappingCylinder.const`: the section `a ↦ (a, φ a)` of the first projection.
-* `TauCeti.CStarMappingCylinder.homotopy`, `fstHomotopyEquiv`: the first projection is a
-  `⋆`-homotopy equivalence.
-* `TauCeti.CStarMappingCylinder.evalHomotopy`: evaluation at `0` is homotopic to `φ` composed with
-  the first projection.
+* {forward}`TauCeti.CStarMappingCylinder` $`\varphi`: the mapping cylinder, a C⋆-algebra.
+* {forward}`TauCeti.CStarMappingCylinder.evalZero`,
+  {forward (full := TauCeti.CStarMappingCylinder.ofCone)}`ofCone`: evaluation at $`0` and the
+  inclusion of the mapping cone, with
+  {forward (full := TauCeti.CStarMappingCylinder.ofCone_injective)}`ofCone_injective`,
+  {forward (full := TauCeti.CStarMappingCylinder.evalZero_surjective)}`evalZero_surjective`, the
+  exactness
+  {forward (full := TauCeti.CStarMappingCylinder.exact_ofCone_evalZero)}`exact_ofCone_evalZero` and
+  {forward (full := TauCeti.CStarMappingCylinder.mem_range_ofCone_iff)}`mem_range_ofCone_iff`.
+* {forward}`TauCeti.CStarMappingCylinder.const`: the section $`a \mapsto (a, \varphi a)` of the
+  first projection.
+* {forward}`TauCeti.CStarMappingCylinder.homotopy`,
+  {forward (full := TauCeti.CStarMappingCylinder.fstHomotopyEquiv)}`fstHomotopyEquiv`: the first
+  projection is a $`\star`-homotopy equivalence.
+* {forward}`TauCeti.CStarMappingCylinder.evalHomotopy`: evaluation at $`0` is homotopic to
+  $`\varphi` composed with the first projection.
 
 ## References
 
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Theorem 8.2.2 and Corollary 8.2.3.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Theorem 8.2.2 and Corollary 8.2.3.
 -/
 
 public section
@@ -46,8 +60,10 @@ open scoped CStarAlgebra
 
 namespace TauCeti
 
-/-- The mapping cylinder `Z_φ = {(a, f) ∈ A × C(unitInterval, B) | φ a = f 1}` of a
-`⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] B`: the pullback of `φ` and evaluation at `1`. -/
+/-- The mapping cylinder
+$`Z_{\varphi} = \{(a, f) \in A \times C(\operatorname{unitInterval}, B) \mid \varphi(a) = f(1)\}` of
+a $`\star`-homomorphism {lean}`φ : A →⋆ₙₐ[ℂ] B`: the pullback of {lean}`φ` and evaluation at $`1`.
+-/
 abbrev CStarMappingCylinder {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
     (φ : A →⋆ₙₐ[ℂ] B) : Type _ :=
   CStarPullback φ (ContinuousMap.evalNonUnitalStarAlgHom ℂ B (1 : I))
@@ -56,20 +72,22 @@ namespace CStarMappingCylinder
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B] {φ : A →⋆ₙₐ[ℂ] B}
 
-/-- The defining equation `φ a = f 1` of an element `(a, f)` of the mapping cylinder. -/
+/-- The defining equation $`\varphi a = f 1` of an element $`(a, f)` of the mapping cylinder. -/
 theorem apply_fst_eq (x : CStarMappingCylinder φ) : φ x.fst = x.snd 1 := by
   simpa using x.condition
 
 variable (φ)
 
-/-- Evaluation of the path coordinate at `0`, `Z_φ →⋆ₙₐ[ℂ] B`. -/
+/-- Evaluation of the path coordinate at $`0`, a non-unital $`\star`-homomorphism over $`\mathbb{C}`
+from $`Z_{\varphi}` to $`B`. -/
 def evalZero : CStarMappingCylinder φ →⋆ₙₐ[ℂ] B :=
   (ContinuousMap.evalNonUnitalStarAlgHom ℂ B (0 : I)).comp (CStarPullback.sndHom _ _)
 
 @[simp] theorem evalZero_apply (x : CStarMappingCylinder φ) : evalZero φ x = x.snd 0 := by
   simp [evalZero]
 
-/-- The section `a ↦ (a, φ a)` of the first projection, with the constant path at `φ a`. -/
+/-- The section $`a \mapsto (a, \varphi a)` of the first projection, with the constant path at
+$`\varphi a`. -/
 def const : A →⋆ₙₐ[ℂ] CStarMappingCylinder φ :=
   CStarPullback.lift _ _ (.id ℂ A) ((ContinuousMap.constNonUnitalStarAlgHom ℂ I B).comp φ)
     (NonUnitalStarAlgHom.ext fun _ => by simp)
@@ -86,8 +104,8 @@ def const : A →⋆ₙₐ[ℂ] CStarMappingCylinder φ :=
 @[simp] theorem evalZero_comp_const : (evalZero φ).comp (const φ) = φ := by
   ext; simp
 
-/-- The inclusion `C_φ →⋆ₙₐ[ℂ] Z_φ` of the mapping cone, the elements whose path vanishes at
-`0`. -/
+/-- The inclusion (a non-unital $`\star`-homomorphism over $`\mathbb{C}` from $`C_{\varphi}` to
+$`Z_{\varphi}`) of the mapping cone, the elements whose path vanishes at $`0`. -/
 def ofCone : CStarMappingCone φ →⋆ₙₐ[ℂ] CStarMappingCylinder φ :=
   CStarPullback.map (.id ℂ A) CStarCone.toUnitIntervalMap (.id ℂ B)
     (NonUnitalStarAlgHom.ext fun _ => by simp) (NonUnitalStarAlgHom.ext fun f => by simp)
@@ -99,7 +117,7 @@ def ofCone : CStarMappingCone φ →⋆ₙₐ[ℂ] CStarMappingCylinder φ :=
     (ofCone φ x).snd = CStarCone.toUnitIntervalMap x.snd := by
   simp [ofCone]
 
-/-- The first projection of `Z_φ` restricts to the first projection of `C_φ`. -/
+/-- The first projection of $`Z_{\varphi}` restricts to the first projection of $`C_{\varphi}`. -/
 @[simp] theorem fstHom_comp_ofCone :
     (CStarPullback.fstHom _ _).comp (ofCone φ) = CStarPullback.fstHom φ CStarCone.evalOne := by
   ext; simp
@@ -114,8 +132,9 @@ theorem ofCone_injective : Function.Injective (ofCone φ) := fun x y h =>
 theorem evalZero_surjective : Function.Surjective (evalZero φ) := fun b =>
   ⟨CStarPullback.mk _ _ 0 ⟨fun t => (σ t : ℝ) • b, by fun_prop⟩ (by simp), by simp⟩
 
-/-- **The mapping-cylinder extension.** `0 → C_φ → Z_φ → B → 0` is exact in the middle: an
-element of `Z_φ` comes from the mapping cone exactly when its path vanishes at `0`. -/
+/-- *The mapping-cylinder extension.* $`0 \to C_{\varphi} \to Z_{\varphi} \to B \to 0` is exact in
+the middle: an element of $`Z_{\varphi}` comes from the mapping cone exactly when its path vanishes
+at $`0`. -/
 theorem exact_ofCone_evalZero : Function.Exact (ofCone φ) (evalZero φ) := by
   intro x
   refine ⟨fun hx => ?_, ?_⟩
@@ -127,20 +146,21 @@ theorem exact_ofCone_evalZero : Function.Exact (ofCone φ) (evalZero φ) := by
   · rintro ⟨y, rfl⟩
     simp
 
-/-- An element of `Z_φ` comes from the mapping cone exactly when its path vanishes at `0`. -/
+/-- An element of $`Z_{\varphi}` comes from the mapping cone exactly when its path vanishes at $`0`.
+-/
 theorem mem_range_ofCone_iff {x : CStarMappingCylinder φ} :
     x ∈ range (ofCone φ) ↔ x.snd 0 = 0 := by
   rw [← exact_ofCone_evalZero φ x, evalZero_apply]
 
-/-- The reparametrization `(r, t) ↦ (1 - r) + r t` of the unit interval, which contracts every path
-to its endpoint at `1` as `r` decreases to `0`. -/
+/-- The reparametrization $`(r, t) \mapsto (1 - r) + r t` of the unit interval, which contracts
+every path to its endpoint at $`1` as $`r` decreases to $`0`. -/
 private def contract : C(I × I, I) :=
   ⟨fun p => Set.Icc.convexComb 1 p.2 p.1, by fun_prop⟩
 
 private theorem contract_apply (r t : I) : contract (r, t) = Set.Icc.convexComb 1 t r := (rfl)
 
-/-- Reparametrization of the path coordinate by `t ↦ (1 - r) + r t`, a `⋆`-endomorphism of
-`Z_φ`. -/
+/-- Reparametrization of the path coordinate by $`t \mapsto (1 - r) + r t`, a $`\star`-endomorphism
+of $`Z_{\varphi}`. -/
 private def contractMap (r : I) : CStarMappingCylinder φ →⋆ₙₐ[ℂ] CStarMappingCylinder φ :=
   CStarPullback.map (.id ℂ A) (ContinuousMap.compNonUnitalStarAlgHom' ℂ B (contract.curry r))
     (.id ℂ B) (NonUnitalStarAlgHom.ext fun _ => by simp)
@@ -162,8 +182,8 @@ private theorem continuous_contractMap_apply (x : CStarMappingCylinder φ) :
   ext r t
   simp [snd_contractMap_apply, contract_apply]
 
-/-- The homotopy from `const φ ∘ fst` to the identity of `Z_φ`, reparametrizing the path
-coordinate by `t ↦ (1 - r) + r t`. -/
+/-- The homotopy from $`\operatorname{const}(\varphi) \circ \operatorname{fst}` to the identity of
+$`Z_{\varphi}`, reparametrizing the path coordinate by $`t \mapsto (1 - r) + r t`. -/
 def homotopy : NonUnitalStarAlgHom.Homotopy ((const φ).comp (CStarPullback.fstHom _ _))
     (.id ℂ (CStarMappingCylinder φ)) where
   toHom := ContinuousMap.nonUnitalStarAlgHomOfPointwise
@@ -182,8 +202,8 @@ def homotopy : NonUnitalStarAlgHom.Homotopy ((const φ).comp (CStarPullback.fstH
     ((homotopy φ).toHom x r).snd t = x.snd (Set.Icc.convexComb 1 t r) := by
   simp [homotopy, snd_contractMap_apply]
 
-/-- **The mapping cylinder is homotopy equivalent to the domain.** The first projection
-`Z_φ → A` is a `⋆`-homotopy equivalence with homotopy inverse `const φ`. -/
+/-- *The mapping cylinder is homotopy equivalent to the domain.* The first projection
+$`Z_{\varphi} \to A` is a $`\star`-homotopy equivalence with homotopy inverse {lean}`const φ`. -/
 def fstHomotopyEquiv : StarHomotopyEquiv (CStarMappingCylinder φ) A where
   toFun := CStarPullback.fstHom _ _
   invFun := const φ
@@ -197,8 +217,8 @@ def fstHomotopyEquiv : StarHomotopyEquiv (CStarMappingCylinder φ) A where
 @[simp] theorem fstHomotopyEquiv_invFun : (fstHomotopyEquiv φ).invFun = const φ := by
   simp [fstHomotopyEquiv]
 
-/-- Evaluation at `0` is homotopic to `φ` composed with the first projection, through evaluation
-of the path coordinate at `t`. -/
+/-- Evaluation at $`0` is homotopic to {lean}`φ` composed with the first projection, through
+evaluation of the path coordinate at $`t`. -/
 def evalHomotopy :
     NonUnitalStarAlgHom.Homotopy (evalZero φ) (φ.comp (CStarPullback.fstHom _ _)) where
   toHom := CStarPullback.sndHom _ _

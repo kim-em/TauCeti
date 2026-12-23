@@ -11,36 +11,41 @@ import TauCeti.Algebra.Algebra.Unitization
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star projections from idempotents and Dedekind finiteness of tracial C⋆-algebras
 
-Every idempotent `p` (`p * p = p`) in a (possibly non-unital) C⋆-algebra admits a star projection
-`q` generating the same principal right ideal (`q * p = p` and `p * q = q`), proved in the unital
-case using invertibility of `1 + star a * a` and extended to non-unital C⋆-algebras via
-`Unitization ℂ A`.
+Every idempotent $`p` ($`p \cdot p = p`) in a (possibly non-unital) C⋆-algebra admits a star
+projection $`q` generating the same principal right ideal ($`q \cdot p = p` and $`p \cdot q = q`),
+proved in the unital case using invertibility of {forward_lean}`1 + star a * a` and extended to
+non-unital C⋆-algebras via {forward_lean}`Unitization ℂ A`.
 
 As an application to operator algebras and group von Neumann algebras, any unital C⋆-algebra
-carrying a projection-faithful additive tracial map is Dedekind-finite (`a * b = 1 → b * a = 1`),
-which immediately yields von Neumann finiteness for tracial von Neumann algebras such as `L(Γ)`.
+carrying a projection-faithful additive tracial map is Dedekind-finite
+($`a \cdot b = 1 \to b \cdot a = 1`), which immediately yields von Neumann finiteness for tracial
+von Neumann algebras such as $`L(\Gamma)`.
 
 ## Main results
 
-* `CStarAlgebra.isUnit_one_add_star_mul_self`: `1 + star a * a` is a unit in any unital C⋆-algebra.
-* `IsIdempotentElem.exists_isStarProjection_mul_eq`: every idempotent `p` in a (possibly
-  non-unital) C⋆-algebra admits a star projection `q` with `q * p = p` and `p * q = q`.
-* `CStarAlgebra.isDedekindFiniteMonoid_of_tracial`: a unital C⋆-algebra with a projection-faithful
-  additive trace is Dedekind-finite.
+* {forward}`CStarAlgebra.isUnit_one_add_star_mul_self`: {forward_lean}`1 + star a * a` is a unit in
+  any unital C⋆-algebra.
+* {forward}`IsIdempotentElem.exists_isStarProjection_mul_eq`: every idempotent $`p` in a (possibly
+  non-unital) C⋆-algebra admits a star projection $`q` with $`q \cdot p = p` and $`p \cdot q = q`.
+* {forward}`CStarAlgebra.isDedekindFiniteMonoid_of_tracial`: a unital C⋆-algebra with a
+  projection-faithful additive trace is Dedekind-finite.
 
 ## References
 
-* I. Kaplansky, *Projections in Banach algebras*, Ann. of Math. (2) **53** (1951), 235–249,
+* I. Kaplansky, _Projections in Banach algebras_, Ann. of Math. (2) *53* (1951), 235–249,
   Theorem 26.
 -/
 
 public section
 
-/-- In a unital C⋆-algebra, `1 + star a * a` is invertible. -/
+/-- In a unital C⋆-algebra, {lean}`1 + star a * a` is invertible. -/
 theorem CStarAlgebra.isUnit_one_add_star_mul_self {A : Type*} [CStarAlgebra A] (a : A) :
     IsUnit (1 + star a * a) := by
   by_contra h
@@ -88,8 +93,9 @@ private theorem exists_isStarProjection_mul_eq_unital {A : Type*} [CStarAlgebra 
   · rw [IsIdempotentElem, ← mul_assoc (p * s * ↑u⁻¹), ← mul_assoc (p * s * ↑u⁻¹) p, hqp, mul_assoc]
   · rw [IsSelfAdjoint, star_mul, star_mul, hss', huinv_sa, hpsu]
 
-/-- **Kaplansky's theorem on idempotents in C⋆-algebras.** Every idempotent `p` in a C⋆-algebra
-admits a star projection `q` sharing its principal right ideal (`q * p = p` and `p * q = q`). -/
+/-- *Kaplansky's theorem on idempotents in C⋆-algebras.* Every idempotent {lean}`p` in a C⋆-algebra
+admits a star projection $`q` sharing its principal right ideal ($`q \cdot p = p` and
+$`p \cdot q = q`). -/
 theorem IsIdempotentElem.exists_isStarProjection_mul_eq {A : Type*} [NonUnitalCStarAlgebra A]
     {p : A} (hp : IsIdempotentElem p) :
     ∃ q : A, IsStarProjection q ∧ q * p = p ∧ p * q = q := by
@@ -103,7 +109,7 @@ theorem IsIdempotentElem.exists_isStarProjection_mul_eq {A : Type*} [NonUnitalCS
   · exact Unitization.inr_injective (R := ℂ) (by rw [Unitization.inr_mul, hq'coe, hpq])
 
 /-- A unital C⋆-algebra admitting an additive tracial map that vanishes on no nonzero star
-projection is Dedekind-finite (`a * b = 1 → b * a = 1`). -/
+projection is Dedekind-finite ($`a \cdot b = 1 \to b \cdot a = 1`). -/
 theorem CStarAlgebra.isDedekindFiniteMonoid_of_tracial {A F G : Type*} [CStarAlgebra A]
     [AddZero G] [FunLike F A G] [AddMonoidHomClass F A G] (τ : F)
     (htr : ∀ x y : A, τ (x * y) = τ (y * x))

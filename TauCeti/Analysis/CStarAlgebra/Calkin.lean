@@ -15,44 +15,52 @@ import TauCeti.Analysis.InnerProductSpace.BorelCalculus.Cutoff
 import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Idempotent
 import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed ideals of bounded operators and simplicity of the Calkin algebra
 
-Building on `TauCeti.compactOperatorIdeal ℂ H` and `TauCeti.CalkinAlgebra ℂ H` from
-`TauCeti.Analysis.Normed.Operator.Compact.Calkin`, together with closed-ideal `star a * a`
-separation (`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`), spectral cutoffs of normal operators
-(`TauCeti.Analysis.InnerProductSpace.BorelCalculus.Cutoff`), noncompact-idempotent factorization
-(`TauCeti.Analysis.Normed.Operator.Compact.Idempotent`), the compact-operator and separable-range
-ideals (`TauCeti.Analysis.Normed.Operator.Compact.Ideal`), and the open-units simplicity criterion
-(`TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic`), this file proves:
-* **Calkin's classification:** on a separable complex Hilbert space `H`, the closed two-sided
-  ideals of `H →L[ℂ] H` are precisely `⊥`, `TauCeti.compactOperatorIdeal ℂ H`, and `⊤`; moreover,
-  this three-ideal property holds if and only if `H` is separable.
-* **Simplicity of the Calkin algebra:** on a complex Hilbert space `H`, `TauCeti.CalkinAlgebra ℂ H`
-  is algebraically simple (`IsSimpleRing (TauCeti.CalkinAlgebra ℂ H)`) if and only if `H` is
-  separable and infinite-dimensional. In particular, `TauCeti.CalkinAlgebra ℂ ℓ²(ι, ℂ)` is a
-  simple C⋆-algebra for every countably infinite `ι` (such as `ι = ℕ`).
+Building on the compact-operator ideal {name}`TauCeti.compactOperatorIdeal` and the Calkin algebra
+{name}`TauCeti.CalkinAlgebra` from {module}`TauCeti.Analysis.Normed.Operator.Compact.Calkin`,
+together with closed-ideal $`a^* a` separation
+({module}`TauCeti.Analysis.CStarAlgebra.Hereditary.Ideal`), spectral cutoffs of normal operators
+({module}`TauCeti.Analysis.InnerProductSpace.BorelCalculus.Cutoff`), noncompact-idempotent
+factorization ({module}`TauCeti.Analysis.Normed.Operator.Compact.Idempotent`), the
+compact-operator and separable-range ideals
+({module}`TauCeti.Analysis.Normed.Operator.Compact.Ideal`), and the open-units simplicity criterion
+({module}`TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic`), this file proves:
+* *Calkin's classification:* on a separable complex Hilbert space $`H`, the closed two-sided
+  ideals of $`H \to_{L[\mathbb{C}]} H` are precisely $`\bot`, the compact-operator ideal
+  {name}`TauCeti.compactOperatorIdeal` of $`H`, and $`\top`; moreover, this three-ideal property
+  holds if and only if $`H` is separable.
+* *Simplicity of the Calkin algebra:* on a complex Hilbert space $`H`, the Calkin algebra
+  {name}`TauCeti.CalkinAlgebra` of $`H` is algebraically simple ({name}`IsSimpleRing`) if and only
+  if $`H` is separable and infinite-dimensional. In particular, the Calkin algebra of
+  $`\ell^2(\iota, \mathbb{C})` is a simple C⋆-algebra for every countably infinite $`\iota` (such as
+  $`\iota = \mathbb{N}`).
 
 ## Main declarations
 
-* `TauCeti.eq_bot_or_eq_compactOperatorIdeal_or_eq_top_of_isClosed` and
-  `TauCeti.forall_isClosed_eq_bot_or_eq_compactOperatorIdeal_or_eq_top_iff`: Calkin's
-  classification of closed two-sided ideals of `H →L[ℂ] H` and its equivalence with
-  `SeparableSpace H`.
-* `TauCeti.CalkinAlgebra.eq_bot_or_eq_top_of_isClosed`,
-  `TauCeti.CalkinAlgebra.isSimpleRing`, and `TauCeti.CalkinAlgebra.isSimpleRing_iff`: closed-ideal
-  triviality and algebraic simplicity characterizations of `TauCeti.CalkinAlgebra ℂ H`, instantiated
-  on `ℓ²(ι, ℂ)` for countably infinite `ι` (in particular `ℓ²(ℕ, ℂ)`) via
-  `TauCeti.CalkinAlgebra.instIsSimpleRingL2`.
+* {forward}`TauCeti.eq_bot_or_eq_compactOperatorIdeal_or_eq_top_of_isClosed` and
+  {forward}`TauCeti.forall_isClosed_eq_bot_or_eq_compactOperatorIdeal_or_eq_top_iff`: Calkin's
+  classification of closed two-sided ideals of $`H \to_{L[\mathbb{C}]} H` and its equivalence with
+  separability of $`H` ({name}`TopologicalSpace.SeparableSpace`).
+* {forward}`TauCeti.CalkinAlgebra.eq_bot_or_eq_top_of_isClosed`,
+  {forward}`TauCeti.CalkinAlgebra.isSimpleRing`, and
+  {forward}`TauCeti.CalkinAlgebra.isSimpleRing_iff`: closed-ideal triviality and algebraic
+  simplicity characterizations of the Calkin algebra {name}`TauCeti.CalkinAlgebra` of $`H`,
+  instantiated on $`\ell^2(\iota, \mathbb{C})` for countably infinite $`\iota` (in particular
+  $`\ell^2(\mathbb{N}, \mathbb{C})`) via {forward}`TauCeti.CalkinAlgebra.instIsSimpleRingL2`.
 
 ## References
 
 * J. W. Calkin, *Two-sided ideals and congruences in the ring of bounded operators in Hilbert
   space*, Annals of Mathematics 42 (1941), 839–873, Theorem 1.7.
-* G. J. Murphy, *C*-Algebras and Operator Theory*, Academic Press (1990), Theorem 2.4.9 and §3.1.
-* K. R. Davidson, *C*-Algebras by Example*, Fields Institute Monographs 6, AMS (1996), Theorem I.5.4
-  and Example I.5.6.
+* G. J. Murphy, _C\*-Algebras and Operator Theory_, Academic Press (1990), Theorem 2.4.9 and §3.1.
+* K. R. Davidson, _C\*-Algebras by Example_, Fields Institute Monographs 6, AMS (1996),
+  Theorem I.5.4 and Example I.5.6.
 -/
 
 public noncomputable section
@@ -66,8 +74,10 @@ section CalkinClassification
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Calkin's theorem on closed ideals of `B(H)`.** On a separable complex Hilbert space `H`,
-every closed two-sided ideal of `H →L[ℂ] H` is `⊥`, `compactOperatorIdeal ℂ H`, or `⊤`. -/
+/-- *Calkin's theorem on closed ideals of $`B(H)`.* On a separable complex Hilbert space {lean}`H`,
+every closed two-sided ideal of {lean}`H →L[ℂ] H` is $`\bot`, {lean}`compactOperatorIdeal ℂ H`, or
+$`\top`.
+-/
 theorem eq_bot_or_eq_compactOperatorIdeal_or_eq_top_of_isClosed [SeparableSpace H]
     {I : TwoSidedIdeal (H →L[ℂ] H)} (hI : IsClosed (I : Set (H →L[ℂ] H))) :
     I = ⊥ ∨ I = compactOperatorIdeal ℂ H ∨ I = ⊤ := by
@@ -88,8 +98,9 @@ theorem eq_bot_or_eq_compactOperatorIdeal_or_eq_top_of_isClosed [SeparableSpace 
       rw [← hv]
       exact I.mul_mem_right _ _ (I.mul_mem_left _ _ hpI)
 
-/-- The closed two-sided ideals of `H →L[ℂ] H` are exhausted by
-`{⊥, compactOperatorIdeal ℂ H, ⊤}` if and only if `H` is separable. -/
+/-- The closed two-sided ideals of {lean}`H →L[ℂ] H` are exhausted by
+{lean}`({⊥, compactOperatorIdeal ℂ H, ⊤} : Set (TwoSidedIdeal (H →L[ℂ] H)))` if and only if
+{lean}`H` is separable. -/
 theorem forall_isClosed_eq_bot_or_eq_compactOperatorIdeal_or_eq_top_iff :
     (∀ I : TwoSidedIdeal (H →L[ℂ] H),
       IsClosed (I : Set (H →L[ℂ] H)) → I = ⊥ ∨ I = compactOperatorIdeal ℂ H ∨ I = ⊤) ↔
@@ -111,8 +122,8 @@ namespace CalkinAlgebra
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- On a separable complex Hilbert space `H`, every closed two-sided ideal of `CalkinAlgebra ℂ H`
-is `⊥` or `⊤`. -/
+/-- On a separable complex Hilbert space {lean}`H`, every closed two-sided ideal of
+{lean}`CalkinAlgebra ℂ H` is $`\bot` or $`\top`. -/
 theorem eq_bot_or_eq_top_of_isClosed [SeparableSpace H] (J : TwoSidedIdeal (CalkinAlgebra ℂ H))
     (hJ : IsClosed (J : Set (CalkinAlgebra ℂ H))) : J = ⊥ ∨ J = ⊤ := by
   let e := TwoSidedIdeal.Quotient.comapMkRelIso (compactOperatorIdeal ℂ H)
@@ -132,8 +143,8 @@ theorem eq_bot_or_eq_top_of_isClosed [SeparableSpace H] (J : TwoSidedIdeal (Calk
   · rw [TwoSidedIdeal.Quotient.comapMkRelIso_apply] at htop
     exact Or.inr <| TwoSidedIdeal.Quotient.comap_mk_eq_top_iff.mp htop
 
-/-- **Simplicity of the Calkin algebra.** When `H` is a separable infinite-dimensional complex
-Hilbert space, `CalkinAlgebra ℂ H` is algebraically simple: it is nontrivial and has no proper
+/-- *Simplicity of the Calkin algebra.* When {lean}`H` is a separable infinite-dimensional complex
+Hilbert space, {lean}`CalkinAlgebra ℂ H` is algebraically simple: it is nontrivial and has no proper
 nonzero two-sided ideals (closed or not). -/
 theorem isSimpleRing [SeparableSpace H] (hH : ¬ FiniteDimensional ℂ H) :
     IsSimpleRing (CalkinAlgebra ℂ H) :=
@@ -142,8 +153,8 @@ theorem isSimpleRing [SeparableSpace H] (hH : ¬ FiniteDimensional ℂ H) :
     (TwoSidedIdeal.eq_bot_or_eq_top_of_forall_isClosed Units.isOpen
       fun J hJ ↦ eq_bot_or_eq_top_of_isClosed J hJ)
 
-/-- The Calkin algebra `CalkinAlgebra ℂ H` is a simple ring if and only if `H` is separable and
-infinite-dimensional. -/
+/-- The Calkin algebra {lean}`CalkinAlgebra ℂ H` is a simple ring if and only if {lean}`H` is
+separable and infinite-dimensional. -/
 theorem isSimpleRing_iff :
     IsSimpleRing (CalkinAlgebra ℂ H) ↔ SeparableSpace H ∧ ¬ FiniteDimensional ℂ H := by
   refine ⟨fun h ↦ ?_, fun ⟨_, hinf⟩ ↦ isSimpleRing hinf⟩
@@ -168,13 +179,13 @@ theorem isSimpleRing_iff :
   · rw [TwoSidedIdeal.Quotient.comap_mk_eq_top_iff.mpr h1] at hlt_top
     exact hlt_top.false
 
-/-- For any infinite index type `ι`, `CalkinAlgebra ℂ ℓ²(ι, ℂ)` is nontrivial. -/
+/-- For any infinite index type {lean}`ι`, {lean}`CalkinAlgebra ℂ ℓ²(ι, ℂ)` is nontrivial. -/
 instance instNontrivialL2 {ι : Type*} [Infinite ι] :
     Nontrivial (CalkinAlgebra ℂ ℓ²(ι, ℂ)) :=
   nontrivial (lp.not_finite (𝕜 := ℂ))
 
-/-- For any countably infinite index type `ι` (in particular `ι = ℕ`), `CalkinAlgebra ℂ ℓ²(ι, ℂ)`
-is a simple C⋆-algebra. -/
+/-- For any countably infinite index type {lean}`ι` (in particular $`\iota = \mathbb{N}`),
+{lean}`CalkinAlgebra ℂ ℓ²(ι, ℂ)` is a simple C⋆-algebra. -/
 instance instIsSimpleRingL2 {ι : Type*} [Countable ι] [Infinite ι] :
     IsSimpleRing (CalkinAlgebra ℂ ℓ²(ι, ℂ)) := by
   have : SeparableSpace ℓ²(ι, ℂ) := lp.separableSpace (by norm_num)

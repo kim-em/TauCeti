@@ -14,6 +14,8 @@ import TauCeti.Analysis.CStarAlgebra.ApproximateUnit.Basic
 import TauCeti.MeasureTheory.Function.L2Space.TranslationKernel
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 
+set_option doc.verso true
+
 /-!
 # Regular covariant representations
 
@@ -35,7 +37,7 @@ countability, or σ-finiteness is assumed: the measure need only be left invaria
 and inner regular with respect to compact sets on sets of finite measure, as the Haar measure
 `MeasureTheory.Measure.haar` of a locally compact group is.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of $`C^*`-Algebras_, Chapter 2.
 
 ## Main definitions
 
@@ -83,8 +85,8 @@ namespace TauCeti.CStarAction
 variable {G A H : Type*} [Group G] [TopologicalSpace G] [NonUnitalCStarAlgebra A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The bounded continuous operator-valued function `r ↦ ρ (α_{r⁻¹}(a))` by which `a` acts in the
-regular covariant representation, as a ⋆-homomorphism in `a`. -/
+/-- The bounded continuous operator-valued function $`r \mapsto \rho (\alpha_{r^{-1}}(a))` by which
+$`a` acts in the regular covariant representation, as a ⋆-homomorphism in $`a`. -/
 private def regularSymbol (α : CStarAction G A) (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) :
     A →⋆ₙₐ[ℂ] (G →ᵇ (H →L[ℂ] H)) where
   toFun a := .ofNormedAddCommGroup (fun r => ρ (α r⁻¹ a))
@@ -107,8 +109,9 @@ variable [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
   [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure μ]
 
 omit [IsLocallyFiniteMeasure μ] in
-/-- Left translation intertwines multiplication by `r ↦ ρ (α_{r⁻¹}(a))` with multiplication by
-`r ↦ ρ (α_{r⁻¹}(α_g(a)))`; this is the covariance of the regular covariant representation. -/
+/-- Left translation intertwines multiplication by $`r \mapsto \rho (\alpha_{r^{-1}}(a))` with
+multiplication by $`r \mapsto \rho (\alpha_{r^{-1}}(\alpha_g(a)))`; this is the covariance of the
+regular covariant representation. -/
 private theorem leftRegular_mulLp_regularSymbol (g : G) (a : A) (ξ : Lp H 2 μ) :
     μ.leftRegular ℂ H 2 g ((regularSymbol α ρ a).mulLp μ 2 ENNReal.ofNat_ne_top ξ) =
       (regularSymbol α ρ (α g a)).mulLp μ 2 ENNReal.ofNat_ne_top (μ.leftRegular ℂ H 2 g ξ) := by
@@ -122,9 +125,9 @@ private theorem leftRegular_mulLp_regularSymbol (g : G) (a : A) (ξ : Lp H 2 μ)
   simp only [Function.comp_apply] at hcomp
   simp [hξ, hL, hcomp, regularSymbol_apply, mul_apply]
 
-/-- The regular covariant representation on `L²(G, H)` induced by a representation `ρ` of `A` on
-`H`: `a` acts by `ξ ↦ (r ↦ ρ (α_{r⁻¹}(a)) (ξ r))` and `s` by left translation
-`ξ ↦ (r ↦ ξ (s⁻¹ r))`. -/
+/-- The regular covariant representation on $`L^2(G, H)` induced by a representation {lean}`ρ` of
+{lean}`A` on {lean}`H`: $`a` acts by $`\xi \mapsto (r \mapsto \rho (\alpha_{r^{-1}}(a)) (\xi r))`
+and $`s` by left translation $`\xi \mapsto (r \mapsto \xi(s^{-1} r))`. -/
 def regular : CovariantRepresentation α (Lp H 2 μ) where
   coefficient :=
     (BoundedContinuousFunction.mulL2StarAlgHom μ).toNonUnitalStarAlgHom.comp (regularSymbol α ρ)
@@ -148,7 +151,7 @@ theorem regular_group : (regular α ρ μ).group = μ.leftRegular ℂ H 2 :=
   (rfl)
 
 /-- The coefficient representation of the regular covariant representation acts by
-`π(a) ξ (r) = ρ (α_{r⁻¹}(a)) (ξ r)` almost everywhere. -/
+$`\pi(a) \xi (r) = \rho (\alpha_{r^{-1}}(a)) (\xi r)` almost everywhere. -/
 theorem coeFn_regular_coefficient (a : A) (ξ : Lp H 2 μ) :
     (regular α ρ μ).coefficient a ξ =ᵐ[μ] fun r => ρ (α r⁻¹ a) (ξ r) := by
   rw [regular_coefficient_apply]
@@ -156,8 +159,8 @@ theorem coeFn_regular_coefficient (a : A) (ξ : Lp H 2 μ) :
 
 variable {α ρ μ} in
 /-- The coefficient representation of the regular covariant representation is determined by its
-pointwise formula: an `L²` class equal almost everywhere to `r ↦ ρ (α_{r⁻¹}(a)) (ξ r)` is
-`π(a) ξ`. -/
+pointwise formula: an $`L^2` class equal almost everywhere to
+$`r \mapsto \rho (\alpha_{r^{-1}}(a)) (\xi r)` is $`\pi(a) \xi`. -/
 theorem regular_coefficient_eq_iff {a : A} {ξ η : Lp H 2 μ} :
     (regular α ρ μ).coefficient a ξ = η ↔ (fun r => ρ (α r⁻¹ a) (ξ r)) =ᵐ[μ] η := by
   rw [regular_coefficient_apply]
@@ -168,7 +171,8 @@ section Nondegenerate
 variable {α ρ μ}
 
 omit [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] in
-/-- If `‖e α_r(b) - α_r(b)‖ ≤ δ`, then `‖ρ(α_{r⁻¹}(e)) ρ(b) w - ρ(b) w‖ ≤ δ ‖w‖`. -/
+/-- If $`\|e \alpha_r(b) - \alpha_r(b)\| \le \delta`, then
+$`\|\rho(\alpha_{r^{-1}}(e)) \rho(b) w - \rho(b) w\| \le \delta \|w\|`. -/
 private theorem norm_sub_le_mul_norm_of_norm_mul_sub_le {e b : A} {w : H} {r : G} {δ : ℝ}
     (h : ‖e * α r b - α r b‖ ≤ δ) : ‖ρ (α r⁻¹ e) (ρ b w) - ρ b w‖ ≤ δ * ‖w‖ := by
   -- `ρ(α_{r⁻¹}(e)) ρ(b) w - ρ(b) w = ρ(α_{r⁻¹}(e α_r(b) - α_r(b))) w`.
@@ -179,9 +183,10 @@ private theorem norm_sub_le_mul_norm_of_norm_mul_sub_le {e b : A} {w : H} {r : G
     (((NonUnitalStarAlgHom.norm_apply_le ρ _).trans (StarAlgEquiv.norm_map _ _).le).trans h)
     (norm_nonneg w)
 
-/-- Along an increasing approximate unit `e`, the regular coefficient operators `π(e)` converge
-on the vector `r ↦ 𝟙_t(r) ρ(b) w` when `t` is compact: there `π(e)` acts by
-`r ↦ 𝟙_t(r) ρ(α_{r⁻¹}(e α_r(b))) w`, and `e α_r(b) → α_r(b)` uniformly for `r ∈ t`. -/
+/-- Along an increasing approximate unit $`e`, the regular coefficient operators $`\pi(e)` converge
+on the vector $`r \mapsto 𝟙_t(r) \rho(b) w` when {lean}`t` is compact: there $`\pi(e)` acts by
+$`r \mapsto 𝟙_t(r) \rho(\alpha_{r^{-1}}(e \alpha_r(b))) w`, and $`e \alpha_r(b) \to \alpha_r(b)`
+uniformly for $`r \in t`. -/
 private theorem tendsto_regular_coefficient_indicatorConstLp [PartialOrder A] {l : Filter A}
     (hl : l.IsIncreasingApproximateUnit) {t : Set G} (ht : MeasurableSet t) (htc : IsCompact t)
     (hμt : μ t ≠ ∞) (b : A) (w : H) :
@@ -218,8 +223,8 @@ private theorem tendsto_regular_coefficient_indicatorConstLp [PartialOrder A] {l
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
         nlinarith
 
-/-- Vectors `r ↦ 𝟙_t(r) v` with `t` of finite measure lie in the closed span of the ranges of the
-regular coefficient operators of a nondegenerate representation. -/
+/-- Vectors $`r \mapsto 𝟙_t(r) v` with {lean}`t` of finite measure lie in the closed span of the
+ranges of the regular coefficient operators of a nondegenerate representation. -/
 private theorem indicatorConstLp_mem_topologicalClosure_span (hρ : ρ.IsNondegenerate)
     {t : Set G} (ht : MeasurableSet t) (hμt : μ t ≠ ∞) (v : H) :
     indicatorConstLp 2 ht hμt v ∈
@@ -258,7 +263,7 @@ private theorem indicatorConstLp_mem_topologicalClosure_span (hρ : ρ.IsNondege
   rw [symmDiff_of_le (hKs n)]
   exact (hK n).le
 
-/-- The regular coefficient representation induced by a nondegenerate representation `ρ` is
+/-- The regular coefficient representation induced by a nondegenerate representation {lean}`ρ` is
 nondegenerate. -/
 theorem isNondegenerate_regular_coefficient (hρ : ρ.IsNondegenerate) :
     (regular α ρ μ).coefficient.IsNondegenerate := by
@@ -272,7 +277,7 @@ theorem isNondegenerate_regular_coefficient (hρ : ρ.IsNondegenerate) :
   exact indicatorConstLp_mem_topologicalClosure_span hρ hs hμs.ne v
 
 /-- For a measure positive on nonempty open sets, such as a Haar measure, the regular coefficient
-representation induced by `ρ` is nondegenerate exactly when `ρ` is. -/
+representation induced by {lean}`ρ` is nondegenerate exactly when {lean}`ρ` is. -/
 @[simp]
 theorem isNondegenerate_regular_coefficient_iff [μ.IsOpenPosMeasure] :
     (regular α ρ μ).coefficient.IsNondegenerate ↔ ρ.IsNondegenerate := by
@@ -337,7 +342,8 @@ private theorem regularMultiplier_eq (m : 𝓜(ℂ, A)) :
   simp only [multiplier_apply_fst, inv_inv, apply_inv_apply]
 
 /-- The multiplier extension of the regular coefficient representation acts pointwise by
-`ρ'(α.multiplier r⁻¹ m)`. This formula applies to every multiplier. -/
+$`\rho'(\operatorname{multiplier}_{\alpha}(r^{-1}, m))`. This formula applies to every multiplier.
+-/
 theorem coeFn_regular_multiplierExtension (m : 𝓜(ℂ, A)) (ξ : Lp H 2 μ) :
     (regular α ρ μ).coefficient.multiplierExtension
         (isNondegenerate_regular_coefficient hρ) m ξ =ᵐ[μ]
@@ -351,9 +357,10 @@ section Integrated
 
 variable {α ρ μ}
 
-/-- Matrix coefficients of the integrated regular representation: for `f ∈ C_c(G, A)` and
-`ξ, η ∈ L²(G, H)`,
-`⟪η, (π ⋊ λ)(f) ξ⟫ = ∫ s, ∫ r, ⟪η r, ρ (α_{r⁻¹}(f s)) (ξ (s⁻¹ r))⟫ dr ds`. -/
+/-- Matrix coefficients of the integrated regular representation: for $`f \in C_c(G, A)` and
+$`\xi, \eta \in L^2(G, H)`,
+$`\langle \eta, (\pi \rtimes \lambda)(f) \xi \rangle = \int \int \langle \eta(r), \rho(\alpha_{r^{-1}}(f(s)))(\xi(s^{-1} r)) \rangle \, dr \, ds`.
+-/
 theorem inner_integratedOperator_regular_apply (f : C_c(G, A)) (η ξ : Lp H 2 μ) :
     ⟪η, (regular α ρ μ).integratedOperator μ f ξ⟫_ℂ =
       ∫ s, ∫ r, ⟪η r, ρ (α r⁻¹ (f s)) (ξ (s⁻¹ * r))⟫_ℂ ∂μ ∂μ := by
@@ -367,8 +374,9 @@ theorem inner_integratedOperator_regular_apply (f : C_c(G, A)) (η ξ : Lp H 2 �
 
 variable [μ.IsOpenPosMeasure]
 
-/-- The integrated regular representation induced by a faithful representation `ρ` of `A` is
-injective on `C_c(G, A)`, for a measure positive on nonempty open sets such as a Haar measure. -/
+/-- The integrated regular representation induced by a faithful representation {lean}`ρ` of
+{lean}`A` is injective on $`C_c(G, A)`, for a measure positive on nonempty open sets such as a Haar
+measure. -/
 theorem injective_integratedOperator_regular (hρ : Function.Injective ρ) :
     Function.Injective ((regular α ρ μ).integratedOperator μ) := by
   refine (injective_iff_map_eq_zero _).2 fun f hf => ?_

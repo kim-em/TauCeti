@@ -8,39 +8,44 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric
 public import TauCeti.Analysis.CStarAlgebra.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norm-preserving lifts through `⋆`-homomorphisms
+# Norm-preserving lifts through $`\star`-homomorphisms
 
-Let `φ : A → B` be a `⋆`-homomorphism between (possibly nonunital) complex C⋆-algebras, for
-instance the quotient map `A → A ⧸ I` by a closed two-sided ideal. A `⋆`-homomorphism is
-contractive, so every preimage `a` of `b` has `‖b‖ ≤ ‖a‖`. This file shows that for `b` in the
-range of `φ` the bound is attained, and that order-theoretic properties of `b` can be lifted along
-with its norm:
+Let $`\varphi : A \to B` be a $`\star`-homomorphism between (possibly nonunital) complex
+C⋆-algebras, for instance the quotient map $`A \to A / I` by a closed two-sided ideal. A
+$`\star`-homomorphism is contractive, so every preimage $`a` of $`b` has $`\|b\| \le \|a\|`. This
+file shows that for $`b` in the range of $`\varphi` the bound is attained, and that order-theoretic
+properties of $`b` can be lifted along with its norm:
 
-* `NonUnitalStarAlgHom.exists_apply_eq_norm_eq`: every `b` in the range of `φ` has a preimage of
-  the same norm;
-* `NonUnitalStarAlgHom.exists_isSelfAdjoint_apply_eq_norm_eq`: every self-adjoint `b` in the
-  range has a self-adjoint preimage of the same norm;
-* `NonUnitalStarAlgHom.exists_nonneg_apply_eq_norm_eq`: every positive `b` in the range has a
-  positive preimage of the same norm. In particular positive contractions lift to positive
-  contractions through a surjective `φ`.
-* `TwoSidedIdeal.Quotient.exists_norm_mk_eq`: every class in a C⋆-quotient `A ⧸ I` has a
-  representative whose norm is the quotient norm `inf_{y ∈ I} ‖a + y‖`.
+* {forward}`NonUnitalStarAlgHom.exists_apply_eq_norm_eq`: every $`b` in the range of $`\varphi` has
+  a preimage of the same norm;
+* {forward}`NonUnitalStarAlgHom.exists_isSelfAdjoint_apply_eq_norm_eq`: every self-adjoint $`b` in
+  the range has a self-adjoint preimage of the same norm;
+* {forward}`NonUnitalStarAlgHom.exists_nonneg_apply_eq_norm_eq`: every positive $`b` in the range
+  has a positive preimage of the same norm. In particular positive contractions lift to positive
+  contractions through a surjective $`\varphi`.
+* {forward}`TwoSidedIdeal.Quotient.exists_norm_mk_eq`: every class in a C⋆-quotient $`A / I` has a
+  representative whose norm is the quotient norm $`\inf_{y \in I} \|a + y\|`.
 
 ## Implementation notes
 
-The self-adjoint lift comes from the real part `s` of an arbitrary preimage of `b` by applying
-the non-unital continuous functional calculus with the function clamping the spectrum to
-`[-‖b‖, ‖b‖]`, and the positive lift is the positive part of the self-adjoint lift. Both functions
-are the identity on the quasispectrum of `b`, and `⋆`-homomorphisms commute with the functional
-calculus (`NonUnitalStarAlgHomClass.map_cfcₙ`). For an arbitrary `b = φ c` with `r = ‖b‖ > 0`, the
-preimage is `c - c * h(c⋆c)` where `h t = max 0 (√t - r) / √t`: the function `h` vanishes on
-`[0, r ^ 2] ⊇ σₙ(b⋆b)`, while `t * (1 - h t) ^ 2 = min t (r ^ 2)` bounds the norm.
+The self-adjoint lift comes from the real part $`s` of an arbitrary preimage of $`b` by applying the
+non-unital continuous functional calculus with the function clamping the spectrum to
+$`[-\|b\|, \|b\|]`, and the positive lift is the positive part of the self-adjoint lift. Both
+functions are the identity on the quasispectrum of $`b`, and $`\star`-homomorphisms commute with the
+functional calculus ({name}`NonUnitalStarAlgHomClass.map_cfcₙ`). For an arbitrary $`b = \varphi c`
+with $`r = \|b\| > 0`, the preimage is $`c - c \cdot h(c^\star c)` where
+$`h t = \max 0 (\sqrt{t} - r) / \sqrt{t}`: the function $`h` vanishes on
+$`[0, r^2] \supseteq \sigma_n(b^\star b)`, while $`t \cdot (1 - h(t))^2 = \min(t, r^2)` bounds the
+norm.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   Encyclopaedia of Mathematical Sciences 122, Springer, 2006, §II.5.1 (quotients of
   C⋆-algebras).
 -/
@@ -54,8 +59,8 @@ namespace NonUnitalStarAlgHom
 variable {F A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- If `f` is the identity on the quasispectrum of `b = φ s` for a self-adjoint `s`, then
-`cfcₙ f s` is another preimage of `b`. -/
+/-- If {lean}`f` is the identity on the quasispectrum of {lean}`b = φ s` for a self-adjoint
+{lean}`s`, then {lean}`cfcₙ f s` is another preimage of {lean}`b`. -/
 private theorem apply_cfcₙ_eq (φ : F) {s : A} (hs : IsSelfAdjoint s) {b : B} (hsb : φ s = b)
     {f : ℝ → ℝ} (hf : Continuous f) (hfb : ∀ x ∈ quasispectrum ℝ b, f x = x) :
     φ (cfcₙ f s) = b := by
@@ -64,12 +69,12 @@ private theorem apply_cfcₙ_eq (φ : F) {s : A} (hs : IsSelfAdjoint s) {b : B} 
   rw [NonUnitalStarAlgHomClass.map_cfcₙ (S := ℂ) φ f s (hf₀ := hf₀) (hφ := map_continuous φ)
     (hφa := hs.map φ), cfcₙ_congr (g := id) hfb, cfcₙ_id ℝ (φ s) (hs.map φ)]
 
-/-- A `⋆`-homomorphism of C⋆-algebras is contractive, so every preimage of `b` has norm at
-least `‖b‖`. -/
+/-- A $`\star`-homomorphism of C⋆-algebras is contractive, so every preimage of {lean}`b` has norm
+at least $`\|b\|`. -/
 private theorem norm_le_of_apply_eq (φ : F) {a : A} {b : B} (h : φ a = b) : ‖b‖ ≤ ‖a‖ :=
   h ▸ norm_apply_le φ a
 
-/-- A `⋆`-homomorphism of C⋆-algebras maps some self-adjoint element of the same norm onto any
+/-- A $`\star`-homomorphism of C⋆-algebras maps some self-adjoint element of the same norm onto any
 given self-adjoint element of its range. -/
 theorem exists_isSelfAdjoint_apply_eq_norm_eq (φ : F) {b : B} (hbφ : b ∈ Set.range φ)
     (hb : IsSelfAdjoint b) : ∃ a, IsSelfAdjoint a ∧ φ a = b ∧ ‖a‖ = ‖b‖ := by
@@ -90,8 +95,8 @@ theorem exists_isSelfAdjoint_apply_eq_norm_eq (φ : F) {b : B} (hbφ : b ∈ Set
     exact ⟨le_max_left _ _, max_le (by linarith) (min_le_right _ _)⟩
   · exact norm_le_of_apply_eq φ hfa
 
-/-- The cutoff `t ↦ max 0 (√t - r) / √t` is continuous for `r > 0`: it vanishes on
-`(-∞, r ^ 2)`, a neighbourhood of every `t ≤ 0`, where `√t` vanishes. -/
+/-- The cutoff $`t \mapsto \max 0 (\sqrt{t} - r) / \sqrt{t}` is continuous for $`r > 0`: it vanishes
+on $`(-\infty, r^2)`, a neighbourhood of every $`t \le 0`, where $`\sqrt{t}` vanishes. -/
 private theorem continuous_cutoff {r : ℝ} (hr : 0 < r) :
     Continuous fun t : ℝ ↦ max 0 (√t - r) / √t := by
   refine continuous_iff_continuousAt.2 fun t ↦ ?_
@@ -102,8 +107,8 @@ private theorem continuous_cutoff {r : ℝ} (hr : 0 < r) :
     filter_upwards [eventually_lt_nhds (ht.trans_lt (pow_pos hr 2))] with u hu
     rw [max_eq_left (sub_nonpos.2 ((Real.sqrt_lt' hr).2 hu).le), zero_div]
 
-/-- For `t ≥ 0` and `r > 0`, damping `t` by the cutoff gives `t * (1 - h t) ^ 2 = min t (r ^ 2)`,
-which is at most `r ^ 2`. -/
+/-- For $`t \ge 0` and $`r > 0`, damping {lean}`t` by the cutoff gives
+$`t \cdot (1 - h(t))^2 = \min(t, r^2)`, which is at most $`r^2`. -/
 private theorem mul_one_sub_cutoff_sq_le {r t : ℝ} (hr : 0 < r) (ht : 0 ≤ t) :
     t * (1 - max 0 (√t - r) / √t) ^ 2 ≤ r ^ 2 := by
   rcases le_or_gt √t r with hle | hlt
@@ -114,7 +119,7 @@ private theorem mul_one_sub_cutoff_sq_le {r t : ℝ} (hr : 0 < r) (ht : 0 ≤ t)
     rw [max_eq_right (sub_nonneg.2 hlt.le), this, div_pow, Real.sq_sqrt ht]
     exact (mul_div_cancel₀ _ (Real.sqrt_pos.1 hu).ne').le
 
-/-- Every element of the range of a `⋆`-homomorphism of C⋆-algebras has a preimage of the same
+/-- Every element of the range of a $`\star`-homomorphism of C⋆-algebras has a preimage of the same
 norm. For a quotient map this says that the quotient norm is attained. -/
 theorem exists_apply_eq_norm_eq (φ : F) {b : B} (hbφ : b ∈ Set.range φ) :
     ∃ a, φ a = b ∧ ‖a‖ = ‖b‖ := by
@@ -166,9 +171,9 @@ theorem exists_apply_eq_norm_eq (φ : F) {b : B} (hbφ : b ∈ Set.range φ) :
 
 variable [PartialOrder A] [StarOrderedRing A] [PartialOrder B] [StarOrderedRing B]
 
-/-- A `⋆`-homomorphism of C⋆-algebras maps some positive element of the same norm onto any given
-positive element of its range. In particular, positive contractions lift to positive contractions
-through a surjective `φ`. -/
+/-- A $`\star`-homomorphism of C⋆-algebras maps some positive element of the same norm onto any
+given positive element of its range. In particular, positive contractions lift to positive
+contractions through a surjective {lean}`φ`. -/
 theorem exists_nonneg_apply_eq_norm_eq (φ : F) {b : B} (hbφ : b ∈ Set.range φ) (hb : 0 ≤ b) :
     ∃ a, 0 ≤ a ∧ φ a = b ∧ ‖a‖ = ‖b‖ := by
   obtain ⟨s, hs, hsb, hsn⟩ := exists_isSelfAdjoint_apply_eq_norm_eq φ hbφ hb.isSelfAdjoint
@@ -185,7 +190,7 @@ namespace TwoSidedIdeal.Quotient
 variable {A : Type*} [NonUnitalCStarAlgebra A] {I : TwoSidedIdeal A} [IsClosed (I : Set A)]
 
 /-- In the quotient of a C⋆-algebra by a closed two-sided ideal, every class has a representative
-whose norm equals the quotient norm: the infimum in `TwoSidedIdeal.Quotient.norm_mk_eq` is
+whose norm equals the quotient norm: the infimum in {name}`TwoSidedIdeal.Quotient.norm_mk_eq` is
 attained. -/
 theorem exists_norm_mk_eq (x : A ⧸ I) : ∃ a : A, mk I a = x ∧ ‖a‖ = ‖x‖ := by
   simpa only [mkStarAlgHom_apply] using

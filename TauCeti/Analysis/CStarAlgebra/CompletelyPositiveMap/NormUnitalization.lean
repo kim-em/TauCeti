@@ -13,55 +13,68 @@ import TauCeti.Algebra.Ring.Idempotent.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.InvSqrt
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.CStarAlgebra.Matrix.ProjectionCorner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm unitalization of a completely positive contraction
 
-This file is the norm unitalization of a completely positive contraction
-`φ : A → M_k` on a unital C⋆-algebra whose unit is almost sent to a projection,
-`δ = ‖φ(1) - φ(1)²‖ < 1/4`. The rounding `Q = χ_{[1/2, ∞)}(φ(1))` (`TauCeti.roundProjection`)
-is a projection with `‖(1 - Q)φ(1)‖ ≤ 2δ` (`TauCeti.norm_one_sub_roundProjection_mul_le`).
+This file is the norm unitalization of a completely positive contraction $`\varphi : A \to M_k` on a
+unital C⋆-algebra whose unit is almost sent to a projection,
+$`\delta = \|\varphi(1) - \varphi(1)^2\| < 1/4`. The rounding
+$`Q = \chi_{[1/2, \infty)}(\varphi(1))` ({name}`TauCeti.roundProjection`) is a projection with
+$`\|(1 - Q)\varphi(1)\| \le 2\delta` ({name}`TauCeti.norm_one_sub_roundProjection_mul_le`).
 
-The Kadison–Schwarz inequality `φ(b)φ(b)⋆ ≤ φ(bb⋆) ≤ ‖b‖²φ(1)` gives
-`‖(1 - Q)φ(b)‖² ≤ ‖b‖²‖(1 - Q)φ(1)(1 - Q)‖ ≤ 2δ‖b‖²`. So the compression `QφQ` keeps the norm
-multiplicativity defects of `φ` up to `2δ‖a‖‖b‖`: closeness of `QφQ` to `φ` alone does not give
-this, because compressing creates the cross term `Qφ(a)(1 - Q)·(1 - Q)φ(b)Q`.
+The Kadison–Schwarz inequality
+$`\varphi(b)\varphi(b)^\star \le \varphi(bb^\star) \le \|b\|^2\varphi(1)` gives
+$`\|(1 - Q)\varphi(b)\|^2 \le \|b\|^2\|(1 - Q)\varphi(1)(1 - Q)\| \le 2\delta\|b\|^2`. So the
+compression $`Q\varphi Q` keeps the norm multiplicativity defects of $`\varphi` up to
+$`2\delta\|a\|\|b\|`: closeness of $`Q\varphi Q` to $`\varphi` alone does not give this, because
+compressing creates the cross term $`Q\varphi(a)(1 - Q)\cdot(1 - Q)\varphi(b)Q`.
 
 Renormalizing the compression gives a completely positive map that is unital onto the corner
-`Q M_k Q`. With `k = Qφ(1)Q + (1 - Q)`, which is within `2δ` of `1`, and `g = k^{-1/2}`
-(`IsSelfAdjoint.exists_isSelfAdjoint_mul_mul_eq_one`, by the continuous functional calculus for
-`t ↦ t^{-1/2}`, which moves points of `[3/4, 5/4]` by at most their distance to `1`), the map
-`ψ(a) = gQφ(a)Qg` satisfies `ψ(1) = Q`, is within `5δ‖a‖` of `QφQ`, and keeps the norm defects of
-`φ` up to `17δ‖a‖‖b‖` when `δ ≤ 1/8` (`CompletelyPositiveMap.exists_renormalized_compress`).
-Since `‖φ(1) - Q‖ ≤ 2δ`, `Q` is nonzero as soon as `‖φ(1)‖ > 2δ`
-(`TauCeti.roundProjection_ne_zero`).
+$`Q M_k Q`. With $`k = Q\varphi(1)Q + (1 - Q)`, which is within $`2\delta` of $`1`, and
+$`g = k^{-1/2}` ({name}`IsSelfAdjoint.exists_isSelfAdjoint_mul_mul_eq_one`, by the continuous
+functional calculus for $`t \mapsto t^{-1/2}`, which moves points of $`[3/4, 5/4]` by at most their
+distance to $`1`), the map $`\psi(a) = gQ\varphi(a)Qg` satisfies $`\psi(1) = Q`, is within
+$`5\delta\|a\|` of $`Q\varphi Q`, and keeps the norm defects of $`\varphi` up to
+$`17\delta\|a\|\|b\|` when $`\delta \le 1/8`
+({forward}`CompletelyPositiveMap.exists_renormalized_compress`). Since
+$`\|\varphi(1) - Q\| \le 2\delta`, $`Q` is nonzero as soon as $`\|\varphi(1)\| > 2\delta`
+({name}`TauCeti.roundProjection_ne_zero`).
 
-Identifying the corner `Q M_k Q` with `M_r`, `r = rank Q`, the trace of `ψ` is recovered as soon
-as `tr_k φ(1)` is close to `1`: then `tr_k Q` is close to `1`, so `1 - Q` is small in the normalized
-2-norm, `tr_k(Qφ(a)Q)` is close to `tr_k φ(a)`, and `tr_k` restricts to `(tr_k Q) tr_r` on the
-corner (`CStarMatrix.normalizedTrace_map_eq_mul`).
+Identifying the corner $`Q M_k Q` with $`M_r`, $`r = \operatorname{rank} Q`, the trace of $`\psi` is
+recovered as soon as $`tr_k \varphi(1)` is close to $`1`: then $`tr_k Q` is close to $`1`, so
+$`1 - Q` is small in the normalized 2-norm, $`tr_k(Q\varphi(a)Q)` is close to $`tr_k \varphi(a)`,
+and $`tr_k` restricts to $`(tr_k Q) tr_r` on the corner
+({name}`CStarMatrix.normalizedTrace_map_eq_mul`).
 
 ## Main declarations
 
-* `CompletelyPositiveMap.norm_mul_map_sq_le`, `CompletelyPositiveMap.norm_map_mul_sq_le`:
-  `‖Tφ(b)‖² ≤ ‖b‖²‖Tφ(1)T⋆‖` and `‖φ(b)T‖² ≤ ‖b‖²‖T⋆φ(1)T‖` for every `T`.
-* `CompletelyPositiveMap.norm_compress_map_mul_sub_le`,
-  `CompletelyPositiveMap.norm_roundProjection_compress_map_mul_sub_le`: the defect estimate for
-  `QφQ`.
-* `CompletelyPositiveMap.norm_compress_map_le`: `‖Qφ(a)Q‖ ≤ ‖a‖` for a contraction `Q`.
-* `CompletelyPositiveMap.norm_map_mul_sub_le_of_norm_sub_compress_le`: a contraction close to
-  `QφQ` keeps the norm defects of `φ`.
-* `CompletelyPositiveMap.exists_renormalized_compress`: the norm unitalization, with `ψ(1) = Q`, the
-  `5δ` closeness and the `17δ` product estimate.
-* `CompletelyPositiveMap.exists_unital_compress`: the corresponding unital map to
-  `M_{rank Q}(ℂ)` with the same estimates.
-* `CompletelyPositiveMap.exists_unital_normalizedTrace_sub_le`: if moreover
-  `|tr_k φ(1) - 1| ≤ η`, the unital map `ψ` into `M_r` recovers the normalized trace of `φ`,
-  `|tr_r ψ(a) - tr_k φ(a)| ≤ (η + 7δ + (η + 2δ)^{1/2})‖a‖`.
+* {forward}`CompletelyPositiveMap.norm_mul_map_sq_le`,
+  {forward}`CompletelyPositiveMap.norm_map_mul_sq_le`:
+  $`\|T\varphi(b)\|^2 \le \|b\|^2\|T\varphi(1)T^\star\|` and
+  $`\|\varphi(b)T\|^2 \le \|b\|^2\|T^\star\varphi(1)T\|` for every $`T`.
+* {forward}`CompletelyPositiveMap.norm_compress_map_mul_sub_le`,
+  {forward}`CompletelyPositiveMap.norm_roundProjection_compress_map_mul_sub_le`: the defect estimate
+  for $`Q\varphi Q`.
+* {forward}`CompletelyPositiveMap.norm_compress_map_le`: $`\|Q\varphi(a)Q\| \le \|a\|` for a
+  contraction $`Q`.
+* {forward}`CompletelyPositiveMap.norm_map_mul_sub_le_of_norm_sub_compress_le`: a contraction close
+  to $`Q\varphi Q` keeps the norm defects of $`\varphi`.
+* {forward}`CompletelyPositiveMap.exists_renormalized_compress`: the norm unitalization, with
+  $`\psi(1) = Q`, the $`5\delta` closeness and the $`17\delta` product estimate.
+* {forward}`CompletelyPositiveMap.exists_unital_compress`: the corresponding unital map to
+  $`M_{\operatorname{rank} Q}(\mathbb{C})` with the same estimates.
+* {forward}`CompletelyPositiveMap.exists_unital_normalizedTrace_sub_le`: if moreover
+  $`|tr_k \varphi(1) - 1| \le \eta`, the unital map $`\psi` into $`M_r` recovers the normalized
+  trace of $`\varphi`,
+  $`|tr_r \psi(a) - tr_k \varphi(a)| \le (\eta + 7\delta + (\eta + 2\delta)^{1/2})\|a\|`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2, Lemma 2.7. This file is the
   operator-norm version of its unitalization.
 -/
@@ -79,9 +92,10 @@ variable {n : Type*} [Fintype n]
   {φ : A →CP CStarMatrix n n ℂ} (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖)
 include hφ
 
-/-- **Cutting a completely positive contraction.** For a completely positive contraction
-`φ : A → M_k` on a unital C⋆-algebra and any `T ∈ M_k`, `‖Tφ(b)‖² ≤ ‖b‖²‖Tφ(1)T⋆‖`, from
-`φ(b)φ(b)⋆ ≤ φ(bb⋆) ≤ ‖b‖²φ(1)`. -/
+/-- *Cutting a completely positive contraction.* For a completely positive contraction
+$`\varphi : A \to M_k` on a unital C⋆-algebra and any $`T \in M_k`,
+$`\|T\varphi(b)\|^2 \le \|b\|^2\|T\varphi(1)T^\star\|`, from
+$`\varphi(b)\varphi(b)^\star \le \varphi(bb^\star) \le \|b\|^2\varphi(1)`. -/
 theorem norm_mul_map_sq_le (T : CStarMatrix n n ℂ) (b : A) :
     ‖T * φ b‖ ^ 2 ≤ ‖b‖ ^ 2 * ‖T * φ 1 * star T‖ := by
   have hks : φ b * star (φ b) ≤ φ (b * star b) := by
@@ -101,26 +115,28 @@ theorem norm_mul_map_sq_le (T : CStarMatrix n n ℂ) (b : A) :
     _ = ‖b‖ ^ 2 * ‖T * φ 1 * star T‖ := by
         rw [norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
 
-/-- The mirror of `CompletelyPositiveMap.norm_mul_map_sq_le`: for a completely positive
-contraction `φ : A → M_k` on a unital C⋆-algebra and any `T ∈ M_k`,
-`‖φ(b)T‖² ≤ ‖b‖²‖T⋆φ(1)T‖`. -/
+/-- The mirror of {name}`CompletelyPositiveMap.norm_mul_map_sq_le`: for a completely positive
+contraction $`\varphi : A \to M_k` on a unital C⋆-algebra and any $`T \in M_k`,
+$`\|\varphi(b)T\|^2 \le \|b\|^2\|T^\star\varphi(1)T\|`. -/
 theorem norm_map_mul_sq_le (T : CStarMatrix n n ℂ) (b : A) :
     ‖φ b * T‖ ^ 2 ≤ ‖b‖ ^ 2 * ‖star T * φ 1 * T‖ := by
   have h := norm_mul_map_sq_le hφ (star T) (star b)
   rwa [φ.map_star, ← norm_star, star_mul, star_star, star_star, norm_star] at h
 
-/-- Compressing a completely positive contraction `φ : A → M_k` by a contraction `Q` gives a
-contraction: `‖Qφ(a)Q‖ ≤ ‖a‖`. -/
+/-- Compressing a completely positive contraction $`\varphi : A \to M_k` by a contraction {lean}`Q`
+gives a contraction: $`\|Q\varphi(a)Q\| \le \|a\|`. -/
 theorem norm_compress_map_le {Q : CStarMatrix n n ℂ} (hQ : ‖Q‖ ≤ 1) (a : A) :
     ‖Q * φ a * Q‖ ≤ ‖a‖ :=
   (norm_mul_mul_le_of_norm_le_one hQ hQ _).trans (hφ a)
 
-/-- **Compressing a completely positive contraction by a projection.** Let `φ : A → M_k` be a
-completely positive contraction on a unital C⋆-algebra and `Q` a projection with
-`‖(1 - Q)φ(1)(1 - Q)‖ ≤ ε`. Then the compression `QφQ` keeps the norm defects of `φ` up to
-`ε‖a‖‖b‖`: the cross term `Qφ(a)(1 - Q)·(1 - Q)φ(b)Q` of
-`Qφ(ab)Q - Qφ(a)Q·Qφ(b)Q = Q(φ(ab) - φ(a)φ(b))Q + Qφ(a)(1 - Q)·(1 - Q)φ(b)Q` has norm at most
-`ε‖a‖‖b‖` by `CompletelyPositiveMap.norm_mul_map_sq_le` and its mirror. -/
+/-- *Compressing a completely positive contraction by a projection.* Let $`\varphi : A \to M_k` be a
+completely positive contraction on a unital C⋆-algebra and {lean}`Q` a projection with
+$`\|(1 - Q)\varphi(1)(1 - Q)\| \le \varepsilon`. Then the compression $`Q\varphi Q` keeps the norm
+defects of {lean}`φ` up to $`\varepsilon\|a\|\|b\|`: the cross term
+$`Q\varphi(a)(1 - Q)\cdot(1 - Q)\varphi(b)Q` of
+$`Q\varphi(ab)Q - Q\varphi(a)Q\cdot Q\varphi(b)Q = Q(\varphi(ab) - \varphi(a)\varphi(b))Q + Q\varphi(a)(1 - Q)\cdot(1 - Q)\varphi(b)Q`
+has norm at most $`\varepsilon\|a\|\|b\|` by {name}`CompletelyPositiveMap.norm_mul_map_sq_le` and
+its mirror. -/
 theorem norm_compress_map_mul_sub_le [DecidableEq n] {Q : CStarMatrix n n ℂ}
     (hQ : IsStarProjection Q) {ε : ℝ}
     (hε : ‖(1 - Q) * φ 1 * (1 - Q)‖ ≤ ε) (a b : A) :
@@ -151,11 +167,13 @@ theorem norm_compress_map_mul_sub_le [DecidableEq n] {Q : CStarMatrix n n ℂ}
         · exact norm_mul_le_of_norm_le_one_right hQn _
     _ ≤ ε * ‖a‖ * ‖b‖ := hab
 
-/-- **Rounding `φ(1)` to a projection.** For a completely positive contraction `φ : A → M_k` on a
-unital C⋆-algebra with `δ = ‖φ(1) - φ(1)²‖ < 1/4`, the rounding `Q = χ_{[1/2, ∞)}(φ(1))` is a
-projection with `‖φ(1) - Q‖ ≤ 2δ` (`TauCeti.norm_sub_roundProjection_le`), and the compression
-`QφQ` satisfies
-`‖Qφ(ab)Q - Qφ(a)Q·Qφ(b)Q‖ ≤ ‖φ(ab) - φ(a)φ(b)‖ + 2δ‖a‖‖b‖`. -/
+/-- *Rounding $`\varphi(1)` to a projection.* For a completely positive contraction
+$`\varphi : A \to M_k` on a unital C⋆-algebra with $`\delta = \|\varphi(1) - \varphi(1)^2\| < 1/4`,
+the rounding $`Q = \chi_{[1/2, \infty)}(\varphi(1))` is a projection with
+$`\|\varphi(1) - Q\| \le 2\delta` ({name}`TauCeti.norm_sub_roundProjection_le`), and the compression
+$`Q\varphi Q` satisfies
+$`\|Q\varphi(ab)Q - Q\varphi(a)Q\cdot Q\varphi(b)Q\| \le \|\varphi(ab) - \varphi(a)\varphi(b)\| + 2\delta\|a\|\|b\|`.
+-/
 theorem norm_roundProjection_compress_map_mul_sub_le [DecidableEq n]
     (hδ : ‖φ 1 - φ 1 ^ 2‖ < 1 / 4) (a b : A) :
     ‖roundProjection (φ 1) * φ (a * b) * roundProjection (φ 1) -
@@ -167,9 +185,11 @@ theorem norm_roundProjection_compress_map_mul_sub_le [DecidableEq n]
   exact norm_compress_map_mul_sub_le hφ hQ
     (norm_one_sub_roundProjection_mul_mul_one_sub_le h1 le_rfl hδ) a b
 
-/-- **A contraction close to the compression keeps the norm defects.** If `Q` is a projection
-with `‖(1 - Q)φ(1)(1 - Q)‖ ≤ ε` and `ψ : A → M_k` is a contraction with `‖ψ(a) - Qφ(a)Q‖ ≤ c‖a‖`
-for all `a`, then `‖ψ(ab) - ψ(a)ψ(b)‖ ≤ ‖φ(ab) - φ(a)φ(b)‖ + (ε + 3c)‖a‖‖b‖`. -/
+/-- *A contraction close to the compression keeps the norm defects.* If {lean}`Q` is a projection
+with $`\|(1 - Q)\varphi(1)(1 - Q)\| \le \varepsilon` and $`\psi : A \to M_k` is a contraction with
+$`\|\psi(a) - Q\varphi(a)Q\| \le c\|a\|` for all {lean}`a`, then
+$`\|\psi(ab) - \psi(a)\psi(b)\| \le \|\varphi(ab) - \varphi(a)\varphi(b)\| + (\varepsilon + 3c)\|a\|\|b\|`.
+-/
 theorem norm_map_mul_sub_le_of_norm_sub_compress_le [DecidableEq n] {Q : CStarMatrix n n ℂ}
     (hQ : IsStarProjection Q) {ε c : ℝ} (hε : ‖(1 - Q) * φ 1 * (1 - Q)‖ ≤ ε) (hc : 0 ≤ c)
     (ψ : A → CStarMatrix n n ℂ) (hψn : ∀ a, ‖ψ a‖ ≤ ‖a‖)
@@ -198,12 +218,13 @@ theorem norm_map_mul_sub_le_of_norm_sub_compress_le [DecidableEq n] {Q : CStarMa
         · exact mul_le_mul (hψn a) h3 (norm_nonneg _) (norm_nonneg _)
     _ = ‖φ (a * b) - φ a * φ b‖ + (ε + 3 * c) * ‖a‖ * ‖b‖ := by ring
 
-/-- **The norm unitalization** (Brown, Lemma 2.7, operator-norm version). Let `φ : A → M_k` be a
-completely positive contraction on a unital C⋆-algebra with `‖φ(1) - φ(1)²‖ ≤ δ ≤ 1/8`, and
-`Q = χ_{[1/2, ∞)}(φ(1))`. Then there is a completely positive `ψ : A → M_k` with values in the
-corner `Q M_k Q` and `ψ(1) = Q`, so unital onto the corner, with `‖ψ(a) - Qφ(a)Q‖ ≤ 5δ‖a‖` and
-`‖ψ(ab) - ψ(a)ψ(b)‖ ≤ ‖φ(ab) - φ(a)φ(b)‖ + 17δ‖a‖‖b‖`. It is `ψ(a) = gQφ(a)Qg` for
-`g = (Qφ(1)Q + (1 - Q))^{-1/2}`. -/
+/-- *The norm unitalization* (Brown, Lemma 2.7, operator-norm version). Let $`\varphi : A \to M_k`
+be a completely positive contraction on a unital C⋆-algebra with
+$`\|\varphi(1) - \varphi(1)^2\| \le \delta \le 1/8`, and $`Q = \chi_{[1/2, \infty)}(\varphi(1))`.
+Then there is a completely positive $`\psi : A \to M_k` with values in the corner $`Q M_k Q` and
+$`\psi(1) = Q`, so unital onto the corner, with $`\|\psi(a) - Q\varphi(a)Q\| \le 5\delta\|a\|` and
+$`\|\psi(ab) - \psi(a)\psi(b)\| \le \|\varphi(ab) - \varphi(a)\varphi(b)\| + 17\delta\|a\|\|b\|`. It
+is $`\psi(a) = gQ\varphi(a)Qg` for $`g = (Q\varphi(1)Q + (1 - Q))^{-1/2}`. -/
 theorem exists_renormalized_compress [DecidableEq n] {δ : ℝ} (hδ : ‖φ 1 - φ 1 ^ 2‖ ≤ δ)
     (hδ8 : δ ≤ 1 / 8) :
     ∃ ψ : A →CP CStarMatrix n n ℂ, ψ 1 = roundProjection (φ 1) ∧
@@ -249,11 +270,11 @@ theorem exists_renormalized_compress [DecidableEq n] {δ : ℝ} (hδ : ‖φ 1 -
   have := norm_map_mul_sub_le_of_norm_sub_compress_le hφ hQ hε (by positivity) ψ hψn hclose a b
   linarith [mul_nonneg (norm_nonneg a) (norm_nonneg b)]
 
-/-- The norm unitalization gives a unital completely positive map to a full matrix algebra of
-size `rank Q`, where `Q` is the projection obtained by rounding `φ(1)`. In the ambient matrix
-algebra its corner embedding is within `5δ‖a‖` of the compression of `φ(a)`. Its operator-norm
-multiplicativity defect increases by at most `17δ‖a‖‖b‖`. The target size is positive whenever
-`‖φ(1)‖ > 2δ`. -/
+/-- The norm unitalization gives a unital completely positive map to a full matrix algebra of size
+$`\operatorname{rank} Q`, where $`Q` is the projection obtained by rounding $`\varphi(1)`. In the
+ambient matrix algebra its corner embedding is within $`5\delta\|a\|` of the compression of
+$`\varphi(a)`. Its operator-norm multiplicativity defect increases by at most $`17\delta\|a\|\|b\|`.
+The target size is positive whenever $`\|\varphi(1)\| > 2\delta`. -/
 theorem exists_unital_compress [DecidableEq n] {δ : ℝ} (hδ : ‖φ 1 - φ 1 ^ 2‖ ≤ δ)
     (hδ8 : δ ≤ 1 / 8) :
     let Q := roundProjection (φ 1)
@@ -288,9 +309,9 @@ theorem exists_unital_compress [DecidableEq n] {δ : ℝ} (hδ : ‖φ 1 - φ 1 
     exact hdefect a b
 
 omit hφ in
-/-- Comparison of normalized traces through a corner embedding `ι : M_r → M_k` with `ι(1) = Q`:
-if `|1 - tr_k Q| ≤ κ` and `ι(x)` is within `c` of `QyQ`, then `tr_r x` is within
-`κ|tr_r x| + c + κ^{1/2}‖y‖` of `tr_k y`. -/
+/-- Comparison of normalized traces through a corner embedding $`\iota : M_r \to M_k` with
+$`\iota(1) = Q`: if $`|1 - tr_k Q| \le \kappa` and $`\iota(x)` is within {lean}`c` of $`QyQ`, then
+$`tr_r x` is within $`\kappa|tr_r x| + c + \kappa^{1/2}\|y\|` of $`tr_k y`. -/
 private theorem norm_normalizedTrace_sub_le_of_corner {r : ℕ}
     {Q : CStarMatrix n n ℂ} (hQ : IsStarProjection Q)
     (ι : CStarMatrix (Fin r) (Fin r) ℂ →⋆ₙₐ[ℂ] CStarMatrix n n ℂ) (hι1 : ι 1 = Q) {κ c : ℝ}
@@ -332,11 +353,11 @@ private theorem norm_normalizedTrace_sub_le_of_corner {r : ℕ}
   refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans (add_le_add ?_ hcl)) hrest)
   exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right hκ (norm_nonneg _))
 
-/-- **Trace recovery of the norm unitalization.** Let `φ : A → M_k` be a completely positive
-contraction on a unital C⋆-algebra with `‖φ(1) - φ(1)²‖ ≤ δ ≤ 1/8` and `|tr_k φ(1) - 1| ≤ η`. Then
-there is a unital completely positive `ψ : A → M_r` with
-`|tr_r ψ(a) - tr_k φ(a)| ≤ (η + 7δ + (η + 2δ)^{1/2})‖a‖` and
-`‖ψ(ab) - ψ(a)ψ(b)‖ ≤ ‖φ(ab) - φ(a)φ(b)‖ + 17δ‖a‖‖b‖`. -/
+/-- *Trace recovery of the norm unitalization.* Let $`\varphi : A \to M_k` be a completely positive
+contraction on a unital C⋆-algebra with $`\|\varphi(1) - \varphi(1)^2\| \le \delta \le 1/8` and
+$`|tr_k \varphi(1) - 1| \le \eta`. Then there is a unital completely positive $`\psi : A \to M_r`
+with $`|tr_r \psi(a) - tr_k \varphi(a)| \le (\eta + 7\delta + (\eta + 2\delta)^{1/2})\|a\|` and
+$`\|\psi(ab) - \psi(a)\psi(b)\| \le \|\varphi(ab) - \varphi(a)\varphi(b)\| + 17\delta\|a\|\|b\|`. -/
 theorem exists_unital_normalizedTrace_sub_le [DecidableEq n] {δ η : ℝ}
     (hδ : ‖φ 1 - φ 1 ^ 2‖ ≤ δ) (hδ8 : δ ≤ 1 / 8) (hη : ‖normalizedTrace (φ 1) - 1‖ ≤ η) :
     ∃ (r : ℕ) (ψ : A →CP CStarMatrix (Fin r) (Fin r) ℂ), ψ 1 = 1 ∧

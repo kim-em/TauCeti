@@ -11,13 +11,15 @@ public import TauCeti.Analysis.CStarAlgebra.Pullback
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 
+set_option doc.verso true
+
 /-!
 # Mapping cones of `⋆`-homomorphisms of C⋆-algebras
 
 For a `⋆`-homomorphism `φ : A →⋆ₙₐ[ℂ] B` of non-unital complex C⋆-algebras, the mapping cone
 `TauCeti.CStarMappingCone φ` is the pullback C⋆-algebra
 `C_φ = {(a, f) ∈ A × CStarCone B | φ a = f 1}` of `φ` and the cone quotient map
-`CStarCone.evalOne` (Blackadar, *Operator Algebras*, II.5.5.10). It inherits the coordinates, the
+`CStarCone.evalOne` (Blackadar, _Operator Algebras_, II.5.5.10). It inherits the coordinates, the
 universal property and the kernel identification of `TauCeti.CStarPullback`.
 
 ## Main declarations
@@ -45,7 +47,7 @@ homotopies of C⋆-algebras), rebuilt on `TauCeti.CStarPullback`.
 
 ## References
 
-* Bruce Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* Bruce Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   II.5.5.10–II.5.5.11.
 -/
 
@@ -58,8 +60,10 @@ open scoped CStarAlgebra ZeroAtInfty
 
 namespace TauCeti
 
-/-- The mapping cone `C_φ = {(a, f) ∈ A × CStarCone B | φ a = f 1}` of a `⋆`-homomorphism
-`φ : A →⋆ₙₐ[ℂ] B`: the pullback of `φ` and the cone quotient map `CStarCone.evalOne`. -/
+/-- The mapping cone
+$`C_\varphi = \{(a, f) \in A \times \operatorname{CStarCone}(B) \mid \varphi(a) = f(1)\}` of a
+$`\star`-homomorphism {lean}`φ : A →⋆ₙₐ[ℂ] B`: the pullback of {lean}`φ` and the cone quotient map
+{name}`CStarCone.evalOne`. -/
 abbrev CStarMappingCone {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
     (φ : A →⋆ₙₐ[ℂ] B) : Type _ :=
   CStarPullback φ (CStarCone.evalOne (A := B))
@@ -70,7 +74,7 @@ section Basic
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B] {φ : A →⋆ₙₐ[ℂ] B}
 
-/-- The defining equation `φ a = f 1` of an element `(a, f)` of the mapping cone. -/
+/-- The defining equation $`\varphi a = f 1` of an element $`(a, f)` of the mapping cone. -/
 theorem apply_fst_eq (x : CStarMappingCone φ) : φ x.fst = x.snd 1 :=
   x.condition.trans (CStarCone.evalOne_apply _)
 
@@ -82,8 +86,8 @@ variable {A B C D E F : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra 
   [NonUnitalCStarAlgebra C] [NonUnitalCStarAlgebra D] [NonUnitalCStarAlgebra E]
   [NonUnitalCStarAlgebra F]
 
-/-- The `⋆`-homomorphism of mapping cones `(a, f) ↦ (α a, β ∘ f)` induced by a commuting square
-`ψ ∘ α = β ∘ φ`. -/
+/-- The $`\star`-homomorphism of mapping cones $`(a, f) \mapsto (\alpha a, \beta \circ f)` induced
+by a commuting square $`\psi \circ \alpha = \beta \circ \varphi`. -/
 def map {φ : A →⋆ₙₐ[ℂ] B} {ψ : C →⋆ₙₐ[ℂ] D} (α : A →⋆ₙₐ[ℂ] C) (β : B →⋆ₙₐ[ℂ] D)
     (h : ψ.comp α = β.comp φ) : CStarMappingCone φ →⋆ₙₐ[ℂ] CStarMappingCone ψ :=
   CStarPullback.map α (CStarCone.map β) β h (CStarCone.evalOne_comp_map β)
@@ -134,8 +138,8 @@ variable {A B C D : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
 variable (φ : A →⋆ₙₐ[ℂ] B)
 
-/-- The inclusion `g ↦ (0, g)` of the suspension `CStarSuspension B` into the mapping cone, where
-`g` is viewed in `CStarCone B` through `CStarSuspension.toCone`. -/
+/-- The inclusion $`g \mapsto (0, g)` of the suspension {lean}`CStarSuspension B` into the mapping
+cone, where $`g` is viewed in {lean}`CStarCone B` through {name}`CStarSuspension.toCone`. -/
 def inr : CStarSuspension B →⋆ₙₐ[ℂ] CStarMappingCone φ :=
   (CStarPullback.inr φ CStarCone.evalOne).comp
     CStarSuspension.equivKerEvalOne.toNonUnitalStarAlgHom
@@ -157,20 +161,20 @@ theorem inr_injective : Function.Injective (inr φ) :=
 theorem isometry_inr : Isometry (inr φ) :=
   NonUnitalStarAlgHom.isometry (inr φ) (inr_injective φ)
 
-/-- The kernel of the projection of the mapping cone onto `A` is the range of `inr`. -/
+/-- The kernel of the projection of the mapping cone onto {lean}`A` is the range of {name}`inr`. -/
 theorem mem_range_inr_iff {x : CStarMappingCone φ} : x ∈ range (inr φ) ↔ x.fst = 0 :=
   ⟨fun ⟨g, hg⟩ => hg ▸ fst_inr_apply φ g, fun hx =>
     let ⟨b, hb⟩ := (CStarPullback.mem_range_inr_iff φ _).mpr hx
     let ⟨g, hg⟩ := CStarSuspension.equivKerEvalOne.surjective b
     ⟨g, (congrArg _ hg).trans hb⟩⟩
 
-/-- The extension `0 → SB → C_φ → A → 0` is exact in the middle. -/
+/-- The extension $`0 \to SB \to C_\varphi \to A \to 0` is exact in the middle. -/
 theorem exact_inr_fstHom :
     Function.Exact (inr φ) (CStarPullback.fstHom φ CStarCone.evalOne) :=
   fun x => by rw [mem_range_inr_iff]; simp
 
-/-- The suspension `CStarSuspension B` is `⋆`-isomorphic to the kernel of the projection of the
-mapping cone onto `A`, through `inr`. -/
+/-- The suspension {lean}`CStarSuspension B` is $`\star`-isomorphic to the kernel of the projection
+of the mapping cone onto {lean}`A`, through {name}`inr`. -/
 def equivKerFstHom :
     CStarSuspension B ≃⋆ₐ[ℂ] TwoSidedIdeal.ker (CStarPullback.fstHom φ CStarCone.evalOne) :=
   CStarSuspension.equivKerEvalOne.trans (CStarPullback.equivKerFstHom φ CStarCone.evalOne)
@@ -185,7 +189,7 @@ def equivKerFstHom :
       (x : CStarMappingCone φ).snd (Set.inclusion Ioo_subset_Ioc_self t) := by
   simp [equivKerFstHom]
 
-/-- Naturality of `inr` for a commuting square `ψ ∘ α = β ∘ φ`. -/
+/-- Naturality of {name}`inr` for a commuting square $`\psi \circ \alpha = \beta \circ \varphi`. -/
 theorem map_comp_inr {ψ : C →⋆ₙₐ[ℂ] D} (α : A →⋆ₙₐ[ℂ] C) (β : B →⋆ₙₐ[ℂ] D)
     (h : ψ.comp α = β.comp φ) :
     (map α β h).comp (inr φ) = (inr ψ).comp (CStarSuspension.map β) := by
@@ -193,15 +197,15 @@ theorem map_comp_inr {ψ : C →⋆ₙₐ[ℂ] D} (α : A →⋆ₙₐ[ℂ] C) (
   refine CStarPullback.ext (by simp) ?_
   simpa using DFunLike.congr_fun (CStarSuspension.toCone_comp_map β).symm g
 
-/-- The norm of `(a, t ↦ t • φ a)` in the mapping cone is the norm of `a`. -/
+/-- The norm of $`(a, t \mapsto t \cdot \varphi a)` in the mapping cone is the norm of {lean}`a`. -/
 private theorem norm_mk_linear (a : A) :
     ‖CStarPullback.mk φ CStarCone.evalOne a (CStarCone.linear (φ a))
       (CStarCone.evalOne_linear (φ a)).symm‖ = ‖a‖ := by
   rw [CStarPullback.norm_eq, CStarPullback.fst_mk, CStarPullback.snd_mk, CStarCone.norm_linear]
   exact max_eq_left (NonUnitalStarAlgHom.norm_apply_le φ a)
 
-/-- The cone section `a ↦ (a, t ↦ t • φ a)` of the projection of the mapping cone onto `A`, as an
-isometric continuous linear map. -/
+/-- The cone section $`a \mapsto (a, t \mapsto t \cdot \varphi a)` of the projection of the mapping
+cone onto {lean}`A`, as an isometric continuous linear map. -/
 def sectionCLM : A →L[ℂ] CStarMappingCone φ :=
   let f : A →ₗ[ℂ] CStarMappingCone φ :=
     { toFun a := CStarPullback.mk φ CStarCone.evalOne a (CStarCone.linear (φ a))
@@ -226,8 +230,8 @@ theorem isometry_sectionCLM : Isometry (sectionCLM φ) :=
 theorem norm_sectionCLM_le_one : ‖sectionCLM φ‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun a => by simp
 
-/-- The square-root cone element `t ↦ √t • b`, used to write the image of `star R * R` under the
-section as `star S * S`. -/
+/-- The square-root cone element $`t \mapsto \sqrt{t} \cdot b`, used to write the image of
+$`\operatorname{star}(R) \cdot R` under the section as $`\operatorname{star}(S) \cdot S`. -/
 private def sqrtCone (b : B) : CStarCone B :=
   CStarCone.ofUnitIntervalMap
     ⟨fun t : I => Real.sqrt (t : ℝ) • b,
@@ -245,7 +249,7 @@ private theorem star_sqrtCone_mul_sqrtCone_apply (b₁ b₂ : B) (t : Ioc (0 : �
     star (sqrtCone b₁ t) * sqrtCone b₂ t = (t : ℝ) • (star b₁ * b₂) := by
   simp [sqrtCone_apply, smul_mul_smul_comm, Real.mul_self_sqrt t.property.1.le]
 
-/-- The element `(a, t ↦ √t • φ a)` of the mapping cone. -/
+/-- The element $`(a, t \mapsto \sqrt{t} \cdot \varphi a)` of the mapping cone. -/
 private def sqrtSection (a : A) : CStarMappingCone φ :=
   CStarPullback.mk φ CStarCone.evalOne a (sqrtCone (φ a)) (evalOne_sqrtCone _).symm
 
@@ -265,8 +269,8 @@ private theorem map_star_mul_self_sectionCLM {k : ℕ} (R : CStarMatrix (Fin k) 
     simp [CStarMatrix.mul_apply, CStarMatrix.star_apply, star_sqrtCone_mul_sqrtCone_apply,
       map_star]
 
-/-- The cone section `a ↦ (a, t ↦ t • φ a)` as a completely positive map. It is contractive, in
-fact isometric (`norm_sectionCLM_apply`). -/
+/-- The cone section $`a \mapsto (a, t \mapsto t \cdot \varphi a)` as a completely positive map. It
+is contractive, in fact isometric ({name}`norm_sectionCLM_apply`). -/
 def sectionCP [PartialOrder A] [StarOrderedRing A] : A →CP CStarMappingCone φ where
   toLinearMap := (sectionCLM φ).toLinearMap
   map_cstarMatrix_nonneg' k M hM := by
@@ -277,9 +281,10 @@ def sectionCP [PartialOrder A] [StarOrderedRing A] : A →CP CStarMappingCone φ
     sectionCP φ a = sectionCLM φ a :=
   (rfl)
 
-/-- The cone section preserves the product of `a` and `b` if and only if `φ (a * b) = 0`, since
-`(t • φ a) * (t • φ b) = t² • φ (a * b)`; in particular it is not multiplicative unless `φ`
-vanishes on products. -/
+/-- The cone section preserves the product of {lean}`a` and {lean}`b` if and only if
+{lean}`φ (a * b) = 0`, since
+$`(t \cdot \varphi(a)) \cdot (t \cdot \varphi(b)) = t^2 \cdot \varphi(a \cdot b)`; in particular it
+is not multiplicative unless {lean}`φ` vanishes on products. -/
 theorem sectionCLM_map_mul_eq_iff (a b : A) :
     sectionCLM φ (a * b) = sectionCLM φ a * sectionCLM φ b ↔ φ (a * b) = 0 := by
   constructor
@@ -302,7 +307,8 @@ section SpecialCases
 
 variable (A B : Type*) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- The mapping cone of the identity is the cone: `C_id ≃⋆ₐ CStarCone A`, `(a, f) ↦ f`. -/
+/-- The mapping cone of the identity is the cone:
+$`C_{\mathrm{id}} \simeq_{\star\text{-alg}} \operatorname{CStarCone}(A)`, $`(a, f) \mapsto f`. -/
 def idEquivCone : CStarMappingCone (.id ℂ A) ≃⋆ₐ[ℂ] CStarCone A where
   toFun := CStarPullback.snd
   invFun f := CStarPullback.mk (.id ℂ A) CStarCone.evalOne (CStarCone.evalOne f) f rfl
@@ -330,7 +336,8 @@ theorem isContractibleCStarAlgebra_id :
   (IsContractibleCStarAlgebra.iff_of_starAlgEquiv (idEquivCone A)).mpr
     (CStarCone.isContractibleCStarAlgebra A)
 
-/-- The mapping cone of the zero map splits: `C_0 ≃⋆ₐ A × CStarSuspension B`. -/
+/-- The mapping cone of the zero map splits:
+$`C_0 \simeq_{\star\text{-alg}} A \times \operatorname{CStarSuspension}(B)`. -/
 def zeroEquivProd : CStarMappingCone (0 : A →⋆ₙₐ[ℂ] B) ≃⋆ₐ[ℂ] A × CStarSuspension B where
   toFun x := (x.fst, CStarSuspension.ofCone x.snd (by
     rw [← apply_fst_eq]
@@ -360,23 +367,23 @@ def zeroEquivProd : CStarMappingCone (0 : A →⋆ₙₐ[ℂ] B) ≃⋆ₐ[ℂ] 
     ((zeroEquivProd A B).symm p).snd = CStarSuspension.toCone p.2 := by
   simp [zeroEquivProd]
 
-/-- The mapping cone of the zero map is contractible if and only if `A` and `CStarSuspension B`
-are. -/
+/-- The mapping cone of the zero map is contractible if and only if {lean}`A` and
+{lean}`CStarSuspension B` are. -/
 theorem isContractibleCStarAlgebra_zero_iff :
     IsContractibleCStarAlgebra (CStarMappingCone (0 : A →⋆ₙₐ[ℂ] B)) ↔
       IsContractibleCStarAlgebra A ∧ IsContractibleCStarAlgebra (CStarSuspension B) :=
   (IsContractibleCStarAlgebra.iff_of_starAlgEquiv (zeroEquivProd A B)).trans
     (IsContractibleCStarAlgebra.prod_iff A (CStarSuspension B))
 
-/-- For a nontrivial unital C⋆-algebra `A`, the mapping cone of the zero map `A → B` is not
+/-- For a nontrivial unital C⋆-algebra {lean}`A`, the mapping cone of the zero map $`A \to B` is not
 contractible. -/
 theorem not_isContractibleCStarAlgebra_zero (A : Type*) [CStarAlgebra A] [Nontrivial A] :
     ¬IsContractibleCStarAlgebra (CStarMappingCone (0 : A →⋆ₙₐ[ℂ] B)) := fun h =>
   IsContractibleCStarAlgebra.not_of_unital_of_nontrivial
     ((isContractibleCStarAlgebra_zero_iff A B).mp h).1
 
-/-- For a nontrivial unital C⋆-algebra `A`, the mapping cones of the identity of `A` and of the
-zero map `A → B` are not homotopy equivalent; for instance when `A = B = ℂ`. -/
+/-- For a nontrivial unital C⋆-algebra {lean}`A`, the mapping cones of the identity of {lean}`A` and
+of the zero map $`A \to B` are not homotopy equivalent; for instance when $`A = B = \mathbb{C}`. -/
 theorem isEmpty_starHomotopyEquiv_id_zero (A : Type*) [CStarAlgebra A] [Nontrivial A] :
     IsEmpty (StarHomotopyEquiv (CStarMappingCone (.id ℂ A))
       (CStarMappingCone (0 : A →⋆ₙₐ[ℂ] B))) :=

@@ -11,45 +11,49 @@ import TauCeti.Analysis.CStarAlgebra.Action.GaussianSmearing
 import TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Commutant
 import TauCeti.RepresentationTheory.Continuous.Basic
 import TauCeti.RepresentationTheory.Continuous.Unitary.GaussianSmearing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tomita commutation for KMS states
 
-For a β-KMS state `ω` of a point-norm continuous real action `α` on a unital C⋆-algebra `A`,
-this file proves the reverse Tomita commutation inclusion `J₀ M' J₀ ⊆ M`
-(`TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra`) and
-hence `J₀ M J₀ = M'` for the GNS von Neumann algebra
-`M = ω.toPositiveLinearMap.gnsVonNeumannAlgebra` and its modular conjugation `J₀`.
+For a β-KMS state $`\omega` of a point-norm continuous real action $`\alpha` on a unital C⋆-algebra
+$`A`, this file proves the reverse Tomita commutation inclusion $`J_0 M' J_0 \subseteq M`
+({forward}`TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra`)
+and hence $`J_0 M J_0 = M'` for the GNS von Neumann algebra
+$`M = \operatorname{gnsVonNeumannAlgebra}(\omega)` and its modular conjugation $`J_0`.
 
-For `β = 0` (tracial states), this specializes the tracial GNS conjugation theorem from
-`TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Commutant` via
-`IsKMSState.modularConjugation_eq_gnsConj`. For `β ≠ 0`,
-`ω` is invariant with strongly continuous implementing unitary group `U_t` commuting with `J₀`;
-every `R ∈ M'` is approximated strongly by Gaussian smearings `R_c(z) = ∫ k_c(t - z) U_t R U_{-t}`
-in `M'`, for which analytic continuation (via a bounded-operator Rieffel–van Daele strip argument
-on analytic commutant families, following Bratteli–Robinson 1, Section 2.5.2) gives
-`J₀ (S(0) Ω) = S(iβ/2)⋆ Ω` and commutation of `J₀ R J₀` with `M'`.
+For $`\beta = 0` (tracial states), this specializes the tracial GNS conjugation theorem from
+{module}`TauCeti.Analysis.CStarAlgebra.GNS.Conjugation.Commutant` via
+{name (full := TauCeti.CStarAction.IsKMSState.modularConjugation_eq_gnsConj)}`IsKMSState.modularConjugation_eq_gnsConj`.
+For $`\beta \ne 0`, $`\omega` is invariant with strongly continuous implementing unitary group
+$`U_t` commuting with $`J_0`; every $`R \in M'` is approximated strongly by Gaussian smearings
+$`R_c(z) = \int k_c(t - z)\, U_t R U_{-t}` in $`M'`, for which analytic continuation (via a
+bounded-operator Rieffel–van Daele strip argument on analytic commutant families, following
+Bratteli–Robinson 1, Section 2.5.2) gives $`J_0(S(0)\Omega) = S(i\beta/2)^{\star}\Omega` and
+commutation of $`J_0 R J_0` with $`M'`.
 
 ## Main statements
 
-* `TauCeti.CStarAction.IsKMSState.modularConjugation_apply_gnsVector_of_zero`:
-  `J₀ (R Ω) = R⋆ Ω` for `R ∈ M'` at `β = 0`.
-* `TauCeti.CStarAction.IsKMSState.modularConjugation_apply_gnsVector_of_commute`:
-  `J₀ (R Ω) = R⋆ Ω` for `R ∈ M'` commuting with `U_t` when `β ≠ 0`.
-* `TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra`:
-  `J₀ M' J₀ ⊆ M`.
-* `TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra_iff`:
-  `J₀ T J₀ ∈ M ↔ T ∈ M'`.
-* `TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_commutant_iff`:
-  `J₀ T J₀ ∈ M' ↔ T ∈ M`.
+* {forward}`TauCeti.CStarAction.IsKMSState.modularConjugation_apply_gnsVector_of_zero`:
+  $`J_0(R\Omega) = R^{\star}\Omega` for $`R \in M'` at $`\beta = 0`.
+* {forward}`TauCeti.CStarAction.IsKMSState.modularConjugation_apply_gnsVector_of_commute`:
+  $`J_0(R\Omega) = R^{\star}\Omega` for $`R \in M'` commuting with $`U_t` when $`\beta \ne 0`.
+* {forward}`TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra`:
+  $`J_0 M' J_0 \subseteq M`.
+* {forward}`TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra_iff`:
+  $`J_0 T J_0 \in M \leftrightarrow T \in M'`.
+* {forward}`TauCeti.CStarAction.IsKMSState.conjOperator_modularConjugation_mem_commutant_iff`:
+  $`J_0 T J_0 \in M' \leftrightarrow T \in M`.
 
 ## References
 
-* O. Bratteli and D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*,
+* O. Bratteli and D. W. Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_,
   second edition, Section 5.3.1 and Theorem 5.3.30.
-* O. Bratteli and D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*,
+* O. Bratteli and D. W. Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_,
   second edition, Section 2.5.2.
-* M. A. Rieffel and A. van Daele, *A bounded operator approach to Tomita–Takesaki theory*,
+* M. A. Rieffel and A. van Daele, _A bounded operator approach to Tomita–Takesaki theory_,
   Pacific J. Math. 69 (1977).
 -/
 
@@ -65,10 +69,10 @@ namespace TauCeti.CStarAction
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {α : CStarAction (Multiplicative ℝ) A} {β : ℝ} {ω : A →P[ℂ] ℂ}
 
-/-! ### The `β = 0` commutation theorem -/
+/-! ### The $`\beta = 0` commutation theorem -/
 
-/-- At `β = 0` (tracial states), `J₀ (R Ω) = R⋆ Ω` for every operator `R` in the commutant
-`M_ω'`. -/
+/-- At $`\beta = 0` (tracial states), $`J_0(R\Omega) = R^{\star}\Omega` for every operator {lean}`R`
+in the commutant $`M_{\omega}'`. -/
 theorem IsKMSState.modularConjugation_apply_gnsVector_of_zero (hω : α.IsKMSState 0 ω)
     {R : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
     (hR : R ∈ ω.toPositiveLinearMap.gnsVonNeumannAlgebra.commutant) :
@@ -78,7 +82,7 @@ theorem IsKMSState.modularConjugation_apply_gnsVector_of_zero (hω : α.IsKMSSta
   exact ω.toPositiveLinearMap.gnsConj_apply_apply_gnsVector_of_mem_commutant
     (isKMSState_zero_iff.mp hω).2 hR
 
-/-! ### Gaussian smearing of commutant operators and the `β ≠ 0` commutation theorem -/
+/-! ### Gaussian smearing of commutant operators and the $`\beta \ne 0` commutation theorem -/
 
 section Nonzero
 
@@ -90,8 +94,9 @@ private theorem star_kmsUnitary (hω : α.IsKMSState β ω) (hβ : β ≠ 0) (r 
     star (kmsUnitary hω hβ (.ofAdd r)) = kmsUnitary hω hβ (.ofAdd (-r)) := by
   rw [star_eq_adjoint, (α.isUnitary_gnsImplementingGroup _).adjoint_eq_inv, ofAdd_neg]
 
-/-- An analytic family in the GNS commutant for `β ≠ 0`: a locally bounded strongly entire family
-(along with its reflected adjoint) in `M_ω'` whose restriction to `ℝ` is conjugation by `U_t`. -/
+/-- An analytic family in the GNS commutant for $`\beta \ne 0`: a locally bounded strongly entire
+family (along with its reflected adjoint) in $`M_{\omega}'` whose restriction to $`\mathbb{R}` is
+conjugation by $`U_t`. -/
 private structure IsAnalyticCommutantFamily (hω : α.IsKMSState β ω) (hβ : β ≠ 0)
     (S : ℂ → (ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS)) : Prop where
   differentiable_apply (v : ω.toPositiveLinearMap.GNS) : Differentiable ℂ fun z => S z v
@@ -101,7 +106,8 @@ private structure IsAnalyticCommutantFamily (hω : α.IsKMSState β ω) (hβ : �
   mem_commutant (z : ℂ) : S z ∈ ω.toPositiveLinearMap.gnsVonNeumannAlgebra.commutant
   apply_ofReal (t : ℝ) : S t = kmsUnitary hω hβ (.ofAdd t) * S 0 * kmsUnitary hω hβ (.ofAdd (-t))
 
-/-- Local norm boundedness of the shifted reflected adjoint `z ↦ (S (conj z + w₀))⋆`. -/
+/-- Local norm boundedness of the shifted reflected adjoint {lean}`fun z => star (S (conj z + w₀))`.
+-/
 private theorem IsAnalyticCommutantFamily.locallyBounded_star_conj_add
     {hω : α.IsKMSState β ω} {hβ : β ≠ 0}
     {S : ℂ → (ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS)}
@@ -127,7 +133,8 @@ private theorem IsAnalyticCommutantFamily.add_ofReal {hω : α.IsKMSState β ω}
     simp only [U, mul_assoc, U.map_ofAdd_comm (-t) (-s)]
   simpa [Complex.ofReal_add, mul_apply_eq_comp] using congrArg (fun X => X v) heq
 
-/-- **Key identity for analytic commutant families:** `J₀ (S 0 Ω) = (S (iβ/2))⋆ Ω`. -/
+/-- *Key identity for analytic commutant families:*
+$`J_0(S(0)\Omega) = (S(i\beta/2))^{\star}\Omega`. -/
 private theorem IsAnalyticCommutantFamily.modularConjugation_apply_gnsVector
     {hω : α.IsKMSState β ω} {hβ : β ≠ 0}
     {S : ℂ → (ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS)}
@@ -208,7 +215,8 @@ private theorem IsAnalyticCommutantFamily.mul {hω : α.IsKMSState β ω} {hβ :
       _ = U (.ofAdd t) * (S₁ 0 * S₂ 0) * U (.ofAdd (-t)) := by
           rw [U.map_ofAdd_neg_mul_map_ofAdd t, mul_one]; simp [mul_assoc]
 
-/-- Shifted adjoint `z ↦ (R'(conj z + iβ/2))⋆` of an analytic commutant family. -/
+/-- Shifted adjoint $`z \mapsto (R'(\operatorname{conj}(z) + i\beta/2))^{\star}` of an analytic
+commutant family. -/
 private theorem IsAnalyticCommutantFamily.shiftedStar {hω : α.IsKMSState β ω} {hβ : β ≠ 0}
     {R' : ℂ → (ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS)}
     (hR' : IsAnalyticCommutantFamily hω hβ R') :
@@ -232,8 +240,9 @@ private theorem IsAnalyticCommutantFamily.shiftedStar {hω : α.IsKMSState β ω
     rw [Complex.conj_ofReal, add_comm (t : ℂ), hR'.add_ofReal ((β / 2 : ℝ) * I) t, star_mul,
       star_mul, star_kmsUnitary, star_kmsUnitary, neg_neg, map_zero, zero_add]; simp [mul_assoc]
 
-/-- The right-multiplication analytic commutant family `z ↦ J₀ π_ω(α_{conj z}(a)) J₀` for
-an entire analytic element `a`. -/
+/-- The right-multiplication analytic commutant family
+$`z \mapsto J_0\, \pi_{\omega}(\alpha_{\operatorname{conj}(z)}(a))\, J_0` for an entire analytic
+element {lean}`a`. -/
 private theorem isAnalyticCommutantFamily_rightMul (hω : α.IsKMSState β ω) (hβ : β ≠ 0)
     {a : A} (ha : α.IsEntireAnalytic a) :
     IsAnalyticCommutantFamily hω hβ
@@ -283,7 +292,8 @@ private theorem isAnalyticCommutantFamily_rightMul (hω : α.IsKMSState β ω) (
     rw [hcov, LinearIsometryEquiv.conjOperator_mul, LinearIsometryEquiv.conjOperator_mul,
       hUconj, hUconj]
 
-/-- Gaussian smearing of a commutant operator `R ∈ M_ω'` produces an analytic commutant family. -/
+/-- Gaussian smearing of a commutant operator $`R \in M_{\omega}'` produces an analytic commutant
+family. -/
 private theorem isAnalyticCommutantFamily_smearOp (hω : α.IsKMSState β ω) (hβ : β ≠ 0)
     {R : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
     (hR : R ∈ ω.toPositiveLinearMap.gnsVonNeumannAlgebra.commutant) (c : ℝ) :
@@ -306,7 +316,7 @@ private theorem isAnalyticCommutantFamily_smearOp (hω : α.IsKMSState β ω) (h
             (fun s x => hω.apply_action hβ s x) hR (.ofAdd t))
         a) c z
 
-/-- For two analytic commutant families `R, R'`, `J₀ (R 0) J₀` commutes with `R' 0`. -/
+/-- For two analytic commutant families $`R, R'`, $`J_0 (R 0) J_0` commutes with {lean}`R' 0`. -/
 private theorem commute_conjOperator_modularConjugation_of_isAnalyticCommutantFamily
     {hω : α.IsKMSState β ω} {hβ : β ≠ 0}
     {R R' : ℂ → (ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS)}
@@ -357,8 +367,8 @@ private theorem commute_conjOperator_modularConjugation_of_isAnalyticCommutantFa
       hω.modularConjugation_symm]
   rw [← hlhs, ← hrhs]; exact hkey
 
-/-- For `β ≠ 0`, any operator `R ∈ M_ω'` commuting with the GNS implementing unitary group
-satisfies `J₀ (R Ω) = R⋆ Ω`. -/
+/-- For $`\beta \ne 0`, any operator $`R \in M_{\omega}'` commuting with the GNS implementing
+unitary group satisfies $`J_0(R\Omega) = R^{\star}\Omega`. -/
 theorem IsKMSState.modularConjugation_apply_gnsVector_of_commute (hω : α.IsKMSState β ω)
     (hβ : β ≠ 0) {R : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
     (hR : R ∈ ω.toPositiveLinearMap.gnsVonNeumannAlgebra.commutant)
@@ -372,7 +382,8 @@ theorem IsKMSState.modularConjugation_apply_gnsVector_of_commute (hω : α.IsKMS
       fun _ => ⟨1, one_pos, ‖R‖, fun _ _ => le_rfl⟩, fun _ => hR, fun t => by
         rw [hcomm (.ofAdd t), mul_assoc, ContRepresentation.map_ofAdd_mul_map_ofAdd_neg, mul_one]⟩
 
-/-- Tomita commutation for `β ≠ 0`: `J₀ R J₀ ∈ M_ω` for every `R ∈ M_ω'`. -/
+/-- Tomita commutation for $`\beta \ne 0`: $`J_0 R J_0 \in M_{\omega}` for every
+$`R \in M_{\omega}'`. -/
 private theorem conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra_of_ne_zero
     (hω : α.IsKMSState β ω) (hβ : β ≠ 0)
     {R : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
@@ -407,11 +418,12 @@ private theorem conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra_of_ne_z
 
 end Nonzero
 
-/-! ### Tomita commutation for all `β` -/
+/-! ### Tomita commutation for all $`\beta` -/
 
-/-- **Tomita commutation for KMS states (`J₀ M' J₀ ⊆ M`).** For every real `β`
-(including `β = 0`), conjugating any operator in the commutant `M_ω'` by the modular conjugation
-`J₀` yields an operator in the GNS von Neumann algebra `M_ω = π_ω(A)''`. -/
+/-- *Tomita commutation for KMS states ($`J_0 M' J_0 \subseteq M`).* For every real {lean}`β`
+(including $`\beta = 0`), conjugating any operator in the commutant $`M_{\omega}'` by the modular
+conjugation $`J_0` yields an operator in the GNS von Neumann algebra
+$`M_{\omega} = \pi_{\omega}(A)''`. -/
 theorem IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra
     (hω : α.IsKMSState β ω) {R : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS}
     (hR : R ∈ ω.toPositiveLinearMap.gnsVonNeumannAlgebra.commutant) :
@@ -421,7 +433,8 @@ theorem IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra
     exact gnsConjOperator_mem_gnsVonNeumannAlgebra _ _ hR
   · exact conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra_of_ne_zero hω hβ hR
 
-/-- Conjugation by `J₀` sends an operator into `M_ω` if and only if it lies in `M_ω'`. -/
+/-- Conjugation by $`J_0` sends an operator into $`M_{\omega}` if and only if it lies in
+$`M_{\omega}'`. -/
 @[simp]
 theorem IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra_iff
     (hω : α.IsKMSState β ω) {T : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS} :
@@ -430,7 +443,8 @@ theorem IsKMSState.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra_iff
   ⟨fun h => by simpa using hω.conjOperator_modularConjugation_mem_commutant h,
     hω.conjOperator_modularConjugation_mem_gnsVonNeumannAlgebra⟩
 
-/-- Conjugation by `J₀` sends an operator into `M_ω'` if and only if it lies in `M_ω`. -/
+/-- Conjugation by $`J_0` sends an operator into $`M_{\omega}'` if and only if it lies in
+$`M_{\omega}`. -/
 theorem IsKMSState.conjOperator_modularConjugation_mem_commutant_iff
     (hω : α.IsKMSState β ω) {T : ω.toPositiveLinearMap.GNS →L[ℂ] ω.toPositiveLinearMap.GNS} :
     hω.modularConjugation.conjOperator T ∈ ω.toPositiveLinearMap.gnsVonNeumannAlgebra.commutant ↔

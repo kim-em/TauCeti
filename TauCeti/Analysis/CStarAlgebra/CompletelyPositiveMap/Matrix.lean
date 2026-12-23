@@ -14,57 +14,67 @@ import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.FiniteSpectrum
 import TauCeti.Analysis.CStarAlgebra.Matrix.Order
 import TauCeti.Analysis.CStarAlgebra.State.Space
 import TauCeti.Analysis.InnerProductSpace.Trace.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely positive maps into matrix algebras
 
 This file supplies operations on completely positive maps into the matrix algebras
-`CStarMatrix n n B` over a C⋆-algebra `B`, indexed by finite types, that are used in matrix
-approximation arguments for traces on C⋆-algebras, and the Choi–Effros factorization of a
+{forward_lean}`CStarMatrix n n B` over a C⋆-algebra $`B`, indexed by finite types, that are used in
+matrix approximation arguments for traces on C⋆-algebras, and the Choi–Effros factorization of a
 completely positive map from a nonzero unital C⋆-algebra into a matrix algebra, or more generally
-into a unital C⋆-algebra in which `φ 1` has finite spectrum.
+into a unital C⋆-algebra in which $`\varphi 1` has finite spectrum.
 
-* `CompletelyPositiveMap.exists_matrix_approximant_with_pos_size`: replace a matrix map by one
-  into a positive-size matrix algebra, preserving its normalized trace and both defect norms.
-* `CompletelyPositiveMap.blockDiagonal`: the block-diagonal sum `a ↦ diag(φ_i(a))` of completely
-  positive maps into matrix algebras over a C⋆-algebra, built from the corner embeddings
-  `CStarMatrix.blockDiagonalSingle`, with the trace formula
-  `CompletelyPositiveMap.normalizedTrace_blockDiagonal_apply`, which weights the block `i` by
-  `|n i| / |Σ i, n i|`, the norm `CompletelyPositiveMap.norm_blockDiagonal_apply`
-  (`‖diag(φ_i(a))‖ = maxᵢ ‖φ_i(a)‖`), the multiplicativity defect
-  `CompletelyPositiveMap.blockDiagonal_map_mul_sub`, which is the block-diagonal matrix of the
-  defects of the `φ_i`, and contractivity `CompletelyPositiveMap.norm_blockDiagonal_map_one_le_one`.
-* `CompletelyPositiveMap.submatrix`: the compression `x ↦ x|_{f × f}` of a matrix to the rows and
-  columns picked by `f : m → n`, unital when `f` is injective
-  (`CompletelyPositiveMap.submatrix_map_one`).
-* `CompletelyPositiveMap.compression`: the compression `T ↦ (⟪e i, T e j⟫)ᵢⱼ` of `B(H)` by a finite
-  family of vectors, which is the map `T ↦ V⋆TV` for `V x = Σ xᵢ eᵢ`. It is unital when the family
-  is orthonormal (`CompletelyPositiveMap.compression_map_one`), and then it is a contraction
-  (`CompletelyPositiveMap.norm_compression_apply_le`). Its normalized trace is
-  `n⁻¹ Σᵢ ⟪eᵢ, T eᵢ⟫` (`CompletelyPositiveMap.normalizedTrace_compression`). For an orthonormal
-  basis of the range `K` of a finite-rank projection `P` this is the compression `T ↦ PTP`, and
-  its normalized trace is `Tr(TP) / Tr(P)`, the trace of `T` compressed to `K` divided by `dim K`
-  (`CompletelyPositiveMap.normalizedTrace_compression_orthonormalBasis`).
-* `CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt`: the **Choi–Effros factorization**.
-  A completely positive map `φ` from a nonzero unital C⋆-algebra into a matrix algebra factors
-  as `φ(a) = h ψ(a) h` with `h = φ(1)^{1/2}` and `ψ` unital completely positive. The general form
-  `CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt_of_finite_spectrum` allows any unital
-  C⋆-algebra as codomain, provided `φ 1` has finite spectrum.
+* {forward}`CompletelyPositiveMap.exists_matrix_approximant_with_pos_size`: replace a matrix map by
+  one into a positive-size matrix algebra, preserving its normalized trace and both defect norms.
+* {forward}`CompletelyPositiveMap.blockDiagonal`: the block-diagonal sum
+  $`a \mapsto \operatorname{diag}(\varphi_i(a))` of completely positive maps into matrix algebras
+  over a C⋆-algebra, built from the corner embeddings {name}`CStarMatrix.blockDiagonalSingle`, with
+  the trace formula {forward}`CompletelyPositiveMap.normalizedTrace_blockDiagonal_apply`, which
+  weights the block $`i` by $`|n i| / |\Sigma i, n i|`, the norm
+  {forward}`CompletelyPositiveMap.norm_blockDiagonal_apply`
+  ($`\|\operatorname{diag}(\varphi_i(a))\| = \max_i \|\varphi_i(a)\|`), the multiplicativity defect
+  {forward}`CompletelyPositiveMap.blockDiagonal_map_mul_sub`, which is the block-diagonal matrix of
+  the defects of the $`\varphi_i`, and contractivity
+  {forward}`CompletelyPositiveMap.norm_blockDiagonal_map_one_le_one`.
+* {forward}`CompletelyPositiveMap.submatrix`: the compression $`x \mapsto x|_{f \times f}` of a
+  matrix to the rows and columns picked by $`f : m \to n`, unital when $`f` is injective
+  ({forward}`CompletelyPositiveMap.submatrix_map_one`).
+* {forward}`CompletelyPositiveMap.compression`: the compression
+  $`T \mapsto (\langle e(i), T(e(j)) \rangle)_{ij}` of $`B(H)` by a finite family of vectors, which
+  is the map $`T \mapsto V^\star T V` for $`V x = \Sigma x_i e_i`. It is unital when the family is
+  orthonormal ({forward}`CompletelyPositiveMap.compression_map_one`), and then it is a contraction
+  ({forward}`CompletelyPositiveMap.norm_compression_apply_le`). Its normalized trace is
+  $`n^{-1} \sum_i \langle e_i, T e_i \rangle`
+  ({forward}`CompletelyPositiveMap.normalizedTrace_compression`). For an orthonormal basis of the
+  range $`K` of a finite-rank projection $`P` this is the compression $`T \mapsto PTP`, and its
+  normalized trace is $`\operatorname{Tr}(TP) / \operatorname{Tr}(P)`, the trace of $`T` compressed
+  to $`K` divided by $`\dim K`
+  ({forward}`CompletelyPositiveMap.normalizedTrace_compression_orthonormalBasis`).
+* {forward}`CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt`: the *Choi–Effros
+  factorization*. A completely positive map $`\varphi` from a nonzero unital C⋆-algebra into a
+  matrix algebra factors as $`\varphi(a) = h \psi(a) h` with $`h = \varphi(1)^{1/2}` and $`\psi`
+  unital completely positive. The general form
+  {forward}`CompletelyPositiveMap.exists_unital_eq_sqrt_mul_mul_sqrt_of_finite_spectrum` allows any
+  unital C⋆-algebra as codomain, provided $`\varphi 1` has finite spectrum.
 
-For the factorization, let `p` be the support projection of `h` and `h⁺` the inverse of `h` on
-the range of `p`, both obtained from the continuous functional calculus, which applies to any
-function since the spectrum is finite (`TauCeti.exists_support_projection_of_finite_spectrum`).
-The Kadison–Schwarz inequality gives `φ(a)⋆φ(a) ≤ ‖φ 1‖ ‖a‖² φ(1)`, so `φ(a)(1 - p) = 0`
-(`CompletelyPositiveMapClass.map_mul_eq_zero_of_map_one_mul_eq_zero`), and by symmetry
-`φ(a) = p φ(a) p`. The map `ψ(a) = h⁺ φ(a) h⁺ + ω(a)(1 - p)` for a state `ω` is completely
-positive and unital, and `h ψ(a) h = p φ(a) p = φ(a)`.
+For the factorization, let $`p` be the support projection of $`h` and $`h^+` the inverse of $`h` on
+the range of $`p`, both obtained from the continuous functional calculus, which applies to any
+function since the spectrum is finite
+({name}`TauCeti.exists_support_projection_of_finite_spectrum`). The Kadison–Schwarz inequality gives
+$`\varphi(a)^\star \varphi(a) \le \|\varphi(1)\| \, \|a\|^2 \varphi(1)`, so $`\varphi(a)(1 - p) = 0`
+({name}`CompletelyPositiveMapClass.map_mul_eq_zero_of_map_one_mul_eq_zero`), and by symmetry
+$`\varphi(a) = p \varphi(a) p`. The map $`\psi(a) = h^+ \varphi(a) h^+ + \omega(a)(1 - p)` for a
+state $`\omega` is completely positive and unital, and $`h \psi(a) h = p \varphi(a) p = \varphi(a)`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*,
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_,
   Mem. Amer. Math. Soc. 184 (2006), no. 865; arXiv:math/0304009v2 (numbering cited), proof of
   Lemma 2.7.
-* M.-D. Choi and E. G. Effros, *The completely positive lifting problem for C⋆-algebras*,
+* M.-D. Choi and E. G. Effros, _The completely positive lifting problem for C⋆-algebras_,
   Ann. of Math. 104 (1976), 585–609.
 -/
 
@@ -84,7 +94,7 @@ variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing
 
 /-- A completely positive matrix approximant can be taken into a matrix algebra of positive size
 with the same pointwise norm and normalized trace, and the same multiplicativity defect in both
-the normalized 2-norm and the operator norm. For size zero, use the zero map into `M_1`. -/
+the normalized 2-norm and the operator norm. For size zero, use the zero map into $`M_1`. -/
 theorem exists_matrix_approximant_with_pos_size {k : ℕ}
     (φ : A →CP CStarMatrix (Fin k) (Fin k) ℂ) :
     ∃ (l : ℕ) (ψ : A →CP CStarMatrix (Fin l) (Fin l) ℂ), 0 < l ∧
@@ -109,21 +119,22 @@ variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing
   {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ι → Type*} [∀ i, Fintype (n i)]
 
-/-- The **block-diagonal sum** `a ↦ diag(φ_i(a))` of completely positive maps
-`φ_i : A → M_{n i}(B)`, a completely positive map into `M_{Σ i, n i}(B)`: the sum of the
-compositions of the `φ_i` with the corner embeddings. -/
+/-- The *block-diagonal sum* $`a \mapsto \operatorname{diag}(\varphi_i(a))` of completely positive
+maps $`\varphi_i : A \to M_{n i}(B)`, a completely positive map into $`M_{\Sigma i, n i}(B)`: the
+sum of the compositions of the $`\varphi_i` with the corner embeddings. -/
 def blockDiagonal (φ : ∀ i, A →CP CStarMatrix (n i) (n i) B) :
     A →CP CStarMatrix (Σ i, n i) (Σ i, n i) B :=
   ∑ i, (CompletelyPositiveMap.ofClass
     (CStarMatrix.blockDiagonalSingle ℂ B i)).comp (φ i)
 
-/-- The block-diagonal sum evaluates to the block-diagonal matrix `diag(φ_i(a))`. -/
+/-- The block-diagonal sum evaluates to the block-diagonal matrix
+$`\operatorname{diag}(\varphi_i(a))`. -/
 theorem blockDiagonal_apply (φ : ∀ i, A →CP CStarMatrix (n i) (n i) B) (a : A) :
     blockDiagonal φ a = ofMatrix (Matrix.blockDiagonal' fun i => ofMatrix.symm (φ i a)) := by
   rw [blockDiagonal, sum_apply, ← CStarMatrix.sum_blockDiagonalSingle (R := ℂ)]
   simp only [comp_apply, CompletelyPositiveMapClass.coe_toCompletelyPositiveLinearMap]
 
-/-- The block `i` of the block-diagonal sum is `φ_i`. -/
+/-- The block {lean}`i` of the block-diagonal sum is $`\varphi_i`. -/
 @[simp]
 theorem blockDiagonal_apply_apply (φ : ∀ i, A →CP CStarMatrix (n i) (n i) B) (a : A) (i : ι)
     (j k : n i) : blockDiagonal φ a ⟨i, j⟩ ⟨i, k⟩ = φ i a j k := by
@@ -135,22 +146,23 @@ theorem blockDiagonal_apply_ne (φ : ∀ i, A →CP CStarMatrix (n i) (n i) B) (
     (j : n i) (k : n i') (h : i ≠ i') : blockDiagonal φ a ⟨i, j⟩ ⟨i', k⟩ = 0 := by
   rw [blockDiagonal_apply, CStarMatrix.ofMatrix_apply, Matrix.blockDiagonal'_apply_ne _ j k h]
 
-/-- The normalized trace of the block-diagonal sum weights the trace of `φ_i` by
-`|n i| / |Σ i, n i|`: for blocks of sizes `1` and `3` the weights are `1/4` and `3/4`. -/
+/-- The normalized trace of the block-diagonal sum weights the trace of $`\varphi_i` by
+$`|n i| / |\Sigma i, n i|`: for blocks of sizes $`1` and $`3` the weights are $`1/4` and $`3/4`. -/
 theorem normalizedTrace_blockDiagonal_apply (φ : ∀ i, A →CP CStarMatrix (n i) (n i) ℂ) (a : A) :
     CStarMatrix.normalizedTrace (blockDiagonal φ a) =
       ∑ i, (Fintype.card (n i) / Fintype.card (Σ i, n i) : ℂ) *
         CStarMatrix.normalizedTrace (φ i a) := by
   rw [blockDiagonal_apply, CStarMatrix.normalizedTrace_blockDiagonal']
 
-/-- The norm of `diag(φ_i(a))` is the largest of the norms `‖φ_i(a)‖`, so a block-diagonal sum of
-completely positive contractions is a contraction. -/
+/-- The norm of $`\operatorname{diag}(\varphi_i(a))` is the largest of the norms
+$`\|\varphi_i(a)\|`, so a block-diagonal sum of completely positive contractions is a contraction.
+-/
 theorem norm_blockDiagonal_apply (φ : ∀ i, A →CP CStarMatrix (n i) (n i) B) (a : A) :
     ‖blockDiagonal φ a‖ = ‖fun i => φ i a‖ := by
   rw [blockDiagonal_apply, CStarMatrix.norm_ofMatrix_blockDiagonal']
 
 /-- The multiplicativity defect of the block-diagonal sum is the block-diagonal matrix of the
-multiplicativity defects of the `φ_i`. -/
+multiplicativity defects of the $`\varphi_i`. -/
 theorem blockDiagonal_map_mul_sub (φ : ∀ i, A →CP CStarMatrix (n i) (n i) B) (a b : A) :
     blockDiagonal φ (a * b) - blockDiagonal φ a * blockDiagonal φ b =
       ofMatrix (Matrix.blockDiagonal' fun i => ofMatrix.symm (φ i (a * b) - φ i a * φ i b)) := by
@@ -196,8 +208,8 @@ section Submatrix
 variable {B : Type*} [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {m n : Type*} [Fintype m] [Fintype n]
 
-/-- The compression `x ↦ x|_{f × f}` of an `n × n` matrix to the rows and columns `f : m → n` is
-completely positive. -/
+/-- The compression $`x \mapsto x|_{f \times f}` of an $`n \times n` matrix to the rows and columns
+$`f : m \to n` is completely positive. -/
 def submatrix (f : m → n) : CStarMatrix n n B →CP CStarMatrix m m B where
   toFun x := ofMatrix ((ofMatrix.symm x).submatrix f f)
   map_add' _ _ := rfl
@@ -223,7 +235,7 @@ section SubmatrixUnital
 variable {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-/-- The compression to the rows and columns picked by an injective `f` is unital. -/
+/-- The compression to the rows and columns picked by an injective {lean}`f` is unital. -/
 theorem submatrix_map_one {f : m → n} (hf : Function.Injective f) :
     submatrix (B := B) f 1 = 1 :=
   congrArg ofMatrix (Matrix.submatrix_one _ hf)
@@ -235,9 +247,9 @@ section Compression
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {n : Type*} [Fintype n]
 
-/-- The **compression** of `B(H)` by a finite family of vectors `e : n → H`: the matrix
-`(⟪e i, T e j⟫)ᵢⱼ`, as a completely positive map; it is the matrix of `V⋆TV` for
-`V x = Σ xᵢ eᵢ`. -/
+/-- The *compression* of $`B(H)` by a finite family of vectors $`e : n \to H`: the matrix
+$`(\langle e(i), T(e(j)) \rangle)_{ij}`, as a completely positive map; it is the matrix of
+$`V^\star T V` for $`V x = \Sigma x_i e_i`. -/
 def compression (e : n → H) : (H →L[ℂ] H) →CP CStarMatrix n n ℂ where
   toLinearMap :=
     { toFun T := ofMatrix (Matrix.of fun i j => ⟪e i, T (e j)⟫_ℂ)
@@ -260,7 +272,7 @@ def compression (e : n → H) : (H →L[ℂ] H) →CP CStarMatrix n n ℂ where
     simp [CStarMatrix.ofMatrix_apply]
     ring
 
-/-- The entries of the compression are `⟪e i, T e j⟫`. -/
+/-- The entries of the compression are {lean}`⟪e i, T (e j)⟫_ℂ`. -/
 @[simp]
 theorem compression_apply (e : n → H) (T : H →L[ℂ] H) (i j : n) :
     compression e T i j = ⟪e i, T (e j)⟫_ℂ :=
@@ -272,23 +284,25 @@ theorem compression_map_one [DecidableEq n] {e : n → H} (he : Orthonormal ℂ 
   ext i j
   rw [compression_apply, one_apply_eq_self, orthonormal_iff_ite.mp he i j, CStarMatrix.one_apply]
 
-/-- The compression by an orthonormal family is a contraction: `‖(⟪e i, T e j⟫)ᵢⱼ‖ ≤ ‖T‖`. -/
+/-- The compression by an orthonormal family is a contraction:
+$`\|(\langle e(i), T(e(j)) \rangle)_{ij}\| \le \|T\|`. -/
 theorem norm_compression_apply_le {e : n → H} (he : Orthonormal ℂ e) (T : H →L[ℂ] H) :
     ‖compression e T‖ ≤ ‖T‖ := by
   classical
   exact CompletelyPositiveMapClass.norm_map_le_of_map_one (compression e) (compression_map_one he) T
 
-/-- The normalized trace of the compression `(⟪e i, T e j⟫)ᵢⱼ` is `n⁻¹ Σᵢ ⟪e i, T e i⟫`. For an
-orthonormal basis of the range of a finite-rank projection `P` this is `Tr(TP) / Tr(P)`. -/
+/-- The normalized trace of the compression $`(\langle e(i), T(e(j)) \rangle)_{ij}` is
+$`n^{-1} \sum_i \langle e(i), T(e(i)) \rangle`. For an orthonormal basis of the range of a
+finite-rank projection $`P` this is $`\operatorname{Tr}(TP) / \operatorname{Tr}(P)`. -/
 theorem normalizedTrace_compression (e : n → H) (T : H →L[ℂ] H) :
     CStarMatrix.normalizedTrace (compression e T) =
       (Fintype.card n : ℂ)⁻¹ * ∑ i, ⟪e i, T (e i)⟫_ℂ := by
   simp [CStarMatrix.normalizedTrace_eq_sum]
 
-/-- **The trace formula for compressions by finite-rank projections.** For an orthonormal basis `b`
-of a subspace `K`, the normalized trace of the compression of `T` by `b` is the trace of `T`
-compressed to `K`, divided by `dim K`: with `P` the orthogonal projection onto `K`, this is
-`Tr(TP) / Tr(P)`. -/
+/-- *The trace formula for compressions by finite-rank projections.* For an orthonormal basis
+{lean}`b` of a subspace {lean}`K`, the normalized trace of the compression of {lean}`T` by {lean}`b`
+is the trace of {lean}`T` compressed to {lean}`K`, divided by $`\dim K`: with $`P` the orthogonal
+projection onto {lean}`K`, this is $`\operatorname{Tr}(TP) / \operatorname{Tr}(P)`. -/
 theorem normalizedTrace_compression_orthonormalBasis (K : Submodule ℂ H)
     [K.HasOrthogonalProjection] (b : OrthonormalBasis n ℂ K) (T : H →L[ℂ] H) :
     CStarMatrix.normalizedTrace (compression (fun i => (b i : H)) T) =
@@ -304,10 +318,10 @@ section ChoiEffros
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {B : Type*} [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
 
-/-- **The Choi–Effros factorization**, for a codomain in which `φ 1` has finite spectrum. A
-completely positive map `φ` from a nonzero unital C⋆-algebra into a unital C⋆-algebra, with
-`φ 1` of finite spectrum, factors as `φ(a) = h ψ(a) h` with `h = φ(1)^{1/2}` for some unital
-completely positive `ψ`. -/
+/-- *The Choi–Effros factorization*, for a codomain in which {lean}`φ 1` has finite spectrum. A
+completely positive map {lean}`φ` from a nonzero unital C⋆-algebra into a unital C⋆-algebra, with
+{lean}`φ 1` of finite spectrum, factors as $`\varphi(a) = h \psi(a) h` with $`h = \varphi(1)^{1/2}`
+for some unital completely positive $`\psi`. -/
 theorem exists_unital_eq_sqrt_mul_mul_sqrt_of_finite_spectrum [Nontrivial A] (φ : A →CP B)
     (hφ : (spectrum ℝ (φ 1)).Finite) :
     ∃ ψ : A →CP B, ψ 1 = 1 ∧ ∀ a, φ a = CFC.sqrt (φ 1) * ψ a * CFC.sqrt (φ 1) := by
@@ -346,10 +360,11 @@ theorem exists_unital_eq_sqrt_mul_mul_sqrt_of_finite_spectrum [Nontrivial A] (φ
     _ = CFC.sqrt (φ 1) * ψ a * CFC.sqrt (φ 1) := by
       simp [hψ, mul_add, hsp]
 
-/-- **The Choi–Effros factorization.** A completely positive map `φ` from a nonzero unital
-C⋆-algebra into a matrix algebra factors as `φ(a) = h ψ(a) h` with `h = φ(1)^{1/2}` for some
-unital completely positive `ψ`. For example, for `φ(a) = diag(a₁, 0)` on `ℂ²`, `h = e₁₁` and one
-such `ψ` is `ψ(a) = diag(a₁, ω(a))` for a state `ω`. -/
+/-- *The Choi–Effros factorization.* A completely positive map {lean}`φ` from a nonzero unital
+C⋆-algebra into a matrix algebra factors as $`\varphi(a) = h \psi(a) h` with $`h = \varphi(1)^{1/2}`
+for some unital completely positive $`\psi`. For example, for
+$`\varphi(a) = \operatorname{diag}(a_1, 0)` on $`\mathbb{C}^2`, $`h = e_{11}` and one such $`\psi`
+is $`\psi(a) = \operatorname{diag}(a_1, \omega(a))` for a state $`\omega`. -/
 theorem exists_unital_eq_sqrt_mul_mul_sqrt [Nontrivial A] {n : Type*} [Fintype n] [DecidableEq n]
     (φ : A →CP CStarMatrix n n ℂ) :
     ∃ ψ : A →CP CStarMatrix n n ℂ, ψ 1 = 1 ∧ ∀ a, φ a = CFC.sqrt (φ 1) * ψ a * CFC.sqrt (φ 1) :=

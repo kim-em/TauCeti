@@ -11,41 +11,48 @@ public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Order
 public import TauCeti.Analysis.Fourier.FourierEmbedding
 
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compressions of `C(𝕋)` to polynomials in `z` of degree `< n`
+# Compressions of $`C(\mathbb{T})` to polynomials in $`z` of degree $`< n`
 
-Let `𝕋 = AddCircle 1` with normalized Haar measure, and let `Vₙ : ℂⁿ → L²(𝕋)` be the isometry
-onto `span {z⁰, …, z^{n-1}}` sending the `j`-th basis vector to the Fourier monomial `zʲ`
-(`TauCeti.fourierEmbedding`). Compressing the multiplication representation
-`f ↦ M_f` of `C(𝕋)` on `L²(𝕋)` (`TauCeti.continuousMapMultiplication`) by `Vₙ` gives completely
-positive contractions
+Let $`\mathbb{T} =` {lean}`AddCircle (1 : ℝ)` with normalized Haar measure, and let
+$`V_n : \mathbb{C}^n \to L^2(\mathbb{T})` be the isometry onto
+$`\operatorname{span}\{z^0, \ldots, z^{n-1}\}` sending the $`j`-th basis vector to the Fourier
+monomial $`z^j` ({name}`TauCeti.fourierEmbedding`). Compressing the multiplication representation
+$`f \mapsto M_f` of $`C(\mathbb{T})` on $`L^2(\mathbb{T})`
+({name}`TauCeti.continuousMapMultiplication`) by $`V_n` gives completely positive contractions
 
-```text
+```
 φₙ : C(𝕋) → Mₙ,   φₙ(f) = Vₙ† M_f Vₙ
 ```
 
-(`TauCeti.circleCompression`). Their multiplicativity defects at `z⁻¹` separate the 2-norm and
-the norm: `d₂(φₙ, z⁻¹) = d₂(φₙ, z) = 1/n`, while `d_∞(φₙ, z⁻¹) = 1` for `n ≠ 0`. So `z` lies in the
-asymptotic 2-norm multiplicative domain `D₂` of the sequence `(φₙ)` but not in its asymptotic norm
-multiplicative domain `D_∞`. Since `z` generates `C(𝕋)` as a C⋆-algebra, `D₂ = C(𝕋)`, while
-`D_∞ ≠ C(𝕋)`.
+({forward}`TauCeti.circleCompression`). Their multiplicativity defects at $`z^{-1}` separate the
+2-norm and the norm: $`d_2(\varphi_n, z^{-1}) = d_2(\varphi_n, z) = 1/n`, while
+$`d_{\infty}(\varphi_n, z^{-1}) = 1` for $`n \ne 0`. So $`z` lies in the asymptotic 2-norm
+multiplicative domain $`D_2` of the sequence $`(\varphi_n)` but not in its asymptotic norm
+multiplicative domain $`D_{\infty}`. Since $`z` generates $`C(\mathbb{T})` as a C⋆-algebra,
+$`D_2 = C(\mathbb{T})`, while $`D_{\infty} \ne C(\mathbb{T})`.
 
 ## Main declarations
 
-* `TauCeti.circleCompression n`: the compression `φₙ` as a completely positive map,
-  `TauCeti.circleCompression_apply`: its entries are `⟪zⁱ, M_f zʲ⟫`,
-  `TauCeti.circleCompression_one`: it is unital, and
-  `TauCeti.norm_circleCompression_le`: it is contractive.
-* `TauCeti.twoNormDefect_circleCompression_fourier_neg_one`,
-  `TauCeti.twoNormDefect_circleCompression_fourier_one`: `d₂(φₙ, z⁻¹) = d₂(φₙ, z) = 1/n`.
-* `TauCeti.normDefect_circleCompression_fourier_neg_one`: `d_∞(φₙ, z⁻¹) = 1`.
-* `TauCeti.asymptoticTwoNormDomain_circleCompression_eq_top`: `D₂ = C(𝕋)`.
-* `TauCeti.asymptoticNormDomain_circleCompression_ne_top`: `D_∞ ≠ C(𝕋)`.
+* {forward_lean}`TauCeti.circleCompression n`: the compression $`\varphi_n` as a completely positive
+  map, {forward}`TauCeti.circleCompression_apply`: its entries are $`\langle z^i, M_f z^j \rangle`,
+  {forward}`TauCeti.circleCompression_one`: it is unital, and
+  {forward}`TauCeti.norm_circleCompression_le`: it is contractive.
+* {forward}`TauCeti.twoNormDefect_circleCompression_fourier_neg_one`,
+  {forward}`TauCeti.twoNormDefect_circleCompression_fourier_one`:
+  $`d_2(\varphi_n, z^{-1}) = d_2(\varphi_n, z) = 1/n`.
+* {forward}`TauCeti.normDefect_circleCompression_fourier_neg_one`:
+  $`d_{\infty}(\varphi_n, z^{-1}) = 1`.
+* {forward}`TauCeti.asymptoticTwoNormDomain_circleCompression_eq_top`: $`D_2 = C(\mathbb{T})`.
+* {forward}`TauCeti.asymptoticNormDomain_circleCompression_ne_top`: $`D_{\infty} \ne C(\mathbb{T})`.
 
 ## References
 
-* N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
+* N. P. Brown, _Invariant means and finite representation theory of C⋆-algebras_, Mem. Amer.
   Math. Soc. 184 (2006), proof of Theorem 3.1.6, for the asymptotic multiplicative domains.
 -/
 
@@ -60,9 +67,10 @@ section Circle
 
 open CompletelyPositiveMap CStarMatrix
 
-/-- **The compression of `C(𝕋)` to `span {z⁰, …, z^{n-1}}`**: the completely positive map
-`φₙ : C(𝕋) → Mₙ`, `φₙ(f) = V† M_f V`, where `M_f` is multiplication by `f` on `L²(𝕋)` and
-`V = fourierEmbedding n`. -/
+/-- *The compression of $`C(\mathbb{T})` to $`\operatorname{span}\{z^0, \ldots, z^{n-1}\}`*: the
+completely positive map $`\varphi_n : C(\mathbb{T}) \to M_n`, $`\varphi_n(f) = V^\dagger M_f V`,
+where $`M_f` is multiplication by $`f` on $`L^2(\mathbb{T})` and
+$`V = \operatorname{fourierEmbedding}(n)`. -/
 noncomputable def circleCompression (n : ℕ) :
     C(AddCircle (1 : ℝ), ℂ) →CP CStarMatrix (Fin n) (Fin n) ℂ :=
   (CompletelyPositiveMap.ofClass
@@ -71,7 +79,7 @@ noncomputable def circleCompression (n : ℕ) :
       (CompletelyPositiveMap.ofClass
         (continuousMapMultiplication (haarAddCircle (T := 1)))))
 
-/-- The operator of `φₙ(f)` on `ℂⁿ` is `V† M_f V`. -/
+/-- The operator of $`\varphi_n(f)` on $`\mathbb{C}^n` is $`V^\dagger M_f V`. -/
 @[simp]
 theorem toEuclideanCLM_circleCompression (n : ℕ) (f : C(AddCircle (1 : ℝ), ℂ)) :
     toEuclideanCLM (circleCompression n f) =
@@ -79,8 +87,8 @@ theorem toEuclideanCLM_circleCompression (n : ℕ) (f : C(AddCircle (1 : ℝ), �
         (continuousMapMultiplication haarAddCircle f ∘L fourierEmbedding n) := by
   simp [circleCompression]
 
-/-- The entries of `φₙ(f)` are the matrix coefficients `⟪zⁱ, M_f zʲ⟫` of the multiplication
-operator `M_f` on the Fourier monomials. -/
+/-- The entries of $`\varphi_n(f)` are the matrix coefficients $`\langle z^i, M_f z^j \rangle` of
+the multiplication operator $`M_f` on the Fourier monomials. -/
 theorem circleCompression_apply (n : ℕ) (f : C(AddCircle (1 : ℝ), ℂ)) (i j : Fin n) :
     circleCompression n f i j =
       ⟪AddCircle.fourierLp (T := 1) 2 (i : ℤ),
@@ -89,13 +97,13 @@ theorem circleCompression_apply (n : ℕ) (f : C(AddCircle (1 : ℝ), ℂ)) (i j
   rw [← inner_single_toEuclideanCLM_single (circleCompression n f) i j]
   simp [ContinuousLinearMap.adjoint_inner_right]
 
-/-- The compressions `φₙ` are unital: `φₙ(1) = 1`, since `V† V = 1`. -/
+/-- The compressions $`\varphi_n` are unital: $`\varphi_n(1) = 1`, since $`V^\dagger V = 1`. -/
 @[simp]
 theorem circleCompression_one (n : ℕ) : circleCompression n 1 = 1 := by
   rw [← (EquivLike.injective toEuclideanCLM).eq_iff]
   simp [ContinuousLinearMap.one_def, LinearIsometry.adjoint_comp_self]
 
-/-- The compressions `φₙ` are contractions. -/
+/-- The compressions $`\varphi_n` are contractions. -/
 theorem norm_circleCompression_le (n : ℕ) (f : C(AddCircle (1 : ℝ), ℂ)) :
     ‖circleCompression n f‖ ≤ ‖f‖ := by
   refine (CompletelyPositiveMapClass.norm_apply_le _ f).trans
@@ -103,8 +111,9 @@ theorem norm_circleCompression_le (n : ℕ) (f : C(AddCircle (1 : ℝ), ℂ)) :
   rw [← norm_toEuclideanCLM, circleCompression_one, map_one]
   exact ContinuousLinearMap.norm_id_le
 
-/-- The operator of the multiplicativity defect `φₙ(f⋆f) - φₙ(f)⋆φₙ(f)` on `ℂⁿ` is
-`V† M_{f⋆f} V - (V† M_f V)† (V† M_f V)`. -/
+/-- The operator of the multiplicativity defect
+$`\varphi_n(f^\star f) - \varphi_n(f)^\star \varphi_n(f)` on $`\mathbb{C}^n` is
+$`V^\dagger M_{f^\star f} V - (V^\dagger M_f V)^\dagger (V^\dagger M_f V)`. -/
 private theorem toEuclideanCLM_circleCompression_defect (n : ℕ) (f : C(AddCircle (1 : ℝ), ℂ)) :
     toEuclideanCLM (circleCompression n (star f * f) -
         star (circleCompression n f) * circleCompression n f) =
@@ -117,8 +126,9 @@ private theorem toEuclideanCLM_circleCompression_defect (n : ℕ) (f : C(AddCirc
   simp [map_star toEuclideanCLM, ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.mul_def]
 
-/-- The diagonal entries of the defect matrix `φₙ((zᵐ)⋆zᵐ) - φₙ(zᵐ)⋆φₙ(zᵐ)`: the `i`-th one is `1`
-when `z^{m+i}` leaves `span {z⁰, …, z^{n-1}}`, and `0` otherwise. -/
+/-- The diagonal entries of the defect matrix
+$`\varphi_n((z^m)^\star z^m) - \varphi_n(z^m)^\star \varphi_n(z^m)`: the {lean}`i`-th one is $`1`
+when $`z^{m+i}` leaves $`\operatorname{span}\{z^0, \ldots, z^{n-1}\}`, and $`0` otherwise. -/
 theorem circleCompression_defect_fourier_apply_self (n : ℕ) (m : ℤ) (i : Fin n) :
     (circleCompression n (star (AddCircle.fourier m) * AddCircle.fourier m) -
         star (circleCompression n (AddCircle.fourier m)) * circleCompression n (AddCircle.fourier
@@ -145,8 +155,8 @@ private theorem twoNormDefect_circleCompression_fourier (n : ℕ) (m : ℤ) :
   simp_rw [circleCompression_defect_fourier_apply_self]
   simp
 
-/-- `d₂(φₙ, zᵐ) = 1/n` when `z^{m+i}` leaves `span {z⁰, …, z^{n-1}}` for exactly one index
-`i = i₀`. -/
+/-- $`d_2(\varphi_n, z^m) = 1/n` when $`z^{m+i}` leaves
+$`\operatorname{span}\{z^0, \ldots, z^{n-1}\}` for exactly one index $`i = i_0`. -/
 private theorem twoNormDefect_circleCompression_fourier_eq_inv {n : ℕ} (m : ℤ) (i₀ : Fin n)
     (h : ∀ i : Fin n, (0 ≤ m + i ∧ m + i < n) ↔ i ≠ i₀) :
     (circleCompression n).twoNormDefect (AddCircle.fourier m) = (n : ℝ)⁻¹ := by
@@ -154,7 +164,7 @@ private theorem twoNormDefect_circleCompression_fourier_eq_inv {n : ℕ} (m : �
     fun i _ hi ↦ by simp [(h i).2 hi]]
   simp [h]
 
-/-- **The 2-norm defect of `φₙ` at `z⁻¹` is `1/n`**: `d₂(φₙ, z⁻¹) = 1/n`. -/
+/-- *The 2-norm defect of $`\varphi_n` at $`z^{-1}` is $`1/n`*: $`d_2(\varphi_n, z^{-1}) = 1/n`. -/
 theorem twoNormDefect_circleCompression_fourier_neg_one (n : ℕ) :
     (circleCompression n).twoNormDefect (AddCircle.fourier (-1)) = (n : ℝ)⁻¹ := by
   rcases n with _ | n
@@ -164,7 +174,7 @@ theorem twoNormDefect_circleCompression_fourier_neg_one (n : ℕ) :
     simp only [ne_eq, Fin.ext_iff, Fin.val_zero]
     omega
 
-/-- **The 2-norm defect of `φₙ` at `z` is `1/n`**: `d₂(φₙ, z) = 1/n`. -/
+/-- *The 2-norm defect of $`\varphi_n` at $`z` is $`1/n`*: $`d_2(\varphi_n, z) = 1/n`. -/
 theorem twoNormDefect_circleCompression_fourier_one (n : ℕ) :
     (circleCompression n).twoNormDefect (AddCircle.fourier 1) = (n : ℝ)⁻¹ := by
   rcases n with _ | n
@@ -174,7 +184,8 @@ theorem twoNormDefect_circleCompression_fourier_one (n : ℕ) :
     simp only [ne_eq, Fin.ext_iff, Fin.val_last]
     omega
 
-/-- **The norm defect of `φₙ` at `z⁻¹` is `1`** for `n ≠ 0`: `d_∞(φₙ, z⁻¹) = 1`. -/
+/-- *The norm defect of $`\varphi_n` at $`z^{-1}` is $`1`* for $`n \ne 0`:
+$`d_{\infty}(\varphi_n, z^{-1}) = 1`. -/
 theorem normDefect_circleCompression_fourier_neg_one {n : ℕ} (hn : n ≠ 0) :
     (circleCompression n).normDefect (AddCircle.fourier (-1)) = 1 := by
   refine le_antisymm ?_ ?_
@@ -187,8 +198,8 @@ theorem normDefect_circleCompression_fourier_neg_one {n : ℕ} (hn : n ≠ 0) :
     rw [circleCompression_defect_fourier_apply_self]
     simp
 
-/-- Every Fourier monomial `zᵐ` lies in the asymptotic 2-norm multiplicative domain of the
-compressions `φₙ`. -/
+/-- Every Fourier monomial $`z^m` lies in the asymptotic 2-norm multiplicative domain of the
+compressions $`\varphi_n`. -/
 theorem fourier_mem_asymptoticTwoNormDomain_circleCompression (m : ℤ) :
     AddCircle.fourier m ∈ asymptoticTwoNormDomain atTop circleCompression norm_circleCompression_le
         := by
@@ -205,8 +216,8 @@ theorem fourier_mem_asymptoticTwoNormDomain_circleCompression (m : ℤ) :
   | succ k hk => rw [fourier_add_eq_mul]; exact mul_mem hk hone
   | pred k hk => rw [sub_eq_add_neg, fourier_add_eq_mul]; exact mul_mem hk hneg
 
-/-- **The asymptotic 2-norm multiplicative domain of the compressions `φₙ` is all of `C(𝕋)`**:
-`z` lies in it, and `z` generates `C(𝕋)` as a C⋆-algebra. -/
+/-- *The asymptotic 2-norm multiplicative domain of the compressions $`\varphi_n` is all of
+$`C(\mathbb{T})`*: $`z` lies in it, and $`z` generates $`C(\mathbb{T})` as a C⋆-algebra. -/
 theorem asymptoticTwoNormDomain_circleCompression_eq_top :
     asymptoticTwoNormDomain atTop circleCompression norm_circleCompression_le = ⊤ := by
   set D := asymptoticTwoNormDomain atTop circleCompression norm_circleCompression_le
@@ -220,7 +231,8 @@ theorem asymptoticTwoNormDomain_circleCompression_eq_top :
   rw [AddCircle.span_fourier_closure_eq_top] at hcl
   exact NonUnitalStarAlgebra.eq_top_iff.mpr fun f ↦ hcl Submodule.mem_top
 
-/-- `z⁻¹` does not lie in the asymptotic norm multiplicative domain of the compressions `φₙ`. -/
+/-- $`z^{-1}` does not lie in the asymptotic norm multiplicative domain of the compressions
+$`\varphi_n`. -/
 theorem fourier_neg_one_notMem_asymptoticNormDomain_circleCompression :
     AddCircle.fourier (-1) ∉ asymptoticNormDomain atTop circleCompression norm_circleCompression_le
         := by
@@ -232,9 +244,9 @@ theorem fourier_neg_one_notMem_asymptoticNormDomain_circleCompression :
       (normDefect_circleCompression_fourier_neg_one hn).symm)
   exact one_ne_zero (tendsto_nhds_unique h1 h)
 
-/-- **The asymptotic norm multiplicative domain of the compressions `φₙ` is not all of `C(𝕋)`**,
-although their asymptotic 2-norm multiplicative domain is
-(`TauCeti.asymptoticTwoNormDomain_circleCompression_eq_top`). -/
+/-- *The asymptotic norm multiplicative domain of the compressions $`\varphi_n` is not all of
+$`C(\mathbb{T})`*, although their asymptotic 2-norm multiplicative domain is
+({name}`TauCeti.asymptoticTwoNormDomain_circleCompression_eq_top`). -/
 theorem asymptoticNormDomain_circleCompression_ne_top :
     asymptoticNormDomain atTop circleCompression norm_circleCompression_le ≠ ⊤ := fun h ↦
   fourier_neg_one_notMem_asymptoticNormDomain_circleCompression

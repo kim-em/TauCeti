@@ -7,36 +7,42 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.CompletelyBounded.Isometry
 public import TauCeti.Analysis.CStarAlgebra.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete quotient maps between C⋆-algebras
 
-A linear map `φ : A → B` between C⋆-algebras is a **complete quotient map** when every matrix
-amplification `φₙ : M_n(A) → M_n(B)` maps the open unit ball of `M_n(A)` onto the open unit ball
-of `M_n(B)`, for the C⋆-norms of `CStarMatrix`. Complete quotient maps compose, the identity is
-one, and they are complete contractions (`LinearMap.IsCompleteQuotient.isCompleteContraction`).
+A linear map $`\varphi : A \to B` between C⋆-algebras is a *complete quotient map* when every matrix
+amplification $`\varphi_n : M_n(A) \to M_n(B)` maps the open unit ball of $`M_n(A)` onto the open
+unit ball of $`M_n(B)`, for the C⋆-norms of {name}`CStarMatrix`. Complete quotient maps compose, the
+identity is one, and they are complete contractions
+({forward}`LinearMap.IsCompleteQuotient.isCompleteContraction`).
 
 A surjective star homomorphism of C⋆-algebras is a complete quotient map
-(`NonUnitalStarAlgHom.isCompleteQuotient`): its amplifications are surjective star
+({forward}`NonUnitalStarAlgHom.isCompleteQuotient`): its amplifications are surjective star
 homomorphisms, so they are contractive and every element of their range has a preimage of the same
-norm (`NonUnitalStarAlgHom.exists_apply_eq_norm_eq`).
+norm ({name}`NonUnitalStarAlgHom.exists_apply_eq_norm_eq`).
 
 ## Main declarations
 
-* `LinearMap.IsCompleteQuotient`: complete quotient maps.
-* `LinearMap.IsCompleteQuotient.of_isCompleteContraction_of_exists_map_eq`: a complete
+* {forward}`LinearMap.IsCompleteQuotient`: complete quotient maps.
+* {forward}`LinearMap.IsCompleteQuotient.of_isCompleteContraction_of_exists_map_eq`: a complete
   contraction whose amplifications lift the open unit ball is a complete quotient map.
-* `LinearMap.IsCompleteQuotient.comp`, `LinearMap.isCompleteQuotient_id`: composition and the
-  identity.
-* `LinearMap.IsCompleteQuotient.isCompleteContraction`: a complete quotient map is a complete
-  contraction; `LinearMap.IsCompleteQuotient.cbNorm_le_one` restates the consequence.
-* `LinearMap.IsCompleteQuotient.exists_map_eq`: a complete quotient map lifts the open unit ball.
-* `NonUnitalStarAlgHom.isCompleteQuotient`: a surjective star homomorphism is a complete quotient
-  map.
+* {forward}`LinearMap.IsCompleteQuotient.comp`, {forward}`LinearMap.isCompleteQuotient_id`:
+  composition and the identity.
+* {forward}`LinearMap.IsCompleteQuotient.isCompleteContraction`: a complete quotient map is a
+  complete contraction; {forward}`LinearMap.IsCompleteQuotient.cbNorm_le_one` restates the
+  consequence.
+* {forward}`LinearMap.IsCompleteQuotient.exists_map_eq`: a complete quotient map lifts the open unit
+  ball.
+* {forward}`NonUnitalStarAlgHom.isCompleteQuotient`: a surjective star homomorphism is a complete
+  quotient map.
 
 ## References
 
-* G. Pisier, *Introduction to Operator Space Theory*, §1.2.
+* G. Pisier, _Introduction to Operator Space Theory_, §1.2.
 -/
 
 public section
@@ -49,9 +55,9 @@ variable {A B C : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [NonUnitalCStarAlgebra C] [PartialOrder C] [StarOrderedRing C]
 
-/-- A linear map between C⋆-algebras is a **complete quotient map** when each matrix
+/-- A linear map between C⋆-algebras is a *complete quotient map* when each matrix
 amplification maps the open unit ball onto the open unit ball, for the C⋆-norms of
-`CStarMatrix`. -/
+{name}`CStarMatrix`. -/
 def IsCompleteQuotient (φ : A →ₗ[ℂ] B) : Prop :=
   ∀ n : ℕ, (fun x : CStarMatrix (Fin n) (Fin n) A ↦ x.map φ) '' Metric.ball 0 1 = Metric.ball 0 1
 
@@ -60,8 +66,8 @@ theorem isCompleteQuotient_def {φ : A →ₗ[ℂ] B} :
       (fun x : CStarMatrix (Fin n) (Fin n) A ↦ x.map φ) '' Metric.ball 0 1 = Metric.ball 0 1 :=
   (Iff.rfl)
 
-/-- A complete contraction whose amplifications at the levels `Fin n` lift the open unit ball is a
-complete quotient map. -/
+/-- A complete contraction whose amplifications at the levels {lean}`Fin n` lift the open unit ball
+is a complete quotient map. -/
 theorem IsCompleteQuotient.of_isCompleteContraction_of_exists_map_eq {φ : A →ₗ[ℂ] B}
     (hle : IsCompleteContraction φ)
     (hlift : ∀ (n : ℕ) (y : CStarMatrix (Fin n) (Fin n) B), ‖y‖ < 1 →
@@ -108,13 +114,14 @@ theorem IsCompleteQuotient.isCompletelyBounded {φ : A →ₗ[ℂ] B} (h : IsCom
     IsCompletelyBounded φ :=
   (isCompleteContraction_iff.1 h.isCompleteContraction).1
 
-/-- A complete quotient map has cb norm at most `1`. -/
+/-- A complete quotient map has cb norm at most $`1`. -/
 theorem IsCompleteQuotient.cbNorm_le_one {φ : A →ₗ[ℂ] B} (h : IsCompleteQuotient φ) :
     cbNorm φ ≤ 1 :=
   (isCompleteContraction_iff.1 h.isCompleteContraction).2
 
-/-- A complete quotient map lifts the open unit ball: every matrix of norm `< 1` over `B` is the
-amplification of a matrix of norm `< 1` over `A`, for matrices over any finite index type. -/
+/-- A complete quotient map lifts the open unit ball: every matrix of norm $`< 1` over {lean}`B` is
+the amplification of a matrix of norm $`< 1` over {lean}`A`, for matrices over any finite index
+type. -/
 theorem IsCompleteQuotient.exists_map_eq {φ : A →ₗ[ℂ] B} (h : IsCompleteQuotient φ) {κ : Type*}
     [Fintype κ] {y : CStarMatrix κ κ B} (hy : ‖y‖ < 1) :
     ∃ x : CStarMatrix κ κ A, ‖x‖ < 1 ∧ x.map φ = y := by
@@ -139,7 +146,7 @@ variable {F A B : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [FunLike F A B] [NonUnitalAlgHomClass F ℂ A B] [StarHomClass F A B]
 
-/-- **A surjective star homomorphism of C⋆-algebras is a complete quotient map.** Its
+/-- *A surjective star homomorphism of C⋆-algebras is a complete quotient map.* Its
 amplifications are surjective star homomorphisms, hence contractive, and every element of their
 range has a preimage of the same norm. -/
 theorem isCompleteQuotient (π : F) (hπ : Function.Surjective π) :

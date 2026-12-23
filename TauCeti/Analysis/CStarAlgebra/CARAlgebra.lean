@@ -17,30 +17,35 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.InductiveLimit.Ideal
 import TauCeti.Topology.Algebra.Ring.TwoSidedIdeal.Basic
 
+set_option doc.verso true
+
 /-!
 # The CAR algebra as a C⋆-inductive limit
 
-The CAR algebra is the C⋆-inductive limit of the matrix algebras `M_{2^n}` along the unital
-embeddings `a ↦ a ⊗ 1₂`. It is the UHF algebra of type `2^∞`.
+The CAR algebra is the C⋆-inductive limit of the matrix algebras $`M_{2^n}` along the unital
+embeddings $`a \mapsto a \otimes 1_2`. It is the UHF algebra of type $`2^\infty`.
 
 ## Main definitions
 
-* `TauCeti.CARAlgebra.Stage n`: the matrix algebra `M_{2^n}`, as a C⋆-algebra.
-* `TauCeti.CARAlgebra.step n`: the injective unital ⋆-homomorphism `M_{2^n} → M_{2^(n+1)}`,
-  `a ↦ a ⊗ 1₂`.
-* `TauCeti.CARAlgebra`: the C⋆-inductive limit of the stages along the composites
-  `StarAlgHom.natLERec step` of these maps.
+* {forward_lean (ns := TauCeti.CARAlgebra)}`Stage n`: the matrix algebra $`M_{2^n}`, as a
+  C⋆-algebra.
+* {forward_lean (ns := TauCeti.CARAlgebra)}`step n`: the injective unital ⋆-homomorphism
+  $`M_{2^n} \to M_{2^{n+1}}`, $`a \mapsto a \otimes 1_2`.
+* {forward}`TauCeti.CARAlgebra`: the C⋆-inductive limit of the stages along the composites
+  {forward_lean (ns := TauCeti.CARAlgebra)}`StarAlgHom.natLERec step` of these maps.
 
 ## Main statements
 
-* `TauCeti.CARAlgebra.isometry_of`: the canonical maps `M_{2^n} → CARAlgebra` are isometric.
-* `TauCeti.CARAlgebra.forall_isClosed_eq_bot_or_eq_top`, `TauCeti.CARAlgebra.instIsSimpleRing`:
-  the CAR algebra is simple, since every stage `M_{2^n}` is.
+* {forward}`TauCeti.CARAlgebra.isometry_of`: the canonical maps from $`M_{2^n}` to
+  {forward}`TauCeti.CARAlgebra` are isometric.
+* {forward}`TauCeti.CARAlgebra.forall_isClosed_eq_bot_or_eq_top`,
+  {forward}`TauCeti.CARAlgebra.instIsSimpleRing`: the CAR algebra is simple, since every stage
+  $`M_{2^n}` is.
 
 ## References
 
-* K. R. Davidson, *C*-Algebras by Example*, §III.5.
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.8.2.5.
+* K. R. Davidson, _C⋆-Algebras by Example_, §III.5.
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_, II.8.2.5.
 -/
 
 public section
@@ -51,10 +56,10 @@ open scoped ComplexOrder Kronecker
 
 namespace TauCeti.CARAlgebra
 
-/-- The matrix algebra `M_{2^n}`, as a C⋆-algebra. -/
+/-- The matrix algebra $`M_{2^n}`, as a C⋆-algebra. -/
 abbrev Stage (n : ℕ) : Type := CStarMatrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ
 
-/-- The connecting map `M_{2^n} → M_{2^(n+1)}`, `a ↦ a ⊗ 1₂`. -/
+/-- The connecting map $`M_{2^n} \to M_{2^{n+1}}`, $`a \mapsto a \otimes 1_2`. -/
 def step (n : ℕ) : Stage n →⋆ₐ[ℂ] Stage (n + 1) :=
   (CStarMatrix.ofMatrixStarAlgEquiv.toStarAlgHom.comp
       ((Matrix.reindexStarAlgEquiv ℂ ℂ (finProdFinTwoEquiv n)).toStarAlgHom.comp
@@ -69,7 +74,7 @@ theorem step_apply (n : ℕ) (a : Stage n) :
   -- `CStarMatrix.ofMatrixStarAlgEquiv` and its inverse are `CStarMatrix.ofMatrix` and its inverse
   rfl
 
-/-- The connecting map `a ↦ a ⊗ 1₂` is injective. -/
+/-- The connecting map $`a \mapsto a \otimes 1_2` is injective. -/
 theorem step_injective (n : ℕ) : Function.Injective (step n) :=
   CStarMatrix.ofMatrixStarAlgEquiv.injective.comp
     ((Matrix.reindexStarAlgEquiv ℂ ℂ (finProdFinTwoEquiv n)).injective.comp
@@ -82,17 +87,18 @@ namespace TauCeti
 
 open CARAlgebra
 
-/-- The **CAR algebra**, the C⋆-inductive limit of the matrix algebras `M_{2^n}` along the unital
-embeddings `a ↦ a ⊗ 1₂`. -/
+/-- The *CAR algebra*, the C⋆-inductive limit of the matrix algebras $`M_{2^n}` along the unital
+embeddings $`a \mapsto a \otimes 1_2`. -/
 abbrev CARAlgebra : Type := CStarInductiveLimit Stage (StarAlgHom.natLERec step)
 
-/-- The canonical maps `M_{2^n} → CARAlgebra` are isometric. -/
+/-- The canonical maps $`M_{2^n}` → {name}`CARAlgebra` are isometric. -/
 theorem CARAlgebra.isometry_of (n : ℕ) :
     Isometry (CStarInductiveLimit.of Stage (StarAlgHom.natLERec step) n) :=
   CStarInductiveLimit.isometry_of (StarAlgHom.natLERec_injective step_injective n)
 
-/-- **The CAR algebra is simple**: its only closed two-sided ideals are `⊥` and `⊤`, because every
-stage `M_{2^n}` is a simple ring (Blackadar, II.8.2.5). -/
+/-- *The CAR algebra is simple*: its only closed two-sided ideals are
+{lean}`(⊥ : TwoSidedIdeal CARAlgebra)` and {lean}`(⊤ : TwoSidedIdeal CARAlgebra)`, because every
+stage $`M_{2^n}` is a simple ring (Blackadar, II.8.2.5). -/
 theorem CARAlgebra.forall_isClosed_eq_bot_or_eq_top (J : TwoSidedIdeal CARAlgebra)
     (hJ : IsClosed (J : Set CARAlgebra)) : J = ⊥ ∨ J = ⊤ :=
   CStarInductiveLimit.forall_isClosed_eq_bot_or_eq_top

@@ -7,38 +7,47 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-temperature limits of Boltzmann weights
 
-Let `a` be a self-adjoint element with finite spectrum of an algebra with a real continuous
-functional calculus, for instance a Hermitian matrix, and let `λ₀ = sInf (spectrum ℝ a)` be its
-least spectral value. The spectral projection of `a` at `λ₀` is `P₀ = cfc ({λ₀}.indicator 1) a`,
-a star projection by `TauCeti.isStarProjection_cfc_indicator`.
+Let $`a` be a self-adjoint element with finite spectrum of an algebra with a real continuous
+functional calculus, for instance a Hermitian matrix, and let
+$`\lambda_0 = \inf \operatorname{spectrum}_{\mathbb{R}}(a)` be its least spectral value. The
+spectral projection of $`a` at $`\lambda_0` is
+$`P_0 = \operatorname{cfc}(\mathbf{1}_{\{\lambda_0\}}, a)`, a star projection by
+{name (scope := "TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection")}`TauCeti.isStarProjection_cfc_indicator`.
 
-As the inverse temperature `β` tends to `+∞`, the rescaled Boltzmann weights converge to `P₀`:
-`exp (β λ₀) exp (-βa) → P₀`. Indeed `exp (β λ₀) exp (-βa)` is the functional calculus of
-`t ↦ exp (-β (t - λ₀))`, which tends to `1` at `t = λ₀` and to `0` at every larger point of the
-spectrum, and on a finite spectrum pointwise convergence passes to the functional calculus.
+As the inverse temperature $`\beta` tends to $`+\infty`, the rescaled Boltzmann weights converge to
+$`P_0`: $`\exp(\beta \lambda_0) \exp(-\beta a) \to P_0`. Indeed
+$`\exp(\beta \lambda_0) \exp(-\beta a)` is the functional calculus of
+$`t \mapsto \exp(-\beta (t - \lambda_0))`, which tends to $`1` at $`t = \lambda_0` and to $`0` at
+every larger point of the spectrum, and on a finite spectrum pointwise convergence passes to the
+functional calculus.
 
-Consequently, for a continuous real-linear functional `φ` with `φ P₀ ≠ 0`, the normalised
-functionals `x ↦ φ (exp (-βa) x) / φ (exp (-βa))` converge pointwise to
-`x ↦ φ (P₀ x) / φ P₀`. The instance of this for the trace of a Hermitian matrix, the
-zero-temperature limit of the Gibbs state of a matrix Hamiltonian, is
-`Matrix.IsHermitian.tendsto_trace_exp_neg_smul_mul_div` in
-`TauCeti.Analysis.Matrix.Exponential.ZeroTemperature`.
+Consequently, for a continuous real-linear functional $`\varphi` with $`\varphi P_0 \ne 0`, the
+normalised functionals $`x \mapsto \varphi(\exp(-\beta a) x) / \varphi(\exp(-\beta a))` converge
+pointwise to $`x \mapsto \varphi(P_0 x) / \varphi(P_0)`. The instance of this for the trace of a
+Hermitian matrix, the zero-temperature limit of the Gibbs state of a matrix Hamiltonian, is
+{name (scope := "TauCeti.Analysis.Matrix.Exponential.ZeroTemperature")}`Matrix.IsHermitian.tendsto_trace_exp_neg_smul_mul_div`
+in {module -checked}`TauCeti.Analysis.Matrix.Exponential.ZeroTemperature`.
 
 ## Main results
 
-* `TauCeti.tendsto_cfc_exp_neg_mul_sub_sInf`: `cfc (fun t ↦ exp (-β (t - λ₀))) a → P₀`;
-* `TauCeti.tendsto_exp_mul_sInf_smul_exp_neg_smul`: `exp (β λ₀) • exp (-(β • a)) → P₀` in a
-  normed algebra;
-* `TauCeti.tendsto_apply_exp_neg_smul_mul_div`: `φ (exp (-(β • a)) x) / φ (exp (-(β • a)))`
-  tends to `φ (P₀ x) / φ P₀`.
+* {forward}`TauCeti.tendsto_cfc_exp_neg_mul_sub_sInf`:
+  $`\operatorname{cfc}(t \mapsto \exp(-\beta (t - \lambda_0)), a) \to P_0`;
+* {forward}`TauCeti.tendsto_exp_mul_sInf_smul_exp_neg_smul`:
+  $`\exp(\beta \lambda_0) \cdot \exp(-(\beta \cdot a)) \to P_0` in a normed algebra;
+* {forward}`TauCeti.tendsto_apply_exp_neg_smul_mul_div`:
+  $`\varphi (\exp (-(\beta \cdot a)) x) / \varphi (\exp (-(\beta \cdot a)))` tends to
+  $`\varphi(P_0 x) / \varphi(P_0)`.
 
 ## References
 
-Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
 Section 5.3.1, for the Gibbs states of a finite quantum system and their zero-temperature
 limits.
 -/
@@ -55,8 +64,8 @@ variable {A : Type*} [Ring A] [StarRing A] [TopologicalSpace A] [Algebra ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A}
 
 /-- On a finite spectrum, the functional calculi of the shifted Boltzmann weights
-`t ↦ exp (-β (t - λ₀))`, with `λ₀` the least spectral value, converge as `β → +∞` to the
-spectral projection at `λ₀`. -/
+$`t \mapsto \exp(-\beta (t - \lambda_0))`, with $`\lambda_0` the least spectral value, converge as
+$`\beta \to +\infty` to the spectral projection at $`\lambda_0`. -/
 theorem tendsto_cfc_exp_neg_mul_sub_sInf (hfin : (spectrum ℝ a).Finite) :
     Tendsto (fun β : ℝ ↦ cfc (fun t ↦ Real.exp (-(β * (t - sInf (spectrum ℝ a))))) a) atTop
       (𝓝 (cfc (Set.indicator {sInf (spectrum ℝ a)} 1) a)) := by
@@ -74,9 +83,9 @@ section Normed
 variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [StarModule ℝ A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A}
 
-/-- The exponential `exp (-(β • a))` of a self-adjoint element, rescaled by `exp (β λ₀)` with
-`λ₀` the least spectral value, converges as `β → +∞` to the spectral projection at `λ₀` when the
-spectrum is finite. -/
+/-- The exponential $`\exp (-(\beta \cdot a))` of a self-adjoint element, rescaled by
+$`\exp(\beta \lambda_0)` with $`\lambda_0` the least spectral value, converges as
+$`\beta \to +\infty` to the spectral projection at $`\lambda_0` when the spectrum is finite. -/
 theorem tendsto_exp_mul_sInf_smul_exp_neg_smul (ha : IsSelfAdjoint a)
     (hfin : (spectrum ℝ a).Finite) :
     Tendsto (fun β : ℝ ↦ Real.exp (β * sInf (spectrum ℝ a)) • exp (-(β • a))) atTop
@@ -92,10 +101,11 @@ theorem tendsto_exp_mul_sInf_smul_exp_neg_smul (ha : IsSelfAdjoint a)
 
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
 
-/-- **Zero-temperature limit.** Let `a` be self-adjoint with finite spectrum and spectral
-projection `P₀` at its least spectral value. For a continuous real-linear functional `φ` with
-`φ P₀ ≠ 0`, the normalised functionals `x ↦ φ (exp (-(β • a)) x) / φ (exp (-(β • a)))`
-converge as `β → +∞` to `x ↦ φ (P₀ x) / φ P₀`. -/
+/-- *Zero-temperature limit.* Let {lean}`a` be self-adjoint with finite spectrum and spectral
+projection $`P_0` at its least spectral value. For a continuous real-linear functional {lean}`φ`
+with $`\varphi P_0 \ne 0`, the normalised functionals
+$`x \mapsto \varphi (\exp (-(\beta \cdot a)) x) / \varphi (\exp (-(\beta \cdot a)))` converge as
+$`\beta \to +\infty` to $`x \mapsto \varphi(P_0 x) / \varphi(P_0)`. -/
 theorem tendsto_apply_exp_neg_smul_mul_div (ha : IsSelfAdjoint a) (hfin : (spectrum ℝ a).Finite)
     (φ : A →L[ℝ] 𝕜) (hφ : φ (cfc (Set.indicator {sInf (spectrum ℝ a)} 1) a) ≠ 0) (x : A) :
     Tendsto (fun β : ℝ ↦ φ (exp (-(β • a)) * x) / φ (exp (-(β • a)))) atTop

@@ -8,23 +8,25 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Category.Basic
 import TauCeti.Analysis.Normed.Module.Basic
 
-/-!
-# Induced categories and full subcategories of C*-categories
+set_option doc.verso true
 
-An induced category `CategoryTheory.InducedCategory C F` and a full subcategory
-`CategoryTheory.ObjectProperty.FullSubcategory P` of a C*-category `C` inherit Hom norms and
-the `TauCeti.CStarCategory` structure from the ambient category.
+/-!
+# Induced categories and full subcategories of C\*-categories
+
+An induced category {forward_lean}`CategoryTheory.InducedCategory C F` and a full
+subcategory {forward_lean}`CategoryTheory.ObjectProperty.FullSubcategory P` of a C\*-category
+$`C` inherit Hom norms and the {name}`TauCeti.CStarCategory` structure from the ambient category.
 
 ## Main declarations
 
-* `CategoryTheory.InducedCategory.normedSpaceCoreOf`: transport `NormedSpace.Core` along
-  `CategoryTheory.InducedCategory.homLinearEquiv`.
-* `CategoryTheory.InducedCategory.homLinearIsometryEquiv`: normed upgrade of
-  `CategoryTheory.InducedCategory.homLinearEquiv` from an ambient `NormedSpace.Core`.
-* `CategoryTheory.InducedCategory.instCStarCategory`: `CStarCategory` inheritance for induced
-  categories.
-* `CategoryTheory.ObjectProperty.instCStarCategoryFullSubcategory`: `CStarCategory` inheritance
-  for full subcategories.
+* {forward}`CategoryTheory.InducedCategory.normedSpaceCoreOf`: transport {name}`NormedSpace.Core`
+  along {name}`CategoryTheory.InducedCategory.homLinearEquiv`.
+* {forward}`CategoryTheory.InducedCategory.homLinearIsometryEquiv`: normed upgrade of
+  {name}`CategoryTheory.InducedCategory.homLinearEquiv` from an ambient {name}`NormedSpace.Core`.
+* {forward}`CategoryTheory.InducedCategory.instCStarCategory`:
+  {name (full := TauCeti.CStarCategory)}`CStarCategory` inheritance for induced categories.
+* {forward}`CategoryTheory.ObjectProperty.instCStarCategoryFullSubcategory`:
+  {name (full := TauCeti.CStarCategory)}`CStarCategory` inheritance for full subcategories.
 -/
 
 public section
@@ -53,8 +55,8 @@ theorem norm_def [∀ X Y : C, Norm (X ⟶ Y)] {F : D → C}
     {X Y : InducedCategory C F} (f : F X ⟶ F Y) :
     ‖homMk (F := F) f‖ = ‖f‖ := (rfl)
 
-/-- Transport `NormedSpace.Core` from ambient Hom spaces `F X ⟶ F Y` to `X ⟶ Y` along
-`CategoryTheory.InducedCategory.homLinearEquiv`. -/
+/-- Transport {name}`NormedSpace.Core` from ambient Hom spaces {lean}`F X ⟶ F Y` to
+$`X \longrightarrow Y` along {name}`CategoryTheory.InducedCategory.homLinearEquiv`. -/
 theorem normedSpaceCoreOf {𝕜 : Type*} [NormedField 𝕜]
     [Preadditive C] [Linear 𝕜 C] [∀ X Y : C, Norm (X ⟶ Y)]
     (F : D → C) {X Y : InducedCategory C F}
@@ -68,8 +70,8 @@ section LinearIsometryEquiv
 
 variable {𝕜 : Type*} [NormedField 𝕜] [Preadditive C] [Linear 𝕜 C] [∀ X Y : C, Norm (X ⟶ Y)]
 
-/-- The normed upgrade of `CategoryTheory.InducedCategory.homLinearEquiv` from a `NormedSpace.Core`
-on the ambient Hom space `F X ⟶ F Y`. -/
+/-- The normed upgrade of {name}`CategoryTheory.InducedCategory.homLinearEquiv` from a
+{name}`NormedSpace.Core` on the ambient Hom space {lean}`F X ⟶ F Y`. -/
 def homLinearIsometryEquiv {F : D → C} (X Y : InducedCategory C F)
     (hcore : NormedSpace.Core 𝕜 (F X ⟶ F Y)) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf F hcore)
@@ -82,22 +84,22 @@ def homLinearIsometryEquiv {F : D → C} (X Y : InducedCategory C F)
   { toLinearEquiv := homLinearEquiv
     norm_map' _ := rfl }
 
-/-- Forward evaluation of `CategoryTheory.InducedCategory.homLinearIsometryEquiv`. -/
+/-- Forward evaluation of {name}`CategoryTheory.InducedCategory.homLinearIsometryEquiv`. -/
 @[simp] theorem homLinearIsometryEquiv_apply {F : D → C} {X Y : InducedCategory C F}
     (hcore : NormedSpace.Core 𝕜 (F X ⟶ F Y)) (f : X ⟶ Y) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf F hcore)
     letI := NormedAddCommGroup.ofCore hcore
     homLinearIsometryEquiv X Y hcore f = f.hom := (rfl)
 
-/-- Inverse evaluation of `CategoryTheory.InducedCategory.homLinearIsometryEquiv`. -/
+/-- Inverse evaluation of {name}`CategoryTheory.InducedCategory.homLinearIsometryEquiv`. -/
 @[simp] theorem homLinearIsometryEquiv_symm_apply {F : D → C} {X Y : InducedCategory C F}
     (hcore : NormedSpace.Core 𝕜 (F X ⟶ F Y)) (g : F X ⟶ F Y) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf F hcore)
     letI := NormedAddCommGroup.ofCore hcore
     (homLinearIsometryEquiv X Y hcore).symm g = homMk g := (rfl)
 
-/-- Forgetting the norm from `CategoryTheory.InducedCategory.homLinearIsometryEquiv` recovers
-`CategoryTheory.InducedCategory.homLinearEquiv`. -/
+/-- Forgetting the norm from {name}`CategoryTheory.InducedCategory.homLinearIsometryEquiv` recovers
+{name}`CategoryTheory.InducedCategory.homLinearEquiv`. -/
 @[simp] theorem homLinearIsometryEquiv_toLinearEquiv {F : D → C}
     (X Y : InducedCategory C F) (hcore : NormedSpace.Core 𝕜 (F X ⟶ F Y)) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCoreOf F hcore)
@@ -112,12 +114,12 @@ section CStarCategory
 variable [Preadditive C] [Linear ℂ C] [DaggerCategory C] [DaggerPreadditive C]
   [DaggerLinear ℂ C] [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
-/-- The normed space axioms on Hom spaces of an induced category, transported from `C`. -/
+/-- The normed space axioms on Hom spaces of an induced category, transported from {lean}`C`. -/
 theorem normedSpaceCore (F : D → C) (X Y : InducedCategory C F) :
     NormedSpace.Core ℂ (X ⟶ Y) :=
   normedSpaceCoreOf F (CStarCategory.normedSpaceCore (F X) (F Y))
 
-/-- A category induced along a map on objects inherits the ambient C*-category structure. -/
+/-- A category induced along a map on objects inherits the ambient C\*-category structure. -/
 instance instCStarCategory (F : D → C) : CStarCategory (InducedCategory C F) where
   normedSpaceCore := normedSpaceCore F
   completeSpace X Y := by
@@ -159,7 +161,7 @@ section CStarCategory
 variable [Preadditive C] [Linear ℂ C] [DaggerCategory C] [DaggerPreadditive C]
   [DaggerLinear ℂ C] [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
-/-- Any full subcategory of a C*-category inherits a C*-category structure. -/
+/-- Any full subcategory of a C\*-category inherits a C\*-category structure. -/
 instance instCStarCategoryFullSubcategory (P : ObjectProperty C) :
     CStarCategory P.FullSubcategory :=
   InducedCategory.instCStarCategory FullSubcategory.obj

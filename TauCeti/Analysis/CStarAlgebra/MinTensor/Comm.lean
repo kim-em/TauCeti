@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.CStarAlgebra.MinTensor.Product
 public import TauCeti.Analysis.CStarAlgebra.MaxTensor.Product.Map
 
+set_option doc.verso true
+
 /-!
 # The flip of the minimal C*-tensor product
 
@@ -28,7 +30,7 @@ compatible with the flip of the maximal tensor product under the canonical surje
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.9.2.5.
+* B. Blackadar, _Operator Algebras: Theory of C_-Algebras and von Neumann Algebras*, II.9.2.5.
 -/
 
 public section
@@ -54,13 +56,13 @@ section CommMap
 variable {A A' B B' : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra A']
   [NonUnitalCStarAlgebra B] [NonUnitalCStarAlgebra B'] (φ : A →⋆ₙₐ[ℂ] A') (ψ : B →⋆ₙₐ[ℂ] B')
 
-/-- **Naturality of the flip.** Flipping after `map φ ψ` is `map ψ φ` after flipping. -/
+/-- *Naturality of the flip.* Flipping after {lean}`map φ ψ` is {lean}`map ψ φ` after flipping. -/
 theorem commHom_comp_map :
     (commHom (minCStarTensorNorm_comm (A := A') (B := B'))).comp (map φ ψ) =
       (map ψ φ).comp (commHom minCStarTensorNorm_comm) :=
   starAlgHom_ext fun a b ↦ by simp
 
-/-- **Naturality of the flip**, pointwise. -/
+/-- *Naturality of the flip*, pointwise. -/
 theorem commHom_map (x : MinTensorProduct A B) :
     commHom (minCStarTensorNorm_comm (A := A') (B := B')) (map φ ψ x) =
       map ψ φ (commHom minCStarTensorNorm_comm x) :=
@@ -76,13 +78,14 @@ open CStarTensorProduct
 
 variable {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
-/-- The canonical surjection `A ⊗max B → A ⊗min B` intertwines the flips. -/
+/-- The canonical surjection $`A \otimes\max B \to A \otimes\min B` intertwines the flips. -/
 theorem toMin_comp_commHom :
     toMin.comp (commHom (maxCStarTensorNorm_comm (A := A) (B := B))) =
       (commHom minCStarTensorNorm_comm).comp toMin :=
   starAlgHom_ext fun a b ↦ by simp
 
-/-- The canonical surjection `A ⊗max B → A ⊗min B` intertwines the flips, pointwise. -/
+/-- The canonical surjection $`A \otimes\max B \to A \otimes\min B` intertwines the flips,
+pointwise. -/
 theorem toMin_commHom (x : MaxTensorProduct A B) :
     toMin (commHom maxCStarTensorNorm_comm x) = commHom minCStarTensorNorm_comm (toMin x) :=
   DFunLike.congr_fun toMin_comp_commHom x

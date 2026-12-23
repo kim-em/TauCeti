@@ -11,31 +11,39 @@ public import TauCeti.LinearAlgebra.Matrix.Choi
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap.Order
 import Mathlib.LinearAlgebra.Matrix.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Kraus families
 
-Rectangular complex matrices `V k : Matrix n m ℂ` define the completely positive map
-`a ↦ ∑ k, (V k)ᴴ * a * V k`. Its value at one is the Kraus normalization sum.
-The trace dual is `ρ ↦ ∑ k, V k * ρ * (V k)ᴴ`; it preserves trace exactly when
-that normalization sum is one. Isometric changes of Kraus family preserve the map.
+Rectangular complex matrices $`V(k) : \operatorname{Matrix}(n, m, \mathbb{C})` define the completely
+positive map $`a \mapsto \sum_k V(k)^{\mathsf{H}} \, a \, V(k)`. Its value at one is the Kraus
+normalization sum. The trace dual is $`\rho \mapsto \sum_k V(k) \, \rho \, V(k)^{\mathsf{H}}`; it
+preserves trace exactly when that normalization sum is one. Isometric changes of Kraus family
+preserve the map.
 
-`krausMapLinearMap` is `Matrix.krausMap` on ordinary matrices, and its Choi matrix is
-`∑ i, Matrix.vecMulVec (V i)ᴴ.vec (star (V i)ᴴ.vec)` by `choiMatrix_krausMapLinearMap`.
-Equivalently it is the Gram matrix `Aᴴ * A` of the matrix `A` with rows `(V i)ᵀ.vec`
-(`choiMatrix_krausMapLinearMap_eq_conjTranspose_mul_self`); `choiMatrix_krausMap` reads the same
-Choi matrix off `Matrix.krausMap V` on `CStarMatrix`.
+{forward (full := TauCeti.krausMapLinearMap)}`krausMapLinearMap` is {forward}`Matrix.krausMap` on
+ordinary matrices, and its Choi matrix is
+$`\sum_i \operatorname{vecMulVec}(\operatorname{vec}(V(i)^{\mathsf{H}}), \operatorname{star}(\operatorname{vec}(V(i)^{\mathsf{H}})))`
+by {forward (full := TauCeti.choiMatrix_krausMapLinearMap)}`choiMatrix_krausMapLinearMap`.
+Equivalently it is the Gram matrix $`A^{\mathsf{H}} A` of the matrix $`A` with rows
+$`\operatorname{vec}(V(i)^{\mathsf{T}})`
+({forward (full := TauCeti.choiMatrix_krausMapLinearMap_eq_conjTranspose_mul_self)}`choiMatrix_krausMapLinearMap_eq_conjTranspose_mul_self`);
+{forward (full := TauCeti.choiMatrix_krausMap)}`choiMatrix_krausMap` reads the same Choi matrix off
+{forward}`Matrix.krausMap` applied to $`V` on {name}`CStarMatrix`.
 
 The normalization criterion connects the Heisenberg and Schrödinger pictures of
 a finite-dimensional quantum channel.
 
-The construction uses Mathlib's `CompletelyPositiveMap` and derives complete positivity of
-matrix conjugation from `CompletelyPositiveMap.conj` via `CStarMatrix.map_fromBlocks_inl_nonneg`
-and `CStarMatrix.map_toBlocks₂₂_nonneg`.
+The construction uses Mathlib's {name}`CompletelyPositiveMap` and derives complete positivity of
+matrix conjugation from {name}`CompletelyPositiveMap.conj` via
+{name}`CStarMatrix.map_fromBlocks_inl_nonneg` and {name}`CStarMatrix.map_toBlocks₂₂_nonneg`.
 
 ## References
 
-* M.-D. Choi, *Completely positive linear maps on complex matrices*,
+* M.-D. Choi, _Completely positive linear maps on complex matrices_,
   Linear Algebra and its Applications 10 (1975), 285–290.
 -/
 
@@ -101,8 +109,9 @@ noncomputable def krausMap (V : ι → Matrix n m ℂ) :
     rfl
 
 
-/-- Evaluation of a Kraus map. It is not `@[simp]`, so that unitality `krausMap V 1 = 1` stays the
-simp normal form recorded by `krausMap_unital_iff`; evaluate with `simp [krausMap_apply]`. -/
+/-- Evaluation of a Kraus map. It is not {attr}`@[simp]`, so that unitality
+$`\operatorname{krausMap}(V, 1) = 1` stays the simp normal form recorded by
+{forward}`krausMap_unital_iff`; evaluate with {tactic}`simp [krausMap_apply]`. -/
 theorem krausMap_apply (V : ι → Matrix n m ℂ) (a : CStarMatrix n n ℂ) :
     krausMap V a = ofMatrix (∑ i, (V i)ᴴ * ofMatrix.symm a * V i) := by
   -- Representation equality: `krausMap V` is built from
@@ -118,7 +127,7 @@ end Matrix
 
 namespace TauCeti
 
-/-- The underlying linear map of `Matrix.krausMap V`, transported to ordinary matrices. -/
+/-- The underlying linear map of {lean}`Matrix.krausMap V`, transported to ordinary matrices. -/
 noncomputable def krausMapLinearMap (V : ι → Matrix n m ℂ) :
     Matrix n n ℂ →ₗ[ℂ] Matrix m m ℂ :=
   ((ofMatrixₗ (R := ℂ)).arrowCongr (ofMatrixₗ (R := ℂ))).symm
@@ -144,8 +153,8 @@ theorem choiMatrix_krausMapLinearMap [DecidableEq n] (V : ι → Matrix n m ℂ)
   simpa only [Matrix.conjTranspose_conjTranspose] using
     ((V i)ᴴ).choiMatrix_mul_mul_conjTranspose
 
-/-- The Choi matrix of a Kraus map is the Gram matrix `Aᴴ * A` of the matrix `A` whose `k`-th row
-is the column-stacked transpose of the `k`-th Kraus operator. -/
+/-- The Choi matrix of a Kraus map is the Gram matrix $`A^{\mathsf{H}} A` of the matrix $`A` whose
+$`k`-th row is the column-stacked transpose of the $`k`-th Kraus operator. -/
 theorem choiMatrix_krausMapLinearMap_eq_conjTranspose_mul_self [DecidableEq n]
     (V : ι → Matrix n m ℂ) :
     choiMatrix (krausMapLinearMap V) =
@@ -154,7 +163,8 @@ theorem choiMatrix_krausMapLinearMap_eq_conjTranspose_mul_self [DecidableEq n]
   ext p q
   simp [Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.sum_apply, Matrix.vec]
 
-/-- The Choi matrix of the Kraus map of `V`, read on `M_n(ℂ)`, is that of `krausMapLinearMap V`. -/
+/-- The Choi matrix of the Kraus map of {lean}`V`, read on $`M_n(\mathbb{C})`, is that of
+{lean}`krausMapLinearMap V`. -/
 theorem choiMatrix_krausMap [DecidableEq n] (V : ι → Matrix n m ℂ) :
     choiMatrix (ofMatrix.symm ∘ Matrix.krausMap V ∘ ofMatrix) =
       choiMatrix (krausMapLinearMap V) :=
@@ -199,8 +209,8 @@ theorem trace_krausTraceDual_mul (V : ι → Matrix n m ℂ)
   rw [Matrix.mul_assoc, Matrix.mul_assoc, trace_mul_comm]
   simp only [Matrix.mul_assoc]
 
-/-- Trace preservation is equivalent to Kraus normalization. It is not `@[simp]`: the simp
-lemma `krausTraceDual_apply` already rewrites its left-hand side, so that side is not a simp
+/-- Trace preservation is equivalent to Kraus normalization. It is not {attr}`@[simp]`: the simp
+lemma {name}`krausTraceDual_apply` already rewrites its left-hand side, so that side is not a simp
 normal form. -/
 theorem krausTraceDual_trace_preserving_iff [DecidableEq m]
     (V : ι → Matrix n m ℂ) :
@@ -221,7 +231,8 @@ theorem krausTraceDual_trace_preserving_iff [DecidableEq m]
     simp [h]
 
 /-- The trace dual preserves trace exactly when the Kraus map is unital. Like
-`krausTraceDual_trace_preserving_iff`, whose left-hand side it shares, it is not `@[simp]`. -/
+{name}`krausTraceDual_trace_preserving_iff`, whose left-hand side it shares, it is not
+{attr}`@[simp]`. -/
 theorem krausTraceDual_trace_preserving_iff_unital [DecidableEq n] [DecidableEq m]
     (V : ι → Matrix n m ℂ) :
     (∀ ρ, trace (krausTraceDual V ρ) = trace ρ) ↔ krausMap V 1 = 1 := by

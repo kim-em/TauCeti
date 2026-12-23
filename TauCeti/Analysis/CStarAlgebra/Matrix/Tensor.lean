@@ -10,20 +10,26 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 public import TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit
 
-/-!
-# `M_n(ℂ) ⊗[ℂ] A` as `M_n(A)`
+set_option doc.verso true
 
-For every, possibly non-unital, star `ℂ`-algebra `A`, the map `M_n(ℂ) ⊗[ℂ] A → M_n(A)`,
-`m ⊗ a ↦ [mᵢⱼ a]`, is a star algebra isomorphism, with inverse `x ↦ Σᵢⱼ Eᵢⱼ ⊗ xᵢⱼ`.
+/-!
+# $`M_n(\mathbb{C}) \otimes_{\mathbb{C}} A`$ as $`M_n(A)`$
+
+For every, possibly non-unital, star $`\mathbb{C}`$-algebra $`A`$, the map
+$`M_n(\mathbb{C}) \otimes_{\mathbb{C}} A \to M_n(A)`$, $`m \otimes a \mapsto [m_{ij} a]`$, is a star
+algebra isomorphism, with inverse $`x \mapsto \sum_{i,j} E_{ij} \otimes x_{ij}`$.
 
 ## Main declarations
 
-* `TauCeti.cstarMatrixTensorEquiv`: `M_n(ℂ) ⊗[ℂ] A ≃⋆ₐ[ℂ] M_n(A)`, with
-  `TauCeti.cstarMatrixTensorEquiv_apply_tmul` and `TauCeti.cstarMatrixTensorEquiv_symm_apply`.
+* {forward}`TauCeti.cstarMatrixTensorEquiv`: the $`\mathbb{C}`$-linear star algebra isomorphism
+  $`M_n(\mathbb{C}) \otimes_{\mathbb{C}} A \simeq_{\star\mathrm{a}[\mathbb{C}]} M_n(A)`$, with
+  {forward}`TauCeti.cstarMatrixTensorEquiv_apply_tmul` and
+  {forward}`TauCeti.cstarMatrixTensorEquiv_symm_apply`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*, II.9.4.2.
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
+  II.9.4.2.
 -/
 
 public section
@@ -41,7 +47,7 @@ section Equiv
 variable (n : Type*) [Fintype n] [DecidableEq n] (A : Type u) [NonUnitalSemiring A] [StarRing A]
   [Module ℂ A] [StarModule ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
 
-/-- The bilinear map `(m, a) ↦ [mᵢⱼ a]` from `M_n(ℂ) × A` to `M_n(A)`. -/
+/-- The bilinear map $`(m, a) \mapsto [m_{ij} a]` from $`M_n(\mathbb{C}) \times A` to $`M_n(A)`. -/
 private def cstarMatrixTensorBilin : CStarMatrix n n ℂ →ₗ[ℂ] A →ₗ[ℂ] CStarMatrix n n A :=
   LinearMap.mk₂ ℂ (fun m a ↦ CStarMatrix.ofMatrix fun i j ↦ m i j • a)
     (fun _ _ _ ↦ CStarMatrix.ext fun _ _ ↦ add_smul _ _ _)
@@ -57,8 +63,9 @@ private theorem cstarMatrixTensorBilin_apply (m : CStarMatrix n n ℂ) (a : A) (
     cstarMatrixTensorBilin n A m a i j = m i j • a :=
   (rfl)
 
-/-- The star algebra isomorphism `M_n(ℂ) ⊗[ℂ] A ≃ M_n(A)`, `m ⊗ a ↦ [mᵢⱼ a]`, with inverse
-`x ↦ Σᵢⱼ Eᵢⱼ ⊗ xᵢⱼ` (Blackadar II.9.4.2). -/
+/-- The star algebra isomorphism $`M_n(\mathbb{C}) \otimes_{\mathbb{C}} A \simeq M_n(A)`,
+$`m \otimes a \mapsto [m_{ij} a]`, with inverse $`x \mapsto \Sigma_{ij} E_{ij} \otimes x_{ij}`
+(Blackadar II.9.4.2). -/
 def cstarMatrixTensorEquiv : CStarMatrix n n ℂ ⊗[ℂ] A ≃⋆ₐ[ℂ] CStarMatrix n n A where
   toFun := TensorProduct.lift (cstarMatrixTensorBilin n A)
   invFun x := ∑ i, ∑ j, CStarMatrix.matrixUnit i j ⊗ₜ x i j
@@ -96,13 +103,14 @@ def cstarMatrixTensorEquiv : CStarMatrix n n ℂ ⊗[ℂ] A ≃⋆ₐ[ℂ] CStar
 
 variable {n A}
 
-/-- `TauCeti.cstarMatrixTensorEquiv` sends `m ⊗ a` to `[mᵢⱼ a]`. -/
+/-- {name}`TauCeti.cstarMatrixTensorEquiv` sends $`m \otimes a` to $`[m_{ij} a]`. -/
 @[simp]
 theorem cstarMatrixTensorEquiv_apply_tmul (m : CStarMatrix n n ℂ) (a : A) (i j : n) :
     cstarMatrixTensorEquiv n A (m ⊗ₜ a) i j = m i j • a :=
   (rfl)
 
-/-- The inverse of `TauCeti.cstarMatrixTensorEquiv` is `x ↦ Σᵢⱼ Eᵢⱼ ⊗ xᵢⱼ`. -/
+/-- The inverse of {name}`TauCeti.cstarMatrixTensorEquiv` is
+$`x \mapsto \Sigma_{ij} E_{ij} \otimes x_{ij}`. -/
 theorem cstarMatrixTensorEquiv_symm_apply (x : CStarMatrix n n A) :
     (cstarMatrixTensorEquiv n A).symm x = ∑ i, ∑ j, CStarMatrix.matrixUnit i j ⊗ₜ x i j :=
   (rfl)

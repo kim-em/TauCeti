@@ -11,71 +11,89 @@ import TauCeti.Analysis.CStarAlgebra.Category.Order
 import TauCeti.Analysis.CStarAlgebra.SelfAdjointSpectrumInterval
 public import TauCeti.Analysis.CStarAlgebra.Module.Adjointable
 public import TauCeti.CategoryTheory.Dagger.Mat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite matrices over a C*-category
+# Finite matrices over a C\*-category
 
-For a C*-category `C`, the additive envelope `Mat_ C`, whose objects are finite families of
-objects of `C` and whose morphisms are matrices of morphisms, is again a C*-category with the
-conjugate-transpose dagger. Its endomorphism algebras `End M` are the *finite linking algebras*
-of the families `M.X : M.ι → C`: the C*-algebras of matrices `(a i j)` with `a i j : M.X i ⟶ M.X j`,
-multiplied as matrices of arrows.
+For a C\*-category $`C`, the additive envelope $`\operatorname{Mat}(C)`, whose objects are finite
+families of objects of $`C` and whose morphisms are matrices of morphisms, is again a C\*-category
+with the conjugate-transpose dagger. Its endomorphism algebras $`\operatorname{End}(M)` are the
+_finite linking algebras_ of the families $`M.X \colon M.\iota \to C`: the C\*-algebras of
+matrices $`(a_{ij})` with $`a_{ij} \colon M.X_i \longrightarrow M.X_j`, multiplied as matrices of
+arrows.
 
-The norm of a matrix `f : M ⟶ N` is its norm as an operator on columns. For each object `Z` of
-`C`, the columns over `Z`, families `v` with `v i : Z ⟶ M.X i`, form the finite direct sum of the
-right Hilbert `End Z`-modules `Z ⟶ M.X i`. The matrix `f` acts on them by composition,
-`v ↦ (j ↦ ∑ i, v i ≫ f i j)`, as an adjointable operator whose adjoint is the action of
-`dagger f`. The norm of `f` is the supremum over all `Z` of these operator norms. It dominates
-the norms of the entries of `f` (`CategoryTheory.Mat_.norm_apply_le_norm`) and is at most their
-sum (`CategoryTheory.Mat_.norm_le_sum_norm_apply`).
+The norm of a matrix $`f \colon M \longrightarrow N` is its norm as an operator on columns. For
+each object $`Z` of $`C`, the columns over $`Z`, families $`v` with
+$`v_i \colon Z \longrightarrow M.X_i`, form the finite direct sum of the right Hilbert
+$`\operatorname{End}(Z)`-modules $`Z \longrightarrow M.X_i`. The matrix $`f` acts on them by
+composition, $`v \mapsto (j \mapsto \sum_i v_i \gg f_{ij})`, as an adjointable operator whose
+adjoint is the action of $`f^\dagger`. The norm of $`f` is the supremum over all $`Z` of these
+operator norms. It dominates the norms of the entries of $`f`
+({forward}`CategoryTheory.Mat_.norm_apply_le_norm`) and is at most their sum
+({forward}`CategoryTheory.Mat_.norm_le_sum_norm_apply`).
 
-The embedding `Mat_.embedding C` of `C` as one-by-one matrices is a faithful linear dagger
-functor, so it is isometric (`CategoryTheory.Functor.norm_map`). More generally the `(i, j)` corner
-of a linking algebra recovers the Hom space of `C`: a matrix unit `Mat_.single i j f` has the norm
-of its entry `f` (`CategoryTheory.Mat_.norm_single`), and an endomorphism `a` of `M.X i` is positive
-exactly when the diagonal matrix unit carrying it is positive in `End M`
-(`CategoryTheory.Mat_.single_nonneg_iff`). Positivity in a linking algebra is matrix positivity:
-an element of `End M` is positive exactly when it acts as a positive operator on the columns over
-every object (`CategoryTheory.Mat_.nonneg_iff_forall_columnRep_nonneg`). Since `Mat_ C` has finite
-biproducts, it has finite orthogonal sums
-(`TauCeti.CStarCategory.hasFiniteOrthogonalBiproducts_iff`).
+The embedding {name (full := CategoryTheory.Mat_.embedding)}`Mat_.embedding` of $`C` as
+one-by-one matrices is a faithful linear dagger functor, so it is isometric
+({name (scope := "TauCeti.Analysis.CStarAlgebra.Category.Functor")}`CategoryTheory.Functor.norm_map`).
+More generally the $`(i, j)` corner of a linking algebra recovers the Hom space of $`C`: a matrix
+unit {name (full := CategoryTheory.Mat_.single)}`Mat_.single` $`i\ j\ f` has the norm of its entry
+$`f` ({forward}`CategoryTheory.Mat_.norm_single`), and an endomorphism $`a` of $`M.X_i` is
+positive exactly when the diagonal matrix unit carrying it is positive in $`\operatorname{End}(M)`
+({forward}`CategoryTheory.Mat_.single_nonneg_iff`). Positivity in a linking algebra is matrix
+positivity: an element of $`\operatorname{End}(M)` is positive exactly when it acts as a positive
+operator on the columns over every object
+({forward}`CategoryTheory.Mat_.nonneg_iff_forall_columnRep_nonneg`). Since $`\operatorname{Mat}(C)`
+has finite biproducts, it has finite orthogonal sums
+({name (scope := "TauCeti.Analysis.CStarAlgebra.Category.Biproduct")}`TauCeti.CStarCategory.hasFiniteOrthogonalBiproducts_iff`).
 
 ## Main declarations
 
-* `CategoryTheory.Mat_.Columns` and `CategoryTheory.Mat_.columnRep`: the Hilbert modules of columns
-  over an object and the action of matrices on them by adjointable operators.
-* `CategoryTheory.Mat_.instNorm`: the norm of a matrix, the supremum of its operator norms on
-  columns (`CategoryTheory.Mat_.norm_def`).
-* `CategoryTheory.Mat_.instCStarCategory`: `Mat_ C` is a C*-category.
-* `CategoryTheory.Mat_.norm_apply_le_norm` and `CategoryTheory.Mat_.norm_le_sum_norm_apply`: the
-  norm of a matrix lies between the largest norm of an entry and the sum of the norms of its
-  entries.
-* `CategoryTheory.Mat_.norm_single` and `CategoryTheory.Mat_.single_nonneg_iff`: corners of
-  linking algebras recover the Hom norms and the positive cones of `C`.
-* `CategoryTheory.Mat_.apply_self_nonneg`: the diagonal entries of a positive matrix are positive.
-* `CategoryTheory.Mat_.nonneg_iff_forall_columnRep_nonneg`: positivity in a linking algebra is
-  positivity of the action on columns.
+* {forward}`CategoryTheory.Mat_.Columns` and {forward}`CategoryTheory.Mat_.columnRep`: the Hilbert
+  modules of columns over an object and the action of matrices on them by adjointable operators.
+* {forward}`CategoryTheory.Mat_.instNorm`: the norm of a matrix, the supremum of its operator norms
+  on columns ({forward}`CategoryTheory.Mat_.norm_def`).
+* {forward}`CategoryTheory.Mat_.instCStarCategory`: $`\operatorname{Mat}(C)` is a C\*-category.
+* {forward}`CategoryTheory.Mat_.norm_apply_le_norm` and
+  {forward}`CategoryTheory.Mat_.norm_le_sum_norm_apply`: the norm of a matrix lies between the
+  largest norm of an entry and the sum of the norms of its entries.
+* {forward}`CategoryTheory.Mat_.norm_single` and {forward}`CategoryTheory.Mat_.single_nonneg_iff`:
+  corners of linking algebras recover the Hom norms and the positive cones of $`C`.
+* {forward}`CategoryTheory.Mat_.apply_self_nonneg`: the diagonal entries of a positive matrix are
+  positive.
+* {forward}`CategoryTheory.Mat_.nonneg_iff_forall_columnRep_nonneg`: positivity in a linking
+  algebra is positivity of the action on columns.
 
 ## Implementation notes
 
-The construction generalizes Mathlib's `CStarMatrix` (`Mathlib.Analysis.CStarAlgebra.CStarMatrix`),
-whose norm is the operator norm of the action on `C⋆ᵐᵒᵈ(A, n → A)`, and follows its plan: the
-action on columns (`CStarMatrix.toCLM`), the norm as an operator norm (`CStarMatrix.norm_def`), the
-adjoint by the conjugate transpose (`CStarMatrix.inner_toCLM_conjTranspose_left`), the entry bound
-(`CStarMatrix.norm_entry_le_norm`), injectivity of the action (`CStarMatrix.toCLM_injective`) and
+The construction generalizes Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix`
+({module -checked}`Mathlib.Analysis.CStarAlgebra.CStarMatrix`), whose norm is the operator norm of
+the action on $`C^\star_{\mathrm{mod}}(A, n \to A)`, and follows its plan: the action on columns
+({name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix.toCLM`), the norm as an
+operator norm ({name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix.norm_def`),
+the adjoint by the conjugate transpose
+({name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix.inner_toCLM_conjTranspose_left`),
+the entry bound
+({name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix.norm_entry_le_norm`),
+injectivity of the action
+({name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix.toCLM_injective`) and
 completeness by comparison with the norms of the entries. Here the supremum defining the norm runs
-over every object `Z`, so that the action on columns is functorial in the matrix: composition is
-then contractive, and the C*-identity `‖f†f‖ = ‖f‖²` follows from the C*-identity of adjointable
-operators. Positivity of `f†f` in `End M`, which gives the C*-category
-structure through `TauCeti.CStarCategory.ofSpectrumNonneg`, comes from the norm characterization
-of positivity in a unital C*-algebra (`IsSelfAdjoint.nonneg_iff_norm_algebraMap_sub_le`):
-`‖t - f†f‖ ≤ t` for `t = ‖f†f‖` holds in each column representation, where `f†f` acts as the
-positive operator `T*T`.
+over every object $`Z`, so that the action on columns is functorial in the matrix: composition is
+then contractive, and the C\*-identity $`\|f^\dagger f\| = \|f\|^2` follows from the C\*-identity
+of adjointable operators. Positivity of $`f^\dagger f` in $`\operatorname{End}(M)`, which gives the
+C\*-category structure through {name}`TauCeti.CStarCategory.ofSpectrumNonneg`, comes from the norm
+characterization of positivity in a unital C\*-algebra
+({name}`IsSelfAdjoint.nonneg_iff_norm_algebraMap_sub_le`): $`\|t - f^\dagger f\| \le t` for
+$`t = \|f^\dagger f\|` holds in each column representation, where $`f^\dagger f` acts as the
+positive operator $`T^* T`.
 
 ## References
 
-* P. Ghez, R. Lima, J. E. Roberts, *W*-categories*, Pacific J. Math. 120 (1985), 79–109.
-* P. D. Mitchener, *C*-categories*, Proc. London Math. Soc. 84 (2002), 375–404.
+* P. Ghez, R. Lima, J. E. Roberts, _W\*-categories_, Pacific J. Math. 120 (1985), 79–109.
+* P. D. Mitchener, _C\*-categories_, Proc. London Math. Soc. 84 (2002), 375–404.
 -/
 
 public section
@@ -98,12 +116,14 @@ section Columns
 attribute [local instance] CStarCategory.normedAddCommGroup CStarCategory.normedSpace
   CStarCategory.completeSpace
 
-/-- The columns over `Z` of a family `M`: the finite direct sum of the right Hilbert
-`End Z`-modules `Z ⟶ M.X i`, on which matrices `M ⟶ N` act by composition. -/
+/-- The columns over {lean}`Z` of a family {lean}`M`: the finite direct sum of the right Hilbert
+{lean}`End Z`-modules {lean}`fun i : M.ι => Z ⟶ M.X i`, on which matrices $`M \longrightarrow N` act
+by composition. -/
 abbrev Columns (Z : C) (M : Mat_ C) : Type v :=
   C⋆ᵐᵒᵈ((End Z)ᵐᵒᵖ, Π i : M.ι, Z ⟶ M.X i)
 
-/-- The action of a matrix `f : M ⟶ N` on columns, `v ↦ (j ↦ ∑ i, v i ≫ f i j)`. -/
+/-- The action of a matrix $`f : M \longrightarrow N` on columns,
+{lean}`fun (v : Columns Z M) (j : N.ι) => ∑ i, v i ≫ f i j`. -/
 private def colLinearMap (Z : C) {M N : Mat_ C} (f : M ⟶ N) : Columns Z M →ₗ[ℂ] Columns Z N where
   toFun v := (equiv _ _).symm fun j => ∑ i, v i ≫ f i j
   map_add' v w := by
@@ -136,9 +156,10 @@ private theorem norm_colLinearMap_le (Z : C) {M N : Mat_ C} (f : M ⟶ N) (v : C
 private def colCLM (Z : C) {M N : Mat_ C} (f : M ⟶ N) : Columns Z M →L[ℂ] Columns Z N :=
   (colLinearMap Z f).mkContinuous _ (norm_colLinearMap_le Z f)
 
-/-- The action `v ↦ (j ↦ ∑ i, v i ≫ f i j)` of a matrix `f : M ⟶ N` on the columns over `Z`, as an
-adjointable operator whose adjoint is the action of the conjugate-transpose matrix
-(`CategoryTheory.Mat_.adjoint_columnRep`). -/
+/-- The action {lean}`fun (v : Columns Z M) (j : N.ι) => ∑ i, v i ≫ f i j` of a matrix
+$`f : M \longrightarrow N` on the columns over {lean}`Z`, as an adjointable operator whose adjoint
+is the action of the conjugate-transpose matrix ({forward}`CategoryTheory.Mat_.adjoint_columnRep`).
+-/
 def columnRep (Z : C) {M N : Mat_ C} (f : M ⟶ N) :
     AdjointableMap (End Z)ᵐᵒᵖ (Columns Z M) (Columns Z N) where
   toContinuousLinearMap := colCLM Z f
@@ -211,8 +232,8 @@ private theorem norm_columnRep_le (Z : C) {M N : Mat_ C} (f : M ⟶ N) :
     (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => CStarCategory.norm_nonneg _)
     (norm_colLinearMap_le Z f)
 
-/-- The column over `M.X i` with identity in position `i` and zeros elsewhere is sent by a matrix
-to its `i`-th row. -/
+/-- The column over {lean}`M.X i` with identity in position {lean}`i` and zeros elsewhere is sent by
+a matrix to its {lean}`i`-th row. -/
 private theorem columnRep_single_id_apply {M N : Mat_ C} [DecidableEq M.ι] (f : M ⟶ N) (i : M.ι)
     (j : N.ι) :
     columnRep (M.X i) f ((equiv _ _).symm (Pi.single i (𝟙 (M.X i)))) j = f i j := by
@@ -235,13 +256,13 @@ private theorem norm_apply_le_norm_columnRep {M N : Mat_ C} (f : M ⟶ N) (i : M
         exact CStarCategory.norm_id_le_one _
     _ = ‖columnRep (M.X i) f‖ := mul_one _
 
-/-- The norm of a matrix: the supremum over all objects `Z` of the operator norms of its action
-on columns over `Z`. -/
+/-- The norm of a matrix: the supremum over all objects $`Z` of the operator norms of its action
+on columns over $`Z`. -/
 instance instNorm (M N : Mat_ C) : Norm (M ⟶ N) where
   norm f := ⨆ Z : C, ‖columnRep Z f‖
 
-/-- The norm of a matrix is the supremum over all objects `Z` of the operator norms of its
-action on columns over `Z`. -/
+/-- The norm of a matrix is the supremum over all objects $`Z` of the operator norms of its
+action on columns over $`Z`. -/
 theorem norm_def {M N : Mat_ C} (f : M ⟶ N) : ‖f‖ = ⨆ Z : C, ‖columnRep Z f‖ := (rfl)
 
 private theorem bddAbove_norm_columnRep {M N : Mat_ C} (f : M ⟶ N) :
@@ -300,8 +321,8 @@ private theorem norm_comp_le {M N P : Mat_ C} (f : M ⟶ N) (g : N ⟶ P) :
     exact (AdjointableMap.opNorm_comp_le _ _).trans <| mul_le_mul (norm_columnRep_le_norm Z g)
       (norm_columnRep_le_norm Z f) (norm_nonneg _) (norm_nonneg' g)
 
-/-- The C*-inequality: the action of `f†f` on columns over `Z` is `T*T` for the action `T` of
-`f`, whose norm is `‖T‖²`. -/
+/-- The C\*-inequality: the action of $`f^\dagger f` on columns over $`Z` is $`T^* T` for the action
+$`T` of $`f`, whose norm is $`\|T\|^2`. -/
 private theorem norm_mul_self_le {M N : Mat_ C} (f : M ⟶ N) : ‖f‖ * ‖f‖ ≤ ‖f ≫ dagger f‖ := by
   have h : ‖f‖ ≤ √‖f ≫ dagger f‖ :=
     norm_le_of_forall_norm_columnRep_le (Real.sqrt_nonneg _) fun Z => by
@@ -312,7 +333,7 @@ private theorem norm_mul_self_le {M N : Mat_ C} (f : M ⟶ N) : ‖f‖ * ‖f�
   exact (Real.le_sqrt (norm_nonneg' f) (norm_nonneg' _)).1 h
 
 /-- Matrices are complete: the norm of a matrix is equivalent to the supremum norm of its
-entries, and the Hom spaces of `C` are complete. -/
+entries, and the Hom spaces of {lean}`C` are complete. -/
 private theorem completeSpace (M N : Mat_ C) :
     letI := NormedAddCommGroup.ofCore (normedSpaceCore M N)
     CompleteSpace (M ⟶ N) := by
@@ -334,9 +355,9 @@ private theorem completeSpace (M N : Mat_ C) :
   exact (completeSpace_congr (e := ⟨e, fun g i j => g i j, fun _ => rfl, fun _ => rfl⟩)
     (hanti.isUniformEmbedding hlip.uniformContinuous)).2 inferInstance
 
-/-- If a square matrix `x` acts as a positive operator on the columns over every object, then
-`‖t - x‖ ≤ t` for `t = ‖x‖`: this holds in each column representation, since a positive operator
-of norm at most `t` has spectrum in `[0, t]`. -/
+/-- If a square matrix {lean}`x` acts as a positive operator on the columns over every object, then
+$`\|t - x\| \le t` for $`t = \|x\|`: this holds in each column representation, since a positive
+operator of norm at most $`t` has spectrum in $`[0, t]`. -/
 private theorem norm_smul_id_sub_le {M : Mat_ C} {x : M ⟶ M} (hx : ∀ Z, 0 ≤ columnRep Z x) :
     ‖(‖x‖ : ℂ) • 𝟙 M - x‖ ≤ ‖x‖ := by
   refine norm_le_of_forall_norm_columnRep_le (norm_nonneg' x) fun Z => ?_
@@ -355,7 +376,7 @@ theorem columnRep_injective {M N : Mat_ C} :
   have hZ : columnRep Z f = columnRep Z g := congrFun h Z
   rw [columnRep_sub, hZ, sub_self, norm_zero]
 
-/-- An element of the linking algebra `End M` is self-adjoint exactly when its action on the
+/-- An element of the linking algebra {lean}`End M` is self-adjoint exactly when its action on the
 columns over every object is self-adjoint. -/
 theorem isSelfAdjoint_iff_forall_columnRep {M : Mat_ C} (a : End M) :
     IsSelfAdjoint a ↔ ∀ Z : C, IsSelfAdjoint (columnRep Z a.asHom) := by
@@ -363,15 +384,17 @@ theorem isSelfAdjoint_iff_forall_columnRep {M : Mat_ C} (a : End M) :
   exact ⟨fun h Z => by rw [← End.star_asHom, h],
     fun h => End.ext (columnRep_injective (funext h))⟩
 
-/-- The action of `f†f` on columns is the positive operator `T*T` for the action `T` of `f`. -/
+/-- The action of $`f^\dagger f` on columns is the positive operator $`T\cdot T` for the action $`T`
+of {lean}`f`. -/
 private theorem columnRep_comp_dagger_nonneg (Z : C) {M N : Mat_ C} (f : M ⟶ N) :
     0 ≤ columnRep Z (f ≫ dagger f) := by
   rw [columnRep_comp, ← adjoint_columnRep]
   exact AdjointableMap.adjoint_comp_self_nonneg _
 
-/-- A square matrix `x` acting as a positive operator on the columns over every object has
-nonnegative spectrum in `End M`: in the C*-algebra `End M`, the self-adjoint `x` satisfies
-`‖t - x‖ ≤ t` for `t = ‖x‖` (`norm_smul_id_sub_le`), so it is positive. -/
+/-- A square matrix $`x` acting as a positive operator on the columns over every object has
+nonnegative spectrum in $`\operatorname{End}(M)`: in the C\*-algebra $`\operatorname{End}(M)`, the
+self-adjoint $`x` satisfies $`\|t - x\| \le t` for $`t = \|x\|` ({name}`norm_smul_id_sub_le`), so
+it is positive. -/
 private theorem spectrum_nonneg_of_forall_columnRep_nonneg {M : Mat_ C} {x : M ⟶ M}
     (hx : ∀ Z, 0 ≤ columnRep Z x) {z : ℂ} (hz : z ∈ spectrum ℂ (End.of x)) : 0 ≤ z := by
   let _ : CStarAlgebra (End M) := End.cstarAlgebraOf (normedSpaceCore M M) (completeSpace M M)
@@ -405,8 +428,8 @@ attribute [local instance] CStarCategory.normedAddCommGroup CStarCategory.normed
 
 variable {M N : Mat_ C}
 
-/-- A matrix unit has the norm of its entry: the `(i, j)` corner of `M ⟶ N` is isometric to the
-Hom space `M.X i ⟶ N.X j`. -/
+/-- A matrix unit has the norm of its entry: the $`(i, j)` corner of $`M \longrightarrow N` is
+isometric to the Hom space {lean}`M.X i ⟶ N.X j`. -/
 @[simp] theorem norm_single [DecidableEq M.ι] [DecidableEq N.ι] (i : M.ι) (j : N.ι)
     (f : M.X i ⟶ N.X j) : ‖single i j f‖ = ‖f‖ := by
   refine le_antisymm ((norm_le_sum_norm_apply _).trans_eq ?_) ?_
@@ -417,7 +440,7 @@ Hom space `M.X i ⟶ N.X j`. -/
     simp
   · simpa using norm_apply_le_norm (single i j f) i j
 
-/-- The diagonal entries of a positive element of the linking algebra `End M` are positive. -/
+/-- The diagonal entries of a positive element of the linking algebra {lean}`End M` are positive. -/
 theorem apply_self_nonneg {a : End M} (ha : 0 ≤ a) (i : M.ι) : 0 ≤ End.of (a.asHom i i) := by
   obtain ⟨Y, g, rfl⟩ := End.nonneg_iff.1 ha
   have h : End.of ((g ≫ dagger g) i i) = ∑ k, End.of (g i k ≫ dagger (g i k)) := by
@@ -426,16 +449,16 @@ theorem apply_self_nonneg {a : End M} (ha : 0 ≤ a) (i : M.ι) : 0 ≤ End.of (
   rw [h]
   exact Finset.sum_nonneg fun k _ => End.self_comp_dagger_nonneg _
 
-/-- An endomorphism `a` of `M.X i` is positive exactly when the diagonal matrix unit carrying it
-is positive in the linking algebra `End M`. -/
+/-- An endomorphism {lean}`a` of {lean}`M.X i` is positive exactly when the diagonal matrix unit
+carrying it is positive in the linking algebra {lean}`End M`. -/
 theorem single_nonneg_iff [DecidableEq M.ι] {i : M.ι} {a : End (M.X i)} :
     0 ≤ End.of (single i i a.asHom) ↔ 0 ≤ a := by
   refine ⟨fun h => by simpa using apply_self_nonneg h i, fun h => ?_⟩
   obtain ⟨b, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 h
   simpa using End.self_comp_dagger_nonneg (single i i b.asHom)
 
-/-- Matrix positivity: an element `a` of the linking algebra `End M` is positive exactly when its
-action on the columns over every object `Z` is a positive operator. -/
+/-- Matrix positivity: an element {lean}`a` of the linking algebra {lean}`End M` is positive exactly
+when its action on the columns over every object $`Z` is a positive operator. -/
 theorem nonneg_iff_forall_columnRep_nonneg (a : End M) :
     0 ≤ a ↔ ∀ Z : C, 0 ≤ columnRep Z a.asHom := by
   refine ⟨fun ha Z => ?_, fun h => ?_⟩

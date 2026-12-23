@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Discrete
 public import TauCeti.Analysis.CStarAlgebra.UniversalUnitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full group C⋆-algebra of a free group
@@ -38,8 +41,8 @@ since Mathlib puts no topology on free groups.
 
 ## References
 
-* B. Blackadar, *Operator Algebras*, II.8.3.1–II.8.3.2.
-* K. R. Davidson, *C*-Algebras by Example*, Chapter VII.
+* B. Blackadar, _Operator Algebras_, II.8.3.1–II.8.3.2.
+* K. R. Davidson, _C⋆-Algebras by Example_, Chapter VII.
 -/
 
 public section
@@ -53,11 +56,12 @@ namespace TauCeti.UniversalUnitaryCStarAlgebra
 variable (ι : Type*) [TopologicalSpace (FreeGroup ι)] [DiscreteTopology (FreeGroup ι)]
   [MeasurableSpace (FreeGroup ι)] [BorelSpace (FreeGroup ι)]
 
-/-- **The universal unital C⋆-algebra on unitary generators indexed by `ι` is the full group
-C⋆-algebra of the free group on `ι`**: the generator `i` corresponds to the canonical unitary
-`groupUnitary (FreeGroup.of i)`. For `ι = ℕ` this is `C*(F_∞)`. The map and its inverse are given
-by the two universal properties (`toStarAlgHom_equivFullCrossedProduct` and
-`toStarAlgHom_equivFullCrossedProduct_symm`). -/
+/-- *The universal unital C⋆-algebra on unitary generators indexed by {lean}`ι` is the full group
+C⋆-algebra of the free group on {lean}`ι`*: the generator $`i` corresponds to the canonical unitary
+{name}`groupUnitary` of {name}`FreeGroup.of` $`i`. For $`\iota = \mathbb{N}` this is
+$`C\cdot(F_{\infty})`. The map and its inverse are given by the two universal properties
+({forward}`toStarAlgHom_equivFullCrossedProduct` and
+{forward}`toStarAlgHom_equivFullCrossedProduct_symm`). -/
 def equivFullCrossedProduct :
     UniversalUnitaryCStarAlgebra ι ≃⋆ₐ[ℂ]
       FullCrossedProduct (trivial : CStarAction (FreeGroup ι) ℂ) Measure.count :=
@@ -67,16 +71,16 @@ def equivFullCrossedProduct :
     (hom_ext fun i => by simp)
     ((liftUnitary _ _).symm.injective <| FreeGroup.ext_hom _ _ fun i => Subtype.ext (by simp))
 
-/-- The ⋆-isomorphism `equivFullCrossedProduct` is the unital ⋆-homomorphism given by the
-universal property of `UniversalUnitaryCStarAlgebra ι` on the canonical unitaries of the basis
+/-- The ⋆-isomorphism {name}`equivFullCrossedProduct` is the unital ⋆-homomorphism given by the
+universal property of {lean}`UniversalUnitaryCStarAlgebra ι` on the canonical unitaries of the basis
 elements. -/
 theorem toStarAlgHom_equivFullCrossedProduct :
     (equivFullCrossedProduct ι).toStarAlgHom =
       lift ι _ fun i => groupUnitary (trivial : CStarAction (FreeGroup ι) ℂ) (FreeGroup.of i) :=
   (rfl)
 
-/-- The inverse of `equivFullCrossedProduct` is the unital ⋆-homomorphism given by the universal
-property of the full group C⋆-algebra on the free group homomorphism extending the
+/-- The inverse of {name}`equivFullCrossedProduct` is the unital ⋆-homomorphism given by the
+universal property of the full group C⋆-algebra on the free group homomorphism extending the
 generators. -/
 theorem toStarAlgHom_equivFullCrossedProduct_symm :
     (equivFullCrossedProduct ι).symm.toStarAlgHom =
@@ -85,16 +89,16 @@ theorem toStarAlgHom_equivFullCrossedProduct_symm :
 
 variable {ι}
 
-/-- `equivFullCrossedProduct` sends the generator `i` to the canonical unitary of the basis
-element `FreeGroup.of i`. -/
+/-- {name}`equivFullCrossedProduct` sends the generator {lean}`i` to the canonical unitary of the
+basis element {lean}`FreeGroup.of i`. -/
 @[simp]
 theorem equivFullCrossedProduct_generator (i : ι) :
     equivFullCrossedProduct ι (generator ι i) =
       groupUnitary (trivial : CStarAction (FreeGroup ι) ℂ) (FreeGroup.of i) :=
   lift_generator _ i
 
-/-- The inverse of `equivFullCrossedProduct` sends the canonical unitary of a free group element
-`w` to the word in the generators that `w` represents. -/
+/-- The inverse of {name}`equivFullCrossedProduct` sends the canonical unitary of a free group
+element {lean}`w` to the word in the generators that {lean}`w` represents. -/
 @[simp]
 theorem equivFullCrossedProduct_symm_groupUnitary (w : FreeGroup ι) :
     (equivFullCrossedProduct ι).symm (groupUnitary (trivial : CStarAction (FreeGroup ι) ℂ) w) =

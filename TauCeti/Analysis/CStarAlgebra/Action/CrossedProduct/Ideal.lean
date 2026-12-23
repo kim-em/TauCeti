@@ -12,6 +12,8 @@ public import TauCeti.Analysis.CStarAlgebra.Action.Ideal
 import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Surjective
 import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 
+set_option doc.verso true
+
 /-!
 # Embedding full crossed products of closed invariant ideals
 
@@ -60,7 +62,7 @@ unitality, separability, Hausdorff assumption on `G`, or global σ-finiteness is
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 3.19.
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 3.19.
 -/
 
 public section
@@ -82,8 +84,8 @@ variable {G : Type u} {A : Type v} [Group G] [TopologicalSpace G] [IsTopological
   (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
   (μ : Measure G) [μ.IsHaarMeasure]
 
-/-- Every compactly supported function in `C_c(G, I)` maps into the range of
-`hI.subtypeHom.fullCrossedProductMap μ` inside `FullCrossedProduct α μ`. -/
+/-- Every compactly supported function in $`C_c(G, I)` maps into the range of
+{lean}`hI.subtypeHom.fullCrossedProductMap μ` inside {lean}`FullCrossedProduct α μ`. -/
 theorem of_convolutionMap_mem_range_fullCrossedProductMap_subtypeHom
     (f : ConvolutionAlgebra hI.restrict μ) :
     of α μ (hI.subtypeHom.convolutionMap μ f) ∈
@@ -91,8 +93,8 @@ theorem of_convolutionMap_mem_range_fullCrossedProductMap_subtypeHom
   (hI.subtypeHom.fullCrossedProductMap μ).mem_range.mpr
     ⟨of hI.restrict μ f, hI.subtypeHom.fullCrossedProductMap_of μ f⟩
 
-/-- Any compactly supported function on `G` taking values in `I` maps under `FullCrossedProduct.of`
-into the range of `hI.subtypeHom.fullCrossedProductMap μ`. -/
+/-- Any compactly supported function on {lean}`G` taking values in {lean}`I` maps under
+{name}`FullCrossedProduct.of` into the range of {lean}`hI.subtypeHom.fullCrossedProductMap μ`. -/
 theorem of_mem_range_fullCrossedProductMap_subtypeHom_of_forall_mem
     {f : ConvolutionAlgebra α μ} (hf : ∀ s : G, f.ofConv s ∈ I) :
     of α μ f ∈ (hI.subtypeHom.fullCrossedProductMap μ).range := by
@@ -100,8 +102,9 @@ theorem of_mem_range_fullCrossedProductMap_subtypeHom_of_forall_mem
     (hI.mem_range_convolutionMap_subtypeHom_iff μ).mpr hf
   exact hI.of_convolutionMap_mem_range_fullCrossedProductMap_subtypeHom μ g
 
-/-- The extended integrated form of a covariant representation `P` of `α` vanishes on the range of
-`hI.subtypeHom.fullCrossedProductMap μ` precisely when `P.coefficient` vanishes on `I`. -/
+/-- The extended integrated form of a covariant representation {lean}`P` of {lean}`α` vanishes on
+the range of {lean}`hI.subtypeHom.fullCrossedProductMap μ` precisely when {lean}`P.coefficient`
+vanishes on {lean}`I`. -/
 theorem forall_mem_range_fullCrossedProductMap_subtypeHom_integratedFull_eq_zero_iff
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (P : CovariantRepresentation α H) :
@@ -143,16 +146,17 @@ theorem fullCrossedProductMap_subtypeHom_injective (hmul : ∀ a : A, ∀ x ∈ 
     Function.Injective (hI.subtypeHom.fullCrossedProductMap μ) :=
   (hI.isometry_fullCrossedProductMap_subtypeHom μ hmul).injective
 
-/-- The range of `hI.subtypeHom.fullCrossedProductMap μ` is closed in `FullCrossedProduct α μ`. -/
+/-- The range of {lean}`hI.subtypeHom.fullCrossedProductMap μ` is closed in
+{lean}`FullCrossedProduct α μ`. -/
 theorem isClosed_range_fullCrossedProductMap_subtypeHom
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     IsClosed ((hI.subtypeHom.fullCrossedProductMap μ).range : Set (FullCrossedProduct α μ)) := by
   rw [NonUnitalStarAlgHom.coe_range]
   exact (hI.isClosedEmbedding_fullCrossedProductMap_subtypeHom μ hmul).isClosed_range
 
-/-- For a closed invariant two-sided star ideal `I`, the range of
-`hI.subtypeHom.fullCrossedProductMap μ` equals the topological closure of the image of `C_c(G, I)`
-inside `FullCrossedProduct α μ`. -/
+/-- For a closed invariant two-sided star ideal {lean}`I`, the range of
+{lean}`hI.subtypeHom.fullCrossedProductMap μ` equals the topological closure of the image of
+$`C_c(G, I)` inside {lean}`FullCrossedProduct α μ`. -/
 theorem range_fullCrossedProductMap_subtypeHom_eq_topologicalClosure
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     (hI.subtypeHom.fullCrossedProductMap μ).range =
@@ -164,7 +168,7 @@ theorem range_fullCrossedProductMap_subtypeHom_eq_topologicalClosure
   exact NonUnitalStarAlgHom.range_comp_le_range _ _
 
 /-- The embedded full crossed product of a closed invariant two-sided star ideal is closed under
-left multiplication in `FullCrossedProduct α μ`. -/
+left multiplication in {lean}`FullCrossedProduct α μ`. -/
 theorem mul_mem_range_fullCrossedProductMap_subtypeHom_left
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     (a : FullCrossedProduct α μ) {y : FullCrossedProduct α μ}
@@ -183,7 +187,7 @@ theorem mul_mem_range_fullCrossedProductMap_subtypeHom_left
     ⟨k, by rw [NonUnitalStarAlgHom.comp_apply, hk]⟩
 
 /-- The embedded full crossed product of a closed invariant two-sided star ideal is closed under
-right multiplication in `FullCrossedProduct α μ`. -/
+right multiplication in {lean}`FullCrossedProduct α μ`. -/
 theorem mul_mem_range_fullCrossedProductMap_subtypeHom_right
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     {y : FullCrossedProduct α μ}
@@ -193,8 +197,9 @@ theorem mul_mem_range_fullCrossedProductMap_subtypeHom_right
   StarMemClass.mul_mem_right_of_mul_mem_left
     (hI.mul_mem_range_fullCrossedProductMap_subtypeHom_left μ hmul) a hy
 
-/-- For a closed invariant two-sided star ideal `I`, the range of
-`hI.subtypeHom.fullCrossedProductMap μ` as a two-sided ideal of `FullCrossedProduct α μ`. -/
+/-- For a closed invariant two-sided star ideal {lean}`I`, the range of
+{lean}`hI.subtypeHom.fullCrossedProductMap μ` as a two-sided ideal of
+{lean}`FullCrossedProduct α μ`. -/
 def fullCrossedProductIdeal (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     TwoSidedIdeal (FullCrossedProduct α μ) :=
   .mk' (hI.subtypeHom.fullCrossedProductMap μ).range (zero_mem _) (add_mem · ·) (neg_mem ·)
@@ -207,22 +212,23 @@ theorem coe_fullCrossedProductIdeal (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
       Set.range (hI.subtypeHom.fullCrossedProductMap μ) := by
   simp [fullCrossedProductIdeal]
 
-/-- Membership in `hI.fullCrossedProductIdeal μ hmul` is membership in the range of
-`hI.subtypeHom.fullCrossedProductMap μ`. -/
+/-- Membership in {lean}`hI.fullCrossedProductIdeal μ hmul` is membership in the range of
+{lean}`hI.subtypeHom.fullCrossedProductMap μ`. -/
 @[simp]
 theorem mem_fullCrossedProductIdeal (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     {y : FullCrossedProduct α μ} :
     y ∈ hI.fullCrossedProductIdeal μ hmul ↔ y ∈ (hI.subtypeHom.fullCrossedProductMap μ).range :=
   TwoSidedIdeal.mem_mk' _ _ _ _ _ _ y
 
-/-- The ideal `hI.fullCrossedProductIdeal μ hmul` is closed in `FullCrossedProduct α μ`. -/
+/-- The ideal {lean}`hI.fullCrossedProductIdeal μ hmul` is closed in {lean}`FullCrossedProduct α μ`.
+-/
 theorem isClosed_fullCrossedProductIdeal (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     IsClosed (hI.fullCrossedProductIdeal μ hmul : Set (FullCrossedProduct α μ)) := by
   rw [fullCrossedProductIdeal, TwoSidedIdeal.coe_mk']
   exact hI.isClosed_range_fullCrossedProductMap_subtypeHom μ hmul
 
-/-- The closedness of `hI.fullCrossedProductIdeal μ hmul` as an instance, so that the quotient of
-`FullCrossedProduct α μ` by it is a C⋆-algebra. -/
+/-- The closedness of {lean}`hI.fullCrossedProductIdeal μ hmul` as an instance, so that the quotient
+of {lean}`FullCrossedProduct α μ` by it is a C⋆-algebra. -/
 instance (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     IsClosed (hI.fullCrossedProductIdeal μ hmul : Set (FullCrossedProduct α μ)) :=
   hI.isClosed_fullCrossedProductIdeal μ hmul
@@ -234,8 +240,8 @@ theorem toNonUnitalStarSubalgebra_fullCrossedProductIdeal (hmul : ∀ a : A, ∀
   ext x
   simp
 
-/-- Every compactly supported generator in `C_c(G, I)` belongs to
-`hI.fullCrossedProductIdeal μ hmul`. -/
+/-- Every compactly supported generator in $`C_c(G, I)` belongs to
+{lean}`hI.fullCrossedProductIdeal μ hmul`. -/
 theorem of_convolutionMap_mem_fullCrossedProductIdeal (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     (f : ConvolutionAlgebra hI.restrict μ) :
     of α μ (hI.subtypeHom.convolutionMap μ f) ∈ hI.fullCrossedProductIdeal μ hmul :=
@@ -243,8 +249,8 @@ theorem of_convolutionMap_mem_fullCrossedProductIdeal (hmul : ∀ a : A, ∀ x �
     (hI.subtypeHom.fullCrossedProductMap μ).mem_range.mpr
       ⟨of hI.restrict μ f, hI.subtypeHom.fullCrossedProductMap_of μ f⟩
 
-/-- A closed two-sided ideal `J` of `FullCrossedProduct α μ` contains
-`hI.fullCrossedProductIdeal μ hmul` precisely when it contains the image of `C_c(G, I)`. -/
+/-- A closed two-sided ideal {lean}`J` of {lean}`FullCrossedProduct α μ` contains
+{lean}`hI.fullCrossedProductIdeal μ hmul` precisely when it contains the image of $`C_c(G, I)`. -/
 theorem fullCrossedProductIdeal_le_iff (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I)
     {J : TwoSidedIdeal (FullCrossedProduct α μ)} [IsClosed (J : Set (FullCrossedProduct α μ))] :
     hI.fullCrossedProductIdeal μ hmul ≤ J ↔
@@ -256,8 +262,8 @@ theorem fullCrossedProductIdeal_le_iff (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈
   rw [hle, hI.subtypeHom.range_fullCrossedProductMap_le_iff μ J.isClosed_toNonUnitalStarSubalgebra]
   simp only [J.mem_toNonUnitalStarSubalgebra]
 
-/-- `hI.fullCrossedProductIdeal μ hmul` equals the topological closure of the two-sided ideal
-generated by the compactly supported elements coming from `C_c(G, I)`. -/
+/-- {lean}`hI.fullCrossedProductIdeal μ hmul` equals the topological closure of the two-sided ideal
+generated by the compactly supported elements coming from $`C_c(G, I)`. -/
 theorem fullCrossedProductIdeal_eq_topologicalClosure_span
     (hmul : ∀ a : A, ∀ x ∈ I, a * x ∈ I) :
     hI.fullCrossedProductIdeal μ hmul =
@@ -289,8 +295,8 @@ variable {G : Type u} {A D : Type v} [Group G] [TopologicalSpace G]
   {α : CStarAction G A} {γ : CStarAction G D}
   (μ : Measure G) [μ.IsHaarMeasure]
 
-/-- For any equivariant homomorphism `φ : Hom γ α`, the `⋆`-subalgebra range of
-`φ.fullCrossedProductMap μ` agrees with that of `(IsInvariant.range φ).subtypeHom`. -/
+/-- For any equivariant homomorphism {lean}`φ : Hom γ α`, the $`\star`-subalgebra range of
+{lean}`φ.fullCrossedProductMap μ` agrees with that of {lean}`(IsInvariant.range φ).subtypeHom`. -/
 theorem range_fullCrossedProductMap (φ : Hom γ α) :
     (φ.fullCrossedProductMap μ).range =
       ((IsInvariant.range φ).subtypeHom.fullCrossedProductMap μ).range := by
@@ -304,8 +310,8 @@ theorem range_fullCrossedProductMap (φ : Hom γ α) :
   rw [NonUnitalStarAlgHom.coe_range, NonUnitalStarAlgHom.coe_range, hcomp,
     NonUnitalStarAlgHom.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
 
-/-- An injective equivariant homomorphism `φ : Hom γ α` whose range is a left ideal of `A` induces
-a norm-preserving homomorphism on full crossed products. -/
+/-- An injective equivariant homomorphism {lean}`φ : Hom γ α` whose range is a left ideal of
+{lean}`A` induces a norm-preserving homomorphism on full crossed products. -/
 theorem norm_fullCrossedProductMap_of_injective (φ : Hom γ α) (hφ : Function.Injective φ)
     (hmul : ∀ (a : A) (d : D), a * φ d ∈ Set.range φ) (z : FullCrossedProduct γ μ) :
     ‖φ.fullCrossedProductMap μ z‖ = ‖z‖ := by
@@ -330,22 +336,22 @@ theorem norm_fullCrossedProductMap_of_injective (φ : Hom γ α) (hφ : Function
     (IsInvariant.range φ).norm_fullCrossedProductMap_subtypeHom μ hmul',
     NonUnitalStarAlgHom.norm_map _ hinj]
 
-/-- An injective equivariant homomorphism whose range is a left ideal of `A` induces an isometry
-on full crossed products. -/
+/-- An injective equivariant homomorphism whose range is a left ideal of {lean}`A` induces an
+isometry on full crossed products. -/
 theorem isometry_fullCrossedProductMap_of_injective (φ : Hom γ α) (hφ : Function.Injective φ)
     (hmul : ∀ (a : A) (d : D), a * φ d ∈ Set.range φ) :
     Isometry (φ.fullCrossedProductMap μ) :=
   AddMonoidHomClass.isometry_of_norm _ (φ.norm_fullCrossedProductMap_of_injective μ hφ hmul)
 
-/-- An injective equivariant homomorphism whose range is a left ideal of `A` induces a closed
+/-- An injective equivariant homomorphism whose range is a left ideal of {lean}`A` induces a closed
 topological embedding on full crossed products. -/
 theorem isClosedEmbedding_fullCrossedProductMap_of_injective (φ : Hom γ α)
     (hφ : Function.Injective φ) (hmul : ∀ (a : A) (d : D), a * φ d ∈ Set.range φ) :
     IsClosedEmbedding (φ.fullCrossedProductMap μ) :=
   (φ.isometry_fullCrossedProductMap_of_injective μ hφ hmul).isClosedEmbedding
 
-/-- An injective equivariant homomorphism whose range is a left ideal of `A` induces an injective
-homomorphism on full crossed products. -/
+/-- An injective equivariant homomorphism whose range is a left ideal of {lean}`A` induces an
+injective homomorphism on full crossed products. -/
 theorem fullCrossedProductMap_injective (φ : Hom γ α) (hφ : Function.Injective φ)
     (hmul : ∀ (a : A) (d : D), a * φ d ∈ Set.range φ) :
     Function.Injective (φ.fullCrossedProductMap μ) :=
@@ -366,33 +372,33 @@ variable {G : Type u} {A : Type v} [Group G] [TopologicalSpace G]
   (hI : _root_.IsInvariant (fun g a => α g a) (I : Set A))
   (μ : Measure G) [μ.IsHaarMeasure]
 
-/-- `hI.idealSubtypeHom.fullCrossedProductMap μ` preserves norms identically. -/
+/-- {lean}`hI.idealSubtypeHom.fullCrossedProductMap μ` preserves norms identically. -/
 theorem norm_fullCrossedProductMap_idealSubtypeHom (x : FullCrossedProduct hI.restrictIdeal μ) :
     ‖hI.idealSubtypeHom.fullCrossedProductMap μ x‖ = ‖x‖ :=
   hI.idealSubtypeHom.norm_fullCrossedProductMap_of_injective μ hI.idealSubtypeHom_injective
     (fun a d => ⟨⟨a * d, I.mul_mem_left a d d.property⟩, by simp⟩) x
 
-/-- `hI.idealSubtypeHom.fullCrossedProductMap μ` is an isometry. -/
+/-- {lean}`hI.idealSubtypeHom.fullCrossedProductMap μ` is an isometry. -/
 theorem isometry_fullCrossedProductMap_idealSubtypeHom :
     Isometry (hI.idealSubtypeHom.fullCrossedProductMap μ) :=
   hI.idealSubtypeHom.isometry_fullCrossedProductMap_of_injective μ hI.idealSubtypeHom_injective
     fun a d => ⟨⟨a * d, I.mul_mem_left a d d.property⟩, by simp⟩
 
-/-- `hI.idealSubtypeHom.fullCrossedProductMap μ` is a closed topological embedding. -/
+/-- {lean}`hI.idealSubtypeHom.fullCrossedProductMap μ` is a closed topological embedding. -/
 theorem isClosedEmbedding_fullCrossedProductMap_idealSubtypeHom :
     IsClosedEmbedding (hI.idealSubtypeHom.fullCrossedProductMap μ) :=
   hI.idealSubtypeHom.isClosedEmbedding_fullCrossedProductMap_of_injective μ
     hI.idealSubtypeHom_injective
     fun a d => ⟨⟨a * d, I.mul_mem_left a d d.property⟩, by simp⟩
 
-/-- `hI.idealSubtypeHom.fullCrossedProductMap μ` is injective. -/
+/-- {lean}`hI.idealSubtypeHom.fullCrossedProductMap μ` is injective. -/
 theorem fullCrossedProductMap_idealSubtypeHom_injective :
     Function.Injective (hI.idealSubtypeHom.fullCrossedProductMap μ) :=
   hI.idealSubtypeHom.fullCrossedProductMap_injective μ hI.idealSubtypeHom_injective
     fun a d => ⟨⟨a * d, I.mul_mem_left a d d.property⟩, by simp⟩
 
-/-- The `⋆`-subalgebra range of `hI.idealSubtypeHom.fullCrossedProductMap μ` agrees with that of
-`I.toNonUnitalStarSubalgebra`. -/
+/-- The $`\star`-subalgebra range of {lean}`hI.idealSubtypeHom.fullCrossedProductMap μ` agrees with
+that of {lean}`I.toNonUnitalStarSubalgebra`. -/
 theorem range_fullCrossedProductMap_idealSubtypeHom :
     (hI.idealSubtypeHom.fullCrossedProductMap μ).range =
       (hI.toNonUnitalStarSubalgebra.subtypeHom.fullCrossedProductMap μ).range := by
@@ -408,8 +414,8 @@ theorem range_fullCrossedProductMap_idealSubtypeHom :
     ← hI.subtypeHom_comp_idealToSubalgebraHom, Hom.fullCrossedProductMap_comp,
     NonUnitalStarAlgHom.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
 
-/-- The closed two-sided ideal of `FullCrossedProduct α μ` formed by the embedded full crossed
-product of a closed `α`-invariant `I : TwoSidedIdeal A`. -/
+/-- The closed two-sided ideal of {lean}`FullCrossedProduct α μ` formed by the embedded full crossed
+product of a closed {lean}`α`-invariant {lean}`I : TwoSidedIdeal A`. -/
 def idealFullCrossedProductIdeal : TwoSidedIdeal (FullCrossedProduct α μ) :=
   hI.toNonUnitalStarSubalgebra.fullCrossedProductIdeal μ fun a _ hx =>
     I.mem_toNonUnitalStarSubalgebra.mpr
@@ -436,8 +442,8 @@ theorem mem_idealFullCrossedProductIdeal {y : FullCrossedProduct α μ} :
   rw [idealFullCrossedProductIdeal, mem_fullCrossedProductIdeal,
     ← hI.range_fullCrossedProductMap_idealSubtypeHom μ]
 
-/-- The embedded ideal crossed product `hI.idealFullCrossedProductIdeal μ` is topologically closed
-in `FullCrossedProduct α μ`. -/
+/-- The embedded ideal crossed product {lean}`hI.idealFullCrossedProductIdeal μ` is topologically
+closed in {lean}`FullCrossedProduct α μ`. -/
 instance isClosed_idealFullCrossedProductIdeal :
     IsClosed (hI.idealFullCrossedProductIdeal μ : Set (FullCrossedProduct α μ)) := by
   dsimp [idealFullCrossedProductIdeal]
@@ -450,8 +456,8 @@ theorem toNonUnitalStarSubalgebra_idealFullCrossedProductIdeal :
   ext x
   simp
 
-/-- Every compactly supported generator in `C_c(G, I)` belongs to
-`hI.idealFullCrossedProductIdeal μ`. -/
+/-- Every compactly supported generator in $`C_c(G, I)` belongs to
+{lean}`hI.idealFullCrossedProductIdeal μ`. -/
 theorem of_convolutionMap_mem_idealFullCrossedProductIdeal
     (f : ConvolutionAlgebra hI.restrictIdeal μ) :
     of α μ (hI.idealSubtypeHom.convolutionMap μ f) ∈ hI.idealFullCrossedProductIdeal μ :=
@@ -459,8 +465,8 @@ theorem of_convolutionMap_mem_idealFullCrossedProductIdeal
     (hI.idealSubtypeHom.fullCrossedProductMap μ).mem_range.mpr
       ⟨of hI.restrictIdeal μ f, hI.idealSubtypeHom.fullCrossedProductMap_of μ f⟩
 
-/-- A closed two-sided ideal `J` of `FullCrossedProduct α μ` contains
-`hI.idealFullCrossedProductIdeal μ` precisely when it contains the image of `C_c(G, I)`. -/
+/-- A closed two-sided ideal {lean}`J` of {lean}`FullCrossedProduct α μ` contains
+{lean}`hI.idealFullCrossedProductIdeal μ` precisely when it contains the image of $`C_c(G, I)`. -/
 theorem idealFullCrossedProductIdeal_le_iff
     {J : TwoSidedIdeal (FullCrossedProduct α μ)} [IsClosed (J : Set (FullCrossedProduct α μ))] :
     hI.idealFullCrossedProductIdeal μ ≤ J ↔
@@ -473,8 +479,8 @@ theorem idealFullCrossedProductIdeal_le_iff
     hI.idealSubtypeHom.range_fullCrossedProductMap_le_iff μ J.isClosed_toNonUnitalStarSubalgebra]
   simp only [J.mem_toNonUnitalStarSubalgebra]
 
-/-- `hI.idealFullCrossedProductIdeal μ` equals the topological closure of the two-sided ideal
-generated by the compactly supported elements coming from `C_c(G, I)`. -/
+/-- {lean}`hI.idealFullCrossedProductIdeal μ` equals the topological closure of the two-sided ideal
+generated by the compactly supported elements coming from $`C_c(G, I)`. -/
 theorem idealFullCrossedProductIdeal_eq_topologicalClosure_span :
     hI.idealFullCrossedProductIdeal μ =
       (TwoSidedIdeal.span

@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inverse square root of `1 - h`
+# The inverse square root of $`1 - h`
 
-For a self-adjoint element `h` of a unital C⋆-algebra with `‖h‖ < 1`, the spectrum of `h` lies in
-`(-1, 1)`, so `1 - h` is invertible and positive, with inverse square root
-`(1 - h) ^ (-1 / 2) = cfc (fun t ↦ (√(1 - t))⁻¹) h`. This element is the correction factor in the
-polar decompositions that turn approximate partial isometries into exact ones.
+For a self-adjoint element $`h` of a unital C⋆-algebra with $`\|h\| < 1`, the spectrum of $`h` lies
+in $`(-1, 1)`, so $`1 - h` is invertible and positive, with inverse square root
+$`(1 - h)^{-1/2} = \operatorname{cfc}(t \mapsto (\sqrt{1 - t})^{-1}, h)`. This element is the
+correction factor in the polar decompositions that turn approximate partial isometries into exact
+ones.
 
 ## Main results
 
-* `TauCeti.cfc_inv_sqrt_one_sub_mul_one_sub`: `(1 - h) ^ (-1 / 2) * (1 - h) = (1 - h) ^ (1 / 2)`.
-* `TauCeti.cfc_inv_sqrt_one_sub_mul_self_mul_one_sub`:
-  `(1 - h) ^ (-1 / 2) * (1 - h) ^ (-1 / 2) * (1 - h) = 1`.
+* {forward}`TauCeti.cfc_inv_sqrt_one_sub_mul_one_sub`:
+  $`(1 - h)^{-1 / 2} \cdot (1 - h) = (1 - h)^{1 / 2}`.
+* {forward}`TauCeti.cfc_inv_sqrt_one_sub_mul_self_mul_one_sub`:
+  $`(1 - h)^{-1 / 2} \cdot (1 - h)^{-1 / 2} \cdot (1 - h) = 1`.
 -/
 
 public section
@@ -46,7 +51,8 @@ private theorem continuousOn_inv_sqrt_one_sub :
 
 include hh
 
-/-- For a self-adjoint `h` with `‖h‖ < 1`, `(1 - h) ^ (-1 / 2) * (1 - h) = (1 - h) ^ (1 / 2)`. -/
+/-- For a self-adjoint {lean}`h` with $`\|h\| < 1`,
+$`(1 - h)^{-1 / 2} \cdot (1 - h) = (1 - h)^{1 / 2}`. -/
 theorem cfc_inv_sqrt_one_sub_mul_one_sub :
     cfc (fun t : ℝ ↦ (√(1 - t))⁻¹) h * (1 - h) = cfc (fun t : ℝ ↦ √(1 - t)) h := by
   rw [one_sub_eq_cfc hh, ← cfc_mul _ _ h (continuousOn_inv_sqrt_one_sub h₁) (by fun_prop)]
@@ -57,8 +63,8 @@ theorem cfc_inv_sqrt_one_sub_mul_one_sub :
   field_simp
   linarith
 
-/-- For a self-adjoint `h` with `‖h‖ < 1`,
-`(1 - h) ^ (-1 / 2) * (1 - h) ^ (-1 / 2) * (1 - h) = 1`. -/
+/-- For a self-adjoint {lean}`h` with $`\|h\| < 1`,
+$`(1 - h)^{-1 / 2} \cdot (1 - h)^{-1 / 2} \cdot (1 - h) = 1`. -/
 theorem cfc_inv_sqrt_one_sub_mul_self_mul_one_sub :
     cfc (fun t : ℝ ↦ (√(1 - t))⁻¹) h * cfc (fun t : ℝ ↦ (√(1 - t))⁻¹) h * (1 - h) = 1 := by
   have hc := continuousOn_inv_sqrt_one_sub h₁

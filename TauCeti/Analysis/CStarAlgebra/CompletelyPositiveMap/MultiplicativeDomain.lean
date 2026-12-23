@@ -8,58 +8,70 @@ module
 public import Mathlib.Algebra.Star.Subalgebra
 public import TauCeti.Analysis.CStarAlgebra.CompletelyPositiveMap
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplicative domain of a unital `2`-positive map
+# The multiplicative domain of a unital $`2`-positive map
 
-For a unital `2`-positive map `φ : A → B` between unital C⋆-algebras, the Kadison–Schwarz
-inequality `φ(a)⋆ φ(a) ≤ φ(a⋆a)` holds for every `a`. The **multiplicative domain** of `φ` is the
-set of `a` at which both Schwarz inequalities are equalities:
+For a unital $`2`-positive map $`\varphi : A \to B` between unital C⋆-algebras, the Kadison–Schwarz
+inequality $`\varphi(a)^\star \varphi(a) \le \varphi(a^\star a)` holds for every $`a`. The
+*multiplicative domain* of $`\varphi` is the set of $`a` at which both Schwarz inequalities are
+equalities:
 
-`φ(a⋆a) = φ(a)⋆ φ(a)` and `φ(aa⋆) = φ(a) φ(a)⋆`.
+$`\varphi(a^\star a) = \varphi(a)^\star \varphi(a)` and
+$`\varphi(a a^\star) = \varphi(a) \varphi(a)^\star`.
 
-Choi's theorem says that the first equality already forces `φ(ba) = φ(b) φ(a)` for every `b`, and
-the second forces `φ(ab) = φ(a) φ(b)`. Hence the multiplicative domain is exactly the set of `a`
-against which `φ` is multiplicative on both sides. It is a closed unital star subalgebra of `A`,
-the restriction of `φ` to it is a unital star homomorphism, and a unital `2`-positive map from `A`
-to itself that fixes a star subalgebra pointwise is bimodular over that subalgebra.
+Choi's theorem says that the first equality already forces $`\varphi(ba) = \varphi(b) \varphi(a)`
+for every $`b`, and the second forces $`\varphi(ab) = \varphi(a) \varphi(b)`. Hence the
+multiplicative domain is exactly the set of $`a` against which $`\varphi` is multiplicative on both
+sides. It is a closed unital star subalgebra of $`A`, the restriction of $`\varphi` to it is a
+unital star homomorphism, and a unital $`2`-positive map from $`A` to itself that fixes a star
+subalgebra pointwise is bimodular over that subalgebra.
 
-Every unital completely positive map is `2`-positive (`CompletelyPositiveMapClass.isNPositive`),
-so everything here applies to unital completely positive maps.
+Every unital completely positive map is $`2`-positive
+({name}`CompletelyPositiveMapClass.isNPositive`), so everything here applies to unital completely
+positive maps.
 
 Both Schwarz equalities are needed. A single one does not give a star-closed set: for the
-compression `a ↦ pap` by a projection `p`, the first equality alone describes the elements with
-`(1 - p) a p = 0`.
+compression $`a \mapsto pap` by a projection $`p`, the first equality alone describes the elements
+with $`(1 - p) a p = 0`.
 
 ## Main declarations
 
-* `TauCeti.eq_zero_of_forall_nonneg_add_smul_add_star_smul_star`: if
-  `0 ≤ p + t • u + star t • star u` for every complex `t`, then `u = 0`.
-* `TauCeti.IsNPositive.map_mul_of_map_star_mul_self_eq`: if `φ(a⋆a) = φ(a)⋆ φ(a)` then
-  `φ(ba) = φ(b) φ(a)` for every `b`, and `TauCeti.IsNPositive.map_mul_of_map_mul_star_self_eq`:
-  if `φ(aa⋆) = φ(a) φ(a)⋆` then `φ(ab) = φ(a) φ(b)` for every `b`.
-* `TauCeti.IsNPositive.multiplicativeDomain`: the multiplicative domain as a star subalgebra,
-  with `TauCeti.IsNPositive.mem_multiplicativeDomain_iff_forall_map_mul` (Choi's
-  characterization) and `TauCeti.IsNPositive.isClosed_multiplicativeDomain`.
-* `TauCeti.IsNPositive.multiplicativeDomainHom`: the restriction of `φ` to its multiplicative
-  domain, as a unital star homomorphism.
-* `TauCeti.IsNPositive.le_multiplicativeDomain_of_forall_map_eq`: a star subalgebra fixed
-  pointwise lies in the multiplicative domain, so `φ(sa) = s φ(a)` and `φ(as) = φ(a) s` for its
-  elements `s` (`TauCeti.IsNPositive.map_mul_left_of_forall_map_eq`,
-  `TauCeti.IsNPositive.map_mul_right_of_forall_map_eq`).
+* {forward}`TauCeti.eq_zero_of_forall_nonneg_add_smul_add_star_smul_star`: if
+  $`0 \le p + t \cdot u + \operatorname{star}(t) \cdot \operatorname{star}(u)` for every complex
+  $`t`, then $`u = 0`.
+* {forward}`TauCeti.IsNPositive.map_mul_of_map_star_mul_self_eq`: if
+  $`\varphi(a^\star a) = \varphi(a)^\star \varphi(a)` then $`\varphi(ba) = \varphi(b) \varphi(a)`
+  for every $`b`, and {forward}`TauCeti.IsNPositive.map_mul_of_map_mul_star_self_eq`: if
+  $`\varphi(a a^\star) = \varphi(a) \varphi(a)^\star` then $`\varphi(ab) = \varphi(a) \varphi(b)`
+  for every $`b`.
+* {forward}`TauCeti.IsNPositive.multiplicativeDomain`: the multiplicative domain as a star
+  subalgebra, with {forward}`TauCeti.IsNPositive.mem_multiplicativeDomain_iff_forall_map_mul`
+  (Choi's characterization) and {forward}`TauCeti.IsNPositive.isClosed_multiplicativeDomain`.
+* {forward}`TauCeti.IsNPositive.multiplicativeDomainHom`: the restriction of $`\varphi` to its
+  multiplicative domain, as a unital star homomorphism.
+* {forward}`TauCeti.IsNPositive.le_multiplicativeDomain_of_forall_map_eq`: a star subalgebra fixed
+  pointwise lies in the multiplicative domain, so $`\varphi(sa) = s \varphi(a)` and
+  $`\varphi(as) = \varphi(a) s` for its elements $`s`
+  ({forward}`TauCeti.IsNPositive.map_mul_left_of_forall_map_eq`,
+  {forward}`TauCeti.IsNPositive.map_mul_right_of_forall_map_eq`).
 
 ## References
 
-* M.-D. Choi, *A Schwarz inequality for positive linear maps on C⋆-algebras*, Illinois J. Math.
+* M.-D. Choi, _A Schwarz inequality for positive linear maps on C⋆-algebras_, Illinois J. Math.
   18 (1974), Theorem 3.1.
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Theorem 3.18.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Theorem 3.18.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a C⋆-algebra, if `0 ≤ p + t • u + star t • star u` for every complex `t`, then `u = 0`. -/
+/-- In a C⋆-algebra, if $`0 \le p + t \cdot u + \operatorname{star}(t) \cdot \operatorname{star}(u)`
+for every complex $`t`, then $`u = 0`. -/
 theorem eq_zero_of_forall_nonneg_add_smul_add_star_smul_star {B : Type*}
     [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B] {p u : B}
     (h : ∀ t : ℂ, 0 ≤ p + t • u + star t • star u) : u = 0 := by
@@ -99,8 +111,9 @@ theorem eq_zero_of_forall_nonneg_add_smul_add_star_smul_star {B : Type*}
 variable {A B : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B] {φ : A →ₗ[ℂ] B}
 
-/-- **Choi's theorem.** If a unital `2`-positive map satisfies the Schwarz equality
-`φ(a⋆a) = φ(a)⋆ φ(a)`, then `φ(ba) = φ(b) φ(a)` for every `b`. -/
+/-- *Choi's theorem.* If a unital $`2`-positive map satisfies the Schwarz equality
+$`\varphi(a^\star a) = \varphi(a)^\star \varphi(a)`, then $`\varphi(ba) = \varphi(b) \varphi(a)` for
+every {lean}`b`. -/
 theorem IsNPositive.map_mul_of_map_star_mul_self_eq (hφ : IsNPositive 2 φ) (h1 : φ 1 = 1)
     {a : A} (ha : φ (star a * a) = star (φ a) * φ a) (b : A) : φ (b * a) = φ b * φ a := by
   -- The Schwarz inequality at `star b + t • a` is linear in `t` because of `ha`.
@@ -115,8 +128,9 @@ theorem IsNPositive.map_mul_of_map_star_mul_self_eq (hφ : IsNPositive 2 φ) (h1
     module
   exact sub_eq_zero.mp (eq_zero_of_forall_nonneg_add_smul_add_star_smul_star hq)
 
-/-- **Choi's theorem.** If a unital `2`-positive map satisfies the Schwarz equality
-`φ(aa⋆) = φ(a) φ(a)⋆`, then `φ(ab) = φ(a) φ(b)` for every `b`. -/
+/-- *Choi's theorem.* If a unital $`2`-positive map satisfies the Schwarz equality
+$`\varphi(a a^\star) = \varphi(a) \varphi(a)^\star`, then $`\varphi(ab) = \varphi(a) \varphi(b)` for
+every {lean}`b`. -/
 theorem IsNPositive.map_mul_of_map_mul_star_self_eq (hφ : IsNPositive 2 φ) (h1 : φ 1 = 1)
     {a : A} (ha : φ (a * star a) = φ a * star (φ a)) (b : A) : φ (a * b) = φ a * φ b := by
   have ha' : φ (star (star a) * star a) = star (φ (star a)) * φ (star a) := by
@@ -124,10 +138,11 @@ theorem IsNPositive.map_mul_of_map_mul_star_self_eq (hφ : IsNPositive 2 φ) (h1
   simpa [← hφ.map_star two_pos] using
     congrArg star (hφ.map_mul_of_map_star_mul_self_eq h1 ha' (star b))
 
-/-- The **multiplicative domain** of a unital `2`-positive map `φ`: the closed unital star
-subalgebra of the elements `a` with `φ(a⋆a) = φ(a)⋆ φ(a)` and `φ(aa⋆) = φ(a) φ(a)⋆`. By
-`TauCeti.IsNPositive.mem_multiplicativeDomain_iff_forall_map_mul`, these are the elements against
-which `φ` is multiplicative on both sides. -/
+/-- The *multiplicative domain* of a unital $`2`-positive map {lean}`φ`: the closed unital star
+subalgebra of the elements $`a` with $`\varphi(a^\star a) = \varphi(a)^\star \varphi(a)` and
+$`\varphi(a a^\star) = \varphi(a) \varphi(a)^\star`. By
+{forward}`TauCeti.IsNPositive.mem_multiplicativeDomain_iff_forall_map_mul`, these are the elements
+against which {lean}`φ` is multiplicative on both sides. -/
 def IsNPositive.multiplicativeDomain (hφ : IsNPositive 2 φ) (h1 : φ 1 = 1) :
     StarSubalgebra ℂ A where
   carrier := {a | φ (star a * a) = star (φ a) * φ a ∧ φ (a * star a) = φ a * star (φ a)}
@@ -166,8 +181,8 @@ theorem IsNPositive.mem_multiplicativeDomain {a : A} :
       φ (star a * a) = star (φ a) * φ a ∧ φ (a * star a) = φ a * star (φ a) :=
   Iff.rfl
 
-/-- **Choi's characterization** of the multiplicative domain: `a` lies in it exactly when `φ` is
-multiplicative against `a` on both sides. -/
+/-- *Choi's characterization* of the multiplicative domain: {lean}`a` lies in it exactly when
+{lean}`φ` is multiplicative against {lean}`a` on both sides. -/
 theorem IsNPositive.mem_multiplicativeDomain_iff_forall_map_mul {a : A} :
     a ∈ hφ.multiplicativeDomain h1 ↔ ∀ b, φ (a * b) = φ a * φ b ∧ φ (b * a) = φ b * φ a := by
   refine ⟨fun ha b => ⟨hφ.map_mul_of_map_mul_star_self_eq h1 ha.2 b,
@@ -183,7 +198,7 @@ theorem IsNPositive.map_mul_of_mem_multiplicativeDomain_right {a : A}
     (ha : a ∈ hφ.multiplicativeDomain h1) (b : A) : φ (b * a) = φ b * φ a :=
   hφ.map_mul_of_map_star_mul_self_eq h1 ha.1 b
 
-/-- The multiplicative domain of a unital `2`-positive map is norm closed. -/
+/-- The multiplicative domain of a unital $`2`-positive map is norm closed. -/
 theorem IsNPositive.isClosed_multiplicativeDomain :
     IsClosed (hφ.multiplicativeDomain h1 : Set A) := by
   have hc : Continuous φ := hφ.continuous two_pos
@@ -191,7 +206,7 @@ theorem IsNPositive.isClosed_multiplicativeDomain :
       ((continuous_star.comp hc).mul hc)).inter
     (isClosed_eq (hc.comp (continuous_id.mul continuous_star)) (hc.mul (continuous_star.comp hc)))
 
-/-- The multiplicative domain of a unital `2`-positive map is everything exactly when the map is
+/-- The multiplicative domain of a unital $`2`-positive map is everything exactly when the map is
 multiplicative. -/
 theorem IsNPositive.multiplicativeDomain_eq_top_iff :
     hφ.multiplicativeDomain h1 = ⊤ ↔ ∀ a b, φ (a * b) = φ a * φ b := by
@@ -200,7 +215,7 @@ theorem IsNPositive.multiplicativeDomain_eq_top_iff :
   rw [hφ.mem_multiplicativeDomain_iff_forall_map_mul]
   exact fun b => ⟨h a b, h b a⟩
 
-/-- The restriction of a unital `2`-positive map to its multiplicative domain, as a unital star
+/-- The restriction of a unital $`2`-positive map to its multiplicative domain, as a unital star
 homomorphism. -/
 def IsNPositive.multiplicativeDomainHom : hφ.multiplicativeDomain h1 →⋆ₐ[ℂ] B where
   toFun a := φ a
@@ -223,7 +238,7 @@ namespace TauCeti
 variable {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {φ : A →ₗ[ℂ] A} {S : StarSubalgebra ℂ A}
 
-/-- A star subalgebra fixed pointwise by a unital `2`-positive map lies in its multiplicative
+/-- A star subalgebra fixed pointwise by a unital $`2`-positive map lies in its multiplicative
 domain. -/
 theorem IsNPositive.le_multiplicativeDomain_of_forall_map_eq (hφ : IsNPositive 2 φ)
     (h1 : φ 1 = 1) (hS : ∀ s ∈ S, φ s = s) :
@@ -233,14 +248,14 @@ theorem IsNPositive.le_multiplicativeDomain_of_forall_map_eq (hφ : IsNPositive 
     hS _ (S.mul_mem hs hs')]
   exact ⟨rfl, rfl⟩
 
-/-- A unital `2`-positive map fixing a star subalgebra pointwise is a left module map over it. -/
+/-- A unital $`2`-positive map fixing a star subalgebra pointwise is a left module map over it. -/
 theorem IsNPositive.map_mul_left_of_forall_map_eq (hφ : IsNPositive 2 φ) (h1 : φ 1 = 1)
     (hS : ∀ s ∈ S, φ s = s) {s : A} (hs : s ∈ S)
     (a : A) : φ (s * a) = s * φ a := by
   rw [hφ.map_mul_of_mem_multiplicativeDomain_left h1
     (hφ.le_multiplicativeDomain_of_forall_map_eq h1 hS hs), hS s hs]
 
-/-- A unital `2`-positive map fixing a star subalgebra pointwise is a right module map over it. -/
+/-- A unital $`2`-positive map fixing a star subalgebra pointwise is a right module map over it. -/
 theorem IsNPositive.map_mul_right_of_forall_map_eq (hφ : IsNPositive 2 φ) (h1 : φ 1 = 1)
     (hS : ∀ s ∈ S, φ s = s) {s : A} (hs : s ∈ S)
     (a : A) : φ (a * s) = φ a * s := by

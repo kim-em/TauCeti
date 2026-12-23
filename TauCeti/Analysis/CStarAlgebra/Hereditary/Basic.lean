@@ -18,67 +18,79 @@ import TauCeti.Algebra.Star.Polarization
 import TauCeti.Analysis.Normed.Module.CohenFactorization.Bimodule
 import TauCeti.Analysis.Normed.Ring.ApproximateUnit
 import TauCeti.Topology.Algebra.Star.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hereditary C⋆-subalgebras, closed left ideals, and hereditary cones
 
-A `⋆`-subalgebra `B` of a C⋆-algebra `A` is *hereditary* (`TauCeti.IsHereditary`, defined in
-`TauCeti.Order.Hereditary`) if `0 ≤ a ≤ b` and `b ∈ B` imply `a ∈ B`. When `B` is norm-closed,
-order heredity is equivalent to the multiplicative sandwich condition `B * A * B ⊆ B`
-(`NonUnitalStarSubalgebra.isHereditary_iff_mul_mem`; the forward implication requires no closedness
-hypothesis, `TauCeti.IsHereditary.mul_mem`). The forward direction compares `star b * x * b` with
-`‖x‖ • (star b * b)` for positive `x` and polarizes (`TauCeti.star_mul_mul_polarization`); for the
-converse only the diagonal products `star b * x * b` are needed
-(`NonUnitalStarSubalgebra.isHereditary_of_star_mul_mul_mem`).
+A $`\star`-subalgebra $`B` of a C⋆-algebra $`A` is _hereditary_ ({name}`TauCeti.IsHereditary`,
+defined in {module}`TauCeti.Order.Hereditary`) if $`0 \le a \le b` and $`b \in B` imply $`a \in B`.
+When $`B` is norm-closed, order heredity is equivalent to the multiplicative sandwich condition
+$`B \cdot A \cdot B \subseteq B` ({forward}`NonUnitalStarSubalgebra.isHereditary_iff_mul_mem`; the
+forward implication requires no closedness hypothesis, {forward}`TauCeti.IsHereditary.mul_mem`). The
+forward direction compares $`\operatorname{star}(b) \cdot x \cdot b` with
+$`\|x\| \cdot (\operatorname{star}(b) \cdot b)` for positive $`x` and polarizes
+({name}`TauCeti.star_mul_mul_polarization`); for the converse only the diagonal products
+$`\operatorname{star}(b) \cdot x \cdot b` are needed
+({forward}`NonUnitalStarSubalgebra.isHereditary_of_star_mul_mul_mem`).
 
-For any self-adjoint (in particular, positive) element `a : A`, the closure of the algebraic corner
-`{a * x * a | x : A}` is the least closed hereditary `⋆`-subalgebra of `A` containing `a`
-(`TauCeti.CStarAlgebra.hereditarySubalgebra`). For an arbitrary element `a`, the closure of
-`star a * A * a` (`NonUnitalStarSubalgebra.starMulMul`) is still hereditary.
+For any self-adjoint (in particular, positive) element $`a : A`, the closure of the algebraic corner
+$`\{a \cdot x \cdot a \mid x \in A\}` is the least closed hereditary $`\star`-subalgebra of $`A`
+containing $`a` ({forward}`TauCeti.CStarAlgebra.hereditarySubalgebra`). For an arbitrary element
+$`a`, the closure of $`\operatorname{star}(a) \cdot A \cdot a`
+({name}`NonUnitalStarSubalgebra.starMulMul`) is still hereditary.
 
-Closed hereditary `⋆`-subalgebras of `A`, closed complex left ideals of `A`, and closed hereditary
-cones inside the positive cone `A₊` stand in order-preserving bijection:
-* `B ↦ {x : A | star x * x ∈ B}` and `L ↦ L ∩ star ⁻¹' L`
-  (`TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoClosedLeftIdeal`);
-* `B ↦ B ∩ A₊` and `P ↦ {x : A | star x * x ∈ P ∧ x * star x ∈ P}`
-  (`TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoProperCone`).
+Closed hereditary $`\star`-subalgebras of $`A`, closed complex left ideals of $`A`, and closed
+hereditary cones inside the positive cone $`A_+` stand in order-preserving bijection:
+* $`B \mapsto \{x \in A \mid \operatorname{star}(x) \cdot x \in B\}` and
+  $`L \mapsto L \cap \operatorname{star}^{-1}(L)`
+  ({forward}`TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoClosedLeftIdeal`);
+* $`B \mapsto B \cap A_+` and
+  $`P \mapsto \{x \in A \mid \operatorname{star}(x) \cdot x \in P \wedge x \cdot \operatorname{star}(x) \in P\}`
+  ({forward}`TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoProperCone`).
 
-Moreover, by right-module Cohen–Hewitt factorization over an approximate unit of `B`, the left
-ideal `{x : A | star x * x ∈ B}` coincides with the set product `Set.univ * (B : Set A)`
-(`NonUnitalStarSubalgebra.coe_closedLeftIdeal_eq_univ_mul`).
+Moreover, by right-module Cohen–Hewitt factorization over an approximate unit of $`B`, the left
+ideal $`\{x \in A \mid \operatorname{star}(x) \cdot x \in B\}` coincides with the set product
+$`A \cdot B` ({forward}`NonUnitalStarSubalgebra.coe_closedLeftIdeal_eq_univ_mul`).
 
 ## Main declarations
 
-* `TauCeti.IsHereditary.mul_mem` and
-  `NonUnitalStarSubalgebra.isHereditary_iff_mul_mem`: the `B * A * B ⊆ B` sandwich characterization
-  of closed hereditary `⋆`-subalgebras.
-* `TauCeti.IsHereditary.star_mul_mul_mem_of_star_mul_self_mem`: a hereditary `B` contains
-  `star b * x * b` whenever `star b * b ∈ B`.
-* `NonUnitalStarSubalgebra.isHereditary_of_star_mul_mul_mem`: a closed `B` containing every
-  `star b * x * b` with `b ∈ B` is hereditary.
-* `NonUnitalStarSubalgebra.isHereditary_topologicalClosure_starMulMul` and
-  `NonUnitalStarSubalgebra.topologicalClosure_starMulMul_le`: `closure (star a * A * a)` is
-  hereditary and lies in every closed hereditary `⋆`-subalgebra containing `a`.
-* `TauCeti.CStarAlgebra.hereditarySubalgebra`: the closed hereditary `⋆`-subalgebra `closure(aAa)`
-  generated by a self-adjoint element `a`, with `self_mem_hereditarySubalgebra` and universal
-  property `hereditarySubalgebra_le_iff`.
-* `ProperCone.leftIdeal`, `ClosedSubmodule.isHereditary_starSubalgebra`,
-  `ClosedSubmodule.isHereditary_of_mul_mem`, `NonUnitalStarSubalgebra.positiveCone`, and
-  `NonUnitalStarSubalgebra.closedLeftIdeal`: the maps linking hereditary cones, closed complex left
-  ideals (with self-adjoint core `ClosedSubmodule.starSubalgebra`), and closed hereditary
-  `⋆`-subalgebras, packaged as order isomorphisms
-  `TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoClosedLeftIdeal` and
-  `TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoProperCone`.
-* `NonUnitalStarSubalgebra.exists_mul_eq_of_star_mul_self_mem` and
-  `NonUnitalStarSubalgebra.coe_closedLeftIdeal_eq_univ_mul`: Cohen–Hewitt factorization identifying
-  `{x : A | star x * x ∈ B}` with `Set.univ * B`.
+* {forward}`TauCeti.IsHereditary.mul_mem` and
+  {forward}`NonUnitalStarSubalgebra.isHereditary_iff_mul_mem`: the $`B \cdot A \cdot B \subseteq B`
+  sandwich characterization of closed hereditary $`\star`-subalgebras.
+* {forward}`TauCeti.IsHereditary.star_mul_mul_mem_of_star_mul_self_mem`: a hereditary $`B` contains
+  $`\operatorname{star}(b) \cdot x \cdot b` whenever $`\operatorname{star}(b) \cdot b \in B`.
+* {forward}`NonUnitalStarSubalgebra.isHereditary_of_star_mul_mul_mem`: a closed $`B` containing
+  every $`\operatorname{star}(b) \cdot x \cdot b` with $`b \in B` is hereditary.
+* {forward}`NonUnitalStarSubalgebra.isHereditary_topologicalClosure_starMulMul` and
+  {forward}`NonUnitalStarSubalgebra.topologicalClosure_starMulMul_le`:
+  $`\operatorname{closure}(\operatorname{star}(a) \cdot A \cdot a)` is hereditary and lies in every
+  closed hereditary $`\star`-subalgebra containing $`a`.
+* {forward}`TauCeti.CStarAlgebra.hereditarySubalgebra`: the closed hereditary $`\star`-subalgebra
+  $`\operatorname{closure}(aAa)` generated by a self-adjoint element $`a`, with
+  {forward (full := TauCeti.CStarAlgebra.self_mem_hereditarySubalgebra)}`self_mem_hereditarySubalgebra`
+  and universal property
+  {forward (full := TauCeti.CStarAlgebra.hereditarySubalgebra_le_iff)}`hereditarySubalgebra_le_iff`.
+* {forward}`ProperCone.leftIdeal`, {forward}`ClosedSubmodule.isHereditary_starSubalgebra`,
+  {forward}`ClosedSubmodule.isHereditary_of_mul_mem`,
+  {forward}`NonUnitalStarSubalgebra.positiveCone`, and
+  {forward}`NonUnitalStarSubalgebra.closedLeftIdeal`: the maps linking hereditary cones, closed
+  complex left ideals (with self-adjoint core {name}`ClosedSubmodule.starSubalgebra`), and closed
+  hereditary $`\star`-subalgebras, packaged as order isomorphisms
+  {forward}`TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoClosedLeftIdeal` and
+  {forward}`TauCeti.CStarAlgebra.hereditarySubalgebraOrderIsoProperCone`.
+* {forward}`NonUnitalStarSubalgebra.exists_mul_eq_of_star_mul_self_mem` and
+  {forward}`NonUnitalStarSubalgebra.coe_closedLeftIdeal_eq_univ_mul`: Cohen–Hewitt factorization
+  identifying $`\{x \in A \mid \operatorname{star}(x) \cdot x \in B\}` with $`A \cdot B`.
 
 ## References
 
-* B. Blackadar, *Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras*,
+* B. Blackadar, _Operator Algebras: Theory of C⋆-Algebras and von Neumann Algebras_,
   II.5.3.1, II.5.3.2, and II.5.3.7.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, Section 3.2, Theorem 3.2.2.
-* G. K. Pedersen, *C⋆-Algebras and their Automorphism Groups*, Section 1.5.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, Section 3.2, Theorem 3.2.2.
+* G. K. Pedersen, _C⋆-Algebras and their Automorphism Groups_, Section 1.5.
 -/
 
 public section
@@ -92,8 +104,9 @@ section Sandwich
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- A hereditary `⋆`-subalgebra `B` of a C⋆-algebra (not necessarily closed) contains
-`star b * x * b` for every `b` with `star b * b ∈ B` (not necessarily `b ∈ B`) and every `x`. -/
+/-- A hereditary $`\star`-subalgebra {lean}`B` of a C⋆-algebra (not necessarily closed) contains
+{lean}`star b * x * b` for every {lean}`b` with {lean}`star b * b ∈ B` (not necessarily $`b \in B`)
+and every {lean}`x`. -/
 theorem IsHereditary.star_mul_mul_mem_of_star_mul_self_mem {B : NonUnitalStarSubalgebra ℂ A}
     (hB : IsHereditary B) {b : A} (hbb : star b * b ∈ B) (x : A) : star b * x * b ∈ B := by
   obtain ⟨y, hy, -, rfl⟩ := CStarAlgebra.exists_sum_four_nonneg x
@@ -107,14 +120,14 @@ theorem IsHereditary.star_mul_mul_mem_of_star_mul_self_mem {B : NonUnitalStarSub
   simp only [Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc]
   exact sum_mem fun i _ ↦ SMulMemClass.smul_mem _ (key i)
 
-/-- A hereditary `⋆`-subalgebra of a C⋆-algebra (not necessarily closed) contains `star b * x * b`
-for every `b` in it and every `x`. -/
+/-- A hereditary $`\star`-subalgebra of a C⋆-algebra (not necessarily closed) contains
+{lean}`star b * x * b` for every {lean}`b` in it and every {lean}`x`. -/
 theorem IsHereditary.star_mul_mul_mem {B : NonUnitalStarSubalgebra ℂ A} (hB : IsHereditary B)
     {b : A} (hb : b ∈ B) (x : A) : star b * x * b ∈ B :=
   hB.star_mul_mul_mem_of_star_mul_self_mem (mul_mem (star_mem hb) hb) x
 
-/-- Every hereditary `⋆`-subalgebra `B` of a C⋆-algebra satisfies `B * A * B ⊆ B`, without any
-closedness hypothesis on `B`. -/
+/-- Every hereditary $`\star`-subalgebra {lean}`B` of a C⋆-algebra satisfies
+$`B \cdot A \cdot B \subseteq B`, without any closedness hypothesis on {lean}`B`. -/
 @[grind ←]
 theorem IsHereditary.mul_mem {B : NonUnitalStarSubalgebra ℂ A} (hB : IsHereditary B)
     {b₁ : A} (hb₁ : b₁ ∈ B) (a : A) {b₂ : A} (hb₂ : b₂ ∈ B) :
@@ -144,9 +157,10 @@ section Hereditary
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- A closed `⋆`-subalgebra `B` containing `star b * x * b` for every `b ∈ B` and every `x` is
-hereditary. Only this diagonal case of `B * A * B ⊆ B` is needed, since the approximate unit of `B`
-is self-adjoint. -/
+/-- A closed $`\star`-subalgebra {lean}`B` containing $`\operatorname{star}(b) \cdot x \cdot b` for
+every $`b \in B` and every $`x` is hereditary. Only this diagonal case of
+$`B \cdot A \cdot B \subseteq B` is needed, since the approximate unit of {lean}`B` is self-adjoint.
+-/
 theorem isHereditary_of_star_mul_mul_mem (B : NonUnitalStarSubalgebra ℂ A)
     [hBc : IsClosed (B : Set A)] (h : ∀ b ∈ B, ∀ x : A, star b * x * b ∈ B) : IsHereditary B := by
   rw [isHereditary_def]
@@ -166,20 +180,22 @@ theorem isHereditary_of_star_mul_mul_mem (B : NonUnitalStarSubalgebra ℂ A)
       simpa only [he.2.star_eq, SetLike.mem_coe] using h e he.1 (star y * y))
     (isBoundedUnder_of_eventually_le hnorm) hr hl'
 
-/-- A closed `⋆`-subalgebra `B` satisfying `B * A * B ⊆ B` is hereditary. -/
+/-- A closed $`\star`-subalgebra {lean}`B` satisfying $`B \cdot A \cdot B \subseteq B` is
+hereditary. -/
 theorem isHereditary_of_mul_mem (B : NonUnitalStarSubalgebra ℂ A) [IsClosed (B : Set A)]
     (hmul : ∀ b₁ ∈ B, ∀ a : A, ∀ b₂ ∈ B, b₁ * a * b₂ ∈ B) :
     IsHereditary B :=
   B.isHereditary_of_star_mul_mul_mem fun _ hb x ↦ hmul _ (star_mem hb) x _ hb
 
-/-- **Sandwich characterization of hereditary C⋆-subalgebras** (Blackadar II.5.3.2): a closed
-`⋆`-subalgebra `B ⊆ A` is hereditary if and only if `B * A * B ⊆ B`. -/
+/-- *Sandwich characterization of hereditary C⋆-subalgebras* (Blackadar II.5.3.2): a closed
+$`\star`-subalgebra $`B \subseteq A` is hereditary if and only if $`B \cdot A \cdot B \subseteq B`.
+-/
 theorem isHereditary_iff_mul_mem (B : NonUnitalStarSubalgebra ℂ A) [IsClosed (B : Set A)] :
     IsHereditary B ↔ ∀ b₁ ∈ B, ∀ a : A, ∀ b₂ ∈ B, b₁ * a * b₂ ∈ B :=
   ⟨fun h _ hb₁ a _ hb₂ => h.mul_mem hb₁ a hb₂, B.isHereditary_of_mul_mem⟩
 
-/-- For any `a`, not necessarily self-adjoint, the closure of the `⋆`-subalgebra
-`star a * A * a` is hereditary. -/
+/-- For any {lean}`a`, not necessarily self-adjoint, the closure of the $`\star`-subalgebra
+$`\operatorname{star}(a) \cdot A \cdot a` is hereditary. -/
 theorem isHereditary_topologicalClosure_starMulMul (a : A) :
     IsHereditary (starMulMul (R := ℂ) a).topologicalClosure := by
   have := isClosed_topologicalClosure (starMulMul (R := ℂ) a)
@@ -189,7 +205,8 @@ theorem isHereditary_topologicalClosure_starMulMul (a : A) :
   rintro _ ⟨y, rfl⟩
   exact ⟨star y * a * x * star a * y, by simp only [star_mul, star_star]; noncomm_ring⟩
 
-/-- A closed hereditary `⋆`-subalgebra containing `a` contains the closure of `star a * A * a`. -/
+/-- A closed hereditary $`\star`-subalgebra containing {lean}`a` contains the closure of
+$`\operatorname{star}(a) \cdot A \cdot a`. -/
 theorem topologicalClosure_starMulMul_le {B : NonUnitalStarSubalgebra ℂ A}
     [hBc : IsClosed (B : Set A)] (hB : IsHereditary B) {a : A} (ha : a ∈ B) :
     (starMulMul (R := ℂ) a).topologicalClosure ≤ B :=
@@ -207,8 +224,8 @@ section Generated
 
 variable {A : Type*} [NonUnitalCStarAlgebra A]
 
-/-- The algebraic corner `{a * x * a | x : A}` associated to a self-adjoint element `a`, bundled as
-a nonunital `⋆`-subalgebra before taking norm closure. -/
+/-- The algebraic corner {lean}`{a * x * a | x : A}` associated to a self-adjoint element {lean}`a`,
+bundled as a nonunital $`\star`-subalgebra before taking norm closure. -/
 private def cornerSubalgebra (a : A) (ha : IsSelfAdjoint a) : NonUnitalStarSubalgebra ℂ A where
   carrier := Set.range fun x : A => a * x * a
   mul_mem' := by
@@ -225,8 +242,8 @@ private def cornerSubalgebra (a : A) (ha : IsSelfAdjoint a) : NonUnitalStarSubal
     rintro _ ⟨x, rfl⟩
     exact ⟨star x, by simp only [star_mul, ha.star_eq, mul_assoc]⟩
 
-/-- The closed hereditary `⋆`-subalgebra `closure {a * x * a | x : A}` generated by a self-adjoint
-(in particular, positive) element `a` of a C⋆-algebra `A`. -/
+/-- The closed hereditary $`\star`-subalgebra {lean}`closure {a * x * a | x : A}` generated by a
+self-adjoint (in particular, positive) element {lean}`a` of a C⋆-algebra {lean}`A`. -/
 def hereditarySubalgebra (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
     NonUnitalStarSubalgebra ℂ A :=
   (cornerSubalgebra a ha).topologicalClosure
@@ -250,8 +267,8 @@ theorem mul_self_mem_hereditarySubalgebra (a x : A) (ha : IsSelfAdjoint a := by 
     a * x * a ∈ hereditarySubalgebra a ha :=
   mem_hereditarySubalgebra.mpr (subset_closure ⟨x, rfl⟩)
 
-/-- Every self-adjoint element `a` belongs to the hereditary C⋆-subalgebra `closure(aAa)` that it
-generates. -/
+/-- Every self-adjoint element {lean}`a` belongs to the hereditary C⋆-subalgebra
+$`\operatorname{closure}(aAa)` that it generates. -/
 @[simp, grind .]
 theorem self_mem_hereditarySubalgebra (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
     a ∈ hereditarySubalgebra a ha := by
@@ -324,7 +341,7 @@ theorem hereditarySubalgebra_one {A : Type*} [CStarAlgebra A] :
 
 variable [PartialOrder A] [StarOrderedRing A]
 
-/-- The closed subalgebra `hereditarySubalgebra a` is hereditary. -/
+/-- The closed subalgebra {lean}`hereditarySubalgebra a` is hereditary. -/
 @[simp]
 theorem isHereditary_hereditarySubalgebra (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
     IsHereditary (hereditarySubalgebra a ha) := by
@@ -335,8 +352,8 @@ theorem isHereditary_hereditarySubalgebra (a : A) (ha : IsSelfAdjoint a := by cf
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
   exact ⟨x * a * z * a * y, by simp only [mul_assoc]⟩
 
-/-- **Universal property of `hereditarySubalgebra`**: for any closed hereditary `⋆`-subalgebra `B`,
-`hereditarySubalgebra a ≤ B` if and only if `a ∈ B`. -/
+/-- *Universal property of {name}`hereditarySubalgebra`*: for any closed hereditary
+$`\star`-subalgebra {lean}`B`, {lean}`hereditarySubalgebra a ≤ B` if and only if $`a \in B`. -/
 @[simp, grind =]
 theorem hereditarySubalgebra_le_iff {a : A} {ha : IsSelfAdjoint a}
     {B : NonUnitalStarSubalgebra ℂ A} [hB_closed : IsClosed (B : Set A)] (hB : IsHereditary B) :
@@ -361,8 +378,8 @@ section CStarAlgebra
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- The closed complex left ideal `{x : A | star x * x ∈ P}` attached to a closed hereditary cone
-`P` in a C⋆-algebra `A`. -/
+/-- The closed complex left ideal {lean}`{x : A | star x * x ∈ P}` attached to a closed hereditary
+cone {lean}`P` in a C⋆-algebra {lean}`A`. -/
 def leftIdeal (P : ProperCone ℝ A) (hP : IsHereditary P) : ClosedSubmodule ℂ A where
   carrier := {x : A | star x * x ∈ P}
   zero_mem' := by simp
@@ -389,7 +406,7 @@ theorem coe_leftIdeal (P : ProperCone ℝ A) (hP : IsHereditary P) :
     (P.leftIdeal hP : Set A) = {x : A | star x * x ∈ P} :=
   (rfl)
 
-/-- `P.leftIdeal hP` absorbs left multiplication by arbitrary elements of `A`. -/
+/-- {lean}`P.leftIdeal hP` absorbs left multiplication by arbitrary elements of {lean}`A`. -/
 theorem mul_mem_leftIdeal (P : ProperCone ℝ A) (hP : IsHereditary P) (a : A) {x : A}
     (hx : x ∈ P.leftIdeal hP) : a * x ∈ P.leftIdeal hP := by
   rw [mem_leftIdeal] at hx ⊢
@@ -401,7 +418,7 @@ theorem mul_mem_leftIdeal (P : ProperCone ℝ A) (hP : IsHereditary P) (a : A) {
       _ = (‖a‖ ^ 2 : ℝ) • (star x * x) := by rw [CStarRing.norm_star_mul_self, sq]
   exact hP.mem_of_le (star_mul_self_nonneg _) hle (P.smul_mem hx (sq_nonneg ‖a‖))
 
-/-- In a closed hereditary subcone `P` of `A₊`, `x ∈ P` implies `x * x ∈ P`. -/
+/-- In a closed hereditary subcone {lean}`P` of $`A_+`, $`x \in P` implies $`x \cdot x \in P`. -/
 theorem mul_self_mem_of_mem (P : ProperCone ℝ A) (hP₀ : P ≤ ProperCone.nonneg ℝ A)
     (hP : IsHereditary P) {x : A} (hx : x ∈ P) : x * x ∈ P := by
   have hx₀ : 0 ≤ x := hP₀ hx
@@ -419,7 +436,7 @@ theorem mul_self_mem_of_mem (P : ProperCone ℝ A) (hP₀ : P ≤ ProperCone.non
     simpa only [hx₀.isSelfAdjoint.star_eq] using star_mul_self_nonneg x
   exact hP.mem_of_le hsq₀ hle (P.smul_mem hx (norm_nonneg x))
 
-/-- In a closed hereditary cone `P`, if `0 ≤ x` and `x * x ∈ P`, then `x ∈ P`. -/
+/-- In a closed hereditary cone {lean}`P`, if $`0 \le x` and $`x \cdot x \in P`, then $`x \in P`. -/
 theorem mem_of_mul_self_mem (P : ProperCone ℝ A) (hP : IsHereditary P) {x : A}
     (hx₀ : 0 ≤ x) (hx : x * x ∈ P) : x ∈ P := by
   -- Truncate from below by `max 0 (t - 1/(n+1)) ≤ (4 / (n+1))⁻¹ * t ^ 2`.
@@ -463,7 +480,8 @@ theorem mem_of_mul_self_mem (P : ProperCone ℝ A) (hP : IsHereditary P) {x : A}
       (Eventually.of_forall fun n => (hF_cont n).continuousOn) (Eventually.of_forall hF0)
   exact P.isClosed.mem_of_tendsto hlim (Eventually.of_forall hF_mem)
 
-/-- For a closed hereditary subcone `P` of `A₊` and `0 ≤ x`, `x * x ∈ P` if and only if `x ∈ P`. -/
+/-- For a closed hereditary subcone {lean}`P` of $`A_+` and $`0 \le x`, $`x \cdot x \in P` if and
+only if $`x \in P`. -/
 theorem mul_self_mem_iff (P : ProperCone ℝ A) (hP₀ : P ≤ ProperCone.nonneg ℝ A)
     (hP : IsHereditary P) {x : A} (hx₀ : 0 ≤ x) :
     x * x ∈ P ↔ x ∈ P :=
@@ -479,7 +497,8 @@ open TauCeti
 
 section CStarAlgebra
 
-/-- For any closed complex left ideal `L` of a C⋆-algebra `A`, `star x * x ∈ L` implies `x ∈ L`. -/
+/-- For any closed complex left ideal {lean}`L` of a C⋆-algebra {lean}`A`, {lean}`star x * x ∈ L`
+implies $`x \in L`. -/
 theorem mem_of_star_mul_self_mem {A : Type*} [NonUnitalCStarAlgebra A]
     (L : ClosedSubmodule ℂ A) (hL : ∀ a : A, ∀ x ∈ L, a * x ∈ L) {x : A}
     (hx : star x * x ∈ L) : x ∈ L := by
@@ -496,8 +515,8 @@ theorem mem_of_star_mul_self_mem {A : Type*} [NonUnitalCStarAlgebra A]
   refine L.isClosed.mem_of_tendsto (hl.tendsto_mul_of_star_mul_self_mem hmem) ?_
   exact Eventually.of_forall fun e => hL x (e : A) (L.mem_starSubalgebra.mp e.property).1
 
-/-- For any closed complex left ideal `L` of a C⋆-algebra `A`, `star x * x ∈ L` if and only if
-`x ∈ L`. -/
+/-- For any closed complex left ideal {lean}`L` of a C⋆-algebra {lean}`A`, {lean}`star x * x ∈ L` if
+and only if $`x \in L`. -/
 theorem star_mul_self_mem_iff {A : Type*} [NonUnitalCStarAlgebra A]
     (L : ClosedSubmodule ℂ A) (hL : ∀ a : A, ∀ x ∈ L, a * x ∈ L) {x : A} :
     star x * x ∈ L ↔ x ∈ L :=
@@ -505,7 +524,8 @@ theorem star_mul_self_mem_iff {A : Type*} [NonUnitalCStarAlgebra A]
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- For any closed complex left ideal `L`, its self-adjoint core `L ∩ L⋆` is hereditary. -/
+/-- For any closed complex left ideal {lean}`L`, its self-adjoint core $`L \cap L^\star` is
+hereditary. -/
 @[simp]
 theorem isHereditary_starSubalgebra (L : ClosedSubmodule ℂ A) (hL : ∀ a : A, ∀ x ∈ L, a * x ∈ L) :
     IsHereditary (L.starSubalgebra hL) := by
@@ -533,7 +553,8 @@ section Correspondences
 
 variable {A : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- The closed cone `B₊ = {x ∈ B | 0 ≤ x}` of positive elements in a closed `⋆`-subalgebra `B`. -/
+/-- The closed cone $`B_+ = \{x \in B \mid 0 \le x\}` of positive elements in a closed
+$`\star`-subalgebra {lean}`B`. -/
 def positiveCone (B : NonUnitalStarSubalgebra ℂ A) [hB : IsClosed (B : Set A)] :
     ProperCone ℝ A where
   carrier := {x : A | x ∈ B ∧ 0 ≤ x}
@@ -570,8 +591,8 @@ theorem isHereditary_positiveCone_iff {B : NonUnitalStarSubalgebra ℂ A} [IsClo
   ⟨fun h => isHereditary_def.mpr fun _ _ ha hab hb => (h.mem_of_le ha hab ⟨hb, ha.trans hab⟩).1,
     B.isHereditary_positiveCone⟩
 
-/-- The closed complex left ideal `{x : A | star x * x ∈ B}` attached to a closed hereditary
-`⋆`-subalgebra `B`. -/
+/-- The closed complex left ideal {lean}`{x : A | star x * x ∈ B}` attached to a closed hereditary
+$`\star`-subalgebra {lean}`B`. -/
 def closedLeftIdeal (B : NonUnitalStarSubalgebra ℂ A) [IsClosed (B : Set A)]
     (hB : IsHereditary B) : ClosedSubmodule ℂ A :=
   B.positiveCone.leftIdeal (B.isHereditary_positiveCone hB)
@@ -594,10 +615,10 @@ theorem mul_mem_closedLeftIdeal (B : NonUnitalStarSubalgebra ℂ A) [IsClosed (B
     a * x ∈ B.closedLeftIdeal hB :=
   B.positiveCone.mul_mem_leftIdeal (B.isHereditary_positiveCone hB) a hx
 
-/-- **Cohen–Hewitt factorization for `star x * x ∈ B`** (Blackadar II.5.3.7): for any closed
-`⋆`-subalgebra `B ⊆ A` (without assuming `B` hereditary) and any `x : A` with `star x * x ∈ B`,
-`x` factors as `x = y * b` with `b ∈ B`, `‖b‖ ≤ 1`, and `y` in `closure (x · B)` within `ε` of
-`x`. -/
+/-- *Cohen–Hewitt factorization for {lean}`star x * x ∈ B`* (Blackadar II.5.3.7): for any closed
+$`\star`-subalgebra $`B \subseteq A` (without assuming {lean}`B` hereditary) and any $`x : A` with
+{lean}`star x * x ∈ B`, {lean}`x` factors as $`x = y \cdot b` with $`b \in B`, $`\|b\| \le 1`, and
+$`y` in $`\operatorname{closure}(x \cdot B)` within {lean}`ε` of {lean}`x`. -/
 theorem exists_mul_eq_of_star_mul_self_mem (B : NonUnitalStarSubalgebra ℂ A)
     [IsClosed (B : Set A)] {x : A} (hx : star x * x ∈ B) {ε : ℝ} (hε : 0 < ε) :
     ∃ b ∈ B, ∃ y : A,
@@ -624,9 +645,9 @@ theorem exists_mul_eq_of_star_mul_self_mem (B : NonUnitalStarSubalgebra ℂ A)
       hl.eventually_norm hl.tendsto_mul_left hx_mem hε
   exact ⟨b, b.property, y, hb_norm, hy_mem, hy_dist, hfac⟩
 
-/-- **Left-ideal factorization for hereditary C⋆-subalgebras** (Blackadar II.5.3.7): for a closed
-hereditary `⋆`-subalgebra `B ⊆ A`, the closed left ideal `{x : A | star x * x ∈ B}` equals the
-product set `Set.univ * (B : Set A)`. -/
+/-- *Left-ideal factorization for hereditary C⋆-subalgebras* (Blackadar II.5.3.7): for a closed
+hereditary $`\star`-subalgebra $`B \subseteq A`, the closed left ideal
+{lean}`{x : A | star x * x ∈ B}` equals the product set {lean}`Set.univ * (B : Set A)`. -/
 theorem coe_closedLeftIdeal_eq_univ_mul (B : NonUnitalStarSubalgebra ℂ A)
     [IsClosed (B : Set A)] (hB : IsHereditary B) :
     (B.closedLeftIdeal hB : Set A) = Set.univ * (B : Set A) := by
@@ -689,9 +710,10 @@ section OrderIsos
 
 variable (A : Type*) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 
-/-- **Blackadar II.5.3.2 (left-ideal correspondence)**: order isomorphism between closed hereditary
-`⋆`-subalgebras `B` of `A` and closed complex left ideals `L` of `A`, given by
-`B ↦ {x : A | star x * x ∈ B}` and `L ↦ L ∩ star ⁻¹' L`. -/
+/-- *Blackadar II.5.3.2 (left-ideal correspondence)*: order isomorphism between closed hereditary
+$`\star`-subalgebras $`B` of {lean}`A` and closed complex left ideals $`L` of {lean}`A`, given by
+$`B \mapsto \{x \in A \mid \operatorname{star}(x) \cdot x \in B\}` and
+$`L \mapsto L \cap \operatorname{star}^{-1}(L)`. -/
 def hereditarySubalgebraOrderIsoClosedLeftIdeal :
     {B : NonUnitalStarSubalgebra ℂ A // IsClosed (B : Set A) ∧ IsHereditary B} ≃o
       {L : ClosedSubmodule ℂ A // ∀ a : A, ∀ x ∈ L, a * x ∈ L} :=
@@ -741,9 +763,11 @@ theorem coe_hereditarySubalgebraOrderIsoClosedLeftIdeal_symm_apply
       L.val.starSubalgebra L.property :=
   (rfl)
 
-/-- **Blackadar II.5.3.2 (cone correspondence)**: order isomorphism between closed hereditary
-`⋆`-subalgebras `B` of `A` and closed hereditary cones `P` in `A₊`, given by `B ↦ B ∩ A₊` and
-`P ↦ {x : A | star x * x ∈ P ∧ x * star x ∈ P}`. -/
+/-- *Blackadar II.5.3.2 (cone correspondence)*: order isomorphism between closed hereditary
+$`\star`-subalgebras $`B` of {lean}`A` and closed hereditary cones $`P` in $`A_+`, given by
+$`B \mapsto B \cap A_+` and
+$`P \mapsto \{x \in A \mid \operatorname{star}(x) \cdot x \in P \wedge x \cdot \operatorname{star}(x) \in P\}`.
+-/
 noncomputable def hereditarySubalgebraOrderIsoProperCone :
     {B : NonUnitalStarSubalgebra ℂ A // IsClosed (B : Set A) ∧ IsHereditary B} ≃o
       {P : ProperCone ℝ A // P ≤ ProperCone.nonneg ℝ A ∧ IsHereditary P} :=

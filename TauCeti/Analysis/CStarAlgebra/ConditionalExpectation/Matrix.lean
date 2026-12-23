@@ -13,26 +13,31 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Ba
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The trace-orthogonal conditional expectation onto a subalgebra of `M_n(ℂ)`
+# The trace-orthogonal conditional expectation onto a subalgebra of $`M_n(\mathbb{C})`
 
-For a unital injective star homomorphism `π : A →⋆ₐ[ℂ] M_n(ℂ)` we construct a C⋆-conditional
-expectation `M_n(ℂ) → A` onto `π`: the orthogonal projection onto the range of `π` for the
-Frobenius (Hilbert–Schmidt) inner product `⟪x, y⟫ = tr(x⋆ y)` of
-`Matrix.frobeniusInnerProductSpace`, read back in `A`
-(`StarAlgHom.cstarMatrixConditionalExpectation`). The expectation of `x` is the unique `a` with
-`⟪π c, π a⟫ = ⟪π c, x⟫` for all `c`
-(`StarAlgHom.cstarMatrixConditionalExpectation_eq_iff`).
+For a unital injective star $`\mathbb{C}`-algebra homomorphism $`\pi : A \to M_n(\mathbb{C})` we
+construct a C⋆-conditional
+expectation $`M_n(\mathbb{C}) \to A` onto $`\pi`: the orthogonal projection onto the range of $`\pi`
+for the Frobenius (Hilbert–Schmidt) inner product
+$`\langle x, y\rangle = \operatorname{tr}(x^\star y)` of {name}`Matrix.frobeniusInnerProductSpace`,
+read back in $`A` ({forward}`StarAlgHom.cstarMatrixConditionalExpectation`). The expectation of $`x`
+is the unique $`a` with $`\langle \pi(c), \pi(a)\rangle = \langle \pi(c), x\rangle` for all $`c`
+({forward}`StarAlgHom.cstarMatrixConditionalExpectation_eq_iff`).
 
-Multiplying by `m` on the left or on the right is adjoint to multiplying by `mᴴ` on the same side
-(`Matrix.frobenius_inner_conjTranspose_mul_left`,
-`Matrix.frobenius_inner_mul_conjTranspose_left`), so the projection onto a star subalgebra is a
-bimodule map over it. It commutes with the star operation. It is positive: if `x ≥ 0` and `a` is
-its expectation, the negative part `a⁻` satisfies `⟪a⁻, x⟫ = ⟪a⁻, a⟫ = -‖a⁻‖²`, while the left side
-is a squared Frobenius norm, so `a⁻ = 0`.
+Multiplying by $`m` on the left or on the right is adjoint to multiplying by $`m^H` on the same side
+({name}`Matrix.frobenius_inner_conjTranspose_mul_left`,
+{name}`Matrix.frobenius_inner_mul_conjTranspose_left`), so the projection onto a star subalgebra is
+a bimodule map over it. It commutes with the star operation. It is positive: if $`x \ge 0` and $`a`
+is its expectation, the negative part $`a^-` satisfies
+$`\langle a^-, x\rangle = \langle a^-, a\rangle = -\|a^-\|^2`, while the left side is a squared
+Frobenius norm, so $`a^- = 0`.
 
-The expectation is a completely positive contraction retracting `π`, which makes a
+The expectation is a completely positive contraction retracting $`\pi`, which makes a
 finite-dimensional unital C⋆-algebra embedded in a matrix algebra nuclear.
 -/
 
@@ -48,7 +53,7 @@ open CStarMatrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {A : Type*} [CStarAlgebra A]
 
-/-- `π` read as a star algebra homomorphism into ordinary matrices. -/
+/-- {lean}`π` read as a star algebra homomorphism into ordinary matrices. -/
 private def toMatrix (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ) : A →⋆ₐ[ℂ] Matrix n n ℂ :=
   (ofMatrixStarAlgEquiv (n := n) (A := ℂ)).symm.toStarAlgHom.comp π
 
@@ -60,28 +65,28 @@ private theorem injective_toMatrix {π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ}
     (hπ : Function.Injective π) : Function.Injective (toMatrix π) := fun _ _ h ↦
   hπ <| ofMatrix.symm.injective h
 
-/-- Multiplying the right argument by `π b` on the left is adjoint to multiplying the left
-argument by `π (star b)` on the left. -/
+/-- Multiplying the right argument by {lean}`π b` on the left is adjoint to multiplying the left
+argument by {lean}`π (star b)` on the left. -/
 private theorem inner_toMatrix_mul_left (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ) (b c : A)
     (X : Matrix n n ℂ) : ⟪toMatrix π c, toMatrix π b * X⟫_ℂ = ⟪toMatrix π (star b * c), X⟫_ℂ := by
   rw [map_mul, map_star, Matrix.star_eq_conjTranspose,
     Matrix.frobenius_inner_conjTranspose_mul_left]
 
-/-- The Frobenius inner product of two images of `π` only depends on their product:
-`⟪π c, π b⟫ = ⟪π (star b * c), 1⟫`. -/
+/-- The Frobenius inner product of two images of {lean}`π` only depends on their product:
+$`\langle \pi(c), \pi(b)\rangle = \langle \pi(\operatorname{star}(b) * c), 1\rangle`. -/
 private theorem inner_toMatrix (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ) (b c : A) :
     ⟪toMatrix π c, toMatrix π b⟫_ℂ = ⟪toMatrix π (star b * c), 1⟫_ℂ := by
   rw [← inner_toMatrix_mul_left, mul_one]
 
-/-- Multiplying the right argument by `π b` on the right is adjoint to multiplying the left
-argument by `π (star b)` on the right. -/
+/-- Multiplying the right argument by {lean}`π b` on the right is adjoint to multiplying the left
+argument by {lean}`π (star b)` on the right. -/
 private theorem inner_toMatrix_mul_right (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ) (b c : A)
     (X : Matrix n n ℂ) : ⟪toMatrix π c, X * toMatrix π b⟫_ℂ = ⟪toMatrix π (c * star b), X⟫_ℂ := by
   rw [map_mul, map_star, Matrix.star_eq_conjTranspose,
     Matrix.frobenius_inner_mul_conjTranspose_left]
 
-/-- The underlying linear map of the trace-orthogonal expectation: project onto the range of `π`
-in ordinary matrices and read the result back in `A`. -/
+/-- The underlying linear map of the trace-orthogonal expectation: project onto the range of
+{lean}`π` in ordinary matrices and read the result back in {lean}`A`. -/
 private def expectationₗ (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ) (hπ : Function.Injective π) :
     CStarMatrix n n ℂ →ₗ[ℂ] A :=
   (LinearEquiv.ofInjective (toMatrix π).toLinearMap (injective_toMatrix hπ)).symm.toLinearMap ∘ₗ
@@ -99,7 +104,7 @@ private theorem toMatrix_expectationₗ (π : A →⋆ₐ[ℂ] CStarMatrix n n �
   exact LinearEquiv.ofInjective_symm_apply (f := (toMatrix π).toLinearMap)
     (h := injective_toMatrix hπ) _
 
-/-- The expectation of `x` is orthogonal to `x` against the range of `π`. -/
+/-- The expectation of {lean}`x` is orthogonal to {lean}`x` against the range of {lean}`π`. -/
 private theorem inner_expectationₗ (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
     (hπ : Function.Injective π) (x : CStarMatrix n n ℂ) (c : A) :
     ⟪toMatrix π c, toMatrix π (expectationₗ π hπ x)⟫_ℂ = ⟪toMatrix π c, ofMatrix.symm x⟫_ℂ := by
@@ -109,8 +114,8 @@ private theorem inner_expectationₗ (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
   rw [inner_sub_left, sub_eq_zero, ← toMatrix_expectationₗ π hπ] at h
   rw [← inner_conj_symm, ← h, inner_conj_symm]
 
-/-- The expectation of `x` is the unique `a` whose image is orthogonal to `x` against the
-range of `π`. -/
+/-- The expectation of {lean}`x` is the unique {lean}`a` whose image is orthogonal to {lean}`x`
+against the range of {lean}`π`. -/
 private theorem expectationₗ_eq (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
     (hπ : Function.Injective π) {x : CStarMatrix n n ℂ} {a : A}
     (h : ∀ c : A, ⟪toMatrix π c, toMatrix π a⟫_ℂ = ⟪toMatrix π c, ofMatrix.symm x⟫_ℂ) :
@@ -151,8 +156,9 @@ private theorem expectationₗ_star (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
 
 variable [PartialOrder A] [StarOrderedRing A]
 
-/-- The image of the negative part `a⁻` of a self-adjoint `a` pairs with the image of `a` to minus
-its squared Frobenius norm, since `a⁻` is orthogonal to the positive part `a⁺`. -/
+/-- The image of the negative part $`a^-` of a self-adjoint {lean}`a` pairs with the image of
+{lean}`a` to minus its squared Frobenius norm, since $`a^-` is orthogonal to the positive part
+$`a^+`. -/
 private theorem inner_toMatrix_negPart (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ) {a : A}
     (ha : IsSelfAdjoint a) :
     ⟪toMatrix π a⁻, toMatrix π a⟫_ℂ = -(‖toMatrix π a⁻‖ : ℂ) ^ 2 := by
@@ -202,10 +208,11 @@ private theorem expectationₚ_apply (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
     expectationₚ π hπ x = expectationₗ π hπ x :=
   (rfl)
 
-/-- **The trace-orthogonal conditional expectation onto a unital subalgebra of `M_n(ℂ)`.** For
-an injective unital star homomorphism `π : A →⋆ₐ[ℂ] M_n(ℂ)`, the orthogonal projection onto the
-range of `π` for the Frobenius inner product `⟪x, y⟫ = tr(x⋆ y)`, read back in `A`, is a
-C⋆-conditional expectation onto `π`. -/
+/-- *The trace-orthogonal conditional expectation onto a unital subalgebra of $`M_n(\mathbb{C})`.*
+For an injective unital star $`\mathbb{C}`-algebra homomorphism $`\pi : A \to M_n(\mathbb{C})`, the
+orthogonal projection onto the range of {lean}`π` for the Frobenius inner product
+$`\langle x, y\rangle = \operatorname{tr}(x^\star y)`, read back in {lean}`A`, is a C⋆-conditional
+expectation onto {lean}`π`. -/
 def cstarMatrixConditionalExpectation (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
     (hπ : Function.Injective π) : TauCeti.CStarConditionalExpectation π where
   toPositiveLinearMap := expectationₚ π hπ
@@ -221,8 +228,9 @@ private theorem cstarMatrixConditionalExpectation_apply (π : A →⋆ₐ[ℂ] C
     π.cstarMatrixConditionalExpectation hπ x = expectationₗ π hπ x :=
   (rfl)
 
-/-- The trace-orthogonal expectation of `x` satisfies `⟪π c, π (E x)⟫ = ⟪π c, x⟫` for all `c`,
-in the Frobenius inner product. -/
+/-- The trace-orthogonal expectation of {lean}`x` satisfies
+$`\langle \pi(c), \pi(E(x))\rangle = \langle \pi(c), x\rangle` for all {lean}`c`, in the Frobenius
+inner product. -/
 theorem inner_cstarMatrixConditionalExpectation (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
     (hπ : Function.Injective π) (x : CStarMatrix n n ℂ) (c : A) :
     ⟪ofMatrix.symm (π c), ofMatrix.symm (π (π.cstarMatrixConditionalExpectation hπ x))⟫_ℂ =
@@ -230,8 +238,9 @@ theorem inner_cstarMatrixConditionalExpectation (π : A →⋆ₐ[ℂ] CStarMatr
   rw [cstarMatrixConditionalExpectation_apply, ← toMatrix_apply, ← toMatrix_apply,
     inner_expectationₗ]
 
-/-- The trace-orthogonal expectation of `x` is the unique `a` with `⟪π c, π a⟫ = ⟪π c, x⟫` for
-all `c`, in the Frobenius inner product. -/
+/-- The trace-orthogonal expectation of {lean}`x` is the unique {lean}`a` with
+$`\langle \pi(c), \pi(a)\rangle = \langle \pi(c), x\rangle` for all $`c`, in the Frobenius inner
+product. -/
 theorem cstarMatrixConditionalExpectation_eq_iff (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
     (hπ : Function.Injective π) {x : CStarMatrix n n ℂ} {a : A} :
     π.cstarMatrixConditionalExpectation hπ x = a ↔
@@ -243,8 +252,8 @@ theorem cstarMatrixConditionalExpectation_eq_iff (π : A →⋆ₐ[ℂ] CStarMat
   · rw [cstarMatrixConditionalExpectation_apply]
     exact expectationₗ_eq π hπ fun c ↦ by rw [toMatrix_apply, toMatrix_apply, h]
 
-/-- Read in ordinary matrices, the trace-orthogonal expectation of `x` is the orthogonal
-projection of `x` onto the range of `π` for the Frobenius inner product. -/
+/-- Read in ordinary matrices, the trace-orthogonal expectation of {lean}`x` is the orthogonal
+projection of {lean}`x` onto the range of {lean}`π` for the Frobenius inner product. -/
 theorem ofMatrix_symm_apply_cstarMatrixConditionalExpectation (π : A →⋆ₐ[ℂ] CStarMatrix n n ℂ)
     (hπ : Function.Injective π) (x : CStarMatrix n n ℂ) :
     ofMatrix.symm (π (π.cstarMatrixConditionalExpectation hπ x)) =

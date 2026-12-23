@@ -11,53 +11,61 @@ import TauCeti.Analysis.CStarAlgebra.Basic
 import TauCeti.Analysis.CStarAlgebra.CauchySchwarz
 import TauCeti.Analysis.CStarAlgebra.Matrix.Compression
 import TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely bounded maps between C⋆-algebras
 
-For a complex-linear map `φ : A → B` between C⋆-algebras and `n : ℕ`, the amplification
-`φₙ : M_n(A) → M_n(B)` applies `φ` entrywise, where `M_n(A) = CStarMatrix (Fin n) (Fin n) A`
-carries its C⋆-norm (the operator norm on the Hilbert `A`-module `Aⁿ`), never an entrywise norm.
-The map `φ` is **completely bounded** when the amplifications are uniformly bounded, and its
-**cb norm** `‖φ‖_cb = sup_n ‖φₙ‖` is the least uniform bound.
+For a complex-linear map $`\varphi : A \to B` between C⋆-algebras and $`n : \mathbb{N}`, the
+amplification $`\varphi_n : M_n(A) \to M_n(B)` applies $`\varphi` entrywise, where
+$`M_n(A) = \operatorname{CStarMatrix}(\operatorname{Fin}(n), \operatorname{Fin}(n), A)` carries its
+C⋆-norm (the operator norm on the Hilbert $`A`-module $`A^n`), never an entrywise norm. The map
+$`\varphi` is *completely bounded* when the amplifications are uniformly bounded, and its *cb norm*
+$`\|\varphi\|_{cb} = \sup_n \|\varphi_n\|` is the least uniform bound.
 
 This file treats C⋆-algebras only, with the operator-space structure they carry through
-`CStarMatrix`; abstract operator spaces are not used.
+{name}`CStarMatrix`; abstract operator spaces are not used.
 
 ## Main declarations
 
-* `LinearMap.IsCompletelyBounded`, `LinearMap.cbNorm`: complete boundedness and the cb norm, with
-  `LinearMap.norm_map_le_cbNorm_mul` (`‖φₙ x‖ ≤ ‖φ‖_cb ‖x‖`, for matrices over any finite index
-  type), `LinearMap.cbNorm_le_iff`, and `LinearMap.norm_apply_le_cbNorm_mul`
-  (`‖φ a‖ ≤ ‖φ‖_cb ‖a‖`, the level-one comparison).
-* `LinearMap.cbNorm_zero`, `LinearMap.cbNorm_add_le`, `LinearMap.cbNorm_smul`,
-  `LinearMap.cbNorm_neg`, `LinearMap.cbNorm_sub_le`, `LinearMap.cbNorm_eq_zero_iff`: the cb norm
-  is a norm on the completely bounded maps.
-* `LinearMap.IsCompletelyBounded.comp`, `LinearMap.cbNorm_comp_le`: composition, and
-  `LinearMap.cbNorm_id`.
-* `NonUnitalStarAlgHom.isCompletelyBounded`, `NonUnitalStarAlgHom.cbNorm_le_one`: star
-  homomorphisms are complete contractions.
-* `CStarMatrix.isCompletelyBounded_transposeₗ`, `CStarMatrix.cbNorm_transposeₗ`: the transpose on
-  `M_n(ℂ)` is completely bounded with cb norm `n`.
-* `ContinuousLinearMap.isCompletelyBounded_toLinearMap`, `ContinuousLinearMap.cbNorm_toLinearMap`:
-  a bounded functional `u : A → ℂ` is completely bounded with `‖u‖_cb = ‖u‖`.
+* {forward}`LinearMap.IsCompletelyBounded`, {forward}`LinearMap.cbNorm`: complete boundedness and
+  the cb norm, with {forward}`LinearMap.norm_map_le_cbNorm_mul`
+  ($`\|\varphi_n(x)\| \le \|\varphi\|_{cb} \|x\|`, for matrices over any finite index type),
+  {forward}`LinearMap.cbNorm_le_iff`, and {forward}`LinearMap.norm_apply_le_cbNorm_mul`
+  ($`\|\varphi(a)\| \le \|\varphi\|_{cb} \|a\|`, the level-one comparison).
+* {forward}`LinearMap.cbNorm_zero`, {forward}`LinearMap.cbNorm_add_le`,
+  {forward}`LinearMap.cbNorm_smul`, {forward}`LinearMap.cbNorm_neg`,
+  {forward}`LinearMap.cbNorm_sub_le`, {forward}`LinearMap.cbNorm_eq_zero_iff`: the cb norm is a norm
+  on the completely bounded maps.
+* {forward}`LinearMap.IsCompletelyBounded.comp`, {forward}`LinearMap.cbNorm_comp_le`: composition,
+  and {forward}`LinearMap.cbNorm_id`.
+* {forward}`NonUnitalStarAlgHom.isCompletelyBounded`, {forward}`NonUnitalStarAlgHom.cbNorm_le_one`:
+  star homomorphisms are complete contractions.
+* {forward}`CStarMatrix.isCompletelyBounded_transposeₗ`, {forward}`CStarMatrix.cbNorm_transposeₗ`:
+  the transpose on $`M_n(\mathbb{C})` is completely bounded with cb norm $`n`.
+* {forward}`ContinuousLinearMap.isCompletelyBounded_toLinearMap`,
+  {forward}`ContinuousLinearMap.cbNorm_toLinearMap`: a bounded functional $`u : A \to \mathbb{C}` is
+  completely bounded with $`\|u\|_{cb} = \|u\|`.
 
 ## Implementation notes
 
-For the transpose on `M_n(ℂ)` with matrix units `E i j`, the upper bound `n` at every level comes
-from writing the transpose as `y ↦ ∑ E i j * y * E i j` and applying
-`Finset.norm_sum_mul_mul_sq_le`. For `n ≥ 1`, the lower bound comes from level `n`: the
-amplification sends the flip unitary `[E l k]_{k l}`, of norm `1`, to `[E k l]_{k l}`, which is
-`n` times a rank-one projection.
+For the transpose on $`M_n(\mathbb{C})` with matrix units $`E_{ij}`, the upper bound $`n` at every
+level comes from writing the transpose as $`y \mapsto \sum E(i, j) \, y \, E(i, j)` and applying
+{name}`Finset.norm_sum_mul_mul_sq_le`. For $`n \ge 1`, the lower bound comes from level $`n`: the
+amplification sends the flip unitary $`[E l k]_{k l}`, of norm $`1`, to $`[E k l]_{k l}`, which is
+$`n` times a rank-one projection.
 
-For a bounded functional `u` and `x ∈ M_k(A)`, the scalar matrix `uₖ(x)` is tested against vectors
-`v, w ∈ ℂᵏ`: `⟪w, v uₖ(x)⟫ = u(∑ i j, (vᵢ wⱼ*) xᵢⱼ)`, and `CStarMatrix.norm_sum_smul_le` bounds
-the compressed element.
+For a bounded functional $`u` and $`x \in M_k(A)`, the scalar matrix $`u_k(x)` is tested against
+vectors $`v, w \in \mathbb{C}^k`:
+$`\langle w, v\, u_k(x) \rangle = u\left(\sum_{i, j} (v_i w_j^*) x_{ij}\right)`, and
+{name}`CStarMatrix.norm_sum_smul_le` bounds the compressed element.
 
 ## References
 
-* V. Paulsen, *Completely Bounded Maps and Operator Algebras*, Chapter 3 and Exercise 3.11.
-* G. Pisier, *Introduction to Operator Space Theory*, §1.2.
+* V. Paulsen, _Completely Bounded Maps and Operator Algebras_, Chapter 3 and Exercise 3.11.
+* G. Pisier, _Introduction to Operator Space Theory_, §1.2.
 -/
 
 public section
@@ -70,15 +78,15 @@ variable {A B C : Type*} [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrdered
   [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B]
   [NonUnitalCStarAlgebra C] [PartialOrder C] [StarOrderedRing C]
 
-/-- A linear map between C⋆-algebras is **completely bounded** when its matrix amplifications
-are uniformly bounded, for the C⋆-norms of `CStarMatrix` rather than an entrywise matrix
+/-- A linear map between C⋆-algebras is *completely bounded* when its matrix amplifications
+are uniformly bounded, for the C⋆-norms of {name}`CStarMatrix` rather than an entrywise matrix
 norm. -/
 def IsCompletelyBounded (φ : A →ₗ[ℂ] B) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ ≤ C * ‖x‖
 
-/-- The **cb norm** `‖φ‖_cb = sup_n ‖φₙ‖` of a linear map between C⋆-algebras: the least
-uniform bound on the norms of its matrix amplifications. It is `0` when `φ` is not completely
-bounded; the results about it assume `IsCompletelyBounded φ` where needed. -/
+/-- The *cb norm* $`\|\varphi\|_{cb} = \sup_n \|\varphi_n\|` of a linear map between C⋆-algebras:
+the least uniform bound on the norms of its matrix amplifications. It is $`0` when {lean}`φ` is not
+completely bounded; the results about it assume {lean}`IsCompletelyBounded φ` where needed. -/
 noncomputable def cbNorm (φ : A →ₗ[ℂ] B) : ℝ :=
   sInf {C | 0 ≤ C ∧ ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ ≤ C * ‖x‖}
 
@@ -92,7 +100,7 @@ theorem cbNorm_def (φ : A →ₗ[ℂ] B) :
       sInf {C | 0 ≤ C ∧ ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ ≤ C * ‖x‖} :=
   (rfl)
 
-/-- The cb norm of a map that is not completely bounded is the junk value `0`. -/
+/-- The cb norm of a map that is not completely bounded is the junk value $`0`. -/
 theorem cbNorm_of_not_isCompletelyBounded {φ : A →ₗ[ℂ] B} (hφ : ¬IsCompletelyBounded φ) :
     cbNorm φ = 0 := by
   rw [cbNorm_def]
@@ -108,7 +116,8 @@ theorem cbNorm_le_of_bound {φ : A →ₗ[ℂ] B} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ ≤ c * ‖x‖) : cbNorm φ ≤ c :=
   csInf_le ⟨0, fun _ h => h.1⟩ ⟨hc, h⟩
 
-/-- The cb norm bounds the amplifications of a completely bounded map at the levels `Fin n`. -/
+/-- The cb norm bounds the amplifications of a completely bounded map at the levels {lean}`Fin n`.
+-/
 private theorem norm_map_le_cbNorm_mul_fin {φ : A →ₗ[ℂ] B} (hφ : IsCompletelyBounded φ) {n : ℕ}
     (x : CStarMatrix (Fin n) (Fin n) A) : ‖x.map φ‖ ≤ cbNorm φ * ‖x‖ := by
   rcases (norm_nonneg x).eq_or_lt with hx | hx
@@ -128,8 +137,8 @@ theorem norm_map_le_cbNorm_mul {φ : A →ₗ[ℂ] B} (hφ : IsCompletelyBounded
     ← StarAlgEquiv.norm_map (CStarMatrix.reindexₐ ℂ A e) x]
   exact norm_map_le_cbNorm_mul_fin hφ _
 
-/-- For a completely bounded map, the cb norm is at most `c ≥ 0` exactly when `c` bounds every
-amplification. -/
+/-- For a completely bounded map, the cb norm is at most $`c \ge 0` exactly when {lean}`c` bounds
+every amplification. -/
 theorem cbNorm_le_iff {φ : A →ₗ[ℂ] B} (hφ : IsCompletelyBounded φ) {c : ℝ} (hc : 0 ≤ c) :
     cbNorm φ ≤ c ↔ ∀ (n : ℕ) (x : CStarMatrix (Fin n) (Fin n) A), ‖x.map φ‖ ≤ c * ‖x‖ :=
   ⟨fun h n x => (norm_map_le_cbNorm_mul hφ x).trans (by gcongr), cbNorm_le_of_bound hc⟩
@@ -141,7 +150,8 @@ theorem isCompletelyBounded_iff_exists_bound {φ : A →ₗ[ℂ] B} :
   refine ⟨fun ⟨C, _, h⟩ => ⟨C, h⟩, fun ⟨C, h⟩ => ⟨max C 0, le_max_right _ _, fun n x => ?_⟩⟩
   exact (h n x).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
 
-/-- The level-one comparison `‖φ a‖ ≤ ‖φ‖_cb ‖a‖` for a completely bounded map. -/
+/-- The level-one comparison $`\|\varphi(a)\| \le \|\varphi\|_{cb} \|a\|` for a completely bounded
+map. -/
 theorem norm_apply_le_cbNorm_mul {φ : A →ₗ[ℂ] B} (hφ : IsCompletelyBounded φ) (a : A) :
     ‖φ a‖ ≤ cbNorm φ * ‖a‖ := by
   rw [← CStarMatrix.norm_map_toOneByOne_linearMap (ι := Fin 1) a φ,
@@ -158,7 +168,7 @@ theorem isCompletelyBounded_zero : IsCompletelyBounded (0 : A →ₗ[ℂ] B) :=
 theorem cbNorm_zero : cbNorm (0 : A →ₗ[ℂ] B) = 0 :=
   le_antisymm (cbNorm_le_of_bound le_rfl fun n x => by simp) (cbNorm_nonneg _)
 
-/-- A completely bounded map has cb norm `0` exactly when it is zero. -/
+/-- A completely bounded map has cb norm $`0` exactly when it is zero. -/
 @[simp, grind =]
 theorem cbNorm_eq_zero_iff {φ : A →ₗ[ℂ] B} (hφ : IsCompletelyBounded φ) :
     cbNorm φ = 0 ↔ φ = 0 := by
@@ -244,11 +254,11 @@ section Comp
 theorem isCompletelyBounded_id : IsCompletelyBounded (LinearMap.id : A →ₗ[ℂ] A) :=
   ⟨1, zero_le_one, fun n x => by simp⟩
 
-/-- The identity map has cb norm at most `1`. -/
+/-- The identity map has cb norm at most $`1`. -/
 theorem cbNorm_id_le_one : cbNorm (LinearMap.id : A →ₗ[ℂ] A) ≤ 1 :=
   cbNorm_le_of_bound zero_le_one fun n x => by simp
 
-/-- The identity map of a nontrivial C⋆-algebra has cb norm `1`. -/
+/-- The identity map of a nontrivial C⋆-algebra has cb norm $`1`. -/
 @[simp, grind =]
 theorem cbNorm_id [Nontrivial A] : cbNorm (LinearMap.id : A →ₗ[ℂ] A) = 1 := by
   refine le_antisymm cbNorm_id_le_one ?_
@@ -306,13 +316,14 @@ section Transpose
 
 variable {m n : Type*} [Fintype m] [Fintype n]
 
-/-- The transpose on `M_n(ℂ)` is `y ↦ ∑ E i j * y * E i j`. -/
+/-- The transpose on $`M_n(\mathbb{C})` is $`y \mapsto \sum E(i, j) \, y \, E(i, j)`. -/
 private theorem transposeₗ_eq_sum [DecidableEq n] (y : CStarMatrix n n ℂ) :
     transposeₗ ℂ y = ∑ p : n × n, matrixUnit p.1 p.2 * y * matrixUnit p.1 p.2 := by
   ext r s
   simp [sum_apply, mul_apply, matrixUnit_apply, Fintype.sum_prod_type, ite_and]
 
-/-- The block-diagonal matrix `diag(E i j, …, E i j)` in `M_m(M_n(ℂ))`. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(E(i, j), \ldots, E(i, j))` in
+$`M_m(M_n(\mathbb{C}))`. -/
 private def blockMatrixUnit (m : Type*) [Fintype m] [DecidableEq m] [DecidableEq n] (i j : n) :
     CStarMatrix m m (CStarMatrix n n ℂ) :=
   ofMatrix (Matrix.scalar m (matrixUnit i j))
@@ -332,7 +343,8 @@ private theorem blockMatrixUnit_apply_apply [DecidableEq m] [DecidableEq n] (i j
   rw [blockMatrixUnit_apply]
   split_ifs <;> simp_all [zero_apply]
 
-/-- The amplification of the transpose is `x ↦ ∑ diag(E i j) * x * diag(E i j)`. -/
+/-- The amplification of the transpose is
+$`x \mapsto \sum \operatorname{diag}(E(i, j)) \, x \, \operatorname{diag}(E(i, j))`. -/
 private theorem map_transposeₗ_eq_sum [DecidableEq m] [DecidableEq n]
     (x : CStarMatrix m m (CStarMatrix n n ℂ)) :
     x.map (transposeₗ ℂ) =
@@ -357,7 +369,7 @@ private theorem sum_star_blockMatrixUnit_mul [DecidableEq m] [DecidableEq n] :
   refine Fintype.sum_equiv (Equiv.prodComm n n) _ _ fun p => ?_
   simp [star_blockMatrixUnit]
 
-/-- Every amplification of the transpose on `M_n(ℂ)` is bounded by `n`. -/
+/-- Every amplification of the transpose on $`M_n(\mathbb{C})` is bounded by {lean}`n`. -/
 theorem norm_map_transposeₗ_le (x : CStarMatrix m m (CStarMatrix n n ℂ)) :
     ‖x.map (transposeₗ ℂ)‖ ≤ Fintype.card n * ‖x‖ := by
   classical
@@ -373,7 +385,7 @@ theorem norm_map_transposeₗ_le (x : CStarMatrix m m (CStarMatrix n n ℂ)) :
   calc _ ≤ (Fintype.card n : ℝ) * ‖x‖ ^ 2 * Fintype.card n := by gcongr
     _ = (Fintype.card n * ‖x‖) ^ 2 := by ring
 
-/-- The flip unitary `[E l k]_{k l}` in `M_n(M_n(ℂ))`. -/
+/-- The flip unitary $`[E l k]_{k l}` in $`M_n(M_n(\mathbb{C}))`. -/
 private def flipMatrix (n : Type*) [DecidableEq n] :
     CStarMatrix n n (CStarMatrix n n ℂ) :=
   ofMatrix (Matrix.of fun k l => matrixUnit l k)
@@ -412,13 +424,13 @@ private theorem norm_map_transposeₗ_flipMatrix [DecidableEq n] [Nonempty n] :
     rw [← CStarRing.norm_star_mul_self, hstar, hsq, norm_smul, Complex.norm_natCast]
   exact mul_right_cancel₀ (norm_ne_zero_iff.mpr hP) hnorm
 
-/-- The transpose on `M_n(ℂ)` is completely bounded. -/
+/-- The transpose on $`M_n(\mathbb{C})` is completely bounded. -/
 @[simp, grind .]
 theorem isCompletelyBounded_transposeₗ (n : Type*) [Fintype n] :
     (transposeₗ ℂ : CStarMatrix n n ℂ →ₗ[ℂ] _).IsCompletelyBounded :=
   ⟨Fintype.card n, by positivity, fun _ x => norm_map_transposeₗ_le x⟩
 
-/-- **The transpose on `M_n(ℂ)` has cb norm `n`.** -/
+/-- *The transpose on $`M_n(\mathbb{C})` has cb norm {lean}`n`.* -/
 @[simp, grind =]
 theorem cbNorm_transposeₗ (n : Type*) [Fintype n] :
     (transposeₗ ℂ : CStarMatrix n n ℂ →ₗ[ℂ] _).cbNorm = Fintype.card n := by
@@ -463,7 +475,7 @@ theorem isCompletelyBounded_toLinearMap (u : A →L[ℂ] ℂ) :
     (u : A →ₗ[ℂ] ℂ).IsCompletelyBounded :=
   ⟨‖u‖, norm_nonneg u, fun _ x => norm_map_le_opNorm_mul u x⟩
 
-/-- **A bounded functional on a C⋆-algebra has cb norm equal to its norm** (Smith's lemma at
+/-- *A bounded functional on a C⋆-algebra has cb norm equal to its norm* (Smith's lemma at
 level one). -/
 theorem cbNorm_toLinearMap (u : A →L[ℂ] ℂ) : (u : A →ₗ[ℂ] ℂ).cbNorm = ‖u‖ :=
   le_antisymm

@@ -9,34 +9,41 @@ public import TauCeti.Analysis.CStarAlgebra.ApproximateUnitaryEquivalence.Multip
 public import TauCeti.Analysis.CStarAlgebra.Hom
 public import Mathlib.Topology.Algebra.Star.Unitary
 
+set_option doc.verso true
+
 /-!
 # Asymptotic unitary equivalence
 
-Two possibly nonunital star homomorphisms `φ ψ : A → B` into a unital C⋆-algebra are
-asymptotically unitarily equivalent when a norm-continuous path `u : [0, ∞) → U(B)` of target
-unitaries satisfies `u t φ(a) u t* → ψ(a)` as `t → ∞`, for every `a`. Nothing is required of
-`u 0`, so conjugation by any fixed unitary, in whatever path component of `U(B)`, is
-asymptotically trivial (`of_unitary`). Requiring `u 0 = 1` would give a different, stronger
-relation, which is not treated here.
+Two possibly nonunital star homomorphisms $`\varphi, \psi : A \to B` into a unital C⋆-algebra
+are asymptotically unitarily equivalent when a norm-continuous path
+$`u : [0, \infty) \to \mathcal{U}(B)` of target unitaries satisfies
+$`u_t\,\varphi(a)\,u_t^\star \to \psi(a)` as $`t \to \infty`, for every $`a`. Nothing is required
+of $`u_0`, so conjugation by any fixed unitary, in whatever path component of
+$`\mathcal{U}(B)`, is asymptotically trivial
+({forward (full := TauCeti.AsymptoticallyUnitarilyEquivalent.of_unitary)}`of_unitary`).
+Requiring $`u_0 = 1` would give a different, stronger relation, which is not treated here.
 
 This file proves that the relation is an equivalence relation, that it implies approximate
-unitary equivalence (`ApproximatelyUnitarilyEquivalent`), and that it is compatible with
-precomposition by any map (in particular restriction to a subalgebra) and with postcomposition
-by a unital map. It is enough to check the convergence on a set whose generated star subalgebra
-is dense (`of_dense_adjoin`).
+unitary equivalence ({name}`TauCeti.ApproximatelyUnitarilyEquivalent`), and that it is compatible
+with precomposition by any map (in particular restriction to a subalgebra) and with
+postcomposition by a unital map. It is enough to check the convergence on a set whose generated
+star subalgebra is dense
+({forward (full := TauCeti.AsymptoticallyUnitarilyEquivalent.of_dense_adjoin)}`of_dense_adjoin`).
 
-For a possibly nonunital target `B`, `MultiplierAsymptoticallyUnitarilyEquivalent` takes the
-path in the unitary group of the multiplier algebra `𝓜(ℂ, B)`, continuous for the norm of
-`𝓜(ℂ, B)`. It is the unital-target relation for the composites with `B → 𝓜(ℂ, B)`; it is an
-equivalence relation, preserved by precomposition and by postcomposition with a nondegenerate
-map, and it implies `MultiplierApproximatelyUnitarilyEquivalent`. For a unital target the two
-versions coincide
-(`multiplierAsymptoticallyUnitarilyEquivalent_iff_asymptoticallyUnitarilyEquivalent`).
+For a possibly nonunital target $`B`,
+{forward (full := TauCeti.MultiplierAsymptoticallyUnitarilyEquivalent)}`MultiplierAsymptoticallyUnitarilyEquivalent`
+takes the path in the unitary group of the multiplier algebra $`\mathcal{M}(\mathbb{C}, B)`,
+continuous for the norm of $`\mathcal{M}(\mathbb{C}, B)`. It is the unital-target relation for
+the composites with $`B \to \mathcal{M}(\mathbb{C}, B)`; it is an equivalence relation, preserved
+by precomposition and by postcomposition with a nondegenerate map, and it implies
+{name}`TauCeti.MultiplierApproximatelyUnitarilyEquivalent`. For a unital target the two versions
+coincide
+({forward (full := TauCeti.multiplierAsymptoticallyUnitarilyEquivalent_iff_asymptoticallyUnitarilyEquivalent)}`multiplierAsymptoticallyUnitarilyEquivalent_iff_asymptoticallyUnitarilyEquivalent`).
 
 This is the asymptotic counterpart of approximate unitary equivalence (Rørdam,
-*Classification of nuclear, simple C*-algebras*, Encyclopaedia Math. Sci. 126, Definition
-1.1.15), with the path indexed by `[0, ∞)` as in Phillips, *A classification theorem for
-nuclear purely infinite simple C*-algebras*, Doc. Math. 5 (2000).
+_Classification of nuclear, simple C\*-algebras_, Encyclopaedia Math. Sci. 126, Definition
+1.1.15), with the path indexed by $`[0, \infty)` as in Phillips, _A classification theorem for
+nuclear purely infinite simple C\*-algebras_, Doc. Math. 5 (2000).
 -/
 
 public section
@@ -50,9 +57,9 @@ section Unital
 
 variable {A B C : Type*} [NonUnitalCStarAlgebra A] [CStarAlgebra B]
 
-/-- Asymptotic unitary equivalence, implemented by a norm-continuous path of unitaries of the
-unital target, indexed by `[0, ∞)`, with no condition at `0`. The source and the two maps need
-not be unital. -/
+/-- Asymptotic unitary equivalence, implemented by a norm-continuous path of unitaries of the unital
+target, indexed by $`[0, \infty)`, with no condition at $`0`. The source and the two maps need not
+be unital. -/
 def AsymptoticallyUnitarilyEquivalent (φ ψ : A →⋆ₙₐ[ℂ] B) : Prop :=
   ∃ u : C(ℝ≥0, unitary B), ∀ a,
     Tendsto (fun t ↦ (u t : B) * φ a * star (u t : B)) atTop (𝓝 (ψ a))
@@ -160,9 +167,9 @@ theorem postcomp [CStarAlgebra C] (h : AsymptoticallyUnitarilyEquivalent φ ψ)
     StarAlgHom.coe_toNonUnitalStarAlgHom, Function.comp_def, map_mul, map_star] using
     ((map_continuous ρ).tendsto (ψ a)).comp (hu a)
 
-/-- Unital postcomposition along a factorization `ρ ∘ ι = κ` carries asymptotic unitary
-equivalence of the composites with `ι` to asymptotic unitary equivalence of the composites
-with `κ`. -/
+/-- Unital postcomposition along a factorization $`\rho \circ \iota = \kappa` carries asymptotic
+unitary equivalence of the composites with {lean}`ι` to asymptotic unitary equivalence of the
+composites with {lean}`κ`. -/
 theorem postcomp_of_comp_eq [CStarAlgebra C] {D : Type*} [NonUnitalCStarAlgebra D]
     {φ ψ : A →⋆ₙₐ[ℂ] D} {ι : D →⋆ₙₐ[ℂ] B} {κ : D →⋆ₙₐ[ℂ] C}
     (h : AsymptoticallyUnitarilyEquivalent (ι.comp φ) (ι.comp ψ)) (ρ : B →⋆ₐ[ℂ] C)
@@ -189,14 +196,16 @@ section Multiplier
 variable {A B C : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
   [NonUnitalCStarAlgebra C]
 
-/-- Asymptotic unitary equivalence implemented by a norm-continuous path `u : [0, ∞) → U(𝓜(ℂ, B))`
-of unitary multipliers: conjugation of `φ` by `u t` converges pointwise to `ψ` as `t → ∞`. It is
-the target-unitary relation for the composites with the inclusion `B → 𝓜(ℂ, B)`. -/
+/-- Asymptotic unitary equivalence implemented by a norm-continuous path
+$`u : [0, \infty) \to U(\mathcal{M}(\mathbb{C}, B))` of unitary multipliers: conjugation of
+{lean}`φ` by $`u(t)` converges pointwise to {lean}`ψ` as $`t \to \infty`. It is the target-unitary
+relation for the composites with the inclusion $`B \to \mathcal{M}(\mathbb{C}, B)`. -/
 def MultiplierAsymptoticallyUnitarilyEquivalent (φ ψ : A →⋆ₙₐ[ℂ] B) : Prop :=
   AsymptoticallyUnitarilyEquivalent ((DoubleCentralizer.coeHom (𝕜 := ℂ)).comp φ)
     ((DoubleCentralizer.coeHom (𝕜 := ℂ)).comp ψ)
 
-/-- The multiplier-unitary relation is the target-unitary relation inside `𝓜(ℂ, B)`. -/
+/-- The multiplier-unitary relation is the target-unitary relation inside
+$`\mathcal{M}(\mathbb{C}, B)`. -/
 theorem multiplierAsymptoticallyUnitarilyEquivalent_iff_coeHom (φ ψ : A →⋆ₙₐ[ℂ] B) :
     MultiplierAsymptoticallyUnitarilyEquivalent φ ψ ↔
       AsymptoticallyUnitarilyEquivalent ((DoubleCentralizer.coeHom (𝕜 := ℂ)).comp φ)
@@ -204,7 +213,7 @@ theorem multiplierAsymptoticallyUnitarilyEquivalent_iff_coeHom (φ ψ : A →⋆
   Iff.rfl
 
 /-- Path characterization of the multiplier-unitary relation, with the conjugates computed
-in `B`. -/
+in {lean}`B`. -/
 theorem multiplierAsymptoticallyUnitarilyEquivalent_iff (φ ψ : A →⋆ₙₐ[ℂ] B) :
     MultiplierAsymptoticallyUnitarilyEquivalent φ ψ ↔
       ∃ u : C(ℝ≥0, unitary 𝓜(ℂ, B)), ∀ a,
@@ -257,8 +266,8 @@ theorem precomp (h : MultiplierAsymptoticallyUnitarilyEquivalent φ ψ) (ρ : C 
     ← NonUnitalStarAlgHom.comp_assoc]
   exact AsymptoticallyUnitarilyEquivalent.precomp h ρ
 
-/-- Postcomposition with a nondegenerate star homomorphism `ρ : B → C` preserves the
-multiplier-unitary relation: the unital extension of `ρ` to the multiplier algebras carries
+/-- Postcomposition with a nondegenerate star homomorphism $`\rho : B \to C` preserves the
+multiplier-unitary relation: the unital extension of {lean}`ρ` to the multiplier algebras carries
 implementing paths to implementing paths. -/
 theorem postcomp (h : MultiplierAsymptoticallyUnitarilyEquivalent φ ψ) (ρ : B →⋆ₙₐ[ℂ] C)
     (hρ : ((DoubleCentralizer.coeHom (𝕜 := ℂ)).comp ρ).IsMultiplierNondegenerate) :
@@ -282,9 +291,9 @@ theorem multiplierApproximatelyUnitarilyEquivalent
 
 end MultiplierAsymptoticallyUnitarilyEquivalent
 
-/-- For a unital target, implementing paths may be taken in `U(B)` or in `U(𝓜(ℂ, B))`: the
-multiplier-unitary relation coincides with the target-unitary relation, since `B` is isomorphic
-to its multiplier algebra. -/
+/-- For a unital target, implementing paths may be taken in $`U(B)` or in
+$`U(\mathcal{M}(\mathbb{C}, B))`: the multiplier-unitary relation coincides with the target-unitary
+relation, since {lean}`B` is isomorphic to its multiplier algebra. -/
 theorem multiplierAsymptoticallyUnitarilyEquivalent_iff_asymptoticallyUnitarilyEquivalent
     {B : Type*} [CStarAlgebra B] {φ ψ : A →⋆ₙₐ[ℂ] B} :
     MultiplierAsymptoticallyUnitarilyEquivalent φ ψ ↔ AsymptoticallyUnitarilyEquivalent φ ψ := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.CStarAlgebra.Action.Equivariant
 
+set_option doc.verso true
+
 /-!
 # Descent of C⋆-actions to quotients
 
@@ -20,7 +22,7 @@ of a C⋆-quotient without choosing an ideal or quotient carrier. It includes no
 algebras. Equivariance out of the quotient can be checked after composing with the quotient map,
 and successive descents agree with descent through the composite.
 
-The conventions follow Dana Williams, *Crossed Products of C*-Algebras*, Chapter 2.
+The conventions follow Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 2.
 -/
 
 public section
@@ -88,7 +90,7 @@ private theorem descendEquiv_map (g : G) (a : A) :
   map_action_eq_of_map_eq α f hker g (Function.surjInv_eq hf (f a))
 
 /-- Descend an action through a surjective ⋆-homomorphism with invariant kernel. Its value on
-`f a` is `f (α g a)`, independently of the representative `a`. -/
+$`f(a)` is $`f(\alpha(g, a))`, independently of the representative $`a`. -/
 def descend : CStarAction G B where
   toMonoidHom :=
     { toFun := descendEquiv α f hf hker

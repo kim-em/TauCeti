@@ -8,16 +8,21 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Matrix.EuclideanCLM
 public import TauCeti.Analysis.CStarAlgebra.Matrix.Trace.Basic
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized trace and 2-norm through Hilbert–Schmidt norms
 
-For an operator `T : ℂᵏ →L[ℂ] K` out of `ℂᵏ = EuclideanSpace ℂ n` into a Hilbert space, the
-matrix of `T† ∘L T` has normalized trace `tr_k(T⋆T) = k⁻¹ ‖T‖²_HS`
-(`CStarMatrix.normalizedTrace_toEuclideanCLM_symm_adjoint_comp_self`), where `‖·‖_HS` is
-`ContinuousLinearMap.hilbertSchmidtNorm`. Consequently the normalized 2-norm of a matrix is
-`k^{-1/2}` times the Hilbert–Schmidt norm of its operator
-(`CStarMatrix.normalizedTwoNorm_toEuclideanCLM_symm`).
+For an operator a continuous $`\mathbb{C}`-linear map $`T` from $`\mathbb{C}^k` to $`K` out of
+$`\mathbb{C}^k = \operatorname{EuclideanSpace}(\mathbb{C}, n)` into a Hilbert space, the matrix of
+$`T^\dagger \circ T` has normalized trace
+$`\operatorname{tr}_k(T^\star T) = k^{-1} \|T\|_{\mathrm{HS}}^2`
+({forward}`CStarMatrix.normalizedTrace_toEuclideanCLM_symm_adjoint_comp_self`), where
+$`\|\cdot\|_{\mathrm{HS}}` is {name}`ContinuousLinearMap.hilbertSchmidtNorm`. Consequently the
+normalized 2-norm of a matrix is $`k^{-1/2}` times the Hilbert–Schmidt norm of its operator
+({forward}`CStarMatrix.normalizedTwoNorm_toEuclideanCLM_symm`).
 -/
 
 public section
@@ -32,7 +37,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
   {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
 
 open ContinuousLinearMap in
-/-- The normalized trace of the matrix of `T† ∘L T` is `k⁻¹ ‖T‖²_HS`. -/
+/-- The normalized trace of the matrix of $`T^\dagger \circ T` is $`k^{-1} \|T\|_{\mathrm{HS}}^2`.
+-/
 theorem normalizedTrace_toEuclideanCLM_symm_adjoint_comp_self
     (T : EuclideanSpace ℂ n →L[ℂ] K) :
     normalizedTrace (toEuclideanCLM.symm (T.adjoint ∘L T)) =
@@ -48,7 +54,7 @@ theorem normalizedTrace_toEuclideanCLM_symm_adjoint_comp_self
     inner_self_eq_norm_sq_to_K]
   simp [OrthonormalBasis.coe_toHilbertBasis, ENNReal.toReal_pow]
 
-/-- The normalized 2-norm of a matrix is `k^{-1/2}` times the Hilbert–Schmidt norm of its
+/-- The normalized 2-norm of a matrix is $`k^{-1/2}` times the Hilbert–Schmidt norm of its
 operator. -/
 theorem normalizedTwoNorm_toEuclideanCLM_symm
     (Z : EuclideanSpace ℂ n →L[ℂ] EuclideanSpace ℂ n) :

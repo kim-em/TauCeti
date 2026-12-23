@@ -17,61 +17,72 @@ import TauCeti.Analysis.CStarAlgebra.CStarMatrix
 import TauCeti.Analysis.CStarAlgebra.Matrix.MatrixUnit
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplicity matrices and realization of `⋆`-homomorphisms of matrix direct sums
+# Multiplicity matrices and realization of $`\star`-homomorphisms of matrix direct sums
 
-Every `⋆`-homomorphism
-`φ : (∀ i : ι, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j : κ, CStarMatrix (m j) (m j) ℂ)`
-between finite direct sums of full complex matrix C⋆-algebras determines a nonnegative-integer
-*multiplicity matrix* `φ.multiplicityMatrix : Matrix κ ι ℕ`, whose `(j, i)` entry records how many
-orthogonal copies of the `i`-th source block `φ` places inside the `j`-th target block.
-Equivalently, when `n i` is nonempty, `φ.multiplicityMatrix j i` is the rank (and the trace) of the
-image in target block `j` of any minimal diagonal projection `Matrix.single p p 1` of source block
-`i`; when `n i` is empty, the source block is zero and the entry vanishes.
+Every non-unital $`\star`-algebra homomorphism (a {name}`NonUnitalStarAlgHom` over $`\mathbb{C}`)
+$`\varphi` from $`\prod_{i : \iota} \operatorname{CStarMatrix}(n(i), n(i), \mathbb{C})` to
+$`\prod_{j : \kappa} \operatorname{CStarMatrix}(m(j), m(j), \mathbb{C})`, between finite direct
+sums of full complex matrix C⋆-algebras, determines a nonnegative-integer _multiplicity matrix_
+{forward}`NonUnitalStarAlgHom.multiplicityMatrix` $`\varphi`, a {name}`Matrix` with rows indexed by
+$`\kappa`, columns by $`\iota` and entries in $`\mathbb{N}`, whose $`(j, i)` entry records how many
+orthogonal copies of the $`i`-th source block $`\varphi` places inside the $`j`-th target block.
+Equivalently, when $`n(i)` is nonempty, $`\operatorname{multiplicityMatrix}(\varphi)(j, i)`
+is the rank (and the trace) of the image in target block $`j` of any minimal diagonal projection
+{name}`Matrix.single` with indices $`p, p` and entry $`1` of source block $`i`; when $`n(i)` is
+empty, the source block is zero and the entry vanishes.
 
-This file defines `NonUnitalStarAlgHom.multiplicityMatrix`, establishes its basic rank/trace
-identities, block-size inequalities, kernel/injectivity criteria, and constructs the canonical
-block-diagonal realization `TauCeti.cstarMatrixPiBlockHom` together with realizability criteria.
-Classification up to unitary conjugacy, approximate unitary equivalence, and functoriality under
-composition are proved in
-`TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix.Classification`.
+This file defines {forward}`NonUnitalStarAlgHom.multiplicityMatrix`, establishes its basic
+rank/trace identities, block-size inequalities, kernel/injectivity criteria, and constructs the
+canonical block-diagonal realization {forward}`TauCeti.cstarMatrixPiBlockHom` together with
+realizability criteria. Classification up to unitary conjugacy, approximate unitary equivalence, and
+functoriality under composition are proved in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.FiniteDimensional.MultiplicityMatrix.Classification`.
 
 ## Main results
 
-* **Multiplicity matrix and trace/rank formulas**: `NonUnitalStarAlgHom.multiplicityMatrix`,
-  together with `NonUnitalStarAlgHom.multiplicityMatrix_apply`,
-  `NonUnitalStarAlgHom.multiplicityMatrix_apply_eq_rank_single`,
-  `NonUnitalStarAlgHom.natCast_multiplicityMatrix_apply_eq_trace_single`, and
-  `NonUnitalStarAlgHom.multiplicityMatrix_mul_card_eq_rank`.
-* **Block-size inequality and unitality**: for finite `ι`,
-  `∑ i, φ.multiplicityMatrix j i * Fintype.card (n i) ≤ Fintype.card (m j)` for each `j`
-  (`NonUnitalStarAlgHom.sum_multiplicityMatrix_mul_card_le`), with equality for all `j` if and only
-  if `φ 1 = 1` (`NonUnitalStarAlgHom.map_one_eq_one_iff_sum_multiplicityMatrix_eq`,
-  `StarAlgHom.sum_multiplicityMatrix_mul_card_eq`).
-* **Zero blocks and injectivity**: vanishing of row `j` characterizes vanishing of the `j`-th
-  coordinate of `φ`, vanishing of column `i` characterizes vanishing on the `i`-th source summand,
-  and injectivity of `φ` holds if and only if every nonempty source block has a nonzero multiplicity
-  in at least one target block
-  (`NonUnitalStarAlgHom.injective_iff_forall_nonempty_exists_multiplicityMatrix_ne_zero`, and
-  `NonUnitalStarAlgHom.injective_iff_forall_exists_multiplicityMatrix_ne_zero` when every `n i` is
+* *Multiplicity matrix and trace/rank formulas*: {forward}`NonUnitalStarAlgHom.multiplicityMatrix`,
+  together with {forward}`NonUnitalStarAlgHom.multiplicityMatrix_apply`,
+  {forward}`NonUnitalStarAlgHom.multiplicityMatrix_apply_eq_rank_single`,
+  {forward}`NonUnitalStarAlgHom.natCast_multiplicityMatrix_apply_eq_trace_single`, and
+  {forward}`NonUnitalStarAlgHom.multiplicityMatrix_mul_card_eq_rank`.
+* *Block-size inequality and unitality*: for finite $`\iota`,
+  $`\sum_i \operatorname{multiplicityMatrix}(\varphi)(j, i) \cdot \operatorname{card}(n(i)) \le \operatorname{card}(m(j))`
+  for each $`j` ({forward}`NonUnitalStarAlgHom.sum_multiplicityMatrix_mul_card_le`), with equality
+  for all $`j` if and only if $`\varphi 1 = 1`
+  ({forward}`NonUnitalStarAlgHom.map_one_eq_one_iff_sum_multiplicityMatrix_eq`,
+  {forward}`StarAlgHom.sum_multiplicityMatrix_mul_card_eq`).
+* *Zero blocks and injectivity*: vanishing of row $`j` characterizes vanishing of the $`j`-th
+  coordinate of $`\varphi`, vanishing of column $`i` characterizes vanishing on the $`i`-th source
+  summand, and injectivity of $`\varphi` holds if and only if every nonempty source block has a
+  nonzero multiplicity in at least one target block
+  ({forward}`NonUnitalStarAlgHom.injective_iff_forall_nonempty_exists_multiplicityMatrix_ne_zero`,
+  and {forward}`NonUnitalStarAlgHom.injective_iff_forall_exists_multiplicityMatrix_ne_zero` when
+  every $`n(i)` is nonempty).
+* *Matrix-unit realization and realizability*: given {forward_lean}`H : Matrix κ ι ℕ` and injections
+  $`f(j) : (\Sigma_i\, n(i) \times \operatorname{Fin}(H(j, i))) \hookrightarrow m(j)`,
+  {forward}`TauCeti.cstarMatrixPiBlockHom` constructs the concrete block-diagonal
+  $`\star`-homomorphism sending each matrix unit to a sum of $`H(j, i)` orthogonal matrix units
+  along $`f(j)`, preserving $`1` if and only if each $`f(j)` is surjective
+  ({forward}`TauCeti.cstarMatrixBlockHom_one_eq_one_iff`,
+  {forward}`TauCeti.cstarMatrixPiBlockHom_one_eq_one_iff`). A matrix $`H` is realized by a
+  $`\star`-homomorphism (respectively, a unital $`\star`-homomorphism) if and only if $`H` vanishes
+  on empty source blocks and the block-size inequalities (respectively, equalities) hold
+  ({forward}`TauCeti.exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff`,
+  {forward}`TauCeti.exists_starAlgHom_multiplicityMatrix_eq_iff`; see also the variants
+  {forward}`TauCeti.exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff_of_nonempty` and
+  {forward}`TauCeti.exists_starAlgHom_multiplicityMatrix_eq_iff_of_nonempty` when every $`n(i)` is
   nonempty).
-* **Matrix-unit realization and realizability**: given `H : Matrix κ ι ℕ` and injections
-  `f j : (Σ i, n i × Fin (H j i)) ↪ m j`, `TauCeti.cstarMatrixPiBlockHom` constructs the concrete
-  block-diagonal `⋆`-homomorphism sending each matrix unit to a sum of `H j i` orthogonal matrix
-  units along `f j`, preserving `1` if and only if each `f j` is surjective
-  (`TauCeti.cstarMatrixBlockHom_one_eq_one_iff`, `TauCeti.cstarMatrixPiBlockHom_one_eq_one_iff`). A
-  matrix `H` is realized by a `⋆`-homomorphism (respectively, a unital `⋆`-homomorphism) if and only
-  if `H` vanishes on empty source blocks and the block-size inequalities (respectively, equalities)
-  hold (`TauCeti.exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff`,
-  `TauCeti.exists_starAlgHom_multiplicityMatrix_eq_iff`; see also the `_of_nonempty` variants when
-  every `n i` is nonempty).
 
 ## References
 
-* Mikael Rørdam, *Classification of Nuclear C⋆-Algebras*, Section 1.1.
-* Bruce Blackadar, *K-Theory for Operator Algebras*, Section 7.2.
-* Kenneth R. Davidson, *C⋆-Algebras by Example*, Section III.2.
+* Mikael Rørdam, _Classification of Nuclear C⋆-Algebras_, Section 1.1.
+* Bruce Blackadar, _K-Theory for Operator Algebras_, Section 7.2.
+* Kenneth R. Davidson, _C⋆-Algebras by Example_, Section III.2.
 -/
 
 public section
@@ -87,9 +98,9 @@ section Basic
 variable {ι κ : Type*} {n : ι → Type*} {m : κ → Type*}
   [∀ i, Fintype (n i)] [∀ j, Fintype (m j)]
 
-/-- The **multiplicity matrix** of a `⋆`-homomorphism between products of complex matrix
-C⋆-algebras: entry `(j, i)` is the rank of the image in target block `j` of the central unit of
-source block `i`, divided by the size of block `i` (hence `0` when `n i` is empty). -/
+/-- The *multiplicity matrix* of a $`\star`-homomorphism between products of complex matrix
+C⋆-algebras: entry $`(j, i)` is the rank of the image in target block $`j` of the central unit of
+source block $`i`, divided by the size of block $`i` (hence $`0` when $`n(i)` is empty). -/
 def multiplicityMatrix
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) :
     Matrix κ ι ℕ :=
@@ -98,8 +109,8 @@ def multiplicityMatrix
   Matrix.of fun j i ↦
     Matrix.rank (CStarMatrix.ofMatrix.symm (φ (Pi.single i 1) j)) / Fintype.card (n i)
 
-/-- Explicit formula for entry `(j, i)` of `φ.multiplicityMatrix` in terms of the rank of the image
-of the `i`-th block unit. -/
+/-- Explicit formula for entry $`(j, i)` of {lean}`φ.multiplicityMatrix` in terms of the rank of the
+image of the {lean}`i`-th block unit. -/
 theorem multiplicityMatrix_apply [DecidableEq ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
     (j : κ) (i : ι) [DecidableEq (n i)] :
@@ -108,7 +119,8 @@ theorem multiplicityMatrix_apply [DecidableEq ι]
   rw [multiplicityMatrix, Matrix.of_apply]
   congr!
 
-/-- On an empty source block `n i`, the multiplicity `φ.multiplicityMatrix j i` vanishes. -/
+/-- On an empty source block {lean}`n i`, the multiplicity {lean}`φ.multiplicityMatrix j i`
+vanishes. -/
 @[simp]
 theorem multiplicityMatrix_apply_of_isEmpty_source
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
@@ -117,7 +129,8 @@ theorem multiplicityMatrix_apply_of_isEmpty_source
   classical
   rw [multiplicityMatrix_apply, Fintype.card_eq_zero, Nat.div_zero]
 
-/-- On an empty target block `m j`, the multiplicity `φ.multiplicityMatrix j i` vanishes. -/
+/-- On an empty target block {lean}`m j`, the multiplicity {lean}`φ.multiplicityMatrix j i`
+vanishes. -/
 @[simp]
 theorem multiplicityMatrix_apply_of_isEmpty_target
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
@@ -127,7 +140,7 @@ theorem multiplicityMatrix_apply_of_isEmpty_target
   rw [multiplicityMatrix_apply, Subsingleton.elim (CStarMatrix.ofMatrix.symm (φ _ j)) 0,
     Matrix.rank_zero, Nat.zero_div]
 
-/-- The zero `⋆`-homomorphism has zero multiplicity matrix. -/
+/-- The zero $`\star`-homomorphism has zero multiplicity matrix. -/
 @[simp]
 theorem multiplicityMatrix_zero :
     (0 : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ]
@@ -179,8 +192,9 @@ private theorem rank_map_piSingle_one_eq_rank_single_mul_card [DecidableEq ι]
   simp_rw [trace_map_single_eq_of_index φ j i _ p]
   simp [mul_comm]
 
-/-- For any diagonal index `p : n i`, entry `(j, i)` of `φ.multiplicityMatrix` equals the rank of
-the image in target block `j` of the minimal projection `Matrix.single p p 1` of block `i`. -/
+/-- For any diagonal index {lean}`p : n i`, entry $`(j, i)` of {lean}`φ.multiplicityMatrix` equals
+the rank of the image in target block {lean}`j` of the minimal projection
+{lean}`Matrix.single p p 1` of block {lean}`i`. -/
 theorem multiplicityMatrix_apply_eq_rank_single [DecidableEq ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
     (j : κ) (i : ι) [DecidableEq (n i)] (p : n i) :
@@ -190,8 +204,9 @@ theorem multiplicityMatrix_apply_eq_rank_single [DecidableEq ι]
   rw [multiplicityMatrix_apply, rank_map_piSingle_one_eq_rank_single_mul_card φ j i p,
     Nat.mul_div_cancel _ (Fintype.card_pos_iff.mpr ⟨p⟩)]
 
-/-- Cast to `ℂ`, entry `(j, i)` of `φ.multiplicityMatrix` equals the matrix trace of the image in
-target block `j` of any minimal diagonal projection `Matrix.single p p 1` of source block `i`. -/
+/-- Cast to $`\mathbb{C}`, entry $`(j, i)` of {lean}`φ.multiplicityMatrix` equals the matrix trace
+of the image in target block {lean}`j` of any minimal diagonal projection
+{lean}`Matrix.single p p 1` of source block {lean}`i`. -/
 theorem natCast_multiplicityMatrix_apply_eq_trace_single [DecidableEq ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
     (j : κ) (i : ι) [DecidableEq (n i)] (p : n i) :
@@ -203,8 +218,9 @@ theorem natCast_multiplicityMatrix_apply_eq_trace_single [DecidableEq ι]
       (isIdempotentElem_ofMatrix_symm_map φ
         ((CStarMatrix.isIdempotentElem_ofMatrix_single_one p).piSingle i) j)]
 
-/-- Multiplying entry `(j, i)` of `φ.multiplicityMatrix` by `Fintype.card (n i)` recovers the rank
-of the image of the `i`-th block unit in target block `j`, including when `n i` is empty. -/
+/-- Multiplying entry $`(j, i)` of {lean}`φ.multiplicityMatrix` by {lean}`Fintype.card (n i)`
+recovers the rank of the image of the {lean}`i`-th block unit in target block {lean}`j`, including
+when {lean}`n i` is empty. -/
 theorem multiplicityMatrix_mul_card_eq_rank [DecidableEq ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
     (j : κ) (i : ι) [DecidableEq (n i)] :
@@ -216,8 +232,8 @@ theorem multiplicityMatrix_mul_card_eq_rank [DecidableEq ι]
   · rw [multiplicityMatrix_apply_eq_rank_single φ j i hne.some,
       rank_map_piSingle_one_eq_rank_single_mul_card φ j i hne.some]
 
-/-- Cast to `ℂ`, `φ.multiplicityMatrix j i * Fintype.card (n i)` equals the trace of the image in
-target block `j` of the `i`-th block unit. -/
+/-- Cast to $`\mathbb{C}`, {lean}`φ.multiplicityMatrix j i * Fintype.card (n i)` equals the trace of
+the image in target block {lean}`j` of the {lean}`i`-th block unit. -/
 theorem natCast_multiplicityMatrix_mul_card_eq_trace [DecidableEq ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ))
     (j : κ) (i : ι) [DecidableEq (n i)] :
@@ -227,8 +243,8 @@ theorem natCast_multiplicityMatrix_mul_card_eq_trace [DecidableEq ι]
     Matrix.IsIdempotentElem.trace_eq_rank
       (isIdempotentElem_ofMatrix_symm_map φ (IsIdempotentElem.one.piSingle i) j)]
 
-/-- Entrywise formula for the multiplicity matrix of the identity `⋆`-homomorphism: `1` on the
-diagonal at nonempty blocks, and `0` elsewhere. -/
+/-- Entrywise formula for the multiplicity matrix of the identity $`\star`-homomorphism: $`1` on the
+diagonal at nonempty blocks, and $`0` elsewhere. -/
 theorem multiplicityMatrix_id_apply [DecidableEq ι] (i' i : ι) :
     (NonUnitalStarAlgHom.id ℂ (∀ i, CStarMatrix (n i) (n i) ℂ)).multiplicityMatrix i' i =
       if i' = i ∧ Fintype.card (n i) ≠ 0 then 1 else 0 := by
@@ -240,8 +256,8 @@ theorem multiplicityMatrix_id_apply [DecidableEq ι] (i' i : ι) :
       simp [multiplicityMatrix_apply, Fintype.card_ne_zero, Nat.div_self Fintype.card_pos]
     · simp [hii, multiplicityMatrix_apply]
 
-/-- When every block index type `n i` is nonempty, the identity `⋆`-homomorphism has the identity
-multiplicity matrix. -/
+/-- When every block index type $`n(i)` is nonempty, the identity $`\star`-homomorphism has the
+identity multiplicity matrix. -/
 @[simp]
 theorem multiplicityMatrix_id [DecidableEq ι] [∀ i, Nonempty (n i)] :
     (NonUnitalStarAlgHom.id ℂ (∀ i, CStarMatrix (n i) (n i) ℂ)).multiplicityMatrix = 1 := by
@@ -263,8 +279,8 @@ private theorem trace_map_one_eq_sum [Fintype ι] [∀ i, DecidableEq (n i)]
     CStarMatrix.ofMatrix_symm_sum, Matrix.trace_sum]
   exact Finset.sum_congr rfl fun i _ ↦ (natCast_multiplicityMatrix_mul_card_eq_trace φ j i).symm
 
-/-- For each target block `j`, the weighted sum of source block sizes
-`∑ i, φ.multiplicityMatrix j i * Fintype.card (n i)` equals the rank of `φ 1 j`. -/
+/-- For each target block {lean}`j`, the weighted sum of source block sizes
+{lean}`∑ i, φ.multiplicityMatrix j i * Fintype.card (n i)` equals the rank of {lean}`φ 1 j`. -/
 theorem sum_multiplicityMatrix_mul_card_eq_rank_map_one [Fintype ι] [∀ i, DecidableEq (n i)]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) (j : κ) :
     ∑ i, φ.multiplicityMatrix j i * Fintype.card (n i) =
@@ -274,8 +290,8 @@ theorem sum_multiplicityMatrix_mul_card_eq_rank_map_one [Fintype ι] [∀ i, Dec
   rw [Nat.cast_sum, ← trace_map_one_eq_sum φ j,
     Matrix.IsIdempotentElem.trace_eq_rank (isIdempotentElem_ofMatrix_symm_map φ .one j)]
 
-/-- **Block-size inequality**: for each target block `j`,
-`∑ i, φ.multiplicityMatrix j i * Fintype.card (n i) ≤ Fintype.card (m j)`. -/
+/-- *Block-size inequality*: for each target block {lean}`j`,
+{lean}`∑ i, φ.multiplicityMatrix j i * Fintype.card (n i) ≤ Fintype.card (m j)`. -/
 theorem sum_multiplicityMatrix_mul_card_le [Fintype ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) (j : κ) :
     ∑ i, φ.multiplicityMatrix j i * Fintype.card (n i) ≤ Fintype.card (m j) := by
@@ -292,8 +308,8 @@ private theorem map_eq_zero_of_trace_eq_zero
     exact (Matrix.IsIdempotentElem.trace_eq_zero_iff
       (isIdempotentElem_ofMatrix_symm_map φ hx j)).mp htr
 
-/-- **Unitality criterion**: `φ` preserves the unit (`φ 1 = 1`) if and only if equality holds in
-the block-size inequality at every target block `j`. -/
+/-- *Unitality criterion*: {lean}`φ` preserves the unit ({lean}`φ 1 = 1`) if and only if equality
+holds in the block-size inequality at every target block $`j`. -/
 theorem map_one_eq_one_iff_sum_multiplicityMatrix_eq [Fintype ι]
     [∀ i, DecidableEq (n i)] [∀ j, DecidableEq (m j)]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) :
@@ -311,8 +327,8 @@ theorem map_one_eq_one_iff_sum_multiplicityMatrix_eq [Fintype ι]
       rw [CStarMatrix.ofMatrix_symm_one]
       exact (sub_eq_zero.mp hzero).symm
 
-/-- Row `j` of `φ.multiplicityMatrix` vanishes if and only if the `j`-th target component of `φ`
-is identically zero. -/
+/-- Row {lean}`j` of {lean}`φ.multiplicityMatrix` vanishes if and only if the {lean}`j`-th target
+component of {lean}`φ` is identically zero. -/
 theorem multiplicityMatrix_row_eq_zero_iff [Finite ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) (j : κ) :
     (∀ i, φ.multiplicityMatrix j i = 0) ↔ ∀ x, φ x j = 0 := by
@@ -324,8 +340,8 @@ theorem multiplicityMatrix_row_eq_zero_iff [Finite ι]
     simp [hj]
   rw [← mul_one x, map_mul, Pi.mul_apply, h1, mul_zero]
 
-/-- Column `i` of `φ.multiplicityMatrix` vanishes if and only if `φ` vanishes on the `i`-th source
-summand. -/
+/-- Column {lean}`i` of {lean}`φ.multiplicityMatrix` vanishes if and only if {lean}`φ` vanishes on
+the {lean}`i`-th source summand. -/
 theorem multiplicityMatrix_col_eq_zero_iff [DecidableEq ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) (i : ι) :
     (∀ j, φ.multiplicityMatrix j i = 0) ↔ ∀ a, φ (Pi.single i a) = 0 := by
@@ -338,7 +354,7 @@ theorem multiplicityMatrix_col_eq_zero_iff [DecidableEq ι]
       Pi.single i 1 * Pi.single i a := by rw [← Pi.single_mul, one_mul]
   rw [hmul, map_mul, Pi.mul_apply, he, zero_mul, Pi.zero_apply]
 
-/-- The multiplicity matrix of `φ` is zero if and only if `φ = 0`. -/
+/-- The multiplicity matrix of {lean}`φ` is zero if and only if $`\varphi = 0`. -/
 @[simp]
 theorem multiplicityMatrix_eq_zero_iff [Finite ι]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) :
@@ -346,8 +362,9 @@ theorem multiplicityMatrix_eq_zero_iff [Finite ι]
   refine ⟨fun h ↦ ext fun x ↦ funext fun j ↦ ?_, fun h ↦ by simp [h]⟩
   exact (multiplicityMatrix_row_eq_zero_iff φ j).mp (fun i ↦ by simp [h]) x
 
-/-- **Injectivity criterion** (including possibly empty blocks): `φ` is injective if and only if
-every nonempty source block `i` has a nonzero entry in column `i` of `φ.multiplicityMatrix`. -/
+/-- *Injectivity criterion* (including possibly empty blocks): {lean}`φ` is injective if and only if
+every nonempty source block $`i` has a nonzero entry in column $`i` of {lean}`φ.multiplicityMatrix`.
+-/
 theorem injective_iff_forall_nonempty_exists_multiplicityMatrix_ne_zero
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) :
     Function.Injective φ ↔ ∀ i, Nonempty (n i) → ∃ j, φ.multiplicityMatrix j i ≠ 0 := by
@@ -380,8 +397,8 @@ theorem injective_iff_forall_nonempty_exists_multiplicityMatrix_ne_zero
       rw [multiplicityMatrix_apply_eq_rank_single φ j i p, hsingle p p]
       simp
 
-/-- **Injectivity criterion**: when every source block `n i` is nonempty, `φ` is injective if and
-only if no column of `φ.multiplicityMatrix` vanishes. -/
+/-- *Injectivity criterion*: when every source block $`n(i)` is nonempty, {lean}`φ` is injective if
+and only if no column of {lean}`φ.multiplicityMatrix` vanishes. -/
 theorem injective_iff_forall_exists_multiplicityMatrix_ne_zero [∀ i, Nonempty (n i)]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) :
     Function.Injective φ ↔ ∀ i, ∃ j, φ.multiplicityMatrix j i ≠ 0 := by
@@ -399,23 +416,23 @@ section Basic
 variable {ι κ : Type*} {n : ι → Type*} {m : κ → Type*}
   [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
 
-/-- Entrywise formula for the multiplicity matrix of the identity unital `⋆`-homomorphism: `1` on
-the diagonal at nonempty blocks, and `0` elsewhere. -/
+/-- Entrywise formula for the multiplicity matrix of the identity unital $`\star`-homomorphism: $`1`
+on the diagonal at nonempty blocks, and $`0` elsewhere. -/
 theorem multiplicityMatrix_id_apply [DecidableEq ι] (i' i : ι) :
     (StarAlgHom.id ℂ (∀ i, CStarMatrix (n i) (n i) ℂ)).toNonUnitalStarAlgHom.multiplicityMatrix
         i' i =
       if i' = i ∧ Fintype.card (n i) ≠ 0 then 1 else 0 := by
   rw [toNonUnitalStarAlgHom_id, NonUnitalStarAlgHom.multiplicityMatrix_id_apply]
 
-/-- When every block index type `n i` is nonempty, the identity unital `⋆`-homomorphism has the
-identity multiplicity matrix. -/
+/-- When every block index type $`n(i)` is nonempty, the identity unital $`\star`-homomorphism has
+the identity multiplicity matrix. -/
 theorem multiplicityMatrix_id [DecidableEq ι] [∀ i, Nonempty (n i)] :
     (StarAlgHom.id ℂ (∀ i, CStarMatrix (n i) (n i) ℂ)).toNonUnitalStarAlgHom.multiplicityMatrix =
       1 := by
   rw [toNonUnitalStarAlgHom_id, NonUnitalStarAlgHom.multiplicityMatrix_id]
 
-/-- For a unital `⋆`-homomorphism `φ`, the weighted sum of source block sizes in each target block
-`j` equals `Fintype.card (m j)`. -/
+/-- For a unital $`\star`-homomorphism {lean}`φ`, the weighted sum of source block sizes in each
+target block {lean}`j` equals {lean}`Fintype.card (m j)`. -/
 theorem sum_multiplicityMatrix_mul_card_eq [Fintype ι] [∀ j, Fintype (m j)]
     [∀ j, DecidableEq (m j)]
     (φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ)) (j : κ) :
@@ -439,10 +456,10 @@ private def rawBlockDiag [DecidableEq ι] (r : ι → ℕ)
   Matrix.blockDiagonal' fun i ↦
     Matrix.blockDiagonal fun _ : Fin (r i) ↦ CStarMatrix.ofMatrix.symm (x i)
 
-/-- The **block-diagonal `⋆`-homomorphism** into a single matrix C⋆-algebra `CStarMatrix M M ℂ`
-determined by multiplicities `r : ι → ℕ` and an injection
-`f : (Σ i, n i × Fin (r i)) ↪ M`: each source block `x i` is repeated `r i` times along the
-coordinates in the image of `f`, with zeros in the complementary corner. -/
+/-- The *block-diagonal $`\star`-homomorphism* into a single matrix C⋆-algebra
+{lean}`CStarMatrix M M ℂ` determined by multiplicities $`r : \iota \to \mathbb{N}` and an injection
+{lean}`f : (Σ i, n i × Fin (r i)) ↪ M`: each source block $`x(i)` is repeated $`r(i)` times along
+the coordinates in the image of {lean}`f`, with zeros in the complementary corner. -/
 def cstarMatrixBlockHom [Fintype ι] [∀ i, Fintype (n i)] [Fintype M]
     (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M) :
     (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] CStarMatrix M M ℂ :=
@@ -487,8 +504,8 @@ private theorem cstarMatrixBlockHom_apply_map_map [Fintype ι] [DecidableEq ι]
   rw [cstarMatrixBlockHom_eq_ofMatrix_glEmbedding, CStarMatrix.ofMatrix_apply,
     glEmbedding_apply_apply]
 
-/-- Evaluating `cstarMatrixBlockHom r f x` at matching block `i` and copy `t` along `f` recovers
-the `(p, q)` entry of `x i`. -/
+/-- Evaluating {lean}`cstarMatrixBlockHom r f x` at matching block {lean}`i` and copy {lean}`t`
+along {lean}`f` recovers the $`(p, q)` entry of {lean}`x i`. -/
 @[simp]
 theorem cstarMatrixBlockHom_apply_same [Fintype ι] [∀ i, Fintype (n i)] [Fintype M]
     (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M)
@@ -498,7 +515,8 @@ theorem cstarMatrixBlockHom_apply_same [Fintype ι] [∀ i, Fintype (n i)] [Fint
   rw [cstarMatrixBlockHom_apply_map_map]
   simp [rawBlockDiag]
 
-/-- Entries of `cstarMatrixBlockHom r f x` between distinct source blocks `i₁ ≠ i₂` vanish. -/
+/-- Entries of {lean}`cstarMatrixBlockHom r f x` between distinct source blocks $`i_1 \ne i_2`
+vanish. -/
 theorem cstarMatrixBlockHom_apply_of_block_ne [Fintype ι] [∀ i, Fintype (n i)] [Fintype M]
     (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M)
     (x : ∀ i, CStarMatrix (n i) (n i) ℂ) {i₁ i₂ : ι} (h : i₁ ≠ i₂)
@@ -507,7 +525,8 @@ theorem cstarMatrixBlockHom_apply_of_block_ne [Fintype ι] [∀ i, Fintype (n i)
   classical
   rw [cstarMatrixBlockHom_apply_map_map, rawBlockDiag, Matrix.blockDiagonal'_apply_ne _ _ _ h]
 
-/-- Entries of `cstarMatrixBlockHom r f x` between distinct copies `t₁ ≠ t₂` of block `i` vanish. -/
+/-- Entries of {lean}`cstarMatrixBlockHom r f x` between distinct copies $`t_1 \ne t_2` of block
+{lean}`i` vanish. -/
 theorem cstarMatrixBlockHom_apply_of_copy_ne [Fintype ι] [∀ i, Fintype (n i)] [Fintype M]
     (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M)
     (x : ∀ i, CStarMatrix (n i) (n i) ℂ) (i : ι) (p q : n i) {t₁ t₂ : Fin (r i)} (h : t₁ ≠ t₂) :
@@ -516,7 +535,7 @@ theorem cstarMatrixBlockHom_apply_of_copy_ne [Fintype ι] [∀ i, Fintype (n i)]
   rw [cstarMatrixBlockHom_apply_map_map, rawBlockDiag, Matrix.blockDiagonal'_apply_eq,
     Matrix.blockDiagonal_apply_ne _ _ _ h]
 
-/-- Rows of `cstarMatrixBlockHom r f x` outside `Set.range f` vanish. -/
+/-- Rows of {lean}`cstarMatrixBlockHom r f x` outside {lean}`Set.range f` vanish. -/
 theorem cstarMatrixBlockHom_apply_of_notMem_range_left [Fintype ι] [∀ i, Fintype (n i)] [Fintype M]
     (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M)
     (x : ∀ i, CStarMatrix (n i) (n i) ℂ) {z₁ : M} (hz₁ : z₁ ∉ Set.range f) (z₂ : M) :
@@ -525,7 +544,7 @@ theorem cstarMatrixBlockHom_apply_of_notMem_range_left [Fintype ι] [∀ i, Fint
   rw [cstarMatrixBlockHom_eq_ofMatrix_glEmbedding, CStarMatrix.ofMatrix_apply,
     glEmbedding_apply_apply_of_notMem_range_left f _ hz₁]
 
-/-- Columns of `cstarMatrixBlockHom r f x` outside `Set.range f` vanish. -/
+/-- Columns of {lean}`cstarMatrixBlockHom r f x` outside {lean}`Set.range f` vanish. -/
 theorem cstarMatrixBlockHom_apply_of_notMem_range_right [Fintype ι] [∀ i, Fintype (n i)]
     [Fintype M] (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M)
     (x : ∀ i, CStarMatrix (n i) (n i) ℂ) (z₁ : M) {z₂ : M} (hz₂ : z₂ ∉ Set.range f) :
@@ -534,7 +553,8 @@ theorem cstarMatrixBlockHom_apply_of_notMem_range_right [Fintype ι] [∀ i, Fin
   rw [cstarMatrixBlockHom_eq_ofMatrix_glEmbedding, CStarMatrix.ofMatrix_apply,
     glEmbedding_apply_apply_of_notMem_range_right f _ _ hz₂]
 
-/-- `cstarMatrixBlockHom r f` preserves the identity if and only if `f` is surjective. -/
+/-- {lean}`cstarMatrixBlockHom r f` preserves the identity if and only if {lean}`f` is surjective.
+-/
 theorem cstarMatrixBlockHom_one_eq_one_iff [Fintype ι] [∀ i, Fintype (n i)]
     [∀ i, DecidableEq (n i)] [Fintype M] [DecidableEq M]
     (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M) :
@@ -577,9 +597,10 @@ private theorem rawBlockDiag_piSingle_single [DecidableEq ι]
   · rw [rawBlockDiag, Matrix.blockDiagonal'_apply_ne _ _ _ hi]
     exact (Finset.sum_eq_zero fun _ _ ↦ by grind).symm
 
-/-- Action of `TauCeti.cstarMatrixBlockHom` on a matrix unit `Matrix.single p q c` in source block
-`i`: it is the sum of the `r i` orthogonal matrix units
-`Matrix.single (f ⟨i, p, t⟩) (f ⟨i, q, t⟩) c` in `CStarMatrix M M ℂ`. -/
+/-- Action of {name}`TauCeti.cstarMatrixBlockHom` on a matrix unit {lean}`Matrix.single p q c` in
+source block {lean}`i`: it is the sum of the {lean}`r i` orthogonal matrix units
+{lean}`fun t : Fin (r i) => Matrix.single (f ⟨i, p, t⟩) (f ⟨i, q, t⟩) c` in
+{lean}`CStarMatrix M M ℂ`. -/
 theorem cstarMatrixBlockHom_piSingle_single [Fintype ι] [DecidableEq ι]
     [∀ i, Fintype (n i)] [Fintype M] [DecidableEq M]
     (r : ι → ℕ) (f : (Σ i, n i × Fin (r i)) ↪ M) (i : ι) [DecidableEq (n i)] (p q : n i) (c : ℂ) :
@@ -589,8 +610,9 @@ theorem cstarMatrixBlockHom_piSingle_single [Fintype ι] [DecidableEq ι]
   rw [cstarMatrixBlockHom_eq_ofMatrix_glEmbedding, rawBlockDiag_piSingle_single, map_sum]
   simp
 
-/-- The **product block-diagonal `⋆`-homomorphism** realizing a multiplicity matrix
-`H : Matrix κ ι ℕ` along a family of injections `f j : (Σ i, n i × Fin (H j i)) ↪ m j`. -/
+/-- The *product block-diagonal $`\star`-homomorphism* realizing a multiplicity matrix
+{lean}`H : Matrix κ ι ℕ` along a family of injections
+$`f(j) : (\Sigma_i\, n(i) \times \operatorname{Fin}(H(j, i))) \hookrightarrow m(j)`. -/
 def cstarMatrixPiBlockHom [Fintype ι] [∀ i, Fintype (n i)] [∀ j, Fintype (m j)]
     (H : Matrix κ ι ℕ) (f : ∀ j, (Σ i, n i × Fin (H j i)) ↪ m j) :
     (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ) where
@@ -601,7 +623,7 @@ def cstarMatrixPiBlockHom [Fintype ι] [∀ i, Fintype (n i)] [∀ j, Fintype (m
   map_mul' x y := funext fun j ↦ map_mul (cstarMatrixBlockHom (H j) (f j)) x y
   map_star' x := funext fun j ↦ map_star (cstarMatrixBlockHom (H j) (f j)) x
 
-/-- Coordinate evaluation of `TauCeti.cstarMatrixPiBlockHom`. -/
+/-- Coordinate evaluation of {name}`TauCeti.cstarMatrixPiBlockHom`. -/
 @[simp]
 theorem cstarMatrixPiBlockHom_apply [Fintype ι] [∀ i, Fintype (n i)] [∀ j, Fintype (m j)]
     (H : Matrix κ ι ℕ) (f : ∀ j, (Σ i, n i × Fin (H j i)) ↪ m j)
@@ -609,8 +631,8 @@ theorem cstarMatrixPiBlockHom_apply [Fintype ι] [∀ i, Fintype (n i)] [∀ j, 
     cstarMatrixPiBlockHom H f x j = cstarMatrixBlockHom (H j) (f j) x :=
   (rfl)
 
-/-- `cstarMatrixPiBlockHom H f` preserves the identity if and only if every coordinate embedding
-`f j` is surjective. -/
+/-- {lean}`cstarMatrixPiBlockHom H f` preserves the identity if and only if every coordinate
+embedding $`f(j)` is surjective. -/
 theorem cstarMatrixPiBlockHom_one_eq_one_iff [Fintype ι] [∀ i, Fintype (n i)]
     [∀ i, DecidableEq (n i)] [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)]
     (H : Matrix κ ι ℕ) (f : ∀ j, (Σ i, n i × Fin (H j i)) ↪ m j) :
@@ -618,8 +640,8 @@ theorem cstarMatrixPiBlockHom_one_eq_one_iff [Fintype ι] [∀ i, Fintype (n i)]
   simp_rw [funext_iff, cstarMatrixPiBlockHom_apply, Pi.one_apply,
     cstarMatrixBlockHom_one_eq_one_iff]
 
-/-- Entry `(j, i)` of the multiplicity matrix of `cstarMatrixPiBlockHom H f` equals `H j i` whenever
-`n i` is nonempty, and `0` when `n i` is empty. -/
+/-- Entry $`(j, i)` of the multiplicity matrix of {lean}`cstarMatrixPiBlockHom H f` equals
+{lean}`H j i` whenever {lean}`n i` is nonempty, and $`0` when {lean}`n i` is empty. -/
 theorem multiplicityMatrix_cstarMatrixPiBlockHom_apply [Fintype ι] [∀ i, Fintype (n i)]
     [∀ j, Fintype (m j)]
     (H : Matrix κ ι ℕ) (f : ∀ j, (Σ i, n i × Fin (H j i)) ↪ m j) (j : κ) (i : ι) :
@@ -636,8 +658,8 @@ theorem multiplicityMatrix_cstarMatrixPiBlockHom_apply [Fintype ι] [∀ i, Fint
   · have _ : IsEmpty (n i) := Fintype.card_eq_zero_iff.mp (Classical.not_not.mp hcard)
     exact (cstarMatrixPiBlockHom H f).multiplicityMatrix_apply_of_isEmpty_source j i
 
-/-- When `H` vanishes on empty source blocks, `cstarMatrixPiBlockHom H f` has multiplicity matrix
-`H`. -/
+/-- When {lean}`H` vanishes on empty source blocks, {lean}`cstarMatrixPiBlockHom H f` has
+multiplicity matrix {lean}`H`. -/
 theorem multiplicityMatrix_cstarMatrixPiBlockHom_of_forall_isEmpty_eq_zero
     [Fintype ι] [∀ i, Fintype (n i)] [∀ j, Fintype (m j)]
     (H : Matrix κ ι ℕ) (f : ∀ j, (Σ i, n i × Fin (H j i)) ↪ m j)
@@ -650,8 +672,8 @@ theorem multiplicityMatrix_cstarMatrixPiBlockHom_of_forall_isEmpty_eq_zero
     simp [Fintype.card_eq_zero, hEmpty j i hE]
   · simp [Fintype.card_ne_zero]
 
-/-- When every source block `n i` is nonempty, `cstarMatrixPiBlockHom H f` has multiplicity matrix
-`H`. -/
+/-- When every source block $`n(i)` is nonempty, {lean}`cstarMatrixPiBlockHom H f` has multiplicity
+matrix {lean}`H`. -/
 @[simp]
 theorem multiplicityMatrix_cstarMatrixPiBlockHom [Fintype ι] [∀ i, Fintype (n i)]
     [∀ i, Nonempty (n i)] [∀ j, Fintype (m j)]
@@ -660,9 +682,10 @@ theorem multiplicityMatrix_cstarMatrixPiBlockHom [Fintype ι] [∀ i, Fintype (n
   multiplicityMatrix_cstarMatrixPiBlockHom_of_forall_isEmpty_eq_zero H f fun _ _ hE ↦
     (not_nonempty_iff.mpr hE inferInstance).elim
 
-/-- **Realizability of multiplicity matrices** (including possibly empty blocks): a matrix
-`H : Matrix κ ι ℕ` is the multiplicity matrix of some `⋆`-homomorphism if and only if `H` vanishes
-on empty source blocks and satisfies the block-size inequality at every target block `j`. -/
+/-- *Realizability of multiplicity matrices* (including possibly empty blocks): a matrix
+{lean}`H : Matrix κ ι ℕ` is the multiplicity matrix of some $`\star`-homomorphism if and only if
+{lean}`H` vanishes on empty source blocks and satisfies the block-size inequality at every target
+block $`j`. -/
 theorem exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff [Fintype ι]
     [∀ i, Fintype (n i)] [∀ j, Fintype (m j)] (H : Matrix κ ι ℕ) :
     (∃ φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ),
@@ -679,9 +702,9 @@ theorem exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff [Fintype ι]
     exact ⟨cstarMatrixPiBlockHom H (fun j ↦ Classical.choice (hemb j)),
       multiplicityMatrix_cstarMatrixPiBlockHom_of_forall_isEmpty_eq_zero H _ hEmpty⟩
 
-/-- **Realizability of multiplicity matrices**: when every source block `n i` is nonempty, a matrix
-`H : Matrix κ ι ℕ` is the multiplicity matrix of some `⋆`-homomorphism if and only if
-`∑ i, H j i * Fintype.card (n i) ≤ Fintype.card (m j)` for every `j`. -/
+/-- *Realizability of multiplicity matrices*: when every source block $`n(i)` is nonempty, a matrix
+{lean}`H : Matrix κ ι ℕ` is the multiplicity matrix of some $`\star`-homomorphism if and only if
+{lean}`∀ j, ∑ i, H j i * Fintype.card (n i) ≤ Fintype.card (m j)` for every $`j`. -/
 theorem exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff_of_nonempty [Fintype ι]
     [∀ i, Fintype (n i)] [∀ i, Nonempty (n i)] [∀ j, Fintype (m j)] (H : Matrix κ ι ℕ) :
     (∃ φ : (∀ i, CStarMatrix (n i) (n i) ℂ) →⋆ₙₐ[ℂ] (∀ j, CStarMatrix (m j) (m j) ℂ),
@@ -690,9 +713,10 @@ theorem exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff_of_nonempty [Fintyp
   rw [exists_nonUnitalStarAlgHom_multiplicityMatrix_eq_iff]
   exact and_iff_right fun _ _ hE ↦ (not_nonempty_iff.mpr hE inferInstance).elim
 
-/-- **Realizability by unital `⋆`-homomorphisms** (including possibly empty blocks): `H` is the
-multiplicity matrix of a unital `⋆`-homomorphism if and only if `H` vanishes on empty source blocks
-and `∑ i, H j i * Fintype.card (n i) = Fintype.card (m j)` for every `j`. -/
+/-- *Realizability by unital $`\star`-homomorphisms* (including possibly empty blocks): {lean}`H` is
+the multiplicity matrix of a unital $`\star`-homomorphism if and only if {lean}`H` vanishes on empty
+source blocks and {lean}`∀ j, ∑ i, H j i * Fintype.card (n i) = Fintype.card (m j)` for every $`j`.
+-/
 theorem exists_starAlgHom_multiplicityMatrix_eq_iff [Fintype ι]
     [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)]
     [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)] (H : Matrix κ ι ℕ) :
@@ -711,9 +735,9 @@ theorem exists_starAlgHom_multiplicityMatrix_eq_iff [Fintype ι]
       rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, map_smul, h1]
     exact ⟨{ φ with map_one' := h1, commutes' := hcomm }, hφ⟩
 
-/-- **Realizability by unital `⋆`-homomorphisms**: when every source block `n i` is nonempty, `H`
-is the multiplicity matrix of a unital `⋆`-homomorphism if and only if
-`∑ i, H j i * Fintype.card (n i) = Fintype.card (m j)` for every `j`. -/
+/-- *Realizability by unital $`\star`-homomorphisms*: when every source block $`n(i)` is nonempty,
+{lean}`H` is the multiplicity matrix of a unital $`\star`-homomorphism if and only if
+{lean}`∀ j, ∑ i, H j i * Fintype.card (n i) = Fintype.card (m j)` for every $`j`. -/
 theorem exists_starAlgHom_multiplicityMatrix_eq_iff_of_nonempty [Fintype ι]
     [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] [∀ i, Nonempty (n i)]
     [∀ j, Fintype (m j)] [∀ j, DecidableEq (m j)] (H : Matrix κ ι ℕ) :

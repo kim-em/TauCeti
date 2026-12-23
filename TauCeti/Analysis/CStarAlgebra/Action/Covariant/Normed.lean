@@ -21,7 +21,7 @@ compact-support twisted convolution algebra with its L¹ seminorm to the bounded
 the representation space. We bundle it both as a continuous linear map and, for a left-invariant
 measure, as a nonunital algebra homomorphism. Extending by continuity, the integrated form is a
 contractive nonunital algebra homomorphism on the twisted L¹ algebra, the completion
-`UniformSpace.Completion (ConvolutionAlgebra α μ)`.
+{forward_lean (ns := TauCeti.CStarAction)}`UniformSpace.Completion (ConvolutionAlgebra α μ)`.
 
 Only finiteness on compact sets is needed for continuity. Left invariance is needed for the
 algebra homomorphism. Neither unitality of the coefficient algebra, nondegeneracy of the

@@ -10,28 +10,41 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import TauCeti.Analysis.CStarAlgebra.Category.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import TauCeti.CategoryTheory.Linear.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous linear maps, isometries, and closed subspaces on Hom spaces
 
-Because `TauCeti.CStarCategory` does not register global `NormedAddCommGroup` instances on Hom
-types (to avoid metric/uniformity diamonds on concrete categories such as `TauCeti.HilbertCat`),
-this file develops the metric, topological, and continuous-linear-map API on each Hom space
-equipped with its canonical norm-induced structures `CStarCategory.normedAddCommGroup` and
-`CStarCategory.normedSpace`. These are activated only as local instances inside this module so no
-global instances leak to downstream importers.
+Because {name}`TauCeti.CStarCategory` does not register global {name}`NormedAddCommGroup` instances
+on Hom types (to avoid metric/uniformity diamonds on concrete categories such as
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Category.Basic")}`TauCeti.HilbertCat`), this
+file develops the metric, topological, and continuous-linear-map API on each Hom space equipped with
+its canonical norm-induced structures
+{name (full := TauCeti.CStarCategory.normedAddCommGroup)}`CStarCategory.normedAddCommGroup` and
+{name (full := TauCeti.CStarCategory.normedSpace)}`CStarCategory.normedSpace`. These are activated
+only as local instances inside this module so no global instances leak to downstream importers.
 
 ## Main declarations
 
-* `TauCeti.CStarCategory.dist_dagger`, `isometry_dagger`, `continuous_dagger`,
-  `daggerLinearIsometryEquiv`: taking the dagger is a conjugate-linear isometric equivalence
-  between opposite Hom spaces.
-* `TauCeti.CStarCategory.compCLM`, `leftCompCLM`, `rightCompCLM`: categorical composition as a
-  norm-contractive continuous `ℂ`-bilinear map, with exact operator norms `‖leftCompCLM X f‖ = ‖f‖`
-  and `‖rightCompCLM Z g‖ = ‖g‖`.
-* `TauCeti.CStarCategory.isClosed_rightAnnihilator`, `isClosed_leftAnnihilator`,
-  `isClosed_intertwiner`: annihilators and intertwiner spaces are norm-closed subspaces.
-* `CategoryTheory.End.linearIsometryEquiv`: `End X ≃ₗᵢ[ℂ] (X ⟶ X)`.
+* {forward}`TauCeti.CStarCategory.dist_dagger`,
+  {forward (full := TauCeti.CStarCategory.isometry_dagger)}`isometry_dagger`,
+  {forward (full := TauCeti.CStarCategory.continuous_dagger)}`continuous_dagger`,
+  {forward (full := TauCeti.CStarCategory.daggerLinearIsometryEquiv)}`daggerLinearIsometryEquiv`:
+  taking the dagger is a conjugate-linear isometric equivalence between opposite Hom spaces.
+* {forward}`TauCeti.CStarCategory.compCLM`,
+  {forward (full := TauCeti.CStarCategory.leftCompCLM)}`leftCompCLM`,
+  {forward (full := TauCeti.CStarCategory.rightCompCLM)}`rightCompCLM`: categorical composition as a
+  norm-contractive continuous $`\mathbb{C}`-bilinear map, with exact operator norms
+  $`\|\operatorname{leftCompCLM}(X, f)\| = \|f\|` and
+  $`\|\operatorname{rightCompCLM}(Z, g)\| = \|g\|`.
+* {forward}`TauCeti.CStarCategory.isClosed_rightAnnihilator`,
+  {forward (full := TauCeti.CStarCategory.isClosed_leftAnnihilator)}`isClosed_leftAnnihilator`,
+  {forward (full := TauCeti.CStarCategory.isClosed_intertwiner)}`isClosed_intertwiner`: annihilators
+  and intertwiner spaces are norm-closed subspaces.
+* {forward}`CategoryTheory.End.linearIsometryEquiv`: a $`\mathbb{C}`-linear isometric equivalence
+  between $`\operatorname{End}(X)` and $`X \longrightarrow X`.
 
 ## References
 
@@ -69,17 +82,18 @@ def daggerLinearIsometryEquiv (X Y : C) :
   __ := daggerLinearEquiv ℂ X Y
   norm_map' _ := by simp
 
-/-- Evaluation of `daggerLinearIsometryEquiv`. -/
+/-- Evaluation of {name}`daggerLinearIsometryEquiv`. -/
 @[simp] theorem daggerLinearIsometryEquiv_apply (f : X ⟶ Y) :
     daggerLinearIsometryEquiv X Y f = dagger f := by
   simp [daggerLinearIsometryEquiv]
 
-/-- The inverse of `daggerLinearIsometryEquiv` reverses its endpoints. -/
+/-- The inverse of {name}`daggerLinearIsometryEquiv` reverses its endpoints. -/
 @[simp] theorem daggerLinearIsometryEquiv_symm :
     (daggerLinearIsometryEquiv X Y).symm = daggerLinearIsometryEquiv Y X :=
   LinearIsometryEquiv.toLinearEquiv_injective (daggerLinearEquiv_symm ℂ)
 
-/-- Forgetting the norm from `daggerLinearIsometryEquiv` recovers `daggerLinearEquiv ℂ`. -/
+/-- Forgetting the norm from {name}`daggerLinearIsometryEquiv` recovers
+$`\operatorname{daggerLinearEquiv}(\mathbb{C})`. -/
 @[simp] theorem daggerLinearIsometryEquiv_toLinearEquiv (X Y : C) :
     (daggerLinearIsometryEquiv X Y).toLinearEquiv = daggerLinearEquiv ℂ X Y := (rfl)
 
@@ -101,17 +115,17 @@ theorem isometry_dagger (X Y : C) :
 
 /-! ### Continuous bilinear composition, annihilators, and intertwiners -/
 
-/-- Categorical composition bundled as a continuous `ℂ`-bilinear map of norm at most `1`,
-built from `CategoryTheory.Linear.comp`. -/
+/-- Categorical composition bundled as a continuous $`\mathbb{C}`-bilinear map of norm at most $`1`,
+built from {name}`CategoryTheory.Linear.comp`. -/
 def compCLM (X Y Z : C) : (X ⟶ Y) →L[ℂ] (Y ⟶ Z) →L[ℂ] (X ⟶ Z) :=
   (Linear.comp X Y Z : (X ⟶ Y) →ₗ[ℂ] (Y ⟶ Z) →ₗ[ℂ] (X ⟶ Z)).mkContinuous₂ 1 fun f g => by
     simpa only [Linear.comp_apply, Linear.leftComp_apply, one_mul] using norm_comp_le f g
 
-/-- Evaluation of `compCLM` is categorical composition. -/
+/-- Evaluation of {name}`compCLM` is categorical composition. -/
 @[simp] theorem compCLM_apply (f : X ⟶ Y) (g : Y ⟶ Z) :
     compCLM X Y Z f g = f ≫ g := (rfl)
 
-/-- The bilinear composition operator has norm at most `1`. -/
+/-- The bilinear composition operator has norm at most $`1`. -/
 theorem norm_compCLM_le (X Y Z : C) : ‖compCLM X Y Z‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
@@ -120,25 +134,28 @@ theorem continuous_comp (X Y Z : C) :
     Continuous (fun p : (X ⟶ Y) × (Y ⟶ Z) => p.1 ≫ p.2) :=
   (compCLM X Y Z).continuous₂
 
-/-- Pre-composition with `f : X ⟶ Y` as a continuous linear map `(Y ⟶ Z) →L[ℂ] (X ⟶ Z)`. -/
+/-- Pre-composition with $`f : X \longrightarrow Y` as a continuous linear map
+{lean}`(Y ⟶ Z) →L[ℂ] (X ⟶ Z)`. -/
 def leftCompCLM (Z : C) (f : X ⟶ Y) : (Y ⟶ Z) →L[ℂ] (X ⟶ Z) :=
   compCLM X Y Z f
 
-/-- Evaluation of `leftCompCLM` is pre-composition with `f`. -/
+/-- Evaluation of {name}`leftCompCLM` is pre-composition with {lean}`f`. -/
 @[simp] theorem leftCompCLM_apply (Z : C) (f : X ⟶ Y) (g : Y ⟶ Z) :
     leftCompCLM Z f g = f ≫ g := (rfl)
 
-/-- Forgetting continuity from `leftCompCLM` recovers `CategoryTheory.Linear.leftComp`. -/
+/-- Forgetting continuity from {name}`leftCompCLM` recovers {name}`CategoryTheory.Linear.leftComp`.
+-/
 @[simp] theorem leftCompCLM_toLinearMap (Z : C) (f : X ⟶ Y) :
     (leftCompCLM Z f).toLinearMap = Linear.leftComp ℂ Z f := by
   ext g; rfl
 
-/-- The operator norm of pre-composition by `f` is bounded by `‖f‖`. -/
+/-- The operator norm of pre-composition by {lean}`f` is bounded by $`\|f\|`. -/
 theorem norm_leftCompCLM_le (Z : C) (f : X ⟶ Y) : ‖leftCompCLM Z f‖ ≤ ‖f‖ :=
   ((compCLM X Y Z).le_opNorm f).trans
     (mul_le_of_le_one_left (norm_nonneg f) (norm_compCLM_le X Y Z))
 
-/-- Pre-composition `(Y ⟶ X) →L[ℂ] (X ⟶ X)` by `f : X ⟶ Y` has operator norm equal to `‖f‖`. -/
+/-- Pre-composition {lean}`(Y ⟶ X) →L[ℂ] (X ⟶ X)` by $`f : X \longrightarrow Y` has operator norm
+equal to $`\|f\|`. -/
 @[simp] theorem norm_leftCompCLM_self (f : X ⟶ Y) : ‖leftCompCLM X f‖ = ‖f‖ := by
   refine le_antisymm (norm_leftCompCLM_le X f) ?_
   by_cases hf : ‖f‖ = 0
@@ -151,26 +168,29 @@ theorem norm_leftCompCLM_le (Z : C) (f : X ⟶ Y) : ‖leftCompCLM Z f‖ ≤ �
       _ ≤ ‖leftCompCLM X f‖ * ‖dagger f‖ := (leftCompCLM X f).le_opNorm (dagger f)
       _ = ‖leftCompCLM X f‖ * ‖f‖ := by rw [norm_dagger]
 
-/-- Post-composition with `g : Y ⟶ Z` as a continuous linear map `(X ⟶ Y) →L[ℂ] (X ⟶ Z)`. -/
+/-- Post-composition with $`g : Y \longrightarrow Z` as a continuous linear map
+{lean}`(X ⟶ Y) →L[ℂ] (X ⟶ Z)`. -/
 def rightCompCLM (X : C) (g : Y ⟶ Z) : (X ⟶ Y) →L[ℂ] (X ⟶ Z) :=
   (compCLM X Y Z).flip g
 
-/-- Evaluation of `rightCompCLM` is post-composition with `g`. -/
+/-- Evaluation of {name}`rightCompCLM` is post-composition with {lean}`g`. -/
 @[simp] theorem rightCompCLM_apply (X : C) (g : Y ⟶ Z) (f : X ⟶ Y) :
     rightCompCLM X g f = f ≫ g := (rfl)
 
-/-- Forgetting continuity from `rightCompCLM` recovers `CategoryTheory.Linear.rightComp`. -/
+/-- Forgetting continuity from {name}`rightCompCLM` recovers
+{name}`CategoryTheory.Linear.rightComp`. -/
 @[simp] theorem rightCompCLM_toLinearMap (X : C) (g : Y ⟶ Z) :
     (rightCompCLM X g).toLinearMap = Linear.rightComp ℂ X g := by
   ext f; rfl
 
-/-- The operator norm of post-composition by `g` is bounded by `‖g‖`. -/
+/-- The operator norm of post-composition by {lean}`g` is bounded by $`\|g\|`. -/
 theorem norm_rightCompCLM_le (X : C) (g : Y ⟶ Z) : ‖rightCompCLM X g‖ ≤ ‖g‖ :=
   ((compCLM X Y Z).flip.le_opNorm g).trans <| by
     rw [ContinuousLinearMap.opNorm_flip]
     exact mul_le_of_le_one_left (norm_nonneg g) (norm_compCLM_le X Y Z)
 
-/-- Post-composition `(Z ⟶ Y) →L[ℂ] (Z ⟶ Z)` by `g : Y ⟶ Z` has operator norm equal to `‖g‖`. -/
+/-- Post-composition {lean}`(Z ⟶ Y) →L[ℂ] (Z ⟶ Z)` by $`g : Y \longrightarrow Z` has operator norm
+equal to $`\|g\|`. -/
 @[simp] theorem norm_rightCompCLM_self (g : Y ⟶ Z) : ‖rightCompCLM Z g‖ = ‖g‖ := by
   have hcomp : rightCompCLM Z g =
       ((daggerLinearIsometryEquiv Z Z : (Z ⟶ Z) →SL[starRingEnd ℂ] (Z ⟶ Z)).comp
@@ -181,22 +201,24 @@ theorem norm_rightCompCLM_le (X : C) (g : Y ⟶ Z) : ‖rightCompCLM X g‖ ≤ 
   rw [hcomp, ContinuousLinearMap.opNorm_linearIsometryEquiv_comp,
     ContinuousLinearMap.opNorm_comp_linearIsometryEquiv, norm_leftCompCLM_self, norm_dagger]
 
-/-- The right-annihilator `{g : Y ⟶ Z | f ≫ g = 0}` of `f : X ⟶ Y` is closed in `Y ⟶ Z`. -/
+/-- The right-annihilator {lean}`{g : Y ⟶ Z | f ≫ g = 0}` of $`f : X \longrightarrow Y` is closed in
+$`Y \longrightarrow Z`. -/
 theorem isClosed_rightAnnihilator (Z : C) (f : X ⟶ Y) :
     IsClosed {g : Y ⟶ Z | f ≫ g = 0} := by
   convert (leftCompCLM Z f).isClosed_ker using 1
   ext g
   simp [LinearMap.mem_ker]
 
-/-- The left-annihilator `{f : X ⟶ Y | f ≫ g = 0}` of `g : Y ⟶ Z` is closed in `X ⟶ Y`. -/
+/-- The left-annihilator {lean}`{f : X ⟶ Y | f ≫ g = 0}` of $`g : Y \longrightarrow Z` is closed in
+$`X \longrightarrow Y`. -/
 theorem isClosed_leftAnnihilator (X : C) (g : Y ⟶ Z) :
     IsClosed {f : X ⟶ Y | f ≫ g = 0} := by
   convert (rightCompCLM X g).isClosed_ker using 1
   ext f
   simp [LinearMap.mem_ker]
 
-/-- The space of intertwiners `{h : X ⟶ Y | a ≫ h = h ≫ b}` between endomorphisms `a` and `b`
-is closed in `X ⟶ Y`. -/
+/-- The space of intertwiners {lean}`{h : X ⟶ Y | a ≫ h = h ≫ b}` between endomorphisms {lean}`a`
+and {lean}`b` is closed in $`X \longrightarrow Y`. -/
 theorem isClosed_intertwiner (a : X ⟶ X) (b : Y ⟶ Y) :
     IsClosed {h : X ⟶ Y | a ≫ h = h ≫ b} := by
   simpa only [← SetLike.setOfPred_mem_eq, LinearMap.mem_eqLocus,
@@ -215,27 +237,27 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [DaggerCategory C] [DaggerPreadditive C] [DaggerLinear ℂ C]
   [∀ X Y : C, Norm (X ⟶ Y)] [CStarCategory C]
 
-/-- `End.asHom` and `End.of` form a `ℂ`-linear isometric equivalence between `End X` and
-`X ⟶ X` (with its norm-induced structure). -/
+/-- {name}`End.asHom` and {name}`End.of` form a $`\mathbb{C}`-linear isometric equivalence between
+{lean}`End X` and $`X \longrightarrow X` (with its norm-induced structure). -/
 def linearIsometryEquiv (X : C) : End X ≃ₗᵢ[ℂ] (X ⟶ X) :=
   linearIsometryEquivOf (CStarCategory.normedSpaceCore X X)
 
-/-- Forward evaluation of `End.linearIsometryEquiv`. -/
+/-- Forward evaluation of {name}`End.linearIsometryEquiv`. -/
 @[simp] theorem linearIsometryEquiv_apply {X : C} (a : End X) :
     linearIsometryEquiv X a = a.asHom :=
   linearIsometryEquivOf_apply _ a
 
-/-- Inverse evaluation of `End.linearIsometryEquiv`. -/
+/-- Inverse evaluation of {name}`End.linearIsometryEquiv`. -/
 @[simp] theorem linearIsometryEquiv_symm_apply {X : C} (f : X ⟶ X) :
     (linearIsometryEquiv X).symm f = End.of f :=
   linearIsometryEquivOf_symm_apply _ f
 
-/-- Forgetting the norm from `End.linearIsometryEquiv` recovers `End.linearEquiv`. -/
+/-- Forgetting the norm from {name}`End.linearIsometryEquiv` recovers {name}`End.linearEquiv`. -/
 @[simp] theorem linearIsometryEquiv_toLinearEquiv (X : C) :
     (linearIsometryEquiv X).toLinearEquiv = End.linearEquiv :=
   linearIsometryEquivOf_toLinearEquiv _
 
-/-- Distance on underlying arrows agrees with distance in `End X`. -/
+/-- Distance on underlying arrows agrees with distance in {lean}`End X`. -/
 @[simp] theorem dist_asHom {X : C} (a b : End X) : dist a.asHom b.asHom = dist a b := by
   simpa only [linearIsometryEquiv_apply] using (linearIsometryEquiv X).dist_map a b
 

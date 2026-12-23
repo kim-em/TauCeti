@@ -13,41 +13,45 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Topology.Algebra.Star.RealModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-order product formula with commutator scaling
 
-For skew-adjoint elements `a`, `b` of a complete normed real algebra that is a C⋆-ring, the
-one-parameter groups `t ↦ exp (t a)` and `t ↦ exp (t b)` are unitary, and splitting the
-exponential of the sum into a product of the two exponentials costs at most
+For skew-adjoint elements $`a`, $`b` of a complete normed real algebra that is a C⋆-ring, the
+one-parameter groups $`t \mapsto \exp(t a)` and $`t \mapsto \exp(t b)` are unitary, and splitting
+the exponential of the sum into a product of the two exponentials costs at most
 
-`‖exp (t (a + b)) - exp (t a) exp (t b)‖ ≤ (t² / 2) ‖a b - b a‖`
+$`\|\exp (t (a + b)) - \exp (t a) \exp (t b)\| \le (t^2 / 2) \|a b - b a\|`
 
-for every real `t`. For self-adjoint `A`, `B` in a complex C⋆-algebra (Hermitian matrices with the
-Euclidean operator norm, for instance), taking `a = -iA` and `b = -iB` gives the same bound for
-`exp (-it (A + B)) - exp (-itA) exp (-itB)`. The error vanishes when `a` and `b` commute, and it
-is small when the time step is small: this is the estimate that turns a product of short
+for every real $`t`. For self-adjoint $`A`, $`B` in a complex C⋆-algebra (Hermitian matrices with
+the Euclidean operator norm, for instance), taking $`a = -iA` and $`b = -iB` gives the same bound
+for $`\exp(-it(A + B)) - \exp(-itA) \exp(-itB)`. The error vanishes when $`a` and $`b` commute, and
+it is small when the time step is small: this is the estimate that turns a product of short
 evolutions under two Hamiltonians into an approximation of the evolution under their sum.
 
-The proof compares `exp (t (a + b))` with the product along the path
-`s ↦ exp ((t - s) (a + b)) exp (s a) exp (s b)`, whose derivative is
-`exp ((t - s) (a + b)) (exp (s a) b - b exp (s a)) exp (s b)`; the commutator of the unitary
-`exp (s a)` with `b` has norm at most `|s| ‖a b - b a‖`, because the conjugate
-`exp (s a) b exp (-s a)` moves away from `b` at speed `‖a b - b a‖`.
+The proof compares $`\exp(t(a + b))` with the product along the path
+$`s \mapsto \exp((t - s)(a + b)) \exp(s a) \exp(s b)`, whose derivative is
+$`\exp((t - s)(a + b)) (\exp(s a) b - b \exp(s a)) \exp(s b)`; the commutator of the unitary
+$`\exp(s(a))` with $`b` has norm at most $`|s| \|a b - b a\|`, because the conjugate
+$`\exp(s a) b \exp(-s a)` moves away from $`b` at speed $`\|a b - b a\|`.
 
 ## Main declarations
 
-* `TauCeti.norm_exp_smul_mul_sub_mul_exp_smul_le`: `‖exp (s a) b - b exp (s a)‖ ≤ |s| ‖a b - b a‖`
-  for skew-adjoint `a`.
-* `TauCeti.norm_exp_smul_add_sub_exp_smul_mul_exp_smul_le`: the product formula for skew-adjoint
-  `a`, `b`.
-* `TauCeti.norm_exp_add_sub_exp_mul_exp_le`: the product formula
-  `‖exp (-it (A + B)) - exp (-itA) exp (-itB)‖ ≤ (t² / 2) ‖A B - B A‖` for self-adjoint `A`, `B`.
+* {forward}`TauCeti.norm_exp_smul_mul_sub_mul_exp_smul_le`:
+  $`\|\exp (s a) b - b \exp (s a)\| \le |s| \|a b - b a\|` for skew-adjoint $`a`.
+* {forward}`TauCeti.norm_exp_smul_add_sub_exp_smul_mul_exp_smul_le`: the product formula for
+  skew-adjoint $`a`, $`b`.
+* {forward}`TauCeti.norm_exp_add_sub_exp_mul_exp_le`: the product formula
+  $`\|\exp(-it(A + B)) - \exp(-itA) \exp(-itB)\| \le (t^2 / 2) \|A B - B A\|` for self-adjoint $`A`,
+  $`B`.
 
 ## References
 
 * A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, *Theory of Trotter error with commutator
-  scaling*, Phys. Rev. X **11** (2021), 011020, arXiv:1912.08854, Section 5.1, equation (143)
+  scaling*, Phys. Rev. X *11* (2021), 011020, arXiv:1912.08854, Section 5.1, equation (143)
   and Proposition 15.
 -/
 
@@ -64,8 +68,9 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [Sta
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal ContinuousStar.starModule_real
 
-/-- **The commutator with a unitary one-parameter group.** For a skew-adjoint `a` and any `b`, the
-commutator of the unitary `exp (s a)` with `b` has norm at most `|s| ‖a b - b a‖`. -/
+/-- *The commutator with a unitary one-parameter group.* For a skew-adjoint {lean}`a` and any
+{lean}`b`, the commutator of the unitary $`\exp(s(a))` with {lean}`b` has norm at most
+$`|s| \|a b - b a\|`. -/
 theorem norm_exp_smul_mul_sub_mul_exp_smul_le {a : A} (ha : a ∈ skewAdjoint A) (b : A) (s : ℝ) :
     ‖exp (s • a) * b - b * exp (s • a)‖ ≤ |s| * ‖a * b - b * a‖ := by
   -- The conjugate `G r = exp (r a) b exp (-r a)` has derivative `exp (r a) (a b - b a) exp (-r a)`,
@@ -92,8 +97,9 @@ theorem norm_exp_smul_mul_sub_mul_exp_smul_le {a : A} (ha : a ∈ skewAdjoint A)
     (exp_mem_unitary_of_mem_skewAdjoint (skewAdjoint.smul_mem s ha)), mul_comm]
   simpa [Real.norm_eq_abs] using hmv
 
-/-- **The first-order product formula with commutator scaling**, for skew-adjoint elements of a
-C⋆-ring: `‖exp (t (a + b)) - exp (t a) exp (t b)‖ ≤ (t² / 2) ‖a b - b a‖` for every real `t`. -/
+/-- *The first-order product formula with commutator scaling*, for skew-adjoint elements of a
+C⋆-ring: $`\|\exp (t (a + b)) - \exp (t a) \exp (t b)\| \le (t^2 / 2) \|a b - b a\|` for every real
+{lean}`t`. -/
 theorem norm_exp_smul_add_sub_exp_smul_mul_exp_smul_le {a b : A} (ha : a ∈ skewAdjoint A)
     (hb : b ∈ skewAdjoint A) (t : ℝ) :
     ‖exp (t • (a + b)) - exp (t • a) * exp (t • b)‖ ≤ t ^ 2 / 2 * ‖a * b - b * a‖ := by
@@ -135,9 +141,10 @@ open Complex
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] [StarRing A]
   [CStarRing A] [StarModule ℂ A]
 
-/-- **The first-order product formula with commutator scaling**, for self-adjoint elements `a`,
-`b` of a complex C⋆-algebra (for instance Hermitian matrices with the Euclidean operator norm):
-`‖exp (-it (a + b)) - exp (-ita) exp (-itb)‖ ≤ (t² / 2) ‖a b - b a‖` for every real `t`. -/
+/-- *The first-order product formula with commutator scaling*, for self-adjoint elements {lean}`a`,
+{lean}`b` of a complex C⋆-algebra (for instance Hermitian matrices with the Euclidean operator
+norm): $`\|\exp(-it(a + b)) - \exp(-ita) \exp(-itb)\| \le (t^2 / 2) \|a b - b a\|` for every real
+{lean}`t`. -/
 theorem norm_exp_add_sub_exp_mul_exp_le {a b : A} (ha : IsSelfAdjoint a) (hb : IsSelfAdjoint b)
     (t : ℝ) :
     ‖exp ((-(t * I) : ℂ) • (a + b)) - exp ((-(t * I) : ℂ) • a) * exp ((-(t * I) : ℂ) • b)‖ ≤

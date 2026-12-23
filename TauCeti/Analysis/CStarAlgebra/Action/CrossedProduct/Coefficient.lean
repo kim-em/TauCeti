@@ -9,23 +9,26 @@ public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Fourier
 public import TauCeti.Analysis.CStarAlgebra.Action.Convolution.Discrete
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
 
+set_option doc.verso true
+
 /-!
 # Coefficients inside discrete regular crossed products
 
 For a discrete group the canonical coefficient operators belong to the concrete regular
 crossed product itself, not just its multiplier algebra. We construct this inclusion and
 prove that Fourier coefficients intertwine left and right multiplication by coefficients.
-In particular, the identity Fourier coefficient is a contractive bimodule retraction onto
-the coefficient algebra. Together with the positivity and faithfulness results in
-`CrossedProduct.Expectation`, this gives the canonical conditional expectation, also for
-nonunital coefficients and possibly degenerate faithful inducing representations.
+In particular, the identity Fourier coefficient is a contractive bimodule retraction onto the
+coefficient algebra. Together with the positivity and faithfulness results in
+{module -checked}`TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Expectation`, this gives the
+canonical conditional expectation, also for nonunital coefficients and possibly degenerate faithful
+inducing representations.
 
 The construction retains the inducing representation as a parameter; independence of the
 regular norm is not asserted.
 
 ## References
 
-Dana Williams, *Crossed Products of C*-Algebras*, Chapter 7, for the coefficient inclusion
+Dana Williams, _Crossed Products of C\*-Algebras_, Chapter 7, for the coefficient inclusion
 and the canonical conditional expectation of a discrete reduced crossed product.
 -/
 
@@ -83,8 +86,8 @@ theorem isometry_coefficient (hρ : Function.Injective ρ) : Isometry (coefficie
   have h : Function.LeftInverse (fourierCoeff α ρ hρ 1) (coefficient α ρ) := fun a => by simp
   exact NonUnitalStarAlgHom.isometry (coefficient α ρ) h.injective
 
-/-- Left multiplication by an included coefficient `a` on the image of a compactly supported
-function `f` is the image of the pointwise product `a • f.ofConv`. -/
+/-- Left multiplication by an included coefficient {lean}`a` on the image of a compactly supported
+function {lean}`f` is the image of the pointwise product {lean}`a • f.ofConv`. -/
 theorem coefficient_mul_of (a : A) (f : ConvolutionAlgebra α Measure.count) :
     coefficient α ρ a * of α ρ Measure.count f =
       of α ρ Measure.count (ConvolutionAlgebra.toConv (a • f.ofConv)) := by

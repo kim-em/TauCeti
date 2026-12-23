@@ -14,34 +14,38 @@ import Mathlib.Topology.Algebra.InfiniteSum.Module
 import TauCeti.Analysis.CStarAlgebra.Matrix.HermitianDilation
 import TauCeti.Analysis.CStarAlgebra.Matrix.LinearMap
 import TauCeti.Analysis.CStarAlgebra.RademacherSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dual `L^∞` Rademacher factorization in C⋆-algebras
+# Dual $`L^{\infty}` Rademacher factorization in C⋆-algebras
 
-This file proves the dual `L^∞` Rademacher factorization in arbitrary non-unital C⋆-algebras
-underlying the `p = 1` noncommutative Khintchine inequality with the explicit Haagerup–Musat /
-Pisier constant `√3`:
+This file proves the dual $`L^{\infty}` Rademacher factorization in arbitrary non-unital C⋆-algebras
+underlying the $`p = 1` noncommutative Khintchine inequality with the explicit Haagerup–Musat /
+Pisier constant $`\sqrt{3}`:
 
-1. **Iterative truncation**: using the fourth-moment estimate
-   `TauCeti.norm_card_inv_smul_sum_sum_units_smul_mul_self_mul_mul_self_le` and the Bessel
-   square-function bounds from `TauCeti.Analysis.CStarAlgebra.RademacherSum`, for self-adjoint `x`
-   normalized by `‖∑_i x_i^2‖ ≤ 1`, truncating `∑_i ε_i • x_i` at `√3 / 2` leaves a remainder `r`
-   with `‖∑_i r_i^2‖ ≤ 1 / 4`, whose rescaled iterates form a geometric series.
-2. **`2 × 2` Hermitian dilation**: extends the factorization with constant `√3` to arbitrary
-   `x : ι → A`.
+1. *Iterative truncation*: using the fourth-moment estimate
+   {name}`TauCeti.norm_card_inv_smul_sum_sum_units_smul_mul_self_mul_mul_self_le` and the Bessel
+   square-function bounds from {module}`TauCeti.Analysis.CStarAlgebra.RademacherSum`, for
+   self-adjoint $`x` normalized by $`\|\sum_i x_i^2\| \le 1`, truncating
+   $`\sum_i \varepsilon_i \cdot x_i` at $`\sqrt{3} / 2` leaves a remainder $`r` with
+   $`\|\sum_i r_i^2\| \le 1 / 4`, whose rescaled iterates form a geometric series.
+2. *$`2 \times 2` Hermitian dilation*: extends the factorization with constant $`\sqrt{3}` to
+   arbitrary $`x : \iota \to A`.
 
 ## Main declarations
 
-* `TauCeti.exists_isSelfAdjoint_rademacherCoeff_eq_and_norm_le`,
-  `TauCeti.exists_rademacherCoeff_eq_and_norm_le`
+* {forward}`TauCeti.exists_isSelfAdjoint_rademacherCoeff_eq_and_norm_le`,
+  {forward}`TauCeti.exists_rademacherCoeff_eq_and_norm_le`
 
 ## References
 
-* F. Lust-Piquard and G. Pisier, *Non commutative Khintchine and Paley inequalities*,
+* F. Lust-Piquard and G. Pisier, _Non commutative Khintchine and Paley inequalities_,
   Ark. Mat. 29 (1991), 241–260.
 * U. Haagerup and M. Musat, *On the best constants in noncommutative Khintchine-type
   inequalities*, J. Funct. Anal. 250 (2007), 588–624, Theorem 2.11.
-* G. Pisier, *Grothendieck's theorem, past and present*, Bull. Amer. Math. Soc. 49 (2012),
+* G. Pisier, _Grothendieck's theorem, past and present_, Bull. Amer. Math. Soc. 49 (2012),
   Theorem 9.1.
 -/
 
@@ -269,9 +273,9 @@ private theorem exists_isSelfAdjoint_rademacherCoeff_eq_of_norm_le_one
     exact tendsto_nhds_unique (hsum_hasSum.const_smul _).tendsto_sum_nat
       (by simpa only [rademacherCoeff_apply] using hpart)
 
-/-- **Dual Rademacher factorization for self-adjoint families**: for self-adjoint `x : ι → A`,
-there exists self-adjoint `Φ` with `rademacherCoeff ℝ Φ = x` and
-`‖Φ ε‖ ≤ √3 * √‖∑ i, x i * x i‖`. -/
+/-- *Dual Rademacher factorization for self-adjoint families*: for self-adjoint $`x : \iota \to A`,
+there exists self-adjoint $`\Phi` with $`\operatorname{rademacherCoeff}(\mathbb{R}, \Phi) = x` and
+$`\|\Phi(\varepsilon)\| \le \sqrt{3} \cdot \sqrt{\left\|\sum_i x(i) \, x(i)\right\|}`. -/
 theorem exists_isSelfAdjoint_rademacherCoeff_eq_and_norm_le
     {x : ι → A} (hx : ∀ i, IsSelfAdjoint (x i)) :
     ∃ Φ : (ι → ℤˣ) → A, (∀ ε, IsSelfAdjoint (Φ ε)) ∧
@@ -302,9 +306,11 @@ theorem exists_isSelfAdjoint_rademacherCoeff_eq_and_norm_le
     rw [Pi.smul_apply]
     exact smul_inv_smul₀ hs (x i)
 
-/-- **Dual Rademacher factorization in a non-unital C⋆-algebra** (Haagerup–Musat, Pisier): for any
-`x : ι → A`, there exists `Φ` with `rademacherCoeff ℝ Φ = x` and
-`‖Φ ε‖ ≤ √3 * max ‖columnSquare x‖ ‖rowSquare x‖`. -/
+/-- *Dual Rademacher factorization in a non-unital C⋆-algebra* (Haagerup–Musat, Pisier): for any
+$`x : \iota \to A`, there exists $`\Phi` with
+$`\operatorname{rademacherCoeff}(\mathbb{R}, \Phi) = x` and
+$`\|\Phi(\varepsilon)\| \le \sqrt{3} \cdot \max(\|\operatorname{columnSquare}(x)\|, \|\operatorname{rowSquare}(x)\|)`.
+-/
 theorem exists_rademacherCoeff_eq_and_norm_le (x : ι → A) :
     ∃ Φ : (ι → ℤˣ) → A, rademacherCoeff ℝ Φ = x ∧
       ∀ ε, ‖Φ ε‖ ≤ Real.sqrt 3 * max ‖columnSquare x‖ ‖rowSquare x‖ := by

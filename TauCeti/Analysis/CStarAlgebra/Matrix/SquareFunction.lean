@@ -11,35 +11,46 @@ public import TauCeti.Analysis.InnerProductSpace.Positive.SquareRoot
 
 import TauCeti.Analysis.InnerProductSpace.FunctionalCalculusComparison
 import TauCeti.Analysis.InnerProductSpace.Polar.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Column stacking and Euclidean square-function operators for `CStarMatrix`
+# Column stacking and Euclidean square-function operators for {name}`CStarMatrix`
 
-For a finite family `b : ι → CStarMatrix m m ℂ`, stacking the Euclidean operators
-`CStarMatrix.toEuclideanCLM (b k)` vertically yields the column operator
-`TauCeti.columnEuclideanLM b : EuclideanSpace ℂ m →ₗ[ℂ] PiLp 2 (fun _ : ι => EuclideanSpace ℂ m)`.
+For a finite family {forward_lean (ns := TauCeti)}`(b : ι → CStarMatrix m m ℂ)`, stacking the
+Euclidean operators $`\operatorname{toEuclideanCLM}(b(k))` (see
+{name}`CStarMatrix.toEuclideanCLM`) vertically yields the column operator
+{forward}`TauCeti.columnEuclideanLM`, a $`\mathbb{C}`-linear map
+$`\operatorname{columnEuclideanLM}(b) :
+\operatorname{EuclideanSpace}(\mathbb{C}, m) \to_{\mathbb{C}}
+\operatorname{PiLp}(2, \iota \mapsto \operatorname{EuclideanSpace}(\mathbb{C}, m))`.
 
-Its Gram operator `(columnEuclideanLM b).adjoint ∘ₗ columnEuclideanLM b` agrees with
-`CStarMatrix.toEuclideanCLM (∑ k, star (b k) * b k)`, its modulus
-`(columnEuclideanLM b).operatorAbs` agrees with `CStarMatrix.toEuclideanCLM (columnSquare b)`,
-and the polar decomposition gives `b k = u k * columnSquare b` with `‖columnSquare u‖ ≤ 1`.
-We also record the pointwise Euclidean norm identities `TauCeti.norm_columnSquare_apply_sq_eq`
-and `TauCeti.norm_rowSquare_apply_sq_eq`.
+Its Gram operator $`\operatorname{columnEuclideanLM}(b)^* \circ \operatorname{columnEuclideanLM}(b)`
+agrees with $`\operatorname{toEuclideanCLM}(\sum_k b(k)^* b(k))`, its modulus
+$`|\operatorname{columnEuclideanLM}(b)|` agrees with
+$`\operatorname{toEuclideanCLM}(\operatorname{columnSquare}(b))`,
+and the polar decomposition gives $`b(k) = u(k) \cdot \operatorname{columnSquare}(b)` with
+$`\|\operatorname{columnSquare}(u)\| \le 1`. We also record the pointwise Euclidean norm identities
+{forward}`TauCeti.norm_columnSquare_apply_sq_eq` and {forward}`TauCeti.norm_rowSquare_apply_sq_eq`.
 
 ## Main declarations
 
-* `TauCeti.columnEuclideanLM`, `TauCeti.columnEuclideanLM_apply`, `TauCeti.columnEuclideanLM_projₗ`:
-  vertical stacking of matrix operators and projection recovery.
-* `TauCeti.adjoint_comp_columnEuclideanLM`, `TauCeti.operatorAbs_columnEuclideanLM`:
-  Gram operator and modulus identification with `columnSquare`.
-* `TauCeti.norm_columnSquare_apply_sq_eq`, `TauCeti.norm_rowSquare_apply_sq_eq`:
-  pointwise Euclidean norm formulas for `columnSquare` and `rowSquare`.
-* `TauCeti.exists_mul_columnSquare_and_norm_columnSquare_le_one`:
-  polar factorization `b k = u k * columnSquare b` with `‖columnSquare u‖ ≤ 1`.
+* {forward}`TauCeti.columnEuclideanLM`, {forward}`TauCeti.columnEuclideanLM_apply`,
+  {forward}`TauCeti.columnEuclideanLM_projₗ`: vertical stacking of matrix operators and projection
+  recovery.
+* {forward}`TauCeti.adjoint_comp_columnEuclideanLM`,
+  {forward}`TauCeti.operatorAbs_columnEuclideanLM`: Gram operator and modulus identification with
+  {name}`TauCeti.columnSquare`.
+* {forward}`TauCeti.norm_columnSquare_apply_sq_eq`, {forward}`TauCeti.norm_rowSquare_apply_sq_eq`:
+  pointwise Euclidean norm formulas for {name}`TauCeti.columnSquare` and {name}`TauCeti.rowSquare`.
+* {forward}`TauCeti.exists_mul_columnSquare_and_norm_columnSquare_le_one`: polar factorization
+  $`b(k) = u(k) \cdot \operatorname{columnSquare}(b)` with
+  $`\|\operatorname{columnSquare}(u)\| \le 1`.
 
 ## References
 
-* G. Pisier and Q. Xu, *Non-commutative `Lᵖ`-spaces*, *Handbook of the Geometry of Banach Spaces*,
+* G. Pisier and Q. Xu, _Non-commutative $`L^p`-spaces_, _Handbook of the Geometry of Banach Spaces_,
   Vol. 2, North-Holland, 2003, §2.
 -/
 
@@ -53,8 +64,8 @@ namespace TauCeti
 
 variable {ι m : Type*} [Fintype m] [DecidableEq m]
 
-/-- Stacking a finite family of `m × m` C⋆-matrices into a column operator
-`EuclideanSpace ℂ m →ₗ[ℂ] PiLp 2 (fun _ : ι => EuclideanSpace ℂ m)`. -/
+/-- Stacking a finite family of $`m \times m` C⋆-matrices into a column operator
+{lean}`EuclideanSpace ℂ m →ₗ[ℂ] PiLp 2 (fun _ : ι => EuclideanSpace ℂ m)`. -/
 def columnEuclideanLM :
     (ι → CStarMatrix m m ℂ) →ₗ[ℂ]
       (EuclideanSpace ℂ m →ₗ[ℂ] PiLp 2 fun _ : ι => EuclideanSpace ℂ m) where
@@ -63,13 +74,13 @@ def columnEuclideanLM :
   map_add' _ _ := by ext v k; simp
   map_smul' _ _ := by ext v k; simp
 
-/-- Applying `columnEuclideanLM b` to `v` and evaluating at coordinate `k` applies
-`CStarMatrix.toEuclideanCLM (b k)` to `v`. -/
+/-- Applying {lean}`columnEuclideanLM b` to {lean}`v` and evaluating at coordinate {lean}`k` applies
+{lean}`CStarMatrix.toEuclideanCLM (b k)` to {lean}`v`. -/
 @[simp] theorem columnEuclideanLM_apply (b : ι → CStarMatrix m m ℂ) (v : EuclideanSpace ℂ m)
     (k : ι) : (columnEuclideanLM b v).ofLp k = CStarMatrix.toEuclideanCLM (b k) v := (rfl)
 
-/-- Stacking the coordinate projections of an operator `T` into `PiLp` via `columnEuclideanLM`
-recovers `T`. -/
+/-- Stacking the coordinate projections of an operator {lean}`T` into {name}`PiLp` via
+{name}`columnEuclideanLM` recovers {lean}`T`. -/
 theorem columnEuclideanLM_projₗ
     (T : EuclideanSpace ℂ m →ₗ[ℂ] PiLp 2 fun _ : ι => EuclideanSpace ℂ m) :
     columnEuclideanLM (fun k => CStarMatrix.toEuclideanCLM.symm
@@ -77,8 +88,8 @@ theorem columnEuclideanLM_projₗ
   ext v k
   simp
 
-/-- The column Gram operator `(columnEuclideanLM b).adjoint ∘ₗ columnEuclideanLM b` agrees with
-the Euclidean operator of `∑ k, star (b k) * b k`. -/
+/-- The column Gram operator {lean}`(columnEuclideanLM b).adjoint ∘ₗ columnEuclideanLM b` agrees
+with the Euclidean operator of {lean}`∑ k, star (b k) * b k`. -/
 theorem adjoint_comp_columnEuclideanLM [Fintype ι] (b : ι → CStarMatrix m m ℂ) :
     (columnEuclideanLM b).adjoint ∘ₗ columnEuclideanLM b =
       (CStarMatrix.toEuclideanCLM (∑ k, star (b k) * b k)).toLinearMap :=
@@ -88,8 +99,8 @@ theorem adjoint_comp_columnEuclideanLM [Fintype ι] (b : ι → CStarMatrix m m 
       map_star, mul_apply_eq_comp, ContinuousLinearMap.star_eq_adjoint,
       ContinuousLinearMap.adjoint_inner_right]
 
-/-- The operator modulus `|columnEuclideanLM b|` agrees with the Euclidean operator of
-`columnSquare b`. -/
+/-- The operator modulus {lean}`(columnEuclideanLM b).operatorAbs` agrees with the Euclidean
+operator of {lean}`columnSquare b`. -/
 theorem operatorAbs_columnEuclideanLM [Fintype ι] (b : ι → CStarMatrix m m ℂ) :
     (columnEuclideanLM b).operatorAbs =
       (CStarMatrix.toEuclideanCLM (columnSquare b)).toLinearMap := by
@@ -105,8 +116,9 @@ theorem operatorAbs_columnEuclideanLM [Fintype ι] (b : ι → CStarMatrix m m �
   exact LinearMap.ext fun v => DFunLike.congr_fun
     ((LinearMap.toContinuousLinearMap_operatorAbs _).trans (CFC.sqrt_unique hsq hnonneg)) v
 
-/-- Pointwise Euclidean norm of `columnSquare b`:
-`‖toEuclideanCLM (columnSquare b) ξ‖ ^ 2 = ∑ k, ‖toEuclideanCLM (b k) ξ‖ ^ 2`. -/
+/-- Pointwise Euclidean norm of {lean}`columnSquare b`:
+{lean}`‖CStarMatrix.toEuclideanCLM (columnSquare b) ξ‖ ^ 2 = ∑ k, ‖CStarMatrix.toEuclideanCLM (b k) ξ‖ ^ 2`.
+-/
 theorem norm_columnSquare_apply_sq_eq [Fintype ι] (b : ι → CStarMatrix m m ℂ)
     (ξ : EuclideanSpace ℂ m) :
     ‖CStarMatrix.toEuclideanCLM (columnSquare b) ξ‖ ^ 2 =
@@ -116,8 +128,9 @@ theorem norm_columnSquare_apply_sq_eq [Fintype ι] (b : ι → CStarMatrix m m �
   rw [h, LinearMap.norm_operatorAbs_apply, PiLp.norm_sq_eq_of_L2]
   simp
 
-/-- Pointwise Euclidean norm of `rowSquare x`:
-`‖toEuclideanCLM (rowSquare x) ξ‖ ^ 2 = ∑ k, ‖toEuclideanCLM (star (x k)) ξ‖ ^ 2`. -/
+/-- Pointwise Euclidean norm of {lean}`rowSquare x`:
+{lean}`‖CStarMatrix.toEuclideanCLM (rowSquare x) ξ‖ ^ 2 = ∑ k, ‖CStarMatrix.toEuclideanCLM (star (x k)) ξ‖ ^ 2`.
+-/
 theorem norm_rowSquare_apply_sq_eq [Fintype ι] (x : ι → CStarMatrix m m ℂ)
     (ξ : EuclideanSpace ℂ m) :
     ‖CStarMatrix.toEuclideanCLM (rowSquare x) ξ‖ ^ 2 =
@@ -125,8 +138,9 @@ theorem norm_rowSquare_apply_sq_eq [Fintype ι] (x : ι → CStarMatrix m m ℂ)
   rw [rowSquare_eq_columnSquare_star, norm_columnSquare_apply_sq_eq]
 
 omit [DecidableEq m] in
-/-- Polar decomposition through `columnSquare`: `b k = u k * columnSquare b` with
-`‖columnSquare u‖ ≤ 1`. -/
+/-- Polar decomposition through {name}`columnSquare`:
+$`b(k) = u(k) \cdot \operatorname{columnSquare}(b)` with
+$`\|\operatorname{columnSquare}(u)\| \le 1`. -/
 theorem exists_mul_columnSquare_and_norm_columnSquare_le_one [Fintype ι]
     (b : ι → CStarMatrix m m ℂ) :
     ∃ u : ι → CStarMatrix m m ℂ, (∀ k, b k = u k * columnSquare b) ∧ ‖columnSquare u‖ ≤ 1 := by

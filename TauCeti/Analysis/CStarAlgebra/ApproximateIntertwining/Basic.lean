@@ -7,51 +7,75 @@ module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import TauCeti.Analysis.CStarAlgebra.InductiveLimit.Sequential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliott's approximate intertwining of sequential C⋆-systems
 
 Given two sequential inductive systems of (possibly non-unital) C⋆-algebras
-`A₀ →[α₀] A₁ →[α₁] ⋯` and `B₀ →[β₀] B₁ →[β₁] ⋯` with possibly non-injective connecting maps and
-compatible colimit cocones `ιA : ∀ n, A n →⋆ₙₐ[ℂ] C` and `ιB : ∀ n, B n →⋆ₙₐ[ℂ] D`, Elliott's
-approximate-intertwining criterion produces a `⋆`-isomorphism `C ≃⋆ₐ[ℂ] D` from stage maps
-`φ n : A n →⋆ₙₐ[ℂ] B (n + 1)` and `ψ n : B n →⋆ₙₐ[ℂ] A n` whose triangles commute up to summable
-errors on propagating stagewise-dense sets `F n ⊆ A n` and `G n ⊆ B n`.
+$`A_0 \xrightarrow{\alpha_0} A_1 \xrightarrow{\alpha_1} \cdots` and
+$`B_0 \xrightarrow{\beta_0} B_1 \xrightarrow{\beta_1} \cdots` with possibly non-injective connecting
+maps and compatible colimit cocones $`\iota_A`, consisting of non-unital $`\mathbb{C}`-linear
+$`\star`-homomorphisms from $`A(n)` to $`C` for all $`n` and $`\iota_B`, consisting of non-unital
+$`\mathbb{C}`-linear $`\star`-homomorphisms from $`B(n)` to $`D` for all $`n`, Elliott's
+approximate-intertwining criterion produces a $`\star`-isomorphism $`C \simeq_{\star, \mathbb{C}} D`
+from stage maps $`\varphi(n)`, a non-unital $`\mathbb{C}`-linear $`\star`-homomorphism from $`A(n)`
+to $`B(n + 1)` and $`\psi(n)`, a non-unital $`\mathbb{C}`-linear $`\star`-homomorphism from $`B(n)`
+to $`A(n)` whose triangles commute up to summable errors on propagating stagewise-dense sets
+$`F n \subseteq A n` and $`G n \subseteq B n`.
 
 The construction factors through a one-sided approximate-cocone theorem
-(`IsApproximateCocone.hom`), which builds a `⋆`-homomorphism `C →⋆ₙₐ[ℂ] D` with a quantitative
-tail-error bound whenever stage maps `ξ n : A n →⋆ₙₐ[ℂ] D` satisfy
-`‖ξ (n + 1) (α n a) - ξ n a‖ ≤ τ n` on `F n` with `Summable τ`, descending the pointwise limit
-cocone via the exact universal lift `IsSeqColimitCocone.lift`. Applying `IsApproximateCocone.hom`
-in both directions and checking the two composite identities on dense stage elements yields
-`IsApproximateIntertwining.equiv` together with its forward and backward tail estimates. When the
-stages are separable, `denseSeed` supplies canonical finite diagonal subsets discharging asymptotic
-stagewise density (`exists_approx_of_denseSeed_subset`).
+({forward (full := TauCeti.IsApproximateCocone.hom)}`IsApproximateCocone.hom`), which builds a
+$`\star`-homomorphism (non-unital, $`\mathbb{C}`-linear) from $`C` to $`D` with a quantitative
+tail-error bound whenever stage maps $`\xi(n)`, non-unital $`\mathbb{C}`-linear
+$`\star`-homomorphisms from $`A(n)` to $`D`, satisfy
+$`\|\xi (n + 1) (\alpha n a) - \xi n a\| \le \tau n` on $`F(n)` with
+{forward_lean}`Summable (τ : ℕ → ℝ)`, descending the pointwise limit cocone via the exact universal
+lift {name (full := TauCeti.IsSeqColimitCocone.lift)}`IsSeqColimitCocone.lift`. Applying
+{forward (full := TauCeti.IsApproximateCocone.hom)}`IsApproximateCocone.hom` in both directions and
+checking the two composite identities on dense stage elements yields
+{forward (full := TauCeti.IsApproximateIntertwining.equiv)}`IsApproximateIntertwining.equiv`
+together with its forward and backward tail estimates. When the stages are separable,
+{forward (full := TauCeti.denseSeed)}`denseSeed` supplies canonical finite diagonal subsets
+discharging asymptotic stagewise density
+({forward (full := TauCeti.exists_approx_of_denseSeed_subset)}`exists_approx_of_denseSeed_subset`).
 
 ## Main definitions and results
 
-* `TauCeti.denseSeed` and `TauCeti.exists_approx_of_denseSeed_subset`: finite diagonal seed sets on
-  separable stages whose forward supersets asymptotically approximate every stage element.
-* `TauCeti.IsApproximateCocone` and `TauCeti.IsApproximateCocone.hom`: one-sided limit
-  `⋆`-homomorphism from an approximate cocone, with uniqueness (`hom_unique`,
-  `comp_hom_eq_of_norm_sub_le`) and tail estimate `IsApproximateCocone.norm_hom_sub_le`.
-* `TauCeti.IsApproximateIntertwining` and `TauCeti.IsApproximateIntertwining.equiv`: two-sided
-  approximate intertwining inducing `C ≃⋆ₐ[ℂ] D`, with one-sided cocones
-  `isApproximateCocone_forward` and `isApproximateCocone_backward`, uniqueness `equiv_unique` and
-  `equiv_symm_unique`, and forward/backward tail estimates `norm_equiv_sub_le` and
-  `norm_equiv_symm_sub_le`.
-* `TauCeti.IsApproximateIntertwining.exists_of_forall_finset_approx`: recursive zig-zag construction
-  of an approximate intertwining from finite-set approximation families.
-* `TauCeti.exists_starAlgEquiv_of_forall_finset_approx`: approximate intertwining `⋆`-isomorphism
-  from almost inverse families on separable C⋆-algebras.
+* {forward}`TauCeti.denseSeed` and {forward}`TauCeti.exists_approx_of_denseSeed_subset`: finite
+  diagonal seed sets on separable stages whose forward supersets asymptotically approximate every
+  stage element.
+* {forward}`TauCeti.IsApproximateCocone` and {forward}`TauCeti.IsApproximateCocone.hom`: one-sided
+  limit $`\star`-homomorphism from an approximate cocone, with uniqueness
+  ({forward (full := TauCeti.IsApproximateCocone.hom_unique)}`hom_unique`,
+  {forward (full := TauCeti.IsApproximateCocone.comp_hom_eq_of_norm_sub_le)}`comp_hom_eq_of_norm_sub_le`)
+  and tail estimate
+  {forward (full := TauCeti.IsApproximateCocone.norm_hom_sub_le)}`IsApproximateCocone.norm_hom_sub_le`.
+* {forward}`TauCeti.IsApproximateIntertwining` and
+  {forward}`TauCeti.IsApproximateIntertwining.equiv`: two-sided approximate intertwining inducing
+  $`C \simeq_{\star, \mathbb{C}} D`, with one-sided cocones
+  {forward (full := TauCeti.IsApproximateIntertwining.isApproximateCocone_forward)}`isApproximateCocone_forward`
+  and
+  {forward (full := TauCeti.IsApproximateIntertwining.isApproximateCocone_backward)}`isApproximateCocone_backward`,
+  uniqueness {forward (full := TauCeti.IsApproximateIntertwining.equiv_unique)}`equiv_unique` and
+  {forward (full := TauCeti.IsApproximateIntertwining.equiv_symm_unique)}`equiv_symm_unique`, and
+  forward/backward tail estimates
+  {forward (full := TauCeti.IsApproximateIntertwining.norm_equiv_sub_le)}`norm_equiv_sub_le` and
+  {forward (full := TauCeti.IsApproximateIntertwining.norm_equiv_symm_sub_le)}`norm_equiv_symm_sub_le`.
+* {forward}`TauCeti.IsApproximateIntertwining.exists_of_forall_finset_approx`: recursive zig-zag
+  construction of an approximate intertwining from finite-set approximation families.
+* {forward}`TauCeti.exists_starAlgEquiv_of_forall_finset_approx`: approximate intertwining
+  $`\star`-isomorphism from almost inverse families on separable C⋆-algebras.
 
 ## References
 
-* G. A. Elliott, *On the classification of C⋆-algebras of real rank zero*, J. Reine Angew. Math.
+* G. A. Elliott, _On the classification of C⋆-algebras of real rank zero_, J. Reine Angew. Math.
   443 (1993), Theorem 2.1.
-* E. Kirchberg and N. C. Phillips, *Embedding of exact C⋆-algebras in the Cuntz algebra `O₂`*,
+* E. Kirchberg and N. C. Phillips, _Embedding of exact C⋆-algebras in the Cuntz algebra $`O_2`_,
   J. reine angew. Math. 525 (2000), Lemma 0.6.
-* M. Rørdam, *Classification of Nuclear C⋆-Algebras*, Encyclopaedia of Mathematical Sciences 126,
+* M. Rørdam, _Classification of Nuclear C⋆-Algebras_, Encyclopaedia of Mathematical Sciences 126,
   Springer (2002), §2.3, Proposition 2.3.2.
 -/
 
@@ -68,13 +92,14 @@ variable {X : ℕ → Type*} [∀ n, NonUnitalCStarAlgebra (X n)]
   [∀ n, TopologicalSpace.SeparableSpace (X n)]
 
 open Classical in
-/-- Finite diagonal seed at stage `m` collecting the `(m - i)`-th term of a countable dense
-sequence in each earlier stage `i ≤ m` pushed forward to `X m` along `seqTransHom`. -/
+/-- Finite diagonal seed at stage {lean}`m` collecting the $`(m - i)`-th term of a countable dense
+sequence in each earlier stage $`i \le m` pushed forward to {lean}`X m` along {name}`seqTransHom`.
+-/
 noncomputable def denseSeed (γ : ∀ n, X n →⋆ₙₐ[ℂ] X (n + 1)) (m : ℕ) : Finset (X m) :=
   (Finset.Iic m).attach.image fun i ↦
     seqTransHom γ (Finset.mem_Iic.mp i.property) (TopologicalSpace.denseSeq (X i.val) (m - i.val))
 
-/-- Membership characterization for `denseSeed γ m`. -/
+/-- Membership characterization for {lean}`denseSeed γ m`. -/
 theorem mem_denseSeed_iff (γ : ∀ n, X n →⋆ₙₐ[ℂ] X (n + 1)) {m : ℕ} {x : X m} :
     x ∈ denseSeed γ m ↔
       ∃ (i : ℕ) (h : i ≤ m),
@@ -83,14 +108,14 @@ theorem mem_denseSeed_iff (γ : ∀ n, X n →⋆ₙₐ[ℂ] X (n + 1)) {m : ℕ
   simp only [denseSeed, Finset.mem_image, Finset.mem_attach, true_and, Subtype.exists,
     Finset.mem_Iic]
 
-/-- The pushed dense-sequence term from stage `i ≤ m` belongs to `denseSeed γ m`. -/
+/-- The pushed dense-sequence term from stage $`i \le m` belongs to {lean}`denseSeed γ m`. -/
 theorem seqTransHom_denseSeq_mem_denseSeed (γ : ∀ n, X n →⋆ₙₐ[ℂ] X (n + 1)) {i m : ℕ}
     (h : i ≤ m) :
     seqTransHom γ h (TopologicalSpace.denseSeq (X i) (m - i)) ∈ denseSeed γ m :=
   (mem_denseSeed_iff γ).mpr ⟨i, h, rfl⟩
 
-/-- Any family of stage subsets `H m ⊆ X m` containing `denseSeed γ m` at every stage
-asymptotically approximates every stage element along `seqTransHom γ`. -/
+/-- Any family of stage subsets $`H m \subseteq X m` containing {lean}`denseSeed γ` $`m` at every
+stage asymptotically approximates every stage element along {lean}`seqTransHom γ`. -/
 theorem exists_approx_of_denseSeed_subset (γ : ∀ n, X n →⋆ₙₐ[ℂ] X (n + 1))
     {H : ∀ n, Set (X n)} (hseed : ∀ m, (denseSeed γ m : Set (X m)) ⊆ H m)
     (n : ℕ) (x : X n) (r : ℝ) (hr : 0 < r) :
@@ -111,18 +136,19 @@ section ApproximateCocone
 variable {A : ℕ → Type*} [∀ n, NonUnitalCStarAlgebra (A n)]
   {C D : Type*} [NonUnitalCStarAlgebra C] [NonUnitalCStarAlgebra D]
 
-/-- Stage maps `ξ : ∀ n, A n →⋆ₙₐ[ℂ] D` form an *approximate cocone* on a sequential C⋆-system
-`(A, α)` relative to propagating subsets `F n ⊆ A n` and summable step tolerances `τ : ℕ → ℝ` when
-every stage element can be approximated to arbitrary accuracy in some later `F (n + k)` and
-`‖ξ (n + 1) (α n a) - ξ n a‖ ≤ τ n` on `F n`. -/
+/-- Stage maps {lean}`ξ : ∀ n, A n →⋆ₙₐ[ℂ] D` form an _approximate cocone_ on a sequential C⋆-system
+$`(A, \alpha)` relative to propagating subsets $`F n \subseteq A n` and summable step tolerances
+$`\tau : \mathbb{N} \to \mathbb{R}` when every stage element can be approximated to arbitrary
+accuracy in some later $`F(n + k)` and $`\|\xi (n + 1) (\alpha n a) - \xi n a\| \le \tau n` on
+$`F(n)`. -/
 structure IsApproximateCocone (α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)) (ξ : ∀ n, A n →⋆ₙₐ[ℂ] D)
     (F : ∀ n, Set (A n)) (τ : ℕ → ℝ) : Prop where
-  /-- Forward propagation of the approximating subsets along `α`. -/
+  /-- Forward propagation of the approximating subsets along {lean}`α`. -/
   mapsTo (n : ℕ) ⦃a : A n⦄ : a ∈ F n → α n a ∈ F (n + 1)
-  /-- Asymptotic stagewise density of `(F n)` along `α`. -/
+  /-- Asymptotic stagewise density of {lean}`(F n)` along {lean}`α`. -/
   approx (n : ℕ) (a : A n) (ε : ℝ) :
     0 < ε → ∃ k, ∃ x ∈ F (n + k), ‖seqTransHom α (Nat.le_add_right n k) a - x‖ < ε
-  /-- Stepwise Cauchy estimate on `F n`. -/
+  /-- Stepwise Cauchy estimate on {lean}`F n`. -/
   norm_sub_le (n : ℕ) ⦃a : A n⦄ : a ∈ F n → ‖ξ (n + 1) (α n a) - ξ n a‖ ≤ τ n
   /-- Summability of the step tolerances. -/
   summable : Summable τ
@@ -184,7 +210,9 @@ private theorem exists_stageHom (hc : IsApproximateCocone α ξ F τ) (n : ℕ) 
     (f := fun k ↦ (ξ (n + k)).comp (seqTransHom α (Nat.le_add_right n k)))
     dense_univ fun a _ ↦ hc.cauchySeq_offset n a
 
-/-- Stagewise limit `⋆`-homomorphism `A n →⋆ₙₐ[ℂ] D` constructed from an approximate cocone. -/
+/-- Stagewise limit $`\star`-homomorphism {lean}`A n →⋆ₙₐ[ℂ] D` constructed from an approximate
+cocone.
+-/
 private noncomputable def stageHom (hc : IsApproximateCocone α ξ F τ) (n : ℕ) :
     A n →⋆ₙₐ[ℂ] D :=
   (hc.exists_stageHom n).choose
@@ -208,14 +236,15 @@ private theorem stageHom_comp (hc : IsApproximateCocone α ξ F τ) (n : ℕ) :
   simpa only [NonUnitalStarAlgHom.comp_apply, seqTransHom_le_succ] using
     hc.stageHom_seqTransHom (Nat.le_succ n) a
 
-/-- The `⋆`-homomorphism `C →⋆ₙₐ[ℂ] D` induced by an approximate cocone on a sequential colimit
-cocone. -/
+/-- The $`\star`-homomorphism {lean}`C →⋆ₙₐ[ℂ] D` induced by an approximate cocone on a sequential
+colimit cocone. -/
 noncomputable def hom (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimitCocone α ι) :
     C →⋆ₙₐ[ℂ] D :=
   hι.lift hc.stageHom hc.stageHom_comp
 
-/-- On every stage element `a : A n`, the forward images `ξ (n + k) (seqTransHom α _ a)` converge
-in norm to `hc.hom hι (ι n a)`. -/
+/-- On every stage element {lean}`a : A n`, the forward images
+$`\xi(n + k, \operatorname{seqTransHom}(\alpha_a))` converge in norm to {lean}`hc.hom hι (ι n a)`.
+-/
 theorem tendsto_hom (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimitCocone α ι)
     (n : ℕ) (a : A n) :
     Tendsto (fun k ↦ ξ (n + k) (seqTransHom α (Nat.le_add_right n k) a))
@@ -223,7 +252,7 @@ theorem tendsto_hom (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimitCoc
   rw [hom, hι.lift_apply]
   exact hc.tendsto_stageHom n a
 
-/-- Uniqueness of the limit `⋆`-homomorphism induced by an approximate cocone. -/
+/-- Uniqueness of the limit $`\star`-homomorphism induced by an approximate cocone. -/
 theorem hom_unique (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimitCocone α ι)
     {Φ : C →⋆ₙₐ[ℂ] D}
     (hΦ : ∀ n a, Tendsto (fun k ↦ ξ (n + k) (seqTransHom α (Nat.le_add_right n k) a))
@@ -231,8 +260,8 @@ theorem hom_unique (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimitCoco
     Φ = hc.hom hι :=
   hι.hom_ext fun n a ↦ tendsto_nhds_unique (hΦ n a) (hc.tendsto_hom hι n a)
 
-/-- Quantitative tail-error bound: on `a ∈ F n`, `hc.hom hι (ι n a)` is within `∑' k, τ (n + k)`
-of the stage map `ξ n a`. -/
+/-- Quantitative tail-error bound: on {lean}`a ∈ F n`, {lean}`hc.hom hι (ι n a)` is within
+{lean}`∑' k, τ (n + k)` of the stage map {lean}`ξ n a`. -/
 theorem norm_hom_sub_le (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimitCocone α ι)
     {n : ℕ} {a : A n} (ha : a ∈ F n) :
     ‖hc.hom hι (ι n a) - ξ n a‖ ≤ ∑' k, τ (n + k) := by
@@ -241,8 +270,8 @@ theorem norm_hom_sub_le (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimi
   exact dist_le_tsum_of_dist_le_of_tendsto₀ (fun k ↦ τ (n + k)) (hc.dist_step_le ha)
     (hc.summable.comp_injective (add_right_injective n)) (hc.tendsto_hom hι n a)
 
-/-- Postcomposing `hc.hom hι` with `Ψ` equals `Θ` whenever `Ψ (ξ n a)` approximates `Θ (ι n a)` on
-`F n` within a vanishing error `r n → 0`. -/
+/-- Postcomposing {lean}`hc.hom hι` with {lean}`Ψ` equals {lean}`Θ` whenever $`\Psi(\xi(n, a))`
+approximates $`\Theta(\iota(n, a))` on $`F(n)` within a vanishing error $`r n \to 0`. -/
 theorem comp_hom_eq_of_norm_sub_le {E : Type*} [NonUnitalCStarAlgebra E]
     (hc : IsApproximateCocone α ξ F τ) (hι : IsSeqColimitCocone α ι)
     {Ψ : D →⋆ₙₐ[ℂ] E} {Θ : C →⋆ₙₐ[ℂ] E} {r : ℕ → ℝ}
@@ -273,37 +302,40 @@ section Intertwining
 variable {A B : ℕ → Type*} [∀ n, NonUnitalCStarAlgebra (A n)] [∀ n, NonUnitalCStarAlgebra (B n)]
   {C D : Type*} [NonUnitalCStarAlgebra C] [NonUnitalCStarAlgebra D]
 
-/-- An *approximate intertwining* between sequential C⋆-systems `(A, α)` and `(B, β)` consists of
-stage maps `φ n : A n →⋆ₙₐ[ℂ] B (n + 1)` and `ψ n : B n →⋆ₙₐ[ℂ] A n`, propagating subsets
-`F n ⊆ A n` and `G n ⊆ B n` that asymptotically approximate every stage element, and summable
-triangle tolerances `δ, ε : ℕ → ℝ` bounding `‖ψ (n + 1) (φ n a) - α n a‖ ≤ δ n` on `F n` and
-`‖φ n (ψ n b) - β n b‖ ≤ ε n` on `G n` (Rørdam, *Classification of Nuclear C⋆-Algebras*,
-Proposition 2.3.2). -/
+/-- An _approximate intertwining_ between sequential C⋆-systems $`(A, \alpha)` and $`(B, \beta)`
+consists of stage maps $`\varphi(n)`, a non-unital $`\mathbb{C}`-linear $`\star`-homomorphism from
+$`A(n)` to $`B(n + 1)` and $`\psi(n)`, a non-unital $`\mathbb{C}`-linear $`\star`-homomorphism from
+$`B(n)` to $`A(n)`, propagating subsets $`F n \subseteq A n` and $`G n \subseteq B n` that
+asymptotically approximate every stage element, and summable triangle tolerances
+$`\delta, \varepsilon : \mathbb{N} \to \mathbb{R}` bounding
+$`\|\psi (n + 1) (\varphi n a) - \alpha n a\| \le \delta n` on $`F(n)` and
+$`\|\varphi n (\psi n b) - \beta n b\| \le \varepsilon n` on $`G(n)` (Rørdam, _Classification of
+Nuclear C⋆-Algebras_, Proposition 2.3.2). -/
 structure IsApproximateIntertwining
     (α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)) (β : ∀ n, B n →⋆ₙₐ[ℂ] B (n + 1))
     (φ : ∀ n, A n →⋆ₙₐ[ℂ] B (n + 1)) (ψ : ∀ n, B n →⋆ₙₐ[ℂ] A n)
     (F : ∀ n, Set (A n)) (G : ∀ n, Set (B n)) (δ ε : ℕ → ℝ) : Prop where
-  /-- Forward propagation of `F` along `α`. -/
+  /-- Forward propagation of {lean}`F` along {lean}`α`. -/
   mapsTo_α (n : ℕ) ⦃a : A n⦄ : a ∈ F n → α n a ∈ F (n + 1)
-  /-- Forward propagation of `G` along `β`. -/
+  /-- Forward propagation of {lean}`G` along {lean}`β`. -/
   mapsTo_β (n : ℕ) ⦃b : B n⦄ : b ∈ G n → β n b ∈ G (n + 1)
-  /-- Propagation from `F n` into `G (n + 1)` under `φ n`. -/
+  /-- Propagation from {lean}`F n` into {lean}`G (n + 1)` under {lean}`φ n`. -/
   mapsTo_φ (n : ℕ) ⦃a : A n⦄ : a ∈ F n → φ n a ∈ G (n + 1)
-  /-- Propagation from `G n` into `F n` under `ψ n`. -/
+  /-- Propagation from {lean}`G n` into {lean}`F n` under {lean}`ψ n`. -/
   mapsTo_ψ (n : ℕ) ⦃b : B n⦄ : b ∈ G n → ψ n b ∈ F n
-  /-- Asymptotic stagewise density of `(F n)` along `α`. -/
+  /-- Asymptotic stagewise density of {lean}`(F n)` along {lean}`α`. -/
   approx_A (n : ℕ) (a : A n) (r : ℝ) :
     0 < r → ∃ k, ∃ x ∈ F (n + k), ‖seqTransHom α (Nat.le_add_right n k) a - x‖ < r
-  /-- Asymptotic stagewise density of `(G n)` along `β`. -/
+  /-- Asymptotic stagewise density of {lean}`(G n)` along {lean}`β`. -/
   approx_B (n : ℕ) (b : B n) (r : ℝ) :
     0 < r → ∃ k, ∃ y ∈ G (n + k), ‖seqTransHom β (Nat.le_add_right n k) b - y‖ < r
-  /-- Upper-triangle commutation estimate on `F n`. -/
+  /-- Upper-triangle commutation estimate on {lean}`F n`. -/
   norm_ψ_φ_sub_le (n : ℕ) ⦃a : A n⦄ : a ∈ F n → ‖ψ (n + 1) (φ n a) - α n a‖ ≤ δ n
-  /-- Lower-triangle commutation estimate on `G n`. -/
+  /-- Lower-triangle commutation estimate on {lean}`G n`. -/
   norm_φ_ψ_sub_le (n : ℕ) ⦃b : B n⦄ : b ∈ G n → ‖φ n (ψ n b) - β n b‖ ≤ ε n
-  /-- Summability of the upper-triangle tolerances `δ`. -/
+  /-- Summability of the upper-triangle tolerances {lean}`δ`. -/
   summable_δ : Summable δ
-  /-- Summability of the lower-triangle tolerances `ε`. -/
+  /-- Summability of the lower-triangle tolerances {lean}`ε`. -/
   summable_ε : Summable ε
 
 namespace IsApproximateIntertwining
@@ -327,8 +359,8 @@ private theorem norm_cocone_sub_le {X : Type*} [NonUnitalCStarAlgebra X]
       gcongr
       exact NonUnitalStarAlgHom.norm_apply_le _ _
 
-/-- The forward stage maps `(ιB (n + 1)).comp (φ n)` form an approximate cocone on `(A, α)` with
-step error `δ n + ε (n + 1)`. -/
+/-- The forward stage maps {lean}`fun n ↦ (ιB (n + 1)).comp (φ n)` form an approximate cocone on
+$`(A, \alpha)` with step error $`\delta n + \varepsilon (n + 1)`. -/
 theorem isApproximateCocone_forward (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιB : IsSeqColimitCocone β ιB) :
     IsApproximateCocone α (fun n ↦ (ιB (n + 1)).comp (φ n)) F (fun n ↦ δ n + ε (n + 1)) where
@@ -339,8 +371,8 @@ theorem isApproximateCocone_forward (h : IsApproximateIntertwining α β φ ψ F
     (norm_cocone_sub_le hιB (n + 1) (φ (n + 1)) (α n a) (ψ (n + 1) (φ n a)) (φ n a)).trans
       (add_le_add (h.norm_ψ_φ_sub_le n ha) (h.norm_φ_ψ_sub_le (n + 1) (h.mapsTo_φ n ha)))
 
-/-- The backward stage maps `(ιA n).comp (ψ n)` form an approximate cocone on `(B, β)` with step
-error `ε n + δ n`. -/
+/-- The backward stage maps {lean}`fun n ↦ (ιA n).comp (ψ n)` form an approximate cocone on
+$`(B, \beta)` with step error $`\varepsilon n + \delta n`. -/
 theorem isApproximateCocone_backward (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) :
     IsApproximateCocone β (fun n ↦ (ιA n).comp (ψ n)) G (fun n ↦ ε n + δ n) where
@@ -395,8 +427,8 @@ private theorem forward_comp_backward (h : IsApproximateIntertwining α β φ ψ
   rw [← hιB.comp_apply n b, ← map_sub]
   exact (NonUnitalStarAlgHom.norm_apply_le _ _).trans (h.norm_φ_ψ_sub_le n hb)
 
-/-- Elliott's approximate-intertwining `⋆`-isomorphism `C ≃⋆ₐ[ℂ] D` constructed from mutually
-inverse forward and backward approximate cocones (Rørdam, Proposition 2.3.2). -/
+/-- Elliott's approximate-intertwining $`\star`-isomorphism {lean}`C ≃⋆ₐ[ℂ] D` constructed from
+mutually inverse forward and backward approximate cocones (Rørdam, Proposition 2.3.2). -/
 noncomputable def equiv (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) (hιB : IsSeqColimitCocone β ιB) : C ≃⋆ₐ[ℂ] D :=
   StarAlgEquiv.ofNonUnitalStarAlgHom
@@ -418,7 +450,7 @@ theorem toNonUnitalStarAlgHom_equiv_symm (h : IsApproximateIntertwining α β φ
       (h.isApproximateCocone_backward hιA).hom hιB :=
   StarAlgEquiv.toNonUnitalStarAlgHom_symm_ofNonUnitalStarAlgHom ..
 
-/-- Forward stagewise convergence characterizing `IsApproximateIntertwining.equiv`. -/
+/-- Forward stagewise convergence characterizing {name}`IsApproximateIntertwining.equiv`. -/
 theorem tendsto_equiv (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) (hιB : IsSeqColimitCocone β ιB) (n : ℕ) (a : A n) :
     Tendsto (fun k ↦ ιB (n + k + 1) (φ (n + k) (seqTransHom α (Nat.le_add_right n k) a)))
@@ -426,7 +458,8 @@ theorem tendsto_equiv (h : IsApproximateIntertwining α β φ ψ F G δ ε)
   rw [← StarAlgEquiv.toNonUnitalStarAlgHom_apply, h.toNonUnitalStarAlgHom_equiv]
   exact (h.isApproximateCocone_forward hιB).tendsto_hom hιA n a
 
-/-- Backward stagewise convergence characterizing `(IsApproximateIntertwining.equiv).symm`. -/
+/-- Backward stagewise convergence characterizing {name}`IsApproximateIntertwining.equiv`'s inverse
+({name}`StarAlgEquiv.symm`). -/
 theorem tendsto_equiv_symm (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) (hιB : IsSeqColimitCocone β ιB) (n : ℕ) (b : B n) :
     Tendsto (fun k ↦ ιA (n + k) (ψ (n + k) (seqTransHom β (Nat.le_add_right n k) b)))
@@ -434,7 +467,7 @@ theorem tendsto_equiv_symm (h : IsApproximateIntertwining α β φ ψ F G δ ε)
   rw [← StarAlgEquiv.toNonUnitalStarAlgHom_apply, h.toNonUnitalStarAlgHom_equiv_symm]
   exact (h.isApproximateCocone_backward hιA).tendsto_hom hιB n b
 
-/-- Uniqueness of the `⋆`-isomorphism induced by an approximate intertwining. -/
+/-- Uniqueness of the $`\star`-isomorphism induced by an approximate intertwining. -/
 theorem equiv_unique (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) (hιB : IsSeqColimitCocone β ιB)
     {θ : C ≃⋆ₐ[ℂ] D}
@@ -448,7 +481,7 @@ theorem equiv_unique (h : IsApproximateIntertwining α β φ ψ F G δ ε)
   ext x
   exact DFunLike.congr_fun heq x
 
-/-- Uniqueness of the inverse `⋆`-isomorphism induced by an approximate intertwining. -/
+/-- Uniqueness of the inverse $`\star`-isomorphism induced by an approximate intertwining. -/
 theorem equiv_symm_unique (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) (hιB : IsSeqColimitCocone β ιB)
     {η : D ≃⋆ₐ[ℂ] C}
@@ -462,8 +495,8 @@ theorem equiv_symm_unique (h : IsApproximateIntertwining α β φ ψ F G δ ε)
   ext x
   exact DFunLike.congr_fun heq x
 
-/-- Quantitative forward tail-error bound: on `a ∈ F n`, `h.equiv hιA hιB (ιA n a)` is within
-`∑' k, (δ (n + k) + ε (n + k + 1))` of `ιB (n + 1) (φ n a)`. -/
+/-- Quantitative forward tail-error bound: on {lean}`a ∈ F n`, {lean}`h.equiv hιA hιB (ιA n a)` is
+within {lean}`∑' k, (δ (n + k) + ε (n + k + 1))` of {lean}`ιB (n + 1) (φ n a)`. -/
 theorem norm_equiv_sub_le (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) (hιB : IsSeqColimitCocone β ιB) {n : ℕ} {a : A n}
     (ha : a ∈ F n) :
@@ -471,8 +504,9 @@ theorem norm_equiv_sub_le (h : IsApproximateIntertwining α β φ ψ F G δ ε)
   rw [← StarAlgEquiv.toNonUnitalStarAlgHom_apply, h.toNonUnitalStarAlgHom_equiv]
   exact (h.isApproximateCocone_forward hιB).norm_hom_sub_le hιA ha
 
-/-- Quantitative backward tail-error bound: on `b ∈ G n`, `(h.equiv hιA hιB).symm (ιB n b)` is
-within `∑' k, (ε (n + k) + δ (n + k))` of `ιA n (ψ n b)`. -/
+/-- Quantitative backward tail-error bound: on {lean}`b ∈ G n`,
+{lean}`(h.equiv hιA hιB).symm (ιB n b)` is within {lean}`∑' k, (ε (n + k) + δ (n + k))` of
+{lean}`ιA n (ψ n b)`. -/
 theorem norm_equiv_symm_sub_le (h : IsApproximateIntertwining α β φ ψ F G δ ε)
     (hιA : IsSeqColimitCocone α ιA) (hιB : IsSeqColimitCocone β ιB) {n : ℕ} {b : B n}
     (hb : b ∈ G n) :
@@ -608,12 +642,13 @@ private theorem image_Ψ_subset_zigZagSeq_F (n : ℕ) :
 
 end
 
-/-- **Generic zig-zag approximate intertwining from finite-set approximation families.** Given
-sequential systems `(A, α)` and `(B, β)` of separable C⋆-algebras and indexed stage-map families
-`Φ n : I n → A n →⋆ₙₐ[ℂ] B (n + 1)` and `Ψ n : J n → B n →⋆ₙₐ[ℂ] A n` such that every member of
-`Φ n` has a `δ n`-left-inverse in `Ψ (n + 1)` and every member of `Ψ n` has an `ε n`-left-inverse
-in `Φ n` on every finite set, an inductive zig-zag selects sequences `i n : I n`, `j n : J n` and
-propagating finite sets `F n`, `G n` forming an `IsApproximateIntertwining`. -/
+/-- *Generic zig-zag approximate intertwining from finite-set approximation families.* Given
+sequential systems $`(A, \alpha)` and $`(B, \beta)` of separable C⋆-algebras and indexed stage-map
+families {lean}`(Φ : ∀ n, I n → A n →⋆ₙₐ[ℂ] B (n + 1))` and {lean}`(Ψ : ∀ n, J n → B n →⋆ₙₐ[ℂ] A n)`
+such that every member of $`\Phi n` has a $`\delta n`-left-inverse in $`\Psi (n + 1)` and every
+member of $`\Psi n` has an $`\varepsilon n`-left-inverse in $`\Phi n` on every finite set, an
+inductive zig-zag selects sequences $`i(n) : I(n)`, $`j(n) : J(n)` and propagating finite sets
+$`F(n)`, $`G(n)` forming an {name}`IsApproximateIntertwining`. -/
 theorem IsApproximateIntertwining.exists_of_forall_finset_approx
     {α : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)} {β : ∀ n, B n →⋆ₙₐ[ℂ] B (n + 1)}
     {I J : ℕ → Type*} (j₀ : J 0)
@@ -649,11 +684,12 @@ theorem IsApproximateIntertwining.exists_of_forall_finset_approx
       summable_δ := hδ
       summable_ε := hε }
 
-/-- **Approximate intertwining from almost inverse families.** Let `A` and `B` be separable,
-and let `Φ i : A → B` (`i : I`) and `Ψ j : B → A` (`j : J`) be families of
-`⋆`-homomorphisms such that each `Φ i` has an almost left inverse in the family `Ψ` and each
-`Ψ j` an almost left inverse in the family `Φ`, on every finite set and to every positive
-tolerance. Then some sequence `Φ (i n)` converges pointwise to a `⋆`-isomorphism `A ≃ B`. -/
+/-- *Approximate intertwining from almost inverse families.* Let {lean}`A` and {lean}`B` be
+separable, and let $`\Phi i : A \to B` ($`i : I`) and $`\Psi j : B \to A` ($`j : J`) be families of
+$`\star`-homomorphisms such that each $`\Phi i` has an almost left inverse in the family {lean}`Ψ`
+and each $`\Psi j` an almost left inverse in the family {lean}`Φ`, on every finite set and to every
+positive tolerance. Then some sequence $`\Phi(i(n))` converges pointwise to a $`\star`-isomorphism
+$`A \simeq B`. -/
 theorem exists_starAlgEquiv_of_forall_finset_approx {A B : Type*} [NonUnitalCStarAlgebra A]
     [NonUnitalCStarAlgebra B] [TopologicalSpace.SeparableSpace A]
     [TopologicalSpace.SeparableSpace B] {I J : Type*} [Nonempty I]

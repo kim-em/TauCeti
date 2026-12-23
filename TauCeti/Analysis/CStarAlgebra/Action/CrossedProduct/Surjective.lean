@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.CStarAlgebra.Action.CrossedProduct.Universal
 public import TauCeti.Analysis.CStarAlgebra.Action.Ideal
 
+set_option doc.verso true
+
 /-!
 # Surjectivity of full crossed-product maps
 
@@ -28,8 +30,8 @@ map `FullCrossedProduct β μ →⋆ₙₐ[ℂ] 𝓜(ℂ, (FullCrossedProduct β
 
 ## References
 
-* Dana Williams, *Crossed Products of C*-Algebras*, Proposition 3.19.
-* Iain Raeburn, *On crossed products and Takai duality*, Proc. Edinburgh Math. Soc. 31 (1988),
+* Dana Williams, _Crossed Products of C\*-Algebras_, Proposition 3.19.
+* Iain Raeburn, _On crossed products and Takai duality_, Proc. Edinburgh Math. Soc. 31 (1988),
   321–330.
 -/
 
@@ -82,8 +84,9 @@ private theorem mul_mem_range_fullCrossedProductMap_left (φ : Hom α β)
     rw [integral_coefficientMultiplier_mul_groupMultiplier_fst] at hint
     exact hint ▸ (∫ s, F s ∂μ).property
 
-/-- A dense-range equivariant coefficient homomorphism induces a surjective full
-crossed-product homomorphism. For a surjective coefficient map, use `hφ.denseRange`. -/
+/-- A dense-range equivariant coefficient homomorphism induces a surjective full crossed-product
+homomorphism. For a surjective coefficient map, use {name}`Function.Surjective.denseRange` applied
+to the surjectivity hypothesis hφ. -/
 theorem surjective_fullCrossedProductMap (φ : Hom α β) (hφ : DenseRange φ) :
     Function.Surjective (φ.fullCrossedProductMap μ) := by
   have hsurj : Function.Surjective φ :=
