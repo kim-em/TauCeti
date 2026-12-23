@@ -8,24 +8,27 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.HomologyLift
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.RecoveredSubgroup
 
+set_option doc.verso true
+
 /-!
 # First homology of connected abelian covers
 
-For a homomorphism `φ : π₁(X, x) → H` to an abelian group, the actual cover constructed as
-`SubgroupQuotient x φ.ker` gives an exact pair
-`H₁(SubgroupQuotient x φ.ker; ℤ) → H₁(X; ℤ) → H`.
+For a homomorphism $`\varphi : \pi_1(X, x) \to H` to an abelian group, the actual cover constructed
+as $`\operatorname{SubgroupQuotient}(x, \ker \varphi)` gives an exact pair
+$`H_1(\operatorname{SubgroupQuotient}(x, \ker \varphi); \mathbb{Z}) \to H_1(X; \mathbb{Z}) \to H`.
 The first arrow is the map induced by the covering projection; the second is
-`HurewiczOne.homologyLift x φ`. If `φ` is surjective, the second arrow is surjective as well,
-giving the right-exact sequence ending in `H → 0`. The first arrow need not be injective.
-No torsion-freeness or finite-generation assumption on `H` is needed.
+{name (full := TauCeti.HurewiczOne.homologyLift)}`HurewiczOne.homologyLift` applied to $`x` and
+$`\varphi`. If $`\varphi` is surjective, the second arrow is surjective as well, giving the
+right-exact sequence ending in $`H \to 0`. The first arrow need not be injective. No
+torsion-freeness or finite-generation assumption on $`H` is needed.
 
 Exactness follows from the subgroup recovered by the projection and the natural degree-one
 Hurewicz isomorphism, rather than an assumed homological exactness property of the cover.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 2A.1.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* A. Hatcher, _Algebraic Topology_, Theorem 2A.1.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Choice 1.2, p. 211.
 -/
 
@@ -38,8 +41,8 @@ variable {X : Type} [TopologicalSpace X] [PathConnectedSpace X]
 variable [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
 variable {H : Type*} [AddCommGroup H]
 
-/-- The map on first integral homology induced by the covering associated to `ker φ` has
-image exactly the kernel of the homology lift of `φ`. -/
+/-- The map on first integral homology induced by the covering associated to $`\ker \varphi` has
+image exactly the kernel of the homology lift of {lean}`φ`. -/
 theorem exact_subgroupQuotientProj_homologyLift (x : X)
     (φ : FundamentalGroup X x →* Multiplicative H) :
     Function.Exact

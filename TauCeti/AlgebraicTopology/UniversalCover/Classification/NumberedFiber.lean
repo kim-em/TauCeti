@@ -15,120 +15,136 @@ import TauCeti.AlgebraicTopology.UniversalCover.Deck.Connected.Basic
 import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Monodromy
 import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Numbered, pointed and bare connected covers of degree `n`
+# Numbered, pointed and bare connected covers of degree $`n`
 
-A connected cover of degree `n` over a basepoint `x` can be rigidified in three ways, and each
+A connected cover of degree $`n` over a basepoint $`x` can be rigidified in three ways, and each
 rigidification has its own notion of isomorphism:
 
-* a **fibre-numbered** cover `TauCeti.ConnectedFiberNumberedCover x n` carries a numbering
-  `ν : p ⁻¹' {x} ≃ Fin n` of the fibre, and its isomorphisms preserve the label of every point of
-  the fibre;
-* a **pointed** cover `TauCeti.ConnectedPointedCover x n` carries one point of the fibre, and its
-  isomorphisms preserve that point;
-* a **bare** cover `TauCeti.ConnectedCover x n` carries neither, and its isomorphisms are all
-  isomorphisms of covers.
+* a *fibre-numbered* cover {forward_lean}`TauCeti.ConnectedFiberNumberedCover x n` carries a
+  numbering $`\nu : p^{-1}(\{x\}) \simeq \operatorname{Fin}(n)` of the fibre, and its isomorphisms
+  preserve the label of every point of the fibre;
+* a *pointed* cover {forward_lean}`TauCeti.ConnectedPointedCover x n` carries one point of the
+  fibre, and its isomorphisms preserve that point;
+* a *bare* cover {forward_lean}`TauCeti.ConnectedCover x n` carries neither, and its isomorphisms
+  are all isomorphisms of covers.
 
-All three are built on `TauCeti.ConnectedCoveringSpace X`. The degree is a parameter rather than
-something recovered afterwards: it is the cardinality of the fibre over `x`, recorded by the
-numbering itself or by the existence of one. Isomorphism is an equivalence relation in each case,
-and the three types of isomorphism classes are the quotients
-`TauCeti.ConnectedFiberNumberedCoverClass`, `TauCeti.ConnectedPointedCoverClass` and
-`TauCeti.ConnectedCoverClass`.
+All three are built on {forward_lean}`TauCeti.ConnectedCoveringSpace X`. The degree is a parameter
+rather than something recovered afterwards: it is the cardinality of the fibre over $`x`, recorded
+by the numbering itself or by the existence of one. Isomorphism is an equivalence relation in each
+case, and the three types of isomorphism classes are the quotients
+{forward}`TauCeti.ConnectedFiberNumberedCoverClass`, {forward}`TauCeti.ConnectedPointedCoverClass`
+and {forward}`TauCeti.ConnectedCoverClass`.
 
-The rigidifications are related by forgetful maps — forgetting the numbering, keeping only the
-point with a given label, forgetting the point — which descend to isomorphism classes and form a
-commuting triangle. The symmetric group `Equiv.Perm (Fin n)` acts on numberings by relabelling,
-`τ • ν = ν.trans τ`. The forgetful maps have these orbit descriptions:
+The rigidifications are related by forgetful maps — forgetting the numbering, keeping only the point
+with a given label, forgetting the point — which descend to isomorphism classes and form a commuting
+triangle. The symmetric group {forward_lean}`Equiv.Perm (Fin n)` acts on numberings by relabelling,
+$`\tau \bullet \nu = \tau \circ \nu`. The forgetful maps have these orbit descriptions:
 
 * two numbered classes have the same underlying cover exactly when they differ by a relabelling,
   so the bare classes are the relabelling orbits of the numbered ones
-  (`TauCeti.ConnectedFiberNumberedCoverClass.orbitRelQuotientEquiv`);
+  ({forward}`TauCeti.ConnectedFiberNumberedCoverClass.orbitRelQuotientEquiv`);
 * two marked numbered classes give the same pointed class exactly when a relabelling carries one
   to the other and carries its marked label to the other label, so the pointed classes are the
   orbits of the diagonal action on numbered classes paired with a label
-  (`TauCeti.ConnectedFiberNumberedCoverClass.markedOrbitRelQuotientEquiv`).
+  ({forward}`TauCeti.ConnectedFiberNumberedCoverClass.markedOrbitRelQuotientEquiv`).
 
-These are the covering-space counterparts of the passage from literal permutation triples to
-their simultaneous-conjugacy classes (`TauCeti.ConnectedIsoClass`) and to marked triples modulo
-the diagonal action: a classification of numbered covers that is equivariant for relabelling
-therefore descends to the other two rigidifications.
+These are the covering-space counterparts of the passage from literal permutation triples to their
+simultaneous-conjugacy classes
+({name (scope := "TauCeti.Combinatorics.PermutationTriple.IsoClass")}`TauCeti.ConnectedIsoClass`)
+and to marked triples modulo the diagonal action: a classification of numbered covers that is
+equivariant for relabelling therefore descends to the other two rigidifications.
 
 Over a path-connected base the degree does not depend on the basepoint, and over a preconnected
 base a connected cover has positive degree.
 
-The basepoint can be moved. A bare cover at `x₀` is a bare cover at any point of the connected
-component of `x₀`, with no choice involved. A numbered cover is moved along a path `γ` from `x₀` to
-`x₁`: lifting `γ` identifies the two fibres, so the numbering of the fibre over `x₀` induces one of
-the fibre over `x₁`, and the numbered monodromy of `π₁(X, x₁)` is that of `π₁(X, x₀)` read through
-the change of basepoint along `γ`.
+The basepoint can be moved. A bare cover at $`x_0` is a bare cover at any point of the connected
+component of $`x_0`, with no choice involved. A numbered cover is moved along a path $`\gamma` from
+$`x_0` to $`x_1`: lifting $`\gamma` identifies the two fibres, so the numbering of the fibre over
+$`x_0` induces one of the fibre over $`x_1`, and the numbered monodromy of $`\pi_1(X, x_1)` is that
+of $`\pi_1(X, x_0)` read through the change of basepoint along $`\gamma`.
 
-Over a path-connected, locally path-connected base, a numbered cover is determined up to
-isomorphism by its monodromy representation read through the numbering,
-`π₁(X, x) →* Equiv.Perm (Fin n)`: taking the fibre over `x` with its monodromy action is faithful
-and full (`TauCeti.CoveringSpace.fiberActionFunctor_faithful`,
-`TauCeti.CoveringSpace.fiberActionFunctor_full`), and the numberings turn equal representations
-into an isomorphism of `π₁(X, x)`-sets preserving the labels.
+Over a path-connected, locally path-connected base, a numbered cover is determined up to isomorphism
+by its monodromy representation read through the numbering, from $`\pi_1(X, x)` to
+$`\operatorname{Perm}(\operatorname{Fin}(n))`: taking the fibre over $`x` with its monodromy action
+is faithful and full ({name}`TauCeti.CoveringSpace.fiberActionFunctor_faithful`,
+{name}`TauCeti.CoveringSpace.fiberActionFunctor_full`), and the numberings turn equal
+representations into an isomorphism of $`\pi_1(X, x)`-sets preserving the labels.
 
-Conversely, over a locally path-connected, semilocally simply connected base, every
-representation `π₁(X, x) →* Equiv.Perm (Fin n)` with `n ≠ 0` and transitive image is the numbered
-monodromy of some numbered cover: the realisation theorem for transitive fundamental-group sets
-(`TauCeti.ConnectedCoveringSpace.exists_fiberAction_iso`) supplies a connected cover whose fibre
-is equivariantly identified with the finite set, and that identification is a numbering.
+Conversely, over a locally path-connected, semilocally simply connected base, every representation
+from $`\pi_1(X, x)` to $`\operatorname{Perm}(\operatorname{Fin}(n))` with $`n \ne 0` and transitive
+image is the numbered monodromy of some numbered cover: the realisation theorem for transitive
+fundamental-group sets ({name}`TauCeti.ConnectedCoveringSpace.exists_fiberAction_iso`) supplies a
+connected cover whose fibre is equivariantly identified with the finite set, and that identification
+is a numbering.
 
 A deck transformation of a numbered cover permutes the fibre, hence the labels
-(`TauCeti.ConnectedFiberNumberedCover.deckPerm`). Over a preconnected base this determines the deck
-transformation, and over a path-connected, locally path-connected base the permutations so obtained
-are exactly those commuting with the numbered monodromy: a permutation `τ` commuting with it leaves
-the numbered monodromy of the relabelled cover unchanged, so some isomorphism from the cover to its
-relabelling preserves every label, and that isomorphism is a deck transformation inducing `τ`.
-Relabelling the fibre conjugates the induced permutations.
+({forward}`TauCeti.ConnectedFiberNumberedCover.deckPerm`). Over a preconnected base this determines
+the deck transformation, and over a path-connected, locally path-connected base the permutations so
+obtained are exactly those commuting with the numbered monodromy: a permutation $`\tau` commuting
+with it leaves the numbered monodromy of the relabelled cover unchanged, so some isomorphism from
+the cover to its relabelling preserves every label, and that isomorphism is a deck transformation
+inducing $`\tau`. Relabelling the fibre conjugates the induced permutations.
 
 ## Main declarations
 
-* `TauCeti.ConnectedFiberNumberedCover`, `TauCeti.ConnectedPointedCover`,
-  `TauCeti.ConnectedCover`: the three carriers.
-* `TauCeti.ConnectedFiberNumberedCoverIso`, `TauCeti.ConnectedPointedCoverIso`: the isomorphism
-  relations of numbered and pointed covers, with setoids
-  `TauCeti.connectedFiberNumberedCoverSetoid` and `TauCeti.connectedPointedCoverSetoid`. Bare covers
-  are related by `CategoryTheory.IsIsomorphic` of their underlying covers, with setoid
-  `TauCeti.connectedCoverSetoid`.
-* `TauCeti.ConnectedFiberNumberedCoverClass`, `TauCeti.ConnectedPointedCoverClass`,
-  `TauCeti.ConnectedCoverClass`: the types of isomorphism classes.
-* `forgetNumbering`, `markLabel`, `forgetPoint`: the forgetful maps, on carriers and on classes,
-  with `TauCeti.ConnectedFiberNumberedCoverClass.forgetPoint_markLabel`.
-* `TauCeti.ConnectedFiberNumberedCoverClass.forgetNumbering_eq_forgetNumbering_iff` and
-  `TauCeti.ConnectedFiberNumberedCoverClass.orbitRelQuotientEquiv`: bare classes are relabelling
-  orbits of numbered classes.
-* `TauCeti.ConnectedFiberNumberedCoverClass.markLabel_eq_markLabel_iff` and
-  `TauCeti.ConnectedFiberNumberedCoverClass.markedOrbitRelQuotientEquiv`: pointed classes are
-  diagonal orbits of marked numbered classes.
-* `TauCeti.ConnectedCover.nonempty_equiv_fin_of_mem_connectedComponent`: the degree is the same
-  over the whole connected component of the base point;
-  `TauCeti.ConnectedCover.ne_zero`: over a preconnected base the degree is positive.
-* `TauCeti.ConnectedFiberNumberedCover.basepointChange`, `TauCeti.ConnectedCover.basepointChange`,
-  `TauCeti.ConnectedCoverClass.basepointChange`: moving the basepoint, with
-  `TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_basepointChange` computing
+* {forward}`TauCeti.ConnectedFiberNumberedCover`, {forward}`TauCeti.ConnectedPointedCover`,
+  {forward}`TauCeti.ConnectedCover`: the three carriers.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverIso`, {forward}`TauCeti.ConnectedPointedCoverIso`:
+  the isomorphism relations of numbered and pointed covers, with setoids
+  {forward}`TauCeti.connectedFiberNumberedCoverSetoid` and
+  {forward}`TauCeti.connectedPointedCoverSetoid`. Bare covers are related by
+  {name}`CategoryTheory.IsIsomorphic` of their underlying covers, with setoid
+  {forward}`TauCeti.connectedCoverSetoid`.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass`,
+  {forward}`TauCeti.ConnectedPointedCoverClass`, {forward}`TauCeti.ConnectedCoverClass`: the types
+  of isomorphism classes.
+* {forward_lean (ns := TauCeti.ConnectedFiberNumberedCover)}`forgetNumbering`,
+  {forward_lean (ns := TauCeti.ConnectedFiberNumberedCover)}`markLabel`,
+  {forward_lean (ns := TauCeti.ConnectedPointedCoverClass)}`forgetPoint`: the forgetful maps, on
+  carriers and on classes, with
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.forgetPoint_markLabel`.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.forgetNumbering_eq_forgetNumbering_iff` and
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.orbitRelQuotientEquiv`: bare classes are
+  relabelling orbits of numbered classes.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.markLabel_eq_markLabel_iff` and
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.markedOrbitRelQuotientEquiv`: pointed classes
+  are diagonal orbits of marked numbered classes.
+* {forward}`TauCeti.ConnectedCover.nonempty_equiv_fin_of_mem_connectedComponent`: the degree is the
+  same over the whole connected component of the base point;
+  {forward}`TauCeti.ConnectedCover.ne_zero`: over a preconnected base the degree is positive.
+* {forward}`TauCeti.ConnectedFiberNumberedCover.basepointChange`,
+  {forward}`TauCeti.ConnectedCover.basepointChange`,
+  {forward}`TauCeti.ConnectedCoverClass.basepointChange`: moving the basepoint, with
+  {forward}`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_basepointChange` computing
   the numbered monodromy of the moved cover.
-* `TauCeti.connectedFiberNumberedCoverIso_iff_monodromyRepresentation_eq`: two numbered
+* {forward}`TauCeti.connectedFiberNumberedCoverIso_iff_monodromyRepresentation_eq`: two numbered
   covers are isomorphic exactly when their numbered monodromy representations agree.
-* `TauCeti.ConnectedFiberNumberedCover.exists_monodromyRepresentation_eq`: over a
-  semilocally simply connected base, every transitive representation on `Fin n` is the numbered
-  monodromy of some numbered cover.
-* `TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation` and
-  `TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation`: the numbered monodromy of a
-  numbered cover and of its class, conjugated by relabelling (`monodromyRepresentation_smul`),
-  pretransitive (`isPretransitive_range_monodromyRepresentation`) and injective on classes
-  (`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_injective`).
-* `TauCeti.ConnectedFiberNumberedCover.deckPerm`: the permutation of the labels induced by a deck
-  transformation, with `deckPerm_injective` and `deckPerm_smul`.
-* `TauCeti.ConnectedFiberNumberedCover.range_deckPerm`: the induced permutations are exactly those
-  commuting with the numbered monodromy.
+* {forward}`TauCeti.ConnectedFiberNumberedCover.exists_monodromyRepresentation_eq`: over a
+  semilocally simply connected base, every transitive representation on {forward_lean}`Fin n` is the
+  numbered monodromy of some numbered cover.
+* {forward}`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation` and
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation`: the numbered
+  monodromy of a numbered cover and of its class, conjugated by relabelling
+  ({forward_lean (ns := TauCeti.ConnectedFiberNumberedCover)}`monodromyRepresentation_smul`),
+  pretransitive
+  ({forward (full := TauCeti.ConnectedFiberNumberedCover.isPretransitive_range_monodromyRepresentation)}`isPretransitive_range_monodromyRepresentation`)
+  and injective on classes
+  ({forward}`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_injective`).
+* {forward}`TauCeti.ConnectedFiberNumberedCover.deckPerm`: the permutation of the labels induced by
+  a deck transformation, with
+  {forward (full := TauCeti.ConnectedFiberNumberedCover.deckPerm_injective)}`deckPerm_injective` and
+  {forward (full := TauCeti.ConnectedFiberNumberedCover.deckPerm_smul)}`deckPerm_smul`.
+* {forward}`TauCeti.ConnectedFiberNumberedCover.range_deckPerm`: the induced permutations are
+  exactly those commuting with the numbered monodromy.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (isomorphism of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (isomorphism of
   covering spaces, the change of basepoint within a fibre, and deck transformations).
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
@@ -147,33 +163,33 @@ variable {X : TopCat.{u}}
 
 /-! ### The three carriers -/
 
-/-- A connected covering space of `X` of degree `n`, with its fibre over `x` numbered by
-`Fin n`. This is the rigidification at which the monodromy of the cover is a literal action of
-`π₁(X, x)` on `Fin n`, rather than an action up to relabelling. -/
+/-- A connected covering space of {lean}`X` of degree {lean}`n`, with its fibre over {lean}`x`
+numbered by {lean}`Fin n`. This is the rigidification at which the monodromy of the cover is a
+literal action of $`\pi_1(X, x)` on {lean}`Fin n`, rather than an action up to relabelling. -/
 structure ConnectedFiberNumberedCover (x : X) (n : ℕ) where
   /-- The underlying connected covering space. -/
   cover : ConnectedCoveringSpace X
   /-- The numbering of the fibre over the basepoint. -/
   ν : ⇑cover.proj ⁻¹' {x} ≃ Fin n
 
-/-- A connected covering space of `X` of degree `n` with one chosen point of its fibre over `x`.
-Only that point is rigidified: the relabellings of the fibre fixing it survive. -/
+/-- A connected covering space of {lean}`X` of degree {lean}`n` with one chosen point of its fibre
+over {lean}`x`. Only that point is rigidified: the relabellings of the fibre fixing it survive. -/
 structure ConnectedPointedCover (x : X) (n : ℕ) where
   /-- The underlying connected covering space. -/
   cover : ConnectedCoveringSpace X
   /-- The chosen point of the fibre over the basepoint. -/
   e : ⇑cover.proj ⁻¹' {x}
-  /-- The fibre over the basepoint has `n` points. -/
+  /-- The fibre over the basepoint has {lean}`n` points. -/
   nonempty_equiv_fin : Nonempty (⇑cover.proj ⁻¹' {x} ≃ Fin n)
 
-/-- A connected covering space of `X` whose fibre over `x` has `n` points, with no further
-rigidification. Two such covers are equal exactly when their underlying covers are
-(`TauCeti.ConnectedCover.ext`). -/
+/-- A connected covering space of {lean}`X` whose fibre over {lean}`x` has {lean}`n` points, with no
+further rigidification. Two such covers are equal exactly when their underlying covers are
+({forward}`TauCeti.ConnectedCover.ext`). -/
 @[ext]
 structure ConnectedCover (x : X) (n : ℕ) where
   /-- The underlying connected covering space. -/
   cover : ConnectedCoveringSpace X
-  /-- The fibre over the basepoint has `n` points. -/
+  /-- The fibre over the basepoint has {lean}`n` points. -/
   nonempty_equiv_fin : Nonempty (⇑cover.proj ⁻¹' {x} ≃ Fin n)
 
 variable {x : X} {n : ℕ}
@@ -191,13 +207,13 @@ private theorem proj_coverHomeomorph {p q : ConnectedCoveringSpace X} (f : p ≅
     (e : (p : TopCat)) : q.proj (coverHomeomorph f e) = p.proj e :=
   ConcreteCategory.congr_hom (CoveringSpace.FullSubcategory.w f.hom) e
 
-/-- The bijection between the fibres over `x` induced by an isomorphism of connected covers.
+/-- The bijection between the fibres over {lean}`x` induced by an isomorphism of connected covers.
 
 This is the bijection underlying
-`(CoveringSpace.fiberActionFunctor x).mapIso ((ConnectedCoveringSpace.forget X).mapIso f)`,
-rebuilt from `Deck.fiberMap` because that functor acts on points only up to a lemma
-(`CoveringSpace.fiberActionFunctor_map_hom`), while here the value at a point is definitionally
-`f.hom.hom.left` (`coe_fiberEquiv_apply`). -/
+{lean}`(CoveringSpace.fiberActionFunctor x).mapIso ((ConnectedCoveringSpace.forget X).mapIso f)`,
+rebuilt from {name}`Deck.fiberMap` because that functor acts on points only up to a lemma
+({name}`CoveringSpace.fiberActionFunctor_map_hom`), while here the value at a point is
+definitionally {lean}`f.hom.hom.left` ({forward}`TauCeti.coe_fiberEquiv_apply`). -/
 private def fiberEquiv {p q : ConnectedCoveringSpace X} (f : p ≅ q) :
     ⇑p.proj ⁻¹' {x} ≃ ⇑q.proj ⁻¹' {x} :=
   (Deck.fiberMap (coverHomeomorph f) (proj_coverHomeomorph f) x).toEquiv
@@ -226,7 +242,7 @@ private theorem coverMap_inv_apply {p q : ConnectedCoveringSpace X}
 /-! ### Isomorphisms -/
 
 /-- Two fibre-numbered covers are isomorphic when some isomorphism of the underlying covers carries
-the point labelled `i` to the point labelled `i`, for every label `i`. -/
+the point labelled $`i` to the point labelled $`i`, for every label $`i`. -/
 def ConnectedFiberNumberedCoverIso (c c' : ConnectedFiberNumberedCover x n) : Prop :=
   ∃ f : c.cover ≅ c'.cover, ∀ i, f.hom.hom.left (c.ν.symm i).val = (c'.ν.symm i).val
 
@@ -319,15 +335,15 @@ instance connectedCoverSetoid (x : X) (n : ℕ) : Setoid (ConnectedCover x n) :=
 
 /-! ### Isomorphism classes -/
 
-/-- Fibre-numbered connected covers of degree `n` up to label-preserving isomorphism. -/
+/-- Fibre-numbered connected covers of degree {lean}`n` up to label-preserving isomorphism. -/
 def ConnectedFiberNumberedCoverClass (x : X) (n : ℕ) : Type (u + 1) :=
   Quotient (connectedFiberNumberedCoverSetoid x n)
 
-/-- Pointed connected covers of degree `n` up to pointed isomorphism. -/
+/-- Pointed connected covers of degree {lean}`n` up to pointed isomorphism. -/
 def ConnectedPointedCoverClass (x : X) (n : ℕ) : Type (u + 1) :=
   Quotient (connectedPointedCoverSetoid x n)
 
-/-- Connected covers of degree `n` up to isomorphism. -/
+/-- Connected covers of degree {lean}`n` up to isomorphism. -/
 def ConnectedCoverClass (x : X) (n : ℕ) : Type (u + 1) :=
   Quotient (connectedCoverSetoid x n)
 
@@ -395,7 +411,7 @@ def ConnectedFiberNumberedCoverClass.lift {α : Sort*} (f : ConnectedFiberNumber
     ConnectedFiberNumberedCoverClass x n → α :=
   Quotient.lift f hf
 
-/-- The lift of `f` takes the class of `c` to `f c`. -/
+/-- The lift of {lean}`f` takes the class of {lean}`c` to {lean}`f c`. -/
 @[simp]
 theorem ConnectedFiberNumberedCoverClass.lift_mk {α : Sort*}
     (f : ConnectedFiberNumberedCover x n → α)
@@ -425,7 +441,7 @@ def ConnectedPointedCoverClass.lift {α : Sort*} (f : ConnectedPointedCover x n 
     ConnectedPointedCoverClass x n → α :=
   Quotient.lift f hf
 
-/-- The lift of `f` takes the class of `c` to `f c`. -/
+/-- The lift of {lean}`f` takes the class of {lean}`c` to {lean}`f c`. -/
 @[simp]
 theorem ConnectedPointedCoverClass.lift_mk {α : Sort*} (f : ConnectedPointedCover x n → α)
     (hf : ∀ c c', ConnectedPointedCoverIso c c' → f c = f c') (c : ConnectedPointedCover x n) :
@@ -451,7 +467,7 @@ def ConnectedCoverClass.lift {α : Sort*} (f : ConnectedCover x n → α)
     (hf : ∀ c c', IsIsomorphic c.cover c'.cover → f c = f c') : ConnectedCoverClass x n → α :=
   Quotient.lift f hf
 
-/-- The lift of `f` takes the class of `c` to `f c`. -/
+/-- The lift of {lean}`f` takes the class of {lean}`c` to {lean}`f c`. -/
 @[simp]
 theorem ConnectedCoverClass.lift_mk {α : Sort*} (f : ConnectedCover x n → α)
     (hf : ∀ c c', IsIsomorphic c.cover c'.cover → f c = f c') (c : ConnectedCover x n) :
@@ -466,7 +482,7 @@ def ConnectedFiberNumberedCover.forgetNumbering (c : ConnectedFiberNumberedCover
   cover := c.cover
   nonempty_equiv_fin := ⟨c.ν⟩
 
-/-- Keeping only the point labelled `i`. -/
+/-- Keeping only the point labelled {lean}`i`. -/
 -- The type of `e` depends on the projected cover, so this definition must expose that projection.
 @[expose, simps cover e]
 def ConnectedFiberNumberedCover.markLabel (c : ConnectedFiberNumberedCover x n)
@@ -522,8 +538,8 @@ def ConnectedFiberNumberedCoverClass.forgetNumbering :
     ConnectedFiberNumberedCoverClass x n → ConnectedCoverClass x n :=
   Quotient.map ConnectedFiberNumberedCover.forgetNumbering fun _ _ ⟨f, _⟩ => ⟨f⟩
 
-/-- Keeping only the point labelled `i`, on isomorphism classes: a label-preserving isomorphism
-preserves in particular the point labelled `i`. -/
+/-- Keeping only the point labelled {lean}`i`, on isomorphism classes: a label-preserving
+isomorphism preserves in particular the point labelled {lean}`i`. -/
 def ConnectedFiberNumberedCoverClass.markLabel (C : ConnectedFiberNumberedCoverClass x n)
     (i : Fin n) : ConnectedPointedCoverClass x n :=
   Quotient.map (·.markLabel i) (fun _ _ h => by
@@ -535,26 +551,28 @@ def ConnectedPointedCoverClass.forgetPoint :
     ConnectedPointedCoverClass x n → ConnectedCoverClass x n :=
   Quotient.map ConnectedPointedCover.forgetPoint fun _ _ ⟨f, _⟩ => ⟨f⟩
 
-/-- Forgetting the numbering of the class of `c` gives the class of `c.forgetNumbering`. -/
+/-- Forgetting the numbering of the class of {lean}`c` gives the class of {lean}`c.forgetNumbering`.
+-/
 @[simp]
 theorem ConnectedFiberNumberedCoverClass.forgetNumbering_mk (c : ConnectedFiberNumberedCover x n) :
     (mk c).forgetNumbering = ConnectedCoverClass.mk c.forgetNumbering :=
   (rfl)
 
-/-- Marking the label `i` in the class of `c` gives the class of `c.markLabel i`. -/
+/-- Marking the label {lean}`i` in the class of {lean}`c` gives the class of {lean}`c.markLabel i`.
+-/
 @[simp]
 theorem ConnectedFiberNumberedCoverClass.markLabel_mk (c : ConnectedFiberNumberedCover x n)
     (i : Fin n) : (mk c).markLabel i = ConnectedPointedCoverClass.mk (c.markLabel i) :=
   (rfl)
 
-/-- Forgetting the point of the class of `c` gives the class of `c.forgetPoint`. -/
+/-- Forgetting the point of the class of {lean}`c` gives the class of {lean}`c.forgetPoint`. -/
 @[simp]
 theorem ConnectedPointedCoverClass.forgetPoint_mk (c : ConnectedPointedCover x n) :
     (mk c).forgetPoint = ConnectedCoverClass.mk c.forgetPoint :=
   (rfl)
 
-/-- Marking the label `i` of a chosen numbering of `c` and then forgetting the point, on
-isomorphism classes, gives back the class of `c`. -/
+/-- Marking the label {lean}`i` of a chosen numbering of {lean}`c` and then forgetting the point, on
+isomorphism classes, gives back the class of {lean}`c`. -/
 theorem ConnectedPointedCoverClass.forgetPoint_mk_markLabel (c : ConnectedCover x n) (i : Fin n) :
     (mk (c.numbering.markLabel i)).forgetPoint = ConnectedCoverClass.mk c :=
   (rfl)
@@ -591,7 +609,8 @@ theorem ConnectedPointedCoverClass.exists_markLabel_eq (C : ConnectedPointedCove
 
 namespace ConnectedFiberNumberedCover
 
-/-- The symmetric group on the labels acts on numberings by relabelling: `τ • ν = ν.trans τ`. -/
+/-- The symmetric group on the labels acts on numberings by relabelling:
+$`\tau \bullet \nu = \tau \circ \nu`. -/
 instance : SMul (Perm (Fin n)) (ConnectedFiberNumberedCover x n) where
   smul τ c := ⟨c.cover, c.ν.trans τ⟩
 
@@ -601,7 +620,7 @@ theorem smul_cover (τ : Perm (Fin n)) (c : ConnectedFiberNumberedCover x n) :
     (τ • c).cover = c.cover :=
   (rfl)
 
-/-- Relabelling by `τ` composes the numbering with `τ`. -/
+/-- Relabelling by {lean}`τ` composes the numbering with {lean}`τ`. -/
 @[simp]
 theorem smul_ν (τ : Perm (Fin n)) (c : ConnectedFiberNumberedCover x n) :
     (τ • c).ν = c.ν.trans τ :=
@@ -618,7 +637,8 @@ theorem forgetNumbering_smul (τ : Perm (Fin n)) (c : ConnectedFiberNumberedCove
     (τ • c).forgetNumbering = c.forgetNumbering :=
   (rfl)
 
-/-- Relabelling by `τ` and then marking the label `i` marks the original label `τ.symm i`. -/
+/-- Relabelling by {lean}`τ` and then marking the label {lean}`i` marks the original label
+{lean}`τ.symm i`. -/
 @[simp]
 theorem markLabel_smul (τ : Perm (Fin n)) (c : ConnectedFiberNumberedCover x n) (i : Fin n) :
     (τ • c).markLabel i = c.markLabel (τ.symm i) := by
@@ -652,7 +672,7 @@ isomorphism. -/
 instance : SMul (Perm (Fin n)) (ConnectedFiberNumberedCoverClass x n) where
   smul τ := lift (fun c => mk (τ • c)) fun _ _ h => mk_eq_mk_iff.2 (h.smul τ)
 
-/-- Relabelling the class of `c` gives the class of the relabelled cover. -/
+/-- Relabelling the class of {lean}`c` gives the class of the relabelled cover. -/
 @[simp]
 theorem smul_mk (τ : Perm (Fin n)) (c : ConnectedFiberNumberedCover x n) :
     τ • mk c = mk (τ • c) :=
@@ -668,14 +688,14 @@ theorem forgetNumbering_smul (τ : Perm (Fin n)) (C : ConnectedFiberNumberedCove
     (τ • C).forgetNumbering = C.forgetNumbering :=
   Quotient.inductionOn C fun _ => rfl
 
-/-- Relabelling a class by `τ` and then marking the label `i` marks the original label
-`τ.symm i`. -/
+/-- Relabelling a class by {lean}`τ` and then marking the label {lean}`i` marks the original label
+{lean}`τ.symm i`. -/
 @[simp]
 theorem markLabel_smul (τ : Perm (Fin n)) (C : ConnectedFiberNumberedCoverClass x n)
     (i : Fin n) : (τ • C).markLabel i = C.markLabel (τ.symm i) :=
   Quotient.inductionOn C fun c => congrArg ConnectedPointedCoverClass.mk (c.markLabel_smul τ i)
 
-/-- **Forgetting the numbering is passing to the relabelling orbit.** Two numbered classes have
+/-- *Forgetting the numbering is passing to the relabelling orbit.* Two numbered classes have
 the same underlying cover exactly when a relabelling carries one to the other. -/
 theorem forgetNumbering_eq_forgetNumbering_iff {C C' : ConnectedFiberNumberedCoverClass x n} :
     C.forgetNumbering = C'.forgetNumbering ↔ ∃ τ : Perm (Fin n), τ • C' = C := by
@@ -689,7 +709,7 @@ theorem forgetNumbering_eq_forgetNumbering_iff {C C' : ConnectedFiberNumberedCov
   · rintro ⟨τ, rfl⟩
     exact forgetNumbering_smul τ C'
 
-/-- **Marking a label is passing to the diagonal relabelling orbit.** Two numbered classes with
+/-- *Marking a label is passing to the diagonal relabelling orbit.* Two numbered classes with
 marked labels give the same pointed class exactly when a relabelling carries the second class to
 the first and the second label to the first. -/
 theorem markLabel_eq_markLabel_iff {C C' : ConnectedFiberNumberedCoverClass x n} {i j : Fin n} :
@@ -708,8 +728,8 @@ theorem markLabel_eq_markLabel_iff {C C' : ConnectedFiberNumberedCoverClass x n}
   · rintro ⟨τ, rfl, rfl⟩
     rw [markLabel_smul, symm_apply_apply]
 
-/-- The bare isomorphism classes of connected covers of degree `n` are the relabelling orbits of
-the numbered classes. -/
+/-- The bare isomorphism classes of connected covers of degree {lean}`n` are the relabelling orbits
+of the numbered classes. -/
 noncomputable def orbitRelQuotientEquiv :
     MulAction.orbitRel.Quotient (Perm (Fin n)) (ConnectedFiberNumberedCoverClass x n) ≃
       ConnectedCoverClass x n :=
@@ -718,19 +738,20 @@ noncomputable def orbitRelQuotientEquiv :
       forgetNumbering_eq_forgetNumbering_iff]).trans
     (Setoid.quotientKerEquivOfSurjective _ forgetNumbering_surjective)
 
-/-- `orbitRelQuotientEquiv` sends the orbit of a numbered class to its bare class. -/
+/-- {name}`orbitRelQuotientEquiv` sends the orbit of a numbered class to its bare class. -/
 @[simp]
 theorem orbitRelQuotientEquiv_mk (C : ConnectedFiberNumberedCoverClass x n) :
     orbitRelQuotientEquiv (Quotient.mk _ C) = C.forgetNumbering :=
   (rfl)
 
-/-- The inverse of `orbitRelQuotientEquiv` sends the bare class of a numbered class to its orbit. -/
+/-- The inverse of {name}`orbitRelQuotientEquiv` sends the bare class of a numbered class to its
+orbit. -/
 @[simp]
 theorem orbitRelQuotientEquiv_symm_forgetNumbering (C : ConnectedFiberNumberedCoverClass x n) :
     orbitRelQuotientEquiv.symm C.forgetNumbering = Quotient.mk _ C :=
   orbitRelQuotientEquiv.symm_apply_eq.2 (orbitRelQuotientEquiv_mk C).symm
 
-/-- The pointed isomorphism classes of connected covers of degree `n` are the orbits of the
+/-- The pointed isomorphism classes of connected covers of degree {lean}`n` are the orbits of the
 diagonal relabelling action on numbered classes with a marked label. -/
 noncomputable def markedOrbitRelQuotientEquiv :
     MulAction.orbitRel.Quotient (Perm (Fin n)) (ConnectedFiberNumberedCoverClass x n × Fin n) ≃
@@ -744,15 +765,15 @@ noncomputable def markedOrbitRelQuotientEquiv :
       let ⟨N, i, h⟩ := C.exists_markLabel_eq
       ⟨(N, i), h⟩)
 
-/-- `markedOrbitRelQuotientEquiv` sends the orbit of a numbered class with a marked label to the
-pointed class obtained by marking that label. -/
+/-- {name}`markedOrbitRelQuotientEquiv` sends the orbit of a numbered class with a marked label to
+the pointed class obtained by marking that label. -/
 @[simp]
 theorem markedOrbitRelQuotientEquiv_mk (C : ConnectedFiberNumberedCoverClass x n) (i : Fin n) :
     markedOrbitRelQuotientEquiv (Quotient.mk _ (C, i)) = C.markLabel i :=
   (rfl)
 
-/-- The inverse of `markedOrbitRelQuotientEquiv` sends the pointed class obtained by marking the
-label `i` of a numbered class to the orbit of that class and label. -/
+/-- The inverse of {name}`markedOrbitRelQuotientEquiv` sends the pointed class obtained by marking
+the label {lean}`i` of a numbered class to the orbit of that class and label. -/
 @[simp]
 theorem markedOrbitRelQuotientEquiv_symm_markLabel (C : ConnectedFiberNumberedCoverClass x n)
     (i : Fin n) : markedOrbitRelQuotientEquiv.symm (C.markLabel i) = Quotient.mk _ (C, i) :=
@@ -764,7 +785,7 @@ end ConnectedFiberNumberedCoverClass
 
 namespace ConnectedCover
 
-/-- The degree is the same over every point of the connected component of `x`: the number of
+/-- The degree is the same over every point of the connected component of {lean}`x`: the number of
 points in a fibre of a covering map is locally constant. -/
 theorem nonempty_equiv_fin_of_mem_connectedComponent (c : ConnectedCover x n) {y : X}
     (hy : y ∈ connectedComponent x) : Nonempty (⇑c.cover.proj ⁻¹' {y} ≃ Fin n) :=
@@ -788,7 +809,7 @@ theorem ne_zero (c : ConnectedCover x n) : n ≠ 0 := by
 
 end ConnectedCover
 
-/-- For positive degree, every bare cover has a point over `x`, so forgetting the point is
+/-- For positive degree, every bare cover has a point over {lean}`x`, so forgetting the point is
 surjective on isomorphism classes. -/
 theorem ConnectedPointedCoverClass.forgetPoint_surjective (hn : n ≠ 0) :
     Function.Surjective (forgetPoint : ConnectedPointedCoverClass x n → _) := by
@@ -799,9 +820,10 @@ theorem ConnectedPointedCoverClass.forgetPoint_surjective (hn : n ≠ 0) :
 
 namespace ConnectedFiberNumberedCover
 
-/-- The monodromy representation `π₁(X, x) →* Equiv.Perm (Fin n)` of a numbered cover, read
-through its numbering: a loop sends the label `i` to the label of the monodromy image of the point
-labelled `i`. This is the permutation representation of the monodromy action on the fibre. -/
+/-- The monodromy representation from $`\pi_1(X, x)` to
+$`\operatorname{Perm}(\operatorname{Fin}(n))` of a numbered cover, read through its numbering: a
+loop sends the label $`i` to the label of the monodromy image of the point labelled $`i`. This is
+the permutation representation of the monodromy action on the fibre. -/
 noncomputable def monodromyRepresentation (c : ConnectedFiberNumberedCover x n) :
     FundamentalGroup X x →* Perm (Fin n) :=
   letI := c.cover.isCoveringMap_proj.fundamentalGroupMulAction x
@@ -816,7 +838,8 @@ theorem monodromyRepresentation_def (c : ConnectedFiberNumberedCover x n) :
   unfold monodromyRepresentation
   rw [Equiv.permutationRepresentation.eq_def, c.cover.isCoveringMap_proj.toPermHom_eq_monodromyPerm]
 
-/-- A loop `g` sends the label `i` to the label of the monodromy image of the point labelled `i`. -/
+/-- A loop {lean}`g` sends the label {lean}`i` to the label of the monodromy image of the point
+labelled {lean}`i`. -/
 @[simp]
 theorem monodromyRepresentation_apply (c : ConnectedFiberNumberedCover x n)
     (g : FundamentalGroup X x) (i : Fin n) :
@@ -825,7 +848,7 @@ theorem monodromyRepresentation_apply (c : ConnectedFiberNumberedCover x n)
   letI := c.cover.isCoveringMap_proj.fundamentalGroupMulAction x
   c.ν.permutationRepresentation_apply g i
 
-/-- Relabelling the fibre by `τ` conjugates the numbered monodromy by `τ`. -/
+/-- Relabelling the fibre by {lean}`τ` conjugates the numbered monodromy by {lean}`τ`. -/
 @[simp]
 theorem monodromyRepresentation_smul (τ : Perm (Fin n)) (c : ConnectedFiberNumberedCover x n) :
     (τ • c).monodromyRepresentation =
@@ -835,7 +858,7 @@ theorem monodromyRepresentation_smul (τ : Perm (Fin n)) (c : ConnectedFiberNumb
   simp only [MulEquiv.toMonoidHom_eq_coe, MulEquiv.toMonoidHom_trans, MonoidHom.comp_assoc]
 
 /-- The numbered monodromy of a cover with path-connected total space is pretransitive, hence
-transitive on `Fin n` whenever the fibre is nonempty. -/
+transitive on {lean}`Fin n` whenever the fibre is nonempty. -/
 theorem isPretransitive_range_monodromyRepresentation_of_pathConnectedSpace
     (c : ConnectedFiberNumberedCover x n) [PathConnectedSpace (c.cover : TopCat)] :
     MulAction.IsPretransitive c.monodromyRepresentation.range (Fin n) :=
@@ -844,7 +867,7 @@ theorem isPretransitive_range_monodromyRepresentation_of_pathConnectedSpace
     (c.cover.isCoveringMap_proj.monodromy_isPretransitive x)
 
 /-- Over a locally path-connected base, the numbered monodromy of a connected cover is
-pretransitive, hence transitive on `Fin n` whenever the fibre is nonempty. -/
+pretransitive, hence transitive on {lean}`Fin n` whenever the fibre is nonempty. -/
 theorem isPretransitive_range_monodromyRepresentation [LocallyPathConnectedSpace X]
     (c : ConnectedFiberNumberedCover x n) :
     MulAction.IsPretransitive c.monodromyRepresentation.range (Fin n) :=
@@ -860,9 +883,10 @@ section BasepointChange
 
 variable {x₀ x₁ : X}
 
-/-- Moving the basepoint of a numbered cover along a path `γ` from `x₀` to `x₁`: the same cover,
-with the fibre over `x₁` numbered by transporting it back to the fibre over `x₀` along `γ`. The
-numbering depends on `γ`, through the monodromy of loops at `x₀`. -/
+/-- Moving the basepoint of a numbered cover along a path {lean}`γ` from {lean}`x₀` to {lean}`x₁`:
+the same cover, with the fibre over {lean}`x₁` numbered by transporting it back to the fibre over
+{lean}`x₀` along {lean}`γ`. The numbering depends on {lean}`γ`, through the monodromy of loops at
+{lean}`x₀`. -/
 noncomputable def ConnectedFiberNumberedCover.basepointChange
     (c : ConnectedFiberNumberedCover x₀ n) (γ : Path x₀ x₁) : ConnectedFiberNumberedCover x₁ n where
   cover := c.cover
@@ -876,18 +900,18 @@ variable (c : ConnectedFiberNumberedCover x₀ n) (γ : Path x₀ x₁)
 theorem basepointChange_cover : (c.basepointChange γ).cover = c.cover :=
   (rfl)
 
-/-- The numbering of the moved cover transports the fibre over `x₁` back to the fibre over `x₀`
-along `γ` and numbers it there. The two fibres live over the same cover only up to
-`basepointChange_cover`, so the equality is heterogeneous. -/
+/-- The numbering of the moved cover transports the fibre over {lean}`x₁` back to the fibre over
+{lean}`x₀` along {lean}`γ` and numbers it there. The two fibres live over the same cover only up to
+{name}`basepointChange_cover`, so the equality is heterogeneous. -/
 theorem basepointChange_ν :
     (c.basepointChange γ).ν ≍
       (coveringFiberEquiv c.cover.isCoveringMap_proj (.mk γ)).symm.trans c.ν :=
   HEq.rfl
 
-/-- **Moving the basepoint along `γ` conjugates the numbered monodromy by `γ`.** The numbered
-monodromy representation of `π₁(X, x₁)` of the moved cover is that of `π₁(X, x₀)` precomposed with
-the basepoint-change isomorphism `π₁(X, x₁) ≃* π₁(X, x₀)`, which sends the class of a loop `g` at
-`x₁` to the class of `γ ⬝ g ⬝ γ⁻¹`. -/
+/-- *Moving the basepoint along {lean}`γ` conjugates the numbered monodromy by {lean}`γ`.* The
+numbered monodromy representation of $`\pi_1(X, x_1)` of the moved cover is that of $`\pi_1(X, x_0)`
+precomposed with the basepoint-change isomorphism $`\pi_1(X, x_1) \simeq_{*} \pi_1(X, x_0)`, which
+sends the class of a loop $`g` at {lean}`x₁` to the class of $`\gamma \cdot g \cdot \gamma^{-1}`. -/
 @[simp]
 theorem monodromyRepresentation_basepointChange :
     (c.basepointChange γ).monodromyRepresentation =
@@ -912,9 +936,9 @@ theorem monodromyRepresentation_basepointChange :
 
 end ConnectedFiberNumberedCover
 
-/-- Moving the basepoint of a bare cover of degree `n` from `x₀` to a point `x₁` of its connected
-component: the same cover, which has degree `n` over `x₁` as well
-(`TauCeti.ConnectedCover.nonempty_equiv_fin_of_mem_connectedComponent`). -/
+/-- Moving the basepoint of a bare cover of degree {lean}`n` from {lean}`x₀` to a point {lean}`x₁`
+of its connected component: the same cover, which has degree {lean}`n` over {lean}`x₁` as well
+({name}`TauCeti.ConnectedCover.nonempty_equiv_fin_of_mem_connectedComponent`). -/
 def ConnectedCover.basepointChange (c : ConnectedCover x₀ n) (h : x₁ ∈ connectedComponent x₀) :
     ConnectedCover x₁ n where
   cover := c.cover
@@ -947,9 +971,10 @@ end BasepointChange
 
 /-! ### Numbered monodromy -/
 
-/-- **Isomorphic numbered covers have the same numbered monodromy.** A label-preserving
-isomorphism of covers identifies their monodromy representations `π₁(X, x) →* Equiv.Perm (Fin n)`
-read through the numberings; this direction needs no hypothesis on the base. -/
+/-- *Isomorphic numbered covers have the same numbered monodromy.* A label-preserving isomorphism of
+covers identifies their monodromy representations from $`\pi_1(X, x)` to
+$`\operatorname{Perm}(\operatorname{Fin}(n))` read through the numberings; this direction needs no
+hypothesis on the base. -/
 theorem ConnectedFiberNumberedCoverIso.monodromyRepresentation_eq
     {c c' : ConnectedFiberNumberedCover x n} (h : ConnectedFiberNumberedCoverIso c c') :
     c.monodromyRepresentation = c'.monodromyRepresentation := by
@@ -968,10 +993,10 @@ section Monodromy
 
 variable [PathConnectedSpace X] [LocallyPathConnectedSpace X]
 
-/-- **Numbered covers with the same numbered monodromy are isomorphic.** Over a path-connected,
-locally path-connected base, if the monodromy representations `π₁(X, x) →* Equiv.Perm (Fin n)` of
-two numbered covers, read through their numberings, agree, then some isomorphism of the covers
-preserves every label. -/
+/-- *Numbered covers with the same numbered monodromy are isomorphic.* Over a path-connected,
+locally path-connected base, if the monodromy representations from $`\pi_1(X, x)` to
+$`\operatorname{Perm}(\operatorname{Fin}(n))` of two numbered covers, read through their numberings,
+agree, then some isomorphism of the covers preserves every label. -/
 theorem ConnectedFiberNumberedCoverIso.of_monodromyRepresentation_eq
     {c c' : ConnectedFiberNumberedCover x n}
     (h : c.monodromyRepresentation = c'.monodromyRepresentation) :
@@ -1003,10 +1028,10 @@ theorem ConnectedFiberNumberedCoverIso.of_monodromyRepresentation_eq
     ((ConnectedCoveringSpace.forget X).map (F.preimage φ.hom))) x (c.ν.symm i)).symm.trans
     (congrArg Subtype.val hi)
 
-/-- **A numbered connected cover is determined by its numbered monodromy.** Over a path-connected,
+/-- *A numbered connected cover is determined by its numbered monodromy.* Over a path-connected,
 locally path-connected base, two numbered covers are isomorphic, by an isomorphism preserving every
-label, exactly when their monodromy representations `π₁(X, x) →* Equiv.Perm (Fin n)`, read through
-the numberings, agree. -/
+label, exactly when their monodromy representations from $`\pi_1(X, x)` to
+$`\operatorname{Perm}(\operatorname{Fin}(n))`, read through the numberings, agree. -/
 theorem connectedFiberNumberedCoverIso_iff_monodromyRepresentation_eq
     {c c' : ConnectedFiberNumberedCover x n} :
     ConnectedFiberNumberedCoverIso c c' ↔ c.monodromyRepresentation = c'.monodromyRepresentation :=
@@ -1017,11 +1042,11 @@ end Monodromy
 
 /-! ### Realising a numbered monodromy -/
 
-/-- **Every transitive representation on `Fin n` is the numbered monodromy of a cover.** Over a
-locally path-connected, semilocally simply connected base, a homomorphism
-`ρ : π₁(X, x) →* Equiv.Perm (Fin n)` whose image acts transitively on the nonempty set `Fin n` is
-the monodromy representation, read through the numbering, of some connected cover with numbered
-fibre. -/
+/-- *Every transitive representation on {lean}`Fin n` is the numbered monodromy of a cover.* Over a
+locally path-connected, semilocally simply connected base, a homomorphism $`\rho` from
+$`\pi_1(X, x)` to $`\operatorname{Perm}(\operatorname{Fin}(n))` whose image acts transitively on the
+nonempty set {lean}`Fin n` is the monodromy representation, read through the numbering, of some
+connected cover with numbered fibre. -/
 theorem ConnectedFiberNumberedCover.exists_monodromyRepresentation_eq
     [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
     (ρ : FundamentalGroup X x →* Perm (Fin n)) (hn : n ≠ 0)
@@ -1053,7 +1078,7 @@ namespace ConnectedFiberNumberedCoverClass
 
 /-- The numbered monodromy of an isomorphism class of numbered covers: isomorphic numbered covers
 have the same numbered monodromy
-(`TauCeti.ConnectedFiberNumberedCoverIso.monodromyRepresentation_eq`). -/
+({name}`TauCeti.ConnectedFiberNumberedCoverIso.monodromyRepresentation_eq`). -/
 noncomputable def monodromyRepresentation :
     ConnectedFiberNumberedCoverClass x n → (FundamentalGroup X x →* Perm (Fin n)) :=
   lift ConnectedFiberNumberedCover.monodromyRepresentation fun _ _ h =>
@@ -1067,7 +1092,8 @@ theorem monodromyRepresentation_mk (c : ConnectedFiberNumberedCover x n) :
   unfold monodromyRepresentation
   exact lift_mk _ _ c
 
-/-- Relabelling a class of numbered covers by `τ` conjugates its numbered monodromy by `τ`. -/
+/-- Relabelling a class of numbered covers by {lean}`τ` conjugates its numbered monodromy by
+{lean}`τ`. -/
 @[simp]
 theorem monodromyRepresentation_smul (τ : Perm (Fin n)) (C : ConnectedFiberNumberedCoverClass x n) :
     (τ • C).monodromyRepresentation =
@@ -1076,9 +1102,9 @@ theorem monodromyRepresentation_smul (τ : Perm (Fin n)) (C : ConnectedFiberNumb
   rw [smul_mk, monodromyRepresentation_mk, monodromyRepresentation_mk,
     ConnectedFiberNumberedCover.monodromyRepresentation_smul]
 
-/-- **A class of numbered covers is determined by its numbered monodromy**, over a path-connected,
+/-- *A class of numbered covers is determined by its numbered monodromy*, over a path-connected,
 locally path-connected base
-(`TauCeti.ConnectedFiberNumberedCoverIso.of_monodromyRepresentation_eq`). -/
+({name}`TauCeti.ConnectedFiberNumberedCoverIso.of_monodromyRepresentation_eq`). -/
 theorem monodromyRepresentation_injective [PathConnectedSpace X] [LocallyPathConnectedSpace X] :
     Function.Injective (monodromyRepresentation (x := x) (n := n)) := by
   intro C D h
@@ -1096,12 +1122,12 @@ namespace ConnectedFiberNumberedCover
 variable (c : ConnectedFiberNumberedCover x n)
 
 /-- The permutation of the labels induced by a deck transformation of a numbered cover: the label
-`i` goes to the label of the image of the point labelled `i` (`deckPerm_apply`). This is the
-permutation representation of the deck action on the fibre, read through the numbering. -/
+$`i` goes to the label of the image of the point labelled $`i` ({forward}`deckPerm_apply`). This is
+the permutation representation of the deck action on the fibre, read through the numbering. -/
 def deckPerm : deck ⇑c.cover.proj →* Perm (Fin n) :=
   Equiv.permutationRepresentation c.ν
 
-/-- The label of the image of the point labelled `i` under a deck transformation. -/
+/-- The label of the image of the point labelled {lean}`i` under a deck transformation. -/
 @[simp]
 theorem deckPerm_apply (φ : deck ⇑c.cover.proj) (i : Fin n) :
     c.deckPerm φ i = c.ν (φ • c.ν.symm i) :=
@@ -1114,16 +1140,16 @@ theorem isPretransitive_range_deckPerm_iff :
       MulAction.IsPretransitive (deck ⇑c.cover.proj) (⇑c.cover.proj ⁻¹' {x}) :=
   Equiv.isPretransitive_range_permutationRepresentation_iff c.ν
 
-/-- Relabelling the fibre by `τ` conjugates the permutation induced by each deck transformation
-by `τ`. -/
+/-- Relabelling the fibre by {lean}`τ` conjugates the permutation induced by each deck
+transformation by {lean}`τ`. -/
 @[simp]
 theorem deckPerm_smul (τ : Perm (Fin n)) (φ : deck ⇑c.cover.proj) :
     (τ • c).deckPerm φ = τ * c.deckPerm φ * τ⁻¹ := by
   ext i
   simp [Perm.mul_apply]
 
-/-- **A deck transformation of a numbered cover is determined by the permutation it induces on the
-labels.** Over a preconnected base the fibre is nonempty, and a deck transformation of a connected
+/-- *A deck transformation of a numbered cover is determined by the permutation it induces on the
+labels.* Over a preconnected base the fibre is nonempty, and a deck transformation of a connected
 cover is determined by its value at one point. -/
 theorem deckPerm_injective [PreconnectedSpace X] : Function.Injective c.deckPerm := by
   intro φ ψ h
@@ -1131,10 +1157,10 @@ theorem deckPerm_injective [PreconnectedSpace X] : Function.Injective c.deckPerm
   simp only [deckPerm_apply, EmbeddingLike.apply_eq_iff_eq] at hi
   exact Deck.eq_of_fiber_smul_eq_fiber_smul c.cover.isCoveringMap_proj φ ψ hi
 
-/-- **The permutations of the labels induced by deck transformations are exactly those commuting
-with the numbered monodromy.** Over a path-connected, locally path-connected base, the image of
-`deckPerm` is the centralizer in `Equiv.Perm (Fin n)` of the monodromy representation
-`π₁(X, x) →* Equiv.Perm (Fin n)` read through the numbering. -/
+/-- *The permutations of the labels induced by deck transformations are exactly those commuting
+with the numbered monodromy.* Over a path-connected, locally path-connected base, the image of
+{name}`deckPerm` is the centralizer in {lean}`Equiv.Perm (Fin n)` of the monodromy representation
+from $`\pi_1(X, x)` to $`\operatorname{Perm}(\operatorname{Fin}(n))` read through the numbering. -/
 theorem range_deckPerm [PathConnectedSpace X] [LocallyPathConnectedSpace X] :
     c.deckPerm.range = Subgroup.centralizer
       ((c.ν.permCongrHom.toMonoidHom.comp (c.cover.isCoveringMap_proj.monodromyPerm x)).range :

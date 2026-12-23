@@ -9,34 +9,44 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TauCeti.AlgebraicTopology.TopologicalSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplex transport in the fundamental groupoid
 
-Twisted singular chains and cochains attach to each singular simplex `σ` the fibre of a local
-coefficient system at its initial vertex `initialVertex σ`. Reindexing `σ` along a morphism
-`α : m ⟶ n` in `SimplexCategoryᵒᵖ` moves its initial vertex inside the topological simplex, and
-because the topological simplex is simply connected there is a canonical path class
-`vertexTransport α σ` in the fundamental groupoid joining the old initial vertex to the new one.
+Twisted singular chains and cochains attach to each singular simplex $`\sigma` the fibre of a local
+coefficient system at its initial vertex
+{forward_lean (ns := TauCeti.LocalCoefficientSystem)}`initialVertex σ`. Reindexing $`\sigma` along a
+morphism $`\alpha : m \longrightarrow n` in {lean}`SimplexCategoryᵒᵖ` moves its initial vertex
+inside the topological simplex, and because the topological simplex is simply connected there is a
+canonical path class {forward_lean (ns := TauCeti.LocalCoefficientSystem)}`vertexTransport α σ` in
+the fundamental groupoid joining the old initial vertex to the new one.
 
-This file develops the transport morphisms `pathTransport` (between arbitrary points of a singular
-simplex) and `vertexTransport` (between initial vertices under simplicial reindexing), together
-with their functoriality and compatibility with continuous maps. Both twisted singular chains
-(`TauCeti.AlgebraicTopology.Singular.Twisted.Basic`) and direct twisted singular cochains
-(`TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic`) build on these identities.
+This file develops the transport morphisms
+{forward (full := TauCeti.LocalCoefficientSystem.pathTransport)}`pathTransport` (between arbitrary
+points of a singular simplex) and
+{forward (full := TauCeti.LocalCoefficientSystem.vertexTransport)}`vertexTransport` (between initial
+vertices under simplicial reindexing), together with their functoriality and compatibility with
+continuous maps. Both twisted singular chains
+({module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Basic`) and direct twisted singular
+cochains ({module -checked}`TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic`) build on
+these identities.
 
 ## Main declarations
 
-* `TauCeti.LocalCoefficientSystem.initialVertex`: the initial vertex of a singular simplex as an
-  object of the fundamental groupoid.
-* `TauCeti.LocalCoefficientSystem.pathTransport`: the canonical path class in the fundamental
-  groupoid obtained by running a singular simplex between two points of its domain simplex.
-* `TauCeti.LocalCoefficientSystem.vertexTransport`: the transport from the initial vertex of a
-  singular simplex to the initial vertex of its reindexing.
+* {forward}`TauCeti.LocalCoefficientSystem.initialVertex`: the initial vertex of a singular simplex
+  as an object of the fundamental groupoid.
+* {forward}`TauCeti.LocalCoefficientSystem.pathTransport`: the canonical path class in the
+  fundamental groupoid obtained by running a singular simplex between two points of its domain
+  simplex.
+* {forward}`TauCeti.LocalCoefficientSystem.vertexTransport`: the transport from the initial vertex
+  of a singular simplex to the initial vertex of its reindexing.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -76,8 +86,8 @@ lemma initialVertex_zero (σ : (TopCat.toSSet.obj X) _⦋0⦌) :
   apply congrArg FundamentalGroupoid.mk
   exact congrArg (TopCat.simplexMap σ) (Subsingleton.elim _ _)
 
-/-- The morphism of the fundamental groupoid of `X` obtained by running a singular simplex along
-the unique path class between two points of its simplex. -/
+/-- The morphism of the fundamental groupoid of {lean}`X` obtained by running a singular simplex
+along the unique path class between two points of its simplex. -/
 def pathTransport (σ : (TopCat.toSSet.obj X).obj n) (z w : toTop.{v}.obj n.unop) :
     (⟨TopCat.simplexMap σ z⟩ : FundamentalGroupoid X) ⟶ ⟨TopCat.simplexMap σ w⟩ :=
   (TopCat.simplexMap σ).pathClass z w
@@ -109,8 +119,8 @@ lemma pathTransport_def (σ : (TopCat.toSSet.obj X).obj n) (z w : toTop.{v}.obj 
 lemma pathTransport_self (σ : (TopCat.toSSet.obj X).obj n) (z : toTop.{v}.obj n.unop) :
     pathTransport σ z z = 𝟙 _ := (TopCat.simplexMap σ).pathClass_self z
 
-/-- Transports inside a simplex compose: running from `z` to `w` and then from `w` to `y` is
-running from `z` to `y`. -/
+/-- Transports inside a simplex compose: running from {lean}`z` to {lean}`w` and then from {lean}`w`
+to {lean}`y` is running from {lean}`z` to {lean}`y`. -/
 @[reassoc (attr := simp)]
 lemma pathTransport_comp (σ : (TopCat.toSSet.obj X).obj n)
     (z w y : toTop.{v}.obj n.unop) :
@@ -153,8 +163,8 @@ lemma pathTransport_heq {σ σ' : (TopCat.toSSet.obj X).obj n} {z z' w w' : toTo
   subst hσ hz hw
   rfl
 
-/-- The transport from the initial vertex of a singular `m`-simplex `σ` to the initial vertex of
-the singular `n`-simplex obtained from `σ` by reindexing along `α`. -/
+/-- The transport from the initial vertex of a singular {lean}`m`-simplex {name}`σ` to the initial
+vertex of the singular {lean}`n`-simplex obtained from {name}`σ` by reindexing along {lean}`α`. -/
 def vertexTransport (α : m ⟶ n) (σ : (TopCat.toSSet.obj X).obj m) :
     initialVertex σ ⟶ initialVertex ((TopCat.toSSet.obj X).map α σ) :=
   pathTransport σ (toTopInitialVertex m.unop) (toTop.map α.unop (toTopInitialVertex n.unop))
@@ -195,7 +205,7 @@ lemma vertexTransport_eq_pathClass (α : m ⟶ n) (σ : (TopCat.toSSet.obj X).ob
       (toTop.map α.unop (toTopInitialVertex n.unop)) := (rfl)
 
 /-- Reindexing along an identity does not move the initial vertex, so the transport it induces is
-the `eqToHom` between the two (equal) initial vertices. -/
+the {name}`eqToHom` between the two (equal) initial vertices. -/
 lemma vertexTransport_id (σ : (TopCat.toSSet.obj X).obj n) :
     vertexTransport (𝟙 n) σ = eqToHom (by simp) := by
   have hz : toTopInitialVertex n.unop =
@@ -221,14 +231,14 @@ lemma vertexTransport_comp (α : m ⟶ n) (β : n ⟶ p)
   exact (pathTransport_comp σ _ _ _).trans
     (pathTransport_eqToHom σ (toTopInitialVertex m.unop) hz).symm
 
-/-- Reindexing along a morphism which fixes `0` does not move the initial vertex. -/
+/-- Reindexing along a morphism which fixes $`0` does not move the initial vertex. -/
 lemma initialVertex_eq_initialVertex_map (α : m ⟶ n) (σ : (TopCat.toSSet.obj X).obj m)
     (hα : α.unop.toOrderHom 0 = 0) :
     initialVertex σ = initialVertex ((TopCat.toSSet.obj X).map α σ) :=
   congrArg (fun z ↦ (⟨TopCat.simplexMap σ z⟩ : FundamentalGroupoid X))
     (toTop_map_toTopInitialVertex _ hα).symm
 
-/-- Transport between initial vertices along a reindexing which fixes `0` is an identity. -/
+/-- Transport between initial vertices along a reindexing which fixes $`0` is an identity. -/
 lemma vertexTransport_eq_eqToHom (α : m ⟶ n) (σ : (TopCat.toSSet.obj X).obj m)
     (hα : α.unop.toOrderHom 0 = 0) :
     vertexTransport α σ = eqToHom (initialVertex_eq_initialVertex_map α σ hα) := by

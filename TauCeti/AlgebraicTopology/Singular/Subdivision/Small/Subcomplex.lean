@@ -15,17 +15,19 @@ set_option doc.verso true
 
 Let $`S` be an affinely stable subcomplex of the singular simplicial set of a space $`X`
 ({name}`SSet.Subcomplex.IsAffineStable`), such as the smooth singular simplices of a manifold
-(`TauCeti.smoothSingularSubcomplex`), and let $`U` be an open cover of $`X`. The simplices of $`S`
-whose image lies in a single member of $`U` form the subcomplex `S ⊓ X.smallSingularSubcomplex U`.
-This file proves that the inclusion of its chains into the chains of $`S` is a chain homotopy
-equivalence ({forward}`TauCeti.subcomplexSmallChainHomotopyEquiv`), and hence a quasi-isomorphism.
+({name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Basic")}`TauCeti.smoothSingularSubcomplex`),
+and let $`U` be an open cover of $`X`. The simplices of $`S` whose image lies in a single member of
+$`U` form the subcomplex $`S \sqcap \operatorname{smallSingularSubcomplex}(X, U)`. This file proves
+that the inclusion of its chains into the chains of $`S` is a chain homotopy equivalence
+({forward}`TauCeti.subcomplexSmallChainHomotopyEquiv`), and hence a quasi-isomorphism.
 
 Barycentric subdivision and its prism operator restrict to the chains of every affinely stable
 subcomplex ({name}`TauCeti.subcomplexSubdivisionHomotopy`). On the chains of $`S` they preserve the
 chains of every affinely stable subcomplex of $`S`
 ({forward}`TauCeti.comp_subcomplexSubdivisionX_mem_chainRange`), in particular those of
-`S ⊓ X.smallSingularSubcomplex U`, and a sufficiently fine iterated subdivision of each simplex of
-$`S` is a chain of `S ⊓ X.smallSingularSubcomplex U`
+$`S \sqcap \operatorname{smallSingularSubcomplex}(X, U)`, and a sufficiently fine iterated
+subdivision of each simplex of $`S` is a chain of
+$`S \sqcap \operatorname{smallSingularSubcomplex}(X, U)`
 ({forward}`TauCeti.exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRange`), by
 the Lebesgue number argument of the singular case. So the general construction
 {name}`TauCeti.chainComplexMapHomotopyEquivOfSubdivision` applies. For smooth singular chains this
@@ -35,7 +37,8 @@ comparing smooth with continuous singular homology.
 ## Main results
 
 * {forward}`TauCeti.AffineChain.subcomplexChain_mem_chainRange`: pushing forward an affine chain
-  supported on small simplices gives a chain of `S ⊓ X.smallSingularSubcomplex U`.
+  supported on small simplices gives a chain of
+  $`S \sqcap \operatorname{smallSingularSubcomplex}(X, U)`.
 * {forward}`TauCeti.exists_ιChainComplex_comp_subcomplexSubdivisionChainMap_pow_mem_chainRange`: a
   sufficiently fine iterated subdivision of each simplex of $`S` is subordinate to the open
   cover.

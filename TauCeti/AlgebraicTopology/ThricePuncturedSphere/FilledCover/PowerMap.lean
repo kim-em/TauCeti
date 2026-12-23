@@ -7,26 +7,30 @@ module
 
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.AnalyticBelyiPair.Basic
 public import TauCeti.Combinatorics.PermutationTriple.Examples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analytic Belyi pairs unramified over `1`
+# Analytic Belyi pairs unramified over $`1`
 
 An analytic Belyi pair is determined up to isomorphism by the isomorphism class of its monodromy
-triple (`TauCeti.AnalyticBelyiPair.nonempty_iso_iff_isoClass_monodromyTriple_eq`), and the
-components of that triple that are the identity are exactly the points of `{0, 1, ∞}` over which
-the Belyi map is unramified (`TauCeti.AnalyticBelyiPair.monodromyTriple_σ1_eq_one_iff` and its
-analogues over `0` and `∞`). This file treats the pairs whose Belyi map is unramified over `1`,
-and the pairs with at most one branch value.
+triple ({name}`TauCeti.AnalyticBelyiPair.nonempty_iso_iff_isoClass_monodromyTriple_eq`), and the
+components of that triple that are the identity are exactly the points of $`\{0, 1, \infty\}` over
+which the Belyi map is unramified ({name}`TauCeti.AnalyticBelyiPair.monodromyTriple_σ1_eq_one_iff`
+and its analogues over $`0` and $`\infty`). This file treats the pairs whose Belyi map is unramified
+over $`1`, and the pairs with at most one branch value.
 
-* A pair unramified over `1` is isomorphic to the power map `z ↦ z ^ n` of the Riemann sphere,
-  where `n` is its degree (`TauCeti.AnalyticBelyiPair.nonempty_iso_pow_iff`). Indeed `σ1 = 1`
-  in its monodromy triple, so `σ0` alone generates a transitive group and the triple is
-  isomorphic to the cyclic triple `TauCeti.PermutationTriple.cyclicTriple n`
-  (`TauCeti.AnalyticBelyiPair.isoClass_monodromyTriple_eq_cyclicTriple_iff`), as is the triple of
-  `z ↦ z ^ n`. In particular the surface of such a pair is the Riemann sphere.
+* A pair unramified over $`1` is isomorphic to the power map $`z \mapsto z^n` of the Riemann sphere,
+  where $`n` is its degree ({forward}`TauCeti.AnalyticBelyiPair.nonempty_iso_pow_iff`). Indeed
+  {forward_lean}`σ1 = 1` in its monodromy triple, so {forward_lean}`σ0` alone generates a transitive
+  group and the triple is isomorphic to the cyclic triple
+  {forward_lean}`TauCeti.PermutationTriple.cyclicTriple n`
+  ({forward}`TauCeti.AnalyticBelyiPair.isoClass_monodromyTriple_eq_cyclicTriple_iff`), as is the
+  triple of $`z \mapsto z^n`. In particular the surface of such a pair is the Riemann sphere.
 * A pair with at most one branch value has degree one
-  (`TauCeti.AnalyticBelyiPair.degree_β_eq_one_of_branchValues_subset_singleton`): two of the
-  components of its triple are the identity, so the third is too, and a connected triple with
+  ({forward}`TauCeti.AnalyticBelyiPair.degree_β_eq_one_of_branchValues_subset_singleton`): two of
+  the components of its triple are the identity, so the third is too, and a connected triple with
   trivial monodromy has a single sheet.
 
 ## References
@@ -47,8 +51,8 @@ open scoped OnePoint
 
 namespace AnalyticBelyiPair
 
-/-- **The monodromy triple of a pair is isomorphic to the cyclic triple exactly when the Belyi map
-is unramified over `1`**, for any numbering of the fibre over `1/2`. -/
+/-- *The monodromy triple of a pair is isomorphic to the cyclic triple exactly when the Belyi map
+is unramified over $`1`*, for any numbering of the fibre over $`1/2`. -/
 theorem isoClass_monodromyTriple_eq_cyclicTriple_iff {P : AnalyticBelyiPair.{0}} {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     IsoClass.mk (P.isCoveringMap_restrict.monodromyTriple ν) = IsoClass.mk (cyclicTriple n) ↔
@@ -57,9 +61,9 @@ theorem isoClass_monodromyTriple_eq_cyclicTriple_iff {P : AnalyticBelyiPair.{0}}
     equivalent_cyclicTriple_iff (P.isCoveringMap_restrict.isConnected_monodromyTriple ν),
     P.monodromyTriple_σ1_eq_one_iff]
 
-/-- **The analytic Belyi pairs unramified over `1` are the power maps.** A pair is isomorphic to
-the Riemann sphere with the power map `z ↦ z ^ n` exactly when it has degree `n` and its Belyi map
-is unramified over `1`. -/
+/-- *The analytic Belyi pairs unramified over $`1` are the power maps.* A pair is isomorphic to the
+Riemann sphere with the power map $`z \mapsto z^n` exactly when it has degree {lean}`n` and its
+Belyi map is unramified over $`1`. -/
 theorem nonempty_iso_pow_iff {P : AnalyticBelyiPair.{0}} {n : ℕ} (hn : n ≠ 0) :
     Nonempty (P.Iso (pow hn)) ↔ degree P.β = n ∧ ((1 : ℂ) : OnePoint ℂ) ∉ P.β.branchValues := by
   obtain ⟨ν⟩ := P.nonempty_restrict_preimage_singleton_equiv basePt
@@ -73,8 +77,8 @@ theorem nonempty_iso_pow_iff {P : AnalyticBelyiPair.{0}} {n : ℕ} (hn : n ≠ 0
   · rw [nonempty_iso_iff_isoClass_monodromyTriple_eq (ν.trans (finCongr hdeg)), hpow,
       (P.isoClass_monodromyTriple_eq_cyclicTriple_iff _).2 h]
 
-/-- **An analytic Belyi pair with at most one branch value has degree one**, so it is trivial
-(`TauCeti.AnalyticBelyiPair.degree_β_eq_one_iff_nonempty_iso`). -/
+/-- *An analytic Belyi pair with at most one branch value has degree one*, so it is trivial
+({name}`TauCeti.AnalyticBelyiPair.degree_β_eq_one_iff_nonempty_iso`). -/
 theorem degree_β_eq_one_of_branchValues_subset_singleton (P : AnalyticBelyiPair.{0})
     {q : OnePoint ℂ} (hq : P.β.branchValues ⊆ {q}) : degree P.β = 1 := by
   obtain ⟨ν⟩ := P.nonempty_restrict_preimage_singleton_equiv basePt

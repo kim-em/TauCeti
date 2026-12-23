@@ -10,13 +10,15 @@ public import TauCeti.Analysis.Analytic.Order
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Data.ENat.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Orders of factors in analytic families
 
-The order of a slice of a jointly analytic function cannot increase near a parameter where
-it is finite. Consequently, if a finite product has constant finite slice order, each factor
-has constant slice order. Over `ℝ` or `ℂ`, each factor is therefore a power of the distinguished
-variable times an analytic unit, locally at the base point.
+The order of a slice of a jointly analytic function cannot increase near a parameter where it is
+finite. Consequently, if a finite product has constant finite slice order, each factor has constant
+slice order. Over $`\mathbb{R}` or $`\mathbb{C}`, each factor is therefore a power of the
+distinguished variable times an analytic unit, locally at the base point.
 
 Applied to the product of squared differences of analytic polynomial roots, this gives the
 power-times-unit form of each root difference from the corresponding form of the discriminant.
@@ -39,8 +41,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- Near a parameter where a jointly analytic function has finite slice order `m`,
-its slice orders are at most `m`. -/
+/-- Near a parameter where a jointly analytic function has finite slice order {lean}`m`,
+its slice orders are at most {lean}`m`. -/
 theorem eventually_analyticOrderAt_curry_right_le {G : E × 𝕜 → F} {x₀ : E} {y₀ : 𝕜}
     (hG : AnalyticAt 𝕜 G (x₀, y₀)) {m : ℕ}
     (hm : analyticOrderAt (fun y ↦ G (x₀, y)) y₀ = m) :

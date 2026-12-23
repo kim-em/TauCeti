@@ -10,26 +10,29 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso true
+
 /-!
 # The signed small-chain sequence with local coefficients
 
-For subsets `U,V` of a space, twisted chains supported in `U ∩ V` map to the direct sum
-of the chains supported in `U` and in `V` by `(i_U,-i_V)`. Addition maps this direct sum
-onto the chains subordinate to the binary family `U,V`. These maps form a short exact
+For subsets $`U,V` of a space, twisted chains supported in $`U \cap V` map to the direct sum
+of the chains supported in $`U` and in $`V` by $`(i_U,-i_V)`. Addition maps this direct sum
+onto the chains subordinate to the binary family $`U,V`. These maps form a short exact
 sequence of chain complexes, without any openness, freeness or finiteness hypothesis.
 
-All coefficient fibres remain those of the given local system on the ambient space.
-The support complexes here are the native `smallTwistedChainComplex` for singleton and
-binary families. The target is the binary small-chain complex, not the chains supported
-in the union: a simplex in the union need not lie in either member. This distinction is
+All coefficient fibres remain those of the given local system on the ambient space. The support
+complexes here are the native {name}`TauCeti.LocalCoefficientSystem.smallTwistedChainComplex` for
+singleton and binary families. The target is the binary small-chain complex, not the chains
+supported in the union: a simplex in the union need not lie in either member. This distinction is
 essential when using the sequence to derive Mayer–Vietoris for an open cover.
 
-The construction uses the coefficient characterization of `smallTwistedChains` and native
-biproducts and short complexes. It does not choose a subdivision depth or a chain retraction.
+The construction uses the coefficient characterization of
+{name}`TauCeti.LocalCoefficientSystem.smallTwistedChains` and native biproducts and short complexes.
+It does not choose a subdivision depth or a chain retraction.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (Mayer–Vietoris) and Section 3.H
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (Mayer–Vietoris) and Section 3.H
   (local coefficients).
 -/
 
@@ -49,7 +52,7 @@ variable {R : Type u} [Ring R] {X : TopCat.{v}}
 
 variable (U V : Set X)
 
-/-- The intersection map of the small twisted chain sequence, with sign `(i_U,-i_V)`. -/
+/-- The intersection map of the small twisted chain sequence, with sign $`(i_U,-i_V)`. -/
 def smallTwistedMayerVietorisToBiprod :
     smallTwistedChainComplex L (fun _ : Unit ↦ U ∩ V) ⟶
       smallTwistedChainComplex L (fun _ : Unit ↦ U) ⊞
@@ -69,7 +72,7 @@ def smallTwistedMayerVietorisFromBiprod :
       smallTwistedChains_mono L _ (Bool.rec U V) (fun _ ↦ true) (fun _ ↦ subset_rfl) n)
 
 /-- The first component of the intersection map is the inclusion of the chains supported in
-`U ∩ V` into those supported in `U`. -/
+$`U \cap V` into those supported in {lean}`U`. -/
 @[reassoc]
 lemma smallTwistedMayerVietorisToBiprod_comp_fst :
     smallTwistedMayerVietorisToBiprod L U V ≫ biprod.fst =
@@ -77,15 +80,15 @@ lemma smallTwistedMayerVietorisToBiprod_comp_fst :
   biprod.lift_fst _ _
 
 /-- The second component of the intersection map is minus the inclusion of the chains supported
-in `U ∩ V` into those supported in `V`. -/
+in $`U \cap V` into those supported in {lean}`V`. -/
 @[reassoc]
 lemma smallTwistedMayerVietorisToBiprod_comp_snd :
     smallTwistedMayerVietorisToBiprod L U V ≫ biprod.snd =
       -smallTwistedChainComplexSubsetInclusion L Set.inter_subset_right :=
   biprod.lift_snd _ _
 
-/-- On the first summand, the sum map is the inclusion of the chains supported in `U` into those
-subordinate to `{U, V}`. -/
+/-- On the first summand, the sum map is the inclusion of the chains supported in {lean}`U` into
+those subordinate to {lean}`({U, V} : Set (Set X))`. -/
 @[reassoc]
 lemma inl_smallTwistedMayerVietorisFromBiprod :
     biprod.inl ≫ smallTwistedMayerVietorisFromBiprod L U V =
@@ -93,8 +96,8 @@ lemma inl_smallTwistedMayerVietorisFromBiprod :
         smallTwistedChains_mono L _ (Bool.rec U V) (fun _ ↦ false) (fun _ ↦ subset_rfl) n :=
   biprod.inl_desc _ _
 
-/-- On the second summand, the sum map is the inclusion of the chains supported in `V` into those
-subordinate to `{U, V}`. -/
+/-- On the second summand, the sum map is the inclusion of the chains supported in {lean}`V` into
+those subordinate to {lean}`({U, V} : Set (Set X))`. -/
 @[reassoc]
 lemma inr_smallTwistedMayerVietorisFromBiprod :
     biprod.inr ≫ smallTwistedMayerVietorisFromBiprod L U V =

@@ -9,31 +9,35 @@ public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Analysis.Normed.Module.Ray
 import TauCeti.Analysis.Convex.StrictConvexSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Daffodil lemma
 
-Let `aₙ ≥ 0` be real coefficients whose support is aperiodic: for every `d ≥ 2` it contains two
-indices that are not congruent modulo `d`. If `∑ aₙ |z|ⁿ` converges and `z` lies off the ray
-`[0, ∞)`, then `|∑ aₙ zⁿ| < ∑ aₙ |z|ⁿ`.
+Let $`a_n \ge 0` be real coefficients whose support is aperiodic: for every $`d \ge 2` it contains
+two indices that are not congruent modulo $`d`. If $`\sum a_n |z|^n` converges and $`z` lies off the
+ray $`[0, \infty)`, then $`\left|\sum a_n z^n\right| < \sum a_n |z|^n`.
 
-Equality in the triangle inequality would put all terms `aₙ zⁿ` with `aₙ ≠ 0` on one ray, so that
-`wᵐ = wⁿ` for `w = z / |z|` and all `m`, `n` in the support. Then `m ≡ n` modulo the order of `w`;
-by aperiodicity that order is `1`, so `w = 1` and `z` lies on `[0, ∞)`. The strict inequality for
-two terms off a common ray is `TauCeti.norm_tsum_lt_tsum_norm_of_not_sameRay`.
+Equality in the triangle inequality would put all terms $`a_n z^n` with $`a_n \ne 0` on one ray, so
+that $`w^m = w^n` for $`w = z / |z|` and all $`m`, $`n` in the support. Then $`m \equiv n` modulo
+the order of $`w`; by aperiodicity that order is $`1`, so $`w = 1` and $`z` lies on $`[0, \infty)`.
+The strict inequality for two terms off a common ray is
+{name}`TauCeti.norm_tsum_lt_tsum_norm_of_not_sameRay`.
 
-Aperiodicity cannot be dropped: for `aₙ = 1` at even `n` and `aₙ = 0` at odd `n` the two sides
-agree at every `z = -r` with `0 ≤ r < 1`.
+Aperiodicity cannot be dropped: for $`a_n = 1` at even $`n` and $`a_n = 0` at odd $`n` the two sides
+agree at every $`z = -r` with $`0 \le r < 1`.
 
 ## Main results
 
-* `TauCeti.norm_tsum_lt_of_aperiodic_of_summable`: the Daffodil lemma under convergence of
-  `∑ aₙ |z|ⁿ`.
-* `TauCeti.norm_tsum_lt_of_aperiodic`: the Daffodil lemma inside the disc of convergence.
+* {forward}`TauCeti.norm_tsum_lt_of_aperiodic_of_summable`: the Daffodil lemma under convergence of
+  $`\sum a_n |z|^n`.
+* {forward}`TauCeti.norm_tsum_lt_of_aperiodic`: the Daffodil lemma inside the disc of convergence.
 
 ## References
 
-* P. Flajolet and R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009,
+* P. Flajolet and R. Sedgewick, _Analytic Combinatorics_, Cambridge University Press, 2009,
   Definition IV.5 and Lemma IV.1, p. 266.
 -/
 
@@ -41,9 +45,10 @@ public section
 
 namespace TauCeti
 
-/-- **Daffodil lemma.** Let `aₙ ≥ 0` have aperiodic support (for every `d ≥ 2` there are indices
-`m`, `n` with `aₘ ≠ 0`, `aₙ ≠ 0` and `m ≢ n [MOD d]`). If `∑ aₙ |z|ⁿ` converges and `z` lies off
-the ray `[0, ∞)`, then `|∑ aₙ zⁿ| < ∑ aₙ |z|ⁿ`. -/
+/-- *Daffodil lemma.* Let $`a_n \ge 0` have aperiodic support (for every $`d \ge 2` there are
+indices $`m`, $`n` with $`a_m \ne 0`, $`a_n \ne 0` and $`m \not\equiv n \pmod{d}`). If
+$`\sum a_n |z|^n` converges and {lean}`z` lies off the ray $`[0, \infty)`, then
+$`\left|\sum a_n z^n\right| < \sum a_n |z|^n`. -/
 theorem norm_tsum_lt_of_aperiodic_of_summable {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n)
     (hper : ∀ d : ℕ, 2 ≤ d → ∃ m n, a m ≠ 0 ∧ a n ≠ 0 ∧ ¬m ≡ n [MOD d]) {z : ℂ}
     (hsum : Summable fun n ↦ a n * ‖z‖ ^ n) (hz : z.im ≠ 0 ∨ z.re < 0) :
@@ -85,9 +90,9 @@ theorem norm_tsum_lt_of_aperiodic_of_summable {a : ℕ → ℝ} (ha : ∀ n, 0 �
       exact hne (hmod m n hm hn)
   exact norm_tsum_lt_tsum_norm_of_not_sameRay hsum hmn
 
-/-- **Daffodil lemma** inside the disc of convergence. Let `aₙ ≥ 0` have aperiodic support and
-let `∑ aₙ rⁿ` converge for `0 ≤ r < R`. Then `|∑ aₙ zⁿ| < ∑ aₙ |z|ⁿ` for every `z` with `|z| < R`
-off the ray `[0, ∞)`. -/
+/-- *Daffodil lemma* inside the disc of convergence. Let $`a_n \ge 0` have aperiodic support and let
+$`\sum a_n r^n` converge for $`0 \le r < R`. Then $`\left|\sum a_n z^n\right| < \sum a_n |z|^n` for
+every {lean}`z` with $`|z| < R` off the ray $`[0, \infty)`. -/
 theorem norm_tsum_lt_of_aperiodic {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n)
     (hper : ∀ d : ℕ, 2 ≤ d → ∃ m n, a m ≠ 0 ∧ a n ≠ 0 ∧ ¬m ≡ n [MOD d])
     {R : ℝ} (hsum : ∀ r : ℝ, 0 ≤ r → r < R → Summable fun n ↦ a n * r ^ n)

@@ -10,70 +10,86 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.Naturality
 public import TauCeti.AlgebraicTopology.UniversalCover.Torus.FundamentalGroup
 public import TauCeti.Topology.Circle.Loop
 public import TauCeti.Topology.Instances.AddCircle.GraphCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first homology of a torus, naturally in integer matrices
 
-For a family of nonzero periods `p : ι → ℝ`, the first singular homology group with integer
-coefficients of the torus `Tⁱ = ∀ i, AddCircle (p i)` is `ι → ℤ`
-(`TauCeti.torusFirstHomologyEquiv`). The isomorphism is the composite of the Hurewicz isomorphism
-`H₁(Tⁱ; ℤ) ≅ π₁(Tⁱ, 0)ᵃᵇ` (`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`) with the computation
-`π₁(Tⁱ, 0) ≅ ℤⁱ` (`AddCircle.piFundamentalGroupMulEquivZero`), the fundamental group being already
-commutative. It sends the class of the straight loop `TauCeti.torusLoop p n`, which winds `n i`
-times around the `i`-th circle, to `n` (`TauCeti.torusFirstHomologyEquiv_loopClass`).
+For a family of nonzero periods $`p : \iota \to \mathbb{R}`, the first singular homology group with
+integer coefficients of the torus $`T^i = \prod_i \operatorname{AddCircle}(p(i))` is
+$`\iota \to \mathbb{Z}` ({forward}`TauCeti.torusFirstHomologyEquiv`). The isomorphism is the
+composite of the Hurewicz isomorphism $`H_1(T^i; \mathbb{Z}) \cong \pi_1(T^i, 0)^{\mathrm{ab}}`
+({name}`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`) with the computation
+$`\pi_1(T^i, 0) \cong \mathbb{Z}^i` ({name}`AddCircle.piFundamentalGroupMulEquivZero`), the
+fundamental group being already commutative. It sends the class of the straight loop
+{forward_lean}`TauCeti.torusLoop p n`, which winds $`n(i)` times around the $`i`-th circle, to $`n`
+({forward}`TauCeti.torusFirstHomologyEquiv_loopClass`).
 
-For a common period `p`, an integer matrix `A : Matrix κ ι ℤ` induces the map of tori
-`Matrix.smulVecHom A (AddCircle p) : Tⁱ → Tᵏ`, and under these identifications the map it
-induces on first homology is `n ↦ A *ᵥ n`
-(`TauCeti.torusFirstHomologyEquiv_homologyMap_smulVecHom`). This is the action of integer matrices
-on the first homology of a torus; the higher homology of a torus is the exterior algebra on it,
-which is not proved here. The torus is modelled here as a product of
-additive circles, on which integer matrices act. The ranks of all homology groups of the
-homeomorphic product of unit spheres are computed in `ModuleCat.finrank_singularHomology_torus`.
+For a common period $`p`, an integer matrix {forward_lean (ns := TauCeti)}`(A : Matrix κ ι ℤ)`
+induces the map of tori $`\operatorname{smulVecHom}(A, \operatorname{AddCircle}(p)) : T^i \to T^k`,
+and under these identifications the map it induces on first homology is
+$`n \mapsto A \mathbin{*_v} n` ({forward}`TauCeti.torusFirstHomologyEquiv_homologyMap_smulVecHom`).
+This is the action of integer matrices on the first homology of a torus; the higher homology of a
+torus is the exterior algebra on it, which is not proved here. The torus is modelled here as a
+product of additive circles, on which integer matrices act. The ranks of all homology groups of the
+homeomorphic product of unit spheres are computed in
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Torus.Basic")}`ModuleCat.finrank_singularHomology_torus`.
 
-A space `Y` parametrized by the torus `S¹ × S¹` of unit complex numbers, through a homeomorphism
-`e : S¹ × S¹ ≃ₜ Y`, has first homology `ℤ²` (`TauCeti.circleProdFirstHomologyEquiv`): the class of
-the `(p, q)` curve `t ↦ e (exp (2πipt), exp (2πiqt))` corresponds to `(p, q)`
-(`TauCeti.circleProdFirstHomologyEquiv_torusCurve`). This is the form in which tori appear as
-boundaries of solid tori `D² × S¹`.
+A space $`Y` parametrized by the torus $`S^1 \times S^1` of unit complex numbers, through a
+homeomorphism $`e : S^1 \times S^1 \simeq_{t} Y`, has first homology $`\mathbb{Z}^2`
+({forward}`TauCeti.circleProdFirstHomologyEquiv`): the class of the $`(p, q)` curve
+$`t \mapsto e(\exp(2\pi i p t), \exp(2\pi i q t))` corresponds to $`(p, q)`
+({forward}`TauCeti.circleProdFirstHomologyEquiv_torusCurve`). This is the form in which tori appear
+as boundaries of solid tori $`D^2 \times S^1`.
 
 ## Main definitions and results
 
-* `TauCeti.torusFirstHomologyEquiv`: the isomorphism `H₁(Tⁱ; ℤ) ≃ₗ[ℤ] (ι → ℤ)`.
-* `TauCeti.torusFirstHomologyEquiv_loopClass`, `TauCeti.torusFirstHomologyEquiv_symm_apply`: the
-  class of the straight loop of `n` corresponds to `n`.
-* `TauCeti.free_torusFirstHomology`: `H₁(Tⁱ; ℤ)` is a free `ℤ`-module.
-* `TauCeti.loopClass_eq_loopClass_torusLoop_of_lift`: a loop at `0` lifting to a path in `ι → ℝ`
-  from `0` to `fun i ↦ n i * p i` is homologous to the straight loop of `n`.
-* `TauCeti.loopClass_eq_loopClass_torusLoop_of_lift_of_sub_eq`: the same for a loop at any base
-  point, lifting to a path `L` with `L 1 - L 0 = fun i ↦ n i * p i`.
-* `TauCeti.loopClass_trans_symm_eq_loopClass_torusLoop`: the image of the segment from `0` to `u`
-  followed by the image of the segment from `0` to `t` run backwards is homologous to the straight
-  loop of `k` when `u - t = fun i ↦ k i * p i`.
-* `TauCeti.torusFirstHomologyEquiv_homologyMap_smulVecHom`: naturality in integer matrices.
-* `TauCeti.torusFirstHomologyEquiv_conj_singularHomologyMap_smulVecHom`,
-  `Matrix.det_singularHomologyMap_smulVecHom`: for a square integer matrix `A`, the map
-  `x ↦ A • x` acts on `H₁(Tⁱ; ℤ) ≅ ℤⁱ` by `A`, with determinant `det A`.
-* `TauCeti.loopClass_graphCircleLoop`, `TauCeti.torusFirstHomologyEquiv_graphCircleLoop`: the graph
-  `t ↦ (t, g t)` of a continuous function on the circle with `g 0 = 0` is homologous to the straight
-  loop of direction `(1, 0)`, of class `(1, 0)`.
-* `TauCeti.torusFirstHomology_addMonoidHom_ext`, `TauCeti.torusFirstHomologyAddMonoidHomEquiv`:
-  a homomorphism out of `H₁(Tⁱ; ℤ)` is determined by its values on the classes of the coordinate
-  circles, and these values can be prescribed freely: `Hom(H₁(Tⁱ; ℤ), A) ≃ Aⁱ`.
-* `TauCeti.circleProdFirstHomologyEquiv`, `TauCeti.circleProdFirstHomologyEquiv_torusCurve`: the
-  isomorphism `H₁(Y; ℤ) ≃ₗ[ℤ] ℤ²` of a space parametrized by `S¹ × S¹`, sending the class of the
-  `(p, q)` curve `TauCeti.torusCurve p q` to `(p, q)`.
+* {forward}`TauCeti.torusFirstHomologyEquiv`: the isomorphism
+  $`H_1(T^i; \mathbb{Z}) \simeq_{\mathbb{Z}} (\iota \to \mathbb{Z})`.
+* {forward}`TauCeti.torusFirstHomologyEquiv_loopClass`,
+  {forward}`TauCeti.torusFirstHomologyEquiv_symm_apply`: the class of the straight loop of $`n`
+  corresponds to $`n`.
+* {forward}`TauCeti.free_torusFirstHomology`: $`H_1(T^i; \mathbb{Z})` is a free
+  $`\mathbb{Z}`-module.
+* {forward}`TauCeti.loopClass_eq_loopClass_torusLoop_of_lift`: a loop at $`0` lifting to a path in
+  $`\iota \to \mathbb{R}` from $`0` to $`(i \mapsto n(i) \cdot p(i))` is homologous to the straight
+  loop of $`n`.
+* {forward}`TauCeti.loopClass_eq_loopClass_torusLoop_of_lift_of_sub_eq`: the same for a loop at any
+  base point, lifting to a path $`L` with $`L(1) - L(0) = (i \mapsto n(i) \cdot p(i))`.
+* {forward}`TauCeti.loopClass_trans_symm_eq_loopClass_torusLoop`: the image of the segment from $`0`
+  to $`u` followed by the image of the segment from $`0` to $`t` run backwards is homologous to the
+  straight loop of $`k` when $`u - t = (i \mapsto k(i) \cdot p(i))`.
+* {forward}`TauCeti.torusFirstHomologyEquiv_homologyMap_smulVecHom`: naturality in integer matrices.
+* {forward}`TauCeti.torusFirstHomologyEquiv_conj_singularHomologyMap_smulVecHom`,
+  {forward}`Matrix.det_singularHomologyMap_smulVecHom`: for a square integer matrix $`A`, the map
+  $`x \mapsto A \cdot x` acts on $`H_1(T^i; \mathbb{Z}) \cong \mathbb{Z}^i` by $`A`, with
+  determinant $`\det A`.
+* {forward}`TauCeti.loopClass_graphCircleLoop`,
+  {forward}`TauCeti.torusFirstHomologyEquiv_graphCircleLoop`: the graph $`t \mapsto (t, g t)` of a
+  continuous function on the circle with $`g(0) = 0` is homologous to the straight loop of direction
+  $`(1, 0)`, of class $`(1, 0)`.
+* {forward}`TauCeti.torusFirstHomology_addMonoidHom_ext`,
+  {forward}`TauCeti.torusFirstHomologyAddMonoidHomEquiv`: a homomorphism out of
+  $`H_1(T^i; \mathbb{Z})` is determined by its values on the classes of the coordinate circles, and
+  these values can be prescribed freely: $`\operatorname{Hom}(H_1(T^i; \mathbb{Z}), A) \simeq A^i`.
+* {forward}`TauCeti.circleProdFirstHomologyEquiv`,
+  {forward}`TauCeti.circleProdFirstHomologyEquiv_torusCurve`: the isomorphism
+  $`H_1(Y; \mathbb{Z}) \simeq_{\mathbb{Z}} \mathbb{Z}^2` of a space parametrized by
+  $`S^1 \times S^1`, sending the class of the $`(p, q)` curve {forward_lean}`TauCeti.torusCurve p q`
+  to $`(p, q)`.
 
-* `TauCeti.torusClass`: the class of an integer-winding curve on `S¹ × S¹`, with its
-  coordinates, decomposition into the coordinate curves, and induced-map formula.
-* `ContinuousMap.singularHomologyMap_torusClass_eq_of_apply_torusCurve`: maps agreeing along two
-  torus curves send their classes to the same class.
-* `ContinuousMap.exists_singularHomologyMap_prodMap_torusClass_zero_one`: reparametrizing the second
-  circle keeps the `(0, 1)` curve a `(0, q)` curve.
+* {forward}`TauCeti.torusClass`: the class of an integer-winding curve on $`S^1 \times S^1`, with
+  its coordinates, decomposition into the coordinate curves, and induced-map formula.
+* {forward}`ContinuousMap.singularHomologyMap_torusClass_eq_of_apply_torusCurve`: maps agreeing
+  along two torus curves send their classes to the same class.
+* {forward}`ContinuousMap.exists_singularHomologyMap_prodMap_torusClass_zero_one`: reparametrizing
+  the second circle keeps the $`(0, 1)` curve a $`(0, q)` curve.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 2A.1 for the Hurewicz isomorphism in degree one, and
+* A. Hatcher, _Algebraic Topology_, Theorem 2A.1 for the Hurewicz isomorphism in degree one, and
   Proposition 1.12 for the fundamental group of a product.
 -/
 
@@ -90,7 +106,7 @@ namespace TauCeti
 variable {ι : Type} (p : ι → ℝ) (hp : ∀ i, p i ≠ 0)
 
 /-- The first singular homology group with integer coefficients of the torus
-`∀ i, AddCircle (p i)` is `ι → ℤ`. -/
+{lean}`∀ i, AddCircle (p i)` is $`\iota \to \mathbb{Z}`. -/
 def torusFirstHomologyEquiv :
     ((singularChains ℤ).obj (TopCat.of (∀ i, AddCircle (p i)))).homology 1 ≃ₗ[ℤ] (ι → ℤ) :=
   ((hurewiczHomologyAddEquiv (X := TopCat.of (∀ i, AddCircle (p i))) 0 (.refl ℤ)).symm.trans
@@ -99,7 +115,7 @@ def torusFirstHomologyEquiv :
         (Group.Abelianization.equivOfComm.symm.trans
           (MulEquiv.funMultiplicative ι ℤ).symm)))).toIntLinearEquiv
 
-/-- The class of the straight loop `TauCeti.torusLoop p n` corresponds to `n`. -/
+/-- The class of the straight loop {lean}`TauCeti.torusLoop p n` corresponds to {lean}`n`. -/
 theorem torusFirstHomologyEquiv_loopClass (n : ι → ℤ) :
     torusFirstHomologyEquiv p hp
         (H₁AddEquivHomology ℤ _ (loopClass ℤ (X := TopCat.of (∀ i, AddCircle (p i)))
@@ -111,24 +127,24 @@ theorem torusFirstHomologyEquiv_loopClass (n : ι → ℤ) :
   funext i
   simp
 
-/-- The inverse of `TauCeti.torusFirstHomologyEquiv` sends `n` to the class of the straight loop
-`TauCeti.torusLoop p n`, which winds `n i` times around the `i`-th circle. -/
+/-- The inverse of {name}`TauCeti.torusFirstHomologyEquiv` sends {lean}`n` to the class of the
+straight loop {lean}`TauCeti.torusLoop p n`, which winds $`n(i)` times around the $`i`-th circle. -/
 theorem torusFirstHomologyEquiv_symm_apply (n : ι → ℤ) :
     (torusFirstHomologyEquiv p hp).symm n =
       H₁AddEquivHomology ℤ _
         (loopClass ℤ (X := TopCat.of (∀ i, AddCircle (p i))) (torusLoop p n)) := by
   rw [LinearEquiv.symm_apply_eq, torusFirstHomologyEquiv_loopClass]
 
-/-- The first integral homology of a torus with positive periods is a free `ℤ`-module. -/
+/-- The first integral homology of a torus with positive periods is a free $`\mathbb{Z}`-module. -/
 instance free_torusFirstHomology [Finite ι] [∀ i, Fact (0 < p i)] :
     Module.Free ℤ (((singularChains ℤ).obj (TopCat.of (∀ i, AddCircle (p i)))).homology 1) :=
   .of_equiv (torusFirstHomologyEquiv p fun i ↦ (Fact.out : 0 < p i).ne').symm
 
 variable {p} in
-/-- **A loop of the torus is homologous to the straight loop with the same lift.** A loop of the
-torus `∀ i, AddCircle (p i)` at `0` that lifts to a path in `ι → ℝ` from `0` to
-`fun i ↦ n i * p i` is homologous to the straight loop `TauCeti.torusLoop p n`: the two lifts are
-homotopic, since `ι → ℝ` is simply connected. -/
+/-- *A loop of the torus is homologous to the straight loop with the same lift.* A loop of the torus
+{lean}`∀ i, AddCircle (p i)` at $`0` that lifts to a path in $`\iota \to \mathbb{R}` from $`0` to
+{lean}`fun i ↦ n i * p i` is homologous to the straight loop {lean}`TauCeti.torusLoop p n`: the two
+lifts are homotopic, since $`\iota \to \mathbb{R}` is simply connected. -/
 theorem loopClass_eq_loopClass_torusLoop_of_lift (R : Type) [Ring R] {n : ι → ℤ}
     {γ : Path (0 : ∀ i, AddCircle (p i)) 0} (L : Path (0 : ι → ℝ) fun i ↦ n i * p i)
     (hL : ∀ s, γ s = fun i ↦ (L s i : AddCircle (p i))) :
@@ -146,10 +162,11 @@ theorem loopClass_eq_loopClass_torusLoop_of_lift (R : Type) [Ring R] {n : ι →
   exact pathChain_sub_mem_boundaries₁_of_homotopy R hhom.some
 
 variable {p} in
-/-- **A loop of the torus is homologous to the straight loop with the same displacement.** A loop
-of the torus `∀ i, AddCircle (p i)`, at any base point, that lifts to a path `L` in `ι → ℝ` with
-`L 1 - L 0 = fun i ↦ n i * p i` is homologous to the straight loop `TauCeti.torusLoop p n`. This is
-`TauCeti.loopClass_eq_loopClass_torusLoop_of_lift` for loops not based at `0`. -/
+/-- *A loop of the torus is homologous to the straight loop with the same displacement.* A loop of
+the torus {lean}`∀ i, AddCircle (p i)`, at any base point, that lifts to a path {lean}`L` in
+$`\iota \to \mathbb{R}` with {lean}`L 1 - L 0 = fun i ↦ n i * p i` is homologous to the straight
+loop {lean}`TauCeti.torusLoop p n`. This is {name}`TauCeti.loopClass_eq_loopClass_torusLoop_of_lift`
+for loops not based at $`0`. -/
 theorem loopClass_eq_loopClass_torusLoop_of_lift_of_sub_eq (R : Type) [Ring R] {n : ι → ℤ}
     {x : ∀ i, AddCircle (p i)} {γ : Path x x} (L : C(unitInterval, ι → ℝ))
     (hL : ∀ s, γ s = fun i ↦ (L s i : AddCircle (p i)))
@@ -186,10 +203,11 @@ theorem loopClass_eq_loopClass_torusLoop_of_lift_of_sub_eq (R : Type) [Ring R] {
     linear_combination hni
 
 variable {p} in
-/-- **A loop made of two straight segments.** The loop of the torus `∀ i, AddCircle (p i)` that runs
-from `0` to `x` along the image `q'` of the segment from `0` to `u` and comes back along the image
-`q` of the segment from `0` to `t` is homologous to the straight loop `TauCeti.torusLoop p k` when
-`u - t = fun i ↦ k i * p i`: it lifts to the path in `ι → ℝ` from `0` to `u` and on to `u - t`. -/
+/-- *A loop made of two straight segments.* The loop of the torus {lean}`∀ i, AddCircle (p i)` that
+runs from $`0` to {lean}`x` along the image {lean}`q'` of the segment from $`0` to {lean}`u` and
+comes back along the image {lean}`q` of the segment from $`0` to {lean}`t` is homologous to the
+straight loop {lean}`TauCeti.torusLoop p k` when {lean}`u - t = fun i ↦ k i * p i`: it lifts to the
+path in $`\iota \to \mathbb{R}` from $`0` to {lean}`u` and on to $`u - t`. -/
 theorem loopClass_trans_symm_eq_loopClass_torusLoop (R : Type) [Ring R]
     {x : ∀ i, AddCircle (p i)} (q q' : Path 0 x) {t u : ι → ℝ} {k : ι → ℤ}
     (hq : ∀ s : unitInterval, q s = fun i ↦ ((s * t i : ℝ) : AddCircle (p i)))
@@ -213,9 +231,11 @@ theorem loopClass_trans_symm_eq_loopClass_torusLoop (R : Type) [Ring R]
     rw [zsmul_eq_mul, Int.cast_neg]
     linear_combination hki
 
-/-- **The first homology of a torus is natural in integer matrices.** Under the identifications
-`H₁(Tⁱ; ℤ) ≅ ℤⁱ` of `TauCeti.torusFirstHomologyEquiv`, the map induced on first homology by the
-map of tori `Matrix.smulVecHom A (AddCircle p)` is multiplication by the matrix `A`. -/
+/-- *The first homology of a torus is natural in integer matrices.* Under the identifications
+$`H_1(T^i; \mathbb{Z}) \cong \mathbb{Z}^i` of {name}`TauCeti.torusFirstHomologyEquiv`, the map
+induced on first homology by the map of tori {lean}`Matrix.smulVecHom A (AddCircle p)` is
+multiplication by the matrix {lean}`A`.
+-/
 theorem torusFirstHomologyEquiv_homologyMap_smulVecHom [Fintype ι] {κ : Type} (A : Matrix κ ι ℤ)
     {p : ℝ} (hp : p ≠ 0) (x : ((singularChains ℤ).obj (TopCat.of (ι → AddCircle p))).homology 1) :
     torusFirstHomologyEquiv (fun _ : κ ↦ p) (fun _ ↦ hp)
@@ -237,9 +257,10 @@ theorem torusFirstHomologyEquiv_homologyMap_smulVecHom [Fintype ι] {κ : Type} 
     exact zero_mem _
   rw [h, torusFirstHomologyEquiv_loopClass, torusFirstHomologyEquiv_loopClass]
 
-/-- **The first homology of a torus under a square integer matrix.** Under the identification
-`H₁(Tⁱ; ℤ) ≅ ℤⁱ` of `TauCeti.torusFirstHomologyEquiv`, the map `x ↦ A • x` of the torus
-`Tⁱ = ι → ℝ / pℤ` acts on first homology by the linear map `Matrix.toLin' A`. -/
+/-- *The first homology of a torus under a square integer matrix.* Under the identification
+$`H_1(T^i; \mathbb{Z}) \cong \mathbb{Z}^i` of {name}`TauCeti.torusFirstHomologyEquiv`, the map
+$`x \mapsto A \cdot x` of the torus $`T^i = \iota \to \mathbb{R} / p\mathbb{Z}` acts on first
+homology by the linear map {lean}`Matrix.toLin' A`. -/
 theorem torusFirstHomologyEquiv_conj_singularHomologyMap_smulVecHom [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℤ) {p : ℝ} (hp : p ≠ 0) :
     (torusFirstHomologyEquiv (fun _ : ι ↦ p) fun _ ↦ hp).conj
@@ -253,8 +274,9 @@ theorem torusFirstHomologyEquiv_conj_singularHomologyMap_smulVecHom [Fintype ι]
     toLin'_apply', mulVecLin_apply]
   exact hv
 
-/-- An integer matrix `A` acts on `H₁(Tⁱ; ℤ) ≅ ℤⁱ` by `A` through the map `x ↦ A • x` of the torus
-`Tⁱ = ι → ℝ / pℤ`, so the determinant of this action is `det A`. -/
+/-- An integer matrix {lean}`A` acts on $`H_1(T^i; \mathbb{Z}) \cong \mathbb{Z}^i` by {lean}`A`
+through the map $`x \mapsto A \cdot x` of the torus $`T^i = \iota \to \mathbb{R} / p\mathbb{Z}`, so
+the determinant of this action is {lean}`det A`. -/
 theorem _root_.Matrix.det_singularHomologyMap_smulVecHom [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι ℤ) {p : ℝ} (hp : p ≠ 0) :
     LinearMap.det (singularHomologyMap ℤ 1 (A.smulVecHom (AddCircle p)).toContinuousMap) =
@@ -263,18 +285,20 @@ theorem _root_.Matrix.det_singularHomologyMap_smulVecHom [Fintype ι] [Decidable
     ← torusFirstHomologyEquiv_conj_singularHomologyMap_smulVecHom A hp, LinearEquiv.conj_apply,
     LinearMap.comp_assoc, LinearMap.det_conj]
 
-/-- **A graph loop is homologous to the straight loop of direction `(1, 0)`.** The graph
-`t ↦ (t, g t)` in `ℝ² / ℤ²` of a continuous function `g` on the circle with `g 0 = 0`
-(`TauCeti.graphCircleLoop`) lifts to the path `t ↦ (t, g t)` in `ℝ²` from `0` to `(1, 0)`. -/
+/-- *A graph loop is homologous to the straight loop of direction $`(1, 0)`.* The graph
+$`t \mapsto (t, g t)` in $`\mathbb{R}^2 / \mathbb{Z}^2` of a continuous function {lean}`g` on the
+circle with {lean}`g 0 = 0` ({name}`TauCeti.graphCircleLoop`) lifts to the path
+$`t \mapsto (t, g t)` in $`\mathbb{R}^2` from $`0` to $`(1, 0)`. -/
 theorem loopClass_graphCircleLoop (R : Type) [Ring R] (g : C(UnitAddCircle, ℝ)) (h0 : g 0 = 0) :
     loopClass R (X := TopCat.of (UnitAddTorus (Fin 2))) (graphCircleLoop g h0) =
       loopClass R (torusLoop (fun _ : Fin 2 ↦ (1 : ℝ)) ![1, 0]) :=
   loopClass_eq_loopClass_torusLoop_of_lift (p := fun _ ↦ 1) R (graphCircleLift g h0)
     (graphCircleLoop_eq_coe_graphCircleLift g h0)
 
-/-- **The class of a graph loop.** Under `H₁(ℝ² / ℤ²; ℤ) ≅ ℤ²`, the graph `t ↦ (t, g t)` of a
-continuous function `g` on the circle with `g 0 = 0` has class `(1, 0)`, the class of the straight
-circle of direction `(1, 0)`. -/
+/-- *The class of a graph loop.* Under
+$`H_1(\mathbb{R}^2 / \mathbb{Z}^2; \mathbb{Z}) \cong \mathbb{Z}^2`, the graph $`t \mapsto (t, g t)`
+of a continuous function {lean}`g` on the circle with {lean}`g 0 = 0` has class $`(1, 0)`, the class
+of the straight circle of direction $`(1, 0)`. -/
 theorem torusFirstHomologyEquiv_graphCircleLoop (g : C(UnitAddCircle, ℝ)) (h0 : g 0 = 0) :
     torusFirstHomologyEquiv (fun _ : Fin 2 ↦ (1 : ℝ)) (fun _ ↦ one_ne_zero)
         (H₁AddEquivHomology ℤ _ (loopClass ℤ (X := TopCat.of (UnitAddTorus (Fin 2)))
@@ -287,9 +311,9 @@ section AddMonoidHom
 
 variable [DecidableEq ι] {R A : Type*} [Semiring R] [AddCommGroup A] [Module R A]
 
-/-- **A homomorphism out of the first homology of a torus is determined by the coordinate
-circles.** Two homomorphisms `H₁(Tⁱ; ℤ) → A` agree as soon as they agree on the classes of the
-straight loops `TauCeti.torusLoop p (Pi.single i 1)` around the coordinate circles. -/
+/-- *A homomorphism out of the first homology of a torus is determined by the coordinate circles.*
+Two homomorphisms $`H_1(T^i; \mathbb{Z}) \to A` agree as soon as they agree on the classes of the
+straight loops {lean}`fun i ↦ TauCeti.torusLoop p (Pi.single i 1)` around the coordinate circles. -/
 theorem torusFirstHomology_addMonoidHom_ext [Finite ι]
     {f g : ((singularChains ℤ).obj (TopCat.of (∀ i, AddCircle (p i)))).homology 1 →+ A}
     (h : ∀ i, f ((torusFirstHomologyEquiv p hp).symm (Pi.single i 1)) =
@@ -302,10 +326,10 @@ theorem torusFirstHomology_addMonoidHom_ext [Finite ι]
 variable [Fintype ι]
 
 variable (R A) in
-/-- **The homomorphisms out of the first homology of a torus are the families of values on the
-coordinate circles**: `Hom(H₁(Tⁱ; ℤ), A) ≃ Aⁱ`, sending `f` to its values on the classes of the
-straight loops `TauCeti.torusLoop p (Pi.single i 1)`. It is `R`-linear for every `R`-module
-structure on `A`. -/
+/-- *The homomorphisms out of the first homology of a torus are the families of values on the
+coordinate circles*: $`\operatorname{Hom}(H_1(T^i; \mathbb{Z}), A) \simeq A^i`, sending $`f` to its
+values on the classes of the straight loops {lean}`fun i ↦ TauCeti.torusLoop p (Pi.single i 1)`. It
+is {lean}`R`-linear for every {lean}`R`-module structure on {lean}`A`. -/
 def torusFirstHomologyAddMonoidHomEquiv :
     (((singularChains ℤ).obj (TopCat.of (∀ i, AddCircle (p i)))).homology 1 →+ A) ≃ₗ[R]
       (ι → A) where
@@ -324,8 +348,8 @@ theorem torusFirstHomologyAddMonoidHomEquiv_apply
       f ((torusFirstHomologyEquiv p hp).symm (Pi.single i 1)) :=
   (rfl)
 
-/-- The homomorphism with values `v` on the coordinate circles sends the class of `n` to
-`∑ i, n i • v i`. -/
+/-- The homomorphism with values {lean}`v` on the coordinate circles sends the class of $`n` to
+$`\sum_i n(i) \cdot v(i)`. -/
 @[simp]
 theorem torusFirstHomologyAddMonoidHomEquiv_symm_apply (v : ι → A)
     (x : ((singularChains ℤ).obj (TopCat.of (∀ i, AddCircle (p i)))).homology 1) :
@@ -335,18 +359,18 @@ theorem torusFirstHomologyAddMonoidHomEquiv_symm_apply (v : ι → A)
 
 end AddMonoidHom
 
-/-! ### Tori parametrized by `S¹ × S¹` -/
+/-! ### Tori parametrized by $`S^1 \times S^1` -/
 
 section Parametrized
 
 variable {Y : Type} [TopologicalSpace Y] (e : Circle × Circle ≃ₜ Y)
 
-/-- **The first homology of a torus parametrized by `S¹ × S¹`.** A homeomorphism
-`e : S¹ × S¹ ≃ₜ Y` identifies `H₁(Y; ℤ)` with `ℤ²`, the class of the `(p, q)` curve
-`t ↦ e (exp (2πipt), exp (2πiqt))` going to `(p, q)`
-(`TauCeti.circleProdFirstHomologyEquiv_torusCurve`). It transports the computation
-`TauCeti.torusFirstHomologyEquiv` for `ℝ² / ℤ²` along `e` and
-`TauCeti.circleProdHomeomorphUnitAddTorus`. -/
+/-- *The first homology of a torus parametrized by $`S^1 \times S^1`.* A homeomorphism
+$`e : S^1 \times S^1 \simeq_{t} Y` identifies $`H_1(Y; \mathbb{Z})` with $`\mathbb{Z}^2`, the class
+of the $`(p, q)` curve $`t \mapsto e(\exp(2\pi i p t), \exp(2\pi i q t))` going to $`(p, q)`
+({forward}`TauCeti.circleProdFirstHomologyEquiv_torusCurve`). It transports the computation
+{name}`TauCeti.torusFirstHomologyEquiv` for $`\mathbb{R}^2 / \mathbb{Z}^2` along {lean}`e` and
+{name}`TauCeti.circleProdHomeomorphUnitAddTorus`. -/
 def circleProdFirstHomologyEquiv :
     ((singularChains ℤ).obj (TopCat.of Y)).homology 1 ≃ₗ[ℤ] (Fin 2 → ℤ) :=
   (HomologicalComplex.homologyMapIso
@@ -354,9 +378,10 @@ def circleProdFirstHomologyEquiv :
       (TopCat.isoOfHomeo (e.symm.trans circleProdHomeomorphUnitAddTorus))) 1).toLinearEquiv.trans
     (torusFirstHomologyEquiv (fun _ : Fin 2 ↦ (1 : ℝ)) fun _ ↦ one_ne_zero)
 
-/-- The identification of the first homology of a parametrized torus with `ℤ²` pushes a class
-forward to `ℝ² / ℤ²` along `e.symm` and `TauCeti.circleProdHomeomorphUnitAddTorus`, then reads it
-off by `TauCeti.torusFirstHomologyEquiv`. -/
+/-- The identification of the first homology of a parametrized torus with $`\mathbb{Z}^2` pushes a
+class forward to $`\mathbb{R}^2 / \mathbb{Z}^2` along {lean}`e.symm` and
+{name}`TauCeti.circleProdHomeomorphUnitAddTorus`, then reads it off by
+{name}`TauCeti.torusFirstHomologyEquiv`. -/
 theorem circleProdFirstHomologyEquiv_apply
     (x : ((singularChains ℤ).obj (TopCat.of Y)).homology 1) :
     circleProdFirstHomologyEquiv e x =
@@ -365,8 +390,8 @@ theorem circleProdFirstHomologyEquiv_apply
           (TopCat.isoOfHomeo (e.symm.trans circleProdHomeomorphUnitAddTorus)).hom) 1).hom x) := by
   simp [circleProdFirstHomologyEquiv]
 
-/-- The identification of the first homology of a parametrized torus with `ℤ²` sends the class of
-the `(p, q)` curve `t ↦ e (exp (2πipt), exp (2πiqt))` to `(p, q)`. -/
+/-- The identification of the first homology of a parametrized torus with $`\mathbb{Z}^2` sends the
+class of the $`(p, q)` curve $`t \mapsto e(\exp(2\pi i p t), \exp(2\pi i q t))` to $`(p, q)`. -/
 theorem circleProdFirstHomologyEquiv_torusCurve (p q : ℤ) :
     circleProdFirstHomologyEquiv e
         (H₁AddEquivHomology ℤ (TopCat.of Y) (loopClass ℤ ((torusCurve p q).map e.continuous))) =
@@ -389,12 +414,12 @@ end Parametrized
 
 /-! ### Classes of curves on the standard torus -/
 
-/-- The class of the `(p, q)` curve of `S¹ × S¹`. -/
+/-- The class of the $`(p, q)` curve of $`S^1 \times S^1`. -/
 def torusClass (p q : ℤ) :
     ((singularChains ℤ).obj (TopCat.of (Circle × Circle))).homology 1 :=
   H₁AddEquivHomology ℤ (TopCat.of (Circle × Circle)) (loopClass ℤ (torusCurve p q))
 
-/-- The class of the `(p, q)` curve is its Hurewicz class in `H₁(S¹ × S¹; ℤ)`. -/
+/-- The class of the $`(p, q)` curve is its Hurewicz class in $`H_1(S^1 \times S^1; \mathbb{Z})`. -/
 theorem torusClass_def (p q : ℤ) :
     torusClass p q =
       H₁AddEquivHomology ℤ (TopCat.of (Circle × Circle)) (loopClass ℤ (torusCurve p q)) :=
@@ -413,7 +438,7 @@ theorem singularHomologyMap_torusClass {Y : Type} [TopologicalSpace Y] (g : C(Ci
       H₁AddEquivHomology ℤ (TopCat.of Y) (loopClass ℤ ((torusCurve p q).map g.continuous)) :=
   homologyMap_H₁AddEquivHomology_loopClass (TopCat.ofHom g) _
 
-/-- Two maps of the torus which agree along the `(a, b)` curve and the `(c, d)` curve respectively
+/-- Two maps of the torus which agree along the $`(a, b)` curve and the $`(c, d)` curve respectively
 send the classes of these curves to the same class. -/
 theorem singularHomologyMap_torusClass_eq_of_apply_torusCurve {Y : Type} [TopologicalSpace Y]
     (g g' : C(Circle × Circle, Y)) {a b c d : ℤ}
@@ -426,14 +451,15 @@ end ContinuousMap
 
 namespace TauCeti
 
-/-- The class of the `(p, q)` curve has coordinates `(p, q)` in first homology. -/
+/-- The class of the $`(p, q)` curve has coordinates $`(p, q)` in first homology. -/
 @[simp]
 theorem circleProdFirstHomologyEquiv_torusClass (p q : ℤ) :
     circleProdFirstHomologyEquiv (Homeomorph.refl (Circle × Circle)) (torusClass p q) = ![p, q] :=
   circleProdFirstHomologyEquiv_torusCurve (Homeomorph.refl _) p q
 
-/-- The identification of the first homology of a torus parametrized by `e : S¹ × S¹ ≃ₜ Y` with
-`ℤ²` sends the image under `e` of the class of the `(p, q)` curve to `(p, q)`. -/
+/-- The identification of the first homology of a torus parametrized by
+$`e : S^1 \times S^1 \simeq_{t} Y` with $`\mathbb{Z}^2` sends the image under {lean}`e` of the class
+of the $`(p, q)` curve to $`(p, q)`. -/
 @[simp]
 theorem circleProdFirstHomologyEquiv_singularHomologyMap_torusClass {Y : Type}
     [TopologicalSpace Y] (e : Circle × Circle ≃ₜ Y) (p q : ℤ) :
@@ -495,8 +521,8 @@ theorem torusClass_eq_zero_iff (p q : ℤ) : torusClass p q = 0 ↔ p = 0 ∧ q 
   ext i
   fin_cases i <;> rfl
 
-/-- Collapsing the second circle of the torus sends the class of the `(p, q)` curve to the class of
-the `(p, 0)` curve. -/
+/-- Collapsing the second circle of the torus sends the class of the $`(p, q)` curve to the class of
+the $`(p, 0)` curve. -/
 theorem singularHomologyMap_prodMk_const_torusClass (p q : ℤ) :
     singularHomologyMap ℤ 1 (ContinuousMap.fst.prodMk (ContinuousMap.const _ 1))
       (torusClass p q) = torusClass p 0 := by
@@ -506,8 +532,8 @@ theorem singularHomologyMap_prodMk_const_torusClass (p q : ℤ) :
   rw [Path.map_coe, Function.comp_apply, torusCurve_apply, torusCurve_apply]
   simp
 
-/-- Exchanging the two circles of the torus sends the class of the `(p, q)` curve to the class of
-the `(q, p)` curve. -/
+/-- Exchanging the two circles of the torus sends the class of the $`(p, q)` curve to the class of
+the $`(q, p)` curve. -/
 @[simp]
 theorem singularHomologyMap_prodSwap_torusClass (p q : ℤ) :
     singularHomologyMap ℤ 1 ContinuousMap.prodSwap (torusClass p q) = torusClass q p := by
@@ -522,8 +548,9 @@ namespace ContinuousMap
 
 open TauCeti
 
-/-- Reparametrizing the second circle of the torus by a self-map `g` of the circle sends the class
-of the `(0, 1)` curve to the class of a `(0, q)` curve: the first winding number stays `0`. -/
+/-- Reparametrizing the second circle of the torus by a self-map {lean}`g` of the circle sends the
+class of the $`(0, 1)` curve to the class of a $`(0, q)` curve: the first winding number stays $`0`.
+-/
 theorem exists_singularHomologyMap_prodMap_torusClass_zero_one (g : C(Circle, Circle)) :
     ∃ q : ℤ, singularHomologyMap ℤ 1 ((ContinuousMap.id Circle).prodMap g) (torusClass 0 1) =
       torusClass 0 q := by

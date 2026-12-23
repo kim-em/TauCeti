@@ -8,26 +8,29 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.WedgeSum
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.WedgeSum
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.FundamentalGroup.UniversalCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck transformations of the universal cover of a wedge of circles
 
 A wedge sum of locally path-connected spaces is locally path-connected, as a quotient of a disjoint
-union of them (`TauCeti.WedgeSum.locallyPathConnectedSpace`). So a wedge of circles has a universal
-cover, whose deck group is the opposite of its fundamental group, the free group on the circles
-(`TauCeti.UniversalCover.deckFundamentalGroupEquiv`,
-`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`):
+union of them ({name}`TauCeti.WedgeSum.locallyPathConnectedSpace`). So a wedge of circles has a
+universal cover, whose deck group is the opposite of its fundamental group, the free group on the
+circles ({name}`TauCeti.UniversalCover.deckFundamentalGroupEquiv`,
+{name}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`):
 
-`deck (proj) ≃* (FreeGroup ι)ᵐᵒᵖ`
+$`\operatorname{deck}(\operatorname{proj}) \simeq_{*} (\operatorname{FreeGroup}(\iota))^{\mathrm{mop}}`
 
-(`TauCeti.WedgeSum.deckCircleMulEquiv`). Free groups are torsion-free
-(`TauCeti.WedgeSum.isMulTorsionFree_circleFundamentalGroup`), so no deck transformation of the
+({forward}`TauCeti.WedgeSum.deckCircleMulEquiv`). Free groups are torsion-free
+({name}`TauCeti.WedgeSum.isMulTorsionFree_circleFundamentalGroup`), so no deck transformation of the
 universal cover of a wedge of circles other than the identity has finite order
-(`TauCeti.UniversalCover.isMulTorsionFree_deck`). The generator `i` of the free group
-corresponds to the deck transformation given by the inverse of the loop around the `i`-th circle
-(`TauCeti.WedgeSum.deckCircleMulEquiv_symm_op_of`); more generally, the deck transformation of a
-loop class `g` corresponds to the inverse of the word of `g`
-(`TauCeti.WedgeSum.deckCircleMulEquiv_loopDeck`).
+({name}`TauCeti.UniversalCover.isMulTorsionFree_deck`). The generator $`i` of the free group
+corresponds to the deck transformation given by the inverse of the loop around the $`i`-th circle
+({forward}`TauCeti.WedgeSum.deckCircleMulEquiv_symm_op_of`); more generally, the deck transformation
+of a loop class $`g` corresponds to the inverse of the word of $`g`
+({forward}`TauCeti.WedgeSum.deckCircleMulEquiv_loopDeck`).
 -/
 
 public section
@@ -48,8 +51,8 @@ def deckCircleMulEquiv :
   (UniversalCover.deckFundamentalGroupEquiv _).trans (circleFundamentalGroupMulEquiv ι).op
 
 variable {ι} in
-/-- The deck transformation given by a loop class `g` corresponds to the inverse of the opposite of
-the free-group word of `g`. -/
+/-- The deck transformation given by a loop class {lean}`g` corresponds to the inverse of the
+opposite of the free-group word of {lean}`g`. -/
 @[simp]
 theorem deckCircleMulEquiv_loopDeck
     (g : FundamentalGroup (WedgeSum fun _ : ι ↦ (1 : Circle)) (base _)) :
@@ -58,8 +61,8 @@ theorem deckCircleMulEquiv_loopDeck
   simp [deckCircleMulEquiv]
 
 variable {ι} in
-/-- The generator `i` of the free group corresponds to the deck transformation given by the inverse
-of the loop going once counterclockwise around the `i`-th circle. -/
+/-- The generator {lean}`i` of the free group corresponds to the deck transformation given by the
+inverse of the loop going once counterclockwise around the {lean}`i`-th circle. -/
 @[simp]
 theorem deckCircleMulEquiv_symm_op_of (i : ι) :
     (deckCircleMulEquiv ι).symm (MulOpposite.op (FreeGroup.of i)) =

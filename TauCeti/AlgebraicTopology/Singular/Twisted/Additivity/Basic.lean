@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Additivity
 
+set_option doc.verso true
+
 /-!
 # Additivity of singular chains with local coefficients
 
@@ -17,19 +19,21 @@ of the chains of the summands with the restricted systems. The coproduct inclusi
 chain maps induced by the inclusions of spaces. The degreewise decomposition is compatible
 with the differentials, including the coefficient transport on the first face.
 
-A singular simplex of a disjoint union lies in exactly one summand. Reindexing the coproduct
-of its coefficient fibres therefore identifies it with an iterated coproduct over summands
-and their singular simplices. Exactness of coproducts of modules gives the corresponding
-decomposition of twisted homology in every degree. This chain decomposition also gives the
-product decomposition of cochains with local coefficients after applying `Hom(-, M)`.
+A singular simplex of a disjoint union lies in exactly one summand. Reindexing the coproduct of its
+coefficient fibres therefore identifies it with an iterated coproduct over summands and their
+singular simplices. Exactness of coproducts of modules gives the corresponding decomposition of
+twisted homology in every degree. This chain decomposition also gives the product decomposition of
+cochains with local coefficients after applying $`\operatorname{Hom}(-, M)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1 and 3.H.
+* A. Hatcher, _Algebraic Topology_, Sections 2.1 and 3.H.
 
-The simplex decomposition is `TauCeti.toSSet_map_sigmaι_app_bijective`. The construction uses
-Mathlib's `sigmaSigmaIso` and `Sigma.whiskerEquiv` to reindex coproducts, and follows the
-ordinary additivity construction in `TauCeti.AlgebraicTopology.Singular.Additivity`.
+The simplex decomposition is {name}`TauCeti.toSSet_map_sigmaι_app_bijective`. The construction uses
+Mathlib's {name (full := CategoryTheory.Limits.sigmaSigmaIso)}`sigmaSigmaIso` and
+{name (full := CategoryTheory.Limits.Sigma.whiskerEquiv)}`Sigma.whiskerEquiv` to reindex coproducts,
+and follows the ordinary additivity construction in
+{module}`TauCeti.AlgebraicTopology.Singular.Additivity`.
 -/
 
 public section
@@ -52,7 +56,7 @@ variable {R : Type u} [Ring R] {ι : Type v} (X : ι → TopCat.{v})
 variable (n : ℕ) (h : Function.Bijective
   (fun p : Σ i, (TopCat.toSSet.obj (X i)) _⦋n⦌ ↦ (TopCat.toSSet.map (f p.1)).app _ p.2))
 
-/-- Expand each summand's twisted `n`-chains into the coproduct of its simplex fibres. -/
+/-- Expand each summand's twisted {lean}`n`-chains into the coproduct of its simplex fibres. -/
 private def coproductTwistedChainsExpandIso :
     (∐ fun i ↦ (((pullback (f i).hom).obj L).twistedChainComplex).X n) ≅
       ∐ fun i ↦ ∐ fun σ : (TopCat.toSSet.obj (X i)) _⦋n⦌ ↦
@@ -71,7 +75,7 @@ private lemma ι_coproductTwistedChainsExpandIso_hom (i : ι) (σ : (TopCat.toSS
   simp only [coproductTwistedChainsExpandIso, Sigma.ι_mapIso_hom, eqToIso.hom,
     ιTwistedChainComplex_eqToHom_assoc]
 
-/-- Reindex the iterated coproduct of simplex fibres along the simplex bijection `h`. -/
+/-- Reindex the iterated coproduct of simplex fibres along the simplex bijection {lean}`h`. -/
 private def coproductTwistedChainsReindexIso :
     (∐ fun i ↦ ∐ fun σ : (TopCat.toSSet.obj (X i)) _⦋n⦌ ↦
         ((pullback (f i).hom).obj L).obj (initialVertex σ)) ≅
@@ -117,9 +121,9 @@ private lemma ι_coproductTwistedChainsIso_hom (i : ι) :
     ιTwistedChainComplex_twistedChainComplexMap_f]
   exact ι_eqToHom_twistedChainComplex_X_symm L n _
 
-/-- If every singular `n`-simplex of `Y` comes from exactly one member of a family of maps,
-then twisted `n`-chains of `Y` are the coproduct of the twisted `n`-chains of that family,
-with coefficient systems pulled back along those maps. -/
+/-- If every singular {lean}`n`-simplex of {lean}`Y` comes from exactly one member of a family of
+maps, then twisted {lean}`n`-chains of {lean}`Y` are the coproduct of the twisted {lean}`n`-chains
+of that family, with coefficient systems pulled back along those maps. -/
 def isColimitCofanTwistedChainComplexXOfBijective :
     IsColimit (Cofan.mk (L.twistedChainComplex.X n)
       (fun i ↦ (twistedChainComplexMap (f i) L).f n) :

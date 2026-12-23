@@ -18,29 +18,34 @@ import Mathlib.Data.Fintype.Order
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Algebra.Order.AbsoluteValue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local bounds for linear forms and dot products
 
-For an absolute value `v` on a ring or field, this file records local estimates relating
-coordinate bounds, dot-product pairings `y ⬝ᵥ x`, and evaluations of linear forms `l i x`.
+For an absolute value $`v` on a ring or field, this file records local estimates relating
+coordinate bounds, dot-product pairings $`y \cdot x`, and evaluations of linear forms $`l(i, x)`.
 
 * At a nonarchimedean absolute value, entrywise bounds on two finite tuples multiply to bound their
-  dot product (`AbsoluteValue.apply_dotProduct_le_mul_of_isNonarchimedean`); in particular, the unit
-  ball of `ι → R` is closed under dot products
-  (`AbsoluteValue.apply_dotProduct_le_one_of_isNonarchimedean`).
-* Whenever a linear form `φ` lies in the span of a set `F` of linear forms on a module `E`, a
-  constant `B ≥ 1` independent of `x` and `M` bounds `v (φ x)` by `B * M` whenever `v (f x) ≤ M` on
-  `F` (`AbsoluteValue.exists_one_le_forall_apply_le_mul_of_mem_span`). In coordinates, this yields
-  the same bound for `v (z ⬝ᵥ x)` when `z` lies in the span of the coefficient vectors
-  `j ↦ l i (Pi.basisFun R ι j)` of a subfamily of linear forms
-  (`AbsoluteValue.exists_one_le_forall_dotProduct_le_mul`).
-* Whenever a family of linear forms `l : κ → Module.Dual R (ι → R)` spans the dual space, a
-  constant `C ≥ 1` bounds every coordinate `v (x j)` by `C * M` whenever `v (l k x) ≤ M` for all
-  `k`, at an absolute value with values in any ordered semiring; the family may be infinite
-  (`AbsoluteValue.exists_one_le_forall_apply_le_mul`). For a finite family and real values, `C`
-  bounds every coordinate by `C * ⨆ i, v (l i x)`
-  (`AbsoluteValue.exists_one_le_forall_apply_le_mul_iSup`).
+  dot product ({forward}`AbsoluteValue.apply_dotProduct_le_mul_of_isNonarchimedean`); in particular,
+  the unit ball of $`\iota \to R` is closed under dot products
+  ({forward}`AbsoluteValue.apply_dotProduct_le_one_of_isNonarchimedean`).
+* Whenever a linear form $`\varphi` lies in the span of a set $`F` of linear forms on a module $`E`,
+  a constant $`B \ge 1` independent of $`x` and $`M` bounds $`v(\varphi(x))` by $`B \cdot M`
+  whenever $`v(f(x)) \le M` on $`F`
+  ({forward}`AbsoluteValue.exists_one_le_forall_apply_le_mul_of_mem_span`). In coordinates, this
+  yields the same bound for $`v(z \cdot x)` when $`z` lies in the span of the coefficient vectors
+  $`j \mapsto l(i, e_j)` (in the basis {name}`Pi.basisFun`) of a subfamily of linear forms
+  ({forward}`AbsoluteValue.exists_one_le_forall_dotProduct_le_mul`).
+* Whenever a family of linear forms $`l : \kappa \to \operatorname{Dual}_R(\iota \to R)` (see
+  {name}`Module.Dual`) spans the dual space, a constant $`C \ge 1` bounds every coordinate
+  $`v(x(j))` by $`C \cdot M` whenever $`v(l(k, x)) \le M` for all $`k`, at an
+  absolute value with values in any ordered semiring; the family may be infinite
+  ({forward}`AbsoluteValue.exists_one_le_forall_apply_le_mul`). For a finite family and real values,
+  $`C` bounds every coordinate by $`C \cdot \sup_i v(l(i, x))`
+  ({forward}`AbsoluteValue.exists_one_le_forall_apply_le_mul_iSup`).
 
 In Diophantine approximation over a number field, these single-place estimates convert bounds on
 linear forms at archimedean and finite places into bounds on pairings with span vectors and on
@@ -48,9 +53,9 @@ coordinates of domain points.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   §7.5.
-* J.-H. Evertse, *An improvement of the quantitative Subspace Theorem*, Compos. Math. **101**
+* J.-H. Evertse, _An improvement of the quantitative Subspace Theorem_, Compos. Math. *101*
   (1996), Lemma 27.
 -/
 
@@ -71,8 +76,9 @@ theorem prod_apply_div_mul_pow_card {R M κ : Type*} [CommSemiring R] [AddCommMo
   obtain ⟨k, hk⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hs)
   exact Finset.prod_eq_zero hk (by simp [hd hd₀])
 
-/-- For a nonarchimedean absolute value `v`, entrywise bounds `v (y j) ≤ a` and `v (x j) ≤ b`
-(`0 ≤ a`, `0 ≤ b`) pass to the dot product: `v (y ⬝ᵥ x) ≤ a * b`. -/
+/-- For a nonarchimedean absolute value {lean}`v`, entrywise bounds {lean}`∀ j, v (y j) ≤ a` and
+{lean}`∀ j, v (x j) ≤ b` ($`0 \le a`, $`0 \le b`) pass to the dot product:
+{lean}`v (y ⬝ᵥ x) ≤ a * b`. -/
 theorem apply_dotProduct_le_mul_of_isNonarchimedean {R S ι : Type*} [Semiring R] [Semiring S]
     [LinearOrder S] [IsOrderedRing S] [Fintype ι] (v : AbsoluteValue R S)
     (hv : IsNonarchimedean v) {a b : S} (ha : 0 ≤ a) (hb : 0 ≤ b) {y x : ι → R}
@@ -84,8 +90,8 @@ theorem apply_dotProduct_le_mul_of_isNonarchimedean {R S ι : Type*} [Semiring R
   rw [map_mul]
   exact mul_le_mul (hy j) (hx j) (v.nonneg _) ha
 
-/-- For a nonarchimedean absolute value `v`, the dot product of two tuples in the unit ball lies in
-the unit ball. -/
+/-- For a nonarchimedean absolute value {lean}`v`, the dot product of two tuples in the unit ball
+lies in the unit ball. -/
 theorem apply_dotProduct_le_one_of_isNonarchimedean {R S ι : Type*} [Semiring R] [Semiring S]
     [LinearOrder S] [IsOrderedRing S] [Fintype ι] (v : AbsoluteValue R S)
     (hv : IsNonarchimedean v) {y x : ι → R} (hy : ∀ j, v (y j) ≤ 1) (hx : ∀ j, v (x j) ≤ 1) :
@@ -93,9 +99,9 @@ theorem apply_dotProduct_le_one_of_isNonarchimedean {R S ι : Type*} [Semiring R
   (v.apply_dotProduct_le_mul_of_isNonarchimedean hv zero_le_one zero_le_one hy hx).trans_eq
     (one_mul 1)
 
-/-- If a linear form `φ` lies in the span of a set `F` of linear forms on `E`, then some constant
-`B ≥ 1` (depending only on `v`, `F`, and `φ`) bounds `v (φ x)` by `B * M` whenever `0 ≤ M` and
-`v (f x) ≤ M` for all `f ∈ F`. -/
+/-- If a linear form {lean}`φ` lies in the span of a set {lean}`F` of linear forms on {lean}`E`,
+then some constant $`B \ge 1` (depending only on {lean}`v`, {lean}`F`, and {lean}`φ`) bounds
+$`v(\varphi(x))` by $`B \cdot M` whenever $`0 \le M` and $`v(f(x)) \le M` for all $`f \in F`. -/
 theorem exists_one_le_forall_apply_le_mul_of_mem_span {R S E : Type*} [CommSemiring R]
     [Semiring S] [LinearOrder S] [IsOrderedRing S] [AddCommMonoid E] [Module R E]
     (v : AbsoluteValue R S) {F : Set (Module.Dual R E)} {φ : Module.Dual R E}
@@ -120,9 +126,10 @@ theorem exists_one_le_forall_apply_le_mul_of_mem_span {R S E : Type*} [CommSemir
       _ = v r * B * M := (mul_assoc _ _ _).symm
       _ ≤ max (v r * B) 1 * M := mul_le_mul_of_nonneg_right (le_max_left _ _) hM
 
-/-- If `z` lies in the span of the coefficient vectors `j ↦ l i (Pi.basisFun R ι j)` of the forms
-`l i` with `i ∈ s`, then some constant `B ≥ 1` (depending only on `v`, `l`, `s`, and `z`) bounds
-`v (z ⬝ᵥ x)` by `B * M` whenever `0 ≤ M` and `v (l i x) ≤ M` for all `i ∈ s`. -/
+/-- If {lean}`z` lies in the span of the coefficient vectors $`j \mapsto l(i, e_j)` (in the basis
+{name}`Pi.basisFun`) of the forms $`l(i)` with $`i \in s`, then some constant $`B \ge 1`
+(depending only on {lean}`v`, {lean}`l`, {lean}`s`, and {lean}`z`) bounds $`v(z \cdot x)` by
+$`B \cdot M` whenever $`0 \le M` and $`v(l(i, x)) \le M` for all $`i \in s`. -/
 theorem exists_one_le_forall_dotProduct_le_mul {R S ι κ : Type*} [CommSemiring R] [Semiring S]
     [LinearOrder S] [IsOrderedRing S] [Fintype ι] (v : AbsoluteValue R S)
     (l : κ → Module.Dual R (ι → R)) (s : Set κ) {z : ι → R}
@@ -142,8 +149,9 @@ theorem exists_one_le_forall_dotProduct_le_mul {R S ι κ : Type*} [CommSemiring
   obtain ⟨B, hB1, hB⟩ := v.exists_one_le_forall_apply_le_mul_of_mem_span hmap
   exact ⟨B, hB1, fun M hM x hx ↦ hB hM fun _ ⟨i, hi, hf⟩ ↦ hf ▸ hx i hi⟩
 
-/-- At any real-valued absolute value where a finite family of linear forms `l` on `ι → R` spans
-the dual space, some `C ≥ 1` bounds every coordinate `v (x j)` by `C * ⨆ i, v (l i x)`. -/
+/-- At any real-valued absolute value where a finite family of linear forms {lean}`l` on
+$`\iota \to R` spans the dual space, some $`C \ge 1` bounds every coordinate $`v(x(j))` by
+$`C \cdot \sup_i v(l(i, x))`. -/
 theorem exists_one_le_forall_apply_le_mul_iSup {R ι κ : Type*} [CommSemiring R] [Finite ι]
     [Finite κ] (v : AbsoluteValue R ℝ) {l : κ → Module.Dual R (ι → R)}
     (hl : Submodule.span R (Set.range l) = ⊤) :
@@ -157,9 +165,10 @@ theorem exists_one_le_forall_apply_le_mul_iSup {R ι κ : Type*} [CommSemiring R
   refine (hB j hM0 fun _ ⟨i, hf⟩ ↦ hf ▸ Finite.le_ciSup_of_le i le_rfl).trans ?_
   exact mul_le_mul_of_nonneg_right ((Finite.le_ciSup_of_le j le_rfl).trans (le_max_right _ _)) hM0
 
-/-- If linear forms `l k` span the dual of `R^ι`, then some constant `C ≥ 1` (depending only on `v`
-and `l`) bounds every coordinate `v (x j)` by `C * M` whenever `0 ≤ M` and `v (l k x) ≤ M` for all
-`k`. The family `l` may be infinite: each coordinate only uses finitely many of the forms. -/
+/-- If linear forms $`l(k)` span the dual of $`R^{\iota}`, then some constant $`C \ge 1` (depending
+only on {lean}`v` and {lean}`l`) bounds every coordinate $`v(x(j))` by $`C \cdot M` whenever
+$`0 \le M` and $`v(l(k, x)) \le M` for all $`k`. The family {lean}`l` may be infinite: each
+coordinate only uses finitely many of the forms. -/
 theorem exists_one_le_forall_apply_le_mul {R S ι κ : Type*} [CommSemiring R] [Semiring S]
     [PartialOrder S] [IsOrderedRing S] [Finite ι] (v : AbsoluteValue R S)
     {l : κ → Module.Dual R (ι → R)} (hl : Submodule.span R (Set.range l) = ⊤) :

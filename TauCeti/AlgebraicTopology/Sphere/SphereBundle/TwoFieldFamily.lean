@@ -10,61 +10,71 @@ public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Triple
 public import TauCeti.Topology.VectorBundle.SphereBundle.VerticalField
 import TauCeti.Topology.VectorBundle.TangentCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The family of two-spheres of a sphere bundle with two orthonormal vertical fields
 
-Let `E → B` be a real vector bundle whose fibres are inner product spaces, with continuous fibre
-norm, and let `Q = S(E)` be its unit sphere bundle. A **vertical vector field** on `Q` assigns to
-each unit vector `x ∈ E_b` a vector `u x ∈ E_b` of the same fibre. Two continuous vertical fields
-that are tangent to the sphere fibres and linearly independent at every point can be normalized
-to fields `u`, `v` with `x`, `u x`, `v x` orthonormal for every `x`, cutting out the same equators
-(`TauCeti.exists_orthonormal_sphereBundle_fields`).
+Let $`E \to B` be a real vector bundle whose fibres are inner product spaces, with continuous fibre
+norm, and let $`Q = S(E)` be its unit sphere bundle. A *vertical vector field* on $`Q` assigns to
+each unit vector $`x \in E_b` a vector $`u x \in E_b` of the same fibre. Two continuous vertical
+fields that are tangent to the sphere fibres and linearly independent at every point can be
+normalized to fields $`u`, $`v` with $`x`, $`u(x)`, $`v(x)` orthonormal for every $`x`, cutting out
+the same equators ({name}`TauCeti.exists_orthonormal_sphereBundle_fields`).
 
-For such `u`, `v`, over each `x ∈ S(E_b)` lies the equator `Σₓ` of unit vectors `w ∈ E_b`
-orthogonal to `u x` and to `v x`: the carrier of Barraud–Damian–Humilière–Oancea's Example 6.20
-for the sphere `S(E_b)` and the restrictions of `u`, `v` to it
-(`TauCeti.sphereBundleFiberField`), a sphere of codimension two in `S(E_b)` through `x`. These
-equators form the space `Σ` (`TauCeti.SphereBundleTwoFieldEquators`) of pairs `(x, w)`, with the
-topology of a subspace of `Q × E`. Projection to `x` (`TauCeti.SphereBundleTwoFieldEquators.proj`)
-maps `Σ` to `Q`, with the section `x ↦ (x, x)` (`TauCeti.SphereBundleTwoFieldEquators.diag`), and
-`w` is itself a point of `Q` in the sphere fibre through `x`
-(`TauCeti.SphereBundleTwoFieldEquators.point`). The space of equators of the sphere `S(E_b)` and
-the restricted fields maps continuously into `Σ`
-(`TauCeti.SphereBundleTwoFieldEquators.ofFiber`,
-`TauCeti.SphereBundleTwoFieldEquators.continuous_ofFiber`).
+For such $`u`, $`v`, over each $`x \in S(E_b)` lies the equator $`\Sigma_x` of unit vectors
+$`w \in E_b` orthogonal to $`u(x)` and to $`v(x)`: the carrier of Barraud–Damian–Humilière–Oancea's
+Example 6.20 for the sphere $`S(E_b)` and the restrictions of $`u`, $`v` to it
+({name}`TauCeti.sphereBundleFiberField`), a sphere of codimension two in $`S(E_b)` through $`x`.
+These equators form the space $`\Sigma` ({forward}`TauCeti.SphereBundleTwoFieldEquators`) of pairs
+$`(x, w)`, with the topology of a subspace of $`Q \times E`. Projection to $`x`
+({forward}`TauCeti.SphereBundleTwoFieldEquators.proj`) maps $`\Sigma` to $`Q`, with the section
+$`x \mapsto (x, x)` ({forward}`TauCeti.SphereBundleTwoFieldEquators.diag`), and $`w` is itself a
+point of $`Q` in the sphere fibre through $`x`
+({forward}`TauCeti.SphereBundleTwoFieldEquators.point`). The space of equators of the sphere
+$`S(E_b)` and the restricted fields maps continuously into $`\Sigma`
+({forward}`TauCeti.SphereBundleTwoFieldEquators.ofFiber`,
+{forward}`TauCeti.SphereBundleTwoFieldEquators.continuous_ofFiber`).
 
 Putting the two-sphere of Example 6.20 into each sphere fibre gives the family
-(`TauCeti.sphereBundleTwoFieldSphereFamily`)
+({forward}`TauCeti.sphereBundleTwoFieldSphereFamily`)
 
-`σ : Σ → Map(S², Q)`,
+$`\sigma : \Sigma \to \operatorname{Map}(S^2, Q)`,
 
-where `σ (x, w)` sweeps, through each point `w'` of the circle through `x` and `w` tangent to
-`v x`, the circle through `x` and `w'` tangent to `u x`. It lies over `Q`: evaluation at the north
-pole sends `σ (x, w)` to `x` (`TauCeti.mappingSpaceEval_comp_sphereBundleTwoFieldSphereFamily`).
-Over a point of the fibre `S(E_b)`, it agrees pointwise, in the fibre of `E` over `b`, with the
-family `TauCeti.twoFieldSphereFamily` of the sphere `S(E_b)` and the restricted fields
-(`TauCeti.coe_sphereBundleTwoFieldSphereFamily_ofFiber`). The induced map of double loop spaces
-`Ω²S(E_b) → Ω²Q` is not formalised here.
+where $`\sigma (x, w)` sweeps, through each point $`w'` of the circle through $`x` and $`w` tangent
+to $`v(x)`, the circle through $`x` and $`w'` tangent to $`u(x)`. It lies over $`Q`: evaluation at
+the north pole sends $`\sigma (x, w)` to $`x`
+({forward}`TauCeti.mappingSpaceEval_comp_sphereBundleTwoFieldSphereFamily`). Over a point of the
+fibre $`S(E_b)`, it agrees pointwise, in the fibre of $`E` over $`b`, with the family
+{name}`TauCeti.twoFieldSphereFamily` of the sphere $`S(E_b)` and the restricted fields
+({forward}`TauCeti.coe_sphereBundleTwoFieldSphereFamily_ofFiber`). The induced map of double loop
+spaces $`\Omega^2S(E_b) \to \Omega^2Q` is not formalised here.
 
-This is the family of two-spheres of the second alternative of the source's Proposition 6.23, for
-an `Sⁿ`-bundle `Q → B` with `n ≡ 3 (mod 4)` and two everywhere independent vertical vector fields.
-Continuity as the base point moves comes from writing each two-sphere as a fibrewise linear
-combination of `x`, `w`, `u x` and `v x` with continuous coefficients: the circles are
-`TauCeti.tangentCircle`, whose coefficients involve only the fibre norm
-(`Continuous.tangentCircle_totalSpace`). The local triviality and orientation of `Σ → Q` and the
-class of a fibre are not addressed here.
+This is the family of two-spheres of the second alternative of the source's Proposition 6.23, for an
+$`S^n`-bundle $`Q \to B` with $`n \equiv 3 (\operatorname{mod}(4))` and two everywhere independent
+vertical vector fields. Continuity as the base point moves comes from writing each two-sphere as a
+fibrewise linear combination of $`x`, $`w`, $`u(x)` and $`v(x)` with continuous coefficients: the
+circles are {name}`TauCeti.tangentCircle`, whose coefficients involve only the fibre norm
+({name}`Continuous.tangentCircle_totalSpace`). The local triviality and orientation of
+$`\Sigma \to Q` and the class of a fibre are not addressed here.
 
 ## Main declarations
 
-* `TauCeti.SphereBundleTwoFieldEquators F E u v`: the space `Σ` of pairs `(x, w)` with `w` a unit
-  vector of the fibre through `x` orthogonal to `u x` and `v x`.
-* `TauCeti.sphereBundleTwoFieldSphereFamily`: the family `σ : Σ → Map(S², Q)`.
-* `TauCeti.coe_sphereBundleTwoFieldSphereFamily_sphereCollapse`: on the square, `σ (x, w)` is
-  `y ↦ tangentCircle x (u x) (tangentCircle x (v x) w (2π y₀)) (2π y₁)`.
-* `TauCeti.mappingSpaceEval_comp_sphereBundleTwoFieldSphereFamily`: `σ` lies over `Q`.
-* `TauCeti.coe_sphereBundleTwoFieldSphereFamily_ofFiber`: over a point of `S(E_b)`, `σ` agrees
-  pointwise, in the fibre of `E` over `b`, with the family of the sphere `S(E_b)`.
+* {forward}`TauCeti.SphereBundleTwoFieldEquators` of $`F`, $`E`, $`u`, $`v`: the space $`\Sigma` of
+  pairs $`(x, w)` with $`w` a unit vector of the fibre through $`x` orthogonal to $`u(x)` and
+  $`v(x)`.
+* {forward}`TauCeti.sphereBundleTwoFieldSphereFamily`: the family
+  $`\sigma : \Sigma \to \operatorname{Map}(S^2, Q)`.
+* {forward}`TauCeti.coe_sphereBundleTwoFieldSphereFamily_sphereCollapse`: on the square,
+  $`\sigma (x, w)` is
+  $`y \mapsto \operatorname{tangentCircle}(x, u(x), \operatorname{tangentCircle}(x, v(x), w, 2\pi y_0), 2\pi y_1)`.
+* {forward}`TauCeti.mappingSpaceEval_comp_sphereBundleTwoFieldSphereFamily`: $`\sigma` lies over
+  $`Q`.
+* {forward}`TauCeti.coe_sphereBundleTwoFieldSphereFamily_ofFiber`: over a point of $`S(E_b)`,
+  $`\sigma` agrees pointwise, in the fibre of $`E` over $`b`, with the family of the sphere
+  $`S(E_b)`.
 
 ## References
 
@@ -90,30 +100,31 @@ variable {B : Type w} {F : Type*} {E : B → Type w} [∀ b, NormedAddCommGroup 
 /-! ### The space of equators -/
 
 variable (F E) in
-/-- The space `Σ` of the equators cut out by two vertical vector fields `u`, `v` of the unit
-sphere bundle `S(E)`: the pairs `(x, w)` of a point `x` of `S(E)` and a unit vector `w` of the
-fibre of `E` through `x` orthogonal to `u x` and to `v x`. When `x`, `u x`, `v x` are orthonormal,
-the fibre over `x` is a sphere of codimension two in the sphere fibre through `x`. Its topology is
-induced by `(x, w) ↦ (x, w)` into `S(E) × E` (`TauCeti.SphereBundleTwoFieldEquators.toProd`). -/
+/-- The space $`\Sigma` of the equators cut out by two vertical vector fields {lean}`u`, {lean}`v`
+of the unit sphere bundle $`S(E)`: the pairs $`(x, w)` of a point $`x` of $`S(E)` and a unit vector
+$`w` of the fibre of {lean}`E` through $`x` orthogonal to $`u(x)` and to $`v(x)`. When $`x`,
+$`u(x)`, $`v(x)` are orthonormal, the fibre over $`x` is a sphere of codimension two in the sphere
+fibre through $`x`. Its topology is induced by $`(x, w) \mapsto (x, w)` into $`S(E) \times E`
+({forward}`TauCeti.SphereBundleTwoFieldEquators.toProd`). -/
 structure SphereBundleTwoFieldEquators (u v : ∀ x : sphereBundle F E, E (x : TotalSpace F E).proj)
     where
-  /-- The base point `x` of the equator, a point of the unit sphere bundle. -/
+  /-- The base point $`x` of the equator, a point of the unit sphere bundle. -/
   base : sphereBundle F E
-  /-- The point `w` of the equator over `x`, a vector of the fibre of `E` through `x`. -/
+  /-- The point $`w` of the equator over $`x`, a vector of the fibre of {lean}`E` through $`x`. -/
   vec : E (base : TotalSpace F E).proj
-  /-- The vector `w` is a unit vector. -/
+  /-- The vector $`w` is a unit vector. -/
   norm_vec : ‖vec‖ = 1
-  /-- The vector `w` is orthogonal to `u x`. -/
+  /-- The vector $`w` is orthogonal to $`u(x)`. -/
   inner_vec_u : ⟪vec, u base⟫ = 0
-  /-- The vector `w` is orthogonal to `v x`. -/
+  /-- The vector $`w` is orthogonal to $`v(x)`. -/
   inner_vec_v : ⟪vec, v base⟫ = 0
 
 namespace SphereBundleTwoFieldEquators
 
 variable {u v : ∀ x : sphereBundle F E, E (x : TotalSpace F E).proj}
 
-/-- A point `(x, w)` of `Σ`, as a pair of a point of `S(E)` and a point of the total space of `E`
-over the same base point. -/
+/-- A point $`(x, w)` of $`\Sigma`, as a pair of a point of $`S(E)` and a point of the total space
+of {lean}`E` over the same base point. -/
 def toProd (p : SphereBundleTwoFieldEquators F E u v) : sphereBundle F E × TotalSpace F E :=
   (p.base, ⟨(p.base : TotalSpace F E).proj, p.vec⟩)
 
@@ -131,8 +142,8 @@ theorem toProd_injective : Function.Injective (toProd (u := u) (v := v)) := by
   obtain rfl := eq_of_heq (TotalSpace.mk.inj hw).2
   rfl
 
-/-- Two points of `Σ` are equal when their base points are, and their vectors are as points of the
-total space of `E`. -/
+/-- Two points of $`\Sigma` are equal when their base points are, and their vectors are as points of
+the total space of {lean}`E`. -/
 @[ext]
 theorem ext {p q : SphereBundleTwoFieldEquators F E u v} (hbase : p.base = q.base)
     (hvec : TotalSpace.mk' F (p.base : TotalSpace F E).proj p.vec =
@@ -141,7 +152,7 @@ theorem ext {p q : SphereBundleTwoFieldEquators F E u v} (hbase : p.base = q.bas
 
 variable [TopologicalSpace (TotalSpace F E)]
 
-/-- The topology of `Σ` as a subspace of `S(E) × E`. -/
+/-- The topology of $`\Sigma` as a subspace of $`S(E) \times E`. -/
 instance : TopologicalSpace (SphereBundleTwoFieldEquators F E u v) :=
   .induced toProd inferInstance
 
@@ -151,8 +162,8 @@ theorem isEmbedding_toProd : Topology.IsEmbedding (toProd (u := u) (v := v)) :=
 theorem continuous_toProd : Continuous (toProd (u := u) (v := v)) :=
   isEmbedding_toProd.continuous
 
-/-- A map into `Σ` is continuous exactly when its base point and its vector are, the latter in
-the total space of `E`. -/
+/-- A map into $`\Sigma` is continuous exactly when its base point and its vector are, the latter in
+the total space of {lean}`E`. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X]
     {f : X → SphereBundleTwoFieldEquators F E u v} :
     Continuous f ↔ Continuous (fun x ↦ (f x).base) ∧
@@ -160,7 +171,7 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X]
   rw [isEmbedding_toProd.continuous_iff, continuous_prodMk]
   rfl
 
-/-- The projection `Σ → S(E)`, `(x, w) ↦ x`. -/
+/-- The projection $`\Sigma \to S(E)`, $`(x, w) \mapsto x`. -/
 def proj : C(SphereBundleTwoFieldEquators F E u v, sphereBundle F E) :=
   ⟨base, continuous_fst.comp continuous_toProd⟩
 
@@ -168,8 +179,8 @@ def proj : C(SphereBundleTwoFieldEquators F E u v, sphereBundle F E) :=
 theorem proj_apply (p : SphereBundleTwoFieldEquators F E u v) : proj p = p.base :=
   (rfl)
 
-/-- The point `w` of a point `(x, w)` of `Σ`, as a point of the unit sphere bundle: it lies in the
-sphere fibre through `x`. -/
+/-- The point $`w` of a point $`(x, w)` of $`\Sigma`, as a point of the unit sphere bundle: it lies
+in the sphere fibre through $`x`. -/
 def point : C(SphereBundleTwoFieldEquators F E u v, sphereBundle F E) :=
   ⟨fun p ↦ ⟨⟨(p.base : TotalSpace F E).proj, p.vec⟩, mem_sphereBundle.2 p.norm_vec⟩,
     (continuous_snd.comp continuous_toProd).subtype_mk _⟩
@@ -179,7 +190,7 @@ theorem coe_point_apply (p : SphereBundleTwoFieldEquators F E u v) :
     (point p : TotalSpace F E) = ⟨(p.base : TotalSpace F E).proj, p.vec⟩ :=
   (rfl)
 
-/-- The point `w` lies in the sphere fibre through `x`. -/
+/-- The point $`w` lies in the sphere fibre through $`x`. -/
 theorem sphereBundleProj_point [TopologicalSpace B] [NormedAddCommGroup F] [FiberBundle F E]
     (p : SphereBundleTwoFieldEquators F E u v) :
     sphereBundleProj F E (point p) = sphereBundleProj F E (proj p) := by
@@ -199,9 +210,10 @@ variable (h : ∀ x : sphereBundle F E, Orthonormal ℝ ![(x : TotalSpace F E).s
 include h
 
 omit h in
-/-- The point at the angles `(θ₀, θ₁)` of the two-sphere of `(x, w)`, in the fibre of `E` through
-`x`: the point at the angle `θ₁` of the circle through `x` tangent to `u x` and through the point at
-the angle `θ₀` of the circle through `x` and `w` tangent to `v x`. -/
+/-- The point at the angles $`(\theta_0, \theta_1)` of the two-sphere of $`(x, w)`, in the fibre of
+{lean}`E` through $`x`: the point at the angle {lean}`θ₁` of the circle through $`x` tangent to
+$`u(x)` and through the point at the angle {lean}`θ₀` of the circle through $`x` and $`w` tangent to
+$`v(x)`. -/
 private def twoFieldPoint (p : SphereBundleTwoFieldEquators F E u v) (θ₀ θ₁ : ℝ) :
     E (p.base : TotalSpace F E).proj :=
   tangentCircle (p.base : TotalSpace F E).snd (u p.base)
@@ -218,7 +230,7 @@ private theorem norm_twoFieldPoint (p : SphereBundleTwoFieldEquators F E u v) (�
       (inner_eq_zero_symm.1 h.inner_eq_zero_vecCons_one_two) p.inner_vec_u θ₀) θ₁
 
 omit h in
-/-- On the boundary of the square, the two-sphere of `(x, w)` is at `x`. -/
+/-- On the boundary of the square, the two-sphere of $`(x, w)` is at $`x`. -/
 private theorem twoFieldPoint_of_mem_boundary (p : SphereBundleTwoFieldEquators F E u v)
     {y : I^(Fin 2)} (hy : y ∈ Cube.boundary (Fin 2)) :
     twoFieldPoint p (2 * π * y 0) (2 * π * y 1) = (p.base : TotalSpace F E).snd := by
@@ -233,8 +245,8 @@ variable [TopologicalSpace (TotalSpace F E)]
   (hxu : ∀ x : sphereBundle F E, ⟪(x : TotalSpace F E).snd, u x⟫ = 0)
   (hxv : ∀ x : sphereBundle F E, ⟪(x : TotalSpace F E).snd, v x⟫ = 0)
 
-/-- The **diagonal section** `x ↦ (x, x)` of `Σ → S(E)`: when both fields are tangent to the
-sphere fibres, every point lies on its own equator. -/
+/-- The *diagonal section* $`x \mapsto (x, x)` of $`\Sigma \to S(E)`: when both fields are tangent
+to the sphere fibres, every point lies on its own equator. -/
 def SphereBundleTwoFieldEquators.diag : C(sphereBundle F E, SphereBundleTwoFieldEquators F E u v)
     where
   toFun x :=
@@ -245,19 +257,19 @@ def SphereBundleTwoFieldEquators.diag : C(sphereBundle F E, SphereBundleTwoField
       inner_vec_v := hxv x }
   continuous_toFun := continuous_iff.2 ⟨continuous_id, continuous_subtypeVal⟩
 
-/-- The base point of `(x, x)` is `x`. -/
+/-- The base point of $`(x, x)` is {lean}`x`. -/
 @[simp]
 theorem SphereBundleTwoFieldEquators.base_diag (x : sphereBundle F E) :
     (SphereBundleTwoFieldEquators.diag hxu hxv x).base = x :=
   (rfl)
 
-/-- The vector of `(x, x)` is its base point `x`, in the fibre through `x`. -/
+/-- The vector of $`(x, x)` is its base point {lean}`x`, in the fibre through {lean}`x`. -/
 theorem SphereBundleTwoFieldEquators.vec_diag (x : sphereBundle F E) :
     (SphereBundleTwoFieldEquators.diag hxu hxv x).vec =
       ((SphereBundleTwoFieldEquators.diag hxu hxv x).base : TotalSpace F E).snd :=
   (rfl)
 
-/-- The point `w` of `(x, x)` is `x`. -/
+/-- The point $`w` of $`(x, x)` is {lean}`x`. -/
 @[simp]
 theorem SphereBundleTwoFieldEquators.point_diag (x : sphereBundle F E) :
     point (SphereBundleTwoFieldEquators.diag hxu hxv x) = x :=
@@ -274,8 +286,8 @@ end Diagonal
 
 section Fiber
 
-/-- A point `(z, w)` of the space of equators of the sphere `S(E_b)`, for the restricted fields,
-as a point of the space of equators of the sphere bundle over `z`. -/
+/-- A point $`(z, w)` of the space of equators of the sphere $`S(E_b)`, for the restricted fields,
+as a point of the space of equators of the sphere bundle over $`z`. -/
 def SphereBundleTwoFieldEquators.ofFiber {b : B}
     (zw : twoFieldEquators (sphereBundleFiberField u b) (sphereBundleFiberField v b)) :
     SphereBundleTwoFieldEquators F E u v where
@@ -289,20 +301,21 @@ def SphereBundleTwoFieldEquators.ofFiber {b : B}
     have h := (mem_twoFieldEquators.1 zw.property).2
     rwa [sphereBundleFiberField_apply] at h
 
-/-- The base point of `ofFiber zw` is the point `z` of the sphere fibre over `b`. -/
+/-- The base point of {lean}`ofFiber zw` is the point $`z` of the sphere fibre over {lean}`b`. -/
 @[simp]
 theorem SphereBundleTwoFieldEquators.coe_base_ofFiber {b : B}
     (zw : twoFieldEquators (sphereBundleFiberField u b) (sphereBundleFiberField v b)) :
     ((SphereBundleTwoFieldEquators.ofFiber zw).base : TotalSpace F E) = ⟨b, zw.val.1⟩ :=
   (rfl)
 
-/-- The point `w` of `ofFiber zw` is the point `w` of the sphere fibre over `b`. -/
+/-- The point $`w` of {lean}`ofFiber zw` is the point $`w` of the sphere fibre over {lean}`b`. -/
 theorem SphereBundleTwoFieldEquators.coe_point_ofFiber [TopologicalSpace (TotalSpace F E)] {b : B}
     (zw : twoFieldEquators (sphereBundleFiberField u b) (sphereBundleFiberField v b)) :
     (point (SphereBundleTwoFieldEquators.ofFiber zw) : TotalSpace F E) = ⟨b, zw.val.2⟩ :=
   (rfl)
 
-/-- The map `ofFiber` from the space of equators of the sphere `S(E_b)` into `Σ` is continuous. -/
+/-- The map {name}`ofFiber` from the space of equators of the sphere $`S(E_b)` into $`\Sigma` is
+continuous. -/
 theorem SphereBundleTwoFieldEquators.continuous_ofFiber [TopologicalSpace B]
     [NormedAddCommGroup F] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] {b : B} :
     Continuous (SphereBundleTwoFieldEquators.ofFiber (u := u) (v := v) (b := b)) :=
@@ -324,8 +337,9 @@ variable [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace ℝ F]
   (hv : Continuous fun x : sphereBundle F E ↦ TotalSpace.mk' F (x : TotalSpace F E).proj (v x))
 
 include h hu hv in
-/-- The two-spheres on the square: `((x, w), y) ↦ tangentCircle x (u x) (w' y₀) (2π y₁)`, where
-`w' y₀ = tangentCircle x (v x) w (2π y₀)` runs along the inner circle. -/
+/-- The two-spheres on the square:
+$`((x, w), y) \mapsto \operatorname{tangentCircle}(x, u(x), w'(y_0), 2\pi y_1)`, where
+$`w'(y_0) = \operatorname{tangentCircle}(x, v(x), w, 2\pi y_0)` runs along the inner circle. -/
 private def twoFieldSquare : C(SphereBundleTwoFieldEquators F E u v × I^(Fin 2), sphereBundle F E)
     where
   toFun a := ⟨TotalSpace.mk' F (a.1.base : TotalSpace F E).proj
@@ -363,19 +377,20 @@ private theorem factorsThrough_twoFieldSquare :
     simp only [coe_twoFieldSquare_apply, twoFieldPoint_of_mem_boundary _ hy,
       twoFieldPoint_of_mem_boundary _ hy']
 
-/-- **The family of two-spheres of a sphere bundle with two orthonormal vertical fields.** For
-`(x, w)` in the space of equators `Σ`, `σ (x, w) : S² → S(E)` sweeps, in the sphere fibre through
-`x`, through each point `w'` of the circle through `x` and `w` tangent to `v x`, the circle
-through `x` and `w'` tangent to `u x`; it sends the north pole to `x`. This is the family of
-Barraud–Damian–Humilière–Oancea's Example 6.20 in every sphere fibre, as used in the second
-alternative of their Proposition 6.23. -/
+/-- *The family of two-spheres of a sphere bundle with two orthonormal vertical fields.* For
+$`(x, w)` in the space of equators $`\Sigma`, $`\sigma (x, w) : S^2 \to S(E)` sweeps, in the sphere
+fibre through $`x`, through each point $`w'` of the circle through $`x` and $`w` tangent to $`v(x)`,
+the circle through $`x` and $`w'` tangent to $`u(x)`; it sends the north pole to $`x`. This is the
+family of Barraud–Damian–Humilière–Oancea's Example 6.20 in every sphere fibre, as used in the
+second alternative of their Proposition 6.23. -/
 def sphereBundleTwoFieldSphereFamily :
     C(SphereBundleTwoFieldEquators F E u v, C(Sphere2, sphereBundle F E)) :=
   ((isQuotientMap_prodMap_id_sphereCollapse 2 Sphere2.north _).lift _
     (factorsThrough_twoFieldSquare h hu hv)).curry
 
-/-- On the square, the two-sphere of `(x, w)` is
-`y ↦ tangentCircle x (u x) (tangentCircle x (v x) w (2π y₀)) (2π y₁)` in the fibre through `x`. -/
+/-- On the square, the two-sphere of $`(x, w)` is
+$`y \mapsto \operatorname{tangentCircle}(x, u(x), \operatorname{tangentCircle}(x, v(x), w, 2\pi y_0), 2\pi y_1)`
+in the fibre through $`x`. -/
 @[simp]
 theorem coe_sphereBundleTwoFieldSphereFamily_sphereCollapse
     (p : SphereBundleTwoFieldEquators F E u v) (y : I^(Fin 2)) :
@@ -388,7 +403,7 @@ theorem coe_sphereBundleTwoFieldSphereFamily_sphereCollapse
   congrArg Subtype.val (DFunLike.congr_fun ((isQuotientMap_prodMap_id_sphereCollapse 2
     Sphere2.north _).lift_comp _ (factorsThrough_twoFieldSquare h hu hv)) (p, y))
 
-/-- The two-sphere of `(x, w)` sends the north pole to `x`. -/
+/-- The two-sphere of $`(x, w)` sends the north pole to $`x`. -/
 @[simp]
 theorem sphereBundleTwoFieldSphereFamily_north (p : SphereBundleTwoFieldEquators F E u v) :
     sphereBundleTwoFieldSphereFamily h hu hv p Sphere2.north = p.base := by
@@ -397,8 +412,8 @@ theorem sphereBundleTwoFieldSphereFamily_north (p : SphereBundleTwoFieldEquators
   rw [coe_sphereBundleTwoFieldSphereFamily_sphereCollapse]
   exact congrArg (TotalSpace.mk' F _) (twoFieldPoint_of_mem_boundary p zero_mem_cubeBoundary)
 
-/-- **The family of two-spheres lies over the sphere bundle**: evaluation at the north pole sends
-the two-sphere of `(x, w)` to `x`. -/
+/-- *The family of two-spheres lies over the sphere bundle*: evaluation at the north pole sends
+the two-sphere of $`(x, w)` to $`x`. -/
 @[simp]
 theorem mappingSpaceEval_comp_sphereBundleTwoFieldSphereFamily :
     (mappingSpaceEval Sphere2.north).comp (sphereBundleTwoFieldSphereFamily h hu hv) = proj :=
@@ -415,7 +430,7 @@ theorem sphereBundleProj_sphereBundleTwoFieldSphereFamily
   simp only [sphereBundleProj_apply]
   rw [coe_sphereBundleTwoFieldSphereFamily_sphereCollapse]
 
-/-- The two-sphere of the point `(x, x)` is constant at `x`. -/
+/-- The two-sphere of the point $`(x, x)` is constant at {lean}`x`. -/
 @[simp]
 theorem sphereBundleTwoFieldSphereFamily_diag (x : sphereBundle F E) :
     sphereBundleTwoFieldSphereFamily h hu hv
@@ -431,10 +446,10 @@ theorem sphereBundleTwoFieldSphereFamily_diag (x : sphereBundle F E) :
 
 /-! ### The family over a point -/
 
-/-- **The family over a point is the family of the sphere fibre.** For a point `(z, w)` of the
-space of equators of the sphere `S(E_b)` and the restricted fields, the two-sphere of `(z, w)` in
-the sphere bundle is the two-sphere `TauCeti.twoFieldSphereFamily` of the sphere `S(E_b)`, read in
-the fibre of `E` over `b`. -/
+/-- *The family over a point is the family of the sphere fibre.* For a point $`(z, w)` of the space
+of equators of the sphere $`S(E_b)` and the restricted fields, the two-sphere of $`(z, w)` in the
+sphere bundle is the two-sphere {name}`TauCeti.twoFieldSphereFamily` of the sphere $`S(E_b)`, read
+in the fibre of {lean}`E` over {lean}`b`. -/
 theorem coe_sphereBundleTwoFieldSphereFamily_ofFiber {b : B}
     (zw : twoFieldEquators (sphereBundleFiberField u b) (sphereBundleFiberField v b))
     (z : Sphere2) :

@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Small.Chains
 public import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
 import TauCeti.Algebra.Homology.ComplexShape.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small-chain theorem with local coefficients
@@ -19,7 +22,7 @@ small-chain comparison needed for excision; no projectivity or freeness of the f
 required.
 
 The case of a cover by two open sets, the one used for Mayer–Vietoris sequences and excisive
-couples, is `TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexι_bool`.
+couples, is {forward}`TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexι_bool`.
 
 Subdivision makes each finite chain small. Its iterated prism identifies a cycle with its
 subdivision modulo a boundary. For injectivity, the prism of an already small cycle stays
@@ -27,9 +30,9 @@ small, so subdividing a filling gives a filling inside the small-chain complex.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, proof of Proposition 2.21 and Section 3.H.
+* A. Hatcher, _Algebraic Topology_, proof of Proposition 2.21 and Section 3.H.
 * The twisted subdivision and prism constructions in
-  `TauCeti.AlgebraicTopology.Singular.Twisted.Subdivision.Basic`.
+  {module}`TauCeti.AlgebraicTopology.Singular.Twisted.Subdivision.Basic`.
 -/
 
 public section
@@ -45,7 +48,7 @@ namespace TauCeti.LocalCoefficientSystem
 variable {R : Type u} [Ring R] {X : TopCat.{v}}
   (L : LocalCoefficientSystem.{u, v, max v w} R X) {ι : Type*} (U : ι → Set X)
 
-/-- **The small-chain theorem with local coefficients.** The canonical inclusion of twisted
+/-- *The small-chain theorem with local coefficients.* The canonical inclusion of twisted
 singular chains subordinate to an open cover induces isomorphisms on homology in every degree,
 including degree zero. Coefficient fibres may be arbitrary modules over an arbitrary ring. -/
 theorem quasiIso_smallTwistedChainComplexι (hU : ∀ i, IsOpen (U i))
@@ -97,9 +100,10 @@ theorem quasiIso_smallTwistedChainComplexι (hU : ∀ i, IsOpen (U i))
       HomologicalComplex.id_f, ModuleCat.id_apply]
     abel
 
-/-- **The small-chain theorem inside a subset.** If the members of a family `U` lie in a subset `S`
-of `X`, cover it, and are open in `S`, then the inclusion of the twisted chains subordinate to `U`
-into the twisted chains supported in `S` induces isomorphisms on homology in every degree. -/
+/-- *The small-chain theorem inside a subset.* If the members of a family {lean}`U` lie in a subset
+{lean}`S` of {lean}`X`, cover it, and are open in {lean}`S`, then the inclusion of the twisted
+chains subordinate to {lean}`U` into the twisted chains supported in {lean}`S` induces isomorphisms
+on homology in every degree. -/
 theorem quasiIso_smallTwistedChainComplexInclusion {S : Set X} (hUS : ∀ i, U i ⊆ S)
     (hSU : S ⊆ ⋃ i, U i) (hU : ∀ i, IsOpen ((↑) ⁻¹' U i : Set S)) :
     QuasiIso (smallTwistedChainComplexInclusion (V := fun _ : Unit ↦ S)
@@ -121,9 +125,9 @@ theorem quasiIso_smallTwistedChainComplexInclusion {S : Set X} (hUS : ∀ i, U i
   apply (cancel_mono (smallTwistedChainComplexι L (fun _ : Unit ↦ S))).1
   simp
 
-/-- **The small-chain theorem with local coefficients for a cover by two open sets.** If `U` and
-`V` are open and cover `X`, the inclusion of the twisted chains supported in `U` or in `V` into
-the twisted singular chains of `X` is a quasi-isomorphism. -/
+/-- *The small-chain theorem with local coefficients for a cover by two open sets.* If {lean}`U` and
+{lean}`V` are open and cover {lean}`X`, the inclusion of the twisted chains supported in {lean}`U`
+or in {lean}`V` into the twisted singular chains of {lean}`X` is a quasi-isomorphism. -/
 theorem quasiIso_smallTwistedChainComplexι_bool {U V : Set X} (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = Set.univ) : QuasiIso (smallTwistedChainComplexι L (Bool.rec U V)) :=
   quasiIso_smallTwistedChainComplexι L _ (fun b ↦ by cases b <;> assumption) <|

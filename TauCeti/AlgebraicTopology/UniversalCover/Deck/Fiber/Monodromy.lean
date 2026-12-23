@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Basic
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck actions and monodromy transport
@@ -15,11 +18,11 @@ Deck transformations commute with transport between fibres by covering-space mon
 
 ## Main declaration
 
-* `TauCeti.Deck.monodromy_smul`: deck transformations commute with monodromy along a path.
+* {forward}`TauCeti.Deck.monodromy_smul`: deck transformations commute with monodromy along a path.
 
 ## References
 
-The proof specializes `IsCoveringMap.fiberMap_monodromy` to the continuous map underlying
+The proof specializes {name}`IsCoveringMap.fiberMap_monodromy` to the continuous map underlying
 a deck transformation. It supplies the fibre-transport step of the regular-cover criterion.
 -/
 
@@ -34,9 +37,9 @@ variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {p : E → X}
 
 /-- Transport by covering-space monodromy commutes with the action of a deck transformation.
 
-Both sides transport a point of the fibre over `x` to the fibre over `y`: one first applies the
-deck transformation and then lifts the path, while the other first lifts the path and then
-applies the deck transformation. -/
+Both sides transport a point of the fibre over {lean}`x` to the fibre over {lean}`y`: one first
+applies the deck transformation and then lifts the path, while the other first lifts the path and
+then applies the deck transformation. -/
 @[simp]
 theorem monodromy_smul (hp : IsCoveringMap p)
     (γ : Path.Homotopic.Quotient x y) (φ : deck p) (e : p ⁻¹' {x}) :

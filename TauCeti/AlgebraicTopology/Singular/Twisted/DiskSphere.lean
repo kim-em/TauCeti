@@ -11,57 +11,61 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
 import TauCeti.AlgebraicTopology.Singular.IntervalGenerator
 import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The connecting morphism of the `1`-disk with local coefficients
+# The connecting morphism of the $`1`-disk with local coefficients
 
-For a local coefficient system `L` on the disk `D¹`, the relative homology `H₁(D¹, S⁰; L)` is the
-fibre `L(0)` of `L` over the centre (`TauCeti.twistedHomologyDiskBoundaryPairIso`). This file
-computes the connecting morphism `H₁(D¹, S⁰; L) ⟶ H₀(S⁰; L)` in these terms: it sends a
-coefficient `a` over the centre to the class of `a` transported to the endpoint `-e₀`, minus the
-class of `a` transported to the endpoint `e₀`
-(`TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyδ`). The disk is simply
-connected, so the transports may be taken along any paths from the centre.
+For a local coefficient system $`L` on the disk $`D^1`, the relative homology $`H_1(D^1, S^0; L)` is
+the fibre $`L(0)` of $`L` over the centre ({name}`TauCeti.twistedHomologyDiskBoundaryPairIso`). This
+file computes the connecting morphism $`H_1(D^1, S^0; L) \longrightarrow H_0(S^0; L)` in these
+terms: it sends a coefficient $`a` over the centre to the class of $`a` transported to the endpoint
+$`-e_0`, minus the class of $`a` transported to the endpoint $`e_0`
+({forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyδ`). The disk is
+simply connected, so the transports may be taken along any paths from the centre.
 
 This is the local-coefficient form of the fact that the boundary of the generator of
-`H₁(D¹, S⁰)` is the class `[-e₀] - [e₀]`
-(`TauCeti.singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyδ` and
-`TauCeti.reducedSingularHomologyTopCatSphereIso_zero_inv_ι`), and it is reduced to that fact in two
-steps.
+$`H_1(D^1, S^0)` is the class $`[-e_0] - [e_0]`
+({name}`TauCeti.singularHomologyDiskBoundaryPairIso_inv_comp_singularHomologyδ` and
+{name}`TauCeti.reducedSingularHomologyTopCatSphereIso_zero_inv_ι`), and it is reduced to that fact
+in two steps.
 
-* On a pair whose ambient space is contractible, the identification of `L` with the constant
+* On a pair whose ambient space is contractible, the identification of $`L` with the constant
   system at a fibre turns the connecting morphism into the ordinary one with coefficients in that
-  fibre (`TopPair.twistedHomologyIsoOfHomotopy_inv_comp_twistedHomologyδ`).
-* For a constant system, the class of a coefficient at a point is the ordinary homology class of
-  the point (`TauCeti.LocalCoefficientSystem.ιTwistedHomology₀_twistedHomologyConstantIso_hom`).
+  fibre ({forward}`TopPair.twistedHomologyIsoOfHomotopy_inv_comp_twistedHomologyδ`).
+* For a constant system, the class of a coefficient at a point is the ordinary homology class of the
+  point ({name}`TauCeti.LocalCoefficientSystem.ιTwistedHomology₀_twistedHomologyConstantIso_hom`).
 
-A map of pairs `f : (D¹, S⁰) ⟶ (X, A)` carries classes of coefficients at points of `S⁰` to classes
-at their images, so the
-connecting morphism of `(X, A)` sends the image under `f` of a coefficient over the centre of the
-disk to the difference of its transports to `f(-e₀)` and `f(e₀)`
-(`TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyMap_twistedHomologyδ`).
-For the characteristic map of a `1`-cell of a CW complex this computes the cellular differential
+A map of pairs $`f : (D^1, S^0) \longrightarrow (X, A)` carries classes of coefficients at points of
+$`S^0` to classes at their images, so the connecting morphism of $`(X, A)` sends the image under
+$`f` of a coefficient over the centre of the disk to the difference of its transports to $`f(-e_0)`
+and $`f(e_0)`
+({forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyMap_twistedHomologyδ`).
+For the characteristic map of a $`1`-cell of a CW complex this computes the cellular differential
 out of degree one with local coefficients
-(`TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Edge.Incidence`).
+({module -checked}`TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Edge.Incidence`).
 
-The inclusion `(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0})` induces isomorphisms on relative homology with any local
-coefficients (`TauCeti.isIso_twistedHomologyMap_diskBoundaryPairToComplDiskCenter`): a local
-system on the disk is constant, and with constant coefficients this is the retraction of the
-punctured disk onto its boundary sphere.
+The inclusion $`(D^n, S^{n-1}) \longrightarrow (D^n, D^n \setminus \{0\})` induces isomorphisms on
+relative homology with any local coefficients
+({forward}`TauCeti.isIso_twistedHomologyMap_diskBoundaryPairToComplDiskCenter`): a local system on
+the disk is constant, and with constant coefficients this is the retraction of the punctured disk
+onto its boundary sphere.
 
 ## Main results
 
-* `TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyδ`: the connecting
-  morphism of `(D¹, S⁰)` with local coefficients.
-* `TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyMap_twistedHomologyδ`:
-  the connecting morphism of a pair on the image of the `1`-disk under a map of pairs.
-* `TopPair.twistedHomologyIsoOfHomotopy_inv_comp_twistedHomologyδ`: the connecting morphism of a
-  pair with contractible ambient space through constant coefficients.
+* {forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyδ`: the
+  connecting morphism of $`(D^1, S^0)` with local coefficients.
+* {forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyMap_twistedHomologyδ`:
+  the connecting morphism of a pair on the image of the $`1`-disk under a map of pairs.
+* {forward}`TopPair.twistedHomologyIsoOfHomotopy_inv_comp_twistedHomologyδ`: the connecting morphism
+  of a pair with contractible ambient space through constant coefficients.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Example 2.23, and Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Example 2.23, and Section 3.H.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -81,9 +85,9 @@ variable {R : Type u} [Ring R] (P : TopPair.{v}) {x : P.fst}
   (L : LocalCoefficientSystem.{u, v, max v w} R P.fst)
 
 /-- The connecting morphism of a pair with contractible ambient space, read through
-`TopPair.twistedHomologyIsoOfHomotopy`: it is the ordinary connecting morphism with coefficients in
-the fibre `L x`, followed by the identification of the restriction of the constant system with
-the restriction of `L`. -/
+{name}`TopPair.twistedHomologyIsoOfHomotopy`: it is the ordinary connecting morphism with
+coefficients in the fibre {lean}`L.obj (FundamentalGroupoid.mk x)`, followed by the identification
+of the restriction of the constant system with the restriction of {lean}`L`. -/
 lemma twistedHomologyIsoOfHomotopy_inv_comp_twistedHomologyδ (n m : ℕ) (h : m + 1 = n) :
     (P.twistedHomologyIsoOfHomotopy H L n).inv ≫ P.twistedHomologyδ L n m h =
       P.singularHomologyδ (L.obj (FundamentalGroupoid.mk x)) n m h ≫
@@ -115,8 +119,9 @@ lemma twistedHomologyIsoOfHomotopy_inv_comp_twistedHomologyδ (n m : ℕ) (h : m
   exact congrArg _ (Category.assoc _ _ _)
 
 /-- A point class of the subspace of a pair with contractible ambient space, carried from constant
-coefficients back to `L` along the identification of `TopPair.twistedHomologyIsoOfHomotopy`, is
-the class of the coefficient transported along any path from the centre of the contraction. -/
+coefficients back to {lean}`L` along the identification of
+{name}`TopPair.twistedHomologyIsoOfHomotopy`, is the class of the coefficient transported along any
+path from the centre of the contraction. -/
 private lemma singularHomology₀Section_comp_coefficientMap_isoConstantOfHomotopy_inv
     (y : P.snd) (q : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk (P.map y)) :
     singularHomology₀Section (L.obj (FundamentalGroupoid.mk x)) y ≫
@@ -155,11 +160,11 @@ namespace TauCeti
 variable {R : Type u} [Ring R]
 
 open LocalCoefficientSystem in
-/-- **The boundary of the `1`-disk with local coefficients.** Under the identification
-`H₁(D¹, S⁰; L) ≅ L(0)` of `TauCeti.twistedHomologyDiskBoundaryPairIso`, the connecting morphism of
-the pair `(D¹, S⁰)` sends a coefficient `a` over the centre to the class of `a` transported to the
-endpoint `-e₀`, minus the class of `a` transported to the endpoint `e₀`. The disk is simply
-connected, so the transports are along any paths from the centre. -/
+/-- *The boundary of the $`1`-disk with local coefficients.* Under the identification
+$`H_1(D^1, S^0; L) \cong L(0)` of {name}`TauCeti.twistedHomologyDiskBoundaryPairIso`, the connecting
+morphism of the pair $`(D^1, S^0)` sends a coefficient $`a` over the centre to the class of $`a`
+transported to the endpoint $`-e_0`, minus the class of $`a` transported to the endpoint $`e_0`. The
+disk is simply connected, so the transports are along any paths from the centre. -/
 @[reassoc]
 theorem twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyδ
     (L : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} 1).fst)
@@ -185,12 +190,12 @@ theorem twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyδ
       (diskContraction 1) L spherePlus pPlus))
 
 open LocalCoefficientSystem in
-/-- **The boundary of the image of the `1`-disk with local coefficients.** For a map of pairs
-`f : (D¹, S⁰) ⟶ (X, A)`, the connecting morphism of `(X, A)` sends the image under `f` of the class
-of a coefficient `a` over the centre of the disk to the class of `a` transported to `f(-e₀)`, minus
-the class of `a` transported to `f(e₀)`, in the homology of `A`. The transports are along the
-images of any paths in the disk, followed by the canonical identification
-`TopPair.subspaceSystemPullbackIso` of the fibres. -/
+/-- *The boundary of the image of the $`1`-disk with local coefficients.* For a map of pairs
+$`f : (D^1, S^0) \longrightarrow (X, A)`, the connecting morphism of $`(X, A)` sends the image under
+{lean}`f` of the class of a coefficient $`a` over the centre of the disk to the class of $`a`
+transported to $`f(-e_0)`, minus the class of $`a` transported to $`f(e_0)`, in the homology of
+$`A`. The transports are along the images of any paths in the disk, followed by the canonical
+identification {name}`TopPair.subspaceSystemPullbackIso` of the fibres. -/
 @[reassoc]
 theorem twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyMap_twistedHomologyδ
     {Q : TopPair.{v}} (f : diskBoundaryPair.{v} 1 ⟶ Q)
@@ -221,10 +226,12 @@ theorem twistedHomologyDiskBoundaryPairIso_one_inv_comp_twistedHomologyMap_twist
   rfl
 
 open LocalCoefficientSystem in
-/-- **The punctured disk retracts onto its boundary, with local coefficients**: for every local
-coefficient system `L` on `Dⁿ`, the inclusion `(Dⁿ, Sⁿ⁻¹) ⟶ (Dⁿ, Dⁿ ∖ {0})` induces isomorphisms
-`Hₖ(Dⁿ, Sⁿ⁻¹; L) ≅ Hₖ(Dⁿ, Dⁿ ∖ {0}; L)` in every degree. The disk is contractible, so `L` is
-constant, and this is `TauCeti.isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter`. -/
+/-- *The punctured disk retracts onto its boundary, with local coefficients*: for every local
+coefficient system {lean}`L` on $`D^n`, the inclusion
+$`(D^n, S^{n-1}) \longrightarrow (D^n, D^n \setminus \{0\})` induces isomorphisms
+$`H_k(D^n, S^{n-1}; L) \cong H_k(D^n, D^n \setminus \{0\}; L)` in every degree. The disk is
+contractible, so {lean}`L` is constant, and this is
+{name}`TauCeti.isIso_singularHomologyMap_diskBoundaryPairToComplDiskCenter`. -/
 theorem isIso_twistedHomologyMap_diskBoundaryPairToComplDiskCenter (n : ℕ)
     (L : LocalCoefficientSystem.{u, v, max v w} R (TopCat.disk.{v} n)) (k : ℕ) :
     IsIso (TopPair.twistedHomologyMap (diskBoundaryPairToComplDiskCenter.{v} n) L k) := by

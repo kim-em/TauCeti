@@ -14,6 +14,9 @@ public import Mathlib.CategoryTheory.Presentable.Finite
 import Mathlib.CategoryTheory.Filtered.Connected
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 import Mathlib.CategoryTheory.Presentable.Adjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of symmetric spectra
@@ -23,13 +26,15 @@ colimits separately in each variable, so the forgetful functor from sphere modul
 colimits. This gives all small colimits of symmetric spectra, and of modules over every higher
 sphere monoid, with the sphere action induced on the levelwise colimit.
 
-`SymmetricSpectrum.isColimitOfLevelwise` recognizes colimit cocones by their levels.
-Level evaluation preserves colimits, so Mathlib's `preservesColimitIso` gives the canonical
+{forward (full := TauCeti.SymmetricSpectrum.isColimitOfLevelwise)}`SymmetricSpectrum.isColimitOfLevelwise`
+recognizes colimit cocones by their levels. Level evaluation preserves colimits, so Mathlib's
+{name (full := CategoryTheory.preservesColimitIso)}`preservesColimitIso` gives the canonical
 isomorphism between a level of a spectral colimit and the colimit of that level. Its injection
-formulas are `ι_preservesColimitIso_hom` and `ι_preservesColimitIso_inv`.
-Since the underlying simplicial set of a level preserves filtered colimits, the free spectrum
-`F_n (K₊)` on a finitely presentable simplicial set `K` is finitely presentable
-(`SymmetricSpectrum.isFinitelyPresentable_free_obj_addBasepoint`).
+formulas are {name (full := CategoryTheory.ι_preservesColimitIso_hom)}`ι_preservesColimitIso_hom`
+and {name (full := CategoryTheory.ι_preservesColimitIso_inv)}`ι_preservesColimitIso_inv`. Since the
+underlying simplicial set of a level preserves filtered colimits, the free spectrum $`F_n (K_+)` on
+a finitely presentable simplicial set $`K` is finitely presentable
+({forward (full := TauCeti.SymmetricSpectrum.isFinitelyPresentable_free_obj_addBasepoint)}`SymmetricSpectrum.isFinitelyPresentable_free_obj_addBasepoint`).
 These are strict categorical colimits, not homotopy colimits.
 
 The construction reuses Mathlib's left-Kan-extension adjunction and functor-category colimits,
@@ -38,7 +43,7 @@ presentability along adjunctions.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.2.
 -/
 
@@ -91,7 +96,7 @@ section Presentable
 attribute [local instance] Cardinal.fact_isRegular_aleph0
 
 open PointedSSet in
-/-- The free spectrum `F_n (K₊)` on a finitely presentable simplicial set is finitely
+/-- The free spectrum $`F_n (K_+)` on a finitely presentable simplicial set is finitely
 presentable. -/
 instance SymmetricSpectrum.isFinitelyPresentable_free_obj_addBasepoint (n : ℕ) (K : SSet.{0})
     [IsFinitelyPresentable.{0} K] :

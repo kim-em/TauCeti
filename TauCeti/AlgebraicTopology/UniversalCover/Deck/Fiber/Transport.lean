@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Conjugation
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting deck actions on fibres
@@ -21,15 +24,15 @@ with conjugating the deck group.
 
 ## Main definitions
 
-* `TauCeti.Deck.fiberMap`: the homeomorphism between fibres induced by an over-base
+* {forward}`TauCeti.Deck.fiberMap`: the homeomorphism between fibres induced by an over-base
   homeomorphism.
-* `TauCeti.Deck.fiberMap_smul`: fibre transport intertwines the restricted deck actions via
+* {forward}`TauCeti.Deck.fiberMap_smul`: fibre transport intertwines the restricted deck actions via
   conjugation of deck transformations.
-* `TauCeti.Deck.fiberMapStabilizerEquiv`: fibre transport identifies stabilizers via
+* {forward}`TauCeti.Deck.fiberMapStabilizerEquiv`: fibre transport identifies stabilizers via
   conjugation of deck transformations.
-* `TauCeti.Deck.map_fiber_stabilizer_conjMulEquiv`: conjugation maps the source fibre
+* {forward}`TauCeti.Deck.map_fiber_stabilizer_conjMulEquiv`: conjugation maps the source fibre
   stabilizer onto the transported target fibre stabilizer.
-* `TauCeti.Deck.mem_orbit_fiberMap_iff`: fibre transport preserves deck-orbit membership.
+* {forward}`TauCeti.Deck.mem_orbit_fiberMap_iff`: fibre transport preserves deck-orbit membership.
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace Deck
 variable {E F G B : Type*} [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace G]
   {p : E → B} {q : F → B} {r : G → B} {b : B}
 
-/-- An over-base homeomorphism identifies the fibre over `b` for `p` with the fibre over
-`b` for `q`. -/
+/-- An over-base homeomorphism identifies the fibre over {lean}`b` for {lean}`p` with the fibre over
+{lean}`b` for {lean}`q`. -/
 @[expose] def fiberMap (h : E ≃ₜ F) (hpq : ∀ e, q (h e) = p e) (b : B) :
     p ⁻¹' {b} ≃ₜ q ⁻¹' {b} :=
   h.subtype fun e => by

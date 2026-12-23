@@ -7,47 +7,50 @@ module
 
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The acting group of a quotient covering map is its deck group
 
-Let `f : E → X` be a quotient covering map for a group `G` acting on `E`, in the sense of
-Mathlib's `IsQuotientCoveringMap`. Every group element then acts on `E` by a homeomorphism
-over `X`, so translation gives a group homomorphism `G →* deck f`.
+Let $`f : E \to X` be a quotient covering map for a group $`G` acting on $`E`, in the sense of
+Mathlib's {name}`IsQuotientCoveringMap`. Every group element then acts on $`E` by a homeomorphism
+over $`X`, so translation gives a group homomorphism from $`G` to $`\operatorname{deck}(f)`.
 
-This homomorphism is injective as soon as `E` is nonempty, because the action of a quotient
-covering map is free. It is surjective when `E` is preconnected: a deck transformation agrees
-at one point with some translation, and two deck transformations of a preconnected covering
-that agree at a point agree everywhere (and if `E` is empty there is nothing to prove). So
-for preconnected nonempty `E` the acting group *is* the deck group, `G ≃* deck f`.
+This homomorphism is injective as soon as $`E` is nonempty, because the action of a quotient
+covering map is free. It is surjective when $`E` is preconnected: a deck transformation agrees at
+one point with some translation, and two deck transformations of a preconnected covering that agree
+at a point agree everywhere (and if $`E` is empty there is nothing to prove). So for preconnected
+nonempty $`E` the acting group _is_ the deck group, $`G \simeq_{*} \operatorname{deck}(f)`.
 
-Neither hypothesis is needed to see that the deck action of a quotient covering map is
-regular; that consequence is recorded in
-`TauCeti/AlgebraicTopology/UniversalCover/Deck/Quotient/Covering.lean`, where it generalizes
-the previous statement for the acting group `deck f` itself.
+Neither hypothesis is needed to see that the deck action of a quotient covering map is regular; that
+consequence is recorded in
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.Covering`, where it
+generalizes the previous statement for the acting group $`\operatorname{deck}(f)` itself.
 
 ## Main declarations
 
-* `IsQuotientCoveringMap.toDeckHom`: translation by a group element, as a
+* {forward}`IsQuotientCoveringMap.toDeckHom`: translation by a group element, as a
   homomorphism from the acting group to the deck group.
-* `IsQuotientCoveringMap.toDeckHom_injective`: it is injective on a nonempty
+* {forward}`IsQuotientCoveringMap.toDeckHom_injective`: it is injective on a nonempty
   total space.
-* `IsQuotientCoveringMap.toDeckHom_surjective`: it is surjective on a
+* {forward}`IsQuotientCoveringMap.toDeckHom_surjective`: it is surjective on a
   preconnected total space.
-* `IsQuotientCoveringMap.toDeckHom_bijective`: it is bijective on a preconnected
+* {forward}`IsQuotientCoveringMap.toDeckHom_bijective`: it is bijective on a preconnected
   nonempty total space.
-* `IsQuotientCoveringMap.deckMulEquiv`: for a preconnected nonempty total space,
+* {forward}`IsQuotientCoveringMap.deckMulEquiv`: for a preconnected nonempty total space,
   the acting group is isomorphic to the deck group.
 
 ## References
 
-A cover presented as a quotient by a group action has that group as its deck group, which is
-how the deck group of a concrete cover such as `Sⁿ → RPⁿ` is computed. The quotient covering
-map API it consumes (`Mathlib/Topology/Covering/Quotient.lean`) is due to Junyan Xu.
-Surjectivity rests on uniqueness of lifts through a covering map,
-`IsCoveringMap.eq_of_comp_eq` in `Mathlib/Topology/Covering/Basic.lean`, due to Thomas
-Browning after Hatcher, *Algebraic Topology*, Proposition 1.34; it is used here through the
-Tau Ceti wrapper `TauCeti.Deck.eq_of_apply_eq`.
+A cover presented as a quotient by a group action has that group as its deck group, which is how the
+deck group of a concrete cover such as $`S^n \to \mathrm{RP}^n` is computed. The quotient covering
+map API it consumes ({module}`Mathlib.Topology.Covering.Quotient`) is due to Junyan Xu. Surjectivity
+rests on uniqueness of lifts through a covering map, {name}`IsCoveringMap.eq_of_comp_eq` in
+{module}`Mathlib.Topology.Covering.Basic`, due to Thomas Browning after Hatcher, _Algebraic
+Topology_, Proposition 1.34; it is used here through the Tau Ceti wrapper
+{name}`TauCeti.Deck.eq_of_apply_eq`.
 -/
 
 public section
@@ -59,7 +62,7 @@ variable [Group G] [MulAction G E]
 
 /-- Translation by a group element, as a homomorphism from the group of a quotient covering
 map to the deck transformation group of that map. Each translation is a homeomorphism
-because the action is continuous, and it lies over the base because the fibres of `f` are
+because the action is continuous, and it lies over the base because the fibres of {lean}`f` are
 the orbits. -/
 def toDeckHom (hf : IsQuotientCoveringMap f G) : G →* deck f :=
   letI := hf.toContinuousConstSMul
@@ -113,8 +116,8 @@ lemma toDeckHom_bijective (hf : IsQuotientCoveringMap f G) [PreconnectedSpace E]
     Function.Bijective hf.toDeckHom :=
   ⟨hf.toDeckHom_injective, hf.toDeckHom_surjective⟩
 
-/-- **The acting group of a quotient covering map with preconnected nonempty total space is
-its deck transformation group.** The isomorphism is translation. -/
+/-- *The acting group of a quotient covering map with preconnected nonempty total space is
+its deck transformation group.* The isomorphism is translation. -/
 noncomputable def deckMulEquiv (hf : IsQuotientCoveringMap f G) [PreconnectedSpace E]
     [Nonempty E] : G ≃* deck f :=
   MulEquiv.ofBijective hf.toDeckHom hf.toDeckHom_bijective

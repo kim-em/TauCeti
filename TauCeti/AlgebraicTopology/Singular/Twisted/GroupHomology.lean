@@ -17,79 +17,84 @@ public import TauCeti.RepresentationTheory.Homological.GroupHomology.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 import TauCeti.RepresentationTheory.Homological.GroupHomology.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted homology of the base of a contractible free cover is group homology
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G` on `E`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, let `k` be a commutative ring and `A` a `k`-linear
-representation of `G`. The local coefficient system on `B` associated to `A`
-(`IsQuotientCoveringMap.associatedLocalSystem`) has fibre `(A ⊗ k[p⁻¹ x])_G` over `x`, with
-transport induced by monodromy; it is the system of local coefficients of the bundle `E ×_G A`.
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G` on $`E`, in
+the sense of Mathlib's {name}`IsQuotientCoveringMap`, let $`k` be a commutative ring and $`A` a
+$`k`-linear representation of $`G`. The local coefficient system on $`B` associated to $`A`
+({name}`IsQuotientCoveringMap.associatedLocalSystem`) has fibre $`(A \otimes k[p^{-1} x])_G` over
+$`x`, with transport induced by monodromy; it is the system of local coefficients of the bundle
+$`E \times_G A`.
 
-The chains of `B` twisted by this system are the coinvariants `(A ⊗ C(E; k))_G`
-(`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`): the class of `a ⊗ τ`
-goes to the class of `a ⊗ e` in the summand of the simplex `p ∘ τ`, where `e` is the point of
-`τ` over the initial vertex of `p ∘ τ`. The proof reduces to the identification of the chains of
-`E` with the chains of `B` twisted by the permutation local system
-(`IsCoveringMap.singularChainComplexPermutationIso`), which is `G`-equivariant.
+The chains of $`B` twisted by this system are the coinvariants $`(A \otimes C(E; k))_G`
+({forward}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`): the class of
+$`a \otimes \tau` goes to the class of $`a \otimes e` in the summand of the simplex $`p \circ \tau`,
+where $`e` is the point of $`\tau` over the initial vertex of $`p \circ \tau`. The proof reduces to
+the identification of the chains of $`E` with the chains of $`B` twisted by the permutation local
+system ({name}`IsCoveringMap.singularChainComplexPermutationIso`), which is $`G`-equivariant.
 
-If `E` is contractible, its singular chains are a projective resolution of the trivial
-representation (`TauCeti.singularChainsResolution`), and group homology with coefficients in `A`
-is the homology of `(A ⊗ P)_G` for any such resolution `P` (`groupHomologyIso`). Hence the
-homology of `B` with local coefficients in `A` is the group homology of `G` with coefficients in
-`A` (`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`):
+If $`E` is contractible, its singular chains are a projective resolution of the trivial
+representation ({name}`TauCeti.singularChainsResolution`), and group homology with coefficients in
+$`A` is the homology of $`(A \otimes P)_G` for any such resolution $`P` ({name}`groupHomologyIso`).
+Hence the homology of $`B` with local coefficients in $`A` is the group homology of $`G` with
+coefficients in $`A` ({forward}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`):
 
-`Hₙ(B; A) ≅ Hₙ(G, A)`.
+$`H_n(B; A) \cong H_n(G, A)`.
 
-Both identifications are natural in the coefficients: a morphism of representations `f : A ⟶ A'`
-induces a morphism of associated local systems (`IsQuotientCoveringMap.associatedLocalSystemMap`),
-and the induced map on twisted homology corresponds to Mathlib's map
-`groupHomology.map (MonoidHom.id G) f`
-(`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology_hom_naturality`).
+Both identifications are natural in the coefficients: a morphism of representations
+$`f : A \longrightarrow A'` induces a morphism of associated local systems
+({name}`IsQuotientCoveringMap.associatedLocalSystemMap`), and the induced map on twisted homology
+corresponds to Mathlib's map {name}`groupHomology.map` applied to {name}`MonoidHom.id` of $`G` and
+$`f` ({forward}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology_hom_naturality`).
 
 The identification also respects the coefficient long exact sequences. A short exact sequence
-`0 ⟶ A₁ ⟶ A₂ ⟶ A₃ ⟶ 0` of representations gives a short exact sequence of associated local
-systems (`IsQuotientCoveringMap.shortExact_associatedLocalSystem`), whose connecting map
-`Hₙ(B; A₃) ⟶ Hₘ(B; A₁)`, `m + 1 = n`, in twisted homology corresponds to Mathlib's connecting map
-`groupHomology.δ`
-(`IsQuotientCoveringMap.twistedHomologyδ_comp_twistedHomologyIsoGroupHomology_hom`).
-On chains the identification is induced by a chain map from the inhomogeneous chains of `A` to the
-twisted chains, natural in `A`, so it is a morphism between the two short exact sequences of chain
+$`0 \longrightarrow A_1 \longrightarrow A_2 \longrightarrow A_3 \longrightarrow 0` of
+representations gives a short exact sequence of associated local systems
+({name}`IsQuotientCoveringMap.shortExact_associatedLocalSystem`), whose connecting map
+$`H_n(B; A_3) \longrightarrow H_m(B; A_1)`, $`m + 1 = n`, in twisted homology corresponds to
+Mathlib's connecting map {name}`groupHomology.δ`
+({forward}`IsQuotientCoveringMap.twistedHomologyδ_comp_twistedHomologyIsoGroupHomology_hom`). On
+chains the identification is induced by a chain map from the inhomogeneous chains of $`A` to the
+twisted chains, natural in $`A`, so it is a morphism between the two short exact sequences of chain
 complexes whose connecting maps these are.
 
-For the trivial representation `k`, the local system associated to `k` is the constant local system
-`k`, and the twisted chain and homology comparisons agree with the ordinary comparisons
-`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso` and
-`IsQuotientCoveringMap.singularHomologyIsoGroupHomology`
-(`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_eq_twisted`,
-`IsQuotientCoveringMap.singularHomologyIsoGroupHomology_eq_twisted`).
+For the trivial representation $`k`, the local system associated to $`k` is the constant local
+system $`k`, and the twisted chain and homology comparisons agree with the ordinary comparisons
+{name}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso` and
+{name}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology`
+({forward}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_eq_twisted`,
+{forward}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology_eq_twisted`).
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`: the chains of `B` with
-  local coefficients in `A` are the coinvariants `(A ⊗ C(E; k))_G`.
-* `IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`: for contractible `E`, the homology of
-  `B` with local coefficients in `A` is the group homology `Hₙ(G, A)`.
+* {forward}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`: the chains of $`B`
+  with local coefficients in $`A` are the coinvariants $`(A \otimes C(E; k))_G`.
+* {forward}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`: for contractible $`E`, the
+  homology of $`B` with local coefficients in $`A` is the group homology $`H_n(G, A)`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality`,
-  `IsQuotientCoveringMap.twistedHomologyIsoGroupHomology_hom_naturality`,
-  `IsQuotientCoveringMap.twistedHomologyIsoGroupHomology_inv_naturality`: the comparisons of
-  chains and of homology are natural in the coefficients.
-* `IsQuotientCoveringMap.twistedHomologyδ_comp_twistedHomologyIsoGroupHomology_hom`,
-  `IsQuotientCoveringMap.groupHomology_δ_comp_twistedHomologyIsoGroupHomology_inv`: the comparison
-  of homology carries the coefficient connecting map of twisted homology to the connecting map of
-  group homology.
-* `IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_eq_twisted`,
-  `IsQuotientCoveringMap.singularHomologyIsoGroupHomology_eq_twisted`: for trivial coefficients `k`,
-  the twisted chain and homology comparisons agree with the ordinary comparisons.
+* {forward}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality`,
+  {forward}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology_hom_naturality`,
+  {forward}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology_inv_naturality`: the comparisons
+  of chains and of homology are natural in the coefficients.
+* {forward}`IsQuotientCoveringMap.twistedHomologyδ_comp_twistedHomologyIsoGroupHomology_hom`,
+  {forward}`IsQuotientCoveringMap.groupHomology_δ_comp_twistedHomologyIsoGroupHomology_inv`: the
+  comparison of homology carries the coefficient connecting map of twisted homology to the
+  connecting map of group homology.
+* {forward}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_eq_twisted`,
+  {forward}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology_eq_twisted`: for trivial
+  coefficients $`k`, the twisted chain and homology comparisons agree with the ordinary comparisons.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections II.4 and III.1.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -107,20 +112,22 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} {G : Type u} [Group G] [MulActi
   (hG : IsQuotientCoveringMap p G) (k : Type u) [CommRing k] {A : Rep.{u} k G}
 
 /-- The morphism of local systems from the permutation local system to the associated local
-system sending `v` to the class of `a ⊗ v`. -/
+system sending $`v` to the class of $`a \otimes v`. -/
 private def coinvariantsTensorMkLocalSystem (a : A) :
     hG.isCoveringMap.permutationLocalSystem k ⟶ hG.associatedLocalSystem k A where
   app x := ModuleCat.ofHom (Rep.coinvariantsTensorMk A ((hG.permutationRepFunctor k).obj x) a)
   naturality _ _ _ := rfl
 
-/-- The action of an element of `G` on the permutation local system, translating the sheets. -/
+/-- The action of an element of {lean}`G` on the permutation local system, translating the sheets.
+-/
 private def permutationLocalSystemSMul (g : G) :
     hG.isCoveringMap.permutationLocalSystem k ⟶ hG.isCoveringMap.permutationLocalSystem k :=
   haveI := hG.toContinuousConstSMul
   hG.isCoveringMap.permutationLocalSystemFiberMap k ⟨(g • ·), continuous_const_smul g⟩
     (funext fun _ ↦ hG.map_smul g)
 
-/-- Translating the sheets by `g` is the permutation representation of `g` on the fibre. -/
+/-- Translating the sheets by {lean}`g` is the permutation representation of {lean}`g` on the fibre.
+-/
 private lemma permutationLocalSystemSMul_app_hom (g : G) (x : FundamentalGroupoid B) :
     ((permutationLocalSystemSMul hG k g).app x).hom = hG.fiberRepresentation k x.as g := by
   let := hG.mulActionFiber x.as
@@ -130,8 +137,8 @@ private lemma permutationLocalSystemSMul_app_hom (g : G) (x : FundamentalGroupoi
         (Subtype.ext (Function.fiberMap_apply_coe _ _ _ e))))).trans
       (hG.fiberRepresentation_single k x.as g e r).symm
 
-/-- Translating the sheets by `g` and then sending `v` to the class of `g a ⊗ v` agrees with
-sending `v` to the class of `a ⊗ v`. -/
+/-- Translating the sheets by {lean}`g` and then sending $`v` to the class of $`g a \otimes v`
+agrees with sending $`v` to the class of $`a \otimes v`. -/
 private lemma permutationLocalSystemSMul_comp_coinvariantsTensorMkLocalSystem (g : G) (a : A) :
     permutationLocalSystemSMul hG k g ≫ coinvariantsTensorMkLocalSystem hG k (A.ρ g a) =
       coinvariantsTensorMkLocalSystem hG k a := by
@@ -141,14 +148,15 @@ private lemma permutationLocalSystemSMul_comp_coinvariantsTensorMkLocalSystem (g
   exact Representation.Coinvariants.mk_self_apply
     (A.ρ.tprod (hG.fiberRepresentation k x.as)) g (a ⊗ₜ[k] (v : p ⁻¹' {x.as} →₀ k))
 
-/-- The comparison of the chains of `E` with the chains of `B` twisted by the permutation local
-system, with its source written as the singular chain complex of `E`. -/
+/-- The comparison of the chains of {lean}`E` with the chains of {lean}`B` twisted by the
+permutation local system, with its source written as the singular chain complex of {lean}`E`. -/
 private def permIso :
     (singularChains k).obj E ≅
       twistedChainComplex.{u, u, u} (hG.isCoveringMap.permutationLocalSystem k) :=
   hG.isCoveringMap.singularChainComplexPermutationIso k
 
-/-- The comparison sends a simplex `τ` of `E` to its initial sheet in the summand of `p ∘ τ`. -/
+/-- The comparison sends a simplex {lean}`τ` of {lean}`E` to its initial sheet in the summand of
+$`p \circ \tau`. -/
 private lemma permIso_hom_simplexChain (n : ℕ) (τ : (TopCat.toSSet.obj E) _⦋n⦌) :
     ((permIso hG k).hom.f n).hom (simplexChain τ 1) =
       (ιTwistedChainComplex.{u, u, u} (hG.isCoveringMap.permutationLocalSystem k) n
@@ -157,9 +165,9 @@ private lemma permIso_hom_simplexChain (n : ℕ) (τ : (TopCat.toSSet.obj E) _�
   congrArg (fun f ↦ f.hom 1)
     (hG.isCoveringMap.ιChainComplex_singularChainComplexPermutationIso_hom_f k τ)
 
-/-- **The comparison of chains of a quotient cover with twisted chains of the base is
-equivariant**: translating a chain of `E` by `g` corresponds to translating the sheets of the
-permutation local system by `g`. -/
+/-- *The comparison of chains of a quotient cover with twisted chains of the base is equivariant*:
+translating a chain of {lean}`E` by {lean}`g` corresponds to translating the sheets of the
+permutation local system by {lean}`g`. -/
 private lemma permIso_hom_smul (n : ℕ) (g : G) (c : ((singularChains k).obj E).X n) :
     haveI := hG.toContinuousConstSMul
     ((permIso hG k).hom.f n).hom (singularChainsRepresentation k E G n g c) =
@@ -174,8 +182,8 @@ private lemma permIso_hom_smul (n : ℕ) (g : G) (c : ((singularChains k).obj E)
     (hG.isCoveringMap.chainComplexMap_comp_singularChainComplexPermutationIso_hom k
       ⟨(g • ·), continuous_const_smul g⟩ (funext fun _ ↦ hG.map_smul g))
 
-/-- On twisted chains, translating the sheets by `g` and then sending `v` to the class of
-`g a ⊗ v` agrees with sending `v` to the class of `a ⊗ v`. -/
+/-- On twisted chains, translating the sheets by {lean}`g` and then sending $`v` to the class of
+$`g a \otimes v` agrees with sending $`v` to the class of $`a \otimes v`. -/
 private lemma twistedChainComplexCoefficientMap_permutationLocalSystemSMul_coinvariantsTensorMk
     (n : ℕ) (g : G) (a : A)
     (x : (twistedChainComplex.{u, u, u} (hG.isCoveringMap.permutationLocalSystem k)).X n) :
@@ -190,8 +198,9 @@ private lemma twistedChainComplexCoefficientMap_permutationLocalSystemSMul_coinv
   rw [twistedChainComplexCoefficientMap_comp] at h
   exact congrArg (fun f ↦ (f.f n).hom x) h
 
-/-- The linear map `A ⟶ Cₙ(B; L_A)` attached to a simplex `τ` of `E`: `a` goes to the class of
-`a ⊗ e` in the summand of `p ∘ τ`, where `e` is the initial sheet of `τ`. -/
+/-- The linear map $`A \longrightarrow C_n(B; L_A)` attached to a simplex {lean}`τ` of {lean}`E`:
+$`a` goes to the class of $`a \otimes e` in the summand of $`p \circ \tau`, where $`e` is the
+initial sheet of {lean}`τ`. -/
 private def simplexToTwisted (n : ℕ) (τ : (TopCat.toSSet.obj E) _⦋n⦌) :
     A →ₗ[k] (twistedChainComplex.{u, u, u} (hG.associatedLocalSystem k A)).X n :=
   (ιTwistedChainComplex.{u, u, u} (hG.associatedLocalSystem k A) n
@@ -200,15 +209,15 @@ private def simplexToTwisted (n : ℕ) (τ : (TopCat.toSSet.obj E) _⦋n⦌) :
       (initialVertex ((TopCat.toSSet.map p).app _ τ)))).flip
       ((hG.isCoveringMap.permutationLocalSystemSingle k _ (initialSheet τ)).hom 1)
 
-/-- The bilinear map `A × Cₙ(E) ⟶ Cₙ(B; L_A)` underlying the comparison. -/
+/-- The bilinear map $`A \times C_n(E) \longrightarrow C_n(B; L_A)` underlying the comparison. -/
 private def tensorToTwisted (n : ℕ) :
     A →ₗ[k] ((singularChains k).obj E).X n →ₗ[k]
       (twistedChainComplex.{u, u, u} (hG.associatedLocalSystem k A)).X n :=
   (chainsDesc (simplexToTwisted hG k n)).flip
 
 /-- The bilinear map underlying the comparison is the map on twisted chains induced by
-`v ↦ ⟦a ⊗ v⟧`, after identifying the chains of `E` with chains of `B` twisted by the permutation
-local system. -/
+$`v \mapsto [a \otimes v]`, after identifying the chains of {lean}`E` with chains of {lean}`B`
+twisted by the permutation local system. -/
 private lemma tensorToTwisted_apply (n : ℕ) (a : A) (c : ((singularChains k).obj E).X n) :
     tensorToTwisted hG k n a c =
       ((twistedChainComplexCoefficientMap.{u, u, u} (coinvariantsTensorMkLocalSystem hG k a)).f
@@ -220,7 +229,7 @@ private lemma tensorToTwisted_apply (n : ℕ) (a : A) (c : ((singularChains k).o
   rw [LinearMap.comp_apply, permIso_hom_simplexChain, twistedChainComplexCoefficientMap_f_ι_apply]
   exact LinearMap.congr_fun (chainsDesc_simplexChain_one (simplexToTwisted hG k n) τ) a
 
-/-- The comparison map `(A ⊗ Cₙ(E))_G ⟶ Cₙ(B; L_A)` in degree `n`. -/
+/-- The comparison map $`(A \otimes C_n(E))_G \longrightarrow C_n(B; L_A)` in degree {lean}`n`. -/
 private def coinvariantsTensorToTwistedX (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     ((Rep.coinvariantsTensor k G).obj A).obj (Rep.of (singularChainsRepresentation k E G n)) ⟶
@@ -235,9 +244,9 @@ private def coinvariantsTensorToTwistedX (n : ℕ) :
       rw [tensorToTwisted_apply, tensorToTwisted_apply, permIso_hom_smul,
         twistedChainComplexCoefficientMap_permutationLocalSystemSMul_coinvariantsTensorMk]
 
-/-- The inverse comparison on the summand of a simplex `σ` of `B` comes from the map of
-representations `k[p⁻¹ x] ⟶ Cₙ(E)` sending a sheet `e` over the initial vertex `x` of `σ` to the
-lift of `σ` through `e`. -/
+/-- The inverse comparison on the summand of a simplex {lean}`σ` of {lean}`B` comes from the map of
+representations $`k[p^{-1} x] \longrightarrow C_n(E)` sending a sheet $`e` over the initial vertex
+$`x` of {lean}`σ` to the lift of {lean}`σ` through $`e`. -/
 private def liftRepHom (n : ℕ) (σ : (TopCat.toSSet.obj B) _⦋n⦌) :
     haveI := hG.toContinuousConstSMul
     (hG.permutationRepFunctor k).obj (initialVertex σ) ⟶
@@ -258,7 +267,8 @@ private def liftRepHom (n : ℕ) (σ : (TopCat.toSSet.obj B) _⦋n⦌) :
         exact (congrArg ((permIso hG k).inv.f n).hom h.symm).trans
           (ModuleCat.inv_hom_apply (HomologicalComplex.Hom.isoApp (permIso hG k) n) _) }
 
-/-- The inverse comparison map `Cₙ(B; L_A) ⟶ (A ⊗ Cₙ(E))_G` in degree `n`. -/
+/-- The inverse comparison map $`C_n(B; L_A) \longrightarrow (A \otimes C_n(E))_G` in degree
+{lean}`n`. -/
 private def twistedToCoinvariantsTensorX (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     (twistedChainComplex.{u, u, u} (hG.associatedLocalSystem k A)).X n ⟶
@@ -303,7 +313,7 @@ private lemma twistedToCoinvariantsTensorX_coefficientMap (n : ℕ) (a : A)
       v)).trans
       (twistedToCoinvariantsTensorX_ι_mk hG k n σ a v)
 
-/-- The degreewise isomorphism `(A ⊗ Cₙ(E))_G ≅ Cₙ(B; L_A)`. -/
+/-- The degreewise isomorphism $`(A \otimes C_n(E))_G \cong C_n(B; L_A)`. -/
 private def coinvariantsTensorIsoTwistedX (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     ((Rep.coinvariantsTensor k G).obj A).obj (Rep.of (singularChainsRepresentation k E G n)) ≅
@@ -327,12 +337,13 @@ private def coinvariantsTensorIsoTwistedX (n : ℕ) :
                 (coinvariantsTensorMkLocalSystem hG k a) n σ v)))) }
 
 variable (A) in
-/-- **Twisted chains of the base of a quotient cover are coinvariant chains of the total space**:
-for the quotient covering map `p : E ⟶ B` of an action of `G` and a representation `A` of `G`,
-the chain complex `(A ⊗ C(E; k))_G` is isomorphic to the chain complex of `B` with local
-coefficients in the associated local system. The class of `a ⊗ τ` goes to the class of `a ⊗ e`
-in the summand of `p ∘ τ`, where `e` is the point of `τ` over the initial vertex of `p ∘ τ`
-(`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk`). -/
+/-- *Twisted chains of the base of a quotient cover are coinvariant chains of the total space*: for
+the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` and a representation
+{lean}`A` of {lean}`G`, the chain complex $`(A \otimes C(E; k))_G` is isomorphic to the chain
+complex of {lean}`B` with local coefficients in the associated local system. The class of
+$`a \otimes \tau` goes to the class of $`a \otimes e` in the summand of $`p \circ \tau`, where $`e`
+is the point of $`\tau` over the initial vertex of $`p \circ \tau`
+({forward}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk`). -/
 def coinvariantsTensorSingularChainsRepIsoTwisted :
     haveI := hG.toContinuousConstSMul
     (singularChainsRep k E G).coinvariantsTensorObj A ≅
@@ -355,8 +366,8 @@ def coinvariantsTensorSingularChainsRepIsoTwisted :
             (congrArg (tensorToTwisted hG k j a)
               (singularChainsRepDifferential_hom_apply k E G j c).symm))))
 
-/-- The comparison sends the class of `a ⊗ τ` to the class of `a ⊗ e` in the summand of `p ∘ τ`,
-where `e` is the initial sheet of `τ`. -/
+/-- The comparison sends the class of $`a \otimes \tau` to the class of $`a \otimes e` in the
+summand of $`p \circ \tau`, where $`e` is the initial sheet of {lean}`τ`. -/
 theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk (n : ℕ) (a : A)
     (τ : (TopCat.toSSet.obj E) _⦋n⦌) :
     haveI := hG.toContinuousConstSMul
@@ -376,11 +387,12 @@ theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk (n : ℕ) (a : A)
       (hG.isCoveringMap.permutationLocalSystemSingle_hom_apply k _ (initialSheet τ) 1))
 
 variable (A) in
-/-- **The homology of the base of a contractible free cover with local coefficients is group
-homology**: for the quotient covering map `p : E ⟶ B` of an action of `G` with contractible total
-space and a representation `A` of `G`, the homology of `B` with coefficients in the local system
-associated to `A` is Mathlib's group homology `Hₙ(G, A)`. The singular chains of `E` form a free
-resolution of `k` over `k[G]`, and the coinvariants `(A ⊗ C(E; k))_G` are the twisted chains. -/
+/-- *The homology of the base of a contractible free cover with local coefficients is group
+homology*: for the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with
+contractible total space and a representation {lean}`A` of {lean}`G`, the homology of {lean}`B` with
+coefficients in the local system associated to {lean}`A` is Mathlib's group homology $`H_n(G, A)`.
+The singular chains of {lean}`E` form a free resolution of {lean}`k` over $`k[G]`, and the
+coinvariants $`(A \otimes C(E; k))_G` are the twisted chains. -/
 def twistedHomologyIsoGroupHomology [ContractibleSpace E] (n : ℕ) :
     twistedHomology.{u, u, u} (hG.associatedLocalSystem k A) n ≅ groupHomology A n :=
   haveI := hG.toContinuousConstSMul
@@ -403,10 +415,11 @@ theorem twistedHomologyIsoGroupHomology_hom_eq [ContractibleSpace E] (n : ℕ) :
 
 variable {A' : Rep.{u} k G}
 
-/-- **The comparison of twisted chains with coinvariant chains is natural in the coefficients**:
-for a morphism of representations `f : A ⟶ A'`, the map `(A ⊗ C(E; k))_G ⟶ (A' ⊗ C(E; k))_G`
-induced by `f` corresponds to the map of twisted chains induced by the morphism of associated
-local systems `IsQuotientCoveringMap.associatedLocalSystemMap`. -/
+/-- *The comparison of twisted chains with coinvariant chains is natural in the coefficients*: for a
+morphism of representations $`f : A \longrightarrow A'`, the map
+$`(A \otimes C(E; k))_G \longrightarrow (A' \otimes C(E; k))_G` induced by {lean}`f` corresponds to
+the map of twisted chains induced by the morphism of associated local systems
+{name}`IsQuotientCoveringMap.associatedLocalSystemMap`. -/
 @[reassoc]
 theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality (f : A ⟶ A') :
     haveI := hG.toContinuousConstSMul
@@ -427,11 +440,13 @@ theorem coinvariantsTensorSingularChainsRepIsoTwisted_hom_naturality (f : A ⟶ 
         (hG.associatedLocalSystemMap k f)).f n).hom
         (hG.coinvariantsTensorSingularChainsRepIsoTwisted_hom_f_mk k n a τ).symm)))
 
-/-- **The identification of twisted homology with group homology is natural in the
-coefficients**: for the quotient covering map `p : E ⟶ B` of an action of `G` with contractible
-total space and a morphism of representations `f : A ⟶ A'`, the identifications
-`Hₙ(B; A) ≅ Hₙ(G, A)` and `Hₙ(B; A') ≅ Hₙ(G, A')` carry the map on twisted homology induced by
-the morphism of associated local systems to Mathlib's map `groupHomology.map (MonoidHom.id G) f`. -/
+/-- *The identification of twisted homology with group homology is natural in the coefficients*: for
+the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with contractible
+total space and a morphism of representations $`f : A \longrightarrow A'`, the identifications
+$`H_n(B; A) \cong H_n(G, A)` and $`H_n(B; A') \cong H_n(G, A')` carry the map on twisted homology
+induced by the morphism of associated local systems to Mathlib's map
+{lean}`groupHomology.map (MonoidHom.id G) f`.
+-/
 @[reassoc]
 theorem twistedHomologyIsoGroupHomology_hom_naturality [ContractibleSpace E] (f : A ⟶ A')
     (n : ℕ) :
@@ -479,9 +494,10 @@ section LongExactSequence
 
 variable [ContractibleSpace E]
 
-/-- A comparison map from the bar resolution to the singular chains of `E`. It is stated between
-`Rep.barComplex` and `singularChainsRep` rather than the complexes of the two resolutions, which
-agree with them only up to unfolding, so that composites with it can be rewritten. -/
+/-- A comparison map from the bar resolution to the singular chains of {lean}`E`. It is stated
+between {name}`Rep.barComplex` and {name}`singularChainsRep` rather than the complexes of the two
+resolutions, which agree with them only up to unfolding, so that composites with it can be
+rewritten. -/
 private def barToSingularChains :
     haveI := hG.toContinuousConstSMul
     haveI := hG.isCancelSMul
@@ -491,11 +507,12 @@ private def barToSingularChains :
   ProjectiveResolution.lift (𝟙 _) (Rep.barResolution k G) (singularChainsResolution k E G)
 
 variable (A) in
-/-- The chain map from the inhomogeneous chains of `A` to the chains of `B` twisted by the
-associated local system inducing `(twistedHomologyIsoGroupHomology k A n).inv`: the identification
-of the inhomogeneous chains with `(A ⊗ bar)_G`, followed by a comparison map from the bar
-resolution to the singular chains of `E`, and the identification of `(A ⊗ C(E; k))_G` with the
-twisted chains. -/
+/-- The chain map from the inhomogeneous chains of {lean}`A` to the chains of {lean}`B` twisted by
+the associated local system inducing the maps
+{lean}`fun n : ℕ => (hG.twistedHomologyIsoGroupHomology k A n).inv`: the identification of the
+inhomogeneous chains with $`(A \otimes \operatorname{bar})_G`, followed by a comparison map from the
+bar resolution to the singular chains of {lean}`E`, and the identification of
+$`(A \otimes C(E; k))_G` with the twisted chains. -/
 private def chainsToTwisted :
     groupHomology.inhomogeneousChains A ⟶
       twistedChainComplex.{u, u, u} (hG.associatedLocalSystem k A) :=
@@ -537,11 +554,12 @@ private lemma chainsToTwisted_naturality (f : A ⟶ A') :
 
 variable {X : ShortComplex (Rep.{u} k G)} (hX : X.ShortExact)
 
-/-- **The identification of twisted homology with group homology respects the long exact
-sequences**, inverse form: for a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations,
-the inverses of the identifications `Hₙ(B; Xᵢ) ≅ Hₙ(G, Xᵢ)` carry Mathlib's connecting map
-`groupHomology.δ` to the coefficient connecting map of twisted homology for the short exact
-sequence of associated local systems. -/
+/-- *The identification of twisted homology with group homology respects the long exact sequences*,
+inverse form: for a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations, the inverses of the identifications $`H_n(B; X_i) \cong H_n(G, X_i)` carry
+Mathlib's connecting map {name}`groupHomology.δ` to the coefficient connecting map of twisted
+homology for the short exact sequence of associated local systems. -/
 @[reassoc]
 theorem groupHomology_δ_comp_twistedHomologyIsoGroupHomology_inv (n m : ℕ) (h : m + 1 = n) :
     groupHomology.δ hX n m h ≫ (hG.twistedHomologyIsoGroupHomology k X.X₁ m).inv =
@@ -570,12 +588,13 @@ theorem groupHomology_δ_comp_twistedHomologyIsoGroupHomology_inv (n m : ℕ) (h
     (groupHomology.map_chainsFunctor_shortExact hX)
     ((hG.shortExact_associatedLocalSystem k hX).map_of_exact _) n m h
 
-/-- **The identification of twisted homology with group homology respects the long exact
-sequences**: for the quotient covering map `p : E ⟶ B` of an action of `G` with contractible total
-space and a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations, the identifications
-`Hₙ(B; Xᵢ) ≅ Hₙ(G, Xᵢ)` carry the coefficient connecting map `Hₙ(B; X₃) ⟶ Hₘ(B; X₁)`, `m + 1 = n`,
-of the short exact sequence of associated local systems to Mathlib's connecting map
-`groupHomology.δ`. -/
+/-- *The identification of twisted homology with group homology respects the long exact sequences*:
+for the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with contractible
+total space and a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations, the identifications $`H_n(B; X_i) \cong H_n(G, X_i)` carry the coefficient
+connecting map $`H_n(B; X_3) \longrightarrow H_m(B; X_1)`, $`m + 1 = n`, of the short exact sequence
+of associated local systems to Mathlib's connecting map {name}`groupHomology.δ`. -/
 @[reassoc]
 theorem twistedHomologyδ_comp_twistedHomologyIsoGroupHomology_hom (n m : ℕ) (h : m + 1 = n) :
     (hG.shortExact_associatedLocalSystem k hX).twistedHomologyδ n m h ≫
@@ -586,11 +605,11 @@ theorem twistedHomologyδ_comp_twistedHomologyIsoGroupHomology_hom (n m : ℕ) (
 
 end LongExactSequence
 
-/-- **The two chain comparisons for a quotient cover agree for trivial coefficients `k`.**
-Under the identification of the local system associated to the trivial representation `k` with
-the constant local system `k` and of twisted chains for the constant system with ordinary
-singular chains, `IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted` agrees
-with `IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso`. -/
+/-- *The two chain comparisons for a quotient cover agree for trivial coefficients {lean}`k`.*
+Under the identification of the local system associated to the trivial representation {lean}`k` with
+the constant local system {lean}`k` and of twisted chains for the constant system with ordinary
+singular chains, {name}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted` agrees
+with {name}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso`. -/
 theorem singularChainsRepCoinvariantsTensorIso_hom_eq_twisted :
     haveI := hG.toContinuousConstSMul
     (hG.singularChainsRepCoinvariantsTensorIso k).hom =
@@ -641,12 +660,12 @@ theorem singularChainsRepCoinvariantsTensorIso_hom_eq_twisted :
   -- `simplexChain σ a` unfolds via `SSet.ιChainComplex` to `(Sigma.ι _ σ).hom a`.
   rfl
 
-/-- **The two group-homology comparisons for a contractible quotient cover agree for trivial
-coefficients `k`.** The ordinary comparison
-`IsQuotientCoveringMap.singularHomologyIsoGroupHomology` equals the composite of the
-constant-system comparison `twistedHomologyConstantIso`, the identification of the local system
-of the trivial representation with the constant system, and
-`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`. -/
+/-- *The two group-homology comparisons for a contractible quotient cover agree for trivial
+coefficients {lean}`k`.* The ordinary comparison
+{name}`IsQuotientCoveringMap.singularHomologyIsoGroupHomology` equals the composite of the
+constant-system comparison {name}`twistedHomologyConstantIso`, the identification of the local
+system of the trivial representation with the constant system, and
+{name}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`. -/
 theorem singularHomologyIsoGroupHomology_eq_twisted [ContractibleSpace E] (n : ℕ) :
     hG.singularHomologyIsoGroupHomology k n =
       (twistedHomologyConstantIso.{u, u, u} B (ModuleCat.of k k) n).symm ≪≫

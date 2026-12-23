@@ -9,69 +9,79 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import TauCeti.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Topology.MetricSpace.Contracting
 import TauCeti.Analysis.Analytic.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic compressions of the height coordinate
 
-On a cylinder `E × ℝ`, with base point `u` and height `t`, Łojasiewicz straightens an ordered
-family of graphs by an analytic automorphism `g = g₂ ∘ g₁` which first rescales the base
-coordinate by a positive analytic function of the height, and then compresses the height of the
-point `(u, t)` according to the size of `t` relative to `√(1 + ‖u‖²)`. This file constructs both
-automorphisms and shows that they and their inverses are analytic. The height compression uses
-the inverse `β` of the normalized hyperbolic sine `t ↦ sinh t / sinh 1`, which is
-`TauCeti.normalizedArsinh` from `TauCeti/Analysis/SpecialFunctions/Arsinh.lean`.
+On a cylinder $`E \times \mathbb{R}`, with base point $`u` and height $`t`, Łojasiewicz straightens
+an ordered family of graphs by an analytic automorphism $`g = g_2 \circ g_1` which first rescales
+the base coordinate by a positive analytic function of the height, and then compresses the height of
+the point $`(u, t)` according to the size of $`t` relative to `√(1 + ‖u‖²)`. This file constructs
+both automorphisms and shows that they and their inverses are analytic. The height compression uses
+the inverse $`\beta` of the normalized hyperbolic sine `t ↦ sinh t / sinh 1`, which is
+{name}`TauCeti.normalizedArsinh` from {module}`TauCeti.Analysis.SpecialFunctions.Arsinh`.
 
-* `TauCeti.baseScaling h hh`: the automorphism `g₁ (u, t) = (h t • u, t)` of `E × 𝕜`, for a
-  nowhere-vanishing `h : 𝕜 → 𝕜`. It is analytic, with analytic inverse, wherever `h` is.
+* `TauCeti.baseScaling h hh`: the automorphism $`g_1 (u, t) = (h t \cdot u, t)` of
+  $`E \times \mathbb{k}`, for a nowhere-vanishing $`h : \mathbb{k} \to \mathbb{k}`. It is analytic,
+  with analytic inverse, wherever $`h` is.
 * `TauCeti.heightCompression E`: the automorphism `g₂ (u, t) = (u, β (t / √(1 + ‖u‖²)))` of
-  `E × ℝ`. It is increasing on every vertical line and sends `(u, t)` into the strip `|s| < 1`
-  exactly when `t² < 1 + ‖u‖²` (`TauCeti.abs_heightCompression_snd_lt_one_iff`), and to a height
-  at least (at most) `s` exactly when `t` is at least (at most) `√(1 + ‖u‖²) * (sinh s / sinh 1)`
-  (`TauCeti.le_heightCompression_snd_iff`, `TauCeti.heightCompression_snd_le_iff`). When `E` is a
-  real inner product space, it is analytic with analytic inverse.
-* `TauCeti.mapsTo_heightCompression_comp_baseScaling`: if `√(t² - 1) < |h t| * γ t` whenever
-  `|t| ≥ 1`, then `g₂ ∘ g₁` maps every point `(u, t)` with `γ t ≤ ‖u‖` into the strip `|s| < 1`.
-  This is how the composite pushes the complement of a neighbourhood of the vertical axis, which
-  contains the tube `‖u‖ ≤ γ t`, into a bounded strip.
+  $`E \times \mathbb{R}`. It is increasing on every vertical line and sends $`(u, t)` into the strip
+  $`|s| < 1` exactly when `t² < 1 + ‖u‖²` ({forward}`TauCeti.abs_heightCompression_snd_lt_one_iff`),
+  and to a height at least (at most) $`s` exactly when $`t` is at least (at most)
+  `√(1 + ‖u‖²) * (sinh s / sinh 1)` ({forward}`TauCeti.le_heightCompression_snd_iff`,
+  {forward}`TauCeti.heightCompression_snd_le_iff`). When $`E` is a real inner product space, it is
+  analytic with analytic inverse.
+* {forward}`TauCeti.mapsTo_heightCompression_comp_baseScaling`: if `√(t² - 1) < |h t| * γ t`
+  whenever $`|t| \ge 1`, then $`g_2 \circ g_1` maps every point $`(u, t)` with $`\gamma t \le \|u\|`
+  into the strip $`|s| < 1`. This is how the composite pushes the complement of a neighbourhood of
+  the vertical axis, which contains the tube $`\|u\| \le \gamma t`, into a bounded strip.
 
 The second group of results controls the slopes of graphs under these automorphisms. Say that a
-set has *Lipschitz constant* `A` if any two of its points satisfy
-`dist p.2 q.2 ≤ A * dist p.1 q.1`, so that the set is the graph of an `A`-Lipschitz function over
+set has _Lipschitz constant_ $`A` if any two of its points satisfy
+`dist p.2 q.2 ≤ A * dist p.1 q.1`, so that the set is the graph of an $`A`-Lipschitz function over
 its projection to the base.
 
-* `TauCeti.dist_snd_le_mul_dist_fst_of_mem_image_baseScaling`: let a set have base points of norm
-  at most `a`, heights in `D` and Lipschitz constant `k`, and let `h` be `L`-Lipschitz on `D` with
-  `c ≤ ‖h‖` there. If `L * a * k < c`, its image under `g₁` has Lipschitz constant
-  `k / (c - L * a * k)`. This rests on the distance estimate
-  `TauCeti.mul_dist_fst_le_dist_baseScaling_fst`.
-* `TauCeti.closedBall_subset_fst_image_baseScaling_image_graphOn`: under the same hypotheses, the
-  image under `g₁` of the graph of a `k`-Lipschitz function over `closedBall 0 a` lies over the
-  whole ball `closedBall 0 (a * c)`.
-* `TauCeti.dist_heightCompression_snd_le`: compressed heights differ by at most
-  `2 * dist p.2 q.2 + dist p.1 q.1`, so `g₂` turns Lipschitz constant `A` into `2 * A + 1`
-  (`TauCeti.dist_snd_le_mul_dist_fst_of_mem_image_heightCompression`).
-* `TauCeti.dist_snd_le_three_mul_dist_fst_of_mem_image_heightCompression_comp_baseScaling`: if
-  `2 * k ≤ |h|` on `D` and `L * a ≤ 1`, then `g₁` produces Lipschitz constant at most `1` and
-  `g₂ ∘ g₁` produces Lipschitz constant at most `3`, a bound independent of the graph.
-* `TauCeti.isBounded_image_heightCompression_comp_baseScaling`: `g₂ ∘ g₁` maps a set of points with
-  bounded base points and heights in a compact set, on which `h` is continuous, to a bounded set.
+* {forward}`TauCeti.dist_snd_le_mul_dist_fst_of_mem_image_baseScaling`: let a set have base points
+  of norm at most $`a`, heights in $`D` and Lipschitz constant $`k`, and let $`h` be $`L`-Lipschitz
+  on $`D` with $`c \le \|h\|` there. If $`L \cdot a \cdot k < c`, its image under $`g_1` has
+  Lipschitz constant $`k / (c - L \cdot a \cdot k)`. This rests on the distance estimate
+  {forward}`TauCeti.mul_dist_fst_le_dist_baseScaling_fst`.
+* {forward}`TauCeti.closedBall_subset_fst_image_baseScaling_image_graphOn`: under the same
+  hypotheses, the image under $`g_1` of the graph of a $`k`-Lipschitz function over
+  $`\operatorname{closedBall}(0, a)` lies over the whole ball
+  $`\operatorname{closedBall}(0, a \cdot c)`.
+* {forward}`TauCeti.dist_heightCompression_snd_le`: compressed heights differ by at most
+  `2 * dist p.2 q.2 + dist p.1 q.1`, so $`g_2` turns Lipschitz constant $`A` into $`2 \cdot A + 1`
+  ({forward}`TauCeti.dist_snd_le_mul_dist_fst_of_mem_image_heightCompression`).
+* {forward}`TauCeti.dist_snd_le_three_mul_dist_fst_of_mem_image_heightCompression_comp_baseScaling`:
+  if $`2 \cdot k \le |h|` on $`D` and $`L \cdot a \le 1`, then $`g_1` produces Lipschitz constant at
+  most $`1` and $`g_2 \circ g_1` produces Lipschitz constant at most $`3`, a bound independent of
+  the graph.
+* {forward}`TauCeti.isBounded_image_heightCompression_comp_baseScaling`: $`g_2 \circ g_1` maps a set
+  of points with bounded base points and heights in a compact set, on which $`h` is continuous, to a
+  bounded set.
 
-The scaling function `h` itself is chosen analytic and positive, with
-`√(t² - 1) < h t * γ t` for every `t` and, on each height interval `D` of a locally finite family
-of disjoint compact intervals, a prescribed strict lower bound and a prescribed Lipschitz constant
-(`TauCeti.exists_analyticOnNhd_sqrt_sq_sub_one_lt_mul`). Here `γ` is any function locally bounded
-below by positive constants. These are the hypotheses on `h` of the results above.
+The scaling function $`h` itself is chosen analytic and positive, with
+$`\sqrt{t^2 - 1} < h(t) \cdot \gamma(t)` for every $`t` and, on each height interval $`D` of a
+locally finite family of disjoint compact intervals, a prescribed strict lower bound and a
+prescribed Lipschitz constant ({forward}`TauCeti.exists_analyticOnNhd_sqrt_sq_sub_one_lt_mul`). Here
+$`\gamma` is any function locally bounded below by positive constants. These are the hypotheses on
+$`h` of the results above.
 
-Since `g₂` does not move base points, the projection of the image of a graph under `g₂ ∘ g₁` is
-the projection of its image under `g₁`. In Łojasiewicz's lemma the graphs are pieces of a
-locally finite family, with constants `k`, `a` and height intervals `D` depending on the piece:
-the last result gives the uniform Lipschitz bound for the straightened family, and the ball
-covering result shows that the projections of its members contain balls of radius `a * c`. The
-lemma itself is assembled from these results in `TauCeti.Analysis.Analytic.GraphStraightening`.
+Since $`g_2` does not move base points, the projection of the image of a graph under
+$`g_2 \circ g_1` is the projection of its image under $`g_1`. In Łojasiewicz's lemma the graphs are
+pieces of a locally finite family, with constants $`k`, $`a` and height intervals $`D` depending on
+the piece: the last result gives the uniform Lipschitz bound for the straightened family, and the
+ball covering result shows that the projections of its members contain balls of radius $`a \cdot c`.
+The lemma itself is assembled from these results in
+{module -checked}`TauCeti.Analysis.Analytic.GraphStraightening`.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §2, Lemma 10.
 -/
 
@@ -89,8 +99,9 @@ section baseScaling
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {h : 𝕜 → 𝕜} (hh : ∀ t, h t ≠ 0)
 
-/-- For a nowhere-vanishing function `h` of the height, the automorphism `(u, t) ↦ (h t • u, t)`
-of the cylinder `E × 𝕜`, rescaling each horizontal slice by the factor `h t`. -/
+/-- For a nowhere-vanishing function {lean}`h` of the height, the automorphism
+$`(u, t) \mapsto (h t \cdot u, t)` of the cylinder $`E \times \mathbb{k}`, rescaling each horizontal
+slice by the factor `h t`. -/
 def baseScaling : E × 𝕜 ≃ E × 𝕜 :=
   Equiv.prodCongrLeft fun t ↦ (LinearEquiv.smulOfNeZero 𝕜 E (h t) (hh t)).toEquiv
 
@@ -105,8 +116,8 @@ theorem baseScaling_symm_apply (p : E × 𝕜) :
 
 variable {hh}
 
-/-- The base scaling `(u, t) ↦ (h t • u, t)` is analytic at every point `(u, t)` at whose
-height `t` the scaling function `h` is analytic. -/
+/-- The base scaling $`(u, t) \mapsto (h t \cdot u, t)` is analytic at every point $`(u, t)` at
+whose height $`t` the scaling function {lean}`h` is analytic. -/
 @[fun_prop]
 theorem analyticAt_baseScaling {p : E × 𝕜} (hp : AnalyticAt 𝕜 h p.2) :
     AnalyticAt 𝕜 (baseScaling hh) p := by
@@ -114,8 +125,8 @@ theorem analyticAt_baseScaling {p : E × 𝕜} (hp : AnalyticAt 𝕜 h p.2) :
   have : AnalyticAt 𝕜 (fun q : E × 𝕜 ↦ h q.2) p := hp.comp analyticAt_snd
   exact (this.smul analyticAt_fst).prod analyticAt_snd
 
-/-- The inverse `(u, t) ↦ ((h t)⁻¹ • u, t)` of the base scaling is analytic at every point
-`(u, t)` at whose height `t` the scaling function `h` is analytic. -/
+/-- The inverse $`(u, t) \mapsto ((h t)^{-1} \cdot u, t)` of the base scaling is analytic at every
+point $`(u, t)` at whose height $`t` the scaling function {lean}`h` is analytic. -/
 @[fun_prop]
 theorem analyticAt_baseScaling_symm {p : E × 𝕜} (hp : AnalyticAt 𝕜 h p.2) :
     AnalyticAt 𝕜 (baseScaling hh).symm p := by
@@ -123,10 +134,12 @@ theorem analyticAt_baseScaling_symm {p : E × 𝕜} (hp : AnalyticAt 𝕜 h p.2)
   have : AnalyticAt 𝕜 (fun q : E × 𝕜 ↦ (h q.2)⁻¹) p := (hp.comp analyticAt_snd).inv (hh p.2)
   exact (this.smul analyticAt_fst).prod analyticAt_snd
 
-/-- **Base scaling of Lipschitz graphs.** Let `p = (u, t)` and `q = (u', t')` be points with
-`‖u'‖ ≤ a` whose heights satisfy `dist t t' ≤ k * dist u u'`, and suppose that `c ≤ ‖h t‖` and
-`dist (h t) (h t') ≤ L * dist t t'`. Then rescaling the base by `h` maps `u` and `u'` to points at
-distance at least `(c - L * a * k) * dist u u'`. -/
+/-- *Base scaling of Lipschitz graphs.* Let $`p = (u, t)` and $`q = (u', t')` be points with
+$`\|u'\| \le a` whose heights satisfy
+$`\operatorname{dist}(t, t') \le k \cdot \operatorname{dist}(u, u')`, and suppose that
+$`c \le \|h t\|` and $`\operatorname{dist}(h(t), h(t')) \le L \cdot \operatorname{dist}(t, t')`.
+Then rescaling the base by {lean}`h` maps $`u` and $`u'` to points at distance at least
+$`(c - L \cdot a \cdot k) \cdot \operatorname{dist}(u, u')`. -/
 theorem mul_dist_fst_le_dist_baseScaling_fst {p q : E × 𝕜} {a c : ℝ} {k L : ℝ≥0}
     (hq : ‖q.1‖ ≤ a) (hc : c ≤ ‖h p.2‖) (hL : dist (h p.2) (h q.2) ≤ L * dist p.2 q.2)
     (hk : dist p.2 q.2 ≤ k * dist p.1 q.1) :
@@ -145,10 +158,12 @@ theorem mul_dist_fst_le_dist_baseScaling_fst {p q : E × 𝕜} {a c : ℝ} {k L 
       _ = L * a * k * ‖p.1 - q.1‖ := by ring
   nlinarith [mul_le_mul_of_nonneg_right hc (norm_nonneg (p.1 - q.1))]
 
-/-- **Base scaling of Lipschitz graphs.** Let `s ⊆ E × 𝕜` consist of points with base points of norm
-at most `a` and heights in `D`, whose heights satisfy `dist p.2 q.2 ≤ k * dist p.1 q.1`. If `h` is
-`L`-Lipschitz on `D`, with `c ≤ ‖h t‖` for `t ∈ D`, and `L * a * k < c`, then the points of
-`baseScaling hh '' s` satisfy the same inequality with the constant `k / (c - L * a * k)`. -/
+/-- *Base scaling of Lipschitz graphs.* Let $`s \subseteq E \times \mathbb{k}` consist of points
+with base points of norm at most {lean}`a` and heights in {lean}`D`, whose heights satisfy
+{lean}`dist p.2 q.2 ≤ k * dist p.1 q.1`. If {lean}`h` is {lean}`L`-Lipschitz on {lean}`D`, with
+$`c \le \|h t\|` for $`t \in D`, and $`L \cdot a \cdot k < c`, then the points of
+{lean}`baseScaling hh '' s` satisfy the same inequality with the constant
+$`k / (c - L \cdot a \cdot k)`. -/
 theorem dist_snd_le_mul_dist_fst_of_mem_image_baseScaling {s : Set (E × 𝕜)} {D : Set 𝕜}
     {a c : ℝ} {k L : ℝ≥0} (hsa : ∀ p ∈ s, ‖p.1‖ ≤ a) (hsD : ∀ p ∈ s, p.2 ∈ D)
     (hk : ∀ p ∈ s, ∀ q ∈ s, dist p.2 q.2 ≤ k * dist p.1 q.1) (hL : LipschitzOnWith L h D)
@@ -167,13 +182,16 @@ theorem dist_snd_le_mul_dist_fst_of_mem_image_baseScaling {s : Set (E × 𝕜)} 
     _ ≤ k * dist (baseScaling hh p).1 (baseScaling hh q).1 := mul_le_mul_of_nonneg_left key
         k.val_nonneg
 
-/-- **The rescaled graph lies over a large ball.** Let `φ : E → 𝕜` be `k`-Lipschitz on
-`closedBall 0 a`, with values in `D` there. If `h` is `L`-Lipschitz on `D`, with `c ≤ ‖h t‖` for
-`t ∈ D` and some `c > 0`, and `L * a * k < c`, then the image of the graph of `φ` over
-`closedBall 0 a` under the base scaling lies over every point of `closedBall 0 (a * c)`.
+/-- *The rescaled graph lies over a large ball.* Let $`\varphi : E \to \mathbb{k}` be
+{lean}`k`-Lipschitz on {forward_lean}`closedBall 0 a`, with values in {lean}`D` there. If {lean}`h`
+is {lean}`L`-Lipschitz on {lean}`D`, with $`c \le \|h t\|` for $`t \in D` and some $`c > 0`, and
+$`L \cdot a \cdot k < c`, then the image of the graph of {lean}`φ` over
+{forward_lean}`closedBall 0 a` under the base scaling lies over every point of
+{forward_lean}`closedBall 0 (a * c)`.
 
-A point `u` lies over `w` exactly when it is a fixed point of `u ↦ (h (φ u))⁻¹ • w`, which maps
-`closedBall 0 a` into itself and is a contraction there with constant `L * a * k / c`. -/
+A point $`u` lies over $`w` exactly when it is a fixed point of `u ↦ (h (φ u))⁻¹ • w`, which maps
+{forward_lean}`closedBall 0 a` into itself and is a contraction there with constant
+$`L \cdot a \cdot k / c`. -/
 theorem closedBall_subset_fst_image_baseScaling_image_graphOn [CompleteSpace E] {φ : E → 𝕜}
     {D : Set 𝕜} {a c : ℝ} {k L : ℝ≥0} (hφ : LipschitzOnWith k φ (closedBall 0 a))
     (hφD : MapsTo φ (closedBall 0 a) D) (hL : LipschitzOnWith L h D) (hc : ∀ t ∈ D, c ≤ ‖h t‖)
@@ -221,9 +239,9 @@ section heightCompression
 
 variable (E : Type*) [NormedAddCommGroup E]
 
-/-- The automorphism `(u, t) ↦ (u, β (t / √(1 + ‖u‖²)))` of the cylinder `E × ℝ`, where `β` is
-`TauCeti.normalizedArsinh`. On the vertical line over `u` it is an increasing bijection taking the
-heights `± √(1 + ‖u‖²)` to `± 1`. -/
+/-- The automorphism `(u, t) ↦ (u, β (t / √(1 + ‖u‖²)))` of the cylinder $`E \times \mathbb{R}`,
+where $`\beta` is {name}`TauCeti.normalizedArsinh`. On the vertical line over $`u` it is an
+increasing bijection taking the heights `± √(1 + ‖u‖²)` to $`\pm 1`. -/
 noncomputable def heightCompression : E × ℝ ≃ E × ℝ where
   toFun p := (p.1, normalizedArsinh (p.2 / √(1 + ‖p.1‖ ^ 2)))
   invFun p := (p.1, √(1 + ‖p.1‖ ^ 2) * (sinh p.2 / sinh 1))
@@ -251,7 +269,7 @@ theorem strictMono_heightCompression_snd (u : E) :
     StrictMono fun t ↦ (heightCompression E (u, t)).2 := fun t t' htt' ↦ by
   simpa using div_lt_div_of_pos_right htt' (sqrt_pos.2 (by positivity))
 
-/-- The height compression sends `(u, t)` into the strip `|s| < 1` exactly when
+/-- The height compression sends $`(u, t)` into the strip $`|s| < 1` exactly when
 `t² < 1 + ‖u‖²`. -/
 theorem abs_heightCompression_snd_lt_one_iff {p : E × ℝ} :
     |(heightCompression E p).2| < 1 ↔ p.2 ^ 2 < 1 + ‖p.1‖ ^ 2 := by
@@ -259,25 +277,25 @@ theorem abs_heightCompression_snd_lt_one_iff {p : E × ℝ} :
   rw [heightCompression_apply, abs_normalizedArsinh_lt_one_iff, abs_div, abs_of_pos hpos,
     div_lt_one hpos, lt_sqrt (abs_nonneg _), sq_abs]
 
-/-- The height compression takes `(u, t)` to a height at least `s` exactly when `t` is at least
-`√(1 + ‖u‖²) * (sinh s / sinh 1)`, the height over `u` that it takes to `s`. -/
+/-- The height compression takes $`(u, t)` to a height at least {lean}`s` exactly when {lean}`t` is
+at least `√(1 + ‖u‖²) * (sinh s / sinh 1)`, the height over {lean}`u` that it takes to {lean}`s`. -/
 theorem le_heightCompression_snd_iff {u : E} {s t : ℝ} :
     s ≤ (heightCompression E (u, t)).2 ↔ √(1 + ‖u‖ ^ 2) * (sinh s / sinh 1) ≤ t := by
   have hpos : 0 < √(1 + ‖u‖ ^ 2) := sqrt_pos.2 (by positivity)
   conv_lhs => rw [← normalizedArsinh_sinh_div s]
   rw [heightCompression_apply, normalizedArsinh_le_normalizedArsinh, le_div_iff₀ hpos, mul_comm]
 
-/-- The height compression takes `(u, t)` to a height at most `s` exactly when `t` is at most
-`√(1 + ‖u‖²) * (sinh s / sinh 1)`, the height over `u` that it takes to `s`. -/
+/-- The height compression takes $`(u, t)` to a height at most {lean}`s` exactly when {lean}`t` is
+at most `√(1 + ‖u‖²) * (sinh s / sinh 1)`, the height over {lean}`u` that it takes to {lean}`s`. -/
 theorem heightCompression_snd_le_iff {u : E} {s t : ℝ} :
     (heightCompression E (u, t)).2 ≤ s ↔ t ≤ √(1 + ‖u‖ ^ 2) * (sinh s / sinh 1) := by
   have hpos : 0 < √(1 + ‖u‖ ^ 2) := sqrt_pos.2 (by positivity)
   conv_lhs => rw [← normalizedArsinh_sinh_div s]
   rw [heightCompression_apply, normalizedArsinh_le_normalizedArsinh, div_le_iff₀ hpos, mul_comm]
 
-/-- If `√(t² - 1) < |h t| * γ t` whenever `|t| ≥ 1`, then rescaling the base by the
-nowhere-vanishing function `h` and compressing the height maps every point `(u, t)` with
-`γ t ≤ ‖u‖` into the strip `|s| < 1`. -/
+/-- If `√(t² - 1) < |h t| * γ t` whenever $`|t| \ge 1`, then rescaling the base by the
+nowhere-vanishing function {lean}`h` and compressing the height maps every point $`(u, t)` with
+$`\gamma t \le \|u\|` into the strip $`|s| < 1`. -/
 theorem mapsTo_heightCompression_comp_baseScaling [NormedSpace ℝ E] {h γ : ℝ → ℝ}
     (hh : ∀ t, h t ≠ 0) (hhγ : ∀ t, 1 ≤ |t| → √(t ^ 2 - 1) < |h t| * γ t) :
     MapsTo (heightCompression E ∘ baseScaling hh) {p | γ p.2 ≤ ‖p.1‖} {p | |p.2| < 1} := by
@@ -293,7 +311,7 @@ theorem mapsTo_heightCompression_comp_baseScaling [NormedSpace ℝ E] {h γ : �
     rw [mul_pow] at h2
     linarith
 
-/-- **Lipschitz control of the compressed height.** The compressed heights of two points differ by
+/-- *Lipschitz control of the compressed height.* The compressed heights of two points differ by
 at most twice the difference of their heights plus the distance of their base points. -/
 theorem dist_heightCompression_snd_le (p q : E × ℝ) :
     dist (heightCompression E p).2 (heightCompression E q).2 ≤ 2 * dist p.2 q.2 + dist p.1 q.1 := by
@@ -341,9 +359,9 @@ theorem dist_heightCompression_snd_le (p q : E × ℝ) :
           |normalizedArsinh (q.2 / ρ) - normalizedArsinh (q.2 / ρ')| := abs_sub_le _ _ _
     _ ≤ 2 * |p.2 - q.2| + dist p.1 q.1 := by linarith
 
-/-- **Height compression of Lipschitz graphs.** If the heights of the points of `s` satisfy
-`dist p.2 q.2 ≤ A * dist p.1 q.1`, then the points of `heightCompression E '' s` satisfy the same
-inequality with the constant `2 * A + 1`. -/
+/-- *Height compression of Lipschitz graphs.* If the heights of the points of {lean}`s` satisfy
+{lean}`dist p.2 q.2 ≤ A * dist p.1 q.1`, then the points of {lean}`heightCompression E '' s` satisfy
+the same inequality with the constant $`2 \cdot A + 1`. -/
 theorem dist_snd_le_mul_dist_fst_of_mem_image_heightCompression {s : Set (E × ℝ)} {A : ℝ≥0}
     (h : ∀ p ∈ s, ∀ q ∈ s, dist p.2 q.2 ≤ A * dist p.1 q.1) :
     ∀ p ∈ heightCompression E '' s, ∀ q ∈ heightCompression E '' s,
@@ -355,12 +373,13 @@ theorem dist_snd_le_mul_dist_fst_of_mem_image_heightCompression {s : Set (E × �
   push_cast
   linarith
 
-/-- **Lipschitz control of the composite automorphism.** Let `s ⊆ E × ℝ` consist of points with
-base points of norm at most `a` and heights in `D`, whose heights satisfy
-`dist p.2 q.2 ≤ k * dist p.1 q.1`. If `2 * k ≤ |h t|` for `t ∈ D` and `h` is `L`-Lipschitz on `D`
-with `L * a ≤ 1`, then the base scaling yields a set satisfying the inequality with the constant
-`1`, and so the points of `(heightCompression E ∘ baseScaling hh) '' s` satisfy it with the
-constant `3`, independently of `k`, `a` and `h`. -/
+/-- *Lipschitz control of the composite automorphism.* Let $`s \subseteq E \times \mathbb{R}`
+consist of points with base points of norm at most {lean}`a` and heights in {lean}`D`, whose heights
+satisfy {lean}`dist p.2 q.2 ≤ k * dist p.1 q.1`. If `2 * k ≤ |h t|` for $`t \in D` and {lean}`h` is
+{lean}`L`-Lipschitz on {lean}`D` with $`L \cdot a \le 1`, then the base scaling yields a set
+satisfying the inequality with the constant $`1`, and so the points of
+{lean}`(heightCompression E ∘ baseScaling hh) '' s` satisfy it with the constant $`3`, independently
+of {lean}`k`, {lean}`a` and {lean}`h`. -/
 theorem dist_snd_le_three_mul_dist_fst_of_mem_image_heightCompression_comp_baseScaling
     [NormedSpace ℝ E] {h : ℝ → ℝ} (hh : ∀ t, h t ≠ 0) {s : Set (E × ℝ)} {D : Set ℝ} {a : ℝ}
     {k L : ℝ≥0} (hsa : ∀ p ∈ s, ‖p.1‖ ≤ a) (hsD : ∀ p ∈ s, p.2 ∈ D)
@@ -388,9 +407,10 @@ theorem dist_snd_le_three_mul_dist_fst_of_mem_image_heightCompression_comp_baseS
   norm_num at this
   exact this
 
-/-- **Bounded pieces have bounded images.** Let `s ⊆ E × ℝ` consist of points with base points of
-norm at most `a` and heights in a compact set `D`, on which `h` is continuous. Then the image of
-`s` under the base scaling followed by the height compression is bounded. -/
+/-- *Bounded pieces have bounded images.* Let $`s \subseteq E \times \mathbb{R}` consist of points
+with base points of norm at most {lean}`a` and heights in a compact set {lean}`D`, on which
+{lean}`h` is continuous. Then the image of {lean}`s` under the base scaling followed by the height
+compression is bounded. -/
 theorem isBounded_image_heightCompression_comp_baseScaling [NormedSpace ℝ E] {h : ℝ → ℝ}
     (hh : ∀ t, h t ≠ 0) {s : Set (E × ℝ)} {D : Set ℝ} {a : ℝ} (hsa : ∀ p ∈ s, ‖p.1‖ ≤ a)
     (hsD : ∀ p ∈ s, p.2 ∈ D) (hD : IsCompact D) (hhD : ContinuousOn h D) :
@@ -418,8 +438,8 @@ theorem isBounded_image_heightCompression_comp_baseScaling [NormedSpace ℝ E] {
 
 variable [InnerProductSpace ℝ E]
 
-/-- On a real inner product space, the height compression is `C^n` for every `n`, including
-`n = ω`. -/
+/-- On a real inner product space, the height compression is $`C^n` for every {lean}`n`, including
+$`n = \omega`. -/
 @[fun_prop]
 theorem contDiff_heightCompression {n : WithTop ℕ∞} : ContDiff ℝ n (heightCompression E) := by
   rw [funext heightCompression_apply]
@@ -430,8 +450,8 @@ theorem contDiff_heightCompression {n : WithTop ℕ∞} : ContDiff ℝ n (height
   exact contDiff_fst.prodMk (contDiff_normalizedArsinh.comp
     (contDiff_snd.div this fun p ↦ (hpos p).ne'))
 
-/-- On a real inner product space, the inverse of the height compression is `C^n` for every `n`,
-including `n = ω`. -/
+/-- On a real inner product space, the inverse of the height compression is $`C^n` for every
+{lean}`n`, including $`n = \omega`. -/
 @[fun_prop]
 theorem contDiff_heightCompression_symm {n : WithTop ℕ∞} :
     ContDiff ℝ n (heightCompression E).symm := by
@@ -461,15 +481,15 @@ section scalingFunction
 
 open Filter Topology Function
 
-/-- **The scaling function of the straightening.** Let `Δ i` be pairwise disjoint compact intervals
-forming a locally finite family, and let `γ : ℝ → ℝ` be locally bounded below by positive
-constants. For any constants `M i` and positive Lipschitz constants `L i` there is a positive real
-analytic `h` with `√(t² - 1) < h t * γ t` for every `t` and, on each `Δ i`, `M i < h` and `h`
-`L i`-Lipschitz.
+/-- *The scaling function of the straightening.* Let $`\Delta i` be pairwise disjoint compact
+intervals forming a locally finite family, and let $`\gamma : \mathbb{R} \to \mathbb{R}` be locally
+bounded below by positive constants. For any constants `M i` and positive Lipschitz constants `L i`
+there is a positive real analytic $`h` with $`\sqrt{t^2 - 1} < h(t) \cdot \gamma(t)` for every $`t`
+and, on each $`\Delta i`, `M i < h` and $`h` `L i`-Lipschitz.
 
-These are the requirements on `h` of `TauCeti.mapsTo_heightCompression_comp_baseScaling` and
-of the Lipschitz estimates for `TauCeti.baseScaling`, in Łojasiewicz's choice of `h` with
-`h(t) > γ(t)⁻¹ √(t² - 1)`, `h > 2 kν` and `|h'| < aν⁻¹` on `Δν`. -/
+These are the requirements on $`h` of {name}`TauCeti.mapsTo_heightCompression_comp_baseScaling` and
+of the Lipschitz estimates for {name}`TauCeti.baseScaling`, in Łojasiewicz's choice of $`h` with
+$`h(t) > \gamma(t)^{-1} \sqrt{t^2 - 1}`, `h > 2 kν` and `|h'| < aν⁻¹` on `Δν`. -/
 theorem exists_analyticOnNhd_sqrt_sq_sub_one_lt_mul {ι : Type*} {Δ : ι → Set ℝ}
     (hΔ : ∀ i, IsCompact (Δ i)) (hΔc : ∀ i, Convex ℝ (Δ i)) (hdisj : Pairwise (Disjoint on Δ))
     (hlf : LocallyFinite Δ) {γ : ℝ → ℝ} (hγ : ∀ x, ∃ c > 0, ∀ᶠ y in 𝓝 x, c ≤ γ y) (M : ι → ℝ)

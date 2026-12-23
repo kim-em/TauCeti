@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.PuncturedNeighborh
 public import TauCeti.Combinatorics.PermutationTriple.CycleData
 
 import TauCeti.Topology.Covering.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the filled cover
@@ -22,7 +25,7 @@ These are the new points in the compactification of a finite cover. Their punctu
 determine where the extended map sends them. A homeomorphism over the thrice-punctured sphere
 transports these added points by its induced bijections on connected components, preserving
 puncture labels and respecting identities, inverses, and composition. The component bijections
-use Mathlib's `Topology.IsCoinducing.connectedComponentsHomeomorph`.
+use Mathlib's {name}`Topology.IsCoinducing.connectedComponentsHomeomorph`.
 
 ## References
 
@@ -40,7 +43,7 @@ open ThricePuncturedSphere Set
 
 variable {E : Type*} [TopologicalSpace E] (p : E → ThricePuncturedSphere)
 
-/-- The components above the punctures `0`, `1`, and `∞`, respectively. Each component
+/-- The components above the punctures $`0`, $`1`, and $`\infty`, respectively. Each component
 contributes one point to the filled cover. -/
 def FilledPoint : Type _ :=
   ConnectedComponents (p ⁻¹' puncturedNeighborhoodZero) ⊕
@@ -49,15 +52,15 @@ def FilledPoint : Type _ :=
 
 namespace FilledPoint
 
-/-- Add a point over the puncture `0` for each component of its punctured preimage. -/
+/-- Add a point over the puncture $`0` for each component of its punctured preimage. -/
 def overZero : ConnectedComponents (p ⁻¹' puncturedNeighborhoodZero) → FilledPoint p :=
   Sum.inl
 
-/-- Add a point over the puncture `1` for each component of its punctured preimage. -/
+/-- Add a point over the puncture $`1` for each component of its punctured preimage. -/
 def overOne : ConnectedComponents (p ⁻¹' puncturedNeighborhoodOne) → FilledPoint p :=
   Sum.inr ∘ Sum.inl
 
-/-- Add a point over the puncture `∞` for each component of its punctured preimage. -/
+/-- Add a point over the puncture $`\infty` for each component of its punctured preimage. -/
 def overInf : ConnectedComponents (p ⁻¹' puncturedNeighborhoodInf) → FilledPoint p :=
   Sum.inr ∘ Sum.inr
 
@@ -76,8 +79,8 @@ theorem equivSum_overOne (c) : equivSum p (overOne p c) = Sum.inr (Sum.inl c) :=
 @[simp]
 theorem equivSum_overInf (c) : equivSum p (overInf p c) = Sum.inr (Sum.inr c) := (rfl)
 
-/-- The added points as pairs `⟨q, c⟩` of a puncture `q` and a connected component `c` of
-`p ⁻¹' D_q*`, so that the three punctures can be handled by one argument. -/
+/-- The added points as pairs $`\langle q, c\rangle` of a puncture $`q` and a connected component
+$`c` of $`p^{-1}(D_q^*)`, so that the three punctures can be handled by one argument. -/
 def sigmaEquiv : FilledPoint p ≃ Σ q : Puncture, ConnectedComponents (p ⁻¹' q.neighborhood) :=
   (equivSum p).trans
     { toFun
@@ -123,8 +126,8 @@ theorem overOne_injective : Function.Injective (overOne p) :=
 theorem overInf_injective : Function.Injective (overInf p) :=
   Sum.inr_injective.comp Sum.inr_injective
 
-/-- The puncture over which an added point lies, with `0`, `1`, and `2` representing
-`0`, `1`, and `∞`. -/
+/-- The puncture over which an added point lies, with $`0`, $`1`, and $`2` representing
+$`0`, $`1`, and $`\infty`. -/
 def puncture : FilledPoint p → Fin 3
   | .inl _ => 0
   | .inr (.inl _) => 1
@@ -150,7 +153,7 @@ theorem cases (y : FilledPoint p) :
     | inl c => exact Or.inr (Or.inl ⟨c, rfl⟩)
     | inr c => exact Or.inr (Or.inr ⟨c, rfl⟩)
 
-/-- The points labelled `0` are exactly those constructed over `0`. -/
+/-- The points labelled $`0` are exactly those constructed over $`0`. -/
 theorem puncture_eq_zero_iff (y : FilledPoint p) :
     puncture p y = 0 ↔ ∃ c, y = overZero p c := by
   constructor
@@ -162,7 +165,7 @@ theorem puncture_eq_zero_iff (y : FilledPoint p) :
   · rintro ⟨c, rfl⟩
     simp
 
-/-- The points labelled `1` are exactly those constructed over `1`. -/
+/-- The points labelled $`1` are exactly those constructed over $`1`. -/
 theorem puncture_eq_one_iff (y : FilledPoint p) :
     puncture p y = 1 ↔ ∃ c, y = overOne p c := by
   constructor
@@ -174,7 +177,8 @@ theorem puncture_eq_one_iff (y : FilledPoint p) :
   · rintro ⟨c, rfl⟩
     simp
 
-/-- The points labelled `2` (the puncture `∞`) are exactly those constructed over `∞`. -/
+/-- The points labelled $`2` (the puncture $`\infty`) are exactly those constructed over $`\infty`.
+-/
 theorem puncture_eq_two_iff (y : FilledPoint p) :
     puncture p y = 2 ↔ ∃ c, y = overInf p c := by
   constructor
@@ -341,10 +345,12 @@ namespace FilledCover
 
 variable {p}
 
-/-- **The added points are the cycles of the monodromy.** For a cover whose fibre over `1/2` is
-numbered by `ν`, the components of `p ⁻¹' D_q*` over the punctures `0`, `1` and `∞`, which are
-the points added in `FilledCover p`, are the cycles of `σ0`, `σ1` and `σinf` respectively
-(`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` and its analogues). -/
+/-- *The added points are the cycles of the monodromy.* For a cover whose fibre over $`1/2` is
+numbered by {lean}`ν`, the components of $`p^{-1}(D_q^*)` over the punctures $`0`, $`1` and
+$`\infty`, which are the points added in $`\operatorname{FilledCover}(p)`, are the cycles of
+{forward_lean}`σ0`, {forward_lean}`σ1` and {name (full := TauCeti.PermutationTriple.σinf)}`σinf`
+respectively ({name}`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` and its analogues).
+-/
 def indexEquiv (hp : IsCoveringMap p) {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n) :
     FilledPoint p ≃ Quotient (SameCycle.setoid (hp.monodromyTriple ν).σ0) ⊕
       Quotient (SameCycle.setoid (hp.monodromyTriple ν).σ1) ⊕
@@ -391,8 +397,8 @@ theorem indexEquiv_symm_inr_inr (hp : IsCoveringMap p) {n : ℕ}
       overInf p (hp.sameCycleQuotientσinfEquivConnectedComponents ν a) := by
   rw [Equiv.symm_apply_eq, indexEquiv_overInf, Equiv.symm_apply_apply]
 
-/-- **A finite cover has finitely many added points.** This is `FilledPoint.finite`, applied to a
-numbering of the fibre over `1/2`, which is finite as soon as one fibre is. -/
+/-- *A finite cover has finitely many added points.* This is {name}`FilledPoint.finite`, applied to
+a numbering of the fibre over $`1/2`, which is finite as soon as one fibre is. -/
 theorem finite_filledPoint (hp : IsCoveringMap p) {z₀ : ThricePuncturedSphere}
     (hfin : Finite (p ⁻¹' {z₀})) : Finite (FilledPoint p) :=
   have := finite_fiber_of_finite_fiber hp hfin basePt

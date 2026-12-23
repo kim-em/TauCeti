@@ -8,58 +8,66 @@ module
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
 public import TauCeti.AlgebraicTopology.Singular.Torus.Family.Basic
 public import TauCeti.Topology.Homotopy.Lifting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of a family of tori descended through a free action
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a continuous family of full lattices, with family of tori
-`X = (Y × E)/Λ` and projection `p : X → Y`. Let a group `Γ` act on `Y` freely, properly
-discontinuously and continuously, and on `X` by a continuous affine cocycle
-`g • [y, v] = R g y v +ᵥ b g y` (`TauCeti.torusFamilyAffineMulAction`) whose linear parts carry
-periods along `ρ : Representation ℤ Γ Λ`. The projection descends to the family
-`X/Γ → Y/Γ`, and the orbit map `Y → Y/Γ` is a covering map. Since `Γ` acts freely on `Y`, two
-points of the fibre of `X` over `y₀` with the same image in `X/Γ` are equal. Loops in the fibre of
-`X/Γ` over the orbit `[y₀]` are therefore described here as the images of loops in the fibre of `X`
-over `y₀`, and marked by the canonical marking `H₁(T_{y₀}; ℤ) ≃ Λ` of that fibre
-(`TauCeti.torusFamilyMarking`).
+Let $`P`, a map from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E`, be a continuous
+family of full lattices, with family of tori $`X = (Y \times E)/\Lambda` and projection
+$`p : X \to Y`. Let a group $`\Gamma` act on $`Y` freely, properly discontinuously and continuously,
+and on $`X` by a continuous affine cocycle $`g \cdot [y, v] = R(g, y, v) +_{v} b(g, y)`
+({name}`TauCeti.torusFamilyAffineMulAction`) whose linear parts carry periods along $`\rho`, a
+{name}`Representation` of $`\Gamma` on $`\Lambda` over $`\mathbb{Z}`. The projection descends to the
+family $`X/\Gamma \to Y/\Gamma`, and the orbit map $`Y \to Y/\Gamma` is a covering map. Since
+$`\Gamma` acts freely on $`Y`, two points of the fibre of $`X` over $`y_0` with the same image in
+$`X/\Gamma` are equal. Loops in the fibre of $`X/\Gamma` over the orbit $`[y_0]` are therefore
+described here as the images of loops in the fibre of $`X` over $`y_0`, and marked by the canonical
+marking $`H_1(T_{y_0}; \mathbb{Z}) \simeq \Lambda` of that fibre
+({name}`TauCeti.torusFamilyMarking`).
 
-This file computes the monodromy of the descended family on this marking, as a function of the
-loop in the base `Y/Γ` (`TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy`).
-Let `c₀` and `c₁` be loops in the fibre over `[y₀]`, the images of loops `γ₀` and `γ₁` in the
-fibre of `X` over `y₀`, and let `H` be a free homotopy between them in `X/Γ`, whose base points
-trace the loop `δ` in `Y/Γ`. The lift of `δ` from `y₀` through the covering map `Y → Y/Γ` ends at
-`g • y₀` for a unique `g ∈ Γ`, the element of Mathlib's
-`IsQuotientCoveringMap.fundamentalGroupToMulOpposite` attached to `δ`. Then
+This file computes the monodromy of the descended family on this marking, as a function of the loop
+in the base $`Y/\Gamma`
+({forward}`TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy`). Let $`c_0` and
+$`c_1` be loops in the fibre over $`[y_0]`, the images of loops $`\gamma_0` and $`\gamma_1` in the
+fibre of $`X` over $`y_0`, and let $`H` be a free homotopy between them in $`X/\Gamma`, whose base
+points trace the loop $`\delta` in $`Y/\Gamma`. The lift of $`\delta` from $`y_0` through the
+covering map $`Y \to Y/\Gamma` ends at $`g \cdot y_0` for a unique $`g \in \Gamma`, the element of
+Mathlib's {name}`IsQuotientCoveringMap.fundamentalGroupToMulOpposite` attached to $`\delta`. Then
 
-`μ(γ₁) = ρ(g⁻¹) μ(γ₀)`,
+$`\mu(\gamma_1) = \rho(g^{-1}) \mu(\gamma_0)`,
 
-where `μ` is the canonical marking. Lifting `H` through the covering map `X → X/Γ`
-(`IsCoveringMap.exists_lift_freeHomotopy`) gives a free homotopy in `X` from `γ₀` to a loop over
-`g • y₀`, which the action of `g⁻¹` moves to `γ₁`; so this is the monodromy of the affine action in
-the total space, `TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`, read on
-loops in the base `Y/Γ`.
+where $`\mu` is the canonical marking. Lifting $`H` through the covering map $`X \to X/\Gamma`
+({name}`IsCoveringMap.exists_lift_freeHomotopy`) gives a free homotopy in $`X` from $`\gamma_0` to a
+loop over $`g \cdot y_0`, which the action of $`g^{-1}` moves to $`\gamma_1`; so this is the
+monodromy of the affine action in the total space,
+{name}`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`, read on loops in the
+base $`Y/\Gamma`.
 
 Reversing the orientation of the loop inverts the monodromy
-(`TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy_symm`): the lift of the
-reversed loop `δ⁻¹` from `y₀` ends at `g⁻¹ • y₀`, so a free homotopy over `δ⁻¹` transforms the
-marking by `ρ(g)`, the inverse of `ρ(g⁻¹)`.
+({forward}`TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy_symm`): the lift of the
+reversed loop $`\delta^{-1}` from $`y_0` ends at $`g^{-1} \cdot y_0`, so a free homotopy over
+$`\delta^{-1}` transforms the marking by $`\rho(g)`, the inverse of $`\rho(g^{-1})`.
 
-Singular chains with integer coefficients are defined on spaces in the lowest universe, so `Y`
-and `E` are types in `Type`.
+Singular chains with integer coefficients are defined on spaces in the lowest universe, so $`Y`
+and $`E` are types in {lean}`Type`.
 
 ## Main results
 
-* `TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy`: the monodromy of the
-  descended family along a loop `δ` in `Y/Γ` whose lift from `y₀` ends at `g • y₀` is `ρ(g⁻¹)`.
-* `TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy_symm`: along the reversed
-  loop the monodromy is `ρ(g)`, its inverse.
+* {forward}`TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy`: the monodromy of the
+  descended family along a loop $`\delta` in $`Y/\Gamma` whose lift from $`y_0` ends at
+  $`g \cdot y_0` is $`\rho(g^{-1})`.
+* {forward}`TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy_symm`: along the
+  reversed loop the monodromy is $`\rho(g)`, its inverse.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 8 (families of
   complex tori given by period matrices, and the actions of discrete groups on them).
-* A. Hatcher, *Algebraic Topology*, Proposition 1.30 (homotopy lifting) and Proposition 1.34
+* A. Hatcher, _Algebraic Topology_, Proposition 1.30 (homotopy lifting) and Proposition 1.34
   (uniqueness of lifts).
 -/
 
@@ -90,10 +98,10 @@ variable {Y E : Type} [TopologicalSpace Y] [LocallyCompactSpace Y] [T2Space Y]
 include hR hbc
 
 omit [ContinuousConstSMul Γ Y] in
-/-- The monodromy in the total space, with the end loop moved back by the action. Let `H'` be a
-free homotopy of loops in `X` from the loop `γ₀` over `y₀` to a loop over `g • y₀` whose image in
-`X/Γ` is that of the loop `γ₁` over `y₀`. Then the marking of `γ₁` is `ρ g⁻¹` applied to the
-marking of `γ₀`. -/
+/-- The monodromy in the total space, with the end loop moved back by the action. Let {lean}`H'` be
+a free homotopy of loops in $`X` from the loop {lean}`γ₀` over {lean}`y₀` to a loop over
+$`g \cdot y_0` whose image in $`X/\Gamma` is that of the loop {lean}`γ₁` over {lean}`y₀`. Then the
+marking of {lean}`γ₁` is {lean}`ρ g⁻¹` applied to the marking of {lean}`γ₀`. -/
 private theorem torusFamilyMarking_loopClass_of_homotopy_of_mk_eq {g : Γ} {y₀ : Y}
     {z₀ z₁ : letI := periodAddAction P
       {z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y₀}}
@@ -153,15 +161,17 @@ private theorem torusFamilyMarking_loopClass_of_homotopy_of_mk_eq {g : Γ} {y₀
   rwa [ContinuousMap.singularHomologyMap_loopClass,
     loopClass_eq_of_apply_eq _ γ₁ fun t ↦ Subtype.ext (hγ₁ t)] at key
 
-/-- **Monodromy of a descended family of tori.** Let `Γ` act freely, properly discontinuously and
-continuously on `Y`, and on the family of tori `X = (Y × E)/Λ` by a continuous affine cocycle, so
-that the projection descends to `X/Γ → Y/Γ`. Let `H` be a free homotopy in `X/Γ` between loops in
-the fibre over the orbit `[y₀]`, the images of loops `γ₀` and `γ₁` in the fibre of `X` over `y₀`:
-`H (·, 0)` and `H (·, 1)` are the images of `γ₀` and `γ₁`, and each `H (·, s)` is a loop. Let `δ`
-be the loop in `Y/Γ` traced by the base points `H (0, s)`, and let `g ∈ Γ` be the element that
-`IsQuotientCoveringMap.fundamentalGroupToMulOpposite` attaches to `δ` for the covering map
-`Y → Y/Γ` and the base point `y₀`: the lift of `δ` from `y₀` ends at `g • y₀`. Then the marking of
-`γ₁` is `ρ g⁻¹` applied to the marking of `γ₀`. -/
+/-- *Monodromy of a descended family of tori.* Let {lean}`Γ` act freely, properly discontinuously
+and continuously on {lean}`Y`, and on the family of tori $`X = (Y \times E)/\Lambda` by a continuous
+affine cocycle, so that the projection descends to $`X/\Gamma \to Y/\Gamma`. Let {lean}`H` be a free
+homotopy in $`X/\Gamma` between loops in the fibre over the orbit $`[y_0]`, the images of loops
+{lean}`γ₀` and {lean}`γ₁` in the fibre of $`X` over {lean}`y₀`: $`H (\cdot, 0)` and $`H (\cdot, 1)`
+are the images of {lean}`γ₀` and {lean}`γ₁`, and each $`H (\cdot, s)` is a loop. Let {lean}`δ` be
+the loop in $`Y/\Gamma` traced by the base points $`H(0, s)`, and let $`g \in \Gamma` be the element
+that {name}`IsQuotientCoveringMap.fundamentalGroupToMulOpposite` attaches to {lean}`δ` for the
+covering map $`Y \to Y/\Gamma` and the base point {lean}`y₀`: the lift of {lean}`δ` from {lean}`y₀`
+ends at $`g \cdot y_0`. Then the marking of {lean}`γ₁` is $`\rho g^{-1}` applied to the marking of
+{lean}`γ₀`. -/
 theorem torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy {y₀ : Y}
     {z₀ z₁ : letI := periodAddAction P
       {z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y₀}}
@@ -221,12 +231,13 @@ theorem torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy {y₀ : Y}
   exact torusFamilyMarking_loopClass_of_homotopy_of_mk_eq P hcont hinj R hone hmul ρ hP b hb hbmul
     hR hbc γ₀ γ₁ H' hloop hbot htop fun t ↦ (hH' t 1).trans (h₁ t).symm
 
-/-- **Reversal of loop orientation inverts the monodromy of a descended family of tori.** In the
-setting of `TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy`, let the base points
-`H (0, s)` of the free homotopy trace the reversed loop `δ⁻¹` instead of `δ`. Let `g ∈ Γ` be the
-element attached to `δ`, so that the lift of `δ` from `y₀` ends at `g • y₀` and the monodromy along
-`δ` is `ρ g⁻¹`. Then the marking of `γ₁` is `ρ g` applied to the marking of `γ₀`: the monodromy
-along `δ⁻¹` is the inverse of the monodromy along `δ`. -/
+/-- *Reversal of loop orientation inverts the monodromy of a descended family of tori.* In the
+setting of {name}`TauCeti.torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy`, let the base
+points $`H(0, s)` of the free homotopy trace the reversed loop $`\delta^{-1}` instead of {lean}`δ`.
+Let $`g \in \Gamma` be the element attached to {lean}`δ`, so that the lift of {lean}`δ` from
+{lean}`y₀` ends at $`g \cdot y_0` and the monodromy along {lean}`δ` is $`\rho g^{-1}`. Then the
+marking of {lean}`γ₁` is $`\rho g` applied to the marking of {lean}`γ₀`: the monodromy along
+$`\delta^{-1}` is the inverse of the monodromy along {lean}`δ`. -/
 theorem torusFamilyMarking_loopClass_of_orbitRelQuotient_homotopy_symm {y₀ : Y}
     {z₀ z₁ : letI := periodAddAction P
       {z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y₀}}

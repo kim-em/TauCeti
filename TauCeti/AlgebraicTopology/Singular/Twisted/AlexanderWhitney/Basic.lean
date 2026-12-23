@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import TauCeti.AlgebraicTopology.SimplicialObject.AlexanderWhitney
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Tensor
 
+set_option doc.verso true
+
 /-!
 # The Alexander–Whitney diagonal with local coefficients
 
@@ -19,18 +21,17 @@ faces. The coefficients in each factor are transported from the initial vertex o
 simplex to the initial vertex of the corresponding face; in the back factor this is transport
 along the edge from vertex zero to the cut vertex.
 
-The construction composes `twistedChainsTensorDiagonal` with
-`CategoryTheory.SimplicialObject.alexanderWhitney`, the Alexander–Whitney map of simplicial
-objects. It is natural in both local systems and in the
-space, with the canonical tensor comparison for pullback. It supplies the diagonal for cup
-products of cochains with dual local coefficients. The ring and coefficient fibres share a
-universe, as required by the monoidal structure on `ModuleCat`; the space may live in a smaller
-universe.
+The construction composes {name}`TauCeti.LocalCoefficientSystem.twistedChainsTensorDiagonal` with
+{name}`CategoryTheory.SimplicialObject.alexanderWhitney`, the Alexander–Whitney map of simplicial
+objects. It is natural in both local systems and in the space, with the canonical tensor comparison
+for pullback. It supplies the diagonal for cup products of cochains with dual local coefficients.
+The ring and coefficient fibres share a universe, as required by the monoidal structure on
+{name}`ModuleCat`; the space may live in a smaller universe.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 3.2 and 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Sections 3.2 and 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section
@@ -47,8 +48,9 @@ namespace TauCeti.LocalCoefficientSystem
 variable {R : Type (max v w)} [CommRing R] {X Y : TopCat.{v}}
   (L K : LocalCoefficientSystem.{max v w, v, max v w} R X)
 
-/-- The Alexander–Whitney diagonal of twisted singular chains, from chains with coefficients
-in `L ⊗ K` to the tensor product of the chains with coefficients in `L` and in `K`. -/
+/-- The Alexander–Whitney diagonal of twisted singular chains, from chains with coefficients in
+$`L \otimes K` to the tensor product of the chains with coefficients in {lean}`L` and in {lean}`K`.
+-/
 def twistedAlexanderWhitneyDiagonal :
     (L ⊗ K).twistedChainComplex ⟶ L.twistedChainComplex ⊗ K.twistedChainComplex :=
   (twistedChainComplexIsoAlternatingFaceMapComplex (L ⊗ K)).hom ≫
@@ -103,9 +105,9 @@ lemma ιTwistedChainComplex_twistedAlexanderWhitneyDiagonal_f (n : ℕ)
   simp only [tensorHom_comp_tensorHom_assoc, Category.assoc,
     ιTwistedChainComplex_isoAlternatingFaceMapComplex_hom_f]
 
-/-- Followed by a map that vanishes on the summands of left degree other than `p`, the twisted
-diagonal of a `(p + q)`-simplex is its `(p, q)` summand: the front `p`-face tensored with the back
-`q`-face, with their coefficient transports. -/
+/-- Followed by a map that vanishes on the summands of left degree other than {lean}`p`, the twisted
+diagonal of a $`(p + q)`-simplex is its $`(p, q)` summand: the front {lean}`p`-face tensored with
+the back {lean}`q`-face, with their coefficient transports. -/
 lemma ιTwistedChainComplex_twistedAlexanderWhitneyDiagonal_f_comp_of_ne_left (p q n : ℕ)
     (h : p + q = n) (σ : (TopCat.toSSet.obj X) _⦋n⦌) {Z : ModuleCat.{max v w} R}
     (g : (L.twistedChainComplex ⊗ K.twistedChainComplex).X n ⟶ Z)

@@ -10,54 +10,61 @@ public import TauCeti.Topology.MappingSpace.Sphere.Moore.Basic
 public import TauCeti.Topology.PathSpace.Moore.Truncate
 import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abundance classes killed by the constant loops
 
-Let `Q` be a manifold of dimension `n`, abundant with 2-spheres at `b`
-(`TauCeti.IsAbundantWithTwoSpheres`): some class `α ∈ Hₖ(Map(S², Q); ℤ)` lives over the
-fundamental class of `Q` for evaluation `ev : Map(S², Q) → Q` at the north pole, and either
-`k > n`, or `k = n` and its localization at the fibre over `b` is not that of a class of constant
-spheres. Barraud, Damian, Humilière and Oancea prove in their Theorem 6.12 that the
-`π₁`-sensitive Hofer–Zehnder capacity of `D*Q` is then finite, through their criterion
-Proposition 6.7: a class `α'` of `H_*(Q; i_Q^* F) = H_*(P_{Q→Q} 𝓛₀Q)` with `j_! α' ≠ 0` and
-`i_{Q*} α' = 0`, where `i_{Q*}` is induced by the inclusion
-`P_{Q→Q} 𝓛₀Q ↪ P_{Q→𝓛₀Q} 𝓛₀Q` of the Moore paths in the contractible loops between constant
-loops into those starting at a constant loop.
+Let $`Q` be a manifold of dimension $`n`, abundant with 2-spheres at $`b`
+({name}`TauCeti.IsAbundantWithTwoSpheres`): some class
+$`\alpha \in H_k(\operatorname{Map}(S^2, Q); \mathbb{Z})` lives over the fundamental class of $`Q`
+for evaluation $`ev : \operatorname{Map}(S^2, Q) \to Q` at the north pole, and either $`k > n`, or
+$`k = n` and its localization at the fibre over $`b` is not that of a class of constant spheres.
+Barraud, Damian, Humilière and Oancea prove in their Theorem 6.12 that the $`\pi_1`-sensitive
+Hofer–Zehnder capacity of $`D\cdot Q` is then finite, through their criterion Proposition 6.7: a
+class $`\alpha'` of $`H_*(Q; i_Q^* F) = H_*(P_{Q\to Q} \mathcal{L}_0Q)` with $`j_! \alpha' \ne 0`
+and $`i_{Q^*} \alpha' = 0`, where $`i_{Q^*}` is induced by the inclusion
+$`P_{Q\to Q} \mathcal{L}_0Q \hookrightarrow P_{Q\to\mathcal{L}_0Q} \mathcal{L}_0Q` of the Moore
+paths in the contractible loops between constant loops into those starting at a constant loop.
 
-This file constructs that class from a witness `α` of abundance, as in the source's proof: the
-class `α' = α - c_* ev_* α`, where `c : Q → Map(S², Q)` is the section of constant spheres.
+This file constructs that class from a witness $`\alpha` of abundance, as in the source's proof: the
+class $`\alpha' = \alpha - c_* ev_* \alpha`, where $`c : Q \to \operatorname{Map}(S^2, Q)` is the
+section of constant spheres.
 
-* `ev_* α' = 0`, since `ev ∘ c = id` (`TauCeti.homologyMap_sub_homologyMap_section`), and
-  therefore `(ev_z)_* α' = 0` for evaluation at every point `z` of `S²`, which is homotopic to
-  evaluation at the north pole.
-* The localization of `α'` at the fibre over `b` differs from that of `α` by the localization of
-  a class of constant spheres (`TauCeti.fiberLocalization_sub_homologyMap_section`). In degree
-  `k = n` the second condition of abundance implies that this does not make it vanish, and the
-  condition is preserved since the correction is itself the localization of a class of constant
-  spheres; in degree `k > n` the local homology of `Q` at `b` vanishes, so the localization is
-  unchanged. So `α'` still witnesses abundance
-  (`TauCeti.IsAbundantWithTwoSpheres.exists_homologyMap_mappingSpaceEval_eq_zero`).
+* $`ev_* \alpha' = 0`, since $`ev \circ c = id`
+  ({name}`TauCeti.homologyMap_sub_homologyMap_section`), and therefore $`(ev_z)_* \alpha' = 0` for
+  evaluation at every point $`z` of $`S^2`, which is homotopic to evaluation at the north pole.
+* The localization of $`\alpha'` at the fibre over $`b` differs from that of $`\alpha` by the
+  localization of a class of constant spheres
+  ({name}`TauCeti.fiberLocalization_sub_homologyMap_section`). In degree $`k = n` the second
+  condition of abundance implies that this does not make it vanish, and the condition is preserved
+  since the correction is itself the localization of a class of constant spheres; in degree $`k > n`
+  the local homology of $`Q` at $`b` vanishes, so the localization is unchanged. So $`\alpha'` still
+  witnesses abundance
+  ({forward}`TauCeti.IsAbundantWithTwoSpheres.exists_homologyMap_mappingSpaceEval_eq_zero`).
 
-Transported to the Moore model `P_{Q→Q} 𝓛₀Q ≃ Map(S², Q)`
-(`TauCeti.sphere2FiberHomotopyEquivMoorePaths`), with the paths reversed so that the fibration
-`P_{Q→Q} 𝓛₀Q → Q` is evaluation at the end of the path, as in the source, `α'` lives over the
-fundamental class and has zero image in the homology of `P_{Q→𝓛₀Q} 𝓛₀Q`
-(`TauCeti.IsAbundantWithTwoSpheres.exists_livesOverFundamentalClass_homologyMap_eq_zero`).
-Truncating paths deforms `P_{Q→𝓛₀Q} 𝓛₀Q` onto the constant paths
-(`TauCeti.MoorePath.truncateFromHomotopy`), so the image of `α'` there is read off from the
-image of `α'` under evaluation at the start of the path, which is evaluation at the south pole.
-These are the two hypotheses of the source's Proposition 6.7 for the local system
-`F = C_*(P_{Q→⋆} 𝓛₀Q)`, read on the total spaces of the fibrations to which its fibration theorem
-identifies `H_*(Q; i_Q^* F)` and `H_*(𝓛₀Q; F)`.
+Transported to the Moore model $`P_{Q\to Q} \mathcal{L}_0Q \simeq \operatorname{Map}(S^2, Q)`
+({name}`TauCeti.sphere2FiberHomotopyEquivMoorePaths`), with the paths reversed so that the fibration
+$`P_{Q\to Q} \mathcal{L}_0Q \to Q` is evaluation at the end of the path, as in the source,
+$`\alpha'` lives over the fundamental class and has zero image in the homology of
+$`P_{Q\to\mathcal{L}_0Q} \mathcal{L}_0Q`
+({forward}`TauCeti.IsAbundantWithTwoSpheres.exists_livesOverFundamentalClass_homologyMap_eq_zero`).
+Truncating paths deforms $`P_{Q\to\mathcal{L}_0Q} \mathcal{L}_0Q` onto the constant paths
+({name}`TauCeti.MoorePath.truncateFromHomotopy`), so the image of $`\alpha'` there is read off from
+the image of $`\alpha'` under evaluation at the start of the path, which is evaluation at the south
+pole. These are the two hypotheses of the source's Proposition 6.7 for the local system
+$`F = C_*(P_{Q\to\star} \mathcal{L}_0Q)`, read on the total spaces of the fibrations to which its
+fibration theorem identifies $`H_*(Q; i_Q^* F)` and $`H_*(\mathcal{L}_0Q; F)`.
 
 ## Main results
 
-* `TauCeti.IsAbundantWithTwoSpheres.exists_homologyMap_mappingSpaceEval_eq_zero`: abundance is
-  witnessed by a class with vanishing image under evaluation at every point of `S²`.
-* `TauCeti.IsAbundantWithTwoSpheres.exists_livesOverFundamentalClass_homologyMap_eq_zero`:
-  a class of `P_{Q→Q} 𝓛₀Q` living over the fundamental class and vanishing in
-  `P_{Q→𝓛₀Q} 𝓛₀Q`.
+* {forward}`TauCeti.IsAbundantWithTwoSpheres.exists_homologyMap_mappingSpaceEval_eq_zero`: abundance
+  is witnessed by a class with vanishing image under evaluation at every point of $`S^2`.
+* {forward}`TauCeti.IsAbundantWithTwoSpheres.exists_livesOverFundamentalClass_homologyMap_eq_zero`:
+  a class of $`P_{Q\to Q} \mathcal{L}_0Q` living over the fundamental class and vanishing in
+  $`P_{Q\to\mathcal{L}_0Q} \mathcal{L}_0Q`.
 
 ## References
 
@@ -76,13 +83,14 @@ namespace TauCeti
 
 variable {Q : Type} [TopologicalSpace Q]
 
-/-- **Abundance is witnessed by a class killed by evaluation.** Let `Q` be a `T₁` space with a
-chart at `b` to a real normed space of dimension `n`, abundant with 2-spheres at `b` in
-dimension `n`. Then abundance is witnessed by a class `α ∈ Hₖ(Map(S², Q); ℤ)` whose image under
-evaluation at every point of `S²` vanishes: `α` lives over the fundamental class at `b`, and
-either `n < k`, or `k = n` and its localization at the fibre over `b` is not that of a class of
-constant spheres. The class is `α₀ - c_* ev_* α₀` for any witness `α₀`, with `c` the constant
-spheres (Barraud–Damian–Humilière–Oancea, proof of Theorem 6.12). -/
+/-- *Abundance is witnessed by a class killed by evaluation.* Let {lean}`Q` be a $`T_1` space with a
+chart at {lean}`b` to a real normed space of dimension {lean}`n`, abundant with 2-spheres at
+{lean}`b` in dimension {lean}`n`. Then abundance is witnessed by a class
+$`\alpha \in H_k(\operatorname{Map}(S^2, Q); \mathbb{Z})` whose image under evaluation at every
+point of $`S^2` vanishes: $`\alpha` lives over the fundamental class at {lean}`b`, and either
+$`n < k`, or $`k = n` and its localization at the fibre over {lean}`b` is not that of a class of
+constant spheres. The class is $`\alpha_0 - c_* ev_* \alpha_0` for any witness $`\alpha_0`, with
+$`c` the constant spheres (Barraud–Damian–Humilière–Oancea, proof of Theorem 6.12). -/
 theorem IsAbundantWithTwoSpheres.exists_homologyMap_mappingSpaceEval_eq_zero [T1Space Q]
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (φ : OpenPartialHomeomorph Q E) {n : ℕ} {b : Q} (hb : b ∈ φ.source) (hn : finrank ℝ E = n)
@@ -140,12 +148,14 @@ theorem IsAbundantWithTwoSpheres.exists_homologyMap_mappingSpaceEval_eq_zero [T1
       (mappingSpaceEval_apply Sphere2.north)⟩]
     exact homologyMap_sub_homologyMap_section _ _ ContinuousMap.const' hs α
 
-/-- **The class of the proof of Theorem 6.12.** Let `Q` be a `T₁` space with a chart at `b` to a
-real normed space of dimension `n`, abundant with 2-spheres at `b` in dimension `n`. Then some
-class `β ∈ Hₖ(P_{Q→Q} 𝓛₀Q; ℤ)` lives over the fundamental class at `b` for evaluation at the end
-of the path, and has zero image in `Hₖ(P_{Q→𝓛₀Q} 𝓛₀Q; ℤ)`. These are the hypotheses
-`j_! β ≠ 0` and `i_{Q*} β = 0` of Proposition 6.7 of Barraud–Damian–Humilière–Oancea, for the
-local system `C_*(P_{Q→⋆} 𝓛₀Q)`, on the total spaces of the corresponding fibrations. -/
+/-- *The class of the proof of Theorem 6.12.* Let {lean}`Q` be a $`T_1` space with a chart at
+{lean}`b` to a real normed space of dimension {lean}`n`, abundant with 2-spheres at {lean}`b` in
+dimension {lean}`n`. Then some class $`\beta \in H_k(P_{Q\to Q} \mathcal{L}_0Q; \mathbb{Z})` lives
+over the fundamental class at {lean}`b` for evaluation at the end of the path, and has zero image in
+$`H_k(P_{Q\to\mathcal{L}_0Q} \mathcal{L}_0Q; \mathbb{Z})`. These are the hypotheses
+$`j_! \beta \ne 0` and $`i_{Q^*} \beta = 0` of Proposition 6.7 of Barraud–Damian–Humilière–Oancea,
+for the local system $`C_*(P_{Q\to\star} \mathcal{L}_0Q)`, on the total spaces of the corresponding
+fibrations. -/
 theorem IsAbundantWithTwoSpheres.exists_livesOverFundamentalClass_homologyMap_eq_zero
     [T1Space Q] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (φ : OpenPartialHomeomorph Q E) {n : ℕ} {b : Q} (hb : b ∈ φ.source) (hn : finrank ℝ E = n)

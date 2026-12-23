@@ -11,34 +11,42 @@ public import TauCeti.AlgebraicTopology.Spectra.StructureMap
 public import TauCeti.AlgebraicTopology.Spectra.Tensor
 
 import TauCeti.CategoryTheory.Monoidal.Closed.InternalCurrying
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization maps between free symmetric spectra
 
-The canonical map `F_(1+n)(S¹ ∧ K) → F_n K` extends the suspension of the universal
-generator of `F_n K` by its structure map. These maps are natural in `K`. They are the
+The canonical map $`F_{1+n}(S^1 \land K) \to F_n K` extends the suspension of the universal
+generator of $`F_n K` by its structure map. These maps are natural in $`K`. They are the
 maps inverted when passing from the level theory of symmetric spectra to the stable theory.
 
-Under the free/evaluation and suspension/loop adjunctions, precomposition with this map
-is postcomposition with the adjoint structure map `E_n → Ω E_(1+n)`. We prove this on
-actual maps, together with its strict bijectivity criterion. In particular, testing against
-all pointed simplicial sets detects when the adjoint structure map is an isomorphism.
-Using the free-spectrum mapping-space identifications `Map(F_n K, E) ≅ Map_*(K, E_n)`
-(`SymmetricSpectrum.mappingSpaceFreeIso`) and `Map(F_n S⁰, E) ≅ E_n`
-(`SymmetricSpectrum.mappingSpaceFreeZeroIso`), we also identify precomposition along
-`freeStabilizationMap n K` on mapping spaces with `Map_*(K, E.smashPowAdjointStructureMap n)`
-(`mappingSpace_freeStabilizationMap_eq`), and for `K = S⁰` with `E.smashPowAdjointStructureMap n`
-itself (`mappingSpace_freeStabilizationMap_unit_eq`).
-This is a point-set statement, not a claim that strict bijectivity detects Ω-spectra:
-stable localization instead uses derived mapping spaces and weak equivalences.
+Under the free/evaluation and suspension/loop adjunctions, precomposition with this map is
+postcomposition with the adjoint structure map $`E_n \to \Omega E_{1+n}`. We prove this on actual
+maps, together with its strict bijectivity criterion. In particular, testing against all pointed
+simplicial sets detects when the adjoint structure map is an isomorphism. Using the free-spectrum
+mapping-space identifications $`\operatorname{Map}(F_n K, E) \cong \operatorname{Map}_*(K, E_n)`
+({name (full := TauCeti.SymmetricSpectrum.mappingSpaceFreeIso)}`SymmetricSpectrum.mappingSpaceFreeIso`)
+and $`\operatorname{Map}(F_n S^0, E) \cong E_n`
+({name (full := TauCeti.SymmetricSpectrum.mappingSpaceFreeZeroIso)}`SymmetricSpectrum.mappingSpaceFreeZeroIso`),
+we also identify precomposition along
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`freeStabilizationMap n K` on mapping spaces with
+$`\operatorname{Map}_*(K, \operatorname{smashPowAdjointStructureMap}(E, n))`
+({forward (full := TauCeti.SymmetricSpectrum.mappingSpace_freeStabilizationMap_eq)}`mappingSpace_freeStabilizationMap_eq`),
+and for $`K = S^0` with $`\operatorname{smashPowAdjointStructureMap}(E, n)` itself
+({forward (full := TauCeti.SymmetricSpectrum.mappingSpace_freeStabilizationMap_unit_eq)}`mappingSpace_freeStabilizationMap_unit_eq`).
+This is a point-set statement, not a claim that strict bijectivity detects Ω-spectra: stable
+localization instead uses derived mapping spaces and weak equivalences.
 
-The construction uses the existing `SymmetricSpectrum.freeEvaluationAdjunction` and
-`CategoryTheory.Mod.smashPowStructureMap`, retaining the left suspension coordinate
-and the symmetric actions carried by the sphere modules.
+The construction uses the existing
+{name (full := TauCeti.SymmetricSpectrum.freeEvaluationAdjunction)}`SymmetricSpectrum.freeEvaluationAdjunction`
+and {name}`CategoryTheory.Mod.smashPowStructureMap`, retaining the left suspension coordinate and
+the symmetric actions carried by the sphere modules.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Sections 3.1 and 3.4 (free spectra and the maps used for stabilization).
 -/
 
@@ -48,8 +56,8 @@ open CategoryTheory MonoidalCategory
 
 namespace TauCeti.SymmetricSpectrum
 
-/-- The canonical stabilization map `F_(1+n)(S¹ ∧ K) ⟶ F_n K`, adjoint to the
-suspension of the universal generator followed by the structure map of `F_n K`. -/
+/-- The canonical stabilization map $`F_{1+n}(S^1 \land K) \longrightarrow F_n K`, adjoint to the
+suspension of the universal generator followed by the structure map of $`F_n K`. -/
 noncomputable def freeStabilizationMap (n : ℕ) (K : PointedSSet.{0}) :
     (free (1 + n)).obj (PointedSSet.circle ⊗ K) ⟶ (free n).obj K :=
   freeDesc _ (PointedSSet.circle ◁ freeι n K ≫ ((free n).obj K).smashPowStructureMap n)
@@ -89,7 +97,7 @@ lemma freeStabilizationMap_naturality (n : ℕ) {K L : PointedSSet.{0}} (f : K �
       rw [Category.assoc, Mod.smashPowStructureMap_hom, ← whiskerLeft_comp_assoc,
         ← whiskerLeft_comp_assoc, freeι_naturality]
 
-/-- Stabilization as a natural transformation `F_(1+n) Σ ⟶ F_n`. -/
+/-- Stabilization as a natural transformation $`F_{1+n} \Sigma \longrightarrow F_n`. -/
 noncomputable def freeStabilization (n : ℕ) :
     PointedSSet.suspension ⋙ free (1 + n) ⟶ free n where
   app K := freeStabilizationMap n K
@@ -140,8 +148,8 @@ theorem bijective_freeStabilizationMap_precomp_iff (n : ℕ) (K : PointedSSet.{0
     exact curry_freeEvaluationAdjunction_homEquiv_stabilization n f
   rw [h]
 
-/-- The adjoint structure map in level `n` is an isomorphism exactly when all strict
-mapping sets into `E` invert the corresponding free stabilization maps. This is the
+/-- The adjoint structure map in level {lean}`n` is an isomorphism exactly when all strict
+mapping sets into {lean}`E` invert the corresponding free stabilization maps. This is the
 strict, underived recognition statement, not the weak-equivalence condition for Ω-spectra. -/
 theorem isIso_adjointStructureMap_iff (n : ℕ) (E : SymmetricSpectrum) :
     IsIso (E.smashPowAdjointStructureMap n) ↔
@@ -185,9 +193,10 @@ private lemma freeStabilizationMap_levelSmash_comp (n : ℕ) (K L : PointedSSet.
     ← comp_whiskerRight_assoc, freeι_stabilizationMap]
   exact smashPowStructureMap_levelSmash_comp_aux n ((free n).obj K) E (freeι n K) ε
 
-/-- Under `mappingSpaceFreeIso` and `ihomCurryIso`, precomposition along
-`freeStabilizationMap n K : F_(1+n)(S¹ ∧ K) ⟶ F_n K` agrees with
-`Map_*(K, E.smashPowAdjointStructureMap n)`. -/
+/-- Under {name}`mappingSpaceFreeIso` and
+{name (full := CategoryTheory.MonoidalClosed.ihomCurryIso)}`ihomCurryIso`, precomposition along
+$`\operatorname{freeStabilizationMap}(n, K) : F_{1+n}(S^1 \land K) \to F_n K` agrees with
+$`\operatorname{Map}_*(K, \operatorname{smashPowAdjointStructureMap}(E, n))`. -/
 theorem mappingSpace_freeStabilizationMap_eq (n : ℕ) (K : PointedSSet.{0})
     (E : SymmetricSpectrum) :
     (mappingSpaceBifunctor.map (freeStabilizationMap n K).op).app E ≫
@@ -225,10 +234,11 @@ theorem mappingSpace_freeStabilizationMap_eq (n : ℕ) (K : PointedSSet.{0})
   exact freeStabilizationMap_levelSmash_comp n K ((mappingSpace ((free n).obj K)).obj E) E
     ((levelSmashMappingSpaceAdjunction ((free n).obj K)).counit.app E)
 
-/-- For `K = S⁰`, precomposition along `freeStabilizationMap n S⁰` agrees, under
-`mappingSpaceFreeZeroIso n` on the source and `mappingSpaceFreeIso (1 + n) (S¹ ∧ S⁰)` followed by
-precomposition with `(ρ_ S¹).inv : S¹ ⟶ S¹ ∧ S⁰` on the target, with the adjoint structure map
-`E.smashPowAdjointStructureMap n`. -/
+/-- For $`K = S^0`, precomposition along $`\operatorname{freeStabilizationMap}(n, S^0)` (that is,
+{lean}`freeStabilizationMap n (𝟙_ _)`) agrees, under {lean}`mappingSpaceFreeZeroIso n` on the source
+and $`\operatorname{mappingSpaceFreeIso}(1 + n, S^1 \land S^0)` followed by precomposition with
+$`\rho_{S^1}^{-1} : S^1 \to S^1 \land S^0` (that is, {lean}`(ρ_ PointedSSet.circle).inv`) on the
+target, with the adjoint structure map {lean}`E.smashPowAdjointStructureMap n`. -/
 theorem mappingSpace_freeStabilizationMap_unit_eq (n : ℕ) (E : SymmetricSpectrum) :
     (mappingSpaceBifunctor.map (freeStabilizationMap n (𝟙_ _)).op).app E ≫
         (mappingSpaceFreeIso (1 + n) (PointedSSet.circle ⊗ 𝟙_ _)).hom.app E ≫

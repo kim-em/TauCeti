@@ -13,6 +13,9 @@ public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient long exact sequence in twisted singular homology
@@ -21,22 +24,23 @@ A short exact sequence of local coefficient systems on a space induces a short e
 of twisted singular chain complexes. In each degree the chain module is a coproduct of fibres,
 and coproducts of modules are exact. There is no flatness hypothesis on the fibres.
 
-`TauCeti.LocalCoefficientSystem.twistedChainComplexFunctor` preserves finite limits and finite
-colimits. Applying the homology sequence to its image gives
-`CategoryTheory.ShortComplex.ShortExact.twistedHomologyδ`, the coefficient connecting morphism
-`Hₙ(X; L₃) ⟶ Hₘ(X; L₁)` for `m + 1 = n`. The three exactness statements and naturality use the
-existing maps `TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap`. In degree zero,
-the map `H₀(X; L₂) ⟶ H₀(X; L₃)` is an epimorphism. The connecting maps are also natural along a
-continuous map `f : X ⟶ Y`: morphisms from a short exact sequence on `X` to the pullback of one on
-`Y`, followed by the maps induced by `f`, commute with them
-(`CategoryTheory.ShortComplex.ShortExact.twistedHomologyδ_comp_twistedHomologyMap`).
-The coefficient maps commute with negation, on absolute and on relative twisted homology
-(`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap_neg`,
-`TopPair.twistedHomologyCoefficientMap_neg`), and on absolute twisted homology also with
-subtraction (`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap_sub`). An isomorphism
-of local systems induces an isomorphism on absolute and on relative twisted homology
-(`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientIso`,
-`TopPair.twistedHomologyCoefficientIso`).
+{forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexFunctor` preserves finite limits and
+finite colimits. Applying the homology sequence to its image gives
+{forward}`CategoryTheory.ShortComplex.ShortExact.twistedHomologyδ`, the coefficient connecting
+morphism $`H_n(X; L_3) \longrightarrow H_m(X; L_1)` for $`m + 1 = n`. The three exactness statements
+and naturality use the existing maps
+{name}`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap`. In degree zero, the map
+$`H_0(X; L_2) \longrightarrow H_0(X; L_3)` is an epimorphism. The connecting maps are also natural
+along a continuous map $`f : X \longrightarrow Y`: morphisms from a short exact sequence on $`X` to
+the pullback of one on $`Y`, followed by the maps induced by $`f`, commute with them
+({forward}`CategoryTheory.ShortComplex.ShortExact.twistedHomologyδ_comp_twistedHomologyMap`). The
+coefficient maps commute with negation, on absolute and on relative twisted homology
+({forward}`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap_neg`,
+{forward}`TopPair.twistedHomologyCoefficientMap_neg`), and on absolute twisted homology also with
+subtraction ({forward}`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap_sub`). An
+isomorphism of local systems induces an isomorphism on absolute and on relative twisted homology
+({forward}`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientIso`,
+{forward}`TopPair.twistedHomologyCoefficientIso`).
 
 These are sequences varying the coefficients on one space. They supply the geometric connecting
 maps needed to compare local-coefficient homology with algebraic homology theories, in particular
@@ -44,10 +48,10 @@ group homology for a classifying space.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (local coefficients).
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Section III.1 (coefficient sequences).
+* A. Hatcher, _Algebraic Topology_, Section 3.H (local coefficients).
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Section III.1 (coefficient sequences).
 
-The exactness argument uses the AB4 instance `TauCeti.moduleCat_ab4OfSize` for modules in an
+The exactness argument uses the AB4 instance {name}`TauCeti.moduleCat_ab4OfSize` for modules in an
 independent universe, together with Mathlib's homology-sequence API.
 -/
 
@@ -87,7 +91,7 @@ lemma twistedChainComplexFunctor_map {L K : LocalCoefficientSystem.{u, v, max v 
     (twistedChainComplexFunctor R X).map f = twistedChainComplexCoefficientMap f :=
   (rfl)
 
-/-- **Twisted chains are additive in the coefficients**: the coefficient map of a sum of
+/-- *Twisted chains are additive in the coefficients*: the coefficient map of a sum of
 morphisms of local systems is the sum of their coefficient maps. -/
 instance twistedChainComplexFunctor_additive : (twistedChainComplexFunctor R X).Additive where
   map_add {L _ _ _} := HomologicalComplex.hom_ext _ _ fun _ ↦ twistedChainComplex_hom_ext L
@@ -300,7 +304,8 @@ variable {R : Type u} [Ring R] {X : TopCat.{v}}
 include hS
 
 /-- The coefficient connecting morphism in twisted singular homology associated to a short exact
-sequence `0 ⟶ L₁ ⟶ L₂ ⟶ L₃ ⟶ 0` of local systems on one space. -/
+sequence $`0 \longrightarrow L_1 \longrightarrow L_2 \longrightarrow L_3 \longrightarrow 0` of local
+systems on one space. -/
 def twistedHomologyδ (n m : ℕ) (h : m + 1 = n) :
     twistedHomology S.X₃ n ⟶ twistedHomology S.X₁ m :=
   (hS.map_of_exact (twistedChainComplexFunctor R X)).δ n m h
@@ -312,29 +317,31 @@ lemma twistedHomologyδ_eq_δ (n m : ℕ) (h : m + 1 = n) :
       (hS.map_of_exact (twistedChainComplexFunctor R X)).δ n m h :=
   (rfl)
 
-/-- The coefficient connecting map followed by the map induced by `L₁ ⟶ L₂` is zero. -/
+/-- The coefficient connecting map followed by the map induced by $`L_1 \longrightarrow L_2` is
+zero. -/
 @[reassoc (attr := simp)]
 lemma twistedHomologyδ_comp (n m : ℕ) (h : m + 1 = n) :
     hS.twistedHomologyδ n m h ≫ twistedHomologyCoefficientMap S.f m = 0 :=
   (hS.map_of_exact (twistedChainComplexFunctor R X)).δ_comp n m h
 
-/-- The map induced by `L₂ ⟶ L₃` followed by the coefficient connecting map is zero. -/
+/-- The map induced by $`L_2 \longrightarrow L_3` followed by the coefficient connecting map is
+zero. -/
 @[reassoc (attr := simp)]
 lemma comp_twistedHomologyδ (n m : ℕ) (h : m + 1 = n) :
     twistedHomologyCoefficientMap S.g n ≫ hS.twistedHomologyδ n m h = 0 :=
   (hS.map_of_exact (twistedChainComplexFunctor R X)).comp_δ n m h
 
-/-- Exactness at `Hₘ(X; L₁)` in the coefficient long exact sequence. -/
+/-- Exactness at $`H_m(X; L_1)` in the coefficient long exact sequence. -/
 lemma twistedHomology_exact₁ (n m : ℕ) (h : m + 1 = n) :
     (ShortComplex.mk _ _ (hS.twistedHomologyδ_comp n m h)).Exact :=
   (hS.map_of_exact (twistedChainComplexFunctor R X)).homology_exact₁ n m h
 
-/-- Exactness at `Hₙ(X; L₂)` in the coefficient long exact sequence. -/
+/-- Exactness at $`H_n(X; L_2)` in the coefficient long exact sequence. -/
 lemma twistedHomology_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (S.twistedHomologyCoefficientMap_comp_eq_zero n)).Exact :=
   (hS.map_of_exact (twistedChainComplexFunctor R X)).homology_exact₂ n
 
-/-- Exactness at `Hₙ(X; L₃)` in the coefficient long exact sequence. -/
+/-- Exactness at $`H_n(X; L_3)` in the coefficient long exact sequence. -/
 lemma twistedHomology_exact₃ (n m : ℕ) (h : m + 1 = n) :
     (ShortComplex.mk _ _ (hS.comp_twistedHomologyδ n m h)).Exact :=
   (hS.map_of_exact (twistedChainComplexFunctor R X)).homology_exact₃ n m h
@@ -350,7 +357,7 @@ lemma twistedHomologyδ_naturality (hT : T.ShortExact) (φ : S ⟶ T)
     (hS.map_of_exact _) (hT.map_of_exact _) n m h
 
 /-- The coefficient long exact sequence ends with a surjection
-`H₀(X; L₂) ⟶ H₀(X; L₃) ⟶ 0`. -/
+$`H_0(X; L_2) \longrightarrow H_0(X; L_3) \longrightarrow 0`. -/
 lemma epi_twistedHomologyCoefficientMap_zero : Epi (twistedHomologyCoefficientMap S.g 0) := by
   have : Epi (twistedChainComplexCoefficientMap S.g) :=
     (hS.map_of_exact (twistedChainComplexFunctor R X)).epi_g
@@ -365,11 +372,14 @@ variable {Y : TopCat.{v}} (f : X ⟶ Y)
   (η₂ : S.X₂ ⟶ (TauCeti.LocalCoefficientSystem.pullback f.hom).obj S'.X₂)
   (η₃ : S.X₃ ⟶ (TauCeti.LocalCoefficientSystem.pullback f.hom).obj S'.X₃)
 
-/-- **The coefficient connecting map is natural along continuous maps**: let `f : X ⟶ Y`, let
-`0 ⟶ S₁ ⟶ S₂ ⟶ S₃ ⟶ 0` and `0 ⟶ S'₁ ⟶ S'₂ ⟶ S'₃ ⟶ 0` be short exact sequences of local systems on
-`X` and on `Y`, and let `ηᵢ : Sᵢ ⟶ f^* S'ᵢ` be morphisms compatible with the maps of the two
-sequences. Then the maps `Hₙ(X; Sᵢ) ⟶ Hₙ(Y; S'ᵢ)` induced by `ηᵢ` and `f` commute with the
-connecting maps. -/
+/-- *The coefficient connecting map is natural along continuous maps*: let
+$`f : X \longrightarrow Y`, let
+$`0 \longrightarrow S_1 \longrightarrow S_2 \longrightarrow S_3 \longrightarrow 0` and
+$`0 \longrightarrow S'_1 \longrightarrow S'_2 \longrightarrow S'_3 \longrightarrow 0` be short exact
+sequences of local systems on {lean}`X` and on {lean}`Y`, and let
+$`\eta_i : S_i \longrightarrow f^* S'_i` be morphisms compatible with the maps of the two sequences.
+Then the maps $`H_n(X; S_i) \longrightarrow H_n(Y; S'_i)` induced by $`\eta_i` and {name}`f` commute
+with the connecting maps. -/
 @[reassoc]
 lemma twistedHomologyδ_comp_twistedHomologyMap
     (h₁₂ : S.f ≫ η₂ = η₁ ≫ (TauCeti.LocalCoefficientSystem.pullback f.hom).map S'.f)

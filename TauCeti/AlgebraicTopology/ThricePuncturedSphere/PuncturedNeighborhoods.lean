@@ -6,20 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.Anharmonic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard punctured neighborhoods of the three punctures
 
-This file fixes pairwise disjoint standard neighborhoods of the punctures `0`, `1`, and `∞` in
-the thrice-punctured sphere. In the affine coordinate they are
+This file fixes pairwise disjoint standard neighborhoods of the punctures $`0`, $`1`, and $`\infty`
+in the thrice-punctured sphere. In the affine coordinate they are
 
-* `puncturedNeighborhoodZero = {z | ‖z‖ < 1 / 2}`;
-* `puncturedNeighborhoodOne = {z | ‖z - 1‖ < 1 / 2}`;
-* `puncturedNeighborhoodInf = {z | 2 < ‖z‖}`.
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodZero)}`puncturedNeighborhoodZero`
+  $`= \{z \mid \|z\| < 1 / 2\}`;
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodOne)}`puncturedNeighborhoodOne`
+  $`= \{z \mid \|z - 1\| < 1 / 2\}`;
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodInf)}`puncturedNeighborhoodInf`
+  $`= \{z \mid 2 < \|z\|\}`.
 
-The missing center of each finite disc is already excluded from `ThricePuncturedSphere`. The
-anharmonic maps `z ↦ 1 - z` and `z ↦ 1 / z` identify the neighborhoods at `1` and `∞` with the
-one at `0`. Thus all three are copies of the same punctured disc, expressed in the standard
+The missing center of each finite disc is already excluded from
+{forward_lean (ns := TauCeti.ThricePuncturedSphere.Puncture)}`ThricePuncturedSphere`. The anharmonic
+maps $`z \mapsto 1 - z` and $`z \mapsto 1 / z` identify the neighborhoods at $`1` and $`\infty` with
+the one at $`0`. Thus all three are copies of the same punctured disc, expressed in the standard
 local coordinates at the three punctures.
 
 These neighborhoods are the local geometric input for extending a finite cover across the three
@@ -27,22 +34,32 @@ punctures: their pairwise disjointness lets the three fillings be performed inde
 
 ## Main definitions
 
-* `puncturedDiscOneHalf`: the punctured complex disc of radius `1 / 2`.
-* `puncturedNeighborhoodZero`, `puncturedNeighborhoodOne`, `puncturedNeighborhoodInf`: the
-  three standard neighborhoods.
-* `puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf`,
-  `puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf`, and
-  `puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf`: their standard local coordinates.
-* `puncturedDiscOneHalfHomeomorphPuncturedDisc`: multiplication by `2`, from the disc of radius
-  `1 / 2` to the punctured unit disc `ball 0 1 \ {0}` that carries the power-map covers.
-* `Puncture`: the three punctures, with `Puncture.neighborhood` and `Puncture.coord` the standard
-  neighborhood of each and its coordinate `z ↦ 2 * z`, `z ↦ 2 * (1 - z)` or `z ↦ 2 / z`, valued in
-  the punctured unit disc. These index the three neighborhoods uniformly, so that a construction
-  over all three punctures is made once.
-* `Puncture.coordInv` and `Puncture.coordInv_coord`: the inverse coordinate on `ℂ` and its
-  compatibility with the puncture coordinate.
-* `Puncture.endFilter`: the end of the thrice-punctured sphere at each puncture, the filter of its
-  punctured neighborhoods, which is nontrivial.
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedDiscOneHalf)}`puncturedDiscOneHalf`: the
+  punctured complex disc of radius $`1 / 2`.
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodZero)}`puncturedNeighborhoodZero`,
+  {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodOne)}`puncturedNeighborhoodOne`,
+  {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodInf)}`puncturedNeighborhoodInf`:
+  the three standard neighborhoods.
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf)}`puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf`,
+  {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf)}`puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf`,
+  and
+  {forward (full := TauCeti.ThricePuncturedSphere.puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf)}`puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf`:
+  their standard local coordinates.
+* {forward (full := TauCeti.ThricePuncturedSphere.puncturedDiscOneHalfHomeomorphPuncturedDisc)}`puncturedDiscOneHalfHomeomorphPuncturedDisc`:
+  multiplication by $`2`, from the disc of radius $`1 / 2` to the punctured unit disc
+  {lean}`Metric.ball (0 : ℂ) 1 \ {0}` that carries the power-map covers.
+* {forward (full := TauCeti.ThricePuncturedSphere.Puncture)}`Puncture`: the three punctures, with
+  {forward (full := TauCeti.ThricePuncturedSphere.Puncture.neighborhood)}`Puncture.neighborhood` and
+  {forward (full := TauCeti.ThricePuncturedSphere.Puncture.coord)}`Puncture.coord` the standard
+  neighborhood of each and its coordinate $`z \mapsto 2 \cdot z`, $`z \mapsto 2 \cdot (1 - z)` or
+  $`z \mapsto 2 / z`, valued in the punctured unit disc. These index the three neighborhoods
+  uniformly, so that a construction over all three punctures is made once.
+* {forward (full := TauCeti.ThricePuncturedSphere.Puncture.coordInv)}`Puncture.coordInv` and
+  {forward (full := TauCeti.ThricePuncturedSphere.Puncture.coordInv_coord)}`Puncture.coordInv_coord`:
+  the inverse coordinate on $`\mathbb{C}` and its compatibility with the puncture coordinate.
+* {forward (full := TauCeti.ThricePuncturedSphere.Puncture.endFilter)}`Puncture.endFilter`: the end
+  of the thrice-punctured sphere at each puncture, the filter of its punctured neighborhoods, which
+  is nontrivial.
 -/
 
 public section
@@ -55,23 +72,23 @@ namespace ThricePuncturedSphere
 
 /-! ### The three neighborhoods -/
 
-/-- The complex punctured disc of radius `1 / 2`, used as the common coordinate model for the
+/-- The complex punctured disc of radius $`1 / 2`, used as the common coordinate model for the
 three standard punctured neighborhoods. -/
 def puncturedDiscOneHalf : Set ℂ :=
   {z | 0 < ‖z‖ ∧ ‖z‖ < 1 / 2}
 
-/-- The standard punctured disc of radius `1 / 2` about `0` in the thrice-punctured sphere.
-The center is absent because points of `ThricePuncturedSphere` are nonzero. -/
+/-- The standard punctured disc of radius $`1 / 2` about $`0` in the thrice-punctured sphere.
+The center is absent because points of {name}`ThricePuncturedSphere` are nonzero. -/
 def puncturedNeighborhoodZero : Set ThricePuncturedSphere :=
   {z | ‖(z : ℂ)‖ < 1 / 2}
 
-/-- The standard punctured disc of radius `1 / 2` about `1` in the thrice-punctured sphere.
-The center is absent because points of `ThricePuncturedSphere` are not equal to `1`. -/
+/-- The standard punctured disc of radius $`1 / 2` about $`1` in the thrice-punctured sphere.
+The center is absent because points of {name}`ThricePuncturedSphere` are not equal to $`1`. -/
 def puncturedNeighborhoodOne : Set ThricePuncturedSphere :=
   {z | ‖(z : ℂ) - 1‖ < 1 / 2}
 
-/-- The standard punctured neighborhood of `∞`, represented in the affine coordinate by the
-exterior of the closed disc of radius `2`. -/
+/-- The standard punctured neighborhood of $`\infty`, represented in the affine coordinate by the
+exterior of the closed disc of radius $`2`. -/
 def puncturedNeighborhoodInf : Set ThricePuncturedSphere :=
   {z | 2 < ‖(z : ℂ)‖}
 
@@ -95,21 +112,21 @@ theorem mem_puncturedDiscOneHalf {z : ℂ} :
     z ∈ puncturedDiscOneHalf ↔ 0 < ‖z‖ ∧ ‖z‖ < 1 / 2 :=
   Iff.rfl
 
-/-- The standard punctured neighborhood of `0` is open. -/
+/-- The standard punctured neighborhood of $`0` is open. -/
 theorem isOpen_puncturedNeighborhoodZero : IsOpen puncturedNeighborhoodZero :=
   isOpen_lt continuous_subtypeVal.norm continuous_const
 
-/-- The standard punctured neighborhood of `1` is open. -/
+/-- The standard punctured neighborhood of $`1` is open. -/
 theorem isOpen_puncturedNeighborhoodOne : IsOpen puncturedNeighborhoodOne :=
   isOpen_lt (continuous_subtypeVal.sub continuous_const).norm continuous_const
 
-/-- The standard punctured neighborhood of `∞` is open. -/
+/-- The standard punctured neighborhood of $`\infty` is open. -/
 theorem isOpen_puncturedNeighborhoodInf : IsOpen puncturedNeighborhoodInf :=
   isOpen_lt continuous_const continuous_subtypeVal.norm
 
 /-! ### Disjointness -/
 
-/-- The standard punctured neighborhoods of `0` and `1` are disjoint. -/
+/-- The standard punctured neighborhoods of $`0` and $`1` are disjoint. -/
 theorem disjoint_puncturedNeighborhoodZero_puncturedNeighborhoodOne :
     Disjoint puncturedNeighborhoodZero puncturedNeighborhoodOne := by
   have hZero : puncturedNeighborhoodZero =
@@ -125,7 +142,7 @@ theorem disjoint_puncturedNeighborhoodZero_puncturedNeighborhoodOne :
   exact (Metric.ball_disjoint_ball (x := (0 : ℂ)) (y := 1) (δ := 1 / 2) (ε := 1 / 2)
     (by norm_num)).preimage ((↑) : ThricePuncturedSphere → ℂ)
 
-/-- The standard punctured neighborhoods of `0` and `∞` are disjoint. -/
+/-- The standard punctured neighborhoods of $`0` and $`\infty` are disjoint. -/
 theorem disjoint_puncturedNeighborhoodZero_puncturedNeighborhoodInf :
     Disjoint puncturedNeighborhoodZero puncturedNeighborhoodInf := by
   rw [Set.disjoint_left]
@@ -134,7 +151,7 @@ theorem disjoint_puncturedNeighborhoodZero_puncturedNeighborhoodInf :
   rw [mem_puncturedNeighborhoodInf] at hInf
   linarith
 
-/-- The standard punctured neighborhoods of `1` and `∞` are disjoint. -/
+/-- The standard punctured neighborhoods of $`1` and $`\infty` are disjoint. -/
 theorem disjoint_puncturedNeighborhoodOne_puncturedNeighborhoodInf :
     Disjoint puncturedNeighborhoodOne puncturedNeighborhoodInf := by
   rw [Set.disjoint_left]
@@ -158,8 +175,8 @@ private theorem puncturedDiscOneHalf_subset_range :
   rw [h, norm_one] at hz
   norm_num at hz
 
-/-- The affine coordinate identifies the standard neighborhood of `0` with the complex
-punctured disc of radius `1 / 2`. -/
+/-- The affine coordinate identifies the standard neighborhood of $`0` with the complex
+punctured disc of radius $`1 / 2`. -/
 noncomputable def puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf :
     ↥puncturedNeighborhoodZero ≃ₜ ↥puncturedDiscOneHalf :=
   (Homeomorph.setCongr (by
@@ -178,7 +195,7 @@ theorem coe_puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf
   exact Topology.IsEmbedding.homeomorphOfSubsetRange_apply_coe
     Topology.IsEmbedding.subtypeVal puncturedDiscOneHalf_subset_range _
 
-/-- The inverse affine coordinate on the punctured disc is `w ↦ w`. -/
+/-- The inverse affine coordinate on the punctured disc is $`w \mapsto w`. -/
 @[simp]
 theorem coe_puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf_symm_apply
     (w : ↥puncturedDiscOneHalf) :
@@ -188,8 +205,8 @@ theorem coe_puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf_symm_apply
     congrArg Subtype.val
       (puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf.apply_symm_apply w)
 
-/-- The local coordinate `z ↦ 1 - z` identifies the punctured neighborhood of `1` with the
-punctured neighborhood of `0`. -/
+/-- The local coordinate $`z \mapsto 1 - z` identifies the punctured neighborhood of $`1` with the
+punctured neighborhood of $`0`. -/
 private noncomputable def puncturedNeighborhoodOneHomeomorphZero :
     ↥puncturedNeighborhoodOne ≃ₜ ↥puncturedNeighborhoodZero :=
   mob01.subtype fun z ↦ by
@@ -205,8 +222,8 @@ private theorem coe_puncturedNeighborhoodOneHomeomorphZero
     Equiv.subtypeEquiv_apply]
   exact coe_mob01 (z : ThricePuncturedSphere)
 
-/-- The coordinate `z ↦ 1 - z` identifies the standard neighborhood of `1` with the complex
-punctured disc of radius `1 / 2`. -/
+/-- The coordinate $`z \mapsto 1 - z` identifies the standard neighborhood of $`1` with the complex
+punctured disc of radius $`1 / 2`. -/
 noncomputable def puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf :
     ↥puncturedNeighborhoodOne ≃ₜ ↥puncturedDiscOneHalf :=
   puncturedNeighborhoodOneHomeomorphZero.trans
@@ -221,7 +238,7 @@ theorem coe_puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf
     coe_puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf,
     coe_puncturedNeighborhoodOneHomeomorphZero]
 
-/-- The inverse coordinate at `1` is `w ↦ 1 - w`. -/
+/-- The inverse coordinate at $`1` is $`w \mapsto 1 - w`. -/
 @[simp]
 theorem coe_puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf_symm_apply
     (w : ↥puncturedDiscOneHalf) :
@@ -237,8 +254,8 @@ theorem coe_puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf_symm_apply
           ↥puncturedNeighborhoodOne) : ThricePuncturedSphere)) := by ring
     _ = 1 - (w : ℂ) := congrArg (1 - ·) h
 
-/-- The local coordinate `z ↦ 1 / z` identifies the punctured neighborhood of `∞` with the
-punctured neighborhood of `0`. -/
+/-- The local coordinate $`z \mapsto 1 / z` identifies the punctured neighborhood of $`\infty` with
+the punctured neighborhood of $`0`. -/
 private noncomputable def puncturedNeighborhoodInfHomeomorphZero :
     ↥puncturedNeighborhoodInf ≃ₜ ↥puncturedNeighborhoodZero :=
   mob0Inf.subtype fun z ↦ by
@@ -262,8 +279,8 @@ private theorem coe_puncturedNeighborhoodInfHomeomorphZero
     Equiv.subtypeEquiv_apply]
   exact coe_mob0Inf (z : ThricePuncturedSphere)
 
-/-- The coordinate `z ↦ 1 / z` identifies the standard neighborhood of `∞` with the complex
-punctured disc of radius `1 / 2`. This is the standard chart at `∞`. -/
+/-- The coordinate $`z \mapsto 1 / z` identifies the standard neighborhood of $`\infty` with the
+complex punctured disc of radius $`1 / 2`. This is the standard chart at $`\infty`. -/
 noncomputable def puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf :
     ↥puncturedNeighborhoodInf ≃ₜ ↥puncturedDiscOneHalf :=
   puncturedNeighborhoodInfHomeomorphZero.trans
@@ -278,7 +295,7 @@ theorem coe_puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf
     coe_puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf,
     coe_puncturedNeighborhoodInfHomeomorphZero]
 
-/-- The inverse coordinate at `∞` is `w ↦ 1 / w`. -/
+/-- The inverse coordinate at $`\infty` is $`w \mapsto 1 / w`. -/
 @[simp]
 theorem coe_puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf_symm_apply
     (w : ↥puncturedDiscOneHalf) :
@@ -296,8 +313,9 @@ theorem coe_puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf_symm_apply
 
 /-! ### Rescaling to the punctured unit disc -/
 
-/-- Multiplication by `2` identifies the punctured disc of radius `1 / 2` with the punctured unit
-disc `ball 0 1 \ {0}`, on which the power-map covers `TauCeti.puncturedDiscPow` live. -/
+/-- Multiplication by $`2` identifies the punctured disc of radius $`1 / 2` with the punctured unit
+disc {lean}`Metric.ball (0 : ℂ) 1 \ {0}`, on which the power-map covers
+{name (scope := "TauCeti.Topology.Covering.PuncturedDisc")}`TauCeti.puncturedDiscPow` live. -/
 noncomputable def puncturedDiscOneHalfHomeomorphPuncturedDisc :
     ↥puncturedDiscOneHalf ≃ₜ ↥(Metric.ball (0 : ℂ) 1 \ {0}) :=
   (Homeomorph.mulLeft₀ (2 : ℂ) two_ne_zero).subtype fun z ↦ by
@@ -326,8 +344,8 @@ theorem coe_puncturedDiscOneHalfHomeomorphPuncturedDisc_symm_apply
 
 /-! ### The three punctures -/
 
-/-- The three punctures `0`, `1` and `∞` of the thrice-punctured sphere, indexing its standard
-punctured neighborhoods. -/
+/-- The three punctures $`0`, $`1` and $`\infty` of the thrice-punctured sphere, indexing its
+standard punctured neighborhoods. -/
 inductive Puncture : Type
   | zero
   | one
@@ -339,8 +357,8 @@ namespace Puncture
 instance : Fintype Puncture :=
   ⟨{zero, one, inf}, fun q => by cases q <;> simp⟩
 
-/-- A statement about the punctures other than `0` holds at each of them once it holds at `1` and
-at `∞`. -/
+/-- A statement about the punctures other than $`0` holds at each of them once it holds at $`1` and
+at $`\infty`. -/
 theorem forall_ne_zero_of_one_of_inf {P : ∀ q : Puncture, q ≠ zero → Prop}
     (h₁ : P one (by decide)) (h_inf : P inf (by decide)) (q : Puncture) (hq : q ≠ zero) :
     P q hq :=
@@ -349,18 +367,19 @@ theorem forall_ne_zero_of_one_of_inf {P : ∀ q : Puncture, q ≠ zero → Prop}
   | one => h₁
   | inf => h_inf
 
-/-- A product over the three punctures is the product of its values at `0`, `1` and `∞`. -/
-@[to_additive /-- A sum over the three punctures is the sum of its values at `0`, `1` and `∞`. -/]
+/-- A product over the three punctures is the product of its values at $`0`, $`1` and $`\infty`. -/
+@[to_additive /-- A sum over the three punctures is the sum of its values at $`0`, $`1` and
+$`\infty`. -/]
 theorem prod_univ {M : Type*} [CommMonoid M] (f : Puncture → M) :
     ∏ q, f q = f zero * f one * f inf := by
   rw [show (Finset.univ : Finset Puncture) = {zero, one, inf} by ext q; cases q <;> simp,
     Finset.prod_insert (by decide), Finset.prod_insert (by decide), Finset.prod_singleton,
     mul_assoc]
 
-/-- The standard punctured neighborhood of a puncture: `puncturedNeighborhoodZero`,
-`puncturedNeighborhoodOne` or `puncturedNeighborhoodInf`. The body is exposed so that types over
-`p ⁻¹' zero.neighborhood` are those over `p ⁻¹' puncturedNeighborhoodZero`, and likewise at `1` and
-`∞`. -/
+/-- The standard punctured neighborhood of a puncture: {name}`puncturedNeighborhoodZero`,
+{name}`puncturedNeighborhoodOne` or {name}`puncturedNeighborhoodInf`. The body is exposed so that
+types over {forward_lean}`p ⁻¹' zero.neighborhood` are those over
+{forward_lean}`p ⁻¹' puncturedNeighborhoodZero`, and likewise at $`1` and $`\infty`. -/
 @[expose] def neighborhood : Puncture → Set ThricePuncturedSphere
   | zero => puncturedNeighborhoodZero
   | one => puncturedNeighborhoodOne
@@ -394,7 +413,8 @@ theorem pairwise_disjoint_neighborhood : Pairwise (Disjoint on neighborhood) := 
   exacts [h01, h0i, h01.symm, h1i, h0i.symm, h1i.symm]
 
 /-- The standard coordinate of the punctured neighborhood of a puncture, identifying it with the
-punctured unit disc: `z ↦ 2 * z` at `0`, `z ↦ 2 * (1 - z)` at `1` and `z ↦ 2 / z` at `∞`. -/
+punctured unit disc: $`z \mapsto 2 \cdot z` at $`0`, $`z \mapsto 2 \cdot (1 - z)` at $`1` and
+$`z \mapsto 2 / z` at $`\infty`. -/
 noncomputable def coord : (q : Puncture) → q.neighborhood ≃ₜ ↥(Metric.ball (0 : ℂ) 1 \ {0})
   | zero => puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf.trans
       puncturedDiscOneHalfHomeomorphPuncturedDisc
@@ -434,24 +454,24 @@ theorem coe_coord_inf (z : inf.neighborhood) :
   (congrArg (2 * ·) (coe_puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf z)).trans
     (mul_one_div _ _)
 
-/-- The inverse puncture coordinate on `ℂ`: `w / 2` at `0`, `1 - w / 2` at `1`, and `2 / w`
-at `∞`. -/
+/-- The inverse puncture coordinate on $`\mathbb{C}`: $`w / 2` at $`0`, $`1 - w / 2` at $`1`, and
+$`2 / w` at $`\infty`. -/
 noncomputable def coordInv : Puncture → ℂ → ℂ
   | .zero, w => w / 2
   | .one, w => 1 - w / 2
   | .inf, w => 2 / w
 
-/-- The inverse coordinate at the puncture `0`. -/
+/-- The inverse coordinate at the puncture $`0`. -/
 @[simp]
 theorem coordInv_zero : coordInv zero = fun w => w / 2 :=
   (rfl)
 
-/-- The inverse coordinate at the puncture `1`. -/
+/-- The inverse coordinate at the puncture $`1`. -/
 @[simp]
 theorem coordInv_one : coordInv one = fun w => 1 - w / 2 :=
   (rfl)
 
-/-- The inverse coordinate at the puncture `∞`. -/
+/-- The inverse coordinate at the puncture $`\infty`. -/
 @[simp]
 theorem coordInv_inf : coordInv inf = fun w => 2 / w :=
   (rfl)
@@ -467,10 +487,10 @@ theorem coordInv_coord (q : Puncture) (y : q.neighborhood) :
 
 open Filter Topology
 
-/-- The end of the thrice-punctured sphere at a puncture, the filter of its punctured
-neighborhoods: the pullback along the affine coordinate of `𝓝 0` at `0`, of `𝓝 1` at `1` and of
-`cocompact ℂ` at `∞`. A map tends to a limit along it when it extends continuously across the
-puncture. -/
+/-- The end of the thrice-punctured sphere at a puncture, the filter of its punctured neighborhoods:
+the pullback along the affine coordinate of {lean}`𝓝 0` at $`0`, of {lean}`𝓝 1` at $`1` and of
+{lean}`cocompact ℂ` at $`\infty`. A map tends to a limit along it when it extends continuously
+across the puncture. -/
 noncomputable def endFilter : Puncture → Filter ThricePuncturedSphere
   | zero => comap ((↑) : ThricePuncturedSphere → ℂ) (𝓝 0)
   | one => comap ((↑) : ThricePuncturedSphere → ℂ) (𝓝 1)
@@ -488,8 +508,8 @@ theorem endFilter_one : one.endFilter = comap ((↑) : ThricePuncturedSphere →
 theorem endFilter_inf : inf.endFilter = comap ((↑) : ThricePuncturedSphere → ℂ) (cocompact ℂ) :=
   (rfl)
 
-/-- The end at each puncture is nontrivial: the thrice-punctured sphere is dense in `ℂ`, so it
-meets every neighborhood of `0` and of `1` and every complement of a compact set. -/
+/-- The end at each puncture is nontrivial: the thrice-punctured sphere is dense in $`\mathbb{C}`,
+so it meets every neighborhood of $`0` and of $`1` and every complement of a compact set. -/
 instance (q : Puncture) : q.endFilter.NeBot := by
   have hd : DenseRange ((↑) : ThricePuncturedSphere → ℂ) := by
     rw [DenseRange, range_coe, show ({0, 1} : Set ℂ)ᶜ = {1}ᶜ \ {0} by ext; simp [and_comm]]

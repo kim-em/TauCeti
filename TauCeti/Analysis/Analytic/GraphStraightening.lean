@@ -8,59 +8,66 @@ module
 public import TauCeti.Analysis.Analytic.HeightCompression
 import TauCeti.Topology.ContinuousOn.ClosedGraph
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening an ordered family of graphs
 
-Let `E` be a real Hilbert space, with points `(u, t)` of the cylinder `E × ℝ` having base point `u`
-and height `t`. Consider graphs of functions `φ ν : E → ℝ` over neighbourhoods `U ν` of a base point
-`c`, indexed by `ν ∈ ℤ`, whose heights `φ ν c` over `c` are distinct and tend to `-∞` and `+∞` as
-`ν` tends to `-∞` and `+∞`, and which form a locally finite family. Łojasiewicz straightens such a
-family near the vertical line through `c`: after restricting every graph to a small ball around
-`c`, an analytic automorphism `g` of the cylinder turns the restricted graphs into bounded,
-pairwise disjoint graphs of uniformly Lipschitz functions, whose heights tend to `∓∞` with `ν`
-uniformly over bounded parts of the base, while `g` pushes everything away from the line into the
-strip `|t| < 1`.
+Let $`E` be a real Hilbert space, with points $`(u, t)` of the cylinder $`E \times \mathbb{R}`
+having base point $`u` and height $`t`. Consider graphs of functions
+$`\varphi \nu : E \to \mathbb{R}` over neighbourhoods $`U \nu` of a base point $`c`, indexed by
+$`\nu \in \mathbb{Z}`, whose heights $`\varphi \nu c` over $`c` are distinct and tend to $`-\infty`
+and $`+\infty` as $`\nu` tends to $`-\infty` and $`+\infty`, and which form a locally finite family.
+Łojasiewicz straightens such a family near the vertical line through $`c`: after restricting every
+graph to a small ball around $`c`, an analytic automorphism $`g` of the cylinder turns the
+restricted graphs into bounded, pairwise disjoint graphs of uniformly Lipschitz functions, whose
+heights tend to $`\mp\infty` with $`\nu` uniformly over bounded parts of the base, while $`g` pushes
+everything away from the line into the strip $`|t| < 1`.
 
-`TauCeti.exists_straightening_graphOn` proves this, for any open set `G` containing the vertical
-line through `c`. It provides radii `a ν > 0` with `closedBall c (a ν) ⊆ U ν` and an automorphism
-`g` of `E × ℝ`, analytic with analytic inverse, such that the pieces
-`ψ ν = g '' (ball c (a ν)).graphOn (φ ν)` satisfy:
+{forward}`TauCeti.exists_straightening_graphOn` proves this, for any open set $`G` containing the
+vertical line through $`c`. It provides radii $`a \nu > 0` with
+$`\operatorname{closedBall}(c, a(\nu)) \subseteq U(\nu)` and an automorphism $`g` of
+$`E \times \mathbb{R}`, analytic with analytic inverse, such that the pieces
+$`\psi(\nu) = g\left(\operatorname{graphOn}(\operatorname{ball}(c, a(\nu)), \varphi(\nu))\right)`
+satisfy:
 
-1. `g` maps the complement of `G` into the strip `|t| < 1`;
-2. every `ψ ν` is bounded, and the `ψ ν` are pairwise disjoint;
-3. every bounded subset of `E` lies below all but finitely many of the `ψ ν`, that is, in their
-   projections to `E`;
-4. over every bounded subset of `E`, the heights of `ψ ν` tend to `+∞` as `ν → +∞` and to `-∞`
-   as `ν → -∞`, uniformly;
-5. the heights of any two points of one `ψ ν` differ by at most `3` times the distance of their
-   base points;
-6. the closure of `ψ ν` lies in the image of the whole graph of `φ ν` over `U ν`, and `g` maps
-   the rest of that graph into the strip `|t| < 1`; consequently the part of `ψ ν` outside the
-   strip is closed.
+1. $`g` maps the complement of $`G` into the strip $`|t| < 1`;
+2. every $`\psi \nu` is bounded, and the $`\psi \nu` are pairwise disjoint;
+3. every bounded subset of $`E` lies below all but finitely many of the $`\psi \nu`, that is, in
+   their projections to $`E`;
+4. over every bounded subset of $`E`, the heights of $`\psi \nu` tend to $`+\infty` as
+   $`\nu \to +\infty` and to $`-\infty` as $`\nu \to -\infty`, uniformly;
+5. the heights of any two points of one $`\psi \nu` differ by at most $`3` times the distance of
+   their base points;
+6. the closure of $`\psi \nu` lies in the image of the whole graph of $`\varphi \nu` over $`U \nu`,
+   and $`g` maps the rest of that graph into the strip $`|t| < 1`; consequently the part of
+   $`\psi \nu` outside the strip is closed.
 
-Only Lipschitz continuity of each `φ ν` near `c` is assumed. Analytic functions satisfy this
-hypothesis, by `ContDiffAt.exists_lipschitzOnWith`.
+Only Lipschitz continuity of each $`\varphi \nu` near $`c` is assumed. Analytic functions satisfy
+this hypothesis, by {name}`ContDiffAt.exists_lipschitzOnWith`.
 
-The automorphism is `g = g₂ ∘ g₁ ∘ τ`, where `τ` translates `c` to the origin and `g₁` and `g₂` are
-the base scaling and the height compression of `TauCeti.Analysis.Analytic.HeightCompression`. The
-choices behind it are made in three steps. Disjoint compact height intervals `Δ ν` around the
-heights `φ ν c` form a locally finite family
-(`TauCeti.exists_closedBall_pairwiseDisjoint_locallyFinite`). The radii `a ν` are chosen so that
-`φ ν` maps `closedBall c (a ν)` into `Δ ν` with a Lipschitz constant `K ν`. Finally a tube
-`‖u - c‖ ≤ γ t` around the vertical line is chosen inside `G` and away from the parts of the graphs
-outside these balls (`IsOpen.exists_tube_subset`). The scaling function `h` of `g₁` is then any
-positive analytic function given by `TauCeti.exists_analyticOnNhd_sqrt_sq_sub_one_lt_mul` for the
-intervals `Δ ν`, the tube radius `γ`, lower bounds depending on `K ν`, `a ν` and `|ν|`, and
-Lipschitz constants `(K ν + 1)⁻¹`.
+The automorphism is $`g = g_2 \circ g_1 \circ \tau`, where $`\tau` translates $`c` to the origin and
+$`g_1` and $`g_2` are the base scaling and the height compression of
+{module}`TauCeti.Analysis.Analytic.HeightCompression`. The choices behind it are made in three
+steps. Disjoint compact height intervals $`\Delta \nu` around the heights $`\varphi \nu c` form a
+locally finite family ({name}`TauCeti.exists_closedBall_pairwiseDisjoint_locallyFinite`). The radii
+$`a \nu` are chosen so that $`\varphi \nu` maps $`\operatorname{closedBall}(c, a(\nu))` into
+$`\Delta \nu` with a Lipschitz constant $`K \nu`. Finally a tube $`\|u - c\| \le \gamma t` around
+the vertical line is chosen inside $`G` and away from the parts of the graphs outside these balls
+({name}`IsOpen.exists_tube_subset`). The scaling function $`h` of $`g_1` is then any positive
+analytic function given by {name}`TauCeti.exists_analyticOnNhd_sqrt_sq_sub_one_lt_mul` for the
+intervals $`\Delta \nu`, the tube radius $`\gamma`, lower bounds depending on $`K \nu`, $`a \nu` and
+$`|\nu|`, and Lipschitz constants $`(K \nu + 1)^{-1}`.
 
 ## Main results
 
-* `TauCeti.exists_straightening_graphOn`: the straightening of the family of graphs.
+* {forward}`TauCeti.exists_straightening_graphOn`: the straightening of the family of graphs.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §2, Lemma 10.
 -/
 
@@ -76,8 +83,9 @@ section Straightening
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
 omit [InnerProductSpace ℝ E] [CompleteSpace E] in
-/-- Step 2 of the straightening: a function that is Lipschitz near `0` is Lipschitz on a small
-closed ball inside a given neighbourhood of `0`, where it moves the value at `0` by at most `ε`. -/
+/-- Step 2 of the straightening: a function that is Lipschitz near $`0` is Lipschitz on a small
+closed ball inside a given neighbourhood of $`0`, where it moves the value at $`0` by at most
+{lean}`ε`. -/
 private theorem exists_radius_lipschitzOnWith_mapsTo_closedBall {φ : E → ℝ} {U : Set E}
     (hφ : ∃ K, ∃ s ∈ 𝓝 (0 : E), LipschitzOnWith K φ s) (hU : U ∈ 𝓝 (0 : E)) {ε : ℝ}
     (hε : 0 < ε) :
@@ -101,9 +109,9 @@ private theorem exists_radius_lipschitzOnWith_mapsTo_closedBall {φ : E → ℝ}
         nlinarith
 
 omit [InnerProductSpace ℝ E] [CompleteSpace E] in
-/-- Step 3 of the straightening: a tube `‖u‖ ≤ γ t` around the vertical axis, with radius locally
-bounded below, such that every point outside the open set `G` or in the closure of the graphs
-outside the balls `ball 0 (a ν)` lies outside the tube. -/
+/-- Step 3 of the straightening: a tube $`\|u\| \le \gamma t` around the vertical axis, with radius
+locally bounded below, such that every point outside the open set {lean}`G` or in the closure of the
+graphs outside the balls $`\operatorname{ball}(0, a(\nu))` lies outside the tube. -/
 private theorem exists_tube_of_locallyFinite_graphOn {φ : ℤ → E → ℝ} {U : ℤ → Set E}
     {a : ℤ → ℝ} {G : Set (E × ℝ)} (hlf : LocallyFinite fun ν ↦ (U ν).graphOn (φ ν))
     (hG : IsOpen G) (hcG : ∀ t, ((0 : E), t) ∈ G) (ha : ∀ ν, 0 < a ν) :
@@ -145,8 +153,8 @@ private theorem closure_image_graphOn_ball_subset {g : E × ℝ ≃ E × ℝ} (h
   exact hcl.trans (image_mono hU)
 
 omit [InnerProductSpace ℝ E] [CompleteSpace E] in
-/-- The part of a graph outside the balls `ball 0 (a ν)` is mapped into the strip `|t| < 1`, if
-every point outside the tube-avoiding region is. -/
+/-- The part of a graph outside the balls {lean}`ball 0 (a ν)` is mapped into the strip $`|t| < 1`,
+if every point outside the tube-avoiding region is. -/
 private theorem mapsTo_graphOn_diff_ball {g : E × ℝ → E × ℝ} {φ : ℤ → E → ℝ} {U : ℤ → Set E}
     {a : ℤ → ℝ} {G : Set (E × ℝ)}
     (hfar : ∀ p : E × ℝ, p ∉ G ∩ (closure (⋃ ν, (U ν \ ball 0 (a ν)).graphOn (φ ν)))ᶜ →
@@ -157,8 +165,9 @@ private theorem mapsTo_graphOn_diff_ball {g : E × ℝ → E × ℝ} {φ : ℤ �
   exact hnot ⟨u, hb, rfl⟩
 
 omit [InnerProductSpace ℝ E] [CompleteSpace E] in
-/-- If the closure of the image of `S` lies in the image of `T`, and `T \ S` is mapped into the
-strip `|t| < 1`, then the part of the image of `S` outside the strip is closed. -/
+/-- If the closure of the image of {lean}`S` lies in the image of {lean}`T`, and {lean}`T \ S` is
+mapped into the strip $`|t| < 1`, then the part of the image of {lean}`S` outside the strip is
+closed. -/
 private theorem isClosed_image_inter_of_closure_subset {X : Type*} {g : X → E × ℝ} {S T : Set X}
     (hcl : closure (g '' S) ⊆ g '' T) (hdiff : MapsTo g (T \ S) {p | |p.2| < 1}) :
     IsClosed (g '' S ∩ {p | 1 ≤ |p.2|}) := by
@@ -170,8 +179,8 @@ private theorem isClosed_image_inter_of_closure_subset {X : Type*} {g : X → E 
   · exact ⟨mem_image_of_mem g hqS, hp'.2⟩
   · exact absurd hp'.2 (not_le.2 (hdiff ⟨hq, hqS⟩))
 
-/-- Over a bounded part of the base, the images of the graph pieces, indexed by `ν`, contain all
-of it for all but finitely many `ν`. -/
+/-- Over a bounded part of the base, the images of the graph pieces, indexed by $`\nu`, contain all
+of it for all but finitely many $`\nu`. -/
 private theorem eventually_subset_fst_image_straightening {h : ℝ → ℝ} (hh : ∀ t, h t ≠ 0)
     {φ : ℤ → E → ℝ} {Δ : ℤ → Set ℝ} {a M : ℤ → ℝ} {K : ℤ → ℝ≥0} (ha : ∀ ν, 0 < a ν)
     (ha1 : ∀ ν, a ν ≤ 1) (haL : ∀ ν, LipschitzOnWith (K ν) (φ ν) (closedBall 0 (a ν)))
@@ -221,8 +230,8 @@ private theorem eventually_subset_fst_image_straightening {h : ℝ → ℝ} (hh 
       simp only [Equiv.trans_apply, heightCompression_apply]⟩
 
 omit [CompleteSpace E] in
-/-- Over a bounded part of the base, the heights of the images of the pieces `S ν` tend to `+∞`
-as `ν → +∞` and to `-∞` as `ν → -∞`. -/
+/-- Over a bounded part of the base, the heights of the images of the pieces $`S \nu` tend to
+$`+\infty` as $`\nu \to +\infty` and to $`-\infty` as $`\nu \to -\infty`. -/
 private theorem eventually_le_snd_image_straightening {h : ℝ → ℝ} (hh : ∀ t, h t ≠ 0)
     {φ : ℤ → E → ℝ} {Δ : ℤ → Set ℝ} {S : ℤ → Set (E × ℝ)}
     (htop : Tendsto (fun ν ↦ φ ν 0) atTop atTop) (hbot : Tendsto (fun ν ↦ φ ν 0) atBot atBot)
@@ -258,8 +267,8 @@ private theorem eventually_le_snd_image_straightening {h : ℝ → ℝ} (hh : �
       linarith [(hΔbd ht).2, neg_abs_le (√(1 + ‖p.1‖ ^ 2) * (sinh R / sinh 1)), hT hpB])
 
 omit [CompleteSpace E] in
-/-- The heights of any two points of the image of the piece over `ball 0 a` differ by at most `3`
-times the distance of their base points. -/
+/-- The heights of any two points of the image of the piece over {lean}`ball 0 a` differ by at most
+$`3` times the distance of their base points. -/
 private theorem dist_snd_le_three_mul_dist_fst_straightening {h : ℝ → ℝ} (hh : ∀ t, h t ≠ 0)
     (hpos : ∀ t, 0 < h t) {φ : E → ℝ} {Δ : Set ℝ} {a M : ℝ} {K : ℝ≥0} {ν : ℤ} (ha : 0 < a)
     (ha1 : a ≤ 1) (haL : LipschitzOnWith K φ (closedBall 0 a))
@@ -282,8 +291,8 @@ private theorem dist_snd_le_three_mul_dist_fst_straightening {h : ℝ → ℝ} (
     nlinarith [NNReal.coe_nonneg (K + 1)⁻¹]
 
 /-- Step 4 of the straightening, with the choices of steps 1 to 3 as hypotheses: the scaling
-function `h` and the automorphism `g = g₂ ∘ g₁`, and the verification of the conclusions for
-`c = 0`. -/
+function $`h` and the automorphism $`g = g_2 \circ g_1`, and the verification of the conclusions for
+$`c = 0`. -/
 private theorem exists_straightening_graphOn_of_data {φ : ℤ → E → ℝ} {U : ℤ → Set E}
     {G : Set (E × ℝ)} {Δ : ℤ → Set ℝ} {a : ℤ → ℝ} {K : ℤ → ℝ≥0} {γ : ℝ → ℝ}
     (htop : Tendsto (fun ν ↦ φ ν 0) atTop atTop) (hbot : Tendsto (fun ν ↦ φ ν 0) atBot atBot)
@@ -348,7 +357,7 @@ private theorem exists_straightening_graphOn_of_data {φ : ℤ → E → ℝ} {U
     exact fun p hp ↦ ⟨mem_univ _, (hSΔ _ p hp).2⟩
 
 /-- The straightening of an ordered family of graphs near the vertical line through the origin:
-the case `c = 0` of `exists_straightening_graphOn`. -/
+the case $`c = 0` of {forward}`exists_straightening_graphOn`. -/
 private theorem exists_straightening_graphOn_zero {φ : ℤ → E → ℝ} {U : ℤ → Set E}
     {G : Set (E × ℝ)} (hU : ∀ ν, U ν ∈ 𝓝 (0 : E))
     (hφ : ∀ ν, ∃ K, ∃ s ∈ 𝓝 (0 : E), LipschitzOnWith K (φ ν) s)
@@ -381,22 +390,28 @@ private theorem exists_straightening_graphOn_zero {φ : ℤ → E → ℝ} {U : 
   have := abs_le.1 ((Real.dist_eq _ _).symm.trans_le ht)
   constructor <;> linarith [(hε ν).2]
 
-/-- **Łojasiewicz's straightening of an ordered family of graphs.** Let `φ ν : E → ℝ`, for `ν ∈ ℤ`,
-be Lipschitz near `c`, with graphs over neighbourhoods `U ν` of `c` forming a locally finite family,
-and with heights `φ ν c` which are distinct and tend to `-∞` and `+∞` as `ν` tends to `-∞` and `+∞`.
-Let `G` be an open set containing the vertical line through `c`. Then there are radii `a ν > 0` with
-`closedBall c (a ν) ⊆ U ν` and an automorphism `g` of `E × ℝ`, analytic with analytic inverse,
-such that the images `ψ ν = g '' (ball c (a ν)).graphOn (φ ν)` of the graphs over the balls
-satisfy:
+/-- *Łojasiewicz's straightening of an ordered family of graphs.* Let
+$`\varphi \nu : E \to \mathbb{R}`, for $`\nu \in \mathbb{Z}`, be Lipschitz near {lean}`c`, with
+graphs over neighbourhoods $`U \nu` of {lean}`c` forming a locally finite family, and with heights
+$`\varphi \nu c` which are distinct and tend to $`-\infty` and $`+\infty` as $`\nu` tends to
+$`-\infty` and $`+\infty`. Let {lean}`G` be an open set containing the vertical line through
+{lean}`c`. Then there are radii $`a \nu > 0` with
+$`\operatorname{closedBall}(c, a(\nu)) \subseteq U(\nu)` and an automorphism $`g` of
+$`E \times \mathbb{R}`, analytic with analytic inverse, such that the images
+$`\psi(\nu) = g\left(\operatorname{graphOn}(\operatorname{ball}(c, a(\nu)), \varphi(\nu))\right)` of
+the graphs over the balls satisfy:
 
-* `g` maps the complement of `G` into the strip `|t| < 1`;
-* every `ψ ν` is bounded, and the `ψ ν` are pairwise disjoint;
-* every bounded set `B ⊆ E` lies in the projection of `ψ ν` for all but finitely many `ν`;
-* over every bounded set `B ⊆ E`, the heights of the points of `ψ ν` exceed any given `R` for all
-  large `ν`, and lie below it for all small `ν`;
-* the points of each `ψ ν` satisfy `dist p.2 q.2 ≤ 3 * dist p.1 q.1`;
-* the closure of `ψ ν` lies in the image under `g` of the graph of `φ ν` over `U ν`, the rest of
-  which `g` maps into the strip `|t| < 1`, so that `ψ ν ∩ {p | 1 ≤ |p.2|}` is closed. -/
+* $`g` maps the complement of {lean}`G` into the strip $`|t| < 1`;
+* every $`\psi \nu` is bounded, and the $`\psi \nu` are pairwise disjoint;
+* every bounded set $`B \subseteq E` lies in the projection of $`\psi \nu` for all but finitely many
+  $`\nu`;
+* over every bounded set $`B \subseteq E`, the heights of the points of $`\psi \nu` exceed any given
+  $`R` for all large $`\nu`, and lie below it for all small $`\nu`;
+* the points of each $`\psi \nu` satisfy
+  $`\operatorname{dist}(p_2, q_2) \le 3 \operatorname{dist}(p_1, q_1)`;
+* the closure of $`\psi \nu` lies in the image under $`g` of the graph of $`\varphi \nu` over
+  $`U \nu`, the rest of which $`g` maps into the strip $`|t| < 1`, so that
+  $`\psi(\nu) \cap \{p \mid 1 \le |p_2|\}` is closed. -/
 theorem exists_straightening_graphOn {φ : ℤ → E → ℝ} {U : ℤ → Set E} {c : E}
     {G : Set (E × ℝ)} (hU : ∀ ν, U ν ∈ 𝓝 c)
     (hφ : ∀ ν, ∃ K, ∃ s ∈ 𝓝 c, LipschitzOnWith K (φ ν) s) (hinj : Injective fun ν ↦ φ ν c)

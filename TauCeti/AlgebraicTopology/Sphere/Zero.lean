@@ -9,33 +9,38 @@ public import Mathlib.Analysis.Normed.Group.BallSphere
 public import Mathlib.Analysis.Normed.Module.Ball.Action
 public import TauCeti.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-sphere
 
 Every sphere in a one-dimensional real normed space is finite and discrete. If a sphere centered
-at zero contains `p`, it consists of `p` and its antipode `-p`. On the unit sphere, these two
-points are distinct, so the component of `-p` is the only path component other than that of `p`.
+at zero contains $`p`, it consists of $`p` and its antipode $`-p`. On the unit sphere, these two
+points are distinct, so the component of $`-p` is the only path component other than that of $`p`.
 
 These are the inputs for the degree-zero computation of the reduced homology of spheres, which is
 the base case of the induction on dimension through the suspension isomorphism.
 
 ## Main results
 
-* `TauCeti.sphere_eq_pair_of_finrank_eq_one`: a sphere centered at zero containing `p` is `{p, -p}`.
-* `TauCeti.finite_sphere_of_finrank_eq_one`: every sphere is finite.
-* `TauCeti.finiteDimensional_of_injective_sphere`: if the unit sphere of `E` injects into the unit
-  sphere of a space of dimension `dim E + 1`, then `E` is finite-dimensional.
-* `TauCeti.discreteTopology_sphere_of_finrank_eq_one`: every sphere is discrete.
-* `TauCeti.zerothHomotopySphereUnique`: the path component of `-p` is the unique path component
-  other than that of `p`.
-* `TauCeti.exists_continuous_injective_range_sphere_eq_pair`: two distinct points of a topological
-  space are the image of a continuous injection of the `0`-sphere of `ℝ`.
-* `TauCeti.exists_homeomorph_apply_eq_of_finrank_eq_one`: a homeomorphism onto the closed unit
-  ball carrying exactly the image of an injection of the unit sphere onto the sphere can be chosen
-  to invert that injection.
-* `TauCeti.exists_range_eq_sphere_of_finrank_eq_one`: in a one-dimensional real normed space, the
-  image of any map of the unit sphere is a round sphere, of positive radius when injective.
+* {forward}`TauCeti.sphere_eq_pair_of_finrank_eq_one`: a sphere centered at zero containing $`p` is
+  $`\{p, -p\}`.
+* {forward}`TauCeti.finite_sphere_of_finrank_eq_one`: every sphere is finite.
+* {forward}`TauCeti.finiteDimensional_of_injective_sphere`: if the unit sphere of $`E` injects into
+  the unit sphere of a space of dimension $`\dim E + 1`, then $`E` is finite-dimensional.
+* {forward}`TauCeti.discreteTopology_sphere_of_finrank_eq_one`: every sphere is discrete.
+* {forward}`TauCeti.zerothHomotopySphereUnique`: the path component of $`-p` is the unique path
+  component other than that of $`p`.
+* {forward}`TauCeti.exists_continuous_injective_range_sphere_eq_pair`: two distinct points of a
+  topological space are the image of a continuous injection of the $`0`-sphere of $`\mathbb{R}`.
+* {forward}`TauCeti.exists_homeomorph_apply_eq_of_finrank_eq_one`: a homeomorphism onto the closed
+  unit ball carrying exactly the image of an injection of the unit sphere onto the sphere can be
+  chosen to invert that injection.
+* {forward}`TauCeti.exists_range_eq_sphere_of_finrank_eq_one`: in a one-dimensional real normed
+  space, the image of any map of the unit sphere is a round sphere, of positive radius when
+  injective.
 -/
 
 public section
@@ -72,9 +77,10 @@ theorem finite_sphere_of_finrank_eq_one (h : finrank ℝ E = 1) (x : E) (r : ℝ
   rw [← ht]
   exact hs.image _
 
-/-- If the unit sphere of a real normed space `E` injects into the unit sphere of a real normed
-space of dimension `dim E + 1`, then `E` is finite-dimensional: otherwise the target has dimension
-`1`, so its sphere is finite, while the sphere of an infinite-dimensional space is infinite. -/
+/-- If the unit sphere of a real normed space {lean}`E` injects into the unit sphere of a real
+normed space of dimension $`\dim E + 1`, then {lean}`E` is finite-dimensional: otherwise the target
+has dimension $`1`, so its sphere is finite, while the sphere of an infinite-dimensional space is
+infinite. -/
 theorem finiteDimensional_of_injective_sphere {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : sphere (0 : E) 1 → sphere (0 : F) 1}
     (hEF : finrank ℝ F = finrank ℝ E + 1) (hf : Function.Injective f) : FiniteDimensional ℝ E := by
@@ -97,8 +103,8 @@ theorem zerothHomotopy_mk_neg_ne (h : finrank ℝ E = 1) (p : sphere (0 : E) 1) 
   fun hc ↦ ne_neg_of_mem_unit_sphere ℝ p
     (ZerothHomotopy.mk_injective_of_totallyDisconnectedSpace hc).symm
 
-/-- On the unit sphere of a one-dimensional real normed space, the path component of `-p` is the
-unique path component other than that of `p`. -/
+/-- On the unit sphere of a one-dimensional real normed space, the path component of $`-p` is the
+unique path component other than that of {lean}`p`. -/
 @[instance_reducible]
 def zerothHomotopySphereUnique (h : finrank ℝ E = 1) (p : sphere (0 : E) 1) :
     Unique {c : ZerothHomotopy (sphere (0 : E) 1) // c ≠ ZerothHomotopy.mk p} :=
@@ -121,7 +127,7 @@ lemma zerothHomotopySphereUnique_default (h : finrank ℝ E = 1) (p : sphere (0 
 
 
 /-- Two distinct points of a topological space are the image of a continuous injection of the
-`0`-sphere of `ℝ`. -/
+$`0`-sphere of $`\mathbb{R}`. -/
 theorem exists_continuous_injective_range_sphere_eq_pair {Y : Type*} [TopologicalSpace Y]
     {p q : Y} (hpq : p ≠ q) :
     ∃ h : sphere (0 : ℝ) 1 → Y, Continuous h ∧ Function.Injective h ∧ Set.range h = {p, q} := by
@@ -146,10 +152,10 @@ theorem exists_continuous_injective_range_sphere_eq_pair {Y : Type*} [Topologica
       · exact ⟨negOne, by simp [negOne, (by norm_num : (-1 : ℝ) ≠ 1)]⟩
       · exact ⟨one, by simp [one]⟩
 
-/-- A homeomorphism from a set `C` containing the image of an injective map `τ` on the unit sphere
-`S⁰` of a space of dimension `1` onto the closed unit ball of that space, carrying exactly the image
-of `τ` onto the unit sphere, can be chosen to invert `τ`: if it does not, its composite with the
-negation of the ball does. -/
+/-- A homeomorphism from a set {lean}`C` containing the image of an injective map {lean}`τ` on the
+unit sphere $`S^0` of a space of dimension $`1` onto the closed unit ball of that space, carrying
+exactly the image of {lean}`τ` onto the unit sphere, can be chosen to invert {lean}`τ`: if it does
+not, its composite with the negation of the ball does. -/
 theorem exists_homeomorph_apply_eq_of_finrank_eq_one {X : Type*} [TopologicalSpace X]
     {τ : sphere (0 : E) 1 → X} (hE : finrank ℝ E = 1) (hτ : Function.Injective τ) {C : Set X}
     (hC : Set.range τ ⊆ C) (e : C ≃ₜ closedBall (0 : E) 1)

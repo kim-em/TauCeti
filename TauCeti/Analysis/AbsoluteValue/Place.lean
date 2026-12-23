@@ -12,97 +12,121 @@ public import TauCeti.Analysis.AbsoluteValue.Equivalence
 import Mathlib.Analysis.Normed.Field.Ultra
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.Analysis.AbsoluteValue.Rpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Places of a field of characteristic zero as `ℚ`-normalised absolute values
+# Places of a field of characteristic zero as $`\mathbb{Q}`-normalised absolute values
 
-For a field `L` of characteristic zero, a *place* of `L` is an absolute value
-`w : AbsoluteValue L ℝ` whose restriction `w.under ℚ` to `ℚ` is the real absolute value or a
-`p`-adic one (`Rat.AbsoluteValue.IsStandard`). The type of places is the subtype
-`AbsoluteValue.Place L := {w : AbsoluteValue L ℝ // Rat.AbsoluteValue.IsStandard (w.under ℚ)}`;
-no other normalisation predicate is introduced. Finite and infinite places are one type: a place
-`w` is finite when `IsNonarchimedean w`, equivalently when `w.under ℚ` is `p`-adic
-(`AbsoluteValue.Place.isNonarchimedean_iff`), and infinite otherwise, equivalently when `w.under ℚ`
-is the real absolute value (`AbsoluteValue.Place.not_isNonarchimedean_iff`).
+For a field $`L` of characteristic zero, a _place_ of $`L` is an absolute value $`w` (an
+{name}`AbsoluteValue` on $`L` with values in $`\mathbb{R}`) whose restriction $`w|_{\mathbb{Q}}` to
+$`\mathbb{Q}` is the real absolute value or a $`p`-adic one ({name}`Rat.AbsoluteValue.IsStandard`).
+The type of places is the subtype
+$`\{w : L \to \mathbb{R} \mid w|_{\mathbb{Q}} \text{ is standard}\}` ({forward}`AbsoluteValue.Place`
+of $`L`, an absolute value $`w` with values in $`\mathbb{R}` being kept when
+{name}`Rat.AbsoluteValue.IsStandard` holds for $`w|_{\mathbb{Q}}`); no other normalisation predicate
+is introduced. Finite and infinite places are one type: a place $`w` is finite when
+{name}`IsNonarchimedean` $`w`, equivalently when $`w|_{\mathbb{Q}}` is $`p`-adic
+({forward}`AbsoluteValue.Place.isNonarchimedean_iff`), and infinite otherwise, equivalently when
+$`w|_{\mathbb{Q}}` is the real absolute value
+({forward}`AbsoluteValue.Place.not_isNonarchimedean_iff`).
 
-The normalisation on `ℚ` is the one that is stable under restriction: a place of `L` restricts to a
-place of every subfield (`AbsoluteValue.Place.under`), and a group acting on `L` by ring
-automorphisms acts on the places (`AbsoluteValue.Place.instMulAction`), without changing the
-restriction to a subring that it fixes pointwise. It is not the normalisation of Mathlib's
-`NumberField.FinitePlace`: on `ℚ(√5)` the place above `5` takes the value `5 ^ (-1/2)` at `√5`,
-where `NumberField.FinitePlace` takes the value `1/5`.
+The normalisation on $`\mathbb{Q}` is the one that is stable under restriction: a place of $`L`
+restricts to a place of every subfield ({forward}`AbsoluteValue.Place.under`), and a group acting on
+$`L` by ring automorphisms acts on the places ({forward}`AbsoluteValue.Place.instMulAction`),
+without changing the restriction to a subring that it fixes pointwise. It is not the normalisation
+of Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.Completion.FinitePlace")}`NumberField.FinitePlace`:
+on $`\mathbb{Q}(\sqrt{5})` the place above $`5` takes the value $`5^{-1/2}` at $`\sqrt{5}`, where
+{name (scope := "Mathlib.NumberTheory.NumberField.Completion.FinitePlace")}`NumberField.FinitePlace`
+takes the value $`1/5`.
 
-Two equivalent places are equal (`AbsoluteValue.Place.eq_of_isEquiv`), so each absolute value of
-`L` is equivalent to at most one place (`AbsoluteValue.Place.subsingleton_setOf_isEquiv`). An
-absolute value `w` whose restriction to `ℚ` is nontrivial is equivalent to exactly one place
-(`AbsoluteValue.Place.existsUnique_isEquiv_of_isNontrivial_under`), its `ℚ`-normalised
-representative `AbsoluteValue.toPlace`. By Ostrowski's theorem `w.under ℚ` is the `c`-th root of the
-real or of a `p`-adic absolute value for some `c > 0`, and `x ↦ w x ^ c` is the place: in both
-cases it is at most the real absolute value on the natural numbers, which is enough for the
-triangle inequality (`AbsoluteValue.rpow_add_le_of_forall_natCast`). When `L` is algebraic over
-`ℚ`, the restriction to `ℚ` of a nontrivial absolute value is nontrivial
-(`AbsoluteValue.isNontrivial_iff_of_liesOver`), so every nontrivial absolute value of `L` is
-equivalent to exactly one place (`AbsoluteValue.Place.existsUnique_isEquiv`), and the places are
-the places of `L` in the classical sense. For a field that is not algebraic over `ℚ` the places are
-only the `ℚ`-normalised absolute values: on `ℚ(t)` the `t`-adic absolute value is nontrivial and
-trivial on `ℚ`, so it is equivalent to no place.
+Two equivalent places are equal ({forward}`AbsoluteValue.Place.eq_of_isEquiv`), so each absolute
+value of $`L` is equivalent to at most one place
+({forward}`AbsoluteValue.Place.subsingleton_setOf_isEquiv`). An absolute value $`w` whose
+restriction to $`\mathbb{Q}` is nontrivial is equivalent to exactly one place
+({forward}`AbsoluteValue.Place.existsUnique_isEquiv_of_isNontrivial_under`), its
+$`\mathbb{Q}`-normalised representative {forward}`AbsoluteValue.toPlace`. By Ostrowski's theorem
+$`w|_{\mathbb{Q}}` is the $`c`-th root of the real or of a $`p`-adic absolute value for some
+$`c > 0`, and $`x \mapsto w x^c` is the place: in both cases it is at most the real absolute value
+on the natural numbers, which is enough for the triangle inequality
+({name}`AbsoluteValue.rpow_add_le_of_forall_natCast`). When $`L` is algebraic over $`\mathbb{Q}`,
+the restriction to $`\mathbb{Q}` of a nontrivial absolute value is nontrivial
+({name}`AbsoluteValue.isNontrivial_iff_of_liesOver`), so every nontrivial absolute value of $`L` is
+equivalent to exactly one place ({forward}`AbsoluteValue.Place.existsUnique_isEquiv`), and the
+places are the places of $`L` in the classical sense. For a field that is not algebraic over
+$`\mathbb{Q}` the places are only the $`\mathbb{Q}`-normalised absolute values: on $`\mathbb{Q}(t)`
+the $`t`-adic absolute value is nontrivial and trivial on $`\mathbb{Q}`, so it is equivalent to no
+place.
 
-The comparisons with Mathlib's `NumberField.InfinitePlace` and `NumberField.FinitePlace` are in
-`TauCeti.NumberTheory.NumberField.PlacesOver.Place`.
+The comparisons with Mathlib's
+{name (scope := "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic")}`NumberField.InfinitePlace`
+and
+{name (scope := "Mathlib.NumberTheory.NumberField.Completion.FinitePlace")}`NumberField.FinitePlace`
+are in {module -checked}`TauCeti.NumberTheory.NumberField.PlacesOver.Place`.
 
 ## Main definitions
 
-* `AbsoluteValue.Place L`: the `ℚ`-normalised absolute values of a field `L` of characteristic zero.
-* `AbsoluteValue.Place.under K`: the restriction of a place to a subfield `K`.
-* `AbsoluteValue.Place.comap`: the restriction of a place along a field embedding; restriction
-  to a subfield is the case of its inclusion (`AbsoluteValue.Place.comap_algebraMap`).
-* `AbsoluteValue.Place.instMulAction`: the action `(g • w) x = w (g⁻¹ • x)` of a group acting on `L`
-  by ring automorphisms.
-* `AbsoluteValue.toPlace`: the place equivalent to an absolute value whose restriction to `ℚ` is
-  nontrivial.
+* {forward}`AbsoluteValue.Place` $`L`: the $`\mathbb{Q}`-normalised absolute values of a field $`L`
+  of characteristic zero.
+* {forward}`AbsoluteValue.Place.under` $`K`: the restriction of a place to a subfield $`K`.
+* {forward}`AbsoluteValue.Place.comap`: the restriction of a place along a field embedding;
+  restriction to a subfield is the case of its inclusion
+  ({forward}`AbsoluteValue.Place.comap_algebraMap`).
+* {forward}`AbsoluteValue.Place.instMulAction`: the action $`(g \cdot w) x = w (g^{-1} \cdot x)` of
+  a group acting on $`L` by ring automorphisms.
+* {forward}`AbsoluteValue.toPlace`: the place equivalent to an absolute value whose restriction to
+  $`\mathbb{Q}` is nontrivial.
 
 ## Main results
 
-* `AbsoluteValue.Place.eq_of_isEquiv`, `AbsoluteValue.Place.isEquiv_iff_eq`: equivalent places are
-  equal.
-* `AbsoluteValue.Place.isNonarchimedean_iff`, `AbsoluteValue.Place.not_isNonarchimedean_iff`: a
-  place is finite if and only if its restriction to `ℚ` is `p`-adic, and infinite if and only if it
-  is real.
-* `AbsoluteValue.Place.apply_natCast_lt_one_of_under_eq_padic`: a place above `p` is less than one
-  at `p`.
-* `AbsoluteValue.Place.exists_prime_apply_natCast_lt_one`: a finite place is less than one at
-  some prime number.
-* `AbsoluteValue.Place.under_smul`: the action does not change the restriction to a subfield that
-  the group fixes pointwise.
-* `AbsoluteValue.Place.mem_stabilizer_of_forall_apply_smul_sub_pow_lt_one`: an element satisfying
-  the congruences `w (σ • x - x ^ q) < 1` whenever `w x ≤ 1` fixes the place `w`.
-* `AbsoluteValue.Place.existsUnique_isEquiv_of_isNontrivial_under`,
-  `AbsoluteValue.Place.existsUnique_isEquiv`: an absolute value whose restriction to `ℚ` is
-  nontrivial, and so, when `L` is algebraic over `ℚ`, every nontrivial absolute value, is
-  equivalent to exactly one place.
-* `AbsoluteValue.toPlace_eq_iff`, `AbsoluteValue.Place.toPlace_val`, `AbsoluteValue.toPlace_smul`,
-  `AbsoluteValue.under_toPlace`: the normalised representative is characterised by equivalence,
-  is the identity on places, and commutes with the action and with restriction.
+* {forward}`AbsoluteValue.Place.eq_of_isEquiv`, {forward}`AbsoluteValue.Place.isEquiv_iff_eq`:
+  equivalent places are equal.
+* {forward}`AbsoluteValue.Place.isNonarchimedean_iff`,
+  {forward}`AbsoluteValue.Place.not_isNonarchimedean_iff`: a place is finite if and only if its
+  restriction to $`\mathbb{Q}` is $`p`-adic, and infinite if and only if it is real.
+* {forward}`AbsoluteValue.Place.apply_natCast_lt_one_of_under_eq_padic`: a place above $`p` is less
+  than one at $`p`.
+* {forward}`AbsoluteValue.Place.exists_prime_apply_natCast_lt_one`: a finite place is less than one
+  at some prime number.
+* {forward}`AbsoluteValue.Place.under_smul`: the action does not change the restriction to a
+  subfield that the group fixes pointwise.
+* {forward}`AbsoluteValue.Place.mem_stabilizer_of_forall_apply_smul_sub_pow_lt_one`: an element
+  satisfying the congruences $`w (\sigma \cdot x - x^q) < 1` whenever $`w x \le 1` fixes the place
+  $`w`.
+* {forward}`AbsoluteValue.Place.existsUnique_isEquiv_of_isNontrivial_under`,
+  {forward}`AbsoluteValue.Place.existsUnique_isEquiv`: an absolute value whose restriction to
+  $`\mathbb{Q}` is nontrivial, and so, when $`L` is algebraic over $`\mathbb{Q}`, every nontrivial
+  absolute value, is equivalent to exactly one place.
+* {forward}`AbsoluteValue.toPlace_eq_iff`, {forward}`AbsoluteValue.Place.toPlace_val`,
+  {forward}`AbsoluteValue.toPlace_smul`, {forward}`AbsoluteValue.under_toPlace`: the normalised
+  representative is characterised by equivalence, is the identity on places, and commutes with the
+  action and with restriction.
 
 ## Acknowledgments
 
-Using absolute values for the places of algebraic extensions of `ℚ`, so that finite and infinite
-places are one type, follows the advice of Thomas Browning and Jz Pan on the Lean Zulip, in the
-Riemann-Hypothesis channel, topic Library design discrepancies between RH/Mathlib/TauCeti:
-<https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643780662>
+Using absolute values for the places of algebraic extensions of $`\mathbb{Q}`, so that finite and
+infinite places are one type, follows the advice of Thomas Browning and Jz Pan on the Lean Zulip, in
+the Riemann-Hypothesis channel, topic Library design discrepancies between RH/Mathlib/TauCeti:
+{url}`https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643780662`
 and
-<https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643806146>.
+{url}`https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643806146`.
 
-The construction of the normalised representative `AbsoluteValue.toPlace` follows
-`AbsoluteValue.normalization` in Jz Pan's lean-iwasawa
-(<https://github.com/acmepjz/lean-iwasawa>, branch `autoformalize.v1` at `7666c16`,
-`Iwasawalib/NumberTheory/AbsoluteValue/Normalization.lean`, Apache 2.0).
+The construction of the normalised representative {forward}`AbsoluteValue.toPlace` follows
+the normalization construction in Jz Pan's lean-iwasawa
+({url}`https://github.com/acmepjz/lean-iwasawa`, branch autoformalize.v1 at
+[7666c16][leaniwasawa-7666c16],
+[Iwasawalib/NumberTheory/AbsoluteValue/Normalization.lean][Normalization], Apache 2.0).
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Ch. II, §§3 and 8.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Academic Press, 1967,
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Ch. II, §§3 and 8.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Academic Press, 1967,
   Ch. II, §§9 and 10.
+
+[leaniwasawa-7666c16]: https://github.com/acmepjz/lean-iwasawa/tree/7666c16fe9ee69c3930435970f569b3d0b08b127
+[Normalization]: https://github.com/acmepjz/lean-iwasawa/blob/7666c16fe9ee69c3930435970f569b3d0b08b127/Iwasawalib/NumberTheory/AbsoluteValue/Normalization.lean
 -/
 
 public section
@@ -111,9 +135,10 @@ namespace AbsoluteValue
 
 variable (L : Type*) [Field L] [CharZero L]
 
-/-- A *place* of a field `L` of characteristic zero: an absolute value `w : AbsoluteValue L ℝ`
-whose restriction to `ℚ` is the real absolute value or a `p`-adic one. Finite places
-(`IsNonarchimedean w`) and infinite places are one type. -/
+/-- A _place_ of a field {lean}`L` of characteristic zero: an absolute value $`w` (an
+{name}`AbsoluteValue` on $`L` with values in $`\mathbb{R}`) whose restriction to $`\mathbb{Q}` is
+the real absolute value or a $`p`-adic one. Finite places ({name}`IsNonarchimedean` $`w`) and
+infinite places are one type. -/
 @[expose] def Place : Type _ := {w : AbsoluteValue L ℝ // Rat.AbsoluteValue.IsStandard (w.under ℚ)}
 
 namespace Place
@@ -145,11 +170,11 @@ instance : MonoidWithZeroHomClass (Place L) L ℝ where
 instance : NonnegHomClass (Place L) L ℝ where
   apply_nonneg w _ := w.val.nonneg _
 
-/-- The restriction of a place to `ℚ` is the real absolute value or a `p`-adic one. -/
+/-- The restriction of a place to $`\mathbb{Q}` is the real absolute value or a $`p`-adic one. -/
 theorem isStandard_under (w : Place L) : Rat.AbsoluteValue.IsStandard (w.val.under ℚ) :=
   w.property
 
-/-- A place agrees on `ℚ` with its restriction to `ℚ`. -/
+/-- A place agrees on $`\mathbb{Q}` with its restriction to $`\mathbb{Q}`. -/
 theorem apply_ratCast (w : Place L) (q : ℚ) : w q = w.val.under ℚ q := by
   rw [under_apply, eq_ratCast (algebraMap ℚ L), coe_apply]
 
@@ -160,7 +185,7 @@ private theorem val_natCast (w : Place L) (n : ℕ) : w.val n = w.val.under ℚ 
 theorem isNontrivial (w : Place L) : w.val.IsNontrivial :=
   isNontrivial_of_forall_natCast_eq w.isStandard_under.isNontrivial w.val_natCast
 
-/-- **Equivalent places are equal.** -/
+/-- *Equivalent places are equal.* -/
 theorem eq_of_isEquiv {v w : Place L} (h : v.val.IsEquiv w.val) : v = w :=
   Subtype.ext <| h.eq_of_isStandard v.isStandard_under w.isStandard_under
     v.val_natCast w.val_natCast
@@ -175,7 +200,8 @@ theorem subsingleton_setOf_isEquiv (u : AbsoluteValue L ℝ) :
 
 /-! ### Finite and infinite places -/
 
-/-- A place is finite if and only if its restriction to `ℚ` is a `p`-adic absolute value. -/
+/-- A place is finite if and only if its restriction to $`\mathbb{Q}` is a $`p`-adic absolute value.
+-/
 theorem isNonarchimedean_iff (w : Place L) :
     IsNonarchimedean w.val ↔
       ∃ (p : ℕ) (_ : Fact p.Prime), w.val.under ℚ = Rat.AbsoluteValue.padic p := by
@@ -190,7 +216,7 @@ theorem isNonarchimedean_iff (w : Place L) :
     rw [hp, isNonarchimedean_iff_forall_natCast_le_one]
     exact fun n ↦ by exact_mod_cast Rat.AbsoluteValue.padic_le_one p n
 
-/-- A place above the prime number `p` takes a value less than one at `p`. -/
+/-- A place above the prime number {lean}`p` takes a value less than one at {lean}`p`. -/
 theorem apply_natCast_lt_one_of_under_eq_padic {w : Place L} {p : ℕ} [Fact p.Prime]
     (hp : w.val.under ℚ = Rat.AbsoluteValue.padic p) : w.val (p : L) < 1 := by
   have h1 : w.val (p : L) = Rat.AbsoluteValue.padic p (p : ℚ) := by
@@ -199,14 +225,15 @@ theorem apply_natCast_lt_one_of_under_eq_padic {w : Place L} {p : ℕ} [Fact p.P
   rw [h1, Rat.AbsoluteValue.padic_eq_padicNorm]
   exact_mod_cast padicNorm.padicNorm_p_lt_one_of_prime
 
-/-- A finite place is less than one at some prime number, the prime `q` for which its restriction
-to `ℚ` is the `q`-adic absolute value. -/
+/-- A finite place is less than one at some prime number, the prime $`q` for which its restriction
+to $`\mathbb{Q}` is the $`q`-adic absolute value. -/
 theorem exists_prime_apply_natCast_lt_one {w : Place L} (hw : IsNonarchimedean w.val) :
     ∃ q : ℕ, q.Prime ∧ w.val q < 1 := by
   obtain ⟨q, hq, hwq⟩ := w.isNonarchimedean_iff.mp hw
   exact ⟨q, hq.out, apply_natCast_lt_one_of_under_eq_padic hwq⟩
 
-/-- A place is infinite if and only if its restriction to `ℚ` is the real absolute value. -/
+/-- A place is infinite if and only if its restriction to $`\mathbb{Q}` is the real absolute value.
+-/
 theorem not_isNonarchimedean_iff (w : Place L) :
     ¬ IsNonarchimedean w.val ↔ w.val.under ℚ = Rat.AbsoluteValue.real := by
   rw [isNonarchimedean_iff]
@@ -224,7 +251,7 @@ section under
 
 variable (K : Type*) [Field K] [CharZero K] [Algebra K L]
 
-/-- The restriction of a place of `L` to a subfield `K` is a place of `K`. -/
+/-- The restriction of a place of {lean}`L` to a subfield {lean}`K` is a place of {lean}`K`. -/
 def under (w : Place L) : Place K :=
   ⟨w.val.under K, by rw [AbsoluteValue.under_under]; exact w.isStandard_under⟩
 
@@ -234,7 +261,8 @@ theorem val_under (w : Place L) : (w.under K).val = w.val.under K := (rfl)
 @[simp]
 theorem under_apply (w : Place L) (x : K) : w.under K x = w (algebraMap K L x) := (rfl)
 
-/-- A place of `L` lies over a place `v` of `K` exactly when its restriction to `K` is `v`. -/
+/-- A place of {lean}`L` lies over a place {lean}`v` of {lean}`K` exactly when its restriction to
+{lean}`K` is {lean}`v`. -/
 theorem liesOver_iff_under_eq {w : Place L} {v : Place K} :
     w.val.LiesOver v.val ↔ w.under K = v := by
   rw [AbsoluteValue.liesOver_iff, ← val_inj, val_under]
@@ -246,7 +274,7 @@ instance (w : Place L) : w.val.LiesOver (w.under K).val :=
 @[simp]
 theorem under_self (w : Place L) : w.under L = w := (rfl)
 
-/-- Restriction is transitive in a tower `K ⊆ M ⊆ L`. -/
+/-- Restriction is transitive in a tower $`K \subseteq M \subseteq L`. -/
 @[simp]
 theorem under_under (M : Type*) [Field M] [CharZero M] [Algebra K M] [Algebra M L]
     [IsScalarTower K M L] (w : Place L) : (w.under M).under K = w.under K :=
@@ -267,13 +295,14 @@ section comap
 variable {M : Type*} [Field M] [CharZero M]
 
 /-- Pulling an absolute value back along a ring embedding of fields of characteristic zero does
-not change its restriction to `ℚ`. -/
+not change its restriction to $`\mathbb{Q}`. -/
 theorem _root_.AbsoluteValue.under_rat_comp (v : AbsoluteValue M ℝ) {f : L →+* M}
     (hf : Function.Injective f) : (v.comp hf).under ℚ = v.under ℚ := by
   ext q
   simp [AbsoluteValue.under_apply, comp_apply]
 
-/-- The restriction of a place of `M` along a field embedding `f : L →+* M` is a place of `L`. -/
+/-- The restriction of a place of {lean}`M` along a field embedding {lean}`f : L →+* M` is a place
+of {lean}`L`. -/
 def comap (w : Place M) (f : L →+* M) : Place L :=
   ⟨w.val.comp f.injective, by
     rw [AbsoluteValue.under_rat_comp]
@@ -300,7 +329,7 @@ theorem comap_algebraMap (K : Type*) [Field K] [CharZero K] [Algebra K M] (w : P
     w.comap (algebraMap K M) = w.under K :=
   ext fun x ↦ by rw [comap_apply, under_apply]
 
-/-- Restricting along a field embedding does not change the restriction to `ℚ`. -/
+/-- Restricting along a field embedding does not change the restriction to $`\mathbb{Q}`. -/
 @[simp]
 theorem under_comap (w : Place M) (f : L →+* M) : (w.comap f).under ℚ = w.under ℚ := by
   rw [← comap_algebraMap, ← comap_algebraMap, comap_comap,
@@ -314,8 +343,8 @@ section MulAction
 
 variable {G : Type*} [Group G] [MulSemiringAction G L]
 
-/-- A group acting on `L` by ring automorphisms acts on the places of `L` by
-`(g • w) x = w (g⁻¹ • x)`. -/
+/-- A group acting on {lean}`L` by ring automorphisms acts on the places of {lean}`L` by
+$`(g \cdot w) x = w (g^{-1} \cdot x)`. -/
 instance instMulAction : MulAction G (Place L) where
   smul g w := ⟨g • w.val, by rw [AbsoluteValue.under_smul]; exact w.isStandard_under⟩
   one_smul w := Subtype.ext (one_smul G w.val)
@@ -333,8 +362,9 @@ theorem stabilizer_eq (w : Place L) :
   ext g
   simp [MulAction.mem_stabilizer_iff, ← val_inj]
 
-/-- **Power-map congruences fix the place.** If `w (σ • x - x ^ q) < 1` whenever `w x ≤ 1`, then
-`σ` lies in the decomposition group of the place `w`, for any exponent `q` and any place `w`. -/
+/-- *Power-map congruences fix the place.* If $`w (\sigma \cdot x - x^q) < 1` whenever $`w x \le 1`,
+then {lean}`σ` lies in the decomposition group of the place {lean}`w`, for any exponent {lean}`q`
+and any place {lean}`w`. -/
 theorem mem_stabilizer_of_forall_apply_smul_sub_pow_lt_one (w : Place L) {σ : G} {q : ℕ}
     (hσ : ∀ x, w.val x ≤ 1 → w.val (σ • x - x ^ q) < 1) : σ ∈ MulAction.stabilizer G w := by
   rw [MulAction.mem_stabilizer_iff, smul_eq_iff_eq_inv_smul]
@@ -355,7 +385,8 @@ theorem mem_stabilizer_of_forall_apply_smul_sub_pow_lt_one (w : Place L) {σ : G
   rw [sub_add_cancel] at hle
   linarith [hσ _ hy, show w.val (σ • a ^ n) = w.val (σ • a) ^ n by rw [smul_pow', map_pow]]
 
-/-- A group fixing a subfield `K` pointwise does not change the restriction of a place to `K`. -/
+/-- A group fixing a subfield {lean}`K` pointwise does not change the restriction of a place to
+{lean}`K`. -/
 @[simp]
 theorem under_smul (K : Type*) [Field K] [CharZero K] [Algebra K L] [SMulCommClass G K L]
     (g : G) (w : Place L) : (g • w).under K = w.under K :=
@@ -369,8 +400,8 @@ section Normalisation
 
 variable {w : AbsoluteValue L ℝ}
 
-/-- **Existence of the normalised representative.** An absolute value of `L` whose restriction to
-`ℚ` is nontrivial is equivalent to a place. -/
+/-- *Existence of the normalised representative.* An absolute value of {lean}`L` whose restriction
+to $`\mathbb{Q}` is nontrivial is equivalent to a place. -/
 theorem exists_isEquiv_of_isNontrivial_under (hw : (w.under ℚ).IsNontrivial) :
     ∃ v : Place L, w.IsEquiv v.val := by
   -- By Ostrowski's theorem `w.under ℚ` is equivalent to a standard absolute value `u`, which is
@@ -393,20 +424,21 @@ theorem exists_isEquiv_of_isNontrivial_under (hw : (w.under ℚ).IsNontrivial) :
   ext q
   simpa [under_apply] using congrFun hcw q
 
-/-- An absolute value of `L` whose restriction to `ℚ` is nontrivial is equivalent to exactly one
-place. -/
+/-- An absolute value of {lean}`L` whose restriction to $`\mathbb{Q}` is nontrivial is equivalent to
+exactly one place. -/
 theorem existsUnique_isEquiv_of_isNontrivial_under (hw : (w.under ℚ).IsNontrivial) :
     ∃! v : Place L, w.IsEquiv v.val :=
   let ⟨v, hv⟩ := exists_isEquiv_of_isNontrivial_under hw
   ⟨v, hv, fun _ hu ↦ eq_of_isEquiv (hu.symm.trans hv)⟩
 
-/-- **Places of an algebraic extension of `ℚ`.** Every nontrivial absolute value of a field
-algebraic over `ℚ` is equivalent to exactly one place. -/
+/-- *Places of an algebraic extension of $`\mathbb{Q}`.* Every nontrivial absolute value of a field
+algebraic over $`\mathbb{Q}` is equivalent to exactly one place. -/
 theorem existsUnique_isEquiv [Algebra.IsAlgebraic ℚ L] (hw : w.IsNontrivial) :
     ∃! v : Place L, w.IsEquiv v.val :=
   existsUnique_isEquiv_of_isNontrivial_under ((isNontrivial_iff_of_liesOver w (w.under ℚ)).mp hw)
 
-/-- Every nontrivial absolute value of a field algebraic over `ℚ` is equivalent to a place. -/
+/-- Every nontrivial absolute value of a field algebraic over $`\mathbb{Q}` is equivalent to a
+place. -/
 theorem exists_isEquiv [Algebra.IsAlgebraic ℚ L] (hw : w.IsNontrivial) :
     ∃ v : Place L, w.IsEquiv v.val :=
   (existsUnique_isEquiv hw).exists
@@ -417,8 +449,8 @@ end Place
 
 variable {L}
 
-/-- The place equivalent to an absolute value `w` of `L` whose restriction to `ℚ` is nontrivial:
-the `ℚ`-normalised representative of `w`. -/
+/-- The place equivalent to an absolute value {lean}`w` of {lean}`L` whose restriction to
+$`\mathbb{Q}` is nontrivial: the $`\mathbb{Q}`-normalised representative of {lean}`w`. -/
 noncomputable def toPlace (w : AbsoluteValue L ℝ) (hw : (w.under ℚ).IsNontrivial) : Place L :=
   (Place.exists_isEquiv_of_isNontrivial_under hw).choose
 
@@ -428,7 +460,7 @@ variable {w : AbsoluteValue L ℝ} (hw : (w.under ℚ).IsNontrivial)
 theorem isEquiv_toPlace : w.IsEquiv (w.toPlace hw).val :=
   (Place.exists_isEquiv_of_isNontrivial_under hw).choose_spec
 
-/-- The normalised representative of `w` is the unique place equivalent to `w`. -/
+/-- The normalised representative of {lean}`w` is the unique place equivalent to {lean}`w`. -/
 theorem toPlace_eq_iff {v : Place L} : w.toPlace hw = v ↔ w.IsEquiv v.val :=
   ⟨fun h ↦ h ▸ isEquiv_toPlace hw,
     fun h ↦ Place.eq_of_isEquiv ((isEquiv_toPlace hw).symm.trans h)⟩

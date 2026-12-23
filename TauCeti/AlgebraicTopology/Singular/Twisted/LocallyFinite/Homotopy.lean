@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Functoriality
 public import TauCeti.Algebra.Homology.Homotopy
 
+set_option doc.verso true
+
 /-!
 # Extending properly supported chain homotopies
 
@@ -16,12 +18,13 @@ components is properly supported. In particular the extensions of the two chain 
 same map on Borel–Moore homology. The support condition concerns the homotopy itself, not just
 its endpoints: arbitrary homotopies do not preserve locally finite chains.
 
-The construction uses `extendLocallyFinite` and its compatibility with composition and finite
-addition. No compactness, local compactness or countability assumption on the space is needed.
+The construction uses {name}`TauCeti.LocalCoefficientSystem.extendLocallyFinite` and its
+compatibility with composition and finite addition. No compactness, local compactness or
+countability assumption on the space is needed.
 
 ## References
 
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Chapter V, for locally finite homology.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Chapter V, for locally finite homology.
 -/
 
 public section

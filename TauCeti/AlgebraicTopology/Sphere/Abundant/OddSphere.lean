@@ -11,46 +11,55 @@ import TauCeti.AlgebraicTopology.Sphere.Abundant.Action
 import TauCeti.AlgebraicTopology.Sphere.DoubleTangentCircle
 import TauCeti.Geometry.Diffeomorphism.Sphere.RotationFamily
 import TauCeti.Topology.Grassmannian.SphereBundle.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd-dimensional spheres are abundant with 2-spheres
 
-**Theorem** (Barraud–Damian–Humilière–Oancea, Proposition 6.34). For odd `n ≥ 3`, the sphere
-`Sⁿ` is abundant with 2-spheres, at every base point
-(`TauCeti.isAbundantWithTwoSpheres_sphere_of_odd`).
+*Theorem* (Barraud–Damian–Humilière–Oancea, Proposition 6.34). For odd $`n \ge 3`, the sphere
+$`S^n` is abundant with 2-spheres, at every base point
+({forward}`TauCeti.isAbundantWithTwoSpheres_sphere_of_odd`).
 
 The proof is the second proof of the source, through the abundance criterion for manifolds covered
-by a group action (`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`,
-the source's Propositions 6.29 and 6.33), applied to the rotation group `SO(n + 1)` acting on
-`Sⁿ ⊆ ℝⁿ⁺¹` with its orbit map `g ↦ g • x₀`. That criterion asks for three things.
+by a group action ({name}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`,
+the source's Propositions 6.29 and 6.33), applied to the rotation group $`\operatorname{SO}(n + 1)`
+acting on $`S^n \subseteq \mathbb{R}^{n+1}` with its orbit map $`g \mapsto g \cdot x_0`. That
+criterion asks for three things.
 
-* **The orbit map.** It has continuous local sections and a path-connected stabilizer
-  (`TauCeti.exists_continuousOn_specialOrthogonalGroup_smul_eq`,
-  `TauCeti.isPathConnected_setOf_specialOrthogonalGroup_smul_eq`).
-* **A class of `SO(n + 1)` over `2 • [Sⁿ]`.** The rotations `TauCeti.sphereRotationIsometry x₀`,
-  parametrized by `Sⁿ⁻¹ × S¹`, turn `x₀` by the angle of `z ∈ S¹` in the plane spanned by `x₀` and
-  a unit tangent vector `v ∈ Sⁿ⁻¹`. They are rotations of determinant `1`
-  (`LinearIsometry.det_planeRotation`), so they form a continuous family of special orthogonal
-  matrices (`TauCeti.sphereRotationMatrix`), whose evaluation at `x₀` is the rotation family
-  `TauCeti.sphereRotationFamily x₀` of the sphere
-  (`TauCeti.sphereRotationMatrix_smul_self`). On odd spheres the rotation family has degree `2`
-  (`Orientation.mapFundamentalClass_sphereRotationFamily`), so the image of the fundamental class
-  of `Sⁿ⁻¹ × S¹` in `Hₙ(SO(n + 1); ℤ)` evaluates to `2 • [Sⁿ]`.
-* **A class `α` of positive degree of `Map_*(S², Sⁿ)` with `2 • α ≠ 0`.** The double loops of
-  Example 6.20 of the source on an equator `Σ ≅ Sⁿ⁻²` through `x₀` induce an isomorphism
-  `Hₙ₋₂(Σ; ℤ) ≅ Hₙ₋₂(Ω²Sⁿ; ℤ)` (Proposition 6.21), so `Hₙ₋₂(Map_*(S², Sⁿ); ℤ)` is infinite cyclic
-  (`TauCeti.nonempty_iso_singularHomology_basedMap_sphere`), and a generator `α` has infinite
-  order. Its degree `n - 2` is positive since `n ≥ 3`.
+* *The orbit map.* It has continuous local sections and a path-connected stabilizer
+  ({name}`TauCeti.exists_continuousOn_specialOrthogonalGroup_smul_eq`,
+  {name}`TauCeti.isPathConnected_setOf_specialOrthogonalGroup_smul_eq`).
+* *A class of $`\operatorname{SO}(n + 1)` over $`2 \cdot [S^n]`.* The rotations
+  {forward_lean}`TauCeti.sphereRotationIsometry x₀`, parametrized by $`S^{n-1} \times S^1`, turn
+  $`x_0` by the angle of $`z \in S^1` in the plane spanned by $`x_0` and a unit tangent vector
+  $`v \in S^{n-1}`. They are rotations of determinant $`1`
+  ({name}`LinearIsometry.det_planeRotation`), so they form a continuous family of special
+  orthogonal matrices ({name}`TauCeti.sphereRotationMatrix`), whose evaluation at $`x_0` is the
+  rotation family {forward_lean}`TauCeti.sphereRotationFamily x₀` of the sphere
+  ({name}`TauCeti.sphereRotationMatrix_smul_self`). On odd spheres the rotation family has degree
+  $`2` ({name}`Orientation.mapFundamentalClass_sphereRotationFamily`), so the image of the
+  fundamental class of $`S^{n-1} \times S^1` in $`H_n(\operatorname{SO}(n + 1); \mathbb{Z})`
+  evaluates to $`2 \cdot [S^n]`.
+* *A class $`\alpha` of positive degree of $`\operatorname{Map}_*(S^2, S^n)` with
+  $`2 \cdot \alpha \ne 0`.* The double loops of Example 6.20 of the source on an equator
+  $`\Sigma \cong S^{n-2}` through $`x_0` induce an isomorphism
+  $`H_{n-2}(\Sigma; \mathbb{Z}) \cong H_{n-2}(\Omega^2 S^n; \mathbb{Z})` (Proposition 6.21), so
+  $`H_{n-2}(\operatorname{Map}_*(S^2, S^n); \mathbb{Z})` is infinite cyclic
+  ({name}`TauCeti.nonempty_iso_singularHomology_basedMap_sphere`), and a generator $`\alpha` has
+  infinite order. Its degree $`n - 2` is positive since $`n \ge 3`.
 
-The source's first proof replaces the rotation family by a class of `πₙ(SO(n + 1))` lying over a
-multiple of the generator of `πₙ(Sⁿ)`, which exists when `πₙ₋₁(SO(n))` is a torsion group
-(`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion`); the
-second proof needs no computation of homotopy groups of orthogonal groups.
+The source's first proof replaces the rotation family by a class of
+$`\pi_n(\operatorname{SO}(n + 1))` lying over a multiple of the generator of $`\pi_n(S^n)`, which
+exists when $`\pi_{n-1}(\operatorname{SO}(n))` is a torsion group
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Sphere.Covered")}`TauCeti.HomologicalOrientation.exists_isCoveredByDiffeomorphisms_sphere_of_isMulTorsion`);
+the second proof needs no computation of homotopy groups of orthogonal groups.
 
 ## Main results
 
-* `TauCeti.isAbundantWithTwoSpheres_sphere_of_odd`: the unit sphere `Sⁿ` of `ℝⁿ⁺¹` is abundant
-  with 2-spheres at every point, for odd `n ≥ 3`.
+* {forward}`TauCeti.isAbundantWithTwoSpheres_sphere_of_odd`: the unit sphere $`S^n` of
+  $`\mathbb{R}^{n+1}` is abundant with 2-spheres at every point, for odd $`n \ge 3`.
 
 ## References
 
@@ -70,9 +79,9 @@ namespace TauCeti
 attribute [local instance] finrank_real_complex_fact'
 attribute [local instance low] chartedSpaceProd
 
-/-- **Odd-dimensional spheres are abundant with 2-spheres** (Proposition 6.34 of
-Barraud–Damian–Humilière–Oancea). For odd `n ≥ 3`, the unit sphere `Sⁿ` of `ℝⁿ⁺¹` is abundant
-with 2-spheres at every point `x₀`. -/
+/-- *Odd-dimensional spheres are abundant with 2-spheres* (Proposition 6.34 of
+Barraud–Damian–Humilière–Oancea). For odd $`n \ge 3`, the unit sphere $`S^n` of $`\mathbb{R}^{n+1}`
+is abundant with 2-spheres at every point {lean}`x₀`. -/
 theorem isAbundantWithTwoSpheres_sphere_of_odd {n : ℕ} (hn : Odd n) (h3 : 3 ≤ n)
     (x₀ : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     IsAbundantWithTwoSpheres (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) n x₀ := by

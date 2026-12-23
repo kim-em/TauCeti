@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Calculus.ContinuousMap.Basic
 public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 
+set_option doc.verso true
+
 /-!
 # Analytic families in the uniform norm
 
@@ -20,14 +22,14 @@ Conversely, restricting a native power series to a compact family of points boun
 inside its ball of representation gives a series converging in the uniform norm. This permits
 continuous linear operations on the boundary values to pass through the native series.
 
-The compact set is presented by a continuous map from any compact space to a complex normed
-space. In particular it may be a circle or a product of circles of different radii. Only the
-parameter space must be finite dimensional. No global regularity is required: `ContinuousMap.mkD`
+The compact set is presented by a continuous map from any compact space to a complex normed space.
+In particular it may be a circle or a product of circles of different radii. Only the parameter
+space must be finite dimensional. No global regularity is required: {name}`ContinuousMap.mkD`
 provides a representative away from the neighbourhood where the boundary functions are continuous.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section
@@ -90,8 +92,9 @@ variable {E W F K : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
   [TopologicalSpace K] [CompactSpace K] {i : K → W} {f : E × W → F} {a : E}
 
-/-- A jointly analytic family restricted to a compact set is analytic in the uniform norm.
-The default value in `mkD` is irrelevant near the specified parameter. -/
+/-- A jointly analytic family restricted to a compact set is analytic in the uniform norm. The
+default value in {name (full := ContinuousMap.mkD)}`mkD` is irrelevant near the specified parameter.
+-/
 theorem analyticAt_mkD_of_analyticAt (hi : Continuous i)
     (hf : ∀ z, AnalyticAt ℂ f (a, i z)) :
     AnalyticAt ℂ (fun x ↦ ContinuousMap.mkD (fun z ↦ f (x, i z)) 0) a := by

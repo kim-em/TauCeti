@@ -15,32 +15,37 @@ public import Mathlib.CategoryTheory.LiftingProperties.Over
 public import Mathlib.CategoryTheory.Presentable.Finite
 
 import Mathlib.AlgebraicTopology.SimplicialSet.Presentable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level projective weak factorization systems of symmetric spectra
 
-A map of symmetric spectra is a *level fibration* when its underlying map of simplicial sets in
-every level is a Kan fibration, and a *level trivial fibration* when every level has the right
-lifting property against all monomorphisms. The *projective cofibrations* are the maps with the
+A map of symmetric spectra is a _level fibration_ when its underlying map of simplicial sets in
+every level is a Kan fibration, and a _level trivial fibration_ when every level has the right
+lifting property against all monomorphisms. The _projective cofibrations_ are the maps with the
 left lifting property against the level trivial fibrations.
 
-Both right classes are detected by free cells. Write `F_n` for the free symmetric spectrum on a
-pointed simplicial set in level `n` and `K₊` for `K` with a disjoint basepoint. The functor
-`K ↦ F_n (K₊)` is left adjoint to the underlying simplicial set of level `n`, so a map has the
-right lifting property against `F_n (i₊)` exactly when its level `n` has the right lifting
-property against `i` (`SymmetricSpectrum.rlp_freeCells`). Taking for `i` the boundary inclusions
-`∂Δ[m] ⟶ Δ[m]`, respectively the horn inclusions `Λ[m, k] ⟶ Δ[m]`, recovers the level trivial
+Both right classes are detected by free cells. Write $`F_n` for the free symmetric spectrum on a
+pointed simplicial set in level $`n` and $`K_+` for $`K` with a disjoint basepoint. The functor
+$`K \mapsto F_n (K_+)` is left adjoint to the underlying simplicial set of level $`n`, so a map has
+the right lifting property against $`F_n (i_+)` exactly when its level $`n` has the right lifting
+property against $`i`
+({forward (full := TauCeti.SymmetricSpectrum.rlp_freeCells)}`SymmetricSpectrum.rlp_freeCells`).
+Taking for $`i` the boundary inclusions $`\partial\Delta[m] \longrightarrow \Delta[m]`, respectively
+the horn inclusions $`\Lambda[m, k] \longrightarrow \Delta[m]`, recovers the level trivial
 fibrations, respectively the level fibrations. The domains of these free cells are finitely
-presentable, since `F_n (K₊)` is the image of a finite simplicial set under a left adjoint whose
+presentable, since $`F_n (K_+)` is the image of a finite simplicial set under a left adjoint whose
 right adjoint preserves filtered colimits, so both families admit the small object argument. This
-gives the two weak factorization systems of the level projective model structure of Hovey,
-Shipley and Smith:
+gives the two weak factorization systems of the level projective model structure of Hovey, Shipley
+and Smith:
 
 * projective cofibrations and level trivial fibrations;
 * the maps lifting against level fibrations, and level fibrations.
 
 The left classes are retracts of relative cell complexes built from free cells. Every level
-trivial fibration is a level fibration and a *level equivalence*, a map whose levels are weak
+trivial fibration is a level fibration and a _level equivalence_, a map whose levels are weak
 equivalences of simplicial sets. The converse, and the identification of the second left class
 with the projective cofibrations that are level equivalences, rest on the Kan–Quillen model
 structure on simplicial sets and are not proved here.
@@ -51,34 +56,46 @@ systems on simplicial sets.
 
 ## Main definitions
 
-* `SymmetricSpectrum.levelwise W`: the maps whose underlying levels lie in `W`.
-* `SymmetricSpectrum.freeCells T`: the free cells `F_n (i₊)` on the maps `i` of `T`.
-* `SymmetricSpectrum.levelFibrations`, `SymmetricSpectrum.levelTrivialFibrations`,
-  `SymmetricSpectrum.levelEquivalences` and `SymmetricSpectrum.projectiveCofibrations`.
+* {forward_lean (ns := TauCeti.SymmetricSpectrum)}`SymmetricSpectrum.levelwise W`: the maps whose
+  underlying levels lie in $`W`.
+* {forward_lean (ns := TauCeti.SymmetricSpectrum)}`SymmetricSpectrum.freeCells T`: the free cells
+  $`F_n (i_+)` on the maps $`i` of $`T`.
+* {forward (full := TauCeti.SymmetricSpectrum.levelFibrations)}`SymmetricSpectrum.levelFibrations`,
+  {forward (full := TauCeti.SymmetricSpectrum.levelTrivialFibrations)}`SymmetricSpectrum.levelTrivialFibrations`,
+  {forward (full := TauCeti.SymmetricSpectrum.levelEquivalences)}`SymmetricSpectrum.levelEquivalences`
+  and
+  {forward (full := TauCeti.SymmetricSpectrum.projectiveCofibrations)}`SymmetricSpectrum.projectiveCofibrations`.
 
 ## Main statements
 
-* `SymmetricSpectrum.rlp_freeCells`: lifting against free cells is detected levelwise.
-* `SymmetricSpectrum.isWeakFactorizationSystem_projectiveCofibrations` and
-  `SymmetricSpectrum.isWeakFactorizationSystem_levelFibrations`: the two weak factorization
-  systems, with functorial factorizations.
-* `SymmetricSpectrum.levelTrivialFibrations_le_levelFibrations` and
-  `SymmetricSpectrum.levelTrivialFibrations_le_levelEquivalences`: level trivial fibrations are
-  level fibrations and level equivalences.
-* `SymmetricSpectrum.levelFibrations_terminal_from_iff` and
-  `SymmetricSpectrum.levelFibrations_terminal_from`: `E ⟶ ⊤` is a level fibration precisely when
-  every level of `E` is a Kan complex.
-* `SymmetricSpectrum.free_map_mem_projectiveCofibrations`,
-  `SymmetricSpectrum.free_map_mem_llp_levelFibrations`,
-  `SymmetricSpectrum.projectiveCofibrations_initial_to_free`, and
-  `SymmetricSpectrum.projectiveCofibrations_initial_to_unit`: free maps on based monomorphisms and
-  anodyne maps, and projective cofibrancy of all free spectra `F_n K` and the sphere spectrum.
+* {forward (full := TauCeti.SymmetricSpectrum.rlp_freeCells)}`SymmetricSpectrum.rlp_freeCells`:
+  lifting against free cells is detected levelwise.
+* {forward (full := TauCeti.SymmetricSpectrum.isWeakFactorizationSystem_projectiveCofibrations)}`SymmetricSpectrum.isWeakFactorizationSystem_projectiveCofibrations`
+  and
+  {forward (full := TauCeti.SymmetricSpectrum.isWeakFactorizationSystem_levelFibrations)}`SymmetricSpectrum.isWeakFactorizationSystem_levelFibrations`:
+  the two weak factorization systems, with functorial factorizations.
+* {forward (full := TauCeti.SymmetricSpectrum.levelTrivialFibrations_le_levelFibrations)}`SymmetricSpectrum.levelTrivialFibrations_le_levelFibrations`
+  and
+  {forward (full := TauCeti.SymmetricSpectrum.levelTrivialFibrations_le_levelEquivalences)}`SymmetricSpectrum.levelTrivialFibrations_le_levelEquivalences`:
+  level trivial fibrations are level fibrations and level equivalences.
+* {forward (full := TauCeti.SymmetricSpectrum.levelFibrations_terminal_from_iff)}`SymmetricSpectrum.levelFibrations_terminal_from_iff`
+  and
+  {forward (full := TauCeti.SymmetricSpectrum.levelFibrations_terminal_from)}`SymmetricSpectrum.levelFibrations_terminal_from`:
+  $`E \longrightarrow \top` is a level fibration precisely when every level of $`E` is a Kan
+  complex.
+* {forward (full := TauCeti.SymmetricSpectrum.free_map_mem_projectiveCofibrations)}`SymmetricSpectrum.free_map_mem_projectiveCofibrations`,
+  {forward (full := TauCeti.SymmetricSpectrum.free_map_mem_llp_levelFibrations)}`SymmetricSpectrum.free_map_mem_llp_levelFibrations`,
+  {forward (full := TauCeti.SymmetricSpectrum.projectiveCofibrations_initial_to_free)}`SymmetricSpectrum.projectiveCofibrations_initial_to_free`,
+  and
+  {forward (full := TauCeti.SymmetricSpectrum.projectiveCofibrations_initial_to_unit)}`SymmetricSpectrum.projectiveCofibrations_initial_to_unit`:
+  free maps on based monomorphisms and anodyne maps, and projective cofibrancy of all free spectra
+  $`F_n K` and the sphere spectrum.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 5.1.
-* M. Hovey, *Model categories*, Mathematical Surveys and Monographs 63, American Mathematical
+* M. Hovey, _Model categories_, Mathematical Surveys and Monographs 63, American Mathematical
   Society, 1999, Section 2.1.
 -/
 
@@ -92,7 +109,7 @@ namespace TauCeti.SymmetricSpectrum
 
 open PointedSSet
 
-/-- The maps of symmetric spectra whose underlying map of simplicial sets lies in `W` in every
+/-- The maps of symmetric spectra whose underlying map of simplicial sets lies in {lean}`W` in every
 level. -/
 def levelwise (W : MorphismProperty SSet.{0}) : MorphismProperty SymmetricSpectrum :=
   ⨅ n, W.inverseImage (evaluation n ⋙ forgetBasepoint)
@@ -102,7 +119,7 @@ lemma levelwise_iff (W : MorphismProperty SSet.{0}) {E E' : SymmetricSpectrum} (
     levelwise W f ↔ ∀ n, W ((evaluation n).map f).right := by
   simp [levelwise]
 
-/-- `levelwise` is monotone in the class of maps of simplicial sets. -/
+/-- {name}`levelwise` is monotone in the class of maps of simplicial sets. -/
 lemma levelwise_monotone : Monotone levelwise :=
   fun _ _ h _ _ f hf ↦ (levelwise_iff _ f).2 fun n ↦ h _ ((levelwise_iff _ f).1 hf n)
 
@@ -133,24 +150,24 @@ instance (W : MorphismProperty SSet.{0}) [W.IsStableUnderRetracts] :
     simp only [levelwise, iInf_iff] at hg ⊢
     exact fun n ↦ (W.inverseImage _).of_retract h (hg n)
 
-/-- The free cells `F_n (i₊) : F_n (A₊) ⟶ F_n (B₊)` on the maps `i : A ⟶ B` of `T`, in all
-levels `n`. -/
+/-- The free cells $`F_n (i_+) : F_n (A_+) \longrightarrow F_n (B_+)` on the maps
+$`i : A \longrightarrow B` of {lean}`T`, in all levels $`n`. -/
 def freeCells (T : MorphismProperty SSet.{0}) : MorphismProperty SymmetricSpectrum :=
   ⨆ n, T.strictMap (addBasepoint ⋙ free n)
 
-/-- A map is a free cell on `T` exactly when it is the image of a map of `T` under
-`K ↦ F_n (K₊)` for some level `n`. -/
+/-- A map is a free cell on {lean}`T` exactly when it is the image of a map of {lean}`T` under
+$`K \mapsto F_n (K_+)` for some level $`n`. -/
 lemma freeCells_iff {T : MorphismProperty SSet.{0}} {E E' : SymmetricSpectrum} (f : E ⟶ E') :
     freeCells T f ↔ ∃ n, T.strictMap (addBasepoint ⋙ free n) f := by
   simp only [freeCells, iSup_iff]
 
-/-- The free cell `F_n (i₊)` on a map `i` of `T`. -/
+/-- The free cell $`F_n (i_+)` on a map {lean}`i` of {lean}`T`. -/
 lemma map_mem_freeCells {T : MorphismProperty SSet.{0}} {A B : SSet.{0}} {i : A ⟶ B} (hi : T i)
     (n : ℕ) : freeCells T ((free n).map (addBasepoint.map i)) :=
   (freeCells_iff _).2 ⟨n, ⟨hi⟩⟩
 
-/-- A map has the right lifting property against the free cells on `T` exactly when the
-underlying map of each of its levels has the right lifting property against `T`. -/
+/-- A map has the right lifting property against the free cells on {lean}`T` exactly when the
+underlying map of each of its levels has the right lifting property against {lean}`T`. -/
 lemma rlp_freeCells (T : MorphismProperty SSet.{0}) : (freeCells T).rlp = levelwise T.rlp := by
   simp only [freeCells, rlp_iSup, levelwise, (freeAddBasepointAdjunction _).rlp_strictMap]
 
@@ -366,8 +383,8 @@ lemma llp_levelFibrations_le_projectiveCofibrations :
     levelFibrations.llp ≤ projectiveCofibrations :=
   antitone_llp levelTrivialFibrations_le_levelFibrations
 
-/-- A symmetric spectrum `E` has `E ⟶ ⊤` in `levelFibrations` if and only if every level `E_n` is
-a Kan complex. -/
+/-- A symmetric spectrum {lean}`E` has $`E \longrightarrow \top` in {name}`levelFibrations` if and
+only if every level $`E_n` is a Kan complex. -/
 lemma levelFibrations_terminal_from_iff (E : SymmetricSpectrum) :
     levelFibrations (terminal.from E) ↔
       ∀ n, SSet.KanComplex ((evaluation n).obj E).right := by
@@ -377,15 +394,15 @@ lemma levelFibrations_terminal_from_iff (E : SymmetricSpectrum) :
     (⊤_ SymmetricSpectrum)
   exact (isFibrant_iff_of_isTerminal ((evaluation n).map (terminal.from E)).right hT).symm
 
-/-- If every level of a symmetric spectrum `E` is a Kan complex, then `E ⟶ ⊤` is a level
-fibration. -/
+/-- If every level of a symmetric spectrum {lean}`E` is a Kan complex, then
+$`E \longrightarrow \top` is a level fibration. -/
 lemma levelFibrations_terminal_from (E : SymmetricSpectrum)
     [∀ n, SSet.KanComplex ((evaluation n).obj E).right] :
     levelFibrations (terminal.from E) :=
   (levelFibrations_terminal_from_iff E).2 inferInstance
 
-/-- For every based map `j : K ⟶ L` of pointed simplicial sets whose underlying map is a
-monomorphism, the free spectrum map `F_n j` is a projective cofibration. -/
+/-- For every based map $`j : K \longrightarrow L` of pointed simplicial sets whose underlying map
+is a monomorphism, the free spectrum map $`F_n j` is a projective cofibration. -/
 lemma free_map_mem_projectiveCofibrations {K L : PointedSSet.{0}} (j : K ⟶ L) [Mono j.right]
     (n : ℕ) : projectiveCofibrations ((free n).map j) := by
   rw [projectiveCofibrations_iff]
@@ -395,8 +412,8 @@ lemma free_map_mem_projectiveCofibrations {K L : PointedSSet.{0}} (j : K ⟶ L) 
     (levelTrivialFibrations_iff p).1 hp n j.right (.infer_property j.right)
   exact HasLiftingProperty.under j ((evaluation n).map p)
 
-/-- For every based map `j : K ⟶ L` of pointed simplicial sets whose underlying map is an anodyne
-extension, the free spectrum map `F_n j` lifts against all level fibrations. -/
+/-- For every based map $`j : K \longrightarrow L` of pointed simplicial sets whose underlying map
+is an anodyne extension, the free spectrum map $`F_n j` lifts against all level fibrations. -/
 lemma free_map_mem_llp_levelFibrations {K L : PointedSSet.{0}} {j : K ⟶ L}
     (hj : SSet.anodyneExtensions j.right) (n : ℕ) :
     levelFibrations.llp ((free n).map j) := by
@@ -406,7 +423,7 @@ lemma free_map_mem_llp_levelFibrations {K L : PointedSSet.{0}} {j : K ⟶ L}
     hj _ ((levelFibrations_iff p).1 hp n).mem
   exact HasLiftingProperty.under j ((evaluation n).map p)
 
-/-- Every free symmetric spectrum `F_n K` on a pointed simplicial set `K` is projectively
+/-- Every free symmetric spectrum $`F_n K` on a pointed simplicial set {lean}`K` is projectively
 cofibrant. -/
 lemma projectiveCofibrations_initial_to_free (K : PointedSSet.{0}) (n : ℕ) :
     projectiveCofibrations (initial.to ((free n).obj K)) := by
@@ -417,7 +434,7 @@ lemma projectiveCofibrations_initial_to_free (K : PointedSSet.{0}) (n : ℕ) :
   rw [← he, projectiveCofibrations.cancel_left_of_respectsIso]
   exact free_map_mem_projectiveCofibrations (initial.to K) n
 
-/-- The sphere spectrum `𝟙_ SymmetricSpectrum` is projectively cofibrant. -/
+/-- The sphere spectrum {lean}`𝟙_ SymmetricSpectrum` is projectively cofibrant. -/
 lemma projectiveCofibrations_initial_to_unit :
     projectiveCofibrations (initial.to (𝟙_ SymmetricSpectrum)) := by
   have he : initial.to ((free 0).obj (𝟙_ PointedSSet.{0})) ≫ suspensionUnitIso.hom =

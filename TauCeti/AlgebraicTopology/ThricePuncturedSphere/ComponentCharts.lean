@@ -11,51 +11,58 @@ public import TauCeti.Topology.Covering.PuncturedDisc
 import TauCeti.GroupTheory.Perm.Partition
 import TauCeti.Topology.Covering.Finite.Basic
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power-map charts of the components over the punctures
 
-Let `p : E → ℂ ∖ {0, 1}` be a covering map whose fibre over the basepoint `1/2` is numbered by
-`ν : p ⁻¹' {1/2} ≃ Fin n`, with monodromy triple `(σ0, σ1, σinf)`. For each puncture
-`q ∈ {0, 1, ∞}` the connected components of the preimage `p ⁻¹' D_q*` of the standard punctured
-neighborhood
+Let $`p : E \to \mathbb{C} \setminus \{0, 1\}` be a covering map whose fibre over the basepoint
+$`1/2` is numbered by $`\nu : p^{-1}(\{1/2\}) \simeq \operatorname{Fin}(n)`, with monodromy triple
+$`(\sigma_0, \sigma_1, \sigma_{\mathrm{inf}})`. For each puncture $`q \in \{0, 1, \infty\}` the
+connected components of the preimage $`p^{-1}(D_q^*)` of the standard punctured neighborhood
 
-* `D₀* = {z | ‖z‖ < 1/2}`, `D₁* = {z | ‖z - 1‖ < 1/2}`, `D∞* = {z | 2 < ‖z‖}`
+* $`D_0^* = \{z \mid \|z\| < 1/2\}`, $`D_1^* = \{z \mid \|z - 1\| < 1/2\}`,
+  $`D_\infty^* = \{z \mid 2 < \|z\|\}`
 
-are the cycles of `σ_q` (`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` and its
-analogues at `1` and `∞`). This file computes the degree of each of them, and with it the local
-model of the cover over `D_q*`:
+are the cycles of $`\sigma_q` ({name}`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` and
+its analogues at $`1` and $`\infty`). This file computes the degree of each of them, and with it the
+local model of the cover over $`D_q^*`:
 
-* the component of the cycle of the sheet `i` has as many points over the local basepoint
-  (`zeroBasePt`, `oneBasePt`, `pPlus`) as the cycle of `i` under `σ_q` has elements, namely
-  `Function.minimalPeriod σ_q i`;
-* in the coordinates `z ↦ 2 * z`, `z ↦ 2 * (1 - z)` and `z ↦ 2 / z`, which identify `D₀*`, `D₁*`
-  and `D∞*` with the punctured unit disc `𝔻*`, the restriction of `p` to that component is
-  isomorphic over `𝔻*` to the power map `w ↦ w ^ e` exactly when `e` is the length of the cycle
-  of `i`.
+* the component of the cycle of the sheet $`i` has as many points over the local basepoint
+  ({name (full := TauCeti.ThricePuncturedSphere.zeroBasePt)}`zeroBasePt`,
+  {name (full := TauCeti.ThricePuncturedSphere.oneBasePt)}`oneBasePt`,
+  {name (full := TauCeti.ThricePuncturedSphere.pPlus)}`pPlus`) as the cycle of $`i` under
+  $`\sigma_q` has elements, namely the minimal period ({name}`Function.minimalPeriod`) of $`i` under
+  $`\sigma_q`;
+* in the coordinates $`z \mapsto 2 \cdot z`, $`z \mapsto 2 \cdot (1 - z)` and $`z \mapsto 2 / z`,
+  which identify $`D_0^*`, $`D_1^*` and $`D_\infty^*` with the punctured unit disc $`\mathbb{D}^*`,
+  the restriction of $`p` to that component is isomorphic over $`\mathbb{D}^*` to the power map
+  $`w \mapsto w^e` exactly when $`e` is the length of the cycle of $`i`.
 
-These isomorphisms are the charts along which the puncture of each component is filled in when
-the cover is compactified to a branched cover of the Riemann sphere: the added point is `w = 0`,
-and the compactified cover is `w ↦ w ^ e` near it, with `e` the length of the cycle. Each chart is
-unique only up to a rotation by an `e`-th root of unity
-(`TauCeti.existsUnique_rootsOfUnity_smul_homeomorph`).
+These isomorphisms are the charts along which the puncture of each component is filled in when the
+cover is compactified to a branched cover of the Riemann sphere: the added point is $`w = 0`, and
+the compactified cover is $`w \mapsto w^e` near it, with $`e` the length of the cycle. Each chart is
+unique only up to a rotation by an $`e`-th root of unity
+({name}`TauCeti.existsUnique_rootsOfUnity_smul_homeomorph`).
 
-The three punctures share one argument: the lifts of the path `α_q` from `1/2` into `D_q*` number
-the points of the fibre over the local basepoint, and two of them lie in one component exactly
-when their sheets lie in one cycle of `σ_q`
-(`IsCoveringMap.sameCycle_monodromyTriple_σ0_iff_joinedIn` and its analogues).
+The three punctures share one argument: the lifts of the path $`\alpha_q` from $`1/2` into $`D_q^*`
+number the points of the fibre over the local basepoint, and two of them lie in one component
+exactly when their sheets lie in one cycle of $`\sigma_q`
+({name}`IsCoveringMap.sameCycle_monodromyTriple_σ0_iff_joinedIn` and its analogues).
 
 ## Main declarations
 
-* `IsCoveringMap.ncard_connectedComponent_inter_fiber_σ0`,
-  `IsCoveringMap.ncard_connectedComponent_inter_fiber_σ1`,
-  `IsCoveringMap.ncard_connectedComponent_inter_fiber_σinf`: the component of the cycle of `i`
-  has `Function.minimalPeriod σ_q i` points over the local basepoint.
-* `IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σ0`,
-  `IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σ1`,
-  `IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σinf`: the restriction of
-  `p` to that component is, in the coordinate of `D_q*`, isomorphic to `w ↦ w ^ e` exactly when
-  `e = Function.minimalPeriod σ_q i`.
+* {forward}`IsCoveringMap.ncard_connectedComponent_inter_fiber_σ0`,
+  {forward}`IsCoveringMap.ncard_connectedComponent_inter_fiber_σ1`,
+  {forward}`IsCoveringMap.ncard_connectedComponent_inter_fiber_σinf`: the component of the cycle of
+  $`i` has as many points over the local basepoint as the minimal period of $`i` under $`\sigma_q`.
+* {forward}`IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σ0`,
+  {forward}`IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σ1`,
+  {forward}`IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σinf`: the
+  restriction of $`p` to that component is, in the coordinate of $`D_q^*`, isomorphic to
+  $`w \mapsto w^e` exactly when $`e` is the minimal period of $`i` under $`\sigma_q`.
 
 ## References
 
@@ -63,7 +70,7 @@ when their sheets lie in one cycle of `σ_q`
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §1.2.7 (the components of the preimage of a punctured disc and their power-map charts) and
   §2.7 (the local degrees are the cycle lengths of the monodromy).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer 1981,
   §5, Theorem 5.10, and §8, Theorem 8.4.
 -/
 
@@ -86,10 +93,11 @@ variable {S : Set ThricePuncturedSphere} {y : ThricePuncturedSphere} {α : Path 
   {σ : Perm (Fin n)}
 
 include hp in
-/-- If two sheets lie in the same cycle of `σ` exactly when the endpoints of their lifts of `α` are
-joined inside `p ⁻¹' S`, then the component of `p ⁻¹' S` containing the endpoint of the lift from
-the sheet `i` has `Function.minimalPeriod σ i` points over `y`: the endpoints of the lifts of `α`
-starting at the sheets of the cycle of `i`. -/
+/-- If two sheets lie in the same cycle of {lean}`σ` exactly when the endpoints of their lifts of
+{lean}`α` are joined inside {lean}`p ⁻¹' S`, then the component of {lean}`p ⁻¹' S` containing the
+endpoint of the lift from the sheet {lean}`i` has {lean}`Function.minimalPeriod σ i` points over
+{lean}`y`: the endpoints of the lifts of {lean}`α` starting at the sheets of the cycle of {lean}`i`.
+-/
 private theorem ncard_connectedComponent_inter_fiber (hS : IsOpen S)
     (hmem : ∀ e : p ⁻¹' {basePt}, (hp.monodromy (.mk α) e : E) ∈ p ⁻¹' S)
     (hjoin : ∀ j k : Fin n, σ.SameCycle j k ↔
@@ -128,10 +136,11 @@ private theorem ncard_connectedComponent_inter_fiber (hS : IsOpen S)
   rw [hset, ncard_image_of_injective _ hx, ncard_setOf_sameCycle]
 
 include hp in
-/-- Under the hypotheses of `ncard_connectedComponent_inter_fiber`, and in a coordinate `κ`
-identifying `S` with the punctured unit disc, the restriction of `p` to the component of `p ⁻¹' S`
-containing the endpoint of the lift from the sheet `i` is isomorphic over `𝔻*` to `w ↦ w ^ e`
-exactly when `e` is the length of the cycle of `i` under `σ`. -/
+/-- Under the hypotheses of {name}`ncard_connectedComponent_inter_fiber`, and in a coordinate
+{lean}`κ` identifying {lean}`S` with the punctured unit disc, the restriction of {lean}`p` to the
+component of {lean}`p ⁻¹' S` containing the endpoint of the lift from the sheet {lean}`i` is
+isomorphic over $`\mathbb{D}^*` to $`w \mapsto w^e` exactly when {lean}`e` is the length of the
+cycle of {lean}`i` under {lean}`σ`. -/
 private theorem exists_homeomorph_puncturedDiscPow_iff_minimalPeriod (hy : y ∈ S) (hS : IsOpen S)
     (hmem : ∀ e : p ⁻¹' {basePt}, (hp.monodromy (.mk α) e : E) ∈ p ⁻¹' S)
     (hjoin : ∀ j k : Fin n, σ.SameCycle j k ↔
@@ -159,12 +168,12 @@ private theorem exists_homeomorph_puncturedDiscPow_iff_minimalPeriod (hy : y ∈
 
 end Local
 
-/-! ### The puncture `0` -/
+/-! ### The puncture $`0` -/
 
-/-- **The degree of a component over `0` is the length of its cycle.** The connected component of
-`p ⁻¹' D₀*` that corresponds to the cycle of the sheet `i` under
-`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` contains exactly
-`Function.minimalPeriod σ0 i` points over `zeroBasePt = 1/4`. -/
+/-- *The degree of a component over $`0` is the length of its cycle.* The connected component of
+$`p^{-1}(D_0^*)` that corresponds to the cycle of the sheet {lean}`i` under
+{name}`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` contains exactly
+{forward_lean}`Function.minimalPeriod σ0 i` points over {name}`zeroBasePt` $`= 1/4`. -/
 theorem _root_.IsCoveringMap.ncard_connectedComponent_inter_fiber_σ0 (i : Fin n) :
     {y ∈ connectedComponent (⟨hp.monodromy (.mk αZero) (ν.symm i),
         hp.monodromy_αZero_mem_preimage (ν.symm i)⟩ : p ⁻¹' puncturedNeighborhoodZero) |
@@ -179,11 +188,12 @@ local notation "κZero" =>
   puncturedNeighborhoodZeroHomeomorphPuncturedDiscOneHalf.trans
     puncturedDiscOneHalfHomeomorphPuncturedDisc
 
-/-- **The components over `0` are power maps.** In the coordinate `z ↦ 2 * z`, which identifies
-the punctured neighborhood `D₀*` of `0` with the punctured unit disc `𝔻*`, the restriction of `p`
-to the component of `p ⁻¹' D₀*` corresponding to the cycle of the sheet `i` is isomorphic over
-`𝔻*` to the power map `w ↦ w ^ e`, for `e ≠ 0`, exactly when `e` is the length
-`Function.minimalPeriod σ0 i` of that cycle. -/
+/-- *The components over $`0` are power maps.* In the coordinate $`z \mapsto 2 \cdot z`, which
+identifies the punctured neighborhood $`D_0^*` of $`0` with the punctured unit disc $`\mathbb{D}^*`,
+the restriction of {lean}`p` to the component of $`p^{-1}(D_0^*)` corresponding to the cycle of the
+sheet {lean}`i` is isomorphic over $`\mathbb{D}^*` to the power map $`w \mapsto w^e`, for
+$`e \ne 0`, exactly when {lean}`e` is the length {forward_lean}`Function.minimalPeriod σ0 i` of that
+cycle. -/
 theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σ0
     (i : Fin n) {e : ℕ} (he : e ≠ 0) :
     (∃ h : connectedComponent (⟨hp.monodromy (.mk αZero) (ν.symm i),
@@ -199,12 +209,12 @@ theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPerio
     isOpen_puncturedNeighborhoodZero hp.monodromy_αZero_mem_preimage
     (hp.sameCycle_monodromyTriple_σ0_iff_joinedIn ν) κZero i he
 
-/-! ### The puncture `1` -/
+/-! ### The puncture $`1` -/
 
-/-- **The degree of a component over `1` is the length of its cycle.** The connected component of
-`p ⁻¹' D₁*` that corresponds to the cycle of the sheet `i` under
-`IsCoveringMap.sameCycleQuotientσ1EquivConnectedComponents` contains exactly
-`Function.minimalPeriod σ1 i` points over `oneBasePt = 3/4`. -/
+/-- *The degree of a component over $`1` is the length of its cycle.* The connected component of
+$`p^{-1}(D_1^*)` that corresponds to the cycle of the sheet {lean}`i` under
+{name}`IsCoveringMap.sameCycleQuotientσ1EquivConnectedComponents` contains exactly
+{forward_lean}`Function.minimalPeriod σ1 i` points over {name}`oneBasePt` $`= 3/4`. -/
 theorem _root_.IsCoveringMap.ncard_connectedComponent_inter_fiber_σ1 (i : Fin n) :
     {y ∈ connectedComponent (⟨hp.monodromy (.mk αOne) (ν.symm i),
         hp.monodromy_αOne_mem_preimage (ν.symm i)⟩ : p ⁻¹' puncturedNeighborhoodOne) |
@@ -219,11 +229,12 @@ local notation "κOne" =>
   puncturedNeighborhoodOneHomeomorphPuncturedDiscOneHalf.trans
     puncturedDiscOneHalfHomeomorphPuncturedDisc
 
-/-- **The components over `1` are power maps.** In the coordinate `z ↦ 2 * (1 - z)`, which
-identifies the punctured neighborhood `D₁*` of `1` with the punctured unit disc `𝔻*`, the
-restriction of `p` to the component of `p ⁻¹' D₁*` corresponding to the cycle of the sheet `i` is
-isomorphic over `𝔻*` to the power map `w ↦ w ^ e`, for `e ≠ 0`, exactly when `e` is the length
-`Function.minimalPeriod σ1 i` of that cycle. -/
+/-- *The components over $`1` are power maps.* In the coordinate $`z \mapsto 2 \cdot (1 - z)`, which
+identifies the punctured neighborhood $`D_1^*` of $`1` with the punctured unit disc $`\mathbb{D}^*`,
+the restriction of {lean}`p` to the component of $`p^{-1}(D_1^*)` corresponding to the cycle of the
+sheet {lean}`i` is isomorphic over $`\mathbb{D}^*` to the power map $`w \mapsto w^e`, for
+$`e \ne 0`, exactly when {lean}`e` is the length {forward_lean}`Function.minimalPeriod σ1 i` of that
+cycle. -/
 theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σ1
     (i : Fin n) {e : ℕ} (he : e ≠ 0) :
     (∃ h : connectedComponent (⟨hp.monodromy (.mk αOne) (ν.symm i),
@@ -239,13 +250,13 @@ theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPerio
     isOpen_puncturedNeighborhoodOne hp.monodromy_αOne_mem_preimage
     (hp.sameCycle_monodromyTriple_σ1_iff_joinedIn ν) κOne i he
 
-/-! ### The puncture `∞` -/
+/-! ### The puncture $`\infty` -/
 
-/-- **The degree of a component over infinity is the length of its cycle.** The connected
-component of `p ⁻¹' D∞*` that corresponds to the cycle of the sheet `i` under
-`IsCoveringMap.sameCycleQuotientσinfEquivConnectedComponents` contains exactly
-`Function.minimalPeriod σinf i` points over `pPlus`: the endpoints of the lifts of `αPlus`
-starting at the sheets of that cycle. -/
+/-- *The degree of a component over infinity is the length of its cycle.* The connected component of
+$`p^{-1}(D_\infty^*)` that corresponds to the cycle of the sheet {lean}`i` under
+{name}`IsCoveringMap.sameCycleQuotientσinfEquivConnectedComponents` contains exactly
+{lean}`Function.minimalPeriod (hp.monodromyTriple ν).σinf i` points over {name}`pPlus`: the
+endpoints of the lifts of {name}`αPlus` starting at the sheets of that cycle. -/
 theorem _root_.IsCoveringMap.ncard_connectedComponent_inter_fiber_σinf (i : Fin n) :
     {y ∈ connectedComponent (⟨hp.monodromy (.mk αPlus) (ν.symm i),
         hp.monodromy_αPlus_mem_preimage (ν.symm i)⟩ : p ⁻¹' puncturedNeighborhoodInf) |
@@ -260,11 +271,13 @@ local notation "κInf" =>
   puncturedNeighborhoodInfHomeomorphPuncturedDiscOneHalf.trans
     puncturedDiscOneHalfHomeomorphPuncturedDisc
 
-/-- **The components over infinity are power maps.** In the coordinate `z ↦ 2 / z`, which
-identifies the punctured neighborhood `D∞*` of infinity with the punctured unit disc `𝔻*`, the
-restriction of `p` to the component of `p ⁻¹' D∞*` corresponding to the cycle of the sheet `i` is
-isomorphic over `𝔻*` to the power map `w ↦ w ^ e`, for `e ≠ 0`, exactly when `e` is the length
-`Function.minimalPeriod σinf i` of that cycle. -/
+/-- *The components over infinity are power maps.* In the coordinate $`z \mapsto 2 / z`, which
+identifies the punctured neighborhood $`D_\infty^*` of infinity with the punctured unit disc
+$`\mathbb{D}^*`, the restriction of {lean}`p` to the component of $`p^{-1}(D_\infty^*)`
+corresponding to the cycle of the sheet {lean}`i` is isomorphic over $`\mathbb{D}^*` to the power
+map $`w \mapsto w^e`, for $`e \ne 0`, exactly when {lean}`e` is the length
+{lean}`Function.minimalPeriod (hp.monodromyTriple ν).σinf i` of that cycle.
+-/
 theorem _root_.IsCoveringMap.exists_homeomorph_puncturedDiscPow_iff_minimalPeriod_σinf
     (i : Fin n) {e : ℕ} (he : e ≠ 0) :
     (∃ h : connectedComponent (⟨hp.monodromy (.mk αPlus) (ν.symm i),

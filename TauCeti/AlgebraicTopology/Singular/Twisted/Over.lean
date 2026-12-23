@@ -7,42 +7,54 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
 import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted chains of spaces over a space
 
-Let `M` be a local coefficient system on a space `X`. A map `g : A ⟶ B` with `g ≫ b = a` induces a
-map of twisted chains with coefficients in the pullbacks `a*M` and `b*M`
-(`overTwistedChainComplexMap`), functorially in `g`. So twisted chains and twisted homology are
-functors on the category `Over X` (`overTwistedChainComplexFunctor`, `overTwistedHomologyFunctor`),
-with a cocone to `Hₖ(X; M)` (`overTwistedHomologyCocone`). All declarations of this file are in the
-namespace `TauCeti.LocalCoefficientSystem`.
+Let $`M` be a local coefficient system on a space $`X`. A map $`g : A \longrightarrow B` with
+$`g \gg b = a` induces a map of twisted chains with coefficients in the pullbacks $`a\cdot M` and
+$`b\cdot M`
+({forward (full := TauCeti.LocalCoefficientSystem.overTwistedChainComplexMap)}`overTwistedChainComplexMap`),
+functorially in $`g`. So twisted chains and twisted homology are functors on the category
+{forward_lean (ns := TauCeti.LocalCoefficientSystem)}`CategoryTheory.Over (X : TopCat)`
+({forward (full := TauCeti.LocalCoefficientSystem.overTwistedChainComplexFunctor)}`overTwistedChainComplexFunctor`,
+{forward (full := TauCeti.LocalCoefficientSystem.overTwistedHomologyFunctor)}`overTwistedHomologyFunctor`),
+with a cocone to $`H_k(X; M)`
+({forward (full := TauCeti.LocalCoefficientSystem.overTwistedHomologyCocone)}`overTwistedHomologyCocone`).
+All declarations of this file are in the namespace {name}`TauCeti.LocalCoefficientSystem`.
 
 With local coefficients a homotopy acts on coefficients by transport along the paths it traces
-(`TopCat.Homotopy.twistedHomologyMap_eq_comp`). Consider maps `ρ : A ⟶ B` and `g : A ⟶ Y` over `X`
-and a map `e : B ⟶ Y`, with a homotopy `G` from `e ≫ y` to `b` and a homotopy `H` from `ρ ≫ e` to
-`g`, which agree over `X` as far as `L` sees: at every point of `A`, transport in `L` along the
-image under `y` of the path traced by `H` equals transport along the path traced by `G`. This holds
-when the two paths are homotopic, and also, for a local system pulled back along a map `X ⟶ Z`,
-when their images in `Z` are homotopic. Transport along `H` and along `G` then identify the
-coefficients in the same way, so the triangle commutes on twisted homology
-(`homologyMap_overTwistedChainComplexMap_eq_comp`).
+({name}`TopCat.Homotopy.twistedHomologyMap_eq_comp`). Consider maps $`\rho : A \longrightarrow B`
+and $`g : A \longrightarrow Y` over $`X` and a map $`e : B \longrightarrow Y`, with a homotopy $`G`
+from $`e \gg y` to $`b` and a homotopy $`H` from $`\rho \gg e` to $`g`, which agree over $`X` as far
+as $`L` sees: at every point of $`A`, transport in $`L` along the image under $`y` of the path
+traced by $`H` equals transport along the path traced by $`G`. This holds when the two paths are
+homotopic, and also, for a local system pulled back along a map $`X \longrightarrow Z`, when their
+images in $`Z` are homotopic. Transport along $`H` and along $`G` then identify the coefficients in
+the same way, so the triangle commutes on twisted homology
+({forward (full := TauCeti.LocalCoefficientSystem.homologyMap_overTwistedChainComplexMap_eq_comp)}`homologyMap_overTwistedChainComplexMap_eq_comp`).
 
 ## Main definitions
 
-* `overTwistedChainComplexMap`: the map of twisted chains induced by a map of spaces over `X`.
-* `overTwistedChainComplexFunctor`, `overTwistedHomologyFunctor`: twisted chains and twisted
-  homology of spaces over `X`.
-* `overTwistedHomologyCocone`: their maps to `Hₖ(X; M)`.
+* {forward (full := TauCeti.LocalCoefficientSystem.overTwistedChainComplexMap)}`overTwistedChainComplexMap`:
+  the map of twisted chains induced by a map of spaces over $`X`.
+* {forward (full := TauCeti.LocalCoefficientSystem.overTwistedChainComplexFunctor)}`overTwistedChainComplexFunctor`,
+  {forward (full := TauCeti.LocalCoefficientSystem.overTwistedHomologyFunctor)}`overTwistedHomologyFunctor`:
+  twisted chains and twisted homology of spaces over $`X`.
+* {forward (full := TauCeti.LocalCoefficientSystem.overTwistedHomologyCocone)}`overTwistedHomologyCocone`:
+  their maps to $`H_k(X; M)`.
 
 ## Main results
 
-* `homologyMap_overTwistedChainComplexMap_eq_comp`: triangles over `X` that commute up to coherent
-  homotopies commute on twisted homology.
+* {forward (full := TauCeti.LocalCoefficientSystem.homologyMap_overTwistedChainComplexMap_eq_comp)}`homologyMap_overTwistedChainComplexMap_eq_comp`:
+  triangles over $`X` that commute up to coherent homotopies commute on twisted homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H, for homology with local coefficients.
+* A. Hatcher, _Algebraic Topology_, Section 3.H, for homology with local coefficients.
 -/
 
 public section
@@ -59,8 +71,9 @@ variable {R : Type u} [Ring R] {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, 
 
 variable {A B C : TopCat.{v}} {a : A ⟶ X} {b : B ⟶ X} {c : C ⟶ X}
 
-/-- The map of twisted chains induced by a map `g : A ⟶ B` of spaces over `X`, with coefficients
-in the pullbacks of `L` along the maps `a : A ⟶ X` and `b : B ⟶ X`, where `g ≫ b = a`. -/
+/-- The map of twisted chains induced by a map $`g : A \longrightarrow B` of spaces over {lean}`X`,
+with coefficients in the pullbacks of {lean}`L` along the maps $`a : A \longrightarrow X` and
+$`b : B \longrightarrow X`, where $`g \gg b = a`. -/
 def overTwistedChainComplexMap (g : A ⟶ B) (h : g ≫ b = a) :
     ((pullback a.hom).obj L).twistedChainComplex ⟶
       ((pullback b.hom).obj L).twistedChainComplex :=
@@ -69,16 +82,17 @@ def overTwistedChainComplexMap (g : A ⟶ B) (h : g ≫ b = a) :
         (pullbackCompIso g.hom b.hom).app L).hom ≫
     twistedChainComplexMap g ((pullback b.hom).obj L)
 
-/-- The map induced by a map `g` of spaces over `X` is the change of coefficients identifying the
-pullbacks of `L` along `a` and along `g ≫ b`, followed by the map induced by `g`. -/
+/-- The map induced by a map {lean}`g` of spaces over {lean}`X` is the change of coefficients
+identifying the pullbacks of {lean}`L` along {lean}`a` and along $`g \gg b`, followed by the map
+induced by {lean}`g`. -/
 lemma overTwistedChainComplexMap_def (g : A ⟶ B) (h : g ≫ b = a) :
     overTwistedChainComplexMap L g h = twistedChainComplexCoefficientMap
         (eqToIso (congrArg (fun k : A ⟶ X ↦ (pullback k.hom).obj L) h.symm) ≪≫
           (pullbackCompIso g.hom b.hom).app L).hom ≫
       twistedChainComplexMap g ((pullback b.hom).obj L) := (rfl)
 
-/-- A map of spaces over `X` followed by the map of its target to `X` is the map of its source to
-`X`, on twisted chains. -/
+/-- A map of spaces over {lean}`X` followed by the map of its target to {lean}`X` is the map of its
+source to {lean}`X`, on twisted chains. -/
 @[reassoc (attr := simp)]
 lemma overTwistedChainComplexMap_twistedChainComplexMap (g : A ⟶ B) (h : g ≫ b = a) :
     overTwistedChainComplexMap L g h ≫ twistedChainComplexMap b L =
@@ -89,7 +103,7 @@ lemma overTwistedChainComplexMap_twistedChainComplexMap (g : A ⟶ B) (h : g ≫
   simp only [TopCat.hom_comp, eqToIso_refl, Iso.refl_hom, twistedChainComplexCoefficientMap_id,
     Functor.comp_obj, Iso.app_hom, Category.id_comp]
 
-/-- The identity of a space over `X` induces the identity of twisted chains. -/
+/-- The identity of a space over {lean}`X` induces the identity of twisted chains. -/
 @[simp]
 lemma overTwistedChainComplexMap_id (h : 𝟙 A ≫ a = a) :
     overTwistedChainComplexMap L (𝟙 A) h = 𝟙 _ := by
@@ -105,7 +119,7 @@ lemma overTwistedChainComplexMap_id (h : 𝟙 A ≫ a = a) :
   -- `FundamentalGroupoid.map`, so the two sides are equal by definition.
   rfl
 
-/-- A composite of maps of spaces over `X` induces the composite of the two maps of twisted
+/-- A composite of maps of spaces over {lean}`X` induces the composite of the two maps of twisted
 chains. -/
 @[reassoc]
 lemma overTwistedChainComplexMap_comp (g : A ⟶ B) (g' : B ⟶ C) (h : g ≫ b = a)
@@ -127,8 +141,8 @@ lemma overTwistedChainComplexMap_comp (g : A ⟶ B) (g' : B ⟶ C) (h : g ≫ b 
   -- As in `overTwistedChainComplexMap_id`, both sides are identities of fibres of `L`.
   rfl
 
-/-- On twisted homology, a map of spaces over `X` followed by the map of its target to `X` is the
-map of its source to `X`. -/
+/-- On twisted homology, a map of spaces over {lean}`X` followed by the map of its target to
+{lean}`X` is the map of its source to {lean}`X`. -/
 @[reassoc (attr := simp)]
 lemma homologyMap_overTwistedChainComplexMap_twistedHomologyMap (g : A ⟶ B) (h : g ≫ b = a)
     (k : ℕ) :
@@ -137,8 +151,9 @@ lemma homologyMap_overTwistedChainComplexMap_twistedHomologyMap (g : A ⟶ B) (h
       twistedHomologyMap a L k := by
   rw [← HomologicalComplex.homologyMap_comp, overTwistedChainComplexMap_twistedChainComplexMap]
 
-/-- For a map `g` over `X` whose map to `X` is the composite `g ≫ b`, the map of twisted chains over
-`X` is the map induced by `g`, after identifying the two pullbacks of `L` along `g ≫ b`. -/
+/-- For a map {lean}`g` over {lean}`X` whose map to {lean}`X` is the composite $`g \gg b`, the map
+of twisted chains over {lean}`X` is the map induced by {lean}`g`, after identifying the two
+pullbacks of {lean}`L` along $`g \gg b`. -/
 @[reassoc]
 lemma twistedChainComplexCoefficientMap_comp_overTwistedChainComplexMap (g : A ⟶ B) :
     twistedChainComplexCoefficientMap ((pullbackCompIso g.hom b.hom).inv.app L) ≫
@@ -151,7 +166,8 @@ lemma twistedChainComplexCoefficientMap_comp_overTwistedChainComplexMap (g : A �
   simp only [Functor.comp_obj, pullback_obj_obj, TopCat.hom_comp, eqToIso_refl, Iso.refl_trans,
     Iso.app_hom, Iso.inv_hom_id_app, NatTrans.id_app]
 
-/-- The homology form of `twistedChainComplexCoefficientMap_comp_overTwistedChainComplexMap`. -/
+/-- The homology form of {name}`twistedChainComplexCoefficientMap_comp_overTwistedChainComplexMap`.
+-/
 @[reassoc]
 lemma twistedHomologyCoefficientMap_comp_homologyMap_overTwistedChainComplexMap (g : A ⟶ B)
     (k : ℕ) :
@@ -161,8 +177,8 @@ lemma twistedHomologyCoefficientMap_comp_homologyMap_overTwistedChainComplexMap 
   rw [← HomologicalComplex.homologyMap_comp,
     twistedChainComplexCoefficientMap_comp_overTwistedChainComplexMap]
 
-/-- The map of twisted chains induced by an inclusion `S ⊆ T` of subsets of `X` is the map over
-`X` induced by the inclusion. -/
+/-- The map of twisted chains induced by an inclusion $`S \subseteq T` of subsets of {lean}`X` is
+the map over {lean}`X` induced by the inclusion. -/
 lemma subsetTwistedChainComplexMap_eq_overTwistedChainComplexMap {S T : Set X} (h : S ⊆ T) :
     subsetTwistedChainComplexMap L h =
       overTwistedChainComplexMap (a := TopCat.ofHom (ContinuousMap.subtypeVal S))
@@ -174,9 +190,10 @@ lemma subsetTwistedChainComplexMap_eq_overTwistedChainComplexMap {S T : Set X} (
   -- equal.
   congr 2
 
-/-- The coefficient comparisons of `homologyMap_overTwistedChainComplexMap_eq_comp`: transporting
-along `H` and then along `G` identifies the two pullbacks of `L` to `A` as the canonical
-comparison, when transport in `L` along the two homotopies agrees. -/
+/-- The coefficient comparisons of {forward}`homologyMap_overTwistedChainComplexMap_eq_comp`:
+transporting along {lean}`H` and then along {lean}`G` identifies the two pullbacks of {lean}`L` to
+{lean}`A` as the canonical comparison, when transport in {lean}`L` along the two homotopies agrees.
+-/
 private lemma pullbackHomotopyIso_coherent {Y : TopCat.{v}} {y : Y ⟶ X} (ρ : A ⟶ B) (g : A ⟶ Y)
     (hg : g ≫ y = ρ ≫ b) (e : B ⟶ Y) (G : TopCat.Homotopy (e ≫ y) b)
     (H : TopCat.Homotopy (ρ ≫ e) g)
@@ -218,13 +235,15 @@ private lemma pullbackHomotopyIso_coherent {Y : TopCat.{v}} {y : Y ⟶ X} (ρ : 
     pullbackHomotopyIso_hom_app_app, eqToIso_refl, Iso.refl_trans]
   exact aux _ _ _ hq
 
-/-- **Homotopy-coherent triangles over `X` commute on twisted homology.** Let `ρ : A ⟶ B` and
-`g : A ⟶ Y` be maps of spaces over `X`, and let `e : B ⟶ Y` be a map over `X` up to a homotopy `G`
-from `e ≫ y` to `b`, with a homotopy `H` from `ρ ≫ e` to `g`. Suppose the two homotopies agree over
-`X` as far as `L` sees: at every point `x` of `A`, transport in `L` along the image under `y` of the
-path traced by `H` equals transport along the path traced by `G` at `ρ x`, as it does when the two
-paths are homotopic. Then on twisted homology the map induced by `g` is the map induced by `ρ`
-followed by the map induced by `e`, with coefficients identified along `G`. -/
+/-- *Homotopy-coherent triangles over {lean}`X` commute on twisted homology.* Let
+$`\rho : A \longrightarrow B` and $`g : A \longrightarrow Y` be maps of spaces over {lean}`X`, and
+let $`e : B \longrightarrow Y` be a map over {lean}`X` up to a homotopy {lean}`G` from $`e \gg y` to
+{lean}`b`, with a homotopy {lean}`H` from $`\rho \gg e` to {lean}`g`. Suppose the two homotopies
+agree over {lean}`X` as far as {lean}`L` sees: at every point $`x` of {lean}`A`, transport in
+{lean}`L` along the image under {lean}`y` of the path traced by {lean}`H` equals transport along the
+path traced by {lean}`G` at $`\rho x`, as it does when the two paths are homotopic. Then on twisted
+homology the map induced by {lean}`g` is the map induced by {lean}`ρ` followed by the map induced by
+{lean}`e`, with coefficients identified along {lean}`G`. -/
 theorem homologyMap_overTwistedChainComplexMap_eq_comp {Y : TopCat.{v}} {y : Y ⟶ X}
     (ρ : A ⟶ B) (hρ : ρ ≫ b = a) (g : A ⟶ Y) (hg : g ≫ y = a) (e : B ⟶ Y)
     (G : TopCat.Homotopy (e ≫ y) b) (H : TopCat.Homotopy (ρ ≫ e) g)
@@ -267,7 +286,8 @@ theorem homologyMap_overTwistedChainComplexMap_eq_comp {Y : TopCat.{v}} {y : Y �
   rw [hg', hρ', ← key]
   simp only [twistedHomologyCoefficientMap_comp, Category.assoc]
 
-/-- The twisted chains of the spaces over `X`, with coefficients in the pullbacks of `L`. -/
+/-- The twisted chains of the spaces over {lean}`X`, with coefficients in the pullbacks of
+{lean}`L`. -/
 -- Its object part must compute, so that the legs of `overTwistedHomologyCocone` typecheck.
 @[expose, simps]
 def overTwistedChainComplexFunctor : Over X ⥤ ChainComplex (ModuleCat.{max v w} R) ℕ where
@@ -276,11 +296,13 @@ def overTwistedChainComplexFunctor : Over X ⥤ ChainComplex (ModuleCat.{max v w
   map_id _ := overTwistedChainComplexMap_id L _
   map_comp φ ψ := overTwistedChainComplexMap_comp L _ _ (Over.w φ) (Over.w ψ)
 
-/-- The twisted homology of the spaces over `X`, with coefficients in the pullbacks of `L`. -/
+/-- The twisted homology of the spaces over {lean}`X`, with coefficients in the pullbacks of
+{lean}`L`. -/
 abbrev overTwistedHomologyFunctor (k : ℕ) : Over X ⥤ ModuleCat.{max v w} R :=
   overTwistedChainComplexFunctor L ⋙ HomologicalComplex.homologyFunctor _ _ k
 
-/-- The maps from the twisted homology of the spaces over `X` to the twisted homology of `X`. -/
+/-- The maps from the twisted homology of the spaces over {lean}`X` to the twisted homology of
+{lean}`X`. -/
 @[expose, simps]
 def overTwistedHomologyCocone (k : ℕ) : Cocone (overTwistedHomologyFunctor L k) where
   pt := L.twistedHomology k

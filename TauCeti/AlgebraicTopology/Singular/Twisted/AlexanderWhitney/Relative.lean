@@ -7,28 +7,32 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.AlexanderWhitney.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Alexander–Whitney diagonal with local coefficients
 
-For a pair `(X, A)`, the front face of a simplex of `A` lies in `A`, so the twisted
+For a pair $`(X, A)`, the front face of a simplex of $`A` lies in $`A`, so the twisted
 Alexander–Whitney diagonal followed by the quotient onto relative chains in its first factor
-descends to the relative diagonal `C(X, A; L ⊗ K) ⟶ C(X, A; L) ⊗ C(X; K)`
-(`TopPair.twistedAlexanderWhitneyDiagonal`). It supplies the diagonal for cap products with
+descends to the relative diagonal $`C(X, A; L \otimes K) \to C(X, A; L) \otimes C(X; K)`
+({forward}`TopPair.twistedAlexanderWhitneyDiagonal`). It supplies the diagonal for cap products with
 relative cochains.
 
 ## Main definitions and results
 
-* `TopPair.twistedAlexanderWhitneyDiagonal`: the relative twisted diagonal, characterized by
-  `TopPair.twistedChainComplexπ_twistedAlexanderWhitneyDiagonal`.
-* `TopPair.twistedAlexanderWhitneyDiagonal_naturality`: it is natural in both local coefficient
-  systems.
-* `TopPair.twistedAlexanderWhitneyDiagonal_space_naturality`: it is natural in maps of pairs.
+* {forward}`TopPair.twistedAlexanderWhitneyDiagonal`: the relative twisted diagonal, characterized
+  by {forward}`TopPair.twistedChainComplexπ_twistedAlexanderWhitneyDiagonal`.
+* {forward}`TopPair.twistedAlexanderWhitneyDiagonal_naturality`: it is natural in both local
+  coefficient systems.
+* {forward}`TopPair.twistedAlexanderWhitneyDiagonal_space_naturality`: it is natural in maps of
+  pairs.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 3.3 and 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Sections 3.3 and 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section
@@ -60,9 +64,10 @@ private lemma twistedChainComplexMap_twistedAlexanderWhitneyDiagonal_twistedChai
   rw [twistedAlexanderWhitneyDiagonal_space_naturality_assoc, tensorHom_comp_tensorHom,
     P.twistedChainComplexMap_comp_twistedChainComplexπ L, h₀, comp_zero, comp_zero]
 
-/-- **The relative twisted Alexander–Whitney diagonal** `C(X, A; L ⊗ K) ⟶ C(X, A; L) ⊗ C(X; K)` of
-a pair `(X, A)`: the twisted diagonal, read in relative chains in its first factor, which descends
-to the relative chains twisted by `L ⊗ K`. -/
+/-- *The relative twisted Alexander–Whitney diagonal*
+$`C(X, A; L \otimes K) \to C(X, A; L) \otimes C(X; K)` of a pair $`(X, A)`: the twisted diagonal,
+read in relative chains in its first factor, which descends to the relative chains twisted by
+$`L \otimes K`. -/
 def twistedAlexanderWhitneyDiagonal :
     P.twistedChainComplex (L ⊗ K) ⟶ P.twistedChainComplex L ⊗ K.twistedChainComplex :=
   P.twistedChainComplexDesc (L ⊗ K)
@@ -96,9 +101,10 @@ section Space
 variable {Q : TopPair.{v}} (f : P ⟶ Q)
   (L K : LocalCoefficientSystem.{max v w, v, max v w} R Q.fst)
 
-/-- **The relative diagonal is natural in maps of pairs**: for `f : (X, A) ⟶ (Y, B)`, pushing
-relative chains forward along `f` and applying the diagonal of `(Y, B)` is applying the diagonal of
-`(X, A)`, with the pulled-back coefficient systems, and pushing both factors forward. -/
+/-- *The relative diagonal is natural in maps of pairs*: for $`f : (X, A) \longrightarrow (Y, B)`,
+pushing relative chains forward along {lean}`f` and applying the diagonal of $`(Y, B)` is applying
+the diagonal of $`(X, A)`, with the pulled-back coefficient systems, and pushing both factors
+forward. -/
 @[reassoc]
 lemma twistedAlexanderWhitneyDiagonal_space_naturality :
     twistedChainComplexMap f (L ⊗ K) ≫ Q.twistedAlexanderWhitneyDiagonal L K =

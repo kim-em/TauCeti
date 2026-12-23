@@ -20,38 +20,47 @@ public import TauCeti.Geometry.Convex.ConvexSpace.Topology
 public import TauCeti.Topology.Category.TopCat.Action
 
 import TauCeti.Topology.Homotopy.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological simplices and the singular simplices of a space
 
-The topological `n`-simplex is a standard simplex on a finite nonempty type, up to a universe
-lift, hence compact, Hausdorff, second-countable, metrizable, contractible (in particular simply
-connected), and locally path connected. Every monomorphism in `SimplexCategory` induces a closed
-embedding of topological simplices (`SimplexCategory.isClosedEmbedding_toTop_map_of_mono`), and
-every point of `Δⁿ` lies in the open interior (`SimplexCategory.toTopInterior`) of a unique face.
-The geometric realization `|Δ[n]|` of the standard simplicial simplex, being homeomorphic to it,
-is contractible as well. This file also names its initial vertex, records how `SimplexCategory`
-monomorphisms and epimorphisms interact with interior points of `Convexity.StdSimplex`, and names
-the continuous map on the topological `n`-simplex that underlies a singular `n`-simplex of a space.
+The topological $`n`-simplex is a standard simplex on a finite nonempty type, up to a universe lift,
+hence compact, Hausdorff, second-countable, metrizable, contractible (in particular simply
+connected), and locally path connected. Every monomorphism in {name}`SimplexCategory` induces a
+closed embedding of topological simplices
+({forward}`SimplexCategory.isClosedEmbedding_toTop_map_of_mono`), and every point of $`\Delta^n`
+lies in the open interior ({forward}`SimplexCategory.toTopInterior`) of a unique face. The geometric
+realization $`|\Delta[n]|` of the standard simplicial simplex, being homeomorphic to it, is
+contractible as well. This file also names its initial vertex, records how {name}`SimplexCategory`
+monomorphisms and epimorphisms interact with interior points of {name}`Convexity.StdSimplex`, and
+names the continuous map on the topological $`n`-simplex that underlies a singular $`n`-simplex of a
+space.
 
 ## Main declarations
 
-* `SimplexCategory.compactSpace`, `SimplexCategory.metrizableSpace`: compactness and metrizability
-  instances on `SimplexCategory.toTop.obj n` (hence Hausdorffness and second-countability).
-* `SimplexCategory.isClosedEmbedding_toTop_map_of_mono`, `SimplexCategory.toTopInterior`,
-  `SimplexCategory.toTopBoundary`: closed face embeddings and unique open-face decomposition.
-* `SimplexCategory.toTopInitialVertex`: the initial vertex of the topological `n`-simplex, and
-  `SimplexCategory.toTop_map_toTopInitialVertex_down`: its image under a morphism of simplices.
-* `SimplexCategory.exists_mono_stdSimplex_map_eq`, `SimplexCategory.eq_of_mono_stdSimplex_map_eq`,
-  `SimplexCategory.eq_of_stdSimplex_map_eq_of_weights_ne_zero`: unique face decomposition and
-  pushforward injectivity of interior points of `Convexity.StdSimplex` along `SimplexCategory`
-  morphisms.
-* `TauCeti.TopCat.simplexMap`: the continuous map underlying a singular simplex, with its
-  behaviour under reindexing, pushforward and the lax monoidal structure of `TopCat.toSSet`, and
-  the endpoints of the parametrization `SSet.stdSimplex.toSSetObjI` of the unit interval.
-* `TauCeti.TopCat.mulActionToSSetObj`: a continuous action on a space acts on its singular
+* {forward}`SimplexCategory.compactSpace`, {forward}`SimplexCategory.metrizableSpace`: compactness
+  and metrizability instances on {forward_lean}`SimplexCategory.toTop.obj n` (hence Hausdorffness
+  and second-countability).
+* {forward}`SimplexCategory.isClosedEmbedding_toTop_map_of_mono`,
+  {forward}`SimplexCategory.toTopInterior`, {forward}`SimplexCategory.toTopBoundary`: closed face
+  embeddings and unique open-face decomposition.
+* {forward}`SimplexCategory.toTopInitialVertex`: the initial vertex of the topological $`n`-simplex,
+  and {forward}`SimplexCategory.toTop_map_toTopInitialVertex_down`: its image under a morphism of
+  simplices.
+* {forward}`SimplexCategory.exists_mono_stdSimplex_map_eq`,
+  {forward}`SimplexCategory.eq_of_mono_stdSimplex_map_eq`,
+  {forward}`SimplexCategory.eq_of_stdSimplex_map_eq_of_weights_ne_zero`: unique face decomposition
+  and pushforward injectivity of interior points of {name}`Convexity.StdSimplex` along
+  {name}`SimplexCategory` morphisms.
+* {forward}`TauCeti.TopCat.simplexMap`: the continuous map underlying a singular simplex, with its
+  behaviour under reindexing, pushforward and the lax monoidal structure of {name}`TopCat.toSSet`,
+  and the endpoints of the parametrization {name}`SSet.stdSimplex.toSSetObjI` of the unit interval.
+* {forward}`TauCeti.TopCat.mulActionToSSetObj`: a continuous action on a space acts on its singular
   simplices by translation, freely if it is free on the space
-  (`TauCeti.TopCat.isCancelSMul_toSSetObj`).
+  ({forward}`TauCeti.TopCat.isCancelSMul_toSSetObj`).
 -/
 
 public section
@@ -64,7 +73,7 @@ universe u
 
 namespace SimplexCategory
 
-/-- Every topological simplex is small in any universe `v`. -/
+/-- Every topological simplex is small in any universe $`v`. -/
 instance small.{v} (n : SimplexCategory) : Small.{v} (toTop.{u}.obj n) :=
   inferInstanceAs (Small.{v} (ULift.{u} (StdSimplex ℝ (Fin (n.len + 1)))))
 
@@ -82,7 +91,7 @@ finite nonempty type. -/
 instance contractibleSpace (n : SimplexCategory) : ContractibleSpace (toTop.{u}.obj n) :=
   inferInstanceAs (ContractibleSpace (ULift (StdSimplex ℝ (Fin (n.len + 1)))))
 
-/-- The geometric realization `|Δ[n]|` of every standard simplex is contractible, being
+/-- The geometric realization $`|\Delta[n]|` of every standard simplex is contractible, being
 homeomorphic to a standard simplex on a finite nonempty type. -/
 instance contractibleSpace_toTop_stdSimplex (n : SimplexCategory) :
     ContractibleSpace |SSet.stdSimplex.{u}.obj n| :=
@@ -98,7 +107,8 @@ section StdSimplex
 
 variable {R : Type*} [PartialOrder R] [Semiring R] [IsStrictOrderedRing R]
 
-/-- Every point of `StdSimplex R (Fin (n + 1))` comes from a face `[Mono ι]` at an interior point.
+/-- Every point of {lean}`StdSimplex R (Fin (n + 1))` comes from a face $`\iota` satisfying
+{name}`Mono` at an interior point.
 -/
 lemma exists_mono_stdSimplex_map_eq {n : ℕ} (w : StdSimplex R (Fin (n + 1))) :
     ∃ (k : ℕ) (ι : ⦋k⦌ ⟶ ⦋n⦌) (_ : Mono ι) (w₀ : StdSimplex R (Fin (k + 1))),
@@ -106,8 +116,8 @@ lemma exists_mono_stdSimplex_map_eq {n : ℕ} (w : StdSimplex R (Fin (n + 1))) :
   let ⟨k, f, w₀, hf, hw₀, hw⟩ := StdSimplex.exists_strictMono_map_eq w
   ⟨k, Hom.mk ⟨f, hf.monotone⟩, mono_iff_injective.2 hf.injective, w₀, hw₀, hw⟩
 
-/-- A monomorphism `⦋k⦌ ⟶ ⦋n⦌` pushing an interior point to a given point is uniquely determined
-together with the interior point. -/
+/-- A monomorphism {lean}`⦋k⦌ ⟶ ⦋n⦌` pushing an interior point to a given point is uniquely
+determined together with the interior point. -/
 lemma eq_of_mono_stdSimplex_map_eq {n k : ℕ} {ι₁ ι₂ : ⦋k⦌ ⟶ ⦋n⦌} [Mono ι₁] [Mono ι₂]
     {w₁ w₂ : StdSimplex R (Fin (k + 1))} (hw₁ : ∀ j, w₁.weights j ≠ 0)
     (hw₂ : ∀ j, w₂.weights j ≠ 0) (h : w₁.map ι₁ = w₂.map ι₂) : ι₁ = ι₂ ∧ w₁ = w₂ := by
@@ -116,7 +126,7 @@ lemma eq_of_mono_stdSimplex_map_eq {n k : ℕ} {ι₁ ι₂ : ⦋k⦌ ⟶ ⦋n�
     (ι₂.toOrderHom.monotone.strictMono_of_injective (mono_iff_injective.1 ‹_›)) hw₁ hw₂ h
   exact ⟨by ext i : 3; exact congrFun hfn i, rfl⟩
 
-/-- Morphisms `⦋n⦌ ⟶ ⦋r⦌` are determined by the pushforward of any interior point. -/
+/-- Morphisms {lean}`⦋n⦌ ⟶ ⦋r⦌` are determined by the pushforward of any interior point. -/
 lemma eq_of_stdSimplex_map_eq_of_weights_ne_zero {n r : ℕ} {π₁ π₂ : ⦋n⦌ ⟶ ⦋r⦌}
     {w : StdSimplex R (Fin (n + 1))} (hw : ∀ j, w.weights j ≠ 0) (h : w.map π₁ = w.map π₂) :
     π₁ = π₂ := by
@@ -126,16 +136,18 @@ lemma eq_of_stdSimplex_map_eq_of_weights_ne_zero {n r : ℕ} {π₁ π₂ : ⦋n
 
 end StdSimplex
 
-/-- Unlifting the action of a morphism on `SimplexCategory.toTop` gives `StdSimplex.map`. -/
+/-- Unlifting the action of a morphism on {name}`SimplexCategory.toTop` gives
+{name}`StdSimplex.map`. -/
 theorem toTop_map_down {m n : SimplexCategory} (f : m ⟶ n) (t : toTop.{u}.obj m) :
     (toTop.{u}.map f t).down = StdSimplex.map f.toOrderHom t.down := (rfl)
 
-/-- Pushing forward along `f` takes the image of the coordinate support under `f`. -/
+/-- Pushing forward along {lean}`f` takes the image of the coordinate support under {lean}`f`. -/
 theorem support_toTop_map {m n : SimplexCategory} (f : m ⟶ n) (t : toTop.{u}.obj m) :
     (toTop.{u}.map f t).down.weights.support = t.down.weights.support.image f.toOrderHom := by
   rw [toTop_map_down, StdSimplex.support_weights_map]
 
-/-- Every monomorphism in `SimplexCategory` induces an injective map of topological simplices. -/
+/-- Every monomorphism in {name}`SimplexCategory` induces an injective map of topological simplices.
+-/
 theorem toTop_map_injective_of_mono {m n : SimplexCategory} (f : m ⟶ n) [Mono f] :
     Function.Injective (toTop.{u}.map f) := fun _ _ h ↦ by
   have hw := congrArg (fun p : toTop.{u}.obj n ↦ p.down.weights) h
@@ -143,19 +155,22 @@ theorem toTop_map_injective_of_mono {m n : SimplexCategory} (f : m ⟶ n) [Mono 
   exact ULift.ext <| StdSimplex.ext <|
     Finsupp.mapDomain_injective (mono_iff_injective.mp ‹Mono f›) hw
 
-/-- Every monomorphism in `SimplexCategory` induces a closed embedding of topological simplices. -/
+/-- Every monomorphism in {name}`SimplexCategory` induces a closed embedding of topological
+simplices. -/
 theorem isClosedEmbedding_toTop_map_of_mono {m n : SimplexCategory} (f : m ⟶ n) [Mono f] :
     IsClosedEmbedding (toTop.{u}.map f) :=
   (toTop.{u}.map f).hom.continuous.isClosedEmbedding (toTop_map_injective_of_mono f)
 
-/-- A point of `Δⁿ` lies in `range (toTop.map f)` iff its coordinates vanish outside `range f`. -/
+/-- A point of $`\Delta^n` lies in {lean}`Set.range (toTop.map f)` iff its coordinates vanish
+outside {lean}`Set.range f.toOrderHom`. -/
 theorem mem_range_toTop_map_iff {m n : SimplexCategory} (f : m ⟶ n) (t : toTop.{u}.obj n) :
     t ∈ Set.range (toTop.{u}.map f) ↔ ∀ i, i ∉ Set.range f.toOrderHom → t.down.weights i = 0 := by
   rw [← StdSimplex.mem_range_map_iff f.toOrderHom t.down]
   exact ⟨fun ⟨s, hs⟩ ↦ ⟨s.down, (toTop_map_down f s).symm.trans (congrArg ULift.down hs)⟩,
     fun ⟨s, hs⟩ ↦ ⟨ULift.up s, ULift.ext ((toTop_map_down f (ULift.up s)).trans hs)⟩⟩
 
-/-- The open interior of the topological simplex `n`: points with strictly positive weights. -/
+/-- The open interior of the topological simplex {lean}`n`: points with strictly positive weights.
+-/
 def toTopInterior (n : SimplexCategory) : Set (toTop.{u}.obj n) := {t | ∀ i, 0 < t.down.weights i}
 
 @[simp] theorem mem_toTopInterior_iff {n : SimplexCategory} {t : toTop.{u}.obj n} :
@@ -172,13 +187,14 @@ theorem mem_toTopInterior_iff_support_eq_univ {n : SimplexCategory} {t : toTop.{
     Finset.eq_univ_of_forall fun i ↦
       (Fin.ext (by have := i.isLt; have := j.isLt; simp at *) : j = i) ▸ hj
 
-/-- Every epimorphism in `SimplexCategory` carries interior points to interior points. -/
+/-- Every epimorphism in {name}`SimplexCategory` carries interior points to interior points. -/
 theorem toTop_map_mem_toTopInterior_of_epi {m n : SimplexCategory} (f : m ⟶ n) [Epi f]
     {t : toTop.{u}.obj m} (ht : t ∈ toTopInterior m) : toTop.{u}.map f t ∈ toTopInterior n :=
   fun i ↦ ((toTop.{u}.map f t).down.nonneg i).lt_iff_ne'.2 <|
     StdSimplex.weights_map_ne_zero_of_surjective (epi_iff_surjective.1 ‹_›) (fun j ↦ (ht j).ne') i
 
-/-- The relative boundary of the topological simplex `n`, the complement of `toTopInterior n`. -/
+/-- The relative boundary of the topological simplex {lean}`n`, the complement of
+{lean}`toTopInterior n`. -/
 def toTopBoundary (n : SimplexCategory) : Set (toTop.{u}.obj n) := (toTopInterior n)ᶜ
 
 @[simp] theorem compl_toTopInterior (n : SimplexCategory) :
@@ -195,7 +211,7 @@ def toTopBoundary (n : SimplexCategory) : Set (toTop.{u}.obj n) := (toTopInterio
   simp only [toTopBoundary, mem_toTopInterior_iff, Set.mem_compl_iff, not_forall, not_lt]
   exact exists_congr fun i ↦ ⟨fun h ↦ le_antisymm h (t.down.nonneg i), fun h ↦ h.le⟩
 
-/-- The relative boundary of `Δⁿ⁺¹` is the union of the images of its faces `δ i`. -/
+/-- The relative boundary of $`\Delta^{n+1}` is the union of the images of its faces $`\delta i`. -/
 theorem toTopBoundary_eq_iUnion_range_δ (n : ℕ) :
     toTopBoundary.{u} ⦋n + 1⦌ = ⋃ i : Fin (n + 2), Set.range (toTop.{u}.map (δ i)) := by
   ext t; rw [mem_toTopBoundary_iff, Set.mem_iUnion]
@@ -227,14 +243,16 @@ theorem toTop_map_mem_toTopBoundary_of_len_lt {m n : SimplexCategory} (f : m ⟶
   have hcard := Fintype.card_le_of_surjective f.toOrderHom hsurj
   simp only [Fintype.card_fin] at hcard; omega
 
-/-- Every point of `Δⁿ` lies in the open interior of the image of some face `μ : ⦋k⦌ ⟶ ⦋n⦌`. -/
+/-- Every point of $`\Delta^n` lies in the open interior of the image of some face
+$`\mu : [k] \to [n]`.
+-/
 theorem exists_mono_toTop_map_mem_toTopInterior {n : ℕ} (t : toTop.{u}.obj ⦋n⦌) :
     ∃ (k : ℕ) (μ : ⦋k⦌ ⟶ ⦋n⦌) (_ : Mono μ) (u : toTop.{u}.obj ⦋k⦌),
       u ∈ toTopInterior ⦋k⦌ ∧ toTop.{u}.map μ u = t := by
   obtain ⟨k, μ, _, w₀, hw₀, hw⟩ := exists_mono_stdSimplex_map_eq t.down
   exact ⟨k, μ, ‹_›, ULift.up w₀, fun i ↦ (w₀.nonneg i).lt_iff_ne'.2 (hw₀ i), ULift.ext hw.symm⟩
 
-/-- The dimension of the face whose open interior contains a point of `Δⁿ` is unique. -/
+/-- The dimension of the face whose open interior contains a point of $`\Delta^n` is unique. -/
 theorem unique_mono_toTop_map_dim {n k₁ k₂ : ℕ} {μ₁ : ⦋k₁⦌ ⟶ ⦋n⦌} [Mono μ₁]
     {u₁ : toTop.{u}.obj ⦋k₁⦌} (hu₁ : u₁ ∈ toTopInterior ⦋k₁⦌)
     {μ₂ : ⦋k₂⦌ ⟶ ⦋n⦌} [Mono μ₂] {u₂ : toTop.{u}.obj ⦋k₂⦌} (hu₂ : u₂ ∈ toTopInterior ⦋k₂⦌)
@@ -243,7 +261,8 @@ theorem unique_mono_toTop_map_dim {n k₁ k₂ : ℕ} {μ₁ : ⦋k₁⦌ ⟶ �
     (mono_iff_injective.1 ‹_›) (fun i ↦ (hu₂ i).ne')
     ((toTop_map_down μ₁ u₁).symm.trans ((congrArg ULift.down h).trans (toTop_map_down μ₂ u₂)))
 
-/-- The face morphism `⦋k⦌ ⟶ ⦋n⦌` whose open interior contains a point of `Δⁿ` is unique. -/
+/-- The face morphism {lean}`⦋k⦌ ⟶ ⦋n⦌` whose open interior contains a point of $`\Delta^n` is
+unique. -/
 theorem unique_mono_toTop_map_hom {n k : ℕ} {μ₁ μ₂ : ⦋k⦌ ⟶ ⦋n⦌} [Mono μ₁]
     {u₁ u₂ : toTop.{u}.obj ⦋k⦌} (hu₁ : u₁ ∈ toTopInterior ⦋k⦌)
     (h : toTop.{u}.map μ₁ u₁ = toTop.{u}.map μ₂ u₂) : μ₁ = μ₂ := by
@@ -265,8 +284,8 @@ theorem unique_mono_toTop_map_hom {n k : ℕ} {μ₁ μ₂ : ⦋k⦌ ⟶ ⦋n⦌
     (fun i ↦ Finsupp.mem_support_iff.1 (hsupp₂ ▸ Finset.mem_univ i))
     ((toTop_map_down μ₁ u₁).symm.trans ((congrArg ULift.down h).trans (toTop_map_down μ₂ u₂)))).1
 
-/-- A point of `Δⁿ` uniquely determines the dimension, face monomorphism, and interior preimage of
-the open face containing it. -/
+/-- A point of $`\Delta^n` uniquely determines the dimension, face monomorphism, and interior
+preimage of the open face containing it. -/
 theorem eq_of_mono_toTop_map_mem_toTopInterior {n k₁ k₂ : ℕ}
     {μ₁ : ⦋k₁⦌ ⟶ ⦋n⦌} [Mono μ₁] {u₁ : toTop.{u}.obj ⦋k₁⦌} (hu₁ : u₁ ∈ toTopInterior ⦋k₁⦌)
     {μ₂ : ⦋k₂⦌ ⟶ ⦋n⦌} [Mono μ₂] {u₂ : toTop.{u}.obj ⦋k₂⦌} (hu₂ : u₂ ∈ toTopInterior ⦋k₂⦌)
@@ -275,13 +294,13 @@ theorem eq_of_mono_toTop_map_mem_toTopInterior {n k₁ k₂ : ℕ}
   obtain rfl := unique_mono_toTop_map_dim hu₁ hu₂ h; obtain rfl := unique_mono_toTop_map_hom hu₁ h
   obtain rfl := toTop_map_injective_of_mono μ₁ h; rfl
 
-/-- The initial vertex of the topological `n`-simplex: the universe lift of the standard-simplex
-vertex `StdSimplex.single 0`. -/
+/-- The initial vertex of the topological {lean}`n`-simplex: the universe lift of the
+standard-simplex vertex {lean}`(StdSimplex.single 0 : StdSimplex ℝ (Fin (n.len + 1)))`. -/
 noncomputable def toTopInitialVertex (n : SimplexCategory) : toTop.{u}.obj n :=
   ULift.up (StdSimplex.single 0)
 
-/-- The initial vertex of the topological `n`-simplex lifts the standard-simplex vertex
-`StdSimplex.single 0`. -/
+/-- The initial vertex of the topological {lean}`n`-simplex lifts the standard-simplex vertex
+{lean}`(StdSimplex.single 0 : StdSimplex ℝ (Fin (n.len + 1)))`. -/
 @[simp]
 lemma toTopInitialVertex_down (n : SimplexCategory) :
     (toTopInitialVertex.{u} n).down = StdSimplex.single 0 := (rfl)
@@ -297,16 +316,16 @@ lemma toTop_map_toTopInitialVertex_down {m n : SimplexCategory} (α : m ⟶ n) :
   change StdSimplex.map α.toOrderHom (toTopInitialVertex.{u} m).down = _
   rw [toTopInitialVertex_down, StdSimplex.map_single]
 
-/-- A morphism of simplices fixing `0` fixes the initial vertex of the topological simplex. -/
+/-- A morphism of simplices fixing $`0` fixes the initial vertex of the topological simplex. -/
 lemma toTop_map_toTopInitialVertex {m n : SimplexCategory} (α : m ⟶ n)
     (hα : α.toOrderHom 0 = 0) : toTop.{u}.map α (toTopInitialVertex m) = toTopInitialVertex n :=
   ULift.ext (by rw [toTop_map_toTopInitialVertex_down, hα, toTopInitialVertex_down])
 
-/-- A coface map other than the zeroth one fixes `0`. -/
+/-- A coface map other than the zeroth one fixes $`0`. -/
 lemma δ_toOrderHom_zero {n : ℕ} {i : Fin (n + 2)} (hi : i ≠ 0) : (δ i).toOrderHom 0 = 0 :=
   Fin.succAbove_ne_zero_zero hi
 
-/-- Every codegeneracy map fixes `0`. -/
+/-- Every codegeneracy map fixes $`0`. -/
 lemma σ_toOrderHom_zero {n : ℕ} (i : Fin (n + 1)) : (σ i).toOrderHom 0 = 0 :=
   Fin.predAbove_right_zero (i := i)
 
@@ -316,7 +335,7 @@ lemma toTop_map_mkOfLe_toTopInitialVertex (k : ℕ) :
       toTopInitialVertex ⦋k + 1⦌ :=
   toTop_map_toTopInitialVertex _ rfl
 
-/-- The first edge of a topological simplex ends at vertex `1`, the initial vertex of the zeroth
+/-- The first edge of a topological simplex ends at vertex $`1`, the initial vertex of the zeroth
 face. -/
 lemma toTop_map_mkOfLe_toTop_map_δ_zero (k : ℕ) :
     toTop.{u}.map (mkOfLe (n := k + 1) 0 1 (by simp))
@@ -332,7 +351,7 @@ section ULift
 universe v
 
 /-- Universe-lifting natural isomorphism
-`SimplexCategory.toTop.{max u v} ≅ SimplexCategory.toTop.{u} ⋙ TopCat.uliftFunctor.{v, u}`. -/
+{lean}`SimplexCategory.toTop.{max u v} ≅ SimplexCategory.toTop.{u} ⋙ TopCat.uliftFunctor.{v, u}`. -/
 noncomputable def toTopUliftIso :
     toTop.{max u v} ≅ toTop.{u} ⋙ TopCat.uliftFunctor.{v, u} :=
   NatIso.ofComponents
@@ -342,15 +361,16 @@ noncomputable def toTopUliftIso :
           (toTop.{u}.obj m).uliftFunctorObjHomeo.{v})))
     fun _ ↦ by ext ⟨w⟩; rfl
 
-/-- The forward component of `SimplexCategory.toTopUliftIso` swaps the `ULift` layers via
-`(toTop.{u}.obj m).uliftFunctorObjHomeo`. -/
+/-- The forward component of {name}`SimplexCategory.toTopUliftIso` swaps the {name}`ULift` layers
+via {lean}`(toTop.{u}.obj m).uliftFunctorObjHomeo`. -/
 @[simp] lemma toTopUliftIso_hom_app_apply (m : SimplexCategory) (t : toTop.{max u v}.obj m) :
     dsimp% toTopUliftIso.{u, v}.hom.app m t =
       (toTop.{u}.obj m).uliftFunctorObjHomeo.{v} (ULift.up t.down) :=
   (rfl)
 
-/-- Evaluating `SimplexCategory.toTopUliftIso.hom.app m` on the realized standard simplex point of
-`w` recovers the universe lift of the corresponding point in `SimplexCategory.toTop.{u}.obj m`. -/
+/-- Evaluating {lean}`SimplexCategory.toTopUliftIso.hom.app m` on the realized standard simplex
+point of {lean}`w` recovers the universe lift of the corresponding point in
+{lean}`SimplexCategory.toTop.{u}.obj m`. -/
 lemma toTopUliftIso_hom_app_toTopSimplex (m : SimplexCategory)
     (w : StdSimplex ℝ (Fin (m.len + 1))) :
     toTopUliftIso.{u, v}.hom.app m
@@ -364,8 +384,8 @@ lemma toTopUliftIso_hom_app_toTopSimplex (m : SimplexCategory)
   exact (m.toTopHomeo.{max u v}.apply_symm_apply w).trans
     (m.toTopHomeo.{u}.apply_symm_apply w).symm
 
-/-- The inverse component of `SimplexCategory.toTopUliftIso` removes the outer `ULift` layer via
-`(toTop.{u}.obj m).uliftFunctorObjHomeo.symm`. -/
+/-- The inverse component of {name}`SimplexCategory.toTopUliftIso` removes the outer {name}`ULift`
+layer via {lean}`(toTop.{u}.obj m).uliftFunctorObjHomeo.symm`. -/
 @[simp] lemma toTopUliftIso_inv_app_apply (m : SimplexCategory)
     (t : TopCat.uliftFunctor.{v, u}.obj (toTop.{u}.obj m)) :
     dsimp% toTopUliftIso.{u, v}.inv.app m t =
@@ -381,8 +401,9 @@ namespace TauCeti.TopCat
 variable {X Y : TopCat.{u}} {m n : SimplexCategoryᵒᵖ}
 
 /-- The continuous map underlying a singular simplex, defined on the topological simplex
-`SimplexCategory.toTop.obj n.unop` rather than on the unlifted model used by
-`TopCat.toSSetObjEquiv`, so that it composes directly with the maps `SimplexCategory.toTop.map`. -/
+{lean}`SimplexCategory.toTop.obj n.unop` rather than on the unlifted model used by
+{name}`TopCat.toSSetObjEquiv`, so that it composes directly with the maps
+{lean}`SimplexCategory.toTop.map`. -/
 -- The body must stay exposed: the endpoints of a transport inside a simplex, as they appear in
 -- `TauCeti.LocalCoefficientSystem.pathTransport_map` and `map_pathTransport`, agree only
 -- definitionally, so without it those statements are not type-correct.
@@ -430,14 +451,15 @@ lemma simplexMap_μ_apply (a : (TopCat.toSSet.obj X).obj n) (b : (TopCat.toSSet.
   Prod.ext congr(simplexMap $(congr($(Functor.Monoidal.μ_fst TopCat.toSSet X Y).app n ⟨a, b⟩)) p)
     congr(simplexMap $(congr($(Functor.Monoidal.μ_snd TopCat.toSSet X Y).app n ⟨a, b⟩)) p)
 
-/-- The singular `0`-simplex corresponding to a point is the constant map at that point. -/
+/-- The singular $`0`-simplex corresponding to a point is the constant map at that point. -/
 @[simp]
 lemma simplexMap_toSSetObj₀Equiv_symm_apply (x : X) (p : SimplexCategory.toTop.{u}.obj ⦋0⦌) :
     simplexMap (TopCat.toSSetObj₀Equiv.symm x) p = x := rfl
 
 open Opposite in
-/-- The parametrization of the unit interval by the topological `1`-simplex underlying the
-nondegenerate `1`-simplex of `Δ[1]` sends the vertex `ε` to the point `ε` of `Δ[1]`. -/
+/-- The parametrization of the unit interval by the topological $`1`-simplex underlying the
+nondegenerate $`1`-simplex of $`\Delta[1]` sends the vertex {lean}`ε` to the point {lean}`ε` of
+$`\Delta[1]`. -/
 lemma simplexMap_toSSetObjI_objMk₁_toTop_map {ε : Fin 2} (v : ⦋0⦌ ⟶ ⦋1⦌)
     (hv : v.toOrderHom 0 = ε) (p : SimplexCategory.toTop.{u}.obj ⦋0⦌) :
     simplexMap (SSet.stdSimplex.toSSetObjI.{u}.app (op ⦋1⦌) (SSet.stdSimplex.objMk₁ 1))
@@ -455,8 +477,8 @@ lemma simplexMap_toSSetObjI_objMk₁_toTop_map {ε : Fin 2} (v : ⦋0⦌ ⟶ ⦋
   rfl
 
 open Opposite in
-/-- The parametrization of the unit interval by the topological `1`-simplex underlying the
-nondegenerate `1`-simplex of `Δ[1]` starts at `0`. -/
+/-- The parametrization of the unit interval by the topological $`1`-simplex underlying the
+nondegenerate $`1`-simplex of $`\Delta[1]` starts at $`0`. -/
 lemma homeomorph_simplexMap_toSSetObjI_toTopInitialVertex :
     TopCat.I.homeomorph (simplexMap (SSet.stdSimplex.toSSetObjI.{u}.app (op ⦋1⦌)
       (SSet.stdSimplex.objMk₁ 1)) (SimplexCategory.toTopInitialVertex ⦋1⦌)) = 0 := by
@@ -466,8 +488,8 @@ lemma homeomorph_simplexMap_toSSetObjI_toTopInitialVertex :
     TopCat.I.homeomorph_zero]
 
 open Opposite in
-/-- The parametrization of the unit interval by the topological `1`-simplex underlying the
-nondegenerate `1`-simplex of `Δ[1]` ends at `1`. -/
+/-- The parametrization of the unit interval by the topological $`1`-simplex underlying the
+nondegenerate $`1`-simplex of $`\Delta[1]` ends at $`1`. -/
 lemma homeomorph_simplexMap_toSSetObjI_toTop_map_δ_zero :
     TopCat.I.homeomorph (simplexMap (SSet.stdSimplex.toSSetObjI.{u}.app (op ⦋1⦌)
       (SSet.stdSimplex.objMk₁ 1)) (SimplexCategory.toTop.map (SimplexCategory.δ 0)
@@ -480,9 +502,9 @@ section Action
 
 variable (E : _root_.TopCat.{u}) (G : Type*) [Monoid G] [MulAction G E] [ContinuousConstSMul G E]
 
-/-- The action of `G` on the singular simplices of a `G`-space `E` by translation, induced from
-the functor `SingleObj G ⥤ Type u` they form: `g` pushes a simplex forward along `g • ·`
-(`TauCeti.TopCat.toSSetObj_smul_def`). -/
+/-- The action of {lean}`G` on the singular simplices of a {lean}`G`-space {lean}`E` by translation,
+induced from the functor {lean}`SingleObj G ⥤ Type u` they form: $`g` pushes a simplex forward along
+$`g \cdot \cdot` ({forward}`TauCeti.TopCat.toSSetObj_smul_def`). -/
 noncomputable instance mulActionToSSetObj (n : SimplexCategoryᵒᵖ) :
     MulAction G ((_root_.TopCat.toSSet.obj E).obj n) :=
   inferInstanceAs (MulAction G
@@ -491,7 +513,7 @@ noncomputable instance mulActionToSSetObj (n : SimplexCategoryᵒᵖ) :
 
 variable {E G}
 
-/-- An element `g` acts on a singular simplex by pushing it forward along `g • ·`. -/
+/-- An element {lean}`g` acts on a singular simplex by pushing it forward along $`g \cdot \cdot`. -/
 lemma toSSetObj_smul_def {n : SimplexCategoryᵒᵖ} (g : G) (σ : (_root_.TopCat.toSSet.obj E).obj n) :
     g • σ = (_root_.TopCat.toSSet.map
       (_root_.TopCat.ofHom ⟨(g • · : E → E), continuous_const_smul g⟩)).app n σ :=
@@ -512,7 +534,7 @@ section Free
 
 variable {E : _root_.TopCat.{u}} {G : Type*} [Group G] [MulAction G E] [ContinuousConstSMul G E]
 
-/-- **A free action on a space is free on its singular simplices**: two translates of a simplex
+/-- *A free action on a space is free on its singular simplices*: two translates of a simplex
 that agree also agree at one point of the topological simplex. -/
 instance isCancelSMul_toSSetObj [IsCancelSMul G E] (n : SimplexCategoryᵒᵖ) :
     IsCancelSMul G ((_root_.TopCat.toSSet.obj E).obj n) where
@@ -527,7 +549,8 @@ end TauCeti.TopCat
 
 namespace TauCeti
 
-/-- The topological `n`-simplex, the model of the simplicial singular chains in degree `n`. -/
+/-- The topological {lean}`n`-simplex, the model of the simplicial singular chains in degree
+{lean}`n`. -/
 noncomputable abbrev simplexModel (n : ℕ) : TopCat.{u} := SimplexCategory.toTop.{u}.obj ⦋n⦌
 
 /-- The identity singular simplex of the topological simplex. -/
@@ -535,7 +558,7 @@ noncomputable def idSimplex (n : ℕ) : (TopCat.toSSet.obj (simplexModel.{u} n))
   ULift.up (𝟙 _)
 
 /-- A singular simplex, as a map from the model simplex.  The type of the underlying map of a
-singular simplex is only propositionally the type of maps out of `simplexModel n`; this
+singular simplex is only propositionally the type of maps out of {lean}`simplexModel n`; this
 declaration fixes the type for use in instance and rewrite problems. -/
 abbrev simplexToHom {X : TopCat.{u}} {n : ℕ} (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
     simplexModel.{u} n ⟶ X := σ.down

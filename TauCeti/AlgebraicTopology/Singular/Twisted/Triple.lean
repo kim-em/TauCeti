@@ -10,29 +10,33 @@ public import TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp
 public import TauCeti.Topology.Category.TopTriple
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triple sequence with local coefficients
 
-For a triple `B ⊆ A ⊆ X` and a module-valued local system `L` on `X`, the native
+For a triple $`B \subseteq A \subseteq X` and a module-valued local system $`L` on $`X`, the native
 relative twisted chain complexes form a short exact sequence
-`0 ⟶ C(A,B;L|A) ⟶ C(X,B;L) ⟶ C(X,A;L) ⟶ 0`.
-Its homology sequence is the long exact sequence of the triple, natural under
-morphisms of the coefficient system. The connecting map factors through the connecting
-map of `(X,A)` and the quotient to `(A,B)`, as needed
-for successive connecting maps in a filtered space. When `(X,A)` has vanishing twisted
-homology in two adjacent degrees, the inclusion `(A,B) ⟶ (X,B)` is an isomorphism in the
-lower one (`TauCeti.TopTriple.isIso_twistedHomologyMap_innerToTotal_of_isZero`).
+$`0 \longrightarrow C(A,B;L|A) \longrightarrow C(X,B;L) \longrightarrow C(X,A;L) \longrightarrow 0`.
+Its homology sequence is the long exact sequence of the triple, natural under morphisms of the
+coefficient system. The connecting map factors through the connecting map of $`(X,A)` and the
+quotient to $`(A,B)`, as needed for successive connecting maps in a filtered space. When $`(X,A)`
+has vanishing twisted homology in two adjacent degrees, the inclusion $`(A,B) \longrightarrow (X,B)`
+is an isomorphism in the lower one
+({forward}`TauCeti.TopTriple.isIso_twistedHomologyMap_innerToTotal_of_isZero`).
 
-The construction follows `TauCeti.TopTriple.shortExact_singularChainComplexShortComplex`
-and the cokernel presentations in `TopPair.twistedChainComplex`. Pullback along a
-composite inclusion is compared explicitly with iterated pullback; no triviality
-or freeness of the coefficient system is required.
+The construction follows
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Triple")}`TauCeti.TopTriple.shortExact_singularChainComplexShortComplex`
+and the cokernel presentations in {name}`TopPair.twistedChainComplex`. Pullback along a composite
+inclusion is compared explicitly with iterated pullback; no triviality or freeness of the
+coefficient system is required.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1 and 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Sections 2.1 and 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section
@@ -81,13 +85,14 @@ private def isColimitCompositeCokernel :
       erw [TopPair.twistedChainComplexMap_naturality_pair (innerToTotal.app T) L,
         IsIso.inv_hom_id_assoc])
 
-/-- The quotient map `C(X,B;L) ⟶ C(X,A;L)` induced by the identity on ambient chains. -/
+/-- The quotient map $`C(X,B;L) \longrightarrow C(X,A;L)` induced by the identity on ambient chains.
+-/
 def twistedChainComplexTotalToOuter :
     (totalPair.obj T).twistedChainComplex L ⟶ (outerPair.obj T).twistedChainComplex L :=
   (totalPair.obj T).twistedChainComplexCoefficientMap ((pullbackIdIso T.fst).inv.app L) ≫
     TopPair.twistedChainComplexMap (totalToOuter.app T) L
 
-/-- The quotient from `(X,B)` to `(X,A)` is induced by the identity of `C(X;L)`. -/
+/-- The quotient from $`(X,B)` to $`(X,A)` is induced by the identity of $`C(X;L)`. -/
 @[reassoc (attr := simp)]
 lemma twistedChainComplexπ_comp_totalToOuter :
     dsimp% ((totalPair.obj T).twistedChainComplexπ L ≫ T.twistedChainComplexTotalToOuter L =
@@ -102,7 +107,7 @@ lemma twistedChainComplexπ_comp_totalToOuter :
     LocalCoefficientSystem.twistedChainComplexCoefficientMap_id,
     Category.id_comp]
 
-/-- On a simplex whose image does not lie in `A`, the quotient from `(X,B)` to `(X,A)` preserves
+/-- On a simplex whose image does not lie in $`A`, the quotient from $`(X,B)` to $`(X,A)` preserves
 the coefficient. -/
 @[simp]
 lemma twistedChainComplexCoeff_twistedChainComplexTotalToOuter_f_apply {k : ℕ}
@@ -202,12 +207,12 @@ end Coefficients
 instance : Epi (T.twistedChainComplexTotalToOuter L) :=
   (T.shortExact_twistedChainComplexShortComplex L).epi_g
 
-/-- The quotient map `Hₖ(X,B;L) ⟶ Hₖ(X,A;L)`. -/
+/-- The quotient map $`H_k(X,B;L) \longrightarrow H_k(X,A;L)`. -/
 abbrev twistedHomologyTotalToOuter (k : ℕ) :=
   HomologicalComplex.homologyMap (T.twistedChainComplexTotalToOuter L) k
 
-/-- The quotient `Hₖ(X,B;L) ⟶ Hₖ(X,A;L)` is induced by the identity of `Hₖ(X;L)`: it commutes with
-the maps from the twisted homology of `X` to the two relative groups. -/
+/-- The quotient $`H_k(X,B;L) \longrightarrow H_k(X,A;L)` is induced by the identity of $`H_k(X;L)`:
+it commutes with the maps from the twisted homology of $`X` to the two relative groups. -/
 @[reassoc (attr := simp)]
 lemma twistedHomologyπ_comp_totalToOuter (k : ℕ) :
     dsimp% ((totalPair.obj T).twistedHomologyπ L k ≫ T.twistedHomologyTotalToOuter L k =
@@ -216,7 +221,7 @@ lemma twistedHomologyπ_comp_totalToOuter (k : ℕ) :
     (congrArg (HomologicalComplex.homologyMap · k) (T.twistedChainComplexπ_comp_totalToOuter L))
 
 /-- The quotient on relative twisted homology commutes with change of coefficients.
-For the inner inclusion, use `TopPair.twistedHomologyMap_naturality`. -/
+For the inner inclusion, use {name}`TopPair.twistedHomologyMap_naturality`. -/
 @[reassoc]
 lemma twistedHomologyTotalToOuter_naturality_coefficient
     {K : LocalCoefficientSystem.{u, v, max v w} R T.fst} (η : L ⟶ K) (k : ℕ) :
@@ -229,8 +234,8 @@ lemma twistedHomologyTotalToOuter_naturality_coefficient
       (T.twistedChainComplexTotalToOuter_naturality η)).trans
       (HomologicalComplex.homologyMap_comp _ _ _))
 
-/-- The quotient `C(X,B;L) ⟶ C(X,A;L)` commutes with maps of the total and outer pairs
-with the same ambient component and compatible coefficient morphisms. -/
+/-- The quotient $`C(X,B;L) \longrightarrow C(X,A;L)` commutes with maps of the total and outer
+pairs with the same ambient component and compatible coefficient morphisms. -/
 @[reassoc]
 lemma twistedChainComplexTotalToOuter_naturality_of_fst_eq {T' : TopTriple.{v}}
     {S : LocalCoefficientSystem.{u, v, max v w} R T'.fst}
@@ -253,8 +258,8 @@ lemma twistedChainComplexTotalToOuter_naturality_of_fst_eq {T' : TopTriple.{v}}
     twistedChainComplexπ_comp_totalToOuter, twistedChainComplexMap_congr _ S hg, ← ha,
     twistedChainComplexCoefficientMap_comp_assoc, eqToIso.hom, Category.assoc]
 
-/-- The quotient `Hₖ(X,B;L) ⟶ Hₖ(X,A;L)` commutes with maps of the total and outer pairs
-with the same ambient component and compatible coefficient morphisms. -/
+/-- The quotient $`H_k(X,B;L) \longrightarrow H_k(X,A;L)` commutes with maps of the total and outer
+pairs with the same ambient component and compatible coefficient morphisms. -/
 @[reassoc]
 lemma twistedHomologyTotalToOuter_naturality_of_fst_eq {T' : TopTriple.{v}}
     {S : LocalCoefficientSystem.{u, v, max v w} R T'.fst}
@@ -277,7 +282,7 @@ lemma twistedHomologyTotalToOuter_naturality_of_fst_eq {T' : TopTriple.{v}}
 instance epi_twistedHomologyTotalToOuter_zero : Epi (T.twistedHomologyTotalToOuter L 0) :=
   HomologicalComplex.epi_homologyMap_of_epi_of_not_rel _ _ (by simp)
 
-/-- The connecting map `Hₙ(X,A;L) ⟶ Hₘ(A,B;L|A)` of the triple, for `m+1=n`. -/
+/-- The connecting map $`H_n(X,A;L) \longrightarrow H_m(A,B;L|A)` of the triple, for $`m+1=n`. -/
 def twistedHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     (outerPair.obj T).twistedHomology L n ⟶
       (innerPair.obj T).twistedHomology ((outerPair.obj T).subspaceSystem L) m :=
@@ -314,22 +319,22 @@ lemma comp_twistedHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     T.twistedHomologyTotalToOuter L n ≫ T.twistedHomologyδ L n m h = 0 :=
   (T.shortExact_twistedChainComplexShortComplex L).comp_δ n m (by simpa)
 
-/-- Exactness at `Hₘ(A,B;L|A)` in the triple sequence. -/
+/-- Exactness at $`H_m(A,B;L|A)` in the triple sequence. -/
 lemma twistedHomology_exact_inner (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (T.twistedHomologyδ_comp L n m h)).Exact :=
   (T.shortExact_twistedChainComplexShortComplex L).homology_exact₁ n m (by simpa)
 
-/-- Exactness at `Hₙ(X,B;L)` in the triple sequence. -/
+/-- Exactness at $`H_n(X,B;L)` in the triple sequence. -/
 lemma twistedHomology_exact_total (n : ℕ) :
     (ShortComplex.mk _ _ (T.twistedHomologyMap_innerToTotal_comp_totalToOuter L n)).Exact :=
   (T.shortExact_twistedChainComplexShortComplex L).homology_exact₂ n
 
-/-- Exactness at `Hₙ(X,A;L)` in the triple sequence. -/
+/-- Exactness at $`H_n(X,A;L)` in the triple sequence. -/
 lemma twistedHomology_exact_outer (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (T.comp_twistedHomologyδ L n m h)).Exact :=
   (T.shortExact_twistedChainComplexShortComplex L).homology_exact₃ n m (by simpa)
 
-/-- The morphism from the pair sequence to the triple sequence given by quotienting by `B`. -/
+/-- The morphism from the pair sequence to the triple sequence given by quotienting by $`B`. -/
 @[simps! τ₁ τ₂ τ₃]
 private def outerPairToTwistedShortComplexMap :
     (outerPair.obj T).twistedChainComplexShortComplex L ⟶ T.twistedChainComplexShortComplex L :=
@@ -339,7 +344,7 @@ private def outerPairToTwistedShortComplexMap :
     (TopPair.twistedChainComplexπ_comp_twistedChainComplexMap (innerToTotal.app T) L)
     (by simpa only [Category.comp_id] using T.twistedChainComplexπ_comp_totalToOuter L)
 
-/-- The triple boundary is the pair boundary followed by the quotient to `(A,B)`. -/
+/-- The triple boundary is the pair boundary followed by the quotient to $`(A,B)`. -/
 @[reassoc]
 lemma twistedHomologyδ_eq_comp_twistedHomologyπ (n m : ℕ) (h : m + 1 = n := by lia) :
     T.twistedHomologyδ L n m h =
@@ -374,8 +379,8 @@ theorem isIso_twistedHomologyδ_of_isZero (n m : ℕ)
     IsIso (T.twistedHomologyδ L n m h) :=
   (T.shortExact_twistedChainComplexShortComplex L).isIso_δ n m (by simpa) hn hm
 
-/-- The inclusion `(A,B) ⟶ (X,B)` is an isomorphism in degree `n` when the outer pair `(X,A)` has
-vanishing twisted homology in degrees `n` and `n + 1`. -/
+/-- The inclusion $`(A,B) \longrightarrow (X,B)` is an isomorphism in degree {lean}`n` when the
+outer pair $`(X,A)` has vanishing twisted homology in degrees {lean}`n` and $`n + 1`. -/
 theorem isIso_twistedHomologyMap_innerToTotal_of_isZero (n : ℕ)
     (hn : IsZero ((outerPair.obj T).twistedHomology L n))
     (hn₁ : IsZero ((outerPair.obj T).twistedHomology L (n + 1))) :
@@ -389,8 +394,8 @@ theorem isIso_twistedHomologyMap_innerToTotal_of_isZero (n : ℕ)
     (T.twistedHomology_exact_total L n).epi_f (hn.eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- The quotient `Hₖ(X,B;L) ⟶ Hₖ(X,A;L)` is an isomorphism when the inner relative groups
-`Hₖ(A,B;L|A)` and, for `k > 0`, `Hₖ₋₁(A,B;L|A)` vanish. -/
+/-- The quotient $`H_k(X,B;L) \longrightarrow H_k(X,A;L)` is an isomorphism when the inner relative
+groups $`H_k(A,B;L|A)` and, for $`k > 0`, $`H_{k-1}(A,B;L|A)` vanish. -/
 theorem isIso_twistedHomologyTotalToOuter_of_isZero (k : ℕ)
     (hk : IsZero ((innerPair.obj T).twistedHomology ((outerPair.obj T).subspaceSystem L) k))
     (hk' : ∀ m, m + 1 = k →
@@ -404,8 +409,9 @@ theorem isIso_twistedHomologyTotalToOuter_of_isZero (k : ℕ)
     | succ m => exact (T.twistedHomology_exact_outer L (m + 1) m).epi_f ((hk' m rfl).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- For nested subsets `C ⊆ B ⊆ A` of `X`, the quotients `C(X,C;L) ⟶ C(X,B;L) ⟶ C(X,A;L)` compose
-to the quotient `C(X,C;L) ⟶ C(X,A;L)`. -/
+/-- For nested subsets $`C \subseteq B \subseteq A` of {lean}`X`, the quotients
+$`C(X,C;L) \longrightarrow C(X,B;L) \longrightarrow C(X,A;L)` compose to the quotient
+$`C(X,C;L) \longrightarrow C(X,A;L)`. -/
 @[simp, reassoc]
 lemma twistedChainComplexTotalToOuter_ofSubset_comp {X : TopCat.{v}} {A B C : Set X}
     (hCB : C ⊆ B) (hBA : B ⊆ A) (L : LocalCoefficientSystem.{u, v, max v w} R X) :
@@ -420,8 +426,9 @@ lemma twistedChainComplexTotalToOuter_ofSubset_comp {X : TopCat.{v}} {A B C : Se
     (ofSubset (hCB.trans hBA)).twistedChainComplexπ_comp_totalToOuter L]
   rfl
 
-/-- For nested subsets `C ⊆ B ⊆ A` of `X`, the quotients `Hₖ(X,C;L) ⟶ Hₖ(X,B;L) ⟶ Hₖ(X,A;L)`
-compose to the quotient `Hₖ(X,C;L) ⟶ Hₖ(X,A;L)`. -/
+/-- For nested subsets $`C \subseteq B \subseteq A` of {lean}`X`, the quotients
+$`H_k(X,C;L) \longrightarrow H_k(X,B;L) \longrightarrow H_k(X,A;L)` compose to the quotient
+$`H_k(X,C;L) \longrightarrow H_k(X,A;L)`. -/
 @[simp, reassoc]
 lemma twistedHomologyTotalToOuter_ofSubset_comp {X : TopCat.{v}} {A B C : Set X}
     (hCB : C ⊆ B) (hBA : B ⊆ A) (L : LocalCoefficientSystem.{u, v, max v w} R X) (k : ℕ) :

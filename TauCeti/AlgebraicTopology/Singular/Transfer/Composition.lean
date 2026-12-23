@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicTopology.Singular.Transfer.Basic
 public import TauCeti.Topology.Category.TopCat.Fiber
 public import TauCeti.Topology.Covering.Comp
 
+set_option doc.verso true
+
 /-!
 # Composition of singular transfer
 
-For a tower of finite covering maps `E → B → X`, lifting a singular simplex first to
-`B` and then to `E` enumerates each lift through the composite exactly once. Consequently
+For a tower of finite covering maps $`E \to B \to X`, lifting a singular simplex first to
+$`B` and then to $`E` enumerates each lift through the composite exactly once. Consequently
 the singular transfer of the composite is the composite of the two transfers. This is the
 chain-level composition law used for transfer through intermediate, possibly nonregular,
 coverings.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.G, for transfer as the sum over lifts.
 -/
 
@@ -38,8 +40,8 @@ variable {E B X : TopCat.{w}} {p : E ⟶ B} {q : B ⟶ X}
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
 
-/-- **Transfer composes through a tower of finite coverings.** The sum over lifts through
-`p ≫ q` equals the iterated sum over lifts through `q` and then `p`. -/
+/-- *Transfer composes through a tower of finite coverings.* The sum over lifts through
+$`p \gg q` equals the iterated sum over lifts through {lean}`q` and then {lean}`p`. -/
 theorem singularTransfer_comp (hp : IsCoveringMap p) (hq : IsCoveringMap q)
     (hfinp : ∀ b, Finite ↥(p ⁻¹' {b})) (hfinq : ∀ x, Finite ↥(q ⁻¹' {x}))
     (R : C) :

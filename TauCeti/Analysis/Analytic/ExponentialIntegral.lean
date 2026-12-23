@@ -19,36 +19,40 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series for exponential integrals
 
-An exponential envelope permits termwise integration of the exponential series. We allow
-a real weight in the integral so that the same series applies to the partition function and
-its directional derivatives. The proof uses Mathlib's `NormedSpace.expSeries` for each
-integrand and `hasSum_integral_of_dominated_convergence` to integrate its coefficients.
-For a complex scalar parameter and complex weight, the coefficients are the complex
-moments of the exponent divided by factorials.
+An exponential envelope permits termwise integration of the exponential series. We allow a real
+weight in the integral so that the same series applies to the partition function and its directional
+derivatives. The proof uses Mathlib's {name}`NormedSpace.expSeries` for each integrand and
+{name}`MeasureTheory.hasSum_integral_of_dominated_convergence` to integrate its coefficients. For a
+complex scalar parameter and complex weight, the coefficients are the complex moments of the
+exponent divided by factorials.
 
 For an a.e. bounded statistic and an integrable weight with values in a real normed space, the
 weighted exponential integrand is integrable at every parameter
-(`TauCeti.integrable_exp_inner_smul`; for a finite measure and the weight `1`,
-`TauCeti.integrable_exp_inner`), and the integral may be differentiated under the integral sign
-(`TauCeti.hasFDerivAt_integral_exp_inner_smul`). Both are cases of the statements for an a.e.
-bounded family of continuous linear functionals over `ℝ` or `ℂ`
-(`TauCeti.integrable_exp_apply_smul`, `TauCeti.hasFDerivAt_integral_exp_apply_smul`). For a
-measure that is not finite the exponential is bounded below by a positive constant, so its integral
-is the junk value `0` (`TauCeti.integral_exp_inner_eq_zero_of_not_isFiniteMeasure`); in particular
-this holds for the integral over a set of infinite measure
-(`TauCeti.setIntegral_exp_inner_eq_zero_of_measure_eq_top`).
+({forward}`TauCeti.integrable_exp_inner_smul`; for a finite measure and the weight $`1`,
+{forward}`TauCeti.integrable_exp_inner`), and the integral may be differentiated under the integral
+sign ({forward}`TauCeti.hasFDerivAt_integral_exp_inner_smul`). Both are cases of the statements for
+an a.e. bounded family of continuous linear functionals over $`\mathbb{R}` or $`\mathbb{C}`
+({forward}`TauCeti.integrable_exp_apply_smul`,
+{forward}`TauCeti.hasFDerivAt_integral_exp_apply_smul`). For a measure that is not finite the
+exponential is bounded below by a positive constant, so its integral is the junk value $`0`
+({forward}`TauCeti.integral_exp_inner_eq_zero_of_not_isFiniteMeasure`); in particular this holds for
+the integral over a set of infinite measure
+({forward}`TauCeti.setIntegral_exp_inner_eq_zero_of_measure_eq_top`).
 
 For a continuous family of complex-linear functionals and an integrable weight with compact
 support, the exponential integral is entire
-(`TauCeti.differentiable_integral_cexp_apply_smul_of_hasCompactSupport`).
+({forward}`TauCeti.differentiable_integral_cexp_apply_smul_of_hasCompactSupport`).
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), Theorem 2.2.
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Theorem 2.2.
 -/
 
 public section
@@ -204,8 +208,8 @@ theorem fderiv_exponentialIntegral_apply
   rw [(hasFPowerSeriesOnBall_exponentialIntegral hT hw hr h).hasFPowerSeriesAt.hasFDerivAt.fderiv]
   simp [exponentialIntegralSeries_apply hT hw hr h, real_inner_comm v]
 
-/-- An exponential moment of order `r > 0` gives the Taylor expansion of the exponential
-integral on the complex ball of radius `r`. -/
+/-- An exponential moment of order $`r > 0` gives the Taylor expansion of the exponential
+integral on the complex ball of radius {lean}`r`. -/
 theorem hasFPowerSeriesOnBall_integral_cexp_mul {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {L f : α → ℂ} (hL : AEStronglyMeasurable L μ) {r : ℝ≥0} (hr : 0 < r)
     (hf : Integrable (fun x ↦ (Real.exp ((r : ℝ) * ‖L x‖) : ℂ) * f x) μ) :
@@ -254,9 +258,9 @@ section BoundedFunctional
 variable {𝕜 W F : Type*} [RCLike 𝕜] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {Φ : X → StrongDual 𝕜 W} {v : X → F} {K : ℝ}
 
-/-- For an a.e. bounded family `Φ` of continuous linear functionals and an integrable weight `v`,
-the weighted exponential `x ↦ e^{Φ x ζ} v x` is integrable for every parameter `ζ`. The scalars
-are `ℝ` or `ℂ`. -/
+/-- For an a.e. bounded family {lean}`Φ` of continuous linear functionals and an integrable weight
+{lean}`v`, the weighted exponential $`x \mapsto e^{\Phi x \zeta} v x` is integrable for every
+parameter {lean}`ζ`. The scalars are $`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem integrable_exp_apply_smul (hΦ : AEStronglyMeasurable Φ ν) (hK : ∀ᵐ x ∂ν, ‖Φ x‖ ≤ K)
     (hv : Integrable v ν) (ζ : W) : Integrable (fun x ↦ NormedSpace.exp (Φ x ζ) • v x) ν := by
   refine (hv.norm.const_mul (exp (K * ‖ζ‖))).mono' (((NormedSpace.exp_continuous (𝔸 := 𝕜)).comp
@@ -268,10 +272,11 @@ theorem integrable_exp_apply_smul (hΦ : AEStronglyMeasurable Φ ν) (hK : ∀�
     (exp_le_exp.2 ?_)) (norm_nonneg _)
   exact (Φ x).le_of_opNorm_le hx ζ
 
-/-- **Differentiation under the integral sign for bounded functionals.** For an a.e. bounded
-family `Φ` of continuous linear functionals and an integrable weight `v`, over `𝕜 = ℝ` or `𝕜 = ℂ`,
-the weighted exponential integral `ζ ↦ ∫ e^{Φ x ζ} v x dν` has derivative
-`∫ e^{Φ x ζ} Φ x(·) v x dν` at every `ζ`. -/
+/-- *Differentiation under the integral sign for bounded functionals.* For an a.e. bounded family
+{lean}`Φ` of continuous linear functionals and an integrable weight {lean}`v`, over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{k} = \mathbb{C}`, the weighted exponential integral
+$`\zeta \mapsto \int e^{\Phi(x)(\zeta)} v(x) \, d\nu` has derivative
+$`\int e^{\Phi(x)(\zeta)} \Phi(x)(\cdot) v(x) \, d\nu` at every {lean}`ζ`. -/
 theorem hasFDerivAt_integral_exp_apply_smul [NormedSpace ℝ F] (hΦ : AEStronglyMeasurable Φ ν)
     (hK : ∀ᵐ x ∂ν, ‖Φ x‖ ≤ K) (hv : Integrable v ν) (ζ : W) :
     HasFDerivAt (𝕜 := 𝕜) (fun η ↦ ∫ x, NormedSpace.exp (Φ x η) • v x ∂ν)
@@ -304,9 +309,10 @@ theorem hasFDerivAt_integral_exp_apply_smul [NormedSpace ℝ F] (hΦ : AEStrongl
 
 end BoundedFunctional
 
-/-- **An exponential integral over a compact set is entire.** If `f` is integrable with compact
-support and `x ↦ Φ x` is a continuous family of complex-linear functionals on `W`, then
-`ζ ↦ ∫ e^{Φ x ζ} f(x) dμ` is complex differentiable on `W`. -/
+/-- *An exponential integral over a compact set is entire.* If {lean}`f` is integrable with compact
+support and $`x \mapsto \Phi x` is a continuous family of complex-linear functionals on {lean}`W`,
+then $`\zeta \mapsto \int e^{\Phi(x)(\zeta)} f(x) \, d\mu` is complex differentiable on {lean}`W`.
+-/
 theorem differentiable_integral_cexp_apply_smul_of_hasCompactSupport {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] {X W : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] [NormedAddCommGroup W]
@@ -328,24 +334,26 @@ section Bounded
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {v : X → F} {K : ℝ}
 
-/-- For an a.e. bounded statistic `T` and an integrable weight `v`, the weighted exponential
-`x ↦ e^{⟪η, T x⟫} v x` is integrable for every parameter `η`. -/
+/-- For an a.e. bounded statistic {lean}`T` and an integrable weight {lean}`v`, the weighted
+exponential $`x \mapsto e^{\langle \eta, T(x) \rangle} v(x)` is integrable for every parameter
+{lean}`η`. -/
 theorem integrable_exp_inner_smul (hT : AEStronglyMeasurable T ν) (hK : ∀ᵐ x ∂ν, ‖T x‖ ≤ K)
     (hv : Integrable v ν) (η : E) : Integrable (fun x ↦ exp ⟪η, T x⟫ • v x) ν := by
   simpa only [innerSL_apply_apply, real_inner_comm, exp_eq_exp_ℝ] using
     integrable_exp_apply_smul ((innerSL ℝ).continuous.comp_aestronglyMeasurable hT)
       (by simpa using hK) hv η
 
-/-- For a finite measure and an a.e. bounded statistic `T`, the exponential `x ↦ e^{⟪η, T x⟫}`
-is integrable for every parameter `η`. -/
+/-- For a finite measure and an a.e. bounded statistic {lean}`T`, the exponential
+$`x \mapsto e^{\langle \eta, T(x) \rangle}` is integrable for every parameter {lean}`η`. -/
 theorem integrable_exp_inner [IsFiniteMeasure ν] (hT : AEStronglyMeasurable T ν)
     (hK : ∀ᵐ x ∂ν, ‖T x‖ ≤ K) (η : E) : Integrable (fun x ↦ exp ⟪η, T x⟫) ν := by
   simpa using integrable_exp_inner_smul hT hK (integrable_const (1 : ℝ)) η
 
-/-- **Differentiation under the integral sign for bounded statistics.** For an a.e. bounded
-statistic `T` and an integrable weight `v` with values in a real normed space, the weighted
-exponential integral `η ↦ ∫ e^{⟪η, T x⟫} v x dν` has derivative
-`∫ e^{⟪η, T x⟫} ⟪T x, ·⟫ v x dν` at every `η`. -/
+/-- *Differentiation under the integral sign for bounded statistics.* For an a.e. bounded statistic
+{lean}`T` and an integrable weight {lean}`v` with values in a real normed space, the weighted
+exponential integral $`\eta \mapsto \int e^{\langle \eta, T(x) \rangle} v(x) \, d\nu` has derivative
+$`\int e^{\langle \eta, T(x) \rangle} \langle T(x), \cdot \rangle v(x) \, d\nu` at every {lean}`η`.
+-/
 theorem hasFDerivAt_integral_exp_inner_smul (hT : AEStronglyMeasurable T ν)
     (hK : ∀ᵐ x ∂ν, ‖T x‖ ≤ K) (hv : Integrable v ν) (η : E) :
     HasFDerivAt (fun ζ ↦ ∫ x, exp ⟪ζ, T x⟫ • v x ∂ν)
@@ -354,9 +362,9 @@ theorem hasFDerivAt_integral_exp_inner_smul (hT : AEStronglyMeasurable T ν)
     hasFDerivAt_integral_exp_apply_smul ((innerSL ℝ).continuous.comp_aestronglyMeasurable hT)
       (by simpa using hK) hv η
 
-/-- For an a.e. bounded statistic `T` and a measure `ν` that is not finite, the exponential
-`x ↦ e^{⟪η, T x⟫}` is bounded below by a positive constant, so it is not integrable and its Bochner
-integral is `0`. -/
+/-- For an a.e. bounded statistic {lean}`T` and a measure {lean}`ν` that is not finite, the
+exponential $`x \mapsto e^{\langle \eta, T(x) \rangle}` is bounded below by a positive constant, so
+it is not integrable and its Bochner integral is $`0`. -/
 theorem integral_exp_inner_eq_zero_of_not_isFiniteMeasure (hK : ∀ᵐ x ∂ν, ‖T x‖ ≤ K)
     (hν : ¬IsFiniteMeasure ν) (η : E) : ∫ x, exp ⟪η, T x⟫ ∂ν = 0 := by
   refine integral_undef fun hi ↦ hν ?_
@@ -367,8 +375,9 @@ theorem integral_exp_inner_eq_zero_of_not_isFiniteMeasure (hK : ∀ᵐ x ∂ν, 
   exact (neg_le_abs _).trans ((abs_real_inner_le_norm η (T x)).trans
     (mul_le_mul_of_nonneg_left hx (norm_nonneg η)))
 
-/-- For a statistic `T` that is a.e. bounded on a set `s` of infinite measure, the exponential
-`x ↦ e^{⟪η, T x⟫}` is not integrable on `s`, so its Bochner integral over `s` is `0`. -/
+/-- For a statistic {lean}`T` that is a.e. bounded on a set {lean}`s` of infinite measure, the
+exponential $`x \mapsto e^{\langle \eta, T(x) \rangle}` is not integrable on {lean}`s`, so its
+Bochner integral over {lean}`s` is $`0`. -/
 theorem setIntegral_exp_inner_eq_zero_of_measure_eq_top {s : Set X}
     (hK : ∀ᵐ x ∂ν.restrict s, ‖T x‖ ≤ K) (hs : ν s = ∞) (η : E) :
     ∫ x in s, exp ⟪η, T x⟫ ∂ν = 0 :=

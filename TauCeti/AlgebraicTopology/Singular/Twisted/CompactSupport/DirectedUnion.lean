@@ -11,47 +11,54 @@ public import TauCeti.Algebra.Category.ModuleCat.AB
 public import TauCeti.Algebra.Homology.ShortComplex.Colimit
 public import TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Basic
 public import TauCeti.Topology.Category.TopCat.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted singular homology of a directed union
 
-Let `L` be a local coefficient system on a space `X`, and let `U j` be a directed family of
-subsets of a subset `V` of `X` which absorbs the compact subsets of `V`: every compact subset of
-`V` lies in some `U j`. A singular simplex has compact image and a twisted chain has finitely many
-simplices in its support, so every twisted chain of `V` comes from some `U j`. Twisted singular
-chains of the members, with `L` restricted to them, therefore form a colimit cocone with apex the
-twisted chains of `V`, and since homology commutes with filtered colimits of modules, twisted
-singular homology of `V` is the colimit of the twisted singular homology of the `U j`. This is the
-compact-supports property of singular homology with local coefficients; for constant coefficients
-it is `TauCeti.isColimitMapCoconeSingularHomology`.
+Let $`L` be a local coefficient system on a space $`X`, and let $`U(j)` be a directed family of
+subsets of a subset $`V` of $`X` which absorbs the compact subsets of $`V`: every compact subset of
+$`V` lies in some $`U(j)`. A singular simplex has compact image and a twisted chain has finitely
+many simplices in its support, so every twisted chain of $`V` comes from some $`U(j)`. Twisted
+singular chains of the members, with $`L` restricted to them, therefore form a colimit cocone with
+apex the twisted chains of $`V`, and since homology commutes with filtered colimits of modules,
+twisted singular homology of $`V` is the colimit of the twisted singular homology of the $`U(j)`.
+This is the compact-supports property of singular homology with local coefficients; for constant
+coefficients it is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.DirectedUnion")}`TauCeti.isColimitMapCoconeSingularHomology`.
 
 The typical family is the skeleta of a relative CW complex, which absorb its compact subsets;
 this gives the twisted homology of an infinite-dimensional complex as a colimit over its skeleta.
 
-The maps `subsetTwistedChainComplexMap` induced by inclusions of subsets form the diagram
-`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexDiagram` over the family, whose homology
-is `TauCeti.LocalCoefficientSystem.subsetTwistedHomologyFunctor`.
+The maps {forward}`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexMap` induced by
+inclusions of subsets form the diagram
+{name}`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexDiagram` over the family, whose
+homology is {name}`TauCeti.LocalCoefficientSystem.subsetTwistedHomologyFunctor`.
 
-For `V = X` the homology statement is
-`TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedHomologyCocone`, proved elementwise on
+For $`V = X` the homology statement is
+{name}`TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedHomologyCocone`, proved elementwise on
 homology classes. Here the colimit is first established for the chain complexes, relative to an
-arbitrary subset `V`, which is the form needed for the skeleta of a relative CW complex inside its
+arbitrary subset $`V`, which is the form needed for the skeleta of a relative CW complex inside its
 ambient space.
 
 ## Main definitions and results
 
-* `TauCeti.LocalCoefficientSystem.exists_subsetTwistedChainComplexMap_f_eq`: every twisted chain
-  of `V` comes from a member of a family absorbing the compact subsets of `V`.
-* `TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexCocone`: the twisted chain complexes of
-  a monotone family of subsets, with the restricted systems, over the twisted chains of `V`.
-* `TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedChainComplexCocone`: when the family is
-  directed and absorbs the compact subsets of `V`, the twisted chains of `V` are their colimit.
-* `TauCeti.LocalCoefficientSystem.isColimitMapCoconeTwistedHomologySubset`: twisted singular
-  homology of `V` is then the colimit of twisted singular homology of the members.
+* {forward}`TauCeti.LocalCoefficientSystem.exists_subsetTwistedChainComplexMap_f_eq`: every twisted
+  chain of $`V` comes from a member of a family absorbing the compact subsets of $`V`.
+* {forward}`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexCocone`: the twisted chain
+  complexes of a monotone family of subsets, with the restricted systems, over the twisted chains of
+  $`V`.
+* {forward}`TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedChainComplexCocone`: when the
+  family is directed and absorbs the compact subsets of $`V`, the twisted chains of $`V` are their
+  colimit.
+* {forward}`TauCeti.LocalCoefficientSystem.isColimitMapCoconeTwistedHomologySubset`: twisted
+  singular homology of $`V` is then the colimit of twisted singular homology of the members.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.6, and Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.6, and Section 3.H.
 -/
 
 public section
@@ -72,9 +79,9 @@ variable {ι : Type*} {U : ι → Set X} {V : Set X} (hUV : ∀ i, U i ⊆ V)
   (hK : ∀ K : Set X, IsCompact K → K ⊆ V → ∃ i, K ⊆ U i)
 
 include hK in
-/-- A twisted chain of `V` comes, in each degree, from a member of a family of subsets absorbing
-the compact subsets of `V`: the images of the finitely many simplices in its support form a
-compact subset of `V`. -/
+/-- A twisted chain of {lean}`V` comes, in each degree, from a member of a family of subsets
+absorbing the compact subsets of {lean}`V`: the images of the finitely many simplices in its support
+form a compact subset of {lean}`V`. -/
 theorem exists_subsetTwistedChainComplexMap_f_eq {n : ℕ}
     (z : ((pullback (X := TopCat.of ↥V) (ContinuousMap.subtypeVal V)).obj
       L).twistedChainComplex.X n) :
@@ -95,8 +102,8 @@ section Cocone
 variable {J : Type*} [Preorder J] {U : J → Set X} (hU : Monotone U) {V : Set X}
   (hUV : ∀ j, U j ⊆ V)
 
-/-- The cocone over `subsetTwistedChainComplexDiagram` with apex the twisted chains of a subset
-`V` containing every member, with legs the maps induced by the inclusions. -/
+/-- The cocone over {name}`subsetTwistedChainComplexDiagram` with apex the twisted chains of a
+subset {lean}`V` containing every member, with legs the maps induced by the inclusions. -/
 @[expose, simps]
 def subsetTwistedChainComplexCocone : Cocone (subsetTwistedChainComplexDiagram L hU) where
   pt := ((pullback (X := TopCat.of ↥V) (ContinuousMap.subtypeVal V)).obj L).twistedChainComplex
@@ -115,9 +122,9 @@ variable {J : Type*} [Preorder J] [IsDirectedOrder J] {U : J → Set X}
   (hK : ∀ K : Set X, IsCompact K → K ⊆ V → ∃ j, K ⊆ U j)
 
 include hK in
-/-- **Twisted singular chains have compact supports.** For a monotone directed family `U` of
-subsets of `V` absorbing the compact subsets of `V`, the twisted chains of `V` are the colimit of
-the twisted chains of the members, with `L` restricted to each. -/
+/-- *Twisted singular chains have compact supports.* For a monotone directed family {lean}`U` of
+subsets of {lean}`V` absorbing the compact subsets of {lean}`V`, the twisted chains of {lean}`V` are
+the colimit of the twisted chains of the members, with {lean}`L` restricted to each. -/
 def isColimitSubsetTwistedChainComplexCocone :
     IsColimit (subsetTwistedChainComplexCocone L hU hUV) :=
   HomologicalComplex.isColimitOfEval _ _ fun n ↦
@@ -138,10 +145,10 @@ variable {J : Type t} [Preorder J] [IsDirectedOrder J] [UnivLE.{t, max v w}] {U 
   (hK : ∀ K : Set X, IsCompact K → K ⊆ V → ∃ j, K ⊆ U j)
 
 include hK in
-/-- **Twisted singular homology has compact supports.** For a monotone directed family `U` of
-subsets of `V` absorbing the compact subsets of `V`, twisted singular homology of `V` is the
-colimit of twisted singular homology of the members, with `L` restricted to each. The cocone lives
-over `subsetTwistedHomologyFunctor L hU k`. -/
+/-- *Twisted singular homology has compact supports.* For a monotone directed family {lean}`U` of
+subsets of {lean}`V` absorbing the compact subsets of {lean}`V`, twisted singular homology of
+{lean}`V` is the colimit of twisted singular homology of the members, with {lean}`L` restricted to
+each. The cocone lives over {lean}`subsetTwistedHomologyFunctor L hU k`. -/
 def isColimitMapCoconeTwistedHomologySubset (k : ℕ) :
     IsColimit ((HomologicalComplex.homologyFunctor _ _ k).mapCocone
       (subsetTwistedChainComplexCocone L hU hUV)) :=

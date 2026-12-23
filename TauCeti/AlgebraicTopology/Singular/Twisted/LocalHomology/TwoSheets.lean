@@ -8,41 +8,47 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.LocalHomeomorph
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.MayerVietoris
 import TauCeti.Topology.IsLocalHomeomorph.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology along a fibre of two points of a local homeomorphism
 
-Let `π : M ⟶ N` be a local homeomorphism between `T₁` spaces, such as a double covering, and let
-`L` be a local coefficient system on `N`. If the fibre of `π` over `b = π x` is a pair of points
-`{x, x'}`, then `π` maps the pair `(M, M ∖ {x, x'})` to `(N, N ∖ {b})`, and so induces a map
+Let $`\pi : M \longrightarrow N` be a local homeomorphism between $`T_1` spaces, such as a double
+covering, and let $`L` be a local coefficient system on $`N`. If the fibre of $`\pi` over
+$`b = \pi x` is a pair of points $`\{x, x'\}`, then $`\pi` maps the pair
+$`(M, M \setminus \{x, x'\})` to $`(N, N \setminus \{b\})`, and so induces a map
 
-`π_* : Hₖ(M, M ∖ {x, x'}; π*L) → Hₖ(N, N ∖ {b}; L)`.
+$`\pi_* : H_k(M, M \setminus \{x, x'\}; \pi^*L) \to H_k(N, N \setminus \{b\}; L)`.
 
 This file splits it into the contributions of the two sheets
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_eq_add_of_preimage_subset_pair`): `π_*` is
-the sum, over `y ∈ {x, x'}`, of the restriction to the local homology `Hₖ(M, M ∖ {y}; π*L)` at `y`
-followed by the identification of that group with `Hₖ(N, N ∖ {b}; L)` given by the sheet through `y`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`).
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_eq_add_of_preimage_subset_pair`):
+$`\pi_*` is the sum, over $`y \in \{x, x'\}`, of the restriction to the local homology
+$`H_k(M, M \setminus \{y\}; \pi^*L)` at $`y` followed by the identification of that group with
+$`H_k(N, N \setminus \{b\}; L)` given by the sheet through $`y`
+({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`).
 
-By the Mayer–Vietoris sequence of local homology, the local homology along `{x, x'}` is determined
-by its restrictions to the two points
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomology_hom_ext_of_union`). A class supported on a
-neighbourhood `U` of `x` that misses `x'` restricts to zero at `x'`, and on such a neighbourhood on
-which `π` is an open embedding, `π_*` is the identification of the sheet through `x`.
+By the Mayer–Vietoris sequence of local homology, the local homology along $`\{x, x'\}` is
+determined by its restrictions to the two points
+({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomology_hom_ext_of_union`). A class supported on
+a neighbourhood $`U` of $`x` that misses $`x'` restricts to zero at $`x'`, and on such a
+neighbourhood on which $`\pi` is an open embedding, $`\pi_*` is the identification of the sheet
+through $`x`.
 
 For the orientation double cover of a manifold this separates the readings of the two sheets of a
 class living over the fundamental class
-(`TauCeti.Manifold.OrientationCover.sheetReading_pullbackCoverFundamentalClass`).
+({name (scope := "TauCeti.Geometry.Manifold.Orientation.Cover.PullbackClass")}`TauCeti.Manifold.OrientationCover.sheetReading_pullbackCoverFundamentalClass`).
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_eq_add_of_preimage_subset_pair`: along a
-  fibre `{x, x'}` of a local homeomorphism, the map of local homology induced by `π` is the sum of
-  the readings of the two sheets.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_eq_add_of_preimage_subset_pair`:
+  along a fibre $`\{x, x'\}` of a local homeomorphism, the map of local homology induced by $`\pi`
+  is the sum of the readings of the two sheets.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local homology, Lemma 3.27) and Section 3.H (local coefficients).
 -/
 
@@ -61,10 +67,11 @@ variable {R : Type u} [Ring R] {M N : TopCat.{v}} [T1Space M] [T1Space N] {π : 
   (L : LocalCoefficientSystem.{u, v, max v w} R N)
 
 variable {L} in
-/-- **The contribution of one sheet.** Let `U` be an open neighbourhood of `y` that misses `y'`, on
-which `π` is an open embedding. The local homology of `U` at `y` maps into the local homology of
-`M` along `{y, y'}`; restricted to `y` this is excision, restricted to `y'` it vanishes, and
-followed by `π_*` it is excision followed by the identification of the sheet through `y`. -/
+/-- *The contribution of one sheet.* Let {lean}`U` be an open neighbourhood of {lean}`y` that misses
+{lean}`y'`, on which {lean}`π` is an open embedding. The local homology of {lean}`U` at {lean}`y`
+maps into the local homology of {lean}`M` along {lean}`({y, y'} : Set M)`; restricted to {lean}`y`
+this is excision, restricted to {lean}`y'` it vanishes, and followed by $`\pi_*` it is excision
+followed by the identification of the sheet through {lean}`y`. -/
 private lemma sheet_spec (hπ : IsLocalHomeomorph π) {y y' : M} {S : Set M} (hS : S = {y, y'})
     {T : Set N} (hfib : π ⁻¹' T ⊆ S) (hT : T ⊆ {π y}) {U : Set M} (hU : IsOpen U) (hyU : y ∈ U)
     (hy'U : y' ∉ U) (hπU : IsOpenEmbedding (subsetInclusion U ≫ π)) (k : ℕ) :
@@ -109,13 +116,13 @@ private lemma sheet_spec (hπ : IsLocalHomeomorph π) {y y' : M} {S : Set M} (hS
     rw [Category.assoc, twistedLocalHomologyIsoOfIsOpenEmbedding_hom,
       twistedLocalHomologyMap_comp_twistedHomologyComplRestriction]
 
-/-- **The map of local homology along a fibre of two points is the sum over the sheets.** Let
-`π : M ⟶ N` be a local homeomorphism between `T₁` spaces whose fibre over `π x` is contained in
-`{x, x'}`, with `x ≠ x'` and `π x' = π x`. Then the map
-`Hₖ(M, M ∖ {x, x'}; π*L) → Hₖ(N, N ∖ {π x}; L)` induced by `π` is the sum of the restrictions to the
-local homology at `x` and at `x'`, each followed by the identification of the sheet through that
-point with the local homology of `N` at `π x`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`). -/
+/-- *The map of local homology along a fibre of two points is the sum over the sheets.* Let
+$`\pi : M \longrightarrow N` be a local homeomorphism between $`T_1` spaces whose fibre over
+{lean}`π x` is contained in $`\{x, x'\}`, with $`x \ne x'` and {lean}`π x' = π x`. Then the map
+$`H_k(M, M \setminus \{x, x'\}; \pi^*L) \to H_k(N, N \setminus \{\pi(x)\}; L)` induced by {lean}`π`
+is the sum of the restrictions to the local homology at {lean}`x` and at {lean}`x'`, each followed
+by the identification of the sheet through that point with the local homology of {lean}`N` at
+{lean}`π x` ({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`). -/
 theorem twistedLocalHomologyMap_eq_add_of_preimage_subset_pair (hπ : IsLocalHomeomorph π)
     {x x' : M} (hxx' : x ≠ x') (hx' : π x' = π x) (hfib : π ⁻¹' {π x} ⊆ {x, x'}) (k : ℕ) :
     L.twistedLocalHomologyMap π hfib k =

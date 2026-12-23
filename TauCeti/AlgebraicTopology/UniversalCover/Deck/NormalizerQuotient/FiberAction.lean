@@ -7,38 +7,41 @@ module
 
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Normalizer
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.SubgroupFiberOrbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizer-quotient actions on subgroup fibre quotients
 
-For a subgroup `H ≤ deck p`, the normalizer of `H` acts on the quotient of a fibre by
-`H`-orbits: a normalizer representative sends the class of `e` to the class of its deck
-translate. Elements of `H` act trivially on this quotient, so the action descends to the
-normalizer quotient `N(H) / H`.
+For a subgroup $`H \le \operatorname{deck}(p)`, the normalizer of $`H` acts on the quotient of a
+fibre by $`H`-orbits: a normalizer representative sends the class of $`e` to the class of its deck
+translate. Elements of $`H` act trivially on this quotient, so the action descends to the normalizer
+quotient $`N(H) / H`.
 
-This is the fibre-level action used to identify the deck group of the cover attached to `H`
-with `N(H) / H`.
+This is the fibre-level action used to identify the deck group of the cover attached to $`H`
+with $`N(H) / H`.
 
 ## Main declarations
 
-* `TauCeti.Deck.normalizerSubgroupFiberOrbitEquiv`: the permutation of the `H`-fibre
+* {forward}`TauCeti.Deck.normalizerSubgroupFiberOrbitEquiv`: the permutation of the $`H`-fibre
   quotient induced by one normalizer representative.
-* `TauCeti.Deck.normalizerSubgroupFiberOrbitPermHom`: the homomorphism from the normalizer
-  to permutations of the `H`-fibre quotient.
-* `TauCeti.Deck.normalizerQuotientSubgroupFiberOrbitPermHom`: the descended homomorphism
-  from `N(H) / H`.
-* `TauCeti.Deck.instNormalizerQuotientSubgroupFiberOrbitMulAction`: the resulting action of
-  `N(H) / H` on `SubgroupFiberOrbitQuotient H b`.
-* `TauCeti.Deck.normalizerQuotientSubgroupFiberOrbitIsPretransitive`: transitivity of this
+* {forward}`TauCeti.Deck.normalizerSubgroupFiberOrbitPermHom`: the homomorphism from the normalizer
+  to permutations of the $`H`-fibre quotient.
+* {forward}`TauCeti.Deck.normalizerQuotientSubgroupFiberOrbitPermHom`: the descended homomorphism
+  from $`N(H) / H`.
+* {forward}`TauCeti.Deck.instNormalizerQuotientSubgroupFiberOrbitMulAction`: the resulting action of
+  $`N(H) / H` on {name}`TauCeti.Deck.SubgroupFiberOrbitQuotient` of $`H` and $`b`.
+* {forward}`TauCeti.Deck.normalizerQuotientSubgroupFiberOrbitIsPretransitive`: transitivity of this
   descended action when the normalizer action on the fibre is transitive.
-* `TauCeti.Deck.instNormalizerQuotientSubgroupFiberOrbitIsPretransitiveOfNormal`: the
+* {forward}`TauCeti.Deck.instNormalizerQuotientSubgroupFiberOrbitIsPretransitiveOfNormal`: the
   normal-subgroup instance for this descended action.
-* `TauCeti.Deck.instNormalizerQuotientSubgroupFiberOrbitIsCancelSMul`: freeness of this
+* {forward}`TauCeti.Deck.instNormalizerQuotientSubgroupFiberOrbitIsCancelSMul`: freeness of this
   descended action when the deck action on the fibre is free.
 
 ## References
 
-In the regular case that deck group specializes to `π₁(X, x₀)/H`.
+In the regular case that deck group specializes to $`\pi_1(X, x_0)/H`.
 -/
 
 public section
@@ -49,7 +52,7 @@ namespace Deck
 
 variable {E B : Type*} [TopologicalSpace E] {p : E → B} {b : B}
 
-/-- A normalizer representative acts on the quotient of one fibre by `H`-orbits. -/
+/-- A normalizer representative acts on the quotient of one fibre by {lean}`H`-orbits. -/
 def normalizerSubgroupFiberOrbitMap (H : Subgroup (deck p))
     (φ : _root_.Subgroup.normalizer (H : Set (deck p))) :
     SubgroupFiberOrbitQuotient H b → SubgroupFiberOrbitQuotient H b :=
@@ -64,7 +67,7 @@ lemma normalizerSubgroupFiberOrbitMap_apply (H : Subgroup (deck p))
       subgroupFiberOrbitClass H ((φ : deck p) • e) :=
   by simp [normalizerSubgroupFiberOrbitMap, subgroupFiberOrbitClass]
 
-/-- The normalizer representative `1` acts trivially on the subgroup fibre quotient. -/
+/-- The normalizer representative $`1` acts trivially on the subgroup fibre quotient. -/
 @[simp]
 lemma normalizerSubgroupFiberOrbitMap_one (H : Subgroup (deck p)) :
     normalizerSubgroupFiberOrbitMap (b := b) H 1 = id := by
@@ -117,8 +120,8 @@ lemma normalizerSubgroupFiberOrbitPermHom_apply (H : Subgroup (deck p))
       subgroupFiberOrbitClass H ((φ : deck p) • e) :=
   by simp [normalizerSubgroupFiberOrbitPermHom, subgroupFiberOrbitClass]
 
-/-- Any normalizer representative whose underlying deck transformation lies in `H` maps to
-the identity permutation on the quotient of each fibre by `H`-orbits. -/
+/-- Any normalizer representative whose underlying deck transformation lies in {lean}`H` maps to
+the identity permutation on the quotient of each fibre by {lean}`H`-orbits. -/
 lemma normalizerSubgroupFiberOrbitPermHom_eq_one_of_mem
     (H : Subgroup (deck p)) (φ : _root_.Subgroup.normalizer (H : Set (deck p)))
     (hφ : (φ : deck p) ∈ H) :
@@ -126,7 +129,7 @@ lemma normalizerSubgroupFiberOrbitPermHom_eq_one_of_mem
   exact TauCeti.MulAction.normalizerOrbitRelQuotientPermHom_eq_one_of_mem
     (X := p ⁻¹' {b}) H φ hφ
 
-/-- The action of the normalizer on subgroup fibre quotients descends to `N(H) / H`. -/
+/-- The action of the normalizer on subgroup fibre quotients descends to $`N(H) / H`. -/
 def normalizerQuotientSubgroupFiberOrbitPermHom (H : Subgroup (deck p)) :
     Subgroup.normalizerQuotient H →*
       Equiv.Perm (SubgroupFiberOrbitQuotient H b) :=
@@ -143,12 +146,12 @@ lemma normalizerQuotientSubgroupFiberOrbitPermHom_mk_apply (H : Subgroup (deck p
   by
     simp [normalizerQuotientSubgroupFiberOrbitPermHom, subgroupFiberOrbitClass]
 
-/-- The normalizer quotient `N(H) / H` acts on the quotient of a fibre by `H`-orbits. -/
+/-- The normalizer quotient $`N(H) / H` acts on the quotient of a fibre by {lean}`H`-orbits. -/
 instance instNormalizerQuotientSubgroupFiberOrbitMulAction (H : Subgroup (deck p)) :
     MulAction (Subgroup.normalizerQuotient H) (SubgroupFiberOrbitQuotient H b) :=
   TauCeti.MulAction.normalizerQuotientOrbitRelQuotientMulAction H
 
-/-- Representative formula for the action of `N(H) / H` on subgroup fibre quotients. -/
+/-- Representative formula for the action of $`N(H) / H` on subgroup fibre quotients. -/
 @[simp]
 lemma normalizerQuotient_smul_subgroupFiberOrbitClass (H : Subgroup (deck p))
     (φ : _root_.Subgroup.normalizer (H : Set (deck p))) (e : p ⁻¹' {b}) :
@@ -157,7 +160,7 @@ lemma normalizerQuotient_smul_subgroupFiberOrbitClass (H : Subgroup (deck p))
   by
     simp [subgroupFiberOrbitClass]
 
-/-- A representative from `H` acts trivially through the normalizer quotient. -/
+/-- A representative from {lean}`H` acts trivially through the normalizer quotient. -/
 lemma normalizerQuotient_mk_of_mem_smul_subgroupFiberOrbitClass
     (H : Subgroup (deck p)) (φ : deck p) (hφ : φ ∈ H) (e : p ⁻¹' {b}) :
     ((⟨φ, _root_.Subgroup.le_normalizer hφ⟩ :
@@ -168,8 +171,8 @@ lemma normalizerQuotient_mk_of_mem_smul_subgroupFiberOrbitClass
   rw [normalizerQuotient_smul_subgroupFiberOrbitClass]
   exact (subgroupFiberOrbitClass_eq_iff H (φ • e) e).2 ⟨⟨φ, hφ⟩, rfl⟩
 
-/-- If the normalizer of `H` acts transitively on the chosen fibre, then the descended
-`N(H) / H` action on the quotient of that fibre by `H`-orbits is transitive. -/
+/-- If the normalizer of {lean}`H` acts transitively on the chosen fibre, then the descended
+$`N(H) / H` action on the quotient of that fibre by {lean}`H`-orbits is transitive. -/
 theorem normalizerQuotientSubgroupFiberOrbitIsPretransitive (H : Subgroup (deck p))
     [MulAction.IsPretransitive (_root_.Subgroup.normalizer (H : Set (deck p))) (p ⁻¹' {b})] :
     MulAction.IsPretransitive
@@ -177,8 +180,8 @@ theorem normalizerQuotientSubgroupFiberOrbitIsPretransitive (H : Subgroup (deck 
   Subgroup.normalizerQuotient_isPretransitive_orbitRelQuotient
     (X := p ⁻¹' {b}) H
 
-/-- If `H` is normal and the deck action on the chosen fibre is transitive, then the
-descended `N(H) / H` action on the quotient of that fibre by `H`-orbits is transitive. -/
+/-- If {lean}`H` is normal and the deck action on the chosen fibre is transitive, then the
+descended $`N(H) / H` action on the quotient of that fibre by {lean}`H`-orbits is transitive. -/
 theorem normalizerQuotientSubgroupFiberOrbitIsPretransitiveOfNormal
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] (H : Subgroup (deck p)) [H.Normal] :
     MulAction.IsPretransitive
@@ -194,7 +197,7 @@ noncomputable instance instNormalizerQuotientSubgroupFiberOrbitIsPretransitiveOf
       (Subgroup.normalizerQuotient H) (SubgroupFiberOrbitQuotient H b) :=
   normalizerQuotientSubgroupFiberOrbitIsPretransitiveOfNormal H
 
-/-- For a regular map and a normal deck subgroup, the descended `N(H) / H` action on each
+/-- For a regular map and a normal deck subgroup, the descended $`N(H) / H` action on each
 subgroup fibre quotient is transitive. This is the fibre-action half of the regular-cover
 specialization from the normalizer quotient to an ordinary quotient by a normal subgroup. -/
 theorem normalizerQuotientSubgroupFiberOrbitIsPretransitiveOfNormal_of_isRegular
@@ -204,7 +207,7 @@ theorem normalizerQuotientSubgroupFiberOrbitIsPretransitiveOfNormal_of_isRegular
   let := hreg.fiber_isPretransitive b
   exact normalizerQuotientSubgroupFiberOrbitIsPretransitiveOfNormal H
 
-/-- Equality after the `N(H) / H` action on an `H`-fibre quotient is equality of
+/-- Equality after the $`N(H) / H` action on an {lean}`H`-fibre quotient is equality of
 normalizer-quotient elements, provided the deck action on that fibre is free. -/
 lemma normalizerQuotient_smul_subgroupFiberOrbit_eq_smul_iff
     [IsCancelSMul (deck p) (p ⁻¹' {b})] (H : Subgroup (deck p))
@@ -212,14 +215,14 @@ lemma normalizerQuotient_smul_subgroupFiberOrbit_eq_smul_iff
     a • x = c • x ↔ a = c :=
   TauCeti.MulAction.normalizerQuotientOrbitRelQuotient_smul_eq_smul_iff H a c x
 
-/-- If the deck action on a fibre is free, then the descended `N(H) / H` action on the
-quotient of that fibre by `H`-orbits is free. -/
+/-- If the deck action on a fibre is free, then the descended $`N(H) / H` action on the
+quotient of that fibre by {lean}`H`-orbits is free. -/
 noncomputable instance instNormalizerQuotientSubgroupFiberOrbitIsCancelSMul
     [IsCancelSMul (deck p) (p ⁻¹' {b})] (H : Subgroup (deck p)) :
     IsCancelSMul (Subgroup.normalizerQuotient H) (SubgroupFiberOrbitQuotient H b) :=
   Subgroup.isCancelSMul_normalizerQuotient_orbitRelQuotient (X := p ⁻¹' {b}) H
 
-/-- For a preconnected covering map, the descended `N(H) / H` action on every `H`-fibre
+/-- For a preconnected covering map, the descended $`N(H) / H` action on every {lean}`H`-fibre
 quotient is free. -/
 theorem normalizerQuotientSubgroupFiberOrbitIsCancelSMulOfIsCoveringMap
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (H : Subgroup (deck p)) :

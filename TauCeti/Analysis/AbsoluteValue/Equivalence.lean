@@ -7,40 +7,45 @@ module
 
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.NumberTheory.Ostrowski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak approximation for absolute values restricting to standard ones on `ℚ`
+# Weak approximation for absolute values restricting to standard ones on $`\mathbb{Q}`
 
-Mathlib's `AbsoluteValue.denseRange_algebraMap_pi` approximates finitely many targets for a family
-of nontrivial, pairwise inequivalent absolute values. We give its ε-form for indexed families
-and for finite sets in which equivalent absolute values are equal. We verify this last condition
-for absolute values that agree on natural-number casts with the real or a `q`-adic absolute
-value on `ℚ`.
+Mathlib's {name}`AbsoluteValue.denseRange_algebraMap_pi` approximates finitely many targets for a
+family of nontrivial, pairwise inequivalent absolute values. We give its ε-form for indexed families
+and for finite sets in which equivalent absolute values are equal. We verify this last condition for
+absolute values that agree on natural-number casts with the real or a $`q`-adic absolute value on
+$`\mathbb{Q}`.
 
 ## Main definitions
 
-* `Rat.AbsoluteValue.IsStandard`: being the real or a `q`-adic absolute value on `ℚ`.
+* {forward}`Rat.AbsoluteValue.IsStandard`: being the real or a $`q`-adic absolute value on
+  $`\mathbb{Q}`.
 
 ## Main results
 
-* `AbsoluteValue.exists_forall_apply_sub_lt`: simultaneous approximation for an indexed family
-  of pairwise inequivalent absolute values.
-* `TauCeti.exists_forall_apply_sub_lt`: simultaneous approximation for a finite set of absolute
-  values in which equivalent ones are equal.
-* `AbsoluteValue.isEquiv_iff_le_one_iff`: absolute values on a field are equivalent if and only if
-  they have the same closed unit ball.
-* `AbsoluteValue.IsEquiv.eq_of_apply_eq`: equivalent absolute values agreeing at a nonzero element
-  where they are not `1` are equal.
-* `AbsoluteValue.IsEquiv.eq_of_isStandard`: equivalent absolute values agreeing on natural-number
-  casts with standard absolute values on `ℚ` are equal.
-* `Rat.AbsoluteValue.not_isNonarchimedean_real`: the real absolute value on `ℚ` is archimedean.
-* `AbsoluteValue.isNontrivial_of_forall_natCast_eq`: agreement on natural-number casts transfers
-  nontriviality from an absolute value on `ℚ` to one on a semiring.
+* {forward}`AbsoluteValue.exists_forall_apply_sub_lt`: simultaneous approximation for an indexed
+  family of pairwise inequivalent absolute values.
+* {forward}`TauCeti.exists_forall_apply_sub_lt`: simultaneous approximation for a finite set of
+  absolute values in which equivalent ones are equal.
+* {forward}`AbsoluteValue.isEquiv_iff_le_one_iff`: absolute values on a field are equivalent if and
+  only if they have the same closed unit ball.
+* {forward}`AbsoluteValue.IsEquiv.eq_of_apply_eq`: equivalent absolute values agreeing at a nonzero
+  element where they are not $`1` are equal.
+* {forward}`AbsoluteValue.IsEquiv.eq_of_isStandard`: equivalent absolute values agreeing on
+  natural-number casts with standard absolute values on $`\mathbb{Q}` are equal.
+* {forward}`Rat.AbsoluteValue.not_isNonarchimedean_real`: the real absolute value on $`\mathbb{Q}`
+  is archimedean.
+* {forward}`AbsoluteValue.isNontrivial_of_forall_natCast_eq`: agreement on natural-number casts
+  transfers nontriviality from an absolute value on $`\mathbb{Q}` to one on a semiring.
 -/
 
 public section
 
-/-- **Weak approximation.** A single field element approximates arbitrary targets for a finite
+/-- *Weak approximation.* A single field element approximates arbitrary targets for a finite
 family of pairwise inequivalent nontrivial absolute values. -/
 theorem AbsoluteValue.exists_forall_apply_sub_lt {K ι : Type*} [Field K] [Finite ι]
     {a : ι → AbsoluteValue K ℝ}
@@ -56,9 +61,9 @@ theorem AbsoluteValue.exists_forall_apply_sub_lt {K ι : Type*} [Field K] [Finit
 
 namespace TauCeti
 
-/-- **Weak approximation for a finite set of absolute values.** For a finite set `S` of nontrivial
-absolute values on a field, any two of which are equal as soon as they are equivalent, every family
-of targets is approximated simultaneously by one element of the field. -/
+/-- *Weak approximation for a finite set of absolute values.* For a finite set {lean}`S` of
+nontrivial absolute values on a field, any two of which are equal as soon as they are equivalent,
+every family of targets is approximated simultaneously by one element of the field. -/
 theorem exists_forall_apply_sub_lt {F : Type*} [Field F] (S : Finset (AbsoluteValue F ℝ))
     (hS : ∀ v ∈ S, v.IsNontrivial) (hS' : ∀ v ∈ S, ∀ w ∈ S, v.IsEquiv w → v = w)
     (t : AbsoluteValue F ℝ → F) {ε : ℝ} (hε : 0 < ε) :
@@ -70,7 +75,7 @@ theorem exists_forall_apply_sub_lt {F : Type*} [Field F] (S : Finset (AbsoluteVa
   exact ⟨x, fun v hv ↦ hx ⟨v, hv⟩⟩
 
 /-- Two absolute values on a field are equivalent if and only if they have the same closed unit
-ball. This is the `≤ 1` version of Mathlib's `AbsoluteValue.isEquiv_iff_lt_one_iff`. -/
+ball. This is the $`\le 1` version of Mathlib's {name}`AbsoluteValue.isEquiv_iff_lt_one_iff`. -/
 theorem _root_.AbsoluteValue.isEquiv_iff_le_one_iff {R S : Type*} [Field R] [Semifield S]
     [LinearOrder S] [IsStrictOrderedRing S] {v w : AbsoluteValue R S} :
     v.IsEquiv w ↔ ∀ x, v x ≤ 1 ↔ w x ≤ 1 := by
@@ -81,7 +86,7 @@ theorem _root_.AbsoluteValue.isEquiv_iff_le_one_iff {R S : Type*} [Field R] [Sem
     ← not_le, h]
 
 /-- Two equivalent absolute values on a field are equal as soon as they agree at a nonzero element
-at which they do not take the value `1`. -/
+at which they do not take the value $`1`. -/
 theorem _root_.AbsoluteValue.IsEquiv.eq_of_apply_eq {F : Type*} [Field F]
     {v w : AbsoluteValue F ℝ} (h : v.IsEquiv w) {x : F} (hx : x ≠ 0) (hv : v x ≠ 1)
     (hvw : v x = w x) : v = w := by
@@ -92,33 +97,34 @@ theorem _root_.AbsoluteValue.IsEquiv.eq_of_apply_eq {F : Type*} [Field F]
   ext y
   rw [← congrFun hcw y, hc1, Real.rpow_one]
 
-/-- The standard absolute values on `ℚ`: the real one and the `q`-adic ones. -/
+/-- The standard absolute values on $`\mathbb{Q}`: the real one and the $`q`-adic ones. -/
 def _root_.Rat.AbsoluteValue.IsStandard (a : AbsoluteValue ℚ ℝ) : Prop :=
   a = Rat.AbsoluteValue.real ∨ ∃ (q : ℕ) (_ : Fact q.Prime), a = Rat.AbsoluteValue.padic q
 
-/-- An absolute value on `ℚ` is standard if and only if it is the real or a `q`-adic one. -/
+/-- An absolute value on $`\mathbb{Q}` is standard if and only if it is the real or a $`q`-adic one.
+-/
 theorem _root_.Rat.AbsoluteValue.isStandard_iff {a : AbsoluteValue ℚ ℝ} :
     Rat.AbsoluteValue.IsStandard a ↔
       a = Rat.AbsoluteValue.real ∨ ∃ (q : ℕ) (_ : Fact q.Prime), a = Rat.AbsoluteValue.padic q :=
   .rfl
 
-/-- The real absolute value on `ℚ` is standard. -/
+/-- The real absolute value on $`\mathbb{Q}` is standard. -/
 theorem _root_.Rat.AbsoluteValue.IsStandard.real :
     Rat.AbsoluteValue.IsStandard Rat.AbsoluteValue.real :=
   .inl rfl
 
-/-- The `q`-adic absolute value on `ℚ` is standard. -/
+/-- The {lean}`q`-adic absolute value on $`\mathbb{Q}` is standard. -/
 theorem _root_.Rat.AbsoluteValue.IsStandard.padic (q : ℕ) [Fact q.Prime] :
     Rat.AbsoluteValue.IsStandard (Rat.AbsoluteValue.padic q) :=
   .inr ⟨q, inferInstance, rfl⟩
 
-/-- The real absolute value on `ℚ` is archimedean: it takes the value `2` at `1 + 1`. -/
+/-- The real absolute value on $`\mathbb{Q}` is archimedean: it takes the value $`2` at $`1 + 1`. -/
 theorem _root_.Rat.AbsoluteValue.not_isNonarchimedean_real :
     ¬ IsNonarchimedean Rat.AbsoluteValue.real := fun h ↦ by
   have := h 1 1
   norm_num at this
 
-/-- A standard absolute value on `ℚ` is nontrivial. -/
+/-- A standard absolute value on $`\mathbb{Q}` is nontrivial. -/
 theorem _root_.Rat.AbsoluteValue.IsStandard.isNontrivial {a : AbsoluteValue ℚ ℝ}
     (ha : Rat.AbsoluteValue.IsStandard a) : a.IsNontrivial := by
   rcases ha with rfl | ⟨q, hq, rfl⟩
@@ -127,7 +133,7 @@ theorem _root_.Rat.AbsoluteValue.IsStandard.isNontrivial {a : AbsoluteValue ℚ 
     rw [Rat.AbsoluteValue.padic_eq_padicNorm]
     exact_mod_cast padicNorm.padicNorm_p_lt_one_of_prime.ne
 
-/-- Two equivalent standard absolute values on `ℚ` are equal. -/
+/-- Two equivalent standard absolute values on $`\mathbb{Q}` are equal. -/
 theorem _root_.Rat.AbsoluteValue.IsStandard.eq_of_isEquiv {a b : AbsoluteValue ℚ ℝ}
     (ha : Rat.AbsoluteValue.IsStandard a) (hb : Rat.AbsoluteValue.IsStandard b) (h : a.IsEquiv b) :
     a = b := by
@@ -141,7 +147,8 @@ theorem _root_.Rat.AbsoluteValue.IsStandard.eq_of_isEquiv {a b : AbsoluteValue �
       fun n ↦ by exact_mod_cast Rat.AbsoluteValue.padic_le_one q n).unique ⟨‹_›, .rfl⟩ ⟨‹_›, h⟩
     rfl
 
-/-- A nontrivial absolute value on `ℚ` takes a value other than `1` at a nonzero natural number. -/
+/-- A nontrivial absolute value on $`\mathbb{Q}` takes a value other than $`1` at a nonzero natural
+number. -/
 theorem _root_.AbsoluteValue.IsNontrivial.exists_nat_ne_one {a : AbsoluteValue ℚ ℝ}
     (ha : a.IsNontrivial) : ∃ n : ℕ, n ≠ 0 ∧ a n ≠ 1 := by
   contrapose! ha
@@ -151,8 +158,8 @@ theorem _root_.AbsoluteValue.IsNontrivial.exists_nat_ne_one {a : AbsoluteValue �
   · simp
   · simp [ha n hn, hn]
 
-/-- **Equivalent absolute values agreeing on natural-number casts with standard absolute values
-on `ℚ` are equal.** -/
+/-- *Equivalent absolute values agreeing on natural-number casts with standard absolute values
+on $`\mathbb{Q}` are equal.* -/
 theorem _root_.AbsoluteValue.IsEquiv.eq_of_isStandard {F : Type*} [Field F]
     {v w : AbsoluteValue F ℝ} (h : v.IsEquiv w) {a b : AbsoluteValue ℚ ℝ}
     (ha : Rat.AbsoluteValue.IsStandard a) (hb : Rat.AbsoluteValue.IsStandard b)
@@ -167,8 +174,8 @@ theorem _root_.AbsoluteValue.IsEquiv.eq_of_isStandard {F : Type*} [Field F]
     (v.ne_zero_iff.mp (by rw [hva]; exact a.ne_zero (Nat.cast_ne_zero.mpr hn))) (by rwa [hva])
     (by rw [hva, hwb, hab])
 
-/-- An absolute value agreeing on natural-number casts with a nontrivial absolute value on `ℚ` is
-nontrivial. -/
+/-- An absolute value agreeing on natural-number casts with a nontrivial absolute value on
+$`\mathbb{Q}` is nontrivial. -/
 theorem _root_.AbsoluteValue.isNontrivial_of_forall_natCast_eq {F : Type*} [Semiring F]
     {v : AbsoluteValue F ℝ} {a : AbsoluteValue ℚ ℝ} (ha : a.IsNontrivial)
     (hva : ∀ n : ℕ, v n = a n) : v.IsNontrivial := by

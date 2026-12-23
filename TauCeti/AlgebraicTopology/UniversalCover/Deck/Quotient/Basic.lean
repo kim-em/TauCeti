@@ -6,23 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit quotient of a regular deck action
 
-For any map `p : E → B`, deck transformations preserve the value of `p`, so `p` factors
-through the quotient of `E` by the orbit relation for the deck action. If the deck action is
+For any map $`p : E \to B`, deck transformations preserve the value of $`p`, so $`p` factors
+through the quotient of $`E` by the orbit relation for the deck action. If the deck action is
 regular, the induced map from the orbit quotient to the base is an equivalence.
 
 Quotient-cover and regular-cover statements compare the base with the orbit space of the deck
-action, and the basic equivalence only uses `Deck.IsRegular p`: surjectivity of `p` and transitivity
-of the deck action on each fibre.
+action, and the basic equivalence only uses
+{name (full := TauCeti.Deck.IsRegular)}`Deck.IsRegular` for $`p`: surjectivity of $`p` and
+transitivity of the deck action on each fibre.
 
 ## Main declarations
 
-* `TauCeti.Deck.orbitQuotientToBase`: the map `E / deck p → B` induced by `p`.
-* `TauCeti.Deck.IsRegular.orbitQuotientEquivBase`: for a regular deck action,
-  `E / deck p` is equivalent to the base.
+* {forward}`TauCeti.Deck.orbitQuotientToBase`: the map $`E / \operatorname{deck}(p) \to B` induced
+  by $`p`.
+* {forward}`TauCeti.Deck.IsRegular.orbitQuotientEquivBase`: for a regular deck action,
+  $`E / \operatorname{deck}(p)` is equivalent to the base.
 -/
 
 public section
@@ -34,7 +39,7 @@ namespace Deck
 variable {E F B : Type*} [TopologicalSpace E] [TopologicalSpace F]
   {p : E → B} {q : F → B}
 
-/-- Points in the same deck orbit have the same projection under `p`. -/
+/-- Points in the same deck orbit have the same projection under {lean}`p`. -/
 lemma eq_proj_of_orbitRel {e e' : E} (h : MulAction.orbitRel (deck p) E e e') :
     p e = p e' := by
   rw [MulAction.orbitRel_apply] at h
@@ -42,19 +47,19 @@ lemma eq_proj_of_orbitRel {e e' : E} (h : MulAction.orbitRel (deck p) E e e') :
   rw [← hφ]
   simpa [deck.smul_eq_apply] using deck.proj_smul φ e'
 
-/-- The projection map factors through the quotient of `E` by deck orbits. -/
+/-- The projection map factors through the quotient of {lean}`E` by deck orbits. -/
 @[expose] def orbitQuotientToBase (p : E → B) : MulAction.orbitRel.Quotient (deck p) E → B :=
   Quotient.lift p fun _ _ h => eq_proj_of_orbitRel h
 
-/-- The map from the deck-orbit quotient to the base evaluates on representatives by `p`. -/
+/-- The map from the deck-orbit quotient to the base evaluates on representatives by {lean}`p`. -/
 @[simp]
 lemma orbitQuotientToBase_mk (e : E) :
     orbitQuotientToBase p (Quotient.mk'' e : MulAction.orbitRel.Quotient (deck p) E) =
       p e :=
   rfl
 
-/-- If deck orbits are exactly fibres of `p`, the deck-orbit relation is the kernel relation
-of `p`. -/
+/-- If deck orbits are exactly fibres of {lean}`p`, the deck-orbit relation is the kernel relation
+of {lean}`p`. -/
 private lemma orbitRel_eq_ker_of_exists_apply_eq
     (hpoint : ∀ {e e' : E}, p e = p e' → ∃ φ : deck p, φ.val e = e') :
     MulAction.orbitRel (deck p) E = Setoid.ker p := by
@@ -127,7 +132,7 @@ lemma orbitQuotientEquiv_symm_mk (h : E ≃ₜ F) (hpq : ∀ e, q (h e) = p e) (
         (Quotient.mk'' (h.symm f) : MulAction.orbitRel.Quotient (deck p) E) :=
   rfl
 
-/-- If deck transformations act transitively on each fibre of `p`, the map from the
+/-- If deck transformations act transitively on each fibre of {lean}`p`, the map from the
 deck-orbit quotient to the base is injective. -/
 lemma orbitQuotientToBase_injective_of_exists_apply_eq
     (hpoint : ∀ {e e' : E}, p e = p e' → ∃ φ : deck p, φ.val e = e') :
@@ -137,7 +142,7 @@ lemma orbitQuotientToBase_injective_of_exists_apply_eq
     (fun _ _ h => eq_proj_of_orbitRel h)).mpr
       (orbitRel_eq_ker_of_exists_apply_eq hpoint).symm
 
-/-- If deck transformations act transitively on each fibre of `p`, two points have the same
+/-- If deck transformations act transitively on each fibre of {lean}`p`, two points have the same
 deck-orbit quotient class exactly when they have the same projection. -/
 lemma orbitQuotient_mk_eq_mk_iff_of_exists_apply_eq
     (hpoint : ∀ {e e' : E}, p e = p e' → ∃ φ : deck p, φ.val e = e') (e e' : E) :

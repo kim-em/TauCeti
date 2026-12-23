@@ -12,39 +12,45 @@ public import TauCeti.CategoryTheory.Abelian.DiagramLemmas.CokernelComp
 public import TauCeti.CategoryTheory.Abelian.Projective.Dimension.Basic
 public import TauCeti.Topology.Category.TopTriple
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of a triple in relative singular homology
 
-For a triple `B ⊆ A ⊆ X` of topological spaces the relative singular chain complexes of the
-three pairs it determines form a short exact sequence
+For a triple $`B \subseteq A \subseteq X` of topological spaces the relative singular chain
+complexes of the three pairs it determines form a short exact sequence
 
-`0 ⟶ C(A, B) ⟶ C(X, B) ⟶ C(X, A) ⟶ 0`,
+$`0 \longrightarrow C(A, B) \longrightarrow C(X, B) \longrightarrow C(X, A) \longrightarrow 0`,
 
 because each of them is the quotient of the singular chains of the ambient space by those of the
 subspace.  The associated long homology sequence is the long exact sequence of the triple
 
-`⋯ ⟶ Hₙ(A, B) ⟶ Hₙ(X, B) ⟶ Hₙ(X, A) ⟶ Hₙ₋₁(A, B) ⟶ ⋯`.
+$`\cdots \longrightarrow H_n(A, B) \longrightarrow H_n(X, B) \longrightarrow H_n(X, A) \longrightarrow H_{n-1}(A, B) \longrightarrow \cdots`.
 
 Each of the three pairs is a functor of the triple, so the three relative homology groups are
 functorial as well, and the connecting morphism is natural for morphisms of triples.
 
-The short exact sequence and its connecting morphism use an abelian coefficient category.  The
-zero composite and the degree-zero epimorphism also hold for preadditive coefficients with
-coproducts and homology.  Exactness at `Hₙ(X, B)` propagates vanishing from `(A, B)` and `(X, A)`
-to `(X, B)` (`TopTriple.isZero_singularHomology_totalPair`), as it does membership in any Serre
-class (`TopTriple.prop_singularHomology_totalPair`), and when the connecting morphism
-`H_{d+1}(X, A) ⟶ H_d(A, B)` vanishes (for instance when `H_{d+1}(X, A) = 0`) it propagates
-projectivity, provided the cokernel of `H_d(X, B) ⟶ H_d(X, A)` has projective dimension at most
-one, for instance over hereditary coefficient categories
-(`TopTriple.projective_singularHomology_totalPair`). When morphisms into `Hₙ(X, B)` and
-`Hₙ₊₁(X, B)` split `H_*(X, B) ⟶ H_*(X, A)` up to isomorphism, the triple sequence splits as a
-binary biproduct (`TopTriple.isIso_biprod_desc_singularHomology`). For nested subspaces
-`s ⊆ s' ⊆ t ⊆ r`, the connecting morphisms of the triples `(r, t, s)` and `(r, t, s')` differ by the
-map `H(t, s) ⟶ H(t, s')`
-(`TopTriple.singularHomologyδ_comp_singularHomologyMap_totalToOuter`).
+The short exact sequence and its connecting morphism use an abelian coefficient category. The zero
+composite and the degree-zero epimorphism also hold for preadditive coefficients with coproducts and
+homology. Exactness at $`H_n(X, B)` propagates vanishing from $`(A, B)` and $`(X, A)` to $`(X, B)`
+({forward (full := TauCeti.TopTriple.isZero_singularHomology_totalPair)}`TopTriple.isZero_singularHomology_totalPair`),
+as it does membership in any Serre class
+({forward (full := TauCeti.TopTriple.prop_singularHomology_totalPair)}`TopTriple.prop_singularHomology_totalPair`),
+and when the connecting morphism $`H_{d+1}(X, A) \longrightarrow H_d(A, B)` vanishes (for instance
+when $`H_{d+1}(X, A) = 0`) it propagates projectivity, provided the cokernel of
+$`H_d(X, B) \longrightarrow H_d(X, A)` has projective dimension at most one, for instance over
+hereditary coefficient categories
+({forward (full := TauCeti.TopTriple.projective_singularHomology_totalPair)}`TopTriple.projective_singularHomology_totalPair`).
+When morphisms into $`H_n(X, B)` and $`H_{n+1}(X, B)` split $`H_*(X, B) \longrightarrow H_*(X, A)`
+up to isomorphism, the triple sequence splits as a binary biproduct
+({forward (full := TauCeti.TopTriple.isIso_biprod_desc_singularHomology)}`TopTriple.isIso_biprod_desc_singularHomology`).
+For nested subspaces $`s \subseteq s' \subseteq t \subseteq r`, the connecting morphisms of the
+triples $`(r, t, s)` and $`(r, t, s')` differ by the map $`H(t, s) \longrightarrow H(t, s')`
+({forward (full := TauCeti.TopTriple.singularHomologyδ_comp_singularHomologyMap_totalToOuter)}`TopTriple.singularHomologyδ_comp_singularHomologyMap_totalToOuter`).
 
-The source is Eilenberg--Steenrod, *Foundations of Algebraic Topology*, Chapters I--III.
+The source is Eilenberg--Steenrod, _Foundations of Algebraic Topology_, Chapters I--III.
 -/
 
 @[expose] public section
@@ -92,13 +98,13 @@ lemma singularChainComplexMap_innerToTotal_comp_totalToOuter :
     (T.singularChainComplexπ_comp_innerToTotal R)
     (T.singularChainComplexπ_comp_totalToOuter R)
 
-/-- The chain complex sequence of a triple `(X, A, B)`: the relative singular chains of `(A, B)`,
-of `(X, B)` and of `(X, A)`. -/
+/-- The chain complex sequence of a triple $`(X, A, B)`: the relative singular chains of $`(A, B)`,
+of $`(X, B)` and of $`(X, A)`. -/
 noncomputable abbrev singularChainComplexShortComplex : ShortComplex (ChainComplex C ℕ) :=
   ShortComplex.mk _ _ (T.singularChainComplexMap_innerToTotal_comp_totalToOuter R)
 
-/-- The morphism from the relative singular chain sequence of the pair `(X, A)` to that of the
-triple `(X, A, B)` given by the quotient maps modulo the chains of `B`. -/
+/-- The morphism from the relative singular chain sequence of the pair $`(X, A)` to that of the
+triple $`(X, A, B)` given by the quotient maps modulo the chains of $`B`. -/
 @[simps]
 noncomputable def outerPairToShortComplexMap :
     (outerPair.obj T).singularChainComplexShortComplex R ⟶
@@ -140,7 +146,8 @@ lemma singularChainComplexShortComplexMap_comp {T T' T'' : TopTriple.{w}} (φ : 
   ext : 1 <;> exact (congrArg (TopPair.singularChainComplexMap · R) (Functor.map_comp _ φ ψ)).trans
     (TopPair.singularChainComplexMap_comp _ R _)
 
-/-- The maps `Hₙ(A, B) ⟶ Hₙ(X, B) ⟶ Hₙ(X, A)` of a triple compose to zero. -/
+/-- The maps $`H_n(A, B) \longrightarrow H_n(X, B) \longrightarrow H_n(X, A)` of a triple compose to
+zero. -/
 @[reassoc (attr := simp)]
 lemma singularHomologyMap_innerToTotal_comp_totalToOuter [CategoryWithHomology C] (n : ℕ) :
     TopPair.singularHomologyMap (innerToTotal.app T) R n ≫
@@ -148,8 +155,8 @@ lemma singularHomologyMap_innerToTotal_comp_totalToOuter [CategoryWithHomology C
   simp [← HomologicalComplex.homologyMap_comp,
     T.singularChainComplexMap_innerToTotal_comp_totalToOuter R]
 
-/-- The map `H₀(X, B) ⟶ H₀(X, A)` at the end of the homology sequence of a triple is an
-epimorphism. -/
+/-- The map $`H_0(X, B) \longrightarrow H_0(X, A)` at the end of the homology sequence of a triple
+is an epimorphism. -/
 instance [CategoryWithHomology C] :
     Epi (TopPair.singularHomologyMap (totalToOuter.app T) R 0) := by
   have hπ : Epi (((outerPair.obj T).singularChainComplexπ R).f 0) :=
@@ -162,9 +169,9 @@ instance [CategoryWithHomology C] :
         (congrArg (fun f ↦ f.f 0) (T.singularChainComplexπ_comp_totalToOuter R)))
   exact HomologicalComplex.epi_homologyMap_of_epi_of_not_rel _ _ (by simp)
 
-/-- In each degree, the map `Cₙ(A, B) ⟶ Cₙ(X, B)` of relative singular chains of a triple
-`(X, A, B)` is a split monomorphism: a retraction of `Cₙ(A) ⟶ Cₙ(X)` is the identity on the chains
-of `B`, so it descends to the quotients by them. -/
+/-- In each degree, the map $`C_n(A, B) \longrightarrow C_n(X, B)` of relative singular chains of a
+triple $`(X, A, B)` is a split monomorphism: a retraction of $`C_n(A) \longrightarrow C_n(X)` is the
+identity on the chains of $`B`, so it descends to the quotients by them. -/
 instance isSplitMono_singularChainComplexMap_innerToTotal_f (n : ℕ) :
     IsSplitMono ((TopPair.singularChainComplexMap (innerToTotal.app T) R).f n) := by
   -- The singular simplicial pair of `(X, A)` has `TopCat.toSSet.map T.outerMap` as its map only
@@ -228,8 +235,8 @@ lemma shortExact_singularChainComplexShortComplex :
     rw [← Functor.map_comp, T.innerMap_comp_outerMap]
   exact (((SSet.chainComplexFunctor A).obj R).map_comp _ _).symm.trans (congrArg _ h)
 
-/-- The connecting morphism `Hₙ(X, A) ⟶ Hₘ(A, B)` in the long exact sequence of a triple, for
-`m + 1 = n`. -/
+/-- The connecting morphism $`H_n(X, A) \longrightarrow H_m(A, B)` in the long exact sequence of a
+triple, for $`m + 1 = n`. -/
 @[no_expose]
 noncomputable def singularHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     (outerPair.obj T).singularHomology R n ⟶ (innerPair.obj T).singularHomology R m :=
@@ -252,23 +259,23 @@ lemma comp_singularHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     TopPair.singularHomologyMap (totalToOuter.app T) R n ≫ T.singularHomologyδ R n m h = 0 :=
   (T.shortExact_singularChainComplexShortComplex R).comp_δ n m (by simpa)
 
-/-- Exactness at `Hₘ(A, B)` in the long exact sequence of a triple. -/
+/-- Exactness at $`H_m(A, B)` in the long exact sequence of a triple. -/
 lemma singularHomology_exact_inner (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (T.singularHomologyδ_comp R n m h)).Exact :=
   (T.shortExact_singularChainComplexShortComplex R).homology_exact₁ n m (by simpa)
 
-/-- Exactness at `Hₙ(X, B)` in the long exact sequence of a triple. -/
+/-- Exactness at $`H_n(X, B)` in the long exact sequence of a triple. -/
 lemma singularHomology_exact_total (n : ℕ) :
     (ShortComplex.mk _ _ (T.singularHomologyMap_innerToTotal_comp_totalToOuter R n)).Exact :=
   (T.shortExact_singularChainComplexShortComplex R).homology_exact₂ n
 
-/-- Exactness at `Hₙ(X, A)` in the long exact sequence of a triple. -/
+/-- Exactness at $`H_n(X, A)` in the long exact sequence of a triple. -/
 lemma singularHomology_exact_outer (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (T.comp_singularHomologyδ R n m h)).Exact :=
   (T.shortExact_singularChainComplexShortComplex R).homology_exact₃ n m (by simpa)
 
-/-- **The connecting morphism of a triple is an isomorphism when `(X, B)` is acyclic in the
-adjacent degrees**: if `Hₙ(X, B)` and `Hₘ(X, B)` vanish, then `Hₙ(X, A) ⟶ Hₘ(A, B)` is an
+/-- *The connecting morphism of a triple is an isomorphism when $`(X, B)` is acyclic in the adjacent
+degrees*: if $`H_n(X, B)` and $`H_m(X, B)` vanish, then $`H_n(X, A) \longrightarrow H_m(A, B)` is an
 isomorphism. -/
 theorem isIso_singularHomologyδ_of_isZero (n m : ℕ)
     (hn : IsZero ((totalPair.obj T).singularHomology R n))
@@ -276,26 +283,26 @@ theorem isIso_singularHomologyδ_of_isZero (n m : ℕ)
     IsIso (T.singularHomologyδ R n m h) :=
   (T.shortExact_singularChainComplexShortComplex R).isIso_δ n m (by simpa) hn hm
 
-/-- **Serre classes pass from the inner and outer pairs to the total pair**: if `Hₙ(A, B)` and
-`Hₙ(X, A)` lie in a Serre class `Q`, so does `Hₙ(X, B)`, which is an extension of a quotient of
-the first by a subobject of the second. -/
+/-- *Serre classes pass from the inner and outer pairs to the total pair*: if $`H_n(A, B)` and
+$`H_n(X, A)` lie in a Serre class {lean}`Q`, so does $`H_n(X, B)`, which is an extension of a
+quotient of the first by a subobject of the second. -/
 theorem prop_singularHomology_totalPair (Q : ObjectProperty A) [Q.IsSerreClass] (n : ℕ)
     (hinner : Q ((innerPair.obj T).singularHomology R n))
     (houter : Q ((outerPair.obj T).singularHomology R n)) :
     Q ((totalPair.obj T).singularHomology R n) :=
   Q.prop_X₂_of_exact (T.singularHomology_exact_total R n) hinner houter
 
-/-- **Vanishing passes from the inner and outer pairs to the total pair**: if `Hₙ(A, B)` and
-`Hₙ(X, A)` vanish, so does `Hₙ(X, B)`. This is `TopTriple.prop_singularHomology_totalPair` for the
-Serre class of zero objects. -/
+/-- *Vanishing passes from the inner and outer pairs to the total pair*: if $`H_n(A, B)` and
+$`H_n(X, A)` vanish, so does $`H_n(X, B)`. This is {name}`TopTriple.prop_singularHomology_totalPair`
+for the Serre class of zero objects. -/
 theorem isZero_singularHomology_totalPair (n : ℕ)
     (hinner : IsZero ((innerPair.obj T).singularHomology R n))
     (houter : IsZero ((outerPair.obj T).singularHomology R n)) :
     IsZero ((totalPair.obj T).singularHomology R n) :=
   T.prop_singularHomology_totalPair R IsZero n hinner houter
 
-/-- **Enlarging the subspace by an acyclic pair**: if `Hₙ(A, B)` vanishes, and so does `Hₘ(A, B)`
-for `m + 1 = n`, then `Hₙ(X, B) ⟶ Hₙ(X, A)` is an isomorphism. -/
+/-- *Enlarging the subspace by an acyclic pair*: if $`H_n(A, B)` vanishes, and so does $`H_m(A, B)`
+for $`m + 1 = n`, then $`H_n(X, B) \longrightarrow H_n(X, A)` is an isomorphism. -/
 theorem isIso_singularHomologyMap_totalToOuter_of_isZero (n : ℕ)
     (hn : IsZero ((innerPair.obj T).singularHomology R n))
     (hm : ∀ m, m + 1 = n → IsZero ((innerPair.obj T).singularHomology R m)) :
@@ -308,8 +315,8 @@ theorem isIso_singularHomologyMap_totalToOuter_of_isZero (n : ℕ)
     | succ m => exact (T.singularHomology_exact_outer R (m + 1) m).epi_f ((hm m rfl).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- **Removing an acyclic outer pair**: if `Hₙ(X, A)` and `Hₙ₊₁(X, A)` vanish, then
-`Hₙ(A, B) ⟶ Hₙ(X, B)` is an isomorphism. -/
+/-- *Removing an acyclic outer pair*: if $`H_n(X, A)` and $`H_{n+1}(X, A)` vanish, then
+$`H_n(A, B) \longrightarrow H_n(X, B)` is an isomorphism. -/
 theorem isIso_singularHomologyMap_innerToTotal_of_isZero (n : ℕ)
     (hn : IsZero ((outerPair.obj T).singularHomology R n))
     (hn' : IsZero ((outerPair.obj T).singularHomology R (n + 1))) :
@@ -320,9 +327,9 @@ theorem isIso_singularHomologyMap_innerToTotal_of_isZero (n : ℕ)
     (T.singularHomology_exact_inner R (n + 1) n).mono_g (hn'.eq_of_src _ _)
   exact isIso_of_mono_of_epi _
 
-/-- The connecting morphism of a triple `(X, A, B)` is the connecting morphism of the pair
-`(X, A)` followed by the map `Hₘ(A) ⟶ Hₘ(A, B)`.  This factorization is what makes two consecutive
-connecting morphisms of a filtration compose to zero. -/
+/-- The connecting morphism of a triple $`(X, A, B)` is the connecting morphism of the pair
+$`(X, A)` followed by the map $`H_m(A) \longrightarrow H_m(A, B)`. This factorization is what makes
+two consecutive connecting morphisms of a filtration compose to zero. -/
 @[reassoc]
 lemma singularHomologyδ_eq_comp_singularHomologyπ (n m : ℕ) (h : m + 1 = n := by lia) :
     T.singularHomologyδ R n m h =
@@ -337,9 +344,10 @@ lemma singularHomologyδ_eq_comp_singularHomologyπ (n m : ℕ) (h : m + 1 = n :
   exact key.symm
 
 /-- The connecting morphism of the long exact sequence of a triple is natural: for a morphism of
-triples `φ : (X, A, B) ⟶ (X', A', B')`, following `Hₙ(X, A) ⟶ Hₘ(A, B)` by the map induced by `φ`
-on `Hₘ(A, B)` agrees with following the map induced by `φ` on `Hₙ(X, A)` by
-`Hₙ(X', A') ⟶ Hₘ(A', B')`. -/
+triples $`\varphi : (X, A, B) \longrightarrow (X', A', B')`, following
+$`H_n(X, A) \longrightarrow H_m(A, B)` by the map induced by {lean}`φ` on $`H_m(A, B)` agrees with
+following the map induced by {lean}`φ` on $`H_n(X, A)` by
+$`H_n(X', A') \longrightarrow H_m(A', B')`. -/
 @[reassoc]
 lemma singularHomologyδ_naturality {T T' : TopTriple.{w}} (φ : T ⟶ T') (R : A) (n m : ℕ)
     (h : m + 1 = n := by lia) :
@@ -350,11 +358,12 @@ lemma singularHomologyδ_naturality {T T' : TopTriple.{w}} (φ : T ⟶ T') (R : 
     (T.shortExact_singularChainComplexShortComplex R)
     (T'.shortExact_singularChainComplexShortComplex R) n m (by simpa)
 
-/-- **Enlarging the smallest subspace of a triple.** For nested subspaces `s ⊆ s' ⊆ t ⊆ r`, the
-connecting morphism `Hₙ(r, t) ⟶ Hₘ(t, s)` of the triple `(r, t, s)`, followed by the map
-`Hₘ(t, s) ⟶ Hₘ(t, s')` induced by the identity of `t`, is the connecting morphism of the triple
-`(r, t, s')`. Both are the connecting morphism of the pair `(r, t)` followed by the map from the
-homology of `t`. -/
+/-- *Enlarging the smallest subspace of a triple.* For nested subspaces
+$`s \subseteq s' \subseteq t \subseteq r`, the connecting morphism
+$`H_n(r, t) \longrightarrow H_m(t, s)` of the triple $`(r, t, s)`, followed by the map
+$`H_m(t, s) \longrightarrow H_m(t, s')` induced by the identity of {lean}`t`, is the connecting
+morphism of the triple $`(r, t, s')`. Both are the connecting morphism of the pair $`(r, t)`
+followed by the map from the homology of {lean}`t`. -/
 @[reassoc]
 lemma singularHomologyδ_comp_singularHomologyMap_totalToOuter {X : TopCat.{w}}
     {s s' t r : Set X} (hss' : s ⊆ s') (hs't : s' ⊆ t) (htr : t ⊆ r) (n m : ℕ)
@@ -387,11 +396,11 @@ lemma singularHomologyδ_ofInclusions_congr {Y : TopCat.{w}} {s t x s' t' x' : S
   subst hs ht hx h
   rw [eqToHom_refl, eqToHom_refl, Category.id_comp]
 
-/-- **Projectivity of relative homology glues across a triple**: in degree `d`, if the
-connecting morphism `H_{d+1}(X, A) ⟶ H_d(A, B)` vanishes (for instance when `H_{d+1}(X, A) = 0`),
-both `H_d(A, B)` and `H_d(X, A)` are projective, and the cokernel of `H_d(X, B) ⟶ H_d(X, A)` has
-projective dimension at most one (for instance in a hereditary abelian category), then
-`H_d(X, B)` is projective. -/
+/-- *Projectivity of relative homology glues across a triple*: in degree {lean}`d`, if the
+connecting morphism $`H_{d+1}(X, A) \longrightarrow H_d(A, B)` vanishes (for instance when
+$`H_{d+1}(X, A) = 0`), both $`H_d(A, B)` and $`H_d(X, A)` are projective, and the cokernel of
+$`H_d(X, B) \longrightarrow H_d(X, A)` has projective dimension at most one (for instance in a
+hereditary abelian category), then $`H_d(X, B)` is projective. -/
 theorem projective_singularHomology_totalPair (d : ℕ)
     [HasProjectiveDimensionLE (cokernel (TopPair.singularHomologyMap (totalToOuter.app T) R d)) 1]
     (hδ : T.singularHomologyδ R (d + 1) d rfl = 0)
@@ -409,9 +418,9 @@ theorem projective_singularHomology_totalPair (d : ℕ)
   exact Quiver.Hom.projective_of_projective_kernel_of_hasProjectiveDimensionLE_one
     (TopPair.singularHomologyMap (totalToOuter.app T) R d)
 
-/-- **Splitting the homology sequence of a triple.** In a triple `T = (X, A, B)`, if morphisms
-into `Hₙ(X, B)` and `Hₙ₊₁(X, B)` compose with `H_*(X, B) ⟶ H_*(X, A)` to isomorphisms, then
-`B₀ ⊞ Hₙ(A, B) ⟶ Hₙ(X, B)` is an isomorphism. -/
+/-- *Splitting the homology sequence of a triple.* In a triple $`T = (X, A, B)`, if morphisms into
+$`H_n(X, B)` and $`H_{n+1}(X, B)` compose with $`H_*(X, B) \longrightarrow H_*(X, A)` to
+isomorphisms, then $`B_0 \oplus H_n(A, B) \longrightarrow H_n(X, B)` is an isomorphism. -/
 theorem isIso_biprod_desc_singularHomology (n : ℕ) {B₀ B₁ : A}
     (s₀ : B₀ ⟶ (totalPair.obj T).singularHomology R n)
     (s₁ : B₁ ⟶ (totalPair.obj T).singularHomology R (n + 1))

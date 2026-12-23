@@ -16,58 +16,70 @@ import TauCeti.Topology.Covering.Clopen
 import TauCeti.Topology.Covering.Factorization
 import TauCeti.Topology.Covering.Quotient
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected covers of a lattice quotient are quotients by sublattices
 
-Let `L` be a discrete additive subgroup of a simply connected, locally path-connected topological
-additive commutative group `E`. This file shows that every connected covering space of the
-quotient of `E` by the translations of `L` is, up to isomorphism over it, the quotient `E ⧸ Λ` by
-a subgroup `Λ ≤ L`. For instance, when `L` is a full lattice in a finite-dimensional complex vector
-space `E`, such as a lattice in `ℂ`, the quotient is a complex torus. A connected cover with
-finitely many sheets then corresponds to a subgroup `Λ` of finite index in `L`, which is again a
-full lattice, so the cover is again a complex torus. A cover with infinitely many sheets need not
-be a torus: for a lattice in `ℂ` it can be `ℂ` itself or a cylinder `ℂ ⧸ ℤ γ`.
+Let $`L` be a discrete additive subgroup of a simply connected, locally path-connected topological
+additive commutative group $`E`. This file shows that every connected covering space of the quotient
+of $`E` by the translations of $`L` is, up to isomorphism over it, the quotient $`E / \Lambda` by a
+subgroup $`\Lambda \le L`. For instance, when $`L` is a full lattice in a finite-dimensional complex
+vector space $`E`, such as a lattice in $`\mathbb{C}`, the quotient is a complex torus. A connected
+cover with finitely many sheets then corresponds to a subgroup $`\Lambda` of finite index in $`L`,
+which is again a full lattice, so the cover is again a complex torus. A cover with infinitely many
+sheets need not be a torus: for a lattice in $`\mathbb{C}` it can be $`\mathbb{C}` itself or a
+cylinder $`\mathbb{C} / \mathbb{Z} \gamma`.
 
-The quotient is given as a quotient covering map `q : E → B` for the translation action of `L`
-(`IsAddQuotientCoveringMap q L`), so the statements apply both to the quotient group `E ⧸ L`
-(`AddSubgroup.isAddQuotientCoveringMap_of_comm`) and to the orbit space
-`AddAction.orbitRel.Quotient L E` (`AddSubgroup.isAddQuotientCoveringMap_quotientMk`).
+The quotient is given as a quotient covering map $`q : E \to B` for the translation action of $`L`
+({name}`IsAddQuotientCoveringMap` for $`q` and $`L`), so the statements apply both to the quotient
+group $`E / L` ({name}`AddSubgroup.isAddQuotientCoveringMap_of_comm`) and to the orbit space
+{name}`AddAction.orbitRel.Quotient` of $`L` acting on $`E`
+({name}`AddSubgroup.isAddQuotientCoveringMap_quotientMk`).
 
-**The proof.** Let `p : X → B` be a covering map with `X` preconnected. Since `E` is simply
-connected and locally path connected, `q` lifts through `p` to a continuous map `ℓ : E → X`
-through any chosen point of `X` (`IsCoveringMap.existsUnique_continuousMap_lifts`). For `γ ∈ L`
-the translate `u ↦ ℓ (u + γ)` is another lift, so it equals `ℓ` as soon as it agrees with `ℓ` at
-one point, by uniqueness of lifts (`IsAddQuotientCoveringMap.apply_add_sub_eq_of_apply_eq`).
-Hence the periods of `ℓ`, its right-translation stabilizer `Λ`
-(`TauCeti.addRightTranslationStabilizer`), lie in `L`, and `ℓ z = ℓ w` exactly when `w - z ∈ Λ`.
-Since `ℓ` is a continuous map between two covering spaces of `B` with locally connected target, it
-is itself a covering map (`IsCoveringMap.of_comp_eq`), onto the preconnected space `X`
-(`IsCoveringMap.surjective`), hence a quotient map. Its fibres are the cosets of `Λ`, so it
-descends to a homeomorphism `E ⧸ Λ ≃ₜ X` (`Topology.IsQuotientMap.homeomorph`).
+*The proof.* Let $`p : X \to B` be a covering map with $`X` preconnected. Since $`E` is simply
+connected and locally path connected, $`q` lifts through $`p` to a continuous map
+$`\mathcal{l} : E \to X` through any chosen point of $`X`
+({name}`IsCoveringMap.existsUnique_continuousMap_lifts`). For $`\gamma \in L` the translate
+$`u \mapsto \mathcal{l} (u + \gamma)` is another lift, so it equals $`\mathcal{l}` as soon as it
+agrees with $`\mathcal{l}` at one point, by uniqueness of lifts
+({name}`IsAddQuotientCoveringMap.apply_add_sub_eq_of_apply_eq`). Hence the periods of
+$`\mathcal{l}`, its right-translation stabilizer $`\Lambda`
+({name}`TauCeti.addRightTranslationStabilizer`), lie in $`L`, and $`\mathcal{l} z = \mathcal{l} w`
+exactly when $`w - z \in \Lambda`. Since $`\mathcal{l}` is a continuous map between two covering
+spaces of $`B` with locally connected target, it is itself a covering map
+({name}`IsCoveringMap.of_comp_eq`), onto the preconnected space $`X`
+({name}`IsCoveringMap.surjective`), hence a quotient map. Its fibres are the cosets of $`\Lambda`,
+so it descends to a homeomorphism from $`E / \Lambda` onto $`X`
+({name}`Topology.IsQuotientMap.homeomorph`).
 
-**The number of sheets.** Over `B = E ⧸ L`, the isomorphism identifies `p` with the projection
-`E ⧸ Λ → E ⧸ L` (`AddSubgroup.quotientMapOfLE`), each of whose fibres has `[L : Λ]` points,
-counted with `Nat.card` (`AddSubgroup.card_fiber_quotientMapOfLE`). So a cover with `d ≠ 0`
-sheets is the quotient by a subgroup of index `d` in `L`. Over any quotient `B`, a single finite
-fibre of `p` already forces `Λ` to have finite index in `L`
-(`IsAddQuotientCoveringMap.relIndex_ne_zero_of_finite`): the cosets of `Λ` in `L` inject into it.
+*The number of sheets.* Over $`B = E / L`, the isomorphism identifies $`p` with the projection
+$`E / \Lambda \to E / L` ({name}`AddSubgroup.quotientMapOfLE`), each of whose fibres has
+$`[L : \Lambda]` points, counted with {name}`Nat.card`
+({name}`AddSubgroup.card_fiber_quotientMapOfLE`). So a cover with $`d \ne 0` sheets is the quotient
+by a subgroup of index $`d` in $`L`. Over any quotient $`B`, a single finite fibre of $`p` already
+forces $`\Lambda` to have finite index in $`L`
+({forward}`IsAddQuotientCoveringMap.relIndex_ne_zero_of_finite`): the cosets of $`\Lambda` in $`L`
+inject into it.
 
 ## Main results
 
-* `IsCoveringMap.exists_continuousMap_comp_eq_and_apply_eq_apply_iff`: the lift `ℓ : E → X` of
-  `q`, a covering map onto `X`, with `ℓ z = ℓ w` exactly when `w - z` lies in a subgroup
-  `Λ ≤ L`.
-* `IsCoveringMap.exists_homeomorph_apply_mk_eq`: a homeomorphism `e : E ⧸ Λ ≃ₜ X`, for some
-  `Λ ≤ L`, with `p (e z) = q z`.
-* `IsCoveringMap.exists_homeomorph_comp_eq_quotientMapOfLE`: over `E ⧸ L`, `p` is isomorphic to
-  `E ⧸ Λ → E ⧸ L`, and each of its fibres has `Λ.relIndex L` points.
-* `IsAddQuotientCoveringMap.relIndex_ne_zero_of_finite`: if one fibre of `p` is finite, the
-  periods `Λ` of the lift have finite index in `L`.
+* {forward}`IsCoveringMap.exists_continuousMap_comp_eq_and_apply_eq_apply_iff`: the lift
+  $`\mathcal{l} : E \to X` of $`q`, a covering map onto $`X`, with $`\mathcal{l} z = \mathcal{l} w`
+  exactly when $`w - z` lies in a subgroup $`\Lambda \le L`.
+* {forward}`IsCoveringMap.exists_homeomorph_apply_mk_eq`: a homeomorphism $`e : E / \Lambda \to X`,
+  for some $`\Lambda \le L`, with $`p(e(z)) = q(z)`.
+* {forward}`IsCoveringMap.exists_homeomorph_comp_eq_quotientMapOfLE`: over $`E / L`, $`p` is
+  isomorphic to $`E / \Lambda \to E / L`, and each of its fibres has {name}`AddSubgroup.relIndex`
+  (of Λ in $`L`) points.
+* {forward}`IsAddQuotientCoveringMap.relIndex_ne_zero_of_finite`: if one fibre of $`p` is finite,
+  the periods $`\Lambda` of the lift have finite index in $`L`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 1.33 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 1.33 (the
   lifting criterion), Proposition 1.34 (uniqueness of lifts) and Theorem 1.38 (classification of
   connected covers).
 -/
@@ -81,12 +93,14 @@ variable {E B X : Type*} [AddCommGroup E] [TopologicalSpace E] {L : AddSubgroup 
 
 variable [SimplyConnectedSpace E] [LocallyPathConnectedSpace E] [PreconnectedSpace X]
 
-/-- **The lift of a lattice quotient to a connected cover.** Let `L` be a subgroup of a simply
-connected, locally path-connected additive commutative group `E`, let `q : E → B` be a quotient
-covering map for the translations of `L`, and let `p : X → B` be a covering map with preconnected
-total space. For any `v : E` and any point `x₀` of `X` over `q v`, there are a subgroup `Λ ≤ L`
-and a continuous map `ℓ : E → X` lifting `q` through `p`, with `ℓ v = x₀`, such that `ℓ z = ℓ w`
-exactly when `w - z ∈ Λ`. This lift is itself a covering map, onto `X`. -/
+/-- *The lift of a lattice quotient to a connected cover.* Let {lean}`L` be a subgroup of a simply
+connected, locally path-connected additive commutative group {lean}`E`, let $`q : E \to B` be a
+quotient covering map for the translations of {lean}`L`, and let $`p : X \to B` be a covering map
+with preconnected total space. For any $`v : E` and any point {lean}`x₀` of {lean}`X` over
+{lean}`q v`, there are a subgroup $`\Lambda \le L` and a continuous map $`\mathcal{l} : E \to X`
+lifting {lean}`q` through {lean}`p`, with $`\mathcal{l} v = x_0`, such that
+$`\mathcal{l} z = \mathcal{l} w` exactly when $`w - z \in \Lambda`. This lift is itself a covering
+map, onto {lean}`X`. -/
 theorem exists_continuousMap_comp_eq_and_apply_eq_apply_iff (hq : IsAddQuotientCoveringMap q L)
     (hp : IsCoveringMap p) {v : E} {x₀ : X} (hx₀ : p x₀ = q v) :
     ∃ (Λ : AddSubgroup E) (ℓ : C(E, X)), Λ ≤ L ∧ p ∘ ℓ = q ∧ ℓ v = x₀ ∧
@@ -108,12 +122,13 @@ theorem exists_continuousMap_comp_eq_and_apply_eq_apply_iff (hq : IsAddQuotientC
   simpa using hq.apply_eq_apply_iff_sub_mem.1 <|
     (congrFun hℓ 0).symm.trans ((congrArg p h0γ).trans (congrFun hℓ γ))
 
-/-- **Connected covers of a lattice quotient.** Let `L` be a subgroup of a simply connected,
-locally path-connected additive commutative group `E`, let `q : E → B` be a quotient covering map
-for the translations of `L`, and let `p : X → B` be a covering map with preconnected total space.
-Then there are a subgroup `Λ ≤ L` and a homeomorphism `e : E ⧸ Λ ≃ₜ X` over `B`, that is with
-`p (e z) = q z` for every `z : E`. For any `v : E` and any point `x₀` of `X` over `q v`, `e` can be
-chosen to send the class of `v` to `x₀`. -/
+/-- *Connected covers of a lattice quotient.* Let {lean}`L` be a subgroup of a simply connected,
+locally path-connected additive commutative group {lean}`E`, let $`q : E \to B` be a quotient
+covering map for the translations of {lean}`L`, and let $`p : X \to B` be a covering map with
+preconnected total space. Then there are a subgroup $`\Lambda \le L` and a homeomorphism
+$`e : E / \Lambda \to X` over {lean}`B`, that is with $`p(e(z)) = q(z)` for every $`z : E`. For any
+$`v : E` and any point {lean}`x₀` of {lean}`X` over {lean}`q v`, $`e` can be chosen to send the
+class of {lean}`v` to {lean}`x₀`. -/
 theorem exists_homeomorph_apply_mk_eq (hq : IsAddQuotientCoveringMap q L) (hp : IsCoveringMap p)
     {v : E} {x₀ : X} (hx₀ : p x₀ = q v) :
     ∃ (Λ : AddSubgroup E) (_ : Λ ≤ L) (e : E ⧸ Λ ≃ₜ X), (∀ z : E, p (e z) = q z) ∧ e v = x₀ := by
@@ -133,13 +148,14 @@ theorem exists_homeomorph_apply_mk_eq (hq : IsAddQuotientCoveringMap q L) (hp : 
 
 variable [IsTopologicalAddGroup E]
 
-/-- **Connected covers of a quotient group by a lattice.** Let `L` be a discrete subgroup of a
-simply connected, locally path-connected topological additive commutative group `E`, and let
-`p : X → E ⧸ L` be a covering map with preconnected total space. Then there are a subgroup
-`Λ ≤ L` and a homeomorphism `e : E ⧸ Λ ≃ₜ X` with `p ∘ e` the projection `E ⧸ Λ → E ⧸ L`, sending
-the class of a chosen `v : E` to a chosen point `x₀` over the class of `v`. Every fibre of `p` has
-`Λ.relIndex L` points, counted with `Nat.card`: a cover with `d ≠ 0` sheets is the quotient by a
-subgroup of index `d` in `L`. -/
+/-- *Connected covers of a quotient group by a lattice.* Let {lean}`L` be a discrete subgroup of a
+simply connected, locally path-connected topological additive commutative group {lean}`E`, and let
+$`p : X \to E / L` be a covering map with preconnected total space. Then there are a subgroup
+$`\Lambda \le L` and a homeomorphism $`e : E / \Lambda \to X` with $`p \circ e` the projection
+$`E / \Lambda \to E / L`, sending the class of a chosen $`v : E` to a chosen point {lean}`x₀` over
+the class of {lean}`v`. Every fibre of {lean}`p` has {name}`AddSubgroup.relIndex` (of Λ in $`L`)
+points, counted with {name}`Nat.card`: a cover with $`d \ne 0` sheets is the quotient by a subgroup
+of index $`d` in {lean}`L`. -/
 theorem exists_homeomorph_comp_eq_quotientMapOfLE [DiscreteTopology L] {p : X → E ⧸ L}
     (hp : IsCoveringMap p) {v : E} {x₀ : X} (hx₀ : p x₀ = v) :
     ∃ (Λ : AddSubgroup E) (hΛ : Λ ≤ L) (e : E ⧸ Λ ≃ₜ X),
@@ -162,12 +178,13 @@ namespace IsAddQuotientCoveringMap
 variable {E B X : Type*} [AddCommGroup E] [TopologicalSpace E] {L Λ : AddSubgroup E}
   [TopologicalSpace B] {q : E → B} {p : X → B}
 
-/-- **A cover with a finite fibre has finite index.** Let `q : E → B` be a quotient covering map
-for the translations of `L`, and let `ℓ : E → X` lift `q` through `p : X → B`, with `ℓ z = ℓ w`
-exactly when `w - z ∈ Λ`, as for the lift of
-`IsCoveringMap.exists_continuousMap_comp_eq_and_apply_eq_apply_iff`. If one fibre of `p` is
-finite, then `Λ` has finite index in `L`: `γ ↦ ℓ (v + γ)` maps the cosets of `Λ` in `L`
-injectively into the fibre over `q v`. -/
+/-- *A cover with a finite fibre has finite index.* Let $`q : E \to B` be a quotient covering map
+for the translations of {lean}`L`, and let $`\mathcal{l} : E \to X` lift {lean}`q` through
+$`p : X \to B`, with $`\mathcal{l} z = \mathcal{l} w` exactly when $`w - z \in \Lambda`, as for the
+lift of {name}`IsCoveringMap.exists_continuousMap_comp_eq_and_apply_eq_apply_iff`. If one fibre of
+{lean}`p` is finite, then {lean}`Λ` has finite index in {lean}`L`:
+$`\gamma \mapsto \mathcal{l} (v + \gamma)` maps the cosets of {lean}`Λ` in {lean}`L` injectively
+into the fibre over {lean}`q v`. -/
 theorem relIndex_ne_zero_of_finite (hq : IsAddQuotientCoveringMap q L) {ℓ : E → X}
     (hℓ : p ∘ ℓ = q) (hΛ : ∀ z w, ℓ z = ℓ w ↔ w - z ∈ Λ) {v : E}
     (hfin : (p ⁻¹' {q v}).Finite) : Λ.relIndex L ≠ 0 := by

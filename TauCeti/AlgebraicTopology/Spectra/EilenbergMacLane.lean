@@ -8,95 +8,133 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.ReducedFree
 public import TauCeti.AlgebraicTopology.Spectra.SymmetricSpectrum
 public import TauCeti.CategoryTheory.Monoidal.Mod.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Eilenberg–MacLane symmetric spectra `HR` and `HM`
+# The Eilenberg–MacLane symmetric spectra $`HR` and $`HM`
 
-For a commutative ring `R`, the Eilenberg–MacLane symmetric spectrum `HR` has as `n`-th level the
-reduced free module `R~[Sⁿ]` on the simplicial sphere `Sⁿ = (S¹)^∧n`, with `Σ_n` permuting the
-sphere coordinates. It is the composite of the sphere symmetric sequence `n ↦ Sⁿ` with the lax
-braided functor `R~[-]`, so it is a commutative monoid for the Day convolution product
-(`SymmetricSequence.eilenbergMacLane R`): its multiplication
-`R~[S^p] ∧ R~[S^q] ⟶ R~[S^(p+q)]` is the bilinear extension of the concatenation of sphere
-coordinates, `[x] ∧ [y] ↦ [x ∧ y]`, and its unit is the generator of the non-basepoint simplex
-of `S⁰`.
+For a commutative ring $`R`, the Eilenberg–MacLane symmetric spectrum $`HR` has as $`n`-th level the
+reduced free module $`\tilde{R}[S^n]` on the simplicial sphere $`S^n = (S^1)^{\land n}`, with
+$`\Sigma_n` permuting the sphere coordinates. It is the composite of the sphere symmetric sequence
+$`n \mapsto S^n` with the lax braided functor $`\tilde{R}[-]`, so it is a commutative monoid for the
+Day convolution product
+({forward (full := TauCeti.SymmetricSequence.eilenbergMacLane)}`SymmetricSequence.eilenbergMacLane`
+applied to $`R`): its multiplication
+$`\tilde{R}[S^p] \land \tilde{R}[S^q] \longrightarrow \tilde{R}[S^{p+q}]` is the bilinear extension
+of the concatenation of sphere coordinates, $`[x] \land [y] \mapsto [x \land y]`, and its unit is
+the generator of the non-basepoint simplex of $`S^0`.
 
-Sending each simplex of `Sⁿ` to its generator is a morphism of commutative monoids from the sphere
-symmetric sequence to `HR` (`SymmetricSequence.sphereToEilenbergMacLane R`). Restricting scalars
-along it makes `HR` a symmetric spectrum (`SymmetricSpectrum.eilenbergMacLane R`). Its structure
-maps `S^p ∧ R~[S^q] ⟶ R~[S^(p+q)]` send `x ∧ Σ aᵢ yᵢ` to `Σ aᵢ (x ∧ yᵢ)`
-(`SymmetricSpectrum.eilenbergMacLane_dayStructureMap_app_smashMk`). The multiplication of `HR`
-descends to the smash product over the sphere, making `HR` a commutative ring spectrum, a
-commutative monoid object of symmetric spectra (`Mod.monObjComapRegular`,
-`Mod.isCommMonObjComapRegular`). A ring homomorphism `φ : R →+* S` induces a morphism of
-commutative monoids `SymmetricSequence.eilenbergMacLaneMap φ` compatible with the sphere unit, and
-hence a morphism of commutative ring spectra `SymmetricSpectrum.eilenbergMacLaneMap φ : HR ⟶ HS`.
+Sending each simplex of $`S^n` to its generator is a morphism of commutative monoids from the sphere
+symmetric sequence to $`HR`
+({forward (full := TauCeti.SymmetricSequence.sphereToEilenbergMacLane)}`SymmetricSequence.sphereToEilenbergMacLane`
+applied to $`R`). Restricting scalars along it makes $`HR` a symmetric spectrum
+({forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLane)}`SymmetricSpectrum.eilenbergMacLane`
+applied to $`R`). Its structure maps $`S^p \land \tilde{R}[S^q] \longrightarrow \tilde{R}[S^{p+q}]`
+send $`x \land \Sigma a_i y_i` to $`\Sigma a_i (x \land y_i)`
+({forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLane_dayStructureMap_app_smashMk)}`SymmetricSpectrum.eilenbergMacLane_dayStructureMap_app_smashMk`).
+The multiplication of $`HR` descends to the smash product over the sphere, making $`HR` a
+commutative ring spectrum, a commutative monoid object of symmetric spectra
+({name (full := CategoryTheory.Mod.monObjComapRegular)}`Mod.monObjComapRegular`,
+{name (full := CategoryTheory.Mod.isCommMonObjComapRegular)}`Mod.isCommMonObjComapRegular`). A ring
+homomorphism $`\varphi` from $`R` to $`S` induces a morphism of commutative monoids
+{forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneMap)}`SymmetricSequence.eilenbergMacLaneMap`
+applied to φ compatible with the sphere unit, and hence a morphism of commutative ring spectra
+{forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneMap)}`SymmetricSpectrum.eilenbergMacLaneMap`
+applied to φ, a map $`HR \longrightarrow HS`.
 
-For an `R`-module `M`, the Eilenberg–MacLane spectrum `HM` has as `n`-th level the reduced free
-module `M~[Sⁿ] = R~[Sⁿ] ⊗_R M` with coefficients in `M`, with `Σ_n` permuting the sphere
-coordinates. It is a module over the commutative monoid `HR` of symmetric sequences
-(`SymmetricSequence.eilenbergMacLaneModule R M`), with structure maps
-`R~[S^p] ∧ M~[S^q] ⟶ M~[S^(p+q)]` the bilinear extension of `[x] ∧ ([y] ⊗ m) ↦ [x ∧ y] ⊗ m`.
-A linear map `M ⟶ N` induces a morphism of `HR`-modules `HM ⟶ HN`, functorially. Restricting
-scalars along the unit `S ⟶ HR` makes `HM` a symmetric spectrum
-(`SymmetricSpectrum.eilenbergMacLaneModule R M`), functorial in `M`, with structure maps
-`S^p ∧ M~[S^q] ⟶ M~[S^(p+q)]` sending `x ∧ Σ yᵢ ⊗ mᵢ` to `Σ (x ∧ yᵢ) ⊗ mᵢ`. Because `S` is
-central in `HR`, the `HR`-action descends across the balanced smash product `HR ∧_S HM` over the
-sphere, upgrading `HM` to a module object over the ring spectrum `HR` in symmetric spectra
-(`SymmetricSpectrum.eilenbergMacLaneMod R M`, via `Mod.comapRegularMod`). For `M = R`, right
-tensoring with `R` identifies `eilenbergMacLaneMod R R` with the regular `HR`-module
-(`SymmetricSpectrum.eilenbergMacLaneModSelfIso R`), and a `φ`-semilinear map `g : M →ₛₗ[φ] N`
-induces an `HR`-module morphism into the scalar restriction of `HN` along `HR ⟶ HS`
-(`SymmetricSpectrum.eilenbergMacLaneModSemilinearMap φ g`).
+For an $`R`-module $`M`, the Eilenberg–MacLane spectrum $`HM` has as $`n`-th level the reduced free
+module $`\tilde{M}[S^n] = \tilde{R}[S^n] \otimes_R M` with coefficients in $`M`, with $`\Sigma_n`
+permuting the sphere coordinates. It is a module over the commutative monoid $`HR` of symmetric
+sequences
+({forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModule)}`SymmetricSequence.eilenbergMacLaneModule`
+applied to $`R` and $`M`), with structure maps
+$`\tilde{R}[S^p] \land \tilde{M}[S^q] \longrightarrow \tilde{M}[S^{p+q}]` the bilinear extension of
+$`[x] \land ([y] \otimes m) \mapsto [x \land y] \otimes m`. A linear map $`M \longrightarrow N`
+induces a morphism of $`HR`-modules $`HM \longrightarrow HN`, functorially. Restricting scalars
+along the unit $`S \longrightarrow HR` makes $`HM` a symmetric spectrum
+({forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModule)}`SymmetricSpectrum.eilenbergMacLaneModule`
+applied to $`R` and $`M`), functorial in $`M`, with structure maps
+$`S^p \land \tilde{M}[S^q] \longrightarrow \tilde{M}[S^{p+q}]` sending
+$`x \land \Sigma y_i \otimes m_i` to $`\Sigma (x \land y_i) \otimes m_i`. Because $`S` is central in
+$`HR`, the $`HR`-action descends across the balanced smash product $`HR \land_S HM` over the sphere,
+upgrading $`HM` to a module object over the ring spectrum $`HR` in symmetric spectra
+({forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneMod)}`SymmetricSpectrum.eilenbergMacLaneMod`
+applied to $`R` and $`M`, via
+{name (full := CategoryTheory.Mod.comapRegularMod)}`Mod.comapRegularMod`). For $`M = R`, right
+tensoring with $`R` identifies
+{forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneMod)}`eilenbergMacLaneMod` applied to
+$`R` and $`R` with the regular $`HR`-module
+({forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModSelfIso)}`SymmetricSpectrum.eilenbergMacLaneModSelfIso`
+applied to $`R`), and a $`\varphi`-semilinear map $`g` from $`M` to $`N` induces an $`HR`-module
+morphism into the scalar restriction of $`HN` along $`HR \longrightarrow HS`
+({forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModSemilinearMap)}`SymmetricSpectrum.eilenbergMacLaneModSemilinearMap`
+applied to φ and $`g`).
 
 ## Main definitions
 
-* `SymmetricSequence.eilenbergMacLane R`: the commutative monoid `n ↦ R~[Sⁿ]` of symmetric
-  sequences, and `SymmetricSequence.eilenbergMacLaneMap φ`: the monoid morphism induced by
-  `φ : R →+* S`.
-* `SymmetricSequence.sphereToEilenbergMacLane R`: the unit morphism of monoids `S ⟶ HR`.
-* `SymmetricSpectrum.eilenbergMacLane R`: the Eilenberg–MacLane symmetric spectrum `HR`, a
-  commutative ring spectrum, and `SymmetricSpectrum.eilenbergMacLaneMap φ`: the ring spectrum map
-  `HR ⟶ HS` induced by `φ : R →+* S`.
-* `SymmetricSequence.eilenbergMacLaneModule R M`: the `HR`-module `n ↦ M~[Sⁿ]` of an `R`-module
-  `M`, `SymmetricSequence.eilenbergMacLaneModuleMap R g`, and
-  `SymmetricSequence.eilenbergMacLaneModuleSemilinearMap φ g`.
-* `SymmetricSpectrum.eilenbergMacLaneModule R M`: the Eilenberg–MacLane symmetric spectrum `HM`,
-  with semilinear coefficient change `SymmetricSpectrum.eilenbergMacLaneModuleMap g`, and
-  `SymmetricSpectrum.eilenbergMacLaneMod R M`: `HM` as a module over the ring spectrum `HR` for the
-  smash product over `S`.
-* `SymmetricSpectrum.eilenbergMacLaneModMap R g` and
-  `SymmetricSpectrum.eilenbergMacLaneModSemilinearMap φ g`: linear and semilinear coefficient
-  changes of `HR`-module spectra.
-* `SymmetricSequence.eilenbergMacLaneModuleSelfIso R` and
-  `SymmetricSpectrum.eilenbergMacLaneModSelfIso R`: the isomorphisms identifying `HM` for `M = R`
-  with the regular `HR`-module.
+* {forward (full := TauCeti.SymmetricSequence.eilenbergMacLane)}`SymmetricSequence.eilenbergMacLane`
+  applied to $`R`: the commutative monoid $`n \mapsto \tilde{R}[S^n]` of symmetric sequences, and
+  {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneMap)}`SymmetricSequence.eilenbergMacLaneMap`
+  applied to φ: the monoid morphism induced by $`\varphi` from $`R` to $`S`.
+* {forward (full := TauCeti.SymmetricSequence.sphereToEilenbergMacLane)}`SymmetricSequence.sphereToEilenbergMacLane`
+  applied to $`R`: the unit morphism of monoids $`S \longrightarrow HR`.
+* {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLane)}`SymmetricSpectrum.eilenbergMacLane`
+  applied to $`R`: the Eilenberg–MacLane symmetric spectrum $`HR`, a commutative ring spectrum, and
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneMap)}`SymmetricSpectrum.eilenbergMacLaneMap`
+  applied to φ: the ring spectrum map $`HR \longrightarrow HS` induced by $`\varphi` from $`R` to
+  $`S`.
+* {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModule)}`SymmetricSequence.eilenbergMacLaneModule`
+  applied to $`R` and $`M`: the $`HR`-module $`n \mapsto \tilde{M}[S^n]` of an $`R`-module $`M`,
+  {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModuleMap)}`SymmetricSequence.eilenbergMacLaneModuleMap`
+  applied to $`R` and $`g`, and
+  {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModuleSemilinearMap)}`SymmetricSequence.eilenbergMacLaneModuleSemilinearMap`
+  applied to $`\varphi` and $`g`.
+* {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModule)}`SymmetricSpectrum.eilenbergMacLaneModule`
+  applied to $`R` and $`M`: the Eilenberg–MacLane symmetric spectrum $`HM`, with semilinear
+  coefficient change
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModuleMap)}`SymmetricSpectrum.eilenbergMacLaneModuleMap`
+  applied to $`g`, and
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneMod)}`SymmetricSpectrum.eilenbergMacLaneMod`
+  applied to $`R` and $`M`: $`HM` as a module over the ring spectrum $`HR` for the smash
+  product over $`S`.
+* {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModMap)}`SymmetricSpectrum.eilenbergMacLaneModMap`
+  applied to $`R` and $`g`, and
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModSemilinearMap)}`SymmetricSpectrum.eilenbergMacLaneModSemilinearMap`
+  applied to $`\varphi` and $`g`: linear and semilinear coefficient changes of $`HR`-module spectra.
+* {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModuleSelfIso)}`SymmetricSequence.eilenbergMacLaneModuleSelfIso`
+  applied to $`R` and
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModSelfIso)}`SymmetricSpectrum.eilenbergMacLaneModSelfIso`
+  applied to $`R`: the isomorphisms identifying $`HM` for $`M = R` with the regular $`HR`-module.
 
 ## Main statements
 
-* `SymmetricSpectrum.eilenbergMacLane_dayStructureMap`: the structure maps of `HR` are the
-  generator map followed by the multiplication of `HR`.
-* `SymmetricSpectrum.eilenbergMacLane_dayStructureMap_app_smashMk`: the structure maps on
-  simplices.
-* `SymmetricSpectrum.tensorπ_eilenbergMacLane_mul_hom`,
-  `SymmetricSpectrum.eilenbergMacLane_one_hom`: the multiplication and unit of the ring spectrum
-  `HR`.
-* `SymmetricSpectrum.tensorπ_eilenbergMacLaneMod_smul_hom`: on representatives in `HR ⊗ HM`, the
-  `HR ∧_S HM ⟶ HM` action of `SymmetricSpectrum.eilenbergMacLaneMod R M` is the `HR`-action on
-  symmetric sequences.
-* `SymmetricSequence.eilenbergMacLaneModule_dayStructureMap_app_smashMk`,
-  `SymmetricSpectrum.eilenbergMacLaneModule_dayStructureMap_app_smashMk`: the structure maps of
-  `HM`, as an `HR`-module and as a symmetric spectrum, on simplices.
-* `SymmetricSequence.eilenbergMacLaneModuleMap_id`,
-  `SymmetricSequence.eilenbergMacLaneModuleMap_comp`,
-  `SymmetricSpectrum.eilenbergMacLaneModMap_id`,
-  `SymmetricSpectrum.eilenbergMacLaneModMap_comp`: functoriality of `HM` in `M`.
+* {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLane_dayStructureMap)}`SymmetricSpectrum.eilenbergMacLane_dayStructureMap`:
+  the structure maps of $`HR` are the generator map followed by the multiplication of $`HR`.
+* {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLane_dayStructureMap_app_smashMk)}`SymmetricSpectrum.eilenbergMacLane_dayStructureMap_app_smashMk`:
+  the structure maps on simplices.
+* {forward (full := TauCeti.SymmetricSpectrum.tensorπ_eilenbergMacLane_mul_hom)}`SymmetricSpectrum.tensorπ_eilenbergMacLane_mul_hom`,
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLane_one_hom)}`SymmetricSpectrum.eilenbergMacLane_one_hom`:
+  the multiplication and unit of the ring spectrum $`HR`.
+* {forward (full := TauCeti.SymmetricSpectrum.tensorπ_eilenbergMacLaneMod_smul_hom)}`SymmetricSpectrum.tensorπ_eilenbergMacLaneMod_smul_hom`:
+  on representatives in $`HR \otimes HM`, the $`HR \land_S HM \longrightarrow HM` action of
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneMod)}`SymmetricSpectrum.eilenbergMacLaneMod`
+  applied to $`R` and $`M` is the $`HR`-action on symmetric sequences.
+* {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModule_dayStructureMap_app_smashMk)}`SymmetricSequence.eilenbergMacLaneModule_dayStructureMap_app_smashMk`,
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModule_dayStructureMap_app_smashMk)}`SymmetricSpectrum.eilenbergMacLaneModule_dayStructureMap_app_smashMk`:
+  the structure maps of $`HM`, as an $`HR`-module and as a symmetric spectrum, on simplices.
+* {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModuleMap_id)}`SymmetricSequence.eilenbergMacLaneModuleMap_id`,
+  {forward (full := TauCeti.SymmetricSequence.eilenbergMacLaneModuleMap_comp)}`SymmetricSequence.eilenbergMacLaneModuleMap_comp`,
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModMap_id)}`SymmetricSpectrum.eilenbergMacLaneModMap_id`,
+  {forward (full := TauCeti.SymmetricSpectrum.eilenbergMacLaneModMap_comp)}`SymmetricSpectrum.eilenbergMacLaneModMap_comp`:
+  functoriality of $`HM` in $`M`.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 1.
-* S. Schwede, *Symmetric spectra*, book project, Chapter I.
+* S. Schwede, _Symmetric spectra_, book project, Chapter I.
 -/
 
 public section
@@ -113,10 +151,11 @@ variable (R : Type) [CommRing R]
 
 namespace SymmetricSequence
 
-/-- The Eilenberg–MacLane symmetric sequence `n ↦ R~[Sⁿ]` of reduced free `R`-modules on the
-simplicial spheres, with `Σ_n` permuting the sphere coordinates. The bilinear extension of the
-concatenation of coordinates `[x] ∧ [y] ↦ [x ∧ y]` makes it a commutative monoid for the Day
-convolution product, through the instances `DayFunctor.monObj` and `DayFunctor.isCommMonObj`. -/
+/-- The Eilenberg–MacLane symmetric sequence $`n \mapsto \tilde{R}[S^n]` of reduced free
+{lean}`R`-modules on the simplicial spheres, with $`\Sigma_n` permuting the sphere coordinates. The
+bilinear extension of the concatenation of coordinates $`[x] \land [y] \mapsto [x \land y]` makes it
+a commutative monoid for the Day convolution product, through the instances
+{name}`DayFunctor.monObj` and {name}`DayFunctor.isCommMonObj`. -/
 -- An abbreviation, so that the instances for lax braided functors apply to it.
 abbrev eilenbergMacLane : SymmetricSequence.{0} :=
   .mk (PointedSSet.smashPowFunctor PointedSSet.circle ⋙ PointedSSet.reducedFree R)
@@ -124,9 +163,9 @@ abbrev eilenbergMacLane : SymmetricSequence.{0} :=
 /- The Eilenberg–MacLane symmetric sequence is a commutative monoid. -/
 example : IsCommMonObj (eilenbergMacLane R) := inferInstance
 
-/-- The unit morphism `S ⟶ HR` from the sphere symmetric sequence, sending each simplex of `Sⁿ` to
-its generator in `R~[Sⁿ]`. It is a morphism of monoids, through the instance
-`DayFunctor.isMonHom`. -/
+/-- The unit morphism $`S \longrightarrow HR` from the sphere symmetric sequence, sending each
+simplex of $`S^n` to its generator in $`\tilde{R}[S^n]`. It is a morphism of monoids, through the
+instance {name}`DayFunctor.isMonHom`. -/
 def sphereToEilenbergMacLane : sphere ⟶ eilenbergMacLane R :=
   .mk ((PointedSSet.smashPowFunctor PointedSSet.circle).rightUnitor.inv ≫
     Functor.whiskerLeft _ (PointedSSet.toReducedFree R))
@@ -137,7 +176,8 @@ lemma sphereToEilenbergMacLane_natTrans_app (k : FiniteBijection) :
       PointedSSet.reducedFreeι R (PointedSSet.circle.smashPow (Fin k.len)) := by
   simp [sphereToEilenbergMacLane]
 
-/-- The generator maps `Sⁿ ⟶ R~[Sⁿ]` form a monoidal natural transformation. -/
+/-- The generator maps $`S^n \longrightarrow \tilde{R}[S^n]` form a monoidal natural transformation.
+-/
 instance : NatTrans.IsMonoidal (sphereToEilenbergMacLane R).natTrans :=
   inferInstanceAs (NatTrans.IsMonoidal
     ((PointedSSet.smashPowFunctor PointedSSet.circle).rightUnitor.inv ≫
@@ -150,8 +190,8 @@ section RingMap
 
 variable {R} {S T : Type} [CommRing S] [CommRing T]
 
-/-- The morphism of commutative monoids `HR ⟶ HS` of symmetric sequences induced by a ring
-homomorphism `φ : R →+* S`, changing coefficients on every sphere level. -/
+/-- The morphism of commutative monoids $`HR \longrightarrow HS` of symmetric sequences induced by a
+ring homomorphism {lean}`φ : R →+* S`, changing coefficients on every sphere level. -/
 def eilenbergMacLaneMap (φ : R →+* S) : eilenbergMacLane R ⟶ eilenbergMacLane S :=
   .mk (Functor.whiskerLeft _ (PointedSSet.reducedFreeRingMap φ))
 
@@ -161,7 +201,7 @@ lemma eilenbergMacLaneMap_natTrans_app (φ : R →+* S) (k : FiniteBijection) :
       (PointedSSet.reducedFreeRingMap φ).app (PointedSSet.circle.smashPow (Fin k.len)) := by
   simp [eilenbergMacLaneMap]
 
-/-- Changing coefficients along `φ : R →+* S` on every sphere level is a monoidal natural
+/-- Changing coefficients along {lean}`φ : R →+* S` on every sphere level is a monoidal natural
 transformation. -/
 instance (φ : R →+* S) : NatTrans.IsMonoidal (eilenbergMacLaneMap φ).natTrans :=
   inferInstanceAs (NatTrans.IsMonoidal (Functor.whiskerLeft _ (PointedSSet.reducedFreeRingMap φ)))
@@ -182,7 +222,8 @@ lemma eilenbergMacLaneMap_comp (φ : R →+* S) (ψ : S →+* T) :
   ext k : 2
   simp [PointedSSet.reducedFreeRingMap_comp]
 
-/-- Changing coefficients along `φ : R →+* S` commutes with the sphere unit `S ⟶ HR`. -/
+/-- Changing coefficients along {lean}`φ : R →+* S` commutes with the sphere unit
+$`S \longrightarrow HR`. -/
 @[reassoc (attr := simp)]
 lemma sphereToEilenbergMacLane_comp_eilenbergMacLaneMap (φ : R →+* S) :
     sphereToEilenbergMacLane R ≫ eilenbergMacLaneMap φ = sphereToEilenbergMacLane S := by
@@ -196,10 +237,11 @@ end SymmetricSequence
 
 namespace SymmetricSpectrum
 
-/-- The Eilenberg–MacLane symmetric spectrum `HR`: the commutative monoid `n ↦ R~[Sⁿ]` of
-symmetric sequences, regarded as a module over the sphere by restricting scalars along the unit
-`S ⟶ HR`. It is a commutative ring spectrum, a commutative monoid for the smash product over the
-sphere, through the instances `Mod.monObjComapRegular` and `Mod.isCommMonObjComapRegular`. -/
+/-- The Eilenberg–MacLane symmetric spectrum $`HR`: the commutative monoid
+$`n \mapsto \tilde{R}[S^n]` of symmetric sequences, regarded as a module over the sphere by
+restricting scalars along the unit $`S \longrightarrow HR`. It is a commutative ring spectrum, a
+commutative monoid for the smash product over the sphere, through the instances
+{name}`Mod.monObjComapRegular` and {name}`Mod.isCommMonObjComapRegular`. -/
 -- An abbreviation, so that the monoid instances for `Mod.comapRegular` apply to it.
 abbrev eilenbergMacLane : SymmetricSpectrum :=
   Mod.comapRegular (SymmetricSequence.sphereToEilenbergMacLane R)
@@ -207,16 +249,17 @@ abbrev eilenbergMacLane : SymmetricSpectrum :=
 /- The Eilenberg–MacLane spectrum is a commutative ring spectrum. -/
 example : IsCommMonObj (eilenbergMacLane R) := inferInstance
 
-/-- On representatives in `HR ⊗ HR`, the multiplication `HR ∧_S HR ⟶ HR` of the ring spectrum `HR`
-is the multiplication of the symmetric sequence `n ↦ R~[Sⁿ]`. -/
+/-- On representatives in $`HR \otimes HR`, the multiplication $`HR \land_S HR \longrightarrow HR`
+of the ring spectrum $`HR` is the multiplication of the symmetric sequence
+$`n \mapsto \tilde{R}[S^n]`. -/
 lemma tensorπ_eilenbergMacLane_mul_hom :
     Mod.tensorπ _ _ ≫ (MonObj.mul : eilenbergMacLane R ⊗ eilenbergMacLane R ⟶ _).hom =
       (MonObj.mul : SymmetricSequence.eilenbergMacLane R ⊗ SymmetricSequence.eilenbergMacLane R ⟶
         _) :=
   Mod.tensorπ_comapRegular_mul_hom _
 
-/-- The unit `S ⟶ HR` of the ring spectrum `HR` is the generator map
-`SymmetricSequence.sphereToEilenbergMacLane R`. -/
+/-- The unit $`S \longrightarrow HR` of the ring spectrum $`HR` is the generator map
+{lean}`SymmetricSequence.sphereToEilenbergMacLane R`. -/
 lemma eilenbergMacLane_one_hom :
     (MonObj.one : 𝟙_ SymmetricSpectrum ⟶ eilenbergMacLane R).hom =
       SymmetricSequence.sphereToEilenbergMacLane R :=
@@ -230,15 +273,16 @@ lemma eilenbergMacLane_eq_comap : eilenbergMacLane R =
 lemma eilenbergMacLane_X : (eilenbergMacLane R).X = SymmetricSequence.eilenbergMacLane R :=
   (rfl)
 
-/-- The sphere acts on `HR` through the unit `S ⟶ HR` followed by the multiplication of `HR`. -/
+/-- The sphere acts on $`HR` through the unit $`S \longrightarrow HR` followed by the multiplication
+of $`HR`. -/
 lemma eilenbergMacLane_smul :
     ModObj.smul (M := SymmetricSequence.sphere) (X := (eilenbergMacLane R).X) =
       SymmetricSequence.sphereToEilenbergMacLane R ▷ SymmetricSequence.eilenbergMacLane R ≫
         MonObj.mul :=
   (rfl)
 
-/-- The structure maps `S^p ∧ R~[S^q] ⟶ R~[S^(p+q)]` of `HR` are the generator map on the sphere
-factor followed by the multiplication of `HR`. -/
+/-- The structure maps $`S^p \land \tilde{R}[S^q] \longrightarrow \tilde{R}[S^{p+q}]` of $`HR` are
+the generator map on the sphere factor followed by the multiplication of $`HR`. -/
 lemma eilenbergMacLane_dayStructureMap (p q : FiniteBijection) :
     (eilenbergMacLane R).dayStructureMap p q =
       PointedSSet.reducedFreeι R _ ▷ _ ≫
@@ -255,8 +299,10 @@ lemma eilenbergMacLane_dayStructureMap (p q : FiniteBijection) :
   rw [DayFunctor.η_app_comp_mul_natTrans_app,
     SymmetricSequence.sphereToEilenbergMacLane_natTrans_app]
 
-/-- The structure map `S^p ∧ R~[S^q] ⟶ R~[S^(p+q)]` of `HR` sends `x ∧ Σ aᵢ yᵢ` to
-`Σ aᵢ (x ∧ yᵢ)`, where `x ∧ yᵢ ∈ S^(p+q)` concatenates the sphere coordinates. -/
+/-- The structure map $`S^p \land \tilde{R}[S^q] \longrightarrow \tilde{R}[S^{p+q}]` of $`HR` sends
+$`x \land \Sigma a_i y_i` to $`\Sigma a_i (x \land y_i)`, where $`x \land y_i \in S^{p+q}`
+concatenates the sphere coordinates.
+-/
 @[simp]
 lemma eilenbergMacLane_dayStructureMap_app_smashMk {p q : FiniteBijection}
     {n : SimplexCategoryᵒᵖ} (x : (PointedSSet.circle.smashPow (Fin p.len)).right.obj n)
@@ -274,8 +320,8 @@ section RingMap
 
 variable {R} {S T : Type} [CommRing S] [CommRing T]
 
-/-- The morphism of commutative ring spectra `HR ⟶ HS` induced by a ring homomorphism
-`φ : R →+* S`. -/
+/-- The morphism of commutative ring spectra $`HR \longrightarrow HS` induced by a ring homomorphism
+{lean}`φ : R →+* S`. -/
 def eilenbergMacLaneMap (φ : R →+* S) : eilenbergMacLane R ⟶ eilenbergMacLane S :=
   Mod.comapRegularMap (SymmetricSequence.sphereToEilenbergMacLane R)
     (SymmetricSequence.sphereToEilenbergMacLane S) (SymmetricSequence.eilenbergMacLaneMap φ)
@@ -310,11 +356,13 @@ variable (M : Type) [AddCommGroup M] [Module R M]
 
 namespace SymmetricSequence
 
-/-- The Eilenberg–MacLane symmetric sequence `n ↦ M~[Sⁿ] = R~[Sⁿ] ⊗_R M` of an `R`-module `M`,
-with `Σ_n` permuting the sphere coordinates, as a module over the commutative monoid `HR`. Its
-structure maps `R~[S^p] ∧ M~[S^q] ⟶ M~[S^(p+q)]` are the bilinear extension of
-`[x] ∧ ([y] ⊗ m) ↦ [x ∧ y] ⊗ m`, concatenating sphere coordinates
-(`SymmetricSequence.eilenbergMacLaneModule_dayStructureMap_app_smashMk`). -/
+/-- The Eilenberg–MacLane symmetric sequence
+$`n \mapsto \tilde{M}[S^n] = \tilde{R}[S^n] \otimes_R M` of an {lean}`R`-module {lean}`M`, with
+$`\Sigma_n` permuting the sphere coordinates, as a module over the commutative monoid $`HR`. Its
+structure maps $`\tilde{R}[S^p] \land \tilde{M}[S^q] \longrightarrow \tilde{M}[S^{p+q}]` are the
+bilinear extension of $`[x] \land ([y] \otimes m) \mapsto [x \land y] \otimes m`, concatenating
+sphere coordinates
+({forward}`SymmetricSequence.eilenbergMacLaneModule_dayStructureMap_app_smashMk`). -/
 -- An abbreviation, so that the levels of `HM` are the reduced free modules `M~[Sⁿ]`.
 abbrev eilenbergMacLaneModule : Mod SymmetricSequence.{0} (eilenbergMacLane R) :=
   Mod.dayMk (.mk (PointedSSet.smashPowFunctor PointedSSet.circle ⋙
@@ -322,16 +370,18 @@ abbrev eilenbergMacLaneModule : Mod SymmetricSequence.{0} (eilenbergMacLane R) :
     (PointedSSet.reducedFreeTensorCompAct R M _)
     (PointedSSet.reducedFreeTensorCompAct_unit _) (PointedSSet.reducedFreeTensorCompAct_assoc _)
 
-/-- The structure maps `R~[S^p] ∧ M~[S^q] ⟶ M~[S^(p+q)]` of the `HR`-module `HM` are the action
-of reduced free `R`-modules followed by the concatenation of sphere coordinates. -/
+/-- The structure maps $`\tilde{R}[S^p] \land \tilde{M}[S^q] \longrightarrow \tilde{M}[S^{p+q}]` of
+the $`HR`-module $`HM` are the action of reduced free {lean}`R`-modules followed by the
+concatenation of sphere coordinates. -/
 lemma eilenbergMacLaneModule_dayStructureMap (p q : FiniteBijection) :
     (eilenbergMacLaneModule R M).dayStructureMap p q =
       PointedSSet.reducedFreeTensorAct R M _ _ ≫ (PointedSSet.reducedFreeTensor R M).map
         (Functor.LaxMonoidal.μ (PointedSSet.smashPowFunctor PointedSSet.circle) p q) :=
   (Mod.dayStructureMap_dayMk _ _ _ _ p q).trans (PointedSSet.reducedFreeTensorCompAct_app _ p q)
 
-/-- The structure map `R~[S^p] ∧ M~[S^q] ⟶ M~[S^(p+q)]` of `HM` sends `v ∧ Σ yᵢ ⊗ mᵢ` to
-`Σ (v ∧ yᵢ) ⊗ mᵢ`, where `x ∧ y ∈ S^(p+q)` concatenates the sphere coordinates. -/
+/-- The structure map $`\tilde{R}[S^p] \land \tilde{M}[S^q] \longrightarrow \tilde{M}[S^{p+q}]` of
+$`HM` sends $`v \land \Sigma y_i \otimes m_i` to $`\Sigma (v \land y_i) \otimes m_i`, where
+$`x \land y \in S^{p+q}` concatenates the sphere coordinates. -/
 lemma eilenbergMacLaneModule_dayStructureMap_app_smashMk {p q : FiniteBijection}
     {n : SimplexCategoryᵒᵖ} (v : ((PointedSSet.reducedFree R).obj
       (PointedSSet.circle.smashPow (Fin p.len))).right.obj n)
@@ -345,8 +395,8 @@ lemma eilenbergMacLaneModule_dayStructureMap_app_smashMk {p q : FiniteBijection}
 
 variable {M} {N P : Type} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
 
-/-- The morphism of `HR`-modules `HM ⟶ HN` induced by a linear map `g : M →ₗ[R] N`, applying `g`
-to the coefficients in every level. -/
+/-- The morphism of $`HR`-modules $`HM \longrightarrow HN` induced by a linear map
+{lean}`g : M →ₗ[R] N`, applying {lean}`g` to the coefficients in every level. -/
 def eilenbergMacLaneModuleMap (g : M →ₗ[R] N) :
     eilenbergMacLaneModule R M ⟶ eilenbergMacLaneModule R N :=
   Mod.dayHomMk (.mk (Functor.whiskerLeft _ (PointedSSet.reducedFreeTensorMap g))) fun p q ↦ by
@@ -382,9 +432,10 @@ variable {R} {S T : Type} [CommRing S] [CommRing T]
   {Q : Type} [AddCommGroup Q] [Module S Q]
   {W : Type} [AddCommGroup W] [Module T W]
 
-/-- A ring homomorphism `φ : R →+* S` and a `φ`-semilinear map `g : M →ₛₗ[φ] Q` induce a morphism
-of `HR`-modules `HM ⟶ (Mod.comap (eilenbergMacLaneMap φ)).obj HQ`, changing rings and coefficients
-on every sphere level. -/
+/-- A ring homomorphism {lean}`φ : R →+* S` and a {lean}`φ`-semilinear map {lean}`g : M →ₛₗ[φ] Q`
+induce a morphism of $`HR`-modules $`HM \longrightarrow` the restriction of scalars of $`HQ` along
+{name}`eilenbergMacLaneMap` applied to φ, via {name}`Mod.comap`, changing rings and coefficients on
+every sphere level. -/
 def eilenbergMacLaneModuleSemilinearMap (φ : R →+* S) (g : M →ₛₗ[φ] Q) :
     eilenbergMacLaneModule R M ⟶
       (Mod.comap (eilenbergMacLaneMap φ)).obj (eilenbergMacLaneModule S Q) :=
@@ -422,9 +473,10 @@ end SemilinearMap
 
 section SelfIso
 
-/-- For a commutative ring `R`, `eilenbergMacLaneModule R R` is isomorphic as an `HR`-module of
-symmetric sequences to the regular `HR`-module `Mod.regular (eilenbergMacLane R)`, via
-`reducedFreeTensorSelfIso R` on every sphere level. -/
+/-- For a commutative ring {lean}`R`, {lean}`eilenbergMacLaneModule R R` is isomorphic as an
+$`HR`-module of symmetric sequences to the regular $`HR`-module
+{lean}`Mod.regular (eilenbergMacLane R)`, via $`\operatorname{reducedFreeTensorSelfIso}(R)` on every
+sphere level. -/
 def eilenbergMacLaneModuleSelfIso :
     eilenbergMacLaneModule R R ≅ Mod.regular (eilenbergMacLane R) :=
   Mod.mkIso
@@ -452,8 +504,8 @@ lemma eilenbergMacLaneModuleSelfIso_inv_hom_natTrans_app (k : FiniteBijection) :
   simp [eilenbergMacLaneModuleSelfIso, DayFunctor.equiv, Mod.regular]
 
 variable {R} in
-/-- Under `eilenbergMacLaneModuleSelfIso`, the semilinear map induced by `φ : R →+* S` agrees with
-the monoid map `eilenbergMacLaneMap φ`. -/
+/-- Under {name}`eilenbergMacLaneModuleSelfIso`, the semilinear map induced by {lean}`φ : R →+* S`
+agrees with the monoid map {lean}`eilenbergMacLaneMap φ`. -/
 @[reassoc]
 lemma
   eilenbergMacLaneModuleSemilinearMap_toSemilinearMap_hom_comp_eilenbergMacLaneModuleSelfIso_hom_hom
@@ -471,9 +523,9 @@ end SymmetricSequence
 
 namespace SymmetricSpectrum
 
-/-- The Eilenberg–MacLane symmetric spectrum `HM` of an `R`-module `M`: the `HR`-module
-`n ↦ M~[Sⁿ]` of symmetric sequences, regarded as a symmetric spectrum by restricting scalars along
-the unit `S ⟶ HR`. -/
+/-- The Eilenberg–MacLane symmetric spectrum $`HM` of an {lean}`R`-module {lean}`M`: the
+$`HR`-module $`n \mapsto \tilde{M}[S^n]` of symmetric sequences, regarded as a symmetric spectrum by
+restricting scalars along the unit $`S \longrightarrow HR`. -/
 -- Written as a structure with an explicit underlying object, exposed and implicitly reducible, so
 -- that its levels are those of the symmetric sequence `n ↦ M~[Sⁿ]`.
 @[expose, implicit_reducible]
@@ -483,15 +535,16 @@ def eilenbergMacLaneModule : SymmetricSpectrum :=
     (SymmetricSequence.eilenbergMacLaneModule R M).X
   ⟨(SymmetricSequence.eilenbergMacLaneModule R M).X⟩
 
-/-- `HM` is the restriction of scalars of the `HR`-module `n ↦ M~[Sⁿ]` along the unit `S ⟶ HR`. -/
+/-- $`HM` is the restriction of scalars of the $`HR`-module $`n \mapsto \tilde{M}[S^n]` along the
+unit $`S \longrightarrow HR`. -/
 lemma eilenbergMacLaneModule_eq : eilenbergMacLaneModule R M =
     (Mod.comap (SymmetricSequence.sphereToEilenbergMacLane R)).obj
       (SymmetricSequence.eilenbergMacLaneModule R M) :=
   (rfl)
 
-/-- The structure maps `S^p ∧ M~[S^q] ⟶ M~[S^(p+q)]` of `HM` are the generator map on the sphere
-factor followed by the action of reduced free `R`-modules and the concatenation of sphere
-coordinates. -/
+/-- The structure maps $`S^p \land \tilde{M}[S^q] \longrightarrow \tilde{M}[S^{p+q}]` of $`HM` are
+the generator map on the sphere factor followed by the action of reduced free {lean}`R`-modules and
+the concatenation of sphere coordinates. -/
 lemma eilenbergMacLaneModule_dayStructureMap (p q : FiniteBijection) :
     (eilenbergMacLaneModule R M).dayStructureMap p q =
       PointedSSet.reducedFreeι R ((PointedSSet.smashPowFunctor PointedSSet.circle).obj p) ▷
@@ -505,8 +558,9 @@ lemma eilenbergMacLaneModule_dayStructureMap (p q : FiniteBijection) :
   -- The two sides differ only in how the levels of the spheres and of `M~[S^q]` are written.
   rfl
 
-/-- The structure map `S^p ∧ M~[S^q] ⟶ M~[S^(p+q)]` of `HM` sends `x ∧ Σ yᵢ ⊗ mᵢ` to
-`Σ (x ∧ yᵢ) ⊗ mᵢ`, where `x ∧ yᵢ ∈ S^(p+q)` concatenates the sphere coordinates. -/
+/-- The structure map $`S^p \land \tilde{M}[S^q] \longrightarrow \tilde{M}[S^{p+q}]` of $`HM` sends
+$`x \land \Sigma y_i \otimes m_i` to $`\Sigma (x \land y_i) \otimes m_i`, where
+$`x \land y_i \in S^{p+q}` concatenates the sphere coordinates. -/
 @[simp]
 lemma eilenbergMacLaneModule_dayStructureMap_app_smashMk {p q : FiniteBijection}
     {n : SimplexCategoryᵒᵖ} (x : (PointedSSet.circle.smashPow (Fin p.len)).right.obj n)
@@ -520,10 +574,10 @@ lemma eilenbergMacLaneModule_dayStructureMap_app_smashMk {p q : FiniteBijection}
     PointedSSet.reducedFreeι_whiskerRight_comp_reducedFreeTensorCompAct_app_app_smashMk
       (PointedSSet.smashPowFunctor PointedSSet.circle) p q]
 
-/-- The Eilenberg–MacLane spectrum `HM` as a module object over the commutative ring spectrum `HR`
-for the smash product over the sphere, obtained by descending the `HR`-action on symmetric
-sequences via `Mod.comapRegularMod`. Its underlying symmetric spectrum is definitionally
-`eilenbergMacLaneModule R M`. -/
+/-- The Eilenberg–MacLane spectrum $`HM` as a module object over the commutative ring spectrum $`HR`
+for the smash product over the sphere, obtained by descending the $`HR`-action on symmetric
+sequences via {name}`Mod.comapRegularMod`. Its underlying symmetric spectrum is definitionally
+{lean}`eilenbergMacLaneModule R M`. -/
 @[expose]
 def eilenbergMacLaneMod : Mod SymmetricSpectrum (eilenbergMacLane R) :=
   (Mod.comapRegularMod (SymmetricSequence.sphereToEilenbergMacLane R)).obj
@@ -534,8 +588,8 @@ lemma eilenbergMacLaneMod_X :
     (eilenbergMacLaneMod R M).X = eilenbergMacLaneModule R M :=
   (rfl)
 
-/-- On representatives in `HR ⊗ HM`, the `HR ∧_S HM ⟶ HM` action of `eilenbergMacLaneMod R M` is
-the `HR`-action on symmetric sequences. -/
+/-- On representatives in $`HR \otimes HM`, the $`HR \land_S HM \longrightarrow HM` action of
+{lean}`eilenbergMacLaneMod R M` is the $`HR`-action on symmetric sequences. -/
 @[reassoc (attr := simp)]
 lemma tensorπ_eilenbergMacLaneMod_smul_hom :
     Mod.tensorπ (eilenbergMacLane R) (eilenbergMacLaneMod R M).X ≫
@@ -549,8 +603,9 @@ variable {R M} {S T : Type} [CommRing S] [CommRing T]
   {Q : Type} [AddCommGroup Q] [Module S Q]
   {W : Type} [AddCommGroup W] [Module T W]
 
-/-- A ring homomorphism `φ : R →+* S` and a `φ`-semilinear map `g : M →ₛₗ[φ] Q` induce a morphism
-of `HR`-module spectra `HM ⟶ (Mod.comap (eilenbergMacLaneMap φ)).obj HQ`. -/
+/-- A ring homomorphism {lean}`φ : R →+* S` and a {lean}`φ`-semilinear map {lean}`g : M →ₛₗ[φ] Q`
+induce a morphism of $`HR`-module spectra $`HM \longrightarrow` the restriction of scalars of $`HQ`
+along {name}`eilenbergMacLaneMap` applied to φ, via {name}`Mod.comap`. -/
 def eilenbergMacLaneModSemilinearMap (φ : R →+* S) (g : M →ₛₗ[φ] Q) :
     eilenbergMacLaneMod R M ⟶
       (Mod.comap (eilenbergMacLaneMap φ)).obj (eilenbergMacLaneMod S Q) :=
@@ -562,9 +617,10 @@ def eilenbergMacLaneModSemilinearMap (φ : R →+* S) (g : M →ₛₗ[φ] Q) :
       (SymmetricSequence.sphereToEilenbergMacLane_comp_eilenbergMacLaneMap φ)).hom.app
       (SymmetricSequence.eilenbergMacLaneModule S Q)
 
-/-- The map of symmetric spectra `HM ⟶ HQ` induced by a `φ`-semilinear map `g : M →ₛₗ[φ] Q`: the
-map underlying `eilenbergMacLaneModSemilinearMap φ g`. For `φ = RingHom.id R` this is the change
-of coefficients along an `R`-linear map `M →ₗ[R] N`. -/
+/-- The map of symmetric spectra $`HM \longrightarrow HQ` induced by a {lean}`φ`-semilinear map
+{lean}`g : M →ₛₗ[φ] Q`: the map underlying {lean}`eilenbergMacLaneModSemilinearMap φ g`. For
+$`\varphi` equal to {lean}`RingHom.id R` this is the change of coefficients along an
+{lean}`R`-linear map from $`M` to $`N`. -/
 def eilenbergMacLaneModuleMap {φ : R →+* S} (g : M →ₛₗ[φ] Q) :
     eilenbergMacLaneModule R M ⟶ eilenbergMacLaneModule S Q :=
   (eilenbergMacLaneModSemilinearMap φ g).hom
@@ -603,7 +659,8 @@ end Map
 
 variable {M} {N P : Type} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
 
-/-- The morphism of `HR`-module spectra `HM ⟶ HN` induced by an `R`-linear map `g : M →ₗ[R] N`. -/
+/-- The morphism of $`HR`-module spectra $`HM \longrightarrow HN` induced by an {lean}`R`-linear map
+{lean}`g : M →ₗ[R] N`. -/
 def eilenbergMacLaneModMap (g : M →ₗ[R] N) :
     eilenbergMacLaneMod R M ⟶ eilenbergMacLaneMod R N :=
   (Mod.comapRegularMod (SymmetricSequence.sphereToEilenbergMacLane R)).map
@@ -634,16 +691,18 @@ lemma eilenbergMacLaneModMap_comp (g : M →ₗ[R] N) (h : N →ₗ[R] P) :
 
 section SelfIso
 
-/-- As an `HR`-module spectrum, `eilenbergMacLaneMod R R` is isomorphic to the regular `HR`-module
-`Mod.regular (eilenbergMacLane R)`, via `reducedFreeTensorSelfIso R` on every sphere level. -/
+/-- As an $`HR`-module spectrum, {lean}`eilenbergMacLaneMod R R` is isomorphic to the regular
+$`HR`-module {lean}`Mod.regular (eilenbergMacLane R)`, via
+$`\operatorname{reducedFreeTensorSelfIso}(R)` on every sphere level. -/
 def eilenbergMacLaneModSelfIso :
     eilenbergMacLaneMod R R ≅ Mod.regular (eilenbergMacLane R) :=
   (Mod.comapRegularMod (SymmetricSequence.sphereToEilenbergMacLane R)).mapIso
     (SymmetricSequence.eilenbergMacLaneModuleSelfIso R) ≪≫
     Mod.comapRegularModRegularIso (SymmetricSequence.sphereToEilenbergMacLane R)
 
-/-- As a symmetric spectrum, `eilenbergMacLaneModule R R` is isomorphic to `eilenbergMacLane R`,
-via `reducedFreeTensorSelfIso R` on every sphere level. -/
+/-- As a symmetric spectrum, {lean}`eilenbergMacLaneModule R R` is isomorphic to
+{lean}`eilenbergMacLane R`, via $`\operatorname{reducedFreeTensorSelfIso}(R)` on every sphere level.
+-/
 def eilenbergMacLaneModuleSelfIso :
     eilenbergMacLaneModule R R ≅ eilenbergMacLane R :=
   (Mod.forget (eilenbergMacLane R)).mapIso (eilenbergMacLaneModSelfIso R)
@@ -683,8 +742,9 @@ lemma eilenbergMacLaneModuleSelfIso_inv_hom :
   exact Category.id_comp _
 
 variable {R} in
-/-- Under `eilenbergMacLaneModuleSelfIso`, the semilinear spectrum map induced by `φ : R →+* S`
-agrees with the ring spectrum map `eilenbergMacLaneMap φ : HR ⟶ HS`. -/
+/-- Under {name}`eilenbergMacLaneModuleSelfIso`, the semilinear spectrum map induced by
+{lean}`φ : R →+* S` agrees with the ring spectrum map {lean}`eilenbergMacLaneMap φ`
+$`\colon HR \longrightarrow HS`. -/
 @[reassoc]
 lemma eilenbergMacLaneModuleMap_toSemilinearMap_comp_eilenbergMacLaneModuleSelfIso_hom
     {S : Type} [CommRing S] (φ : R →+* S) :

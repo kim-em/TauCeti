@@ -7,26 +7,28 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of covers attached to fundamental-group sets
 
-The left regular action of the fundamental group gives back the universal cover. The
-comparison sends `⟦u, g⟧` to `g⁻¹ • u`, and its inverse sends `u` to `⟦u, 1⟧`. It commutes
-with the projections to the base, so this identifies the covers, not just their total spaces.
-The fundamental group carries the discrete topology as a label set.
+The left regular action of the fundamental group gives back the universal cover. The comparison
+sends $`[u, g]` to $`g^{-1} \cdot u`, and its inverse sends $`u` to $`[u, 1]`. It commutes with the
+projections to the base, so this identifies the covers, not just their total spaces. The fundamental
+group carries the discrete topology as a label set.
 
 The balanced-product construction also applies to arbitrary actions, including an action on a
 one-point set. In that case its projection is a homeomorphism onto the base, so the construction
 recovers the trivial one-sheeted cover. This needs only that the base is path connected and
 locally path connected.
 
-The construction for the regular action uses `TauCeti.BalancedProduct.homeomorphSelf`, without
+The construction for the regular action uses {name}`TauCeti.BalancedProduct.homeomorphSelf`, without
 any freeness or covering assumption. In particular, the comparison exists for the based-path
 space even when the base does not satisfy the hypotheses for a universal covering map.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, §1.3 (coverings associated to fundamental-group actions).
+* A. Hatcher, _Algebraic Topology_, §1.3 (coverings associated to fundamental-group actions).
 -/
 
 public section
@@ -47,7 +49,7 @@ local instance : ContinuousSMul (FundamentalGroup X x₀) (UniversalCover x₀) 
   ⟨continuous_prod_of_discrete_left.mpr continuous_const_smul⟩
 
 /-- The associated cover of the left regular fundamental-group action is the universal
-cover, by sending `⟦u, g⟧` to `g⁻¹ • u`. -/
+cover, by sending $`[u, g]` to $`g^{-1} \cdot u`. -/
 def actionCoverRegularHomeomorph :
     ActionCover x₀ (FundamentalGroup X x₀) ≃ₜ UniversalCover x₀ :=
   BalancedProduct.homeomorphSelf

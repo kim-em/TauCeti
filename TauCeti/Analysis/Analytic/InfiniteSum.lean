@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Analytic.Basic
 
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normally convergent sums of power series
@@ -19,12 +22,15 @@ function has the sum of the power series as its power series on the same ball, a
 analytic at the centre. The summation index is arbitrary; in particular this applies to sums
 of monomials indexed by multi-indices, with no finite-dimensionality assumption on the domain.
 
-The main result is `TauCeti.hasFPowerSeriesOnBall_tsum`.
+The main result is {forward}`TauCeti.hasFPowerSeriesOnBall_tsum`.
 
-Adapted from Michail Karatarakis, `AnalyticTsum.lean` in
-`mkaratarakis/mathlib4`, commit `1d51891b5be7ceeca95b4583cad39e0681c5e453`,
-`Mathlib/NumberTheory/Transcendental/Baker/`. The argument interchanges the summation over the
-family with the summation over homogeneous degrees, using Mathlib's `HasSum.prod_fiberwise`.
+Adapted from Michail Karatarakis,
+[AnalyticTsum.lean](https://github.com/mkaratarakis/mathlib4/blob/1d51891b5be7ceeca95b4583cad39e0681c5e453/Mathlib/NumberTheory/Transcendental/Baker/AnalyticTsum.lean)
+in [mkaratarakis/mathlib4](https://github.com/mkaratarakis/mathlib4), commit
+1d51891b5be7ceeca95b4583cad39e0681c5e453,
+[Mathlib/NumberTheory/Transcendental/Baker/](https://github.com/mkaratarakis/mathlib4/tree/1d51891b5be7ceeca95b4583cad39e0681c5e453/Mathlib/NumberTheory/Transcendental/Baker).
+The argument interchanges the summation over the family with the summation over homogeneous degrees,
+using Mathlib's {name}`HasSum.prod_fiberwise`.
 -/
 
 public section

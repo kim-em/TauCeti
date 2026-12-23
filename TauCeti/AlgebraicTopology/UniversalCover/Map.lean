@@ -7,52 +7,61 @@ module
 
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.SubgroupQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of universal covers induced by based maps
 
-A point of the universal cover `UniversalCover x₀` of `X` is a point `x` of `X` together with a
-homotopy class of paths from `x₀` to `x`. A continuous map `f : X → Y` with `f x₀ = y₀` carries
-paths from `x₀` to paths from `y₀`, compatibly with homotopies of paths, so it induces a continuous
-map of universal covers
+A point of the universal cover {forward_lean (ns := TauCeti)}`UniversalCover x₀` of $`X` is a point
+$`x` of $`X` together with a homotopy class of paths from $`x_0` to $`x`. A continuous map
+$`f : X \to Y` with $`f x_0 = y_0` carries paths from $`x_0` to paths from $`y_0`, compatibly with
+homotopies of paths, so it induces a continuous map of universal covers
 
-`UniversalCover x₀ → UniversalCover y₀`,  `(x, [γ]) ↦ (f x, [f ∘ γ])`
+{forward_lean (ns := TauCeti)}`UniversalCover x₀ → UniversalCover y₀`,
+$`(x, [\gamma]) \mapsto (f(x), [f \circ \gamma])`
 
-(`TauCeti.UniversalCover.map`). It lies over `f` (`TauCeti.UniversalCover.proj_map`), sends the
-constant path at `x₀` to the constant path at `y₀` (`TauCeti.UniversalCover.map_mk_refl`), is
-functorial in `f` (`TauCeti.UniversalCover.map_id`, `TauCeti.UniversalCover.map_map`), and is
+({forward}`TauCeti.UniversalCover.map`). It lies over $`f`
+({forward}`TauCeti.UniversalCover.proj_map`), sends the constant path at $`x_0` to the constant path
+at $`y_0` ({forward}`TauCeti.UniversalCover.map_mk_refl`), is functorial in $`f`
+({forward}`TauCeti.UniversalCover.map_id`, {forward}`TauCeti.UniversalCover.map_map`), and is
 equivariant for the actions of the fundamental groups through the induced homomorphism
-`FundamentalGroup.mapOfEq f hf` (`TauCeti.UniversalCover.map_smul`).
+{name}`FundamentalGroup.mapOfEq` applied to $`f` and the hypothesis $`f(x_0) = y_0`
+({forward}`TauCeti.UniversalCover.map_smul`).
 
-Let `H` be a subgroup of `π₁(X, x₀)` and `H'` one of `π₁(Y, y₀)`. By equivariance, this map
-descends to the quotients `UniversalCover x₀ / H → UniversalCover y₀ / H'`, the covering spaces
-attached to `H` and `H'`, as soon as `f` carries `H` into `H'`
-(`TauCeti.UniversalCover.SubgroupQuotient.map`). A
-homeomorphism carrying `x₀` to `y₀` and `H` onto `H'` induces a homeomorphism of these covering
-spaces over it (`TauCeti.UniversalCover.SubgroupQuotient.congr`), which matches their
-distinguished points. This is the naturality of the subgroup-to-cover direction of the
-classification of covering spaces.
+Let $`H` be a subgroup of $`\pi_1(X, x_0)` and $`H'` one of $`\pi_1(Y, y_0)`. By equivariance, this
+map descends to the quotients
+{forward_lean (ns := TauCeti.UniversalCover)}`SubgroupQuotient x₀ H → SubgroupQuotient y₀ H'`,
+the covering spaces attached to $`H` and $`H'`, as soon as $`f` carries $`H` into $`H'`
+({forward}`TauCeti.UniversalCover.SubgroupQuotient.map`). A homeomorphism carrying $`x_0` to $`y_0`
+and $`H` onto $`H'` induces a homeomorphism of these covering spaces over it
+({forward}`TauCeti.UniversalCover.SubgroupQuotient.congr`), which matches their distinguished
+points. This is the naturality of the subgroup-to-cover direction of the classification of covering
+spaces.
 
 ## Main definitions
 
-* `TauCeti.UniversalCover.map`: the map of universal covers induced by a based map.
-* `TauCeti.UniversalCover.SubgroupQuotient.map`: the induced map of the quotients by subgroups of
-  the fundamental groups.
-* `TauCeti.UniversalCover.SubgroupQuotient.congr`: the homeomorphism of these quotients
+* {forward}`TauCeti.UniversalCover.map`: the map of universal covers induced by a based map.
+* {forward}`TauCeti.UniversalCover.SubgroupQuotient.map`: the induced map of the quotients by
+  subgroups of the fundamental groups.
+* {forward}`TauCeti.UniversalCover.SubgroupQuotient.congr`: the homeomorphism of these quotients
   induced by a homeomorphism matching the subgroups.
 
 ## Main results
 
-* `TauCeti.UniversalCover.proj_map`, `TauCeti.UniversalCover.subgroupQuotientProj_map`,
-  `TauCeti.UniversalCover.subgroupQuotientProj_congr`: the induced maps lie over the base
+* {forward}`TauCeti.UniversalCover.proj_map`,
+  {forward}`TauCeti.UniversalCover.subgroupQuotientProj_map`,
+  {forward}`TauCeti.UniversalCover.subgroupQuotientProj_congr`: the induced maps lie over the base
   map.
-* `TauCeti.UniversalCover.map_smul`: the induced map is equivariant along
-  `FundamentalGroup.mapOfEq f hf`.
-* `TauCeti.UniversalCover.map_id`, `TauCeti.UniversalCover.map_map`: functoriality.
+* {forward}`TauCeti.UniversalCover.map_smul`: the induced map is equivariant along
+  {name}`FundamentalGroup.mapOfEq` applied to the base map and the hypothesis $`f(x_0) = y_0`.
+* {forward}`TauCeti.UniversalCover.map_id`, {forward}`TauCeti.UniversalCover.map_map`:
+  functoriality.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.3, the construction of the covering spaces attached
+* A. Hatcher, _Algebraic Topology_, Section 1.3, the construction of the covering spaces attached
   to subgroups of the fundamental group.
 -/
 
@@ -64,9 +73,9 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
 
 namespace TauCeti.UniversalCover
 
-/-- **The map of universal covers induced by a based map** `f : X → Y` with `f x₀ = y₀`: the point
-given by the class of a path `γ` from `x₀` to `x` goes to the class of the path `f ∘ γ` from `y₀`
-to `f x`. -/
+/-- *The map of universal covers induced by a based map* $`f : X \to Y` with {lean}`f x₀ = y₀`: the
+point given by the class of a path $`\gamma` from {lean}`x₀` to $`x` goes to the class of the path
+$`f \circ \gamma` from {lean}`y₀` to $`f(x)`. -/
 def map (f : C(X, Y)) (hf : f x₀ = y₀) : C(UniversalCover x₀, UniversalCover y₀) where
   toFun e := mk (f e.proj) ((e.path.map f).cast hf.symm rfl)
   continuous_toFun := by
@@ -85,20 +94,21 @@ def map (f : C(X, Y)) (hf : f x₀ = y₀) : C(UniversalCover x₀, UniversalCov
     rw [h]
     exact (continuous_ofBasedPath y₀).comp hfβ
 
-/-- The induced map sends the class of a path from `x₀` to `x` to the class of its image under
-`f`, read as a path from `y₀`. -/
+/-- The induced map sends the class of a path from {lean}`x₀` to {lean}`x` to the class of its image
+under {lean}`f`, read as a path from {lean}`y₀`. -/
 @[simp]
 theorem map_mk (f : C(X, Y)) (hf : f x₀ = y₀) (x : X) (q : Path.Homotopic.Quotient x₀ x) :
     map f hf (mk x q) = mk (f x) ((q.map f).cast hf.symm rfl) :=
   (rfl)
 
-/-- **The induced map lies over `f`**: the endpoint of the image is the image of the endpoint. -/
+/-- *The induced map lies over {lean}`f`*: the endpoint of the image is the image of the endpoint.
+-/
 @[simp]
 theorem proj_map (f : C(X, Y)) (hf : f x₀ = y₀) (e : UniversalCover x₀) :
     (map f hf e).proj = f e.proj :=
   (rfl)
 
-/-- The induced map sends the constant path at `x₀` to the constant path at `y₀`. -/
+/-- The induced map sends the constant path at {lean}`x₀` to the constant path at {lean}`y₀`. -/
 @[simp high]
 theorem map_mk_refl (f : C(X, Y)) (hf : f x₀ = y₀) :
     map f hf (mk x₀ (Path.Homotopic.Quotient.refl x₀)) =
@@ -117,7 +127,7 @@ theorem map_id : map (ContinuousMap.id X) (rfl : ContinuousMap.id X x₀ = x₀)
   rw [map_mk, ← Path.Homotopic.Quotient.mk_map, Path.Homotopic.Quotient.cast_rfl_rfl]
   exact congrArg (mk x) (congrArg Path.Homotopic.Quotient.mk (Path.map_id p))
 
-/-- **Functoriality**: the composite of induced maps is the map induced by the composite. -/
+/-- *Functoriality*: the composite of induced maps is the map induced by the composite. -/
 @[simp]
 theorem map_map (g : C(Y, Z)) (f : C(X, Y)) (hf : f x₀ = y₀) (hg : g y₀ = z₀)
     (e : UniversalCover x₀) :
@@ -129,7 +139,8 @@ theorem map_map (g : C(Y, Z)) (f : C(X, Y)) (hf : f x₀ = y₀) (hg : g y₀ = 
   simp only [map_mk, Path.Homotopic.Quotient.cast_rfl_rfl, ← Path.Homotopic.Quotient.mk_map]
   exact congrArg (mk (g (f x))) (congrArg Path.Homotopic.Quotient.mk (Path.map_map p _ _))
 
-/-- If `g ∘ f` is the identity, then the map induced by `g` undoes the map induced by `f`. -/
+/-- If $`g \circ f` is the identity, then the map induced by {lean}`g` undoes the map induced by
+{lean}`f`. -/
 theorem map_map_of_comp_eq_id (g : C(Y, X)) (f : C(X, Y)) (hf : f x₀ = y₀) (hg : g y₀ = x₀)
     (hgf : g.comp f = ContinuousMap.id X) (e : UniversalCover x₀) :
     map g hg (map f hf e) = e := by
@@ -140,9 +151,9 @@ theorem map_map_of_comp_eq_id (g : C(Y, X)) (f : C(X, Y)) (hf : f x₀ = y₀) (
     exact DFunLike.congr_fun map_id e
   exact key _ _ hgf
 
-/-- **Equivariance**: the map induced by `f` intertwines the action of `π₁(X, x₀)` on the universal
-cover of `X` with the action of `π₁(Y, y₀)` on that of `Y`, through the homomorphism
-`FundamentalGroup.mapOfEq f hf` induced by `f`. -/
+/-- *Equivariance*: the map induced by {lean}`f` intertwines the action of $`\pi_1(X, x_0)` on the
+universal cover of {lean}`X` with the action of $`\pi_1(Y, y_0)` on that of {lean}`Y`, through the
+homomorphism {lean}`FundamentalGroup.mapOfEq f hf` induced by {lean}`f`. -/
 @[simp]
 theorem map_smul (f : C(X, Y)) (hf : f x₀ = y₀) (g : FundamentalGroup X x₀)
     (e : UniversalCover x₀) :
@@ -158,16 +169,16 @@ theorem map_smul (f : C(X, Y)) (hf : f x₀ = y₀) (g : FundamentalGroup X x₀
   simp only [Path.Homotopic.Quotient.cast_rfl_rfl, ← Path.Homotopic.Quotient.mk_map]
   exact congrArg (mk (f x)) (congrArg Path.Homotopic.Quotient.mk (Path.map_trans p q f.continuous))
 
-/-! ### Quotients by subgroups of the fundamental group -/
+/-! # Quotients by subgroups of the fundamental group -/
 
 namespace SubgroupQuotient
 
 variable {H : Subgroup (FundamentalGroup X x₀)} {H' : Subgroup (FundamentalGroup Y y₀)}
 
-/-- **The map of the covering spaces attached to subgroups**, induced by a based map
-`f : X → Y` with `f x₀ = y₀` carrying the subgroup `H` of `π₁(X, x₀)` into the subgroup `H'` of
-`π₁(Y, y₀)`: the map of universal covers induced by `f` descends to the quotients by `H` and
-`H'`. -/
+/-- *The map of the covering spaces attached to subgroups*, induced by a based map $`f : X \to Y`
+with {lean}`f x₀ = y₀` carrying the subgroup {lean}`H` of $`\pi_1(X, x_0)` into the subgroup
+{lean}`H'` of $`\pi_1(Y, y_0)`: the map of universal covers induced by {lean}`f` descends to the
+quotients by {lean}`H` and {lean}`H'`. -/
 def map (f : C(X, Y)) (hf : f x₀ = y₀) (hH : H ≤ H'.comap (FundamentalGroup.mapOfEq f hf)) :
     C(SubgroupQuotient x₀ H, SubgroupQuotient y₀ H') where
   toFun := Quotient.map' (UniversalCover.map f hf) fun _ _ h ↦ by
@@ -190,9 +201,9 @@ theorem map_basepoint (f : C(X, Y)) (hf : f x₀ = y₀)
     map f hf hH (basepoint x₀ H) = basepoint y₀ H' := by
   rw [basepoint_eq_mk, map_mk, map_mk_refl, basepoint_eq_mk]
 
-/-- **The homeomorphism of the covering spaces attached to subgroups**, induced by a homeomorphism
-`e : X ≃ₜ Y` with `e x₀ = y₀` carrying the subgroup `H` of `π₁(X, x₀)` onto the subgroup `H'` of
-`π₁(Y, y₀)`. Its inverse is induced by `e.symm`. -/
+/-- *The homeomorphism of the covering spaces attached to subgroups*, induced by a homeomorphism
+{lean}`e : X ≃ₜ Y` with {lean}`e x₀ = y₀` carrying the subgroup {lean}`H` of $`\pi_1(X, x_0)` onto
+the subgroup {lean}`H'` of $`\pi_1(Y, y_0)`. Its inverse is induced by {lean}`e.symm`. -/
 def congr (e : X ≃ₜ Y) (h : e x₀ = y₀)
     (hH : ∀ g, FundamentalGroup.mapOfEq e.toContinuousMap h g ∈ H' ↔ g ∈ H) :
     SubgroupQuotient x₀ H ≃ₜ SubgroupQuotient y₀ H' where
@@ -217,7 +228,7 @@ theorem congr_mk (e : X ≃ₜ Y) (h : e x₀ = y₀)
       Quotient.mk'' (UniversalCover.map e.toContinuousMap h u) :=
   (rfl)
 
-/-- The inverse of the homeomorphism of subgroup quotients is induced by `e.symm`. -/
+/-- The inverse of the homeomorphism of subgroup quotients is induced by {lean}`e.symm`. -/
 @[simp]
 theorem congr_symm_mk (e : X ≃ₜ Y) (h : e x₀ = y₀)
     (hH : ∀ g, FundamentalGroup.mapOfEq e.toContinuousMap h g ∈ H' ↔ g ∈ H)
@@ -234,7 +245,7 @@ theorem congr_basepoint (e : X ≃ₜ Y) (h : e x₀ = y₀)
 
 end SubgroupQuotient
 
-/-- **The induced map of subgroup quotients lies over the base map.** -/
+/-- *The induced map of subgroup quotients lies over the base map.* -/
 @[simp]
 theorem subgroupQuotientProj_map {H : Subgroup (FundamentalGroup X x₀)}
     {H' : Subgroup (FundamentalGroup Y y₀)} (f : C(X, Y)) (hf : f x₀ = y₀)
@@ -245,7 +256,7 @@ theorem subgroupQuotientProj_map {H : Subgroup (FundamentalGroup X x₀)}
   rw [← Quotient.mk''_eq_mk, SubgroupQuotient.map_mk, subgroupQuotientProj_mk,
     subgroupQuotientProj_mk, proj_map]
 
-/-- **The induced homeomorphism of subgroup quotients lies over the base homeomorphism.** -/
+/-- *The induced homeomorphism of subgroup quotients lies over the base homeomorphism.* -/
 @[simp]
 theorem subgroupQuotientProj_congr {H : Subgroup (FundamentalGroup X x₀)}
     {H' : Subgroup (FundamentalGroup Y y₀)} (e : X ≃ₜ Y) (h : e x₀ = y₀)

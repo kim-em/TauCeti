@@ -7,20 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Torus.Lattice
 public import Mathlib.Analysis.Convex.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period loops in additive quotients
 
-A period `l` of `E / L` gives a loop by projecting the segment from `b` to `b + l`.
-Its first singular homology class corresponds to `l` under the lattice equivalence, for every
-choice of `b`.
+A period $`l` of $`E / L` gives a loop by projecting the segment from $`b` to $`b + l`.
+Its first singular homology class corresponds to $`l` under the lattice equivalence, for every
+choice of $`b`.
 
 ## Main declarations
 
-* `AddSubgroup.orbitRelQuotientPeriodLoop`: the projected segment from `b` to `b + l`.
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv_periodLoop`: the lattice displacement of the
-  period loop, for any lift of its base point.
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv_symm_apply_eq_loopClass`: the inverse
+* {forward}`AddSubgroup.orbitRelQuotientPeriodLoop`: the projected segment from $`b` to $`b + l`.
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_periodLoop`: the lattice displacement of
+  the period loop, for any lift of its base point.
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_symm_apply_eq_loopClass`: the inverse
   equivalence sends a lattice period to its loop class.
 -/
 
@@ -39,7 +42,7 @@ section Segment
 
 variable [ContinuousAdd E]
 
-/-- The projection of the straight segment from `b` to `b + l` is a loop based at `[b]`. -/
+/-- The projection of the straight segment from {lean}`b` to $`b + l` is a loop based at $`[b]`. -/
 def orbitRelQuotientPeriodLoop (b : E) (l : L) :
     Path (Quotient.mk (AddAction.orbitRel L E) b) (Quotient.mk (AddAction.orbitRel L E) b) :=
   ((Path.segment b (b + (l : E))).map continuous_quotient_mk').cast rfl
@@ -56,8 +59,8 @@ end Segment
 
 variable [IsTopologicalAddGroup E] [SimplyConnectedSpace E] [DiscreteTopology L]
 
-/-- Under the lattice equivalence, the first homology class of the period loop at `[b]`
-corresponds to the period `l`. -/
+/-- Under the lattice equivalence, the first homology class of the period loop at $`[b]`
+corresponds to the period {lean}`l`. -/
 @[simp]
 theorem orbitRelQuotientFirstHomologyEquiv_periodLoop (b : E) (l : L) :
     dsimp% (L.orbitRelQuotientFirstHomologyEquiv
@@ -69,8 +72,8 @@ theorem orbitRelQuotientFirstHomologyEquiv_periodLoop (b : E) (l : L) :
     (funext fun t ↦ (L.orbitRelQuotientPeriodLoop_apply b l t).symm)]
   simp
 
-/-- The inverse lattice equivalence sends `l` to the first homology class of its period
-loop at `[b]`. -/
+/-- The inverse lattice equivalence sends {lean}`l` to the first homology class of its period
+loop at $`[b]`. -/
 theorem orbitRelQuotientFirstHomologyEquiv_symm_apply_eq_loopClass (b : E) (l : L) :
     L.orbitRelQuotientFirstHomologyEquiv.symm l =
       H₁AddEquivHomology ℤ _ (loopClass ℤ (L.orbitRelQuotientPeriodLoop b l)) :=

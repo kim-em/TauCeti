@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher homotopy groups of a torus
@@ -14,18 +17,18 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Product
 Every homotopy group of an indexed product is the indexed product of the homotopy groups of
 its factors. Since the homotopy groups of a real circle vanish in dimensions at least two, the
 same is true for any indexed product of real circles. In particular, all higher homotopy groups
-of the finite-dimensional torus `Tᵏ` vanish.
+of the finite-dimensional torus $`T^k` vanish.
 
 Together with the fundamental-group computation in
-`TauCeti.AlgebraicTopology.UniversalCover.Torus.FundamentalGroup`, this determines every
-homotopy group of `Tᵏ`.
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Torus.FundamentalGroup`, this determines
+every homotopy group of $`T^k`.
 
 ## Main declarations
 
-* `AddCircle.subsingleton_homotopyGroup_pi`: every homotopy group in dimension at
+* {forward}`AddCircle.subsingleton_homotopyGroup_pi`: every homotopy group in dimension at
   least two of an indexed product of real circles is trivial.
-* `AddCircle.homotopyGroup_pi_eq_one`,
-  `AddCircle.homotopyGroupPi_pi_eq_one`: the corresponding equality statements.
+* {forward}`AddCircle.homotopyGroup_pi_eq_one`,
+  {forward}`AddCircle.homotopyGroupPi_pi_eq_one`: the corresponding equality statements.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace AddCircle
 variable {N ι : Type*} [Nontrivial N] (p : ι → ℝ) (x : ∀ i, AddCircle (p i))
 
 /-- Every higher homotopy group of an indexed product of real circles is trivial. The index
-type `N` being nontrivial expresses that the homotopy dimension is at least two. -/
+type {lean}`N` being nontrivial expresses that the homotopy dimension is at least two. -/
 instance subsingleton_homotopyGroup_pi :
     Subsingleton (HomotopyGroup N (∀ i, AddCircle (p i)) x) :=
   inferInstance
@@ -47,7 +50,7 @@ theorem homotopyGroup_pi_eq_one [DecidableEq N]
     (a : HomotopyGroup N (∀ i, AddCircle (p i)) x) : a = 1 :=
   Subsingleton.elim _ _
 
-/-- Every element of `π_(n + 2)` of an indexed product of real circles is the identity. -/
+/-- Every element of $`\pi_{n + 2}` of an indexed product of real circles is the identity. -/
 theorem homotopyGroupPi_pi_eq_one (n : ℕ) (a : π_ (n + 2) (∀ i, AddCircle (p i)) x) : a = 1 :=
   homotopyGroup_pi_eq_one p x a
 

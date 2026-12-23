@@ -19,53 +19,59 @@ import Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial
 import Mathlib.RingTheory.Algebraic.Integral
 import TauCeti.Analysis.AbsoluteValue.Rpow
 import TauCeti.Topology.MetricSpace.Ultra.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonarchimedean absolute values
 
 Facts about nonarchimedean real absolute values. They are what is needed to describe the absolute
 values of a finite extension of number fields lying over a finite place without passing to a
-completion: such an absolute value is bounded on `ℤ`, hence nonarchimedean and bounded by `1` on
-the ring of integers, and it is a real power, with exponent the inverse of a local degree, of the
-absolute value of a finite place of the extension.
+completion: such an absolute value is bounded on $`\mathbb{Z}`, hence nonarchimedean and bounded by
+$`1` on the ring of integers, and it is a real power, with exponent the inverse of a local degree,
+of the absolute value of a finite place of the extension.
 
-* Using Mathlib's `AbsoluteValue.isNonarchimedean_iff_forall_natCast_le_one`, an absolute value
-  on a field lying over another is nonarchimedean if and only if the base absolute value is
-  (`AbsoluteValue.isNonarchimedean_of_liesOver`, `AbsoluteValue.isNonarchimedean_under_of_liesOver`,
-  `AbsoluteValue.isNonarchimedean_iff_of_liesOver`). Being bounded by `1` on the natural numbers is
-  the same as being bounded there (`AbsoluteValue.isNonarchimedean_iff_bddAbove_range_natCast`), it
-  is preserved by equivalence (`AbsoluteValue.IsEquiv.isNonarchimedean_iff`), and it holds for every
-  absolute value on a field of positive characteristic (`AbsoluteValue.isNonarchimedean_of_charP`),
-  so a field with an archimedean absolute value has characteristic zero
-  (`AbsoluteValue.charZero_of_not_isNonarchimedean`).
-* `IsNonarchimedean.isUltrametricDist_withAbs`: equipping a ring with a nonarchimedean real
-  absolute value through `WithAbs` produces an ultrametric distance, and so does its completion
-  (`IsNonarchimedean.isUltrametricDist_completion`).
-* `AbsoluteValue.apply_le_one_of_isIntegral_int`: a nonarchimedean absolute value is bounded by
-  `1` on every element integral over `ℤ`. This is the case over `ℤ` of Mathlib's
-  `IsNonarchimedean.apply_le_one_of_isIntegral`, by which a nonarchimedean absolute value on an
-  `R`-algebra bounded by `1` on the image of `R` is bounded by `1` on every element integral over
-  `R`; over `ℤ` the hypothesis on the base is automatic.
-* `AbsoluteValue.nonarchRpow`: for `t > 0`, the function `x ↦ v x ^ t` is again an absolute value
-  (an `AbsoluteValue.rpow`) when `v` is nonarchimedean, equivalent to `v`, nonarchimedean, and
-  lying over the corresponding power of the restriction of `v`. For an archimedean absolute value
-  only `t ≤ 1` works in general; the example at the end of the file checks that `|·| ^ 2` on `ℚ`
-  is not an absolute value.
-* `AbsoluteValue.isNonarchimedean_comp` and `AbsoluteValue.isNonarchimedean_comp_iff_of_surjective`:
-  the restriction of a nonarchimedean absolute value along an injective ring homomorphism is
-  nonarchimedean, and along a bijective ring homomorphism the pullback is nonarchimedean if and
-  only if the original absolute value is.
-* `AbsoluteValue.isNonarchimedean_trivial`: the trivial absolute value on any semiring without zero
-  divisors is nonarchimedean.
-* `AbsoluteValue.isNontrivial_iff_of_liesOver`: an absolute value on an algebraic field extension
-  is nontrivial if and only if its restriction to the base is. This is an application of the
-  integrality bound above.
-* `NormedField.isNonarchimedean_toAbsoluteValue`: the norm of a nonarchimedean normed field is a
-  nonarchimedean absolute value.
+* Using Mathlib's {name}`AbsoluteValue.isNonarchimedean_iff_forall_natCast_le_one`, an absolute
+  value on a field lying over another is nonarchimedean if and only if the base absolute value is
+  ({forward}`AbsoluteValue.isNonarchimedean_of_liesOver`,
+  {forward}`AbsoluteValue.isNonarchimedean_under_of_liesOver`,
+  {forward}`AbsoluteValue.isNonarchimedean_iff_of_liesOver`). Being bounded by $`1` on the natural
+  numbers is the same as being bounded there
+  ({forward}`AbsoluteValue.isNonarchimedean_iff_bddAbove_range_natCast`), it is preserved by
+  equivalence ({forward}`AbsoluteValue.IsEquiv.isNonarchimedean_iff`), and it holds for every
+  absolute value on a field of positive characteristic
+  ({forward}`AbsoluteValue.isNonarchimedean_of_charP`), so a field with an archimedean absolute
+  value has characteristic zero ({forward}`AbsoluteValue.charZero_of_not_isNonarchimedean`).
+* {forward}`IsNonarchimedean.isUltrametricDist_withAbs`: equipping a ring with a nonarchimedean real
+  absolute value through {name}`WithAbs` produces an ultrametric distance, and so does its
+  completion ({forward}`IsNonarchimedean.isUltrametricDist_completion`).
+* {forward}`AbsoluteValue.apply_le_one_of_isIntegral_int`: a nonarchimedean absolute value is
+  bounded by $`1` on every element integral over $`\mathbb{Z}`. This is the case over $`\mathbb{Z}`
+  of Mathlib's {name}`IsNonarchimedean.apply_le_one_of_isIntegral`, by which a nonarchimedean
+  absolute value on an $`R`-algebra bounded by $`1` on the image of $`R` is bounded by $`1` on every
+  element integral over $`R`; over $`\mathbb{Z}` the hypothesis on the base is automatic.
+* {forward}`AbsoluteValue.nonarchRpow`: for $`t > 0`, the function $`x \mapsto v x^t` is again an
+  absolute value (an {name}`AbsoluteValue.rpow`) when $`v` is nonarchimedean, equivalent to $`v`,
+  nonarchimedean, and lying over the corresponding power of the restriction of $`v`. For an
+  archimedean absolute value only $`t \le 1` works in general; the example at the end of the file
+  checks that $`|\cdot|^2` on $`\mathbb{Q}` is not an absolute value.
+* {forward}`AbsoluteValue.isNonarchimedean_comp` and
+  {forward}`AbsoluteValue.isNonarchimedean_comp_iff_of_surjective`: the restriction of a
+  nonarchimedean absolute value along an injective ring homomorphism is nonarchimedean, and along a
+  bijective ring homomorphism the pullback is nonarchimedean if and only if the original absolute
+  value is.
+* {forward}`AbsoluteValue.isNonarchimedean_trivial`: the trivial absolute value on any semiring
+  without zero divisors is nonarchimedean.
+* {forward}`AbsoluteValue.isNontrivial_iff_of_liesOver`: an absolute value on an algebraic field
+  extension is nontrivial if and only if its restriction to the base is. This is an application of
+  the integrality bound above.
+* {forward}`NormedField.isNonarchimedean_toAbsoluteValue`: the norm of a nonarchimedean normed field
+  is a nonarchimedean absolute value.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Chapter 1.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Chapter 1.
 -/
 
 public section
@@ -74,7 +80,7 @@ open Polynomial
 
 namespace AbsoluteValue
 
-/-- An absolute value lying over `v` agrees with `v` on the base. -/
+/-- An absolute value lying over {lean}`v` agrees with {lean}`v` on the base. -/
 theorem LiesOver.apply_algebraMap {K L S : Type*} [CommSemiring K] [Semiring L] [Algebra K L]
     [FaithfulSMul K L] [PartialOrder S] [Semiring S] {w : AbsoluteValue L S}
     (v : AbsoluteValue K S) [w.LiesOver v] (x : K) : w (algebraMap K L x) = v x := by
@@ -88,8 +94,8 @@ theorem isNonarchimedean_comp {R T S : Type*} [Semiring R] [Semiring T] [Semirin
     IsNonarchimedean (v.comp hf) := fun x y ↦ by
   simpa only [comp_apply, map_add] using hv (f x) (f y)
 
-/-- Pullback of an absolute value along a bijective ring homomorphism is nonarchimedean iff `w`
-is. -/
+/-- Pullback of an absolute value along a bijective ring homomorphism is nonarchimedean iff
+{lean}`w` is. -/
 theorem isNonarchimedean_comp_iff_of_surjective {L L' S : Type*} [Semiring L] [Semiring L']
     [Semiring S] [LinearOrder S] (w : AbsoluteValue L S) {e : L' →+* L}
     (he_inj : Function.Injective e) (he_surj : Function.Surjective e) :
@@ -122,7 +128,7 @@ section Field
 variable {F : Type*} [Field F] {v : AbsoluteValue F ℝ}
 
 /-- An absolute value on a field lying over a nonarchimedean absolute value is nonarchimedean: it
-agrees with the latter on the natural numbers, where both are therefore bounded by `1`. -/
+agrees with the latter on the natural numbers, where both are therefore bounded by $`1`. -/
 theorem isNonarchimedean_of_liesOver {K : Type*} [CommSemiring K] [Algebra K F] [FaithfulSMul K F]
     {u : AbsoluteValue K ℝ} [v.LiesOver u] (hu : IsNonarchimedean u) : IsNonarchimedean v :=
   isNonarchimedean_iff_forall_natCast_le_one.mpr fun n ↦ by
@@ -157,8 +163,8 @@ theorem charZero_of_not_isNonarchimedean (hv : ¬ IsNonarchimedean v) : CharZero
 
 end Field
 
-/-- An absolute value on a field lying over an absolute value `u` is nonarchimedean if and only if
-`u` is nonarchimedean. -/
+/-- An absolute value on a field lying over an absolute value {lean}`u` is nonarchimedean if and
+only if {lean}`u` is nonarchimedean. -/
 theorem isNonarchimedean_iff_of_liesOver {K F : Type*} [CommSemiring K] [Field F] [Algebra K F]
     [FaithfulSMul K F] (v : AbsoluteValue F ℝ) (u : AbsoluteValue K ℝ) [v.LiesOver u] :
     IsNonarchimedean v ↔ IsNonarchimedean u :=
@@ -173,7 +179,7 @@ end AbsoluteValue
 
 namespace IsNonarchimedean
 
-/-- Equipping a ring with a nonarchimedean real absolute value via `WithAbs` yields an
+/-- Equipping a ring with a nonarchimedean real absolute value via {name}`WithAbs` yields an
 ultrametric distance. -/
 theorem isUltrametricDist_withAbs {R : Type*} [Ring R] {v : AbsoluteValue R ℝ}
     (hv : IsNonarchimedean v) : IsUltrametricDist (WithAbs v) :=
@@ -197,9 +203,9 @@ section IsIntegral
 variable {F S : Type*} [Ring F] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
   {v : AbsoluteValue F S}
 
-/-- A nonarchimedean absolute value is bounded by `1` on every element integral over `ℤ`: the
-hypothesis of Mathlib's `IsNonarchimedean.apply_le_one_of_isIntegral` on the base `ℤ` holds
-automatically. -/
+/-- A nonarchimedean absolute value is bounded by $`1` on every element integral over $`\mathbb{Z}`:
+the hypothesis of Mathlib's {name}`IsNonarchimedean.apply_le_one_of_isIntegral` on the base
+$`\mathbb{Z}` holds automatically. -/
 theorem apply_le_one_of_isIntegral_int (hv : IsNonarchimedean v) {x : F} (hx : IsIntegral ℤ x) :
     v x ≤ 1 := by
   rcases subsingleton_or_nontrivial F with hF | hF
@@ -212,9 +218,9 @@ end IsIntegral
 variable {R : Type*} [Semiring R] (v : AbsoluteValue R ℝ) (hv : IsNonarchimedean v) {t : ℝ}
   (ht : 0 < t)
 
-/-- The `t`-th power `x ↦ v x ^ t` of a nonarchimedean absolute value `v`, for `t > 0`, as an
-absolute value. The strong triangle inequality is what makes it subadditive; for an archimedean
-`v` and `t > 1` it is in general not an absolute value. -/
+/-- The {lean}`t`-th power $`x \mapsto v x^t` of a nonarchimedean absolute value {lean}`v`, for
+$`t > 0`, as an absolute value. The strong triangle inequality is what makes it subadditive; for an
+archimedean {lean}`v` and $`t > 1` it is in general not an absolute value. -/
 noncomputable def nonarchRpow : AbsoluteValue R ℝ :=
   v.rpow ht fun x y ↦ by
     have hmax : v (x + y) ^ t ≤ max (v x ^ t) (v y ^ t) := by
@@ -248,8 +254,8 @@ theorem nonarchRpow_nonarchRpow {s : ℝ} (hs : 0 < s)
   ext
   simp [Real.rpow_mul (v.nonneg _)]
 
-/-- Real powers of nonarchimedean absolute values preserve lying over: if `w` lies over `u`, then
-`w ^ t` lies over `u ^ t`. -/
+/-- Real powers of nonarchimedean absolute values preserve lying over: if {lean}`w` lies over
+{lean}`u`, then $`w^t` lies over $`u^t`. -/
 theorem liesOver_nonarchRpow {K L : Type*} [CommSemiring K] [Semiring L] [Algebra K L]
     [FaithfulSMul K L] {w : AbsoluteValue L ℝ} {u : AbsoluteValue K ℝ} [w.LiesOver u]
     (hw : IsNonarchimedean w) (hu : IsNonarchimedean u) :
@@ -257,8 +263,8 @@ theorem liesOver_nonarchRpow {K L : Type*} [CommSemiring K] [Semiring L] [Algebr
   refine ⟨ext fun x ↦ ?_⟩
   simp [under_def, LiesOver.apply_algebraMap u]
 
-/-- An absolute value on an algebraic field extension `L / K` is nontrivial if and only if its
-restriction to `K` is. -/
+/-- An absolute value on an algebraic field extension $`L / K` is nontrivial if and only if its
+restriction to {lean}`K` is. -/
 theorem isNontrivial_iff_of_liesOver {K L : Type*} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] (w : AbsoluteValue L ℝ) (u : AbsoluteValue K ℝ) [w.LiesOver u] :
     w.IsNontrivial ↔ u.IsNontrivial := by

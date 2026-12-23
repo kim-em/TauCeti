@@ -10,66 +10,77 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.TopologicalMonoid
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Covering
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal covering group of a topological group
 
-Let `G` be a topological group. A point of the universal cover `UniversalCover (1 : G)` based at
-the identity is a point `x : G` together with a homotopy class of paths from `1` to `x`. Two such
-classes can be multiplied pointwise: if `p` runs from `1` to `x` and `q` from `1` to `y`, then
-`t ↦ p t * q t` runs from `1` to `x * y`, and a pair of homotopies multiplies to a homotopy. With
-the pointwise inverse `t ↦ (p t)⁻¹` and the constant path as identity, this makes
-`UniversalCover (1 : G)` a group, and the group laws hold already for the paths, pointwise.
+Let $`G` be a topological group. A point of the universal cover $`\operatorname{UniversalCover}(1)`
+based at the identity is a point $`x : G` together with a homotopy class of paths from $`1` to $`x`.
+Two such classes can be multiplied pointwise: if $`p` runs from $`1` to $`x` and $`q` from $`1` to
+$`y`, then $`t \mapsto p(t) \cdot q(t)` runs from $`1` to $`x \cdot y`, and a pair of homotopies
+multiplies to a homotopy. With the pointwise inverse $`t \mapsto (p t)^{-1}` and the constant path
+as identity, this makes $`\operatorname{UniversalCover}(1)` a group, and the group laws hold already
+for the paths, pointwise.
 
-When `G` is locally path-connected and semilocally simply connected, so that `UniversalCover 1`
-is a simply connected covering space of the identity path component, these operations are
-continuous and `UniversalCover (1 : G)` is a **topological group**. Continuity is not visible from
-the formula, since the topology is a quotient topology. It comes from the lifting criterion
-instead: the map `(a, b) ↦ proj a * proj b` on the simply connected, locally path-connected space
-`UniversalCover 1 × UniversalCover 1` lifts to a continuous map into the cover, and unique path
-lifting identifies that lift with the pointwise product. The same argument handles the inverse.
+When $`G` is locally path-connected and semilocally simply connected, so that
+{forward_lean (ns := TauCeti.UniversalCover)}`UniversalCover 1` is a simply connected covering space
+of the identity path component, these operations are continuous and
+$`\operatorname{UniversalCover}(1)` is a *topological group*. Continuity is not visible from the
+formula, since the topology is a quotient topology. It comes from the lifting criterion instead: the
+map $`(a, b) \mapsto \operatorname{proj}(a) \cdot \operatorname{proj}(b)` on the simply connected,
+locally path-connected space
+{forward_lean (ns := TauCeti.UniversalCover)}`UniversalCover 1 × UniversalCover 1` lifts to a
+continuous map into the cover, and unique path lifting identifies that lift with the pointwise
+product. The same argument handles the inverse.
 
-The endpoint projection is then a continuous homomorphism `UniversalCover.projHom` which is a
-covering map, and its kernel is discrete. This is the topological half of the simply connected
-covering group of a connected Lie group.
+The endpoint projection is then a continuous homomorphism
+{forward (full := TauCeti.UniversalCover.projHom)}`UniversalCover.projHom` which is a covering map,
+and its kernel is discrete. This is the topological half of the simply connected covering group of a
+connected Lie group.
 
-The kernel is the fundamental group `π₁(G, 1)`, for every topological group `G`. Its points are
-the homotopy classes of loops at `1`, and on them the group law of the universal cover is
-pointwise multiplication of loops, which in a topological group agrees with concatenation by
-the Eckmann–Hilton argument (`FundamentalGroup.cast_map_prod_mul`). The kernel is also central
-for every topological group `G`: conjugating a loop `γ` by a path `α` from `1` gives the path
-`t ↦ α t * γ t * (α t)⁻¹`, which shrinking `α` deforms back to `γ` rel endpoints.
+The kernel is the fundamental group $`\pi_1(G, 1)`, for every topological group $`G`. Its points are
+the homotopy classes of loops at $`1`, and on them the group law of the universal cover is pointwise
+multiplication of loops, which in a topological group agrees with concatenation by the
+Eckmann–Hilton argument ({name}`FundamentalGroup.cast_map_prod_mul`). The kernel is also central for
+every topological group $`G`: conjugating a loop $`\gamma` by a path $`\alpha` from $`1` gives the
+path $`t \mapsto \alpha(t) \cdot \gamma(t) \cdot \alpha(t)^{-1}`, which shrinking $`\alpha` deforms
+back to $`\gamma` rel endpoints.
 
 ## Main definitions
 
-* `TauCeti.UniversalCover.instGroup`: the group structure on `UniversalCover (1 : G)` given by
-  pointwise multiplication of paths.
-* `TauCeti.UniversalCover.projHom`: the endpoint projection as a continuous homomorphism
-  `UniversalCover (1 : G) →ₜ* G`.
-* `TauCeti.UniversalCover.kerProjHomEquivFundamentalGroup`: the kernel of `projHom` is
-  isomorphic to the fundamental group `π₁(G, 1)`.
-* `IsCoveringMap.kerMulEquivFundamentalGroup`: the kernel of a simply connected covering group is
-  the fundamental group of its base, an element of the kernel corresponding to the projection of
-  a path from `1` to it.
+* {forward}`TauCeti.UniversalCover.instGroup`: the group structure on
+  $`\operatorname{UniversalCover}(1)` given by pointwise multiplication of paths.
+* {forward}`TauCeti.UniversalCover.projHom`: the endpoint projection as a continuous homomorphism
+  from $`\operatorname{UniversalCover}(1)` to $`G`.
+* {forward}`TauCeti.UniversalCover.kerProjHomEquivFundamentalGroup`: the kernel of
+  {forward (full := TauCeti.UniversalCover.projHom)}`projHom` is isomorphic to the fundamental group
+  $`\pi_1(G, 1)`.
+* {forward}`IsCoveringMap.kerMulEquivFundamentalGroup`: the kernel of a simply connected covering
+  group is the fundamental group of its base, an element of the kernel corresponding to the
+  projection of a path from $`1` to it.
 
 ## Main statements
 
-* `TauCeti.UniversalCover.mk_mul_mk`, `TauCeti.UniversalCover.inv_mk`,
-  `TauCeti.UniversalCover.one_def`: the group operations on representatives.
-* `TauCeti.UniversalCover.instIsTopologicalGroup`: for a locally path-connected, semilocally simply
-  connected `G`, the universal cover is a topological group.
-* `TauCeti.UniversalCover.isCoveringMap_projHom`: the projection is a covering homomorphism.
-* `TauCeti.UniversalCover.ker_projHom_le_center`: its kernel is central, for every topological
-  group `G`.
-* `TauCeti.UniversalCover.discreteTopology_ker_projHom`: its kernel is discrete.
-* `IsCoveringMap.continuousMulEquivUniversalCover`: a simply connected covering group is
+* {forward}`TauCeti.UniversalCover.mk_mul_mk`, {forward}`TauCeti.UniversalCover.inv_mk`,
+  {forward}`TauCeti.UniversalCover.one_def`: the group operations on representatives.
+* {forward}`TauCeti.UniversalCover.instIsTopologicalGroup`: for a locally path-connected,
+  semilocally simply connected $`G`, the universal cover is a topological group.
+* {forward}`TauCeti.UniversalCover.isCoveringMap_projHom`: the projection is a covering
+  homomorphism.
+* {forward}`TauCeti.UniversalCover.ker_projHom_le_center`: its kernel is central, for every
+  topological group $`G`.
+* {forward}`TauCeti.UniversalCover.discreteTopology_ker_projHom`: its kernel is discrete.
+* {forward}`IsCoveringMap.continuousMulEquivUniversalCover`: a simply connected covering group is
   continuously isomorphic to the universal covering group over the base.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 7,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 7,
   "Covering groups".
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Chapter 5.
 -/
 
@@ -84,7 +95,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 
 /-! ### The group structure -/
 
-/-- The identity of the universal cover based at `1` is the class of the constant path. -/
+/-- The identity of the universal cover based at $`1` is the class of the constant path. -/
 instance instOne : One (UniversalCover (1 : G)) where
   one := ⟨1, Path.Homotopic.Quotient.refl 1⟩
 
@@ -113,8 +124,8 @@ private theorem mk_eq_mk {x y : G} {p : Path 1 x} {q : Path 1 y} (h : ∀ t, p t
     mk x (.mk p) = mk y (.mk q) :=
   UniversalCover.ext (by simpa using h 1) (Path.Homotopic.hpath_hext h)
 
-/-- The classes of two paths from `1` are equal when a continuous square joins them while keeping
-its edges `t = 0` and `t = 1` at `1` and at the common endpoint. -/
+/-- The classes of two paths from $`1` are equal when a continuous square joins them while keeping
+its edges $`t = 0` and $`t = 1` at $`1` and at the common endpoint. -/
 private theorem mk_eq_mk_of_homotopy {x y : G} (hxy : x = y) {p : Path 1 x} {q : Path 1 y}
     (F : I × I → G) (hF : Continuous F) (h₀ : ∀ t, F (0, t) = p t) (h₁ : ∀ t, F (1, t) = q t)
     (hs₀ : ∀ s, F (s, 0) = 1) (hs₁ : ∀ s, F (s, 1) = x) :
@@ -125,15 +136,15 @@ private theorem mk_eq_mk_of_homotopy {x y : G} (hxy : x = y) {p : Path 1 x} {q :
 
 variable [IsTopologicalGroup G]
 
-/-- Multiplication on the universal cover based at `1`: the endpoints multiply, and the homotopy
-classes of paths multiply pointwise (`TauCeti.UniversalCover.mk_mul_mk`). -/
+/-- Multiplication on the universal cover based at $`1`: the endpoints multiply, and the homotopy
+classes of paths multiply pointwise ({forward}`TauCeti.UniversalCover.mk_mul_mk`). -/
 instance instMul : Mul (UniversalCover (1 : G)) where
   mul a b := ⟨a.proj * b.proj,
     ((Path.Homotopic.prod a.path b.path).map ⟨fun p : G × G ↦ p.1 * p.2, continuous_mul⟩).cast
       (mul_one 1).symm rfl⟩
 
-/-- Inversion on the universal cover based at `1`: the endpoint is inverted, and the homotopy
-class of paths is inverted pointwise (`TauCeti.UniversalCover.inv_mk`). -/
+/-- Inversion on the universal cover based at $`1`: the endpoint is inverted, and the homotopy
+class of paths is inverted pointwise ({forward}`TauCeti.UniversalCover.inv_mk`). -/
 instance instInv : Inv (UniversalCover (1 : G)) where
   inv a := ⟨a.proj⁻¹, (a.path.map ⟨fun x : G ↦ x⁻¹, continuous_inv⟩).cast inv_one.symm rfl⟩
 
@@ -208,10 +219,10 @@ theorem mem_ker_projHom {a : UniversalCover (1 : G)} :
     a ∈ (projHom (G := G) : UniversalCover (1 : G) →* G).ker ↔ a.proj = 1 :=
   MonoidHom.mem_ker
 
-/-- **The kernel of the covering homomorphism is the fundamental group.** A point of the universal
-cover based at `1` lying over `1` is a homotopy class of loops at `1`, and the group law of the
+/-- *The kernel of the covering homomorphism is the fundamental group.* A point of the universal
+cover based at $`1` lying over $`1` is a homotopy class of loops at $`1`, and the group law of the
 universal cover, pointwise multiplication of paths, multiplies loop classes as the fundamental
-group does (`FundamentalGroup.cast_map_prod_mul`). -/
+group does ({name}`FundamentalGroup.cast_map_prod_mul`). -/
 def kerProjHomEquivFundamentalGroup :
     (projHom (G := G) : UniversalCover (1 : G) →* G).ker ≃* FundamentalGroup G 1 :=
   MulEquiv.symm
@@ -226,14 +237,14 @@ def kerProjHomEquivFundamentalGroup :
         exact (Path.Homotopic.Quotient.cast_heq _ _).trans
           (Path.Homotopic.Quotient.cast_heq _ _).symm }
 
-/-- A loop class at the identity corresponds to the point of the universal cover over `1` that it
+/-- A loop class at the identity corresponds to the point of the universal cover over $`1` that it
 defines. -/
 @[simp]
 theorem coe_kerProjHomEquivFundamentalGroup_symm_apply (a : FundamentalGroup G 1) :
     (kerProjHomEquivFundamentalGroup.symm a : UniversalCover (1 : G)) = mk 1 a.toPath :=
   (rfl)
 
-/-- A point of the universal cover over `1` corresponds to its homotopy class of loops. -/
+/-- A point of the universal cover over $`1` corresponds to its homotopy class of loops. -/
 theorem kerProjHomEquivFundamentalGroup_apply
     (z : (projHom (G := G) : UniversalCover (1 : G) →* G).ker) :
     (kerProjHomEquivFundamentalGroup z).toPath = z.val.path.cast rfl
@@ -241,7 +252,7 @@ theorem kerProjHomEquivFundamentalGroup_apply
   (rfl)
 
 /-- A point of the universal cover lying over the identity is central. No local connectivity of
-`G` is needed. -/
+{lean}`G` is needed. -/
 theorem mem_center_of_proj_eq_one {z : UniversalCover (1 : G)} (hz : z.proj = 1) :
     z ∈ Subgroup.center (UniversalCover (1 : G)) := by
   refine Subgroup.mem_center_iff.mpr fun g ↦ ?_
@@ -270,7 +281,7 @@ theorem ker_projHom_le_center :
 variable [LocallyPathConnectedSpace G] [SemilocallySimplyConnectedSpace G]
 
 /-- A continuous map into the universal cover that starts at the identity and lies over the
-pointwise product of two based paths agrees, at time `1`, with the product of their classes. -/
+pointwise product of two based paths agrees, at time $`1`, with the product of their classes. -/
 private theorem apply_one_eq_mul_of_lifts {g : I → UniversalCover (1 : G)} (hg : Continuous g)
     (α β : BasedPath (1 : G)) (hproj : ∀ t, (g t).proj = α t * β t) (h₀ : g 0 = 1) :
     g 1 = ofBasedPath 1 α * ofBasedPath 1 β := by
@@ -279,7 +290,8 @@ private theorem apply_one_eq_mul_of_lifts {g : I → UniversalCover (1 : G)} (hg
     (by rw [h₀, one_eq_ofBasedPath_refl])
 
 /-- Multiplication on the universal cover is continuous: it is the lift through the covering
-projection of `(a, b) ↦ proj a * proj b` that sends `(1, 1)` to `1`. -/
+projection of $`(a, b) \mapsto \operatorname{proj}(a) \cdot \operatorname{proj}(b)` that sends
+$`(1, 1)` to $`1`. -/
 private theorem continuous_mul_universalCover :
     Continuous fun p : UniversalCover (1 : G) × UniversalCover (1 : G) ↦ p.1 * p.2 := by
   let f : C(UniversalCover (1 : G) × UniversalCover (1 : G), G) :=
@@ -297,7 +309,7 @@ private theorem continuous_mul_universalCover :
   simpa [hα, hβ] using h
 
 /-- Inversion on the universal cover is continuous: it is the lift through the covering projection
-of `a ↦ (proj a)⁻¹` that fixes `1`. -/
+of {lean}`fun a : UniversalCover (1 : G) ↦ (proj a)⁻¹` that fixes $`1`. -/
 private theorem continuous_inv_universalCover :
     Continuous fun a : UniversalCover (1 : G) ↦ a⁻¹ := by
   let f : C(UniversalCover (1 : G), G) := ⟨fun a ↦ a.proj⁻¹, by fun_prop⟩
@@ -452,19 +464,19 @@ theorem map_ker_continuousMulEquivUniversalCover (hp : IsCoveringMap p) :
   · intro hy
     exact ⟨hp.continuousMulEquivUniversalCover.symm y, by simpa using hy, by simp⟩
 
-/-- **The kernel of a simply connected covering group is the fundamental group of its base.**
-For a covering homomorphism `p : E →ₜ* G` from a simply connected, locally path-connected
-topological group, `ker p ≃* π₁(G, 1)`. An element `x` of the kernel corresponds to the loop
-obtained by projecting any path from `1` to `x` in `E`
-(`IsCoveringMap.kerMulEquivFundamentalGroup_apply`). -/
+/-- *The kernel of a simply connected covering group is the fundamental group of its base.* For a
+covering homomorphism {lean}`p : E →ₜ* G` from a simply connected, locally path-connected
+topological group, $`\ker p \simeq_{*} \pi_1(G, 1)`. An element $`x` of the kernel corresponds to
+the loop obtained by projecting any path from $`1` to $`x` in {lean}`E`
+({forward}`IsCoveringMap.kerMulEquivFundamentalGroup_apply`). -/
 noncomputable def kerMulEquivFundamentalGroup (hp : IsCoveringMap p) :
     (p : E →* G).ker ≃* FundamentalGroup G 1 :=
   ((hp.continuousMulEquivUniversalCover : E ≃* UniversalCover (1 : G)).subgroupMap _).trans
     ((MulEquiv.subgroupCongr hp.map_ker_continuousMulEquivUniversalCover).trans
       UniversalCover.kerProjHomEquivFundamentalGroup)
 
-/-- An element `x` of the kernel of a simply connected covering group corresponds to the class of
-the loop `p ∘ γ` at `1`, for any path `γ` from `1` to `x`. -/
+/-- An element {lean}`x` of the kernel of a simply connected covering group corresponds to the class
+of the loop $`p \circ \gamma` at $`1`, for any path {lean}`γ` from $`1` to {lean}`x`. -/
 theorem kerMulEquivFundamentalGroup_apply (hp : IsCoveringMap p) (x : (p : E →* G).ker)
     (γ : Path 1 (x : E)) :
     hp.kerMulEquivFundamentalGroup x = FundamentalGroup.fromPath

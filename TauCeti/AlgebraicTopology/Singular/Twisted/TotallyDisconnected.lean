@@ -7,17 +7,19 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 
+set_option doc.verso true
+
 /-!
 # Twisted boundaries on totally disconnected spaces
 
-Every singular edge of a totally disconnected space is degenerate. Its two faces cancel even
-with local coefficients, so the boundary into degree zero vanishes. This also determines the
-boundary into degree zero after extending to locally finite chains. The degeneracy argument uses
-Mathlib's `TopCat.toSSetIsoConst`, identifying the singular simplicial set with a constant one.
+Every singular edge of a totally disconnected space is degenerate. Its two faces cancel even with
+local coefficients, so the boundary into degree zero vanishes. This also determines the boundary
+into degree zero after extending to locally finite chains. The degeneracy argument uses Mathlib's
+{name}`TopCat.toSSetIsoConst`, identifying the singular simplicial set with a constant one.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
 -/
 
 public section

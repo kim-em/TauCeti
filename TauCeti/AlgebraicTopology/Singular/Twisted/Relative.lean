@@ -10,62 +10,68 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coeff
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Basic
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative singular chains and homology with local coefficients
 
-Let `(X, A)` be a topological pair and let `L` be a local coefficient system on `X`.  Restricting
-`L` along the inclusion of `A` twists the singular chains of `A`, and because the singular
-simplices of `A` inject into those of `X` the resulting map into the twisted chains of `X` is a
+Let $`(X, A)` be a topological pair and let $`L` be a local coefficient system on $`X`.  Restricting
+$`L` along the inclusion of $`A` twists the singular chains of $`A`, and because the singular
+simplices of $`A` inject into those of $`X` the resulting map into the twisted chains of $`X` is a
 monomorphism in every degree.  Its cokernel is the relative twisted chain complex of the pair,
-whose homology is relative singular homology with coefficients in `L`.
+whose homology is relative singular homology with coefficients in $`L`.
 
 This file constructs that complex, records the short exact sequence of chain complexes it sits
-in, and derives from it the long exact sequence relating the twisted homology of `A`, of `X`, and
+in, and derives from it the long exact sequence relating the twisted homology of $`A`, of $`X`, and
 of the pair.  For a constant system the relative complex is the ordinary relative singular chain
 complex, compatibly with the quotient maps from the chains of the ambient space, and the same
 comparison in homology identifies relative twisted homology with ordinary relative homology.
 
 Relative homology with local coefficients is the form in which cap products against the
 orientation system express manifold duality, which is what makes the relative theory, and not
-only the absolute one of `TauCeti.AlgebraicTopology.Singular.Twisted.Basic`, necessary.
+only the absolute one of {module}`TauCeti.AlgebraicTopology.Singular.Twisted.Basic`, necessary.
 
 ## Main declarations
 
-* `TopPair.twistedChainComplex`: the relative twisted singular chain complex of a pair, presented
-  as a cokernel by `TopPair.isColimitCokernelCoforkTwistedChainComplex`.
-* `TopPair.twistedChainComplexCoeff`: the coefficient of a relative chain on a simplex whose image
-  does not lie in the subspace, with `TopPair.twistedChainComplex_ext_coeff` stating that these
-  coefficients determine the relative chain.
-* `TopPair.twistedChainComplexCoefficientMap`: change of local coefficients on relative chains,
-  with the corresponding `TopPair.twistedHomologyCoefficientMap`.
-* `TopPair.shortExact_twistedChainComplexShortComplex`: the twisted chains of the subspace, of the
-  ambient space and of the pair form a short exact sequence of chain complexes.
-* `TopPair.twistedChainComplexXSplitting`, `TopPair.twistedChainComplexXRetract`: that sequence is
-  split in each degree, so the relative twisted chains are a retract of the ambient ones, and are
-  projective when the fibres of the system are (`TopPair.projective_twistedChainComplex_X`).
-* `TopPair.twistedHomology`, `TopPair.twistedHomologyπ` and `TopPair.twistedHomologyδ`, with the
-  three exactness statements `TopPair.twistedHomology_exact_subspace`,
-  `TopPair.twistedHomology_exact_space` and `TopPair.twistedHomology_exact_relative`.
-* `TauCeti.LocalCoefficientSystem.isZero_twistedHomology_of_isEmpty`: the twisted homology of an
-  empty space vanishes.
-* `TopPair.isIso_twistedHomologyπ_of_isEmpty`, `TopPair.isZero_twistedHomology_of_isIso`: read off
-  the long exact sequence, relative twisted homology is that of the ambient space when the subspace
-  is empty, and vanishes when the inclusion of the subspace is an isomorphism on twisted homology.
-* `TopPair.twistedHomologyConstantIso`: for a constant system, relative twisted homology is
+* {forward}`TopPair.twistedChainComplex`: the relative twisted singular chain complex of a pair,
+  presented as a cokernel by {forward}`TopPair.isColimitCokernelCoforkTwistedChainComplex`.
+* {forward}`TopPair.twistedChainComplexCoeff`: the coefficient of a relative chain on a simplex
+  whose image does not lie in the subspace, with {forward}`TopPair.twistedChainComplex_ext_coeff`
+  stating that these coefficients determine the relative chain.
+* {forward}`TopPair.twistedChainComplexCoefficientMap`: change of local coefficients on relative
+  chains, with the corresponding {forward}`TopPair.twistedHomologyCoefficientMap`.
+* {forward}`TopPair.shortExact_twistedChainComplexShortComplex`: the twisted chains of the subspace,
+  of the ambient space and of the pair form a short exact sequence of chain complexes.
+* {forward}`TopPair.twistedChainComplexXSplitting`, {forward}`TopPair.twistedChainComplexXRetract`:
+  that sequence is split in each degree, so the relative twisted chains are a retract of the ambient
+  ones, and are projective when the fibres of the system are
+  ({forward}`TopPair.projective_twistedChainComplex_X`).
+* {forward}`TopPair.twistedHomology`, {forward}`TopPair.twistedHomologyπ` and
+  {forward}`TopPair.twistedHomologyδ`, with the three exactness statements
+  {forward}`TopPair.twistedHomology_exact_subspace`, {forward}`TopPair.twistedHomology_exact_space`
+  and {forward}`TopPair.twistedHomology_exact_relative`.
+* {forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_of_isEmpty`: the twisted homology
+  of an empty space vanishes.
+* {forward}`TopPair.isIso_twistedHomologyπ_of_isEmpty`,
+  {forward}`TopPair.isZero_twistedHomology_of_isIso`: read off the long exact sequence, relative
+  twisted homology is that of the ambient space when the subspace is empty, and vanishes when the
+  inclusion of the subspace is an isomorphism on twisted homology.
+* {forward}`TopPair.twistedHomologyConstantIso`: for a constant system, relative twisted homology is
   ordinary relative singular homology.
 
-The cokernel presentation, the short exact sequence and the shape of the three exactness
-statements follow Mathlib's relative simplicial homology
-(`Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative`, by Joël Riou and Andrew Yang), of
-which this is the twisted analogue; `TauCeti.AlgebraicTopology.Singular.Relative` is its untwisted
-topological specialization.
+The cokernel presentation, the short exact sequence and the shape of the three exactness statements
+follow Mathlib's relative simplicial homology
+({module}`Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative`, by Joël Riou and Andrew Yang),
+of which this is the twisted analogue; {module}`TauCeti.AlgebraicTopology.Singular.Relative` is its
+untwisted topological specialization.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapters VII--VIII.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapters VII--VIII.
 -/
 
 public section
@@ -100,9 +106,9 @@ ambient space, that is, the pullback of the system along the inclusion. -/
 abbrev subspaceSystem : LocalCoefficientSystem.{u, v, max v w} R P.snd :=
   (LocalCoefficientSystem.pullback P.map.hom).obj L
 
-/-- The relative twisted singular chain complex of a topological pair `(X, A)` with coefficients
-in a local coefficient system `L` on `X`: the quotient of the twisted chains of `X` by the
-twisted chains of `A`. -/
+/-- The relative twisted singular chain complex of a topological pair $`(X, A)` with coefficients
+in a local coefficient system {lean}`L` on $`X`: the quotient of the twisted chains of $`X` by the
+twisted chains of $`A`. -/
 def twistedChainComplex : ChainComplex (ModuleCat.{max v w} R) ℕ :=
   cokernel (LocalCoefficientSystem.twistedChainComplexMap P.map L)
 
@@ -173,10 +179,10 @@ def isColimitCokernelCoforkTwistedChainComplexX (i : ℕ) :
   CokernelCofork.mapIsColimit _ (P.isColimitCokernelCoforkTwistedChainComplex L)
     (HomologicalComplex.eval _ _ i)
 
-/-- The degree-`i` part `0 ⟶ Cᵢ(A; L|A) ⟶ Cᵢ(X; L) ⟶ Cᵢ(X, A; L) ⟶ 0` of the twisted chain
-sequence of a pair is split: it is exact since the relative chains are the cokernel of the
-subspace chains, and its first map is a split monomorphism, induced by the injection of the
-singular simplices of `A` into those of `X`. -/
+/-- The degree-{lean}`i` part $`0 \to C_i(A; L|_A) \to C_i(X; L) \to C_i(X, A; L) \to 0` of the
+twisted chain sequence of a pair is split: it is exact since the relative chains are the cokernel of
+the subspace chains, and its first map is a split monomorphism, induced by the injection of the
+singular simplices of $`A` into those of $`X`. -/
 def twistedChainComplexXSplitting (i : ℕ) :
     (ShortComplex.mk _ _ (P.twistedChainComplex_condition_f L i)).Splitting :=
   ShortComplex.Splitting.ofExactOfRetraction _
@@ -184,16 +190,16 @@ def twistedChainComplexXSplitting (i : ℕ) :
     (retraction ((LocalCoefficientSystem.twistedChainComplexMap P.map L).f i))
     (IsSplitMono.id _) (epi_of_isColimit_cofork (P.isColimitCokernelCoforkTwistedChainComplexX L i))
 
-/-- The relative twisted chains `Cᵢ(X, A; L)` of a pair are a retract of the ambient twisted
-chains `Cᵢ(X; L)`: the degree-`i` twisted chain sequence of the pair is split
-(`TopPair.twistedChainComplexXSplitting`), so the quotient map to the relative chains has a
+/-- The relative twisted chains $`C_i(X, A; L)` of a pair are a retract of the ambient twisted
+chains $`C_i(X; L)`: the degree-{lean}`i` twisted chain sequence of the pair is split
+({name}`TopPair.twistedChainComplexXSplitting`), so the quotient map to the relative chains has a
 section. -/
 def twistedChainComplexXRetract (i : ℕ) :
     Retract ((P.twistedChainComplex L).X i) (L.twistedChainComplex.X i) :=
   ⟨(P.twistedChainComplexXSplitting L i).s, (P.twistedChainComplexπ L).f i,
     (P.twistedChainComplexXSplitting L i).s_g⟩
 
-/-- If every fibre of `L` is projective, then so is every degree of the relative twisted chain
+/-- If every fibre of {lean}`L` is projective, then so is every degree of the relative twisted chain
 complex of a pair, a retract of the ambient twisted chains. -/
 instance projective_twistedChainComplex_X [∀ x, Projective (L.obj x)] (i : ℕ) :
     Projective ((P.twistedChainComplex L).X i) :=
@@ -246,8 +252,8 @@ lemma mem_range_toSSet_map_app_iff_range_simplexMap_subset
   · exact h ⟨p.down, rfl⟩
   · exact h ⟨⟨p⟩, rfl⟩
 
-/-- A singular simplex of `X` meets a set `A` exactly when its image does not lie in the subspace
-of the pair `(X, X \ A)`. -/
+/-- A singular simplex of {lean}`X` meets a set {lean}`A` exactly when its image does not lie in the
+subspace of the pair $`(X, X \setminus A)`. -/
 lemma not_range_simplexMap_subset_range_ofSubset_compl_map_iff {X : TopCat.{v}} {A : Set X}
     {σ : (TopCat.toSSet.obj X) _⦋k⦌} :
     ¬Set.range (TopCat.simplexMap σ) ⊆ Set.range (ofSubset Aᶜ).map ↔
@@ -434,7 +440,7 @@ lemma shortExact_twistedChainComplexShortComplex :
 
 section Homology
 
-/-- The relative singular homology of a topological pair in degree `k`, with coefficients in a
+/-- The relative singular homology of a topological pair in degree {lean}`k`, with coefficients in a
 local coefficient system on the ambient space. -/
 abbrev twistedHomology (k : ℕ) : ModuleCat.{max v w} R := (P.twistedChainComplex L).homology k
 
@@ -525,8 +531,8 @@ degree zero. -/
 instance : Epi (P.twistedHomologyπ L 0) :=
   HomologicalComplex.epi_homologyMap_of_epi_of_not_rel _ _ (by simp)
 
-/-- The connecting morphism from the relative twisted homology of a pair in degree `n` to the
-twisted homology of its subspace in degree `m`, where `m + 1 = n`. -/
+/-- The connecting morphism from the relative twisted homology of a pair in degree {lean}`n` to the
+twisted homology of its subspace in degree {lean}`m`, where $`m + 1 = n`. -/
 abbrev twistedHomologyδ (n m : ℕ) (h : m + 1 = n := by lia) :
     P.twistedHomology L n ⟶ (P.subspaceSystem L).twistedHomology m :=
   (P.shortExact_twistedChainComplexShortComplex L).δ n m (by simpa)
@@ -661,8 +667,8 @@ lemma twistedChainComplexπ_comp_twistedChainComplexConstantIso_hom :
     (P.isColimitCokernelCoforkSingularChainComplex M) _ WalkingParallelPair.one
 
 /-- The inverse of the comparison of relative twisted chains with ordinary relative singular chains
-sends the class of the summand of a simplex `σ` of the ambient space to the class of the twisted
-summand of `σ`. -/
+sends the class of the summand of a simplex {lean}`σ` of the ambient space to the class of the
+twisted summand of {lean}`σ`. -/
 -- No `reassoc`: the domain of `singularChainComplexπ` is the ambient chain complex only up to
 -- unfolding `toSSetPair`, so the reassociated lemma would come out unassociated.
 lemma ιChainComplex_singularChainComplexπ_f_twistedChainComplexConstantIso_inv_f (n : ℕ)

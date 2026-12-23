@@ -11,35 +11,41 @@ public import TauCeti.Analysis.Analytic.Constructions
 public import TauCeti.Analysis.Analytic.IntervalIntegral
 import TauCeti.Analysis.Analytic.Hadamard
 import TauCeti.Analysis.Analytic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant order of vanishing in a distinguished variable
 
-Let `G (x, y)` be analytic near `(x₀, y₀)`, over `ℝ` or `ℂ`, with `y` a distinguished scalar
-variable. This file shows that `G` vanishes to order exactly `m` in `y` along `y = y₀` for every
-`x` near `x₀` if and only if `G (x, y) = (y - y₀) ^ m • u (x, y)` near `(x₀, y₀)` with `u` analytic
-and `u (x₀, y₀) ≠ 0` (`AnalyticAt.eventually_analyticOrderAt_eq_natCast_iff`). This is
-McCallum–Parusiński–Paunescu, Lemma 4.4. Since `u` is then nonzero near `(x₀, y₀)`, the
-factorization holds on a product of balls `ball x₀ r ×ˢ ball y₀ r`, a polydisc when `E` is `ι → 𝕜`,
-on which `u` is analytic and nowhere zero (`AnalyticAt.exists_ball_prod_eq_pow_smul` and
-`AnalyticAt.eventually_analyticOrderAt_eq_natCast_iff_exists_ball`). This writes a function of
-constant order in a distinguished variable as a centered power `(y - y₀) ^ m` times a
-nowhere-vanishing analytic factor, the form of the hypotheses of the Puiseux theorem with
-parameters (op. cit., §4).
+Let $`G(x, y)` be analytic near $`(x_0, y_0)`, over $`\mathbb{R}` or $`\mathbb{C}`, with $`y` a
+distinguished scalar variable. This file shows that $`G` vanishes to order exactly $`m` in $`y`
+along $`y = y_0` for every $`x` near $`x_0` if and only if $`G (x, y) = (y - y_0)^m \cdot u (x, y)`
+near $`(x_0, y_0)` with $`u` analytic and $`u (x_0, y_0) \ne 0`
+({forward}`AnalyticAt.eventually_analyticOrderAt_eq_natCast_iff`). This is
+McCallum–Parusiński–Paunescu, Lemma 4.4. Since $`u` is then nonzero near $`(x_0, y_0)`, the
+factorization holds on a product of balls
+$`\operatorname{ball}(x_0, r) \times \operatorname{ball}(y_0, r)`, a polydisc when $`E` is
+$`\iota \to \mathbb{k}`, on which $`u` is analytic and nowhere zero
+({forward}`AnalyticAt.exists_ball_prod_eq_pow_smul` and
+{forward}`AnalyticAt.eventually_analyticOrderAt_eq_natCast_iff_exists_ball`). This writes a function
+of constant order in a distinguished variable as a centered power $`(y - y_0)^m` times a
+nowhere-vanishing analytic factor, the form of the hypotheses of the Puiseux theorem with parameters
+(op. cit., §4).
 
-The version with `m ≤` the order in place of equality, and no condition on `u`, is
-`AnalyticAt.eventually_natCast_le_analyticOrderAt_iff`. It rests on Hadamard's lemma in a
-distinguished variable (`AnalyticAt.exists_eventuallyEq_sub_smul`, in
-`TauCeti.Analysis.Analytic.Hadamard`): a function analytic at `(x₀, y₀)` that vanishes on `y = y₀`
-near `x₀` is `(y - y₀) • H` near `(x₀, y₀)` with `H` analytic. Applied in both variables, it shows
-that a function of two variables vanishing on two crossing lines is divisible by the product of
-their equations
-(`AnalyticAt.exists_eventuallyEq_mul_smul`). After straightening, the same holds along the graph
-`y = g x` of an analytic function: a function vanishing there is `(y - g x) • H`
-(`AnalyticAt.exists_eventuallyEq_sub_smul_of_graph`). In particular a function of `(b, x, y)`
-vanishing on the hypersurface `xy = S(b)` away from `x = y = 0` is a multiple of `xy - S(b)`
-(`AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_fst_ne_zero` and
-`AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_snd_ne_zero`).
+The version with $`m \le` the order in place of equality, and no condition on $`u`, is
+{forward}`AnalyticAt.eventually_natCast_le_analyticOrderAt_iff`. It rests on Hadamard's lemma in a
+distinguished variable ({name}`AnalyticAt.exists_eventuallyEq_sub_smul`, in
+{module}`TauCeti.Analysis.Analytic.Hadamard`): a function analytic at $`(x_0, y_0)` that vanishes on
+$`y = y_0` near $`x_0` is $`(y - y_0) \cdot H` near $`(x_0, y_0)` with $`H` analytic. Applied in
+both variables, it shows that a function of two variables vanishing on two crossing lines is
+divisible by the product of their equations ({forward}`AnalyticAt.exists_eventuallyEq_mul_smul`).
+After straightening, the same holds along the graph $`y = g(x)` of an analytic function: a function
+vanishing there is $`(y - g x) \cdot H`
+({forward}`AnalyticAt.exists_eventuallyEq_sub_smul_of_graph`). In particular a function of
+$`(b, x, y)` vanishing on the hypersurface $`xy = S(b)` away from $`x = y = 0` is a multiple of
+$`xy - S(b)` ({forward}`AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_fst_ne_zero` and
+{forward}`AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_snd_ne_zero`).
 
 ## References
 
@@ -56,10 +62,12 @@ section NontriviallyNormedField
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Shrinking to a nowhere-vanishing unit.** A local factorization
-`G (x, y) = (y - y₀) ^ m • u (x, y)` with `u` analytic at `(x₀, y₀)` and `u (x₀, y₀) ≠ 0` holds on
-a product of balls `ball x₀ r ×ˢ ball y₀ r` on which `u` is analytic and nowhere zero. When `E` is
-`ι → 𝕜` with its sup norm, this product is a polydisc. -/
+/-- *Shrinking to a nowhere-vanishing unit.* A local factorization
+$`G (x, y) = (y - y_0)^m \cdot u (x, y)` with {lean}`u` analytic at $`(x_0, y_0)` and
+{lean}`u (x₀, y₀) ≠ 0` holds on a product of balls
+$`\operatorname{ball}(x_0, r) \times \operatorname{ball}(y_0, r)` on which {lean}`u` is analytic and
+nowhere zero. When {lean}`E` is $`\iota \to \mathbb{k}` with its sup norm, this product is a
+polydisc. -/
 theorem AnalyticAt.exists_ball_prod_eq_pow_smul {G u : E × 𝕜 → F} {x₀ : E} {y₀ : 𝕜} {m : ℕ}
     (hu : AnalyticAt 𝕜 u (x₀, y₀)) (hu0 : u (x₀, y₀) ≠ 0)
     (hGu : ∀ᶠ p in 𝓝 (x₀, y₀), G p = (p.2 - y₀) ^ m • u p) :
@@ -75,9 +83,9 @@ end NontriviallyNormedField
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Hadamard's lemma along a graph**: a function `G` analytic at `(x₀, g x₀)` that vanishes on
-the graph `y = g x` of a function `g` analytic at `x₀` is `(y - g x) • H (x, y)` near
-`(x₀, g x₀)`, with `H` analytic at `(x₀, g x₀)`. -/
+/-- *Hadamard's lemma along a graph*: a function {lean}`G` analytic at {lean}`(x₀, g x₀)` that
+vanishes on the graph $`y = g(x)` of a function {lean}`g` analytic at {lean}`x₀` is
+$`(y - g x) \cdot H (x, y)` near {lean}`(x₀, g x₀)`, with $`H` analytic at {lean}`(x₀, g x₀)`. -/
 theorem AnalyticAt.exists_eventuallyEq_sub_smul_of_graph {G : E × 𝕜 → F} {g : E → 𝕜} {x₀ : E}
     (hG : AnalyticAt 𝕜 G (x₀, g x₀)) (hg : AnalyticAt 𝕜 g x₀)
     (h0 : ∀ᶠ x in 𝓝 x₀, G (x, g x) = 0) :
@@ -98,9 +106,9 @@ theorem AnalyticAt.exists_eventuallyEq_sub_smul_of_graph {G : E × 𝕜 → F} {
   filter_upwards [hΨt.eventually hGK] with p hp
   simpa [Φ, Ψ] using hp
 
-/-- **Functions vanishing on two crossing lines.** A function of two scalar variables which is
-analytic at `(a, b)` and vanishes near `(a, b)` on the lines `y = b` and `x = a` is
-`(x - a) (y - b)` times a function analytic at `(a, b)`. -/
+/-- *Functions vanishing on two crossing lines.* A function of two scalar variables which is
+analytic at $`(a, b)` and vanishes near $`(a, b)` on the lines $`y = b` and $`x = a` is
+$`(x - a)(y - b)` times a function analytic at $`(a, b)`. -/
 theorem AnalyticAt.exists_eventuallyEq_mul_smul {G : 𝕜 × 𝕜 → F} {a b : 𝕜}
     (hG : AnalyticAt 𝕜 G (a, b)) (h₁ : ∀ᶠ x in 𝓝 a, G (x, b) = 0)
     (h₂ : ∀ᶠ y in 𝓝 b, G (a, y) = 0) :
@@ -127,10 +135,10 @@ theorem AnalyticAt.exists_eventuallyEq_mul_smul {G : 𝕜 × 𝕜 → F} {a b : 
   rw [Function.comp_apply, Prod.swap_swap, Prod.snd_swap] at hpk
   rw [hp, hpk, smul_smul, mul_comm (p.2 - b), Function.comp_apply]
 
-/-- **Functions vanishing on `xy = S(b)` where `x ≠ 0`.** A function `G (b, x, y)` analytic at a
-point `p` of the hypersurface `xy = S(b)` with `x ≠ 0`, for `S` analytic at the base point of `p`,
-that vanishes near `p` on the hypersurface (written as the graph `y = S(b)/x`), is
-`(xy - S(b)) • K` near `p` with `K` analytic at `p`. -/
+/-- *Functions vanishing on $`xy = S(b)` where $`x \ne 0`.* A function $`G(b, x, y)` analytic at a
+point {lean}`p` of the hypersurface $`xy = S(b)` with $`x \ne 0`, for {lean}`S` analytic at the base
+point of {lean}`p`, that vanishes near {lean}`p` on the hypersurface (written as the graph
+$`y = S(b)/x`), is $`(xy - S(b)) \cdot K` near {lean}`p` with $`K` analytic at {lean}`p`. -/
 theorem AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_fst_ne_zero {G : E × 𝕜 × 𝕜 → F}
     {S : E → 𝕜} {p : E × 𝕜 × 𝕜} (hG : AnalyticAt 𝕜 G p) (hS : AnalyticAt 𝕜 S p.1)
     (hx : p.2.1 ≠ 0) (hp : S p.1 = p.2.1 * p.2.2)
@@ -164,10 +172,10 @@ theorem AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_fst_ne_zero {G : E × �
   congr 1
   field_simp
 
-/-- **Functions vanishing on `xy = S(b)` where `y ≠ 0`.** A function `G (b, x, y)` analytic at a
-point `p` of the hypersurface `xy = S(b)` with `y ≠ 0`, for `S` analytic at the base point of `p`,
-that vanishes near `p` on the hypersurface (written as the graph `x = S(b)/y`), is
-`(xy - S(b)) • K` near `p` with `K` analytic at `p`. -/
+/-- *Functions vanishing on $`xy = S(b)` where $`y \ne 0`.* A function $`G(b, x, y)` analytic at a
+point {lean}`p` of the hypersurface $`xy = S(b)` with $`y \ne 0`, for {lean}`S` analytic at the base
+point of {lean}`p`, that vanishes near {lean}`p` on the hypersurface (written as the graph
+$`x = S(b)/y`), is $`(xy - S(b)) \cdot K` near {lean}`p` with $`K` analytic at {lean}`p`. -/
 theorem AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_snd_ne_zero {G : E × 𝕜 × 𝕜 → F}
     {S : E → 𝕜} {p : E × 𝕜 × 𝕜} (hG : AnalyticAt 𝕜 G p) (hS : AnalyticAt 𝕜 S p.1)
     (hy : p.2.2 ≠ 0) (hp : S p.1 = p.2.1 * p.2.2)
@@ -185,9 +193,10 @@ theorem AnalyticAt.exists_eventuallyEq_mul_sub_smul_of_snd_ne_zero {G : E × �
   filter_upwards [(hτ p).continuousAt.tendsto.eventually hGK] with q hq
   simpa only [Function.comp_apply, τ, mul_comm q.2.2] using hq
 
-/-- **Order in a distinguished variable**, lower bound: a function `G` analytic at `(x₀, y₀)`
-vanishes to order at least `m` in `y` at `y₀` along every slice `x = const` near `x₀` if and only
-if `G (x, y) = (y - y₀) ^ m • u (x, y)` near `(x₀, y₀)` for some `u` analytic at `(x₀, y₀)`. -/
+/-- *Order in a distinguished variable*, lower bound: a function {lean}`G` analytic at $`(x_0, y_0)`
+vanishes to order at least {lean}`m` in $`y` at {lean}`y₀` along every slice $`x = \mathrm{const}`
+near {lean}`x₀` if and only if $`G (x, y) = (y - y_0)^m \cdot u (x, y)` near $`(x_0, y_0)` for some
+$`u` analytic at $`(x_0, y_0)`. -/
 theorem AnalyticAt.eventually_natCast_le_analyticOrderAt_iff {G : E × 𝕜 → F} {x₀ : E} {y₀ : 𝕜}
     (hG : AnalyticAt 𝕜 G (x₀, y₀)) {m : ℕ} :
     (∀ᶠ x in 𝓝 x₀, (m : ℕ∞) ≤ analyticOrderAt (fun y ↦ G (x, y)) y₀) ↔
@@ -217,10 +226,11 @@ theorem AnalyticAt.eventually_natCast_le_analyticOrderAt_iff {G : E × 𝕜 → 
       hu.eventually_analyticAt_curry_right] with x hGux hGx hux
     exact (natCast_le_analyticOrderAt hGx).2 ⟨_, hux, hGux⟩
 
-/-- **Order in a distinguished variable** (McCallum–Parusiński–Paunescu, Lemma 4.4): a function
-`G` analytic at `(x₀, y₀)` vanishes to order exactly `m` in `y` at `y₀` along every slice
-`x = const` near `x₀` if and only if `G (x, y) = (y - y₀) ^ m • u (x, y)` near `(x₀, y₀)` for some
-`u` analytic at `(x₀, y₀)` with `u (x₀, y₀) ≠ 0`. -/
+/-- *Order in a distinguished variable* (McCallum–Parusiński–Paunescu, Lemma 4.4): a function
+{lean}`G` analytic at $`(x_0, y_0)` vanishes to order exactly {lean}`m` in $`y` at {lean}`y₀` along
+every slice $`x = \mathrm{const}` near {lean}`x₀` if and only if
+$`G (x, y) = (y - y_0)^m \cdot u (x, y)` near $`(x_0, y_0)` for some $`u` analytic at $`(x_0, y_0)`
+with $`u (x_0, y_0) \ne 0`. -/
 theorem AnalyticAt.eventually_analyticOrderAt_eq_natCast_iff {G : E × 𝕜 → F} {x₀ : E} {y₀ : 𝕜}
     (hG : AnalyticAt 𝕜 G (x₀, y₀)) {m : ℕ} :
     (∀ᶠ x in 𝓝 x₀, analyticOrderAt (fun y ↦ G (x, y)) y₀ = m) ↔
@@ -248,11 +258,11 @@ theorem AnalyticAt.eventually_analyticOrderAt_eq_natCast_iff {G : E × 𝕜 → 
       hu.eventually_analyticAt_curry_right, hne] with x hGux hGx hux hnex
     exact hGx.analyticOrderAt_eq_natCast.2 ⟨_, hux, hnex, hGux⟩
 
-/-- **Order in a distinguished variable on a product of balls.** A function `G` analytic at
-`(x₀, y₀)` vanishes to order exactly `m` in `y` at `y₀` along every slice `x = const` near `x₀` if
-and only if, on some product of balls around `(x₀, y₀)`, `G (x, y) = (y - y₀) ^ m • u (x, y)` with
-`u` analytic and nowhere zero there. When `E` is `ι → 𝕜` with its sup norm, this product is a
-polydisc. -/
+/-- *Order in a distinguished variable on a product of balls.* A function {lean}`G` analytic at
+$`(x_0, y_0)` vanishes to order exactly {lean}`m` in $`y` at {lean}`y₀` along every slice
+$`x = \mathrm{const}` near {lean}`x₀` if and only if, on some product of balls around $`(x_0, y_0)`,
+$`G (x, y) = (y - y_0)^m \cdot u (x, y)` with $`u` analytic and nowhere zero there. When {lean}`E`
+is $`\iota \to \mathbb{k}` with its sup norm, this product is a polydisc. -/
 theorem AnalyticAt.eventually_analyticOrderAt_eq_natCast_iff_exists_ball {G : E × 𝕜 → F}
     {x₀ : E} {y₀ : 𝕜} (hG : AnalyticAt 𝕜 G (x₀, y₀)) {m : ℕ} :
     (∀ᶠ x in 𝓝 x₀, analyticOrderAt (fun y ↦ G (x, y)) y₀ = m) ↔

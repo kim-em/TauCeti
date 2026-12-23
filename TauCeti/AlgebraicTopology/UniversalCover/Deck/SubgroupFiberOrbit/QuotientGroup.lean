@@ -10,36 +10,40 @@ public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.SubgroupFiberOrbit.Basic
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroup fibre orbits of a regular cover as deck-group quotients
 
-For a regular preconnected covering map, evaluation at any point of a fibre identifies the
-deck group with that fibre. This file records the corresponding quotient-level statement:
-orbits of a subgroup `H ≤ deck p` on the fibre are equivalent to the coset quotient
-`deck p ⧸ H`.
+For a regular preconnected covering map, evaluation at any point of a fibre identifies the deck
+group with that fibre. This file records the corresponding quotient-level statement: orbits of a
+subgroup $`H \le \operatorname{deck}(p)` on the fibre are equivalent to the coset quotient
+$`\operatorname{deck}(p) / H`.
 
 The classification of connected covers uses fibre quotients by subgroups, while the regular-cover
-computation of the deck group of the cover attached to `H` is expressed algebraically as a
+computation of the deck group of the cover attached to $`H` is expressed algebraically as a
 normalizer quotient. The bridge here lets arguments move between those fibre-orbit quotients and
 subgroup quotients without unfolding either construction.
 
 ## Main declarations
 
-* `TauCeti.Deck.subgroupFiberOrbitQuotientEquivQuotientGroup`: identifies
-  `SubgroupFiberOrbitQuotient H b` with `deck p ⧸ H`.
-* `TauCeti.Deck.regularSubgroupFiberOrbitQuotientEquivQuotientGroup`: the regular-cover
+* {forward}`TauCeti.Deck.subgroupFiberOrbitQuotientEquivQuotientGroup`: identifies
+  {name}`TauCeti.Deck.SubgroupFiberOrbitQuotient` for $`H` and $`b` (SubgroupFiberOrbitQuotient H b)
+  with $`\operatorname{deck}(p) / H`.
+* {forward}`TauCeti.Deck.regularSubgroupFiberOrbitQuotientEquivQuotientGroup`: the regular-cover
   specialization that installs the free-transitive deck action on the fibre.
-* `TauCeti.Deck.subgroupFiberOrbitQuotientEquivQuotientGroup_mapOfLE`: compatibility with
+* {forward}`TauCeti.Deck.subgroupFiberOrbitQuotientEquivQuotientGroup_mapOfLE`: compatibility with
   the maps induced by subgroup inclusions.
-* `TauCeti.Deck.subgroupFiberOrbitQuotientBotEquivDeck`: for `H = ⊥`, the quotient is the
-  deck group, with the inverse orientation coming from Mathlib's quotient convention.
-* Endpoint collapse lemmas for `H = ⊤`.
+* {forward}`TauCeti.Deck.subgroupFiberOrbitQuotientBotEquivDeck`: for $`H = \bot`, the quotient is
+  the deck group, with the inverse orientation coming from Mathlib's quotient convention.
+* Endpoint collapse lemmas for $`H = \top`.
 
 ## References
 
 It is a deck-specific specialization of Mathlib's
-`MulAction.equivSubgroupOrbitsQuotientGroup`, the orbit-quotient form of the
+{name}`MulAction.equivSubgroupOrbitsQuotientGroup`, the orbit-quotient form of the
 orbit-stabilizer theorem for free transitive actions.
 -/
 
@@ -68,8 +72,8 @@ noncomputable def regularSubgroupFiberOrbitQuotientEquivQuotientGroup
   @subgroupFiberOrbitQuotientEquivQuotientGroup E B _ p b
     (hreg.fiber_isPretransitive b) (fiber_isCancelSMul (b := b) hp) H e
 
-/-- The inverse quotient equivalence sends the coset of a deck transformation `φ` to the
-`H`-orbit class of the point `φ⁻¹ • e`. -/
+/-- The inverse quotient equivalence sends the coset of a deck transformation {lean}`φ` to the
+{lean}`H`-orbit class of the point $`\varphi^{-1} \cdot e`. -/
 @[simp]
 lemma subgroupFiberOrbitQuotientEquivQuotientGroup_symm_mk
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
@@ -80,7 +84,7 @@ lemma subgroupFiberOrbitQuotientEquivQuotientGroup_symm_mk
     MulAction.equivSubgroupOrbitsQuotientGroup_symm_mk H e φ]
 
 /-- For a regular cover, the inverse quotient equivalence sends the coset of a deck
-transformation `φ` to the `H`-orbit class of `φ⁻¹ • e`. -/
+transformation {lean}`φ` to the {lean}`H`-orbit class of $`\varphi^{-1} \cdot e`. -/
 @[simp]
 lemma regularSubgroupFiberOrbitQuotientEquivQuotientGroup_symm_mk
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
@@ -93,8 +97,8 @@ lemma regularSubgroupFiberOrbitQuotientEquivQuotientGroup_symm_mk
   simp [regularSubgroupFiberOrbitQuotientEquivQuotientGroup,
     subgroupFiberOrbitQuotientEquivQuotientGroup_symm_mk H e φ]
 
-/-- On underlying points, the inverse quotient equivalence sends the coset of `φ` to the
-class of the value of `φ⁻¹` on the chosen fibre point. -/
+/-- On underlying points, the inverse quotient equivalence sends the coset of {lean}`φ` to the
+class of the value of $`\varphi^{-1}` on the chosen fibre point. -/
 lemma subgroupFiberOrbitQuotientEquivQuotientGroup_symm_mk_coe
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
     (H : Subgroup (deck p)) (e : p ⁻¹' {b}) (φ : deck p) :
@@ -118,7 +122,8 @@ lemma subgroupFiberOrbitQuotientEquivQuotientGroup_symm_one
       subgroupFiberOrbitClass H e := by
   rw [subgroupFiberOrbitQuotientEquivQuotientGroup_symm_mk, inv_one, one_smul]
 
-/-- The quotient equivalence sends the orbit class of `φ⁻¹ • e` to the coset of `φ`. -/
+/-- The quotient equivalence sends the orbit class of $`\varphi^{-1} \cdot e` to the coset of
+{lean}`φ`. -/
 lemma subgroupFiberOrbitQuotientEquivQuotientGroup_apply_inv_smul
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
     (H : Subgroup (deck p)) (e : p ⁻¹' {b}) (φ : deck p) :
@@ -129,8 +134,8 @@ lemma subgroupFiberOrbitQuotientEquivQuotientGroup_apply_inv_smul
   exact (subgroupFiberOrbitQuotientEquivQuotientGroup H e).apply_symm_apply
     (QuotientGroup.mk (s := H) φ)
 
-/-- For a regular cover, the quotient equivalence sends the orbit class of `φ⁻¹ • e` to the
-coset of `φ`. -/
+/-- For a regular cover, the quotient equivalence sends the orbit class of $`\varphi^{-1} \cdot e`
+to the coset of {lean}`φ`. -/
 lemma regularSubgroupFiberOrbitQuotientEquivQuotientGroup_apply_inv_smul
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
     (H : Subgroup (deck p)) (e : p ⁻¹' {b}) (φ : deck p) :
@@ -153,7 +158,8 @@ lemma subgroupFiberOrbitQuotientEquivQuotientGroup_apply_base
   simpa using
     subgroupFiberOrbitQuotientEquivQuotientGroup_apply_inv_smul H e (1 : deck p)
 
-/-- The quotient equivalence sends the orbit class of `φ • e` to the coset of `φ⁻¹`. -/
+/-- The quotient equivalence sends the orbit class of $`\varphi \cdot e` to the coset of
+$`\varphi^{-1}`. -/
 @[simp]
 lemma subgroupFiberOrbitQuotientEquivQuotientGroup_apply_smul
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
@@ -164,8 +170,8 @@ lemma subgroupFiberOrbitQuotientEquivQuotientGroup_apply_smul
   simpa using
     subgroupFiberOrbitQuotientEquivQuotientGroup_apply_inv_smul H e φ⁻¹
 
-/-- For a regular cover, the quotient equivalence sends the orbit class of `φ • e` to the
-coset of `φ⁻¹`. -/
+/-- For a regular cover, the quotient equivalence sends the orbit class of $`\varphi \cdot e` to the
+coset of $`\varphi^{-1}`. -/
 @[simp]
 lemma regularSubgroupFiberOrbitQuotientEquivQuotientGroup_apply_smul
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
@@ -177,10 +183,10 @@ lemma regularSubgroupFiberOrbitQuotientEquivQuotientGroup_apply_smul
   let := fiber_isCancelSMul (b := b) hp
   simp [regularSubgroupFiberOrbitQuotientEquivQuotientGroup]
 
-/-- For a free transitive deck action on a fibre, quotienting the fibre by the trivial
-subgroup identifies that quotient with the deck group. The representative convention is the
-same as `subgroupFiberOrbitQuotientEquivQuotientGroup`: the class of `φ • e` corresponds to
-`φ⁻¹`. -/
+/-- For a free transitive deck action on a fibre, quotienting the fibre by the trivial subgroup
+identifies that quotient with the deck group. The representative convention is the same as
+{name}`subgroupFiberOrbitQuotientEquivQuotientGroup`: the class of $`\varphi \cdot e` corresponds to
+$`\varphi^{-1}`. -/
 noncomputable def subgroupFiberOrbitQuotientBotEquivDeck
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
     (e : p ⁻¹' {b}) :
@@ -198,7 +204,8 @@ noncomputable def regularSubgroupFiberOrbitQuotientBotEquivDeck
   letI := fiber_isCancelSMul (b := b) hp
   subgroupFiberOrbitQuotientBotEquivDeck e
 
-/-- The bottom-subgroup quotient-to-deck equivalence sends the class of `φ • e` to `φ⁻¹`. -/
+/-- The bottom-subgroup quotient-to-deck equivalence sends the class of $`\varphi \cdot e` to
+$`\varphi^{-1}`. -/
 @[simp]
 lemma subgroupFiberOrbitQuotientBotEquivDeck_apply_smul
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
@@ -210,7 +217,7 @@ lemma subgroupFiberOrbitQuotientBotEquivDeck_apply_smul
     subgroupFiberOrbitQuotientEquivQuotientGroup_apply_smul]
 
 /-- For a regular cover, the bottom-subgroup quotient-to-deck equivalence sends the class of
-`φ • e` to `φ⁻¹`. -/
+$`\varphi \cdot e` to $`\varphi^{-1}`. -/
 @[simp]
 lemma regularSubgroupFiberOrbitQuotientBotEquivDeck_apply_smul
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
@@ -269,7 +276,7 @@ lemma regularSubgroupFiberOrbitQuotientBotEquivDeck_symm_apply
   simp [regularSubgroupFiberOrbitQuotientBotEquivDeck]
 
 /-- Under the quotient-group equivalence, the full-subgroup fibre quotient lands in the
-unique coset of `deck p ⧸ ⊤`. -/
+unique coset of $`\operatorname{deck}(p) / \top`. -/
 @[simp]
 lemma subgroupFiberOrbitQuotientEquivQuotientGroup_top
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
@@ -280,7 +287,7 @@ lemma subgroupFiberOrbitQuotientEquivQuotientGroup_top
   exact Subsingleton.elim _ _
 
 /-- For a regular cover, the full-subgroup fibre quotient lands in the unique coset of
-`deck p ⧸ ⊤`. -/
+$`\operatorname{deck}(p) / \top`. -/
 @[simp]
 lemma regularSubgroupFiberOrbitQuotientEquivQuotientGroup_top
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)

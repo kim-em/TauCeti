@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Bijection
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness of the cover attached to an action
@@ -17,11 +20,11 @@ the action on its labels is transitive and the label set is nonempty. The genera
 a covering map reduces connectedness to transitivity of monodromy on one fibre; the canonical
 fibre equivalence identifies that monodromy with the given action.
 
-Pointed at a label `a`, the cover recovers the stabilizer of `a`
-(`TauCeti.UniversalCover.range_mapOfEq_actionCoverProj`). So for a transitive action the cover
-is, over `X`, the quotient of the universal cover by that stabilizer
-(`TauCeti.UniversalCover.exists_homeomorph_subgroupQuotient_of_stabilizer_eq`); applied to the
-labels of one orbit, this identifies each component of a general action cover.
+Pointed at a label $`a`, the cover recovers the stabilizer of $`a`
+({forward}`TauCeti.UniversalCover.range_mapOfEq_actionCoverProj`). So for a transitive action the
+cover is, over $`X`, the quotient of the universal cover by that stabilizer
+({forward}`TauCeti.UniversalCover.exists_homeomorph_subgroupQuotient_of_stabilizer_eq`); applied to
+the labels of one orbit, this identifies each component of a general action cover.
 -/
 
 public section
@@ -78,8 +81,9 @@ theorem pathConnectedSpace_actionCover_iff :
       _ = actionCoverFiberEquiv x₀ A b := congrArg (actionCoverFiberEquiv x₀ A) hg
       _ = e' := he'.symm
 
-/-- **The cover attached to `A`, pointed at a label, recovers its stabilizer**: the loop classes
-of `X` that lift to loops of the cover at the point labelled `a` are those fixing `a`. -/
+/-- *The cover attached to {lean}`A`, pointed at a label, recovers its stabilizer*: the loop classes
+of {lean}`X` that lift to loops of the cover at the point labelled {lean}`a` are those fixing
+{lean}`a`. -/
 theorem range_mapOfEq_actionCoverProj (a : A) :
     (FundamentalGroup.mapOfEq ⟨actionCoverProj x₀ A, continuous_actionCoverProj x₀ A⟩
         (actionCoverFiberEquiv x₀ A a).property).range =
@@ -89,10 +93,10 @@ theorem range_mapOfEq_actionCoverProj (a : A) :
     monodromy_actionCoverFiberEquiv, (actionCoverFiberEquiv x₀ A).injective.eq_iff,
     MulAction.mem_stabilizer_iff]
 
-/-- **A transitive action cover is the cover of a stabilizer.** If `π₁(X, x₀)` acts transitively
-on `A` and the stabilizer of the label `a` is `H`, the cover attached to `A` is homeomorphic over
-`X` to the quotient of the universal cover by `H`, by a homeomorphism carrying the point labelled
-`a` to the distinguished point. -/
+/-- *A transitive action cover is the cover of a stabilizer.* If $`\pi_1(X, x_0)` acts transitively
+on {lean}`A` and the stabilizer of the label {lean}`a` is {lean}`H`, the cover attached to {lean}`A`
+is homeomorphic over {lean}`X` to the quotient of the universal cover by {lean}`H`, by a
+homeomorphism carrying the point labelled {lean}`a` to the distinguished point. -/
 theorem exists_homeomorph_subgroupQuotient_of_stabilizer_eq
     [MulAction.IsPretransitive (FundamentalGroup X x₀) A] {a : A}
     {H : Subgroup (FundamentalGroup X x₀)}

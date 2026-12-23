@@ -8,40 +8,62 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algorithmic differentiation on a register machine
 
-A program acts on a finite register file `ι → ℝ` as a list of elemental steps
-`v_out ← φ(v_{args 0}, …, v_{args (a-1)})` (Griewank–Walther, *Evaluating Derivatives*, 2nd ed.,
-Table 2.2, p. 19). Each step carries an open domain on which its elemental function `φ` has the
-derivative `dφ` (Assumption (ED), p. 23). Arguments may alias each other and the output register,
-and later steps read the overwritten state.
+A program acts on a finite register file $`\iota \to \mathbb{R}` as a list of elemental steps
+$`v_{\mathrm{out}} \leftarrow \varphi(v_{\operatorname{args}(0)}, \ldots, v_{\operatorname{args}(a-1)})`
+(Griewank–Walther, _Evaluating Derivatives_, 2nd ed., Table 2.2, p. 19). Each step carries an open
+domain on which its elemental function
+{forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.φ)}`φ` has the derivative
+{forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.dφ)}`dφ` (Assumption (ED), p.
+23). Arguments may alias each other and the output register, and later steps read the overwritten
+state.
 
 ## Main definitions
 
-* `ElementalStep`: one step, with `ElementalStep.exec`, the tangent step `ElementalStep.tangent`
+* {forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep)}`ElementalStep`: one step,
+  with
+  {forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.exec)}`ElementalStep.exec`, the
+  tangent step
+  {forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.tangent)}`ElementalStep.tangent`
   (the elementary Jacobian (3.7), p. 39, on the register file) and the adjoint step
-  `ElementalStep.adjoint` (its transpose (3.11), p. 40).
-* `run`, `runDom`, `runTangent`, `runAdjoint`: execution of a program, its domain, the forward
-  sweep and the reverse sweep, with their behaviour under concatenation of programs
-  (`run_append`, `mem_runDom_append`, `runTangent_append`, `runAdjoint_append`).
+  {forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.adjoint)}`ElementalStep.adjoint`
+  (its transpose (3.11), p. 40).
+* {forward (full := TauCeti.AlgorithmicDifferentiation.run)}`run`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runDom)}`runDom`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runTangent)}`runTangent`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runAdjoint)}`runAdjoint`: execution of a
+  program, its domain, the forward sweep and the reverse sweep, with their behaviour under
+  concatenation of programs
+  ({forward (full := TauCeti.AlgorithmicDifferentiation.run_append)}`run_append`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.mem_runDom_append)}`mem_runDom_append`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runTangent_append)}`runTangent_append`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runAdjoint_append)}`runAdjoint_append`).
 
 ## Main results
 
-* `isOpen_runDom_and_contDiffOn`: the domain of a program is open, and the program is `C^d` on it
-  when every elemental function is `C^d` on its domain (Proposition 2.1, p. 23).
-* `runTangent_eq_fderiv`: the forward sweep computes the derivative of the program.
-* `runAdjoint_pairing`: the reverse sweep is the transpose of the forward sweep,
-  `⟨xBar, xDot⟩ = ⟨yBar, yDot⟩`, at every state.
-* `runAdjoint_single_eq_fderiv`: the reverse sweep seeded with a unit vector computes the gradient
-  of one output register.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.isOpen_runDom_and_contDiffOn)}`isOpen_runDom_and_contDiffOn`:
+  the domain of a program is open, and the program is $`C^d` on it when every elemental function is
+  $`C^d` on its domain (Proposition 2.1, p. 23).
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runTangent_eq_fderiv)}`runTangent_eq_fderiv`:
+  the forward sweep computes the derivative of the program.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runAdjoint_pairing)}`runAdjoint_pairing`: the
+  reverse sweep is the transpose of the forward sweep,
+  $`\langle \mathit{xBar}, \mathit{xDot} \rangle = \langle \mathit{yBar}, \mathit{yDot} \rangle`, at
+  every state.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runAdjoint_single_eq_fderiv)}`runAdjoint_single_eq_fderiv`:
+  the reverse sweep seeded with a unit vector computes the gradient of one output register.
 
 ## References
 
-* A. Griewank, A. Walther, *Evaluating Derivatives*, 2nd ed., SIAM, 2008, Chapters 2 and 3.
-* B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>),
-  `NASC/NonlinearEquations/AutomaticDifferentiation.lean`, proves the forward and reverse identities
+* A. Griewank, A. Walther, _Evaluating Derivatives_, 2nd ed., SIAM, 2008, Chapters 2 and 3.
+* B. Braams, lean-NASC ({url}`https://github.com/bjbraams/lean-NASC`), the file
+  NASC/NonlinearEquations/AutomaticDifferentiation.lean, proves the forward and reverse identities
   for a fixed instruction set without domains; the open-domain model here is new.
 -/
 
@@ -54,9 +76,12 @@ open Set
 namespace TauCeti
 namespace AlgorithmicDifferentiation
 
-/-- An elemental step `v_out ← φ(v_{args 0}, …, v_{args (a-1)})` on the register file `ι → ℝ`,
-with the open domain of `φ` and its derivative `dφ` there. Arguments may alias each other and
-the output register. -/
+/-- An elemental step
+$`v_{\mathrm{out}} \leftarrow \varphi(v_{\operatorname{args}(0)}, \ldots, v_{\operatorname{args}(a-1)})`
+on the register file $`\iota \to \mathbb{R}`, with the open domain of
+{forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.φ)}`φ` and its derivative
+{forward (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.dφ)}`dφ` there. Arguments may
+alias each other and the output register. -/
 structure ElementalStep (ι : Type*) where
   /-- The number of arguments. -/
   arity : ℕ
@@ -72,40 +97,44 @@ structure ElementalStep (ι : Type*) where
   φ : (Fin arity → ℝ) → ℝ
   /-- Its derivative. -/
   dφ : (Fin arity → ℝ) → (Fin arity → ℝ) →L[ℝ] ℝ
-  /-- `dφ` is the derivative of `φ` on the domain. -/
+  /-- {name (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.dφ)}`dφ` is the derivative of
+  {name (full := TauCeti.AlgorithmicDifferentiation.ElementalStep.φ)}`φ` on the domain. -/
   hasFDerivAt : ∀ u ∈ dom, HasFDerivAt φ (dφ u) u
 
 variable {ι : Type*} [DecidableEq ι]
 
 namespace ElementalStep
 
-/-- Execution of one step: overwrite the output register with `φ` of the arguments. -/
+/-- Execution of one step: overwrite the output register with {name}`φ` of the arguments. -/
 def exec (I : ElementalStep ι) (v : ι → ℝ) : ι → ℝ :=
   Function.update v I.out (I.φ (v ∘ I.args))
 
-/-- The tangent step `vDot out ← Σ_j ∂_j φ · vDot (args j)` at the state `v`: the elementary
-Jacobian of Griewank–Walther (3.7) acting on the register file. -/
+/-- The tangent step
+$`\operatorname{vDot}(\mathrm{out}) \leftarrow \sum_j \partial_j \varphi \cdot \operatorname{vDot}(\operatorname{args}(j))`
+at the state {lean}`v`: the elementary Jacobian of Griewank–Walther (3.7) acting on the register
+file. -/
 def tangent (I : ElementalStep ι) (v vDot : ι → ℝ) : ι → ℝ :=
   Function.update vDot I.out (I.dφ (v ∘ I.args) (vDot ∘ I.args))
 
-/-- The adjoint step at the state `v`, the transpose (3.11) of Griewank–Walther with overwriting:
-read `c = vBar out`, set `vBar out ← 0`, then add `c · ∂_j φ` to `vBar (args j)` for every
-`j`. -/
+/-- The adjoint step at the state {lean}`v`, the transpose (3.11) of Griewank–Walther with
+overwriting: read $`c = \operatorname{vBar}(\mathrm{out})`, set
+$`\operatorname{vBar}(\mathrm{out}) \leftarrow 0`, then add $`c \cdot \partial_j \varphi` to
+$`\operatorname{vBar}(\operatorname{args}(j))` for every $`j`. -/
 def adjoint (I : ElementalStep ι) (v vBar : ι → ℝ) : ι → ℝ :=
   Function.update vBar I.out 0 +
     ∑ j, Pi.single (I.args j) (vBar I.out * I.dφ (v ∘ I.args) (Pi.single j 1))
 
-/-- Unfold `ElementalStep.exec`. -/
+/-- Unfold {name}`ElementalStep.exec`. -/
 theorem exec_def (I : ElementalStep ι) (v : ι → ℝ) :
     I.exec v = Function.update v I.out (I.φ (v ∘ I.args)) := by
   rw [exec]
 
-/-- Unfold `ElementalStep.tangent`. -/
+/-- Unfold {name}`ElementalStep.tangent`. -/
 theorem tangent_def (I : ElementalStep ι) (v vDot : ι → ℝ) :
     I.tangent v vDot = Function.update vDot I.out (I.dφ (v ∘ I.args) (vDot ∘ I.args)) := by
   rw [tangent]
 
-/-- Unfold `ElementalStep.adjoint`. -/
+/-- Unfold {name}`ElementalStep.adjoint`. -/
 theorem adjoint_def (I : ElementalStep ι) (v vBar : ι → ℝ) :
     I.adjoint v vBar = Function.update vBar I.out 0 +
       ∑ j, Pi.single (I.args j) (vBar I.out * I.dφ (v ∘ I.args) (Pi.single j 1)) := by
@@ -116,11 +145,11 @@ private def argsCLM (I : ElementalStep ι) : (ι → ℝ) →L[ℝ] (Fin I.arity
   ContinuousLinearMap.pi fun k => ContinuousLinearMap.proj (I.args k)
 
 omit [DecidableEq ι] in
-/-- The map `argsCLM` reads the argument registers. -/
+/-- The map {name}`argsCLM` reads the argument registers. -/
 private theorem argsCLM_apply (I : ElementalStep ι) (v : ι → ℝ) : I.argsCLM v = v ∘ I.args :=
   rfl
 
-/-- One step, register by register, with the arguments read through `argsCLM`. -/
+/-- One step, register by register, with the arguments read through {name}`argsCLM`. -/
 private theorem exec_eq_ite (I : ElementalStep ι) :
     I.exec = fun w j => if j = I.out then I.φ (I.argsCLM w) else w j := by
   funext w j
@@ -144,7 +173,7 @@ theorem exists_hasFDerivAt_exec [Finite ι] (I : ElementalStep ι) {v : ι → �
     split_ifs <;>
       simp only [ContinuousLinearMap.comp_apply, argsCLM_apply, ContinuousLinearMap.proj_apply]
 
-/-- One step is `C^d` where its arguments lie in the domain, if its elemental function is. -/
+/-- One step is $`C^d` where its arguments lie in the domain, if its elemental function is. -/
 theorem contDiffOn_exec [Fintype ι] (I : ElementalStep ι) {d : WithTop ℕ∞}
     (hI : ContDiffOn ℝ d I.φ I.dom) : ContDiffOn ℝ d I.exec {v | v ∘ I.args ∈ I.dom} := by
   rw [exec_eq_ite]
@@ -200,12 +229,12 @@ def runDom : List (ElementalStep ι) → Set (ι → ℝ)
   | [] => univ
   | I :: P => {v | v ∘ I.args ∈ I.dom ∧ I.exec v ∈ runDom P}
 
-/-- The forward (tangent) sweep at the state `v`. -/
+/-- The forward (tangent) sweep at the state $`v`. -/
 def runTangent : List (ElementalStep ι) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ)
   | [], _, vDot => vDot
   | I :: P, v, vDot => runTangent P (I.exec v) (I.tangent v vDot)
 
-/-- The reverse (adjoint) sweep at the state `v`: the steps are undone in reverse order, each at
+/-- The reverse (adjoint) sweep at the state $`v`: the steps are undone in reverse order, each at
 the register state before it. -/
 def runAdjoint : List (ElementalStep ι) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ)
   | [], _, vBar => vBar
@@ -214,16 +243,16 @@ def runAdjoint : List (ElementalStep ι) → (ι → ℝ) → (ι → ℝ) → (
 /-- The empty program does nothing. -/
 @[simp] theorem run_nil (v : ι → ℝ) : run [] v = v := by rw [run]
 
-/-- Running `I :: P` runs `I`, then `P`. -/
+/-- Running $`I :: P` runs {lean}`I`, then {lean}`P`. -/
 @[simp] theorem run_cons (I : ElementalStep ι) (P : List (ElementalStep ι)) (v : ι → ℝ) :
     run (I :: P) v = run P (I.exec v) := by rw [run]
 
-/-- Running `I :: P` is running `P` after `I`, as a composition. -/
+/-- Running $`I :: P` is running {lean}`P` after {lean}`I`, as a composition. -/
 theorem run_cons_eq_comp (I : ElementalStep ι) (P : List (ElementalStep ι)) :
     run (I :: P) = run P ∘ I.exec :=
   funext fun v => run_cons I P v
 
-/-- Running `P ++ Q` runs `P`, then `Q`. -/
+/-- Running $`P ++ Q` runs {lean}`P`, then {lean}`Q`. -/
 @[simp] theorem run_append (P Q : List (ElementalStep ι)) (v : ι → ℝ) :
     run (P ++ Q) v = run Q (run P v) := by
   induction P generalizing v with
@@ -233,16 +262,16 @@ theorem run_cons_eq_comp (I : ElementalStep ι) (P : List (ElementalStep ι)) :
 /-- The domain of the empty program is everything. -/
 @[simp] theorem runDom_nil : runDom ([] : List (ElementalStep ι)) = univ := by rw [runDom]
 
-/-- Unfold the domain of `I :: P`. -/
+/-- Unfold the domain of $`I :: P`. -/
 theorem runDom_cons (I : ElementalStep ι) (P : List (ElementalStep ι)) :
     runDom (I :: P) = {v | v ∘ I.args ∈ I.dom ∧ I.exec v ∈ runDom P} := by rw [runDom]
 
-/-- Membership in the domain of `I :: P`. -/
+/-- Membership in the domain of $`I :: P`. -/
 @[simp] theorem mem_runDom_cons {I : ElementalStep ι} {P : List (ElementalStep ι)}
     {v : ι → ℝ} : v ∈ runDom (I :: P) ↔ v ∘ I.args ∈ I.dom ∧ I.exec v ∈ runDom P := by
   rw [runDom_cons, Set.mem_ofPred_eq]
 
-/-- Membership in the domain of `P ++ Q`. -/
+/-- Membership in the domain of $`P ++ Q`. -/
 @[simp] theorem mem_runDom_append {P Q : List (ElementalStep ι)} {v : ι → ℝ} :
     v ∈ runDom (P ++ Q) ↔ v ∈ runDom P ∧ run P v ∈ runDom Q := by
   induction P generalizing v with
@@ -253,12 +282,13 @@ theorem runDom_cons (I : ElementalStep ι) (P : List (ElementalStep ι)) :
 @[simp] theorem runTangent_nil (v vDot : ι → ℝ) : runTangent [] v vDot = vDot := by
   rw [runTangent]
 
-/-- The forward sweep of `I :: P`. -/
+/-- The forward sweep of $`I :: P`. -/
 @[simp] theorem runTangent_cons (I : ElementalStep ι) (P : List (ElementalStep ι))
     (v vDot : ι → ℝ) : runTangent (I :: P) v vDot = runTangent P (I.exec v) (I.tangent v vDot) := by
   rw [runTangent]
 
-/-- The forward sweep of `P ++ Q`: the sweep of `P`, then that of `Q` at the state `run P v`. -/
+/-- The forward sweep of $`P ++ Q`: the sweep of {lean}`P`, then that of {lean}`Q` at the state
+{lean}`run P v`. -/
 @[simp] theorem runTangent_append (P Q : List (ElementalStep ι)) (v vDot : ι → ℝ) :
     runTangent (P ++ Q) v vDot = runTangent Q (run P v) (runTangent P v vDot) := by
   induction P generalizing v vDot with
@@ -269,12 +299,13 @@ theorem runDom_cons (I : ElementalStep ι) (P : List (ElementalStep ι)) :
 @[simp] theorem runAdjoint_nil (v vBar : ι → ℝ) : runAdjoint [] v vBar = vBar := by
   rw [runAdjoint]
 
-/-- The reverse sweep of `I :: P`. -/
+/-- The reverse sweep of $`I :: P`. -/
 @[simp] theorem runAdjoint_cons (I : ElementalStep ι) (P : List (ElementalStep ι))
     (v vBar : ι → ℝ) : runAdjoint (I :: P) v vBar = I.adjoint v (runAdjoint P (I.exec v) vBar) := by
   rw [runAdjoint]
 
-/-- The reverse sweep of `P ++ Q`: the sweep of `Q` at the state `run P v`, then that of `P`. -/
+/-- The reverse sweep of $`P ++ Q`: the sweep of {lean}`Q` at the state {lean}`run P v`, then that
+of {lean}`P`. -/
 @[simp] theorem runAdjoint_append (P Q : List (ElementalStep ι)) (v vBar : ι → ℝ) :
     runAdjoint (P ++ Q) v vBar = runAdjoint P v (runAdjoint Q (run P v) vBar) := by
   induction P generalizing v with
@@ -310,7 +341,7 @@ theorem runTangent_eq_fderiv [Finite ι] (P : List (ElementalStep ι)) {v : ι �
 variable [Fintype ι]
 
 /-- Smoothness of composite functions (Griewank–Walther, Proposition 2.1): the domain of a
-program is open, and the program is `C^d` there when every elemental function is `C^d` on its
+program is open, and the program is $`C^d` there when every elemental function is $`C^d` on its
 domain. -/
 theorem isOpen_runDom_and_contDiffOn (P : List (ElementalStep ι)) {d : WithTop ℕ∞}
     (hP : ∀ I ∈ P, ContDiffOn ℝ d I.φ I.dom) :
@@ -331,17 +362,17 @@ theorem isOpen_runDom_and_contDiffOn (P : List (ElementalStep ι)) {d : WithTop 
       exact hc.comp ((I.contDiffOn_exec (hP I List.mem_cons_self)).mono fun v hv =>
         (mem_runDom_cons.1 hv).1) fun v hv => (mem_runDom_cons.1 hv).2
 
-/-- The reverse sweep is the transpose of the forward sweep (Griewank–Walther, (3.4) and
-(3.10)): `⟨xBar, xDot⟩ = ⟨yBar, yDot⟩`. No domain hypothesis is needed; the identity is
-algebraic. -/
+/-- The reverse sweep is the transpose of the forward sweep (Griewank–Walther, (3.4) and (3.10)):
+$`\langle \mathit{xBar}, \mathit{xDot} \rangle = \langle \mathit{yBar}, \mathit{yDot} \rangle`. No
+domain hypothesis is needed; the identity is algebraic. -/
 theorem runAdjoint_pairing (P : List (ElementalStep ι)) (v vBar vDot : ι → ℝ) :
     ∑ i, runAdjoint P v vBar i * vDot i = ∑ i, vBar i * runTangent P v vDot i := by
   induction P generalizing v vDot with
   | nil => simp
   | cons I P ih => rw [runAdjoint_cons, runTangent_cons, I.adjoint_pairing, ih]
 
-/-- The reverse sweep seeded with the `o`-th unit vector computes the gradient of the `o`-th
-output register (Griewank–Walther, (3.3)). -/
+/-- The reverse sweep seeded with the {lean}`o`-th unit vector computes the gradient of the
+{lean}`o`-th output register (Griewank–Walther, (3.3)). -/
 theorem runAdjoint_single_eq_fderiv (P : List (ElementalStep ι)) {v : ι → ℝ}
     (hv : v ∈ runDom P) (o : ι) (vDot : ι → ℝ) :
     ∑ i, runAdjoint P v (Pi.single o 1) i * vDot i = fderiv ℝ (fun w ↦ run P w o) v vDot := by

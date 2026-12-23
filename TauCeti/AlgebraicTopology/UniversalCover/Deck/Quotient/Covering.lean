@@ -8,15 +8,19 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.ActingGroup
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.Basic
 public import TauCeti.Topology.Covering.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A regular covering is a quotient covering map for its deck group
 
-For a covering map `p : E → B` with preconnected total space whose deck action is regular
-(surjective, with `deck p` acting transitively on every fibre), `p` exhibits `B` as the
-quotient of `E` by the deck transformation group: `p` is a `IsQuotientCoveringMap` for
-`deck p`. This is the deck-side formulation of `UniversalCover x₀ / π₁(X, x₀) ≃ X`, packaged so
-that it consumes Mathlib's quotient covering map theory rather than re-deriving it.
+For a covering map $`p : E \to B` with preconnected total space whose deck action is regular
+(surjective, with $`\operatorname{deck}(p)` acting transitively on every fibre), $`p` exhibits $`B`
+as the quotient of $`E` by the deck transformation group: $`p` is a {name}`IsQuotientCoveringMap`
+for $`\operatorname{deck}(p)`. This is the deck-side formulation of
+$`\operatorname{UniversalCover}(x_0) / \pi_1(X, x_0) \simeq X`, packaged so that it consumes
+Mathlib's quotient covering map theory rather than re-deriving it.
 
 Conversely, a quotient covering map has regular deck action, for any acting group: its
 fibres are the orbits, and translation by a group element is a deck transformation. For a
@@ -25,18 +29,19 @@ for the deck group and regularity of the deck action.
 
 ## Main declarations
 
-* `TauCeti.Deck.IsRegular.isQuotientCoveringMap`: a regular, preconnected covering map is a
+* {forward}`TauCeti.Deck.IsRegular.isQuotientCoveringMap`: a regular, preconnected covering map is a
   quotient covering map for its deck group.
-* `IsQuotientCoveringMap.isRegular`: quotient covering maps have regular deck action, whatever
-  the acting group.
-* `TauCeti.Deck.isQuotientCoveringMap_iff_isRegular`: for a preconnected covering map, being a
-  quotient covering map for the deck group is equivalent to regularity of the deck action.
-* `TauCeti.Deck.IsRegular.isOpenQuotientMap`: a regular covering map is an open quotient map.
+* {forward}`IsQuotientCoveringMap.isRegular`: quotient covering maps have regular deck action,
+  whatever the acting group.
+* {forward}`TauCeti.Deck.isQuotientCoveringMap_iff_isRegular`: for a preconnected covering map,
+  being a quotient covering map for the deck group is equivalent to regularity of the deck action.
+* {forward}`TauCeti.Deck.IsRegular.isOpenQuotientMap`: a regular covering map is an open quotient
+  map.
 
 ## References
 
-Mathlib's quotient covering map theory is `IsQuotientCoveringMap`
-(`Mathlib/Topology/Covering/Quotient.lean`).
+Mathlib's quotient covering map theory is {name}`IsQuotientCoveringMap`
+({module}`Mathlib.Topology.Covering.Quotient`).
 -/
 
 public section
@@ -48,7 +53,7 @@ variable {E B : Type*} [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
 namespace Deck
 
 /-- A regular covering map with preconnected total space is a quotient covering map for its
-deck transformation group: it presents the base as the quotient `E / deck p`. -/
+deck transformation group: it presents the base as the quotient $`E / \operatorname{deck}(p)`. -/
 theorem IsRegular.isQuotientCoveringMap [PreconnectedSpace E] (hreg : IsRegular p)
     (hp : IsCoveringMap p) : IsQuotientCoveringMap p (deck p) := by
   rw [isQuotientCoveringMap_iff_isCoveringMap_and]

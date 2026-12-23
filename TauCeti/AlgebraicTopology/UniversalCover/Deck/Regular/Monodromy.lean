@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Monodromy
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity from one fibre
@@ -18,14 +21,14 @@ regularity to a condition at a single chosen fibre.
 
 ## Main declarations
 
-* `TauCeti.Deck.isRegular_iff_fiber_isPretransitive`: over a path-connected base, a covering is
-  regular exactly when its deck group acts transitively on one chosen fibre.
+* {forward}`TauCeti.Deck.isRegular_iff_fiber_isPretransitive`: over a path-connected base, a
+  covering is regular exactly when its deck group acts transitively on one chosen fibre.
 
 ## References
 
 The proof uses Junyan Xu's path-lifting and monodromy API in
-`Mathlib.Topology.Homotopy.Lifting`. It supplies the fibre-transport step of the regular cover
-criterion.
+{module}`Mathlib.Topology.Homotopy.Lifting`. It supplies the fibre-transport step of the regular
+cover criterion.
 -/
 
 public section
@@ -41,7 +44,7 @@ variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {p : E → X}
 exactly when the deck action on that one fibre is transitive.
 
 Monodromy transports transitivity to every other fibre. The chosen point also transports to
-every fibre, proving the surjectivity required by `Deck.IsRegular`. -/
+every fibre, proving the surjectivity required by {name}`Deck.IsRegular`. -/
 theorem isRegular_iff_fiber_isPretransitive [PathConnectedSpace X]
     (hp : IsCoveringMap p) (e : p ⁻¹' {x}) :
     IsRegular p ↔ MulAction.IsPretransitive (deck p) (p ⁻¹' {x}) := by

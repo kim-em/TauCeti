@@ -7,26 +7,35 @@ module
 
 public import Mathlib.Algebra.BigOperators.Finprod
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplex coefficients and support of twisted singular chains
 
-Each degree of the twisted singular chain complex `twistedChainComplex L` is the coproduct, over
-singular `k`-simplices `σ`, of the fibre of `L` at `initialVertex σ`. Projecting onto the summand
-of a simplex `ρ` gives the coefficient morphism `twistedChainComplexCoeff L ρ`.
+Each degree of the twisted singular chain complex $`\operatorname{twistedChainComplex}(L)` is the
+coproduct, over singular $`k`-simplices $`\sigma`, of the fibre of $`L` at
+{forward_lean (ns := TauCeti.LocalCoefficientSystem)}`initialVertex σ`. Projecting onto the summand
+of a simplex $`\rho` gives the coefficient morphism
+$`\operatorname{twistedChainComplexCoeff}(L, \rho)`.
 
 This file develops the coefficient projections of twisted singular chains: extensionality by
-coefficients (`twistedChainComplex_ext_coeff`), finite support
-(`finite_support_twistedChainComplexCoeff`), finite-sum reconstruction
-(`sum_ιTwistedChainComplex_twistedChainComplexCoeff`,
-`finsum_ιTwistedChainComplex_twistedChainComplexCoeff`), preservation of support under the
-boundary map (`range_simplexMap_subset_of_twistedChainComplexCoeff_d_ne_zero`), and compatibility
-with the chain map induced by an injective continuous map
-(`twistedChainComplexMap_f_comp_twistedChainComplexCoeff`).
+coefficients
+({forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplex_ext_coeff)}`twistedChainComplex_ext_coeff`),
+finite support
+({forward (full := TauCeti.LocalCoefficientSystem.finite_support_twistedChainComplexCoeff)}`finite_support_twistedChainComplexCoeff`),
+finite-sum reconstruction
+({forward (full := TauCeti.LocalCoefficientSystem.sum_ιTwistedChainComplex_twistedChainComplexCoeff)}`sum_ιTwistedChainComplex_twistedChainComplexCoeff`,
+{forward (full := TauCeti.LocalCoefficientSystem.finsum_ιTwistedChainComplex_twistedChainComplexCoeff)}`finsum_ιTwistedChainComplex_twistedChainComplexCoeff`),
+preservation of support under the boundary map
+({forward (full := TauCeti.LocalCoefficientSystem.range_simplexMap_subset_of_twistedChainComplexCoeff_d_ne_zero)}`range_simplexMap_subset_of_twistedChainComplexCoeff_d_ne_zero`),
+and compatibility with the chain map induced by an injective continuous map
+({forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_comp_twistedChainComplexCoeff)}`twistedChainComplexMap_f_comp_twistedChainComplexCoeff`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -51,39 +60,39 @@ section Coeff
 variable (L : LocalCoefficientSystem.{u, v, max v w} R X) {k : ℕ}
 
 open Classical in
-/-- The coefficient of a twisted chain on a singular `k`-simplex `ρ`: the projection of the
-coproduct of simplex fibres onto the summand of `ρ`. -/
+/-- The coefficient of a twisted chain on a singular {lean}`k`-simplex {lean}`ρ`: the projection of
+the coproduct of simplex fibres onto the summand of {lean}`ρ`. -/
 def twistedChainComplexCoeff (ρ : (TopCat.toSSet.obj X) _⦋k⦌) :
     (twistedChainComplex L).X k ⟶ L.obj (initialVertex ρ) :=
   twistedChainComplexDesc L fun σ ↦ if h : σ = ρ then eqToHom (by rw [h]) else 0
 
-/-- The coefficient on `ρ` of a chain supported on `ρ` is its coefficient. -/
+/-- The coefficient on {lean}`ρ` of a chain supported on {lean}`ρ` is its coefficient. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_twistedChainComplexCoeff (ρ : (TopCat.toSSet.obj X) _⦋k⦌) :
     ιTwistedChainComplex L k ρ ≫ twistedChainComplexCoeff L ρ = 𝟙 _ := by
   simp [twistedChainComplexCoeff]
 
-/-- The coefficient on `ρ` of a chain supported on a different simplex vanishes. -/
+/-- The coefficient on {lean}`ρ` of a chain supported on a different simplex vanishes. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_twistedChainComplexCoeff_of_ne {σ ρ : (TopCat.toSSet.obj X) _⦋k⦌}
     (h : σ ≠ ρ) : ιTwistedChainComplex L k σ ≫ twistedChainComplexCoeff L ρ = 0 := by
   simp [twistedChainComplexCoeff, h]
 
-/-- The coefficient on `ρ` of a chain supported on `ρ` is its coefficient. -/
+/-- The coefficient on {lean}`ρ` of a chain supported on {lean}`ρ` is its coefficient. -/
 @[simp]
 lemma twistedChainComplexCoeff_ιTwistedChainComplex_apply (ρ : (TopCat.toSSet.obj X) _⦋k⦌)
     (x : L.obj (initialVertex ρ)) :
     (twistedChainComplexCoeff L ρ).hom ((ιTwistedChainComplex L k ρ).hom x) = x :=
   congrArg (fun f ↦ f.hom x) (ιTwistedChainComplex_twistedChainComplexCoeff L ρ)
 
-/-- The coefficient on `ρ` of a chain supported on a different simplex vanishes. -/
+/-- The coefficient on {lean}`ρ` of a chain supported on a different simplex vanishes. -/
 @[simp]
 lemma twistedChainComplexCoeff_ιTwistedChainComplex_apply_of_ne
     {σ ρ : (TopCat.toSSet.obj X) _⦋k⦌} (h : σ ≠ ρ) (x : L.obj (initialVertex σ)) :
     (twistedChainComplexCoeff L ρ).hom ((ιTwistedChainComplex L k σ).hom x) = 0 :=
   congrArg (fun f ↦ f.hom x) (ιTwistedChainComplex_twistedChainComplexCoeff_of_ne L h)
 
-/-- A chain supported on a single simplex `τ` only has a nonzero coefficient on `τ`. -/
+/-- A chain supported on a single simplex {lean}`τ` only has a nonzero coefficient on {lean}`τ`. -/
 lemma eq_of_twistedChainComplexCoeff_ιTwistedChainComplex_ne_zero
     {σ τ : (TopCat.toSSet.obj X) _⦋k⦌} {x : L.obj (initialVertex τ)}
     (h : (twistedChainComplexCoeff L σ).hom ((ιTwistedChainComplex L k τ).hom x) ≠ 0) : τ = σ :=
@@ -145,8 +154,9 @@ lemma finite_support_twistedChainComplexCoeff (y : (twistedChainComplex L).X k) 
   refine (e.hom.hom y).support.finite_toSet.subset fun ρ hρ ↦ ?_
   simpa [twistedChainComplexCoeff_eq_component, e, ← DirectSum.apply_eq_component] using hρ
 
-/-- The coefficient on `τ` of a finite sum of chains, each supported on a single simplex of `s`, is
-the summand on `τ`, provided that this summand vanishes when `τ ∉ s`. -/
+/-- The coefficient on {lean}`τ` of a finite sum of chains, each supported on a single simplex of
+{lean}`s`, is the summand on {lean}`τ`, provided that this summand vanishes when $`\tau \notin s`.
+-/
 lemma twistedChainComplexCoeff_sum_ιTwistedChainComplex_apply
     {s : Finset ((TopCat.toSSet.obj X) _⦋k⦌)}
     (f : ∀ σ : (TopCat.toSSet.obj X) _⦋k⦌, L.obj (initialVertex σ))
@@ -180,8 +190,8 @@ lemma finsum_ιTwistedChainComplex_twistedChainComplexCoeff (y : (twistedChainCo
       twistedChainComplexCoeff_ιTwistedChainComplex_apply_of_ne L hσ _,
     twistedChainComplexCoeff_ιTwistedChainComplex_apply]
 
-/-- The coefficient on a `k`-simplex `ρ` of the boundary of a chain supported on a
-`(k + 1)`-simplex `σ` vanishes unless `ρ` is a face of `σ`. -/
+/-- The coefficient on a {lean}`k`-simplex {lean}`ρ` of the boundary of a chain supported on a
+$`(k + 1)`-simplex {lean}`σ` vanishes unless {lean}`ρ` is a face of {lean}`σ`. -/
 lemma ιTwistedChainComplex_d_twistedChainComplexCoeff_of_forall_ne
     {ρ : (TopCat.toSSet.obj X) _⦋k⦌} {σ : (TopCat.toSSet.obj X) _⦋k + 1⦌}
     (h : ∀ i : Fin (k + 2), (TopCat.toSSet.obj X).map (SimplexCategory.δ i).op σ ≠ ρ) :
@@ -189,8 +199,8 @@ lemma ιTwistedChainComplex_d_twistedChainComplexCoeff_of_forall_ne
       twistedChainComplexCoeff L ρ = 0 := by
   simp [Preadditive.sum_comp, ιTwistedChainComplex_twistedChainComplexCoeff_of_ne L (h _)]
 
-/-- The coefficient on `ρ` of the twisted boundary of a chain supported on `σ` vanishes unless `ρ`
-is a face of `σ`. -/
+/-- The coefficient on {lean}`ρ` of the twisted boundary of a chain supported on {lean}`σ` vanishes
+unless {lean}`ρ` is a face of {lean}`σ`. -/
 lemma twistedChainComplexCoeff_d_ιTwistedChainComplex_apply_of_forall_ne
     {ρ : (TopCat.toSSet.obj X) _⦋k⦌} {σ : (TopCat.toSSet.obj X) _⦋k + 1⦌}
     (h : ∀ i : Fin (k + 2), (TopCat.toSSet.obj X).map (SimplexCategory.δ i).op σ ≠ ρ)
@@ -199,7 +209,7 @@ lemma twistedChainComplexCoeff_d_ιTwistedChainComplex_apply_of_forall_ne
       ((ιTwistedChainComplex L (k + 1) σ).hom x)) = 0 :=
   congrArg (fun f ↦ f.hom x) (ιTwistedChainComplex_d_twistedChainComplexCoeff_of_forall_ne L h)
 
-/-- The twisted boundary of a chain supported in a set `s` is supported in `s`. -/
+/-- The twisted boundary of a chain supported in a set {lean}`s` is supported in {lean}`s`. -/
 lemma range_simplexMap_subset_of_twistedChainComplexCoeff_d_ne_zero
     {z : (twistedChainComplex L).X (k + 1)} {s : Set X}
     (hz : ∀ σ, (twistedChainComplexCoeff L σ).hom z ≠ 0 → Set.range (TopCat.simplexMap σ) ⊆ s)

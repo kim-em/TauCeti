@@ -20,64 +20,74 @@ public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 public import TauCeti.AlgebraicTopology.Sphere.Zero
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free actions of finite groups on spheres
 
-Let a finite group `G` act freely and continuously on the sphere `Sⁿ`, `n ≥ 2`. This file shows
-that for every ring `k` with the strong rank condition, for instance `ℤ` or a field, the homology
-`Hₙ₊₁(BG; k)` of the classifying space of `G` has rank at most one
-(`TauCeti.rank_classifyingSpace_singularHomology_le_one`). Since `H_d(B(ℤ/p × ℤ/p); 𝔽_p)` has
-dimension `d + 1`, it follows that for every prime `p` and every `n ≠ 1`, no continuous action of
-`ℤ/p × ℤ/p` on `Sⁿ` is free: some nonidentity element fixes a point
-(`TauCeti.exists_ne_one_smul_eq_self_sphere`). The case `n ≥ 2` is the homology argument above,
-and the case `n = 0` follows by counting points; the circle `n = 1` is not covered. No linearity,
-smoothness or cellularity of the action is assumed.
+Let a finite group $`G` act freely and continuously on the sphere $`S^n`, $`n \ge 2`. This file
+shows that for every ring $`k` with the strong rank condition, for instance $`\mathbb{Z}` or a
+field, the homology $`H_{n+1}(BG; k)` of the classifying space of $`G` has rank at most one
+({forward}`TauCeti.rank_classifyingSpace_singularHomology_le_one`). Since
+$`H_d(B(\mathbb{Z}/p \times \mathbb{Z}/p); \mathbb{F}_p)` has dimension $`d + 1`, it follows that
+for every prime $`p` and every $`n \ne 1`, no continuous action of
+$`\mathbb{Z}/p \times \mathbb{Z}/p` on $`S^n` is free: some nonidentity element fixes a point
+({forward}`TauCeti.exists_ne_one_smul_eq_self_sphere`). The case $`n \ge 2` is the homology argument
+above, and the case $`n = 0` follows by counting points; the circle $`n = 1` is not covered. No
+linearity, smoothness or cellularity of the action is assumed.
 
 ## The argument
 
-Write `S` for the sphere `Sⁿ` and `M = S / G` for the orbit space.
+Write $`S` for the sphere $`S^n` and $`M = S / G` for the orbit space.
 
-* As `G` is finite and acts freely, the orbit map `S → M` is a covering map, and `M` is a compact
-  Hausdorff space carrying the charts of `S` (`MulAction.instChartedSpaceQuotient`). So `M` is a
-  compact topological `n`-manifold and `Hₙ₊₁(M; k) = 0`
-  (`TauCeti.isZero_singularHomology_of_compactSpace`).
-* As `S` is simply connected, `π₁(M) ≅ G`, and the covering induces isomorphisms
-  `πⱼ(S) ≅ πⱼ(M)` for `j ≥ 2`. So `πⱼ(M)` vanishes for `2 ≤ j < n`, and `πₙ(M) ≅ ℤ`.
-* Attaching one `(n + 1)`-cell `Y = M ∪ eⁿ⁺¹` along a generator of `πₙ(M)` kills `πₙ` and keeps
-  the lower homotopy groups. As `Hₙ₊₁(M; k)` vanishes, `Hₙ₊₁(Y; k)` embeds into the relative
-  homology of the single cell, so it has rank at most one
-  (`TauCeti.rank_singularHomology_cellAttachment_le`).
-* Killing the homotopy groups of `Y` from degree `n + 1` on, by attaching cells of dimension at
-  least `n + 2` (`TauCeti.killHomotopyGroups`), gives a space `K` with `π₁(K) ≅ G` and no higher
-  homotopy groups, that is, a `K(G, 1)`. The inclusion `Y → K` is `(n + 1)`-connected, so it is
-  onto on `Hₙ₊₁(-; k)` (`ContinuousMap.IsNConnected.epi_singularHomologyMap`).
-* The classifying space `BG` maps to the `K(G, 1)` space `K` by a weak homotopy equivalence
-  (`TauCeti.IsEilenbergMacLaneSpaceOne.exists_isWeakHomotopyEquivalence_classifyingSpace`), which
-  induces isomorphisms on homology. So `rank Hₙ₊₁(BG; k) ≤ rank Hₙ₊₁(Y; k) ≤ 1`.
+* As $`G` is finite and acts freely, the orbit map $`S \to M` is a covering map, and $`M` is a
+  compact Hausdorff space carrying the charts of $`S` ({name}`MulAction.instChartedSpaceQuotient`).
+  So $`M` is a compact topological $`n`-manifold and $`H_{n+1}(M; k) = 0`
+  ({name}`TauCeti.isZero_singularHomology_of_compactSpace`).
+* As $`S` is simply connected, $`\pi_1(M) \cong G`, and the covering induces isomorphisms
+  $`\pi_j(S) \cong \pi_j(M)` for $`j \ge 2`. So $`\pi_j(M)` vanishes for $`2 \le j < n`, and
+  $`\pi_n(M) \cong \mathbb{Z}`.
+* Attaching one $`(n + 1)`-cell $`Y = M \cup e^{n+1}` along a generator of $`\pi_n(M)` kills
+  $`\pi_n` and keeps the lower homotopy groups. As $`H_{n+1}(M; k)` vanishes, $`H_{n+1}(Y; k)`
+  embeds into the relative homology of the single cell, so it has rank at most one
+  ({name}`TauCeti.rank_singularHomology_cellAttachment_le`).
+* Killing the homotopy groups of $`Y` from degree $`n + 1` on, by attaching cells of dimension at
+  least $`n + 2` ({name}`TauCeti.killHomotopyGroups`), gives a space $`K` with $`\pi_1(K) \cong G`
+  and no higher homotopy groups, that is, a $`K(G, 1)`. The inclusion $`Y \to K` is
+  $`(n + 1)`-connected, so it is onto on $`H_{n+1}(-; k)`
+  ({name}`ContinuousMap.IsNConnected.epi_singularHomologyMap`).
+* The classifying space $`BG` maps to the $`K(G, 1)` space $`K` by a weak homotopy equivalence
+  ({name}`TauCeti.IsEilenbergMacLaneSpaceOne.exists_isWeakHomotopyEquivalence_classifyingSpace`),
+  which induces isomorphisms on homology. So
+  $`\operatorname{rank} H_{n+1}(BG; k) \le \operatorname{rank} H_{n+1}(Y; k) \le 1`.
 
-For `G = ℤ/p × ℤ/p` and `k = 𝔽_p`, the dimension of `Hₙ₊₁(BG; 𝔽_p)` is `n + 2`
-(`TauCeti.finrank_classifyingSpace_prod_singularCohomology_of_natCast_card_eq_zero` together with
-the universal coefficient theorem over a field, `TopCat.finrank_singularCohomology`), which is
-more than one.
+For $`G = \mathbb{Z}/p \times \mathbb{Z}/p` and $`k = \mathbb{F}_p`, the dimension of
+$`H_{n+1}(BG; \mathbb{F}_p)` is $`n + 2`
+({name}`TauCeti.finrank_classifyingSpace_prod_singularCohomology_of_natCast_card_eq_zero` together
+with the universal coefficient theorem over a field, {name}`TopCat.finrank_singularCohomology`),
+which is more than one.
 
-On `S⁰` a free action of a group with more than two elements, such as `ℤ/p × ℤ/p` with `p² ≥ 4`
-elements, would need more than two points. The circle `S¹` is not covered here: there the
-statement needs that the finite groups acting freely on the circle are cyclic.
+On $`S^0` a free action of a group with more than two elements, such as
+$`\mathbb{Z}/p \times \mathbb{Z}/p` with $`p^2 \ge 4` elements, would need more than two points. The
+circle $`S^1` is not covered here: there the statement needs that the finite groups acting freely on
+the circle are cyclic.
 
 ## Main results
 
-* `TauCeti.rank_classifyingSpace_singularHomology_le_one`: if a finite group `G` acts freely and
-  continuously on `Sⁿ`, `n ≥ 2`, then `rank Hₙ₊₁(BG; k) ≤ 1` for every ring `k` with the strong
-  rank condition.
-* `TauCeti.exists_ne_one_smul_eq_self_sphere`: for every prime `p` and `n ≠ 1`, every
-  continuous action of `ℤ/p × ℤ/p` on `Sⁿ` has a nonidentity element fixing a point.
+* {forward}`TauCeti.rank_classifyingSpace_singularHomology_le_one`: if a finite group $`G` acts
+  freely and continuously on $`S^n`, $`n \ge 2`, then $`\operatorname{rank} H_{n+1}(BG; k) \le 1`
+  for every ring $`k` with the strong rank condition.
+* {forward}`TauCeti.exists_ne_one_smul_eq_self_sphere`: for every prime $`p` and $`n \ne 1`, every
+  continuous action of $`\mathbb{Z}/p \times \mathbb{Z}/p` on $`S^n` has a nonidentity element
+  fixing a point.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.2, Exercise 28 (free actions of `ℤ/p × ℤ/p` on spheres), Section 4.1 (attaching cells
-  to kill homotopy groups) and Theorem 1B.8 (uniqueness of `K(G, 1)` spaces).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.2,
+  Exercise 28 (free actions of $`\mathbb{Z}/p \times \mathbb{Z}/p` on spheres), Section 4.1
+  (attaching cells to kill homotopy groups) and Theorem 1B.8 (uniqueness of $`K(G, 1)` spaces).
 -/
 
 public section
@@ -95,8 +105,8 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   {G : Type} [Group G] [Finite G] [MulAction G (sphere (0 : E) 1)]
   [ContinuousConstSMul G (sphere (0 : E) 1)] [IsCancelSMul G (sphere (0 : E) 1)]
 
-/-- The orbit space of a free action of a finite group on `Sⁿ⁺²` has no homology in degree
-`n + 3`: it is a compact topological manifold of dimension `n + 2`. -/
+/-- The orbit space of a free action of a finite group on $`S^{n+2}` has no homology in degree
+$`n + 3`: it is a compact topological manifold of dimension $`n + 2`. -/
 private lemma isZero_singularHomology_orbitRelQuotient (hE : finrank ℝ E = n + 3)
     (k : Type) [Ring k] :
     IsZero (((singularHomologyFunctor (ModuleCat.{0} k) (n + 3)).obj (ModuleCat.of k k)).obj
@@ -106,9 +116,9 @@ private lemma isZero_singularHomology_orbitRelQuotient (hE : finrank ℝ E = n +
   exact isZero_singularHomology_of_compactSpace (E := EuclideanSpace ℝ (Fin (n + 2)))
     (ModuleCat.of k k) (finrank_euclideanSpace_fin) (by omega)
 
-/-- The homotopy groups `πⱼ` of the orbit space of a free action of a finite group on `Sⁿ⁺²`
-vanish for `2 ≤ j < n + 2`: the orbit map is a covering, which induces isomorphisms on `πⱼ` for
-`j ≥ 2`, and `πⱼ(Sⁿ⁺²)` vanishes for `j < n + 2`. -/
+/-- The homotopy groups $`\pi_j` of the orbit space of a free action of a finite group on $`S^{n+2}`
+vanish for $`2 \le j < n + 2`: the orbit map is a covering, which induces isomorphisms on $`\pi_j`
+for $`j \ge 2`, and $`\pi_j(S^{n+2})` vanishes for $`j < n + 2`. -/
 private lemma subsingleton_homotopyGroup_orbitRelQuotient (hE : finrank ℝ E = n + 3)
     (x : sphere (0 : E) 1) {j : ℕ} (h2 : 2 ≤ j) (hj : j < n + 2) :
     Subsingleton (π_ j (orbitRel.Quotient G (sphere (0 : E) 1)) (Quotient.mk _ x)) := by
@@ -119,8 +129,9 @@ private lemma subsingleton_homotopyGroup_orbitRelQuotient (hE : finrank ℝ E = 
       (subsingleton_homotopyGroup_sphere_of_lt (n := n + 2) hE (N := Fin (m + 2))
         (by simpa using hj) x)
 
-/-- The homotopy group `πₙ₊₂` of the orbit space of a free action of a finite group on `Sⁿ⁺²`,
-which is isomorphic to `πₙ₊₂(Sⁿ⁺²) ≅ ℤ`, is generated by a single class. -/
+/-- The homotopy group $`\pi_{n+2}` of the orbit space of a free action of a finite group on
+$`S^{n+2}`, which is isomorphic to $`\pi_{n+2}(S^{n+2}) \cong \mathbb{Z}`, is generated by a single
+class. -/
 private lemma exists_normalClosure_eq_top (hE : finrank ℝ E = n + 3) (x : sphere (0 : E) 1) :
     ∃ p : Ω^ (Fin (n + 2)) (TopCat.of (orbitRel.Quotient G (sphere (0 : E) 1))) (Quotient.mk _ x),
       Subgroup.normalClosure (G := π_ (n + 2) _ (Quotient.mk _ x)) {⟦p⟧} = ⊤ := by
@@ -137,13 +148,14 @@ private lemma exists_normalClosure_eq_top (hE : finrank ℝ E = n + 3) (x : sphe
   exact ⟨p, eq_top_iff.2 <| ha.symm.le.trans <|
     Subgroup.zpowers_le.2 (Subgroup.subset_normalClosure rfl)⟩
 
-/-! ### Attaching a cell along a generator of `πₙ₊₂` -/
+/-! ### Attaching a cell along a generator of $`\pi_{n+2}` -/
 
 variable {x : sphere (0 : E) 1}
   (p : Ω^ (Fin (n + 2)) (TopCat.of (orbitRel.Quotient G (sphere (0 : E) 1))) (Quotient.mk _ x))
 
-/-- After attaching an `(n + 3)`-cell along a generator of `πₙ₊₂` of the orbit space of a free
-action of a finite group on `Sⁿ⁺²`, the homotopy groups `πⱼ` vanish for `2 ≤ j ≤ n + 2`. -/
+/-- After attaching an $`(n + 3)`-cell along a generator of $`\pi_{n+2}` of the orbit space of a
+free action of a finite group on $`S^{n+2}`, the homotopy groups $`\pi_j` vanish for
+$`2 \le j \le n + 2`. -/
 private lemma subsingleton_homotopyGroup_cellAttachment_orbit (hE : finrank ℝ E = n + 3)
     (hp : Subgroup.normalClosure (G := π_ (n + 2) _ (Quotient.mk _ x)) {⟦p⟧} = ⊤) {j : ℕ}
     (h2 : 2 ≤ j) (hj : j ≤ n + 2) :
@@ -160,8 +172,8 @@ private lemma subsingleton_homotopyGroup_cellAttachment_orbit (hE : finrank ℝ 
     convert hp using 2
     exact range_const
 
-/-- After attaching an `(n + 3)`-cell to the orbit space of a free action of a finite group `G` on
-`Sⁿ⁺²`, the fundamental group is still isomorphic to `G`. -/
+/-- After attaching an $`(n + 3)`-cell to the orbit space of a free action of a finite group
+{lean}`G` on $`S^{n+2}`, the fundamental group is still isomorphic to {lean}`G`. -/
 private lemma nonempty_fundamentalGroup_cellAttachment_mulEquiv (hE : finrank ℝ E = n + 3) :
     Nonempty (FundamentalGroup (cellAttachment fun _ : PUnit ↦ GenLoop.diskBoundaryMap p)
       (cellAttachmentIncl (fun _ : PUnit ↦ GenLoop.diskBoundaryMap p) (Quotient.mk _ x)) ≃* G) := by
@@ -175,8 +187,8 @@ private lemma nonempty_fundamentalGroup_cellAttachment_mulEquiv (hE : finrank �
       (⟨x, rfl⟩ : Quotient.mk _ ⁻¹' {Quotient.mk _ x})).trans (MulEquiv.inv' G).symm)⟩
 
 omit [IsCancelSMul G (sphere (0 : E) 1)] in
-/-- The space obtained by attaching an `(n + 3)`-cell to the orbit space of an action of a finite
-group on `Sⁿ⁺²` is path connected. -/
+/-- The space obtained by attaching an $`(n + 3)`-cell to the orbit space of an action of a finite
+group on $`S^{n+2}` is path connected. -/
 private lemma pathConnectedSpace_cellAttachment_orbit (hE : finrank ℝ E = n + 3) :
     PathConnectedSpace (cellAttachment fun _ : PUnit ↦ GenLoop.diskBoundaryMap p) := by
   have := Module.finite_of_finrank_eq_succ hE
@@ -186,9 +198,9 @@ private lemma pathConnectedSpace_cellAttachment_orbit (hE : finrank ℝ E = n + 
     Quotient.mk_surjective.pathConnectedSpace continuous_quotient_mk'
   exact pathConnectedSpace_cellAttachment _
 
-/-- After attaching an `(n + 3)`-cell along a generator of `πₙ₊₂` of the orbit space of a free
-action of a finite group `G` on `Sⁿ⁺²`, killing the homotopy groups from degree `n + 3` on gives
-a `K(G, 1)`. -/
+/-- After attaching an $`(n + 3)`-cell along a generator of $`\pi_{n+2}` of the orbit space of a
+free action of a finite group {lean}`G` on $`S^{n+2}`, killing the homotopy groups from degree
+$`n + 3` on gives a $`K(G, 1)`. -/
 private lemma isEilenbergMacLaneSpaceOne_killHomotopyGroups_cellAttachment
     (hE : finrank ℝ E = n + 3)
     (hp : Subgroup.normalClosure (G := π_ (n + 2) _ (Quotient.mk _ x)) {⟦p⟧} = ⊤) :
@@ -211,11 +223,12 @@ end OrbitSpace
 
 /-! ### The homology of the classifying space -/
 
-/-- **A finite group acting freely on `Sⁿ⁺²` has `Hₙ₊₃(BG; k)` of rank at most one.** Let a
-finite group `G` act freely and continuously on the unit sphere `Sⁿ⁺²` of an `(n + 3)`-dimensional
-real inner product space. Then for every ring `k` with the strong rank condition, for instance `ℤ`
-or a field, the singular homology `Hₙ₊₃(BG; k)` of the classifying space of `G` has rank
-(`Module.rank`) at most one. Over a division ring this says it has dimension at most one. -/
+/-- *A finite group acting freely on $`S^{n+2}` has $`H_{n+3}(BG; k)` of rank at most one.* Let a
+finite group {lean}`G` act freely and continuously on the unit sphere $`S^{n+2}` of an
+$`(n + 3)`-dimensional real inner product space. Then for every ring {lean}`k` with the strong rank
+condition, for instance $`\mathbb{Z}` or a field, the singular homology $`H_{n+3}(BG; k)` of the
+classifying space of {lean}`G` has rank ({name}`Module.rank`) at most one. Over a division ring this
+says it has dimension at most one. -/
 theorem rank_classifyingSpace_singularHomology_le_one {E : Type} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {n : ℕ} (hE : finrank ℝ E = n + 3) {G : Type} [Group G] [Finite G]
     [MulAction G (sphere (0 : E) 1)] [ContinuousConstSMul G (sphere (0 : E) 1)]
@@ -244,11 +257,12 @@ theorem rank_classifyingSpace_singularHomology_le_one {E : Type} [NormedAddCommG
   exact (rank_singularHomology_cellAttachment_le φ k (ModuleCat.of k k)
     (isZero_singularHomology_orbitRelQuotient (G := G) hE k)).trans_eq (by simp)
 
-/-! ### Free actions of `ℤ/p × ℤ/p` -/
+/-! ### Free actions of $`\mathbb{Z}/p \times \mathbb{Z}/p` -/
 
-/-- For `n ≥ 2`, every continuous action of `ℤ/p × ℤ/p` on `Sⁿ` has a nonidentity element fixing
-a point: otherwise `Hₙ₊₁(B(ℤ/p × ℤ/p); 𝔽_p)`, of dimension `n + 2`, would have dimension at most
-one. -/
+/-- For $`n \ge 2`, every continuous action of $`\mathbb{Z}/p \times \mathbb{Z}/p` on $`S^n` has a
+nonidentity element fixing a point: otherwise
+$`H_{n+1}(B(\mathbb{Z}/p \times \mathbb{Z}/p); \mathbb{F}_p)`, of dimension $`n + 2`, would have
+dimension at most one. -/
 private lemma exists_ne_one_smul_eq_self_of_two_le {E : Type} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {p n : ℕ} (hp : p.Prime) (hn : 2 ≤ n) (hE : finrank ℝ E = n + 1)
     [MulAction (Multiplicative (ZMod p × ZMod p)) (sphere (0 : E) 1)]
@@ -278,8 +292,8 @@ private lemma exists_ne_one_smul_eq_self_of_two_le {E : Type} [NormedAddCommGrou
       hcard] at h
   omega
 
-/-- On `S⁰`, every action of a finite group with more than two elements has a nonidentity element
-fixing a point: a free action of `G` needs at least `Nat.card G` points. -/
+/-- On $`S^0`, every action of a finite group with more than two elements has a nonidentity element
+fixing a point: a free action of {lean}`G` needs at least {lean}`Nat.card G` points. -/
 private lemma exists_ne_one_smul_eq_self_of_finrank_eq_one {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hE : finrank ℝ E = 1) {G : Type} [Group G] (hG : 2 < Nat.card G)
     [MulAction G (sphere (0 : E) 1)] :
@@ -303,12 +317,13 @@ private lemma exists_ne_one_smul_eq_self_of_finrank_eq_one {E : Type} [NormedAdd
   have := (Nat.card_le_card_of_injective _ hinj).trans hS
   omega
 
-/-- **No continuous action of `ℤ/p × ℤ/p` on `Sⁿ`, `n ≠ 1`, is free** (Hatcher, Section 4.2,
-Exercise 28). For every prime `p`, every continuous action of `ℤ/p × ℤ/p`, written as the
-multiplicative group `Multiplicative (ZMod p × ZMod p)`, on the unit sphere `Sⁿ` of an
-`(n + 1)`-dimensional real inner product space with `n ≠ 1` has a nonidentity element fixing a
-point. For a finite group, continuity of each translation is continuity of the action for the
-discrete topology on the group; no linearity, smoothness or cellularity is assumed. -/
+/-- *No continuous action of $`\mathbb{Z}/p \times \mathbb{Z}/p` on $`S^n`, $`n \ne 1`, is free*
+(Hatcher, Section 4.2, Exercise 28). For every prime {lean}`p`, every continuous action of
+$`\mathbb{Z}/p \times \mathbb{Z}/p`, written as the multiplicative group
+{lean}`Multiplicative (ZMod p × ZMod p)`, on the unit sphere $`S^n` of an $`(n + 1)`-dimensional
+real inner product space with $`n \ne 1` has a nonidentity element fixing a point. For a finite
+group, continuity of each translation is continuity of the action for the discrete topology on the
+group; no linearity, smoothness or cellularity is assumed. -/
 theorem exists_ne_one_smul_eq_self_sphere {E : Type} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {p n : ℕ} (hp : p.Prime) (hn : n ≠ 1) (hE : finrank ℝ E = n + 1)
     [MulAction (Multiplicative (ZMod p × ZMod p)) (sphere (0 : E) 1)]

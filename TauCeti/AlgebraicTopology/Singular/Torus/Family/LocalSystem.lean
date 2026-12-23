@@ -9,41 +9,51 @@ public import TauCeti.Algebra.Module.ZLattice.Family.Fibration
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Constant
 public import TauCeti.AlgebraicTopology.Singular.Fibration.LocalSystem
 public import TauCeti.AlgebraicTopology.Singular.Torus.Family.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivialization of the fiber homology local system of a torus family
 
-For a continuous family `P : Y → Λ →ₗ[ℤ] E` of full lattices in a finite-dimensional real normed
-space `E` with `Λ` finite free over `ℤ`, `TauCeti.isHurewiczFibration_torusFamilyProjection` shows
-that `π : (Y × E)/Λ → Y` is a Hurewicz fibration. For any lifting function `L` of `π`, this file
-promotes `TauCeti.torusFamilyHomologyMarking` and `TauCeti.torusFamilyMarking` to global
-trivializations of `TauCeti.fiberLocalSystem L ℤ n`:
+For a continuous family $`P` from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E` of
+full lattices in a finite-dimensional real normed space $`E` with $`\Lambda` finite free over
+$`\mathbb{Z}`, {name}`TauCeti.isHurewiczFibration_torusFamilyProjection` shows that
+$`\pi : (Y \times E)/\Lambda \to Y` is a Hurewicz fibration. For any lifting function $`L` of
+$`\pi`, this file promotes {name}`TauCeti.torusFamilyHomologyMarking` and
+{name}`TauCeti.torusFamilyMarking` to global trivializations of
+{forward_lean}`TauCeti.fiberLocalSystem L ℤ n`:
 
-* `TauCeti.torusFamilyHomologyMarking_transport`, `TauCeti.torusFamilyMarking_transport`: Hurewicz
-  transport along any path preserves the canonical markings.
-* `TauCeti.torusFamilyHomologyMarking_singularHomologyMap_transport_affineMap`: monodromy of an
-  affine action in all degrees. Transport along a path from `y₀` to `y₁`, followed by the affine
-  map of `g` with `g • y₁ = y₀`, acts on the markings of `Hₙ` by `⋀ⁿ ρ g`.
-* `TauCeti.torusFamilyHomologyLocalSystemIso`, `TauCeti.torusFamilyFirstHomologyLocalSystemIso`:
-  canonical trivializations by `⋀[ℤ]^n Λ` and `Λ`, with trivial monodromy
-  (`TauCeti.isTrivial_monodromyRepresentation_torusFamilyFiberLocalSystem`,
-  `TauCeti.torusFamilyHomologyMonodromyIsoTrivial`,
-  `TauCeti.torusFamilyFirstHomologyMonodromyIsoTrivial`).
-* Naturality under base change (`TauCeti.torusFamilyBaseChange_fiberLocalSystemMap_comp_iso`,
-  `TauCeti.torusFamilyBaseChange_fiberLocalSystemMap_comp_firstHomologyIso`,
-  `TauCeti.isIso_torusFamilyBaseChangeCommSq_fiberLocalSystemMap`) and lattice re-marking
-  (`TauCeti.torusFamilyRemark_fiberLocalSystemMap_comp_iso`,
-  `TauCeti.torusFamilyRemark_fiberLocalSystemMap_comp_firstHomologyIso`).
-* `TauCeti.torusFamilyMarkingIsoEquivAut`: over path-connected `Y`, global markings of
-  `TauCeti.fiberLocalSystem L ℤ 1` by `Λ` correspond bijectively to `Λ ≃ₗ[ℤ] Λ`.
+* {forward}`TauCeti.torusFamilyHomologyMarking_transport`,
+  {forward}`TauCeti.torusFamilyMarking_transport`: Hurewicz transport along any path preserves the
+  canonical markings.
+* {forward}`TauCeti.torusFamilyHomologyMarking_singularHomologyMap_transport_affineMap`: monodromy
+  of an affine action in all degrees. Transport along a path from $`y_0` to $`y_1`, followed by the
+  affine map of $`g` with $`g \cdot y_1 = y_0`, acts on the markings of $`H_n` by
+  $`\bigwedge^n \rho(g)`.
+* {forward}`TauCeti.torusFamilyHomologyLocalSystemIso`,
+  {forward}`TauCeti.torusFamilyFirstHomologyLocalSystemIso`: canonical trivializations by
+  $`\bigwedge^n_{\mathbb{Z}} \Lambda` and $`\Lambda`, with trivial monodromy
+  ({forward}`TauCeti.isTrivial_monodromyRepresentation_torusFamilyFiberLocalSystem`,
+  {forward}`TauCeti.torusFamilyHomologyMonodromyIsoTrivial`,
+  {forward}`TauCeti.torusFamilyFirstHomologyMonodromyIsoTrivial`).
+* Naturality under base change
+  ({forward}`TauCeti.torusFamilyBaseChange_fiberLocalSystemMap_comp_iso`,
+  {forward}`TauCeti.torusFamilyBaseChange_fiberLocalSystemMap_comp_firstHomologyIso`,
+  {forward}`TauCeti.isIso_torusFamilyBaseChangeCommSq_fiberLocalSystemMap`) and lattice re-marking
+  ({forward}`TauCeti.torusFamilyRemark_fiberLocalSystemMap_comp_iso`,
+  {forward}`TauCeti.torusFamilyRemark_fiberLocalSystemMap_comp_firstHomologyIso`).
+* {forward}`TauCeti.torusFamilyMarkingIsoEquivAut`: over path-connected $`Y`, global markings of
+  {forward_lean}`TauCeti.fiberLocalSystem L ℤ 1` by $`\Lambda` correspond bijectively to
+  $`\Lambda \simeq_{\mathbb{Z}} \Lambda`.
 
-As in `TauCeti.AlgebraicTopology.Singular.Torus.Family.Basic`, spaces carrying integer singular
-chains live in `Type`.
+As in {module}`TauCeti.AlgebraicTopology.Singular.Torus.Family.Basic`, spaces carrying integer
+singular chains live in {lean}`Type`.
 
 ## References
 
-* C. Birkenhake and H. Lange, *Complex Abelian Varieties*, 2nd ed., Springer, 2004, §§1.1, 1.3, 8.
-* C. Voisin, *Hodge Theory and Complex Algebraic Geometry I*, CUP, 2002, §9.1.
+* C. Birkenhake and H. Lange, _Complex Abelian Varieties_, 2nd ed., Springer, 2004, §§1.1, 1.3, 8.
+* C. Voisin, _Hodge Theory and Complex Algebraic Geometry I_, CUP, 2002, §9.1.
 -/
 
 public section
@@ -64,7 +74,8 @@ variable {Y Λ E : Type} [TopologicalSpace Y] [AddCommGroup Λ]
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
 
-/-- `torusFamilyHomologyMarking` typed on `(TopCat.ofHom ...).fiber y`. -/
+/-- {name}`torusFamilyHomologyMarking` typed on the fibre over {lean}`y` of the projection bundled
+with {name}`TopCat.ofHom`. -/
 private def torusFamilyFiberHomologyMarking (y : Y) (n : ℕ) :
     letI := periodAddAction P
     ((singularChains ℤ).obj ((TopCat.ofHom ⟨torusFamilyProjection P,
@@ -82,9 +93,10 @@ private theorem torusFamilyFiberHomologyMarking_apply (y : Y) (n : ℕ)
 
 variable [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
 
-/-- **Hurewicz transport preserves the canonical homology marking.** For any Hurewicz lifting
-function `L` of `torusFamilyProjection P` and any path `γ : Path y₀ y₁`, the map induced on `Hₙ` by
-`L.transport γ` intertwines the canonical markings over `y₀` and `y₁`. -/
+/-- *Hurewicz transport preserves the canonical homology marking.* For any Hurewicz lifting function
+{lean}`L` of {lean}`torusFamilyProjection P` and any path {lean}`γ : Path y₀ y₁`, the map induced on
+$`H_n` by {lean}`L.transport γ` intertwines the canonical markings over {lean}`y₀` and {lean}`y₁`.
+-/
 theorem torusFamilyHomologyMarking_transport {y₀ y₁ : Y}
     (L : letI := periodAddAction P; LiftingFunction
       (TopCat.ofHom ⟨torusFamilyProjection P, continuous_torusFamilyProjection P⟩).hom)
@@ -114,7 +126,7 @@ theorem torusFamilyHomologyMarking_transport {y₀ y₁ : Y}
     (torusFamilyParallelTransport_period P hinj y₀ y₁) g
     (torusFamilyLiftingFunction_transport_mk P hcont hinj γ) n c₀).trans (by simp)
 
-/-- **Hurewicz transport preserves the degree-one marking.** -/
+/-- *Hurewicz transport preserves the degree-one marking.* -/
 theorem torusFamilyMarking_transport {y₀ y₁ : Y}
     (L : letI := periodAddAction P; LiftingFunction
       (TopCat.ofHom ⟨torusFamilyProjection P, continuous_torusFamilyProjection P⟩).hom)
@@ -130,16 +142,17 @@ theorem torusFamilyMarking_transport {y₀ y₁ : Y}
       (torusFamilyHomologyMarking_transport P hcont hinj L γ 1 c)).trans
       (oneEquiv_torusFamilyHomologyMarking P hcont hinj y₀ c)
 
-/-- **Monodromy of an affine action in all degrees.** Carry a class `c ∈ Hₙ` of the fibre over
-`y₀` along a path `γ` from `y₀` to `y₁` by Hurewicz transport, and identify the fibre over `y₁`
-back with the fibre over `y₀` by the affine map of `g` (`TauCeti.torusFamilyAffineMap`), so that
-`g • y₁ = y₀`, through its restriction `φ`. Then the marking of the transported class is
-`exteriorPower.map n (ρ g)` applied to the marking of `c`.
+/-- *Monodromy of an affine action in all degrees.* Carry a class $`c \in H_n` of the fibre over
+{lean}`y₀` along a path {lean}`γ` from {lean}`y₀` to {lean}`y₁` by Hurewicz transport, and identify
+the fibre over {lean}`y₁` back with the fibre over {lean}`y₀` by the affine map of {lean}`g`
+({name}`TauCeti.torusFamilyAffineMap`), so that $`g \cdot y_1 = y_0`, through its restriction
+{lean}`φ`. Then the marking of the transported class is {lean}`exteriorPower.map n (ρ g)` applied to
+the marking of {lean}`c`.
 
-For a group `Γ` and a path from `y₀` to `h • y₀`, the inverse action `g = h⁻¹` identifies the end
-fibre with the starting one, so the monodromy on `Hₙ` is `⋀ⁿ ρ h⁻¹`. In degree one, for loops
-carried by free homotopies, this is
-`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`. -/
+For a group {lean}`Γ` and a path from {lean}`y₀` to $`h \cdot y_0`, the inverse action $`g = h^{-1}`
+identifies the end fibre with the starting one, so the monodromy on $`H_n` is
+$`\bigwedge^n \rho(h^{-1})`. In degree one, for loops carried by free homotopies, this is
+{name}`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`. -/
 theorem torusFamilyHomologyMarking_singularHomologyMap_transport_affineMap
     {Γ : Type*} [Monoid Γ] [MulAction Γ Y] (R : Γ → Y → E →+ E)
     (ρ : Representation ℤ Γ Λ) (hP : ∀ (g : Γ) (y : Y) (l : Λ), P (g • y) (ρ g l) = R g y (P y l))
@@ -169,8 +182,9 @@ theorem torusFamilyHomologyMarking_singularHomologyMap_transport_affineMap
 variable (L : letI := periodAddAction P; LiftingFunction
   (TopCat.ofHom ⟨torusFamilyProjection P, continuous_torusFamilyProjection P⟩).hom)
 
-/-- **Canonical trivialization of the `n`-th fiber homology local system** of a torus family,
-identifying `TauCeti.fiberLocalSystem L ℤ n` with the constant local system `⋀[ℤ]^n Λ` over `Y`. -/
+/-- *Canonical trivialization of the {lean}`n`-th fiber homology local system* of a torus family,
+identifying {lean}`TauCeti.fiberLocalSystem L ℤ n` with the constant local system {lean}`⋀[ℤ]^n Λ`
+over {lean}`Y`. -/
 def torusFamilyHomologyLocalSystemIso (n : ℕ) :
     letI := periodAddAction P
     fiberLocalSystem L ℤ n ≅
@@ -225,8 +239,9 @@ theorem torusFamilyHomologyLocalSystemIso_inv_app_apply
       ((fiberLocalSystemSingularObjIso L ℤ n b).inv_hom_id_apply _)).symm).trans
     (torusFamilyHomologyLocalSystemIso_hom_app_apply P hcont hinj L n b _).symm
 
-/-- **Canonical trivialization of the first fiber homology local system** of a torus family,
-identifying `TauCeti.fiberLocalSystem L ℤ 1` with the constant local system `Λ` over `Y`. -/
+/-- *Canonical trivialization of the first fiber homology local system* of a torus family,
+identifying {lean}`TauCeti.fiberLocalSystem L ℤ 1` with the constant local system {lean}`Λ` over
+{lean}`Y`. -/
 def torusFamilyFirstHomologyLocalSystemIso :
     letI := periodAddAction P
     fiberLocalSystem L ℤ 1 ≅ (constantFunctor (TopCat.of Y)).obj (ModuleCat.of ℤ Λ) :=
@@ -265,8 +280,8 @@ theorem torusFamilyFirstHomologyLocalSystemIso_inv_app_apply
     (torusFamilyFirstHomologyLocalSystemIso_hom_app_apply P hcont hinj L b _).symm
 
 include hcont hinj in
-/-- **Trivial monodromy.** In every degree `n`, the monodromy representation of the fiber homology
-local system of a continuous family of full lattices is trivial. -/
+/-- *Trivial monodromy.* In every degree {lean}`n`, the monodromy representation of the fiber
+homology local system of a continuous family of full lattices is trivial. -/
 theorem isTrivial_monodromyRepresentation_torusFamilyFiberLocalSystem (n : ℕ) (y : Y) :
     letI := periodAddAction P
     (monodromyRepresentation (fiberLocalSystem L ℤ n) (y : TopCat.of Y)).IsTrivial :=
@@ -274,8 +289,8 @@ theorem isTrivial_monodromyRepresentation_torusFamilyFiberLocalSystem (n : ℕ) 
   isTrivial_monodromyRepresentation_of_iso_constant
     (torusFamilyHomologyLocalSystemIso P hcont hinj L n) (y : TopCat.of Y)
 
-/-- The `n`-th monodromy representation of a torus family is isomorphic in `Rep` to the trivial
-representation of `π₁(Y, y)` on `⋀[ℤ]^n Λ`. -/
+/-- The {lean}`n`-th monodromy representation of a torus family is isomorphic in {name}`Rep` to the
+trivial representation of $`\pi_1(Y, y)` on {lean}`⋀[ℤ]^n Λ`. -/
 def torusFamilyHomologyMonodromyIsoTrivial (n : ℕ) (y : Y) :
     letI := periodAddAction P
     (monodromyFunctor ℤ (TopCat.of Y) y).obj (fiberLocalSystem L ℤ n) ≅
@@ -283,8 +298,8 @@ def torusFamilyHomologyMonodromyIsoTrivial (n : ℕ) (y : Y) :
   letI := periodAddAction P
   monodromyIsoTrivial (torusFamilyHomologyLocalSystemIso P hcont hinj L n) (y : TopCat.of Y)
 
-/-- The degree-one monodromy representation of a torus family is isomorphic in `Rep` to the trivial
-representation of `π₁(Y, y)` on `Λ`. -/
+/-- The degree-one monodromy representation of a torus family is isomorphic in {name}`Rep` to the
+trivial representation of $`\pi_1(Y, y)` on {lean}`Λ`. -/
 def torusFamilyFirstHomologyMonodromyIsoTrivial (y : Y) :
     letI := periodAddAction P
     (monodromyFunctor ℤ (TopCat.of Y) y).obj (fiberLocalSystem L ℤ 1) ≅
@@ -312,10 +327,10 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (L' : letI := periodAddAction (P ∘ f); LiftingFunction
     (TopCat.ofHom ⟨torusFamilyProjection (P ∘ f), continuous_torusFamilyProjection (P ∘ f)⟩).hom)
 
-/-- **Base-change naturality of the local-system trivialization.** For any continuous map
-`f : C(Z, Y)`, the comparison morphism `CommSq.fiberLocalSystemMap` of
-`TauCeti.torusFamilyBaseChangeCommSq` is an isomorphism compatible with the canonical
-trivializations by `⋀[ℤ]^n Λ`. -/
+/-- *Base-change naturality of the local-system trivialization.* For any continuous map
+$`f : C(Z, Y)`, the comparison morphism {name}`CommSq.fiberLocalSystemMap` of
+{name}`TauCeti.torusFamilyBaseChangeCommSq` is an isomorphism compatible with the canonical
+trivializations by {lean}`⋀[ℤ]^n Λ`. -/
 theorem torusFamilyBaseChange_fiberLocalSystemMap_comp_iso (n : ℕ) :
     letI := periodAddAction P; letI := periodAddAction (P ∘ f)
     (torusFamilyBaseChangeCommSq P f).fiberLocalSystemMap L' L ℤ n ≫
@@ -339,7 +354,7 @@ theorem torusFamilyBaseChange_fiberLocalSystemMap_comp_iso (n : ℕ) :
       L' L ℤ n b x)).trans
     (torusFamilyHomologyMarking_baseChange P hcont hinj f b.as n _)
 
-/-- **Base-change naturality of the degree-one local-system trivialization.** -/
+/-- *Base-change naturality of the degree-one local-system trivialization.* -/
 theorem torusFamilyBaseChange_fiberLocalSystemMap_comp_firstHomologyIso :
     letI := periodAddAction P; letI := periodAddAction (P ∘ f)
     (torusFamilyBaseChangeCommSq P f).fiberLocalSystemMap L' L ℤ 1 ≫
@@ -386,7 +401,7 @@ end
 
 end BaseChange
 
-/-! ### Change of lattice marking and classification by `Aut(Λ)` -/
+/-! ### Change of lattice marking and classification by $`\operatorname{Aut}(\Lambda)` -/
 
 section Remark
 
@@ -406,8 +421,8 @@ variable {Λ Λ' : Type} [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite �
     (TopCat.ofHom ⟨torusFamilyProjection fun y ↦ (P y).comp α.toLinearMap,
       continuous_torusFamilyProjection _⟩).hom)
 
-/-- **Local-system compatibility under re-marking.** Re-marking `P` by `α : Λ' ≃ₗ[ℤ] Λ` intertwines
-`TauCeti.torusFamilyHomologyLocalSystemIso` via `α.exteriorPower n`. -/
+/-- *Local-system compatibility under re-marking.* Re-marking {lean}`P` by {lean}`α : Λ' ≃ₗ[ℤ] Λ`
+intertwines {name}`TauCeti.torusFamilyHomologyLocalSystemIso` via {lean}`α.exteriorPower n`. -/
 theorem torusFamilyRemark_fiberLocalSystemMap_comp_iso (n : ℕ) :
     letI := periodAddAction fun y ↦ (P y).comp α.toLinearMap; letI := periodAddAction P
     (torusFamilyRemarkCommSq P α).fiberLocalSystemMap L' L ℤ n ≫
@@ -438,8 +453,9 @@ theorem torusFamilyRemark_fiberLocalSystemMap_comp_iso (n : ℕ) :
       L' L ℤ n b x)).trans
     (torusFamilyHomologyMarking_comp_equiv P α hcont hinj b.as n _)).trans hrhs.symm)
 
-/-- **Degree-one local-system compatibility under re-marking.** Re-marking `P` by `α : Λ' ≃ₗ[ℤ] Λ`
-intertwines `TauCeti.torusFamilyFirstHomologyLocalSystemIso` via `α`. -/
+/-- *Degree-one local-system compatibility under re-marking.* Re-marking {lean}`P` by
+{lean}`α : Λ' ≃ₗ[ℤ] Λ` intertwines {name}`TauCeti.torusFamilyFirstHomologyLocalSystemIso` via
+{lean}`α`. -/
 theorem torusFamilyRemark_fiberLocalSystemMap_comp_firstHomologyIso :
     letI := periodAddAction fun y ↦ (P y).comp α.toLinearMap; letI := periodAddAction P
     (torusFamilyRemarkCommSq P α).fiberLocalSystemMap L' L ℤ 1 ≫
@@ -469,10 +485,12 @@ variable [PathConnectedSpace Y] {Λ : Type}
   (L : letI := periodAddAction P; LiftingFunction
     (TopCat.ofHom ⟨torusFamilyProjection P, continuous_torusFamilyProjection P⟩).hom)
 
-/-- **Classification of global markings by `Aut(Λ)`.** Over a path-connected base `Y`, global
-markings `fiberLocalSystem L ℤ 1 ≅ const(Λ)` of a torus family correspond bijectively to `ℤ`-linear
-automorphisms `Λ ≃ₗ[ℤ] Λ`, with the canonical marking
-`TauCeti.torusFamilyFirstHomologyLocalSystemIso` corresponding to `LinearEquiv.refl ℤ Λ`. -/
+/-- *Classification of global markings by $`\operatorname{Aut}(\Lambda)`.* Over a path-connected
+base {lean}`Y`, global markings
+$`\operatorname{fiberLocalSystem}(L, \mathbb{Z}, 1) \cong \operatorname{const}(\Lambda)` of a torus
+family correspond bijectively to $`\mathbb{Z}`-linear automorphisms {lean}`Λ ≃ₗ[ℤ] Λ`, with the
+canonical marking {name}`TauCeti.torusFamilyFirstHomologyLocalSystemIso` corresponding to
+{lean}`LinearEquiv.refl ℤ Λ`. -/
 def torusFamilyMarkingIsoEquivAut :
     letI := periodAddAction P
     (fiberLocalSystem L ℤ 1 ≅ (constantFunctor (TopCat.of Y)).obj (ModuleCat.of ℤ Λ)) ≃

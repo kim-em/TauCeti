@@ -7,52 +7,55 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.Covering
 public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deck group of the antipodal cover of real projective space
 
-The unit sphere `Sⁿ` covers real projective `n`-space as the quotient by the antipodal
-action of `ℤˣ`; `TauCeti.RealProjectiveSpace.isQuotientCoveringMap_mk` records this. This
+The unit sphere $`S^n` covers real projective $`n`-space as the quotient by the antipodal action of
+$`\mathbb{Z}^x`; {name}`TauCeti.RealProjectiveSpace.isQuotientCoveringMap_mk` records this. This
 file identifies the deck transformation group of that cover.
 
 The antipodal map is always a deck transformation, and it is never the identity because no
 unit vector is its own negative. Both facts are unconditional, and come from
-`IsQuotientCoveringMap.toDeckHom`, which turns an element of the acting group of
+{name}`IsQuotientCoveringMap.toDeckHom`, which turns an element of the acting group of
 a quotient covering map into a deck transformation, together with its injectivity
-`IsQuotientCoveringMap.toDeckHom_injective`.
+{name}`IsQuotientCoveringMap.toDeckHom_injective`.
 
-For `1 ≤ n` the sphere is connected, so a deck transformation is determined by its value at a
-single point, and `IsQuotientCoveringMap.deckMulEquiv` identifies the whole deck
+For $`1 \le n` the sphere is connected, so a deck transformation is determined by its value at a
+single point, and {name}`IsQuotientCoveringMap.deckMulEquiv` identifies the whole deck
 group with the two-element acting group:
 
-  `deck (mk n) ≃* ℤˣ`.
+  {forward_lean (ns := TauCeti.RealProjectiveSpace)}`deck (mk n) ≃* ℤˣ`.
 
 The regularity of the antipodal cover needs no connectedness hypothesis.
 
-For `n = 0` the sphere is the two-point space `S⁰`, which is disconnected, so the argument
-does not apply; the statements that need it carry the hypothesis `1 ≤ n` explicitly.
+For $`n = 0` the sphere is the two-point space $`S^0`, which is disconnected, so the argument
+does not apply; the statements that need it carry the hypothesis $`1 \le n` explicitly.
 
 For a regular cover the deck group is a quotient of the fundamental group of the base, so
 knowing that the antipodal cover is regular with deck group of order two is the covering-space
-input to the computation of `π₁(RPⁿ)`.
+input to the computation of $`\pi_1(\mathbb{RP}^n)`.
 
 ## Main declarations
 
-* `TauCeti.RealProjectiveSpace.antipode`: the antipodal map as a deck transformation of the
-  cover `Sⁿ → RPⁿ`.
-* `TauCeti.RealProjectiveSpace.antipode_ne_one`: it is not the identity.
-* `TauCeti.RealProjectiveSpace.antipode_apply_ne`,
-  `TauCeti.RealProjectiveSpace.eq_or_eq_antipode_of_mk_eq`,
-  `TauCeti.RealProjectiveSpace.eq_or_eq_antipode_of_coverHom_eq`: it moves every point, and the
-  fibres of the cover are its orbits `{x, -x}`.
-* `TauCeti.RealProjectiveSpace.deckMulEquiv`: for `1 ≤ n`, the deck group of the antipodal
-  cover is `ℤˣ`.
-* `TauCeti.RealProjectiveSpace.eq_one_or_eq_antipode`: for `1 ≤ n`, a deck transformation of
-  the antipodal cover is the identity or the antipodal map.
-* `TauCeti.RealProjectiveSpace.card_deck`: for `1 ≤ n`, the deck group has two elements.
-* `TauCeti.RealProjectiveSpace.isRegular_mk`: the antipodal cover is regular.
-* `TauCeti.RealProjectiveSpace.coverHom_comp_antipode`: the antipode lies over the `TopCat` form
-  `TauCeti.RealProjectiveSpace.coverHom` of the antipodal cover.
+* {forward}`TauCeti.RealProjectiveSpace.antipode`: the antipodal map as a deck transformation of the
+  cover $`S^n \to \mathbb{RP}^n`.
+* {forward}`TauCeti.RealProjectiveSpace.antipode_ne_one`: it is not the identity.
+* {forward}`TauCeti.RealProjectiveSpace.antipode_apply_ne`,
+  {forward}`TauCeti.RealProjectiveSpace.eq_or_eq_antipode_of_mk_eq`,
+  {forward}`TauCeti.RealProjectiveSpace.eq_or_eq_antipode_of_coverHom_eq`: it moves every point, and
+  the fibres of the cover are its orbits $`\{x, -x\}`.
+* {forward}`TauCeti.RealProjectiveSpace.deckMulEquiv`: for $`1 \le n`, the deck group of the
+  antipodal cover is $`\mathbb{Z}^x`.
+* {forward}`TauCeti.RealProjectiveSpace.eq_one_or_eq_antipode`: for $`1 \le n`, a deck
+  transformation of the antipodal cover is the identity or the antipodal map.
+* {forward}`TauCeti.RealProjectiveSpace.card_deck`: for $`1 \le n`, the deck group has two elements.
+* {forward}`TauCeti.RealProjectiveSpace.isRegular_mk`: the antipodal cover is regular.
+* {forward}`TauCeti.RealProjectiveSpace.coverHom_comp_antipode`: the antipode lies over the
+  {name}`TopCat` form {name}`TauCeti.RealProjectiveSpace.coverHom` of the antipodal cover.
 -/
 
 public section
@@ -67,8 +70,8 @@ noncomputable section
 
 variable (n : ℕ)
 
-/-- The antipodal map, as a deck transformation of the cover `Sⁿ → RPⁿ`. It is translation by
-the nontrivial integer unit. -/
+/-- The antipodal map, as a deck transformation of the cover $`S^n \to \mathbb{RP}^n`. It is
+translation by the nontrivial integer unit. -/
 def antipode : deck (mk n) :=
   (isQuotientCoveringMap_mk n).toDeckHom (-1)
 
@@ -103,8 +106,9 @@ theorem antipode_ne_one : antipode n ≠ 1 := by
   rw [antipode, ← map_one (isQuotientCoveringMap_mk n).toDeckHom] at hone
   exact absurd ((isQuotientCoveringMap_mk n).toDeckHom_injective hone) (by decide)
 
-/-- **The deck group of the antipodal cover `Sⁿ → RPⁿ` is the two-element group `ℤˣ`**, for
-`1 ≤ n`. The isomorphism sends an integer unit to the corresponding antipodal translation. -/
+/-- *The deck group of the antipodal cover $`S^n \to \mathbb{RP}^n` is the two-element group
+$`\mathbb{Z}^x`*, for $`1 \le n`. The isomorphism sends an integer unit to the corresponding
+antipodal translation. -/
 def deckMulEquiv (hn : 1 ≤ n) : ℤˣ ≃* deck (mk n) :=
   letI := connectedSpace_euclideanSphere (ι := Fin (n + 1)) (by rw [Fintype.card_fin]; omega)
   (isQuotientCoveringMap_mk n).deckMulEquiv
@@ -131,7 +135,7 @@ theorem deckMulEquiv_symm_apply (hn : 1 ≤ n) (φ : deck (mk n))
 theorem deckMulEquiv_neg_one (hn : 1 ≤ n) : deckMulEquiv n hn (-1) = antipode n :=
   Subtype.ext (Homeomorph.ext fun x => by simp)
 
-/-- For `1 ≤ n`, a deck transformation of the antipodal cover is either the identity or the
+/-- For $`1 \le n`, a deck transformation of the antipodal cover is either the identity or the
 antipodal map. -/
 theorem eq_one_or_eq_antipode (hn : 1 ≤ n) (φ : deck (mk n)) :
     φ = 1 ∨ φ = antipode n := by
@@ -140,18 +144,18 @@ theorem eq_one_or_eq_antipode (hn : 1 ≤ n) (φ : deck (mk n)) :
   · exact Or.inl (map_one _)
   · exact Or.inr (deckMulEquiv_neg_one n hn)
 
-/-- For `1 ≤ n`, the deck group of the antipodal cover has exactly two elements. -/
+/-- For $`1 \le n`, the deck group of the antipodal cover has exactly two elements. -/
 theorem card_deck (hn : 1 ≤ n) : Nat.card (deck (mk n)) = 2 := by
   rw [← Nat.card_congr (deckMulEquiv n hn).toEquiv, Nat.card_eq_fintype_card,
     Fintype.card_units_int]
 
-/-- The antipodal cover `Sⁿ → RPⁿ` is regular: its deck group acts transitively on every
-fibre. Unlike the identification of the deck group, this needs no connectedness. -/
+/-- The antipodal cover $`S^n \to \mathbb{RP}^n` is regular: its deck group acts transitively on
+every fibre. Unlike the identification of the deck group, this needs no connectedness. -/
 theorem isRegular_mk : IsRegular (mk n) :=
   IsQuotientCoveringMap.isRegular (isQuotientCoveringMap_mk n)
 
-/-- The antipodal deck transformation is a map over `RPⁿ`, as a continuous map and against
-`coverHom`. -/
+/-- The antipodal deck transformation is a map over $`\mathbb{RP}^n`, as a continuous map and
+against {name}`coverHom`. -/
 theorem coverHom_comp_antipode :
     ⇑(coverHom n) ∘
         ⇑((antipode n).val.toContinuousMap : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, _)) =
@@ -167,14 +171,14 @@ theorem antipode_apply_ne (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) 
   exact (isQuotientCoveringMap_mk n).ne_self_of_forall_eq_neg_one_smul
     (fun y ↦ (Sphere.neg_one_smul y).symm) x
 
-/-- Two points of the sphere over the same point of `RPⁿ` are equal or antipodal: the fibres of
-the antipodal cover are the pairs `{x, -x}`. -/
+/-- Two points of the sphere over the same point of $`\mathbb{RP}^n` are equal or antipodal: the
+fibres of the antipodal cover are the pairs $`\{x, -x\}`. -/
 theorem eq_or_eq_antipode_of_mk_eq (x y : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
     (h : mk n y = mk n x) : y = x ∨ y = (antipode n).val x := by
   rwa [antipode_apply, ← mk_eq_mk_iff]
 
-/-- Two points of the sphere over the same point of `RPⁿ`, read through the `TopCat` form
-`coverHom` of the cover, are equal or antipodal. -/
+/-- Two points of the sphere over the same point of $`\mathbb{RP}^n`, read through the
+{name}`TopCat` form {name}`coverHom` of the cover, are equal or antipodal. -/
 theorem eq_or_eq_antipode_of_coverHom_eq (x y : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
     (h : coverHom n y = coverHom n x) : y = x ∨ y = (antipode n).val x :=
   eq_or_eq_antipode_of_mk_eq n x y (by rwa [coverHom_apply, coverHom_apply] at h)

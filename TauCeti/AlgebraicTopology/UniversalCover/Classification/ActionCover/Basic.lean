@@ -9,48 +9,56 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Action
 public import TauCeti.Topology.Covering.BalancedProduct.Basic
 public import TauCeti.Topology.Covering.Category
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covering space attached to a fundamental-group set
 
-Let `X` be path connected, locally path connected and semilocally simply connected, and let `A`
-be a set with an action of `π₁(X, x₀)`. The universal cover `UniversalCover x₀` is the total
-space of a quotient covering map for `π₁(X, x₀)`, so the balanced product
+Let $`X` be path connected, locally path connected and semilocally simply connected, and let $`A` be
+a set with an action of $`\pi_1(X, x_0)`. The universal cover $`\operatorname{UniversalCover}(x_0)`
+is the total space of a quotient covering map for $`\pi_1(X, x_0)`, so the balanced product
 
-`ActionCover x₀ A = UniversalCover x₀ ×_{π₁(X, x₀)} A`
+$`\operatorname{ActionCover}(x_0, A) = \operatorname{UniversalCover}(x_0) \times_{\pi_1(X, x_0)} A`
 
-is a covering space of `X` by `TauCeti.BalancedProduct.isCoveringMap_proj`, and its fibre over
-`x₀` is `A`.
+is a covering space of $`X` by {name}`TauCeti.BalancedProduct.isCoveringMap_proj`, and its fibre
+over $`x_0` is $`A`.
 
-The action is arbitrary: it is neither assumed transitive nor nonempty, so the resulting cover is
-in general disconnected. That is the point. The transitive case is already available as the
-quotient of the universal cover by a stabiliser
-(`TauCeti.UniversalCover.stabilizerCover`), and a connected cover is exactly what such a quotient
-produces; a general action needs the disjoint union of one such quotient per orbit, which is what
-the balanced product provides in one step.
+The action is arbitrary: it is neither assumed transitive nor nonempty, so the resulting cover is in
+general disconnected. That is the point. The transitive case is already available as the quotient of
+the universal cover by a stabiliser
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Classification.Reconstruction")}`TauCeti.UniversalCover.stabilizerCover`),
+and a connected cover is exactly what such a quotient produces; a general action needs the disjoint
+union of one such quotient per orbit, which is what the balanced product provides in one step.
 
-The fibre identification is equivariant. The map `e ↦ ⟦(e, a)⟧` from the universal cover is a map
-of covering spaces over `X`, and monodromy is functorial in such maps, so monodromy on the fibre
-of `ActionCover x₀ A` is computed by monodromy on the fibre of the universal cover, which is the
-fundamental-group action by `TauCeti.UniversalCover.monodromy_basepointLift`. Because that action
-prepends the *inverse* loop class, the inverse cancels against the exchange
-`⟦(g • e, a)⟧ = ⟦(e, g⁻¹ • a)⟧` and no `ᵐᵒᵖ` appears here.
+The fibre identification is equivariant. The map $`e \mapsto [(e, a)]` from the universal cover is a
+map of covering spaces over $`X`, and monodromy is functorial in such maps, so monodromy on the
+fibre of $`\operatorname{ActionCover}(x_0, A)` is computed by monodromy on the fibre of the
+universal cover, which is the fundamental-group action by
+{name}`TauCeti.UniversalCover.monodromy_basepointLift`. Because that action prepends the _inverse_
+loop class, the inverse cancels against the exchange $`[(g \cdot e, a)] = [(e, g^{-1} \cdot a)]` and
+no {kw (of := «term_ᵐᵒᵖ»)}`ᵐᵒᵖ` appears here.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.ActionCover`: the balanced product of the universal cover with `A`.
-* `TauCeti.UniversalCover.isCoveringMap_actionCoverProj`: **its projection is a covering map.**
-* `TauCeti.UniversalCover.actionCoveringSpace`: the same cover, bundled as an object of
-  `TauCeti.CoveringSpace`.
-* `TauCeti.UniversalCover.actionCoverFiberEquiv`: its fibre over `x₀` is `A`, and
-  `TauCeti.UniversalCover.monodromy_actionCoverFiberEquiv` says the identification intertwines
-  monodromy with the given action.
-* `TauCeti.UniversalCover.actionCoveringSpaceMap`: an equivariant label map induces a map of
-  covers, and `actionCoveringSpaceFiberEquiv_map` identifies its map on fibres.
+* {forward}`TauCeti.UniversalCover.ActionCover`: the balanced product of the universal cover with
+  $`A`.
+* {forward}`TauCeti.UniversalCover.isCoveringMap_actionCoverProj`: *its projection is a covering
+  map.*
+* {forward}`TauCeti.UniversalCover.actionCoveringSpace`: the same cover, bundled as an object of
+  {name}`TauCeti.CoveringSpace`.
+* {forward}`TauCeti.UniversalCover.actionCoverFiberEquiv`: its fibre over $`x_0` is $`A`, and
+  {forward}`TauCeti.UniversalCover.monodromy_actionCoverFiberEquiv` says the identification
+  intertwines monodromy with the given action.
+* {forward}`TauCeti.UniversalCover.actionCoveringSpaceMap`: an equivariant label map induces a map
+  of covers, and
+  {forward (full := TauCeti.UniversalCover.actionCoveringSpaceFiberEquiv_map)}`actionCoveringSpaceFiberEquiv_map`
+  identifies its map on fibres.
 
 ## References
 
-This is the object half of the essential surjectivity of monodromy on *all* covering spaces,
+This is the object half of the essential surjectivity of monodromy on _all_ covering spaces,
 connected or not. It consumes the based-path universal cover adapted from Kim Morrison's
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292) and Mathlib's
 quotient-covering-map interface due to Junyan Xu.
@@ -69,11 +77,11 @@ variable {X : Type u} [TopologicalSpace X] [LocallyPathConnectedSpace X] [PathCo
   [SemilocallySimplyConnectedSpace X] (x₀ : X) (A : Type u)
   [MulAction (FundamentalGroup X x₀) A] [TopologicalSpace A] [DiscreteTopology A]
 
-/-- The total space of the covering space attached to a `π₁(X, x₀)`-set `A`: the balanced product
-of the universal cover with `A`. -/
+/-- The total space of the covering space attached to a $`\pi_1(X, x_0)`-set {lean}`A`: the balanced
+product of the universal cover with {lean}`A`. -/
 abbrev ActionCover : Type u := BalancedProduct (FundamentalGroup X x₀) (UniversalCover x₀) A
 
-/-- The projection of the cover attached to `A` down to the base. -/
+/-- The projection of the cover attached to {lean}`A` down to the base. -/
 def actionCoverProj : ActionCover x₀ A → X :=
   BalancedProduct.proj A fun g e => proj_smul g e
 
@@ -90,7 +98,7 @@ theorem continuous_actionCoverProj : Continuous (actionCoverProj x₀ A) :=
   BalancedProduct.continuous_proj A _ (continuous_proj x₀)
 
 omit [PathConnectedSpace X] [SemilocallySimplyConnectedSpace X] [DiscreteTopology A] in
-/-- The projection of the cover attached to `A` is an open map. -/
+/-- The projection of the cover attached to {lean}`A` is an open map. -/
 theorem isOpenMap_actionCoverProj : IsOpenMap (actionCoverProj x₀ A) := by
   apply IsOpenMap.of_comp (f := Quotient.mk _) continuous_quotient_mk' Quotient.mk_surjective
   have hcomp : (fun p => actionCoverProj x₀ A (Quotient.mk _ p)) = proj ∘ Prod.fst :=
@@ -102,29 +110,29 @@ theorem isOpenMap_actionCoverProj : IsOpenMap (actionCoverProj x₀ A) := by
 
 omit [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] [TopologicalSpace A]
   [DiscreteTopology A] in
-/-- The projection of the cover attached to a nonempty `A` is surjective. -/
+/-- The projection of the cover attached to a nonempty {lean}`A` is surjective. -/
 theorem actionCoverProj_surjective [Nonempty A] : Function.Surjective (actionCoverProj x₀ A) :=
   fun x ↦
     let ⟨e, he⟩ := proj_surjective (x₀ := x₀) x
     ⟨BalancedProduct.mk (FundamentalGroup X x₀) e (Classical.arbitrary A),
       (actionCoverProj_mk x₀ A e _).trans he⟩
 
-/-- **The cover attached to a `π₁(X, x₀)`-set is a covering space of `X`.** -/
+/-- *The cover attached to a $`\pi_1(X, x_0)`-set is a covering space of {lean}`X`.* -/
 theorem isCoveringMap_actionCoverProj : IsCoveringMap (actionCoverProj x₀ A) :=
   BalancedProduct.isCoveringMap_proj A _ isQuotientCoveringMap
 
-/-- The cover attached to a `π₁(X, x₀)`-set, bundled as a covering space over `X`. -/
+/-- The cover attached to a $`\pi_1(X, x_0)`-set, bundled as a covering space over {lean}`X`. -/
 def actionCoveringSpace : CoveringSpace (TopCat.of X) :=
   CoveringSpace.mk (TopCat.ofHom ⟨actionCoverProj x₀ A, continuous_actionCoverProj x₀ A⟩)
     (isCoveringMap_actionCoverProj x₀ A)
 
-/-- The total space of the bundled cover attached to `A` is `ActionCover x₀ A`. -/
+/-- The total space of the bundled cover attached to {lean}`A` is {lean}`ActionCover x₀ A`. -/
 @[simp]
 theorem actionCoveringSpace_coe :
     (actionCoveringSpace x₀ A : TopCat) = TopCat.of (ActionCover x₀ A) :=
   CoveringSpace.mk_coe _ _
 
-/-- The projection of the bundled cover attached to `A` is `actionCoverProj`. -/
+/-- The projection of the bundled cover attached to {lean}`A` is {name}`actionCoverProj`. -/
 theorem actionCoveringSpace_proj :
     (actionCoveringSpace x₀ A).proj =
       eqToHom (actionCoveringSpace_coe x₀ A) ≫
@@ -180,8 +188,9 @@ private theorem actionCoverFiberTransport_apply_monodromy (g : FundamentalGroup 
   exact hmonodromy
 
 omit [TopologicalSpace A] [DiscreteTopology A] in
-/-- **The fibre of the cover attached to `A` over `x₀` is `A`.** A point of `A` labels the class
-of the pair it forms with the constant-path point of the universal cover. -/
+/-- *The fibre of the cover attached to {lean}`A` over {lean}`x₀` is {lean}`A`.* A point of
+{lean}`A` labels the class of the pair it forms with the constant-path point of the universal cover.
+-/
 def actionCoverFiberEquiv : A ≃ actionCoverProj x₀ A ⁻¹' {x₀} :=
   BalancedProduct.fiberEquiv A _ (fun h => proj_eq_iff_mem_orbit.mp h) (basepointLift x₀)
 
@@ -194,8 +203,8 @@ theorem actionCoverFiberEquiv_apply_coe (a : A) :
   BalancedProduct.fiberEquiv_apply_coe A _ (fun h => proj_eq_iff_mem_orbit.mp h)
     (basepointLift x₀) a
 
-/-- **The fibre identification is equivariant**: the monodromy of a loop class on the fibre of
-the cover attached to `A` is the action of that loop class on `A`. -/
+/-- *The fibre identification is equivariant*: the monodromy of a loop class on the fibre of
+the cover attached to {lean}`A` is the action of that loop class on {lean}`A`. -/
 @[simp]
 theorem monodromy_actionCoverFiberEquiv (g : FundamentalGroup X x₀) (a : A) :
     (isCoveringMap_actionCoverProj x₀ A).monodromy g.toPath (actionCoverFiberEquiv x₀ A a) =
@@ -221,12 +230,12 @@ theorem monodromy_actionCoverFiberEquiv (g : FundamentalGroup X x₀) (a : A) :
     BalancedProduct.mk (FundamentalGroup X x₀) (basepointLift x₀ : UniversalCover x₀) (g • a)
   rw [monodromy_basepointLift, BalancedProduct.mk_smul_left, inv_inv]
 
-/-- **The fibre of the bundled cover attached to `A` over `x₀` is `A`.** -/
+/-- *The fibre of the bundled cover attached to {lean}`A` over {lean}`x₀` is {lean}`A`.* -/
 def actionCoveringSpaceFiberEquiv : ⇑(actionCoveringSpace x₀ A).proj ⁻¹' {x₀} ≃ A :=
   (actionCoverFiberTransport x₀ A).trans (actionCoverFiberEquiv x₀ A).symm
 
-/-- **The bundled fibre identification is equivariant**: monodromy on the fibre of the cover
-attached to `A` agrees with the given action of the fundamental group on `A`. -/
+/-- *The bundled fibre identification is equivariant*: monodromy on the fibre of the cover
+attached to {lean}`A` agrees with the given action of the fundamental group on {lean}`A`. -/
 @[simp]
 theorem actionCoveringSpaceFiberEquiv_apply_monodromy (g : FundamentalGroup X x₀)
     (e : ⇑(actionCoveringSpace x₀ A).proj ⁻¹' {x₀}) :
@@ -262,7 +271,7 @@ def actionCoveringSpaceMap (f : A → B)
     exact (BalancedProduct.proj_mapRight _ f hf _).trans
       (actionCoverProj_actionCoverTotalSpaceHomeomorph x₀ A e))
 
-/-- The induced map keeps the point of the universal cover and applies `f` to its label. -/
+/-- The induced map keeps the point of the universal cover and applies {lean}`f` to its label. -/
 @[simp]
 theorem actionCoverTotalSpaceHomeomorph_map (f : A → B)
     (hf : ∀ (g : FundamentalGroup X x₀) a, f (g • a) = g • f a)

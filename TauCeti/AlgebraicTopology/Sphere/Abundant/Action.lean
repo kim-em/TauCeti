@@ -18,106 +18,127 @@ import TauCeti.AlgebraicTopology.Singular.ModuleChains.HomologyCross
 import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 import TauCeti.Topology.MappingSpace.Sphere.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abundance with 2-spheres from a group action
 
-Let a topological group `G` act continuously on a compact oriented `d`-manifold `M`, and let
-`x₀ ∈ M`. The action map
+Let a topological group $`G` act continuously on a compact oriented $`d`-manifold $`M`, and let
+$`x_0 \in M`. The action map
 
-`Φ : G × Map_*(B, M) → Map(B, M)`, `(g, u) ↦ g • u`
+$`\Phi : G \times \operatorname{Map}_*(B, M) \to \operatorname{Map}(B, M)`,
+$`(g, u) \mapsto g \cdot u`
 
-(`TauCeti.BasedMap.actionMap`) lies over the orbit map `π : G → M`, `g ↦ g • x₀`, for evaluation
-`Map(B, M) → M` at the base point of `B`. Suppose that the orbit map has continuous local sections
-around every point. If a class `A ∈ H_d(G; ℤ)` satisfies `π_* A = ℓ • [M]` and a class `α` of the
-based mapping space satisfies `ℓ • α ≠ 0` and is fixed by every element of the stabilizer of `x₀`,
-then `Φ_*(A × α)` lives over the fundamental class of `M` at `x₀`
-(`TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionMap_singularHomologyCross`). For
-`B = S²` and `α` of positive degree, `M` is therefore abundant with 2-spheres
-(`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`).
+({name}`TauCeti.BasedMap.actionMap`) lies over the orbit map $`\pi : G \to M`,
+$`g \mapsto g \cdot x_0`, for evaluation $`\operatorname{Map}(B, M) \to M` at the base point of
+$`B`. Suppose that the orbit map has continuous local sections around every point. If a class
+$`A \in H_d(G; \mathbb{Z})` satisfies $`\pi_* A = \mathcal{l} \cdot [M]` and a class $`\alpha` of
+the based mapping space satisfies $`\mathcal{l} \cdot \alpha \ne 0` and is fixed by every element of
+the stabilizer of $`x_0`, then $`\Phi_*(A \times \alpha)` lives over the fundamental class of $`M`
+at $`x_0`
+({forward}`TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionMap_singularHomologyCross`).
+For $`B = S^2` and $`\alpha` of positive degree, $`M` is therefore abundant with 2-spheres
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`).
 
-In degree zero the second condition of Definition 6.11 asks more: the localization of `Φ_*(A × α)`
-must not be that of a class of constant spheres. The self-map `f ↦ const (f(b₀))` of `Map(S², M)`
-lies over `M` and fixes the constant spheres, and it sends `Φ_*(A × α)` to `Φ_*(A × c_* α)`, where
-`c` is the constant self-map of `Map_*(S², M)` at the constant sphere: `g • u` and `g • const x₀`
-take the same value `g • x₀` at `b₀`. So if the localization of `Φ_*(A × α)` came from the
-constant spheres, `Φ_*(A × (α - c_* α))` would not live over the fundamental class
-(`TauCeti.isAbundantWithTwoSpheres_of_livesOverFundamentalClass_sub`). Hence a class
-`α ∈ H₀(Map_*(S², M); ℤ)` with `ℓ • (α - c_* α) ≠ 0` is a witness of abundance
-(`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero`).
+In degree zero the second condition of Definition 6.11 asks more: the localization of
+$`\Phi_*(A \times \alpha)` must not be that of a class of constant spheres. The self-map
+$`f \mapsto \operatorname{const}(f(b_0))` of $`\operatorname{Map}(S^2, M)` lies over $`M` and fixes
+the constant spheres, and it sends $`\Phi_*(A \times \alpha)` to $`\Phi_*(A \times c_* \alpha)`,
+where $`c` is the constant self-map of $`\operatorname{Map}_*(S^2, M)` at the constant sphere:
+$`g \cdot u` and $`g \cdot \operatorname{const}(x_0)` take the same value $`g \cdot x_0` at $`b_0`.
+So if the localization of $`\Phi_*(A \times \alpha)` came from the constant spheres,
+$`\Phi_*(A \times (\alpha - c_* \alpha))` would not live over the fundamental class
+({name}`TauCeti.isAbundantWithTwoSpheres_of_livesOverFundamentalClass_sub`). Hence a class
+$`\alpha \in H_0(\operatorname{Map}_*(S^2, M); \mathbb{Z})` with
+$`\mathcal{l} \cdot (\alpha - c_* \alpha) \ne 0` is a witness of abundance
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero`).
 
-This gives both cases of Proposition 6.33 of the source, for a group action. If `π₂(M, x₀)` is
+This gives both cases of Proposition 6.33 of the source, for a group action. If $`\pi_2(M, x_0)` is
 nontrivial, the class of a based sphere outside the path component of the constant sphere is a
-witness of degree zero, for every `ℓ ≠ 0`
-(`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two`). If
-`π₂(M, x₀)` vanishes and the first nontrivial higher homotopy group `π_k(M, x₀)`, `k ≥ 3`, has an
-element `g` with `g ^ ℓ ≠ 1`, the Hurewicz image of `g` in `H_{k-2}(Ω²M; ℤ)` is a witness of
-positive degree (`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_zpow_ne_one`). For
-`ℓ = 1` one of the two applies as soon as some higher homotopy group `π_{k}(M, x₀)`, `k ≥ 2`, is
-nontrivial, for instance when the path-connected manifold `M` is not aspherical, which is
-Proposition 6.29
-(`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_exists_nontrivial_homotopyGroup`).
+witness of degree zero, for every $`\mathcal{l} \ne 0`
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two`).
+If $`\pi_2(M, x_0)` vanishes and the first nontrivial higher homotopy group $`\pi_k(M, x_0)`,
+$`k \ge 3`, has an element $`g` with $`g^{\mathcal{l}} \ne 1`, the Hurewicz image of $`g` in
+$`H_{k-2}(\Omega^2 M; \mathbb{Z})` is a witness of positive degree
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_zpow_ne_one`). For
+$`\mathcal{l} = 1` one of the two applies as soon as some higher homotopy group $`\pi_k(M, x_0)`,
+$`k \ge 2`, is nontrivial, for instance when the path-connected manifold $`M` is not aspherical,
+which is Proposition 6.29
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_exists_nontrivial_homotopyGroup`).
 
-This is the argument of Propositions 6.29 and 6.33 of Barraud–Damian–Humilière–Oancea, for
-classes of diffeomorphisms coming from a group action. There the group is the identity component
-of `Diff(M)`, and the source uses that its stabilizer acts trivially on the homology of `Ω²M`; the
-hypothesis here asks this only of the class `α`. Every element joined to `1` by a path in the
-stabilizer fixes `α` (`JoinedIn.homologyMap_stabilizer_smul_apply`, in
-`TauCeti.AlgebraicTopology.Singular.Homotopy.BasedMapStabilizer`), so the hypothesis holds when the
-stabilizer is path connected. It can fail for the identity component of `Diff(M)` when `π₁(M)` acts
-nontrivially on `π₂(M)`: an isotopy from the identity to a diffeomorphism fixing `x₀` moves `x₀`
-around a loop, and the diffeomorphism acts on `π₀(Ω²M) = π₂(M)` through that loop.
+This is the argument of Propositions 6.29 and 6.33 of Barraud–Damian–Humilière–Oancea, for classes
+of diffeomorphisms coming from a group action. There the group is the identity component of
+$`\operatorname{Diff}(M)`, and the source uses that its stabilizer acts trivially on the homology of
+$`\Omega^2M`; the hypothesis here asks this only of the class $`\alpha`. Every element joined to
+$`1` by a path in the stabilizer fixes $`\alpha`
+({name}`JoinedIn.homologyMap_stabilizer_smul_apply`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Homotopy.BasedMapStabilizer`), so the hypothesis holds
+when the stabilizer is path connected. It can fail for the identity component of
+$`\operatorname{Diff}(M)` when $`\pi_1(M)` acts nontrivially on $`\pi_2(M)`: an isotopy from the
+identity to a diffeomorphism fixing $`x_0` moves $`x_0` around a loop, and the diffeomorphism acts
+on $`\pi_0(\Omega^2M) = \pi_2(M)` through that loop.
 
 ## The computation
 
-Localizing at the fibre over `x₀` commutes with `Φ`, a map over `M`, and localizing a cross product
-`A × α` for the projection `G × Map_*(B, M) → M` gives the relative cross product of the
-localization of `A` with `α` (`TauCeti.fiberLocalization_singularHomologyCross_tmul`).
+Localizing at the fibre over $`x_0` commutes with $`\Phi`, a map over $`M`, and localizing a cross
+product $`A \times \alpha` for the projection $`G \times \operatorname{Map}_*(B, M) \to M` gives the
+relative cross product of the localization of $`A` with $`\alpha`
+({name}`TauCeti.fiberLocalization_singularHomologyCross_tmul`).
 
-* **The class of `A`.** The orbit map is a Serre fibration whose fibre over `x₀` is the stabilizer
-  `H`, so the local homology `H_d(G, G ∖ H)` is the zeroth homology of `H`
-  (`TauCeti.TopCat.singularHomologyComplFiberIso`), spanned by the classes of the points of `H`.
-  Right translation by `h ∈ H` lies over `M` and carries the class of the point `1` to that of `h`.
-  It changes `c × α` into `c × h_* α = c × α`, since `(g h) • u = g • (h • u)`. So the maps
-  `c ↦ Φ_*(c × α)` and `c ↦ π_* c` are both determined by their values on the class of `1`. Let
-  `s : U → G` be a section of the orbit map over an open neighbourhood `U` of `x₀`, and
-  `o_U ∈ H_d(U, U ∖ {x₀})` the local orientation at `x₀`, read in `U`. Comparing `A` with `s_* o_U`,
-  which the orbit map sends to the local orientation, a generator of infinite order, gives
-  `Φ_*(loc(A) × α) = Φ_*(ℓ • s_* o_U × α)`.
-* **The class of `Φ_*(A × α)`.** The composite `Θ = Φ ∘ (s × id) : U × Map_*(B, M) → Map(B, M)`,
-  `(x, u) ↦ s(x) • u`, is an open embedding onto the maps sending the base point into `U`, the
-  inverse of the local trivialization of evaluation given by `s`
-  (`TauCeti.mappingSpaceEvalTrivialization`). By excision it induces an isomorphism on local
-  homology along the fibre over `x₀` (`TauCeti.isIso_localHomologyMap`), and the localization of
-  `Φ_*(A × α)` is its image of the relative cross product of `o_U` with `ℓ • α`. That relative
-  cross product is nonzero, since its image in `M × Map_*(B, M)` is the relative cross product of
-  the local orientation, a free generator, with `ℓ • α ≠ 0`.
+* *The class of $`A`.* The orbit map is a Serre fibration whose fibre over $`x_0` is the stabilizer
+  $`H`, so the local homology $`H_d(G, G \setminus H)` is the zeroth homology of $`H`
+  ({name}`TauCeti.TopCat.singularHomologyComplFiberIso`), spanned by the classes of the points of
+  $`H`. Right translation by $`h \in H` lies over $`M` and carries the class of the point $`1` to
+  that of $`h`. It changes $`c \times \alpha` into $`c \times h_* \alpha = c \times \alpha`, since
+  $`(g h) \cdot u = g \cdot (h \cdot u)`. So the maps $`c \mapsto \Phi_*(c \times \alpha)` and
+  $`c \mapsto \pi_* c` are both determined by their values on the class of $`1`. Let $`s : U \to G`
+  be a section of the orbit map over an open neighbourhood $`U` of $`x_0`, and
+  $`o_U \in H_d(U, U \setminus \{x_0\})` the local orientation at $`x_0`, read in $`U`. Comparing
+  $`A` with $`s_* o_U`, which the orbit map sends to the local orientation, a generator of infinite
+  order, gives
+  $`\Phi_*(\operatorname{loc}(A) \times \alpha) = \Phi_*(\mathcal{l} \cdot s_* o_U \times \alpha)`.
+* *The class of $`\Phi_*(A \times \alpha)`.* The composite
+  $`\Theta = \Phi \circ (s \times \operatorname{id}) : U \times \operatorname{Map}_*(B, M) \to \operatorname{Map}(B, M)`,
+  $`(x, u) \mapsto s(x) \cdot u`, is an open embedding onto the maps sending the base point into
+  $`U`, the inverse of the local trivialization of evaluation given by $`s`
+  ({name}`TauCeti.mappingSpaceEvalTrivialization`). By excision it induces an isomorphism on local
+  homology along the fibre over $`x_0` ({name}`TauCeti.isIso_localHomologyMap`), and the
+  localization of $`\Phi_*(A \times \alpha)` is its image of the relative cross product of $`o_U`
+  with $`\mathcal{l} \cdot \alpha`. That relative cross product is nonzero, since its image in
+  $`M \times \operatorname{Map}_*(B, M)` is the relative cross product of the local orientation, a
+  free generator, with $`\mathcal{l} \cdot \alpha \ne 0`.
 
 ## Main declarations
 
-* `TauCeti.BasedMap.actionClass`: the `R`-linear map `α ↦ Φ_*(A × α)` over a commutative ring `R`,
-  with its coefficients `ULift R ⊗ ULift R` identified with `ULift R`. The self-map
-  `f ↦ const (f(b₀))` sends it to `Φ_*(A × c_* α)`
-  (`TauCeti.BasedMap.homologyMap_const'_comp_mappingSpaceEval_actionClass`).
+* {forward}`TauCeti.BasedMap.actionClass`: the $`R`-linear map
+  $`\alpha \mapsto \Phi_*(A \times \alpha)` over a commutative ring $`R`, with its coefficients
+  $`\operatorname{ULift}(R) \otimes \operatorname{ULift}(R)` identified with
+  {forward_lean}`ULift R`. The self-map $`f \mapsto \operatorname{const}(f(b_0))` sends it to
+  $`\Phi_*(A \times c_* \alpha)`
+  ({forward}`TauCeti.BasedMap.homologyMap_const'_comp_mappingSpaceEval_actionClass`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionMap_singularHomologyCross`,
-  `TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionClass`: `Φ_*(A × α)` lives over
-  the fundamental class at `x₀`, both with coefficients `ℤ ⊗ ℤ` and via
-  `TauCeti.BasedMap.actionClass` with coefficients identified with `ℤ`.
-* `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`: a manifold with such
-  an action, a class `A` with `π_* A = ℓ • [M]` and a class `α` of positive degree of
-  `Map_*(S², M)` with `ℓ • α ≠ 0`, fixed by the stabilizer, is abundant with 2-spheres.
-* `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero`:
-  the same for a class `α` of degree zero with `ℓ • (α - c_* α) ≠ 0`, fixed by
-  the stabilizer.
-* `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two`,
-  `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_zpow_ne_one`: Proposition 6.33, when
-  `π₂(M) ≠ 0`, or when the first nontrivial higher homotopy group is not `ℓ`-torsion.
-* `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_exists_nontrivial_homotopyGroup`:
-  Proposition 6.29, a non-aspherical manifold covered by such an action is abundant with
-  2-spheres.
+* {forward}`TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionMap_singularHomologyCross`,
+  {forward}`TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionClass`:
+  $`\Phi_*(A \times \alpha)` lives over the fundamental class at $`x_0`, both with coefficients
+  $`\mathbb{Z} \otimes \mathbb{Z}` and via {forward}`TauCeti.BasedMap.actionClass` with coefficients
+  identified with $`\mathbb{Z}`.
+* {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`: a manifold
+  with such an action, a class $`A` with $`\pi_* A = \mathcal{l} \cdot [M]` and a class $`\alpha` of
+  positive degree of $`\operatorname{Map}_*(S^2, M)` with $`\mathcal{l} \cdot \alpha \ne 0`, fixed
+  by the stabilizer, is abundant with 2-spheres.
+* {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero`:
+  the same for a class $`\alpha` of degree zero with
+  $`\mathcal{l} \cdot (\alpha - c_* \alpha) \ne 0`, fixed by the stabilizer.
+* {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two`,
+  {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_zpow_ne_one`: Proposition
+  6.33, when $`\pi_2(M) \ne 0`, or when the first nontrivial higher homotopy group is not
+  $`\mathcal{l}`-torsion.
+* {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_exists_nontrivial_homotopyGroup`:
+  Proposition 6.29, a non-aspherical manifold covered by such an action is abundant with 2-spheres.
 
 ## References
 
@@ -146,12 +167,13 @@ variable {R : Type u} [CommRing R] {G M B : Type u} [TopologicalSpace G] [Group 
   [TopologicalSpace M] [MulAction G M] [ContinuousSMul G M] [TopologicalSpace B]
   (b₀ : B) (x₀ : M) {d : ℕ}
 
-/-- The `R`-linear map `α ↦ Φ_*(A × α)` carrying a class `α` of the based mapping space
-`Map_*(B, M)` to a class of `Map(B, M)` using `A ∈ H_d(G; R)` and the action map
-`Φ : G × Map_*(B, M) → Map(B, M)` (`TauCeti.BasedMap.actionMap`), with the coefficients
-`ULift R ⊗ ULift R` of the cross product identified with `ULift R`. For a group acting on itself,
-`R = ℤ`, `x₀ = 1` and `A = [G]` it gives the class of Example 6.30 of
-Barraud–Damian–Humilière–Oancea. -/
+/-- The {lean}`R`-linear map $`\alpha \mapsto \Phi_*(A \times \alpha)` carrying a class $`\alpha` of
+the based mapping space $`\operatorname{Map}_*(B, M)` to a class of $`\operatorname{Map}(B, M)`
+using $`A \in H_d(G; R)` and the action map
+$`\Phi : G \times \operatorname{Map}_*(B, M) \to \operatorname{Map}(B, M)`
+({name}`TauCeti.BasedMap.actionMap`), with the coefficients {lean}`ULift R ⊗ ULift R` of the cross
+product identified with {lean}`ULift R`. For a group acting on itself, $`R = \mathbb{Z}`, $`x_0 = 1`
+and $`A = [G]` it gives the class of Example 6.30 of Barraud–Damian–Humilière–Oancea. -/
 def actionClass
     (A : ((TopCat.toSSet.obj (TopCat.of G)).homology (ModuleCat.of R (ULift.{u} R)) d :
       ModuleCat.{u} R)) {k : ℕ} :
@@ -172,8 +194,9 @@ def actionClass
     ((TopCat.toSSet.obj (TopCat.of (BasedMap B M b₀ x₀))).homology
       (ModuleCat.of R (ULift.{u} R)) k : ModuleCat.{u} R) A
 
-/-- Evaluate `TauCeti.BasedMap.actionClass` at a class `α`: the action map applied to the cross
-product `A × α`, with the coefficients `ULift R ⊗ ULift R` identified with `ULift R`. -/
+/-- Evaluate {name}`TauCeti.BasedMap.actionClass` at a class {lean}`α`: the action map applied to
+the cross product $`A \times \alpha`, with the coefficients {lean}`ULift R ⊗ ULift R` identified
+with {lean}`ULift R`. -/
 theorem actionClass_apply
     (A : ((TopCat.toSSet.obj (TopCat.of G)).homology (ModuleCat.of R (ULift.{u} R)) d :
       ModuleCat.{u} R)) {k : ℕ}
@@ -190,9 +213,11 @@ theorem actionClass_apply
               (A ⊗ₜ α))) :=
   (rfl)
 
-/-- The constant maps at the values at the base point, `f ↦ const (f b₀)`, send `Φ_*(A × α)` to
-`Φ_*(A × c_* α)`, where `c` is the constant self-map of `Map_*(B, M)` at the constant map at `x₀`:
-both `g • u ↦ const (g • x₀)` and `(g, u) ↦ g • const x₀` agree. -/
+/-- The constant maps at the values at the base point, $`f \mapsto \operatorname{const}(f(b_0))`,
+send $`\Phi_*(A \times \alpha)` to $`\Phi_*(A \times c_* \alpha)`, where $`c` is the constant
+self-map of $`\operatorname{Map}_*(B, M)` at the constant map at {lean}`x₀`: both
+$`g \cdot u \mapsto \operatorname{const}(g \cdot x_0)` and
+$`(g, u) \mapsto g \cdot \operatorname{const}(x_0)` agree. -/
 theorem homologyMap_const'_comp_mappingSpaceEval_actionClass
     (A : ((TopCat.toSSet.obj (TopCat.of G)).homology (ModuleCat.of R (ULift.{u} R)) d :
       ModuleCat.{u} R)) {k : ℕ}
@@ -233,10 +258,11 @@ end BasedMap
 
 section LocalHomologyHelpers
 
-/-- **Right translation along the stabilizer, on the fibre.** The orbit map `π`, `g ↦ g • x₀`, is
-a Serre fibration whose fibre over `x₀` is the stabilizer `H`. For `y ∈ H`, the identification
-`H₀(H) ≅ H_d(G, G ∖ H)` (`TauCeti.TopCat.singularHomologyComplFiberIso`) carries the class of the
-point `y` to the image of the class of `1` under right translation by `y`, which lies over `M`. -/
+/-- *Right translation along the stabilizer, on the fibre.* The orbit map {lean}`π`,
+$`g \mapsto g \cdot x_0`, is a Serre fibration whose fibre over {lean}`x₀` is the stabilizer $`H`.
+For $`y \in H`, the identification $`H_0(H) \cong H_d(G, G \setminus H)`
+({name}`TauCeti.TopCat.singularHomologyComplFiberIso`) carries the class of the point {lean}`y` to
+the image of the class of $`1` under right translation by {lean}`y`, which lies over {lean}`M`. -/
 private theorem singularHomology₀Section_comp_singularHomologyComplFiberIso_inv {V : Type}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {d : ℕ} {M : Type}
     [TopologicalSpace M] [T1Space M] [ChartedSpace V M] {G : Type} [TopologicalSpace G] [Group G]
@@ -281,18 +307,19 @@ private theorem singularHomology₀Section_comp_singularHomologyComplFiberIso_in
       Iso.hom_inv_id, Category.comp_id, localHomologyMap_def]
   rw [hsec, Category.assoc, hnat]
 
-/-- **Maps out of the local homology along the stabilizer that are invariant under right
-translations.** Let the orbit map `π : G → M`, `g ↦ g • x₀`, have continuous local sections
-around every point. There are a function `χ` on `H_d(G, G ∖ π⁻¹(x₀); ℤ)` and a class `c₁` of it
-such that every map `Q` out of this local homology that is invariant under right translation by
-the elements of the stabilizer of `x₀` satisfies `Q c = χ c • Q c₁`.
+/-- *Maps out of the local homology along the stabilizer that are invariant under right
+translations.* Let the orbit map $`\pi : G \to M`, $`g \mapsto g \cdot x_0`, have continuous local
+sections around every point. There are a function $`\chi` on
+$`H_d(G, G \setminus \pi^{-1}(x_0); \mathbb{Z})` and a class $`c_1` of it such that every map $`Q`
+out of this local homology that is invariant under right translation by the elements of the
+stabilizer of {lean}`x₀` satisfies $`Q c = \chi c \cdot Q c_1`.
 
-The orbit map is a Serre fibration whose fibre over `x₀` is the stabilizer, so the local
-homology is the zeroth homology of the stabilizer, and right translation by `h` acts on it through
-the right translation of the fibre (`TauCeti.TopCat.singularHomologyComplFiberIso` and its
-naturality). Right translation by `h` carries the class of the point `1` to that of `h`, so `Q`
+The orbit map is a Serre fibration whose fibre over {lean}`x₀` is the stabilizer, so the local
+homology is the zeroth homology of the stabilizer, and right translation by $`h` acts on it through
+the right translation of the fibre ({name}`TauCeti.TopCat.singularHomologyComplFiberIso` and its
+naturality). Right translation by $`h` carries the class of the point $`1` to that of $`h`, so $`Q`
 takes the same value on the classes of all points, and is therefore the augmentation followed by
-its value on the class of `1`. Here `χ` is the augmentation and `c₁` the class of `1`. -/
+its value on the class of $`1`. Here $`\chi` is the augmentation and $`c_1` the class of $`1`. -/
 private theorem exists_forall_apply_eq_zsmul {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] {d : ℕ} (hd : finrank ℝ V = d) {M : Type} [TopologicalSpace M]
     [T1Space M] [ChartedSpace V M] {G : Type} [TopologicalSpace G] [Group G]
@@ -348,12 +375,14 @@ private theorem exists_forall_apply_eq_zsmul {V : Type} [NormedAddCommGroup V] [
   rw [this, ConcreteCategory.comp_apply]
   exact int_smul_eq_zsmul _ _ _
 
-/-- **The translation chart of evaluation.** Let `s : U → G` be a section of the orbit map over an
-open set `U ∋ x₀`. Then `Θ : U × Map_*(B, M) → Map(B, M)`, `(x, u) ↦ s(x) • u`, is an open
-embedding onto the maps sending `b₀` into `U`, the inverse of the local trivialization of
-evaluation given by `s` (`TauCeti.mappingSpaceEvalTrivialization`). By excision it induces an
-isomorphism from the local homology along `{x₀} × Map_*(B, M)` to the local homology along the
-fibre of evaluation over `x₀`. -/
+/-- *The translation chart of evaluation.* Let $`s : U \to G` be a section of the orbit map over an
+open set $`U \ni x_0`. Then
+$`\Theta : U \times \operatorname{Map}_*(B, M) \to \operatorname{Map}(B, M)`,
+$`(x, u) \mapsto s(x) \cdot u`, is an open embedding onto the maps sending {lean}`b₀` into
+{lean}`U`, the inverse of the local trivialization of evaluation given by {lean}`s`
+({name}`TauCeti.mappingSpaceEvalTrivialization`). By excision it induces an isomorphism from the
+local homology along $`\{x_0\} \times \operatorname{Map}_*(B, M)` to the local homology along the
+fibre of evaluation over {lean}`x₀`. -/
 private theorem isIso_localHomologyMap_actionMap_comp_prodMap {G M B : Type} [TopologicalSpace G]
     [Group G] [ContinuousInv G] [TopologicalSpace M] [T1Space M] [MulAction G M]
     [ContinuousSMul G M] [TopologicalSpace B] (b₀ : B) {U : Set M} (hU : IsOpen U) (x₀ : U)
@@ -391,10 +420,11 @@ private theorem isIso_localHomologyMap_actionMap_comp_prodMap {G M B : Type} [To
   exact ⟨hΘF.subset, isIso_localHomologyMap R Θ hΘ hΘF
     (isClosed_singleton.preimage (mappingSpaceEval b₀).continuous) hFΘ n⟩
 
-/-- **Right translation by the stabilizer under the action map.** For `h` in the stabilizer of
-`x₀` fixing the class `α` of the based mapping space, the action map sends the relative cross
-products `(c h) × α` and `c × α` to the same class: `(g h) • u = g • (h • u)`, so the first is the
-image of `c × h_* α = c × α`. -/
+/-- *Right translation by the stabilizer under the action map.* For {lean}`h` in the stabilizer of
+{lean}`x₀` fixing the class {lean}`α` of the based mapping space, the action map sends the relative
+cross products $`(c h) \times \alpha` and $`c \times \alpha` to the same class:
+$`(g h) \cdot u = g \cdot (h \cdot u)`, so the first is the image of
+$`c \times h_* \alpha = c \times \alpha`. -/
 private theorem localHomologyMap_actionMap_singularHomologyCrossRel_mulRight {G M B : Type}
     [TopologicalSpace G] [Group G] [ContinuousMul G] [TopologicalSpace M] [MulAction G M]
     [ContinuousSMul G M] [TopologicalSpace B] (b₀ : B) {x₀ : M} (π : C(G, M))
@@ -447,18 +477,20 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensiona
   {M : Type} [TopologicalSpace M] [T2Space M] [ChartedSpace V M]
   (o : HomologicalOrientation M V d)
 
-/-- **The image of `c × α` for a class `c` of the stabilizer covering `ℓ • [M]`.** Let `s : U → G`
-be a section of the orbit map over an open set `U ∋ x₀`, and `o_U` the local orientation at `x₀`
-read in `U`. If every element of the stabilizer of `x₀` fixes the class `α` of the based mapping
-space, then for a class `c` of `H_d(G, G ∖ π⁻¹(x₀))` sent by the orbit map to `ℓ` times the local
-orientation, the action map sends the relative cross product `c × α` to `ℓ` times the image of
-`s_* o_U × α`.
+/-- *The image of $`c \times \alpha` for a class {lean}`c` of the stabilizer covering
+$`\mathcal{l} \cdot [M]`.* Let $`s : U \to G` be a section of the orbit map over an open set
+$`U \ni x_0`, and $`o_U` the local orientation at {lean}`x₀` read in {lean}`U`. If every element of
+the stabilizer of {lean}`x₀` fixes the class {lean}`α` of the based mapping space, then for a class
+{lean}`c` of $`H_d(G, G \setminus \pi^{-1}(x_0))` sent by the orbit map to {lean}`ℓ` times the local
+orientation, the action map sends the relative cross product $`c \times \alpha` to {lean}`ℓ` times
+the image of $`s_* o_U \times \alpha`.
 
-Right translation by an element `h` of the stabilizer changes `c × α` into `c × h_* α`, since
-`(g h) • u = g • (h • u)`; so `c ↦ Φ_*(c × α)` is invariant under these translations, as is the
-orbit map, and both are multiples of one function `χ` of `c`
-(`exists_forall_apply_eq_zsmul`). Comparing the orbit map on `c` and on `s_* o_U`, whose image is
-the local orientation, determines `χ c` in terms of `χ (s_* o_U)` and `ℓ`. -/
+Right translation by an element $`h` of the stabilizer changes $`c \times \alpha` into
+$`c \times h_* \alpha`, since $`(g h) \cdot u = g \cdot (h \cdot u)`; so
+$`c \mapsto \Phi_*(c \times \alpha)` is invariant under these translations, as is the orbit map, and
+both are multiples of one function $`\chi` of {lean}`c` ({name}`exists_forall_apply_eq_zsmul`).
+Comparing the orbit map on {lean}`c` and on $`s_* o_U`, whose image is the local orientation,
+determines $`\chi c` in terms of $`\chi(s_* o_U)` and {lean}`ℓ`. -/
 private theorem localHomologyMap_actionMap_singularHomologyCrossRel_eq_zsmul
     (hd : finrank ℝ V = d) {G : Type} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [MulAction G M] [ContinuousSMul G M] {B : Type} [TopologicalSpace B] (b₀ : B) {U : Set M}
@@ -540,14 +572,16 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensiona
   {G : Type} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [MulAction G M]
   [ContinuousSMul G M]
 
-/-- **Classes of the action map living over the fundamental class** (the argument of
-Barraud–Damian–Humilière–Oancea, Propositions 6.29 and 6.33, for a group action). Let a
-topological group `G` act on a compact oriented `d`-manifold `M` with orbit map
-`π : G → M`, `g ↦ g • x₀`, which has continuous local sections around every point. Let
-`A ∈ H_d(G; ℤ)` satisfy `π_* A = ℓ • [M]`, and let `α` be a class of the based mapping space
-`Map_*(B, M)` with `ℓ • α ≠ 0` which every element of the stabilizer of `x₀` fixes. Then the image
-of `A × α` under the action map `G × Map_*(B, M) → Map(B, M)` lives over the fundamental class of
-`M` at `x₀`, for evaluation at the base point `b₀` of `B`. -/
+/-- *Classes of the action map living over the fundamental class* (the argument of
+Barraud–Damian–Humilière–Oancea, Propositions 6.29 and 6.33, for a group action). Let a topological
+group {lean}`G` act on a compact oriented {lean}`d`-manifold {lean}`M` with orbit map
+$`\pi : G \to M`, $`g \mapsto g \cdot x_0`, which has continuous local sections around every point.
+Let $`A \in H_d(G; \mathbb{Z})` satisfy $`\pi_* A = \mathcal{l} \cdot [M]`, and let {lean}`α` be a
+class of the based mapping space $`\operatorname{Map}_*(B, M)` with
+$`\mathcal{l} \cdot \alpha \ne 0` which every element of the stabilizer of {lean}`x₀` fixes. Then
+the image of $`A \times \alpha` under the action map
+$`G \times \operatorname{Map}_*(B, M) \to \operatorname{Map}(B, M)` lives over the fundamental class
+of {lean}`M` at {lean}`x₀`, for evaluation at the base point {lean}`b₀` of {lean}`B`. -/
 theorem livesOverFundamentalClass_actionMap_singularHomologyCross {B : Type}
     [TopologicalSpace B] (b₀ : B) {x₀ : M} (π : C(G, M)) (hπ : ∀ g, π g = g • x₀)
     (hloc : ∀ y : M, ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ s : M → G, ContinuousOn s U ∧
@@ -622,12 +656,13 @@ theorem livesOverFundamentalClass_actionMap_singularHomologyCross {B : Type}
     (o.singularHomologyCrossRel_localHomologyIsoOfIsOpenEmbedding_inv_ne_zero hd
       hU.isOpenEmbedding_subtypeVal x₀ rfl hα)
 
-/-- **Action classes living over the fundamental class.** Under the hypotheses of
-`TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionMap_singularHomologyCross` (the
-orbit map `π : G → M`, `g ↦ g • x₀`, has continuous local sections around every point,
-`π_* A = ℓ • [M]`, `ℓ • α ≠ 0`, and `α` is fixed by the stabilizer of `x₀`), the class
-`TauCeti.BasedMap.actionClass b₀ x₀ A α`, with coefficients identified with `ℤ`, lives over the
-fundamental class of `M` at `x₀` for evaluation at `b₀`. -/
+/-- *Action classes living over the fundamental class.* Under the hypotheses of
+{name}`TauCeti.HomologicalOrientation.livesOverFundamentalClass_actionMap_singularHomologyCross`
+(the orbit map $`\pi : G \to M`, $`g \mapsto g \cdot x_0`, has continuous local sections around
+every point, $`\pi_* A = \mathcal{l} \cdot [M]`, $`\mathcal{l} \cdot \alpha \ne 0`, and {lean}`α` is
+fixed by the stabilizer of {lean}`x₀`), the class {lean}`TauCeti.BasedMap.actionClass b₀ x₀ A α`,
+with coefficients identified with $`\mathbb{Z}`, lives over the fundamental class of {lean}`M` at
+{lean}`x₀` for evaluation at {lean}`b₀`. -/
 theorem livesOverFundamentalClass_actionClass {B : Type} [TopologicalSpace B] (b₀ : B)
     {x₀ : M} (π : C(G, M)) (hπ : ∀ g, π g = g • x₀)
     (hloc : ∀ y : M, ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ s : M → G, ContinuousOn s U ∧
@@ -655,21 +690,23 @@ theorem livesOverFundamentalClass_actionClass {B : Type} [TopologicalSpace B] (b
 
 /-! ### Abundance criteria from a group action -/
 
-/-- **Abundance with 2-spheres from a group action, above the dimension**: a criterion for
-abundance (Barraud–Damian–Humilière–Oancea, Definition 6.11) by a witness of degree above `d`,
-coming from a group action. Propositions 6.29 and 6.33 of the source follow from it and from its
+/-- *Abundance with 2-spheres from a group action, above the dimension*: a criterion for abundance
+(Barraud–Damian–Humilière–Oancea, Definition 6.11) by a witness of degree above {lean}`d`, coming
+from a group action. Propositions 6.29 and 6.33 of the source follow from it and from its
 degree-zero counterpart
-`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero`;
-see `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two`,
-`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_zpow_ne_one` and
-`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_exists_nontrivial_homotopyGroup`.
+{forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero`;
+see
+{forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two`,
+{forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_zpow_ne_one` and
+{forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_exists_nontrivial_homotopyGroup`.
 
-Let a topological group `G` act on a compact oriented `d`-manifold `M`, with orbit map
-`π : G → M`, `g ↦ g • x₀`, having continuous local sections around every point. If some
-`A ∈ H_d(G; ℤ)` satisfies `π_* A = ℓ • [M]` and some class `α` of positive degree of the based
-mapping space `Map_*(S², M)` satisfies `ℓ • α ≠ 0` and is fixed by every element of the stabilizer
-of `x₀`, then `M` is abundant with 2-spheres at `x₀`. When the stabilizer is path connected, every
-class is fixed (`JoinedIn.homologyMap_stabilizer_smul_apply`). -/
+Let a topological group {lean}`G` act on a compact oriented {lean}`d`-manifold {lean}`M`, with orbit
+map $`\pi : G \to M`, $`g \mapsto g \cdot x_0`, having continuous local sections around every point.
+If some $`A \in H_d(G; \mathbb{Z})` satisfies $`\pi_* A = \mathcal{l} \cdot [M]` and some class
+{lean}`α` of positive degree of the based mapping space $`\operatorname{Map}_*(S^2, M)` satisfies
+$`\mathcal{l} \cdot \alpha \ne 0` and is fixed by every element of the stabilizer of {lean}`x₀`,
+then {lean}`M` is abundant with 2-spheres at {lean}`x₀`. When the stabilizer is path connected,
+every class is fixed ({name}`JoinedIn.homologyMap_stabilizer_smul_apply`). -/
 theorem isAbundantWithTwoSpheres_of_smul_ne_zero {x₀ : M} (π : C(G, M))
     (hπ : ∀ g, π g = g • x₀)
     (hloc : ∀ y : M, ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ s : M → G, ContinuousOn s U ∧
@@ -688,16 +725,18 @@ theorem isAbundantWithTwoSpheres_of_smul_ne_zero {x₀ : M} (π : C(G, M))
   isAbundantWithTwoSpheres_of_lt
     (o.livesOverFundamentalClass_actionClass hd Sphere2.north π hπ hloc hA hα hfix) (by omega)
 
-/-- **Abundance with 2-spheres from a group action, in the dimension**: a criterion for abundance
-(Barraud–Damian–Humilière–Oancea, Definition 6.11) by a witness of degree `d`, coming from a group
-action, used for the case `π₂(M) ≠ 0` of Propositions 6.29 and 6.33. In the
-setting of `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`, let
-`α ∈ H₀(Map_*(S², M); ℤ)` be a class such that `ℓ • (α - c_* α) ≠ 0`, where `c` is the constant
-self-map of `Map_*(S², M)` at the constant sphere at `x₀`. For `ℓ = 1` this says that `α` is not
-a multiple of the class of the constant sphere, that is, it is nonzero in `H₀(Ω²M, pt)`. If `α`
-is fixed by every element of the stabilizer of `x₀`, then `Φ_*(A × α)` lives over the fundamental
-class of `M` and its localization at the fibre over `x₀` is not that of a class of constant
-spheres, so `M` is abundant with 2-spheres at `x₀`. -/
+/-- *Abundance with 2-spheres from a group action, in the dimension*: a criterion for abundance
+(Barraud–Damian–Humilière–Oancea, Definition 6.11) by a witness of degree {lean}`d`, coming from a
+group action, used for the case $`\pi_2(M) \ne 0` of Propositions 6.29 and 6.33. In the setting of
+{name}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_smul_ne_zero`, let
+$`\alpha \in H_0(\operatorname{Map}_*(S^2, M); \mathbb{Z})` be a class such that
+$`\mathcal{l} \cdot (\alpha - c_* \alpha) \ne 0`, where $`c` is the constant self-map of
+$`\operatorname{Map}_*(S^2, M)` at the constant sphere at {lean}`x₀`. For $`\mathcal{l} = 1` this
+says that {lean}`α` is not a multiple of the class of the constant sphere, that is, it is nonzero in
+$`H_0(\Omega^2M, pt)`. If {lean}`α` is fixed by every element of the stabilizer of {lean}`x₀`, then
+$`\Phi_*(A \times \alpha)` lives over the fundamental class of {lean}`M` and its localization at the
+fibre over {lean}`x₀` is not that of a class of constant spheres, so {lean}`M` is abundant with
+2-spheres at {lean}`x₀`. -/
 theorem isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero {x₀ : M} (π : C(G, M))
     (hπ : ∀ g, π g = g • x₀)
     (hloc : ∀ y : M, ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ s : M → G, ContinuousOn s U ∧
@@ -748,13 +787,14 @@ theorem isAbundantWithTwoSpheres_of_smul_sub_homologyMap_const_ne_zero {x₀ : M
 
 /-! ### Abundance from higher homotopy groups (Propositions 6.29 and 6.33) -/
 
-/-- **A manifold covered by a group action with `π₂ ≠ 0` is abundant with 2-spheres**
-(Barraud–Damian–Humilière–Oancea, Proposition 6.33, the case `π₂(M) ≠ 0`). Let a topological group
-`G` act on a compact oriented `d`-manifold `M`, with orbit map `π : G → M`, `g ↦ g • x₀`, having
-continuous local sections around every point, and with path-connected stabilizer of `x₀`. If some
-`A ∈ H_d(G; ℤ)` satisfies `π_* A = ℓ • [M]` with `ℓ ≠ 0`, and `π₂(M, x₀)` is nontrivial, then `M`
-is abundant with 2-spheres at `x₀`: the class of a based sphere outside the path component of the
-constant sphere is a witness of degree zero. -/
+/-- *A manifold covered by a group action with $`\pi_2 \ne 0` is abundant with 2-spheres*
+(Barraud–Damian–Humilière–Oancea, Proposition 6.33, the case $`\pi_2(M) \ne 0`). Let a topological
+group {lean}`G` act on a compact oriented {lean}`d`-manifold {lean}`M`, with orbit map
+$`\pi : G \to M`, $`g \mapsto g \cdot x_0`, having continuous local sections around every point, and
+with path-connected stabilizer of {lean}`x₀`. If some $`A \in H_d(G; \mathbb{Z})` satisfies
+$`\pi_* A = \mathcal{l} \cdot [M]` with $`\mathcal{l} \ne 0`, and $`\pi_2(M, x_0)` is nontrivial,
+then {lean}`M` is abundant with 2-spheres at {lean}`x₀`: the class of a based sphere outside the
+path component of the constant sphere is a witness of degree zero. -/
 theorem isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two {x₀ : M} (π : C(G, M))
     (hπ : ∀ g, π g = g • x₀)
     (hloc : ∀ y : M, ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ s : M → G, ContinuousOn s U ∧
@@ -782,14 +822,16 @@ theorem isAbundantWithTwoSpheres_of_nontrivial_homotopyGroup_two {x₀ : M} (π 
   simp only [TopCat.hom_ofHom, ContinuousMap.const_apply, ← int_smul_eq_zsmul]
   exact key
 
-/-- **A manifold covered by a group action whose first nontrivial higher homotopy group is not
-`ℓ`-torsion is abundant with 2-spheres** (Barraud–Damian–Humilière–Oancea, Proposition 6.33, the
-case `π₂(M) = 0`). Let a topological group `G` act on a compact oriented `d`-manifold `M`, with
-orbit map `π : G → M`, `g ↦ g • x₀`, having continuous local sections around every point, and
-with path-connected stabilizer of `x₀`. Suppose that some `A ∈ H_d(G; ℤ)` satisfies
-`π_* A = ℓ • [M]`, that `π_j(M, x₀)` vanishes for `2 ≤ j ≤ n + 2`, and that some
-`g ∈ π_{n+3}(M, x₀)` satisfies `g ^ ℓ ≠ 1`. Then `M` is abundant with 2-spheres at `x₀`: the
-Hurewicz image of `g` in `H_{n+1}(Ω²M; ℤ)` is a witness of positive degree. -/
+/-- *A manifold covered by a group action whose first nontrivial higher homotopy group is not
+{lean}`ℓ`-torsion is abundant with 2-spheres* (Barraud–Damian–Humilière–Oancea, Proposition 6.33,
+the case $`\pi_2(M) = 0`). Let a topological group {lean}`G` act on a compact oriented
+{lean}`d`-manifold {lean}`M`, with orbit map $`\pi : G \to M`, $`g \mapsto g \cdot x_0`, having
+continuous local sections around every point, and with path-connected stabilizer of {lean}`x₀`.
+Suppose that some $`A \in H_d(G; \mathbb{Z})` satisfies $`\pi_* A = \mathcal{l} \cdot [M]`, that
+$`\pi_j(M, x_0)` vanishes for $`2 \le j \le n + 2`, and that some $`g \in \pi_{n+3}(M, x_0)`
+satisfies $`g^{\mathcal{l}} \ne 1`. Then {lean}`M` is abundant with 2-spheres at {lean}`x₀`: the
+Hurewicz image of {lean}`g` in $`H_{n+1}(\Omega^2 M; \mathbb{Z})` is a witness of positive degree.
+-/
 theorem isAbundantWithTwoSpheres_of_zpow_ne_one {x₀ : M} (π : C(G, M))
     (hπ : ∀ g, π g = g • x₀)
     (hloc : ∀ y : M, ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ s : M → G, ContinuousOn s U ∧
@@ -823,13 +865,15 @@ theorem isAbundantWithTwoSpheres_of_zpow_ne_one {x₀ : M} (π : C(G, M))
   have h₁ : h (Additive.ofMul (g ^ ℓ)) = 0 := hι (h0.trans (map_zero _).symm)
   exact hg (Additive.ofMul.injective (h.injective (h₁.trans (map_zero h).symm)))
 
-/-- **A non-aspherical manifold covered by a group action is abundant with 2-spheres**
+/-- *A non-aspherical manifold covered by a group action is abundant with 2-spheres*
 (Barraud–Damian–Humilière–Oancea, Proposition 6.29, for a group action). Let a topological group
-`G` act on a compact oriented `d`-manifold `M`, with orbit map `π : G → M`, `g ↦ g • x₀`, having
-continuous local sections around every point, and with path-connected stabilizer of `x₀`. If some
-`A ∈ H_d(G; ℤ)` satisfies `π_* A = [M]` and some higher homotopy group `π_{n+2}(M, x₀)` is
-nontrivial, then `M` is abundant with 2-spheres at `x₀`. For path-connected `M` the latter says
-that `M` is not aspherical (`TauCeti.IsAspherical`). -/
+{lean}`G` act on a compact oriented {lean}`d`-manifold {lean}`M`, with orbit map $`\pi : G \to M`,
+$`g \mapsto g \cdot x_0`, having continuous local sections around every point, and with
+path-connected stabilizer of {lean}`x₀`. If some $`A \in H_d(G; \mathbb{Z})` satisfies
+$`\pi_* A = [M]` and some higher homotopy group $`\pi_{n+2}(M, x_0)` is nontrivial, then {lean}`M`
+is abundant with 2-spheres at {lean}`x₀`. For path-connected {lean}`M` the latter says that
+{lean}`M` is not aspherical
+({name (scope := "TauCeti.AlgebraicTopology.EilenbergMacLane.Basic")}`TauCeti.IsAspherical`). -/
 theorem isAbundantWithTwoSpheres_of_exists_nontrivial_homotopyGroup
     {x₀ : M} (π : C(G, M)) (hπ : ∀ g, π g = g • x₀)
     (hloc : ∀ y : M, ∃ U : Set M, IsOpen U ∧ y ∈ U ∧ ∃ s : M → G, ContinuousOn s U ∧

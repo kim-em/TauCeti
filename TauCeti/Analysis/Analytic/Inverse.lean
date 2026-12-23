@@ -10,45 +10,49 @@ public import Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain
 public import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic inverse and implicit function theorems
 
-Let `f : E → F` be analytic at `a`, with `E` complete, and suppose its derivative at `a` is a
-continuous linear equivalence. Then `f` restricts to an `OpenPartialHomeomorph` around `a` which
-is analytic on its source and whose inverse is analytic on its whole target
-(`AnalyticAt.exists_openPartialHomeomorph`). Mathlib's `OpenPartialHomeomorph.analyticAt_symm`
-gives analyticity of an inverse at one point where the derivative is known to be invertible.
-Invertibility at the base point alone suffices here because it persists throughout the source of
-the inverse function theorem's homeomorphism
-(`HasStrictFDerivAt.isInvertible_of_mem_toOpenPartialHomeomorph_source`).
+Let $`f : E \to F` be analytic at $`a`, with $`E` complete, and suppose its derivative at $`a` is a
+continuous linear equivalence. Then $`f` restricts to an {name}`OpenPartialHomeomorph` around $`a`
+which is analytic on its source and whose inverse is analytic on its whole target
+({forward}`AnalyticAt.exists_openPartialHomeomorph`). Mathlib's
+{name}`OpenPartialHomeomorph.analyticAt_symm` gives analyticity of an inverse at one point where the
+derivative is known to be invertible. Invertibility at the base point alone suffices here because it
+persists throughout the source of the inverse function theorem's homeomorphism
+({name}`HasStrictFDerivAt.isInvertible_of_mem_toOpenPartialHomeomorph_source`).
 
-Applying the inverse function theorem to `(w, z) ↦ (f (w, z), w)` gives the analytic implicit
-function theorem: the implicit functions of Mathlib's `ImplicitFunctionData` and
-`HasStrictFDerivAt.implicitFunctionOfProdDomain` are analytic when the defining equation is. For
-a scalar equation `f (w, z) = 0` with `∂f/∂z ≠ 0` this is the implicit root theorem: near a
-simple zero, the zeros of `f` form the graph of an analytic function of `w`
-(`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`).
+Applying the inverse function theorem to $`(w, z) \mapsto (f (w, z), w)` gives the analytic implicit
+function theorem: the implicit functions of Mathlib's {name}`ImplicitFunctionData` and
+{name}`HasStrictFDerivAt.implicitFunctionOfProdDomain` are analytic when the defining equation is.
+For a scalar equation $`f(w, z) = 0` with $`\partial f/\partial z \ne 0` this is the implicit root
+theorem: near a simple zero, the zeros of $`f` form the graph of an analytic function of $`w`
+({forward}`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`).
 
-Everything holds over an arbitrary nontrivially normed field `𝕜`, in particular over `ℝ` and
-`ℂ`; the implicit root theorem asks `𝕜` to be complete.
+Everything holds over an arbitrary nontrivially normed field $`\mathbb{k}`, in particular over
+$`\mathbb{R}` and $`\mathbb{C}`; the implicit root theorem asks $`\mathbb{k}` to be complete.
 
 ## Main results
 
-* `HasStrictFDerivAt.analyticOnNhd_toOpenPartialHomeomorph_symm`: the local inverse built by the
-  inverse function theorem is analytic on its target wherever `f` is analytic on its source.
-* `HasStrictFDerivAt.analyticAt_localInverse`: the local inverse is analytic at `f a`.
-* `AnalyticAt.exists_openPartialHomeomorph`: the **analytic inverse function theorem**.
-* `ImplicitFunctionData.analyticAt_implicitFunction` and
-  `HasStrictFDerivAt.analyticAt_implicitFunctionOfProdDomain`: the **analytic implicit function
-  theorem**.
-* `AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`: the **analytic implicit root theorem**.
+* {forward}`HasStrictFDerivAt.analyticOnNhd_toOpenPartialHomeomorph_symm`: the local inverse built
+  by the inverse function theorem is analytic on its target wherever $`f` is analytic on its source.
+* {forward}`HasStrictFDerivAt.analyticAt_localInverse`: the local inverse is analytic at `f a`.
+* {forward}`AnalyticAt.exists_openPartialHomeomorph`: the *analytic inverse function theorem*.
+* {forward}`ImplicitFunctionData.analyticAt_implicitFunction` and
+  {forward}`HasStrictFDerivAt.analyticAt_implicitFunctionOfProdDomain`: the *analytic implicit
+  function theorem*.
+* {forward}`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`: the *analytic implicit root
+  theorem*.
 
 ## References
 
-* S. G. Krantz, H. R. Parks, *A Primer of Real Analytic Functions*, second edition, Birkhäuser
+* S. G. Krantz, H. R. Parks, _A Primer of Real Analytic Functions_, second edition, Birkhäuser
   (2002), Chapter 2 (the real analytic inverse and implicit function theorems).
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Prentice-Hall
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Prentice-Hall
   (1965), Chapter I (the holomorphic inverse and implicit function theorems).
 -/
 
@@ -65,9 +69,9 @@ namespace HasStrictFDerivAt
 
 variable {f : E → F} {L : E ≃L[𝕜] F} {a : E}
 
-/-- The local inverse built by the inverse function theorem is analytic at every point `y` of its
-target at whose preimage `f` is analytic. Invertibility of the derivative is assumed only at the
-base point `a`. -/
+/-- The local inverse built by the inverse function theorem is analytic at every point {lean}`y` of
+its target at whose preimage {lean}`f` is analytic. Invertibility of the derivative is assumed only
+at the base point {lean}`a`. -/
 theorem analyticAt_toOpenPartialHomeomorph_symm (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a)
     {y : F} (hy : y ∈ (hf.toOpenPartialHomeomorph f).target)
     (hfy : AnalyticAt 𝕜 f ((hf.toOpenPartialHomeomorph f).symm y)) :
@@ -79,16 +83,17 @@ theorem analyticAt_toOpenPartialHomeomorph_symm (hf : HasStrictFDerivAt f (L : E
   rw [← hΘ] at hfy hA
   exact Θ.analyticAt_symm hy hfy hA.symm
 
-/-- If `f` is analytic on the source of the homeomorphism built by the inverse function theorem,
-then its inverse is analytic on the whole target. -/
+/-- If {lean}`f` is analytic on the source of the homeomorphism built by the inverse function
+theorem, then its inverse is analytic on the whole target. -/
 theorem analyticOnNhd_toOpenPartialHomeomorph_symm (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a)
     (hfs : AnalyticOnNhd 𝕜 f (hf.toOpenPartialHomeomorph f).source) :
     AnalyticOnNhd 𝕜 (hf.toOpenPartialHomeomorph f).symm (hf.toOpenPartialHomeomorph f).target :=
   fun _ hy ↦ hf.analyticAt_toOpenPartialHomeomorph_symm hy
     (hfs _ ((hf.toOpenPartialHomeomorph f).map_target hy))
 
-/-- The local inverse of a map analytic at `a`, with invertible derivative there, is analytic at
-`f a`. This is the several-variable form of Mathlib's `AnalyticAt.analyticAt_localInverse`. -/
+/-- The local inverse of a map analytic at {lean}`a`, with invertible derivative there, is analytic
+at {lean}`f a`. This is the several-variable form of Mathlib's `AnalyticAt.analyticAt_localInverse`.
+-/
 theorem analyticAt_localInverse (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a)
     (ha : AnalyticAt 𝕜 f a) : AnalyticAt 𝕜 (hf.localInverse f L a) (f a) := by
   rw [localInverse_def]
@@ -100,10 +105,10 @@ theorem analyticAt_localInverse (hf : HasStrictFDerivAt f (L : E →L[𝕜] F) a
 
 end HasStrictFDerivAt
 
-/-- **The analytic inverse function theorem.** A map analytic at `a`, whose derivative at `a` is a
-continuous linear equivalence, coincides with an `OpenPartialHomeomorph` whose source is a
-neighbourhood of `a` inside any prescribed neighbourhood `s`, which is analytic on its source, and
-whose inverse is analytic on its target. -/
+/-- *The analytic inverse function theorem.* A map analytic at {lean}`a`, whose derivative at
+{lean}`a` is a continuous linear equivalence, coincides with an {name}`OpenPartialHomeomorph` whose
+source is a neighbourhood of {lean}`a` inside any prescribed neighbourhood {lean}`s`, which is
+analytic on its source, and whose inverse is analytic on its target. -/
 theorem AnalyticAt.exists_openPartialHomeomorph {f : E → F} {a : E} (hf : AnalyticAt 𝕜 f a)
     {L : E ≃L[𝕜] F} (hL : fderiv 𝕜 f a = L) {s : Set E} (hs : s ∈ 𝓝 a) :
     ∃ Θ : OpenPartialHomeomorph E F, ⇑Θ = f ∧ a ∈ Θ.source ∧ Θ.source ⊆ s ∧
@@ -127,8 +132,8 @@ namespace ImplicitFunctionData
 
 variable [CompleteSpace F] {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G]
 
-/-- **The analytic implicit function theorem**, general form: the implicit function defined by
-analytic `leftFun` and `rightFun` is analytic. -/
+/-- *The analytic implicit function theorem*, general form: the implicit function defined by
+analytic {name}`leftFun` and {name}`rightFun` is analytic. -/
 theorem analyticAt_implicitFunction {φ : ImplicitFunctionData 𝕜 E F G}
     (hl : AnalyticAt 𝕜 φ.leftFun φ.pt) (hr : AnalyticAt 𝕜 φ.rightFun φ.pt) :
     AnalyticAt 𝕜 φ.implicitFunction.uncurry (φ.prodFun φ.pt) := by
@@ -143,9 +148,9 @@ namespace HasStrictFDerivAt
 variable [CompleteSpace F] {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁]
   [CompleteSpace E₁] {f : E₁ × E → F} {f'u : E₁ × E →L[𝕜] F} {u : E₁ × E}
 
-/-- **The analytic implicit function theorem.** If `f : E₁ × E → F` is analytic at `u` and its
-partial derivative in the second variable is invertible there, the implicit function `ψ` with
-`f (x, ψ x) = f u` near `u.1` is analytic at `u.1`. -/
+/-- *The analytic implicit function theorem.* If $`f : E_1 \times E \to F` is analytic at {lean}`u`
+and its partial derivative in the second variable is invertible there, the implicit function $`\psi`
+with `f (x, ψ x) = f u` near {lean}`u.1` is analytic at {lean}`u.1`. -/
 theorem analyticAt_implicitFunctionOfProdDomain (dfu : HasStrictFDerivAt f f'u u)
     (if₂u : (f'u ∘L .inr 𝕜 E₁ E).IsInvertible) (hf : AnalyticAt 𝕜 f u) :
     AnalyticAt 𝕜 (dfu.implicitFunctionOfProdDomain if₂u) u.1 := by
@@ -158,10 +163,10 @@ theorem analyticAt_implicitFunctionOfProdDomain (dfu : HasStrictFDerivAt f f'u u
 
 end HasStrictFDerivAt
 
-/-- **The analytic implicit root theorem.** Let `f (w, z)` be analytic at `u = (w₀, z₀)`, with
-`f u = 0` and `∂f/∂z ≠ 0` at `u`. Then there is a function `g`, analytic at `w₀` with
-`g w₀ = z₀`, such that near `u` the zeros of `f` are exactly the points `(w, g w)`; in particular
-`f (w, g w) = 0` for all `w` near `w₀`. -/
+/-- *The analytic implicit root theorem.* Let $`f(w, z)` be analytic at $`u = (w_0, z_0)`, with
+{lean}`f u = 0` and $`\partial f/\partial z \ne 0` at {lean}`u`. Then there is a function $`g`,
+analytic at $`w_0` with $`g w_0 = z_0`, such that near {lean}`u` the zeros of {lean}`f` are exactly
+the points `(w, g w)`; in particular `f (w, g w) = 0` for all $`w` near $`w_0`. -/
 theorem AnalyticAt.exists_analyticAt_eventually_eq_zero_iff [CompleteSpace 𝕜] {f : E × 𝕜 → 𝕜}
     {u : E × 𝕜} (hf : AnalyticAt 𝕜 f u) (hu : f u = 0)
     (h : deriv (fun z ↦ f (u.1, z)) u.2 ≠ 0) :

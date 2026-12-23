@@ -11,24 +11,30 @@ public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.Homotopy.Contractible
 import TauCeti.AlgebraicTopology.Singular.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus of a surface from its rational first homology
 
-A compact, connected, orientable surface of genus `g` has `H₁(S; ℚ) ≅ ℚ²ᵍ` when it is closed and
-`H₁(S; ℚ) ≅ ℚ²ᵍ⁺ᵇ⁻¹` when it has `b ≥ 1` boundary circles. So for a closed surface, or a surface
-with one or two boundary circles, the genus is `⌊dim H₁(S; ℚ) / 2⌋`. This file defines that
-quantity once for every topological space (`TauCeti.surfaceGenus`), as the common genus convention
-of Seifert surfaces, slice surfaces, knot cobordisms and surfaces representing a homology class.
+A compact, connected, orientable surface of genus $`g` has
+$`H_1(S; \mathbb{Q}) \cong \mathbb{Q}^{2g}` when it is closed and
+$`H_1(S; \mathbb{Q}) \cong \mathbb{Q}^{2g+b-1}` when it has $`b \ge 1` boundary circles. So for a
+closed surface, or a surface with one or two boundary circles, the genus is
+$`\lfloor \dim H_1(S; \mathbb{Q}) / 2 \rfloor`. This file defines that quantity once for every
+topological space ({forward}`TauCeti.surfaceGenus`), as the common genus convention of Seifert
+surfaces, slice surfaces, knot cobordisms and surfaces representing a homology class.
 
 ## Main definitions
 
-* `TauCeti.surfaceGenus X`: half the dimension of `H₁(X; ℚ)`, rounded down.
+* {forward}`TauCeti.surfaceGenus` of $`X`: half the dimension of $`H_1(X; \mathbb{Q})`, rounded
+  down.
 
 ## Main results
 
-* `TauCeti.surfaceGenus_eq_zero_of_contractibleSpace`: a contractible space, such as a disc, has
-  genus `0`.
+* {forward}`TauCeti.surfaceGenus_eq_zero_of_contractibleSpace`: a contractible space, such as a
+  disc, has genus $`0`.
 -/
 
 public section
@@ -39,9 +45,9 @@ open CategoryTheory AlgebraicTopology Module
 
 namespace TauCeti
 
-/-- The **genus** of a surface `X`, read off its rational singular homology: half the dimension of
-`H₁(X; ℚ)`, rounded down. For a compact, connected, orientable surface which is closed or has at
-most two boundary circles, this is its genus. -/
+/-- The *genus* of a surface {lean}`X`, read off its rational singular homology: half the dimension
+of $`H_1(X; \mathbb{Q})`, rounded down. For a compact, connected, orientable surface which is closed
+or has at most two boundary circles, this is its genus. -/
 def surfaceGenus (X : Type) [TopologicalSpace X] : ℕ :=
   finrank ℚ (((singularHomologyFunctor (ModuleCat.{0} ℚ) 1).obj (ModuleCat.of ℚ ℚ)).obj
     (TopCat.of X)) / 2
@@ -52,7 +58,7 @@ theorem surfaceGenus_def (X : Type) [TopologicalSpace X] :
       (ModuleCat.of ℚ ℚ)).obj (TopCat.of X)) / 2 :=
   (rfl)
 
-/-- **A contractible space has genus `0`**: its first homology vanishes. -/
+/-- *A contractible space has genus $`0`*: its first homology vanishes. -/
 @[simp]
 theorem surfaceGenus_eq_zero_of_contractibleSpace (X : Type) [TopologicalSpace X]
     [ContractibleSpace X] : surfaceGenus X = 0 := by

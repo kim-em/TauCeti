@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
 public import TauCeti.RepresentationTheory.Coinvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeroth twisted homology and monodromy coinvariants
@@ -19,11 +22,11 @@ Paths used to construct the inverse disappear in the coinvariants, so the compar
 characterized by the basepoint fibre map.
 
 If every loop acts trivially on the fibre, the coinvariants are the fibre itself, so twisted zeroth
-homology is that fibre (`TauCeti.LocalCoefficientSystem.twistedHomology₀EquivOfIsTrivial`).
+homology is that fibre ({forward}`TauCeti.LocalCoefficientSystem.twistedHomology₀EquivOfIsTrivial`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
 -/
 
 public section
@@ -94,8 +97,8 @@ private def isColimitCoinvariantsCocone : IsColimit (coinvariantsCocone L x) whe
     rw [hm] at h
     exact h
 
-/-- **The degree-zero monodromy formula.** Twisted zeroth homology of a path-connected
-space is the coinvariants of the monodromy representation on the fibre at `x`. -/
+/-- *The degree-zero monodromy formula.* Twisted zeroth homology of a path-connected
+space is the coinvariants of the monodromy representation on the fibre at {lean}`x`. -/
 def twistedHomology₀IsoCoinvariants :
     twistedHomology L 0 ≅ ModuleCat.of R (monodromyRepresentation L x).Coinvariants :=
   (isColimitTwistedHomology₀Cocone L).coconePointUniqueUpToIso
@@ -144,15 +147,15 @@ lemma coinvariants_mk_comp_twistedHomology₀IsoCoinvariants_inv :
         (twistedHomology₀IsoCoinvariants L x).inv = ιTwistedHomology₀ L x := by
   rw [← ιTwistedHomology₀_isoCoinvariants_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
-/-- **Zeroth homology with trivial monodromy.** If every loop at `x` acts trivially on the fibre of
-`L` at `x`, twisted zeroth homology is that fibre. -/
+/-- *Zeroth homology with trivial monodromy.* If every loop at {lean}`x` acts trivially on the fibre
+of {lean}`L` at {lean}`x`, twisted zeroth homology is that fibre. -/
 def twistedHomology₀EquivOfIsTrivial [(monodromyRepresentation L x).IsTrivial] :
     twistedHomology L 0 ≃ₗ[R] L.obj (FundamentalGroupoid.mk x) :=
   (twistedHomology₀IsoCoinvariants L x).toLinearEquiv ≪≫ₗ
     Representation.coinvariantsEquivOfIsTrivial _
 
-/-- The identification of zeroth homology with the fibre sends the class of a coefficient at `x` to
-that coefficient. -/
+/-- The identification of zeroth homology with the fibre sends the class of a coefficient at
+{lean}`x` to that coefficient. -/
 @[simp]
 theorem twistedHomology₀EquivOfIsTrivial_ιTwistedHomology₀
     [(monodromyRepresentation L x).IsTrivial] (a : L.obj (FundamentalGroupoid.mk x)) :
@@ -160,7 +163,7 @@ theorem twistedHomology₀EquivOfIsTrivial_ιTwistedHomology₀
   rw [twistedHomology₀EquivOfIsTrivial, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply]
   simp
 
-/-- The inverse identification sends a coefficient at `x` to its class. -/
+/-- The inverse identification sends a coefficient at {lean}`x` to its class. -/
 @[simp]
 theorem twistedHomology₀EquivOfIsTrivial_symm_apply [(monodromyRepresentation L x).IsTrivial]
     (a : L.obj (FundamentalGroupoid.mk x)) :

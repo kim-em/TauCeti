@@ -14,6 +14,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked examples for simultaneous affine bound tightening
@@ -25,18 +28,20 @@ iteration, and the scalar linear program of fixed boxes.
 
 ## Main examples
 
-* `TauCeti.AffineBoundTightening.Examples.rawRun_twoRow`: for `1 < a`, initial variable box
-  `[0, 1]²`, and equality rows `a * x₀ - x₁ = 0` and `x₀ - a * x₁ = 0`, the simultaneous iterates
-  keep all lower endpoints and row endpoints at `0` while shrinking both variable upper endpoints to
-  `1 / a ^ k`. Total width `2 / a ^ k` stays strictly positive at every finite `k` and converges to
-  `0`, so the iteration does not stabilize in finitely many steps
-  (`twoRow_width_tendsto_and_no_stabilization`). At `a = 2`, one simultaneous step yields variable
-  uppers `(1/2, 1/2)` whereas sequential row-by-row updates, each a `down` pass for one row,
-  yield `(1/2, 1/4)` (`twoRow_two_step`).
-* `TauCeti.AffineBoundTightening.Examples.fourRow_feasible_without_graph_point`: three variables
-  in `[-1, 1]` with equality rows `x₀ + x₁ + x₂ = 0`, `x₀ + x₁ - x₂ = 0`, `x₀ - x₁ + x₂ = 0` and
-  `-x₀ + x₁ + x₂ = 1` form an ordered fixed box with a feasible canonical assignment, although the
-  equations have no common solution.
+* {forward}`TauCeti.AffineBoundTightening.Examples.rawRun_twoRow`: for $`1 < a`, initial variable
+  box $`[0, 1]^2`, and equality rows $`a \cdot x_0 - x_1 = 0` and $`x_0 - a \cdot x_1 = 0`, the
+  simultaneous iterates keep all lower endpoints and row endpoints at $`0` while shrinking both
+  variable upper endpoints to $`1 / a^k`. Total width $`2 / a^k` stays strictly positive at every
+  finite $`k` and converges to $`0`, so the iteration does not stabilize in finitely many steps
+  ({forward (full := TauCeti.AffineBoundTightening.Examples.twoRow_width_tendsto_and_no_stabilization)}`twoRow_width_tendsto_and_no_stabilization`).
+  At $`a = 2`, one simultaneous step yields variable uppers $`(1/2, 1/2)` whereas sequential
+  row-by-row updates, each a {forward_lean (ns := TauCeti.AffineBoundTightening.Examples)}`down`
+  pass for one row, yield $`(1/2, 1/4)`
+  ({forward (full := TauCeti.AffineBoundTightening.Examples.twoRow_two_step)}`twoRow_two_step`).
+* {forward}`TauCeti.AffineBoundTightening.Examples.fourRow_feasible_without_graph_point`: three
+  variables in $`[-1, 1]` with equality rows $`x_0 + x_1 + x_2 = 0`, $`x_0 + x_1 - x_2 = 0`,
+  $`x_0 - x_1 + x_2 = 0` and $`-x_0 + x_1 + x_2 = 1` form an ordered fixed box with a feasible
+  canonical assignment, although the equations have no common solution.
 
 ## References
 
@@ -62,8 +67,8 @@ private theorem erase_one_fin2 : Finset.univ.erase (1 : Fin 2) = {0} := by decid
 
 /-! ### Joint intervals, width, and signed affine images -/
 
-/-- `([1], [0])` packs to `⊥`, `[0, 1]` contains `1/2`, and a singleton box contains exactly its
-endpoint. -/
+/-- $`([1], [0])` packs to $`\bot`, $`[0, 1]` contains $`1/2`, and a singleton box contains exactly
+its endpoint. -/
 theorem pack_inverted_unit_singleton :
     let qBad : Raw 1 0 := (fun _ => 1, fun _ => 0)
     let qUnit : Raw 1 0 := (fun _ => 0, fun _ => 1)
@@ -76,8 +81,8 @@ theorem pack_inverted_unit_singleton :
   have := h (.inl 0)
   norm_num [qBad] at this
 
-/-- At `n = m = 0`, every raw tuple packs to a nonbottom state containing the empty coordinate
-function; both mixed zero-dimensional cases (`n = 0, m = 1` and `n = 1, m = 0`) also admit
+/-- At $`n = m = 0`, every raw tuple packs to a nonbottom state containing the empty coordinate
+function; both mixed zero-dimensional cases ($`n = 0, m = 1` and $`n = 1, m = 0`) also admit
 nonbottom states. -/
 theorem pack_zero_dim (q : Raw 0 0) (x : Coord 0 0 → ℝ) :
     (pack q ≠ ⊥ ∧ x ∈ pack q) ∧
@@ -87,9 +92,9 @@ theorem pack_zero_dim (q : Raw 0 0) (x : Coord 0 0 → ℝ) :
       mem_pack_iff.mpr ⟨fun c => c.elim Fin.elim0 Fin.elim0, fun c => c.elim Fin.elim0 Fin.elim0⟩⟩,
     pack_ne_bot_iff.mpr fun _ => by norm_num, pack_ne_bot_iff.mpr fun _ => by norm_num⟩
 
-/-- `[0, 1]` and `[1, 2]` have equal width `1` yet are unequal and incomparable under `Within`;
-`[0, 1]` lies strictly within `[0, 2]` with strictly smaller width; singleton and zero-coordinate
-tuples have width `0`. -/
+/-- $`[0, 1]` and $`[1, 2]` have equal width $`1` yet are unequal and incomparable under
+{name}`Within`; $`[0, 1]` lies strictly within $`[0, 2]` with strictly smaller width; singleton and
+zero-coordinate tuples have width $`0`. -/
 theorem width_unit_intervals_and_within (q₀ : Raw 0 0) :
     let q₁ : Raw 1 0 := (fun _ => 0, fun _ => 1)
     let q₂ : Raw 1 0 := (fun _ => 1, fun _ => 2)
@@ -107,7 +112,8 @@ theorem width_unit_intervals_and_within (q₀ : Raw 0 0) :
         have := congrFun (congrArg Prod.snd h) (.inl 0); norm_num [q₁, q₃] at this⟩,
     ⟨width_pure _, by simp [width_eq_sum_add_sum]⟩⟩
 
-/-- For `a = -2` and `X = [1, 3]`, the signed product is `[-6, -2]` and encloses `(-2) * 2 = -4`. -/
+/-- For $`a = -2` and $`X = [1, 3]`, the signed product is $`[-6, -2]` and encloses
+$`(-2) \cdot 2 = -4`. -/
 theorem neg_coeff_signed_product :
     let A : Matrix (Fin 1) (Fin 1) ℝ := !![-2]
     let q : Raw 1 1 := (Sum.elim ![1] ![0], Sum.elim ![3] ![0])
@@ -120,9 +126,9 @@ theorem neg_coeff_signed_product :
   have hval : A 0 0 * 2 = -4 := by norm_num [A]
   exact ⟨hlo, hhi, hval, ⟨zLo_le_mul (by norm_num [q]), mul_le_zHi (by norm_num [q])⟩⟩
 
-/-- Zero coefficients give `[0, 0]` even for positive-width variables, zero rows give image
-`[0, 0]`, zero columns contribute zero, zero variables give image `[0, 0]`, and one variable gives
-omitted sum `0`. -/
+/-- Zero coefficients give $`[0, 0]` even for positive-width variables, zero rows give image
+$`[0, 0]`, zero columns contribute zero, zero variables give image $`[0, 0]`, and one variable gives
+omitted sum $`0`. -/
 theorem zero_coeff_row_col_and_low_dim
     (A₀ : Matrix (Fin 1) (Fin 0) ℝ) (q₀ : Raw 0 1)
     (A₁ : Matrix (Fin 1) (Fin 1) ℝ) (q₁ : Raw 1 1)
@@ -147,36 +153,36 @@ theorem zero_coeff_row_col_and_low_dim
 
 /-! ### Two-row non-terminating geometric simultaneous example -/
 
-/-- Coefficient matrix `!![a, -1; 1, -a]` for the two-row equality system
-`a * x₀ - x₁ = 0`, `x₀ - a * x₁ = 0`. -/
+/-- Coefficient matrix {lean}`!![a, -1; 1, -a]` for the two-row equality system
+$`a \cdot x_0 - x_1 = 0`, $`x_0 - a \cdot x_1 = 0`. -/
 def twoRowMatrix (a : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![a, -1; 1, -a]
 
-/-- Symmetric raw tuple with variable box `[0, u]²` and equality rows `[0, 0]²`. -/
+/-- Symmetric raw tuple with variable box $`[0, u]^2` and equality rows $`[0, 0]^2`. -/
 def twoRowBox (u : ℝ) : Raw 2 2 :=
   (fun _ => 0, Sum.elim (fun _ => u) (fun _ => 0))
 
-/-- Lower endpoints of `twoRowBox u` are all `0`. -/
+/-- Lower endpoints of {lean}`twoRowBox u` are all $`0`. -/
 @[simp]
 theorem twoRowBox_fst (u : ℝ) (c : Coord 2 2) : (twoRowBox u).1 c = 0 :=
   (rfl)
 
-/-- Variable upper endpoints of `twoRowBox u` equal `u`. -/
+/-- Variable upper endpoints of {lean}`twoRowBox u` equal {lean}`u`. -/
 @[simp]
 theorem twoRowBox_snd_inl (u : ℝ) (j : Fin 2) : (twoRowBox u).2 (.inl j) = u :=
   (rfl)
 
-/-- Row upper endpoints of `twoRowBox u` equal `0`. -/
+/-- Row upper endpoints of {lean}`twoRowBox u` equal $`0`. -/
 @[simp]
 theorem twoRowBox_snd_inr (u : ℝ) (i : Fin 2) : (twoRowBox u).2 (.inr i) = 0 :=
   (rfl)
 
-/-- Total width of `twoRowBox u` is `2 * u`. -/
+/-- Total width of {lean}`twoRowBox u` is $`2 \cdot u`. -/
 theorem width_twoRowBox (u : ℝ) : width (twoRowBox u) = 2 * u := by
   rw [width_eq_sum_add_sum]
   simp [two_mul]
 
-/-- `twoRowBox u` lies within `twoRowBox v` whenever `u ≤ v`. -/
+/-- {lean}`twoRowBox u` lies within {lean}`twoRowBox v` whenever $`u \le v`. -/
 theorem twoRowBox_within {u v : ℝ} (huv : u ≤ v) : Within (twoRowBox u) (twoRowBox v) := by
   refine within_iff.mpr ⟨fun _ => le_rfl, fun c => ?_⟩
   cases c with
@@ -273,15 +279,15 @@ private theorem down_twoRowBox {a u : ℝ} (ha : 1 < a) (hu0 : 0 ≤ u) :
         · exact h11.ge
     | inr i => simp
 
-/-- One simultaneous step on the two-row system shrinks `[0, u]²` to `[0, u / a]²` whenever `1 < a`
-and `0 ≤ u ≤ 1`. -/
+/-- One simultaneous step on the two-row system shrinks $`[0, u]^2` to $`[0, u / a]^2` whenever
+$`1 < a` and $`0 \le u \le 1`. -/
 theorem step_twoRowBox {a u : ℝ} (ha : 1 < a) (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
     step (twoRowMatrix a) (twoRowBox 1) (twoRowBox u) = twoRowBox (u / a) := by
   rw [step_def, clip_eq_left_iff.mpr (twoRowBox_within hu1),
     up_twoRowBox (zero_lt_one.trans ha) hu0, down_twoRowBox ha hu0]
 
-/-- Exact formula for every raw iterate of the two-row simultaneous system with `1 < a`: lower
-endpoints and row endpoints stay `0` while both variable upper endpoints equal `1 / a ^ k`. -/
+/-- Exact formula for every raw iterate of the two-row simultaneous system with $`1 < a`: lower
+endpoints and row endpoints stay $`0` while both variable upper endpoints equal $`1 / a^k`. -/
 theorem rawRun_twoRow {a : ℝ} (ha : 1 < a) (k : ℕ) :
     rawRun (twoRowMatrix a) (twoRowBox 1) k = twoRowBox (1 / a ^ k) := by
   induction k with
@@ -293,8 +299,8 @@ theorem rawRun_twoRow {a : ℝ} (ha : 1 < a) (k : ℕ) :
     congr 1
     rw [pow_succ, div_div]
 
-/-- In the two-row system with `1 < a`, every finite iterate has strictly positive width
-`2 / a ^ k`, total width converges to `0`, and no finite iterate stabilizes. -/
+/-- In the two-row system with $`1 < a`, every finite iterate has strictly positive width
+$`2 / a^k`, total width converges to $`0`, and no finite iterate stabilizes. -/
 theorem twoRow_width_tendsto_and_no_stabilization {a : ℝ} (ha : 1 < a) :
     (∀ k, width (rawRun (twoRowMatrix a) (twoRowBox 1) k) = 2 / a ^ k) ∧
     (∀ k, 0 < width (rawRun (twoRowMatrix a) (twoRowBox 1) k)) ∧
@@ -319,12 +325,13 @@ theorem twoRow_width_tendsto_and_no_stabilization {a : ℝ} (ha : 1 < a) :
 
 /-! ### Simultaneous vs sequential updates, contraction, absorption, and fixed points -/
 
-/-- At `a = 2`, one simultaneous step from `[0, 1]²` gives variable uppers `(1/2, 1/2)`. Visiting
-the rows in order with immediate updates instead gives `(1/2, 1/4)`. Clipping and `up` leave
-`[0, 1]²` unchanged. The pass for row `0` alone is `down` for the matrix whose row `1` is zero,
-since a zero coefficient imposes no inverse restriction; it gives `qMid`. The pass for row `1`
-alone, applied to `qMid`, is `down` for the matrix whose row `0` is zero. Moreover `[0, 1/2]²` maps
-to `[0, 1/4]²` inside the step image of `[0, 1]²`. -/
+/-- At $`a = 2`, one simultaneous step from $`[0, 1]^2` gives variable uppers $`(1/2, 1/2)`.
+Visiting the rows in order with immediate updates instead gives $`(1/2, 1/4)`. Clipping and
+{name}`up` leave $`[0, 1]^2` unchanged. The pass for row $`0` alone is {name}`down` for the matrix
+whose row $`1` is zero, since a zero coefficient imposes no inverse restriction; it gives
+$`\mathit{qMid}`. The pass for row $`1` alone, applied to $`\mathit{qMid}`, is {name}`down` for the
+matrix whose row $`0` is zero. Moreover $`[0, 1/2]^2` maps to $`[0, 1/4]^2` inside the step image of
+$`[0, 1]^2`. -/
 theorem twoRow_two_step :
     let A := twoRowMatrix 2
     let q₀ := twoRowBox 1
@@ -354,8 +361,8 @@ theorem twoRow_two_step :
     ⟨by rw [clip_self]; exact up_twoRowBox (by norm_num) zero_le_one, hseq⟩,
     ⟨hhalf, (twoRowBox_within (by norm_num)).step A q₀⟩⟩
 
-/-- With `a = -1`, `B = [0, 0]`, and rest interval `[-2, 2]`, sign reversal swaps bounds to give
-inverse interval `[-2, 2]`. -/
+/-- With $`a = -1`, $`B = [0, 0]`, and rest interval $`[-2, 2]`, sign reversal swaps bounds to give
+inverse interval $`[-2, 2]`. -/
 theorem neg_one_inverse_example :
     let A : Matrix (Fin 1) (Fin 2) ℝ := !![-1, 1]
     let q : Raw 2 1 := (Sum.elim ![0, -2] ![0], Sum.elim ![0, 2] ![0])
@@ -374,9 +381,9 @@ theorem neg_one_inverse_example :
     by rw [inverseLo_of_neg (by norm_num [hA00]), hrLo]; norm_num [q, hA00],
     by rw [inverseHi_of_neg (by norm_num [hA00]), hrHi]; norm_num [q, hA00]⟩
 
-/-- With no rows, `q = [1, 0]` remains invalid after clipping against `q₀ = [0, 2]` and after
-applying `step`; with `A = 0`, every inverse candidate is the incoming variable endpoint, so no
-division occurs, `step 0` is continuous, and row images are identically zero. -/
+/-- With no rows, $`q = [1, 0]` remains invalid after clipping against $`q_0 = [0, 2]` and after
+applying {name}`step`; with $`A = 0`, every inverse candidate is the incoming variable endpoint, so
+no division occurs, {lean}`step 0` is continuous, and row images are identically zero. -/
 theorem invalidity_and_zero_matrix {n m : ℕ} (A₀ : Matrix (Fin 0) (Fin 1) ℝ)
     (r₀ : Raw n m) :
     let q : Raw 1 0 := (fun _ => 1, fun _ => 0)
@@ -396,9 +403,9 @@ theorem invalidity_and_zero_matrix {n m : ℕ} (A₀ : Matrix (Fin 0) (Fin 1) �
       ⟨inverseLo_of_zero (Matrix.zero_apply i j), inverseHi_of_zero (Matrix.zero_apply i j)⟩,
     continuous_step 0 r₀, fun r i => ⟨imageLo_zero r i, imageHi_zero r i⟩⟩
 
-/-- A zero-coefficient row with `B = [1, 1]` becomes invalid in `up`, absorbs into `publicRun = ⊥`
-for all `k ≥ 1`, and admits no enclosed graph point; the same empty absorption holds for `n = 0`
-with conflicting row `[1, 1]`. -/
+/-- A zero-coefficient row with $`B = [1, 1]` becomes invalid in {name}`up`, absorbs into
+{lean}`publicRun = ⊥` for all $`k \ge 1`, and admits no enclosed graph point; the same empty
+absorption holds for $`n = 0` with conflicting row $`[1, 1]`. -/
 theorem conflicting_row_absorption (A₀ : Matrix (Fin 1) (Fin 0) ℝ) :
     let A : Matrix (Fin 1) (Fin 1) ℝ := 0
     let q₀ : Raw 1 1 := (Sum.elim ![0] ![1], Sum.elim ![1] ![1])
@@ -428,9 +435,9 @@ theorem conflicting_row_absorption (A₀ : Matrix (Fin 1) (Fin 0) ℝ) :
   simp [A, q₀] at h0
   norm_num at h0
 
-/-- With no rows, every initial tuple is fixed by `step` and stays constant along `rawRun`; at
-`n = m = 0`, every public iterate is nonbottom and every raw tuple is fixed and contained in every
-iterate. -/
+/-- With no rows, every initial tuple is fixed by {name}`step` and stays constant along
+{name}`rawRun`; at $`n = m = 0`, every public iterate is nonbottom and every raw tuple is fixed and
+contained in every iterate. -/
 theorem zero_rows_and_empty_dim_fixed {n : ℕ} (A : Matrix (Fin 0) (Fin n) ℝ) (q₀ : Raw n 0)
     (A₀ : Matrix (Fin 0) (Fin 0) ℝ) (r₀ r : Raw 0 0) :
     Function.IsFixedPt (step A q₀) q₀ ∧ (∀ k, rawRun A q₀ k = q₀) ∧
@@ -445,8 +452,9 @@ theorem zero_rows_and_empty_dim_fixed {n : ℕ} (A : Matrix (Fin 0) (Fin n) ℝ)
     fun k => (publicRun_ne_bot_iff A₀ r₀ k).mpr fun c => c.elim Fin.elim0 Fin.elim0,
     hfix0, within_rawRun_of_isFixedPt_step hfix0⟩
 
-/-- `(0, 0)` survives every public iterate of the `a = 2` two-row example, and for `A = !![-2]` and
-`x = ![1]` the graph point has row value `-2` and survives its singleton box. -/
+/-- $`(0, 0)` survives every public iterate of the $`a = 2` two-row example, and for
+{forward_lean}`A = !![-2]` and {forward_lean}`x = ![1]` the graph point has row value $`-2` and
+survives its singleton box. -/
 theorem graph_survival_examples :
     (∀ k, graph (twoRowMatrix 2) 0 ∈
         (publicRun (twoRowMatrix 2) (twoRowBox 1) k : Set (Coord 2 2 → ℝ))) ∧
@@ -460,8 +468,9 @@ theorem graph_survival_examples :
   exact ⟨by simp [A, x, Matrix.mulVec, dotProduct],
     fun k => graph_survives A _ x ⟨le_rfl, le_rfl⟩ k⟩
 
-/-- With no rows and initial box `[0, 2]`, both `[0, 1]` and `[1, 2]` are fixed and lie in every
-raw iterate, whereas `[0, 3]` fails fixedness because clipping reduces its upper endpoint to `2`. -/
+/-- With no rows and initial box $`[0, 2]`, both $`[0, 1]` and $`[1, 2]` are fixed and lie in every
+raw iterate, whereas $`[0, 3]` fails fixedness because clipping reduces its upper endpoint to $`2`.
+-/
 theorem zero_rows_fixed_and_nonfixed (A : Matrix (Fin 0) (Fin 1) ℝ) :
     let q₀ : Raw 1 0 := (fun _ => 0, fun _ => 2)
     let q₁ : Raw 1 0 := (fun _ => 0, fun _ => 1)
@@ -483,8 +492,8 @@ theorem zero_rows_fixed_and_nonfixed (A : Matrix (Fin 0) (Fin 1) ℝ) :
 
 /-! ### The endpoint limit -/
 
-/-- In the two-row system with `1 < a`, every public iterate is nonempty, the endpoint limit is the
-all-zero singleton `twoRowBox 0`, which is a fixed tuple, and no finite iterate reaches it. -/
+/-- In the two-row system with $`1 < a`, every public iterate is nonempty, the endpoint limit is the
+all-zero singleton {lean}`twoRowBox 0`, which is a fixed tuple, and no finite iterate reaches it. -/
 theorem twoRow_endpointLimit {a : ℝ} (ha : 1 < a) :
     (∀ k, (publicRun (twoRowMatrix a) (twoRowBox 1) k : Set (Coord 2 2 → ℝ)).Nonempty) ∧
       endpointLimit (twoRowMatrix a) (twoRowBox 1) = twoRowBox 0 ∧
@@ -516,8 +525,8 @@ theorem twoRow_endpointLimit {a : ℝ} (ha : 1 < a) :
     have h0 : (1 : ℝ) / a ^ k = 0 := by simpa using congrFun (congrArg Prod.snd h) (.inl 0)
     exact (one_div_pos.mpr (pow_pos ha0 k)).ne' h0
 
-/-- With no rows, the endpoint limit is the initial tuple; for the initial box `[0, 2]`, the smaller
-fixed boxes `[0, 1]` and `[1, 2]` both lie within it. -/
+/-- With no rows, the endpoint limit is the initial tuple; for the initial box $`[0, 2]`, the
+smaller fixed boxes $`[0, 1]` and $`[1, 2]` both lie within it. -/
 theorem zero_rows_endpointLimit {n : ℕ} (A : Matrix (Fin 0) (Fin n) ℝ) (q₀ : Raw n 0)
     (A₁ : Matrix (Fin 0) (Fin 1) ℝ) :
     let r₀ : Raw 1 0 := (fun _ => 0, fun _ => 2)
@@ -535,14 +544,14 @@ theorem zero_rows_endpointLimit {n : ℕ} (A : Matrix (Fin 0) (Fin n) ℝ) (q₀
   exact ⟨endpointLimit_eq_self_of_isFixedPt ((isFixedPt_step_zero_rows_iff A q₀ q₀).mpr Within.rfl),
     within_endpointLimit_of_isFixedPt_step h1, within_endpointLimit_of_isFixedPt_step h2⟩
 
-/-- At `n = m = 0`, the endpoint limit is the unique raw tuple and its public state is
+/-- At $`n = m = 0`, the endpoint limit is the unique raw tuple and its public state is
 nonbottom. -/
 theorem empty_dim_endpointLimit (A : Matrix (Fin 0) (Fin 0) ℝ) (q₀ q : Raw 0 0) :
     endpointLimit A q₀ = q ∧ pack (endpointLimit A q₀) ≠ ⊥ :=
   ⟨Subsingleton.elim _ _, pack_ne_bot_iff.mpr fun c => c.elim Fin.elim0 Fin.elim0⟩
 
-/-- The zero-coefficient row with `B = [1, 1]` has an empty public iterate, and hence no ordered raw
-fixed tuple. -/
+/-- The zero-coefficient row with $`B = [1, 1]` has an empty public iterate, and hence no ordered
+raw fixed tuple. -/
 theorem conflicting_row_no_fixed :
     let A : Matrix (Fin 1) (Fin 1) ℝ := 0
     let q₀ : Raw 1 1 := (Sum.elim ![0] ![1], Sum.elim ![1] ![1])
@@ -559,8 +568,9 @@ theorem conflicting_row_no_fixed :
 
 /-! ### The scalar linear program -/
 
-/-- For `A = !![-2]` and `x = ![1]`, the singleton graph assignment has both products `-2`, both
-inverse endpoints of the singleton box are `1`, and the assignment is feasible for that box. -/
+/-- For {forward_lean}`A = !![-2]` and {forward_lean}`x = ![1]`, the singleton graph assignment has
+both products $`-2`, both inverse endpoints of the singleton box are $`1`, and the assignment is
+feasible for that box. -/
 theorem neg_coeff_graphAssignment :
     let A : Matrix (Fin 1) (Fin 1) ℝ := !![-2]
     let x : Fin 1 → ℝ := ![1]
@@ -576,15 +586,15 @@ theorem neg_coeff_graphAssignment :
   · rw [inverseHi_of_neg hA, restHi_eq_zero_of_subsingleton]
     norm_num [q, hrow, A]
 
-/-- For `A = !![1, 0]`, both product unknowns at the zero coefficient of every feasible
-assignment are `0`, so they cannot act as free variables in the row sum. -/
+/-- For {forward_lean}`A = !![1, 0]`, both product unknowns at the zero coefficient of every
+feasible assignment are $`0`, so they cannot act as free variables in the row sum. -/
 theorem zero_coeff_products_of_isFeasible {q₀ : Raw 2 1} {p : Assignment 2 1}
     (h : IsFeasible !![1, 0] q₀ p) : p.zL 0 1 = 0 ∧ p.zU 0 1 = 0 :=
   ⟨h.zL_eq_zero rfl, h.zU_eq_zero rfl⟩
 
-/-- With no rows and initial box `[0, 2]`, the canonical assignments of `[0, 1]` and `[1, 2]` are
-feasible with objective `1` and that of `[0, 2]` is feasible with objective `2`, whereas `[0, 3]` is
-neither fixed nor feasible. -/
+/-- With no rows and initial box $`[0, 2]`, the canonical assignments of $`[0, 1]` and $`[1, 2]` are
+feasible with objective $`1` and that of $`[0, 2]` is feasible with objective $`2`, whereas
+$`[0, 3]` is neither fixed nor feasible. -/
 theorem zero_rows_feasible_assignments (A : Matrix (Fin 0) (Fin 1) ℝ) :
     let q₀ : Raw 1 0 := (fun _ => 0, fun _ => 2)
     let q₁ : Raw 1 0 := (fun _ => 0, fun _ => 1)
@@ -605,9 +615,9 @@ theorem zero_rows_feasible_assignments (A : Matrix (Fin 0) (Fin 1) ℝ) :
     ⟨hfeas q₀ (fun _ => by norm_num [q₀]) Within.rfl, by simp [q₀, objective_eq_sum_add_sum]⟩,
     h3, fun h => h3 (isFeasible_canonical_iff.mp h).2⟩
 
-/-- A zero row with row bounds `[1, 1]` admits no feasible assignment, since by
-`conflicting_row_no_fixed` it has no ordered fixed tuple; with zero variables and row bounds
-`[1, 1]`, no graph point lies in the initial box and the program is again infeasible. -/
+/-- A zero row with row bounds $`[1, 1]` admits no feasible assignment, since by
+{name}`conflicting_row_no_fixed` it has no ordered fixed tuple; with zero variables and row bounds
+$`[1, 1]`, no graph point lies in the initial box and the program is again infeasible. -/
 theorem zero_row_conflict_infeasible (A₀ : Matrix (Fin 1) (Fin 0) ℝ) :
     let A : Matrix (Fin 1) (Fin 1) ℝ := 0
     let q₀ : Raw 1 1 := (Sum.elim ![0] ![1], Sum.elim ![1] ![1])
@@ -621,12 +631,12 @@ theorem zero_row_conflict_infeasible (A₀ : Matrix (Fin 1) (Fin 0) ℝ) :
   exact ⟨exists_isFeasible_iff.not.mpr conflicting_row_no_fixed.2,
     fun _ hx => hr (exists_isFeasible_of_graph_mem_Icc hx), hr⟩
 
-/-- Coefficient matrix of the equality rows `x₀ + x₁ + x₂`, `x₀ + x₁ - x₂`, `x₀ - x₁ + x₂` and
-`-x₀ + x₁ + x₂`. -/
+/-- Coefficient matrix of the equality rows $`x_0 + x_1 + x_2`, $`x_0 + x_1 - x_2`,
+$`x_0 - x_1 + x_2` and $`-x_0 + x_1 + x_2`. -/
 def fourRowMatrix : Matrix (Fin 4) (Fin 3) ℝ :=
   !![1, 1, 1; 1, 1, -1; 1, -1, 1; -1, 1, 1]
 
-/-- Variable box `[-1, 1]³` with row values `0, 0, 0, 1`. -/
+/-- Variable box $`[-1, 1]^3` with row values $`0, 0, 0, 1`. -/
 def fourRowBox : Raw 3 4 :=
   (Sum.elim (fun _ => -1) ![0, 0, 0, 1], Sum.elim (fun _ => 1) ![0, 0, 0, 1])
 
@@ -655,7 +665,7 @@ private theorem fourRowBox_inr (i : Fin 4) :
       fourRowBox.1 (.inr i) = fourRowBox.2 (.inr i) := by
   fin_cases i <;> norm_num [fourRowBox]
 
-/-- In the four-row example every inverse interval contains the variable interval `[-1, 1]`. -/
+/-- In the four-row example every inverse interval contains the variable interval $`[-1, 1]`. -/
 theorem fourRow_inverse_bounds (i : Fin 4) (j : Fin 3) :
     inverseLo fourRowMatrix fourRowBox i j ≤ -1 ∧ 1 ≤ inverseHi fourRowMatrix fourRowBox i j := by
   have hrLo : restLo fourRowMatrix fourRowBox i j = -2 := by
@@ -672,7 +682,7 @@ theorem fourRow_inverse_bounds (i : Fin 4) (j : Fin 3) :
     constructor <;> linarith
 
 /-- The four-row box is an ordered fixed tuple for itself as initial box, so its canonical
-assignment is feasible, yet no graph point lies in it: the first three equalities force `x = 0`,
+assignment is feasible, yet no graph point lies in it: the first three equalities force $`x = 0`,
 contradicting the fourth. Thus feasibility of the program does not give an affine graph point. -/
 theorem fourRow_feasible_without_graph_point :
     fourRowBox.1 ≤ fourRowBox.2 ∧ Function.IsFixedPt (step fourRowMatrix fourRowBox) fourRowBox ∧

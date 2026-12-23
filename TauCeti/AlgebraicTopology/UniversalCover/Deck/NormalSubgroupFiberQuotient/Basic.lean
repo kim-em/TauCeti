@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Normalizer
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.SubgroupFiberOrbit.QuotientGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal deck-subgroup fibre quotients
 
 For a regular preconnected covering map, the quotient of one fibre by a subgroup
-`H ≤ deck p` is already identified with the coset quotient `deck p ⧸ H`. When `H` is normal,
-this quotient is the regular-cover specialization of the normalizer quotient `N(H) / H`. This
-file records that specialization directly, so deck-group computations for quotient covers can
-move between fibre quotients and normalizer quotients without redoing the algebraic comparison.
+$`H \le \operatorname{deck}(p)` is already identified with the coset quotient
+$`\operatorname{deck}(p) / H`. When $`H` is normal, this quotient is the regular-cover
+specialization of the normalizer quotient $`N(H) / H`. This file records that specialization
+directly, so deck-group computations for quotient covers can move between fibre quotients and
+normalizer quotients without redoing the algebraic comparison.
 
 ## Main declarations
 
-* `TauCeti.Deck.subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal`: for a normal
-  subgroup `H ≤ deck p`, identifies the subgroup fibre-orbit quotient with `N(H) / H` when
-  the deck action on the chosen fibre is free and transitive.
-* `TauCeti.Deck.regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal`: the
+* {forward}`TauCeti.Deck.subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal`: for a normal
+  subgroup $`H \le \operatorname{deck}(p)`, identifies the subgroup fibre-orbit quotient with
+  $`N(H) / H` when the deck action on the chosen fibre is free and transitive.
+* {forward}`TauCeti.Deck.regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal`: the
   regular-cover specialization.
 * Simp lemmas for the image of the chosen fibre point, its deck translates, and
   representatives of the inverse map.
 
 ## References
 
-In the regular case `H ◁ π₁(X, x₀)`, the deck group of the cover attached to `H` is
-`π₁(X, x₀) / H`. The file combines Tau Ceti's regular fibre-quotient equivalence with the
+In the regular case $`H \trianglelefteq \pi_1(X, x_0)`, the deck group of the cover attached to $`H`
+is $`\pi_1(X, x_0) / H`. The file combines Tau Ceti's regular fibre-quotient equivalence with the
 algebraic normalizer-quotient comparison.
 -/
 
@@ -42,12 +46,12 @@ namespace Deck
 
 variable {E B : Type*} [TopologicalSpace E] {p : E → B} {b : B}
 
-/-- For a normal subgroup `H ≤ deck p`, the quotient of a fibre by the restricted `H`-action
-is the normalizer quotient `N(H) / H`, once the deck action on the fibre is free and
-transitive.
+/-- For a normal subgroup $`H \le \operatorname{deck}(p)`, the quotient of a fibre by the restricted
+{lean}`H`-action is the normalizer quotient $`N(H) / H`, once the deck action on the fibre is free
+and transitive.
 
-Under normality, `N(H) = deck p`, so this is the fibre-level version of the regular-cover
-specialization from `N(H) / H` to `deck p / H`. -/
+Under normality, $`N(H) = \operatorname{deck}(p)`, so this is the fibre-level version of the
+regular-cover specialization from $`N(H) / H` to $`\operatorname{deck}(p) / H`. -/
 noncomputable def subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
     (H : Subgroup (deck p)) [H.Normal] (e : p ⁻¹' {b}) :
@@ -55,8 +59,8 @@ noncomputable def subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal
   TauCeti.MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal
     (G := deck p) (X := p ⁻¹' {b}) H e
 
-/-- For a regular preconnected covering and a normal subgroup `H ≤ deck p`, the quotient of a
-fibre by the restricted `H`-action is the normalizer quotient `N(H) / H`. -/
+/-- For a regular preconnected covering and a normal subgroup $`H \le \operatorname{deck}(p)`, the
+quotient of a fibre by the restricted {lean}`H`-action is the normalizer quotient $`N(H) / H`. -/
 noncomputable def regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
     (H : Subgroup (deck p)) [H.Normal] (e : p ⁻¹' {b}) :
@@ -66,7 +70,7 @@ noncomputable def regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNorm
   subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal H e
 
 /-- The normal-subgroup fibre quotient equivalence, followed by the normalizer quotient's
-normal-case comparison, is the existing equivalence to `deck p ⧸ H`. -/
+normal-case comparison, is the existing equivalence to {lean}`deck p ⧸ H`. -/
 @[simp]
 lemma normalizerQuotientEquivQuotientOfNormal_subgroupFiberOrbitQuotientEquiv
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
@@ -93,7 +97,7 @@ lemma normalizerQuotientEquivQuotientOfNormal_subgroupFiberOrbitQuotientEquiv
   rfl
 
 /-- For a regular cover, the normal-subgroup fibre quotient equivalence, followed by the
-normalizer quotient's normal-case comparison, is the existing equivalence to `deck p ⧸ H`. -/
+normalizer quotient's normal-case comparison, is the existing equivalence to {lean}`deck p ⧸ H`. -/
 @[simp]
 lemma normalizerQuotientEquivQuotientOfNormal_regularSubgroupFiberOrbitQuotientEquiv
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
@@ -149,8 +153,8 @@ lemma regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_bas
     regularSubgroupFiberOrbitQuotientEquivQuotientGroup_apply_inv_smul
       hp hreg H e (1 : deck p)
 
-/-- The normal-subgroup fibre quotient equivalence sends the class of `φ • e` to the
-normalizer-quotient class of `φ⁻¹`. -/
+/-- The normal-subgroup fibre quotient equivalence sends the class of $`\varphi \cdot e` to the
+normalizer-quotient class of $`\varphi^{-1}`. -/
 @[simp]
 lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_smul
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
@@ -166,7 +170,7 @@ lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_smul
   rfl
 
 /-- For a regular cover, the normal-subgroup fibre quotient equivalence sends the class of
-`φ • e` to the normalizer-quotient class of `φ⁻¹`. -/
+$`\varphi \cdot e` to the normalizer-quotient class of $`\varphi^{-1}`. -/
 @[simp]
 lemma regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_smul
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
@@ -181,8 +185,8 @@ lemma regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_smu
     Subgroup.normalizerQuotientEquivQuotientOfNormal_mk]
   rfl
 
-/-- The normal-subgroup fibre quotient equivalence sends the class of `φ⁻¹ • e` to the
-normalizer-quotient class of `φ`. -/
+/-- The normal-subgroup fibre quotient equivalence sends the class of $`\varphi^{-1} \cdot e` to the
+normalizer-quotient class of {lean}`φ`. -/
 lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_inv_smul
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
     (H : Subgroup (deck p)) [H.Normal] (e : p ⁻¹' {b}) (φ : deck p) :
@@ -194,7 +198,7 @@ lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_inv_smul
     subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_smul H e φ⁻¹
 
 /-- For a regular cover, the normal-subgroup fibre quotient equivalence sends the class of
-`φ⁻¹ • e` to the normalizer-quotient class of `φ`. -/
+$`\varphi^{-1} \cdot e` to the normalizer-quotient class of {lean}`φ`. -/
 lemma regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_apply_inv_smul
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
     (H : Subgroup (deck p)) [H.Normal] (e : p ⁻¹' {b}) (φ : deck p) :

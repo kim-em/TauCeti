@@ -13,61 +13,68 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.System
 import TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
 import TauCeti.AlgebraicTopology.LocalCoefficient.Chart
 import TauCeti.Topology.OpenPartialHomeomorph.ClosedBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient extension in twisted local homology
 
-Let `M` be a Hausdorff space modelled on a real normed space `E`, a topological manifold without
-boundary, and let `L` be a local system of modules over `ℤ` on `M`, which need not be constant.
-At a point `x`, a coefficient `ℓ` in the fibre `L_x` and an integral class `[c]` of the local
-homology `Hₖ(M, M ∖ {x}; ℤ)` give a class `[c · ℓ]` of `Hₖ(M, M ∖ {x}; L)`: identify `L` near `x`
-with a constant system, by transport along paths for instance, multiply the integral chain `c` by
-the image of `ℓ`, and use excision. This is the coefficient extension
+Let $`M` be a Hausdorff space modelled on a real normed space $`E`, a topological manifold without
+boundary, and let $`L` be a local system of modules over $`\mathbb{Z}` on $`M`, which need not be
+constant. At a point $`x`, a coefficient $`\mathcal{l}` in the fibre $`L_x` and an integral class
+$`[c]` of the local homology $`H_k(M, M \setminus \{x\}; \mathbb{Z})` give a class
+$`[c \cdot \mathcal{l}]` of $`H_k(M, M \setminus \{x\}; L)`: identify $`L` near $`x` with a constant
+system, by transport along paths for instance, multiply the integral chain $`c` by the image of
+$`\mathcal{l}`, and use excision. This is the coefficient extension
 
-`L_x ⊗ Hₖ(M, M ∖ {x}; ℤ) ⟶ Hₖ(M, M ∖ {x}; L)`, `ℓ ⊗ [c] ↦ [c · ℓ]`
+$`L_x \otimes H_k(M, M \setminus \{x\}; \mathbb{Z}) \longrightarrow H_k(M, M \setminus \{x\}; L)`,
+$`\mathcal{l} \otimes [c] \mapsto [c \cdot \mathcal{l}]`
 
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension`).
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension`).
 
-* It does not depend on the identification with a constant system: through any identification
-  `e` on an open neighbourhood of `x` with the constant system on `N`, it is the coefficient map
-  `ℤ ⟶ N`, `1 ↦ e ℓ`, followed by the change of coefficients along `e`
-  (`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension_tmul`).
+* It does not depend on the identification with a constant system: through any identification $`e`
+  on an open neighbourhood of $`x` with the constant system on $`N`, it is the coefficient map
+  $`\mathbb{Z} \longrightarrow N`, $`1 \mapsto e \mathcal{l}`, followed by the change of
+  coefficients along $`e`
+  ({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension_tmul`).
 * For a constant system it is the coefficient extension of ordinary local homology
-  (`TauCeti.localHomologyCoefficientExtension`), read in twisted homology
-  (`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension_constantFunctor_tmul`).
-* It is compatible with transport along path classes, of `L`, of integral local homology and of
+  ({name}`TauCeti.localHomologyCoefficientExtension`), read in twisted homology
+  ({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension_constantFunctor_tmul`).
+* It is compatible with transport along path classes, of $`L`, of integral local homology and of
   twisted local homology
-  (`LocalCoefficientSystem.twistedLocalHomologyTransport_twistedLocalHomologyCoefficientExtension`).
-* On a manifold of dimension `d` it is bijective in degree `d`
-  (`TauCeti.LocalCoefficientSystem.bijective_twistedLocalHomologyCoefficientExtension`), since
-  `H_d(M, M ∖ {x}; ℤ)` is infinite cyclic and the oriented local homology isomorphism
-  `H_d(M, M ∖ {x}; N) ≅ N` is natural in the coefficients
-  (`TauCeti.bijective_localHomologyCoefficientExtension`).
+  ({forward (full := TauCeti.LocalCoefficientSystem.twistedLocalHomologyTransport_twistedLocalHomologyCoefficientExtension)}`LocalCoefficientSystem.twistedLocalHomologyTransport_twistedLocalHomologyCoefficientExtension`).
+* On a manifold of dimension $`d` it is bijective in degree $`d`
+  ({forward}`TauCeti.LocalCoefficientSystem.bijective_twistedLocalHomologyCoefficientExtension`),
+  since $`H_d(M, M \setminus \{x\}; \mathbb{Z})` is infinite cyclic and the oriented local homology
+  isomorphism $`H_d(M, M \setminus \{x\}; N) \cong N` is natural in the coefficients
+  ({name}`TauCeti.bijective_localHomologyCoefficientExtension`).
 
-Hence the local top-homology system `T_L : x ↦ H_d(M, M ∖ {x}; L)` of `L` is the tensor product of
-`L` with the integral orientation local system `o : x ↦ H_d(M, M ∖ {x}; ℤ)`
-(`TauCeti.LocalCoefficientSystem.tensorLocalHomologySystemIso`), for spaces in the lowest
-universe, where the monoidal structure of `ModuleCat ℤ` lives.
+Hence the local top-homology system $`T_L : x \mapsto H_d(M, M \setminus \{x\}; L)` of $`L` is the
+tensor product of $`L` with the integral orientation local system
+$`o : x \mapsto H_d(M, M \setminus \{x\}; \mathbb{Z})`
+({forward}`TauCeti.LocalCoefficientSystem.tensorLocalHomologySystemIso`), for spaces in the lowest
+universe, where the monoidal structure of {lean}`ModuleCat ℤ` lives.
 
-The integral coefficients are `ULift ℤ`, as for the integral local orientations, and the coefficient
-map `ℤ ⟶ N`, `1 ↦ a`, is `TauCeti.uliftIntHom`. Since a tensor product over `ℤ` carries two
-`ℤ`-module structures which are not definitionally equal, the coefficient extensions are stated
-as additive maps.
+The integral coefficients are {lean}`ULift ℤ`, as for the integral local orientations, and the
+coefficient map $`\mathbb{Z} \longrightarrow N`, $`1 \mapsto a`, is {name}`TauCeti.uliftIntHom`.
+Since a tensor product over $`\mathbb{Z}` carries two $`\mathbb{Z}`-module structures which are not
+definitionally equal, the coefficient extensions are stated as additive maps.
 
 ## Implementation notes
 
-The coefficient extension at `x` is defined through a chosen identification of `L` with a
-constant system on an open neighbourhood of `x`. Two such identifications are compared on a
-smaller neighbourhood, path-connected through `x`, where they differ by a constant isomorphism of
-fibres; changing the coefficients near `x` does not depend on the neighbourhood
-(`TopPair.twistedHomologyComplIsoOfRestrictIso_eq_of_subset`). Compatibility with transport is
-checked along paths inside compact convex sets of charts, near which `L` is constant, using the
+The coefficient extension at $`x` is defined through a chosen identification of $`L` with a
+constant system on an open neighbourhood of $`x`. Two such identifications are compared on a
+smaller neighbourhood, path-connected through $`x`, where they differ by a constant isomorphism of
+fibres; changing the coefficients near $`x` does not depend on the neighbourhood
+({name}`TopPair.twistedHomologyComplIsoOfRestrictIso_eq_of_subset`). Compatibility with transport is
+checked along paths inside compact convex sets of charts, near which $`L` is constant, using the
 characterization of the transport of local homology by restrictions, and then propagated to all
 path classes, which these paths generate.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3 (local orientations, local homology with
+* A. Hatcher, _Algebraic Topology_, Section 3.3 (local orientations, local homology with
   coefficients in a ring) and Section 3.H (local coefficients).
 -/
 
@@ -91,10 +98,10 @@ section Twisted
 variable {M : Type u} [TopologicalSpace M]
   (L : LocalCoefficientSystem.{0, u, u} ℤ (TopCat.of M))
 
-/-- The coefficient extension through an identification `e` of `L` near `S` with the constant
-system on `N`: the constant coefficient extension, followed by the identification of twisted
-homology with constant coefficients and ordinary homology, and by the change of coefficients
-along `e`. -/
+/-- The coefficient extension through an identification {lean}`e` of {lean}`L` near {lean}`S` with
+the constant system on {lean}`N`: the constant coefficient extension, followed by the identification
+of twisted homology with constant coefficients and ordinary homology, and by the change of
+coefficients along {lean}`e`. -/
 private def extendOfIso {U : Set M} (hU : IsOpen U) {N : ModuleCat.{u} ℤ}
     (e : (pullback (R := ℤ) (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(TopCat.of U, TopCat.of M))).obj L ≅
@@ -150,9 +157,9 @@ private lemma localHomologyRestriction_comp_extendOfIso {U : Set M} (hU : IsOpen
   exact ((reassoc_of% h₁) _).trans
     (congrArg (_ ≫ ·) (((reassoc_of% h₂') _).trans (congrArg (_ ≫ ·) h₃')))
 
-/-- Composing an identification of `L` with the constant system on `N'` with a constant isomorphism
-`c : N' ≅ N` does not change the trivialized coefficient extension, after transporting the
-coefficient along `c`. -/
+/-- Composing an identification of {lean}`L` with the constant system on {lean}`N'` with a constant
+isomorphism $`c : N' \cong N` does not change the trivialized coefficient extension, after
+transporting the coefficient along {lean}`c`. -/
 private lemma extendOfIso_trans_constant {W : Set M} (hW : IsOpen W) {N N' : ModuleCat.{u} ℤ}
     (e' : (pullback (R := ℤ) (⟨Subtype.val, continuous_subtypeVal⟩ :
         C(TopCat.of W, TopCat.of M))).obj L ≅
@@ -204,9 +211,10 @@ section T1Space
 
 variable [T1Space M]
 
-/-- **Independence of the trivialization.** Let `W ⊆ U` be open, with every point of `W` joined to
-`x` inside `W`. Then the coefficient extensions at `x` through identifications of `L` with
-constant systems on `U` and on `W` agree, after transporting the coefficient along them. -/
+/-- *Independence of the trivialization.* Let $`W \subseteq U` be open, with every point of
+{lean}`W` joined to {lean}`x` inside {lean}`W`. Then the coefficient extensions at {lean}`x` through
+identifications of {lean}`L` with constant systems on {lean}`U` and on {lean}`W` agree, after
+transporting the coefficient along them. -/
 private lemma extendOfIso_eq_of_subset {U W : Set M} (hU : IsOpen U) (hW : IsOpen W)
     (hWU : W ⊆ U) {x : M} (hxW : x ∈ W) (hWx : ∀ y ∈ W, JoinedIn W x y) {N N' : ModuleCat.{u} ℤ}
     (e : (pullback (R := ℤ) (⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -264,7 +272,7 @@ section Chart
 
 variable (L) {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [ChartedSpace E M]
 
-/-- An identification of `L` with a constant system on an open neighbourhood of `x`. -/
+/-- An identification of {lean}`L` with a constant system on an open neighbourhood of {lean}`x`. -/
 private structure LocalTrivialization (x : M) where
   /-- The open neighbourhood. -/
   U : Set M
@@ -286,14 +294,18 @@ private lemma nonempty_localTrivialization (x : M) : Nonempty (LocalTrivializati
   exact ⟨⟨W, hW, hxW, N, e⟩⟩
 
 variable (E) in
-/-- **Coefficient extension in twisted local homology.** For a local system `L` of modules over
-`ℤ` on a manifold `M` and a point `x`, the map `L_x ⊗ Hₖ(M, M ∖ {x}; ℤ) ⟶ Hₖ(M, M ∖ {x}; L)`
-sending `ℓ ⊗ [c]` to `[c · ℓ]`: identify `L` near `x` with the constant system at a fibre `N`,
-multiply the integral class `c` by the image of `ℓ` in `N`, and change the coefficients back.
-It does not depend on the identification
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension_tmul`). It is stated
-as an additive map, since the two `ℤ`-module structures of a tensor product over `ℤ` are not
-definitionally equal. -/
+/-- *Coefficient extension in twisted local homology.* For a local system {lean}`L` of modules over
+$`\mathbb{Z}` on a manifold {lean}`M` and a point {lean}`x`, the map
+$`L_x \otimes H_k(M, M \setminus \{x\}; \mathbb{Z}) \longrightarrow H_k(M, M \setminus \{x\}; L)`
+sending $`\mathcal{l} \otimes [c]` to $`[c \cdot \mathcal{l}]`: identify {lean}`L` near {lean}`x`
+with the constant system at a fibre
+{name (full := TauCeti.LocalCoefficientSystem.LocalTrivialization.N)}`N`, multiply the integral
+class $`c` by the image of $`\mathcal{l}` in
+{name (full := TauCeti.LocalCoefficientSystem.LocalTrivialization.N)}`N`, and change the
+coefficients back. It does not depend on the identification
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyCoefficientExtension_tmul`). It is
+stated as an additive map, since the two $`\mathbb{Z}`-module structures of a tensor product over
+$`\mathbb{Z}` are not definitionally equal. -/
 def twistedLocalHomologyCoefficientExtension (k : ℕ) (x : M) :
     L.obj (FundamentalGroupoid.mk x) ⊗[ℤ]
         localHomology (A := ModuleCat.{u} ℤ) (ModuleCat.of ℤ (ULift.{u} ℤ)) ({x} : Set M) k →+
@@ -308,12 +320,13 @@ def twistedLocalHomologyCoefficientExtension (k : ℕ) (x : M) :
       (TensorProduct.map (t.iso.hom.app (FundamentalGroupoid.mk ⟨x, t.mem⟩)).hom
         LinearMap.id).toAddMonoidHom)
 
-/-- **Coefficient extension through any identification with a constant system.** If `e`
-identifies `L` on an open neighbourhood `U` of `x` with the constant system on `N`, the coefficient
-extension sends `ℓ ⊗ c` to the image of `c` under the map of coefficients `ℤ ⟶ N`, `1 ↦ e ℓ`,
-followed by the identification of homology with constant coefficients and twisted homology and
-by the change of coefficients along `e`. In particular the result does not depend on `U`, `N` or
-`e`. -/
+/-- *Coefficient extension through any identification with a constant system.* If {lean}`e`
+identifies {lean}`L` on an open neighbourhood {lean}`U` of {lean}`x` with the constant system on
+{lean}`N`, the coefficient extension sends $`\mathcal{l} \otimes c` to the image of {lean}`c` under
+the map of coefficients $`\mathbb{Z} \longrightarrow N`, $`1 \mapsto e \mathcal{l}`, followed by the
+identification of homology with constant coefficients and twisted homology and by the change of
+coefficients along {lean}`e`. In particular the result does not depend on {lean}`U`, {lean}`N` or
+{lean}`e`. -/
 theorem twistedLocalHomologyCoefficientExtension_tmul {U : Set M} (hU : IsOpen U)
     {N : ModuleCat.{u} ℤ}
     (e : (pullback (R := ℤ) (⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -359,7 +372,7 @@ private lemma twistedLocalHomologyCoefficientExtension_tmul_eq_extendOfIso {U : 
   L.twistedLocalHomologyCoefficientExtension_tmul hU e hx k ℓ c
 
 omit L in
-/-- **Coefficient extension for a constant system.** For the constant system with fibre `N`, the
+/-- *Coefficient extension for a constant system.* For the constant system with fibre {lean}`N`, the
 coefficient extension is the coefficient extension of local homology with constant coefficients,
 read in twisted homology. -/
 theorem twistedLocalHomologyCoefficientExtension_constantFunctor_tmul (N : ModuleCat.{u} ℤ)
@@ -463,11 +476,12 @@ private lemma twistedLocalHomologyTransport_coefficientExtension_mk
   exact (key _).trans (congrArg (fun a ↦ (extendOfIso L hU e
     (closure_singleton.subset.trans (singleton_subset_iff.2 hyU)) k a).hom _) he.symm)
 
-/-- **The coefficient extension is compatible with transport.** Transport of twisted local
-homology along a path class `f` from `x` to `y` carries the coefficient extension of `ℓ ⊗ c` to
-that of the transported coefficient `L f ℓ` and the transported integral class: the coefficient
-extensions form a natural transformation from `L ⊗ o` to the local homology system of `L`, where
-`o` is the integral local homology system. -/
+/-- *The coefficient extension is compatible with transport.* Transport of twisted local homology
+along a path class {lean}`f` from {lean}`x` to {lean}`y` carries the coefficient extension of
+$`\mathcal{l} \otimes c` to that of the transported coefficient $`L f \mathcal{l}` and the
+transported integral class: the coefficient extensions form a natural transformation from
+$`L \otimes o` to the local homology system of {lean}`L`, where $`o` is the integral local homology
+system. -/
 theorem twistedLocalHomologyTransport_twistedLocalHomologyCoefficientExtension (k : ℕ)
     {x y : FundamentalGroupoid (TopCat.of M)} (f : x ⟶ y) (ℓ : L.obj x)
     (c : localHomology (A := ModuleCat.{u} ℤ) (ModuleCat.of ℤ (ULift.{u} ℤ)) ({x.as} : Set M)
@@ -517,9 +531,10 @@ theorem twistedLocalHomologyTransport_twistedLocalHomologyCoefficientExtension (
     · exact (ConcreteCategory.congr_hom (L.map_comp g g') ℓ).symm
     · exact (ConcreteCategory.congr_hom (O.map_comp g g') c).symm
 
-/-- **The coefficient extension is bijective in the top degree.** On a manifold `M` of dimension
-`d`, the coefficient extension `L_x ⊗ H_d(M, M ∖ {x}; ℤ) ⟶ H_d(M, M ∖ {x}; L)` is an isomorphism
-for every local system `L` of modules over `ℤ`. -/
+/-- *The coefficient extension is bijective in the top degree.* On a manifold {lean}`M` of dimension
+{lean}`d`, the coefficient extension
+$`L_x \otimes H_d(M, M \setminus \{x\}; \mathbb{Z}) \longrightarrow H_d(M, M \setminus \{x\}; L)` is
+an isomorphism for every local system {lean}`L` of modules over $`\mathbb{Z}`. -/
 theorem bijective_twistedLocalHomologyCoefficientExtension {d : ℕ} (hd : finrank ℝ E = d)
     (x : M) : Function.Bijective (L.twistedLocalHomologyCoefficientExtension E d x) := by
   let t := Classical.choice (nonempty_localTrivialization L E x)
@@ -546,7 +561,7 @@ end Transport
 
 end Twisted
 
-/-! ### The natural isomorphism `T_L ≅ L ⊗ o` -/
+/-! ### The natural isomorphism $`T_L \cong L \otimes o` -/
 
 section Lowest
 
@@ -556,8 +571,8 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E] [N
 
 open MonoidalCategory
 
-/-- The component at `x` of the identification `L ⊗ o ≅ T_L`: the coefficient extension, which is
-bijective in the top degree. -/
+/-- The component at {lean}`x` of the identification $`L \otimes o \cong T_L`: the coefficient
+extension, which is bijective in the top degree. -/
 private def tensorLocalHomologySystemEquiv (hd : finrank ℝ E = d)
     (x : FundamentalGroupoid (TopCat.of M)) :
     ((L ⊗ localHomologySystem (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) M E d).obj x :
@@ -565,12 +580,14 @@ private def tensorLocalHomologySystemEquiv (hd : finrank ℝ E = d)
   (AddEquiv.ofBijective (L.twistedLocalHomologyCoefficientExtension E d x.as)
     (L.bijective_twistedLocalHomologyCoefficientExtension hd x.as)).toIntLinearEquiv
 
-/-- **The local top-homology system of a local system is its tensor product with the orientation
-system.** On a manifold `M` of dimension `d`, for every local system `L` of modules over `ℤ`, the
-coefficient extensions `ℓ ⊗ [c] ↦ [c · ℓ]` form a natural isomorphism from `L ⊗ o`, where `o` is
-the integral orientation local system `x ↦ H_d(M, M ∖ {x}; ℤ)`, to the local top-homology system
-`x ↦ H_d(M, M ∖ {x}; L)` of `L`. The spaces lie in the lowest universe, where the monoidal
-structure of `ModuleCat ℤ` lives. -/
+/-- *The local top-homology system of a local system is its tensor product with the orientation
+system.* On a manifold {lean}`M` of dimension {lean}`d`, for every local system {lean}`L` of modules
+over $`\mathbb{Z}`, the coefficient extensions
+$`\mathcal{l} \otimes [c] \mapsto [c \cdot \mathcal{l}]` form a natural isomorphism from
+$`L \otimes o`, where $`o` is the integral orientation local system
+$`x \mapsto H_d(M, M \setminus \{x\}; \mathbb{Z})`, to the local top-homology system
+$`x \mapsto H_d(M, M \setminus \{x\}; L)` of {lean}`L`. The spaces lie in the lowest universe, where
+the monoidal structure of {lean}`ModuleCat ℤ` lives. -/
 def tensorLocalHomologySystemIso (hd : finrank ℝ E = d) :
     L ⊗ localHomologySystem (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) M E d ≅
       L.twistedLocalHomologySystem E d :=
@@ -587,7 +604,7 @@ def tensorLocalHomologySystemIso (hd : finrank ℝ E = d) :
         (L.twistedLocalHomologyCoefficientExtension E d x.as (a ⊗ₜ b))
     exact (L.twistedLocalHomologyTransport_twistedLocalHomologyCoefficientExtension d f a b).symm)
 
-/-- The identification `L ⊗ o ≅ T_L` is the coefficient extension. -/
+/-- The identification $`L \otimes o \cong T_L` is the coefficient extension. -/
 theorem tensorLocalHomologySystemIso_hom_app_tmul (hd : finrank ℝ E = d)
     (x : FundamentalGroupoid (TopCat.of M)) (a : L.obj x)
     (b : localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) ({x.as} : Set M)

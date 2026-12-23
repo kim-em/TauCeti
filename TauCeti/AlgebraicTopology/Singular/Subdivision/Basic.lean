@@ -18,12 +18,15 @@ set_option doc.verso true
 
 The barycentric subdivision of the standard $`n`-simplex $`\Delta^n` has one $`n`-simplex for each
 permutation $`\pi` of the vertices $`\{0, \ldots, n\}`: the affine simplex
-`StdSimplex.continuousAffineMapMk (BarycentricSubdivision.vertex π)` whose $`k`-th vertex is the
-barycenter of the face of $`\Delta^n` spanned by $`\pi k, \ldots, \pi n`. Its vertices are thus the
-barycenters of a decreasing chain of faces, starting at the barycenter of $`\Delta^n` itself.
+{forward_lean (ns := TauCeti)}`Convexity.StdSimplex.continuousAffineMapMk (BarycentricSubdivision.vertex π)`
+whose $`k`-th vertex is the barycenter of the face of $`\Delta^n` spanned by
+$`\pi k, \ldots, \pi n`. Its vertices are thus the barycenters of a decreasing chain of faces,
+starting at the barycenter of $`\Delta^n` itself.
 
 The barycentric subdivision of a singular $`n`-simplex $`\sigma : \Delta^n \to X` is the signed sum
-over $`\pi` of `sign π • σ ∘ StdSimplex.continuousAffineMapMk (vertex π)`. This is the closed form
+over $`\pi` of the singular simplices
+{forward_lean (ns := TauCeti.BarycentricSubdivision)}`σ ∘ Convexity.StdSimplex.continuousAffineMapMk (vertex π)`,
+weighted by the sign {name}`Equiv.Perm.sign` of $`\pi`. This is the closed form
 of Hatcher's inductive definition $`S\sigma = \sigma_\sharp(b \cdot S(\partial \Delta^n))`, where
 $`b \cdot` is the cone from the barycenter $`b` of $`\Delta^n`, placed as the first vertex. It is a
 morphism of singular chain complexes, natural in the space.

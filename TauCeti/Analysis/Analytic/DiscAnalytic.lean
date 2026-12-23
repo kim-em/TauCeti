@@ -15,30 +15,33 @@ import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.RingTheory.PowerSeries.OpenDisc.Eval
 import TauCeti.RingTheory.PowerSeries.OpenDisc.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic functions on an open disc
 
-Let `K` be a complete normed field, `a ∈ K` and `r ∈ ℝ≥0∞`. A function on the open disc
-`D⁻(a, r) = Metric.eball a r` is *analytic on the disc* when it is given on the whole disc by a
-single power series in `z - a` whose radius of convergence is at least `r`. These functions form
-the `K`-subalgebra `TauCeti.discAnalytic K a r` of all functions `Metric.eball a r → K`; the radius
-`r = ⊤` gives the entire functions.
+Let $`K` be a complete normed field, $`a \in K` and $`r \in \mathbb{R}\ge0\infty`. A function on the
+open disc $`D^-(a, r)`, the ball {name}`Metric.eball` of centre $`a` and radius $`r` is _analytic on
+the disc_ when it is given on the whole disc by a single power series in $`z - a` whose radius of
+convergence is at least $`r`. These functions form the $`K`-subalgebra
+{forward}`TauCeti.discAnalytic` applied to $`K`, $`a` and $`r` of all functions $`D^-(a, r) \to K`;
+the radius $`r = \top` gives the entire functions.
 
-This is stronger than local analyticity (`AnalyticOnNhd`): over a nonarchimedean field the open
-disc is the disjoint union of smaller open discs, so a locally constant function that is not
+This is stronger than local analyticity ({name}`AnalyticOnNhd`): over a nonarchimedean field the
+open disc is the disjoint union of smaller open discs, so a locally constant function that is not
 constant, such as the indicator of a smaller disc, is locally analytic but, by the identity
-principle below, not analytic on the disc. Analyticity on the whole disc is the
-condition that makes primitives unique up to a single constant, which is what Coleman integration
-needs on residue discs.
+principle below, not analytic on the disc. Analyticity on the whole disc is the condition that makes
+primitives unique up to a single constant, which is what Coleman integration needs on residue discs.
 
-Over a complete ultrametric field every point `b` of the disc is a centre of it, and the Taylor
-translate of the series to `b` converges on the whole disc. Hence the subalgebra does not depend
-on the chosen centre, restriction to a smaller disc about an interior point preserves it, and a
+Over a complete ultrametric field every point $`b` of the disc is a centre of it, and the Taylor
+translate of the series to $`b` converges on the whole disc. Hence the subalgebra does not depend on
+the chosen centre, restriction to a smaller disc about an interior point preserves it, and a
 function analytic on the disc that vanishes near one point vanishes everywhere. Over a nontrivially
-normed field and for `0 < r`, membership is exactly Mathlib's `HasFPowerSeriesOnBall` on the ball
-and the series is unique; derivatives of functions analytic on the disc are again analytic on the
-disc.
+normed field and for $`0 < r`, membership is exactly Mathlib's {name}`HasFPowerSeriesOnBall` on the
+ball and the series is unique; derivatives of functions analytic on the disc are again analytic on
+the disc.
 
 Over a complete field of characteristic zero, a function with a power series on the whole disc and
 derivative zero there is constant on the disc, even though an ultrametric disc is totally
@@ -48,45 +51,50 @@ chosen base point, and that primitive is unique.
 
 ## Main definitions
 
-* `TauCeti.discAnalytic K a r`: the subalgebra of functions on `Metric.eball a r` given by one
-  power series in `z - a` of radius at least `r`.
-* `TauCeti.discAnalytic.series f`: a power series in `z - a` representing `f`, its coefficient
-  sequence at the centre `a`.
-* `TauCeti.discAnalytic.seriesAlgHom K a hr`: for `0 < r`, the coefficient map as a `K`-algebra
-  homomorphism to `K⟦X⟧`.
+* {forward}`TauCeti.discAnalytic` applied to $`K`, $`a` and $`r`: the subalgebra of functions on the
+  ball {name}`Metric.eball` of centre $`a` and radius $`r` given by one power series in $`z - a` of
+  radius at least $`r`.
+* {forward}`TauCeti.discAnalytic.series` of $`f`: a power series in $`z - a` representing $`f`, its
+  coefficient sequence at the centre $`a`.
+* {forward}`TauCeti.discAnalytic.seriesAlgHom` applied to $`K`, $`a` and hr: for $`0 < r`, the
+  coefficient map as a $`K`-algebra homomorphism to $`K[\![X]\!]`.
 
 ## Main results
 
-* `TauCeti.mem_discAnalytic_iff`: the defining property; `TauCeti.evalAt_sub_mem_discAnalytic`
-  and `PowerSeries.IsRestricted.evalAt_sub_mem_discAnalytic`: series of radius at least `r`, in
-  particular series restricted at a radius at least `r`, define elements.
-* `TauCeti.domRestrict_mem_discAnalytic_iff`: for `0 < r`, the restriction of `F : K → K` to the
-  disc is analytic on the disc exactly when `F` has a power series on the ball
-  (`HasFPowerSeriesOnBall`).
-* `TauCeti.discAnalytic.series_eq` and `TauCeti.existsUnique_series_of_mem_discAnalytic`: for
-  `0 < r`, the representing series is unique; `TauCeti.discAnalytic.series_add`,
-  `TauCeti.discAnalytic.series_mul` and `TauCeti.discAnalytic.series_algebraMap`: it is
-  compatible with the algebra operations; `TauCeti.discAnalytic.series_injective`: a function
-  analytic on the disc is determined by its series.
-* `TauCeti.comp_inclusion_mem_discAnalytic` and `TauCeti.comp_inclusion_mem_discAnalytic_iff`:
-  over an ultrametric field, restriction to the disc of radius `r' ≤ r` about an interior point
-  preserves analyticity, and analyticity on the disc does not depend on the centre.
-* `TauCeti.discAnalytic.eq_zero_of_eventuallyEq_zero` and `TauCeti.discAnalytic.eq_of_eqOn`: the
-  identity principle on the disc.
-* `TauCeti.domRestrict_deriv_mem_discAnalytic`: the derivative of a function analytic on the disc
-  is analytic on the disc; `TauCeti.discAnalytic.series_deriv`: for `0 < r`, its series is the
-  formal derivative of the series.
-* `HasFPowerSeriesOnBall.is_const_of_deriv_eq_zero` and `HasFPowerSeriesOnBall.eqOn_of_deriv_eq`:
-  in characteristic zero, a function with a power series on a ball and derivative zero there is
-  constant on the ball, so two such functions with equal derivatives that agree at one point agree.
-* `HasFPowerSeriesOnBall.existsUnique_primitive`: the unique primitive on the disc with a chosen
-  value at a base point.
+* {forward}`TauCeti.mem_discAnalytic_iff`: the defining property;
+  {forward}`TauCeti.evalAt_sub_mem_discAnalytic` and
+  {forward}`PowerSeries.IsRestricted.evalAt_sub_mem_discAnalytic`: series of radius at least $`r`,
+  in particular series restricted at a radius at least $`r`, define elements.
+* {forward}`TauCeti.domRestrict_mem_discAnalytic_iff`: for $`0 < r`, the restriction of
+  $`F : K \to K` to the disc is analytic on the disc exactly when $`F` has a power series on the
+  ball ({name}`HasFPowerSeriesOnBall`).
+* {forward}`TauCeti.discAnalytic.series_eq` and
+  {forward}`TauCeti.existsUnique_series_of_mem_discAnalytic`: for $`0 < r`, the representing series
+  is unique; {forward}`TauCeti.discAnalytic.series_add`, {forward}`TauCeti.discAnalytic.series_mul`
+  and {forward}`TauCeti.discAnalytic.series_algebraMap`: it is compatible with the algebra
+  operations; {forward}`TauCeti.discAnalytic.series_injective`: a function analytic on the disc is
+  determined by its series.
+* {forward}`TauCeti.comp_inclusion_mem_discAnalytic` and
+  {forward}`TauCeti.comp_inclusion_mem_discAnalytic_iff`: over an ultrametric field, restriction to
+  the disc of radius $`r' \le r` about an interior point preserves analyticity, and analyticity on
+  the disc does not depend on the centre.
+* {forward}`TauCeti.discAnalytic.eq_zero_of_eventuallyEq_zero` and
+  {forward}`TauCeti.discAnalytic.eq_of_eqOn`: the identity principle on the disc.
+* {forward}`TauCeti.domRestrict_deriv_mem_discAnalytic`: the derivative of a function analytic on
+  the disc is analytic on the disc; {forward}`TauCeti.discAnalytic.series_deriv`: for $`0 < r`, its
+  series is the formal derivative of the series.
+* {forward}`HasFPowerSeriesOnBall.is_const_of_deriv_eq_zero` and
+  {forward}`HasFPowerSeriesOnBall.eqOn_of_deriv_eq`: in characteristic zero, a function with a power
+  series on a ball and derivative zero there is constant on the ball, so two such functions with
+  equal derivatives that agree at one point agree.
+* {forward}`HasFPowerSeriesOnBall.existsUnique_primitive`: the unique primitive on the disc with a
+  chosen value at a base point.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
-* A. Besser, *Heidelberg lectures on Coleman integration* (2010), §1.3.1.
-* A. Besser, *Coleman integration using the Tannakian formalism*, Math. Ann. 322 (2002), §5.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
+* A. Besser, _Heidelberg lectures on Coleman integration_ (2010), §1.3.1.
+* A. Besser, _Coleman integration using the Tannakian formalism_, Math. Ann. 322 (2002), §5.
 -/
 
 public section
@@ -103,9 +111,9 @@ variable {K : Type*} [NormedField K]
 variable [CompleteSpace K]
 
 variable (K) in
-/-- **Analytic functions on an open disc.** The functions on the open disc `Metric.eball a r`
-given on the whole disc by one power series `g` in `z - a` whose radius of convergence is at least
-`r`. For `r = ⊤` these are the entire functions. -/
+/-- *Analytic functions on an open disc.* The functions on the open disc {lean}`Metric.eball a r`
+given on the whole disc by one power series $`g` in $`z - a` whose radius of convergence is at least
+{lean}`r`. For $`r = \top` these are the entire functions. -/
 def discAnalytic (a : K) (r : ℝ≥0∞) : Subalgebra K (eball a r → K) where
   carrier := {f | ∃ g : K⟦X⟧, r ≤ g.radius ∧ ∀ z : eball a r, f z = g.evalAt ((z : K) - a)}
   mul_mem' := by
@@ -118,31 +126,31 @@ def discAnalytic (a : K) (r : ℝ≥0∞) : Subalgebra K (eball a r → K) where
     rw [Pi.add_apply, h₁, h₂, evalAt_add_of_le_radius hg₁ hg₂ (mem_eball_iff_eNorm.mp z.property)]
   algebraMap_mem' c := ⟨C c, by simp [radius_eq_top_iff.mpr (isEntire_C c)], fun z ↦ by simp⟩
 
-/-- A function on the open disc is analytic on the disc exactly when it is the value at `z - a` of
-one power series whose radius is at least `r`. -/
+/-- A function on the open disc is analytic on the disc exactly when it is the value at $`z - a` of
+one power series whose radius is at least {lean}`r`. -/
 theorem mem_discAnalytic_iff {a : K} {r : ℝ≥0∞} {f : eball a r → K} :
     f ∈ discAnalytic K a r ↔
       ∃ g : K⟦X⟧, r ≤ g.radius ∧ ∀ z : eball a r, f z = g.evalAt ((z : K) - a) :=
   Iff.rfl
 
-/-- **The coefficient sequence at the centre.** A power series in `z - a` of radius at least `r`
-representing a function analytic on the open disc of radius `r` about `a`. For `0 < r` it is the
-unique such series (`TauCeti.discAnalytic.series_eq`). -/
+/-- *The coefficient sequence at the centre.* A power series in $`z - a` of radius at least
+{lean}`r` representing a function analytic on the open disc of radius {lean}`r` about {lean}`a`. For
+$`0 < r` it is the unique such series ({forward}`TauCeti.discAnalytic.series_eq`). -/
 noncomputable def discAnalytic.series {a : K} {r : ℝ≥0∞} (f : discAnalytic K a r) : K⟦X⟧ :=
   f.property.choose
 
-/-- The representing series of a function analytic on the disc has radius at least `r`. -/
+/-- The representing series of a function analytic on the disc has radius at least {lean}`r`. -/
 theorem discAnalytic.le_radius_series {a : K} {r : ℝ≥0∞} (f : discAnalytic K a r) :
     r ≤ (discAnalytic.series f).radius :=
   f.property.choose_spec.1
 
-/-- A function analytic on the disc is the value at `z - a` of its representing series. -/
+/-- A function analytic on the disc is the value at $`z - a` of its representing series. -/
 theorem discAnalytic.apply_eq_evalAt_series {a : K} {r : ℝ≥0∞} (f : discAnalytic K a r)
     (z : eball a r) : (f : eball a r → K) z = (discAnalytic.series f).evalAt ((z : K) - a) :=
   f.property.choose_spec.2 z
 
-/-- A power series whose radius is at least `r` defines a function analytic on the open disc of
-radius `r` about any centre. -/
+/-- A power series whose radius is at least {lean}`r` defines a function analytic on the open disc
+of radius {lean}`r` about any centre. -/
 theorem evalAt_sub_mem_discAnalytic {a : K} {r : ℝ≥0∞} {g : K⟦X⟧} (hg : r ≤ g.radius) :
     (fun z : eball a r ↦ g.evalAt ((z : K) - a)) ∈ discAnalytic K a r :=
   ⟨g, hg, fun _ ↦ rfl⟩
@@ -158,9 +166,9 @@ theorem discAnalytic.ext_series {a : K} {r : ℝ≥0∞} {f g : discAnalytic K a
     (h : discAnalytic.series f = discAnalytic.series g) : f = g :=
   discAnalytic.series_injective h
 
-/-- A power series restricted at a radius `ρ` with `r ≤ |ρ|`, for instance an element of a Tate
-or dagger algebra at a radius at least `r`, defines a function analytic on the open disc of radius
-`r`. -/
+/-- A power series restricted at a radius {lean}`ρ` with $`r \le |\rho|`, for instance an element of
+a Tate or dagger algebra at a radius at least {lean}`r`, defines a function analytic on the open
+disc of radius {lean}`r`. -/
 theorem _root_.PowerSeries.IsRestricted.evalAt_sub_mem_discAnalytic {a : K} {r : ℝ≥0∞}
     {g : K⟦X⟧} {ρ : ℝ} (hg : g.IsRestricted ρ) (hr : r ≤ ‖ρ‖ₑ) :
     (fun z : eball a r ↦ g.evalAt ((z : K) - a)) ∈ discAnalytic K a r :=
@@ -174,9 +182,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 variable [CompleteSpace K]
 
-/-- **Restriction to a smaller disc.** Over a complete ultrametric field, if `b` lies in the open
-disc of radius `r` about `a` and `r' ≤ r`, then the restriction of a function analytic on
-`Metric.eball a r` to `Metric.eball b r'` is analytic there. -/
+/-- *Restriction to a smaller disc.* Over a complete ultrametric field, if {lean}`b` lies in the
+open disc of radius {lean}`r` about {lean}`a` and $`r' \le r`, then the restriction of a function
+analytic on {lean}`Metric.eball a r` to {lean}`Metric.eball b r'` is analytic there. -/
 theorem comp_inclusion_mem_discAnalytic {a b : K} {r r' : ℝ≥0∞} {f : eball a r → K}
     (hf : f ∈ discAnalytic K a r) (hb : b ∈ eball a r) (hr : r' ≤ r) :
     f ∘ Set.inclusion (IsUltrametricDist.eball_subset_eball_of_mem hb hr) ∈
@@ -186,9 +194,9 @@ theorem comp_inclusion_mem_discAnalytic {a b : K} {r r' : ℝ≥0∞} {f : eball
   rw [Function.comp_apply, hfg, Set.coe_inclusion, evalAt_sub_eq_evalAt_taylor_sub hg hb
     (IsUltrametricDist.eball_subset_eball_of_mem hb hr z.property)]
 
-/-- **Independence of the centre.** Over a complete ultrametric field, every point `b` of the open
-disc `Metric.eball a r` is a centre of it, and a function on the disc is analytic on the disc about
-`a` exactly when it is analytic on the disc about `b`. -/
+/-- *Independence of the centre.* Over a complete ultrametric field, every point {lean}`b` of the
+open disc {lean}`Metric.eball a r` is a centre of it, and a function on the disc is analytic on the
+disc about {lean}`a` exactly when it is analytic on the disc about {lean}`b`. -/
 theorem comp_inclusion_mem_discAnalytic_iff {a b : K} {r : ℝ≥0∞} {f : eball a r → K}
     (hb : b ∈ eball a r) :
     f ∘ Set.inclusion (IsUltrametricDist.eball_subset_eball_of_mem hb le_rfl) ∈
@@ -204,9 +212,9 @@ section NontriviallyNormedField
 
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K]
 
-/-- **Comparison with `HasFPowerSeriesOnBall`.** For `0 < r`, the restriction of `F : K → K` to the
-open disc of radius `r` about `a` is analytic on the disc exactly when `F` has a power series on
-the ball of radius `r` about `a`. -/
+/-- *Comparison with {name}`HasFPowerSeriesOnBall`.* For $`0 < r`, the restriction of $`F : K \to K`
+to the open disc of radius {lean}`r` about {lean}`a` is analytic on the disc exactly when {lean}`F`
+has a power series on the ball of radius {lean}`r` about {lean}`a`. -/
 theorem domRestrict_mem_discAnalytic_iff {a : K} {r : ℝ≥0∞} (hr : 0 < r) {F : K → K} :
     (eball a r).domRestrict F ∈ discAnalytic K a r ↔
       ∃ P : FormalMultilinearSeries K K K, HasFPowerSeriesOnBall F P a r := by
@@ -214,8 +222,8 @@ theorem domRestrict_mem_discAnalytic_iff {a : K} {r : ℝ≥0∞} (hr : 0 < r) {
     fun ⟨P, hP⟩ ↦ ⟨mk P.coeff, hP.le_radius_mk_coeff, fun z ↦ ?_⟩⟩
   exact (hP.evalAt_mk_coeff_sub z.property).symm
 
-/-- For `0 < r`, a function analytic on the open disc of radius `r` about `a` determines its power
-series in `z - a`. -/
+/-- For $`0 < r`, a function analytic on the open disc of radius {lean}`r` about {lean}`a`
+determines its power series in $`z - a`. -/
 theorem existsUnique_series_of_mem_discAnalytic {a : K} {r : ℝ≥0∞} (hr : 0 < r)
     {f : eball a r → K} (hf : f ∈ discAnalytic K a r) :
     ∃! g : K⟦X⟧, r ≤ g.radius ∧ ∀ z : eball a r, f z = g.evalAt ((z : K) - a) := by
@@ -223,8 +231,8 @@ theorem existsUnique_series_of_mem_discAnalytic {a : K} {r : ℝ≥0∞} (hr : 0
   exact ⟨g, ⟨hg, hfg⟩, fun g' ⟨hg', hfg'⟩ ↦
     eq_of_forall_evalAt_sub_eq hr hg' hg fun z ↦ (hfg' z).symm.trans (hfg z)⟩
 
-/-- For `0 < r`, the representing series of a function analytic on the disc is any series of
-radius at least `r` that represents it. -/
+/-- For $`0 < r`, the representing series of a function analytic on the disc is any series of
+radius at least {lean}`r` that represents it. -/
 theorem discAnalytic.series_eq {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f : discAnalytic K a r)
     {g : K⟦X⟧} (hg : r ≤ g.radius)
     (hfg : ∀ z : eball a r, (f : eball a r → K) z = g.evalAt ((z : K) - a)) :
@@ -232,33 +240,34 @@ theorem discAnalytic.series_eq {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f : discAn
   eq_of_forall_evalAt_sub_eq hr (discAnalytic.le_radius_series f) hg fun z ↦
     (discAnalytic.apply_eq_evalAt_series f z).symm.trans (hfg z)
 
-/-- For `0 < r`, the representing series of the element given by a series `g` of radius at least
-`r` is `g`. -/
+/-- For $`0 < r`, the representing series of the element given by a series {lean}`g` of radius at
+least {lean}`r` is {lean}`g`. -/
 @[simp]
 theorem discAnalytic.series_evalAt_sub {a : K} {r : ℝ≥0∞} (hr : 0 < r) {g : K⟦X⟧}
     (hg : r ≤ g.radius) :
     discAnalytic.series ⟨_, evalAt_sub_mem_discAnalytic (a := a) hg⟩ = g :=
   discAnalytic.series_eq hr _ hg fun _ ↦ rfl
 
-/-- For `0 < r`, the representing series of the constant function `c` is the constant series. -/
+/-- For $`0 < r`, the representing series of the constant function {lean}`c` is the constant series.
+-/
 @[simp]
 theorem discAnalytic.series_algebraMap {a : K} {r : ℝ≥0∞} (hr : 0 < r) (c : K) :
     discAnalytic.series (algebraMap K (discAnalytic K a r) c) = C c :=
   discAnalytic.series_eq hr _ (by simp [radius_eq_top_iff.mpr (isEntire_C c)]) fun z ↦ by simp
 
-/-- For `0 < r`, the representing series of the zero function is `0`. -/
+/-- For $`0 < r`, the representing series of the zero function is $`0`. -/
 @[simp]
 theorem discAnalytic.series_zero {a : K} {r : ℝ≥0∞} (hr : 0 < r) :
     discAnalytic.series (0 : discAnalytic K a r) = 0 := by
   simpa using discAnalytic.series_algebraMap (a := a) hr 0
 
-/-- For `0 < r`, the representing series of the constant function `1` is `1`. -/
+/-- For $`0 < r`, the representing series of the constant function $`1` is $`1`. -/
 @[simp]
 theorem discAnalytic.series_one {a : K} {r : ℝ≥0∞} (hr : 0 < r) :
     discAnalytic.series (1 : discAnalytic K a r) = 1 := by
   simpa using discAnalytic.series_algebraMap (a := a) hr 1
 
-/-- For `0 < r`, the representing series of a sum is the sum of the representing series. -/
+/-- For $`0 < r`, the representing series of a sum is the sum of the representing series. -/
 @[simp]
 theorem discAnalytic.series_add {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f g : discAnalytic K a r) :
     discAnalytic.series (f + g) = discAnalytic.series f + discAnalytic.series g := by
@@ -270,7 +279,7 @@ theorem discAnalytic.series_add {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f g : dis
     discAnalytic.apply_eq_evalAt_series g,
     evalAt_add_of_le_radius hf hg (mem_eball_iff_eNorm.mp z.property)]
 
-/-- For `0 < r`, the representing series of a product is the product of the representing
+/-- For $`0 < r`, the representing series of a product is the product of the representing
 series. -/
 @[simp]
 theorem discAnalytic.series_mul {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f g : discAnalytic K a r) :
@@ -284,9 +293,9 @@ theorem discAnalytic.series_mul {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f g : dis
     evalAt_mul_of_le_radius hf hg (mem_eball_iff_eNorm.mp z.property)]
 
 variable (K) in
-/-- **The coefficient map as an algebra homomorphism.** For `0 < r`, taking the representing
-series at the centre is an injective `K`-algebra homomorphism from the functions analytic on the
-disc to the power series (`TauCeti.discAnalytic.series_injective`). -/
+/-- *The coefficient map as an algebra homomorphism.* For $`0 < r`, taking the representing series
+at the centre is an injective {lean}`K`-algebra homomorphism from the functions analytic on the disc
+to the power series ({name}`TauCeti.discAnalytic.series_injective`). -/
 noncomputable def discAnalytic.seriesAlgHom (a : K) {r : ℝ≥0∞} (hr : 0 < r) :
     discAnalytic K a r →ₐ[K] K⟦X⟧ where
   toFun := discAnalytic.series
@@ -303,20 +312,20 @@ theorem discAnalytic.seriesAlgHom_apply {a : K} {r : ℝ≥0∞} (hr : 0 < r)
     (f : discAnalytic K a r) : discAnalytic.seriesAlgHom K a hr f = discAnalytic.series f :=
   (rfl)
 
-/-- For `0 < r`, the representing series of a negation is the negated representing series. -/
+/-- For $`0 < r`, the representing series of a negation is the negated representing series. -/
 @[simp]
 theorem discAnalytic.series_neg {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f : discAnalytic K a r) :
     discAnalytic.series (-f) = -discAnalytic.series f :=
   map_neg (discAnalytic.seriesAlgHom K a hr) f
 
-/-- For `0 < r`, the representing series of a difference is the difference of the representing
+/-- For $`0 < r`, the representing series of a difference is the difference of the representing
 series. -/
 @[simp]
 theorem discAnalytic.series_sub {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f g : discAnalytic K a r) :
     discAnalytic.series (f - g) = discAnalytic.series f - discAnalytic.series g :=
   map_sub (discAnalytic.seriesAlgHom K a hr) f g
 
-/-- For `0 < r`, the representing series of a scalar multiple is the scalar multiple of the
+/-- For $`0 < r`, the representing series of a scalar multiple is the scalar multiple of the
 representing series. -/
 @[simp]
 theorem discAnalytic.series_smul {a : K} {r : ℝ≥0∞} (hr : 0 < r) (c : K)
@@ -324,13 +333,13 @@ theorem discAnalytic.series_smul {a : K} {r : ℝ≥0∞} (hr : 0 < r) (c : K)
     discAnalytic.series (c • f) = c • discAnalytic.series f :=
   map_smul (discAnalytic.seriesAlgHom K a hr) c f
 
-/-- For `0 < r`, the representing series of a power is the power of the representing series. -/
+/-- For $`0 < r`, the representing series of a power is the power of the representing series. -/
 @[simp]
 theorem discAnalytic.series_pow {a : K} {r : ℝ≥0∞} (hr : 0 < r) (f : discAnalytic K a r)
     (n : ℕ) : discAnalytic.series (f ^ n) = discAnalytic.series f ^ n :=
   map_pow (discAnalytic.seriesAlgHom K a hr) f n
 
-/-- **Derivatives.** The derivative of a function whose restriction to an open disc is analytic on
+/-- *Derivatives.* The derivative of a function whose restriction to an open disc is analytic on
 the disc again restricts to a function analytic on the disc. -/
 theorem domRestrict_deriv_mem_discAnalytic {a : K} {r : ℝ≥0∞} {F : K → K}
     (hF : (eball a r).domRestrict F ∈ discAnalytic K a r) :
@@ -341,7 +350,7 @@ theorem domRestrict_deriv_mem_discAnalytic {a : K} {r : ℝ≥0∞} {F : K → K
   exact (domRestrict_mem_discAnalytic_iff hr).mpr
     ⟨_, (hasFPowerSeriesOnBall_of_forall_eq_evalAt_sub hr hg hFg).deriv_ofScalars⟩
 
-/-- **Termwise differentiation.** For `0 < r`, the representing series of the derivative of a
+/-- *Termwise differentiation.* For $`0 < r`, the representing series of the derivative of a
 function analytic on the open disc is the formal derivative of its representing series. -/
 theorem discAnalytic.series_deriv {a : K} {r : ℝ≥0∞} (hr : 0 < r) {F : K → K}
     (hF : (eball a r).domRestrict F ∈ discAnalytic K a r) :
@@ -357,7 +366,7 @@ theorem discAnalytic.series_deriv {a : K} {r : ℝ≥0∞} (hr : 0 < r) {F : K �
 
 variable [IsUltrametricDist K]
 
-/-- **The identity principle on an open disc.** Over a complete ultrametric nontrivially normed
+/-- *The identity principle on an open disc.* Over a complete ultrametric nontrivially normed
 field, a function analytic on an open disc that vanishes on a neighbourhood of one point of the
 disc vanishes on the whole disc. -/
 theorem discAnalytic.eq_zero_of_eventuallyEq_zero {a : K} {r : ℝ≥0∞} {f : eball a r → K}
@@ -386,7 +395,7 @@ theorem discAnalytic.eq_zero_of_eventuallyEq_zero {a : K} {r : ℝ≥0∞} {f : 
   ext z
   rw [hfg₀, hg₀0, evalAt_zero, Pi.zero_apply]
 
-/-- **The identity principle on an open disc.** Over a complete ultrametric nontrivially normed
+/-- *The identity principle on an open disc.* Over a complete ultrametric nontrivially normed
 field, two functions analytic on an open disc that agree on a nonempty open subset of the disc are
 equal. -/
 theorem discAnalytic.eq_of_eqOn {a : K} {r : ℝ≥0∞} {f g : eball a r → K}
@@ -404,10 +413,10 @@ section Primitive
 
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K] [CharZero K]
 
-/-- **Zero derivative on a disc of convergence.** Over a complete nontrivially normed field of
+/-- *Zero derivative on a disc of convergence.* Over a complete nontrivially normed field of
 characteristic zero, a function with a power series on an open ball whose derivative vanishes on
 the ball is constant on the ball. Over an ultrametric field the ball is totally disconnected, so
-this uses that `f` is one power series on the whole ball, not only local analyticity. -/
+this uses that {lean}`f` is one power series on the whole ball, not only local analyticity. -/
 theorem _root_.HasFPowerSeriesOnBall.is_const_of_deriv_eq_zero {f : K → K}
     {P : FormalMultilinearSeries K K K} {a : K} {r : ℝ≥0∞} (hf : HasFPowerSeriesOnBall f P a r)
     (hf' : (eball a r).EqOn (deriv f) 0) {x y : K} (hx : x ∈ eball a r) (hy : y ∈ eball a r) :
@@ -429,10 +438,11 @@ theorem _root_.HasFPowerSeriesOnBall.is_const_of_deriv_eq_zero {f : K → K}
     ⟨constantCoeff g, by simpa using eq_C_add_primitive_iff.mpr ⟨hd, rfl⟩⟩
   rw [← hf.evalAt_mk_coeff_sub hx, ← hf.evalAt_mk_coeff_sub hy, hk, evalAt_C, evalAt_C]
 
-/-- **Uniqueness of primitives on a disc of convergence.** Over a complete nontrivially normed
-field of characteristic zero, two functions with power series on the same open ball whose
-derivatives agree on the ball and whose values agree at one point of the ball agree on the whole
-ball. This is the analogue of `IsOpen.eqOn_of_deriv_eq` without a connectedness hypothesis. -/
+/-- *Uniqueness of primitives on a disc of convergence.* Over a complete nontrivially normed field
+of characteristic zero, two functions with power series on the same open ball whose derivatives
+agree on the ball and whose values agree at one point of the ball agree on the whole ball. This is
+the analogue of {name (scope := "Mathlib.Analysis.Calculus.MeanValue")}`IsOpen.eqOn_of_deriv_eq`
+without a connectedness hypothesis. -/
 theorem _root_.HasFPowerSeriesOnBall.eqOn_of_deriv_eq {f g : K → K}
     {P Q : FormalMultilinearSeries K K K} {a : K} {r : ℝ≥0∞} (hf : HasFPowerSeriesOnBall f P a r)
     (hg : HasFPowerSeriesOnBall g Q a r) (hfg' : (eball a r).EqOn (deriv f) (deriv g)) {x : K}
@@ -445,13 +455,14 @@ theorem _root_.HasFPowerSeriesOnBall.eqOn_of_deriv_eq {f g : K → K}
   · rwa [Pi.sub_apply, Pi.sub_apply, hfgx, sub_self, sub_eq_zero] at h
   · rw [Pi.zero_apply, deriv_sub (hdiff hf hz) (hdiff hg hz), hfg' hz, sub_self]
 
-/-- **The primitive on an open disc with a chosen base value.** Over a complete nontrivially
-normed field of characteristic zero, let `f` have a power series on the open disc `D⁻(a, r)`, let
-`b` be a point of the disc and `c ∈ K`. Then `f` has a primitive `F` on the disc that is again given
-by one power series on the whole disc and takes the value `c` at `b`, and any other such primitive
-agrees with `F` on the disc. Explicitly `F z = k + ∑ fₙ (z - a) ^ (n + 1) / (n + 1)`, where
-`f z = ∑ fₙ (z - a) ^ n` and the constant `k` is fixed by `F b = c`: termwise integration does not
-shrink the disc of convergence (`PowerSeries.radius_primitive`).
+/-- *The primitive on an open disc with a chosen base value.* Over a complete nontrivially normed
+field of characteristic zero, let {lean}`f` have a power series on the open disc $`D^-(a, r)`, let
+{lean}`b` be a point of the disc and $`c \in K`. Then {lean}`f` has a primitive $`F` on the disc
+that is again given by one power series on the whole disc and takes the value {lean}`c` at
+{lean}`b`, and any other such primitive agrees with $`F` on the disc. Explicitly
+$`F(z) = k + \sum f_n (z - a)^{n + 1} / (n + 1)`, where $`f(z) = \sum f_n (z - a)^n` and the
+constant $`k` is fixed by $`F(b) = c`: termwise integration does not shrink the disc of convergence
+({name}`PowerSeries.radius_primitive`).
 
 Over an ultrametric field the uniqueness genuinely needs one power series on the whole disc: the
 indicator function of a smaller disc is locally analytic with derivative zero but not constant. -/

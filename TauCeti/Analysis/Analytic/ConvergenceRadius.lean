@@ -8,15 +8,17 @@ module
 public import Mathlib.Analysis.Analytic.ConvergenceRadius
 public import TauCeti.Analysis.Calculus.FormalMultilinearSeries
 
+set_option doc.verso true
+
 /-! # Bounds and partial sums of formal multilinear series
 
-Taking partial sums of a formal multilinear series commutes with continuous linear maps.
-This allows coefficientwise linear operations to pass through finite approximations.
-The empty partial sum vanishes, each partial sum extends the previous one by a single term, and
-every partial sum of positive length evaluated at `0` equals the constant term `p 0 fun _ ↦ 0`.
-An asymptotic geometric bound `‖q n‖ = O(c ^ n * ‖p n‖)` on coefficient norms yields the direct
-convergence-radius comparison `p.radius / c ≤ q.radius`, even when the two series are defined
-over different normed fields.
+Taking partial sums of a formal multilinear series commutes with continuous linear maps. This allows
+coefficientwise linear operations to pass through finite approximations. The empty partial sum
+vanishes, each partial sum extends the previous one by a single term, and every partial sum of
+positive length evaluated at $`0` equals the constant term $`p(0)(\lambda \_ \mapsto 0)`. An
+asymptotic geometric bound $`\|q(n)\| = O(c^n \cdot \|p(n)\|)` on coefficient norms yields the
+direct convergence-radius comparison $`\operatorname{radius}(p) / c \le \operatorname{radius}(q)`,
+even when the two series are defined over different normed fields.
 -/
 
 public section
@@ -30,19 +32,20 @@ variable {𝕜 E F : Type*} [Semiring 𝕜]
 
 namespace FormalMultilinearSeries
 
-/-- The partial sum of length `0` is `0`. -/
+/-- The partial sum of length $`0` is $`0`. -/
 @[simp]
 theorem partialSum_zero (p : FormalMultilinearSeries 𝕜 E F) (x : E) :
     p.partialSum 0 x = 0 :=
   Finset.sum_range_zero _
 
-/-- The partial sum of length `n + 1` is the partial sum of length `n` plus the `n`-th term. -/
+/-- The partial sum of length $`n + 1` is the partial sum of length {lean}`n` plus the {lean}`n`-th
+term. -/
 theorem partialSum_succ (p : FormalMultilinearSeries 𝕜 E F) (n : ℕ) (x : E) :
     p.partialSum (n + 1) x = p.partialSum n x + p n fun _ ↦ x :=
   Finset.sum_range_succ _ _
 
-/-- Every partial sum of positive length evaluated at `0` equals the constant term
-`p 0 fun _ ↦ 0`. -/
+/-- Every partial sum of positive length evaluated at $`0` equals the constant term
+{lean}`p 0 fun _ ↦ 0`. -/
 @[simp]
 theorem partialSum_apply_zero_of_pos (p : FormalMultilinearSeries 𝕜 E F)
     {n : ℕ} (hn : 0 < n) : p.partialSum n 0 = p 0 fun _ ↦ 0 := by
@@ -71,9 +74,9 @@ variable {𝕜 𝕜' E E' F F' : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup E'] [NormedSpace 𝕜' E']
   [NormedAddCommGroup F'] [NormedSpace 𝕜' F']
 
-/-- If `‖q n‖ = O(c ^ n * ‖p n‖)` as `n → ∞`, then the convergence radius of `q` is at least
-`p.radius / c`. The series may have different scalar fields and different source and target
-spaces. -/
+/-- If $`\|q(n)\| = O(c^n \cdot \|p(n)\|)` as $`n \to \infty`, then the convergence radius of
+{lean}`q` is at least {lean}`p.radius / c`. The series may have different scalar fields and
+different source and target spaces. -/
 theorem div_le_radius_of_isBigO {p : FormalMultilinearSeries 𝕜 E F}
     {q : FormalMultilinearSeries 𝕜' E' F'} {c : ℝ≥0}
     (h : (fun n ↦ ‖q n‖) =O[atTop] fun n ↦ (c : ℝ) ^ n * ‖p n‖) :

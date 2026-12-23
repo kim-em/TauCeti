@@ -8,13 +8,23 @@ module
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.TopBranchedCover.Classification
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.TopBranchedCover.Deck
 public import TauCeti.Combinatorics.PermutationTriple.ClassInvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant comparisons for topological branched covers
 
-Shows that `TopBranchedCover.IsoClass.equivConnectedIsoClass` matches `ramificationPartitions`
-with `cycleData` (`cycleData_equivConnectedIsoClass`), `natCardDeck` with `automorphismOrder`
-(`automorphismOrder_equivConnectedIsoClass`), and `IsRegular` (`isRegular_equivConnectedIsoClass`),
+Shows that
+{name (full := TauCeti.TopBranchedCover.IsoClass.equivConnectedIsoClass)}`TopBranchedCover.IsoClass.equivConnectedIsoClass`
+matches {forward_lean (ns := TauCeti.TopBranchedCover.IsoClass)}`ramificationPartitions` with
+{name (full := TauCeti.ConnectedIsoClass.cycleData)}`cycleData`
+({forward (full := TauCeti.TopBranchedCover.IsoClass.cycleData_equivConnectedIsoClass)}`cycleData_equivConnectedIsoClass`),
+{forward_lean (ns := TauCeti.TopBranchedCover.IsoClass)}`natCardDeck` with
+{name (full := TauCeti.ConnectedIsoClass.automorphismOrder)}`automorphismOrder`
+({forward (full := TauCeti.TopBranchedCover.IsoClass.automorphismOrder_equivConnectedIsoClass)}`automorphismOrder_equivConnectedIsoClass`),
+and {name}`IsRegular`
+({forward (full := TauCeti.TopBranchedCover.IsoClass.isRegular_equivConnectedIsoClass)}`isRegular_equivConnectedIsoClass`),
 feeding the analytic Belyi pair and dessin comparisons.
 
 ## References
@@ -31,14 +41,15 @@ open ThricePuncturedSphere
 
 variable {n : ℕ} (c : IsoClass.{0} n)
 
-/-- `IsoClass.equivConnectedIsoClass` matches `ramificationPartitions` with `cycleData`. -/
+/-- {name}`IsoClass.equivConnectedIsoClass` matches {name}`ramificationPartitions` with
+{name (full := TauCeti.PermutationTriple.IsoClass.cycleData)}`cycleData`. -/
 @[simp] theorem cycleData_equivConnectedIsoClass :
     (equivConnectedIsoClass n c).cycleData = c.ramificationPartitions := by
   obtain ⟨X, rfl⟩ := mk_surjective c
   obtain ⟨ν⟩ := X.nonempty_restrict_preimage_singleton_equiv basePt
   simp [equivConnectedIsoClass_mk X ν, X.ramificationPartitions_eq_cycleData_monodromyTriple ν]
 
-/-- `IsoClass.equivConnectedIsoClass` preserves the order of the deck/automorphism group. -/
+/-- {name}`IsoClass.equivConnectedIsoClass` preserves the order of the deck/automorphism group. -/
 @[simp] theorem automorphismOrder_equivConnectedIsoClass :
     (equivConnectedIsoClass n c).automorphismOrder = c.natCardDeck := by
   obtain ⟨X, rfl⟩ := mk_surjective c
@@ -46,7 +57,7 @@ variable {n : ℕ} (c : IsoClass.{0} n)
   simpa [equivConnectedIsoClass_mk X ν] using
     (Nat.card_congr (X.deckMulEquivAutomorphismGroup ν).toEquiv).symm
 
-/-- `IsoClass.equivConnectedIsoClass` preserves regularity. -/
+/-- {name}`IsoClass.equivConnectedIsoClass` preserves regularity. -/
 @[simp] theorem isRegular_equivConnectedIsoClass :
     (equivConnectedIsoClass n c).IsRegular ↔ c.IsRegular := by
   obtain ⟨X, rfl⟩ := mk_surjective c

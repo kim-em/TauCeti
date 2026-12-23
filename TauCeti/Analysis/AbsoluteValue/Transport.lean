@@ -7,27 +7,42 @@ module
 
 public import TauCeti.Analysis.AbsoluteValue.Inertia
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of decomposition, inertia, and Frobenius conditions for absolute values
 
 Pullback along a bijective ring homomorphism transfers decomposition groups
-(`MulAction.stabilizer G w`), inertia groups (`AbsoluteValue.inertia G w`), and `q`-Frobenius
-congruences `∀ y, w y ≤ 1 → w (σ • y - y ^ q) < 1` between isomorphic models of a field, and the
-dense-range lemmas pass these conditions from a dense subfield (such as a global field) to its
+({name}`MulAction.stabilizer` of $`w` in $`G`), inertia groups ({forward}`AbsoluteValue.inertia` of
+$`w` in $`G`), and $`q`-Frobenius congruences
+$`\forall y,\ w(y) \le 1 \to w(\sigma \cdot y - y^q) < 1` between isomorphic models of a field, and
+the dense-range lemmas pass these conditions from a dense subfield (such as a global field) to its
 completion at a place:
 
-* **Pullback along a bijective ring homomorphism** `e : L' →+* L` (`g • e x = e (g' • x)`):
-  `mem_stabilizer_comp_iff`, `forall_apply_smul_sub_pow_lt_one_comp_iff`, `mem_inertia_comp_iff`,
-  `stabilizerComapHom`, and `inertiaComapHom`.
-* **Extension from a dense range** `e : Ω → K`: `forall_apply_sub_lt_one_iff_of_denseRange`,
-  `forall_apply_sub_pow_lt_one_iff_of_denseRange`, `mem_stabilizer_comp_iff_of_denseRange`, and
-  `mem_inertia_comp_iff_of_denseRange`.
+* *Pullback along a bijective ring homomorphism* $`e : L' \to L` ($`g \cdot e x = e (g' \cdot x)`):
+  {forward (full := AbsoluteValue.mem_stabilizer_comp_iff)}`mem_stabilizer_comp_iff`,
+  {forward (full := AbsoluteValue.forall_apply_smul_sub_pow_lt_one_comp_iff)}`forall_apply_smul_sub_pow_lt_one_comp_iff`,
+  {forward (full := AbsoluteValue.mem_inertia_comp_iff)}`mem_inertia_comp_iff`,
+  {forward (full := AbsoluteValue.stabilizerComapHom)}`stabilizerComapHom`, and
+  {forward (full := AbsoluteValue.inertiaComapHom)}`inertiaComapHom`.
+* *Extension from a dense range* $`e : \Omega \to K`:
+  {forward (full := AbsoluteValue.forall_apply_sub_lt_one_iff_of_denseRange)}`forall_apply_sub_lt_one_iff_of_denseRange`,
+  {forward (full := AbsoluteValue.forall_apply_sub_pow_lt_one_iff_of_denseRange)}`forall_apply_sub_pow_lt_one_iff_of_denseRange`,
+  {forward (full := AbsoluteValue.mem_stabilizer_comp_iff_of_denseRange)}`mem_stabilizer_comp_iff_of_denseRange`,
+  and
+  {forward (full := AbsoluteValue.mem_inertia_comp_iff_of_denseRange)}`mem_inertia_comp_iff_of_denseRange`.
 
 ## References
 
-* `https://github.com/lsernau/grh-lean` (`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), `grh/src/Lib/GaloisRep/Main/LocalConditions.lean`.
+* [https://github.com/lsernau/grh-lean][grhlean]
+  ([72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+  Anthropic, PBC), [grh/src/Lib/GaloisRep/Main/LocalConditions.lean][LocalConditions].
+
+[grhlean]: https://github.com/lsernau/grh-lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LocalConditions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/LocalConditions.lean
 -/
 
 public section
@@ -38,8 +53,8 @@ section SurjectiveSemiring
 variable {G G' L L' S : Type*} [Group G] [Group G'] [Semiring L] [Semiring L']
   [MulSemiringAction G L] [MulSemiringAction G' L'] [Semiring S] [PartialOrder S]
 
-/-- Along an equivariant bijective `e : L' →+* L`, `g` stabilizes `w` iff `g'` stabilizes
-`w.comp he_inj`. -/
+/-- Along an equivariant bijective {lean}`e : L' →+* L`, {lean}`g` stabilizes {lean}`w` iff
+{lean}`g'` stabilizes {lean}`w.comp he_inj`. -/
 theorem mem_stabilizer_comp_iff {w : AbsoluteValue L S} {e : L' →+* L}
     (he_inj : Function.Injective e) (he_surj : Function.Surjective e) {g : G} {g' : G'}
     (h : ∀ x, g • e x = e (g' • x)) :
@@ -56,7 +71,7 @@ def stabilizerComapHom (w : AbsoluteValue L S) {φ : G' →* G} {e : L' →+* L}
   (φ.comp (MulAction.stabilizer G' (w.comp he_inj)).subtype).codRestrict _ fun g ↦
     (mem_stabilizer_comp_iff he_inj he_surj (hφ g.val)).2 g.property
 
-/-- Underlying group element of `stabilizerComapHom`. -/
+/-- Underlying group element of {name}`stabilizerComapHom`. -/
 @[simp] theorem stabilizerComapHom_apply (w : AbsoluteValue L S) {φ : G' →* G} {e : L' →+* L}
     (he_inj : Function.Injective e) (he_surj : Function.Surjective e)
     (hφ : ∀ g x, φ g • e x = e (g • x)) (g : MulAction.stabilizer G' (w.comp he_inj)) :
@@ -66,8 +81,8 @@ end SurjectiveSemiring
 section SurjectiveRing
 variable {G G' L L' S : Type*} [Ring L] [Ring L']
 
-/-- Along an equivariant bijective `e : L' →+* L`, `g` satisfies the `q`-Frobenius congruence for
-`w` iff `g'` satisfies it for `w.comp he_inj`. -/
+/-- Along an equivariant bijective {lean}`e : L' →+* L`, {lean}`g` satisfies the {lean}`q`-Frobenius
+congruence for {lean}`w` iff {lean}`g'` satisfies it for {lean}`w.comp he_inj`. -/
 theorem forall_apply_smul_sub_pow_lt_one_comp_iff [SMul G L] [SMul G' L'] [Semiring S]
     [PartialOrder S] {w : AbsoluteValue L S} {e : L' →+* L} (he_inj : Function.Injective e)
     (he_surj : Function.Surjective e) {g : G} {g' : G'} (h : ∀ x, g • e x = e (g' • x)) (q : ℕ) :
@@ -79,7 +94,8 @@ theorem forall_apply_smul_sub_pow_lt_one_comp_iff [SMul G L] [SMul G' L'] [Semir
 variable [Group G] [Group G'] [MulSemiringAction G L] [MulSemiringAction G' L']
   [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
 
-/-- Along equivariant bijective `e : L' →+* L`, `g ∈ w.inertia G` iff `g' ∈ pullback inertia`. -/
+/-- Along equivariant bijective {lean}`e : L' →+* L`, {lean}`g ∈ w.inertia G` iff
+$`g'` lies in the inertia group of the pullback. -/
 theorem mem_inertia_comp_iff {w : AbsoluteValue L S} {e : L' →+* L}
     (he_inj : Function.Injective e) (he_surj : Function.Surjective e) {g : G} {g' : G'}
     (h : ∀ x, g • e x = e (g' • x)) :
@@ -98,7 +114,7 @@ def inertiaComapHom (w : AbsoluteValue L S) {φ : G' →* G} {e : L' →+* L}
   (φ.comp ((w.comp he_inj).inertia G').subtype).codRestrict _ fun g ↦
     (mem_inertia_comp_iff he_inj he_surj (hφ g.val)).2 g.property
 
-/-- Underlying group element of `inertiaComapHom`. -/
+/-- Underlying group element of {name}`inertiaComapHom`. -/
 @[simp] theorem inertiaComapHom_apply (w : AbsoluteValue L S) {φ : G' →* G} {e : L' →+* L}
     (he_inj : Function.Injective e) (he_surj : Function.Surjective e)
     (hφ : ∀ g x, φ g • e x = e (g • x)) (g : (w.comp he_inj).inertia G') :
@@ -106,9 +122,9 @@ def inertiaComapHom (w : AbsoluteValue L S) {φ : G' →* G} {e : L' →+* L}
 end SurjectiveRing
 
 section DenseRange
-/-- When `{y | w y ≤ 1}` is open and `{y | w y < 1}` is closed, the congruence `w (g y - f y) < 1`
-for continuous `g, f : K → K` intertwining `σ : Ω → Ω` along a dense `e : Ω → K` holds on all of
-`K` iff it holds on `Set.range e`. -/
+/-- When {lean}`{y | w y ≤ 1}` is open and {lean}`{y | w y < 1}` is closed, the congruence
+$`w(g(y) - f(y)) < 1` for continuous $`g, f : K \to K` intertwining $`\sigma : \Omega \to \Omega`
+along a dense $`e : \Omega \to K` holds on all of {lean}`K` iff it holds on {lean}`Set.range e`. -/
 theorem forall_apply_sub_lt_one_iff_of_denseRange {Ω K S : Type*} [Ring K]
     [TopologicalSpace K] [ContinuousSub K] [Semiring S] [PartialOrder S]
     {w : AbsoluteValue K S} (hopen : IsOpen {y : K | w y ≤ 1})
@@ -118,8 +134,9 @@ theorem forall_apply_sub_lt_one_iff_of_denseRange {Ω K S : Type*} [Ring K]
   ⟨fun h x hx ↦ hge x ▸ h (e x) hx, fun h y ↦ he.induction_on y
     (isClosed_imp hopen (hclosed.preimage (hg.sub hf))) fun x hx ↦ hge x ▸ h x hx⟩
 
-/-- When `{y | w y ≤ 1}` is open and `{y | w y < 1}` is closed, the `q`-Frobenius congruence for a
-continuous `g : K → K` intertwining `σ : Ω → Ω` extends from a dense `e : Ω → K` to all of `K`. -/
+/-- When {lean}`{y | w y ≤ 1}` is open and {lean}`{y | w y < 1}` is closed, the {lean}`q`-Frobenius
+congruence for a continuous $`g : K \to K` intertwining $`\sigma : \Omega \to \Omega` extends from a
+dense $`e : \Omega \to K` to all of {lean}`K`. -/
 theorem forall_apply_sub_pow_lt_one_iff_of_denseRange {Ω K S : Type*} [Ring K]
     [TopologicalSpace K] [ContinuousSub K] [ContinuousMul K] [Semiring S] [PartialOrder S]
     {w : AbsoluteValue K S} (hopen : IsOpen {y : K | w y ≤ 1})
@@ -128,8 +145,9 @@ theorem forall_apply_sub_pow_lt_one_iff_of_denseRange {Ω K S : Type*} [Ring K]
     (∀ y, w y ≤ 1 → w (g y - y ^ q) < 1) ↔ ∀ x, w (e x) ≤ 1 → w (e (σ x) - e x ^ q) < 1 :=
   forall_apply_sub_lt_one_iff_of_denseRange hopen hclosed he hg (continuous_pow q) hge
 
-/-- Along an injective dense `e : Ω →+* K`, if `w` and `(g • ·)` are continuous and
-`g • e x = e (σ • x)`, then `g ∈ MulAction.stabilizer G w` iff `σ` stabilizes `w.comp he_inj`. -/
+/-- Along an injective dense {lean}`e : Ω →+* K`, if {lean}`w` and $`(g \cdot \cdot)` are continuous
+and $`g \cdot e x = e (\sigma \cdot x)`, then {lean}`g ∈ MulAction.stabilizer G w` iff {lean}`σ`
+stabilizes {lean}`w.comp he_inj`. -/
 theorem mem_stabilizer_comp_iff_of_denseRange {G G' Ω K S : Type*} [Group G] [Group G']
     [Semiring Ω] [Semiring K] [MulSemiringAction G K] [MulSemiringAction G' Ω]
     [TopologicalSpace K] [Semiring S] [PartialOrder S] [TopologicalSpace S] [T2Space S]
@@ -142,9 +160,10 @@ theorem mem_stabilizer_comp_iff_of_denseRange {G G' Ω K S : Type*} [Group G] [G
     fun h y ↦ congrFun (he.equalizer (hw.comp hg) hw (funext fun x ↦ by
       simpa only [Function.comp_apply, AbsoluteValue.comp_apply, hge x] using h x)) y⟩
 
-/-- Along an injective dense `e : Ω →+* K`, if `w` is continuous and nonarchimedean with open
-`{y | w y ≤ 1}` and closed `{y | w y < 1}`, `(g • ·)` is continuous, and `g • e x = e (σ • x)`,
-then `g ∈ w.inertia G` iff `σ ∈ (w.comp he_inj).inertia G'`. -/
+/-- Along an injective dense {lean}`e : Ω →+* K`, if {lean}`w` is continuous and nonarchimedean with
+open {lean}`{y | w y ≤ 1}` and closed {lean}`{y | w y < 1}`, $`(g \cdot \cdot)` is continuous, and
+$`g \cdot e x = e (\sigma \cdot x)`, then {lean}`g ∈ w.inertia G` iff
+{lean}`σ ∈ (w.comp he_inj).inertia G'`. -/
 theorem mem_inertia_comp_iff_of_denseRange {G G' Ω K S : Type*} [Group G] [Group G']
     [Ring Ω] [Ring K] [MulSemiringAction G K] [MulSemiringAction G' Ω]
     [TopologicalSpace K] [ContinuousSub K] [CommRing S] [LinearOrder S]

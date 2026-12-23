@@ -7,25 +7,33 @@ module
 
 public import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative radius of convergence for composed multilinear series
 
-Mathlib's `HasFPowerSeriesWithinAt.comp` and `FormalMultilinearSeries.comp_summable_nnreal`
-establish that the composition of two convergent multilinear series converges on *some* positive
-radius, losing a universal factor from counting compositions of `n`.
+Mathlib's {name}`HasFPowerSeriesWithinAt.comp` and
+{name}`FormalMultilinearSeries.comp_summable_nnreal` establish that the composition of two
+convergent multilinear series converges on _some_ positive radius, losing a universal factor from
+counting compositions of $`n`.
 
-By majorizing the sum over compositions directly through `compChangeOfVariables_sum`, no
-combinatoric loss occurs: whenever `r` lies below the inner radius and the positive-degree majorant
-`∑' k, ‖p (k + 1)‖₊ * r ^ (k + 1)` lies strictly below the outer radius `rg`, the tail majorant
-bounds `HasFPowerSeriesWithinOnBall.nnNorm_sub_le_tsum` and
-`HasFPowerSeriesWithinOnBall.mem_eball_of_tsum_lt` place `f (x + y)` inside the outer convergence
-ball, and adapting the partial-sum convergence argument of `HasFPowerSeriesWithinAt.comp` with
-`FormalMultilinearSeries.comp_summable_nnreal_of_tsum_lt` in place of `comp_summable_nnreal` shows
-that `q.comp p` has radius at least `r` and represents `g ∘ f` on the entire ball of radius `r`.
-For instance, composing `(1 - u)⁻²` on the unit ball with a quadratic perturbation
-`L₁ h + L₂ (h, h)` bounded by `2 ‖h‖ / δ + (‖h‖ / δ)²` preserves the exact ball
-`‖h‖ < (√2 - 1) δ` on which `2 (r / δ) + (r / δ)² < 1`.
+By majorizing the sum over compositions directly through
+{name (full := FormalMultilinearSeries.compChangeOfVariables_sum)}`compChangeOfVariables_sum`, no
+combinatoric loss occurs: whenever $`r` lies below the inner radius and the positive-degree majorant
+$`\sum_{k} \|p(k + 1)\|_{+} \cdot r^{k + 1}` lies strictly below the outer radius $`\mathit{rg}`,
+the tail majorant bounds {forward}`HasFPowerSeriesWithinOnBall.nnNorm_sub_le_tsum` and
+{forward}`HasFPowerSeriesWithinOnBall.mem_eball_of_tsum_lt` place $`f(x + y)` inside the outer
+convergence ball, and adapting the partial-sum convergence argument of
+{name}`HasFPowerSeriesWithinAt.comp` with
+{forward}`FormalMultilinearSeries.comp_summable_nnreal_of_tsum_lt` in place of
+{name (full := FormalMultilinearSeries.comp_summable_nnreal)}`comp_summable_nnreal` shows that
+{name}`FormalMultilinearSeries.comp` of $`q` and $`p` has radius at least $`r` and represents
+$`g \circ f` on the entire ball of radius $`r`. For instance, composing $`(1 - u)^{-2}` on the unit
+ball with a quadratic perturbation $`L_1 h + L_2 (h, h)` bounded by
+$`2 \|h\| / \delta + (\|h\| / \delta)^2` preserves the exact ball $`\|h\| < (\sqrt{2} - 1) \delta`
+on which $`2 (r / \delta) + (r / \delta)^2 < 1`.
 -/
 
 public section
@@ -40,9 +48,10 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
 
 namespace FormalMultilinearSeries
 
-/-- If the positive-degree majorant `S = ∑' k, ‖p (k + 1)‖₊ * r ^ (k + 1)` of `p` at radius `r`
-is summable and strictly smaller than `q.radius`, then the composition blocks
-`‖q.compAlongComposition p c‖₊ * r ^ n` are summable over all compositions `(n, c)`. -/
+/-- If the positive-degree majorant $`S` = {lean}`∑' k, ‖p (k + 1)‖₊ * r ^ (k + 1)` of {lean}`p` at
+radius {lean}`r` is summable and strictly smaller than {lean}`q.radius`, then the composition blocks
+{lean}`fun (n : ℕ) (c : Composition n) ↦ ‖q.compAlongComposition p c‖₊ * r ^ n` are summable over
+all compositions $`(n, c)`. -/
 theorem comp_summable_nnreal_of_tsum_lt (q : FormalMultilinearSeries 𝕜 F G)
     (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0}
     (hp : Summable fun k : ℕ ↦ ‖p (k + 1)‖₊ * r ^ (k + 1))
@@ -91,7 +100,7 @@ theorem comp_summable_nnreal_of_tsum_lt (q : FormalMultilinearSeries 𝕜 F G)
     _ ≤ ∑' m : ℕ, a m * S ^ m :=
         hqS.sum_le_tsum (Finset.Ico 0 K) fun _ _ ↦ zero_le
 
-/-- Quantitative Cauchy majorant bound on the convergence radius of `q.comp p`. -/
+/-- Quantitative Cauchy majorant bound on the convergence radius of {lean}`q.comp p`. -/
 theorem le_comp_radius_of_tsum_lt (q : FormalMultilinearSeries 𝕜 F G)
     (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0}
     (hp : Summable fun k : ℕ ↦ ‖p (k + 1)‖₊ * r ^ (k + 1))
@@ -103,9 +112,10 @@ end FormalMultilinearSeries
 
 open FormalMultilinearSeries
 
-/-- Positive-degree majorant bound for a formal multilinear series within `s`: if `f` has power
-series `p` within `s` on `eball x rf` and `∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is summable, then
-`‖f (x + y) - f x‖₊ ≤ ∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)`. -/
+/-- Positive-degree majorant bound for a formal multilinear series within {lean}`s`: if {lean}`f`
+has power series {lean}`p` within {lean}`s` on {lean}`Metric.eball x rf` and
+{lean}`∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is summable, then
+{lean}`‖f (x + y) - f x‖₊ ≤ ∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)`. -/
 theorem HasFPowerSeriesWithinOnBall.nnNorm_sub_le_tsum
     {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {s : Set E} {x y : E} {rf : ℝ≥0∞}
     (hf : HasFPowerSeriesWithinOnBall f p s x rf)
@@ -119,9 +129,9 @@ theorem HasFPowerSeriesWithinOnBall.nnNorm_sub_le_tsum
     htail.norm_le_of_bounded (NNReal.hasSum_coe.mpr hp.hasSum) fun k ↦ by
       simpa [Finset.prod_const, Finset.card_fin] using (p (k + 1)).le_opNorm fun _ ↦ y
 
-/-- Positive-degree majorant bound for a formal multilinear series on a ball: if `f` has power
-series `p` on `eball x rf` and `∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is summable, then
-`‖f (x + y) - f x‖₊ ≤ ∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)`. -/
+/-- Positive-degree majorant bound for a formal multilinear series on a ball: if {lean}`f` has power
+series {lean}`p` on {lean}`Metric.eball x rf` and {lean}`∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is
+summable, then {lean}`‖f (x + y) - f x‖₊ ≤ ∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)`. -/
 theorem HasFPowerSeriesOnBall.nnNorm_sub_le_tsum
     {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {x y : E} {rf : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p x rf) (hy : y ∈ Metric.eball 0 rf)
@@ -130,9 +140,9 @@ theorem HasFPowerSeriesOnBall.nnNorm_sub_le_tsum
   rw [← hasFPowerSeriesWithinOnBall_univ] at hf
   exact hf.nnNorm_sub_le_tsum (Set.mem_insert_of_mem _ (Set.mem_univ _)) hy hp
 
-/-- If `f` has power series `p` within `s` on `eball x rf` and the positive-degree majorant
-`∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is summable and strictly smaller than `rg`, then `f (x + y)`
-lies in `eball (f x) rg`. -/
+/-- If {lean}`f` has power series {lean}`p` within {lean}`s` on {lean}`Metric.eball x rf` and the
+positive-degree majorant {lean}`∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is summable and strictly
+smaller than {lean}`rg`, then {lean}`f (x + y)` lies in {lean}`Metric.eball (f x) rg`. -/
 theorem HasFPowerSeriesWithinOnBall.mem_eball_of_tsum_lt
     {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {s : Set E} {x y : E} {rf rg : ℝ≥0∞}
     (hf : HasFPowerSeriesWithinOnBall f p s x rf)
@@ -143,9 +153,9 @@ theorem HasFPowerSeriesWithinOnBall.mem_eball_of_tsum_lt
   rw [Metric.mem_eball, eDist_eq_eNorm_sub, eNorm_eq_nnNorm]
   exact (ENNReal.coe_le_coe.2 (hf.nnNorm_sub_le_tsum h'y hy hp)).trans_lt hbound
 
-/-- If `f` has power series `p` on `eball x rf` and the positive-degree majorant
-`∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is summable and strictly smaller than `rg`, then `f (x + y)`
-lies in `eball (f x) rg`. -/
+/-- If {lean}`f` has power series {lean}`p` on {lean}`Metric.eball x rf` and the positive-degree
+majorant {lean}`∑' k, ‖p (k + 1)‖₊ * ‖y‖₊ ^ (k + 1)` is summable and strictly smaller than
+{lean}`rg`, then {lean}`f (x + y)` lies in {lean}`Metric.eball (f x) rg`. -/
 theorem HasFPowerSeriesOnBall.mem_eball_of_tsum_lt
     {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {x y : E} {rf rg : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p x rf) (hy : y ∈ Metric.eball 0 rf)
@@ -155,11 +165,13 @@ theorem HasFPowerSeriesOnBall.mem_eball_of_tsum_lt
   rw [← hasFPowerSeriesWithinOnBall_univ] at hf
   exact hf.mem_eball_of_tsum_lt (Set.mem_insert_of_mem _ (Set.mem_univ _)) hy hp hbound
 
-/-- Quantitative ball version of `HasFPowerSeriesWithinAt.comp`: if `g` has power series `q`
-within `t` on a ball of radius `rg` around `f x`, `f` has power series `p` within `s` on a ball of
-radius `rf` around `x` mapping `s` into `t`, and for every `r' < r` (`0 < r ≤ rf`) the
-positive-degree majorant `∑' k, ‖p (k + 1)‖₊ * r' ^ (k + 1)` is strictly less than `rg`, then
-`g ∘ f` has the composed power series `q.comp p` within `s` on the whole ball of radius `r`. -/
+/-- Quantitative ball version of {name}`HasFPowerSeriesWithinAt.comp`: if {lean}`g` has power series
+{lean}`q` within {lean}`t` on a ball of radius {lean}`rg` around {lean}`f x`, {lean}`f` has power
+series {lean}`p` within {lean}`s` on a ball of radius {lean}`rf` around {lean}`x` mapping {lean}`s`
+into {lean}`t`, and for every $`r' < r` ($`0 < r \le rf`) the positive-degree majorant
+$`\sum_{k} \|p(k + 1)\|_{+} \cdot r'^{k + 1}` is strictly less than {lean}`rg`, then $`g \circ f`
+has the composed power series {lean}`q.comp p` within {lean}`s` on the whole ball of radius
+{lean}`r`. -/
 theorem HasFPowerSeriesWithinOnBall.comp {g : F → G} {f : E → F}
     {q : FormalMultilinearSeries 𝕜 F G} {p : FormalMultilinearSeries 𝕜 E F}
     {x : E} {t : Set F} {s : Set E} {rg rf r : ℝ≥0∞}
@@ -212,11 +224,12 @@ theorem HasFPowerSeriesWithinOnBall.comp {g : F → G} {f : E → F}
     simp only [compAlongComposition_apply, FormalMultilinearSeries.comp, sum_apply]
     exact hasSum_fintype _
 
-/-- Quantitative ball version of `HasFPowerSeriesAt.comp`: if `g` has power series `q` on a ball
-of radius `rg` around `f x`, `f` has power series `p` on a ball of radius `rf` around `x`, and for
-every `r' < r` (`0 < r ≤ rf`) the positive-degree majorant `∑' k, ‖p (k + 1)‖₊ * r' ^ (k + 1)` is
-strictly less than `rg`, then `g ∘ f` has the composed power series `q.comp p` on the ball of
-radius `r` around `x`. -/
+/-- Quantitative ball version of {name}`HasFPowerSeriesAt.comp`: if {lean}`g` has power series
+{lean}`q` on a ball of radius {lean}`rg` around {lean}`f x`, {lean}`f` has power series {lean}`p` on
+a ball of radius {lean}`rf` around {lean}`x`, and for every $`r' < r` ($`0 < r \le rf`) the
+positive-degree majorant $`\sum_{k} \|p(k + 1)\|_{+} \cdot r'^{k + 1}` is strictly less than
+{lean}`rg`, then $`g \circ f` has the composed power series {lean}`q.comp p` on the ball of radius
+{lean}`r` around {lean}`x`. -/
 theorem HasFPowerSeriesOnBall.comp {g : F → G} {f : E → F}
     {q : FormalMultilinearSeries 𝕜 F G} {p : FormalMultilinearSeries 𝕜 E F}
     {x : E} {rg rf r : ℝ≥0∞}

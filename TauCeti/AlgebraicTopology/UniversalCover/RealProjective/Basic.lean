@@ -13,43 +13,51 @@ public import Mathlib.Topology.Category.TopCat.Basic
 
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Topology.Covering.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real projective space as an antipodal quotient
 
-Real projective `n`-space is modelled as the quotient of the unit sphere in
-`EuclideanSpace ℝ (Fin (n + 1))` by the antipodal action.  The acting group is `ℤˣ`, whose two
-elements `1` and `-1` act respectively as the identity and negation.  This file defines the
-quotient, characterizes equality of its representatives, and proves that the quotient map from
-the sphere is a two-sheeted quotient covering map.
+Real projective $`n`-space is modelled as the quotient of the unit sphere in
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` by the antipodal action. The acting group is
+$`\mathbb{Z}^x`, whose two elements $`1` and $`-1` act respectively as the identity and negation.
+This file defines the quotient, characterizes equality of its representatives, and proves that the
+quotient map from the sphere is a two-sheeted quotient covering map.
 
-This quotient cover is an input to the computation of `π₁(RPⁿ)`.  The covering argument uses
-`isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul` from Mathlib's quotient-covering
-API, due to Junyan Xu.  Finiteness of `ℤˣ` supplies proper discontinuity; the only additional
-input is that the antipodal action on the unit sphere is free.  The integer-unit sphere action is
-provided by `TauCeti.Analysis.Normed.Module.Ball.IntUnitsAction`, while nonemptiness and (for
-`1 ≤ n`) connectedness of the covering sphere `Sⁿ` are supplied by
-`TauCeti.instNonemptySphere` and `TauCeti.connectedSpace_euclideanSphere`.
+This quotient cover is an input to the computation of $`\pi_1(\mathbb{RP}^n)`. The covering argument
+uses {name}`isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul` from Mathlib's
+quotient-covering API, due to Junyan Xu. Finiteness of $`\mathbb{Z}^x` supplies proper
+discontinuity; the only additional input is that the antipodal action on the unit sphere is free.
+The integer-unit sphere action is provided by
+{module}`TauCeti.Analysis.Normed.Module.Ball.IntUnitsAction`, while nonemptiness and (for
+$`1 \le n`) connectedness of the covering sphere $`S^n` are supplied by
+{name}`TauCeti.instNonemptySphere` and {name}`TauCeti.connectedSpace_euclideanSphere`.
 
 ## Main declarations
 
-* `TauCeti.RealProjectiveSpace`: real projective `n`-space as an antipodal quotient of `Sⁿ`.
-* `TauCeti.RealProjectiveSpace.instCompactSpace`: real projective space is compact.
-* `TauCeti.RealProjectiveSpace.inductionOn`, `TauCeti.RealProjectiveSpace.lift`, and
-  `TauCeti.RealProjectiveSpace.lift_unique`: elimination principles for the antipodal quotient.
-* `TauCeti.RealProjectiveSpace.mk_eq_mk_iff`: two unit vectors define the same projective point
-  exactly when they are equal or antipodal.
-* `TauCeti.RealProjectiveSpace.isQuotientCoveringMap_mk`: the unit-sphere quotient is a quotient
-  covering map with group `ℤˣ`.
-* `TauCeti.RealProjectiveSpace.isCoveringMap_mk`: the underlying covering-map statement.
-* `TauCeti.RealProjectiveSpace.coverHom`: the antipodal cover as a morphism of `TopCat`, with
-  `TauCeti.RealProjectiveSpace.isCoveringMap_coverHom` and
-  `TauCeti.RealProjectiveSpace.finite_preimage_coverHom`.
-* `TauCeti.RealProjectiveSpace.instUniqueZero`: `RP⁰` has exactly one point.
-* `TauCeti.RealProjectiveSpace.instPathConnectedSpace`: `RPⁿ` is path-connected for every `n`.
-* `TauCeti.RealProjectiveSpace.instT2Space`: `RPⁿ` is Hausdorff.
-* `TauCeti.RealProjectiveSpace.isOpenQuotientMap_mk`: the projection is an open quotient map.
-* `TauCeti.RealProjectiveSpace.continuousAt_lift`: continuity of lifted functions.
+* {forward}`TauCeti.RealProjectiveSpace`: real projective $`n`-space as an antipodal quotient of
+  $`S^n`.
+* {forward}`TauCeti.RealProjectiveSpace.instCompactSpace`: real projective space is compact.
+* {forward}`TauCeti.RealProjectiveSpace.inductionOn`, {forward}`TauCeti.RealProjectiveSpace.lift`,
+  and {forward}`TauCeti.RealProjectiveSpace.lift_unique`: elimination principles for the antipodal
+  quotient.
+* {forward}`TauCeti.RealProjectiveSpace.mk_eq_mk_iff`: two unit vectors define the same projective
+  point exactly when they are equal or antipodal.
+* {forward}`TauCeti.RealProjectiveSpace.isQuotientCoveringMap_mk`: the unit-sphere quotient is a
+  quotient covering map with group $`\mathbb{Z}^x`.
+* {forward}`TauCeti.RealProjectiveSpace.isCoveringMap_mk`: the underlying covering-map statement.
+* {forward}`TauCeti.RealProjectiveSpace.coverHom`: the antipodal cover as a morphism of
+  {name}`TopCat`, with {forward}`TauCeti.RealProjectiveSpace.isCoveringMap_coverHom` and
+  {forward}`TauCeti.RealProjectiveSpace.finite_preimage_coverHom`.
+* {forward}`TauCeti.RealProjectiveSpace.instUniqueZero`: $`\mathbb{RP}^0` has exactly one point.
+* {forward}`TauCeti.RealProjectiveSpace.instPathConnectedSpace`: $`\mathbb{RP}^n` is path-connected
+  for every $`n`.
+* {forward}`TauCeti.RealProjectiveSpace.instT2Space`: $`\mathbb{RP}^n` is Hausdorff.
+* {forward}`TauCeti.RealProjectiveSpace.isOpenQuotientMap_mk`: the projection is an open quotient
+  map.
+* {forward}`TauCeti.RealProjectiveSpace.continuousAt_lift`: continuity of lifted functions.
 -/
 
 public section
@@ -63,8 +71,8 @@ open scoped EuclideanSpace
 
 noncomputable section
 
-/-- Real projective `n`-space, modelled as the orbit quotient of the unit sphere `Sⁿ` under the
-antipodal action of the two-element group `ℤˣ = {1, -1}`. -/
+/-- Real projective {lean}`n`-space, modelled as the orbit quotient of the unit sphere $`S^n` under
+the antipodal action of the two-element group $`\mathbb{Z}^\times = \{1, -1\}`. -/
 @[expose] def RealProjectiveSpace (n : ℕ) : Type _ :=
   Quotient (MulAction.orbitRel ℤˣ
     (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))
@@ -156,7 +164,7 @@ theorem mk_neg (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
   (mk_eq_mk_iff n (-x) x).2 (Or.inr rfl)
 
 /-- The unit sphere modulo the antipodal action is a quotient covering map.  Its fibres are the
-two-element orbits `{x, -x}`. -/
+two-element orbits $`\{x, -x\}`. -/
 theorem isQuotientCoveringMap_mk : IsQuotientCoveringMap (mk n) ℤˣ := by
   convert
     (isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul
@@ -217,8 +225,8 @@ instance instUniqueZero : Unique (RealProjectiveSpace 0) := by
     · left; exact h_ext u v (by rw [hu, hv])⟩
   exact uniqueOfSubsingleton (Nonempty.some inferInstance)
 
-/-- Real projective space is path-connected for every `n`, as a nonempty subsingleton for `n = 0`
-and as the continuous image of the path-connected unit sphere `Sⁿ` for `1 ≤ n`. -/
+/-- Real projective space is path-connected for every {lean}`n`, as a nonempty subsingleton for
+$`n = 0` and as the continuous image of the path-connected unit sphere $`S^n` for $`1 \le n`. -/
 instance instPathConnectedSpace :
     PathConnectedSpace (RealProjectiveSpace n) := by
   rcases n with _ | n
@@ -284,8 +292,8 @@ theorem continuousAt_lift {α : Type*} [TopologicalSpace α]
     ContinuousAt (RealProjectiveSpace.lift n f h) (mk n x) :=
   (isOpenQuotientMap_mk n).continuousAt_comp_iff.1 hf
 
-/-- The antipodal double cover `Sⁿ → RPⁿ`, the quotient map of the unit sphere, as a morphism of
-topological spaces. -/
+/-- The antipodal double cover $`S^n \to \mathbb{RP}^n`, the quotient map of the unit sphere, as a
+morphism of topological spaces. -/
 def coverHom :
     TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) ⟶
       TopCat.of (RealProjectiveSpace n) :=
@@ -296,11 +304,11 @@ theorem coverHom_apply (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     coverHom n x = mk n x :=
   (rfl)
 
-/-- The quotient map `Sⁿ → RPⁿ` is a covering map. -/
+/-- The quotient map $`S^n \to \mathbb{RP}^n` is a covering map. -/
 theorem isCoveringMap_coverHom : IsCoveringMap (coverHom n) :=
   isCoveringMap_mk n
 
-/-- The fibres of the antipodal cover `Sⁿ → RPⁿ`, the antipodal pairs, are finite. -/
+/-- The fibres of the antipodal cover $`S^n \to \mathbb{RP}^n`, the antipodal pairs, are finite. -/
 theorem finite_preimage_coverHom (b : RealProjectiveSpace n) : Finite (coverHom n ⁻¹' {b}) :=
   (isQuotientCoveringMap_mk n).finite_fiber b
 

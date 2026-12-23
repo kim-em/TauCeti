@@ -12,6 +12,9 @@ import TauCeti.Analysis.Analytic.Subfield
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of real analytic functions
@@ -20,60 +23,72 @@ A real analytic function of finitely many real variables extends, near each poin
 holomorphic function of the same number of complex variables. This file constructs that extension
 from a power series.
 
-Let `p n` be a continuous `ℝ`-multilinear map on `ι → ℝ` with values in `ℝ`, where `ι` is finite.
-Expanding each argument in the standard basis, `p n v = ∑ r, (∏ k, v k (r k)) * p n (e_r)`, where
-`r` runs over the maps from the arguments to `ι` and `e_r` is the tuple of basis vectors it
-selects. The same formula with complex `v` defines a continuous `ℂ`-multilinear map on `ι → ℂ`,
-the *complexification* `ContinuousMultilinearMap.complexifyPi`. It agrees with `p n` on real
-arguments, it commutes with complex conjugation because its coefficients `p n (e_r)` are real, and
-its norm is at most `2 ^ n` times that of `p n`, independently of the coordinate dimension.
-Applied to every term of a formal power series, this gives
-`FormalMultilinearSeries.complexifyPi`, whose radius of convergence is at least half the original
-radius.
+Let $`p(n)` be a continuous $`\mathbb{R}`-multilinear map on $`\iota \to \mathbb{R}` with values in
+$`\mathbb{R}`, where $`\iota` is finite. Expanding each argument in the standard basis,
+$`p(n)(v) = \sum_r \left(\prod_k v(k)(r(k))\right) \cdot p(n)(e_r)`, where $`r` runs over the maps
+from the arguments to $`\iota` and $`e_r` is the tuple of basis vectors it selects. The same formula
+with complex $`v` defines a continuous $`\mathbb{C}`-multilinear map on $`\iota \to \mathbb{C}`, the
+_complexification_ {forward}`ContinuousMultilinearMap.complexifyPi`. It agrees with $`p(n)` on real
+arguments, it commutes with complex conjugation because its coefficients $`p n (e_r)` are real, and
+its norm is at most $`2^n` times that of $`p(n)`, independently of the coordinate dimension. Applied
+to every term of a formal power series, this gives {forward}`FormalMultilinearSeries.complexifyPi`,
+whose radius of convergence is at least half the original radius.
 
-Summing the complexified series of a real analytic function `f` at a point `a` gives a function
-`F` that is complex analytic on a ball around `a` (a polydisc, since `ι → ℂ` carries the sup norm),
-agrees with `f` on the real points of that ball, and satisfies `F (conj z) = conj (F z)` for every
-`z`. The same holds coordinatewise for real analytic maps `(ι → ℝ) → (κ → ℝ)`, such as the chart
-maps of a real analytic submanifold. This is the form in which statements about complex analytic
-functions, such as the local behaviour of roots of a polynomial with analytic coefficients, are
-applied to real analytic data.
+Summing the complexified series of a real analytic function $`f` at a point $`a` gives a function
+$`F` that is complex analytic on a ball around $`a` (a polydisc, since $`\iota \to \mathbb{C}`
+carries the sup norm), agrees with $`f` on the real points of that ball, and satisfies
+$`F(\operatorname{conj}(z)) = \operatorname{conj}(F(z))` for every $`z`. The same holds
+coordinatewise for real analytic maps $`(\iota \to \mathbb{R}) \to (\kappa \to \mathbb{R})`, such as
+the chart maps of a real analytic submanifold. This is the form in which statements about complex
+analytic functions, such as the local behaviour of roots of a polynomial with analytic coefficients,
+are applied to real analytic data.
 
 The complexification is determined by the real function: a complex analytic function vanishing at
-the real points near a real point vanishes near it. This is the case `ℝ ⊆ ℂ` of the identity
-theorem across a subfield, `AnalyticAt.eventually_eq_zero_of_eventually_algebraMap`. Consequently
-every complex analytic extension of a real-valued real analytic germ commutes with complex
-conjugation near the point, not only the one constructed here.
+the real points near a real point vanishes near it. This is the case
+$`\mathbb{R} \subseteq \mathbb{C}` of the identity theorem across a subfield,
+{name}`AnalyticAt.eventually_eq_zero_of_eventually_algebraMap`. Consequently every complex analytic
+extension of a real-valued real analytic germ commutes with complex conjugation near the point, not
+only the one constructed here.
 
 ## Main declarations
 
-* `ContinuousMultilinearMap.complexifyPi`: the complexification of a real multilinear form on
-  `ι → ℝ`, with `complexifyPi_apply_ofReal`, `eq_complexifyPi_of_forall_ofReal`,
-  `complexifyPi_apply_star`, `norm_complexifyPi_le` and `norm_complexifyPi_le_two_pow`; it is
-  `ℝ`-linear (`complexifyPi_zero`, `complexifyPi_add`, `complexifyPi_smul`).
-* `FormalMultilinearSeries.complexifyPi`: the termwise complexification of a power series, with
-  `FormalMultilinearSeries.div_le_radius_complexifyPi` and
-  `FormalMultilinearSeries.div_two_le_radius_complexifyPi`.
-* `AnalyticAt.exists_complexification`: a real analytic function has, on a polydisc around the
-  point, a complex analytic extension compatible with conjugation.
-* `AnalyticAt.exists_complexification_pi`: the same for real analytic maps to `κ → ℝ`.
-* `AnalyticAt.exists_complexification_prod`: the same for real analytic functions on
-  `(ι → ℝ) × ℝ`, with values in `ℂ` on `(ι → ℂ) × ℂ`.
-* `AnalyticAt.eventually_eq_zero_of_eventually_real`, `AnalyticAt.eventuallyEq_of_eventually_real`,
-  `AnalyticAt.eventuallyEq_of_eventually_real_prod`:
-  the identity theorem for complex analytic functions on the real points.
-* `AnalyticAt.eventually_comp_eq_id_of_eventually_real`: complex analytic extensions preserve a
-  composition law equal to the identity near a real point.
-* `AnalyticAt.eventually_apply_star`: a complex analytic function that is real at the real points
-  near a real point commutes with conjugation near it.
-* `TauCeti.exists_complexification_family`: germ-level complexification for an indexed family of
-  real analytic functions at a common real point.
-* `TauCeti.eventually_ofReal_re_eq`: conversely, a function commuting with conjugation is real at
-  points fixed by conjugation.
+* {forward}`ContinuousMultilinearMap.complexifyPi`: the complexification of a real multilinear form
+  on $`\iota \to \mathbb{R}`, with
+  {forward (full := ContinuousMultilinearMap.complexifyPi_apply_ofReal)}`complexifyPi_apply_ofReal`,
+  {forward (full := ContinuousMultilinearMap.eq_complexifyPi_of_forall_ofReal)}`eq_complexifyPi_of_forall_ofReal`,
+  {forward (full := ContinuousMultilinearMap.complexifyPi_apply_star)}`complexifyPi_apply_star`,
+  {forward (full := ContinuousMultilinearMap.norm_complexifyPi_le)}`norm_complexifyPi_le` and
+  {forward (full := ContinuousMultilinearMap.norm_complexifyPi_le_two_pow)}`norm_complexifyPi_le_two_pow`;
+  it is $`\mathbb{R}`-linear
+  ({forward (full := ContinuousMultilinearMap.complexifyPi_zero)}`complexifyPi_zero`,
+  {forward (full := ContinuousMultilinearMap.complexifyPi_add)}`complexifyPi_add`,
+  {forward (full := ContinuousMultilinearMap.complexifyPi_smul)}`complexifyPi_smul`).
+* {forward}`FormalMultilinearSeries.complexifyPi`: the termwise complexification of a power series,
+  with {forward}`FormalMultilinearSeries.div_le_radius_complexifyPi` and
+  {forward}`FormalMultilinearSeries.div_two_le_radius_complexifyPi`.
+* {forward}`AnalyticAt.exists_complexification`: a real analytic function has, on a polydisc around
+  the point, a complex analytic extension compatible with conjugation.
+* {forward}`AnalyticAt.exists_complexification_pi`: the same for real analytic maps to
+  $`\kappa \to \mathbb{R}`.
+* {forward}`AnalyticAt.exists_complexification_prod`: the same for real analytic functions on
+  $`(\iota \to \mathbb{R}) \times \mathbb{R}`, with values in $`\mathbb{C}` on
+  $`(\iota \to \mathbb{C}) \times \mathbb{C}`.
+* {forward}`AnalyticAt.eventually_eq_zero_of_eventually_real`,
+  {forward}`AnalyticAt.eventuallyEq_of_eventually_real`,
+  {forward}`AnalyticAt.eventuallyEq_of_eventually_real_prod`: the identity theorem for complex
+  analytic functions on the real points.
+* {forward}`AnalyticAt.eventually_comp_eq_id_of_eventually_real`: complex analytic extensions
+  preserve a composition law equal to the identity near a real point.
+* {forward}`AnalyticAt.eventually_apply_star`: a complex analytic function that is real at the real
+  points near a real point commutes with conjugation near it.
+* {forward}`TauCeti.exists_complexification_family`: germ-level complexification for an indexed
+  family of real analytic functions at a common real point.
+* {forward}`TauCeti.eventually_ofReal_re_eq`: conversely, a function commuting with conjugation is
+  real at points fixed by conjugation.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002.
 -/
 
@@ -87,10 +102,11 @@ namespace ContinuousMultilinearMap
 variable {ν ι : Type*} [Fintype ν] [Fintype ι]
 
 open scoped Classical in
-/-- The complexification of a continuous real multilinear form `f` on `ι → ℝ`, for finite `ι`: the
-complex multilinear form on `ι → ℂ` given by `v ↦ ∑ r, f (e_r) * ∏ k, v k (r k)`, where `r` runs
-over the maps `ν → ι` and `e_r` is the tuple of standard basis vectors `Pi.single (r k) 1`. It
-agrees with `f` on real arguments (`complexifyPi_apply_ofReal`). -/
+/-- The complexification of a continuous real multilinear form {lean}`f` on $`\iota \to \mathbb{R}`,
+for finite {lean}`ι`: the complex multilinear form on $`\iota \to \mathbb{C}` given by
+$`v \mapsto \sum_r f(e_r) \cdot \prod_k v(k)(r(k))`, where $`r` runs over the maps $`\nu \to \iota`
+and $`e_r` is the tuple of standard basis vectors {name}`Pi.single` applied to $`r(k)` and $`1`. It
+agrees with {lean}`f` on real arguments ({forward}`complexifyPi_apply_ofReal`). -/
 noncomputable def complexifyPi (f : ContinuousMultilinearMap ℝ (fun _ : ν ↦ ι → ℝ) ℝ) :
     ContinuousMultilinearMap ℂ (fun _ : ν ↦ ι → ℂ) ℂ :=
   ∑ r : ν → ι, ((f fun k ↦ Pi.single (r k) 1 : ℝ) : ℂ) •
@@ -99,7 +115,7 @@ noncomputable def complexifyPi (f : ContinuousMultilinearMap ℝ (fun _ : ν ↦
 
 variable (f : ContinuousMultilinearMap ℝ (fun _ : ν ↦ ι → ℝ) ℝ)
 
-/-- The complexification of `f` evaluates to `∑ r, f (e_r) * ∏ k, v k (r k)`. -/
+/-- The complexification of {lean}`f` evaluates to $`\sum_r f(e_r) \cdot \prod_k v(k)(r(k))`. -/
 theorem complexifyPi_apply [DecidableEq ν] [DecidableEq ι] (v : ν → ι → ℂ) :
     f.complexifyPi v = ∑ r : ν → ι, ((f fun k ↦ Pi.single (r k) 1 : ℝ) : ℂ) * ∏ k, v k (r k) := by
   simp only [complexifyPi, sum_apply, smul_apply, compContinuousLinearMap_apply,
@@ -120,7 +136,7 @@ theorem complexifyPi_apply_ofReal (v : ν → ι → ℝ) :
   simp [complexifyPi_apply, hv, mul_comm]
 
 /-- The complexification of a real multilinear form is the only complex multilinear form on
-`ι → ℂ` that agrees with it on real arguments. -/
+$`\iota \to \mathbb{C}` that agrees with it on real arguments. -/
 theorem eq_complexifyPi_of_forall_ofReal {g : ContinuousMultilinearMap ℂ (fun _ : ν ↦ ι → ℂ) ℂ}
     (hg : ∀ v : ν → ι → ℝ, g (fun k i ↦ (v k i : ℂ)) = f v) : g = f.complexifyPi := by
   classical
@@ -156,8 +172,8 @@ theorem complexifyPi_add (g : ContinuousMultilinearMap ℝ (fun _ : ν ↦ ι �
 theorem complexifyPi_smul (c : ℝ) : (c • f).complexifyPi = (c : ℂ) • f.complexifyPi :=
   (eq_complexifyPi_of_forall_ofReal _ fun v ↦ by simp).symm
 
-/-- Complexification multiplies the norm of a real multilinear form on `ι → ℝ` by at most
-`(card ι) ^ (card ν)`. -/
+/-- Complexification multiplies the norm of a real multilinear form on $`\iota \to \mathbb{R}` by at
+most $`(\operatorname{card} \iota)^{\operatorname{card} \nu}`. -/
 theorem norm_complexifyPi_le :
     ‖f.complexifyPi‖ ≤ Fintype.card ι ^ Fintype.card ν * ‖f‖ := by
   classical
@@ -174,8 +190,8 @@ theorem norm_complexifyPi_le :
   refine (Finset.sum_le_sum fun r _ ↦ hterm r).trans_eq ?_
   simp [mul_assoc]
 
-/-- Complexification multiplies the norm of a real multilinear form by at most `2 ^ (card ν)`,
-independently of the dimension of its domain. -/
+/-- Complexification multiplies the norm of a real multilinear form by at most
+$`2^{\operatorname{card} \nu}`, independently of the dimension of its domain. -/
 theorem norm_complexifyPi_le_two_pow :
     ‖f.complexifyPi‖ ≤ 2 ^ Fintype.card ν * ‖f‖ := by
   classical
@@ -216,7 +232,8 @@ namespace FormalMultilinearSeries
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The termwise complexification of a real formal power series on `ι → ℝ` with values in `ℝ`. -/
+/-- The termwise complexification of a real formal power series on $`\iota \to \mathbb{R}` with
+values in $`\mathbb{R}`. -/
 noncomputable def complexifyPi (p : FormalMultilinearSeries ℝ (ι → ℝ) ℝ) :
     FormalMultilinearSeries ℂ (ι → ℂ) ℂ :=
   fun n ↦ (p n).complexifyPi
@@ -246,7 +263,7 @@ theorem complexifyPi_smul (c : ℝ) : (c • p).complexifyPi = (c : ℂ) • p.c
   ext1 n
   simp
 
-/-- The complexified series has radius of convergence at least `p.radius / Fintype.card ι`. -/
+/-- The complexified series has radius of convergence at least {lean}`p.radius / Fintype.card ι`. -/
 theorem div_le_radius_complexifyPi :
     p.radius / Fintype.card ι ≤ p.complexifyPi.radius :=
   div_le_radius_of_isBigO (c := Fintype.card ι) <| .of_norm_le fun n ↦ by
@@ -281,7 +298,7 @@ namespace AnalyticAt
 
 variable {ι κ : Type*} [Fintype ι]
 
-/-- **Identity theorem on the real points.** A complex analytic function of finitely many
+/-- *Identity theorem on the real points.* A complex analytic function of finitely many
 variables that vanishes at the real points near a real point vanishes near that point. -/
 theorem eventually_eq_zero_of_eventually_real {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {F : (ι → ℂ) → E} {a : ι → ℝ} (hF : AnalyticAt ℂ F (fun i ↦ (a i : ℂ)))
@@ -313,8 +330,8 @@ private theorem piProdEquivPiOption_star {ι : Type*} (p : (ι → ℂ) × ℂ) 
       star (ContinuousLinearEquiv.piProdEquivPiOption ℂ (M := fun _ : Option ι ↦ ℂ) p) := by
   ext (i | _) <;> simp
 
-/-- Two complex analytic functions on `(ι → ℂ) × ℂ` that agree at the real points near a real
-point `(x₀, t₀)` agree near `(x₀, t₀)`. -/
+/-- Two complex analytic functions on $`(\iota \to \mathbb{C}) \times \mathbb{C}` that agree at the
+real points near a real point $`(x_0, t_0)` agree near $`(x_0, t_0)`. -/
 theorem eventuallyEq_of_eventually_real_prod {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {F G : (ι → ℂ) × ℂ → E} {x₀ : ι → ℝ} {t₀ : ℝ}
     (hF : AnalyticAt ℂ F ((fun i ↦ (x₀ i : ℂ)), (t₀ : ℂ)))
@@ -341,8 +358,8 @@ theorem eventuallyEq_of_eventually_real_prod {E : Type*} [NormedAddCommGroup E] 
     hFG] with p hp
   simpa only [Function.comp_apply, Lℂ.symm_apply_apply] using hp
 
-/-- If real maps have composition `g ∘ f` equal to the identity near a real point, their complex
-analytic extensions compose to the identity near the corresponding complex point. -/
+/-- If real maps have composition $`g \circ f` equal to the identity near a real point, their
+complex analytic extensions compose to the identity near the corresponding complex point. -/
 theorem eventually_comp_eq_id_of_eventually_real [Fintype κ]
     {f : (ι → ℝ) → κ → ℝ} {g : (κ → ℝ) → ι → ℝ} {a : ι → ℝ}
     {F : (ι → ℂ) → κ → ℂ} {G : (κ → ℂ) → ι → ℂ}
@@ -365,10 +382,10 @@ theorem eventually_comp_eq_id_of_eventually_real [Fintype κ]
   filter_upwards [hFr, hf.eventually hGr, hgf] with x hFx hGx hgfx
   simp only [Function.comp_apply, id_eq, hFx, hGx, hgfx]
 
-/-- **Complexification of a real analytic function.** A function of finitely many real variables
-that is analytic at `a` extends to a function `F` of as many complex variables that is complex
-analytic on a ball (a polydisc) around `a`, agrees with `f` at the real points of that ball, and
-commutes with complex conjugation. -/
+/-- *Complexification of a real analytic function.* A function of finitely many real variables that
+is analytic at {lean}`a` extends to a function $`F` of as many complex variables that is complex
+analytic on a ball (a polydisc) around {lean}`a`, agrees with {lean}`f` at the real points of that
+ball, and commutes with complex conjugation. -/
 theorem exists_complexification {f : (ι → ℝ) → ℝ} {a : ι → ℝ} (hf : AnalyticAt ℝ f a) :
     ∃ r > (0 : ℝ), ∃ F : (ι → ℂ) → ℂ, AnalyticOnNhd ℂ F (ball (fun i ↦ (a i : ℂ)) r) ∧
       (∀ x ∈ ball a r, F (fun i ↦ (x i : ℂ)) = f x) ∧ ∀ z, F (star z) = star (F z) := by
@@ -394,10 +411,11 @@ theorem exists_complexification {f : (ι → ℝ) → ℝ} {a : ι → ℝ} (hf 
     beta_reduce
     rw [hsub, p.complexifyPi_sum_star]
 
-/-- **Complexification of a real analytic map.** A map from `ι → ℝ` to `κ → ℝ`, with `ι` and `κ`
-finite, that is analytic at `a` extends to a map `F : (ι → ℂ) → (κ → ℂ)` that is complex analytic
-on a ball (a polydisc) around `a`, agrees with `f` at the real points of that ball, and commutes
-with complex conjugation. -/
+/-- *Complexification of a real analytic map.* A map from $`\iota \to \mathbb{R}` to
+$`\kappa \to \mathbb{R}`, with {lean}`ι` and {lean}`κ` finite, that is analytic at {lean}`a` extends
+to a map $`F : (\iota \to \mathbb{C}) \to (\kappa \to \mathbb{C})` that is complex analytic on a
+ball (a polydisc) around {lean}`a`, agrees with {lean}`f` at the real points of that ball, and
+commutes with complex conjugation. -/
 theorem exists_complexification_pi [Fintype κ] {f : (ι → ℝ) → κ → ℝ} {a : ι → ℝ}
     (hf : AnalyticAt ℝ f a) :
     ∃ r > (0 : ℝ), ∃ F : (ι → ℂ) → κ → ℂ, AnalyticOnNhd ℂ F (ball (fun i ↦ (a i : ℂ)) r) ∧
@@ -413,11 +431,11 @@ theorem exists_complexification_pi [Fintype κ] {f : (ι → ℝ) → κ → ℝ
   · exact hfF k x (ball_subset_ball (hρr k).2.le hx)
   · exact hFstar k z
 
-/-- **Complexification of a real analytic function on a product.** A real analytic function of
-`(x, t) ∈ (ι → ℝ) × ℝ`, with `ι` finite, extends near a real point to a complex analytic function
-of `(ι → ℂ) × ℂ` that commutes with complex conjugation. This is
-`AnalyticAt.exists_complexification` in the coordinates `Option ι`, the coordinate `none` being the
-last variable. -/
+/-- *Complexification of a real analytic function on a product.* A real analytic function of
+$`(x, t) \in (\iota \to \mathbb{R}) \times \mathbb{R}`, with {lean}`ι` finite, extends near a real
+point to a complex analytic function of $`(\iota \to \mathbb{C}) \times \mathbb{C}` that commutes
+with complex conjugation. This is {name}`AnalyticAt.exists_complexification` in the coordinates
+{lean}`Option ι`, the coordinate {name}`none` being the last variable. -/
 theorem exists_complexification_prod {f : (ι → ℝ) × ℝ → ℝ} {x₀ : ι → ℝ} {t₀ : ℝ}
     (hf : AnalyticAt ℝ f (x₀, t₀)) :
     ∃ F : (ι → ℂ) × ℂ → ℂ, AnalyticAt ℂ F ((fun i ↦ (x₀ i : ℂ)), (t₀ : ℂ)) ∧
@@ -436,9 +454,9 @@ theorem exists_complexification_prod {f : (ι → ℝ) × ℝ → ℝ} {x₀ : �
   rw [Function.comp_apply, piProdEquivPiOption_ofReal, hGf _ hp, Function.comp_apply,
     L.symm_apply_apply]
 
-/-- **Conjugation compatibility of complexifications.** A complex analytic function of finitely
-many variables that takes real values at the real points near a real point `a` commutes with
-complex conjugation near `a`. -/
+/-- *Conjugation compatibility of complexifications.* A complex analytic function of finitely
+many variables that takes real values at the real points near a real point {lean}`a` commutes with
+complex conjugation near {lean}`a`. -/
 theorem eventually_apply_star {F : (ι → ℂ) → ℂ} {a : ι → ℝ}
     (hF : AnalyticAt ℂ F (fun i ↦ (a i : ℂ))) (hreal : ∀ᶠ x in 𝓝 a, (F fun i ↦ (x i : ℂ)).im = 0) :
     ∀ᶠ z in 𝓝 (fun i ↦ (a i : ℂ)), F (star z) = star (F z) := by
@@ -464,9 +482,9 @@ end AnalyticAt
 
 namespace TauCeti
 
-/-- Complexifies an indexed family of real analytic functions at `a : ι → ℝ`, returning
-holomorphic germs at `fun j ↦ (a j : ℂ)` that agree with the original functions near `a` and
-commute with complex conjugation. -/
+/-- Complexifies an indexed family of real analytic functions at $`a : \iota \to \mathbb{R}`,
+returning holomorphic germs at {lean}`fun j ↦ (a j : ℂ)` that agree with the original functions near
+{lean}`a` and commute with complex conjugation. -/
 theorem exists_complexification_family {ι κ : Type*} [Fintype ι] {a : ι → ℝ}
     {f : κ → (ι → ℝ) → ℝ} (hf : ∀ k, AnalyticAt ℝ (f k) a) :
     ∃ F : κ → (ι → ℂ) → ℂ,
@@ -477,8 +495,9 @@ theorem exists_complexification_family {ι κ : Type*} [Fintype ι] {a : ι → 
   exact ⟨F, fun k ↦ hF k _ (Metric.mem_ball_self (hρ k)),
     fun k ↦ Filter.mem_of_superset (Metric.ball_mem_nhds a (hρ k)) (hFf k), hFstar⟩
 
-/-- A complex-valued function commuting with conjugation is real at the points `φ x` near `x₀`,
-when the values of `φ` are fixed by conjugation and `φ` is continuous at `x₀`. -/
+/-- A complex-valued function commuting with conjugation is real at the points $`\varphi x` near
+{lean}`x₀`, when the values of {lean}`φ` are fixed by conjugation and {lean}`φ` is continuous at
+{lean}`x₀`. -/
 theorem eventually_ofReal_re_eq {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Star Y]
     {φ : X → Y} {x₀ : X} (hφ : ContinuousAt φ x₀) (hφs : ∀ x, star (φ x) = φ x) {F : Y → ℂ}
     (h : ∀ᶠ y in 𝓝 (φ x₀), F (star y) = star (F y)) :

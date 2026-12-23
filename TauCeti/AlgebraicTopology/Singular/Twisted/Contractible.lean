@@ -11,45 +11,50 @@ public import TauCeti.AlgebraicTopology.Singular.DiskSphere
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Relative
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology with local coefficients of a pair with contractible ambient space
 
-Let `(X, A)` be a pair whose ambient space `X` is contractible. Every local coefficient system `L`
-on `X` is then constant: a contraction `H` of `X` onto a point `x` identifies `L` with the
-constant system at its fibre `L x` (`TauCeti.LocalCoefficientSystem.isoConstantOfHomotopy`). So
-relative homology with coefficients in `L` is ordinary relative singular homology with coefficients
-in `L x` (`TopPair.twistedHomologyIsoOfHomotopy`).
+Let $`(X, A)` be a pair whose ambient space $`X` is contractible. Every local coefficient system
+$`L` on $`X` is then constant: a contraction $`H` of $`X` onto a point $`x` identifies $`L` with the
+constant system at its fibre $`L(x)` ({name}`TauCeti.LocalCoefficientSystem.isoConstantOfHomotopy`).
+So relative homology with coefficients in $`L` is ordinary relative singular homology with
+coefficients in $`L(x)` ({forward}`TopPair.twistedHomologyIsoOfHomotopy`).
 
-For the disk pair `(Dⁿ, Sⁿ⁻¹)` this carries over the vanishing outside degree `n`:
-`Hₖ(Dⁿ, Sⁿ⁻¹; L) = 0` for `k ≠ n` (`TopPair.isZero_twistedHomology_diskBoundaryPair_of_ne`). This is
-the disk computation behind cellular homology with local coefficients, where the characteristic
-maps of the `n`-cells of a CW complex identify the relative homology of consecutive skeleta with
-that of a disjoint union of disk pairs.
+For the disk pair $`(D^n, S^{n-1})` this carries over the vanishing outside degree $`n`:
+$`H_k(D^n, S^{n-1}; L) = 0` for $`k \ne n`
+({forward}`TopPair.isZero_twistedHomology_diskBoundaryPair_of_ne`). This is the disk computation
+behind cellular homology with local coefficients, where the characteristic maps of the $`n`-cells of
+a CW complex identify the relative homology of consecutive skeleta with that of a disjoint union of
+disk pairs.
 
 ## Main results
 
-* `TopPair.twistedHomologyIsoOfHomotopy`: `Hₖ(X, A; L) ≅ Hₖ(X, A; L x)` for a contraction of `X`
-  onto `x`.
-* `TopPair.isZero_twistedHomology_diskBoundaryPair_of_ne`: `Hₖ(Dⁿ, Sⁿ⁻¹; L) = 0` for `k ≠ n`.
-* `TauCeti.twistedHomologyDiskBoundaryPairIso`: `Hₙ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)`, by transport along the
-  straight-line contraction `TauCeti.diskContraction` onto the centre.
-* `TopPair.twistedHomologyIsoOfHomotopy_hom_naturality`: the identification
-  `Hₖ(X, A; L) ≅ Hₖ(X, A; L x)` is natural in the local system.
-* `TauCeti.twistedHomologyDiskBoundaryPairIso_hom_naturality`,
-  `TauCeti.twistedHomologyDiskBoundaryPairIso_inv_naturality`: the identification
-  `Hₙ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)` is natural in the local system, carrying the map induced by a morphism
-  `η` of local systems to the component of `η` at the centre; elementwise, this is
-  `TauCeti.twistedHomologyCoefficientMap_twistedHomologyDiskBoundaryPairIso_inv_apply`.
-* `TauCeti.twistedHomologyDiskBoundaryPairIso_constantFunctor_hom`: on a constant system it is the
-  comparison with ordinary relative homology followed by
-  `TauCeti.singularHomologyDiskBoundaryPairIso`.
-* `TauCeti.twistedHomologyDiskBoundaryPairIso_zero_inv`: in dimension zero, its inverse sends a
-  coefficient over the point `D⁰` to its class in zeroth homology.
+* {forward}`TopPair.twistedHomologyIsoOfHomotopy`: $`H_k(X, A; L) \cong H_k(X, A; L(x))` for a
+  contraction of $`X` onto $`x`.
+* {forward}`TopPair.isZero_twistedHomology_diskBoundaryPair_of_ne`: $`H_k(D^n, S^{n-1}; L) = 0` for
+  $`k \ne n`.
+* {forward}`TauCeti.twistedHomologyDiskBoundaryPairIso`: $`H_n(D^n, S^{n-1}; L) \cong L(0)`, by
+  transport along the straight-line contraction {name}`TauCeti.diskContraction` onto the centre.
+* {forward}`TopPair.twistedHomologyIsoOfHomotopy_hom_naturality`: the identification
+  $`H_k(X, A; L) \cong H_k(X, A; L(x))` is natural in the local system.
+* {forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_hom_naturality`,
+  {forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_inv_naturality`: the identification
+  $`H_n(D^n, S^{n-1}; L) \cong L(0)` is natural in the local system, carrying the map induced by a
+  morphism $`\eta` of local systems to the component of $`\eta` at the centre; elementwise, this is
+  {forward}`TauCeti.twistedHomologyCoefficientMap_twistedHomologyDiskBoundaryPairIso_inv_apply`.
+* {forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_constantFunctor_hom`: on a constant system it
+  is the comparison with ordinary relative homology followed by
+  {name}`TauCeti.singularHomologyDiskBoundaryPairIso`.
+* {forward}`TauCeti.twistedHomologyDiskBoundaryPairIso_zero_inv`: in dimension zero, its inverse
+  sends a coefficient over the point $`D^0` to its class in zeroth homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Corollary 2.24, and Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Corollary 2.24, and Section 3.H.
 -/
 
 public section
@@ -64,11 +69,11 @@ namespace TopPair
 
 variable {R : Type u} [Ring R]
 
-/-- **Relative homology with local coefficients of a pair with contractible ambient space**: a
-homotopy `H` from the identity of the ambient space `X` to the constant map at `x` identifies
-`Hₖ(X, A; L)` with the ordinary relative singular homology `Hₖ(X, A; L x)`, through the
-identification of `L` with the constant system at `L x` by transport along the paths traced by
-`H`. -/
+/-- *Relative homology with local coefficients of a pair with contractible ambient space*: a
+homotopy {lean}`H` from the identity of the ambient space $`X` to the constant map at {lean}`x`
+identifies $`H_k(X, A; L)` with the ordinary relative singular homology $`H_k(X, A; L(x))`, through
+the identification of {lean}`L` with the constant system at $`L(x)` by transport along the paths
+traced by {lean}`H`. -/
 def twistedHomologyIsoOfHomotopy (P : TopPair.{v}) {x : P.fst}
     (H : (ContinuousMap.id P.fst).Homotopy (ContinuousMap.const P.fst x))
     (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) (k : ℕ) :
@@ -76,9 +81,9 @@ def twistedHomologyIsoOfHomotopy (P : TopPair.{v}) {x : P.fst}
   asIso (P.twistedHomologyCoefficientMap (isoConstantOfHomotopy H L).hom k) ≪≫
     P.twistedHomologyConstantIso _ k
 
-/-- `TopPair.twistedHomologyIsoOfHomotopy` is the change of coefficients along the identification
-of `L` with a constant system, followed by the comparison of relative twisted homology with
-constant coefficients and ordinary relative singular homology. -/
+/-- {name}`TopPair.twistedHomologyIsoOfHomotopy` is the change of coefficients along the
+identification of {lean}`L` with a constant system, followed by the comparison of relative twisted
+homology with constant coefficients and ordinary relative singular homology. -/
 lemma twistedHomologyIsoOfHomotopy_hom (P : TopPair.{v}) {x : P.fst}
     (H : (ContinuousMap.id P.fst).Homotopy (ContinuousMap.const P.fst x))
     (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) (k : ℕ) :
@@ -87,9 +92,9 @@ lemma twistedHomologyIsoOfHomotopy_hom (P : TopPair.{v}) {x : P.fst}
         (P.twistedHomologyConstantIso _ k).hom :=
   (rfl)
 
-/-- The inverse of `TopPair.twistedHomologyIsoOfHomotopy` is the comparison of ordinary relative
-singular homology with relative twisted homology with constant coefficients, followed by the
-change of coefficients from the constant system back to `L`. -/
+/-- The inverse of {name}`TopPair.twistedHomologyIsoOfHomotopy` is the comparison of ordinary
+relative singular homology with relative twisted homology with constant coefficients, followed by
+the change of coefficients from the constant system back to {lean}`L`. -/
 lemma twistedHomologyIsoOfHomotopy_inv (P : TopPair.{v}) {x : P.fst}
     (H : (ContinuousMap.id P.fst).Homotopy (ContinuousMap.const P.fst x))
     (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) (k : ℕ) :
@@ -100,11 +105,12 @@ lemma twistedHomologyIsoOfHomotopy_inv (P : TopPair.{v}) {x : P.fst}
   rw [twistedHomologyIsoOfHomotopy_hom, Category.assoc, Iso.hom_inv_id_assoc,
     twistedHomologyCoefficientMap_hom_inv_id]
 
-/-- **The identification of the relative homology of a pair with contractible ambient space is
-natural in the local system.** For a null-homotopy `H` of the identity of the ambient space onto
-`x`, the identifications `Hₖ(X, A; L) ≅ Hₖ(X, A; L x)` of `TopPair.twistedHomologyIsoOfHomotopy`
-carry the map induced by a morphism `η : L ⟶ L'` of local coefficient systems to the change of
-coefficients along its component `η x`. -/
+/-- *The identification of the relative homology of a pair with contractible ambient space is
+natural in the local system.* For a null-homotopy {lean}`H` of the identity of the ambient space
+onto {lean}`x`, the identifications $`H_k(X, A; L) \cong H_k(X, A; L(x))` of
+{name}`TopPair.twistedHomologyIsoOfHomotopy` carry the map induced by a morphism
+$`\eta : L \longrightarrow L'` of local coefficient systems to the change of coefficients along its
+component $`\eta x`. -/
 @[reassoc]
 theorem twistedHomologyIsoOfHomotopy_hom_naturality (P : TopPair.{v}) {x : P.fst}
     (H : (ContinuousMap.id P.fst).Homotopy (ContinuousMap.const P.fst x))
@@ -117,8 +123,9 @@ theorem twistedHomologyIsoOfHomotopy_hom_naturality (P : TopPair.{v}) {x : P.fst
     twistedHomologyCoefficientMap_comp_assoc, twistedHomologyConstantIso_hom_naturality,
     singularHomologyCoefficientMap_def, Category.assoc]
 
-/-- **The relative homology of a disk with local coefficients vanishes outside its dimension**:
-`Hₖ(Dⁿ, Sⁿ⁻¹; L) = 0` for `k ≠ n` and every local coefficient system `L` on `Dⁿ`. -/
+/-- *The relative homology of a disk with local coefficients vanishes outside its dimension*:
+$`H_k(D^n, S^{n-1}; L) = 0` for $`k \ne n` and every local coefficient system {lean}`L` on $`D^n`.
+-/
 theorem isZero_twistedHomology_diskBoundaryPair_of_ne {n k : ℕ} (hk : k ≠ n)
     (L : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} n).fst) :
     IsZero ((diskBoundaryPair.{v} n).twistedHomology L k) := by
@@ -132,19 +139,19 @@ namespace TauCeti
 
 variable {R : Type u} [Ring R]
 
-/-- **The relative homology of the disk with local coefficients in its dimension** is the fibre of
-the system over the centre: `Hₙ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)`. It is the identification of `L` with the
-constant system `L(0)` by transport along the straight-line contraction onto the centre, followed
-by `TauCeti.singularHomologyDiskBoundaryPairIso`. -/
+/-- *The relative homology of the disk with local coefficients in its dimension* is the fibre of the
+system over the centre: $`H_n(D^n, S^{n-1}; L) \cong L(0)`. It is the identification of {lean}`L`
+with the constant system $`L(0)` by transport along the straight-line contraction onto the centre,
+followed by {name}`TauCeti.singularHomologyDiskBoundaryPairIso`. -/
 def twistedHomologyDiskBoundaryPairIso (n : ℕ)
     (L : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} n).fst) :
     (diskBoundaryPair.{v} n).twistedHomology L n ≅ L.obj (FundamentalGroupoid.mk (diskCenter n)) :=
   (diskBoundaryPair.{v} n).twistedHomologyIsoOfHomotopy (diskContraction n) L n ≪≫
     singularHomologyDiskBoundaryPairIso _ n
 
-/-- `TauCeti.twistedHomologyDiskBoundaryPairIso` is the identification of the coefficients with a
-constant system along the straight-line contraction `TauCeti.diskContraction`, followed by the
-computation of the relative homology of the disk with constant coefficients. -/
+/-- {name}`TauCeti.twistedHomologyDiskBoundaryPairIso` is the identification of the coefficients
+with a constant system along the straight-line contraction {name}`TauCeti.diskContraction`, followed
+by the computation of the relative homology of the disk with constant coefficients. -/
 lemma twistedHomologyDiskBoundaryPairIso_hom (n : ℕ)
     (L : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} n).fst) :
     (twistedHomologyDiskBoundaryPairIso n L).hom =
@@ -153,9 +160,9 @@ lemma twistedHomologyDiskBoundaryPairIso_hom (n : ℕ)
           (L.obj (FundamentalGroupoid.mk (diskCenter n))) n).hom :=
   (rfl)
 
-/-- The inverse of `TauCeti.twistedHomologyDiskBoundaryPairIso` is the inverse computation of the
-relative homology of the disk with constant coefficients, followed by the inverse identification of
-the coefficients with a constant system along `TauCeti.diskContraction`. -/
+/-- The inverse of {name}`TauCeti.twistedHomologyDiskBoundaryPairIso` is the inverse computation of
+the relative homology of the disk with constant coefficients, followed by the inverse identification
+of the coefficients with a constant system along {name}`TauCeti.diskContraction`. -/
 lemma twistedHomologyDiskBoundaryPairIso_inv (n : ℕ)
     (L : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} n).fst) :
     (twistedHomologyDiskBoundaryPairIso n L).inv =
@@ -164,10 +171,11 @@ lemma twistedHomologyDiskBoundaryPairIso_inv (n : ℕ)
         ((diskBoundaryPair.{v} n).twistedHomologyIsoOfHomotopy (diskContraction n) L n).inv :=
   (rfl)
 
-/-- **The identification of the relative homology of a disk with local coefficients is natural in
-the local system.** The identifications `Hₙ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)` of
-`TauCeti.twistedHomologyDiskBoundaryPairIso` carry the map induced by a morphism `η : L ⟶ L'` of
-local coefficient systems on the disk to the component of `η` at the centre. -/
+/-- *The identification of the relative homology of a disk with local coefficients is natural in the
+local system.* The identifications $`H_n(D^n, S^{n-1}; L) \cong L(0)` of
+{name}`TauCeti.twistedHomologyDiskBoundaryPairIso` carry the map induced by a morphism
+$`\eta : L \longrightarrow L'` of local coefficient systems on the disk to the component of
+{lean}`η` at the centre. -/
 @[reassoc]
 theorem twistedHomologyDiskBoundaryPairIso_hom_naturality (n : ℕ)
     {L L' : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} n).fst} (η : L ⟶ L') :
@@ -180,9 +188,9 @@ theorem twistedHomologyDiskBoundaryPairIso_hom_naturality (n : ℕ)
     (diskContraction n) η n _).trans ?_
   rw [singularHomologyDiskBoundaryPairIso_hom_coefficient_naturality, Category.assoc]
 
-/-- The inverse form of `TauCeti.twistedHomologyDiskBoundaryPairIso_hom_naturality`: a coefficient
-over the centre is carried by the component of `η` at the centre to the coefficient whose class is
-the image under `η` of its class. -/
+/-- The inverse form of {name}`TauCeti.twistedHomologyDiskBoundaryPairIso_hom_naturality`: a
+coefficient over the centre is carried by the component of {lean}`η` at the centre to the
+coefficient whose class is the image under {lean}`η` of its class. -/
 @[reassoc]
 theorem twistedHomologyDiskBoundaryPairIso_inv_naturality (n : ℕ)
     {L L' : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} n).fst} (η : L ⟶ L') :
@@ -192,9 +200,10 @@ theorem twistedHomologyDiskBoundaryPairIso_inv_naturality (n : ℕ)
   rw [Iso.comp_inv_eq, Category.assoc, twistedHomologyDiskBoundaryPairIso_hom_naturality,
     Iso.inv_hom_id_assoc]
 
-/-- The elementwise form of `TauCeti.twistedHomologyDiskBoundaryPairIso_inv_naturality`: the change
-of coefficients along `η` of the class that `TauCeti.twistedHomologyDiskBoundaryPairIso` attaches to
-a coefficient `x` over the centre is the class it attaches to the component of `η` at `x`. -/
+/-- The elementwise form of {name}`TauCeti.twistedHomologyDiskBoundaryPairIso_inv_naturality`: the
+change of coefficients along {lean}`η` of the class that
+{name}`TauCeti.twistedHomologyDiskBoundaryPairIso` attaches to a coefficient {lean}`x` over the
+centre is the class it attaches to the component of {lean}`η` at {lean}`x`. -/
 theorem twistedHomologyCoefficientMap_twistedHomologyDiskBoundaryPairIso_inv_apply (n : ℕ)
     {L L' : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} n).fst} (η : L ⟶ L')
     (x : L.obj (FundamentalGroupoid.mk (diskCenter n))) :
@@ -205,9 +214,9 @@ theorem twistedHomologyCoefficientMap_twistedHomologyDiskBoundaryPairIso_inv_app
   simp only [ConcreteCategory.comp_apply] at h
   exact h.symm
 
-/-- On a constant system, the identification `Hₙ(Dⁿ, Sⁿ⁻¹; M) ≅ M` of
-`TauCeti.twistedHomologyDiskBoundaryPairIso` is the comparison with ordinary relative homology
-followed by `TauCeti.singularHomologyDiskBoundaryPairIso`. -/
+/-- On a constant system, the identification $`H_n(D^n, S^{n-1}; M) \cong M` of
+{name}`TauCeti.twistedHomologyDiskBoundaryPairIso` is the comparison with ordinary relative homology
+followed by {name}`TauCeti.singularHomologyDiskBoundaryPairIso`. -/
 theorem twistedHomologyDiskBoundaryPairIso_constantFunctor_hom (n : ℕ) (M : ModuleCat.{max v w} R) :
     (twistedHomologyDiskBoundaryPairIso n
         ((constantFunctor (diskBoundaryPair.{v} n).fst).obj M)).hom =
@@ -221,7 +230,7 @@ theorem twistedHomologyDiskBoundaryPairIso_constantFunctor_hom (n : ℕ) (M : Mo
     η n) (isoConstantOfHomotopy_constantFunctor_hom (diskContraction n) M)).trans
       (TopPair.twistedHomologyCoefficientMap_id _ _ n))).trans (Category.id_comp _)
 
-/-- The inverse form of `TauCeti.twistedHomologyDiskBoundaryPairIso_constantFunctor_hom`. -/
+/-- The inverse form of {name}`TauCeti.twistedHomologyDiskBoundaryPairIso_constantFunctor_hom`. -/
 theorem twistedHomologyDiskBoundaryPairIso_constantFunctor_inv (n : ℕ) (M : ModuleCat.{max v w} R) :
     (twistedHomologyDiskBoundaryPairIso n
         ((constantFunctor (diskBoundaryPair.{v} n).fst).obj M)).inv =
@@ -234,10 +243,10 @@ theorem twistedHomologyDiskBoundaryPairIso_constantFunctor_inv (n : ℕ) (M : Mo
     η n) (isoConstantOfHomotopy_constantFunctor_inv (diskContraction n) M)).trans
       (TopPair.twistedHomologyCoefficientMap_id _ _ n))).trans (Category.comp_id _)
 
-/-- **The relative homology of the point with local coefficients.** In dimension zero, the inverse
-of the identification `H₀(D⁰, ∅; L) ≅ L(0)` of `TauCeti.twistedHomologyDiskBoundaryPairIso` sends
-a coefficient over the point `D⁰` to its class in `H₀(D⁰; L)`, read in the relative homology of the
-pair `(D⁰, ∅)`. -/
+/-- *The relative homology of the point with local coefficients.* In dimension zero, the inverse of
+the identification $`H_0(D^0, \emptyset; L) \cong L(0)` of
+{name}`TauCeti.twistedHomologyDiskBoundaryPairIso` sends a coefficient over the point $`D^0` to its
+class in $`H_0(D^0; L)`, read in the relative homology of the pair $`(D^0, \emptyset)`. -/
 theorem twistedHomologyDiskBoundaryPairIso_zero_inv
     (L : LocalCoefficientSystem.{u, v, max v w} R (diskBoundaryPair.{v} 0).fst) :
     (twistedHomologyDiskBoundaryPairIso 0 L).inv =

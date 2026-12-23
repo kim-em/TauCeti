@@ -12,29 +12,35 @@ import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive local generator at infinity
 
-The standard punctured neighborhood of infinity is `D∞* = {z | 2 < ‖z‖}`. Its coordinate
-`w = 1/z` identifies it with the punctured disc of radius `1/2`, so it is path connected
-(`isPathConnected_puncturedNeighborhoodInf`). Taking the direction of `w` and then the degree of a
-circle loop identifies its fundamental group with `ℤ`.
+The standard punctured neighborhood of infinity is $`D_\infty^* = \{z \mid 2 < \|z\|\}`. Its
+coordinate $`w = 1/z` identifies it with the punctured disc of radius $`1/2`, so it is path
+connected
+({forward (full := TauCeti.ThricePuncturedSphere.isPathConnected_puncturedNeighborhoodInf)}`isPathConnected_puncturedNeighborhoodInf`).
+Taking the direction of $`w` and then the degree of a circle loop identifies its fundamental group
+with $`\mathbb{Z}`.
 
-The clockwise large-circle loop `δ.symm`, restricted to `D∞*`, has degree `+1` in this
-coordinate. It therefore generates the local fundamental group. Under inclusion into the
-thrice-punctured sphere and transport to the global basepoint along `αPlus.symm`, it is exactly
-`periphInf`. Transport along any other path has the same conjugacy class. This identifies the
-local monodromy used to fill a cover at infinity with the third permutation of its triple,
-including its orientation.
+The clockwise large-circle loop {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`δ.symm`,
+restricted to $`D_\infty^*`, has degree $`+1` in this coordinate. It therefore generates the local
+fundamental group. Under inclusion into the thrice-punctured sphere and transport to the global
+basepoint along {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`αPlus.symm`, it is exactly
+{forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periphInf`. Transport along any other path has
+the same conjugacy class. This identifies the local monodromy used to fill a cover at infinity with
+the third permutation of its triple, including its orientation.
 
-The computation reuses `StarConvex.fundamentalGroup_map_directionFrom_bijective`,
-`Circle.fundamentalGroupMulEquiv_fromPath`, and the large-circle identity
-`periphInf_eq_fromPath`.
+The computation reuses {name}`StarConvex.fundamentalGroup_map_directionFrom_bijective`,
+{name}`Circle.fundamentalGroupMulEquiv_fromPath`, and the large-circle identity
+{name (full := TauCeti.ThricePuncturedSphere.periphInf_eq_fromPath)}`periphInf_eq_fromPath`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 1.7 and Proposition 1.18.
+* A. Hatcher, _Algebraic Topology_, Theorem 1.7 and Proposition 1.18.
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, pp. 125–126, for the peripheral loops around the three punctures.
 -/
@@ -57,13 +63,13 @@ private def infBallHomeomorph : puncturedNeighborhoodInf ≃ₜ
         mem_singleton_iff, norm_pos_iff]
       tauto))
 
-/-- The direction of the local coordinate `w = 1/z` at infinity. -/
+/-- The direction of the local coordinate $`w = 1/z` at infinity. -/
 def directionAtInf : C(puncturedNeighborhoodInf, Circle) :=
   ((0 : ℂ).directionFrom (ball 0 (1 / 2))).comp
     (⟨infBallHomeomorph, infBallHomeomorph.continuous⟩ :
       C(puncturedNeighborhoodInf, ↥(ball (0 : ℂ) (1 / 2) \ {0})))
 
-/-- The local direction at infinity is the normalization of `1/z`. -/
+/-- The local direction at infinity is the normalization of $`1/z`. -/
 @[simp]
 theorem coe_directionAtInf (z : puncturedNeighborhoodInf) :
     (directionAtInf z : ℂ) = (1 / (z : ThricePuncturedSphere)) /
@@ -93,7 +99,8 @@ theorem map_directionAtInf_bijective (z : puncturedNeighborhoodInf) :
     rfl
   exact h.comp (hhome ▸ (FundamentalGroup.homeomorphMulEquiv infBallHomeomorph z).bijective)
 
-/-- Winding number in the coordinate `w = 1/z` identifies `π₁(D∞*, z)` with `ℤ`. -/
+/-- Winding number in the coordinate $`w = 1/z` identifies $`\pi_1(D_\infty^*, z)` with
+$`\mathbb{Z}`. -/
 def infFundamentalGroupMulEquivInt (z : puncturedNeighborhoodInf) :
     FundamentalGroup puncturedNeighborhoodInf z ≃* Multiplicative ℤ :=
   (MulEquiv.ofBijective (FundamentalGroup.map directionAtInf z)
@@ -108,7 +115,7 @@ theorem infFundamentalGroupMulEquivInt_fromPath {z : puncturedNeighborhoodInf} (
   -- The image of the class of `γ` is, by definition, the class of the mapped loop.
   exact Circle.fundamentalGroupMulEquiv_fromPath _
 
-/-- The standard punctured neighborhood of infinity is path connected: in the coordinate `w = 1/z`
+/-- The standard punctured neighborhood of infinity is path connected: in the coordinate $`w = 1/z`
 it is a punctured disc, which is homotopy equivalent to a circle. -/
 theorem isPathConnected_puncturedNeighborhoodInf : IsPathConnected puncturedNeighborhoodInf := by
   have : PathConnectedSpace (sphere (0 : ℂ) (1 / 4)) := by
@@ -120,20 +127,20 @@ theorem isPathConnected_puncturedNeighborhoodInf : IsPathConnected puncturedNeig
     (sphere_subset_ball (by norm_num))).pathConnectedSpace
   exact isPathConnected_iff_pathConnectedSpace.2 infBallHomeomorph.symm.pathConnectedSpace
 
-/-- The point `pPlus` lies in the standard punctured neighborhood of infinity. -/
+/-- The point {name}`pPlus` lies in the standard punctured neighborhood of infinity. -/
 theorem pPlus_mem_puncturedNeighborhoodInf : pPlus ∈ puncturedNeighborhoodInf := by
   have h := norm_coe_δ 0
   rw [δ.source] at h
   rw [mem_puncturedNeighborhoodInf, h]
   norm_num
 
-/-- The basepoint `pPlus` viewed inside the local neighborhood of infinity. -/
+/-- The basepoint {name}`pPlus` viewed inside the local neighborhood of infinity. -/
 abbrev infBasePt : puncturedNeighborhoodInf := ⟨pPlus, pPlus_mem_puncturedNeighborhoodInf⟩
 
 @[simp]
 theorem coe_infBasePt : (infBasePt : ThricePuncturedSphere) = pPlus := (rfl)
 
-/-- The clockwise circle `δ.symm`, as a loop in the punctured neighborhood of infinity. -/
+/-- The clockwise circle {lean}`δ.symm`, as a loop in the punctured neighborhood of infinity. -/
 def δInf : Path infBasePt infBasePt :=
   δ.symm.codRestrict (x := infBasePt) (y := infBasePt) fun t => by
     simpa only [mem_puncturedNeighborhoodInf, Path.symm_apply, Function.comp_apply, norm_coe_δ]
@@ -152,8 +159,8 @@ theorem coe_δInf (t : unitInterval) :
   rw [δInf, Path.codRestrict_coe, Path.symm_apply, Function.comp_apply, coe_δ]
   rfl
 
-/-- In the coordinate at infinity, the direction of `δInf` has angle
-`-arccos(1/6) + 2πt`, increasing by one full turn. -/
+/-- In the coordinate at infinity, the direction of {name}`δInf` has angle
+$`-\arccos(1/6) + 2\pi t`, increasing by one full turn. -/
 @[simp]
 theorem directionAtInf_δInf (t : unitInterval) :
     directionAtInf (δInf t) = Circle.exp (-Real.arccos (1 / 6) + 2 * Real.pi * t) := by
@@ -175,8 +182,8 @@ theorem directionAtInf_δInf (t : unitInterval) :
   push_cast
   field_simp
 
-/-- In the coordinate `z ↦ 2 / z` at `∞`, the loop `δInf` turns once counterclockwise around `0`
-from the coordinate of `p₊`. -/
+/-- In the coordinate $`z \mapsto 2 / z` at $`\infty`, the loop {name}`δInf` turns once
+counterclockwise around $`0` from the coordinate of $`p_+`. -/
 theorem coe_coord_δInf (t : unitInterval) :
     (Puncture.inf.coord (δInf t) : ℂ) =
       Puncture.inf.coord infBasePt * exp (2 * Real.pi * I * t) := by
@@ -211,7 +218,8 @@ theorem zpowers_δInf :
   (infFundamentalGroupMulEquivInt infBasePt).zpowers_eq_top_of_apply_eq_ofAdd_one
     infFundamentalGroupMulEquivInt_δInf
 
-/-- Include the local generator and transport along `αPlus.symm`: the result is `periphInf`. -/
+/-- Include the local generator and transport along {lean}`αPlus.symm`: the result is
+{name}`periphInf`. -/
 theorem transport_δInf_eq_periphInf :
     (FundamentalGroup.fundamentalGroupMulEquivOfPath αPlus).symm
       (FundamentalGroup.map

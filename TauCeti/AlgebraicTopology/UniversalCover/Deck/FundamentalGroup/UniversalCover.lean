@@ -8,48 +8,54 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Geometric
 public import TauCeti.AlgebraicTopology.UniversalCover.Action
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.FundamentalGroup.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck transformations of the universal cover
 
-For a path-connected, locally path-connected, semilocally simply connected space `X`, the
-endpoint projection from the based-path universal cover is regular. Indeed, the explicit
-fundamental-group action from `UniversalCover.Action` acts through deck transformations and is
-transitive on each fibre.
+For a path-connected, locally path-connected, semilocally simply connected space $`X`, the endpoint
+projection from the based-path universal cover is regular. Indeed, the explicit fundamental-group
+action from {module}`TauCeti.AlgebraicTopology.UniversalCover.Action` acts through deck
+transformations and is transitive on each fibre.
 
 Combining this regularity with the simple connectedness of the universal cover and the generic
 regular-cover comparison gives the convention-correct form of the classical calculation
 
-`deck (UniversalCover.proj : UniversalCover x₀ → X) ≃* (FundamentalGroup X x₀)ᵐᵒᵖ`.
+$`\operatorname{deck}(\operatorname{proj} \colon \operatorname{UniversalCover}(x_0) \to X) \simeq_{*} \operatorname{FundamentalGroup}(X, x_0)^{\mathrm{mop}}`,
+
+a multiplicative equivalence between the deck group ({name}`deck`) of the endpoint projection
+{name}`TauCeti.UniversalCover.proj` and the opposite of {name}`FundamentalGroup`.
 
 The opposite is genuine: the fundamental group acts on the universal cover by prepending the
 inverse loop, while deck transformations are composed as homeomorphisms. This is the convention
-pinned by `TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv`.
+pinned by {name}`TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv`.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.loopDeck`: the deck transformation induced by a loop class.
-* `TauCeti.UniversalCover.isRegular_proj`: regularity of the universal-cover projection.
-* `TauCeti.UniversalCover.deckFundamentalGroupEquiv`: the deck group of the universal cover is
-  the opposite fundamental group.
-* `TauCeti.UniversalCover.deckFundamentalGroupEquiv_loopDeck`: it sends the deck transformation
-  of a loop class `g` to the inverse of the opposite of `g`.
-* `TauCeti.UniversalCover.isMulTorsionFree_deck`: the deck group of the universal cover is
+* {forward}`TauCeti.UniversalCover.loopDeck`: the deck transformation induced by a loop class.
+* {forward}`TauCeti.UniversalCover.isRegular_proj`: regularity of the universal-cover projection.
+* {forward}`TauCeti.UniversalCover.deckFundamentalGroupEquiv`: the deck group of the universal cover
+  is the opposite fundamental group.
+* {forward}`TauCeti.UniversalCover.deckFundamentalGroupEquiv_loopDeck`: it sends the deck
+  transformation of a loop class $`g` to the inverse of the opposite of $`g`.
+* {forward}`TauCeti.UniversalCover.isMulTorsionFree_deck`: the deck group of the universal cover is
   torsion-free when the fundamental group of the base is.
-* `TauCeti.UniversalCover.deckFundamentalGroupEquiv_symm_mk_apply_basepointLift`: the deck
-  transformation of the class of a loop `p` in the geometric fundamental group
-  `TauCeti.GeometricFundamentalGroup X x₀ = (FundamentalGroup X x₀)ᵐᵒᵖ` sends the base lift to the
-  endpoint of the lift of `p`.
-* `TauCeti.UniversalCover.liftPath_trans_apply_one`: the lift of `p.trans q` from the base lift
-  ends at the image of the base lift under the deck transformation of `q` followed by that of
-  `p`, the homomorphism law for first-traverse concatenation.
+* {forward}`TauCeti.UniversalCover.deckFundamentalGroupEquiv_symm_mk_apply_basepointLift`: the deck
+  transformation of the class of a loop $`p` in the geometric fundamental group
+  $`\operatorname{GeometricFundamentalGroup}(X, x_0) = \operatorname{FundamentalGroup}(X, x_0)^{\mathrm{mop}}`
+  sends the base lift to the endpoint of the lift of $`p`.
+* {forward}`TauCeti.UniversalCover.liftPath_trans_apply_one`: the lift of $`p \cdot q` from the base
+  lift ends at the image of the base lift under the deck transformation of $`q` followed by that of
+  $`p`, the homomorphism law for first-traverse concatenation.
 
 ## References
 
 The construction uses the universal-cover action adapted from Kim Morrison's mathlib4 PR
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292), and the generic
-comparison ultimately uses Junyan Xu's `IsQuotientCoveringMap.fundamentalGroupEquiv` from
-`Mathlib.Topology.Homotopy.Lifting`.
+comparison ultimately uses Junyan Xu's {name}`IsQuotientCoveringMap.fundamentalGroupEquiv` from
+{module}`Mathlib.Topology.Homotopy.Lifting`.
 -/
 
 public section
@@ -140,8 +146,9 @@ lemma deckFundamentalGroupEquiv_symm_op
     UniversalCover x₀) = (loopDeck x₀ g⁻¹).val (basepointLift x₀)
   simpa only [deck.smul_eq_apply, loopDeck_apply] using monodromy_basepointLift x₀ g
 
-/-- The deck-to-fundamental-group equivalence sends the deck transformation of a loop class `g`
-to the inverse of the opposite of `g`, with the inverse forced by the left-action convention. -/
+/-- The deck-to-fundamental-group equivalence sends the deck transformation of a loop class
+{lean}`g` to the inverse of the opposite of {lean}`g`, with the inverse forced by the left-action
+convention. -/
 @[simp]
 lemma deckFundamentalGroupEquiv_loopDeck
     [LocallyPathConnectedSpace X] [PathConnectedSpace X]
@@ -165,8 +172,8 @@ section Geometric
 
 variable [LocallyPathConnectedSpace X] [PathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
 
-/-- **Endpoint formula.** The deck transformation of the class of a loop `p` in the geometric
-fundamental group sends the base lift to the endpoint of the lift of `p` starting at the base
+/-- *Endpoint formula.* The deck transformation of the class of a loop {lean}`p` in the geometric
+fundamental group sends the base lift to the endpoint of the lift of {lean}`p` starting at the base
 lift. -/
 theorem deckFundamentalGroupEquiv_symm_mk_apply_basepointLift (p : Path x₀ x₀) :
     ((deckFundamentalGroupEquiv x₀).symm (GeometricFundamentalGroup.mk p)).val
@@ -181,8 +188,9 @@ theorem deckFundamentalGroupEquiv_symm_mk_apply_basepointLift (p : Path x₀ x�
     (isCoveringMap x₀).coe_monodromy_mk, deck.smul_eq_apply] at h
   exact h.symm
 
-/-- **The homomorphism law by path lifting.** The lift of `p.trans q` from the base lift ends at
-the image of the base lift under the deck transformation of `q` followed by that of `p`. -/
+/-- *The homomorphism law by path lifting.* The lift of {lean}`p.trans q` from the base lift ends at
+the image of the base lift under the deck transformation of {lean}`q` followed by that of {lean}`p`.
+-/
 theorem liftPath_trans_apply_one (p q : Path x₀ x₀) :
     (isCoveringMap x₀).liftPath (p.trans q).toContinuousMap (basepointLift x₀)
         ((p.trans q).source.trans (basepointLift x₀).property.symm) 1 =

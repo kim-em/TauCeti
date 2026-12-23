@@ -7,33 +7,36 @@ module
 
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of twisted singular homology with ordinary singular homology
 
-For a constant local coefficient system on a space `X` with fibre `M`, the transport along every
+For a constant local coefficient system on a space $`X` with fibre $`M`, the transport along every
 path is the identity, so twisted singular chains coincide with Mathlib's ordinary singular chains
-with coefficients in `M`.
+with coefficients in $`M`.
 
-This file packages that comparison at the simplicial-module, chain-complex, and homology levels,
-and records its naturality both in the coefficient module and in the space. The relative analogue
-for topological pairs is in `TauCeti.AlgebraicTopology.Singular.Twisted.Relative` and
-`TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality`.
+This file packages that comparison at the simplicial-module, chain-complex, and homology levels, and
+records its naturality both in the coefficient module and in the space. The relative analogue for
+topological pairs is in {module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Relative` and
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality`.
 
 ## Main declarations
 
-* `TauCeti.LocalCoefficientSystem.twistedChainsConstantIso`,
-  `TauCeti.LocalCoefficientSystem.twistedChainComplexConstantIso`,
-  `TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`: isomorphisms identifying twisted
-  chains, the twisted chain complex, and twisted homology for a constant local coefficient system
-  with ordinary singular chains and homology.
-* `TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_naturality`,
-  `TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_space_naturality`: naturality of
-  the comparison in the coefficient module and in continuous maps of spaces.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedChainsConstantIso`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexConstantIso`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso`: isomorphisms identifying
+  twisted chains, the twisted chain complex, and twisted homology for a constant local coefficient
+  system with ordinary singular chains and homology.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_naturality`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedHomologyConstantIso_hom_space_naturality`:
+  naturality of the comparison in the coefficient module and in continuous maps of spaces.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -110,7 +113,7 @@ def twistedChainsConstantIso (M : ModuleCat.{max v w} R) :
 
 variable (X) in
 /-- In each degree, the comparison of twisted chains with ordinary singular chains carries the
-summand of a simplex `σ` onto the summand of `σ`. -/
+summand of a simplex {lean}`σ` onto the summand of {lean}`σ`. -/
 -- Not `@[simp]`: `simp` first rewrites the composite's source object to `M`, after which this
 -- left-hand side never matches; use `rw` or apply it as a term.
 @[reassoc]
@@ -122,7 +125,7 @@ lemma ιTwistedChains_twistedChainsConstantIso_hom_app (M : ModuleCat.{max v w} 
 
 variable (X) in
 /-- In each degree, the inverse of the comparison of twisted chains with ordinary singular chains
-carries the summand of a simplex `σ` onto the twisted summand of `σ`. -/
+carries the summand of a simplex {lean}`σ` onto the twisted summand of {lean}`σ`. -/
 @[reassoc (attr := simp)]
 lemma ι_twistedChainsConstantIso_inv_app (M : ModuleCat.{max v w} R)
     (n : SimplexCategoryᵒᵖ) (σ : (TopCat.toSSet.obj X).obj n) :
@@ -159,7 +162,7 @@ def twistedChainComplexConstantIso (M : ModuleCat.{max v w} R) :
 
 variable (X) in
 /-- In each degree, the comparison of the twisted chain complex with the ordinary singular chain
-complex carries the summand of a simplex `σ` onto the summand of `σ`. -/
+complex carries the summand of a simplex {lean}`σ` onto the summand of {lean}`σ`. -/
 -- Not `@[simp]`: `simp` first rewrites the composite's source object to `M`, after which this
 -- left-hand side never matches; use `rw` or apply it as a term.
 @[reassoc]
@@ -175,7 +178,8 @@ lemma ιTwistedChainComplex_twistedChainComplexConstantIso_hom_f (M : ModuleCat.
 
 variable (X) in
 /-- In each degree, the inverse of the comparison of the twisted chain complex with the ordinary
-singular chain complex carries the summand of a simplex `σ` onto the twisted summand of `σ`. -/
+singular chain complex carries the summand of a simplex {lean}`σ` onto the twisted summand of
+{lean}`σ`. -/
 -- No `reassoc` here, unlike for the forward comparison: the coproduct is only definitionally the
 -- degree-`k` term of the singular chain complex, so `Category.assoc` cannot see through the left
 -- hand side and the reassociated lemma would come out unassociated, hence redundant.
@@ -277,7 +281,7 @@ lemma twistedChainsConstantIso_hom_space_naturality :
   rw [pullbackConstantIso_hom_app]
   exact key.symm.trans (Category.id_comp _).symm
 
-/-- The chain-complex form of `twistedChainsConstantIso_hom_space_naturality`. -/
+/-- The chain-complex form of {name}`twistedChainsConstantIso_hom_space_naturality`. -/
 @[reassoc]
 lemma twistedChainComplexConstantIso_hom_space_naturality :
     twistedChainComplexMap f ((constantFunctor Y).obj M) ≫
@@ -295,7 +299,7 @@ lemma twistedChainComplexConstantIso_hom_space_naturality :
     Category.assoc, ← Category.assoc (twistedChainComplexIsoAlternatingFaceMapComplex _).hom] at hsq
   exact hsq
 
-/-- The homology form of `twistedChainsConstantIso_hom_space_naturality`. -/
+/-- The homology form of {name}`twistedChainsConstantIso_hom_space_naturality`. -/
 lemma twistedHomologyConstantIso_hom_space_naturality (k : ℕ) :
     twistedHomologyMap f ((constantFunctor Y).obj M) k ≫ (twistedHomologyConstantIso Y M k).hom =
       twistedHomologyCoefficientMap (pullbackConstantIso f.hom M).hom k ≫
@@ -306,9 +310,9 @@ lemma twistedHomologyConstantIso_hom_space_naturality (k : ℕ) :
       (twistedChainComplexConstantIso_hom_space_naturality f M)).trans
       (by rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp]; rfl))
 
-/-- The inverse form of `twistedHomologyConstantIso_hom_space_naturality`: a continuous map acts on
-ordinary singular homology, read in twisted homology with constant coefficients, by identifying
-the constant system with its pullback and pushing forward. -/
+/-- The inverse form of {name}`twistedHomologyConstantIso_hom_space_naturality`: a continuous map
+acts on ordinary singular homology, read in twisted homology with constant coefficients, by
+identifying the constant system with its pullback and pushing forward. -/
 @[reassoc]
 lemma twistedHomologyConstantIso_inv_space_naturality (k : ℕ) :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{max v w} R) k).obj M).map f ≫

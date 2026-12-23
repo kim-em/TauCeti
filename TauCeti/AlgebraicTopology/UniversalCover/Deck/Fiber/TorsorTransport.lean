@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Regular.Torsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting deck fibre torsors
 
-An over-base homeomorphism between two covers identifies their deck groups by conjugation
-and their corresponding fibres by `Deck.fiberMap`. This file records that these two
-identifications are compatible with the torsor structures on fibres.
+An over-base homeomorphism between two covers identifies their deck groups by conjugation and their
+corresponding fibres by {name (full := TauCeti.Deck.fiberMap)}`Deck.fiberMap`. This file records
+that these two identifications are compatible with the torsor structures on fibres.
 
-The main statement is first proved for the local situation of a preconnected covering whose
-chosen fibre has a free transitive deck action. The regular-cover wrappers then specialize
-it using `Deck.IsRegular`, the form used when pointed covers are compared up to changing
-representatives over the same base.
+The main statement is first proved for the local situation of a preconnected covering whose chosen
+fibre has a free transitive deck action. The regular-cover wrappers then specialize it using
+{name (full := TauCeti.Deck.IsRegular)}`Deck.IsRegular`, the form used when pointed covers are
+compared up to changing representatives over the same base.
 
 ## Main declarations
 
-* `TauCeti.Deck.fiberMap_sdiv_eq_conjMulEquiv_of_pretransitive`: fibre transport carries
+* {forward}`TauCeti.Deck.fiberMap_sdiv_eq_conjMulEquiv_of_pretransitive`: fibre transport carries
   torsor division to conjugation of the corresponding deck transformation.
-* `TauCeti.Deck.fiberMap_sdiv_eq_conjMulEquiv`: the regular-cover specialization.
-* `TauCeti.Deck.deckEquivFiber_fiberMap`: transport is compatible with the
+* {forward}`TauCeti.Deck.fiberMap_sdiv_eq_conjMulEquiv`: the regular-cover specialization.
+* {forward}`TauCeti.Deck.deckEquivFiber_fiberMap`: transport is compatible with the
   deck-to-fibre equivalence of a regular cover.
 
 ## References
@@ -88,7 +91,7 @@ lemma deckEquivFiberOfSurjective_symm_fiberMap [PreconnectedSpace E]
 conjugation along the over-base homeomorphism.
 
 This is the local pretransitive-fibre form. The regular-cover API below supplies the
-nonemptiness and pretransitivity hypotheses from `Deck.IsRegular`. -/
+nonemptiness and pretransitivity hypotheses from {name}`Deck.IsRegular`. -/
 @[simp]
 lemma fiberMap_sdiv_eq_conjMulEquiv_of_pretransitive [PreconnectedSpace E]
     (hp : IsCoveringMap p) (hq : IsCoveringMap q)
@@ -124,7 +127,7 @@ lemma deckEquivFiberOfSurjective_fiberMap [PreconnectedSpace E]
   let : PreconnectedSpace F := h.surjective.denseRange.preconnectedSpace h.continuous
   rw [deckEquivFiberOfSurjective_apply, deckEquivFiberOfSurjective_apply, fiberMap_smul]
 
-/-- On underlying points, local compatibility of `deckEquivFiberOfSurjective` with fibre
+/-- On underlying points, local compatibility of {name}`deckEquivFiberOfSurjective` with fibre
 transport says that conjugating a deck transformation and then evaluating on the transported
 fibre point is the same as transporting the original evaluation. -/
 lemma deckEquivFiberOfSurjective_fiberMap_coe [PreconnectedSpace E]
@@ -171,7 +174,7 @@ lemma deckEquivFiber_fiberMap [PreconnectedSpace E]
   exact deckEquivFiberOfSurjective_fiberMap hp hq h hpq e
     (MulAction.surjective_smul (deck p) e) φ
 
-/-- On underlying points, the compatibility of `deckEquivFiber` with fibre transport says
+/-- On underlying points, the compatibility of {name}`deckEquivFiber` with fibre transport says
 that conjugating a deck transformation and then evaluating on the transported fibre point is
 the same as transporting the original evaluation. -/
 lemma deckEquivFiber_fiberMap_coe [PreconnectedSpace E]

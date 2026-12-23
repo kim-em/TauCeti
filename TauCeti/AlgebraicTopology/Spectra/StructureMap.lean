@@ -7,56 +7,66 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Suspension
 public import TauCeti.AlgebraicTopology.Spectra.SphereMonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single structure maps of symmetric spectra
 
-Let `K` be a pointed simplicial set. A module `X` over the commutative monoid
-`SymmetricSequence.smashPow K` of smash powers `n ↦ K^∧n` has iterated structure maps
-`K^∧p ∧ X_q → X_(p+q)` (`CategoryTheory.Mod.dayStructureMap`). Restricting to `p = 1` and
-identifying `K^∧1` with `K` gives the single structure maps `σ_n : K ∧ X_n → X_(1+n)`, with the
-`K` coordinate on the left, and their adjoints `σ'_n : X_n → Map_*(K, X_(1+n))`. For symmetric
-spectra, `K` is the simplicial circle `S¹`, so these are the structure maps `S¹ ∧ X_n → X_(1+n)`
-and their adjoints `X_n → Ω X_(1+n)` into the loop space `PointedSSet.loops`; for the modules
-`SphereModule k` over the higher sphere monoids, `K` is the simplicial `k`-sphere.
+Let $`K` be a pointed simplicial set. A module $`X` over the commutative monoid
+{forward_lean (ns := TauCeti)}`SymmetricSequence.smashPow K` of smash powers
+$`n \mapsto K^{\wedge n}` has iterated structure maps $`K^{\wedge p} \land X_q \to X_{p+q}`
+({name}`CategoryTheory.Mod.dayStructureMap`). Restricting to $`p = 1` and identifying
+$`K^{\wedge 1}` with $`K` gives the single structure maps $`\sigma_n : K \land X_n \to X_{1+n}`,
+with the $`K` coordinate on the left, and their adjoints
+$`\sigma'_n : X_n \to \operatorname{Map}_*(K, X_{1+n})`. For symmetric spectra, $`K` is the
+simplicial circle $`S^1`, so these are the structure maps $`S^1 \land X_n \to X_{1+n}` and their
+adjoints $`X_n \to \Omega X_{1+n}` into the loop space
+{name (full := TauCeti.PointedSSet.loops)}`PointedSSet.loops`; for the modules
+{forward_lean (ns := TauCeti)}`SphereModule k` over the higher sphere monoids, $`K` is the
+simplicial $`k`-sphere.
 
 The single structure maps determine the module structure: the iterated structure maps are their
-composites, by the associativity of the action, since block concatenation `K ∧ K^∧p ≅ K^∧(1+p)` is
-an isomorphism. Consequently a map of underlying symmetric sequences is a module map exactly when it
-commutes with every `σ_n` (`CategoryTheory.Mod.isModHom_iff_smashPowStructureMap`), and a family of
-`Σ_n`-equivariant based maps `X_n → Y_n` commuting with the single structure maps is a module map
-(`CategoryTheory.Mod.smashPowHomMk`). This is the description of maps in Hovey, Shipley and
-Smith's sequential definition of symmetric spectra, which writes the circle on the right of the
-structure maps; here the suspension coordinate is on the left, as in the module action.
+composites, by the associativity of the action, since block concatenation
+$`K \land K^{\wedge p} \cong K^{\wedge (1+p)}` is an isomorphism. Consequently a map of underlying
+symmetric sequences is a module map exactly when it commutes with every $`\sigma_n`
+({forward}`CategoryTheory.Mod.isModHom_iff_smashPowStructureMap`), and a family of
+$`\Sigma_n`-equivariant based maps $`X_n \to Y_n` commuting with the single structure maps is a
+module map ({forward}`CategoryTheory.Mod.smashPowHomMk`). This is the description of maps in Hovey,
+Shipley and Smith's sequential definition of symmetric spectra, which writes the circle on the right
+of the structure maps; here the suspension coordinate is on the left, as in the module action.
 
 The adjoint structure maps are the maps that Ω-spectra require to be weak equivalences, and the
 single structure maps are those along which naive homotopy groups are formed.
 
 ## Main definitions
 
-* `CategoryTheory.Mod.smashPowStructureMap X n`: the structure map `K ∧ X_n ⟶ X_(1+n)`.
-* `CategoryTheory.Mod.smashPowAdjointStructureMap X n`: its adjoint `X_n ⟶ Map_*(K, X_(1+n))`.
-* `CategoryTheory.Mod.smashPowHomMk`: a module map from equivariant level maps commuting with the
-  single structure maps.
+* {forward_lean}`CategoryTheory.Mod.smashPowStructureMap X n`: the structure map
+  $`K \land X_n \longrightarrow X_{1+n}`.
+* {forward_lean}`CategoryTheory.Mod.smashPowAdjointStructureMap X n`: its adjoint
+  $`X_n \longrightarrow \operatorname{Map}_*(K, X_{1+n})`.
+* {forward}`CategoryTheory.Mod.smashPowHomMk`: a module map from equivariant level maps commuting
+  with the single structure maps.
 
 ## Main statements
 
-* `CategoryTheory.Mod.smashPowStructureMap_naturality`,
-  `CategoryTheory.Mod.smashPowAdjointStructureMap_naturality`: `Σ_n`-equivariance of the
-  structure maps and of their adjoints.
-* `CategoryTheory.Mod.smashPowStructureMap_hom`,
-  `CategoryTheory.Mod.smashPowAdjointStructureMap_hom`: module maps commute with the structure
-  maps and with their adjoints.
-* `CategoryTheory.Mod.isModHom_iff_smashPowStructureMap`: a map of underlying symmetric sequences
-  is a module map exactly when it commutes with the single structure maps.
+* {forward}`CategoryTheory.Mod.smashPowStructureMap_naturality`,
+  {forward}`CategoryTheory.Mod.smashPowAdjointStructureMap_naturality`: $`\Sigma_n`-equivariance of
+  the structure maps and of their adjoints.
+* {forward}`CategoryTheory.Mod.smashPowStructureMap_hom`,
+  {forward}`CategoryTheory.Mod.smashPowAdjointStructureMap_hom`: module maps commute with the
+  structure maps and with their adjoints.
+* {forward}`CategoryTheory.Mod.isModHom_iff_smashPowStructureMap`: a map of underlying symmetric
+  sequences is a module map exactly when it commutes with the single structure maps.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Definition 1.2.2.
-* M. Hovey, *Spectra and symmetric spectra in general model categories*, J. Pure Appl. Algebra
+* M. Hovey, _Spectra and symmetric spectra in general model categories_, J. Pure Appl. Algebra
   165 (2001), 63–127.
-* S. Schwede, *Symmetric spectra*, book project, Chapter I, Section 1.
+* S. Schwede, _Symmetric spectra_, book project, Chapter I, Section 1.
 -/
 
 public section
@@ -71,9 +81,9 @@ open scoped DayFunctor
 
 variable {K : PointedSSet.{u}} (X : Mod SymmetricSequence.{u} (SymmetricSequence.smashPow K))
 
-/-- The structure map `σ_n : K ∧ X_n ⟶ X_(1+n)` of a module over the smash powers of `K`: the
-action of level one, after identifying `K` with its one-fold smash power. For a symmetric
-spectrum, `K` is the circle. -/
+/-- The structure map $`\sigma_n : K \land X_n \longrightarrow X_{1+n}` of a module over the smash
+powers of {lean}`K`: the action of level one, after identifying {lean}`K` with its one-fold smash
+power. For a symmetric spectrum, {lean}`K` is the circle. -/
 noncomputable def smashPowStructureMap (n : ℕ) :
     K ⊗ X.X.functor.obj (FiniteBijection.mk n) ⟶ X.X.functor.obj (FiniteBijection.mk (1 + n)) :=
   (PointedSSet.smashPowUniqueIso K (Fin 1)).inv ▷ _ ≫
@@ -90,8 +100,8 @@ lemma dayStructureMap_mk_one (n : ℕ) :
       (PointedSSet.smashPowUniqueIso K (Fin 1)).hom ▷ _ ≫ X.smashPowStructureMap n := by
   simp [smashPowStructureMap_def]
 
-/-- The structure maps are `Σ_n`-equivariant, with `Σ_n` acting on the last `n` coordinates of
-level `1 + n`. -/
+/-- The structure maps are $`\Sigma_n`-equivariant, with $`\Sigma_n` acting on the last {lean}`n`
+coordinates of level $`1 + n`. -/
 @[reassoc]
 lemma smashPowStructureMap_naturality {n : ℕ}
     (g : FiniteBijection.mk n ⟶ FiniteBijection.mk n) :
@@ -113,8 +123,9 @@ lemma smashPowStructureMap_hom {Y : Mod SymmetricSequence.{u} (SymmetricSequence
   -- The level `mk 1 ⊗ mk n` is `mk (1 + n)` by definition of the block sum.
   rfl
 
-/-- The adjoint structure map `σ'_n : X_n ⟶ Map_*(K, X_(1+n))`. For a symmetric spectrum it is
-the map `X_n ⟶ Ω X_(1+n)` into the loop space `PointedSSet.loops`. -/
+/-- The adjoint structure map $`\sigma'_n : X_n \longrightarrow \operatorname{Map}_*(K, X_{1+n})`.
+For a symmetric spectrum it is the map $`X_n \longrightarrow \Omega X_{1+n}` into the loop space
+{name}`PointedSSet.loops`. -/
 noncomputable def smashPowAdjointStructureMap (n : ℕ) :
     X.X.functor.obj (FiniteBijection.mk n) ⟶
       (CategoryTheory.ihom K).obj (X.X.functor.obj (FiniteBijection.mk (1 + n))) :=
@@ -130,7 +141,7 @@ lemma uncurry_smashPowAdjointStructureMap (n : ℕ) :
     MonoidalClosed.uncurry (X.smashPowAdjointStructureMap n) = X.smashPowStructureMap n :=
   MonoidalClosed.uncurry_curry _
 
-/-- The adjoint structure maps are `Σ_n`-equivariant. -/
+/-- The adjoint structure maps are $`\Sigma_n`-equivariant. -/
 @[reassoc]
 lemma smashPowAdjointStructureMap_naturality {n : ℕ}
     (g : FiniteBijection.mk n ⟶ FiniteBijection.mk n) :
@@ -169,7 +180,7 @@ private lemma dayStructureMap_mk_one_comp (f : X.X ⟶ Y.X)
   exact congrArg (_ ≫ ·) (hf n)
 
 /-- Every map of symmetric sequences is compatible with the action of the unit level, which acts
-through the unit `S⁰ ≅ K^∧0`. -/
+through the unit $`S^0 \cong K^{\wedge 0}`. -/
 private lemma dayStructureMap_unit_comp (f : X.X ⟶ Y.X) (q : FiniteBijection) :
     X.dayStructureMap (𝟙_ _) q ≫ f.natTrans.app (𝟙_ _ ⊗ q) =
       (SymmetricSequence.smashPow K).functor.obj (𝟙_ _) ◁ f.natTrans.app q ≫
@@ -195,8 +206,9 @@ private lemma dayStructureMap_tensor_comp (f : X.X ⟶ Y.X) {p p' : FiniteBiject
     NatTrans.naturality, reassoc_of% (hp (p' ⊗ q)), ← whiskerLeft_comp_assoc, hp',
     whiskerLeft_comp_assoc, associator_naturality_right_assoc]
 
-/-- A map of underlying symmetric sequences is a module map exactly when it commutes with the
-single structure maps `K ∧ X_n ⟶ X_(1+n)`: the iterated structure maps are composites of these. -/
+/-- A map of underlying symmetric sequences is a module map exactly when it commutes with the single
+structure maps $`K \land X_n \longrightarrow X_{1+n}`: the iterated structure maps are composites of
+these. -/
 theorem isModHom_iff_smashPowStructureMap (f : X.X ⟶ Y.X) :
     IsModHom (SymmetricSequence.smashPow K) f ↔
       ∀ n, X.smashPowStructureMap n ≫ f.natTrans.app (FiniteBijection.mk (1 + n)) =
@@ -212,8 +224,8 @@ theorem isModHom_iff_smashPowStructureMap (f : X.X ⟶ Y.X) :
     rw [Nat.add_comm k 1]
     exact dayStructureMap_tensor_comp f (dayStructureMap_mk_one_comp f hf) ih
 
-/-- A module map from `Σ_n`-equivariant based maps `X_n ⟶ Y_n` commuting with the single
-structure maps. -/
+/-- A module map from $`\Sigma_n`-equivariant based maps $`X_n \longrightarrow Y_n` commuting with
+the single structure maps. -/
 noncomputable def smashPowHomMk
     (f : ∀ n, X.X.functor.obj (FiniteBijection.mk n) ⟶ Y.X.functor.obj (FiniteBijection.mk n))
     (hf : ∀ n (g : FiniteBijection.mk n ⟶ FiniteBijection.mk n),
@@ -230,7 +242,7 @@ noncomputable def smashPowHomMk
   letI : IsModHom (SymmetricSequence.smashPow K) τ := (isModHom_iff_smashPowStructureMap τ).2 hσ
   ⟨τ⟩
 
-/-- The levels of `smashPowHomMk f hf hσ` are the given maps. -/
+/-- The levels of {lean}`smashPowHomMk f hf hσ` are the given maps. -/
 @[simp]
 lemma smashPowHomMk_hom_natTrans_app
     (f : ∀ n, X.X.functor.obj (FiniteBijection.mk n) ⟶ Y.X.functor.obj (FiniteBijection.mk n))

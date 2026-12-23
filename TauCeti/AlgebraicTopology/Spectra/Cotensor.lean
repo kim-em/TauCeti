@@ -8,24 +8,29 @@ module
 public import TauCeti.AlgebraicTopology.Spectra.MappingSpace
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Closed
 import Mathlib.CategoryTheory.Adjunction.Whiskering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotensors of symmetric spectra
 
-The cotensor `E^K` of a symmetric spectrum with a pointed simplicial set has levels
-`Map_*(K, E_n)`. Its sphere action is the existing action on the internal function spectrum
-`Hom_S(F₀ K, E)`, and it is right adjoint to smashing each level with `K`.
+The cotensor $`E^K` of a symmetric spectrum with a pointed simplicial set has levels
+$`\operatorname{Map}_*(K, E_n)`. Its sphere action is the existing action on the internal function
+spectrum $`\operatorname{Hom}_S(F_0 K, E)`, and it is right adjoint to smashing each level with
+$`K`.
 
-The level formula uses the free-module internal-hom comparison and the uniqueness of right
-adjoints. Mathlib's `Adjunction.whiskerRight` gives the adjunction between pointwise smash and
-pointwise mapping objects on symmetric sequences; the identity-shuffle isomorphism identifies
-the first functor with Day convolution by the sequence concentrated in degree zero.
+The level formula uses the free-module internal-hom comparison and the uniqueness of right adjoints.
+Mathlib's {name (full := CategoryTheory.Adjunction.whiskerRight)}`Adjunction.whiskerRight` gives the
+adjunction between pointwise smash and pointwise mapping objects on symmetric sequences; the
+identity-shuffle isomorphism identifies the first functor with Day convolution by the sequence
+concentrated in degree zero.
 
 These are point-set constructions. No model structure or derived adjunction is asserted.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Sections 1 and 2.
 -/
 
@@ -37,8 +42,8 @@ namespace TauCeti.SymmetricSequence
 
 open scoped DayFunctor
 
-/-- The symmetric sequence of pointed mapping objects `n ↦ Map_*(K, X_n)`, with permutations
-acting by postcomposition. -/
+/-- The symmetric sequence of pointed mapping objects $`n \mapsto \operatorname{Map}_*(K, X_n)`,
+with permutations acting by postcomposition. -/
 noncomputable abbrev levelwiseIhom (K : PointedSSet.{0}) :
     SymmetricSequence.{0} ⥤ SymmetricSequence.{0} :=
   (DayFunctor.equiv FiniteBijection PointedSSet.{0}).functor ⋙
@@ -167,7 +172,7 @@ private lemma pointwiseSmashIso_naturality {K L : PointedSSet.{0}} (f : K ⟶ L)
   funext X
   exact BraidedCategory.braiding_inv_naturality_right X ((free 0).map f)
 
-/-- Mapping out of `G₀ K` in the closed Day convolution category is levelwise pointed mapping.
+/-- Mapping out of $`G_0 K` in the closed Day convolution category is levelwise pointed mapping.
 The comparison is the right-adjoint mate of the identity-shuffle level isomorphism. -/
 noncomputable def freeZeroIhomIso (K : PointedSSet.{0}) :
     DayFunctor.internalHom ((free 0).obj K) ≅ levelwiseIhom K :=
@@ -200,8 +205,8 @@ private lemma pointwiseIhomPre_app_natTrans_app {K L : PointedSSet.{0}} (f : K �
   exact MonoidalClosed.uncurry_injective
     (hc.trans (MonoidalClosed.uncurry_pre f _).symm)
 
-/-- In each level, the Day internal hom out of `G₀ K` is the pointed mapping object out of `K`.
-The symmetric action on the mapping object is induced by postcomposition. -/
+/-- In each level, the Day internal hom out of $`G_0 K` is the pointed mapping object out of
+{lean}`K`. The symmetric action on the mapping object is induced by postcomposition. -/
 noncomputable def freeZeroIhomLevelIso (K : PointedSSet.{0}) (X : SymmetricSequence.{0})
     (n : ℕ) :
     ((DayFunctor.internalHom ((free 0).obj K)).obj X).functor.obj
@@ -257,8 +262,8 @@ lemma map_comp_freeZeroIhomLevelIso_hom (K : PointedSSet.{0})
         (CategoryTheory.ihom K).map (X.functor.map σ) :=
   ((freeZeroIhomIso K).hom.app X).natTrans.naturality σ
 
-/-- Precomposition of mapping objects in `K` agrees with precomposition of the levelwise pointed
-mapping objects under the level formula. -/
+/-- Precomposition of mapping objects in {lean}`K` agrees with precomposition of the levelwise
+pointed mapping objects under the level formula. -/
 @[reassoc]
 lemma freeZeroIhomLevelIso_hom_naturality_left {K L : PointedSSet.{0}} (f : K ⟶ L)
     (X : SymmetricSequence.{0}) (n : ℕ) :
@@ -291,13 +296,13 @@ namespace TauCeti.SymmetricSpectrum
 open scoped DayFunctor
 
 /-- Smashing every level with a fixed pointed simplicial set, with the sphere acting on the
-spectrum coordinate. On objects this is the existing `levelSmash` construction. -/
+spectrum coordinate. On objects this is the existing {name}`levelSmash` construction. -/
 noncomputable abbrev levelSmashRight (K : PointedSSet.{0}) :
     SymmetricSpectrum ⥤ SymmetricSpectrum :=
   Mod.tensorRight ((SymmetricSequence.free 0).obj K)
 
-/-- Passing across `tensorFreeZeroι` is natural in the symmetric spectrum under
-`levelSmashRight L`. -/
+/-- Passing across {forward_lean (ns := TauCeti.SymmetricSequence)}`tensorFreeZeroι` is natural in
+the symmetric spectrum under {lean}`levelSmashRight L`. -/
 @[reassoc]
 lemma tensorFreeZeroι_comp_evaluation_map_levelSmashRight_map
     {X Y : SymmetricSpectrum} (f : X ⟶ Y) (L : PointedSSet.{0}) (n : ℕ) :
@@ -306,26 +311,27 @@ lemma tensorFreeZeroι_comp_evaluation_map_levelSmashRight_map
       (evaluation n).map f ▷ L ≫ SymmetricSequence.tensorFreeZeroι Y.X L n :=
   (SymmetricSequence.tensorFreeZeroι_naturality_left f.hom L n).symm
 
-/-- The point-set cotensor `E^K`: the internal function spectrum from the free spectrum `F₀ K`.
-Its levels are the pointed mapping objects `Map_*(K, E_n)` (`cotensorLevelIso`). -/
+/-- The point-set cotensor $`E^K`: the internal function spectrum from the free spectrum $`F_0 K`.
+Its levels are the pointed mapping objects $`\operatorname{Map}_*(K, E_n)`
+({forward}`cotensorLevelIso`). -/
 noncomputable abbrev cotensor (K : PointedSSet.{0}) :
     SymmetricSpectrum ⥤ SymmetricSpectrum :=
   Mod.internalHom ((free 0).obj K)
 
-/-- Levelwise smash with `K` is left adjoint to the cotensor by `K`. -/
+/-- Levelwise smash with {lean}`K` is left adjoint to the cotensor by {lean}`K`. -/
 noncomputable def levelSmashCotensorAdjunction (K : PointedSSet.{0}) :
     levelSmashRight K ⊣ cotensor K :=
   (Mod.internalHomAdjunction ((free 0).obj K)).ofNatIsoLeft
     (BraidedCategory.tensorLeftIsoTensorRight ((free 0).obj K) ≪≫
       Mod.tensorRightFreeIso ((SymmetricSequence.free 0).obj K))
 
-/-- Smashing symmetric spectra with a fixed pointed simplicial set `K` is a left adjoint, hence
-preserves colimits of all sizes. -/
+/-- Smashing symmetric spectra with a fixed pointed simplicial set {lean}`K` is a left adjoint,
+hence preserves colimits of all sizes. -/
 instance (K : PointedSSet.{0}) : (levelSmashRight K).IsLeftAdjoint :=
   (levelSmashCotensorAdjunction K).isLeftAdjoint
 
-/-- Cotensoring symmetric spectra by a fixed pointed simplicial set `K` is a right adjoint, hence
-preserves limits of all sizes. -/
+/-- Cotensoring symmetric spectra by a fixed pointed simplicial set {lean}`K` is a right adjoint,
+hence preserves limits of all sizes. -/
 instance (K : PointedSSet.{0}) : (cotensor K).IsRightAdjoint :=
   (levelSmashCotensorAdjunction K).isRightAdjoint
 
@@ -366,7 +372,7 @@ noncomputable def cotensorUnderlyingIso (K : PointedSSet.{0}) :
     Functor.isoWhiskerLeft (Mod.forget SymmetricSequence.sphere)
       (SymmetricSequence.freeZeroIhomIso K)
 
-/-- The level formula `(E^K)_n ≅ Map_*(K, E_n)` of the point-set cotensor. -/
+/-- The level formula $`(E^K)_n \cong \operatorname{Map}_*(K, E_n)` of the point-set cotensor. -/
 noncomputable def cotensorLevelIso (K : PointedSSet.{0}) (E : SymmetricSpectrum) (n : ℕ) :
     (evaluation n).obj ((cotensor K).obj E) ≅
       (CategoryTheory.ihom K).obj ((evaluation n).obj E) :=
@@ -399,8 +405,8 @@ lemma map_comp_cotensorLevelIso_hom (K : PointedSSet.{0}) (E : SymmetricSpectrum
       (cotensorLevelIso K E n).hom ≫ (CategoryTheory.ihom K).map (E.X.functor.map σ) :=
   ((cotensorUnderlyingIso K).hom.app E).natTrans.naturality σ
 
-/-- Precomposition by `K ⟶ L` gives a spectrum map `E^L ⟶ E^K`; the cotensor level formula
-identifies its levels with ordinary pointed precomposition. -/
+/-- Precomposition by $`K \longrightarrow L` gives a spectrum map $`E^L \longrightarrow E^K`; the
+cotensor level formula identifies its levels with ordinary pointed precomposition. -/
 @[reassoc]
 lemma cotensorLevelIso_hom_naturality_left {K L : PointedSSet.{0}} (f : K ⟶ L)
     (E : SymmetricSpectrum) (n : ℕ) :

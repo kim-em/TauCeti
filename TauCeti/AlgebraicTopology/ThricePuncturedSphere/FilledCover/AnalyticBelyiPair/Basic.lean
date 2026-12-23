@@ -10,93 +10,107 @@ public import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Automorphism
 
 import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.FiberCount
 import TauCeti.Analysis.Complex.RiemannSurface.Branch.CycleType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The filled cover as an analytic Belyi pair
 
-Let `p : E → ℂ ∖ {0, 1}` be a covering map with finite fibres. Its filled cover
-`TauCeti.FilledCover p` is a compact Riemann surface for the charts
-`TauCeti.FilledCover.chartedSpace`: the charts of `ℂ` pulled back along `p` on `E`, and at the
-added point of each component of `p ⁻¹' D_q*` the inverse of the filled disc of its filling chart.
-This file proves that the extension `TauCeti.FilledCover.fillMap p : FilledCover p → OnePoint ℂ`
-of `p` is holomorphic for these charts and the two charts of the Riemann sphere. Read in the chart
-at a point of `E`, it is the inclusion `ℂ → OnePoint ℂ`; read in the chart at the added point of a
-component of local degree `e` over the puncture `q`, it is `w ↦ w ^ e` followed by the inverse
-`q.sphereCoordInv` of the standard coordinate at `q`, which is holomorphic even at `w = 0`
-(`TauCeti.ThricePuncturedSphere.Puncture.contMDiff_sphereCoordInv`).
+Let $`p : E \to \mathbb{C} \setminus \{0, 1\}` be a covering map with finite fibres. Its filled
+cover {name}`TauCeti.FilledCover` of $`p` is a compact Riemann surface for the charts
+{name}`TauCeti.FilledCover.chartedSpace`: the charts of $`\mathbb{C}` pulled back along $`p` on
+$`E`, and at the added point of each component of $`p^{-1}(D_q^*)` the inverse of the filled disc of
+its filling chart. This file proves that the extension {name}`TauCeti.FilledCover.fillMap` of
+$`p`, a map from the filled cover to {lean}`OnePoint ℂ`, is holomorphic for these charts and the two
+charts of the Riemann sphere. Read in the chart at a point of $`E`, it is the inclusion
+{lean}`ℂ → OnePoint ℂ`; read in the chart at the added point of a component of local degree $`e`
+over the puncture $`q`, it is $`w \mapsto w^e` followed by the inverse
+{name}`TauCeti.ThricePuncturedSphere.Puncture.sphereCoordInv` of the
+standard coordinate at $`q`, which is holomorphic even at $`w = 0`
+({name}`TauCeti.ThricePuncturedSphere.Puncture.contMDiff_sphereCoordInv`).
 
-Consequently the filled cover of a connected degree-`n` cover `C` of `ℂ ∖ {0, 1}`, with its
-extended projection, is an analytic Belyi pair of degree `n`
-(`TauCeti.ConnectedCover.toAnalyticBelyiPair`): `fillMap` is a covering map off `{0, 1, ∞}`
-(`TauCeti.FilledCover.isCoveringMapOn_fillMap`) and is onto the sphere. This is the construction of
-an analytic Belyi pair from a finite cover of the thrice-punctured sphere, hence from a connected
-permutation triple, on which analytic Riemann existence for three-point covers rests. Its
-underlying topological branched cover is the filled cover
-`TauCeti.ConnectedCover.toTopBranchedCover`
-(`TauCeti.ConnectedCover.toTopBranchedCoverIsoClass_toAnalyticBelyiPair`).
+Consequently the filled cover of a connected degree-$`n` cover $`C` of
+$`\mathbb{C} \setminus \{0, 1\}`, with its extended projection, is an analytic Belyi pair of degree
+$`n` ({forward}`TauCeti.ConnectedCover.toAnalyticBelyiPair`):
+{name (full := TauCeti.FilledCover.fillMap)}`fillMap` is a covering map off $`\{0, 1, \infty\}`
+({name}`TauCeti.FilledCover.isCoveringMapOn_fillMap`) and is onto the sphere. This is the
+construction of an analytic Belyi pair from a finite cover of the thrice-punctured sphere, hence
+from a connected permutation triple, on which analytic Riemann existence for three-point covers
+rests. Its underlying topological branched cover is the filled cover
+{name}`TauCeti.ConnectedCover.toTopBranchedCover`
+({forward}`TauCeti.ConnectedCover.toTopBranchedCoverIsoClass_toAnalyticBelyiPair`).
 
 Since a homeomorphism over the sphere between analytic Belyi pairs is holomorphic
-(`TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`), the filled pair is well defined on isomorphism
-classes of covers (`TauCeti.ConnectedCoverClass.toAnalyticBelyiPair`). With the uniqueness of the
-compactification (`TauCeti.TopBranchedCover.IsoClass.restrict_bijective`) it follows that every
-topological branched cover of the sphere with branch values in `{0, 1, ∞}` carries a complex
-structure making it an analytic Belyi pair, unique up to isomorphism
-(`TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass_bijective`). Equivalently, analytic Belyi
-pairs of degree `n` up to isomorphism correspond to connected degree-`n` covers of `ℂ ∖ {0, 1}` up
-to isomorphism, by restriction and filling
-(`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass`). Composing with the classification
-of covers by their triples, analytic Belyi pairs of degree `n` up to isomorphism correspond to
-connected permutation triples of degree `n` up to isomorphism, a pair going to its monodromy triple
-(`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass`); so two pairs are isomorphic exactly
-when their monodromy triples are
-(`TauCeti.AnalyticBelyiPair.nonempty_iso_iff_isoClass_monodromyTriple_eq`).
+({name}`TauCeti.AnalyticBelyiPair.Iso.ofHomeomorph`), the filled pair is well defined on isomorphism
+classes of covers ({forward}`TauCeti.ConnectedCoverClass.toAnalyticBelyiPair`). With the uniqueness
+of the compactification ({name}`TauCeti.TopBranchedCover.IsoClass.restrict_bijective`) it follows
+that every topological branched cover of the sphere with branch values in $`\{0, 1, \infty\}`
+carries a complex structure making it an analytic Belyi pair, unique up to isomorphism
+({forward}`TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass_bijective`). Equivalently, analytic
+Belyi pairs of degree $`n` up to isomorphism correspond to connected degree-$`n` covers of
+$`\mathbb{C} \setminus \{0, 1\}` up to isomorphism, by restriction and filling
+({forward}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass`). Composing with the
+classification of covers by their triples, analytic Belyi pairs of degree $`n` up to isomorphism
+correspond to connected permutation triples of degree $`n` up to isomorphism, a pair going to its
+monodromy triple ({forward}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass`); so two pairs
+are isomorphic exactly when their monodromy triples are
+({forward}`TauCeti.AnalyticBelyiPair.nonempty_iso_iff_isoClass_monodromyTriple_eq`).
 
-The ramification of a Belyi map is read off its monodromy triple: over `0`, `1` and `∞` the
-local multiplicities of `β` at the points of the fibre are the cycle lengths of `σ0`, `σ1` and
-`σinf`, fixed points included (`TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_zero`). This
+The ramification of a Belyi map is read off its monodromy triple: over $`0`, $`1` and $`\infty` the
+local multiplicities of $`\beta` at the points of the fibre are the cycle lengths of
+{forward_lean}`σ0`, {forward_lean}`σ1` and {name (full := TauCeti.PermutationTriple.σinf)}`σinf`,
+fixed points included ({forward}`TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_zero`). This
 is the topological statement for the underlying branched cover, whose local degrees are the local
-multiplicities. In particular `β` is unramified over `0`, `1` or `∞` exactly when `σ0`, `σ1` or
-`σinf` is the identity (`TauCeti.AnalyticBelyiPair.monodromyTriple_σ1_eq_one_iff`).
+multiplicities. In particular $`\beta` is unramified over $`0`, $`1` or $`\infty` exactly when
+{forward_lean}`σ0`, {forward_lean}`σ1` or {name (full := TauCeti.PermutationTriple.σinf)}`σinf` is
+the identity ({forward}`TauCeti.AnalyticBelyiPair.monodromyTriple_σ1_eq_one_iff`).
 
 ## Main results
 
-* `TauCeti.FilledCover.contMDiff_fillMap`, `TauCeti.FilledCover.mdifferentiable_fillMap`: the
-  extended projection of the filled cover is holomorphic.
-* `TauCeti.ConnectedCover.toAnalyticBelyiPair`: the filled cover of a connected finite cover of
-  `ℂ ∖ {0, 1}`, as an analytic Belyi pair.
-* `TauCeti.ConnectedCover.degree_toAnalyticBelyiPair`: its degree is the degree of the cover.
-* `TauCeti.ConnectedCover.toTopBranchedCoverIsoClass_toAnalyticBelyiPair`: its underlying
+* {forward}`TauCeti.FilledCover.contMDiff_fillMap`,
+  {forward}`TauCeti.FilledCover.mdifferentiable_fillMap`: the extended projection of the filled
+  cover is holomorphic.
+* {forward}`TauCeti.ConnectedCover.toAnalyticBelyiPair`: the filled cover of a connected finite
+  cover of $`\mathbb{C} \setminus \{0, 1\}`, as an analytic Belyi pair.
+* {forward}`TauCeti.ConnectedCover.degree_toAnalyticBelyiPair`: its degree is the degree of the
+  cover.
+* {forward}`TauCeti.ConnectedCover.toTopBranchedCoverIsoClass_toAnalyticBelyiPair`: its underlying
   topological branched cover is the filled branched cover of the cover.
-* `TauCeti.ConnectedCover.isoClass_monodromyTriple_toAnalyticBelyiPair`: its monodromy triple is
-  isomorphic to the monodromy triple of the cover.
-* `TauCeti.ConnectedCover.deckMulEquivIso`: its automorphisms are the deck transformations of the
-  cover, extended to the filled cover.
-* `TauCeti.ConnectedCoverClass.toAnalyticBelyiPair`: the filled analytic Belyi pair of an
+* {forward}`TauCeti.ConnectedCover.isoClass_monodromyTriple_toAnalyticBelyiPair`: its monodromy
+  triple is isomorphic to the monodromy triple of the cover.
+* {forward}`TauCeti.ConnectedCover.deckMulEquivIso`: its automorphisms are the deck transformations
+  of the cover, extended to the filled cover.
+* {forward}`TauCeti.ConnectedCoverClass.toAnalyticBelyiPair`: the filled analytic Belyi pair of an
   isomorphism class of connected covers.
-* `TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass_bijective`,
-  `isoClassEquivTopBranchedCoverIsoClass`, `TopBranchedCover.exists_iso_toTopBranchedCover`:
-  analytic Belyi pairs and topological branched covers of degree `n` have equivalent classes.
-* `TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass`: isomorphism classes of analytic
-  Belyi pairs of degree `n` are isomorphism classes of connected degree-`n` covers of
-  `ℂ ∖ {0, 1}`.
-* `TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass`: isomorphism classes of analytic
-  Belyi pairs of degree `n` are isomorphism classes of connected permutation triples of degree `n`.
-* `TauCeti.AnalyticBelyiPair.nonempty_iso_iff_isoClass_monodromyTriple_eq`: two analytic Belyi
-  pairs are isomorphic exactly when their monodromy triples are.
-* `TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_zero`,
-  `TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_one`,
-  `TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_inf`: the local multiplicities of the
-  Belyi map over `0`, `1` and `∞` are the full cycle types of `σ0`, `σ1` and `σinf`.
-* `TauCeti.AnalyticBelyiPair.monodromyTriple_σ0_eq_one_iff`,
-  `TauCeti.AnalyticBelyiPair.monodromyTriple_σ1_eq_one_iff`,
-  `TauCeti.AnalyticBelyiPair.monodromyTriple_σinf_eq_one_iff`: the Belyi map is unramified over
-  `0`, `1` or `∞` exactly when `σ0`, `σ1` or `σinf` is the identity.
+* {forward}`TauCeti.AnalyticBelyiPair.toTopBranchedCoverIsoClass_bijective`,
+  {forward (full := TauCeti.AnalyticBelyiPair.isoClassEquivTopBranchedCoverIsoClass)}`isoClassEquivTopBranchedCoverIsoClass`,
+  {forward (full := TauCeti.TopBranchedCover.exists_iso_toTopBranchedCover)}`TopBranchedCover.exists_iso_toTopBranchedCover`:
+  analytic Belyi pairs and topological branched covers of degree $`n` have equivalent classes.
+* {forward}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass`: isomorphism classes of
+  analytic Belyi pairs of degree $`n` are isomorphism classes of connected degree-$`n` covers of
+  $`\mathbb{C} \setminus \{0, 1\}`.
+* {forward}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass`: isomorphism classes of
+  analytic Belyi pairs of degree $`n` are isomorphism classes of connected permutation triples of
+  degree $`n`.
+* {forward}`TauCeti.AnalyticBelyiPair.nonempty_iso_iff_isoClass_monodromyTriple_eq`: two analytic
+  Belyi pairs are isomorphic exactly when their monodromy triples are.
+* {forward}`TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_zero`,
+  {forward}`TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_one`,
+  {forward}`TauCeti.AnalyticBelyiPair.map_localMultiplicity_fiber_inf`: the local multiplicities of
+  the Belyi map over $`0`, $`1` and $`\infty` are the full cycle types of {forward_lean}`σ0`,
+  {forward_lean}`σ1` and {name (full := TauCeti.PermutationTriple.σinf)}`σinf`.
+* {forward}`TauCeti.AnalyticBelyiPair.monodromyTriple_σ0_eq_one_iff`,
+  {forward}`TauCeti.AnalyticBelyiPair.monodromyTriple_σ1_eq_one_iff`,
+  {forward}`TauCeti.AnalyticBelyiPair.monodromyTriple_σinf_eq_one_iff`: the Belyi map is unramified
+  over $`0`, $`1` or $`\infty` exactly when {forward_lean}`σ0`, {forward_lean}`σ1` or
+  {name (full := TauCeti.PermutationTriple.σinf)}`σinf` is the identity.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer 1981,
-  §8, Theorems 8.4 and 8.5 (an unbranched proper holomorphic covering of `X ∖ A` extends across
-  `A`, uniquely up to biholomorphism over `X`).
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer 1981, §8,
+  Theorems 8.4 and 8.5 (an unbranched proper holomorphic covering of $`X \setminus A` extends across
+  $`A`, uniquely up to biholomorphism over $`X`).
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §1.2.7 (Lemma 1.80: the extended map is holomorphic in the added charts, and Proposition 1.81:
@@ -118,8 +132,8 @@ variable {E : Type*} [TopologicalSpace E] {p : E → ThricePuncturedSphere}
 variable (hp : IsCoveringMap p) {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀}))
 include hp hfin
 
-/-- **The extended projection of the filled cover is holomorphic**, indeed analytic, for the
-charts `TauCeti.FilledCover.chartedSpace` of the filled cover and the charts of the Riemann
+/-- *The extended projection of the filled cover is holomorphic*, indeed analytic, for the
+charts {name}`TauCeti.FilledCover.chartedSpace` of the filled cover and the charts of the Riemann
 sphere. -/
 theorem contMDiff_fillMap :
     letI := chartedSpace hp hfin
@@ -150,8 +164,8 @@ theorem contMDiff_fillMap :
     obtain ⟨w, rfl⟩ := hy'
     rw [fillMap_disc hp hfin, chartAt_center_apply_disc]
 
-/-- **The extended projection of the filled cover is holomorphic**, as a map from the filled cover
-with its charts `TauCeti.FilledCover.chartedSpace` to the Riemann sphere. -/
+/-- *The extended projection of the filled cover is holomorphic*, as a map from the filled cover
+with its charts {name}`TauCeti.FilledCover.chartedSpace` to the Riemann sphere. -/
 theorem mdifferentiable_fillMap :
     letI := chartedSpace hp hfin
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fillMap p) := by
@@ -166,10 +180,11 @@ open FilledCover
 
 variable {n : ℕ} (C : ConnectedCover (X := TopCat.of ThricePuncturedSphere) basePt n)
 
-/-- **The filled cover as an analytic Belyi pair.** The filled cover of a connected degree-`n`
-cover `C` of `ℂ ∖ {0, 1}`, with its charts `TauCeti.FilledCover.chartedSpace` and the extension
-`TauCeti.FilledCover.fillMap` of the projection of `C`, is an analytic Belyi pair, of degree `n`
-(`TauCeti.ConnectedCover.degree_toAnalyticBelyiPair`). -/
+/-- *The filled cover as an analytic Belyi pair.* The filled cover of a connected degree-{lean}`n`
+cover {lean}`C` of $`\mathbb{C} \setminus \{0, 1\}`, with its charts
+{name}`TauCeti.FilledCover.chartedSpace` and the extension {name}`TauCeti.FilledCover.fillMap` of
+the projection of {lean}`C`, is an analytic Belyi pair, of degree {lean}`n`
+({forward}`TauCeti.ConnectedCover.degree_toAnalyticBelyiPair`). -/
 -- The body is exposed so that the surface of the pair is the filled cover by definition.
 @[expose]
 def toAnalyticBelyiPair : AnalyticBelyiPair.{0} :=
@@ -191,7 +206,7 @@ def toAnalyticBelyiPair : AnalyticBelyiPair.{0} :=
       ext y
       simp only [mem_compl_iff, mem_marked, mem_insert_iff, mem_singleton_iff])
 
-/-- The Belyi map of the filled cover is the extension of the projection of `C`. -/
+/-- The Belyi map of the filled cover is the extension of the projection of {lean}`C`. -/
 @[simp]
 theorem coe_β_toAnalyticBelyiPair : ⇑C.toAnalyticBelyiPair.β = fillMap ⇑C.cover.proj := by
   let := chartedSpace C.cover.isCoveringMap_proj C.finite_proj_preimage_singleton
@@ -201,7 +216,7 @@ theorem coe_β_toAnalyticBelyiPair : ⇑C.toAnalyticBelyiPair.β = fillMap ⇑C.
   have : ConnectedSpace (FilledCover ⇑C.cover.proj) := PunctureFilling.connectedSpace
   exact AnalyticBelyiPair.coe_β_ofIsCoveringMapOn _ _ _ _
 
-/-- The analytic Belyi pair of a connected degree-`n` cover has degree `n`. -/
+/-- The analytic Belyi pair of a connected degree-{lean}`n` cover has degree {lean}`n`. -/
 -- A pre-simp lemma, so that it fires before `coe_β_toAnalyticBelyiPair` rewrites the coercion
 -- of the Belyi map, after which the degree is no longer stated about the pair's surface.
 @[simp↓]
@@ -215,9 +230,9 @@ theorem degree_toAnalyticBelyiPair : RiemannSurface.degree C.toAnalyticBelyiPair
     ← funext C.toTopBranchedCover_π_apply]
   exact C.toTopBranchedCover.natCard_preimage_singleton _ hy
 
-/-- **The topological branched cover underlying the filled analytic Belyi pair** of a connected
-degree-`n` cover `C` of `ℂ ∖ {0, 1}` is the filled branched cover
-`TauCeti.ConnectedCover.toTopBranchedCover` of `C`. -/
+/-- *The topological branched cover underlying the filled analytic Belyi pair* of a connected
+degree-{lean}`n` cover {lean}`C` of $`\mathbb{C} \setminus \{0, 1\}` is the filled branched cover
+{name}`TauCeti.ConnectedCover.toTopBranchedCover` of {lean}`C`. -/
 theorem toTopBranchedCoverIsoClass_toAnalyticBelyiPair :
     AnalyticBelyiPair.toTopBranchedCoverIsoClass n
         ⟦⟨C.toAnalyticBelyiPair, C.degree_toAnalyticBelyiPair⟩⟧ =
@@ -233,10 +248,10 @@ end ConnectedCover
 
 /-! ### Isomorphism classes -/
 
-/-- **The filled analytic Belyi pair of an isomorphism class of covers.** Filling the punctures of a
-connected degree-`n` cover of `ℂ ∖ {0, 1}` is well defined on isomorphism classes: an isomorphism of
-covers extends to a homeomorphism of filled covers over the sphere
-(`TauCeti.ConnectedCover.toTopBranchedCoverIso`), which is holomorphic. -/
+/-- *The filled analytic Belyi pair of an isomorphism class of covers.* Filling the punctures of a
+connected degree-{lean}`n` cover of $`\mathbb{C} \setminus \{0, 1\}` is well defined on isomorphism
+classes: an isomorphism of covers extends to a homeomorphism of filled covers over the sphere
+({name}`TauCeti.ConnectedCover.toTopBranchedCoverIso`), which is holomorphic. -/
 def ConnectedCoverClass.toAnalyticBelyiPair {n : ℕ} :
     ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
       Quotient (AnalyticBelyiPair.isoSetoid.{0} n) :=
@@ -246,7 +261,8 @@ def ConnectedCoverClass.toAnalyticBelyiPair {n : ℕ} :
         rw [ConnectedCover.coe_β_toAnalyticBelyiPair, ConnectedCover.coe_β_toAnalyticBelyiPair]
         exact (ConnectedCover.toTopBranchedCoverIso f).π_apply x⟩
 
-/-- The filled analytic Belyi pair of the class of `C` is the class of the filled pair of `C`. -/
+/-- The filled analytic Belyi pair of the class of {lean}`C` is the class of the filled pair of
+{lean}`C`. -/
 @[simp]
 theorem ConnectedCoverClass.toAnalyticBelyiPair_mk {n : ℕ}
     (C : ConnectedCover (X := TopCat.of ThricePuncturedSphere) basePt n) :
@@ -266,28 +282,28 @@ theorem ConnectedCoverClass.toTopBranchedCoverIsoClass_toAnalyticBelyiPair {n : 
 
 namespace AnalyticBelyiPair
 
-/-- **Every topological branched cover of the sphere with branch values in `{0, 1, ∞}` comes from an
-analytic Belyi pair**: up to isomorphism, it is the underlying branched cover of the filled pair of
-its unbranched part. -/
+/-- *Every topological branched cover of the sphere with branch values in $`\{0, 1, \infty\}` comes
+from an analytic Belyi pair*: up to isomorphism, it is the underlying branched cover of the filled
+pair of its unbranched part. -/
 theorem toTopBranchedCoverIsoClass_surjective (n : ℕ) :
     Surjective (toTopBranchedCoverIsoClass.{0} n) := fun t ↦
   ⟨t.restrict.toAnalyticBelyiPair, by
     rw [ConnectedCoverClass.toTopBranchedCoverIsoClass_toAnalyticBelyiPair]
     exact TopBranchedCover.IsoClass.restrict_injective (by simp)⟩
 
-/-- **Analytic Belyi pairs are topological branched covers.** Forgetting the complex structure is a
-bijection from isomorphism classes of analytic Belyi pairs of degree `n` to isomorphism classes of
-topological branched covers of the sphere of degree `n` with branch values in `{0, 1, ∞}`: every
-such branched cover carries a complex structure making it an analytic Belyi pair, unique up to
-isomorphism. -/
+/-- *Analytic Belyi pairs are topological branched covers.* Forgetting the complex structure is a
+bijection from isomorphism classes of analytic Belyi pairs of degree {lean}`n` to isomorphism
+classes of topological branched covers of the sphere of degree {lean}`n` with branch values in
+$`\{0, 1, \infty\}`: every such branched cover carries a complex structure making it an analytic
+Belyi pair, unique up to isomorphism. -/
 theorem toTopBranchedCoverIsoClass_bijective (n : ℕ) :
     Bijective (toTopBranchedCoverIsoClass.{0} n) :=
   ⟨toTopBranchedCoverIsoClass_injective n, toTopBranchedCoverIsoClass_surjective n⟩
 
-/-- **Analytic Belyi pairs are classified by finite covers of the thrice-punctured sphere.**
-Restricting the Belyi map over `ℂ ∖ {0, 1}` and filling the punctures are inverse bijections between
-isomorphism classes of analytic Belyi pairs of degree `n` and isomorphism classes of connected
-degree-`n` covers of `ℂ ∖ {0, 1}`. -/
+/-- *Analytic Belyi pairs are classified by finite covers of the thrice-punctured sphere.*
+Restricting the Belyi map over $`\mathbb{C} \setminus \{0, 1\}` and filling the punctures are
+inverse bijections between isomorphism classes of analytic Belyi pairs of degree {lean}`n` and
+isomorphism classes of connected degree-{lean}`n` covers of $`\mathbb{C} \setminus \{0, 1\}`. -/
 def isoClassEquivConnectedCoverClass (n : ℕ) :
     Quotient (isoSetoid.{0} n) ≃
       ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n where
@@ -298,14 +314,14 @@ def isoClassEquivConnectedCoverClass (n : ℕ) :
     exact TopBranchedCover.IsoClass.restrict_injective (by simp)
   right_inv c := by simp
 
-/-- The equivalence `TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass` restricts the
-underlying topological branched cover over `ℂ ∖ {0, 1}`. -/
+/-- The equivalence {name}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass` restricts the
+underlying topological branched cover over $`\mathbb{C} \setminus \{0, 1\}`. -/
 @[simp]
 theorem isoClassEquivConnectedCoverClass_apply {n : ℕ} (P : Quotient (isoSetoid.{0} n)) :
     isoClassEquivConnectedCoverClass n P = (toTopBranchedCoverIsoClass n P).restrict :=
   (rfl)
 
-/-- The inverse of `TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass` is the filled
+/-- The inverse of {name}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass` is the filled
 analytic Belyi pair. -/
 @[simp]
 theorem isoClassEquivConnectedCoverClass_symm_apply {n : ℕ}
@@ -313,19 +329,20 @@ theorem isoClassEquivConnectedCoverClass_symm_apply {n : ℕ}
     (isoClassEquivConnectedCoverClass n).symm c = c.toAnalyticBelyiPair :=
   (rfl)
 
-/-- **Analytic Belyi pairs and topological branched covers have equivalent isomorphism classes.** -/
+/-- *Analytic Belyi pairs and topological branched covers have equivalent isomorphism classes.* -/
 def isoClassEquivTopBranchedCoverIsoClass (n : ℕ) :
     Quotient (isoSetoid.{0} n) ≃ TopBranchedCover.IsoClass.{0} n :=
   ⟨toTopBranchedCoverIsoClass n, (·.restrict.toAnalyticBelyiPair),
     (isoClassEquivConnectedCoverClass n).left_inv,
     fun _ ↦ TopBranchedCover.IsoClass.restrict_injective <| by simp⟩
 
-/-- Applying `isoClassEquivTopBranchedCoverIsoClass` forgets the complex structure. -/
+/-- Applying {name}`isoClassEquivTopBranchedCoverIsoClass` forgets the complex structure. -/
 @[simp] theorem isoClassEquivTopBranchedCoverIsoClass_apply {n : ℕ}
     (P : Quotient (isoSetoid.{0} n)) :
     isoClassEquivTopBranchedCoverIsoClass n P = toTopBranchedCoverIsoClass n P := (rfl)
 
-/-- The inverse of `isoClassEquivTopBranchedCoverIsoClass` takes the filled analytic Belyi pair. -/
+/-- The inverse of {name}`isoClassEquivTopBranchedCoverIsoClass` takes the filled analytic Belyi
+pair. -/
 @[simp] theorem isoClassEquivTopBranchedCoverIsoClass_symm_apply {n : ℕ}
     (c : TopBranchedCover.IsoClass.{0} n) :
     (isoClassEquivTopBranchedCoverIsoClass n).symm c = c.restrict.toAnalyticBelyiPair := (rfl)
@@ -334,23 +351,24 @@ open RiemannSurface
 
 /-! ### Classification by permutation triples -/
 
-/-- **Analytic Belyi pairs are classified by their permutation triples.** Isomorphism classes of
-analytic Belyi pairs of degree `n` correspond to isomorphism classes of connected permutation
-triples of degree `n`: the class of a pair goes to the class of the monodromy triple of the cover of
-`ℂ ∖ {0, 1}` attached to it (`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass_mk`). -/
+/-- *Analytic Belyi pairs are classified by their permutation triples.* Isomorphism classes of
+analytic Belyi pairs of degree {lean}`n` correspond to isomorphism classes of connected permutation
+triples of degree {lean}`n`: the class of a pair goes to the class of the monodromy triple of the
+cover of $`\mathbb{C} \setminus \{0, 1\}` attached to it
+({forward}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass_mk`). -/
 noncomputable def isoClassEquivConnectedIsoClass (n : ℕ) :
     Quotient (isoSetoid.{0} n) ≃ ConnectedIsoClass n :=
   (isoClassEquivConnectedCoverClass n).trans ConnectedCoverClass.isoClassEquiv
 
-/-- The classification `TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass` is the
-classification of the class of covers of `ℂ ∖ {0, 1}` attached to a class of pairs by
-`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass`. -/
+/-- The classification {name}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass` is the
+classification of the class of covers of $`\mathbb{C} \setminus \{0, 1\}` attached to a class of
+pairs by {name}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedCoverClass`. -/
 theorem isoClassEquivConnectedIsoClass_apply {n : ℕ} (P : Quotient (isoSetoid.{0} n)) :
     isoClassEquivConnectedIsoClass n P = (isoClassEquivConnectedCoverClass n P).isoClass := by
   rw [isoClassEquivConnectedIsoClass, Equiv.trans_apply, ConnectedCoverClass.isoClassEquiv_apply]
 
-/-- The classification `TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass` sends the class of
-a pair to the class of its monodromy triple, for any numbering of its fibre over `1/2`. -/
+/-- The classification {name}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass` sends the
+class of a pair to the class of its monodromy triple, for any numbering of its fibre over $`1/2`. -/
 theorem isoClassEquivConnectedIsoClass_mk {n : ℕ}
     (P : {P : AnalyticBelyiPair.{0} // degree P.β = n}) (ν : P.val.restrict ⁻¹' {basePt} ≃ Fin n) :
     isoClassEquivConnectedIsoClass n ⟦P⟧ =
@@ -372,8 +390,8 @@ theorem isoClassEquivConnectedIsoClass_mk {n : ℕ}
     (P.val.isoClass_monodromyTriple_toTopBranchedCover P.property ν ν'')
 
 /-- Forgetting connectedness, the classification
-`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass` is the permutation triple
-`TauCeti.AnalyticBelyiPair.toIsoClass` of a class of pairs. -/
+{name}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass` is the permutation triple
+{name}`TauCeti.AnalyticBelyiPair.toIsoClass` of a class of pairs. -/
 @[simp]
 theorem forget_isoClassEquivConnectedIsoClass {n : ℕ} (P : Quotient (isoSetoid.{0} n)) :
     (isoClassEquivConnectedIsoClass n P).forget = toIsoClass n P :=
@@ -382,13 +400,13 @@ theorem forget_isoClassEquivConnectedIsoClass {n : ℕ} (P : Quotient (isoSetoid
     rw [isoClassEquivConnectedIsoClass_mk P (ν.trans (finCongr P.property)),
       ConnectedIsoClass.forget_mk, toIsoClass_mk P (ν.trans (finCongr P.property))]
 
-/-- **An analytic Belyi pair is determined up to isomorphism by its permutation triple.** -/
+/-- *An analytic Belyi pair is determined up to isomorphism by its permutation triple.* -/
 theorem toIsoClass_injective (n : ℕ) : Injective (toIsoClass.{0} n) := fun P Q h ↦
   (isoClassEquivConnectedIsoClass n).injective <| ConnectedIsoClass.forget_injective <| by
     rw [forget_isoClassEquivConnectedIsoClass, forget_isoClassEquivConnectedIsoClass, h]
 
-/-- **Two analytic Belyi pairs are isomorphic exactly when their monodromy triples are**, for any
-numberings of their fibres over `1/2` by the same `Fin n`. -/
+/-- *Two analytic Belyi pairs are isomorphic exactly when their monodromy triples are*, for any
+numberings of their fibres over $`1/2` by the same {lean}`Fin n`. -/
 theorem nonempty_iso_iff_isoClass_monodromyTriple_eq {P Q : AnalyticBelyiPair.{0}} {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) (ν' : Q.restrict ⁻¹' {basePt} ≃ Fin n) :
     Nonempty (P.Iso Q) ↔
@@ -408,16 +426,17 @@ theorem isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedIsoClass (n : 
   ext P; simp [isoClassEquivConnectedIsoClass_apply,
     TopBranchedCover.IsoClass.equivConnectedIsoClass_apply]
 
-/-- Pointwise form of `isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedIsoClass`. -/
+/-- Pointwise form of {name}`isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedIsoClass`. -/
 @[simp] theorem equivConnectedIsoClass_toTopBranchedCoverIsoClass {n : ℕ}
     (P : Quotient (isoSetoid.{0} n)) :
     TopBranchedCover.IsoClass.equivConnectedIsoClass n (toTopBranchedCoverIsoClass n P) =
       isoClassEquivConnectedIsoClass n P :=
   Equiv.congr_fun (isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedIsoClass n) P
 
-/-! ### Ramification over `0`, `1` and `∞` -/
+/-! ### Ramification over $`0`, $`1` and $`\infty` -/
 
-/-- On `AnalyticBelyiPair.{0}`, `ramificationPartitions` equals `cycleData` of the monodromy. -/
+/-- On {lean}`AnalyticBelyiPair.{0}`, {name}`ramificationPartitions` equals
+{name (full := TauCeti.PermutationTriple.cycleData)}`cycleData` of the monodromy. -/
 theorem ramificationPartitions_eq_cycleData_monodromyTriple (P : AnalyticBelyiPair.{0}) {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     P.ramificationPartitions = (P.isCoveringMap_restrict.monodromyTriple ν).cycleData := by
@@ -429,9 +448,9 @@ theorem ramificationPartitions_eq_cycleData_monodromyTriple (P : AnalyticBelyiPa
     PermutationTriple.IsoClass.mk_eq_mk_iff.1 <|
       P.isoClass_monodromyTriple_toTopBranchedCover hn ν ν'
 
-/-- **The ramification of a Belyi map over `0`.** The local multiplicities of the Belyi map of
-an analytic Belyi pair at the points over `0` are the cycle lengths of `σ0` in the monodromy
-triple of the pair, fixed points included. -/
+/-- *The ramification of a Belyi map over $`0`.* The local multiplicities of the Belyi map of an
+analytic Belyi pair at the points over $`0` are the cycle lengths of {forward_lean}`σ0` in the
+monodromy triple of the pair, fixed points included. -/
 theorem map_localMultiplicity_fiber_zero (P : AnalyticBelyiPair.{0}) {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     (P.β.finite_fiber ((0 : ℂ) : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β) =
@@ -439,9 +458,9 @@ theorem map_localMultiplicity_fiber_zero (P : AnalyticBelyiPair.{0}) {n : ℕ}
   simpa [ramificationPartitions_def, PermutationTriple.cycleData, fullCycleType_def] using
     congrArg Prod.fst (P.ramificationPartitions_eq_cycleData_monodromyTriple ν)
 
-/-- **The ramification of a Belyi map over `1`.** The local multiplicities of the Belyi map of
-an analytic Belyi pair at the points over `1` are the cycle lengths of `σ1` in the monodromy
-triple of the pair, fixed points included. -/
+/-- *The ramification of a Belyi map over $`1`.* The local multiplicities of the Belyi map of an
+analytic Belyi pair at the points over $`1` are the cycle lengths of {forward_lean}`σ1` in the
+monodromy triple of the pair, fixed points included. -/
 theorem map_localMultiplicity_fiber_one (P : AnalyticBelyiPair.{0}) {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     (P.β.finite_fiber ((1 : ℂ) : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β) =
@@ -449,9 +468,10 @@ theorem map_localMultiplicity_fiber_one (P : AnalyticBelyiPair.{0}) {n : ℕ}
   simpa [ramificationPartitions_def, PermutationTriple.cycleData, fullCycleType_def] using
     congrArg (fun x ↦ x.2.1) (P.ramificationPartitions_eq_cycleData_monodromyTriple ν)
 
-/-- **The ramification of a Belyi map over `∞`.** The local multiplicities of the Belyi map of
-an analytic Belyi pair at the points over `∞` are the cycle lengths of `σinf` in the monodromy
-triple of the pair, fixed points included. -/
+/-- *The ramification of a Belyi map over $`\infty`.* The local multiplicities of the Belyi map of
+an analytic Belyi pair at the points over $`\infty` are the cycle lengths of
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf` in the monodromy triple of the pair, fixed
+points included. -/
 theorem map_localMultiplicity_fiber_inf (P : AnalyticBelyiPair.{0}) {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     (P.β.finite_fiber (∞ : OnePoint ℂ)).toFinset.val.map (localMultiplicity P.β) =
@@ -459,8 +479,8 @@ theorem map_localMultiplicity_fiber_inf (P : AnalyticBelyiPair.{0}) {n : ℕ}
   simpa [ramificationPartitions_def, PermutationTriple.cycleData, fullCycleType_def] using
     congrArg (fun x ↦ x.2.2) (P.ramificationPartitions_eq_cycleData_monodromyTriple ν)
 
-/-- **A Belyi map is unramified over `0` exactly when `σ0` is the identity**, in the monodromy
-triple of the pair for any numbering of its fibre over `1/2`. -/
+/-- *A Belyi map is unramified over $`0` exactly when {forward_lean}`σ0` is the identity*, in the
+monodromy triple of the pair for any numbering of its fibre over $`1/2`. -/
 theorem monodromyTriple_σ0_eq_one_iff {P : AnalyticBelyiPair.{0}} {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     (P.isCoveringMap_restrict.monodromyTriple ν).σ0 = 1 ↔
@@ -468,8 +488,8 @@ theorem monodromyTriple_σ0_eq_one_iff {P : AnalyticBelyiPair.{0}} {n : ℕ}
   rw [← forall_mem_fullCycleType_eq_one_iff, ← P.map_localMultiplicity_fiber_zero ν,
     Multiset.forall_mem_map_iff, P.β.notMem_branchValues_iff]; simp
 
-/-- **A Belyi map is unramified over `1` exactly when `σ1` is the identity**, in the monodromy
-triple of the pair for any numbering of its fibre over `1/2`. -/
+/-- *A Belyi map is unramified over $`1` exactly when {forward_lean}`σ1` is the identity*, in the
+monodromy triple of the pair for any numbering of its fibre over $`1/2`. -/
 theorem monodromyTriple_σ1_eq_one_iff {P : AnalyticBelyiPair.{0}} {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     (P.isCoveringMap_restrict.monodromyTriple ν).σ1 = 1 ↔
@@ -477,8 +497,9 @@ theorem monodromyTriple_σ1_eq_one_iff {P : AnalyticBelyiPair.{0}} {n : ℕ}
   rw [← forall_mem_fullCycleType_eq_one_iff, ← P.map_localMultiplicity_fiber_one ν,
     Multiset.forall_mem_map_iff, P.β.notMem_branchValues_iff]; simp
 
-/-- **A Belyi map is unramified over `∞` exactly when `σinf` is the identity**, in the monodromy
-triple of the pair for any numbering of its fibre over `1/2`. -/
+/-- *A Belyi map is unramified over $`\infty` exactly when
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf` is the identity*, in the monodromy triple of
+the pair for any numbering of its fibre over $`1/2`. -/
 theorem monodromyTriple_σinf_eq_one_iff {P : AnalyticBelyiPair.{0}} {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) :
     (P.isCoveringMap_restrict.monodromyTriple ν).σinf = 1 ↔
@@ -486,7 +507,9 @@ theorem monodromyTriple_σinf_eq_one_iff {P : AnalyticBelyiPair.{0}} {n : ℕ}
   rw [← forall_mem_fullCycleType_eq_one_iff, ← P.map_localMultiplicity_fiber_inf ν,
     Multiset.forall_mem_map_iff, P.β.notMem_branchValues_iff]; simp
 
-/-- `(P.β ⁻¹' marked).ncard` equals `orbitCount σ0 + orbitCount σ1 + orbitCount σinf`. -/
+/-- {lean}`(P.β ⁻¹' marked).ncard` equals
+$`\operatorname{orbitCount}(\sigma_0) + \operatorname{orbitCount}(\sigma_1) + \operatorname{orbitCount}(\sigma_{inf})`.
+-/
 theorem ncard_preimage_marked_eq_orbitCount (P : AnalyticBelyiPair.{0}) {n : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) : (P.β ⁻¹' marked).ncard =
     orbitCount (P.isCoveringMap_restrict.monodromyTriple ν).σ0 +
@@ -497,7 +520,9 @@ theorem ncard_preimage_marked_eq_orbitCount (P : AnalyticBelyiPair.{0}) {n : ℕ
     P.β.ncard_preimage_singleton_eq_orbitCount (P.map_localMultiplicity_fiber_one ν),
     P.β.ncard_preimage_singleton_eq_orbitCount (P.map_localMultiplicity_fiber_inf ν)]
 
-/-- **Total ramification from monodromy**: `ramificationDegree P.β = 2 * degree P.β - χ(t)`. -/
+/-- *Total ramification from monodromy*:
+$`\operatorname{ramificationDegree}(\beta) = 2 \cdot \operatorname{degree}(\beta) - \chi(t)` for the
+Belyi map $`\beta` of $`P`. -/
 theorem natCast_ramificationDegree_β_eq_two_mul_degree_sub_eulerChar (P : AnalyticBelyiPair.{0})
     {n : ℕ} (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) : (ramificationDegree P.β : ℤ) =
     2 * (degree P.β : ℤ) - (P.isCoveringMap_restrict.monodromyTriple ν).eulerChar := by
@@ -508,7 +533,8 @@ theorem natCast_ramificationDegree_β_eq_two_mul_degree_sub_eulerChar (P : Analy
 
 end AnalyticBelyiPair
 
-/-- **Every topological branched cover is isomorphic to `P.toTopBranchedCover h` for some `P`.** -/
+/-- *Every topological branched cover is isomorphic to
+{name}`TauCeti.AnalyticBelyiPair.toTopBranchedCover` of $`P` and $`h` for some $`P`.* -/
 theorem TopBranchedCover.exists_iso_toTopBranchedCover {n : ℕ} (X : TopBranchedCover.{0} n) :
     ∃ (P : AnalyticBelyiPair.{0}) (h : RiemannSurface.degree P.β = n),
       Nonempty (X.Iso (P.toTopBranchedCover h)) := by
@@ -524,9 +550,9 @@ open FilledCover
 
 variable {n : ℕ} (C : ConnectedCover (X := TopCat.of ThricePuncturedSphere) basePt n)
 
-/-- **The filled pair of a cover has the monodromy of the cover**: the monodromy triple of the
-filled analytic Belyi pair of `C` is isomorphic to the monodromy triple of `C`, for any numberings
-of the two fibres over `1/2`. -/
+/-- *The filled pair of a cover has the monodromy of the cover*: the monodromy triple of the filled
+analytic Belyi pair of {lean}`C` is isomorphic to the monodromy triple of {lean}`C`, for any
+numberings of the two fibres over $`1/2`. -/
 theorem isoClass_monodromyTriple_toAnalyticBelyiPair
     (ν : C.toAnalyticBelyiPair.restrict ⁻¹' {basePt} ≃ Fin n)
     (ν' : ⇑C.cover.proj ⁻¹' {basePt} ≃ Fin n) :
@@ -543,8 +569,8 @@ theorem isoClass_monodromyTriple_toAnalyticBelyiPair
     ConnectedFiberNumberedCover.coe_connectedTriple] at h'
   exact h'.symm
 
-/-- The total space of `C` is the unbranched part of its filled pair, by the inclusion into the
-filled cover. -/
+/-- The total space of {lean}`C` is the unbranched part of its filled pair, by the inclusion into
+the filled cover. -/
 private def unpuncturedHomeomorphRestrict :
     (C.cover : TopCat) ≃ₜ C.toAnalyticBelyiPair.β ⁻¹' range toOnePoint :=
   (unpuncturedHomeomorph C.cover.isCoveringMap_proj C.finite_proj_preimage_singleton).trans
@@ -555,11 +581,12 @@ private theorem coe_unpuncturedHomeomorphRestrict (x : (C.cover : TopCat)) :
     (C.unpuncturedHomeomorphRestrict x : C.toAnalyticBelyiPair.X) = incl (chart _) x :=
   coe_unpuncturedHomeomorph _ _ x
 
-/-- **The deck transformations of a cover are the automorphisms of its filled pair.** A deck
-transformation `h` of a connected degree-`n` cover `C` of `ℂ ∖ {0, 1}` extends to an automorphism
-of the filled analytic Belyi pair of `C`, which is `h` on the total space of `C`
-(`TauCeti.ConnectedCover.deckMulEquivIso_apply_incl`), and every automorphism of the pair is the
-extension of exactly one deck transformation. -/
+/-- *The deck transformations of a cover are the automorphisms of its filled pair.* A deck
+transformation $`h` of a connected degree-{lean}`n` cover {lean}`C` of
+$`\mathbb{C} \setminus \{0, 1\}` extends to an automorphism of the filled analytic Belyi pair of
+{lean}`C`, which is $`h` on the total space of {lean}`C`
+({forward}`TauCeti.ConnectedCover.deckMulEquivIso_apply_incl`), and every automorphism of the pair
+is the extension of exactly one deck transformation. -/
 def deckMulEquivIso :
     deck ⇑C.cover.proj ≃* C.toAnalyticBelyiPair.Iso C.toAnalyticBelyiPair :=
   (Deck.conjMulEquiv C.unpuncturedHomeomorphRestrict fun x ↦ Subtype.ext <|
@@ -567,8 +594,8 @@ def deckMulEquivIso :
         simp [coe_unpuncturedHomeomorphRestrict]).trans
     C.toAnalyticBelyiPair.isoMulEquivDeckRestrict.symm
 
-/-- The automorphism `TauCeti.ConnectedCover.deckMulEquivIso h` of the filled pair is the deck
-transformation `h` on the total space of `C`. -/
+/-- The automorphism {forward_lean}`TauCeti.ConnectedCover.deckMulEquivIso h` of the filled pair is
+the deck transformation {lean}`h` on the total space of {lean}`C`. -/
 @[simp]
 theorem deckMulEquivIso_apply_incl (h : deck ⇑C.cover.proj) (x : (C.cover : TopCat)) :
     C.deckMulEquivIso h (incl (chart _) x) = incl (chart _) (h • x) := by

@@ -9,32 +9,39 @@ public import Mathlib.CategoryTheory.Adjunction.Evaluation
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.AddBasepoint
 public import TauCeti.AlgebraicTopology.Spectra.SymmetricSpectrum
 public import TauCeti.CategoryTheory.Monoidal.Mod.Free.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free symmetric spectra
 
-Evaluation of a symmetric spectrum at level `n` has a left adjoint `F_n`.
-First freely place a pointed simplicial set in a symmetric sequence at level `n`,
-using the coproduct indexed by bijections out of `Fin n`, and then take the free
+Evaluation of a symmetric spectrum at level $`n` has a left adjoint $`F_n`.
+First freely place a pointed simplicial set in a symmetric sequence at level $`n`,
+using the coproduct indexed by bijections out of {forward_lean}`Fin n`, and then take the free
 module over the sphere sequence. Thus the permutation actions and the iterated
 structure maps are those of the native sphere-module carrier.
 
-The first step is the free symmetric sequence `G_n K = (SymmetricSequence.free n).obj K`, left
-adjoint to evaluation of symmetric sequences, with generator `SymmetricSequence.freeι n K`. It is
-the point in every level other than `n`. The generator `K ⟶ (G₀ K)₀` is an isomorphism, and
-`G₀ S⁰` is the unit of the Day convolution (`SymmetricSequence.freeZeroUnitIso`).
+The first step is the free symmetric sequence $`G_n K` $`=`
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`(SymmetricSequence.free n).obj K`, left adjoint to
+evaluation of symmetric sequences, with generator
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`SymmetricSequence.freeι n K`. It is the point in
+every level other than $`n`. The generator $`K \longrightarrow (G_0 K)_0` is an isomorphism, and
+$`G_0 S^0` is the unit of the Day convolution
+({forward (full := TauCeti.SymmetricSequence.freeZeroUnitIso)}`SymmetricSequence.freeZeroUnitIso`).
 
-The adjunction is obtained by composing Mathlib's `evaluationAdjunctionRight`,
-the equivalence between Day functors and ordinary functors, and the free-module
-adjunction. Precomposing with adjoining a disjoint basepoint gives the adjunction
-`SymmetricSpectrum.freeAddBasepointAdjunction` between unpointed simplicial sets and level `n`.
-These are point-set constructions, without a model structure or a
-claim about derived mapping spaces. Free spectra supply the cells for level and
+The adjunction is obtained by composing Mathlib's
+{name (full := CategoryTheory.evaluationAdjunctionRight)}`evaluationAdjunctionRight`, the
+equivalence between Day functors and ordinary functors, and the free-module adjunction. Precomposing
+with adjoining a disjoint basepoint gives the adjunction
+{forward (full := TauCeti.SymmetricSpectrum.freeAddBasepointAdjunction)}`SymmetricSpectrum.freeAddBasepointAdjunction`
+between unpointed simplicial sets and level $`n`. These are point-set constructions, without a model
+structure or a claim about derived mapping spaces. Free spectra supply the cells for level and
 stable model structures.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc.
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc.
   13 (2000), Section 2.2.
 -/
 
@@ -48,22 +55,24 @@ open scoped DayFunctor
 
 namespace SymmetricSequence
 
-/-- The free symmetric sequence `G_n K` on a pointed simplicial set `K` in level `n`: its level
-`m` is the wedge of copies of `K` indexed by the bijections `Fin n ≃ Fin m`. Thus it is `K` with
-the free based `Σ_n`-action in level `n`, and the point in every other level. -/
+/-- The free symmetric sequence $`G_n K` on a pointed simplicial set $`K` in level {lean}`n`: its
+level $`m` is the wedge of copies of $`K` indexed by the bijections {forward_lean}`Fin n ≃ Fin m`.
+Thus it is $`K` with the free based $`\Sigma_n`-action in level {lean}`n`, and the point in every
+other level. -/
 noncomputable abbrev free (n : ℕ) : PointedSSet.{0} ⥤ SymmetricSequence.{0} :=
   evaluationLeftAdjoint PointedSSet.{0} (FiniteBijection.mk n) ⋙
     (DayFunctor.equiv FiniteBijection PointedSSet.{0}).inverse
 
-/-- The free symmetric sequence in level `n` is left adjoint to evaluation at level `n`. -/
+/-- The free symmetric sequence in level {lean}`n` is left adjoint to evaluation at level {lean}`n`.
+-/
 noncomputable def freeEvaluationAdjunction (n : ℕ) :
     free n ⊣ (DayFunctor.equiv FiniteBijection PointedSSet.{0}).functor ⋙
       (evaluation FiniteBijection PointedSSet.{0}).obj (FiniteBijection.mk n) :=
   (evaluationAdjunctionRight PointedSSet.{0} (FiniteBijection.mk n)).comp
     (DayFunctor.equiv FiniteBijection PointedSSet.{0}).symm.toAdjunction
 
-/-- The universal generator `K ⟶ (G_n K)_n` of the free symmetric sequence: the summand of the
-identity bijection. -/
+/-- The universal generator $`K \longrightarrow (G_n K)_n` of the free symmetric sequence: the
+summand of the identity bijection. -/
 noncomputable def freeι (n : ℕ) (K : PointedSSet.{0}) :
     K ⟶ ((free n).obj K).functor.obj (FiniteBijection.mk n) :=
   Limits.Sigma.ι (fun _ : FiniteBijection.mk n ⟶ FiniteBijection.mk n ↦ K) (𝟙 _)
@@ -77,15 +86,17 @@ lemma freeι_naturality (n : ℕ) {K L : PointedSSet.{0}} (f : K ⟶ L) :
         ((free n).map f).natTrans.app (FiniteBijection.mk n) :=
   (Limits.Sigma.ι_comp_desc (fun h ↦ f ≫ Limits.Sigma.ι (fun _ ↦ L) h) (𝟙 _)).symm
 
-/-- Level `m` of `G_n K` is the coproduct of copies of `K` indexed by bijections `Fin n ≃ Fin m`. -/
+/-- Level {lean}`m` of $`G_n K` is the coproduct of copies of {lean}`K` indexed by bijections
+{lean}`Fin n ≃ Fin m`. -/
 noncomputable def freeLevelIso (n m : ℕ) (K : PointedSSet.{0}) :
     ((free n).obj K).functor.obj (FiniteBijection.mk m) ≅
       ∐ fun _ : FiniteBijection.mk n ⟶ FiniteBijection.mk m ↦ K :=
   -- `free n` evaluates at `mk m` to this coproduct by definition of `evaluationLeftAdjoint`.
   Iso.refl _
 
-/-- Under `freeLevelIso`, postcomposing the universal generator `freeι n K` with the action of
-`σ : mk n ⟶ mk m` yields the `σ`-summand inclusion into the coproduct. -/
+/-- Under {name}`freeLevelIso`, postcomposing the universal generator {lean}`freeι n K` with the
+action of $`\sigma : mk n \longrightarrow mk m` yields the {lean}`σ`-summand inclusion into the
+coproduct. -/
 @[reassoc]
 lemma freeι_comp_map_comp_freeLevelIso_hom (n m : ℕ) (K : PointedSSet.{0})
     (σ : FiniteBijection.mk n ⟶ FiniteBijection.mk m) :
@@ -95,8 +106,8 @@ lemma freeι_comp_map_comp_freeLevelIso_hom (n m : ℕ) (K : PointedSSet.{0})
   rw [Iso.refl_hom, Category.comp_id, freeι]
   exact (Limits.Sigma.ι_comp_desc _ _).trans (by rw [Category.id_comp])
 
-/-- Under `(freeLevelIso n m K).inv`, the `σ`-summand inclusion maps to the action of `σ` on the
-universal generator `freeι n K`. -/
+/-- Under {lean}`(freeLevelIso n m K).inv`, the {lean}`σ`-summand inclusion maps to the action of
+{lean}`σ` on the universal generator {lean}`freeι n K`. -/
 @[reassoc (attr := simp)]
 lemma ι_comp_freeLevelIso_inv (n m : ℕ) (K : PointedSSet.{0})
     (σ : FiniteBijection.mk n ⟶ FiniteBijection.mk m) :
@@ -106,7 +117,8 @@ lemma ι_comp_freeLevelIso_inv (n m : ℕ) (K : PointedSSet.{0})
   rw [← freeι_comp_map_comp_freeLevelIso_hom, Category.assoc, Category.assoc, Iso.hom_inv_id,
     Category.comp_id]
 
-/-- A morphism out of `(G_n K)_m` is determined on the summands `freeι n K ≫ (G_n K).map σ`. -/
+/-- A morphism out of $`(G_n K)_m` is determined on the summands
+$`\operatorname{free\iota}(n, K) \gg (G_n K)(\sigma)`. -/
 @[ext]
 lemma free_level_hom_ext {n m : ℕ} {K Y : PointedSSet.{0}}
     {f g : ((free n).obj K).functor.obj (FiniteBijection.mk m) ⟶ Y}
@@ -119,8 +131,11 @@ lemma free_level_hom_ext {n m : ℕ} {K Y : PointedSSet.{0}}
   rw [ι_comp_freeLevelIso_inv_assoc, ι_comp_freeLevelIso_inv_assoc]
   exact h σ
 
-/-- Under `freeLevelIso`, the action of a map `f : K ⟶ L` on generators in level `m` is the
-summandwise map `Limits.Sigma.map fun _ ↦ f` on the coproduct presentation. -/
+/-- Under {name}`freeLevelIso`, the action of a map $`f : K \longrightarrow L` on generators in
+level {lean}`m` is the summandwise map
+{lean}`Limits.Sigma.map fun _ : FiniteBijection.mk n ⟶ FiniteBijection.mk m ↦ f` on the coproduct
+presentation.
+-/
 @[reassoc]
 lemma freeLevelIso_hom_naturality (n m : ℕ) {K L : PointedSSet.{0}} (f : K ⟶ L) :
     ((free n).map f).natTrans.app (FiniteBijection.mk m) ≫ (freeLevelIso n m L).hom =
@@ -131,8 +146,9 @@ lemma freeLevelIso_hom_naturality (n m : ℕ) {K L : PointedSSet.{0}} (f : K ⟶
     ← Limits.Sigma.ι_map (fun _ ↦ f) σ, ← freeι_comp_map_comp_freeLevelIso_hom]
   simp only [Category.assoc]
 
-/-- Under `(freeLevelIso n m K).inv`, the summandwise map `Limits.Sigma.map fun _ ↦ f`
-transports to the action of `f : K ⟶ L` on generators in level `m`. -/
+/-- Under {lean}`(freeLevelIso n m K).inv`, the summandwise map
+{lean}`Limits.Sigma.map fun _ : FiniteBijection.mk n ⟶ FiniteBijection.mk m ↦ f` transports to the
+action of $`f : K \longrightarrow L` on generators in level {lean}`m`. -/
 @[reassoc]
 lemma freeLevelIso_inv_naturality (n m : ℕ) {K L : PointedSSet.{0}} (f : K ⟶ L) :
     (Limits.Sigma.map fun _ : FiniteBijection.mk n ⟶ FiniteBijection.mk m ↦ f) ≫
@@ -140,8 +156,8 @@ lemma freeLevelIso_inv_naturality (n m : ℕ) {K L : PointedSSet.{0}} (f : K ⟶
       (freeLevelIso n m K).inv ≫ ((free n).map f).natTrans.app (FiniteBijection.mk m) := by
   rw [Iso.comp_inv_eq, Category.assoc, freeLevelIso_hom_naturality, Iso.inv_hom_id_assoc]
 
-/-- Under `freeLevelIso`, the action of a bijection `τ : mk m ⟶ mk m'` between levels is
-reindexing the coproduct summands by postcomposition with `τ`. -/
+/-- Under {name}`freeLevelIso`, the action of a bijection $`\tau : mk m \longrightarrow mk m'`
+between levels is reindexing the coproduct summands by postcomposition with {lean}`τ`. -/
 @[reassoc]
 lemma map_comp_freeLevelIso_hom (n : ℕ) {m m' : ℕ} (K : PointedSSet.{0})
     (τ : FiniteBijection.mk m ⟶ FiniteBijection.mk m') :
@@ -160,8 +176,8 @@ lemma map_comp_freeLevelIso_hom (n : ℕ) {m m' : ℕ} (K : PointedSSet.{0})
         rw [freeι_comp_map_comp_freeLevelIso_hom, Limits.Sigma.ι_comp_map', Category.id_comp]
     _ = _ := by simp only [Category.assoc]
 
-/-- Under `(freeLevelIso n m K).inv`, reindexing the coproduct summands by postcomposition with
-`τ : mk m ⟶ mk m'` transports to the bijection action between levels. -/
+/-- Under {lean}`(freeLevelIso n m K).inv`, reindexing the coproduct summands by postcomposition
+with $`\tau : mk m \longrightarrow mk m'` transports to the bijection action between levels. -/
 @[reassoc]
 lemma sigmaMap'_comp_freeLevelIso_inv (n : ℕ) {m m' : ℕ} (K : PointedSSet.{0})
     (τ : FiniteBijection.mk m ⟶ FiniteBijection.mk m') :
@@ -180,8 +196,8 @@ lemma freeEvaluationAdjunction_unit_app (n : ℕ) (K : PointedSSet.{0}) :
     DayFunctor.equiv_counitIso_inv_app]
   exact Category.comp_id _
 
-/-- A map out of the free symmetric sequence, obtained by extending a map from `K` into level
-`n`, agrees with the original map on the generator. -/
+/-- A map out of the free symmetric sequence, obtained by extending a map from {lean}`K` into level
+{lean}`n`, agrees with the original map on the generator. -/
 @[reassoc]
 lemma freeι_comp_homEquiv_symm (n : ℕ) {K : PointedSSet.{0}}
     {Y : SymmetricSequence.{0}} (g : K ⟶ Y.functor.obj (FiniteBijection.mk n)) :
@@ -203,8 +219,8 @@ lemma free_hom_ext {n : ℕ} {K : PointedSSet.{0}} {Y : SymmetricSequence.{0}}
   rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, freeEvaluationAdjunction_unit_app]
   exact h
 
-/-- The free symmetric sequence `G_n K` is the point in every level `m ≠ n`: there is no bijection
-`Fin n ≃ Fin m`. -/
+/-- The free symmetric sequence $`G_n K` is the point in every level $`m \ne n`: there is no
+bijection {lean}`Fin n ≃ Fin m`. -/
 noncomputable def isInitialFreeObj (K : PointedSSet.{0}) {n m : ℕ}
     (h : m ≠ n) :
     Limits.IsInitial (((free n).obj K).functor.obj (FiniteBijection.mk m)) :=
@@ -213,7 +229,7 @@ noncomputable def isInitialFreeObj (K : PointedSSet.{0}) {n m : ℕ}
   (Limits.isColimitEquivIsInitialOfIsEmpty _ _) (Limits.colimit.isColimit _)
 
 /-- In level zero the free symmetric sequence is the pointed simplicial set itself: the generator
-`K ⟶ (G₀ K)₀` is an isomorphism, as `Fin 0` has a single bijection. -/
+$`K \longrightarrow (G_0 K)_0` is an isomorphism, as {lean}`Fin 0` has a single bijection. -/
 instance isIso_freeι_zero (K : PointedSSet.{0}) :
     IsIso (freeι 0 K) := by
   let _ : Unique (FiniteBijection.mk 0 ⟶ FiniteBijection.mk 0) :=
@@ -223,7 +239,8 @@ instance isIso_freeι_zero (K : PointedSSet.{0}) :
     ← Limits.coproductUniqueIso_inv]
   exact (Limits.coproductUniqueIso _).isIso_inv
 
-/-- The map `G₀ S⁰ ⟶ 𝟙` adjoint to the identification `S⁰ ≅ 𝟙₀` of level zero of the unit. -/
+/-- The map $`G_0 S^0 \longrightarrow 𝟙` adjoint to the identification $`S^0 \cong 𝟙_0` of level
+zero of the unit. -/
 private noncomputable def freeZeroUnitHom :
     (free 0).obj (𝟙_ PointedSSet.{0}) ⟶ 𝟙_ SymmetricSequence.{0} :=
   ((freeEvaluationAdjunction 0).homEquiv _ _).symm (DayFunctor.ν FiniteBijection PointedSSet.{0})
@@ -233,8 +250,8 @@ private lemma freeι_comp_freeZeroUnitHom :
       DayFunctor.ν FiniteBijection PointedSSet.{0} :=
   freeι_comp_homEquiv_symm 0 _
 
-/-- The map `G₀ S⁰ ⟶ 𝟙` is an isomorphism: in level zero it is `S⁰ ≅ 𝟙₀` after the generator, and
-in positive levels both symmetric sequences are the point. -/
+/-- The map $`G_0 S^0 \longrightarrow 𝟙` is an isomorphism: in level zero it is $`S^0 \cong 𝟙_0`
+after the generator, and in positive levels both symmetric sequences are the point. -/
 private lemma isIso_freeZeroUnitHom : IsIso freeZeroUnitHom := by
   refine (DayFunctor.Hom.isIso_iff_isIso_app freeZeroUnitHom).2 ?_
   rintro ⟨_ | m⟩
@@ -246,14 +263,15 @@ private lemma isIso_freeZeroUnitHom : IsIso freeZeroUnitHom := by
   · exact Limits.isIso_of_isInitial (isInitialFreeObj _ (Nat.succ_ne_zero m))
       (isInitialUnitObj m) _
 
-/-- The free symmetric sequence `G₀ S⁰` on the unit `S⁰` in level zero is the unit of the Day
-convolution. On the generator it is the identification `S⁰ ≅ 𝟙₀` of level zero of the unit
-(`freeι_comp_freeZeroUnitIso_hom`). -/
+/-- The free symmetric sequence $`G_0 S^0` on the unit $`S^0` in level zero is the unit of the Day
+convolution. On the generator it is the identification $`S^0 \cong 𝟙_0` of level zero of the unit
+({forward}`freeι_comp_freeZeroUnitIso_hom`). -/
 noncomputable def freeZeroUnitIso : (free 0).obj (𝟙_ PointedSSet.{0}) ≅ 𝟙_ SymmetricSequence.{0} :=
   have := isIso_freeZeroUnitHom
   asIso freeZeroUnitHom
 
-/-- On the generator of `G₀ S⁰`, the isomorphism `G₀ S⁰ ≅ 𝟙` is the identification `S⁰ ≅ 𝟙₀`. -/
+/-- On the generator of $`G_0 S^0`, the isomorphism $`G_0 S^0 \cong 𝟙` is the identification
+$`S^0 \cong 𝟙_0`. -/
 @[reassoc (attr := simp)]
 lemma freeι_comp_freeZeroUnitIso_hom :
     freeι 0 (𝟙_ PointedSSet.{0}) ≫ freeZeroUnitIso.hom.natTrans.app (FiniteBijection.mk 0) =
@@ -264,39 +282,39 @@ end SymmetricSequence
 
 namespace SymmetricSpectrum
 
-/-- Evaluation of a sphere module at the standard finite set `Fin n`. -/
+/-- Evaluation of a sphere module at the standard finite set {lean}`Fin n`. -/
 noncomputable abbrev evaluation (n : ℕ) : SymmetricSpectrum ⥤ PointedSSet.{0} where
   obj E := E.X.functor.obj (FiniteBijection.mk n)
   map f := f.hom.natTrans.app (FiniteBijection.mk n)
 
-/-- The free symmetric spectrum `F_n K`: freely adjoin the symmetric action in
-level `n`, then freely adjoin the sphere action. -/
+/-- The free symmetric spectrum $`F_n K`: freely adjoin the symmetric action in
+level {lean}`n`, then freely adjoin the sphere action. -/
 -- Reducibility identifies the target of freeι with the concrete sphere-module level
 -- in freeι_eq, so its identity-bijection formula needs no equality transports.
 noncomputable abbrev free (n : ℕ) : PointedSSet.{0} ⥤ SymmetricSpectrum :=
   SymmetricSequence.free n ⋙ freeMod SymmetricSequence.sphere
 
-/-- The free spectrum in level `n` is left adjoint to level-`n` evaluation. -/
+/-- The free spectrum in level {lean}`n` is left adjoint to level-{lean}`n` evaluation. -/
 noncomputable def freeEvaluationAdjunction (n : ℕ) : free n ⊣ evaluation n :=
   (SymmetricSequence.freeEvaluationAdjunction n).comp (freeModAdjunction SymmetricSequence.sphere)
 
-/-- The free spectrum functor at level `n` is a left adjoint, hence preserves colimits of all
+/-- The free spectrum functor at level {lean}`n` is a left adjoint, hence preserves colimits of all
 sizes. -/
 instance (n : ℕ) : (free n).IsLeftAdjoint :=
   (freeEvaluationAdjunction n).isLeftAdjoint
 
-/-- Level-`n` evaluation of symmetric spectra is a right adjoint, hence preserves limits of all
-sizes. -/
+/-- Level-{lean}`n` evaluation of symmetric spectra is a right adjoint, hence preserves limits of
+all sizes. -/
 instance (n : ℕ) : (evaluation n).IsRightAdjoint :=
   (freeEvaluationAdjunction n).isRightAdjoint
 
-/-- The free spectrum `F_n (K₊)` on a simplicial set with a disjoint basepoint is left adjoint to
-the underlying simplicial set of level `n`. -/
+/-- The free spectrum $`F_n (K_+)` on a simplicial set with a disjoint basepoint is left adjoint to
+the underlying simplicial set of level {lean}`n`. -/
 noncomputable def freeAddBasepointAdjunction (n : ℕ) :
     PointedSSet.addBasepoint ⋙ free n ⊣ evaluation n ⋙ PointedSSet.forgetBasepoint :=
   PointedSSet.addBasepointForgetAdjunction.comp (freeEvaluationAdjunction n)
 
-/-- The universal generator of `F_n K` in level `n`. -/
+/-- The universal generator of $`F_n K` in level {lean}`n`. -/
 noncomputable def freeι (n : ℕ) (K : PointedSSet.{0}) :
     K ⟶ (evaluation n).obj ((free n).obj K) :=
   (freeEvaluationAdjunction n).unit.app K
@@ -306,7 +324,7 @@ noncomputable def freeι (n : ℕ) (K : PointedSSet.{0}) :
 lemma freeEvaluationAdjunction_unit_app (n : ℕ) (K : PointedSSet.{0}) :
     (freeEvaluationAdjunction n).unit.app K = freeι n K := (rfl)
 
-/-- The generator is the generator of the free symmetric sequence `G_n K` followed by the
+/-- The generator is the generator of the free symmetric sequence $`G_n K` followed by the
 sphere-unit inclusion. -/
 lemma freeι_eq (n : ℕ) (K : PointedSSet.{0}) :
     freeι n K = SymmetricSequence.freeι n K ≫
@@ -317,7 +335,7 @@ lemma freeι_eq (n : ℕ) (K : PointedSSet.{0}) :
   -- The forgetful functor to ordinary functors acts on a map of Day functors by its components.
   rfl
 
-/-- Extension of a level-`n` map to a spectrum map from `F_n K`. -/
+/-- Extension of a level-{lean}`n` map to a spectrum map from $`F_n K`. -/
 noncomputable def freeDesc {n : ℕ} {K : PointedSSet.{0}} (E : SymmetricSpectrum)
     (f : K ⟶ (evaluation n).obj E) : (free n).obj K ⟶ E :=
   ((freeEvaluationAdjunction n).homEquiv K E).symm f

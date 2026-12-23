@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Action
 import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental-group quotient of the universal cover
@@ -16,7 +19,8 @@ universal cover. Two points of the universal cover have the same
 endpoint exactly when they belong to the same orbit. The endpoint projection therefore descends to
 a homeomorphism
 
-`UniversalCover x₀ / FundamentalGroup X x₀ ≃ₜ X`.
+$`\operatorname{UniversalCover}(x_0) / \operatorname{FundamentalGroup}(X, x_0) \simeq_{t} X` (a
+homeomorphism).
 
 This is the topological quotient statement associated to the universal cover. It uses the actual
 fundamental-group action on based path classes, rather than first replacing that action by the
@@ -24,12 +28,12 @@ isomorphic deck-transformation group.
 
 ## Main declaration
 
-* `TauCeti.UniversalCover.orbitQuotientHomeomorph`: the fundamental-group orbit quotient of the
-  universal cover is homeomorphic to the base.
+* {forward}`TauCeti.UniversalCover.orbitQuotientHomeomorph`: the fundamental-group orbit quotient of
+  the universal cover is homeomorphic to the base.
 
 ## References
 
-Compare Hatcher, *Algebraic Topology*, Section 1.3, especially Propositions 1.39 and 1.40. The
+Compare Hatcher, _Algebraic Topology_, Section 1.3, especially Propositions 1.39 and 1.40. The
 based-path construction and action are adapted from Kim Morrison's
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292).
 -/
@@ -41,8 +45,8 @@ namespace TauCeti.UniversalCover
 
 variable {X : Type*} [TopologicalSpace X] [PathConnectedSpace X] [LocallyPathConnectedSpace X]
 
-/-- **The quotient of the universal cover by its fundamental-group action is homeomorphic to the
-base space.** The homeomorphism sends the orbit of a based path to its endpoint. -/
+/-- *The quotient of the universal cover by its fundamental-group action is homeomorphic to the
+base space.* The homeomorphism sends the orbit of a based path to its endpoint. -/
 noncomputable def orbitQuotientHomeomorph (x₀ : X) :
     MulAction.orbitRel.Quotient (FundamentalGroup X x₀) (UniversalCover x₀) ≃ₜ X :=
   let hq := (isOpenMap_proj x₀).isQuotientMap (continuous_proj x₀) proj_surjective

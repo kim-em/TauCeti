@@ -9,45 +9,53 @@ public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Subdivision.Basic
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
 import TauCeti.Topology.Category.TopCat.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small singular chains with local coefficients
 
-For a family `U` of subsets of `X`, `smallTwistedChains L U n` consists of the twisted
-singular chains supported on simplices lying in a single member of `U`. It is the sum of
-the coefficient fibres on the native `TopCat.smallSingularSubcomplex`. Its coefficient
-characterization allows membership to be checked without choosing a presentation as a sum.
+For a family $`U` of subsets of $`X`, {forward}`TauCeti.LocalCoefficientSystem.smallTwistedChains`
+applied to $`L`, $`U` and $`n` consists of the twisted singular chains supported on simplices lying
+in a single member of $`U`. It is the sum of the coefficient fibres on the native
+{name}`TopCat.smallSingularSubcomplex`. Its coefficient characterization allows membership to be
+checked without choosing a presentation as a sum.
 
-The boundary, barycentric subdivision and its prism operator preserve these submodules.
-They therefore give a chain complex with an injective inclusion into twisted singular chains.
-Nested support submodules give functorial inclusions between these small-chain complexes, and
-a chain map into twisted chains with subordinate values factors through them
-(`TauCeti.LocalCoefficientSystem.smallTwistedChainComplexLift`). In particular change of
+The boundary, barycentric subdivision and its prism operator preserve these submodules. They
+therefore give a chain complex with an injective inclusion into twisted singular chains. Nested
+support submodules give functorial inclusions between these small-chain complexes, and a chain map
+into twisted chains with subordinate values factors through them
+({forward}`TauCeti.LocalCoefficientSystem.smallTwistedChainComplexLift`). In particular change of
 coefficients and continuous maps compatible with the families act on small chains
-(`smallTwistedChainComplexCoefficientMap`, `smallTwistedChainComplexMap`). For a subspace `A`, the
-twisted chains of `A` with the restricted system are exactly the chains supported in `A`
-(`TauCeti.LocalCoefficientSystem.subspaceTwistedChainComplexIso`); this identifies the terms
-of the Mayer–Vietoris sequence with homology of subspaces. Under it the map induced by an inclusion
-of subspaces is the inclusion of supports, so one is a quasi-isomorphism exactly when the other is
-(`TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexInclusion_iff`). More generally,
-for a family `U` inside a subset `S`, the chains of `S` subordinate to the preimages of `U` are the
-chains of `X` subordinate to `U`
-(`TauCeti.LocalCoefficientSystem.isIso_smallTwistedChainComplexMap_subtypeVal`). Both follow from
-`TauCeti.LocalCoefficientSystem.isIso_smallTwistedChainComplexLift`. For an open cover, every
-finite twisted chain becomes small after sufficiently many subdivisions. This supplies the
-smallness input to the local-coefficient excision argument; no natural choice of subdivision depth
-or chain retraction is asserted here. Each degree of the small chains is nevertheless a retract of
-the twisted chains (`TauCeti.LocalCoefficientSystem.smallTwistedChainComplexRetraction`), naturally
-in the coefficient system, so it is projective when the fibres of `L` are
-(`TauCeti.LocalCoefficientSystem.projective_smallTwistedChainComplex_X`).
+({forward (full := TauCeti.LocalCoefficientSystem.smallTwistedChainComplexCoefficientMap)}`smallTwistedChainComplexCoefficientMap`,
+{forward (full := TauCeti.LocalCoefficientSystem.smallTwistedChainComplexMap)}`smallTwistedChainComplexMap`).
+For a subspace $`A`, the twisted chains of $`A` with the restricted system are exactly the chains
+supported in $`A` ({forward}`TauCeti.LocalCoefficientSystem.subspaceTwistedChainComplexIso`); this
+identifies the terms of the Mayer–Vietoris sequence with homology of subspaces. Under it the map
+induced by an inclusion of subspaces is the inclusion of supports, so one is a quasi-isomorphism
+exactly when the other is
+({forward}`TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexInclusion_iff`). More
+generally, for a family $`U` inside a subset $`S`, the chains of $`S` subordinate to the preimages
+of $`U` are the chains of $`X` subordinate to $`U`
+({forward}`TauCeti.LocalCoefficientSystem.isIso_smallTwistedChainComplexMap_subtypeVal`). Both
+follow from {forward}`TauCeti.LocalCoefficientSystem.isIso_smallTwistedChainComplexLift`. For an
+open cover, every finite twisted chain becomes small after sufficiently many subdivisions. This
+supplies the smallness input to the local-coefficient excision argument; no natural choice of
+subdivision depth or chain retraction is asserted here. Each degree of the small chains is
+nevertheless a retract of the twisted chains
+({forward}`TauCeti.LocalCoefficientSystem.smallTwistedChainComplexRetraction`), naturally in the
+coefficient system, so it is projective when the fibres of $`L` are
+({forward}`TauCeti.LocalCoefficientSystem.projective_smallTwistedChainComplex_X`).
 
-The constructions use `twistedSingularChain`, `twistedSubdivisionChainMap` and the native
-Lebesgue-number theorem for affine subdivision. Coefficients remain in their actual fibres
-and are transported inside each simplex, with no triviality or freeness assumption.
+The constructions use {name}`TauCeti.LocalCoefficientSystem.twistedSingularChain`,
+{name}`TauCeti.LocalCoefficientSystem.twistedSubdivisionChainMap` and the native Lebesgue-number
+theorem for affine subdivision. Coefficients remain in their actual fibres and are transported
+inside each simplex, with no triviality or freeness assumption.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Proposition 2.21 and Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Proposition 2.21 and Section 3.H.
 -/
 
 public section
@@ -63,7 +71,7 @@ namespace TauCeti.LocalCoefficientSystem
 variable {R : Type u} [Ring R] {X : TopCat.{v}}
   (L : LocalCoefficientSystem.{u, v, max v w} R X) {ι : Type*} (U : ι → Set X)
 
-/-- Twisted chains supported on singular simplices lying in one member of `U`. -/
+/-- Twisted chains supported on singular simplices lying in one member of {lean}`U`. -/
 def smallTwistedChains (n : ℕ) : Submodule R (L.twistedChainComplex.X n) :=
   ⨆ σ : (X.smallSingularSubcomplex U : SSet) _⦋n⦌,
     LinearMap.range (ιTwistedChainComplex L n σ.val).hom
@@ -106,8 +114,8 @@ lemma mem_smallTwistedChains_iff {n : ℕ} (c : L.twistedChainComplex.X n) :
     · exact ιTwistedChainComplex_mem_smallTwistedChains L U hσ _
     · simp [hc σ hσ]
 
-/-- If every member of `U` lies in a member of `V` (so `U` refines `V`), then chains small
-for `U` are small for `V`. -/
+/-- If every member of {lean}`U` lies in a member of {lean}`V` (so {lean}`U` refines {lean}`V`),
+then chains small for {lean}`U` are small for {lean}`V`. -/
 lemma smallTwistedChains_mono {κ : Type*} (V : κ → Set X) (r : ι → κ)
     (h : ∀ i, U i ⊆ V (r i)) (n : ℕ) :
     smallTwistedChains L U n ≤ smallTwistedChains L V n := by
@@ -168,7 +176,7 @@ lemma d_mem_smallTwistedChains {n : ℕ} {c : L.twistedChainComplex.X (n + 1)}
     (ιTwistedChainComplex_mem_smallTwistedChains L U
       ((X.smallSingularSubcomplex U).map (SimplexCategory.δ i).op hσ) _) _
 
-/-- The complex of singular chains subordinate to `U`, with coefficients in `L`. -/
+/-- The complex of singular chains subordinate to {lean}`U`, with coefficients in {lean}`L`. -/
 def smallTwistedChainComplex : ChainComplex (ModuleCat.{max v w} R) ℕ :=
   ChainComplex.of (fun n ↦ ModuleCat.of R (smallTwistedChains L U n))
     (fun n ↦ ModuleCat.ofHom <|
@@ -178,7 +186,7 @@ def smallTwistedChainComplex : ChainComplex (ModuleCat.{max v w} R) ℕ :=
       ext c
       exact congrArg (fun f ↦ f.hom c.val) (L.twistedChainComplex.d_comp_d (n + 2) (n + 1) n))
 
-/-- The degree-`n` object of the small twisted chain complex is the small-chain submodule. -/
+/-- The degree-{lean}`n` object of the small twisted chain complex is the small-chain submodule. -/
 lemma smallTwistedChainComplex_X (n : ℕ) :
     (smallTwistedChainComplex L U).X n = ModuleCat.of R (smallTwistedChains L U n) := (rfl)
 
@@ -395,8 +403,8 @@ lemma twistedChainComplexMap_mem_smallTwistedChains (r : ι → κ)
     ContinuousMap.coe_comp, Set.range_comp]
   exact ⟨r i, ((hf i).mono_left hi).image_subset⟩
 
-/-- Along an injective map `f`, a chain is subordinate to the preimages `f ⁻¹' V i` exactly when
-its pushforward is subordinate to `V`. -/
+/-- Along an injective map {lean}`f`, a chain is subordinate to the preimages $`f^{-1}(V(i))`
+exactly when its pushforward is subordinate to {lean}`V`. -/
 lemma twistedChainComplexMap_f_mem_smallTwistedChains_iff [Mono f] {n : ℕ}
     {c : ((pullback f.hom).obj M).twistedChainComplex.X n} :
     ((twistedChainComplexMap f M).f n).hom c ∈ smallTwistedChains M V n ↔
@@ -498,8 +506,8 @@ section Lift
 
 variable {L U} {A : ChainComplex (ModuleCat.{max v w} R) ℕ}
 
-/-- A chain map into the twisted singular chains of `X` whose values are subordinate to `U`
-factors through the small twisted chains. -/
+/-- A chain map into the twisted singular chains of {lean}`X` whose values are subordinate to
+{lean}`U` factors through the small twisted chains. -/
 def smallTwistedChainComplexLift (g : A ⟶ L.twistedChainComplex)
     (hg : ∀ n, LinearMap.range (g.f n).hom ≤ smallTwistedChains L U n) :
     A ⟶ smallTwistedChainComplex L U where
@@ -524,8 +532,8 @@ lemma smallTwistedChainComplexLift_ι (g : A ⟶ L.twistedChainComplex)
   rw [HomologicalComplex.comp_f, smallTwistedChainComplexι_f]
   simp [smallTwistedChainComplexLift, ← ModuleCat.ofHom_comp]
 
-/-- A chain map into the twisted chains of `X` that is injective in each degree, with image
-exactly the chains subordinate to `U`, factors through an isomorphism onto the small twisted
+/-- A chain map into the twisted chains of {lean}`X` that is injective in each degree, with image
+exactly the chains subordinate to {lean}`U`, factors through an isomorphism onto the small twisted
 chains. -/
 lemma isIso_smallTwistedChainComplexLift (g : A ⟶ L.twistedChainComplex)
     (hg : ∀ n, LinearMap.range (g.f n).hom ≤ smallTwistedChains L U n) (hmono : ∀ n, Mono (g.f n))
@@ -596,8 +604,8 @@ section Subspace
 
 variable (A : Set X)
 
-/-- The twisted chains of a subspace `A`, with `L` restricted to `A`, push forward onto exactly the
-twisted chains of `X` supported in `A`. -/
+/-- The twisted chains of a subspace {lean}`A`, with {lean}`L` restricted to {lean}`A`, push forward
+onto exactly the twisted chains of {lean}`X` supported in {lean}`A`. -/
 lemma range_twistedChainComplexMap_subtypeVal_f (n : ℕ) :
     LinearMap.range
         ((twistedChainComplexMap (TopCat.ofHom (ContinuousMap.subtypeVal A)) L).f n).hom =
@@ -605,8 +613,8 @@ lemma range_twistedChainComplexMap_subtypeVal_f (n : ℕ) :
   have : Set.range (TopCat.ofHom (ContinuousMap.subtypeVal A)) = A := by ext; simp
   rw [range_twistedChainComplexMap_f _ L Topology.IsInducing.subtypeVal n, this]
 
-/-- The twisted chain complex of a subspace `A`, with `L` restricted to `A`, is isomorphic to the
-complex of twisted chains of `X` supported in `A`. -/
+/-- The twisted chain complex of a subspace {lean}`A`, with {lean}`L` restricted to {lean}`A`, is
+isomorphic to the complex of twisted chains of {lean}`X` supported in {lean}`A`. -/
 def subspaceTwistedChainComplexIso :
     ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L).twistedChainComplex ≅
       smallTwistedChainComplex L (fun _ : Unit ↦ A) :=
@@ -616,14 +624,14 @@ def subspaceTwistedChainComplexIso :
   asIso (smallTwistedChainComplexLift _ hg)
 
 /-- The subspace comparison followed by the inclusion of small chains is the map induced by the
-inclusion of `A` into `X`. -/
+inclusion of {lean}`A` into {lean}`X`. -/
 @[reassoc (attr := simp)]
 lemma subspaceTwistedChainComplexIso_hom_ι :
     (subspaceTwistedChainComplexIso L A).hom ≫ smallTwistedChainComplexι L (fun _ : Unit ↦ A) =
       twistedChainComplexMap (TopCat.ofHom (ContinuousMap.subtypeVal A)) L :=
   smallTwistedChainComplexLift_ι _ fun n ↦ (range_twistedChainComplexMap_subtypeVal_f L A n).le
 
-/-- The inverse subspace comparison followed by the map induced by the inclusion of `A` is the
+/-- The inverse subspace comparison followed by the map induced by the inclusion of {lean}`A` is the
 inclusion of small chains. -/
 @[reassoc (attr := simp)]
 lemma subspaceTwistedChainComplexIso_inv_twistedChainComplexMap :
@@ -632,15 +640,15 @@ lemma subspaceTwistedChainComplexIso_inv_twistedChainComplexMap :
       smallTwistedChainComplexι L (fun _ : Unit ↦ A) := by
   rw [Iso.inv_comp_eq, subspaceTwistedChainComplexIso_hom_ι]
 
-/-- The inclusion of the twisted chains of `X` supported in `S` into those supported in `T`, for
-`S ⊆ T`. -/
+/-- The inclusion of the twisted chains of {lean}`X` supported in {lean}`S` into those supported in
+{lean}`T`, for $`S \subseteq T`. -/
 abbrev smallTwistedChainComplexSubsetInclusion {S T : Set X} (h : S ⊆ T) :
     smallTwistedChainComplex L (fun _ : Unit ↦ S) ⟶ smallTwistedChainComplex L (fun _ : Unit ↦ T) :=
   smallTwistedChainComplexInclusion fun n ↦ smallTwistedChains_mono L _ _ id (fun _ ↦ h) n
 
-/-- For `S ⊆ T`, the inclusion of the chains of `X` supported in `S` into those supported in `T`
-corresponds, under the subspace comparisons, to the map induced by the inclusion of `S` into
-`T`. -/
+/-- For $`S \subseteq T`, the inclusion of the chains of {lean}`X` supported in {lean}`S` into those
+supported in {lean}`T` corresponds, under the subspace comparisons, to the map induced by the
+inclusion of {lean}`S` into {lean}`T`. -/
 @[reassoc]
 lemma smallTwistedChainComplexSubsetInclusion_comp_subspaceTwistedChainComplexIso_inv
     {S T : Set X} (h : S ⊆ T) :
@@ -650,9 +658,9 @@ lemma smallTwistedChainComplexSubsetInclusion_comp_subspaceTwistedChainComplexIs
     ← cancel_mono (smallTwistedChainComplexι L (fun _ : Unit ↦ T))]
   simp
 
-/-- Along the inclusion of a subset `S` containing every member of `U`, pushing forward identifies
-the twisted chains of `S` subordinate to the preimages of the members of `U` with the twisted
-chains of `X` subordinate to `U`. -/
+/-- Along the inclusion of a subset {lean}`S` containing every member of {lean}`U`, pushing forward
+identifies the twisted chains of {lean}`S` subordinate to the preimages of the members of {lean}`U`
+with the twisted chains of {lean}`X` subordinate to {lean}`U`. -/
 lemma isIso_smallTwistedChainComplexMap_subtypeVal {S : Set X} (hUS : ∀ i, U i ⊆ S) :
     IsIso (smallTwistedChainComplexMap (fun i ↦ TopCat.ofHom (ContinuousMap.subtypeVal S) ⁻¹' U i)
       U (TopCat.ofHom (ContinuousMap.subtypeVal S)) L id
@@ -673,9 +681,9 @@ lemma isIso_smallTwistedChainComplexMap_subtypeVal {S : Set X} (hUS : ∀ i, U i
     obtain ⟨b, rfl⟩ := hc
     exact ⟨b, rfl⟩
 
-/-- The inclusion of the twisted chains of `X` supported in `S` into those supported in `T` is a
-quasi-isomorphism exactly when the inclusion `S ⊆ T` induces a quasi-isomorphism on twisted chains,
-with `L` restricted to `S` and `T`. -/
+/-- The inclusion of the twisted chains of {lean}`X` supported in {lean}`S` into those supported in
+{lean}`T` is a quasi-isomorphism exactly when the inclusion $`S \subseteq T` induces a
+quasi-isomorphism on twisted chains, with {lean}`L` restricted to {lean}`S` and {lean}`T`. -/
 lemma quasiIso_smallTwistedChainComplexInclusion_iff {S T : Set X} (h : S ⊆ T) :
     QuasiIso (smallTwistedChainComplexSubsetInclusion L h) ↔
       QuasiIso (subsetTwistedChainComplexMap L h) := by
@@ -688,8 +696,8 @@ end Subspace
 section Projective
 
 open Classical in
-/-- The projection of twisted chains onto the chains subordinate to `U`, keeping the summand of
-each simplex lying in a member of `U` and killing the summand of every other simplex. -/
+/-- The projection of twisted chains onto the chains subordinate to {lean}`U`, keeping the summand
+of each simplex lying in a member of {lean}`U` and killing the summand of every other simplex. -/
 private def smallTwistedChainsRetraction (n : ℕ) :
     L.twistedChainComplex.X n ⟶ ModuleCat.of R (smallTwistedChains L U n) :=
   twistedChainComplexDesc L fun σ ↦
@@ -698,7 +706,7 @@ private def smallTwistedChainsRetraction (n : ℕ) :
         (ιTwistedChainComplex_mem_smallTwistedChains L U hσ))
     else 0
 
-/-- The retraction fixes the chains subordinate to `U`. -/
+/-- The retraction fixes the chains subordinate to {lean}`U`. -/
 private lemma smallTwistedChainsRetraction_apply {n : ℕ} {c : L.twistedChainComplex.X n}
     (hc : c ∈ smallTwistedChains L U n) :
     ((smallTwistedChainsRetraction L U n).hom c : L.twistedChainComplex.X n) = c := by
@@ -711,7 +719,7 @@ private lemma smallTwistedChainsRetraction_apply {n : ℕ} {c : L.twistedChainCo
     ιTwistedChainComplex_twistedChainComplexDesc, dite_eq_left hσ, ModuleCat.ofHom_apply,
     LinearMap.codRestrict_apply]
 
-/-- The retraction splits the inclusion of the chains subordinate to `U`. -/
+/-- The retraction splits the inclusion of the chains subordinate to {lean}`U`. -/
 private lemma ofHom_subtype_comp_smallTwistedChainsRetraction (n : ℕ) :
     ModuleCat.ofHom (smallTwistedChains L U n).subtype ≫ smallTwistedChainsRetraction L U n =
       𝟙 _ := by
@@ -719,14 +727,14 @@ private lemma ofHom_subtype_comp_smallTwistedChainsRetraction (n : ℕ) :
   rw [ModuleCat.comp_apply, ModuleCat.id_apply]
   exact smallTwistedChainsRetraction_apply L U c.property
 
-/-- The projection of twisted chains onto the complex of chains subordinate to `U`, in degree `n`,
-keeping the summand of each simplex lying in a member of `U` and killing the summand of every other
-simplex. -/
+/-- The projection of twisted chains onto the complex of chains subordinate to {lean}`U`, in degree
+{lean}`n`, keeping the summand of each simplex lying in a member of {lean}`U` and killing the
+summand of every other simplex. -/
 def smallTwistedChainComplexRetraction (n : ℕ) :
     L.twistedChainComplex.X n ⟶ (smallTwistedChainComplex L U).X n :=
   smallTwistedChainsRetraction L U n ≫ eqToHom (smallTwistedChainComplex_X L U n).symm
 
-/-- The projection onto the chains subordinate to `U` splits their inclusion. -/
+/-- The projection onto the chains subordinate to {lean}`U` splits their inclusion. -/
 @[reassoc (attr := simp)]
 lemma smallTwistedChainComplexι_f_comp_smallTwistedChainComplexRetraction (n : ℕ) :
     (smallTwistedChainComplexι L U).f n ≫ smallTwistedChainComplexRetraction L U n = 𝟙 _ := by
@@ -734,8 +742,8 @@ lemma smallTwistedChainComplexι_f_comp_smallTwistedChainComplexRetraction (n : 
     ← Category.assoc (ModuleCat.ofHom _), ofHom_subtype_comp_smallTwistedChainsRetraction,
     Category.id_comp, eqToHom_trans, eqToHom_refl]
 
-/-- The projection onto the chains subordinate to `U` keeps the summand of a simplex lying in a
-member of `U`. -/
+/-- The projection onto the chains subordinate to {lean}`U` keeps the summand of a simplex lying in
+a member of {lean}`U`. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_smallTwistedChainComplexRetraction_smallTwistedChainComplexι_f {n : ℕ}
     {σ : (TopCat.toSSet.obj X) _⦋n⦌} (hσ : σ ∈ (X.smallSingularSubcomplex U).obj _) :
@@ -747,8 +755,8 @@ lemma ιTwistedChainComplex_smallTwistedChainComplexRetraction_smallTwistedChain
     ιTwistedChainComplex_twistedChainComplexDesc_assoc, dite_eq_left hσ, ← ModuleCat.ofHom_comp,
     LinearMap.subtype_comp_codRestrict, ModuleCat.ofHom_hom]
 
-/-- The projection onto the chains subordinate to `U` kills the summand of a simplex lying in no
-member of `U`. -/
+/-- The projection onto the chains subordinate to {lean}`U` kills the summand of a simplex lying in
+no member of {lean}`U`. -/
 @[simp]
 lemma ιTwistedChainComplex_smallTwistedChainComplexRetraction_of_notMem {n : ℕ}
     {σ : (TopCat.toSSet.obj X) _⦋n⦌} (hσ : σ ∉ (X.smallSingularSubcomplex U).obj _) :
@@ -756,7 +764,7 @@ lemma ιTwistedChainComplex_smallTwistedChainComplexRetraction_of_notMem {n : �
   rw [smallTwistedChainComplexRetraction, smallTwistedChainsRetraction,
     ιTwistedChainComplex_twistedChainComplexDesc_assoc, dite_eq_right hσ, zero_comp]
 
-/-- The projection onto the chains subordinate to `U` is natural in the local coefficient
+/-- The projection onto the chains subordinate to {lean}`U` is natural in the local coefficient
 system. -/
 @[reassoc]
 lemma smallTwistedChainComplexRetraction_naturality
@@ -777,8 +785,9 @@ lemma smallTwistedChainComplexRetraction_naturality
     simp [smallTwistedChainComplexι_f, twistedChainComplexCoefficientMap_f_ι_apply]
   · simp [hσ]
 
-/-- If every fibre of `L` is projective, then so is every degree of the complex of twisted chains
-subordinate to `U`: it is a retract of the corresponding degree of the twisted chain complex. -/
+/-- If every fibre of {lean}`L` is projective, then so is every degree of the complex of twisted
+chains subordinate to {lean}`U`: it is a retract of the corresponding degree of the twisted chain
+complex. -/
 instance projective_smallTwistedChainComplex_X [∀ x, Projective (L.obj x)] (n : ℕ) :
     Projective ((smallTwistedChainComplex L U).X n) := by
   rw [smallTwistedChainComplex_X]

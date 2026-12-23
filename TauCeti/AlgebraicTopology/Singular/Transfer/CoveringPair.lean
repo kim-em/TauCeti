@@ -10,37 +10,44 @@ public import TauCeti.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
 public import TauCeti.AlgebraicTopology.Singular.Transfer.PermutationLocalSystem
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology of a pair whose subspace covers a weak model of the ambient space
 
-Let `(D, S)` be a pair of spaces and `p : S → B` a covering map which extends to a weak homotopy
-equivalence `π : D → B`. For instance `D` may be the unit disc bundle of a real line bundle over
-`B` and `S` its unit sphere bundle, a double cover of `B`; or `D` the mapping cylinder of `p`. Then
-the relative homology of `(D, S)` is the homology of `B` with local coefficients, shifted by one:
+Let $`(D, S)` be a pair of spaces and $`p : S \to B` a covering map which extends to a weak homotopy
+equivalence $`\pi : D \to B`. For instance $`D` may be the unit disc bundle of a real line bundle
+over $`B` and $`S` its unit sphere bundle, a double cover of $`B`; or $`D` the mapping cylinder of
+$`p`. Then the relative homology of $`(D, S)` is the homology of $`B` with local coefficients,
+shifted by one:
 
-`Hₙ₊₁(D, S; R) ≅ Hₙ(B; L)`
+$`H_{n+1}(D, S; R) \cong H_n(B; L)`
 
-(`TopPair.singularHomologySuccIsoTwistedHomology`), where `L` is any local system on `B` making
+({forward}`TopPair.singularHomologySuccIsoTwistedHomology`), where $`L` is any local system on $`B`
+making
 
-`0 ⟶ L ⟶ R[p] ⟶ R ⟶ 0`
+$`0 \longrightarrow L \longrightarrow R[p] \longrightarrow R \longrightarrow 0`
 
-short exact, `R[p]` being the permutation local system of `p` and `R[p] ⟶ R` its augmentation,
-which adds up the coefficients of the sheets. So `L` is the kernel of the augmentation; for a double
-cover it is the sign local system of the involution exchanging the sheets.
+short exact, $`R[p]` being the permutation local system of $`p` and $`R[p] \longrightarrow R` its
+augmentation, which adds up the coefficients of the sheets. So $`L` is the kernel of the
+augmentation; for a double cover it is the sign local system of the involution exchanging the
+sheets.
 
-The singular chains of `S` are the chains of `B` twisted by `R[p]`, with `p_*` induced by the
-augmentation (`IsCoveringMap.singularChainComplexPermutationIso_hom_comp_augmentation`). So the
-chains of `B` twisted by `L` are the kernel of `p_* = π_* ∘ i_*`, where `i : S ⟶ D` is the
-inclusion, and the isomorphism is the lift of the connecting map of the pair along this kernel
-(`CategoryTheory.ShortComplex.ShortExact.liftδIso`): `π_*` is a quasi-isomorphism, and the cokernel
-of `i_*` is the relative chain complex of the pair. Followed by the map `Hₙ(B; L) ⟶ Hₙ(S)`, it is
-the connecting map `Hₙ₊₁(D, S) ⟶ Hₙ(S)` of the pair
-(`TopPair.singularHomologySuccIsoTwistedHomology_hom_comp`).
+The singular chains of $`S` are the chains of $`B` twisted by $`R[p]`, with $`p_*` induced by the
+augmentation ({name}`IsCoveringMap.singularChainComplexPermutationIso_hom_comp_augmentation`). So
+the chains of $`B` twisted by $`L` are the kernel of $`p_* = \pi_* \circ i_*`, where
+$`i : S \longrightarrow D` is the inclusion, and the isomorphism is the lift of the connecting map
+of the pair along this kernel ({name}`CategoryTheory.ShortComplex.ShortExact.liftδIso`): $`\pi_*` is
+a quasi-isomorphism, and the cokernel of $`i_*` is the relative chain complex of the pair. Followed
+by the map $`H_n(B; L) \longrightarrow H_n(S)`, it is the connecting map
+$`H_{n+1}(D, S) \longrightarrow H_n(S)` of the pair
+({forward}`TopPair.singularHomologySuccIsoTwistedHomology_hom_comp`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H (homology with local coefficients and the local
+* A. Hatcher, _Algebraic Topology_, Section 3.H (homology with local coefficients and the local
   system of a covering space).
 -/
 
@@ -57,8 +64,9 @@ namespace TopPair
 variable (P : TopPair.{u}) {B : TopCat.{u}} {p : P.snd ⟶ B} (hp : IsCoveringMap p)
   (π : P.fst ⟶ B) (hπ : P.map ≫ π = p) (R : Type u) [Ring R]
 
-/-- The comparison of the chains of `B` with constant coefficients with singular chains, the latter
-written as the chains of the singular simplicial set of `B`, as in the chain complexes of a pair. -/
+/-- The comparison of the chains of {lean}`B` with constant coefficients with singular chains, the
+latter written as the chains of the singular simplicial set of {lean}`B`, as in the chain complexes
+of a pair. -/
 private def constantIso :
     LocalCoefficientSystem.twistedChainComplex.{u, u, u}
         ((constantFunctor B).obj (ModuleCat.of R R)) ≅
@@ -66,8 +74,9 @@ private def constantIso :
   LocalCoefficientSystem.twistedChainComplexConstantIso.{u, u, u} B (ModuleCat.of R R)
 
 include hπ in
-/-- On chains, the augmentation of the permutation local system of `p` is `p_* = π_* ∘ i_*`, read
-through the comparison of the chains of the covering space with twisted chains of the base. -/
+/-- On chains, the augmentation of the permutation local system of {lean}`p` is
+$`p_* = \pi_* \circ i_*`, read through the comparison of the chains of the covering space with
+twisted chains of the base. -/
 private lemma permutationIso_inv_comp_chainComplexMap :
     (hp.singularChainComplexPermutationIso R).symm.hom ≫
         SSet.chainComplexMap (TopCat.toSSet.map P.map) (ModuleCat.of R R) ≫
@@ -99,10 +108,11 @@ private lemma quasiIso_chainComplexMap_comp_constantIso_inv :
     hπw.quasiIso_chainComplexMap (ModuleCat.of R R)
   infer_instance
 
-/-- **The relative homology of a pair over a covering.** Let `p : S ⟶ B` be a covering map, the
-restriction of a weak homotopy equivalence `π : D ⟶ B` to the subspace `S` of the pair `(D, S)`,
-and let `L ⟶ R[p] ⟶ R` be a short exact sequence of local systems on `B` ending with the
-augmentation of the permutation local system of `p`. Then `Hₙ₊₁(D, S; R) ≅ Hₙ(B; L)`. -/
+/-- *The relative homology of a pair over a covering.* Let $`p : S \longrightarrow B` be a covering
+map, the restriction of a weak homotopy equivalence $`\pi : D \longrightarrow B` to the subspace
+$`S` of the pair $`(D, S)`, and let $`L \longrightarrow R[p] \longrightarrow R` be a short exact
+sequence of local systems on {lean}`B` ending with the augmentation of the permutation local system
+of {lean}`p`. Then $`H_{n+1}(D, S; R) \cong H_n(B; L)`. -/
 def singularHomologySuccIsoTwistedHomology (n : ℕ) :
     P.singularHomology (ModuleCat.of R R) (n + 1) ≅ L.twistedHomology n :=
   (P.shortExact_singularChainComplexShortComplex (ModuleCat.of R R)).liftδIso
@@ -112,8 +122,9 @@ def singularHomologySuccIsoTwistedHomology (n : ℕ) :
     (permutationIso_inv_comp_chainComplexMap P hp π hπ R)
     (quasiIso_chainComplexMap_comp_constantIso_inv P π hπw) (n + 1) n rfl
 
-/-- The isomorphism `Hₙ₊₁(D, S) ≅ Hₙ(B; L)`, followed by the map `Hₙ(B; L) ⟶ Hₙ(B; R[p]) ≅ Hₙ(S)`
-induced by `L ⟶ R[p]`, is the connecting map `Hₙ₊₁(D, S) ⟶ Hₙ(S)` of the pair. -/
+/-- The isomorphism $`H_{n+1}(D, S) \cong H_n(B; L)`, followed by the map
+$`H_n(B; L) \longrightarrow H_n(B; R[p]) \cong H_n(S)` induced by $`L \longrightarrow R[p]`, is the
+connecting map $`H_{n+1}(D, S) \longrightarrow H_n(S)` of the pair. -/
 @[reassoc]
 theorem singularHomologySuccIsoTwistedHomology_hom_comp (n : ℕ) :
     (P.singularHomologySuccIsoTwistedHomology hp π hπ hπw hι n).hom ≫

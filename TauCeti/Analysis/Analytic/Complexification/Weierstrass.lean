@@ -19,38 +19,43 @@ import TauCeti.Analysis.Complex.Weierstrass
 import TauCeti.Analysis.Polynomial.SimpleRoots.Basic
 import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Weierstrass
 import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real analytic Weierstrass preparation and division theorems
 
-Let `E` be a finite-dimensional real normed space, let `f : E × ℝ → ℝ` be real analytic at
-`(x₀, t₀)`, and suppose that the vertical slice `t ↦ f (x₀, t)` vanishes to finite order `d` at
-`t₀`. Then near `(x₀, t₀)`, `f (x, t) = P_x (t - t₀) * u (x, t)`, where `P_x` is the monic
-polynomial of degree `d` whose lower coefficients are real analytic functions of `x` vanishing at
-`x₀`, and `u` is real analytic and nonvanishing at `(x₀, t₀)`
-(`AnalyticAt.exists_weierstrassPreparation_real`). Any real analytic `g` can be divided by such a
-real Weierstrass polynomial `P_x`, with a real analytic quotient and a remainder of degree less
-than `d` in `t - t₀` whose coefficients are real analytic in `x`
-(`AnalyticAt.exists_weierstrassDivision_monicOfCoeff_real`), and hence also by any real analytic
-`f` of finite vertical order (`AnalyticAt.exists_weierstrassDivision_real`). The polynomials are
-written with `TauCeti.Polynomial.monicOfCoeff`, matching the complex theorems
-`AnalyticAt.exists_weierstrassPreparation` and `AnalyticAt.exists_weierstrassDivision_monicOfCoeff`.
+Let $`E` be a finite-dimensional real normed space, let $`f : E \times \mathbb{R} \to \mathbb{R}` be
+real analytic at $`(x_0, t_0)`, and suppose that the vertical slice $`t \mapsto f (x_0, t)` vanishes
+to finite order $`d` at $`t_0`. Then near $`(x_0, t_0)`, $`f(x, t) = P_x(t - t_0) \cdot u(x, t)`,
+where $`P_x` is the monic polynomial of degree $`d` whose lower coefficients are real analytic
+functions of $`x` vanishing at $`x_0`, and $`u` is real analytic and nonvanishing at $`(x_0, t_0)`
+({forward}`AnalyticAt.exists_weierstrassPreparation_real`). Any real analytic $`g` can be divided by
+such a real Weierstrass polynomial $`P_x`, with a real analytic quotient and a remainder of degree
+less than $`d` in $`t - t_0` whose coefficients are real analytic in $`x`
+({forward}`AnalyticAt.exists_weierstrassDivision_monicOfCoeff_real`), and hence also by any real
+analytic $`f` of finite vertical order ({forward}`AnalyticAt.exists_weierstrassDivision_real`). The
+polynomials are written with {name}`TauCeti.Polynomial.monicOfCoeff`, matching the complex theorems
+{name}`AnalyticAt.exists_weierstrassPreparation` and
+{name}`AnalyticAt.exists_weierstrassDivision_monicOfCoeff`.
 
 The real existence theorems are deduced from the complex ones by choosing a basis to pass to
-`Fin n → ℝ`, extending to a holomorphic function commuting with complex conjugation, and applying
-uniqueness (`TauCeti.eventuallyEq_of_weierstrassPreparation`,
-`TauCeti.eventuallyEq_of_weierstrassDivision`) to deduce conjugation symmetry
-(`TauCeti.eventually_apply_star_of_weierstrassPreparation`,
-`TauCeti.eventually_apply_star_of_weierstrassDivision`). The complex slice has order `d` because
-the order of a holomorphic function at a real point can be computed on the real line
-(`AnalyticAt.analyticOrderAt_comp_ofReal`).
+{forward_lean}`Fin n → ℝ`, extending to a holomorphic function commuting with complex conjugation,
+and applying uniqueness ({name}`TauCeti.eventuallyEq_of_weierstrassPreparation`,
+{name}`TauCeti.eventuallyEq_of_weierstrassDivision`) to deduce conjugation symmetry
+({forward}`TauCeti.eventually_apply_star_of_weierstrassPreparation`,
+{forward}`TauCeti.eventually_apply_star_of_weierstrassDivision`). The complex slice has order $`d`
+because the order of a holomorphic function at a real point can be computed on the real line
+({name}`AnalyticAt.analyticOrderAt_comp_ofReal`).
 
-Uniqueness of the real Weierstrass division and preparation data holds on any real normed space `E`
-without finite-dimensionality (`TauCeti.eventuallyEq_of_weierstrassDivision_real`,
-`TauCeti.eventuallyEq_of_weierstrassPreparation_real`), by pulling back along real lines to
-`Unit → ℝ`, complexifying, and applying complex uniqueness and the line-restriction identity
-principle (`AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul`). We also
-record `Sum.elim` coordinate specializations on `(σ ⊕ Unit → ℝ)` for direct use with `IsNashAt`.
+Uniqueness of the real Weierstrass division and preparation data holds on any real normed space $`E`
+without finite-dimensionality ({forward}`TauCeti.eventuallyEq_of_weierstrassDivision_real`,
+{forward}`TauCeti.eventuallyEq_of_weierstrassPreparation_real`), by pulling back along real lines to
+{lean}`Unit → ℝ`, complexifying, and applying complex uniqueness and the line-restriction identity
+principle ({name}`AnalyticAt.eventuallyEq_zero_iff_forall_eventuallyEq_zero_comp_add_smul`). We also
+record {name}`Sum.elim` coordinate specializations on {forward_lean}`(σ ⊕ Unit → ℝ)` for direct use
+with the Nash-at-a-point predicate.
 
 Real Weierstrass polynomials are the starting point of the local analysis of real analytic
 functions: their discriminants and subresultants control the real roots, as in Łojasiewicz's
@@ -58,26 +63,27 @@ proof of the local structure of semianalytic sets.
 
 ## Main results
 
-* `TauCeti.eventually_apply_star_of_weierstrassPreparation`,
-  `TauCeti.eventually_apply_star_of_weierstrassDivision`: the coefficients, unit, quotient and
-  remainder of a Weierstrass preparation or division of holomorphic functions commuting with
+* {forward}`TauCeti.eventually_apply_star_of_weierstrassPreparation`,
+  {forward}`TauCeti.eventually_apply_star_of_weierstrassDivision`: the coefficients, unit, quotient
+  and remainder of a Weierstrass preparation or division of holomorphic functions commuting with
   conjugation themselves commute with conjugation near a real point.
-* `AnalyticAt.exists_weierstrassPreparation_real`: **real analytic Weierstrass preparation** on
-  `E × ℝ` for any finite-dimensional real normed space `E`.
-* `AnalyticAt.exists_weierstrassDivision_monicOfCoeff_real`,
-  `AnalyticAt.exists_weierstrassDivision_real`: **real analytic Weierstrass division** on `E × ℝ`,
-  by a real Weierstrass polynomial and by a real analytic function of finite vertical order.
-* `TauCeti.eventuallyEq_of_weierstrassDivision_real`,
-  `TauCeti.eventuallyEq_of_weierstrassPreparation_real`: uniqueness of the local real analytic
-  Weierstrass division and preparation on any real normed space `E`.
-* `TauCeti.eventuallyEq_of_weierstrassDivision_sumElim_real`,
-  `TauCeti.eventuallyEq_of_weierstrassPreparation_sumElim_real`: uniqueness of the local real
-  analytic Weierstrass division and preparation in `(σ ⊕ Unit → ℝ)` coordinates.
+* {forward}`AnalyticAt.exists_weierstrassPreparation_real`: *real analytic Weierstrass preparation*
+  on $`E \times \mathbb{R}` for any finite-dimensional real normed space $`E`.
+* {forward}`AnalyticAt.exists_weierstrassDivision_monicOfCoeff_real`,
+  {forward}`AnalyticAt.exists_weierstrassDivision_real`: *real analytic Weierstrass division* on
+  $`E \times \mathbb{R}`, by a real Weierstrass polynomial and by a real analytic function of finite
+  vertical order.
+* {forward}`TauCeti.eventuallyEq_of_weierstrassDivision_real`,
+  {forward}`TauCeti.eventuallyEq_of_weierstrassPreparation_real`: uniqueness of the local real
+  analytic Weierstrass division and preparation on any real normed space $`E`.
+* {forward}`TauCeti.eventuallyEq_of_weierstrassDivision_sumElim_real`,
+  {forward}`TauCeti.eventuallyEq_of_weierstrassPreparation_sumElim_real`: uniqueness of the local
+  real analytic Weierstrass division and preparation in {forward_lean}`(σ ⊕ Unit → ℝ)` coordinates.
 
 ## References
 
-* S. Łojasiewicz, *Introduction to Complex Analytic Geometry*, Birkhäuser, 1991.
-* S. G. Krantz, H. R. Parks, *A Primer of Real Analytic Functions*, second edition, Birkhäuser,
+* S. Łojasiewicz, _Introduction to Complex Analytic Geometry_, Birkhäuser, 1991.
+* S. G. Krantz, H. R. Parks, _A Primer of Real Analytic Functions_, second edition, Birkhäuser,
   2002, Section 6.1.
 -/
 
@@ -90,11 +96,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [StarAddMonoid E] [StarModule ℂ E] [ContinuousStar E]
 
-/-- **Conjugation symmetry of the Weierstrass preparation.** Let `f` commute with conjugation near
-a point `(x₀, w₀)` fixed by conjugation, and let `f (x, w) = P_x (w - w₀) * u (x, w)` be a
-Weierstrass preparation of `f` there. Then the coefficients of `P_x` and the unit `u` commute with
-conjugation near `x₀` and `(x₀, w₀)`; in particular they are real at real points near `x₀` and
-`(x₀, w₀)`. -/
+/-- *Conjugation symmetry of the Weierstrass preparation.* Let {lean}`f` commute with conjugation
+near a point $`(x_0, w_0)` fixed by conjugation, and let $`f(x, w) = P_x(w - w_0) \cdot u(x, w)` be
+a Weierstrass preparation of {lean}`f` there. Then the coefficients of $`P_x` and the unit {lean}`u`
+commute with conjugation near {lean}`x₀` and $`(x_0, w_0)`; in particular they are real at real
+points near {lean}`x₀` and $`(x_0, w_0)`. -/
 theorem eventually_apply_star_of_weierstrassPreparation {f : E × ℂ → ℂ} {x₀ : E} {w₀ : ℂ}
     {d : ℕ} {c : Fin d → E → ℂ} {u : E × ℂ → ℂ} (hx₀ : star x₀ = x₀) (hw₀ : star w₀ = w₀)
     (hf : ∀ᶠ p in 𝓝 (x₀, w₀), f (star p) = star (f p))
@@ -121,11 +127,12 @@ theorem eventually_apply_star_of_weierstrassPreparation {f : E × ℂ → ℂ} {
   · filter_upwards [huu] with p hp
     simp [hp]
 
-/-- **Conjugation symmetry of the Weierstrass division.** Let `g` and the coefficients `c i`
-commute with conjugation near a point `(x₀, w₀)` fixed by conjugation, and let
-`g (x, w) = P_x (w - w₀) * q (x, w) + ∑ i, r i x * (w - w₀) ^ i` be a Weierstrass division of `g`
-by the Weierstrass polynomial `P_x` with coefficients `c i x`. Then the quotient `q` and the
-remainder coefficients `r i` commute with conjugation near `(x₀, w₀)` and `x₀`. -/
+/-- *Conjugation symmetry of the Weierstrass division.* Let {lean}`g` and the coefficients $`c(i)`
+commute with conjugation near a point $`(x_0, w_0)` fixed by conjugation, and let
+$`g(x, w) = P_x(w - w_0) \cdot q(x, w) + \sum_i r(i, x) \cdot (w - w_0)^i` be a Weierstrass division
+of {lean}`g` by the Weierstrass polynomial $`P_x` with coefficients $`c(i, x)`. Then the quotient
+{lean}`q` and the remainder coefficients $`r(i)` commute with conjugation near $`(x_0, w_0)` and
+{lean}`x₀`. -/
 theorem eventually_apply_star_of_weierstrassDivision {g : E × ℂ → ℂ} {x₀ : E} {w₀ : ℂ}
     {d : ℕ} {c : Fin d → E → ℂ} {q : E × ℂ → ℂ} {r : Fin d → E → ℂ} (hx₀ : star x₀ = x₀)
     (hw₀ : star w₀ = w₀) (hc : ∀ i, AnalyticAt ℂ (c i) x₀) (hc0 : ∀ i, c i x₀ = 0)
@@ -162,7 +169,7 @@ namespace AnalyticAt
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The inclusion of the real points of `ι → ℂ` is real analytic. -/
+/-- The inclusion of the real points of $`\iota \to \mathbb{C}` is real analytic. -/
 private theorem analyticAt_ofReal_pi (x₀ : ι → ℝ) :
     AnalyticAt ℝ (fun x : ι → ℝ ↦ fun i ↦ (x i : ℂ)) x₀ :=
   analyticAt_pi_iff.2 fun i ↦ by
@@ -170,16 +177,18 @@ private theorem analyticAt_ofReal_pi (x₀ : ι → ℝ) :
       (Complex.ofRealCLM.analyticAt _).comp
         ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι ↦ ℝ) i).analyticAt x₀)
 
-/-- The inclusion of the real points of `(ι → ℂ) × ℂ` is real analytic. -/
+/-- The inclusion of the real points of $`(\iota \to \mathbb{C}) \times \mathbb{C}` is real
+analytic. -/
 private theorem analyticAt_ofReal_prod (x₀ : ι → ℝ) (t₀ : ℝ) :
     AnalyticAt ℝ (fun p : (ι → ℝ) × ℝ ↦ ((fun i ↦ (p.1 i : ℂ)), (p.2 : ℂ))) (x₀, t₀) :=
   ((analyticAt_ofReal_pi x₀).comp analyticAt_fst).prod <| by
     simpa [Function.comp_def] using
       (Complex.ofRealCLM.analyticAt _).comp (analyticAt_snd (𝕜 := ℝ) (p := (x₀, t₀)))
 
-/-- Let `φ` be real analytic at `x₀` with values fixed by conjugation, and let `F` be complex
-analytic at `φ x₀` and commute with conjugation near it. Then the real part of `F ∘ φ` is real
-analytic at `x₀`, and `F ∘ φ` is real near `x₀`. -/
+/-- Let {lean}`φ` be real analytic at {lean}`x₀` with values fixed by conjugation, and let {lean}`F`
+be complex analytic at {lean}`φ x₀` and commute with conjugation near it. Then the real part of
+$`F \circ \varphi` is real analytic at {lean}`x₀`, and $`F \circ \varphi` is real near {lean}`x₀`.
+-/
 private theorem analyticAt_re_comp_of_eventually_star {X Y : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℂ Y] [NormedSpace ℝ Y]
     [IsScalarTower ℝ ℂ Y] [Star Y] {φ : X → Y} {x₀ : X} (hφ : AnalyticAt ℝ φ x₀)
@@ -273,12 +282,14 @@ private theorem exists_weierstrassDivision_monicOfCoeff_real_pi {d : ℕ}
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Real analytic Weierstrass preparation theorem.** Let `E` be a finite-dimensional real normed
-space, let `f : E × ℝ → ℝ` be real analytic at `(x₀, t₀)`, and suppose the vertical slice
-`t ↦ f (x₀, t)` has finite order of vanishing `d` at `t₀`. Then there exist real analytic
-coefficient functions `c : Fin d → E → ℝ` vanishing at `x₀` and a real analytic function `u`
-nonvanishing at `(x₀, t₀)` such that near `(x₀, t₀)`,
-`f (x, t) = (TauCeti.Polynomial.monicOfCoeff (fun i ↦ c i x)).eval (t - t₀) * u (x, t)`. -/
+/-- *Real analytic Weierstrass preparation theorem.* Let {lean}`E` be a finite-dimensional real
+normed space, let $`f : E \times \mathbb{R} \to \mathbb{R}` be real analytic at $`(x_0, t_0)`, and
+suppose the vertical slice $`t \mapsto f (x_0, t)` has finite order of vanishing {lean}`d` at
+{lean}`t₀`. Then there exist real analytic coefficient functions
+$`c : \operatorname{Fin}(d) \to E \to \mathbb{R}` vanishing at {lean}`x₀` and a real analytic
+function $`u` nonvanishing at $`(x_0, t_0)` such that near $`(x_0, t_0)`,
+$`f(x, t) = P_x(t - t_0) \cdot u(x, t)`, where $`P_x` is the monic polynomial
+{name}`TauCeti.Polynomial.monicOfCoeff` with coefficients $`i \mapsto c(i, x)`. -/
 theorem exists_weierstrassPreparation_real {f : E × ℝ → ℝ}
     {x₀ : E} {t₀ : ℝ} {d : ℕ} (hf : AnalyticAt ℝ f (x₀, t₀))
     (hd : analyticOrderAt (fun t ↦ f (x₀, t)) t₀ = d) :
@@ -301,12 +312,16 @@ theorem exists_weierstrassPreparation_real {f : E × ℝ → ℝ}
     with p hp
   simpa [Function.comp_def, M] using hp
 
-/-- **Real analytic Weierstrass division by a Weierstrass polynomial.** Let `E` be a
-finite-dimensional real normed space, let `c : Fin d → E → ℝ` be real analytic at `x₀` with
-`c i x₀ = 0`, and let `g : E × ℝ → ℝ` be real analytic at `(x₀, t₀)`. Then there exist `q` real
-analytic at `(x₀, t₀)` and `r : Fin d → E → ℝ` real analytic at `x₀` such that near `(x₀, t₀)`,
-`g (x, t) = (TauCeti.Polynomial.monicOfCoeff (fun i ↦ c i x)).eval (t - t₀) * q (x, t) +
-  ∑ i : Fin d, r i x * (t - t₀) ^ (i : ℕ)`. -/
+/-- *Real analytic Weierstrass division by a Weierstrass polynomial.* Let {lean}`E` be a
+finite-dimensional real normed space, let {lean}`c : Fin d → E → ℝ` be real analytic at {lean}`x₀`
+with $`c i x_0 = 0`, and let $`g : E \times \mathbb{R} \to \mathbb{R}` be real analytic at
+$`(x_0, t_0)`. Then there exist $`q` real analytic at $`(x_0, t_0)` and
+$`r : \operatorname{Fin}(d) \to E \to \mathbb{R}` real analytic at {lean}`x₀` such that near
+$`(x_0, t_0)`,
+$`g(x, t) = P_x(t - t_0) \cdot q(x, t) + \sum_{i : \operatorname{Fin}(d)} r(i, x) \cdot (t - t_0)^{i}`,
+where $`P_x` is the monic polynomial {name}`TauCeti.Polynomial.monicOfCoeff` with coefficients
+$`i \mapsto c(i, x)`.
+-/
 theorem exists_weierstrassDivision_monicOfCoeff_real {d : ℕ}
     {c : Fin d → E → ℝ} {g : E × ℝ → ℝ} {x₀ : E} {t₀ : ℝ}
     (hg : AnalyticAt ℝ g (x₀, t₀)) (hc : ∀ i, AnalyticAt ℝ (c i) x₀) (hc0 : ∀ i, c i x₀ = 0) :
@@ -329,11 +344,14 @@ theorem exists_weierstrassDivision_monicOfCoeff_real {d : ℕ}
     with p hp
   simpa [Function.comp_def, M] using hp
 
-/-- **Real analytic Weierstrass division theorem.** Let `E` be a finite-dimensional real normed
-space, let `f, g : E × ℝ → ℝ` be real analytic at `(x₀, t₀)`, and suppose the vertical slice
-`t ↦ f (x₀, t)` has finite order of vanishing `d` at `t₀`. Then there exist `q` real analytic at
-`(x₀, t₀)` and `r : Fin d → E → ℝ` real analytic at `x₀` such that near `(x₀, t₀)`,
-`g (x, t) = f (x, t) * q (x, t) + ∑ i : Fin d, r i x * (t - t₀) ^ (i : ℕ)`. -/
+/-- *Real analytic Weierstrass division theorem.* Let {lean}`E` be a finite-dimensional real normed
+space, let $`f, g : E \times \mathbb{R} \to \mathbb{R}` be real analytic at $`(x_0, t_0)`, and
+suppose the vertical slice $`t \mapsto f (x_0, t)` has finite order of vanishing {lean}`d` at
+{lean}`t₀`. Then there exist $`q` real analytic at $`(x_0, t_0)` and
+$`r : \operatorname{Fin}(d) \to E \to \mathbb{R}` real analytic at {lean}`x₀` such that near
+$`(x_0, t_0)`,
+$`g(x, t) = f(x, t) \cdot q(x, t) + \sum_{i : \operatorname{Fin}(d)} r(i, x) \cdot (t - t_0)^{i}`.
+-/
 theorem exists_weierstrassDivision_real {f g : E × ℝ → ℝ} {x₀ : E} {t₀ : ℝ} {d : ℕ}
     (hg : AnalyticAt ℝ g (x₀, t₀)) (hf : AnalyticAt ℝ f (x₀, t₀))
     (hd : analyticOrderAt (fun t ↦ f (x₀, t)) t₀ = d) :
@@ -350,8 +368,9 @@ end AnalyticAt
 
 namespace TauCeti
 
-/-- The 1-dimensional base case (`Unit → ℝ`) of `eventuallyEq_of_weierstrassDivision_real`, proved
-by complexification and `TauCeti.eventuallyEq_of_weierstrassDivision`. -/
+/-- The 1-dimensional base case ({lean}`Unit → ℝ`) of
+{forward}`eventuallyEq_of_weierstrassDivision_real`, proved by complexification and
+{name}`TauCeti.eventuallyEq_of_weierstrassDivision`. -/
 private theorem eventuallyEq_of_weierstrassDivision_real_unit {x₀ : Unit → ℝ} {t₀ : ℝ}
     {d : ℕ} {c : Fin d → (Unit → ℝ) → ℝ} {q q' : (Unit → ℝ) × ℝ → ℝ}
     {r r' : Fin d → (Unit → ℝ) → ℝ}
@@ -408,10 +427,12 @@ private theorem eventuallyEq_of_weierstrassDivision_real_unit {x₀ : Unit → �
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Uniqueness of the local real analytic Weierstrass division.** Two real Weierstrass divisions
-`(monicOfCoeff c).eval (t - t₀) * q + ∑ i, r i x * (t - t₀) ^ i` and
-`(monicOfCoeff c).eval (t - t₀) * q' + ∑ i, r' i x * (t - t₀) ^ i` that agree near `(x₀, t₀)` have
-the same quotient germ at `(x₀, t₀)` and the same remainder coefficient germs at `x₀`. -/
+/-- *Uniqueness of the local real analytic Weierstrass division.* Two real Weierstrass divisions
+$`\operatorname{monicOfCoeff}(c)(t - t_0) \cdot q + \sum_i r(i, x) \cdot (t - t_0)^i` and
+$`\operatorname{monicOfCoeff}(c)(t - t_0) \cdot q' + \sum_i r'(i, x) \cdot (t - t_0)^i` that agree
+near $`(x_0, t_0)` have the same quotient germ at $`(x_0, t_0)` and the same remainder coefficient
+germs at {lean}`x₀`.
+-/
 theorem eventuallyEq_of_weierstrassDivision_real {x₀ : E} {t₀ : ℝ}
     {d : ℕ} {c : Fin d → E → ℝ} {q q' : E × ℝ → ℝ} {r r' : Fin d → E → ℝ}
     (hc : ∀ i, AnalyticAt ℝ (c i) x₀) (hc0 : ∀ i, c i x₀ = 0)
@@ -459,10 +480,11 @@ theorem eventuallyEq_of_weierstrassDivision_real {x₀ : E} {t₀ : ℝ}
         simpa [Pi.sub_apply] using sub_eq_zero.2 ht
     exact hsub.mono fun x hx ↦ sub_eq_zero.1 hx
 
-/-- **Uniqueness of the local real analytic Weierstrass preparation.** If two real Weierstrass
-factorizations `(monicOfCoeff c).eval (t - t₀) * u` and `(monicOfCoeff c').eval (t - t₀) * u'` of
-the same degree `d` agree near `(x₀, t₀)`, where `c i x₀ = 0` and `u' (x₀, t₀) ≠ 0`, then they
-have the same coefficient germs at `x₀` and the same unit germ at `(x₀, t₀)`. -/
+/-- *Uniqueness of the local real analytic Weierstrass preparation.* If two real Weierstrass
+factorizations $`\operatorname{monicOfCoeff}(c)(t - t_0) \cdot u` and
+$`\operatorname{monicOfCoeff}(c')(t - t_0) \cdot u'` of the same degree {lean}`d` agree near
+$`(x_0, t_0)`, where $`c i x_0 = 0` and {lean}`u' (x₀, t₀) ≠ 0`, then they have the same coefficient
+germs at {lean}`x₀` and the same unit germ at $`(x_0, t_0)`. -/
 theorem eventuallyEq_of_weierstrassPreparation_real {x₀ : E} {t₀ : ℝ}
     {d : ℕ} {c c' : Fin d → E → ℝ} {u u' : E × ℝ → ℝ}
     (hc : ∀ i, AnalyticAt ℝ (c i) x₀) (hc0 : ∀ i, c i x₀ = 0)
@@ -496,7 +518,7 @@ theorem eventuallyEq_of_weierstrassPreparation_real {x₀ : E} {t₀ : ℝ}
   filter_upwards [hdiv_q, hu'_ne] with p hp hne
   exact (div_eq_one_iff_eq hne).1 hp
 
-/-- **Uniqueness of local real analytic Weierstrass division in `σ ⊕ Unit` coordinates.** -/
+/-- *Uniqueness of local real analytic Weierstrass division in {lean}`σ ⊕ Unit` coordinates.* -/
 theorem eventuallyEq_of_weierstrassDivision_sumElim_real {σ : Type*} [Fintype σ]
     {x₀ : σ → ℝ} {t₀ : ℝ} {d : ℕ} {c : Fin d → (σ → ℝ) → ℝ}
     {q q' : (σ ⊕ Unit → ℝ) → ℝ} {r r' : Fin d → (σ → ℝ) → ℝ}
@@ -520,7 +542,7 @@ theorem eventuallyEq_of_weierstrassDivision_sumElim_real {σ : Type*} [Fintype �
   filter_upwards [(L.symm.continuous.tendsto' _ (x₀, t₀) (by simp [L])).eventually hqq'] with p hp
   simpa only [Function.comp_apply, L.apply_symm_apply] using hp
 
-/-- **Uniqueness of local real analytic Weierstrass preparation in `σ ⊕ Unit` coordinates.** -/
+/-- *Uniqueness of local real analytic Weierstrass preparation in {lean}`σ ⊕ Unit` coordinates.* -/
 theorem eventuallyEq_of_weierstrassPreparation_sumElim_real {σ : Type*} [Fintype σ]
     {x₀ : σ → ℝ} {t₀ : ℝ} {d : ℕ} {c c' : Fin d → (σ → ℝ) → ℝ}
     {u u' : (σ ⊕ Unit → ℝ) → ℝ}

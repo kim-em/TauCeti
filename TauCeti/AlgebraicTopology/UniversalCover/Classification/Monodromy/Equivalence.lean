@@ -10,27 +10,32 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCove
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Reconstruction
 public import TauCeti.CategoryTheory.Groupoid.ConnectedFunctor
 public import TauCeti.Topology.Covering.Monodromy.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covers are classified by fundamental-groupoid actions
 
-Let `X` be path connected, locally path connected and semilocally simply connected. This file
+Let $`X` be path connected, locally path connected and semilocally simply connected. This file
 proves that monodromy
 
-  `TauCeti.ConnectedCoveringSpace.transitiveMonodromyFunctor X :`
-  `  ConnectedCoveringSpace X ⥤ TransitiveFundamentalGroupoidAction X`
+  {forward_lean (ns := TauCeti)}`TauCeti.ConnectedCoveringSpace.transitiveMonodromyFunctor X` : a
+  functor from {forward}`TauCeti.ConnectedCoveringSpace` of $`X` (ConnectedCoveringSpace) to
+  {forward}`TauCeti.TransitiveFundamentalGroupoidAction` of $`X`
+  (TransitiveFundamentalGroupoidAction)
 
 is an equivalence of categories. Full faithfulness is already available: it is the lifting
-criterion, packaged in `TauCeti.Topology.Covering.Monodromy.Connected`. What is proved here is
-essential surjectivity, which is the reconstruction of a cover from an action.
+criterion, packaged in {module}`TauCeti.Topology.Covering.Monodromy.Connected`. What is proved here
+is essential surjectivity, which is the reconstruction of a cover from an action.
 
-The reconstruction has two steps. A fibrewise transitive action `F` restricts at a basepoint
-`x₀` to a transitive, nonempty action of `π₁(X, x₀)` on `F.obj x₀`; quotienting the universal
-cover by the stabiliser of a point of that set produces a connected cover whose fibre over `x₀`
-is equivariantly equivalent to `F.obj x₀`, which is
-`TauCeti.UniversalCover.transitiveActionFiberEquiv`. That is an isomorphism of the two actions
+The reconstruction has two steps. A fibrewise transitive action $`F` restricts at a basepoint
+$`x_0` to a transitive, nonempty action of $`\pi_1(X, x_0)` on $`F(x_0)`; quotienting the universal
+cover by the stabiliser of a point of that set produces a connected cover whose fibre over $`x_0`
+is equivariantly equivalent to $`F(x_0)`, which is
+{name}`TauCeti.UniversalCover.transitiveActionFiberEquiv`. That is an isomorphism of the two actions
 at one object only. The second step upgrades it to a natural isomorphism of functors on the whole
-fundamental groupoid, by `TauCeti.Groupoid.natIsoOfEnd`: a path from `x₀` transports the
+fundamental groupoid, by {name}`TauCeti.Groupoid.natIsoOfEnd`: a path from $`x_0` transports the
 equivalence to any other point, and the transported equivalence does not depend on the path
 precisely because the two choices differ by a loop, on which equivariance applies.
 
@@ -40,38 +45,39 @@ is also what makes the fibres of a connected cover nonempty; semilocal simple co
 what produces the universal cover the reconstruction quotients.
 
 Dropping both restrictions — connectedness of the cover, transitivity of the action — gives the
-classification of *all* covering spaces of `X` by *all* functors from its fundamental groupoid to
+classification of _all_ covering spaces of $`X` by _all_ functors from its fundamental groupoid to
 types. Full faithfulness is again the lifting criterion, already packaged in
-`TauCeti.Topology.Covering.Monodromy.Basic` and `…Monodromy.Full`, and essential surjectivity is
-again reconstruction at `x₀` followed by transport, but the cover reconstructed from an arbitrary
-`π₁(X, x₀)`-set is the balanced product of
-`TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic`
-rather than a quotient of
-the universal cover by a stabiliser: the latter is connected, so it can only realise a transitive
-action, while the former realises the disjoint union of one such quotient per orbit in one step.
+{module}`TauCeti.Topology.Covering.Monodromy.Basic` and
+{module}`TauCeti.Topology.Covering.Monodromy.Full`, and essential surjectivity is again
+reconstruction at $`x_0` followed by transport, but the cover reconstructed from an arbitrary
+$`\pi_1(X, x_0)`-set is the balanced product of
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic` rather than a
+quotient of the universal cover by a stabiliser: the latter is connected, so it can only realise a
+transitive action, while the former realises the disjoint union of one such quotient per orbit in
+one step.
 
 ## Main declarations
 
-* `TauCeti.FundamentalGroupoidAction.basepointMulAction`: the action of `π₁(X, x₀)` on the value
-  of a fundamental-groupoid action at `x₀`.
-* `TauCeti.ConnectedCoveringSpace.exists_monodromyFunctor_iso`: every fibrewise transitive action
-  is the monodromy of a connected cover.
-* `TauCeti.ConnectedCoveringSpace.monodromyEquivalence`: **connected covering spaces of `X` are
-  equivalent to transitive fundamental-groupoid actions.**
-* `TauCeti.CoveringSpace.exists_monodromyFunctor_iso`: every fundamental-groupoid action is the
-  monodromy of a covering space.
-* `TauCeti.CoveringSpace.monodromyEquivalence`: **covering spaces of `X` are equivalent to
-  functors from its fundamental groupoid to types.**
+* {forward}`TauCeti.FundamentalGroupoidAction.basepointMulAction`: the action of $`\pi_1(X, x_0)` on
+  the value of a fundamental-groupoid action at $`x_0`.
+* {forward}`TauCeti.ConnectedCoveringSpace.exists_monodromyFunctor_iso`: every fibrewise transitive
+  action is the monodromy of a connected cover.
+* {forward}`TauCeti.ConnectedCoveringSpace.monodromyEquivalence`: *connected covering spaces of $`X`
+  are equivalent to transitive fundamental-groupoid actions.*
+* {forward}`TauCeti.CoveringSpace.exists_monodromyFunctor_iso`: every fundamental-groupoid action is
+  the monodromy of a covering space.
+* {forward}`TauCeti.CoveringSpace.monodromyEquivalence`: *covering spaces of $`X` are equivalent to
+  functors from its fundamental groupoid to types.*
 
 ## References
 
 This is the monodromy-functor classification of covering spaces, with connected covers corresponding
-to transitive actions; see Hatcher, *Algebraic Topology*, Section 1.3. It consumes the based-path
+to transitive actions; see Hatcher, _Algebraic Topology_, Section 1.3. It consumes the based-path
 universal cover adapted from Kim Morrison's
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292), the stabiliser-cover
-reconstruction of `TauCeti.AlgebraicTopology.UniversalCover.Classification.Reconstruction`, and the
-balanced-product cover of
-`TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic`.
+reconstruction of {module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.Reconstruction`,
+and the balanced-product cover of
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic`.
 -/
 
 public section
@@ -87,8 +93,8 @@ namespace FundamentalGroupoidAction
 
 variable {X : Type u} [TopologicalSpace X]
 
-/-- The value of a fundamental-groupoid action at `x₀` carries an action of `π₁(X, x₀)`, the
-vertex group of the fundamental groupoid at `x₀`. -/
+/-- The value of a fundamental-groupoid action at {lean}`x₀` carries an action of $`\pi_1(X, x_0)`,
+the vertex group of the fundamental groupoid at {lean}`x₀`. -/
 @[instance_reducible]
 def basepointMulAction (F : FundamentalGroupoid X ⥤ Type u) (x₀ : X) :
     MulAction (FundamentalGroup X x₀) (F.obj (FundamentalGroupoid.mk x₀)) where
@@ -113,8 +119,8 @@ namespace ConnectedCoveringSpace
 variable {X : TopCat.{u}} [PathConnectedSpace X] [LocallyPathConnectedSpace X]
   [SemilocallySimplyConnectedSpace X]
 
-/-- **Every fibrewise transitive fundamental-groupoid action is the monodromy of a connected
-covering space.** The cover is the quotient of the universal cover by the stabiliser of a point
+/-- *Every fibrewise transitive fundamental-groupoid action is the monodromy of a connected
+covering space.* The cover is the quotient of the universal cover by the stabiliser of a point
 in the value of the action at a basepoint. -/
 theorem exists_monodromyFunctor_iso (F : FundamentalGroupoid X ⥤ Type u)
     (hF : FundamentalGroupoidAction.isFiberwiseTransitive X F) :
@@ -151,8 +157,8 @@ instance transitiveMonodromyFunctor_essSurj :
 instance transitiveMonodromyFunctor_isEquivalence :
     (transitiveMonodromyFunctor X).IsEquivalence where
 
-/-- **The classification of connected covering spaces by transitive fundamental-groupoid
-actions.** Over a path-connected, locally path-connected, semilocally simply connected base,
+/-- *The classification of connected covering spaces by transitive fundamental-groupoid
+actions.* Over a path-connected, locally path-connected, semilocally simply connected base,
 monodromy is an equivalence from connected covering spaces to fibrewise transitive actions of
 the fundamental groupoid. -/
 def monodromyEquivalence (X : TopCat.{u}) [PathConnectedSpace X] [LocallyPathConnectedSpace X]
@@ -173,7 +179,7 @@ namespace CoveringSpace
 variable {X : TopCat.{u}} [PathConnectedSpace X] [LocallyPathConnectedSpace X]
   [SemilocallySimplyConnectedSpace X]
 
-/-- **Every fundamental-groupoid action is the monodromy of a covering space.** The cover is the
+/-- *Every fundamental-groupoid action is the monodromy of a covering space.* The cover is the
 balanced product of the universal cover with the value of the action at a basepoint. -/
 theorem exists_monodromyFunctor_iso (F : FundamentalGroupoid X ⥤ Type u) :
     ∃ p : CoveringSpace X, Nonempty ((monodromyFunctor X).obj p ≅ F) := by
@@ -199,7 +205,7 @@ instance monodromyFunctor_essSurj : (monodromyFunctor X).EssSurj where
 /-- Covering-space monodromy is fully faithful and essentially surjective. -/
 instance monodromyFunctor_isEquivalence : (monodromyFunctor X).IsEquivalence where
 
-/-- **The classification of covering spaces by fundamental-groupoid actions.** Over a
+/-- *The classification of covering spaces by fundamental-groupoid actions.* Over a
 path-connected, locally path-connected, semilocally simply connected base, monodromy is an
 equivalence from covering spaces to functors from the fundamental groupoid to types. -/
 def monodromyEquivalence (X : TopCat.{u}) [PathConnectedSpace X] [LocallyPathConnectedSpace X]

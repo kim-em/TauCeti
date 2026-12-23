@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Analytic.ChangeOrigin
 public import TauCeti.Topology.Order.FiniteFamily
 
+set_option doc.verso true
+
 /-!
 # Distinct ordered analytic branches
 
@@ -18,8 +20,8 @@ with exactly the same range as the original family. Thus repeated root labels ca
 without losing analyticity or any roots. The selection is fixed throughout the neighborhood;
 it is not a pointwise sorting operation. Zero branches and empty families are allowed.
 
-The collision hypothesis is essential: the germs `x ↦ x` and `x ↦ -x` coincide at zero but
-their distinct-value count changes there. For polynomial root branches, persistence of
+The collision hypothesis is essential: the germs $`x \mapsto x` and $`x \mapsto -x` coincide at zero
+but their distinct-value count changes there. For polynomial root branches, persistence of
 collisions must be established before applying the ordering theorem.
 
 ## References

@@ -13,31 +13,39 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Analytic.ExtractZeros
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.LinearAlgebra.HermiteInterpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic Hermite interpolation quotients
 
-Given a function `f : 𝕜 → 𝕜` analytic at each point of `K` and a finite set `S` of interpolation
-nodes with multiplicities `m : 𝕜 → ℕ`, this file constructs an interpolating polynomial `P` matching
-the jets `iteratedDeriv k f a` for `a ∈ S`, `k < m a`, together with an analytic quotient `q` on
-an open neighbourhood `U' ⊇ K` (obtained from `{z | AnalyticAt 𝕜 f z} \ (S \ K)`) such that
-`f z - P.eval z = (∏ a ∈ S, (z - a) ^ m a) * q z` for all `z ∈ U'`.
+Given a function $`f : \mathbb{k} \to \mathbb{k}` analytic at each point of $`K` and a finite set
+$`S` of interpolation nodes with multiplicities $`m : \mathbb{k} \to \mathbb{N}`, this file
+constructs an interpolating polynomial $`P` matching the jets
+$`\operatorname{iteratedDeriv}(k, f, a)` for $`a \in S`, $`k < m(a)`, together with an analytic
+quotient $`q` on an open neighbourhood $`U' \supseteq K` (obtained from
+$`\{z \mid \operatorname{AnalyticAt}(\mathbb{k}, f, z)\} \setminus (S \setminus K)`) such that
+$`f(z) - P(z) = \left(\prod_{a \in S} (z - a)^{m(a)}\right) q(z)` for all $`z \in U'`.
 
 ## Main results
 
-* `AnalyticOnNhd.exists_polynomial_sub_eq_prod_pow_mul_and_iteratedDeriv_eq`: existence of the
-  interpolating polynomial `P` and analytic quotient `q` on an open neighbourhood `U'` of `K`.
+* {forward}`AnalyticOnNhd.exists_polynomial_sub_eq_prod_pow_mul_and_iteratedDeriv_eq`: existence of
+  the interpolating polynomial $`P` and analytic quotient $`q` on an open neighbourhood $`U'` of
+  $`K`.
 -/
 
 public section
 
 open Polynomial Set
 
-/-- **Analytic Hermite interpolation quotient.** Let `f : 𝕜 → 𝕜` be analytic at every point of
-`K : Set 𝕜`, and let `S : Finset 𝕜` be a finite set of nodes with multiplicities `m : 𝕜 → ℕ`. Then
-there exist a polynomial `P : 𝕜[X]`, an open neighbourhood `U'` of `K`, and a function `q` analytic
-on `U'` such that `P.eval` matches the jets `iteratedDeriv k f a` for `a ∈ S` and `k < m a`, and
-`f z - P.eval z = (∏ a ∈ S, (z - a) ^ m a) * q z` for all `z ∈ U'`. -/
+/-- *Analytic Hermite interpolation quotient.* Let $`f : \mathbb{k} \to \mathbb{k}` be analytic at
+every point of {lean}`K : Set 𝕜`, and let {lean}`S : Finset 𝕜` be a finite set of nodes with
+multiplicities $`m : \mathbb{k} \to \mathbb{N}`. Then there exist a polynomial $`P : \mathbb{k}[X]`,
+an open neighbourhood $`U'` of {lean}`K`, and a function $`q` analytic on $`U'` such that
+{name}`Polynomial.eval` of $`P` matches the jets $`\operatorname{iteratedDeriv}(k, f, a)` for
+$`a \in S` and $`k < m(a)`, and $`f(z) - P(z) = \left(\prod_{a \in S} (z - a)^{m(a)}\right) q(z)`
+for all $`z \in U'`. -/
 theorem AnalyticOnNhd.exists_polynomial_sub_eq_prod_pow_mul_and_iteratedDeriv_eq
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [CharZero 𝕜] [CompleteSpace 𝕜] {K : Set 𝕜} {f : 𝕜 → 𝕜}

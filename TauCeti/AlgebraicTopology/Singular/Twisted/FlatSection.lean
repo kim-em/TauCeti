@@ -9,48 +9,52 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 public import TauCeti.AlgebraicTopology.Singular.Triple
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing ordinary homology forward along a flat section
 
-Let `f : X ⟶ Y` be a continuous map, `K` a local coefficient system on `Y` and `M` a module. A
-morphism `s` from the constant system `M` on `X` to the pullback `f*K`, that is, a family of
-linear maps `s x : M ⟶ K(f x)` compatible with transport, is a flat section of `f*K` with values
-in `Hom(M, -)`. It turns ordinary singular homology of `X` with coefficients in `M` into twisted
-homology of `Y` with coefficients in `K`:
+Let $`f : X \longrightarrow Y` be a continuous map, $`K` a local coefficient system on $`Y` and $`M`
+a module. A morphism $`s` from the constant system $`M` on $`X` to the pullback $`f\cdot K`, that
+is, a family of linear maps $`s x : M \longrightarrow K(f x)` compatible with transport, is a flat
+section of $`f\cdot K` with values in $`\operatorname{Hom}(M, -)`. It turns ordinary singular
+homology of $`X` with coefficients in $`M` into twisted homology of $`Y` with coefficients in $`K`:
 
-`Hₖ(X; M) ≅ Hₖ(X; M) (twisted, constant) ⟶ Hₖ(X; f*K) ⟶ Hₖ(Y; K)`,
+$`H_k(X; M) \cong H_k(X; M)\ (\text{twisted, constant}) \longrightarrow H_k(X; f\cdot K) \longrightarrow H_k(Y; K)`,
 
 the comparison of constant twisted coefficients with ordinary coefficients, the change of
-coefficients along `s`, and the map induced by `f`
-(`TauCeti.LocalCoefficientSystem.sectionHomologyMap`). On chains a simplex `σ` with coefficient
-`m` goes to the simplex `f ∘ σ` with coefficient `s (σ 0) m`. The same composite is defined for a
-map of pairs (`TopPair.sectionHomologyMap`), and it commutes with the maps from absolute to
-relative homology (`TopPair.singularHomologyπ_comp_sectionHomologyMap`), with the connecting
-morphisms of pairs (`TopPair.singularHomologyδ_comp_sectionHomologyMap`) and of triples
-(`TauCeti.TopTriple.singularHomologyδ_comp_sectionHomologyMap`), the flat section being restricted
-to the subspace, with changes of coefficients
-(`TopPair.sectionHomologyMap_comp_twistedHomologyCoefficientMap`), and with maps of pairs into the
-source, the section being pulled back along them
-(`TopPair.singularHomologyMap_comp_sectionHomologyMap`). Precomposed with a right inverse along
-which the section becomes constant, it is a change of coefficients of ordinary homology
-(`TopPair.singularHomologyMap_comp_sectionHomologyMap_of_comp_eq_id`).
+coefficients along $`s`, and the map induced by $`f`
+({forward}`TauCeti.LocalCoefficientSystem.sectionHomologyMap`). On chains a simplex $`\sigma` with
+coefficient $`m` goes to the simplex $`f \circ \sigma` with coefficient $`s (\sigma 0) m`. The same
+composite is defined for a map of pairs ({forward}`TopPair.sectionHomologyMap`), and it commutes
+with the maps from absolute to relative homology
+({forward}`TopPair.singularHomologyπ_comp_sectionHomologyMap`), with the connecting morphisms of
+pairs ({forward}`TopPair.singularHomologyδ_comp_sectionHomologyMap`) and of triples
+({forward}`TauCeti.TopTriple.singularHomologyδ_comp_sectionHomologyMap`), the flat section being
+restricted to the subspace, with changes of coefficients
+({forward}`TopPair.sectionHomologyMap_comp_twistedHomologyCoefficientMap`), and with maps of pairs
+into the source, the section being pulled back along them
+({forward}`TopPair.singularHomologyMap_comp_sectionHomologyMap`). Precomposed with a right inverse
+along which the section becomes constant, it is a change of coefficients of ordinary homology
+({forward}`TopPair.singularHomologyMap_comp_sectionHomologyMap_of_comp_eq_id`).
 
-For a Serre fibration `p : E → B` and `K` the local system `b ↦ H₀(p⁻¹(b); R)`, the classes of
-the points of `E` in their fibres form such a section; the resulting map relates the homology of
-`E` to the homology of the base with coefficients in the components of the fibres.
+For a Serre fibration $`p : E \to B` and $`K` the local system $`b \mapsto H_0(p^{-1}(b); R)`, the
+classes of the points of $`E` in their fibres form such a section; the resulting map relates the
+homology of $`E` to the homology of the base with coefficients in the components of the fibres.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.sectionHomologyMap`: `Hₖ(X; M) ⟶ Hₖ(Y; K)` for a flat section
-  of `f*K`.
-* `TopPair.sectionHomologyMap`: its relative form, for a map of pairs.
-* `TopPair.subspaceSection`: the restriction of a flat section to the subspace of a pair.
-* `TopPair.pullbackSection`: the pullback of a flat section along a map of pairs.
+* {forward}`TauCeti.LocalCoefficientSystem.sectionHomologyMap`:
+  $`H_k(X; M) \longrightarrow H_k(Y; K)` for a flat section of $`f\cdot K`.
+* {forward}`TopPair.sectionHomologyMap`: its relative form, for a map of pairs.
+* {forward}`TopPair.subspaceSection`: the restriction of a flat section to the subspace of a pair.
+* {forward}`TopPair.pullbackSection`: the pullback of a flat section along a map of pairs.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H, for homology with local coefficients.
 -/
 
@@ -68,10 +72,12 @@ variable {R : Type u} [Ring R] {X Y : TopCat.{v}} (f : X ⟶ Y)
   (K : LocalCoefficientSystem.{u, v, max v w} R Y) {M : ModuleCat.{max v w} R}
   (s : (constantFunctor X).obj M ⟶ (pullback f.hom).obj K)
 
-/-- **Pushing ordinary homology forward along a flat section.** For a continuous map `f : X ⟶ Y`,
-a local system `K` on `Y` and a morphism `s` from the constant system `M` on `X` to `f*K`, the map
-`Hₖ(X; M) ⟶ Hₖ(Y; K)`: ordinary homology as twisted homology with constant coefficients, followed
-by the change of coefficients along `s` and the map induced by `f`. -/
+/-- *Pushing ordinary homology forward along a flat section.* For a continuous map
+$`f : X \longrightarrow Y`, a local system {lean}`K` on {lean}`Y` and a morphism {lean}`s` from the
+constant system {lean}`M` on {lean}`X` to $`f\cdot K`, the map
+$`H_k(X; M) \longrightarrow H_k(Y; K)`: ordinary homology as twisted homology with constant
+coefficients, followed by the change of coefficients along {lean}`s` and the map induced by
+{lean}`f`. -/
 def sectionHomologyMap (k : ℕ) :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{max v w} R) k).obj M).obj X ⟶
       twistedHomology K k :=
@@ -94,11 +100,12 @@ variable {R : Type u} [Ring R] {P Q : TopPair.{v}} (f : P ⟶ Q)
   (K : LocalCoefficientSystem.{u, v, max v w} R Q.fst) {M : ModuleCat.{max v w} R}
   (s : (constantFunctor P.fst).obj M ⟶ (pullback (Hom.fst f).hom).obj K)
 
-/-- **Pushing ordinary relative homology forward along a flat section.** For a map of pairs
-`f : P ⟶ Q`, a local system `K` on `Q` and a morphism `s` from the constant system `M` on `P` to
-`f*K`, the map `Hₖ(P; M) ⟶ Hₖ(Q; K)`: ordinary relative homology as relative twisted homology with
-constant coefficients, followed by the change of coefficients along `s` and the map induced by
-`f`. -/
+/-- *Pushing ordinary relative homology forward along a flat section.* For a map of pairs
+$`f : P \longrightarrow Q`, a local system {lean}`K` on {lean}`Q` and a morphism {lean}`s` from the
+constant system {lean}`M` on {lean}`P` to $`f\cdot K`, the map
+$`H_k(P; M) \longrightarrow H_k(Q; K)`: ordinary relative homology as relative twisted homology with
+constant coefficients, followed by the change of coefficients along {lean}`s` and the map induced by
+{lean}`f`. -/
 def sectionHomologyMap (k : ℕ) : P.singularHomology M k ⟶ Q.twistedHomology K k :=
   (P.twistedHomologyConstantIso M k).inv ≫ P.twistedHomologyCoefficientMap s k ≫
     twistedHomologyMap f K k
@@ -151,10 +158,11 @@ lemma sectionHomologyMap_congr {f' : P ⟶ Q} (h : Hom.fst f = Hom.fst f') (k : 
   rw [sectionHomologyMap_def, sectionHomologyMap_def, twistedHomologyMap_congr K h,
     twistedHomologyCoefficientMap_comp, Category.assoc]
 
-/-- **Pushing forward along a flat section is natural in the target pair.** For maps of pairs
-`f : P ⟶ Q` and `g : Q ⟶ S`, a local system `K` on `S` and a flat section `s` of `f*(g*K)` over
-`P`, the pushforward along `s` followed by the map induced by `g` is the pushforward, along the
-composite map of pairs, of `s` read as a section of `(f ≫ g)*K`. -/
+/-- *Pushing forward along a flat section is natural in the target pair.* For maps of pairs
+$`f : P \longrightarrow Q` and $`g : Q \longrightarrow S`, a local system {lean}`K` on {lean}`S` and
+a flat section {lean}`s` of $`f\cdot(g\cdot K)` over {lean}`P`, the pushforward along {lean}`s`
+followed by the map induced by {lean}`g` is the pushforward, along the composite map of pairs, of
+{lean}`s` read as a section of $`(f \gg g)\cdot K`. -/
 @[reassoc]
 lemma sectionHomologyMap_comp_twistedHomologyMap {S : TopPair.{v}} (g : Q ⟶ S)
     (K : LocalCoefficientSystem.{u, v, max v w} R S.fst)
@@ -168,9 +176,9 @@ lemma sectionHomologyMap_comp_twistedHomologyMap {S : TopPair.{v}} (g : Q ⟶ S)
     ← twistedHomologyCoefficientMap_comp, Iso.inv_hom_id, twistedHomologyCoefficientMap_id,
     Category.id_comp]
 
-/-- The restriction of a flat section `s` of `f*K` over `P` to the subspace of `P`: a flat
-section of the pullback, along the map of subspaces, of the restriction of `K` to the subspace of
-`Q`. -/
+/-- The restriction of a flat section {lean}`s` of $`f\cdot K` over {lean}`P` to the subspace of
+{lean}`P`: a flat section of the pullback, along the map of subspaces, of the restriction of
+{lean}`K` to the subspace of {lean}`Q`. -/
 def subspaceSection :
     (constantFunctor P.snd).obj M ⟶ (pullback (Hom.snd f).hom).obj (Q.subspaceSystem K) :=
   (pullbackConstantIso P.map.hom M).inv ≫ (pullback P.map.hom).map s ≫
@@ -189,8 +197,9 @@ section Pullback
 
 variable {P' : TopPair.{v}} (g : P' ⟶ P)
 
-/-- The pullback of a flat section `s` of `f*K` over `P` along a map of pairs `g : P' ⟶ P`: a flat
-section of `(g ≫ f)*K` over `P'`, taking at `x` the value of `s` at `g x`. -/
+/-- The pullback of a flat section {lean}`s` of $`f\cdot K` over {lean}`P` along a map of pairs
+$`g : P' \longrightarrow P`: a flat section of $`(g \gg f)\cdot K` over {lean}`P'`, taking at $`x`
+the value of {lean}`s` at $`g(x)`. -/
 def pullbackSection :
     (constantFunctor P'.fst).obj M ⟶ (pullback (Hom.fst (g ≫ f)).hom).obj K :=
   (pullbackConstantIso (Hom.fst g).hom M).inv ≫ (pullback (Hom.fst g).hom).map s ≫
@@ -208,10 +217,10 @@ lemma pullbackSection_app (x : FundamentalGroupoid P'.fst) :
   exact (Category.id_comp _).trans
     (Category.comp_id (s.app ((FundamentalGroupoid.map (Hom.fst g).hom).obj x)))
 
-/-- **Pushing forward along a flat section is natural in the source pair.** For a map of pairs
-`g : P' ⟶ P`, the map induced by `g` on ordinary relative homology followed by the pushforward along
-a flat section `s` over `P` is the pushforward, along the composite map of pairs, of the pullback of
-`s` to `P'`. -/
+/-- *Pushing forward along a flat section is natural in the source pair.* For a map of pairs
+$`g : P' \longrightarrow P`, the map induced by {lean}`g` on ordinary relative homology followed by
+the pushforward along a flat section {lean}`s` over {lean}`P` is the pushforward, along the
+composite map of pairs, of the pullback of {lean}`s` to {lean}`P'`. -/
 @[reassoc]
 lemma singularHomologyMap_comp_sectionHomologyMap (k : ℕ) :
     P'.singularHomologyMap g M k ≫ sectionHomologyMap f K s k =
@@ -233,12 +242,13 @@ lemma singularHomologyMap_comp_sectionHomologyMap (k : ℕ) :
 
 end Pullback
 
-/-- **Pushing forward along a flat section, precomposed with a right inverse.** Let `g : Q ⟶ P` be
-a right inverse of the map of pairs `f : P ⟶ Q`, `s` a flat section of `f*K` over `P`, and
-`ι : K ⟶ N` a morphism to a constant system on `Q`. If the section, read at `g x` and carried by
-`ι`, is the same map `c : M ⟶ N` at every point `x` of `Q`, then the map induced by `g`, followed by
-the pushforward along `s` and the change of coefficients along `ι`, is the change of coefficients
-of ordinary relative homology along `c`. -/
+/-- *Pushing forward along a flat section, precomposed with a right inverse.* Let
+$`g : Q \longrightarrow P` be a right inverse of the map of pairs $`f : P \longrightarrow Q`,
+{lean}`s` a flat section of $`f\cdot K` over {lean}`P`, and $`\iota : K \longrightarrow N` a
+morphism to a constant system on {lean}`Q`. If the section, read at $`g(x)` and carried by
+{lean}`ι`, is the same map $`c : M \longrightarrow N` at every point $`x` of {lean}`Q`, then the map
+induced by {lean}`g`, followed by the pushforward along {lean}`s` and the change of coefficients
+along {lean}`ι`, is the change of coefficients of ordinary relative homology along {lean}`c`. -/
 lemma singularHomologyMap_comp_sectionHomologyMap_of_comp_eq_id (g : Q ⟶ P) (hgf : g ≫ f = 𝟙 Q)
     {N : ModuleCat.{max v w} R} (ι : K ⟶ (constantFunctor Q.fst).obj N) (c : M ⟶ N)
     (hc : ∀ x, s.app ((FundamentalGroupoid.map (Hom.fst g).hom).obj x) ≫
@@ -266,7 +276,7 @@ lemma singularHomologyMap_comp_sectionHomologyMap_of_comp_eq_id (g : Q ⟶ P) (h
   rw [hs, twistedHomologyConstantIso_hom_naturality, Iso.inv_hom_id_assoc]
 
 /-- The pushforward along a flat section commutes with the connecting morphisms of pairs, the
-section being restricted to the subspaces (`TopPair.subspaceSection`). -/
+section being restricted to the subspaces ({name}`TopPair.subspaceSection`). -/
 @[reassoc]
 lemma singularHomologyδ_comp_sectionHomologyMap (n m : ℕ) (h : m + 1 = n) :
     P.singularHomologyδ M n m h ≫
@@ -306,11 +316,12 @@ variable {R : Type u} [Ring R] {T T' : TopTriple.{v}} (φ : T ⟶ T')
   (K : LocalCoefficientSystem.{u, v, max v w} R T'.fst) {M : ModuleCat.{max v w} R}
   (s : (constantFunctor T.fst).obj M ⟶ (pullback (homFst φ).hom).obj K)
 
-/-- **The pushforward along a flat section commutes with the connecting morphisms of triples.**
-For a map of triples `φ : (X, A, B) ⟶ (X', A', B')`, a local system `K` on `X'` and a flat section
-`s` of `φ*K` over `X`, the connecting morphism `Hₙ(X, A; M) ⟶ Hₘ(A, B; M)` followed by the
-pushforward along the restriction of `s` to `A` is the pushforward along `s` followed by the
-connecting morphism `Hₙ(X', A'; K) ⟶ Hₘ(A', B'; K)`. -/
+/-- *The pushforward along a flat section commutes with the connecting morphisms of triples.* For a
+map of triples $`\varphi : (X, A, B) \longrightarrow (X', A', B')`, a local system {lean}`K` on
+$`X'` and a flat section {lean}`s` of $`\varphi\cdot K` over $`X`, the connecting morphism
+$`H_n(X, A; M) \longrightarrow H_m(A, B; M)` followed by the pushforward along the restriction of
+{lean}`s` to $`A` is the pushforward along {lean}`s` followed by the connecting morphism
+$`H_n(X', A'; K) \longrightarrow H_m(A', B'; K)`. -/
 @[reassoc]
 lemma singularHomologyδ_comp_sectionHomologyMap (n m : ℕ) (h : m + 1 = n) :
     T.singularHomologyδ M n m h ≫

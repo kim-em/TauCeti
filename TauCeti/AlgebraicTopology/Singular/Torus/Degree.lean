@@ -10,61 +10,69 @@ public import TauCeti.AlgebraicTopology.Cohomology.AddCircle.Pi
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient.Transpose
 public import TauCeti.AlgebraicTopology.Singular.Torus.AddCircle
 public import TauCeti.AlgebraicTopology.Singular.Torus.FirstHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a self-map of a torus is the determinant on first homology
 
-Let `Tⁿ = Fin n → ℝ / pℤ` be the torus of `n` additive circles, `p > 0`. Its top homology
-`Hₙ(Tⁿ; ℤ)` is free of rank one, so a continuous map `g : Tⁿ → Tⁿ` acts on it by an integer, the
-*degree* of `g`. This file proves that the degree is the determinant of the action `g_*` of `g` on
-`H₁(Tⁿ; ℤ) ≅ ℤⁿ`:
+Let $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}` be the torus of $`n` additive
+circles, $`p > 0`. Its top homology $`H_n(T^n; \mathbb{Z})` is free of rank one, so a continuous map
+$`g : T^n \to T^n` acts on it by an integer, the _degree_ of $`g`. This file proves that the degree
+is the determinant of the action $`g_*` of $`g` on $`H_1(T^n; \mathbb{Z}) \cong \mathbb{Z}^n`:
 
-`g_* z = det (g_* : H₁(Tⁿ; ℤ) → H₁(Tⁿ; ℤ)) • z` for every `z ∈ Hₙ(Tⁿ; ℤ)`
+$`g_*(z) = \det(g_* : H_1(T^n; \mathbb{Z}) \to H_1(T^n; \mathbb{Z})) \cdot z` for every
+$`z \in H_n(T^n; \mathbb{Z})`
 
-(`AddCircle.singularHomologyMap_pi_eq_det_smul`), and the same for every space homeomorphic to
-`Tⁿ` (`ContinuousMap.singularHomologyMap_eq_det_smul_of_homeomorph`). The map `g` is arbitrary:
-it need not be a homomorphism, nor a homeomorphism. For a homeomorphism, `g_*` is invertible on
-`H₁`, so its determinant, the degree, is a unit of `ℤ`, that is `±1`. For an integer matrix `A`,
-the map `x ↦ A • x` acts on `H₁(Tⁿ; ℤ) = ℤⁿ` by `A` (`Matrix.det_singularHomologyMap_smulVecHom`),
-so it has degree `det A` (`Matrix.singularHomologyMap_smulVecHom_eq_det_smul`). In particular a
-permutation of the circles of `Tⁿ` has degree its sign
-(`Equiv.Perm.singularHomologyMap_comp_eq_sign_smul`), and the swap of the two circles of `T²` has
-degree `-1` (`AddCircle.singularHomologyMap_comp_swap_eq_neg`).
+({forward}`AddCircle.singularHomologyMap_pi_eq_det_smul`), and the same for every space homeomorphic
+to $`T^n` ({forward}`ContinuousMap.singularHomologyMap_eq_det_smul_of_homeomorph`). The map $`g` is
+arbitrary: it need not be a homomorphism, nor a homeomorphism. For a homeomorphism, $`g_*` is
+invertible on $`H_1`, so its determinant, the degree, is a unit of $`\mathbb{Z}`, that is $`\pm1`.
+For an integer matrix $`A`, the map $`x \mapsto A \cdot x` acts on
+$`H_1(T^n; \mathbb{Z}) = \mathbb{Z}^n` by $`A` ({name}`Matrix.det_singularHomologyMap_smulVecHom`),
+so it has degree $`\det A` ({forward}`Matrix.singularHomologyMap_smulVecHom_eq_det_smul`). In
+particular a permutation of the circles of $`T^n` has degree its sign
+({forward}`Equiv.Perm.singularHomologyMap_comp_eq_sign_smul`), and the swap of the two circles of
+$`T^2` has degree $`-1` ({forward}`AddCircle.singularHomologyMap_comp_swap_eq_neg`).
 
 For continuous homomorphisms of tori the naturality of the Pontryagin isomorphism
-`⋀ⁿ H₁(Tⁿ) ≅ Hₙ(Tⁿ)` (`TopCat.pontryaginExteriorPower_naturality`) already computes the action on
-`Hₙ`. An arbitrary map is not a homomorphism, and the proof goes through cohomology, where the cup
-product is natural for all continuous maps:
+$`\bigwedge^n H_1(T^n) \cong H_n(T^n)`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Pontryagin.Exterior")}`TopCat.pontryaginExteriorPower_naturality`)
+already computes the action on $`H_n`. An arbitrary map is not a homomorphism, and the proof goes
+through cohomology, where the cup product is natural for all continuous maps:
 
-* the cup product identifies `Hⁿ(Tⁿ; ℤ)` with `⋀ⁿ H¹(Tⁿ; ℤ)`
-  (`AddCircle.bijective_singularCupExteriorPower_pi`), so `g^*` acts on `Hⁿ(Tⁿ; ℤ)` as
-  `⋀ⁿ g^* = det (g^*)` (`TopCat.singularCohomologyMap_eq_det_smul_of_surjective`,
-  `AddCircle.singularCohomologyMap_pi_eq_det_smul`);
-* by the universal coefficient theorem `g^*` on `H¹(Tⁿ; ℤ)` is the transpose of `g_*` on
-  `H₁(Tⁿ; ℤ)`, so the two have the same determinant (`TopCat.det_singularCohomologyMap_one`);
-* the Kronecker pairing `⟨g^* x, z⟩ = ⟨x, g_* z⟩` transports the scalar action on `Hⁿ(Tⁿ; ℤ)` to
-  the free module `Hₙ(Tⁿ; ℤ)`
-  (`TopCat.singularHomologyMap_eq_smul_of_singularCohomologyMap_eq_smul`).
+* the cup product identifies $`H^n(T^n; \mathbb{Z})` with $`\bigwedge^n H^1(T^n; \mathbb{Z})`
+  ({name}`AddCircle.bijective_singularCupExteriorPower_pi`), so $`g^*` acts on
+  $`H^n(T^n; \mathbb{Z})` as $`\bigwedge^n g^* = \det(g^*)`
+  ({name}`TopCat.singularCohomologyMap_eq_det_smul_of_surjective`,
+  {name}`AddCircle.singularCohomologyMap_pi_eq_det_smul`);
+* by the universal coefficient theorem $`g^*` on $`H^1(T^n; \mathbb{Z})` is the transpose of $`g_*`
+  on $`H_1(T^n; \mathbb{Z})`, so the two have the same determinant
+  ({name}`TopCat.det_singularCohomologyMap_one`);
+* the Kronecker pairing $`\langle g^*(x), z \rangle = \langle x, g_*(z) \rangle` transports the
+  scalar action on $`H^n(T^n; \mathbb{Z})` to the free module $`H_n(T^n; \mathbb{Z})`
+  ({name}`TopCat.singularHomologyMap_eq_smul_of_singularCohomologyMap_eq_smul`).
 
 On the two-torus this is the input for intersection numbers of curves: a self-map of a torus
-multiplies the class of `H₂` by the determinant of its action on `H₁`.
+multiplies the class of $`H_2` by the determinant of its action on $`H_1`.
 
 ## Main results
 
-* `AddCircle.singularHomologyMap_pi_eq_det_smul`: a self-map of `Tⁿ` acts on `Hₙ(Tⁿ; ℤ)` by the
-  determinant of its action on `H₁(Tⁿ; ℤ)`.
-* `ContinuousMap.singularHomologyMap_eq_det_smul_of_homeomorph`: the same for a self-map of any
-  space homeomorphic to `Tⁿ`.
-* `Matrix.singularHomologyMap_smulVecHom_eq_det_smul`: the map `x ↦ A • x` of an integer matrix
-  acts on `Hₙ(Tⁿ; ℤ)` by `det A`.
-* `Equiv.Perm.singularHomologyMap_comp_eq_sign_smul`: permuting the circles of `Tⁿ` by `σ` acts
-  on `Hₙ(Tⁿ; ℤ)` by `sign σ`.
-* `AddCircle.singularHomologyMap_comp_swap_eq_neg`: the swap of the two circles of `T²` acts on
-  `H₂(T²; ℤ)` by `-1`.
+* {forward}`AddCircle.singularHomologyMap_pi_eq_det_smul`: a self-map of $`T^n` acts on
+  $`H_n(T^n; \mathbb{Z})` by the determinant of its action on $`H_1(T^n; \mathbb{Z})`.
+* {forward}`ContinuousMap.singularHomologyMap_eq_det_smul_of_homeomorph`: the same for a self-map of
+  any space homeomorphic to $`T^n`.
+* {forward}`Matrix.singularHomologyMap_smulVecHom_eq_det_smul`: the map $`x \mapsto A \cdot x` of an
+  integer matrix acts on $`H_n(T^n; \mathbb{Z})` by $`\det A`.
+* {forward}`Equiv.Perm.singularHomologyMap_comp_eq_sign_smul`: permuting the circles of $`T^n` by
+  $`\sigma` acts on $`H_n(T^n; \mathbb{Z})` by $`\operatorname{sign}(\sigma)`.
+* {forward}`AddCircle.singularHomologyMap_comp_swap_eq_neg`: the swap of the two circles of $`T^2`
+  acts on $`H_2(T^2; \mathbb{Z})` by $`-1`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Example 3.16 (the cohomology ring of a torus is an exterior algebra) and Section 3.1,
   Theorem 3.2 (the universal coefficient theorem).
 -/
@@ -79,9 +87,10 @@ namespace AddCircle
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- **The degree of a self-map of a torus is its determinant on first homology.** For every
-continuous map `g` of the torus `Tⁿ = Fin n → ℝ / pℤ` to itself, `g_*` is multiplication on
-`Hₙ(Tⁿ; ℤ)` by the determinant of `g_*` on `H₁(Tⁿ; ℤ)`. -/
+/-- *The degree of a self-map of a torus is its determinant on first homology.* For every continuous
+map {lean}`g` of the torus $`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}` to itself,
+$`g_*` is multiplication on $`H_n(T^n; \mathbb{Z})` by the determinant of $`g_*` on
+$`H_1(T^n; \mathbb{Z})`. -/
 theorem singularHomologyMap_pi_eq_det_smul {n : ℕ}
     (g : TopCat.of (Fin n → AddCircle p) ⟶ TopCat.of (Fin n → AddCircle p))
     (z : ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj (𝟙_ _)).obj
@@ -102,10 +111,11 @@ end AddCircle
 
 namespace ContinuousMap
 
-/-- **The degree of a self-map of a space homeomorphic to a torus is its determinant on first
-homology.** If `X` is homeomorphic to the torus `Fin n → ℝ / pℤ`, then every continuous map
-`g : X → X` acts on `Hₙ(X; ℤ)` as multiplication by the determinant of its action on
-`H₁(X; ℤ)`. -/
+/-- *The degree of a self-map of a space homeomorphic to a torus is its determinant on first
+homology.* If {lean}`X` is homeomorphic to the torus
+$`\operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}`, then every continuous map $`g : X \to X` acts
+on $`H_n(X; \mathbb{Z})` as multiplication by the determinant of its action on
+$`H_1(X; \mathbb{Z})`. -/
 theorem singularHomologyMap_eq_det_smul_of_homeomorph {X : Type} [TopologicalSpace X] {n : ℕ}
     {p : ℝ} [Fact (0 < p)] (g : C(X, X)) (hX : Nonempty (X ≃ₜ (Fin n → AddCircle p)))
     (z : ((singularChains ℤ).obj (TopCat.of X)).homology n) :
@@ -146,10 +156,11 @@ open ContinuousMap (singularHomologyMap)
 
 variable {p : ℝ}
 
-/-- **An integer matrix acts on the top homology of a torus by its determinant.** For `p > 0` and
-an integer matrix `A` of size `n`, the map `x ↦ A • x` of the torus `Tⁿ = Fin n → ℝ / pℤ` is
-multiplication by `det A` on `Hₙ(Tⁿ; ℤ)`. For instance the swap of the two circles of `T²` acts
-by `-1`, the sign of the transposition, where the permanent of its matrix would be `1`. -/
+/-- *An integer matrix acts on the top homology of a torus by its determinant.* For $`p > 0` and an
+integer matrix {lean}`A` of size {lean}`n`, the map $`x \mapsto A \cdot x` of the torus
+$`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}` is multiplication by {lean}`det A` on
+$`H_n(T^n; \mathbb{Z})`. For instance the swap of the two circles of $`T^2` acts by $`-1`, the sign
+of the transposition, where the permanent of its matrix would be $`1`. -/
 theorem singularHomologyMap_smulVecHom_eq_det_smul {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     [Fact (0 < p)] (z : ((singularChains ℤ).obj (TopCat.of (Fin n → AddCircle p))).homology n) :
     singularHomologyMap ℤ n (A.smulVecHom (AddCircle p)).toContinuousMap z = A.det • z := by
@@ -164,9 +175,10 @@ open ContinuousMap (singularHomologyMap)
 
 variable {p : ℝ}
 
-/-- **Permuting the circles of a torus multiplies its top homology by the sign.** For `p > 0` and
-a permutation `σ` of `Fin n`, the map `x ↦ x ∘ σ` of the torus `Tⁿ = Fin n → ℝ / pℤ` is
-multiplication by `sign σ` on `Hₙ(Tⁿ; ℤ)`. -/
+/-- *Permuting the circles of a torus multiplies its top homology by the sign.* For $`p > 0` and a
+permutation {lean}`σ` of {lean}`Fin n`, the map $`x \mapsto x \circ \sigma` of the torus
+$`T^n = \operatorname{Fin}(n) \to \mathbb{R} / p\mathbb{Z}` is multiplication by {lean}`sign σ` on
+$`H_n(T^n; \mathbb{Z})`. -/
 theorem singularHomologyMap_comp_eq_sign_smul {n : ℕ} (σ : Perm (Fin n)) [Fact (0 < p)]
     (z : ((singularChains ℤ).obj (TopCat.of (Fin n → AddCircle p))).homology n) :
     singularHomologyMap ℤ n ⟨fun x ↦ x ∘ σ, by fun_prop⟩ z = (sign σ : ℤ) • z := by
@@ -185,8 +197,10 @@ open ContinuousMap (singularHomologyMap)
 
 variable {p : ℝ}
 
-/-- **The swap of the two circles of a two-torus has degree `-1`.** For `p > 0`, the map
-`(x₀, x₁) ↦ (x₁, x₀)` of `T² = Fin 2 → ℝ / pℤ` is multiplication by `-1` on `H₂(T²; ℤ)`. -/
+/-- *The swap of the two circles of a two-torus has degree $`-1`.* For $`p > 0`, the map
+$`(x_0, x_1) \mapsto (x_1, x_0)` of $`T^2 = \operatorname{Fin}(2) \to \mathbb{R} / p\mathbb{Z}` is
+multiplication by $`-1` on $`H_2(T^2; \mathbb{Z})`.
+-/
 theorem singularHomologyMap_comp_swap_eq_neg [Fact (0 < p)]
     (z : ((singularChains ℤ).obj (TopCat.of (Fin 2 → AddCircle p))).homology 2) :
     singularHomologyMap ℤ 2 ⟨fun x ↦ x ∘ Equiv.swap 0 1, by fun_prop⟩ z = -z := by

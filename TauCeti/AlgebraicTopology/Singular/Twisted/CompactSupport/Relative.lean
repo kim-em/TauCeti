@@ -9,49 +9,57 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Small.Relative
 public import TauCeti.Topology.Category.TopPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative singular homology with local coefficients has compact supports
 
-Let `(X, A)` be a pair of a space and a subset, and `L` a local coefficient system on `X`. For a
-map `π : X → Y` to a set and a subset `S ⊆ Y`, the pair over `S` is `(π⁻¹ S, π⁻¹ S ∩ A)`, included
-into `(X, A)` by `TopCat.restrictPreimagePairMap`. For instance, for a vector bundle with
-projection `π` and `A` the complement of the zero section, the pair over `S` is the Thom pair of
-the restriction of the bundle to `S` (`TauCeti.thomPairOver`); for `π` the identity it is the pair
-`(S, S ∩ A)`.
+Let $`(X, A)` be a pair of a space and a subset, and $`L` a local coefficient system on $`X`. For a
+map $`\pi : X \to Y` to a set and a subset $`S \subseteq Y`, the pair over $`S` is
+$`(\pi^{-1} S, \pi^{-1} S \cap A)`, included into $`(X, A)` by
+{name}`TopCat.restrictPreimagePairMap`. For instance, for a vector bundle with projection $`\pi` and
+$`A` the complement of the zero section, the pair over $`S` is the Thom pair of the restriction of
+the bundle to $`S`
+({name (scope := "TauCeti.Topology.VectorBundle.EulerClass")}`TauCeti.thomPairOver`); for $`\pi` the
+identity it is the pair $`(S, S \cap A)`.
 
-A relative twisted chain of `(X, A)` is the class of a chain of `X`, which is supported on the
+A relative twisted chain of $`(X, A)` is the class of a chain of $`X`, which is supported on the
 union of the images of finitely many simplices, a compact set. So it is the image of a relative
-chain of the pair over every `S` whose preimage contains that compact set
-(`TopPair.exists_isCompact_forall_mem_range_twistedChainComplexMap_restrictPreimagePairMap_f`), and
-the relative chains of the pairs over subsets inject into those of `(X, A)`. Consequently, if `S`
-is a monotone family of subsets of `Y`, indexed by a directed order, such that every compact subset
-of `X` lies in some `π⁻¹ (S i)`, then the relative twisted homology `Hₖ(X, A; L)` is the filtered
-colimit of the groups `Hₖ(π⁻¹ (S i), π⁻¹ (S i) ∩ A; L)`, with `L` restricted to each member:
+chain of the pair over every $`S` whose preimage contains that compact set
+({forward}`TopPair.exists_isCompact_forall_mem_range_twistedChainComplexMap_restrictPreimagePairMap_f`),
+and the relative chains of the pairs over subsets inject into those of $`(X, A)`. Consequently, if
+$`S` is a monotone family of subsets of $`Y`, indexed by a directed order, such that every compact
+subset of $`X` lies in some $`\pi^{-1}(S(i))`, then the relative twisted homology $`H_k(X, A; L)` is
+the filtered colimit of the groups $`H_k(\pi^{-1}(S(i)), \pi^{-1}(S(i)) \cap A; L)`, with $`L`
+restricted to each member:
 
-* every class of `Hₖ(X, A; L)` comes from some member
-  (`TopPair.exists_twistedHomologyMap_restrictPreimagePairMap_eq`);
-* a class of a member that vanishes in `Hₖ(X, A; L)` already vanishes in a larger member
-  (`TopPair.exists_homologyMap_restrictPreimagePairTwistedChainComplexMap_eq_zero`);
+* every class of $`H_k(X, A; L)` comes from some member
+  ({forward}`TopPair.exists_twistedHomologyMap_restrictPreimagePairMap_eq`);
+* a class of a member that vanishes in $`H_k(X, A; L)` already vanishes in a larger member
+  ({forward}`TopPair.exists_homologyMap_restrictPreimagePairTwistedChainComplexMap_eq_zero`);
 * together, the cocone of the maps induced by the inclusions of pairs is a colimit cocone
-  (`TopPair.isColimitRestrictPreimagePairTwistedHomologyCocone`).
+  ({forward}`TopPair.isColimitRestrictPreimagePairTwistedHomologyCocone`).
 
-The maps between members are `TopPair.restrictPreimagePairTwistedChainComplexMap`, the maps of
-relative twisted chains induced by the inclusions `(π⁻¹ S, π⁻¹ S ∩ A) ⟶ (π⁻¹ T, π⁻¹ T ∩ A)` for
-`S ⊆ T`.
+The maps between members are {forward}`TopPair.restrictPreimagePairTwistedChainComplexMap`, the maps
+of relative twisted chains induced by the inclusions
+$`(\pi^{-1} S, \pi^{-1} S \cap A) \longrightarrow (\pi^{-1} T, \pi^{-1} T \cap A)` for
+$`S \subseteq T`.
 
 This is the relative counterpart of
-`TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedHomologyCocone`, and the twisted counterpart
-of `TopPair.isColimitMapCoconeSingularHomology`. With `π` the
-projection of a vector bundle and `S` the finite unions of trivializing open sets, it computes the
-homology of a Thom pair with local coefficients from its homology over finite trivializing unions,
-where the Mayer–Vietoris sequence of pairs applies.
+{name}`TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedHomologyCocone`, and the twisted
+counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.DirectedUnion")}`TopPair.isColimitMapCoconeSingularHomology`.
+With $`\pi` the projection of a vector bundle and $`S` the finite unions of trivializing open sets,
+it computes the homology of a Thom pair with local coefficients from its homology over finite
+trivializing unions, where the Mayer–Vietoris sequence of pairs applies.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.6 and the compactness argument in
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.6 and the compactness argument in
   the proof of Proposition 2B.1, and Section 3.H.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10 (the passage from finite trivializing unions to the whole base in the
   proof of the Thom isomorphism).
 -/
@@ -75,8 +83,8 @@ section Maps
 
 variable {S T U : Set Y}
 
-/-- The restriction of `L` to `π⁻¹ S` along `ContinuousMap.subtypeVal` equals its pullback along
-`TopCat.restrictPreimagePairMap`. -/
+/-- The restriction of {lean}`L` to $`\pi^{-1} S` along {name}`ContinuousMap.subtypeVal` equals its
+pullback along {name}`TopCat.restrictPreimagePairMap`. -/
 lemma pullback_subtypeVal_eq_pullback_restrictPreimagePairMap (S : Set Y) :
     (LocalCoefficientSystem.pullback (X := TopCat.of ↥(π ⁻¹' S))
         (ContinuousMap.subtypeVal (π ⁻¹' S))).obj L =
@@ -87,8 +95,8 @@ lemma pullback_subtypeVal_eq_pullback_restrictPreimagePairMap (S : Set Y) :
   rfl
 
 /-- The map of relative twisted chains induced by the inclusion of pairs
-`(π⁻¹ S, π⁻¹ S ∩ A) ⟶ (π⁻¹ T, π⁻¹ T ∩ A)` for `S ⊆ T`, with `L` restricted along the inclusions
-of the two pairs into `(X, A)`. -/
+$`(\pi^{-1} S, \pi^{-1} S \cap A) \longrightarrow (\pi^{-1} T, \pi^{-1} T \cap A)` for
+$`S \subseteq T`, with {lean}`L` restricted along the inclusions of the two pairs into $`(X, A)`. -/
 def restrictPreimagePairTwistedChainComplexMap (h : S ⊆ T) :
     (ofInclusion (Set.inter_subset_left : π ⁻¹' S ∩ A ⊆ π ⁻¹' S)).twistedChainComplex
         ((LocalCoefficientSystem.pullback
@@ -104,8 +112,9 @@ def restrictPreimagePairTwistedChainComplexMap (h : S ⊆ T) :
     (ofInclusion _).twistedChainComplexCoefficientMap
       (eqToHom (pullback_subtypeVal_eq_pullback_restrictPreimagePairMap A L π T))
 
-/-- Comparing `TauCeti.LocalCoefficientSystem.subsetPairTwistedChainComplexMap` with
-`TopPair.restrictPreimagePairTwistedChainComplexMap` along the equality of coefficient systems. -/
+/-- Comparing {name}`TauCeti.LocalCoefficientSystem.subsetPairTwistedChainComplexMap` with
+{name}`TopPair.restrictPreimagePairTwistedChainComplexMap` along the equality of coefficient
+systems. -/
 @[reassoc]
 theorem subsetPairTwistedChainComplexMap_comp_eqToHom (h : S ⊆ T) :
     LocalCoefficientSystem.subsetPairTwistedChainComplexMap L Set.inter_subset_left
@@ -121,9 +130,9 @@ theorem subsetPairTwistedChainComplexMap_comp_eqToHom (h : S ⊆ T) :
     ← twistedChainComplexCoefficientMap_comp_assoc, eqToHom_trans, eqToHom_refl,
     twistedChainComplexCoefficientMap_id, Category.id_comp]
 
-/-- Comparing `TauCeti.LocalCoefficientSystem.subsetPairTwistedHomologyMap` with
-`TopPair.restrictPreimagePairTwistedChainComplexMap` in homology along the equality of coefficient
-systems. -/
+/-- Comparing {name}`TauCeti.LocalCoefficientSystem.subsetPairTwistedHomologyMap` with
+{name}`TopPair.restrictPreimagePairTwistedChainComplexMap` in homology along the equality of
+coefficient systems. -/
 @[reassoc]
 theorem subsetPairTwistedHomologyMap_comp_eqToHom (h : S ⊆ T) (k : ℕ) :
     LocalCoefficientSystem.subsetPairTwistedHomologyMap L Set.inter_subset_left
@@ -139,9 +148,9 @@ theorem subsetPairTwistedHomologyMap_comp_eqToHom (h : S ⊆ T) (k : ℕ) :
       (subsetPairTwistedChainComplexMap_comp_eqToHom A L π h))).trans
     (HomologicalComplex.homologyMap_comp _ _ k)
 
-/-- The map of relative twisted chains induced by `S ⊆ T`, followed by the map induced by the
-inclusion of the pair over `T` into `(X, A)`, is the map induced by the inclusion of the pair over
-`S`. -/
+/-- The map of relative twisted chains induced by $`S \subseteq T`, followed by the map induced by
+the inclusion of the pair over {lean}`T` into $`(X, A)`, is the map induced by the inclusion of the
+pair over {lean}`S`. -/
 @[reassoc (attr := simp)]
 lemma restrictPreimagePairTwistedChainComplexMap_comp_twistedChainComplexMap (h : S ⊆ T) :
     restrictPreimagePairTwistedChainComplexMap A L π h ≫
@@ -177,8 +186,8 @@ lemma restrictPreimagePairTwistedChainComplexMap_comp_twistedChainComplexMap (h 
   -- Both sides are `eqToHom` between the same fibres of `L`, equal by proof irrelevance.
   rfl
 
-/-- The inclusion of the pair over `S` into `(X, A)` induces injective maps of relative twisted
-chains. -/
+/-- The inclusion of the pair over {lean}`S` into $`(X, A)` induces injective maps of relative
+twisted chains. -/
 theorem twistedChainComplexMap_restrictPreimagePairMap_f_injective (S : Set Y) (k : ℕ) :
     Function.Injective
       ((twistedChainComplexMap (TopCat.restrictPreimagePairMap π A S) L).f k).hom := by
@@ -191,21 +200,22 @@ theorem twistedChainComplexMap_restrictPreimagePairMap_f_injective (S : Set Y) (
   rw [range_ofInclusion_map]
   exact ⟨x.property, (congrArg (· ∈ A) (TopCat.restrictPreimagePairMap_fst_apply π A S x)).mp hx⟩
 
-/-- The inclusion of the pair over `S` into `(X, A)` induces a monomorphism of relative twisted
-chain complexes. -/
+/-- The inclusion of the pair over {lean}`S` into $`(X, A)` induces a monomorphism of relative
+twisted chain complexes. -/
 instance mono_twistedChainComplexMap_restrictPreimagePairMap (S : Set Y) :
     Mono (twistedChainComplexMap (TopCat.restrictPreimagePairMap π A S) L) :=
   HomologicalComplex.mono_of_mono_f _ fun k ↦ (ModuleCat.mono_iff_injective _).2
     (twistedChainComplexMap_restrictPreimagePairMap_f_injective A L π S k)
 
-/-- The relative map induced by the identity inclusion `S ⊆ S` is the identity. -/
+/-- The relative map induced by the identity inclusion $`S \subseteq S` is the identity. -/
 @[simp]
 lemma restrictPreimagePairTwistedChainComplexMap_self (S : Set Y) :
     restrictPreimagePairTwistedChainComplexMap A L π (subset_refl S) = 𝟙 _ := by
   rw [← cancel_mono (twistedChainComplexMap (TopCat.restrictPreimagePairMap π A S) L),
     restrictPreimagePairTwistedChainComplexMap_comp_twistedChainComplexMap, Category.id_comp]
 
-/-- The relative maps induced by `S ⊆ T` and `T ⊆ U` compose to the map induced by `S ⊆ U`. -/
+/-- The relative maps induced by $`S \subseteq T` and $`T \subseteq U` compose to the map induced by
+$`S \subseteq U`. -/
 @[reassoc (attr := simp)]
 lemma restrictPreimagePairTwistedChainComplexMap_comp_restrictPreimagePairTwistedChainComplexMap
     (hST : S ⊆ T) (hTU : T ⊆ U) :
@@ -219,9 +229,9 @@ end Maps
 
 /-! ### Compact supports of relative chains and of relative homology classes -/
 
-/-- **Relative twisted chains have compact supports.** Every relative twisted chain `c` of `(X, A)`
-is the image of a relative twisted chain of the pair `(π⁻¹ S, π⁻¹ S ∩ A)` over every `S` whose
-preimage contains a certain compact set `K`. -/
+/-- *Relative twisted chains have compact supports.* Every relative twisted chain {lean}`c` of
+$`(X, A)` is the image of a relative twisted chain of the pair $`(\pi^{-1} S, \pi^{-1} S \cap A)`
+over every $`S` whose preimage contains a certain compact set $`K`. -/
 theorem exists_isCompact_forall_mem_range_twistedChainComplexMap_restrictPreimagePairMap_f
     {k : ℕ} (c : ((ofSubset A).twistedChainComplex L).X k) :
     ∃ K : Set X, IsCompact K ∧ ∀ S : Set Y, K ⊆ π ⁻¹' S →
@@ -253,9 +263,10 @@ theorem exists_isCompact_forall_mem_range_twistedChainComplexMap_restrictPreimag
 
 variable {ι : Type*} {S : ι → Set Y}
 
-/-- **Every relative twisted homology class comes from a member of a family absorbing compact
-sets.** If every compact subset of `X` lies in the preimage of some `S i`, every class of
-`Hₖ(X, A; L)` is the image of a class of `Hₖ(π⁻¹ (S i), π⁻¹ (S i) ∩ A; L)` for some `i`. -/
+/-- *Every relative twisted homology class comes from a member of a family absorbing compact sets.*
+If every compact subset of {lean}`X` lies in the preimage of some $`S(i)`, every class of
+$`H_k(X, A; L)` is the image of a class of $`H_k(\pi^{-1}(S(i)), \pi^{-1}(S(i)) \cap A; L)` for some
+$`i`. -/
 theorem exists_twistedHomologyMap_restrictPreimagePairMap_eq
     (hK : ∀ K : Set X, IsCompact K → ∃ i, K ⊆ π ⁻¹' S i) {k : ℕ}
     (x : (ofSubset A).twistedHomology L k) :
@@ -272,10 +283,12 @@ theorem exists_twistedHomologyMap_restrictPreimagePairMap_eq
       obtain ⟨y, hy⟩ := hc (S i) hi
       exact ⟨i, y, hy⟩) x
 
-/-- **A relative twisted homology class that vanishes in `(X, A)` vanishes in a larger member.**
-Let `S` be a monotone family indexed by a directed order such that every compact subset of `X`
-lies in the preimage of some `S i`. A class of `Hₖ(π⁻¹ (S i), π⁻¹ (S i) ∩ A; L)` whose image in
-`Hₖ(X, A; L)` vanishes already vanishes in the group of some `S j` with `i ≤ j`. -/
+/-- *A relative twisted homology class that vanishes in $`(X, A)` vanishes in a larger member.* Let
+{lean}`S` be a monotone family indexed by a directed order such that every compact subset of
+{lean}`X` lies in the preimage of some {lean}`S i`. A class of
+$`H_k(\pi^{-1}(S(i)), \pi^{-1}(S(i)) \cap A; L)` whose image in $`H_k(X, A; L)` vanishes already
+vanishes in the group of some $`S(j)` with $`i \le j`.
+-/
 theorem exists_homologyMap_restrictPreimagePairTwistedChainComplexMap_eq_zero [Preorder ι]
     [IsDirectedOrder ι] (hS : Monotone S) (hK : ∀ K : Set X, IsCompact K → ∃ i, K ⊆ π ⁻¹' S i)
     {k : ℕ} {i : ι}
@@ -305,8 +318,9 @@ theorem exists_homologyMap_restrictPreimagePairTwistedChainComplexMap_eq_zero [P
 
 variable [Preorder ι] (hS : Monotone S) (k : ℕ)
 
-/-- Relative twisted homology of the pairs `(π⁻¹ (S i), π⁻¹ (S i) ∩ A)` over the members of a
-monotone family `S`, with `L` restricted to each, as a functor on the index order. -/
+/-- Relative twisted homology of the pairs $`(\pi^{-1}(S(i)), \pi^{-1}(S(i)) \cap A)` over the
+members of a monotone family {lean}`S`, with {lean}`L` restricted to each, as a functor on the index
+order. -/
 -- Its object part must compute, so that the legs of
 -- `restrictPreimagePairTwistedHomologyCocone` are the maps induced by the inclusions on the nose.
 @[expose, simps]
@@ -322,8 +336,8 @@ def restrictPreimagePairTwistedHomologyFunctor : ι ⥤ ModuleCat.{max v w} R wh
     rw [← HomologicalComplex.homologyMap_comp,
       restrictPreimagePairTwistedChainComplexMap_comp_restrictPreimagePairTwistedChainComplexMap]
 
-/-- The cocone of the maps `Hₖ(π⁻¹ (S i), π⁻¹ (S i) ∩ A; L) ⟶ Hₖ(X, A; L)` induced by the
-inclusions of the pairs over the members of a monotone family `S`. -/
+/-- The cocone of the maps $`H_k(\pi^{-1}(S(i)), \pi^{-1}(S(i)) \cap A; L) \to H_k(X, A; L)` induced
+by the inclusions of the pairs over the members of a monotone family {lean}`S`. -/
 -- Its point must compute, so that it is the relative twisted homology of `(X, A)` on the nose.
 @[expose, simps]
 def restrictPreimagePairTwistedHomologyCocone :
@@ -338,10 +352,10 @@ def restrictPreimagePairTwistedHomologyCocone :
               (hS f.le)))).trans
           (Category.comp_id _).symm }
 
-/-- **Relative twisted singular homology has compact supports.** If `S` is a monotone family of
-subsets of `Y`, indexed by a directed order, such that every compact subset of `X` lies in the
-preimage under `π` of some `S i`, then `Hₖ(X, A; L)` is the colimit of the groups
-`Hₖ(π⁻¹ (S i), π⁻¹ (S i) ∩ A; L)`, with `L` restricted to each member. -/
+/-- *Relative twisted singular homology has compact supports.* If {lean}`S` is a monotone family of
+subsets of {lean}`Y`, indexed by a directed order, such that every compact subset of {lean}`X` lies
+in the preimage under {lean}`π` of some $`S(i)`, then $`H_k(X, A; L)` is the colimit of the groups
+$`H_k(\pi^{-1}(S(i)), \pi^{-1}(S(i)) \cap A; L)`, with {lean}`L` restricted to each member. -/
 def isColimitRestrictPreimagePairTwistedHomologyCocone [IsDirectedOrder ι]
     (hK : ∀ K : Set X, IsCompact K → ∃ i, K ⊆ π ⁻¹' S i) :
     Limits.IsColimit (restrictPreimagePairTwistedHomologyCocone A L π hS k) :=

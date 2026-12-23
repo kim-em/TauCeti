@@ -15,62 +15,67 @@ public import TauCeti.Analysis.InnerProductSpace.Sphere.Stereographic
 import Mathlib.Analysis.Convex.Combination
 import TauCeti.Analysis.SpecialFunctions.Hat
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spheres are simply connected above rank two
 
-Every sphere of nonnegative radius in a real normed space `E` with `2 < Module.rank ℝ E` is
-simply connected; in particular `Sⁿ` is simply connected for `2 ≤ n`.
-Spheres of positive radius are obtained from the unit sphere by dilation and translation;
-a sphere of radius zero is a singleton.
+Every sphere of nonnegative radius in a real normed space $`E` with
+$`2 < \operatorname{rank}_{\mathbb{R}}(E)` is simply connected; in particular $`S^n` is simply
+connected for $`2 \le n`. Spheres of positive radius are obtained from the unit sphere by dilation
+and translation; a sphere of radius zero is a singleton.
 
 The proof is the classical one, in the form that avoids any smoothing or simplicial
-approximation. A loop `γ` is compared with the radial projection of the piecewise-linear
-interpolation through the `N + 1` values `γ(k/N)`, where `N` is chosen so fine that
-`‖γ s - γ t‖ < 1` whenever `|s - t| ≤ 1/N`.
+approximation. A loop $`\gamma` is compared with the radial projection of the piecewise-linear
+interpolation through the $`N + 1` values $`\gamma(k/N)`, where $`N` is chosen so fine that
+$`\|\gamma s - \gamma t\| < 1` whenever $`|s - t| \le 1/N`.
 That comparison loop is written as a single global formula rather than by gluing pieces: it is
 the radial projection to the sphere of
 
-  `L t = ∑ k ≤ N, Λ k t • γ (k/N)`,   `Λ k t = max 0 (1 - |N * t - k|)`,
+  $`L(t) = \sum_{k \le N} \Lambda(k, t) \cdot \gamma(k/N)`,
+  $`\Lambda(k, t) = \max(0, 1 - |N \cdot t - k|)`,
 
-the piecewise linear interpolation of the nodes through the hat functions of the subdivision.
-Two facts about `L` do all the work. Since `Λ k t ≠ 0` forces `|N * t - k| < 1`, every
-contributing node is within distance one of `γ t`. The nonnegative hat functions sum to one, so
-`‖L t - γ t‖ < 1`; consequently the straight-line homotopy from `γ t` to `L t` never meets the
-origin, and its radial projection is a homotopy of loops on the sphere. Also `Λ k t ≠ 0` forces
-`k` to be `⌊N t⌋` or `⌊N t⌋ + 1`, so `L t` lies in the span of two of the nodes.
-A finite family of proper subspaces of `E` cannot cover `E`
-(`Submodule.exists_forall_notMem_of_forall_ne_top`), and each two-vector span is proper
-because the rank exceeds two, so the projected loop omits a point of the sphere. Loops
-omitting a point are null-homotopic by `Path.homotopic_refl_of_notMem_range`.
+the piecewise linear interpolation of the nodes through the hat functions of the subdivision. Two
+facts about $`L` do all the work. Since $`\Lambda k t \ne 0` forces $`|N \cdot t - k| < 1`, every
+contributing node is within distance one of $`\gamma t`. The nonnegative hat functions sum to one,
+so $`\|L t - \gamma t\| < 1`; consequently the straight-line homotopy from $`\gamma t` to $`L(t)`
+never meets the origin, and its radial projection is a homotopy of loops on the sphere. Also
+$`\Lambda k t \ne 0` forces $`k` to be $`\lfloor N t\rfloor` or $`\lfloor N t\rfloor + 1`, so
+$`L(t)` lies in the span of two of the nodes. A finite family of proper subspaces of $`E` cannot
+cover $`E` ({name}`Submodule.exists_forall_notMem_of_forall_ne_top`), and each two-vector span is
+proper because the rank exceeds two, so the projected loop omits a point of the sphere. Loops
+omitting a point are null-homotopic by {name}`Path.homotopic_refl_of_notMem_range`.
 
 Rank two is genuinely the boundary: the circle is not simply connected.
 
 ## Main declarations
 
-* `Path.exists_homotopic_notMem_range`: every path on the unit sphere is homotopic to a
+* {forward}`Path.exists_homotopic_notMem_range`: every path on the unit sphere is homotopic to a
   path with the same endpoints that omits a point of the sphere.
-* `TauCeti.simplyConnectedSpace_sphere`: spheres of nonnegative radius in real normed spaces
-  of rank greater than two are simply connected.
-* `TauCeti.simplyConnectedSpace_sphere_euclideanSpace`: the case of `Sⁿ` for `2 ≤ n`.
-* `TauCeti.simplyConnectedSpace_sphere_of_lt_finrank`: the same under `2 < Module.finrank ℝ E`.
-* `TauCeti.simplyConnectedSpace_sphere_euclideanSpace_complex`: the case of the unit sphere
-  `S²ᵏ⁺¹` of `ℂᵏ⁺¹` for `1 ≤ k`.
-* `TauCeti.simplyConnectedSpace_onePoint_complex`: the Riemann sphere `OnePoint ℂ` is simply
-  connected.
-* `ContinuousMap.HomotopyEquiv.nonempty_of_sphere`: nonemptiness of a space homotopy equivalent
-  to a sphere of nonnegative radius.
-* `ContinuousMap.HomotopyEquiv.pathConnectedSpace_of_sphere`,
-  `ContinuousMap.HomotopyEquiv.connectedSpace_of_sphere`,
-  `ContinuousMap.HomotopyEquiv.simplyConnectedSpace_of_sphere`, and
-  `ContinuousMap.HomotopyEquiv.simplyConnectedSpace_of_sphere_euclideanSpace`: path connectedness,
-  connectedness, and simple connectedness of a space homotopy equivalent to a sphere.
+* {forward}`TauCeti.simplyConnectedSpace_sphere`: spheres of nonnegative radius in real normed
+  spaces of rank greater than two are simply connected.
+* {forward}`TauCeti.simplyConnectedSpace_sphere_euclideanSpace`: the case of $`S^n` for $`2 \le n`.
+* {forward}`TauCeti.simplyConnectedSpace_sphere_of_lt_finrank`: the same under
+  $`2 < \operatorname{finrank}_{\mathbb{R}}(E)`.
+* {forward}`TauCeti.simplyConnectedSpace_sphere_euclideanSpace_complex`: the case of the unit sphere
+  $`S^{2k+1}` of $`\mathbb{C}^{k+1}` for $`1 \le k`.
+* {forward}`TauCeti.simplyConnectedSpace_onePoint_complex`: the Riemann sphere {lean}`OnePoint ℂ` is
+  simply connected.
+* {forward}`ContinuousMap.HomotopyEquiv.nonempty_of_sphere`: nonemptiness of a space homotopy
+  equivalent to a sphere of nonnegative radius.
+* {forward}`ContinuousMap.HomotopyEquiv.pathConnectedSpace_of_sphere`,
+  {forward}`ContinuousMap.HomotopyEquiv.connectedSpace_of_sphere`,
+  {forward}`ContinuousMap.HomotopyEquiv.simplyConnectedSpace_of_sphere`, and
+  {forward}`ContinuousMap.HomotopyEquiv.simplyConnectedSpace_of_sphere_euclideanSpace`: path
+  connectedness, connectedness, and simple connectedness of a space homotopy equivalent to a sphere.
 
 ## References
 
 Simple connectivity of the covering sphere gives the fundamental groups of real projective
 spaces and lens spaces through their covering maps.
-Hatcher, *Algebraic Topology*, Corollary 1.15 gives the classical theorem; the hat-function
+Hatcher, _Algebraic Topology_, Corollary 1.15 gives the classical theorem; the hat-function
 interpolation and finite-span avoidance argument used here is this repository's own arrangement.
 -/
 
@@ -87,15 +92,16 @@ section Interpolation
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The `k`-th hat-function formula for a subdivision into `N` equal parts. -/
+/-- The {lean}`k`-th hat-function formula for a subdivision into {lean}`N` equal parts. -/
 private def nodeHat (N k : ℕ) (t : I) : ℝ := hatFunction ((N : ℝ) * (t : ℝ) - (k : ℝ))
 
-/-- The `k`-th subdivision node, clamped to the unit interval. -/
+/-- The {lean}`k`-th subdivision node, clamped to the unit interval. -/
 private def nodeParam (N k : ℕ) : I :=
   Set.projIcc (0 : ℝ) 1 zero_le_one ((k : ℝ) / (N : ℝ))
 
-/-- The piecewise linear interpolation of the nodes `node 0, …, node N` through the hat
-functions of the subdivision of the unit interval into `N` equal parts. -/
+/-- The piecewise linear interpolation of the nodes
+$`\operatorname{node}(0), \ldots, \operatorname{node}(N)` through the hat functions of the
+subdivision of the unit interval into {lean}`N` equal parts. -/
 private def nodeInterp {E : Type*} [AddCommMonoid E] [Module ℝ E]
     (N : ℕ) (node : ℕ → E) (t : I) : E :=
   ∑ k ∈ Finset.range (N + 1), nodeHat N k t • node k
@@ -106,7 +112,8 @@ private theorem continuous_nodeHat (N k : ℕ) : Continuous (nodeHat N k) := by
   unfold nodeHat
   fun_prop
 
-/-- The hat function of the `k`-th node vanishes unless `N * t` is within `1` of `k`. -/
+/-- The hat function of the {lean}`k`-th node vanishes unless $`N \cdot t` is within $`1` of
+{lean}`k`. -/
 private theorem abs_lt_one_of_nodeHat_ne_zero {N k : ℕ} {t : I} (h : nodeHat N k t ≠ 0) :
     |(N : ℝ) * (t : ℝ) - (k : ℝ)| < 1 := by
   by_contra hc
@@ -141,7 +148,8 @@ private theorem dist_nodeParam_lt_of_nodeHat_ne_zero {N k : ℕ} {t : I}
       Set.abs_projIcc_sub_projIcc zero_le_one
     _ < 1 / (N : ℝ) := hdiff
 
-/-- The only hat functions that do not vanish at `t` are those of the two nodes straddling `t`. -/
+/-- The only hat functions that do not vanish at {lean}`t` are those of the two nodes straddling
+{lean}`t`. -/
 private theorem eq_floor_or_of_nodeHat_ne_zero {N k : ℕ} {t : I}
     (h : nodeHat N k t ≠ 0) :
     k = ⌊(N : ℝ) * (t : ℝ)⌋₊ ∨ k = ⌊(N : ℝ) * (t : ℝ)⌋₊ + 1 := by
@@ -153,7 +161,7 @@ private theorem eq_floor_or_of_nodeHat_ne_zero {N k : ℕ} {t : I}
   have hk2' : ⌊(N : ℝ) * (t : ℝ)⌋₊ < k + 1 := by exact_mod_cast hk2
   omega
 
-/-- The floor of `N * t` is at most `N`. -/
+/-- The floor of $`N \cdot t` is at most {lean}`N`. -/
 private theorem floor_mul_le_nat (N : ℕ) (t : I) : ⌊(N : ℝ) * (t : ℝ)⌋₊ ≤ N := by
   have hrle : (N : ℝ) * (t : ℝ) ≤ N :=
     mul_le_of_le_one_right (Nat.cast_nonneg N) (unitInterval.le_one t)
@@ -271,7 +279,7 @@ private theorem nodeInterp_one {E : Type*} [AddCommMonoid E] [Module ℝ E]
       rw [nodeHat_one_of_ne (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) hkN, zero_smul]
   · exact fun hc => absurd (Finset.mem_range.mpr (Nat.lt_succ_self N)) hc
 
-/-- The interpolation at `t` lies in the span of the two nodes straddling `t`. -/
+/-- The interpolation at {lean}`t` lies in the span of the two nodes straddling {lean}`t`. -/
 private theorem nodeInterp_mem_span {E : Type*} [AddCommMonoid E] [Module ℝ E]
     (N : ℕ) (node : ℕ → E) (t : I) :
     nodeInterp N node t ∈
@@ -284,7 +292,7 @@ private theorem nodeInterp_mem_span {E : Type*} [AddCommMonoid E] [Module ℝ E]
     rcases eq_floor_or_of_nodeHat_ne_zero hk with h | h <;>
       exact h ▸ Submodule.subset_span (by simp)
 
-/-- If every node with nonzero weight is within distance one of `a`, then so is their
+/-- If every node with nonzero weight is within distance one of {lean}`a`, then so is their
 hat-function interpolation. -/
 private theorem norm_nodeInterp_sub_lt_one {N : ℕ} {node : ℕ → E} {a : E} (t : I)
     (h : ∀ k, nodeHat N k t ≠ 0 → ‖a - node k‖ < 1) :
@@ -448,7 +456,7 @@ theorem simplyConnectedSpace_sphere (h : 2 < Module.rank ℝ E) (c : E) {r : ℝ
         norm_smul, Real.norm_eq_abs, abs_of_pos hr, hr.ne']
   exact e.symm.toHomotopyEquiv.simplyConnectedSpace
 
-/-- **The `n`-sphere is simply connected for `2 ≤ n`.** -/
+/-- *The {lean}`n`-sphere is simply connected for $`2 \le n`.* -/
 theorem simplyConnectedSpace_sphere_euclideanSpace {n : ℕ} (hn : 2 ≤ n) :
     SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := by
   refine simplyConnectedSpace_sphere ?_ 0 zero_le_one
@@ -457,8 +465,8 @@ theorem simplyConnectedSpace_sphere_euclideanSpace {n : ℕ} (hn : 2 ≤ n) :
   rw [hrank]
   exact_mod_cast (by omega : 2 < n + 1)
 
-/-- The unit sphere `Sⁿ⁺²` of `ℝⁿ⁺³` is simply connected, as an instance; this covers the
-two-sphere. -/
+/-- The unit sphere $`S^{n+2}` of $`\mathbb{R}^{n+3}` is simply connected, as an instance; this
+covers the two-sphere. -/
 instance simplyConnectedSpace_sphere_euclideanSpace_add_three (n : ℕ) :
     SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1) :=
   simplyConnectedSpace_sphere_euclideanSpace (n := n + 2) (by omega)
@@ -469,7 +477,7 @@ theorem simplyConnectedSpace_sphere_of_lt_finrank (h : 2 < Module.finrank ℝ E)
     (hr : 0 ≤ r) : SimplyConnectedSpace (sphere c r) :=
   simplyConnectedSpace_sphere (by exact_mod_cast Module.lt_rank_of_lt_finrank h) c hr
 
-/-- **The unit sphere `S²ᵏ⁺¹` of `ℂᵏ⁺¹` is simply connected for `1 ≤ k`.** -/
+/-- *The unit sphere $`S^{2k+1}` of $`\mathbb{C}^{k+1}` is simply connected for $`1 \le k`.* -/
 theorem simplyConnectedSpace_sphere_euclideanSpace_complex {k : ℕ} (hk : 1 ≤ k) :
     SimplyConnectedSpace (sphere (0 : EuclideanSpace ℂ (Fin (k + 1))) 1) := by
   refine simplyConnectedSpace_sphere ?_ 0 zero_le_one
@@ -495,7 +503,7 @@ theorem nonempty_of_sphere {X : Type*} [TopologicalSpace X]
 variable {M : Type*} [TopologicalSpace M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- A space homotopy equivalent to a sphere of nonnegative radius in a real normed space of rank
-greater than `1` is path connected. -/
+greater than $`1` is path connected. -/
 theorem pathConnectedSpace_of_sphere {c : F} {r : ℝ} (e : M ≃ₕ sphere c r)
     (hF : 1 < Module.rank ℝ F) (hr : 0 ≤ r) : PathConnectedSpace M := by
   have : PathConnectedSpace (sphere c r) :=
@@ -503,20 +511,21 @@ theorem pathConnectedSpace_of_sphere {c : F} {r : ℝ} (e : M ≃ₕ sphere c r)
   exact e.symm.pathConnectedSpace
 
 /-- A space homotopy equivalent to a sphere of nonnegative radius in a real normed space of rank
-greater than `1` is connected. -/
+greater than $`1` is connected. -/
 theorem connectedSpace_of_sphere {c : F} {r : ℝ} (e : M ≃ₕ sphere c r)
     (hF : 1 < Module.rank ℝ F) (hr : 0 ≤ r) : ConnectedSpace M := by
   have := e.pathConnectedSpace_of_sphere hF hr
   infer_instance
 
 /-- A space homotopy equivalent to a sphere of nonnegative radius in a real normed space of rank
-greater than `2` is simply connected. -/
+greater than $`2` is simply connected. -/
 theorem simplyConnectedSpace_of_sphere {c : F} {r : ℝ} (e : M ≃ₕ sphere c r)
     (hF : 2 < Module.rank ℝ F) (hr : 0 ≤ r) : SimplyConnectedSpace M := by
   have := TauCeti.simplyConnectedSpace_sphere hF c hr
   exact e.simplyConnectedSpace
 
-/-- A space homotopy equivalent to the Euclidean `n`-sphere with `2 ≤ n` is simply connected. -/
+/-- A space homotopy equivalent to the Euclidean {lean}`n`-sphere with $`2 \le n` is simply
+connected. -/
 theorem simplyConnectedSpace_of_sphere_euclideanSpace {n : ℕ}
     (e : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (hn : 2 ≤ n) :
     SimplyConnectedSpace M :=
@@ -528,9 +537,9 @@ end ContinuousMap.HomotopyEquiv
 
 namespace TauCeti
 
-/-- **The Riemann sphere is simply connected**: the one-point compactification `OnePoint ℂ` is
-homeomorphic to the unit sphere of `ℝ³` by inverse stereographic projection
-(`TauCeti.exists_onePoint_homeomorph_sphere_preimage_inner_eq_zero`). -/
+/-- *The Riemann sphere is simply connected*: the one-point compactification {lean}`OnePoint ℂ` is
+homeomorphic to the unit sphere of $`\mathbb{R}^3` by inverse stereographic projection
+({name}`TauCeti.exists_onePoint_homeomorph_sphere_preimage_inner_eq_zero`). -/
 instance simplyConnectedSpace_onePoint_complex : SimplyConnectedSpace (OnePoint ℂ) := by
   have : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) := ⟨finrank_euclideanSpace_fin⟩
   obtain ⟨K, -⟩ := exists_onePoint_homeomorph_sphere_preimage_inner_eq_zero

@@ -18,80 +18,89 @@ import TauCeti.RingTheory.Artinian.EquivPi
 import TauCeti.RingTheory.NormTrace.BaseChange
 import TauCeti.FieldTheory.Minpoly.Lifts
 import TauCeti.FieldTheory.Separable.GeometricallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of a nonarchimedean absolute value to a finite extension
 
-Let `v` be a nonarchimedean real absolute value on a field `K`, with completion `K_v`
-(`v.Completion`), and let `L / K` be a finite extension of fields. The finite `K_v`-algebra
-`K_v ⊗[K] L` has finitely many maximal ideals `P`. Each residue field `L_P = (K_v ⊗[K] L) ⧸ P` is a
-finite extension of the complete ultrametric field `K_v`, so its spectral norm is the unique
-absolute value on `L_P` extending the norm of `K_v`. Restricting it along `L → L_P` gives an
-absolute value `AbsoluteValue.extension hv P` on `L` lying over `v`
-(`AbsoluteValue.extension_algebraMap`). It is nonarchimedean, and raised to the local degree
-`[L_P : K_v]` it is the absolute value of the local norm `N_{L_P/K_v}`
-(`AbsoluteValue.extension_pow_finrank`).
+Let $`v` be a nonarchimedean real absolute value on a field $`K`, with completion $`K_v`
+({name}`AbsoluteValue.Completion` of $`v`), and let $`L / K` be a finite extension of fields. The
+finite $`K_v`-algebra $`K_v \otimes_{K} L` has finitely many maximal ideals $`P`. Each residue field
+$`L_P = (K_v \otimes_{K} L) / P` is a finite extension of the complete ultrametric field $`K_v`, so
+its spectral norm is the unique absolute value on $`L_P` extending the norm of $`K_v`. Restricting
+it along $`L \to L_P` gives an absolute value {forward}`AbsoluteValue.extension` applied to $`hv`
+and $`P` on $`L` lying over $`v` ({forward}`AbsoluteValue.extension_algebraMap`). It is
+nonarchimedean, and raised to the local degree $`[L_P : K_v]` it is the absolute value of the local
+norm $`N_{L_P/K_v}` ({forward}`AbsoluteValue.extension_pow_finrank`).
 
-These are all the extensions of `v` to `L`, each obtained once: an absolute value `w` on `L` over
-`v` is `extension hv P` for the kernel `P` of `K_v ⊗[K] L → L_w`
-(`AbsoluteValue.exists_extension_eq`), and distinct `P` give distinct absolute values
-(`AbsoluteValue.extension_injective`), because by weak approximation
-(`AbsoluteValue.exists_forall_spectralNorm_sub_lt`) an element of `L` can be close to `0` in one
-`L_P` and to `1` in another. So `P ↦ extension hv P` is a bijection
-(`AbsoluteValue.maximalSpectrumEquivLiesOver`) and `v` has finitely many extensions to `L`
-(`AbsoluteValue.finite_setOf_liesOver`).
+These are all the extensions of $`v` to $`L`, each obtained once: an absolute value $`w` on $`L`
+over $`v` is {forward}`AbsoluteValue.extension` applied to $`hv` and $`P` for the kernel $`P` of
+$`K_v \otimes_{K} L \to L_w` ({forward}`AbsoluteValue.exists_extension_eq`), and distinct $`P` give
+distinct absolute values ({forward}`AbsoluteValue.extension_injective`), because by weak
+approximation ({forward}`AbsoluteValue.exists_forall_spectralNorm_sub_lt`) an element of $`L` can be
+close to $`0` in one $`L_P` and to $`1` in another. So the map sending $`P` to
+{forward}`AbsoluteValue.extension` applied to $`hv` and $`P` is a bijection
+({forward}`AbsoluteValue.maximalSpectrumEquivLiesOver`) and $`v` has finitely many extensions to
+$`L` ({forward}`AbsoluteValue.finite_setOf_liesOver`).
 
-When `K_v ⊗[K] L` is reduced it is the product of the fields `L_P`. This holds when `K_v` is
-geometrically reduced (separable) over `K`, which for a discrete valuation ring with fraction
-field `K` is its excellence, and also whenever `L / K` is separable. Then the local degrees
-add up to the global one, `∑_P [L_P : K_v] = [K_v ⊗[K] L : K_v] = [L : K]`
-(`IsArtinianRing.sum_finrank_quotient_maximalSpectrum` and `Module.finrank_baseChange`), the
-global norm is the product of the local ones (`IsArtinianRing.norm_eq_prod_norm_quotient` and
-`TauCeti.Algebra.norm_baseChange_tmul`), and so
+When $`K_v \otimes_{K} L` is reduced it is the product of the fields $`L_P`. This holds when $`K_v`
+is geometrically reduced (separable) over $`K`, which for a discrete valuation ring with fraction
+field $`K` is its excellence, and also whenever $`L / K` is separable. Then the local degrees add up
+to the global one, $`\sum_P [L_P : K_v] = [K_v \otimes_{K} L : K_v] = [L : K]`
+({name}`IsArtinianRing.sum_finrank_quotient_maximalSpectrum` and {name}`Module.finrank_baseChange`),
+the global norm is the product of the local ones ({name}`IsArtinianRing.norm_eq_prod_norm_quotient`
+and {name}`TauCeti.Algebra.norm_baseChange_tmul`), and so
 
-`∏_P (extension hv P y) ^ [L_P : K_v] = v (N_{L/K} y)`
+$`\prod_P \operatorname{extension}(hv, P)(y)^{[L_P : K_v]} = v(N_{L/K}(y))`
 
-(`AbsoluteValue.prod_extension_pow_finrank`). These are the local identities from which the product
-formula over `K` gives the product formula over `L` for the places above the nonarchimedean ones.
-In that product formula the places of `L` are normalized as the absolute values of the local norms,
-`AbsoluteValue.normalizedExtension hv P = extension hv P ^ [L_P : K_v]`, which multiply to
-`v (N_{L/K} y)` (`AbsoluteValue.prod_normalizedExtension`) and are still pairwise distinct
-(`AbsoluteValue.normalizedExtension_injective`).
+({forward}`AbsoluteValue.prod_extension_pow_finrank`). These are the local identities from which the
+product formula over $`K` gives the product formula over $`L` for the places above the
+nonarchimedean ones. In that product formula the places of $`L` are normalized as the absolute
+values of the local norms, {forward}`AbsoluteValue.normalizedExtension`,
+$`\operatorname{normalizedExtension}(hv, P) = \operatorname{extension}(hv, P)^{[L_P : K_v]}`, which
+multiply to $`v (N_{L/K} y)` ({forward}`AbsoluteValue.prod_normalizedExtension`) and are still
+pairwise distinct ({forward}`AbsoluteValue.normalizedExtension_injective`).
 
-If `v` is at most `1` on the coefficients of the minimal polynomial of `y` over `K`, then `y` is
-integral over the valuation subring of `v`, so every extension of `v` is at most `1` at `y`
-(`AbsoluteValue.extension_apply_le_one_of_coeff_minpoly`).
+If $`v` is at most $`1` on the coefficients of the minimal polynomial of $`y` over $`K`, then $`y`
+is integral over the valuation subring of $`v`, so every extension of $`v` is at most $`1` at $`y`
+({forward}`AbsoluteValue.extension_apply_le_one_of_coeff_minpoly`).
 
 ## Main definitions
 
-* `AbsoluteValue.extension hv P`: the absolute value on `L` above `v` attached to the maximal ideal
-  `P` of `v.Completion ⊗[K] L`.
-* `AbsoluteValue.maximalSpectrumEquivLiesOver hv`: the bijection between the maximal ideals of
-  `v.Completion ⊗[K] L` and the absolute values on `L` lying over `v`.
-* `AbsoluteValue.normalizedExtension hv P`: the extension raised to the local degree.
+* {forward}`AbsoluteValue.extension` applied to $`hv` and $`P`: the absolute value on $`L` above
+  $`v` attached to the maximal ideal $`P` of $`K_v \otimes_{K} L`.
+* {forward}`AbsoluteValue.maximalSpectrumEquivLiesOver` applied to $`hv`: the bijection between the
+  maximal ideals of $`K_v \otimes_{K} L` and the absolute values on $`L` lying over $`v`.
+* {forward}`AbsoluteValue.normalizedExtension` applied to $`hv` and $`P`: the extension raised to
+  the local degree.
 
 ## Main results
 
-* `AbsoluteValue.extension_algebraMap`, `AbsoluteValue.liesOver_extension`: it extends `v`.
-* `AbsoluteValue.isNonarchimedean_extension`: it is nonarchimedean.
-* `AbsoluteValue.extension_pow_finrank`: its power by the local degree is the absolute value of the
-  local norm.
-* `AbsoluteValue.exists_extension_eq`, `AbsoluteValue.extension_injective`: every absolute value on
-  `L` over `v` is some `extension hv P`, for a unique `P`.
-* `AbsoluteValue.exists_forall_spectralNorm_sub_lt`: `L` is dense in `v.Completion ⊗[K] L` for the
-  spectral norms of all the residue fields at once.
-* `AbsoluteValue.finite_setOf_liesOver`: `v` has finitely many extensions to `L`.
-* `AbsoluteValue.prod_extension_pow_finrank`:
-  `∏_P (extension hv P y) ^ [L_P : K_v] = v (N_{L/K} y)`.
-* `AbsoluteValue.prod_normalizedExtension`: `∏_P normalizedExtension hv P y = v (N_{L/K} y)`.
-* `AbsoluteValue.extension_apply_le_one_of_coeff_minpoly`: an extension is at most `1` at an
-  element whose minimal polynomial has coefficients of absolute value at most `1`.
+* {forward}`AbsoluteValue.extension_algebraMap`, {forward}`AbsoluteValue.liesOver_extension`: it
+  extends $`v`.
+* {forward}`AbsoluteValue.isNonarchimedean_extension`: it is nonarchimedean.
+* {forward}`AbsoluteValue.extension_pow_finrank`: its power by the local degree is the absolute
+  value of the local norm.
+* {forward}`AbsoluteValue.exists_extension_eq`, {forward}`AbsoluteValue.extension_injective`: every
+  absolute value on $`L` over $`v` is some {forward}`AbsoluteValue.extension` applied to $`hv` and
+  $`P`, for a unique $`P`.
+* {forward}`AbsoluteValue.exists_forall_spectralNorm_sub_lt`: $`L` is dense in $`K_v \otimes_{K} L`
+  for the spectral norms of all the residue fields at once.
+* {forward}`AbsoluteValue.finite_setOf_liesOver`: $`v` has finitely many extensions to $`L`.
+* {forward}`AbsoluteValue.prod_extension_pow_finrank`:
+  $`\prod_P \operatorname{extension}(hv, P)(y)^{[L_P : K_v]} = v(N_{L/K}(y))`.
+* {forward}`AbsoluteValue.prod_normalizedExtension`:
+  $`\prod_P \operatorname{normalizedExtension}(hv, P)(y) = v(N_{L/K}(y))`.
+* {forward}`AbsoluteValue.extension_apply_le_one_of_coeff_minpoly`: an extension is at most $`1` at
+  an element whose minimal polynomial has coefficients of absolute value at most $`1`.
 
 ## References
 
-* B. Conrad, *Chow's K/k-image and K/k-trace, and the Lang–Néron theorem*, Enseign. Math. 52
+* B. Conrad, _Chow's K/k-image and K/k-trace, and the Lang–Néron theorem_, Enseign. Math. 52
   (2006), §8.
-* J. Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer, 1999, Chapter II, §8.
+* J. Neukirch, _Algebraic Number Theory_, Grundlehren 322, Springer, 1999, Chapter II, §8.
 -/
 
 public section
@@ -108,9 +117,10 @@ variable {K : Type*} [Field K] {v : AbsoluteValue K ℝ} {L : Type*} [Field L] [
 
 attribute [local instance] Ideal.Quotient.field
 
-/-- The absolute value on a finite extension `L` of `K` above a nonarchimedean absolute value `v`
-attached to a maximal ideal `P` of `v.Completion ⊗[K] L`: the spectral norm of the residue field
-`(v.Completion ⊗[K] L) ⧸ P` over the completion `v.Completion`, restricted to `L`. -/
+/-- The absolute value on a finite extension {lean}`L` of {lean}`K` above a nonarchimedean absolute
+value {lean}`v` attached to a maximal ideal {lean}`P` of {lean}`v.Completion ⊗[K] L`: the spectral
+norm of the residue field {lean}`(v.Completion ⊗[K] L) ⧸ P.asIdeal` over the completion
+{lean}`v.Completion`, restricted to {lean}`L`. -/
 def extension (hv : IsNonarchimedean v) (P : MaximalSpectrum (v.Completion ⊗[K] L)) :
     AbsoluteValue L ℝ :=
   letI := hv.isUltrametricDist_completion
@@ -137,7 +147,7 @@ theorem extension_apply (y : L) :
       (Ideal.Quotient.mk P.asIdeal ((1 : v.Completion) ⊗ₜ[K] y)) :=
   (rfl)
 
-/-- `AbsoluteValue.extension hv P` extends `v`. -/
+/-- {lean}`AbsoluteValue.extension hv P` extends {lean}`v`. -/
 @[simp]
 theorem extension_algebraMap (a : K) : extension hv P (algebraMap K L a) = v a := by
   have h : Ideal.Quotient.mk P.asIdeal ((1 : v.Completion) ⊗ₜ[K] algebraMap K L a) =
@@ -149,24 +159,25 @@ theorem extension_algebraMap (a : K) : extension hv P (algebraMap K L a) = v a :
 instance liesOver_extension : (extension hv P).LiesOver v :=
   ⟨AbsoluteValue.ext fun a ↦ by rw [under_apply, extension_algebraMap]⟩
 
-/-- The absolute value `AbsoluteValue.extension hv P` on `L` is nonarchimedean. -/
+/-- The absolute value {lean}`AbsoluteValue.extension hv P` on {lean}`L` is nonarchimedean. -/
 theorem isNonarchimedean_extension : IsNonarchimedean (extension hv P) := fun x y ↦ by
   have := hv.isUltrametricDist_completion
   simpa only [extension_apply, TensorProduct.tmul_add, map_add] using
     isNonarchimedean_spectralNorm _ _
 
-/-- The absolute value `AbsoluteValue.extension hv P` raised to the local degree
-`[L_P : K_v]`, where `L_P = (v.Completion ⊗[K] L) ⧸ P`, is the absolute value of the local norm
-`N_{L_P / K_v}`. -/
+/-- The absolute value {lean}`AbsoluteValue.extension hv P` raised to the local degree
+$`[L_P : K_v]`, where $`L_P = (K_v \otimes_{K} L) / P`, is the absolute value of the local norm
+$`N_{L_P / K_v}`. -/
 theorem extension_pow_finrank (y : L) :
     extension hv P y ^ finrank v.Completion (v.Completion ⊗[K] L ⧸ P.asIdeal) =
       ‖Algebra.norm v.Completion (Ideal.Quotient.mk P.asIdeal ((1 : v.Completion) ⊗ₜ[K] y))‖ := by
   have := hv.isUltrametricDist_completion
   rw [extension_apply, TauCeti.spectralNorm_pow_finrank_eq_norm_norm]
 
-/-- Every absolute value `w` on `L` lying over `v` is `AbsoluteValue.extension hv P` for some
-maximal ideal `P` of `v.Completion ⊗[K] L`, namely the kernel of the map
-`v.Completion ⊗[K] L → w.Completion`. -/
+/-- Every absolute value {lean}`w` on {lean}`L` lying over {lean}`v` is
+{forward}`AbsoluteValue.extension` applied to $`hv` and $`P` for some maximal ideal $`P` of
+{lean}`v.Completion ⊗[K] L`, namely the kernel of the map
+{lean}`v.Completion ⊗[K] L → w.Completion`. -/
 theorem exists_extension_eq (w : AbsoluteValue L ℝ) [w.LiesOver v] :
     ∃ P : MaximalSpectrum (v.Completion ⊗[K] L), extension hv P = w := by
   have := hv.isUltrametricDist_completion
@@ -197,9 +208,9 @@ theorem exists_extension_eq (w : AbsoluteValue L ℝ) [w.LiesOver v] :
     ← TauCeti.norm_eq_spectralNorm v.Completion halg, Completion.norm_algebraMap]
 
 include hv in
-/-- **Weak approximation** in `v.Completion ⊗[K] L`: every element `z` is approximated by an element
-`y` of `L` simultaneously in all the residue fields `L_P = (v.Completion ⊗[K] L) ⧸ P`, each with
-its spectral norm over `v.Completion`. -/
+/-- *Weak approximation* in {lean}`v.Completion ⊗[K] L`: every element {lean}`z` is approximated by
+an element $`y` of {lean}`L` simultaneously in all the residue fields
+$`L_P = (K_v \otimes_{K} L) / P`, each with its spectral norm over {lean}`v.Completion`. -/
 theorem exists_forall_spectralNorm_sub_lt (z : v.Completion ⊗[K] L) {ε : ℝ} (hε : 0 < ε) :
     ∃ y : L, ∀ P : MaximalSpectrum (v.Completion ⊗[K] L),
       spectralNorm v.Completion (v.Completion ⊗[K] L ⧸ P.asIdeal)
@@ -235,7 +246,8 @@ theorem exists_forall_spectralNorm_sub_lt (z : v.Completion ⊗[K] L) {ε : ℝ}
     rw [TensorProduct.tmul_add, add_sub_add_comm, map_add]
     exact (isNonarchimedean_spectralNorm _ _).trans_lt (max_lt (hy₁ P) (hy₂ P))
 
-/-- Distinct maximal ideals of `v.Completion ⊗[K] L` give distinct absolute values on `L`. -/
+/-- Distinct maximal ideals of {lean}`v.Completion ⊗[K] L` give distinct absolute values on
+{lean}`L`. -/
 theorem extension_injective : Function.Injective (extension (L := L) hv) := by
   intro P Q hPQ
   by_contra hne
@@ -258,15 +270,16 @@ theorem extension_injective : Function.Injective (extension (L := L) hv) := by
   rw [add_sub_cancel, map_one] at h1
   exact (h1.trans_lt (max_lt hP hQ)).false
 
-/-- Two maximal ideals of `v.Completion ⊗[K] L` give the same absolute value on `L` if and only if
-they are equal. -/
+/-- Two maximal ideals of {lean}`v.Completion ⊗[K] L` give the same absolute value on {lean}`L` if
+and only if they are equal. -/
 @[simp]
 theorem extension_inj {P Q : MaximalSpectrum (v.Completion ⊗[K] L)} :
     extension hv P = extension hv Q ↔ P = Q :=
   (extension_injective hv).eq_iff
 
-/-- The absolute values on `L` lying over a nonarchimedean absolute value `v` of `K` correspond
-bijectively to the maximal ideals `P` of `v.Completion ⊗[K] L`, by `P ↦ extension hv P`. -/
+/-- The absolute values on {lean}`L` lying over a nonarchimedean absolute value {lean}`v` of
+{lean}`K` correspond bijectively to the maximal ideals $`P` of {lean}`v.Completion ⊗[K] L`, by
+the map sending $`P` to {forward}`AbsoluteValue.extension` applied to $`hv` and $`P`. -/
 def maximalSpectrumEquivLiesOver :
     MaximalSpectrum (v.Completion ⊗[K] L) ≃ {w : AbsoluteValue L ℝ // w.LiesOver v} :=
   .ofBijective (fun P ↦ ⟨extension hv P, inferInstance⟩)
@@ -279,16 +292,16 @@ theorem coe_maximalSpectrumEquivLiesOver_apply :
   (rfl)
 
 include hv in
-/-- A nonarchimedean absolute value of `K` has only finitely many extensions to a finite extension
-`L` of `K`. -/
+/-- A nonarchimedean absolute value of {lean}`K` has only finitely many extensions to a finite
+extension {lean}`L` of {lean}`K`. -/
 theorem finite_setOf_liesOver : {w : AbsoluteValue L ℝ | w.LiesOver v}.Finite := by
   have : IsArtinianRing (v.Completion ⊗[K] L) := .of_finite v.Completion _
   exact Set.finite_coe_iff.1 (.of_equiv _ (maximalSpectrumEquivLiesOver hv))
 
-/-- **The local norm formula** at a nonarchimedean absolute value `v`: if `v.Completion ⊗[K] L`
-is reduced, then the product over its maximal ideals `P` of the absolute values
-`AbsoluteValue.extension hv P y`, each raised to its local degree `[L_P : K_v]`, is
-`v (N_{L/K} y)`. -/
+/-- *The local norm formula* at a nonarchimedean absolute value {lean}`v`: if
+{lean}`v.Completion ⊗[K] L` is reduced, then the product over its maximal ideals $`P` of the
+absolute values $`\operatorname{extension}(hv, P)(y)`, each raised to its local degree
+$`[L_P : K_v]`, is $`v (N_{L/K} y)`. -/
 theorem prod_extension_pow_finrank [IsReduced (v.Completion ⊗[K] L)]
     [Fintype (MaximalSpectrum (v.Completion ⊗[K] L))] (y : L) :
     ∏ P : MaximalSpectrum (v.Completion ⊗[K] L),
@@ -297,9 +310,9 @@ theorem prod_extension_pow_finrank [IsReduced (v.Completion ⊗[K] L)]
   simp_rw [extension_pow_finrank, ← norm_prod, ← IsArtinianRing.norm_eq_prod_norm_quotient,
     TauCeti.Algebra.norm_baseChange_tmul, Completion.norm_algebraMap]
 
-/-- If `v` is at most `1` on the coefficients of the minimal polynomial of `y ∈ L` over `K`, then
-every extension of `v` to `L` is at most `1` at `y`: such a `y` is integral over the valuation
-subring of `v`. -/
+/-- If {lean}`v` is at most $`1` on the coefficients of the minimal polynomial of $`y \in L` over
+{lean}`K`, then every extension of {lean}`v` to {lean}`L` is at most $`1` at {lean}`y`: such a
+{lean}`y` is integral over the valuation subring of {lean}`v`. -/
 theorem extension_apply_le_one_of_coeff_minpoly (y : L)
     (h : ∀ n, v ((minpoly K y).coeff n) ≤ 1) : extension hv P y ≤ 1 := by
   let R := v.valuationSubring hv
@@ -317,10 +330,11 @@ theorem extension_apply_le_one_of_coeff_minpoly (y : L)
 
 /-! ### Normalized extensions -/
 
-/-- The *normalized* absolute value on `L` above `v` attached to the maximal ideal `P` of
-`v.Completion ⊗[K] L`: `AbsoluteValue.extension hv P` raised to the local degree `[L_P : K_v]`,
-which is the absolute value of the local norm `N_{L_P/K_v}` (`normalizedExtension_apply_eq_norm`).
-On `K` it is `v ^ [L_P : K_v]` (`normalizedExtension_algebraMap`). -/
+/-- The _normalized_ absolute value on {lean}`L` above {lean}`v` attached to the maximal ideal
+{lean}`P` of {lean}`v.Completion ⊗[K] L`: {lean}`AbsoluteValue.extension hv P` raised to the local
+degree $`[L_P : K_v]`, which is the absolute value of the local norm $`N_{L_P/K_v}`
+({forward}`normalizedExtension_apply_eq_norm`). On {lean}`K` it is $`v^{[L_P : K_v]}`
+({forward}`normalizedExtension_algebraMap`). -/
 noncomputable def normalizedExtension : AbsoluteValue L ℝ :=
   (extension hv P).nonarchRpow (isNonarchimedean_extension hv P)
     (Nat.cast_pos.mpr
@@ -331,26 +345,28 @@ theorem normalizedExtension_apply (y : L) :
       extension hv P y ^ finrank v.Completion (v.Completion ⊗[K] L ⧸ P.asIdeal) := by
   rw [normalizedExtension, nonarchRpow_apply, Real.rpow_natCast]
 
-/-- The normalized absolute value `AbsoluteValue.normalizedExtension hv P y` is the absolute value
-of the local norm `N_{L_P / K_v}` of `y`. -/
+/-- The normalized absolute value {lean}`AbsoluteValue.normalizedExtension hv P y` is the absolute
+value of the local norm $`N_{L_P / K_v}` of {lean}`y`. -/
 theorem normalizedExtension_apply_eq_norm (y : L) :
     normalizedExtension hv P y =
       ‖Algebra.norm v.Completion (Ideal.Quotient.mk P.asIdeal ((1 : v.Completion) ⊗ₜ[K] y))‖ := by
   rw [normalizedExtension_apply, extension_pow_finrank]
 
-/-- On `K`, the normalized absolute value above `v` attached to `P` is `v ^ [L_P : K_v]`. -/
+/-- On {lean}`K`, the normalized absolute value above {lean}`v` attached to {lean}`P` is
+$`v^{[L_P : K_v]}`. -/
 @[simp]
 theorem normalizedExtension_algebraMap (a : K) :
     normalizedExtension hv P (algebraMap K L a) =
       v a ^ finrank v.Completion (v.Completion ⊗[K] L ⧸ P.asIdeal) := by
   rw [normalizedExtension_apply, extension_algebraMap]
 
-/-- The normalized absolute value `AbsoluteValue.normalizedExtension hv P` is nonarchimedean. -/
+/-- The normalized absolute value {lean}`AbsoluteValue.normalizedExtension hv P` is nonarchimedean.
+-/
 theorem isNonarchimedean_normalizedExtension : IsNonarchimedean (normalizedExtension hv P) :=
   isNonarchimedean_nonarchRpow _ _ _
 
-/-- Distinct maximal ideals of `v.Completion ⊗[K] L` give distinct normalized absolute values on
-`L`. -/
+/-- Distinct maximal ideals of {lean}`v.Completion ⊗[K] L` give distinct normalized absolute values
+on {lean}`L`. -/
 theorem normalizedExtension_injective : Function.Injective (normalizedExtension (L := L) hv) := by
   intro P Q h
   refine extension_injective hv ?_
@@ -372,17 +388,17 @@ theorem normalizedExtension_injective : Function.Injective (normalizedExtension 
     · simp
     · rw [(not_isNontrivial_iff _).mp (htriv P) y hy, (not_isNontrivial_iff _).mp (htriv Q) y hy]
 
-/-- **The local norm formula** at a nonarchimedean absolute value `v`, for the normalized
-absolute values: if `v.Completion ⊗[K] L` is reduced, then
-`∏_P normalizedExtension hv P y = v (N_{L/K} y)`. -/
+/-- *The local norm formula* at a nonarchimedean absolute value {lean}`v`, for the normalized
+absolute values: if {lean}`v.Completion ⊗[K] L` is reduced, then
+$`\prod_P \operatorname{normalizedExtension}(hv, P)(y) = v(N_{L/K}(y))`. -/
 theorem prod_normalizedExtension [IsReduced (v.Completion ⊗[K] L)]
     [Fintype (MaximalSpectrum (v.Completion ⊗[K] L))] (y : L) :
     ∏ P : MaximalSpectrum (v.Completion ⊗[K] L), normalizedExtension hv P y =
       v (Algebra.norm K y) := by
   simp_rw [normalizedExtension_apply, prod_extension_pow_finrank]
 
-/-! When `K_v` is geometrically reduced over `K`, as for the completions of a generalized global
-field, the reducedness hypothesis above holds for every finite extension `L`. -/
+/-! When $`K_v` is geometrically reduced over $`K`, as for the completions of a generalized global
+field, the reducedness hypothesis above holds for every finite extension $`L`. -/
 
 example [Algebra.IsGeometricallyReduced K v.Completion] : IsReduced (v.Completion ⊗[K] L) :=
   TauCeti.isReduced_tensorProduct_of_isGeometricallyReduced L

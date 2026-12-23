@@ -8,30 +8,34 @@ module
 public import Mathlib.GroupTheory.GroupAction.Transitive
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Connected.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular deck actions on fibres
 
-For a map `p : E → B`, regularity of the deck action is the statement that `p` is
+For a map $`p : E \to B`, regularity of the deck action is the statement that $`p` is
 surjective and the deck transformation group acts transitively on every fibre. This is the
 deck-action formulation of regular covers.
 
 The definition in this file is deliberately phrased only in terms of the existing
-`deck p` group and Mathlib's `MulAction.IsPretransitive`. It does not assert that `p` is a
-covering map; the covering hypothesis is needed only for the connected-cover freeness result
-that turns fibre transitivity into a canonical equivalence between the deck group and a
+$`\operatorname{deck}(p)` group and Mathlib's {name}`MulAction.IsPretransitive`. It does not assert
+that $`p` is a covering map; the covering hypothesis is needed only for the connected-cover freeness
+result that turns fibre transitivity into a canonical equivalence between the deck group and a
 chosen fibre.
 
 ## Main declarations
 
-* `TauCeti.Deck.IsRegular`: `p` is surjective and `deck p` acts transitively on each fibre.
-* `TauCeti.Deck.isRegular_iff_exists_apply_eq`: regularity is equivalent to surjectivity
+* {forward}`TauCeti.Deck.IsRegular`: $`p` is surjective and $`\operatorname{deck}(p)` acts
+  transitively on each fibre.
+* {forward}`TauCeti.Deck.isRegular_iff_exists_apply_eq`: regularity is equivalent to surjectivity
   plus pointwise deck transitivity on fibres.
-* `TauCeti.Deck.IsRegular.exists_apply_eq`: regularity moves any point of a fibre to any
+* {forward}`TauCeti.Deck.IsRegular.exists_apply_eq`: regularity moves any point of a fibre to any
   other point of the same fibre by a deck transformation.
-* `TauCeti.Deck.IsRegular.conj`: regularity is invariant under isomorphism of maps over the
+* {forward}`TauCeti.Deck.IsRegular.conj`: regularity is invariant under isomorphism of maps over the
   same base.
-* `TauCeti.Deck.deckEquivFiber`: for a preconnected covering with regular deck action,
+* {forward}`TauCeti.Deck.deckEquivFiber`: for a preconnected covering with regular deck action,
   evaluation at one fibre point identifies the deck group with that fibre.
 
 ## References
@@ -53,7 +57,7 @@ transitively on every fibre.
 
 For covering maps between connected, locally path-connected spaces this is the usual
 deck-action formulation of a regular covering. The definition is kept independent of
-`IsCoveringMap` so it can also be transported along isomorphisms of maps without carrying
+{name}`IsCoveringMap` so it can also be transported along isomorphisms of maps without carrying
 unused topological hypotheses. -/
 @[expose] def IsRegular (p : E → B) : Prop :=
   Function.Surjective p ∧ ∀ b : B, MulAction.IsPretransitive (deck p) (p ⁻¹' {b})
@@ -184,13 +188,13 @@ lemma deckEquivFiber_mul [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : Is
   let := hreg.fiber_isPretransitive b
   exact deckEquivFiberOfSurjective_mul hp e (MulAction.surjective_smul (deck p) e) φ ψ
 
-/-- The inverse of `deckEquivFiber` is characterized by the deck transformation it returns:
+/-- The inverse of {name}`deckEquivFiber` is characterized by the deck transformation it returns:
 it sends the chosen fibre point to the requested fibre point. -/
 lemma deckEquivFiber_symm_smul [PreconnectedSpace E] (hp : IsCoveringMap p)
     (hreg : IsRegular p) (e e' : p ⁻¹' {b}) : (deckEquivFiber hp hreg e).symm e' • e = e' :=
   (deckEquivFiber hp hreg e).apply_symm_apply e'
 
-/-- On underlying points, the inverse of `deckEquivFiber` sends the chosen point to the
+/-- On underlying points, the inverse of {name}`deckEquivFiber` sends the chosen point to the
 requested point. -/
 lemma deckEquivFiber_symm_apply_coe [PreconnectedSpace E] (hp : IsCoveringMap p)
     (hreg : IsRegular p) (e e' : p ⁻¹' {b}) :
@@ -198,7 +202,7 @@ lemma deckEquivFiber_symm_apply_coe [PreconnectedSpace E] (hp : IsCoveringMap p)
   simpa only [deck.fiber_smul_eq_fiberHomeomorph, deck.fiberHomeomorph_apply] using
     congrArg Subtype.val (deckEquivFiber_symm_smul hp hreg e e')
 
-/-- Translating a fibre point before applying the inverse `deckEquivFiber` multiplies the
+/-- Translating a fibre point before applying the inverse {name}`deckEquivFiber` multiplies the
 corresponding deck transformation on the left. -/
 lemma deckEquivFiber_symm_apply_smul [PreconnectedSpace E] (hp : IsCoveringMap p)
     (hreg : IsRegular p) (e e' : p ⁻¹' {b}) (φ : deck p) :

@@ -15,94 +15,111 @@ public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Product
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
 import TauCeti.Geometry.Sphere.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cube modulo its boundary is a sphere
 
-Mathlib's homotopy groups `π_ n X x` are built from generalized loops, maps `I^n → X` sending the
-boundary of the cube to `x`.  The classical description of `πₙ(X, x)` is by pointed maps
-`(Sⁿ, s₀) → (X, x)` from the sphere, and the two are related by the homeomorphism
-`Iⁿ / ∂Iⁿ ≅ Sⁿ`.  This file constructs that homeomorphism, for the unit sphere of
-`EuclideanSpace ℝ (Fin (n + 1))` pointed at its north pole `e_last`, and transfers generalized
-loops, their homotopies and their homotopy classes to pointed maps out of the sphere.
+Mathlib's homotopy groups $`\pi_n X x` are built from generalized loops, maps $`I^n \to X` sending
+the boundary of the cube to $`x`. The classical description of $`\pi_n(X, x)` is by pointed maps
+$`(S^n, s_0) \to (X, x)` from the sphere, and the two are related by the homeomorphism
+$`I^n / \partial I^n \cong S^n`. This file constructs that homeomorphism, for the unit sphere of
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` pointed at its north pole $`e_{\mathrm{last}}`, and
+transfers generalized loops, their homotopies and their homotopy classes to pointed maps out of the
+sphere.
 
-The map from the Euclidean closed unit ball of `ℝⁿ` to the unit sphere of `ℝⁿ⁺¹` is
-`x ↦ (2 √(1 - ‖x‖²) x, 2 ‖x‖² - 1)`, the last coordinate being the height
-(`TauCeti.closedBallToSphere`).  It sends the centre to the south pole `-e_last`, collapses the
-boundary sphere to the north pole `e_last`, and is injective on the open ball.  The cube map
-`TauCeti.cubeToSphere` precomposes it with the homeomorphism `TauCeti.diskHomeomorphCube` of the
-disk onto the cube, the one through which `TauCeti.cubeBoundaryPair` and the Hurewicz maps are
-compared with the disk.  In positive dimension it is surjective, hence a quotient map since the
-cube is compact, and it induces the homeomorphism
-`TauCeti.cubeQuotientHomeomorphSphere : Iⁿ / ∂Iⁿ ≃ₜ Sⁿ`, where `Iⁿ / ∂Iⁿ` is the quotient by the
-relation `TauCeti.cubeBoundarySetoid` identifying all boundary points.
+The map from the Euclidean closed unit ball of $`\mathbb{R}^n` to the unit sphere of
+$`\mathbb{R}^{n+1}` is $`x \mapsto \left(2\sqrt{1 - \|x\|^2}\, x,\ 2\|x\|^2 - 1\right)`, the last
+coordinate being the height ({forward}`TauCeti.closedBallToSphere`). It sends the centre to the
+south pole $`-e_{\mathrm{last}}`, collapses the boundary sphere to the north pole
+$`e_{\mathrm{last}}`, and is injective on the open ball. The cube map
+{forward}`TauCeti.cubeToSphere` precomposes it with the homeomorphism
+{name}`TauCeti.diskHomeomorphCube` of the disk onto the cube, the one through which
+{name}`TauCeti.cubeBoundaryPair` and the Hurewicz maps are compared with the disk. In positive
+dimension it is surjective, hence a quotient map since the cube is compact, and it induces the
+homeomorphism $`I^n / \partial I^n \simeq_t S^n` ({forward}`TauCeti.cubeQuotientHomeomorphSphere`),
+where $`I^n / \partial I^n` is the quotient by the relation {name}`TauCeti.cubeBoundarySetoid`
+identifying all boundary points.
 
-A generalized loop `p` therefore descends to a pointed map `GenLoop.toSphere p` out of the sphere,
-and `GenLoop.sphereEquiv` identifies generalized loops with pointed maps.  Two generalized loops are
-homotopic relative to the boundary of the cube exactly when the corresponding maps are homotopic
-relative to the north pole (`GenLoop.homotopic_iff_toSphere`), so `πₙ(X, x)` is the set of
-pointed homotopy classes of maps `(Sⁿ, e_last) → (X, x)` (`HomotopyGroup.sphereEquiv`).  The
-identification is natural in based maps (`GenLoop.toSphere_map`).  A class is trivial exactly
-when its map out of the sphere is null-homotopic, by a free homotopy that need not fix the north
-pole (`HomotopyGroup.mk_eq_one_iff_nullhomotopic_toSphere`).  Every map out of the sphere, based or
-not, is the map of a generalized loop at the image of the north pole
-(`GenLoop.exists_diskBoundaryMap_eq`); moving its class along a path to a fixed base point shows
-that, in a path-connected space, null-homotopy of sphere maps after a based map depends only on the
-kernel of the induced map on `πₙ` (`TopCat.Hom.nullhomotopic_comp_of_ker_le`).
+A generalized loop $`p` therefore descends to a pointed map {forward}`GenLoop.toSphere` applied to
+$`p` out of the sphere, and {forward}`GenLoop.sphereEquiv` identifies generalized loops with pointed
+maps. Two generalized loops are homotopic relative to the boundary of the cube exactly when the
+corresponding maps are homotopic relative to the north pole
+({forward}`GenLoop.homotopic_iff_toSphere`), so $`\pi_n(X, x)` is the set of pointed homotopy
+classes of maps $`(S^n, e_{\mathrm{last}}) \to (X, x)` ({forward}`HomotopyGroup.sphereEquiv`). The
+identification is natural in based maps ({forward}`GenLoop.toSphere_map`). A class is trivial
+exactly when its map out of the sphere is null-homotopic, by a free homotopy that need not fix the
+north pole ({forward}`HomotopyGroup.mk_eq_one_iff_nullhomotopic_toSphere`). Every map out of the
+sphere, based or not, is the map of a generalized loop at the image of the north pole
+({forward}`GenLoop.exists_diskBoundaryMap_eq`); moving its class along a path to a fixed base point
+shows that, in a path-connected space, null-homotopy of sphere maps after a based map depends only
+on the kernel of the induced map on $`\pi_n` ({forward}`TopCat.Hom.nullhomotopic_comp_of_ker_le`).
 
 ## Main declarations
 
-* `TauCeti.sphereNorthPole`: the north pole `e_last` of the unit sphere of
-  `EuclideanSpace ℝ (Fin (n + 1))`.
-* `TauCeti.closedBallToSphere`: the closed unit ball of `ℝⁿ` modulo its boundary is the sphere,
-  with `TauCeti.closedBallToSphere_eq_closedBallToSphere_iff` and
-  `TauCeti.closedBallToSphere_surjective`.
-* `TauCeti.cubeToSphere`: the same for the cube `I^n`, a quotient map in positive dimension
-  (`TauCeti.isQuotientMap_cubeToSphere`) collapsing exactly the boundary
-  (`TauCeti.cubeToSphere_eq_cubeToSphere_iff`, `TauCeti.cubeToSphere_eq_sphereNorthPole_iff`).
-* `TauCeti.liftProdCubeToSphere`: a family of maps out of the cube, parametrised by `I` and
-  constant on the boundary at each time, as a family of maps out of the sphere.
-* `TauCeti.cubeQuotientHomeomorphSphere`: the pointed homeomorphism `Iⁿ / ∂Iⁿ ≃ₜ Sⁿ`.
-* `TauCeti.sphereGenLoop`: `TauCeti.cubeToSphere` as a generalized loop of the sphere.
-* `TauCeti.sphereGenLoopClass`: its class in `πₙ(Sⁿ)`.
-* `GenLoop.toSphere` and `GenLoop.sphereEquiv`: generalized loops are pointed maps out of the
-  sphere, compatible with products (`GenLoop.toSphere_prod`); `p` is the image of
-  `TauCeti.sphereGenLoop` under `GenLoop.toSphere p` (`GenLoop.map_toSphere_sphereGenLoop`).
-* `GenLoop.injective_toSphere_iff` and `GenLoop.surjective_toSphere_iff`: `GenLoop.toSphere p` is
-  injective exactly when `p` identifies only boundary points, and surjective exactly when `p` is.
-* `TauCeti.exists_cubeToSphere_eq_of_ne`: `TauCeti.cubeToSphere` covers the sphere off the north
-  pole in every dimension, including `n = 0`.
-* `TauCeti.exists_genLoop_sphere`: in dimension `n + 1`, the unit sphere of any real inner product
-  space is the image of a generalized loop out of `I^n` at any of its points that covers it off the
-  base point and identifies only boundary points of the cube.
-* `TauCeti.diskBoundaryNorthPole` and `TauCeti.diskBoundaryGenLoop`: the universe-lifted north pole
-  and tautological generalized loop on `TopCat.diskBoundary (n + 1)`.
-* `GenLoop.diskBoundaryMap`: the map `GenLoop.toSphere p` with its source written as
-  Mathlib's sphere `TopCat.diskBoundary (n + 1)`, the attaching map of a cell killing `⟦p⟧`,
-  sending `TauCeti.diskBoundaryNorthPole` to the base point
-  (`GenLoop.diskBoundaryMap_diskBoundaryNorthPole`) and factoring `p` through
-  `TauCeti.diskBoundaryGenLoop` (`GenLoop.map_diskBoundaryMap_diskBoundaryGenLoop`).
-* `GenLoop.diskMap`: a generalized loop `γ` of dimension `n` read on the disk `𝔻 n`, the map onto
-  `γ` of a sphere formed by attaching an `n`-cell along a constant map.
-* `GenLoop.homotopic_iff_toSphere` and `HomotopyGroup.sphereEquiv`: homotopy relative to the
-  boundary of the cube is homotopy relative to the north pole, and `πₙ(X, x)` is the set of pointed
-  homotopy classes of maps `Sⁿ → X`, the classes of `TauCeti.pointedHomotopySetoid`.
-* `TauCeti.GenLoop.HomotopyAlong.homotopic_toSphere`: a homotopy of generalized loops along a path
-  is a free homotopy of the corresponding maps out of the sphere.
-* `HomotopyGroup.mk_eq_one_iff_nullhomotopic_toSphere`: a class is trivial exactly when the
-  corresponding map `Sⁿ → X` is freely null-homotopic.
-* `HomotopyGroup.nontrivial_of_not_nullhomotopic`: so a map `Sⁿ → X` that is not null-homotopic
-  makes `πₙ` nontrivial at the image of the north pole.
-* `GenLoop.exists_diskBoundaryMap_eq`: every map `TopCat.diskBoundary (n + 1) ⟶ X` is the
-  attaching map of a generalized loop.
-* `TopCat.Hom.nullhomotopic_comp_of_ker_le`: if every class of `πₙ(X, x)` killed by `f` is killed
-  by `g`, every map `Sⁿ → X` null-homotopic after `f` is null-homotopic after `g`.
+* {forward}`TauCeti.sphereNorthPole`: the north pole $`e_{\mathrm{last}}` of the unit sphere of
+  {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`.
+* {forward}`TauCeti.closedBallToSphere`: the closed unit ball of $`\mathbb{R}^n` modulo its boundary
+  is the sphere, with {forward}`TauCeti.closedBallToSphere_eq_closedBallToSphere_iff` and
+  {forward}`TauCeti.closedBallToSphere_surjective`.
+* {forward}`TauCeti.cubeToSphere`: the same for the cube $`I^n`, a quotient map in positive
+  dimension ({forward}`TauCeti.isQuotientMap_cubeToSphere`) collapsing exactly the boundary
+  ({forward}`TauCeti.cubeToSphere_eq_cubeToSphere_iff`,
+  {forward}`TauCeti.cubeToSphere_eq_sphereNorthPole_iff`).
+* {forward}`TauCeti.liftProdCubeToSphere`: a family of maps out of the cube, parametrised by $`I`
+  and constant on the boundary at each time, as a family of maps out of the sphere.
+* {forward}`TauCeti.cubeQuotientHomeomorphSphere`: the pointed homeomorphism
+  $`I^n / \partial I^n \simeq_t S^n`.
+* {forward}`TauCeti.sphereGenLoop`: {forward}`TauCeti.cubeToSphere` as a generalized loop of the
+  sphere.
+* {forward}`TauCeti.sphereGenLoopClass`: its class in $`\pi_n(S^n)`.
+* {forward}`GenLoop.toSphere` and {forward}`GenLoop.sphereEquiv`: generalized loops are pointed maps
+  out of the sphere, compatible with products ({forward}`GenLoop.toSphere_prod`); $`p` is the image
+  of {forward}`TauCeti.sphereGenLoop` under {forward}`GenLoop.toSphere` applied to $`p`
+  ({forward}`GenLoop.map_toSphere_sphereGenLoop`).
+* {forward}`GenLoop.injective_toSphere_iff` and {forward}`GenLoop.surjective_toSphere_iff`:
+  {forward}`GenLoop.toSphere` applied to $`p` is injective exactly when $`p` identifies only
+  boundary points, and surjective exactly when $`p` is.
+* {forward}`TauCeti.exists_cubeToSphere_eq_of_ne`: {forward}`TauCeti.cubeToSphere` covers the sphere
+  off the north pole in every dimension, including $`n = 0`.
+* {forward}`TauCeti.exists_genLoop_sphere`: in dimension $`n + 1`, the unit sphere of any real inner
+  product space is the image of a generalized loop out of $`I^n` at any of its points that covers it
+  off the base point and identifies only boundary points of the cube.
+* {forward}`TauCeti.diskBoundaryNorthPole` and {forward}`TauCeti.diskBoundaryGenLoop`: the
+  universe-lifted north pole and tautological generalized loop on
+  {forward_lean}`TopCat.diskBoundary (n + 1)`.
+* {forward}`GenLoop.diskBoundaryMap`: the map {forward}`GenLoop.toSphere` applied to $`p` with its
+  source written as Mathlib's sphere {forward_lean}`TopCat.diskBoundary (n + 1)`, the attaching map
+  of a cell killing {forward_lean}`⟦p⟧`, sending {forward}`TauCeti.diskBoundaryNorthPole` to the
+  base point ({forward}`GenLoop.diskBoundaryMap_diskBoundaryNorthPole`) and factoring $`p` through
+  {forward}`TauCeti.diskBoundaryGenLoop`
+  ({forward}`GenLoop.map_diskBoundaryMap_diskBoundaryGenLoop`).
+* {forward}`GenLoop.diskMap`: a generalized loop $`\gamma` of dimension $`n` read on the disk
+  $`\mathbb{D} n`, the map onto $`\gamma` of a sphere formed by attaching an $`n`-cell along a
+  constant map.
+* {forward}`GenLoop.homotopic_iff_toSphere` and {forward}`HomotopyGroup.sphereEquiv`: homotopy
+  relative to the boundary of the cube is homotopy relative to the north pole, and $`\pi_n(X, x)` is
+  the set of pointed homotopy classes of maps $`S^n \to X`, the classes of
+  {name}`TauCeti.pointedHomotopySetoid`.
+* {forward}`TauCeti.GenLoop.HomotopyAlong.homotopic_toSphere`: a homotopy of generalized loops along
+  a path is a free homotopy of the corresponding maps out of the sphere.
+* {forward}`HomotopyGroup.mk_eq_one_iff_nullhomotopic_toSphere`: a class is trivial exactly when the
+  corresponding map $`S^n \to X` is freely null-homotopic.
+* {forward}`HomotopyGroup.nontrivial_of_not_nullhomotopic`: so a map $`S^n \to X` that is not
+  null-homotopic makes $`\pi_n` nontrivial at the image of the north pole.
+* {forward}`GenLoop.exists_diskBoundaryMap_eq`: every map
+  {forward_lean}`TopCat.diskBoundary (n + 1) ⟶ X` is the attaching map of a generalized loop.
+* {forward}`TopCat.Hom.nullhomotopic_comp_of_ker_le`: if every class of $`\pi_n(X, x)` killed by
+  $`f` is killed by $`g`, every map $`S^n \to X` null-homotopic after $`f` is null-homotopic after
+  $`g`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.1, where `πₙ(X, x₀)` is described both by maps `(Iⁿ, ∂Iⁿ) → (X, x₀)` and, through
-  `Iⁿ / ∂Iⁿ = Sⁿ`, by maps `(Sⁿ, s₀) → (X, x₀)`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.1,
+  where $`\pi_n(X, x_0)` is described both by maps $`(I^n, \partial I^n) \to (X, x_0)` and, through
+  $`I^n / \partial I^n = S^n`, by maps $`(S^n, s_0) \to (X, x_0)`.
 -/
 
 public section
@@ -120,8 +137,8 @@ section Ball
 
 variable (n : ℕ)
 
-/-- The north pole `e_last` of the unit sphere of `EuclideanSpace ℝ (Fin (n + 1))`: the last
-standard basis vector. -/
+/-- The north pole $`e_{\mathrm{last}}` of the unit sphere of
+{lean}`EuclideanSpace ℝ (Fin (n + 1))`: the last standard basis vector. -/
 def sphereNorthPole : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
   ⟨EuclideanSpace.single (Fin.last n) 1, by simp⟩
 
@@ -160,7 +177,8 @@ theorem apply_last_lt_one_iff_ne_sphereNorthPole
     exact (abs_le.1 this).2
   rw [hle.lt_iff_ne, Ne, Ne, eq_sphereNorthPole_iff]
 
-/-- The vector underlying `TauCeti.closedBallToSphere`: `(2 √(1 - ‖x‖²) x, 2 ‖x‖² - 1)`. -/
+/-- The vector underlying {forward}`TauCeti.closedBallToSphere`:
+$`\left(2\sqrt{1 - \|x\|^2}\, x,\ 2\|x\|^2 - 1\right)`. -/
 private def closedBallToSphereAux (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin (n + 1)) :=
   WithLp.toLp 2 (Fin.snoc (α := fun _ ↦ ℝ) (fun i ↦ 2 * √(1 - ‖x‖ ^ 2) * x i) (2 * ‖x‖ ^ 2 - 1))
 
@@ -182,12 +200,13 @@ private lemma norm_closedBallToSphereAux {x : EuclideanSpace ℝ (Fin n)} (hx : 
   ring
 
 variable (n) in
-/-- **The closed unit ball modulo its boundary is the sphere.**  The map from the closed unit ball
-of `ℝⁿ` to the unit sphere of `ℝⁿ⁺¹` sending `x` to `(2 √(1 - ‖x‖²) x, 2 ‖x‖² - 1)`, the last
-coordinate being the height.  It sends the centre to the south pole, collapses the boundary sphere
-to the north pole (`TauCeti.closedBallToSphere_eq_sphereNorthPole_iff`), is injective on the open
-ball (`TauCeti.closedBallToSphere_eq_closedBallToSphere_iff`) and is surjective in positive
-dimension (`TauCeti.closedBallToSphere_surjective`). -/
+/-- *The closed unit ball modulo its boundary is the sphere.* The map from the closed unit ball of
+$`\mathbb{R}^n` to the unit sphere of $`\mathbb{R}^{n+1}` sending $`x` to
+$`\left(2\sqrt{1 - \|x\|^2}\, x,\ 2\|x\|^2 - 1\right)`, the last coordinate being the height. It
+sends the centre to the south pole, collapses the boundary sphere to the north pole
+({forward}`TauCeti.closedBallToSphere_eq_sphereNorthPole_iff`), is injective on the open ball
+({forward}`TauCeti.closedBallToSphere_eq_closedBallToSphere_iff`) and is surjective in positive
+dimension ({forward}`TauCeti.closedBallToSphere_surjective`). -/
 def closedBallToSphere :
     C(closedBall (0 : EuclideanSpace ℝ (Fin n)) 1, sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
     where
@@ -210,7 +229,7 @@ lemma closedBallToSphere_apply_last (x : closedBall (0 : EuclideanSpace ℝ (Fin
       2 * ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2 - 1 :=
   closedBallToSphereAux_last _
 
-/-- `TauCeti.closedBallToSphere` sends exactly the boundary sphere to the north pole. -/
+/-- {name}`TauCeti.closedBallToSphere` sends exactly the boundary sphere to the north pole. -/
 theorem closedBallToSphere_eq_sphereNorthPole_iff
     {x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1} :
     closedBallToSphere n x = sphereNorthPole n ↔ ‖(x : EuclideanSpace ℝ (Fin n))‖ = 1 := by
@@ -233,7 +252,7 @@ private lemma norm_lt_one_of_closedBallToSphere_ne
   lt_of_le_of_ne (mem_closedBall_zero_iff.1 x.property) fun h ↦
     hx (closedBallToSphere_eq_sphereNorthPole_iff.2 h)
 
-/-- `TauCeti.closedBallToSphere` identifies exactly the points of the boundary sphere: it is
+/-- {name}`TauCeti.closedBallToSphere` identifies exactly the points of the boundary sphere: it is
 injective on the open ball, and its value there is not the north pole. -/
 theorem closedBallToSphere_eq_closedBallToSphere_iff
     {x y : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1} :
@@ -266,9 +285,9 @@ theorem closedBallToSphere_eq_closedBallToSphere_iff
     · rw [closedBallToSphere_eq_sphereNorthPole_iff.2 hx,
         closedBallToSphere_eq_sphereNorthPole_iff.2 hy]
 
-/-- The point of the open ball sent by `TauCeti.closedBallToSphere` to a point `y` of the sphere
-other than the north pole: the horizontal part of `y` divided by `2 √((1 - h) / 2)`, where `h` is
-the height of `y`. -/
+/-- The point of the open ball sent by {name}`TauCeti.closedBallToSphere` to a point {lean}`y` of
+the sphere other than the north pole: the horizontal part of {lean}`y` divided by
+$`2\sqrt{(1 - h) / 2}`, where $`h` is the height of {lean}`y`. -/
 private def sphereToBallAux (y : EuclideanSpace ℝ (Fin (n + 1))) : EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 fun i ↦ y i.castSucc / (2 * √((1 - y (Fin.last n)) / 2))
 
@@ -286,8 +305,8 @@ private lemma norm_sq_sphereToBallAux {y : EuclideanSpace ℝ (Fin (n + 1))} (hy
   rw [div_eq_div_iff (by positivity) two_ne_zero]
   nlinarith
 
-/-- `TauCeti.closedBallToSphere` is surjective in positive dimension: the north pole is the image
-of the boundary sphere, which is nonempty, and every other point of the sphere has an explicit
+/-- {name}`TauCeti.closedBallToSphere` is surjective in positive dimension: the north pole is the
+image of the boundary sphere, which is nonempty, and every other point of the sphere has an explicit
 preimage in the open ball. -/
 theorem closedBallToSphere_surjective [NeZero n] : Function.Surjective (closedBallToSphere n) := by
   intro y
@@ -326,12 +345,13 @@ section Cube
 variable {n : ℕ}
 
 variable (n) in
-/-- **The cube modulo its boundary is the sphere.**  The map from the cube `I^n` to the unit sphere
-of `EuclideanSpace ℝ (Fin (n + 1))` given by `TauCeti.closedBallToSphere` after the inverse of the
-homeomorphism `TauCeti.diskHomeomorphCube` of the Euclidean disk onto the cube.  It collapses
-exactly the boundary of the cube, to the north pole (`TauCeti.cubeToSphere_eq_sphereNorthPole_iff`,
-`TauCeti.cubeToSphere_eq_cubeToSphere_iff`), and is a quotient map in positive dimension
-(`TauCeti.isQuotientMap_cubeToSphere`). -/
+/-- *The cube modulo its boundary is the sphere.* The map from the cube $`I^n` to the unit sphere of
+{lean}`EuclideanSpace ℝ (Fin (n + 1))` given by {name}`TauCeti.closedBallToSphere` after the inverse
+of the homeomorphism {name}`TauCeti.diskHomeomorphCube` of the Euclidean disk onto the cube. It
+collapses exactly the boundary of the cube, to the north pole
+({forward}`TauCeti.cubeToSphere_eq_sphereNorthPole_iff`,
+{forward}`TauCeti.cubeToSphere_eq_cubeToSphere_iff`), and is a quotient map in positive dimension
+({forward}`TauCeti.isQuotientMap_cubeToSphere`). -/
 def cubeToSphere : C(I^(Fin n), sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
   (closedBallToSphere n).comp <|
     (Homeomorph.ulift.{0} (X := closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).toContinuousMap.comp
@@ -343,13 +363,13 @@ lemma cubeToSphere_apply (y : I^(Fin n)) :
         ULift.{0} (closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).down :=
   (rfl)
 
-/-- `TauCeti.cubeToSphere` sends exactly the boundary of the cube to the north pole. -/
+/-- {name}`TauCeti.cubeToSphere` sends exactly the boundary of the cube to the north pole. -/
 theorem cubeToSphere_eq_sphereNorthPole_iff {y : I^(Fin n)} :
     cubeToSphere n y = sphereNorthPole n ↔ y ∈ Cube.boundary (Fin n) := by
   rw [cubeToSphere_apply, closedBallToSphere_eq_sphereNorthPole_iff,
     norm_down_diskHomeomorphCube_symm_eq_one_iff]
 
-/-- `TauCeti.cubeToSphere` identifies exactly the points of the boundary of the cube. -/
+/-- {name}`TauCeti.cubeToSphere` identifies exactly the points of the boundary of the cube. -/
 theorem cubeToSphere_eq_cubeToSphere_iff {y z : I^(Fin n)} :
     cubeToSphere n y = cubeToSphere n z ↔
       y = z ∨ y ∈ Cube.boundary (Fin n) ∧ z ∈ Cube.boundary (Fin n) := by
@@ -359,10 +379,10 @@ theorem cubeToSphere_eq_cubeToSphere_iff {y z : I^(Fin n)} :
     ⟨fun h ↦ (diskHomeomorphCube.{0} n).symm.injective (ULift.ext h), fun h ↦ h ▸ rfl⟩
 
 variable (n) in
-/-- **The tautological generalized loop of the sphere**: `TauCeti.cubeToSphere`, which sends the
+/-- *The tautological generalized loop of the sphere*: {name}`TauCeti.cubeToSphere`, which sends the
 boundary of the cube to the north pole, as a generalized loop at the north pole. Every generalized
-loop `p` is its image under the pointed map `GenLoop.toSphere p`
-(`GenLoop.map_toSphere_sphereGenLoop`). -/
+loop $`p` is its image under the pointed map {forward}`GenLoop.toSphere` applied to $`p`
+({forward}`GenLoop.map_toSphere_sphereGenLoop`). -/
 def sphereGenLoop :
     Ω^ (Fin n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (sphereNorthPole n) :=
   ⟨cubeToSphere n, fun _ hy ↦ cubeToSphere_eq_sphereNorthPole_iff.2 hy⟩
@@ -372,8 +392,8 @@ lemma sphereGenLoop_apply (y : I^(Fin n)) : sphereGenLoop n y = cubeToSphere n y
   (rfl)
 
 variable (n) in
-/-- **The class `[ι] ∈ πₙ(Sⁿ)` of the tautological loop** `TauCeti.sphereGenLoop n`, the collapse
-`Iⁿ → Sⁿ` of the boundary of the cube to the north pole. -/
+/-- *The class $`[\iota] \in \pi_n(S^n)` of the tautological loop* {lean}`TauCeti.sphereGenLoop n`,
+the collapse $`I^n \to S^n` of the boundary of the cube to the north pole. -/
 def sphereGenLoopClass :
     HomotopyGroup (Fin n) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (sphereNorthPole n) :=
   ⟦sphereGenLoop n⟧
@@ -383,13 +403,13 @@ theorem sphereGenLoopClass_def : sphereGenLoopClass n = ⟦sphereGenLoop n⟧ :=
   (rfl)
 
 variable (n) in
-/-- `TauCeti.cubeToSphere` is surjective in positive dimension. -/
+/-- {name}`TauCeti.cubeToSphere` is surjective in positive dimension. -/
 theorem cubeToSphere_surjective [NeZero n] : Function.Surjective (cubeToSphere n) :=
   (closedBallToSphere_surjective).comp <|
     Homeomorph.ulift.surjective.comp (diskHomeomorphCube.{0} n).symm.surjective
 
-/-- `TauCeti.cubeToSphere` covers the sphere off the north pole in every dimension. For `n = 0` the
-cube is a point, sent to the south pole, the only other point of the zero-sphere. -/
+/-- {name}`TauCeti.cubeToSphere` covers the sphere off the north pole in every dimension. For
+$`n = 0` the cube is a point, sent to the south pole, the only other point of the zero-sphere. -/
 theorem exists_cubeToSphere_eq_of_ne {s : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1}
     (hs : s ≠ sphereNorthPole n) : ∃ y, cubeToSphere n y = s := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -406,11 +426,12 @@ theorem exists_cubeToSphere_eq_of_ne {s : sphere (0 : EuclideanSpace ℝ (Fin (n
   · have : NeZero n := ⟨hn.ne'⟩
     exact cubeToSphere_surjective n s
 
-/-- **The unit sphere is a sphere collapsed from a cube.** If `V` has dimension `n + 1`, then for
-every point `u₀` of its unit sphere there is a generalized loop of the sphere at `u₀`, out of the
-cube `I^n`, that covers the sphere off `u₀` and identifies only points of the boundary of the cube:
-the collapse `TauCeti.cubeToSphere` of the cube onto the unit sphere of `ℝⁿ⁺¹`, followed by a
-linear isometry of `ℝⁿ⁺¹` onto `V` sending the north pole to `u₀`. -/
+/-- *The unit sphere is a sphere collapsed from a cube.* If {lean}`V` has dimension $`n + 1`, then
+for every point {lean}`u₀` of its unit sphere there is a generalized loop of the sphere at
+{lean}`u₀`, out of the cube $`I^n`, that covers the sphere off {lean}`u₀` and identifies only points
+of the boundary of the cube: the collapse {name}`TauCeti.cubeToSphere` of the cube onto the unit
+sphere of $`\mathbb{R}^{n+1}`, followed by a linear isometry of $`\mathbb{R}^{n+1}` onto {lean}`V`
+sending the north pole to {lean}`u₀`. -/
 theorem exists_genLoop_sphere {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (hV : Module.finrank ℝ V = n + 1) (u₀ : sphere (0 : V) 1) :
     ∃ c : Ω^ (Fin n) (sphere (0 : V) 1) u₀, (∀ q, q ≠ u₀ → ∃ y, c y = q) ∧
@@ -432,15 +453,15 @@ theorem exists_genLoop_sphere {V : Type*} [NormedAddCommGroup V] [InnerProductSp
     exact cubeToSphere_eq_cubeToSphere_iff.1 (F.injective h)
 
 variable (n) in
-/-- `TauCeti.cubeToSphere` is a quotient map in positive dimension: it is a continuous surjection
-from the compact cube onto the Hausdorff sphere. -/
+/-- {name}`TauCeti.cubeToSphere` is a quotient map in positive dimension: it is a continuous
+surjection from the compact cube onto the Hausdorff sphere. -/
 theorem isQuotientMap_cubeToSphere [NeZero n] : IsQuotientMap (cubeToSphere n) :=
   (cubeToSphere n).continuous.isClosedMap.isQuotientMap (cubeToSphere n).continuous
     (cubeToSphere_surjective n)
 
 variable (n) in
-/-- The product of the identity of `I` with `TauCeti.cubeToSphere` is a quotient map in positive
-dimension, as a continuous surjection from a compact space onto a Hausdorff space. -/
+/-- The product of the identity of $`I` with {name}`TauCeti.cubeToSphere` is a quotient map in
+positive dimension, as a continuous surjection from a compact space onto a Hausdorff space. -/
 theorem isQuotientMap_prodMap_cubeToSphere [NeZero n] :
     IsQuotientMap ((ContinuousMap.id I).prodMap (cubeToSphere n)) :=
   ((ContinuousMap.id I).prodMap (cubeToSphere n)).continuous.isClosedMap.isQuotientMap
@@ -459,11 +480,11 @@ private lemma factorsThrough_prodMap_cubeToSphere {X : Type*} [TopologicalSpace 
   · rfl
   · exact hF s y hy z hz
 
-/-- A family of maps out of the cube, parametrised by `I` and constant on the boundary of the cube
-at each time, as a family of maps out of the sphere: the map `I × Sⁿ → X` through which it factors
-along `TauCeti.cubeToSphere` (`TauCeti.liftProdCubeToSphere_apply`). It turns homotopies of
-generalized loops, and homotopies of them along paths, into homotopies of maps out of the
-sphere. -/
+/-- A family of maps out of the cube, parametrised by $`I` and constant on the boundary of the cube
+at each time, as a family of maps out of the sphere: the map $`I \times S^n \to X` through which it
+factors along {name}`TauCeti.cubeToSphere` ({forward}`TauCeti.liftProdCubeToSphere_apply`). It turns
+homotopies of generalized loops, and homotopies of them along paths, into homotopies of maps out of
+the sphere. -/
 def liftProdCubeToSphere {X : Type*} [TopologicalSpace X] [NeZero n] (F : C(I × I^(Fin n), X))
     (hF : ∀ t, ∀ y ∈ Cube.boundary (Fin n), ∀ z ∈ Cube.boundary (Fin n), F (t, y) = F (t, z)) :
     C(I × sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, X) :=
@@ -479,8 +500,8 @@ theorem liftProdCubeToSphere_apply {X : Type*} [TopologicalSpace X] [NeZero n]
     (factorsThrough_prodMap_cubeToSphere hF)) (t, z)
 
 variable (n) in
-/-- **The cube modulo its boundary is homeomorphic to the sphere**, by the map induced by
-`TauCeti.cubeToSphere`.  It is pointed: the class of the boundary goes to the north pole. -/
+/-- *The cube modulo its boundary is homeomorphic to the sphere*, by the map induced by
+{name}`TauCeti.cubeToSphere`.  It is pointed: the class of the boundary goes to the north pole. -/
 def cubeQuotientHomeomorphSphere [NeZero n] :
     Quotient (cubeBoundarySetoid (Fin n)) ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
   (Homeomorph.Quotient.congrRight fun _ _ ↦
@@ -493,15 +514,15 @@ lemma cubeQuotientHomeomorphSphere_mk [NeZero n] (y : I^(Fin n)) :
   unfold cubeQuotientHomeomorphSphere
   rfl
 
-/-- `TauCeti.cubeQuotientHomeomorphSphere` is pointed: it sends the class of the boundary of the
-cube to the north pole. -/
+/-- {name}`TauCeti.cubeQuotientHomeomorphSphere` is pointed: it sends the class of the boundary of
+the cube to the north pole. -/
 lemma cubeQuotientHomeomorphSphere_mk_of_mem_boundary [NeZero n] {y : I^(Fin n)}
     (hy : y ∈ Cube.boundary (Fin n)) :
     cubeQuotientHomeomorphSphere n ⟦y⟧ = sphereNorthPole n :=
   (cubeQuotientHomeomorphSphere_mk y).trans (cubeToSphere_eq_sphereNorthPole_iff.2 hy)
 
-/-- The inverse of `TauCeti.cubeQuotientHomeomorphSphere` sends the north pole to the class of the
-boundary of the cube, represented by its corner `0`. -/
+/-- The inverse of {name}`TauCeti.cubeQuotientHomeomorphSphere` sends the north pole to the class of
+the boundary of the cube, represented by its corner $`0`. -/
 @[simp]
 lemma cubeQuotientHomeomorphSphere_symm_sphereNorthPole [NeZero n] :
     (cubeQuotientHomeomorphSphere n).symm (sphereNorthPole n) = ⟦0⟧ :=
@@ -520,17 +541,17 @@ variable {n : ℕ} [NeZero n] {X Y : Type*} [TopologicalSpace X] [TopologicalSpa
   {y : Y}
 
 omit [NeZero n] in
-/-- A generalized loop is constant on the fibres of `TauCeti.cubeToSphere`. -/
+/-- A generalized loop is constant on the fibres of {name}`TauCeti.cubeToSphere`. -/
 private lemma factorsThrough_cubeToSphere (p : Ω^ (Fin n) X x) :
     Function.FactorsThrough p.val (cubeToSphere n) := fun y z h ↦ by
   rcases cubeToSphere_eq_cubeToSphere_iff.1 h with rfl | ⟨hy, hz⟩
   · rfl
   · exact (p.property y hy).trans (p.property z hz).symm
 
-/-- A generalized loop `I^n → X`, constant on the boundary of the cube, descends along
-`TauCeti.cubeToSphere` to a map out of the unit sphere of `EuclideanSpace ℝ (Fin (n + 1))`
-(`GenLoop.toSphere_cubeToSphere`), sending the north pole to the base point
-(`GenLoop.toSphere_sphereNorthPole`). -/
+/-- A generalized loop $`I^n \to X`, constant on the boundary of the cube, descends along
+{name}`TauCeti.cubeToSphere` to a map out of the unit sphere of
+{lean}`EuclideanSpace ℝ (Fin (n + 1))` ({forward}`GenLoop.toSphere_cubeToSphere`), sending the north
+pole to the base point ({forward}`GenLoop.toSphere_sphereNorthPole`). -/
 def toSphere (p : Ω^ (Fin n) X x) : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, X) :=
   (isQuotientMap_cubeToSphere n).lift p.val (factorsThrough_cubeToSphere p)
 
@@ -553,8 +574,9 @@ theorem toSphere_map (f : C(X, Y)) (hf : f x = y) (p : Ω^ (Fin n) X x) :
   obtain ⟨z, rfl⟩ := cubeToSphere_surjective n s
   simp
 
-/-- **Every generalized loop is an image of the tautological loop**: `p` is the image of
-`TauCeti.sphereGenLoop n` under the pointed map `GenLoop.toSphere p` out of the sphere. -/
+/-- *Every generalized loop is an image of the tautological loop*: {lean}`p` is the image of
+{lean}`TauCeti.sphereGenLoop n` under the pointed map {lean}`GenLoop.toSphere p` out of the sphere.
+-/
 @[simp]
 theorem map_toSphere_sphereGenLoop (p : Ω^ (Fin n) X x) :
     GenLoop.map (toSphere p) (toSphere_sphereNorthPole p) (sphereGenLoop n) = p := by
@@ -577,8 +599,8 @@ theorem toSphere_prod (p : Ω^ (Fin n) X x) (q : Ω^ (Fin n) Y y) :
   obtain ⟨z, rfl⟩ := cubeToSphere_surjective n s
   simp
 
-/-- The pointed map `GenLoop.toSphere p` out of the sphere is injective exactly when the generalized
-loop `p` identifies only points of the boundary of the cube. -/
+/-- The pointed map {lean}`GenLoop.toSphere p` out of the sphere is injective exactly when the
+generalized loop {lean}`p` identifies only points of the boundary of the cube. -/
 theorem injective_toSphere_iff (p : Ω^ (Fin n) X x) :
     Function.Injective (toSphere p) ↔
       ∀ y z, p y = p z → y = z ∨ y ∈ Cube.boundary (Fin n) ∧ z ∈ Cube.boundary (Fin n) := by
@@ -590,18 +612,18 @@ theorem injective_toSphere_iff (p : Ω^ (Fin n) X x) :
     rw [toSphere_cubeToSphere, toSphere_cubeToSphere] at hss'
     exact cubeToSphere_eq_cubeToSphere_iff.2 (h y z hss')
 
-/-- The pointed map `GenLoop.toSphere p` out of the sphere is surjective exactly when the
-generalized loop `p` is. -/
+/-- The pointed map {lean}`GenLoop.toSphere p` out of the sphere is surjective exactly when the
+generalized loop {lean}`p` is. -/
 theorem surjective_toSphere_iff (p : Ω^ (Fin n) X x) :
     Function.Surjective (toSphere p) ↔ Function.Surjective p := by
   have h : ⇑(toSphere p) ∘ cubeToSphere n = p := funext (toSphere_cubeToSphere p)
   rw [← h, (cubeToSphere_surjective n).of_comp_iff]
 
 variable (n X x) in
-/-- **Generalized loops are pointed maps out of the sphere.**  The bijection between generalized
-loops `(I^n, ∂I^n) → (X, x)` and pointed maps `(Sⁿ, e_last) → (X, x)` out of the unit sphere of
-`EuclideanSpace ℝ (Fin (n + 1))`, given by `GenLoop.toSphere` and by precomposition with
-`TauCeti.cubeToSphere`. -/
+/-- *Generalized loops are pointed maps out of the sphere.* The bijection between generalized loops
+$`(I^n, \partial I^n) \to (X, x)` and pointed maps $`(S^n, e_{\mathrm{last}}) \to (X, x)` out of the
+unit sphere of {lean}`EuclideanSpace ℝ (Fin (n + 1))`, given by {name}`GenLoop.toSphere` and by
+precomposition with {name}`TauCeti.cubeToSphere`. -/
 def sphereEquiv :
     Ω^ (Fin n) X x ≃
       {f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, X) // f (sphereNorthPole n) = x} where
@@ -633,7 +655,7 @@ lemma sphereEquiv_symm_apply_apply
     (sphereEquiv n X x).symm f z = f.val (cubeToSphere n z) :=
   (rfl)
 
-/-- **Homotopies of generalized loops are pointed homotopies of maps out of the sphere.**  Two
+/-- *Homotopies of generalized loops are pointed homotopies of maps out of the sphere.*  Two
 generalized loops are homotopic relative to the boundary of the cube exactly when the corresponding
 maps out of the sphere are homotopic relative to the north pole. -/
 theorem homotopic_iff_toSphere {p q : Ω^ (Fin n) X x} :
@@ -666,9 +688,9 @@ namespace TauCeti.GenLoop.HomotopyAlong
 
 variable {n : ℕ} [NeZero n] {X : Type*} [TopologicalSpace X] {x y : X}
 
-/-- **A homotopy of generalized loops along a path is a free homotopy of maps out of the
-sphere.** If `h` is a homotopy from `f` to `g` whose boundary traces a path from the base point of
-`f` to that of `g`, then the corresponding maps out of the sphere are homotopic. -/
+/-- *A homotopy of generalized loops along a path is a free homotopy of maps out of the sphere.* If
+{lean}`h` is a homotopy from {lean}`f` to {lean}`g` whose boundary traces a path from the base point
+of {lean}`f` to that of {lean}`g`, then the corresponding maps out of the sphere are homotopic. -/
 theorem homotopic_toSphere {γ : Path x y} {f : Ω^ (Fin n) X x} {g : Ω^ (Fin n) X y}
     (h : HomotopyAlong γ f g) :
     (_root_.GenLoop.toSphere f).Homotopic (_root_.GenLoop.toSphere g) := by
@@ -686,23 +708,25 @@ end TauCeti.GenLoop.HomotopyAlong
 
 namespace TauCeti
 
-/-- The north pole of the universe-lifted sphere `TopCat.diskBoundary.{u} (n + 1)`. -/
+/-- The north pole of the universe-lifted sphere {lean}`TopCat.diskBoundary.{u} (n + 1)`. -/
 def diskBoundaryNorthPole (n : ℕ) : TopCat.diskBoundary.{u} (n + 1) :=
   ULift.up (sphereNorthPole n)
 
-/-- Projecting `TauCeti.diskBoundaryNorthPole` down to `Type 0` gives `TauCeti.sphereNorthPole`. -/
+/-- Projecting {name}`TauCeti.diskBoundaryNorthPole` down to {lean}`Type 0` gives
+{name}`TauCeti.sphereNorthPole`. -/
 @[simp]
 theorem diskBoundaryNorthPole_down (n : ℕ) :
     (diskBoundaryNorthPole.{u} n).down = sphereNorthPole n :=
   (rfl)
 
-/-- **The tautological generalized loop of the universe-lifted sphere**
-`TopCat.diskBoundary.{u} (n + 1)`, obtained by lifting `TauCeti.sphereGenLoop n`. -/
+/-- *The tautological generalized loop of the universe-lifted sphere*
+{lean}`TopCat.diskBoundary.{u} (n + 1)`, obtained by lifting {lean}`TauCeti.sphereGenLoop n`. -/
 def diskBoundaryGenLoop (n : ℕ) :
     Ω^ (Fin n) (TopCat.diskBoundary.{u} (n + 1)) (diskBoundaryNorthPole.{u} n) :=
   GenLoop.map ⟨ULift.up, continuous_uliftUp⟩ rfl (sphereGenLoop n)
 
-/-- Evaluating `TauCeti.diskBoundaryGenLoop` and projecting down recovers `sphereGenLoop`. -/
+/-- Evaluating {name}`TauCeti.diskBoundaryGenLoop` and projecting down recovers
+{name}`sphereGenLoop`. -/
 @[simp]
 theorem diskBoundaryGenLoop_apply_down (n : ℕ) (y : Fin n → I) :
     (diskBoundaryGenLoop.{u} n y).down = sphereGenLoop n y := by
@@ -717,9 +741,10 @@ open TauCeti
 
 variable {n : ℕ} [NeZero n] {X : TopCat.{u}} {x : X}
 
-/-- The attaching map `∂𝔻 (n + 1) ⟶ X` of the `(n + 1)`-cell that kills the class of a generalized
-loop `p`: the pointed map `Sⁿ → X` corresponding to `p` (`GenLoop.toSphere`), with its source
-written as Mathlib's sphere `TopCat.diskBoundary (n + 1)`. -/
+/-- The attaching map $`\partial\mathbb{D} (n + 1) \longrightarrow X` of the $`(n + 1)`-cell that
+kills the class of a generalized loop {lean}`p`: the pointed map $`S^n \to X` corresponding to
+{lean}`p` ({name}`GenLoop.toSphere`), with its source written as Mathlib's sphere
+{lean}`TopCat.diskBoundary (n + 1)`. -/
 def diskBoundaryMap (p : Ω^ (Fin n) X x) : TopCat.diskBoundary.{u} (n + 1) ⟶ X :=
   TopCat.ofHom ((GenLoop.toSphere p).comp ⟨ULift.down, continuous_uliftDown⟩)
 
@@ -737,14 +762,14 @@ theorem diskBoundaryMap_map {Y : TopCat.{u}} (f : X ⟶ Y) {y : Y} (hf : f x = y
   ext s
   simp
 
-/-- The attaching map `GenLoop.diskBoundaryMap p` sends the north pole of `∂𝔻 (n + 1)` to the base
-point `x`. -/
+/-- The attaching map {lean}`GenLoop.diskBoundaryMap p` sends the north pole of
+$`\partial\mathbb{D} (n + 1)` to the base point {lean}`x`. -/
 theorem diskBoundaryMap_diskBoundaryNorthPole (p : Ω^ (Fin n) X x) :
     diskBoundaryMap p (diskBoundaryNorthPole.{u} n) = x := by
   rw [diskBoundaryMap_apply, diskBoundaryNorthPole_down, toSphere_sphereNorthPole]
 
-/-- Every generalized loop factors through `TauCeti.diskBoundaryGenLoop` via
-`GenLoop.diskBoundaryMap`. -/
+/-- Every generalized loop factors through {name}`TauCeti.diskBoundaryGenLoop` via
+{name}`GenLoop.diskBoundaryMap`. -/
 @[simp]
 theorem map_diskBoundaryMap_diskBoundaryGenLoop (p : Ω^ (Fin n) X x) :
     GenLoop.map (diskBoundaryMap p).hom
@@ -757,7 +782,7 @@ theorem map_diskBoundaryMap_diskBoundaryGenLoop (p : Ω^ (Fin n) X x) :
       ((diskBoundaryGenLoop_apply_down.{u} n y).trans (sphereGenLoop_apply y))).trans
       (toSphere_cubeToSphere p y))
 
-/-- **Every map out of a sphere is the attaching map of a generalized loop**, at the image of the
+/-- *Every map out of a sphere is the attaching map of a generalized loop*, at the image of the
 north pole. -/
 theorem exists_diskBoundaryMap_eq (r : TopCat.diskBoundary.{u} (n + 1) ⟶ X) :
     ∃ p : Ω^ (Fin n) X (r ⟨TauCeti.sphereNorthPole n⟩), diskBoundaryMap p = r := by
@@ -776,9 +801,9 @@ open TauCeti
 
 variable {n : ℕ} {X : TopCat.{u}} {x : X}
 
-/-- A generalized loop `γ` of dimension `n`, read on the disk `𝔻 n` through
-`TauCeti.diskHomeomorphCube`. When `TopCat.diskBoundary n` is attached at `x` along a constant
-map, this is the map onto `γ` of the resulting sphere. -/
+/-- A generalized loop {lean}`γ` of dimension {lean}`n`, read on the disk $`\mathbb{D} n` through
+{name}`TauCeti.diskHomeomorphCube`. When {lean}`TopCat.diskBoundary n` is attached at {lean}`x`
+along a constant map, this is the map onto {lean}`γ` of the resulting sphere. -/
 def diskMap (γ : Ω^ (Fin n) X x) : TopCat.disk.{u} n ⟶ X :=
   TopCat.ofHom (γ.val.comp (diskHomeomorphCube n).toContinuousMap)
 
@@ -788,7 +813,8 @@ theorem diskMap_apply (γ : Ω^ (Fin n) X x) (s : TopCat.disk.{u} n) :
   (rfl)
 
 open CategoryTheory in
-/-- A generalized loop at `x`, read on the disk, is constant at `x` on the boundary sphere. -/
+/-- A generalized loop at {lean}`x`, read on the disk, is constant at {lean}`x` on the boundary
+sphere. -/
 @[reassoc (attr := simp)]
 theorem diskBoundaryInclusion_comp_diskMap (γ : Ω^ (Fin n) X x) :
     TopCat.diskBoundaryInclusion n ≫ diskMap γ = TopCat.ofHom (ContinuousMap.const _ x) := by
@@ -805,9 +831,10 @@ open TauCeti
 variable {n : ℕ} [NeZero n] {X : Type*} [TopologicalSpace X] {x : X}
 
 variable (n X x) in
-/-- **Homotopy groups are pointed homotopy classes of maps out of spheres.**  The bijection
-between `πₙ(X, x)` and the pointed homotopy classes of maps `(Sⁿ, e_last) → (X, x)` out of the unit
-sphere of `EuclideanSpace ℝ (Fin (n + 1))`, induced by `GenLoop.sphereEquiv`. -/
+/-- *Homotopy groups are pointed homotopy classes of maps out of spheres.* The bijection between
+$`\pi_n(X, x)` and the pointed homotopy classes of maps $`(S^n, e_{\mathrm{last}}) \to (X, x)` out
+of the unit sphere of {lean}`EuclideanSpace ℝ (Fin (n + 1))`, induced by
+{name}`GenLoop.sphereEquiv`. -/
 def sphereEquiv :
     HomotopyGroup (Fin n) X x ≃ Quotient (pointedHomotopySetoid (sphereNorthPole n) x) :=
   Quotient.congr (GenLoop.sphereEquiv n X x) fun _ _ ↦ by
@@ -820,9 +847,9 @@ lemma sphereEquiv_mk (p : Ω^ (Fin n) X x) :
   unfold sphereEquiv
   exact Quotient.congr_mk _ _ p
 
-/-- **A homotopy class is trivial exactly when its sphere map is null-homotopic.** The class of a
-generalized loop `p` is the identity of `πₙ(X, x)` if and only if the corresponding map
-`GenLoop.toSphere p : Sⁿ → X` is freely homotopic to a constant map. -/
+/-- *A homotopy class is trivial exactly when its sphere map is null-homotopic.* The class of a
+generalized loop {lean}`p` is the identity of $`\pi_n(X, x)` if and only if the corresponding map
+$`S^n \to X`, namely {lean}`GenLoop.toSphere p`, is freely homotopic to a constant map. -/
 theorem mk_eq_one_iff_nullhomotopic_toSphere (p : Ω^ (Fin n) X x) :
     (⟦p⟧ : HomotopyGroup (Fin n) X x) = (1 : HomotopyGroup (Fin n) X x) ↔
       (GenLoop.toSphere p).Nullhomotopic := by
@@ -840,7 +867,7 @@ theorem mk_eq_one_iff_nullhomotopic_toSphere (p : Ω^ (Fin n) X x) :
     rw [← hp, ← map_mk]
     exact map_eq_one_of_nullhomotopic h _ _
 
-/-- **A map out of the sphere that is not null-homotopic gives a nontrivial homotopy group** at the
+/-- *A map out of the sphere that is not null-homotopic gives a nontrivial homotopy group* at the
 image of the north pole: its class there is not the identity. -/
 theorem nontrivial_of_not_nullhomotopic (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, X))
     (hf : ¬f.Nullhomotopic) : Nontrivial (HomotopyGroup (Fin n) X (f (sphereNorthPole n))) := by
@@ -849,10 +876,10 @@ theorem nontrivial_of_not_nullhomotopic (f : C(sphere (0 : EuclideanSpace ℝ (F
     rw [← GenLoop.coe_sphereEquiv_apply, Equiv.apply_symm_apply]
   exact ⟨⟦p⟧, 1, fun h ↦ hf (hp ▸ (mk_eq_one_iff_nullhomotopic_toSphere p).1 h)⟩
 
-/-- **A homotopy class is trivial exactly when its attaching map is null-homotopic.** The class of
-a generalized loop `p` is the identity of `πₙ(X, x)` if and only if the map
-`GenLoop.diskBoundaryMap p : ∂𝔻 (n + 1) ⟶ X`, along which a cell kills that class, is freely
-null-homotopic. -/
+/-- *A homotopy class is trivial exactly when its attaching map is null-homotopic.* The class of a
+generalized loop {lean}`p` is the identity of $`\pi_n(X, x)` if and only if the map
+$`\partial\mathbb{D}(n + 1) \to X`, namely {lean}`GenLoop.diskBoundaryMap p`,, along which a cell
+kills that class, is freely null-homotopic. -/
 theorem mk_eq_one_iff_nullhomotopic_diskBoundaryMap {X : TopCat.{u}} {x : X}
     (p : Ω^ (Fin n) X x) :
     (⟦p⟧ : HomotopyGroup (Fin n) X x) = (1 : HomotopyGroup (Fin n) X x) ↔
@@ -868,9 +895,9 @@ theorem mk_eq_one_iff_nullhomotopic_diskBoundaryMap {X : TopCat.{u}} {x : X}
   exact hp ▸ h.comp_left _
 
 open CategoryTheory in
-/-- **A based map kills a class exactly when it extends the attaching map over a disk.** The image
-of the class of `p` under a based map `f` is the identity exactly when the attaching map
-`GenLoop.diskBoundaryMap p` followed by `f` is null-homotopic. -/
+/-- *A based map kills a class exactly when it extends the attaching map over a disk.* The image
+of the class of {lean}`p` under a based map {lean}`f` is the identity exactly when the attaching map
+{lean}`GenLoop.diskBoundaryMap p` followed by {lean}`f` is null-homotopic. -/
 theorem map_mk_eq_one_iff_nullhomotopic_diskBoundaryMap_comp {X Y : TopCat.{u}} {x : X} {y : Y}
     (f : X ⟶ Y) (hf : f x = y) (p : Ω^ (Fin n) X x) :
     map f.hom hf (⟦p⟧ : HomotopyGroup (Fin n) X x) = 1 ↔
@@ -887,10 +914,11 @@ open TauCeti
 variable {n : ℕ} [NeZero n] {X Y Z : TopCat.{u}} [PathConnectedSpace X] {x : X} {y : Y} {z : Z}
 
 open CategoryTheory in
-/-- **Null-homotopy of sphere maps is inherited along an inclusion of kernels.** Let `X` be path
-connected, and let `f : X ⟶ Y` and `g : X ⟶ Z` be based maps such that every class of `πₙ(X, x)`
-killed by `f` is killed by `g`. Then every map `r : Sⁿ → X` that becomes null-homotopic after `f`
-becomes null-homotopic after `g`. The map `r` need not be based. -/
+/-- *Null-homotopy of sphere maps is inherited along an inclusion of kernels.* Let {lean}`X` be path
+connected, and let $`f : X \longrightarrow Y` and $`g : X \longrightarrow Z` be based maps such that
+every class of $`\pi_n(X, x)` killed by {lean}`f` is killed by {lean}`g`. Then every map
+$`r : S^n \to X` that becomes null-homotopic after {lean}`f` becomes null-homotopic after {lean}`g`.
+The map {lean}`r` need not be based. -/
 theorem nullhomotopic_comp_of_ker_le (f : X ⟶ Y) (g : X ⟶ Z) (hf : f x = y) (hg : g x = z)
     (hfg : (HomotopyGroup.mapHom (N := Fin n) f.hom hf).ker ≤
       (HomotopyGroup.mapHom g.hom hg).ker)

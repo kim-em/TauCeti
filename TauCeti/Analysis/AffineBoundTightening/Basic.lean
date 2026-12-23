@@ -9,30 +9,40 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint variable-and-row interval endpoints and affine image arithmetic
 
-This file defines the joint coordinate space `Fin n ⊕ Fin m` for `n` variables and `m` affine rows,
-raw lower-and-upper endpoint pairs `Raw n m` (allowing inverted pairs where the lower bound exceeds
-the upper bound), and the public interval state `State n m = Interval (Coord n m → ℝ)` with one
-global empty state `⊥` distinct from the unique nonempty zero-coordinate box when `n = m = 0`.
+This file defines the joint coordinate space {forward_lean}`Fin n ⊕ Fin m` for $`n` variables and
+$`m` affine rows, raw lower-and-upper endpoint pairs
+{forward_lean (ns := TauCeti.AffineBoundTightening.Within)}`Raw n m` (allowing inverted pairs where
+the lower bound exceeds the upper bound), and the public interval state
+{forward_lean (ns := TauCeti.AffineBoundTightening.Within)}`State n m = Interval (Coord n m → ℝ)`
+with one global empty state {forward_lean (ns := TauCeti.AffineBoundTightening)}`(⊥ : State n m)`
+distinct from the unique nonempty zero-coordinate box when $`n = m = 0`.
 
 It develops the characteristic API for:
-* `TauCeti.AffineBoundTightening.variableBox`: the closed box of the variable coordinates, its
-  nonemptiness, inclusion and equality criteria, and its description as the projection of the
+* {forward}`TauCeti.AffineBoundTightening.variableBox`: the closed box of the variable coordinates,
+  its nonemptiness, inclusion and equality criteria, and its description as the projection of the
   joint box;
-* `TauCeti.AffineBoundTightening.pack`: packing raw endpoint pairs to `State n m`, sending ordered
-  pairs to their `NonemptyInterval` and invalid pairs to `⊥`;
-* `TauCeti.AffineBoundTightening.Within`: reverse-lower / forward-upper endpoint containment,
-  defined uniformly on valid and invalid raw pairs;
-* `TauCeti.AffineBoundTightening.width`: total joint coordinate width, its monotonicity under
-  `Within`, and equality from containment plus equal width;
-* `TauCeti.AffineBoundTightening.zLo`, `TauCeti.AffineBoundTightening.zHi`,
-  `TauCeti.AffineBoundTightening.imageLo`, `TauCeti.AffineBoundTightening.imageHi`,
-  `TauCeti.AffineBoundTightening.restLo`, `TauCeti.AffineBoundTightening.restHi`: signed
-  coefficient-product bounds, row affine image endpoints, and single-variable omitted sums,
-  together with their exact attained extrema over ordered variable boxes.
+* {forward}`TauCeti.AffineBoundTightening.pack`: packing raw endpoint pairs to
+  {forward_lean (ns := TauCeti.AffineBoundTightening.Within)}`State n m`, sending ordered pairs to
+  their {name}`NonemptyInterval` and invalid pairs to
+  {forward_lean (ns := TauCeti.AffineBoundTightening)}`(⊥ : State n m)`;
+* {forward}`TauCeti.AffineBoundTightening.Within`: reverse-lower / forward-upper endpoint
+  containment, defined uniformly on valid and invalid raw pairs;
+* {forward}`TauCeti.AffineBoundTightening.width`: total joint coordinate width, its monotonicity
+  under {forward (full := TauCeti.AffineBoundTightening.Within)}`Within`, and equality from
+  containment plus equal width;
+* {forward}`TauCeti.AffineBoundTightening.zLo`, {forward}`TauCeti.AffineBoundTightening.zHi`,
+  {forward}`TauCeti.AffineBoundTightening.imageLo`,
+  {forward}`TauCeti.AffineBoundTightening.imageHi`, {forward}`TauCeti.AffineBoundTightening.restLo`,
+  {forward}`TauCeti.AffineBoundTightening.restHi`: signed coefficient-product bounds, row affine
+  image endpoints, and single-variable omitted sums, together with their exact attained extrema over
+  ordered variable boxes.
 
 ## References
 
@@ -127,19 +137,19 @@ theorem image_comp_inl_Icc {q : Raw n m} (hrow : ∀ i, q.1 (.inr i) ≤ q.2 (.i
 
 /-! ### Endpoint containment -/
 
-/-- Endpoint containment: `q` lies within `r` when `r.1 ≤ q.1` and `q.2 ≤ r.2`, including for
-invalid endpoint pairs. -/
+/-- Endpoint containment: {lean}`q` lies within {lean}`r` when {lean}`r.1 ≤ q.1` and
+{lean}`q.2 ≤ r.2`, including for invalid endpoint pairs. -/
 def Within (q r : Raw n m) : Prop := r.1 ≤ q.1 ∧ q.2 ≤ r.2
 
 /-- Endpoint containment restated as reverse lower and forward upper pointwise inequalities. -/
 theorem within_iff {q r : Raw n m} : Within q r ↔ r.1 ≤ q.1 ∧ q.2 ≤ r.2 :=
   Iff.rfl
 
-/-- Lower-endpoint inequality extracted from `Within`. -/
+/-- Lower-endpoint inequality extracted from {name}`Within`. -/
 theorem Within.fst_le {q r : Raw n m} (h : Within q r) : r.1 ≤ q.1 :=
   h.1
 
-/-- Upper-endpoint inequality extracted from `Within`. -/
+/-- Upper-endpoint inequality extracted from {name}`Within`. -/
 theorem Within.le_snd {q r : Raw n m} (h : Within q r) : q.2 ≤ r.2 :=
   h.2
 
@@ -189,11 +199,13 @@ theorem pack_of_le {q : Raw n m} (h : q.1 ≤ q.2) :
     pack q = (⟨q, h⟩ : NonemptyInterval (Coord n m → ℝ)) := by
   simp [pack, h]
 
-/-- Packing an invalid raw tuple produces the global empty state `⊥`. -/
+/-- Packing an invalid raw tuple produces the global empty state
+{forward_lean (ns := TauCeti.AffineBoundTightening)}`(⊥ : State n m)`. -/
 theorem pack_of_not_le {q : Raw n m} (h : ¬ q.1 ≤ q.2) : pack q = ⊥ := by
   simp [pack, h]
 
-/-- A raw tuple packs to `⊥` exactly when its lower endpoint is not below its upper endpoint. -/
+/-- A raw tuple packs to {forward_lean (ns := TauCeti.AffineBoundTightening)}`(⊥ : State n m)`
+exactly when its lower endpoint is not below its upper endpoint. -/
 @[simp]
 theorem pack_eq_bot_iff {q : Raw n m} : pack q = ⊥ ↔ ¬ q.1 ≤ q.2 := by
   by_cases h : q.1 ≤ q.2
@@ -205,7 +217,7 @@ theorem pack_eq_bot_iff {q : Raw n m} : pack q = ⊥ ↔ ¬ q.1 ≤ q.2 := by
 theorem pack_ne_bot_iff {q : Raw n m} : pack q ≠ ⊥ ↔ q.1 ≤ q.2 := by
   simp [pack_eq_bot_iff]
 
-/-- As a subset of `Coord n m → ℝ`, `pack q` is always `Set.Icc q.1 q.2`. -/
+/-- As a subset of {lean}`Coord n m → ℝ`, {lean}`pack q` is always {lean}`Set.Icc q.1 q.2`. -/
 @[simp]
 theorem coe_pack (q : Raw n m) : (pack q : Set (Coord n m → ℝ)) = Icc q.1 q.2 := by
   by_cases h : q.1 ≤ q.2
@@ -213,23 +225,23 @@ theorem coe_pack (q : Raw n m) : (pack q : Set (Coord n m → ℝ)) = Icc q.1 q.
     rfl
   · rw [pack_of_not_le h, Interval.coe_bot, Icc_eq_empty h]
 
-/-- Membership in `pack q` coincides with membership in `Set.Icc q.1 q.2`. -/
+/-- Membership in {lean}`pack q` coincides with membership in {lean}`Set.Icc q.1 q.2`. -/
 @[simp]
 theorem mem_pack_iff {q : Raw n m} {x : Coord n m → ℝ} : x ∈ pack q ↔ x ∈ Icc q.1 q.2 := by
   rw [← SetLike.mem_coe, coe_pack]
 
-/-- Packing a singleton endpoint pair yields `Interval.pure`. -/
+/-- Packing a singleton endpoint pair yields {name}`Interval.pure`. -/
 @[simp]
 theorem pack_pure (x : Coord n m → ℝ) : pack (x, x) = Interval.pure x := by
   rw [pack_of_le le_rfl]
   rfl
 
-/-- Packing the underlying endpoints of a `NonemptyInterval` recovers it as a public state. -/
+/-- Packing the underlying endpoints of a {name}`NonemptyInterval` recovers it as a public state. -/
 @[simp]
 theorem pack_toProd (s : NonemptyInterval (Coord n m → ℝ)) : pack s.toProd = (s : State n m) := by
   rw [pack_of_le s.fst_le_snd]
 
-/-- `pack q` equals a nonempty interval `s` if and only if `q = s.toProd`. -/
+/-- {lean}`pack q` equals a nonempty interval {lean}`s` if and only if {lean}`q = s.toProd`. -/
 theorem pack_eq_coe_iff {q : Raw n m} {s : NonemptyInterval (Coord n m → ℝ)} :
     pack q = (s : State n m) ↔ q = s.toProd := by
   constructor
@@ -240,7 +252,7 @@ theorem pack_eq_coe_iff {q : Raw n m} {s : NonemptyInterval (Coord n m → ℝ)}
   · rintro rfl
     exact pack_toProd s
 
-/-- On ordered raw tuples, `pack` is injective. -/
+/-- On ordered raw tuples, {name}`pack` is injective. -/
 theorem pack_eq_pack_iff {q r : Raw n m} (hq : q.1 ≤ q.2) : pack q = pack r ↔ q = r := by
   rw [pack_of_le hq, eq_comm, pack_eq_coe_iff, eq_comm]
 
@@ -251,7 +263,7 @@ theorem exists_raw_of_ne_bot {s : State n m} (hs : s ≠ ⊥) :
   | bot => exact absurd rfl hs
   | coe s => exact ⟨s.toProd, s.fst_le_snd, pack_toProd s⟩
 
-/-- Packing is monotone from `Within` to the interval order on `State n m`. -/
+/-- Packing is monotone from {name}`Within` to the interval order on {lean}`State n m`. -/
 theorem Within.pack_le {q r : Raw n m} (h : Within q r) : pack q ≤ pack r := by
   rw [← Interval.coe_subset_coe, coe_pack, coe_pack]
   exact h.Icc_subset
@@ -266,7 +278,7 @@ theorem pack_le_pack_iff {q r : Raw n m} (hq : q.1 ≤ q.2) : pack q ≤ pack r 
 /-- The sum of all variable and row endpoint widths. -/
 def width (q : Raw n m) : ℝ := ∑ c, (q.2 c - q.1 c)
 
-/-- Definitional unfolding of `width`. -/
+/-- Definitional unfolding of {name}`width`. -/
 theorem width_def (q : Raw n m) : width q = ∑ c, (q.2 c - q.1 c) :=
   (rfl)
 
@@ -445,7 +457,7 @@ theorem zLo_le_zHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m} {j
   · rw [zLo_of_nonpos (le_of_not_ge h), zHi_of_nonpos (le_of_not_ge h)]
     exact mul_le_mul_of_nonpos_left hq (le_of_not_ge h)
 
-/-- Lower enclosure of `A i j * x` by `zLo`. -/
+/-- Lower enclosure of {lean}`A i j * x` by {name}`zLo`. -/
 theorem zLo_le_mul {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m} {j : Fin n} {x : ℝ}
     (hx : x ∈ Icc (q.1 (.inl j)) (q.2 (.inl j))) : zLo A q i j ≤ A i j * x := by
   by_cases h : 0 ≤ A i j
@@ -454,7 +466,7 @@ theorem zLo_le_mul {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m} {j
   · rw [zLo_of_nonpos (le_of_not_ge h)]
     exact mul_le_mul_of_nonpos_left hx.2 (le_of_not_ge h)
 
-/-- Upper enclosure of `A i j * x` by `zHi`. -/
+/-- Upper enclosure of {lean}`A i j * x` by {name}`zHi`. -/
 theorem mul_le_zHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m} {j : Fin n} {x : ℝ}
     (hx : x ∈ Icc (q.1 (.inl j)) (q.2 (.inl j))) : A i j * x ≤ zHi A q i j := by
   by_cases h : 0 ≤ A i j
@@ -463,7 +475,8 @@ theorem mul_le_zHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m} {j
   · rw [zHi_of_nonpos (le_of_not_ge h)]
     exact mul_le_mul_of_nonpos_left hx.1 (le_of_not_ge h)
 
-/-- Exact attainment of `zLo` as the minimum of `t ↦ A i j * t` on the ordered variable interval. -/
+/-- Exact attainment of {name}`zLo` as the minimum of {lean}`fun t : ℝ => A i j * t` on the ordered
+variable interval. -/
 theorem exists_isMinOn_mul_eq_zLo {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m}
     {j : Fin n} (hq : q.1 (.inl j) ≤ q.2 (.inl j)) :
     ∃ x ∈ Icc (q.1 (.inl j)) (q.2 (.inl j)),
@@ -479,7 +492,8 @@ theorem exists_isMinOn_mul_eq_zLo {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m}
   dsimp only [x]
   split_ifs <;> exact ⟨by grind, by grind⟩
 
-/-- Exact attainment of `zHi` as the maximum of `t ↦ A i j * t` on the ordered variable interval. -/
+/-- Exact attainment of {name}`zHi` as the maximum of {lean}`fun t : ℝ => A i j * t` on the ordered
+variable interval. -/
 theorem exists_isMaxOn_mul_eq_zHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m}
     {j : Fin n} (hq : q.1 (.inl j) ≤ q.2 (.inl j)) :
     ∃ x ∈ Icc (q.1 (.inl j)) (q.2 (.inl j)),
@@ -513,22 +527,22 @@ theorem Within.zHi_le {A : Matrix (Fin m) (Fin n) ℝ} {q r : Raw n m} (h : With
   · rw [zHi_of_nonpos (le_of_not_ge ha), zHi_of_nonpos (le_of_not_ge ha)]
     exact mul_le_mul_of_nonpos_left (h.1 (.inl j)) (le_of_not_ge ha)
 
-/-- Definitional unfolding of `imageLo`. -/
+/-- Definitional unfolding of {name}`imageLo`. -/
 theorem imageLo_def (A : Matrix (Fin m) (Fin n) ℝ) (q : Raw n m) (i : Fin m) :
     imageLo A q i = ∑ j, zLo A q i j :=
   (rfl)
 
-/-- Definitional unfolding of `imageHi`. -/
+/-- Definitional unfolding of {name}`imageHi`. -/
 theorem imageHi_def (A : Matrix (Fin m) (Fin n) ℝ) (q : Raw n m) (i : Fin m) :
     imageHi A q i = ∑ j, zHi A q i j :=
   (rfl)
 
-/-- Definitional unfolding of `restLo`. -/
+/-- Definitional unfolding of {name}`restLo`. -/
 theorem restLo_def (A : Matrix (Fin m) (Fin n) ℝ) (q : Raw n m) (i : Fin m) (j : Fin n) :
     restLo A q i j = ∑ k ∈ Finset.univ.erase j, zLo A q i k :=
   (rfl)
 
-/-- Definitional unfolding of `restHi`. -/
+/-- Definitional unfolding of {name}`restHi`. -/
 theorem restHi_def (A : Matrix (Fin m) (Fin n) ℝ) (q : Raw n m) (i : Fin m) (j : Fin n) :
     restHi A q i j = ∑ k ∈ Finset.univ.erase j, zHi A q i k :=
   (rfl)
@@ -623,34 +637,34 @@ theorem restLo_le_restHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin
     (hq : ∀ k, k ≠ j → q.1 (.inl k) ≤ q.2 (.inl k)) : restLo A q i j ≤ restHi A q i j :=
   Finset.sum_le_sum fun k hk => zLo_le_zHi (hq k (Finset.ne_of_mem_erase hk))
 
-/-- Lower enclosure of `A.mulVec x i` by `imageLo`. -/
+/-- Lower enclosure of {lean}`A.mulVec x i` by {name}`imageLo`. -/
 theorem imageLo_le_mulVec {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m}
     {x : Fin n → ℝ} (hx : ∀ j, x j ∈ Icc (q.1 (.inl j)) (q.2 (.inl j))) :
     imageLo A q i ≤ A.mulVec x i := by
   rw [imageLo_def, Matrix.mulVec, dotProduct]
   exact Finset.sum_le_sum fun j _ => zLo_le_mul (hx j)
 
-/-- Upper enclosure of `A.mulVec x i` by `imageHi`. -/
+/-- Upper enclosure of {lean}`A.mulVec x i` by {name}`imageHi`. -/
 theorem mulVec_le_imageHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m}
     {x : Fin n → ℝ} (hx : ∀ j, x j ∈ Icc (q.1 (.inl j)) (q.2 (.inl j))) :
     A.mulVec x i ≤ imageHi A q i := by
   rw [imageHi_def, Matrix.mulVec, dotProduct]
   exact Finset.sum_le_sum fun j _ => mul_le_zHi (hx j)
 
-/-- Lower enclosure of the omitted row sum by `restLo`. -/
+/-- Lower enclosure of the omitted row sum by {name}`restLo`. -/
 theorem restLo_le_sum_erase {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m} {j : Fin n}
     {x : Fin n → ℝ} (hx : ∀ k, k ≠ j → x k ∈ Icc (q.1 (.inl k)) (q.2 (.inl k))) :
     restLo A q i j ≤ ∑ k ∈ Finset.univ.erase j, A i k * x k :=
   Finset.sum_le_sum fun k hk => zLo_le_mul (hx k (Finset.ne_of_mem_erase hk))
 
-/-- Upper enclosure of the omitted row sum by `restHi`. -/
+/-- Upper enclosure of the omitted row sum by {name}`restHi`. -/
 theorem sum_erase_le_restHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m} {j : Fin n}
     {x : Fin n → ℝ} (hx : ∀ k, k ≠ j → x k ∈ Icc (q.1 (.inl k)) (q.2 (.inl k))) :
     ∑ k ∈ Finset.univ.erase j, A i k * x k ≤ restHi A q i j :=
   Finset.sum_le_sum fun k hk => mul_le_zHi (hx k (Finset.ne_of_mem_erase hk))
 
-/-- Exact attainment of `imageLo` as the minimum of `v ↦ A.mulVec v i` on an ordered variable
-box. -/
+/-- Exact attainment of {name}`imageLo` as the minimum of {lean}`fun v => A.mulVec v i` on an
+ordered variable box. -/
 theorem exists_isMinOn_mulVec_eq_imageLo {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m}
     (hq : ∀ j, q.1 (.inl j) ≤ q.2 (.inl j)) :
     ∃ x ∈ Icc (fun j => q.1 (.inl j)) (fun j => q.2 (.inl j)),
@@ -669,8 +683,8 @@ theorem exists_isMinOn_mulVec_eq_imageLo {A : Matrix (Fin m) (Fin n) ℝ} {q : R
   refine ⟨x, hxmem, hval, fun v hv => ?_⟩
   simpa [hval] using imageLo_le_mulVec (A := A) (q := q) (i := i) fun j => ⟨hv.1 j, hv.2 j⟩
 
-/-- Exact attainment of `imageHi` as the maximum of `v ↦ A.mulVec v i` on an ordered variable
-box. -/
+/-- Exact attainment of {name}`imageHi` as the maximum of {lean}`fun v => A.mulVec v i` on an
+ordered variable box. -/
 theorem exists_isMaxOn_mulVec_eq_imageHi {A : Matrix (Fin m) (Fin n) ℝ} {q : Raw n m} {i : Fin m}
     (hq : ∀ j, q.1 (.inl j) ≤ q.2 (.inl j)) :
     ∃ x ∈ Icc (fun j => q.1 (.inl j)) (fun j => q.2 (.inl j)),

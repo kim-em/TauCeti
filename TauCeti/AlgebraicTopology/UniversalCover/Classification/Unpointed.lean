@@ -8,22 +8,26 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed.Basic
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unpointed connected covers are determined by a conjugacy class of subgroups
 
-Choosing a point in the fibre of a connected covering map over `x` recovers a subgroup of
-`FundamentalGroup X x`. The pointed classification theorem says that two covers with chosen
-fibre points are isomorphic over `X` precisely when these subgroups are equal. Without chosen
-fibre points, equality is replaced by conjugacy: moving a fibre point by monodromy conjugates
+Choosing a point in the fibre of a connected covering map over $`x` recovers a subgroup of
+$`\operatorname{FundamentalGroup}(X, x)`. The pointed classification theorem says that two covers
+with chosen fibre points are isomorphic over $`X` precisely when these subgroups are equal. Without
+chosen fibre points, equality is replaced by conjugacy: moving a fibre point by monodromy conjugates
 the recovered subgroup, and every fibre point is reached by monodromy.
 
-This file combines those two facts. For path-connected, locally path-connected covering spaces
-`E` and `F`, it proves that there is a homeomorphism `E ≃ₜ F` over `X` if and only if the
-subgroups recovered from any chosen lifts `e₀` and `f₀` are conjugate in `π₁(X, x)`. The
+This file combines those two facts. For path-connected, locally path-connected covering spaces $`E`
+and $`F`, it proves that there is a homeomorphism $`E \simeq_{t} F` over $`X` if and only if the
+subgroups recovered from any chosen lifts $`e_0` and $`f_0` are conjugate in $`\pi_1(X, x)`. The
 conjugacy convention is written explicitly as
 
-`range(q, f₀) = range(p, e₀).map (MulAut.conj γ).toMonoidHom`.
+$`\operatorname{range}(q, f_0)` is the image of $`\operatorname{range}(p, e_0)` under the monoid hom
+underlying {name}`MulAut.conj` $`\gamma`.
 
 The statement does not need connectedness, local connectedness, or semilocal simple
 connectedness of the base. Those hypotheses are needed to construct a cover from every
@@ -31,24 +35,25 @@ subgroup, not to compare two covers which already exist.
 
 ## Main declarations
 
-* `IsCoveringMap.exists_range_eq_map_conj_of_homeomorph_comp_eq`: an isomorphism of
-  unpointed covers makes their recovered subgroups conjugate, as soon as `h e₀` and `f₀`
+* {forward}`IsCoveringMap.exists_range_eq_map_conj_of_homeomorph_comp_eq`: an isomorphism of
+  unpointed covers makes their recovered subgroups conjugate, as soon as $`h e_0` and $`f_0`
   are joined by a path.
-* `IsCoveringMap.exists_homeomorph_comp_eq_of_range_eq_map_conj`: conjugate recovered
+* {forward}`IsCoveringMap.exists_homeomorph_comp_eq_of_range_eq_map_conj`: conjugate recovered
   subgroups give an isomorphism of unpointed covers.
-* `IsCoveringMap.exists_homeomorph_comp_eq_iff_exists_range_eq_map_conj`: the
+* {forward}`IsCoveringMap.exists_homeomorph_comp_eq_iff_exists_range_eq_map_conj`: the
   unpointed connected-cover comparison theorem.
 
 ## References
 
 Unpointed connected covers correspond to conjugacy classes of subgroups. This file proves the
 comparison-up-to-isomorphism half of that correspondence; constructing a cover from every subgroup
-is the existence half, in `TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence`.
+is the existence half, in
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence`.
 
-The proof reuses `IsCoveringMap.exists_homeomorph_comp_eq_iff_range_eq` for pointed
-covers and `IsCoveringMap.exists_range_eq_map_conj` for change of the chosen lift.
+The proof reuses {name}`IsCoveringMap.exists_homeomorph_comp_eq_iff_range_eq` for pointed
+covers and {name}`IsCoveringMap.exists_range_eq_map_conj` for change of the chosen lift.
 The latter is built on Junyan Xu's monodromy API in
-`Mathlib.Topology.Homotopy.Lifting`; no external formalization is copied or adapted here.
+{module}`Mathlib.Topology.Homotopy.Lifting`; no external formalization is copied or adapted here.
 -/
 
 public section
@@ -64,13 +69,13 @@ section
 
 /-- An isomorphism of unpointed covers carries the subgroup recovered from the source
 basepoint to a conjugate of the subgroup recovered from the target basepoint, provided
-`h e₀` and `f₀` are joined by a path.
+{lean}`h e₀` and {lean}`f₀` are joined by a path.
 
-The homeomorphism need not carry `e₀` to `f₀`: its image of `e₀` is another point of the
-target fibre, and a path from there to `f₀` is what accounts for the conjugation.
+The homeomorphism need not carry {lean}`e₀` to {lean}`f₀`: its image of {lean}`e₀` is another point
+of the target fibre, and a path from there to {lean}`f₀` is what accounts for the conjugation.
 
-Neither cover is assumed connected. Path-connectedness of `F` is one way to supply `hj`,
-and is how `IsCoveringMap.exists_homeomorph_comp_eq_iff_exists_range_eq_map_conj` below
+Neither cover is assumed connected. Path-connectedness of {lean}`F` is one way to supply {lean}`hj`,
+and is how {forward}`IsCoveringMap.exists_homeomorph_comp_eq_iff_exists_range_eq_map_conj` below
 discharges it. -/
 theorem exists_range_eq_map_conj_of_homeomorph_comp_eq
     (hq : _root_.IsCoveringMap q)
@@ -135,9 +140,9 @@ theorem exists_homeomorph_comp_eq_of_range_eq_map_conj
     IsCoveringMap.exists_homeomorph_comp_eq_of_range_eq hp hq hpe₁ hqf hrange₁
   exact ⟨h, hcomp⟩
 
-/-- **Unpointed connected covers are classified up to isomorphism by the conjugacy class of
-the subgroup they recover.** There is a homeomorphism of the total spaces over `X` exactly
-when the subgroups recovered from chosen lifts of `x` are conjugate in `π₁(X, x)`.
+/-- *Unpointed connected covers are classified up to isomorphism by the conjugacy class of
+the subgroup they recover.* There is a homeomorphism of the total spaces over {lean}`X` exactly
+when the subgroups recovered from chosen lifts of {lean}`x` are conjugate in $`\pi_1(X, x)`.
 
 The chosen lifts occur only in the subgroup invariant; the homeomorphism is not required to
 map one chosen lift to the other. -/

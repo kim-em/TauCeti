@@ -8,27 +8,31 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Basic
 public import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.LinearAlgebra.Projectivization.UnitSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antipodal quotient and real projectivization
 
-`RealProjectiveSpace.homeomorphProjectivization` identifies the antipodal quotient of
-`Sⁿ` with the native projectivization of `Fin (n + 1) → ℝ`. It sends a unit vector to
-its line in homogeneous coordinates, forgetting only the `WithLp` type synonym.
-The inverse sends any nonzero homogeneous vector to its normalized antipodal class.
-The comparison preserves the existing quotient topologies, including in dimension zero.
+{forward (full := TauCeti.RealProjectiveSpace.homeomorphProjectivization)}`RealProjectiveSpace.homeomorphProjectivization`
+identifies the antipodal quotient of $`S^n` with the native projectivization of
+{forward_lean}`Fin (n + 1) → ℝ`. It sends a unit vector to its line in homogeneous coordinates,
+forgetting only the {name}`WithLp` type synonym. The inverse sends any nonzero homogeneous vector to
+its normalized antipodal class. The comparison preserves the existing quotient topologies, including
+in dimension zero.
 
-These representative formulas allow the covering and CW constructions on the sphere
-quotient to be used with the homogeneous-coordinate atlas on projectivization.
-Composing with a linear isomorphism `ℝⁿ⁺¹ ≃ V` identifies `RPⁿ` with the projective space of
-lines of any real vector space `V` of dimension `n + 1`
-(`RealProjectiveSpace.homeomorphProjectivizationOfFinrankEq`).
-The construction uses `RealProjectiveSpace.lift`, Mathlib's `Projectivization.mk`,
-and the compact-to-Hausdorff homeomorphism theorem.
+These representative formulas allow the covering and CW constructions on the sphere quotient to be
+used with the homogeneous-coordinate atlas on projectivization. Composing with a linear isomorphism
+$`\mathbb{R}^{n+1} \simeq V` identifies $`\mathrm{RP}^n` with the projective space of lines of any
+real vector space $`V` of dimension $`n + 1`
+({forward (full := TauCeti.RealProjectiveSpace.homeomorphProjectivizationOfFinrankEq)}`RealProjectiveSpace.homeomorphProjectivizationOfFinrankEq`).
+The construction uses {name (full := TauCeti.RealProjectiveSpace.lift)}`RealProjectiveSpace.lift`,
+Mathlib's {name}`Projectivization.mk`, and the compact-to-Hausdorff homeomorphism theorem.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 1
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 1
   (real projective space as lines and as the antipodal sphere quotient).
 -/
 
@@ -140,9 +144,9 @@ theorem homeomorphProjectivization_symm_mk_eq_normalize
   simp [smul_smul, norm_ne_zero_iff.mpr ((WithLp.toLp_eq_zero 2).not.mpr hv)]
 
 variable {n} in
-/-- For a finite-dimensional real normed space `V` of dimension `n + 1`, the antipodal quotient
-`RPⁿ` is homeomorphic to the projective space `ℙ ℝ V` of lines of `V`, through a linear isomorphism
-`ℝⁿ⁺¹ ≃ V`. -/
+/-- For a finite-dimensional real normed space {lean}`V` of dimension $`n + 1`, the antipodal
+quotient $`\mathrm{RP}^n` is homeomorphic to the projective space {lean}`ℙ ℝ V` of lines of
+{lean}`V`, through a linear isomorphism $`\mathbb{R}^{n+1} \simeq V`. -/
 def homeomorphProjectivizationOfFinrankEq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] (h : Module.finrank ℝ V = n + 1) : RealProjectiveSpace n ≃ₜ ℙ ℝ V :=
   (homeomorphProjectivization n).trans

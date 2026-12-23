@@ -12,26 +12,31 @@ import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import TauCeti.Analysis.Analytic.ConvergenceRadius
 import TauCeti.Analysis.Calculus.FormalMultilinearSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of formal power series on balls and at points
 
-If `f` has the power series `∑ₖ pₖ` at `x`, then along the rays `t ↦ x + t • y` the Taylor
-remainder of order `k` is of size `tᵏ`, and after division by `tᵏ` it converges to the term of
-degree `k`:
+If $`f` has the power series $`\sum_k p_k` at $`x`, then along the rays $`t \mapsto x + t \cdot y`
+the Taylor remainder of order $`k` is of size $`t^k`, and after division by $`t^k` it converges to
+the term of degree $`k`:
 
-`t⁻ᵏ • (f (x + t • y) - ∑_{j < k} pⱼ (t • y, …, t • y)) → pₖ (y, …, y)` as `t → 0`,
+$`t^{-k} \cdot (f (x + t \cdot y) - \sum_{j < k} p_j (t \cdot y, \ldots, t \cdot y)) \to p_k (y, \ldots, y)`
+as $`t \to 0`,
 
-uniformly for `y` in a bounded set
-(`HasFPowerSeriesAt.tendstoUniformlyOn_inv_pow_smul_sub_partialSum`).
+uniformly for $`y` in a bounded set
+({forward}`HasFPowerSeriesAt.tendstoUniformlyOn_inv_pow_smul_sub_partialSum`).
 The homogeneous terms of a power series are thereby recovered as limits of rescaled values of the
-function, which lets properties of `f` that are stable under dilation, translation and uniform
+function, which lets properties of $`f` that are stable under dilation, translation and uniform
 limits pass to its Taylor terms.
 
-This file also provides radius exhaustion: if `0 < r` and `f` admits a fixed formal multilinear
-series `p` at `x` on every strictly smaller ball of positive radius `r' < r`, then `f` admits `p`
-on the full ball `eball x r` (`TauCeti.hasFPowerSeriesWithinOnBall_of_forall_lt`,
-`TauCeti.hasFPowerSeriesOnBall_of_forall_lt`).
+This file also provides radius exhaustion: if $`0 < r` and $`f` admits a fixed formal multilinear
+series $`p` at $`x` on every strictly smaller ball of positive radius $`r' < r`, then $`f` admits
+$`p` on the full ball $`\operatorname{eball}(x, r)`
+({forward}`TauCeti.hasFPowerSeriesWithinOnBall_of_forall_lt`,
+{forward}`TauCeti.hasFPowerSeriesOnBall_of_forall_lt`).
 -/
 
 public section
@@ -44,9 +49,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
 
 namespace HasFPowerSeriesAt
 
-/-- **The rescaled Taylor remainder tends to the next term.** If `f` has power series `p` at `x`,
-then `t⁻ᵏ • (f (x + t • y) - p.partialSum k (t • y))` tends to `pₖ (y, …, y)` as `t → 0`,
-uniformly for `y` in any bounded set. -/
+/-- *The rescaled Taylor remainder tends to the next term.* If {lean}`f` has power series {lean}`p`
+at {lean}`x`, then $`t^{-k} \cdot (f(x + t \cdot y) - \operatorname{partialSum}(p, k, t \cdot y))`
+tends to $`p_k (y, \ldots, y)` as $`t \to 0`, uniformly for $`y` in any bounded set. -/
 theorem tendstoUniformlyOn_inv_pow_smul_sub_partialSum (hp : HasFPowerSeriesAt f p x) (k : ℕ)
     {s : Set E} (hs : Bornology.IsBounded s) :
     TendstoUniformlyOn
@@ -94,8 +99,9 @@ namespace TauCeti
 
 open scoped ENNReal NNReal
 
-/-- If `0 < r` and `f` has power series `p` within `s` at `x` on every ball of positive radius
-`r' < r`, then `f` has power series `p` within `s` at `x` on `eball x r`. -/
+/-- If $`0 < r` and {lean}`f` has power series {lean}`p` within {lean}`s` at {lean}`x` on every ball
+of positive radius $`r' < r`, then {lean}`f` has power series {lean}`p` within {lean}`s` at
+{lean}`x` on {lean}`eball x r`. -/
 theorem hasFPowerSeriesWithinOnBall_of_forall_lt {s : Set E} {r : ℝ≥0∞} (hr : 0 < r)
     (h : ∀ r' : ℝ≥0, 0 < r' → (r' : ℝ≥0∞) < r → HasFPowerSeriesWithinOnBall f p s x r') :
     HasFPowerSeriesWithinOnBall f p s x r where
@@ -107,8 +113,8 @@ theorem hasFPowerSeriesWithinOnBall_of_forall_lt {s : Set E} {r : ℝ≥0∞} (h
     have hr' : 0 < r' := ENNReal.coe_pos.1 (lt_of_le_of_lt bot_le hyr')
     exact (h r' hr' hr'r).hasSum hys (mem_eball_zero_iff.2 hyr')
 
-/-- If `0 < r` and `f` has power series `p` at `x` on every ball of positive radius `r' < r`,
-then `f` has power series `p` at `x` on `eball x r`. -/
+/-- If $`0 < r` and {lean}`f` has power series {lean}`p` at {lean}`x` on every ball of positive
+radius $`r' < r`, then {lean}`f` has power series {lean}`p` at {lean}`x` on {lean}`eball x r`. -/
 theorem hasFPowerSeriesOnBall_of_forall_lt {r : ℝ≥0∞} (hr : 0 < r)
     (h : ∀ r' : ℝ≥0, 0 < r' → (r' : ℝ≥0∞) < r → HasFPowerSeriesOnBall f p x r') :
     HasFPowerSeriesOnBall f p x r := by

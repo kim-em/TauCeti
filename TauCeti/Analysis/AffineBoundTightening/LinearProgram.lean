@@ -6,55 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.AffineBoundTightening.Operator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar linear program of simultaneous affine bound tightening
 
-This file writes down, directly from a coefficient matrix `A` and initial endpoints `q₀`, a system
-of scalar affine constraints whose solutions are exactly the ordered joint boxes fixed by the
-simultaneous tightening step `step A q₀`, together with their signed coefficient products.
+This file writes down, directly from a coefficient matrix $`A` and initial endpoints $`q_0`, a
+system of scalar affine constraints whose solutions are exactly the ordered joint boxes fixed by the
+simultaneous tightening step
+{forward_lean (ns := TauCeti.AffineBoundTightening.IsFeasible)}`step A q₀`, together with their
+signed coefficient products.
 
-An `Assignment n m` has independent unknowns: joint endpoints `endpoints`, and two product
-unknowns `zL i j`, `zU i j` for every coefficient `A i j`. The predicate `IsFeasible A q₀ p` lists
-the constraints: ordered endpoints, containment in `q₀`, the signed product equalities (which are
-affine for fixed `A`, and force both products to `0` at a zero coefficient), the row-image
-inequalities, and the inverse inequalities in the positive and negative coefficient branches.
-The objective is the total width over variables and rows.
+An {forward_lean (ns := TauCeti.AffineBoundTightening.IsFeasible)}`Assignment n m` has independent
+unknowns: joint endpoints
+{forward (full := TauCeti.AffineBoundTightening.Assignment.endpoints)}`endpoints`, and two product
+unknowns {forward_lean (ns := TauCeti.AffineBoundTightening.Assignment)}`zL i j`,
+{forward_lean (ns := TauCeti.AffineBoundTightening.Assignment)}`zU i j` for every coefficient
+$`A(i, j)`. The predicate
+{forward_lean (ns := TauCeti.AffineBoundTightening.IsFeasible)}`IsFeasible A q₀ p` lists the
+constraints: ordered endpoints, containment in $`q_0`, the signed product equalities (which are
+affine for fixed $`A`, and force both products to $`0` at a zero coefficient), the row-image
+inequalities, and the inverse inequalities in the positive and negative coefficient branches. The
+objective is the total width over variables and rows.
 
 ## Main definitions
 
-* `TauCeti.AffineBoundTightening.Assignment`: endpoint and product unknowns of the program.
-* `TauCeti.AffineBoundTightening.canonical`: the assignment whose products are the signed products
-  of its endpoints.
-* `TauCeti.AffineBoundTightening.IsFeasible`, `TauCeti.AffineBoundTightening.feasibleSet`: the
-  scalar constraints and the set of assignments satisfying them.
-* `TauCeti.AffineBoundTightening.objective`: total variable and row width of the endpoints.
-* `TauCeti.AffineBoundTightening.graphAssignment`: the canonical assignment of the singleton box
-  at a graph point `(x, A.mulVec x)`.
+* {forward}`TauCeti.AffineBoundTightening.Assignment`: endpoint and product unknowns of the program.
+* {forward}`TauCeti.AffineBoundTightening.canonical`: the assignment whose products are the signed
+  products of its endpoints.
+* {forward}`TauCeti.AffineBoundTightening.IsFeasible`,
+  {forward}`TauCeti.AffineBoundTightening.feasibleSet`: the scalar constraints and the set of
+  assignments satisfying them.
+* {forward}`TauCeti.AffineBoundTightening.objective`: total variable and row width of the endpoints.
+* {forward}`TauCeti.AffineBoundTightening.graphAssignment`: the canonical assignment of the
+  singleton box at a graph point $`(x, A x)`.
 
 ## Main results
 
-* `TauCeti.AffineBoundTightening.isFeasible_iff`: an assignment is feasible exactly when it is the
-  canonical assignment of ordered endpoints fixed by `step A q₀`.
-* `TauCeti.AffineBoundTightening.isFeasible_graphAssignment`: every initially enclosed graph point
-  gives a feasible singleton assignment.
-* `TauCeti.AffineBoundTightening.graph_preimage_Icc_eq_empty`: if the program is infeasible, no
-  graph point lies in the initial box. The converse fails: a feasible program need not have an
-  enclosed graph point.
+* {forward}`TauCeti.AffineBoundTightening.isFeasible_iff`: an assignment is feasible exactly when it
+  is the canonical assignment of ordered endpoints fixed by
+  {forward_lean (ns := TauCeti.AffineBoundTightening.IsFeasible)}`step A q₀`.
+* {forward}`TauCeti.AffineBoundTightening.isFeasible_graphAssignment`: every initially enclosed
+  graph point gives a feasible singleton assignment.
+* {forward}`TauCeti.AffineBoundTightening.graph_preimage_Icc_eq_empty`: if the program is
+  infeasible, no graph point lies in the initial box. The converse fails: a feasible program need
+  not have an enclosed graph point.
 
-* `TauCeti.AffineBoundTightening.unique_full_width_optimum_of_within`: the shared joint-width
-  maximum and entire-assignment uniqueness argument from feasible endpoint containment.
-* `TauCeti.AffineBoundTightening.unique_full_width_optimum_of_isFixedPt`: unique entire-assignment
-  joint-width maximization at an ordered fixed starting box.
+* {forward}`TauCeti.AffineBoundTightening.unique_full_width_optimum_of_within`: the shared
+  joint-width maximum and entire-assignment uniqueness argument from feasible endpoint containment.
+* {forward}`TauCeti.AffineBoundTightening.unique_full_width_optimum_of_isFixedPt`: unique
+  entire-assignment joint-width maximization at an ordered fixed starting box.
 
 ## References
 
 * P. Belotti, S. Cafieri, J. Lee, and L. Liberti, *Feasibility-Based Bounds Tightening via Fixed
   Points*, COCOA 2010, LNCS 6508, pp. 65–76, the linear program (14)–(34) and Theorem 4.2, p. 73.
-  The constraints here read that display with four corrections: the row index in (17)–(18) is `i`,
-  (28) ranges over the negative coefficients, products at a zero coefficient are fixed to `0`, and
-  the bounds are contained in the initial box `(X⁰, B⁰)`.
-* P. Belotti, S. Cafieri, J. Lee, and L. Liberti, *On feasibility based bounds tightening*,
+  The constraints here read that display with four corrections: the row index in (17)–(18) is $`i`,
+  (28) ranges over the negative coefficients, products at a zero coefficient are fixed to $`0`, and
+  the bounds are contained in the initial box $`(X^0, B^0)`.
+* P. Belotti, S. Cafieri, J. Lee, and L. Liberti, _On feasibility based bounds tightening_,
   Optimization Online, 2012, Proposition 4.2, p. 14 (infeasibility for a variable-width program).
 -/
 
@@ -77,9 +89,9 @@ unknowns for each coefficient. -/
 structure Assignment (n m : ℕ) where
   /-- Lower and upper endpoints of the joint variable-and-row box. -/
   endpoints : Raw n m
-  /-- Lower product unknowns, one for each coefficient `A i j`. -/
+  /-- Lower product unknowns, one for each coefficient $`A(i, j)`. -/
   zL : Matrix (Fin m) (Fin n) ℝ
-  /-- Upper product unknowns, one for each coefficient `A i j`. -/
+  /-- Upper product unknowns, one for each coefficient $`A(i, j)`. -/
   zU : Matrix (Fin m) (Fin n) ℝ
 
 /-- The assignment whose products are the signed products of its endpoints. -/
@@ -132,12 +144,12 @@ theorem objective_eq_sum_add_sum (p : Assignment n m) :
 
 /-! ### The scalar constraints -/
 
-/-- The scalar affine constraints of the bound-tightening linear program for `A` and initial
-endpoints `q₀`: ordered endpoints contained in `q₀`, products equal to the signed products of the
-variable endpoints, each row interval inside the sum of its product intervals, and, for every
-positive or negative coefficient `A i j`, the variable interval of `j` inside the interval that row
-`i` forces on it given the products of the other variables. A zero coefficient imposes no inverse
-constraint. -/
+/-- The scalar affine constraints of the bound-tightening linear program for {lean}`A` and initial
+endpoints {lean}`q₀`: ordered endpoints contained in {lean}`q₀`, products equal to the signed
+products of the variable endpoints, each row interval inside the sum of its product intervals, and,
+for every positive or negative coefficient $`A(i, j)`, the variable interval of $`j` inside the
+interval that row $`i` forces on it given the products of the other variables. A zero coefficient
+imposes no inverse constraint. -/
 structure IsFeasible (A : Matrix (Fin m) (Fin n) ℝ) (q₀ : Raw n m) (p : Assignment n m) :
     Prop where
   /-- The endpoints are ordered. -/
@@ -215,12 +227,12 @@ theorem eq_of_endpoints_eq {p' : Assignment n m} (h : IsFeasible A q₀ p)
 theorem objective_nonneg (h : IsFeasible A q₀ p) : 0 ≤ objective p :=
   width_nonneg h.fst_le_snd
 
-/-- A zero coefficient forces the lower product unknown of a feasible assignment to `0`. -/
+/-- A zero coefficient forces the lower product unknown of a feasible assignment to $`0`. -/
 theorem zL_eq_zero (h : IsFeasible A q₀ p) {i : Fin m} {j : Fin n} (hA : A i j = 0) :
     p.zL i j = 0 := by
   rw [h.zL_eq, zLo_of_zero hA]
 
-/-- A zero coefficient forces the upper product unknown of a feasible assignment to `0`. -/
+/-- A zero coefficient forces the upper product unknown of a feasible assignment to $`0`. -/
 theorem zU_eq_zero (h : IsFeasible A q₀ p) {i : Fin m} {j : Fin n} (hA : A i j = 0) :
     p.zU i j = 0 := by
   rw [h.zU_eq, zHi_of_zero hA]
@@ -248,7 +260,7 @@ theorem not_exists_isFeasible_of_conflicting_zero_row {A : Matrix (Fin m) (Fin n
 /-! ### Feasibility is ordered fixedness -/
 
 /-- A canonical assignment is feasible exactly when its endpoints are ordered and fixed by
-`step A q₀`. -/
+{lean}`step A q₀`. -/
 theorem isFeasible_canonical_iff {A : Matrix (Fin m) (Fin n) ℝ} {q₀ q : Raw n m} :
     IsFeasible A q₀ (canonical A q) ↔ q.1 ≤ q.2 ∧ Function.IsFixedPt (step A q₀) q := by
   rw [isFixedPt_step_iff]
@@ -317,8 +329,8 @@ theorem unique_full_width_optimum_of_isFixedPt (A : Matrix (Fin m) (Fin n) ℝ) 
   exact ⟨hfeas,
     unique_full_width_optimum_of_within A q₀ q₀ hfeas (fun _ hp => hp.within)⟩
 
-/-- **Feasibility is ordered fixedness.** An assignment satisfies the scalar constraints exactly
-when it is the canonical assignment of ordered endpoints fixed by `step A q₀`. -/
+/-- *Feasibility is ordered fixedness.* An assignment satisfies the scalar constraints exactly
+when it is the canonical assignment of ordered endpoints fixed by {lean}`step A q₀`. -/
 theorem isFeasible_iff {A : Matrix (Fin m) (Fin n) ℝ} {q₀ : Raw n m} {p : Assignment n m} :
     IsFeasible A q₀ p ↔
       p = canonical A p.endpoints ∧ p.endpoints.1 ≤ p.endpoints.2 ∧
@@ -332,8 +344,8 @@ theorem isFeasible_iff {A : Matrix (Fin m) (Fin n) ℝ} {q₀ : Raw n m} {p : As
     rw [hp]
     exact isFeasible_canonical_iff.mpr hfix
 
-/-- The feasible set is the image under `canonical A` of the ordered fixed tuples of
-`step A q₀`. -/
+/-- The feasible set is the image under {lean}`canonical A` of the ordered fixed tuples of
+{lean}`step A q₀`. -/
 theorem feasibleSet_eq_image (A : Matrix (Fin m) (Fin n) ℝ) (q₀ : Raw n m) :
     feasibleSet A q₀ = canonical A '' {q | q.1 ≤ q.2 ∧ Function.IsFixedPt (step A q₀) q} := by
   ext p
@@ -344,7 +356,7 @@ theorem feasibleSet_eq_image (A : Matrix (Fin m) (Fin n) ℝ) (q₀ : Raw n m) :
   · rintro ⟨q, hq, rfl⟩
     exact isFeasible_canonical_iff.mpr hq
 
-/-- The program is feasible exactly when `step A q₀` has an ordered fixed tuple. -/
+/-- The program is feasible exactly when {lean}`step A q₀` has an ordered fixed tuple. -/
 theorem exists_isFeasible_iff {A : Matrix (Fin m) (Fin n) ℝ} {q₀ : Raw n m} :
     (∃ p, IsFeasible A q₀ p) ↔ ∃ q : Raw n m, q.1 ≤ q.2 ∧ Function.IsFixedPt (step A q₀) q := by
   constructor
@@ -355,7 +367,7 @@ theorem exists_isFeasible_iff {A : Matrix (Fin m) (Fin n) ℝ} {q₀ : Raw n m} 
 
 /-! ### Singleton graph assignments and infeasibility -/
 
-/-- The canonical assignment of the singleton box at the graph point `(x, A.mulVec x)`. -/
+/-- The canonical assignment of the singleton box at the graph point {lean}`(x, A.mulVec x)`. -/
 def graphAssignment (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) : Assignment n m :=
   canonical A (graph A x, graph A x)
 
@@ -370,13 +382,13 @@ theorem graphAssignment_endpoints (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n �
     (graphAssignment A x).endpoints = (graph A x, graph A x) :=
   (rfl)
 
-/-- The lower products of a graph assignment are the ordinary products `A i j * x j`. -/
+/-- The lower products of a graph assignment are the ordinary products {lean}`A i j * x j`. -/
 @[simp]
 theorem graphAssignment_zL (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) (i : Fin m)
     (j : Fin n) : (graphAssignment A x).zL i j = A i j * x j := by
   simp [graphAssignment_def]
 
-/-- The upper products of a graph assignment are the ordinary products `A i j * x j`. -/
+/-- The upper products of a graph assignment are the ordinary products {lean}`A i j * x j`. -/
 @[simp]
 theorem graphAssignment_zU (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) (i : Fin m)
     (j : Fin n) : (graphAssignment A x).zU i j = A i j * x j := by
@@ -392,8 +404,8 @@ theorem exists_isFeasible_of_graph_mem_Icc {A : Matrix (Fin m) (Fin n) ℝ} {q�
     {x : Fin n → ℝ} (hx : graph A x ∈ Icc q₀.1 q₀.2) : ∃ p, IsFeasible A q₀ p :=
   ⟨graphAssignment A x, isFeasible_graphAssignment hx⟩
 
-/-- **Infeasibility excludes graph points.** If the program has no feasible assignment, no graph
-point `(x, A.mulVec x)` lies in the initial box. No hypothesis on the iterates is needed. -/
+/-- *Infeasibility excludes graph points.* If the program has no feasible assignment, no graph
+point $`(x, A x)` lies in the initial box. No hypothesis on the iterates is needed. -/
 theorem graph_preimage_Icc_eq_empty {A : Matrix (Fin m) (Fin n) ℝ} {q₀ : Raw n m}
     (h : ¬ ∃ p, IsFeasible A q₀ p) : graph A ⁻¹' Icc q₀.1 q₀.2 = ∅ :=
   eq_empty_iff_forall_notMem.mpr fun _ hx => h (exists_isFeasible_of_graph_mem_Icc hx)

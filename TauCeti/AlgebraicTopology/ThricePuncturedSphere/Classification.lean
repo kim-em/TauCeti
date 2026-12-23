@@ -8,61 +8,67 @@ module
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.MonodromyTriple
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.NumberedFiber
 public import TauCeti.Combinatorics.PermutationTriple.IsoClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covers of the thrice-punctured sphere are classified by their permutation triples
 
-A connected cover of the thrice-punctured sphere `U = ℂ ∖ {0, 1}` of degree `n` can be rigidified
-at the basepoint `b = 1/2` in three ways (`TauCeti.ConnectedFiberNumberedCover`,
-`TauCeti.ConnectedPointedCover`, `TauCeti.ConnectedCover`), and each rigidification has its own
-combinatorial invariant:
+A connected cover of the thrice-punctured sphere $`U = \mathbb{C} \setminus \{0, 1\}` of degree $`n`
+can be rigidified at the basepoint $`b = 1/2` in three ways
+({name}`TauCeti.ConnectedFiberNumberedCover`, {name}`TauCeti.ConnectedPointedCover`,
+{name}`TauCeti.ConnectedCover`), and each rigidification has its own combinatorial invariant:
 
 * a cover with numbered fibre has a literal connected permutation triple, its monodromy triple
-  along the peripheral loops (`IsCoveringMap.monodromyTriple`);
-* a bare cover has the isomorphism class of that triple (`TauCeti.ConnectedIsoClass`), obtained
-  from any numbering;
+  along the peripheral loops ({name}`IsCoveringMap.monodromyTriple`);
+* a bare cover has the isomorphism class of that triple ({name}`TauCeti.ConnectedIsoClass`),
+  obtained from any numbering;
 * a pointed cover has the class of that triple with the label of the chosen point marked, modulo
-  relabeling the triple and the label together (`TauCeti.MarkedIsoClass`).
+  relabeling the triple and the label together ({name}`TauCeti.MarkedIsoClass`).
 
 Each invariant is constant on isomorphism classes of covers, so descends to a map out of the
 corresponding quotient. The three maps commute with the forgetful maps between the
 rigidifications and their combinatorial counterparts.
 
-This file proves that each of the three maps is **bijective**, and packages each as an
-equivalence. At the numbered level injectivity is the statement that a numbered cover is
-determined by its numbered monodromy
-(`TauCeti.connectedFiberNumberedCoverIso_iff_monodromyRepresentation_eq`), together with
-the fact that `periph0` and `periph1` generate `π₁(U, b)`, so that the triple determines the
-monodromy representation (`TauCeti.ThricePuncturedSphere.permutationTriple_injective`).
-Surjectivity is the realisation of every connected triple by a cover: since `π₁(U, b)` is free on
-`periph0` and `periph1`, every triple is the triple of a representation of `π₁(U, b)`
-(`TauCeti.ThricePuncturedSphere.permutationTriple_surjective`), transitive when the triple is
+This file proves that each of the three maps is *bijective*, and packages each as an equivalence. At
+the numbered level injectivity is the statement that a numbered cover is determined by its numbered
+monodromy ({name}`TauCeti.connectedFiberNumberedCoverIso_iff_monodromyRepresentation_eq`), together
+with the fact that {name}`TauCeti.ThricePuncturedSphere.periph0` and
+{name}`TauCeti.ThricePuncturedSphere.periph1` generate $`\pi_1(U, b)`, so that the triple determines
+the monodromy representation ({name}`TauCeti.ThricePuncturedSphere.permutationTriple_injective`).
+Surjectivity is the realisation of every connected triple by a cover: since $`\pi_1(U, b)` is free
+on {name}`TauCeti.ThricePuncturedSphere.periph0` and {name}`TauCeti.ThricePuncturedSphere.periph1`,
+every triple is the triple of a representation of $`\pi_1(U, b)`
+({name}`TauCeti.ThricePuncturedSphere.permutationTriple_surjective`), transitive when the triple is
 connected, and every such representation is the numbered monodromy of a cover
-(`TauCeti.ConnectedFiberNumberedCover.exists_monodromyRepresentation_eq`). The other two
+({name}`TauCeti.ConnectedFiberNumberedCover.exists_monodromyRepresentation_eq`). The other two
 levels follow by equivariance for relabeling, since forgetting the numbering, or keeping only one
 labelled point, is passing to the relabeling orbits on both sides.
 
 ## Main declarations
 
-* `TauCeti.ConnectedFiberNumberedCover.connectedTriple`: the connected monodromy triple of a cover
-  with numbered fibre, with `connectedTriple_eq_connectedTriple_iff`: two numbered covers have the
-  same triple exactly when they are isomorphic.
-* `TauCeti.ConnectedFiberNumberedCoverClass.triple`, `TauCeti.ConnectedCoverClass.isoClass`,
-  `TauCeti.ConnectedPointedCoverClass.markedClass`: the three classifying maps.
-* `TauCeti.ConnectedFiberNumberedCoverClass.triple_bijective`,
-  `TauCeti.ConnectedCoverClass.isoClass_bijective`,
-  `TauCeti.ConnectedPointedCoverClass.markedClass_bijective`: their bijectivity, with the
+* {forward}`TauCeti.ConnectedFiberNumberedCover.connectedTriple`: the connected monodromy triple of
+  a cover with numbered fibre, with
+  {forward (full := TauCeti.ConnectedFiberNumberedCover.connectedTriple_eq_connectedTriple_iff)}`connectedTriple_eq_connectedTriple_iff`:
+  two numbered covers have the same triple exactly when they are isomorphic.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.triple`,
+  {forward}`TauCeti.ConnectedCoverClass.isoClass`,
+  {forward}`TauCeti.ConnectedPointedCoverClass.markedClass`: the three classifying maps.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.triple_bijective`,
+  {forward}`TauCeti.ConnectedCoverClass.isoClass_bijective`,
+  {forward}`TauCeti.ConnectedPointedCoverClass.markedClass_bijective`: their bijectivity, with the
   injective and surjective halves stated separately.
-* `TauCeti.ConnectedFiberNumberedCoverClass.tripleEquiv`,
-  `TauCeti.ConnectedCoverClass.isoClassEquiv`,
-  `TauCeti.ConnectedPointedCoverClass.markedClassEquiv`: **the three classifications**, as
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.tripleEquiv`,
+  {forward}`TauCeti.ConnectedCoverClass.isoClassEquiv`,
+  {forward}`TauCeti.ConnectedPointedCoverClass.markedClassEquiv`: *the three classifications*, as
   equivalences.
-* `TauCeti.ConnectedFiberNumberedCoverClass.isoClass_forgetNumbering`,
-  `TauCeti.ConnectedFiberNumberedCoverClass.markedClass_markLabel`,
-  `TauCeti.ConnectedPointedCoverClass.isoClass_forgetPoint`: compatibility with the forgetful
-  maps.
-* `TauCeti.ConnectedCoverClass.isoClass_mk`: the class of the triple of a cover is computed by any
-  numbering of its fibre.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.isoClass_forgetNumbering`,
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.markedClass_markLabel`,
+  {forward}`TauCeti.ConnectedPointedCoverClass.isoClass_forgetPoint`: compatibility with the
+  forgetful maps.
+* {forward}`TauCeti.ConnectedCoverClass.isoClass_mk`: the class of the triple of a cover is computed
+  by any numbering of its fibre.
 
 ## References
 
@@ -70,7 +76,7 @@ labelled point, is passing to the relabeling orbits on both sides.
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   Theorem 2.61 (covers with the same branch values are isomorphic exactly when their monodromies
   are conjugate).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (the classification of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (the classification of
   covering spaces).
 -/
 
@@ -88,8 +94,9 @@ variable {n : ℕ}
 
 namespace ConnectedFiberNumberedCover
 
-/-- The monodromy triple of a connected cover of `ℂ ∖ {0, 1}` with numbered fibre over `1/2`, as a
-connected triple: it is connected because the total space is path connected. -/
+/-- The monodromy triple of a connected cover of $`\mathbb{C} \setminus \{0, 1\}` with numbered
+fibre over $`1/2`, as a connected triple: it is connected because the total space is path connected.
+-/
 noncomputable def connectedTriple
     (c : ConnectedFiberNumberedCover (X := TopCat.of ThricePuncturedSphere) basePt n) :
     ConnectedTriple n :=
@@ -111,8 +118,8 @@ theorem connectedTriple_smul (τ : Perm (Fin n)) :
     (τ • c).connectedTriple = τ • c.connectedTriple :=
   Subtype.ext (c.cover.isCoveringMap_proj.monodromyTriple_trans c.ν τ)
 
-/-- **Two covers of `ℂ ∖ {0, 1}` with numbered fibres have the same triple exactly when they are
-isomorphic**, by an isomorphism preserving every label. -/
+/-- *Two covers of $`\mathbb{C} \setminus \{0, 1\}` with numbered fibres have the same triple
+exactly when they are isomorphic*, by an isomorphism preserving every label. -/
 theorem connectedTriple_eq_connectedTriple_iff
     {c c' : ConnectedFiberNumberedCover (X := TopCat.of ThricePuncturedSphere) basePt n} :
     c.connectedTriple = c'.connectedTriple ↔ ConnectedFiberNumberedCoverIso c c' := by
@@ -125,7 +132,8 @@ end ConnectedFiberNumberedCover
 
 namespace ConnectedFiberNumberedCoverClass
 
-/-- The connected triple of an isomorphism class of numbered covers of `ℂ ∖ {0, 1}`. -/
+/-- The connected triple of an isomorphism class of numbered covers of
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 noncomputable def triple :
     ConnectedFiberNumberedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
       ConnectedTriple n :=
@@ -145,7 +153,8 @@ theorem triple_smul (τ : Perm (Fin n))
     (τ • C).triple = τ • C.triple :=
   ind (fun c => by rw [smul_mk, triple_mk, triple_mk]; exact c.connectedTriple_smul τ) C
 
-/-- **A numbered cover of `ℂ ∖ {0, 1}` is determined up to isomorphism by its triple.** -/
+/-- *A numbered cover of $`\mathbb{C} \setminus \{0, 1\}` is determined up to isomorphism by its
+triple.* -/
 theorem triple_injective :
     Function.Injective
       (triple : ConnectedFiberNumberedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
@@ -155,7 +164,8 @@ theorem triple_injective :
   rw [triple_mk, triple_mk] at h
   exact mk_eq_mk_iff.2 (ConnectedFiberNumberedCover.connectedTriple_eq_connectedTriple_iff.1 h)
 
-/-- **Every connected triple is the triple of a numbered cover of `ℂ ∖ {0, 1}`.** -/
+/-- *Every connected triple is the triple of a numbered cover of $`\mathbb{C} \setminus \{0, 1\}`.*
+-/
 theorem triple_surjective :
     Function.Surjective
       (triple : ConnectedFiberNumberedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
@@ -173,16 +183,16 @@ theorem triple_surjective :
     IsCoveringMap.monodromyTriple_def, ← ConnectedFiberNumberedCover.monodromyRepresentation_def,
     hc]
 
-/-- The triple of a class of numbered covers of `ℂ ∖ {0, 1}` is a bijection onto connected
-triples. -/
+/-- The triple of a class of numbered covers of $`\mathbb{C} \setminus \{0, 1\}` is a bijection onto
+connected triples. -/
 theorem triple_bijective :
     Function.Bijective
       (triple : ConnectedFiberNumberedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
         ConnectedTriple n) :=
   ⟨triple_injective, triple_surjective⟩
 
-/-- **Numbered covers of `ℂ ∖ {0, 1}` up to label-preserving isomorphism are classified by their
-connected triples.** -/
+/-- *Numbered covers of $`\mathbb{C} \setminus \{0, 1\}` up to label-preserving isomorphism are
+classified by their connected triples.* -/
 noncomputable def tripleEquiv :
     ConnectedFiberNumberedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n ≃
       ConnectedTriple n :=
@@ -215,8 +225,9 @@ namespace ConnectedCoverClass
 
 open ConnectedFiberNumberedCoverClass
 
-/-- The isomorphism class of the triple of a connected cover of `ℂ ∖ {0, 1}`: the relabeling orbit
-of the triple of any numbering of the cover (`isoClass_forgetNumbering`). -/
+/-- The isomorphism class of the triple of a connected cover of $`\mathbb{C} \setminus \{0, 1\}`:
+the relabeling orbit of the triple of any numbering of the cover
+({forward}`isoClass_forgetNumbering`). -/
 noncomputable def isoClass
     (C : ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n) :
     ConnectedIsoClass n :=
@@ -226,7 +237,7 @@ noncomputable def isoClass
 
 end ConnectedCoverClass
 
-/-- **Forgetting the numbering of a cover is passing to the isomorphism class of its triple.** -/
+/-- *Forgetting the numbering of a cover is passing to the isomorphism class of its triple.* -/
 @[simp]
 theorem ConnectedFiberNumberedCoverClass.isoClass_forgetNumbering
     (C : ConnectedFiberNumberedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n) :
@@ -234,8 +245,9 @@ theorem ConnectedFiberNumberedCoverClass.isoClass_forgetNumbering
   rw [ConnectedCoverClass.isoClass, orbitRelQuotientEquiv_symm_forgetNumbering]
   exact Quotient.map'_mk'' _ _ C
 
-/-- The isomorphism class of the triple of the class of a connected cover of `ℂ ∖ {0, 1}` is the
-class of the triple of the cover, for any numbering `ν` of its fibre over `1/2`. -/
+/-- The isomorphism class of the triple of the class of a connected cover of
+$`\mathbb{C} \setminus \{0, 1\}` is the class of the triple of the cover, for any numbering
+{lean}`ν` of its fibre over $`1/2`. -/
 theorem ConnectedCoverClass.isoClass_mk
     (c : ConnectedCover (X := TopCat.of ThricePuncturedSphere) basePt n)
     (ν : ⇑c.cover.proj ⁻¹' {basePt} ≃ Fin n) :
@@ -247,8 +259,8 @@ theorem ConnectedCoverClass.isoClass_mk
     ← ConnectedFiberNumberedCoverClass.isoClass_forgetNumbering,
     ConnectedFiberNumberedCoverClass.forgetNumbering_mk, hc]
 
-/-- **A connected cover of `ℂ ∖ {0, 1}` is determined up to isomorphism by the isomorphism class of
-its triple.** -/
+/-- *A connected cover of $`\mathbb{C} \setminus \{0, 1\}` is determined up to isomorphism by the
+isomorphism class of its triple.* -/
 theorem ConnectedCoverClass.isoClass_injective :
     Function.Injective
       (isoClass : ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
@@ -263,8 +275,8 @@ theorem ConnectedCoverClass.isoClass_injective :
   exact ConnectedFiberNumberedCoverClass.forgetNumbering_eq_forgetNumbering_iff.2
     ⟨τ, ConnectedFiberNumberedCoverClass.smul_eq_of_smul_triple_eq hτ⟩
 
-/-- **Every isomorphism class of connected triples is the class of the triple of a connected cover
-of `ℂ ∖ {0, 1}`.** -/
+/-- *Every isomorphism class of connected triples is the class of the triple of a connected cover
+of $`\mathbb{C} \setminus \{0, 1\}`.* -/
 theorem ConnectedCoverClass.isoClass_surjective :
     Function.Surjective
       (isoClass : ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
@@ -274,16 +286,16 @@ theorem ConnectedCoverClass.isoClass_surjective :
   obtain ⟨C, rfl⟩ := ConnectedFiberNumberedCoverClass.triple_surjective t
   exact ⟨C.forgetNumbering, C.isoClass_forgetNumbering⟩
 
-/-- The isomorphism class of the triple of a class of connected covers of `ℂ ∖ {0, 1}` is a
-bijection onto isomorphism classes of connected triples. -/
+/-- The isomorphism class of the triple of a class of connected covers of
+$`\mathbb{C} \setminus \{0, 1\}` is a bijection onto isomorphism classes of connected triples. -/
 theorem ConnectedCoverClass.isoClass_bijective :
     Function.Bijective
       (isoClass : ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
         ConnectedIsoClass n) :=
   ⟨isoClass_injective, isoClass_surjective⟩
 
-/-- **Connected covers of `ℂ ∖ {0, 1}` of degree `n` up to isomorphism are classified by the
-isomorphism classes of connected triples of degree `n`.** -/
+/-- *Connected covers of $`\mathbb{C} \setminus \{0, 1\}` of degree {lean}`n` up to isomorphism are
+classified by the isomorphism classes of connected triples of degree {lean}`n`.* -/
 noncomputable def ConnectedCoverClass.isoClassEquiv :
     ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n ≃ ConnectedIsoClass n :=
   Equiv.ofBijective isoClass isoClass_bijective
@@ -306,9 +318,9 @@ namespace ConnectedPointedCoverClass
 
 open ConnectedFiberNumberedCoverClass
 
-/-- The marked class of a pointed connected cover of `ℂ ∖ {0, 1}`: the triple of any numbering of
-the cover, with the label of the chosen point marked, modulo relabeling triple and label together
-(`markedClass_markLabel`). -/
+/-- The marked class of a pointed connected cover of $`\mathbb{C} \setminus \{0, 1\}`: the triple of
+any numbering of the cover, with the label of the chosen point marked, modulo relabeling triple and
+label together ({forward}`markedClass_markLabel`). -/
 noncomputable def markedClass
     (C : ConnectedPointedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n) :
     MarkedIsoClass n :=
@@ -326,8 +338,8 @@ noncomputable def markedClass
 
 end ConnectedPointedCoverClass
 
-/-- **Keeping only the point labelled `i` of a numbered cover is marking the label `i` of its
-triple.** -/
+/-- *Keeping only the point labelled {lean}`i` of a numbered cover is marking the label {lean}`i` of
+its triple.* -/
 @[simp]
 theorem ConnectedFiberNumberedCoverClass.markedClass_markLabel
     (C : ConnectedFiberNumberedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n)
@@ -344,8 +356,8 @@ theorem ConnectedPointedCoverClass.isoClass_forgetPoint
   obtain ⟨N, i, rfl⟩ := C.exists_markLabel_eq
   simp
 
-/-- **A pointed connected cover of `ℂ ∖ {0, 1}` is determined up to pointed isomorphism by its
-marked class.** -/
+/-- *A pointed connected cover of $`\mathbb{C} \setminus \{0, 1\}` is determined up to pointed
+isomorphism by its marked class.* -/
 theorem ConnectedPointedCoverClass.markedClass_injective :
     Function.Injective
       (markedClass : ConnectedPointedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
@@ -360,8 +372,8 @@ theorem ConnectedPointedCoverClass.markedClass_injective :
   exact ConnectedFiberNumberedCoverClass.markLabel_eq_markLabel_iff.2
     ⟨τ, ConnectedFiberNumberedCoverClass.smul_eq_of_smul_triple_eq hτ, hτi⟩
 
-/-- **Every marked class of connected triples is the marked class of a pointed connected cover of
-`ℂ ∖ {0, 1}`.** -/
+/-- *Every marked class of connected triples is the marked class of a pointed connected cover of
+$`\mathbb{C} \setminus \{0, 1\}`.* -/
 theorem ConnectedPointedCoverClass.markedClass_surjective :
     Function.Surjective
       (markedClass : ConnectedPointedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
@@ -371,16 +383,17 @@ theorem ConnectedPointedCoverClass.markedClass_surjective :
   obtain ⟨C, rfl⟩ := ConnectedFiberNumberedCoverClass.triple_surjective t
   exact ⟨C.markLabel i, C.markedClass_markLabel i⟩
 
-/-- The marked class of a class of pointed connected covers of `ℂ ∖ {0, 1}` is a bijection onto
-marked classes of connected triples. -/
+/-- The marked class of a class of pointed connected covers of $`\mathbb{C} \setminus \{0, 1\}` is a
+bijection onto marked classes of connected triples. -/
 theorem ConnectedPointedCoverClass.markedClass_bijective :
     Function.Bijective
       (markedClass : ConnectedPointedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n →
         MarkedIsoClass n) :=
   ⟨markedClass_injective, markedClass_surjective⟩
 
-/-- **Pointed connected covers of `ℂ ∖ {0, 1}` of degree `n` up to pointed isomorphism are
-classified by connected triples of degree `n` with a marked label, modulo relabeling both.** -/
+/-- *Pointed connected covers of $`\mathbb{C} \setminus \{0, 1\}` of degree {lean}`n` up to pointed
+isomorphism are classified by connected triples of degree {lean}`n` with a marked label, modulo
+relabeling both.* -/
 noncomputable def ConnectedPointedCoverClass.markedClassEquiv :
     ConnectedPointedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n ≃
       MarkedIsoClass n :=

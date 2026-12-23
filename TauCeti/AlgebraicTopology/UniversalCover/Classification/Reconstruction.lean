@@ -8,13 +8,16 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.RecoveredSubgroup
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstructing a connected cover from a fundamental-group action
 
-Let `A` be a `π₁(X, x₀)`-set and choose `a : A`. The stabilizer of `a` is a subgroup of the
+Let $`A` be a $`\pi_1(X, x_0)`-set and choose $`a : A`. The stabilizer of $`a` is a subgroup of the
 fundamental group, so the universal-cover quotient by that stabilizer is a connected covering
-space of `X`. Its fibre over `x₀` is equivariantly equivalent to the orbit of `a`, hence to `A`
+space of $`X`. Its fibre over $`x_0` is equivariantly equivalent to the orbit of $`a`, hence to $`A`
 itself when the action is transitive.
 
 This is the object-level reconstruction in the classification of connected covers by transitive
@@ -25,23 +28,23 @@ fundamental-groupoid actions and assemble the categorical equivalence.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.stabilizerCover`: the connected covering space obtained by
+* {forward}`TauCeti.UniversalCover.stabilizerCover`: the connected covering space obtained by
   quotienting the universal cover by the stabilizer of a point in a fundamental-group action.
-* `TauCeti.UniversalCover.stabilizerCoverBasepointFiber`: the distinguished point of its fibre
-  over `x₀`.
-* `TauCeti.UniversalCover.stabilizerCoverFiberEquivOrbit`: the fibre of that cover over `x₀` is
-  equivalent to the orbit of `a`, and
-  `TauCeti.UniversalCover.stabilizerCoverFiberEquivOrbit_apply_monodromy` shows this equivalence
-  intertwines covering-space monodromy with the given fundamental-group action.
-* `TauCeti.UniversalCover.transitiveActionFiberEquiv` and
-  `TauCeti.UniversalCover.transitiveActionFiberEquiv_apply_monodromy`: for a transitive action
-  the same fibre is equivariantly equivalent to the whole `π₁(X, x₀)`-set.
+* {forward}`TauCeti.UniversalCover.stabilizerCoverBasepointFiber`: the distinguished point of its
+  fibre over $`x_0`.
+* {forward}`TauCeti.UniversalCover.stabilizerCoverFiberEquivOrbit`: the fibre of that cover over
+  $`x_0` is equivalent to the orbit of $`a`, and
+  {forward}`TauCeti.UniversalCover.stabilizerCoverFiberEquivOrbit_apply_monodromy` shows this
+  equivalence intertwines covering-space monodromy with the given fundamental-group action.
+* {forward}`TauCeti.UniversalCover.transitiveActionFiberEquiv` and
+  {forward}`TauCeti.UniversalCover.transitiveActionFiberEquiv_apply_monodromy`: for a transitive
+  action the same fibre is equivariantly equivalent to the whole $`\pi_1(X, x_0)`-set.
 
 ## References
 
 This is the reconstruction step in the transitive-action formulation of the classification of
 covering spaces. It is the standard stabilizer construction for the equivalence between connected
-covering spaces and transitive fundamental-group sets; see Hatcher, *Algebraic Topology*,
+covering spaces and transitive fundamental-group sets; see Hatcher, _Algebraic Topology_,
 Section 1.3. The proof uses Mathlib's orbit-stabilizer equivalence and Tau Ceti's universal-cover
 quotient associated to a subgroup.
 -/
@@ -60,21 +63,21 @@ namespace TauCeti.UniversalCover
 variable (x0 : X) {A : Type v} [MulAction (FundamentalGroup X x0) A]
   [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
 
-/-- The connected covering space attached to a point `a` of a `π₁(X, x₀)`-set: it is the
-universal cover modulo the stabilizer of `a`.
+/-- The connected covering space attached to a point {lean}`a` of a $`\pi_1(X, x_0)`-set: it is the
+universal cover modulo the stabilizer of {lean}`a`.
 
-Its fibre over `x₀` is the orbit of `a`, so for a transitive action it is the cover
+Its fibre over $`x_0` is the orbit of {lean}`a`, so for a transitive action it is the cover
 reconstructed from the action. -/
 def stabilizerCover (a : A) : ConnectedCoveringSpace (TopCat.of X) :=
   subgroupCover x0 (MulAction.stabilizer (FundamentalGroup X x0) a)
 
-/-- The stabilizer cover is the subgroup cover associated to the stabilizer of `a`. -/
+/-- The stabilizer cover is the subgroup cover associated to the stabilizer of {lean}`a`. -/
 theorem stabilizerCover_def (a : A) :
     stabilizerCover x0 a =
       subgroupCover x0 (MulAction.stabilizer (FundamentalGroup X x0) a) :=
   (rfl)
 
-/-- The distinguished point of the fibre over `x₀` of the cover reconstructed from `a`: the
+/-- The distinguished point of the fibre over $`x_0` of the cover reconstructed from {lean}`a`: the
 class of the constant path at the basepoint. -/
 def stabilizerCoverBasepointFiber (a : A) : ⇑(stabilizerCover x0 a).proj ⁻¹' {x0} :=
   subgroupCoverBasepointFiber x0 (MulAction.stabilizer (FundamentalGroup X x0) a)
@@ -83,9 +86,9 @@ def stabilizerCoverBasepointFiber (a : A) : ⇑(stabilizerCover x0 a).proj ⁻¹
 
 The equivalence and its equivariance are first proved for the underlying quotient projection,
 which carries the instances the orbit-stabilizer API needs, and are then transported to the
-bundled cover along `subgroupCoverFiberEquivSubgroupQuotient`. -/
+bundled cover along {name}`subgroupCoverFiberEquivSubgroupQuotient`. -/
 
-/-- Raw-projection form of `stabilizerCoverFiberEquivOrbit`. -/
+/-- Raw-projection form of {forward}`stabilizerCoverFiberEquivOrbit`. -/
 private def fiberEquivOrbitAux (a : A) :
     subgroupQuotientProj x0 (MulAction.stabilizer (FundamentalGroup X x0) a) ⁻¹' {x0} ≃
       MulAction.orbit (FundamentalGroup X x0) a :=
@@ -106,7 +109,7 @@ private def fiberEquivOrbitAux (a : A) :
       (MulAction.orbitEquivQuotientStabilizer (FundamentalGroup X x0) a).symm
 
 /-- The raw fibre equivalence sends a monodromy translate of the quotient basepoint to the
-corresponding translate of `a`. -/
+corresponding translate of {lean}`a`. -/
 private theorem fiberEquivOrbitAux_apply_monodromy_basepoint (a : A)
     (g : FundamentalGroup X x0) :
     (fiberEquivOrbitAux x0 a
@@ -126,7 +129,7 @@ private theorem fiberEquivOrbitAux_apply_monodromy_basepoint (a : A)
   -- so orbit-stabilizer sends it to the translate of `a` by `g`.
   exact MulAction.orbitEquivQuotientStabilizer_symm_apply (FundamentalGroup X x0) a g
 
-/-- Raw-projection form of `stabilizerCoverFiberEquivOrbit_apply_monodromy`. -/
+/-- Raw-projection form of {forward}`stabilizerCoverFiberEquivOrbit_apply_monodromy`. -/
 private theorem fiberEquivOrbitAux_apply_monodromy (a : A) (g : FundamentalGroup X x0)
     (e : subgroupQuotientProj x0 (MulAction.stabilizer (FundamentalGroup X x0) a) ⁻¹' {x0}) :
     fiberEquivOrbitAux x0 a
@@ -157,17 +160,18 @@ private theorem fiberEquivOrbitAux_apply_monodromy (a : A) (g : FundamentalGroup
   rw [MulAction.orbit.coe_smul, fiberEquivOrbitAux_apply_monodromy_basepoint,
     fiberEquivOrbitAux_apply_monodromy_basepoint, mul_smul]
 
-/-- The fibre over `x₀` of the cover reconstructed from `a` is equivalent to the orbit of `a`.
+/-- The fibre over $`x_0` of the cover reconstructed from {lean}`a` is equivalent to the orbit of
+{lean}`a`.
 
-Under this equivalence the distinguished point of the fibre corresponds to `a`, by
-`stabilizerCoverFiberEquivOrbit_apply_basepoint`; the equivariance statement is
-`stabilizerCoverFiberEquivOrbit_apply_monodromy`. -/
+Under this equivalence the distinguished point of the fibre corresponds to {lean}`a`, by
+{forward}`stabilizerCoverFiberEquivOrbit_apply_basepoint`; the equivariance statement is
+{forward}`stabilizerCoverFiberEquivOrbit_apply_monodromy`. -/
 def stabilizerCoverFiberEquivOrbit (a : A) :
     ⇑(stabilizerCover x0 a).proj ⁻¹' {x0} ≃ MulAction.orbit (FundamentalGroup X x0) a :=
   (subgroupCoverFiberEquivSubgroupQuotient x0
     (MulAction.stabilizer (FundamentalGroup X x0) a)).trans (fiberEquivOrbitAux x0 a)
 
-/-- The fibre equivalence sends the distinguished point of the fibre to `a`. -/
+/-- The fibre equivalence sends the distinguished point of the fibre to {lean}`a`. -/
 @[simp]
 theorem stabilizerCoverFiberEquivOrbit_apply_basepoint (a : A) :
     stabilizerCoverFiberEquivOrbit x0 a (stabilizerCoverBasepointFiber x0 a) =
@@ -186,7 +190,7 @@ theorem stabilizerCoverFiberEquivOrbit_apply_basepoint (a : A) :
       (MulAction.stabilizer (FundamentalGroup X x0) a)).monodromy_refl, id_eq] at h
 
 /-- The fibre equivalence is equivariant: monodromy of the reconstructed cover agrees with the
-given action of the fundamental group on the orbit of `a`. -/
+given action of the fundamental group on the orbit of {lean}`a`. -/
 @[simp]
 theorem stabilizerCoverFiberEquivOrbit_apply_monodromy (a : A) (g : FundamentalGroup X x0)
     (e : ⇑(stabilizerCover x0 a).proj ⁻¹' {x0}) :
@@ -209,11 +213,11 @@ theorem stabilizerCoverFiberEquivOrbit_apply_monodromy (a : A) (g : FundamentalG
 
 /-! ### Transitive actions -/
 
-/-- For a transitive action, the fibre over `x₀` of the cover reconstructed from `a` is
-equivalent to the whole `π₁(X, x₀)`-set, the orbit of `a` being everything.
+/-- For a transitive action, the fibre over $`x_0` of the cover reconstructed from {lean}`a` is
+equivalent to the whole $`\pi_1(X, x_0)`-set, the orbit of {lean}`a` being everything.
 
-Under this equivalence the distinguished point of the fibre corresponds to `a`, by
-`transitiveActionFiberEquiv_apply_basepoint`. -/
+Under this equivalence the distinguished point of the fibre corresponds to {lean}`a`, by
+{forward}`transitiveActionFiberEquiv_apply_basepoint`. -/
 def transitiveActionFiberEquiv [MulAction.IsPretransitive (FundamentalGroup X x0) A] (a : A) :
     ⇑(stabilizerCover x0 a).proj ⁻¹' {x0} ≃ A :=
   (stabilizerCoverFiberEquivOrbit x0 a).trans <|
@@ -221,7 +225,7 @@ def transitiveActionFiberEquiv [MulAction.IsPretransitive (FundamentalGroup X x0
       (MulAction.orbit_eq_univ (FundamentalGroup X x0) a).symm ▸ Set.mem_univ b
 
 /-- The fibre equivalence of a transitive action sends the distinguished point of the fibre
-to `a`. -/
+to {lean}`a`. -/
 @[simp]
 theorem transitiveActionFiberEquiv_apply_basepoint
     [MulAction.IsPretransitive (FundamentalGroup X x0) A] (a : A) :
@@ -230,7 +234,7 @@ theorem transitiveActionFiberEquiv_apply_basepoint
     congrArg Subtype.val (stabilizerCoverFiberEquivOrbit_apply_basepoint x0 a)
 
 /-- The fibre equivalence of a transitive action is equivariant: monodromy of the reconstructed
-cover agrees with the given action of the fundamental group on `A`. -/
+cover agrees with the given action of the fundamental group on {lean}`A`. -/
 @[simp]
 theorem transitiveActionFiberEquiv_apply_monodromy
     [MulAction.IsPretransitive (FundamentalGroup X x0) A] (a : A) (g : FundamentalGroup X x0)

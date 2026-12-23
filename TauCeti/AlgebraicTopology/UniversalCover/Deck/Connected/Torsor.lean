@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Torsor.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Connected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of connected covers as deck torsors
@@ -21,18 +24,18 @@ the torsor structure keeps track of.
 
 ## Main declarations
 
-* `TauCeti.Deck.fiberTorsorOfPretransitive`: a nonempty pretransitive fibre of a
-  preconnected cover is a `Torsor (deck p)`.
-* `TauCeti.Deck.fiber_sdiv_eq_deckEquivFiberOfSurjective_symm`: fibre division is computed
+* {forward}`TauCeti.Deck.fiberTorsorOfPretransitive`: a nonempty pretransitive fibre of a
+  preconnected cover is a $`\operatorname{Torsor}(\operatorname{deck}(p))`.
+* {forward}`TauCeti.Deck.fiber_sdiv_eq_deckEquivFiberOfSurjective_symm`: fibre division is computed
   by the inverse of the local deck-to-fibre equivalence.
-* `TauCeti.Deck.deckEquivFiberOfSurjective_symm_eq_sdiv`: the same characterization in the
+* {forward}`TauCeti.Deck.deckEquivFiberOfSurjective_symm_eq_sdiv`: the same characterization in the
   simp direction from old local equivalence API to torsor division.
 
 ## References
 
 It builds on the connected deck-action API in
-`TauCeti.AlgebraicTopology.UniversalCover.Deck.Connected.Basic` and Mathlib's generic torsor API
-(`Mathlib.Algebra.Torsor.Basic`).
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Deck.Connected.Basic` and Mathlib's generic torsor
+API ({module}`Mathlib.Algebra.Torsor.Basic`).
 -/
 
 public section
@@ -45,8 +48,8 @@ variable {E B : Type*} [TopologicalSpace E] [TopologicalSpace B] {p : E → B} {
 
 /-- A nonempty pretransitive fibre of a preconnected covering is a torsor for its deck group.
 
-The division `e₁ /ₛ e₂` is the unique deck transformation carrying `e₂` to `e₁`, expressed
-using `deckEquivFiberOfSurjective` at the base point `e₂`. -/
+The division $`e_1 /_{s} e_2` is the unique deck transformation carrying $`e_2` to $`e_1`, expressed
+using {name}`deckEquivFiberOfSurjective` at the base point $`e_2`. -/
 @[reducible]
 noncomputable def fiberTorsorOfPretransitive [PreconnectedSpace E] (hp : IsCoveringMap p)
     (b : B) [Nonempty (p ⁻¹' {b})] [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] :
@@ -61,8 +64,8 @@ noncomputable def fiberTorsorOfPretransitive [PreconnectedSpace E] (hp : IsCover
     rw [Equiv.symm_apply_eq]
     rw [deckEquivFiberOfSurjective_apply]
 
-/-- In the local fibre torsor, `e₁ /ₛ e₂` is the inverse local equivalence from `e₂` applied
-to `e₁`. -/
+/-- In the local fibre torsor, $`e_1 /_{s} e_2` is the inverse local equivalence from {lean}`e₂`
+applied to {lean}`e₁`. -/
 lemma fiber_sdiv_eq_deckEquivFiberOfSurjective_symm [PreconnectedSpace E] (hp : IsCoveringMap p)
     [Nonempty (p ⁻¹' {b})] [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] (e₁ e₂ : p ⁻¹' {b}) :
     letI := fiberTorsorOfPretransitive hp b
@@ -71,7 +74,7 @@ lemma fiber_sdiv_eq_deckEquivFiberOfSurjective_symm [PreconnectedSpace E] (hp : 
 by
   rfl
 
-/-- In the local fibre torsor, the inverse of `deckEquivFiberOfSurjective` computes the
+/-- In the local fibre torsor, the inverse of {name}`deckEquivFiberOfSurjective` computes the
 quotient of a point by the chosen base point. -/
 @[simp]
 lemma deckEquivFiberOfSurjective_symm_eq_sdiv [PreconnectedSpace E] (hp : IsCoveringMap p)

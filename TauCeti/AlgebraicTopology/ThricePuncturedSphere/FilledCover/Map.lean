@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.Basic
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.SphereCharts
 
+set_option doc.verso true
+
 /-!
 # The map from a filled cover to the sphere
 
@@ -17,19 +19,20 @@ inverse standard coordinate on the sphere. This formula proves continuity at the
 compactness of the filled cover then gives properness. For a nonempty cover the extension is
 surjective.
 
-Exactly the original cover lies over the unpunctured sphere, and the extension there is the
-original projection. In particular the fibre of the extension over a point of `ℂ ∖ {0, 1}` is
-the fibre of the original cover, the fibre over a puncture `q` consists of the added points over
-`q`, and off the marked points the extension is a covering map.
+Exactly the original cover lies over the unpunctured sphere, and the extension there is the original
+projection. In particular the fibre of the extension over a point of
+$`\mathbb{C} \setminus \{0, 1\}` is the fibre of the original cover, the fibre over a puncture $`q`
+consists of the added points over $`q`, and off the marked points the extension is a covering map.
 Continuity and density also characterize the extension uniquely.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, §1.2.7, Lemma 1.80.
-* O. Forster, *Lectures on Riemann Surfaces*, Theorem 8.4.
+* O. Forster, _Lectures on Riemann Surfaces_, Theorem 8.4.
 
-The construction uses `PunctureFilling.extend` and its final-topology universal property.
+The construction uses {name (full := TauCeti.PunctureFilling.extend)}`PunctureFilling.extend` and
+its final-topology universal property.
 -/
 
 public noncomputable section
@@ -66,8 +69,8 @@ sphere. -/
     generalize (FilledPoint.sigmaEquiv p i).1 = q
     cases q <;> simp
 
-/-- The fibre of the extended projection over a puncture `q` consists of the added points, one for
-each connected component of `p ⁻¹' D_q*`. -/
+/-- The fibre of the extended projection over a puncture {lean}`q` consists of the added points, one
+for each connected component of $`p^{-1}(D_q^*)`. -/
 theorem fillMap_preimage_puncture (q : Puncture) :
     fillMap p ⁻¹' {q.toOnePoint} =
       range fun c ↦ PunctureFilling.center (chart p) ((FilledPoint.sigmaEquiv p).symm ⟨q, c⟩) := by
@@ -170,8 +173,8 @@ theorem isCoveringMap_restrictPreimage_fillMap :
   simp
 
 omit hp hfin in
-/-- The fibre of the extended projection over a point `z` of `ℂ ∖ {0, 1}` is the fibre of `p`
-over `z`: no added point lies over `z`. -/
+/-- The fibre of the extended projection over a point {lean}`z` of $`\mathbb{C} \setminus \{0, 1\}`
+is the fibre of {lean}`p` over {lean}`z`: no added point lies over {lean}`z`. -/
 theorem fillMap_preimage_toOnePoint (z : ThricePuncturedSphere) :
     fillMap p ⁻¹' {toOnePoint z} = PunctureFilling.incl (chart p) '' (p ⁻¹' {z}) := by
   ext y
@@ -187,13 +190,13 @@ theorem fillMap_preimage_toOnePoint (z : ThricePuncturedSphere) :
     exact PunctureFilling.incl_ne_center x i hx
 
 omit hp hfin in
-/-- The fibre of the extended projection over a point `z` of `ℂ ∖ {0, 1}` has as many points as
-the fibre of `p` over `z`. -/
+/-- The fibre of the extended projection over a point {lean}`z` of $`\mathbb{C} \setminus \{0, 1\}`
+has as many points as the fibre of {lean}`p` over {lean}`z`. -/
 theorem natCard_fillMap_preimage_toOnePoint (z : ThricePuncturedSphere) :
     Nat.card (fillMap p ⁻¹' {toOnePoint z}) = Nat.card (p ⁻¹' {z}) := by
   rw [fillMap_preimage_toOnePoint, Nat.card_image_of_injective PunctureFilling.incl_injective]
 
-/-- **Off the marked points, the extended projection is a covering map.** -/
+/-- *Off the marked points, the extended projection is a covering map.* -/
 theorem isCoveringMapOn_fillMap : IsCoveringMapOn (fillMap p) markedᶜ := by
   rw [← range_toOnePoint]
   refine .of_isCoveringMap_restrictPreimage _ isOpenEmbedding_toOnePoint.isOpen_range ?_

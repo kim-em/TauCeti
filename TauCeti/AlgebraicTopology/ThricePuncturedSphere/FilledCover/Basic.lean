@@ -16,55 +16,66 @@ import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Topology.SeparatedMap
 
 import TauCeti.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filling the punctures of a finite cover of the thrice-punctured sphere
 
-Let `p : E → ℂ ∖ {0, 1}` be a covering map with finite fibres. Over the standard punctured
-neighbourhood `D_q*` of each puncture `q ∈ {0, 1, ∞}`, every connected component `C` of
-`p ⁻¹' D_q*` is a finite connected cover of a punctured disc, hence isomorphic over `D_q*` to the
-power map `w ↦ w ^ e` on the punctured unit disc `𝔻*`, where `e ≠ 0` is the local degree
-`FilledCover.degree p i` of the component. The **filled cover**
-`FilledCover p` adds one point to `E` for each such component (these are the points
-`TauCeti.FilledPoint p`), the centre of the disc parametrising it: it is the puncture filling
-`TauCeti.PunctureFilling` of `E` along the parametrisations `FilledCover.chart p i : 𝔻* → E`
-of the components `i`, one of which is chosen for each component. Different choices differ by a
-rotation by an `e`-th root of unity (`TauCeti.existsUnique_rootsOfUnity_smul_homeomorph`).
+Let $`p : E \to \mathbb{C} \setminus \{0, 1\}` be a covering map with finite fibres. Over the
+standard punctured neighbourhood $`D_q^*` of each puncture $`q \in \{0, 1, \infty\}`, every
+connected component $`C` of $`p^{-1}(D_q^*)` is a finite connected cover of a punctured disc, hence
+isomorphic over $`D_q^*` to the power map $`w \mapsto w^e` on the punctured unit disc
+$`\mathbb{D}^*`, where $`e \ne 0` is the local degree
+({forward (full := TauCeti.FilledCover.degree)}`FilledCover.degree` of $`p` and $`i`) of the
+component. The *filled cover* {forward}`TauCeti.FilledCover` of $`p` adds one point to $`E` for
+each such component
+(these are the points {name}`TauCeti.FilledPoint` of $`p`), the centre of the disc parametrising it:
+it is the puncture filling {name}`TauCeti.PunctureFilling` of $`E` along the parametrisations
+{forward (full := TauCeti.FilledCover.chart)}`FilledCover.chart` of $`p` and $`i`, maps
+$`\mathbb{D}^* \to E`, of the components $`i`, one of which is chosen for each component.
+Different choices differ by a rotation by an $`e`-th root of unity
+({name}`TauCeti.existsUnique_rootsOfUnity_smul_homeomorph`).
 
-The filled cover is a compact Hausdorff space containing `E` as an open dense subspace
-(`TauCeti.PunctureFilling.isOpenEmbedding_incl`, `TauCeti.PunctureFilling.denseRange_incl`); it is
-connected when `E` is (`TauCeti.PunctureFilling.connectedSpace`). When the fibre over `1/2` is
-numbered, the added points are the cycles of the three permutations of the monodromy triple, so
-there are `c(σ0) + c(σ1) + c(σinf)` of them, counting fixed points as cycles, and the local degree
-of each component is the length of its cycle. This is the
-topological space underlying the branched cover of the Riemann sphere attached to `p`.
+The filled cover is a compact Hausdorff space containing $`E` as an open dense subspace
+({name}`TauCeti.PunctureFilling.isOpenEmbedding_incl`,
+{name}`TauCeti.PunctureFilling.denseRange_incl`); it is connected when $`E` is
+({name}`TauCeti.PunctureFilling.connectedSpace`). When the fibre over $`1/2` is numbered, the added
+points are the cycles of the three permutations of the monodromy triple, so there are
+$`c(\sigma_0) + c(\sigma_1) + c(\sigma_\infty)` of them, counting fixed points as cycles, and the
+local degree of each component is the length of its cycle. This is the topological space underlying
+the branched cover of the Riemann sphere attached to $`p`.
 
 ## Main declarations
 
-* `TauCeti.FilledPoint.sigmaEquiv p`: the added points `TauCeti.FilledPoint p`, the components of
-  `p ⁻¹' D_q*`, as pairs of a puncture `q` and a component over it.
-* `TauCeti.FilledCover.degree p i`: the local degree of the component `i`.
-* `TauCeti.FilledCover.chart p i`: the chosen parametrisation of the component `i` by `𝔻*`, under
-  which `p` is `w ↦ w ^ degree p i` in the standard coordinate of `D_q*`
-  (`TauCeti.FilledCover.exists_homeomorph_chart_eq`).
-* `TauCeti.FilledCover p`: the cover `E` with the punctures of its components filled in.
-* `TauCeti.FilledCover.t2Space`, `TauCeti.FilledCover.compactSpace`,
-  `TauCeti.FilledCover.secondCountableTopology`: the filled cover is Hausdorff and compact, and
-  second countable when `E` is.
-* `TauCeti.FilledCover.finite_filledPoint`: a finite cover has finitely many added points.
-* `TauCeti.FilledCover.indexEquiv`: the added points are the cycles of `σ0`, `σ1` and `σinf`.
-* `TauCeti.FilledCover.degree_overZero_mk_monodromy`,
-  `TauCeti.FilledCover.degree_overOne_mk_monodromy`,
-  `TauCeti.FilledCover.degree_overInf_mk_monodromy`: the local degree of the component of a
+* {name}`TauCeti.FilledPoint.sigmaEquiv` of $`p`: the added points {name}`TauCeti.FilledPoint` of
+  $`p`, the components of $`p^{-1}(D_q^*)`, as pairs of a puncture $`q` and a component over it.
+* {forward}`TauCeti.FilledCover.degree` of $`p` and $`i`: the local degree of the component $`i`.
+* {forward}`TauCeti.FilledCover.chart` of $`p` and $`i`: the chosen parametrisation of the component
+  $`i` by $`\mathbb{D}^*`, under which $`p` is $`w \mapsto w^{\operatorname{degree}(p, i)}` in the
+  standard coordinate of $`D_q^*` ({forward}`TauCeti.FilledCover.exists_homeomorph_chart_eq`).
+* {forward}`TauCeti.FilledCover` of $`p`: the cover $`E` with the punctures of its components filled
+  in.
+* {forward}`TauCeti.FilledCover.t2Space`, {forward}`TauCeti.FilledCover.compactSpace`,
+  {forward}`TauCeti.FilledCover.secondCountableTopology`: the filled cover is Hausdorff and compact,
+  and second countable when $`E` is.
+* {name}`TauCeti.FilledCover.finite_filledPoint`: a finite cover has finitely many added points.
+* {name}`TauCeti.FilledCover.indexEquiv`: the added points are the cycles of {forward_lean}`σ0`,
+  {forward_lean}`σ1` and {name (full := TauCeti.PermutationTriple.σinf)}`σinf`.
+* {forward}`TauCeti.FilledCover.degree_overZero_mk_monodromy`,
+  {forward}`TauCeti.FilledCover.degree_overOne_mk_monodromy`,
+  {forward}`TauCeti.FilledCover.degree_overInf_mk_monodromy`: the local degree of the component of a
   cycle is its length.
-* `TauCeti.FilledCover.natCard_range_center`: there are `c(σ0) + c(σ1) + c(σinf)` added points.
+* {forward}`TauCeti.FilledCover.natCard_range_center`: there are
+  $`c(\sigma_0) + c(\sigma_1) + c(\sigma_\infty)` added points.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §1.2.7 (Lemma 1.80: filling the punctures of a finite unramified cover).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer 1981,
   §8, Theorem 8.4.
 -/
 
@@ -85,8 +96,8 @@ open FilledPoint
 
 namespace FilledCover
 
-/-- The connected component of `p ⁻¹' D_q*` giving the added point `i`, as a subset of
-`p ⁻¹' D_q*`, where `q` is the puncture of `i`. -/
+/-- The connected component of $`p^{-1}(D_q^*)` giving the added point {lean}`i`, as a subset of
+$`p^{-1}(D_q^*)`, where $`q` is the puncture of {lean}`i`. -/
 def component (i : FilledPoint p) : Set (p ⁻¹' (sigmaEquiv p i).1.neighborhood) :=
   ConnectedComponents.mk ⁻¹' {(sigmaEquiv p i).2}
 
@@ -95,11 +106,13 @@ theorem mem_component_iff {i : FilledPoint p} {y : p ⁻¹' (sigmaEquiv p i).1.n
     y ∈ component p i ↔ ConnectedComponents.mk y = (sigmaEquiv p i).2 :=
   Iff.rfl
 
-/-- The **local degree** of the component `i` of `p ⁻¹' D_q*`: the number of its points over the
-basepoint of `𝔻*` in the standard coordinate of `D_q*`. When `p` is a covering map with finite
-fibres, it is nonzero (`FilledCover.degree_ne_zero`), `p` is `w ↦ w ^ degree p i` along the
-filling chart (`FilledCover.exists_homeomorph_chart_eq`), and it is the length of the cycle of the
-monodromy labelling `i` (`FilledCover.degree_overZero_mk_monodromy` and its analogues). -/
+/-- The *local degree* of the component {lean}`i` of $`p^{-1}(D_q^*)`: the number of its points over
+the basepoint of $`\mathbb{D}^*` in the standard coordinate of $`D_q^*`. When {lean}`p` is a
+covering map with finite fibres, it is nonzero ({forward}`FilledCover.degree_ne_zero`), {lean}`p` is
+$`w \mapsto w^{\operatorname{degree}(p, i)}` along the filling chart
+({forward}`FilledCover.exists_homeomorph_chart_eq`), and it is the length of the cycle of the
+monodromy labelling {lean}`i` ({forward}`FilledCover.degree_overZero_mk_monodromy` and its
+analogues). -/
 def degree (i : FilledPoint p) : ℕ :=
   Nat.card ((component p i).domRestrict
     ((sigmaEquiv p i).1.coord ∘ (sigmaEquiv p i).1.neighborhood.restrictPreimage p) ⁻¹'
@@ -113,8 +126,9 @@ theorem degree_def (i : FilledPoint p) :
         {puncturedDiscBasepoint}) :=
   (rfl)
 
-/-- `φ` parametrises the component `i` of `p ⁻¹' D_q*` by `𝔻*`, with `p` becoming the power map
-`w ↦ w ^ degree p i` in the standard coordinate of `D_q*`. -/
+/-- {lean}`φ` parametrises the component {lean}`i` of $`p^{-1}(D_q^*)` by $`\mathbb{D}^*`, with
+{lean}`p` becoming the power map $`w \mapsto w^{\operatorname{degree}(p, i)}` in the standard
+coordinate of $`D_q^*`. -/
 private def IsFillingChart (i : FilledPoint p) (φ : 𝔻* → E) : Prop :=
   ∃ (he : degree p i ≠ 0) (h : component p i ≃ₜ 𝔻*),
     puncturedDiscPow he ∘ h =
@@ -122,10 +136,12 @@ private def IsFillingChart (i : FilledPoint p) (φ : 𝔻* → E) : Prop :=
           ((sigmaEquiv p i).1.coord ∘ (sigmaEquiv p i).1.neighborhood.restrictPreimage p) ∧
       φ = fun w ↦ ((h.symm w : p ⁻¹' (sigmaEquiv p i).1.neighborhood) : E)
 
-/-- The **filling chart** of the component `i` of `p ⁻¹' D_q*`: a parametrisation `𝔻* → E` of
-that component under which `p` is `w ↦ w ^ degree p i` in the standard coordinate of `D_q*`. One
-is chosen for each component. Such a parametrisation exists when `p` is a covering map with finite
-fibres (`FilledCover.exists_homeomorph_chart_eq`); otherwise the chart is an unspecified map. -/
+/-- The *filling chart* of the component {lean}`i` of $`p^{-1}(D_q^*)`: a parametrisation
+$`\mathbb{D}^* \to E` of that component under which {lean}`p` is
+$`w \mapsto w^{\operatorname{degree}(p, i)}` in the standard coordinate of $`D_q^*`. One is chosen
+for each component. Such a parametrisation exists when {lean}`p` is a covering map with finite
+fibres ({forward}`FilledCover.exists_homeomorph_chart_eq`); otherwise the chart is an unspecified
+map. -/
 def chart (i : FilledPoint p) : 𝔻* → E :=
   haveI : Nonempty (𝔻* → E) :=
     (ConnectedComponents.surjective_coe (sigmaEquiv p i).2).elim fun x _ ↦ ⟨fun _ ↦ x⟩
@@ -133,11 +149,11 @@ def chart (i : FilledPoint p) : 𝔻* → E :=
 
 end FilledCover
 
-/-- The **filled cover** of a cover `p : E → ℂ ∖ {0, 1}`: the space `E` with one point added for
-each connected component of the preimage `p ⁻¹' D_q*` of the standard punctured neighbourhood of
-each puncture `q ∈ {0, 1, ∞}`, filling the puncture of that component along its filling chart
-`FilledCover.chart p`. When `p` is a covering map with finite fibres, this is a compact Hausdorff
-space containing `E` as an open dense subspace. -/
+/-- The *filled cover* of a cover $`p : E \to \mathbb{C} \setminus \{0, 1\}`: the space {lean}`E`
+with one point added for each connected component of the preimage $`p^{-1}(D_q^*)` of the standard
+punctured neighbourhood of each puncture $`q \in \{0, 1, \infty\}`, filling the puncture of that
+component along its filling chart {lean}`FilledCover.chart p`. When {lean}`p` is a covering map with
+finite fibres, this is a compact Hausdorff space containing {lean}`E` as an open dense subspace. -/
 abbrev FilledCover : Type _ :=
   PunctureFilling (FilledCover.chart p)
 
@@ -165,8 +181,9 @@ private theorem isClopen_component (hp : IsCoveringMap p) (i : FilledPoint p) :
 variable (hp : IsCoveringMap p) {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀}))
 include hp hfin
 
-/-- Each component of the preimage of a standard punctured neighbourhood has a filling chart: it
-is a finite connected cover of the punctured disc, so isomorphic over `𝔻*` to a power map. -/
+/-- Each component of the preimage of a standard punctured neighbourhood has a filling chart: it is
+a finite connected cover of the punctured disc, so isomorphic over $`\mathbb{D}^*` to a power map.
+-/
 private theorem exists_isFillingChart (i : FilledPoint p) : ∃ φ, IsFillingChart p i φ := by
   let f := (sigmaEquiv p i).1.coord ∘ (sigmaEquiv p i).1.neighborhood.restrictPreimage p
   have hf : IsCoveringMap f := (hp.restrictPreimage _).homeomorph_comp (sigmaEquiv p i).1.coord
@@ -199,9 +216,10 @@ theorem degree_ne_zero (i : FilledPoint p) : degree p i ≠ 0 := by
   obtain ⟨_, he, -⟩ := exists_isFillingChart hp hfin i
   exact he
 
-/-- **The filling charts.** The filling chart of the component `i` of `p ⁻¹' D_q*` is the inverse
-of a homeomorphism `h` from that component onto `𝔻*` under which `p` becomes the power map
-`w ↦ w ^ degree p i` in the standard coordinate `q.coord` of `D_q*`. -/
+/-- *The filling charts.* The filling chart of the component {lean}`i` of $`p^{-1}(D_q^*)` is the
+inverse of a homeomorphism $`h` from that component onto $`\mathbb{D}^*` under which {lean}`p`
+becomes the power map $`w \mapsto w^{\operatorname{degree}(p, i)}` in the standard coordinate
+$`\operatorname{coord}_q` of $`D_q^*`. -/
 theorem exists_homeomorph_chart_eq (i : FilledPoint p) :
     ∃ h : component p i ≃ₜ 𝔻*,
       puncturedDiscPow (degree_ne_zero hp hfin i) ∘ h =
@@ -211,8 +229,9 @@ theorem exists_homeomorph_chart_eq (i : FilledPoint p) :
   obtain ⟨_, h, hh, hchart⟩ := Classical.epsilon_spec (exists_isFillingChart hp hfin i)
   exact ⟨h, hh, hchart⟩
 
-/-- In the standard coordinate of `D_q*`, the cover `p` is the power map `w ↦ w ^ degree p i`
-along the filling chart of each component `i` over `q`. -/
+/-- In the standard coordinate of $`D_q^*`, the cover {lean}`p` is the power map
+$`w \mapsto w^{\operatorname{degree}(p, i)}` along the filling chart of each component {lean}`i`
+over $`q`. -/
 theorem exists_coe_coord_chart_eq_pow (i : FilledPoint p) (w : 𝔻*) :
     ∃ hw : p (chart p i w) ∈ (sigmaEquiv p i).1.neighborhood,
       ConnectedComponents.mk (⟨chart p i w, hw⟩ : p ⁻¹' (sigmaEquiv p i).1.neighborhood) =
@@ -225,8 +244,8 @@ theorem exists_coe_coord_chart_eq_pow (i : FilledPoint p) (w : 𝔻*) :
   rw [comp_apply, Homeomorph.apply_symm_apply, coe_puncturedDiscPow_apply] at this
   exact this.symm
 
-/-- The filling chart of the component `i` of `p ⁻¹' D_q*` parametrises exactly the points of
-that component. -/
+/-- The filling chart of the component {lean}`i` of $`p^{-1}(D_q^*)` parametrises exactly the points
+of that component. -/
 theorem range_chart (i : FilledPoint p) :
     range (chart p i) =
       {y | ∃ hy : p y ∈ (sigmaEquiv p i).1.neighborhood,
@@ -248,7 +267,8 @@ theorem isOpenEmbedding_chart (i : FilledPoint p) : IsOpenEmbedding (chart p i) 
     hp.continuous).isOpenEmbedding_subtypeVal.comp
       ((isClopen_component hp i).isOpen.isOpenEmbedding_subtypeVal.comp h.symm.isOpenEmbedding)
 
-/-- Approaching the puncture of a filling chart, a point goes to infinity in `ℂ ∖ {0, 1}`. -/
+/-- Approaching the puncture of a filling chart, a point goes to infinity in
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 private theorem tendsto_comp_chart_cocompact (i : FilledPoint p) :
     Tendsto (p ∘ chart p i) (comap (↑) (𝓝 (0 : ℂ))) (cocompact ThricePuncturedSphere) := by
   refine ThricePuncturedSphere.hasBasis_cocompact.tendsto_right_iff.2 fun ρ hρ ↦ ?_
@@ -263,11 +283,12 @@ private theorem tendsto_comp_chart_cocompact (i : FilledPoint p) :
         (degree_ne_zero hp hfin i)
   linarith
 
-/-- **The end of a filling chart.** Approaching the puncture of `𝔻*` along the filling chart of
-the component `i` of `p ⁻¹' D_q*` is the same as going to infinity in `ℂ ∖ {0, 1}` within that
-component: the image of the end of `𝔻*` is the filter of points of the component whose images
-under `p` eventually leave every compact subset of `ℂ ∖ {0, 1}`. In particular, the end does not
-depend on the chosen chart. -/
+/-- *The end of a filling chart.* Approaching the puncture of $`\mathbb{D}^*` along the filling
+chart of the component {lean}`i` of $`p^{-1}(D_q^*)` is the same as going to infinity in
+$`\mathbb{C} \setminus \{0, 1\}` within that component: the image of the end of $`\mathbb{D}^*` is
+the filter of points of the component whose images under {lean}`p` eventually leave every compact
+subset of $`\mathbb{C} \setminus \{0, 1\}`. In particular, the end does not depend on the chosen
+chart. -/
 theorem map_chart_comap_nhds_zero (i : FilledPoint p) :
     map (chart p i) (comap (↑) (𝓝 (0 : ℂ))) =
       𝓟 (range (chart p i)) ⊓ comap p (cocompact ThricePuncturedSphere) := by
@@ -304,7 +325,7 @@ private theorem disjoint_range_chart {i j : FilledPoint p} (hij : i ≠ j) :
   · exact hij (congrArg (Sigma.mk q) (hci.symm.trans hcj))
   · exact Set.disjoint_left.1 (Puncture.pairwise_disjoint_neighborhood hq) hyi hyj
 
-/-- **The filled cover is Hausdorff.** -/
+/-- *The filled cover is Hausdorff.* -/
 theorem t2Space : T2Space (FilledCover p) := by
   have : T2Space E := hp.t2Space
   have : LocallyCompactSpace ThricePuncturedSphere := isOpenEmbedding_coe.locallyCompactSpace
@@ -320,10 +341,11 @@ theorem t2Space : T2Space (FilledCover p) := by
       range_mem_map
 
 omit hfin in
-/-- **The local degree over `0` is the cycle length.** The component of `p ⁻¹' D₀*` containing the
-endpoint of the lift of `αZero` from the sheet `ν.symm j` has local degree the length of the cycle
-of `j` under `σ0`. This is the component that `FilledCover.indexEquiv` labels by that cycle, so
-`simp` rewrites `degree p ((indexEquiv hp ν).symm (.inl (Quotient.mk _ j)))` to the cycle length. -/
+/-- *The local degree over $`0` is the cycle length.* The component of $`p^{-1}(D_0^*)` containing
+the endpoint of the lift of {name}`αZero` from the sheet {lean}`ν.symm j` has local degree the
+length of the cycle of {lean}`j` under {forward_lean}`σ0`. This is the component that
+{name}`FilledCover.indexEquiv` labels by that cycle, so {tactic}`simp` rewrites
+{lean}`degree p ((indexEquiv hp ν).symm (.inl (Quotient.mk _ j)))` to the cycle length. -/
 @[simp]
 theorem degree_overZero_mk_monodromy {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n) (j : Fin n) :
     degree p (overZero p (ConnectedComponents.mk ⟨hp.monodromy (.mk αZero) (ν.symm j),
@@ -339,10 +361,11 @@ theorem degree_overZero_mk_monodromy {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n
   exact key
 
 omit hfin in
-/-- **The local degree over `1` is the cycle length.** The component of `p ⁻¹' D₁*` containing the
-endpoint of the lift of `αOne` from the sheet `ν.symm j` has local degree the length of the cycle of
-`j` under `σ1`. This is the component that `FilledCover.indexEquiv` labels by that cycle, so `simp`
-rewrites `degree p ((indexEquiv hp ν).symm (.inr (.inl (Quotient.mk _ j))))` to the cycle length. -/
+/-- *The local degree over $`1` is the cycle length.* The component of $`p^{-1}(D_1^*)` containing
+the endpoint of the lift of {name}`αOne` from the sheet {lean}`ν.symm j` has local degree the length
+of the cycle of {lean}`j` under {forward_lean}`σ1`. This is the component that
+{name}`FilledCover.indexEquiv` labels by that cycle, so {tactic}`simp` rewrites
+{lean}`degree p ((indexEquiv hp ν).symm (.inr (.inl (Quotient.mk _ j))))` to the cycle length. -/
 @[simp]
 theorem degree_overOne_mk_monodromy {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n) (j : Fin n) :
     degree p (overOne p (ConnectedComponents.mk ⟨hp.monodromy (.mk αOne) (ν.symm j),
@@ -358,11 +381,12 @@ theorem degree_overOne_mk_monodromy {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n)
   exact key
 
 omit hfin in
-/-- **The local degree over `∞` is the cycle length.** The component of `p ⁻¹' D∞*` containing the
-endpoint of the lift of `αPlus` from the sheet `ν.symm j` has local degree the length of the cycle
-of `j` under `σinf`. This is the component that `FilledCover.indexEquiv` labels by that cycle, so
-`simp` rewrites `degree p ((indexEquiv hp ν).symm (.inr (.inr (Quotient.mk _ j))))` to the cycle
-length. -/
+/-- *The local degree over $`\infty` is the cycle length.* The component of $`p^{-1}(D_\infty^*)`
+containing the endpoint of the lift of {name}`αPlus` from the sheet {lean}`ν.symm j` has local
+degree the length of the cycle of {lean}`j` under
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf`. This is the component that
+{name}`FilledCover.indexEquiv` labels by that cycle, so {tactic}`simp` rewrites
+{lean}`degree p ((indexEquiv hp ν).symm (.inr (.inr (Quotient.mk _ j))))` to the cycle length. -/
 @[simp]
 theorem degree_overInf_mk_monodromy {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n) (j : Fin n) :
     degree p (overInf p (ConnectedComponents.mk ⟨hp.monodromy (.mk αPlus) (ν.symm j),
@@ -377,8 +401,8 @@ theorem degree_overInf_mk_monodromy {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n)
   rw [← connectedComponents_preimage_singleton, ← Puncture.coord_inf]
   exact key
 
-/-- **The filled cover is compact**: outside the images of the discs of radius `1 / 2` under the
-filling charts, a finite cover lies over a compact core of `ℂ ∖ {0, 1}`. -/
+/-- *The filled cover is compact*: outside the images of the discs of radius $`1 / 2` under the
+filling charts, a finite cover lies over a compact core of $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem compactSpace : CompactSpace (FilledCover p) := by
   have := finite_filledPoint hp hfin
   refine PunctureFilling.compactSpace (r := 1 / 2) (by norm_num) ?_
@@ -409,16 +433,17 @@ theorem compactSpace : CompactSpace (FilledCover p) := by
     rw [mem_preimage, compactCore_one_half, mem_compl_iff, mem_union, mem_union, not_or, not_or]
     exact ⟨⟨hD .zero, hD .one⟩, hD .inf⟩
 
-/-- **The filled cover of a second-countable cover is second countable.** -/
+/-- *The filled cover of a second-countable cover is second countable.* -/
 theorem secondCountableTopology [SecondCountableTopology E] :
     SecondCountableTopology (FilledCover p) :=
   have := finite_filledPoint hp hfin
   PunctureFilling.secondCountableTopology (isOpenEmbedding_chart hp hfin)
 
 omit hfin in
-/-- **The number of added points.** For a cover whose fibre over `1/2` is numbered by `ν`, the
-filled cover has `c(σ0) + c(σ1) + c(σinf)` added points, where `c(σ)` is the number of cycles of
-`σ`, fixed points included (`FilledPoint.natCard_eq_cycleCounts`). -/
+/-- *The number of added points.* For a cover whose fibre over $`1/2` is numbered by {lean}`ν`, the
+filled cover has $`c(\sigma_0) + c(\sigma_1) + c(\sigma_\infty)` added points, where $`c(\sigma)` is
+the number of cycles of $`\sigma`, fixed points included
+({name}`FilledPoint.natCard_eq_cycleCounts`). -/
 theorem natCard_range_center {n : ℕ} (ν : p ⁻¹' {basePt} ≃ Fin n) :
     Nat.card (range (PunctureFilling.center (chart p))) =
       (hp.monodromyTriple ν).cycleCounts.1 + (hp.monodromyTriple ν).cycleCounts.2.1 +

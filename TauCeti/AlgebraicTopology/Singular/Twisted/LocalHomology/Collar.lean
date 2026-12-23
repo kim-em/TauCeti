@@ -14,43 +14,47 @@ import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.Compact
 import TauCeti.Geometry.Manifold.Boundary.Collar.Topological
 import TauCeti.Geometry.Manifold.Boundary.Interior
 import TauCeti.Geometry.Manifold.Boundary.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology relative to a collared boundary with local coefficients
 
-Let `X` be a compact space and `U ⊆ X` an open set which is a topological `n`-manifold without
-boundary, whose complement `∂X = X ∖ U` is the image of a collared map `f : N → X`
-(`TauCeti.IsCollared`), as for a compact manifold with boundary and its interior. For every local
-coefficient system `L` of modules on `X`, which need not be constant, the homology of `X` relative
-to its boundary vanishes above the dimension: `Hₖ(X, ∂X; L) = 0` for `k > n`
-(`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCollared`). In
-particular, for a compact Hausdorff manifold `M` modelled on the half-space `𝓡∂ (n + 1)`,
-`Hₖ(M, ∂M; L) = 0` for `k > n + 1`
-(`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_boundary`).
+Let $`X` be a compact space and $`U \subseteq X` an open set which is a topological $`n`-manifold
+without boundary, whose complement $`\partial X = X \setminus U` is the image of a collared map
+$`f : N \to X` ({name}`TauCeti.IsCollared`), as for a compact manifold with boundary and its
+interior. For every local coefficient system $`L` of modules on $`X`, which need not be constant,
+the homology of $`X` relative to its boundary vanishes above the dimension:
+$`H_k(X, \partial X; L) = 0` for $`k > n`
+({forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCollared`). In
+particular, for a compact Hausdorff manifold $`M` modelled on the half-space
+$`\mathcal{R}\partial (n + 1)`, $`H_k(M, \partial M; L) = 0` for $`k > n + 1`
+({forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_boundary`).
 
 This is the vanishing above the dimension that the twisted relative fundamental class
-`[M, ∂M] ∈ H_{n+1}(M, ∂M; or_M)` of a nonorientable manifold and twisted Poincaré–Lefschetz
-duality rest on. For constant coefficients the comparison of `Hₖ(X, ∂X)` with local homology
-along a compact subset of the interior is
-`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`.
+$`[M, \partial M] \in H_{n+1}(M, \partial M; \mathrm{or}_M)` of a nonorientable manifold and twisted
+Poincaré–Lefschetz duality rest on. For constant coefficients the comparison of
+$`H_k(X, \partial X)` with local homology along a compact subset of the interior is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass")}`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`.
 
 ## The proof
 
-Let `C = c(N × [0, 1))` be the image of a collar `c` of `f`. It is an open neighbourhood of `∂X`,
-and the collar coordinates deform it onto `∂X` relative to `∂X`
-(`TauCeti.IsCollar.collarDeformation`), so `Hₖ(C, ∂X; L) = 0` in every degree
-(`TopPair.isZero_twistedHomology_ofInclusion_of_homotopyRel`). By the long exact sequence of the
-triple `(X, C, ∂X)`, `Hₖ(X, ∂X; L) ≅ Hₖ(X, C; L)`, and likewise for the collar
-`Cₜ = c(N × [0, t))` of any positive depth
-(`TauCeti.IsCollar.isIso_twistedHomologyTotalToOuter_collarPart`). The complement `K = X ∖ C` is a
-compact subset of the open set `U`, so excision identifies `Hₖ(X, X ∖ K; L)` with
-`Hₖ(U, U ∖ K; L|U)`, which vanishes for `k > n` by the vanishing of local homology of compact sets
-of a manifold with twisted coefficients
-(`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact`).
+Let $`C = c(N \times [0, 1))` be the image of a collar $`c` of $`f`. It is an open neighbourhood of
+$`\partial X`, and the collar coordinates deform it onto $`\partial X` relative to $`\partial X`
+({name}`TauCeti.IsCollar.collarDeformation`), so $`H_k(C, \partial X; L) = 0` in every degree
+({name}`TopPair.isZero_twistedHomology_ofInclusion_of_homotopyRel`). By the long exact sequence of
+the triple $`(X, C, \partial X)`, $`H_k(X, \partial X; L) \cong H_k(X, C; L)`, and likewise for the
+collar $`C_t = c(N \times [0, t))` of any positive depth
+({forward}`TauCeti.IsCollar.isIso_twistedHomologyTotalToOuter_collarPart`). The complement
+$`K = X \setminus C` is a compact subset of the open set $`U`, so excision identifies
+$`H_k(X, X \setminus K; L)` with $`H_k(U, U \setminus K; L|_U)`, which vanishes for $`k > n` by the
+vanishing of local homology of compact sets of a manifold with twisted coefficients
+({name}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Proposition 3.29 and the proof of Theorem 3.43
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Proposition 3.29 and the proof of Theorem 3.43
   (the collar comparison for manifolds with boundary), and Section 3.H (local coefficients).
 -/
 
@@ -68,8 +72,8 @@ namespace TauCeti.IsCollar
 variable {X : Type v} [TopologicalSpace X] {N : Type*} [TopologicalSpace N] {f : N → X}
   {c : N × Ico (0 : ℝ) 1 → X} {R : Type u} [Ring R]
 
-/-- The twisted homology of the collar `Cₜ` of positive depth relative to the boundary `f(N)`
-vanishes: the collar coordinates deform `Cₜ` onto `f(N)` relative to `f(N)`. -/
+/-- The twisted homology of the collar $`C_t` of positive depth relative to the boundary $`f(N)`
+vanishes: the collar coordinates deform $`C_t` onto $`f(N)` relative to $`f(N)`. -/
 private lemma isZero_twistedHomology_ofInclusion_collarPart (hc : IsCollar f c) {t : ℝ}
     (ht : 0 < t) (L : LocalCoefficientSystem.{u, v, max v w} R
       (TopPair.ofInclusion (X := TopCat.of X) (hc.range_subset_collarPart ht)).fst) (k : ℕ) :
@@ -78,12 +82,13 @@ private lemma isZero_twistedHomology_ofInclusion_collarPart (hc : IsCollar f c) 
   TopPair.isZero_twistedHomology_ofInclusion_of_homotopyRel _ (hc.collarRetraction t)
     (hc.collarDeformation ht) L k
 
-/-- **Twisted homology relative to the boundary is twisted homology relative to a collar.** For
-`0 < t` and every local coefficient system `L` on `X`, the quotient `Hₖ(X, f(N); L) ⟶ Hₖ(X, Cₜ; L)`
-from homology relative to the boundary `f(N)` to homology relative to the collar
-`Cₜ = c(N × [0, t))` is an isomorphism, by the long exact sequence of the triple `(X, Cₜ, f(N))`.
-This is the twisted counterpart of
-`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`. -/
+/-- *Twisted homology relative to the boundary is twisted homology relative to a collar.* For
+$`0 < t` and every local coefficient system {lean}`L` on {lean}`X`, the quotient
+$`H_k(X, f(N); L) \longrightarrow H_k(X, C_t; L)` from homology relative to the boundary $`f(N)` to
+homology relative to the collar $`C_t = c(N \times [0, t))` is an isomorphism, by the long exact
+sequence of the triple $`(X, C_t, f(N))`. This is the twisted counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass")}`TauCeti.IsCollar.isIso_localHomologyRestriction_compl_collarPart`.
+-/
 theorem isIso_twistedHomologyTotalToOuter_collarPart (hc : IsCollar f c) {t : ℝ} (ht : 0 < t)
     (L : LocalCoefficientSystem.{u, v, max v w} R (TopCat.of X)) (k : ℕ) :
     IsIso ((TopTriple.ofSubset (X := TopCat.of X)
@@ -100,11 +105,11 @@ namespace TauCeti.LocalCoefficientSystem
 variable {X : Type u} [TopologicalSpace X] {R : Type u} [Ring R]
   (L : LocalCoefficientSystem.{u, u, u} R (TopCat.of X))
 
-/-- **Homology relative to a collared boundary vanishes above the dimension, with local
-coefficients.** Let `X` be a compact space and `U ⊆ X` an open set which is a Hausdorff space
-modelled on a real normed space of finite dimension `n`, whose complement is the image of a
-collared map `f`. For every local coefficient system `L` of modules on `X`,
-`Hₖ(X, X ∖ U; L) = 0` for `k > n`. -/
+/-- *Homology relative to a collared boundary vanishes above the dimension, with local
+coefficients.* Let {lean}`X` be a compact space and $`U \subseteq X` an open set which is a
+Hausdorff space modelled on a real normed space of finite dimension {lean}`n`, whose complement is
+the image of a collared map {lean}`f`. For every local coefficient system {lean}`L` of modules on
+{lean}`X`, $`H_k(X, X \setminus U; L) = 0` for $`k > n`. -/
 theorem isZero_twistedHomology_ofSubset_compl_of_isCollared [CompactSpace X] {U : Set X}
     (hU : IsOpen U) [T2Space U] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E U] {N : Type*} [TopologicalSpace N] {f : N → X}
@@ -138,9 +143,10 @@ theorem isZero_twistedHomology_ofSubset_compl_of_isCollared [CompactSpace X] {U 
 
 variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
 
-/-- **Homology of a compact manifold relative to its boundary vanishes above the dimension, with
-local coefficients.** For a compact Hausdorff space `M` modelled on the half-space `𝓡∂ (n + 1)` and
-a local coefficient system `L` of modules on `M`, `Hₖ(M, ∂M; L) = 0` for `k > n + 1`. -/
+/-- *Homology of a compact manifold relative to its boundary vanishes above the dimension, with
+local coefficients.* For a compact Hausdorff space {lean}`M` modelled on the half-space
+$`\mathcal{R}\partial (n + 1)` and a local coefficient system {lean}`L` of modules on {lean}`M`,
+$`H_k(M, \partial M; L) = 0` for $`k > n + 1`. -/
 theorem isZero_twistedHomology_ofSubset_boundary [CompactSpace M] [T2Space M]
     (L : LocalCoefficientSystem.{u, u, u} R (TopCat.of M)) {k : ℕ} (hk : n + 1 < k) :
     IsZero ((TopPair.ofSubset ((𝓡∂ (n + 1)).boundary M : Set (TopCat.of M))).twistedHomology L

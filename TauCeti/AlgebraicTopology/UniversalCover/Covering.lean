@@ -9,37 +9,47 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.AlgebraicTopology.UniversalCover.Basic
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Topology.SeparatedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal cover: covering map, simple connectedness, universal property
 
-Building on the sheet decomposition in
-`TauCeti.AlgebraicTopology.UniversalCover.Basic`, this file shows that the endpoint projection
-`UniversalCover.proj` is a covering map, and derives path-connectedness, simple connectedness,
-and the universal lifting property of the universal cover.
+Building on the sheet decomposition in {module}`TauCeti.AlgebraicTopology.UniversalCover.Basic`,
+this file shows that the endpoint projection
+{name (full := TauCeti.UniversalCover.proj)}`UniversalCover.proj` is a covering map, and derives
+path-connectedness, simple connectedness, and the universal lifting property of the universal cover.
 
 This file is adapted from Kim Morrison's
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292), file
-`Mathlib/AlgebraicTopology/FundamentalGroupoid/UniversalCover/Covering.lean`.
+[Mathlib/AlgebraicTopology/FundamentalGroupoid/UniversalCover/Covering.lean](https://github.com/leanprover-community/mathlib4/pull/38292).
 
 ## Main results
 
-* `UniversalCover.isCoveringMap`: the endpoint projection is a covering map.
-* `UniversalCover.discreteTopology_fiber`: fibers of the universal cover are discrete.
-* `UniversalCover.locallyPathConnectedSpace`: the universal cover is locally path-connected.
-* `UniversalCover.pathConnectedSpace`: the universal cover is path-connected.
-* `UniversalCover.simplyConnectedSpace`: the universal cover is simply connected.
-* `UniversalCover.existsUnique_continuousMap_lifts`: the universal lifting property.
-* `UniversalCover.monodromy_mk`: monodromy along `γ` sends the point `[q]` to `[q · γ]`.
-* `UniversalCover.apply_one_eq_ofBasedPath`: a lift of a based path starting at the constant-path
-  point ends at the class of that path.
+* {forward (full := TauCeti.UniversalCover.isCoveringMap)}`UniversalCover.isCoveringMap`: the
+  endpoint projection is a covering map.
+* {forward (full := TauCeti.UniversalCover.discreteTopology_fiber)}`UniversalCover.discreteTopology_fiber`:
+  fibers of the universal cover are discrete.
+* {forward (full := TauCeti.UniversalCover.locallyPathConnectedSpace)}`UniversalCover.locallyPathConnectedSpace`:
+  the universal cover is locally path-connected.
+* {forward (full := TauCeti.UniversalCover.pathConnectedSpace)}`UniversalCover.pathConnectedSpace`:
+  the universal cover is path-connected.
+* {forward (full := TauCeti.UniversalCover.simplyConnectedSpace)}`UniversalCover.simplyConnectedSpace`:
+  the universal cover is simply connected.
+* {forward (full := TauCeti.UniversalCover.existsUnique_continuousMap_lifts)}`UniversalCover.existsUnique_continuousMap_lifts`:
+  the universal lifting property.
+* {forward (full := TauCeti.UniversalCover.monodromy_mk)}`UniversalCover.monodromy_mk`: monodromy
+  along $`\gamma` sends the point $`[q]` to $`[q \cdot \gamma]`.
+* {forward (full := TauCeti.UniversalCover.apply_one_eq_ofBasedPath)}`UniversalCover.apply_one_eq_ofBasedPath`:
+  a lift of a based path starting at the constant-path point ends at the class of that path.
 
 ## Implementation notes
 
-`UniversalCover.isCoveringMap` does not assume `X` is path-connected. Over a point with no path
-from `x₀` the preimage of a good neighbourhood is empty, hence evenly covered
-(`IsEvenlyCovered.of_preimage_eq_empty`); over the path component of `x₀` the sheet
-trivialization applies.
+{forward (full := TauCeti.UniversalCover.isCoveringMap)}`UniversalCover.isCoveringMap` does not
+assume $`X` is path-connected. Over a point with no path from $`x_0` the preimage of a good
+neighbourhood is empty, hence evenly covered ({name}`IsEvenlyCovered.of_preimage_eq_empty`); over
+the path component of $`x_0` the sheet trivialization applies.
 -/
 
 public section
@@ -54,9 +64,9 @@ namespace TauCeti.UniversalCover
 
 variable {x₀ x : X}
 
-/-- The endpoint projection `proj` is a covering map, assuming `X` is semilocally simply
-connected and locally path-connected. Fibres over points outside the path component of `x₀` are
-empty. -/
+/-- The endpoint projection {name}`proj` is a covering map, assuming {lean}`X` is semilocally simply
+connected and locally path-connected. Fibres over points outside the path component of {lean}`x₀`
+are empty. -/
 theorem isCoveringMap [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] (x₀ : X) :
     IsCoveringMap (proj (x₀ := x₀)) := by
   intro x
@@ -109,8 +119,8 @@ instance locallyPathConnectedSpace [LocallyPathConnectedSpace X]
     LocallyPathConnectedSpace (TauCeti.UniversalCover x₀) :=
   (isCoveringMap x₀).isLocalHomeomorph.locallyPathConnectedSpace
 
-/-- Every point of `UniversalCover x₀` is joined to the point represented by the constant
-path. The connecting path is the family of initial segments `t ↦ α |_[0, t]`. -/
+/-- Every point of {lean}`UniversalCover x₀` is joined to the point represented by the constant
+path. The connecting path is the family of initial segments $`t \mapsto \alpha|_{[0, t]}`. -/
 theorem joined_basepoint_ofBasedPath (α : BasedPath x₀) :
     Joined (ofBasedPath x₀ (BasedPath.refl x₀)) (ofBasedPath x₀ α) :=
   -- Ported from https://github.com/leanprover-community/mathlib4/pull/44185.
@@ -127,8 +137,8 @@ instance pathConnectedSpace (x₀ : X) :
   obtain ⟨α₂, rfl⟩ := surjective_ofBasedPath x₀ z₂
   exact (joined_basepoint_ofBasedPath α₁).symm.trans (joined_basepoint_ofBasedPath α₂)
 
-/-- The lift through `proj` of a path `γ` starting at the class of `α` ends at the class of
-the concatenated based path `α.append γ`. -/
+/-- The lift through {name}`proj` of a path {lean}`γ` starting at the class of {lean}`α` ends at the
+class of the concatenated based path {lean}`α.append γ`. -/
 theorem liftPath_apply_one_eq_ofBasedPath_append
     [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] {α : BasedPath x₀} {y : X}
     (γ : Path (BasedPath.endpoint α) y) :
@@ -156,9 +166,9 @@ theorem liftPath_apply_one_eq_ofBasedPath_append
   rw [Path.initialSegmentFamily_one]
   rfl
 
-/-- **Monodromy of the universal cover.** Transporting the point `[q]` over `x` along a path class
-`γ` from `x` to `y` gives the point `[q · γ]` over `y`: the lift of `γ` starting at the class of
-`q` ends at the class of the concatenation. -/
+/-- *Monodromy of the universal cover.* Transporting the point $`[q]` over {lean}`x` along a path
+class {lean}`γ` from {lean}`x` to {lean}`y` gives the point $`[q \cdot \gamma]` over {lean}`y`: the
+lift of {lean}`γ` starting at the class of {lean}`q` ends at the class of the concatenation. -/
 theorem monodromy_mk [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] {y : X}
     (q : Path.Homotopic.Quotient x₀ x) (γ : Path.Homotopic.Quotient x y) :
     ((isCoveringMap x₀).monodromy γ ⟨mk x q, rfl⟩ : TauCeti.UniversalCover x₀) =
@@ -177,9 +187,9 @@ theorem monodromy_mk [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSp
   rw [← Path.Homotopic.Quotient.mk_trans]
   exact Path.Homotopic.hpath_hext fun _ ↦ rfl
 
-/-- **The endpoint of a lift of a based path.** A continuous path in the universal cover that starts
-at the constant-path point and lies over the based path `γ` ends at the class of `γ`: by unique
-path lifting it agrees with the family of initial segments `t ↦ γ |_[0, t]`. -/
+/-- *The endpoint of a lift of a based path.* A continuous path in the universal cover that starts
+at the constant-path point and lies over the based path {lean}`γ` ends at the class of {lean}`γ`: by
+unique path lifting it agrees with the family of initial segments $`t \mapsto \gamma|_{[0, t]}`. -/
 theorem apply_one_eq_ofBasedPath [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
     {g : I → TauCeti.UniversalCover x₀} (hg : Continuous g) (γ : BasedPath x₀)
     (hγ : ∀ t, (g t).proj = γ t) (h₀ : g 0 = ofBasedPath x₀ (BasedPath.refl x₀)) :
@@ -189,9 +199,9 @@ theorem apply_one_eq_ofBasedPath [LocallyPathConnectedSpace X] [SemilocallySimpl
     (funext fun t ↦ by simp [hγ]) 0 (by simpa using h₀)
   simpa using congrFun h 1
 
-/-- **A loop whose appended class returns to `α` is nullhomotopic.** If appending the loop `γ` to
-`α` leaves the class of `α` unchanged in the universal cover, then `γ` is trivial in the
-path-homotopy quotient. -/
+/-- *A loop whose appended class returns to {lean}`α` is nullhomotopic.* If appending the loop
+{lean}`γ` to {lean}`α` leaves the class of {lean}`α` unchanged in the universal cover, then
+{lean}`γ` is trivial in the path-homotopy quotient. -/
 private theorem quotient_mk_eq_refl_of_ofBasedPath_append_eq {α : BasedPath x₀}
     (γ : Path (BasedPath.endpoint α) (BasedPath.endpoint α))
     (h_end : ofBasedPath x₀ (BasedPath.append α γ) = ofBasedPath x₀ α) :

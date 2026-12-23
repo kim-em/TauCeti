@@ -7,19 +7,21 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.FundamentalGroupAction
 
+set_option doc.verso true
+
 /-!
 # The associated-cover functor
 
 The balanced product with the universal cover is functorial in a fundamental-group set:
-an equivariant map of labels sends `⟦u, a⟧` to `⟦u, f a⟧`. Its fibre identification is natural,
+an equivariant map of labels sends $`[u, a]` to $`[u, f(a)]`. Its fibre identification is natural,
 so this concrete construction is naturally isomorphic to the inverse of the fibre-action
 classification. Consequently it preserves colimits, including coproducts of actions. No
 transitivity or nonemptiness is required: disconnected and empty covers are included.
 
 The underlying construction and monodromy calculation are
-`TauCeti.UniversalCover.actionCoveringSpace` and
-`TauCeti.UniversalCover.actionCoveringSpaceFiberEquiv_apply_monodromy`.
-The categorical comparison uses Mathlib's `CategoryTheory.Iso.isoCompInverse`.
+{name}`TauCeti.UniversalCover.actionCoveringSpace` and
+{name}`TauCeti.UniversalCover.actionCoveringSpaceFiberEquiv_apply_monodromy`.
+The categorical comparison uses Mathlib's {name}`CategoryTheory.Iso.isoCompInverse`.
 -/
 
 public section

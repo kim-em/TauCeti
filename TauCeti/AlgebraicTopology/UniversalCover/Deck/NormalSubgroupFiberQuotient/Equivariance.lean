@@ -7,32 +7,35 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.NormalSubgroupFiberQuotient.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.NormalizerQuotient.FiberAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance for normal deck-subgroup fibre quotients
 
-For a normal subgroup `H ≤ deck p`, the existing free-transitive fibre-action equivalence
-identifies the quotient of a fibre by `H` with the normalizer quotient `N(H) / H`. This file
-records how that identification, and its regular preconnected-cover specialization, interacts
-with the descended `N(H) / H` action on the fibre quotient.
+For a normal subgroup $`H \le \operatorname{deck}(p)`, the existing free-transitive fibre-action
+equivalence identifies the quotient of a fibre by $`H` with the normalizer quotient $`N(H) / H`.
+This file records how that identification, and its regular preconnected-cover specialization,
+interacts with the descended $`N(H) / H` action on the fibre quotient.
 
-The orientation is important: the existing fibre-quotient equivalence sends the orbit class
-of `φ • e` to the normalizer-quotient class of `φ⁻¹`. Consequently, acting on the fibre
-quotient by a normalizer-quotient element `a` corresponds, under this equivalence, to right
-multiplication by `a⁻¹`.
+The orientation is important: the existing fibre-quotient equivalence sends the orbit class of
+$`\varphi \cdot e` to the normalizer-quotient class of $`\varphi^{-1}`. Consequently, acting on the
+fibre quotient by a normalizer-quotient element $`a` corresponds, under this equivalence, to right
+multiplication by $`a^{-1}`.
 
 ## Main declarations
 
-* `TauCeti.Deck.subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_map_smul_eq_mul_inv`:
-  the `N(H) / H` action becomes right multiplication by the inverse.
-* the regular `..._map_smul_eq_mul_inv` wrapper:
+* {forward}`TauCeti.Deck.subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_map_smul_eq_mul_inv`:
+  the $`N(H) / H` action becomes right multiplication by the inverse.
+* the regular (the variant of the lemma above) wrapper:
   the same statement for a regular preconnected covering map.
 * Inverse-form lemmas for applying the inverse equivalence after right multiplication.
 
 ## References
 
-These results feed the identification of the deck group of the cover attached to `H` with
-`N(H) / H`, whose normal case is a quotient by `H`.
+These results feed the identification of the deck group of the cover attached to $`H` with
+$`N(H) / H`, whose normal case is a quotient by $`H`.
 -/
 
 public section
@@ -90,7 +93,7 @@ private lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_eq
 
 /-- Under the normal-subgroup fibre quotient equivalence, the descended normalizer-quotient
 action is right multiplication by the inverse. This is the representative-free form of the
-convention that `φ • e` maps to the class of `φ⁻¹`. -/
+convention that $`\varphi \cdot e` maps to the class of $`\varphi^{-1}`. -/
 @[simp]
 lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_map_smul_eq_mul_inv
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
@@ -118,7 +121,7 @@ lemma regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_map_smul_
   exact subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_map_smul_eq_mul_inv H e a x
 
 /-- Applying the inverse normal-subgroup fibre quotient equivalence after right multiplication
-by `a⁻¹` is the same as acting by `a` on the fibre quotient. -/
+by $`a^{-1}` is the same as acting by {lean}`a` on the fibre quotient. -/
 lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_symm_mul_inv
     [MulAction.IsPretransitive (deck p) (p ⁻¹' {b})] [IsCancelSMul (deck p) (p ⁻¹' {b})]
     (H : Subgroup (deck p)) [H.Normal] (e : p ⁻¹' {b}) (a y : Subgroup.normalizerQuotient H) :
@@ -128,9 +131,9 @@ lemma subgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_symm_mul_inv
   exact TauCeti.MulAction.orbitRelQuotientEquivNormalizerQuotientOfNormal_symm_mul_inv
     (G := deck p) (X := p ⁻¹' {b}) H e a y
 
-/-- For a regular preconnected covering map, applying the inverse normal-subgroup fibre
-quotient equivalence after right multiplication by `a⁻¹` is the same as acting by `a` on the
-fibre quotient. -/
+/-- For a regular preconnected covering map, applying the inverse normal-subgroup fibre quotient
+equivalence after right multiplication by $`a^{-1}` is the same as acting by {lean}`a` on the fibre
+quotient. -/
 lemma regularSubgroupFiberOrbitQuotientEquivNormalizerQuotientOfNormal_symm_mul_inv
     [TopologicalSpace B] [PreconnectedSpace E] (hp : IsCoveringMap p) (hreg : IsRegular p)
     (H : Subgroup (deck p)) [H.Normal] (e : p ⁻¹' {b}) (a y : Subgroup.normalizerQuotient H) :

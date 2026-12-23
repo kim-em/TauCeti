@@ -7,38 +7,43 @@ module
 
 public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps into an even-dimensional sphere homotopic to their antipode
 
-The antipodal map of the unit sphere `Sᵈ` acts on `H_d(Sᵈ; ℤ) ≅ ℤ` by `(-1)^(d + 1)`
-(`TauCeti.singularHomologyMap_sphere_neg_apply`), which is `-1` when `d` is even. So if a map
-`f : X → Sᵈ` into an even-dimensional sphere is homotopic to its antipode `-f`, then `f_* = -f_*`
-on `H_d(-; ℤ)`, and since `H_d(Sᵈ; ℤ)` is torsion-free, `f_*` is zero there
-(`ContinuousMap.singularHomologyMap_eq_zero_of_homotopic_neg`). The Hurewicz map of `Sᵈ` is
-injective in degree `d` for `d ≥ 2`, and the Hurewicz map is natural, so `f` is then also trivial
-on `π_d` (`ContinuousMap.homotopyGroupMap_eq_one_of_homotopic_neg`).
+The antipodal map of the unit sphere $`S^d` acts on $`H_d(S^d; \mathbb{Z}) \cong \mathbb{Z}` by
+$`(-1)^{d + 1}` ({name}`TauCeti.singularHomologyMap_sphere_neg_apply`), which is $`-1` when $`d` is
+even. So if a map $`f : X \to S^d` into an even-dimensional sphere is homotopic to its antipode
+$`-f`, then $`f_* = -f_*` on $`H_d(-; \mathbb{Z})`, and since $`H_d(S^d; \mathbb{Z})` is
+torsion-free, $`f_*` is zero there
+({forward}`ContinuousMap.singularHomologyMap_eq_zero_of_homotopic_neg`). The Hurewicz map of $`S^d`
+is injective in degree $`d` for $`d \ge 2`, and the Hurewicz map is natural, so $`f` is then also
+trivial on $`\pi_d` ({forward}`ContinuousMap.homotopyGroupMap_eq_one_of_homotopic_neg`).
 
-A map with a unit normal field `v`, that is `v x` orthogonal to `f x` for every `x`, is homotopic
-to its antipode (`ContinuousMap.homotopic_neg_of_inner_eq_zero`). This is the obstruction behind
-the hairy ball theorem: the identity of an even-dimensional sphere is nonzero on `H_d`, so it has
-no unit tangent field. Applied to the projection `(x, v) ↦ x` of the unit tangent bundle
-`V₂(ℝᵈ⁺¹) → Sᵈ`, whose second vector is such a field along it, it shows that this projection is
-trivial on `π_d` and on `H_d`.
+A map with a unit normal field $`v`, that is $`v(x)` orthogonal to $`f(x)` for every $`x`, is
+homotopic to its antipode
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Sphere.Trigonometric")}`ContinuousMap.homotopic_neg_of_inner_eq_zero`).
+This is the obstruction behind the hairy ball theorem: the identity of an even-dimensional sphere is
+nonzero on $`H_d`, so it has no unit tangent field. Applied to the projection $`(x, v) \mapsto x` of
+the unit tangent bundle $`V_2(\mathbb{R}^{d+1}) \to S^d`, whose second vector is such a field along
+it, it shows that this projection is trivial on $`\pi_d` and on $`H_d`.
 
-The sphere dimension is written `n + 2`, for a real inner product space `E` of dimension `n + 3`,
-as for `TauCeti.homotopyGroupSphereAddEquiv`, so the even case is `Even n`.
+The sphere dimension is written $`n + 2`, for a real inner product space $`E` of dimension $`n + 3`,
+as for {name}`TauCeti.homotopyGroupSphereAddEquiv`, so the even case is $`n` even.
 
 ## Main results
 
-* `ContinuousMap.singularHomologyMap_eq_zero_of_homotopic_neg`: a map into an even-dimensional
-  sphere homotopic to its antipode is zero on integral homology in the top degree.
-* `ContinuousMap.homotopyGroupMap_eq_one_of_homotopic_neg`: such a map is trivial on the top
-  homotopy group.
+* {forward}`ContinuousMap.singularHomologyMap_eq_zero_of_homotopic_neg`: a map into an
+  even-dimensional sphere homotopic to its antipode is zero on integral homology in the top degree.
+* {forward}`ContinuousMap.homotopyGroupMap_eq_one_of_homotopic_neg`: such a map is trivial on the
+  top homotopy group.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §2.2, the degree of the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §2.2, the degree of the
   antipodal map and Theorem 2.28, and §4.2, the Hurewicz theorem.
 -/
 
@@ -56,10 +61,10 @@ open TauCeti
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {X : Type} [TopologicalSpace X]
   {n : ℕ}
 
-/-- **A map into an even-dimensional sphere homotopic to its antipode vanishes on top homology.**
-Let `S` be the unit sphere of a real inner product space of dimension `n + 3`, with `n` even, so
-that `S` has even dimension `n + 2`. If `f : X → S` is homotopic to `-f`, then `f` induces the zero
-map `H_{n+2}(X; ℤ) → H_{n+2}(S; ℤ)`. -/
+/-- *A map into an even-dimensional sphere homotopic to its antipode vanishes on top homology.* Let
+$`S` be the unit sphere of a real inner product space of dimension $`n + 3`, with {lean}`n` even, so
+that $`S` has even dimension $`n + 2`. If $`f : X \to S` is homotopic to $`-f`, then {lean}`f`
+induces the zero map $`H_{n+2}(X; \mathbb{Z}) \to H_{n+2}(S; \mathbb{Z})`. -/
 theorem singularHomologyMap_eq_zero_of_homotopic_neg (hE : finrank ℝ E = n + 3) (hn : Even n)
     {f : C(X, sphere (0 : E) 1)} (hf : f.Homotopic (-f)) :
     singularHomologyMap ℤ (n + 2) f = 0 := by
@@ -84,10 +89,10 @@ theorem singularHomologyMap_eq_zero_of_homotopic_neg (hE : finrank ℝ E = n + 3
   rw [map_neg] at h
   exact hφ (by rw [LinearMap.zero_apply, map_zero]; omega)
 
-/-- **A map into an even-dimensional sphere homotopic to its antipode is trivial on the top
-homotopy group.** Let `S` be the unit sphere of a real inner product space of dimension `n + 3`,
-with `n` even. If `f : X → S` is homotopic to `-f`, then `f` induces the trivial map
-`π_{n+2}(X, x) → π_{n+2}(S, f x)`. -/
+/-- *A map into an even-dimensional sphere homotopic to its antipode is trivial on the top
+homotopy group.* Let $`S` be the unit sphere of a real inner product space of dimension $`n + 3`,
+with {lean}`n` even. If $`f : X \to S` is homotopic to $`-f`, then {lean}`f` induces the trivial map
+$`\pi_{n+2}(X, x) \to \pi_{n+2}(S, f x)`. -/
 theorem homotopyGroupMap_eq_one_of_homotopic_neg (hE : finrank ℝ E = n + 3) (hn : Even n)
     {f : C(X, sphere (0 : E) 1)} (hf : f.Homotopic (-f)) {x : X} {y : sphere (0 : E) 1}
     (hy : f x = y) (a : HomotopyGroup (Fin (n + 2)) X x) :

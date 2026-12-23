@@ -9,47 +9,69 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.TrivialFibration
 public import TauCeti.AlgebraicTopology.Spectra.LevelFactorization
 public import TauCeti.AlgebraicTopology.Spectra.Tensor
 public import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushout-products and pullback-hom lifting for symmetric spectra
 
-For the level projective weak factorization systems on `SymmetricSpectrum`
-(`projectiveCofibrations` against `levelTrivialFibrations`, and `levelFibrations.llp` against
-`levelFibrations`), the point-set simplicial tensors, cotensors, and mapping spaces satisfy all
-relative lifting axioms:
+For the level projective weak factorization systems on
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`SymmetricSpectrum`
+({forward_lean (ns := TauCeti.SymmetricSpectrum)}`projectiveCofibrations` against
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelTrivialFibrations`, and
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations.llp` against
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations`), the point-set simplicial
+tensors, cotensors, and mapping spaces satisfy all relative lifting axioms:
 
-* **Cotensor pullback-hom corners**: for a pointed or unpointed simplicial map `j` and a spectrum
-  map `p`, each level `n` of the cotensor corner inherits Kan-fibration and trivial-fibration
-  lifting from level `n` of `p`; globally, the cotensor corner is
-  - a level fibration when `j` is a monomorphism and `p` is a level fibration;
-  - a level trivial fibration (hence a level fibration and a level equivalence) when `j` is
-    anodyne and `p` is a level fibration, or when `j` is a monomorphism and `p` is a level
+* *Cotensor pullback-hom corners*: for a pointed or unpointed simplicial map $`j` and a spectrum
+  map $`p`, each level $`n` of the cotensor corner inherits Kan-fibration and trivial-fibration
+  lifting from level $`n` of $`p`; globally, the cotensor corner is
+  - a level fibration when $`j` is a monomorphism and $`p` is a level fibration;
+  - a level trivial fibration (hence a level fibration and a level equivalence) when $`j` is
+    anodyne and $`p` is a level fibration, or when $`j` is a monomorphism and $`p` is a level
     trivial fibration.
-* **Smash and simplicial-tensor pushout-products**: for a spectrum map `i` and a pointed or
-  unpointed simplicial map `j`, the pushout-product lies in
-  - `projectiveCofibrations` when `i ∈ projectiveCofibrations` and `j` is a monomorphism;
-  - `levelFibrations.llp` when `i ∈ projectiveCofibrations` and `j` is anodyne, or when
-    `i ∈ levelFibrations.llp` and `j` is a monomorphism.
-* **Mapping-space pullback-hom corners**: for spectrum maps `i : A ⟶ B` and `p : E ⟶ F`, the
-  mapping-space corner `Map(B, E) ⟶ Map(A, E) ×[Map(A, F)] Map(B, F)` is
-  - a Kan fibration when `i ∈ projectiveCofibrations` and `p ∈ levelFibrations`;
+* *Smash and simplicial-tensor pushout-products*: for a spectrum map $`i` and a pointed or
+  unpointed simplicial map $`j`, the pushout-product lies in
+  - {forward_lean (ns := TauCeti.SymmetricSpectrum)}`projectiveCofibrations` when $`i` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`projectiveCofibrations` and $`j` is a
+    monomorphism;
+  - {forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations.llp` when $`i` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`projectiveCofibrations` and $`j` is anodyne, or
+    when $`i` lies in {forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations.llp` and $`j`
+    is a monomorphism.
+* *Mapping-space pullback-hom corners*: for spectrum maps $`i : A \longrightarrow B` and
+  $`p : E \longrightarrow F`, the mapping-space corner
+  $`\operatorname{Map}(B, E) \longrightarrow \operatorname{Map}(A, E) \times[\operatorname{Map}(A, F)] \operatorname{Map}(B, F)`
+  is
+  - a Kan fibration when $`i` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`projectiveCofibrations` and $`p` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations`;
   - a map lifting against all monomorphisms (hence a Kan fibration and a weak equivalence of
-    simplicial sets) when `i ∈ projectiveCofibrations` and `p ∈ levelTrivialFibrations`, or when
-    `i ∈ levelFibrations.llp` and `p ∈ levelFibrations`.
+    simplicial sets) when $`i` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`projectiveCofibrations` and $`p` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelTrivialFibrations`, or when $`i` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations.llp` and $`p` lies in
+    {forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations`.
 
 Specializing to initial and terminal objects shows in particular that cotensoring preserves
 per-level Kan complexes, that smashing with a pointed simplicial set preserves projective
-cofibrations and maps in `levelFibrations.llp`, and that `Map(X, E)` is a Kan complex whenever `X`
-is projectively cofibrant and every level of `E` is a Kan complex.
+cofibrations and maps in {forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelFibrations.llp`, and
+that $`\operatorname{Map}(X, E)` is a Kan complex whenever $`X` is projectively cofibrant and every
+level of $`E` is a Kan complex.
 
 No identification of arbitrary weak equivalences with anodyne extensions and no full model-category
 structure is assumed here: every statement is proved directly from the levelwise pointed
-pullback-hom theorems, using Mathlib's `PullbackObjObj` and `PushoutObjObj` corner-map calculus by
-Joël Riou and Jack McKoen and `ParametrizedAdjunction.hasLiftingProperty_iff` by Joël Riou.
+pullback-hom theorems, using Mathlib's
+{name (full := CategoryTheory.Functor.PullbackObjObj)}`PullbackObjObj` and
+{name (full := CategoryTheory.Functor.PushoutObjObj)}`PushoutObjObj` corner-map calculus by Joël
+Riou and Jack McKoen and
+{name (full := CategoryTheory.ParametrizedAdjunction.hasLiftingProperty_iff)}`ParametrizedAdjunction.hasLiftingProperty_iff`
+by Joël Riou.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Proposition 5.1.4 and Lemma 5.1.5.
 -/
 
@@ -65,8 +87,9 @@ open PointedSSet
 
 /-! ### Pullback-hom corners for cotensors -/
 
-/-- Conjugating the level-`n` evaluation of a composite `a ≫ b = c` by level isomorphisms `e₁` and
-`e₂` reduces to `d` once `(evaluation n).map c` intertwines `e₁.hom` and `e₂.hom` with `d`. -/
+/-- Conjugating the level-{lean}`n` evaluation of a composite $`a \gg b = c` by level isomorphisms
+{lean}`e₁` and {lean}`e₂` reduces to {lean}`d` once {lean}`(evaluation n).map c` intertwines
+{lean}`e₁.hom` and {lean}`e₂.hom` with {lean}`d`. -/
 private lemma evaluation_inv_comp_map_comp {X Y Z : SymmetricSpectrum}
     {a : X ⟶ Y} {b : Y ⟶ Z} {c : X ⟶ Z} (hab : a ≫ b = c) (n : ℕ)
     {X' Z' : PointedSSet.{0}} (e₁ : (evaluation n).obj X ≅ X') (e₂ : (evaluation n).obj Z ≅ Z')
@@ -74,9 +97,9 @@ private lemma evaluation_inv_comp_map_comp {X Y Z : SymmetricSpectrum}
     (e₁.inv ≫ (evaluation n).map a) ≫ ((evaluation n).map b ≫ e₂.hom) = d := by
   rw [Category.assoc, Iso.inv_comp_eq, ← Category.assoc, ← (evaluation n).map_comp, hab, hnat]
 
-/-- Evaluating a spectral cotensor pullback-hom corner at level `n` yields a pointed simplicial
-pullback-hom corner whose comparison map differs from `(evaluation n).map P.π` by the isomorphism
-`(cotensorLevelIso L E n).inv`. -/
+/-- Evaluating a spectral cotensor pullback-hom corner at level {lean}`n` yields a pointed
+simplicial pullback-hom corner whose comparison map differs from {lean}`(evaluation n).map P.π` by
+the isomorphism {lean}`(cotensorLevelIso L E n).inv`. -/
 private noncomputable def cotensorPullbackObjObjLevel
     {K L : PointedSSet.{0}} {j : K ⟶ L} {E F : SymmetricSpectrum} {p : E ⟶ F}
     (P : cotensorBifunctor.PullbackObjObj j p) (n : ℕ) :
@@ -104,9 +127,9 @@ private noncomputable def cotensorPullbackObjObjLevel
     evaluation_inv_comp_map_comp P.π_snd n (cotensorLevelIso L E n) (cotensorLevelIso L F n)
       (cotensorLevelIso_hom_naturality L p n)
 
-/-- Since `(cotensorPullbackObjObjLevel P n).π` differs from `(evaluation n).map P.π` by the
-isomorphism `(cotensorLevelIso L E n).inv`, their underlying simplicial maps belong to the same
-isomorphism-invariant morphism properties. -/
+/-- Since {lean}`(cotensorPullbackObjObjLevel P n).π` differs from {lean}`(evaluation n).map P.π` by
+the isomorphism {lean}`(cotensorLevelIso L E n).inv`, their underlying simplicial maps belong to the
+same isomorphism-invariant morphism properties. -/
 private lemma cotensorPullbackObjObjLevel_π_right_mem_iff
     (W : MorphismProperty SSet.{0}) [W.RespectsIso]
     {K L : PointedSSet.{0}} {j : K ⟶ L} {E F : SymmetricSpectrum} {p : E ⟶ F}
@@ -117,8 +140,8 @@ private lemma cotensorPullbackObjObjLevel_π_right_mem_iff
   exact (W.cancel_left_of_respectsIso
     ((cotensorLevelIso L E n).inv).right (((evaluation n).map P.π).right)).symm
 
-/-- Level `n` of the cotensor pullback-hom corner of a based monomorphism and a spectrum map whose
-level `n` is a Kan fibration is a Kan fibration. -/
+/-- Level {lean}`n` of the cotensor pullback-hom corner of a based monomorphism and a spectrum map
+whose level {lean}`n` is a Kan fibration is a Kan fibration. -/
 lemma fibration_cotensorBifunctor_pullbackObjObjπ_level
     {K L : PointedSSet.{0}} {j : K ⟶ L} [Mono j.right]
     {E F : SymmetricSpectrum} {p : E ⟶ F} (n : ℕ) [Fibration ((evaluation n).map p).right]
@@ -130,8 +153,8 @@ lemma fibration_cotensorBifunctor_pullbackObjObjπ_level
   exact PointedSSet.fibration_pullbackObjObjπ j ((evaluation n).map p)
     (cotensorPullbackObjObjLevel P n)
 
-/-- Level `n` of the cotensor pullback-hom corner of an anodyne based map and a spectrum map whose
-level `n` is a Kan fibration lifts against all monomorphisms of simplicial sets. -/
+/-- Level {lean}`n` of the cotensor pullback-hom corner of an anodyne based map and a spectrum map
+whose level {lean}`n` is a Kan fibration lifts against all monomorphisms of simplicial sets. -/
 lemma rlp_monomorphisms_cotensorBifunctor_pullbackObjObjπ_level_of_anodyne
     {K L : PointedSSet.{0}} {j : K ⟶ L} (hj : SSet.anodyneExtensions j.right)
     {E F : SymmetricSpectrum} {p : E ⟶ F} (n : ℕ) [Fibration ((evaluation n).map p).right]
@@ -141,9 +164,9 @@ lemma rlp_monomorphisms_cotensorBifunctor_pullbackObjObjπ_level_of_anodyne
     (PointedSSet.rlp_monomorphisms_pullbackObjObjπ j ((evaluation n).map p) hj
       (cotensorPullbackObjObjLevel P n))
 
-/-- Level `n` of the cotensor pullback-hom corner of a based monomorphism and a spectrum map whose
-level `n` lifts against all monomorphisms also lifts against all monomorphisms of simplicial
-sets. -/
+/-- Level {lean}`n` of the cotensor pullback-hom corner of a based monomorphism and a spectrum map
+whose level {lean}`n` lifts against all monomorphisms also lifts against all monomorphisms of
+simplicial sets. -/
 lemma rlp_monomorphisms_cotensorBifunctor_pullbackObjObjπ_level_of_rlp
     {K L : PointedSSet.{0}} {j : K ⟶ L} [Mono j.right]
     {E F : SymmetricSpectrum} {p : E ⟶ F} {n : ℕ}
@@ -188,7 +211,7 @@ lemma levelTrivialFibrations_cotensorBifunctor_pullbackObjObjπ_of_levelTrivialF
       ((levelTrivialFibrations_iff p).1 hp n) P
 
 /-- An unpointed simplicial cotensor pullback-hom corner is a pointed cotensor pullback-hom corner
-for the induced map `g₊`. -/
+for the induced map $`g_+`. -/
 private noncomputable def simplicialCotensorPullbackObjObjToPointed
     {K L : SSet.{0}} {g : K ⟶ L} {E F : SymmetricSpectrum} {p : E ⟶ F}
     (P : simplicialCotensor.PullbackObjObj g p) :
@@ -247,16 +270,18 @@ lemma levelTrivialFibrations_cotensor_map (K : PointedSSet.{0}) {E F : Symmetric
   levelTrivialFibrations_cotensorBifunctor_pullbackObjObjπ_of_levelTrivialFibrations hp
     (Functor.PullbackObjObj.ofIsInitial cotensorBifunctor (initial.to K) p initialIsInitial)
 
-/-- Precomposing a cotensor `E^L ⟶ E^K` along a based monomorphism `j : K ⟶ L` gives a level
-fibration whenever every level of `E` is a Kan complex. -/
+/-- Precomposing a cotensor $`E^L \longrightarrow E^K` along a based monomorphism
+$`j : K \longrightarrow L` gives a level fibration whenever every level of {lean}`E` is a Kan
+complex. -/
 lemma levelFibrations_cotensorBifunctor_map_app {K L : PointedSSet.{0}} (j : K ⟶ L) [Mono j.right]
     (E : SymmetricSpectrum) [∀ n, SSet.KanComplex ((evaluation n).obj E).right] :
     levelFibrations ((cotensorBifunctor.map j.op).app E) :=
   levelFibrations_cotensorBifunctor_pullbackObjObjπ (levelFibrations_terminal_from E)
     (Functor.PullbackObjObj.ofIsTerminal cotensorBifunctor j (terminal.from E) terminalIsTerminal)
 
-/-- Precomposing a cotensor `E^L ⟶ E^K` along an anodyne based map `j : K ⟶ L` gives a level
-trivial fibration whenever every level of `E` is a Kan complex. -/
+/-- Precomposing a cotensor $`E^L \longrightarrow E^K` along an anodyne based map
+$`j : K \longrightarrow L` gives a level trivial fibration whenever every level of {lean}`E` is a
+Kan complex. -/
 lemma levelTrivialFibrations_cotensorBifunctor_map_app {K L : PointedSSet.{0}} {j : K ⟶ L}
     (hj : SSet.anodyneExtensions j.right) (E : SymmetricSpectrum)
     [∀ n, SSet.KanComplex ((evaluation n).obj E).right] :
@@ -265,8 +290,8 @@ lemma levelTrivialFibrations_cotensorBifunctor_map_app {K L : PointedSSet.{0}} {
     (levelFibrations_terminal_from E)
     (Functor.PullbackObjObj.ofIsTerminal cotensorBifunctor j (terminal.from E) terminalIsTerminal)
 
-/-- Level `n` of the cotensor `E^K` is a Kan complex whenever level `n` of `E` is a Kan
-complex. -/
+/-- Level {lean}`n` of the cotensor $`E^K` is a Kan complex whenever level {lean}`n` of {lean}`E` is
+a Kan complex. -/
 instance kanComplex_cotensor_level (K : PointedSSet.{0}) (E : SymmetricSpectrum) (n : ℕ)
     [SSet.KanComplex ((evaluation n).obj E).right] :
     SSet.KanComplex ((evaluation n).obj ((cotensor K).obj E)).right := by
@@ -318,8 +343,8 @@ lemma llp_levelFibrations_levelSmashBifunctor_pushoutObjObjι_of_llp
   exact (levelSmashCotensorAdjunction₂.hasLiftingProperty_iff Q.flip P).2
     (hi P.π (levelFibrations_cotensorBifunctor_pullbackObjObjπ hp P))
 
-/-- An unpointed simplicial-tensor pushout-product is a pointed `levelSmashBifunctor`
-pushout-product for `i` and the induced map `g₊`. -/
+/-- An unpointed simplicial-tensor pushout-product is a pointed {name}`levelSmashBifunctor`
+pushout-product for {lean}`i` and the induced map $`g_+`. -/
 private noncomputable def simplicialTensorPushoutObjObjToPointed
     {K L : SSet.{0}} {g : K ⟶ L} {A B : SymmetricSpectrum} {i : A ⟶ B}
     (Q : simplicialTensor.PushoutObjObj g i) :
@@ -381,16 +406,16 @@ lemma llp_levelFibrations_levelSmashRight_map (K : PointedSSet.{0})
   llp_levelFibrations_levelSmashBifunctor_pushoutObjObjι_of_llp hi
     (Functor.PushoutObjObj.ofIsInitialRight levelSmashBifunctor i (initial.to K) initialIsInitial)
 
-/-- Smashing a projectively cofibrant spectrum `X` with a based monomorphism gives a projective
-cofibration. -/
+/-- Smashing a projectively cofibrant spectrum {lean}`X` with a based monomorphism gives a
+projective cofibration. -/
 lemma projectiveCofibrations_levelSmash_map {X : SymmetricSpectrum}
     (hX : projectiveCofibrations (initial.to X)) {K L : PointedSSet.{0}} (j : K ⟶ L)
     [Mono j.right] : projectiveCofibrations ((levelSmash X).map j) :=
   projectiveCofibrations_levelSmashBifunctor_pushoutObjObjι hX
     (Functor.PushoutObjObj.ofIsInitialLeft levelSmashBifunctor (initial.to X) j initialIsInitial)
 
-/-- Smashing a projectively cofibrant spectrum `X` with an anodyne based map gives a map lifting
-against all level fibrations. -/
+/-- Smashing a projectively cofibrant spectrum {lean}`X` with an anodyne based map gives a map
+lifting against all level fibrations. -/
 lemma llp_levelFibrations_levelSmash_map_of_anodyne {X : SymmetricSpectrum}
     (hX : projectiveCofibrations (initial.to X)) {K L : PointedSSet.{0}} {j : K ⟶ L}
     (hj : SSet.anodyneExtensions j.right) :
@@ -400,8 +425,10 @@ lemma llp_levelFibrations_levelSmash_map_of_anodyne {X : SymmetricSpectrum}
 
 /-! ### Pullback-hom corners for mapping spaces -/
 
-/-- The unpointed mapping-space pullback-hom corner `Map(B, E) ⟶ Map(A, E) ×[Map(A, F)] Map(B, F)`
-of a projective cofibration `i : A ⟶ B` and a level fibration `p : E ⟶ F` is a Kan fibration. -/
+/-- The unpointed mapping-space pullback-hom corner
+$`\operatorname{Map}(B, E) \longrightarrow \operatorname{Map}(A, E) \times[\operatorname{Map}(A, F)] \operatorname{Map}(B, F)`
+of a projective cofibration $`i : A \longrightarrow B` and a level fibration
+$`p : E \longrightarrow F` is a Kan fibration. -/
 lemma fibration_simplicialMappingSpace_pullbackObjObjπ
     {A B E F : SymmetricSpectrum} {i : A ⟶ B} {p : E ⟶ F}
     (hi : projectiveCofibrations i) (hp : levelFibrations p)
@@ -462,7 +489,7 @@ lemma weakEquivalence_simplicialMappingSpace_pullbackObjObjπ_of_llp
     (rlp_monomorphisms_simplicialMappingSpace_pullbackObjObjπ_of_llp hi hp P)
 
 /-- Forgetting the basepoint sends a pointed mapping-space pullback-hom corner to an unpointed
-mapping-space pullback-hom corner with the same underlying comparison map `P.π.right`. -/
+mapping-space pullback-hom corner with the same underlying comparison map {lean}`P.π.right`. -/
 private noncomputable def mappingSpacePullbackObjObjForget
     {A B E F : SymmetricSpectrum} {i : A ⟶ B} {p : E ⟶ F}
     (P : mappingSpaceBifunctor.PullbackObjObj i p) :
@@ -528,31 +555,32 @@ lemma weakEquivalence_mappingSpaceBifunctor_pullbackObjObjπ_of_llp
 
 /-! ### Mapping spaces out of projectively cofibrant spectra and into Kan-level spectra -/
 
-/-- For a projectively cofibrant spectrum `X`, postcomposition on `Map(X, -)` sends level
-fibrations to Kan fibrations. -/
+/-- For a projectively cofibrant spectrum {lean}`X`, postcomposition on $`\operatorname{Map}(X, -)`
+sends level fibrations to Kan fibrations. -/
 lemma fibration_mappingSpace_map {X E F : SymmetricSpectrum}
     (hX : projectiveCofibrations (initial.to X)) {p : E ⟶ F} (hp : levelFibrations p) :
     Fibration ((mappingSpace X).map p).right :=
   fibration_mappingSpaceBifunctor_pullbackObjObjπ hX hp
     (Functor.PullbackObjObj.ofIsInitial mappingSpaceBifunctor (initial.to X) p initialIsInitial)
 
-/-- For a projectively cofibrant spectrum `X`, postcomposition on `Map(X, -)` sends level trivial
-fibrations to maps lifting against all monomorphisms of simplicial sets. -/
+/-- For a projectively cofibrant spectrum {lean}`X`, postcomposition on $`\operatorname{Map}(X, -)`
+sends level trivial fibrations to maps lifting against all monomorphisms of simplicial sets. -/
 lemma rlp_monomorphisms_mappingSpace_map {X E F : SymmetricSpectrum}
     (hX : projectiveCofibrations (initial.to X)) {p : E ⟶ F} (hp : levelTrivialFibrations p) :
     (monomorphisms SSet.{0}).rlp ((mappingSpace X).map p).right :=
   rlp_monomorphisms_mappingSpaceBifunctor_pullbackObjObjπ_of_levelTrivialFibrations hX hp
     (Functor.PullbackObjObj.ofIsInitial mappingSpaceBifunctor (initial.to X) p initialIsInitial)
 
-/-- For a projectively cofibrant spectrum `X`, postcomposition on `Map(X, -)` sends level trivial
-fibrations to weak equivalences of simplicial sets. -/
+/-- For a projectively cofibrant spectrum {lean}`X`, postcomposition on $`\operatorname{Map}(X, -)`
+sends level trivial fibrations to weak equivalences of simplicial sets. -/
 lemma weakEquivalence_mappingSpace_map {X E F : SymmetricSpectrum}
     (hX : projectiveCofibrations (initial.to X)) {p : E ⟶ F} (hp : levelTrivialFibrations p) :
     WeakEquivalence ((mappingSpace X).map p).right :=
   weakEquivalence_of_rlp_monomorphisms (rlp_monomorphisms_mappingSpace_map hX hp)
 
-/-- Whenever `X` is projectively cofibrant and every level of `E` is a Kan complex (in particular,
-whenever `E` is an Ω-spectrum), the mapping space `Map(X, E)` is a Kan complex. -/
+/-- Whenever {lean}`X` is projectively cofibrant and every level of {lean}`E` is a Kan complex (in
+particular, whenever {lean}`E` is an Ω-spectrum), the mapping space $`\operatorname{Map}(X, E)` is a
+Kan complex. -/
 lemma kanComplex_mappingSpace {X E : SymmetricSpectrum}
     (hX : projectiveCofibrations (initial.to X))
     [∀ n, SSet.KanComplex ((evaluation n).obj E).right] :
@@ -565,8 +593,9 @@ lemma kanComplex_mappingSpace {X E : SymmetricSpectrum}
   simpa only [simplicialMappingSpace_obj_obj] using (isFibrant_iff_of_isTerminal
     ((simplicialMappingSpace.obj (op X)).map (terminal.from E)) hT).2 inferInstance
 
-/-- Precomposition `Map(B, E) ⟶ Map(A, E)` along a projective cofibration `i : A ⟶ B` is a Kan
-fibration whenever every level of `E` is a Kan complex. -/
+/-- Precomposition $`\operatorname{Map}(B, E) \longrightarrow \operatorname{Map}(A, E)` along a
+projective cofibration $`i : A \longrightarrow B` is a Kan fibration whenever every level of
+{lean}`E` is a Kan complex. -/
 lemma fibration_mappingSpaceBifunctor_map_app {A B E : SymmetricSpectrum} {i : A ⟶ B}
     (hi : projectiveCofibrations i)
     [∀ n, SSet.KanComplex ((evaluation n).obj E).right] :
@@ -575,8 +604,9 @@ lemma fibration_mappingSpaceBifunctor_map_app {A B E : SymmetricSpectrum} {i : A
     (Functor.PullbackObjObj.ofIsTerminal mappingSpaceBifunctor i (terminal.from E)
       terminalIsTerminal)
 
-/-- Precomposition `Map(B, E) ⟶ Map(A, E)` along a map `i : A ⟶ B` lifting against level
-fibrations lifts against all monomorphisms whenever every level of `E` is a Kan complex. -/
+/-- Precomposition $`\operatorname{Map}(B, E) \longrightarrow \operatorname{Map}(A, E)` along a map
+$`i : A \longrightarrow B` lifting against level fibrations lifts against all monomorphisms whenever
+every level of {lean}`E` is a Kan complex. -/
 lemma rlp_monomorphisms_mappingSpaceBifunctor_map_app {A B E : SymmetricSpectrum} {i : A ⟶ B}
     (hi : levelFibrations.llp i)
     [∀ n, SSet.KanComplex ((evaluation n).obj E).right] :
@@ -586,9 +616,9 @@ lemma rlp_monomorphisms_mappingSpaceBifunctor_map_app {A B E : SymmetricSpectrum
     (Functor.PullbackObjObj.ofIsTerminal mappingSpaceBifunctor i (terminal.from E)
       terminalIsTerminal)
 
-/-- Precomposition `Map(B, E) ⟶ Map(A, E)` along a map `i : A ⟶ B` lifting against level
-fibrations is a weak equivalence of simplicial sets whenever every level of `E` is a Kan
-complex. -/
+/-- Precomposition $`\operatorname{Map}(B, E) \longrightarrow \operatorname{Map}(A, E)` along a map
+$`i : A \longrightarrow B` lifting against level fibrations is a weak equivalence of simplicial sets
+whenever every level of {lean}`E` is a Kan complex. -/
 lemma weakEquivalence_mappingSpaceBifunctor_map_app {A B E : SymmetricSpectrum} {i : A ⟶ B}
     (hi : levelFibrations.llp i)
     [∀ n, SSet.KanComplex ((evaluation n).obj E).right] :

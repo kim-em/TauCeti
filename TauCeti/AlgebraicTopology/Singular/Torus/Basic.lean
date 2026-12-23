@@ -9,32 +9,37 @@ public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Unit
 public import TauCeti.AlgebraicTopology.Singular.Kunneth.Basic
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import TauCeti.Topology.PiCurry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular homology of tori
 
-Over a nontrivial commutative ring `k`, the torus `Tⁿ = (S¹)ⁿ` has free homology with
-`rank H_m(Tⁿ; M) = (n choose m) · rank M` for a free coefficient module `M` of finite rank.
-Splitting off one circle at a time, `Tⁿ⁺¹ ≅ S¹ × Tⁿ`, and the homology of a product of spaces with
-free homology is free with ranks given by the Künneth formula
-(`TopCat.free_singularHomology_tensor`, `TopCat.finrank_singularHomology_tensor`), from the
-homology of the circle (`ModuleCat.finrank_singularHomology_sphere`) and of a point
-(`ModuleCat.finrank_singularHomology_of_contractibleSpace`).  In particular, with these freeness
-instances, `TopCat.isIso_singularHomologyKunneth_of_projective_homology` shows that the Künneth map
-`H(S¹) ⊗ H(Tⁿ) ⟶ H(S¹ × Tⁿ)` is an isomorphism for every `n`, as an iterated Künneth description
-of the homology of a torus requires.
+Over a nontrivial commutative ring $`k`, the torus $`T^n = (S^1)^n` has free homology with
+$`\operatorname{rank} H_m(T^n; M) = \binom{n}{m} \cdot \operatorname{rank} M` for a free coefficient
+module $`M` of finite rank. Splitting off one circle at a time, $`T^{n+1} \cong S^1 \times T^n`, and
+the homology of a product of spaces with free homology is free with ranks given by the Künneth
+formula ({name}`TopCat.free_singularHomology_tensor`,
+{name}`TopCat.finrank_singularHomology_tensor`), from the homology of the circle
+({name}`ModuleCat.finrank_singularHomology_sphere`) and of a point
+({name}`ModuleCat.finrank_singularHomology_of_contractibleSpace`). In particular, with these
+freeness instances, {name}`TopCat.isIso_singularHomologyKunneth_of_projective_homology` shows that
+the Künneth map $`H(S^1) \otimes H(T^n) \longrightarrow H(S^1 \times T^n)` is an isomorphism for
+every $`n`, as an iterated Künneth description of the homology of a torus requires.
 
-The torus is modelled as `ι → TopCat.sphere 1` for a finite index type `ι`, the circle being
-Mathlib's `TopCat.sphere 1`.
+The torus is modelled as {forward_lean}`ι → TopCat.sphere 1` for a finite index type $`\iota`, the
+circle being Mathlib's {lean}`TopCat.sphere 1`.
 
 ## Main results
 
-* `ModuleCat.free_singularHomology_torus` and `ModuleCat.finrank_singularHomology_torus`: the
-  homology of a torus is free, with `rank H_m(Tⁿ; M) = (n choose m) · rank M`.
+* {forward}`ModuleCat.free_singularHomology_torus` and
+  {forward}`ModuleCat.finrank_singularHomology_torus`: the homology of a torus is free, with
+  $`\operatorname{rank} H_m(T^n; M) = \binom{n}{m} \cdot \operatorname{rank} M`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.B, the Künneth formula.
 -/
 
@@ -48,8 +53,8 @@ universe w
 
 namespace TauCeti
 
-/-- The torus `S¹ × T^α` obtained by adding one circle factor to `T^α` is homeomorphic to
-`T^{Option α}`. -/
+/-- The torus $`S^1 \times T^{\alpha}` obtained by adding one circle factor to $`T^{\alpha}` is
+homeomorphic to $`T^{\operatorname{Option} \alpha}`. -/
 private def torusOptionIso (α : Type w) :
     TopCat.of (Option α → TopCat.sphere.{w} 1) ≅
       TopCat.sphere.{w} 1 ⊗ TopCat.of (α → TopCat.sphere.{w} 1) :=
@@ -71,8 +76,9 @@ section Torus
 variable {k : Type w} [CommRing k] (M : ModuleCat.{w} k)
   [Module.Free k M]
 
-/-- Splitting off one circle factor, the homology of `T^{Option α}` with coefficients in `M` is
-that of `S¹ × T^α` with coefficients in `k ⊗ M`. -/
+/-- Splitting off one circle factor, the homology of $`T^{\operatorname{Option} \alpha}` with
+coefficients in {lean}`M` is that of $`S^1 \times T^{\alpha}` with coefficients in $`k \otimes M`.
+-/
 private def singularHomologyTorusOptionLinearEquiv (α : Type w) (m : ℕ) :
     ((singularHomologyFunctor (ModuleCat.{w} k) m).obj M).obj
         (TopCat.of (Option α → TopCat.sphere.{w} 1)) ≃ₗ[k]
@@ -81,8 +87,8 @@ private def singularHomologyTorusOptionLinearEquiv (α : Type w) (m : ℕ) :
   (((singularHomologyFunctor (ModuleCat.{w} k) m).obj M).mapIso (torusOptionIso α) ≪≫
     ((singularHomologyFunctor (ModuleCat.{w} k) m).mapIso (λ_ M).symm).app _).toLinearEquiv
 
-/-- **The homology of a torus is free**: over any commutative ring, the singular homology of
-`Tⁿ = (S¹)ⁿ` with coefficients in a free module is free. -/
+/-- *The homology of a torus is free*: over any commutative ring, the singular homology of
+$`T^n = (S^1)^n` with coefficients in a free module is free. -/
 instance free_singularHomology_torus (ι : Type w) [Finite ι] (m : ℕ) :
     Module.Free k (((singularHomologyFunctor (ModuleCat.{w} k) m).obj M).obj
       (TopCat.of (ι → TopCat.sphere.{w} 1))) := by
@@ -102,8 +108,8 @@ instance free_singularHomology_torus (ι : Type w) [Finite ι] (m : ℕ) :
 
 variable [Module.Finite k M]
 
-/-- The induction behind `ModuleCat.finite_singularHomology_torus` and
-`ModuleCat.finrank_singularHomology_torus`, splitting off one circle at a time. The rank
+/-- The induction behind {forward}`ModuleCat.finite_singularHomology_torus` and
+{forward}`ModuleCat.finrank_singularHomology_torus`, splitting off one circle at a time. The rank
 computation reads the ranks of the circle and of a point, which need a nontrivial ring. -/
 private lemma finite_singularHomology_torus_aux [Nontrivial k] (ι : Type w) [Fintype ι] (m : ℕ) :
     Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) m).obj M).obj
@@ -168,9 +174,11 @@ instance finite_singularHomology_torus (m : ℕ) :
   · have := Fintype.ofFinite ι
     exact (finite_singularHomology_torus_aux M ι m).1
 
-/-- **The ranks of the homology of a torus**: over a nontrivial commutative ring, with coefficients
-in a free module `M` of finite rank, `rank H_m(Tⁿ; M) = (n choose m) · rank M`, where `Tⁿ` is the
-product of `n` circles. Nontriviality is needed: over the zero ring every module has rank one. -/
+/-- *The ranks of the homology of a torus*: over a nontrivial commutative ring, with coefficients in
+a free module {lean}`M` of finite rank,
+$`\operatorname{rank} H_m(T^n; M) = \binom{n}{m} \cdot \operatorname{rank} M`, where $`T^n` is the
+product of $`n` circles. Nontriviality is needed: over the zero ring every module has rank one.
+-/
 @[simp]
 theorem finrank_singularHomology_torus [Nontrivial k] (m : ℕ) :
     Module.finrank k (((singularHomologyFunctor (ModuleCat.{w} k) m).obj M).obj

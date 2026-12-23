@@ -8,47 +8,51 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.FundamentalGroupAction
 public import TauCeti.CategoryTheory.Action.Connected
 public import TauCeti.CategoryTheory.Galois.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected covering spaces are the categorically connected ones
 
-Let `X` be path connected, locally path connected and semilocally simply connected. Covering
-spaces of `X` carry two unrelated-looking notions of connectedness: the topological one, that the
-total space is a `ConnectedSpace`, and the categorical one,
-`CategoryTheory.PreGaloisCategory.IsConnected`, which asks that the cover is not an initial object
-of `TauCeti.CoveringSpace X` and has no nontrivial subobject there. This file proves that they
-agree.
+Let $`X` be path connected, locally path connected and semilocally simply connected. Covering spaces
+of $`X` carry two unrelated-looking notions of connectedness: the topological one, that the total
+space is a {name}`ConnectedSpace`, and the categorical one,
+{name}`CategoryTheory.PreGaloisCategory.IsConnected`, which asks that the cover is not an initial
+object of {forward_lean}`TauCeti.CoveringSpace X` and has no nontrivial subobject there. This file
+proves that they agree.
 
-The bridge is the classification of covers by `π₁(X, x₀)`-sets. Categorical connectedness is
-invariant under an equivalence of categories (`CategoryTheory.Functor.isConnected_obj_iff`), so it
-can be read off on the other side of `TauCeti.CoveringSpace.fiberActionEquivalence`, where it says
-exactly that the monodromy action on the fibre over `x₀` is transitive and nonempty
-(`TauCeti.isConnected_action_iff_isTransitiveAction`). That in turn is the condition already known
-to characterise connected covers: transitivity of monodromy is
-`TauCeti.ConnectedCoveringSpace.isTransitiveAction_fiberAction`, and conversely a cover with
+The bridge is the classification of covers by $`\pi_1(X, x_0)`-sets. Categorical connectedness is
+invariant under an equivalence of categories ({name}`CategoryTheory.Functor.isConnected_obj_iff`),
+so it can be read off on the other side of {name}`TauCeti.CoveringSpace.fiberActionEquivalence`,
+where it says exactly that the monodromy action on the fibre over $`x_0` is transitive and nonempty
+({name}`TauCeti.isConnected_action_iff_isTransitiveAction`). That in turn is the condition already
+known to characterise connected covers: transitivity of monodromy is
+{name}`TauCeti.ConnectedCoveringSpace.isTransitiveAction_fiberAction`, and conversely a cover with
 transitive monodromy has path-connected total space, because path lifting joins every point of the
-total space to a point of the fibre over `x₀` and monodromy joins any two points of that fibre.
-That converse needs no hypothesis on `X` beyond path connectedness, so the dictionary between
+total space to a point of the fibre over $`x_0` and monodromy joins any two points of that fibre.
+That converse needs no hypothesis on $`X` beyond path connectedness, so the dictionary between
 transitive monodromy and a connected total space is established before the classification is
 invoked; only the passage to the categorical statement uses the full standing hypotheses.
 
-The initial objects of `TauCeti.CoveringSpace X` play no special role here: they are the covers
-with empty total space over any base, which is
-`TauCeti.CoveringSpace.isInitial_iff_isEmpty` in the general covering-space API.
+The initial objects of {forward_lean}`TauCeti.CoveringSpace X` play no special role here: they are
+the covers with empty total space over any base, which is
+{name}`TauCeti.CoveringSpace.isInitial_iff_isEmpty` in the general covering-space API.
 
 ## Main declarations
 
-* `TauCeti.CoveringSpace.isTransitiveAction_fiberAction_iff_connectedSpace`: the monodromy action
-  on the fibre over `x₀` is transitive exactly when the total space is connected.
-* `TauCeti.CoveringSpace.isConnected_iff_connectedSpace`: **a covering space of `X` is a connected
-  object of `TauCeti.CoveringSpace X` exactly when its total space is a connected space.**
-* `TauCeti.ConnectedCoveringSpace.isConnected_forget_obj`: a connected covering space is a
-  connected object of `TauCeti.CoveringSpace X`.
+* {forward}`TauCeti.CoveringSpace.isTransitiveAction_fiberAction_iff_connectedSpace`: the monodromy
+  action on the fibre over $`x_0` is transitive exactly when the total space is connected.
+* {forward}`TauCeti.CoveringSpace.isConnected_iff_connectedSpace`: *a covering space of $`X` is a
+  connected object of {forward_lean}`TauCeti.CoveringSpace X` exactly when its total space is a
+  connected space.*
+* {forward}`TauCeti.ConnectedCoveringSpace.isConnected_forget_obj`: a connected covering space is a
+  connected object of {forward_lean}`TauCeti.CoveringSpace X`.
 
 ## References
 
-This is the connectedness dictionary for the classification of covers by `π₁(X, x₀)`-sets. It
-consumes that classification and Mathlib's `CategoryTheory.PreGaloisCategory.IsConnected`; no
+This is the connectedness dictionary for the classification of covers by $`\pi_1(X, x_0)`-sets. It
+consumes that classification and Mathlib's {name}`CategoryTheory.PreGaloisCategory.IsConnected`; no
 Mathlib proof is vendored.
 -/
 
@@ -63,11 +67,12 @@ namespace TauCeti.CoveringSpace
 
 variable {X : TopCat.{u}} (x₀ : X) [PathConnectedSpace X] [LocallyPathConnectedSpace X]
 
-/-- The monodromy action of `π₁(X, x₀)` on the fibre of a covering space over `x₀` is transitive
-exactly when the total space of that cover is connected.
+/-- The monodromy action of $`\pi_1(X, x_0)` on the fibre of a covering space over {lean}`x₀` is
+transitive exactly when the total space of that cover is connected.
 
-This is deliberately not `@[simp]`: `TauCeti.isTransitiveAction_iff` is already a simp lemma, so
-the left-hand side is not in simp normal form and `simpNF` rejects the attribute. -/
+This is deliberately not {attr}`@[simp]`: {name}`TauCeti.isTransitiveAction_iff` is already a simp
+lemma, so the left-hand side is not in simp normal form and the simpNF linter rejects the attribute.
+-/
 theorem isTransitiveAction_fiberAction_iff_connectedSpace (p : CoveringSpace X) :
     isTransitiveAction (FundamentalGroup X x₀) ((fiberActionFunctor x₀).obj p) ↔
       ConnectedSpace (p : TopCat) := by
@@ -100,8 +105,8 @@ theorem isTransitiveAction_fiberAction_iff_connectedSpace (p : CoveringSpace X) 
 
 variable [SemilocallySimplyConnectedSpace X]
 
-/-- **A covering space of `X` is a connected object of `TauCeti.CoveringSpace X` exactly when its
-total space is a connected space.** -/
+/-- *A covering space of {lean}`X` is a connected object of {lean}`TauCeti.CoveringSpace X` exactly
+when its total space is a connected space.* -/
 @[simp]
 theorem isConnected_iff_connectedSpace (p : CoveringSpace X) :
     PreGaloisCategory.IsConnected p ↔ ConnectedSpace (p : TopCat) := by
@@ -117,7 +122,7 @@ namespace TauCeti.ConnectedCoveringSpace
 variable {X : TopCat.{u}} [PathConnectedSpace X] [LocallyPathConnectedSpace X]
   [SemilocallySimplyConnectedSpace X]
 
-/-- A connected covering space is a connected object of `TauCeti.CoveringSpace X`. -/
+/-- A connected covering space is a connected object of {lean}`TauCeti.CoveringSpace X`. -/
 theorem isConnected_forget_obj (p : ConnectedCoveringSpace X) :
     PreGaloisCategory.IsConnected ((forget X).obj p) :=
   (CoveringSpace.isConnected_iff_connectedSpace ((forget X).obj p)).mpr p.prop_obj

@@ -21,16 +21,17 @@ A subcomplex $`S` of the singular simplicial set of a space $`X` is _affinely st
 simplices $`\sigma : \Delta^m \to X` with an affine map $`A : \Delta^k \to \Delta^m` of standard
 simplices is again a simplex of $`S`. Barycentric subdivision and its prism operator send a singular
 simplex $`\sigma` to a combination of simplices $`\sigma \circ A` with $`A` affine, so on an
-affinely stable subcomplex both operators restrict to the chains `(S : SSet).chainComplex R` of
-$`S`. This file builds the restricted operators and proves the prism formula there, so that
-subdivision is chain homotopic to the identity on the chains of $`S` and acts as the identity on
-their homology.
+affinely stable subcomplex both operators restrict to the chains
+$`\operatorname{chainComplex}(S, R)` of $`S`. This file builds the restricted operators and proves
+the prism formula there, so that subdivision is chain homotopic to the identity on the chains of
+$`S` and acts as the identity on their homology.
 
-The chains subordinate to a family of subsets (`TopCat.smallSingularSubcomplex`) form an affinely
-stable subcomplex, and so do the smooth singular simplices of a manifold
-(`TauCeti.smoothSingularSubcomplex`). Both are needed: the small-chain theorem replaces a chain by
-a fine subdivision of it, and the comparison of smooth with continuous singular chains needs the
-same operators on smooth chains.
+The chains subordinate to a family of subsets
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains")}`TopCat.smallSingularSubcomplex`)
+form an affinely stable subcomplex, and so do the smooth singular simplices of a manifold
+({name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Basic")}`TauCeti.smoothSingularSubcomplex`).
+Both are needed: the small-chain theorem replaces a chain by a fine subdivision of it, and the
+comparison of smooth with continuous singular chains needs the same operators on smooth chains.
 
 ## Main definitions and results
 
@@ -99,7 +100,8 @@ namespace AffineChain
 
 /-- Push an affine chain of $`\Delta^m` forward along a simplex {lean}`σ` of an affinely stable
 subcomplex {lean}`S`, with values in the chains of {lean}`S`: a vertex tuple $`v` is sent to the
-summand of the simplex `σ ∘ StdSimplex.continuousAffineMapMk v` of {lean}`S`. -/
+summand of the simplex {lean}`σ` composed with {name}`StdSimplex.continuousAffineMapMk` $`v` of
+{lean}`S`. -/
 def subcomplexChain {m : ℕ} (σ : (S : SSet) _⦋m⦌) (k : ℕ) :
     ((Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) →₀ ℤ) →ₗ[ℤ]
       (R ⟶ ((S : SSet).chainComplex R).X k) :=

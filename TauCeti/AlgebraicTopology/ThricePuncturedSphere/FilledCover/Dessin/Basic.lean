@@ -7,21 +7,26 @@ module
 
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.AnalyticBelyiPair.Invariants
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.TopBranchedCover.Dessin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dessin classification and invariant comparisons for analytic Belyi pairs
 
-Constructs the bijection `TauCeti.AnalyticBelyiPair.isoClassEquivConnectedRibbonGraph` between
-isomorphism classes of degree-`n` analytic Belyi pairs and connected dessins d'enfants on `n`
-edges, proves realization (`exists_iso_of_connectedRibbonGraph`,
-`nonempty_iso_iff_nonempty_ribbonGraph_iso`), and matches cycle data, automorphism order, and
-regularity, feeding `FilledCover.Dessin.Genus`.
+Constructs the bijection {forward}`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedRibbonGraph`
+between isomorphism classes of degree-$`n` analytic Belyi pairs and connected dessins d'enfants on
+$`n` edges, proves realization
+({forward (full := TauCeti.AnalyticBelyiPair.exists_iso_of_connectedRibbonGraph)}`exists_iso_of_connectedRibbonGraph`,
+{forward (full := TauCeti.AnalyticBelyiPair.nonempty_iso_iff_nonempty_ribbonGraph_iso)}`nonempty_iso_iff_nonempty_ribbonGraph_iso`),
+and matches cycle data, automorphism order, and regularity, feeding the downstream module
+FilledCover.Dessin.Genus.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, LMSST 79, Cambridge University Press, 2012, §4.2.
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, EMS 141, Springer,
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, EMS 141, Springer,
   2004, Chapters 1–2.
 -/
 
@@ -33,7 +38,7 @@ open ThricePuncturedSphere RiemannSurface BipartiteRibbonGraph
 
 universe u
 
-/-- **Analytic Belyi pairs are classified by dessins d'enfants (connected ribbon graphs).** -/
+/-- *Analytic Belyi pairs are classified by dessins d'enfants (connected ribbon graphs).* -/
 def isoClassEquivConnectedRibbonGraph (n : ℕ) :
     Quotient (isoSetoid.{0} n) ≃ Quotient (connectedIsoSetoid.{u} n) :=
   (isoClassEquivConnectedIsoClass n).trans (connectedIsoClassEquiv.{u} n).symm
@@ -46,7 +51,8 @@ theorem isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedRibbonGraph (n
   ext _
   exact (connectedIsoClassEquiv.{u} n).injective (by simp [isoClassEquivConnectedRibbonGraph])
 
-/-- Pointwise form of `isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedRibbonGraph`. -/
+/-- Pointwise form of {name}`isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedRibbonGraph`.
+-/
 @[simp] theorem equivConnectedRibbonGraph_toTopBranchedCoverIsoClass {n : ℕ}
     (P : Quotient (isoSetoid.{0} n)) :
     TopBranchedCover.IsoClass.equivConnectedRibbonGraph.{u} n (toTopBranchedCoverIsoClass n P) =
@@ -54,19 +60,20 @@ theorem isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedRibbonGraph (n
   simpa using Equiv.congr_fun
     (isoClassEquivTopBranchedCoverIsoClass_trans_equivConnectedRibbonGraph.{u} n) P
 
-/-- `connectedIsoClassEquiv` cancels `isoClassEquivConnectedRibbonGraph`. -/
+/-- {name}`connectedIsoClassEquiv` cancels {name}`isoClassEquivConnectedRibbonGraph`. -/
 theorem isoClassEquivConnectedRibbonGraph_trans_connectedIsoClassEquiv (n : ℕ) :
     (isoClassEquivConnectedRibbonGraph.{u} n).trans (connectedIsoClassEquiv.{u} n) =
       isoClassEquivConnectedIsoClass n := by ext _; simp [isoClassEquivConnectedRibbonGraph]
 
-/-- Pointwise form of `isoClassEquivConnectedRibbonGraph_trans_connectedIsoClassEquiv`. -/
+/-- Pointwise form of {name}`isoClassEquivConnectedRibbonGraph_trans_connectedIsoClassEquiv`. -/
 @[simp] theorem connectedIsoClassEquiv_isoClassEquivConnectedRibbonGraph {n : ℕ}
     (P : Quotient (isoSetoid.{0} n)) :
     connectedIsoClassEquiv.{u} n (isoClassEquivConnectedRibbonGraph.{u} n P) =
       isoClassEquivConnectedIsoClass n P :=
   Equiv.congr_fun (isoClassEquivConnectedRibbonGraph_trans_connectedIsoClassEquiv.{u} n) P
 
-/-- On `⟦P⟧`, `isoClassEquivConnectedRibbonGraph` gives the lifted ribbon graph of its monodromy. -/
+/-- On {lean}`⟦P⟧`, {name}`isoClassEquivConnectedRibbonGraph` gives the lifted ribbon graph of its
+monodromy. -/
 theorem isoClassEquivConnectedRibbonGraph_mk {n : ℕ}
     (P : {P : AnalyticBelyiPair.{0} // degree P.β = n}) (ν : P.val.restrict ⁻¹' {basePt} ≃ Fin n) :
     isoClassEquivConnectedRibbonGraph.{u} n ⟦P⟧ =
@@ -80,7 +87,7 @@ theorem isoClassEquivConnectedRibbonGraph_mk {n : ℕ}
   rw [isoClassEquivConnectedRibbonGraph, Equiv.trans_apply, isoClassEquivConnectedIsoClass_mk P ν,
     connectedIsoClassEquiv_symm_mk]
 
-/-- **Analytic realisation of every connected dessin**, unique up to isomorphism. -/
+/-- *Analytic realisation of every connected dessin*, unique up to isomorphism. -/
 theorem exists_iso_of_connectedRibbonGraph {n : ℕ} (Γ : BipartiteRibbonGraph.{u})
     (hcard : Fintype.card Γ.E = n) (hconn : Γ.IsConnected) :
     ∃ P : AnalyticBelyiPair.{0}, degree P.β = n ∧
@@ -103,7 +110,7 @@ theorem exists_iso_of_connectedRibbonGraph {n : ℕ} (Γ : BipartiteRibbonGraph.
         rw [isoClassEquivConnectedRibbonGraph_mk ⟨Q, hQ⟩ νQ, connectedIsoSetoid_mk_eq_mk_iff]
         exact ⟨(Q.isCoveringMap_restrict.monodromyTriple νQ).ribbonGraph.uliftIso.trans φ⟩
 
-/-- **Two analytic Belyi pairs are isomorphic if and only if their dessins are isomorphic.** -/
+/-- *Two analytic Belyi pairs are isomorphic if and only if their dessins are isomorphic.* -/
 theorem nonempty_iso_iff_nonempty_ribbonGraph_iso {P Q : AnalyticBelyiPair.{0}} {n m : ℕ}
     (ν : P.restrict ⁻¹' {basePt} ≃ Fin n) (ν' : Q.restrict ⁻¹' {basePt} ≃ Fin m) :
     Nonempty (P.Iso Q) ↔
@@ -122,17 +129,20 @@ theorem nonempty_iso_iff_nonempty_ribbonGraph_iso {P Q : AnalyticBelyiPair.{0}} 
 
 variable {n : ℕ} (P : Quotient (isoSetoid.{0} n))
 
-/-- `isoClassEquivConnectedRibbonGraph` matches ramification with `connectedCycleData`. -/
+/-- {name}`isoClassEquivConnectedRibbonGraph` matches ramification with {name}`connectedCycleData`.
+-/
 @[simp] theorem connectedCycleData_isoClassEquivConnectedRibbonGraph :
     connectedCycleData n (isoClassEquivConnectedRibbonGraph.{u} n P) =
       isoClassRamificationPartitions n P := by simp [← cycleData_connectedIsoClassEquiv]
 
-/-- `isoClassEquivConnectedRibbonGraph` matches `isoClassNatCardAut` with `connectedNatCardAut`. -/
+/-- {name}`isoClassEquivConnectedRibbonGraph` matches {name}`isoClassNatCardAut` with
+{name}`connectedNatCardAut`. -/
 @[simp] theorem connectedNatCardAut_isoClassEquivConnectedRibbonGraph :
     connectedNatCardAut n (isoClassEquivConnectedRibbonGraph.{u} n P) = isoClassNatCardAut n P := by
   simp [← automorphismOrder_connectedIsoClassEquiv]
 
-/-- `isoClassEquivConnectedRibbonGraph` matches `IsoClassIsRegular` with `ConnectedIsRegular`. -/
+/-- {name}`isoClassEquivConnectedRibbonGraph` matches {name}`IsoClassIsRegular` with
+{name}`ConnectedIsRegular`. -/
 @[simp] theorem connectedIsRegular_isoClassEquivConnectedRibbonGraph :
     ConnectedIsRegular n (isoClassEquivConnectedRibbonGraph.{u} n P) ↔ IsoClassIsRegular n P := by
   simp [← isRegular_connectedIsoClassEquiv]

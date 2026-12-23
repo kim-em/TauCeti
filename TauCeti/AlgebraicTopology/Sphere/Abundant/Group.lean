@@ -17,68 +17,77 @@ import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 import TauCeti.AlgebraicTopology.Singular.Reduced
 import TauCeti.Topology.MappingSpace.Sphere.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological groups abundant with two-spheres
 
-Let `G` be a compact oriented `n`-manifold which is a topological group, such as a compact
-connected Lie group. Maps of the sphere into `G` split off their value at the north pole: the
-homeomorphism `G × Map_*(S², G) ≃ₜ Map(S², G)`, `(g, f) ↦ g · f`
-(`TauCeti.mappingSpaceGroupHomeomorph`), lies over `G`, where `Map_*(S², G)` consists of the maps
-sending the north pole to `1`, a model of `Ω²G`. Barraud, Damian, Humilière and Oancea observe
-(their Example 6.30) that for every nonzero class `α` of the reduced homology of `Ω²G`, the image
-of the cross product `[G] × α` under this homeomorphism witnesses that `G` is abundant with
-2-spheres.
+Let $`G` be a compact oriented $`n`-manifold which is a topological group, such as a compact
+connected Lie group. Maps of the sphere into $`G` split off their value at the north pole: the
+homeomorphism $`G \times \operatorname{Map}_*(S^2, G) \simeq_{t} \operatorname{Map}(S^2, G)`,
+$`(g, f) \mapsto g \cdot f` ({name}`TauCeti.mappingSpaceGroupHomeomorph`), lies over $`G`, where
+$`\operatorname{Map}_*(S^2, G)` consists of the maps sending the north pole to $`1`, a model of
+$`\Omega^2G`. Barraud, Damian, Humilière and Oancea observe (their Example 6.30) that for every
+nonzero class $`\alpha` of the reduced homology of $`\Omega^2G`, the image of the cross product
+$`[G] \times \alpha` under this homeomorphism witnesses that $`G` is abundant with 2-spheres.
 
 This file proves this. For a class of positive degree
-(`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_ne_zero`), the cross product
-`[G] × α` lives over the fundamental class of `G` for the projection `G × Ω²G → G`
-(`HomologicalOrientation.livesOverFundamentalClass_singularHomologyCross_fundamentalClass_iff`),
-its coefficients `ℤ ⊗ ℤ` are identified with `ℤ`
-(`TauCeti.livesOverFundamentalClass_homologyMap_coefficient_iff`), and it is carried to
-`Map(S², G)` by a homeomorphism over `G`
-(`TauCeti.livesOverFundamentalClass_homologyMap_iff_of_comp_eq_id`). Its degree is `n + deg α`,
-above the dimension. This homeomorphism is the action map of `G` acting on itself, so the image of
-`[G] × α` is the class `TauCeti.BasedMap.actionClass` of that action.
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_ne_zero`), the cross product
+$`[G] \times \alpha` lives over the fundamental class of $`G` for the projection
+$`G \times \Omega^2G \to G`
+({name (full := TauCeti.HomologicalOrientation.livesOverFundamentalClass_singularHomologyCross_fundamentalClass_iff)}`HomologicalOrientation.livesOverFundamentalClass_singularHomologyCross_fundamentalClass_iff`),
+its coefficients $`\mathbb{Z} \otimes \mathbb{Z}` are identified with $`\mathbb{Z}`
+({name}`TauCeti.livesOverFundamentalClass_homologyMap_coefficient_iff`), and it is carried to
+$`\operatorname{Map}(S^2, G)` by a homeomorphism over $`G`
+({name}`TauCeti.livesOverFundamentalClass_homologyMap_iff_of_comp_eq_id`). Its degree is
+$`n + \deg \alpha`, above the dimension. This homeomorphism is the action map of $`G` acting on
+itself, so the image of $`[G] \times \alpha` is the class {name}`TauCeti.BasedMap.actionClass` of
+that action.
 
-In degree zero (`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_homologyMap_const_ne`)
-the reduced homology `H₀(Ω²G, pt)` is the quotient of `H₀(Ω²G)` by the multiples of the class of
-the base point `1`, so the hypothesis on `α` is that it is not fixed by the map `c_*` induced by
-the constant self-map `c` of `Map_*(S², G)` at the constant sphere `1`. The class `[G] × α` then has
-degree `n`, and the second condition of Definition 6.11 asks that its localization at the fibre
-over `b` is not that of a class of constant spheres. The self-map `f ↦ const (f(north))` of
-`Map(S², G)` lies over `G`, so it preserves localizations, and it fixes the constant spheres. If
-the localization of `[G] × α` came from the constant spheres, it would therefore agree with that
-of the image of `[G] × α`, which is `[G] × c_* α` because under `G × Map_*(S², G) ≃ₜ Map(S², G)`
-this self-map is the identity times `c`. Then `[G] × (α - c_* α)` would not live over the
-fundamental class, contradicting `α - c_* α ≠ 0`
-(`TauCeti.isAbundantWithTwoSpheres_of_livesOverFundamentalClass_sub`).
+In degree zero
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_homologyMap_const_ne`) the
+reduced homology $`H_0(\Omega^2G, pt)` is the quotient of $`H_0(\Omega^2G)` by the multiples of the
+class of the base point $`1`, so the hypothesis on $`\alpha` is that it is not fixed by the map
+$`c_*` induced by the constant self-map $`c` of $`\operatorname{Map}_*(S^2, G)` at the constant
+sphere $`1`. The class $`[G] \times \alpha` then has degree $`n`, and the second condition of
+Definition 6.11 asks that its localization at the fibre over $`b` is not that of a class of constant
+spheres. The self-map $`f \mapsto \operatorname{const}(f(\operatorname{north}))` of
+$`\operatorname{Map}(S^2, G)` lies over $`G`, so it preserves localizations, and it fixes the
+constant spheres. If the localization of $`[G] \times \alpha` came from the constant spheres, it
+would therefore agree with that of the image of $`[G] \times \alpha`, which is
+$`[G] \times c_* \alpha` because under
+$`G \times \operatorname{Map}_*(S^2, G) \simeq_{t} \operatorname{Map}(S^2, G)` this self-map is the
+identity times $`c`. Then $`[G] \times (\alpha - c_* \alpha)` would not live over the fundamental
+class, contradicting {forward_lean}`α - c_* α ≠ 0`
+({name}`TauCeti.isAbundantWithTwoSpheres_of_livesOverFundamentalClass_sub`).
 
-By Lemma 3.41 of the source (`TauCeti.isAspherical_iff_doubleLoopSpace_singularHomology`), a
+By Lemma 3.41 of the source ({name}`TauCeti.isAspherical_iff_doubleLoopSpace_singularHomology`), a
 path-connected space is aspherical exactly when its double loop space is path connected with
-vanishing positive-degree integral homology. So if `G` is path-connected and not aspherical, then
-either `π₂(G)` is nontrivial, in which case `Ω²G` is not path connected and the class of a point
-outside the path component of the constant sphere is a class of degree zero as above, or `Ω²G` has
-a nonzero class of positive degree. Either way `G` is abundant with 2-spheres
-(`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_not_isAspherical`). No hypothesis on
-`π₂(G)` is needed; for compact connected Lie groups `π₂` vanishes anyway, by a classical theorem
-of Cartan, but that theorem is not used.
+vanishing positive-degree integral homology. So if $`G` is path-connected and not aspherical, then
+either $`\pi_2(G)` is nontrivial, in which case $`\Omega^2G` is not path connected and the class of
+a point outside the path component of the constant sphere is a class of degree zero as above, or
+$`\Omega^2G` has a nonzero class of positive degree. Either way $`G` is abundant with 2-spheres
+({forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_not_isAspherical`). No
+hypothesis on $`\pi_2(G)` is needed; for compact connected Lie groups $`\pi_2` vanishes anyway, by a
+classical theorem of Cartan, but that theorem is not used.
 
-The unit quaternions `S³ = SU(2)` are simply connected, hence orientable, with `π₃(S³) ≅ ℤ`, so
-they are not aspherical and are abundant with 2-spheres
-(`TauCeti.isAbundantWithTwoSpheres_sphere_quaternion`).
+The unit quaternions $`S^3 = \operatorname{SU}(2)` are simply connected, hence orientable, with
+$`\pi_3(S^3) \cong \mathbb{Z}`, so they are not aspherical and are abundant with 2-spheres
+({forward}`TauCeti.isAbundantWithTwoSpheres_sphere_quaternion`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_ne_zero`: a nonzero class of
-  positive degree of `Ω²G` makes `G` abundant with 2-spheres.
-* `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_homologyMap_const_ne`: so does a
-  class of degree zero which is not a multiple of the class of the constant sphere `1` (the base
-  point).
-* `TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_not_isAspherical`: a
-  path-connected `G` which is not aspherical is abundant with 2-spheres.
-* `TauCeti.isAbundantWithTwoSpheres_sphere_quaternion`: the unit quaternions `S³` are abundant
-  with 2-spheres.
+* {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_ne_zero`: a nonzero class of
+  positive degree of $`\Omega^2G` makes $`G` abundant with 2-spheres.
+* {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_homologyMap_const_ne`: so
+  does a class of degree zero which is not a multiple of the class of the constant sphere $`1` (the
+  base point).
+* {forward}`TauCeti.HomologicalOrientation.isAbundantWithTwoSpheres_of_not_isAspherical`: a
+  path-connected $`G` which is not aspherical is abundant with 2-spheres.
+* {forward}`TauCeti.isAbundantWithTwoSpheres_sphere_quaternion`: the unit quaternions $`S^3` are
+  abundant with 2-spheres.
 
 ## References
 
@@ -102,9 +111,9 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensiona
   {G : Type} [TopologicalSpace G] [T2Space G] [CompactSpace G] [ChartedSpace V G] [Group G]
   [IsTopologicalGroup G] (o : HomologicalOrientation G V n) (hn : Module.finrank ℝ V = n)
 
-/-- The class `[G] × α` of `Map(S², G)`, the class `TauCeti.BasedMap.actionClass` of `G` acting on
-itself with `A = [G]`, lives over the fundamental class of `G`, for evaluation at the north pole,
-exactly when `α ≠ 0`. -/
+/-- The class $`[G] \times \alpha` of $`\operatorname{Map}(S^2, G)`, the class
+{name}`TauCeti.BasedMap.actionClass` of {lean}`G` acting on itself with $`A = [G]`, lives over the
+fundamental class of {lean}`G`, for evaluation at the north pole, exactly when $`\alpha \ne 0`. -/
 private theorem livesOverFundamentalClass_actionClass_iff (b : G) {k : ℕ}
     {α : ((TopCat.toSSet.obj (TopCat.of (BasedMap Sphere2 G Sphere2.north 1))).homology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) k : ModuleCat.{0} ℤ)} :
@@ -136,12 +145,14 @@ private theorem livesOverFundamentalClass_actionClass_iff (b : G) {k : ℕ}
       (o.livesOverFundamentalClass_singularHomologyCross_fundamentalClass_iff hn b rfl)
 
 include o hn in
-/-- **A topological group with a nonzero class of positive degree in its double loop space is
-abundant with 2-spheres** (Barraud–Damian–Humilière–Oancea, Example 6.30). Let `G` be a compact
-oriented `n`-manifold which is a topological group, and let `α` be a nonzero class of positive
-degree `k` of the based mapping space `Map_*(S², G)` of maps sending the north pole to `1`, a
-model of `Ω²G`. Then the image of `[G] × α` under `G × Map_*(S², G) ≃ₜ Map(S², G)` lives over the
-fundamental class of `G` at every point `b`, so `G` is abundant with 2-spheres at `b`. -/
+/-- *A topological group with a nonzero class of positive degree in its double loop space is
+abundant with 2-spheres* (Barraud–Damian–Humilière–Oancea, Example 6.30). Let {lean}`G` be a compact
+oriented {lean}`n`-manifold which is a topological group, and let {lean}`α` be a nonzero class of
+positive degree {lean}`k` of the based mapping space $`\operatorname{Map}_*(S^2, G)` of maps sending
+the north pole to $`1`, a model of $`\Omega^2G`. Then the image of $`[G] \times \alpha` under
+$`G \times \operatorname{Map}_*(S^2, G) \simeq_{t} \operatorname{Map}(S^2, G)` lives over the
+fundamental class of {lean}`G` at every point {lean}`b`, so {lean}`G` is abundant with 2-spheres at
+{lean}`b`. -/
 theorem isAbundantWithTwoSpheres_of_ne_zero (b : G) {k : ℕ} (hk : 0 < k)
     {α : ((TopCat.toSSet.obj (TopCat.of (BasedMap Sphere2 G Sphere2.north 1))).homology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) k : ModuleCat.{0} ℤ)} (hα : α ≠ 0) :
@@ -150,16 +161,17 @@ theorem isAbundantWithTwoSpheres_of_ne_zero (b : G) {k : ℕ} (hk : 0 < k)
     (by omega)
 
 include o hn in
-/-- **A topological group with a class of degree zero in its double loop space that is not a
-multiple of the class of the base point is abundant with 2-spheres**
-(Barraud–Damian–Humilière–Oancea, Example 6.30). Let `G` be a compact oriented `n`-manifold which
-is a topological group, and let `α ∈ H₀(Map_*(S², G); ℤ)` be a class of the based mapping space of
-maps sending the north pole to `1`, a model of `Ω²G`, which is not fixed by the map `c_*` induced
-by the constant self-map at the constant sphere `1`; equivalently, `α` is not a multiple of the
-class of the constant sphere `1` (the base point), that is, it is nonzero in `H₀(Ω²G, pt)`. Then
-the image of `[G] × α` under `G × Map_*(S², G) ≃ₜ Map(S², G)` lives over the fundamental class of
-`G` at every point `b` and its localization is not that of a class of constant spheres, so `G` is
-abundant with 2-spheres at `b`. -/
+/-- *A topological group with a class of degree zero in its double loop space that is not a multiple
+of the class of the base point is abundant with 2-spheres* (Barraud–Damian–Humilière–Oancea, Example
+6.30). Let {lean}`G` be a compact oriented {lean}`n`-manifold which is a topological group, and let
+$`\alpha \in H_0(\operatorname{Map}_*(S^2, G); \mathbb{Z})` be a class of the based mapping space of
+maps sending the north pole to $`1`, a model of $`\Omega^2G`, which is not fixed by the map $`c_*`
+induced by the constant self-map at the constant sphere $`1`; equivalently, {lean}`α` is not a
+multiple of the class of the constant sphere $`1` (the base point), that is, it is nonzero in
+$`H_0(\Omega^2G, pt)`. Then the image of $`[G] \times \alpha` under
+$`G \times \operatorname{Map}_*(S^2, G) \simeq_{t} \operatorname{Map}(S^2, G)` lives over the
+fundamental class of {lean}`G` at every point {lean}`b` and its localization is not that of a class
+of constant spheres, so {lean}`G` is abundant with 2-spheres at {lean}`b`. -/
 theorem isAbundantWithTwoSpheres_of_homologyMap_const_ne (b : G)
     {α : ((TopCat.toSSet.obj (TopCat.of (BasedMap Sphere2 G Sphere2.north 1))).homology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 0 : ModuleCat.{0} ℤ)}
@@ -175,10 +187,10 @@ theorem isAbundantWithTwoSpheres_of_homologyMap_const_ne (b : G)
   rwa [map_sub, ← BasedMap.homologyMap_const'_comp_mappingSpaceEval_actionClass] at h
 
 include o hn in
-/-- **A non-aspherical topological group is abundant with 2-spheres**
-(Barraud–Damian–Humilière–Oancea, Example 6.30). Let `G` be a path-connected compact oriented
-`n`-manifold which is a topological group, for instance a compact connected Lie group. If `G` is
-not aspherical, then `G` is abundant with 2-spheres at every point. -/
+/-- *A non-aspherical topological group is abundant with 2-spheres*
+(Barraud–Damian–Humilière–Oancea, Example 6.30). Let {lean}`G` be a path-connected compact oriented
+{lean}`n`-manifold which is a topological group, for instance a compact connected Lie group. If
+{lean}`G` is not aspherical, then {lean}`G` is abundant with 2-spheres at every point. -/
 theorem isAbundantWithTwoSpheres_of_not_isAspherical [PathConnectedSpace G] (b : G)
     (hG : ¬IsAspherical G 1) : IsAbundantWithTwoSpheres G n b := by
   let R := ModuleCat.of ℤ (ULift.{0} ℤ)
@@ -212,9 +224,9 @@ theorem isAbundantWithTwoSpheres_of_not_isAspherical [PathConnectedSpace G] (b :
 
 end HomologicalOrientation
 
-/-- **The unit quaternions are abundant with 2-spheres.** The sphere `S³ ⊆ ℍ`, the group `SU(2)`,
-is a compact simply connected `3`-manifold and a topological group with `π₃(S³) ≠ 0`, so it is
-not aspherical and is abundant with 2-spheres at every point. -/
+/-- *The unit quaternions are abundant with 2-spheres.* The sphere $`S^3 \subseteq \mathbb{H}`, the
+group $`\operatorname{SU}(2)`, is a compact simply connected $`3`-manifold and a topological group
+with $`\pi_3(S^3) \ne 0`, so it is not aspherical and is abundant with 2-spheres at every point. -/
 theorem isAbundantWithTwoSpheres_sphere_quaternion (b : sphere (0 : ℍ) 1) :
     IsAbundantWithTwoSpheres (sphere (0 : ℍ) 1) 3 b := by
   have : Fact (finrank ℝ ℍ = 3 + 1) := ⟨Quaternion.finrank_eq_four⟩

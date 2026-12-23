@@ -9,26 +9,30 @@ public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Pullba
 public import TauCeti.AlgebraicTopology.Singular.Twisted.GroupHomology
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.EquivariantMap
 
+set_option doc.verso true
+
 /-!
 # Change of groups in twisted homology of quotient covers
 
-An equivariant map `f : E ⟶ F` along a group homomorphism `φ : G →* H`, lying over
-`b : B ⟶ C`, and a compatible coefficient map `ξ : A ⟶ Rep.res φ D` induce a map on
-twisted chains of the bases. It sends the class of `a ⊗ e` in the summand of a simplex `σ`
-to the class of `ξ a ⊗ f e` in the summand of `b ∘ σ`.
+An equivariant map $`f : E \longrightarrow F` along a group homomorphism $`\varphi : G \to H`, lying
+over $`b : B \longrightarrow C`, and a compatible coefficient map
+$`\xi : A \longrightarrow \operatorname{res}_{\varphi}(D)` induce a map on twisted chains of the
+bases. It sends the class of $`a \otimes e` in the summand of a simplex $`\sigma` to the class of
+$`\xi a \otimes f e` in the summand of $`b \circ \sigma`.
 
 The identification of twisted chains with tensor coinvariants of chains of the total spaces
 commutes with this map. If the total spaces are contractible, the existing identification with
-Mathlib's group homology therefore carries the geometric map to `groupHomology.map φ ξ`.
-No injectivity or surjectivity assumption on `φ` is needed.
+Mathlib's group homology therefore carries the geometric map
+to {name}`groupHomology.map` applied to $`\varphi` and $`\xi`.
+No injectivity or surjectivity assumption on $`\varphi` is needed.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections II.4 and III.8.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections II.4 and III.8.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H.
 
-The algebraic comparison is `MonoidHom.groupHomologyIso_inv_naturality`; the geometric
-comparison is `IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`.
+The algebraic comparison is {name}`MonoidHom.groupHomologyIso_inv_naturality`; the geometric
+comparison is {name}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`.
 -/
 
 public section
@@ -57,15 +61,15 @@ def associatedTwistedChainMap :
   twistedChainComplexCoefficientMap (hG.associatedLocalSystemMapOver k hH f hf b hb ξ) ≫
     twistedChainComplexMap b (hH.associatedLocalSystem k D)
 
-/-- The induced twisted chain map is coefficient change followed by pushforward along `b`. -/
+/-- The induced twisted chain map is coefficient change followed by pushforward along {lean}`b`. -/
 theorem associatedTwistedChainMap_def :
     hG.associatedTwistedChainMap hH k f hf b hb ξ =
       twistedChainComplexCoefficientMap (hG.associatedLocalSystemMapOver k hH f hf b hb ξ) ≫
         twistedChainComplexMap b (hH.associatedLocalSystem k D) :=
   (rfl)
 
-/-- A summand of the twisted chain map sends `⟦a ⊗ e⟧` to `⟦ξ a ⊗ f e⟧` over the image
-simplex. -/
+/-- A summand of the twisted chain map sends $`[a \otimes e]` to $`[\xi(a) \otimes f(e)]` over the
+image simplex. -/
 @[simp↓]
 theorem associatedTwistedChainMap_f_ι_mk_single (n : ℕ) (σ : (TopCat.toSSet.obj B) _⦋n⦌)
     (a : A) (e : p ⁻¹' {(initialVertex σ).as}) (r : k) :
@@ -190,9 +194,10 @@ theorem twistedHomologyIsoGroupHomology_inv_naturality_over
     hG.twistedHomologyIsoGroupHomology_hom_naturality_over hH k f hf b hb ξ n,
     Iso.inv_hom_id_assoc]
 
-/-- Pushing twisted homology forward along `b : B ⟶ C` from the pulled-back associated local
-system `b^* L_D` corresponds, via `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, to
-the change-of-group map `groupHomology.map φ (𝟙 (Rep.res φ D))` in group homology. -/
+/-- Pushing twisted homology forward along $`b : B \longrightarrow C` from the pulled-back
+associated local system $`b^* L_D` corresponds, via
+{name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, to the change-of-group map
+{lean}`groupHomology.map φ (𝟙 (Rep.res φ D))` in group homology. -/
 @[reassoc]
 theorem twistedHomologyIsoGroupHomology_hom_pullback
     [ContractibleSpace E] [ContractibleSpace F] (D : Rep.{u} k H) (n : ℕ) :

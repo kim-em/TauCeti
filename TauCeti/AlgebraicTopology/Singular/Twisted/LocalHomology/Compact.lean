@@ -14,55 +14,59 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.CompactSupport.Basic
 public import TauCeti.Topology.OpenPartialHomeomorph.Ball
 import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.Restriction
 import TauCeti.Geometry.Manifold.ModelTransport.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology of a compact subset of a manifold with local coefficients
 
-Let `M` be a Hausdorff space modelled on a real normed space `E` of finite dimension `n`, that is,
-a topological `n`-manifold without boundary, and let `L` be a local coefficient system of modules
-on `M`, which need not be constant. This file proves:
+Let $`M` be a Hausdorff space modelled on a real normed space $`E` of finite dimension $`n`, that
+is, a topological $`n`-manifold without boundary, and let $`L` be a local coefficient system of
+modules on $`M`, which need not be constant. This file proves:
 
-* for a compact set `A ⊆ M`, the local homology `Hₖ(M, M ∖ A; L)` with coefficients in `L`
-  vanishes for `k > n`
-  (`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact`), the
-  vanishing half of Hatcher's Lemma 3.27 with twisted coefficients;
-* the homology `Hₖ(M; L)` vanishes for `k > n`, with no compactness assumption on `M`
-  (`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_of_lt`), Hatcher's Proposition 3.29
-  above the dimension with twisted coefficients.
+* for a compact set $`A \subseteq M`, the local homology $`H_k(M, M \setminus A; L)` with
+  coefficients in $`L` vanishes for $`k > n`
+  ({forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact`),
+  the vanishing half of Hatcher's Lemma 3.27 with twisted coefficients;
+* the homology $`H_k(M; L)` vanishes for $`k > n`, with no compactness assumption on $`M`
+  ({forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_of_lt`), Hatcher's Proposition
+  3.29 above the dimension with twisted coefficients.
 
-For constant module coefficients these are `TauCeti.isZero_localHomology_of_isCompact` and
-`TauCeti.isZero_singularHomology_of_lt`. The twisted forms are needed for the orientation local
-system of a manifold that need not be orientable: the induction along the relative
-Mayer–Vietoris sequence that constructs and characterizes classes in `Hₙ(M, M ∖ A; L)` uses the
-vanishing of `Hₙ₊₁` along compact sets. As for constant coefficients, the coefficient modules lie
-in the universe of `M`.
+For constant module coefficients these are {name}`TauCeti.isZero_localHomology_of_isCompact` and
+{name}`TauCeti.isZero_singularHomology_of_lt`. The twisted forms are needed for the orientation
+local system of a manifold that need not be orientable: the induction along the relative
+Mayer–Vietoris sequence that constructs and characterizes classes in $`H_n(M, M \setminus A; L)`
+uses the vanishing of $`H_{n+1}` along compact sets. As for constant coefficients, the coefficient
+modules lie in the universe of $`M`.
 
 ## The proofs
 
 Vanishing above a degree along compact sets is a local property
-(`LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact_of_forall_mem_nhds`),
-so it suffices to treat compact sets `B` inside a chart ball `U` about a point `x`, a ball in the
-chart at `x` contained in the target of the chart. Straight lines to the centre contract every map
-into `U`, so the restriction of `L` to `U` is the constant system with fibre `L_x`
-(`TauCeti.LocalCoefficientSystem.pullbackIsoConstantOfHomotopy`,
-`OpenPartialHomeomorph.chartBallHomotopy`). Relative homology modulo the complement of `B` only sees
-the coefficients near `B` (`TopPair.twistedHomologyComplIsoOfRestrictIso`), so
-`Hₖ(M, M ∖ B; L) ≅ Hₖ(M, M ∖ B; L_x)`, which is local homology with constant coefficients and
-vanishes above the dimension. The constant-coefficient lemma asks for a model space in the
-universe of `M`, so the charts are first transported to `ULift (Fin n) → ℝ`
-(`ChartedSpace.ofFinrankEq`); the model space `E` itself may lie in any universe.
+({name (full := TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact_of_forall_mem_nhds)}`LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact_of_forall_mem_nhds`),
+so it suffices to treat compact sets $`B` inside a chart ball $`U` about a point $`x`, a ball in the
+chart at $`x` contained in the target of the chart. Straight lines to the centre contract every map
+into $`U`, so the restriction of $`L` to $`U` is the constant system with fibre $`L_x`
+({name}`TauCeti.LocalCoefficientSystem.pullbackIsoConstantOfHomotopy`,
+{name}`OpenPartialHomeomorph.chartBallHomotopy`). Relative homology modulo the complement of $`B`
+only sees the coefficients near $`B` ({name}`TopPair.twistedHomologyComplIsoOfRestrictIso`), so
+$`H_k(M, M \setminus B; L) \cong H_k(M, M \setminus B; L_x)`, which is local homology with constant
+coefficients and vanishes above the dimension. The constant-coefficient lemma asks for a model space
+in the universe of $`M`, so the charts are first transported to {forward_lean}`ULift (Fin n) → ℝ`
+({name}`ChartedSpace.ofFinrankEq`); the model space $`E` itself may lie in any universe.
 
-Every class of `Hₖ(M; L)` comes from an open set `V` with compact closure, by compactness of the
+Every class of $`H_k(M; L)` comes from an open set $`V` with compact closure, by compactness of the
 supports of singular chains
-(`TauCeti.LocalCoefficientSystem.exists_twistedHomologyMap_subtypeVal_eq`).
-With `W = M ∖ closure V`, the long exact sequence of the triple `(M, V ∪ W, W)` and the vanishing
-along the compact sets `M ∖ (V ∪ W)` and `M ∖ W = closure V` give `Hₖ(V ∪ W, W; L) = 0` for
-`k > n`. As `V` and `W` are disjoint and open, the Mayer–Vietoris sequence of the pairs `(V, ∅)`
-and `(W, W)` embeds `Hₖ(V; L)` into this group, so it vanishes as well.
+({name}`TauCeti.LocalCoefficientSystem.exists_twistedHomologyMap_subtypeVal_eq`). With
+$`W = M \setminus \operatorname{closure}(V)`, the long exact sequence of the triple
+$`(M, V \cup W, W)` and the vanishing along the compact sets $`M \setminus (V \cup W)` and
+$`M \setminus W = \operatorname{closure}(V)` give $`H_k(V \cup W, W; L) = 0` for $`k > n`. As $`V`
+and $`W` are disjoint and open, the Mayer–Vietoris sequence of the pairs $`(V, \emptyset)` and
+$`(W, W)` embeds $`H_k(V; L)` into this group, so it vanishes as well.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Lemma 3.27 and Proposition 3.29 with their
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Lemma 3.27 and Proposition 3.29 with their
   proofs, and Section 3.H (local coefficients, where these are extended to twisted coefficients).
 -/
 
@@ -80,13 +84,14 @@ variable {M : Type u} [TopologicalSpace M] [T2Space M] {R : Type u} [Ring R]
   (L : LocalCoefficientSystem.{u, u, u} R (TopCat.of M)) {n : ℕ}
 
 omit [T2Space M] in
-/-- **Local homology with local coefficients along a subset of a chart ball.** Let
-`U = chartBall φ x ε` be a chart ball about `x`, for an open partial homeomorphism `φ` of `M` into
-`E` whose source contains `x` and whose target contains the ball of radius `ε` about `φ x`. For
-`B ⊆ M` with closure in `U`, `Hₖ(M, M ∖ B; L)` is local homology with constant coefficients in the
-fibre `L_x` of `L` over `x`: straight lines to the centre identify `L` on `U` with the constant
-system at `L_x`, and relative homology modulo the complement of `B` only sees the coefficients
-near `B`. -/
+/-- *Local homology with local coefficients along a subset of a chart ball.* Let
+$`U = \operatorname{chartBall}(\varphi, x, \varepsilon)` be a chart ball about {lean}`x`, for an
+open partial homeomorphism {lean}`φ` of {lean}`M` into {lean}`E` whose source contains {lean}`x` and
+whose target contains the ball of radius {lean}`ε` about {lean}`φ x`. For $`B \subseteq M` with
+closure in $`U`, $`H_k(M, M \setminus B; L)` is local homology with constant coefficients in the
+fibre $`L_x` of {lean}`L` over {lean}`x`: straight lines to the centre identify {lean}`L` on $`U`
+with the constant system at $`L_x`, and relative homology modulo the complement of {lean}`B` only
+sees the coefficients near {lean}`B`. -/
 def twistedLocalHomologyIsoOfSubsetChartBall {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (φ : OpenPartialHomeomorph M E) {x : M} (hx : x ∈ φ.source) {ε : ℝ}
     (hε : ball (φ x) ε ⊆ φ.target) {B : Set M} (hBc : closure B ⊆ φ.chartBall x ε) (k : ℕ) :
@@ -98,12 +103,13 @@ def twistedLocalHomologyIsoOfSubsetChartBall {E : Type*} [NormedAddCommGroup E]
     (TopPair.ofSubset (Bᶜ : Set (TopCat.of M))).twistedHomologyConstantIso _ k
 
 omit [T2Space M] in
-/-- **The chart-ball identification commutes with restriction.** For `S ⊆ T` with the closure of
-`T` in the chart ball `chartBall φ x ε`, the identifications of `Hₖ(M, M ∖ T; L)` and
-`Hₖ(M, M ∖ S; L)` with local homology with coefficients in the fibre `L_x`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfSubsetChartBall`) carry the restriction
-from `T` to `S` with coefficients in `L` to the restriction with constant coefficients
-(`TauCeti.localHomologyRestriction`). -/
+/-- *The chart-ball identification commutes with restriction.* For $`S \subseteq T` with the closure
+of {lean}`T` in the chart ball $`\operatorname{chartBall}(\varphi, x, \varepsilon)`, the
+identifications of $`H_k(M, M \setminus T; L)` and $`H_k(M, M \setminus S; L)` with local homology
+with coefficients in the fibre $`L_x`
+({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfSubsetChartBall`) carry the
+restriction from {lean}`T` to {lean}`S` with coefficients in {lean}`L` to the restriction with
+constant coefficients ({name}`TauCeti.localHomologyRestriction`). -/
 @[reassoc]
 lemma twistedHomologyComplRestriction_comp_twistedLocalHomologyIsoOfSubsetChartBall_hom
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (φ : OpenPartialHomeomorph M E) {x : M}
@@ -127,11 +133,12 @@ section SameUniverse
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ChartedSpace E M]
 
-/-- **Local homology with local coefficients along a compact subset of a chart ball.** Let
-`U = chartBall φ x ε` be a chart ball about `x`, for an open partial homeomorphism `φ` of `M` into
-`E` whose source contains `x` and whose target contains the ball of radius `ε` about `φ x`. Then
-for every compact `B ⊆ U`, `Hₖ(M, M ∖ B; L)` is local homology with constant coefficients in the
-fibre `L_x` of `L` over `x`, hence vanishes for `k > n`. -/
+/-- *Local homology with local coefficients along a compact subset of a chart ball.* Let
+$`U = \operatorname{chartBall}(\varphi, x, \varepsilon)` be a chart ball about {lean}`x`, for an
+open partial homeomorphism {lean}`φ` of {lean}`M` into {lean}`E` whose source contains {lean}`x` and
+whose target contains the ball of radius {lean}`ε` about {lean}`φ x`. Then for every compact
+$`B \subseteq U`, $`H_k(M, M \setminus B; L)` is local homology with constant coefficients in the
+fibre $`L_x` of {lean}`L` over {lean}`x`, hence vanishes for $`k > n`. -/
 private lemma isZero_twistedHomology_ofSubset_compl_of_subset_chartBall
     (hn : finrank ℝ E = n) (φ : OpenPartialHomeomorph M E) {x : M} (hx : x ∈ φ.source) {ε : ℝ}
     (hε : ball (φ x) ε ⊆ φ.target) {B : Set M} (hB : IsCompact B) (hBU : B ⊆ φ.chartBall x ε)
@@ -146,10 +153,11 @@ end SameUniverse
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ChartedSpace E M]
 
-/-- **Local homology with local coefficients of a compact set vanishes above the dimension.** Let
-`M` be a Hausdorff space modelled on a real normed space of finite dimension `n`, and `L` a local
-coefficient system of modules on `M`. For every compact `A ⊆ M`, `Hₖ(M, M ∖ A; L) = 0` for
-`k > n`. This is the vanishing half of Hatcher's Lemma 3.27 with twisted coefficients. -/
+/-- *Local homology with local coefficients of a compact set vanishes above the dimension.* Let
+{lean}`M` be a Hausdorff space modelled on a real normed space of finite dimension {lean}`n`, and
+{lean}`L` a local coefficient system of modules on {lean}`M`. For every compact $`A \subseteq M`,
+$`H_k(M, M \setminus A; L) = 0` for $`k > n`. This is the vanishing half of Hatcher's Lemma 3.27
+with twisted coefficients. -/
 theorem isZero_twistedHomology_ofSubset_compl_of_isCompact (hn : finrank ℝ E = n) {A : Set M}
     (hA : IsCompact A) {k : ℕ} (hk : n < k) :
     IsZero ((TopPair.ofSubset (Aᶜ : Set (TopCat.of M))).twistedHomology L k) := by
@@ -164,8 +172,8 @@ theorem isZero_twistedHomology_ofSubset_compl_of_isCompact (hn : finrank ℝ E =
     fun B hBU hB k hk ↦ isZero_twistedHomology_ofSubset_compl_of_subset_chartBall L
       (E := F) (by simp [F]) _ (mem_chart_source F x) hε hB hBU hk⟩
 
-/-- **Homology with local coefficients of an open set with compact closure vanishes above the
-dimension.** For `V ⊆ M` open with compact closure, `Hₖ(V; L) = 0` for `k > n`. -/
+/-- *Homology with local coefficients of an open set with compact closure vanishes above the
+dimension.* For $`V \subseteq M` open with compact closure, $`H_k(V; L) = 0` for $`k > n`. -/
 private lemma isZero_twistedHomology_of_isOpen_of_isCompact_closure (hn : finrank ℝ E = n)
     {V : Set (TopCat.of M)} (hV : IsOpen V) (hVc : IsCompact (closure V)) {k : ℕ}
     (hk : n < k) :
@@ -223,10 +231,11 @@ private lemma isZero_twistedHomology_of_isOpen_of_isCompact_closure (hn : finran
   exact hV'.of_iso (@asIso _ _ _ _ _ (TopPair.isIso_twistedHomologyπ_of_isEmpty.{u, u, u}
     (TopPair.ofInclusion (empty_subset V)) LV k))
 
-/-- **Homology with local coefficients of a manifold vanishes above the dimension.** For a
-Hausdorff space `M` modelled on a real normed space of finite dimension `n` and a local
-coefficient system `L` of modules on `M`, `Hₖ(M; L) = 0` for `k > n`, without any compactness
-assumption. This is the twisted form of Hatcher's Proposition 3.29 above the dimension. -/
+/-- *Homology with local coefficients of a manifold vanishes above the dimension.* For a Hausdorff
+space {lean}`M` modelled on a real normed space of finite dimension {lean}`n` and a local
+coefficient system {lean}`L` of modules on {lean}`M`, $`H_k(M; L) = 0` for $`k > n`, without any
+compactness assumption. This is the twisted form of Hatcher's Proposition 3.29 above the dimension.
+-/
 theorem isZero_twistedHomology_of_lt (hn : finrank ℝ E = n) {k : ℕ} (hk : n < k) :
     IsZero (L.twistedHomology k) := by
   have := ChartedSpace.locallyCompactSpace E M

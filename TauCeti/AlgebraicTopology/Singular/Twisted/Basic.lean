@@ -11,53 +11,63 @@ public import TauCeti.AlgebraicTopology.LocalCoefficient
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Transport
 import TauCeti.CategoryTheory.Limits.Shapes.Products
 import TauCeti.Topology.Category.TopCat.Subspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular chains with local coefficients
 
-A local coefficient system `L` on a space `X` is a functor from its fundamental groupoid to
+A local coefficient system $`L` on a space $`X` is a functor from its fundamental groupoid to
 modules, so it assigns a module to every point and a transport isomorphism to every path class.
-Twisting the singular chain complex by `L` replaces the free module on the singular `n`-simplices
-by the coproduct, over singular `n`-simplices `σ`, of the fibre of `L` at the initial vertex of
-`σ`.  Reindexing a simplex moves its initial vertex inside the simplex, so the structure maps of
-the resulting simplicial module also transport the coefficients along the image of a path joining
-the old initial vertex to the new one.
+Twisting the singular chain complex by $`L` replaces the free module on the singular $`n`-simplices
+by the coproduct, over singular $`n`-simplices $`\sigma`, of the fibre of $`L` at the initial vertex
+of $`\sigma`. Reindexing a simplex moves its initial vertex inside the simplex, so the structure
+maps of the resulting simplicial module also transport the coefficients along the image of a path
+joining the old initial vertex to the new one.
 
 The topological simplex is simply connected, so that path class, and hence the transport, is
-determined by its endpoints alone (`TauCeti.AlgebraicTopology.Singular.Twisted.Transport`).  This
-is what makes the simplicial identities hold: a composite of transports is again the transport
-between its endpoints, and the boundary of a twisted chain complex therefore squares to zero for
-the same formal reason as in the untwisted case.
+determined by its endpoints alone ({module}`TauCeti.AlgebraicTopology.Singular.Twisted.Transport`).
+This is what makes the simplicial identities hold: a composite of transports is again the transport
+between its endpoints, and the boundary of a twisted chain complex therefore squares to zero for the
+same formal reason as in the untwisted case.
 
 Simplex-coefficient projections and finite support live in
-`TauCeti.AlgebraicTopology.Singular.Twisted.Coeff`, and the comparison with ordinary singular
-homology for constant systems lives in
-`TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Basic`.
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Coeff`, and the comparison with
+ordinary singular homology for constant systems lives in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Basic`.
 
 ## Main declarations
 
-* `TauCeti.LocalCoefficientSystem.twistedChains`: the simplicial module of twisted chains, and
-  `twistedChainComplex`, `twistedHomology` for its alternating face map complex and homology.
-  Maps out of twisted chains are built summand by summand with `twistedChainsDesc`.
-  Each degree is projective when the fibres of the system are
-  (`projective_twistedChainComplex_X`).
-* `TauCeti.LocalCoefficientSystem.twistedChainsFunctor`: twisted chains as a functor of the
-  coefficient system, with `twistedChainComplexCoefficientMap` and
-  `twistedHomologyCoefficientMap` for the induced maps of complexes and of homology, together
-  with their identity and composition laws.
-* `TauCeti.LocalCoefficientSystem.twistedChainComplexMap`: the chain map induced by a continuous
-  map, and `twistedHomologyMap` the resulting map on twisted homology, together with their
-  identity and composition laws and their naturality in the coefficient system.
-* `TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexMap`,
-  `TauCeti.LocalCoefficientSystem.restrictTwistedChainComplexMap`: the maps of twisted chains of
-  subspaces, with the restricted systems, induced by an inclusion `A ⊆ B` and by the restriction
-  of a map `f` with `f '' A ⊆ B`.
-* `CategoryTheory.SimplicialObject.Homotopy.toTwistedChainComplexHomotopy`: a simplicial homotopy
-  between maps of twisted chains induced by continuous maps gives a chain homotopy.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedChains`: the simplicial module of twisted chains,
+  and {forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplex)}`twistedChainComplex`,
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedHomology)}`twistedHomology` for its
+  alternating face map complex and homology. Maps out of twisted chains are built summand by summand
+  with {forward (full := TauCeti.LocalCoefficientSystem.twistedChainsDesc)}`twistedChainsDesc`. Each
+  degree is projective when the fibres of the system are
+  ({forward (full := TauCeti.LocalCoefficientSystem.projective_twistedChainComplex_X)}`projective_twistedChainComplex_X`).
+* {forward}`TauCeti.LocalCoefficientSystem.twistedChainsFunctor`: twisted chains as a functor of the
+  coefficient system, with
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplexCoefficientMap)}`twistedChainComplexCoefficientMap`
+  and
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap)}`twistedHomologyCoefficientMap`
+  for the induced maps of complexes and of homology, together with their identity and composition
+  laws.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexMap`: the chain map induced by a
+  continuous map, and
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedHomologyMap)}`twistedHomologyMap` the
+  resulting map on twisted homology, together with their identity and composition laws and their
+  naturality in the coefficient system.
+* {forward}`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexMap`,
+  {forward}`TauCeti.LocalCoefficientSystem.restrictTwistedChainComplexMap`: the maps of twisted
+  chains of subspaces, with the restricted systems, induced by an inclusion $`A \subseteq B` and by
+  the restriction of a map $`f` with $`f '' A \subseteq B`.
+* {forward}`CategoryTheory.SimplicialObject.Homotopy.toTwistedChainComplexHomotopy`: a simplicial
+  homotopy between maps of twisted chains induced by continuous maps gives a chain homotopy.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -81,10 +91,10 @@ section Chains
 
 variable (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- The simplicial object of singular chains of `X` twisted by the local coefficient system `L`.
-In degree `n` it is the coproduct, over the singular `n`-simplices `σ` of `X`, of the fibre of
-`L` at the initial vertex of `σ`; a reindexing acts on the summands by transport along the
-initial vertices. -/
+/-- The simplicial object of singular chains of {lean}`X` twisted by the local coefficient system
+{lean}`L`. In degree $`n` it is the coproduct, over the singular $`n`-simplices {name}`σ` of
+{lean}`X`, of the fibre of {lean}`L` at the initial vertex of {name}`σ`; a reindexing acts on the
+summands by transport along the initial vertices. -/
 def twistedChains : SimplicialObject (ModuleCat.{max v w} R) where
   obj n := ∐ fun σ : (TopCat.toSSet.obj X).obj n ↦ L.obj (initialVertex σ)
   map {m n} α :=
@@ -153,16 +163,16 @@ lemma ιTwistedChains_twistedChainsDesc {A : ModuleCat.{max v w} R}
     (σ : (TopCat.toSSet.obj X).obj n) :
     ιTwistedChains L σ ≫ twistedChainsDesc L φ = φ σ := Sigma.ι_comp_desc _ _
 
-/-- A structure map of twisted chains sends the summand of a simplex `σ` into the summand of the
-reindexed simplex, after transporting the coefficients along the initial vertices. -/
+/-- A structure map of twisted chains sends the summand of a simplex {name}`σ` into the summand of
+the reindexed simplex, after transporting the coefficients along the initial vertices. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChains_map (α : m ⟶ n) (σ : (TopCat.toSSet.obj X).obj m) :
     ιTwistedChains L σ ≫ (twistedChains L).map α =
       L.map (vertexTransport α σ) ≫ ιTwistedChains L ((TopCat.toSSet.obj X).map α σ) :=
   Sigma.ι_comp_map' _ _ _
 
-/-- A structure map of twisted chains along a reindexing which fixes `0` sends the summand of a
-simplex `σ` identically onto the summand of the reindexed simplex. -/
+/-- A structure map of twisted chains along a reindexing which fixes $`0` sends the summand of a
+simplex {name}`σ` identically onto the summand of the reindexed simplex. -/
 @[reassoc]
 lemma ιTwistedChains_map_of_toOrderHom_zero (α : m ⟶ n) (σ : (TopCat.toSSet.obj X).obj m)
     (hα : α.unop.toOrderHom 0 = 0) :
@@ -171,8 +181,8 @@ lemma ιTwistedChains_map_of_toOrderHom_zero (α : m ⟶ n) (σ : (TopCat.toSSet
         ιTwistedChains L ((TopCat.toSSet.obj X).map α σ) := by
   rw [ιTwistedChains_map, vertexTransport_eq_eqToHom α σ hα, eqToHom_map]
 
-/-- A coface map other than the zeroth one sends the summand of a simplex `τ` of twisted chains
-identically onto the summand of its face. -/
+/-- A coface map other than the zeroth one sends the summand of a simplex {lean}`τ` of twisted
+chains identically onto the summand of its face. -/
 @[reassoc]
 lemma ιTwistedChains_map_δ_of_ne_zero {k : ℕ} {i : Fin (k + 2)} (hi : i ≠ 0)
     (τ : (TopCat.toSSet.obj X) _⦋k + 1⦌) :
@@ -182,8 +192,8 @@ lemma ιTwistedChains_map_δ_of_ne_zero {k : ℕ} {i : Fin (k + 2)} (hi : i ≠ 
         ιTwistedChains L ((TopCat.toSSet.obj X).map (δ i).op τ) :=
   ιTwistedChains_map_of_toOrderHom_zero L (δ i).op τ (δ_toOrderHom_zero hi)
 
-/-- A codegeneracy map sends the summand of a simplex `τ` of twisted chains identically onto the
-summand of its degeneracy. -/
+/-- A codegeneracy map sends the summand of a simplex {lean}`τ` of twisted chains identically onto
+the summand of its degeneracy. -/
 @[reassoc]
 lemma ιTwistedChains_map_σ {k : ℕ} (i : Fin (k + 1)) (τ : (TopCat.toSSet.obj X) _⦋k⦌) :
     ιTwistedChains L τ ≫ (twistedChains L).map (σ i).op =
@@ -192,12 +202,13 @@ lemma ιTwistedChains_map_σ {k : ℕ} (i : Fin (k + 1)) (τ : (TopCat.toSSet.ob
         ιTwistedChains L ((TopCat.toSSet.obj X).map (σ i).op τ) :=
   ιTwistedChains_map_of_toOrderHom_zero L (σ i).op τ (σ_toOrderHom_zero i)
 
-/-- The chain complex of singular chains of `X` twisted by the local coefficient system `L`. -/
+/-- The chain complex of singular chains of {lean}`X` twisted by the local coefficient system
+{lean}`L`. -/
 def twistedChainComplex : ChainComplex (ModuleCat.{max v w} R) ℕ :=
   (AlgebraicTopology.alternatingFaceMapComplex _).obj (twistedChains L)
 
-/-- The inclusion into the degree-`k` term of the twisted chain complex of the coefficient module
-attached to a singular `k`-simplex. -/
+/-- The inclusion into the degree-{lean}`k` term of the twisted chain complex of the coefficient
+module attached to a singular {lean}`k`-simplex. -/
 def ιTwistedChainComplex (k : ℕ) (σ : (TopCat.toSSet.obj X) _⦋k⦌) :
     L.obj (initialVertex σ) ⟶ (twistedChainComplex L).X k :=
   ιTwistedChains L σ
@@ -226,14 +237,14 @@ lemma ιTwistedChains_isoAlternatingFaceMapComplex_inv_f (k : ℕ)
       ιTwistedChainComplex L k σ :=
   Category.comp_id _
 
-/-- The cofan exhibiting the degree-`k` term of the twisted chain complex as a family indexed by the
-singular `k`-simplices. -/
+/-- The cofan exhibiting the degree-{lean}`k` term of the twisted chain complex as a family indexed
+by the singular {lean}`k`-simplices. -/
 abbrev twistedChainComplexXCofan (k : ℕ) :
     Cofan fun σ : (TopCat.toSSet.obj X) _⦋k⦌ ↦ L.obj (initialVertex σ) :=
   Cofan.mk _ (ιTwistedChainComplex L k)
 
-/-- The degree-`k` term of the twisted chain complex is the coproduct, over the singular
-`k`-simplices `σ`, of the fibres of `L` at the initial vertices of `σ`. -/
+/-- The degree-{lean}`k` term of the twisted chain complex is the coproduct, over the singular
+{lean}`k`-simplices {name}`σ`, of the fibres of {lean}`L` at the initial vertices of {name}`σ`. -/
 def isColimitTwistedChainComplexXCofan (k : ℕ) : IsColimit (twistedChainComplexXCofan L k) :=
   coproductIsCoproduct _
 
@@ -292,8 +303,8 @@ lemma ιTwistedChainComplex_congr {k : ℕ} {ρ τ : (TopCat.toSSet.obj X) _⦋k
   subst h
   rw [eq_of_heq hb]
 
-/-- The map out of the degree-`k` term of the twisted chain complex given by a map out of the
-coefficient module of each singular `k`-simplex. -/
+/-- The map out of the degree-{lean}`k` term of the twisted chain complex given by a map out of the
+coefficient module of each singular {lean}`k`-simplex. -/
 def twistedChainComplexDesc {k : ℕ} {A : ModuleCat.{max v w} R}
     (φ : ∀ σ : (TopCat.toSSet.obj X) _⦋k⦌, L.obj (initialVertex σ) ⟶ A) :
     (twistedChainComplex L).X k ⟶ A :=
@@ -308,8 +319,8 @@ lemma ιTwistedChainComplex_twistedChainComplexDesc {k : ℕ} {A : ModuleCat.{ma
     ιTwistedChainComplex L k σ ≫ twistedChainComplexDesc L φ = φ σ :=
   ιTwistedChains_twistedChainsDesc L φ σ
 
-/-- If every fibre of `L` is projective, then so is every degree of the twisted chain complex, a
-coproduct of fibres. -/
+/-- If every fibre of {lean}`L` is projective, then so is every degree of the twisted chain complex,
+a coproduct of fibres. -/
 instance projective_twistedChainComplex_X [∀ x, Projective (L.obj x)] (k : ℕ) :
     Projective ((twistedChainComplex L).X k) where
   factors f e _ :=
@@ -317,9 +328,9 @@ instance projective_twistedChainComplex_X [∀ x, Projective (L.obj x)] (k : ℕ
       twistedChainComplex_hom_ext L fun σ ↦ by
         rw [ιTwistedChainComplex_twistedChainComplexDesc_assoc, Projective.factorThru_comp]⟩
 
-/-- The boundary of the twisted chain complex sends the summand of a singular `(k + 1)`-simplex
-`σ` to the alternating sum of the summands of the faces of `σ`, the coefficients being transported
-from the initial vertex of `σ` to the initial vertex of each face. -/
+/-- The boundary of the twisted chain complex sends the summand of a singular $`(k + 1)`-simplex
+{name}`σ` to the alternating sum of the summands of the faces of {name}`σ`, the coefficients being
+transported from the initial vertex of {name}`σ` to the initial vertex of each face. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_d (k : ℕ) (σ : (TopCat.toSSet.obj X) _⦋k + 1⦌) :
     ιTwistedChainComplex L (k + 1) σ ≫ (twistedChainComplex L).d (k + 1) k =
@@ -331,8 +342,8 @@ lemma ιTwistedChainComplex_d (k : ℕ) (σ : (TopCat.toSSet.obj X) _⦋k + 1⦌
   -- complex and once over the module of twisted `k`-chains it is built from.
   rfl
 
-/-- The twisted boundary of a chain supported on `σ` is a signed sum of chains supported on the
-faces of `σ`. -/
+/-- The twisted boundary of a chain supported on {name}`σ` is a signed sum of chains supported on
+the faces of {name}`σ`. -/
 lemma d_ιTwistedChainComplex_apply {k : ℕ} (σ : (TopCat.toSSet.obj X) _⦋k + 1⦌)
     (x : L.obj (initialVertex σ)) :
     ((twistedChainComplex L).d (k + 1) k).hom ((ιTwistedChainComplex L (k + 1) σ).hom x) =
@@ -342,7 +353,7 @@ lemma d_ιTwistedChainComplex_apply {k : ℕ} (σ : (TopCat.toSSet.obj X) _⦋k 
   rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, ιTwistedChainComplex_d]
   simp
 
-/-- Singular homology of `X` with coefficients in the local coefficient system `L`. -/
+/-- Singular homology of {lean}`X` with coefficients in the local coefficient system {lean}`L`. -/
 abbrev twistedHomology (k : ℕ) : ModuleCat.{max v w} R := (twistedChainComplex L).homology k
 
 end Chains
@@ -372,8 +383,8 @@ def twistedChainsCoefficientMap (η : L ⟶ K) : twistedChains L ⟶ twistedChai
     simp [ιTwistedChains_twistedChainsCoefficientApp,
       ιTwistedChains_twistedChainsCoefficientApp_assoc]
 
-/-- A morphism of local coefficient systems acts on the summand of a simplex `σ` through its
-component at the initial vertex of `σ`. -/
+/-- A morphism of local coefficient systems acts on the summand of a simplex {name}`σ` through its
+component at the initial vertex of {name}`σ`. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChains_twistedChainsCoefficientMap_app (η : L ⟶ K) (n : SimplexCategoryᵒᵖ)
     (σ : (TopCat.toSSet.obj X).obj n) :
@@ -423,8 +434,8 @@ lemma twistedChainComplexIsoAlternatingFaceMapComplex_hom_naturality (η : L ⟶
   simp [twistedChainComplexIsoAlternatingFaceMapComplex, twistedChainComplexCoefficientMap,
     twistedChainComplex]
 
-/-- In each degree, a morphism of local coefficient systems acts on the summand of a simplex `σ`
-through its component at the initial vertex of `σ`. -/
+/-- In each degree, a morphism of local coefficient systems acts on the summand of a simplex
+{name}`σ` through its component at the initial vertex of {name}`σ`. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_twistedChainComplexCoefficientMap_f (η : L ⟶ K) (k : ℕ)
     (σ : (TopCat.toSSet.obj X) _⦋k⦌) :
@@ -462,14 +473,14 @@ def twistedChainComplexCoefficientIso (e : L ≅ K) :
   (twistedChainsFunctor R X ⋙ AlgebraicTopology.alternatingFaceMapComplex _).mapIso e
 
 /-- The forward map of the induced isomorphism of twisted chain complexes is the map induced by
-`e.hom`. -/
+{lean}`e.hom`. -/
 @[simp]
 lemma twistedChainComplexCoefficientIso_hom (e : L ≅ K) :
     (twistedChainComplexCoefficientIso e).hom = twistedChainComplexCoefficientMap e.hom :=
   (rfl)
 
 /-- The inverse of the induced isomorphism of twisted chain complexes is the map induced by
-`e.inv`. -/
+{lean}`e.inv`. -/
 @[simp]
 lemma twistedChainComplexCoefficientIso_inv (e : L ≅ K) :
     (twistedChainComplexCoefficientIso e).inv = twistedChainComplexCoefficientMap e.inv :=
@@ -522,7 +533,7 @@ private lemma ιTwistedChains_twistedChainsMapApp (n : SimplexCategoryᵒᵖ)
   (Sigma.ι_comp_map' _ _ _).trans (Category.id_comp _)
 
 /-- The morphism of twisted chains induced by a continuous map, from the chains twisted by the
-pullback system to the chains twisted by `L`. -/
+pullback system to the chains twisted by {lean}`L`. -/
 def twistedChainsMap : twistedChains ((pullback f.hom).obj L) ⟶ twistedChains L where
   app := twistedChainsMapApp f L
   naturality {m n} α := by
@@ -535,8 +546,8 @@ def twistedChainsMap : twistedChains ((pullback f.hom).obj L) ⟶ twistedChains 
         ((TopCat.toSSet.map f).app m σ)))
       (congrArg L.map (map_vertexTransport f α σ))
 
-/-- A continuous map sends the summand of a simplex `σ` of `X` identically onto the summand of its
-image simplex in `Y`. -/
+/-- A continuous map sends the summand of a simplex {name}`σ` of {lean}`X` identically onto the
+summand of its image simplex in {lean}`Y`. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChains_twistedChainsMap_app (n : SimplexCategoryᵒᵖ)
     (σ : (TopCat.toSSet.obj X).obj n) :
@@ -568,8 +579,8 @@ lemma twistedChainComplexMap_congr {g : X ⟶ Y} (h : f = g) :
   subst h
   simp
 
-/-- In each degree, a continuous map sends the summand of a simplex `σ` of `X` identically onto
-the summand of its image simplex in `Y`. -/
+/-- In each degree, a continuous map sends the summand of a simplex {name}`σ` of {lean}`X`
+identically onto the summand of its image simplex in {lean}`Y`. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_twistedChainComplexMap_f (k : ℕ)
     (σ : (TopCat.toSSet.obj X) _⦋k⦌) :
@@ -577,16 +588,16 @@ lemma ιTwistedChainComplex_twistedChainComplexMap_f (k : ℕ)
       ιTwistedChainComplex L k ((TopCat.toSSet.map f).app _ σ) :=
   ιTwistedChains_twistedChainsMap_app f L _ σ
 
-/-- In each degree, a continuous map sends a chain supported on a simplex `σ` of `X` to the chain
-with the same coefficient supported on the image simplex, evaluated at an element. -/
+/-- In each degree, a continuous map sends a chain supported on a simplex {name}`σ` of {lean}`X` to
+the chain with the same coefficient supported on the image simplex, evaluated at an element. -/
 lemma twistedChainComplexMap_f_ι_apply (k : ℕ) (σ : (TopCat.toSSet.obj X) _⦋k⦌)
     (x : ((pullback f.hom).obj L).obj (initialVertex σ)) :
     ((twistedChainComplexMap f L).f k).hom ((ιTwistedChainComplex _ k σ).hom x) =
       (ιTwistedChainComplex L k ((TopCat.toSSet.map f).app _ σ)).hom x :=
   congrArg (fun φ ↦ φ.hom x) (ιTwistedChainComplex_twistedChainComplexMap_f f L k σ)
 
-/-- The map on twisted homology induced by a continuous map, from the homology of `X` twisted by
-the pullback system to the homology of `Y` twisted by `L`. -/
+/-- The map on twisted homology induced by a continuous map, from the homology of {lean}`X` twisted
+by the pullback system to the homology of {lean}`Y` twisted by {lean}`L`. -/
 abbrev twistedHomologyMap (k : ℕ) :
     twistedHomology ((pullback f.hom).obj L) k ⟶ twistedHomology L k :=
   HomologicalComplex.homologyMap (twistedChainComplexMap f L) k
@@ -594,7 +605,7 @@ abbrev twistedHomologyMap (k : ℕ) :
 /-- The monomorphism of twisted chains induced by a monomorphism of spaces is split in every
 degree: the retraction keeps the summands of the simplices coming from the subspace and kills the
 others.  This is what makes the twisted chain sequence of a pair stay exact after applying a
-contravariant `Hom(-, M)`. -/
+contravariant $`\operatorname{Hom}(-, M)`. -/
 -- The term has type `IsSplitMono (Sigma.map' ((TopCat.toSSet.map f).app k) fun _ ↦ 𝟙 _)`, so it
 -- uses two definitional equalities that the section otherwise keeps hidden: that `twistedChainsMap`
 -- is `twistedChainsMapApp` in every degree, and that the summand `((pullback f.hom).obj L).obj
@@ -614,9 +625,9 @@ instance isSplitMono_twistedChainComplexMap_f [Mono f] (k : ℕ) :
 instance mono_twistedChainComplexMap [Mono f] : Mono (twistedChainComplexMap f L) :=
   HomologicalComplex.mono_of_mono_f _ fun _ ↦ inferInstance
 
-/-- A simplicial homotopy from the morphism of twisted chains induced by `f` to the composite of a
-change of coefficients with the morphism induced by another map `g` gives a chain homotopy between
-the corresponding morphisms of twisted chain complexes. -/
+/-- A simplicial homotopy from the morphism of twisted chains induced by {lean}`f` to the composite
+of a change of coefficients with the morphism induced by another map {lean}`g` gives a chain
+homotopy between the corresponding morphisms of twisted chain complexes. -/
 def _root_.CategoryTheory.SimplicialObject.Homotopy.toTwistedChainComplexHomotopy {g : X ⟶ Y}
     {η : (pullback f.hom).obj L ⟶ (pullback g.hom).obj L}
     (h : SimplicialObject.Homotopy (twistedChainsMap f L)
@@ -676,14 +687,14 @@ lemma twistedChainsMap_comp (L : LocalCoefficientSystem.{u, v, max v w} R Z) :
     ((twistedChainsMap g L).app n)).trans
     (ιTwistedChains_twistedChainsMap_app g L n ((TopCat.toSSet.map f).app n σ))).symm
 
-/-- The chain-complex form of `twistedChainsMap_id`. -/
+/-- The chain-complex form of {name}`twistedChainsMap_id`. -/
 @[simp]
 lemma twistedChainComplexMap_id (L : LocalCoefficientSystem.{u, v, max v w} R X) :
     twistedChainComplexMap (𝟙 X) L =
       twistedChainComplexCoefficientMap ((pullbackIdIso X).hom.app L) :=
   congrArg _ (twistedChainsMap_id L)
 
-/-- The chain-complex form of `twistedChainsMap_comp`. -/
+/-- The chain-complex form of {name}`twistedChainsMap_comp`. -/
 @[simp, reassoc]
 lemma twistedChainComplexMap_comp (L : LocalCoefficientSystem.{u, v, max v w} R Z) :
     twistedChainComplexMap (f ≫ g) L =
@@ -692,14 +703,14 @@ lemma twistedChainComplexMap_comp (L : LocalCoefficientSystem.{u, v, max v w} R 
   simp only [twistedChainComplexMap, twistedChainsMap_comp, Functor.map_comp]
   rfl
 
-/-- The homology form of `twistedChainsMap_id`. -/
+/-- The homology form of {name}`twistedChainsMap_id`. -/
 @[simp]
 lemma twistedHomologyMap_id (L : LocalCoefficientSystem.{u, v, max v w} R X) (k : ℕ) :
     twistedHomologyMap (𝟙 X) L k =
       twistedHomologyCoefficientMap ((pullbackIdIso X).hom.app L) k := by
   rw [twistedHomologyMap, twistedChainComplexMap_id]
 
-/-- The homology form of `twistedChainsMap_comp`. -/
+/-- The homology form of {name}`twistedChainsMap_comp`. -/
 @[simp, reassoc]
 lemma twistedHomologyMap_comp (L : LocalCoefficientSystem.{u, v, max v w} R Z) (k : ℕ) :
     twistedHomologyMap (f ≫ g) L k =
@@ -713,9 +724,9 @@ section MapCoefficient
 
 variable (f : X ⟶ Y) {L K : LocalCoefficientSystem.{u, v, max v w} R Y}
 
-/-- The morphism of twisted chains induced by a continuous map is natural in the coefficient
-system: pushing simplices forward along `f` and then applying a morphism of systems on `Y` is the
-same as applying the pulled back morphism on `X` and then pushing forward. -/
+/-- The morphism of twisted chains induced by a continuous map is natural in the coefficient system:
+pushing simplices forward along {lean}`f` and then applying a morphism of systems on {lean}`Y` is
+the same as applying the pulled back morphism on {lean}`X` and then pushing forward. -/
 lemma twistedChainsMap_naturality (η : L ⟶ K) :
     twistedChainsMap f L ≫ twistedChainsCoefficientMap η =
       twistedChainsCoefficientMap ((pullback f.hom).map η) ≫ twistedChainsMap f K := by
@@ -725,7 +736,7 @@ lemma twistedChainsMap_naturality (η : L ⟶ K) :
     pullback_map_app]
   exact ιTwistedChains_twistedChainsCoefficientMap_app η n _
 
-/-- The chain-complex form of `twistedChainsMap_naturality`. -/
+/-- The chain-complex form of {name}`twistedChainsMap_naturality`. -/
 @[reassoc]
 lemma twistedChainComplexMap_naturality (η : L ⟶ K) :
     twistedChainComplexMap f L ≫ twistedChainComplexCoefficientMap η =
@@ -733,7 +744,7 @@ lemma twistedChainComplexMap_naturality (η : L ⟶ K) :
   ((CommSq.mk (twistedChainsMap_naturality f η)).map
     (AlgebraicTopology.alternatingFaceMapComplex _)).w
 
-/-- The homology form of `twistedChainsMap_naturality`. -/
+/-- The homology form of {name}`twistedChainsMap_naturality`. -/
 lemma twistedHomologyMap_naturality (η : L ⟶ K) (k : ℕ) :
     twistedHomologyMap f L k ≫ twistedHomologyCoefficientMap η k =
       twistedHomologyCoefficientMap ((pullback f.hom).map η) k ≫ twistedHomologyMap f K k :=
@@ -768,8 +779,8 @@ section Subspace
 
 variable {Y : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, max v w} R X) {A B : Set X}
 
-/-- The map of twisted chains induced by an inclusion `A ⊆ B` of subsets of `X`, with `L`
-restricted to `A` and to `B`. -/
+/-- The map of twisted chains induced by an inclusion $`A \subseteq B` of subsets of {lean}`X`, with
+{lean}`L` restricted to {lean}`A` and to {lean}`B`. -/
 -- The source of the coefficient comparison is the pullback along
 -- `(subtypeVal B).comp (inclusion h)`, which is `subtypeVal A` by definition
 -- (`ContinuousMap.subtypeVal_comp_inclusion` is proved by `rfl`).
@@ -782,8 +793,9 @@ def subsetTwistedChainComplexMap (h : A ⊆ B) :
     twistedChainComplexMap (TopCat.ofHom (ContinuousMap.inclusion h))
       ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L)
 
-/-- The map induced by `A ⊆ B` is the change of coefficients identifying the two restrictions of
-`L` to `A`, followed by the map induced by the inclusion of `A` into `B`. -/
+/-- The map induced by $`A \subseteq B` is the change of coefficients identifying the two
+restrictions of {lean}`L` to {lean}`A`, followed by the map induced by the inclusion of {lean}`A`
+into {lean}`B`. -/
 lemma subsetTwistedChainComplexMap_def (h : A ⊆ B) :
     subsetTwistedChainComplexMap L h = twistedChainComplexCoefficientMap
         ((pullbackCompIso (TopCat.ofHom (ContinuousMap.inclusion h)).hom
@@ -791,8 +803,8 @@ lemma subsetTwistedChainComplexMap_def (h : A ⊆ B) :
       twistedChainComplexMap (TopCat.ofHom (ContinuousMap.inclusion h))
         ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L) := (rfl)
 
-/-- The map induced by `A ⊆ B` followed by the map induced by `B ⊆ X` is the map induced by
-`A ⊆ X`. -/
+/-- The map induced by $`A \subseteq B` followed by the map induced by $`B \subseteq X` is the map
+induced by $`A \subseteq X`. -/
 @[reassoc (attr := simp)]
 lemma subsetTwistedChainComplexMap_twistedChainComplexMap (h : A ⊆ B) :
     subsetTwistedChainComplexMap L h ≫
@@ -806,9 +818,9 @@ lemma subsetTwistedChainComplexMap_twistedChainComplexMap (h : A ⊆ B) :
 variable (f : X ⟶ Y) (M : LocalCoefficientSystem.{u, v, max v w} R Y) {B : Set Y}
   (hf : Set.MapsTo f A B)
 
-/-- The map of twisted chains of subspaces induced by the restriction `A ⟶ B` of a continuous map
-`f : X ⟶ Y` carrying `A` into `B`, with coefficients in `f⁎M` restricted to `A` and in `M`
-restricted to `B`. -/
+/-- The map of twisted chains of subspaces induced by the restriction $`A \longrightarrow B` of a
+continuous map $`f : X \longrightarrow Y` carrying {lean}`A` into {lean}`B`, with coefficients in
+{lean}`(pullback f.hom).obj M` restricted to {lean}`A` and in {lean}`M` restricted to {lean}`B`. -/
 def restrictTwistedChainComplexMap :
     ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj
         ((pullback f.hom).obj M)).twistedChainComplex ⟶
@@ -822,8 +834,8 @@ def restrictTwistedChainComplexMap :
     twistedChainComplexMap (TopCat.ofHom ⟨hf.restrict, f.hom.continuous.restrict hf⟩)
       ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj M)
 
-/-- The restriction of `f` followed by the inclusion of `B` is the inclusion of `A` followed by
-`f`. -/
+/-- The restriction of {lean}`f` followed by the inclusion of {lean}`B` is the inclusion of
+{lean}`A` followed by {lean}`f`. -/
 @[reassoc (attr := simp)]
 lemma restrictTwistedChainComplexMap_twistedChainComplexMap :
     restrictTwistedChainComplexMap f M hf ≫

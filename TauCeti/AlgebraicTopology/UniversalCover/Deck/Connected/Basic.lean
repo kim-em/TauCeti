@@ -8,6 +8,9 @@ module
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.Topology.Covering.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck transformations of connected covers
@@ -22,9 +25,9 @@ connected cover cannot fix a point unless it is the identity.
 
 ## Main declarations
 
-* `TauCeti.Deck.orbitMap_injective`: evaluation at a fibre point is injective on deck
+* {forward}`TauCeti.Deck.orbitMap_injective`: evaluation at a fibre point is injective on deck
   transformations of a preconnected covering.
-* `TauCeti.Deck.deckEquivFiberOfSurjective`: if that evaluation map is also surjective, it
+* {forward}`TauCeti.Deck.deckEquivFiberOfSurjective`: if that evaluation map is also surjective, it
   identifies the deck group with the chosen fibre.
 -/
 
@@ -146,7 +149,7 @@ lemma deckEquivFiberOfSurjective_apply_coe [PreconnectedSpace E] (hp : IsCoverin
   rw [deckEquivFiberOfSurjective_apply]
   exact deck.fiber_smul_coe φ e
 
-/-- The inverse of `deckEquivFiberOfSurjective` is characterized by the deck transformation it
+/-- The inverse of {name}`deckEquivFiberOfSurjective` is characterized by the deck transformation it
 returns: it sends the chosen fibre point to the requested fibre point. -/
 @[simp]
 lemma deckEquivFiberOfSurjective_symm_smul [PreconnectedSpace E] (hp : IsCoveringMap p)
@@ -154,8 +157,8 @@ lemma deckEquivFiberOfSurjective_symm_smul [PreconnectedSpace E] (hp : IsCoverin
     (deckEquivFiberOfSurjective hp e hsurj).symm e' • e = e' :=
   (deckEquivFiberOfSurjective hp e hsurj).apply_symm_apply e'
 
-/-- On underlying points, the inverse of `deckEquivFiberOfSurjective` sends the chosen point to
-the requested point. -/
+/-- On underlying points, the inverse of {name}`deckEquivFiberOfSurjective` sends the chosen point
+to the requested point. -/
 @[simp]
 lemma deckEquivFiberOfSurjective_symm_apply_coe [PreconnectedSpace E]
     (hp : IsCoveringMap p) (e : p ⁻¹' {b})

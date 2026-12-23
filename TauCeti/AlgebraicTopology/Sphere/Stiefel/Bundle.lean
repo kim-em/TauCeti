@@ -7,15 +7,19 @@ module
 
 public import TauCeti.AlgebraicTopology.Sphere.Stiefel.SphereBundle
 public import TauCeti.Topology.VectorBundle.StiefelBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertical two-sphere families of a sphere bundle
 
-Let `E → B` be a real vector bundle whose fibres carry inner products, `S(E)` its unit sphere
-bundle (`TauCeti.sphereBundle`), and `σ : V₃(E) → Map(S², S(E))` the Stiefel family of two-spheres
-of its Stiefel bundle of orthonormal `3`-frames (`TauCeti.stiefelBundleSphereFamily`, from
-`TauCeti.AlgebraicTopology.Sphere.Stiefel.SphereBundle`). It fits into the commutative diagram of
-Barraud–Damian–Humilière–Oancea, Proposition 6.23:
+Let $`E \to B` be a real vector bundle whose fibres carry inner products, $`S(E)` its unit sphere
+bundle ({name}`TauCeti.sphereBundle`), and $`\sigma : V_3(E) \to \operatorname{Map}(S^2, S(E))` the
+Stiefel family of two-spheres of its Stiefel bundle of orthonormal $`3`-frames
+({name}`TauCeti.stiefelBundleSphereFamily`, from
+{module}`TauCeti.AlgebraicTopology.Sphere.Stiefel.SphereBundle`). It fits into the commutative
+diagram of Barraud–Damian–Humilière–Oancea, Proposition 6.23:
 
 ```
 V₂(q^⊥) ──σ_q──→ Ω²S(E) = Map_*(S², S(E))
@@ -25,24 +29,27 @@ V₂(q^⊥) ──σ_q──→ Ω²S(E) = Map_*(S², S(E))
  S(E)   ════════════════ S(E)
 ```
 
-Over each unit vector `q ∈ S(E)` with `b = q.1.proj`, the vertical `2`-frame fibre `V₂(q^⊥)` embeds
-into `V₃(E)` via `TauCeti.StiefelBundle.sphereFiberIncl q 2`, and the restricted based family
-`TauCeti.stiefelBundleSphereFamilyFiber` factors as the model fibre family
-`TauCeti.stiefelSphereFamilyFiber` on `S(E_b)` followed by the fibre inclusion `S(E_b) ↪ S(E)`
-(`TauCeti.stiefelBundleSphereFamilyFiber_eq_map`). Under `Map_*(S², S(E)) ≃ₜ Ω^[2] S(E)`, it is the
-pushforward along `Ω^[2] (S(E_b) ↪ S(E))` of `TauCeti.stiefelDoubleLoop`
-(`TauCeti.basedMapSphereHomeomorphIteratedLoopSpace_stiefelBundleSphereFamilyFiber`).
+Over each unit vector $`q \in S(E)` with $`b` the projection of $`q`, the vertical $`2`-frame fibre
+$`V_2(q^\perp)` embeds into $`V_3(E)` via {name}`TauCeti.StiefelBundle.sphereFiberIncl` applied to
+$`q` and $`2`, and the restricted based family {forward}`TauCeti.stiefelBundleSphereFamilyFiber`
+factors as the model fibre family {name}`TauCeti.stiefelSphereFamilyFiber` on $`S(E_b)` followed
+by the fibre inclusion $`S(E_b) \hookrightarrow S(E)`
+({forward}`TauCeti.stiefelBundleSphereFamilyFiber_eq_map`). Under
+$`\operatorname{Map}_*(S^2, S(E)) \simeq_{t} \Omega^2 S(E)`, it is the pushforward along
+$`\Omega^2 (S(E_b) \hookrightarrow S(E))` of {name}`TauCeti.stiefelDoubleLoop`
+({forward}`TauCeti.basedMapSphereHomeomorphIteratedLoopSpace_stiefelBundleSphereFamilyFiber`).
 
 ## Main declarations
 
-* `TauCeti.sphereBundleProj_comp_stiefelBundleSphereFamily`: each two-sphere of `σ` lies in one
-  fibre of `S(E) → B`.
-* `TauCeti.sphereBundleFiberBasedHom`: the based fibre inclusion `(S(E_b), q) → (S(E), q)`.
-* `TauCeti.stiefelBundleSphereFamilyFiber`: the vertical family
-  `V₂(q^⊥) → Map_*(S², S(E))` over `q : S(E)`, with
-  `TauCeti.stiefelBundleSphereFamily_sphereFiberIncl`,
-  `TauCeti.stiefelBundleSphereFamilyFiber_eq_map`, and
-  `TauCeti.basedMapSphereHomeomorphIteratedLoopSpace_stiefelBundleSphereFamilyFiber`.
+* {forward}`TauCeti.sphereBundleProj_comp_stiefelBundleSphereFamily`: each two-sphere of $`\sigma`
+  lies in one fibre of $`S(E) \to B`.
+* {forward}`TauCeti.sphereBundleFiberBasedHom`: the based fibre inclusion
+  $`(S(E_b), q) \to (S(E), q)`.
+* {forward}`TauCeti.stiefelBundleSphereFamilyFiber`: the vertical family
+  $`V_2(q^\perp) \to \operatorname{Map}_*(S^2, S(E))` over $`q : S(E)`, with
+  {forward}`TauCeti.stiefelBundleSphereFamily_sphereFiberIncl`,
+  {forward}`TauCeti.stiefelBundleSphereFamilyFiber_eq_map`, and
+  {forward}`TauCeti.basedMapSphereHomeomorphIteratedLoopSpace_stiefelBundleSphereFamilyFiber`.
 
 ## References
 
@@ -67,8 +74,8 @@ variable {B : Type w} [TopologicalSpace B] {F : Type*} [NormedAddCommGroup F] [N
   {E : B → Type w} [TopologicalSpace (TotalSpace F E)] [∀ b, NormedAddCommGroup (E b)]
   [∀ b, InnerProductSpace ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- Every two-sphere in the family `stiefelBundleSphereFamily` projects constantly to the base
-point `p.proj` of the frame. -/
+/-- Every two-sphere in the family {name}`stiefelBundleSphereFamily` projects constantly to the base
+point {lean}`p.proj` of the frame. -/
 theorem sphereBundleProj_comp_stiefelBundleSphereFamily (p : StiefelBundle F E 3) :
     (sphereBundleProj F E).comp (stiefelBundleSphereFamily F E p) =
       ContinuousMap.const Sphere2 p.proj := by
@@ -77,8 +84,8 @@ theorem sphereBundleProj_comp_stiefelBundleSphereFamily (p : StiefelBundle F E 3
 
 variable (F E) in
 omit [NormedSpace ℝ F] [∀ b, InnerProductSpace ℝ (E b)] [VectorBundle ℝ F E] in
-/-- The fibre inclusion `(S(E_{q.1.proj}), q) → (S(E), q)` as a morphism of based topological
-spaces. -/
+/-- The fibre inclusion $`(S(E_b), q) \to (S(E), q)` (with $`b` the projection of $`q`) as a
+morphism of based topological spaces. -/
 abbrev sphereBundleFiberBasedHom (q : sphereBundle F E) :
     BasedTopologicalSpace.Hom
       ⟨sphere (0 : E q.val.proj) 1, unitSphereOfSphereBundle q⟩
@@ -87,21 +94,23 @@ abbrev sphereBundleFiberBasedHom (q : sphereBundle F E) :
   map_basepoint := sphereBundleFiberIncl_unitSphereOfSphereBundle q
 
 variable (F E) in
-/-- **The vertical two-sphere family `V₂(q^⊥) → Map_*(S², S(E))` over a unit vector `q : S(E)`.** -/
+/-- *The vertical two-sphere family $`V_2(q^\perp) \to \operatorname{Map}_*(S^2, S(E))` over a unit
+vector $`q : S(E)`.* -/
 def stiefelBundleSphereFamilyFiber (q : sphereBundle F E) :
     C(stiefel (ℝ ∙ q.val.snd)ᗮ 2, BasedMap Sphere2 (sphereBundle F E) Sphere2.north q) :=
   BasedMap.lift ((stiefelBundleSphereFamily F E).comp (StiefelBundle.sphereFiberIncl q 2))
     fun x ↦ by simp
 
-/-- The based sphere map associated to a vertical `2`-frame at `q` sends the north pole to `q`. -/
+/-- The based sphere map associated to a vertical $`2`-frame at {lean}`q` sends the north pole to
+{lean}`q`. -/
 @[simp]
 theorem stiefelBundleSphereFamilyFiber_apply_north (q : sphereBundle F E)
     (x : stiefel (ℝ ∙ q.val.snd)ᗮ 2) :
     (stiefelBundleSphereFamilyFiber F E q x).val Sphere2.north = q :=
   (stiefelBundleSphereFamilyFiber F E q x).property
 
-/-- **Restricting `stiefelBundleSphereFamily` to the vertical fibre `V₂(q^⊥)` over `q` recovers
-`stiefelBundleSphereFamilyFiber`.** -/
+/-- *Restricting {name}`stiefelBundleSphereFamily` to the vertical fibre $`V_2(q^\perp)` over
+{lean}`q` recovers {name}`stiefelBundleSphereFamilyFiber`.* -/
 @[simp]
 theorem stiefelBundleSphereFamily_sphereFiberIncl (q : sphereBundle F E)
     (x : stiefel (ℝ ∙ q.val.snd)ᗮ 2) :
@@ -109,8 +118,9 @@ theorem stiefelBundleSphereFamily_sphereFiberIncl (q : sphereBundle F E)
       (stiefelBundleSphereFamilyFiber F E q x).val := by
   rw [stiefelBundleSphereFamilyFiber, BasedMap.lift_apply_val, ContinuousMap.comp_apply]
 
-/-- **The vertical family over `q ∈ S(E)` is the model fibre family on `S(E_{q.1.proj})`
-postcomposed with the fibre inclusion `S(E_{q.1.proj}) ↪ S(E)`.** -/
+/-- *The vertical family over $`q \in S(E)` is the model fibre family on $`S(E_b)` (with $`b` the
+projection of $`q`) postcomposed with the fibre inclusion $`S(E_b) \hookrightarrow S(E)` (with $`b`
+the projection of $`q`).* -/
 theorem stiefelBundleSphereFamilyFiber_eq_map (q : sphereBundle F E)
     (x : stiefel (ℝ ∙ q.val.snd)ᗮ 2) :
     stiefelBundleSphereFamilyFiber F E q x =
@@ -123,8 +133,9 @@ theorem stiefelBundleSphereFamilyFiber_eq_map (q : sphereBundle F E)
   exact ContinuousMap.ext fun y ↦
     (BasedMap.map_apply (sphereBundleFiberIncl F E q.val.proj) _ _ y).symm
 
-/-- On the cube `I²` collapsed onto `S²`, the vertical family over `q` evaluates to the double loop
-`stiefelDoubleLoop` inside `S(E_{q.1.proj})` included into `S(E)`. -/
+/-- On the cube $`I^2` collapsed onto $`S^2`, the vertical family over {lean}`q` evaluates to the
+double loop {name}`stiefelDoubleLoop` inside $`S(E_b)` (with $`b` the projection of $`q`) included
+into $`S(E)`. -/
 @[simp]
 theorem stiefelBundleSphereFamilyFiber_apply_sphereCollapse (q : sphereBundle F E)
     (x : stiefel (ℝ ∙ q.val.snd)ᗮ 2) (z : Fin 2 → I) :
@@ -134,10 +145,11 @@ theorem stiefelBundleSphereFamilyFiber_apply_sphereCollapse (q : sphereBundle F 
   rw [stiefelBundleSphereFamilyFiber_eq_map, BasedMap.map_apply,
     stiefelSphereFamilyFiber_apply_sphereCollapse]
 
-/-- **Factorization through `Ω^[2] S(E_{q.1.proj}) → Ω^[2] S(E)`.** Under
-`Map_*(S², S(E)) ≃ₜ Ω^[2] S(E)`, the vertical family over `q` sends a `2`-frame `x` of `q^⊥` to the
-double loop `stiefelDoubleLoop q x` pushed forward along the `2`-fold loop map of
-`S(E_{q.1.proj}) ↪ S(E)`. -/
+/-- *Factorization through $`\Omega^2 S(E_b) \to \Omega^2 S(E)` (with $`b` the projection of $`q`).*
+Under $`\operatorname{Map}_*(S^2, S(E)) \simeq_{t} \Omega^2 S(E)`, the vertical family over
+{lean}`q` sends a $`2`-frame {lean}`x` of $`q^\perp` to the double loop
+{lean}`stiefelDoubleLoop (unitSphereOfSphereBundle q) x` pushed forward along the $`2`-fold loop map
+of $`S(E_b) \hookrightarrow S(E)`. -/
 theorem basedMapSphereHomeomorphIteratedLoopSpace_stiefelBundleSphereFamilyFiber
     (q : sphereBundle F E) (x : stiefel (ℝ ∙ q.val.snd)ᗮ 2) :
     BasedTopologicalSpace.basedMapSphereHomeomorphIteratedLoopSpace 2

@@ -8,42 +8,46 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Complement
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Iterated.Neighborhood
 import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Borel–Moore homology of the complement of a subcomplex
 
-Let `K` be an abstract simplicial complex with finitely many faces, let `P` be a precomplex (for
-instance a subcomplex of `K`), and let `|P| = {y | y.support ∈ P}` be its polyhedron in the
-realization `|K|`. For every local coefficient system `L` on `|K|`, the Borel–Moore homology of the
-complement `|K| \ |P|`, with coefficients in the restriction of `L`, is the relative homology of
-the pair `(|K|, |P|)` (`TauCeti.LocalCoefficientSystem.borelMooreHomologyComplSubcomplexEquiv`):
-`H^{BM}_j(|K| \ |P|; L) ≃ H_j(|K|, |P|; L)`.
+Let $`K` be an abstract simplicial complex with finitely many faces, let $`P` be a precomplex (for
+instance a subcomplex of $`K`), and let $`|P| = \{y \mid \operatorname{support}(y) \in P\}` be its
+polyhedron in the realization $`|K|`. For every local coefficient system $`L` on $`|K|`, the
+Borel–Moore homology of the complement $`|K| \setminus |P|`, with coefficients in the restriction of
+$`L`, is the relative homology of the pair $`(|K|, |P|)`
+({forward}`TauCeti.LocalCoefficientSystem.borelMooreHomologyComplSubcomplexEquiv`):
+$`H^{BM}_j(|K| \setminus |P|; L) \simeq H_j(|K|, |P|; L)`.
 
-The proof uses the regular neighbourhoods of `|P|`. The open simplicial neighbourhoods of `|P|` in
-the iterated barycentric subdivisions of `K` strong deformation retract onto `|P|`
-(`AbstractSimplicialComplex.exists_deformation_iteratedOpenSimplicialNeighborhood`), so their
-relative homology modulo `|P|` vanishes, and they are cofinal among the neighbourhoods of `|P|`
-(`AbstractSimplicialComplex.exists_iteratedOpenSimplicialNeighborhood_subset`). The comparison for
-closed sets with such cofinal neighbourhoods in a compact regular space,
-`TauCeti.LocalCoefficientSystem.borelMooreHomologyComplEquivOfNhds`, then applies.
+The proof uses the regular neighbourhoods of $`|P|`. The open simplicial neighbourhoods of $`|P|` in
+the iterated barycentric subdivisions of $`K` strong deformation retract onto $`|P|`
+({name}`AbstractSimplicialComplex.exists_deformation_iteratedOpenSimplicialNeighborhood`), so their
+relative homology modulo $`|P|` vanishes, and they are cofinal among the neighbourhoods of $`|P|`
+({name}`AbstractSimplicialComplex.exists_iteratedOpenSimplicialNeighborhood_subset`). The comparison
+for closed sets with such cofinal neighbourhoods in a compact regular space,
+{name}`TauCeti.LocalCoefficientSystem.borelMooreHomologyComplEquivOfNhds`, then applies.
 
-For example, for the interval `K` with vertices `0, 1` and the subcomplex `P` of its two
-vertices, this gives `H₁^{BM}((0, 1)) ≃ H₁([0, 1], {0, 1})`, while the ordinary homology
-`H₁((0, 1))` vanishes.
+For example, for the interval $`K` with vertices $`0, 1` and the subcomplex $`P` of its two
+vertices, this gives $`H_1^{BM}((0, 1)) \simeq H_1([0, 1], \{0, 1\})`, while the ordinary homology
+$`H_1((0, 1))` vanishes.
 
 ## Main declarations
 
-* `TauCeti.LocalCoefficientSystem.borelMooreHomologyComplSubcomplexEquiv`: the isomorphism
-  `H^{BM}_j(|K| \ |P|; L) ≃ H_j(|K|, |P|; L)`.
-* `twistedHomologyTotalToOuter_borelMooreHomologyComplSubcomplexEquiv`, also in the namespace
-  `TauCeti.LocalCoefficientSystem`: its characterization through the relative classes of locally
-  finite chains and excision.
+* {forward}`TauCeti.LocalCoefficientSystem.borelMooreHomologyComplSubcomplexEquiv`: the isomorphism
+  $`H^{BM}_j(|K| \setminus |P|; L) \simeq H_j(|K|, |P|; L)`.
+* {forward (full := TauCeti.LocalCoefficientSystem.twistedHomologyTotalToOuter_borelMooreHomologyComplSubcomplexEquiv)}`twistedHomologyTotalToOuter_borelMooreHomologyComplSubcomplexEquiv`,
+  also in the namespace {name}`TauCeti.LocalCoefficientSystem`: its characterization through the
+  relative classes of locally finite chains and excision.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 3 (derived neighbourhoods).
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
 -/
 
 public section
@@ -61,8 +65,8 @@ variable {R : Type u} [Ring R] {ι : Type v} {K : AbstractSimplicialComplex ι}
   (P : PreAbstractSimplicialComplex ι)
   (L : LocalCoefficientSystem.{u, v, max v w} R (TopCat.of (Realization K)))
 
-/-- The relative homology of an iterated open simplicial neighbourhood of the polyhedron of `P`
-modulo that polyhedron vanishes. -/
+/-- The relative homology of an iterated open simplicial neighbourhood of the polyhedron of
+{lean}`P` modulo that polyhedron vanishes. -/
 private lemma isZero_twistedHomology_iteratedOpenSimplicialNeighborhood (m k : ℕ) :
     IsZero ((TopPair.ofInclusion (X := TopCat.of (Realization K))
       (K.setOf_support_mem_subset_iteratedOpenSimplicialNeighborhood P m)).twistedHomology
@@ -73,11 +77,11 @@ private lemma isZero_twistedHomology_iteratedOpenSimplicialNeighborhood (m k : �
 
 variable (hfin : K.faces.Finite)
 
-/-- **Borel–Moore homology of the complement of a subcomplex.** For a simplicial complex `K` with
-finitely many faces, a precomplex `P` with polyhedron `|P|` in the realization `|K|`, and a local
-coefficient system `L` on `|K|`, the Borel–Moore homology of `|K| \ |P|`, with coefficients in the
-restriction of `L`, is the relative homology of `(|K|, |P|)`:
-`H^{BM}_j(|K| \ |P|; L) ≃ H_j(|K|, |P|; L)`. -/
+/-- *Borel–Moore homology of the complement of a subcomplex.* For a simplicial complex {lean}`K`
+with finitely many faces, a precomplex {lean}`P` with polyhedron $`|P|` in the realization $`|K|`,
+and a local coefficient system {lean}`L` on $`|K|`, the Borel–Moore homology of
+$`|K| \setminus |P|`, with coefficients in the restriction of {lean}`L`, is the relative homology of
+$`(|K|, |P|)`: $`H^{BM}_j(|K| \setminus |P|; L) \simeq H_j(|K|, |P|; L)`. -/
 def borelMooreHomologyComplSubcomplexEquiv (j : ℕ) :
     borelMooreHomology ((pullback
         (X := TopCat.of ↥({y | y.val.support ∈ P}ᶜ : Set (TopCat.of (Realization K))))
@@ -91,11 +95,12 @@ def borelMooreHomologyComplSubcomplexEquiv (j : ℕ) :
     (fun _ hW hPW ↦ K.exists_iteratedOpenSimplicialNeighborhood_subset P hfin hW hPW)
     (isZero_twistedHomology_iteratedOpenSimplicialNeighborhood P L) j
 
-/-- The isomorphism `H^{BM}_j(|K| \ |P|; L) ≃ H_j(|K|, |P|; L)` followed by the quotient to
-`H_j(|K|, |K| \ C; L)`, for any compact set `C` disjoint from `|P|`, sends a class to the relative
-class of its locally finite representatives in `H_j(|K| \ |P|, |K| \ (|P| ∪ C); L)`, followed by
-excision. Taking for `C` the complement of an iterated open simplicial neighbourhood of `|P|`, the
-quotient is an isomorphism, so this determines the isomorphism. -/
+/-- The isomorphism $`H^{BM}_j(|K| \setminus |P|; L) \simeq H_j(|K|, |P|; L)` followed by the
+quotient to $`H_j(|K|, |K| \setminus C; L)`, for any compact set {lean}`C` disjoint from $`|P|`,
+sends a class to the relative class of its locally finite representatives in
+$`H_j(|K| \setminus |P|, |K| \setminus (|P| \cup C); L)`, followed by excision. Taking for {lean}`C`
+the complement of an iterated open simplicial neighbourhood of $`|P|`, the quotient is an
+isomorphism, so this determines the isomorphism. -/
 theorem twistedHomologyTotalToOuter_borelMooreHomologyComplSubcomplexEquiv (j : ℕ)
     {C : Set (Realization K)} (hC : IsCompact C)
     (hCP : {y : Realization K | y.val.support ∈ P} ⊆ Cᶜ)

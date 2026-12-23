@@ -10,59 +10,65 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.ActingGroup
 public import TauCeti.Topology.Covering.Quotient
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.Topology.Homotopy.Monodromy.BasepointChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal cover and fundamental group of a lattice quotient
 
-Let `L` be a discrete additive subgroup of a topological additive group `E`, for instance a
-lattice in a finite-dimensional real or complex vector space. Then `L` acts on `E` by translation,
-and the orbit projection `q : E → E / L` onto the standard orbit space
-`AddAction.orbitRel.Quotient L E` is a quotient covering map for this action
-(`AddSubgroup.isAddQuotientCoveringMap_quotientMk`, in `TauCeti.Topology.Covering.Quotient`).
-A discrete submodule `L` of a topological module, the carrier used for complex tori, enters
-through `L.toAddSubgroup`, whose orbit space is definitionally that of `L`.
+Let $`L` be a discrete additive subgroup of a topological additive group $`E`, for instance a
+lattice in a finite-dimensional real or complex vector space. Then $`L` acts on $`E` by translation,
+and the orbit projection $`q : E \to E / L` onto the standard orbit space
+{name}`AddAction.orbitRel.Quotient` for $`L` acting on $`E` is a quotient covering map for this
+action ({name}`AddSubgroup.isAddQuotientCoveringMap_quotientMk`, in
+{module}`TauCeti.Topology.Covering.Quotient`). A discrete submodule $`L` of a topological module,
+the carrier used for complex tori, enters through {name}`Submodule.toAddSubgroup` of $`L`, whose
+orbit space is definitionally that of $`L`.
 
 Consequently:
 
-* when `E` is preconnected, translation identifies `L` with the deck group of `q`
-  (`AddSubgroup.orbitRelQuotientDeckMulEquiv`);
-* when `E` is commutative and simply connected, for instance a real topological vector space, `q`
-  is the universal cover of `E / L` and the fundamental group of `E / L` at every point is `L`
-  (`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv`).
+* when $`E` is preconnected, translation identifies $`L` with the deck group of $`q`
+  ({forward}`AddSubgroup.orbitRelQuotientDeckMulEquiv`);
+* when $`E` is commutative and simply connected, for instance a real topological vector space, $`q`
+  is the universal cover of $`E / L` and the fundamental group of $`E / L` at every point is $`L`
+  ({forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv`).
 
-The isomorphism `π₁(E / L, x) ≃* Multiplicative L` sends the class of a loop to its period
-displacement `Γ 1 - Γ 0`, for any lift `Γ : I → E` of the loop
-(`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fromPath`). Since `L` is commutative, it does
-not depend on a choice of lift of the basepoint, and it is compatible with changing the basepoint
-along a path (`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`).
-It is natural: a continuous additive map
-`f : E → E'` carrying `L` into `L'` acts on fundamental groups of the quotients, through any
-continuous map of quotients induced by `f`, as the restriction of `f` to the lattices
-(`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_map`).
+The isomorphism $`\pi_1(E / L, x) \simeq_{*} \operatorname{Multiplicative}(L)` sends the class of a
+loop to its period displacement $`\Gamma 1 - \Gamma 0`, for any lift $`\Gamma : I \to E` of the loop
+({forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fromPath`). Since $`L` is commutative,
+it does not depend on a choice of lift of the basepoint, and it is compatible with changing the
+basepoint along a path
+({forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`). It is
+natural: a continuous additive map $`f : E \to E'` carrying $`L` into $`L'` acts on fundamental
+groups of the quotients, through any continuous map of quotients induced by $`f`, as the restriction
+of $`f` to the lattices ({forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_map`).
 
 For a full lattice in a finite-dimensional complex vector space, this computes the universal
 cover, the deck group, and the fundamental group of a complex torus.
 
 ## Main declarations
 
-* `AddSubgroup.orbitRelQuotientDeckMulEquiv`: for preconnected `E`, the lattice is the deck group
-  of the orbit projection.
-* `AddSubgroup.orbitRelQuotientFundamentalGroupEquiv`: for simply connected `E`, the fundamental
-  group of `E / L` is `L`.
-* `AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_apply_eq_iff`: a loop class corresponds to
-  `l` exactly when its monodromy translates a lift of the basepoint by `l`.
-* `AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`: independence
-  of the basepoint.
-* `AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fromPath`: the period displacement of a lift.
-* `AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_map`: naturality in lattice-preserving maps.
+* {forward}`AddSubgroup.orbitRelQuotientDeckMulEquiv`: for preconnected $`E`, the lattice is the
+  deck group of the orbit projection.
+* {forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv`: for simply connected $`E`, the
+  fundamental group of $`E / L` is $`L`.
+* {forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_apply_eq_iff`: a loop class
+  corresponds to $`l` exactly when its monodromy translates a lift of the basepoint by $`l`.
+* {forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fundamentalGroupMulEquivOfPath`:
+  independence of the basepoint.
+* {forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_fromPath`: the period displacement of
+  a lift.
+* {forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_map`: naturality in lattice-preserving
+  maps.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1, Section 1.1.
 
-The fundamental-group comparison is Mathlib's `IsAddQuotientCoveringMap.fundamentalGroupEquiv`
-(Junyan Xu), and the deck-group comparison is `IsQuotientCoveringMap.deckMulEquiv`.
+The fundamental-group comparison is Mathlib's {name}`IsAddQuotientCoveringMap.fundamentalGroupEquiv`
+(Junyan Xu), and the deck-group comparison is {name}`IsQuotientCoveringMap.deckMulEquiv`.
 -/
 
 public section
@@ -76,13 +82,13 @@ section AddGroup
 variable {E : Type*} [AddGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   (L : AddSubgroup E) [DiscreteTopology L]
 
-/-- For preconnected `E`, translation identifies a discrete additive subgroup `L` with the deck
-group of the orbit projection `E → E / L`. -/
+/-- For preconnected {lean}`E`, translation identifies a discrete additive subgroup {lean}`L` with
+the deck group of the orbit projection $`E \to E / L`. -/
 noncomputable def orbitRelQuotientDeckMulEquiv [PreconnectedSpace E] :
     Multiplicative L ≃* deck (_root_.Quotient.mk (AddAction.orbitRel L E)) :=
   (L.isAddQuotientCoveringMap_quotientMk.toMultiplicative _).deckMulEquiv
 
-/-- The deck transformation attached to `l` is translation by `l`. -/
+/-- The deck transformation attached to {lean}`l` is translation by {lean}`l`. -/
 @[simp]
 theorem orbitRelQuotientDeckMulEquiv_apply [PreconnectedSpace E] (l : Multiplicative L) (v : E) :
     (L.orbitRelQuotientDeckMulEquiv l).val v = (l.toAdd : E) + v :=
@@ -95,18 +101,18 @@ variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGrou
 
 variable [SimplyConnectedSpace E]
 
-/-- For simply connected `E`, the fundamental group of the quotient `E / L` by a discrete
-additive subgroup is `L`, at every basepoint. A loop class corresponds to the element of `L` by
-which its monodromy translates a lift of the basepoint
-(`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_apply_eq_iff`); the choice of lift does not
-matter because `L` is commutative. -/
+/-- For simply connected {lean}`E`, the fundamental group of the quotient $`E / L` by a discrete
+additive subgroup is {lean}`L`, at every basepoint. A loop class corresponds to the element of
+{lean}`L` by which its monodromy translates a lift of the basepoint
+({forward}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv_apply_eq_iff`); the choice of lift does
+not matter because {lean}`L` is commutative. -/
 noncomputable def orbitRelQuotientFundamentalGroupEquiv (x : AddAction.orbitRel.Quotient L E) :
     FundamentalGroup (AddAction.orbitRel.Quotient L E) x ≃* Multiplicative L :=
   (L.isAddQuotientCoveringMap_quotientMk.fundamentalGroupEquiv ⟨x.out, x.out_eq⟩).trans
     MulOpposite.opMulEquiv.symm
 
-/-- A loop class at `x` corresponds to `l ∈ L` exactly when its monodromy moves a lift `e` of
-`x` to `l + e`. -/
+/-- A loop class at {lean}`x` corresponds to $`l \in L` exactly when its monodromy moves a lift
+{lean}`e` of {lean}`x` to $`l + e`. -/
 theorem orbitRelQuotientFundamentalGroupEquiv_apply_eq_iff {x : AddAction.orbitRel.Quotient L E}
     (e : _root_.Quotient.mk (AddAction.orbitRel L E) ⁻¹' {x})
     (γ : FundamentalGroup (AddAction.orbitRel.Quotient L E) x) (l : Multiplicative L) :
@@ -118,8 +124,8 @@ theorem orbitRelQuotientFundamentalGroupEquiv_apply_eq_iff {x : AddAction.orbitR
     hq.fundamentalGroupEquiv_eq _ e]
   exact hq.fundamentalGroupToMulOpposite_apply_eq_iff.trans eq_comm
 
-/-- **Independence of the base point.** Changing the base point along a path `p`, which
-conjugates loops by `p`, does not change the element of `L` attached to a loop class. -/
+/-- *Independence of the base point.* Changing the base point along a path {lean}`p`, which
+conjugates loops by {lean}`p`, does not change the element of {lean}`L` attached to a loop class. -/
 theorem orbitRelQuotientFundamentalGroupEquiv_fundamentalGroupMulEquivOfPath
     {x x' : AddAction.orbitRel.Quotient L E} (p : Path x x')
     (γ : FundamentalGroup (AddAction.orbitRel.Quotient L E) x) :
@@ -133,8 +139,8 @@ theorem orbitRelQuotientFundamentalGroupEquiv_fundamentalGroupMulEquivOfPath
   rw [hq.fundamentalGroupEquiv_eq _ (hq.isCoveringMap.monodromy (.mk p) e),
     hq.fundamentalGroupEquiv_fundamentalGroupMulEquivOfPath]
 
-/-- **Period displacement.** The class of a loop `γ` in `E / L` corresponds to `Γ 1 - Γ 0`, for
-any continuous lift `Γ : I → E` of `γ`. -/
+/-- *Period displacement.* The class of a loop {lean}`γ` in $`E / L` corresponds to
+{lean}`Γ 1 - Γ 0`, for any continuous lift $`\Gamma : I \to E` of {lean}`γ`. -/
 theorem orbitRelQuotientFundamentalGroupEquiv_fromPath {x : AddAction.orbitRel.Quotient L E}
     (γ : Path x x) (Γ : C(I, E)) (hΓ : _root_.Quotient.mk (AddAction.orbitRel L E) ∘ Γ = γ) :
     ((L.orbitRelQuotientFundamentalGroupEquiv x (.fromPath (.mk γ))).toAdd : E) = Γ 1 - Γ 0 := by
@@ -146,9 +152,10 @@ theorem orbitRelQuotientFundamentalGroupEquiv_fromPath {x : AddAction.orbitRel.Q
   rw [hq.isCoveringMap.monodromy_eq_apply_one hΓ rfl] at hl
   rw [hl, add_sub_cancel_right]
 
-/-- **Naturality.** Let `f : E → E'` be a continuous additive map and `φ : E / L → E' / L'` a
-continuous map induced by `f`, so that `f` carries `L` into `L'`. On fundamental groups, `φ` acts
-as the restriction of `f` to the lattices. -/
+/-- *Naturality.* Let $`f : E \to E'` be a continuous additive map and
+$`\varphi : E / L \to E' / L'` a continuous map induced by {lean}`f`, so that {lean}`f` carries
+{lean}`L` into {lean}`L'`. On fundamental groups, {lean}`φ` acts as the restriction of {lean}`f` to
+the lattices. -/
 theorem orbitRelQuotientFundamentalGroupEquiv_map {E' : Type*} [AddCommGroup E']
     [TopologicalSpace E'] [IsTopologicalAddGroup E'] [SimplyConnectedSpace E']
     (L' : AddSubgroup E') [DiscreteTopology L'] (f : E →+ E') (hf : Continuous f)

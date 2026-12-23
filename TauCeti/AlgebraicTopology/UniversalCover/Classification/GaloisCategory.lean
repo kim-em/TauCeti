@@ -10,55 +10,70 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Fundamenta
 public import TauCeti.CategoryTheory.Action.FintypeCat
 public import TauCeti.CategoryTheory.Galois.Transport
 public import TauCeti.Topology.Covering.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite covering spaces form a Galois category
 
-Let `X` be path connected, locally path connected and semilocally simply connected, and fix a
-basepoint `x₀`. This file proves that the finite covering spaces of `X` form a Galois category in
-the sense of SGA1, with fibre functor the fibre over `x₀`:
+Let $`X` be path connected, locally path connected and semilocally simply connected, and fix a
+basepoint $`x_0`. This file proves that the finite covering spaces of $`X` form a Galois category in
+the sense of SGA1, with fibre functor the fibre over $`x_0`:
 
-  `TauCeti.FiniteCoveringSpace.fiberFunctor x₀ : FiniteCoveringSpace X ⥤ FintypeCat`.
+  {forward}`TauCeti.FiniteCoveringSpace.fiberFunctor` at x₀, a functor from
+  {forward}`TauCeti.FiniteCoveringSpace` of X to {name}`FintypeCat`.
 
 This is the Galois-category lens on the classification of covering spaces; the fundamental-groupoid
-lens is `TauCeti.CoveringSpace.monodromyEquivalence` and the `π₁(X, x₀)`-set lens is
-`TauCeti.CoveringSpace.fiberActionEquivalence`.
+lens is {name}`TauCeti.CoveringSpace.monodromyEquivalence` and the $`\pi_1(X, x_0)`-set lens is
+{name}`TauCeti.CoveringSpace.fiberActionEquivalence`.
 
 Nothing here re-proves the axioms for covering spaces. The classification already identifies
-covering spaces of `X` with `π₁(X, x₀)`-sets, and that identification restricts to finite covers
-on one side and finite `π₁(X, x₀)`-sets on the other, because the fibre-action functor sends a
-cover to its fibre over `x₀`. Finiteness of *all* fibres is not an extra condition to carry
-across: over a path-connected base, one finite fibre forces the rest, which is
-`TauCeti.hasFiniteFibers_of_finite_fiber`. Mathlib proves that finite `G`-sets, in the form
-`Action FintypeCat G`, are a Galois category, and the axioms transport along an equivalence by
-`TauCeti.preGaloisCategory_of_equivalence` and `TauCeti.fiberFunctor_comp_of_equivalence`.
+covering spaces of $`X` with $`\pi_1(X, x_0)`-sets, and that identification restricts to finite
+covers on one side and finite $`\pi_1(X, x_0)`-sets on the other, because the fibre-action functor
+sends a cover to its fibre over $`x_0`. Finiteness of _all_ fibres is not an extra condition to
+carry across: over a path-connected base, one finite fibre forces the rest, which is
+{name}`TauCeti.hasFiniteFibers_of_finite_fiber`. Mathlib proves that finite $`G`-sets, in the form
+{name}`Action` over {name}`FintypeCat` for $`G`, are a Galois category, and the axioms transport
+along an equivalence by {name}`TauCeti.preGaloisCategory_of_equivalence` and
+{name}`TauCeti.fiberFunctor_comp_of_equivalence`.
 
-The resulting `PreGaloisCategory` and `GaloisCategory` instances are stated without reference to
-a basepoint, which is possible because both are propositions: the proof picks a point of the
-path-connected base and transports along the equivalence attached to it.
+The resulting {name (full := CategoryTheory.PreGaloisCategory)}`PreGaloisCategory` and
+{name (full := CategoryTheory.GaloisCategory)}`GaloisCategory` instances are stated without
+reference to a basepoint, which is possible because both are propositions: the proof picks a point
+of the path-connected base and transports along the equivalence attached to it.
 
 ## Main declarations
 
-* `TauCeti.FiniteCoveringSpace.finiteFiberActionFunctor`: the fibre over `x₀` with its monodromy
-  action, as a functor to finite `π₁(X, x₀)`-sets, with `finiteFiberActionFunctor_obj_obj`,
-  `finiteFiberActionFunctor_obj_obj_ρ_apply`, `finiteFiberActionFunctor_obj_obj_mulAction` and
-  `finiteFiberActionFunctor_map_hom_hom` computing it.
-* `TauCeti.FiniteCoveringSpace.finiteFiberActionEquivalence`: **finite covering spaces of `X` are
-  equivalent to finite `π₁(X, x₀)`-sets.**
-* `TauCeti.FiniteCoveringSpace.fiberActionFintypeCatEquivalence`: the same equivalence, valued in
-  Mathlib's `Action FintypeCat`.
-* `TauCeti.FiniteCoveringSpace.fiberFunctor`: the fibre over `x₀`, as a functor to `FintypeCat`,
-  with `fiberFunctor_obj` and `fiberFunctor_map_hom` computing it.
-* `TauCeti.FiniteCoveringSpace.instPreGaloisCategory` and
-  `TauCeti.FiniteCoveringSpace.instGaloisCategory`: **the finite covering spaces of `X` form a
-  Galois category.**
-* `TauCeti.FiniteCoveringSpace.instFiberFunctor`: **the fibre over `x₀` is a fibre functor.**
+* {forward}`TauCeti.FiniteCoveringSpace.finiteFiberActionFunctor`: the fibre over $`x_0` with its
+  monodromy action, as a functor to finite $`\pi_1(X, x_0)`-sets, with
+  {forward (full := TauCeti.FiniteCoveringSpace.finiteFiberActionFunctor_obj_obj)}`finiteFiberActionFunctor_obj_obj`,
+  {forward (full := TauCeti.FiniteCoveringSpace.finiteFiberActionFunctor_obj_obj_ρ_apply)}`finiteFiberActionFunctor_obj_obj_ρ_apply`,
+  {forward (full := TauCeti.FiniteCoveringSpace.finiteFiberActionFunctor_obj_obj_mulAction)}`finiteFiberActionFunctor_obj_obj_mulAction`
+  and
+  {forward (full := TauCeti.FiniteCoveringSpace.finiteFiberActionFunctor_map_hom_hom)}`finiteFiberActionFunctor_map_hom_hom`
+  computing it.
+* {forward}`TauCeti.FiniteCoveringSpace.finiteFiberActionEquivalence`: *finite covering spaces of
+  $`X` are equivalent to finite $`\pi_1(X, x_0)`-sets.*
+* {forward}`TauCeti.FiniteCoveringSpace.fiberActionFintypeCatEquivalence`: the same equivalence,
+  valued in Mathlib's {lean}`Action FintypeCat`.
+* {forward}`TauCeti.FiniteCoveringSpace.fiberFunctor`: the fibre over $`x_0`, as a functor to
+  {name}`FintypeCat`, with
+  {forward (full := TauCeti.FiniteCoveringSpace.fiberFunctor_obj)}`fiberFunctor_obj` and
+  {forward (full := TauCeti.FiniteCoveringSpace.fiberFunctor_map_hom)}`fiberFunctor_map_hom`
+  computing it.
+* {forward}`TauCeti.FiniteCoveringSpace.instPreGaloisCategory` and
+  {forward}`TauCeti.FiniteCoveringSpace.instGaloisCategory`: *the finite covering spaces of $`X`
+  form a Galois category.*
+* {forward}`TauCeti.FiniteCoveringSpace.instFiberFunctor`: *the fibre over $`x_0` is a fibre
+  functor.*
 
 ## References
 
-This file phrases the classification through Mathlib's `Mathlib/CategoryTheory/Galois`; see also
-SGA1, Exposé V, and Lenstra, *Galois theory for schemes*, Section 3. It consumes the `π₁(X, x₀)`-set
-classification of `TauCeti.AlgebraicTopology.UniversalCover.Classification.FundamentalGroupAction`.
+This file phrases the classification through Mathlib's
+{module}`Mathlib.CategoryTheory.Galois.Basic`; see also SGA1, Exposé V, and Lenstra, _Galois theory
+for schemes_, Section 3. It consumes the $`\pi_1(X, x_0)`-set classification of
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.FundamentalGroupAction`.
 -/
 
 public section
@@ -95,8 +110,8 @@ private theorem cast_mulAction_of_action_eq {G : Type u} [Monoid G]
   subst B
   rfl
 
-/-- The functor taking a finite covering space of `X` to the fibre over `x₀`, a finite set with
-the monodromy action of `π₁(X, x₀)`. -/
+/-- The functor taking a finite covering space of {lean}`X` to the fibre over {lean}`x₀`, a finite
+set with the monodromy action of $`\pi_1(X, x_0)`. -/
 def finiteFiberActionFunctor :
     FiniteCoveringSpace X ⥤ FiniteAction.{u} (FundamentalGroup X x₀) :=
   ObjectProperty.lift _ (forget X ⋙ CoveringSpace.fiberActionFunctor x₀) fun p =>
@@ -118,7 +133,7 @@ theorem finiteFiberActionFunctor_obj_obj_V (p : FiniteCoveringSpace X) :
   congrArg Action.V (finiteFiberActionFunctor_obj_obj x₀ p)
 
 omit [PathConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
-/-- A loop class acts on the fibre of a finite cover over `x₀` by monodromy. -/
+/-- A loop class acts on the fibre of a finite cover over {lean}`x₀` by monodromy. -/
 @[simp]
 theorem finiteFiberActionFunctor_obj_obj_ρ_apply (p : FiniteCoveringSpace X)
     (g : FundamentalGroup X x₀) (e : ⇑p.proj ⁻¹' {x₀}) :
@@ -136,8 +151,8 @@ theorem finiteFiberActionFunctor_obj_obj_ρ_apply (p : FiniteCoveringSpace X)
     (CoveringSpace.fiberActionFunctor_obj_ρ_apply x₀ ((forget X).obj p) g e)
 
 omit [PathConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
-/-- The `MulAction` carried by the fibre of a finite cover over `x₀` is Mathlib's monodromy
-action. -/
+/-- The {name}`MulAction` carried by the fibre of a finite cover over {lean}`x₀` is Mathlib's
+monodromy action. -/
 theorem finiteFiberActionFunctor_obj_obj_mulAction (p : FiniteCoveringSpace X) :
     cast (congrArg (fun A : Action (Type u) (FundamentalGroup X x₀) =>
       MulAction (FundamentalGroup X x₀) A.V)
@@ -159,7 +174,7 @@ private theorem finiteFiberActionFunctor_map_hom_hom_heq
   rfl
 
 omit [PathConnectedSpace X] [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] in
-/-- A map of finite covering spaces acts on the fibre over `x₀` by restriction. -/
+/-- A map of finite covering spaces acts on the fibre over {lean}`x₀` by restriction. -/
 @[simp]
 theorem finiteFiberActionFunctor_map_hom_hom {p q : FiniteCoveringSpace X} (f : p ⟶ q)
     (e : ⇑p.proj ⁻¹' {x₀}) :
@@ -180,8 +195,9 @@ theorem finiteFiberActionFunctor_map_hom_hom {p q : FiniteCoveringSpace X} (f : 
         ConcreteCategory.hom k e)
       (CoveringSpace.fiberActionFunctor_map_hom x₀ ((forget X).map f)))
 
-/-- The fibre-action functor of finite covers, followed by the inclusion of finite `π₁(X, x₀)`-sets
-into all of them, is the fibre-action functor of covers restricted to finite ones. -/
+/-- The fibre-action functor of finite covers, followed by the inclusion of finite
+$`\pi_1(X, x_0)`-sets into all of them, is the fibre-action functor of covers restricted to finite
+ones. -/
 def finiteFiberActionFunctorCompForgetIso :
     finiteFiberActionFunctor x₀ ⋙ FiniteAction.forget (FundamentalGroup X x₀) ≅
       forget X ⋙ CoveringSpace.fiberActionFunctor x₀ :=
@@ -193,11 +209,11 @@ instance finiteFiberActionFunctor_faithful : (finiteFiberActionFunctor x₀).Fai
 instance finiteFiberActionFunctor_full : (finiteFiberActionFunctor x₀).Full :=
   Functor.Full.of_comp_faithful_iso (finiteFiberActionFunctorCompForgetIso x₀)
 
-/-- **Every finite `π₁(X, x₀)`-set is the fibre action of a finite covering space.**
+/-- *Every finite $`\pi_1(X, x_0)`-set is the fibre action of a finite covering space.*
 
-The cover realising it as a `π₁(X, x₀)`-set is one of the classification; its fibre over `x₀` is
-finite because it is isomorphic to the given set, and then all of its fibres are finite because
-the base is path connected. -/
+The cover realising it as a $`\pi_1(X, x_0)`-set is one of the classification; its fibre over
+{lean}`x₀` is finite because it is isomorphic to the given set, and then all of its fibres are
+finite because the base is path connected. -/
 instance finiteFiberActionFunctor_essSurj : (finiteFiberActionFunctor x₀).EssSurj where
   mem_essImage A := by
     let q := (CoveringSpace.fiberActionFunctor x₀).objPreimage A.obj
@@ -212,9 +228,9 @@ instance finiteFiberActionFunctor_essSurj : (finiteFiberActionFunctor x₀).EssS
 instance finiteFiberActionFunctor_isEquivalence :
     (finiteFiberActionFunctor x₀).IsEquivalence where
 
-/-- **Finite covering spaces of `X` are equivalent to finite `π₁(X, x₀)`-sets.**
+/-- *Finite covering spaces of {lean}`X` are equivalent to finite $`\pi_1(X, x_0)`-sets.*
 
-This is the restriction of `TauCeti.CoveringSpace.fiberActionEquivalence` to finite covers. -/
+This is the restriction of {name}`TauCeti.CoveringSpace.fiberActionEquivalence` to finite covers. -/
 def finiteFiberActionEquivalence :
     FiniteCoveringSpace X ≌ FiniteAction.{u} (FundamentalGroup X x₀) :=
   (finiteFiberActionFunctor x₀).asEquivalence
@@ -224,8 +240,8 @@ theorem finiteFiberActionEquivalence_functor :
     (finiteFiberActionEquivalence x₀).functor = finiteFiberActionFunctor x₀ :=
   (rfl)
 
-/-- **Finite covering spaces of `X` are equivalent to actions of `π₁(X, x₀)` on finite sets**, in
-Mathlib's `Action FintypeCat` form. -/
+/-- *Finite covering spaces of {lean}`X` are equivalent to actions of $`\pi_1(X, x_0)` on finite
+sets*, in Mathlib's {lean}`Action FintypeCat` form. -/
 def fiberActionFintypeCatEquivalence :
     FiniteCoveringSpace X ≌ Action FintypeCat.{u} (FundamentalGroup X x₀) :=
   (finiteFiberActionEquivalence x₀).trans (FiniteAction.equivalenceActionFintypeCat _)
@@ -240,7 +256,7 @@ theorem fiberActionFintypeCatEquivalence_functor :
     rw [Equivalence.trans_functor, finiteFiberActionEquivalence_functor,
       FiniteAction.equivalenceActionFintypeCat_functor]
 
-/-- The fibre of a finite covering space over `x₀`, as a functor to finite sets. -/
+/-- The fibre of a finite covering space over {lean}`x₀`, as a functor to finite sets. -/
 -- Expose the body so actions transported through the classification equivalence act
 -- definitionally on the values of this functor.
 @[expose] def fiberFunctor : FiniteCoveringSpace X ⥤ FintypeCat.{u} :=
@@ -298,7 +314,7 @@ private theorem fiberFunctor_map_hom_heq {p q : FiniteCoveringSpace X} (f : p �
       (CoveringSpace.fiberActionFunctor_map_hom x₀ ((forget X).map f)))
   exact h₁.trans (h₂.trans (h₃.trans h₄))
 
-/-- A map of finite covering spaces acts on the fibre over `x₀` by restriction. -/
+/-- A map of finite covering spaces acts on the fibre over {lean}`x₀` by restriction. -/
 @[simp]
 theorem fiberFunctor_map_hom {p q : FiniteCoveringSpace X} (f : p ⟶ q)
     (e : ⇑p.proj ⁻¹' {x₀}) :
@@ -309,20 +325,20 @@ theorem fiberFunctor_map_hom {p q : FiniteCoveringSpace X} (f : p ⟶ q)
   exact cast_apply_of_heq (fiberFunctor_obj x₀ p) (fiberFunctor_obj x₀ q)
     (fiberFunctor_map_hom_heq x₀ f) e
 
-/-- **The finite covering spaces of `X` satisfy the axioms (G1)–(G3) of a Galois category.**
+/-- *The finite covering spaces of {lean}`X` satisfy the axioms (G1)–(G3) of a Galois category.*
 
-They are equivalent to the finite `π₁(X, x₀)`-sets, which Mathlib proves are a pre-Galois
+They are equivalent to the finite $`\pi_1(X, x_0)`-sets, which Mathlib proves are a pre-Galois
 category. The statement does not mention a basepoint; the proof picks one. -/
 instance instPreGaloisCategory : PreGaloisCategory (FiniteCoveringSpace X) := by
   obtain ⟨x₀⟩ := (inferInstance : Nonempty (X : Type u))
   exact preGaloisCategory_of_equivalence (fiberActionFintypeCatEquivalence x₀)
 
-/-- **The fibre over `x₀` is a fibre functor**: it satisfies the axioms (G4)–(G6). -/
+/-- *The fibre over {lean}`x₀` is a fibre functor*: it satisfies the axioms (G4)–(G6). -/
 instance instFiberFunctor : PreGaloisCategory.FiberFunctor (fiberFunctor x₀) :=
   fiberFunctor_comp_of_equivalence (fiberActionFintypeCatEquivalence x₀) _
 
-/-- **The finite covering spaces of a path-connected, locally path-connected, semilocally simply
-connected space form a Galois category.** -/
+/-- *The finite covering spaces of a path-connected, locally path-connected, semilocally simply
+connected space form a Galois category.* -/
 instance instGaloisCategory : GaloisCategory (FiniteCoveringSpace X) := by
   obtain ⟨x₀⟩ := (inferInstance : Nonempty (X : Type u))
   exact galoisCategory_of_equivalence (fiberActionFintypeCatEquivalence x₀)

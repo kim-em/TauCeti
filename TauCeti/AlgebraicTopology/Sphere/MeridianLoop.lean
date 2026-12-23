@@ -11,57 +11,64 @@ public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.AlgebraicTopology.Sphere.Stiefel.MeridianProduct
 public import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The meridian loops generate the homology of the loop space of a sphere
 
-Let `p` be a point of the unit sphere `Sⁿ` of a real inner product space `E`, `n ≥ 2`, and fix a
-unit vector `u₀ ⊥ p`. Each unit vector `w ⊥ p` gives the loop `λ(w) = γ_w · γ_{u₀}⁻¹` at `p`
-(`TauCeti.meridianLoopFixedReturn p u₀ w`): along the meridian `γ_w` in the direction `w` to `-p`,
-and back along the meridian `γ_{u₀}`. The family `λ : S(p^⊥) → Ω_p Sⁿ` of these loops,
-parametrized by the unit sphere `S(p^⊥) ≅ Sⁿ⁻¹` of the tangent space at `p`, induces an
-isomorphism
+Let $`p` be a point of the unit sphere $`S^n` of a real inner product space $`E`, $`n \ge 2`, and
+fix a unit vector $`u_0 \bot p`. Each unit vector $`w \bot p` gives the loop
+$`\lambda(w) = \gamma_w \cdot \gamma_{u_0}^{-1}` at $`p`
+($`\operatorname{meridianLoopFixedReturn}(p, u_0, w)`): along the meridian $`\gamma_w` in the
+direction $`w` to $`-p`, and back along the meridian $`\gamma_{u_0}`. The family
+$`\lambda : S(p^\perp) \to \Omega_p S^n` of these loops, parametrized by the unit sphere
+$`S(p^\perp) \cong S^{n-1}` of the tangent space at $`p`, induces an isomorphism
 
-`λ_* : Hₙ₋₁(S(p^⊥); ℤ) ≅ Hₙ₋₁(Ω_p Sⁿ; ℤ)`
+$`\lambda_* : H_{n-1}(S(p^\perp); \mathbb{Z}) \cong H_{n-1}(\Omega_p S^n; \mathbb{Z})`
 
-(`TauCeti.isIso_singularHomologyFunctor_map_meridianLoopFixedReturn`). So the class
-`x = λ_*[Sⁿ⁻¹]` generates `Hₙ₋₁(Ω_p Sⁿ; ℤ) ≅ ℤ`. In the proof of Proposition 6.17 of
-Barraud–Damian–Humilière–Oancea this class is the degree `n - 1` generator of the Pontryagin ring
-`H_*(Ω_p Sⁿ)`, there obtained from Morse homology with DG coefficients of the height function;
-here it is identified directly.
+({forward}`TauCeti.isIso_singularHomologyFunctor_map_meridianLoopFixedReturn`). So the class
+$`x = \lambda_*[S^{n-1}]` generates $`H_{n-1}(\Omega_p S^n; \mathbb{Z}) \cong \mathbb{Z}`. In the
+proof of Proposition 6.17 of Barraud–Damian–Humilière–Oancea this class is the degree $`n - 1`
+generator of the Pontryagin ring $`H_*(\Omega_p S^n)`, there obtained from Morse homology with DG
+coefficients of the height function; here it is identified directly.
 
 ## Proof
 
-The family `λ` sends the base point `u₀` to `γ_{u₀} · γ_{u₀}⁻¹`, not to the constant loop, so its
-Hurewicz classes are read after transporting along the path of loops `χ_{u₀}⁻¹`
-(`TauCeti.meridianContraction`) to the constant loop; transport does not change Hurewicz classes
-(`HomotopyGroup.hurewicz_homotopyGroupTransport`).
+The family $`\lambda` sends the base point $`u_0` to $`\gamma_{u_0} \cdot \gamma_{u_0}^{-1}`, not to
+the constant loop, so its Hurewicz classes are read after transporting along the path of loops
+$`\chi_{u_0}^{-1}` ({name}`TauCeti.meridianContraction`) to the constant loop; transport does not
+change Hurewicz classes ({name}`HomotopyGroup.hurewicz_homotopyGroupTransport`).
 
-* A generalized loop `c` of `S(p^⊥)` at `u₀` that is a homeomorphism off the boundary of its cube
-  (`TauCeti.exists_genLoop_sphere`) has a Hurewicz class generating `Hₙ₋₁(S(p^⊥); ℤ)`.
-* Read through `λ`, transported to the constant loop and shifted from `Ω_p Sⁿ` to `Sⁿ`, it becomes
-  a cube of `Sⁿ`. Off the meridian `γ_{u₀}`, this cube is the meridian `γ_{c(y)}` at twice the time,
-  for `y` in the half-size inner cube: the transport collar and the return halves of the loops all
-  run along `γ_{u₀}`. Every point off `γ_{u₀}` lies on exactly one meridian, at one time
-  (`TauCeti.eq_and_eq_of_sphereMeridian_eq`, `TauCeti.exists_sphereMeridian_eq`), so the cube
-  covers the open complement of `γ_{u₀}` exactly once, and its Hurewicz class generates
-  `Hₙ(Sⁿ; ℤ)` (`GenLoop.isIso_hurewicz_of_bijOn_toSphere`).
-* By the Hurewicz theorem for `Sⁿ`, the Hurewicz criterion for the `(n - 2)`-connected loop space
-  `Ω_p Sⁿ`, and the loop-space shift `πₙ₋₁(Ω_p Sⁿ) ≅ πₙ(Sⁿ)`
-  (`HomotopyGroup.isIso_hurewicz_genLoopLoopHomeomorph_iff`), the transported class generates
-  `Hₙ₋₁(Ω_p Sⁿ; ℤ)`, so `λ_*` carries a generator to a generator.
+* A generalized loop $`c` of $`S(p^\perp)` at $`u_0` that is a homeomorphism off the boundary of its
+  cube ({name}`TauCeti.exists_genLoop_sphere`) has a Hurewicz class generating
+  $`H_{n-1}(S(p^\perp); \mathbb{Z})`.
+* Read through $`\lambda`, transported to the constant loop and shifted from $`\Omega_p S^n` to
+  $`S^n`, it becomes a cube of $`S^n`. Off the meridian $`\gamma_{u_0}`, this cube is the meridian
+  $`\gamma_{c(y)}` at twice the time, for $`y` in the half-size inner cube: the transport collar and
+  the return halves of the loops all run along $`\gamma_{u_0}`. Every point off $`\gamma_{u_0}` lies
+  on exactly one meridian, at one time ({name}`TauCeti.eq_and_eq_of_sphereMeridian_eq`,
+  {name}`TauCeti.exists_sphereMeridian_eq`), so the cube covers the open complement of
+  $`\gamma_{u_0}` exactly once, and its Hurewicz class generates $`H_n(S^n; \mathbb{Z})`
+  ({name}`GenLoop.isIso_hurewicz_of_bijOn_toSphere`).
+* By the Hurewicz theorem for $`S^n`, the Hurewicz criterion for the $`(n - 2)`-connected loop space
+  $`\Omega_p S^n`, and the loop-space shift $`\pi_{n-1}(\Omega_p S^n) \cong \pi_n(S^n)`
+  ({name}`HomotopyGroup.isIso_hurewicz_genLoopLoopHomeomorph_iff`), the transported class generates
+  $`H_{n-1}(\Omega_p S^n; \mathbb{Z})`, so $`\lambda_*` carries a generator to a generator.
 
 ## Main results
 
-* `TauCeti.isIso_singularHomologyFunctor_map_meridianLoopFixedReturn`: for `n ≥ 2`, the meridian
-  loops `w ↦ γ_w · γ_{u₀}⁻¹` induce an isomorphism `Hₙ₋₁(S(p^⊥); ℤ) ≅ Hₙ₋₁(Ω_p Sⁿ; ℤ)`.
+* {forward}`TauCeti.isIso_singularHomologyFunctor_map_meridianLoopFixedReturn`: for $`n \ge 2`, the
+  meridian loops $`w \mapsto \gamma_w \cdot \gamma_{u_0}^{-1}` induce an isomorphism
+  $`H_{n-1}(S(p^\perp); \mathbb{Z}) \cong H_{n-1}(\Omega_p S^n; \mathbb{Z})`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4.2, proofs of Propositions 6.17 and
   6.18.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1 (change of base point) and Section 4.2 (the Hurewicz theorem).
 -/
 
@@ -83,16 +90,16 @@ section Meridian
 variable {k : ℕ} (u₀ : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1)
   (c : Ω^ (Fin k) (sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) u₀)
 
-/-- The cube of the sphere attached to a generalized loop `c` of `S(p^⊥)` at `u₀`: read through
-the meridian loops `w ↦ γ_w · γ_{u₀}⁻¹`, transported to the constant loop along `χ_{u₀}⁻¹`, and
-shifted from the loop space to the sphere. -/
+/-- The cube of the sphere attached to a generalized loop {lean}`c` of $`S(p^\perp)` at {lean}`u₀`:
+read through the meridian loops $`w \mapsto \gamma_w \cdot \gamma_{u_0}^{-1}`, transported to the
+constant loop along $`\chi_{u_0}^{-1}`, and shifted from the loop space to the sphere. -/
 private def meridianCube : Ω^ (Fin (k + 1)) (sphere (0 : E) 1) p :=
   GenLoop.genLoopLoopHomeomorph p k (GenLoop.transport (meridianContraction p u₀).symm
     (GenLoop.map (meridianLoopFixedReturn p u₀) (meridianLoopFixedReturn_apply p u₀ u₀) c))
 
-/-- The cube of the transported meridian loops: on the half-size cube in the first `k`
-coordinates it reads the loops `γ_w · γ_{u₀}⁻¹` along `c`, and outside it runs the path of loops
-`χ_{u₀}⁻¹`. -/
+/-- The cube of the transported meridian loops: on the half-size cube in the first {lean}`k`
+coordinates it reads the loops $`\gamma_w \cdot \gamma_{u_0}^{-1}` along {lean}`c`, and outside it
+runs the path of loops $`\chi_{u_0}^{-1}`. -/
 private theorem meridianCube_apply (z : I^(Fin (k + 1))) :
     meridianCube p u₀ c z =
       if cubeRadius (fun i : Fin k ↦ z i.castSucc) ≤ 1 / 2 then
@@ -104,8 +111,9 @@ private theorem meridianCube_apply (z : I^(Fin (k + 1))) :
   · rw [GenLoop.map_apply, meridianLoopFixedReturn_apply]
   · rfl
 
-/-- Off the meridian `γ_{u₀}`, the cube of the transported meridian loops is on the first half of
-a loop `γ_w · γ_{u₀}⁻¹`, so it is the meridian `γ_w` at twice the last coordinate. -/
+/-- Off the meridian $`\gamma_{u_0}`, the cube of the transported meridian loops is on the first
+half of a loop $`\gamma_w \cdot \gamma_{u_0}^{-1}`, so it is the meridian $`\gamma_w` at twice the
+last coordinate. -/
 private theorem meridianCube_eq_sphereMeridian {z : I^(Fin (k + 1))}
     (hz : meridianCube p u₀ c z ∉ range (sphereMeridian p u₀)) :
     cubeRadius (fun i : Fin k ↦ z i.castSucc) ≤ 1 / 2 ∧ ∃ ht : (z (Fin.last k) : ℝ) ≤ 1 / 2,
@@ -121,8 +129,9 @@ private theorem meridianCube_eq_sphereMeridian {z : I^(Fin (k + 1))}
     · exact absurd ⟨_, (Path.symm_apply _ _).symm⟩ hz
   · exact absurd (meridianContraction_apply_mem_range p u₀ _ _) hz
 
-/-- **The cube of the transported meridian loops covers the complement of `γ_{u₀}` once**, when
-`c` covers `S(p^⊥)` off `u₀` and identifies only points of the boundary of its cube. -/
+/-- *The cube of the transported meridian loops covers the complement of $`\gamma_{u_0}` once*, when
+{lean}`c` covers $`S(p^\perp)` off {lean}`u₀` and identifies only points of the boundary of its
+cube. -/
 private theorem bijOn_toSphere_meridianCube (hcs : ∀ q, q ≠ u₀ → ∃ y, c y = q)
     (hci : ∀ y z, c y = c z → y = z ∨ y ∈ Cube.boundary (Fin k) ∧ z ∈ Cube.boundary (Fin k)) :
     BijOn (GenLoop.toSphere (meridianCube p u₀ c))
@@ -174,9 +183,10 @@ private theorem bijOn_toSphere_meridianCube (hcs : ∀ q, q ≠ u₀ → ∃ y, 
 
 end Meridian
 
-/-- The cube of the transported meridian loops has a Hurewicz class generating `Hₙ(Sⁿ; ℤ)`, when
-`c` covers `S(p^⊥)` off `u₀` and identifies only points of the boundary of its cube: it covers the
-nonempty open complement of the meridian `γ_{u₀}` once. -/
+/-- The cube of the transported meridian loops has a Hurewicz class generating
+$`H_n(S^n; \mathbb{Z})`, when {lean}`c` covers $`S(p^\perp)` off {lean}`u₀` and identifies only
+points of the boundary of its cube: it covers the nonempty open complement of the meridian
+$`\gamma_{u_0}` once. -/
 private theorem isIso_hurewicz_meridianCube {m : ℕ} (hE : finrank ℝ E = m + 3)
     (u₀ : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (c : Ω^ (Fin (m + 1)) (sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) u₀)
     (hcs : ∀ q, q ≠ u₀ → ∃ y, c y = q)
@@ -200,16 +210,17 @@ private theorem isIso_hurewicz_meridianCube {m : ℕ} (hE : finrank ℝ E = m + 
 
 /-! ### The class of the meridian loops -/
 
-/-- **The meridian loops generate the homology of the loop space of a sphere.** Let `E` have
-dimension `m + 3`, so that its unit sphere is `Sⁿ` with `n = m + 2 ≥ 2`, and let `p` be a point of
-`Sⁿ`. For a fixed unit vector `u₀ ⊥ p`, the family of loops at `p`
+/-- *The meridian loops generate the homology of the loop space of a sphere.* Let {lean}`E` have
+dimension $`m + 3`, so that its unit sphere is $`S^n` with $`n = m + 2 \ge 2`, and let {lean}`p` be
+a point of $`S^n`. For a fixed unit vector $`u_0 \bot p`, the family of loops at {lean}`p`
 
-`λ : S(p^⊥) → Ω_p Sⁿ`, `w ↦ γ_w · γ_{u₀}⁻¹`,
+$`\lambda : S(p^\perp) \to \Omega_p S^n`, $`w \mapsto \gamma_w \cdot \gamma_{u_0}^{-1}`,
 
-which runs to `-p` along the meridian in the direction `w` and back along the meridian in the
-direction `u₀` (`TauCeti.meridianLoopFixedReturn`), induces an isomorphism
-`λ_* : Hₙ₋₁(S(p^⊥); ℤ) ≅ Hₙ₋₁(Ω_p Sⁿ; ℤ)`. As `S(p^⊥)` is a sphere of dimension `n - 1`, this says
-that `λ_*` sends the fundamental class of `S(p^⊥)` to a generator of `Hₙ₋₁(Ω_p Sⁿ; ℤ) ≅ ℤ`. -/
+which runs to $`-p` along the meridian in the direction $`w` and back along the meridian in the
+direction {lean}`u₀` ({name}`TauCeti.meridianLoopFixedReturn`), induces an isomorphism
+$`\lambda_* : H_{n-1}(S(p^\perp); \mathbb{Z}) \cong H_{n-1}(\Omega_p S^n; \mathbb{Z})`. As
+$`S(p^\perp)` is a sphere of dimension $`n - 1`, this says that $`\lambda_*` sends the fundamental
+class of $`S(p^\perp)` to a generator of $`H_{n-1}(\Omega_p S^n; \mathbb{Z}) \cong \mathbb{Z}`. -/
 theorem isIso_singularHomologyFunctor_map_meridianLoopFixedReturn {m : ℕ}
     (hE : finrank ℝ E = m + 3)
     (u₀ : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) :

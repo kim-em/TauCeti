@@ -11,47 +11,51 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Classification.RecoveredS
 public import TauCeti.Topology.Covering.Factorization
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois correspondence is a correspondence of towers of covers
 
-Pointed connected covers of `(X, x)` are classified by the subgroup of `π₁(X, x)` they recover,
-and `IsCoveringMap.exists_continuousMap_comp_eq_iff_range_le` already says that a map of
+Pointed connected covers of $`(X, x)` are classified by the subgroup of $`\pi_1(X, x)` they recover,
+and {name}`IsCoveringMap.exists_continuousMap_comp_eq_iff_range_le` already says that a map of
 pointed covers exists exactly when the recovered subgroups are nested. What that statement leaves
 open is what kind of map it is. This file upgrades it: when the target cover is locally connected,
 the map is itself a covering map, so a nesting of subgroups is realized by an intermediate
 covering and not merely by a continuous comparison.
 
-The upgrade is `IsCoveringMap.of_comp_eq`, which needs nothing about the subgroups: any
+The upgrade is {name}`IsCoveringMap.of_comp_eq`, which needs nothing about the subgroups: any
 continuous map between two covering spaces of the same base is a covering map when its target is
 locally connected.
 
 Specializing to the covers built from subgroups turns the classification into an order statement.
-For `H, K ≤ π₁(X, x₀)` the cover `UniversalCover x₀ / H` covers `UniversalCover x₀ / K`
-compatibly with basepoints exactly when `H ≤ K`, because those covers recover `H` and `K`. The
-universal cover itself sits above all nonempty covers after choosing points in a common fibre.
-This is recorded separately because it needs no subgroup: the universal lifting property produces
-the comparison map, and the upgrade above makes that map a covering map.
+For $`H, K \le \pi_1(X, x_0)` the cover $`\operatorname{UniversalCover}(x_0) / H` covers
+$`\operatorname{UniversalCover}(x_0) / K` compatibly with basepoints exactly when $`H \le K`,
+because those covers recover $`H` and $`K`. The universal cover itself sits above all nonempty
+covers after choosing points in a common fibre. This is recorded separately because it needs no
+subgroup: the universal lifting property produces the comparison map, and the upgrade above makes
+that map a covering map.
 
 ## Main declarations
 
-* `IsCoveringMap.exists_isCoveringMap_comp_eq_iff_range_le`: **a pointed cover covers another,
-  by a covering map over the base, exactly when the recovered subgroups are nested.**
-* `TauCeti.UniversalCover.exists_isCoveringMap_comp_eq_proj`: **the universal cover covers a
-  nonempty covering space of `X` after choosing points in a common fibre.**
-* `TauCeti.UniversalCover.exists_isCoveringMap_subgroupQuotientProj_comp_eq_iff_le`: **the cover
-  attached to `H` covers the cover attached to `K` exactly when `H ≤ K`.**
-* `TauCeti.UniversalCover.range_mapOfEq_subgroupCover`: the cover attached to `H`, pointed at the
-  class of the constant path, recovers `H`.
-* `TauCeti.UniversalCover.card_subgroupCover_fiber`: the cover attached to `H` has degree the
-  index of `H`.
+* {forward}`IsCoveringMap.exists_isCoveringMap_comp_eq_iff_range_le`: *a pointed cover covers
+  another, by a covering map over the base, exactly when the recovered subgroups are nested.*
+* {forward}`TauCeti.UniversalCover.exists_isCoveringMap_comp_eq_proj`: *the universal cover covers a
+  nonempty covering space of $`X` after choosing points in a common fibre.*
+* {forward}`TauCeti.UniversalCover.exists_isCoveringMap_subgroupQuotientProj_comp_eq_iff_le`: *the
+  cover attached to $`H` covers the cover attached to $`K` exactly when $`H \le K`.*
+* {forward}`TauCeti.UniversalCover.range_mapOfEq_subgroupCover`: the cover attached to $`H`, pointed
+  at the class of the constant path, recovers $`H`.
+* {forward}`TauCeti.UniversalCover.card_subgroupCover_fiber`: the cover attached to $`H` has degree
+  the index of $`H`.
 
 ## References
 
 This work consumes the based-path universal cover adapted from Kim Morrison's
-[mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292), the lifting
-criterion in Mathlib's `Topology/Homotopy/Lifting.lean` due to Junyan Xu, and the covers attached
-to subgroups already built here. The mathematics is Hatcher, *Algebraic Topology*, Section 1.3.
+[mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292), the lifting criterion
+in Mathlib's {module}`Mathlib.Topology.Homotopy.Lifting` due to Junyan Xu, and the covers attached
+to subgroups already built here. The mathematics is Hatcher, _Algebraic Topology_, Section 1.3.
 -/
 
 public section
@@ -64,12 +68,12 @@ open _root_.FundamentalGroup
 variable {E F X : Type*} [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace X]
   {p : E → X} {q : F → X} {x : X} {e₀ : E} {f₀ : F}
 
-/-- **A pointed cover covers another one, by a covering map over `X`, exactly when the subgroup it
-recovers is contained in the subgroup the other recovers.**
+/-- *A pointed cover covers another one, by a covering map over {lean}`X`, exactly when the subgroup
+it recovers is contained in the subgroup the other recovers.*
 
-This strengthens `IsCoveringMap.exists_continuousMap_comp_eq_iff_range_le`, which produces
+This strengthens {name}`IsCoveringMap.exists_continuousMap_comp_eq_iff_range_le`, which produces
 only a continuous map: when the target is locally connected, a map of covers is automatically a
-covering map, by `IsCoveringMap.of_comp_eq`. -/
+covering map, by {name}`IsCoveringMap.of_comp_eq`. -/
 theorem _root_.IsCoveringMap.exists_isCoveringMap_comp_eq_iff_range_le [LocallyConnectedSpace F]
     [PathConnectedSpace E] [LocallyPathConnectedSpace E] (hp : IsCoveringMap p)
     (hq : IsCoveringMap q) (hpe : p e₀ = x) (hqf : q f₀ = x) :
@@ -88,8 +92,8 @@ namespace UniversalCover
 
 variable [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
 
-/-- **The universal cover covers any nonempty covering space of `X` after choosing points in a
-common fibre**, by a covering map over `X` matching those points.
+/-- *The universal cover covers any nonempty covering space of {lean}`X` after choosing points in a
+common fibre*, by a covering map over {lean}`X` matching those points.
 
 The comparison map itself is the universal lifting property of the universal cover; what is added
 here is that it is a covering map. -/
@@ -102,11 +106,12 @@ theorem exists_isCoveringMap_comp_eq_proj (x₀ : X) {F : Type*} [TopologicalSpa
     hq.existsUnique_continuousMap_lifts ⟨proj, continuous_proj x₀⟩ e₀ f₀ he
   exact ⟨g, (isCoveringMap x₀).of_comp_eq hq g.continuous hgc, hg₀, hgc⟩
 
-/-- **The cover attached to `H ≤ π₁(X, x₀)` covers the cover attached to `K` exactly when
-`H ≤ K`.** The comparison is a covering map over `X` matching the two distinguished points.
+/-- *The cover attached to $`H \le \pi_1(X, x_0)` covers the cover attached to {lean}`K` exactly
+when $`H \le K`.* The comparison is a covering map over {lean}`X` matching the two distinguished
+points.
 
-This is the order-preserving half of the Galois correspondence between subgroups of `π₁(X, x₀)`
-and pointed connected covers of `(X, x₀)`. -/
+This is the order-preserving half of the Galois correspondence between subgroups of $`\pi_1(X, x_0)`
+and pointed connected covers of $`(X, x_0)`. -/
 theorem exists_isCoveringMap_subgroupQuotientProj_comp_eq_iff_le (x₀ : X)
     (H K : Subgroup (FundamentalGroup X x₀)) :
     (∃ g : C(SubgroupQuotient x₀ H, SubgroupQuotient x₀ K), IsCoveringMap g ∧
@@ -119,8 +124,8 @@ theorem exists_isCoveringMap_subgroupQuotientProj_comp_eq_iff_le (x₀ : X)
     (subgroupQuotientProj_basepoint x₀ H) (subgroupQuotientProj_basepoint x₀ K),
     range_mapOfEq_subgroupQuotientProj, range_mapOfEq_subgroupQuotientProj]
 
-/-- The cover attached to `H ≤ π₁(X, x₀)`, pointed at the class of the constant path, recovers
-`H`. -/
+/-- The cover attached to $`H \le \pi_1(X, x_0)`, pointed at the class of the constant path,
+recovers {lean}`H`. -/
 theorem range_mapOfEq_subgroupCover (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) :
     (FundamentalGroup.mapOfEq ⟨(subgroupCover x₀ H).proj,
       (subgroupCover x₀ H).isCoveringMap_proj.continuous⟩
@@ -136,7 +141,7 @@ theorem range_mapOfEq_subgroupCover (x₀ : X) (H : Subgroup (FundamentalGroup X
     exact he
   · exact funext (subgroupQuotientProj_subgroupCoverTotalSpaceHomeomorph x₀ H)
 
-/-- The cover attached to `H ≤ π₁(X, x₀)` has degree the index of `H`. -/
+/-- The cover attached to $`H \le \pi_1(X, x_0)` has degree the index of {lean}`H`. -/
 theorem card_subgroupCover_fiber (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) :
     Nat.card (⇑(subgroupCover x₀ H).proj ⁻¹' {x₀}) = H.index := by
   rw [(subgroupCover x₀ H).isCoveringMap_proj.card_fiber_eq_index

@@ -11,43 +11,52 @@ import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import TauCeti.Analysis.Normed.Module.InfiniteSum
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic constructions: products, finite sums, and one-variable Cauchy products
 
-Mathlib's `AnalyticAt.curry_right` says that a function analytic at `p` on a product has an
-analytic slice `y ↦ f (p.1, y)` at `p.2`. Since the analytic locus is open, the same holds for the
-slices `y ↦ f (x, y)` with `x` near `p.1` (`AnalyticAt.eventually_analyticAt_curry_right`).
+Mathlib's {name}`AnalyticAt.curry_right` says that a function analytic at $`p` on a product has an
+analytic slice $`y \mapsto f(p_1, y)` at $`p_2`. Since the analytic locus is open, the same holds
+for the slices $`y \mapsto f (x, y)` with $`x` near $`p_1`
+({forward}`AnalyticAt.eventually_analyticAt_curry_right`).
 
-Concatenating two finite families of vectors, `p ↦ Sum.elim p.1 p.2`, is analytic
-(`TauCeti.analyticAt_sumElim`, `TauCeti.analyticOnNhd_sumElim`), as is the slice
-`ζ ↦ Sum.elim x (fun _ ↦ ζ)` fixing the first block (`TauCeti.analyticAt_sumElim_const`).
+Concatenating two finite families of vectors,
+{lean}`fun {ι ι' E : Type} (p : (ι → E) × (ι' → E)) ↦ Sum.elim p.1 p.2`, is analytic
+({forward}`TauCeti.analyticAt_sumElim`, {forward}`TauCeti.analyticOnNhd_sumElim`), as is the slice
+{lean}`fun {ι ι' E : Type} (x : ι → E) (ζ : E) ↦ Sum.elim x (fun _ : ι' ↦ ζ)` in $`\zeta` fixing
+the first block $`x` ({forward}`TauCeti.analyticAt_sumElim_const`).
 An updated finite family is analytic exactly when its replacement and its retained components are
-analytic. The pointwise criteria are `TauCeti.analyticWithinAt_update_iff` and
-`TauCeti.analyticAt_update_iff`, and the setwise criteria are `TauCeti.analyticOn_update_iff` and
-`TauCeti.analyticOnNhd_update_iff`. The component replacement rules are
-`AnalyticWithinAt.update`, `AnalyticAt.update`, `AnalyticOn.update`, and `AnalyticOnNhd.update`.
-The restriction of a function to a fixed coordinate value is analytic at the original point if
-the function is analytic at the updated point (`AnalyticAt.comp_update`).
+analytic. The pointwise criteria are {forward}`TauCeti.analyticWithinAt_update_iff` and
+{forward}`TauCeti.analyticAt_update_iff`, and the setwise criteria are
+{forward}`TauCeti.analyticOn_update_iff` and {forward}`TauCeti.analyticOnNhd_update_iff`. The
+component replacement rules are {forward}`AnalyticWithinAt.update`, {forward}`AnalyticAt.update`,
+{forward}`AnalyticOn.update`, and {forward}`AnalyticOnNhd.update`. The restriction of a function to
+a fixed coordinate value is analytic at the original point if the function is analytic at the
+updated point ({forward}`AnalyticAt.comp_update`).
 
 Finite sums of functions admitting power series on a common ball admit the summed power series on
-that ball (`Finset.hasFPowerSeriesOnBall_sum`, `Finset.hasFPowerSeriesWithinOnBall_sum`), and
-precomposing by a linear isometry preserves the exact convergence radius `r` without dividing by an
-operator norm (`HasFPowerSeriesOnBall.compLinearIsometry`,
-`HasFPowerSeriesWithinOnBall.compLinearIsometry`).
+that ball ({forward}`Finset.hasFPowerSeriesOnBall_sum`,
+{forward}`Finset.hasFPowerSeriesWithinOnBall_sum`), and precomposing by a linear isometry preserves
+the exact convergence radius $`r` without dividing by an operator norm
+({forward}`HasFPowerSeriesOnBall.compLinearIsometry`,
+{forward}`HasFPowerSeriesWithinOnBall.compLinearIsometry`).
 
-In one variable, pointwise evaluation `z ↦ A z (v z)` of a continuous-linear-map-valued series on a
-vector-valued series, scalar multiplication `f • g` over a normed algebra, and multiplication
-`f * g` in a normed algebra admit the explicit Cauchy-product formal power series on the same ball
-(`HasFPowerSeriesWithinOnBall.clm_apply`, `HasFPowerSeriesOnBall.clm_apply`,
-`HasFPowerSeriesWithinOnBall.smul`, `HasFPowerSeriesOnBall.smul`,
-`HasFPowerSeriesWithinOnBall.mul`, `HasFPowerSeriesOnBall.mul`).
+In one variable, pointwise evaluation $`z \mapsto A(z)(v(z))` of a continuous-linear-map-valued
+series on a vector-valued series, scalar multiplication $`f \cdot g` over a normed algebra, and
+multiplication $`f \cdot g` in a normed algebra admit the explicit Cauchy-product formal power
+series on the same ball ({forward}`HasFPowerSeriesWithinOnBall.clm_apply`,
+{forward}`HasFPowerSeriesOnBall.clm_apply`, {forward}`HasFPowerSeriesWithinOnBall.smul`,
+{forward}`HasFPowerSeriesOnBall.smul`, {forward}`HasFPowerSeriesWithinOnBall.mul`,
+{forward}`HasFPowerSeriesOnBall.mul`).
 
 Evaluating an analytic family of continuous linear maps on an analytic vector field preserves
-analyticity (`AnalyticAt.clm_apply`).
+analyticity ({forward}`AnalyticAt.clm_apply`).
 
-For a fixed pole `w`, the reciprocal kernel `z ↦ (w - z)⁻¹` is analytic near `s` if and only if
-`w ∉ s` (`TauCeti.analyticOnNhd_sub_inv_iff`).
+For a fixed pole $`w`, the reciprocal kernel $`z \mapsto (w - z)^{-1}` is analytic near $`s` if and
+only if $`w \notin s` ({forward}`TauCeti.analyticOnNhd_sub_inv_iff`).
 -/
 
 public section
@@ -68,8 +77,8 @@ variable {𝕜 E E' F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGrou
   [NormedSpace 𝕜 E] [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedAddCommGroup F]
   [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- The slices `y ↦ f (x, y)` of a function analytic at `p` are analytic at `p.2` for every `x`
-near `p.1`. -/
+/-- The slices $`y \mapsto f (x, y)` of a function analytic at {lean}`p` are analytic at {lean}`p.2`
+for every $`x` near {lean}`p.1`. -/
 theorem AnalyticAt.eventually_analyticAt_curry_right {f : E × E' → F} {p : E × E'}
     (hf : AnalyticAt 𝕜 f p) : ∀ᶠ x in 𝓝 p.1, AnalyticAt 𝕜 (fun y ↦ f (x, y)) p.2 :=
   ((continuous_id.prodMk continuous_const).tendsto p.1).eventually hf.eventually_analyticAt
@@ -84,7 +93,8 @@ theorem analyticAt_mul_prod {R : Type*} [NormedRing R] [NormedAlgebra 𝕜 R]
   ((analyticAt_fst.comp analyticAt_fst).mul (analyticAt_snd.comp analyticAt_fst)).prod
     analyticAt_snd
 
-/-- Concatenating two finite families of vectors, `p ↦ Sum.elim p.1 p.2`, is analytic. -/
+/-- Concatenating two finite families of vectors,
+{lean}`fun p : (ι → E) × (ι' → E) ↦ Sum.elim p.1 p.2`, is analytic. -/
 theorem analyticAt_sumElim {ι ι' : Type*} [Fintype ι] [Fintype ι'] {p : (ι → E) × (ι' → E)} :
     AnalyticAt 𝕜 (fun p : (ι → E) × (ι' → E) ↦ Sum.elim p.1 p.2) p := by
   refine analyticAt_pi_iff.2 fun i ↦ ?_
@@ -92,14 +102,15 @@ theorem analyticAt_sumElim {ι ι' : Type*} [Fintype ι] [Fintype ι'] {p : (ι 
   | inl i => exact (analyticAt_pi_iff.1 analyticAt_fst) i
   | inr i => exact (analyticAt_pi_iff.1 analyticAt_snd) i
 
-/-- Concatenating two finite families of vectors, `p ↦ Sum.elim p.1 p.2`, is analytic. -/
+/-- Concatenating two finite families of vectors,
+{lean}`fun p : (ι → E) × (ι' → E) ↦ Sum.elim p.1 p.2`, is analytic. -/
 theorem analyticOnNhd_sumElim {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {s : Set ((ι → E) × (ι' → E))} :
     AnalyticOnNhd 𝕜 (fun p : (ι → E) × (ι' → E) ↦ Sum.elim p.1 p.2) s :=
   fun _ _ ↦ analyticAt_sumElim
 
-/-- Fixing the first block `x : ι → E` and varying a constant second block gives an analytic
-slice `ζ ↦ Sum.elim x (fun _ : ι' ↦ ζ)` into `ι ⊕ ι' → E`. -/
+/-- Fixing the first block $`x : \iota \to E` and varying a constant second block gives an analytic
+slice {lean}`fun ζ ↦ Sum.elim x (fun _ : ι' ↦ ζ)` into $`\iota \oplus \iota' \to E`. -/
 theorem analyticAt_sumElim_const {ι ι' : Type*} [Fintype ι] [Fintype ι']
     (x : ι → E) (w : E) :
     AnalyticAt 𝕜 (fun ζ : E ↦ Sum.elim x (fun _ : ι' ↦ ζ)) w :=
@@ -119,8 +130,8 @@ variable {𝕜 ι E : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] [Decida
   {G : ι → Type*} [∀ i, NormedAddCommGroup (G i)] [∀ i, NormedSpace 𝕜 (G i)]
   {f : E → ∀ i, G i} {x : E} {i : ι} {g : E → G i}
 
-/-- An updated family is analytic within `s` exactly when the replacement and all retained
-components are analytic within `s`. -/
+/-- An updated family is analytic within {lean}`s` exactly when the replacement and all retained
+components are analytic within {lean}`s`. -/
 theorem TauCeti.analyticWithinAt_update_iff {s : Set E} :
     AnalyticWithinAt 𝕜 (fun z ↦ Function.update (f z) i (g z)) s x ↔
       AnalyticWithinAt 𝕜 g s x ∧ ∀ j ≠ i, AnalyticWithinAt 𝕜 (fun z ↦ f z j) s x := by
@@ -130,15 +141,15 @@ theorem TauCeti.analyticWithinAt_update_iff {s : Set E} :
   simp_rw [analyticWithinAt_pi_iff, h]
   exact Function.forall_update_iff (fun j z ↦ f z j) fun _ h ↦ AnalyticWithinAt 𝕜 h s x
 
-/-- Updating one component of a finite family analytic within `s` by a function analytic within
-`s` preserves analyticity within `s`. -/
+/-- Updating one component of a finite family analytic within {lean}`s` by a function analytic
+within {lean}`s` preserves analyticity within {lean}`s`. -/
 theorem AnalyticWithinAt.update {s : Set E} (hf : AnalyticWithinAt 𝕜 f s x)
     (hg : AnalyticWithinAt 𝕜 g s x) :
     AnalyticWithinAt 𝕜 (fun z ↦ Function.update (f z) i (g z)) s x :=
   TauCeti.analyticWithinAt_update_iff.2 ⟨hg, fun j _ ↦ analyticWithinAt_pi_iff.mp hf j⟩
 
-/-- An updated family is analytic at `x` exactly when the replacement and all retained
-components are analytic at `x`. -/
+/-- An updated family is analytic at {lean}`x` exactly when the replacement and all retained
+components are analytic at {lean}`x`. -/
 theorem TauCeti.analyticAt_update_iff :
     AnalyticAt 𝕜 (fun z ↦ Function.update (f z) i (g z)) x ↔
       AnalyticAt 𝕜 g x ∧ ∀ j ≠ i, AnalyticAt 𝕜 (fun z ↦ f z j) x := by
@@ -152,39 +163,39 @@ theorem AnalyticAt.update (hf : AnalyticAt 𝕜 f x) (hg : AnalyticAt 𝕜 g x) 
   simpa only [analyticWithinAt_univ] using
     (hf.analyticWithinAt (s := Set.univ)).update hg.analyticWithinAt
 
-/-- An updated family is analytic on `s` exactly when the replacement and all retained
-components are analytic on `s`. -/
+/-- An updated family is analytic on {lean}`s` exactly when the replacement and all retained
+components are analytic on {lean}`s`. -/
 theorem TauCeti.analyticOn_update_iff {s : Set E} :
     AnalyticOn 𝕜 (fun z ↦ Function.update (f z) i (g z)) s ↔
       AnalyticOn 𝕜 g s ∧ ∀ j ≠ i, AnalyticOn 𝕜 (fun z ↦ f z j) s := by
   simp only [AnalyticOn, analyticWithinAt_update_iff, forall₂_and]
   exact and_congr_right fun _ ↦ forall₂_comm
 
-/-- An updated family is analytic near `s` exactly when the replacement and all retained
-components are analytic near `s`. -/
+/-- An updated family is analytic near {lean}`s` exactly when the replacement and all retained
+components are analytic near {lean}`s`. -/
 theorem TauCeti.analyticOnNhd_update_iff {s : Set E} :
     AnalyticOnNhd 𝕜 (fun z ↦ Function.update (f z) i (g z)) s ↔
       AnalyticOnNhd 𝕜 g s ∧ ∀ j ≠ i, AnalyticOnNhd 𝕜 (fun z ↦ f z j) s := by
   simp only [AnalyticOnNhd, analyticAt_update_iff, forall₂_and]
   exact and_congr_right fun _ ↦ forall₂_comm
 
-/-- Updating one component of a finite family analytic on `s` by a function analytic on `s`
-preserves analyticity on `s`. -/
+/-- Updating one component of a finite family analytic on {lean}`s` by a function analytic on
+{lean}`s` preserves analyticity on {lean}`s`. -/
 protected theorem AnalyticOn.update {s : Set E} (hf : AnalyticOn 𝕜 f s)
     (hg : AnalyticOn 𝕜 g s) :
     AnalyticOn 𝕜 (fun z ↦ Function.update (f z) i (g z)) s :=
   fun z hz ↦ (hf z hz).update (hg z hz)
 
-/-- Updating one component of a finite family analytic near `s` by a function analytic near `s`
-preserves analyticity near `s`. -/
+/-- Updating one component of a finite family analytic near {lean}`s` by a function analytic near
+{lean}`s` preserves analyticity near {lean}`s`. -/
 @[fun_prop]
 protected theorem AnalyticOnNhd.update {s : Set E} (hf : AnalyticOnNhd 𝕜 f s)
     (hg : AnalyticOnNhd 𝕜 g s) :
     AnalyticOnNhd 𝕜 (fun z ↦ Function.update (f z) i (g z)) s :=
   fun z hz ↦ (hf z hz).update (hg z hz)
 
-/-- Fixing coordinate `i` at `a` gives an analytic restriction at `y` if the original
-function is analytic at the updated point. -/
+/-- Fixing coordinate {lean}`i` at {lean}`a` gives an analytic restriction at {lean}`y` if the
+original function is analytic at the updated point. -/
 theorem AnalyticAt.comp_update {u : (∀ j, G j) → E} {y : ∀ j, G j} {a : G i}
     (hu : AnalyticAt 𝕜 u (Function.update y i a)) :
     AnalyticAt 𝕜 (fun z ↦ u (Function.update z i a)) y :=
@@ -200,8 +211,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Finite sums of functions admitting power series on a common ball within `s` admit the summed
-power series on the same ball. -/
+/-- Finite sums of functions admitting power series on a common ball within {lean}`s` admit the
+summed power series on the same ball. -/
 @[to_fun Finset.hasFPowerSeriesWithinOnBall_fun_sum]
 theorem Finset.hasFPowerSeriesWithinOnBall_sum {ι : Type*} {f : ι → E → F}
     {p : ι → FormalMultilinearSeries 𝕜 E F} {s : Set E} {x : E} {r : ℝ≥0∞}
@@ -238,8 +249,8 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- Precomposing a power series within `s` by a linear isometry preserves the convergence radius
-`r` without dividing by an operator norm. -/
+/-- Precomposing a power series within {lean}`s` by a linear isometry preserves the convergence
+radius {lean}`r` without dividing by an operator norm. -/
 theorem HasFPowerSeriesWithinOnBall.compLinearIsometry {v : E →ₗᵢ[𝕜] F} {f : F → G}
     {pf : FormalMultilinearSeries 𝕜 F G} {s : Set F} {x : E} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesWithinOnBall f pf s (v x) r) :
@@ -255,7 +266,7 @@ theorem HasFPowerSeriesWithinOnBall.compLinearIsometry {v : E →ₗᵢ[𝕜] F}
   exact (hf.compContinuousLinearMap (u := v.toContinuousLinearMap)).of_le hf.r_pos hr_le
 
 /-- Precomposing a power series on a ball by a linear isometry preserves the convergence radius
-`r` without dividing by an operator norm. -/
+{lean}`r` without dividing by an operator norm. -/
 theorem HasFPowerSeriesOnBall.compLinearIsometry {v : E →ₗᵢ[𝕜] F} {f : F → G}
     {pf : FormalMultilinearSeries 𝕜 F G} {x : E} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f pf (v x) r) :
@@ -273,9 +284,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Pointwise evaluation `z ↦ A z (v z)` of a continuous-linear-map-valued function `A` and a
-vector-valued function `v` admitting one-variable power series `p` and `q` on `Metric.eball z₀ r`
-within `s` admits the Cauchy-product power series on `Metric.eball z₀ r` within `s`. -/
+/-- Pointwise evaluation {lean}`fun z ↦ A z (v z)` of a continuous-linear-map-valued function
+{lean}`A` and a vector-valued function {lean}`v` admitting one-variable power series {lean}`p` and
+{lean}`q` on {lean}`Metric.eball z₀ r` within {lean}`s` admits the Cauchy-product power series on
+{lean}`Metric.eball z₀ r` within {lean}`s`. -/
 theorem HasFPowerSeriesWithinOnBall.clm_apply
     {A : 𝕜 → E →L[𝕜] F} {v : 𝕜 → E}
     {p : FormalMultilinearSeries 𝕜 𝕜 (E →L[𝕜] F)} {q : FormalMultilinearSeries 𝕜 𝕜 E}
@@ -312,9 +324,10 @@ theorem HasFPowerSeriesWithinOnBall.clm_apply
       FormalMultilinearSeries.apply_eq_pow_smul_coeff, smul_apply, map_smul, smul_smul]
     rw [← pow_add, Nat.add_sub_of_le hkle]
 
-/-- Pointwise evaluation `z ↦ A z (v z)` of a continuous-linear-map-valued function `A` and a
-vector-valued function `v` admitting one-variable power series `p` and `q` on `Metric.eball z₀ r`
-admits the Cauchy-product power series on `Metric.eball z₀ r`. -/
+/-- Pointwise evaluation {lean}`fun z ↦ A z (v z)` of a continuous-linear-map-valued function
+{lean}`A` and a vector-valued function {lean}`v` admitting one-variable power series {lean}`p` and
+{lean}`q` on {lean}`Metric.eball z₀ r` admits the Cauchy-product power series on
+{lean}`Metric.eball z₀ r`. -/
 theorem HasFPowerSeriesOnBall.clm_apply
     {A : 𝕜 → E →L[𝕜] F} {v : 𝕜 → E}
     {p : FormalMultilinearSeries 𝕜 𝕜 (E →L[𝕜] F)} {q : FormalMultilinearSeries 𝕜 𝕜 E}
@@ -326,9 +339,10 @@ theorem HasFPowerSeriesOnBall.clm_apply
   rw [← hasFPowerSeriesWithinOnBall_univ] at hA hv ⊢
   exact hA.clm_apply hv
 
-/-- Pointwise scalar multiplication `f • g` of a normed-`𝕜`-algebra-valued function `f` and a
-module-valued function `g` admitting formal power series `p` and `q` on `Metric.eball z₀ r` within
-`s` admits the Cauchy-product power series on `Metric.eball z₀ r` within `s`. -/
+/-- Pointwise scalar multiplication $`f \cdot g` of a normed-{lean}`𝕜`-algebra-valued function
+{lean}`f` and a module-valued function {lean}`g` admitting formal power series {lean}`p` and
+{lean}`q` on {lean}`Metric.eball z₀ r` within {lean}`s` admits the Cauchy-product power series on
+{lean}`Metric.eball z₀ r` within {lean}`s`. -/
 @[to_fun]
 theorem HasFPowerSeriesWithinOnBall.smul
     {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
@@ -343,9 +357,10 @@ theorem HasFPowerSeriesWithinOnBall.smul
   simpa [Pi.smul_def'] using
     ((ContinuousLinearMap.lsmul 𝕜 A).comp_hasFPowerSeriesWithinOnBall hf).clm_apply hg
 
-/-- Pointwise scalar multiplication `f • g` of a normed-`𝕜`-algebra-valued function `f` and a
-module-valued function `g` admitting formal power series `p` and `q` on `Metric.eball z₀ r` admits
-the Cauchy-product power series on `Metric.eball z₀ r`. -/
+/-- Pointwise scalar multiplication $`f \cdot g` of a normed-{lean}`𝕜`-algebra-valued function
+{lean}`f` and a module-valued function {lean}`g` admitting formal power series {lean}`p` and
+{lean}`q` on {lean}`Metric.eball z₀ r` admits the Cauchy-product power series on
+{lean}`Metric.eball z₀ r`. -/
 @[to_fun]
 theorem HasFPowerSeriesOnBall.smul
     {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
@@ -359,9 +374,9 @@ theorem HasFPowerSeriesOnBall.smul
   rw [← hasFPowerSeriesWithinOnBall_univ] at hf hg ⊢
   exact hf.smul hg
 
-/-- The product of two functions from `𝕜` into a normed `𝕜`-algebra admitting formal power series
-`p` and `q` on `Metric.eball z₀ r` within `s` admits the Cauchy-product power series on
-`Metric.eball z₀ r` within `s`. -/
+/-- The product of two functions from {lean}`𝕜` into a normed {lean}`𝕜`-algebra admitting formal
+power series {lean}`p` and {lean}`q` on {lean}`Metric.eball z₀ r` within {lean}`s` admits the
+Cauchy-product power series on {lean}`Metric.eball z₀ r` within {lean}`s`. -/
 @[to_fun]
 theorem HasFPowerSeriesWithinOnBall.mul
     {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
@@ -373,8 +388,9 @@ theorem HasFPowerSeriesWithinOnBall.mul
       s z₀ r :=
   hf.smul hg
 
-/-- The product of two functions from `𝕜` into a normed `𝕜`-algebra admitting formal power series
-`p` and `q` on `Metric.eball z₀ r` admits the Cauchy-product power series on `Metric.eball z₀ r`. -/
+/-- The product of two functions from {lean}`𝕜` into a normed {lean}`𝕜`-algebra admitting formal
+power series {lean}`p` and {lean}`q` on {lean}`Metric.eball z₀ r` admits the Cauchy-product power
+series on {lean}`Metric.eball z₀ r`. -/
 @[to_fun]
 theorem HasFPowerSeriesOnBall.mul
     {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
@@ -389,7 +405,8 @@ end CauchyProduct
 
 namespace TauCeti
 
-/-- The reciprocal kernel `z ↦ (w - z)⁻¹` is analytic near `s` if and only if `w ∉ s`. -/
+/-- The reciprocal kernel $`z \mapsto (w - z)^{-1}` is analytic near {lean}`s` if and only if
+$`w \notin s`. -/
 @[simp]
 theorem analyticOnNhd_sub_inv_iff {𝕜 𝕝 : Type*} [NontriviallyNormedField 𝕜]
     [NontriviallyNormedField 𝕝] [NormedAlgebra 𝕜 𝕝] {s : Set 𝕝} {w : 𝕝} :

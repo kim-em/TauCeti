@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.SubgroupQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subgroup recovered from a universal-cover quotient
 
-For `H ≤ π₁(X, x₀)`, the orbit quotient `UniversalCover x₀ / H` has a distinguished
-point represented by the constant path. The quotient map from the universal cover is a quotient
-covering map with acting group `H`; since the universal cover is simply connected, this gives
+For $`H \le \pi_1(X, x_0)`, the orbit quotient $`\operatorname{UniversalCover}(x_0) / H` has a
+distinguished point represented by the constant path. The quotient map from the universal cover is a
+quotient covering map with acting group $`H`; since the universal cover is simply connected, this
+gives
 
-  `π₁(UniversalCover x₀ / H) ≃* Hᵐᵒᵖ`.
+  $`\pi_1(\operatorname{UniversalCover}(x_0) / H) \simeq_{*} H^{\mathrm{op}}`.
 
 The endpoint projection descends from the universal cover to the orbit quotient. This file
-computes its induced fundamental-group homomorphism and proves that its range is exactly `H`.
+computes its induced fundamental-group homomorphism and proves that its range is exactly $`H`.
 The computation contains an inverse because the project uses a left action in which a loop class
 acts on the universal cover by prepending its inverse.
 
-This proves subgroup recovery: for the pointed quotient associated to `H`, `p_*(π₁(–)) = H`. It
+This proves subgroup recovery: for the pointed quotient associated to $`H`, $`p_*(\pi_1(-)) = H`. It
 reuses the fundamental-group action adapted from Kim Morrison's work in mathlib4#38292 and Mathlib's
 quotient-cover monodromy comparison due to Junyan Xu. No Mathlib code is vendored.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.SubgroupQuotient.basepointLift`: the constant-path lift of the
+* {forward}`TauCeti.UniversalCover.SubgroupQuotient.basepointLift`: the constant-path lift of the
   distinguished quotient point.
-* `TauCeti.UniversalCover.SubgroupQuotient.fundamentalGroupEquiv` and
-  `TauCeti.UniversalCover.SubgroupQuotient.fundamentalGroupEquiv_unop_smul`: the fundamental
-  group of the quotient is the opposite of `H`, compatibly with monodromy.
-* `TauCeti.UniversalCover.mapOfEq_subgroupQuotientProj_apply`: the descended endpoint map sends
-  a quotient loop to the inverse of its corresponding element of `H`.
-* `TauCeti.UniversalCover.range_mapOfEq_subgroupQuotientProj`: the descended endpoint map
-  recovers exactly `H`.
+* {forward}`TauCeti.UniversalCover.SubgroupQuotient.fundamentalGroupEquiv` and
+  {forward}`TauCeti.UniversalCover.SubgroupQuotient.fundamentalGroupEquiv_unop_smul`: the
+  fundamental group of the quotient is the opposite of $`H`, compatibly with monodromy.
+* {forward}`TauCeti.UniversalCover.mapOfEq_subgroupQuotientProj_apply`: the descended endpoint map
+  sends a quotient loop to the inverse of its corresponding element of $`H`.
+* {forward}`TauCeti.UniversalCover.range_mapOfEq_subgroupQuotientProj`: the descended endpoint map
+  recovers exactly $`H`.
 -/
 
 public section
@@ -91,8 +95,8 @@ theorem SubgroupQuotient.fundamentalGroupEquiv_unop_smul
   exact
     (isQuotientCoveringMap_subgroupQuotientMap x₀ H).unop_fundamentalGroupToMulOpposite_smul
 
-/-- **The fibre of `subgroupQuotientMap` over the distinguished quotient point lies inside the
-fibre of `proj` over `x₀`.** -/
+/-- *The fibre of {name}`subgroupQuotientMap` over the distinguished quotient point lies inside the
+fibre of {name}`proj` over {lean}`x₀`.* -/
 private theorem proj_eq_of_mem_fiber_subgroupQuotientMap
     (H : Subgroup (FundamentalGroup X x₀))
     (e : (subgroupQuotientMap x₀ H) ⁻¹' {SubgroupQuotient.basepoint x₀ H}) :

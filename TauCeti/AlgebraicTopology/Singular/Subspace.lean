@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Opens
 public import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular simplices of subspaces
 
 The singular simplices of a subspace are characterized by the image of their underlying maps.
 This identifies the range subcomplex of a subspace inclusion in a singular simplicial set. A
-singular simplex whose image lies in an open set `V` corestricts to a singular simplex of `V`
-(`TopCat.toSSetObjCodRestrict`), inverse to the map induced by the inclusion of `V`.
+singular simplex whose image lies in an open set $`V` corestricts to a singular simplex of $`V`
+({forward}`TopCat.toSSetObjCodRestrict`), inverse to the map induced by the inclusion of $`V`.
 -/
 
 public section
@@ -40,8 +43,8 @@ lemma mem_range_toSSet_subtypeVal_iff (S : Set X) (n : SimplexCategoryᵒᵖ)
   rw [ConcreteCategory.hom_ofHom,
     show Set.range (⇑(ContinuousMap.subtypeVal S)) = S from Subtype.range_coe]
 
-/-- A singular simplex of an open set `W` comes from the open subset `V ≤ W` exactly when its image
-lies in `V`. -/
+/-- A singular simplex of an open set {lean}`W` comes from the open subset $`V \le W` exactly when
+its image lies in {lean}`V`. -/
 lemma mem_range_toSSet_map_inclusion_iff {M : Type*} [TopologicalSpace M] {V W : Opens M}
     (h : V ≤ W) (n : SimplexCategoryᵒᵖ) (σ : (toSSet.obj (of W)).obj n) :
     σ ∈ (SSet.Subcomplex.range
@@ -55,14 +58,15 @@ section Opens
 
 variable {V : Opens X} {n : SimplexCategoryᵒᵖ}
 
-/-- A singular simplex of `X` whose image lies in an open set `V`, as a singular simplex of `V`. -/
+/-- A singular simplex of {lean}`X` whose image lies in an open set {lean}`V`, as a singular simplex
+of {lean}`V`. -/
 noncomputable def toSSetObjCodRestrict (σ : (toSSet.obj X).obj n)
     (h : Set.range (X.toSSetObjEquiv n σ) ⊆ V) : (toSSet.obj ((Opens.toTopCat X).obj V)).obj n :=
   (toSSetObjEquiv _ n).symm
     ⟨Set.codRestrict _ _ fun z ↦ h ⟨z, rfl⟩, (map_continuous _).codRestrict _⟩
 
-/-- The corestriction of a singular simplex to an open set `V` has the same underlying map,
-viewed in `X`. -/
+/-- The corestriction of a singular simplex to an open set {lean}`V` has the same underlying map,
+viewed in {lean}`X`. -/
 @[simp]
 lemma coe_toSSetObjEquiv_toSSetObjCodRestrict (σ : (toSSet.obj X).obj n)
     (h : Set.range (X.toSSetObjEquiv n σ) ⊆ V) (z : Convexity.StdSimplex ℝ (Fin (n.unop.len + 1))) :
@@ -71,7 +75,7 @@ lemma coe_toSSetObjEquiv_toSSetObjCodRestrict (σ : (toSSet.obj X).obj n)
   -- Evaluating a corestriction and coercing back to `X` evaluates the original map.
   rfl
 
-/-- The image in `X` of a singular simplex of an open set `V` lies in `V`. -/
+/-- The image in {lean}`X` of a singular simplex of an open set {lean}`V` lies in {lean}`V`. -/
 lemma range_toSSetObjEquiv_toSSet_map_inclusion'_subset
     (τ : (toSSet.obj ((Opens.toTopCat X).obj V)).obj n) :
     Set.range (X.toSSetObjEquiv n ((toSSet.map (Opens.inclusion' V)).app n τ)) ⊆ V := by
@@ -87,8 +91,8 @@ lemma range_toSSetObjEquiv_map_subset (A : Set X) {m n : ℕ}
   rw [TopCat.toSSetObjEquiv_naturality_apply]
   exact hσ ⟨_, rfl⟩
 
-/-- The corestriction of a singular simplex to an open set `V`, followed by the inclusion of `V`,
-is the singular simplex itself. -/
+/-- The corestriction of a singular simplex to an open set {lean}`V`, followed by the inclusion of
+{lean}`V`, is the singular simplex itself. -/
 @[simp]
 lemma toSSet_map_inclusion'_toSSetObjCodRestrict (σ : (toSSet.obj X).obj n)
     (h : Set.range (X.toSSetObjEquiv n σ) ⊆ V) :
@@ -98,7 +102,8 @@ lemma toSSet_map_inclusion'_toSSetObjCodRestrict (σ : (toSSet.obj X).obj n)
   rw [TauCeti.TopCat.toSSetObjEquiv_toSSet_map_app]
   exact coe_toSSetObjEquiv_toSSetObjCodRestrict σ h z
 
-/-- The corestriction to an open set `V` of the image of a singular simplex `τ` of `V` is `τ`. -/
+/-- The corestriction to an open set {lean}`V` of the image of a singular simplex {lean}`τ` of
+{lean}`V` is {lean}`τ`. -/
 lemma toSSetObjCodRestrict_eq {σ : (toSSet.obj X).obj n}
     (h : Set.range (X.toSSetObjEquiv n σ) ⊆ V) {τ : (toSSet.obj ((Opens.toTopCat X).obj V)).obj n}
     (e : (toSSet.map (Opens.inclusion' V)).app n τ = σ) :
@@ -111,8 +116,8 @@ lemma toSSetObjCodRestrict_eq {σ : (toSSet.obj X).obj n}
   -- Evaluating the composite with the inclusion of `V` is coercing the value of `τ`.
   rfl
 
-/-- Corestricting a singular simplex to an open set `V` and then including `V` in an open set
-`W ⊇ V` is corestricting it to `W`. -/
+/-- Corestricting a singular simplex to an open set {lean}`V` and then including {lean}`V` in an
+open set $`W \supseteq V` is corestricting it to {lean}`W`. -/
 @[simp]
 lemma toSSet_map_homOfLE_toSSetObjCodRestrict {W : Opens X} (hVW : V ≤ W)
     (σ : (toSSet.obj X).obj n) (h : Set.range (X.toSSetObjEquiv n σ) ⊆ V) :

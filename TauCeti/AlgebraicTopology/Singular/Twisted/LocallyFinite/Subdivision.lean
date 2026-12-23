@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Subdivision.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycentric subdivision of locally finite chains with local coefficients
@@ -17,16 +20,19 @@ inside its image. This support control preserves local finiteness, even when the
 system has nontrivial transport, and is needed for comparing locally finite singular and
 simplicial chains.
 
-`locallyFiniteSubdivisionChainMap` is the extension of `twistedSubdivisionChainMap`.
-`locallyFiniteSubdivisionHomotopy` extends the existing twisted prism operator, so subdivision
-induces the identity on Borel–Moore homology. Subdivision commutes with proper pushforward,
-coefficient morphisms and the inclusion of finite chains.
+{forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteSubdivisionChainMap)}`locallyFiniteSubdivisionChainMap`
+is the extension of
+{name (full := TauCeti.LocalCoefficientSystem.twistedSubdivisionChainMap)}`twistedSubdivisionChainMap`.
+{forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteSubdivisionHomotopy)}`locallyFiniteSubdivisionHomotopy`
+extends the existing twisted prism operator, so subdivision induces the identity on Borel–Moore
+homology. Subdivision commutes with proper pushforward, coefficient morphisms and the inclusion of
+finite chains.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, for subdivision and
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, for subdivision and
   its prism operator, and Section 3.H for local coefficients.
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Chapter V, for locally finite homology.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Chapter V, for locally finite homology.
 -/
 
 public section
@@ -79,7 +85,7 @@ lemma isProperlySupported_twistedSubdivisionChainMap_f (k : ℕ) :
   rw [twistedSubdivisionChainMap_f]
   exact .of_movesAlong isProperMap_id (movesAlong_twistedSubdivisionX L k)
 
-/-- Barycentric subdivision of locally finite singular chains with coefficients in `L`. -/
+/-- Barycentric subdivision of locally finite singular chains with coefficients in {lean}`L`. -/
 def locallyFiniteSubdivisionChainMap : locallyFiniteChainComplex L ⟶ locallyFiniteChainComplex L :=
   extendLocallyFiniteChainMap (twistedSubdivisionChainMap L)
     (isProperlySupported_twistedSubdivisionChainMap_f L)
@@ -100,7 +106,7 @@ lemma locallyFiniteSubdivisionChainMap_f (k : ℕ) :
   simp only [locallyFiniteSubdivisionChainMap_def, extendLocallyFiniteChainMap_f,
     twistedSubdivisionChainMap_f]
 
-/-- **Locally finite twisted subdivision is chain homotopic to the identity.** The homotopy is
+/-- *Locally finite twisted subdivision is chain homotopic to the identity.* The homotopy is
 the extension of the twisted prism operator, not a homotopy chosen only on homology. -/
 def locallyFiniteSubdivisionHomotopy : Homotopy (𝟙 _) (locallyFiniteSubdivisionChainMap L) :=
   ((Homotopy.ofEq (extendLocallyFiniteChainMap_id (L := L)

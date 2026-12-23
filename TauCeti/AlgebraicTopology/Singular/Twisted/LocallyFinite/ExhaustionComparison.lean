@@ -8,25 +8,27 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Tower
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Milnor.Naturality
 
+set_option doc.verso true
+
 /-!
 # Comparing compact exhaustions in Borel–Moore homology
 
-An inclusion `K n ⊆ K' n` of compact exhaustions induces quotient maps
-`C(X, X \ K' n; L) ⟶ C(X, X \ K n; L)`. These form a map of towers, compatible
-with the relative classes of locally finite chains. The resulting map of limit complexes is
-an isomorphism: under the identifications with locally finite chains, it is the identity.
-No levelwise quasi-isomorphism is assumed or asserted.
+An inclusion $`K n \subseteq K' n` of compact exhaustions induces quotient maps
+$`C(X, X \setminus K'(n); L) \longrightarrow C(X, X \setminus K(n); L)`. These form a map of towers,
+compatible with the relative classes of locally finite chains. The resulting map of limit complexes
+is an isomorphism: under the identifications with locally finite chains, it is the identity. No
+levelwise quasi-isomorphism is assumed or asserted.
 
 Both squares of the Borel–Moore Milnor sequence commute with this comparison, including the
-connecting map from `lim¹` of relative homology. These comparisons allow nested compact
+connecting map from $`\lim^1` of relative homology. These comparisons allow nested compact
 exhaustions to be used in duality constructions without changing the locally finite chain
 carrier or the connecting morphism. They do not assert that the induced maps on the limits
-of homology or on `lim¹` are isomorphisms.
+of homology or on $`\lim^1` are isomorphisms.
 
 ## References
 
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. 12 (1962), 337–341.
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. 12 (1962), 337–341.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
 -/
 
 public section
@@ -164,7 +166,7 @@ theorem borelMooreHomologyToLim_naturality_exhaustion (h : ∀ n, K n ⊆ K' n) 
   rw [← ModuleCat.hom_comp, ← HomologicalComplex.homologyMap_comp,
     locallyFiniteChainComplexIsoLimComplex_hom_comp_limComplexMap]
 
-/-- The connecting map from `lim¹` to Borel–Moore homology commutes with the map induced by
+/-- The connecting map from $`\lim^1` to Borel–Moore homology commutes with the map induced by
 enlargement of an exhaustion. Thus comparison retains the actual Milnor connecting morphism. -/
 theorem limOneToBorelMooreHomology_naturality_exhaustion
     (h : ∀ n, K n ⊆ K' n) (j : ℕ) :

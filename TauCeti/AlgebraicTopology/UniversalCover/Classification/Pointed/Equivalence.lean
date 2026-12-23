@@ -11,50 +11,53 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Classification.RecoveredS
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Intermediate
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Category.Preorder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed connected covers are the subgroups of the fundamental group
 
-Connected covers of `X` with a chosen point of the fibre over `x₀`, and maps over `X` carrying
-point to point, form the category of elements `TauCeti.PointedConnectedCover x₀` of the fibre
-functor over `x₀` on connected covers. There is at most one map between two objects
-(`TauCeti.PointedConnectedCover.instIsThin`), by uniqueness of lifts.
+Connected covers of $`X` with a chosen point of the fibre over $`x_0`, and maps over $`X` carrying
+point to point, form the category of elements {forward_lean}`TauCeti.PointedConnectedCover x₀` of
+the fibre functor over $`x_0` on connected covers. There is at most one map between two objects
+({forward}`TauCeti.PointedConnectedCover.instIsThin`), by uniqueness of lifts.
 
-A pointed connected cover `(E, e₀)` recovers the subgroup `p_* π₁(E, e₀)` of `π₁(X, x₀)`
-(`TauCeti.PointedConnectedCover.subgroup`). Over a locally path-connected, semilocally simply
-connected base this is an equivalence of the category of pointed connected covers with the poset
-of subgroups of `π₁(X, x₀)` regarded as a category
-(`TauCeti.exists_pointedConnectedCover_equivalence`): unique lifting gives faithfulness, the
-lifting criterion gives fullness, and the quotient of the universal cover by a subgroup gives
+A pointed connected cover $`(E, e_0)` recovers the subgroup $`p_* \pi_1(E, e_0)` of $`\pi_1(X, x_0)`
+({forward}`TauCeti.PointedConnectedCover.subgroup`). Over a locally path-connected, semilocally
+simply connected base this is an equivalence of the category of pointed connected covers with the
+poset of subgroups of $`\pi_1(X, x_0)` regarded as a category
+({forward}`TauCeti.exists_pointedConnectedCover_equivalence`): unique lifting gives faithfulness,
+the lifting criterion gives fullness, and the quotient of the universal cover by a subgroup gives
 essential surjectivity.
 
-For `n ≠ 0` the same map is a bijection from the classes of pointed connected covers of degree
-`n` onto the subgroups of index `n` (`TauCeti.exists_connectedPointedCoverClass_equiv_index`),
-since the degree of a connected cover is the index of the subgroup it recovers
-(`IsCoveringMap.card_fiber_eq_index`).
+For $`n \ne 0` the same map is a bijection from the classes of pointed connected covers of degree
+$`n` onto the subgroups of index $`n`
+({forward}`TauCeti.exists_connectedPointedCoverClass_equiv_index`), since the degree of a connected
+cover is the index of the subgroup it recovers ({name}`IsCoveringMap.card_fiber_eq_index`).
 
 Connectedness of the total spaces is needed: over the circle, two disjoint copies of the identity
 cover, pointed in the first, recover the whole fundamental group, like the identity cover, without
-being isomorphic to it. The hypothesis `n ≠ 0` is needed for the slice: an infinite-index subgroup
-has index `0`, while no cover of degree `0` has a point over `x₀`.
+being isomorphic to it. The hypothesis $`n \ne 0` is needed for the slice: an infinite-index
+subgroup has index $`0`, while no cover of degree $`0` has a point over $`x_0`.
 
 ## Main definitions
 
-* `TauCeti.PointedConnectedCover x₀`: the category of pointed connected covers.
-* `TauCeti.PointedConnectedCover.subgroupFunctor x₀`: the recovered subgroup, as a functor to the
-  poset of subgroups of `π₁(X, x₀)`.
-* `TauCeti.ConnectedPointedCoverClass.subgroupEquiv`: the index-`n` slice.
+* {forward_lean}`TauCeti.PointedConnectedCover x₀`: the category of pointed connected covers.
+* {forward_lean}`TauCeti.PointedConnectedCover.subgroupFunctor x₀`: the recovered subgroup, as a
+  functor to the poset of subgroups of $`\pi_1(X, x_0)`.
+* {forward}`TauCeti.ConnectedPointedCoverClass.subgroupEquiv`: the index-$`n` slice.
 
 ## Main results
 
-* `TauCeti.exists_pointedConnectedCover_equivalence`: **pointed connected covers are the subgroups
-  of `π₁(X, x₀)`.**
-* `TauCeti.exists_connectedPointedCoverClass_equiv_index`: **classes of pointed connected covers
-  of degree `n ≠ 0` are the subgroups of index `n`.**
+* {forward}`TauCeti.exists_pointedConnectedCover_equivalence`: *pointed connected covers are the
+  subgroups of $`\pi_1(X, x_0)`.*
+* {forward}`TauCeti.exists_connectedPointedCoverClass_equiv_index`: *classes of pointed connected
+  covers of degree $`n \ne 0` are the subgroups of index $`n`.*
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 1.38, p. 67, with
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 1.38, p. 67, with
   the partial order of covers on p. 68, and Proposition 1.32, p. 61 (the degree is the index).
 -/
 
@@ -70,9 +73,9 @@ namespace TauCeti
 
 variable {X : TopCat.{u}} (x₀ : X)
 
-/-- **Pointed connected covers** of `X` at `x₀`: the category of elements of the fibre over `x₀`,
-as a functor on connected covers. An object is a connected cover with a point of the fibre over
-`x₀`; a morphism is a map over `X` carrying point to point. -/
+/-- *Pointed connected covers* of {lean}`X` at {lean}`x₀`: the category of elements of the fibre
+over {lean}`x₀`, as a functor on connected covers. An object is a connected cover with a point of
+the fibre over {lean}`x₀`; a morphism is a map over {lean}`X` carrying point to point. -/
 abbrev PointedConnectedCover :=
   (ConnectedCoveringSpace.forget X ⋙ CoveringSpace.fiberActionFunctor x₀ ⋙
     Action.forget (Type u) (FundamentalGroup X x₀)).Elements
@@ -81,7 +84,7 @@ namespace PointedConnectedCover
 
 variable {x₀}
 
-/-- The subgroup `p_* π₁(E, e₀)` of `π₁(X, x₀)` recovered by a pointed connected cover. -/
+/-- The subgroup $`p_* \pi_1(E, e_0)` of $`\pi_1(X, x_0)` recovered by a pointed connected cover. -/
 def subgroup (c : PointedConnectedCover x₀) : Subgroup (FundamentalGroup X x₀) :=
   (FundamentalGroup.mapOfEq ⟨c.obj.proj, c.obj.isCoveringMap_proj.continuous⟩ c.val.property).range
 
@@ -91,7 +94,7 @@ theorem subgroup_def (c : PointedConnectedCover x₀) :
         c.val.property).range :=
   (rfl)
 
-/-- A map of connected covers acts on the fibre over `x₀` by restriction. -/
+/-- A map of connected covers acts on the fibre over {lean}`x₀` by restriction. -/
 private theorem map_val_val {c : PointedConnectedCover x₀} {d : ConnectedCoveringSpace X}
     (f : c.obj ⟶ d) :
     ((ConnectedCoveringSpace.forget X ⋙ CoveringSpace.fiberActionFunctor x₀ ⋙
@@ -111,7 +114,7 @@ theorem proj_comp_hom_left {c d : PointedConnectedCover x₀} (f : c ⟶ d) :
     ⇑d.obj.proj ∘ ⇑f.hom.hom.left = ⇑c.obj.proj :=
   funext fun e ↦ congrArg (fun g ↦ g e) (congrArg (⇑) (CoveringSpace.FullSubcategory.w f.hom))
 
-/-- **There is at most one map between two pointed connected covers**, by uniqueness of lifts on
+/-- *There is at most one map between two pointed connected covers*, by uniqueness of lifts on
 the connected total space. -/
 instance instIsThin : Quiver.IsThin (PointedConnectedCover x₀) := fun c d ↦ ⟨fun f f' ↦ by
   have h := d.obj.isCoveringMap_proj.eq_of_comp_eq f.hom.hom.left.hom.continuous
@@ -121,7 +124,7 @@ instance instIsThin : Quiver.IsThin (PointedConnectedCover x₀) := fun c d ↦ 
   exact Over.OverMorphism.ext (ConcreteCategory.hom_ext _ _ (congrFun h))⟩
 
 /-- A map of pointed connected covers exists only when the recovered subgroups are nested: this is
-functoriality of `π₁`. -/
+functoriality of $`\pi_1`. -/
 theorem subgroup_le_of_hom {c d : PointedConnectedCover x₀} (f : c ⟶ d) :
     c.subgroup ≤ d.subgroup :=
   FundamentalGroup.range_mapOfEq_le_of_comp_eq (f := f.hom.hom.left.hom)
@@ -132,7 +135,7 @@ theorem subgroup_le_of_hom {c d : PointedConnectedCover x₀} (f : c ⟶ d) :
 
 variable (x₀) in
 /-- The recovered subgroup, as a functor from pointed connected covers to the poset of subgroups
-of `π₁(X, x₀)`. -/
+of $`\pi_1(X, x_0)`. -/
 def subgroupFunctor :
     PointedConnectedCover x₀ ⥤ Subgroup (FundamentalGroup X x₀) where
   obj := subgroup
@@ -195,10 +198,10 @@ instance [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] :
 
 end PointedConnectedCover
 
-/-- **Pointed connected covers are the subgroups of `π₁`**: over a locally path-connected,
+/-- *Pointed connected covers are the subgroups of $`\pi_1`*: over a locally path-connected,
 semilocally simply connected base, the recovered subgroup is an equivalence between pointed
-connected covers and the poset of subgroups of `π₁(X, x₀)`. The target is thin, so the object map
-determines the equivalence up to isomorphism. -/
+connected covers and the poset of subgroups of $`\pi_1(X, x_0)`. The target is thin, so the object
+map determines the equivalence up to isomorphism. -/
 theorem exists_pointedConnectedCover_equivalence (X : TopCat.{u}) [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] (x₀ : X) :
     ∃ E : PointedConnectedCover x₀ ≌ Subgroup (FundamentalGroup X x₀),
@@ -207,13 +210,13 @@ theorem exists_pointedConnectedCover_equivalence (X : TopCat.{u}) [LocallyPathCo
           c.val.property).range :=
   ⟨(PointedConnectedCover.subgroupFunctor x₀).asEquivalence, fun _ ↦ rfl⟩
 
-/-! ### The index-`n` slice -/
+/-! ### The index-$`n` slice -/
 
 namespace ConnectedPointedCover
 
 variable {x₀} {n : ℕ}
 
-/-- A pointed connected cover of degree `n`, as an object of the category of pointed connected
+/-- A pointed connected cover of degree {lean}`n`, as an object of the category of pointed connected
 covers. -/
 @[expose] def toPointed (c : ConnectedPointedCover x₀ n) : PointedConnectedCover x₀ :=
   Functor.elementsMk _ c.cover c.e
@@ -226,8 +229,8 @@ theorem toPointed_obj (c : ConnectedPointedCover x₀ n) : c.toPointed.obj = c.c
 theorem toPointed_val (c : ConnectedPointedCover x₀ n) : c.toPointed.val = c.e :=
   (rfl)
 
-/-- The subgroup of `π₁(X, x₀)` recovered by a pointed connected cover of degree `n`, that of the
-underlying pointed connected cover. -/
+/-- The subgroup of $`\pi_1(X, x_0)` recovered by a pointed connected cover of degree {lean}`n`,
+that of the underlying pointed connected cover. -/
 def subgroup (c : ConnectedPointedCover x₀ n) : Subgroup (FundamentalGroup X x₀) :=
   c.toPointed.subgroup
 
@@ -237,13 +240,13 @@ theorem subgroup_def (c : ConnectedPointedCover x₀ n) :
         c.e.property).range :=
   (rfl)
 
-/-- The subgroup recovered by a pointed connected cover of degree `n` has index `n`. -/
+/-- The subgroup recovered by a pointed connected cover of degree {lean}`n` has index {lean}`n`. -/
 theorem index_subgroup [LocallyPathConnectedSpace X] (c : ConnectedPointedCover x₀ n) :
     c.subgroup.index = n := by
   rw [subgroup_def, ← c.cover.isCoveringMap_proj.card_fiber_eq_index c.e,
     Nat.card_congr c.nonempty_equiv_fin.some, Nat.card_fin]
 
-/-- A pointed isomorphism of covers of degree `n` gives a map of pointed connected covers. -/
+/-- A pointed isomorphism of covers of degree {lean}`n` gives a map of pointed connected covers. -/
 private def homOfIso {c c' : ConnectedPointedCover x₀ n} (f : c.cover ≅ c'.cover)
     (hf : f.hom.hom.left c.e.val = c'.e.val) : c.toPointed ⟶ c'.toPointed :=
   ⟨f.hom, Subtype.ext ((PointedConnectedCover.map_val_val (c := c.toPointed) f.hom).trans hf)⟩
@@ -262,7 +265,8 @@ namespace ConnectedPointedCoverClass
 
 variable {x₀} {n : ℕ}
 
-/-- The subgroup recovered by a class of pointed connected covers of degree `n`, with its index. -/
+/-- The subgroup recovered by a class of pointed connected covers of degree {lean}`n`, with its
+index. -/
 def subgroup [LocallyPathConnectedSpace X] :
     ConnectedPointedCoverClass x₀ n → {H : Subgroup (FundamentalGroup X x₀) // H.index = n} :=
   lift (fun c ↦ ⟨c.subgroup, c.index_subgroup⟩) fun _ _ h ↦
@@ -295,14 +299,14 @@ theorem subgroup_surjective [LocallyPathConnectedSpace X] [SemilocallySimplyConn
   rw [subgroup_mk, ConnectedPointedCover.subgroup_def]
   exact UniversalCover.range_mapOfEq_subgroupCover x₀ H
 
-/-- **The index-`n` slice of the classification of pointed covers**: for `n ≠ 0`, a class of
-pointed connected covers of degree `n` goes to its recovered subgroup, a subgroup of index `n`,
-and this is a bijection. -/
+/-- *The index-{lean}`n` slice of the classification of pointed covers*: for $`n \ne 0`, a class of
+pointed connected covers of degree {lean}`n` goes to its recovered subgroup, a subgroup of index
+{lean}`n`, and this is a bijection. -/
 def subgroupEquiv [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] [NeZero n] :
     ConnectedPointedCoverClass x₀ n ≃ {H : Subgroup (FundamentalGroup X x₀) // H.index = n} :=
   Equiv.ofBijective subgroup ⟨subgroup_injective, subgroup_surjective⟩
 
-/-- The index-`n` slice sends a class to its recovered subgroup. -/
+/-- The index-{lean}`n` slice sends a class to its recovered subgroup. -/
 @[simp]
 theorem subgroupEquiv_apply [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
     [NeZero n] (C : ConnectedPointedCoverClass x₀ n) : subgroupEquiv C = subgroup C :=
@@ -310,10 +314,10 @@ theorem subgroupEquiv_apply [LocallyPathConnectedSpace X] [SemilocallySimplyConn
 
 end ConnectedPointedCoverClass
 
-/-- **The index-`n` slice of the pointed classification of covers**: over a locally
-path-connected, semilocally simply connected base, for `n ≠ 0`, the classes of pointed connected
-covers of degree `n` correspond to the subgroups of index `n` of `π₁(X, x₀)`, each class going to
-its recovered subgroup. -/
+/-- *The index-{lean}`n` slice of the pointed classification of covers*: over a locally
+path-connected, semilocally simply connected base, for $`n \ne 0`, the classes of pointed connected
+covers of degree {lean}`n` correspond to the subgroups of index {lean}`n` of $`\pi_1(X, x_0)`, each
+class going to its recovered subgroup. -/
 theorem exists_connectedPointedCoverClass_equiv_index (X : TopCat.{u})
     [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] (x₀ : X) (n : ℕ)
     [NeZero n] :

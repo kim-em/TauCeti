@@ -8,33 +8,42 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Power
 public import TauCeti.AlgebraicTopology.Spectra.SymmetricSequence
 public import TauCeti.CategoryTheory.Monoidal.DayConvolution.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutative monoid of smash powers
 
-For a pointed simplicial set `X`, the symmetric sequence `n ↦ X^∧n` of smash powers, with
-`Σ_n` permuting the smash factors and block concatenation `X^∧p ∧ X^∧q ≅ X^∧(p+q)`, is a
-commutative monoid for the Day convolution product (`SymmetricSequence.smashPow X`). This is
-Hovey's symmetric algebra `Sym(X)`, the free commutative monoid on `X` placed in level one, whose
-modules are the symmetric spectra based on `X`. A based map `X ⟶ Y` applied in every coordinate is
-a morphism of these monoids.
+For a pointed simplicial set $`X`, the symmetric sequence $`n \mapsto X^{\wedge n}` of smash powers,
+with $`\Sigma_n` permuting the smash factors and block concatenation
+$`X^{\wedge p} \wedge X^{\wedge q} \cong X^{\wedge (p+q)}`, is a commutative monoid for the Day
+convolution product
+({forward_lean (ns := TauCeti.SymmetricSequence)}`SymmetricSequence.smashPow X`). This is Hovey's
+symmetric algebra $`\operatorname{Sym}(X)`, the free commutative monoid on $`X` placed in level one,
+whose modules are the symmetric spectra based on $`X`. A based map $`X \longrightarrow Y` applied in
+every coordinate is a morphism of these monoids.
 
 ## Main definitions
 
-* `SymmetricSequence.smashPow X`: the commutative monoid `n ↦ X^∧n` of smash powers. Its
-  commutative monoid structure is the instance `DayFunctor.monObj`, with commutativity
-  `DayFunctor.isCommMonObj`.
-* `SymmetricSequence.smashPowMap f`: the morphism of monoids induced by a based map `f`.
-* `SymmetricSequence.smashPowMapIso e`: the isomorphism of monoids induced by an isomorphism `e`.
+* {forward_lean (ns := TauCeti.SymmetricSequence)}`SymmetricSequence.smashPow X`: the commutative
+  monoid $`n \mapsto X^{\wedge n}` of smash powers. Its commutative monoid structure is the instance
+  {name (full := CategoryTheory.MonoidalCategory.DayFunctor.monObj)}`DayFunctor.monObj`, with
+  commutativity
+  {name (full := CategoryTheory.MonoidalCategory.DayFunctor.isCommMonObj)}`DayFunctor.isCommMonObj`.
+* {forward_lean (ns := TauCeti.SymmetricSequence)}`SymmetricSequence.smashPowMap f`: the morphism of
+  monoids induced by a based map $`f`.
+* {forward_lean (ns := TauCeti.SymmetricSequence)}`SymmetricSequence.smashPowMapIso e`: the
+  isomorphism of monoids induced by an isomorphism $`e`.
 
 ## Main statements
 
-* `SymmetricSequence.smashPow_mul_app_smashMk`: the multiplication of the smash powers
-  concatenates coordinates.
+* {forward (full := TauCeti.SymmetricSequence.smashPow_mul_app_smashMk)}`SymmetricSequence.smashPow_mul_app_smashMk`:
+  the multiplication of the smash powers concatenates coordinates.
 
 ## References
 
-* M. Hovey, *Spectra and symmetric spectra in general model categories*, J. Pure Appl. Algebra
+* M. Hovey, _Spectra and symmetric spectra in general model categories_, J. Pure Appl. Algebra
   165 (2001), 63–127.
 -/
 
@@ -50,10 +59,11 @@ open scoped DayFunctor
 
 namespace SymmetricSequence
 
-/-- The symmetric sequence `n ↦ X^∧n` of smash powers of a pointed simplicial set, with `Σ_n`
-permuting the smash factors. Block concatenation `X^∧p ∧ X^∧q ≅ X^∧(p+q)` and `S⁰ ≅ X^∧0` make it
-a commutative monoid for the Day convolution product, through the instances
-`DayFunctor.monObj` and `DayFunctor.isCommMonObj`. -/
+/-- The symmetric sequence $`n \mapsto X^{\wedge n}` of smash powers of a pointed simplicial set,
+with $`\Sigma_n` permuting the smash factors. Block concatenation
+$`X^{\wedge p} \wedge X^{\wedge q} \cong X^{\wedge (p+q)}` and $`S^0 \cong X^{\wedge 0}` make it a
+commutative monoid for the Day convolution product, through the instances {name}`DayFunctor.monObj`
+and {name}`DayFunctor.isCommMonObj`. -/
 -- An abbreviation, so that the instances for lax braided functors apply to it.
 noncomputable abbrev smashPow (X : PointedSSet.{u}) : SymmetricSequence.{u} :=
   .mk (PointedSSet.smashPowFunctor X)
@@ -61,8 +71,8 @@ noncomputable abbrev smashPow (X : PointedSSet.{u}) : SymmetricSequence.{u} :=
 /- The symmetric sequence of smash powers is a commutative monoid. -/
 noncomputable example (X : PointedSSet.{u}) : IsCommMonObj (smashPow X) := inferInstance
 
-/-- The multiplication `X^∧k ∧ X^∧l → X^∧(k+l)` of the monoid of smash powers, restricted along
-the Day convolution unit, concatenates families of simplices. -/
+/-- The multiplication $`X^{\wedge k} \wedge X^{\wedge l} \to X^{\wedge (k+l)}` of the monoid of
+smash powers, restricted along the Day convolution unit, concatenates families of simplices. -/
 lemma smashPow_mul_app_smashMk {X : PointedSSet.{u}} {k l : FiniteBijection}
     {n : SimplexCategoryᵒᵖ} (x : Fin k.len → X.right.obj n) (y : Fin l.len → X.right.obj n) :
     ((DayFunctor.η (smashPow X) (smashPow X)).app (k, l) ≫
@@ -74,9 +84,9 @@ lemma smashPow_mul_app_smashMk {X : PointedSSet.{u}} {k l : FiniteBijection}
 
 variable {X Y Z : PointedSSet.{u}}
 
-/-- The morphism `X^∧n ⟶ Y^∧n` of symmetric sequences of smash powers induced by a based map
-`f : X ⟶ Y`, applying `f` in every coordinate. It is a morphism of monoids, through the instance
-`DayFunctor.isMonHom`. -/
+/-- The morphism $`X^{\wedge n} \longrightarrow Y^{\wedge n}` of symmetric sequences of smash powers
+induced by a based map $`f : X \longrightarrow Y`, applying {lean}`f` in every coordinate. It is a
+morphism of monoids, through the instance {name}`DayFunctor.isMonHom`. -/
 noncomputable def smashPowMap (f : X ⟶ Y) : smashPow X ⟶ smashPow Y :=
   .mk (PointedSSet.smashPowFunctorMap f)
 
@@ -102,7 +112,7 @@ lemma smashPowMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
   ext1
   exact PointedSSet.smashPowFunctorMap_comp f g
 
-/-- The isomorphism of monoids of smash powers induced by an isomorphism `e : X ≅ Y`. -/
+/-- The isomorphism of monoids of smash powers induced by an isomorphism $`e : X \cong Y`. -/
 noncomputable def smashPowMapIso (e : X ≅ Y) : smashPow X ≅ smashPow Y where
   hom := smashPowMap e.hom
   inv := smashPowMap e.inv

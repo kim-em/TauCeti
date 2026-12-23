@@ -6,57 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Borel–Moore homology with local coefficients
 
 Locally finite singular chains are covariant for proper maps and for morphisms of local coefficient
-systems. A proper map `f : X ⟶ Y` and a local coefficient system `L` on `Y` give a chain map
-`locallyFiniteChainComplexMap f hf L` from the locally finite chains of `X` with coefficients in the
-pullback `f⁎L` to those of `Y` with coefficients in `L`. It sends a chain `∑ c_σ σ` to
-`∑ c_σ (f ∘ σ)`: the coefficient on a simplex `ρ` of `Y` is the sum of the coefficients of the
-simplices `σ` with `f ∘ σ = ρ`. These all meet the fibre of `f` over a point of `ρ`, which is
-compact, so the sum is finite. Images of a locally finite family of sets under a closed map with
-compact fibres form a locally finite family (`LocallyFinite.image_of_isClosedMap`), so the
-pushed-forward chain is again locally finite. Properness is needed: the map from `ℝ` to a point
-sends each of the infinitely many intervals `[n, n + 1]` of a locally finite chain of `ℝ` to the
-same constant simplex.
+systems. A proper map $`f : X \longrightarrow Y` and a local coefficient system $`L` on $`Y` give a
+chain map
+{forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteChainComplexMap)}`locallyFiniteChainComplexMap`
+applied to $`f`, its properness hypothesis hf and $`L` from the locally finite chains of $`X` with
+coefficients in the pullback $`f^{*}L` to those of $`Y` with coefficients in $`L`. It sends a chain
+$`\sum c_\sigma \sigma` to $`\sum c_\sigma (f \circ \sigma)`: the coefficient on a simplex $`\rho`
+of $`Y` is the sum of the coefficients of the simplices $`\sigma` with $`f \circ \sigma = \rho`.
+These all meet the fibre of $`f` over a point of $`\rho`, which is compact, so the sum is finite.
+Images of a locally finite family of sets under a closed map with compact fibres form a locally
+finite family ({name}`LocallyFinite.image_of_isClosedMap`), so the pushed-forward chain is again
+locally finite. Properness is needed: the map from $`\mathbb{R}` to a point sends each of the
+infinitely many intervals $`[n, n + 1]` of a locally finite chain of $`\mathbb{R}` to the same
+constant simplex.
 
-A morphism of local coefficient systems `η : L ⟶ K` acts on locally finite chains coefficientwise,
-giving `locallyFiniteChainComplexCoefficientMap η`.
+A morphism of local coefficient systems $`\eta : L \longrightarrow K` acts on locally finite chains
+coefficientwise, giving
+{forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteChainComplexCoefficientMap)}`locallyFiniteChainComplexCoefficientMap`
+applied to $`\eta`.
 
 Both constructions extend the corresponding maps of ordinary twisted chains: the inclusion
-`toLocallyFiniteChainComplex` of finite chains into locally finite chains is natural for them. They
-satisfy the identity and composition laws of their twisted counterparts, and the proper pushforward
-is natural in the coefficient system. On homology they give `borelMooreHomologyMap` and
-`borelMooreHomologyCoefficientMap`.
+{name (full := TauCeti.LocalCoefficientSystem.toLocallyFiniteChainComplex)}`toLocallyFiniteChainComplex`
+of finite chains into locally finite chains is natural for them. They satisfy the identity and
+composition laws of their twisted counterparts, and the proper pushforward is natural in the
+coefficient system. On homology they give
+{forward (full := TauCeti.LocalCoefficientSystem.borelMooreHomologyMap)}`borelMooreHomologyMap` and
+{forward (full := TauCeti.LocalCoefficientSystem.borelMooreHomologyCoefficientMap)}`borelMooreHomologyCoefficientMap`.
 
 ## Main declarations
 
-* `TauCeti.LocalCoefficientSystem.extendLocallyFiniteChainMap`: the chain map of locally finite
-  chains extending a chain map of twisted chains with properly supported components.
-* `TauCeti.LocalCoefficientSystem.locallyFiniteChainsMap`: the proper pushforward of locally
-  finite chains, `locallyFiniteChainComplexMap` the chain map it forms and
-  `borelMooreHomologyMap` the induced map on Borel–Moore homology.
-* `TauCeti.LocalCoefficientSystem.locallyFiniteChainsCoefficientMap`: the change of coefficients
-  of locally finite chains, with `locallyFiniteChainComplexCoefficientMap` and
-  `borelMooreHomologyCoefficientMap`.
-* `TauCeti.LocalCoefficientSystem.toLocallyFiniteChainComplex_comp_locallyFiniteChainComplexMap`
-  and `toLocallyFiniteChainComplex_comp_locallyFiniteChainComplexCoefficientMap`: the inclusion of
-  finite chains is natural for both.
+* {forward}`TauCeti.LocalCoefficientSystem.extendLocallyFiniteChainMap`: the chain map of locally
+  finite chains extending a chain map of twisted chains with properly supported components.
+* {forward}`TauCeti.LocalCoefficientSystem.locallyFiniteChainsMap`: the proper pushforward of
+  locally finite chains,
+  {forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteChainComplexMap)}`locallyFiniteChainComplexMap`
+  the chain map it forms and
+  {forward (full := TauCeti.LocalCoefficientSystem.borelMooreHomologyMap)}`borelMooreHomologyMap`
+  the induced map on Borel–Moore homology.
+* {forward}`TauCeti.LocalCoefficientSystem.locallyFiniteChainsCoefficientMap`: the change of
+  coefficients of locally finite chains, with
+  {forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteChainComplexCoefficientMap)}`locallyFiniteChainComplexCoefficientMap`
+  and
+  {forward (full := TauCeti.LocalCoefficientSystem.borelMooreHomologyCoefficientMap)}`borelMooreHomologyCoefficientMap`.
+* {forward}`TauCeti.LocalCoefficientSystem.toLocallyFiniteChainComplex_comp_locallyFiniteChainComplexMap`
+  and
+  {forward (full := TauCeti.LocalCoefficientSystem.toLocallyFiniteChainComplex_comp_locallyFiniteChainComplexCoefficientMap)}`toLocallyFiniteChainComplex_comp_locallyFiniteChainComplexCoefficientMap`:
+  the inclusion of finite chains is natural for both.
 
 ## Implementation notes
 
-All these maps are built uniformly with `extendLocallyFinite`, which applies a properly supported
-map of twisted chains to locally finite chains simplex by simplex. The locally finite boundary is
-the extension of the twisted boundary, and extension takes composites to composites, so the
-extension of a chain map is a chain map (`extendLocallyFiniteChainMap`).
+All these maps are built uniformly with
+{name (full := TauCeti.LocalCoefficientSystem.extendLocallyFinite)}`extendLocallyFinite`, which
+applies a properly supported map of twisted chains to locally finite chains simplex by simplex. The
+locally finite boundary is the extension of the twisted boundary, and extension takes composites to
+composites, so the extension of a chain map is a chain map
+({forward (full := TauCeti.LocalCoefficientSystem.extendLocallyFiniteChainMap)}`extendLocallyFiniteChainMap`).
 
 ## References
 
-* A. Borel and J. C. Moore, *Homology theory for locally compact spaces*, Michigan Math. J. 7
+* A. Borel and J. C. Moore, _Homology theory for locally compact spaces_, Michigan Math. J. 7
   (1960), 137–159.
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
 -/
 
 public section
@@ -113,7 +131,8 @@ def extendLocallyFiniteChainMap (φ : twistedChainComplex L ⟶ twistedChainComp
       simp only [locallyFiniteChainComplex_d, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
         Category.id_comp, reassoc_of% key]
 
-/-- In each degree, the extension of a properly supported chain map is `extendLocallyFinite`. -/
+/-- In each degree, the extension of a properly supported chain map is {name}`extendLocallyFinite`.
+-/
 lemma extendLocallyFiniteChainMap_f (φ : twistedChainComplex L ⟶ twistedChainComplex K)
     (hφ : ∀ k, IsProperlySupported (φ.f k)) (k : ℕ) :
     (extendLocallyFiniteChainMap φ hφ).f k = eqToHom (locallyFiniteChainComplex_X L k) ≫
@@ -223,7 +242,7 @@ def locallyFiniteChainComplexCoefficientMap (η : L ⟶ K) :
   extendLocallyFiniteChainMap (twistedChainComplexCoefficientMap η)
     (isProperlySupported_twistedChainComplexCoefficientMap_f η)
 
-/-- In each degree, the coefficient chain map is `locallyFiniteChainsCoefficientMap`. -/
+/-- In each degree, the coefficient chain map is {name}`locallyFiniteChainsCoefficientMap`. -/
 @[simp]
 lemma locallyFiniteChainComplexCoefficientMap_f (η : L ⟶ K) (k : ℕ) :
     (locallyFiniteChainComplexCoefficientMap η).f k =
@@ -270,13 +289,13 @@ abbrev borelMooreHomologyCoefficientMap (η : L ⟶ K) (k : ℕ) :
     borelMooreHomology L k ⟶ borelMooreHomology K k :=
   HomologicalComplex.homologyMap (locallyFiniteChainComplexCoefficientMap η) k
 
-/-- The homology form of `locallyFiniteChainComplexCoefficientMap_id`. -/
+/-- The homology form of {name}`locallyFiniteChainComplexCoefficientMap_id`. -/
 @[simp]
 lemma borelMooreHomologyCoefficientMap_id (k : ℕ) :
     borelMooreHomologyCoefficientMap (𝟙 L) k = 𝟙 _ := by
   simp [borelMooreHomologyCoefficientMap]
 
-/-- The homology form of `locallyFiniteChainComplexCoefficientMap_comp`. -/
+/-- The homology form of {name}`locallyFiniteChainComplexCoefficientMap_comp`. -/
 @[simp, reassoc]
 lemma borelMooreHomologyCoefficientMap_comp (η : L ⟶ K) (θ : K ⟶ J) (k : ℕ) :
     borelMooreHomologyCoefficientMap (η ≫ θ) k =
@@ -304,14 +323,14 @@ lemma isProperlySupported_twistedChainComplexMap_f (k : ℕ) :
 variable (k : ℕ)
 
 include hf in
-/-- The pushforward of locally finite chains along a proper map `f`, from chains with coefficients
-in the pullback of `L` to chains with coefficients in `L`. -/
+/-- The pushforward of locally finite chains along a proper map {lean}`f`, from chains with
+coefficients in the pullback of {lean}`L` to chains with coefficients in {lean}`L`. -/
 def locallyFiniteChainsMap :
     locallyFiniteChains ((pullback f.hom).obj L) k →ₗ[R] locallyFiniteChains L k :=
   extendLocallyFinite (isProperlySupported_twistedChainComplexMap_f f hf L k)
 
-/-- The coefficient of the pushforward of a locally finite chain on a simplex `ρ` is the sum of the
-coefficients of the simplices `σ` with `f ∘ σ = ρ`. -/
+/-- The coefficient of the pushforward of a locally finite chain on a simplex {lean}`ρ` is the sum
+of the coefficients of the simplices {name}`σ` with $`f \circ \sigma = \rho`. -/
 lemma coe_locallyFiniteChainsMap_apply (c : locallyFiniteChains ((pullback f.hom).obj L) k)
     (ρ : (TopCat.toSSet.obj Y) _⦋k⦌) :
     (locallyFiniteChainsMap f hf L k c : ∀ τ, L.obj (initialVertex τ)) ρ =
@@ -328,7 +347,7 @@ def locallyFiniteChainComplexMap :
   extendLocallyFiniteChainMap (twistedChainComplexMap f L)
     (isProperlySupported_twistedChainComplexMap_f f hf L)
 
-/-- In each degree, the chain map induced by a proper map is `locallyFiniteChainsMap`. -/
+/-- In each degree, the chain map induced by a proper map is {name}`locallyFiniteChainsMap`. -/
 @[simp]
 lemma locallyFiniteChainComplexMap_f :
     (locallyFiniteChainComplexMap f hf L).f k =
@@ -369,7 +388,7 @@ lemma locallyFiniteChainComplexMap_naturality {L K : LocalCoefficientSystem.{u, 
     extendLocallyFiniteChainMap_comp, extendLocallyFiniteChainMap_comp]
   exact extendLocallyFiniteChainMap_congr _ _ (twistedChainComplexMap_naturality f η)
 
-/-- The homology form of `locallyFiniteChainComplexMap_naturality`. -/
+/-- The homology form of {name}`locallyFiniteChainComplexMap_naturality`. -/
 @[reassoc]
 lemma borelMooreHomologyMap_naturality {L K : LocalCoefficientSystem.{u, v, max v w} R Y}
     (η : L ⟶ K) :
@@ -405,7 +424,7 @@ lemma locallyFiniteChainComplexMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : IsProp
     extendLocallyFiniteChainMap_comp]
   exact extendLocallyFiniteChainMap_congr _ _ (twistedChainComplexMap_comp f g L)
 
-/-- The homology form of `locallyFiniteChainComplexMap_id`. -/
+/-- The homology form of {name}`locallyFiniteChainComplexMap_id`. -/
 @[simp]
 lemma borelMooreHomologyMap_id (L : LocalCoefficientSystem.{u, v, max v w} R X) (k : ℕ) :
     borelMooreHomologyMap (𝟙 X) isProperMap_id L k =
@@ -413,7 +432,7 @@ lemma borelMooreHomologyMap_id (L : LocalCoefficientSystem.{u, v, max v w} R X) 
   simp only [borelMooreHomologyMap, borelMooreHomologyCoefficientMap,
     locallyFiniteChainComplexMap_id]
 
-/-- The homology form of `locallyFiniteChainComplexMap_comp`. -/
+/-- The homology form of {name}`locallyFiniteChainComplexMap_comp`. -/
 @[reassoc]
 lemma borelMooreHomologyMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : IsProperMap f.hom)
     (hg : IsProperMap g.hom) (hfg : IsProperMap (f ≫ g).hom)

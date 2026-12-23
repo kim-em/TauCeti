@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Action
 public import TauCeti.AlgebraicTopology.UniversalCover.Group
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphism descent from a universal covering group
@@ -17,7 +20,7 @@ homomorphisms from its universal covering group that kill the kernel of the cove
 
 ## Main result
 
-* `TauCeti.UniversalCover.homEquivKerProjHom` is the descent equivalence.
+* {forward}`TauCeti.UniversalCover.homEquivKerProjHom` is the descent equivalence.
 -/
 
 public section

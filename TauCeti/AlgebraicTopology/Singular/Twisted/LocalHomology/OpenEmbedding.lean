@@ -8,56 +8,66 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.Restriction
 public import TauCeti.Data.Set.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology with local coefficients along open embeddings
 
-Let `L` be a local coefficient system on a space `N`. A continuous map `j : M ⟶ N` with
-`j ⁻¹' T ⊆ S` induces a map `Hₖ(M, M ∖ S; j*L) ⟶ Hₖ(N, N ∖ T; L)` of local homology with local
-coefficients, with the coefficients on the source pulled back along `j`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap`). These maps compose, once the iterated
-pullback of `L` is identified with its pullback along the composite
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_comp`), are natural in the coefficients
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_naturality`), and the identity induces the
-restriction maps of local homology
-(`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap_comp_twistedLocalHomologyMap_id`),
+Let $`L` be a local coefficient system on a space $`N`. A continuous map $`j : M \longrightarrow N`
+with {forward_lean}`j ⁻¹' T ⊆ S` induces a map
+$`H_k(M, M \setminus S; j^*L) \longrightarrow H_k(N, N \setminus T; L)` of local homology with local
+coefficients, with the coefficients on the source pulled back along $`j`
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap`). These maps compose, once the
+iterated pullback of $`L` is identified with its pullback along the composite
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_comp`), are natural in the
+coefficients ({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_naturality`), and the
+identity induces the restriction maps of local homology
+({forward}`TauCeti.LocalCoefficientSystem.twistedHomologyCoefficientMap_comp_twistedLocalHomologyMap_id`),
 which commute with them on either side
-(`TauCeti.LocalCoefficientSystem.twistedHomologyComplRestriction_comp_twistedLocalHomologyMap`,
-`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_comp_twistedHomologyComplRestriction`).
+({forward}`TauCeti.LocalCoefficientSystem.twistedHomologyComplRestriction_comp_twistedLocalHomologyMap`,
+{forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_comp_twistedHomologyComplRestriction`).
 
-If `j` is an open embedding, the closure of `T` lies in the image of `j`, and `S = j ⁻¹' T`, this
-map is an isomorphism (`TauCeti.LocalCoefficientSystem.isIso_twistedLocalHomologyMap`): by excision
-with local coefficients, local homology along `T` only sees the open neighbourhood `j(M)` of the
-closure of `T`, which `j` identifies with `M`. In particular an open embedding into a `T₁` space
-identifies `Hₖ(M, M ∖ {x}; j*L)` with `Hₖ(N, N ∖ {j x}; L)`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding`), and for an open set
-`U` containing the closure of `K` the inclusion of `U` identifies `Hₖ(U, U ∖ K; L|U)` with
-`Hₖ(N, N ∖ K; L)` (`TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso`), compatibly
-with the restriction maps.
+If $`j` is an open embedding, the closure of $`T` lies in the image of $`j`, and
+{forward_lean}`S = j ⁻¹' T`, this map is an isomorphism
+({forward}`TauCeti.LocalCoefficientSystem.isIso_twistedLocalHomologyMap`): by excision with local
+coefficients, local homology along $`T` only sees the open neighbourhood $`j(M)` of the closure of
+$`T`, which $`j` identifies with $`M`. In particular an open embedding into a $`T_1` space
+identifies $`H_k(M, M \setminus \{x\}; j^*L)` with $`H_k(N, N \setminus \{j(x)\}; L)`
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding`), and for an
+open set $`U` containing the closure of $`K` the inclusion of $`U` identifies
+$`H_k(U, U \setminus K; L|_U)` with $`H_k(N, N \setminus K; L)`
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso`), compatibly with the
+restriction maps.
 
-This is the counterpart with local coefficients of `TauCeti.localHomologyMap` and
-`TauCeti.localHomologyIsoOfIsOpenEmbedding`.
+This is the counterpart with local coefficients of {name}`TauCeti.localHomologyMap` and
+{name}`TauCeti.localHomologyIsoOfIsOpenEmbedding`.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap`: the map
-  `Hₖ(M, M ∖ S; j*L) ⟶ Hₖ(N, N ∖ T; L)` induced by `j : M ⟶ N` with `j ⁻¹' T ⊆ S`.
-* `TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding`: for an open embedding
-  `j`, the isomorphism `Hₖ(M, M ∖ {x}; j*L) ≅ Hₖ(N, N ∖ {j x}; L)`.
-* `TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso`: for an open set `U` containing
-  the closure of `K`, the isomorphism `Hₖ(U, U ∖ K; L|U) ≅ Hₖ(N, N ∖ K; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap`: the map
+  $`H_k(M, M \setminus S; j^*L) \longrightarrow H_k(N, N \setminus T; L)` induced by
+  $`j : M \longrightarrow N` with {forward_lean}`j ⁻¹' T ⊆ S`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding`: for an open
+  embedding $`j`, the isomorphism
+  $`H_k(M, M \setminus \{x\}; j^*L) \cong H_k(N, N \setminus \{j(x)\}; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso`: for an open set $`U`
+  containing the closure of $`K`, the isomorphism
+  $`H_k(U, U \setminus K; L|_U) \cong H_k(N, N \setminus K; L)`.
 
 ## Main results
 
-All in the namespace `TauCeti.LocalCoefficientSystem`:
+All in the namespace {name}`TauCeti.LocalCoefficientSystem`:
 
-* `isIso_twistedLocalHomologyMap`: excision along an open embedding, with local coefficients.
-* `twistedLocalHomologyIsoOfIsOpenEmbedding_hom_comp_hom`: the excision isomorphisms are
-  functorial.
+* {forward (full := TauCeti.LocalCoefficientSystem.isIso_twistedLocalHomologyMap)}`isIso_twistedLocalHomologyMap`:
+  excision along an open embedding, with local coefficients.
+* {forward (full := TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding_hom_comp_hom)}`twistedLocalHomologyIsoOfIsOpenEmbedding_hom_comp_hom`:
+  the excision isomorphisms are functorial.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local homology and its excision into a neighbourhood) and Section 3.H (local
   coefficients).
 -/
@@ -76,16 +86,17 @@ variable {R : Type u} [Ring R] {M N P : TopCat.{v}}
 
 section Map
 
-/-- The map of pairs `(M, M ∖ S) ⟶ (N, N ∖ T)` given by `j : M ⟶ N` with `j ⁻¹' T ⊆ S`. It is
-`TopPair.ofSubsetMap j` written out, so that its ambient component is `j` by definition. -/
+/-- The map of pairs $`(M, M \setminus S) \longrightarrow (N, N \setminus T)` given by
+$`j : M \longrightarrow N` with {lean}`j ⁻¹' T ⊆ S`. It is {lean}`TopPair.ofSubsetMap j` written
+out, so that its ambient component is {lean}`j` by definition. -/
 private abbrev complPairMap (j : M ⟶ N) {S : Set M} {T : Set N} (h : j ⁻¹' T ⊆ S) :
     TopPair.ofSubset Sᶜ ⟶ TopPair.ofSubset Tᶜ :=
   have hj : MapsTo j Sᶜ Tᶜ := fun _ hx hxT ↦ hx (h hxT)
   TopPair.ofHom j (TopCat.ofHom ⟨hj.restrict, j.hom.continuous.restrict hj⟩)
 
-/-- The coefficient map that `TopPair.twistedHomologyMap_comp_of_comp_eq` produces for a composite
-of the maps of pairs `complPairMap` is the `eqToHom` of any identification of the iterated pullback
-with the pullback along the composite. -/
+/-- The coefficient map that {name}`TopPair.twistedHomologyMap_comp_of_comp_eq` produces for a
+composite of the maps of pairs {name}`complPairMap` is the {name}`eqToHom` of any identification of
+the iterated pullback with the pullback along the composite. -/
 private lemma fstPullbackCompIso_inv_comp_eqToHom {j : M ⟶ N} {j' : N ⟶ P} {j'' : M ⟶ P}
     {S : Set M} {T : Set N} {W : Set P} (h : j ⁻¹' T ⊆ S) (h' : j' ⁻¹' W ⊆ T)
     (h'' : j'' ⁻¹' W ⊆ S) (hw : complPairMap j h ≫ complPairMap j' h' = complPairMap j'' h'')
@@ -103,8 +114,8 @@ private lemma fstPullbackCompIso_inv_comp_eqToHom {j : M ⟶ N} {j' : N ⟶ P} {
     _).trans (Category.id_comp _)).trans ?_
   exact (eqToHom_app _ x).trans (eqToHom_app e x).symm
 
-/-- Two `eqToHom` coefficient maps whose composite returns to the starting local system cancel in
-front of any further map of relative twisted homology. -/
+/-- Two {name}`eqToHom` coefficient maps whose composite returns to the starting local system cancel
+in front of any further map of relative twisted homology. -/
 private lemma twistedHomologyCoefficientMap_eqToHom_comp_eqToHom_assoc (Q : TopPair.{v})
     {K K' : LocalCoefficientSystem.{u, v, max v w} R Q.fst} (p : K = K') (q : K' = K) (k : ℕ)
     {Z : ModuleCat.{max v w} R} (f : Q.twistedHomology K k ⟶ Z) :
@@ -115,16 +126,18 @@ private lemma twistedHomologyCoefficientMap_eqToHom_comp_eqToHom_assoc (Q : TopP
 
 variable (L : LocalCoefficientSystem.{u, v, max v w} R N)
 
-/-- **The map of local homology with local coefficients** induced by a continuous map
-`j : M ⟶ N` with `j ⁻¹' T ⊆ S`: the map `Hₖ(M, M ∖ S; j*L) ⟶ Hₖ(N, N ∖ T; L)` of the map of pairs
-`j : (M, M ∖ S) ⟶ (N, N ∖ T)`, with the pulled-back coefficients on its source. This is the
-twisted counterpart of `TauCeti.localHomologyMap`. -/
+/-- *The map of local homology with local coefficients* induced by a continuous map
+$`j : M \longrightarrow N` with {lean}`j ⁻¹' T ⊆ S`: the map
+$`H_k(M, M \setminus S; j^*L) \longrightarrow H_k(N, N \setminus T; L)` of the map of pairs
+$`j : (M, M \setminus S) \longrightarrow (N, N \setminus T)`, with the pulled-back coefficients on
+its source. This is the twisted counterpart of {name}`TauCeti.localHomologyMap`. -/
 def twistedLocalHomologyMap (j : M ⟶ N) {S : Set M} {T : Set N} (h : j ⁻¹' T ⊆ S) (k : ℕ) :
     ((pullback j.hom).obj L).twistedLocalHomology S k ⟶ L.twistedLocalHomology T k :=
   TopPair.twistedHomologyMap (complPairMap j h) L k
 
-/-- `TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap` is the map of relative twisted homology
-induced by the map of pairs `(M, M ∖ S) ⟶ (N, N ∖ T)` with ambient component `j`. -/
+/-- {name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap` is the map of relative twisted
+homology induced by the map of pairs $`(M, M \setminus S) \longrightarrow (N, N \setminus T)` with
+ambient component {lean}`j`. -/
 theorem twistedLocalHomologyMap_def (j : M ⟶ N) {S : Set M} {T : Set N} (h : j ⁻¹' T ⊆ S)
     (k : ℕ) :
     L.twistedLocalHomologyMap j h k =
@@ -135,9 +148,9 @@ theorem twistedLocalHomologyMap_def (j : M ⟶ N) {S : Set M} {T : Set N} (h : j
           TopPair.ofSubset Sᶜ ⟶ TopPair.ofSubset Tᶜ) L k :=
   (rfl)
 
-/-- **Naturality of the passage to twisted local homology.** The image in `Hₖ(N, N ∖ T; L)` of the
-pushforward `j_* α` of a class of `Hₖ(M; j*L)` is the image under the map of twisted local homology
-of the image of `α` in `Hₖ(M, M ∖ S; j*L)`. -/
+/-- *Naturality of the passage to twisted local homology.* The image in $`H_k(N, N \setminus T; L)`
+of the pushforward $`j_*(\alpha)` of a class of $`H_k(M; j^*L)` is the image under the map of
+twisted local homology of the image of $`\alpha` in $`H_k(M, M \setminus S; j^*L)`. -/
 @[reassoc]
 theorem twistedHomologyMap_comp_twistedHomologyπ_eq_twistedHomologyπ_comp_twistedLocalHomologyMap
     (j : M ⟶ N) {S : Set M} {T : Set N} (h : j ⁻¹' T ⊆ S) (k : ℕ) :
@@ -146,9 +159,9 @@ theorem twistedHomologyMap_comp_twistedHomologyπ_eq_twistedHomologyπ_comp_twis
         L.twistedLocalHomologyMap j h k :=
   TopPair.twistedHomologyπ_naturality (complPairMap j h) L k
 
-/-- **Functoriality of the maps of twisted local homology.** The maps induced by `j` and `j'`
-compose to the map induced by `j ≫ j'`, once the iterated pullback of the coefficients is
-identified with the pullback along the composite. -/
+/-- *Functoriality of the maps of twisted local homology.* The maps induced by {lean}`j` and
+{lean}`j'` compose to the map induced by $`j \gg j'`, once the iterated pullback of the coefficients
+is identified with the pullback along the composite. -/
 @[reassoc]
 theorem twistedLocalHomologyMap_comp (K : LocalCoefficientSystem.{u, v, max v w} R P)
     (j : M ⟶ N) (j' : N ⟶ P) {S : Set M} {T : Set N} {W : Set P} (h : j ⁻¹' T ⊆ S)
@@ -165,9 +178,9 @@ theorem twistedLocalHomologyMap_comp (K : LocalCoefficientSystem.{u, v, max v w}
   congr 2
   exact fstPullbackCompIso_inv_comp_eqToHom _ _ _ hw K _
 
-/-- **Naturality of the maps of twisted local homology in the coefficients.** A morphism
-`η : L ⟶ L'` of local systems on `N` commutes with the maps induced by `j`, acting on the source
-through its pullback along `j`. -/
+/-- *Naturality of the maps of twisted local homology in the coefficients.* A morphism
+$`\eta : L \longrightarrow L'` of local systems on {lean}`N` commutes with the maps induced by
+{lean}`j`, acting on the source through its pullback along {lean}`j`. -/
 @[reassoc]
 theorem twistedLocalHomologyMap_naturality {L' : LocalCoefficientSystem.{u, v, max v w} R N}
     (η : L ⟶ L') (j : M ⟶ N) {S : Set M} {T : Set N} (h : j ⁻¹' T ⊆ S) (k : ℕ) :
@@ -176,9 +189,10 @@ theorem twistedLocalHomologyMap_naturality {L' : LocalCoefficientSystem.{u, v, m
         L'.twistedLocalHomologyMap j h k :=
   TopPair.twistedHomologyMap_naturality (complPairMap j h) L η k
 
-/-- **The map induced by the identity is the restriction.** For `S ⊆ T`, the restriction
-`Hₖ(M, M ∖ T; L) ⟶ Hₖ(M, M ∖ S; L)` is the map of twisted local homology induced by the identity
-of `M`, after the identification of `L` with its pullback along the identity. -/
+/-- *The map induced by the identity is the restriction.* For $`S \subseteq T`, the restriction
+$`H_k(M, M \setminus T; L) \longrightarrow H_k(M, M \setminus S; L)` is the map of twisted local
+homology induced by the identity of {lean}`M`, after the identification of {lean}`L` with its
+pullback along the identity. -/
 theorem twistedHomologyCoefficientMap_comp_twistedLocalHomologyMap_id
     (L : LocalCoefficientSystem.{u, v, max v w} R M) {S T : Set M} (h : S ⊆ T) (k : ℕ) :
     (TopPair.ofSubset Tᶜ).twistedHomologyCoefficientMap ((pullbackIdIso M).inv.app L) k ≫
@@ -190,10 +204,10 @@ theorem twistedHomologyCoefficientMap_comp_twistedLocalHomologyMap_id
   -- `MapsTo`, so they agree by definition (`twistedLocalHomologyMap_def`) but not syntactically.
   rfl
 
-/-- **Restricting before the map of twisted local homology.** For `S ⊆ S'`, the restriction
-`Hₖ(M, M ∖ S'; j*L) ⟶ Hₖ(M, M ∖ S; j*L)` followed by the map induced by `j` is the map induced by
-`j` from the larger set. This is the twisted counterpart of
-`TauCeti.localHomologyRestriction_comp_localHomologyMap`. -/
+/-- *Restricting before the map of twisted local homology.* For $`S \subseteq S'`, the restriction
+$`H_k(M, M \setminus S'; j^*L) \longrightarrow H_k(M, M \setminus S; j^*L)` followed by the map
+induced by {lean}`j` is the map induced by {lean}`j` from the larger set. This is the twisted
+counterpart of {name}`TauCeti.localHomologyRestriction_comp_localHomologyMap`. -/
 @[reassoc]
 theorem twistedHomologyComplRestriction_comp_twistedLocalHomologyMap (j : M ⟶ N) {S S' : Set M}
     {T : Set N} (hS : S ⊆ S') (h : j ⁻¹' T ⊆ S) (k : ℕ) :
@@ -210,10 +224,10 @@ theorem twistedHomologyComplRestriction_comp_twistedLocalHomologyMap (j : M ⟶ 
   -- What is left is a composite of two `eqToHom` coefficient maps, which is the identity.
   exact twistedHomologyCoefficientMap_eqToHom_comp_eqToHom_assoc _ _ _ k _
 
-/-- **Restricting after the map of twisted local homology.** For `T ⊆ T'`, the map induced by `j`
-into `Hₖ(N, N ∖ T'; L)` followed by the restriction to `Hₖ(N, N ∖ T; L)` is the map induced by `j`
-into the smaller set. This is the twisted counterpart of
-`TauCeti.localHomologyMap_comp_localHomologyRestriction`. -/
+/-- *Restricting after the map of twisted local homology.* For $`T \subseteq T'`, the map induced by
+{lean}`j` into $`H_k(N, N \setminus T'; L)` followed by the restriction to
+$`H_k(N, N \setminus T; L)` is the map induced by {lean}`j` into the smaller set. This is the
+twisted counterpart of {name}`TauCeti.localHomologyMap_comp_localHomologyRestriction`. -/
 @[reassoc]
 theorem twistedLocalHomologyMap_comp_twistedHomologyComplRestriction (j : M ⟶ N) {S : Set M}
     {T T' : Set N} (hT : T ⊆ T') (h : j ⁻¹' T' ⊆ S) (k : ℕ) :
@@ -241,9 +255,10 @@ section OpenEmbedding
 
 variable (L : LocalCoefficientSystem.{u, v, max v w} R N)
 
-/-- **Excision along an open embedding, with local coefficients.** If `j : M ⟶ N` is an open
-embedding, the closure of `T` lies in the image of `j`, and `S = j ⁻¹' T`, then `j` induces an
-isomorphism `Hₖ(M, M ∖ S; j*L) ≅ Hₖ(N, N ∖ T; L)`. -/
+/-- *Excision along an open embedding, with local coefficients.* If $`j : M \longrightarrow N` is an
+open embedding, the closure of {lean}`T` lies in the image of {lean}`j`, and {lean}`S = j ⁻¹' T`,
+then {lean}`j` induces an isomorphism $`H_k(M, M \setminus S; j^*L) \cong H_k(N, N \setminus T; L)`.
+-/
 theorem isIso_twistedLocalHomologyMap (j : M ⟶ N) (hj : IsOpenEmbedding j) {S : Set M}
     {T : Set N} (h : j ⁻¹' T = S) (hT : closure T ⊆ range j) (k : ℕ) :
     IsIso (L.twistedLocalHomologyMap j h.subset k) := by
@@ -266,11 +281,13 @@ theorem isIso_twistedLocalHomologyMap (j : M ⟶ N) (hj : IsOpenEmbedding j) {S 
     · exact Or.inl ((compl_subset_compl.2 subset_closure).trans
         (TopPair.range_ofSubset_map (B := Tᶜ)).symm.subset)
 
-/-- **Excision onto an open neighbourhood of the closure, for local homology.** For an open set
-`U` containing the closure of `K`, the isomorphism `Hₖ(U, U ∖ K; L|U) ≅ Hₖ(N, N ∖ K; L)` from the
-local homology of `U` along the trace of `K`, with coefficients in the restriction of `L` to `U`, to
-the local homology of `N` along `K`: the map of twisted local homology induced by the inclusion of
-`U` (`TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso_hom`). -/
+/-- *Excision onto an open neighbourhood of the closure, for local homology.* For an open set
+{lean}`U` containing the closure of {lean}`K`, the isomorphism
+$`H_k(U, U \setminus K; L|_U) \cong H_k(N, N \setminus K; L)` from the local homology of {lean}`U`
+along the trace of {lean}`K`, with coefficients in the restriction of {lean}`L` to {lean}`U`, to the
+local homology of {lean}`N` along {lean}`K`: the map of twisted local homology induced by the
+inclusion of {lean}`U`
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyExcisionIso_hom`). -/
 def twistedLocalHomologyExcisionIso {U K : Set N} (hU : IsOpen U) (hK : closure K ⊆ U) (k : ℕ) :
     ((pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of U, N))).obj
         L).twistedLocalHomology (Subtype.val ⁻¹' K) k ≅
@@ -318,10 +335,10 @@ lemma twistedHomologyComplRestriction_twistedLocalHomologyExcisionIso_inv_apply 
 
 variable [T1Space N]
 
-/-- **Excision at a point along an open embedding, with local coefficients.** An open embedding
-`j : M ⟶ N` into a `T₁` space identifies the local homology of `M` at `x`, with coefficients
-pulled back along `j`, with the local homology of `N` at `j x`:
-`Hₖ(M, M ∖ {x}; j*L) ≅ Hₖ(N, N ∖ {j x}; L)`. -/
+/-- *Excision at a point along an open embedding, with local coefficients.* An open embedding
+$`j : M \longrightarrow N` into a $`T_1` space identifies the local homology of {lean}`M` at
+{lean}`x`, with coefficients pulled back along {lean}`j`, with the local homology of {lean}`N` at
+{lean}`j x`: $`H_k(M, M \setminus \{x\}; j^*L) \cong H_k(N, N \setminus \{j(x)\}; L)`. -/
 def twistedLocalHomologyIsoOfIsOpenEmbedding {j : M ⟶ N} (hj : IsOpenEmbedding j) (x : M)
     (k : ℕ) :
     ((pullback j.hom).obj L).twistedLocalHomology {x} k ≅ L.twistedLocalHomology {j x} k :=
@@ -330,8 +347,8 @@ def twistedLocalHomologyIsoOfIsOpenEmbedding {j : M ⟶ N} (hj : IsOpenEmbedding
     (by rw [closure_singleton, singleton_subset_iff]; exact mem_range_self x) k
   asIso (L.twistedLocalHomologyMap j h.subset k)
 
-/-- The forward map of the excision isomorphism of `j` at `x` is the map of twisted local homology
-induced by `j`. -/
+/-- The forward map of the excision isomorphism of {lean}`j` at {lean}`x` is the map of twisted
+local homology induced by {lean}`j`. -/
 @[simp]
 lemma twistedLocalHomologyIsoOfIsOpenEmbedding_hom {j : M ⟶ N} (hj : IsOpenEmbedding j) (x : M)
     (k : ℕ) :
@@ -339,10 +356,11 @@ lemma twistedLocalHomologyIsoOfIsOpenEmbedding_hom {j : M ⟶ N} (hj : IsOpenEmb
       L.twistedLocalHomologyMap j (Function.Injective.preimage_singleton hj.injective x).subset k :=
   (rfl)
 
-/-- **Functoriality of excision along open embeddings.** For open embeddings `j : M ⟶ N` and
-`j' : N ⟶ P`, the isomorphism of `j` at `x` followed by that of `j'` at `j x` is the isomorphism of
-`j ≫ j'` at `x`, once the iterated pullback of the coefficients is identified with the pullback
-along the composite. -/
+/-- *Functoriality of excision along open embeddings.* For open embeddings
+$`j : M \longrightarrow N` and $`j' : N \longrightarrow P`, the isomorphism of {lean}`j` at
+{lean}`x` followed by that of {lean}`j'` at {lean}`j x` is the isomorphism of $`j \gg j'` at
+{lean}`x`, once the iterated pullback of the coefficients is identified with the pullback along the
+composite. -/
 @[reassoc]
 theorem twistedLocalHomologyIsoOfIsOpenEmbedding_hom_comp_hom [T1Space P]
     (K : LocalCoefficientSystem.{u, v, max v w} R P) {j : M ⟶ N} {j' : N ⟶ P}

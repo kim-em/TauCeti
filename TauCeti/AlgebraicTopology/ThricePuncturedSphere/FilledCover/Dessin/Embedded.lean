@@ -9,23 +9,28 @@ public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.Branch
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.Edges
 public import TauCeti.Analysis.Convex.Topology
 public import TauCeti.Combinatorics.RibbonGraph.OfPermutationTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The embedded dessin of a filled cover
 
-The preimage of the closed real segment from zero to one is the union of the closed edges
-of the dessin. Under the bijections from the fibres over zero and one to the black and white
-vertices of the monodromy ribbon graph, the two endpoints of each edge are precisely its
-`blackEnd` and `whiteEnd`. These identifications describe incidence even when several edges
-join the same pair of vertices. For any such pair, `edgesBetweenEquiv` restricts the
-sheet numbering to a bijection with the segment components incident to both vertices.
+The preimage of the closed real segment from zero to one is the union of the closed edges of the
+dessin. Under the bijections from the fibres over zero and one to the black and white vertices of
+the monodromy ribbon graph, the two endpoints of each edge are precisely its
+{name (full := TauCeti.BipartiteRibbonGraph.blackEnd)}`blackEnd` and
+{name (full := TauCeti.BipartiteRibbonGraph.whiteEnd)}`whiteEnd`. These identifications describe
+incidence even when several edges join the same pair of vertices. For any such pair,
+{forward (full := TauCeti.FilledCover.edgesBetweenEquiv)}`edgesBetweenEquiv` restricts the sheet
+numbering to a bijection with the segment components incident to both vertices.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §§4.2–4.3.
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer, 2004, §§1.3 and 1.5.
 -/
 

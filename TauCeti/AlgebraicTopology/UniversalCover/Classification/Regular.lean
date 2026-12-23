@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Regular.Monodromy
 public import TauCeti.Topology.Homotopy.Monodromy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular connected covers and normal subgroups
@@ -24,13 +27,13 @@ fibre to regularity on every fibre.
 
 ## Main declaration
 
-* `IsCoveringMap.isRegular_iff_normal_range`: a connected covering is regular exactly
+* {forward}`IsCoveringMap.isRegular_iff_normal_range`: a connected covering is regular exactly
   when its recovered subgroup of the fundamental group is normal.
 
 ## References
 
-This is the regular-cover criterion: a cover attached to `H` is regular (normal/Galois) exactly
-when `H` is normal. It uses Mathlib's covering-space lifting criterion, due to Junyan Xu, through
+This is the regular-cover criterion: a cover attached to $`H` is regular (normal/Galois) exactly
+when $`H` is normal. It uses Mathlib's covering-space lifting criterion, due to Junyan Xu, through
 Tau Ceti's pointed-cover classification.
 -/
 
@@ -42,10 +45,10 @@ open _root_.FundamentalGroup
 
 variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {p : E → X} {x : X}
 
-/-- **Regular-cover criterion.** Let `p : E → X` be a covering map with path-connected,
-locally path-connected total space and path-connected base. For any chosen lift `e` of `x`, the
-deck action is regular exactly when the recovered subgroup
-`p_* π₁(E, e) ≤ π₁(X, x)` is normal. -/
+/-- *Regular-cover criterion.* Let $`p : E \to X` be a covering map with path-connected, locally
+path-connected total space and path-connected base. For any chosen lift {lean}`e` of {lean}`x`, the
+deck action is regular exactly when the recovered subgroup $`p_* \pi_1(E, e) \le \pi_1(X, x)` is
+normal. -/
 theorem isRegular_iff_normal_range
     [PathConnectedSpace E] [LocallyPathConnectedSpace E] [PathConnectedSpace X]
     (hp : _root_.IsCoveringMap p) (e : p ⁻¹' {x}) :

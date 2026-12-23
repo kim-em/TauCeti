@@ -12,39 +12,45 @@ import TauCeti.Topology.Covering.Clopen
 import TauCeti.Topology.Homotopy.Monodromy.Functoriality
 import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Topology.SeparatedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covering associated to a subgroup
 
-For a subgroup `H ≤ π₁(X, x₀)`, `UniversalCover.SubgroupQuotient x₀ H` is already defined as
-the orbit quotient of the universal cover by `H`, and `UniversalCover.subgroupQuotientProj`
-is its descended endpoint projection. This file proves that the descended projection is a
-covering map.
+For a subgroup $`H \le \pi_1(X, x_0)`, the space
+{name (full := TauCeti.UniversalCover.SubgroupQuotient)}`UniversalCover.SubgroupQuotient` at $`x_0`
+and $`H` is already defined as the orbit quotient of the universal cover by $`H`, and
+{name (full := TauCeti.UniversalCover.subgroupQuotientProj)}`UniversalCover.subgroupQuotientProj` is
+its descended endpoint projection. This file proves that the descended projection is a covering map.
 
-The proof restricts `UniversalCover.proj` to the path component of `x₀`, where it and
-`UniversalCover.subgroupQuotientMap` are quotient covering maps for `π₁(X, x₀)` and `H`
-respectively. `IsQuotientCoveringMap.isCoveringMap_of_comp` makes the descended map to that
-component a covering map. Since locally path-connected spaces have clopen path components,
-composing with the inclusion gives a covering map to `X`, with empty fibres over the other
-components.
+The proof restricts {name (full := TauCeti.UniversalCover.proj)}`UniversalCover.proj` to the path
+component of $`x_0`, where it and
+{name (full := TauCeti.UniversalCover.subgroupQuotientMap)}`UniversalCover.subgroupQuotientMap` are
+quotient covering maps for $`\pi_1(X, x_0)` and $`H` respectively.
+{name}`IsQuotientCoveringMap.isCoveringMap_of_comp` makes the descended map to that component a
+covering map. Since locally path-connected spaces have clopen path components, composing with the
+inclusion gives a covering map to $`X`, with empty fibres over the other components.
 
-The conclusion is not inherited formally from the two quotient maps being covering maps: the
-deck group of `UniversalCover x₀ / H` over `X` is the normalizer quotient `N(H) / H`, which is
-transitive on the fibres only for normal `H`, so the descended projection is generally not
+The conclusion is not inherited formally from the two quotient maps being covering maps: the deck
+group of $`\operatorname{UniversalCover}(x_0) / H` over $`X` is the normalizer quotient $`N(H) / H`,
+which is transitive on the fibres only for normal $`H`, so the descended projection is generally not
 itself a quotient covering map for any group.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.isCoveringMap_subgroupQuotientProj`: the cover associated to
-  `H ≤ π₁(X, x₀)` is a covering space of `X`.
-* `TauCeti.UniversalCover.instT2SpaceSubgroupQuotient`: a subgroup cover of a Hausdorff base
-  is Hausdorff.
-* `TauCeti.UniversalCover.monodromy_subgroupQuotientProj_mk`: monodromy along a path class `γ`
-  sends the class of `[q]` to the class of `[q · γ]`.
-* `TauCeti.UniversalCover.subgroupCover`: the same cover, bundled as a connected covering space.
-* `TauCeti.UniversalCover.subgroupCoverBasepointFiber`: its distinguished fibre point.
-* `TauCeti.UniversalCover.subgroupQuotientHomeomorphOfEqTop`: the cover associated to the whole
-  fundamental group is `X` itself.
+* {forward}`TauCeti.UniversalCover.isCoveringMap_subgroupQuotientProj`: the cover associated to
+  $`H \le \pi_1(X, x_0)` is a covering space of $`X`.
+* {forward}`TauCeti.UniversalCover.instT2SpaceSubgroupQuotient`: a subgroup cover of a Hausdorff
+  base is Hausdorff.
+* {forward}`TauCeti.UniversalCover.monodromy_subgroupQuotientProj_mk`: monodromy along a path class
+  $`\gamma` sends the class of $`[q]` to the class of $`[q \cdot \gamma]`.
+* {forward}`TauCeti.UniversalCover.subgroupCover`: the same cover, bundled as a connected covering
+  space.
+* {forward}`TauCeti.UniversalCover.subgroupCoverBasepointFiber`: its distinguished fibre point.
+* {forward}`TauCeti.UniversalCover.subgroupQuotientHomeomorphOfEqTop`: the cover associated to the
+  whole fundamental group is $`X` itself.
 
 ## References
 
@@ -62,7 +68,8 @@ namespace TauCeti.UniversalCover
 
 open CategoryTheory Topology
 
-/-- The endpoint projection on the quotient of the universal cover by `H` is a covering map. -/
+/-- The endpoint projection on the quotient of the universal cover by {lean}`H` is a covering map.
+-/
 theorem isCoveringMap_subgroupQuotientProj [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] (x₀ : X)
     (H : Subgroup (FundamentalGroup X x₀)) :
@@ -106,15 +113,15 @@ instance instT2SpaceSubgroupQuotient [LocallyPathConnectedSpace X]
   (isCoveringMap_subgroupQuotientProj x₀ H).t2Space
 
 /-- The quotient of the universal cover by a subgroup is locally path-connected, being the total
-space of a covering space of the locally path-connected base `X`. -/
+space of a covering space of the locally path-connected base {lean}`X`. -/
 theorem locallyPathConnectedSpace_subgroupQuotient [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] (x₀ : X)
     (H : Subgroup (FundamentalGroup X x₀)) : LocallyPathConnectedSpace (SubgroupQuotient x₀ H) :=
   (isCoveringMap_subgroupQuotientProj x₀ H).isLocalHomeomorph.locallyPathConnectedSpace
 
-/-- The connected covering space associated to a subgroup `H ≤ π₁(X, x₀)`, obtained by
-quotienting the universal cover by `H`. Its fibres outside the path component of `x₀` are
-empty, so the base need not be path-connected. -/
+/-- The connected covering space associated to a subgroup $`H \le \pi_1(X, x_0)`, obtained by
+quotienting the universal cover by {lean}`H`. Its fibres outside the path component of {lean}`x₀`
+are empty, so the base need not be path-connected. -/
 def subgroupCover [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
     (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) :
     ConnectedCoveringSpace (TopCat.of X) :=
@@ -123,8 +130,8 @@ def subgroupCover [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace
       ⟨subgroupQuotientProj x₀ H, continuous_subgroupQuotientProj x₀ H⟩)
     (isCoveringMap_subgroupQuotientProj x₀ H)
 
-/-- The total space of the cover associated to `H` is the quotient of the universal cover by
-`H`. -/
+/-- The total space of the cover associated to {lean}`H` is the quotient of the universal cover by
+{lean}`H`. -/
 @[simp]
 theorem subgroupCover_coe [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
     (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) :
@@ -132,7 +139,7 @@ theorem subgroupCover_coe [LocallyPathConnectedSpace X] [SemilocallySimplyConnec
   rw [subgroupCover]
   exact ConnectedCoveringSpace.mk_coe _ _
 
-/-- The projection of the cover associated to `H` is the descended endpoint projection. -/
+/-- The projection of the cover associated to {lean}`H` is the descended endpoint projection. -/
 @[simp]
 theorem subgroupCover_proj [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X]
     (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) :
@@ -142,7 +149,7 @@ theorem subgroupCover_proj [LocallyPathConnectedSpace X] [SemilocallySimplyConne
           ⟨subgroupQuotientProj x₀ H, continuous_subgroupQuotientProj x₀ H⟩ :=
   (rfl)
 
-/-- The characteristic equality of total spaces for `subgroupCover`, viewed as a
+/-- The characteristic equality of total spaces for {name}`subgroupCover`, viewed as a
 homeomorphism. -/
 def subgroupCoverTotalSpaceHomeomorph [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) :
@@ -202,9 +209,9 @@ theorem subgroupCoverFiberEquivSubgroupQuotient_apply_monodromy
     exact (subgroupCoverFiberEquivSubgroupQuotient_apply_coe x₀ H e').symm
   simpa only [hfiberMap] using hmonodromy
 
-/-- **Monodromy of the cover attached to a subgroup.** Transporting the class of `[q]`, for a path
-class `q` from `x₀` to `x`, along a path class `γ` from `x` to `y` gives the class of the
-concatenation `[q · γ]`. -/
+/-- *Monodromy of the cover attached to a subgroup.* Transporting the class of $`[q]`, for a path
+class {lean}`q` from {lean}`x₀` to {lean}`x`, along a path class {lean}`γ` from {lean}`x` to
+{lean}`y` gives the class of the concatenation $`[q \cdot \gamma]`. -/
 theorem monodromy_subgroupQuotientProj_mk [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) {x y : X}
     (q : Path.Homotopic.Quotient x₀ x) (γ : Path.Homotopic.Quotient x y) :
@@ -228,7 +235,7 @@ theorem monodromy_subgroupQuotientProj_mk [LocallyPathConnectedSpace X]
   rw [← h, Function.fiberMap_apply_coe, monodromy_mk]
   exact subgroupQuotientMap_apply x₀ H _
 
-/-- The distinguished point in the fibre over `x₀` of the cover associated to `H`. -/
+/-- The distinguished point in the fibre over {lean}`x₀` of the cover associated to {lean}`H`. -/
 def subgroupCoverBasepointFiber [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] (x₀ : X) (H : Subgroup (FundamentalGroup X x₀)) :
     ⇑(subgroupCover x₀ H).proj ⁻¹' {x₀} :=
@@ -245,9 +252,9 @@ theorem subgroupCoverFiberEquivSubgroupQuotient_apply_basepoint
       SubgroupQuotient.basepointFiber x₀ H :=
   Equiv.apply_symm_apply _ _
 
-/-- **The cover associated to the whole fundamental group is `X` itself.** The comparison is the
-descended endpoint projection, so the cover associated to a subgroup equal to `⊤` is the trivial
-one-sheeted cover. -/
+/-- *The cover associated to the whole fundamental group is {lean}`X` itself.* The comparison is the
+descended endpoint projection, so the cover associated to a subgroup equal to
+{lean}`(⊤ : Subgroup (FundamentalGroup X x₀))` is the trivial one-sheeted cover. -/
 def subgroupQuotientHomeomorphOfEqTop [LocallyPathConnectedSpace X] [PathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] (x₀ : X) {H : Subgroup (FundamentalGroup X x₀)}
     (hH : H = ⊤) : SubgroupQuotient x₀ H ≃ₜ X :=

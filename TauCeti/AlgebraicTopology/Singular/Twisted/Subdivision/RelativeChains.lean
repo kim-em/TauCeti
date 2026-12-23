@@ -8,18 +8,21 @@ module
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Subdivision.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative barycentric subdivision with local coefficients
 
-`TopPair.twistedSubdivisionChainMap` and `TopPair.twistedSubdivisionHomotopy` descend the
-ambient subdivision and prism of `LocalCoefficientSystem` using `TopPair.twistedChainComplexDesc`
-and `Homotopy.descCokernel`.
-In positive degrees, `TopPair.twistedPrismX_boundary_add_boundary_twistedPrismX` gives
-the relative prism identity `∂T + T∂ = id - Sd` from `Homotopy.comm`.
-Both operators are natural in pairs and local coefficients, and
-`TopPair.homologyMap_twistedSubdivisionChainMap` identifies subdivision with the identity on
-relative homology (Hatcher, *Algebraic Topology*, §2.1, proof of Proposition 2.21, and §3.H).
+{forward}`TopPair.twistedSubdivisionChainMap` and {forward}`TopPair.twistedSubdivisionHomotopy`
+descend the ambient subdivision and prism of {name}`TauCeti.LocalCoefficientSystem` using
+{name}`TopPair.twistedChainComplexDesc` and {name}`Homotopy.descCokernel`. In positive degrees,
+{forward}`TopPair.twistedPrismX_boundary_add_boundary_twistedPrismX` gives the relative prism
+identity $`\partial T + T\partial = \operatorname{id} - \operatorname{Sd}` from
+{name}`Homotopy.comm`. Both operators are natural in pairs and local coefficients, and
+{forward}`TopPair.homologyMap_twistedSubdivisionChainMap` identifies subdivision with the identity
+on relative homology (Hatcher, _Algebraic Topology_, §2.1, proof of Proposition 2.21, and §3.H).
 -/
 
 public section
@@ -91,7 +94,7 @@ def twistedPrismX (n : ℕ) : (P.twistedChainComplex L).X n ⟶ (P.twistedChainC
   (P.twistedSubdivisionHomotopy L).hom n (n + 1)
 
 /-- The successor-degree component of the relative subdivision homotopy is the relative prism
-`twistedPrismX` by definition. -/
+{name}`twistedPrismX` by definition. -/
 @[simp]
 lemma twistedSubdivisionHomotopy_hom (n : ℕ) :
     (P.twistedSubdivisionHomotopy L).hom n (n + 1) = P.twistedPrismX L n := (rfl)
@@ -118,7 +121,8 @@ lemma twistedPrismX_apply {n : ℕ} (c : L.twistedChainComplex.X n) :
       (P.twistedChainComplexπ L).f (n + 1) (L.twistedPrismX n c) :=
   ConcreteCategory.congr_hom (P.twistedChainComplexπ_f_comp_twistedPrismX L n) c
 
-/-- In positive degrees, the relative twisted prism satisfies `∂T + T∂ = id - Sd`. -/
+/-- In positive degrees, the relative twisted prism satisfies
+$`\partial T + T\partial = \operatorname{id} - \operatorname{Sd}`. -/
 lemma twistedPrismX_boundary_add_boundary_twistedPrismX (n : ℕ) :
     (P.twistedChainComplex L).d (n + 1) n ≫ P.twistedPrismX L n +
         P.twistedPrismX L (n + 1) ≫ (P.twistedChainComplex L).d (n + 2) (n + 1) =

@@ -12,48 +12,58 @@ public import TauCeti.AlgebraicTopology.Singular.Contractible
 public import TauCeti.AlgebraicTopology.Singular.Pontryagin.Exterior
 public import TauCeti.AlgebraicTopology.Singular.Torus.Basic
 public import TauCeti.Geometry.Sphere.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of a torus is the exterior algebra on its first homology
 
-For a finite type `ι` and a commutative ring `k`, the torus `Tⁱ = ι → S¹`, a product of copies of
-Mathlib's unit circle `Circle`, is a commutative topological group. It is modelled as
-`ι → ULift Circle`, so that `ι`, `k` and the torus can live in any universe. The Pontryagin
-product of classes of degree one induces linear maps `⋀ⁿ H₁(Tⁱ; k) → Hₙ(Tⁱ; k)`
-(`TopCat.pontryaginExteriorPower`). This file proves that these maps are isomorphisms
-(`TauCeti.bijective_pontryaginExteriorPower_torus`, `TauCeti.torusExteriorPowerEquiv`): the
-homology of a torus is the exterior algebra on its first homology. The isomorphisms are natural
-in continuous homomorphisms of tori, by `TopCat.pontryaginExteriorPower_naturality`. Through its
-circle coordinates, the same holds for the torus `ι → AddCircle p` of additive circles of a
-nonzero period `p` (`AddCircle.bijective_pontryaginExteriorPower_pi`).
+For a finite type $`\iota` and a commutative ring $`k`, the torus $`T^i = \iota \to S^1`, a product
+of copies of Mathlib's unit circle {name}`Circle`, is a commutative topological group. It is
+modelled as {forward_lean}`ι → ULift Circle`, so that $`\iota`, $`k` and the torus can live in any
+universe. The Pontryagin product of classes of degree one induces linear maps
+$`\bigwedge^n H_1(T^i; k) \to H_n(T^i; k)` ({name}`TopCat.pontryaginExteriorPower`). This file
+proves that these maps are isomorphisms ({forward}`TauCeti.bijective_pontryaginExteriorPower_torus`,
+{forward}`TauCeti.torusExteriorPowerEquiv`): the homology of a torus is the exterior algebra on its
+first homology. The isomorphisms are natural in continuous homomorphisms of tori, by
+{name}`TopCat.pontryaginExteriorPower_naturality`. Through its circle coordinates, the same holds
+for the torus {forward_lean}`ι → AddCircle (p : ℝ)` of additive circles of a nonzero period $`p`
+({forward}`AddCircle.bijective_pontryaginExteriorPower_pi`).
 
 The proof first shows surjectivity, by induction on the number of circle factors, splitting
-`T^{Option α}` as `S¹ × T^α`. By the Künneth theorem
-(`TopCat.isIso_singularHomologyKunneth_of_projective_homology`) the homology of `S¹ × T^α` is
-spanned by the cross products `a × b` of classes `a` of the circle, of degree zero or one, with
-classes `b` of `T^α`. In degree one, `a × b` is the Pontryagin product of the images of `a` and `b`
-under the inclusions of the two factors (`TopCat.pontryaginMul_map_map`). In degree zero, `a` is
-a multiple of the class of the identity point, and `a × b` is the image of a class of `T^α`. Both
-sides are free of rank `(card ι).choose n` (`ModuleCat.finrank_singularHomology_torus` and
-`exteriorPower.finrank_eq`), and over any commutative ring a surjection between free modules of the
-same finite rank is bijective.
+$`T^{\operatorname{Option}(\alpha)}` as $`S^1 \times T^{\alpha}`. By the Künneth theorem
+({name}`TopCat.isIso_singularHomologyKunneth_of_projective_homology`) the homology of
+$`S^1 \times T^{\alpha}` is spanned by the cross products $`a \times b` of classes $`a` of the
+circle, of degree zero or one, with classes $`b` of $`T^{\alpha}`. In degree one, $`a \times b` is
+the Pontryagin product of the images of $`a` and $`b` under the inclusions of the two factors
+({name}`TopCat.pontryaginMul_map_map`). In degree zero, $`a` is a multiple of the class of the
+identity point, and $`a \times b` is the image of a class of $`T^{\alpha}`. Both sides are free of
+rank $`\binom{\operatorname{card}(\iota)}{n}` ({name}`ModuleCat.finrank_singularHomology_torus` and
+{name}`exteriorPower.finrank_eq`), and over any commutative ring a surjection between free modules
+of the same finite rank is bijective.
 
 ## Main results
 
-* `TauCeti.free_singularHomology_circle`, `TauCeti.free_singularHomology_pi_circle`,
-  `TauCeti.finite_singularHomology_pi_circle`, `TauCeti.finrank_singularHomology_pi_circle`,
-  `TauCeti.subsingleton_singularHomology_circle`: the homology of the circle and of the torus
-  `ι → S¹` is free, that of the torus has rank `(card ι choose q) · rank M`, and that of the
-  circle vanishes above degree one.
-* `TauCeti.bijective_pontryaginExteriorPower_torus`: the Pontryagin map
-  `⋀ⁿ H₁(Tⁱ; k) → Hₙ(Tⁱ; k)` is bijective.
-* `TauCeti.torusExteriorPowerEquiv`: the resulting isomorphism `⋀ⁿ H₁(Tⁱ; k) ≃ₗ[k] Hₙ(Tⁱ; k)`.
-* `AddCircle.bijective_pontryaginExteriorPower_pi`: for `p ≠ 0`, the Pontryagin maps of the torus
-  `ι → AddCircle p` of additive circles, through its circle coordinates, are bijective.
+* {forward}`TauCeti.free_singularHomology_circle`,
+  {forward}`TauCeti.free_singularHomology_pi_circle`,
+  {forward}`TauCeti.finite_singularHomology_pi_circle`,
+  {forward}`TauCeti.finrank_singularHomology_pi_circle`,
+  {forward}`TauCeti.subsingleton_singularHomology_circle`: the homology of the circle and of the
+  torus $`\iota \to S^1` is free, that of the torus has rank
+  $`\binom{\operatorname{card}(\iota)}{q} \cdot \operatorname{rank}(M)`, and that of the circle
+  vanishes above degree one.
+* {forward}`TauCeti.bijective_pontryaginExteriorPower_torus`: the Pontryagin map
+  $`\bigwedge^n H_1(T^i; k) \to H_n(T^i; k)` is bijective.
+* {forward}`TauCeti.torusExteriorPowerEquiv`: the resulting isomorphism
+  $`\bigwedge^n H_1(T^i; k) \simeq H_n(T^i; k)` of $`k`-modules.
+* {forward}`AddCircle.bijective_pontryaginExteriorPower_pi`: for $`p \ne 0`, the Pontryagin maps of
+  the torus {forward_lean}`ι → AddCircle (p : ℝ)` of additive circles, through its circle
+  coordinates, are bijective.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.C, the Pontryagin ring of a torus, and Section 3.B, the Künneth formula.
 -/
 
@@ -80,14 +90,14 @@ instance free_singularHomology_circle [Module.Free k M] (q : ℕ) :
   .of_equiv (((singularHomologyFunctor (ModuleCat.{u} k) q).obj M).mapIso
     sphereOneIsoCircle).toLinearEquiv
 
-/-- The homology of the torus `ι → S¹` with coefficients in a free module is free. -/
+/-- The homology of the torus $`\iota \to S^1` with coefficients in a free module is free. -/
 instance free_singularHomology_pi_circle [Module.Free k M] (ι : Type u) [Finite ι] (q : ℕ) :
     Module.Free k (((singularHomologyFunctor (ModuleCat.{u} k) q).obj M).obj
       (TopCat.of (ι → ULift.{u} Circle))) :=
   .of_equiv (((singularHomologyFunctor (ModuleCat.{u} k) q).obj M).mapIso
     (sphereOnePiIsoCirclePi ι)).toLinearEquiv
 
-/-- The homology of the torus `ι → S¹` with coefficients in a free module of finite rank has
+/-- The homology of the torus $`\iota \to S^1` with coefficients in a free module of finite rank has
 finite rank. -/
 instance finite_singularHomology_pi_circle [Module.Free k M] [Module.Finite k M]
     (ι : Type u) [Finite ι] (q : ℕ) :
@@ -96,8 +106,9 @@ instance finite_singularHomology_pi_circle [Module.Free k M] [Module.Finite k M]
   .equiv (((singularHomologyFunctor (ModuleCat.{u} k) q).obj M).mapIso
     (sphereOnePiIsoCirclePi ι)).toLinearEquiv
 
-/-- Over a nontrivial commutative ring, with coefficients in a free module `M` of finite rank,
-`rank H_q(ι → S¹; M) = (card ι choose q) · rank M`. -/
+/-- Over a nontrivial commutative ring, with coefficients in a free module {lean}`M` of finite rank,
+$`\operatorname{rank} H_q(\iota \to S^1; M) = \binom{\operatorname{card}(\iota)}{q} \cdot \operatorname{rank}(M)`.
+-/
 @[simp]
 theorem finrank_singularHomology_pi_circle [Nontrivial k] [Module.Free k M] [Module.Finite k M]
     (ι : Type u) [Finite ι] (q : ℕ) :
@@ -124,10 +135,11 @@ section Step
 variable {B G : Type u} [CommMonoid B] [TopologicalSpace B] [ContinuousMul B] [CommMonoid G]
   [TopologicalSpace G] [ContinuousMul G] (f : ULift.{u} Circle →ₜ* G) (g : B →ₜ* G)
 
-/-- In a commutative topological monoid `G` receiving homomorphisms `f : S¹ → G` and `g : B → G`,
-the image under `(z, b) ↦ f z * g b` of the cross product of a class of the circle with a class of
-`B`, of total degree at least two, lies in the image of the Pontryagin map, provided that the
-Pontryagin maps of `B` are surjective in positive degrees. -/
+/-- In a commutative topological monoid {lean}`G` receiving homomorphisms $`f : S^1 \to G` and
+$`g : B \to G`, the image under {lean}`fun (z, b) => f z * g b` of the cross product of a class of
+the circle with a class of {lean}`B`, of total degree at least two, lies in the image of the
+Pontryagin map, provided that the Pontryagin maps of {lean}`B` are surjective in positive degrees.
+-/
 private lemma map_cross_mem_range_pontryaginExteriorPower
     (hB : ∀ m, Function.Surjective (pontryaginExteriorPower k (TopCat.of B) (m + 1)))
     (n p q : ℕ) (h : p + q = n + 2)
@@ -182,9 +194,9 @@ private lemma map_cross_mem_range_pontryaginExteriorPower
     rw [Subsingleton.elim a 0, TensorProduct.zero_tmul, map_zero, map_zero, map_zero]
     exact Submodule.zero_mem _
 
-/-- If `(z, b) ↦ f z * g b` has a continuous right inverse `r : G → S¹ × B`, the homology of `B`
-is free, and the Pontryagin maps of `B` are surjective in positive degrees, then the Pontryagin
-maps of `G` are surjective in degrees at least two. -/
+/-- If {lean}`fun (z, b) => f z * g b` has a continuous right inverse $`r : G \to S^1 \times B`, the
+homology of {lean}`B` is free, and the Pontryagin maps of {lean}`B` are surjective in positive
+degrees, then the Pontryagin maps of {lean}`G` are surjective in degrees at least two. -/
 private lemma surjective_pontryaginExteriorPower_add_two
     [∀ q, Module.Free k (((singularHomologyFunctor (ModuleCat.{u} k) q).obj (𝟙_ _)).obj
       (TopCat.of B))]
@@ -222,7 +234,8 @@ section Torus
 
 /-! ### The torus -/
 
-/-- Reindexing the circle factors of a torus along `e : α ≃ β`, as a continuous homomorphism. -/
+/-- Reindexing the circle factors of a torus along $`e : \alpha \simeq \beta`, as a continuous
+homomorphism. -/
 private def piCongrLeftHom {α β : Type u} (e : α ≃ β) :
     (α → ULift.{u} Circle) →ₜ* (β → ULift.{u} Circle) where
   toFun x := x ∘ e.symm
@@ -230,13 +243,14 @@ private def piCongrLeftHom {α β : Type u} (e : α ≃ β) :
   map_mul' _ _ := rfl
   continuous_toFun := by fun_prop
 
-/-- The inclusion of the circle factor indexed by `none` into `Option α → Circle`. -/
+/-- The inclusion of the circle factor indexed by {name}`none` into {lean}`Option α → Circle`. -/
 private def optionNoneHom (α : Type u) [DecidableEq α] :
     ULift.{u} Circle →ₜ* (Option α → ULift.{u} Circle) :=
   { MonoidHom.mulSingle (fun _ : Option α ↦ ULift.{u} Circle) none with
     continuous_toFun := continuous_mulSingle (A := fun _ : Option α ↦ ULift.{u} Circle) none }
 
-/-- The inclusion of the circle factors indexed by `some a` into `Option α → Circle`. -/
+/-- The inclusion of the circle factors indexed by {forward_lean}`some a` into
+{lean}`Option α → Circle`. -/
 private def optionSomeHom (α : Type u) : (α → ULift.{u} Circle) →ₜ* (Option α → ULift.{u} Circle)
     where
   toFun x o := o.elim 1 x
@@ -272,9 +286,9 @@ private lemma optionNoneHom_mul_optionSomeHom (α : Type u) [DecidableEq α]
   | some a => rw [Pi.mul_apply, optionNoneHom_apply, optionSomeHom_apply,
       Pi.mulSingle_eq_of_ne (Option.some_ne_none a), Option.elim_some, _root_.one_mul]
 
-/-- The Pontryagin map of a torus is surjective: over any commutative ring `k`, every class in
-`Hₙ(Tⁱ; k)` of the torus `Tⁱ = ι → S¹` is a sum of Pontryagin products of `n` classes of degree
-one. -/
+/-- The Pontryagin map of a torus is surjective: over any commutative ring {lean}`k`, every class in
+$`H_n(T^i; k)` of the torus $`T^i = \iota \to S^1` is a sum of Pontryagin products of {lean}`n`
+classes of degree one. -/
 private lemma surjective_pontryaginExteriorPower_torus (ι : Type u) [Finite ι] :
     ∀ n, Function.Surjective (pontryaginExteriorPower k (TopCat.of (ι → ULift.{u} Circle)) n)
   | 0 =>
@@ -310,9 +324,10 @@ private lemma surjective_pontryaginExteriorPower_torus (ι : Type u) [Finite ι]
       | zero => exact bijective_pontryaginExteriorPower_one.surjective
       | succ m => exact ih m
 
-/-- **The homology of a torus is the exterior algebra on its first homology**: over any
-commutative ring `k`, the Pontryagin map `⋀ⁿ H₁(Tⁱ; k) → Hₙ(Tⁱ; k)` of the torus `Tⁱ = ι → S¹`,
-sending `a₁ ∧ ⋯ ∧ aₙ` to the Pontryagin product `a₁ ⋯ aₙ`, is bijective. -/
+/-- *The homology of a torus is the exterior algebra on its first homology*: over any commutative
+ring {lean}`k`, the Pontryagin map $`\bigwedge^n H_1(T^i; k) \to H_n(T^i; k)` of the torus
+$`T^i = \iota \to S^1`, sending $`a_1 \land \cdots \land a_n` to the Pontryagin product
+$`a_1 \cdots a_n`, is bijective. -/
 theorem bijective_pontryaginExteriorPower_torus (ι : Type u) [Finite ι] (n : ℕ) :
     Function.Bijective (pontryaginExteriorPower k (TopCat.of (ι → ULift.{u} Circle)) n) := by
   rcases subsingleton_or_nontrivial k with hk | hk
@@ -328,9 +343,10 @@ theorem bijective_pontryaginExteriorPower_torus (ι : Type u) [Finite ι] (n : �
     finrank_singularHomology_pi_circle, ModuleCat.finrank_tensorUnit, _root_.mul_one,
     _root_.mul_one, Nat.choose_one_right]
 
-/-- **The homology of a torus is the exterior algebra on its first homology**: over any
-commutative ring `k`, the Pontryagin product induces an isomorphism `⋀ⁿ H₁(Tⁱ; k) ≃ Hₙ(Tⁱ; k)` for
-the torus `Tⁱ = ι → S¹`, sending `a₁ ∧ ⋯ ∧ aₙ` to `a₁ ⋯ aₙ`. -/
+/-- *The homology of a torus is the exterior algebra on its first homology*: over any commutative
+ring {lean}`k`, the Pontryagin product induces an isomorphism
+$`\bigwedge^n H_1(T^i; k) \simeq H_n(T^i; k)` for the torus $`T^i = \iota \to S^1`, sending
+$`a_1 \land \cdots \land a_n` to $`a_1 \cdots a_n`. -/
 def torusExteriorPowerEquiv (ι : Type u) [Finite ι] (n : ℕ) :
     ⋀[k]^n (((singularHomologyFunctor (ModuleCat.{u} k) 1).obj (𝟙_ _)).obj
         (TopCat.of (ι → ULift.{u} Circle))) ≃ₗ[k]
@@ -356,8 +372,8 @@ namespace AddCircle
 
 variable {ι : Type} {p : ℝ}
 
-/-- Circle coordinates on the torus `ι → AddCircle p`, as a continuous homomorphism from its
-multiplicative form to the torus `ι → S¹` of unit complex numbers. -/
+/-- Circle coordinates on the torus {lean}`ι → AddCircle p`, as a continuous homomorphism from its
+multiplicative form to the torus $`\iota \to S^1` of unit complex numbers. -/
 private def piToCircle : Multiplicative (ι → AddCircle p) →ₜ* (ι → ULift Circle) where
   toFun x i := ULift.up (toCircle (Multiplicative.toAdd x i))
   map_one' := funext fun _ ↦ ULift.ext toCircle_zero
@@ -365,7 +381,7 @@ private def piToCircle : Multiplicative (ι → AddCircle p) →ₜ* (ι → ULi
   continuous_toFun := continuous_pi fun i ↦ continuous_uliftUp.comp <|
     continuous_toCircle.comp <| (continuous_apply i).comp continuous_toAdd
 
-/-- For `p ≠ 0` the circle coordinates are an isomorphism of topological groups. -/
+/-- For $`p \ne 0` the circle coordinates are an isomorphism of topological groups. -/
 private theorem isIso_ofHom_piToCircle (hp : p ≠ 0) :
     IsIso (TopCat.ofHom
       (piToCircle : Multiplicative (ι → AddCircle p) →ₜ* (ι → ULift Circle)).toContinuousMap) := by
@@ -380,10 +396,12 @@ private theorem isIso_ofHom_piToCircle (hp : p ≠ 0) :
   exact h
 
 variable (ι) in
-/-- **The homology of a torus of additive circles is the exterior algebra on its first homology.**
-For `p ≠ 0` and every commutative ring `k`, the Pontryagin map `⋀ⁿ H₁(Tⁱ; k) → Hₙ(Tⁱ; k)` of the
-torus `Tⁱ = ι → AddCircle p` is bijective. The Pontryagin product is taken on the multiplicative
-form of the torus, the monoid object of `TopCat` with the same underlying space. -/
+/-- *The homology of a torus of additive circles is the exterior algebra on its first homology.* For
+$`p \ne 0` and every commutative ring {lean}`k`, the Pontryagin map
+$`\bigwedge^n H_1(T^i; k) \to H_n(T^i; k)` of the torus
+$`T^i = \iota \to \operatorname{AddCircle}(p)` is bijective. The Pontryagin product is taken on the
+multiplicative form of the torus, the monoid object of {name}`TopCat` with the same underlying
+space. -/
 theorem bijective_pontryaginExteriorPower_pi [Finite ι] {k : Type} [CommRing k] (hp : p ≠ 0)
     (n : ℕ) :
     Function.Bijective

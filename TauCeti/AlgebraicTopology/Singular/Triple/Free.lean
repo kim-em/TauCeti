@@ -10,32 +10,36 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.AlgebraicTopology.Singular.Triple
 public import TauCeti.LinearAlgebra.FreeModule.PID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freeness of relative homology along the long exact sequence of a triple
 
-Let `B ⊆ A ⊆ X` be a triple of spaces and `V` a module over a principal ideal ring `k` without
-zero divisors, such as `ℤ` (in any universe). Write `Hᵢ(-)` for relative singular homology with
-coefficients in `V`. If `Hₙ₊₁(X, A)` vanishes, the long exact sequence of the triple begins
+Let $`B \subseteq A \subseteq X` be a triple of spaces and $`V` a module over a principal ideal ring
+$`k` without zero divisors, such as $`\mathbb{Z}` (in any universe). Write $`H_i(-)` for relative
+singular homology with coefficients in $`V`. If $`H_{n+1}(X, A)` vanishes, the long exact sequence
+of the triple begins
 
-`0 ⟶ Hₙ(A, B) ⟶ Hₙ(X, B) ⟶ Hₙ(X, A)`,
+$`0 \longrightarrow H_n(A, B) \longrightarrow H_n(X, B) \longrightarrow H_n(X, A)`,
 
-and then `Hₙ(X, B)` is free as soon as `Hₙ(A, B)` is free and `Hₙ(X, A)` is projective (for
-instance free) (`TauCeti.TopTriple.free_singularHomology_totalPair`). The image of `Hₙ(X, B)` in
-the projective module `Hₙ(X, A)` is free because every submodule of a projective module over such a
-ring is free, in any rank (`Submodule.free_of_projective_of_isPrincipalIdealRing`), so the
-surjection onto the image splits
-(`Function.Exact.free_of_injective_of_projective_of_isPrincipalIdealRing`).
+and then $`H_n(X, B)` is free as soon as $`H_n(A, B)` is free and $`H_n(X, A)` is projective (for
+instance free) ({forward}`TauCeti.TopTriple.free_singularHomology_totalPair`). The image of
+$`H_n(X, B)` in the projective module $`H_n(X, A)` is free because every submodule of a projective
+module over such a ring is free, in any rank
+({name}`Submodule.free_of_projective_of_isPrincipalIdealRing`), so the surjection onto the image
+splits ({name}`Function.Exact.free_of_injective_of_projective_of_isPrincipalIdealRing`).
 
 This is the step that propagates freeness of homology in the top degree of a filtration, for
 instance along the sublevels of a Morse function all of whose critical points have index at most
-`n`.
+$`n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.1, the long exact sequence of a triple.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -52,9 +56,10 @@ namespace TauCeti.TopTriple
 variable (T : TopTriple.{w}) {k : Type*} [Ring k] [NoZeroDivisors k] [IsPrincipalIdealRing k]
   (V : ModuleCat.{w} k)
 
-/-- **Freeness along a triple.** Over a principal ideal ring without zero divisors (in any
-universe, including `ℤ`), if `Hₙ₊₁(X, A)` vanishes, `Hₙ(A, B)` is free and `Hₙ(X, A)` is projective
-(for instance free), then `Hₙ(X, B)` is free, with no finiteness assumption on any rank. -/
+/-- *Freeness along a triple.* Over a principal ideal ring without zero divisors (in any universe,
+including $`\mathbb{Z}`), if $`H_{n+1}(X, A)` vanishes, $`H_n(A, B)` is free and $`H_n(X, A)` is
+projective (for instance free), then $`H_n(X, B)` is free, with no finiteness assumption on any
+rank. -/
 theorem free_singularHomology_totalPair (n : ℕ)
     [Module.Free k ((innerPair.obj T).singularHomology V n : ModuleCat k)]
     [Module.Projective k ((outerPair.obj T).singularHomology V n : ModuleCat k)]

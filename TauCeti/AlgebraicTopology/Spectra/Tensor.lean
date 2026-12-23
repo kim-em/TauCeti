@@ -9,40 +9,54 @@ public import TauCeti.AlgebraicTopology.Spectra.Cotensor
 public import TauCeti.CategoryTheory.Adjunction.Parametrized
 
 import Mathlib.CategoryTheory.Adjunction.ParametrizedLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial tensors, cotensors, and mapping-space bifunctors of symmetric spectra
 
-The levelwise smash product `X ∧ K`, the point-set cotensor `E^K`, and the pointed mapping space
-`Map(X, Y)` of symmetric spectra assemble into bifunctors connected by two-variable adjunctions:
+The levelwise smash product $`X \land K`, the point-set cotensor $`E^K`, and the pointed mapping
+space $`\operatorname{Map}(X, Y)` of symmetric spectra assemble into bifunctors connected by
+two-variable adjunctions:
 
-* `SymmetricSpectrum.levelSmashBifunctor : SymmetricSpectrum ⥤ PointedSSet.{0} ⥤ SymmetricSpectrum`
-  sends `(X, K)` to `X ∧ K`;
-* `SymmetricSpectrum.cotensorBifunctor : PointedSSet.{0}ᵒᵖ ⥤ SymmetricSpectrum ⥤ SymmetricSpectrum`
-  sends `(K, E)` to `E^K`;
-* `SymmetricSpectrum.mappingSpaceBifunctor :`
-  `SymmetricSpectrumᵒᵖ ⥤ SymmetricSpectrum ⥤ PointedSSet.{0}` sends `(X, Y)` to `Map(X, Y)`.
+* {forward}`TauCeti.SymmetricSpectrum.levelSmashBifunctor`, a functor
+  $`\mathrm{SymmetricSpectrum} \to (\mathrm{PointedSSet} \to \mathrm{SymmetricSpectrum})`, sends
+  $`(X, K)` to $`X \land K`;
+* {forward}`TauCeti.SymmetricSpectrum.cotensorBifunctor`, a functor
+  $`\mathrm{PointedSSet}^{\mathrm{op}} \to (\mathrm{SymmetricSpectrum} \to \mathrm{SymmetricSpectrum})`,
+  sends $`(K, E)` to $`E^K`;
+* {forward}`TauCeti.SymmetricSpectrum.mappingSpaceBifunctor`, a functor
+  $`\mathrm{SymmetricSpectrum}^{\mathrm{op}} \to (\mathrm{SymmetricSpectrum} \to \mathrm{PointedSSet})`
+  sends $`(X, Y)` to $`\operatorname{Map}(X, Y)`.
 
-These satisfy the parametrized adjunctions `levelSmashBifunctor ⊣₂ mappingSpaceBifunctor` and
-`levelSmashBifunctor.flip ⊣₂ cotensorBifunctor`. Precomposing with the disjoint-basepoint functor
-`PointedSSet.addBasepoint` and forgetting basepoints on mapping spaces yields the unpointed
-simplicial structure on symmetric spectra:
+These satisfy the parametrized adjunctions
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelSmashBifunctor ⊣₂ mappingSpaceBifunctor` and
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`levelSmashBifunctor.flip ⊣₂ cotensorBifunctor`.
+Precomposing with the disjoint-basepoint functor
+{name (full := TauCeti.PointedSSet.addBasepoint)}`PointedSSet.addBasepoint` and forgetting
+basepoints on mapping spaces yields the unpointed simplicial structure on symmetric spectra:
 
-* `SymmetricSpectrum.simplicialTensor`: `(K, X) ↦ X ∧ K₊`;
-* `SymmetricSpectrum.simplicialCotensor`: `(K, E) ↦ E^(K₊)`;
-* `SymmetricSpectrum.simplicialMappingSpace`: `(X, Y) ↦ Map(X, Y)` as an unpointed simplicial set,
+* {forward (full := TauCeti.SymmetricSpectrum.simplicialTensor)}`SymmetricSpectrum.simplicialTensor`:
+  $`(K, X) \mapsto X \land K_+`;
+* {forward (full := TauCeti.SymmetricSpectrum.simplicialCotensor)}`SymmetricSpectrum.simplicialCotensor`:
+  $`(K, E) \mapsto E^{K_+}`;
+* {forward (full := TauCeti.SymmetricSpectrum.simplicialMappingSpace)}`SymmetricSpectrum.simplicialMappingSpace`:
+  $`(X, Y) \mapsto \operatorname{Map}(X, Y)` as an unpointed simplicial set,
 
-together with their parametrized adjunctions `simplicialTensor ⊣₂ simplicialCotensor` and
-`simplicialTensor.flip ⊣₂ simplicialMappingSpace`, hom-set equivalences, and colimit/limit
-preservation instances in each variable.
+together with their parametrized adjunctions
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`simplicialTensor ⊣₂ simplicialCotensor` and
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`simplicialTensor.flip ⊣₂ simplicialMappingSpace`,
+hom-set equivalences, and colimit/limit preservation instances in each variable.
 
 The two-variable adjunctions and flipped limit-preservation instances use Mathlib's parametrized
-adjunctions (`CategoryTheory.ParametrizedAdjunction`) by Joël Riou. All constructions here are
-point-set constructions on `SymmetricSpectrum`; deriving them requires a model structure.
+adjunctions ({name}`CategoryTheory.ParametrizedAdjunction`) by Joël Riou. All constructions here are
+point-set constructions on {forward_lean (ns := TauCeti.SymmetricSpectrum)}`SymmetricSpectrum`;
+deriving them requires a model structure.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Sections 1.3 and 2.2.
 -/
 
@@ -65,8 +79,9 @@ open PointedSSet
 -- `levelSmashRight`, `cotensor`, `mappingSpace`, `addBasepoint`, and `forgetBasepoint` in public
 -- signatures without `eqToHom` transports.
 
-/-- The bifunctor `(X, K) ↦ X ∧ K` smashing a symmetric spectrum levelwise with a pointed
-simplicial set. Fixing `X` recovers `levelSmash X`, and fixing `K` recovers `levelSmashRight K`. -/
+/-- The bifunctor $`(X, K) \mapsto X \land K` smashing a symmetric spectrum levelwise with a pointed
+simplicial set. Fixing $`X` recovers {forward_lean}`levelSmash X`, and fixing $`K` recovers
+{forward_lean}`levelSmashRight K`. -/
 @[expose]
 noncomputable def levelSmashBifunctor :
     SymmetricSpectrum ⥤ PointedSSet.{0} ⥤ SymmetricSpectrum where
@@ -106,8 +121,8 @@ lemma levelSmashBifunctor_flip_map_app {K L : PointedSSet.{0}} (g : K ⟶ L)
     (levelSmashBifunctor.flip.map g).app X = (levelSmash X).map g :=
   (rfl)
 
-/-- The point-set cotensor bifunctor `(K, E) ↦ E^K`, contravariant in the pointed simplicial set
-`K` and covariant in the symmetric spectrum `E`. -/
+/-- The point-set cotensor bifunctor $`(K, E) \mapsto E^K`, contravariant in the pointed simplicial
+set $`K` and covariant in the symmetric spectrum $`E`. -/
 @[expose]
 noncomputable def cotensorBifunctor :
     PointedSSet.{0}ᵒᵖ ⥤ SymmetricSpectrum ⥤ SymmetricSpectrum :=
@@ -123,9 +138,10 @@ lemma cotensorBifunctor_map_app {K L : PointedSSet.{0}ᵒᵖ} (g : K ⟶ L) (E :
     (cotensorBifunctor.map g).app E = (MonoidalClosed.pre ((free 0).map g.unop)).app E :=
   (rfl)
 
-/-- The pointed mapping-space bifunctor `(X, Y) ↦ Map(X, Y)` of symmetric spectra, contravariant
-in the source spectrum `X` and covariant in the target spectrum `Y`. Fixing `X` recovers
-`mappingSpace X`, while a map `f : X ⟶ X'` acts by level-zero internal-hom precomposition. -/
+/-- The pointed mapping-space bifunctor $`(X, Y) \mapsto \operatorname{Map}(X, Y)` of symmetric
+spectra, contravariant in the source spectrum $`X` and covariant in the target spectrum $`Y`. Fixing
+$`X` recovers {forward_lean}`mappingSpace X`, while a map $`f : X \longrightarrow X'` acts by
+level-zero internal-hom precomposition. -/
 @[expose]
 noncomputable def mappingSpaceBifunctor :
     SymmetricSpectrumᵒᵖ ⥤ SymmetricSpectrum ⥤ PointedSSet.{0} :=
@@ -144,8 +160,9 @@ lemma mappingSpaceBifunctor_map_app {X X' : SymmetricSpectrumᵒᵖ} (f : X ⟶ 
     (mappingSpaceBifunctor.map f).app Y = (evaluation 0).map ((MonoidalClosed.pre f.unop).app Y) :=
   (rfl)
 
-/-- The parametrized adjunction `levelSmashBifunctor ⊣₂ mappingSpaceBifunctor`: spectrum maps
-`X ∧ K ⟶ Y` correspond naturally in all three variables to based maps `K ⟶ Map(X, Y)`. -/
+/-- The parametrized adjunction {lean}`levelSmashBifunctor ⊣₂ mappingSpaceBifunctor`: spectrum maps
+$`X \land K \longrightarrow Y` correspond naturally in all three variables to based maps
+$`K \longrightarrow \operatorname{Map}(X, Y)`. -/
 noncomputable def levelSmashMappingSpaceAdjunction₂ :
     levelSmashBifunctor ⊣₂ mappingSpaceBifunctor :=
   ParametrizedAdjunction.mk' levelSmashMappingSpaceAdjunction fun {X Y} f {K} {Z} g ↦ by
@@ -169,8 +186,8 @@ noncomputable def levelSmashMappingSpaceAdjunction₂ :
     -- `(evaluation 0).map p` unfolds to `p.hom.natTrans.app (FiniteBijection.mk 0)`.
     exact (Category.assoc _ _ _).symm
 
-/-- At each spectrum `X`, `levelSmashMappingSpaceAdjunction₂` specializes to
-`levelSmashMappingSpaceAdjunction X`. -/
+/-- At each spectrum {lean}`X`, {name}`levelSmashMappingSpaceAdjunction₂` specializes to
+{lean}`levelSmashMappingSpaceAdjunction X`. -/
 @[simp]
 lemma levelSmashMappingSpaceAdjunction₂_adj (X : SymmetricSpectrum) :
     levelSmashMappingSpaceAdjunction₂.adj X = levelSmashMappingSpaceAdjunction X :=
@@ -183,8 +200,8 @@ private lemma levelSmashRight_map_hom (L : PointedSSet.{0}) {X Y : SymmetricSpec
     (f : X ⟶ Y) :
     ((levelSmashRight L).map f).hom = f.hom ▷ (SymmetricSequence.free 0).obj L := (rfl)
 
-/-- The inverse free-smash comparison `(levelSmashFreeIso n K).inv.app L` is natural in the
-generating pointed simplicial set `K`. -/
+/-- The inverse free-smash comparison {lean}`(levelSmashFreeIso n K).inv.app L` is natural in the
+generating pointed simplicial set {lean}`K`. -/
 @[reassoc]
 lemma levelSmashFreeIso_inv_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
     (f : K ⟶ K') (L : PointedSSet.{0}) :
@@ -196,8 +213,8 @@ lemma levelSmashFreeIso_inv_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
     ← whiskerLeft_comp_assoc, SymmetricSequence.freeTensorFreeZeroIso_inv_app_naturality,
     whiskerLeft_comp_assoc, Category.assoc, associator_inv_naturality_middle]
 
-/-- The free-smash comparison `(levelSmashFreeIso n K).hom.app L` is natural in the
-generating pointed simplicial set `K`. -/
+/-- The free-smash comparison {lean}`(levelSmashFreeIso n K).hom.app L` is natural in the
+generating pointed simplicial set {lean}`K`. -/
 @[reassoc]
 lemma levelSmashFreeIso_hom_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
     (f : K ⟶ K') (L : PointedSSet.{0}) :
@@ -208,9 +225,9 @@ lemma levelSmashFreeIso_hom_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
       ((levelSmashFreeIso n K').app L).symm.hom
       ((levelSmashRight L).map ((free n).map f))).vert_inv.w
 
-/-- The free mapping-space comparison `(mappingSpaceFreeIso n K).hom.app E` is natural in the
-generating pointed simplicial set `K`, intertwining precomposition along `F_n f` with
-precomposition along `f`. -/
+/-- The free mapping-space comparison {lean}`(mappingSpaceFreeIso n K).hom.app E` is natural in the
+generating pointed simplicial set {lean}`K`, intertwining precomposition along $`F_n f` with
+precomposition along {lean}`f`. -/
 @[reassoc]
 lemma mappingSpaceFreeIso_hom_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
     (f : K ⟶ K') (E : SymmetricSpectrum) :
@@ -239,8 +256,8 @@ lemma mappingSpaceFreeIso_hom_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
     tensorFreeZeroι_comp_evaluation_map_levelSmashRight_map, Category.assoc,
     ← comp_whiskerRight_assoc, ← freeι_naturality, comp_whiskerRight_assoc]
 
-/-- The inverse free mapping-space comparison `(mappingSpaceFreeIso n K).inv.app E` is natural in
-the generating pointed simplicial set `K`. -/
+/-- The inverse free mapping-space comparison {lean}`(mappingSpaceFreeIso n K).inv.app E` is natural
+in the generating pointed simplicial set {lean}`K`. -/
 @[reassoc]
 lemma mappingSpaceFreeIso_inv_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
     (f : K ⟶ K') (E : SymmetricSpectrum) :
@@ -253,8 +270,9 @@ lemma mappingSpaceFreeIso_inv_app_naturality (n : ℕ) {K K' : PointedSSet.{0}}
       ((mappingSpaceFreeIso n K').app E).hom ((mappingSpaceFreeIso n K).app E).hom
       ((MonoidalClosed.pre f).app ((evaluation n).obj E))).vert_inv.w.symm
 
-/-- The parametrized adjunction `levelSmashBifunctor.flip ⊣₂ cotensorBifunctor`: spectrum maps
-`E ∧ K ⟶ F` correspond naturally in all three variables to spectrum maps `E ⟶ F^K`. -/
+/-- The parametrized adjunction {lean}`levelSmashBifunctor.flip ⊣₂ cotensorBifunctor`: spectrum maps
+$`E \land K \longrightarrow F` correspond naturally in all three variables to spectrum maps
+$`E \longrightarrow F^K`. -/
 noncomputable def levelSmashCotensorAdjunction₂ :
     levelSmashBifunctor.flip ⊣₂ cotensorBifunctor :=
   ParametrizedAdjunction.mk' levelSmashCotensorAdjunction fun {K L} j {E} {F} g ↦ by
@@ -277,8 +295,8 @@ noncomputable def levelSmashCotensorAdjunction₂ :
     rw [← Category.assoc ((Mod.tensorFreeIso E).hom.app _), ← hnat, Category.assoc,
       ← BraidedCategory.braiding_naturality_left_assoc ((free 0).map j) E]
 
-/-- At each pointed simplicial set `K`, `levelSmashCotensorAdjunction₂` specializes to
-`levelSmashCotensorAdjunction K`. -/
+/-- At each pointed simplicial set {lean}`K`, {name}`levelSmashCotensorAdjunction₂` specializes to
+{lean}`levelSmashCotensorAdjunction K`. -/
 @[simp]
 lemma levelSmashCotensorAdjunction₂_adj (K : PointedSSet.{0}) :
     levelSmashCotensorAdjunction₂.adj K = levelSmashCotensorAdjunction K :=
@@ -286,20 +304,21 @@ lemma levelSmashCotensorAdjunction₂_adj (K : PointedSSet.{0}) :
 
 /-! ### Unpointed simplicial tensor, cotensor, and mapping-space bifunctors -/
 
-/-- Tensoring a symmetric spectrum with an unpointed simplicial set: `(K, X) ↦ X ∧ K₊`. -/
+/-- Tensoring a symmetric spectrum with an unpointed simplicial set: $`(K, X) \mapsto X \land K_+`.
+-/
 @[expose]
 noncomputable def simplicialTensor :
     SSet.{0} ⥤ SymmetricSpectrum ⥤ SymmetricSpectrum :=
   addBasepoint ⋙ levelSmashBifunctor.flip
 
-/-- Cotensoring a symmetric spectrum by an unpointed simplicial set: `(K, E) ↦ E^(K₊)`. -/
+/-- Cotensoring a symmetric spectrum by an unpointed simplicial set: $`(K, E) \mapsto E^{K_+}`. -/
 @[expose]
 noncomputable def simplicialCotensor :
     SSet.{0}ᵒᵖ ⥤ SymmetricSpectrum ⥤ SymmetricSpectrum :=
   addBasepoint.op ⋙ cotensorBifunctor
 
-/-- The unpointed mapping simplicial set `(X, Y) ↦ Map(X, Y)` of symmetric spectra, obtained by
-forgetting the basepoint of `mappingSpaceBifunctor`. -/
+/-- The unpointed mapping simplicial set $`(X, Y) \mapsto \operatorname{Map}(X, Y)` of symmetric
+spectra, obtained by forgetting the basepoint of {name}`mappingSpaceBifunctor`. -/
 @[expose]
 noncomputable def simplicialMappingSpace :
     SymmetricSpectrumᵒᵖ ⥤ SymmetricSpectrum ⥤ SSet.{0} :=
@@ -345,47 +364,50 @@ lemma simplicialMappingSpace_map_app {X X' : SymmetricSpectrumᵒᵖ} (f : X ⟶
       ((evaluation 0).map ((MonoidalClosed.pre f.unop).app Y)).right :=
   (rfl)
 
-/-- For each simplicial set `K`, tensoring a symmetric spectrum with `K` is left adjoint to
-cotensoring by `K`. -/
+/-- For each simplicial set {lean}`K`, tensoring a symmetric spectrum with {lean}`K` is left adjoint
+to cotensoring by {lean}`K`. -/
 noncomputable def simplicialTensorCotensorAdjunction (K : SSet.{0}) :
     simplicialTensor.obj K ⊣ simplicialCotensor.obj (op K) :=
   levelSmashCotensorAdjunction (addBasepoint.obj K)
 
-/-- `simplicialTensorCotensorAdjunction K` is the pointed cotensor adjunction on `K₊`. -/
+/-- {lean}`simplicialTensorCotensorAdjunction K` is the pointed cotensor adjunction on $`K_+`. -/
 lemma simplicialTensorCotensorAdjunction_def (K : SSet.{0}) :
     simplicialTensorCotensorAdjunction K =
       levelSmashCotensorAdjunction (addBasepoint.obj K) :=
   (rfl)
 
-/-- For each symmetric spectrum `X`, smashing `X` with `(-)₊` is left adjoint to the unpointed
-mapping space `Map(X, -)`. -/
+/-- For each symmetric spectrum {lean}`X`, smashing {lean}`X` with $`(-)_+` is left adjoint to the
+unpointed mapping space $`\operatorname{Map}(X, -)`. -/
 noncomputable def simplicialTensorMappingSpaceAdjunction (X : SymmetricSpectrum) :
     simplicialTensor.flip.obj X ⊣ simplicialMappingSpace.obj (op X) :=
   addBasepointForgetAdjunction.comp (levelSmashMappingSpaceAdjunction X)
 
-/-- `simplicialTensorMappingSpaceAdjunction X` is the composite of `(-)₊ ⊣ forget` with
-`levelSmashMappingSpaceAdjunction X`. -/
+/-- {lean}`simplicialTensorMappingSpaceAdjunction X` is the composite of
+{name}`addBasepointForgetAdjunction`, the adjunction $`(-)_+ \dashv \operatorname{forget}`, with
+{lean}`levelSmashMappingSpaceAdjunction X`. -/
 lemma simplicialTensorMappingSpaceAdjunction_def (X : SymmetricSpectrum) :
     simplicialTensorMappingSpaceAdjunction X =
       addBasepointForgetAdjunction.comp (levelSmashMappingSpaceAdjunction X) :=
   (rfl)
 
-/-- The parametrized adjunction `simplicialTensor ⊣₂ simplicialCotensor`: spectrum maps
-`X ∧ K₊ ⟶ Y` correspond naturally in all three variables to spectrum maps `X ⟶ Y^(K₊)`. -/
+/-- The parametrized adjunction {lean}`simplicialTensor ⊣₂ simplicialCotensor`: spectrum maps
+$`X \land K_+ \longrightarrow Y` correspond naturally in all three variables to spectrum maps
+$`X \longrightarrow Y^{K_+}`. -/
 noncomputable def simplicialTensorCotensorAdjunction₂ :
     simplicialTensor ⊣₂ simplicialCotensor :=
   ParametrizedAdjunction.mk' simplicialTensorCotensorAdjunction fun {_ _} f {_} {_} g ↦
     levelSmashCotensorAdjunction₂.homEquiv_naturality_one (addBasepoint.map f) g
 
-/-- At each simplicial set `K`, `simplicialTensorCotensorAdjunction₂` specializes to
-`simplicialTensorCotensorAdjunction K`. -/
+/-- At each simplicial set {lean}`K`, {name}`simplicialTensorCotensorAdjunction₂` specializes to
+{lean}`simplicialTensorCotensorAdjunction K`. -/
 @[simp]
 lemma simplicialTensorCotensorAdjunction₂_adj (K : SSet.{0}) :
     simplicialTensorCotensorAdjunction₂.adj K = simplicialTensorCotensorAdjunction K :=
   (rfl)
 
-/-- The parametrized adjunction `simplicialTensor.flip ⊣₂ simplicialMappingSpace`: spectrum maps
-`X ∧ K₊ ⟶ Y` correspond naturally in all three variables to simplicial maps `K ⟶ Map(X, Y)`. -/
+/-- The parametrized adjunction {lean}`simplicialTensor.flip ⊣₂ simplicialMappingSpace`: spectrum
+maps $`X \land K_+ \longrightarrow Y` correspond naturally in all three variables to simplicial maps
+$`K \longrightarrow \operatorname{Map}(X, Y)`. -/
 noncomputable def simplicialTensorMappingSpaceAdjunction₂ :
     simplicialTensor.flip ⊣₂ simplicialMappingSpace :=
   ParametrizedAdjunction.mk' simplicialTensorMappingSpaceAdjunction fun {X Y} f {K} {Z} g ↦ by
@@ -402,8 +424,8 @@ noncomputable def simplicialTensorMappingSpaceAdjunction₂ :
     exact congrArg (addBasepointForgetAdjunction.homEquiv K _)
       (levelSmashMappingSpaceAdjunction₂.homEquiv_naturality_one f g)
 
-/-- At each spectrum `X`, `simplicialTensorMappingSpaceAdjunction₂` specializes to
-`simplicialTensorMappingSpaceAdjunction X`. -/
+/-- At each spectrum {lean}`X`, {name}`simplicialTensorMappingSpaceAdjunction₂` specializes to
+{lean}`simplicialTensorMappingSpaceAdjunction X`. -/
 @[simp]
 lemma simplicialTensorMappingSpaceAdjunction₂_adj (X : SymmetricSpectrum) :
     simplicialTensorMappingSpaceAdjunction₂.adj X = simplicialTensorMappingSpaceAdjunction X :=
@@ -411,15 +433,16 @@ lemma simplicialTensorMappingSpaceAdjunction₂_adj (X : SymmetricSpectrum) :
 
 /-! ### Hom-set equivalences and naturality -/
 
-/-- The universal property of the simplicial tensor on symmetric spectra: maps `X ∧ K₊ ⟶ Y`
-correspond to maps of simplicial sets `K ⟶ Map(X, Y)`. -/
+/-- The universal property of the simplicial tensor on symmetric spectra: maps
+$`X \land K_+ \longrightarrow Y` correspond to maps of simplicial sets
+$`K \longrightarrow \operatorname{Map}(X, Y)`. -/
 noncomputable def simplicialTensorHomEquiv (K : SSet.{0}) (X Y : SymmetricSpectrum) :
     ((simplicialTensor.obj K).obj X ⟶ Y) ≃
       (K ⟶ ((mappingSpace X).obj Y).right) :=
   simplicialTensorMappingSpaceAdjunction₂.homEquiv
 
-/-- The hom-set bijection of `simplicialTensorMappingSpaceAdjunction X` is
-`simplicialTensorHomEquiv K X Y`. -/
+/-- The hom-set bijection of {lean}`simplicialTensorMappingSpaceAdjunction X` is
+{lean}`simplicialTensorHomEquiv K X Y`. -/
 @[simp]
 lemma simplicialTensorMappingSpaceAdjunction_homEquiv (X : SymmetricSpectrum) (K : SSet.{0})
     (Y : SymmetricSpectrum) :
@@ -427,8 +450,9 @@ lemma simplicialTensorMappingSpaceAdjunction_homEquiv (X : SymmetricSpectrum) (K
       simplicialTensorHomEquiv K X Y :=
   (rfl)
 
-/-- `simplicialTensorHomEquiv` sends a spectrum map `X ∧ K₊ ⟶ Y` to its pointed adjoint
-`K₊ ⟶ Map(X, Y)` restricted along `K ⟶ K₊`. -/
+/-- {name}`simplicialTensorHomEquiv` sends a spectrum map $`X \land K_+ \longrightarrow Y` to its
+pointed adjoint $`K_+ \longrightarrow \operatorname{Map}(X, Y)` restricted along
+$`K \longrightarrow K_+`. -/
 lemma simplicialTensorHomEquiv_apply (K : SSet.{0}) (X Y : SymmetricSpectrum)
     (f : (simplicialTensor.obj K).obj X ⟶ Y) :
     simplicialTensorHomEquiv K X Y f =
@@ -440,8 +464,9 @@ lemma simplicialTensorHomEquiv_apply (K : SSet.{0}) (X Y : SymmetricSpectrum)
     _
   rw [Adjunction.comp_homEquiv, Equiv.trans_apply, addBasepointForgetAdjunction_homEquiv]
 
-/-- The inverse of `simplicialTensorHomEquiv` extends a simplicial map `K ⟶ Map(X, Y)` to a based
-map `K₊ ⟶ Map(X, Y)` and takes its pointed smash-mapping adjoint. -/
+/-- The inverse of {name}`simplicialTensorHomEquiv` extends a simplicial map
+$`K \longrightarrow \operatorname{Map}(X, Y)` to a based map
+$`K_+ \longrightarrow \operatorname{Map}(X, Y)` and takes its pointed smash-mapping adjoint. -/
 lemma simplicialTensorHomEquiv_symm_apply (K : SSet.{0}) (X Y : SymmetricSpectrum)
     (g : K ⟶ ((mappingSpace X).obj Y).right) :
     (simplicialTensorHomEquiv K X Y).symm g =
@@ -453,15 +478,16 @@ lemma simplicialTensorHomEquiv_symm_apply (K : SSet.{0}) (X Y : SymmetricSpectru
     (levelSmashMappingSpaceAdjunction X)).homEquiv K Y).symm g = _
   rw [Adjunction.comp_homEquiv, Equiv.symm_trans_apply, addBasepointForgetAdjunction_homEquiv]
 
-/-- The universal property of the simplicial cotensor on symmetric spectra: maps `X ⟶ Y^(K₊)`
-correspond to maps of simplicial sets `K ⟶ Map(X, Y)`. -/
+/-- The universal property of the simplicial cotensor on symmetric spectra: maps
+$`X \longrightarrow Y^{K_+}` correspond to maps of simplicial sets
+$`K \longrightarrow \operatorname{Map}(X, Y)`. -/
 noncomputable def homSimplicialCotensorEquiv (K : SSet.{0}) (X Y : SymmetricSpectrum) :
     (X ⟶ (simplicialCotensor.obj (op K)).obj Y) ≃
       (K ⟶ ((mappingSpace X).obj Y).right) :=
   simplicialTensorCotensorAdjunction₂.homEquiv.symm.trans (simplicialTensorHomEquiv K X Y)
 
-/-- `homSimplicialCotensorEquiv` uncurries a spectrum map `X ⟶ Y^(K₊)` to `X ∧ K₊ ⟶ Y` and applies
-`simplicialTensorHomEquiv`. -/
+/-- {name}`homSimplicialCotensorEquiv` uncurries a spectrum map $`X \longrightarrow Y^{K_+}` to
+$`X \land K_+ \longrightarrow Y` and applies {name}`simplicialTensorHomEquiv`. -/
 lemma homSimplicialCotensorEquiv_apply (K : SSet.{0}) (X Y : SymmetricSpectrum)
     (f : X ⟶ (simplicialCotensor.obj (op K)).obj Y) :
     homSimplicialCotensorEquiv K X Y f =
@@ -469,8 +495,9 @@ lemma homSimplicialCotensorEquiv_apply (K : SSet.{0}) (X Y : SymmetricSpectrum)
         (((levelSmashCotensorAdjunction (addBasepoint.obj K)).homEquiv X Y).symm f) :=
   (rfl)
 
-/-- The inverse of `homSimplicialCotensorEquiv` sends `K ⟶ Map(X, Y)` to `X ∧ K₊ ⟶ Y` via
-`(simplicialTensorHomEquiv K X Y).symm` and curries into `Y^(K₊)`. -/
+/-- The inverse of {name}`homSimplicialCotensorEquiv` sends
+$`K \longrightarrow \operatorname{Map}(X, Y)` to $`X \land K_+ \longrightarrow Y` via
+{lean}`(simplicialTensorHomEquiv K X Y).symm` and curries into $`Y^{K_+}`. -/
 lemma homSimplicialCotensorEquiv_symm_apply (K : SSet.{0}) (X Y : SymmetricSpectrum)
     (g : K ⟶ ((mappingSpace X).obj Y).right) :
     (homSimplicialCotensorEquiv K X Y).symm g =
@@ -478,14 +505,14 @@ lemma homSimplicialCotensorEquiv_symm_apply (K : SSet.{0}) (X Y : SymmetricSpect
         ((simplicialTensorHomEquiv K X Y).symm g) :=
   (rfl)
 
-/-- `simplicialTensorHomEquiv` is natural in the simplicial set `K`. -/
+/-- {name}`simplicialTensorHomEquiv` is natural in the simplicial set {lean}`K`. -/
 lemma simplicialTensorHomEquiv_naturality_simplicial {K' K : SSet.{0}} (g : K' ⟶ K)
     {X Y : SymmetricSpectrum} (f : (levelSmashRight (addBasepoint.obj K)).obj X ⟶ Y) :
     simplicialTensorHomEquiv K' X Y ((levelSmash X).map (addBasepoint.map g) ≫ f) =
       g ≫ simplicialTensorHomEquiv K X Y f :=
   simplicialTensorMappingSpaceAdjunction₂.homEquiv_naturality_two g f
 
-/-- `simplicialTensorHomEquiv` is natural in the source spectrum `X`. -/
+/-- {name}`simplicialTensorHomEquiv` is natural in the source spectrum {lean}`X`. -/
 lemma simplicialTensorHomEquiv_naturality_left {K : SSet.{0}} {X' X Y : SymmetricSpectrum}
     (h : X' ⟶ X) (f : (levelSmashRight (addBasepoint.obj K)).obj X ⟶ Y) :
     simplicialTensorHomEquiv K X' Y ((levelSmashRight (addBasepoint.obj K)).map h ≫ f) =
@@ -493,7 +520,7 @@ lemma simplicialTensorHomEquiv_naturality_left {K : SSet.{0}} {X' X Y : Symmetri
         ((evaluation 0).map ((MonoidalClosed.pre h).app Y)).right :=
   simplicialTensorMappingSpaceAdjunction₂.homEquiv_naturality_one h f
 
-/-- `simplicialTensorHomEquiv` is natural in the target spectrum `Y`. -/
+/-- {name}`simplicialTensorHomEquiv` is natural in the target spectrum {lean}`Y`. -/
 @[simp]
 lemma simplicialTensorHomEquiv_comp {K : SSet.{0}} {X Y Y' : SymmetricSpectrum}
     (f : (levelSmashRight (addBasepoint.obj K)).obj X ⟶ Y) (g : Y ⟶ Y') :
@@ -501,7 +528,7 @@ lemma simplicialTensorHomEquiv_comp {K : SSet.{0}} {X Y Y' : SymmetricSpectrum}
       simplicialTensorHomEquiv K X Y f ≫ ((mappingSpace X).map g).right :=
   simplicialTensorMappingSpaceAdjunction₂.homEquiv_naturality_three g f
 
-/-- `homSimplicialCotensorEquiv` is natural in the simplicial set `K`. -/
+/-- {name}`homSimplicialCotensorEquiv` is natural in the simplicial set {lean}`K`. -/
 lemma homSimplicialCotensorEquiv_naturality_simplicial {K' K : SSet.{0}} (g : K' ⟶ K)
     {X Y : SymmetricSpectrum} (f : X ⟶ (cotensor (addBasepoint.obj K)).obj Y) :
     homSimplicialCotensorEquiv K' X Y
@@ -511,7 +538,7 @@ lemma homSimplicialCotensorEquiv_naturality_simplicial {K' K : SSet.{0}} (g : K'
     (simplicialTensorCotensorAdjunction₂.homEquiv_symm_naturality_one g f)).trans
     (simplicialTensorHomEquiv_naturality_simplicial g _)
 
-/-- `homSimplicialCotensorEquiv` is natural in the source spectrum `X`. -/
+/-- {name}`homSimplicialCotensorEquiv` is natural in the source spectrum {lean}`X`. -/
 @[simp]
 lemma homSimplicialCotensorEquiv_comp {K : SSet.{0}} {X' X Y : SymmetricSpectrum}
     (h : X' ⟶ X) (f : X ⟶ (cotensor (addBasepoint.obj K)).obj Y) :
@@ -522,7 +549,7 @@ lemma homSimplicialCotensorEquiv_comp {K : SSet.{0}} {X' X Y : SymmetricSpectrum
     (simplicialTensorCotensorAdjunction₂.homEquiv_symm_naturality_two h f)).trans
     (simplicialTensorHomEquiv_naturality_left h _)
 
-/-- `homSimplicialCotensorEquiv` is natural in the target spectrum `Y`. -/
+/-- {name}`homSimplicialCotensorEquiv` is natural in the target spectrum {lean}`Y`. -/
 lemma homSimplicialCotensorEquiv_naturality_right {K : SSet.{0}} {X Y Y' : SymmetricSpectrum}
     (f : X ⟶ (cotensor (addBasepoint.obj K)).obj Y) (g : Y ⟶ Y') :
     homSimplicialCotensorEquiv K X Y' (f ≫ (cotensor (addBasepoint.obj K)).map g) =
@@ -542,8 +569,9 @@ instance (K : PointedSSet.{0}) : (levelSmashBifunctor.flip.obj K).IsLeftAdjoint 
 instance (X : SymmetricSpectrumᵒᵖ) : (mappingSpaceBifunctor.obj X).IsRightAdjoint :=
   (levelSmashMappingSpaceAdjunction X.unop).isRightAdjoint
 
-/-- Fixing the target spectrum `Y`, the contravariant functor `X ↦ Map(X, Y)` sends colimits of
-symmetric spectra to limits of pointed simplicial sets. -/
+/-- Fixing the target spectrum {lean}`Y`, the contravariant functor
+$`X \mapsto \operatorname{Map}(X, Y)` sends colimits of symmetric spectra to limits of pointed
+simplicial sets. -/
 instance (Y : SymmetricSpectrum) :
     PreservesLimitsOfSize.{w', w} (mappingSpaceBifunctor.flip.obj Y) where
   preservesLimitsOfShape := levelSmashMappingSpaceAdjunction₂.preservesLimitsOfShape_flip_obj _ Y
@@ -551,8 +579,8 @@ instance (Y : SymmetricSpectrum) :
 instance (K : PointedSSet.{0}ᵒᵖ) : (cotensorBifunctor.obj K).IsRightAdjoint :=
   (levelSmashCotensorAdjunction K.unop).isRightAdjoint
 
-/-- Fixing the target spectrum `E`, the contravariant functor `K ↦ E^K` sends colimits of pointed
-simplicial sets to limits of symmetric spectra. -/
+/-- Fixing the target spectrum {lean}`E`, the contravariant functor $`K \mapsto E^K` sends colimits
+of pointed simplicial sets to limits of symmetric spectra. -/
 instance (E : SymmetricSpectrum) :
     PreservesLimitsOfSize.{w', w} (cotensorBifunctor.flip.obj E) where
   preservesLimitsOfShape {J} _ :=
@@ -570,8 +598,8 @@ instance (X : SymmetricSpectrum) : (simplicialTensor.flip.obj X).IsLeftAdjoint :
 instance (K : SSet.{0}ᵒᵖ) : (simplicialCotensor.obj K).IsRightAdjoint :=
   (simplicialTensorCotensorAdjunction K.unop).isRightAdjoint
 
-/-- Fixing the target spectrum `E`, the contravariant functor `K ↦ E^(K₊)` sends colimits of
-simplicial sets to limits of symmetric spectra. -/
+/-- Fixing the target spectrum {lean}`E`, the contravariant functor $`K \mapsto E^{K_+}` sends
+colimits of simplicial sets to limits of symmetric spectra. -/
 instance (E : SymmetricSpectrum) :
     PreservesLimitsOfSize.{w', w} (simplicialCotensor.flip.obj E) where
   preservesLimitsOfShape := simplicialTensorCotensorAdjunction₂.preservesLimitsOfShape_flip_obj _ E
@@ -579,8 +607,9 @@ instance (E : SymmetricSpectrum) :
 instance (X : SymmetricSpectrumᵒᵖ) : (simplicialMappingSpace.obj X).IsRightAdjoint :=
   (simplicialTensorMappingSpaceAdjunction X.unop).isRightAdjoint
 
-/-- Fixing the target spectrum `Y`, the contravariant functor `X ↦ Map(X, Y)` sends colimits of
-symmetric spectra to limits of simplicial sets. -/
+/-- Fixing the target spectrum {lean}`Y`, the contravariant functor
+$`X \mapsto \operatorname{Map}(X, Y)` sends colimits of symmetric spectra to limits of simplicial
+sets. -/
 instance (Y : SymmetricSpectrum) :
     PreservesLimitsOfSize.{w', w} (simplicialMappingSpace.flip.obj Y) where
   preservesLimitsOfShape {J} _ :=

@@ -8,10 +8,14 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Genus
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.TopBranchedCover.Basic
 
+set_option doc.verso true
+
 /-!
 # Euler characteristic and genus of topological branched covers
 
-Isomorphism invariance of `eulerChar X.Z` and `genus X.Z` for finite-CW branched covers.
+Isomorphism invariance of the Euler characteristic $`\chi(Z)`
+({name (full := TauCeti.eulerChar)}`eulerChar`) and the genus $`g(Z)` of the space $`Z` of $`X`
+for finite-CW branched covers.
 -/
 
 public noncomputable section

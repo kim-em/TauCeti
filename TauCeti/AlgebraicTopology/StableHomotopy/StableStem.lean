@@ -10,42 +10,49 @@ public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere
 public import TauCeti.AlgebraicTopology.Sphere.Suspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable stems
 
-Let `Sⁿ` be the unit sphere of `EuclideanSpace ℝ (Fin (n + 1))`, pointed at its north pole, and
-let `E : πₘ₊₁(Sⁿ) →* πₘ₊₂(Sⁿ⁺¹)` be the suspension homomorphism of spheres
-(`TauCeti.sphereSuspensionHom`), which sends the class `ιₙ` of the collapse `Iⁿ → Sⁿ` to `ιₙ₊₁`
-(`TauCeti.sphereSuspensionHom_sphereGenLoopClass`).
+Let $`S^n` be the unit sphere of {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`, pointed at its
+north pole, and let $`E`, the group homomorphism from $`\pi_{m+1}(S^n)` to $`\pi_{m+2}(S^{n+1})`, be
+the suspension homomorphism of spheres ({name}`TauCeti.sphereSuspensionHom`), which sends the class
+$`\iota_n` of the collapse $`I^n \to S^n` to $`\iota_{n+1}`
+({name}`TauCeti.sphereSuspensionHom_sphereGenLoopClass`).
 
-For `k ≥ 0` the groups `πₖ₊ⱼ₊₂(Sʲ⁺²)`, `j ≥ 0`, are abelian, and the suspension homomorphisms
-form a sequence
+For $`k \ge 0` the groups $`\pi_{k+j+2}(S^{j+2})`, $`j \ge 0`, are abelian, and the suspension
+homomorphisms form a sequence
 
-`πₖ₊₂(S²) → πₖ₊₃(S³) → πₖ₊₄(S⁴) → ⋯`
+$`\pi_{k+2}(S^2) \to \pi_{k+3}(S^3) \to \pi_{k+4}(S^4) \to \cdots`
 
-of abelian groups (`TauCeti.stableStemSequence`). Its colimit in `AddCommGrpCat` is the `k`-th
-**stable stem** `πₖˢ` (`TauCeti.stableStem`). By the Freudenthal suspension theorem the sequence
-is eventually constant, from `πₖ₊ₙ(Sⁿ)` with `n ≥ k + 2` on, but the colimit is defined without
-it. Its structure maps `ιⱼ : πₖ₊ⱼ₊₂(Sʲ⁺²) → πₖˢ` (`TauCeti.stableStem.ι`) are compatible with
-suspension (`TauCeti.stableStem.sphereSuspensionHom_comp_ι`), every element of `πₖˢ` comes from
-some sphere (`TauCeti.stableStem.exists_ι_eq`), a class becomes zero in `πₖˢ` exactly when some
-iterated suspension of it is zero (`TauCeti.stableStem.ι_eq_zero_iff`), and a compatible family
-of homomorphisms out of the unstable groups descends uniquely (`TauCeti.stableStem.desc`,
-`TauCeti.stableStem.hom_ext`). The sequence starts at `S²` so that every term is abelian; omitting
-finitely many terms does not change the colimit.
+of abelian groups ({forward}`TauCeti.stableStemSequence`). Its colimit in {name}`AddCommGrpCat` is
+the $`k`-th *stable stem* $`\pi_k^s` ({forward}`TauCeti.stableStem`). By the Freudenthal suspension
+theorem the sequence is eventually constant, from $`\pi_{k+n}(S^n)` with $`n \ge k + 2` on, but the
+colimit is defined without it. Its structure maps $`\iota_j : \pi_{k+j+2}(S^{j+2}) \to \pi_k^s`
+({forward}`TauCeti.stableStem.ι`) are compatible with suspension
+({forward}`TauCeti.stableStem.sphereSuspensionHom_comp_ι`), every element of $`\pi_k^s` comes from
+some sphere ({forward}`TauCeti.stableStem.exists_ι_eq`), a class becomes zero in $`\pi_k^s` exactly
+when some iterated suspension of it is zero ({forward}`TauCeti.stableStem.ι_eq_zero_iff`), and a
+compatible family of homomorphisms out of the unstable groups descends uniquely
+({forward}`TauCeti.stableStem.desc`, {forward}`TauCeti.stableStem.hom_ext`). The sequence starts at
+$`S^2` so that every term is abelian; omitting finitely many terms does not change the colimit.
 
 ## Main declarations
 
-* `TauCeti.stableStemSequence`: the sequence `j ↦ πₖ₊ⱼ₊₂(Sʲ⁺²)` of suspension homomorphisms.
-* `TauCeti.stableStem`: the stable stem `πₖˢ`, its colimit in `AddCommGrpCat`.
-* `TauCeti.stableStem.ι`, `TauCeti.stableStem.desc`: its structure maps and universal property.
+* {forward}`TauCeti.stableStemSequence`: the sequence $`j \mapsto \pi_{k+j+2}(S^{j+2})` of
+  suspension homomorphisms.
+* {forward}`TauCeti.stableStem`: the stable stem $`\pi_k^s`, its colimit in {name}`AddCommGrpCat`.
+* {forward}`TauCeti.stableStem.ι`, {forward}`TauCeti.stableStem.desc`: its structure maps and
+  universal property.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.2 (the
-  Freudenthal suspension theorem and the stable homotopy groups `πᵢˢ`).
-* H. Toda, *Composition Methods in Homotopy Groups of Spheres*, Annals of Mathematics Studies 49,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.2 (the
+  Freudenthal suspension theorem and the stable homotopy groups $`\pi_i^s`).
+* H. Toda, _Composition Methods in Homotopy Groups of Spheres_, Annals of Mathematics Studies 49,
   Princeton University Press, 1962, Chapter I.
 -/
 
@@ -62,10 +69,11 @@ namespace TauCeti
 
 variable (k : ℕ)
 
-/-- The sequence of suspension homomorphisms `πₖ₊₂(S²) → πₖ₊₃(S³) → πₖ₊₄(S⁴) → ⋯`, with
-`πₖ₊ⱼ₊₂(Sʲ⁺²)` in degree `j`, as abelian groups. Its colimit is the stable stem
-`TauCeti.stableStem k`. Its objects are exposed, so that the structure maps of the stable stem
-apply to classes in the homotopy groups of spheres. -/
+/-- The sequence of suspension homomorphisms
+$`\pi_{k+2}(S^2) \to \pi_{k+3}(S^3) \to \pi_{k+4}(S^4) \to \cdots`, with $`\pi_{k+j+2}(S^{j+2})` in
+degree $`j`, as abelian groups. Its colimit is the stable stem {lean}`TauCeti.stableStem k`. Its
+objects are exposed, so that the structure maps of the stable stem apply to classes in the homotopy
+groups of spheres. -/
 @[expose] def stableStemSequence : ℕ ⥤ AddCommGrpCat.{0} :=
   Functor.ofSequence
     (X := fun j ↦ AddCommGrpCat.of (Additive
@@ -73,33 +81,36 @@ apply to classes in the homotopy groups of spheres. -/
         (sphereNorthPole (j + 2)))))
     fun j ↦ AddCommGrpCat.ofHom (sphereSuspensionHom (j + 2) (k + j + 1)).toAdditive
 
-/-- The term of degree `j` of the stable-stem sequence is `πₖ₊ⱼ₊₂(Sʲ⁺²)`, written additively.
-This is not a `simp` lemma: it would rewrite the types of elements and morphisms. -/
+/-- The term of degree {lean}`j` of the stable-stem sequence is $`\pi_{k+j+2}(S^{j+2})`, written
+additively. This is not a {tactic}`simp` lemma: it would rewrite the types of elements and
+morphisms. -/
 theorem stableStemSequence_obj (j : ℕ) :
     (stableStemSequence k).obj j = AddCommGrpCat.of (Additive
       (π_ (k + j + 2) (sphere (0 : EuclideanSpace ℝ (Fin (j + 2 + 1))) 1)
         (sphereNorthPole (j + 2)))) :=
   rfl
 
-/-- The step `j → j + 1` of the stable-stem sequence is the suspension homomorphism. -/
+/-- The step $`j \to j + 1` of the stable-stem sequence is the suspension homomorphism. -/
 @[simp]
 theorem stableStemSequence_map_succ (j : ℕ) :
     (stableStemSequence k).map (homOfLE (j.le_add_right 1)) =
       AddCommGrpCat.ofHom (sphereSuspensionHom (j + 2) (k + j + 1)).toAdditive :=
   Functor.ofSequence_map_homOfLE_succ _ j
 
-/-- The `k`-th **stable stem** `πₖˢ`, the colimit in `AddCommGrpCat` of the homotopy groups
-`πₖ₊ⱼ₊₂(Sʲ⁺²)` under the suspension homomorphisms (`TauCeti.stableStemSequence`). -/
+/-- The {lean}`k`-th *stable stem* $`\pi_k^s`, the colimit in {name}`AddCommGrpCat` of the homotopy
+groups $`\pi_{k+j+2}(S^{j+2})` under the suspension homomorphisms
+({name}`TauCeti.stableStemSequence`). -/
 def stableStem : AddCommGrpCat.{0} :=
   colimit (stableStemSequence k)
 
 namespace stableStem
 
-/-- The structure map `πₖ₊ⱼ₊₂(Sʲ⁺²) → πₖˢ` of the stable stem. -/
+/-- The structure map $`\pi_{k+j+2}(S^{j+2}) \to \pi_k^s` of the stable stem. -/
 def ι (j : ℕ) : (stableStemSequence k).obj j ⟶ stableStem k :=
   colimit.ι (stableStemSequence k) j
 
-/-- The structure maps of the stable stem are compatible with suspension: `ιⱼ₊₁ ∘ E = ιⱼ`. -/
+/-- The structure maps of the stable stem are compatible with suspension:
+$`\iota_{j+1} \circ E = \iota_j`. -/
 @[simp, reassoc]
 theorem sphereSuspensionHom_comp_ι (j : ℕ) :
     AddCommGrpCat.ofHom (sphereSuspensionHom (j + 2) (k + j + 1)).toAdditive ≫ ι k (j + 1) =
@@ -108,7 +119,7 @@ theorem sphereSuspensionHom_comp_ι (j : ℕ) :
   exact colimit.w (stableStemSequence k) _
 
 /-- The structure maps of the stable stem are compatible with suspension, elementwise: a class
-and its suspension have the same image in `πₖˢ`. -/
+and its suspension have the same image in $`\pi_k^s`. -/
 @[simp]
 theorem ι_sphereSuspensionHom (j : ℕ)
     (a : π_ (k + j + 2) (sphere (0 : EuclideanSpace ℝ (Fin (j + 2 + 1))) 1)
@@ -141,8 +152,8 @@ theorem hom_ext {A : AddCommGrpCat.{0}} {f g : stableStem k ⟶ A}
     (h : ∀ j, ι k j ≫ f = ι k j ≫ g) : f = g :=
   colimit.hom_ext h
 
-/-- **The universal property of the stable stem**: homomorphisms `fⱼ : πₖ₊ⱼ₊₂(Sʲ⁺²) → A`
-compatible with suspension, `fⱼ₊₁ ∘ E = fⱼ`, descend to a homomorphism `πₖˢ → A`. -/
+/-- *The universal property of the stable stem*: homomorphisms $`f_j : \pi_{k+j+2}(S^{j+2}) \to A`
+compatible with suspension, $`f_{j+1} \circ E = f_j`, descend to a homomorphism $`\pi_k^s \to A`. -/
 def desc {A : AddCommGrpCat.{0}} (f : ∀ j, (stableStemSequence k).obj j ⟶ A)
     (hf : ∀ j, (stableStemSequence k).map (homOfLE (j.le_add_right 1)) ≫ f (j + 1) = f j) :
     stableStem k ⟶ A :=
@@ -152,7 +163,7 @@ def desc {A : AddCommGrpCat.{0}} (f : ∀ j, (stableStemSequence k).obj j ⟶ A)
         rw [hf, Functor.const_obj_map]
         exact (Category.comp_id _).symm }
 
-/-- The descended homomorphism restricts to `fⱼ` on `πₖ₊ⱼ₊₂(Sʲ⁺²)`. -/
+/-- The descended homomorphism restricts to $`f_j` on $`\pi_{k+j+2}(S^{j+2})`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem ι_desc {A : AddCommGrpCat.{0}} (f : ∀ j, (stableStemSequence k).obj j ⟶ A)
     (hf : ∀ j, (stableStemSequence k).map (homOfLE (j.le_add_right 1)) ≫ f (j + 1) = f j)
@@ -162,8 +173,9 @@ theorem ι_desc {A : AddCommGrpCat.{0}} (f : ∀ j, (stableStemSequence k).obj j
 
 /-! ### The unit of the zeroth stable stem -/
 
-/-- The class `ιₙ` of the collapse `Iⁿ → Sⁿ`, read in `π_q(Sⁿ)` for a degree `q` equal to `n`
-but not definitionally so, such as the degree `0 + j + 2` of the zeroth stable-stem sequence. -/
+/-- The class $`\iota_n` of the collapse $`I^n \to S^n`, read in $`\pi_q(S^n)` for a degree
+{lean}`q` equal to {lean}`n` but not definitionally so, such as the degree $`0 + j + 2` of the
+zeroth stable-stem sequence. -/
 private def sphereGenLoopClassOfEq {q n : ℕ} (h : q = n) :
     π_ q (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (sphereNorthPole n) := by
   subst h
@@ -180,11 +192,12 @@ private theorem orderOf_sphereGenLoopClassOfEq {q n : ℕ} (h : q + 1 = n) :
   subst h
   exact orderOf_sphereGenLoopClass q
 
-/-- The class `ιⱼ₊₂` in degree `j` of the zeroth stable-stem sequence. -/
+/-- The class $`\iota_{j+2}` in degree {lean}`j` of the zeroth stable-stem sequence. -/
 private def sphereGenLoopClassSeq (j : ℕ) : (stableStemSequence 0).obj j :=
   Additive.ofMul (sphereGenLoopClassOfEq (show 0 + j + 2 = j + 2 by omega))
 
-/-- The iterated suspensions of `ι₂` in the zeroth stable-stem sequence are the classes `ιⱼ₊₂`. -/
+/-- The iterated suspensions of $`\iota_2` in the zeroth stable-stem sequence are the classes
+$`\iota_{j+2}`. -/
 private theorem stableStemSequence_map_sphereGenLoopClassSeq (j : ℕ) :
     (stableStemSequence 0).map (homOfLE (Nat.zero_le j)) (sphereGenLoopClassSeq 0) =
       sphereGenLoopClassSeq j := by
@@ -195,9 +208,9 @@ private theorem stableStemSequence_map_sphereGenLoopClassSeq (j : ℕ) :
       ConcreteCategory.comp_apply, ih, stableStemSequence_map_succ]
     exact congrArg Additive.ofMul (sphereSuspensionHom_sphereGenLoopClassOfEq _)
 
-/-- **The unit of the zeroth stable stem has infinite order.** The image in `π₀ˢ` of the class
-`ι₂ ∈ π₂(S²)` of the collapse `I² → S²`, which suspends to `ιₙ` in every `πₙ(Sⁿ)`, has infinite
-additive order; in particular `π₀ˢ` is nontrivial. -/
+/-- *The unit of the zeroth stable stem has infinite order.* The image in $`\pi_0^s` of the class
+$`\iota_2 \in \pi_2(S^2)` of the collapse $`I^2 \to S^2`, which suspends to $`\iota_n` in every
+$`\pi_n(S^n)`, has infinite additive order; in particular $`\pi_0^s` is nontrivial. -/
 theorem addOrderOf_ι_sphereGenLoopClass :
     addOrderOf (ι 0 0 (Additive.ofMul (sphereGenLoopClass 2))) = 0 := by
   -- `ι₂` is read in the degree `0 + 0 + 2` of the zeroth stable-stem sequence; the degrees `2` and

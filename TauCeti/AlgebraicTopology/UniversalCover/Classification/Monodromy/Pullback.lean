@@ -8,34 +8,39 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Classes
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pullback
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy classes of pulled-back covers
 
-Pulling a connected cover back along a homeomorphism `h : X ≃ₜ Y` with `h x = y` precomposes its
-numbered monodromy with the induced isomorphism `π₁(X, x) ≃* π₁(Y, y)`
-(`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_pullback`), so on conjugacy
+Pulling a connected cover back along a homeomorphism $`h : X \simeq_{t} Y` with $`h(x) = y`
+precomposes its numbered monodromy with the induced isomorphism
+$`\pi_1(X, x) \simeq_{*} \pi_1(Y, y)`
+({name}`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_pullback`), so on conjugacy
 classes the monodromy class of the pullback is the pullback of the monodromy class
-(`TauCeti.ConnectedCoverClass.monodromyClass_pullback`).
+({forward}`TauCeti.ConnectedCoverClass.monodromyClass_pullback`).
 
-For a self-homeomorphism `f` and a path `γ` from the basepoint `y` to `f y`, pulling back along
-`f` while keeping the basepoint `y` combines this with the change of basepoint along `γ`
-(`TauCeti.ConnectedCoverClass.monodromyClass_basepointChange`): the monodromy class is pulled back
-along the automorphism `Homeomorph.homeomorphMulAutOfPath f γ` of `π₁(Y, y)`, which is the image
-loop read back along `γ` (`Homeomorph.homeomorphMulAutOfPath_apply`). This is the geometric side
-of the equivariance of monodromy for mapping classes.
+For a self-homeomorphism $`f` and a path $`\gamma` from the basepoint $`y` to $`f(y)`, pulling back
+along $`f` while keeping the basepoint $`y` combines this with the change of basepoint along
+$`\gamma` ({name}`TauCeti.ConnectedCoverClass.monodromyClass_basepointChange`): the monodromy class
+is pulled back along the automorphism {name}`Homeomorph.homeomorphMulAutOfPath` of $`\pi_1(Y, y)`
+determined by $`f` and $`\gamma`, which sends a loop to its image loop read back along $`\gamma`
+({name}`Homeomorph.homeomorphMulAutOfPath_apply`).
+This is the geometric side of the equivariance of monodromy for mapping classes.
 
 ## Main declarations
 
-* `TauCeti.ConnectedCoverClass.monodromyClass_pullback`: the monodromy class of a pullback.
-* `TauCeti.ConnectedCoverClass.monodromyClass_pullbackSelf`: the monodromy class of the pullback
-  along a self-homeomorphism, at the original basepoint.
+* {forward}`TauCeti.ConnectedCoverClass.monodromyClass_pullback`: the monodromy class of a pullback.
+* {forward}`TauCeti.ConnectedCoverClass.monodromyClass_pullbackSelf`: the monodromy class of the
+  pullback along a self-homeomorphism, at the original basepoint.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (change of base for
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (change of base for
   covering spaces and the action of the fundamental group on a fibre).
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press, 2012,
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press, 2012,
   §8.1 (the action of a homeomorphism on the fundamental group, read along a path).
 -/
 
@@ -49,8 +54,8 @@ variable {X Y : TopCat.{u}} (h : X ≃ₜ Y) {x : X} {y : Y} (hx : h x = y) {n :
 
 namespace ConnectedCoverClass
 
-/-- **The monodromy class of a pullback is the pullback of the monodromy class** along the
-isomorphism `π₁(X, x) ≃* π₁(Y, y)` induced by `h`. -/
+/-- *The monodromy class of a pullback is the pullback of the monodromy class* along the
+isomorphism $`\pi_1(X, x) \simeq_{*} \pi_1(Y, y)` induced by {lean}`h`. -/
 @[simp]
 theorem monodromyClass_pullback (C : ConnectedCoverClass y n) :
     (C.pullback h hx).monodromyClass =
@@ -62,10 +67,11 @@ theorem monodromyClass_pullback (C : ConnectedCoverClass y n) :
     ConnectedFiberNumberedCover.monodromyRepresentation_pullback,
     MonoidHom.ConjugacyClass.pullback_conjugacyClass]
 
-/-- **Monodromy class of the pullback along a self-homeomorphism.** Pulling a cover back along `f`
-while keeping the basepoint `y` pulls its monodromy class back along the automorphism of
-`π₁(Y, y)` induced by `f` and read back along any path `γ` from `y` to `f y`; the
-connected-component membership needed to keep the basepoint is supplied by `γ`. -/
+/-- *Monodromy class of the pullback along a self-homeomorphism.* Pulling a cover back along
+{lean}`f` while keeping the basepoint {lean}`y` pulls its monodromy class back along the
+automorphism of $`\pi_1(Y, y)` induced by {lean}`f` and read back along any path {lean}`γ` from
+{lean}`y` to {lean}`f y`; the connected-component membership needed to keep the basepoint is
+supplied by {lean}`γ`. -/
 theorem monodromyClass_pullbackSelf {Y : Type u} [TopologicalSpace Y] {y : Y}
     (C : ConnectedCoverClass (X := TopCat.of Y) y n) (f : Y ≃ₜ Y) (γ : Path y (f y)) :
     (C.pullbackSelf f

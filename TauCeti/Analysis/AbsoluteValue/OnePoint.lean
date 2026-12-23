@@ -13,6 +13,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Local approximation to a point at infinity
 
@@ -20,13 +22,13 @@ For a real-valued absolute value, the local factor in Roth's inequality measures
 to a finite target by the truncated distance and closeness to infinity by the reciprocal
 of the local height. We allow values in any linearly ordered field.
 
-The change of variable `x ↦ (x - c)⁻¹` sends infinity to zero. If the target differs from
+The change of variable $`x \mapsto (x - c)^{-1}` sends infinity to zero. If the target differs from
 the pole, the new truncated distance is bounded by a fixed multiple of the original factor.
 This allows one to use a single change of variable for finitely many targets.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, §6.2, (6.2.5).
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, §6.2, (6.2.5).
 -/
 
 public section
@@ -42,7 +44,7 @@ section Ring
 variable [Ring R] (w : AbsoluteValue R S)
 
 /-- The local approximation factor at a target on the projective line. At infinity the
-reciprocal is taken after the maximum, giving factor `1` even at `x = 0`. -/
+reciprocal is taken after the maximum, giving factor $`1` even at $`x = 0`. -/
 def onePointApprox (x : R) (t : OnePoint R) : S :=
   t.elim (max 1 (w x))⁻¹ fun a ↦ min 1 (w (x - a))
 
@@ -86,7 +88,7 @@ end Ring
 variable [DivisionRing R] [IsStrictOrderedRing S] (w : AbsoluteValue R S)
 
 /-- Inverting both arguments increases the truncated distance by at most a factor
-depending on the nonzero target. The bound also holds at `x = 0` with total inversion. -/
+depending on the nonzero target. The bound also holds at $`x = 0` with total inversion. -/
 theorem min_one_apply_inv_sub_inv_le (x : R) {y : R} (hy : y ≠ 0) :
     min 1 (w (x⁻¹ - y⁻¹)) ≤ max 1 ((1 + w y) / w y ^ 2) * min 1 (w (x - y)) := by
   have hd := w.pos hy
@@ -118,7 +120,7 @@ theorem min_one_apply_inv_sub_inv_le (x : R) {y : R} (hy : y ≠ 0) :
     _ = _ := by ring
 
 /-- The local distortion bound for translation followed by inversion. A finite target
-`a` becomes `(a - c)⁻¹`, and infinity becomes zero. The constant is uniform in `x`. -/
+$`a` becomes $`(a - c)^{-1}`, and infinity becomes zero. The constant is uniform in $`x`. -/
 theorem exists_pos_forall_min_one_apply_sub_le_onePointApprox {t : OnePoint R} {c : R}
     (hc : (c : OnePoint R) ≠ t) :
     ∃ C : S, 0 < C ∧ ∀ x : R,

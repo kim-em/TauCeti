@@ -17,54 +17,58 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evertse's lemma for a field with simultaneous approximation
 
-Let `K` be a field, `V` a `K`-vector space with linearly independent vectors
-`x 0, …, x (m - 1)`, and let `T` be a set of absolute values on `K`. At each `v ∈ T` let `m`
-linear forms `L v k` separate the points of `V`, let weights `ν v k > 0` and a nondecreasing
-sequence `μ v 0 ≤ … ≤ μ v (m - 1)` bound the values `v (L v k (x j)) ≤ ν v k * μ v j`.
-**Evertse's lemma** replaces `x` by vectors
+Let $`K` be a field, $`V` a $`K`-vector space with linearly independent vectors
+$`x 0, \ldots, x (m - 1)`, and let $`T` be a set of absolute values on $`K`. At each $`v \in T` let
+$`m` linear forms $`L(v, k)` separate the points of $`V`, let weights $`\nu v k > 0` and a
+nondecreasing sequence $`\mu v 0 \le \ldots \le \mu v (m - 1)` bound the values
+$`v(L(v, k, x(j))) \le \nu(v, k) \cdot \mu(v, j)`. *Evertse's lemma* replaces $`x` by vectors
 
-`y j = x j + ∑ l < j, ξ j l • x l`
+$`y(j) = x(j) + \sum_{l < j} \xi(j, l) \cdot x(l)`
 
-with coefficients `ξ j l` in a subset `R ⊆ K` and reorders the forms at each place by a
-permutation `π v`, so that every value is bounded by the **smaller** of the two relevant
+with coefficients $`\xi j l` in a subset $`R \subseteq K` and reorders the forms at each place by a
+permutation $`\pi v`, so that every value is bounded by the *smaller* of the two relevant
 sequence terms:
 
-`v (L v (π v i) (y j)) ≤ C * ν v (π v i) * min (μ v i) (μ v j)`.
+$`v(L(v, \pi(v, i), y(j))) \le C \cdot \nu(v, \pi(v, i)) \cdot \min(\mu(v, i), \mu(v, j))`.
 
-The only arithmetic input is that `R` approximates every family of targets at the places of `T`
-simultaneously: for every `γ` some `ξ ∈ R` has `v (ξ + γ v) ≤ A v` for all `v ∈ T`
-(`AbsoluteValue.exists_evertse_of_approx`). The constant is `C = 2 ^ (2 m + 1) * max 1 (A v)` at
-every place, and `C = 1` at a nonarchimedean place where `A v ≤ 1`.
+The only arithmetic input is that $`R` approximates every family of targets at the places of $`T`
+simultaneously: for every $`\gamma` some $`\xi \in R` has $`v(\xi + \gamma(v)) \le A(v)` for all
+$`v \in T` ({forward}`AbsoluteValue.exists_evertse_of_approx`). The constant is
+$`C = 2^{2 m + 1} \cdot \max(1, A(v))` at every place, and $`C = 1` at a nonarchimedean place where
+$`A v \le 1`.
 
-Over a number field, with `R` the elements integral outside a finite set of finite places, this
+Over a number field, with $`R` the elements integral outside a finite set of finite places, this
 is the form of Evertse's lemma that replaces Mahler's theorem on compound bodies and Davenport's
 lemma in the proof of Schmidt's Subspace Theorem: it turns a family of vectors realizing the
 successive minima of a parallelepiped into one whose exterior products are controlled.
 
 The proof has two steps.
-* At one place the vectors are made exactly triangular: column elimination with partial
-  pivoting, where the pivot row for `x j` maximizes `v (L v r (·)) / ν v r`, produces
-  `z j ∈ x j + span (x l, l < j)` with `L v (π i) (z j) = 0` for `i < j`, at the cost of a
-  factor `2` per elimination step, or `1` when `v` is nonarchimedean.
-* These local triangular families are glued by approximation: the coefficients `ξ j l` are
-  chosen from `l = j - 1` down to `0`, each one approximating at every place at once the
-  coordinate of the remaining error on `z l`, so that `y j - z j` is a combination of the
-  `z l`, `l < j`, with coefficients of size at most `A v` at `v`.
+* At one place the vectors are made exactly triangular: column elimination with partial pivoting,
+  where the pivot row for $`x(j)` maximizes $`v (L v r (\cdot)) / \nu v r`, produces
+  $`z(j) \in x(j) + \operatorname{span}(x(l), l < j)` with $`L(v, \pi(i), z(j)) = 0` for $`i < j`,
+  at the cost of a factor $`2` per elimination step, or $`1` when $`v` is nonarchimedean.
+* These local triangular families are glued by approximation: the coefficients $`\xi j l` are
+  chosen from $`l = j - 1` down to $`0`, each one approximating at every place at once the
+  coordinate of the remaining error on $`z(l)`, so that $`y(j) - z(j)` is a combination of the
+  $`z(l)`, $`l < j`, with coefficients of size at most $`A(v)` at $`v`.
 
 ## Main results
 
-* `AbsoluteValue.exists_evertse_of_approx`: Evertse's lemma for any field and any set of
-  absolute values admitting simultaneous approximation by a subset `R`.
+* {forward}`AbsoluteValue.exists_evertse_of_approx`: Evertse's lemma for any field and any set of
+  absolute values admitting simultaneous approximation by a subset $`R`.
 
 ## References
 
-* J.-H. Evertse, *An improvement of the quantitative Subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative Subspace theorem_, Compositio Math. 101
   (1996), 225–311.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   Lemma 7.5.29.
 -/
 
@@ -76,15 +80,16 @@ namespace AbsoluteValue
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- `Set.Iio j` in `Fin n`, as a condition on values. -/
+/-- {lean}`Set.Iio j` in {lean}`Fin n`, as a condition on values. -/
 private theorem Iio_eq_setOf_val_lt {n : ℕ} (j : Fin n) :
     Set.Iio j = {l : Fin n | l.val < j.val} :=
   Set.ext fun _ ↦ Fin.lt_def
 
-/-- **Elimination with partial pivoting at one place.** If the forms `L r` separate the points of
-`V` and `x 0, …, x (n - 1)` are independent in the triangular sense, then there are vectors
-`z j ∈ x j + span (x l, l < j)` and rows `π j` with `L (π i) (z j) = 0` for `i < j` and
-`L (π j) (z j) ≠ 0`, whose values grow by at most `c ^ n` over those of the `x j`. -/
+/-- *Elimination with partial pivoting at one place.* If the forms $`L(r)` separate the points of
+{lean}`V` and $`x 0, \ldots, x (n - 1)` are independent in the triangular sense, then there are
+vectors $`z(j) \in x(j) + \operatorname{span}(x(l), l < j)` and rows $`\pi j` with
+$`L(\pi(i), z(j)) = 0` for $`i < j` and $`L(\pi(j), z(j)) \ne 0`, whose values grow by at most
+$`c^n` over those of the $`x(j)`. -/
 private theorem exists_triangular {ρ : Type*} [Finite ρ] (v : AbsoluteValue K ℝ) {c : ℝ}
     (hc : 1 ≤ c) (hv : ∀ a b, v (a + b) ≤ c * max (v a) (v b)) (L : ρ → Module.Dual K V)
     (hL : ∀ z, (∀ r, L r z = 0) → z = 0) {ν : ρ → ℝ} (hν : ∀ r, 0 < ν r) :
@@ -151,10 +156,11 @@ private theorem exists_triangular {ρ : Type*} [Finite ρ] (v : AbsoluteValue K 
       calc v (L r (z' j)) ≤ c ^ n * (ν r * (c * M j.succ)) := hbd' j r
         _ = c ^ (n + 1) * (ν r * M j.succ) := by ring
 
-/-- **Gluing by simultaneous approximation.** Let `z v j ∈ x j + span (x l, l < j)` for every
-absolute value `v`. A target `w v` in the span of the `z v l` with `l < s` is matched, at all
-places of `T` at once, by a combination of the `x l`, `l < s`, with coefficients in `R`, up to a
-combination of the `z v l`, `l < s`, with coefficients of size at most `A v`. -/
+/-- *Gluing by simultaneous approximation.* Let
+$`z(v, j) \in x(j) + \operatorname{span}(x(l), l < j)` for every absolute value $`v`. A target
+$`w(v)` in the span of the $`z(v, l)` with $`l < s` is matched, at all places of {lean}`T` at once,
+by a combination of the $`x(l)`, $`l < s`, with coefficients in {lean}`R`, up to a combination of
+the $`z(v, l)`, $`l < s`, with coefficients of size at most $`A(v)`. -/
 private theorem exists_sum_smul_sub_eq {T : Set (AbsoluteValue K ℝ)} {R : Set K}
     {A : AbsoluteValue K ℝ → ℝ} (happrox : ∀ γ : AbsoluteValue K ℝ → K, ∃ ξ ∈ R, ∀ v ∈ T,
       v (ξ + γ v) ≤ A v) {n : ℕ} {x : Fin n → V} {z : AbsoluteValue K ℝ → Fin n → V}
@@ -216,10 +222,11 @@ private theorem exists_sum_smul_sub_eq {T : Set (AbsoluteValue K ℝ)} {R : Set 
     simp only [sub_smul, smul_sub]
     abel
 
-/-- **The bound at one place.** Let `z` be triangular at `v` in the rows `π`, with values bounded
-by `c ^ m * (ν r * μ j)` for a nondecreasing `μ`. Then `z j` corrected by a combination of the
-earlier `z l` with coefficients of size at most `a` takes values at most
-`c ^ (2 m + 1) * max 1 a * (ν (π i) * min (μ i) (μ j))` in the row `π i`. -/
+/-- *The bound at one place.* Let {lean}`z` be triangular at {lean}`v` in the rows {lean}`π`, with
+values bounded by $`c^m \cdot (\nu(r) \cdot \mu(j))` for a nondecreasing {lean}`μ`. Then {lean}`z j`
+corrected by a combination of the earlier $`z(l)` with coefficients of size at most {lean}`a` takes
+values at most $`c^{2 m + 1} \cdot \max(1, a) \cdot (\nu(\pi(i)) \cdot \min(\mu(i), \mu(j)))` in the
+row {lean}`π i`. -/
 private theorem apply_add_sum_le {m : ℕ} {v : AbsoluteValue K ℝ} {c : ℝ} (hc : 1 ≤ c)
     (hv : ∀ a b, v (a + b) ≤ c * max (v a) (v b)) {L : Fin m → Module.Dual K V}
     {π : Fin m → Fin m} {z : Fin m → V} (h₀ : ∀ i j, i < j → L (π i) (z j) = 0)
@@ -266,15 +273,16 @@ private theorem apply_add_sum_le {m : ℕ} {v : AbsoluteValue K ℝ} {c : ℝ} (
         rw [hB]
         ring
 
-/-- **Evertse's lemma** (Evertse; Bombieri–Gubler, Lemma 7.5.29), for a field `K` with a set `T`
-of absolute values at which a subset `R` approximates every family of targets simultaneously,
-`v (ξ + γ v) ≤ A v`. Let `x 0, …, x (m - 1)` be linearly independent in `V`, and at each `v ∈ T`
-let the forms `L v k` separate the points of `V`, with weights `ν v k > 0` and a nondecreasing
-`μ v` bounding `v (L v k (x j)) ≤ ν v k * μ v j`. Then there are coefficients `ξ j l ∈ R` and
-permutations `π v` such that `y j = x j + ∑ l < j, ξ j l • x l` satisfies
-`v (L v (π v i) (y j)) ≤ 2 ^ (2 m + 1) * max 1 (A v) * (ν v (π v i) * min (μ v i) (μ v j))`
-at every `v ∈ T`, and the same bound without the constant at every nonarchimedean `v ∈ T` with
-`A v ≤ 1`. -/
+/-- *Evertse's lemma* (Evertse; Bombieri–Gubler, Lemma 7.5.29), for a field {lean}`K` with a set
+{lean}`T` of absolute values at which a subset {lean}`R` approximates every family of targets
+simultaneously, $`v(\xi + \gamma(v)) \le A(v)`. Let $`x 0, \ldots, x (m - 1)` be linearly
+independent in {lean}`V`, and at each $`v \in T` let the forms $`L(v, k)` separate the points of
+{lean}`V`, with weights $`\nu v k > 0` and a nondecreasing $`\mu v` bounding
+$`v(L(v, k, x(j))) \le \nu(v, k) \cdot \mu(v, j)`. Then there are coefficients $`\xi j l \in R` and
+permutations $`\pi v` such that $`y(j) = x(j) + \sum_{l < j} \xi(j, l) \cdot x(l)` satisfies
+$`v(L(v, \pi(v, i), y(j))) \le 2^{2 m + 1} \cdot \max(1, A(v)) \cdot (\nu(v, \pi(v, i)) \cdot \min(\mu(v, i), \mu(v, j)))`
+at every $`v \in T`, and the same bound without the constant at every nonarchimedean $`v \in T` with
+$`A v \le 1`. -/
 theorem exists_evertse_of_approx {m : ℕ} {T : Set (AbsoluteValue K ℝ)} {R : Set K}
     {A : AbsoluteValue K ℝ → ℝ}
     (happrox : ∀ γ : AbsoluteValue K ℝ → K, ∃ ξ ∈ R, ∀ v ∈ T, v (ξ + γ v) ≤ A v)

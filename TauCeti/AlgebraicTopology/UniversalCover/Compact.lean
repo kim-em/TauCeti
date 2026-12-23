@@ -7,11 +7,14 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Action
 public import TauCeti.Topology.Covering.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact universal covers and finite fundamental groups
 
-The basepoint-fibre equivalence from `TauCeti.AlgebraicTopology.UniversalCover.Basic`
+The basepoint-fibre equivalence from {module}`TauCeti.AlgebraicTopology.UniversalCover.Basic`
 identifies the fibre with the fundamental group. This file uses it to relate compactness of
 the universal cover to finiteness of the fundamental group.
 
@@ -26,19 +29,19 @@ its covering projection has finite fibres and is therefore proper.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.finite_fundamentalGroup_of_compactSpace`: compactness upstairs
+* {forward}`TauCeti.UniversalCover.finite_fundamentalGroup_of_compactSpace`: compactness upstairs
   implies finiteness of the fundamental group.
-* `TauCeti.UniversalCover.compactSpace_iff`: over a path-connected base with closed points,
+* {forward}`TauCeti.UniversalCover.compactSpace_iff`: over a path-connected base with closed points,
   the universal cover is compact exactly when the base is compact and its fundamental group
   is finite.
-* `TauCeti.UniversalCover.noncompactSpace_of_pathConnectedSpace`: the universal cover of a
+* {forward}`TauCeti.UniversalCover.noncompactSpace_of_pathConnectedSpace`: the universal cover of a
   path-connected noncompact space is noncompact.
-* `TauCeti.UniversalCover.instNoncompactSpace`: the universal cover of a locally path-connected
-  preconnected noncompact space is noncompact.
+* {forward}`TauCeti.UniversalCover.instNoncompactSpace`: the universal cover of a locally
+  path-connected preconnected noncompact space is noncompact.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11
   (the universal-cover argument in the Bonnet–Myers theorem).
 
 The native based-path cover and its fundamental-group action are adapted from Kim Morrison's
@@ -63,7 +66,7 @@ theorem noncompactSpace_of_pathConnectedSpace [PathConnectedSpace X] [Noncompact
     ((proj_surjective (x₀ := x₀)).compactSpace (continuous_proj x₀))
 
 /-- The universal cover of a locally path-connected preconnected noncompact space is noncompact.
-This is the instance form of `noncompactSpace_of_pathConnectedSpace`, using that a locally
+This is the instance form of {name}`noncompactSpace_of_pathConnectedSpace`, using that a locally
 path-connected preconnected space is path-connected. -/
 instance instNoncompactSpace [LocallyPathConnectedSpace X] [PreconnectedSpace X]
     [NoncompactSpace X] : NoncompactSpace (UniversalCover x₀) := by

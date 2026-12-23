@@ -7,39 +7,43 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Relative
 public import TauCeti.AlgebraicTopology.Singular.Transfer.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transfer of a finite covering on relative singular chains
 
-Let `p : E ⟶ B` be a covering map whose fibres are finite, and let `A ⊆ B`. The transfer
-`C(B; R) ⟶ C(E; R)` sends a singular simplex of `B` to the sum of its lifts
-(`IsCoveringMap.singularTransfer`). The lifts of a simplex lying in `A` lie in `p⁻¹ A`, so the
-transfer carries the chains of `A` into those of `p⁻¹ A` and descends to the **relative transfer**
+Let $`p : E \longrightarrow B` be a covering map whose fibres are finite, and let $`A \subseteq B`.
+The transfer $`C(B; R) \longrightarrow C(E; R)` sends a singular simplex of $`B` to the sum of its
+lifts ({name}`IsCoveringMap.singularTransfer`). The lifts of a simplex lying in $`A` lie in
+$`p^{-1} A`, so the transfer carries the chains of $`A` into those of $`p^{-1} A` and descends to
+the *relative transfer*
 
-`C(B, A; R) ⟶ C(E, p⁻¹ A; R)`
+$`C(B, A; R) \longrightarrow C(E, p^{-1} A; R)`
 
-on relative singular chains (`IsCoveringMap.singularPairTransfer`), characterized by its
+on relative singular chains ({forward}`IsCoveringMap.singularPairTransfer`), characterized by its
 composite with the quotient map from absolute chains
-(`IsCoveringMap.singularChainComplexπ_comp_singularPairTransfer`). The formulas of the absolute
-transfer descend with it:
+({forward}`IsCoveringMap.singularChainComplexπ_comp_singularPairTransfer`). The formulas of the
+absolute transfer descend with it:
 
-* a bijective self-map `f` of `E` over `B`, such as a deck transformation, permutes the lifts of
-  each simplex, so `f_* ∘ transfer = transfer` on relative chains
-  (`IsCoveringMap.singularPairTransfer_comp_singularChainComplexMap_of_comp_eq`);
-* when every fibre has `d` points, `p_* ∘ transfer = d • id` on relative chains
-  (`IsCoveringMap.singularPairTransfer_comp_singularChainComplexMap`);
-* for the quotient covering of a free action of a finite group `G`,
-  `transfer ∘ p_* = ∑_{g ∈ G} g_*` on relative chains
-  (`IsQuotientCoveringMap.singularChainComplexMap_comp_singularPairTransfer`).
+* a bijective self-map $`f` of $`E` over $`B`, such as a deck transformation, permutes the lifts of
+  each simplex, so $`f_* \circ \operatorname{transfer} = \operatorname{transfer}` on relative chains
+  ({forward}`IsCoveringMap.singularPairTransfer_comp_singularChainComplexMap_of_comp_eq`);
+* when every fibre has $`d` points, $`p_* \circ \operatorname{transfer} = d \cdot \operatorname{id}`
+  on relative chains ({forward}`IsCoveringMap.singularPairTransfer_comp_singularChainComplexMap`);
+* for the quotient covering of a free action of a finite group $`G`,
+  $`\operatorname{transfer} \circ p_* = \sum_{g \in G} g_*` on relative chains
+  ({forward}`IsQuotientCoveringMap.singularChainComplexMap_comp_singularPairTransfer`).
 
 The first two also hold on relative singular homology. Together these are the relative form of the
 identities from which the homology of the base of a finite quotient covering is the object of
-invariants of the homology of the total space when `|G|` is invertible in the coefficients
-(`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`).
+invariants of the homology of the total space when $`|G|` is invertible in the coefficients
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Invariants")}`IsQuotientCoveringMap.isLimitHomologyMapConePairTransferCone`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.G, for the transfer of a finite covering and Proposition 3G.1.
 -/
 
@@ -56,10 +60,10 @@ namespace IsCoveringMap
 variable {E B : TopCat.{w}} {p : E ⟶ B} (hp : IsCoveringMap p) (hfin : ∀ b, Finite ↥(p ⁻¹' {b}))
   (A : Set B) {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C)
 
-/-- The transfer carries the singular chains of a space `X` mapping to `B` into those of a subspace
-`Y` of `E` containing every point over the image of `X`: if a chain map `φ` out of the chains of
-`E` vanishes on the chains of `Y`, then the transfer followed by `φ` vanishes on the chains of
-`X`. -/
+/-- The transfer carries the singular chains of a space {lean}`X` mapping to {lean}`B` into those of
+a subspace {lean}`Y` of {lean}`E` containing every point over the image of {lean}`X`: if a chain map
+{lean}`φ` out of the chains of {lean}`E` vanishes on the chains of {lean}`Y`, then the transfer
+followed by {lean}`φ` vanishes on the chains of {lean}`X`. -/
 private theorem chainComplexMap_comp_singularTransfer_comp_eq_zero {X Y : TopCat.{w}} (i : X ⟶ B)
     {j : Y ⟶ E} (hj : Topology.IsInducing j) (hij : ∀ e, p e ∈ Set.range i → e ∈ Set.range j)
     {K : ChainComplex C ℕ} {φ : (TopCat.toSSet.obj E).chainComplex R ⟶ K}
@@ -79,9 +83,10 @@ private theorem chainComplexMap_comp_singularTransfer_comp_eq_zero {X Y : TopCat
   rw [← SSet.ι_chainComplexMap_f_assoc, ← HomologicalComplex.comp_f, hφ,
     HomologicalComplex.zero_f, comp_zero]
 
-/-- **The relative transfer** `C(B, A; R) ⟶ C(E, p⁻¹ A; R)` of a covering map `p : E ⟶ B` with
-finite fibres and a subset `A ⊆ B`: the chain map on relative singular chains induced by the
-transfer, which sends a singular simplex of `B` to the sum of its lifts to `E`. -/
+/-- *The relative transfer* $`C(B, A; R) \longrightarrow C(E, p^{-1} A; R)` of a covering map
+$`p : E \longrightarrow B` with finite fibres and a subset $`A \subseteq B`: the chain map on
+relative singular chains induced by the transfer, which sends a singular simplex of {lean}`B` to the
+sum of its lifts to {lean}`E`. -/
 def singularPairTransfer :
     (TopPair.ofSubset A).singularChainComplex R ⟶
       (TopPair.ofSubset (p ⁻¹' A)).singularChainComplex R :=
@@ -92,16 +97,16 @@ def singularPairTransfer :
       (fun e ⟨y, hy⟩ ↦ ⟨⟨e, by rw [Set.mem_preimage, ← hy]; exact y.property⟩, rfl⟩)
       (TopPair.chainComplexMap_comp_singularChainComplexπ _ R)).trans zero_comp.symm)
 
-/-- The relative transfer is induced by the transfer: on the image of an absolute chain of `B`,
-it is the image of the transfer of that chain. -/
+/-- The relative transfer is induced by the transfer: on the image of an absolute chain of
+{lean}`B`, it is the image of the transfer of that chain. -/
 @[simp]
 theorem singularChainComplexπ_comp_singularPairTransfer :
     (TopPair.ofSubset A).singularChainComplexπ R ≫ hp.singularPairTransfer hfin A R =
       hp.singularTransfer hfin R ≫ (TopPair.ofSubset (p ⁻¹' A)).singularChainComplexπ R :=
   Cofork.IsColimit.π_desc' (TopPair.isColimitCokernelCoforkSingularChainComplex _ R) _ _
 
-/-- `singularChainComplexπ_comp_singularPairTransfer` followed by a further map `h` out of the
-relative chains of `p⁻¹ A`. -/
+/-- {name}`singularChainComplexπ_comp_singularPairTransfer` followed by a further map {lean}`h` out
+of the relative chains of $`p^{-1} A`. -/
 -- Stated by hand rather than by `reassoc`: the domain of `singularChainComplexπ` agrees with the
 -- codomain of the transfer only up to unfolding `TopPair.toSSetPair`, so `reassoc` cannot
 -- reassociate the right-hand side. Elaborating `singularChainComplexπ R ≫ h` on its own keeps its
@@ -115,8 +120,9 @@ theorem singularChainComplexπ_comp_singularPairTransfer_assoc {K : ChainComplex
     ((eq_whisker (singularChainComplexπ_comp_singularPairTransfer hp hfin A R) h).trans
       (Category.assoc _ _ _))
 
-/-- **The relative transfer is invariant under deck transformations**: `f_* ∘ transfer = transfer`
-on relative singular chains for every bijective self-map `f` of `E` over `B`. -/
+/-- *The relative transfer is invariant under deck transformations*:
+$`f_* \circ \operatorname{transfer} = \operatorname{transfer}` on relative singular chains for every
+bijective self-map {lean}`f` of {lean}`E` over {lean}`B`. -/
 theorem singularPairTransfer_comp_singularChainComplexMap_of_comp_eq {f : E ⟶ E}
     (hf : Function.Bijective f) (hfp : f ≫ p = p) :
     hp.singularPairTransfer hfin A R ≫ TopPair.singularChainComplexMap
@@ -129,8 +135,8 @@ theorem singularPairTransfer_comp_singularChainComplexMap_of_comp_eq {f : E ⟶ 
   -- The two forms of the chains of `E` meet here, so the last step is closed by `exact`.
   exact (reassoc_of% singularTransfer_comp_chainComplexMap_of_comp_eq hp hfin R hf hfp) _
 
-/-- **The relative transfer formula** `p_* ∘ transfer = d • id` on relative singular chains, for a
-covering map whose fibres all have `d` points. -/
+/-- *The relative transfer formula* $`p_* \circ \operatorname{transfer} = d \cdot \operatorname{id}`
+on relative singular chains, for a covering map whose fibres all have {lean}`d` points. -/
 theorem singularPairTransfer_comp_singularChainComplexMap {d : ℕ}
     (hd : ∀ b, Nat.card (p ⁻¹' {b}) = d) :
     hp.singularPairTransfer hfin A R ≫
@@ -146,8 +152,9 @@ theorem singularPairTransfer_comp_singularChainComplexMap {d : ℕ}
 
 variable [CategoryWithHomology C] (n : ℕ)
 
-/-- **The relative transfer is invariant under deck transformations**: `f_* ∘ transfer = transfer`
-on relative singular homology for every bijective self-map `f` of `E` over `B`. -/
+/-- *The relative transfer is invariant under deck transformations*:
+$`f_* \circ \operatorname{transfer} = \operatorname{transfer}` on relative singular homology for
+every bijective self-map {lean}`f` of {lean}`E` over {lean}`B`. -/
 theorem homologyMap_singularPairTransfer_comp_singularHomologyMap_of_comp_eq {f : E ⟶ E}
     (hf : Function.Bijective f) (hfp : f ≫ p = p) :
     HomologicalComplex.homologyMap (hp.singularPairTransfer hfin A R) n ≫
@@ -158,8 +165,8 @@ theorem homologyMap_singularPairTransfer_comp_singularHomologyMap_of_comp_eq {f 
     (HomologicalComplex.homologyMap · n)
     (hp.singularPairTransfer_comp_singularChainComplexMap_of_comp_eq hfin A R hf hfp)
 
-/-- **The relative transfer formula** `p_* ∘ transfer = d • id` on relative singular homology, for a
-covering map whose fibres all have `d` points. -/
+/-- *The relative transfer formula* $`p_* \circ \operatorname{transfer} = d \cdot \operatorname{id}`
+on relative singular homology, for a covering map whose fibres all have {lean}`d` points. -/
 theorem homologyMap_singularPairTransfer_comp_singularHomologyMap {d : ℕ}
     (hd : ∀ b, Nat.card (p ⁻¹' {b}) = d) :
     HomologicalComplex.homologyMap (hp.singularPairTransfer hfin A R) n ≫
@@ -180,9 +187,9 @@ variable {E B : TopCat.{w}} {p : E ⟶ B} {G : Type*} [Group G] [MulAction G E]
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C] (R : C) [Fintype G]
 
-/-- **The deck-transformation formula** `transfer ∘ p_* = ∑_{g ∈ G} g_*` on relative singular
-chains, for the quotient covering map `p` of an action of a finite group `G` and a subset `A` of
-the base. -/
+/-- *The deck-transformation formula* $`\operatorname{transfer} \circ p_* = \sum_{g \in G} g_*` on
+relative singular chains, for the quotient covering map {lean}`p` of an action of a finite group
+{lean}`G` and a subset {lean}`A` of the base. -/
 theorem singularChainComplexMap_comp_singularPairTransfer :
     TopPair.singularChainComplexMap (TopPair.ofSubsetMap p (Set.mapsTo_preimage p A)) R ≫
         hG.isCoveringMap.singularPairTransfer hG.finite_fiber A R =

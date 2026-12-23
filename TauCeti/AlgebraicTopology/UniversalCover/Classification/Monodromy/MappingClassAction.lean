@@ -7,30 +7,35 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Pullback
 public import TauCeti.AlgebraicTopology.FundamentalGroup.RepresentationAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping classes acting on finite connected covers
 
-Postcomposition of a cover projection by a self-homeomorphism descends to the isotopy class
-of the homeomorphism, so `MappingClassGroupFull X` acts on classes of connected `n`-sheeted
-covers of `X`. Ambient mapping classes act through `toMappingClassGroupFull`, and mapping
-classes relative to a marked set `P` act on covers of the punctured complement `Pᶜ` through
-restriction to the complement.
+Postcomposition of a cover projection by a self-homeomorphism descends to the isotopy class of the
+homeomorphism, so {name}`TauCeti.MappingClassGroupFull` of $`X` acts on classes of connected
+$`n`-sheeted covers of $`X`. Ambient mapping classes act through
+{name (full := TauCeti.AmbientMappingClassGroup.toMappingClassGroupFull)}`toMappingClassGroupFull`,
+and mapping classes relative to a marked set $`P` act on covers of the punctured complement $`P^c`
+through restriction to the complement.
 
 In each case the monodromy class comparison intertwines the action on covers with the matching
-action on conjugacy classes of representations into `Equiv.Perm (Fin n)`. This is the
+action on conjugacy classes of representations into {forward_lean}`Equiv.Perm (Fin n)`. This is the
 mapping-class action on finite covers of punctured surfaces, read off from their monodromy.
 
 ## Main declarations
 
-* `TauCeti.ConnectedCoverClass.mappingClassAction`: the action of `MappingClassGroupFull X`
-  on cover classes, also available as a `MulAction` instance.
-* `TauCeti.ConnectedCoverClass.monodromyClass_mappingClassGroupFull_smul` and
-  `TauCeti.ConnectedCoverClass.monodromyClass_ambientMappingClassGroup_smul`: monodromy is
+* {forward}`TauCeti.ConnectedCoverClass.mappingClassAction`: the action of
+  {name}`TauCeti.MappingClassGroupFull` of $`X` on cover classes, also available as a
+  {name}`MulAction` instance.
+* {forward}`TauCeti.ConnectedCoverClass.monodromyClass_mappingClassGroupFull_smul` and
+  {forward}`TauCeti.ConnectedCoverClass.monodromyClass_ambientMappingClassGroup_smul`: monodromy is
   equivariant for ordinary and ambient mapping classes.
-* `TauCeti.ConnectedCoverClass.punctureMappingClassAction` and
-  `TauCeti.ConnectedCoverClass.monodromyClass_punctureMappingClassAction`: the action of marked
-  mapping classes on covers of the punctured complement, and its monodromy equivariance.
+* {forward}`TauCeti.ConnectedCoverClass.punctureMappingClassAction` and
+  {forward}`TauCeti.ConnectedCoverClass.monodromyClass_punctureMappingClassAction`: the action of
+  marked mapping classes on covers of the punctured complement, and its monodromy equivariance.
 -/
 
 public section

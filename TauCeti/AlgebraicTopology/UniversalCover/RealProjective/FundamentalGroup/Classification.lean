@@ -9,36 +9,40 @@ public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Fundamenta
 public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.FundamentalGroup.Line
 public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.FundamentalGroup.Zero
 public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental groups of real projective spaces in every dimension
 
 The fundamental group of real projective space has three dimension ranges:
 
-* `RP⁰` is a point, so its fundamental group has one element;
-* `RP¹` is a circle, so its fundamental group is infinite cyclic;
-* `RPⁿ` has a two-element fundamental group for `2 ≤ n`.
+* $`\mathrm{RP}^0` is a point, so its fundamental group has one element;
+* $`\mathrm{RP}^1` is a circle, so its fundamental group is infinite cyclic;
+* $`\mathrm{RP}^n` has a two-element fundamental group for $`2 \le n`.
 
 The three group isomorphisms are constructed in the imported dimension-specific modules:
-`TauCeti.RealProjectiveSpace.Zero.fundamentalGroupMulEquiv` in dimension zero,
-`TauCeti.RealProjectiveSpace.Line.fundamentalGroupMulEquiv` in dimension one, and
-`TauCeti.RealProjectiveSpace.fundamentalGroupMulEquiv` for `2 ≤ n`. This file records their
+{name}`TauCeti.RealProjectiveSpace.Zero.fundamentalGroupMulEquiv` in dimension zero,
+{name}`TauCeti.RealProjectiveSpace.Line.fundamentalGroupMulEquiv` in dimension one, and
+{name}`TauCeti.RealProjectiveSpace.fundamentalGroupMulEquiv` for $`2 \le n`. This file records their
 common cardinality consequence, and the nontriviality of the fundamental group in every positive
-dimension for the real projectivization `ℙ ℝ (Fin (n + 1) → ℝ)`, the manifold model of `RPⁿ`
-(through `TauCeti.RealProjectiveSpace.homeomorphProjectivization`). Recall that `Nat.card` is
-zero on an infinite type, so the value zero in dimension one expresses infinitude, not an empty
-fundamental group.
+dimension for the real projectivization $`\mathbb{P}_{\mathbb{R}}(\mathbb{R}^{n+1})`, the manifold
+model of $`\mathrm{RP}^n` (through {name}`TauCeti.RealProjectiveSpace.homeomorphProjectivization`).
+Recall that {name}`Nat.card` is zero on an infinite type, so the value zero in dimension one
+expresses infinitude, not an empty fundamental group.
 
 ## Main results
 
-* `TauCeti.RealProjectiveSpace.card_fundamentalGroup`: the cardinality trichotomy
-  `1, 0, 2` in dimensions `0, 1, ≥ 2`, respectively.
-* `TauCeti.RealProjectiveSpace.nontrivial_fundamentalGroup_projectivization`: for `n ≠ 0` the
-  fundamental group of `ℙ ℝ (Fin (n + 1) → ℝ)` is nontrivial at every basepoint.
+* {forward}`TauCeti.RealProjectiveSpace.card_fundamentalGroup`: the cardinality trichotomy
+  $`1, 0, 2` in dimensions $`0, 1, \ge 2`, respectively.
+* {forward}`TauCeti.RealProjectiveSpace.nontrivial_fundamentalGroup_projectivization`: for
+  $`n \ne 0` the fundamental group of $`\mathbb{P}_{\mathbb{R}}(\mathbb{R}^{n+1})` is nontrivial at
+  every basepoint.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.1 and Corollary 1.15.
+* A. Hatcher, _Algebraic Topology_, Section 1.1 and Corollary 1.15.
 -/
 
 public section
@@ -47,10 +51,10 @@ namespace TauCeti.RealProjectiveSpace
 
 noncomputable section
 
-/-- **The cardinality trichotomy for fundamental groups of real projective spaces.**
+/-- *The cardinality trichotomy for fundamental groups of real projective spaces.*
 
-The values are `1` in dimension zero, `0` in dimension one because that fundamental group is
-infinite, and `2` in every dimension at least two. -/
+The values are $`1` in dimension zero, $`0` in dimension one because that fundamental group is
+infinite, and $`2` in every dimension at least two. -/
 -- This is not a simp lemma: for symbolic `n`, its right-hand side is a stuck match on `n`.
 theorem card_fundamentalGroup (n : ℕ) (x : RealProjectiveSpace n) :
     Nat.card (FundamentalGroup (RealProjectiveSpace n) x) =
@@ -65,9 +69,10 @@ theorem card_fundamentalGroup (n : ℕ) (x : RealProjectiveSpace n) :
     · exact card_fundamentalGroup_of_two_le (n + 2) (by omega) x
 
 open scoped LinearAlgebra.Projectivization in
-/-- For `n ≠ 0`, the fundamental group of the real projectivization `ℙ ℝ (Fin (n + 1) → ℝ)`, which
-is homeomorphic to `RPⁿ` (`TauCeti.RealProjectiveSpace.homeomorphProjectivization`), is nontrivial
-at every basepoint: it is infinite cyclic for `n = 1` and of order two for `n ≥ 2`. -/
+/-- For $`n \ne 0`, the fundamental group of the real projectivization
+{lean}`ℙ ℝ (Fin (n + 1) → ℝ)`, which is homeomorphic to $`\mathrm{RP}^n`
+({name}`TauCeti.RealProjectiveSpace.homeomorphProjectivization`), is nontrivial at every basepoint:
+it is infinite cyclic for $`n = 1` and of order two for $`n \ge 2`. -/
 theorem nontrivial_fundamentalGroup_projectivization {n : ℕ} (hn : n ≠ 0)
     (x : ℙ ℝ (Fin (n + 1) → ℝ)) : Nontrivial (FundamentalGroup (ℙ ℝ (Fin (n + 1) → ℝ)) x) := by
   have : Nontrivial (FundamentalGroup (RealProjectiveSpace n)

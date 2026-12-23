@@ -7,35 +7,41 @@ module
 
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 public import TauCeti.AlgebraicTopology.UniversalCover.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of the universal cover by subgroups
 
-For a subgroup `H` of the fundamental group of `X`, this file defines the orbit quotient
-`UniversalCover x₀ / H`. It equips that quotient with its canonical map from the universal
-cover and proves that this map is a quotient covering map. The class of the constant path
+For a subgroup $`H` of the fundamental group of $`X`, this file defines the orbit quotient
+$`\operatorname{UniversalCover}(x_0) / H`. It equips that quotient with its canonical map from the
+universal cover and proves that this map is a quotient covering map. The class of the constant path
 supplies its distinguished point.
 
 This is the first construction step in the subgroup-to-cover direction of the classification of
-covering spaces. This file descends `UniversalCover.proj` to the quotient;
-`Classification.RecoveredSubgroup` identifies the subgroup recovered by that map, and
-`Classification.Existence` proves that the descended map is a covering map.
+covering spaces. This file descends
+{name (full := TauCeti.UniversalCover.proj)}`UniversalCover.proj` to the quotient;
+the RecoveredSubgroup file of the classification identifies the subgroup recovered by that map, and
+the Existence file of the classification proves that the descended map is a covering map.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.SubgroupQuotient`: the orbit quotient by a subgroup of the
+* {forward}`TauCeti.UniversalCover.SubgroupQuotient`: the orbit quotient by a subgroup of the
   fundamental group.
-* `TauCeti.UniversalCover.SubgroupQuotient.basepoint`: the class of the constant based path.
-* `TauCeti.UniversalCover.subgroupQuotientMap`: the quotient map.
-* `TauCeti.UniversalCover.isQuotientCoveringMap_subgroupQuotientMap`: the quotient map is a
+* {forward}`TauCeti.UniversalCover.SubgroupQuotient.basepoint`: the class of the constant based
+  path.
+* {forward}`TauCeti.UniversalCover.subgroupQuotientMap`: the quotient map.
+* {forward}`TauCeti.UniversalCover.isQuotientCoveringMap_subgroupQuotientMap`: the quotient map is a
   quotient covering map, and hence a covering map.
-* `TauCeti.UniversalCover.subgroupQuotientProj`: the endpoint projection descended to the
+* {forward}`TauCeti.UniversalCover.subgroupQuotientProj`: the endpoint projection descended to the
   subgroup quotient.
-* `TauCeti.UniversalCover.range_subgroupQuotientProj`: its range is the path component of `x₀`.
-* `TauCeti.UniversalCover.SubgroupQuotient.basepointFiber`: the distinguished point, bundled in
-  the fibre over the basepoint.
-* `TauCeti.UniversalCover.subgroupQuotientBotHomeomorph`: the quotient by the trivial subgroup is
-  the universal cover itself.
+* {forward}`TauCeti.UniversalCover.range_subgroupQuotientProj`: its range is the path component of
+  $`x_0`.
+* {forward}`TauCeti.UniversalCover.SubgroupQuotient.basepointFiber`: the distinguished point,
+  bundled in the fibre over the basepoint.
+* {forward}`TauCeti.UniversalCover.subgroupQuotientBotHomeomorph`: the quotient by the trivial
+  subgroup is the universal cover itself.
 
 ## References
 
@@ -73,7 +79,7 @@ theorem basepoint_eq_mk (H : Subgroup (FundamentalGroup X x₀)) :
 
 end SubgroupQuotient
 
-/-- The canonical map from the universal cover to its orbit quotient by `H`. -/
+/-- The canonical map from the universal cover to its orbit quotient by {lean}`H`. -/
 def subgroupQuotientMap (H : Subgroup (FundamentalGroup X x₀)) :
     UniversalCover x₀ → SubgroupQuotient x₀ H :=
   @Quotient.mk' _ (MulAction.orbitRel H (UniversalCover x₀))
@@ -85,7 +91,7 @@ theorem subgroupQuotientMap_apply (H : Subgroup (FundamentalGroup X x₀)) (e : 
   (rfl)
 
 /-- Two points have the same image in the subgroup quotient exactly when they lie in the same
-`H`-orbit. -/
+{lean}`H`-orbit. -/
 theorem subgroupQuotientMap_eq_iff (H : Subgroup (FundamentalGroup X x₀))
     {e₁ e₂ : UniversalCover x₀} :
     subgroupQuotientMap x₀ H e₁ = subgroupQuotientMap x₀ H e₂ ↔
@@ -117,7 +123,7 @@ def subgroupQuotientProj (H : Subgroup (FundamentalGroup X x₀)) :
     SubgroupQuotient x₀ H → X :=
   Quotient.lift proj fun _ _ h => proj_eq_of_orbitRel x₀ H h
 
-/-- The descended endpoint projection evaluates on an orbit representative as `proj`. -/
+/-- The descended endpoint projection evaluates on an orbit representative as {name}`proj`. -/
 @[simp]
 theorem subgroupQuotientProj_mk (H : Subgroup (FundamentalGroup X x₀)) (e : UniversalCover x₀) :
     subgroupQuotientProj x₀ H (Quotient.mk'' e) = proj e :=
@@ -129,8 +135,8 @@ theorem subgroupQuotientProj_comp_subgroupQuotientMap (H : Subgroup (Fundamental
   ext e
   exact subgroupQuotientProj_mk x₀ H e
 
-/-- The descended endpoint projection has range the path component of `x₀`, like
-`UniversalCover.proj`: its fibres over the other path components are empty. -/
+/-- The descended endpoint projection has range the path component of {lean}`x₀`, like
+{name}`UniversalCover.proj`: its fibres over the other path components are empty. -/
 @[simp]
 theorem range_subgroupQuotientProj (H : Subgroup (FundamentalGroup X x₀)) :
     Set.range (subgroupQuotientProj x₀ H) = pathComponent x₀ := by
@@ -152,7 +158,7 @@ def basepointFiber (H : Subgroup (FundamentalGroup X x₀)) :
     simpa only [Set.mem_preimage, Set.mem_singleton_iff] using
       subgroupQuotientProj_basepoint x₀ H⟩
 
-/-- The underlying quotient point of `basepointFiber` is the distinguished point. -/
+/-- The underlying quotient point of {name}`basepointFiber` is the distinguished point. -/
 @[simp]
 theorem basepointFiber_coe (H : Subgroup (FundamentalGroup X x₀)) :
     (basepointFiber x₀ H : SubgroupQuotient x₀ H) = basepoint x₀ H :=
@@ -199,9 +205,9 @@ theorem subgroupQuotientProj_bijective_of_eq_top [PathConnectedSpace X]
   subst hH
   exact ⟨subgroupQuotientProj_top_injective x₀, subgroupQuotientProj_surjective x₀ ⊤⟩
 
-/-- **The quotient of the universal cover by the trivial subgroup is the universal cover.** The
-underlying map is the quotient map `subgroupQuotientMap x₀ ⊥`, so the identification is one over
-`X`. -/
+/-- *The quotient of the universal cover by the trivial subgroup is the universal cover.* The
+underlying map is the quotient map {lean}`subgroupQuotientMap x₀ ⊥`, so the identification is one
+over {lean}`X`. -/
 def subgroupQuotientBotHomeomorph [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] :
     UniversalCover x₀ ≃ₜ SubgroupQuotient x₀ (⊥ : Subgroup (FundamentalGroup X x₀)) :=

@@ -15,96 +15,108 @@ import TauCeti.Analysis.Normed.Module.Connected
 import TauCeti.Topology.ClusterSet
 import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Topological branched covers of the sphere with branch values in `{0, 1, ∞}`
+# Topological branched covers of the sphere with branch values in $`\{0, 1, \infty\}`
 
-A *topological branched cover of degree `n`* (`TauCeti.TopBranchedCover n`) is a compact,
-connected, Hausdorff space `Z` with a continuous map `π : Z → OnePoint ℂ` that is a covering map
-of degree `n` over the thrice-punctured sphere, the
-complement of the three marked points `0`, `1` and `∞` (`TauCeti.ThricePuncturedSphere.marked`),
-and that is locally `w ↦ w ^ e`, in charts, at every point over a marked point. These are the
-objects that analytic Riemann existence for three-point covers classifies, by finite covers of
-the thrice-punctured sphere on the topological side and by Belyi maps on the analytic side.
+A _topological branched cover of degree $`n`_ ({forward_lean}`TauCeti.TopBranchedCover n`) is a
+compact, connected, Hausdorff space {forward (full := TauCeti.TopBranchedCover.Z)}`Z` with a
+continuous map $`\pi : Z \to \operatorname{OnePoint}(\mathbb{C})` that is a covering map of degree
+$`n` over the thrice-punctured sphere, the complement of the three marked points $`0`, $`1` and
+$`\infty` ({name}`TauCeti.ThricePuncturedSphere.marked`), and that is locally $`w \mapsto w^e`, in
+charts, at every point over a marked point. These are the objects that analytic Riemann existence
+for three-point covers classifies, by finite covers of the thrice-punctured sphere on the
+topological side and by Belyi maps on the analytic side.
 
-The local exponent is a topological invariant (`TauCeti.IsLocalPowerAt.unique`), so every point
-`z` has a well-defined *local degree* `TauCeti.TopBranchedCover.localDegree`, equal to `1` off the
-marked fibres. Every fibre of `π` is finite, and the local degrees over any point add up to the
-degree: `∑ e = n`. Thus the local degrees in each fibre form a partition of the covering degree,
-the *ramification partition* `TauCeti.TopBranchedCover.ramificationPartition`, recording how sheets
-coalesce over branch values. It is `1ⁿ` away from the marked points and is invariant under
-isomorphism.
+The local exponent is a topological invariant ({name}`TauCeti.IsLocalPowerAt.unique`), so every
+point $`z` has a well-defined _local degree_ {forward}`TauCeti.TopBranchedCover.localDegree`, equal
+to $`1` off the marked fibres. Every fibre of {forward (full := TauCeti.TopBranchedCover.π)}`π` is
+finite, and the local degrees over any point add up to the degree: $`\sum e = n`. Thus the local
+degrees in each fibre form a partition of the covering degree, the _ramification partition_
+{forward}`TauCeti.TopBranchedCover.ramificationPartition`, recording how sheets coalesce over branch
+values. It is $`1^n` away from the marked points and is invariant under isomorphism.
 
-Deleting the fibres over the three marked points leaves a connected cover of degree `n` of the
-thrice-punctured sphere (`TauCeti.TopBranchedCover.connectedCover`), compatibly with isomorphisms,
-so restriction descends to isomorphism classes. Conversely, a branched cover is determined by this
-unbranched part: every continuous map over the thrice-punctured sphere between unbranched parts
-extends uniquely to the total spaces (`TauCeti.TopBranchedCover.extend`), so every isomorphism of
-unbranched parts extends to a unique isomorphism of branched covers, and restriction is injective
-on isomorphism classes. This is the uniqueness of the compactification of a finite cover of the
-thrice-punctured sphere. The extension exists because at a point of a marked fibre the values
-of the map cluster in a connected subset of a finite fibre, hence at a single point.
-(In `TauCeti.AlgebraicTopology.ThricePuncturedSphere.TopBranchedCover.Deck`, this identifies
-the deck group of `π` with the deck group of the unbranched cover.)
+Deleting the fibres over the three marked points leaves a connected cover of degree $`n` of the
+thrice-punctured sphere ({forward}`TauCeti.TopBranchedCover.connectedCover`), compatibly with
+isomorphisms, so restriction descends to isomorphism classes. Conversely, a branched cover is
+determined by this unbranched part: every continuous map over the thrice-punctured sphere between
+unbranched parts extends uniquely to the total spaces ({forward}`TauCeti.TopBranchedCover.extend`),
+so every isomorphism of unbranched parts extends to a unique isomorphism of branched covers, and
+restriction is injective on isomorphism classes. This is the uniqueness of the compactification of a
+finite cover of the thrice-punctured sphere. The extension exists because at a point of a marked
+fibre the values of the map cluster in a connected subset of a finite fibre, hence at a single
+point. (In {module -checked}`TauCeti.AlgebraicTopology.ThricePuncturedSphere.TopBranchedCover.Deck`,
+this identifies the deck group of {forward (full := TauCeti.TopBranchedCover.π)}`π` with the deck
+group of the unbranched cover.)
 
 The data carries no atlas and no surjectivity or countability axiom. The local models at marked
 points and the covering map elsewhere already provide a chart around every point
-(`TauCeti.TopBranchedCover.exists_mem_source`), so `Z` is a compact topological surface, hence
-second countable (`TauCeti.TopBranchedCover.instSecondCountableTopology`); they also make `π`
-open, so `π` is surjective onto the connected sphere
-(`TauCeti.TopBranchedCover.surjective`), and properness of `π` is a consequence of compactness
-(`TauCeti.TopBranchedCover.isProperMap`).
+({forward}`TauCeti.TopBranchedCover.exists_mem_source`), so
+{forward (full := TauCeti.TopBranchedCover.Z)}`Z` is a compact topological surface, hence second
+countable ({forward}`TauCeti.TopBranchedCover.instSecondCountableTopology`); they also make
+{forward (full := TauCeti.TopBranchedCover.π)}`π` open, so
+{forward (full := TauCeti.TopBranchedCover.π)}`π` is surjective onto the connected sphere
+({forward}`TauCeti.TopBranchedCover.surjective`), and properness of
+{forward (full := TauCeti.TopBranchedCover.π)}`π` is a consequence of compactness
+({forward}`TauCeti.TopBranchedCover.isProperMap`).
 
 ## Main definitions
 
-* `TauCeti.TopBranchedCover n`: a topological branched cover of the sphere of degree `n` with
-  branch values in `{0, 1, ∞}`.
-* `TauCeti.TopBranchedCover.Iso`: isomorphisms, homeomorphisms commuting with the projections.
-* `TauCeti.TopBranchedCover.IsoClass n`: branched covers of degree `n` up to isomorphism.
-* `TauCeti.TopBranchedCover.localDegree`: the local degree at a point.
-* `TauCeti.TopBranchedCover.ramificationPartition`: the partition of the degree formed by the
-  local degrees over a point.
-* `TauCeti.TopBranchedCover.restrict`: the projection restricted to the complement of the marked
-  fibres, as a map to the thrice-punctured sphere.
-* `TauCeti.TopBranchedCover.connectedCover`: the connected finite cover of the
+* {forward_lean}`TauCeti.TopBranchedCover n`: a topological branched cover of the sphere of degree
+  $`n` with branch values in $`\{0, 1, \infty\}`.
+* {forward}`TauCeti.TopBranchedCover.Iso`: isomorphisms, homeomorphisms commuting with the
+  projections.
+* {forward_lean}`TauCeti.TopBranchedCover.IsoClass n`: branched covers of degree $`n` up to
+  isomorphism.
+* {forward}`TauCeti.TopBranchedCover.localDegree`: the local degree at a point.
+* {forward}`TauCeti.TopBranchedCover.ramificationPartition`: the partition of the degree formed by
+  the local degrees over a point.
+* {forward}`TauCeti.TopBranchedCover.restrict`: the projection restricted to the complement of the
+  marked fibres, as a map to the thrice-punctured sphere.
+* {forward}`TauCeti.TopBranchedCover.connectedCover`: the connected finite cover of the
   thrice-punctured sphere obtained by deleting the marked fibres.
-* `TauCeti.TopBranchedCover.IsoClass.restrict`: restriction on isomorphism classes, to
+* {forward}`TauCeti.TopBranchedCover.IsoClass.restrict`: restriction on isomorphism classes, to
   isomorphism classes of connected covers of the thrice-punctured sphere.
-* `TauCeti.TopBranchedCover.extend`: the extension of a continuous map over the
+* {forward}`TauCeti.TopBranchedCover.extend`: the extension of a continuous map over the
   thrice-punctured sphere between unbranched parts to the total spaces.
-* `TauCeti.TopBranchedCover.Iso.ofRestrict`: the extension of a homeomorphism over the
+* {forward}`TauCeti.TopBranchedCover.Iso.ofRestrict`: the extension of a homeomorphism over the
   thrice-punctured sphere between unbranched parts to an isomorphism of branched covers.
-* `TauCeti.TopBranchedCover.Iso.ofConnectedCoverIso`: the extension of an isomorphism of the
-  unbranched connected covers to an isomorphism of branched covers, inverse to
-  `TauCeti.TopBranchedCover.Iso.connectedCoverIso`.
-* `TauCeti.TopBranchedCover.sphere`: the sphere over itself, of degree `1`.
+* {forward}`TauCeti.TopBranchedCover.Iso.ofConnectedCoverIso`: the extension of an isomorphism of
+  the unbranched connected covers to an isomorphism of branched covers, inverse to
+  {forward}`TauCeti.TopBranchedCover.Iso.connectedCoverIso`.
+* {forward}`TauCeti.TopBranchedCover.sphere`: the sphere over itself, of degree $`1`.
 
 ## Main results
 
-* `TauCeti.TopBranchedCover.localDegree_eq_iff`: the local degree is the unique exponent of a
-  local power model.
-* `TauCeti.TopBranchedCover.localDegree_eq_one`: off the marked fibres the local degree is `1`.
-* `TauCeti.TopBranchedCover.finite_preimage_singleton`: every fibre is finite.
-* `TauCeti.TopBranchedCover.finsum_mem_preimage_singleton_localDegree`: the local degrees over
-  any point sum to the degree.
-* `TauCeti.TopBranchedCover.parts_ramificationPartition_of_notMem_marked`: off the marked points
-  the ramification partition is `1ⁿ`.
-* `TauCeti.TopBranchedCover.Iso.localDegree_apply`,
-  `TauCeti.TopBranchedCover.Iso.ramificationPartition_eq`: isomorphisms preserve local degrees and
-  ramification partitions.
-* `TauCeti.TopBranchedCover.isConnected_preimage_range`: deleting the marked fibres leaves a
-  connected space, which is moreover path connected
-  (`TauCeti.TopBranchedCover.instPathConnectedSpacePreimageRange`).
-* `TauCeti.TopBranchedCover.natCard_restrict_preimage_singleton`: the restricted cover has
-  degree `n`.
-* `TauCeti.TopBranchedCover.Iso.connectedCoverIso`: an isomorphism of branched covers restricts
-  to an isomorphism of their unbranched connected covers.
-* `TauCeti.TopBranchedCover.dense_preimage_range`: the unbranched part is dense.
-* `TauCeti.TopBranchedCover.eq_extend`: the extension of a map of unbranched parts is unique.
-* `TauCeti.TopBranchedCover.Iso.restrict_injective`: an isomorphism of branched covers is
+* {forward}`TauCeti.TopBranchedCover.localDegree_eq_iff`: the local degree is the unique exponent of
+  a local power model.
+* {forward}`TauCeti.TopBranchedCover.localDegree_eq_one`: off the marked fibres the local degree is
+  $`1`.
+* {forward}`TauCeti.TopBranchedCover.finite_preimage_singleton`: every fibre is finite.
+* {forward}`TauCeti.TopBranchedCover.finsum_mem_preimage_singleton_localDegree`: the local degrees
+  over any point sum to the degree.
+* {forward}`TauCeti.TopBranchedCover.parts_ramificationPartition_of_notMem_marked`: off the marked
+  points the ramification partition is $`1^n`.
+* {forward}`TauCeti.TopBranchedCover.Iso.localDegree_apply`,
+  {forward}`TauCeti.TopBranchedCover.Iso.ramificationPartition_eq`: isomorphisms preserve local
+  degrees and ramification partitions.
+* {forward}`TauCeti.TopBranchedCover.isConnected_preimage_range`: deleting the marked fibres leaves
+  a connected space, which is moreover path connected
+  ({forward}`TauCeti.TopBranchedCover.instPathConnectedSpacePreimageRange`).
+* {forward}`TauCeti.TopBranchedCover.natCard_restrict_preimage_singleton`: the restricted cover has
+  degree $`n`.
+* {forward}`TauCeti.TopBranchedCover.Iso.connectedCoverIso`: an isomorphism of branched covers
+  restricts to an isomorphism of their unbranched connected covers.
+* {forward}`TauCeti.TopBranchedCover.dense_preimage_range`: the unbranched part is dense.
+* {forward}`TauCeti.TopBranchedCover.eq_extend`: the extension of a map of unbranched parts is
+  unique.
+* {forward}`TauCeti.TopBranchedCover.Iso.restrict_injective`: an isomorphism of branched covers is
   determined by its restriction to the unbranched parts.
-* `TauCeti.TopBranchedCover.IsoClass.restrict_injective`: **uniqueness of the
-  compactification**, a branched cover is determined up to isomorphism by its unbranched
+* {forward}`TauCeti.TopBranchedCover.IsoClass.restrict_injective`: *uniqueness of the
+  compactification*, a branched cover is determined up to isomorphism by its unbranched
   connected cover.
 
 ## References
@@ -113,10 +125,10 @@ open, so `π` is surjective onto the connected sphere
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §1.2 (branched coverings, their local degrees, and the compactification of finite covers of a
   punctured surface; Lemma 1.80 and Proposition 1.81 for its uniqueness).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §4 (the multiplicities over every point of a proper map add up to its degree).
-* `TauCeti.Analysis.Complex.RiemannSurface.Degree`, whose analytic fibre-sum argument supplies the
-  proof plan adapted to the topological local-degree setting here.
+* {module -checked}`TauCeti.Analysis.Complex.RiemannSurface.Degree`, whose analytic fibre-sum
+  argument supplies the proof plan adapted to the topological local-degree setting here.
 -/
 
 public section
@@ -132,21 +144,24 @@ open ThricePuncturedSphere
 
 universe u
 
-/-- A **topological branched cover of the sphere of degree `n` with branch values in
-`{0, 1, ∞}`**: a compact, connected, Hausdorff space `Z` with a continuous map
-`π : Z → OnePoint ℂ` which is a covering map with fibres of `n` points over the complement of the
-marked points, and which is locally `w ↦ w ^ e`, in a chart at the source and one at the target,
-at every point over a marked point.
+/-- A *topological branched cover of the sphere of degree {lean}`n` with branch values in
+$`\{0, 1, \infty\}`*: a compact, connected, Hausdorff space
+{forward (full := TauCeti.TopBranchedCover.Z)}`Z` with a continuous map
+$`\pi : Z \to \operatorname{OnePoint}(\mathbb{C})` which is a covering map with fibres of {lean}`n`
+points over the complement of the marked points, and which is locally $`w \mapsto w^e`, in a chart
+at the source and one at the target, at every point over a marked point.
 
-The usual requirements that `π` be surjective and that `Z` be second countable are consequences
-(`TauCeti.TopBranchedCover.surjective`, `TauCeti.TopBranchedCover.instSecondCountableTopology`),
-so they are not part of the data.
+The usual requirements that {forward (full := TauCeti.TopBranchedCover.π)}`π` be surjective and that
+{forward (full := TauCeti.TopBranchedCover.Z)}`Z` be second countable are consequences
+({forward}`TauCeti.TopBranchedCover.surjective`,
+{forward}`TauCeti.TopBranchedCover.instSecondCountableTopology`), so they are not part of the data.
 
-The exponent `e` is not part of the data: it is unique (`TauCeti.IsLocalPowerAt.unique`), and is
-recorded as `TauCeti.TopBranchedCover.localDegree`. The degree hypothesis only concerns unmarked
-points: over a marked point the fibre has fewer points whenever `π` is branched there, and it is
-the local degrees that add up to `n` instead
-(`TauCeti.TopBranchedCover.finsum_mem_preimage_singleton_localDegree`). -/
+The exponent $`e` is not part of the data: it is unique ({name}`TauCeti.IsLocalPowerAt.unique`), and
+is recorded as {forward}`TauCeti.TopBranchedCover.localDegree`. The degree hypothesis only concerns
+unmarked points: over a marked point the fibre has fewer points whenever
+{forward (full := TauCeti.TopBranchedCover.π)}`π` is branched there, and it is the local degrees
+that add up to {lean}`n` instead
+({forward}`TauCeti.TopBranchedCover.finsum_mem_preimage_singleton_localDegree`). -/
 structure TopBranchedCover (n : ℕ) : Type (u + 1) where
   /-- The total space. -/
   Z : Type u
@@ -156,12 +171,14 @@ structure TopBranchedCover (n : ℕ) : Type (u + 1) where
   [instT2Space : T2Space Z]
   /-- The branched covering map. -/
   π : C(Z, OnePoint ℂ)
-  /-- Off the three marked points, `π` is a covering map. -/
+  /-- Off the three marked points, {name (full := TauCeti.TopBranchedCover.π)}`π` is a covering map.
+-/
   isCoveringMapOn : IsCoveringMapOn π markedᶜ
-  /-- Off the three marked points, the fibres of `π` have `n` points. -/
+  /-- Off the three marked points, the fibres of {name (full := TauCeti.TopBranchedCover.π)}`π` have
+  {lean}`n` points. -/
   natCard_preimage_singleton : ∀ y ∉ marked, Nat.card (π ⁻¹' {y}) = n
-  /-- Over each marked point, `π` is `w ↦ w ^ e` in some chart at the source and some chart at
-  the target. -/
+  /-- Over each marked point, {name (full := TauCeti.TopBranchedCover.π)}`π` is $`w \mapsto w^e` in
+  some chart at the source and some chart at the target. -/
   exists_isLocalPowerAt_of_mem_marked : ∀ z, π z ∈ marked → ∃ e, IsLocalPowerAt π z e
 
 namespace TopBranchedCover
@@ -174,14 +191,14 @@ variable {n : ℕ} (X : TopBranchedCover n)
 theorem isProperMap : IsProperMap X.π :=
   X.π.continuous.isProperMap
 
-/-- Over the complement of the marked points, `π` restricts to a covering map. -/
+/-- Over the complement of the marked points, {name}`π` restricts to a covering map. -/
 theorem isCoveringMap_restrictPreimage : IsCoveringMap (markedᶜ.restrictPreimage X.π) :=
   X.isCoveringMapOn.isCoveringMap_restrictPreimage
 
 /-! ### The unbranched cover -/
 
-/-- The projection `π` restricted to the complement of the fibres over `0`, `1` and `∞`, viewed
-as a map to `ThricePuncturedSphere` through `toOnePoint`. -/
+/-- The projection {name}`π` restricted to the complement of the fibres over $`0`, $`1` and
+$`\infty`, viewed as a map to {name}`ThricePuncturedSphere` through {name}`toOnePoint`. -/
 def restrict : X.π ⁻¹' range toOnePoint → ThricePuncturedSphere :=
   restrictOver X.π
 
@@ -196,25 +213,25 @@ thrice-punctured sphere. -/
 theorem isCoveringMap_restrict : IsCoveringMap X.restrict :=
   isCoveringMap_restrictOver X.isCoveringMapOn
 
-/-- Off the marked fibres, `π` is locally the first power map. -/
+/-- Off the marked fibres, {name}`π` is locally the first power map. -/
 theorem isLocalPowerAt_one {z : X.Z} (hz : X.π z ∉ marked) : IsLocalPowerAt X.π z 1 :=
   X.isCoveringMapOn.isLocalHomeomorphOn.isLocalPowerAt_one (mem_preimage.2 hz)
     (mem_chart_source ℂ (X.π z))
 
-/-- At every point, `π` is locally a power map. -/
+/-- At every point, {name}`π` is locally a power map. -/
 theorem exists_isLocalPowerAt (z : X.Z) : ∃ e, IsLocalPowerAt X.π z e := by
   by_cases hz : X.π z ∈ marked
   · exact X.exists_isLocalPowerAt_of_mem_marked z hz
   · exact ⟨1, X.isLocalPowerAt_one hz⟩
 
-/-- Every point of the total space lies in the source of a chart to `ℂ`, so the total space is a
-topological surface. -/
+/-- Every point of the total space lies in the source of a chart to $`\mathbb{C}`, so the total
+space is a topological surface. -/
 theorem exists_mem_source (z : X.Z) : ∃ φ : OpenPartialHomeomorph X.Z ℂ, z ∈ φ.source := by
   obtain ⟨e, he⟩ := X.exists_isLocalPowerAt z
   obtain ⟨φ, -, hz, -⟩ := isLocalPowerAt_iff.1 he
   exact ⟨φ, hz⟩
 
-/-- The total space is second countable: it is compact and covered by charts to `ℂ`. -/
+/-- The total space is second countable: it is compact and covered by charts to $`\mathbb{C}`. -/
 instance instSecondCountableTopology : SecondCountableTopology X.Z :=
   letI : ChartedSpace ℂ X.Z :=
     { atlas := range fun z ↦ (X.exists_mem_source z).choose
@@ -239,17 +256,19 @@ theorem surjective : Function.Surjective X.π := by
   exact range_eq_univ.1 (IsClopen.eq_univ ⟨(isCompact_range X.π.continuous).isClosed, hopen⟩
     (range_nonempty _))
 
-/-- The **local degree** of a branched cover at a point `z`: the exponent `e` for which `π` is
-`w ↦ w ^ e` near `z`, in charts (`TauCeti.TopBranchedCover.localDegree_eq_iff`). It is `1` off
-the marked fibres (`TauCeti.TopBranchedCover.localDegree_eq_one`). -/
+/-- The *local degree* of a branched cover at a point {lean}`z`: the exponent $`e` for which
+{name}`π` is $`w \mapsto w^e` near {lean}`z`, in charts
+({forward}`TauCeti.TopBranchedCover.localDegree_eq_iff`). It is $`1` off the marked fibres
+({forward}`TauCeti.TopBranchedCover.localDegree_eq_one`). -/
 def localDegree (z : X.Z) : ℕ :=
   (X.exists_isLocalPowerAt z).choose
 
-/-- The branched covering map is locally `w ↦ w ^ e` at `z`, for `e` the local degree. -/
+/-- The branched covering map is locally $`w \mapsto w^e` at {lean}`z`, for $`e` the local degree.
+-/
 theorem isLocalPowerAt_localDegree (z : X.Z) : IsLocalPowerAt X.π z (X.localDegree z) :=
   (X.exists_isLocalPowerAt z).choose_spec
 
-/-- The local degree is the unique exponent for which `π` is locally a power map. -/
+/-- The local degree is the unique exponent for which {name}`π` is locally a power map. -/
 theorem localDegree_eq_iff {z : X.Z} {e : ℕ} : X.localDegree z = e ↔ IsLocalPowerAt X.π z e :=
   ⟨fun h => h ▸ X.isLocalPowerAt_localDegree z,
     fun h => (X.isLocalPowerAt_localDegree z).unique h⟩
@@ -258,7 +277,7 @@ theorem localDegree_eq_iff {z : X.Z} {e : ℕ} : X.localDegree z = e ↔ IsLocal
 theorem localDegree_pos (z : X.Z) : 0 < X.localDegree z :=
   Nat.pos_of_ne_zero (X.isLocalPowerAt_localDegree z).ne_zero
 
-/-- Off the marked fibres, the local degree is `1`. -/
+/-- Off the marked fibres, the local degree is $`1`. -/
 @[simp]
 theorem localDegree_eq_one {z : X.Z} (hz : X.π z ∉ marked) : X.localDegree z = 1 :=
   X.localDegree_eq_iff.2 (X.isLocalPowerAt_one hz)
@@ -276,7 +295,7 @@ theorem finite_preimage_marked : (X.π ⁻¹' marked).Finite :=
   finite_marked.preimage' fun y _ ↦ X.finite_preimage_singleton y
 
 /-- The complement of the marked fibres is dense in the total space: the marked fibres are finite,
-and no point of the total space is isolated, since every point lies in a chart to `ℂ`. -/
+and no point of the total space is isolated, since every point lies in a chart to $`\mathbb{C}`. -/
 theorem dense_preimage_range : Dense (X.π ⁻¹' range toOnePoint) := by
   have (z : X.Z) : (𝓝[≠] z).NeBot :=
     let ⟨φ, hz⟩ := X.exists_mem_source z
@@ -284,8 +303,8 @@ theorem dense_preimage_range : Dense (X.π ⁻¹' range toOnePoint) := by
   rw [range_toOnePoint, preimage_compl, compl_eq_univ_sdiff]
   exact dense_univ.sdiff_finite X.finite_preimage_marked
 
-/-- The points over `z` in the restricted cover are exactly the points over `z` in the original
-branched cover. -/
+/-- The points over {lean}`z` in the restricted cover are exactly the points over {lean}`z` in the
+original branched cover. -/
 theorem image_val_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     (Subtype.val : (X.π ⁻¹' range toOnePoint) → X.Z) '' (X.restrict ⁻¹' {z}) =
       X.π ⁻¹' {toOnePoint z} :=
@@ -296,7 +315,7 @@ theorem finite_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     (X.restrict ⁻¹' {z}).Finite :=
   finite_restrictOver_preimage_singleton X.π (X.finite_preimage_singleton _)
 
-/-- Every fibre of the restricted cover has `n` points. -/
+/-- Every fibre of the restricted cover has {lean}`n` points. -/
 theorem natCard_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     Nat.card (X.restrict ⁻¹' {z}) = n := by
   rw [Nat.card_coe_set_eq, restrict, ncard_restrictOver_preimage_singleton]
@@ -306,8 +325,8 @@ theorem natCard_restrict_preimage_singleton (z : ThricePuncturedSphere) :
     exact mem_range_self z
   simpa only [mem_compl_iff] using hz
 
-/-- Removing the fibres over `0`, `1` and `∞` from the connected total space leaves a connected
-space. -/
+/-- Removing the fibres over $`0`, $`1` and $`\infty` from the connected total space leaves a
+connected space. -/
 theorem isConnected_preimage_range : IsConnected (X.π ⁻¹' range toOnePoint) := by
   have hfin := X.finite_preimage_marked
   have hpre : IsPreconnected (X.π ⁻¹' marked)ᶜ :=
@@ -329,13 +348,13 @@ instance instPathConnectedSpacePreimageRange :
   have := isConnected_iff_connectedSpace.1 X.isConnected_preimage_range
   exact pathConnectedSpace_iff_connectedSpace.2 this
 
-/-- Every fibre of the restricted cover can be numbered by `Fin n`. -/
+/-- Every fibre of the restricted cover can be numbered by {lean}`Fin n`. -/
 theorem nonempty_restrict_preimage_singleton_equiv (z : ThricePuncturedSphere) :
     Nonempty (X.restrict ⁻¹' {z} ≃ Fin n) := by
   have := (X.finite_restrict_preimage_singleton z).to_subtype
   exact ⟨(Finite.equivFin _).trans (finCongr (X.natCard_restrict_preimage_singleton z))⟩
 
-/-- The connected degree-`n` cover of the thrice-punctured sphere obtained by deleting the
+/-- The connected degree-{lean}`n` cover of the thrice-punctured sphere obtained by deleting the
 fibres over the three marked points. -/
 def connectedCover : ConnectedCover (X := TopCat.of ThricePuncturedSphere) basePt n where
   cover := ConnectedCoveringSpace.mk
@@ -364,9 +383,9 @@ theorem π_connectedCoverHomeomorph (z : (X.connectedCover.cover : TopCat)) :
       (((X.connectedCover.cover.proj z : ThricePuncturedSphere) : ℂ) : OnePoint ℂ) := by
   rw [← coe_restrict_apply, restrict_connectedCoverHomeomorph]
 
-/-- **The local degrees over any point add up to the degree.** Over an unmarked point this is the
-degree hypothesis; over a marked point `q`, it says that the multiset of local degrees over `q`
-is a partition of `n`. -/
+/-- *The local degrees over any point add up to the degree.* Over an unmarked point this is the
+degree hypothesis; over a marked point $`q`, it says that the multiset of local degrees over $`q`
+is a partition of {lean}`n`. -/
 theorem finsum_mem_preimage_singleton_localDegree (y : OnePoint ℂ) :
     ∑ᶠ z ∈ X.π ⁻¹' {y}, X.localDegree z = n := by
   -- Near `y`, the local degrees over `y` count the preimages of every other point.
@@ -391,11 +410,11 @@ theorem ne_zero (X : TopBranchedCover n) : n ≠ 0 := by
 
 /-! ### Ramification partitions -/
 
-/-- The **ramification partition** of a branched cover over a point `y` of the sphere: the
-partition of the degree `n` whose parts are the local degrees at the points of the fibre over `y`
-(`TauCeti.TopBranchedCover.parts_ramificationPartition`), one part for each point. It is a
-partition of `n` because the local degrees over `y` add up to the degree
-(`TauCeti.TopBranchedCover.finsum_mem_preimage_singleton_localDegree`). -/
+/-- The *ramification partition* of a branched cover over a point {lean}`y` of the sphere: the
+partition of the degree {lean}`n` whose parts are the local degrees at the points of the fibre over
+{lean}`y` ({forward}`TauCeti.TopBranchedCover.parts_ramificationPartition`), one part for each
+point. It is a partition of {lean}`n` because the local degrees over {lean}`y` add up to the degree
+({name}`TauCeti.TopBranchedCover.finsum_mem_preimage_singleton_localDegree`). -/
 def ramificationPartition (y : OnePoint ℂ) : n.Partition where
   parts := (X.finite_preimage_singleton y).toFinset.val.map X.localDegree
   parts_pos hi := by
@@ -405,28 +424,29 @@ def ramificationPartition (y : OnePoint ℂ) : n.Partition where
     rw [← Finset.sum_eq_multiset_sum, ← finsum_mem_eq_finite_toFinset_sum,
       X.finsum_mem_preimage_singleton_localDegree]
 
-/-- The parts of the ramification partition over `y` are the local degrees at the points of the
-fibre over `y`. -/
+/-- The parts of the ramification partition over {lean}`y` are the local degrees at the points of
+the fibre over {lean}`y`. -/
 theorem parts_ramificationPartition (y : OnePoint ℂ) :
     (X.ramificationPartition y).parts =
       (X.finite_preimage_singleton y).toFinset.val.map X.localDegree :=
   (rfl)
 
-/-- A number is a part of the ramification partition over `y` exactly when it is the local degree
-at some point over `y`. -/
+/-- A number is a part of the ramification partition over {lean}`y` exactly when it is the local
+degree at some point over {lean}`y`. -/
 @[simp]
 theorem mem_parts_ramificationPartition {y : OnePoint ℂ} {e : ℕ} :
     e ∈ (X.ramificationPartition y).parts ↔ ∃ z, X.π z = y ∧ X.localDegree z = e := by
   simp [parts_ramificationPartition]
 
-/-- The ramification partition over `y` has one part for each point of the fibre over `y`. -/
+/-- The ramification partition over {lean}`y` has one part for each point of the fibre over
+{lean}`y`. -/
 @[simp]
 theorem card_parts_ramificationPartition (y : OnePoint ℂ) :
     (X.ramificationPartition y).parts.card = (X.π ⁻¹' {y}).ncard := by
   rw [parts_ramificationPartition, Multiset.card_map, Finset.card_val,
     ncard_eq_toFinset_card _ (X.finite_preimage_singleton y)]
 
-/-- Away from the marked points the ramification partition is `1ⁿ`: the branched cover is
+/-- Away from the marked points the ramification partition is $`1^n`: the branched cover is
 unramified there. -/
 theorem parts_ramificationPartition_of_notMem_marked {y : OnePoint ℂ} (hy : y ∉ marked) :
     (X.ramificationPartition y).parts = Multiset.replicate n 1 := by
@@ -435,13 +455,14 @@ theorem parts_ramificationPartition_of_notMem_marked {y : OnePoint ℂ} (hy : y 
   · obtain ⟨z, rfl, rfl⟩ := X.mem_parts_ramificationPartition.1 he
     exact X.localDegree_eq_one hy
 
-/-- The ordered triple of ramification partitions of `X` over `0`, `1` and `∞`. -/
+/-- The ordered triple of ramification partitions of {lean}`X` over $`0`, $`1` and $`\infty`. -/
 def ramificationPartitions : Multiset ℕ × Multiset ℕ × Multiset ℕ :=
   ((X.ramificationPartition ((0 : ℂ) : OnePoint ℂ)).parts,
     (X.ramificationPartition ((1 : ℂ) : OnePoint ℂ)).parts,
     (X.ramificationPartition (∞ : OnePoint ℂ)).parts)
 
-/-- Unfold `TopBranchedCover.ramificationPartitions` into its `0`, `1` and `∞` components. -/
+/-- Unfold {name}`TopBranchedCover.ramificationPartitions` into its $`0`, $`1` and $`\infty`
+components. -/
 theorem ramificationPartitions_def : X.ramificationPartitions =
     ((X.ramificationPartition ((0 : ℂ) : OnePoint ℂ)).parts,
       (X.ramificationPartition ((1 : ℂ) : OnePoint ℂ)).parts,
@@ -449,7 +470,7 @@ theorem ramificationPartitions_def : X.ramificationPartitions =
 
 /-! ### Isomorphisms -/
 
-/-- An **isomorphism** of topological branched covers: a homeomorphism of the total spaces
+/-- An *isomorphism* of topological branched covers: a homeomorphism of the total spaces
 commuting with the branched covering maps. -/
 @[ext]
 structure Iso (X Y : TopBranchedCover n) where
@@ -546,15 +567,15 @@ def connectedCoverIso (ι : Iso X Y) : X.connectedCover.cover ≅ Y.connectedCov
     simp only [connectedCoverHomeomorph, Homeomorph.trans_apply, Homeomorph.apply_symm_apply,
       ι.restrict_restrict])
 
-/-- The forward map of the isomorphism of connected covers induced by `ι` is the homeomorphism
-`ι.connectedCoverHomeomorph`. -/
+/-- The forward map of the isomorphism of connected covers induced by {lean}`ι` is the homeomorphism
+{lean}`ι.connectedCoverHomeomorph`. -/
 @[simp]
 theorem connectedCoverIso_hom_hom_left (ι : Iso X Y) :
     ι.connectedCoverIso.hom.hom.left = (TopCat.isoOfHomeo ι.connectedCoverHomeomorph).hom :=
   CoveringSpace.FullSubcategory.isoMk_hom_hom_left _ _
 
-/-- The inverse map of the isomorphism of connected covers induced by `ι` is the inverse of the
-homeomorphism `ι.connectedCoverHomeomorph`. -/
+/-- The inverse map of the isomorphism of connected covers induced by {lean}`ι` is the inverse of
+the homeomorphism {lean}`ι.connectedCoverHomeomorph`. -/
 @[simp]
 theorem connectedCoverIso_inv_hom_left (ι : Iso X Y) :
     ι.connectedCoverIso.inv.hom.left = (TopCat.isoOfHomeo ι.connectedCoverHomeomorph).inv :=
@@ -582,7 +603,8 @@ theorem ramificationPartition_eq (ι : Iso X Y) (y : OnePoint ℂ) :
     Multiset.map_map]
   exact Multiset.map_congr rfl fun z _ ↦ ι.localDegree_apply z
 
-/-- Isomorphic branched covers have the same ramification partitions over `0`, `1` and `∞`. -/
+/-- Isomorphic branched covers have the same ramification partitions over $`0`, $`1` and $`\infty`.
+-/
 theorem ramificationPartitions_eq (ι : Iso X Y) :
     X.ramificationPartitions = Y.ramificationPartitions := by
   simp only [ramificationPartitions, ι.ramificationPartition_eq]
@@ -594,8 +616,8 @@ instance isoSetoid (n : ℕ) : Setoid (TopBranchedCover n) where
   r X Y := Nonempty (Iso X Y)
   iseqv := ⟨fun X => ⟨Iso.refl X⟩, fun ⟨ι⟩ => ⟨ι.symm⟩, fun ⟨ι⟩ ⟨κ⟩ => ⟨ι.trans κ⟩⟩
 
-/-- Topological branched covers of the sphere of degree `n` with branch values in `{0, 1, ∞}`,
-up to isomorphism. -/
+/-- Topological branched covers of the sphere of degree {lean}`n` with branch values in
+$`\{0, 1, \infty\}`, up to isomorphism. -/
 def IsoClass (n : ℕ) : Type (u + 1) :=
   Quotient (isoSetoid n)
 
@@ -626,12 +648,13 @@ theorem IsoClass.restrict_mk (X : TopBranchedCover n) :
 theorem IsoClass.mk_surjective : Function.Surjective (IsoClass.mk (n := n)) :=
   Quotient.mk_surjective
 
-/-- Descend an isomorphism-invariant function on `TopBranchedCover n` to `IsoClass n`. -/
+/-- Descend an isomorphism-invariant function on {lean}`TopBranchedCover n` to {lean}`IsoClass n`.
+-/
 def IsoClass.lift {α : Sort*} (f : TopBranchedCover.{u} n → α)
     (hf : ∀ X Y, Nonempty (Iso X Y) → f X = f Y) : IsoClass.{u} n → α :=
   Quotient.lift f hf
 
-/-- Evaluating `IsoClass.lift` on `IsoClass.mk X` gives `f X`. -/
+/-- Evaluating {name}`IsoClass.lift` on {lean}`IsoClass.mk X` gives {lean}`f X`. -/
 @[simp] theorem IsoClass.lift_mk {α : Sort*} (f : TopBranchedCover.{u} n → α)
     (hf : ∀ X Y, Nonempty (Iso X Y) → f X = f Y) (X : TopBranchedCover.{u} n) :
     IsoClass.lift f hf (IsoClass.mk X) = f X := (rfl)
@@ -642,11 +665,13 @@ instance : IsEmpty (TopBranchedCover.{u} 0) := ⟨fun X ↦ X.ne_zero rfl⟩
 /-- There are no isomorphism classes of topological branched covers of degree zero. -/
 instance : IsEmpty (IsoClass.{u} 0) := inferInstanceAs (IsEmpty (Quotient (isoSetoid.{u} 0)))
 
-/-- The ordered triple of ramification partitions over `0`, `1` and `∞` on `IsoClass`. -/
+/-- The ordered triple of ramification partitions over $`0`, $`1` and $`\infty` on {name}`IsoClass`.
+-/
 def IsoClass.ramificationPartitions : IsoClass.{u} n → Multiset ℕ × Multiset ℕ × Multiset ℕ :=
   IsoClass.lift TopBranchedCover.ramificationPartitions fun _ _ ⟨ι⟩ ↦ ι.ramificationPartitions_eq
 
-/-- Evaluating `IsoClass.ramificationPartitions` on `.mk X` recovers `X.ramificationPartitions`. -/
+/-- Evaluating {name}`IsoClass.ramificationPartitions` on {name}`TauCeti.TopBranchedCover.IsoClass`
+recovers {lean}`X.ramificationPartitions`. -/
 @[simp] theorem IsoClass.ramificationPartitions_mk (X : TopBranchedCover.{u} n) :
     (IsoClass.mk X).ramificationPartitions = X.ramificationPartitions := (rfl)
 
@@ -654,17 +679,17 @@ def IsoClass.ramificationPartitions : IsoClass.{u} n → Multiset ℕ × Multise
 
 A branched cover is determined by its unbranched part: every continuous map over the
 thrice-punctured sphere between the unbranched parts of two branched covers extends uniquely to
-their total spaces. At a point `x` over a marked point `q`, the punctured neighbourhoods of `x` are
-connected, so the cluster set of the map at `x` is a connected subset of the finite fibre over `q`:
-a single point, which is the limit. -/
+their total spaces. At a point $`x` over a marked point $`q`, the punctured neighbourhoods of $`x`
+are connected, so the cluster set of the map at $`x` is a connected subset of the finite fibre over
+$`q`: a single point, which is the limit. -/
 
 section Extend
 
 variable {X} {m : ℕ} {Y : TopBranchedCover m}
 
-/-- At a point `x` of a marked fibre, the unbranched part has preconnected approach regions: `x`
-has arbitrarily small neighbourhoods `V` such that `V \ {x}` is connected and contained in the
-unbranched part. -/
+/-- At a point {lean}`x` of a marked fibre, the unbranched part has preconnected approach regions:
+{lean}`x` has arbitrarily small neighbourhoods $`V` such that $`V \setminus \{x\}` is connected and
+contained in the unbranched part. -/
 private theorem exists_mem_nhds_isPreconnected_inter {x : X.Z}
     (hx : x ∉ X.π ⁻¹' range toOnePoint) {s : Set X.Z} (hs : s ∈ 𝓝 x) :
     ∃ t ∈ 𝓝 x, t ⊆ s ∧ IsPreconnected (X.π ⁻¹' range toOnePoint ∩ t) := by
@@ -681,9 +706,9 @@ private theorem exists_mem_nhds_isPreconnected_inter {x : X.Z}
     Set.mem_sdiff, mem_singleton_iff] at hx hz ⊢
   grind
 
-/-- **Maps of unbranched parts have limits at the marked fibres.** A continuous map over the
-thrice-punctured sphere from the unbranched part of `X` to that of `Y` converges, at every point of
-the total space of `X`, to a point of the total space of `Y`. -/
+/-- *Maps of unbranched parts have limits at the marked fibres.* A continuous map over the
+thrice-punctured sphere from the unbranched part of {lean}`X` to that of {lean}`Y` converges, at
+every point of the total space of {lean}`X`, to a point of the total space of {lean}`Y`. -/
 private theorem exists_tendsto_comap_val_nhds
     {f : X.π ⁻¹' range toOnePoint → Y.π ⁻¹' range toOnePoint} (hf : Continuous f)
     (hπ : ∀ z, Y.π (f z) = X.π z) (x : X.Z) :
@@ -724,10 +749,10 @@ private theorem exists_tendsto_comap_val_nhds
       ((Y.finite_preimage_singleton _).subset hsub).isDiscrete
 
 /-- The extension of a continuous map over the thrice-punctured sphere from the unbranched part of
-`X` to that of `Y` to a continuous map of total spaces. It agrees with `f` on the unbranched part
-(`TauCeti.TopBranchedCover.extend_apply_val`), commutes with the projections
-(`TauCeti.TopBranchedCover.π_extend_apply`), and is the only continuous map with the first property
-(`TauCeti.TopBranchedCover.eq_extend`). -/
+{lean}`X` to that of {lean}`Y` to a continuous map of total spaces. It agrees with {lean}`f` on the
+unbranched part ({forward}`TauCeti.TopBranchedCover.extend_apply_val`), commutes with the
+projections ({forward}`TauCeti.TopBranchedCover.π_extend_apply`), and is the only continuous map
+with the first property ({forward}`TauCeti.TopBranchedCover.eq_extend`). -/
 def extend (f : C(X.π ⁻¹' range toOnePoint, Y.π ⁻¹' range toOnePoint))
     (hπ : ∀ z, Y.π (f z) = X.π z) : C(X.Z, Y.Z) :=
   ⟨X.dense_preimage_range.extend (Subtype.val ∘ f),
@@ -736,18 +761,18 @@ def extend (f : C(X.π ⁻¹' range toOnePoint, Y.π ⁻¹' range toOnePoint))
 variable (f : C(X.π ⁻¹' range toOnePoint, Y.π ⁻¹' range toOnePoint))
   (hπ : ∀ z, Y.π (f z) = X.π z)
 
-/-- On the unbranched part, the extension of `f` is `f`. -/
+/-- On the unbranched part, the extension of {lean}`f` is {lean}`f`. -/
 @[simp]
 theorem extend_apply_val (z : X.π ⁻¹' range toOnePoint) : extend f hπ z = f z :=
   X.dense_preimage_range.extend_eq (continuous_subtypeVal.comp f.continuous) z
 
-/-- A continuous map of total spaces agreeing with `f` on the unbranched part is the extension
-of `f`. -/
+/-- A continuous map of total spaces agreeing with {lean}`f` on the unbranched part is the extension
+of {lean}`f`. -/
 theorem eq_extend {g : C(X.Z, Y.Z)} (hg : ∀ z : X.π ⁻¹' range toOnePoint, g z = f z) :
     g = extend f hπ :=
   ContinuousMap.ext <| congrFun (X.dense_preimage_range.extend_unique hg g.continuous).symm
 
-/-- The extension of `f` commutes with the projections. -/
+/-- The extension of {lean}`f` commutes with the projections. -/
 @[simp]
 theorem π_extend_apply (x : X.Z) : Y.π (extend f hπ x) = X.π x :=
   congrFun (Continuous.ext_on X.dense_preimage_range (Y.π.continuous.comp (extend f hπ).continuous)
@@ -755,8 +780,8 @@ theorem π_extend_apply (x : X.Z) : Y.π (extend f hπ x) = X.π x :=
       simp only [Function.comp_apply]
       rw [← hπ ⟨z, hz⟩, ← extend_apply_val f hπ ⟨z, hz⟩]) x
 
-/-- If `g` is a left inverse of `f` on the unbranched parts, the extension of `g` is a left
-inverse of the extension of `f`. -/
+/-- If {lean}`g` is a left inverse of {lean}`f` on the unbranched parts, the extension of {lean}`g`
+is a left inverse of the extension of {lean}`f`. -/
 theorem extend_apply_extend_apply (g : C(Y.π ⁻¹' range toOnePoint, X.π ⁻¹' range toOnePoint))
     (hg : ∀ z, X.π (g z) = Y.π z) (hgf : ∀ z, g (f z) = z) (x : X.Z) :
     extend g hg (extend f hπ x) = x := by
@@ -771,11 +796,11 @@ namespace Iso
 
 variable {X} {Y : TopBranchedCover n}
 
-/-- **Uniqueness of the compactification.** A homeomorphism over the thrice-punctured sphere
-between the unbranched parts of two branched covers extends to an isomorphism of the branched
-covers. Its restriction is the given homeomorphism
-(`TauCeti.TopBranchedCover.Iso.restrict_ofRestrict`), and it is the only isomorphism with this
-property (`TauCeti.TopBranchedCover.Iso.restrict_injective`). -/
+/-- *Uniqueness of the compactification.* A homeomorphism over the thrice-punctured sphere between
+the unbranched parts of two branched covers extends to an isomorphism of the branched covers. Its
+restriction is the given homeomorphism
+({forward}`TauCeti.TopBranchedCover.Iso.restrict_ofRestrict`), and it is the only isomorphism with
+this property ({forward}`TauCeti.TopBranchedCover.Iso.restrict_injective`). -/
 def ofRestrict (h : X.π ⁻¹' range toOnePoint ≃ₜ Y.π ⁻¹' range toOnePoint)
     (hπ : ∀ z, Y.π (h z) = X.π z) : Iso X Y where
   toHomeomorph :=
@@ -792,22 +817,22 @@ def ofRestrict (h : X.π ⁻¹' range toOnePoint ≃ₜ Y.π ⁻¹' range toOneP
 variable (h : X.π ⁻¹' range toOnePoint ≃ₜ Y.π ⁻¹' range toOnePoint) (hπ : ∀ z, Y.π (h z) = X.π z)
 
 /-- On the unbranched part, the homeomorphism underlying
-`TauCeti.TopBranchedCover.Iso.ofRestrict h hπ` is `h`. -/
+{lean}`TauCeti.TopBranchedCover.Iso.ofRestrict h hπ` is {lean}`h`. -/
 @[simp]
 theorem ofRestrict_toHomeomorph_apply_val (z : X.π ⁻¹' range toOnePoint) :
     (ofRestrict h hπ).toHomeomorph z = h z :=
   extend_apply_val ⟨h, h.continuous⟩ hπ z
 
 /-- On the unbranched part, the inverse of the homeomorphism underlying
-`TauCeti.TopBranchedCover.Iso.ofRestrict h hπ` is `h.symm`. -/
+{lean}`TauCeti.TopBranchedCover.Iso.ofRestrict h hπ` is {lean}`h.symm`. -/
 @[simp]
 theorem ofRestrict_toHomeomorph_symm_apply_val (z : Y.π ⁻¹' range toOnePoint) :
     (ofRestrict h hπ).toHomeomorph.symm z = h.symm z :=
   (ofRestrict h hπ).toHomeomorph.symm_apply_eq.2 <| by
     rw [ofRestrict_toHomeomorph_apply_val, Homeomorph.apply_symm_apply]
 
-/-- On the unbranched part, the extension `TauCeti.TopBranchedCover.Iso.ofRestrict h hπ` is
-`h`. -/
+/-- On the unbranched part, the extension {lean}`TauCeti.TopBranchedCover.Iso.ofRestrict h hπ` is
+{lean}`h`. -/
 @[simp]
 theorem restrict_ofRestrict : (ofRestrict h hπ).restrict = h := by
   ext z
@@ -834,8 +859,8 @@ def ofConnectedCoverIso (e : X.connectedCover.cover ≅ Y.connectedCover.cover) 
     exact congrArg (fun z ↦ (((z : ThricePuncturedSphere) : ℂ) : OnePoint ℂ))
       (CategoryTheory.ConcreteCategory.congr_hom (CoveringSpace.FullSubcategory.w e.hom) w)
 
-/-- On the unbranched parts, `TauCeti.TopBranchedCover.Iso.ofConnectedCoverIso e` is the map of
-total spaces underlying `e`. -/
+/-- On the unbranched parts, {lean}`TauCeti.TopBranchedCover.Iso.ofConnectedCoverIso e` is the map
+of total spaces underlying {lean}`e`. -/
 @[simp]
 theorem restrict_ofConnectedCoverIso_connectedCoverHomeomorph
     (e : X.connectedCover.cover ≅ Y.connectedCover.cover) (x : (X.connectedCover.cover : TopCat)) :
@@ -862,7 +887,7 @@ theorem ofConnectedCoverIso_connectedCoverIso (ι : Iso X Y) :
 
 end Iso
 
-/-- **Uniqueness of the compactification**, on isomorphism classes: a topological branched cover
+/-- *Uniqueness of the compactification*, on isomorphism classes: a topological branched cover
 is determined up to isomorphism by the connected cover of the thrice-punctured sphere obtained by
 deleting its marked fibres. -/
 theorem IsoClass.restrict_injective : Function.Injective (IsoClass.restrict (n := n)) := by
@@ -875,8 +900,8 @@ theorem IsoClass.restrict_injective : Function.Injective (IsoClass.restrict (n :
 
 /-! ### The sphere over itself -/
 
-/-- The sphere `OnePoint ℂ` over itself by the identity: the topological branched cover of
-degree `1`, unbranched everywhere. -/
+/-- The sphere {lean}`OnePoint ℂ` over itself by the identity: the topological branched cover of
+degree $`1`, unbranched everywhere. -/
 def sphere : TopBranchedCover 1 where
   Z := OnePoint ℂ
   π := ContinuousMap.id _
@@ -885,15 +910,15 @@ def sphere : TopBranchedCover 1 where
   natCard_preimage_singleton _ _ := by simp
   exists_isLocalPowerAt_of_mem_marked z _ := ⟨1, isLocalPowerAt_id (mem_chart_source ℂ z)⟩
 
-/-- The canonical homeomorphism from the total space of `sphere` to the Riemann sphere. -/
+/-- The canonical homeomorphism from the total space of {name}`sphere` to the Riemann sphere. -/
 def sphereHomeomorph : sphere.Z ≃ₜ OnePoint ℂ :=
   Homeomorph.refl _
 
-/-- The projection of `sphere` is its canonical homeomorphism to the Riemann sphere. -/
+/-- The projection of {name}`sphere` is its canonical homeomorphism to the Riemann sphere. -/
 @[simp]
 theorem sphere_π_apply (z : sphere.Z) : sphere.π z = sphereHomeomorph z := by rfl
 
-/-- The sphere over itself is unbranched: all its local degrees are `1`. -/
+/-- The sphere over itself is unbranched: all its local degrees are $`1`. -/
 @[simp]
 theorem sphere_localDegree (z : sphere.Z) : sphere.localDegree z = 1 :=
   sphere.localDegree_eq_iff.2 (isLocalPowerAt_id (mem_chart_source (M := OnePoint ℂ) ℂ z))

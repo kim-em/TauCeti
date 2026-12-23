@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.BranchPointAction.Basic
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 
+set_option doc.verso true
+
 /-!
 # The anharmonic action on cover classes
 
@@ -16,7 +18,7 @@ self-homeomorphism permutes its branch points. Although most of these homeomorph
 basepoint, a bare cover has the same degree at every point. Thus pullback defines an operation
 on cover classes at the fixed basepoint without choosing a connecting path.
 
-These operations form a right action of the permutations of `0, 1, ∞`. The classification by
+These operations form a right action of the permutations of $`0, 1, \infty`. The classification by
 connected permutation triples is equivariant for this action. In particular the two rotations
 act in opposite directions, as required by contravariance of pullback. This identifies covers
 up to anharmonic pullback with triples up to branch-point permutation.
@@ -54,8 +56,8 @@ private theorem isoClass_pullbackSelf_mob1Inf
   simp [PreconnectedSpace.connectedComponent_eq_univ]
 
 /-- The monodromy classification intertwines anharmonic pullback with branch-point
-reindexing, for all six permutations. The puncture permutation of `anharmonic ρ` is `ρ`,
-and pullback acts by `MulOpposite.op ρ`. -/
+reindexing, for all six permutations. The puncture permutation of {lean}`anharmonic ρ` is {lean}`ρ`,
+and pullback acts by {lean}`MulOpposite.op ρ`. -/
 @[simp] theorem isoClass_pullbackSelf_anharmonic
     (C : ConnectedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n)
     (ρ : Perm (Fin 3)) :

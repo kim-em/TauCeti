@@ -8,19 +8,24 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import TauCeti.Analysis.Analytic.Order
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local equations of an affine hyperplane along an analytic curve
 
-Let `ℓ` be a continuous linear functional on a normed space `E`, and `γ` an analytic curve passing
-at `w` through a point `p` of the affine hyperplane `ℓ = b`. Any function `H` analytic at `p` with
-nonzero differential at `p`, vanishing on the hyperplane near `p`, is a local equation of the
-hyperplane in the same sense as `ℓ - b`, and the two equations meet `γ` to the same order:
-`H ∘ γ` and `ℓ ∘ γ - b` have the same order of vanishing at `w`
-(`AnalyticAt.analyticOrderAt_comp_eq_analyticOrderAt_sub`).
+Let $`\mathcal{l}` be a continuous linear functional on a normed space $`E`, and $`\gamma` an
+analytic curve passing at $`w` through a point $`p` of the affine hyperplane $`\mathcal{l} = b`. Any
+function $`H` analytic at $`p` with nonzero differential at $`p`, vanishing on the hyperplane near
+$`p`, is a local equation of the hyperplane in the same sense as $`\mathcal{l} - b`, and the two
+equations meet $`\gamma` to the same order: $`H \circ \gamma` and $`\mathcal{l} \circ \gamma - b`
+have the same order of vanishing at $`w`
+({forward}`AnalyticAt.analyticOrderAt_comp_eq_analyticOrderAt_sub`).
 
-The first step is that a function vanishing on the hyperplane near `p` has differential at `p`
-vanishing on its direction `ker ℓ` (`DifferentiableAt.fderiv_apply_eq_zero_of_eventually_eq_zero`).
+The first step is that a function vanishing on the hyperplane near $`p` has differential at $`p`
+vanishing on its direction $`\ker \mathcal{l}`
+({forward}`DifferentiableAt.fderiv_apply_eq_zero_of_eventually_eq_zero`).
 
 This is what makes the intersection order of a holomorphic curve with a smooth complex hypersurface
 independent of the coordinates in which it is computed: after a change of analytic coordinates an
@@ -28,11 +33,13 @@ affine equation of the hypersurface becomes a nonlinear one, still with nonzero 
 
 ## Implementation notes
 
-The proof compares the two functions directly. Writing `γ t = q t + g t • v`, where
-`g = ℓ ∘ γ - b`, `ℓ v = 1` and `q t` lies on the hyperplane, strict differentiability of `H` at `p`
-gives `H (γ t) = H (γ t) - H (q t) = c * g t + o (g t)` with `c = DH(p) v`. Since `DH(p)` vanishes
-on the kernel of `ℓ` but not identically, `c ≠ 0`, so `H ∘ γ` and `g` are equivalent up to constant
-factors and have the same order (`AnalyticAt.analyticOrderAt_eq_of_isTheta`).
+The proof compares the two functions directly. Writing $`\gamma t = q t + g t \cdot v`, where
+$`g = \mathcal{l} \circ \gamma - b`, $`\mathcal{l} v = 1` and $`q(t)` lies on the hyperplane, strict
+differentiability of $`H` at $`p` gives
+$`H(\gamma(t)) = H(\gamma(t)) - H(q(t)) = c \cdot g(t) + o(g(t))` with $`c = DH(p)(v)`. Since
+$`DH(p)` vanishes on the kernel of $`\mathcal{l}` but not identically, $`c \ne 0`, so
+$`H \circ \gamma` and $`g` are equivalent up to constant factors and have the same order
+({name}`AnalyticAt.analyticOrderAt_eq_of_isTheta`).
 -/
 
 public section
@@ -44,9 +51,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 namespace DifferentiableAt
 
-/-- A function differentiable at a point `p` of an affine hyperplane `ℓ = b` and vanishing on the
-hyperplane near `p` has differential at `p` vanishing on the kernel of `ℓ`, the direction of the
-hyperplane. -/
+/-- A function differentiable at a point {lean}`p` of an affine hyperplane $`\mathcal{l} = b` and
+vanishing on the hyperplane near {lean}`p` has differential at {lean}`p` vanishing on the kernel of
+{lean}`ℓ`, the direction of the hyperplane. -/
 theorem fderiv_apply_eq_zero_of_eventually_eq_zero {F : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : E → F} {ℓ : E →L[𝕜] 𝕜} {b : 𝕜} {p : E}
     (hH : DifferentiableAt 𝕜 H p) (hp : ℓ p = b) (hzero : ∀ᶠ x in 𝓝 p, ℓ x = b → H x = 0)
@@ -66,10 +73,11 @@ end DifferentiableAt
 
 namespace AnalyticAt
 
-/-- **Two local equations of an affine hyperplane meet an analytic curve to the same order.** Let
-`γ` be analytic at `w` with `γ w` on the hyperplane `ℓ = b`, and let `H` be analytic at `γ w` with
-nonzero differential there and vanishing on the hyperplane near `γ w`. Then `H ∘ γ` and `ℓ ∘ γ - b`
-have the same order of vanishing at `w`. -/
+/-- *Two local equations of an affine hyperplane meet an analytic curve to the same order.* Let
+{lean}`γ` be analytic at {lean}`w` with {lean}`γ w` on the hyperplane $`\mathcal{l} = b`, and let
+{lean}`H` be analytic at {lean}`γ w` with nonzero differential there and vanishing on the hyperplane
+near {lean}`γ w`. Then $`H \circ \gamma` and $`\mathcal{l} \circ \gamma - b` have the same order of
+vanishing at {lean}`w`. -/
 theorem analyticOrderAt_comp_eq_analyticOrderAt_sub {H : E → 𝕜} {γ : 𝕜 → E}
     {ℓ : E →L[𝕜] 𝕜} {b w : 𝕜} (hH : AnalyticAt 𝕜 H (γ w)) (hH' : fderiv 𝕜 H (γ w) ≠ 0)
     (hγ : AnalyticAt 𝕜 γ w) (hw : ℓ (γ w) = b) (hzero : ∀ᶠ x in 𝓝 (γ w), ℓ x = b → H x = 0) :

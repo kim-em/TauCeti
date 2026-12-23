@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Integral.Circle.ContinuousMap
 public import TauCeti.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Analysis.Analytic.Basic
 
+set_option doc.verso true
+
 /-! # Integrating parameter power series over a circle
 
 A power series with values in the continuous functions on a circle is a parameter expansion
@@ -21,12 +23,12 @@ with no uniform control are not sufficient. The parameter space may be any compl
 space. No analyticity in the contour variable is required. For an incomplete codomain,
 Mathlib defines the integral to be zero, so the conclusions are trivial in that case.
 
-The integrated coefficient series is the composition of `TauCeti.circleIntegralCLM` with
+The integrated coefficient series is the composition of {name}`TauCeti.circleIntegralCLM` with
 the original formal multilinear series.
 
 ## References
 
-L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section

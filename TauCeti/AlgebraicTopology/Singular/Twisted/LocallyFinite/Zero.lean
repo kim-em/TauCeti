@@ -12,40 +12,45 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Basic
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
 import TauCeti.Topology.Connected.ProperRay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-zero Borel–Moore homology of spaces without compact components
 
-Let `X` be a locally compact, σ-compact Hausdorff space which is locally path-connected and none
-of whose connected components is compact, for instance a second-countable manifold without
-compact components. Then degree-zero Borel–Moore homology of `X` vanishes, for every local
-coefficient system `L` (`TauCeti.LocalCoefficientSystem.isZero_borelMooreHomology_zero`). In
-contrast, zeroth singular homology is the colimit of `L` over the fundamental groupoid, which is
-nonzero for a nonzero constant system. In Borel–Moore homology a point can be pushed off to
-infinity along a proper ray, because the infinite chain swept out by the ray is locally finite.
+Let $`X` be a locally compact, σ-compact Hausdorff space which is locally path-connected and none of
+whose connected components is compact, for instance a second-countable manifold without compact
+components. Then degree-zero Borel–Moore homology of $`X` vanishes, for every local coefficient
+system $`L` ({forward}`TauCeti.LocalCoefficientSystem.isZero_borelMooreHomology_zero`). In contrast,
+zeroth singular homology is the colimit of $`L` over the fundamental groupoid, which is nonzero for
+a nonzero constant system. In Borel–Moore homology a point can be pushed off to infinity along a
+proper ray, because the infinite chain swept out by the ray is locally finite.
 
-Concretely, every locally finite `0`-chain `c` is the boundary of a locally finite `1`-chain
-(`TauCeti.LocalCoefficientSystem.locallyFiniteBoundary_zero_surjective`). The points `p i` where `c`
-has a nonzero coefficient `c i` form a locally finite family, so they start a locally finite
-family of rays: paths `q i k` from `z i k` to `z i (k + 1)` with `z i 0 = p i`
-(`TauCeti.exists_locallyFinite_range_path`). Transporting `c i` along the first `k` paths of its
-ray gives a coefficient `m i k` in the fibre at `z i k`. The singular `1`-simplex of `q i k`
-carrying `-m i k` has boundary `[z i k] m i k - [z i (k + 1)] m i (k + 1)`
-(`TauCeti.LocalCoefficientSystem.d_ιTwistedChainComplex_simplex₁_apply`). These chains lie on the
-locally finite family of path images, so their sum is locally finite, and its boundary is the sum
-of their boundaries (`locallyFiniteBoundary_locallyFiniteSum`), which telescopes along each
-ray to `[p i] c i`.
+Concretely, every locally finite $`0`-chain $`c` is the boundary of a locally finite $`1`-chain
+({forward}`TauCeti.LocalCoefficientSystem.locallyFiniteBoundary_zero_surjective`). The points
+$`p(i)` where $`c` has a nonzero coefficient $`c(i)` form a locally finite family, so they start a
+locally finite family of rays: paths $`q(i, k)` from $`z(i, k)` to $`z(i, k + 1)` with
+$`z(i, 0) = p(i)` ({name}`TauCeti.exists_locallyFinite_range_path`). Transporting $`c(i)` along the
+first $`k` paths of its ray gives a coefficient $`m(i, k)` in the fibre at $`z(i, k)`. The singular
+$`1`-simplex of $`q(i, k)` carrying $`-m(i, k)` has boundary
+$`[z(i, k)]\, m(i, k) - [z(i, k + 1)]\, m(i, k + 1)`
+({name}`TauCeti.LocalCoefficientSystem.d_ιTwistedChainComplex_simplex₁_apply`). These chains lie on
+the locally finite family of path images, so their sum is locally finite, and its boundary is the
+sum of their boundaries
+({name (full := TauCeti.LocalCoefficientSystem.locallyFiniteBoundary_locallyFiniteSum)}`locallyFiniteBoundary_locallyFiniteSum`),
+which telescopes along each ray to $`[p(i)]\, c(i)`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.locallyFiniteBoundary_zero_surjective`: every locally finite
-  `0`-chain is a boundary.
-* `TauCeti.LocalCoefficientSystem.isZero_borelMooreHomology_zero`: degree-zero Borel–Moore
+* {forward}`TauCeti.LocalCoefficientSystem.locallyFiniteBoundary_zero_surjective`: every locally
+  finite $`0`-chain is a boundary.
+* {forward}`TauCeti.LocalCoefficientSystem.isZero_borelMooreHomology_zero`: degree-zero Borel–Moore
   homology vanishes.
 
 ## References
 
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Graduate Texts in Mathematics 170, Chapter V
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Graduate Texts in Mathematics 170, Chapter V
   (Borel–Moore homology of noncompact spaces).
 -/
 
@@ -63,7 +68,7 @@ open TauCeti.TopCat
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- The path class of the concatenation of the first `k` paths of a sequence of composable
+/-- The path class of the concatenation of the first {lean}`k` paths of a sequence of composable
 paths. -/
 private def rayTransport {z : ℕ → X} (q : ∀ k, Path (z k) (z (k + 1))) (k : ℕ) :
     FundamentalGroupoid.mk (z 0) ⟶ FundamentalGroupoid.mk (z k) :=
@@ -75,8 +80,8 @@ variable [T2Space X] [WeaklyLocallyCompactSpace X] [LocallyPathConnectedSpace X]
   [SigmaCompactSpace X]
 
 /-- On a locally compact, σ-compact, locally path-connected Hausdorff space without compact
-connected components, every locally finite `0`-chain with local coefficients is the boundary of a
-locally finite `1`-chain: each point carrying a coefficient is joined to infinity by a proper
+connected components, every locally finite $`0`-chain with local coefficients is the boundary of a
+locally finite $`1`-chain: each point carrying a coefficient is joined to infinity by a proper
 ray. -/
 theorem locallyFiniteBoundary_zero_surjective
     (hX : ∀ x : X, ¬IsCompact (connectedComponent x)) :
@@ -135,7 +140,7 @@ theorem locallyFiniteBoundary_zero_surjective
         (fun h ↦ hi (Subtype.ext h)) _]
     exact twistedChainComplexCoeff_ιTwistedChainComplex_apply L ρ (c ρ)
 
-/-- **Degree-zero Borel–Moore homology vanishes on spaces without compact components.** On a
+/-- *Degree-zero Borel–Moore homology vanishes on spaces without compact components.* On a
 locally compact, σ-compact, locally path-connected Hausdorff space none of whose connected
 components is compact, degree-zero Borel–Moore homology with coefficients in any local coefficient
 system is zero. -/

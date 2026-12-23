@@ -18,112 +18,131 @@ import TauCeti.AlgebraicTopology.Singular.LocalHomology.TopHomology
 import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
 import TauCeti.CategoryTheory.Groupoid.ConnectedFunctor
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top homology of even-dimensional real projective space with twisted coefficients
 
-Real projective space `ℝPᴺ` is the quotient of the unit sphere `Sᴺ` by the antipode `x ↦ -x`, and
-the quotient map is a double cover (`TauCeti.RealProjectiveSpace.isCoveringMap_coverHom`). The
-sign local system of the antipode (the deck transformation `TauCeti.RealProjectiveSpace.antipode`)
-over it (`IsCoveringMap.signLocalSystem`) has as fibre over `[x]`
-the functions on `{x, -x}` with values in `R` changing sign under the antipode; these are the
-twisted coefficients of `ℝPᴺ`, written `sign` below.
+Real projective space $`\mathbb{R}P^N` is the quotient of the unit sphere $`S^N` by the antipode
+$`x \mapsto -x`, and the quotient map is a double cover
+({name}`TauCeti.RealProjectiveSpace.isCoveringMap_coverHom`). The sign local system of the antipode
+(the deck transformation {name}`TauCeti.RealProjectiveSpace.antipode`) over it
+({name}`IsCoveringMap.signLocalSystem`) has as fibre over $`[x]` the functions on $`\{x, -x\}` with
+values in $`R` changing sign under the antipode; these are the twisted coefficients of
+$`\mathbb{R}P^N`, written $`\operatorname{sign}` below.
 
-For even `N > 0` the untwisted top homology vanishes, `H_N(ℝPᴺ; R) = 0` as soon as `2` is not
-a right zero divisor in `R` (`TauCeti.RealProjectiveSpace.isZero_singularHomology_of_even`), and
-so does `H_{N+1}(ℝPᴺ; R)`. The coefficient long exact sequence of `0 ⟶ sign ⟶ R[p⁻¹ b] ⟶ R ⟶ 0` then
-identifies `H_N(ℝPᴺ; sign)` with the homology `H_N(Sᴺ; R)` of the cover
-(`IsCoveringMap.bijective_signHomologyToCover_of_isZero`), which is a copy of `R`. So
+For even $`N > 0` the untwisted top homology vanishes, $`H_N(\mathbb{R}P^N; R) = 0` as soon as $`2`
+is not a right zero divisor in $`R`
+({name}`TauCeti.RealProjectiveSpace.isZero_singularHomology_of_even`), and so does
+$`H_{N+1}(\mathbb{R}P^N; R)`. The coefficient long exact sequence of
+$`0 \to \operatorname{sign} \to R[p^{-1} b] \to R \to 0` then identifies
+$`H_N(\mathbb{R}P^N; \operatorname{sign})` with the homology $`H_N(S^N; R)` of the cover
+({name}`IsCoveringMap.bijective_signHomologyToCover_of_isZero`), which is a copy of $`R`. So
 
-`H_N(ℝPᴺ; sign) ≅ R`
+$`H_N(\mathbb{R}P^N; \operatorname{sign}) \cong R`
 
-(`TauCeti.RealProjectiveSpace.twistedHomologyTopLinearEquivOfEven`): the even-dimensional real
-projective spaces have no integral fundamental class, while their top homology with twisted
-integer coefficients is infinite cyclic, read on the cover by the fundamental class of `Sᴺ`. For
-`N = 2` this is `H₂(ℝP²; ℤ) = 0` and `H₂(ℝP²; sign) ≅ ℤ`.
+({forward}`TauCeti.RealProjectiveSpace.twistedHomologyTopLinearEquivOfEven`): the even-dimensional
+real projective spaces have no integral fundamental class, while their top homology with twisted
+integer coefficients is infinite cyclic, read on the cover by the fundamental class of $`S^N`. For
+$`N = 2` this is $`H_2(\mathbb{R}P^2; \mathbb{Z}) = 0` and
+$`H_2(\mathbb{R}P^2; \operatorname{sign}) \cong \mathbb{Z}`.
 
-For even `N > 0` these twisted integer coefficients are the orientation local system of `ℝPᴺ`.
-On the manifold `ℙ ℝ (Fin (N + 1) → ℝ)`, homeomorphic to `ℝPᴺ`
-(`TauCeti.RealProjectiveSpace.homeomorphProjectivization`), the orientation local system is the
-local homology system `x ↦ H_N(ℝPᴺ, ℝPᴺ ∖ {x}; ℤ)` (`TauCeti.localHomologySystem`), on which a loop
-acts by its orientation character. Pulled back along the homeomorphism, a loop acts on the sign
-local system by its sign character for the antipodal cover. Both characters are `-1` exactly on
-the nontrivial loop class
-(`RealProjectiveSpace.signCharacter_map_homeomorphProjectivization_symm_eq_orientationCharacter`),
-and both systems have fibres `ℤ`, so they are isomorphic
-(`TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem`). Hence the top homology of
-`ℝPᴺ` with coefficients in its orientation local system is infinite cyclic
-(`TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven`):
+For even $`N > 0` these twisted integer coefficients are the orientation local system of
+$`\mathbb{R}P^N`. On the manifold
+$`\mathbb{P}\,\mathbb{R}(\operatorname{Fin}(N + 1) \to \mathbb{R})`, homeomorphic to
+$`\mathbb{R}P^N` ({name}`TauCeti.RealProjectiveSpace.homeomorphProjectivization`), the orientation
+local system is the local homology system
+$`x \mapsto H_N(\mathbb{R}P^N, \mathbb{R}P^N \setminus \{x\}; \mathbb{Z})`
+({name}`TauCeti.localHomologySystem`), on which a loop acts by its orientation character. Pulled
+back along the homeomorphism, a loop acts on the sign local system by its sign character for the
+antipodal cover. Both characters are $`-1` exactly on the nontrivial loop class
+({name (full := TauCeti.RealProjectiveSpace.signCharacter_map_homeomorphProjectivization_symm_eq_orientationCharacter)}`RealProjectiveSpace.signCharacter_map_homeomorphProjectivization_symm_eq_orientationCharacter`),
+and both systems have fibres $`\mathbb{Z}`, so they are isomorphic
+({forward}`TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem`). Hence the top
+homology of $`\mathbb{R}P^N` with coefficients in its orientation local system is infinite cyclic
+({forward}`TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven`):
 
-`H_N(ℝPᴺ; o) ≅ ℤ`.
+$`H_N(\mathbb{R}P^N; o) \cong \mathbb{Z}`.
 
-Its generators, the twisted fundamental classes `[ℝPᴺ]_or`, live over the fundamental class at
-every point `x`: the localization `H_N(ℝPᴺ; o) → H_N(ℝPᴺ, ℝPᴺ ∖ {x}; o)` sends every nonzero class
-to a nonzero class
-(`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero`), in the
-sense of `TauCeti.LocalCoefficientSystem.LivesOverFundamentalClass`. With sign coefficients this
-is read on the cover
-(`IsCoveringMap.livesOverFundamentalClass_signLocalSystem_of_signHomologyToCover`): a nonzero
-sign class is a nonzero class of `H_N(Sᴺ)`, and the local homology of the sphere at a point over
-`x` detects it (`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_of_ne_zero`).
+Its generators, the twisted fundamental classes $`[\mathbb{R}P^N]_{\mathrm{or}}`, live over the
+fundamental class at every point $`x`: the localization
+$`H_N(\mathbb{R}P^N; o) \to H_N(\mathbb{R}P^N, \mathbb{R}P^N \setminus \{x\}; o)` sends every
+nonzero class to a nonzero class
+({forward}`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero`),
+in the sense of {name}`TauCeti.LocalCoefficientSystem.LivesOverFundamentalClass`. With sign
+coefficients this is read on the cover
+({name}`IsCoveringMap.livesOverFundamentalClass_signLocalSystem_of_signHomologyToCover`): a nonzero
+sign class is a nonzero class of $`H_N(S^N)`, and the local homology of the sphere at a point over
+$`x` detects it ({forward}`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_of_ne_zero`).
 
-Untwisted, the top class of the cover is read at the two points `x` and `-x` over a point `b`
-through one local orientation of `ℝPᴺ` at `b`, by the local homology isomorphisms of the cover.
-For `N = n + 1` the reading at `-x` of a class of `Hₙ₊₁(Sⁿ⁺¹; R)` is `(-1) ^ (n + 2)` times its
-reading at `x`, since the antipode acts on the localizations by that sign
-(`TauCeti.RealProjectiveSpace.singularHomologyπ_comp_localHomologyMap_antipode`), and the reading
-of a nonzero class with coefficients in a module is nonzero. These two results are, in the
-namespace `TauCeti.RealProjectiveSpace`,
-`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode` and
-`localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`. So for even
-`N` a nonzero class of `H_N(Sᴺ)`, such as the fundamental class `[Sᴺ]`, reads `(u, -u)` at the
-two points with `u ≠ 0`. In the namespace `TauCeti.RealProjectiveSpace` the relation `(u, -u)`
-is `singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even`, with
-its form on classes
-`localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`, and `u ≠ 0`
-is `localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`.
-The reading of a fundamental class of `Sᴺ` generates the local homology of `ℝPᴺ` at `b`, since
-the local homology isomorphisms of the cover carry generators to generators. So with integer
-coefficients `u` is a generator, and through any identification of that local homology with `ℤ`,
-a local orientation at `b`, the reading is `±(1, -1)`, which in the same namespace is
-`exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`.
-It is nonzero, although `ℝPᴺ` has no integral fundamental class, and its sign is set by the
-choice of the local orientation. The twisted coefficients absorb this sign.
+Untwisted, the top class of the cover is read at the two points $`x` and $`-x` over a point $`b`
+through one local orientation of $`\mathbb{R}P^N` at $`b`, by the local homology isomorphisms of the
+cover. For $`N = n + 1` the reading at $`-x` of a class of $`H_{n+1}(S^{n+1}; R)` is $`(-1)^{n + 2}`
+times its reading at $`x`, since the antipode acts on the localizations by that sign
+({forward}`TauCeti.RealProjectiveSpace.singularHomologyπ_comp_localHomologyMap_antipode`), and the
+reading of a nonzero class with coefficients in a module is nonzero. These two results are, in the
+namespace {name}`TauCeti.RealProjectiveSpace`,
+{forward (full := TauCeti.RealProjectiveSpace.singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode)}`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode`
+and
+{forward (full := TauCeti.RealProjectiveSpace.localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero)}`localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`.
+So for even $`N` a nonzero class of $`H_N(S^N)`, such as the fundamental class $`[S^N]`, reads
+$`(u, -u)` at the two points with $`u \ne 0`. In the namespace {name}`TauCeti.RealProjectiveSpace`
+the relation $`(u, -u)` is
+{forward (full := TauCeti.RealProjectiveSpace.singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even)}`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even`,
+with its form on classes
+{forward (full := TauCeti.RealProjectiveSpace.localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even)}`localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`,
+and $`u \ne 0` is
+{forward (full := TauCeti.RealProjectiveSpace.localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero)}`localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`.
+The reading of a fundamental class of $`S^N` generates the local homology of $`\mathbb{R}P^N` at
+$`b`, since the local homology isomorphisms of the cover carry generators to generators. So with
+integer coefficients $`u` is a generator, and through any identification of that local homology with
+$`\mathbb{Z}`, a local orientation at $`b`, the reading is $`\pm(1, -1)`, which in the same
+namespace is
+{forward (full := TauCeti.RealProjectiveSpace.exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even)}`exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`.
+It is nonzero, although $`\mathbb{R}P^N` has no integral fundamental class, and its sign is set by
+the choice of the local orientation. The twisted coefficients absorb this sign.
 
 ## Main definitions
 
-* `TauCeti.RealProjectiveSpace.twistedHomologyTopLinearEquivOfEven`: `H_N(ℝPᴺ; sign) ≅ R` for even
-  `N > 0`.
-* `TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem`: for even `N > 0`, the sign
-  local system of the antipodal cover is the orientation local system of `ℝPᴺ`.
-* `TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven`:
-  `H_N(ℝPᴺ; o) ≅ ℤ` for even `N > 0`.
+* {forward}`TauCeti.RealProjectiveSpace.twistedHomologyTopLinearEquivOfEven`:
+  $`H_N(\mathbb{R}P^N; \operatorname{sign}) \cong R` for even $`N > 0`.
+* {forward}`TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem`: for even $`N > 0`,
+  the sign local system of the antipodal cover is the orientation local system of $`\mathbb{R}P^N`.
+* {forward}`TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven`:
+  $`H_N(\mathbb{R}P^N; o) \cong \mathbb{Z}` for even $`N > 0`.
 
 ## Main results
 
-* `TauCeti.RealProjectiveSpace.livesOverFundamentalClass_of_ne_zero`: for even `N > 0`, every
-  nonzero class of `H_N(ℝPᴺ; sign)` lives over the fundamental class at every point.
-* `TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero`: for even
-  `N > 0`, every nonzero class of `H_N(ℝPᴺ; o)` lives over the fundamental class at every point.
-* In the namespace `TauCeti.RealProjectiveSpace`,
-  `singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode`:
-  read through the cover, a class of `Hₙ₊₁(Sⁿ⁺¹; R)` at `-x` is `(-1) ^ (n + 2)` times the class at
-  `x`.
-* In the namespace `TauCeti.RealProjectiveSpace`,
-  `localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`:
+* {forward}`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_of_ne_zero`: for even $`N > 0`,
+  every nonzero class of $`H_N(\mathbb{R}P^N; \operatorname{sign})` lives over the fundamental class
+  at every point.
+* {forward}`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero`:
+  for even $`N > 0`, every nonzero class of $`H_N(\mathbb{R}P^N; o)` lives over the fundamental
+  class at every point.
+* In the namespace {name}`TauCeti.RealProjectiveSpace`,
+  {forward (full := TauCeti.RealProjectiveSpace.singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode)}`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode`:
+  read through the cover, a class of $`H_{n+1}(S^{n+1}; R)` at $`-x` is $`(-1)^{n + 2}` times the
+  class at $`x`.
+* In the namespace {name}`TauCeti.RealProjectiveSpace`,
+  {forward (full := TauCeti.RealProjectiveSpace.localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero)}`localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`:
   the reading of a nonzero class with coefficients in a module is nonzero.
-* In the namespace `TauCeti.RealProjectiveSpace`,
-  `singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even` and
-  `localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`: for even
-  `n + 1`, the reading at `-x`, carried back to the image of `x`, is minus the reading at `x`.
-* In the namespace `TauCeti.RealProjectiveSpace`,
-  `exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`: for even `n + 1`,
-  through a local orientation at `b`, a fundamental class of `Sⁿ⁺¹` reads `(ε, -ε)` for a unit
-  `ε` at the two points over `b`; with integer coefficients this is `(1, -1)` or `(-1, 1)`.
+* In the namespace {name}`TauCeti.RealProjectiveSpace`,
+  {forward (full := TauCeti.RealProjectiveSpace.singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even)}`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even`
+  and
+  {forward (full := TauCeti.RealProjectiveSpace.localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even)}`localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`:
+  for even $`n + 1`, the reading at $`-x`, carried back to the image of $`x`, is minus the reading
+  at $`x`.
+* In the namespace {name}`TauCeti.RealProjectiveSpace`,
+  {forward (full := TauCeti.RealProjectiveSpace.exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even)}`exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`:
+  for even $`n + 1`, through a local orientation at $`b`, a fundamental class of $`S^{n+1}` reads
+  $`(\varepsilon, -\varepsilon)` for a unit $`\varepsilon` at the two points over $`b`; with integer
+  coefficients this is $`(1, -1)` or $`(-1, 1)`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H, for homology with local coefficients, the local system of a covering space and the
   twisted integer coefficients of a nonorientable manifold, Section 3.3 for the orientation local
   system and orientation characters, and Example 2.42 for the homology of real projective
@@ -143,10 +162,11 @@ namespace TauCeti.RealProjectiveSpace
 
 variable (R : Type) [Ring R] {N : ℕ}
 
-/-- **Top homology of even-dimensional real projective space with sign coefficients.** For even
-`N > 0` and a ring `R` in which `2` is not a right zero divisor, `H_N(ℝPᴺ; sign) ≅ R`. Reading a
-twisted class on the antipodal cover identifies it with a class of `H_N(Sᴺ; R) ≅ R`, which is
-possible because the untwisted groups `H_N(ℝPᴺ; R)` and `H_{N+1}(ℝPᴺ; R)` vanish. -/
+/-- *Top homology of even-dimensional real projective space with sign coefficients.* For even
+$`N > 0` and a ring {lean}`R` in which $`2` is not a right zero divisor,
+$`H_N(\mathbb{R}P^N; \operatorname{sign}) \cong R`. Reading a twisted class on the antipodal cover
+identifies it with a class of $`H_N(S^N; R) \cong R`, which is possible because the untwisted groups
+$`H_N(\mathbb{R}P^N; R)` and $`H_{N+1}(\mathbb{R}P^N; R)` vanish. -/
 def twistedHomologyTopLinearEquivOfEven (h2 : IsRightRegular (2 : R)) (hN : Even N)
     (hN0 : N ≠ 0) :
     twistedHomology
@@ -170,9 +190,9 @@ def twistedHomologyTopLinearEquivOfEven (h2 : IsRightRegular (2 : R)) (hN : Even
     ((ContinuousMap.HomotopyEquiv.refl _).singularHomologySphereIso (ModuleCat.of R R)
       finrank_euclideanSpace_fin (Nat.one_le_iff_ne_zero.2 hN0)).toLinearEquiv
 
-/-- The equivalence `twistedHomologyTopLinearEquivOfEven` reads a twisted class on the antipodal
-cover (`IsCoveringMap.signHomologyToCover`) and identifies the top homology of the sphere with
-`R`. -/
+/-- The equivalence {name}`twistedHomologyTopLinearEquivOfEven` reads a twisted class on the
+antipodal cover ({name}`IsCoveringMap.signHomologyToCover`) and identifies the top homology of the
+sphere with {lean}`R`. -/
 @[simp]
 theorem twistedHomologyTopLinearEquivOfEven_apply (h2 : IsRightRegular (2 : R)) (hN : Even N)
     (hN0 : N ≠ 0) (g : twistedHomology
@@ -189,8 +209,8 @@ theorem twistedHomologyTopLinearEquivOfEven_apply (h2 : IsRightRegular (2 : R)) 
 
 section Orientation
 
-/-- At `x`, a sign function `f` goes to `f e • z`, for a point `e` over `x` and a local
-orientation `z` at `x`. -/
+/-- At {lean}`x`, a sign function $`f` goes to $`f e \cdot z`, for a point {lean}`e` over {lean}`x`
+and a local orientation {lean}`z` at {lean}`x`. -/
 private def fiberEquiv {x : ℙ ℝ (Fin (N + 1) → ℝ)}
     (e : coverHom N ⁻¹' {(homeomorphProjectivization N).symm x})
     (z : LocalOrientation (ℙ ℝ (Fin (N + 1) → ℝ)) x N) :
@@ -217,15 +237,17 @@ private theorem fiberEquiv_apply {x : ℙ ℝ (Fin (N + 1) → ℝ)}
   (LocalOrientation.linearEquiv_apply (Module.finrank_fin_fun ℝ) z _).trans
     (congrArg (· • z.val) (signFiberEquiv_apply _ _ e _))
 
-/-- **The sign local system of `ℝPᴺ` is its orientation local system**, for even `N > 0`. On the
-manifold `ℙ ℝ (Fin (N + 1) → ℝ)`, the sign local system of the antipodal cover, pulled back along
-the homeomorphism with `ℝPᴺ = Sᴺ/±1`, is isomorphic to the local homology system
-`x ↦ H_N(ℙ ℝ (Fin (N + 1) → ℝ), ℙ ℝ (Fin (N + 1) → ℝ) ∖ {x}; ℤ)`, the orientation local system
-of the manifold. Both are rank one, and a loop acts on both by the same sign
-(`signCharacter_map_homeomorphProjectivization_symm_eq_orientationCharacter`). The
-isomorphism depends on a base point `x`, a point `e` of the sphere over `x` and a local
-orientation `z` at `x`: at `x` it sends a sign function `f` to `f e • z`
-(`TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem_hom_app_mk_apply`). -/
+/-- *The sign local system of $`\mathbb{R}P^N` is its orientation local system*, for even $`N > 0`.
+On the manifold {lean}`ℙ ℝ (Fin (N + 1) → ℝ)`, the sign local system of the antipodal cover, pulled
+back along the homeomorphism with $`\mathbb{R}P^N = S^N/\pm 1`, is isomorphic to the local homology
+system
+$`x \mapsto H_N(\mathbb{P}\,\mathbb{R}(\operatorname{Fin}(N + 1) \to \mathbb{R}), \mathbb{P}\,\mathbb{R}(\operatorname{Fin}(N + 1) \to \mathbb{R}) \setminus \{x\}; \mathbb{Z})`,
+the orientation local system of the manifold. Both are rank one, and a loop acts on both by the same
+sign ({name}`signCharacter_map_homeomorphProjectivization_symm_eq_orientationCharacter`). The
+isomorphism depends on a base point {lean}`x`, a point {lean}`e` of the sphere over {lean}`x` and a
+local orientation {lean}`z` at {lean}`x`: at {lean}`x` it sends a sign function $`f` to
+$`f e \cdot z`
+({forward}`TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem_hom_app_mk_apply`). -/
 def signLocalSystemIsoLocalHomologySystem (hN : Even N) (hN0 : N ≠ 0)
     (x : ℙ ℝ (Fin (N + 1) → ℝ)) (e : coverHom N ⁻¹' {(homeomorphProjectivization N).symm x})
     (z : LocalOrientation (ℙ ℝ (Fin (N + 1) → ℝ)) x N) :
@@ -265,8 +287,8 @@ def signLocalSystemIsoLocalHomologySystem (hN : Even N) (hN0 : N ≠ 0)
         signCharacter_map_homeomorphProjectivization_symm_eq_orientationCharacter hN hN0, smul_smul]
       exact congrArg (· • z.val) (mul_comm _ _)
 
-/-- At the base point `x`, the isomorphism `signLocalSystemIsoLocalHomologySystem` sends a sign
-function `f` to `f e • z`. -/
+/-- At the base point {lean}`x`, the isomorphism {name}`signLocalSystemIsoLocalHomologySystem` sends
+a sign function {lean}`f` to $`f e \cdot z`. -/
 theorem signLocalSystemIsoLocalHomologySystem_hom_app_mk_apply (hN : Even N) (hN0 : N ≠ 0)
     (x : ℙ ℝ (Fin (N + 1) → ℝ)) (e : coverHom N ⁻¹' {(homeomorphProjectivization N).symm x})
     (z : LocalOrientation (ℙ ℝ (Fin (N + 1) → ℝ)) x N)
@@ -285,16 +307,17 @@ theorem signLocalSystemIsoLocalHomologySystem_hom_app_mk_apply (hN : Even N) (hN
   erw [Groupoid.natIsoOfEnd_app_self]
   exact fiberEquiv_apply e z f
 
-/-- **Top homology of even-dimensional real projective space with orientation coefficients.**
-For even `N > 0`, the top homology of the manifold `ℙ ℝ (Fin (N + 1) → ℝ)` with coefficients in
-its orientation local system, the local homology system in degree `N`, is infinite cyclic:
-`H_N(ℝPᴺ; o) ≅ ℤ`, while its untwisted integral top homology vanishes
-(`TauCeti.RealProjectiveSpace.nontrivial_singularHomology_projectivization_top_iff`). The
+/-- *Top homology of even-dimensional real projective space with orientation coefficients.* For even
+$`N > 0`, the top homology of the manifold {lean}`ℙ ℝ (Fin (N + 1) → ℝ)` with coefficients in its
+orientation local system, the local homology system in degree {lean}`N`, is infinite cyclic:
+$`H_N(\mathbb{R}P^N; o) \cong \mathbb{Z}`, while its untwisted integral top homology vanishes
+({name}`TauCeti.RealProjectiveSpace.nontrivial_singularHomology_projectivization_top_iff`). The
 equivalence carries the orientation local system to the sign local system of the antipodal cover
-through `TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem`, whose base point `x`,
-point `e` over it and local orientation `z` it takes as data, and then applies
-`TauCeti.RealProjectiveSpace.twistedHomologyTopLinearEquivOfEven`
-(`TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven_apply`). -/
+through {name}`TauCeti.RealProjectiveSpace.signLocalSystemIsoLocalHomologySystem`, whose base point
+{lean}`x`, point {lean}`e` over it and local orientation {lean}`z` it takes as data, and then
+applies {name}`TauCeti.RealProjectiveSpace.twistedHomologyTopLinearEquivOfEven`
+({forward}`TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven_apply`).
+-/
 def twistedHomologyLocalHomologySystemTopLinearEquivOfEven (hN : Even N) (hN0 : N ≠ 0)
     (x : ℙ ℝ (Fin (N + 1) → ℝ)) (e : coverHom N ⁻¹' {(homeomorphProjectivization N).symm x})
     (z : LocalOrientation (ℙ ℝ (Fin (N + 1) → ℝ)) x N) :
@@ -305,9 +328,9 @@ def twistedHomologyLocalHomologySystemTopLinearEquivOfEven (hN : Even N) (hN0 : 
     (homeomorphProjectivization N).symm.toHomotopyEquiv.twistedHomologyIso _ N).toLinearEquiv ≪≫ₗ
   twistedHomologyTopLinearEquivOfEven ℤ (IsRegular.of_ne_zero two_ne_zero).right hN hN0
 
-/-- The equivalence `twistedHomologyLocalHomologySystemTopLinearEquivOfEven` changes coefficients
-to the pulled-back sign local system, pushes forward to `ℝPᴺ = Sᴺ/±1` along the homeomorphism and
-applies `twistedHomologyTopLinearEquivOfEven`. -/
+/-- The equivalence {name}`twistedHomologyLocalHomologySystemTopLinearEquivOfEven` changes
+coefficients to the pulled-back sign local system, pushes forward to $`\mathbb{R}P^N = S^N/\pm 1`
+along the homeomorphism and applies {name}`twistedHomologyTopLinearEquivOfEven`. -/
 theorem twistedHomologyLocalHomologySystemTopLinearEquivOfEven_apply (hN : Even N) (hN0 : N ≠ 0)
     (x : ℙ ℝ (Fin (N + 1) → ℝ)) (e : coverHom N ⁻¹' {(homeomorphProjectivization N).symm x})
     (z : LocalOrientation (ℙ ℝ (Fin (N + 1) → ℝ)) x N)
@@ -334,11 +357,12 @@ end Orientation
 
 section LivesOver
 
-/-- **A nonzero sign class of `ℝPᴺ` lives over the fundamental class at every point**, for even
-`N > 0` and a ring `R` in which `2` is not a right zero divisor: the localization
-`H_N(ℝPᴺ; sign) → H_N(ℝPᴺ, ℝPᴺ ∖ {b}; sign)` sends every nonzero class to a nonzero class. On the
-cover the class is a nonzero class of `H_N(Sᴺ; R)`, and its image in the local homology of `Sᴺ` at
-a point over `b` is nonzero, since `Sᴺ` is a compact connected manifold. -/
+/-- *A nonzero sign class of $`\mathbb{R}P^N` lives over the fundamental class at every point*, for
+even $`N > 0` and a ring {lean}`R` in which $`2` is not a right zero divisor: the localization
+$`H_N(\mathbb{R}P^N; \operatorname{sign}) \to H_N(\mathbb{R}P^N, \mathbb{R}P^N \setminus \{b\}; \operatorname{sign})`
+sends every nonzero class to a nonzero class. On the cover the class is a nonzero class of
+$`H_N(S^N; R)`, and its image in the local homology of $`S^N` at a point over {lean}`b` is nonzero,
+since $`S^N` is a compact connected manifold. -/
 theorem livesOverFundamentalClass_of_ne_zero (h2 : IsRightRegular (2 : R)) (hN : Even N)
     (hN0 : N ≠ 0)
     {α : twistedHomology
@@ -368,14 +392,14 @@ theorem livesOverFundamentalClass_of_ne_zero (h2 : IsRightRegular (2 : R)) (hN :
     singularHomologyToLocalHomology_injective (ModuleCat.of R R) (E := EuclideanSpace ℝ (Fin N))
       finrank_euclideanSpace_fin e (h.trans (map_zero _).symm)
 
-/-- **A nonzero class of `ℝPᴺ` with orientation coefficients lives over the fundamental class at
-every point**, for even `N > 0`. On the manifold `ℙ ℝ (Fin (N + 1) → ℝ)`, with coefficients in its
-orientation local system `o`, the local homology system in degree `N`, the localization
-`H_N(ℝPᴺ; o) → H_N(ℝPᴺ, ℝPᴺ ∖ {x}; o)` sends every nonzero class to a nonzero class. Since
-`H_N(ℝPᴺ; o) ≅ ℤ`
-(`TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven`), this
-applies to both generators, the twisted fundamental classes `[ℝPᴺ]_or`, while the untwisted
-integral top homology vanishes. -/
+/-- *A nonzero class of $`\mathbb{R}P^N` with orientation coefficients lives over the fundamental
+class at every point*, for even $`N > 0`. On the manifold {lean}`ℙ ℝ (Fin (N + 1) → ℝ)`, with
+coefficients in its orientation local system $`o`, the local homology system in degree {lean}`N`,
+the localization $`H_N(\mathbb{R}P^N; o) \to H_N(\mathbb{R}P^N, \mathbb{R}P^N \setminus \{x\}; o)`
+sends every nonzero class to a nonzero class. Since $`H_N(\mathbb{R}P^N; o) \cong \mathbb{Z}`
+({name}`TauCeti.RealProjectiveSpace.twistedHomologyLocalHomologySystemTopLinearEquivOfEven`), this
+applies to both generators, the twisted fundamental classes $`[\mathbb{R}P^N]_{\mathrm{or}}`, while
+the untwisted integral top homology vanishes. -/
 theorem livesOverFundamentalClass_localHomologySystem_of_ne_zero (hN : Even N) (hN0 : N ≠ 0)
     {c : twistedHomology (X := TopCat.of (ℙ ℝ (Fin (N + 1) → ℝ)))
       (localHomologySystem (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ))
@@ -427,10 +451,12 @@ universe u v
 
 variable {A : Type u} [Category.{v} A] [HasCoproducts.{0} A] [Abelian A] (R : A) (n : ℕ)
 
-/-- **The antipode on the localizations of `Hₙ₊₁(Sⁿ⁺¹)`.** The localization
-`Hₙ₊₁(Sⁿ⁺¹; R) ⟶ Hₙ₊₁(Sⁿ⁺¹, Sⁿ⁺¹ ∖ {x}; R)` at `x`, followed by the map to the local homology at
-`-x` induced by the antipode, is `(-1) ^ (n + 2)` times the localization at `-x`: the antipode acts
-on `Hₙ₊₁(Sⁿ⁺¹; R)` by `(-1) ^ (n + 2)` (`TauCeti.singularHomologyFunctor_map_sphere_neg`). -/
+/-- *The antipode on the localizations of $`H_{n+1}(S^{n+1})`.* The localization
+$`H_{n+1}(S^{n+1}; R) \to H_{n+1}(S^{n+1}, S^{n+1} \setminus \{x\}; R)` at {lean}`x`, followed by
+the map to the local homology at $`-x` induced by the antipode, is $`(-1)^{n + 2}` times the
+localization at $`-x`: the antipode acts on $`H_{n+1}(S^{n+1}; R)` by $`(-1)^{n + 2}`
+({name}`TauCeti.singularHomologyFunctor_map_sphere_neg`).
+-/
 theorem singularHomologyπ_comp_localHomologyMap_antipode
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1) :
     (TopPair.ofSubset ({x}ᶜ :
@@ -464,25 +490,26 @@ theorem singularHomologyπ_comp_localHomologyMap_antipode
             R (n + 1)) := Preadditive.zsmul_comp _ _ _
     _ = _ := by rw [Category.id_comp]
 
-/-- **A top class of `Sⁿ⁺¹` read at the two points over a point of `ℝPⁿ⁺¹`.** Let `c` be a class
-of `Hₙ₊₁(Sⁿ⁺¹; R)`, and read its localizations at `x` and at the antipodal point `-x` in the local
-homology of `ℝPⁿ⁺¹` at their common image `b`, through the local homology isomorphisms of the
-cover `Sⁿ⁺¹ → ℝPⁿ⁺¹`, that is, through one and the same local orientation at `b`. Then the reading
-at `-x` is `(-1) ^ (n + 2)` times the reading at `x`: the antipode carries a neighbourhood of `x`
-onto one of `-x` over the same neighbourhood of `b`, and it acts on `Hₙ₊₁(Sⁿ⁺¹; R)` by
-`(-1) ^ (n + 2)`.
+/-- *A top class of $`S^{n+1}` read at the two points over a point of $`\mathbb{R}P^{n+1}`.* Let
+$`c` be a class of $`H_{n+1}(S^{n+1}; R)`, and read its localizations at {lean}`x` and at the
+antipodal point $`-x` in the local homology of $`\mathbb{R}P^{n+1}` at their common image $`b`,
+through the local homology isomorphisms of the cover $`S^{n+1} \to \mathbb{R}P^{n+1}`, that is,
+through one and the same local orientation at $`b`. Then the reading at $`-x` is $`(-1)^{n + 2}`
+times the reading at {lean}`x`: the antipode carries a neighbourhood of {lean}`x` onto one of $`-x`
+over the same neighbourhood of $`b`, and it acts on $`H_{n+1}(S^{n+1}; R)` by $`(-1)^{n + 2}`.
 
-The point `-x` is written `(antipode (n + 1)).val x`, and the target `Hₙ₊₁(ℝPⁿ⁺¹, ℝPⁿ⁺¹ ∖ {b})` of
-the reading at `x` is read at the image of `-x` by restriction along the equality of the two
-points. For even `n + 1`, as for the double cover `S² → ℝP²`, a nonzero class such as the
-fundamental class `[Sⁿ⁺¹]` thus reads `(u, -u)` at the two points of the fibre, with `u ≠ 0`
-(`localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`).
-For `[Sⁿ⁺¹]` with integer coefficients `u` is a generator, so the reading is `±(1, -1)`
-(`exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`). Read instead
-with coefficients pulled back from the orientation local system of `ℝPⁿ⁺¹`, the two factors of
-the local orientation at `b` contract and the sign is absorbed, which is why the twisted class
-`[ℝPⁿ⁺¹]_or` lives over the fundamental class
-(`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero`). -/
+The point $`-x` is written {lean}`(antipode (n + 1)).val x`, and the target
+$`H_{n+1}(\mathbb{R}P^{n+1}, \mathbb{R}P^{n+1} \setminus \{b\})` of the reading at {lean}`x` is read
+at the image of $`-x` by restriction along the equality of the two points. For even $`n + 1`, as for
+the double cover $`S^2 \to \mathbb{R}P^2`, a nonzero class such as the fundamental class
+$`[S^{n+1}]` thus reads $`(u, -u)` at the two points of the fibre, with $`u \ne 0`
+({forward}`localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero`). For
+$`[S^{n+1}]` with integer coefficients $`u` is a generator, so the reading is $`\pm(1, -1)`
+({forward}`exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even`). Read instead with
+coefficients pulled back from the orientation local system of $`\mathbb{R}P^{n+1}`, the two factors
+of the local orientation at $`b` contract and the sign is absorbed, which is why the twisted class
+$`[\mathbb{R}P^{n+1}]_{\mathrm{or}}` lives over the fundamental class
+({name}`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero`). -/
 theorem singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1) :
     (TopPair.ofSubset ({(antipode (n + 1)).val x}ᶜ :
@@ -517,12 +544,12 @@ theorem singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode
       rw [mul_smul, ← Preadditive.zsmul_comp, ← singularHomologyπ_comp_localHomologyMap_antipode]
       exact congrArg (_ • ·) ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) hdeck))
 
-/-- The reading of a nonzero class of `Hₙ₊₁(Sⁿ⁺¹; N)` at a point `x`, in the local homology of
-`ℝPⁿ⁺¹` at the image of `x` through the local homology isomorphism of the cover, is nonzero: the
-local homology of the sphere at a point detects its top homology. Together with
-`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode`,
-a nonzero class of `Hₙ₊₁(Sⁿ⁺¹; N)` reads `(u, (-1) ^ (n + 2) u)` with `u ≠ 0` at the two points
-over every point of `ℝPⁿ⁺¹`. -/
+/-- The reading of a nonzero class of $`H_{n+1}(S^{n+1}; N)` at a point {lean}`x`, in the local
+homology of $`\mathbb{R}P^{n+1}` at the image of {lean}`x` through the local homology isomorphism of
+the cover, is nonzero: the local homology of the sphere at a point detects its top homology.
+Together with {name}`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode`, a
+nonzero class of $`H_{n+1}(S^{n+1}; N)` reads $`(u, (-1)^{n + 2} u)` with $`u \ne 0` at the two
+points over every point of $`\mathbb{R}P^{n+1}`. -/
 theorem localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_ne_zero
     {k : Type} [Ring k] (N : ModuleCat.{0} k)
     {c : (SSet.homology (TopCat.toSSet.obj (TopCat.of (sphere
@@ -541,14 +568,13 @@ theorem localHomologyIsoOfIsLocalHomeomorph_hom_singularHomologyToLocalHomology_
     (localHomologyIsoOfIsLocalHomeomorph N
       (isCoveringMap_coverHom (n + 1)).isLocalHomeomorph x (n + 1)).hom) (h.trans (map_zero _).symm)
 
-/-- **For even `n + 1`, the reading at `-x`, carried back to the image of `x`, is minus the
-reading at `x`.** Read the classes of `Hₙ₊₁(Sⁿ⁺¹; R)` at `x` and at the antipodal point `-x` in
-the local homology of `ℝPⁿ⁺¹` at their common image `b`, through the local homology isomorphisms
-of the cover.
-Carried back to the local homology at the image of `x` along the equality of the two image points,
-the reading at `-x` is minus the reading at `x`: this is
-`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode`, where the sign
-`(-1) ^ (n + 2)` is `-1`. -/
+/-- *For even $`n + 1`, the reading at $`-x`, carried back to the image of {lean}`x`, is minus the
+reading at {lean}`x`.* Read the classes of $`H_{n+1}(S^{n+1}; R)` at {lean}`x` and at the antipodal
+point $`-x` in the local homology of $`\mathbb{R}P^{n+1}` at their common image $`b`, through the
+local homology isomorphisms of the cover. Carried back to the local homology at the image of
+{lean}`x` along the equality of the two image points, the reading at $`-x` is minus the reading at
+{lean}`x`: this is {name}`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode`,
+where the sign $`(-1)^{n + 2}` is $`-1`. -/
 theorem singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even
     (hn : Even (n + 1)) (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1) :
     (TopPair.ofSubset ({(antipode (n + 1)).val x}ᶜ :
@@ -590,9 +616,10 @@ theorem singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode
   -- pieces are chained by unification rather than by rewriting.
   exact (Category.assoc _ _ _).symm.trans (h.trans e)
 
-/-- `singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even`
-evaluated at a class `μ` of `Hₙ₊₁(Sⁿ⁺¹; N)`: for even `n + 1`, the reading of `μ` at `-x`, carried
-back to the local homology of `ℝPⁿ⁺¹` at the image of `x`, is minus its reading at `x`. -/
+/-- {name}`singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even`
+evaluated at a class {lean}`μ` of $`H_{n+1}(S^{n+1}; N)`: for even $`n + 1`, the reading of
+{lean}`μ` at $`-x`, carried back to the local homology of $`\mathbb{R}P^{n+1}` at the image of
+{lean}`x`, is minus its reading at {lean}`x`. -/
 theorem localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even
     {k : Type} [Ring k] (N : ModuleCat.{0} k) (hn : Even (n + 1))
     (μ : (SSet.homology (TopCat.toSSet.obj (TopCat.of (sphere
@@ -610,18 +637,19 @@ theorem localHomologyRestriction_localHomologyIsoOfIsLocalHomeomorph_hom_antipod
   exact congrArg (fun φ ↦ φ.hom μ)
     (singularHomologyπ_comp_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_comp_of_even N n hn x)
 
-/-- **A fundamental class of `Sⁿ⁺¹` reads `(ε, -ε)` over `ℝPⁿ⁺¹` for a unit `ε`, for even
-`n + 1`.**
-Let `k` be a ring in which every left inverse is a two-sided inverse, such as `ℤ`. Choose a local
-orientation `o` of `ℝPⁿ⁺¹` at the image `b` of `x`, that is, an identification of the local
-homology `Hₙ₊₁(ℝPⁿ⁺¹, ℝPⁿ⁺¹ ∖ {b}; k)` with `k`. Read a fundamental class of `Sⁿ⁺¹` at `x` and at
-`-x` through the cover and through `o`, the reading at `-x` carried back to `b` along the equality
-of the two image points. The two readings are `(ε, -ε)` for a unit `ε` of `k`, the unit being set
-by the choice of `o`. For `k = ℤ` they are `(1, -1)` or `(-1, 1)`, and for `n + 1 = 2` this is the
-untwisted reading of `[S²]` over `ℝP²`: it is nonzero although `ℝP²` has no integral fundamental
-class, and the twisted coefficients of
-`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero` absorb its
-sign. -/
+/-- *A fundamental class of $`S^{n+1}` reads $`(\varepsilon, -\varepsilon)` over
+$`\mathbb{R}P^{n+1}` for a unit $`\varepsilon`, for even $`n + 1`.* Let {lean}`k` be a ring in which
+every left inverse is a two-sided inverse, such as $`\mathbb{Z}`. Choose a local orientation
+{lean}`o` of $`\mathbb{R}P^{n+1}` at the image $`b` of {lean}`x`, that is, an identification of the
+local homology $`H_{n+1}(\mathbb{R}P^{n+1}, \mathbb{R}P^{n+1} \setminus \{b\}; k)` with {lean}`k`.
+Read a fundamental class of $`S^{n+1}` at {lean}`x` and at $`-x` through the cover and through
+{lean}`o`, the reading at $`-x` carried back to $`b` along the equality of the two image points. The
+two readings are $`(\varepsilon, -\varepsilon)` for a unit $`\varepsilon` of {lean}`k`, the unit
+being set by the choice of {lean}`o`. For $`k = \mathbb{Z}` they are $`(1, -1)` or $`(-1, 1)`, and
+for $`n + 1 = 2` this is the untwisted reading of $`[S^2]` over $`\mathbb{R}P^2`: it is nonzero
+although $`\mathbb{R}P^2` has no integral fundamental class, and the twisted coefficients of
+{name}`TauCeti.RealProjectiveSpace.livesOverFundamentalClass_localHomologySystem_of_ne_zero` absorb
+its sign. -/
 theorem exists_unit_localHomologyIsoOfIsLocalHomeomorph_hom_antipode_of_even
     {k : Type} [Ring k] [IsDedekindFiniteMonoid k] (hn : Even (n + 1))
     {μ : (SSet.homology (TopCat.toSSet.obj (TopCat.of (sphere

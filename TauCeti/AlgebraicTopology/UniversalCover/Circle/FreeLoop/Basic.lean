@@ -8,39 +8,49 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.FreeLoop
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.Topology.Circle.FreeLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path components of the free loop space of the circle
 
-The path components of the free loop space `C(S¹, S¹)` are indexed by the winding number: a free
-loop `f` has the degree `ContinuousMap.circleDegree f` of its loop `t ↦ f(e^{2πit})`, and two
-free loops are joined by a path in `C(S¹, S¹)` exactly when they have the same degree
-(`Circle.joined_iff_circleDegree_eq`). Every integer is a degree, so
+The path components of the free loop space $`C(S^1, S^1)` are indexed by the winding number: a free
+loop $`f` has the degree {forward_lean}`ContinuousMap.circleDegree f` of its loop
+$`t \mapsto f(e^{2\pi i t})`, and two free loops are joined by a path in $`C(S^1, S^1)` exactly when
+they have the same degree ({forward}`Circle.joined_iff_circleDegree_eq`). Every integer is a degree,
+so
 
-`π₀(C(S¹, S¹)) ≃ ℤ` (`Circle.freeLoopComponentsEquivInt`),
+$`\pi_0(C(S^1, S^1)) \simeq \mathbb{Z}` ({forward}`Circle.freeLoopComponentsEquivInt`),
 
-and the same holds for the Moore free loop space (`Circle.mooreFreeLoopComponentsEquivInt`).
+and the same holds for the Moore free loop space
+({forward}`Circle.mooreFreeLoopComponentsEquivInt`).
 
-The degree is locally constant on `C(S¹, S¹)` (`ContinuousMap.continuous_circleDegree`), hence
-constant along paths (`Joined.circleDegree_eq`), which is one direction. For the other, each free
-loop is joined to a loop at `1` (`ContinuousMap.joined_toCircle_trans_trans_symm_toBasedLoop`), and
-loops at `1` of equal degree have the same class in `π₁(S¹, 1) ≅ ℤ`
-(`Circle.fundamentalGroupMulEquiv_fromPath`), hence are joined (`Path.joined_toCircle_iff_isConj`).
+The degree is locally constant on $`C(S^1, S^1)` ({name}`ContinuousMap.continuous_circleDegree`),
+hence constant along paths ({forward}`Joined.circleDegree_eq`), which is one direction. For the
+other, each free loop is joined to a loop at $`1`
+({name}`ContinuousMap.joined_toCircle_trans_trans_symm_toBasedLoop`), and loops at $`1` of equal
+degree have the same class in $`\pi_1(S^1, 1) \cong \mathbb{Z}`
+({name}`Circle.fundamentalGroupMulEquiv_fromPath`), hence are joined
+({name}`Path.joined_toCircle_iff_isConj`).
 
 ## Main declarations
 
-* `Circle.joined_iff_circleDegree_eq`: free loops of the circle are joined exactly when they
-  have the same degree.
-* `ContinuousMap.circleDegree_zpow`: the free loop `ζ ↦ ζⁿ` has degree `n`.
-* `ContinuousMap.circleDegree_inv`: the reflection `ζ ↦ ζ⁻¹` has degree `-1`.
-* `Circle.freeLoopComponentsEquivInt`: `π₀(C(S¹, S¹)) ≃ ℤ`, by the degree.
-* `Circle.mooreFreeLoopComponentsEquivInt`: the same for the Moore free loop space.
+* {forward}`Circle.joined_iff_circleDegree_eq`: free loops of the circle are joined exactly when
+  they have the same degree.
+* {forward}`ContinuousMap.circleDegree_zpow`: the free loop $`\zeta \mapsto \zeta^n` has degree
+  $`n`.
+* {forward}`ContinuousMap.circleDegree_inv`: the reflection $`\zeta \mapsto \zeta^{-1}` has degree
+  $`-1`.
+* {forward}`Circle.freeLoopComponentsEquivInt`: $`\pi_0(C(S^1, S^1)) \simeq \mathbb{Z}`, by the
+  degree.
+* {forward}`Circle.mooreFreeLoopComponentsEquivInt`: the same for the Moore free loop space.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.1.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
-  Applications to cotangent bundles*, arXiv:2404.07953, §4 (the components of `𝓛S¹`).
+  Applications to cotangent bundles*, arXiv:2404.07953, §4 (the components of $`\mathcal{L}S^1`).
 -/
 
 public section
@@ -51,7 +61,7 @@ namespace Circle
 
 open TauCeti
 
-/-- **The degree is constant on path components of the free loop space.** -/
+/-- *The degree is constant on path components of the free loop space.* -/
 theorem _root_.Joined.circleDegree_eq {f g : C(Circle, Circle)} (h : Joined f g) :
     f.circleDegree = g.circleDegree := by
   -- the degree is locally constant, hence constant along a path from `f` to `g`
@@ -59,7 +69,7 @@ theorem _root_.Joined.circleDegree_eq {f g : C(Circle, Circle)} (h : Joined f g)
     (ContinuousMap.continuous_circleDegree.comp h.somePath.continuous).isConst_of_preconnectedSpace
       0 1
 
-/-- The free loop `ζ ↦ ζⁿ` of the circle has degree `n`. -/
+/-- The free loop $`\zeta \mapsto \zeta^n` of the circle has degree {lean}`n`. -/
 @[simp]
 theorem _root_.ContinuousMap.circleDegree_zpow (n : ℤ) :
     (⟨(· ^ n), continuous_zpow n⟩ : C(Circle, Circle)).circleDegree = n := by
@@ -74,8 +84,8 @@ theorem _root_.ContinuousMap.circleDegree_zpow (n : ℤ) :
         simp [unitToCircle_apply],
       degree_inv, degree_map_pow, degree_expLoop, mul_one]
 
-/-- **The reflection has degree `-1`.** Inversion `ζ ↦ ζ⁻¹`, complex conjugation on the unit
-circle, is the case `n = -1` of `ContinuousMap.circleDegree_zpow`. -/
+/-- *The reflection has degree $`-1`.* Inversion $`\zeta \mapsto \zeta^{-1}`, complex conjugation on
+the unit circle, is the case $`n = -1` of {name}`ContinuousMap.circleDegree_zpow`. -/
 @[simp]
 theorem _root_.ContinuousMap.circleDegree_inv :
     (Homeomorph.inv Circle).toContinuousMap.circleDegree = -1 := by
@@ -84,8 +94,8 @@ theorem _root_.ContinuousMap.circleDegree_inv :
   ext z
   simp
 
-/-- **Free loops of the circle are classified by their degree.** Two maps `S¹ → S¹` are joined by
-a path in `C(S¹, S¹)` exactly when they have the same degree. -/
+/-- *Free loops of the circle are classified by their degree.* Two maps $`S^1 \to S^1` are joined by
+a path in $`C(S^1, S^1)` exactly when they have the same degree. -/
 theorem joined_iff_circleDegree_eq {f g : C(Circle, Circle)} :
     Joined f g ↔ f.circleDegree = g.circleDegree := by
   refine ⟨Joined.circleDegree_eq, fun hfg ↦ ?_⟩
@@ -103,8 +113,8 @@ theorem joined_iff_circleDegree_eq {f g : C(Circle, Circle)} :
   exact (hf.symm.trans (Path.joined_toCircle_iff_isConj.2
     (((fundamentalGroupMulEquiv 1).injective hπ) ▸ IsConj.refl _))).trans hg
 
-/-- **The path components of the free loop space of the circle are the integers**, by the degree
-of the free loops: `π₀(C(S¹, S¹)) ≃ ℤ`. -/
+/-- *The path components of the free loop space of the circle are the integers*, by the degree
+of the free loops: $`\pi_0(C(S^1, S^1)) \simeq \mathbb{Z}`. -/
 def freeLoopComponentsEquivInt : ZerothHomotopy C(Circle, Circle) ≃ ℤ :=
   Equiv.ofBijective
     (Quotient.lift ContinuousMap.circleDegree fun _ _ h ↦ h.circleDegree_eq)
@@ -133,7 +143,7 @@ theorem freeLoopComponentsEquivInt_mk_toCircle {x : Circle} (γ : Path x x) :
   simp
 
 /-- The path components of the Moore free loop space of the circle are the integers, through the
-homotopy equivalence with `C(S¹, S¹)`. -/
+homotopy equivalence with $`C(S^1, S^1)`. -/
 def mooreFreeLoopComponentsEquivInt : ZerothHomotopy (MooreFreeLoopSpace Circle) ≃ ℤ :=
   (MooreFreeLoopSpace.homotopyEquivCircleMap Circle).zerothHomotopyCongr.trans
     freeLoopComponentsEquivInt

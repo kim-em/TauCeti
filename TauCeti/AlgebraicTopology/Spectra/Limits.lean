@@ -7,28 +7,39 @@ module
 
 public import TauCeti.AlgebraicTopology.Spectra.SymmetricSpectrum
 public import TauCeti.CategoryTheory.Monoidal.Mod.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of symmetric spectra
 
-Symmetric sequences have limits computed in pointed simplicial sets at each level. The
-forgetful functor from sphere modules creates limits, so the native category of symmetric
-spectra has all small limits, with its sphere action induced by the universal property.
-`SymmetricSpectrum.isLimitOfLevelwise` recognizes limiting cones by their levels.
+Symmetric sequences have limits computed in pointed simplicial sets at each level. The forgetful
+functor from sphere modules creates limits, so the native category of symmetric spectra has all
+small limits, with its sphere action induced by the universal property.
+{forward (full := TauCeti.SymmetricSpectrum.isLimitOfLevelwise)}`SymmetricSpectrum.isLimitOfLevelwise`
+recognizes limiting cones by their levels.
 
-For a level `n`, compose `Mod.forget SymmetricSequence.sphere`, the functor of
-`DayFunctor.equiv FiniteBijection PointedSSet`, and
-`(evaluation FiniteBijection PointedSSet).obj (FiniteBijection.mk n)`.
-This composite preserves limits. Mathlib's `preservesLimitIso` identifies the level of a
-spectral limit with the limit of its levels; `preservesLimitIso_hom_π` and
-`preservesLimitIso_inv_π` identify its projections. These are strict categorical limits.
+For a level $`n`, compose
+{lean}`(CategoryTheory.Mod.forget (D := TauCeti.SymmetricSequence) TauCeti.SymmetricSequence.sphere)`,
+the functor of
+{lean}`CategoryTheory.MonoidalCategory.DayFunctor.equiv TauCeti.FiniteBijection TauCeti.PointedSSet`,
+and
+{forward_lean (ns := TauCeti)}`(CategoryTheory.evaluation FiniteBijection PointedSSet).obj (FiniteBijection.mk n)`.
+This composite preserves
+limits. Mathlib's {name (full := CategoryTheory.preservesLimitIso)}`preservesLimitIso` identifies
+the level of a spectral limit with the limit of its levels;
+{name (full := CategoryTheory.preservesLimitIso_hom_π)}`preservesLimitIso_hom_π` and
+{name (full := CategoryTheory.preservesLimitIso_inv_π)}`preservesLimitIso_inv_π` identify its
+projections. These are strict categorical limits.
 
-The construction uses Mathlib's `DayFunctor.equiv`, functor-category limits, and the generic
-limit creation theorem for module objects.
+The construction uses Mathlib's
+{name (full := CategoryTheory.MonoidalCategory.DayFunctor.equiv)}`DayFunctor.equiv`,
+functor-category limits, and the generic limit creation theorem for module objects.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Section 2.2.
 -/
 

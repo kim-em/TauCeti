@@ -10,28 +10,35 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Coeff
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import Mathlib.Topology.Maps.Proper.Basic
 public import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally finite singular chains and Borel–Moore homology
 
-A locally finite singular `k`-chain of a space `X` with coefficients in a local coefficient system
-`L` assigns to every singular `k`-simplex `σ` a coefficient in the fibre of `L` at the initial
-vertex of `σ`, such that every point of `X` has a neighbourhood meeting the images of only finitely
-many simplices with nonzero coefficient. Unlike the ordinary twisted chains of
-`TauCeti.LocalCoefficientSystem.twistedChainComplex`, infinitely many coefficients may be nonzero.
+A locally finite singular $`k`-chain of a space $`X` with coefficients in a local coefficient system
+$`L` assigns to every singular $`k`-simplex $`\sigma` a coefficient in the fibre of $`L` at the
+initial vertex of $`\sigma`, such that every point of $`X` has a neighbourhood meeting the images of
+only finitely many simplices with nonzero coefficient. Unlike the ordinary twisted chains of
+{name}`TauCeti.LocalCoefficientSystem.twistedChainComplex`, infinitely many coefficients may be
+nonzero.
 
-A map `A` of twisted chains that moves each simplex along a proper map (`IsProperlySupported`)
-extends to locally finite chains by applying it simplex by simplex (`extendLocallyFinite`): the
-coefficient of the extension on `ρ` is the sum over all `σ` of the coefficient on `ρ` of `A` applied
-to the chain supported on `σ`. Properness makes this sum finite and the result locally finite, and
-extension takes composites to composites (`extendLocallyFiniteFun_extendLocallyFiniteFun`).
+A map $`A` of twisted chains that moves each simplex along a proper map
+({forward (full := TauCeti.LocalCoefficientSystem.IsProperlySupported)}`IsProperlySupported`)
+extends to locally finite chains by applying it simplex by simplex
+({forward (full := TauCeti.LocalCoefficientSystem.extendLocallyFinite)}`extendLocallyFinite`): the
+coefficient of the extension on $`\rho` is the sum over all $`\sigma` of the coefficient on $`\rho`
+of $`A` applied to the chain supported on $`\sigma`. Properness makes this sum finite and the result
+locally finite, and extension takes composites to composites
+({forward (full := TauCeti.LocalCoefficientSystem.extendLocallyFiniteFun_extendLocallyFiniteFun)}`extendLocallyFiniteFun_extendLocallyFiniteFun`).
 
-The boundary of a locally finite chain is the extension of the twisted boundary, which only
-involves faces. The coefficient of the boundary on a `k`-simplex `ρ` is the sum, over the
-`(k + 1)`-simplices `σ` having `ρ` as a face, of the transported coefficients of `σ`. It squares to
-zero because the ordinary twisted boundary does. A family of finite chains supported in a locally
-finite family of sets has a locally finite sum, and the boundary of the sum is the sum of the
-boundaries.
+The boundary of a locally finite chain is the extension of the twisted boundary, which only involves
+faces. The coefficient of the boundary on a $`k`-simplex $`\rho` is the sum, over the
+$`(k + 1)`-simplices $`\sigma` having $`\rho` as a face, of the transported coefficients of
+$`\sigma`. It squares to zero because the ordinary twisted boundary does. A family of finite chains
+supported in a locally finite family of sets has a locally finite sum, and the boundary of the sum
+is the sum of the boundaries.
 
 Borel–Moore homology with local coefficients is the homology of this complex. Finite chains are
 locally finite, and including them is a chain map from the twisted chain complex; on a compact space
@@ -39,30 +46,40 @@ every locally finite chain is finite, so this inclusion is an isomorphism there.
 
 ## Main declarations
 
-* `TauCeti.LocalCoefficientSystem.IsLocallyFiniteChain`: local finiteness of a family of simplex
-  coefficients, and `locallyFiniteChains` the module of locally finite chains.
-* `TauCeti.LocalCoefficientSystem.IsProperlySupported`: maps of twisted chains moving simplices
-  along a proper map, and `extendLocallyFinite` their extension to locally finite chains.
-* `TauCeti.LocalCoefficientSystem.locallyFiniteBoundary`: the boundary of locally finite chains,
-  with `locallyFiniteBoundary_comp_locallyFiniteBoundary` stating that it squares to zero.
-* `TauCeti.LocalCoefficientSystem.locallyFiniteSum`: the locally finite sum of a family of finite
-  chains supported in a locally finite family of sets, with
-  `locallyFiniteBoundary_locallyFiniteSum` stating that its boundary is the sum of the
-  boundaries.
-* `TauCeti.LocalCoefficientSystem.locallyFiniteChainComplex` and `borelMooreHomology`: the complex
-  of locally finite chains and its homology.
-* `TauCeti.LocalCoefficientSystem.toLocallyFiniteChainComplex`: the inclusion of twisted chains,
-  and `twistedHomologyToBorelMooreHomology` the induced map on homology.
-* `TauCeti.LocalCoefficientSystem.isIso_toLocallyFiniteChainComplex`: on a compact space the
-  inclusion is an isomorphism of chain complexes, and `twistedHomologyIsoBorelMooreHomology` the
-  resulting isomorphism of homology.
+* {forward}`TauCeti.LocalCoefficientSystem.IsLocallyFiniteChain`: local finiteness of a family of
+  simplex coefficients, and
+  {forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteChains)}`locallyFiniteChains` the
+  module of locally finite chains.
+* {forward}`TauCeti.LocalCoefficientSystem.IsProperlySupported`: maps of twisted chains moving
+  simplices along a proper map, and
+  {forward (full := TauCeti.LocalCoefficientSystem.extendLocallyFinite)}`extendLocallyFinite` their
+  extension to locally finite chains.
+* {forward}`TauCeti.LocalCoefficientSystem.locallyFiniteBoundary`: the boundary of locally finite
+  chains, with
+  {forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteBoundary_comp_locallyFiniteBoundary)}`locallyFiniteBoundary_comp_locallyFiniteBoundary`
+  stating that it squares to zero.
+* {forward}`TauCeti.LocalCoefficientSystem.locallyFiniteSum`: the locally finite sum of a family of
+  finite chains supported in a locally finite family of sets, with
+  {forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteBoundary_locallyFiniteSum)}`locallyFiniteBoundary_locallyFiniteSum`
+  stating that its boundary is the sum of the boundaries.
+* {forward}`TauCeti.LocalCoefficientSystem.locallyFiniteChainComplex` and
+  {forward (full := TauCeti.LocalCoefficientSystem.borelMooreHomology)}`borelMooreHomology`: the
+  complex of locally finite chains and its homology.
+* {forward}`TauCeti.LocalCoefficientSystem.toLocallyFiniteChainComplex`: the inclusion of twisted
+  chains, and
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedHomologyToBorelMooreHomology)}`twistedHomologyToBorelMooreHomology`
+  the induced map on homology.
+* {forward}`TauCeti.LocalCoefficientSystem.isIso_toLocallyFiniteChainComplex`: on a compact space
+  the inclusion is an isomorphism of chain complexes, and
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedHomologyIsoBorelMooreHomology)}`twistedHomologyIsoBorelMooreHomology`
+  the resulting isomorphism of homology.
 
 ## References
 
-* A. Borel and J. C. Moore, *Homology theory for locally compact spaces*, Michigan Math. J. 7
+* A. Borel and J. C. Moore, _Homology theory for locally compact spaces_, Michigan Math. J. 7
   (1960), 137–159.
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -87,9 +104,9 @@ section LocallyFinite
 
 variable {k : ℕ}
 
-/-- A family of coefficients on the singular `k`-simplices of `X` is locally finite when every
-point of `X` has a neighbourhood meeting the images of only finitely many simplices with nonzero
-coefficient. -/
+/-- A family of coefficients on the singular {lean}`k`-simplices of {lean}`X` is locally finite when
+every point of {lean}`X` has a neighbourhood meeting the images of only finitely many simplices with
+nonzero coefficient. -/
 def IsLocallyFiniteChain (c : ∀ σ : (TopCat.toSSet.obj X) _⦋k⦌, L.obj (initialVertex σ)) :
     Prop :=
   LocallyFinite fun σ ↦ {x | c σ ≠ 0 ∧ x ∈ Set.range (TopCat.simplexMap σ)}
@@ -148,7 +165,8 @@ lemma IsLocallyFiniteChain.finite_setOf_ne_zero [CompactSpace X]
 
 variable (L k)
 
-/-- The module of locally finite singular `k`-chains of `X` with coefficients in `L`. -/
+/-- The module of locally finite singular {lean}`k`-chains of {lean}`X` with coefficients in
+{lean}`L`. -/
 def locallyFiniteChains :
     Submodule R (∀ σ : (TopCat.toSSet.obj X) _⦋k⦌, L.obj (initialVertex σ)) where
   carrier := {c | IsLocallyFiniteChain L c}
@@ -179,22 +197,24 @@ end LocallyFinite
 
 section Extension
 
-/-! A map `A` of twisted chains which moves each simplex along a proper map extends to locally
-finite chains by applying it simplex by simplex: the coefficient of the extension on `ρ` is the sum
-over all `σ` of the coefficient on `ρ` of `A` applied to the chain supported on `σ`. Extension takes
-composites to composites. The locally finite boundary below is the extension of the twisted
-boundary. -/
+/-! A map $`A` of twisted chains which moves each simplex along a proper map extends to locally
+finite chains by applying it simplex by simplex: the coefficient of the extension on $`\rho` is the
+sum over all {name}`σ` of the coefficient on $`\rho` of $`A` applied to the chain supported on
+{name}`σ`. Extension takes composites to composites. The locally finite boundary below is the
+extension of the twisted boundary. -/
 
 variable {L} {Y Z : TopCat.{v}} {K : LocalCoefficientSystem.{u, v, max v w} R Y}
   {J : LocalCoefficientSystem.{u, v, max v w} R Z} {a b e : ℕ}
 
-/-- The coefficient on `ρ` of the image under `A` of the chain supported on `σ`. -/
+/-- The coefficient on {lean}`ρ` of the image under {lean}`A` of the chain supported on {name}`σ`.
+-/
 def matrixCoeff (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b)
     (ρ : (TopCat.toSSet.obj Y) _⦋b⦌) (σ : (TopCat.toSSet.obj X) _⦋a⦌) :
     L.obj (initialVertex σ) →ₗ[R] K.obj (initialVertex ρ) :=
   (ιTwistedChainComplex L a σ ≫ A ≫ twistedChainComplexCoeff K ρ).hom
 
-/-- The coefficient on `ρ` of `A` applied to the chain supported on `σ` with coefficient `x`. -/
+/-- The coefficient on {lean}`ρ` of {lean}`A` applied to the chain supported on {name}`σ` with
+coefficient {lean}`x`. -/
 lemma matrixCoeff_apply (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b)
     (ρ : (TopCat.toSSet.obj Y) _⦋b⦌) (σ : (TopCat.toSSet.obj X) _⦋a⦌)
     (x : L.obj (initialVertex σ)) :
@@ -202,8 +222,9 @@ lemma matrixCoeff_apply (A : (twistedChainComplex L).X a ⟶ (twistedChainComple
       (twistedChainComplexCoeff K ρ).hom (A.hom ((ιTwistedChainComplex L a σ).hom x)) :=
   (rfl)
 
-/-- A map of twisted chains moves simplices along `g` when the image of a chain supported on a
-simplex `σ` only involves simplices whose image lies in the image of `σ` under `g`. -/
+/-- A map of twisted chains moves simplices along {lean}`g` when the image of a chain supported on a
+simplex {name}`σ` only involves simplices whose image lies in the image of {name}`σ` under
+{lean}`g`. -/
 def MovesAlong (g : X ⟶ Y)
     (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b) : Prop :=
   ∀ ρ σ (x : L.obj (initialVertex σ)), matrixCoeff A ρ σ x ≠ 0 →
@@ -214,8 +235,9 @@ def IsProperlySupported
     (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b) : Prop :=
   ∃ g : X ⟶ Y, IsProperMap g.hom ∧ MovesAlong g A
 
-/-- A map of twisted chains moves simplices along `g` exactly when the image of a chain supported
-on a simplex `σ` only involves simplices whose image lies in the image of `σ` under `g`. -/
+/-- A map of twisted chains moves simplices along {lean}`g` exactly when the image of a chain
+supported on a simplex {name}`σ` only involves simplices whose image lies in the image of {name}`σ`
+under {lean}`g`. -/
 lemma movesAlong_iff {g : X ⟶ Y}
     {A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b} :
     MovesAlong g A ↔ ∀ ρ σ (x : L.obj (initialVertex σ)), matrixCoeff A ρ σ x ≠ 0 →
@@ -235,22 +257,23 @@ lemma IsProperlySupported.of_movesAlong {g : X ⟶ Y}
     (h : MovesAlong g A) : IsProperlySupported A :=
   ⟨g, hg, h⟩
 
-/-- The coefficients of the chain obtained by applying `A` simplex by simplex. -/
+/-- The coefficients of the chain obtained by applying {lean}`A` simplex by simplex. -/
 def extendLocallyFiniteFun (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b)
     (c : ∀ σ : (TopCat.toSSet.obj X) _⦋a⦌, L.obj (initialVertex σ))
     (ρ : (TopCat.toSSet.obj Y) _⦋b⦌) : K.obj (initialVertex ρ) :=
   ∑ᶠ σ, matrixCoeff A ρ σ (c σ)
 
-/-- The coefficient on `ρ` of the chain obtained by applying `A` simplex by simplex is the sum of
-the coefficients on `ρ` of the images of the chains supported on single simplices. -/
+/-- The coefficient on {lean}`ρ` of the chain obtained by applying {lean}`A` simplex by simplex is
+the sum of the coefficients on {lean}`ρ` of the images of the chains supported on single simplices.
+-/
 lemma extendLocallyFiniteFun_apply (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b)
     (c : ∀ σ : (TopCat.toSSet.obj X) _⦋a⦌, L.obj (initialVertex σ))
     (ρ : (TopCat.toSSet.obj Y) _⦋b⦌) :
     extendLocallyFiniteFun A c ρ = ∑ᶠ σ, matrixCoeff A ρ σ (c σ) :=
   (rfl)
 
-/-- Summing the coefficients of `A` against the coefficients of a twisted chain `y` gives the
-coefficients of `A y`. -/
+/-- Summing the coefficients of {lean}`A` against the coefficients of a twisted chain {lean}`y`
+gives the coefficients of {lean}`A y`. -/
 lemma finsum_matrixCoeff (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b)
     (y : (twistedChainComplex L).X a) (ρ : (TopCat.toSSet.obj Y) _⦋b⦌) :
     ∑ᶠ σ, matrixCoeff A ρ σ ((twistedChainComplexCoeff L σ).hom y) =
@@ -273,7 +296,7 @@ private lemma matrixCoeff_comp_apply
       ∑ᶠ τ, matrixCoeff B ρ τ (matrixCoeff A τ σ x) :=
   (finsum_matrixCoeff B (A.hom ((ιTwistedChainComplex L a σ).hom x)) ρ).symm
 
-/-- Applying `A` to a chain supported on one simplex gives a chain with finitely many nonzero
+/-- Applying {lean}`A` to a chain supported on one simplex gives a chain with finitely many nonzero
 coefficients. -/
 private lemma finite_setOf_matrixCoeff_ne_zero
     (A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b)
@@ -282,7 +305,8 @@ private lemma finite_setOf_matrixCoeff_ne_zero
   (finite_support_twistedChainComplexCoeff K (A.hom ((ιTwistedChainComplex L a σ).hom x))).subset
     fun _ hρ ↦ hρ
 
-/-- Composites of maps moving simplices along `g` and `g'` move simplices along `g ≫ g'`. -/
+/-- Composites of maps moving simplices along {lean}`g` and {lean}`g'` move simplices along
+$`g \gg g'`. -/
 lemma MovesAlong.comp {g : X ⟶ Y} {g' : Y ⟶ Z}
     {A : (twistedChainComplex L).X a ⟶ (twistedChainComplex K).X b}
     {B : (twistedChainComplex K).X b ⟶ (twistedChainComplex J).X e}
@@ -491,9 +515,10 @@ section LocallyFiniteBoundary
 variable {L} {k : ℕ}
 
 variable (L) in
-/-- The coefficients of the boundary of a family of coefficients on singular `(k + 1)`-simplices.
-The coefficient on a `k`-simplex `ρ` is the sum, over all `(k + 1)`-simplices `σ`, of the
-coefficient on `ρ` of the twisted boundary of the chain supported on `σ` with coefficient `c σ`. -/
+/-- The coefficients of the boundary of a family of coefficients on singular $`(k + 1)`-simplices.
+The coefficient on a {lean}`k`-simplex {lean}`ρ` is the sum, over all $`(k + 1)`-simplices
+{name}`σ`, of the coefficient on {lean}`ρ` of the twisted boundary of the chain supported on
+{name}`σ` with coefficient $`c \sigma`. -/
 def locallyFiniteBoundaryFun (c : ∀ σ : (TopCat.toSSet.obj X) _⦋k + 1⦌, L.obj (initialVertex σ))
     (ρ : (TopCat.toSSet.obj X) _⦋k⦌) : L.obj (initialVertex ρ) :=
   extendLocallyFiniteFun ((twistedChainComplex L).d (k + 1) k) c ρ
@@ -511,7 +536,7 @@ lemma IsLocallyFiniteChain.locallyFiniteBoundaryFun
   (isProperlySupported_d k).isLocallyFiniteChain_extendLocallyFiniteFun hc
 
 variable (L k) in
-/-- The boundary of locally finite singular `(k + 1)`-chains with coefficients in `L`. -/
+/-- The boundary of locally finite singular $`(k + 1)`-chains with coefficients in {lean}`L`. -/
 def locallyFiniteBoundary : locallyFiniteChains L (k + 1) →ₗ[R] locallyFiniteChains L k :=
   extendLocallyFinite (isProperlySupported_d k)
 
@@ -526,9 +551,10 @@ lemma coe_locallyFiniteBoundary (c : locallyFiniteChains L (k + 1)) :
       locallyFiniteBoundaryFun L c :=
   (rfl)
 
-/-- The coefficient of the boundary of a family of coefficients on a `k`-simplex `ρ` is the sum,
-over all `(k + 1)`-simplices `σ`, of the coefficient on `ρ` of the twisted boundary of the chain
-supported on `σ`. For a locally finite family only finitely many terms are nonzero. -/
+/-- The coefficient of the boundary of a family of coefficients on a {lean}`k`-simplex {lean}`ρ` is
+the sum, over all $`(k + 1)`-simplices {name}`σ`, of the coefficient on {lean}`ρ` of the twisted
+boundary of the chain supported on {name}`σ`. For a locally finite family only finitely many terms
+are nonzero. -/
 lemma locallyFiniteBoundaryFun_apply
     (c : ∀ σ : (TopCat.toSSet.obj X) _⦋k + 1⦌, L.obj (initialVertex σ))
     (ρ : (TopCat.toSSet.obj X) _⦋k⦌) :
@@ -560,16 +586,16 @@ of the boundaries. -/
 
 variable {L} {k : ℕ} {ι : Type*}
 
-/-- The coefficients of the sum of a family of twisted chains: the coefficient on `ρ` is the sum
-of the coefficients on `ρ` of the members of the family. It is a locally finite chain when the
-supports of the members form a locally finite family
-(`isLocallyFiniteChain_locallyFiniteSumFun`). -/
+/-- The coefficients of the sum of a family of twisted chains: the coefficient on {lean}`ρ` is the
+sum of the coefficients on {lean}`ρ` of the members of the family. It is a locally finite chain when
+the supports of the members form a locally finite family
+({forward}`isLocallyFiniteChain_locallyFiniteSumFun`). -/
 def locallyFiniteSumFun (y : ι → (twistedChainComplex L).X k)
     (ρ : (TopCat.toSSet.obj X) _⦋k⦌) : L.obj (initialVertex ρ) :=
   ∑ᶠ j, (twistedChainComplexCoeff L ρ).hom (y j)
 
-/-- The coefficient on `ρ` of the sum of a family of twisted chains is the sum of their
-coefficients on `ρ`. -/
+/-- The coefficient on {lean}`ρ` of the sum of a family of twisted chains is the sum of their
+coefficients on {lean}`ρ`. -/
 lemma locallyFiniteSumFun_apply (y : ι → (twistedChainComplex L).X k)
     (ρ : (TopCat.toSSet.obj X) _⦋k⦌) :
     locallyFiniteSumFun y ρ = ∑ᶠ j, (twistedChainComplexCoeff L ρ).hom (y j) :=
@@ -667,14 +693,15 @@ end LocallyFiniteSum
 
 section Complex
 
-/-- The chain complex of locally finite singular chains of `X` with coefficients in `L`. -/
+/-- The chain complex of locally finite singular chains of {lean}`X` with coefficients in {lean}`L`.
+-/
 def locallyFiniteChainComplex : ChainComplex (ModuleCat.{max v w} R) ℕ :=
   ChainComplex.of (fun k ↦ ModuleCat.of R (locallyFiniteChains L k))
     (fun k ↦ ModuleCat.ofHom (locallyFiniteBoundary L k))
     fun k ↦ ModuleCat.hom_ext (locallyFiniteBoundary_comp_locallyFiniteBoundary (L := L) (k := k))
 
-/-- The degree-`k` term of the locally finite chain complex is the module of locally finite
-`k`-chains. -/
+/-- The degree-{lean}`k` term of the locally finite chain complex is the module of locally finite
+{lean}`k`-chains. -/
 lemma locallyFiniteChainComplex_X (k : ℕ) :
     (locallyFiniteChainComplex L).X k = ModuleCat.of R (locallyFiniteChains L k) :=
   (rfl)
@@ -689,8 +716,8 @@ lemma locallyFiniteChainComplex_d (k : ℕ) :
   simp only [locallyFiniteChainComplex, ChainComplex.of_d]
   rfl
 
-/-- Borel–Moore homology of `X` with coefficients in the local coefficient system `L`: the
-homology of the complex of locally finite singular chains. -/
+/-- Borel–Moore homology of {lean}`X` with coefficients in the local coefficient system {lean}`L`:
+the homology of the complex of locally finite singular chains. -/
 abbrev borelMooreHomology (k : ℕ) : ModuleCat.{max v w} R :=
   (locallyFiniteChainComplex L).homology k
 

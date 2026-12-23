@@ -9,56 +9,66 @@ public import TauCeti.AlgebraicTopology.Singular.Subdivision.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coeff
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycentric subdivision of singular chains with local coefficients
 
 Barycentric subdivision of singular chains extends to the singular chains twisted by a local
-coefficient system `L`. On the summand of a singular `k`-simplex `σ`, whose coefficients lie in the
-fibre of `L` at the initial vertex of `σ`, it is the signed sum over the permutations `π` of the
-summands of the singular simplices `σ ∘ StdSimplex.continuousAffineMapMk (vertex π)`, exactly as in
-`TauCeti.singularSubdivisionX`. The coefficients are transported from the initial vertex of `σ` to
-the initial vertex of each smaller simplex along the image under `σ` of the unique path class of the
-standard simplex between the two points (`TauCeti.LocalCoefficientSystem.pathTransport`). The prism
-operator of barycentric subdivision extends in the same way, and the chain homotopy formula
-`∂ P + P ∂ = 1 - S` still holds, so twisted barycentric subdivision induces the identity on twisted
-singular homology.
+coefficient system $`L`. On the summand of a singular $`k`-simplex $`\sigma`, whose coefficients lie
+in the fibre of $`L` at the initial vertex of $`\sigma`, it is the signed sum over the permutations
+$`\pi` of the summands of the singular simplices
+$`\sigma \circ \operatorname{continuousAffineMapMk}(\operatorname{vertex}(\pi))`, exactly as in
+{name}`TauCeti.singularSubdivisionX`. The coefficients are transported from the initial vertex of
+$`\sigma` to the initial vertex of each smaller simplex along the image under $`\sigma` of the
+unique path class of the standard simplex between the two points
+({name}`TauCeti.LocalCoefficientSystem.pathTransport`). The prism operator of barycentric
+subdivision extends in the same way, and the chain homotopy formula
+$`\partial P + P \partial = 1 - S` still holds, so twisted barycentric subdivision induces the
+identity on twisted singular homology.
 
 The operators are obtained by pushing the affine chains of the standard simplex
-(`TauCeti.AffineChain`) forward along a singular simplex `σ`, with the coefficients transported from
-a chosen point `σ z` (`TauCeti.LocalCoefficientSystem.twistedSingularChain`). The standard simplex
-is simply connected, so transports inside `σ` compose and depend only on their endpoints. Hence this
+(affine chains) forward along a singular simplex $`\sigma`, with the coefficients
+transported from a chosen point $`\sigma z`
+({forward}`TauCeti.LocalCoefficientSystem.twistedSingularChain`). The standard simplex is simply
+connected, so transports inside $`\sigma` compose and depend only on their endpoints. Hence this
 push-forward commutes with the boundary and with faces, and the identities between affine chains
-used for untwisted singular chains (`TauCeti.AffineChain.boundary_subdivision` and
-`TauCeti.AffineChain.boundary_prism_add_prism_boundary`) transfer to twisted chains. Iterated
+used for untwisted singular chains ({name}`TauCeti.AffineChain.boundary_subdivision` and
+{name}`TauCeti.AffineChain.boundary_prism_add_prism_boundary`) transfer to twisted chains. Iterated
 subdivisions are computed on affine chains as well
-(`TauCeti.LocalCoefficientSystem.twistedSingularChain_subdivision_iterate`), which is what the
-argument making twisted chains subordinate to an open cover consumes.
+({forward}`TauCeti.LocalCoefficientSystem.twistedSingularChain_subdivision_iterate`), which is what
+the argument making twisted chains subordinate to an open cover consumes.
 
 Both operators are natural in the space and in the coefficient system.
 
 ## Main definitions and results
 
-* `TauCeti.LocalCoefficientSystem.twistedAffineSimplex`: the summand of an affine simplex of a
-  singular simplex `σ`, with coefficients transported from a point of `σ`, and
-  `TauCeti.LocalCoefficientSystem.twistedSingularChain`: its linear extension to affine chains,
-  which commutes with the boundary (`twistedSingularChain_boundary`).
-* `TauCeti.LocalCoefficientSystem.twistedSubdivisionChainMap`: the barycentric subdivision of
-  twisted singular chains, computed on summands by `ιTwistedChainComplex_twistedSubdivisionX`.
-* `TauCeti.LocalCoefficientSystem.twistedPrismX` and
-  `TauCeti.LocalCoefficientSystem.twistedPrismX_boundary_add_boundary_twistedPrismX`: the prism
-  operator and its chain homotopy formula.
-* `TauCeti.LocalCoefficientSystem.twistedSubdivisionHomotopy`: **twisted barycentric subdivision is
-  chain homotopic to the identity**, so it induces the identity on twisted homology
-  (`homologyMap_twistedSubdivisionChainMap`).
-* `twistedChainComplexMap_comp_twistedSubdivisionChainMap`,
-  `twistedChainComplexMap_f_comp_twistedPrismX`,
-  `twistedChainComplexCoefficientMap_comp_twistedSubdivisionChainMap` and
-  `twistedChainComplexCoefficientMap_f_comp_twistedPrismX`: naturality.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedAffineSimplex`: the summand of an affine simplex
+  of a singular simplex $`\sigma`, with coefficients transported from a point of $`\sigma`, and
+  {forward}`TauCeti.LocalCoefficientSystem.twistedSingularChain`: its linear extension to affine
+  chains, which commutes with the boundary
+  ({forward (full := TauCeti.LocalCoefficientSystem.twistedSingularChain_boundary)}`twistedSingularChain_boundary`).
+* {forward}`TauCeti.LocalCoefficientSystem.twistedSubdivisionChainMap`: the barycentric subdivision
+  of twisted singular chains, computed on summands by
+  {forward (full := TauCeti.LocalCoefficientSystem.ιTwistedChainComplex_twistedSubdivisionX)}`ιTwistedChainComplex_twistedSubdivisionX`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedPrismX` and
+  {forward}`TauCeti.LocalCoefficientSystem.twistedPrismX_boundary_add_boundary_twistedPrismX`: the
+  prism operator and its chain homotopy formula.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedSubdivisionHomotopy`: *twisted barycentric
+  subdivision is chain homotopic to the identity*, so it induces the identity on twisted homology
+  ({forward (full := TauCeti.LocalCoefficientSystem.homologyMap_twistedSubdivisionChainMap)}`homologyMap_twistedSubdivisionChainMap`).
+* {forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplexMap_comp_twistedSubdivisionChainMap)}`twistedChainComplexMap_comp_twistedSubdivisionChainMap`,
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_comp_twistedPrismX)}`twistedChainComplexMap_f_comp_twistedPrismX`,
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplexCoefficientMap_comp_twistedSubdivisionChainMap)}`twistedChainComplexCoefficientMap_comp_twistedSubdivisionChainMap`
+  and
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedChainComplexCoefficientMap_f_comp_twistedPrismX)}`twistedChainComplexCoefficientMap_f_comp_twistedPrismX`:
+  naturality.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, steps (1)–(3), for
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, steps (1)–(3), for
   barycentric subdivision and its prism operator, and Section 3.H for local coefficients.
 -/
 
@@ -78,12 +88,13 @@ variable {R : Type u} [Ring R] {X Y : TopCat.{v}} (L : LocalCoefficientSystem.{u
 
 variable {n : SimplexCategoryᵒᵖ}
 
-/-- The singular simplex `σ ∘ StdSimplex.continuousAffineMapMk v`. -/
+/-- The singular simplex $`\sigma` composed with {name}`StdSimplex.continuousAffineMapMk` of $`v`.
+-/
 private abbrev affineSimplex (σ : (TopCat.toSSet.obj X).obj n) {k : ℕ}
     (v : Fin (k + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) : (TopCat.toSSet.obj X) _⦋k⦌ :=
   (X.toSSetObjEquiv _).symm ((X.toSSetObjEquiv n σ).comp (StdSimplex.continuousAffineMapMk v))
 
-/-- The affine map of topological simplices with vertices `v`. -/
+/-- The affine map of topological simplices with vertices {lean}`v`. -/
 private def affineToTop {k : ℕ} (v : Fin (k + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) :
     C(toTop.{v}.obj ⦋k⦌, toTop.{v}.obj n.unop) :=
   ⟨fun x ↦ ULift.up (StdSimplex.continuousAffineMapMk v x.down), by fun_prop⟩
@@ -92,8 +103,8 @@ private lemma affineToTop_apply_down {k : ℕ} (v : Fin (k + 1) → StdSimplex �
     (x : toTop.{v}.obj ⦋k⦌) : (affineToTop v x).down = StdSimplex.continuousAffineMapMk v x.down :=
   rfl
 
-/-- Transport inside an affine simplex of `σ` is transport inside `σ` between the images of the
-two points. -/
+/-- Transport inside an affine simplex of {name}`σ` is transport inside {name}`σ` between the images
+of the two points. -/
 private lemma pathTransport_affineSimplex (σ : (TopCat.toSSet.obj X).obj n) {k : ℕ}
     (v : Fin (k + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) (a b : toTop.{v}.obj ⦋k⦌) :
     pathTransport (affineSimplex σ v) a b =
@@ -113,8 +124,9 @@ private lemma map_comp_ιTwistedChainComplex_congr {k : ℕ} {a : FundamentalGro
   simp only [eqToHom_refl, Category.comp_id] at hf
   rw [hf]
 
-/-- The summand of the singular simplex `σ ∘ StdSimplex.continuousAffineMapMk v` in the twisted
-chains, with coefficients transported inside `σ` from the point `σ z` to its initial vertex. -/
+/-- The summand of the singular simplex $`\sigma` composed with
+{name}`StdSimplex.continuousAffineMapMk` of $`v` in the twisted chains, with coefficients
+transported inside {name}`σ` from the point $`\sigma z` to its initial vertex. -/
 -- The middle object of the composite is given as the initial vertex of the affine simplex, the
 -- form in which `ιTwistedChainComplex_d` and the functoriality of `L` meet it in the proofs below;
 -- the transport inside `σ` reaches the same object in another, definitionally equal, form.
@@ -137,8 +149,8 @@ lemma twistedAffineSimplex_def (σ : (TopCat.toSSet.obj X).obj n) (z : toTop.{v}
       ιTwistedChainComplex L k ((X.toSSetObjEquiv _).symm
         ((X.toSSetObjEquiv n σ).comp (StdSimplex.continuousAffineMapMk v))) := (rfl)
 
-/-- The boundary of the summand of an affine simplex of `σ` is the alternating sum of the summands
-of its facets, all with coefficients transported from the same point of `σ`. -/
+/-- The boundary of the summand of an affine simplex of {name}`σ` is the alternating sum of the
+summands of its facets, all with coefficients transported from the same point of {name}`σ`. -/
 @[simp]
 lemma twistedAffineSimplex_d (σ : (TopCat.toSSet.obj X).obj n) (z : toTop.{v}.obj n.unop)
     {k : ℕ} (v : Fin (k + 2) → StdSimplex ℝ (Fin (n.unop.len + 1))) :
@@ -160,8 +172,8 @@ lemma twistedAffineSimplex_d (σ : (TopCat.toSSet.obj X).obj n) (z : toTop.{v}.o
   exact (Category.assoc _ _ _).trans
     ((pathTransport_comp_assoc σ _ _ _ _).trans (pathTransport_eqToHom σ _ hp))
 
-/-- Transporting the coefficients inside `σ` changes the point from which the summand of an affine
-simplex in `σ` is transported. -/
+/-- Transporting the coefficients inside {name}`σ` changes the point from which the summand of an
+affine simplex in {name}`σ` is transported. -/
 @[reassoc (attr := simp)]
 lemma map_pathTransport_comp_twistedAffineSimplex (σ : (TopCat.toSSet.obj X).obj n)
     (z z' : toTop.{v}.obj n.unop) {k : ℕ} (v : Fin (k + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) :
@@ -172,8 +184,8 @@ lemma map_pathTransport_comp_twistedAffineSimplex (σ : (TopCat.toSSet.obj X).ob
     (congrArg (fun f ↦ L.map f ≫ ιTwistedChainComplex L k (affineSimplex σ v))
       (pathTransport_comp σ _ _ _))
 
-/-- The summand of an affine simplex in an affine simplex of `σ` is the summand of the composite
-affine simplex of `σ`. -/
+/-- The summand of an affine simplex in an affine simplex of {name}`σ` is the summand of the
+composite affine simplex of {name}`σ`. -/
 lemma twistedAffineSimplex_comp_continuousAffineMapMk (σ : (TopCat.toSSet.obj X).obj n) {m : ℕ}
     (u : Fin (m + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) (z : toTop.{v}.obj ⦋m⦌) {k : ℕ}
     (v : Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) :
@@ -197,8 +209,8 @@ lemma twistedAffineSimplex_comp_continuousAffineMapMk (σ : (TopCat.toSSet.obj X
   rw [pathTransport_affineSimplex]
   exact pathTransport_eqToHom σ _ hp
 
-/-- The summand of an affine simplex in a facet of `σ` is the summand of the affine simplex of `σ`
-with the pushed-forward vertices. -/
+/-- The summand of an affine simplex in a facet of {name}`σ` is the summand of the affine simplex of
+{name}`σ` with the pushed-forward vertices. -/
 lemma twistedAffineSimplex_δ {m : ℕ} (σ : (TopCat.toSSet.obj X) _⦋m + 1⦌) (j : Fin (m + 2))
     (z : toTop.{v}.obj ⦋m⦌) {k : ℕ} (v : Fin (k + 1) → StdSimplex ℝ (Fin (m + 1))) :
     twistedAffineSimplex L ((TopCat.toSSet.obj X).map (δ j).op σ) z v =
@@ -221,10 +233,11 @@ lemma twistedAffineSimplex_δ {m : ℕ} (σ : (TopCat.toSSet.obj X) _⦋m + 1⦌
   rw [pathTransport_map]
   exact pathTransport_eqToHom σ _ hp
 
-/-- The twisted singular chain with coefficients transported from the point `σ z` obtained by
-pushing forward along `σ` an affine chain `c` of the simplex of `σ`: a vertex tuple `v` is sent to
-the summand `TauCeti.LocalCoefficientSystem.twistedAffineSimplex L σ z v` of the singular simplex
-`σ ∘ StdSimplex.continuousAffineMapMk v`. -/
+/-- The twisted singular chain with coefficients transported from the point $`\sigma z` obtained by
+pushing forward along {name}`σ` an affine chain {lean}`c` of the simplex of {name}`σ`: a vertex
+tuple $`v` is sent to the summand {lean}`TauCeti.LocalCoefficientSystem.twistedAffineSimplex L σ z`
+applied to $`v` of the singular simplex $`\sigma` composed with
+{name}`StdSimplex.continuousAffineMapMk` of $`v`. -/
 def twistedSingularChain (σ : (TopCat.toSSet.obj X).obj n) (z : toTop.{v}.obj n.unop) (k : ℕ)
     (c : (Fin (k + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) →₀ ℤ) :
     L.obj ⟨TopCat.simplexMap σ z⟩ ⟶ (twistedChainComplex L).X k :=
@@ -282,9 +295,9 @@ lemma twistedSingularChain_boundary (σ : (TopCat.toSSet.obj X).obj n) (z : toTo
   | single v a =>
     simp [twistedAffineSimplex_d, Finset.smul_sum, mul_smul]
 
-/-- The summand of an affine simplex in a facet of `σ`, after transporting the coefficients to
-the initial vertex of the facet, is the summand of the affine simplex of `σ` with the pushed-forward
-vertices. -/
+/-- The summand of an affine simplex in a facet of {name}`σ`, after transporting the coefficients to
+the initial vertex of the facet, is the summand of the affine simplex of {name}`σ` with the
+pushed-forward vertices. -/
 @[simp]
 lemma map_vertexTransport_comp_twistedAffineSimplex {m : ℕ}
     (σ : (TopCat.toSSet.obj X) _⦋m + 1⦌) (j : Fin (m + 2)) {k : ℕ}
@@ -314,8 +327,8 @@ lemma map_vertexTransport_comp_twistedSingularChain {m : ℕ}
     rw [twistedSingularChain_single, AffineChain.map_single, twistedSingularChain_single,
       Preadditive.comp_zsmul, map_vertexTransport_comp_twistedAffineSimplex]
 
-/-- Pushing an affine chain forward inside `σ` has zero coefficient on every singular simplex
-whose image is not contained in the image of `σ`. This support control applies to both
+/-- Pushing an affine chain forward inside {name}`σ` has zero coefficient on every singular simplex
+whose image is not contained in the image of {name}`σ`. This support control applies to both
 barycentric subdivision and its prism operator. -/
 lemma twistedSingularChain_comp_twistedChainComplexCoeff_eq_zero
     (σ : (TopCat.toSSet.obj X).obj n) (z : toTop.{v}.obj n.unop) {k : ℕ}
@@ -337,15 +350,16 @@ lemma twistedSingularChain_comp_twistedChainComplexCoeff_eq_zero
 
 open BarycentricSubdivision AffineChain
 
-/-- The barycentric subdivision of twisted singular `k`-chains: the summand of a singular simplex
-`σ` is sent to the signed sum over the permutations `π` of the summands of the singular simplices
-`σ ∘ StdSimplex.continuousAffineMapMk (vertex π)`, the coefficients being transported inside `σ`
-from its initial vertex to the initial vertex of each of them. -/
+/-- The barycentric subdivision of twisted singular {lean}`k`-chains: the summand of a singular
+simplex {name}`σ` is sent to the signed sum over the permutations $`\pi` of the summands of the
+singular simplices $`\sigma` composed with {name}`StdSimplex.continuousAffineMapMk` of
+$`\operatorname{vertex}(\pi)`, the coefficients being transported inside {name}`σ` from its initial
+vertex to the initial vertex of each of them. -/
 def twistedSubdivisionX (k : ℕ) : (twistedChainComplex L).X k ⟶ (twistedChainComplex L).X k :=
   eqToHom (twistedChainComplex_X L k) ≫ Sigma.desc fun σ ↦
     ∑ π : Perm (Fin (k + 1)), π.sign • twistedAffineSimplex L σ (toTopInitialVertex ⦋k⦌) (vertex π)
 
-/-- The subdivision of the summand of a singular simplex `σ`. -/
+/-- The subdivision of the summand of a singular simplex {name}`σ`. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_twistedSubdivisionX {k : ℕ} (σ : (TopCat.toSSet.obj X) _⦋k⦌) :
     ιTwistedChainComplex L k σ ≫ twistedSubdivisionX L k =
@@ -353,8 +367,8 @@ lemma ιTwistedChainComplex_twistedSubdivisionX {k : ℕ} (σ : (TopCat.toSSet.o
         twistedAffineSimplex L σ (toTopInitialVertex ⦋k⦌) (vertex π) := by
   simp [twistedSubdivisionX]
 
-/-- On the summand of a singular simplex `σ`, the subdivision is the push-forward along `σ` of the
-subdivision of the standard simplex. -/
+/-- On the summand of a singular simplex {name}`σ`, the subdivision is the push-forward along
+{name}`σ` of the subdivision of the standard simplex. -/
 lemma ιTwistedChainComplex_twistedSubdivisionX_eq {k : ℕ} (σ : (TopCat.toSSet.obj X) _⦋k⦌) :
     ιTwistedChainComplex L k σ ≫ twistedSubdivisionX L k =
       twistedSingularChain L σ (toTopInitialVertex ⦋k⦌) k (subdivision _ k (simplex k)) := by
@@ -363,7 +377,8 @@ lemma ιTwistedChainComplex_twistedSubdivisionX_eq {k : ℕ} (σ : (TopCat.toSSe
     simp [StdSimplex.affineMapMk_apply]
   simp [simplex_def, hv, Units.smul_def]
 
-/-- The barycentric subdivision of twisted singular chains is a chain map: `∂ S = S ∂`. -/
+/-- The barycentric subdivision of twisted singular chains is a chain map:
+$`\partial S = S \partial`. -/
 def twistedSubdivisionChainMap : twistedChainComplex L ⟶ twistedChainComplex L where
   f k := twistedSubdivisionX L k
   comm' := by
@@ -398,34 +413,35 @@ lemma twistedSingularChain_simplex {k : ℕ} (σ : (TopCat.toSSet.obj X) _⦋k�
     (by rw [CategoryTheory.Functor.map_id, Category.id_comp])
   exact (pathTransport_eqToHom σ _ hp).trans (pathTransport_self σ _)
 
-/-- The barycentric subdivision is the identity on twisted singular `0`-chains. -/
+/-- The barycentric subdivision is the identity on twisted singular $`0`-chains. -/
 @[simp]
 lemma twistedSubdivisionX_zero : twistedSubdivisionX L 0 = 𝟙 _ := by
   refine twistedChainComplex_hom_ext L fun σ ↦ ?_
   rw [ιTwistedChainComplex_twistedSubdivisionX_eq, subdivision_zero, LinearMap.id_apply,
     twistedSingularChain_simplex, Category.comp_id]
 
-/-- The prism operator on twisted singular `k`-chains: the summand of a singular simplex `σ` is
-sent to the push-forward along `σ` of the prism operator of the standard simplex. -/
+/-- The prism operator on twisted singular {lean}`k`-chains: the summand of a singular simplex
+{name}`σ` is sent to the push-forward along {name}`σ` of the prism operator of the standard simplex.
+-/
 def twistedPrismX (k : ℕ) : (twistedChainComplex L).X k ⟶ (twistedChainComplex L).X (k + 1) :=
   eqToHom (twistedChainComplex_X L k) ≫ Sigma.desc fun σ ↦
     twistedSingularChain L σ (toTopInitialVertex ⦋k⦌) (k + 1) (prismModel k)
 
-/-- The prism operator on the summand of a singular simplex `σ`. -/
+/-- The prism operator on the summand of a singular simplex {name}`σ`. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChainComplex_twistedPrismX {k : ℕ} (σ : (TopCat.toSSet.obj X) _⦋k⦌) :
     ιTwistedChainComplex L k σ ≫ twistedPrismX L k =
       twistedSingularChain L σ (toTopInitialVertex ⦋k⦌) (k + 1) (prismModel k) := by
   simp [twistedPrismX]
 
-/-- The twisted prism operator vanishes on `0`-chains. -/
+/-- The twisted prism operator vanishes on $`0`-chains. -/
 @[simp]
 lemma twistedPrismX_zero : twistedPrismX L 0 = 0 := by
   refine twistedChainComplex_hom_ext L fun σ ↦ ?_
   simp
 
 /-- The chain homotopy formula for the twisted prism operator in positive degrees:
-`∂ P + P ∂ = 1 - S`. -/
+$`\partial P + P \partial = 1 - S`. -/
 lemma twistedPrismX_boundary_add_boundary_twistedPrismX (k : ℕ) :
     (twistedChainComplex L).d (k + 1) k ≫ twistedPrismX L k +
         twistedPrismX L (k + 1) ≫ (twistedChainComplex L).d (k + 2) (k + 1) =
@@ -444,7 +460,7 @@ lemma twistedPrismX_boundary_add_boundary_twistedPrismX (k : ℕ) :
   simp only [twistedSingularChain_zsmul]
   exact add_comm _ _
 
-/-- **Barycentric subdivision of twisted chains is chain homotopic to the identity.** The twisted
+/-- *Barycentric subdivision of twisted chains is chain homotopic to the identity.* The twisted
 prism operator is a chain homotopy from the identity of the twisted singular chain complex to its
 barycentric subdivision. -/
 def twistedSubdivisionHomotopy : Homotopy (𝟙 _) (twistedSubdivisionChainMap L) :=
@@ -462,8 +478,8 @@ lemma homologyMap_twistedSubdivisionChainMap (k : ℕ) :
     HomologicalComplex.homologyMap (twistedSubdivisionChainMap L) k = 𝟙 _ := by
   rw [← (twistedSubdivisionHomotopy L).homologyMap_eq k, HomologicalComplex.homologyMap_id]
 
-/-- The subdivision of the summand of an affine simplex of `σ` is the signed sum of the summands
-of the affine simplices of its barycentric subdivision. -/
+/-- The subdivision of the summand of an affine simplex of {name}`σ` is the signed sum of the
+summands of the affine simplices of its barycentric subdivision. -/
 lemma twistedAffineSimplex_comp_twistedSubdivisionX (σ : (TopCat.toSSet.obj X).obj n)
     (z : toTop.{v}.obj n.unop) {k : ℕ} (v : Fin (k + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) :
     twistedAffineSimplex L σ z v ≫ twistedSubdivisionX L k =
@@ -555,8 +571,8 @@ lemma twistedChainComplexCoefficientMap_f_comp_twistedPrismX (η : L ⟶ K) (k :
 
 variable (f : X ⟶ Y) (M : LocalCoefficientSystem.{u, v, max v w} R Y)
 
-/-- A continuous map sends the summand of an affine simplex of `σ` to the summand of the same
-affine simplex of the image of `σ`. -/
+/-- A continuous map sends the summand of an affine simplex of {name}`σ` to the summand of the same
+affine simplex of the image of {name}`σ`. -/
 @[reassoc (attr := simp)]
 lemma twistedAffineSimplex_comp_twistedChainComplexMap_f (σ : (TopCat.toSSet.obj X).obj n)
     (z : toTop.{v}.obj n.unop) {k : ℕ} (v : Fin (k + 1) → StdSimplex ℝ (Fin (n.unop.len + 1))) :

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating deck transformations
@@ -17,11 +20,12 @@ conjugating along the chosen total-space homeomorphism.
 
 ## Main definitions
 
-* `TauCeti.Deck.conjMulEquiv`: if `h : E ≃ₜ F` satisfies `q (h e) = p e`, then
-  conjugation by `h` gives `deck p ≃* deck q`.
-* `TauCeti.Deck.conjMulEquiv_refl`: the identity over-base homeomorphism induces the
+* {forward}`TauCeti.Deck.conjMulEquiv`: if a homeomorphism $`h : E \simeq_t F` satisfies
+  $`q(h(e)) = p(e)`, then conjugation by $`h` gives
+  $`\operatorname{deck}(p) \simeq_{*} \operatorname{deck}(q)`.
+* {forward}`TauCeti.Deck.conjMulEquiv_refl`: the identity over-base homeomorphism induces the
   identity deck-group equivalence.
-* `TauCeti.Deck.conjMulEquiv_trans`: conjugating along a composite over-base
+* {forward}`TauCeti.Deck.conjMulEquiv_trans`: conjugating along a composite over-base
   homeomorphism is the composite of the conjugation equivalences.
 -/
 
@@ -34,13 +38,13 @@ namespace Deck
 variable {E F G B : Type*} [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace G]
   {p : E → B} {q : F → B} {r : G → B}
 
-/-- If `h : E ≃ₜ F` lies over the base, then its inverse also lies over the base in the
+/-- If {lean}`h : E ≃ₜ F` lies over the base, then its inverse also lies over the base in the
 opposite direction. -/
 lemma map_symm_eq_of_map_eq (h : E ≃ₜ F) (hpq : ∀ e, q (h e) = p e) (f : F) :
     p (h.symm f) = q f := by
   rw [← hpq (h.symm f), h.apply_symm_apply]
 
-/-- The homeomorphism obtained by conjugating an end-homeomorphism by `h`. -/
+/-- The homeomorphism obtained by conjugating an end-homeomorphism by {lean}`h`. -/
 private def conjHomeomorph (h : E ≃ₜ F) (φ : E ≃ₜ E) : F ≃ₜ F :=
   (h.symm.trans φ).trans h
 
@@ -51,7 +55,7 @@ private lemma conjHomeomorph_refl (φ : E ≃ₜ E) :
   ext e
   simp [conjHomeomorph]
 
-/-- Conjugation by a homeomorphism evaluates by `h.symm`, then `φ`, then `h`. -/
+/-- Conjugation by a homeomorphism evaluates by {lean}`h.symm`, then {lean}`φ`, then {lean}`h`. -/
 @[simp]
 private lemma conjHomeomorph_apply (h : E ≃ₜ F) (φ : E ≃ₜ E) (f : F) :
     conjHomeomorph h φ f = h (φ (h.symm f)) := by
@@ -130,13 +134,13 @@ def conjMulEquiv (h : E ≃ₜ F) (hpq : ∀ e, q (h e) = p e) : deck p ≃* dec
   (conjHomeomorphMulEquiv h).subgroupMap (deck p) |>.trans <|
     MulEquiv.subgroupCongr (map_conjHomeomorphMulEquiv_deck h hpq)
 
-/-- The deck transformation produced by `conjMulEquiv` evaluates by conjugation. -/
+/-- The deck transformation produced by {name}`conjMulEquiv` evaluates by conjugation. -/
 @[simp]
 lemma conjMulEquiv_apply_coe (h : E ≃ₜ F) (hpq : ∀ e, q (h e) = p e) (φ : deck p) (f : F) :
     ((conjMulEquiv h hpq φ).val f) = h (φ.val (h.symm f)) := by
   rfl
 
-/-- The inverse equivalence of `conjMulEquiv` is conjugation by the inverse
+/-- The inverse equivalence of {name}`conjMulEquiv` is conjugation by the inverse
 homeomorphism. -/
 @[simp]
 lemma conjMulEquiv_symm_apply_coe (h : E ≃ₜ F) (hpq : ∀ e, q (h e) = p e) (ψ : deck q) (e : E) :

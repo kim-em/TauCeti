@@ -7,39 +7,44 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.DegreeRaising
 public import TauCeti.AlgebraicTopology.Sphere.Stiefel.DoubleLoop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree-raising map on the double loops swept by orthonormal two-frames
 
-Let `p` be a point of the unit sphere `Sⁿ` of a real inner product space `E`, and let
-`Σ_p = V₂(p^⊥)` be the Stiefel manifold of orthonormal two-frames of the tangent space `p^⊥`.
-Barraud–Damian–Humilière–Oancea (Example 6.16) attach to each frame `x` a double loop `σ_x` at
-`p` (`TauCeti.stiefelDoubleLoop`), and their Proposition 6.17 asserts that the class
-`σ_{p*}[Σ_p] ∈ H_{2n-3}(Ω²Sⁿ)` is nonzero for even `n`. Its proof applies the degree-raising map
-`β_* : H_*(Ω²Sⁿ) → H_{*+1}(ΩSⁿ)` (`TauCeti.degreeRaising`) and computes
+Let $`p` be a point of the unit sphere $`S^n` of a real inner product space $`E`, and let
+$`\Sigma_p = V_2(p^\perp)` be the Stiefel manifold of orthonormal two-frames of the tangent space
+$`p^\perp`. Barraud–Damian–Humilière–Oancea (Example 6.16) attach to each frame $`x` a double loop
+$`\sigma_x` at $`p` ({name}`TauCeti.stiefelDoubleLoop`), and their Proposition 6.17 asserts that the
+class $`\sigma_{p^*}[\Sigma_p] \in H_{2n-3}(\Omega^2S^n)` is nonzero for even $`n`. Its proof
+applies the degree-raising map $`\beta_* : H_*(\Omega^2S^n) \to H_{*+1}(\Omega S^n)`
+({name}`TauCeti.degreeRaising`) and computes
 
-`β_* σ_{p*}[Σ_p] = (α ∘ τ)_*[Σ_p × S¹]`,
+$`\beta_* \sigma_{p^*}[\Sigma_p] = (\alpha \circ \tau)_*[\Sigma_p \times S^1]`,
 
-where `τ : Σ_p × S¹ → S^{n-1} × S^{n-1}` is the Stiefel rotation family
-(`TauCeti.stiefelRotationFamily`) and `α (u, w) = γ_w · γ_u⁻¹` is the loop going to `-p` along the
-meridian in the direction `w` and back along the meridian in the direction `u`
-(`TauCeti.meridianLoop`). This file proves this identity, for every class of `Σ_p` and every
-commutative coefficient ring.
+where $`\tau : \Sigma_p \times S^1 \to S^{n-1} \times S^{n-1}` is the Stiefel rotation family
+({name}`TauCeti.stiefelRotationFamily`) and $`\alpha (u, w) = \gamma_w \cdot \gamma_u^{-1}` is the
+loop going to $`-p` along the meridian in the direction $`w` and back along the meridian in the
+direction $`u` ({name}`TauCeti.meridianLoop`). This file proves this identity, for every class of
+$`\Sigma_p` and every commutative coefficient ring.
 
-The degree-raising map sends the image `ℓ_* c` of a class under a family `ℓ : A → Ω²X` of double
-loops to the image of `[S¹] × c` under the evaluation `S¹ × A → ΩX`, `(z, a) ↦ ℓ a (z)`
-(`TauCeti.map_comp_degreeRaising_eq_evalCircle`). For the family `σ`, this evaluation is the map
-`A × S¹ → ΩX` of the loops of loops `σ_x` with the factors exchanged
-(`TauCeti.BasedTopologicalSpace.evalCircle_comp_prodMap`), and that map is homotopic to `α ∘ τ`
-(`TauCeti.homotopic_loopFamilyCircleMap_stiefelDoubleLoop`), so the two maps agree on homology.
-The cross product is taken with the fundamental class of the circle on the left, as in the
-definition of `β_*`, so `α ∘ τ` appears composed with the exchange of factors
-`S¹ × Σ_p → Σ_p × S¹`.
+The degree-raising map sends the image $`\mathcal{l}_* c` of a class under a family
+$`\mathcal{l} : A \to \Omega^2X` of double loops to the image of $`[S^1] \times c` under the
+evaluation $`S^1 \times A \to \Omega X`, $`(z, a) \mapsto \mathcal{l} a (z)`
+({name}`TauCeti.map_comp_degreeRaising_eq_evalCircle`). For the family $`\sigma`, this evaluation is
+the map $`A \times S^1 \to \Omega X` of the loops of loops $`\sigma_x` with the factors exchanged
+({name}`TauCeti.BasedTopologicalSpace.evalCircle_comp_prodMap`), and that map is homotopic to
+$`\alpha \circ \tau` ({name}`TauCeti.homotopic_loopFamilyCircleMap_stiefelDoubleLoop`), so the two
+maps agree on homology. The cross product is taken with the fundamental class of the circle on the
+left, as in the definition of $`\beta_*`, so $`\alpha \circ \tau` appears composed with the exchange
+of factors $`S^1 \times \Sigma_p \to \Sigma_p \times S^1`.
 
 ## Main results
 
-* `TauCeti.map_stiefelDoubleLoop_comp_degreeRaising`: `β_*(σ_{p*} c)` is the image of `[S¹] × c`
-  under `α ∘ τ`, composed with the exchange of factors.
+* {forward}`TauCeti.map_stiefelDoubleLoop_comp_degreeRaising`: $`\beta_*(\sigma_{p^*} c)` is the
+  image of $`[S^1] \times c` under $`\alpha \circ \tau`, composed with the exchange of factors.
 
 ## References
 
@@ -59,11 +64,12 @@ namespace TauCeti
 variable (R : Type) [CommRing R] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (p : sphere (0 : E) 1) (q n : ℕ) (h : 1 + q = n)
 
-/-- **The degree-raising map on the Stiefel double loops** (Barraud–Damian–Humilière–Oancea, proof
-of Proposition 6.17). For the family `σ_p : V₂(p^⊥) → Ω²Sⁿ` of double loops
-(`TauCeti.stiefelDoubleLoop`) and a class `c` of `V₂(p^⊥)`, the degree-raising map sends `σ_{p*} c`
-to the image of `[S¹] × c` under `α ∘ τ` (`TauCeti.meridianLoopRotation`), composed with the
-exchange of factors `S¹ × V₂(p^⊥) → V₂(p^⊥) × S¹`. -/
+/-- *The degree-raising map on the Stiefel double loops* (Barraud–Damian–Humilière–Oancea, proof of
+Proposition 6.17). For the family $`\sigma_p : V_2(p^\perp) \to \Omega^2S^n` of double loops
+({name}`TauCeti.stiefelDoubleLoop`) and a class $`c` of $`V_2(p^\perp)`, the degree-raising map
+sends $`\sigma_{p^*} c` to the image of $`[S^1] \times c` under $`\alpha \circ \tau`
+({name}`TauCeti.meridianLoopRotation`), composed with the exchange of factors
+$`S^1 \times V_2(p^\perp) \to V_2(p^\perp) \times S^1`. -/
 @[reassoc]
 theorem map_stiefelDoubleLoop_comp_degreeRaising :
     ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} R) q).obj (𝟙_ _)).map

@@ -8,31 +8,39 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.Topology.Instances.AddCircle.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group of a torus
 
-Combining the product formula for fundamental groups
-(`FundamentalGroup.prodMulEquiv`, `FundamentalGroup.piMulEquiv`) with the circle computation
-`π₁(AddCircle p) ≃* Multiplicative ℤ` (`AddCircle.fundamentalGroupMulEquivZero`)
-gives the fundamental group of a torus. For a finite product of circles this is the free
-abelian group `(Multiplicative ℤ)ᵏ`; in particular the standard two-torus
-`AddCircle p × AddCircle q` has fundamental group `Multiplicative ℤ × Multiplicative ℤ`.
-For the torus `S¹ × S¹` of unit complex numbers, at any base point, the same identification is
-given by the degrees of the two coordinate loops (`TauCeti.torusFundamentalGroupMulEquiv`).
+Combining the product formula for fundamental groups ({name}`FundamentalGroup.prodMulEquiv`,
+{name}`FundamentalGroup.piMulEquiv`) with the circle computation
+$`\pi_1(\operatorname{AddCircle}(p)) \simeq_{*} \operatorname{Multiplicative}(\mathbb{Z})`
+({name}`AddCircle.fundamentalGroupMulEquivZero`) gives the fundamental group of a torus. For a
+finite product of circles this is the free abelian group
+$`\operatorname{Multiplicative}(\mathbb{Z})^k`; in particular the standard two-torus
+$`\operatorname{AddCircle}(p) \times \operatorname{AddCircle}(q)` has fundamental group
+{lean}`Multiplicative ℤ × Multiplicative ℤ`. For the torus $`S^1 \times S^1` of unit complex
+numbers, at any base point, the same identification is given by the degrees of the two coordinate
+loops ({forward}`TauCeti.torusFundamentalGroupMulEquiv`).
 
 ## Main declarations
 
-* `AddCircle.prodFundamentalGroupMulEquiv`:
-  `π₁(AddCircle p × AddCircle q, (x, y)) ≃* Multiplicative ℤ × Multiplicative ℤ`.
-* `AddCircle.piFundamentalGroupMulEquiv`:
-  `π₁(Π i, AddCircle (p i), x) ≃* Π i, Multiplicative ℤ`, the fundamental group of a torus.
-* `AddCircle.prodFundamentalGroupMulEquivZero`,
-  `AddCircle.piFundamentalGroupMulEquivZero`: the basepoint-`0` specialisations.
-* `AddCircle.piFundamentalGroupMulEquivZero_torusLoop`: the straight loop `TauCeti.torusLoop p n`
-  winding `n i` times around the `i`-th circle is sent to `n`.
-* `TauCeti.torusFundamentalGroupMulEquiv`: `π₁(S¹ × S¹, x) ≃* ℤ × ℤ`, and
-  `TauCeti.torusFundamentalGroupMulEquiv_fromPath`: a loop goes to the degrees of its
+* {forward}`AddCircle.prodFundamentalGroupMulEquiv`:
+  $`\pi_1(\operatorname{AddCircle}(p) \times \operatorname{AddCircle}(q), (x, y)) \simeq_{*} \operatorname{Multiplicative}(\mathbb{Z}) \times \operatorname{Multiplicative}(\mathbb{Z})`.
+* {forward}`AddCircle.piFundamentalGroupMulEquiv`:
+  $`\pi_1(\prod_i \operatorname{AddCircle}(p(i)), x) \simeq_{*} \prod_i \operatorname{Multiplicative}(\mathbb{Z})`,
+  the fundamental group of a torus.
+* {forward}`AddCircle.prodFundamentalGroupMulEquivZero`,
+  {forward}`AddCircle.piFundamentalGroupMulEquivZero`: the basepoint-$`0` specialisations.
+* {forward}`AddCircle.piFundamentalGroupMulEquivZero_torusLoop`: the straight loop
+  {forward_lean}`TauCeti.torusLoop p n` winding $`n(i)` times around the $`i`-th circle is sent to
+  $`n`.
+* {forward}`TauCeti.torusFundamentalGroupMulEquiv`:
+  $`\pi_1(S^1 \times S^1, x) \simeq_{*} \mathbb{Z} \times \mathbb{Z}`, and
+  {forward}`TauCeti.torusFundamentalGroupMulEquiv_fromPath`: a loop goes to the degrees of its
   coordinate loops.
 -/
 
@@ -44,10 +52,10 @@ noncomputable section
 
 namespace AddCircle
 
-/-- The fundamental group of the two-torus `AddCircle p × AddCircle q`, based at any point
-`(x, y)` with chosen lifts `ex`, `ey`, is `Multiplicative ℤ × Multiplicative ℤ`, for nonzero
-real periods `p` and `q`. The forward map records, in each coordinate, the integer the
-corresponding projected loop winds around that circle. -/
+/-- The fundamental group of the two-torus {lean}`AddCircle p × AddCircle q`, based at any point
+$`(x, y)` with chosen lifts {lean}`ex`, {lean}`ey`, is {lean}`Multiplicative ℤ × Multiplicative ℤ`,
+for nonzero real periods {lean}`p` and {lean}`q`. The forward map records, in each coordinate, the
+integer the corresponding projected loop winds around that circle. -/
 def prodFundamentalGroupMulEquiv {p q : ℝ} (hp : p ≠ 0) (hq : q ≠ 0)
     {x : AddCircle p} {y : AddCircle q}
     (ex : ((↑) : ℝ → AddCircle p) ⁻¹' {x}) (ey : ((↑) : ℝ → AddCircle q) ⁻¹' {y}) :
@@ -80,11 +88,11 @@ theorem prodFundamentalGroupMulEquiv_symm_apply {p q : ℝ} (hp : p ≠ 0) (hq :
   FundamentalGroup.prodMulEquiv_symm_apply x y
     (((fundamentalGroupMulEquiv p hp ex).prodCongr (fundamentalGroupMulEquiv q hq ey)).symm mn)
 
-/-- The fundamental group of a torus `Π i, AddCircle (p i)`, based at any point `x` with chosen
-lifts `e`, is the product `Π i, Multiplicative ℤ`, for a family of nonzero real periods. For a
-finite index this is the free abelian group `(Multiplicative ℤ)ᵏ`, i.e. `π₁(Tᵏ) ≅ ℤᵏ`. The
-forward map records, in each coordinate, the winding integer of the corresponding projected
-loop. -/
+/-- The fundamental group of a torus {lean}`Π i, AddCircle (p i)`, based at any point {lean}`x` with
+chosen lifts {lean}`e`, is the product {lean}`Π i, Multiplicative ℤ`, for a family of nonzero real
+periods. For a finite index this is the free abelian group
+$`\operatorname{Multiplicative}(\mathbb{Z})^k`, i.e. $`\pi_1(T^k) \cong \mathbb{Z}^k`. The forward
+map records, in each coordinate, the winding integer of the corresponding projected loop. -/
 def piFundamentalGroupMulEquiv {ι : Type*} {p : ι → ℝ} (hp : ∀ i, p i ≠ 0)
     {x : ∀ i, AddCircle (p i)} (e : ∀ i, ((↑) : ℝ → AddCircle (p i)) ⁻¹' {x i}) :
     FundamentalGroup (∀ i, AddCircle (p i)) x ≃* ∀ _ : ι, Multiplicative ℤ :=
@@ -110,8 +118,8 @@ theorem piFundamentalGroupMulEquiv_symm_apply {ι : Type*} {p : ι → ℝ} (hp 
   FundamentalGroup.piMulEquiv_symm_apply x
     ((MulEquiv.piCongrRight fun i => fundamentalGroupMulEquiv (p i) (hp i) (e i)).symm n)
 
-/-- The fundamental group of the two-torus `AddCircle p × AddCircle q`, based at `(0, 0)`, is
-`Multiplicative ℤ × Multiplicative ℤ`, for nonzero real periods `p` and `q`. -/
+/-- The fundamental group of the two-torus {lean}`AddCircle p × AddCircle q`, based at $`(0, 0)`, is
+{lean}`Multiplicative ℤ × Multiplicative ℤ`, for nonzero real periods {lean}`p` and {lean}`q`. -/
 def prodFundamentalGroupMulEquivZero {p q : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) :
     FundamentalGroup (AddCircle p × AddCircle q) (0, 0) ≃*
       Multiplicative ℤ × Multiplicative ℤ :=
@@ -138,9 +146,10 @@ theorem prodFundamentalGroupMulEquivZero_symm_apply {p q : ℝ} (hp : p ≠ 0) (
         ((fundamentalGroupMulEquivZero q hq).symm mn.2).asHom) := by
   simp [prodFundamentalGroupMulEquivZero]
 
-/-- The fundamental group of a torus `Π i, AddCircle (p i)`, based at `0`, is the product
-`Π i, Multiplicative ℤ`, for a family of nonzero real periods. For a finite index this is the
-free abelian group `(Multiplicative ℤ)ᵏ`, i.e. `π₁(Tᵏ) ≅ ℤᵏ`. -/
+/-- The fundamental group of a torus {lean}`Π i, AddCircle (p i)`, based at $`0`, is the product
+{lean}`Π i, Multiplicative ℤ`, for a family of nonzero real periods. For a finite index this is the
+free abelian group $`\operatorname{Multiplicative}(\mathbb{Z})^k`, i.e.
+$`\pi_1(T^k) \cong \mathbb{Z}^k`. -/
 def piFundamentalGroupMulEquivZero {ι : Type*} {p : ι → ℝ} (hp : ∀ i, p i ≠ 0) :
     FundamentalGroup (∀ i, AddCircle (p i)) (fun _ => 0) ≃* ∀ _ : ι, Multiplicative ℤ :=
   piFundamentalGroupMulEquiv hp fun i => ⟨0, by simp⟩
@@ -162,8 +171,8 @@ theorem piFundamentalGroupMulEquivZero_symm_apply {ι : Type*} {p : ι → ℝ}
         (pi fun i => ((fundamentalGroupMulEquivZero (p i) (hp i)).symm (n i)).asHom) := by
   simp [piFundamentalGroupMulEquivZero]
 
-/-- The straight loop `TauCeti.torusLoop p n` winds `n i` times around the `i`-th circle: the
-fundamental group of the torus based at `0` sends its class to `n`. -/
+/-- The straight loop {lean}`TauCeti.torusLoop p n` winds $`n(i)` times around the $`i`-th circle:
+the fundamental group of the torus based at $`0` sends its class to {lean}`n`. -/
 @[simp]
 theorem piFundamentalGroupMulEquivZero_torusLoop {ι : Type*} {p : ι → ℝ} (hp : ∀ i, p i ≠ 0)
     (n : ι → ℤ) :
@@ -198,9 +207,9 @@ open FundamentalGroup Multiplicative
 
 namespace TauCeti
 
-/-- **The fundamental group of the torus** `π₁(S¹ × S¹, x) ≃* ℤ × ℤ` (written
-multiplicatively), at any base point `x`: a loop goes to the degrees of its two coordinate
-loops. -/
+/-- *The fundamental group of the torus*
+$`\pi_1(S^1 \times S^1, x) \simeq_{*} \mathbb{Z} \times \mathbb{Z}` (written multiplicatively), at
+any base point {lean}`x`: a loop goes to the degrees of its two coordinate loops. -/
 def torusFundamentalGroupMulEquiv (x : Circle × Circle) :
     FundamentalGroup (Circle × Circle) x ≃* Multiplicative ℤ × Multiplicative ℤ :=
   (prodMulEquiv x.1 x.2).trans

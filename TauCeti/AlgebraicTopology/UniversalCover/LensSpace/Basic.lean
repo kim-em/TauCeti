@@ -11,70 +11,78 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Geometry.Sphere.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lens spaces
 
-Let `m` be a positive integer and let `ℓ₀, …, ℓₖ` be residues modulo `m` that are units. The cyclic
-group `ℤ/m` acts on the unit sphere `S²ᵏ⁺¹ ⊆ ℂᵏ⁺¹` with a generator rotating the `i`-th
-coordinate by the angle `2πℓᵢ/m`:
+Let $`m` be a positive integer and let $`\mathcal{l}_0, \ldots, \mathcal{l}_k` be residues modulo
+$`m` that are units. The cyclic group $`\mathbb{Z}/m` acts on the unit sphere
+$`S^{2k+1} \subseteq \mathbb{C}^{k+1}` with a generator rotating the $`i`-th coordinate by the angle
+$`2\pi \ell_i / m`:
 
-  `(z₀, …, zₖ) ↦ (e^{2πiℓ₀/m} z₀, …, e^{2πiℓₖ/m} zₖ)`.
+  $`(z_0, \ldots, z_k) \mapsto (e^{2\pi i \ell_0/m} z_0, \ldots, e^{2\pi i \ell_k/m} z_k)`.
 
-The action is free because each `ℓᵢ` is a unit modulo `m`, and its orbit space is the **lens
-space** `L(m; ℓ₀, …, ℓₖ)`. The three-dimensional lens space `L(p, q)` is
-`TauCeti.LensSpace p ![1, q]`.
+The action is free because each $`\mathcal{l}_i` is a unit modulo $`m`, and its orbit space is the
+*lens space* $`L(m; \ell_0, \ldots, \ell_k)`. The three-dimensional lens space $`L(p, q)` is
+{forward}`TauCeti.LensSpace` applied to $`p` and the vector $`(1, q)`.
 
-The rotations are linear isometries of `ℂᵏ⁺¹` viewed as a real inner product space, so the
-acting group is realised as a subgroup `TauCeti.lensGroup m ℓ` of the linear isometry group,
-which acts on the unit sphere through `LinearIsometryEquiv.instMulActionUnitSphere`. It is
-the image of the homomorphism `TauCeti.lensRotation m ℓ` out of `ℤ/m`, written
+The rotations are linear isometries of $`\mathbb{C}^{k+1}` viewed as a real inner product space, so
+the acting group is realised as a subgroup of the linear isometry group,
+{forward}`TauCeti.lensGroup` applied to $`m` and $`\ell`, which acts on the unit sphere through
+{name}`LinearIsometryEquiv.instMulActionUnitSphere`. It is the image of the homomorphism
+{forward}`TauCeti.lensRotation` applied to $`m` and $`\ell`, out of $`\mathbb{Z}/m` written
 multiplicatively, which is injective when there is at least one coordinate, as there is for
-`ℂᵏ⁺¹`. A finite group acts properly discontinuously, so the projection from the sphere
-is a quotient covering map. This file develops the topology of the quotient; its manifold
-structure is in `TauCeti.Geometry.Manifold.Instances.LensSpace`, and its fundamental group in
-`TauCeti.AlgebraicTopology.UniversalCover.LensSpace.FundamentalGroup`.
+$`\mathbb{C}^{k+1}`. A finite group acts properly discontinuously, so the projection from the sphere
+is a quotient covering map. This file develops the topology of the quotient; its manifold structure
+is in {module -checked}`TauCeti.Geometry.Manifold.Instances.LensSpace`, and its fundamental group in
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.LensSpace.FundamentalGroup`.
 
-Requiring `ℓᵢ` to be a unit of `ZMod m` builds the coprimality condition into the type, and it
-ensures that the prescribed action of `ℤ/m` is faithful and free. For `m = 1` the acting group is
-trivial and the lens space is a copy of the sphere.
+Requiring $`\mathcal{l}_i` to be a unit of {forward_lean}`ZMod m` builds the coprimality condition
+into the type, and it ensures that the prescribed action of $`\mathbb{Z}/m` is faithful and free.
+For $`m = 1` the acting group is trivial and the lens space is a copy of the sphere.
 
 ## Main definitions
 
-* `TauCeti.lensRotation`: the representation of `ℤ/m` on `ℂᵏ` by the weighted coordinate
-  rotations.
-* `TauCeti.lensGroup`: its image, a finite group of linear isometries acting freely on the unit
-  sphere.
-* `TauCeti.LensSpace`: the lens space `L(m; ℓ₀, …, ℓₖ)`, the orbit space of the unit sphere of
-  `ℂᵏ⁺¹`.
-* `TauCeti.LensSpace.mk`: the projection from the sphere.
-* `TauCeti.LensSpace.inductionOn`, `TauCeti.LensSpace.lift`, and `TauCeti.LensSpace.lift_unique`:
-  elimination principles for the quotient.
+* {forward}`TauCeti.lensRotation`: the representation of $`\mathbb{Z}/m` on $`\mathbb{C}^k` by the
+  weighted coordinate rotations.
+* {forward}`TauCeti.lensGroup`: its image, a finite group of linear isometries acting freely on the
+  unit sphere.
+* {forward}`TauCeti.LensSpace`: the lens space $`L(m; \ell_0, \ldots, \ell_k)`, the orbit space of
+  the unit sphere of $`\mathbb{C}^{k+1}`.
+* {forward}`TauCeti.LensSpace.mk`: the projection from the sphere.
+* {forward}`TauCeti.LensSpace.inductionOn`, {forward}`TauCeti.LensSpace.lift`, and
+  {forward}`TauCeti.LensSpace.lift_unique`: elimination principles for the quotient.
 
 ## Main results
 
-* `TauCeti.lensRotation_injective`: the representation is faithful when there is at least one
-  coordinate (`[NeZero k]`), so `TauCeti.lensGroupEquiv` identifies the lens group with `ℤ/m`.
-* `TauCeti.lensGroup_isCancelSMul`: the lens group acts freely on the unit sphere.
-* `TauCeti.LensSpace.mk_eq_mk_iff`: two unit vectors have the same image exactly when a rotation
-  carries one to the other; `TauCeti.LensSpace.mk_lensRotation_smul` is the invariance of the
-  projection under a rotation.
-* `TauCeti.LensSpace.isQuotientCoveringMap_mk`: the projection from the sphere is a quotient
-  covering map with group the lens group.
-* `TauCeti.LensSpace.isOpenQuotientMap_mk`: the projection from the sphere is an open quotient
-  map.
+* {forward}`TauCeti.lensRotation_injective`: the representation is faithful when there is at least
+  one coordinate ({forward_lean}`NeZero (k : ℕ)`), so {forward}`TauCeti.lensGroupEquiv` identifies
+  the lens group with $`\mathbb{Z}/m`.
+* {forward}`TauCeti.lensGroup_isCancelSMul`: the lens group acts freely on the unit sphere.
+* {forward}`TauCeti.LensSpace.mk_eq_mk_iff`: two unit vectors have the same image exactly when a
+  rotation carries one to the other; {forward}`TauCeti.LensSpace.mk_lensRotation_smul` is the
+  invariance of the projection under a rotation.
+* {forward}`TauCeti.LensSpace.isQuotientCoveringMap_mk`: the projection from the sphere is a
+  quotient covering map with group the lens group.
+* {forward}`TauCeti.LensSpace.isOpenQuotientMap_mk`: the projection from the sphere is an open
+  quotient map.
 * A lens space is compact, Hausdorff and path-connected.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Example 2.43 (lens spaces
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Example 2.43 (lens spaces
   as quotients of odd-dimensional spheres).
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Chapter 9, §9G, Example 1: surgery on
-  the unknot with coefficient `b/a` gives the lens space `L(b, a)`; the three-dimensional lens
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Chapter 9, §9G, Example 1: surgery on
+  the unknot with coefficient $`b/a` gives the lens space $`L(b, a)`; the three-dimensional lens
   spaces are thus the manifolds obtained by Dehn surgery on the unknot.
-* The quotient API (`mk`, `mk_eq_mk_iff`, `isQuotientCoveringMap_mk`, and the compactness and
-  path-connectedness instances) is adapted from the real projective space formalization in
-  `TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Basic`.
+* The quotient API ({forward (full := TauCeti.LensSpace.mk)}`mk`,
+  {forward (full := TauCeti.LensSpace.mk_eq_mk_iff)}`mk_eq_mk_iff`,
+  {forward (full := TauCeti.LensSpace.isQuotientCoveringMap_mk)}`isQuotientCoveringMap_mk`, and the
+  compactness and path-connectedness instances) is adapted from the real projective space
+  formalization in {module -checked}`TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Basic`.
 -/
 
 public section
@@ -89,8 +97,9 @@ section Rotation
 
 variable (m : ℕ) [NeZero m] {k : ℕ} (ℓ : Fin k → (ZMod m)ˣ)
 
-/-- The weighted rotation representation of `ℤ/m` on `ℂᵏ`, as real linear isometries: the residue
-`a` rotates the `i`-th coordinate by the angle `2π ℓᵢ a / m`. -/
+/-- The weighted rotation representation of $`\mathbb{Z}/m` on $`\mathbb{C}^k`, as real linear
+isometries: the residue $`a` rotates the $`i`-th coordinate by the angle
+$`2\pi \mathcal{l}_i a / m`. -/
 def lensRotation :
     Multiplicative (ZMod m) →* (EuclideanSpace ℂ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin k)) where
   toFun a := LinearIsometryEquiv.piLpCongrRight 2 fun i =>
@@ -102,8 +111,8 @@ def lensRotation :
     ext x i
     simp [mul_add, AddChar.map_add_eq_mul]
 
-/-- The `i`-th coordinate of a rotated vector is the `i`-th coordinate of the vector multiplied
-by the root of unity `e^{2πi ℓᵢ a / m}`. -/
+/-- The {lean}`i`-th coordinate of a rotated vector is the {lean}`i`-th coordinate of the vector
+multiplied by the root of unity $`e^{2\pi i \ell_i a / m}`. -/
 @[simp]
 theorem lensRotation_apply (a : Multiplicative (ZMod m)) (x : EuclideanSpace ℂ (Fin k))
     (i : Fin k) :
@@ -115,9 +124,9 @@ theorem norm_lensRotation_apply (a : Multiplicative (ZMod m)) (x : EuclideanSpac
     (i : Fin k) : ‖lensRotation m ℓ a x i‖ = ‖x i‖ := by
   simp [lensRotation_apply]
 
-/-- A rotation fixes a nonzero coordinate only if it is the identity: the weight of the
-coordinate is a unit modulo `m`, so the rotation angle `2π ℓᵢ a / m` is a multiple of `2π` only
-for `a = 0`. -/
+/-- A rotation fixes a nonzero coordinate only if it is the identity: the weight of the coordinate
+is a unit modulo {lean}`m`, so the rotation angle $`2\pi \mathcal{l}_i a / m` is a multiple of
+$`2\pi` only for $`a = 0`. -/
 theorem lensRotation_apply_eq_self_iff (a : Multiplicative (ZMod m))
     {x : EuclideanSpace ℂ (Fin k)} {i : Fin k} (hi : x i ≠ 0) :
     lensRotation m ℓ a x i = x i ↔ a = 1 := by
@@ -125,25 +134,26 @@ theorem lensRotation_apply_eq_self_iff (a : Multiplicative (ZMod m))
     ZMod.injective_toCircle.eq_iff' (AddChar.map_zero_eq_one _), Units.mul_right_eq_zero,
     toAdd_eq_zero]
 
-/-- The weighted rotation representation of `ℤ/m` is faithful once there is a coordinate. -/
+/-- The weighted rotation representation of $`\mathbb{Z}/m` is faithful once there is a coordinate.
+-/
 theorem lensRotation_injective [NeZero k] : Function.Injective (lensRotation m ℓ) := by
   refine (injective_iff_map_eq_one _).mpr fun a ha => ?_
   refine (lensRotation_apply_eq_self_iff m ℓ a (x := EuclideanSpace.single 0 1) (i := 0)
     (by simp)).mp ?_
   rw [ha, LinearIsometryEquiv.coe_one, id_eq]
 
-/-- The **lens group**: the cyclic group of linear isometries of `ℂᵏ` generated by the rotation
-`(zᵢ) ↦ (e^{2πiℓᵢ/m} zᵢ)`, the image of `TauCeti.lensRotation`. -/
+/-- The *lens group*: the cyclic group of linear isometries of $`\mathbb{C}^k` generated by the
+rotation $`(z_i) \mapsto (e^{2\pi i \ell_i/m} z_i)`, the image of {name}`TauCeti.lensRotation`. -/
 def lensGroup : Subgroup (EuclideanSpace ℂ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin k)) :=
   (lensRotation m ℓ).range
 
-/-- The elements of the lens group are the rotations by residues modulo `m`. -/
+/-- The elements of the lens group are the rotations by residues modulo {lean}`m`. -/
 @[simp]
 theorem mem_lensGroup_iff {g : EuclideanSpace ℂ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin k)} :
     g ∈ lensGroup m ℓ ↔ ∃ a, lensRotation m ℓ a = g :=
   MonoidHom.mem_range
 
-/-- The lens group is the cyclic group `ℤ/m`. -/
+/-- The lens group is the cyclic group $`\mathbb{Z}/m`. -/
 def lensGroupEquiv [NeZero k] : Multiplicative (ZMod m) ≃* lensGroup m ℓ :=
   MonoidHom.ofInjective (lensRotation_injective m ℓ)
 
@@ -153,7 +163,7 @@ theorem coe_lensGroupEquiv_apply [NeZero k] (a : Multiplicative (ZMod m)) :
       lensRotation m ℓ a :=
   (rfl)
 
-/-- The lens group is finite, as the image of `ℤ/m`. -/
+/-- The lens group is finite, as the image of $`\mathbb{Z}/m`. -/
 instance : Finite (lensGroup m ℓ) :=
   Set.finite_range (lensRotation m ℓ) |>.to_subtype
 
@@ -161,8 +171,8 @@ instance : Finite (lensGroup m ℓ) :=
 instance : IsIsometricSMul (lensGroup m ℓ) (sphere (0 : EuclideanSpace ℂ (Fin k)) 1) :=
   ⟨fun g => g.val.isometry_unitSphereEquiv⟩
 
-/-- **The lens group acts freely on the unit sphere**: a nontrivial rotation moves every unit
-vector, because each weight is a unit modulo `m` and a unit vector has a nonzero coordinate. -/
+/-- *The lens group acts freely on the unit sphere*: a nontrivial rotation moves every unit vector,
+because each weight is a unit modulo {lean}`m` and a unit vector has a nonzero coordinate. -/
 instance lensGroup_isCancelSMul :
     IsCancelSMul (lensGroup m ℓ) (sphere (0 : EuclideanSpace ℂ (Fin k)) 1) := by
   refine isCancelSMul_iff_eq_one_of_smul_eq.mpr fun ⟨_, a, rfl⟩ x hx => ?_
@@ -178,11 +188,11 @@ instance lensGroup_isCancelSMul :
 
 end Rotation
 
-/-- The **lens space** `L(m; ℓ₀, …, ℓₖ)`: the orbit space of the unit sphere `S²ᵏ⁺¹ ⊆ ℂᵏ⁺¹`
-under the free action of `ℤ/m` whose generator rotates the `i`-th coordinate by `2πℓᵢ/m`. It is a
-closed analytic manifold of dimension `2k + 1`
-(`TauCeti.Geometry.Manifold.Instances.LensSpace`). The three-dimensional lens space `L(p, q)` is
-`LensSpace p ![1, q]`. -/
+/-- The *lens space* $`L(m; \ell_0, \ldots, \ell_k)`: the orbit space of the unit sphere
+$`S^{2k+1} \subseteq \mathbb{C}^{k+1}` under the free action of $`\mathbb{Z}/m` whose generator
+rotates the $`i`-th coordinate by $`2\pi \ell_i / m`. It is a closed analytic manifold of dimension
+$`2k + 1` ({module -checked}`TauCeti.Geometry.Manifold.Instances.LensSpace`). The three-dimensional
+lens space $`L(p, q)` is {forward}`TauCeti.LensSpace` applied to $`p` and the vector $`(1, q)`. -/
 @[expose] def LensSpace (m : ℕ) [NeZero m] {k : ℕ} (ℓ : Fin (k + 1) → (ZMod m)ˣ) : Type :=
   MulAction.orbitRel.Quotient (lensGroup m ℓ) (sphere (0 : EuclideanSpace ℂ (Fin (k + 1))) 1)
 
@@ -205,7 +215,7 @@ instance instT2Space : T2Space (LensSpace m ℓ) :=
   inferInstanceAs (T2Space (Quotient (MulAction.orbitRel (lensGroup m ℓ)
     (sphere (0 : EuclideanSpace ℂ (Fin (k + 1))) 1))))
 
-/-- The projection from the unit sphere of `ℂᵏ⁺¹` to the lens space. -/
+/-- The projection from the unit sphere of $`\mathbb{C}^{k+1}` to the lens space. -/
 def mk : sphere (0 : EuclideanSpace ℂ (Fin (k + 1))) 1 → LensSpace m ℓ :=
   Quotient.mk (MulAction.orbitRel (lensGroup m ℓ) (sphere (0 : EuclideanSpace ℂ (Fin (k + 1))) 1))
 
@@ -227,7 +237,7 @@ protected theorem inductionOn {motive : LensSpace m ℓ → Prop} (x : LensSpace
   Quotient.inductionOn x h
 
 /-- Two unit vectors have the same image in the lens space exactly when a rotation by a residue
-modulo `m` carries one to the other. -/
+modulo {lean}`m` carries one to the other. -/
 @[simp]
 theorem mk_eq_mk_iff (x y : sphere (0 : EuclideanSpace ℂ (Fin (k + 1))) 1) :
     mk m ℓ x = mk m ℓ y ↔ ∃ a : Multiplicative (ZMod m), lensRotation m ℓ a y = x := by
@@ -273,7 +283,7 @@ protected theorem lift_unique {α : Sort*} (f : sphere (0 : EuclideanSpace ℂ (
   funext x
   exact LensSpace.inductionOn m ℓ x fun y => (hg y).trans (LensSpace.lift_mk m ℓ f h y).symm
 
-/-- **The projection from the sphere to a lens space is a quotient covering map**, with fibres the
+/-- *The projection from the sphere to a lens space is a quotient covering map*, with fibres the
 orbits of the lens group. -/
 theorem isQuotientCoveringMap_mk : IsQuotientCoveringMap (mk m ℓ) (lensGroup m ℓ) :=
   isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul

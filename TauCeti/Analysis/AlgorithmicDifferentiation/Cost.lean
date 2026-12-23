@@ -13,6 +13,9 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cost of evaluating derivatives
@@ -20,48 +23,63 @@ import Mathlib.Tactic.Ring
 An evaluation trace is a list of elementals of four kinds: constants, additions and subtractions,
 multiplications, and univariate nonlinear functions. The work of a procedure on one elemental is a
 vector of four counts: memory moves, additions, multiplications and nonlinear operations. The work
-on a trace is the sum over its elementals, and the runtime is a weighted sum of the four counts.
-The weights are normalized to `w = (μ, 1, π, ν)`, and they are admissible if `1 ≤ π ≤ μ` and
-`2π ≤ ν`.
+on a trace is the sum over its elementals, and the runtime is a weighted sum of the four counts. The
+weights are normalized to $`w = (\mu, 1, \pi, \nu)`, and they are admissible if $`1 \le \pi \le \mu`
+and $`2\pi \le \nu`.
 
 For admissible weights and every trace, relative to one evaluation,
 
-* a tangent (one forward sweep) costs at most `5/2`,
-* `p ≥ 1` tangents at once cost at most `1 + 3p/2`,
-* a gradient (one reverse sweep) costs at most `4`, the *cheap gradient principle*,
-* `q ≥ 1` adjoints at once cost at most `3/2 + 5q/2`.
+* a tangent (one forward sweep) costs at most $`5/2`,
+* $`p \ge 1` tangents at once cost at most $`1 + 3p/2`,
+* a gradient (one reverse sweep) costs at most $`4`, the _cheap gradient principle_,
+* $`q \ge 1` adjoints at once cost at most $`3/2 + 5q/2`.
 
 None of these bounds depends on the number of independent variables. All four are attained by a
-single multiplication at `w = (1, 1, 1, 2)`.
+single multiplication at $`w = (1, 1, 1, 2)`.
 
 The counts are those of the tables in Griewank–Walther. They are taken as definitions here and are
 not derived from a model of the sweeps.
 
 ## Main definitions
 
-* `ElementalKind`: the four kinds of elementals.
-* `workEval`, `workTangent`, `workTangentVec p`, `workGradient`, `workGradientVec q`: the work
-  vectors `(moves, adds, mults, nlops)` per elemental.
-* `work W P`: the work of the procedure `W` on the trace `P`.
-* `runtime w u`: the runtime `∑ i, w i * u i` of a work vector `u`.
-* `IsRuntimeWeight w`: the admissible weights.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.ElementalKind)}`ElementalKind`: the four
+  kinds of elementals.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.workEval)}`workEval`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.workTangent)}`workTangent`,
+  {forward_lean (ns := TauCeti.AlgorithmicDifferentiation.IsRuntimeWeight)}`workTangentVec p`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.workGradient)}`workGradient`,
+  {forward_lean (ns := TauCeti.AlgorithmicDifferentiation.IsRuntimeWeight)}`workGradientVec q`: the
+  work vectors $`(\mathrm{moves}, \mathrm{adds}, \mathrm{mults}, \mathrm{nlops})` per elemental.
+* {forward_lean (ns := TauCeti.AlgorithmicDifferentiation.IsRuntimeWeight)}`work W P`: the work of
+  the procedure $`W` on the trace $`P`.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runtime)}`runtime` of $`w` and $`u`: the
+  runtime $`\sum_i w(i) \cdot u(i)` of a work vector $`u`.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.IsRuntimeWeight)}`IsRuntimeWeight` of $`w`:
+  the admissible weights.
 
 ## Main results
 
-* `runtime_work`: the runtime of the work on a trace is the sum over its elementals.
-* `runtime_work_le_of_forall`: a bound on the runtime ratio for every kind of elemental holds for
-  every trace.
-* `runtime_workTangent_le`, `runtime_workTangentVec_le`, `runtime_workGradient_le`,
-  `runtime_workGradientVec_le`: the four bounds above. The vector bounds hold over every linearly
-  ordered commutative ring in the form without division
-  (`two_mul_runtime_workTangentVec_le`, `two_mul_runtime_workGradientVec_le`), and the bounds for
-  one tangent and one gradient are their cases `p = 1` and `q = 1`
-  (`workTangentVec_one`, `workGradientVec_one`).
-* `runtime_mul_attains`: the four bounds are attained.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runtime_work)}`runtime_work`: the runtime of
+  the work on a trace is the sum over its elementals.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runtime_work_le_of_forall)}`runtime_work_le_of_forall`:
+  a bound on the runtime ratio for every kind of elemental holds for every trace.
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runtime_workTangent_le)}`runtime_workTangent_le`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runtime_workTangentVec_le)}`runtime_workTangentVec_le`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runtime_workGradient_le)}`runtime_workGradient_le`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.runtime_workGradientVec_le)}`runtime_workGradientVec_le`:
+  the four bounds above. The vector bounds hold over every linearly ordered commutative ring in the
+  form without division
+  ({forward (full := TauCeti.AlgorithmicDifferentiation.two_mul_runtime_workTangentVec_le)}`two_mul_runtime_workTangentVec_le`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.two_mul_runtime_workGradientVec_le)}`two_mul_runtime_workGradientVec_le`),
+  and the bounds for one tangent and one gradient are their cases $`p = 1` and $`q = 1`
+  ({forward (full := TauCeti.AlgorithmicDifferentiation.workTangentVec_one)}`workTangentVec_one`,
+  {forward (full := TauCeti.AlgorithmicDifferentiation.workGradientVec_one)}`workGradientVec_one`).
+* {forward (full := TauCeti.AlgorithmicDifferentiation.runtime_mul_attains)}`runtime_mul_attains`:
+  the four bounds are attained.
 
 ## References
 
-* A. Griewank, A. Walther, *Evaluating Derivatives*, 2nd ed., SIAM, 2008, Chapter 4, pp. 75–88.
+* A. Griewank, A. Walther, _Evaluating Derivatives_, 2nd ed., SIAM, 2008, Chapter 4, pp. 75–88.
 -/
 
 public section
@@ -86,47 +104,48 @@ inductive ElementalKind
   | unary
   deriving DecidableEq
 
-/-- The work `(moves, adds, mults, nlops)` of evaluating one elemental
-(Griewank–Walther, (4.7), p. 75). -/
+/-- The work $`(\mathrm{moves}, \mathrm{adds}, \mathrm{mults}, \mathrm{nlops})` of evaluating one
+elemental (Griewank–Walther, (4.7), p. 75). -/
 def workEval : ElementalKind → Fin 4 → ℕ
   | .const => ![1, 0, 0, 0]
   | .addSub => ![3, 1, 0, 0]
   | .mul => ![3, 0, 1, 0]
   | .unary => ![2, 0, 0, 1]
 
-/-- The work `(moves, adds, mults, nlops)` of evaluating one elemental together with one tangent
-(Griewank–Walther, (4.16), p. 81). -/
+/-- The work $`(\mathrm{moves}, \mathrm{adds}, \mathrm{mults}, \mathrm{nlops})` of evaluating one
+elemental together with one tangent (Griewank–Walther, (4.16), p. 81). -/
 def workTangent : ElementalKind → Fin 4 → ℕ
   | .const => ![2, 0, 0, 0]
   | .addSub => ![6, 2, 0, 0]
   | .mul => ![6, 1, 3, 0]
   | .unary => ![4, 0, 1, 2]
 
-/-- The work `(moves, adds, mults, nlops)` of evaluating one elemental together with `p` tangents
-(Griewank–Walther, Table 4.15, p. 82). -/
+/-- The work $`(\mathrm{moves}, \mathrm{adds}, \mathrm{mults}, \mathrm{nlops})` of evaluating one
+elemental together with {lean}`p` tangents (Griewank–Walther, Table 4.15, p. 82). -/
 def workTangentVec (p : ℕ) : ElementalKind → Fin 4 → ℕ
   | .const => ![1 + p, 0, 0, 0]
   | .addSub => ![3 + 3 * p, 1 + p, 0, 0]
   | .mul => ![3 + 3 * p, p, 1 + 2 * p, 0]
   | .unary => ![2 + 2 * p, 0, p, 2]
 
-/-- The work `(moves, adds, mults, nlops)` of one elemental in a gradient evaluation, that is, in
-the forward and the reverse sweep together (Griewank–Walther, (4.20), p. 84). -/
+/-- The work $`(\mathrm{moves}, \mathrm{adds}, \mathrm{mults}, \mathrm{nlops})` of one elemental in
+a gradient evaluation, that is, in the forward and the reverse sweep together (Griewank–Walther,
+(4.20), p. 84). -/
 def workGradient : ElementalKind → Fin 4 → ℕ
   | .const => ![2, 0, 0, 0]
   | .addSub => ![9, 3, 0, 0]
   | .mul => ![11, 2, 3, 0]
   | .unary => ![7, 1, 1, 2]
 
-/-- The work `(moves, adds, mults, nlops)` of one elemental in the evaluation of `q` adjoints at
-once (Griewank–Walther, (4.22) and Table 4.18, p. 85). -/
+/-- The work $`(\mathrm{moves}, \mathrm{adds}, \mathrm{mults}, \mathrm{nlops})` of one elemental in
+the evaluation of {lean}`q` adjoints at once (Griewank–Walther, (4.22) and Table 4.18, p. 85). -/
 def workGradientVec (q : ℕ) : ElementalKind → Fin 4 → ℕ
   | .const => ![1 + q, 0, 0, 0]
   | .addSub => ![3 + 6 * q, 1 + 2 * q, 0, 0]
   | .mul => ![5 + 6 * q, 2 * q, 1 + 2 * q, 0]
   | .unary => ![3 + 4 * q, q, q, 2]
 
-/-- The table defining `workEval`. -/
+/-- The table defining {name}`workEval`. -/
 theorem workEval_def (e : ElementalKind) :
     workEval e = match e with
       | .const => ![1, 0, 0, 0]
@@ -135,7 +154,7 @@ theorem workEval_def (e : ElementalKind) :
       | .unary => ![2, 0, 0, 1] := by
   cases e <;> rw [workEval]
 
-/-- The table defining `workTangent`. -/
+/-- The table defining {name}`workTangent`. -/
 theorem workTangent_def (e : ElementalKind) :
     workTangent e = match e with
       | .const => ![2, 0, 0, 0]
@@ -144,7 +163,7 @@ theorem workTangent_def (e : ElementalKind) :
       | .unary => ![4, 0, 1, 2] := by
   cases e <;> rw [workTangent]
 
-/-- The table defining `workTangentVec`. -/
+/-- The table defining {name}`workTangentVec`. -/
 theorem workTangentVec_def (p : ℕ) (e : ElementalKind) :
     workTangentVec p e = match e with
       | .const => ![1 + p, 0, 0, 0]
@@ -153,7 +172,7 @@ theorem workTangentVec_def (p : ℕ) (e : ElementalKind) :
       | .unary => ![2 + 2 * p, 0, p, 2] := by
   cases e <;> rw [workTangentVec]
 
-/-- The table defining `workGradient`. -/
+/-- The table defining {name}`workGradient`. -/
 theorem workGradient_def (e : ElementalKind) :
     workGradient e = match e with
       | .const => ![2, 0, 0, 0]
@@ -162,7 +181,7 @@ theorem workGradient_def (e : ElementalKind) :
       | .unary => ![7, 1, 1, 2] := by
   cases e <;> rw [workGradient]
 
-/-- The table defining `workGradientVec`. -/
+/-- The table defining {name}`workGradientVec`. -/
 theorem workGradientVec_def (q : ℕ) (e : ElementalKind) :
     workGradientVec q e = match e with
       | .const => ![1 + q, 0, 0, 0]
@@ -175,7 +194,7 @@ theorem workGradientVec_def (q : ℕ) (e : ElementalKind) :
 def work (W : ElementalKind → Fin 4 → ℕ) (P : List ElementalKind) : Fin 4 → ℕ :=
   (P.map W).sum
 
-/-- The defining formula of `work`. -/
+/-- The defining formula of {name}`work`. -/
 theorem work_def (W : ElementalKind → Fin 4 → ℕ) (P : List ElementalKind) :
     work W P = (P.map W).sum :=
   (rfl)
@@ -203,12 +222,12 @@ section Runtime
 
 variable {R : Type*} [Semiring R]
 
-/-- The runtime `∑ i, w i * u i` of a work vector `u` with the weights `w`
+/-- The runtime {lean}`∑ i, w i * u i` of a work vector {lean}`u` with the weights {lean}`w`
 (Griewank–Walther, (4.8), p. 75). -/
 def runtime (w : Fin 4 → R) (u : Fin 4 → ℕ) : R :=
   ∑ i, w i * u i
 
-/-- The defining formula of `runtime`. -/
+/-- The defining formula of {name}`runtime`. -/
 theorem runtime_def (w : Fin 4 → R) (u : Fin 4 → ℕ) : runtime w u = ∑ i, w i * u i :=
   (rfl)
 
@@ -235,7 +254,7 @@ theorem runtime_work (w : Fin 4 → R) (W : ElementalKind → Fin 4 → ℕ) (P 
   | nil => simp
   | cons e P ih => rw [work_cons, runtime_add, ih, List.map_cons, List.sum_cons]
 
-/-- **Boundedness of additive tasks.** A bound on the runtime ratio of two procedures for every
+/-- *Boundedness of additive tasks.* A bound on the runtime ratio of two procedures for every
 kind of elemental holds for every trace (Griewank–Walther, Proposition 4.3, p. 78). -/
 theorem runtime_work_le_of_forall [PartialOrder R] [IsOrderedAddMonoid R] {w : Fin 4 → R}
     {W W' : ElementalKind → Fin 4 → ℕ} {c : R}
@@ -247,9 +266,9 @@ theorem runtime_work_le_of_forall [PartialOrder R] [IsOrderedAddMonoid R] {w : F
     rw [work_cons, work_cons, runtime_add, runtime_add, mul_add]
     exact add_le_add (h e) ih
 
-/-- Admissible runtime weights `w = (μ, 1, π, ν)`: `1 ≤ π ≤ μ` and `2π ≤ ν`. A multiplication costs
-at least an addition and at most a memory move, and a nonlinear operation costs at least two
-multiplications (Griewank–Walther, (4.11), p. 76). -/
+/-- Admissible runtime weights $`w = (\mu, 1, \pi, \nu)`: $`1 \le \pi \le \mu` and $`2\pi \le \nu`.
+A multiplication costs at least an addition and at most a memory move, and a nonlinear operation
+costs at least two multiplications (Griewank–Walther, (4.11), p. 76). -/
 structure IsRuntimeWeight [LE R] (w : Fin 4 → R) : Prop where
   /-- The weight of an addition is the unit of time. -/
   adds : w 1 = 1
@@ -264,12 +283,12 @@ end Runtime
 
 /-! ### Bounds for tangents and gradients -/
 
-/-- The table of one tangent is that of `p = 1` tangents. -/
+/-- The table of one tangent is that of $`p = 1` tangents. -/
 theorem workTangentVec_one : workTangentVec 1 = workTangent := by
   funext e
   cases e <;> rfl
 
-/-- The table of one gradient is that of `q = 1` adjoints. -/
+/-- The table of one gradient is that of $`q = 1` adjoints. -/
 theorem workGradientVec_one : workGradientVec 1 = workGradient := by
   funext e
   cases e <;> rfl
@@ -278,8 +297,9 @@ section Bounds
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {w : Fin 4 → R}
 
-/-- For admissible weights and `p ≥ 1`, twice the cost of evaluating a trace together with `p`
-tangents is at most `2 + 3p` evaluations; this is the bound `1 + 3p/2` without division. -/
+/-- For admissible weights and $`p \ge 1`, twice the cost of evaluating a trace together with
+{lean}`p` tangents is at most $`2 + 3p` evaluations; this is the bound $`1 + 3p/2` without division.
+-/
 theorem two_mul_runtime_workTangentVec_le (hw : IsRuntimeWeight w) {p : ℕ} (hp : 1 ≤ p)
     (P : List ElementalKind) :
     2 * runtime w (work (workTangentVec p) P) ≤ (2 + 3 * p) * runtime w (work workEval P) := by
@@ -293,8 +313,9 @@ theorem two_mul_runtime_workTangentVec_le (hw : IsRuntimeWeight w) {p : ℕ} (hp
   cases e <;> simp only [workTangentVec_def, workEval_def, runtime_vec, h1] <;> push_cast <;>
     linarith
 
-/-- For admissible weights and `q ≥ 1`, twice the cost of evaluating a trace together with `q`
-adjoints is at most `3 + 5q` evaluations; this is the bound `3/2 + 5q/2` without division. -/
+/-- For admissible weights and $`q \ge 1`, twice the cost of evaluating a trace together with
+{lean}`q` adjoints is at most $`3 + 5q` evaluations; this is the bound $`3/2 + 5q/2` without
+division. -/
 theorem two_mul_runtime_workGradientVec_le (hw : IsRuntimeWeight w) {q : ℕ} (hq : 1 ≤ q)
     (P : List ElementalKind) :
     2 * runtime w (work (workGradientVec q) P) ≤ (3 + 5 * q) * runtime w (work workEval P) := by
@@ -308,8 +329,8 @@ theorem two_mul_runtime_workGradientVec_le (hw : IsRuntimeWeight w) {q : ℕ} (h
   cases e <;> simp only [workGradientVec_def, workEval_def, runtime_vec, h1] <;> push_cast <;>
     linarith
 
-/-- **The cheap gradient principle.** For admissible weights, evaluating a trace together with its
-gradient costs at most `4` evaluations (Griewank–Walther, (4.21), p. 85, and Rule 8, p. 88). -/
+/-- *The cheap gradient principle.* For admissible weights, evaluating a trace together with its
+gradient costs at most $`4` evaluations (Griewank–Walther, (4.21), p. 85, and Rule 8, p. 88). -/
 theorem runtime_workGradient_le (hw : IsRuntimeWeight w) (P : List ElementalKind) :
     runtime w (work workGradient P) ≤ 4 * runtime w (work workEval P) := by
   have h := two_mul_runtime_workGradientVec_le hw le_rfl P
@@ -322,24 +343,24 @@ section FieldBounds
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {w : Fin 4 → K}
 
-/-- For admissible weights and `p ≥ 1`, evaluating a trace together with `p` tangents costs at most
-`1 + 3p/2` evaluations (Griewank–Walther, (4.18), p. 82). -/
+/-- For admissible weights and $`p \ge 1`, evaluating a trace together with {lean}`p` tangents costs
+at most $`1 + 3p/2` evaluations (Griewank–Walther, (4.18), p. 82). -/
 theorem runtime_workTangentVec_le (hw : IsRuntimeWeight w) {p : ℕ} (hp : 1 ≤ p)
     (P : List ElementalKind) :
     runtime w (work (workTangentVec p) P) ≤ (1 + 3 * p / 2) * runtime w (work workEval P) := by
   have h := two_mul_runtime_workTangentVec_le hw hp P
   linarith
 
-/-- **Tangents.** For admissible weights, evaluating a trace together with one tangent costs at
-most `5/2` evaluations (Griewank–Walther, (4.17), p. 82). -/
+/-- *Tangents.* For admissible weights, evaluating a trace together with one tangent costs at
+most $`5/2` evaluations (Griewank–Walther, (4.17), p. 82). -/
 theorem runtime_workTangent_le (hw : IsRuntimeWeight w) (P : List ElementalKind) :
     runtime w (work workTangent P) ≤ 5 / 2 * runtime w (work workEval P) := by
   have h := runtime_workTangentVec_le hw le_rfl P
   rw [workTangentVec_one, Nat.cast_one] at h
   linarith
 
-/-- For admissible weights and `q ≥ 1`, evaluating a trace together with `q` adjoints costs at most
-`3/2 + 5q/2` evaluations (Griewank–Walther, (4.23), p. 85). -/
+/-- For admissible weights and $`q \ge 1`, evaluating a trace together with {lean}`q` adjoints costs
+at most $`3/2 + 5q/2` evaluations (Griewank–Walther, (4.23), p. 85). -/
 theorem runtime_workGradientVec_le (hw : IsRuntimeWeight w) {q : ℕ} (hq : 1 ≤ q)
     (P : List ElementalKind) :
     runtime w (work (workGradientVec q) P) ≤
@@ -349,8 +370,8 @@ theorem runtime_workGradientVec_le (hw : IsRuntimeWeight w) {q : ℕ} (hq : 1 �
 
 end FieldBounds
 
-/-- **Sharpness.** A single multiplication attains the four bounds at the admissible weights
-`w = (1, 1, 1, 2)`. -/
+/-- *Sharpness.* A single multiplication attains the four bounds at the admissible weights
+$`w = (1, 1, 1, 2)`. -/
 theorem runtime_mul_attains {K : Type*} [Field K] [Preorder K] (p q : ℕ) :
     IsRuntimeWeight (![1, 1, 1, 2] : Fin 4 → K) ∧
     runtime (![1, 1, 1, 2] : Fin 4 → K) (work workTangent [.mul]) =

@@ -18,8 +18,8 @@ set_option doc.verso true
 For topological spaces $`X` and $`Y` and coefficient objects $`R` and $`S`, the map
 {forward}`TopCat.shuffle` (applied to $`X`, $`Y`, $`R` and $`S`) is the Eilenberg--Mac Lane shuffle
 map from the tensor product of the singular chains of $`X` and $`Y` (with coefficients in $`R` and
-$`S`) to the singular chains of $`X \times Y` (with coefficients in $`R \otimes S`). It is the simplicial shuffle map followed by the chain map induced by the canonical
-isomorphism
+$`S`) to the singular chains of $`X \times Y` (with coefficients in $`R \otimes S`). It is the
+simplicial shuffle map followed by the chain map induced by the canonical isomorphism
 $`\operatorname{Sing}(X) \times \operatorname{Sing}(Y) \cong \operatorname{Sing}(X \times Y)`. The
 construction is natural in both spaces and both coefficient objects.
 

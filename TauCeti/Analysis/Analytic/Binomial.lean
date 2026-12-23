@@ -15,6 +15,9 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Pochhammer
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of binomial and multichoose power series
@@ -24,58 +27,63 @@ generalized multichoose coefficients and positive real parameter.  The result ap
 and complex arguments.  These results supply the analytic criterion used to determine the exact
 integrability domain of the negative-binomial probability-generating function.
 
-It also treats the binomial series `binomialSeries 𝔸 a`, the power series of `(1 + y) ^ a`, with
-values in a normed algebra `𝔸` over `ℝ` or `ℂ` rather than a normed division ring. Its radius is
-still at least `1`, since its coefficients are scalars, so it converges on the open unit ball when
-`𝔸` is complete. On the open unit ball of a Banach algebra the sums of the series for `a` and `b`
-multiply to the sum of the series for `a + b`, by the Chu–Vandermonde identity, and in any normed
-algebra the series for a natural number `n` sums to `(1 + y) ^ n`. In particular the binomial series
-of `1 / 2` is a square root of `1 + y` for `‖y‖ < 1`, in any Banach algebra over `ℝ`
-(`TauCeti.mul_self_sqrtNearOne`).
+It also treats the binomial series $`\operatorname{binomialSeries}(\mathbb{A}, a)`, the power series
+of $`(1 + y)^a`, with values in a normed algebra $`\mathbb{A}` over $`\mathbb{R}` or $`\mathbb{C}`
+rather than a normed division ring. Its radius is still at least $`1`, since its coefficients are
+scalars, so it converges on the open unit ball when $`\mathbb{A}` is complete. On the open unit ball
+of a Banach algebra the sums of the series for $`a` and $`b` multiply to the sum of the series for
+$`a + b`, by the Chu–Vandermonde identity, and in any normed algebra the series for a natural number
+$`n` sums to $`(1 + y)^n`. In particular the binomial series of $`1 / 2` is a square root of
+$`1 + y` for $`\|y\| < 1`, in any Banach algebra over $`\mathbb{R}`
+({name (scope := "TauCeti.Analysis.Normed.Algebra.SquareRoot")}`TauCeti.mul_self_sqrtNearOne`).
 
 ## Main declarations
 
-* `TauCeti.hasSum_multichoose_mul_geometric_of_abs_lt_one` — the multichoose binomial
+* {forward}`TauCeti.hasSum_multichoose_mul_geometric_of_abs_lt_one` — the multichoose binomial
   series on the open unit interval.
-* `TauCeti.hasSum_multichoose_mul_geometric_complex_of_norm_lt_one` — the complex-valued
+* {forward}`TauCeti.hasSum_multichoose_mul_geometric_complex_of_norm_lt_one` — the complex-valued
   multichoose binomial series on the open unit disk, and
-  `TauCeti.hasSum_multichoose_mul_pow_cpow_neg_of_norm_lt_one`, the same with sum `(1 - z) ^ (-r)`.
-* `TauCeti.hasSum_integral_mul_multichoose_mul_pow` — termwise integration over `[0, 1]` of the
-  binomial series of `(1 - v t) ^ (-a)` against an integrable weight, when `‖v t‖ ≤ q < 1`.
-* `TauCeti.summable_multichoose_mul_geometric_iff_norm_lt_one` — exact summability of
-  `∑ n, multichoose r n * q ^ n` for `0 < r`.
-* `TauCeti.norm_multichoose_le_of_norm_le` — norm bound
-  `‖Ring.multichoose w n‖ ≤ Ring.multichoose r n` for `‖w‖ ≤ r`.
-* `TauCeti.norm_eval_ascPochhammer_div_factorial_le` — norm bound
-  `‖(ascPochhammer 𝕂 n).eval w / n !‖ ≤ Ring.multichoose r n` for `‖w‖ ≤ r`.
-* `TauCeti.norm_eval_ascPochhammer_div_factorial_sub_le` — Lipschitz bound
-  `‖(a)ₙ₊₁ / (n + 1)! - (b)ₙ₊₁ / (n + 1)!‖ ≤ Ring.multichoose (r + 1) n ‖a - b‖` for
-  `‖a‖, ‖b‖ ≤ r`.
-* `TauCeti.exists_abs_one_add_rpow_sub_sum_le` — the remainder of the real binomial series of
-  `(1 + u) ^ r` after `K` terms is `O(|u| ^ K)` as `u → 0`.
-* `TauCeti.isBigO_one_add_cpow_sub_sum` — the remainder of the complex binomial series of
-  `(1 + z) ^ c` after `K` terms is `O(z ^ K)` as `z → 0`.
-* `Complex.exists_norm_one_add_cpow_sub_sum_le_of_abs_arg_le` — the remainder of the series of
-  `(1 + u) ^ c` after `N` terms is at most `C * (‖u‖ ^ N * (1 + ‖u‖) ^ max 0 c.re)`, with one
-  constant `C` for all `u` in a sector `|arg u| ≤ π - δ`, also beyond the disc of convergence.
-* `TauCeti.isBigO_one_add_pow_sub_one_add_mul` — the linear approximation to a natural power
-  has quadratic remainder near zero.
-* `TauCeti.exists_pos_eventually_cobounded_abs_re_one_sub_one_sub_inv_pow_le` — the
+  {forward}`TauCeti.hasSum_multichoose_mul_pow_cpow_neg_of_norm_lt_one`, the same with sum
+  $`(1 - z)^{-r}`.
+* {forward}`TauCeti.hasSum_integral_mul_multichoose_mul_pow` — termwise integration over $`[0, 1]`
+  of the binomial series of $`(1 - v t)^{-a}` against an integrable weight, when
+  $`\|v t\| \le q < 1`.
+* {forward}`TauCeti.summable_multichoose_mul_geometric_iff_norm_lt_one` — exact summability of
+  $`\sum_n \operatorname{multichoose}(r, n) \cdot q^n` for $`0 < r`.
+* {forward}`TauCeti.norm_multichoose_le_of_norm_le` — norm bound
+  $`\|\operatorname{multichoose}(w, n)\| \le \operatorname{multichoose}(r, n)` for $`\|w\| \le r`.
+* {forward}`TauCeti.norm_eval_ascPochhammer_div_factorial_le` — norm bound
+  $`\|(w)_n / n!\| \le \operatorname{multichoose}(r, n)` for $`\|w\| \le r`.
+* {forward}`TauCeti.norm_eval_ascPochhammer_div_factorial_sub_le` — Lipschitz bound
+  $`\|(a)_{n+1} / (n + 1)! - (b)_{n+1} / (n + 1)!\| \le \operatorname{multichoose}(r + 1, n) \cdot \|a - b\|`
+  for   $`\|a\|, \|b\| \le r`.
+* {forward}`TauCeti.exists_abs_one_add_rpow_sub_sum_le` — the remainder of the real binomial series
+  of $`(1 + u)^r` after $`K` terms is $`O(|u|^K)` as $`u \to 0`.
+* {forward}`TauCeti.isBigO_one_add_cpow_sub_sum` — the remainder of the complex binomial series of
+  $`(1 + z)^c` after $`K` terms is $`O(z^K)` as $`z \to 0`.
+* {forward}`Complex.exists_norm_one_add_cpow_sub_sum_le_of_abs_arg_le` — the remainder of the series
+  of $`(1 + u)^c` after $`N` terms is at most
+  $`C \cdot (\|u\|^N \cdot (1 + \|u\|)^{\max(0, \operatorname{Re} c)})`, with one constant $`C` for
+  all $`u` in a sector $`|\arg u| \le \pi - \delta`, also beyond the disc of convergence.
+* {forward}`TauCeti.isBigO_one_add_pow_sub_one_add_mul` — the linear approximation to a natural
+  power has quadratic remainder near zero.
+* {forward}`TauCeti.exists_pos_eventually_cobounded_abs_re_one_sub_one_sub_inv_pow_le` — the
   real part of the reciprocal-power expression decays quadratically in any fixed vertical strip.
-* `TauCeti.binomialSeries_radius_ge_one_of_normedRing` — the binomial series has radius at least
-  `1` in every normed algebra over `ℝ` or `ℂ`.
-* `TauCeti.binomialSeries_sum_mul_binomialSeries_sum` — on the open unit ball of a Banach algebra,
-  `(1 + y) ^ a * (1 + y) ^ b = (1 + y) ^ (a + b)` for the sums of the binomial series.
-* `TauCeti.binomialSeries_sum_natCast` — for a natural number `n` the binomial series sums to
-  `(1 + y) ^ n`.
-* `Complex.summable_norm_and_hasSum_rescale_binomialSeries` — the rescaled formal binomial
+* {forward}`TauCeti.binomialSeries_radius_ge_one_of_normedRing` — the binomial series has radius at
+  least $`1` in every normed algebra over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`TauCeti.binomialSeries_sum_mul_binomialSeries_sum` — on the open unit ball of a Banach
+  algebra, $`(1 + y)^a \cdot (1 + y)^b = (1 + y)^{a + b}` for the sums of the binomial series.
+* {forward}`TauCeti.binomialSeries_sum_natCast` — for a natural number $`n` the binomial series sums
+  to $`(1 + y)^n`.
+* {forward}`Complex.summable_norm_and_hasSum_rescale_binomialSeries` — the rescaled formal binomial
   series converges absolutely to the principal complex power.
-* `Real.hasSum_ringChoose_mul_pow` — `∑ₙ (a choose n) xⁿ = (1 + x) ^ a` for `|x| < 1`.
-* `Real.hasSum_ringChoose_two_mul_mul_pow_two_mul` — its even part,
-  `∑ₖ (a choose 2k) x²ᵏ = ((1 + x) ^ a + (1 - x) ^ a) / 2` for `|x| < 1`.
-* `Complex.hasSum_ringChoose_mul_pow` — `∑ₙ (a choose n) zⁿ = (1 + z) ^ a` on the open unit disk.
-* `TauCeti.differentiable_ringChoose` — the generalized binomial coefficient `Ring.choose r k` is
-  an entire function of `r`.
+* {forward}`Real.hasSum_ringChoose_mul_pow` — $`\sum_n \binom{a}{n} x^n = (1 + x)^a` for $`|x| < 1`.
+* {forward}`Real.hasSum_ringChoose_two_mul_mul_pow_two_mul` — its even part,
+  $`\sum_k \binom{a}{2k} x^{2k} = ((1 + x)^a + (1 - x)^a) / 2` for $`|x| < 1`.
+* {forward}`Complex.hasSum_ringChoose_mul_pow` — $`\sum_n \binom{a}{n} z^n = (1 + z)^a` on the open
+  unit disk.
+* {forward}`TauCeti.differentiable_ringChoose` — the generalized binomial coefficient
+  {name}`Ring.choose` applied to $`r` and $`k` is an entire function of $`r`.
 -/
 
 public section
@@ -85,8 +93,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- Generalized multichoose norm bound: `‖Ring.multichoose w n‖ ≤ Ring.multichoose r n` whenever
-`‖w‖ ≤ r`. -/
+/-- Generalized multichoose norm bound: {lean}`‖Ring.multichoose w n‖ ≤ Ring.multichoose r n`
+whenever $`\|w\| \le r`. -/
 theorem norm_multichoose_le_of_norm_le {𝕂 : Type*} [RCLike 𝕂]
     {w : 𝕂} {r : ℝ} (hr : ‖w‖ ≤ r) (n : ℕ) :
     ‖Ring.multichoose w n‖ ≤ Ring.multichoose r n := by
@@ -107,17 +115,18 @@ theorem norm_multichoose_le_of_norm_le {𝕂 : Type*} [RCLike 𝕂]
     RCLike.norm_natCast]
   exact mul_le_mul_of_nonneg_left hp (by positivity)
 
-/-- Bound `‖(ascPochhammer 𝕂 n).eval w / n.factorial‖` by `Ring.multichoose r n` whenever
-`‖w‖ ≤ r`. -/
+/-- Bound {lean}`‖(ascPochhammer 𝕂 n).eval w / n.factorial‖` by {lean}`Ring.multichoose r n`
+whenever $`\|w\| \le r`. -/
 theorem norm_eval_ascPochhammer_div_factorial_le {𝕂 : Type*} [RCLike 𝕂]
     {w : 𝕂} {r : ℝ} (hr : ‖w‖ ≤ r) (n : ℕ) :
     ‖(ascPochhammer 𝕂 n).eval w / (n.factorial : 𝕂)‖ ≤ Ring.multichoose r n := by
   rw [div_eq_inv_mul, ← TauCeti.Ring.multichoose_eq_inv_factorial_mul_eval_ascPochhammer]
   exact norm_multichoose_le_of_norm_le hr n
 
-/-- On the closed ball of radius `r`, `w ↦ (ascPochhammer 𝕂 (n + 1)).eval w / (n + 1)!` is
-Lipschitz with constant `Ring.multichoose (r + 1) n`: if `‖a‖ ≤ r` and `‖b‖ ≤ r`, then
-`‖(a)ₙ₊₁ / (n + 1)! - (b)ₙ₊₁ / (n + 1)!‖ ≤ Ring.multichoose (r + 1) n * ‖a - b‖`. -/
+/-- On the closed ball of radius {lean}`r`,
+{lean}`fun w : 𝕂 => (ascPochhammer 𝕂 (n + 1)).eval w / ((n + 1).factorial : 𝕂)` is Lipschitz with
+constant {lean}`Ring.multichoose (r + 1) n`: if $`\|a\| \le r` and $`\|b\| \le r`, then
+$`\|(a)_{n+1} / (n + 1)! - (b)_{n+1} / (n + 1)!\| \le \operatorname{multichoose}(r + 1, n) \cdot \|a - b\|`. -/
 theorem norm_eval_ascPochhammer_div_factorial_sub_le {𝕂 : Type*} [RCLike 𝕂]
     {a b : 𝕂} {r : ℝ} (ha : ‖a‖ ≤ r) (hb : ‖b‖ ≤ r) (n : ℕ) :
     ‖(ascPochhammer 𝕂 (n + 1)).eval a / ((n + 1).factorial : 𝕂) -
@@ -130,7 +139,7 @@ theorem norm_eval_ascPochhammer_div_factorial_sub_le {𝕂 : Type*} [RCLike 𝕂
   push_cast
   field_simp
 
-/-- The generalized multichoose power series sums to `(1 - x)⁻ʳ` when `|x| < 1`. -/
+/-- The generalized multichoose power series sums to $`(1 - x)^{-r}` when $`|x| < 1`. -/
 theorem hasSum_multichoose_mul_geometric_of_abs_lt_one {r x : ℝ} (hx : |x| < 1) :
     HasSum (fun n : ℕ => Ring.multichoose r n * x ^ n) (1 / (1 - x) ^ r) := by
   have hmem : x ∈ Metric.eball (0 : ℝ) 1 := by
@@ -138,7 +147,7 @@ theorem hasSum_multichoose_mul_geometric_of_abs_lt_one {r x : ℝ} (hx : |x| < 1
   simpa [Ring.multichoose_eq, mul_comm] using
     (Real.one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero r).hasSum_sub hmem
 
-/-- The generalized multichoose power series sums to `(1 - z)⁻ʳ` throughout the complex open
+/-- The generalized multichoose power series sums to $`(1 - z)^{-r}` throughout the complex open
 unit disk. -/
 theorem hasSum_multichoose_mul_geometric_complex_of_norm_lt_one {r z : ℂ}
     (hz : ‖z‖ < 1) :
@@ -148,16 +157,17 @@ theorem hasSum_multichoose_mul_geometric_complex_of_norm_lt_one {r z : ℂ}
   simpa [Ring.multichoose_eq, mul_comm] using
     (Complex.one_div_one_sub_cpow_hasFPowerSeriesOnBall_zero r).hasSum_sub hmem
 
-/-- The generalized multichoose power series sums to `(1 - z) ^ (-r)` throughout the complex open
-unit disk; `hasSum_multichoose_mul_geometric_complex_of_norm_lt_one` with the sum written as a
+/-- The generalized multichoose power series sums to $`(1 - z)^{-r}` throughout the complex open
+unit disk; {name}`hasSum_multichoose_mul_geometric_complex_of_norm_lt_one` with the sum written as a
 single principal power. -/
 theorem hasSum_multichoose_mul_pow_cpow_neg_of_norm_lt_one {r z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun n : ℕ => Ring.multichoose r n * z ^ n) ((1 - z) ^ (-r)) := by
   have h := hasSum_multichoose_mul_geometric_complex_of_norm_lt_one (r := r) hz
   rwa [one_div, ← Complex.cpow_neg] at h
 
-/-- Termwise integration of the binomial series `(1 - v)^{-a} = ∑ₙ (a)ₙ / n! vⁿ` against a weight
-`w` integrable on `[0, 1]`, when `v` is continuous on `[0, 1]` and bounded there by `q < 1`. -/
+/-- Termwise integration of the binomial series $`(1 - v)^{-a} = \sum_n (a)_n / n! \, v^n` against a
+weight {lean}`w` integrable on $`[0, 1]`, when {lean}`v` is continuous on $`[0, 1]` and bounded
+there by $`q < 1`. -/
 theorem hasSum_integral_mul_multichoose_mul_pow (a : ℂ) {w v : ℝ → ℂ}
     (hw : IntervalIntegrable w volume 0 1) (hv : ContinuousOn v (Icc 0 1)) {q : ℝ} (hq : q < 1)
     (hvq : ∀ t ∈ Ioc (0 : ℝ) 1, ‖v t‖ ≤ q) :
@@ -185,8 +195,9 @@ theorem hasSum_integral_mul_multichoose_mul_pow (a : ℂ) {w v : ℝ → ℂ}
     exact (hasSum_multichoose_mul_pow_cpow_neg_of_norm_lt_one ((hvq t ht).trans_lt hq)).mul_left
       (w t)
 
-/-- For positive real `r`, the generalized multichoose power series is unconditionally summable
-at a real or complex argument `q` exactly when `q` lies in the open unit ball. -/
+/-- For positive real {lean}`r`, the generalized multichoose power series is unconditionally
+summable at a real or complex argument {lean}`q` exactly when {lean}`q` lies in the open unit ball.
+-/
 @[simp]
 theorem summable_multichoose_mul_geometric_iff_norm_lt_one
     {𝕂 : Type*} [RCLike 𝕂] {r : ℝ} {q : 𝕂} (hr : 0 < r) :
@@ -217,8 +228,8 @@ theorem summable_multichoose_mul_geometric_iff_norm_lt_one
     fun n => le_mul_of_one_le_right (hcoeff_pos n).le (one_le_pow₀ hq)), fun hq => ?_⟩
   exact (hasSum_multichoose_mul_geometric_of_abs_lt_one (by simpa using hq)).summable
 
-/-- The remainder of the binomial series of `(1 + u) ^ r` after `K` terms is `O(|u| ^ K)` for
-small `u`. -/
+/-- The remainder of the binomial series of $`(1 + u)^r` after {lean}`K` terms is $`O(|u|^K)` for
+small $`u`. -/
 theorem exists_abs_one_add_rpow_sub_sum_le (r : ℝ) (K : ℕ) :
     ∃ A ε, 0 < ε ∧ ∀ u : ℝ, |u| < ε →
       |(1 + u) ^ r - ∑ k ∈ Finset.range K, Ring.choose r k * u ^ k| ≤ A * |u| ^ K := by
@@ -230,8 +241,8 @@ theorem exists_abs_one_add_rpow_sub_sum_le (r : ℝ) (K : ℕ) :
   simpa only [zero_add, FormalMultilinearSeries.partialSum, binomialSeries_apply, List.ofFn_const,
     List.prod_replicate, smul_eq_mul, Real.norm_eq_abs, abs_pow, abs_abs] using hbound
 
-/-- The remainder of the complex binomial series of `(1 + z) ^ c` after `K` terms is `O(z ^ K)` as
-`z → 0`. -/
+/-- The remainder of the complex binomial series of $`(1 + z)^c` after {lean}`K` terms is $`O(z^K)`
+as $`z \to 0`. -/
 theorem isBigO_one_add_cpow_sub_sum (c : ℂ) (K : ℕ) :
     (fun z : ℂ ↦ (1 + z) ^ c - ∑ k ∈ Finset.range K, Ring.choose c k * z ^ k) =O[𝓝 0]
       fun z ↦ z ^ K := by
@@ -242,15 +253,15 @@ theorem isBigO_one_add_cpow_sub_sum (c : ℂ) (K : ℕ) :
   simp only [zero_add, FormalMultilinearSeries.partialSum, binomialSeries_apply, List.ofFn_const,
     List.prod_replicate, smul_eq_mul, mul_comm]
 
-/-- The first-order binomial approximation to `(1 + z) ^ n` has remainder `O(z ^ 2)` as
-`z → 0`. -/
+/-- The first-order binomial approximation to $`(1 + z)^n` has remainder $`O(z^2)` as
+$`z \to 0`. -/
 theorem isBigO_one_add_pow_sub_one_add_mul (n : ℕ) :
     (fun z : ℂ ↦ (1 + z) ^ n - (1 + (n : ℂ) * z)) =O[𝓝 0] fun z ↦ z ^ 2 := by
   simpa [Complex.cpow_natCast, Finset.sum_range_succ, Ring.choose_zero_right,
     Ring.choose_one_right] using isBigO_one_add_cpow_sub_sum (n : ℂ) 2
 
-/-- For a complex variable with `|z.re| ≤ B`, the real part of `1 - (1 - z⁻¹) ^ n` is bounded
-by `A / ‖z‖ ^ 2` outside a bounded set, for some `A > 0`. -/
+/-- For a complex variable with $`|\operatorname{Re} z| \le B`, the real part of
+$`1 - (1 - z^{-1})^n` is bounded by $`A / \|z\|^2` outside a bounded set, for some $`A > 0`. -/
 theorem exists_pos_eventually_cobounded_abs_re_one_sub_one_sub_inv_pow_le (n : ℕ) (B : ℝ) :
     ∃ A : ℝ, 0 < A ∧ ∀ᶠ ρ : ℂ in cobounded ℂ,
       |ρ.re| ≤ B → |(1 - (1 - ρ⁻¹) ^ n).re| ≤ A / ‖ρ‖ ^ 2 := by
@@ -278,9 +289,10 @@ section NormedAlgebra
 
 variable {𝕂 : Type*} [RCLike 𝕂] {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra 𝕂 𝔸]
 
-/-- The binomial series has radius at least `1` in every normed algebra over `ℝ` or `ℂ`, not only
-in a normed division ring (`binomialSeries_radius_ge_one`). It converges on the open unit ball when
-the algebra is complete (`TauCeti.hasSum_binomialSeries`). -/
+/-- The binomial series has radius at least $`1` in every normed algebra over $`\mathbb{R}` or
+$`\mathbb{C}`, not only in a normed division ring ({name}`binomialSeries_radius_ge_one`). It
+converges on the open unit ball when the algebra is complete
+({forward}`TauCeti.hasSum_binomialSeries`). -/
 theorem binomialSeries_radius_ge_one_of_normedRing (a : 𝕂) :
     1 ≤ (binomialSeries 𝔸 a).radius := by
   refine ENNReal.le_of_forall_nnreal_lt fun r hr ↦ ?_
@@ -300,7 +312,7 @@ theorem mem_eball_binomialSeries_radius {y : 𝔸} (hy : ‖y‖ < 1) (a : 𝕂)
   refine lt_of_lt_of_le ?_ (binomialSeries_radius_ge_one_of_normedRing a)
   rwa [edist_zero_right, ← ofReal_norm, ENNReal.ofReal_lt_one]
 
-/-- The sum of the binomial series is the sum of its terms `(a choose n) • yⁿ`. -/
+/-- The sum of the binomial series is the sum of its terms $`\binom{a}{n} \bullet y^n`. -/
 theorem binomialSeries_sum_eq_tsum (a : 𝕂) (y : 𝔸) :
     (binomialSeries 𝔸 a).sum y = ∑' n, Ring.choose a n • y ^ n :=
   FormalMultilinearSeries.ofScalars_sum_eq _ y
@@ -311,10 +323,10 @@ theorem hasSum_binomialSeries [CompleteSpace 𝔸] (a : 𝕂) {y : 𝔸} (hy : �
   simpa [binomialSeries, FormalMultilinearSeries.ofScalars_apply_eq] using
     (binomialSeries 𝔸 a).hasSum (mem_eball_binomialSeries_radius hy a)
 
-/-- **The binomial series multiply as powers.** On the open unit ball of a Banach algebra the
-sums of the binomial series of `a` and `b`, which are `(1 + y) ^ a` and `(1 + y) ^ b`, multiply to
-the sum of the binomial series of `a + b`. This is the Chu–Vandermonde identity
-`∑_{i + j = n} (a choose i) (b choose j) = (a + b choose n)` for the Cauchy product. -/
+/-- *The binomial series multiply as powers.* On the open unit ball of a Banach algebra the sums of
+the binomial series of {lean}`a` and {lean}`b`, which are $`(1 + y)^a` and $`(1 + y)^b`, multiply to
+the sum of the binomial series of $`a + b`. This is the Chu–Vandermonde identity
+$`\sum_{i + j = n} \binom{a}{i} \binom{b}{j} = \binom{a + b}{n}` for the Cauchy product. -/
 theorem binomialSeries_sum_mul_binomialSeries_sum [CompleteSpace 𝔸] (a b : 𝕂) {y : 𝔸}
     (hy : ‖y‖ < 1) :
     (binomialSeries 𝔸 a).sum y * (binomialSeries 𝔸 b).sum y =
@@ -329,7 +341,7 @@ theorem binomialSeries_sum_mul_binomialSeries_sum [CompleteSpace 𝔸] (a b : �
   refine Finset.sum_congr rfl fun ij hij ↦ ?_
   rw [smul_mul_smul_comm, ← pow_add, Finset.mem_antidiagonal.mp hij, mul_smul]
 
-/-- For a natural number `n` the binomial series is the binomial expansion of `(1 + y) ^ n`,
+/-- For a natural number {lean}`n` the binomial series is the binomial expansion of $`(1 + y)^n`,
 a finite sum, at every point of the algebra. -/
 theorem binomialSeries_sum_natCast (n : ℕ) (y : 𝔸) :
     (binomialSeries 𝔸 (n : 𝕂)).sum y = (1 + y) ^ n := by
@@ -343,8 +355,9 @@ theorem binomialSeries_sum_natCast (n : ℕ) (y : 𝔸) :
 
 end NormedAlgebra
 
-/-- The generalized binomial coefficient `Ring.choose r k` is a polynomial in `r`, so it is an
-entire function of `r` over every nontrivially normed field of characteristic zero. -/
+/-- The generalized binomial coefficient {name}`Ring.choose` applied to $`r` and $`k` is a
+polynomial in $`r`, so it is an entire function of $`r` over every nontrivially normed field of
+characteristic zero. -/
 theorem differentiable_ringChoose {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜] (k : ℕ) :
     Differentiable 𝕜 fun r : 𝕜 => Ring.choose r k := by
   simp_rw [Ring.choose_eq_inv_factorial_mul_eval_descPochhammer]
@@ -354,8 +367,8 @@ end TauCeti
 
 namespace Real
 
-/-- **The real binomial series**: `∑ₙ (a choose n) xⁿ = (1 + x) ^ a` for every real `a` and
-`|x| < 1`. -/
+/-- *The real binomial series*: $`\sum_n \binom{a}{n} x^n = (1 + x)^a` for every real {lean}`a` and
+$`|x| < 1`. -/
 theorem hasSum_ringChoose_mul_pow (a : ℝ) {x : ℝ} (hx : |x| < 1) :
     HasSum (fun n : ℕ => Ring.choose a n * x ^ n) ((1 + x) ^ a) := by
   have h := (one_add_rpow_hasFPowerSeriesOnBall_zero (a := a)).hasSum (y := x)
@@ -364,8 +377,9 @@ theorem hasSum_ringChoose_mul_pow (a : ℝ) {x : ℝ} (hx : |x| < 1) :
   simpa only [zero_add, _root_.binomialSeries_apply, List.ofFn_const, List.prod_replicate,
     smul_eq_mul] using h
 
-/-- **The even part of the real binomial series**:
-`∑ₖ (a choose 2k) x²ᵏ = ((1 + x) ^ a + (1 - x) ^ a) / 2` for every real `a` and `|x| < 1`. -/
+/-- *The even part of the real binomial series*:
+$`\sum_k \binom{a}{2k} x^{2k} = ((1 + x)^a + (1 - x)^a) / 2` for every real {lean}`a` and
+$`|x| < 1`. -/
 theorem hasSum_ringChoose_two_mul_mul_pow_two_mul (a : ℝ) {x : ℝ} (hx : |x| < 1) :
     HasSum (fun k : ℕ => Ring.choose a (2 * k) * x ^ (2 * k))
       (((1 + x) ^ a + (1 - x) ^ a) / 2) := by
@@ -388,7 +402,7 @@ end Real
 namespace Complex
 
 /-- The rescaled formal binomial series converges absolutely to the principal complex power
-`(1 - h * ζ) ^ a` whenever `‖h * ζ‖ < 1`. -/
+$`(1 - h \cdot \zeta)^a` whenever $`\|h \cdot \zeta\| < 1`. -/
 theorem summable_norm_and_hasSum_rescale_binomialSeries (a : ℂ) {h ζ : ℂ} (hζ : ‖h * ζ‖ < 1) :
     Summable (fun n => ‖PowerSeries.coeff n
       (PowerSeries.rescale (-ζ) (PowerSeries.binomialSeries ℂ a)) * h ^ n‖) ∧
@@ -410,8 +424,8 @@ theorem summable_norm_and_hasSum_rescale_binomialSeries (a : ℂ) {h ζ : ℂ} (
     rw [zero_add, ← sub_eq_add_neg] at this
     simpa only [hterm] using this
 
-/-- **The complex binomial series**: `∑ₙ (a choose n) zⁿ = (1 + z) ^ a` for the principal power,
-for every complex `a` and `‖z‖ < 1`. -/
+/-- *The complex binomial series*: $`\sum_n \binom{a}{n} z^n = (1 + z)^a` for the principal power,
+for every complex {lean}`a` and $`\|z\| < 1`. -/
 theorem hasSum_ringChoose_mul_pow (a : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
     HasSum (fun n : ℕ => Ring.choose a n * z ^ n) ((1 + z) ^ a) := by
   have h := (one_add_cpow_hasFPowerSeriesOnBall_zero (a := a)).hasSum (y := z)
@@ -419,9 +433,10 @@ theorem hasSum_ringChoose_mul_pow (a : ℂ) {z : ℂ} (hz : ‖z‖ < 1) :
   simpa only [zero_add, _root_.binomialSeries_apply, List.ofFn_const, List.prod_replicate,
     smul_eq_mul] using h
 
-/-- **The binomial remainder on a sector.** For `δ > 0`, the remainder of the binomial series of
-`(1 + u)^c` after `N` terms is at most a constant times `|u|^N (1 + |u|)^{max 0 (Re c)}`, for all
-`u` with `|arg u| ≤ π - δ`, whether or not the series converges at `u`. -/
+/-- *The binomial remainder on a sector.* For $`\delta > 0`, the remainder of the binomial series of
+$`(1 + u)^c` after {lean}`N` terms is at most a constant times
+$`|u|^N (1 + |u|)^{\max 0 (\operatorname{Re} c)}`, for all $`u` with $`|\arg u| \le \pi - \delta`,
+whether or not the series converges at $`u`. -/
 theorem exists_norm_one_add_cpow_sub_sum_le_of_abs_arg_le (c : ℂ) (N : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ C, 0 ≤ C ∧ ∀ u : ℂ, |arg u| ≤ Real.pi - δ →
       ‖(1 + u) ^ c - ∑ k ∈ Finset.range N, Ring.choose c k * u ^ k‖ ≤

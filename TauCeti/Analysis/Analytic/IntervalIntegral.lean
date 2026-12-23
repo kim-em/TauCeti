@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Analytic.Constructions
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating an analytic function over a family of contractions
 
-Let `f` have the power series `p` on the ball of radius `r` about `c`, and let `L t` be an
+Let $`f` have the power series $`p` on the ball of radius $`r` about $`c`, and let `L t` be an
 almost everywhere strongly measurable family of continuous linear maps, of norm at most one for
-almost every `t` between `a` and `b`. Then `z ↦ ∫ t in a..b, f (c + L t (z - c))` has a power
-series on the same ball, whose `n`-th coefficient is the integral of `p n` precomposed with `L t`
-in every slot (`HasFPowerSeriesOnBall.intervalIntegral_comp`). In particular this integral is
-analytic at `c` (`AnalyticAt.intervalIntegral_comp`).
+almost every $`t` between $`a` and $`b`. Then `z ↦ ∫ t in a..b, f (c + L t (z - c))` has a power
+series on the same ball, whose $`n`-th coefficient is the integral of `p n` precomposed with `L t`
+in every slot ({forward}`HasFPowerSeriesOnBall.intervalIntegral_comp`). In particular this integral
+is analytic at $`c` ({forward}`AnalyticAt.intervalIntegral_comp`).
 
-The scalar field `𝕜` may be any nontrivially normed field. The target space has normed-space
-structures over `𝕜` and `ℝ` with commuting scalar actions; `𝕜` need not be an algebra over `ℝ`.
-For `AnalyticAt.intervalIntegral_comp` neither completeness nor the commutation is assumed: the
+The scalar field $`\mathbb{k}` may be any nontrivially normed field. The target space has
+normed-space structures over $`\mathbb{k}` and $`\mathbb{R}` with commuting scalar actions;
+$`\mathbb{k}` need not be an algebra over $`\mathbb{R}`. For
+{forward}`AnalyticAt.intervalIntegral_comp` neither completeness nor the commutation is assumed: the
 actions commute automatically, and in a non-complete space the integral is zero.
 
-The typical use is the integral form of Hadamard's lemma: if `G (x, y)` vanishes on `y = y₀`, then
+The typical use is the integral form of Hadamard's lemma: if $`G(x, y)` vanishes on $`y = y_0`, then
 `G (x, y) = (y - y₀) • ∫ t in 0..1, ∂G/∂y (x, y₀ + t (y - y₀))`, and this lemma, applied with
 `L t (x, y) = (x, t y)`, shows that the quotient is again analytic.
 -/
@@ -39,10 +43,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace ℝ F]
   [SMulCommClass 𝕜 ℝ F] [CompleteSpace F]
 
-/-- If `f` has the power series `p` on the ball of radius `r` about `c`, and `L t` is an
-a.e.-strongly measurable family of continuous linear maps of norm at most one for almost every
-`t` between `a` and `b`, then `z ↦ ∫ t in a..b, f (c + L t (z - c))` has on the same ball the
-power series whose `n`-th coefficient is `∫ t in a..b, p n ∘ (L t, …, L t)`. -/
+/-- If {lean}`f` has the power series {lean}`p` on the ball of radius {lean}`r` about {lean}`c`, and
+`L t` is an a.e.-strongly measurable family of continuous linear maps of norm at most one for almost
+every $`t` between {lean}`a` and {lean}`b`, then `z ↦ ∫ t in a..b, f (c + L t (z - c))` has on the
+same ball the power series whose $`n`-th coefficient is `∫ t in a..b, p n ∘ (L t, …, L t)`. -/
 theorem HasFPowerSeriesOnBall.intervalIntegral_comp {f : E → F}
     {p : FormalMultilinearSeries 𝕜 E F} {c : E} {r : ℝ≥0∞} (hf : HasFPowerSeriesOnBall f p c r)
     {L : ℝ → E →L[𝕜] E} {a b : ℝ} (hL : AEStronglyMeasurable L (volume.restrict (Ι a b)))
@@ -104,9 +108,9 @@ theorem HasFPowerSeriesOnBall.intervalIntegral_comp {f : E → F}
     exact lt_of_le_of_lt (by simpa [eNorm_eq_nnNorm, ← NNReal.coe_le_coe] using ht hmem) hy
 
 omit [SMulCommClass 𝕜 ℝ F] [CompleteSpace F] in
-/-- If `f` is analytic at `c`, and `L t` is an a.e.-strongly measurable family of continuous
-linear maps of norm at most one for almost every `t` between `a` and `b`, then
-`z ↦ ∫ t in a..b, f (c + L t (z - c))` is analytic at `c`. -/
+/-- If {lean}`f` is analytic at {lean}`c`, and `L t` is an a.e.-strongly measurable family of
+continuous linear maps of norm at most one for almost every $`t` between {lean}`a` and {lean}`b`,
+then `z ↦ ∫ t in a..b, f (c + L t (z - c))` is analytic at {lean}`c`. -/
 theorem AnalyticAt.intervalIntegral_comp {f : E → F} {c : E} (hf : AnalyticAt 𝕜 f c)
     {L : ℝ → E →L[𝕜] E} {a b : ℝ} (hL : AEStronglyMeasurable L (volume.restrict (Ι a b)))
     (hL1 : ∀ᵐ t, t ∈ Ι a b → ‖L t‖ ≤ 1) :

@@ -13,66 +13,81 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 public import TauCeti.CategoryTheory.EqToHom
 import TauCeti.CategoryTheory.EpiMono
 import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of singular homology with local coefficients
 
-Let `H` be a homotopy from `f : X ⟶ Y` to `g : X ⟶ Y` and let `L` be a local coefficient system
-on `Y`. The two maps induced on twisted singular chains start from different coefficient systems,
-`f⁎L` and `g⁎L`, which `LocalCoefficientSystem.pullbackHomotopyIso` identifies by transport along
-the paths `t ↦ H (t, x)`. This file shows that after this identification the two maps are chain
-homotopic (`TopCat.Homotopy.twistedChainComplexHomotopy`), so that they agree on twisted homology
-(`TopCat.Homotopy.twistedHomologyMap_eq_comp`).
+Let $`H` be a homotopy from $`f : X \longrightarrow Y` to $`g : X \longrightarrow Y` and let $`L` be
+a local coefficient system on $`Y`. The two maps induced on twisted singular chains start from
+different coefficient systems, $`f^* L` and $`g^* L`, which
+{name (full := TauCeti.LocalCoefficientSystem.pullbackHomotopyIso)}`LocalCoefficientSystem.pullbackHomotopyIso`
+identifies by transport along the paths $`t \mapsto H (t, x)`. This file shows that after this
+identification the two maps are chain homotopic
+({forward}`TopCat.Homotopy.twistedChainComplexHomotopy`), so that they agree on twisted homology
+({forward}`TopCat.Homotopy.twistedHomologyMap_eq_comp`).
 
 This is the homotopy axiom for homology with local coefficients. The cohomological form is in
-`TauCeti.AlgebraicTopology.Cohomology.Twisted.HomotopyInvariance`. As a consequence, a homotopy
-equivalence `e : X ≃ₕ Y` induces a chain homotopy equivalence of singular chains with
-coefficients in `e⁎L` and in `L`, for every local coefficient system `L` on `Y`
-(`ContinuousMap.HomotopyEquiv.homotopyEquivalences_twistedChainComplexMap`), and hence
-isomorphisms `H_k(X; e⁎L) ≅ H_k(Y; L)` (`ContinuousMap.HomotopyEquiv.isIso_twistedHomologyMap`).
+{module -checked}`TauCeti.AlgebraicTopology.Cohomology.Twisted.HomotopyInvariance`. As a
+consequence, a homotopy equivalence $`e : X \simeq_{h} Y` induces a chain homotopy equivalence of
+singular chains with coefficients in $`e^* L` and in $`L`, for every local coefficient system $`L`
+on $`Y` ({forward}`ContinuousMap.HomotopyEquiv.homotopyEquivalences_twistedChainComplexMap`), and
+hence isomorphisms $`H_k(X; e^* L) \cong H_k(Y; L)`
+({forward}`ContinuousMap.HomotopyEquiv.isIso_twistedHomologyMap`).
 
 ## Main declarations
 
-* `TopCat.Homotopy.twistedChainsHomotopy`: the simplicial homotopy of twisted chains.
-* `TopCat.Homotopy.twistedChainComplexHomotopy`: the chain homotopy of twisted chain complexes.
-* `TopCat.Homotopy.twistedHomologyMap_eq_comp`: homotopic maps induce the same map on twisted
-  homology, up to the identification of the two pullback systems.
-* `ContinuousMap.HomotopyEquiv.homotopyEquivalences_twistedChainComplexMap`: a homotopy
+* {forward}`TopCat.Homotopy.twistedChainsHomotopy`: the simplicial homotopy of twisted chains.
+* {forward}`TopCat.Homotopy.twistedChainComplexHomotopy`: the chain homotopy of twisted chain
+  complexes.
+* {forward}`TopCat.Homotopy.twistedHomologyMap_eq_comp`: homotopic maps induce the same map on
+  twisted homology, up to the identification of the two pullback systems.
+* {forward}`ContinuousMap.HomotopyEquiv.homotopyEquivalences_twistedChainComplexMap`: a homotopy
   equivalence induces a chain homotopy equivalence of twisted chains.
-* `ContinuousMap.HomotopyEquiv.isIso_twistedHomologyMap`,
-  `ContinuousMap.HomotopyEquiv.quasiIso_twistedChainComplexMap`: a homotopy equivalence induces
-  isomorphisms on twisted homology.
-* `ContinuousMap.HomotopyEquiv.twistedHomologyIso`: the isomorphism `H_k(X; e⁎L) ≅ H_k(Y; L)`
-  induced by a homotopy equivalence `e : X ≃ₕ Y`.
+* {forward}`ContinuousMap.HomotopyEquiv.isIso_twistedHomologyMap`,
+  {forward}`ContinuousMap.HomotopyEquiv.quasiIso_twistedChainComplexMap`: a homotopy equivalence
+  induces isomorphisms on twisted homology.
+* {forward}`ContinuousMap.HomotopyEquiv.twistedHomologyIso`: the isomorphism
+  $`H_k(X; e^* L) \cong H_k(Y; L)` induced by a homotopy equivalence $`e : X \simeq_{h} Y`.
 
 ## Implementation notes
 
-The argument follows Mathlib's proof of homotopy invariance of untwisted singular homology by
-F. Odermatt and J. Riou (`TopCat.Homotopy.singularChainComplexFunctorObjMap` in
-`Mathlib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean`, which goes through
-`SSet.Homotopy.chainComplexMap` and `SimplicialObject.Homotopy.sSetChainComplexMap` in
-`Mathlib/AlgebraicTopology/SimplicialSet/Homology/HomotopyInvariance.lean`), with coefficients in
-a local coefficient system. As there, the chain homotopy is obtained from a simplicial homotopy by
-Mathlib's `SimplicialObject.Homotopy.toChainHomotopy` (F. Odermatt), here through
-`SimplicialObject.Homotopy.toTwistedChainComplexHomotopy`.
+The argument follows Mathlib's proof of homotopy invariance of untwisted singular homology by F.
+Odermatt and J. Riou
+({name (scope := "Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance")}`TopCat.Homotopy.singularChainComplexFunctorObjMap`
+in {module -checked}`Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance`, which goes
+through
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance")}`SSet.Homotopy.chainComplexMap`
+and
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance")}`CategoryTheory.SimplicialObject.Homotopy.sSetChainComplexMap`
+in {module -checked}`Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance`), with
+coefficients in a local coefficient system. As there, the chain homotopy is obtained from a
+simplicial homotopy by Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy)}`SimplicialObject.Homotopy.toChainHomotopy`
+(F. Odermatt), here through
+{name (full := CategoryTheory.SimplicialObject.Homotopy.toTwistedChainComplexHomotopy)}`SimplicialObject.Homotopy.toTwistedChainComplexHomotopy`.
 
-The chain homotopy comes from a simplicial homotopy of twisted chains, which lifts the
-combinatorial homotopy `H.toSSet.toSimplicialObjectHomotopy` of singular simplicial sets, obtained
-from `TopCat.Homotopy.toSSet` by Mathlib's `SSet.Homotopy.toSimplicialObjectHomotopy` (J. Riou).
-That homotopy sends a singular simplex `σ` of `X` to simplices `h i σ` of `Y` which start at the
-image under `f` of the initial vertex of `σ`, so the coefficients of `σ` are carried to those of
-`h i σ` without transport. The simplicial identities then reduce to the identities of the
+The chain homotopy comes from a simplicial homotopy of twisted chains, which lifts the combinatorial
+homotopy of singular simplicial sets obtained from the homotopy $`H` by applying
+{name}`TopCat.Homotopy.toSSet` and then Mathlib's
+{name}`SSet.Homotopy.toSimplicialObjectHomotopy` (J. Riou). That homotopy sends a singular
+simplex $`\sigma` of $`X` to simplices $`h i \sigma` of $`Y` which start at the image under $`f`
+of the initial vertex of $`\sigma`, so the coefficients of $`\sigma` are carried to those of
+$`h i \sigma` without transport. The simplicial identities then reduce to the identities of the
 combinatorial homotopy, except where the zeroth face moves the initial vertex. There the
-coefficient transport runs along the first edge of `h i σ`: for `i ≥ 1` this edge is the image
-under `f` of the first edge of `σ`, and for `i = 0` it is the path traced by `H` at the initial
-vertex of `σ` (`TopCat.Homotopy.pathTransport_toSimplicialObjectHomotopy_h_zero_heq`), which is
-the transport that defines the identification of `f⁎L` with `g⁎L`.
+coefficient transport runs along the first edge of $`h i \sigma`: for $`i \ge 1` this edge is the
+image under $`f` of the first edge of $`\sigma`, and for $`i = 0` it is the path traced by $`H` at
+the initial vertex of $`\sigma`
+({forward}`TopCat.Homotopy.pathTransport_toSimplicialObjectHomotopy_h_zero_heq`), which is the
+transport that defines the identification of $`f^* L` with $`g^* L`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H, for homotopy invariance of homology with local coefficients.
-* J. P. May, *Simplicial Objects in Algebraic Topology*, Chapter I, for simplicial homotopies.
+* J. P. May, _Simplicial Objects in Algebraic Topology_, Chapter I, for simplicial homotopies.
 -/
 
 public section
@@ -88,8 +103,8 @@ namespace TopCat.Homotopy
 
 variable {R : Type u} [Ring R] {X Y : TopCat.{v}} {f g : X ⟶ Y} (H : TopCat.Homotopy f g)
 
-/-- The simplices of the combinatorial homotopy extracted from a homotopy `H` are obtained by
-evaluating `H` on a degeneracy of the given simplex and on a parametrization of the unit
+/-- The simplices of the combinatorial homotopy extracted from a homotopy {lean}`H` are obtained by
+evaluating {lean}`H` on a degeneracy of the given simplex and on a parametrization of the unit
 interval. -/
 lemma simplexMap_toSimplicialObjectHomotopy_h_apply {n : ℕ} (i : Fin (n + 1))
     (x : (TopCat.toSSet.obj X) _⦋n⦌) (p : SimplexCategory.toTop.{v}.obj ⦋n + 1⦌) :
@@ -110,8 +125,8 @@ lemma simplexMap_toSimplicialObjectHomotopy_h_apply {n : ℕ} (i : Fin (n + 1))
   -- first component is only definitionally a reindexing.
   rfl
 
-/-- The combinatorial homotopy extracted from a homotopy `H` from `f` to `g` starts every simplex
-at the image under `f` of its initial vertex. -/
+/-- The combinatorial homotopy extracted from a homotopy {lean}`H` from {lean}`f` to {lean}`g`
+starts every simplex at the image under {lean}`f` of its initial vertex. -/
 lemma initialVertex_toSimplicialObjectHomotopy_h {n : ℕ} (i : Fin (n + 1))
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
     initialVertex (H.toSSet.toSimplicialObjectHomotopy.h i σ) =
@@ -124,8 +139,8 @@ lemma initialVertex_toSimplicialObjectHomotopy_h {n : ℕ} (i : Fin (n + 1))
   rw [toTop_map_toTopInitialVertex _ rfl, toTop_map_toTopInitialVertex _ rfl] at h
   exact congrArg FundamentalGroupoid.mk h
 
-/-- The first edge of the image of a vertex `y` under the combinatorial homotopy extracted from a
-homotopy `H` runs along the path `t ↦ H (t, y)`. -/
+/-- The first edge of the image of a vertex {lean}`y` under the combinatorial homotopy extracted
+from a homotopy {lean}`H` runs along the path $`t \mapsto H (t, y)`. -/
 lemma pathTransport_toSimplicialObjectHomotopy_h_zero_heq (y : (TopCat.toSSet.obj X) _⦋0⦌) :
     pathTransport (H.toSSet.toSimplicialObjectHomotopy.h 0 y) (toTopInitialVertex ⦋1⦌)
         (toTop.map (δ 0) (toTopInitialVertex ⦋0⦌)) ≍
@@ -155,9 +170,9 @@ lemma pathTransport_toSimplicialObjectHomotopy_h_zero_heq (y : (TopCat.toSSet.ob
     ((congrArg (fun t ↦ H (t, x)) hw).trans (H.apply_one x)))
   exact congrArg _ (Path.ext rfl)
 
-/-- On the summand of a simplex `σ` with at least one edge, the transport along the zeroth face of
-the simplex `h (j + 1) σ` of the combinatorial homotopy is the image under `f` of the transport
-along the zeroth face of `σ`. -/
+/-- On the summand of a simplex {name}`σ` with at least one edge, the transport along the zeroth
+face of the simplex $`h (j + 1) \sigma` of the combinatorial homotopy is the image under {lean}`f`
+of the transport along the zeroth face of {name}`σ`. -/
 lemma vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_succ_heq {k : ℕ} (j : Fin (k + 1))
     (σ : (TopCat.toSSet.obj X) _⦋k + 1⦌) :
     vertexTransport (δ 0).op (H.toSSet.toSimplicialObjectHomotopy.h j.succ σ) ≍
@@ -172,9 +187,9 @@ lemma vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_succ_heq {k : ℕ} (j
   · exact congrArg (fun z ↦ (⟨TauCeti.TopCat.simplexMap σ z⟩ : FundamentalGroupoid X))
       (toTop_map_mkOfLe_toTop_map_δ_zero k)
 
-/-- On the summand of a simplex `σ`, the transport along the zeroth face of the simplex `h 0 σ` of
-the combinatorial homotopy is transport along the path traced by `H` at the initial vertex of
-`σ`. -/
+/-- On the summand of a simplex {name}`σ`, the transport along the zeroth face of the simplex
+$`h 0 \sigma` of the combinatorial homotopy is transport along the path traced by {lean}`H` at the
+initial vertex of {name}`σ`. -/
 lemma vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_zero_heq {k : ℕ}
     (σ : (TopCat.toSSet.obj X) _⦋k⦌) :
     vertexTransport (δ 0).op (H.toSSet.toSimplicialObjectHomotopy.h 0 σ) ≍
@@ -215,10 +230,11 @@ private lemma ιTwistedChains_twistedChainsHomotopyApp {n : ℕ} (i : Fin (n + 1
         ιTwistedChains L (H.toSSet.toSimplicialObjectHomotopy.h i σ) :=
   ιTwistedChains_twistedChainsDesc _ _ _
 
-/-- A homotopy `H` from `f` to `g` induces a simplicial homotopy from the morphism of twisted
-chains induced by `f` to the morphism induced by `g`, preceded by the identification of the
-pullback systems along `H`. It sends the summand of a simplex `σ` identically onto the summand of
-the simplex `h i σ` of the combinatorial homotopy `H.toSSet.toSimplicialObjectHomotopy`. -/
+/-- A homotopy {lean}`H` from {lean}`f` to {lean}`g` induces a simplicial homotopy from the morphism
+of twisted chains induced by {lean}`f` to the morphism induced by {lean}`g`, preceded by the
+identification of the pullback systems along {lean}`H`. It sends the summand of a simplex {name}`σ`
+identically onto the summand of the simplex $`h i \sigma` of the combinatorial homotopy
+{lean}`H.toSSet.toSimplicialObjectHomotopy`. -/
 def twistedChainsHomotopy :
     SimplicialObject.Homotopy (twistedChainsMap f L)
       (twistedChainsCoefficientMap ((pullbackHomotopyIso H).hom.app L) ≫ twistedChainsMap g L)
@@ -296,8 +312,8 @@ def twistedChainsHomotopy :
     exact eqToHom_comp_ιTwistedChains_eq L
       congr($(H.toSSet.toSimplicialObjectHomotopy.h_comp_σ_succ_of_lt i j hji) σ) _ _
 
-/-- The simplicial homotopy of twisted chains sends the summand of a simplex `σ` identically onto
-the summand of the simplex `h i σ` of the combinatorial homotopy. -/
+/-- The simplicial homotopy of twisted chains sends the summand of a simplex {name}`σ` identically
+onto the summand of the simplex $`h i \sigma` of the combinatorial homotopy. -/
 @[reassoc (attr := simp)]
 lemma ιTwistedChains_twistedChainsHomotopy_h {n : ℕ} (i : Fin (n + 1))
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
@@ -306,9 +322,9 @@ lemma ιTwistedChains_twistedChainsHomotopy_h {n : ℕ} (i : Fin (n + 1))
         ιTwistedChains L (H.toSSet.toSimplicialObjectHomotopy.h i σ) :=
   ιTwistedChains_twistedChainsHomotopyApp H L i σ
 
-/-- A homotopy `H` from `f` to `g` induces a chain homotopy from the map of twisted chain
-complexes induced by `f` to the map induced by `g`, preceded by the identification of the pullback
-systems along `H`. -/
+/-- A homotopy {lean}`H` from {lean}`f` to {lean}`g` induces a chain homotopy from the map of
+twisted chain complexes induced by {lean}`f` to the map induced by {lean}`g`, preceded by the
+identification of the pullback systems along {lean}`H`. -/
 def twistedChainComplexHomotopy :
     _root_.Homotopy (twistedChainComplexMap f L)
       (twistedChainComplexCoefficientMap ((pullbackHomotopyIso H).hom.app L) ≫
@@ -324,7 +340,7 @@ lemma twistedChainComplexHomotopy_hom (i j : ℕ) :
           (twistedChainComplexIsoAlternatingFaceMapComplex L).inv.f j :=
   (H.twistedChainsHomotopy L).toTwistedChainComplexHomotopy_hom i j
 
-/-- **Homotopy invariance of homology with local coefficients**: homotopic maps induce the same map
+/-- *Homotopy invariance of homology with local coefficients*: homotopic maps induce the same map
 on twisted singular homology, after the identification of the two pullback systems by transport
 along the homotopy. -/
 lemma twistedHomologyMap_eq_comp (k : ℕ) :
@@ -341,9 +357,9 @@ namespace TopCat.Homotopy
 variable {R : Type u} [Ring R] {X Y : TopCat.{v}} {a : X ⟶ Y} {b : Y ⟶ X}
 
 open HomotopyCategory in
-/-- If `a ≫ b` is homotopic to the identity, then the composite of the maps induced by `a` and `b`
-on twisted chains, preceded by the identification of `(a ≫ b)⁎M` with `a⁎(b⁎M)`, becomes an
-isomorphism in the homotopy category. -/
+/-- If $`a \gg b` is homotopic to the identity, then the composite of the maps induced by {lean}`a`
+and {lean}`b` on twisted chains, preceded by the identification of $`(a \gg b)^* M` with
+$`a^*(b^* M)`, becomes an isomorphism in the homotopy category. -/
 private lemma isIso_quotient_map_twistedChainComplexMap_comp (H : TopCat.Homotopy (a ≫ b) (𝟙 X))
     (M : TauCeti.LocalCoefficientSystem.{u, v, max v w} R X) :
     IsIso ((quotient _ _).map
@@ -360,10 +376,10 @@ namespace ContinuousMap.HomotopyEquiv
 variable {R : Type u} [Ring R] {X Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 open HomotopyCategory in
-/-- **A homotopy equivalence induces a chain homotopy equivalence of singular chains with local
-coefficients**: for a homotopy equivalence `e : X ≃ₕ Y` and any local coefficient system `L` on
-`Y`, the map of twisted chain complexes from `X` with coefficients in `e⁎L` to `Y` with
-coefficients in `L` is a chain homotopy equivalence. -/
+/-- *A homotopy equivalence induces a chain homotopy equivalence of singular chains with local
+coefficients*: for a homotopy equivalence {lean}`e : X ≃ₕ Y` and any local coefficient system
+{lean}`L` on {lean}`Y`, the map of twisted chain complexes from {lean}`X` with coefficients in
+$`e^* L` to {lean}`Y` with coefficients in {lean}`L` is a chain homotopy equivalence. -/
 theorem homotopyEquivalences_twistedChainComplexMap (e : X ≃ₕ Y)
     (L : TauCeti.LocalCoefficientSystem.{u, v, max v w} R (TopCat.of Y)) :
     HomologicalComplex.homotopyEquivalences _ _
@@ -388,25 +404,25 @@ theorem homotopyEquivalences_twistedChainComplexMap (e : X ≃ₕ Y)
   rw [← HomologicalComplex.isIso_quotient_map_iff_homotopyEquivalences]
   exact IsIso.of_isIso_comp_left φ ψ
 
-/-- **A homotopy equivalence induces a quasi-isomorphism of singular chains with local
-coefficients.** -/
+/-- *A homotopy equivalence induces a quasi-isomorphism of singular chains with local
+coefficients.* -/
 theorem quasiIso_twistedChainComplexMap (e : X ≃ₕ Y)
     (L : TauCeti.LocalCoefficientSystem.{u, v, max v w} R (TopCat.of Y)) :
     QuasiIso (twistedChainComplexMap (TopCat.ofHom e.toFun) L) :=
   (HomologicalComplex.mem_quasiIso_iff _).1 <| homotopyEquivalences_le_quasiIso _ _ _
     (e.homotopyEquivalences_twistedChainComplexMap L)
 
-/-- **A homotopy equivalence induces isomorphisms on singular homology with local
-coefficients**: for a homotopy equivalence `e : X ≃ₕ Y` and a local coefficient system `L` on `Y`,
-the map `H_k(X; e⁎L) ⟶ H_k(Y; L)` is an isomorphism. -/
+/-- *A homotopy equivalence induces isomorphisms on singular homology with local coefficients*: for
+a homotopy equivalence {lean}`e : X ≃ₕ Y` and a local coefficient system {lean}`L` on {lean}`Y`, the
+map $`H_k(X; e^* L) \longrightarrow H_k(Y; L)` is an isomorphism. -/
 theorem isIso_twistedHomologyMap (e : X ≃ₕ Y)
     (L : TauCeti.LocalCoefficientSystem.{u, v, max v w} R (TopCat.of Y)) (k : ℕ) :
     IsIso (twistedHomologyMap (TopCat.ofHom e.toFun) L k) :=
   have := e.quasiIso_twistedChainComplexMap L
   inferInstance
 
-/-- The isomorphism `H_k(X; e⁎L) ≅ H_k(Y; L)` on singular homology with local coefficients induced
-by a homotopy equivalence `e : X ≃ₕ Y`. -/
+/-- The isomorphism $`H_k(X; e^* L) \cong H_k(Y; L)` on singular homology with local coefficients
+induced by a homotopy equivalence {lean}`e : X ≃ₕ Y`. -/
 def twistedHomologyIso (e : X ≃ₕ Y)
     (L : TauCeti.LocalCoefficientSystem.{u, v, max v w} R (TopCat.of Y)) (k : ℕ) :
     ((pullback (TopCat.ofHom e.toFun).hom).obj L).twistedHomology k ≅ L.twistedHomology k :=

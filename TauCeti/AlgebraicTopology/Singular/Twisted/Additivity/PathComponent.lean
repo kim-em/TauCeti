@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Additivity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity of singular homology with local coefficients over path components
 
-Let `X` be a space partitioned into pieces `s i` that are closed under joining by paths, such as
+Let $`X` be a space partitioned into pieces $`s(i)` that are closed under joining by paths, such as
 its path components or unions of them. The pieces need not be open: the path components of a space
 that is not locally path connected are not. A singular simplex has a path connected image, so it
 lies in exactly one piece, and it comes from exactly one singular simplex of that piece
-(`TauCeti.toSSet_map_subtypeVal_app_bijective_of_joined`). So for a local coefficient system `L`
-on `X`, the twisted homology of `X` is the coproduct of the twisted homologies of the pieces, with
-the restricted systems and the maps induced by the inclusions as the cofan legs
-(`TauCeti.LocalCoefficientSystem.isColimitCofanTwistedHomologyOfJoined`). This is the decomposition
-of the second page of the Serre spectral sequence over a base that is not path connected.
+({name}`TauCeti.toSSet_map_subtypeVal_app_bijective_of_joined`). So for a local coefficient system
+$`L` on $`X`, the twisted homology of $`X` is the coproduct of the twisted homologies of the pieces,
+with the restricted systems and the maps induced by the inclusions as the cofan legs
+({forward}`TauCeti.LocalCoefficientSystem.isColimitCofanTwistedHomologyOfJoined`). This is the
+decomposition of the second page of the Serre spectral sequence over a base that is not path
+connected.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.isColimitCofanTwistedHomologyOfJoined`: twisted homology is
-  additive over such a partition.
+* {forward}`TauCeti.LocalCoefficientSystem.isColimitCofanTwistedHomologyOfJoined`: twisted homology
+  is additive over such a partition.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Proposition 2.6 and Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Proposition 2.6 and Section 3.H.
 -/
 
 public section
@@ -50,11 +54,11 @@ namespace LocalCoefficientSystem
 variable {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, v, max v w} R (TopCat.of X))
 
 include hs hcover hjoined in
-/-- **Twisted homology is additive over a partition closed under paths.** If `X` is partitioned
-into pairwise disjoint pieces `s i`, each closed under joining by paths, such as its path
-components, then in every degree the twisted homology of `X` with coefficients in `L` is the
-coproduct of the twisted homologies of the pieces, with the restricted coefficient systems and the
-maps induced by the inclusions as the cofan legs. -/
+/-- *Twisted homology is additive over a partition closed under paths.* If {lean}`X` is partitioned
+into pairwise disjoint pieces $`s(i)`, each closed under joining by paths, such as its path
+components, then in every degree the twisted homology of {lean}`X` with coefficients in {lean}`L` is
+the coproduct of the twisted homologies of the pieces, with the restricted coefficient systems and
+the maps induced by the inclusions as the cofan legs. -/
 def isColimitCofanTwistedHomologyOfJoined (k : ℕ) :
     IsColimit (Cofan.mk (L.twistedHomology k)
       (fun _ ↦ twistedHomologyMap (TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩) L k) :

@@ -16,47 +16,56 @@ import TauCeti.Analysis.Normed.Operator.CompactFamily
 import TauCeti.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.SpecificLimits.HalfPowSucc
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic parameter dependence of local constant reduction
 
-Let `A` be a complete normed `ℂ`-algebra (for instance `Matrix (Fin n) (Fin n) ℂ`), let `q ∈ ℂ`
-satisfy `‖q‖ < 1`, and let `F : ℂ × S → A` be a family of systems `Y(qz, s) = F(z, s) Y(z, s)`
-depending holomorphically on `z` near `0` and on a parameter `s ∈ S`. When `C₀ = F(0, s₀)` is
+Let $`A` be a complete normed $`\mathbb{C}`-algebra (for instance
+{forward_lean}`Matrix (Fin n) (Fin n) ℂ`), let $`q \in \mathbb{C}` satisfy $`\|q\| < 1`, and let
+$`F : \mathbb{C} \times S \to A` be a family of systems $`Y(qz, s) = F(z, s) Y(z, s)` depending
+holomorphically on $`z` near $`0` and on a parameter $`s \in S`. When $`C_0 = F(0, s_0)` is
 invertible and nonresonant — meaning every positive-degree coefficient operator
-`X ↦ q ^ m • (X * C₀) - C₀ * X` is bijective — both invertibility of `F(0, s)` and positive-degree
-nonresonance hold on an open neighbourhood of `s₀`, and the normalized local gauge
-`H(z, s) = ∑' n, z ^ n • cₙ(s)` with `H(0, s) = 1` and `H(q z, s) F(0, s) = F(z, s) H(z, s)` is
-jointly holomorphic (and `C^ω`) on a common product `ball 0 r ×ˢ U`, invertible there with jointly
-holomorphic inverse.
+$`X \mapsto q^m \cdot (X \cdot C_0) - C_0 \cdot X` is bijective — both invertibility of $`F(0, s)`
+and positive-degree nonresonance hold on an open neighbourhood of $`s_0`, and the normalized local
+gauge $`H(z, s) = \sum_{n} z^n \cdot c_n(s)` with $`H(0, s) = 1` and
+$`H(qz, s) F(0, s) = F(z, s) H(z, s)` is jointly holomorphic (and $`C^{\omega}`) on a common product
+{forward_lean (ns := TauCeti)}`(Metric.ball (0 : ℂ) r ×ˢ U : Set (ℂ × S))`, invertible there with
+jointly holomorphic inverse.
 
-Cauchy estimates for the Taylor coefficients of `F(·, s)` combine with the uniform operator-norm
-bound on the inverses of `constantReductionOperator q (F (0, s)) n` near `s₀`. They give a common
-radius of convergence and uniform domination on compact concentric subdiscs. The manifold extension
-and holomorphic pullback are developed in the `ConstantReduction.Manifold` module.
+Cauchy estimates for the Taylor coefficients of $`F(\cdot, s)` combine with the uniform
+operator-norm bound on the inverses of $`\operatorname{constantReductionOperator}(q, F(0, s), n)`
+near $`s_0`. They give a common radius of convergence and uniform domination on compact concentric
+subdiscs. The manifold extension and holomorphic pullback are developed in the
+constant-reduction manifold module.
 
 ## Main results
 
-* `TauCeti.isOpen_isUnit_and_forall_isUnit_constantReductionOperator`: openness of the locus where
-  `C(s)` is invertible and every `constantReductionOperator q (C s) n` is a unit.
-* `TauCeti.constantReductionFamily`: the canonical normalized gauge family `H(z, s)` defined by
-  the coefficient recurrence `constantReductionFamilyCoeff`.
-  `AnalyticAt.hasFPowerSeriesAt_constantReductionFamily` gives its power series at each
+* {forward}`TauCeti.isOpen_isUnit_and_forall_isUnit_constantReductionOperator`: openness of the
+  locus where $`C(s)` is invertible and every
+  $`\operatorname{constantReductionOperator}(q, C(s), n)` is a unit.
+* {forward}`TauCeti.constantReductionFamily`: the canonical normalized gauge family $`H(z, s)`
+  defined by the coefficient recurrence
+  {forward (full := TauCeti.constantReductionFamilyCoeff)}`constantReductionFamilyCoeff`.
+  {forward}`AnalyticAt.hasFPowerSeriesAt_constantReductionFamily` gives its power series at each
   analytic slice with invertible constant term and contracting dilation.
-* `TauCeti.eqOn_of_comp_mul_mul_eq_mul`: fiberwise uniqueness of
-  holomorphic solutions with matching initial values on a common disc.
-  `Filter.Eventually.eventuallyEq_of_comp_mul_mul_eq_mul` gives the corresponding germ equality.
-* `AnalyticAt.exists_differentiableOn_constantReductionFamily`,
-  `AnalyticAt.exists_analyticOnNhd_constantReductionFamily`, and
-  `TauCeti.differentiableOn_constantReductionFamilyCoeff`: holomorphy of individual gauge
+* {forward}`TauCeti.eqOn_of_comp_mul_mul_eq_mul`: fiberwise uniqueness of holomorphic solutions with
+  matching initial values on a common disc.
+  {forward}`Filter.Eventually.eventuallyEq_of_comp_mul_mul_eq_mul` gives the corresponding germ
+  equality.
+* {forward}`AnalyticAt.exists_differentiableOn_constantReductionFamily`,
+  {forward}`AnalyticAt.exists_analyticOnNhd_constantReductionFamily`, and
+  {forward}`TauCeti.differentiableOn_constantReductionFamilyCoeff`: holomorphy of individual gauge
   coefficients and joint holomorphy, analyticity, and slice-wise convergence on a common disc
   over a complex normed parameter space.
 
 ## References
 
 * J. Sauloy, *Systèmes aux q-différences singuliers réguliers : classification, matrice de
-  connexion et monodromie*, Ann. Inst. Fourier **50** (2000), §§1.1.1 and 1.1.3,
-  <https://www.numdam.org/item/AIF_2000__50_4_1021_0/>.
+  connexion et monodromie*, Ann. Inst. Fourier *50* (2000), §§1.1.1 and 1.1.3,
+  {url}`https://www.numdam.org/item/AIF_2000__50_4_1021_0/`.
 -/
 
 public noncomputable section
@@ -74,9 +83,9 @@ variable {𝕜 A S : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [Norme
   [TopologicalSpace S]
 
 omit [TopologicalSpace S] in
-/-- On a parameter set where `C` is bounded, the constant-reduction operators
-`n ↦ constantReductionOperator q (C s) n` converge uniformly to
-`-ContinuousLinearMap.mul 𝕜 A (C s)`. -/
+/-- On a parameter set where {lean}`C` is bounded, the constant-reduction operators
+{lean}`fun (s : S) (n : ℕ) ↦ constantReductionOperator q (C s) n` converge uniformly to
+{lean}`fun (s : S) ↦ -ContinuousLinearMap.mul 𝕜 A (C s)`. -/
 theorem tendstoUniformlyOn_constantReductionOperator {q : 𝕜} (hq : ‖q‖ < 1)
     {C : S → A} {K : Set S} (hC : Bornology.IsBounded (C '' K)) :
     TendstoUniformlyOn (fun n s ↦ constantReductionOperator q (C s) n)
@@ -100,9 +109,9 @@ theorem tendstoUniformlyOn_constantReductionOperator {q : 𝕜} (hq : ‖q‖ < 
       mul_le_mul_of_nonneg_left ((hM (C s) ⟨s, hs, rfl⟩).trans (le_max_left _ _)) (norm_nonneg _)
     _ < ε := hn
 
-/-- Near a parameter `s₀` where `C s₀` is a unit and every `constantReductionOperator q (C s₀) n`
-is a unit, both conditions persist on a neighbourhood and the inverse operator norms admit a
-common uniform bound. -/
+/-- Near a parameter {lean}`s₀` where {lean}`C s₀` is a unit and every
+$`\operatorname{constantReductionOperator}(q, C(s_0), n)` is a unit, both conditions persist on a
+neighbourhood and the inverse operator norms admit a common uniform bound. -/
 theorem exists_nhds_isUnit_norm_inverse_constantReductionOperator_le [CompleteSpace A]
     {q : 𝕜} (hq : ‖q‖ < 1) {C : S → A} {s₀ : S} (hC_cont : ContinuousAt C s₀)
     (hC : IsUnit (C s₀)) (hres : ∀ n : ℕ, IsUnit (constantReductionOperator q (C s₀) n)) :
@@ -129,8 +138,9 @@ theorem exists_nhds_isUnit_norm_inverse_constantReductionOperator_le [CompleteSp
     ContinuousLinearMap.ringInverse_eq_inverse] using
     hbound (constantReductionOperatorCLM q n) (mem_insert_of_mem _ (mem_range_self n)) s hsU
 
-/-- The nonresonance locus on an open set `W` where `C` is continuous — the set of parameters
-`s ∈ W` for which `C s` and every `constantReductionOperator q (C s) n` are units — is open. -/
+/-- The nonresonance locus on an open set {lean}`W` where {lean}`C` is continuous — the set of
+parameters $`s \in W` for which $`C(s)` and every
+$`\operatorname{constantReductionOperator}(q, C(s), n)` are units — is open. -/
 theorem isOpen_isUnit_and_forall_isUnit_constantReductionOperator [CompleteSpace A]
     {q : 𝕜} (hq : ‖q‖ < 1) {C : S → A} {W : Set S} (hW : IsOpen W) (hC : ContinuousOn C W) :
     IsOpen {s ∈ W | IsUnit (C s) ∧ ∀ n : ℕ, IsUnit (constantReductionOperator q (C s) n)} := by
@@ -148,8 +158,8 @@ section ParametricSeries
 
 variable {𝕜 S S' A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- The `n`-th Taylor coefficient (in `z` at `0`) of the normalized constant-reduction gauge for
-the family `F : 𝕜 × S → A` and dilation `q : 𝕜`. -/
+/-- The {lean}`n`-th Taylor coefficient (in $`z` at $`0`) of the normalized constant-reduction gauge
+for the family $`F : \mathbb{k} \times S \to A` and dilation $`q : \mathbb{k}`. -/
 def constantReductionFamilyCoeff (q : 𝕜) (F : 𝕜 × S → A) (n : ℕ) (s : S) : A :=
   constantReductionCoeff (fun k ↦ Ring.inverse (constantReductionOperator q (F (0, s)) k))
     (fun j ↦ PowerSeries.coeff j (taylorSeries (fun z ↦ F (z, s)) 0)) n
@@ -162,14 +172,14 @@ theorem constantReductionFamilyCoeff_def (q : 𝕜) (F : 𝕜 × S → A) (n : �
         (fun j ↦ PowerSeries.coeff j (taylorSeries (fun z ↦ F (z, s)) 0)) n := by
   rw [constantReductionFamilyCoeff]
 
-/-- The degree-zero coefficient of the parametric constant-reduction gauge is `1`. -/
+/-- The degree-zero coefficient of the parametric constant-reduction gauge is $`1`. -/
 @[simp]
 theorem constantReductionFamilyCoeff_zero (q : 𝕜) (F : 𝕜 × S → A) (s : S) :
     constantReductionFamilyCoeff q F 0 s = 1 :=
   constantReductionCoeff_zero _ _
 
-/-- The degree-`n + 1` coefficient of the parametric constant-reduction gauge satisfies the
-constant-reduction recurrence at each parameter `s`. -/
+/-- The degree-$`n + 1` coefficient of the parametric constant-reduction gauge satisfies the
+constant-reduction recurrence at each parameter {lean}`s`. -/
 theorem constantReductionFamilyCoeff_succ (q : 𝕜) (F : 𝕜 × S → A) (n : ℕ) (s : S) :
     constantReductionFamilyCoeff q F (n + 1) s =
       Ring.inverse (constantReductionOperator q (F (0, s)) n)
@@ -177,7 +187,7 @@ theorem constantReductionFamilyCoeff_succ (q : 𝕜) (F : 𝕜 × S → A) (n : 
           constantReductionFamilyCoeff q F (n - j) s) :=
   constantReductionCoeff_succ _ _ n
 
-/-- Pulling back the parameter commutes with forming `constantReductionFamilyCoeff`. -/
+/-- Pulling back the parameter commutes with forming {name}`constantReductionFamilyCoeff`. -/
 @[simp]
 theorem constantReductionFamilyCoeff_comp (q : 𝕜) (F : 𝕜 × S → A) (g : S' → S) (n : ℕ)
     (s' : S') :
@@ -185,26 +195,27 @@ theorem constantReductionFamilyCoeff_comp (q : 𝕜) (F : 𝕜 × S → A) (g : 
       constantReductionFamilyCoeff q F n (g s') :=
   (rfl)
 
-/-- If two families agree near `(0, s)` in the `z`-variable, their gauge coefficients at `s`
+/-- If two families agree near $`(0, s)` in the $`z`-variable, their gauge coefficients at {lean}`s`
 agree. -/
 theorem constantReductionFamilyCoeff_congr (q : 𝕜) {F G : 𝕜 × S → A} {s : S}
     (h : (fun z ↦ F (z, s)) =ᶠ[𝓝 0] fun z ↦ G (z, s)) (n : ℕ) :
     constantReductionFamilyCoeff q F n s = constantReductionFamilyCoeff q G n s := by
   simp only [constantReductionFamilyCoeff_def, h.self_of_nhds, taylorSeries_congr h]
 
-/-- The canonical normalized constant-reduction gauge family attached to `F : 𝕜 × S → A` and
-dilation `q : 𝕜`, evaluated via `FormalMultilinearSeries.sum` of its coefficient series. -/
+/-- The canonical normalized constant-reduction gauge family attached to
+$`F : \mathbb{k} \times S \to A` and dilation $`q : \mathbb{k}`, evaluated via
+{name}`FormalMultilinearSeries.sum` of its coefficient series. -/
 def constantReductionFamily (q : 𝕜) (F : 𝕜 × S → A) (p : 𝕜 × S) : A :=
   (mkPiRingSeries 𝕜 (fun n ↦ constantReductionFamilyCoeff q F n p.2)).sum p.1
 
-/-- Scalar-power series expansion of `TauCeti.constantReductionFamily`. -/
+/-- Scalar-power series expansion of {name}`TauCeti.constantReductionFamily`. -/
 theorem constantReductionFamily_eq_tsum (q : 𝕜) (F : 𝕜 × S → A) (p : 𝕜 × S) :
     constantReductionFamily q F p =
       ∑' n : ℕ, p.1 ^ n • constantReductionFamilyCoeff q F n p.2 := by
   simp only [constantReductionFamily, FormalMultilinearSeries.sum,
     FormalMultilinearSeries.apply_eq_pow_smul_coeff, coeff_mkPiRingSeries]
 
-/-- At `z = 0`, the canonical constant-reduction gauge family takes the value `1`. -/
+/-- At $`z = 0`, the canonical constant-reduction gauge family takes the value $`1`. -/
 @[simp]
 theorem constantReductionFamily_zero (q : 𝕜) (F : 𝕜 × S → A) (s : S) :
     constantReductionFamily q F (0, s) = 1 := by
@@ -213,15 +224,15 @@ theorem constantReductionFamily_zero (q : 𝕜) (F : 𝕜 × S → A) (s : S) :
   · intro n hn
     simp [zero_pow hn]
 
-/-- Pulling back the parameter commutes with `constantReductionFamily`. -/
+/-- Pulling back the parameter commutes with {name}`constantReductionFamily`. -/
 @[simp]
 theorem constantReductionFamily_comp (q : 𝕜) (F : 𝕜 × S → A) (g : S' → S) (p : 𝕜 × S') :
     constantReductionFamily q (fun x ↦ F (x.1, g x.2)) p =
       constantReductionFamily q F (p.1, g p.2) := by
   simp only [constantReductionFamily_eq_tsum, constantReductionFamilyCoeff_comp]
 
-/-- At a fixed parameter `s`, `constantReductionFamily` depends only on the germ of `F(·, s)`
-at `0`. -/
+/-- At a fixed parameter {lean}`s`, {name}`constantReductionFamily` depends only on the germ of
+$`F(\cdot, s)` at $`0`. -/
 theorem constantReductionFamily_congr (q : 𝕜) {F G : 𝕜 × S → A} {s : S}
     (h : (fun z ↦ F (z, s)) =ᶠ[𝓝 0] fun z ↦ G (z, s)) (z : 𝕜) :
     constantReductionFamily q F (z, s) = constantReductionFamily q G (z, s) := by
@@ -294,11 +305,11 @@ section FiberwiseUniqueness
 
 variable {S A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
-/-- **Fiberwise uniqueness of holomorphic constant-reduction gauges.** Two families `H, G` that
-are holomorphic in `z` on `ball 0 r`, agree at `z = 0`, and satisfy
-`H(q z, s) F(0, s) = F(z, s) H(z, s)` near `0` coincide throughout `ball 0 r ×ˢ U` when each
-slice `F(·, s)` is analytic at `0` and the constant-reduction operators at `F(0, s)` are injective
-in every positive degree. -/
+/-- *Fiberwise uniqueness of holomorphic constant-reduction gauges.* Two families $`H, G` that are
+holomorphic in $`z` on {lean}`ball 0 r`, agree at $`z = 0`, and satisfy
+$`H(qz, s) F(0, s) = F(z, s) H(z, s)` near $`0` coincide throughout {lean}`ball 0 r ×ˢ U` when each
+slice $`F(\cdot, s)` is analytic at $`0` and the constant-reduction operators at $`F(0, s)` are
+injective in every positive degree. -/
 theorem eqOn_of_comp_mul_mul_eq_mul [CompleteSpace A]
     {F H G : ℂ × S → A} {r : ℝ} {U : Set S} {q : ℂ}
     (hF : ∀ s ∈ U, AnalyticAt ℂ (fun z ↦ F (z, s)) 0)
@@ -321,9 +332,9 @@ theorem eqOn_of_comp_mul_mul_eq_mul [CompleteSpace A]
   exact hHa.eqOn_of_preconnected_of_eventuallyEq hGa (convex_ball (0 : ℂ) r).isPreconnected
     h0mem hev hz
 
-/-- Two gauges agree near `(0, s₀)` if their slices are holomorphic on a product neighbourhood,
+/-- Two gauges agree near $`(0, s_0)` if their slices are holomorphic on a product neighbourhood,
 their initial values agree and all positive-degree coefficient operators are injective near
-`s₀`, and both gauges satisfy the constant-reduction equation near `(0, s₀)`. -/
+{lean}`s₀`, and both gauges satisfy the constant-reduction equation near $`(0, s_0)`. -/
 theorem _root_.Filter.Eventually.eventuallyEq_of_comp_mul_mul_eq_mul
     [TopologicalSpace S] [CompleteSpace A]
     {F H G : ℂ × S → A} {s₀ : S} {q : ℂ}
@@ -360,9 +371,10 @@ section NormedSpace
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- If `F : ℂ × E → A` is jointly analytic at `(0, s)` for every `s` in an open set `U` and the
-constant-reduction operators at `F (0, s)` of degree `< n` are units throughout `U`, then the
-`n`-th gauge coefficient `constantReductionFamilyCoeff q F n` is holomorphic on `U`. -/
+/-- If $`F : \mathbb{C} \times E \to A` is jointly analytic at $`(0, s)` for every $`s` in an open
+set {lean}`U` and the constant-reduction operators at $`F(0, s)` of degree $`< n` are units
+throughout {lean}`U`, then the {lean}`n`-th gauge coefficient
+{lean}`constantReductionFamilyCoeff q F n` is holomorphic on {lean}`U`. -/
 theorem differentiableOn_constantReductionFamilyCoeff
     {F : ℂ × E → A} {U : Set E} {q : ℂ} (hU : IsOpen U)
     (hF : ∀ s ∈ U, AnalyticAt ℂ F (0, s)) (n : ℕ)
@@ -512,13 +524,14 @@ private theorem exists_differentiableOn_constantReductionFamily_of_analyticOnNhd
       (ENNReal.ofReal_pos.mpr hr)
       (ENNReal.ofReal_le_ofReal ((min_le_right _ _).trans (min_le_right _ _)))
 
-/-- **Analytic parameter dependence of local constant reduction (normed parameter space).**
-If `F : ℂ × E → A` is analytic at `(0, s₀)`, `F(0, s₀)` is a unit, `‖q‖ < 1`, and the
-positive-degree constant-reduction operators at `F(0, s₀)` are bijective, then on a common
-product `ball 0 r ×ˢ U`, `constantReductionFamily q F` (which equals `1` at `z = 0` by
-`TauCeti.constantReductionFamily_zero`) is jointly holomorphic, invertible with jointly
-holomorphic inverse, solves `H(q z, s) * F(0, s) = F(z, s) * H(z, s)`, and has each `s`-slice
-represented by its canonical recurrence power series on `eball 0 (ENNReal.ofReal r)`. -/
+/-- *Analytic parameter dependence of local constant reduction (normed parameter space).* If
+$`F : \mathbb{C} \times E \to A` is analytic at $`(0, s_0)`, $`F(0, s_0)` is a unit, $`\|q\| < 1`,
+and the positive-degree constant-reduction operators at $`F(0, s_0)` are bijective, then on a common
+product {forward_lean}`ball 0 r ×ˢ U`, {lean}`constantReductionFamily q F` (which equals $`1` at
+$`z = 0` by {name}`TauCeti.constantReductionFamily_zero`) is jointly holomorphic, invertible with
+jointly holomorphic inverse, solves $`H(q(z), s) \cdot F(0, s) = F(z, s) \cdot H(z, s)`, and has
+each $`s`-slice represented by its canonical recurrence power series on
+{forward_lean}`eball 0 (ENNReal.ofReal r)`. -/
 theorem _root_.AnalyticAt.exists_differentiableOn_constantReductionFamily
     {F : ℂ × E → A} {s₀ : E} {q : ℂ}
     (hF : AnalyticAt ℂ F (0, s₀)) (hC : IsUnit (F (0, s₀))) (hq : ‖q‖ < 1)
@@ -552,10 +565,11 @@ theorem _root_.AnalyticAt.exists_differentiableOn_constantReductionFamily
       (fun s hs k ↦ ((hK s (hW_sub hs.1)).2 k))
   exact ⟨r, hr, U, hU, hsU, hH, hHinv, heq, hunit, hser⟩
 
-/-- **Joint analyticity on finite-dimensional normed parameter spaces.** Under the hypotheses of
-`AnalyticAt.exists_differentiableOn_constantReductionFamily`, when `E` is finite-dimensional, both
-`constantReductionFamily q F` and its inverse are jointly analytic (`AnalyticOnNhd`) on
-`ball 0 r ×ˢ U`, with the same slice-wise power series and gauge properties. -/
+/-- *Joint analyticity on finite-dimensional normed parameter spaces.* Under the hypotheses of
+{name}`AnalyticAt.exists_differentiableOn_constantReductionFamily`, when {lean}`E` is
+finite-dimensional, both {lean}`constantReductionFamily q F` and its inverse are jointly analytic
+({name}`AnalyticOnNhd`) on {forward_lean}`ball 0 r ×ˢ U`, with the same slice-wise power series and
+gauge properties. -/
 theorem _root_.AnalyticAt.exists_analyticOnNhd_constantReductionFamily [FiniteDimensional ℂ E]
     {F : ℂ × E → A} {s₀ : E} {q : ℂ}
     (hF : AnalyticAt ℂ F (0, s₀)) (hC : IsUnit (F (0, s₀))) (hq : ‖q‖ < 1)

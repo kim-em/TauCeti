@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import TauCeti.AlgebraicTopology.Singular.Twisted.MapCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a coefficient module on twisted singular chains
 
-Let `K` be a local system of modules over a commutative ring `R` on a space `X`, and let `M` be an
-`R`-module. Tensoring with `M` sends the chains twisted by `K` to the chains twisted by `M ⊗ K`,
-the tensor product of the constant system `M` with `K`: the chain map
-`M ⊗ C(X; K) ⟶ C(X; M ⊗ K)` sends `m ⊗ (σ, b)` to `(σ, m ⊗ b)`
-(`TauCeti.LocalCoefficientSystem.twistedChainComplexAction`). Since `M ⊗ -` is additive and
-preserves the coproduct of simplex summands, it is the change of coefficients
-`CategoryTheory.Functor.mapTwistedChainComplexIso` for `M ⊗ -`, followed by the identification of
-the system `K ⋙ (M ⊗ -)` with `M ⊗ K`.
+Let $`K` be a local system of modules over a commutative ring $`R` on a space $`X`, and let $`M` be
+an $`R`-module. Tensoring with $`M` sends the chains twisted by $`K` to the chains twisted by
+$`M \otimes K`, the tensor product of the constant system $`M` with $`K`: the chain map
+$`M \otimes C(X; K) \to C(X; M \otimes K)` sends $`m \otimes (\sigma, b)` to
+$`(\sigma, m \otimes b)` ({forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexAction`).
+Since $`M \otimes -` is additive and preserves the coproduct of simplex summands, it is the change
+of coefficients {name}`CategoryTheory.Functor.mapTwistedChainComplexIso` for $`M \otimes -`,
+followed by the identification of the system $`K \ggg (M \otimes -)` with $`M \otimes K`.
 
-The action is natural in `K` (`TauCeti.LocalCoefficientSystem.twistedChainComplexAction_naturality`)
-and in the space (`TauCeti.LocalCoefficientSystem.twistedChainComplexAction_space_naturality`),
-through the comparison `TauCeti.LocalCoefficientSystem.pullbackConstantTensorIso`. It is the action
-along which twisted cochains with values in `M` cap twisted chains.
+The action is natural in $`K`
+({forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexAction_naturality`) and in the space
+({forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexAction_space_naturality`), through the
+comparison {name}`TauCeti.LocalCoefficientSystem.pullbackConstantTensorIso`. It is the action along
+which twisted cochains with values in $`M` cap twisted chains.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section
@@ -46,28 +50,29 @@ variable {R : Type (max v w)} [CommRing R] {X : TopCat.{v}}
 
 variable (M : ModuleCat.{max v w} R) (K : LocalCoefficientSystem.{max v w, v, max v w} R X)
 
-/-- The local systems `K ⋙ (M ⊗ -)` and `M ⊗ K` have the same fibres `M ⊗ K x` and the same
-transports; this is the identity between them. -/
+/-- The local systems $`K \ggg (M \otimes -)` and $`M \otimes K` have the same fibres
+$`M \otimes K x` and the same transports; this is the identity between them. -/
 @[simps]
 private def tensorLeftCompToConstantTensor :
     K ⋙ tensorLeft M ⟶ (constantFunctor X).obj M ⊗ K where
   app _ := 𝟙 _
   naturality _ _ g := by simp [Monoidal.tensorObj_map]
 
-/-- **The action of the coefficient module `M` on twisted chains**: the chain map
-`M ⊗ C(X; K) ⟶ C(X; M ⊗ K)` sending `m ⊗ (σ, b)` to `(σ, m ⊗ b)`, where `M ⊗ K` is the tensor
-product of the constant system `M` with `K`. It is the change of coefficients
-`CategoryTheory.Functor.mapTwistedChainComplexIso` for `M ⊗ -`, followed by the identification of
-`K ⋙ (M ⊗ -)` with `M ⊗ K`. It is the action along which twisted cochains with values in `M` cap
-twisted chains. -/
+/-- *The action of the coefficient module {lean}`M` on twisted chains*: the chain map
+$`M \otimes C(X; K) \to C(X; M \otimes K)` sending $`m \otimes (\sigma, b)` to
+$`(\sigma, m \otimes b)`, where $`M \otimes K` is the tensor product of the constant system
+{lean}`M` with {lean}`K`. It is the change of coefficients
+{name}`CategoryTheory.Functor.mapTwistedChainComplexIso` for $`M \otimes -`, followed by the
+identification of $`K \ggg (M \otimes -)` with $`M \otimes K`. It is the action along which twisted
+cochains with values in {lean}`M` cap twisted chains. -/
 def twistedChainComplexAction :
     ((tensorLeft M).mapHomologicalComplex _).obj K.twistedChainComplex ⟶
       ((constantFunctor X).obj M ⊗ K).twistedChainComplex :=
   ((tensorLeft M).mapTwistedChainComplexIso K).hom ≫
     twistedChainComplexCoefficientMap (tensorLeftCompToConstantTensor M K)
 
-/-- On the summand of a simplex, the action of `M` sends `m ⊗ b` to the coefficient `m ⊗ b` of the
-same simplex. -/
+/-- On the summand of a simplex, the action of {lean}`M` sends $`m \otimes b` to the coefficient
+$`m \otimes b` of the same simplex. -/
 @[reassoc (attr := simp)]
 lemma whiskerLeft_ιTwistedChainComplex_twistedChainComplexAction_f (q : ℕ)
     (σ : (TopCat.toSSet.obj X) _⦋q⦌) :
@@ -83,7 +88,7 @@ lemma whiskerLeft_ιTwistedChainComplex_twistedChainComplexAction_f (q : ℕ)
 
 variable {M K} {K' : LocalCoefficientSystem.{max v w, v, max v w} R X}
 
-/-- The action of `M` commutes with changes of the local coefficient system `K`. -/
+/-- The action of {lean}`M` commutes with changes of the local coefficient system {lean}`K`. -/
 @[reassoc]
 lemma twistedChainComplexAction_naturality (θ : K ⟶ K') :
     twistedChainComplexAction M K ≫
@@ -115,9 +120,9 @@ section Space
 variable {Y : TopCat.{v}} (f : X ⟶ Y) (M : ModuleCat.{max v w} R)
   (K : LocalCoefficientSystem.{max v w, v, max v w} R Y)
 
-/-- The action of `M` commutes with continuous maps: acting on the chains of `X` twisted by the
-pullback of `K` and pushing forward along `f` is pushing forward and acting on the chains of `Y`
-twisted by `K`. -/
+/-- The action of {lean}`M` commutes with continuous maps: acting on the chains of {name}`X` twisted
+by the pullback of {lean}`K` and pushing forward along {lean}`f` is pushing forward and acting on
+the chains of {lean}`Y` twisted by {lean}`K`. -/
 @[reassoc]
 lemma twistedChainComplexAction_space_naturality :
     twistedChainComplexAction M ((pullback f.hom).obj K) ≫

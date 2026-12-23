@@ -7,32 +7,36 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Small.Chains
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of relative twisted chains
 
-Two facts about the relative twisted chains of an arbitrary topological pair `P` with coefficients
-in a local coefficient system `L` on its ambient space. An ambient chain vanishes in relative
+Two facts about the relative twisted chains of an arbitrary topological pair $`P` with coefficients
+in a local coefficient system $`L` on its ambient space. An ambient chain vanishes in relative
 chains exactly when it is supported in the subspace
-(`TopPair.twistedChainComplexπ_f_apply_eq_zero_iff`), and on a relative cycle, iterated
-barycentric subdivision changes the relative class of a representative by the boundary of the
-class of its subdivision prism (`TopPair.twistedChainComplexπ_f_sub_iterate_twistedSubdivision`).
+({forward}`TopPair.twistedChainComplexπ_f_apply_eq_zero_iff`), and on a relative cycle, iterated
+barycentric subdivision changes the relative class of a representative by the boundary of the class
+of its subdivision prism ({forward}`TopPair.twistedChainComplexπ_f_sub_iterate_twistedSubdivision`).
 They are the inputs from small chains to excision with local coefficients.
 
-For subsets `C ⊆ A` of `X`, with `L` restricted to `A`, the relative twisted chains of the pair
-`(A, C)` are the quotient of the twisted chains of `X` supported in `A` by those supported in `C`
-(`TauCeti.LocalCoefficientSystem.isColimitSubsetPairTwistedChainComplexπ`). An inclusion of pairs
-of subsets induces a map of relative twisted chains
-(`TauCeti.LocalCoefficientSystem.subsetPairTwistedChainComplexMap`), characterized by
-`TauCeti.LocalCoefficientSystem.twistedChainComplexπ_comp_subsetPairTwistedChainComplexMap` and
-functorial in the inclusion, as is the induced map of relative twisted homology
-(`TauCeti.LocalCoefficientSystem.subsetPairTwistedHomologyMap`). Equal pairs of subsets have
-isomorphic relative twisted homology
-(`TauCeti.LocalCoefficientSystem.subsetPairTwistedHomologyIsoOfEq`).
+For subsets $`C \subseteq A` of $`X`, with $`L` restricted to $`A`, the relative twisted chains of
+the pair $`(A, C)` are the quotient of the twisted chains of $`X` supported in $`A` by those
+supported in $`C`
+({forward}`TauCeti.LocalCoefficientSystem.isColimitSubsetPairTwistedChainComplexπ`). An inclusion of
+pairs of subsets induces a map of relative twisted chains
+({forward}`TauCeti.LocalCoefficientSystem.subsetPairTwistedChainComplexMap`), characterized by
+{forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexπ_comp_subsetPairTwistedChainComplexMap`
+and functorial in the inclusion, as is the induced map of relative twisted homology
+({forward}`TauCeti.LocalCoefficientSystem.subsetPairTwistedHomologyMap`). Equal pairs of subsets
+have isomorphic relative twisted homology
+({forward}`TauCeti.LocalCoefficientSystem.subsetPairTwistedHomologyIsoOfEq`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.21.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.21.
 -/
 
 public section
@@ -125,7 +129,7 @@ type-correct at the transparency used by `rw` and `simp`, and even `Category.ass
 rewrite them. The proofs below that mention the pair directly are therefore assembled from
 equations by `Eq.trans`, which unifies up to unfolding. -/
 
-/-- The chains of `C` vanish in the relative chains of `(A, C)`. -/
+/-- The chains of {lean}`C` vanish in the relative chains of $`(A, C)`. -/
 @[simp, reassoc]
 lemma subsetTwistedChainComplexMap_comp_twistedChainComplexπ (h : C ⊆ A) :
     subsetTwistedChainComplexMap L h ≫ (TopPair.ofInclusion h).twistedChainComplexπ
@@ -134,16 +138,16 @@ lemma subsetTwistedChainComplexMap_comp_twistedChainComplexπ (h : C ⊆ A) :
     (congrArg (_ ≫ ·) ((TopPair.ofInclusion h).twistedChainComplexMap_comp_twistedChainComplexπ
       ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L))).trans comp_zero
 
-/-- The quotient map from the twisted chains of `X` supported in `A` onto the relative twisted
-chains of the pair `(A, C)`, with `L` restricted to `A`. -/
+/-- The quotient map from the twisted chains of {lean}`X` supported in {lean}`A` onto the relative
+twisted chains of the pair $`(A, C)`, with {lean}`L` restricted to {lean}`A`. -/
 def subsetPairTwistedChainComplexπ (h : C ⊆ A) :
     smallTwistedChainComplex L (fun _ : Unit ↦ A) ⟶
       (TopPair.ofInclusion h).twistedChainComplex
         ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L) :=
   (subspaceTwistedChainComplexIso L A).inv ≫ (TopPair.ofInclusion h).twistedChainComplexπ _
 
-/-- Read on the twisted chains of the subspace `A`, the quotient map onto the relative chains of
-`(A, C)` is the quotient map of the pair. -/
+/-- Read on the twisted chains of the subspace {lean}`A`, the quotient map onto the relative chains
+of $`(A, C)` is the quotient map of the pair. -/
 @[reassoc (attr := simp)]
 lemma subspaceTwistedChainComplexIso_hom_comp_subsetPairTwistedChainComplexπ (h : C ⊆ A) :
     (subspaceTwistedChainComplexIso L A).hom ≫ subsetPairTwistedChainComplexπ L h =
@@ -154,7 +158,7 @@ instance epi_subsetPairTwistedChainComplexπ (h : C ⊆ A) :
     Epi (subsetPairTwistedChainComplexπ L h) :=
   epi_comp' inferInstance (TopPair.epi_twistedChainComplexπ _ _)
 
-/-- The chains of `X` supported in `C` vanish in the relative chains of `(A, C)`. -/
+/-- The chains of {lean}`X` supported in {lean}`C` vanish in the relative chains of $`(A, C)`. -/
 @[simp, reassoc]
 lemma smallTwistedChainComplexSubsetInclusion_comp_subsetPairTwistedChainComplexπ (h : C ⊆ A) :
     smallTwistedChainComplexSubsetInclusion L h ≫ subsetPairTwistedChainComplexπ L h = 0 :=
@@ -163,8 +167,8 @@ lemma smallTwistedChainComplexSubsetInclusion_comp_subsetPairTwistedChainComplex
     (congrArg (_ ≫ ·) (subsetTwistedChainComplexMap_comp_twistedChainComplexπ L h)).trans
       comp_zero
 
-/-- The chains of the subspace of the pair `(A, C)`, read in the chains of `X` supported in `A`,
-are supported in `C`. -/
+/-- The chains of the subspace of the pair $`(A, C)`, read in the chains of {lean}`X` supported in
+{lean}`A`, are supported in {lean}`C`. -/
 private lemma exists_twistedChainComplexMap_ofInclusion_map_comp (h : C ⊆ A) :
     ∃ ℓ, twistedChainComplexMap (TopPair.ofInclusion h).map
         ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L) ≫
@@ -189,8 +193,8 @@ private lemma exists_twistedChainComplexMap_ofInclusion_map_comp (h : C ⊆ A) :
         (subspaceTwistedChainComplexIso_hom_ι L A)).trans ?_)
     rw [Category.assoc, smallTwistedChainComplexInclusion_ι, smallTwistedChainComplexLift_ι]
 
-/-- **The relative twisted chains of `(A, C)` are the quotient of the chains of `X` supported in
-`A` by those supported in `C`.** -/
+/-- *The relative twisted chains of $`(A, C)` are the quotient of the chains of {lean}`X` supported
+in {lean}`A` by those supported in {lean}`C`.* -/
 def isColimitSubsetPairTwistedChainComplexπ (h : C ⊆ A) :
     IsColimit (CokernelCofork.ofπ (subsetPairTwistedChainComplexπ L h)
       (smallTwistedChainComplexSubsetInclusion_comp_subsetPairTwistedChainComplexπ L h)) :=
@@ -212,11 +216,13 @@ section SubsetPair
 
 variable {A₁ C₁ A₂ C₂ A₃ C₃ : Set X} (hC₁ : C₁ ⊆ A₁) (hC₂ : C₂ ⊆ A₂) (hC₃ : C₃ ⊆ A₃)
 
-/-- The map of relative twisted chains `C(A₁, C₁; L) ⟶ C(A₂, C₂; L)` induced by an inclusion of
-pairs of subsets of `X`, `A₁ ⊆ A₂` and `C₁ ⊆ C₂`, with `L` restricted to `A₁` and to `A₂`: the
-change of coefficients identifying the two restrictions of `L` to `A₁`, followed by the map
-`TopPair.twistedChainComplexMap` of the inclusion of pairs. It is characterized by
-`TauCeti.LocalCoefficientSystem.twistedChainComplexπ_comp_subsetPairTwistedChainComplexMap`. -/
+/-- The map of relative twisted chains $`C(A_1, C_1; L) \to C(A_2, C_2; L)` induced by an inclusion
+of pairs of subsets of {lean}`X`, $`A_1 \subseteq A_2` and $`C_1 \subseteq C_2`, with {lean}`L`
+restricted to {lean}`A₁` and to {lean}`A₂`: the change of coefficients identifying the two
+restrictions of {lean}`L` to {lean}`A₁`, followed by the map {name}`TopPair.twistedChainComplexMap`
+of the inclusion of pairs. It is characterized by
+{forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexπ_comp_subsetPairTwistedChainComplexMap`.
+-/
 def subsetPairTwistedChainComplexMap (hA : A₁ ⊆ A₂) (hC : C₁ ⊆ C₂) :
     (TopPair.ofInclusion hC₁).twistedChainComplex
         ((pullback (X := TopCat.of ↥A₁) (ContinuousMap.subtypeVal A₁)).obj L) ⟶
@@ -231,8 +237,8 @@ def subsetPairTwistedChainComplexMap (hA : A₁ ⊆ A₂) (hC : C₁ ⊆ C₂) :
       ((pullback (X := TopCat.of ↥A₂) (ContinuousMap.subtypeVal A₂)).obj L)
 
 /-- The map of relative twisted chains induced by an inclusion of pairs of subsets is the change of
-coefficients identifying the two restrictions of `L` to `A₁`, followed by the map of the inclusion
-of pairs. -/
+coefficients identifying the two restrictions of {lean}`L` to {lean}`A₁`, followed by the map of the
+inclusion of pairs. -/
 lemma subsetPairTwistedChainComplexMap_def (hA : A₁ ⊆ A₂) (hC : C₁ ⊆ C₂) :
     subsetPairTwistedChainComplexMap L hC₁ hC₂ hA hC =
       (TopPair.ofInclusion hC₁).twistedChainComplexCoefficientMap
@@ -246,7 +252,7 @@ lemma subsetPairTwistedChainComplexMap_def (hA : A₁ ⊆ A₂) (hC : C₁ ⊆ C
   (rfl)
 
 /-- The map of relative twisted chains induced by an inclusion of pairs of subsets is induced by
-the map `TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexMap` of absolute twisted
+the map {name}`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexMap` of absolute twisted
 chains. -/
 @[reassoc (attr := simp)]
 lemma twistedChainComplexπ_comp_subsetPairTwistedChainComplexMap (hA : A₁ ⊆ A₂) (hC : C₁ ⊆ C₂) :
@@ -260,8 +266,8 @@ lemma twistedChainComplexπ_comp_subsetPairTwistedChainComplexMap (hA : A₁ ⊆
           (Category.assoc _ _ _).symm.trans
             (congrArg (· ≫ _) (subsetTwistedChainComplexMap_def L hA).symm)
 
-/-- The map of relative twisted chains induced by an inclusion of pairs of subsets is induced by
-the inclusion of the chains of `X` supported in `A₁` into those supported in `A₂`. -/
+/-- The map of relative twisted chains induced by an inclusion of pairs of subsets is induced by the
+inclusion of the chains of {lean}`X` supported in {lean}`A₁` into those supported in {lean}`A₂`. -/
 @[reassoc (attr := simp)]
 lemma subsetPairTwistedChainComplexπ_comp_subsetPairTwistedChainComplexMap (hA : A₁ ⊆ A₂)
     (hC : C₁ ⊆ C₂) :
@@ -299,7 +305,7 @@ lemma subsetPairTwistedChainComplexMap_comp_subsetPairTwistedChainComplexMap (hA
 
 /-- Equal pairs of subsets have isomorphic relative twisted chains: the maps induced by the two
 inclusions are inverse to each other. This compares pairs of subsets which are equal but are
-written differently, such as `f ⁻¹' (U ∩ V)` and `f ⁻¹' U ∩ f ⁻¹' V`. -/
+written differently, such as {forward_lean}`f ⁻¹' (U ∩ V)` and {forward_lean}`f ⁻¹' U ∩ f ⁻¹' V`. -/
 def subsetPairTwistedChainComplexIsoOfEq (hA : A₁ = A₂) (hC : C₁ = C₂) :
     (TopPair.ofInclusion hC₁).twistedChainComplex
         ((pullback (X := TopCat.of ↥A₁) (ContinuousMap.subtypeVal A₁)).obj L) ≅
@@ -324,8 +330,8 @@ lemma subsetPairTwistedChainComplexIsoOfEq_inv (hA : A₁ = A₂) (hC : C₁ = C
       subsetPairTwistedChainComplexMap L hC₂ hC₁ hA.ge hC.ge :=
   (rfl)
 
-/-- The map of relative twisted homology `Hₙ(A₁, C₁; L) ⟶ Hₙ(A₂, C₂; L)` induced by an inclusion
-of pairs of subsets of `X`. -/
+/-- The map of relative twisted homology $`H_n(A_1, C_1; L) \to H_n(A_2, C_2; L)` induced by an
+inclusion of pairs of subsets of {lean}`X`. -/
 abbrev subsetPairTwistedHomologyMap (hA : A₁ ⊆ A₂) (hC : C₁ ⊆ C₂) (n : ℕ) :
     (TopPair.ofInclusion hC₁).twistedHomology
         ((pullback (X := TopCat.of ↥A₁) (ContinuousMap.subtypeVal A₁)).obj L) n ⟶
@@ -352,8 +358,8 @@ lemma subsetPairTwistedHomologyMap_comp (hA : A₁ ⊆ A₂) (hC : C₁ ⊆ C₂
     (congrArg (HomologicalComplex.homologyMap · n)
       (subsetPairTwistedChainComplexMap_comp_subsetPairTwistedChainComplexMap L _ _ _ _ _ _ _))
 
-/-- Equal pairs of subsets of `X` have isomorphic relative twisted homology, by the maps of the
-inclusions in both directions. -/
+/-- Equal pairs of subsets of {lean}`X` have isomorphic relative twisted homology, by the maps of
+the inclusions in both directions. -/
 @[expose]
 def subsetPairTwistedHomologyIsoOfEq (hA : A₁ = A₂) (hC : C₁ = C₂) (n : ℕ) :
     (TopPair.ofInclusion hC₁).twistedHomology

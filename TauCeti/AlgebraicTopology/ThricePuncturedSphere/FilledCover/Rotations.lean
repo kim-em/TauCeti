@@ -10,74 +10,86 @@ public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.Edges
 
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import TauCeti.Analysis.Complex.SlitPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rotations of the edges and positive triangles around the added points of a filled cover
 
-Let `p : E → ℂ ∖ {0, 1}` be a covering map whose fibre over `1/2` is numbered by `ν`, with
-monodromy triple `(σ0, σ1, σinf)`. Its filled cover carries the embedded dessin: the edge of the
-sheet `k` is the component of `p ⁻¹' (0, 1)` through the point numbered `k`
-(`TauCeti.FilledCover.edge`), its black end is an added point over `0` and its white end an added
-point over `1`. This file shows that, read in the holomorphic chart at a black point, turning
-counterclockwise by one step advances each edge there by `σ0`, and likewise at a white point by
-`σ1`.
+Let $`p : E \to \mathbb{C} \setminus \{0, 1\}` be a covering map whose fibre over $`1/2` is numbered
+by $`\nu`, with monodromy triple $`(\sigma_0, \sigma_1, \sigma_{\mathrm{inf}})`. Its filled cover
+carries the embedded dessin: the edge of the sheet $`k` is the component of $`p^{-1}((0, 1))`
+through the point numbered $`k` ({name}`TauCeti.FilledCover.edge`), its black end is an added point
+over $`0` and its white end an added point over $`1`. This file shows that, read in the holomorphic
+chart at a black point, turning counterclockwise by one step advances each edge there by
+{forward_lean}`σ0`, and likewise at a white point by {forward_lean}`σ1`.
 
-Precisely, let `P` be the added point over `0` of a component of local degree `e`. In the filling
-chart of that component, under which `p` becomes `w ↦ w ^ e` in the coordinate `z ↦ 2 * z`, the
-preimage of `(0, 1)` consists of the `e` radial segments of arguments `2πj/e`. Rotation
-counterclockwise by `2π/e`, that is multiplication by `exp (2πi/e)`, carries the part of the edge of
-the sheet `k` near `P` onto the part of the edge of the sheet `σ0 k`
-(`TauCeti.FilledCover.incl_chart_overZero_mem_edge_iff`). The same holds over `1`, in the coordinate
-`z ↦ 2 * (1 - z)`, with `σ1` (`TauCeti.FilledCover.incl_chart_overOne_mem_edge_iff`). These filling
-charts are the holomorphic charts of the filled cover at its added points
-(`TauCeti.FilledCover.chartedSpace`), so the statements also read in the complex structure of the
-filled cover (`TauCeti.FilledCover.chartAt_center_overZero_symm_mul_mem_edge_iff` and
-`TauCeti.FilledCover.chartAt_center_overOne_symm_mul_mem_edge_iff`).
+Precisely, let $`P` be the added point over $`0` of a component of local degree $`e`. In the filling
+chart of that component, under which $`p` becomes $`w \mapsto w^e` in the coordinate
+$`z \mapsto 2 \cdot z`, the preimage of $`(0, 1)` consists of the $`e` radial segments of arguments
+$`2\pi j/e`. Rotation counterclockwise by $`2\pi/e`, that is multiplication by $`\exp(2\pi i/e)`,
+carries the part of the edge of the sheet $`k` near $`P` onto the part of the edge of the sheet
+$`\sigma_0(k)` ({forward}`TauCeti.FilledCover.incl_chart_overZero_mem_edge_iff`). The same holds
+over $`1`, in the coordinate $`z \mapsto 2 \cdot (1 - z)`, with {forward_lean}`σ1`
+({forward}`TauCeti.FilledCover.incl_chart_overOne_mem_edge_iff`). These filling charts are the
+holomorphic charts of the filled cover at its added points
+({name}`TauCeti.FilledCover.chartedSpace`), so the statements also read in the complex structure of
+the filled cover ({forward}`TauCeti.FilledCover.chartAt_center_overZero_symm_mul_mem_edge_iff` and
+{forward}`TauCeti.FilledCover.chartAt_center_overOne_symm_mul_mem_edge_iff`).
 
-The reason is that the counterclockwise circle `δZero` of radius `1/4` about `0`, transported to
-`1/2` along the segment, is the peripheral loop at `0`, whose monodromy is `σ0`; in the filling
-chart its lift from a point `v` with `v ^ e = 1/2` is the arc `t ↦ exp (2πit/e) * v`, which ends at
-`exp (2πi/e) * v`. Radial motion in the chart stays over `(0, 1)`, so it does not change the edge.
+The reason is that the counterclockwise circle {name}`TauCeti.ThricePuncturedSphere.δZero` of radius
+$`1/4` about $`0`, transported to $`1/2` along the segment, is the peripheral loop at $`0`, whose
+monodromy is {forward_lean}`σ0`; in the filling chart its lift from a point $`v` with $`v^e = 1/2`
+is the arc $`t \mapsto \exp(2\pi i t/e) \cdot v`, which ends at $`\exp(2\pi i/e) \cdot v`. Radial
+motion in the chart stays over $`(0, 1)`, so it does not change the edge.
 
-No edge reaches an added point `P` over `∞`. What turns around `P` are the positive triangles, the
-components of the preimage of the upper half-plane, numbered by the sheets through the lifts of the
-vertical segment `αPlus` from `1/2` to `p₊ = 1/2 + (√35/2)·i`
-(`IsCoveringMap.finEquivConnectedComponentsUpperHalfPlane`). In the filling chart of `P`, under
-which `p` becomes `w ↦ w ^ e` in the coordinate `z ↦ 2 / z`, the upper half-plane is the lower
-half-plane of the coordinate, and its preimage consists of `e` sectors. Rotation counterclockwise
-by `2π/e` carries the positive triangle of the sheet `k` near `P` onto that of the sheet `σinf k`
-(`TauCeti.FilledCover.incl_chart_overInf_mem_upperTriangle_iff`, and
-`TauCeti.FilledCover.chartAt_center_overInf_symm_mul_mem_upperTriangle_iff` in the complex
-structure). The orientation is that of the coordinate at `∞`, in which the loop `δInf` turns
-counterclockwise; in `z` it turns clockwise, and its transport to `1/2` along `αPlus` is
-`periphInf`, whose monodromy is `σinf` rather than its inverse.
+No edge reaches an added point $`P` over $`\infty`. What turns around $`P` are the positive
+triangles, the components of the preimage of the upper half-plane, numbered by the sheets through
+the lifts of the vertical segment {name}`TauCeti.ThricePuncturedSphere.αPlus` from $`1/2` to
+$`p_+ = 1/2 + (\sqrt{35}/2)\cdot i`
+({name}`IsCoveringMap.finEquivConnectedComponentsUpperHalfPlane`). In the filling chart of $`P`,
+under which $`p` becomes $`w \mapsto w^e` in the coordinate $`z \mapsto 2 / z`, the upper half-plane
+is the lower half-plane of the coordinate, and its preimage consists of $`e` sectors. Rotation
+counterclockwise by $`2\pi/e` carries the positive triangle of the sheet $`k` near $`P` onto that of
+the sheet $`\sigma_{\mathrm{inf}}(k)`
+({forward}`TauCeti.FilledCover.incl_chart_overInf_mem_upperTriangle_iff`, and
+{forward}`TauCeti.FilledCover.chartAt_center_overInf_symm_mul_mem_upperTriangle_iff` in the complex
+structure). The orientation is that of the coordinate at $`\infty`, in which the loop
+{name}`TauCeti.ThricePuncturedSphere.δInf` turns counterclockwise; in $`z` it turns clockwise, and
+its transport to $`1/2` along {name}`TauCeti.ThricePuncturedSphere.αPlus` is
+{name}`TauCeti.ThricePuncturedSphere.periphInf`, whose monodromy is
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf` rather than its inverse.
 
 ## Main results
 
-* `TauCeti.FilledCover.incl_chart_overZero_mem_edge_iff`,
-  `TauCeti.FilledCover.incl_chart_overOne_mem_edge_iff`: in the filling chart of a component over
-  `0`, respectively `1`, of local degree `e`, multiplication by `exp (2πi/e)` carries the edge of
-  the sheet `k` to the edge of the sheet `σ0 k`, respectively `σ1 k`.
-* `TauCeti.FilledCover.chartAt_center_overZero_symm_mul_mem_edge_iff`,
-  `TauCeti.FilledCover.chartAt_center_overOne_symm_mul_mem_edge_iff`: the same statements in the
-  holomorphic chart of the filled cover at the added point.
-* `TauCeti.FilledCover.incl_chart_overInf_mem_upperTriangle_iff`,
-  `TauCeti.FilledCover.chartAt_center_overInf_symm_mul_mem_upperTriangle_iff`: in the filling
-  chart, respectively the holomorphic chart, at an added point over `∞` of local degree `e`,
-  multiplication by `exp (2πi/e)` carries the positive triangle of the sheet `k` to that of the
-  sheet `σinf k`.
+* {forward}`TauCeti.FilledCover.incl_chart_overZero_mem_edge_iff`,
+  {forward}`TauCeti.FilledCover.incl_chart_overOne_mem_edge_iff`: in the filling chart of a
+  component over $`0`, respectively $`1`, of local degree $`e`, multiplication by $`\exp(2\pi i/e)`
+  carries the edge of the sheet $`k` to the edge of the sheet $`\sigma_0(k)`, respectively
+  $`\sigma_1(k)`.
+* {forward}`TauCeti.FilledCover.chartAt_center_overZero_symm_mul_mem_edge_iff`,
+  {forward}`TauCeti.FilledCover.chartAt_center_overOne_symm_mul_mem_edge_iff`: the same statements
+  in the holomorphic chart of the filled cover at the added point.
+* {forward}`TauCeti.FilledCover.incl_chart_overInf_mem_upperTriangle_iff`,
+  {forward}`TauCeti.FilledCover.chartAt_center_overInf_symm_mul_mem_upperTriangle_iff`: in the
+  filling chart, respectively the holomorphic chart, at an added point over $`\infty` of local
+  degree $`e`, multiplication by $`\exp(2\pi i/e)` carries the positive triangle of the sheet $`k`
+  to that of the sheet $`\sigma_{\mathrm{inf}}(k)`.
 
 ## References
 
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
-  Chapter 4 (the dessin of a Belyi function, the monodromy permutations around `0` and `1` as
-  the rotations of its edges around the black and white vertices, and the triangulation by the
-  preimages of the two half-planes, whose positive triangles turn by `σinf` around the faces).
-* G. A. Jones and J. Wolfart, *Dessins d'Enfants on Riemann Surfaces*, Springer Monographs in
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  London Mathematical Society Student Texts 79, Cambridge University Press, 2012, Chapter 4 (the
+  dessin of a Belyi function, the monodromy permutations around $`0` and $`1` as the rotations of
+  its edges around the black and white vertices, and the triangulation by the preimages of the two
+  half-planes, whose positive triangles turn by
+  {name (full := TauCeti.PermutationTriple.σinf)}`σinf` around the faces).
+* G. A. Jones and J. Wolfart, _Dessins d'Enfants on Riemann Surfaces_, Springer Monographs in
   Mathematics, Springer, 2016, §2.2 (the positive and negative triangles of a dessin, and the
-  permutation `σinf` as their rotation around the face centres).
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+  permutation {name (full := TauCeti.PermutationTriple.σinf)}`σinf` as their rotation around the
+  face centres).
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer 2004, Chapter 1 (the monodromy of a cover of the sphere
   branched over three points, read off its embedded graph).
 -/
@@ -99,14 +111,14 @@ local notation "𝔻*" => Set.Elem (ball (0 : ℂ) 1 \ {0})
 
 variable {E : Type*} [TopologicalSpace E] {p : E → ThricePuncturedSphere} {n : ℕ}
 
-/-- Multiplication by a complex number of norm `1` maps the punctured unit disc to itself. -/
+/-- Multiplication by a complex number of norm $`1` maps the punctured unit disc to itself. -/
 private theorem mul_mem_puncturedDisc_of_norm_eq_one {ζ : ℂ} (hζ : ‖ζ‖ = 1) (w : 𝔻*) :
     ζ * w ∈ ball (0 : ℂ) 1 \ {0} := by
   refine ⟨mem_ball_zero_iff.2 ?_, mul_ne_zero (norm_ne_zero_iff.1 (by simp [hζ])) w.property.2⟩
   rw [norm_mul, hζ, one_mul]
   exact mem_ball_zero_iff.1 w.property.1
 
-/-- Rotation by `exp (2πi/e)` does not change `e`-th powers. -/
+/-- Rotation by $`\exp(2\pi i/e)` does not change {lean}`e`-th powers. -/
 private theorem exp_mul_pow {e : ℕ} (he : e ≠ 0) (z : ℂ) :
     (exp (2 * π * I / e) * z) ^ e = z ^ e := by
   rw [mul_pow, (isPrimitiveRoot_exp e he).pow_eq_one, one_mul]
@@ -115,11 +127,12 @@ private theorem exp_mul_pow {e : ℕ} (he : e ≠ 0) (z : ℂ) :
 
 section Local
 
-/-! Throughout, `φ` is a chart of a component of `p ⁻¹' D_q*` in which `p` is `w ↦ w ^ e` in the
-coordinate of `D_q*`, `y` is a point of `D_q*` joined to `1/2` by a path `α`, `δ` is the loop
-`t ↦ c · exp (2πit)` in the coordinate, based at `y` of coordinate `c`, and `σ` is the monodromy of
-the transport `g` of `δ` along `α`. At `0` and `1`, the segment `(0, 1)` is the positive real axis
-in the coordinate, `c = 1/2` and `α` runs along `(0, 1)`; at `∞`, `α` is `αPlus`. -/
+/-! Throughout, $`\varphi` is a chart of a component of $`p^{-1}(D_q^*)` in which $`p` is
+$`w \mapsto w^e` in the coordinate of $`D_q^*`, $`y` is a point of $`D_q^*` joined to $`1/2` by a
+path $`\alpha`, {name}`δ` is the loop $`t \mapsto c \cdot \exp(2\pi i t)` in the coordinate, based
+at $`y` of coordinate $`c`, and $`\sigma` is the monodromy of the transport $`g` of {name}`δ` along
+$`\alpha`. At $`0` and $`1`, the segment $`(0, 1)` is the positive real axis in the coordinate,
+$`c = 1/2` and $`\alpha` runs along $`(0, 1)`; at $`\infty`, $`\alpha` is {name}`αPlus`. -/
 
 variable (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n) {q : Puncture} {φ : 𝔻* → E}
   {e : ℕ} {y : q.neighborhood} {α : Path basePt (y : ThricePuncturedSphere)} {δ : Path y y}
@@ -138,9 +151,9 @@ variable (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n) {q : Puncture
       (FundamentalGroup.fromPath (.mk δ))) = g)
 
 include hσ hg in
-/-- If `σ` is the monodromy of the transport along `α` of the loop `δ` at `y`, then the lift of `δ`
-from the endpoint of the lift of `α` from the sheet `m` ends at the endpoint of the lift of `α` from
-the sheet `σ m`. -/
+/-- If {lean}`σ` is the monodromy of the transport along {lean}`α` of the loop {name}`δ` at
+{lean}`y`, then the lift of {name}`δ` from the endpoint of the lift of {lean}`α` from the sheet
+{lean}`m` ends at the endpoint of the lift of {lean}`α` from the sheet {lean}`σ m`. -/
 private theorem monodromy_δ_monodromy_α (m : Fin n) :
     hp.monodromy (.mk (δ.map continuous_subtypeVal)) (hp.monodromy (.mk α) (ν.symm m)) =
       hp.monodromy (.mk α) (ν.symm (σ m)) := by
@@ -153,8 +166,8 @@ private theorem monodromy_δ_monodromy_α (m : Fin n) :
   simpa only [permCongr_apply, symm_apply_apply, IsCoveringMap.coe_monodromyPerm] using h.symm
 
 include hp hφq in
-/-- A point of the chart whose `e`-th power is the coordinate of `y` lies over `y`, so it is the
-endpoint of the lift of `α` from some sheet. -/
+/-- A point of the chart whose {lean}`e`-th power is the coordinate of {lean}`y` lies over
+{lean}`y`, so it is the endpoint of the lift of {lean}`α` from some sheet. -/
 private theorem exists_eq_monodromy_α {v : 𝔻*} (hv : (v : ℂ) ^ e = q.coord y) :
     ∃ m, φ v = hp.monodromy (.mk α) (ν.symm m) := by
   obtain ⟨hv', h⟩ := hφq v
@@ -164,10 +177,10 @@ private theorem exists_eq_monodromy_α {v : 𝔻*} (hv : (v : ℂ) ^ e = q.coord
   rw [symm_apply_apply, ← coveringFiberEquiv_apply, apply_symm_apply]
 
 include hp hφ he hφq hδ in
-/-- **The monodromy of the local loop is a rotation.** In a chart in which `p` is `w ↦ w ^ e` in
-the coordinate of `D_q*`, and in which the loop `δ` turns once counterclockwise around `0` from the
-coordinate `c` of `y`, the lift of `δ` from a point `v` with `v ^ e = c` ends at
-`exp (2πi/e) * v`. -/
+/-- *The monodromy of the local loop is a rotation.* In a chart in which {lean}`p` is
+$`w \mapsto w^e` in the coordinate of $`D_q^*`, and in which the loop {name}`δ` turns once
+counterclockwise around $`0` from the coordinate $`c` of {lean}`y`, the lift of {name}`δ` from a
+point {lean}`v` with $`v^e = c` ends at $`\exp(2\pi i/e) \cdot v`. -/
 private theorem monodromy_δ_eq {v v' : 𝔻*}
     (hv : (v : ℂ) ^ e = q.coord y) (hv' : (v' : ℂ) = exp (2 * π * I / e) * v)
     {x : p ⁻¹' {(y : ThricePuncturedSphere)}} (hx : φ v = x) :
@@ -189,11 +202,12 @@ private theorem monodromy_δ_eq {v v' : 𝔻*}
   exact congrArg φ (Subtype.ext (by simp [hv']))
 
 include hφ he hφq hseg hy hα hδ hσ hg in
-/-- **Rotation carries the edge of `k` to the edge of `σ k`.** In a chart in which `p` is
-`w ↦ w ^ e` in the coordinate of `D_q*`, where `(0, 1)` is the positive real axis, the loop `δ` is
-the counterclockwise circle of radius `1/2` based at `1/2`, the path `α` runs along `(0, 1)`, and
-`σ` is the monodromy of the transport `g` of `δ` along `α`, multiplication by `exp (2πi/e)`
-carries a point of the edge of the sheet `k` to a point of the edge of the sheet `σ k`. -/
+/-- *Rotation carries the edge of {lean}`k` to the edge of {lean}`σ k`.* In a chart in which
+{lean}`p` is $`w \mapsto w^e` in the coordinate of $`D_q^*`, where $`(0, 1)` is the positive real
+axis, the loop {name}`δ` is the counterclockwise circle of radius $`1/2` based at $`1/2`, the path
+{lean}`α` runs along $`(0, 1)`, and {lean}`σ` is the monodromy of the transport {lean}`g` of
+{name}`δ` along {lean}`α`, multiplication by $`\exp(2\pi i/e)` carries a point of the edge of the
+sheet {lean}`k` to a point of the edge of the sheet {lean}`σ k`. -/
 private theorem exists_mk_eq_σ
     {w w' : 𝔻*} (hw' : (w' : ℂ) = exp (2 * π * I / e) * w) (hw : p (φ w) ∈ unitSegment)
     {k : Fin n}
@@ -247,9 +261,9 @@ private theorem exists_mk_eq_σ
   exact ⟨hw'seg, by rw [← hv'w', hlabel hv' hv'seg]⟩
 
 include hφ he hφq hseg hy hα hδ hσ hg in
-/-- **Rotation matches the edge of `k` with the edge of `σ k`.** Multiplication by `exp (2πi/e)` in
-the chart carries the points of the edge of the sheet `k` exactly to the points of the edge of the
-sheet `σ k`. -/
+/-- *Rotation matches the edge of {lean}`k` with the edge of {lean}`σ k`.* Multiplication by
+$`\exp(2\pi i/e)` in the chart carries the points of the edge of the sheet {lean}`k` exactly to the
+points of the edge of the sheet {lean}`σ k`. -/
 private theorem exists_mk_eq_σ_iff {w w' : 𝔻*} (hw' : (w' : ℂ) = exp (2 * π * I / e) * w)
     (k : Fin n) :
     (∃ hw'' : p (φ w') ∈ unitSegment,
@@ -274,9 +288,10 @@ private theorem exists_mk_eq_σ_iff {w w' : 𝔻*} (hw' : (w' : ℂ) = exp (2 * 
 
 end Local
 
-/-! ### The data at `0` and `1` -/
+/-! ### The data at $`0` and $`1` -/
 
-/-- The filling chart of an added point over `q` is a power map in the coordinate of `D_q*`. -/
+/-- The filling chart of an added point over {lean}`q` is a power map in the coordinate of $`D_q^*`.
+-/
 private theorem exists_coe_coord_chart_eq_pow_of_eq (hp : IsCoveringMap p)
     {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀})) {i : FilledPoint p} {q : Puncture}
     (hq : (sigmaEquiv p i).1 = q) (w : 𝔻*) :
@@ -287,10 +302,11 @@ private theorem exists_coe_coord_chart_eq_pow_of_eq (hp : IsCoveringMap p)
 
 /-! ### Rotations at the black and white points -/
 
-/-- If multiplication by `ζ`, of norm `1`, in the filling chart of `i` carries the points of `E` in
-`s` exactly to the points of `E` in `s'`, and neither set contains the added point of `i`, then
-multiplication by `ζ` in the holomorphic chart of the filled cover at that point also carries the
-points of `s` exactly to the points of `s'`. -/
+/-- If multiplication by {lean}`ζ`, of norm $`1`, in the filling chart of {lean}`i` carries the
+points of {lean}`E` in {lean}`s` exactly to the points of {lean}`E` in {lean}`s'`, and neither set
+contains the added point of {lean}`i`, then multiplication by {lean}`ζ` in the holomorphic chart of
+the filled cover at that point also carries the points of {lean}`s` exactly to the points of
+{lean}`s'`. -/
 private theorem chartAt_center_symm_mul_mem_iff_of (hp : IsCoveringMap p)
     {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀})) (i : FilledPoint p)
     {s s' : Set (FilledCover p)} (hs : PunctureFilling.center (chart p) i ∉ s)
@@ -324,11 +340,11 @@ private theorem chartAt_center_symm_mul_mem_iff_of (hp : IsCoveringMap p)
     PunctureFilling.disc_inclusion]
   exact hrot rfl
 
-/-- **The edges at a black point rotate by `σ0`.** Let `P` be the added point over `0` of a
-component `b` of `p ⁻¹' D₀*`, of local degree `e`. In the filling chart of `b`, multiplication by
-`exp (2πi/e)` carries the points of the edge of the sheet `k` exactly to the points of the edge of
-the sheet `σ0 k`: turning counterclockwise by `2π/e` around `P` advances each edge at `P` by
-`σ0`. -/
+/-- *The edges at a black point rotate by {forward_lean}`σ0`.* Let $`P` be the added point over $`0`
+of a component {lean}`b` of $`p^{-1}(D_0^*)`, of local degree $`e`. In the filling chart of
+{lean}`b`, multiplication by $`\exp(2\pi i/e)` carries the points of the edge of the sheet {lean}`k`
+exactly to the points of the edge of the sheet $`\sigma_0(k)`: turning counterclockwise by $`2\pi/e`
+around $`P` advances each edge at $`P` by {forward_lean}`σ0`. -/
 theorem incl_chart_overZero_mem_edge_iff (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodZero)) (k : Fin n) {w w' : 𝔻*}
     (hw' : (w' : ℂ) = exp (2 * π * I / degree p (overZero p b)) * w) :
@@ -353,11 +369,11 @@ theorem incl_chart_overZero_mem_edge_iff (hp : IsCoveringMap p) (ν : p ⁻¹' {
       linear_combination 2 * h - exp (2 * π * I * t) * hy)
     (hp.monodromyTriple_σ0 ν) transport_δZero_eq_periph0 hw' k
 
-/-- **The edges at a white point rotate by `σ1`.** Let `P` be the added point over `1` of a
-component `b` of `p ⁻¹' D₁*`, of local degree `e`. In the filling chart of `b`, multiplication by
-`exp (2πi/e)` carries the points of the edge of the sheet `k` exactly to the points of the edge of
-the sheet `σ1 k`: turning counterclockwise by `2π/e` around `P` advances each edge at `P` by
-`σ1`. -/
+/-- *The edges at a white point rotate by {forward_lean}`σ1`.* Let $`P` be the added point over $`1`
+of a component {lean}`b` of $`p^{-1}(D_1^*)`, of local degree $`e`. In the filling chart of
+{lean}`b`, multiplication by $`\exp(2\pi i/e)` carries the points of the edge of the sheet {lean}`k`
+exactly to the points of the edge of the sheet $`\sigma_1(k)`: turning counterclockwise by $`2\pi/e`
+around $`P` advances each edge at $`P` by {forward_lean}`σ1`. -/
 theorem incl_chart_overOne_mem_edge_iff (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodOne)) (k : Fin n) {w w' : 𝔻*}
     (hw' : (w' : ℂ) = exp (2 * π * I / degree p (overOne p b)) * w) :
@@ -382,10 +398,11 @@ theorem incl_chart_overOne_mem_edge_iff (hp : IsCoveringMap p) (ν : p ⁻¹' {b
       linear_combination -2 * h - exp (2 * π * I * t) * hy)
     (hp.monodromyTriple_σ1 ν) transport_δOne_eq_periph1 hw' k
 
-/-- **The edges at a black point rotate by `σ0`, in the complex structure.** Let `P` be the added
-point over `0` of a component `b` of `p ⁻¹' D₀*`, of local degree `e`. In the holomorphic chart of
-the filled cover at `P`, multiplication by `exp (2πi/e)` carries the points of the edge of the
-sheet `k` exactly to the points of the edge of the sheet `σ0 k`. -/
+/-- *The edges at a black point rotate by {forward_lean}`σ0`, in the complex structure.* Let $`P` be
+the added point over $`0` of a component {lean}`b` of $`p^{-1}(D_0^*)`, of local degree $`e`. In the
+holomorphic chart of the filled cover at $`P`, multiplication by $`\exp(2\pi i/e)` carries the
+points of the edge of the sheet {lean}`k` exactly to the points of the edge of the sheet
+$`\sigma_0(k)`. -/
 theorem chartAt_center_overZero_symm_mul_mem_edge_iff (hp : IsCoveringMap p)
     {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀})) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodZero)) (k : Fin n) {z : FilledCover p}
@@ -402,10 +419,11 @@ theorem chartAt_center_overZero_symm_mul_mem_edge_iff (hp : IsCoveringMap p)
     ((isPrimitiveRoot_exp _ (degree_ne_zero hp hfin _)).norm'_eq_one (degree_ne_zero hp hfin _))
     (incl_chart_overZero_mem_edge_iff hp ν b k) hz
 
-/-- **The edges at a white point rotate by `σ1`, in the complex structure.** Let `P` be the added
-point over `1` of a component `b` of `p ⁻¹' D₁*`, of local degree `e`. In the holomorphic chart of
-the filled cover at `P`, multiplication by `exp (2πi/e)` carries the points of the edge of the
-sheet `k` exactly to the points of the edge of the sheet `σ1 k`. -/
+/-- *The edges at a white point rotate by {forward_lean}`σ1`, in the complex structure.* Let $`P` be
+the added point over $`1` of a component {lean}`b` of $`p^{-1}(D_1^*)`, of local degree $`e`. In the
+holomorphic chart of the filled cover at $`P`, multiplication by $`\exp(2\pi i/e)` carries the
+points of the edge of the sheet {lean}`k` exactly to the points of the edge of the sheet
+$`\sigma_1(k)`. -/
 theorem chartAt_center_overOne_symm_mul_mem_edge_iff (hp : IsCoveringMap p)
     {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀})) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodOne)) (k : Fin n) {z : FilledCover p}
@@ -422,11 +440,12 @@ theorem chartAt_center_overOne_symm_mul_mem_edge_iff (hp : IsCoveringMap p)
     ((isPrimitiveRoot_exp _ (degree_ne_zero hp hfin _)).norm'_eq_one (degree_ne_zero hp hfin _))
     (incl_chart_overOne_mem_edge_iff hp ν b k) hz
 
-/-! ### Rotations at the points over `∞` -/
+/-! ### Rotations at the points over $`\infty` -/
 
-/-- **A sector over the lower half-plane joins `w` to an `e`-th root.** If `w ∈ 𝔻*` has its `e`-th
-power in the lower half-plane, and `c` is a point of the lower half-plane in the unit disc, then `w`
-is joined to an `e`-th root of `c` by a path of `𝔻*` along which the `e`-th power stays in the lower
+/-- *A sector over the lower half-plane joins {lean}`w` to an {lean}`e`-th root.* If
+$`w \in \mathbb{D}^*` has its {lean}`e`-th power in the lower half-plane, and {lean}`c` is a point
+of the lower half-plane in the unit disc, then {lean}`w` is joined to an {lean}`e`-th root of
+{lean}`c` by a path of $`\mathbb{D}^*` along which the {lean}`e`-th power stays in the lower
 half-plane. -/
 private theorem exists_path_pow_im_neg {e : ℕ} (he : e ≠ 0) (w : 𝔻*) (hw : ((w : ℂ) ^ e).im < 0)
     {c : ℂ} (hc : c.im < 0) (hc1 : ‖c‖ < 1) :
@@ -464,9 +483,10 @@ private theorem exists_path_pow_im_neg {e : ℕ} (he : e ≠ 0) (w : 𝔻*) (hw 
     ⟨⟨fun t ↦ ⟨u t, hu_mem t⟩, hu_cont.subtype_mk _⟩, Subtype.ext hu0, rfl⟩, fun t ↦ ?_⟩
   simpa [hu_pow] using hs_im t
 
-/-- Along a continuous map `φ : 𝔻* → E` sending the points whose `e`-th power lies in the lower
-half-plane over the upper half-plane, a path along which the `e`-th power stays in the lower
-half-plane joins points of one component of the preimage of the upper half-plane. -/
+/-- Along a continuous map $`\varphi : \mathbb{D}^* \to E` sending the points whose {lean}`e`-th
+power lies in the lower half-plane over the upper half-plane, a path along which the {lean}`e`-th
+power stays in the lower half-plane joins points of one component of the preimage of the upper
+half-plane. -/
 private theorem mk_eq_mk_of_path {φ : 𝔻* → E} (hφ : Continuous φ) {e : ℕ}
     (hφH : ∀ u : 𝔻*, ((u : ℂ) ^ e).im < 0 → p (φ u) ∈ upperHalfPlane) {u₀ u₁ : 𝔻*}
     (γ : Path u₀ u₁) (hγ : ∀ t, (((γ t : 𝔻*) : ℂ) ^ e).im < 0)
@@ -478,8 +498,8 @@ private theorem mk_eq_mk_of_path {φ : 𝔻* → E} (hφ : Continuous φ) {e : �
     ((joinedIn_iff_joined (F := p ⁻¹' upperHalfPlane) h₁ h₀).1
       ⟨(γ.map hφ).symm, fun t ↦ hφH _ (hγ _)⟩)
 
-/-- The filling chart of an added point over `∞` goes over the upper half-plane exactly where its
-power is in the lower half-plane. -/
+/-- The filling chart of an added point over $`\infty` goes over the upper half-plane exactly where
+its power is in the lower half-plane. -/
 private theorem chart_overInf_mem_upperHalfPlane_iff (hp : IsCoveringMap p)
     {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀}))
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodInf)) (u : 𝔻*) :
@@ -489,9 +509,10 @@ private theorem chart_overInf_mem_upperHalfPlane_iff (hp : IsCoveringMap p)
     (congrArg Sigma.fst (sigmaEquiv_overInf (p := p) b)) u
   rw [mem_upperHalfPlane_iff_coord_inf _ hu, h]
 
-/-- **Rotation carries the positive triangle of `k` to that of `σinf k`.** In the filling chart of
-a component over `∞` of local degree `e`, multiplication by `exp (2πi/e)` carries a point of the
-positive triangle of the sheet `k` to a point of the positive triangle of the sheet `σinf k`. -/
+/-- *Rotation carries the positive triangle of {lean}`k` to that of $`\sigma_{\mathrm{inf}}(k)`.* In
+the filling chart of a component over $`\infty` of local degree $`e`, multiplication by
+$`\exp(2\pi i/e)` carries a point of the positive triangle of the sheet {lean}`k` to a point of the
+positive triangle of the sheet $`\sigma_{\mathrm{inf}}(k)`. -/
 private theorem exists_mk_eq_σinf (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodInf)) {w w' : 𝔻*}
     (hw' : (w' : ℂ) = exp (2 * π * I / degree p (overInf p b)) * w)
@@ -546,12 +567,14 @@ private theorem exists_mk_eq_σinf (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt
   exact mk_eq_mk_of_path hφ (fun u ↦ (hφH u).2) (γ.map rot.continuous)
     (fun t ↦ by simpa [hrot] using hγ t) hw'H _
 
-/-- **The positive triangles at a point over `∞` rotate by `σinf`.** Let `P` be the added point over
-`∞` of a component `b` of `p ⁻¹' D∞*`, of local degree `e`. In the filling chart of `b`, in which
-`p` is `w ↦ w ^ e` in the coordinate `z ↦ 2 / z`, multiplication by `exp (2πi/e)` carries the points
-of the positive triangle of the sheet `k` exactly to the points of the positive triangle of the
-sheet `σinf k`: turning counterclockwise by `2π/e` around `P`, read in the coordinate at `∞`,
-advances each positive triangle at `P` by `σinf`. -/
+/-- *The positive triangles at a point over $`\infty` rotate by
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf`.* Let $`P` be the added point over $`\infty`
+of a component {lean}`b` of $`p^{-1}(D_\infty^*)`, of local degree $`e`. In the filling chart of
+{lean}`b`, in which {lean}`p` is $`w \mapsto w^e` in the coordinate $`z \mapsto 2 / z`,
+multiplication by $`\exp(2\pi i/e)` carries the points of the positive triangle of the sheet
+{lean}`k` exactly to the points of the positive triangle of the sheet $`\sigma_{\mathrm{inf}}(k)`:
+turning counterclockwise by $`2\pi/e` around $`P`, read in the coordinate at $`\infty`, advances
+each positive triangle at $`P` by {name (full := TauCeti.PermutationTriple.σinf)}`σinf`. -/
 theorem incl_chart_overInf_mem_upperTriangle_iff (hp : IsCoveringMap p)
     (ν : p ⁻¹' {basePt} ≃ Fin n) (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodInf))
     (k : Fin n) {w w' : 𝔻*} (hw' : (w' : ℂ) = exp (2 * π * I / degree p (overInf p b)) * w) :
@@ -575,11 +598,12 @@ theorem incl_chart_overInf_mem_upperTriangle_iff (hp : IsCoveringMap p)
     ((hp.finEquivConnectedComponentsUpperHalfPlane ν).injective (hσm.symm.trans hk))
   exact ⟨hw, hmk ▸ (Equiv.apply_symm_apply _ _).symm⟩
 
-/-- **The positive triangles at a point over `∞` rotate by `σinf`, in the complex structure.** Let
-`P` be the added point over `∞` of a component `b` of `p ⁻¹' D∞*`, of local degree `e`. In the
-holomorphic chart of the filled cover at `P`, multiplication by `exp (2πi/e)` carries the points of
-the positive triangle of the sheet `k` exactly to the points of the positive triangle of the sheet
-`σinf k`. -/
+/-- *The positive triangles at a point over $`\infty` rotate by
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf`, in the complex structure.* Let $`P` be the
+added point over $`\infty` of a component {lean}`b` of $`p^{-1}(D_\infty^*)`, of local degree $`e`.
+In the holomorphic chart of the filled cover at $`P`, multiplication by $`\exp(2\pi i/e)` carries
+the points of the positive triangle of the sheet {lean}`k` exactly to the points of the positive
+triangle of the sheet $`\sigma_{\mathrm{inf}}(k)`. -/
 theorem chartAt_center_overInf_symm_mul_mem_upperTriangle_iff (hp : IsCoveringMap p)
     {z₀ : ThricePuncturedSphere} (hfin : Finite (p ⁻¹' {z₀})) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodInf)) (k : Fin n) {z : FilledCover p}

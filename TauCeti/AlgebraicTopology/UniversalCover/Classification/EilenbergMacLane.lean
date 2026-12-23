@@ -8,46 +8,51 @@ module
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Covering
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.RecoveredSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aspherical spaces through the universal cover and its subgroup quotients
 
-Under the standing hypotheses of this development — `X` path-connected, locally
-path-connected and semilocally simply connected — every homotopy group of `X` in a dimension
-at least two is a homotopy group of the universal cover. Asphericity of `X` is therefore a
-property of the universal cover alone: `X` is aspherical exactly when the higher homotopy
-groups of `UniversalCover x₀` vanish. Since the universal cover is simply connected, that
+Under the standing hypotheses of this development — $`X` path-connected, locally path-connected and
+semilocally simply connected — every homotopy group of $`X` in a dimension at least two is a
+homotopy group of the universal cover. Asphericity of $`X` is therefore a property of the universal
+cover alone: $`X` is aspherical exactly when the higher homotopy groups of
+$`\operatorname{UniversalCover}(x_0)` vanish. Since the universal cover is simply connected, that
 condition says precisely that it is weakly contractible.
 
 This turns the Galois correspondence of covering spaces into a statement about Eilenberg--Mac Lane
-spaces. Every subgroup `H ≤ π₁(X, x₀)` is realised by the connected cover `UniversalCover x₀ / H`,
-whose fundamental group is `Hᵐᵒᵖ`, hence isomorphic to `H`; when `X` is a `K(G, 1)` that cover is
-aspherical too, so it is a `K(H, 1)`. In particular every subgroup of the fundamental group of a
-`K(G, 1)` is isomorphic to the fundamental group of a `K(H, 1)` realised as a covering space of `X`.
+spaces. Every subgroup $`H \le \pi_1(X, x_0)` is realised by the connected cover
+$`\operatorname{UniversalCover}(x_0) / H`, whose fundamental group is $`H^{mop}`, hence isomorphic
+to $`H`; when $`X` is a $`K(G, 1)` that cover is aspherical too, so it is a $`K(H, 1)`. In
+particular every subgroup of the fundamental group of a $`K(G, 1)` is isomorphic to the fundamental
+group of a $`K(H, 1)` realised as a covering space of $`X`.
 
 The general covering-space input is
-`IsCoveringMap.isAspherical_totalSpace`; the only work here is to supply the
+{name}`IsCoveringMap.isAspherical_totalSpace`; the only work here is to supply the
 universal cover and the covers attached to subgroups as instances of it, with their
 distinguished basepoints.
 
 ## Main declarations
 
-* `TauCeti.UniversalCover.isAspherical_iff`: **a space is aspherical exactly when the higher
-  homotopy groups of its universal cover vanish**.
-* `TauCeti.UniversalCover.isEilenbergMacLaneSpaceOne`: the resulting `K(G, 1)` recognition
+* {forward}`TauCeti.UniversalCover.isAspherical_iff`: *a space is aspherical exactly when the higher
+  homotopy groups of its universal cover vanish*.
+* {forward}`TauCeti.UniversalCover.isEilenbergMacLaneSpaceOne`: the resulting $`K(G, 1)` recognition
   principle.
-* `TauCeti.UniversalCover.isAspherical_subgroupQuotient` and
-  `TauCeti.UniversalCover.isEilenbergMacLaneSpaceOne_subgroupQuotient`: **the cover attached
-  to `H ≤ π₁(X, x₀)` over a `K(G, 1)` is a `K(H, 1)`**.
+* {forward}`TauCeti.UniversalCover.isAspherical_subgroupQuotient` and
+  {forward}`TauCeti.UniversalCover.isEilenbergMacLaneSpaceOne_subgroupQuotient`: *the cover attached
+  to $`H \le \pi_1(X, x_0)` over a $`K(G, 1)` is a $`K(H, 1)`*.
 
 ## References
 
 The cover attached to a subgroup and its fundamental group come from
-`TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence` and
-`…Classification.RecoveredSubgroup`, which adapt Kim Morrison's universal-cover construction
-in [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292) and use
-Junyan Xu's quotient-covering API in `Mathlib/Topology/Homotopy/Lifting.lean`. Compare
-Section 1.B of [hatcher02]; no external formalization is copied or adapted here.
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.Existence` and
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.RecoveredSubgroup`, which adapt Kim
+Morrison's universal-cover construction in
+[mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292) and use Junyan Xu's
+quotient-covering API in {module}`Mathlib.Topology.Homotopy.Lifting`. Compare Section 1.B of
+\[hatcher02\]; no external formalization is copied or adapted here.
 -/
 
 public section
@@ -59,8 +64,8 @@ namespace TauCeti.UniversalCover
 variable {X : Type*} [TopologicalSpace X] [LocallyPathConnectedSpace X] [PathConnectedSpace X]
   [SemilocallySimplyConnectedSpace X] (x₀ : X)
 
-/-- **A space is aspherical exactly when the higher homotopy groups of its universal cover
-vanish.**
+/-- *A space is aspherical exactly when the higher homotopy groups of its universal cover
+vanish.*
 
 Together with simple connectedness of the universal cover, the right-hand side says that the
 universal cover is weakly contractible. -/
@@ -74,8 +79,8 @@ theorem isAspherical_iff :
       (isCoveringMap x₀).isAspherical_of_subsingleton_homotopyGroup proj_surjective
         (proj_basepointLift x₀) h⟩
 
-/-- **A space whose universal cover has vanishing higher homotopy groups is a `K(G, 1)`**, for
-any group `G` isomorphic to its fundamental group. -/
+/-- *A space whose universal cover has vanishing higher homotopy groups is a $`K(G, 1)`*, for
+any group {lean}`G` isomorphic to its fundamental group. -/
 theorem isEilenbergMacLaneSpaceOne {G : Type*} [Group G] (e : FundamentalGroup X x₀ ≃* G)
     (h : ∀ n : ℕ,
       Subsingleton (π_ (n + 2) (UniversalCover x₀) (basepointLift x₀ : UniversalCover x₀))) :
@@ -93,12 +98,12 @@ theorem isAspherical_subgroupQuotient (h : IsAspherical X x₀) :
     (subgroupQuotientProj_basepoint x₀ H) h
 
 omit [PathConnectedSpace X] in
-/-- **The cover attached to `H ≤ π₁(X, x₀)` over a `K(G, 1)` is a `K(H, 1)`.**
+/-- *The cover attached to $`H \le \pi_1(X, x_0)` over a $`K(G, 1)` is a $`K(H, 1)`.*
 
 So every subgroup of the fundamental group of an aspherical space is isomorphic to the
-fundamental group of an aspherical covering space of it. The `ᵐᵒᵖ` recorded by
-`TauCeti.UniversalCover.SubgroupQuotient.fundamentalGroupEquiv` disappears along
-`MulEquiv.inv'`. -/
+fundamental group of an aspherical covering space of it. The $`{}^{mop}` recorded by
+{name}`TauCeti.UniversalCover.SubgroupQuotient.fundamentalGroupEquiv` disappears along
+{name}`MulEquiv.inv'`. -/
 theorem isEilenbergMacLaneSpaceOne_subgroupQuotient (h : IsAspherical X x₀) :
     IsEilenbergMacLaneSpaceOne H (SubgroupQuotient x₀ H) (SubgroupQuotient.basepoint x₀ H) :=
   IsEilenbergMacLaneSpaceOne.mk (isAspherical_subgroupQuotient x₀ H h)

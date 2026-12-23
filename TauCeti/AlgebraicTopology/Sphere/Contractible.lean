@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Category.ModuleCat.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spheres are not contractible
@@ -20,11 +23,11 @@ No inner product on the normed space is required: the reduced homology computati
 transported from a Euclidean space of the same dimension.
 Consequently no contractible space (in particular, no real normed space or Euclidean space) is
 homotopy equivalent to such a sphere
-(`TauCeti.isEmpty_homotopyEquiv_sphere_of_contractibleSpace`).
+({forward}`TauCeti.isEmpty_homotopyEquiv_sphere_of_contractibleSpace`).
 
 The sphere has nonzero reduced singular homology with integer coefficients in its
 dimension, whereas a contractible space has zero reduced homology in every degree. See Hatcher,
-*Algebraic Topology*, Section 2.1, Corollary 2.14, for the homology obstruction to
+_Algebraic Topology_, Section 2.1, Corollary 2.14, for the homology obstruction to
 contractibility of spheres.
 -/
 
@@ -61,9 +64,10 @@ theorem not_contractibleSpace_sphere {E : Type w} [NormedAddCommGroup E] [Normed
     have : Subsingleton (ULift.{w} ℤ) := ModuleCat.isZero_iff_subsingleton.mp hz
     exact zero_ne_one (Subsingleton.elim (0 : ULift.{w} ℤ) 1)
 
-/-- **No contractible space is homotopy equivalent to a sphere.** For any contractible space `X`
-and any finite-dimensional real normed space `F`, `X ≃ₕ sphere (0 : F) 1` is empty, including
-for the empty sphere when `F` is trivial and the two-point zero-sphere when `finrank ℝ F = 1`. -/
+/-- *No contractible space is homotopy equivalent to a sphere.* For any contractible space {lean}`X`
+and any finite-dimensional real normed space {lean}`F`, {lean}`X ≃ₕ sphere (0 : F) 1` is empty,
+including for the empty sphere when {lean}`F` is trivial and the two-point zero-sphere when
+{lean}`finrank ℝ F = 1`. -/
 theorem isEmpty_homotopyEquiv_sphere_of_contractibleSpace (X : Type*) [TopologicalSpace X]
     [ContractibleSpace X] (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
     [FiniteDimensional ℝ F] :

@@ -11,6 +11,9 @@ import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.ExtChartAt.Image
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric constant reduction on complex manifolds
@@ -21,9 +24,9 @@ Holomorphic pullback preserves the germ of a gauge with the same initial value.
 
 ## Main results
 
-* `Filter.Eventually.exists_mdifferentiableOn_constantReductionFamily` constructs the
+* {forward}`Filter.Eventually.exists_mdifferentiableOn_constantReductionFamily` constructs the
   holomorphic gauge on a complex manifold.
-* `Filter.Eventually.eventually_mdifferentiableAt_and_eventuallyEq_comp_of_comp_mul_mul_eq_mul`
+* {forward}`Filter.Eventually.eventually_mdifferentiableAt_and_eventuallyEq_comp_of_comp_mul_mul_eq_mul`
   gives naturality under holomorphic pullback.
 -/
 
@@ -86,15 +89,15 @@ private theorem exists_differentiableOn_constantReductionFamily_in_chart
     (by simpa [e.left_inv (mem_extChartAt_source s₀)] using hC) hq
     (by simpa [e.left_inv (mem_extChartAt_source s₀)] using hres)
 
-/-- **Analytic parameter dependence of local constant reduction (complex manifold parameter
-space).**
-If `F : ℂ × S → A` is holomorphic near `(0, s₀)` on `ℂ × S` where `S` is a complex manifold,
-`F(0, s₀)` is a unit, `‖q‖ < 1`, and the positive-degree constant-reduction operators at `F(0, s₀)`
-are bijective, then on a common product `ball 0 r ×ˢ U`, `constantReductionFamily q F` (which
-equals `1` at `z = 0` by `TauCeti.constantReductionFamily_zero`) is jointly holomorphic
-(`MDifferentiableOn` and `ContMDiffOn _ _ ω`), invertible with jointly holomorphic inverse, solves
-`H(q z, s) * F(0, s) = F(z, s) * H(z, s)`, and has each `s`-slice represented by its canonical
-recurrence power series on `eball 0 (ENNReal.ofReal r)`. -/
+/-- *Analytic parameter dependence of local constant reduction (complex manifold parameter space).*
+If $`F : \mathbb{C} \times S \to A` is holomorphic near $`(0, s_0)` on $`\mathbb{C} \times S` where
+{lean}`S` is a complex manifold, $`F(0, s_0)` is a unit, $`\|q\| < 1`, and the positive-degree
+constant-reduction operators at $`F(0, s_0)` are bijective, then on a common product
+{forward_lean}`ball 0 r ×ˢ U`, {lean}`constantReductionFamily q F` (which equals $`1` at $`z = 0` by
+{name}`TauCeti.constantReductionFamily_zero`) is jointly holomorphic ({name}`MDifferentiableOn` and
+{name}`ContMDiffOn` with smoothness $`\omega`), invertible with jointly holomorphic inverse, solves
+$`H(q(z), s) \cdot F(0, s) = F(z, s) \cdot H(z, s)`, and has each $`s`-slice represented by its
+canonical recurrence power series on {forward_lean}`eball 0 (ENNReal.ofReal r)`. -/
 theorem _root_.Filter.Eventually.exists_mdifferentiableOn_constantReductionFamily
     {F : ℂ × S → A} {s₀ : S} {q : ℂ}
     (hF : ∀ᶠ p in 𝓝 ((0 : ℂ), s₀), MDifferentiableAt (𝓘(ℂ).prod I) 𝓘(ℂ, A) F p)
@@ -153,12 +156,14 @@ theorem _root_.Filter.Eventually.exists_mdifferentiableOn_constantReductionFamil
       (extChartAt I s₀).left_inv hs.1] using hser_chart (e s) hs.2
 
 omit [FiniteDimensional ℂ E] [I.Boundaryless] [IsManifold I 1 S] in
-/-- **Naturality under holomorphic pullback.** If `φ : S' → S` is holomorphic near `s'₀`,
-`H` is holomorphic near `(0, φ s'₀)` and solves `H(q z, s) * F(0, s) = F(z, s) * H(z, s)` there,
-and `H'` is holomorphic in `z` near `(0, s'₀)` and solves the pulled-back equation with
-`H'(0, s') = H(0, φ s')` near `s'₀`, while the pulled-back slices `F(·, φ s')` are analytic at `0`
-with injective positive-degree constant-reduction operators near `s'₀`, then
-`(z, s') ↦ H (z, φ s')` is holomorphic near `(0, s'₀)` and agrees there with `H'`. -/
+/-- *Naturality under holomorphic pullback.* If $`\varphi : S' \to S` is holomorphic near
+{lean}`s'₀`, {lean}`H` is holomorphic near {lean}`(0, φ s'₀)` and solves
+$`H(q(z), s) \cdot F(0, s) = F(z, s) \cdot H(z, s)` there, and {lean}`H'` is holomorphic in $`z`
+near $`(0, s'_0)` and solves the pulled-back equation with $`H'(0, s') = H(0, \varphi s')` near
+{lean}`s'₀`, while the pulled-back slices $`F(\cdot, \varphi s')` are analytic at $`0` with
+injective positive-degree constant-reduction operators near {lean}`s'₀`, then
+{lean}`fun ((z, s') : ℂ × S') ↦ H (z, φ s')` is holomorphic near $`(0, s'_0)` and agrees there with
+{lean}`H'`. -/
 theorem
   _root_.Filter.Eventually.eventually_mdifferentiableAt_and_eventuallyEq_comp_of_comp_mul_mul_eq_mul
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']

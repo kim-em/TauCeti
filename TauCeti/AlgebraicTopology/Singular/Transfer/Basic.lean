@@ -9,48 +9,56 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.Topology.Covering.Quotient
 public import TauCeti.AlgebraicTopology.Singular.Basic
 public import TauCeti.AlgebraicTopology.TopologicalSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transfer of a finite covering on singular chains
 
-Let `p : E ⟶ B` be a covering map whose fibres are finite.  Topological simplices are simply
-connected and locally path connected, so a singular simplex `σ` of `B` lifts uniquely through `p`
-once the lift of one point is prescribed: evaluating at any point `x` of the simplex is a
-bijection from the lifts of `σ` onto the fibre of `p` over `σ x`.  In particular `σ` has finitely
-many lifts, and restricting a lift to a face is a bijection onto the lifts of that face.
+Let $`p : E \longrightarrow B` be a covering map whose fibres are finite. Topological simplices are
+simply connected and locally path connected, so a singular simplex $`\sigma` of $`B` lifts uniquely
+through $`p` once the lift of one point is prescribed: evaluating at any point $`x` of the simplex
+is a bijection from the lifts of $`\sigma` onto the fibre of $`p` over $`\sigma x`. In particular
+$`\sigma` has finitely many lifts, and restricting a lift to a face is a bijection onto the lifts of
+that face.
 
-The transfer `hp.singularTransfer hfin R : C(B; R) ⟶ C(E; R)` sends a singular simplex to the
-sum of its lifts.  Since faces of lifts are exactly the lifts of faces, this is a chain map.
-Composing with `p_*` counts the lifts: on a simplex `σ` it is multiplication by the cardinality
-of a fibre over a point of `σ`, so `p_* ∘ transfer = d • id` when every fibre has `d` points.
-A bijective self-map `f` of `E` over `B`, such as a deck transformation, permutes the lifts of
-each simplex, so `f_* ∘ transfer = transfer`. When `p` is the quotient covering of a free action of
-a finite group `G`, the lifts of `p ∘ τ` are the translates `g • τ`, so
-`transfer ∘ p_* = ∑_{g ∈ G} g_*`.
+The transfer {forward}`IsCoveringMap.singularTransfer` (applied to $`hp`, $`hfin` and $`R`), a chain
+map $`C(B; R) \longrightarrow C(E; R)`, sends a singular simplex to the sum of its lifts. Since
+faces of lifts are exactly the lifts of faces, this is a chain map. Composing with $`p_*` counts the
+lifts: on a simplex $`\sigma` it is multiplication by the cardinality of a fibre over a point of
+$`\sigma`, so $`p_* \circ \operatorname{transfer} = d \cdot \operatorname{id}` when every fibre has
+$`d` points. A bijective self-map $`f` of $`E` over $`B`, such as a deck transformation, permutes
+the lifts of each simplex, so $`f_* \circ \operatorname{transfer} = \operatorname{transfer}`. When
+$`p` is the quotient covering of a free action of a finite group $`G`, the lifts of $`p \circ \tau`
+are the translates $`g \cdot \tau`, so $`\operatorname{transfer} \circ p_* = \sum_{g \in G} g_*`.
 
 The variable-degree and constant-degree transfer formulas on chains and homology are in
-`TauCeti.AlgebraicTopology.Singular.Transfer.Degree`.
+{module -checked}`TauCeti.AlgebraicTopology.Singular.Transfer.Degree`.
 
 ## Main declarations
 
-* `IsCoveringMap.bijOn_simplexMap_apply`: evaluation at a point of the simplex identifies the
-  lifts of a singular simplex with a fibre of `p`.
-* `IsCoveringMap.bijOn_toSSet_obj_map`: restricting lifts along a simplicial operator is a
+* {forward}`IsCoveringMap.bijOn_simplexMap_apply`: evaluation at a point of the simplex identifies
+  the lifts of a singular simplex with a fibre of $`p`.
+* {forward}`IsCoveringMap.bijOn_toSSet_obj_map`: restricting lifts along a simplicial operator is a
   bijection onto the lifts of the restricted simplex.
-* `IsCoveringMap.bijOn_toSSet_map_app_of_comp_eq`: a bijective self-map of `E` over `B` permutes
-  the lifts of each singular simplex.
-* `IsCoveringMap.singularTransfer`: the transfer chain map `C(B; R) ⟶ C(E; R)`, with
-  `IsCoveringMap.ιChainComplex_singularTransfer_f` its value on a singular simplex.
-* `IsCoveringMap.singularTransfer_comp_chainComplexMap_of_comp_eq`: `f_* ∘ transfer = transfer`
-  on singular chains for a bijective self-map `f` of `E` over `B`, and
-  `IsCoveringMap.homologyMap_singularTransfer_comp_homologyMap_of_comp_eq` the same on singular
-  homology.
-* `IsQuotientCoveringMap.chainComplexMap_comp_singularTransfer`: for the quotient covering of a
-  finite group `G`, `transfer ∘ p_* = ∑_{g ∈ G} g_*` on singular chains.
+* {forward}`IsCoveringMap.bijOn_toSSet_map_app_of_comp_eq`: a bijective self-map of $`E` over $`B`
+  permutes the lifts of each singular simplex.
+* {forward}`IsCoveringMap.singularTransfer`: the transfer chain map
+  $`C(B; R) \longrightarrow C(E; R)`, with {forward}`IsCoveringMap.ιChainComplex_singularTransfer_f`
+  its value on a singular simplex.
+* {forward}`IsCoveringMap.singularTransfer_comp_chainComplexMap_of_comp_eq`:
+  $`f_* \circ \operatorname{transfer} = \operatorname{transfer}` on singular chains for a bijective
+  self-map $`f` of $`E` over $`B`, and
+  {forward}`IsCoveringMap.homologyMap_singularTransfer_comp_homologyMap_of_comp_eq` the same on
+  singular homology.
+* {forward}`IsQuotientCoveringMap.chainComplexMap_comp_singularTransfer`: for the quotient covering
+  of a finite group $`G`, $`\operatorname{transfer} \circ p_* = \sum_{g \in G} g_*` on singular
+  chains.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.G, for the transfer of a finite covering.
 -/
 
@@ -71,8 +79,9 @@ section Lifts
 variable (hp : IsCoveringMap p)
 include hp
 
-/-- Evaluation at a point `x` of the topological simplex is a bijection from the lifts of a
-singular simplex `σ` of `B` through the covering map `p` onto the fibre of `p` over `σ x`. -/
+/-- Evaluation at a point {lean}`x` of the topological simplex is a bijection from the lifts of a
+singular simplex {lean}`σ` of {lean}`B` through the covering map {lean}`p` onto the fibre of
+{lean}`p` over $`\sigma x`. -/
 theorem bijOn_simplexMap_apply {n : SimplexCategoryᵒᵖ} (σ : (TopCat.toSSet.obj B).obj n)
     (x : SimplexCategory.toTop.{w}.obj n.unop) :
     Set.BijOn (fun τ ↦ simplexMap τ x) ((TopCat.toSSet.map p).app n ⁻¹' {σ})
@@ -103,8 +112,8 @@ theorem finite_preimage_singleton_toSSet_map_app (hfin : ∀ b, Finite ↥(p ⁻
   have := hfin (simplexMap σ x)
   exact Set.Finite.of_finite_image (by rw [h.image_eq]; exact Set.toFinite _) h.injOn
 
-/-- A simplicial operator `α` restricts the lifts of a singular simplex `σ` bijectively onto
-the lifts of the restricted simplex `α^* σ`. -/
+/-- A simplicial operator {lean}`α` restricts the lifts of a singular simplex {lean}`σ` bijectively
+onto the lifts of the restricted simplex $`\alpha^* \sigma`. -/
 theorem bijOn_toSSet_obj_map {m n : SimplexCategoryᵒᵖ} (α : m ⟶ n)
     (σ : (TopCat.toSSet.obj B).obj m) :
     Set.BijOn ((TopCat.toSSet.obj E).map α) ((TopCat.toSSet.map p).app m ⁻¹' {σ})
@@ -128,8 +137,8 @@ theorem bijOn_toSSet_obj_map {m n : SimplexCategoryᵒᵖ} (α : m ⟶ n)
     refine ⟨τ, hτ, hx.injOn (maps hτ) hτ' ?_⟩
     simpa only [eval] using hτy
 
-/-- A bijective self-map `f` of `E` over `B`, such as a deck transformation of `p`, permutes the
-lifts of every singular simplex of `B` through `p`. -/
+/-- A bijective self-map {lean}`f` of {lean}`E` over {lean}`B`, such as a deck transformation of
+{lean}`p`, permutes the lifts of every singular simplex of {lean}`B` through {lean}`p`. -/
 theorem bijOn_toSSet_map_app_of_comp_eq {f : E ⟶ E} (hf : Function.Bijective f)
     (hfp : f ≫ p = p) {n : SimplexCategoryᵒᵖ} (σ : (TopCat.toSSet.obj B).obj n) :
     Set.BijOn ((TopCat.toSSet.map f).app n) ((TopCat.toSSet.map p).app n ⁻¹' {σ})
@@ -157,8 +166,8 @@ end Lifts
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
 
-/-- The value on the summand of a singular simplex `σ` of the transfer, before checking that it
-commutes with the differentials: the sum of the summands of the lifts of `σ`. -/
+/-- The value on the summand of a singular simplex $`\sigma` of the transfer, before checking that
+it commutes with the differentials: the sum of the summands of the lifts of $`\sigma`. -/
 private def singularTransferX (hp : IsCoveringMap p) (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) (R : C)
     (n : ℕ) :
     ((TopCat.toSSet.obj B).chainComplex R).X n ⟶ ((TopCat.toSSet.obj E).chainComplex R).X n :=
@@ -174,8 +183,10 @@ private lemma ιChainComplex_singularTransferX (hp : IsCoveringMap p)
         (TopCat.toSSet.obj E).ιChainComplex τ :=
   Cofan.IsColimit.fac _ _ σ
 
-/-- **The transfer** `C(B; R) ⟶ C(E; R)` of a covering map `p : E ⟶ B` with finite fibres: the
-chain map sending a singular simplex of `B` to the sum of its lifts to `E`. -/
+/-- *The transfer* $`C(B; R) \longrightarrow C(E; R)` of a covering map $`p : E \longrightarrow B`
+with finite fibres: the chain map sending a singular simplex of {lean}`B` to the sum of its lifts to
+{lean}`E`.
+-/
 def singularTransfer (hp : IsCoveringMap p) (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) (R : C) :
     (TopCat.toSSet.obj B).chainComplex R ⟶ (TopCat.toSSet.obj E).chainComplex R where
   f := singularTransferX hp hfin R
@@ -199,8 +210,8 @@ def singularTransfer (hp : IsCoveringMap p) (hfin : ∀ b, Finite ↥(p ⁻¹' {
     · obtain ⟨τ, hτ, rfl⟩ := hbij.surjOn (by simpa using hτ')
       exact ⟨τ, by simpa using hτ, rfl⟩
 
-/-- The transfer sends the summand of a singular simplex `σ` to the sum of the summands of the
-lifts of `σ`. -/
+/-- The transfer sends the summand of a singular simplex {lean}`σ` to the sum of the summands of the
+lifts of {lean}`σ`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_singularTransfer_f (hp : IsCoveringMap p) (hfin : ∀ b, Finite ↥(p ⁻¹' {b}))
     (R : C) {n : ℕ} (σ : (TopCat.toSSet.obj B) _⦋n⦌) :
@@ -209,8 +220,8 @@ lemma ιChainComplex_singularTransfer_f (hp : IsCoveringMap p) (hfin : ∀ b, Fi
         (TopCat.toSSet.obj E).ιChainComplex τ :=
   ιChainComplex_singularTransferX hp hfin R σ
 
-/-- Projecting the transfer of a singular simplex `σ` back down to `B` multiplies `σ` by the
-number of points of the fibre over any point `σ x` of `σ`. -/
+/-- Projecting the transfer of a singular simplex {lean}`σ` back down to {lean}`B` multiplies
+{lean}`σ` by the number of points of the fibre over any point $`\sigma x` of {lean}`σ`. -/
 lemma ιChainComplex_singularTransfer_f_comp_chainComplexMap_f (hp : IsCoveringMap p)
     (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) (R : C) {n : ℕ} (σ : (TopCat.toSSet.obj B) _⦋n⦌)
     (x : SimplexCategory.toTop.{w}.obj ⦋n⦌) :
@@ -227,9 +238,10 @@ lemma ιChainComplex_singularTransfer_f_comp_chainComplexMap_f (hp : IsCoveringM
   rw [Finset.sum_congr rfl fun τ hτ ↦ by rw [(Set.Finite.mem_toFinset _).mp hτ],
     Finset.sum_const, hcard]
 
-/-- **The transfer is invariant under deck transformations**: `f_* ∘ transfer = transfer` on
-singular chains for every bijective self-map `f` of `E` over `B`, since `f` permutes the lifts of
-each singular simplex. -/
+/-- *The transfer is invariant under deck transformations*:
+$`f_* \circ \operatorname{transfer} = \operatorname{transfer}` on singular chains for every
+bijective self-map {lean}`f` of {lean}`E` over {lean}`B`, since {lean}`f` permutes the lifts of each
+singular simplex. -/
 theorem singularTransfer_comp_chainComplexMap_of_comp_eq (hp : IsCoveringMap p)
     (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) (R : C) {f : E ⟶ E} (hf : Function.Bijective f)
     (hfp : f ≫ p = p) :
@@ -247,8 +259,9 @@ theorem singularTransfer_comp_chainComplexMap_of_comp_eq (hp : IsCoveringMap p)
   · obtain ⟨τ, hτ, rfl⟩ := hbij.surjOn (by simpa using hτ')
     exact ⟨τ, by simpa using hτ, rfl⟩
 
-/-- **The transfer is invariant under deck transformations**: `f_* ∘ transfer = transfer` on
-singular homology for every bijective self-map `f` of `E` over `B`. -/
+/-- *The transfer is invariant under deck transformations*:
+$`f_* \circ \operatorname{transfer} = \operatorname{transfer}` on singular homology for every
+bijective self-map {lean}`f` of {lean}`E` over {lean}`B`. -/
 theorem homologyMap_singularTransfer_comp_homologyMap_of_comp_eq [CategoryWithHomology C]
     (hp : IsCoveringMap p) (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) (R : C) {f : E ⟶ E}
     (hf : Function.Bijective f) (hfp : f ≫ p = p) (n : ℕ) :
@@ -268,8 +281,9 @@ variable {E B : TopCat.{w}} {p : E ⟶ B}
   {C : Type u} [Category.{v} C] [Preadditive C] [HasCoproducts.{w} C]
   {G : Type*} [Group G] [Fintype G] [MulAction G E]
 
-/-- **The deck-transformation formula** `transfer ∘ p_* = ∑_{g ∈ G} g_*` on singular chains, for
-the quotient covering map `p` of an action of a finite group `G`. -/
+/-- *The deck-transformation formula* $`\operatorname{transfer} \circ p_* = \sum_{g \in G} g_*` on
+singular chains, for the quotient covering map {lean}`p` of an action of a finite group {lean}`G`.
+-/
 theorem chainComplexMap_comp_singularTransfer
     (hG : IsQuotientCoveringMap p G) (R : C) :
     SSet.chainComplexMap (TopCat.toSSet.map p) R ≫

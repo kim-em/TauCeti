@@ -12,51 +12,57 @@ public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
 public import TauCeti.Topology.Category.TopCat.Subspace
 import Mathlib.Topology.Sets.Compacts
 import TauCeti.Topology.CWComplex.Classical.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular homology with local coefficients has compact supports
 
 A twisted singular chain is a finite sum of coefficients placed on singular simplices, and each
-simplex has compact image. So every twisted chain of a space `X`, with coefficients in a local
-system `L`, has a compact support `K`: it is a chain of a subspace, with `L` restricted to that
-subspace, exactly when the subspace contains `K`
-(`LocalCoefficientSystem.exists_isCompact_forall_subset_iff_mem_range_twistedChainComplexMap_f`).
+simplex has compact image. So every twisted chain of a space $`X`, with coefficients in a local
+system $`L`, has a compact support $`K`: it is a chain of a subspace, with $`L` restricted to that
+subspace, exactly when the subspace contains $`K`
+({forward (full := TauCeti.LocalCoefficientSystem.exists_isCompact_forall_subset_iff_mem_range_twistedChainComplexMap_f)}`LocalCoefficientSystem.exists_isCompact_forall_subset_iff_mem_range_twistedChainComplexMap_f`).
 The maps of twisted chains induced by inclusions of subspaces are monomorphisms
-(`TauCeti.LocalCoefficientSystem.mono_subsetTwistedChainComplexMap`), and for a monotone family of
-subsets they form a diagram of chain complexes
-(`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexDiagram`), whose homology is
-`TauCeti.LocalCoefficientSystem.subsetTwistedHomologyFunctor`.
+({forward}`TauCeti.LocalCoefficientSystem.mono_subsetTwistedChainComplexMap`), and for a monotone
+family of subsets they form a diagram of chain complexes
+({forward}`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexDiagram`), whose homology is
+{forward}`TauCeti.LocalCoefficientSystem.subsetTwistedHomologyFunctor`.
 
-Consequently, if `U` is a monotone family of subsets of `X` indexed by a directed order such that
-every compact subset of `X` lies in some `U i`, then the twisted homology of `X` is the filtered
-colimit of the twisted homology of the members `U i`, with the restricted systems:
+Consequently, if $`U` is a monotone family of subsets of $`X` indexed by a directed order such that
+every compact subset of $`X` lies in some $`U(i)`, then the twisted homology of $`X` is the filtered
+colimit of the twisted homology of the members $`U(i)`, with the restricted systems:
 
-* every class of `Hₖ(X; L)` comes from some `Hₖ(U i; L)`
-  (`TauCeti.LocalCoefficientSystem.exists_twistedHomologyMap_subtypeVal_eq`);
-* a class of `Hₖ(U i; L)` that vanishes in `X` already vanishes in some `Hₖ(U j; L)` with `i ≤ j`
-  (`TauCeti.LocalCoefficientSystem.exists_homologyMap_subsetTwistedChainComplexMap_eq_zero`);
-* together, the cocone of the maps `Hₖ(U i; L) ⟶ Hₖ(X; L)` is a colimit cocone
-  (`TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedHomologyCocone`).
+* every class of $`H_k(X; L)` comes from some $`H_k(U(i); L)`
+  ({forward}`TauCeti.LocalCoefficientSystem.exists_twistedHomologyMap_subtypeVal_eq`);
+* a class of $`H_k(U(i); L)` that vanishes in $`X` already vanishes in some $`H_k(U(j); L)` with
+  $`i \le j`
+  ({forward}`TauCeti.LocalCoefficientSystem.exists_homologyMap_subsetTwistedChainComplexMap_eq_zero`);
+* together, the cocone of the maps $`H_k(U(i); L) \longrightarrow H_k(X; L)` is a colimit cocone
+  ({forward}`TauCeti.LocalCoefficientSystem.isColimitSubsetTwistedHomologyCocone`).
 
 No openness, covering or local-finiteness hypothesis is needed, and the coefficient fibres are
 arbitrary modules. The main instance is the skeletal filtration of a CW complex, and more generally
-the preimages `f⁻¹(C^(q))` of the skeleta of a relative CW complex `C` under a map `f`, which absorb
-every compact set even when `C` has infinitely many cells in infinitely many dimensions
-(`TauCeti.LocalCoefficientSystem.isColimitPreimageSkeletonTwistedHomologyCocone`). For a fibration
-over a CW complex this computes the twisted homology of the total space, and for the identity the
-twisted homology of an infinite-dimensional CW complex, from the finite-dimensional stages.
+the preimages $`f^{-1}(C^q)` of the skeleta of a relative CW complex $`C` under a map $`f`, which
+absorb every compact set even when $`C` has infinitely many cells in infinitely many dimensions
+({forward}`TauCeti.LocalCoefficientSystem.isColimitPreimageSkeletonTwistedHomologyCocone`). For a
+fibration over a CW complex this computes the twisted homology of the total space, and for the
+identity the twisted homology of an infinite-dimensional CW complex, from the finite-dimensional
+stages.
 
-This is the local-coefficient counterpart of `TauCeti.isColimitMapCoconeSingularHomology`. That
-statement passes through the singular simplicial set; twisted chains are not a functor of the
+This is the local-coefficient counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.DirectedUnion")}`TauCeti.isColimitMapCoconeSingularHomology`.
+That statement passes through the singular simplicial set; twisted chains are not a functor of the
 simplicial set alone, so here the argument is made on the chains directly, through the
-identification of the chains of a subspace with the chains of `X` supported in it
-(`TauCeti.LocalCoefficientSystem.range_twistedChainComplexMap_subtypeVal_f`).
+identification of the chains of a subspace with the chains of $`X` supported in it
+({name}`TauCeti.LocalCoefficientSystem.range_twistedChainComplexMap_subtypeVal_f`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Proposition 2.6 and the compactness argument in
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Proposition 2.6 and the compactness argument in
   the proof of Proposition 2B.1, and Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI, Section 2.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI, Section 2.
 -/
 
 public section
@@ -77,15 +83,15 @@ section Subset
 
 variable {A B C : Set X}
 
-/-- The map of twisted chains induced by the identity inclusion `A ⊆ A` is the identity. -/
+/-- The map of twisted chains induced by the identity inclusion $`A \subseteq A` is the identity. -/
 @[simp]
 lemma subsetTwistedChainComplexMap_self (A : Set X) :
     subsetTwistedChainComplexMap L (subset_refl A) = 𝟙 _ := by
   rw [← cancel_mono (twistedChainComplexMap (TopCat.ofHom (ContinuousMap.subtypeVal A)) L),
     subsetTwistedChainComplexMap_twistedChainComplexMap, Category.id_comp]
 
-/-- The maps of twisted chains induced by `A ⊆ B` and `B ⊆ C` compose to the map induced by
-`A ⊆ C`. -/
+/-- The maps of twisted chains induced by $`A \subseteq B` and $`B \subseteq C` compose to the map
+induced by $`A \subseteq C`. -/
 @[reassoc (attr := simp)]
 lemma subsetTwistedChainComplexMap_comp_subsetTwistedChainComplexMap (hAB : A ⊆ B)
     (hBC : B ⊆ C) :
@@ -94,7 +100,7 @@ lemma subsetTwistedChainComplexMap_comp_subsetTwistedChainComplexMap (hAB : A �
   rw [← cancel_mono (twistedChainComplexMap (TopCat.ofHom (ContinuousMap.subtypeVal C)) L)]
   simp only [Category.assoc, subsetTwistedChainComplexMap_twistedChainComplexMap]
 
-/-- The elementwise form of `subsetTwistedChainComplexMap_twistedChainComplexMap`. -/
+/-- The elementwise form of {name}`subsetTwistedChainComplexMap_twistedChainComplexMap`. -/
 lemma twistedChainComplexMap_f_subsetTwistedChainComplexMap_f_apply (h : A ⊆ B) {n : ℕ}
     (y : ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj
       L).twistedChainComplex.X n) :
@@ -121,9 +127,10 @@ end Subset
 
 /-! ### Compact supports of chains and of homology classes -/
 
-/-- **Twisted chains have compact supports.** Every twisted chain `c` of `X` has a compact support
-`K`, the union of the images of the finitely many simplices on which `c` has a nonzero coefficient:
-`c` is the pushforward of a twisted chain of a subspace `A` exactly when `K ⊆ A`. -/
+/-- *Twisted chains have compact supports.* Every twisted chain {lean}`c` of {lean}`X` has a compact
+support $`K`, the union of the images of the finitely many simplices on which {lean}`c` has a
+nonzero coefficient: {lean}`c` is the pushforward of a twisted chain of a subspace $`A` exactly when
+$`K \subseteq A`. -/
 theorem exists_isCompact_forall_subset_iff_mem_range_twistedChainComplexMap_f {k : ℕ}
     (c : L.twistedChainComplex.X k) :
     ∃ K : Set X, IsCompact K ∧ ∀ A : Set X, K ⊆ A ↔
@@ -147,9 +154,9 @@ theorem exists_isCompact_forall_subset_iff_mem_range_twistedChainComplexMap_f {k
 
 variable {ι : Type*} {U : ι → Set X}
 
-/-- **Every twisted homology class comes from a member of a family absorbing compact sets.** If
-every compact subset of `X` lies in some `U i`, every class of `Hₖ(X; L)` is the image of a class
-of some `Hₖ(U i; L)`, with `L` restricted to `U i`. -/
+/-- *Every twisted homology class comes from a member of a family absorbing compact sets.* If every
+compact subset of {lean}`X` lies in some $`U(i)`, every class of $`H_k(X; L)` is the image of a
+class of some $`H_k(U(i); L)`, with {lean}`L` restricted to $`U(i)`. -/
 theorem exists_twistedHomologyMap_subtypeVal_eq
     (hK : ∀ K : Set X, IsCompact K → ∃ i, K ⊆ U i) {k : ℕ} (x : L.twistedHomology k) :
     ∃ (i : ι) (y : ((pullback (X := TopCat.of ↥(U i)) (ContinuousMap.subtypeVal (U i))).obj
@@ -164,10 +171,10 @@ theorem exists_twistedHomologyMap_subtypeVal_eq
       obtain ⟨y, hy⟩ := (hc (U i)).1 hi
       exact ⟨i, y, hy⟩) x
 
-/-- **A twisted homology class that vanishes in `X` vanishes in a larger member.** Let `U` be a
-monotone family indexed by a directed order such that every compact subset of `X` lies in some
-`U i`. A class of `Hₖ(U i; L)` whose image in `Hₖ(X; L)` vanishes already vanishes in some
-`Hₖ(U j; L)` with `i ≤ j`. -/
+/-- *A twisted homology class that vanishes in {lean}`X` vanishes in a larger member.* Let {lean}`U`
+be a monotone family indexed by a directed order such that every compact subset of {lean}`X` lies in
+some {lean}`U i`. A class of $`H_k(U(i); L)` whose image in $`H_k(X; L)` vanishes already vanishes
+in some $`H_k(U(j); L)` with $`i \le j`. -/
 theorem exists_homologyMap_subsetTwistedChainComplexMap_eq_zero [Preorder ι] [IsDirectedOrder ι]
     (hU : Monotone U) (hK : ∀ K : Set X, IsCompact K → ∃ i, K ⊆ U i) {k : ℕ} {i : ι}
     (y : ((pullback (X := TopCat.of ↥(U i)) (ContinuousMap.subtypeVal (U i))).obj
@@ -191,8 +198,9 @@ theorem exists_homologyMap_subsetTwistedChainComplexMap_eq_zero [Preorder ι] [I
 
 /-! ### Compact subsets -/
 
-/-- **Every twisted homology class comes from a compact subset.** Every class of `Hₖ(X; L)` is the
-image of a class of `Hₖ(K; L)` for some compact subset `K` of `X`, with `L` restricted to `K`. -/
+/-- *Every twisted homology class comes from a compact subset.* Every class of $`H_k(X; L)` is the
+image of a class of $`H_k(K; L)` for some compact subset $`K` of {lean}`X`, with {lean}`L`
+restricted to $`K`. -/
 theorem exists_isCompact_twistedHomologyMap_subtypeVal_eq {k : ℕ} (x : L.twistedHomology k) :
     ∃ (K : Set X) (_ : IsCompact K)
       (y : ((pullback (X := TopCat.of ↥K) (ContinuousMap.subtypeVal K)).obj L).twistedHomology k),
@@ -201,9 +209,9 @@ theorem exists_isCompact_twistedHomologyMap_subtypeVal_eq {k : ℕ} (x : L.twist
     (U := fun K : TopologicalSpace.Compacts X ↦ (K : Set X)) (fun K hK ↦ ⟨⟨K, hK⟩, le_rfl⟩) x
   exact ⟨K, K.isCompact, y, hy⟩
 
-/-- **A twisted class on a compact subset that vanishes in `X` vanishes in a compact superset.**
-If `K ⊆ X` is compact and a class of `Hₖ(K; L)` maps to zero in `Hₖ(X; L)`, then it already maps
-to zero in `Hₖ(K'; L)` for some compact `K'` containing `K`. -/
+/-- *A twisted class on a compact subset that vanishes in {lean}`X` vanishes in a compact superset.*
+If $`K \subseteq X` is compact and a class of $`H_k(K; L)` maps to zero in $`H_k(X; L)`, then it
+already maps to zero in $`H_k(K'; L)` for some compact $`K'` containing {lean}`K`. -/
 theorem exists_isCompact_homologyMap_subsetTwistedChainComplexMap_eq_zero {K : Set X}
     (hK : IsCompact K) {k : ℕ}
     (y : ((pullback (X := TopCat.of ↥K) (ContinuousMap.subtypeVal K)).obj L).twistedHomology k)
@@ -219,8 +227,8 @@ theorem exists_isCompact_homologyMap_subsetTwistedChainComplexMap_eq_zero {K : S
 
 variable [Preorder ι] (hU : Monotone U) (k : ℕ)
 
-/-- The twisted chain complexes of the members of a monotone family `U` of subsets of `X`, with
-`L` restricted to each member, and the maps induced by the inclusions. -/
+/-- The twisted chain complexes of the members of a monotone family {lean}`U` of subsets of
+{lean}`X`, with {lean}`L` restricted to each member, and the maps induced by the inclusions. -/
 -- Its object part must compute, so that the legs of `subsetTwistedHomologyCocone` are the maps
 -- induced by the inclusions on the nose.
 @[expose, simps]
@@ -231,15 +239,15 @@ def subsetTwistedChainComplexDiagram : ι ⥤ ChainComplex (ModuleCat.{max v w} 
   map_id i := subsetTwistedChainComplexMap_self L (U i)
   map_comp _ _ := (subsetTwistedChainComplexMap_comp_subsetTwistedChainComplexMap L _ _).symm
 
-/-- Twisted homology of the members of a monotone family `U` of subsets of `X`, with `L`
-restricted to each member, as a functor on the index order: the homology of
-`subsetTwistedChainComplexDiagram`. -/
+/-- Twisted homology of the members of a monotone family {lean}`U` of subsets of {lean}`X`, with
+{lean}`L` restricted to each member, as a functor on the index order: the homology of
+{name}`subsetTwistedChainComplexDiagram`. -/
 @[expose, simps!]
 def subsetTwistedHomologyFunctor : ι ⥤ ModuleCat.{max v w} R :=
   subsetTwistedChainComplexDiagram L hU ⋙ HomologicalComplex.homologyFunctor _ _ k
 
-/-- The cocone of the maps `Hₖ(U i; L) ⟶ Hₖ(X; L)` induced by the inclusions of the members of a
-monotone family `U`. -/
+/-- The cocone of the maps $`H_k(U(i); L) \longrightarrow H_k(X; L)` induced by the inclusions of
+the members of a monotone family {lean}`U`. -/
 -- Its point must compute, so that it is the twisted homology of `X` on the nose.
 @[expose, simps]
 def subsetTwistedHomologyCocone : Cocone (subsetTwistedHomologyFunctor L hU k) where
@@ -252,9 +260,10 @@ def subsetTwistedHomologyCocone : Cocone (subsetTwistedHomologyFunctor L hU k) w
             (subsetTwistedChainComplexMap_twistedChainComplexMap L (hU f.le)))).trans
           (Category.comp_id _).symm }
 
-/-- **Twisted singular homology has compact supports.** If `U` is a monotone family of subsets of
-`X`, indexed by a directed order, such that every compact subset of `X` lies in some `U i`, then
-`Hₖ(X; L)` is the colimit of the groups `Hₖ(U i; L)`, with `L` restricted to each member. -/
+/-- *Twisted singular homology has compact supports.* If {lean}`U` is a monotone family of subsets
+of {lean}`X`, indexed by a directed order, such that every compact subset of {lean}`X` lies in some
+$`U(i)`, then $`H_k(X; L)` is the colimit of the groups $`H_k(U(i); L)`, with {lean}`L` restricted
+to each member. -/
 def isColimitSubsetTwistedHomologyCocone [IsDirectedOrder ι]
     (hK : ∀ K : Set X, IsCompact K → ∃ i, K ⊆ U i) :
     IsColimit (subsetTwistedHomologyCocone L hU k) :=
@@ -269,10 +278,11 @@ section Skeleton
 variable {B : Type*} [TopologicalSpace B] [T2Space B] {C D : Set B} [Topology.RelCWComplex C D]
   {f : X → B}
 
-/-- **Twisted homology from the preimages of the skeleta of a CW complex.** For a continuous map
-`f : X → B` with values in a relative CW complex `C`, the twisted homology of `X` is the colimit of
-the twisted homology of the preimages `f⁻¹(C^(q))` of the skeleta, with `L` restricted to each.
-The complex `C` may have infinitely many cells and be infinite-dimensional. -/
+/-- *Twisted homology from the preimages of the skeleta of a CW complex.* For a continuous map
+$`f : X \to B` with values in a relative CW complex {lean}`C`, the twisted homology of {lean}`X` is
+the colimit of the twisted homology of the preimages $`f^{-1}(C^q)` of the skeleta, with {lean}`L`
+restricted to each. The complex {lean}`C` may have infinitely many cells and be
+infinite-dimensional. -/
 def isColimitPreimageSkeletonTwistedHomologyCocone (hf : Continuous f) (hfC : Set.range f ⊆ C) :
     IsColimit (subsetTwistedHomologyCocone L (monotone_preimageSkeleton (C := C) f) k) :=
   isColimitSubsetTwistedHomologyCocone L _ k

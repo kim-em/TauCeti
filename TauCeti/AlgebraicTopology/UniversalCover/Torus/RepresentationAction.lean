@@ -9,41 +9,46 @@ public import Mathlib.Data.ZMod.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroup.RepresentationAction
 public import TauCeti.AlgebraicTopology.UniversalCover.Torus.OuterAction
 public import TauCeti.GroupTheory.GroupAction.ConjugacyClassHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear homeomorphisms of the torus acting on characters of its fundamental group
 
-A mapping class `[f]` acts on conjugacy classes of representations `ρ` of `π₁` by
-`[f] · [ρ] = [ρ ∘ Ψ⁻¹]`, where `Ψ` is the automorphism of `π₁` induced by `f` along a path from
-the basepoint to its image (`Homeomorph.homeomorphMulAutOfPath`). For the linear homeomorphism of
-the torus given by `A ∈ GL₂(ℤ)`, `Ψ` is `A` acting on `π₁(S¹ × S¹, (1, 1)) ≅ ℤ²`. This file
-computes the action on the characters
-`χ_{a,b} : π₁(S¹ × S¹, (1, 1)) ≅ ℤ² → ℤ/n`, `(p, q) ↦ a p + b q`
-(`TauCeti.torusFundamentalGroupCharacter`): `A` sends the class of `χ_{a,b}` to the class of
-`χ_{a,b} ∘ A⁻¹ = χ_{(a, b) A⁻¹}` (`TauCeti.torusHomeomorph_smul_torusFundamentalGroupCharacter`).
-For the shear `f : (u, v) ↦ (u, u + v)`, of matrix `M = [[1, 0], [1, 1]]`, this is
-`χ_{a - b, b}` (`TauCeti.shear_smul_torusFundamentalGroupCharacter`).
+A mapping class $`[f]` acts on conjugacy classes of representations $`\rho` of $`\pi_1` by
+$`[f] \cdot [\rho] = [\rho \circ \Psi^{-1}]`, where $`\Psi` is the automorphism of $`\pi_1` induced
+by $`f` along a path from the basepoint to its image ({name}`Homeomorph.homeomorphMulAutOfPath`).
+For the linear homeomorphism of the torus given by $`A \in \operatorname{GL}_2(\mathbb{Z})`, $`\Psi`
+is $`A` acting on $`\pi_1(S^1 \times S^1, (1, 1)) \cong \mathbb{Z}^2`. This file computes the action
+on the characters $`\chi_{a,b} : \pi_1(S^1 \times S^1, (1, 1)) \cong \mathbb{Z}^2 \to \mathbb{Z}/n`,
+$`(p, q) \mapsto a p + b q` ({forward}`TauCeti.torusFundamentalGroupCharacter`): $`A` sends the
+class of $`\chi_{a,b}` to the class of $`\chi_{a,b} \circ A^{-1} = \chi_{(a, b) A^{-1}}`
+({forward}`TauCeti.torusHomeomorph_smul_torusFundamentalGroupCharacter`). For the shear
+$`f : (u, v) \mapsto (u, u + v)`, of matrix $`M = [[1, 0], [1, 1]]`, this is $`\chi_{a - b, b}`
+({forward}`TauCeti.shear_smul_torusFundamentalGroupCharacter`).
 
-For `n = 3` and `χ_{0,1}`, the monodromy `(p, q) ↦ q mod 3` of a triple cover, the image is the
-class of `(p, q) ↦ q - p mod 3`, whose kernel is `M` applied to the kernel of `χ_{0,1}`. It differs
-from the class of `χ_{0,1} ∘ M : (p, q) ↦ p + q mod 3`
-(`TauCeti.shear_smul_torusFundamentalGroupCharacter_zero_one_ne`), so the action is the left action
-through `M⁻¹`, not the right action by precomposition with `M`. Through the equivariance of the
-monodromy class comparison (`TauCeti.ConnectedCoverClass.monodromyClass_mappingClassGroupFull_smul`)
-this is the action `[p] ↦ [f ∘ p]` on finite connected covers.
+For $`n = 3` and $`\chi_{0,1}`, the monodromy $`(p, q) \mapsto q \bmod 3` of a triple cover, the
+image is the class of $`(p, q) \mapsto q - p \bmod 3`, whose kernel is $`M` applied to the kernel of
+$`\chi_{0,1}`. It differs from the class of $`\chi_{0,1} \circ M : (p, q) \mapsto p + q \bmod 3`
+({forward}`TauCeti.shear_smul_torusFundamentalGroupCharacter_zero_one_ne`), so the action is the
+left action through $`M^{-1}`, not the right action by precomposition with $`M`. Through the
+equivariance of the monodromy class comparison
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.MappingClassAction")}`TauCeti.ConnectedCoverClass.monodromyClass_mappingClassGroupFull_smul`)
+this is the action $`[p] \mapsto [f \circ p]` on finite connected covers.
 
 ## Main results
 
-* `TauCeti.torusFundamentalGroupCharacter`: the character `(p, q) ↦ a p + b q` of
-  `π₁(S¹ × S¹, (1, 1))` into `ℤ/n`, written multiplicatively.
-* `TauCeti.torusHomeomorph_smul_torusFundamentalGroupCharacter`: `A ∈ GL₂(ℤ)` sends `[χ_{a,b}]`
-  to `[χ_{(a, b) A⁻¹}]`.
-* `TauCeti.shear_smul_torusFundamentalGroupCharacter`: the shear sends `[χ_{a,b}]` to
-  `[χ_{a - b, b}]`.
-* `TauCeti.shear_smul_torusFundamentalGroupCharacter_zero_one` and
-  `TauCeti.shear_smul_torusFundamentalGroupCharacter_zero_one_ne`: the shear sends the class of
-  `(p, q) ↦ q mod 3` to the class of `(p, q) ↦ q - p mod 3`, not to that of
-  `(p, q) ↦ p + q mod 3`.
+* {forward}`TauCeti.torusFundamentalGroupCharacter`: the character $`(p, q) \mapsto a p + b q` of
+  $`\pi_1(S^1 \times S^1, (1, 1))` into $`\mathbb{Z}/n`, written multiplicatively.
+* {forward}`TauCeti.torusHomeomorph_smul_torusFundamentalGroupCharacter`:
+  $`A \in \operatorname{GL}_2(\mathbb{Z})` sends $`[\chi_{a,b}]` to $`[\chi_{(a, b) A^{-1}}]`.
+* {forward}`TauCeti.shear_smul_torusFundamentalGroupCharacter`: the shear sends $`[\chi_{a,b}]` to
+  $`[\chi_{a - b, b}]`.
+* {forward}`TauCeti.shear_smul_torusFundamentalGroupCharacter_zero_one` and
+  {forward}`TauCeti.shear_smul_torusFundamentalGroupCharacter_zero_one_ne`: the shear sends the
+  class of $`(p, q) \mapsto q \bmod 3` to the class of $`(p, q) \mapsto q - p \bmod 3`, not to that
+  of $`(p, q) \mapsto p + q \bmod 3`.
 -/
 
 public section
@@ -54,8 +59,8 @@ open FundamentalGroup Multiplicative Matrix.SpecialLinearGroup
 
 namespace TauCeti
 
-/-- The character `(p, q) ↦ a p + b q` of `π₁(S¹ × S¹, (1, 1)) ≅ ℤ²` into `ℤ/n`, written
-multiplicatively. -/
+/-- The character $`(p, q) \mapsto a p + b q` of $`\pi_1(S^1 \times S^1, (1, 1)) \cong \mathbb{Z}^2`
+into $`\mathbb{Z}/n`, written multiplicatively. -/
 def torusFundamentalGroupCharacter (n : ℕ) (a b : ℤ) :
     FundamentalGroup (Circle × Circle) (1, 1) →* Multiplicative (ZMod n) where
   toFun g := ofAdd ((a * toAdd (torusFundamentalGroupMulEquiv (1, 1) g).1 +
@@ -66,7 +71,7 @@ def torusFundamentalGroupCharacter (n : ℕ) (a b : ℤ) :
     push_cast
     ring_nf
 
-/-- The value of `χ_{a,b}` at a loop with degrees `(p, q)` is `a p + b q`. -/
+/-- The value of $`\chi_{a,b}` at a loop with degrees $`(p, q)` is $`a p + b q`. -/
 @[simp]
 theorem torusFundamentalGroupCharacter_apply (n : ℕ) (a b : ℤ)
     (g : FundamentalGroup (Circle × Circle) (1, 1)) :
@@ -75,9 +80,9 @@ theorem torusFundamentalGroupCharacter_apply (n : ℕ) (a b : ℤ)
         b * toAdd (torusFundamentalGroupMulEquiv (1, 1) g).2 : ℤ) : ZMod n) :=
   (rfl)
 
-/-- **A linear homeomorphism of the torus acts on characters by `A⁻¹`.** The mapping class of the
-homeomorphism of `S¹ × S¹` given by `A ∈ GL₂(ℤ)` sends the class of `χ_{a,b}` to the class of
-`χ_{a,b} ∘ A⁻¹ = χ_{(a, b) A⁻¹}`. -/
+/-- *A linear homeomorphism of the torus acts on characters by $`A^{-1}`.* The mapping class of the
+homeomorphism of $`S^1 \times S^1` given by $`A \in \operatorname{GL}_2(\mathbb{Z})` sends the class
+of $`\chi_{a,b}` to the class of $`\chi_{a,b} \circ A^{-1} = \chi_{(a, b) A^{-1}}`. -/
 theorem torusHomeomorph_smul_torusFundamentalGroupCharacter (A : GL (Fin 2) ℤ) (n : ℕ)
     (a b : ℤ) :
     MappingClassGroupFull.mk _ A.torusHomeomorph •
@@ -107,9 +112,9 @@ theorem torusHomeomorph_smul_torusFundamentalGroupCharacter (A : GL (Fin 2) ℤ)
     (a * toAdd (torusFundamentalGroupMulEquiv (1, 1) h).2) * h₀₁ -
     (b * toAdd (torusFundamentalGroupMulEquiv (1, 1) h).2) * h₁₁
 
-/-- **The shear acts on characters by `M⁻¹`.** The mapping class of the shear
-`(u, v) ↦ (u, u + v)` sends the class of `χ_{a,b}` to the class of `χ_{a,b} ∘ M⁻¹ = χ_{a - b, b}`,
-where `M = [[1, 0], [1, 1]]`. -/
+/-- *The shear acts on characters by $`M^{-1}`.* The mapping class of the shear
+$`(u, v) \mapsto (u, u + v)` sends the class of $`\chi_{a,b}` to the class of
+$`\chi_{a,b} \circ M^{-1} = \chi_{a - b, b}`, where $`M = [[1, 0], [1, 1]]`. -/
 theorem shear_smul_torusFundamentalGroupCharacter (n : ℕ) (a b : ℤ) :
     MappingClassGroupFull.mk _ (toGL ModularGroup.tPrime).torusHomeomorph •
         (torusFundamentalGroupCharacter n a b).conjugacyClass =
@@ -117,17 +122,17 @@ theorem shear_smul_torusFundamentalGroupCharacter (n : ℕ) (a b : ℤ) :
   rw [torusHomeomorph_smul_torusFundamentalGroupCharacter]
   simp [← map_inv, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, sub_eq_add_neg]
 
-/-- **The shear on the triple cover `(p, q) ↦ q mod 3`.** The shear sends the class of the
-character `(p, q) ↦ q mod 3` to the class of `(p, q) ↦ q - p mod 3`. -/
+/-- *The shear on the triple cover $`(p, q) \mapsto q \bmod 3`.* The shear sends the class of the
+character $`(p, q) \mapsto q \bmod 3` to the class of $`(p, q) \mapsto q - p \bmod 3`. -/
 theorem shear_smul_torusFundamentalGroupCharacter_zero_one :
     MappingClassGroupFull.mk _ (toGL ModularGroup.tPrime).torusHomeomorph •
         (torusFundamentalGroupCharacter 3 0 1).conjugacyClass =
       (torusFundamentalGroupCharacter 3 (-1) 1).conjugacyClass :=
   shear_smul_torusFundamentalGroupCharacter 3 0 1
 
-/-- **The action is not the right action.** The image of the class of `(p, q) ↦ q mod 3` under
-the shear, of matrix `M = [[1, 0], [1, 1]]`, differs from the class of its precomposition with
-`M`, `(p, q) ↦ p + q mod 3`. -/
+/-- *The action is not the right action.* The image of the class of $`(p, q) \mapsto q \bmod 3`
+under the shear, of matrix $`M = [[1, 0], [1, 1]]`, differs from the class of its precomposition
+with $`M`, $`(p, q) \mapsto p + q \bmod 3`. -/
 theorem shear_smul_torusFundamentalGroupCharacter_zero_one_ne :
     MappingClassGroupFull.mk _ (toGL ModularGroup.tPrime).torusHomeomorph •
         (torusFundamentalGroupCharacter 3 0 1).conjugacyClass ≠

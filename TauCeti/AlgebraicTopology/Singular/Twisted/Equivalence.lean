@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative twisted homology and homotopy equivalences
@@ -16,7 +19,7 @@ induces a quasi-isomorphism of relative singular chains with local coefficients.
 coefficients are the pullback of the target system along the ambient map. The inverses need not
 commute with the inclusions. In particular, a homotopy inverse in the category of pairs suffices,
 and an isomorphism of pairs induces isomorphisms on relative twisted homology
-(`TauCeti.LocalCoefficientSystem.isIso_relativeTwistedHomologyMap_of_isIso`).
+({forward}`TauCeti.LocalCoefficientSystem.isIso_relativeTwistedHomologyMap_of_isIso`).
 Neither pair needs to be a cofibration or have CW type.
 
 The proof applies the comparison theorem for short exact sequences of chain complexes to the
@@ -27,10 +30,10 @@ the specified map of pairs.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1 and 3.H.
+* A. Hatcher, _Algebraic Topology_, Sections 2.1 and 3.H.
 * The absolute local-coefficient homotopy invariance construction in
-  `TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic` and Mathlib's
-  `HomologicalComplex.HomologySequence.quasiIso_τ₃`.
+  {module}`TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic` and Mathlib's
+  {name}`HomologicalComplex.HomologySequence.quasiIso_τ₃`.
 -/
 
 public section

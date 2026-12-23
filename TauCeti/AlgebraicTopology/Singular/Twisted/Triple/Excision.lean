@@ -7,16 +7,20 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Excision
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excision maps and the quotients of the triple sequence
 
-For a subset `U` of `X` and nested subsets `B' ⊆ B` of `X`, the excision maps
-`(U, U ∩ B') ⟶ (X, B')` and `(U, U ∩ B) ⟶ (X, B)` intertwine the quotients
-`C(U, U ∩ B'; L) ⟶ C(U, U ∩ B; L)` and `C(X, B'; L) ⟶ C(X, B; L)` of twisted chains
-(`TopPair.twistedChainComplexTotalToOuter_comp_twistedChainComplexMap_excisionMap`). This is the
-case of identical coefficients of
-`TauCeti.TopTriple.twistedChainComplexTotalToOuter_naturality_of_fst_eq`.
+For a subset $`U` of $`X` and nested subsets $`B' \subseteq B` of $`X`, the excision maps
+$`(U, U \cap B') \longrightarrow (X, B')` and $`(U, U \cap B) \longrightarrow (X, B)` intertwine the
+quotients $`C(U, U \cap B'; L) \longrightarrow C(U, U \cap B; L)` and
+$`C(X, B'; L) \longrightarrow C(X, B; L)` of twisted chains
+({forward}`TopPair.twistedChainComplexTotalToOuter_comp_twistedChainComplexMap_excisionMap`). This
+is the case of identical coefficients of
+{name}`TauCeti.TopTriple.twistedChainComplexTotalToOuter_naturality_of_fst_eq`.
 -/
 
 public section
@@ -33,10 +37,12 @@ open TauCeti
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- **Excision commutes with relative quotients.** For a subset `U` of `X` and nested subsets
-`B' ⊆ B` of `X`, the excision maps `C(U, U ∩ B'; L) ⟶ C(X, B'; L)` and
-`C(U, U ∩ B; L) ⟶ C(X, B; L)` intertwine the quotients `C(U, U ∩ B'; L) ⟶ C(U, U ∩ B; L)` and
-`C(X, B'; L) ⟶ C(X, B; L)`. -/
+/-- *Excision commutes with relative quotients.* For a subset {lean}`U` of {lean}`X` and nested
+subsets $`B' \subseteq B` of {lean}`X`, the excision maps
+$`C(U, U \cap B'; L) \longrightarrow C(X, B'; L)` and
+$`C(U, U \cap B; L) \longrightarrow C(X, B; L)` intertwine the quotients
+$`C(U, U \cap B'; L) \longrightarrow C(U, U \cap B; L)` and
+$`C(X, B'; L) \longrightarrow C(X, B; L)`. -/
 @[reassoc]
 theorem twistedChainComplexTotalToOuter_comp_twistedChainComplexMap_excisionMap (U : Set X)
     {B B' : Set X} (h : B' ⊆ B) :

@@ -6,52 +6,69 @@ Authors: Kim Morrison
 module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.BasedPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal cover: quotient model and sheets
 
-This file introduces the based-path quotient model for the universal cover based at a point `x₀`,
-and builds the sheet decomposition of `proj ⁻¹' U` over a good neighborhood `U`.
+This file introduces the based-path quotient model for the universal cover based at a point $`x_0`,
+and builds the sheet decomposition of $`\operatorname{proj}^{-1}(U)` over a good neighborhood $`U`.
 
 It is adapted from [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292)
 by Kim Morrison.
 
 The underlying point of the universal cover is still represented by an endpoint together with a
-homotopy class of paths from `x₀`, but the topology is not the naive sigma topology. Instead it is
+homotopy class of paths from $`x_0`, but the topology is not the naive sigma topology. Instead it is
 the quotient topology coming from the compact-open based-path space.
 
 ## Main definitions
 
-* `UniversalCover x₀`: a `structure` with fields `proj : X` (the endpoint) and
-  `path : Path.Homotopic.Quotient x₀ proj` (the homotopy class of paths from `x₀`),
-  topologized as the quotient of `BasedPath x₀` under endpoint-preserving homotopy.
-* `UniversalCover.proj : UniversalCover x₀ → X`: the endpoint projection (auto-generated).
-* `UniversalCover.basepointLift`: the constant-path point over `x₀`.
-* `UniversalCover.fiberEquivFundamentalGroup`: the basepoint fibre is in bijection with
-  endpoint-fixed loop homotopy classes.
-* `UniversalCover.sheet`: the sheet indexed by `q : Path.Homotopic.Quotient x₀ x` over a good
-  neighborhood `U`, viewed as a subset of `UniversalCover x₀`.
+* $`\operatorname{UniversalCover}(x_0)`: a {name (full := Lean.Parser.Command.structure)}`structure`
+  with fields {forward (full := TauCeti.UniversalCover.proj)}`proj` of type $`X` (the endpoint) and
+  {forward (full := TauCeti.UniversalCover.path)}`path` of type
+  {forward_lean (ns := TauCeti)}`∀ (x₀ : X) (u : UniversalCover x₀), Path.Homotopic.Quotient x₀ u.proj`
+  (the homotopy class of paths from $`x_0`), topologized as the quotient of
+  $`\operatorname{BasedPath}(x_0)` under endpoint-preserving homotopy.
+* {forward (full := TauCeti.UniversalCover.proj)}`UniversalCover.proj` :
+  {forward_lean (ns := TauCeti)}`UniversalCover x₀ → X`: the endpoint projection (auto-generated).
+* {forward (full := TauCeti.UniversalCover.basepointLift)}`UniversalCover.basepointLift`: the
+  constant-path point over $`x_0`.
+* {forward (full := TauCeti.UniversalCover.fiberEquivFundamentalGroup)}`UniversalCover.fiberEquivFundamentalGroup`:
+  the basepoint fibre is in bijection with endpoint-fixed loop homotopy classes.
+* {forward (full := TauCeti.UniversalCover.sheet)}`UniversalCover.sheet`: the sheet indexed by $`q`
+  in {forward_lean (ns := TauCeti.UniversalCover)}`Path.Homotopic.Quotient x₀ x` over a good
+  neighborhood $`U`, viewed as a subset of $`\operatorname{UniversalCover}(x_0)`.
 
 ## Main results
 
-* `UniversalCover.range_proj`: the endpoint projection has range the path component of `x₀`.
-* `UniversalCover.isOpenMap_proj`: the endpoint projection is an open map.
-* `UniversalCover.toPath_homotopic_of_ofBasedPath_eq` and
-  `UniversalCover.ofBasedPath_eq_of_homotopic_toPath`: equality in the universal cover is
-  equivalent to endpoint-preserving path homotopy of representatives.
-* `UniversalCover.proj_surjOn_sheet`, `UniversalCover.pairwise_disjoint_sheet`,
-  `UniversalCover.sheet_exhaustive`, `UniversalCover.proj_injOn_sheet`: structure of the sheet
-  decomposition over a good neighborhood `U`.
+* {forward (full := TauCeti.UniversalCover.range_proj)}`UniversalCover.range_proj`: the endpoint
+  projection has range the path component of $`x_0`.
+* {forward (full := TauCeti.UniversalCover.isOpenMap_proj)}`UniversalCover.isOpenMap_proj`: the
+  endpoint projection is an open map.
+* {forward (full := TauCeti.UniversalCover.toPath_homotopic_of_ofBasedPath_eq)}`UniversalCover.toPath_homotopic_of_ofBasedPath_eq`
+  and
+  {forward (full := TauCeti.UniversalCover.ofBasedPath_eq_of_homotopic_toPath)}`UniversalCover.ofBasedPath_eq_of_homotopic_toPath`:
+  equality in the universal cover is equivalent to endpoint-preserving path homotopy of
+  representatives.
+* {forward (full := TauCeti.UniversalCover.proj_surjOn_sheet)}`UniversalCover.proj_surjOn_sheet`,
+  {forward (full := TauCeti.UniversalCover.pairwise_disjoint_sheet)}`UniversalCover.pairwise_disjoint_sheet`,
+  {forward (full := TauCeti.UniversalCover.sheet_exhaustive)}`UniversalCover.sheet_exhaustive`,
+  {forward (full := TauCeti.UniversalCover.proj_injOn_sheet)}`UniversalCover.proj_injOn_sheet`:
+  structure of the sheet decomposition over a good neighborhood $`U`.
 
 ## Implementation note
 
 Hatcher (and many textbook treatments) topologize the universal cover directly, declaring
-a basic open set for each pair `(q, U)` of a homotopy class `q` and a good neighborhood `U`.
+a basic open set for each pair $`(q, U)` of a homotopy class $`q` and a good neighborhood $`U`.
 
-Here we take a different route: the based-path space `BasedPath x₀` already naturally has the
-compact-open topology, and we put the quotient topology on the endpoint/homotopy-class model via the
-surjection `ofBasedPath`. This introduces slightly more complexity, that is hidden in book
-presentations that omit proving their introduced topology is actually the standard one.
+Here we take a different route: the based-path space $`\operatorname{BasedPath}(x_0)` already
+naturally has the compact-open topology, and we put the quotient topology on the
+endpoint/homotopy-class model via the surjection
+{forward (full := TauCeti.UniversalCover.ofBasedPath)}`ofBasedPath`. This introduces slightly more
+complexity, that is hidden in book presentations that omit proving their introduced topology is
+actually the standard one.
 -/
 
 public section
@@ -65,12 +82,13 @@ variable {X : Type*} [TopologicalSpace X]
 namespace TauCeti
 
 /-- The endpoint-plus-homotopy-class model for the universal cover. The topology is supplied below
-as the quotient topology from `BasedPath x₀`. -/
+as the quotient topology from {lean}`BasedPath x₀`. -/
 @[ext]
 structure UniversalCover (x₀ : X) where
   /-- The endpoint of a representative path. -/
   proj : X
-  /-- The homotopy class of paths from the basepoint to `proj`. -/
+  /-- The homotopy class of paths from the basepoint to
+  {name (full := TauCeti.UniversalCover.proj)}`proj`. -/
   path : Path.Homotopic.Quotient x₀ proj
 
 namespace UniversalCover
@@ -81,15 +99,15 @@ variable {x₀ x : X}
 def ofBasedPath (x₀ : X) (α : BasedPath x₀) : UniversalCover x₀ :=
   mk (BasedPath.endpoint α) (Path.Homotopic.Quotient.mk α.toPath)
 
-/-- `ofBasedPath` records the endpoint and homotopy class of its based path. -/
+/-- {name}`ofBasedPath` records the endpoint and homotopy class of its based path. -/
 theorem ofBasedPath_def (α : BasedPath x₀) :
     ofBasedPath x₀ α =
       mk (BasedPath.endpoint α) (Path.Homotopic.Quotient.mk α.toPath) :=
   (rfl)
 
-/-- The topology on `UniversalCover x₀` as the quotient topology coinduced from the compact-open
-topology on `BasedPath x₀` via `ofBasedPath`. See the module-level `## Implementation note` for
-why we do not use the Hatcher-style bespoke basis. -/
+/-- The topology on {lean}`UniversalCover x₀` as the quotient topology coinduced from the
+compact-open topology on {lean}`BasedPath x₀` via {name}`ofBasedPath`. See the module-level
+_Implementation note_ section for why we do not use the Hatcher-style bespoke basis. -/
 instance instTopologicalSpaceUniversalCover (x₀ : X) : TopologicalSpace (UniversalCover x₀) :=
   TopologicalSpace.coinduced (ofBasedPath x₀) inferInstance
 
@@ -97,7 +115,7 @@ instance instTopologicalSpaceUniversalCover (x₀ : X) : TopologicalSpace (Unive
 @[fun_prop] theorem continuous_ofBasedPath (x₀ : X) : Continuous (ofBasedPath x₀) :=
   continuous_coinduced_rng
 
-/-- `ofBasedPath` applied to the canonical based path from `p : Path x₀ y` gives the
+/-- {name}`ofBasedPath` applied to the canonical based path from {lean}`p : Path x₀ y` gives the
 endpoint-and-homotopy-class pair. -/
 @[simp] theorem ofBasedPath_ofPath {y : X} (p : Path x₀ y) :
     ofBasedPath x₀ (BasedPath.ofPath p) = mk y (Path.Homotopic.Quotient.mk p) := by
@@ -106,15 +124,15 @@ endpoint-and-homotopy-class pair. -/
   intro t
   rfl
 
-/-- Every point of `UniversalCover x₀` is represented by some based path. -/
+/-- Every point of {lean}`UniversalCover x₀` is represented by some based path. -/
 theorem surjective_ofBasedPath (x₀ : X) : Function.Surjective (ofBasedPath x₀) := by
   intro z
   rcases z with ⟨x, q⟩
   induction q using Quotient.inductionOn with
   | h γ => exact ⟨BasedPath.ofPath γ, ofBasedPath_ofPath γ⟩
 
-/-- `ofBasedPath` is a quotient map: `UniversalCover x₀` carries the quotient topology from
-`BasedPath x₀` under endpoint-preserving path homotopy. -/
+/-- {name}`ofBasedPath` is a quotient map: {lean}`UniversalCover x₀` carries the quotient topology
+from {lean}`BasedPath x₀` under endpoint-preserving path homotopy. -/
 theorem isQuotientMap_ofBasedPath (x₀ : X) : IsQuotientMap (ofBasedPath x₀) :=
   ⟨⟨rfl⟩, surjective_ofBasedPath x₀⟩
 
@@ -141,13 +159,13 @@ theorem continuous_prepend {y : X} (γ : Path x₀ y) :
     (fun _ => γ) (Path.continuous_uncurry_iff.mpr continuous_const)
     (fun β => β.toPath) h_eval
 
-/-- `proj` composed with `ofBasedPath` reads off the endpoint of the representative. -/
+/-- {name}`proj` composed with {name}`ofBasedPath` reads off the endpoint of the representative. -/
 @[simp]
 theorem proj_ofBasedPath (x₀ : X) (γ : BasedPath x₀) :
     proj (ofBasedPath x₀ γ) = BasedPath.endpoint γ :=
   (rfl)
 
-/-- The constant-path point in the fibre of the universal covering projection over `x₀`. -/
+/-- The constant-path point in the fibre of the universal covering projection over {lean}`x₀`. -/
 def basepointLift (x₀ : X) : (proj : UniversalCover x₀ → X) ⁻¹' {x₀} :=
   ⟨ofBasedPath x₀ (BasedPath.ofPath (Path.refl x₀)),
     Set.mem_singleton_iff.mpr (by
@@ -158,7 +176,7 @@ def basepointLift (x₀ : X) : (proj : UniversalCover x₀ → X) ⁻¹' {x₀} 
 theorem proj_basepointLift (x₀ : X) : proj (basepointLift x₀ : UniversalCover x₀) = x₀ :=
   (basepointLift x₀).property
 
-/-- The underlying point of `basepointLift` is represented by the constant path. -/
+/-- The underlying point of {name}`basepointLift` is represented by the constant path. -/
 @[simp]
 theorem basepointLift_coe (x₀ : X) :
     (basepointLift x₀ : UniversalCover x₀) =
@@ -202,7 +220,7 @@ theorem fiberEquivFundamentalGroup_basepointLift (x₀ : X) :
   rw [h, fiberEquivFundamentalGroup_apply_mk]
   rfl
 
-/-- The endpoint projection of the universal cover has range the path component of `x₀`. -/
+/-- The endpoint projection of the universal cover has range the path component of {lean}`x₀`. -/
 @[simp]
 theorem range_proj (x₀ : X) : Set.range (proj : UniversalCover x₀ → X) = pathComponent x₀ := by
   ext x
@@ -211,7 +229,7 @@ theorem range_proj (x₀ : X) : Set.range (proj : UniversalCover x₀ → X) = p
   induction q using Quotient.inductionOn with
   | h p => exact ⟨p⟩
 
-/-- Equal images under `ofBasedPath` have equal endpoints. -/
+/-- Equal images under {name}`ofBasedPath` have equal endpoints. -/
 theorem endpoint_eq_of_ofBasedPath_eq {α β : BasedPath x₀}
     (h : ofBasedPath x₀ α = ofBasedPath x₀ β) :
     BasedPath.endpoint α = BasedPath.endpoint β := by
@@ -231,8 +249,9 @@ theorem toPath_homotopic_of_ofBasedPath_eq {α β : BasedPath x₀}
     Path.Homotopic.hpath_hext (fun _ ↦ rfl)
   exact Path.Homotopic.Quotient.exact (eq_of_heq (hcast.symm.trans hq))
 
-/-- If two based paths have the same endpoint and homotopic `toPath`s (after casting to a
-common target), then they represent the same element of the `UniversalCover`. -/
+/-- If two based paths have the same endpoint and homotopic
+{name (full := BasedPath.toPath)}`toPath`s (after casting to a common target), then they represent
+the same element of the {name}`UniversalCover`. -/
 theorem ofBasedPath_eq_of_homotopic_toPath {α β : BasedPath x₀}
     (heq : BasedPath.endpoint α = BasedPath.endpoint β)
     (h : Path.Homotopic (α.toPath.cast rfl heq.symm) β.toPath) :
@@ -249,7 +268,7 @@ theorem ofBasedPath_eq_of_homotopic_toPath {α β : BasedPath x₀}
   rw [(isQuotientMap_ofBasedPath x₀).continuous_iff]
   exact BasedPath.continuous_endpoint
 
-/-- The endpoint projection `UniversalCover x₀ → X` is an open map when `X` is locally
+/-- The endpoint projection {lean}`UniversalCover x₀ → X` is an open map when {lean}`X` is locally
 path-connected. -/
 theorem isOpenMap_proj [LocallyPathConnectedSpace X] (x₀ : X) :
     IsOpenMap (proj (x₀ := x₀)) :=
@@ -259,25 +278,28 @@ theorem isOpenMap_proj [LocallyPathConnectedSpace X] (x₀ : X) :
 
 /-! ### Sheet construction over a good neighborhood
 
-Below we construct, for each point `x` and a good neighborhood `U` of `x`, the sheets indexed by
-the homotopy classes `q : Path.Homotopic.Quotient x₀ x`. -/
+Below we construct, for each point $`x` and a good neighborhood $`U` of $`x`, the sheets indexed by
+the homotopy classes $`q` in
+{forward_lean (ns := TauCeti.UniversalCover)}`Path.Homotopic.Quotient x₀ x`. -/
 
-/-- The path component (in `endpoint ⁻¹' U`) of the based path `ofPath p`. -/
+/-- The path component (in {lean}`BasedPath.endpoint (x₀ := x₀) ⁻¹' U`) of the based path
+$`\operatorname{ofPath}(p)`. -/
 def basedPathComponent (U : Set X) {y : X} (p : Path x₀ y) : Set (BasedPath x₀) :=
   pathComponentIn (BasedPath.endpoint (x₀ := x₀) ⁻¹' U) (BasedPath.ofPath p)
 
-/-- The sheet over `U` (with `x ∈ U`) corresponding to a homotopy class
-`q : Path.Homotopic.Quotient x₀ x`, expressed as a set of based paths. -/
+/-- The sheet over {lean}`U` (with $`x \in U`) corresponding to a homotopy class
+{lean}`q : Path.Homotopic.Quotient x₀ x`, expressed as a set of based paths. -/
 noncomputable def basedPathSheet (U : Set X) (hxU : x ∈ U)
     (q : Path.Homotopic.Quotient x₀ x) : Set (BasedPath x₀) :=
   Quotient.liftOn q (fun p : Path x₀ x ↦ basedPathComponent U p)
     fun _ _ h ↦ BasedPath.pathComponentIn_ofPath_eq_of_homotopic hxU h
 
-/-- `basedPathSheet` of a quotient class unfolds to the path component of any representative. -/
+/-- {name}`basedPathSheet` of a quotient class unfolds to the path component of any representative.
+-/
 @[simp] theorem basedPathSheet_mk (U : Set X) (hxU : x ∈ U) (p : Path x₀ x) :
     basedPathSheet U hxU (Path.Homotopic.Quotient.mk p) = basedPathComponent U p := (rfl)
 
-/-- Every based path in a `basedPathSheet` over `U` has its endpoint in `U`. -/
+/-- Every based path in a {name}`basedPathSheet` over {lean}`U` has its endpoint in {lean}`U`. -/
 theorem basedPathSheet_subset_endpoint_preimage (U : Set X) (hxU : x ∈ U)
     (q : Path.Homotopic.Quotient x₀ x) :
     basedPathSheet U hxU q ⊆ BasedPath.endpoint (x₀ := x₀) ⁻¹' U := by
@@ -286,21 +308,22 @@ theorem basedPathSheet_subset_endpoint_preimage (U : Set X) (hxU : x ∈ U)
     intro β hβ
     exact hβ.target_mem
 
-/-- The sheet over `U` corresponding to `q`, viewed as a subset of `UniversalCover x₀`. -/
+/-- The sheet over {lean}`U` corresponding to {lean}`q`, viewed as a subset of
+{lean}`UniversalCover x₀`. -/
 noncomputable def sheet (U : Set X) (hxU : x ∈ U)
     (q : Path.Homotopic.Quotient x₀ x) : Set (UniversalCover x₀) :=
   ofBasedPath x₀ '' basedPathSheet U hxU q
 
-/-- Points of the sheet over `U` project into `U`. -/
+/-- Points of the sheet over {lean}`U` project into {lean}`U`. -/
 theorem sheet_subset_proj_preimage (U : Set X) (hxU : x ∈ U) (q : Path.Homotopic.Quotient x₀ x) :
     sheet U hxU q ⊆ proj (x₀ := x₀) ⁻¹' U := by
   rintro _ ⟨α, hα, rfl⟩
   rw [Set.mem_preimage, proj_ofBasedPath]
   exact basedPathSheet_subset_endpoint_preimage U hxU q hα
 
-/-- Two based paths with equal `ofBasedPath` images lie in the same path component of any
+/-- Two based paths with equal {name}`ofBasedPath` images lie in the same path component of any
 endpoint preimage of a set containing their common endpoint. This expresses saturation under
-the quotient map `ofBasedPath`. -/
+the quotient map {name}`ofBasedPath`. -/
 private theorem pathComponent_preimage_eq_of_ofBasedPath_eq {U : Set X} {α β : BasedPath x₀}
     (hα_end : BasedPath.endpoint α ∈ U) (hαβ : ofBasedPath x₀ α = ofBasedPath x₀ β) :
     pathComponentIn (BasedPath.endpoint (x₀ := x₀) ⁻¹' U) α =
@@ -324,8 +347,8 @@ private theorem mem_basedPathComponent_of_ofBasedPath_eq {U : Set X} {y : X} {p 
     pathComponentIn_congr hβ] at hself
   exact hself
 
-/-- The preimage of a sheet under `ofBasedPath` is the corresponding `basedPathSheet`.
-This expresses that the sheet is saturated under the `ofBasedPath` quotient. -/
+/-- The preimage of a sheet under {name}`ofBasedPath` is the corresponding {name}`basedPathSheet`.
+This expresses that the sheet is saturated under the {name}`ofBasedPath` quotient. -/
 theorem ofBasedPath_preimage_sheet (U : Set X) (hxU : x ∈ U) (q : Path.Homotopic.Quotient x₀ x) :
     ofBasedPath x₀ ⁻¹' sheet U hxU q = basedPathSheet U hxU q := by
   apply Set.Subset.antisymm
@@ -339,7 +362,7 @@ theorem ofBasedPath_preimage_sheet (U : Set X) (hxU : x ∈ U) (q : Path.Homotop
     exact ⟨α, hα, rfl⟩
 
 /-- Saturated membership criterion: a based path's image lies in a sheet iff the based path
-itself lies in the corresponding `basedPathSheet`. -/
+itself lies in the corresponding {name}`basedPathSheet`. -/
 @[simp] theorem ofBasedPath_mem_sheet_iff {U : Set X} {hxU : x ∈ U}
     {q : Path.Homotopic.Quotient x₀ x} {α : BasedPath x₀} :
     ofBasedPath x₀ α ∈ sheet U hxU q ↔ α ∈ basedPathSheet U hxU q := by
@@ -360,7 +383,8 @@ theorem mem_sheet_self {U : Set X} (hxU : x ∈ U) (p : Path x₀ x) :
   ⟨BasedPath.ofPath p, mem_pathComponentIn_self
     (by simpa using hxU), rfl⟩
 
-/-- Sheet surjection onto `U`: every point of `U` is the projection of a point of the sheet. -/
+/-- Sheet surjection onto {lean}`U`: every point of {lean}`U` is the projection of a point of the
+sheet. -/
 theorem proj_surjOn_sheet {U : Set X} (hU_pathConn : IsPathConnected U)
     (hxU : x ∈ U) (q : Path.Homotopic.Quotient x₀ x) :
     (sheet U hxU q).SurjOn (proj (x₀ := x₀)) U := by
@@ -382,7 +406,7 @@ theorem proj_surjOn_sheet {U : Set X} (hU_pathConn : IsPathConnected U)
     rw [proj_ofBasedPath]
     exact BasedPath.endpoint_append _ _
 
-/-- Sheets over the same good neighborhood, indexed by `Path.Homotopic.Quotient`, are pairwise
+/-- Sheets over the same good neighborhood, indexed by {name}`Path.Homotopic.Quotient`, are pairwise
 disjoint. -/
 theorem pairwise_disjoint_sheet {U : Set X} (hU_slsc : IsPathHomotopyTrivial U) (hxU : x ∈ U) :
     Pairwise fun (q₁ q₂ : Path.Homotopic.Quotient x₀ x) ↦
@@ -411,7 +435,7 @@ theorem pairwise_disjoint_sheet {U : Set X} (hU_slsc : IsPathHomotopyTrivial U) 
       rw [ofBasedPath_ofPath, ofBasedPath_ofPath] at h_uc_eq
       exact eq_of_heq ((UniversalCover.mk.injEq _ _ _ _).mp h_uc_eq).2
 
-/-- Sheets exhaust `proj ⁻¹' U`: every element of the preimage lies in some sheet. -/
+/-- Sheets exhaust {lean}`proj ⁻¹' U`: every element of the preimage lies in some sheet. -/
 theorem sheet_exhaustive {U : Set X} (hU_pathConn : IsPathConnected U) (hxU : x ∈ U) :
     (proj (x₀ := x₀) ⁻¹' U) ⊆ ⋃ q : Path.Homotopic.Quotient x₀ x, sheet U hxU q := by
   intro e he
@@ -431,7 +455,7 @@ theorem sheet_exhaustive {U : Set X} (hU_pathConn : IsPathConnected U) (hxU : x 
     BasedPath.joinedIn_preimage_of_append α η fun _ ⟨t, ht⟩ ↦ ht ▸ hη_range t
   exact ⟨α, h_join.symm, rfl⟩
 
-/-- In a good neighborhood `U`, the projection `proj` is injective on each sheet. -/
+/-- In a good neighborhood {lean}`U`, the projection {name}`proj` is injective on each sheet. -/
 theorem proj_injOn_sheet {U : Set X} (hU_slsc : IsPathHomotopyTrivial U)
     (hxU : x ∈ U) (q : Path.Homotopic.Quotient x₀ x) : (sheet U hxU q).InjOn (proj (x₀ := x₀)) := by
   rintro _ ⟨α₁, hα₁, rfl⟩ _ ⟨α₂, hα₂, rfl⟩ h_proj

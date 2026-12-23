@@ -10,18 +10,21 @@ public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import Mathlib.Topology.UniformSpace.AbsoluteValue
 public import TauCeti.Analysis.Normed.Field.WithAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions at equivalent absolute values
 
 Equivalent real absolute values on a field give the same uniform structure, even though the
-norms on their completions can differ. We relate Mathlib's `AbsoluteValue.uniformSpace` on the
+norms on their completions can differ. We relate Mathlib's {name}`AbsoluteValue.uniformSpace` on the
 field itself to the normed field structure and to the embedding into the completion.
-The comparison `AbsoluteValue.IsEquiv.completionEquiv` identifies the two completions as
+The comparison {forward}`AbsoluteValue.IsEquiv.completionEquiv` identifies the two completions as
 topological algebras over the field. Its uniqueness lets us compare different choices of
 representative for a place. The uniformity comparison uses
-`AbsoluteValue.IsEquiv.isEmbedding_equivWithAbs`. For the converse we use the powers
-criterion as in Mathlib's `AbsoluteValue.isEquiv_iff_isHomeomorph`.
+{name}`AbsoluteValue.IsEquiv.isEmbedding_equivWithAbs`. For the converse we use the powers
+criterion as in Mathlib's {name}`AbsoluteValue.isEquiv_iff_isHomeomorph`.
 -/
 
 public section
@@ -121,8 +124,8 @@ namespace IsEquiv
 
 open Completion
 
-/-- The canonical topological `K`-algebra isomorphism between the completions at equivalent
-absolute values. It fixes the image of `K` by `AlgHomClass.commutes`. -/
+/-- The canonical topological {lean}`K`-algebra isomorphism between the completions at equivalent
+absolute values. It fixes the image of {lean}`K` by {name}`AlgHomClass.commutes`. -/
 noncomputable def completionEquiv (h : v.IsEquiv w) : v.Completion ≃A[K] w.Completion := by
   -- Both extensions use the same uniformity on K. Name it so that in hw we can unfold
   -- the implicit instance and rewrite it to w.uniformSpace using h.uniformSpace_eq.
@@ -154,7 +157,7 @@ noncomputable def completionEquiv (h : v.IsEquiv w) : v.Completion ≃A[K] w.Com
       right_inv := fun x ↦ congrFun ((denseRange_algebraMap w).equalizer (hf.comp hg)
         continuous_id (by ext a; simp [hfK, hgK])) x }
 
-/-- Any continuous function between these completions fixing the image of `K` is the
+/-- Any continuous function between these completions fixing the image of {lean}`K` is the
 canonical comparison. -/
 theorem eq_completionEquiv (h : v.IsEquiv w) {f : v.Completion → w.Completion}
     (hf : Continuous f) (hK : ∀ x, f (algebraMap K v.Completion x) = algebraMap K w.Completion x) :
@@ -180,8 +183,8 @@ theorem completionEquiv_trans (h : v.IsEquiv w) (h' : w.IsEquiv u) :
     (h.completionEquiv.trans h'.completionEquiv).continuous
     (h.completionEquiv.trans h'.completionEquiv).commutes)
 
-/-- An absolute value equivalent to `v` extends uniquely to an absolute value on
-`v.Completion` inducing its given uniform structure. -/
+/-- An absolute value equivalent to {lean}`v` extends uniquely to an absolute value on
+{lean}`v.Completion` inducing its given uniform structure. -/
 theorem existsUnique_extension (h : v.IsEquiv w) :
     ∃! b : AbsoluteValue v.Completion ℝ,
       b.uniformSpace = (inferInstance : UniformSpace v.Completion) ∧

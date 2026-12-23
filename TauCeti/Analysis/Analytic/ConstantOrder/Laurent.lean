@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.Constructions
 public import Mathlib.Analysis.Meromorphic.Order
 
+set_option doc.verso true
+
 /-!
 # Slice orders from Laurent unit forms
 

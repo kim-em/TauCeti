@@ -7,14 +7,16 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 
+set_option doc.verso true
+
 /-!
 # The tensor diagonal of twisted singular chains
 
-For local coefficient systems `L` and `K` over a commutative ring, the tensor product system
-has fibre `L(x) ⊗ K(x)` at `x`. Its twisted singular chains map to the pointwise tensor product
-of the twisted chains of `L` and of `K`: a tensor in the summand of a simplex is sent to the
-tensor of the two summands of that same simplex. Transport in both factors follows the same
-path inside the simplex, so this is a morphism of simplicial modules.
+For local coefficient systems $`L` and $`K` over a commutative ring, the tensor product system has
+fibre $`L(x) \otimes K(x)` at $`x`. Its twisted singular chains map to the pointwise tensor product
+of the twisted chains of $`L` and of $`K`: a tensor in the summand of a simplex is sent to the
+tensor of the two summands of that same simplex. Transport in both factors follows the same path
+inside the simplex, so this is a morphism of simplicial modules.
 
 The diagonal commutes with maps of both coefficient systems and with continuous maps of spaces,
 using the canonical tensor comparison for pullback. It supplies the simplicial input for
@@ -22,12 +24,12 @@ Alexander–Whitney diagonals with local coefficients, and hence for cup and cap
 tensor pairings of local systems.
 
 The ring and coefficient fibres share a universe, as required by Mathlib's monoidal structure
-on `ModuleCat`; the space may belong to a smaller universe.
+on {name}`ModuleCat`; the space may belong to a smaller universe.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section

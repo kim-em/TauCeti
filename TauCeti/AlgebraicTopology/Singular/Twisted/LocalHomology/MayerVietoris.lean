@@ -10,58 +10,66 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Rela
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LivesOver
 public import TauCeti.AlgebraicTopology.Singular.Twisted.MayerVietoris.Pair
 public import TauCeti.Topology.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mayer–Vietoris for local homology with local coefficients
 
-Let `L` be a local coefficient system on a space `X`. For a subset `S ⊆ X`, the *local homology
-of `X` along `S` with coefficients in `L`* is the relative twisted homology `Hₖ(X, X ∖ S; L)` of
-the pair `(X, X ∖ S)` (`TopPair.ofSubset Sᶜ`). For closed sets `S` and `T` the open sets `X ∖ S`
-and `X ∖ T` give the relative Mayer–Vietoris sequence of the pairs `(X, X ∖ S)` and `(X, X ∖ T)`
-(`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietoris_exact₁`), which contains the segment
-`Hₖ₊₁(X, X ∖ (S ∩ T); L) ⟶ Hₖ(X, X ∖ (S ∪ T); L) ⟶ Hₖ(X, X ∖ S; L) ⊞ Hₖ(X, X ∖ T; L)`.
-This file draws from it the vanishing, detection and gluing statements along which local homology
-of compact subsets of a manifold is computed, by induction on the number of pieces: this is the
+Let $`L` be a local coefficient system on a space $`X`. For a subset $`S \subseteq X`, the *local
+homology of $`X` along $`S` with coefficients in $`L`* is the relative twisted homology
+$`H_k(X, X \setminus S; L)` of the pair $`(X, X \setminus S)` ({forward_lean}`TopPair.ofSubset Sᶜ`).
+For closed sets $`S` and $`T` the open sets $`X \setminus S` and $`X \setminus T` give the relative
+Mayer–Vietoris sequence of the pairs $`(X, X \setminus S)` and $`(X, X \setminus T)`
+({name}`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietoris_exact₁`), which contains the segment
+$`H_{k+1}(X, X \setminus (S \cap T); L) \longrightarrow H_k(X, X \setminus (S \cup T); L) \longrightarrow H_k(X, X \setminus S; L) \oplus H_k(X, X \setminus T; L)`.
+This file draws from it the vanishing, detection and gluing statements along which local homology of
+compact subsets of a manifold is computed, by induction on the number of pieces: this is the
 induction of Hatcher's Lemma 3.27, now with coefficients in a local system that need not be
-constant. For constant coefficients these are `TauCeti.isZero_localHomology_union`,
-`TauCeti.isZero_localHomology_biUnion`,
-`TauCeti.isZero_localHomology_of_isCompact_of_forall_mem_nhds`,
-`TauCeti.localHomology_hom_ext_of_union` and `TauCeti.exists_localHomologyRestriction_union_eq`.
+constant. For constant coefficients these are {name}`TauCeti.isZero_localHomology_union`,
+{name}`TauCeti.isZero_localHomology_biUnion`,
+{name}`TauCeti.isZero_localHomology_of_isCompact_of_forall_mem_nhds`,
+{name}`TauCeti.localHomology_hom_ext_of_union` and
+{name}`TauCeti.exists_localHomologyRestriction_union_eq`.
 
-The Mayer–Vietoris sequence of two pairs is stated for pairs of subsets of `X`, with `L`
-restricted to the ambient subset; here both ambient subsets are all of `X`. The restriction to
-`Set.univ` is compared with `(X, X ∖ S)` itself by excision
-(`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_iff_of_eq_univ`), and under
-this comparison the maps of the sequence induced by inclusions of pairs of subsets become the
-restrictions `TauCeti.LocalCoefficientSystem.twistedHomologyComplRestriction`.
+The Mayer–Vietoris sequence of two pairs is stated for pairs of subsets of $`X`, with $`L`
+restricted to the ambient subset; here both ambient subsets are all of $`X`. The restriction to
+{name}`Set.univ` is compared with $`(X, X \setminus S)` itself by excision
+({forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_iff_of_eq_univ`), and
+under this comparison the maps of the sequence induced by inclusions of pairs of subsets become the
+restrictions {name}`TauCeti.LocalCoefficientSystem.twistedHomologyComplRestriction`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_iff_of_eq_univ`: relative
-  twisted homology of the pair of subsets `(Set.univ, C)` vanishes exactly when that of `(X, C)`
-  does.
-* `TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_of_isEmpty`: relative twisted
-  homology of a pair of subsets with empty ambient subset vanishes.
-* `TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_union`: for closed `S`
-  and `T`, if `Hₖ(X, X ∖ S; L)`, `Hₖ(X, X ∖ T; L)` and `Hₖ₊₁(X, X ∖ (S ∩ T); L)` vanish, then so
-  does `Hₖ(X, X ∖ (S ∪ T); L)`.
-* `TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_biUnion`: local homology
-  with coefficients in `L` vanishes above a degree along finite unions of members of a family of
-  closed sets that is closed under intersections and along which it vanishes above that degree.
-* `LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact_of_forall_mem_nhds`:
-  in a Hausdorff space, vanishing above a degree of local homology with coefficients in `L` along
+* {forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_iff_of_eq_univ`:
+  relative twisted homology of the pair of subsets {forward_lean}`(Set.univ, C)` vanishes exactly
+  when that of $`(X, C)` does.
+* {forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_of_isEmpty`: relative
+  twisted homology of a pair of subsets with empty ambient subset vanishes.
+* {forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_union`: for closed
+  $`S` and $`T`, if $`H_k(X, X \setminus S; L)`, $`H_k(X, X \setminus T; L)` and
+  $`H_{k+1}(X, X \setminus (S \cap T); L)` vanish, then so does
+  $`H_k(X, X \setminus (S \cup T); L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_biUnion`: local
+  homology with coefficients in $`L` vanishes above a degree along finite unions of members of a
+  family of closed sets that is closed under intersections and along which it vanishes above that
+  degree.
+* {forward (full := TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact_of_forall_mem_nhds)}`LocalCoefficientSystem.isZero_twistedHomology_ofSubset_compl_of_isCompact_of_forall_mem_nhds`:
+  in a Hausdorff space, vanishing above a degree of local homology with coefficients in $`L` along
   compact sets is a local property.
-* `TauCeti.LocalCoefficientSystem.twistedLocalHomology_hom_ext_of_union`: for closed `S` and `T`
-  with `Hₖ₊₁(X, X ∖ (S ∩ T); L) = 0`, maps into `Hₖ(X, X ∖ (S ∪ T); L)` are determined by their
-  restrictions to `S` and to `T`; `twistedLocalHomology_hom_ext_of_eq_union` is the same along a
-  set that equals `S ∪ T`.
-* `TauCeti.LocalCoefficientSystem.exists_twistedHomologyComplRestriction_union_eq`: classes along
-  closed sets `S` and `T` with the same restriction to `S ∩ T` are the restrictions of a single
-  class along `S ∪ T`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomology_hom_ext_of_union`: for closed $`S`
+  and $`T` with $`H_{k+1}(X, X \setminus (S \cap T); L) = 0`, maps into
+  $`H_k(X, X \setminus (S \cup T); L)` are determined by their restrictions to $`S` and to $`T`;
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedLocalHomology_hom_ext_of_eq_union)}`twistedLocalHomology_hom_ext_of_eq_union`
+  is the same along a set that equals $`S \cup T`.
+* {forward}`TauCeti.LocalCoefficientSystem.exists_twistedHomologyComplRestriction_union_eq`: classes
+  along closed sets $`S` and $`T` with the same restriction to $`S \cap T` are the restrictions of a
+  single class along $`S \cup T`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Lemma 3.27 and its proof, and Section 3.H
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Lemma 3.27 and its proof, and Section 3.H
   (local coefficients).
 -/
 
@@ -77,15 +85,16 @@ namespace TauCeti.LocalCoefficientSystem
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- The map of pairs `(A, C) ⟶ (X, C)` induced by the inclusion of a subset `A` of `X`
-containing `C`. For `A = Set.univ` it induces isomorphisms on relative twisted homology
-(`isIso_twistedHomologyMap_ofInclusionToOfSubset`). -/
+/-- The map of pairs $`(A, C) \longrightarrow (X, C)` induced by the inclusion of a subset {lean}`A`
+of {lean}`X` containing {lean}`C`. For {lean}`A = Set.univ` it induces isomorphisms on relative
+twisted homology
+({forward}`TauCeti.LocalCoefficientSystem.isIso_twistedHomologyMap_ofInclusionToOfSubset`). -/
 private abbrev ofInclusionToOfSubset {A C : Set X} (h : C ⊆ A) :
     TopPair.ofInclusion h ⟶ TopPair.ofSubset C :=
   TopPair.ofHom (TopCat.ofHom (ContinuousMap.subtypeVal A)) (𝟙 _) rfl
 
-/-- The inclusion of pairs `(Set.univ, C) ⟶ (X, C)`, whose subspaces are both `C`, is an
-isomorphism on relative twisted homology by excision. -/
+/-- The inclusion of pairs $`(\mathrm{Set.univ}, C) \to (X, C)`, whose subspaces are both
+{lean}`C`, is an isomorphism on relative twisted homology by excision. -/
 private lemma isIso_twistedHomologyMap_ofInclusionToOfSubset (C : Set X) (k : ℕ) :
     IsIso (TopPair.twistedHomologyMap.{u, v, w} (ofInclusionToOfSubset (subset_univ C)) L k) :=
   TopPair.isIso_twistedHomologyMap_of_open_cover (ofInclusionToOfSubset (subset_univ C)) L
@@ -97,8 +106,8 @@ private lemma isIso_twistedHomologyMap_ofInclusionToOfSubset (C : Set X) (k : �
     (fun _ : Unit ↦ univ) (fun _ ↦ isOpen_univ) (iUnion_const univ)
     (fun _ ↦ Or.inr fun x _ ↦ ⟨⟨x, mem_univ x⟩, rfl⟩) k
 
-/-- The excision isomorphism `Hₖ(Set.univ, C; L) ≅ Hₖ(X, C; L)` induced by the inclusion of
-pairs `(Set.univ, C) ⟶ (X, C)`. -/
+/-- The excision isomorphism $`H_k(\mathrm{Set.univ}, C; L) \cong H_k(X, C; L)` induced by the
+inclusion of pairs $`(\mathrm{Set.univ}, C) \to (X, C)`. -/
 private noncomputable def univIso (C : Set X) (k : ℕ) :
     (TopPair.ofInclusion (subset_univ C)).twistedHomology
         ((pullback (X := TopCat.of ↥(univ : Set X)) (ContinuousMap.subtypeVal univ)).obj L) k ≅
@@ -106,11 +115,12 @@ private noncomputable def univIso (C : Set X) (k : ℕ) :
   @asIso _ _ _ _ (TopPair.twistedHomologyMap.{u, v, w} (ofInclusionToOfSubset (subset_univ C)) L k)
     (isIso_twistedHomologyMap_ofInclusionToOfSubset L C k)
 
-/-- **The pair `(Set.univ, C)` of subsets is the pair `(X, C)`.** Relative twisted homology of the
-pair of subsets `(A, C)` with `L` restricted to `A`, for `A` all of `X`, vanishes exactly when
-relative twisted homology of `(X, C')` with coefficients in `L` does, for `C'` equal to `C`. The
-equalities `A = Set.univ` and `C = C'` are hypotheses because the pairs of subsets produced by the
-Mayer–Vietoris sequence, such as `(Set.univ ∩ Set.univ, Cᶜ ∩ Dᶜ)`, agree with these only up to
+/-- *The pair {lean}`(Set.univ, C)` of subsets is the pair $`(X, C)`.* Relative twisted homology of
+the pair of subsets $`(A, C)` with {lean}`L` restricted to {lean}`A`, for {lean}`A` all of
+{lean}`X`, vanishes exactly when relative twisted homology of $`(X, C')` with coefficients in
+{lean}`L` does, for {lean}`C'` equal to {lean}`C`. The equalities {lean}`A = Set.univ` and $`C = C'`
+are hypotheses because the pairs of subsets produced by the Mayer–Vietoris sequence, such as
+$`(\mathrm{Set.univ} \cap \mathrm{Set.univ}, C^c \cap D^c)`, agree with these only up to
 propositional equality of sets. -/
 theorem isZero_twistedHomology_ofInclusion_iff_of_eq_univ {A C C' : Set X} (hCA : C ⊆ A)
     (hA : A = univ) (hC : C = C') (k : ℕ) :
@@ -120,8 +130,8 @@ theorem isZero_twistedHomology_ofInclusion_iff_of_eq_univ {A C C' : Set X} (hCA 
   subst hA hC
   exact ⟨fun h ↦ h.of_iso (univIso L C k).symm, fun h ↦ h.of_iso (univIso L C k)⟩
 
-/-- **Relative twisted homology of a pair of subsets with empty ambient subset vanishes.** If `A`
-is empty, so is `C ⊆ A`, and `Hₖ(A, C; L) = 0`. -/
+/-- *Relative twisted homology of a pair of subsets with empty ambient subset vanishes.* If
+{lean}`A` is empty, so is $`C \subseteq A`, and $`H_k(A, C; L) = 0`. -/
 theorem isZero_twistedHomology_ofInclusion_of_isEmpty {A C : Set X} (hCA : C ⊆ A) [IsEmpty A]
     (k : ℕ) :
     IsZero ((TopPair.ofInclusion hCA).twistedHomology
@@ -132,10 +142,10 @@ theorem isZero_twistedHomology_ofInclusion_of_isEmpty {A C : Set X} (hCA : C ⊆
     (isZero_twistedHomology_of_isEmpty.{u, v, w} (X := TopCat.of C) _ j).isoZero
     (isZero_twistedHomology_of_isEmpty.{u, v, w} (X := TopCat.of A) _ j).isoZero
 
-/-- **Vanishing of local homology along a union, with local coefficients.** For closed sets `S`
-and `T`, if `Hₖ(X, X ∖ S; L)`, `Hₖ(X, X ∖ T; L)` and `Hₖ₊₁(X, X ∖ (S ∩ T); L)` vanish, then so
-does `Hₖ(X, X ∖ (S ∪ T); L)`, by the Mayer–Vietoris sequence of the pairs `(X, X ∖ S)` and
-`(X, X ∖ T)`. -/
+/-- *Vanishing of local homology along a union, with local coefficients.* For closed sets {lean}`S`
+and {lean}`T`, if $`H_k(X, X \setminus S; L)`, $`H_k(X, X \setminus T; L)` and
+$`H_{k+1}(X, X \setminus (S \cap T); L)` vanish, then so does $`H_k(X, X \setminus (S \cup T); L)`,
+by the Mayer–Vietoris sequence of the pairs $`(X, X \setminus S)` and $`(X, X \setminus T)`. -/
 theorem isZero_twistedHomology_ofSubset_compl_union {S T : Set X} (hS : IsClosed S)
     (hT : IsClosed T) {k : ℕ} (hSk : IsZero ((TopPair.ofSubset Sᶜ).twistedHomology L k))
     (hTk : IsZero ((TopPair.ofSubset Tᶜ).twistedHomology L k))
@@ -156,11 +166,12 @@ theorem isZero_twistedHomology_ofSubset_compl_union {S T : Set X} (hS : IsClosed
   · exact (isZero_twistedHomology_ofInclusion_iff_of_eq_univ L _ rfl rfl k).2 hSk
   · exact (isZero_twistedHomology_ofInclusion_iff_of_eq_univ L _ rfl rfl k).2 hTk
 
-/-- **Restriction of local homology read on pairs of subsets.** For `S ⊆ T` and subsets
-`A₁ ⊆ A₂` of `X` containing `X ∖ T` and `X ∖ S`, the map `Hₖ(A₁, A₁ ∖ T; L) ⟶ Hₖ(A₂, A₂ ∖ S; L)`
-of the inclusion of pairs of subsets, followed by the map to `Hₖ(X, X ∖ S; L)`, is the map to
-`Hₖ(X, X ∖ T; L)` followed by the restriction from `T` to `S`: both are induced by the inclusion
-of `A₁` into `X`. -/
+/-- *Restriction of local homology read on pairs of subsets.* For $`S \subseteq T` and subsets
+$`A_1 \subseteq A_2` of {lean}`X` containing $`X \setminus T` and $`X \setminus S`, the map
+$`H_k(A_1, A_1 \setminus T; L) \longrightarrow H_k(A_2, A_2 \setminus S; L)` of the inclusion of
+pairs of subsets, followed by the map to $`H_k(X, X \setminus S; L)`, is the map to
+$`H_k(X, X \setminus T; L)` followed by the restriction from {lean}`T` to {lean}`S`: both are
+induced by the inclusion of {lean}`A₁` into {lean}`X`. -/
 private lemma subsetPairTwistedHomologyMap_comp_twistedHomologyMap {A₁ A₂ S T : Set X}
     (h : S ⊆ T) (h₁ : Tᶜ ⊆ A₁) (h₂ : Sᶜ ⊆ A₂) (hA : A₁ ⊆ A₂) (k : ℕ) :
     subsetPairTwistedHomologyMap L h₁ h₂ hA (compl_subset_compl.2 h) k ≫
@@ -189,8 +200,8 @@ private lemma subsetPairTwistedHomologyMap_comp_twistedHomologyMap {A₁ A₂ S 
   rw [pullbackCompIso_hom_app_eq_eqToHom]
   exact key
 
-/-- `subsetPairTwistedHomologyMap_comp_twistedHomologyMap` for the excision isomorphisms of
-`(Set.univ, X ∖ T)` and `(Set.univ, X ∖ S)`. -/
+/-- {name}`subsetPairTwistedHomologyMap_comp_twistedHomologyMap` for the excision isomorphisms of
+$`(\mathrm{Set.univ}, X \setminus T)` and $`(\mathrm{Set.univ}, X \setminus S)`. -/
 @[reassoc]
 private lemma subsetPairTwistedHomologyMap_comp_univIso_hom {S T : Set X} (h : S ⊆ T) (k : ℕ) :
     subsetPairTwistedHomologyMap.{u, v, w} L (subset_univ Tᶜ) (subset_univ Sᶜ) subset_rfl
@@ -198,8 +209,9 @@ private lemma subsetPairTwistedHomologyMap_comp_univIso_hom {S T : Set X} (h : S
       (univIso L Tᶜ k).hom ≫ L.twistedHomologyComplRestriction h k :=
   subsetPairTwistedHomologyMap_comp_twistedHomologyMap L h _ _ subset_rfl k
 
-/-- `subsetPairTwistedHomologyMap_comp_univIso_hom` for a target pair of subsets that is
-`(Set.univ, X ∖ S)` only up to equality, such as `(Set.univ ∪ Set.univ, X ∖ S ∪ X ∖ T')` in the
+/-- {name}`subsetPairTwistedHomologyMap_comp_univIso_hom` for a target pair of subsets that is
+$`(\mathrm{Set.univ}, X \setminus S)` only up to equality, such as
+$`(\mathrm{Set.univ} \cup \mathrm{Set.univ}, (X \setminus S) \cup (X \setminus T'))` in the
 Mayer–Vietoris sequence. -/
 @[reassoc]
 private lemma subsetPairTwistedHomologyMap_comp_isoOfEq_hom_comp_univIso_hom {A C S T : Set X}
@@ -212,8 +224,9 @@ private lemma subsetPairTwistedHomologyMap_comp_isoOfEq_hom_comp_univIso_hom {A 
   rw [subsetPairTwistedHomologyIsoOfEq_hom, subsetPairTwistedHomologyMap_comp_assoc,
     subsetPairTwistedHomologyMap_comp_univIso_hom]
 
-/-- `subsetPairTwistedHomologyMap_comp_univIso_hom` for a source pair of subsets that is
-`(Set.univ, X ∖ T)` only up to equality, such as `(Set.univ ∩ Set.univ, X ∖ S' ∩ X ∖ T')` in the
+/-- {name}`subsetPairTwistedHomologyMap_comp_univIso_hom` for a source pair of subsets that is
+$`(\mathrm{Set.univ}, X \setminus T)` only up to equality, such as
+$`(\mathrm{Set.univ} \cap \mathrm{Set.univ}, (X \setminus S') \cap (X \setminus T'))` in the
 Mayer–Vietoris sequence. -/
 private lemma subsetPairTwistedHomologyIsoOfEq_hom_comp_univIso_hom_comp {A C S T : Set X}
     (h : S ⊆ T) (hCA : C ⊆ A) (hA' : A = univ) (hC : C = Tᶜ) (hA : A ⊆ univ) (hCS : C ⊆ Sᶜ)
@@ -225,10 +238,11 @@ private lemma subsetPairTwistedHomologyIsoOfEq_hom_comp_univIso_hom_comp {A C S 
   rw [← subsetPairTwistedHomologyMap_comp_univIso_hom, subsetPairTwistedHomologyIsoOfEq_hom,
     subsetPairTwistedHomologyMap_comp_assoc]
 
-/-- **Maps into local homology of a union are detected on the pieces, with local coefficients.**
-Let `S` and `T` be closed and let `Hₖ₊₁(X, X ∖ (S ∩ T); L)` vanish. Two maps into
-`Hₖ(X, X ∖ (S ∪ T); L)` that agree after restriction to `S` and to `T` are equal, by the
-Mayer–Vietoris sequence of the pairs `(X, X ∖ S)` and `(X, X ∖ T)`. -/
+/-- *Maps into local homology of a union are detected on the pieces, with local coefficients.* Let
+{lean}`S` and {lean}`T` be closed and let $`H_{k+1}(X, X \setminus (S \cap T); L)` vanish. Two maps
+into $`H_k(X, X \setminus (S \cup T); L)` that agree after restriction to {lean}`S` and to {lean}`T`
+are equal, by the Mayer–Vietoris sequence of the pairs $`(X, X \setminus S)` and
+$`(X, X \setminus T)`. -/
 theorem twistedLocalHomology_hom_ext_of_union {S T : Set X} (hS : IsClosed S) (hT : IsClosed T)
     {k : ℕ} (h : IsZero ((TopPair.ofSubset (S ∩ T)ᶜ).twistedHomology L (k + 1)))
     {Z : ModuleCat.{max v w} R} {f g : Z ⟶ (TopPair.ofSubset (S ∪ T)ᶜ).twistedHomology L k}
@@ -266,8 +280,8 @@ theorem twistedLocalHomology_hom_ext_of_union {S T : Set X} (hS : IsClosed S) (h
   · simp only [Category.assoc, pairTwistedMayerVietorisToBiprod_snd, Preadditive.comp_neg]
     rw [hι subset_union_right, reassoc_of% hT']
 
-/-- `TauCeti.LocalCoefficientSystem.twistedLocalHomology_hom_ext_of_union` along a set `U` that is
-`S ∪ T` only up to equality, such as `{x, x'} = {x} ∪ {x'}`. -/
+/-- {name}`TauCeti.LocalCoefficientSystem.twistedLocalHomology_hom_ext_of_union` along a set
+{lean}`U` that is $`S \cup T` only up to equality, such as $`\{x, x'\} = \{x\} \cup \{x'\}`. -/
 theorem twistedLocalHomology_hom_ext_of_eq_union {S T U : Set X} (hS : IsClosed S)
     (hT : IsClosed T) (hU : U = S ∪ T) (hSU : S ⊆ U) (hTU : T ⊆ U) {k : ℕ}
     (h : IsZero ((TopPair.ofSubset (S ∩ T)ᶜ).twistedHomology L (k + 1)))
@@ -280,10 +294,11 @@ theorem twistedLocalHomology_hom_ext_of_eq_union {S T U : Set X} (hS : IsClosed 
   subst hU
   exact twistedLocalHomology_hom_ext_of_union L hS hT h hS' hT'
 
-/-- Exactness of the Mayer–Vietoris sequence of the pairs `(Set.univ, X ∖ S)` and
-`(Set.univ, X ∖ T)` at the middle term, read through the excision isomorphisms: classes `a` and
-`b` whose images in `Hₖ(X, X ∖ S; L)` and `Hₖ(X, X ∖ T; L)` have the same restriction to `S ∩ T`
-give `(a, -b)` in the image of the first Mayer–Vietoris map. -/
+/-- Exactness of the Mayer–Vietoris sequence of the pairs $`(\mathrm{Set.univ}, X \setminus S)` and
+$`(\mathrm{Set.univ}, X \setminus T)` at the middle term, read through the excision
+isomorphisms: classes {lean}`a` and {lean}`b` whose images in $`H_k(X, X \setminus S; L)` and
+$`H_k(X, X \setminus T; L)` have the same restriction to $`S \cap T` give $`(a, -b)` in the image
+of the first Mayer–Vietoris map. -/
 private lemma exists_pairTwistedMayerVietorisToBiprod_eq {S T : Set X} (hS : IsClosed S)
     (hT : IsClosed T) {k : ℕ}
     (a : (TopPair.ofInclusion (subset_univ Sᶜ)).twistedHomology
@@ -334,10 +349,11 @@ private lemma exists_pairTwistedMayerVietorisToBiprod_eq {S T : Set X} (hS : IsC
     rw [← ConcreteCategory.comp_apply, pairTwistedMayerVietorisToBiprod_snd] at h
     simpa using h
 
-/-- **Local homology classes on two closed sets glue, with local coefficients.** Let `S` and `T`
-be closed. Classes of `Hₖ(X, X ∖ S; L)` and `Hₖ(X, X ∖ T; L)` with the same restriction to
-`S ∩ T` are the restrictions of a single class of `Hₖ(X, X ∖ (S ∪ T); L)`. This is exactness of
-the Mayer–Vietoris sequence of the pairs `(X, X ∖ S)` and `(X, X ∖ T)` at the middle term. -/
+/-- *Local homology classes on two closed sets glue, with local coefficients.* Let {lean}`S` and
+{lean}`T` be closed. Classes of $`H_k(X, X \setminus S; L)` and $`H_k(X, X \setminus T; L)` with the
+same restriction to $`S \cap T` are the restrictions of a single class of
+$`H_k(X, X \setminus (S \cup T); L)`. This is exactness of the Mayer–Vietoris sequence of the pairs
+$`(X, X \setminus S)` and $`(X, X \setminus T)` at the middle term. -/
 theorem exists_twistedHomologyComplRestriction_union_eq {S T : Set X} (hS : IsClosed S)
     (hT : IsClosed T) {k : ℕ} (α : (TopPair.ofSubset Sᶜ).twistedHomology L k)
     (β : (TopPair.ofSubset Tᶜ).twistedHomology L k)
@@ -369,17 +385,18 @@ theorem exists_twistedHomologyComplRestriction_union_eq {S T : Set X} (hS : IsCl
     simp only [ConcreteCategory.comp_apply] at h₂
     rw [h₂, hδT, Iso.inv_hom_id_apply]
 
-/-- Local homology along the empty set is the relative homology of `(X, X)`, which vanishes. -/
+/-- Local homology along the empty set is the relative homology of $`(X, X)`, which vanishes. -/
 theorem isZero_twistedHomology_ofSubset_compl_empty (k : ℕ) :
     IsZero ((TopPair.ofSubset (∅ : Set X)ᶜ).twistedHomology L k) :=
   TopPair.isZero_twistedHomology_ofSubset_of_homotopy (ρ := 𝟙 X)
     (ContinuousMap.Homotopy.refl _) (fun _ _ hx ↦ hx) (fun _ ↦ notMem_empty _) L k
 
-/-- **Vanishing of local homology along finite unions, with local coefficients.** Let `𝒢` be a
+/-- *Vanishing of local homology along finite unions, with local coefficients.* Let {lean}`𝒢` be a
 family of closed sets which is closed under binary intersections and along each of which local
-homology with coefficients in `L` vanishes above degree `n`. Then local homology with coefficients
-in `L` vanishes above degree `n` along every finite union of members of `𝒢`, by induction along
-the Mayer–Vietoris sequence (`TauCeti.mayerVietoris_induction_biUnion`). -/
+homology with coefficients in {lean}`L` vanishes above degree {lean}`n`. Then local homology with
+coefficients in {lean}`L` vanishes above degree {lean}`n` along every finite union of members of
+{lean}`𝒢`, by induction along the Mayer–Vietoris sequence
+({name}`TauCeti.mayerVietoris_induction_biUnion`). -/
 theorem isZero_twistedHomology_ofSubset_compl_biUnion {n : ℕ} {𝒢 : Set (Set X)}
     (hc : ∀ G ∈ 𝒢, IsClosed G) (hi : ∀ G ∈ 𝒢, ∀ G' ∈ 𝒢, G ∩ G' ∈ 𝒢)
     (hz : ∀ G ∈ 𝒢, ∀ k, n < k → IsZero ((TopPair.ofSubset Gᶜ).twistedHomology L k))
@@ -390,12 +407,12 @@ theorem isZero_twistedHomology_ofSubset_compl_biUnion {n : ℕ} {𝒢 : Set (Set
     (fun k _ ↦ isZero_twistedHomology_ofSubset_compl_empty L k)
     (fun _ _ hS hT _ _ ↦ isZero_twistedHomology_ofSubset_compl_union L hS hT) hc hi hz s hG hk
 
-/-- **Vanishing of local homology along compact sets is local, with local coefficients.** In a
-Hausdorff space, suppose every point has a neighbourhood `U` such that local homology with
-coefficients in `L` along every compact subset of `U` vanishes above degree `n`. Then local
-homology with coefficients in `L` along every compact set vanishes above degree `n`: a compact set
-is a finite union of compact pieces, each in such a neighbourhood, and the intersection of two
-pieces again lies in one (`TauCeti.mayerVietoris_induction_isCompact`). -/
+/-- *Vanishing of local homology along compact sets is local, with local coefficients.* In a
+Hausdorff space, suppose every point has a neighbourhood $`U` such that local homology with
+coefficients in {lean}`L` along every compact subset of $`U` vanishes above degree {lean}`n`. Then
+local homology with coefficients in {lean}`L` along every compact set vanishes above degree
+{lean}`n`: a compact set is a finite union of compact pieces, each in such a neighbourhood, and the
+intersection of two pieces again lies in one ({name}`TauCeti.mayerVietoris_induction_isCompact`). -/
 theorem isZero_twistedHomology_ofSubset_compl_of_isCompact_of_forall_mem_nhds [T2Space X]
     {n : ℕ} (h : ∀ x : X, ∃ U ∈ 𝓝 x, ∀ B ⊆ U, IsCompact B → ∀ k, n < k →
       IsZero ((TopPair.ofSubset Bᶜ).twistedHomology L k))

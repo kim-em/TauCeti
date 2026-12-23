@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the triple sequence with local coefficients
 
-A map of triples induces `TopTriple.twistedChainComplexShortComplexMap` from the triple
-sequence with pulled-back coefficients to the triple sequence with the original coefficients.
-The map on the inner term uses `TopPair.subspaceSystemPullbackIso` to compare restriction
-after pullback with pullback after restriction. The short exact sequence
-`TopTriple.shortExact_twistedChainComplexShortComplex` and Mathlib's naturality of the
-connecting morphism give `TopTriple.twistedHomologyδ_naturality`.
+A map of triples induces
+{forward (full := TauCeti.TopTriple.twistedChainComplexShortComplexMap)}`TopTriple.twistedChainComplexShortComplexMap`
+from the triple sequence with pulled-back coefficients to the triple sequence with the original
+coefficients. The map on the inner term uses {name}`TopPair.subspaceSystemPullbackIso` to compare
+restriction after pullback with pullback after restriction. The short exact sequence
+{name (full := TauCeti.TopTriple.shortExact_twistedChainComplexShortComplex)}`TopTriple.shortExact_twistedChainComplexShortComplex`
+and Mathlib's naturality of the connecting morphism give
+{forward (full := TauCeti.TopTriple.twistedHomologyδ_naturality)}`TopTriple.twistedHomologyδ_naturality`.
 
-See A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+See A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
 Section 3.H, for relative homology with local coefficients and its exact sequence.
 -/
 

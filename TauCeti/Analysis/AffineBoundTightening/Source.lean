@@ -7,23 +7,28 @@ module
 
 public import TauCeti.Analysis.AffineBoundTightening.Limit
 public import TauCeti.Analysis.AffineBoundTightening.LinearProgram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bound tightening for bounded original-coordinate models
 
-For affine inequalities `A.mulVec x ≤ r` and finite variable bounds `l ≤ u`,
-`sourceInitial` initializes each row interval as the minimum of its lower image and
-its cap, up to that cap. Its enclosed graph points are exactly the points in the
-variable box that satisfy the affine inequalities. Extra restrictions and designated
-integer coordinates remain separate in `sourceSet`, which is the intersection of the three
-restrictions; intersecting it with a further set, such as a variable box, adds that set to
+For affine inequalities $`A x \le r` and finite variable bounds $`l \le u`,
+{forward (full := TauCeti.AffineBoundTightening.sourceInitial)}`sourceInitial` initializes each row
+interval as the minimum of its lower image and its cap, up to that cap. Its enclosed graph points
+are exactly the points in the variable box that satisfy the affine inequalities. Extra restrictions
+and designated integer coordinates remain separate in
+{forward (full := TauCeti.AffineBoundTightening.sourceSet)}`sourceSet`, which is the intersection of
+the three restrictions; intersecting it with a further set, such as a variable box, adds that set to
 its extra restriction.
 
-If every actual public iterate is nonempty, `source_preservation` gives ordered
-limiting variable bounds inside the initial box, equality of the bounded original
-feasible sets, and preservation of membership together with `IsMinOn` for the
-unchanged objective. It makes no assertion that an arbitrary objective attains a
-minimum. The limit and graph-retention results are supplied by `Limit`.
+If every actual public iterate is nonempty,
+{forward (full := TauCeti.AffineBoundTightening.source_preservation)}`source_preservation` gives
+ordered limiting variable bounds inside the initial box, equality of the bounded original feasible
+sets, and preservation of membership together with {name}`IsMinOn` for the unchanged objective. It
+makes no assertion that an arbitrary objective attains a minimum. The limit and graph-retention
+results are supplied by {module}`TauCeti.Analysis.AffineBoundTightening.Limit`.
 
 ## References
 
@@ -41,7 +46,7 @@ noncomputable section
 
 variable {n m : ℕ}
 
-/-- Initial variable bounds and row intervals for the inequalities `A.mulVec x ≤ r`. -/
+/-- Initial variable bounds and row intervals for the inequalities $`A x \le r`. -/
 def sourceInitial (A : Matrix (Fin m) (Fin n) ℝ) (r : Fin m → ℝ)
     (l u : Fin n → ℝ) : Raw n m :=
   (Sum.elim l (fun i => min (imageLo A (Sum.elim l (fun _ => 0),
@@ -103,7 +108,8 @@ theorem sourceSet_eq_inter (A : Matrix (Fin m) (Fin n) ℝ) (r : Fin m → ℝ)
   ext x
   simp only [mem_sourceSet, mem_inter_iff, mem_ofPred_eq, and_assoc]
 
-/-- Intersecting the original feasible set with a set `s` adds `s` to its extra restriction. -/
+/-- Intersecting the original feasible set with a set {lean}`s` adds {lean}`s` to its extra
+restriction. -/
 theorem sourceSet_inter (A : Matrix (Fin m) (Fin n) ℝ) (r : Fin m → ℝ)
     (extra : Set (Fin n → ℝ)) (integers : Finset (Fin n)) (s : Set (Fin n → ℝ)) :
     sourceSet A r extra integers ∩ s = sourceSet A r (extra ∩ s) integers := by
@@ -207,10 +213,11 @@ original feasible point in the initial box, including any unchanged extra restri
 integer coordinates. No nonempty-iteration or limit hypothesis is required. The implication
 is one-way: a feasible scalar program need not give an original feasible point.
 
-This is the bounded application of the joint singleton construction of Belotti, Cafieri,
-Lee and Liberti, *Feasibility-Based Bounds Tightening via Fixed Points*, COCOA 2010, §4.
-Compare their 2012 Proposition 4.2 for the distinct variable-width formulation. The scalar
-display corrections of the qualified joint construction are documented in `LinearProgram`.
+This is the bounded application of the joint singleton construction of Belotti, Cafieri, Lee and
+Liberti, _Feasibility-Based Bounds Tightening via Fixed Points_, COCOA 2010, §4. Compare their 2012
+Proposition 4.2 for the distinct variable-width formulation. The scalar display corrections of the
+qualified joint construction are documented in
+{module}`TauCeti.Analysis.AffineBoundTightening.LinearProgram`.
 -/
 
 public section

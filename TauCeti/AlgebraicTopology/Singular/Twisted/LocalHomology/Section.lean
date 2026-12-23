@@ -9,63 +9,66 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.Detection
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.System
 import TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
 import TauCeti.Topology.OpenPartialHomeomorph.ClosedBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the local homology system with local coefficients
 
-Let `M` be a Hausdorff space modelled on a finite-dimensional real normed space `E`, that is, a
-topological manifold without boundary, let `L` be a local coefficient system of modules on `M`,
-which need not be constant, and let `V ⊆ M`. A family of local classes
-`s x ∈ Hₖ(M, M ∖ {x}; L)`, `x ∈ V`, is a *locally represented section* over `V`
-(`TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection`) if every point of `V` has a
-neighbourhood `B ⊆ V` and a class of `Hₖ(M, M ∖ B; L)` whose restriction to every point `y ∈ B`
-is `s y`. In the top degree these are the local data of fundamental classes with coefficients in
-`L`.
+Let $`M` be a Hausdorff space modelled on a finite-dimensional real normed space $`E`, that is, a
+topological manifold without boundary, let $`L` be a local coefficient system of modules on $`M`,
+which need not be constant, and let $`V \subseteq M`. A family of local classes
+$`s(x) \in H_k(M, M \setminus \{x\}; L)`, $`x \in V`, is a _locally represented section_ over $`V`
+({forward}`TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection`) if every point of $`V` has a
+neighbourhood $`B \subseteq V` and a class of $`H_k(M, M \setminus B; L)` whose restriction to every
+point $`y \in B` is $`s(y)`. In the top degree these are the local data of fundamental classes with
+coefficients in $`L`.
 
-For open `V` this file proves that the locally represented sections are exactly the sections of
-the local homology system `T_L` (`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem`)
-restricted to `V`:
+For open $`V` this file proves that the locally represented sections are exactly the sections of
+the local homology system $`T_L` ({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem`)
+restricted to $`V`:
 
-* a locally represented section is represented on a closed ball of the chart at each point of
-  `V`
-  (`IsLocallyRepresentedSection.exists_twistedHomologyComplRestriction_eq_closedBall`, for any
-  `V`), and it is compatible with the transport of local homology along every path class in `V`
-  (`TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection.twistedLocalHomologyTransport_eq`);
+* a locally represented section is represented on a closed ball of the chart at each point of $`V`
+  ({forward (full := TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection.exists_twistedHomologyComplRestriction_eq_closedBall)}`IsLocallyRepresentedSection.exists_twistedHomologyComplRestriction_eq_closedBall`,
+  for any $`V`), and it is compatible with the transport of local homology along every path class in
+  $`V`
+  ({forward}`TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection.twistedLocalHomologyTransport_eq`);
 * conversely, a transport-compatible section is represented on a closed ball of the chart at each
-  point of `V`, so on a coordinate ball inside `V`
-  (`TauCeti.LocalCoefficientSystem.exists_twistedHomologyComplRestriction_eq_of_transport`);
-* together, `TauCeti.LocalCoefficientSystem.isLocallyRepresentedSection_iff`, and the
-  locally represented sections over `V` correspond to the natural transformations from the
-  constant functor on the rank-one module `R` to the restriction of `T_L` to the fundamental
-  groupoid of `V`
-  (`TauCeti.LocalCoefficientSystem.locallyRepresentedSectionEquivHom`).
+  point of $`V`, so on a coordinate ball inside $`V`
+  ({forward}`TauCeti.LocalCoefficientSystem.exists_twistedHomologyComplRestriction_eq_of_transport`);
+* together, {forward}`TauCeti.LocalCoefficientSystem.isLocallyRepresentedSection_iff`, and the
+  locally represented sections over $`V` correspond to the natural transformations from the
+  constant functor on the rank-one module $`R` to the restriction of $`T_L` to the fundamental
+  groupoid of $`V`
+  ({forward}`TauCeti.LocalCoefficientSystem.locallyRepresentedSectionEquivHom`).
 
-In the top degree `n = dim E`, a locally represented section over a neighbourhood of a compact
-set `A` comes from exactly one class of `Hₙ(M, M ∖ A; L)`
-(`IsLocallyRepresentedSection.existsUnique_twistedHomologyComplRestriction_eq`),
+In the top degree $`n = \dim E`, a locally represented section over a neighbourhood of a compact set
+$`A` comes from exactly one class of $`H_n(M, M \setminus A; L)`
+({forward (full := TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection.existsUnique_twistedHomologyComplRestriction_eq)}`IsLocallyRepresentedSection.existsUnique_twistedHomologyComplRestriction_eq`),
 by Hatcher's Lemma 3.27(a) with local coefficients
-(`TauCeti.LocalCoefficientSystem.existsUnique_twistedHomologyComplRestriction_eq_of_isCompact`).
+({name}`TauCeti.LocalCoefficientSystem.existsUnique_twistedHomologyComplRestriction_eq_of_isCompact`).
 
 For constant module coefficients the transport-compatible sections are glued by
-`TauCeti.existsUnique_localHomologyRestriction_eq_of_invariant`.
+{name}`TauCeti.existsUnique_localHomologyRestriction_eq_of_invariant`.
 
 ## The proofs
 
-The restriction of a class along a compact convex set `K` of a chart to its points is compatible
-with the transport along paths inside `K`
-(`twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport`).
-For a locally represented section, closed chart balls inside the representing neighbourhoods
-cover `V`, and the path classes inside the members of such a cover generate the fundamental
-groupoid of `V` (`TauCeti.FundamentalGroupoid.hom_induction`). Conversely, on a closed chart ball
-`K ⊆ V` about `x` the restriction to `x` is an isomorphism
-(`TauCeti.LocalCoefficientSystem.isIso_twistedHomologyComplRestriction_symm_image`), and the
-preimage of `s x` restricts to `s y` at every `y ∈ K` by transport along a path in `K`; this
-argument is `TauCeti.exists_map_eq_of_transport`, for any presheaf constant along chart sets.
+The restriction of a class along a compact convex set $`K` of a chart to its points is compatible
+with the transport along paths inside $`K`
+({name (full := TauCeti.LocalCoefficientSystem.twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport)}`twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport`).
+For a locally represented section, closed chart balls inside the representing neighbourhoods cover
+$`V`, and the path classes inside the members of such a cover generate the fundamental groupoid of
+$`V` ({name}`TauCeti.FundamentalGroupoid.hom_induction`). Conversely, on a closed chart ball
+$`K \subseteq V` about $`x` the restriction to $`x` is an isomorphism
+({name}`TauCeti.LocalCoefficientSystem.isIso_twistedHomologyComplRestriction_symm_image`), and the
+preimage of $`s(x)` restricts to $`s(y)` at every $`y \in K` by transport along a path in $`K`; this
+argument is {name}`TauCeti.exists_map_eq_of_transport`, for any presheaf constant along chart sets.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, Lemma 3.27 and the sections of the covering
-  space `M_R`, and Section 3.H (local coefficients).
+* A. Hatcher, _Algebraic Topology_, Section 3.3, Lemma 3.27 and the sections of the covering
+  space $`M_R`, and Section 3.H (local coefficients).
 -/
 
 public section
@@ -84,20 +87,21 @@ section General
 
 variable {R : Type u'} [Ring R] (L : LocalCoefficientSystem.{u', u, u} R (TopCat.of M))
 
-/-- A family of local classes `s x ∈ Hₖ(M, M ∖ {x}; L)` indexed by the points of `V ⊆ M` is a
-*locally represented section* over `V` if every point of `V` has a neighbourhood `B ⊆ V` with a
-class of `Hₖ(M, M ∖ B; L)` whose restriction to every point `y ∈ B` is `s y`. On a manifold
-the neighbourhood may be taken to be a closed ball of a chart
-(`IsLocallyRepresentedSection.exists_twistedHomologyComplRestriction_eq_closedBall`), and
-for open `V` these are the transport-compatible sections
-(`TauCeti.LocalCoefficientSystem.isLocallyRepresentedSection_iff`). -/
+/-- A family of local classes $`s(x) \in H_k(M, M \setminus \{x\}; L)` indexed by the points of
+$`V \subseteq M` is a _locally represented section_ over {lean}`V` if every point of {lean}`V` has a
+neighbourhood $`B \subseteq V` with a class of $`H_k(M, M \setminus B; L)` whose restriction to
+every point $`y \in B` is $`s(y)`. On a manifold the neighbourhood may be taken to be a closed ball
+of a chart
+({forward}`IsLocallyRepresentedSection.exists_twistedHomologyComplRestriction_eq_closedBall`), and
+for open {lean}`V` these are the transport-compatible sections
+({forward}`TauCeti.LocalCoefficientSystem.isLocallyRepresentedSection_iff`). -/
 def IsLocallyRepresentedSection (k : ℕ) (V : Set M)
     (s : ∀ x : V, L.twistedLocalHomology {x.val} k) : Prop :=
   ∀ x : V, ∃ B ∈ 𝓝 (x : M), ∃ hBV : B ⊆ V, ∃ β : L.twistedLocalHomology B k,
     ∀ y (hy : y ∈ B),
       L.twistedHomologyComplRestriction (singleton_subset_iff.2 hy) k β = s ⟨y, hBV hy⟩
 
-/-- Unfolding `TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection`. -/
+/-- Unfolding {name}`TauCeti.LocalCoefficientSystem.IsLocallyRepresentedSection`. -/
 theorem isLocallyRepresentedSection_def {k : ℕ} {V : Set M}
     {s : ∀ x : V, L.twistedLocalHomology {x.val} k} :
     L.IsLocallyRepresentedSection k V s ↔
@@ -111,10 +115,11 @@ variable [T2Space M] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable (E) in
 omit [T2Space M] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
-/-- **Locally represented sections are represented on coordinate balls.** If `s` is a locally
-represented section over `V`, then every `x ∈ V` is the centre of a closed ball `K` of its chart,
-with `K` in the target of the chart and its image a neighbourhood of `x` inside `V`, such that
-some class of `Hₖ(M, M ∖ K; L)` restricts to `s y` at every point `y` of the image. -/
+/-- *Locally represented sections are represented on coordinate balls.* If {lean}`s` is a locally
+represented section over {lean}`V`, then every $`x \in V` is the centre of a closed ball $`K` of its
+chart, with $`K` in the target of the chart and its image a neighbourhood of {lean}`x` inside
+{lean}`V`, such that some class of $`H_k(M, M \setminus K; L)` restricts to $`s(y)` at every point
+$`y` of the image. -/
 theorem IsLocallyRepresentedSection.exists_twistedHomologyComplRestriction_eq_closedBall {k : ℕ}
     {V : Set M} {s : ∀ x : V, L.twistedLocalHomology {x.val} k}
     (hs : L.IsLocallyRepresentedSection k V s) (x : V) :
@@ -133,9 +138,9 @@ theorem IsLocallyRepresentedSection.exists_twistedHomologyComplRestriction_eq_cl
   rw [twistedHomologyComplRestriction_comp_apply]
   exact hβ y (hrB hy)
 
-/-- **Locally represented sections are parallel.** A locally represented section of twisted
-local homology over `V` is compatible with the transport of local homology along every path class
-in `V`. -/
+/-- *Locally represented sections are parallel.* A locally represented section of twisted local
+homology over {lean}`V` is compatible with the transport of local homology along every path class in
+{lean}`V`. -/
 theorem IsLocallyRepresentedSection.twistedLocalHomologyTransport_eq {k : ℕ} {V : Set M}
     {s : ∀ x : V, L.twistedLocalHomology {x.val} k} (hs : L.IsLocallyRepresentedSection k V s)
     {x y : FundamentalGroupoid V} (f : x ⟶ y) :
@@ -166,13 +171,13 @@ theorem IsLocallyRepresentedSection.twistedLocalHomologyTransport_eq {k : ℕ} {
     -- `σ` unfolded (a local definition) and the points of `V` written as subtype pairs.
     rwa [Functor.comp_map, FundamentalGroupoid.map_map, ← Path.Homotopic.Quotient.mk_map]
 
-/-- **Transport-compatible sections are represented on coordinate balls.** Let `V` be open and
-let `s` be a family of local classes `s x ∈ Hₖ(M, M ∖ {x}; L)`, `x ∈ V`, compatible with the
-transport of twisted local homology along path classes in `V`. Then every `x ∈ V` is the centre
-of a closed ball `K` of its chart, with `K` in the target of the chart and its image a
-neighbourhood of `x` inside `V`, such that some class of `Hₖ(M, M ∖ K; L)` restricts to `s y` at
-every point `y` of the image. This is `TauCeti.exists_map_eq_of_transport` for twisted local
-homology. -/
+/-- *Transport-compatible sections are represented on coordinate balls.* Let {lean}`V` be open and
+let {lean}`s` be a family of local classes $`s(x) \in H_k(M, M \setminus \{x\}; L)`, $`x \in V`,
+compatible with the transport of twisted local homology along path classes in {lean}`V`. Then every
+$`x \in V` is the centre of a closed ball $`K` of its chart, with $`K` in the target of the chart
+and its image a neighbourhood of {lean}`x` inside {lean}`V`, such that some class of
+$`H_k(M, M \setminus K; L)` restricts to $`s(y)` at every point $`y` of the image. This is
+{name}`TauCeti.exists_map_eq_of_transport` for twisted local homology. -/
 theorem exists_twistedHomologyComplRestriction_eq_of_transport {k : ℕ} {V : Set M}
     (hV : IsOpen V) {s : ∀ x : V, L.twistedLocalHomology {x.val} k}
     (hs : ∀ {x y : FundamentalGroupoid V} (f : x ⟶ y),
@@ -204,9 +209,10 @@ theorem exists_twistedHomologyComplRestriction_eq_of_transport {k : ℕ} {V : Se
     FundamentalGroupoid.mk _ ⟶ FundamentalGroupoid.mk _)
   rwa [hmap] at hst
 
-/-- **Locally represented sections are the transport-compatible ones.** Over an open set `V`, a
-family of local classes `s x ∈ Hₖ(M, M ∖ {x}; L)` is a locally represented section if and only if
-it is compatible with the transport of twisted local homology along every path class in `V`. -/
+/-- *Locally represented sections are the transport-compatible ones.* Over an open set {lean}`V`, a
+family of local classes $`s(x) \in H_k(M, M \setminus \{x\}; L)` is a locally represented section if
+and only if it is compatible with the transport of twisted local homology along every path class in
+{lean}`V`. -/
 theorem isLocallyRepresentedSection_iff {k : ℕ} {V : Set M} (hV : IsOpen V)
     {s : ∀ x : V, L.twistedLocalHomology {x.val} k} :
     L.IsLocallyRepresentedSection k V s ↔
@@ -227,12 +233,12 @@ variable [T2Space M] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (L : LocalCoefficientSystem.{u, u, u} R (TopCat.of M))
 
 variable (E) in
-/-- **Locally represented sections are natural transformations.** Over an open set `V`, the
-locally represented sections of twisted local homology in degree `k` correspond to the natural
-transformations from the constant functor on the rank-one module `R` to the local homology system
-`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem` restricted to the fundamental groupoid
-of `V`. A section `s` gives the transformation sending `r` to `r • s x` at `x`, and a
-transformation gives the section of its values at `1`. -/
+/-- *Locally represented sections are natural transformations.* Over an open set {lean}`V`, the
+locally represented sections of twisted local homology in degree {lean}`k` correspond to the natural
+transformations from the constant functor on the rank-one module {lean}`R` to the local homology
+system {name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem` restricted to the
+fundamental groupoid of {lean}`V`. A section $`s` gives the transformation sending $`r` to
+$`r \cdot s x` at $`x`, and a transformation gives the section of its values at $`1`. -/
 def locallyRepresentedSectionEquivHom (k : ℕ) {V : Set M} (hV : IsOpen V) :
     {s : ∀ x : V, L.twistedLocalHomology {x.val} k // L.IsLocallyRepresentedSection k V s} ≃
       ((Functor.const (FundamentalGroupoid V)).obj (ModuleCat.of R R) ⟶
@@ -289,12 +295,13 @@ section Compact
 variable [T2Space M] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ChartedSpace E M] {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, u, u} R (TopCat.of M))
 
-/-- **Gluing a locally represented section over a compact set.** On a manifold of dimension `n`,
-a locally represented section of twisted local homology in degree `n` over a set `V` containing a
-compact set `A` comes from exactly one class of `Hₙ(M, M ∖ A; L)`: the class whose restriction to
-every point `x ∈ A` is the value of the section at `x`. This is Hatcher's Lemma 3.27(a) with
-local coefficients
-(`TauCeti.LocalCoefficientSystem.existsUnique_twistedHomologyComplRestriction_eq_of_isCompact`). -/
+/-- *Gluing a locally represented section over a compact set.* On a manifold of dimension {lean}`n`,
+a locally represented section of twisted local homology in degree {lean}`n` over a set {lean}`V`
+containing a compact set {lean}`A` comes from exactly one class of $`H_n(M, M \setminus A; L)`: the
+class whose restriction to every point $`x \in A` is the value of the section at $`x`. This is
+Hatcher's Lemma 3.27(a) with local coefficients
+({name}`TauCeti.LocalCoefficientSystem.existsUnique_twistedHomologyComplRestriction_eq_of_isCompact`).
+-/
 theorem IsLocallyRepresentedSection.existsUnique_twistedHomologyComplRestriction_eq {n : ℕ}
     (hn : Module.finrank ℝ E = n) {V : Set M} {s : ∀ x : V, L.twistedLocalHomology {x.val} n}
     (hs : L.IsLocallyRepresentedSection n V s) {A : Set M} (hA : IsCompact A) (hAV : A ⊆ V) :

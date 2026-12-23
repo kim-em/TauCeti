@@ -14,44 +14,47 @@ import Mathlib.Analysis.Normed.Ring.Units
 import TauCeti.Analysis.Analytic.ConvergenceRadius
 import TauCeti.Analysis.Analytic.TaylorSeries
 import TauCeti.Analysis.Normed.Operator.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonresonant constant reduction for a contracting dilation
 
-A system `Y(qz) = F(z) Y(z)` with `F` analytic at zero and `C = F(0)` invertible admits an
-analytic gauge `H` from `C` to `F` when `‖q‖ < 1` and the coefficient operators
-`X ↦ q ^ m • (X * C) - C * X` are bijective in every positive degree. The gauge with `H(0) = 1`
-is unique as a germ. The proof applies to matrices and, more generally, to complete normed
-algebras.
+A system $`Y(qz) = F(z) Y(z)` with $`F` analytic at zero and $`C = F(0)` invertible admits an
+analytic gauge $`H` from $`C` to $`F` when $`\|q\| < 1` and the coefficient operators
+$`X \mapsto q^m \cdot (X \cdot C) - C \cdot X` are bijective in every positive degree. The gauge
+with $`H(0) = 1` is unique as a germ. The proof applies to matrices and, more generally, to complete
+normed algebras.
 
-The coefficient operators converge to negative left multiplication by `C`. Their inverses are
+The coefficient operators converge to negative left multiplication by $`C`. Their inverses are
 therefore bounded uniformly in the degree. On a sufficiently small disc the weighted sum of
-positive-degree coefficient norms of `F` is small enough to control the gauge recurrence.
+positive-degree coefficient norms of $`F` is small enough to control the gauge recurrence.
 
-The coefficient comparison uses `HasFPowerSeriesAt.coeff_mul` for the Cauchy product and
-`TauCeti.taylorSeries_inj` to identify analytic germs from their coefficients.
+The coefficient comparison uses {name}`HasFPowerSeriesAt.coeff_mul` for the Cauchy product and
+{name}`TauCeti.taylorSeries_inj` to identify analytic germs from their coefficients.
 
 ## Main results
 
-* `TauCeti.constantReductionOperatorCLM`, `TauCeti.constantReductionOperator`: the degree-`n + 1`
-  constant-reduction coefficient operator and its linear dependence on `C`.
-* `TauCeti.constantReductionCoeff` gives the normalized coefficient recurrence,
-  `TauCeti.norm_constantReductionCoeff_mul_pow_le_of_sum_le` bounds its growth from weighted input
-  partial sums. `FormalMultilinearSeries.le_radius_constantReductionCoeff` bounds its radius
-  from below.
-* `HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_iff` and
-  `HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_of_constantReductionCoeff` characterize
+* {forward}`TauCeti.constantReductionOperatorCLM`, {forward}`TauCeti.constantReductionOperator`: the
+  degree-$`n + 1` constant-reduction coefficient operator and its linear dependence on $`C`.
+* {forward}`TauCeti.constantReductionCoeff` gives the normalized coefficient recurrence,
+  {forward}`TauCeti.norm_constantReductionCoeff_mul_pow_le_of_sum_le` bounds its growth from
+  weighted input partial sums. {forward}`FormalMultilinearSeries.le_radius_constantReductionCoeff`
+  bounds its radius from below.
+* {forward}`HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_iff` and
+  {forward}`HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_of_constantReductionCoeff` characterize
   and verify the horizontal equation from its power series coefficients.
-* `AnalyticAt.exists_comp_mul_mul_eq_mul` constructs the normalized gauge and shows that its
-  inverse is analytic near zero.
-* `AnalyticAt.eventuallyEq_of_comp_mul_mul_eq_mul` gives uniqueness for a fixed initial
+* {forward}`AnalyticAt.exists_comp_mul_mul_eq_mul` constructs the normalized gauge and shows that
+  its inverse is analytic near zero.
+* {forward}`AnalyticAt.eventuallyEq_of_comp_mul_mul_eq_mul` gives uniqueness for a fixed initial
   value.
 
 ## References
 
 * J. Sauloy, *Systèmes aux q-différences singuliers réguliers : classification, matrice de
   connexion et monodromie*, Ann. Inst. Fourier 50 (2000), §1.1.1,
-  <https://www.numdam.org/item/AIF_2000__50_4_1021_0/>. The recurrence here uses a
+  {url}`https://www.numdam.org/item/AIF_2000__50_4_1021_0/`. The recurrence here uses a
   contracting shift.
 -/
 
@@ -64,11 +67,12 @@ namespace TauCeti
 
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- The operator `X ↦ a • (X * C) - C * X`, viewed as a continuous linear map in `C`. -/
+/-- The operator $`X \mapsto a \cdot (X \cdot C) - C \cdot X`, viewed as a continuous linear map in
+$`C`. -/
 def constantReductionOperatorCLMOfScalar (a : 𝕜) : A →L[𝕜] A →L[𝕜] A :=
   a • (ContinuousLinearMap.mul 𝕜 A).flip - ContinuousLinearMap.mul 𝕜 A
 
-/-- Evaluation of the coefficient operator with scalar multiplier `a`. -/
+/-- Evaluation of the coefficient operator with scalar multiplier {lean}`a`. -/
 @[simp]
 theorem constantReductionOperatorCLMOfScalar_apply (a : 𝕜) (C X : A) :
     constantReductionOperatorCLMOfScalar a C X = a • (X * C) - C * X := by
@@ -87,29 +91,29 @@ theorem continuous_constantReductionOperatorCLMOfScalar :
   unfold constantReductionOperatorCLMOfScalar
   fun_prop
 
-/-- The degree-`n + 1` constant-reduction coefficient operator as a continuous linear map in the
-constant term `C`. -/
+/-- The degree-$`n + 1` constant-reduction coefficient operator as a continuous linear map in the
+constant term $`C`. -/
 def constantReductionOperatorCLM (q : 𝕜) (n : ℕ) : A →L[𝕜] A →L[𝕜] A :=
   constantReductionOperatorCLMOfScalar (q ^ (n + 1))
 
-/-- The degree-`n + 1` operator specializes the linear map at scalar `q ^ (n + 1)`. -/
+/-- The degree-$`n + 1` operator specializes the linear map at scalar $`q^{n + 1}`. -/
 theorem constantReductionOperatorCLM_eq (q : 𝕜) (n : ℕ) :
     constantReductionOperatorCLM (A := A) q n =
       constantReductionOperatorCLMOfScalar (q ^ (n + 1)) := by
   rw [constantReductionOperatorCLM]
 
-/-- The coefficient operator in degree `n + 1` of the constant-reduction equation. -/
+/-- The coefficient operator in degree $`n + 1` of the constant-reduction equation. -/
 def constantReductionOperator (q : 𝕜) (C : A) (n : ℕ) : A →L[𝕜] A :=
   constantReductionOperatorCLM q n C
 
-/-- Evaluation of `TauCeti.constantReductionOperatorCLM` recovers
-`TauCeti.constantReductionOperator`. -/
+/-- Evaluation of {name}`TauCeti.constantReductionOperatorCLM` recovers
+{name}`TauCeti.constantReductionOperator`. -/
 @[simp]
 theorem constantReductionOperatorCLM_apply (q : 𝕜) (n : ℕ) (C : A) :
     constantReductionOperatorCLM q n C = constantReductionOperator q C n := by
   rw [constantReductionOperator]
 
-/-- Evaluation of the degree-`n + 1` constant-reduction coefficient operator. -/
+/-- Evaluation of the degree-$`n + 1` constant-reduction coefficient operator. -/
 @[simp]
 theorem constantReductionOperator_apply (q : 𝕜) (C X : A) (n : ℕ) :
     constantReductionOperator q C n X = q ^ (n + 1) • (X * C) - C * X := by
@@ -142,7 +146,7 @@ theorem forall_isUnit_constantReductionOperator_iff_bijective [CompleteSpace A] 
     simpa only [← constantReductionOperator_apply] using h (n + 1) (Nat.succ_pos n)
 
 /-- For a contracting dilation with invertible constant term, the norms of the inverses of the
-positive-degree coefficient operators are bounded uniformly in the degree. Here `Ring.inverse`
+positive-degree coefficient operators are bounded uniformly in the degree. Here {name}`Ring.inverse`
 assigns zero at nonunits. -/
 theorem bddAbove_norm_inverse_constantReductionOperator [CompleteSpace A] {q : 𝕜}
     (hq : ‖q‖ < 1) {C : A} (hC : IsUnit C) :
@@ -159,8 +163,9 @@ theorem bddAbove_norm_inverse_constantReductionOperator [CompleteSpace A] {q : �
     rwa [IsUnit.unit_spec]
   exact ((NormedRing.inverse_continuousAt hL.unit).tendsto.comp hlim').norm.bddAbove_range
 
-/-- The normalized constant-reduction coefficients, with `a` the input coefficients and
-`B n` the inverse operator used to compute the coefficient in degree `n + 1`. -/
+/-- The normalized constant-reduction coefficients, with {lean}`a` the input coefficients and
+{lean}`B` applied to $`n` the inverse operator used to compute the coefficient in degree $`n + 1`.
+-/
 def constantReductionCoeff (B : ℕ → A →L[𝕜] A) (a : ℕ → A) : ℕ → A
   | 0 => 1
   | n + 1 => B n (∑ j ∈ range (n + 1), a (j + 1) * constantReductionCoeff B a (n - j))
@@ -172,7 +177,7 @@ decreasing_by exact Nat.lt_succ_of_le (Nat.sub_le _ _)
 theorem constantReductionCoeff_zero (B : ℕ → A →L[𝕜] A) (a : ℕ → A) :
     constantReductionCoeff B a 0 = 1 := by rw [constantReductionCoeff]
 
-/-- The constant-reduction coefficient in degree `n + 1` is obtained by applying `B n` to the
+/-- The constant-reduction coefficient in degree $`n + 1` is obtained by applying {lean}`B n` to the
 convolution of the positive-degree input coefficients with the preceding gauge coefficients. -/
 @[simp]
 theorem constantReductionCoeff_succ (B : ℕ → A →L[𝕜] A) (a : ℕ → A) (n : ℕ) :
@@ -181,7 +186,7 @@ theorem constantReductionCoeff_succ (B : ℕ → A →L[𝕜] A) (a : ℕ → A)
   rw [constantReductionCoeff]
 
 /-- If the operator norm bound times each weighted partial sum of positive-degree input
-coefficients is at most one, the weighted gauge coefficients are bounded by `‖(1 : A)‖`. -/
+coefficients is at most one, the weighted gauge coefficients are bounded by $`\|(1 : A)\|`. -/
 theorem norm_constantReductionCoeff_mul_pow_le (B : ℕ → A →L[𝕜] A) {K : ℝ}
     (hB : ∀ n, ‖B n‖ ≤ K) (a : ℕ → A) (r : ℝ≥0)
     (ha : ∀ n : ℕ, K * (∑ j ∈ range (n + 1), ‖a (j + 1)‖ * (r : ℝ) ^ (j + 1)) ≤ 1)
@@ -214,9 +219,10 @@ theorem norm_constantReductionCoeff_mul_pow_le (B : ℕ → A →L[𝕜] A) {K :
         rw [← mul_assoc]
         simpa only [one_mul] using mul_le_mul_of_nonneg_right (ha n) (norm_nonneg (1 : A))
 
-/-- Given an operator norm bound `K` on `B` and a uniform bound `S` on the weighted partial sums
-`∑ j ∈ range (n + 1), ‖a (j + 1)‖ * s ^ (j + 1)` at radius `s ≥ 0`, the gauge coefficients
-satisfy `‖constantReductionCoeff B a n‖ * ((1 + K * S)⁻¹ * s) ^ n ≤ ‖(1 : A)‖`. -/
+/-- Given an operator norm bound {lean}`K` on {lean}`B` and a uniform bound {lean}`S` on the
+weighted partial sums {lean}`∑ j ∈ range (n + 1), ‖a (j + 1)‖ * s ^ (j + 1)` at radius $`s \ge 0`,
+the gauge coefficients satisfy
+{lean}`‖constantReductionCoeff B a n‖ * ((1 + K * S)⁻¹ * s) ^ n ≤ ‖(1 : A)‖`. -/
 theorem norm_constantReductionCoeff_mul_pow_le_of_sum_le (B : ℕ → A →L[𝕜] A) {K : ℝ}
     (hB : ∀ n, ‖B n‖ ≤ K) (a : ℕ → A) {s S : ℝ} (hs : 0 ≤ s)
     (ha : ∀ n : ℕ, ∑ j ∈ range (n + 1), ‖a (j + 1)‖ * s ^ (j + 1) ≤ S) (n : ℕ) :
@@ -254,9 +260,9 @@ theorem norm_constantReductionCoeff_mul_pow_le_of_sum_le (B : ℕ → A →L[�
   simpa only [NNReal.coe_mul, htval, hsval] using
     norm_constantReductionCoeff_mul_pow_le B hB a (t * s₀) hsmall n
 
-/-- A bound `S` on the weighted sum of positive-degree input coefficients at radius `s`,
-together with an operator norm bound `K`, gives the gauge radius lower bound
-`(1 + K * S)⁻¹ * s`. The same bounds give a common radius for a family of inputs. -/
+/-- A bound {lean}`S` on the weighted sum of positive-degree input coefficients at radius {lean}`s`,
+together with an operator norm bound {lean}`K`, gives the gauge radius lower bound
+$`(1 + K \cdot S)^{-1} \cdot s`. The same bounds give a common radius for a family of inputs. -/
 theorem _root_.FormalMultilinearSeries.le_radius_constantReductionCoeff
     (p : FormalMultilinearSeries 𝕜 𝕜 A)
     (B : ℕ → A →L[𝕜] A) {K : ℝ} (hB : ∀ n, ‖B n‖ ≤ K)
@@ -291,8 +297,8 @@ theorem _root_.FormalMultilinearSeries.radius_pos_constantReductionCoeff
 
 variable {F H G : 𝕜 → A} {p u : FormalMultilinearSeries 𝕜 𝕜 A}
 
-/-- The horizontal equation from the constant system `F(0)` to `F` holds near zero exactly when
-`H(0)` commutes with `F(0)` and the positive-degree coefficient recurrence holds. -/
+/-- The horizontal equation from the constant system $`F(0)` to {lean}`F` holds near zero exactly
+when $`H(0)` commutes with $`F(0)` and the positive-degree coefficient recurrence holds. -/
 theorem _root_.HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_iff
     (hF : HasFPowerSeriesAt F p 0) (hH : HasFPowerSeriesAt H u 0) (q : 𝕜) :
     (∀ᶠ z in 𝓝 0, H (q * z) * F 0 = F z * H z) ↔
@@ -342,10 +348,11 @@ theorem _root_.HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_iff
       | 0 => (hcoeff 0).mpr (hzero.mpr hz)
       | n + 1 => (hcoeff (n + 1)).mpr ((hsucc n).mpr (hs n))
 
-/-- If `F` has power series `p` at `0`, every `constantReductionOperator q (F 0) n` is a unit,
-and `H` has power series `mkPiRingSeries 𝕜 (constantReductionCoeff B p.coeff)` at `0` where
-`B n = Ring.inverse (constantReductionOperator q (F 0) n)`, then `H` satisfies the horizontal
-equation `H (q * z) * F 0 = F z * H z` near `0`. -/
+/-- If {lean}`F` has power series {lean}`p` at $`0`, every {lean}`constantReductionOperator q (F 0)`
+applied to $`n` is a unit, and {lean}`H` has power series {name}`mkPiRingSeries` over {lean}`𝕜` of
+the coefficients {name}`constantReductionCoeff` built from $`B` and {lean}`p.coeff` at $`0` where
+$`B` is {lean}`fun n : ℕ ↦ Ring.inverse (constantReductionOperator q (F 0) n)`, then {lean}`H`
+satisfies the horizontal equation $`H(q \cdot z) \cdot F(0) = F(z) \cdot H(z)` near $`0`. -/
 theorem _root_.HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_of_constantReductionCoeff
     (hF : HasFPowerSeriesAt F p 0) {q : 𝕜}
     (hunit : ∀ n : ℕ, IsUnit (constantReductionOperator q (F 0) n))
@@ -361,7 +368,7 @@ theorem _root_.HasFPowerSeriesAt.eventually_comp_mul_mul_eq_mul_of_constantReduc
   rw [← mul_apply_eq_comp, Ring.mul_inverse_cancel _ (hunit n), one_apply_eq_self]
 
 /-- Under positive-degree nonresonance, two analytic solutions of the horizontal equation from
-the constant system `F(0)` to `F` with the same initial value agree near zero. -/
+the constant system $`F(0)` to {lean}`F` with the same initial value agree near zero. -/
 theorem _root_.AnalyticAt.eventuallyEq_of_comp_mul_mul_eq_mul
     (hF : AnalyticAt 𝕜 F 0) (hH : AnalyticAt 𝕜 H 0) (hG : AnalyticAt 𝕜 G 0)
     {q : 𝕜} (hres : ∀ m : ℕ, 0 < m →
@@ -385,7 +392,7 @@ theorem _root_.AnalyticAt.eventuallyEq_of_comp_mul_mul_eq_mul
     rw [hHu n, hGv n]
     exact sum_congr rfl fun j _ ↦ by rw [ih (n - j) (Nat.lt_succ_of_le (Nat.sub_le _ _))]
 
-/-- A contracting, nonresonant analytic system with invertible constant term `F 0` has a
+/-- A contracting, nonresonant analytic system with invertible constant term {lean}`F 0` has a
 normalized analytic gauge from its constant system at zero. The gauge is invertible near zero and
 its inverse is analytic there. -/
 theorem _root_.AnalyticAt.exists_comp_mul_mul_eq_mul [CompleteSpace A]

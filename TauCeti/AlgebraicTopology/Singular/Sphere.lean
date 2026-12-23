@@ -33,34 +33,35 @@ set_option doc.verso true
 # The homology of spheres
 
 For a point $`p` of the unit sphere $`S` of a real normed space, the complements of $`p` and of
-$`-p` form an open cover of $`S` by two contractible sets whose intersection is `S ∖ {p, -p}`. The
-reduced Mayer–Vietoris connecting morphism of this cover is therefore an isomorphism
-`Hₖ₊₁(S) ≅ H_redₖ(S ∖ {p, -p})` in every degree. In a real inner product space, `S ∖ {p, -p}` is
-homotopy equivalent to the unit sphere of the orthogonal complement `(ℝ ∙ p)ᗮ`, and composing gives
-the isomorphism `H_redₖ₊₁(S) ≅ H_redₖ(S ∩ (ℝ ∙ p)ᗮ)`, lowering both the sphere's dimension and the
-degree.
+$`-p` form an open cover of $`S` by two contractible sets whose intersection is
+$`S \setminus \{p, -p\}`. The reduced Mayer–Vietoris connecting morphism of this cover is therefore
+an isomorphism $`H_{k+1}(S) \cong H^{\mathrm{red}}_{k}(S \setminus \{p, -p\})` in every degree. In a
+real inner product space, $`S \setminus \{p, -p\}` is homotopy equivalent to the unit sphere of the
+orthogonal complement $`(\mathbb{R} \cdot p)^{\perp}`, and composing gives the isomorphism
+$`H^{\mathrm{red}}_{k+1}(S) \cong H^{\mathrm{red}}_{k}(S \cap (\mathbb{R} \cdot p)^{\perp})`,
+lowering both the sphere's dimension and the degree.
 
 Iterating this suspension isomorphism down to the zero-sphere, whose reduced homology is one copy
 of the coefficient object in degree zero and vanishes above, computes the reduced homology of the
 unit sphere of an $`(n + 1)`-dimensional real inner product space: it is one copy of the
 coefficient object in degree $`n` and vanishes in every other degree.
 
-The identification with the coefficient object, that is, the generator of `H_redₙ(Sⁿ)`, is
-determined by an orthonormal basis $`b` indexed by {forward_lean}`Fin (n + 1)`: the suspension
-isomorphisms are taken at the last basis vector, then at the last remaining one on the equator, and
-so on, down to the zero-sphere `{b 0, -b 0}` with generator `[-b 0] - [b 0]`. The suspension
-isomorphism is natural under linear isometries carrying one pole to the other, so a linear isometry
-carrying the basis $`b` to a basis $`c` carries the generator determined by $`b` to the generator
-determined by $`c`.
+The identification with the coefficient object, that is, the generator of
+$`H^{\mathrm{red}}_{n}(S^n)`, is determined by an orthonormal basis $`b` indexed by
+{forward_lean}`Fin (n + 1)`: the suspension isomorphisms are taken at the last basis vector, then at
+the last remaining one on the equator, and so on, down to the zero-sphere $`\{b(0), -b(0)\}` with
+generator $`[-b(0)] - [b(0)]`. The suspension isomorphism is natural under linear isometries
+carrying one pole to the other, so a linear isometry carrying the basis $`b` to a basis $`c` carries
+the generator determined by $`b` to the generator determined by $`c`.
 
-The generator depends on $`b` only through its orientation.  A linear isometry negating `b 0` and
+The generator depends on $`b` only through its orientation. A linear isometry negating $`b(0)` and
 fixing the other basis vectors fixes the last one, so it commutes with the suspension isomorphisms
-and acts by $`-1`, as it swaps the two points of the zero-sphere `{b 0, -b 0}`.  Every reflection
-has this form for a suitable basis, so it acts by $`-1` on `H_redₙ(S)`; by the Cartan–Dieudonné
-theorem every linear isometry is a product of reflections, so it acts by the sign of its
-determinant.  Applied to the isometry carrying one orthonormal basis to another, this shows that
-bases of the same orientation determine the same generator and bases of opposite orientations
-determine opposite generators.  In particular the antipodal map acts by $`(-1)^{n + 1}`.
+and acts by $`-1`, as it swaps the two points of the zero-sphere $`\{b(0), -b(0)\}`. Every
+reflection has this form for a suitable basis, so it acts by $`-1` on $`H^{\mathrm{red}}_{n}(S)`; by
+the Cartan–Dieudonné theorem every linear isometry is a product of reflections, so it acts by the
+sign of its determinant. Applied to the isometry carrying one orthonormal basis to another, this
+shows that bases of the same orientation determine the same generator and bases of opposite
+orientations determine opposite generators. In particular the antipodal map acts by $`(-1)^{n + 1}`.
 
 Mathlib's {forward_lean}`TopCat.sphere n` is the universe lift of the unit sphere of
 {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`; through {name}`TauCeti.diskBoundaryHomeomorph` it is
@@ -69,11 +70,11 @@ so the same computation applies to it, and the standard basis of that space give
 generator.
 
 For the unit circle $`S` of a two-dimensional real inner product space, the explicit form of the
-Mayer–Vietoris sequence is recorded directly: the cover is by the two open arcs `S ∖ {p}` and
-`S ∖ {-p}`, whose intersection `S ∖ {p, -p}` consists of two open arcs, the path components of any
-of its points $`x` and of $`-x`. The connecting morphism `H₁(S) ⟶ H₀(S ∖ {p, -p})` identifies
-$`H_1(S)` with one copy of the coefficient object and sends the resulting generator to
-$`[-x] - [x]`.
+Mayer–Vietoris sequence is recorded directly: the cover is by the two open arcs $`S \setminus \{p\}`
+and $`S \setminus \{-p\}`, whose intersection $`S \setminus \{p, -p\}` consists of two open arcs,
+the path components of any of its points $`x` and of $`-x`. The connecting morphism
+$`H_1(S) \to H_0(S \setminus \{p, -p\})` identifies $`H_1(S)` with one copy of the coefficient
+object and sends the resulting generator to $`[-x] - [x]`.
 
 Coefficients are an object $`R` of an abelian category with coproducts.
 
@@ -82,22 +83,23 @@ Coefficients are an object $`R` of an abelian category with coproducts.
 * {forward}`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_singleton`: the unit sphere
   minus a point is acyclic.
 * {forward}`TauCeti.isIso_reducedMayerVietorisδ_sphere`: the reduced Mayer–Vietoris connecting
-  morphism `Hₖ₊₁(S) ⟶ H_redₖ(S ∖ {p, -p})` of the cover of $`S` by the complements of $`p` and $`-p`
-  is an isomorphism.
+  morphism $`H_{k+1}(S) \to H^{\mathrm{red}}_{k}(S \setminus \{p, -p\})` of the cover of $`S` by the
+  complements of $`p` and $`-p` is an isomorphism.
 * {forward}`TauCeti.reducedSingularHomologySphereSuccIso`: the isomorphism
-  `H_redₖ₊₁(S) ≅ H_redₖ(S ∩ (ℝ ∙ p)ᗮ)`, given by that connecting morphism followed by the homotopy
-  equivalence of `S ∖ {p, -p}` with the equator, and
-  {forward}`TauCeti.reducedSingularHomologySphereSuccIso_hom_naturality`: its naturality under
-  linear isometries.
+  $`H^{\mathrm{red}}_{k+1}(S) \cong H^{\mathrm{red}}_{k}(S \cap (\mathbb{R} \cdot p)^{\perp})`,
+  given by that connecting morphism followed by the homotopy equivalence of $`S \setminus \{p, -p\}`
+  with the equator, and {forward}`TauCeti.reducedSingularHomologySphereSuccIso_hom_naturality`: its
+  naturality under linear isometries.
 * {forward}`TauCeti.reducedSingularHomologySphereIsoOfFinrankEq`: the unit spheres of two
   finite-dimensional real normed spaces of the same dimension have isomorphic reduced homology,
   which transports the computations below from inner product spaces to normed spaces.
-* {forward}`TauCeti.reducedSingularHomologySphereZeroIso`: `H_red₀(S) ≅ R` for the zero-sphere, with
-  generator $`[-p] - [p]`.
+* {forward}`TauCeti.reducedSingularHomologySphereZeroIso`: $`H^{\mathrm{red}}_{0}(S) \cong R` for
+  the zero-sphere, with generator $`[-p] - [p]`.
 * {forward}`TauCeti.singularHomologySphereOneIso` and
   {forward}`TauCeti.singularHomologySphereOneIso_inv_mayerVietorisδ`: $`H_1(S) \cong R` for the
-  circle, whose generator the Mayer–Vietoris connecting morphism of the cover by `S ∖ {p}` and
-  `S ∖ {-p}` sends to $`[-x] - [x]` in the zeroth homology of `S ∖ {p, -p}`.
+  circle, whose generator the Mayer–Vietoris connecting morphism of the cover by
+  $`S \setminus \{p\}` and $`S \setminus \{-p\}` sends to $`[-x] - [x]` in the zeroth homology of
+  $`S \setminus \{p, -p\}`.
 * {forward}`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_of_ne`: for
   $`\operatorname{finrank}(\mathbb{R}, E) = n + 1`, the reduced homology of the unit sphere of $`E`
   vanishes in degrees $`k \ne n`. For the unit sphere $`S^3` of $`\mathbb{R}^4` in degrees $`1` and
@@ -106,8 +108,9 @@ Coefficients are an object $`R` of an abelian category with coproducts.
   {forward}`TauCeti.isZero_reducedSingularHomologyFunctor_two_sphere_euclideanSpace_fin_four`. For
   the unit circle {name}`Circle` of $`\mathbb{C}` the unreduced homology vanishes in degrees
   $`k \ge 2` ({forward}`TauCeti.isZero_singularHomology_circle_of_two_le`).
-* {forward}`TauCeti.reducedSingularHomologySphereIso`: the isomorphism `H_redₙ(S) ≅ R` determined by
-  an orthonormal basis of $`E` indexed by {forward_lean}`Fin (n + 1)`, with the recursion
+* {forward}`TauCeti.reducedSingularHomologySphereIso`: the isomorphism
+  $`H^{\mathrm{red}}_{n}(S) \cong R` determined by an orthonormal basis of $`E` indexed by
+  {forward_lean}`Fin (n + 1)`, with the recursion
   {forward}`TauCeti.reducedSingularHomologySphereIso_succ` and the degree-zero generator
   {forward}`TauCeti.reducedSingularHomologySphereIso_inv_ι`.
 * {forward}`TauCeti.reducedSingularHomologySphereIso_hom_naturality`: a linear isometry matching two
@@ -115,14 +118,14 @@ Coefficients are an object $`R` of an abelian category with coproducts.
   other.
 * {forward}`TauCeti.reducedSingularHomologyFunctor_map_reflection_unitSphereMap` and
   {forward}`TauCeti.reducedSingularHomologyFunctor_map_unitSphereMap`: a reflection acts on
-  `H_redₙ(S)` by $`-1`, and a linear isometry by the sign of its determinant.
+  $`H^{\mathrm{red}}_{n}(S)` by $`-1`, and a linear isometry by the sign of its determinant.
 * {forward}`TauCeti.reducedSingularHomologySphereIso_hom_eq_sign_det_smul`,
   {forward}`TauCeti.reducedSingularHomologySphereIso_eq_of_orientation_eq` and
   {forward}`TauCeti.reducedSingularHomologySphereIso_hom_eq_neg_of_orientation_ne`: the generator
   determined by an orthonormal basis depends only on its orientation, and reversing the orientation
   negates it.
 * {forward}`TauCeti.reducedSingularHomologyFunctor_map_sphere_neg`: the antipodal map acts on
-  `H_redₙ(S)` by $`(-1)^{n + 1}`.
+  $`H^{\mathrm{red}}_{n}(S)` by $`(-1)^{n + 1}`.
 * {forward}`TauCeti.singularHomologyFunctor_map_sphere_neg` and
   {forward}`TauCeti.singularHomologyMap_sphere_neg_apply`: the antipodal map acts on the ordinary
   homology $`H_{n+1}(S)` of the unit sphere of an $`(n + 2)`-dimensional space by $`(-1)^{n + 2}`.
@@ -139,14 +142,14 @@ Coefficients are an object $`R` of an abelian category with coproducts.
   {forward_lean}`TopCat.sphere n` vanishes in positive degrees other than $`n`.
 * {forward}`TauCeti.singularHomologyTopCatSphereGenerator` and
   {forward}`TauCeti.exists_eq_smul_singularHomologyTopCatSphereGenerator`: with coefficients in a
-  ring $`k`, the standard generator of `Hₙ₊₁(TopCat.sphere (n + 1); k)`, of which every class is a
+  ring $`k`, the standard generator of $`H_{n+1}(S^{n+1}; k)`, of which every class is a
   multiple.
 * {forward}`TauCeti.singularHomologyTopCatSphereGeneratorCoord`: the coordinate along the standard
-  generator, a linear equivalence `Hₙ₊₁(TopCat.sphere (n + 1); k) ≃ k` sending the generator to
-  $`1`.
+  generator, a linear equivalence from $`H_{n+1}` of {forward_lean}`TopCat.sphere (n + 1)` with
+  coefficients in $`k` to $`k` sending the generator to $`1`.
 * {forward}`ModuleCat.finrank_singularHomology_sphere`: with coefficients in a free module $`M` of
-  finite rank, `H_q(Sᵈ; M)` is free of rank $`\operatorname{rank} M` for $`q = 0` and for $`q = d`
-  (of rank `2 rank M` when $`d = q = 0`), and vanishes otherwise.
+  finite rank, $`H_q(S^d; M)` is free of rank $`\operatorname{rank} M` for $`q = 0` and for $`q = d`
+  (of rank $`2 \operatorname{rank} M` when $`d = q = 0`), and vanishes otherwise.
   {forward}`ModuleCat.finrank_singularHomology_sphere_of_finrank_eq_succ` gives the same ranks for
   the unit sphere of a real normed space of dimension $`d + 1`.
 * {forward}`ContinuousMap.HomotopyEquiv.reducedSingularHomologySphereIso`,
@@ -157,8 +160,8 @@ Coefficients are an object $`R` of an abelian category with coproducts.
   space of dimension $`n + 1` (in any universe).
 * {forward}`TauCeti.bettiNumber_sphere` and {forward}`TauCeti.bettiNumber_compl_singleton`: over a
   ring with the strong rank condition, the unit sphere of a real normed space $`E` of dimension
-  $`n + 1`, and the complement `E ∖ {y}` of a point in $`E`, have Betti number $`1` in degrees $`0`
-  and $`n` ($`2` in degree $`0` when $`n = 0`) and $`0` in every other degree.
+  $`n + 1`, and the complement $`E \setminus \{y\}` of a point in $`E`, have Betti number $`1` in
+  degrees $`0` and $`n` ($`2` in degree $`0` when $`n = 0`) and $`0` in every other degree.
 * {forward}`TauCeti.nontrivial_singularHomology_sphere`: with coefficients in a nontrivial ring, the
   top homology of the unit sphere of a real normed space of dimension at least two is nontrivial.
 
@@ -193,9 +196,10 @@ section Normed
 
 variable {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E] (p : sphere (0 : E) 1)
 
-/-- *The Mayer–Vietoris isomorphism of a sphere.* The reduced Mayer–Vietoris connecting
-morphism `Hₖ₊₁(S) ⟶ H_redₖ(S ∖ {p, -p})` of the cover of the unit sphere $`S` by the complements of
-{lean}`p` and $`-p` is an isomorphism in every degree, since both complements are contractible. -/
+/-- *The Mayer–Vietoris isomorphism of a sphere.* The reduced Mayer–Vietoris connecting morphism
+$`H_{k+1}(S) \to H^{\mathrm{red}}_{k}(S \setminus \{p, -p\})` of the cover of the unit sphere $`S`
+by the complements of {lean}`p` and $`-p` is an isomorphism in every degree, since both complements
+are contractible. -/
 theorem isIso_reducedMayerVietorisδ_sphere (k : ℕ) :
     IsIso (TopCat.reducedMayerVietorisδ R (X := TopCat.of (sphere (0 : E) 1))
       isOpen_compl_singleton isOpen_compl_singleton
@@ -222,7 +226,7 @@ def reducedSingularHomologySphereZeroIso (h : finrank ℝ E = 1) (p : sphere (0 
   haveI := zerothHomotopySphereUnique h p
   reducedSingularHomology₀Iso R (X := TopCat.of (sphere (0 : E) 1)) p ≪≫ coproductUniqueIso _
 
-/-- The generator of the reduced homology of the zero-sphere `{p, -p}` is the class
+/-- The generator of the reduced homology of the zero-sphere $`\{p, -p\}` is the class
 $`[-p] - [p]`. -/
 -- Not a simp lemma: `reducedSingularHomologyι_zero_app` rewrites the degree-zero inclusion
 -- inside the left-hand side first, so this would fail the `simpNF` linter.
@@ -277,9 +281,9 @@ private lemma eqToIso_singularHomologyFunctor_obj_obj_hom_comp
 /-- *The suspension isomorphism for the homology of spheres.* For a point {lean}`p` of the unit
 sphere $`S` of a real inner product space {lean}`E`, the reduced homology of $`S` in degree $`k + 1`
 is isomorphic to the reduced homology in degree {lean}`k` of the equator, the unit sphere of
-`(ℝ ∙ p)ᗮ`. It is the Mayer–Vietoris connecting morphism of the cover of $`S` by the complements of
-{lean}`p` and $`-p`, followed by the homotopy equivalence {name}`TauCeti.equatorHomotopyEquiv` of
-`S ∖ {p, -p}` with the equator. -/
+$`(\mathbb{R} \cdot p)^{\perp}`. It is the Mayer–Vietoris connecting morphism of the cover of $`S`
+by the complements of {lean}`p` and $`-p`, followed by the homotopy equivalence
+{name}`TauCeti.equatorHomotopyEquiv` of $`S \setminus \{p, -p\}` with the equator. -/
 def reducedSingularHomologySphereSuccIso (k : ℕ) :
     (reducedSingularHomologyFunctor R (k + 1)).obj (TopCat.of (sphere (0 : E) 1)) ≅
       (reducedSingularHomologyFunctor R k).obj (TopCat.of (sphere (0 : (ℝ ∙ (p : E))ᗮ) 1)) :=
@@ -296,7 +300,7 @@ def reducedSingularHomologySphereSuccIso (k : ℕ) :
 /-- The suspension isomorphism is the identification of reduced with ordinary homology in positive
 degrees, followed by the reduced Mayer–Vietoris connecting morphism of the cover by the complements
 of {lean}`p` and $`-p`, and by the map induced by radial projection of the orthogonal projection
-onto `(ℝ ∙ p)ᗮ`. -/
+onto $`(\mathbb{R} \cdot p)^{\perp}`. -/
 @[simp]
 lemma reducedSingularHomologySphereSuccIso_hom (k : ℕ) :
     (reducedSingularHomologySphereSuccIso R p k).hom =
@@ -394,12 +398,13 @@ private def zerothHomotopyComplUnique :
 
 /-- *The first homology of a circle through its Mayer–Vietoris sequence.* For a point {lean}`p` of
 the unit circle $`S` of a two-dimensional real inner product space, the Mayer–Vietoris connecting
-morphism of the cover of $`S` by the two open arcs `S ∖ {p}` and `S ∖ {-p}` identifies $`H_1(S)`
-with the reduced zeroth homology of their intersection, which consists of two open arcs. For a point
-{lean}`x` of that intersection, the arcs are the path components of {lean}`x` and of $`-x`, so this
-reduced homology is one copy of the coefficient object, generated by $`[-x] - [x]`. The connecting
-morphism therefore sends the generator of $`H_1(S)` determined by this isomorphism to $`[-x] - [x]`
-({forward}`TauCeti.singularHomologySphereOneIso_inv_mayerVietorisδ`). -/
+morphism of the cover of $`S` by the two open arcs $`S \setminus \{p\}` and $`S \setminus \{-p\}`
+identifies $`H_1(S)` with the reduced zeroth homology of their intersection, which consists of two
+open arcs. For a point {lean}`x` of that intersection, the arcs are the path components of {lean}`x`
+and of $`-x`, so this reduced homology is one copy of the coefficient object, generated by
+$`[-x] - [x]`. The connecting morphism therefore sends the generator of $`H_1(S)` determined by this
+isomorphism to $`[-x] - [x]` ({forward}`TauCeti.singularHomologySphereOneIso_inv_mayerVietorisδ`).
+-/
 def singularHomologySphereOneIso :
     (TopCat.toSSet.obj (TopCat.of (sphere (0 : E) 1))).homology R 1 ≅ R :=
   haveI := zerothHomotopyComplUnique hE hx
@@ -414,8 +419,8 @@ def singularHomologySphereOneIso :
 
 /-- *The Mayer–Vietoris sequence of a circle covered by two arcs.* The generator of $`H_1(S)` given
 by {name}`TauCeti.singularHomologySphereOneIso` is sent by the Mayer–Vietoris connecting morphism of
-the cover of $`S` by `S ∖ {p}` and `S ∖ {-p}` to the class $`[-x] - [x]` in the zeroth homology of
-`S ∖ {p, -p}`, the difference of points on its two arcs. -/
+the cover of $`S` by $`S \setminus \{p\}` and $`S \setminus \{-p\}` to the class $`[-x] - [x]` in
+the zeroth homology of $`S \setminus \{p, -p\}`, the difference of points on its two arcs. -/
 @[reassoc]
 lemma singularHomologySphereOneIso_inv_mayerVietorisδ :
     (singularHomologySphereOneIso R hE hx).inv ≫
@@ -502,9 +507,9 @@ private def reducedSingularHomologySphereIsoAux :
 /-- *The reduced homology of a sphere in its dimension.* An orthonormal basis {lean}`b` of a real
 inner product space {lean}`E`, indexed by {lean}`Fin (n + 1)`, determines an isomorphism between the
 reduced singular homology of the unit sphere of {lean}`E` in degree {lean}`n` and one copy of the
-coefficient object, that is, a generator of `H_redₙ(Sⁿ)`.
+coefficient object, that is, a generator of $`H^{\mathrm{red}}_{n}(S^n)`.
 
-In degree zero the sphere is `{b 0, -b 0}` and the generator is the class `[-b 0] - [b 0]`
+In degree zero the sphere is $`\{b(0), -b(0)\}` and the generator is the class $`[-b(0)] - [b(0)]`
 ({forward}`TauCeti.reducedSingularHomologySphereIso_inv_ι`). In positive degree the isomorphism is
 the suspension isomorphism {name}`TauCeti.reducedSingularHomologySphereSuccIso` at the last basis
 vector, followed by the isomorphism for the equator determined by the remaining basis vectors
@@ -535,7 +540,7 @@ lemma reducedSingularHomologySphereIso_succ {n : ℕ} (b : OrthonormalBasis (Fin
   (rfl)
 
 /-- *The generator of the reduced homology of the zero-sphere* determined by an orthonormal basis
-{lean}`b` of a one-dimensional space is the class `[-b 0] - [b 0]`. -/
+{lean}`b` of a one-dimensional space is the class $`[-b(0)] - [b(0)]`. -/
 -- Not a simp lemma: `reducedSingularHomologyι_zero_app` rewrites the degree-zero inclusion
 -- inside the left-hand side first, so this would fail the `simpNF` linter.
 @[reassoc]
@@ -547,8 +552,8 @@ lemma reducedSingularHomologySphereIso_inv_ι (b : OrthonormalBasis (Fin 1) ℝ 
   reducedSingularHomologySphereZeroIso_inv_ι R _ _
 
 /-- The degree-zero case of {forward}`TauCeti.reducedSingularHomologySphereIso_hom_naturality`,
-stated for the inverses: on the zero-sphere, {lean}`f` carries the class `[-b 0] - [b 0]` to
-`[-c 0] - [c 0]`. -/
+stated for the inverses: on the zero-sphere, {lean}`f` carries the class $`[-b(0)] - [b(0)]` to
+$`[-c(0)] - [c(0)]`. -/
 private lemma reducedSingularHomologySphereIso_inv_naturality_zero {F : Type w}
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] (b : OrthonormalBasis (Fin 1) ℝ E)
     (c : OrthonormalBasis (Fin 1) ℝ F) (f : E →ₗᵢ[ℝ] F) (hf : ∀ i, f (b i) = c i) :
@@ -564,9 +569,10 @@ private lemma reducedSingularHomologySphereIso_inv_naturality_zero {F : Type w}
 
 /-- *Naturality of the generators of the homology of spheres.* Let {lean}`b` and {lean}`c` be
 orthonormal bases of real inner product spaces {lean}`E` and {lean}`F`, indexed by
-{lean}`Fin (n + 1)`, and let {lean}`f : E →ₗᵢ[ℝ] F` be a linear isometry with `f (b i) = c i` for
-every $`i`. Then the map induced on `H_redₙ` by the restriction of {lean}`f` to the unit spheres
-carries the generator determined by {lean}`b` to the generator determined by {lean}`c`. -/
+{lean}`Fin (n + 1)`, and let {lean}`f : E →ₗᵢ[ℝ] F` be a linear isometry with $`f(b(i)) = c(i)` for
+every $`i`. Then the map induced on $`H^{\mathrm{red}}_{n}` by the restriction of {lean}`f` to the
+unit spheres carries the generator determined by {lean}`b` to the generator determined by {lean}`c`.
+-/
 @[reassoc]
 theorem reducedSingularHomologySphereIso_hom_naturality {F : Type w} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {n : ℕ} (b : OrthonormalBasis (Fin (n + 1)) ℝ E)
@@ -635,8 +641,8 @@ private lemma reducedSingularHomologySphereIso_hom_neg_zero {F : Type w} [Normed
 
 /-- *A reflection acts by $`-1` on the homology of a sphere.* For a real inner product space
 {lean}`E` of dimension $`n + 1` and a nonzero vector {lean}`v`, the reflection of {lean}`E` in the
-hyperplane {lean}`(ℝ ∙ v)ᗮ` induces $`-1` on the reduced homology `H_redₙ(S)` of the unit sphere
-$`S` of {lean}`E`. -/
+hyperplane {lean}`(ℝ ∙ v)ᗮ` induces $`-1` on the reduced homology $`H^{\mathrm{red}}_{n}(S)` of the
+unit sphere $`S` of {lean}`E`. -/
 theorem reducedSingularHomologyFunctor_map_reflection_unitSphereMap {n : ℕ}
     (hE : finrank ℝ E = n + 1) {v : E} (hv : v ≠ 0) :
     (reducedSingularHomologyFunctor R n).map (TopCat.ofHom
@@ -656,8 +662,8 @@ theorem reducedSingularHomologyFunctor_map_reflection_unitSphereMap {n : ℕ}
     rw [hb₀, real_inner_smul_left] at this
     simpa [hv] using this
 
-/-- A product of hyperplane reflections of {lean}`E` acts on `H_redₙ(S)` by the sign of its
-determinant. -/
+/-- A product of hyperplane reflections of {lean}`E` acts on $`H^{\mathrm{red}}_{n}(S)` by the sign
+of its determinant. -/
 private lemma reducedSingularHomologyFunctor_map_list_prod_reflection {n : ℕ}
     (hE : finrank ℝ E = n + 1) (l : List E) :
     (reducedSingularHomologyFunctor R n).map (TopCat.ofHom
@@ -710,7 +716,7 @@ private lemma reducedSingularHomologyFunctor_map_list_prod_reflection {n : ℕ}
 /-- *A linear isometry acts on the homology of a sphere by the sign of its determinant.* For a real
 inner product space {lean}`E` of dimension $`n + 1` and a linear isometry {lean}`f : E →ₗᵢ[ℝ] E`,
 the restriction of {lean}`f` to the unit sphere $`S` induces multiplication by
-$`\operatorname{sign}(\det f) = \pm1` on `H_redₙ(S)`. -/
+$`\operatorname{sign}(\det f) = \pm1` on $`H^{\mathrm{red}}_{n}(S)`. -/
 theorem reducedSingularHomologyFunctor_map_unitSphereMap {n : ℕ} (hE : finrank ℝ E = n + 1)
     (f : E →ₗᵢ[ℝ] E) :
     (reducedSingularHomologyFunctor R n).map
@@ -741,8 +747,8 @@ theorem singularHomologyFunctor_map_unitSphereMap {n : ℕ} (hE : finrank ℝ E 
 
 /-- *Change of basis for the generators of the homology of spheres.* For two orthonormal bases
 {lean}`b` and {lean}`c` of a real inner product space, indexed by {lean}`Fin (n + 1)`, the generator
-of `H_redₙ(S)` determined by {lean}`c` is $`\operatorname{sign}(\det_b c) = \pm1` times the
-generator determined by {lean}`b`. -/
+of $`H^{\mathrm{red}}_{n}(S)` determined by {lean}`c` is $`\operatorname{sign}(\det_b c) = \pm1`
+times the generator determined by {lean}`b`. -/
 theorem reducedSingularHomologySphereIso_hom_eq_sign_det_smul {n : ℕ}
     (b c : OrthonormalBasis (Fin (n + 1)) ℝ E) :
     (reducedSingularHomologySphereIso R c).hom =
@@ -762,7 +768,7 @@ theorem reducedSingularHomologySphereIso_hom_eq_sign_det_smul {n : ℕ}
 
 /-- *The generator of the homology of a sphere depends only on the orientation.*  Two
 orthonormal bases of a real inner product space with the same orientation determine the same
-isomorphism `H_redₙ(S) ≅ R`. -/
+isomorphism $`H^{\mathrm{red}}_{n}(S) \cong R`. -/
 theorem reducedSingularHomologySphereIso_eq_of_orientation_eq {n : ℕ}
     {b c : OrthonormalBasis (Fin (n + 1)) ℝ E}
     (h : b.toBasis.orientation = c.toBasis.orientation) :
@@ -773,7 +779,7 @@ theorem reducedSingularHomologySphereIso_eq_of_orientation_eq {n : ℕ}
 
 /-- *Reversing the orientation negates the generator of the homology of a sphere.*  Two
 orthonormal bases of a real inner product space with opposite orientations determine
-isomorphisms `H_redₙ(S) ≅ R` differing by a sign. -/
+isomorphisms $`H^{\mathrm{red}}_{n}(S) \cong R` differing by a sign. -/
 theorem reducedSingularHomologySphereIso_hom_eq_neg_of_orientation_ne {n : ℕ}
     {b c : OrthonormalBasis (Fin (n + 1)) ℝ E}
     (h : b.toBasis.orientation ≠ c.toBasis.orientation) :
@@ -783,8 +789,8 @@ theorem reducedSingularHomologySphereIso_hom_eq_neg_of_orientation_ne {n : ℕ}
 
 /-- *The antipodal map acts by $`(-1)^{n + 1}` on the homology of a sphere.* For a real inner
 product space {lean}`E` of dimension $`n + 1`, the antipodal map $`x \mapsto -x` of the unit sphere
-$`S` of {lean}`E` induces multiplication by $`(-1)^{n + 1}` on `H_redₙ(S)`, the determinant of $`-1`
-on {lean}`E`. -/
+$`S` of {lean}`E` induces multiplication by $`(-1)^{n + 1}` on $`H^{\mathrm{red}}_{n}(S)`, the
+determinant of $`-1` on {lean}`E`. -/
 theorem reducedSingularHomologyFunctor_map_sphere_neg {n : ℕ} (hE : finrank ℝ E = n + 1) :
     (reducedSingularHomologyFunctor R n).map
         (TopCat.ofHom ⟨Neg.neg, continuous_neg⟩ : TopCat.of (sphere (0 : E) 1) ⟶ _) =
@@ -816,8 +822,8 @@ theorem singularHomologyFunctor_map_sphere_neg {n : ℕ} (hE : finrank ℝ E = n
 
 /-- *The antipodal map acts by $`(-1)^{n + 2}` on the top ordinary homology of a sphere.* For a real
 inner product space {lean}`E` of dimension $`n + 2` and a ring {lean}`k`, the antipodal map
-$`x \mapsto -x` of the unit sphere $`S` of {lean}`E` acts on `Hₙ₊₁(S; k)` by $`(-1)^{n + 2}`: the
-elementwise form of {name}`TauCeti.singularHomologyFunctor_map_sphere_neg`. -/
+$`x \mapsto -x` of the unit sphere $`S` of {lean}`E` acts on $`H_{n+1}(S; k)` by $`(-1)^{n + 2}`:
+the elementwise form of {name}`TauCeti.singularHomologyFunctor_map_sphere_neg`. -/
 theorem singularHomologyMap_sphere_neg_apply (k : Type w) [Ring k] {n : ℕ}
     (hE : finrank ℝ E = n + 2)
     (y : ((singularChains k).obj (TopCat.of (sphere (0 : E) 1))).homology (n + 1)) :
@@ -864,7 +870,7 @@ def reducedSingularHomologyTopCatSphereIso (n : ℕ) :
     reducedSingularHomologySphereIso R
       ((EuclideanSpace.basisFun (ULift.{w} (Fin (n + 1))) ℝ).reindex Equiv.ulift)
 
-/-- The standard generator of `H_redₙ(TopCat.sphere n)` is the map induced by the homeomorphism
+/-- The standard generator of $`H^{\mathrm{red}}_{n}(S^n)` is the map induced by the homeomorphism
 {name}`TauCeti.diskBoundaryHomeomorph` with the unit sphere of
 {lean}`EuclideanSpace ℝ (ULift (Fin (n + 1)))`, followed by the generator
 {name}`TauCeti.reducedSingularHomologySphereIso` of that sphere determined by its standard basis. -/
@@ -920,7 +926,7 @@ theorem reducedSingularHomologyFunctor_map_diskBoundaryNeg (n : ℕ) :
 /-- *An orthogonal map acts on the homology of {lean}`TopCat.sphere n` by the sign of its
 determinant.* For a linear isometry {lean}`g` of $`\mathbb{R}^{n+1}`, its restriction
 {lean}`LinearIsometryEquiv.diskBoundaryMap g` to the boundary of the $`(n + 1)`-disk induces
-multiplication by $`\operatorname{sign}(\det g) = \pm1` on `H_redₙ`. -/
+multiplication by $`\operatorname{sign}(\det g) = \pm1` on $`H^{\mathrm{red}}_{n}`. -/
 theorem reducedSingularHomologyFunctor_map_diskBoundaryMap {n : ℕ}
     (g : EuclideanSpace ℝ (Fin (n + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 1))) :
     (reducedSingularHomologyFunctor R n).map (LinearIsometryEquiv.diskBoundaryMap.{w} g) =
@@ -950,7 +956,7 @@ theorem reducedSingularHomologyFunctor_map_diskBoundaryMap {n : ℕ}
     hdet, Preadditive.comp_zsmul, Preadditive.zsmul_comp, Category.comp_id, Category.id_comp]
 
 /-- With coefficients in a ring {lean}`k`, the top homology of {lean}`TopCat.sphere (m + 1)` is
-spanned by the standard generator: every `z ∈ H_{m+1}(S^{m+1}; k)` is $`r \cdot \iota(g)`, where
+spanned by the standard generator: every $`z \in H_{m+1}(S^{m+1}; k)` is $`r \cdot \iota(g)`, where
 $`g` is the standard generator of {name}`TauCeti.reducedSingularHomologyTopCatSphereIso` and $`r` is
 the coordinate of {lean}`z`. -/
 theorem singularHomology_topCatSphere_eq_smul_generator {k : Type w} [Ring k] (m : ℕ)
@@ -964,7 +970,7 @@ theorem singularHomology_topCatSphere_eq_smul_generator {k : Type w} [Ring k] (m
     ← reducedSingularHomologySuccIso_hom]
   exact (Iso.inv_hom_id_apply ((reducedSingularHomologySuccIso _ m).app _) z).symm
 
-/-- *The standard generator of `H_redₙ(TopCat.sphere n)`, read on the unit sphere of
+/-- *The standard generator of $`H^{\mathrm{red}}_{n}(S^n)`, read on the unit sphere of
 {lean}`EuclideanSpace ℝ (Fin (n + 1))`.* In the smallest universe, {lean}`TopCat.sphere n` is the
 universe lift of that unit sphere, and {name}`ULift.down` carries its standard generator
 {name}`TauCeti.reducedSingularHomologyTopCatSphereIso` to the generator
@@ -1015,7 +1021,7 @@ section TopCatSphereGenerator
 
 variable (k : Type w) [Ring k]
 
-/-- *The standard generator of `Hₙ₊₁(TopCat.sphere (n + 1); k)`*: the standard generator
+/-- *The standard generator of $`H_{n+1}(S^{n+1}; k)`*: the standard generator
 {name}`TauCeti.reducedSingularHomologyTopCatSphereIso` of the reduced homology, included in ordinary
 homology. -/
 def singularHomologyTopCatSphereGenerator (n : ℕ) :
@@ -1031,7 +1037,7 @@ lemma singularHomologyTopCatSphereGenerator_def (n : ℕ) :
   (rfl)
 
 /-- *The coordinate along the standard generator*: the linear equivalence
-`Hₙ₊₁(TopCat.sphere (n + 1); k) ≃ k` of the standard identification of the reduced homology
+from $`H_{n+1}(S^{n+1}; k)` to $`k` of the standard identification of the reduced homology
 {name}`TauCeti.reducedSingularHomologyTopCatSphereIso`, which sends the standard generator
 {name}`TauCeti.singularHomologyTopCatSphereGenerator` to $`1`. -/
 def singularHomologyTopCatSphereGeneratorCoord (n : ℕ) :
@@ -1057,7 +1063,7 @@ theorem singularHomologyTopCatSphereGeneratorCoord_singularHomologyTopCatSphereG
       1 := by
   rw [← singularHomologyTopCatSphereGeneratorCoord_symm_one, LinearEquiv.apply_symm_apply]
 
-/-- *Every class of `Hₙ₊₁(TopCat.sphere (n + 1); k)` is a multiple of the standard
+/-- *Every class of $`H_{n+1}(S^{n+1}; k)` is a multiple of the standard
 generator*, by its coordinate {name}`TauCeti.singularHomologyTopCatSphereGeneratorCoord`. -/
 theorem exists_eq_smul_singularHomologyTopCatSphereGenerator (n : ℕ)
     (x : ((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{w} k) (n + 1)).obj
@@ -1165,9 +1171,9 @@ instance finite_singularHomology_sphere [Module.Finite k M] (d q : ℕ) :
   finite_singularHomology_of_finite_reducedSingularHomology M q
 
 /-- *The homology of a sphere.* With coefficients in a free module {lean}`M` of finite rank,
-`H_q(Sᵈ; M)` has rank $`\operatorname{rank} M` in degree {lean}`d`, plus $`\operatorname{rank} M` in
-degree zero; so it has rank $`\operatorname{rank} M` in degrees $`0` and {lean}`d` for $`d > 0`,
-rank `2 rank M` in degree $`0` for $`d = 0`, and vanishes in every other degree. -/
+$`H_q(S^d; M)` has rank $`\operatorname{rank} M` in degree {lean}`d`, plus $`\operatorname{rank} M`
+in degree zero; so it has rank $`\operatorname{rank} M` in degrees $`0` and {lean}`d` for $`d > 0`,
+rank $`2 \operatorname{rank} M` in degree $`0` for $`d = 0`, and vanishes in every other degree. -/
 @[simp]
 theorem finrank_singularHomology_sphere [StrongRankCondition k] [Module.Free k M]
     [Module.Finite k M] (d q : ℕ) :
@@ -1178,9 +1184,10 @@ theorem finrank_singularHomology_sphere [StrongRankCondition k] [Module.Free k M
     finrank_reducedSingularHomology_sphere]
 
 /-- *The homology of the unit sphere of a normed space.* If the real normed space {lean}`E` has
-dimension $`d + 1`, then with coefficients in a free module {lean}`M` of finite rank, `H_q(S(E); M)`
-has rank $`\operatorname{rank} M` in degree {lean}`d`, plus $`\operatorname{rank} M` in degree zero,
-as for {lean}`TopCat.sphere d` ({name}`ModuleCat.finrank_singularHomology_sphere`). -/
+dimension $`d + 1`, then with coefficients in a free module {lean}`M` of finite rank,
+$`H_q(S(E); M)` has rank $`\operatorname{rank} M` in degree {lean}`d`, plus $`\operatorname{rank} M`
+in degree zero, as for {lean}`TopCat.sphere d` ({name}`ModuleCat.finrank_singularHomology_sphere`).
+-/
 theorem finrank_singularHomology_sphere_of_finrank_eq_succ [StrongRankCondition k]
     [Module.Free k M] [Module.Finite k M] {E : Type w} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {d : ℕ} (hE : Module.finrank ℝ E = d + 1) (q : ℕ) :
@@ -1205,7 +1212,7 @@ variable {X : Type w} [TopologicalSpace X]
 
 /-- *Reduced top homology of a space homotopy equivalent to $`S^n`.* For any $`n : \mathbb{N}` and
 any real normed space {lean}`F` of dimension $`n + 1`, a homotopy equivalence
-{lean}`e : X ≃ₕ Metric.sphere (0 : F) 1` induces an isomorphism `H~ₙ(X; R) ≅ R`. -/
+{lean}`e : X ≃ₕ Metric.sphere (0 : F) 1` induces an isomorphism $`\tilde{H}_n(X; R) \cong R`. -/
 def reducedSingularHomologySphereIso {n : ℕ} (e : X ≃ₕ Metric.sphere (0 : F) 1)
     (hF : Module.finrank ℝ F = n + 1) :
     (TauCeti.reducedSingularHomologyFunctor R n).obj (TopCat.of X) ≅ R :=
@@ -1244,7 +1251,7 @@ theorem isZero_reducedSingularHomology_of_sphere_of_ne {n k : ℕ}
 
 /-- *Top singular homology of a space homotopy equivalent to $`S^n` ($`1 \le n`).* For $`1 \le n`
 and {lean}`Module.finrank ℝ F = n + 1`, a homotopy equivalence
-{lean}`e : X ≃ₕ Metric.sphere (0 : F) 1` induces an isomorphism `Hₙ(X; R) ≅ R`. -/
+{lean}`e : X ≃ₕ Metric.sphere (0 : F) 1` induces an isomorphism $`H_n(X; R) \cong R`. -/
 def singularHomologySphereIso {n : ℕ} (e : X ≃ₕ Metric.sphere (0 : F) 1)
     (hF : Module.finrank ℝ F = n + 1) (hn : 1 ≤ n) :
     ((AlgebraicTopology.singularHomologyFunctor C n).obj R).obj (TopCat.of X) ≅ R :=
@@ -1299,8 +1306,8 @@ theorem bettiNumber_sphere (hE : finrank ℝ E = n + 1) (j : ℕ) :
 /-- *The Betti numbers of a punctured space.* Over a ring with the strong rank condition, the
 complement of a point in a real normed space of dimension $`n + 1` has the Betti numbers of the
 sphere $`S^n`, to which it is homotopy equivalent: $`1` in degree {lean}`n`, plus $`1` in degree
-$`0`, and $`0` in every other degree. For instance `ℝ² ∖ {0}`, like the circle, has Betti number
-$`1` in degree $`1`. -/
+$`0`, and $`0` in every other degree. For instance $`\mathbb{R}^2 \setminus \{0\}`, like the circle,
+has Betti number $`1` in degree $`1`. -/
 theorem bettiNumber_compl_singleton (hE : finrank ℝ E = n + 1) (y : E) (j : ℕ) :
     bettiNumber k ({y}ᶜ : Set E) j = (if j = n then 1 else 0) + if j = 0 then 1 else 0 := by
   rw [(complSingletonHomotopyEquivSphere y).bettiNumber_eq k j, bettiNumber_sphere k hE]
@@ -1308,9 +1315,10 @@ theorem bettiNumber_compl_singleton (hE : finrank ℝ E = n + 1) (y : E) (j : �
 end BettiNumber
 
 /-- *The top homology of a sphere is nontrivial.* With coefficients in a nontrivial ring {lean}`k`,
-the unit sphere $`S^{n+1}` of a real normed space of dimension $`n + 2` has `Hₙ₊₁(Sⁿ⁺¹; k) ≅ k`
-({name}`ContinuousMap.HomotopyEquiv.singularHomologySphereIso`), which is nontrivial. For
-$`k = \mathbb{F}_2`, a sphere of positive dimension does not have the mod-two homology of a point.
+the unit sphere $`S^{n+1}` of a real normed space of dimension $`n + 2` has
+$`H_{n+1}(S^{n+1}; k) \cong k` ({name}`ContinuousMap.HomotopyEquiv.singularHomologySphereIso`),
+which is nontrivial. For $`k = \mathbb{F}_2`, a sphere of positive dimension does not have the
+mod-two homology of a point.
 -/
 theorem nontrivial_singularHomology_sphere (k : Type w) [Ring k] [Nontrivial k] {E : Type w}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ} (hE : finrank ℝ E = n + 2) :

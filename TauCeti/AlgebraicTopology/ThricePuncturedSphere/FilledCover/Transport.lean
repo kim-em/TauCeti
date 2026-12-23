@@ -6,43 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting filled covers along isomorphisms of covers
 
-Let `h : E ≃ₜ F` be an isomorphism of covers of `ℂ ∖ {0, 1}`, a homeomorphism with `p' ∘ h = p`.
-It transports the added points of the filled cover of `p` to those of `p'` by its bijection
-`FilledPoint.congr h hh` on the components over the three punctures, preserving the local degree
-at each added point (`TauCeti.FilledCover.degree_congr`). The local-degree comparison needs
-neither finiteness nor the covering property.
+Let $`h : E \simeq_t F` be an isomorphism of covers of $`\mathbb{C} \setminus \{0, 1\}`, a
+homeomorphism with $`p' \circ h = p`. It transports the added points of the filled cover of $`p` to
+those of $`p'` by its bijection {name}`TauCeti.FilledPoint.congr` (applied to $`h` and
+the proof of $`p' \circ h = p`) on the components over the three punctures, preserving the
+local degree at each added point ({forward}`TauCeti.FilledCover.degree_congr`). The local-degree
+comparison needs neither finiteness nor the covering property.
 
-When `p` is a covering map with finite fibres, `h` extends to a homeomorphism of filled covers
-`TauCeti.FilledCover.congr`, which is `h` on `E` and is the transport of added points on the
-added points, and which commutes with the extended projections to the Riemann sphere
-(`TauCeti.FilledCover.fillMap_congr_apply`). The extension exists because the end of a filling
-chart is intrinsic to the cover (`TauCeti.FilledCover.map_chart_comap_nhds_zero`): it is the
-filter of points of the component going to infinity in `ℂ ∖ {0, 1}`, which `h` carries to the
-corresponding filter for `p'`. Thus the filled cover is functorial in isomorphisms of covers:
-the extension respects identities and composition (`TauCeti.FilledCover.congr_refl`,
-`TauCeti.FilledCover.congr_trans`).
+When $`p` is a covering map with finite fibres, $`h` extends to a homeomorphism of filled covers
+{forward}`TauCeti.FilledCover.congr`, which is $`h` on $`E` and is the transport of added points on
+the added points, and which commutes with the extended projections to the Riemann sphere
+({forward}`TauCeti.FilledCover.fillMap_congr_apply`). The extension exists because the end of a
+filling chart is intrinsic to the cover ({name}`TauCeti.FilledCover.map_chart_comap_nhds_zero`): it
+is the filter of points of the component going to infinity in $`\mathbb{C} \setminus \{0, 1\}`,
+which $`h` carries to the corresponding filter for $`p'`. Thus the filled cover is functorial in
+isomorphisms of covers: the extension respects identities and composition
+({forward}`TauCeti.FilledCover.congr_refl`, {forward}`TauCeti.FilledCover.congr_trans`).
 
 ## Main declarations
 
-* `TauCeti.FilledCover.degree_congr`: isomorphic covers have the same local degree at
+* {forward}`TauCeti.FilledCover.degree_congr`: isomorphic covers have the same local degree at
   corresponding added points.
-* `TauCeti.FilledCover.range_chart_congr`: an isomorphism of covers carries each component over a
-  puncture onto the corresponding component.
-* `TauCeti.FilledCover.congr`: the homeomorphism of filled covers extending an isomorphism of
-  covers.
-* `TauCeti.FilledCover.fillMap_congr_apply`: it commutes with the extended projections.
-* `TauCeti.FilledCover.congr_refl`, `TauCeti.FilledCover.congr_trans`: the extension respects
-  identities and composition.
+* {forward}`TauCeti.FilledCover.range_chart_congr`: an isomorphism of covers carries each component
+  over a puncture onto the corresponding component.
+* {forward}`TauCeti.FilledCover.congr`: the homeomorphism of filled covers extending an isomorphism
+  of covers.
+* {forward}`TauCeti.FilledCover.fillMap_congr_apply`: it commutes with the extended projections.
+* {forward}`TauCeti.FilledCover.congr_refl`, {forward}`TauCeti.FilledCover.congr_trans`: the
+  extension respects identities and composition.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, §1.2.7.
-* O. Forster, *Lectures on Riemann Surfaces*, §8, Theorems 8.4 and 8.5.
+* O. Forster, _Lectures on Riemann Surfaces_, §8, Theorems 8.4 and 8.5.
 -/
 
 public section
@@ -100,9 +104,9 @@ variable (hp : IsCoveringMap p) {z₀ : ThricePuncturedSphere} (hfin : Finite (p
   (h : E ≃ₜ F) (hh : p' ∘ h = p)
 include hp hfin hh
 
-/-- **An isomorphism of covers carries components onto components.** The image under `h` of the
-component of `p ⁻¹' D_q*` giving the added point `i` is the component of `p' ⁻¹' D_q*` giving the
-transported added point. -/
+/-- *An isomorphism of covers carries components onto components.* The image under {lean}`h` of the
+component of $`p^{-1}(D_q^*)` giving the added point {lean}`i` is the component of $`p'^{-1}(D_q^*)`
+giving the transported added point. -/
 theorem range_chart_congr (i : FilledPoint p) :
     range (chart p' (FilledPoint.congr h hh i)) = h '' range (chart p i) := by
   rw [← h.image_preimage (range (chart p' _))]
@@ -147,12 +151,13 @@ private theorem map_comp_chart_comap_nhds_zero (i : FilledPoint p) :
       ((finite_coe_iff.1 (hh ▸ hfin)).of_preimage h.surjective).to_subtype,
     range_chart_congr hp hfin, map_inf h.injective, map_principal, hcomap]
 
-/-- **Functoriality of the filled cover in isomorphisms of covers.** An isomorphism `h : E ≃ₜ F`
-over `ℂ ∖ {0, 1}` from a covering map `p` with finite fibres to `p'` extends to a homeomorphism
-of their filled covers. It is `h` on `E` (`TauCeti.FilledCover.congr_apply_incl`), sends the added
-point of a component to the added point of its image component
-(`TauCeti.FilledCover.congr_apply_center`), and commutes with the extended projections to the
-Riemann sphere (`TauCeti.FilledCover.fillMap_congr_apply`). -/
+/-- *Functoriality of the filled cover in isomorphisms of covers.* An isomorphism {lean}`h : E ≃ₜ F`
+over $`\mathbb{C} \setminus \{0, 1\}` from a covering map {lean}`p` with finite fibres to {lean}`p'`
+extends to a homeomorphism of their filled covers. It is {lean}`h` on {lean}`E`
+({forward}`TauCeti.FilledCover.congr_apply_incl`), sends the added point of a component to the added
+point of its image component ({forward}`TauCeti.FilledCover.congr_apply_center`), and commutes with
+the extended projections to the Riemann sphere ({forward}`TauCeti.FilledCover.fillMap_congr_apply`).
+-/
 def congr : FilledCover p ≃ₜ FilledCover p' :=
   PunctureFilling.congr (fun i ↦ (isOpenEmbedding_chart hp hfin i).continuous)
     (fun i ↦ (isOpenEmbedding_chart ((IsCoveringMap.comp_homeomorph_iff h).1 (hh ▸ hp))
@@ -183,8 +188,8 @@ theorem congr_symm_apply_center (i : FilledPoint p') :
       PunctureFilling.center (chart p) ((FilledPoint.congr h hh).symm i) :=
   PunctureFilling.congr_symm_apply_center _ _ _ _ _ i
 
-/-- **The extended homeomorphism lies over the Riemann sphere**: it commutes with the extended
-projections `fillMap p` and `fillMap p'`. -/
+/-- *The extended homeomorphism lies over the Riemann sphere*: it commutes with the extended
+projections {lean}`fillMap p` and {lean}`fillMap p'`. -/
 @[simp]
 theorem fillMap_congr_apply (y : FilledCover p) :
     fillMap p' (congr hp hfin h hh y) = fillMap p y := by

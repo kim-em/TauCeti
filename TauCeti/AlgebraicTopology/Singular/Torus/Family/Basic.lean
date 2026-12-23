@@ -12,93 +12,104 @@ public import TauCeti.Algebra.Module.ZLattice.Family.Fiber
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.AlgebraicTopology.Singular.Torus.Lattice
 import Mathlib.Tactic.DSimpPercent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical marking of the fibres of a family of tori
 
-Let `P : Y → (Λ →ₗ[ℤ] E)` be a period family: each `P y` is injective with discrete range, and
-each period `y ↦ P y l` is continuous. The fibre over `y` of the standard orbit quotient
-`(Y × E)/Λ → Y` is the torus `T_y = E / LinearMap.range (P y)`
-(`TauCeti.torusFamilyFiberHomeomorph`). This file constructs the canonical **marking**
+Let $`P`, sending each $`y \in Y` to a $`\mathbb{Z}`-linear map $`P y` from $`\Lambda` to $`E`, be a
+period family: each $`P y` is injective with discrete range, and each period $`y \mapsto P y l` is
+continuous. The fibre over $`y` of the standard orbit quotient $`(Y \times E)/\Lambda \to Y` is the
+torus $`T_y = E / \operatorname{range}(P y)` ({name}`TauCeti.torusFamilyFiberHomeomorph`). This file
+constructs the canonical *marking*
 
-`H₁(T_y; ℤ) ≃ₗ[ℤ] Λ`
+$`H_1(T_y; \mathbb{Z}) \simeq_{\mathbb{Z}} \Lambda`
 
-of each fibre (`TauCeti.torusFamilyMarking`) and proves that these markings are compatible with
-one another as `y` varies.
+of each fibre ({forward}`TauCeti.torusFamilyMarking`) and proves that these markings are compatible
+with one another as $`y` varies.
 
-The marking is computed by lifting loops: a loop `γ` in the fibre over `y`, written
-`γ t = [y, Γ t]` for a continuous `Γ : I → E`, has period displacement `Γ 1 - Γ 0 ∈ range (P y)`,
-and its class is sent to the unique `l : Λ` with `P y l = Γ 1 - Γ 0`
-(`TauCeti.torusFamilyMarking_loopClass`). Under the identification of the fibre with
-`E / LinearMap.range (P y)` the marking is the identification `H₁(E / L; ℤ) ≃ L` of
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` followed by `P y⁻¹`
-(`TauCeti.torusFamilyMarking_singularHomologyMap`). No basis of `Λ` is chosen.
+The marking is computed by lifting loops: a loop $`\gamma` in the fibre over $`y`, written
+$`\gamma t = [y, \Gamma t]` for a continuous $`\Gamma : I \to E`, has period displacement
+$`\Gamma 1 - \Gamma 0 \in \operatorname{range}(P y)`, and its class is sent to the unique
+$`l : \Lambda` with $`P y l = \Gamma 1 - \Gamma 0`
+({forward}`TauCeti.torusFamilyMarking_loopClass`). Under the identification of the fibre with
+$`E / \operatorname{range}(P y)` the marking is the identification
+$`H_1(E / L; \mathbb{Z}) \simeq L` of {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`
+followed by $`P y^{-1}` ({forward}`TauCeti.torusFamilyMarking_singularHomologyMap`). No basis of
+$`\Lambda` is chosen.
 
 For a continuous family of full lattices over a locally compact Hausdorff base, the markings at
 different points agree on loops which are freely homotopic in the total space
-(`TauCeti.torusFamilyMarking_loopClass_eq_of_homotopy`). In particular, carrying a loop along a
-path in the base, through loops in the fibres, does not change its marking: the globally marked
-family has trivial monodromy. The proof lifts the homotopy through the orbit projection
-`Y × E → (Y × E)/Λ`, a covering map because the period action is free and properly
-discontinuous, with Mathlib's homotopy lifting `IsCoveringMap.liftHomotopy`, and compares the two
-edges of the lift by uniqueness of lifts, `IsCoveringMap.eq_of_comp_eq`.
+({forward}`TauCeti.torusFamilyMarking_loopClass_eq_of_homotopy`). In particular, carrying a loop
+along a path in the base, through loops in the fibres, does not change its marking: the globally
+marked family has trivial monodromy. The proof lifts the homotopy through the orbit projection
+$`Y \times E \to (Y \times E)/\Lambda`, a covering map because the period action is free and
+properly discontinuous, with Mathlib's homotopy lifting {name}`IsCoveringMap.liftHomotopy`, and
+compares the two edges of the lift by uniqueness of lifts, {name}`IsCoveringMap.eq_of_comp_eq`.
 
-The markings are natural in maps of fibres induced by affine maps of `E`: a continuous map from
-the fibre over `y` to the fibre over `y'` sending `[y, v]` to `[y', A v + β]`, for a continuous
-additive `A`, acts on periods by `A`, whatever the translation `β`
-(`TauCeti.torusFamilyMarking_singularHomologyMap_of_affine`). For an action of a monoid `Γ` on
-`Y` lifted to the family by affine maps `[y, v] ↦ R g y v +ᵥ b g y`
-(`TauCeti.torusFamilyAffineMap`) with periods equivariant for `ρ : Representation ℤ Γ Λ`, the
-restriction of such a map to a fibre has this form
-(`TauCeti.exists_torusFamilyFiber_eq_mk_of_affineMap`), so the markings are equivariant: `g`
-acts on them by `ρ g` (`TauCeti.torusFamilyMarking_singularHomologyMap_affineMap`). Combined
-with trivial monodromy of the globally marked family, this computes the monodromy of the family
-over the quotient base: a loop over `y₀` carried by a free homotopy in the total space to a loop
-over `y₁`, and identified back with the fibre over `y₀ = g • y₁` by the action of `g`, has its
-marking transformed by `ρ g`
-(`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`).
-For a group action and a free homotopy ending at a loop over `h • y₀`, this transport is `ρ h⁻¹`.
+The markings are natural in maps of fibres induced by affine maps of $`E`: a continuous map from the
+fibre over $`y` to the fibre over $`y'` sending $`[y, v]` to $`[y', A v + \beta]`, for a continuous
+additive $`A`, acts on periods by $`A`, whatever the translation $`\beta`
+({forward}`TauCeti.torusFamilyMarking_singularHomologyMap_of_affine`). For an action of a monoid
+$`\Gamma` on $`Y` lifted to the family by affine maps $`[y, v] \mapsto R g y v + b g y`
+({name}`TauCeti.torusFamilyAffineMap`) with periods equivariant for a representation $`\rho` of
+$`\Gamma` on $`\Lambda` over $`\mathbb{Z}`, the restriction of such a map to a fibre has this form
+({forward}`TauCeti.exists_torusFamilyFiber_eq_mk_of_affineMap`), so the markings are equivariant:
+$`g` acts on them by $`\rho g`
+({forward}`TauCeti.torusFamilyMarking_singularHomologyMap_affineMap`). Combined with trivial
+monodromy of the globally marked family, this computes the monodromy of the family over the quotient
+base: a loop over $`y_0` carried by a free homotopy in the total space to a loop over $`y_1`, and
+identified back with the fibre over $`y_0 = g \cdot y_1` by the action of $`g`, has its marking
+transformed by $`\rho g`
+({forward}`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`). For a group
+action and a free homotopy ending at a loop over $`h \cdot y_0`, this transport is $`\rho h^{-1}`.
 
-Other markings of the family are described by automorphisms of `Λ`. Call a family of markings
-`μ y : H₁(T_y; ℤ) ≃ₗ[ℤ] Λ` *flat* if freely homotopic loops in two fibres have the same marking
-(`TauCeti.IsFlatTorusFamilyMarking`). Every `l : Λ` is the marking of the period loop
-`t ↦ [y, t • P y l]` (`TauCeti.torusFamilyMarking_periodLoop`), and the period loops over the
-points of a path in the base form a free homotopy. Hence over a path-connected base the flat
-markings are exactly the canonical marking followed by an automorphism `e` of `Λ`, which is unique
-(`TauCeti.isFlatTorusFamilyMarking_iff`): they form a torsor under `Aut(Λ)`. Changing the marking
-of a fibre by `e` conjugates the monodromy `ρ g` to `e ∘ ρ g ∘ e⁻¹`
-(`TauCeti.apply_singularHomologyMap_loopClass_of_homotopy_eq_conj`).
+Other markings of the family are described by automorphisms of $`\Lambda`. Call a family of markings
+$`\mu y : H_1(T_y; \mathbb{Z}) \simeq_{\mathbb{Z}} \Lambda` _flat_ if freely homotopic loops in two
+fibres have the same marking ({forward}`TauCeti.IsFlatTorusFamilyMarking`). Every $`l : \Lambda` is
+the marking of the period loop $`t \mapsto [y, t \cdot P y l]`
+({forward}`TauCeti.torusFamilyMarking_periodLoop`), and the period loops over the points of a path
+in the base form a free homotopy. Hence over a path-connected base the flat markings are exactly the
+canonical marking followed by an automorphism $`e` of $`\Lambda`, which is unique
+({forward}`TauCeti.isFlatTorusFamilyMarking_iff`): they form a torsor under
+$`\operatorname{Aut}(\Lambda)`. Changing the marking of a fibre by $`e` conjugates the monodromy
+$`\rho g` to $`e \circ \rho g \circ e^{-1}`
+({forward}`TauCeti.apply_singularHomologyMap_loopClass_of_homotopy_eq_conj`).
 
-Singular chains with integer coefficients are defined on spaces in the lowest universe, so `Y`
-and `E` are types in `Type`.
+Singular chains with integer coefficients are defined on spaces in the lowest universe, so $`Y`
+and $`E` are types in {lean}`Type`.
 
 ## Main declarations
 
-* `TauCeti.torusFamilyMarking`: the marking `H₁(T_y; ℤ) ≃ₗ[ℤ] Λ` of the fibre over `y`.
-* `TauCeti.torusFamilyMarking_loopClass`: the marking of a loop is its period displacement.
-* `TauCeti.torusFamilyMarking_singularHomologyMap`: compatibility with the identification of the
-  fibre with `E / LinearMap.range (P y)`.
-* `TauCeti.torusFamilyMarking_loopClass_eq_of_homotopy`: freely homotopic loops in two fibres
-  have the same marking.
-* `TauCeti.torusFamilyMarking_singularHomologyMap_of_affine`: naturality of the marking in maps
-  of fibres induced by affine maps of `E`.
-* `TauCeti.torusFamilyMarking_singularHomologyMap_affineMap`: equivariance of the marking under
-  an affine action, which acts on it through `ρ`.
-* `TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`: the monodromy of an
-  affine action on the marking.
-* `TauCeti.torusFamilyPeriodLoop`: the loop `t ↦ [y, t • P y l]`, marked by `l`.
-* `TauCeti.IsFlatTorusFamilyMarking`: markings which agree on freely homotopic loops.
-* `TauCeti.isFlatTorusFamilyMarking_iff`: over a path-connected base, the flat markings are the
-  canonical marking followed by a unique automorphism of `Λ`.
-* `TauCeti.apply_singularHomologyMap_loopClass_of_homotopy_eq_conj`: changing the marking by an
-  automorphism of `Λ` conjugates the monodromy.
+* {forward}`TauCeti.torusFamilyMarking`: the marking
+  $`H_1(T_y; \mathbb{Z}) \simeq_{\mathbb{Z}} \Lambda` of the fibre over $`y`.
+* {forward}`TauCeti.torusFamilyMarking_loopClass`: the marking of a loop is its period displacement.
+* {forward}`TauCeti.torusFamilyMarking_singularHomologyMap`: compatibility with the identification
+  of the fibre with $`E / \operatorname{range}(P y)`.
+* {forward}`TauCeti.torusFamilyMarking_loopClass_eq_of_homotopy`: freely homotopic loops in two
+  fibres have the same marking.
+* {forward}`TauCeti.torusFamilyMarking_singularHomologyMap_of_affine`: naturality of the marking in
+  maps of fibres induced by affine maps of $`E`.
+* {forward}`TauCeti.torusFamilyMarking_singularHomologyMap_affineMap`: equivariance of the marking
+  under an affine action, which acts on it through $`\rho`.
+* {forward}`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`: the monodromy of
+  an affine action on the marking.
+* {forward}`TauCeti.torusFamilyPeriodLoop`: the loop $`t \mapsto [y, t \cdot P y l]`, marked by
+  $`l`.
+* {forward}`TauCeti.IsFlatTorusFamilyMarking`: markings which agree on freely homotopic loops.
+* {forward}`TauCeti.isFlatTorusFamilyMarking_iff`: over a path-connected base, the flat markings are
+  the canonical marking followed by a unique automorphism of $`\Lambda`.
+* {forward}`TauCeti.apply_singularHomologyMap_loopClass_of_homotopy_eq_conj`: changing the marking
+  by an automorphism of $`\Lambda` conjugates the monodromy.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1, Section 1.1 and
   Chapter 8 (families of complex tori given by period matrices).
-* A. Hatcher, *Algebraic Topology*, Proposition 1.30 (homotopy lifting) and Proposition 1.34
+* A. Hatcher, _Algebraic Topology_, Proposition 1.30 (homotopy lifting) and Proposition 1.34
   (uniqueness of lifts).
 -/
 
@@ -117,12 +128,12 @@ variable {Y E : Type} [TopologicalSpace Y] [AddCommGroup E] [TopologicalSpace E]
   (P : Y → Λ →ₗ[ℤ] E) [∀ y, DiscreteTopology (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y)) (y : Y)
 
-/-- The **canonical marking** of the fibre over `y` of a period family: the identification
-`H₁(T_y; ℤ) ≃ₗ[ℤ] Λ` of the first integral homology of the torus `T_y` over `y` with the lattice
-`Λ`. It identifies the fibre with `E / LinearMap.range (P y)`, applies
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`, and pulls the period back along the injective
-map `P y`. The class of a loop goes to its period displacement
-(`TauCeti.torusFamilyMarking_loopClass`). -/
+/-- The *canonical marking* of the fibre over {lean}`y` of a period family: the identification
+$`H_1(T_y; \mathbb{Z}) \simeq_{\mathbb{Z}} \Lambda` of the first integral homology of the torus
+$`T_y` over {lean}`y` with the lattice {lean}`Λ`. It identifies the fibre with
+$`E / \operatorname{range}(P y)`, applies {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`,
+and pulls the period back along the injective map {lean}`P y`. The class of a loop goes to its
+period displacement ({forward}`TauCeti.torusFamilyMarking_loopClass`). -/
 def torusFamilyMarking :
     letI := periodAddAction P
     ((singularChains ℤ).obj (TopCat.of
@@ -133,8 +144,9 @@ def torusFamilyMarking :
       (torusFamilyFiberHomeomorph P y hcont) ≪≫ₗ
     (LinearEquiv.ofInjective (P y) (hinj y)).symm
 
-/-- The canonical marking moves a class to `E / LinearMap.range (P y)` along the inverse fibre
-homeomorphism, identifies it with a period there, and takes the corresponding element of `Λ`. -/
+/-- The canonical marking moves a class to $`E / \operatorname{range}(P y)` along the inverse fibre
+homeomorphism, identifies it with a period there, and takes the corresponding element of {lean}`Λ`.
+-/
 theorem torusFamilyMarking_apply
     (c : letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -147,8 +159,8 @@ theorem torusFamilyMarking_apply
   rw [torusFamilyMarking, LinearEquiv.trans_apply]
   exact congrArg _ (AddSubgroup.firstHomologyEquivOfHomeomorph_apply _ _ c)
 
-/-- The inverse of the canonical marking sends `l` to the class corresponding to the period
-`P y l`, carried into the fibre by the fibre homeomorphism. -/
+/-- The inverse of the canonical marking sends {lean}`l` to the class corresponding to the period
+{lean}`P y l`, carried into the fibre by the fibre homeomorphism. -/
 theorem torusFamilyMarking_symm_apply (l : Λ) :
     (torusFamilyMarking P hcont hinj y).symm l =
       ContinuousMap.singularHomologyMap ℤ 1 (torusFamilyFiberHomeomorph P y hcont).toContinuousMap
@@ -158,7 +170,8 @@ theorem torusFamilyMarking_symm_apply (l : Λ) :
   exact AddSubgroup.firstHomologyEquivOfHomeomorph_symm_apply _ _ _
 
 /-- The period of the marking of a class is the period that
-`AddSubgroup.firstHomologyEquivOfHomeomorph` attaches to it through the fibre homeomorphism. -/
+{name}`AddSubgroup.firstHomologyEquivOfHomeomorph` attaches to it through the fibre homeomorphism.
+-/
 private theorem period_torusFamilyMarking
     (c : letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -169,10 +182,10 @@ private theorem period_torusFamilyMarking
   rw [torusFamilyMarking, LinearEquiv.trans_apply, ← LinearEquiv.ofInjective_apply (h := hinj y),
     LinearEquiv.apply_symm_apply]
 
-/-- **Compatibility with the fibre identification.** Transported to the fibre over `y` by
-`TauCeti.torusFamilyFiberHomeomorph`, a class of `H₁(E / LinearMap.range (P y); ℤ)` is marked by
-the element of `Λ` whose period is the one given by
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`. -/
+/-- *Compatibility with the fibre identification.* Transported to the fibre over {lean}`y` by
+{name}`TauCeti.torusFamilyFiberHomeomorph`, a class of
+$`H_1(E / \operatorname{range}(P y); \mathbb{Z})` is marked by the element of {lean}`Λ` whose period
+is the one given by {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`. -/
 @[simp]
 theorem torusFamilyMarking_singularHomologyMap
     (c : ((singularChains ℤ).obj (TopCat.of
@@ -183,9 +196,9 @@ theorem torusFamilyMarking_singularHomologyMap
   let _ := periodAddAction P
   rw [period_torusFamilyMarking, AddSubgroup.firstHomologyEquivOfHomeomorph_singularHomologyMap]
 
-/-- **Period displacement.** Let `γ` be a loop in the fibre over `y`, written `γ t = [y, Γ t]`
-for a continuous `Γ : I → E`. Its class is marked by the element of `Λ` whose period at `y` is
-the displacement `Γ 1 - Γ 0`. -/
+/-- *Period displacement.* Let {lean}`γ` be a loop in the fibre over {lean}`y`, written
+$`\gamma t = [y, \Gamma t]` for a continuous $`\Gamma : I \to E`. Its class is marked by the element
+of {lean}`Λ` whose period at {lean}`y` is the displacement {lean}`Γ 1 - Γ 0`. -/
 theorem torusFamilyMarking_loopClass
     {z : letI := periodAddAction P
       {z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y}}
@@ -212,9 +225,10 @@ variable {Y E : Type} [TopologicalSpace Y] [AddCommGroup E] [TopologicalSpace E]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
 
 include hcont in
-/-- Every first homology class of the fibre over `y` is the class of a loop `t ↦ [y, Γ t]` for a
-continuous `Γ : I → E`: by the Hurewicz theorem it is the class of a loop in
-`E / LinearMap.range (P y)`, which lifts to `E` through the orbit projection, a covering map. -/
+/-- Every first homology class of the fibre over {lean}`y` is the class of a loop
+$`t \mapsto [y, \Gamma t]` for a continuous $`\Gamma : I \to E`: by the Hurewicz theorem it is the
+class of a loop in $`E / \operatorname{range}(P y)`, which lifts to {lean}`E` through the orbit
+projection, a covering map. -/
 private theorem exists_loopClass_eq (y : Y)
     (c : letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -256,12 +270,12 @@ private theorem exists_loopClass_eq (y : Y)
     rw [← hc, ← ha]
     exact (ContinuousMap.singularHomologyMap_loopClass (.ofClass h) γ).symm
 
-/-- **Naturality of the canonical marking under affine maps of fibres.** Let `φ` be a continuous
-map from the fibre over `y` to the fibre over `y'` induced by an affine map of `E`, so that `φ`
-sends `[y, v]` to `[y', A v + β]` for a continuous additive map `A : E →+ E` and a vector `β : E`.
-Then `φ` acts on markings through `A`: the period at `y'` of the marking of `φ_* c` is the image
-under `A` of the period at `y` of the marking of `c`. The translation part `β` does not
-contribute. -/
+/-- *Naturality of the canonical marking under affine maps of fibres.* Let {lean}`φ` be a continuous
+map from the fibre over {lean}`y` to the fibre over {lean}`y'` induced by an affine map of
+{lean}`E`, so that {lean}`φ` sends $`[y, v]` to $`[y', A v + \beta]` for a continuous additive map
+{lean}`A : E →+ E` and a vector $`\beta : E`. Then {lean}`φ` acts on markings through {lean}`A`: the
+period at {lean}`y'` of the marking of $`\varphi_* c` is the image under {lean}`A` of the period at
+{lean}`y` of the marking of {lean}`c`. The translation part {lean}`β` does not contribute. -/
 theorem torusFamilyMarking_singularHomologyMap_of_affine {y y' : Y}
     (φ : letI := periodAddAction P
       C({z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y},
@@ -291,10 +305,11 @@ variable {Γ : Type*} [Monoid Γ] [MulAction Γ Y] (R : Γ → Y → E →+ E)
 
 omit [IsTopologicalAddGroup E] [SimplyConnectedSpace E]
   [∀ y, DiscreteTopology (LinearMap.range (P y))] in
-/-- **Fibre restrictions of an affine action.** Let `φ` be a continuous map from the fibre over `y`
-to the fibre over `y'` that agrees with the affine map `[y, v] ↦ R g y v +ᵥ b g y` of `g`
-(`TauCeti.torusFamilyAffineMap`). Then `y' = g • y`, and for some vector `β : E` representing the
-translation part, `φ` sends `[y, v]` to `[y', R g y v + β]`. -/
+/-- *Fibre restrictions of an affine action.* Let {lean}`φ` be a continuous map from the fibre over
+{lean}`y` to the fibre over {lean}`y'` that agrees with the affine map
+$`[y, v] \mapsto R g y v + b g y` of {lean}`g` ({name}`TauCeti.torusFamilyAffineMap`). Then
+$`y' = g \cdot y`, and for some vector $`\beta : E` representing the translation part, {lean}`φ`
+sends $`[y, v]` to $`[y', R g y v + \beta]`. -/
 theorem exists_torusFamilyFiber_eq_mk_of_affineMap {g : Γ} {y y' : Y}
     (φ : letI := periodAddAction P
       C({z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y},
@@ -321,11 +336,12 @@ theorem exists_torusFamilyFiber_eq_mk_of_affineMap {g : Γ} {y y' : Y}
   obtain rfl : y₁ = g • y := hy₁
   exact ⟨rfl, β, fun x v hx ↦ by rw [hφ, hx, torusFamilyAffineMap_mk_of_eq R P ρ hP b hb hβ.symm]⟩
 
-/-- **Equivariance of the canonical marking.** Let `g` act on the family of tori by the affine map
-`[y, v] ↦ R g y v +ᵥ b g y` (`TauCeti.torusFamilyAffineMap`), with `R g y` continuous, and let
-`φ` be its restriction to a continuous map from the fibre over `y` to the fibre over `y'` (so that
-`y' = g • y`). Then `φ` acts on markings by `ρ g`: the marking of `φ_* c` at `y'` is `ρ g` applied
-to the marking of `c` at `y`. -/
+/-- *Equivariance of the canonical marking.* Let {lean}`g` act on the family of tori by the affine
+map $`[y, v] \mapsto R g y v + b g y` ({name}`TauCeti.torusFamilyAffineMap`), with {lean}`R g y`
+continuous, and let {lean}`φ` be its restriction to a continuous map from the fibre over {lean}`y`
+to the fibre over {lean}`y'` (so that $`y' = g \cdot y`). Then {lean}`φ` acts on markings by
+{lean}`ρ g`: the marking of $`\varphi_* c` at {lean}`y'` is {lean}`ρ g` applied to the marking of
+{lean}`c` at {lean}`y`. -/
 theorem torusFamilyMarking_singularHomologyMap_affineMap {g : Γ} {y y' : Y}
     (φ : letI := periodAddAction P
       C({z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y},
@@ -354,11 +370,12 @@ variable {Y E : Type} [TopologicalSpace Y] [LocallyCompactSpace Y] [T2Space Y]
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
 
-/-- **Trivial monodromy of the canonical marking.** Let `γ₀` and `γ₁` be loops in the fibres over
-`y₀` and `y₁`, and let `H : I × I → (Y × E)/Λ` be a free homotopy between them in the total
-space: `H (·, 0) = γ₀`, `H (·, 1) = γ₁`, and each `H (·, s)` is a loop. Then `γ₀` and `γ₁` have
-the same marking. The intermediate loops `H (·, s)` need not lie in single fibres; when they do,
-this says that carrying a loop along a path in the base does not change its marking. -/
+/-- *Trivial monodromy of the canonical marking.* Let {lean}`γ₀` and {lean}`γ₁` be loops in the
+fibres over {lean}`y₀` and {lean}`y₁`, and let $`H : I \times I \to (Y \times E)/\Lambda` be a free
+homotopy between them in the total space: $`H (\cdot, 0) = \gamma_0`, $`H (\cdot, 1) = \gamma_1`,
+and each $`H (\cdot, s)` is a loop. Then {lean}`γ₀` and {lean}`γ₁` have the same marking. The
+intermediate loops $`H (\cdot, s)` need not lie in single fibres; when they do, this says that
+carrying a loop along a path in the base does not change its marking. -/
 theorem torusFamilyMarking_loopClass_eq_of_homotopy {y₀ y₁ : Y}
     {z₀ : letI := periodAddAction P
       {z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y₀}}
@@ -427,16 +444,18 @@ variable {Γ : Type*} [Monoid Γ] [MulAction Γ Y] (R : Γ → Y → E →+ E)
   (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
 
-/-- **Monodromy of an affine action.** Let a loop `γ₀` in the fibre over `y₀` be carried by a free
-homotopy `H` in the total space to a loop `γ₁` in the fibre over `y₁`, and identify the fibre over
-`y₁` back with the fibre over `y₀` by the affine map of `g` (`TauCeti.torusFamilyAffineMap`), so
-that `g • y₁ = y₀`, through its restriction `φ`. Then the transported loop `φ ∘ γ₁` is marked by
-`ρ g` applied to the marking of `γ₀`.
+/-- *Monodromy of an affine action.* Let a loop {lean}`γ₀` in the fibre over {lean}`y₀` be carried
+by a free homotopy {lean}`H` in the total space to a loop {lean}`γ₁` in the fibre over {lean}`y₁`,
+and identify the fibre over {lean}`y₁` back with the fibre over {lean}`y₀` by the affine map of
+{lean}`g` ({name}`TauCeti.torusFamilyAffineMap`), so that $`g \cdot y_1 = y_0`, through its
+restriction {lean}`φ`. Then the transported loop $`\varphi \circ \gamma_1` is marked by {lean}`ρ g`
+applied to the marking of {lean}`γ₀`.
 
-For a group `Γ` and a loop over `y₀` carried by a free homotopy to a loop over `h • y₀`, the
-inverse action `g = h⁻¹` identifies the end fibre with the starting one, so the transport on the
-marking is `ρ h⁻¹`; equivalently, a loop carried by a free homotopy to a loop over `g⁻¹ • y₀` and
-then moved by the action of `g` has monodromy `ρ g`. -/
+For a group {lean}`Γ` and a loop over {lean}`y₀` carried by a free homotopy to a loop over
+$`h \cdot y_0`, the inverse action $`g = h^{-1}` identifies the end fibre with the starting one, so
+the transport on the marking is $`\rho h^{-1}`; equivalently, a loop carried by a free homotopy to a
+loop over $`g^{-1} \cdot y_0` and then moved by the action of {lean}`g` has monodromy {lean}`ρ g`.
+-/
 theorem torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy {g : Γ} {y₀ y₁ : Y}
     {z₀ : letI := periodAddAction P
       {z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y₀}}
@@ -466,9 +485,9 @@ section PeriodLoop
 variable {Y E : Type} [TopologicalSpace Y] [AddCommGroup E] [TopologicalSpace E] [Module ℝ E]
   [ContinuousSMul ℝ E] {Λ : Type*} [AddCommGroup Λ] (P : Y → Λ →ₗ[ℤ] E)
 
-/-- The **period loop** of `l : Λ` in the fibre over `y`: the loop `t ↦ [y, t • P y l]`, based
-at `[y, 0]`, which closes up because `P y l` is a period at `y`. Its marking is `l`
-(`TauCeti.torusFamilyMarking_periodLoop`). -/
+/-- The *period loop* of $`l : \Lambda` in the fibre over {lean}`y`: the loop
+$`t \mapsto [y, t \cdot P y l]`, based at $`[y, 0]`, which closes up because {lean}`P y l` is a
+period at {lean}`y`. Its marking is {lean}`l` ({forward}`TauCeti.torusFamilyMarking_periodLoop`). -/
 def torusFamilyPeriodLoop (y : Y) (l : Λ) :
     letI := periodAddAction P
     Path (⟨Quotient.mk _ (y, 0), torusFamilyProjection_mk P (y, 0)⟩ :
@@ -485,7 +504,7 @@ def torusFamilyPeriodLoop (y : Y) (l : Λ) :
         mem_orbit_periodAddAction_iff]
       exact ⟨rfl, by simp⟩ }
 
-/-- The period loop at time `t` is the class of `(y, t • P y l)`. -/
+/-- The period loop at time {lean}`t` is the class of $`(y, t \cdot P y l)`. -/
 theorem coe_torusFamilyPeriodLoop_apply (y : Y) (l : Λ) (t : I) :
     letI := periodAddAction P
     (torusFamilyPeriodLoop P y l t : AddAction.orbitRel.Quotient Λ (Y × E)) =
@@ -495,7 +514,8 @@ variable [IsTopologicalAddGroup E] [SimplyConnectedSpace E]
   [∀ y, DiscreteTopology (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
 
-/-- The period loop of `l` is marked by `l`: its period displacement is `P y l`. -/
+/-- The period loop of {lean}`l` is marked by {lean}`l`: its period displacement is {lean}`P y l`.
+-/
 @[simp]
 theorem torusFamilyMarking_periodLoop (y : Y) (l : Λ) :
     dsimp% (torusFamilyMarking P hcont hinj y
@@ -509,7 +529,7 @@ theorem torusFamilyMarking_periodLoop (y : Y) (l : Λ) :
     (coe_torusFamilyPeriodLoop_apply P y l)]
   simp
 
-/-- The inverse of the canonical marking sends `l` to the class of its period loop. -/
+/-- The inverse of the canonical marking sends {lean}`l` to the class of its period loop. -/
 theorem torusFamilyMarking_symm_apply_eq_loopClass (y : Y) (l : Λ) :
     (torusFamilyMarking P hcont hinj y).symm l =
       H₁AddEquivHomology ℤ _ (loopClass ℤ (torusFamilyPeriodLoop P y l)) :=
@@ -522,14 +542,16 @@ section FlatMarking
 variable {Y E : Type} [TopologicalSpace Y] [AddCommGroup E] [TopologicalSpace E]
   {Λ : Type*} [AddCommGroup Λ] (P : Y → Λ →ₗ[ℤ] E)
 
-/-- A family of markings `μ y : H₁(T_y; ℤ) ≃ₗ[ℤ] Λ` of the fibres of a period family is **flat**
-if loops in two fibres which are freely homotopic in the total space have the same marking: for
-loops `γ₀` over `y₀` and `γ₁` over `y₁` and a map `H : I × I → (Y × E)/Λ` with
-`H (·, 0) = γ₀`, `H (·, 1) = γ₁` and each `H (·, s)` a loop, `μ y₀ [γ₀] = μ y₁ [γ₁]`.
+/-- A family of markings $`\mu y : H_1(T_y; \mathbb{Z}) \simeq_{\mathbb{Z}} \Lambda` of the fibres
+of a period family is *flat* if loops in two fibres which are freely homotopic in the total space
+have the same marking: for loops $`\gamma_0` over $`y_0` and $`\gamma_1` over $`y_1` and a map
+$`H : I \times I \to (Y \times E)/\Lambda` with $`H (\cdot, 0) = \gamma_0`,
+$`H (\cdot, 1) = \gamma_1` and each $`H (\cdot, s)` a loop,
+$`\mu y_0 [\gamma_0] = \mu y_1 [\gamma_1]`.
 
-The canonical marking is flat (`TauCeti.isFlatTorusFamilyMarking_torusFamilyMarking`), and over
-a path-connected base the flat markings are exactly its composites with automorphisms of `Λ`
-(`TauCeti.isFlatTorusFamilyMarking_iff`). -/
+The canonical marking is flat ({forward}`TauCeti.isFlatTorusFamilyMarking_torusFamilyMarking`), and
+over a path-connected base the flat markings are exactly its composites with automorphisms of
+{lean}`Λ` ({forward}`TauCeti.isFlatTorusFamilyMarking_iff`). -/
 def IsFlatTorusFamilyMarking
     (μ : ∀ y : Y, letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -546,7 +568,8 @@ def IsFlatTorusFamilyMarking
 
 variable {P}
 
-/-- Composing a flat family of markings with an isomorphism `Λ ≃ₗ[ℤ] Λ` gives a flat family. -/
+/-- Composing a flat family of markings with an isomorphism {lean}`Λ ≃ₗ[ℤ] Λ` gives a flat family.
+-/
 theorem IsFlatTorusFamilyMarking.trans
     {μ : ∀ y : Y, letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -561,9 +584,10 @@ variable [IsTopologicalAddGroup E] [SimplyConnectedSpace E] [Module ℝ E] [Cont
   [∀ y, DiscreteTopology (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
 
-/-- **A flat marking differs from the canonical one by an automorphism that is constant on each
-path component.** For a flat family of markings `μ` and two points `y₀` and `y₁` joined by a path
-in the base, the automorphisms `μ y ∘ (torusFamilyMarking y)⁻¹` of `Λ` at `y₀` and `y₁` agree. -/
+/-- *A flat marking differs from the canonical one by an automorphism that is constant on each path
+component.* For a flat family of markings {lean}`μ` and two points {lean}`y₀` and {lean}`y₁` joined
+by a path in the base, the automorphisms $`\mu y \circ (\operatorname{torusFamilyMarking} y)^{-1}`
+of {lean}`Λ` at {lean}`y₀` and {lean}`y₁` agree. -/
 theorem IsFlatTorusFamilyMarking.torusFamilyMarking_symm_trans_eq
     {μ : ∀ y : Y, letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -601,16 +625,17 @@ variable {Y E : Type} [TopologicalSpace Y] [LocallyCompactSpace Y] [T2Space Y]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y))
 
 /-- The canonical marking is flat: this restates its trivial monodromy
-(`TauCeti.torusFamilyMarking_loopClass_eq_of_homotopy`). -/
+({name}`TauCeti.torusFamilyMarking_loopClass_eq_of_homotopy`). -/
 theorem isFlatTorusFamilyMarking_torusFamilyMarking :
     IsFlatTorusFamilyMarking P (torusFamilyMarking P hcont hinj) :=
   fun _ _ _ _ γ₀ γ₁ H hH h₀ h₁ ↦
     torusFamilyMarking_loopClass_eq_of_homotopy P hcont hinj γ₀ γ₁ H hH h₀ h₁
 
-/-- **Change of marking by `Aut(Λ)`.** Over a path-connected base, a family of markings
-`μ y : H₁(T_y; ℤ) ≃ₗ[ℤ] Λ` of the fibres is flat exactly when it is the canonical marking followed
-by a single automorphism `e` of `Λ`, and then `e` is unique. Thus the flat markings form a torsor
-under `Aut(Λ)`, with the canonical marking as base point. -/
+/-- *Change of marking by $`\operatorname{Aut}(\Lambda)`.* Over a path-connected base, a family of
+markings $`\mu y : H_1(T_y; \mathbb{Z}) \simeq_{\mathbb{Z}} \Lambda` of the fibres is flat exactly
+when it is the canonical marking followed by a single automorphism $`e` of {lean}`Λ`, and then $`e`
+is unique. Thus the flat markings form a torsor under $`\operatorname{Aut}(\Lambda)`, with the
+canonical marking as base point. -/
 theorem isFlatTorusFamilyMarking_iff [PathConnectedSpace Y]
     {μ : ∀ y : Y, letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -642,11 +667,12 @@ variable {Γ : Type*} [Monoid Γ] [MulAction Γ Y] (R : Γ → Y → E →+ E)
   (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
 
-/-- **Monodromy in an arbitrary marking.** In the setting of
-`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`, mark the fibre over `y₀`
-by an arbitrary `ν : H₁(T_{y₀}; ℤ) ≃ₗ[ℤ] Λ` instead of the canonical marking. Writing `ν` as the
-canonical marking followed by the automorphism `e` of `Λ`, the monodromy `ρ g` is replaced by its
-conjugate `e ∘ ρ g ∘ e⁻¹`. -/
+/-- *Monodromy in an arbitrary marking.* In the setting of
+{name}`TauCeti.torusFamilyMarking_singularHomologyMap_loopClass_of_homotopy`, mark the fibre over
+{lean}`y₀` by an arbitrary $`\nu : H_1(T_{y_0}; \mathbb{Z}) \simeq_{\mathbb{Z}} \Lambda` instead of
+the canonical marking. Writing {lean}`ν` as the canonical marking followed by the automorphism $`e`
+of {lean}`Λ`, the monodromy {lean}`ρ g` is replaced by its conjugate $`e \circ \rho g \circ e^{-1}`.
+-/
 theorem apply_singularHomologyMap_loopClass_of_homotopy_eq_conj {g : Γ} {y₀ y₁ : Y}
     {z₀ : letI := periodAddAction P
       {z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y₀}}

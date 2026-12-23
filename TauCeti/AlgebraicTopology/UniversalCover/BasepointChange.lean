@@ -7,19 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Covering
 
+set_option doc.verso true
+
 /-!
 # Changing the basepoint of a universal cover
 
-A path `γ : Path x y` singles out a point of `UniversalCover x` over `y`. Prepending `γ` gives
-a homeomorphism over `X` from `UniversalCover y` to `UniversalCover x`, carrying the constant-path
-point to this point. This is the basepoint change of the universal cover. The direction agrees
-with concatenation: a path beginning at `y` is regarded, after changing basepoint, as beginning
-with `γ` at `x`.
+A path $`\gamma` (a {name}`Path` from $`x` to $`y`) singles out a point of
+{forward_lean (ns := TauCeti)}`UniversalCover x` over $`y`. Prepending $`\gamma` gives a
+homeomorphism over $`X` from {forward_lean (ns := TauCeti)}`UniversalCover y` to
+{name (full := TauCeti.UniversalCover)}`UniversalCover` of $`x`, carrying the constant-path point
+to this point. This is the basepoint change of the universal cover. The direction agrees with
+concatenation: a path beginning at $`y` is regarded, after changing basepoint, as beginning
+with $`\gamma` at $`x`.
 
 The universal-cover construction itself adapts Kim Morrison's work in
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292).
-The uniqueness proof uses Thomas Browning's `IsCoveringMap.eq_of_comp_eq` in
-`Mathlib.Topology.Covering.Basic`, recorded there as Proposition 1.34 of [hatcher02].
+The uniqueness proof uses Thomas Browning's {name}`IsCoveringMap.eq_of_comp_eq` in
+{module}`Mathlib.Topology.Covering.Basic`, recorded there as Proposition 1.34 of \[hatcher02\].
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace TauCeti.UniversalCover
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-/-- Changing the basepoint along `γ` gives a homeomorphism over `X` that sends the constant path
-at `y` to the class of `γ` at `x`. -/
+/-- Changing the basepoint along {lean}`γ` gives a homeomorphism over {lean}`X` that sends the
+constant path at {lean}`y` to the class of {lean}`γ` at {lean}`x`. -/
 def basepointChangeHomeomorph (γ : Path x y) :
     UniversalCover y ≃ₜ UniversalCover x where
   toFun e := mk e.proj ((Path.Homotopic.Quotient.mk γ).trans e.path)
@@ -58,13 +62,13 @@ theorem basepointChangeHomeomorph_apply_basepointLift (γ : Path x y) :
       mk y (Path.Homotopic.Quotient.mk γ) :=
   by simp [basepointChangeHomeomorph, basepointLift_coe]
 
-/-- Basepoint change commutes with the projections to `X`. -/
+/-- Basepoint change commutes with the projections to {lean}`X`. -/
 @[simp]
 theorem proj_basepointChangeHomeomorph (γ : Path x y) (e : UniversalCover y) :
   proj (basepointChangeHomeomorph γ e) = proj e :=
   by simp [basepointChangeHomeomorph]
 
-/-- Basepoint change prepends `γ` to a represented path class. -/
+/-- Basepoint change prepends {lean}`γ` to a represented path class. -/
 @[simp]
 theorem basepointChangeHomeomorph_apply_mk (γ : Path x y) {z : X}
     (q : Path.Homotopic.Quotient y z) :

@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso true
+
 /-!
 # Absolute values of elements of finite order
 
-An absolute value with values in a linearly ordered ring takes the value `1` at every element of
-finite multiplicative order, for instance at every root of unity of a field: if `x ^ n = 1` with
-`n ≠ 0`, then `abv x ^ n = 1` with `abv x ≥ 0`, so `abv x = 1`.
+An absolute value with values in a linearly ordered ring takes the value $`1` at every element of
+finite multiplicative order, for instance at every root of unity of a field: if $`x^n = 1` with
+$`n \ne 0`, then $`\operatorname{abv}(x)^n = 1` with $`\operatorname{abv}(x) \ge 0`, so
+$`\operatorname{abv}(x) = 1`.
 -/
 
 public section
@@ -23,7 +26,7 @@ namespace AbsoluteValue
 variable {R S : Type*} [Semiring R] [Nontrivial R] [Ring S] [LinearOrder S]
   [IsStrictOrderedRing S]
 
-/-- An absolute value takes the value `1` at every element of finite order. -/
+/-- An absolute value takes the value $`1` at every element of finite order. -/
 @[simp]
 theorem map_eq_one_of_isOfFinOrder (abv : AbsoluteValue R S) {x : R} (hx : IsOfFinOrder x) :
     abv x = 1 := by

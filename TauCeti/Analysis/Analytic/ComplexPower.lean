@@ -11,16 +11,19 @@ public import TauCeti.RingTheory.PowerSeries.ComplexPower
 
 import Mathlib.Analysis.Analytic.Binomial
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor series of a branch of a complex power
 
-A holomorphic logarithm `L` of a function near `a` specifies its power of exponent `r` as
-`z ↦ exp (r * L z)`. The Taylor series of this power is the formal complex power of the
-original Taylor series, with branch parameter `L a`. This lets coefficient formulas involving
-`PowerSeries.formalCpow` be interpreted analytically even on the principal branch cut. For
-`L = id` at `0` the series is the rescaled formal exponential
-(`TauCeti.taylorSeries_cexp_const_mul_zero`).
+A holomorphic logarithm $`L` of a function near $`a` specifies its power of exponent $`r` as
+$`z \mapsto \exp(r \cdot L(z))`. The Taylor series of this power is the formal complex power of the
+original Taylor series, with branch parameter $`L(a)`. This lets coefficient formulas involving
+{name}`PowerSeries.formalCpow` be interpreted analytically even on the principal branch cut. For
+$`L = \operatorname{id}` at $`0` the series is the rescaled formal exponential
+({forward}`TauCeti.taylorSeries_cexp_const_mul_zero`).
 -/
 
 public section
@@ -29,7 +32,8 @@ open Complex Filter Topology
 
 namespace TauCeti
 
-/-- The Taylor series of the principal power `z ↦ z ^ r` at `1` is the formal binomial series. -/
+/-- The Taylor series of the principal power $`z \mapsto z^r` at $`1` is the formal binomial series.
+-/
 @[simp]
 theorem taylorSeries_cpow_one (r : ℂ) :
     taylorSeries (fun z : ℂ ↦ z ^ r) 1 = PowerSeries.binomialSeries ℂ r := by
@@ -40,7 +44,8 @@ theorem taylorSeries_cpow_one (r : ℂ) :
   rw [h.coeff_taylorSeries, PowerSeries.binomialSeries_coeff]
   simp [binomialSeries, FormalMultilinearSeries.coeff_ofScalars]
 
-/-- The Taylor series at `0` of `z ↦ exp (r * z)` is the exponential series rescaled by `r`. -/
+/-- The Taylor series at $`0` of $`z \mapsto \exp (r \cdot z)` is the exponential series rescaled by
+{lean}`r`. -/
 @[simp]
 theorem taylorSeries_cexp_const_mul_zero (r : ℂ) :
     taylorSeries (fun z ↦ exp (r * z)) 0 = PowerSeries.rescale r (PowerSeries.exp ℂ) := by
@@ -49,8 +54,8 @@ theorem taylorSeries_cexp_const_mul_zero (r : ℂ) :
     iteratedDeriv_cexp_const_mul, PowerSeries.coeff_rescale, PowerSeries.coeff_exp]
   simp [div_eq_mul_inv]
 
-/-- If `L` is analytic at `a`, the Taylor series of `exp (r * L)` is the formal power of the
-Taylor series of `exp ∘ L` on the branch determined by `L a`. -/
+/-- If {lean}`L` is analytic at {lean}`a`, the Taylor series of $`\exp (r \cdot L)` is the formal
+power of the Taylor series of $`\exp \circ L` on the branch determined by {lean}`L a`. -/
 theorem taylorSeries_cexp_const_mul {L : ℂ → ℂ} {a : ℂ} (hL : AnalyticAt ℂ L a) (r : ℂ) :
     taylorSeries (fun z ↦ exp (r * L z)) a =
       (taylorSeries (exp ∘ L) a).formalCpow (L a) r := by

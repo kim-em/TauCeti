@@ -8,14 +8,17 @@ module
 public import TauCeti.Analysis.Analytic.Germ
 public import TauCeti.Analysis.Analytic.Complexification.Basic
 import TauCeti.Analysis.Complex.PiBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of analytic germs
 
 Restriction to real points is injective on holomorphic germs at a real point. The convergent
-extension theorem `AnalyticAt.exists_complexification` therefore defines a canonical ring
+extension theorem {name}`AnalyticAt.exists_complexification` therefore defines a canonical ring
 homomorphism from real analytic germs to holomorphic germs. Its characteristic equation says
-that restriction recovers the original real germ, with its values included in `ℂ`.
+that restriction recovers the original real germ, with its values included in $`\mathbb{C}`.
 
 The representative formula identifies any convergent holomorphic extension with this canonical
 complexification. Its image consists exactly of holomorphic germs whose restriction to real
@@ -25,7 +28,7 @@ complexification without making compatible choices of power series or radii.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 -/
 
@@ -89,7 +92,7 @@ private theorem exists_complexify (φ : analyticGerms ℝ a) :
   filter_upwards [ball_mem_nhds a hr] with x hx using hFr x hx
 
 /-- The canonical convergent complexification of real analytic germs, as a ring homomorphism.
-It is characterized by `realRestriction_complexify`. -/
+It is characterized by {forward}`realRestriction_complexify`. -/
 def complexify (a : ι → ℝ) :
     analyticGerms ℝ a →+* analyticGerms ℂ (fun i ↦ (a i : ℂ)) where
   toFun φ := (exists_complexify φ).choose

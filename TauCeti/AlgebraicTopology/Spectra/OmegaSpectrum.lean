@@ -7,38 +7,48 @@ module
 
 public import TauCeti.AlgebraicTopology.Spectra.LevelFactorization
 public import TauCeti.AlgebraicTopology.Spectra.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ω-spectra and stabilization mapping spaces
 
-A symmetric spectrum `E` is an *Ω-spectrum* when every level `E_n` is a Kan complex and every
-adjoint structure map `E_n ⟶ Ω E_(1+n)` is a weak equivalence of simplicial sets.
+A symmetric spectrum $`E` is an _Ω-spectrum_ when every level $`E_n` is a Kan complex and every
+adjoint structure map $`E_n \longrightarrow \Omega E_{1+n}` is a weak equivalence of simplicial
+sets.
 
-Using the identification `SymmetricSpectrum.mappingSpace_freeStabilizationMap_unit_eq` from
-`Spectra/Stabilization.lean`, precomposition along `freeStabilizationMap n S⁰` identifies with
-the adjoint structure map `σ'_n : E_n ⟶ Ω E_(1+n)` itself. Consequently, `E` is an Ω-spectrum if
-and only if `E` is level fibrant (`E ⟶ ⊤` is a level fibration, equivalently every `E_n` is a Kan
-complex) and every stabilization precomposition `Map(F_n S⁰, E) ⟶ Map(F_(1+n)(S¹ ∧ S⁰), E)` is a
+Using the identification
+{name (full := TauCeti.SymmetricSpectrum.mappingSpace_freeStabilizationMap_unit_eq)}`SymmetricSpectrum.mappingSpace_freeStabilizationMap_unit_eq`
+from {module}`TauCeti.AlgebraicTopology.Spectra.Stabilization`, precomposition along
+$`\operatorname{freeStabilizationMap}(n, S^0)` identifies with the adjoint structure map
+$`\sigma'_n : E_n \longrightarrow \Omega E_{1+n}` itself. Consequently, $`E` is an Ω-spectrum if and
+only if $`E` is level fibrant ($`E \longrightarrow \top` is a level fibration, equivalently every
+$`E_n` is a Kan complex) and every stabilization precomposition
+$`\operatorname{Map}(F_n S^0, E) \longrightarrow \operatorname{Map}(F_{1+n}(S^1 \land S^0), E)` is a
 weak equivalence of simplicial sets.
 
 ## Main definitions
 
-* `SymmetricSpectrum.IsOmegaSpectrum`: the class of Ω-spectra.
+* {forward (full := TauCeti.SymmetricSpectrum.IsOmegaSpectrum)}`SymmetricSpectrum.IsOmegaSpectrum`:
+  the class of Ω-spectra.
 
 ## Main statements
 
-* `SymmetricSpectrum.isOmegaSpectrum_iff_of_iso`: being an Ω-spectrum is invariant under
-  isomorphism of symmetric spectra.
-* `SymmetricSpectrum.isOmegaSpectrum_iff_mappingSpace_freeStabilizationMap`: `E` is an Ω-spectrum
-  precisely when every level is a Kan complex and precomposition along each
-  `freeStabilizationMap n S⁰` is a weak equivalence on `Map(-, E)`.
-* `SymmetricSpectrum.isOmegaSpectrum_iff_levelFibrations_and_mappingSpace`: `E` is an Ω-spectrum
-  precisely when `E ⟶ ⊤` is a level fibration and precomposition along each
-  `freeStabilizationMap n S⁰` is a weak equivalence on `Map(-, E)`.
+* {forward (full := TauCeti.SymmetricSpectrum.isOmegaSpectrum_iff_of_iso)}`SymmetricSpectrum.isOmegaSpectrum_iff_of_iso`:
+  being an Ω-spectrum is invariant under isomorphism of symmetric spectra.
+* {forward (full := TauCeti.SymmetricSpectrum.isOmegaSpectrum_iff_mappingSpace_freeStabilizationMap)}`SymmetricSpectrum.isOmegaSpectrum_iff_mappingSpace_freeStabilizationMap`:
+  $`E` is an Ω-spectrum precisely when every level is a Kan complex and precomposition along each
+  $`\operatorname{freeStabilizationMap}(n, S^0)` is a weak equivalence on
+  $`\operatorname{Map}(-, E)`.
+* {forward (full := TauCeti.SymmetricSpectrum.isOmegaSpectrum_iff_levelFibrations_and_mappingSpace)}`SymmetricSpectrum.isOmegaSpectrum_iff_levelFibrations_and_mappingSpace`:
+  $`E` is an Ω-spectrum precisely when $`E \longrightarrow \top` is a level fibration and
+  precomposition along each $`\operatorname{freeStabilizationMap}(n, S^0)` is a weak equivalence on
+  $`\operatorname{Map}(-, E)`.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Definitions 1.2.5 and 3.4.3.
 -/
 
@@ -53,8 +63,9 @@ namespace SymmetricSpectrum
 
 /-! ### Ω-spectra -/
 
-/-- A symmetric spectrum `E` is an *Ω-spectrum* when every level `E_n` is a Kan complex and every
-adjoint structure map `σ'_n : E_n ⟶ Ω E_(1+n)` is a weak equivalence of simplicial sets. -/
+/-- A symmetric spectrum {lean}`E` is an _Ω-spectrum_ when every level $`E_n` is a Kan complex and
+every adjoint structure map $`\sigma'_n : E_n \longrightarrow \Omega E_{1+n}` is a weak equivalence
+of simplicial sets. -/
 @[mk_iff]
 class IsOmegaSpectrum (E : SymmetricSpectrum) : Prop where
   kanComplex : ∀ n, SSet.KanComplex ((evaluation n).obj E).right
@@ -91,9 +102,10 @@ theorem isOmegaSpectrum_iff_of_iso {E F : SymmetricSpectrum} (e : E ≅ F) :
     simpa only [HomotopicalAlgebra.weakEquivalence_iff] using
       (weakEquivalences SSet.{0}).arrow_mk_iso_iff a
 
-/-- A symmetric spectrum `E` is an Ω-spectrum if and only if every level `E_n` is a Kan complex
-and precomposition along every stabilization map `freeStabilizationMap n S⁰` is a weak
-equivalence on `Map(-, E)`. -/
+/-- A symmetric spectrum {lean}`E` is an Ω-spectrum if and only if every level $`E_n` is a Kan
+complex and precomposition along every stabilization map
+$`\operatorname{freeStabilizationMap}(n, S^0)` is a weak equivalence on $`\operatorname{Map}(-, E)`.
+-/
 theorem isOmegaSpectrum_iff_mappingSpace_freeStabilizationMap (E : SymmetricSpectrum) :
     IsOmegaSpectrum E ↔
       (∀ n, SSet.KanComplex ((evaluation n).obj E).right) ∧
@@ -121,9 +133,10 @@ theorem isOmegaSpectrum_iff_mappingSpace_freeStabilizationMap (E : SymmetricSpec
   simpa only [HomotopicalAlgebra.weakEquivalence_iff] using
     ((weakEquivalences SSet.{0}).arrow_mk_iso_iff e).symm
 
-/-- A symmetric spectrum `E` is an Ω-spectrum if and only if `E ⟶ ⊤` is a level fibration and
-precomposition along every stabilization map `freeStabilizationMap n S⁰` is a weak equivalence
-on `Map(-, E)`. -/
+/-- A symmetric spectrum {lean}`E` is an Ω-spectrum if and only if $`E \longrightarrow \top` is a
+level fibration and precomposition along every stabilization map
+$`\operatorname{freeStabilizationMap}(n, S^0)` is a weak equivalence on $`\operatorname{Map}(-, E)`.
+-/
 theorem isOmegaSpectrum_iff_levelFibrations_and_mappingSpace (E : SymmetricSpectrum) :
     IsOmegaSpectrum E ↔
       levelFibrations (terminal.from E) ∧

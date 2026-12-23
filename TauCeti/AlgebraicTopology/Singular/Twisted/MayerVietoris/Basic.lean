@@ -9,56 +9,62 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Small.MayerVietoris
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Small.QuasiIso
 public import TauCeti.Topology.Category.TopCat.Subspace
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence in singular homology with local coefficients
 
-Let `U` and `V` be open subsets of a topological space `X` with `U ∪ V = X`, and let `L` be a local
-coefficient system of `R`-modules on `X`, with arbitrary module fibres over an arbitrary ring.
-This file constructs the Mayer–Vietoris long exact sequence of singular homology with
-coefficients in `L`,
-`⋯ ⟶ Hₙ(U ∩ V; L) ⟶ Hₙ(U; L) ⊞ Hₙ(V; L) ⟶ Hₙ(X; L) ⟶ Hₙ₋₁(U ∩ V; L) ⟶ ⋯`,
-where `L` is restricted (pulled back) to `U ∩ V`, `U` and `V`. The first map is `(i_U, -i_V)` and
-the second is `j_U + j_V`, the `i` and `j` being induced by the inclusions. The connecting
-morphism is natural in morphisms of local systems and in maps of covered spaces.
+Let $`U` and $`V` be open subsets of a topological space $`X` with $`U \cup V = X`, and let $`L` be
+a local coefficient system of $`R`-modules on $`X`, with arbitrary module fibres over an arbitrary
+ring. This file constructs the Mayer–Vietoris long exact sequence of singular homology with
+coefficients in $`L`,
+$`\cdots \longrightarrow H_n(U \cap V; L) \longrightarrow H_n(U; L) \boxplus H_n(V; L) \longrightarrow H_n(X; L) \longrightarrow H_{n-1}(U \cap V; L) \longrightarrow \cdots`,
+where $`L` is restricted (pulled back) to $`U \cap V`, $`U` and $`V`. The first map is
+$`(i_U, -i_V)` and the second is $`j_U + j_V`, the $`i` and $`j` being induced by the inclusions.
+The connecting morphism is natural in morphisms of local systems and in maps of covered spaces.
 
-The construction is the one of Hatcher, §2.2 and §3.H. The twisted chains of `U ∩ V`, of `U` and
-`V`, and the chains subordinate to the cover form the short exact sequence
-`TauCeti.LocalCoefficientSystem.shortExact_smallTwistedMayerVietorisShortComplex`. The twisted
-chains of a subspace `A` with `L` restricted to `A` are identified with the twisted chains of `X`
-supported in `A` (`TauCeti.LocalCoefficientSystem.subspaceTwistedChainComplexIso`), and the
-small-chain theorem `TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexι` identifies
-the homology of the chains subordinate to the cover with `Hₙ(X; L)`. The long exact homology
-sequence of the short exact sequence then becomes the Mayer–Vietoris sequence.
-The maps of the sequence on subspaces are induced by
-`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexMap`, and its naturality in the space
-uses `TauCeti.LocalCoefficientSystem.restrictTwistedChainComplexMap` and the action of maps on
-small chains, `TauCeti.LocalCoefficientSystem.smallTwistedChainComplexMap`.
+The construction is the one of Hatcher, §2.2 and §3.H. The twisted chains of $`U \cap V`, of $`U`
+and $`V`, and the chains subordinate to the cover form the short exact sequence
+{name}`TauCeti.LocalCoefficientSystem.shortExact_smallTwistedMayerVietorisShortComplex`. The twisted
+chains of a subspace $`A` with $`L` restricted to $`A` are identified with the twisted chains of
+$`X` supported in $`A` ({name}`TauCeti.LocalCoefficientSystem.subspaceTwistedChainComplexIso`), and
+the small-chain theorem {name}`TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexι`
+identifies the homology of the chains subordinate to the cover with $`H_n(X; L)`. The long exact
+homology sequence of the short exact sequence then becomes the Mayer–Vietoris sequence. The maps of
+the sequence on subspaces are induced by
+{name}`TauCeti.LocalCoefficientSystem.subsetTwistedChainComplexMap`, and its naturality in the space
+uses {name}`TauCeti.LocalCoefficientSystem.restrictTwistedChainComplexMap` and the action of maps on
+small chains, {name}`TauCeti.LocalCoefficientSystem.smallTwistedChainComplexMap`.
 
 ## Main definitions and results
 
-* `TauCeti.LocalCoefficientSystem.twistedMayerVietorisToBiprod`,
-  `TauCeti.LocalCoefficientSystem.twistedMayerVietorisFromBiprod`: the maps `(i_U, -i_V)` and
-  `j_U + j_V`.
-* `TauCeti.LocalCoefficientSystem.twistedMayerVietorisδ`: the connecting morphism
-  `Hₙ(X; L) ⟶ Hₘ(U ∩ V; L)`, `m + 1 = n`.
-* `TauCeti.LocalCoefficientSystem.twistedMayerVietoris_exact₁`, `twistedMayerVietoris_exact₂`,
-  `twistedMayerVietoris_exact₃`: exactness at `Hₘ(U ∩ V; L)`, at `Hₙ(U; L) ⊞ Hₙ(V; L)` and at
-  `Hₙ(X; L)`.
-* `TauCeti.LocalCoefficientSystem.epi_twistedMayerVietorisFromBiprod_zero`: surjectivity at the
-  degree-zero end.
-* `TauCeti.LocalCoefficientSystem.isIso_twistedMayerVietorisToBiprod_of_isZero`: when
-  `Hₙ₊₁(X; L)` and `Hₙ(X; L)` vanish, `Hₙ(U ∩ V; L) ≅ Hₙ(U; L) ⊞ Hₙ(V; L)`.
-* `TauCeti.LocalCoefficientSystem.twistedMayerVietorisδ_coefficient_naturality`,
-  `TauCeti.LocalCoefficientSystem.twistedMayerVietorisδ_naturality`: naturality of the connecting
-  morphism in the coefficients and in the space.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedMayerVietorisToBiprod`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedMayerVietorisFromBiprod`: the maps $`(i_U, -i_V)`
+  and $`j_U + j_V`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedMayerVietorisδ`: the connecting morphism
+  $`H_n(X; L) \longrightarrow H_m(U \cap V; L)`, $`m + 1 = n`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedMayerVietoris_exact₁`,
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedMayerVietoris_exact₂)}`twistedMayerVietoris_exact₂`,
+  {forward (full := TauCeti.LocalCoefficientSystem.twistedMayerVietoris_exact₃)}`twistedMayerVietoris_exact₃`:
+  exactness at $`H_m(U \cap V; L)`, at $`H_n(U; L) \boxplus H_n(V; L)` and at $`H_n(X; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.epi_twistedMayerVietorisFromBiprod_zero`: surjectivity at
+  the degree-zero end.
+* {forward}`TauCeti.LocalCoefficientSystem.isIso_twistedMayerVietorisToBiprod_of_isZero`: when
+  $`H_{n+1}(X; L)` and $`H_n(X; L)` vanish, $`H_n(U \cap V; L) \cong H_n(U; L) \boxplus H_n(V; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedMayerVietorisδ_coefficient_naturality`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedMayerVietorisδ_naturality`: naturality of the
+  connecting morphism in the coefficients and in the space.
 
-The constant-coefficient sequence is `TopCat.mayerVietorisδ` and its exactness lemmas, in
-`TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic`.
+The constant-coefficient sequence is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic")}`TopCat.mayerVietorisδ`
+and its exactness lemmas, in
+{module -checked}`TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the Mayer–Vietoris sequences, pp. 149–150) and
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the Mayer–Vietoris sequences, pp. 149–150) and
   Section 3.H (local coefficients, p. 333).
 -/
 
@@ -79,8 +85,9 @@ section MayerVietoris
 
 variable (U V : Set X)
 
-/-- The first map `Hₙ(U ∩ V; L) ⟶ Hₙ(U; L) ⊞ Hₙ(V; L)` of the Mayer–Vietoris sequence with local
-coefficients, `(i_U, -i_V)`, where `i_U` and `i_V` are induced by the inclusions. -/
+/-- The first map $`H_n(U \cap V; L) \longrightarrow H_n(U; L) \boxplus H_n(V; L)` of the
+Mayer–Vietoris sequence with local coefficients, $`(i_U, -i_V)`, where $`i_U` and $`i_V` are induced
+by the inclusions. -/
 def twistedMayerVietorisToBiprod (n : ℕ) :
     ((pullback (X := TopCat.of ↥(U ∩ V)) (ContinuousMap.subtypeVal (U ∩ V))).obj
       L).twistedHomology n ⟶
@@ -90,8 +97,9 @@ def twistedMayerVietorisToBiprod (n : ℕ) :
     (HomologicalComplex.homologyMap (subsetTwistedChainComplexMap L Set.inter_subset_left) n)
     (-HomologicalComplex.homologyMap (subsetTwistedChainComplexMap L Set.inter_subset_right) n)
 
-/-- The second map `Hₙ(U; L) ⊞ Hₙ(V; L) ⟶ Hₙ(X; L)` of the Mayer–Vietoris sequence with local
-coefficients, `j_U + j_V`, where `j_U` and `j_V` are induced by the inclusions. -/
+/-- The second map $`H_n(U; L) \boxplus H_n(V; L) \longrightarrow H_n(X; L)` of the Mayer–Vietoris
+sequence with local coefficients, $`j_U + j_V`, where $`j_U` and $`j_V` are induced by the
+inclusions. -/
 def twistedMayerVietorisFromBiprod (n : ℕ) :
     ((pullback (X := TopCat.of ↥U) (ContinuousMap.subtypeVal U)).obj L).twistedHomology n ⊞
         ((pullback (X := TopCat.of ↥V) (ContinuousMap.subtypeVal V)).obj L).twistedHomology n ⟶
@@ -99,28 +107,28 @@ def twistedMayerVietorisFromBiprod (n : ℕ) :
   biprod.desc (twistedHomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal U)) L n)
     (twistedHomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal V)) L n)
 
-/-- The first component of the first map is induced by the inclusion `U ∩ V ⊆ U`. -/
+/-- The first component of the first map is induced by the inclusion $`U \cap V \subseteq U`. -/
 @[reassoc (attr := simp)]
 lemma twistedMayerVietorisToBiprod_fst (n : ℕ) :
     twistedMayerVietorisToBiprod L U V n ≫ biprod.fst =
       HomologicalComplex.homologyMap (subsetTwistedChainComplexMap L Set.inter_subset_left) n :=
   biprod.lift_fst _ _
 
-/-- The second component of the first map is minus the map induced by `U ∩ V ⊆ V`. -/
+/-- The second component of the first map is minus the map induced by $`U \cap V \subseteq V`. -/
 @[reassoc (attr := simp)]
 lemma twistedMayerVietorisToBiprod_snd (n : ℕ) :
     twistedMayerVietorisToBiprod L U V n ≫ biprod.snd =
       -HomologicalComplex.homologyMap (subsetTwistedChainComplexMap L Set.inter_subset_right) n :=
   biprod.lift_snd _ _
 
-/-- On `Hₙ(U; L)` the second map is induced by the inclusion of `U`. -/
+/-- On $`H_n(U; L)` the second map is induced by the inclusion of {lean}`U`. -/
 @[reassoc (attr := simp)]
 lemma inl_twistedMayerVietorisFromBiprod (n : ℕ) :
     biprod.inl ≫ twistedMayerVietorisFromBiprod L U V n =
       twistedHomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal U)) L n :=
   biprod.inl_desc _ _
 
-/-- On `Hₙ(V; L)` the second map is induced by the inclusion of `V`. -/
+/-- On $`H_n(V; L)` the second map is induced by the inclusion of {lean}`V`. -/
 @[reassoc (attr := simp)]
 lemma inr_twistedMayerVietorisFromBiprod (n : ℕ) :
     biprod.inr ≫ twistedMayerVietorisFromBiprod L U V n =
@@ -136,7 +144,7 @@ lemma twistedMayerVietorisToBiprod_fromBiprod (n : ℕ) :
 
 /-! ### The comparison with small chains -/
 
-/-- The homology of the small-chain complex of the intersection is that of `U ∩ V`. -/
+/-- The homology of the small-chain complex of the intersection is that of $`U \cap V`. -/
 private def homologyIsoInter (n : ℕ) :
     (smallTwistedChainComplex L (fun _ : Unit ↦ U ∩ V)).homology n ≅
       ((pullback (X := TopCat.of ↥(U ∩ V)) (ContinuousMap.subtypeVal (U ∩ V))).obj
@@ -147,7 +155,7 @@ private def homologyIsoInter (n : ℕ) :
 -- Homology is an additive functor, so it preserves binary biproducts.
 attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts
 
-/-- The homology of the sum of the small-chain complexes of `U` and `V`. -/
+/-- The homology of the sum of the small-chain complexes of {lean}`U` and {lean}`V`. -/
 private def homologyIsoBiprod (n : ℕ) :
     (smallTwistedChainComplex L (fun _ : Unit ↦ U) ⊞
         smallTwistedChainComplex L (fun _ : Unit ↦ V)).homology n ≅
@@ -223,16 +231,17 @@ private lemma homologyMap_fromBiprod_comp_ι (n : ℕ) :
 
 variable {U V} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
 
-/-- The homology of the chains subordinate to the cover `U, V` is that of `X`. -/
+/-- The homology of the chains subordinate to the cover $`U, V` is that of {lean}`X`. -/
 private def homologyIsoUnion (n : ℕ) :
     (smallTwistedChainComplex L (Bool.rec U V)).homology n ≅ L.twistedHomology n :=
   have := quasiIso_smallTwistedChainComplexι_bool L hU hV hUV
   asIso (HomologicalComplex.homologyMap (smallTwistedChainComplexι L (Bool.rec U V)) n)
 
-/-- The **Mayer–Vietoris connecting morphism** `Hₙ(X; L) ⟶ Hₘ(U ∩ V; L)`, `m + 1 = n`, for an open
-cover of `X` by `U` and `V`: the connecting morphism of the short exact sequence of twisted chains
-supported in `U ∩ V`, in `U` and `V`, and subordinate to the cover, with `Hₙ(X; L)` and
-`Hₘ(U ∩ V; L)` identified with the homology of its outer terms. -/
+/-- The *Mayer–Vietoris connecting morphism* $`H_n(X; L) \longrightarrow H_m(U \cap V; L)`,
+$`m + 1 = n`, for an open cover of {lean}`X` by {lean}`U` and {lean}`V`: the connecting morphism of
+the short exact sequence of twisted chains supported in $`U \cap V`, in {lean}`U` and {lean}`V`, and
+subordinate to the cover, with $`H_n(X; L)` and $`H_m(U \cap V; L)` identified with the homology of
+its outer terms. -/
 def twistedMayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) :
     L.twistedHomology n ⟶
       ((pullback (X := TopCat.of ↥(U ∩ V)) (ContinuousMap.subtypeVal (U ∩ V))).obj
@@ -258,7 +267,7 @@ lemma twistedMayerVietorisFromBiprod_δ (n m : ℕ) (h : m + 1 = n := by lia) :
     Category.assoc, IsIso.hom_inv_id_assoc,
     (shortExact_mk_smallTwistedMayerVietoris L U V).comp_δ_assoc n m h, zero_comp]
 
-/-- **Exactness of the Mayer–Vietoris sequence with local coefficients at `Hₘ(U ∩ V; L)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence with local coefficients at $`H_m(U \cap V; L)`.* -/
 lemma twistedMayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (twistedMayerVietorisδ_toBiprod L hU hV hUV n m h)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -268,8 +277,8 @@ lemma twistedMayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
   simp [twistedMayerVietorisδ]
 
 include hU hV hUV in
-/-- **Exactness of the Mayer–Vietoris sequence with local coefficients at
-`Hₙ(U; L) ⊞ Hₙ(V; L)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence with local coefficients at
+$`H_n(U; L) \boxplus H_n(V; L)`.* -/
 lemma twistedMayerVietoris_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (twistedMayerVietorisToBiprod_fromBiprod L U V n)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -278,7 +287,7 @@ lemma twistedMayerVietoris_exact₂ (n : ℕ) :
     (homologyIsoUnion L hU hV hUV n) (homologyMap_toBiprod_comp_homologyIsoBiprod_hom L U V n).symm
     (homologyMap_fromBiprod_comp_ι L U V n).symm
 
-/-- **Exactness of the Mayer–Vietoris sequence with local coefficients at `Hₙ(X; L)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence with local coefficients at $`H_n(X; L)`.* -/
 lemma twistedMayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (twistedMayerVietorisFromBiprod_δ L hU hV hUV n m h)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -288,8 +297,9 @@ lemma twistedMayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
   simp [twistedMayerVietorisδ]
 
 include hU hV hUV in
-/-- If `Hₙ₊₁(X; L)` and `Hₙ(X; L)` vanish, the first map `Hₙ(U ∩ V; L) ⟶ Hₙ(U; L) ⊞ Hₙ(V; L)` of
-the Mayer–Vietoris sequence of an open cover is an isomorphism. -/
+/-- If $`H_{n+1}(X; L)` and $`H_n(X; L)` vanish, the first map
+$`H_n(U \cap V; L) \longrightarrow H_n(U; L) \boxplus H_n(V; L)` of the Mayer–Vietoris sequence of
+an open cover is an isomorphism. -/
 lemma isIso_twistedMayerVietorisToBiprod_of_isZero (n : ℕ)
     (h₁ : IsZero (L.twistedHomology (n + 1))) (h₀ : IsZero (L.twistedHomology n)) :
     IsIso (twistedMayerVietorisToBiprod L U V n) := by
@@ -298,8 +308,8 @@ lemma isIso_twistedMayerVietorisToBiprod_of_isZero (n : ℕ)
   exact isIso_of_mono_of_epi _
 
 include hU hV hUV in
-/-- The map `H₀(U; L) ⊞ H₀(V; L) ⟶ H₀(X; L)` at the end of the Mayer–Vietoris sequence is an
-epimorphism. -/
+/-- The map $`H_0(U; L) \boxplus H_0(V; L) \longrightarrow H_0(X; L)` at the end of the
+Mayer–Vietoris sequence is an epimorphism. -/
 lemma epi_twistedMayerVietorisFromBiprod_zero : Epi (twistedMayerVietorisFromBiprod L U V 0) := by
   have : Epi (smallTwistedMayerVietorisFromBiprod L U V) :=
     (shortExact_mk_smallTwistedMayerVietoris L U V).epi_g
@@ -352,9 +362,9 @@ private lemma homologyIsoInter_hom_naturality (n : ℕ) :
 
 variable {U V} (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
 
-/-- **Naturality of the Mayer–Vietoris connecting morphism in the coefficients.** A morphism of
-local coefficient systems `η : L ⟶ K` commutes with the connecting morphisms, acting on `U ∩ V`
-through its restriction. -/
+/-- *Naturality of the Mayer–Vietoris connecting morphism in the coefficients.* A morphism of local
+coefficient systems $`\eta : L \longrightarrow K` commutes with the connecting morphisms, acting on
+$`U \cap V` through its restriction. -/
 @[reassoc]
 lemma twistedMayerVietorisδ_coefficient_naturality (n m : ℕ) (h : m + 1 = n := by lia) :
     twistedMayerVietorisδ L hU hV hUV n m h ≫ twistedHomologyCoefficientMap
@@ -392,7 +402,7 @@ section SpaceNaturality
 variable {Y : TopCat.{v}} (f : X ⟶ Y) (M : LocalCoefficientSystem.{u, v, max v w} R Y)
   {U V : Set X} {U' V' : Set Y} (hfU : Set.MapsTo f U U') (hfV : Set.MapsTo f V V')
 
-/-- Pushing chains forward along `f` as a morphism of the short exact sequences of small
+/-- Pushing chains forward along {lean}`f` as a morphism of the short exact sequences of small
 chains. -/
 private def smallTwistedMayerVietorisSpaceMap :
     ShortComplex.mk _ _
@@ -432,9 +442,10 @@ private lemma homologyIsoInter_hom_space_naturality (n : ℕ) :
 variable (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
   (hU' : IsOpen U') (hV' : IsOpen V') (hUV' : U' ∪ V' = Set.univ)
 
-/-- **Naturality of the Mayer–Vietoris connecting morphism in the space.** A map `f : X ⟶ Y`
-carrying `U` into `U'` and `V` into `V'` commutes with the connecting morphisms, where `X` carries
-the coefficients `f⁎M` and `U ∩ V ⟶ U' ∩ V'` is the restriction of `f`. -/
+/-- *Naturality of the Mayer–Vietoris connecting morphism in the space.* A map
+$`f : X \longrightarrow Y` carrying {lean}`U` into {lean}`U'` and {lean}`V` into {lean}`V'` commutes
+with the connecting morphisms, where {lean}`X` carries the coefficients $`f^{*}M` and
+$`U \cap V \longrightarrow U' \cap V'` is the restriction of {lean}`f`. -/
 @[reassoc]
 lemma twistedMayerVietorisδ_naturality (n m : ℕ) (h : m + 1 = n := by lia) :
     twistedMayerVietorisδ ((pullback f.hom).obj M) hU hV hUV n m h ≫

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.AffineBoundTightening.LinearProgram
 public import TauCeti.Analysis.AffineBoundTightening.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unique joint-width optimum of simultaneous affine bound tightening
@@ -19,18 +22,19 @@ remaining coordinates. No affine graph point or optimization oracle is assumed.
 
 ## Main results
 
-* `TauCeti.AffineBoundTightening.run_nonempty_iff_lp`: equivalence of nonempty actual public
-  iterates and existence of a scalar-feasible assignment.
-* `TauCeti.AffineBoundTightening.unique_full_width_optimum`: feasibility, maximum joint width
-  and uniqueness of the entire canonical limit assignment.
+* {forward}`TauCeti.AffineBoundTightening.run_nonempty_iff_lp`: equivalence of nonempty actual
+  public iterates and existence of a scalar-feasible assignment.
+* {forward}`TauCeti.AffineBoundTightening.unique_full_width_optimum`: feasibility, maximum joint
+  width and uniqueness of the entire canonical limit assignment.
 
 ## References
 
 * P. Belotti, S. Cafieri, J. Lee, and L. Liberti, *Feasibility-Based Bounds Tightening via Fixed
-  Points*, COCOA 2010, LNCS 6508, pp. 65–76, Proposition 4.1, p. 72 and Theorem 4.2, p. 73.
-  The scalar constraints have the display corrections documented in `LinearProgram`.
-  The endpoint-limit conclusion here explicitly requires nonempty actual iterates and uses
-  the joint variable-and-row objective, not the variable-only objective of the 2012 extension.
+  Points*, COCOA 2010, LNCS 6508, pp. 65–76, Proposition 4.1, p. 72 and Theorem 4.2, p. 73. The
+  scalar constraints have the display corrections documented in
+  {module}`TauCeti.Analysis.AffineBoundTightening.LinearProgram`. The endpoint-limit conclusion here
+  explicitly requires nonempty actual iterates and uses the joint variable-and-row objective, not
+  the variable-only objective of the 2012 extension.
 -/
 
 public section

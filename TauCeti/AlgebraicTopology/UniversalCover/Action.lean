@@ -7,46 +7,54 @@ module
 
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.AlgebraicTopology.UniversalCover.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental-group action on the universal cover
 
-The fundamental group `FundamentalGroup X x₀` acts on `UniversalCover x₀` by deck
-transformations: an element `g` acts on a point represented by a homotopy class of paths from
-`x₀` by prepending a loop representing `g⁻¹`. The action is free, continuous in the universal
-cover variable, and properly discontinuous in the local form used by `IsQuotientCoveringMap`.
-Consequently, the endpoint projection is a quotient covering map for this action.
+The fundamental group $`\operatorname{FundamentalGroup}(X, x_0)` acts on
+$`\operatorname{UniversalCover}(x_0)` by deck transformations: an element $`g` acts on a point
+represented by a homotopy class of paths from $`x_0` by prepending a loop representing $`g^{-1}`.
+The action is free, continuous in the universal cover variable, and properly discontinuous in the
+local form used by {name}`IsQuotientCoveringMap`. Consequently, the endpoint projection is a
+quotient covering map for this action.
 
 This file is adapted from Kim Morrison's
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292), file
-`Mathlib/AlgebraicTopology/FundamentalGroupoid/UniversalCover/Action.lean`.
+[Mathlib/AlgebraicTopology/FundamentalGroupoid/UniversalCover/Action.lean](https://github.com/leanprover-community/mathlib4/pull/38292/files).
 
 ## Convention
 
-`FundamentalGroup X x₀ = End (FundamentalGroupoid.mk x₀)`, and Mathlib's `End`
-multiplication reverses composition:
-`(g * h).toPath = h.toPath.trans g.toPath`. Geometric concatenation therefore gives a right
-action. To obtain the left action consumed by Mathlib's quotient-covering API, we define
+$`\operatorname{FundamentalGroup}(X, x_0) = \operatorname{End}(\operatorname{FundamentalGroupoid.mk}(x_0))`,
+and Mathlib's $`\operatorname{End}` multiplication reverses composition:
+$`\operatorname{toPath}(g h) = \operatorname{trans}(\operatorname{toPath}(h), \operatorname{toPath}(g))`.
+Geometric concatenation therefore gives a right action. To obtain the left action consumed by
+Mathlib's quotient-covering API, we define
 
-`g • mk x q = mk x (g⁻¹.toPath.trans q)`.
+$`g \cdot \operatorname{mk}(x, q) = \operatorname{mk}(x, \operatorname{trans}(\operatorname{toPath}(g^{-1}), q))`.
 
-The inverse-free computation rule is `inv_smul_mk`.
+The inverse-free computation rule is
+{forward (full := TauCeti.UniversalCover.inv_smul_mk)}`inv_smul_mk`.
 
 ## Main declarations
 
-* The `MulAction`, `FaithfulSMul`, `ContinuousConstSMul`, and `IsCancelSMul` instances for
-  `FundamentalGroup X x₀` acting on `UniversalCover x₀`.
-* `TauCeti.UniversalCover.monodromy_basepointLift`: monodromy at that point is the
+* The {name}`MulAction`, {name}`FaithfulSMul`, {name}`ContinuousConstSMul`, and {name}`IsCancelSMul`
+  instances for $`\operatorname{FundamentalGroup}(X, x_0)` acting on
+  $`\operatorname{UniversalCover}(x_0)`.
+* {forward}`TauCeti.UniversalCover.monodromy_basepointLift`: monodromy at that point is the
   fundamental-group action by the inverse loop class.
-* `TauCeti.UniversalCover.proj_eq_iff_mem_orbit`: the fibres of `proj` are precisely the
-  action orbits.
-* `TauCeti.UniversalCover.isQuotientCoveringMap`: `proj` is the quotient covering map for
-  the fundamental-group action.
-* `TauCeti.UniversalCover.fiberShift`: for a homomorphism `P` from the fundamental group, the
-  value `P g` at the unique `g` relating two points of a fiber, `g • q = p`, and `0` for points of
-  different fibers. It is additive in the action (`TauCeti.UniversalCover.fiberShift_smul_left`)
-  and locally constant along two continuous lifts of the same map
-  (`TauCeti.UniversalCover.eventually_fiberShift_eq`).
+* {forward}`TauCeti.UniversalCover.proj_eq_iff_mem_orbit`: the fibres of
+  {name (full := TauCeti.UniversalCover.proj)}`proj` are precisely the action orbits.
+* {forward}`TauCeti.UniversalCover.isQuotientCoveringMap`:
+  {name (full := TauCeti.UniversalCover.proj)}`proj` is the quotient covering map for the
+  fundamental-group action.
+* {forward}`TauCeti.UniversalCover.fiberShift`: for a homomorphism $`P` from the fundamental group,
+  the value $`P(g)` at the unique $`g` relating two points of a fiber, $`g \cdot q = p`, and $`0`
+  for points of different fibers. It is additive in the action
+  ({forward}`TauCeti.UniversalCover.fiberShift_smul_left`) and locally constant along two continuous
+  lifts of the same map ({forward}`TauCeti.UniversalCover.eventually_fiberShift_eq`).
 -/
 
 public section
@@ -199,16 +207,17 @@ section FiberShift
 variable {A : Type*} [AddMonoid A]
 
 open Classical in
-/-- The **fiber shift** of two points `p` and `q` of the universal cover, relative to a
-homomorphism `P` from the fundamental group: `P g` for the unique `g` with `g • q = p` when `p` and
-`q` lie over the same point (`TauCeti.UniversalCover.fiberShift_smul_self`), and `0` otherwise
-(`TauCeti.UniversalCover.fiberShift_of_proj_ne`). -/
+/-- The *fiber shift* of two points {lean}`p` and {lean}`q` of the universal cover, relative to a
+homomorphism {lean}`P` from the fundamental group: $`P(g)` for the unique $`g` with $`g \cdot q = p`
+when {lean}`p` and {lean}`q` lie over the same point
+({forward}`TauCeti.UniversalCover.fiberShift_smul_self`), and $`0` otherwise
+({forward}`TauCeti.UniversalCover.fiberShift_of_proj_ne`). -/
 def fiberShift (P : Additive (FundamentalGroup X x₀) →+ A) (p q : UniversalCover x₀) : A :=
   if h : ∃ g : FundamentalGroup X x₀, g • q = p then P (Additive.ofMul h.choose) else 0
 
 variable (P : Additive (FundamentalGroup X x₀) →+ A)
 
-/-- The fiber shift from `q` to `g • q` is `P g`. -/
+/-- The fiber shift from {lean}`q` to $`g \cdot q` is {lean}`P g`. -/
 @[simp]
 theorem fiberShift_smul_self (g : FundamentalGroup X x₀) (q : UniversalCover x₀) :
     fiberShift P (g • q) q = P (Additive.ofMul g) := by
@@ -217,17 +226,18 @@ theorem fiberShift_smul_self (g : FundamentalGroup X x₀) (q : UniversalCover x
   · rw [IsCancelSMul.right_cancel _ _ _ h.choose_spec]
   · exact absurd ⟨g, rfl⟩ h
 
-/-- The fiber shift from a point to itself is `0`. -/
+/-- The fiber shift from a point to itself is $`0`. -/
 @[simp]
 theorem fiberShift_self (q : UniversalCover x₀) : fiberShift P q q = 0 := by
   simpa using fiberShift_smul_self P 1 q
 
-/-- The fiber shift of two points over different points of the base is `0`. -/
+/-- The fiber shift of two points over different points of the base is $`0`. -/
 theorem fiberShift_of_proj_ne {p q : UniversalCover x₀} (h : p.proj ≠ q.proj) :
     fiberShift P p q = 0 :=
   dite_eq_right fun ⟨g, hg⟩ ↦ h (by rw [← hg, proj_smul])
 
-/-- The fiber shift is additive in the action: moving the first point by `g` adds `P g`. -/
+/-- The fiber shift is additive in the action: moving the first point by {lean}`g` adds {lean}`P g`.
+-/
 theorem fiberShift_smul_left (g : FundamentalGroup X x₀) {p q : UniversalCover x₀}
     (h : p.proj = q.proj) :
     fiberShift P (g • p) q = P (Additive.ofMul g) + fiberShift P p q := by

@@ -18,66 +18,73 @@ import TauCeti.Analysis.Polynomial.SimpleRoots.Covering
 import TauCeti.Combinatorics.PermutationTriple.Regular
 import TauCeti.Combinatorics.PermutationTriple.SmallDegrees
 import TauCeti.RingTheory.RootsOfUnity.PowFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The superelliptic cover `y ^ 4 = t (t - 1)` of the thrice-punctured sphere
+# The superelliptic cover $`y^4 = t (t - 1)` of the thrice-punctured sphere
 
-The affine curve `y ^ 4 = t (t - 1)` maps to the `t`-line, and over the thrice-punctured sphere
-`U = ℂ ∖ {0, 1}` its points form the space `TauCeti.ThricePuncturedSphere.superellipticCurve` of
-pairs `(t, y)` with `t ∈ U`. The projection `(t, y) ↦ t` is the unbranched part of the Belyi map
-`β = t` of the compact superelliptic curve, a curve of genus one. This file reads off the
-topology of this cover directly from the equation, and identifies its monodromy with the Euclidean
-torus triple `TauCeti.PermutationTriple.torusTriple`.
+The affine curve $`y^4 = t (t - 1)` maps to the $`t`-line, and over the thrice-punctured sphere
+$`U = \mathbb{C} \setminus \{0, 1\}` its points form the space
+{forward}`TauCeti.ThricePuncturedSphere.superellipticCurve` of pairs $`(t, y)` with $`t \in U`. The
+projection $`(t, y) \mapsto t` is the unbranched part of the Belyi map $`\beta = t` of the compact
+superelliptic curve, a curve of genus one. This file reads off the topology of this cover directly
+from the equation, and identifies its monodromy with the Euclidean torus triple
+{name}`TauCeti.PermutationTriple.torusTriple`.
 
-* **A four-sheeted cover.** Over `t ∈ U` the radicand `t (t - 1)` is nonzero, so the quartic
-  `Y ^ 4 - t (t - 1)` is separable and the fibre is its four roots. The projection is therefore a
+* *A four-sheeted cover.* Over $`t \in U` the radicand $`t(t - 1)` is nonzero, so the quartic
+  $`Y^4 - t (t - 1)` is separable and the fibre is its four roots. The projection is therefore a
   covering map, as the root space of a separable family of polynomials.
-* **The cyclic deck action.** The fourth roots of unity act by `y ↦ ζ y` over `U`, freely and
-  transitively on each fibre, so the projection is the quotient covering by this action.
-* **One sheet over `0` and over `1`.** Over the standard punctured disc `0 < |t| < 1/2`, the map
-  `w ↦ (w ^ 4 / 2, c w (1 - w ^ 4 / 2) ^ (1/4))`, for a constant `c` with `c ^ 4 = -1/2`,
-  parametrises the whole preimage by the punctured unit disc, so the preimage is path connected:
-  the exponent `1` of `t` in the radicand is coprime to `4`. The substitution `t ↦ 1 - t` fixes
-  the radicand and gives the same over `1`. Since the components of these preimages are the cycles
-  of `σ0` and `σ1`, both are `4`-cycles.
-* **At most two sheets over `∞`.** Over `|t| > 2` the radicand is `t ^ 2 (1 - 1/t)`, of order
-  `-2` at `∞`, and `gcd(4, 2) = 2`: the preimage is covered by the two connected images of
-  `v ↦ (2 / v ^ 2, ζ c v⁻¹ (1 - v ^ 2 / 2) ^ (1/4))` for `ζ = 1, i` and `c ^ 4 = 4`.
-* **Connectedness and regularity.** A single cycle of `σ0` makes the monodromy transitive, so the
-  cover is path connected. Its deck group is then the group of fourth roots of unity, of order the
-  degree, and the monodromy triple is regular.
-* **The torus triple.** In a regular triple a nontrivial element of the monodromy group has no
-  fixed point. Among the cycle data of connected triples of degree four with `σ0` and `σ1` both
-  `4`-cycles, the only one with `σinf` fixed-point-free is `[4], [4], [2, 2]`, and these cycle data
-  determine the torus triple among connected triples of degree four.
+* *The cyclic deck action.* The fourth roots of unity act by $`y \mapsto \zeta y` over $`U`, freely
+  and transitively on each fibre, so the projection is the quotient covering by this action.
+* *One sheet over $`0` and over $`1`.* Over the standard punctured disc $`0 < |t| < 1/2`, the map
+  $`w \mapsto (w^4 / 2, c w (1 - w^4 / 2)^{1/4})`, for a constant $`c` with $`c^4 = -1/2`,
+  parametrises the whole preimage by the punctured unit disc, so the preimage is path connected: the
+  exponent $`1` of $`t` in the radicand is coprime to $`4`. The substitution $`t \mapsto 1 - t`
+  fixes the radicand and gives the same over $`1`. Since the components of these preimages are the
+  cycles of {forward_lean}`σ0` and {forward_lean}`σ1`, both are $`4`-cycles.
+* *At most two sheets over $`\infty`.* Over $`|t| > 2` the radicand is $`t^2 (1 - 1/t)`, of order
+  $`-2` at $`\infty`, and $`\gcd(4, 2) = 2`: the preimage is covered by the two connected images of
+  $`v \mapsto (2 / v^2, \zeta c v^{-1} (1 - v^2 / 2)^{1/4})` for $`\zeta = 1, i` and $`c^4 = 4`.
+* *Connectedness and regularity.* A single cycle of {forward_lean}`σ0` makes the monodromy
+  transitive, so the cover is path connected. Its deck group is then the group of fourth roots of
+  unity, of order the degree, and the monodromy triple is regular.
+* *The torus triple.* In a regular triple a nontrivial element of the monodromy group has no fixed
+  point. Among the cycle data of connected triples of degree four with {forward_lean}`σ0` and
+  {forward_lean}`σ1` both $`4`-cycles, the only one with
+  {name (full := TauCeti.PermutationTriple.σinf)}`σinf` fixed-point-free is $`[4], [4], [2, 2]`, and
+  these cycle data determine the torus triple among connected triples of degree four.
 
 ## Main declarations
 
-* `TauCeti.ThricePuncturedSphere.superellipticCurve`: the points `(t, y)` with `t ∈ U` and
-  `y ^ 4 = t (t - 1)`, with the projection `superellipticProj`.
-* `TauCeti.ThricePuncturedSphere.isCoveringMap_superellipticProj`: the projection is a covering
-  map.
-* `TauCeti.ThricePuncturedSphere.isQuotientCoveringMap_superellipticProj`: it is the quotient
-  covering by the fourth roots of unity, acting by `y ↦ ζ y`.
-* `TauCeti.ThricePuncturedSphere.natCard_superellipticProj_preimage_singleton`: its fibres have
-  four points.
-* `isPathConnected_superellipticProj_preimage_puncturedNeighborhoodZero` and
-  `isPathConnected_superellipticProj_preimage_puncturedNeighborhoodOne`: one sheet over each of
-  the punctured discs about `0` and `1`.
-* `TauCeti.ThricePuncturedSphere.superellipticCurve.instPathConnectedSpace`: the cover is path
-  connected.
-* `TauCeti.ThricePuncturedSphere.superellipticDeckMulEquiv`: its deck group is the group of
-  fourth roots of unity, cyclic of order `4`.
-* `TauCeti.ThricePuncturedSphere.isRegular_monodromyTriple_superellipticProj`: its monodromy
-  triple is regular.
-* `TauCeti.ThricePuncturedSphere.cycleData_monodromyTriple_superellipticProj`: its cycle data are
-  `[4], [4], [2, 2]`.
-* `TauCeti.ThricePuncturedSphere.isoClass_monodromyTriple_superellipticProj_eq_torusTriple`: its
-  monodromy triple is isomorphic to the torus triple.
+* {forward}`TauCeti.ThricePuncturedSphere.superellipticCurve`: the points $`(t, y)` with $`t \in U`
+  and $`y^4 = t (t - 1)`, with the projection
+  {forward (full := TauCeti.ThricePuncturedSphere.superellipticProj)}`superellipticProj`.
+* {forward}`TauCeti.ThricePuncturedSphere.isCoveringMap_superellipticProj`: the projection is a
+  covering map.
+* {forward}`TauCeti.ThricePuncturedSphere.isQuotientCoveringMap_superellipticProj`: it is the
+  quotient covering by the fourth roots of unity, acting by $`y \mapsto \zeta y`.
+* {forward}`TauCeti.ThricePuncturedSphere.natCard_superellipticProj_preimage_singleton`: its fibres
+  have four points.
+* {forward (full := TauCeti.ThricePuncturedSphere.isPathConnected_superellipticProj_preimage_puncturedNeighborhoodZero)}`isPathConnected_superellipticProj_preimage_puncturedNeighborhoodZero`
+  and
+  {forward (full := TauCeti.ThricePuncturedSphere.isPathConnected_superellipticProj_preimage_puncturedNeighborhoodOne)}`isPathConnected_superellipticProj_preimage_puncturedNeighborhoodOne`:
+  one sheet over each of the punctured discs about $`0` and $`1`.
+* {forward}`TauCeti.ThricePuncturedSphere.superellipticCurve.instPathConnectedSpace`: the cover is
+  path connected.
+* {forward}`TauCeti.ThricePuncturedSphere.superellipticDeckMulEquiv`: its deck group is the group of
+  fourth roots of unity, cyclic of order $`4`.
+* {forward}`TauCeti.ThricePuncturedSphere.isRegular_monodromyTriple_superellipticProj`: its
+  monodromy triple is regular.
+* {forward}`TauCeti.ThricePuncturedSphere.cycleData_monodromyTriple_superellipticProj`: its cycle
+  data are $`[4], [4], [2, 2]`.
+* {forward}`TauCeti.ThricePuncturedSphere.isoClass_monodromyTriple_superellipticProj_eq_torusTriple`:
+  its monodromy triple is isomorphic to the torus triple.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §8 (the Riemann surface of an algebraic function, whose unbranched part is the root space of a
   separable family).
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
@@ -98,8 +105,8 @@ namespace ThricePuncturedSphere
 
 /-! ### The cover and its projection -/
 
-/-- The points of the **superelliptic curve** `y ^ 4 = t (t - 1)` lying over the thrice-punctured
-sphere: the pairs `(t, y)` with `t ∈ ℂ ∖ {0, 1}` and `y ^ 4 = t (t - 1)`. -/
+/-- The points of the *superelliptic curve* $`y^4 = t (t - 1)` lying over the thrice-punctured
+sphere: the pairs $`(t, y)` with $`t \in \mathbb{C} \setminus \{0, 1\}` and $`y^4 = t (t - 1)`. -/
 def superellipticCurve : Set (ThricePuncturedSphere × ℂ) :=
   {q | q.2 ^ 4 = (q.1 : ℂ) * (q.1 - 1)}
 
@@ -108,7 +115,7 @@ theorem mem_superellipticCurve {q : ThricePuncturedSphere × ℂ} :
     q ∈ superellipticCurve ↔ q.2 ^ 4 = (q.1 : ℂ) * (q.1 - 1) :=
   Iff.rfl
 
-/-- The projection `(t, y) ↦ t` of the superelliptic curve to the thrice-punctured sphere. -/
+/-- The projection $`(t, y) \mapsto t` of the superelliptic curve to the thrice-punctured sphere. -/
 def superellipticProj (q : superellipticCurve) : ThricePuncturedSphere :=
   (q : ThricePuncturedSphere × ℂ).1
 
@@ -117,19 +124,19 @@ theorem superellipticProj_apply (q : superellipticCurve) :
     superellipticProj q = (q : ThricePuncturedSphere × ℂ).1 :=
   (rfl)
 
-/-- Over the thrice-punctured sphere the radicand `t (t - 1)` does not vanish. -/
+/-- Over the thrice-punctured sphere the radicand $`t(t - 1)` does not vanish. -/
 private theorem mul_sub_one_ne_zero (t : ThricePuncturedSphere) : (t : ℂ) * (t - 1) ≠ 0 :=
   mul_ne_zero t.ne_zero (sub_ne_zero.2 t.ne_one)
 
-/-- The `y`-coordinate of a point of the superelliptic curve over the thrice-punctured sphere is
+/-- The $`y`-coordinate of a point of the superelliptic curve over the thrice-punctured sphere is
 nonzero. -/
 theorem snd_ne_zero_of_mem_superellipticCurve {q : ThricePuncturedSphere × ℂ}
     (hq : q ∈ superellipticCurve) : q.2 ≠ 0 := fun h ↦
   mul_sub_one_ne_zero q.1 (by rw [← mem_superellipticCurve.1 hq, h, zero_pow four_ne_zero])
 
-/-- **The superelliptic curve is a covering space of the thrice-punctured sphere.** It is the root
-space of the family of quartics `Y ^ 4 - t (t - 1)`, which are separable because the radicand does
-not vanish over `ℂ ∖ {0, 1}`. -/
+/-- *The superelliptic curve is a covering space of the thrice-punctured sphere.* It is the root
+space of the family of quartics $`Y^4 - t (t - 1)`, which are separable because the radicand does
+not vanish over $`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem isCoveringMap_superellipticProj : IsCoveringMap superellipticProj := by
   have hF := Polynomial.isCoveringMap_fst_isRoot (B := ThricePuncturedSphere) (𝕜 := ℂ) (d := 4)
     (F := fun t ↦ X ^ 4 - C ((t : ℂ) * (t - 1)))
@@ -143,7 +150,7 @@ theorem isCoveringMap_superellipticProj : IsCoveringMap superellipticProj := by
 
 /-! ### The action of the fourth roots of unity -/
 
-/-- The fourth roots of unity act on the superelliptic curve by `y ↦ ζ y`, over the
+/-- The fourth roots of unity act on the superelliptic curve by $`y \mapsto \zeta y`, over the
 thrice-punctured sphere. -/
 instance superellipticCurve.instMulAction : MulAction (rootsOfUnity 4 ℂ) superellipticCurve where
   smul ζ q := ⟨((q : ThricePuncturedSphere × ℂ).1, ζ • (q : ThricePuncturedSphere × ℂ).2), by
@@ -158,7 +165,7 @@ theorem coe_rootsOfUnity_smul_superellipticCurve (ζ : rootsOfUnity 4 ℂ) (q : 
       ((q : ThricePuncturedSphere × ℂ).1, ζ • (q : ThricePuncturedSphere × ℂ).2) :=
   (rfl)
 
-/-- Multiplication of the `y`-coordinate by a fourth root of unity is continuous. -/
+/-- Multiplication of the $`y`-coordinate by a fourth root of unity is continuous. -/
 instance superellipticCurve.instContinuousConstSMul :
     ContinuousConstSMul (rootsOfUnity 4 ℂ) superellipticCurve where
   continuous_const_smul ζ := by
@@ -166,7 +173,7 @@ instance superellipticCurve.instContinuousConstSMul :
     exact continuous_subtypeVal.fst.prodMk ((continuous_const_smul ζ).comp
       continuous_subtypeVal.snd)
 
-/-- The fourth roots of unity act freely on the superelliptic curve, whose `y`-coordinates are
+/-- The fourth roots of unity act freely on the superelliptic curve, whose $`y`-coordinates are
 nonzero over the thrice-punctured sphere. -/
 instance superellipticCurve.instIsCancelSMul :
     IsCancelSMul (rootsOfUnity 4 ℂ) superellipticCurve where
@@ -176,8 +183,8 @@ instance superellipticCurve.instIsCancelSMul :
     exact Subtype.ext <| Units.ext <|
       mul_right_cancel₀ (snd_ne_zero_of_mem_superellipticCurve q.property) h'
 
-/-- **The superelliptic curve is the quotient covering by the fourth roots of unity.** Two points
-lie over the same `t` exactly when their `y`-coordinates have the same fourth power, that is, when
+/-- *The superelliptic curve is the quotient covering by the fourth roots of unity.* Two points
+lie over the same $`t` exactly when their $`y`-coordinates have the same fourth power, that is, when
 they differ by a fourth root of unity. -/
 theorem isQuotientCoveringMap_superellipticProj :
     IsQuotientCoveringMap superellipticProj (rootsOfUnity 4 ℂ) := by
@@ -196,7 +203,7 @@ theorem isQuotientCoveringMap_superellipticProj :
     · rintro ⟨ζ, rfl⟩
       rfl
 
-/-- **The superelliptic curve is a four-sheeted cover:** each fibre is a torsor under the fourth
+/-- *The superelliptic curve is a four-sheeted cover:* each fibre is a torsor under the fourth
 roots of unity. -/
 theorem natCard_superellipticProj_preimage_singleton (t : ThricePuncturedSphere) :
     Nat.card (superellipticProj ⁻¹' {t}) = 4 := by
@@ -204,16 +211,16 @@ theorem natCard_superellipticProj_preimage_singleton (t : ThricePuncturedSphere)
   rw [Nat.card_congr (isQuotientCoveringMap_superellipticProj.fiberEquivGroup ⟨q, rfl⟩),
     Complex.card_rootsOfUnity]
 
-/-! ### The sheets over the punctured discs about `0` and `1` -/
+/-! ### The sheets over the punctured discs about $`0` and $`1` -/
 
-/-- A constant `c` with `c ^ 4 = -1/2`, used to parametrise the curve near `t = 0`. -/
+/-- A constant $`c` with $`c^4 = -1/2`, used to parametrise the curve near $`t = 0`. -/
 private def localConst : ℂ :=
   (IsAlgClosed.exists_pow_nat_eq (-2⁻¹ : ℂ) four_pos).choose
 
 private theorem localConst_pow_four : localConst ^ 4 = -2⁻¹ :=
   (IsAlgClosed.exists_pow_nat_eq (-2⁻¹ : ℂ) four_pos).choose_spec
 
-/-- The fourth root `c w (1 - w ^ 4 / 2) ^ (1/4)` of `s (s - 1)` for `s = w ^ 4 / 2`. -/
+/-- The fourth root $`c w (1 - w^4 / 2)^{1/4}` of $`s(s - 1)` for $`s = w^4 / 2`. -/
 private def localRoot (w : ℂ) : ℂ :=
   localConst * w * (1 - w ^ 4 / 2) ^ (4⁻¹ : ℂ)
 
@@ -222,14 +229,14 @@ private theorem localRoot_pow_four (w : ℂ) :
   rw [localRoot, mul_pow, mul_pow, cpow_ofNat_inv_pow, localConst_pow_four]
   ring
 
-/-- For `w` in the unit disc and `k ≠ 0`, `w ^ k / 2` lies in the disc of radius `1/2`. -/
+/-- For {lean}`w` in the unit disc and $`k \ne 0`, $`w^k / 2` lies in the disc of radius $`1/2`. -/
 private theorem norm_pow_div_two_lt {w : ℂ} {k : ℕ} (hk : k ≠ 0) (hw : ‖w‖ < 1) :
     ‖w ^ k / 2‖ < 1 / 2 := by
   rw [norm_div, norm_pow, RCLike.norm_ofNat]
   have : ‖w‖ ^ k < 1 := pow_lt_one₀ (norm_nonneg w) hw hk
   linarith
 
-/-- For `w` in the unit disc and `k ≠ 0`, `1 - w ^ k / 2` lies in the slit plane, where the
+/-- For {lean}`w` in the unit disc and $`k \ne 0`, $`1 - w^k / 2` lies in the slit plane, where the
 principal fourth root is continuous. -/
 private theorem one_sub_pow_div_two_mem_slitPlane {w : ℂ} {k : ℕ} (hk : k ≠ 0) (hw : ‖w‖ < 1) :
     1 - w ^ k / 2 ∈ slitPlane := by
@@ -251,8 +258,8 @@ private theorem ne_one_of_norm_lt {s : ℂ} (hs : ‖s‖ < 1 / 2) : s ≠ 1 := 
   rintro rfl
   norm_num at hs
 
-/-- Every point `(s, y)` of the curve with `0 < |s| < 1/2` is `(w ^ 4 / 2, localRoot w)` for some
-`w` in the punctured unit disc. -/
+/-- Every point $`(s, y)` of the curve with $`0 < |s| < 1/2` is
+$`(w^4 / 2, \operatorname{localRoot}(w))` for some $`w` in the punctured unit disc. -/
 private theorem exists_eq_localRoot {s y : ℂ} (hs0 : s ≠ 0) (hs : ‖s‖ < 1 / 2)
     (hy : y ^ 4 = s * (s - 1)) :
     ∃ w ∈ ball (0 : ℂ) 1 \ {0}, w ^ 4 / 2 = s ∧ localRoot w = y := by
@@ -287,14 +294,16 @@ private theorem exists_eq_localRoot {s y : ℂ} (hs0 : s ≠ 0) (hs : ‖s‖ < 
   rw [localRoot, hw4]
   exact hwy
 
-/-- The point `(w ^ 4 / 2, localRoot w)` of the curve over the punctured disc about `0`. -/
+/-- The point $`(w^4 / 2, \operatorname{localRoot}(w))` of the curve over the punctured disc about
+$`0`. -/
 private def chartZero (w : ↥(ball (0 : ℂ) 1 \ {0})) : superellipticCurve :=
   ⟨(⟨(w : ℂ) ^ 4 / 2, pow_four_div_two_ne_zero w.property.2,
       ne_one_of_norm_lt (norm_pow_div_two_lt four_ne_zero (mem_ball_zero_iff.1 w.property.1))⟩,
     localRoot w), localRoot_pow_four w⟩
 
-/-- The point `(1 - w ^ 4 / 2, localRoot w)` of the curve over the punctured disc about `1`, the
-image of `chartZero w` under `t ↦ 1 - t`, which fixes the radicand `t (t - 1)`. -/
+/-- The point $`(1 - w^4 / 2, \operatorname{localRoot}(w))` of the curve over the punctured disc
+about $`1`, the image of {lean}`chartZero w` under $`t \mapsto 1 - t`, which fixes the radicand
+$`t(t - 1)`. -/
 private def chartOne (w : ↥(ball (0 : ℂ) 1 \ {0})) : superellipticCurve :=
   ⟨(⟨1 - (w : ℂ) ^ 4 / 2,
       sub_ne_zero.2
@@ -351,45 +360,45 @@ private theorem range_chartOne :
       (by rw [mem_superellipticCurve] at hq'; rw [hq']; ring)
     exact ⟨⟨w, hw⟩, Subtype.ext (Prod.ext (Subtype.ext (by simp [chartOne, hwt])) hwy)⟩
 
-/-- **The superelliptic curve has one sheet over the punctured disc about `0`:** the preimage of
-`0 < |t| < 1/2` is path connected, being parametrised by `w ↦ (w ^ 4 / 2, c w (1 - w ^ 4 / 2) ^
-(1/4))` on the punctured unit disc. -/
+/-- *The superelliptic curve has one sheet over the punctured disc about $`0`:* the preimage of
+$`0 < |t| < 1/2` is path connected, being parametrised by
+$`w \mapsto (w^4 / 2, c w (1 - w^4 / 2)^{1/4})` on the punctured unit disc. -/
 theorem isPathConnected_superellipticProj_preimage_puncturedNeighborhoodZero :
     IsPathConnected (superellipticProj ⁻¹' puncturedNeighborhoodZero) :=
   range_chartZero ▸ isPathConnected_range_of_puncturedDisc continuous_chartZero
 
-/-- **The superelliptic curve has one sheet over the punctured disc about `1`:** the preimage of
-`0 < |t - 1| < 1/2` is path connected. -/
+/-- *The superelliptic curve has one sheet over the punctured disc about $`1`:* the preimage of
+$`0 < |t - 1| < 1/2` is path connected. -/
 theorem isPathConnected_superellipticProj_preimage_puncturedNeighborhoodOne :
     IsPathConnected (superellipticProj ⁻¹' puncturedNeighborhoodOne) :=
   range_chartOne ▸ isPathConnected_range_of_puncturedDisc continuous_chartOne
 
 variable {n : ℕ} (ν : superellipticProj ⁻¹' {basePt} ≃ Fin n)
 
-/-- The monodromy at `0` of the superelliptic curve is a single cycle, since the components of the
-preimage of the punctured disc about `0` are the cycles of `σ0`. -/
+/-- The monodromy at $`0` of the superelliptic curve is a single cycle, since the components of the
+preimage of the punctured disc about $`0` are the cycles of {forward_lean}`σ0`. -/
 private theorem sameCycle_monodromyTriple_superellipticProj_σ0 (i j : Fin n) :
     (isCoveringMap_superellipticProj.monodromyTriple ν).σ0.SameCycle i j :=
   isCoveringMap_superellipticProj.sameCycle_monodromyTriple_σ0_of_isPathConnected ν
     isPathConnected_superellipticProj_preimage_puncturedNeighborhoodZero i j
 
-/-- The monodromy at `1` of the superelliptic curve is a single cycle, since the components of the
-preimage of the punctured disc about `1` are the cycles of `σ1`. -/
+/-- The monodromy at $`1` of the superelliptic curve is a single cycle, since the components of the
+preimage of the punctured disc about $`1` are the cycles of {forward_lean}`σ1`. -/
 private theorem sameCycle_monodromyTriple_superellipticProj_σ1 (i j : Fin n) :
     (isCoveringMap_superellipticProj.monodromyTriple ν).σ1.SameCycle i j :=
   isCoveringMap_superellipticProj.sameCycle_monodromyTriple_σ1_of_isPathConnected ν
     isPathConnected_superellipticProj_preimage_puncturedNeighborhoodOne i j
 
-/-! ### At most two sheets over the punctured neighbourhood of `∞` -/
+/-! ### At most two sheets over the punctured neighbourhood of $`\infty` -/
 
-/-- A constant `c` with `c ^ 4 = 4`, used to parametrise the curve near `t = ∞`. -/
+/-- A constant $`c` with $`c^4 = 4`, used to parametrise the curve near $`t = \infty`. -/
 private def localConstInf : ℂ :=
   (IsAlgClosed.exists_pow_nat_eq (4 : ℂ) four_pos).choose
 
 private theorem localConstInf_pow_four : localConstInf ^ 4 = 4 :=
   (IsAlgClosed.exists_pow_nat_eq (4 : ℂ) four_pos).choose_spec
 
-/-- The fourth root `c v⁻¹ (1 - v ^ 2 / 2) ^ (1/4)` of `s (s - 1)` for `s = 2 / v ^ 2`. -/
+/-- The fourth root $`c v^{-1} (1 - v^2 / 2)^{1/4}` of $`s(s - 1)` for $`s = 2 / v^2`. -/
 private def localRootInf (v : ℂ) : ℂ :=
   localConstInf * v⁻¹ * (1 - v ^ 2 / 2) ^ (4⁻¹ : ℂ)
 
@@ -412,7 +421,8 @@ private theorem continuousOn_localRootInf :
   unfold localRootInf
   exact (continuousAt_const.mul (continuousAt_inv₀ hv.2)).mul h
 
-/-- For `v` in the punctured unit disc, `2 / v ^ 2` lies outside the closed disc of radius `2`. -/
+/-- For {lean}`v` in the punctured unit disc, $`2 / v^2` lies outside the closed disc of radius
+$`2`. -/
 private theorem two_lt_norm_two_div_sq {v : ℂ} (hv0 : v ≠ 0) (hv : ‖v‖ < 1) :
     2 < ‖2 / v ^ 2‖ := by
   rw [norm_div, norm_pow, RCLike.norm_ofNat, lt_div_iff₀ (by positivity)]
@@ -425,15 +435,16 @@ private theorem two_div_sq_ne_one {v : ℂ} (hv0 : v ≠ 0) (hv : ‖v‖ < 1) :
   rw [h, norm_one] at this
   norm_num at this
 
-/-- The multiplier `1` or `i` distinguishing the two charts over the neighbourhood of `∞`. -/
+/-- The multiplier $`1` or $`i` distinguishing the two charts over the neighbourhood of $`\infty`.
+-/
 private def chartInfMul (b : Bool) : ℂ :=
   bif b then I else 1
 
 private theorem chartInfMul_pow_four (b : Bool) : chartInfMul b ^ 4 = 1 := by
   cases b <;> simp [chartInfMul, I_pow_four]
 
-/-- The point `(2 / v ^ 2, ζ localRootInf v)` of the curve over the punctured neighbourhood of
-`∞`, for `ζ = 1` or `ζ = i`. -/
+/-- The point $`(2 / v^2, \zeta \operatorname{localRootInf}(v))` (see {name}`localRootInf`) of the
+curve over the punctured neighbourhood of $`\infty`, for $`\zeta = 1` or $`\zeta = i`. -/
 private def chartInf (b : Bool) (v : ↥(ball (0 : ℂ) 1 \ {0})) :
     ↥(superellipticProj ⁻¹' puncturedNeighborhoodInf) :=
   ⟨⟨(⟨2 / (v : ℂ) ^ 2, div_ne_zero two_ne_zero (pow_ne_zero 2 v.property.2),
@@ -452,9 +463,10 @@ private theorem continuous_chartInf (b : Bool) : Continuous (chartInf b) :=
         v.property))).subtype_mk
       _).subtype_mk _
 
-/-- Every point `(s, y)` of the curve with `2 < |s|` is `(2 / v ^ 2, ζ localRootInf v)` for some
-`v` in the punctured unit disc and `ζ = 1` or `ζ = i`: the other two fourth roots of unity are
-absorbed by `v ↦ -v`. -/
+/-- Every point $`(s, y)` of the curve with $`2 < |s|` is
+$`(2 / v^2, \zeta \operatorname{localRootInf}(v))` (see {name}`localRootInf`) for some $`v` in the
+punctured unit disc and $`\zeta = 1` or $`\zeta = i`: the other two fourth roots of unity are
+absorbed by $`v \mapsto -v`. -/
 private theorem exists_eq_localRootInf {s y : ℂ} (hs : 2 < ‖s‖) (hy : y ^ 4 = s * (s - 1)) :
     ∃ b : Bool, ∃ v ∈ ball (0 : ℂ) 1 \ {0}, 2 / v ^ 2 = s ∧ chartInfMul b * localRootInf v = y := by
   have hs0 : s ≠ 0 := norm_pos_iff.1 (by linarith)
@@ -503,8 +515,9 @@ private theorem exists_eq_localRootInf {s y : ℂ} (hs : 2 < ‖s‖) (hy : y ^ 
     rw [← hζy, eq_neg_of_add_eq_zero_left hζ, chartInfMul, Bool.cond_true, localRootInf_neg]
     ring
 
-/-- **The superelliptic curve has at most two sheets over the punctured neighbourhood of `∞`:**
-the preimage of `|t| > 2` is covered by the images of the two charts, each of which is connected. -/
+/-- *The superelliptic curve has at most two sheets over the punctured neighbourhood of $`\infty`:*
+the preimage of $`|t| > 2` is covered by the images of the two charts, each of which is connected.
+-/
 private theorem natCard_connectedComponents_preimage_puncturedNeighborhoodInf_le :
     Nat.card (ConnectedComponents (superellipticProj ⁻¹' puncturedNeighborhoodInf)) ≤ 2 := by
   let v₀ : ↥(ball (0 : ℂ) 1 \ {0}) := ⟨1 / 2, by norm_num [mem_ball_zero_iff]⟩
@@ -523,7 +536,7 @@ private theorem natCard_connectedComponents_preimage_puncturedNeighborhoodInf_le
       (mem_range_self _) (mem_range_self _)
   simpa using Nat.card_le_card_of_surjective _ hsurj
 
-/-- The monodromy at `∞` of the superelliptic curve has at most two cycles. -/
+/-- The monodromy at $`\infty` of the superelliptic curve has at most two cycles. -/
 private theorem orbitCount_monodromyTriple_superellipticProj_σinf_le :
     orbitCount (isCoveringMap_superellipticProj.monodromyTriple ν).σinf ≤ 2 := by
   rw [orbitCount_def, Nat.card_congr
@@ -537,8 +550,8 @@ private theorem eq_four_of_superellipticProj_preimage_equiv : n = 4 := by
 
 /-! ### Connectedness, the deck group and regularity -/
 
-/-- **The monodromy triple of the superelliptic curve is connected:** its monodromy group already
-contains the single cycle `σ0`. -/
+/-- *The monodromy triple of the superelliptic curve is connected:* its monodromy group already
+contains the single cycle {forward_lean}`σ0`. -/
 theorem isConnected_monodromyTriple_superellipticProj :
     (isCoveringMap_superellipticProj.monodromyTriple ν).IsConnected := by
   set t := isCoveringMap_superellipticProj.monodromyTriple ν
@@ -547,7 +560,7 @@ theorem isConnected_monodromyTriple_superellipticProj :
   obtain ⟨k, hk⟩ := sameCycle_monodromyTriple_superellipticProj_σ0 ν i j
   exact ⟨⟨t.σ0 ^ k, zpow_mem t.σ0_mem_monodromyGroup k⟩, hk⟩
 
-/-- **The superelliptic curve over the thrice-punctured sphere is path connected.** -/
+/-- *The superelliptic curve over the thrice-punctured sphere is path connected.* -/
 instance superellipticCurve.instPathConnectedSpace : PathConnectedSpace superellipticCurve := by
   have : Finite (superellipticProj ⁻¹' {basePt}) :=
     Nat.finite_of_card_ne_zero (by rw [natCard_superellipticProj_preimage_singleton]; norm_num)
@@ -555,8 +568,8 @@ instance superellipticCurve.instPathConnectedSpace : PathConnectedSpace superell
   exact (isCoveringMap_superellipticProj.isConnected_monodromyTriple_iff ν).1
     (isConnected_monodromyTriple_superellipticProj ν)
 
-/-- **The deck group of the superelliptic curve is the group of fourth roots of unity**, acting by
-`y ↦ ζ y` (`superellipticDeckMulEquiv_apply`). -/
+/-- *The deck group of the superelliptic curve is the group of fourth roots of unity*, acting by
+$`y \mapsto \zeta y` ({forward}`superellipticDeckMulEquiv_apply`). -/
 def superellipticDeckMulEquiv : rootsOfUnity 4 ℂ ≃* deck superellipticProj :=
   isQuotientCoveringMap_superellipticProj.deckMulEquiv
 
@@ -569,12 +582,12 @@ theorem superellipticDeckMulEquiv_apply (ζ : rootsOfUnity 4 ℂ) (q : superelli
 instance isCyclic_deck_superellipticProj : IsCyclic (deck superellipticProj) :=
   isCyclic_of_surjective superellipticDeckMulEquiv superellipticDeckMulEquiv.surjective
 
-/-- The deck group of the superelliptic curve has order `4`. -/
+/-- The deck group of the superelliptic curve has order $`4`. -/
 theorem natCard_deck_superellipticProj : Nat.card (deck superellipticProj) = 4 := by
   rw [← Nat.card_congr superellipticDeckMulEquiv.toEquiv, Complex.card_rootsOfUnity]
 
-/-- **The superelliptic curve is a regular cover:** its monodromy triple is regular, its
-automorphism group being the deck group, of order the degree `4`. -/
+/-- *The superelliptic curve is a regular cover:* its monodromy triple is regular, its
+automorphism group being the deck group, of order the degree $`4`. -/
 theorem isRegular_monodromyTriple_superellipticProj :
     (isCoveringMap_superellipticProj.monodromyTriple ν).IsRegular := by
   rw [PermutationTriple.isRegular_iff_card_automorphismGroup]
@@ -584,11 +597,13 @@ theorem isRegular_monodromyTriple_superellipticProj :
 
 /-! ### The monodromy triple is the torus triple -/
 
-/-- **The cycle data of the superelliptic curve are `[4], [4], [2, 2]`.** Over `0` and `1` there is
-one sheet, so `σ0` and `σ1` are `4`-cycles. Over `∞` there are at most two sheets, so `σinf` is not
-the identity, and in a regular triple a nontrivial monodromy element has no fixed point. Among
-connected triples of degree four with `σ0` and `σ1` both `4`-cycles, `σinf` has cycle type
-`[1, 1, 1, 1]`, `[2, 2]` or `[3, 1]`, and only `[2, 2]` has no fixed point. -/
+/-- *The cycle data of the superelliptic curve are $`[4], [4], [2, 2]`.* Over $`0` and $`1` there is
+one sheet, so {forward_lean}`σ0` and {forward_lean}`σ1` are $`4`-cycles. Over $`\infty` there are at
+most two sheets, so {name (full := TauCeti.PermutationTriple.σinf)}`σinf` is not the identity, and
+in a regular triple a nontrivial monodromy element has no fixed point. Among connected triples of
+degree four with {forward_lean}`σ0` and {forward_lean}`σ1` both $`4`-cycles,
+{name (full := TauCeti.PermutationTriple.σinf)}`σinf` has cycle type $`[1, 1, 1, 1]`, $`[2, 2]` or
+$`[3, 1]`, and only $`[2, 2]` has no fixed point. -/
 theorem cycleData_monodromyTriple_superellipticProj :
     (isCoveringMap_superellipticProj.monodromyTriple ν).cycleData = ({4}, {4}, {2, 2}) := by
   obtain rfl := eq_four_of_superellipticProj_preimage_equiv ν
@@ -625,8 +640,8 @@ theorem cycleData_monodromyTriple_superellipticProj :
   · rw [hcd, h]
   · simp [h] at hcount
 
-/-- **The monodromy triple of the superelliptic curve is the Euclidean torus triple**, up to
-relabelling: both are connected of degree four with cycle data `[4], [4], [2, 2]`, which classify
+/-- *The monodromy triple of the superelliptic curve is the Euclidean torus triple*, up to
+relabelling: both are connected of degree four with cycle data $`[4], [4], [2, 2]`, which classify
 connected triples in degree four. -/
 theorem isoClass_monodromyTriple_superellipticProj_eq_torusTriple
     (ν : superellipticProj ⁻¹' {basePt} ≃ Fin 4) :

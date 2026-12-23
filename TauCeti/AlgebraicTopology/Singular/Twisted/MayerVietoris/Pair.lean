@@ -11,62 +11,73 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Small.Relative
 public import TauCeti.Algebra.Homology.HomologySequenceBiprod
 import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.Limits.Shapes.Biproduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of two pairs with local coefficients
 
-Let `L` be a local coefficient system of `R`-modules on a topological space `X`, with arbitrary
-module fibres over an arbitrary ring, and let `C ⊆ A` and `D ⊆ B` be subsets of `X`. Write
-`Hₙ(A, C; L)` for the relative twisted homology of the pair `(A, C)` with `L` restricted to `A`.
-When `A` and `B` are open in `A ∪ B` and `C` and `D` are open in `C ∪ D`, this file constructs the
-Mayer–Vietoris long exact sequence of the two pairs,
+Let $`L` be a local coefficient system of $`R`-modules on a topological space $`X`, with arbitrary
+module fibres over an arbitrary ring, and let $`C \subseteq A` and $`D \subseteq B` be subsets of
+$`X`. Write $`H_n(A, C; L)` for the relative twisted homology of the pair $`(A, C)` with $`L`
+restricted to $`A`. When $`A` and $`B` are open in $`A \cup B` and $`C` and $`D` are open in
+$`C \cup D`, this file constructs the Mayer–Vietoris long exact sequence of the two pairs,
 ```
 ⋯ ⟶ Hₙ(A ∩ B, C ∩ D; L) ⟶ Hₙ(A, C; L) ⊞ Hₙ(B, D; L) ⟶ Hₙ(A ∪ B, C ∪ D; L)
   ⟶ Hₙ₋₁(A ∩ B, C ∩ D; L) ⟶ ⋯,
 ```
-whose first map is `(i_A, -i_B)` and whose second map is `j_A + j_B`, the `i` and `j` being induced
-by the inclusions of pairs (`TauCeti.LocalCoefficientSystem.subsetPairTwistedChainComplexMap`).
+whose first map is $`(i_A, -i_B)` and whose second map is $`j_A + j_B`, the $`i` and $`j` being
+induced by the inclusions of pairs
+({name}`TauCeti.LocalCoefficientSystem.subsetPairTwistedChainComplexMap`).
 
-For the restrictions `(E|_U, E₀|_U)` and `(E|_V, E₀|_V)` of a pair over two open sets of a base,
+For the restrictions $`(E|_U, E_0|_U)` and $`(E|_V, E_0|_V)` of a pair over two open sets of a base,
 such as the Thom pair of a vector bundle over two trivializing open sets, this is the sequence that
-assembles the relative homology with local coefficients over `U ∪ V` from its pieces. It is the
-local-coefficient counterpart of `TopCat.pairMayerVietorisδ`.
+assembles the relative homology with local coefficients over $`U \cup V` from its pieces. It is the
+local-coefficient counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.MayerVietoris.Relative")}`TopCat.pairMayerVietorisδ`.
 
-The relative twisted chains of `(A, C)` are the quotient of the twisted chains of `X` supported in
-`A` by those supported in `C`
-(`TauCeti.LocalCoefficientSystem.isColimitSubsetPairTwistedChainComplexπ`). So the chain-level
+The relative twisted chains of $`(A, C)` are the quotient of the twisted chains of $`X` supported in
+$`A` by those supported in $`C`
+({name}`TauCeti.LocalCoefficientSystem.isColimitSubsetPairTwistedChainComplexπ`). So the chain-level
 sequence is the cokernel of the morphism from the absolute Mayer–Vietoris short exact sequence of
-twisted chains supported in `C ∩ D`, `C` and `D`, and subordinate to `{C, D}`, to the one for `A`
-and `B`
-(`TauCeti.LocalCoefficientSystem.shortExact_smallTwistedMayerVietorisShortComplex`). Its last
+twisted chains supported in $`C \cap D`, $`C` and $`D`, and subordinate to $`\{C, D\}`, to the one
+for $`A` and $`B`
+({name}`TauCeti.LocalCoefficientSystem.shortExact_smallTwistedMayerVietorisShortComplex`). Its last
 component is a monomorphism, so the cokernel is short exact by the snake lemma
-(`CategoryTheory.ShortComplex.ShortExact.of_isColimit_cokernelCofork`). Its last term, the chains
-subordinate to `{A, B}` modulo those subordinate to `{C, D}`, is compared with the relative chains
-of `(A ∪ B, C ∪ D)` by the small-chain theorem inside a subset
-(`TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexInclusion`) and the five lemma.
+({name}`CategoryTheory.ShortComplex.ShortExact.of_isColimit_cokernelCofork`). Its last term, the
+chains subordinate to $`\{A, B\}` modulo those subordinate to $`\{C, D\}`, is compared with the
+relative chains of $`(A \cup B, C \cup D)` by the small-chain theorem inside a subset
+({name}`TauCeti.LocalCoefficientSystem.quasiIso_smallTwistedChainComplexInclusion`) and the five
+lemma.
 
 ## Main definitions and results
 
-* `TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisToBiprod`,
-  `TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisFromBiprod`: the maps
-  `Hₙ(A ∩ B, C ∩ D; L) ⟶ Hₙ(A, C; L) ⊞ Hₙ(B, D; L)` and
-  `Hₙ(A, C; L) ⊞ Hₙ(B, D; L) ⟶ Hₙ(A ∪ B, C ∪ D; L)`.
-* `TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisδ`: the connecting morphism
-  `Hₙ(A ∪ B, C ∪ D; L) ⟶ Hₘ(A ∩ B, C ∩ D; L)`, `m + 1 = n`.
-* `TauCeti.LocalCoefficientSystem.pairTwistedMayerVietoris_exact₁`,
-  `pairTwistedMayerVietoris_exact₂`, `pairTwistedMayerVietoris_exact₃`: exactness at
-  `Hₘ(A ∩ B, C ∩ D; L)`, at `Hₙ(A, C; L) ⊞ Hₙ(B, D; L)` and at `Hₙ(A ∪ B, C ∪ D; L)`.
-* `TauCeti.LocalCoefficientSystem.epi_pairTwistedMayerVietorisFromBiprod_zero` and
-  `TauCeti.LocalCoefficientSystem.mono_pairTwistedMayerVietorisToBiprod`: surjectivity at the
-  degree-zero end, and injectivity of the first map when `Hₖ₊₁(A ∪ B, C ∪ D; L)` vanishes.
-* `TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_union`: `Hₙ(A ∪ B, C ∪ D; L)`
-  vanishes when `Hₙ(A, C; L)`, `Hₙ(B, D; L)` and `Hₙ₋₁(A ∩ B, C ∩ D; L)` do.
+* {forward}`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisToBiprod`,
+  {forward}`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisFromBiprod`: the maps
+  $`H_n(A \cap B, C \cap D; L) \longrightarrow H_n(A, C; L) \boxplus H_n(B, D; L)` and
+  $`H_n(A, C; L) \boxplus H_n(B, D; L) \longrightarrow H_n(A \cup B, C \cup D; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietorisδ`: the connecting morphism
+  $`H_n(A \cup B, C \cup D; L) \longrightarrow H_m(A \cap B, C \cap D; L)`, $`m + 1 = n`.
+* {forward}`TauCeti.LocalCoefficientSystem.pairTwistedMayerVietoris_exact₁`,
+  {forward (full := TauCeti.LocalCoefficientSystem.pairTwistedMayerVietoris_exact₂)}`pairTwistedMayerVietoris_exact₂`,
+  {forward (full := TauCeti.LocalCoefficientSystem.pairTwistedMayerVietoris_exact₃)}`pairTwistedMayerVietoris_exact₃`:
+  exactness at $`H_m(A \cap B, C \cap D; L)`, at $`H_n(A, C; L) \boxplus H_n(B, D; L)` and at
+  $`H_n(A \cup B, C \cup D; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.epi_pairTwistedMayerVietorisFromBiprod_zero` and
+  {forward}`TauCeti.LocalCoefficientSystem.mono_pairTwistedMayerVietorisToBiprod`: surjectivity at
+  the degree-zero end, and injectivity of the first map when $`H_{k+1}(A \cup B, C \cup D; L)`
+  vanishes.
+* {forward}`TauCeti.LocalCoefficientSystem.isZero_twistedHomology_ofInclusion_union`:
+  $`H_n(A \cup B, C \cup D; L)` vanishes when $`H_n(A, C; L)`, $`H_n(B, D; L)` and
+  $`H_{n-1}(A \cap B, C \cap D; L)` do.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (the relative Mayer–Vietoris sequence of pairs
-  `(A ∪ B, C ∪ D)` with `C ⊆ A` and `D ⊆ B`) and Section 3.H (local coefficients, p. 333).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (the relative Mayer–Vietoris sequence of pairs
+  $`(A \cup B, C \cup D)` with $`C \subseteq A` and $`D \subseteq B`) and Section 3.H (local
+  coefficients, p. 333).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §10, where the sequence of two pairs over open sets of a base is used for the
   Thom isomorphism.
 -/
@@ -90,9 +101,9 @@ section MayerVietoris
 
 variable {A B C D : Set X} (hCA : C ⊆ A) (hDB : D ⊆ B)
 
-/-- The first map `Hₙ(A ∩ B, C ∩ D; L) ⟶ Hₙ(A, C; L) ⊞ Hₙ(B, D; L)` of the Mayer–Vietoris sequence
-of the pairs `(A, C)` and `(B, D)` with local coefficients, `(i_A, -i_B)`, where `i_A` and `i_B`
-are induced by the inclusions of pairs. -/
+/-- The first map $`H_n(A \cap B, C \cap D; L) \longrightarrow H_n(A, C; L) \boxplus H_n(B, D; L)`
+of the Mayer–Vietoris sequence of the pairs $`(A, C)` and $`(B, D)` with local coefficients,
+$`(i_A, -i_B)`, where $`i_A` and $`i_B` are induced by the inclusions of pairs. -/
 def pairTwistedMayerVietorisToBiprod (n : ℕ) :
     (TopPair.ofInclusion (Set.inter_subset_inter hCA hDB)).twistedHomology
         ((pullback (X := TopCat.of ↥(A ∩ B)) (ContinuousMap.subtypeVal (A ∩ B))).obj L) n ⟶
@@ -116,9 +127,9 @@ lemma pairTwistedMayerVietorisToBiprod_snd (n : ℕ) :
       -subsetPairTwistedHomologyMap L _ hDB Set.inter_subset_right Set.inter_subset_right n :=
   biprod.lift_snd _ _
 
-/-- The second map `Hₙ(A, C; L) ⊞ Hₙ(B, D; L) ⟶ Hₙ(A ∪ B, C ∪ D; L)` of the Mayer–Vietoris
-sequence of the pairs `(A, C)` and `(B, D)` with local coefficients, `j_A + j_B`, where `j_A` and
-`j_B` are induced by the inclusions of pairs. -/
+/-- The second map $`H_n(A, C; L) \boxplus H_n(B, D; L) \longrightarrow H_n(A \cup B, C \cup D; L)`
+of the Mayer–Vietoris sequence of the pairs $`(A, C)` and $`(B, D)` with local coefficients,
+$`j_A + j_B`, where $`j_A` and $`j_B` are induced by the inclusions of pairs. -/
 def pairTwistedMayerVietorisFromBiprod (n : ℕ) :
     (TopPair.ofInclusion hCA).twistedHomology
           ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L) n ⊞
@@ -152,21 +163,21 @@ lemma pairTwistedMayerVietorisToBiprod_fromBiprod (n : ℕ) :
 
 /-! #### The short exact sequence of relative chains -/
 
-/-- The inclusion of the chains subordinate to `{C, D}` into those subordinate to `{A, B}`. -/
+/-- The inclusion of the chains subordinate to $`\{C, D\}` into those subordinate to $`\{A, B\}`. -/
 private abbrev boolIncl :
     smallTwistedChainComplex L (Bool.rec C D) ⟶ smallTwistedChainComplex L (Bool.rec A B) :=
   smallTwistedChainComplexInclusion fun n ↦
     smallTwistedChains_mono L _ _ id (fun b ↦ by cases b; exacts [hCA, hDB]) n
 
-/-- The inclusion of the chains subordinate to `{U, V}` into those supported in `U ∪ V`. -/
+/-- The inclusion of the chains subordinate to $`\{U, V\}` into those supported in $`U \cup V`. -/
 private abbrev inclUnion (U V : Set X) :
     smallTwistedChainComplex L (Bool.rec U V) ⟶ smallTwistedChainComplex L (fun _ : Unit ↦ U ∪ V) :=
   smallTwistedChainComplexInclusion fun n ↦
     smallTwistedChains_mono L (Bool.rec U V) _ (fun _ ↦ ())
       (fun b ↦ by cases b; exacts [Set.subset_union_left, Set.subset_union_right]) n
 
-/-- The map from the relative chains of `(A, C)` to the chains subordinate to `{A, B}` modulo
-those subordinate to `{C, D}`. -/
+/-- The map from the relative chains of $`(A, C)` to the chains subordinate to $`\{A, B\}` modulo
+those subordinate to $`\{C, D\}`. -/
 private def relToCokernelLeft :
     (TopPair.ofInclusion hCA).twistedChainComplex
         ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L) ⟶
@@ -181,8 +192,8 @@ private def relToCokernelLeft :
             smallTwistedChainComplexInclusion_comp],
         Category.assoc, cokernel.condition, comp_zero]))
 
-/-- The map from the relative chains of `(B, D)` to the chains subordinate to `{A, B}` modulo
-those subordinate to `{C, D}`. -/
+/-- The map from the relative chains of $`(B, D)` to the chains subordinate to $`\{A, B\}` modulo
+those subordinate to $`\{C, D\}`. -/
 private def relToCokernelRight :
     (TopPair.ofInclusion hDB).twistedChainComplex
         ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L) ⟶
@@ -209,9 +220,9 @@ private lemma subsetPairTwistedChainComplexπ_comp_relToCokernelRight :
       biprod.inr ≫ smallTwistedMayerVietorisFromBiprod L A B ≫ cokernel.π (boolIncl L hCA hDB) :=
   (isColimitSubsetPairTwistedChainComplexπ L hDB).fac _ WalkingParallelPair.one
 
-/-- The relative Mayer–Vietoris short complex of chains: the relative chains of `(A ∩ B, C ∩ D)`,
-of `(A, C)` and `(B, D)`, and the chains subordinate to `{A, B}` modulo those subordinate to
-`{C, D}`. -/
+/-- The relative Mayer–Vietoris short complex of chains: the relative chains of
+$`(A \cap B, C \cap D)`, of $`(A, C)` and $`(B, D)`, and the chains subordinate to $`\{A, B\}`
+modulo those subordinate to $`\{C, D\}`. -/
 private abbrev relShortComplex : ShortComplex (ChainComplex (ModuleCat.{max v w} R) ℕ) :=
   ShortComplex.mk
     (biprod.lift (subsetPairTwistedChainComplexMap L _ hCA
@@ -229,7 +240,8 @@ private abbrev relShortComplex : ShortComplex (ChainComplex (ModuleCat.{max v w}
       simp only [← Category.assoc, smallTwistedChainComplexInclusion_comp, add_neg_cancel])
 
 /-- The inclusion of the absolute Mayer–Vietoris short exact sequence of the chains supported in
-`C ∩ D`, `C`, `D` and subordinate to `{C, D}` into that for `A ∩ B`, `A`, `B` and `{A, B}`. -/
+$`C \cap D`, {lean}`C`, {lean}`D` and subordinate to $`\{C, D\}` into that for $`A \cap B`,
+{lean}`A`, {lean}`B` and $`\{A, B\}`. -/
 private def smallMayerVietorisInclusion :
     ShortComplex.mk _ _ (smallTwistedMayerVietorisToBiprod_fromBiprod L C D) ⟶
       ShortComplex.mk _ _ (smallTwistedMayerVietorisToBiprod_fromBiprod L A B) where
@@ -252,7 +264,8 @@ private def smallMayerVietorisInclusion :
         inr_smallTwistedMayerVietorisFromBiprod, smallTwistedChainComplexInclusion_comp]
 
 /-- The quotient maps from the absolute Mayer–Vietoris short exact sequence of the chains supported
-in `A ∩ B`, `A`, `B` and subordinate to `{A, B}` onto the relative short complex. -/
+in $`A \cap B`, {lean}`A`, {lean}`B` and subordinate to $`\{A, B\}` onto the relative short complex.
+-/
 private def smallMayerVietorisToRel :
     ShortComplex.mk _ _ (smallTwistedMayerVietorisToBiprod_fromBiprod L A B) ⟶
       relShortComplex L hCA hDB where
@@ -273,8 +286,9 @@ private def smallMayerVietorisToRel :
     · simp only [biprod.inr_map_assoc, biprod.inr_desc,
         subsetPairTwistedChainComplexπ_comp_relToCokernelRight]
 
-/-- **The relative Mayer–Vietoris short exact sequence of chains**, the cokernel of the inclusion
-of the absolute Mayer–Vietoris short exact sequence for `C` and `D` into that for `A` and `B`. -/
+/-- *The relative Mayer–Vietoris short exact sequence of chains*, the cokernel of the inclusion of
+the absolute Mayer–Vietoris short exact sequence for {lean}`C` and {lean}`D` into that for {lean}`A`
+and {lean}`B`. -/
 private lemma shortExact_relShortComplex : (relShortComplex L hCA hDB).ShortExact := by
   have hL₁ := shortExact_mk_smallTwistedMayerVietoris L C D
   have hw : smallMayerVietorisInclusion L hCA hDB ≫ smallMayerVietorisToRel L hCA hDB = 0 := by
@@ -295,10 +309,10 @@ private lemma shortExact_relShortComplex : (relShortComplex L hCA hDB).ShortExac
       (isColimitSubsetPairTwistedChainComplexπ L hDB)
   · exact cokernelIsCokernel _
 
-/-! #### Comparison with the pair `(A ∪ B, C ∪ D)` -/
+/-! #### Comparison with the pair $`(A \cup B, C \cup D)` -/
 
-/-- The comparison of the chains subordinate to `{A, B}` modulo those subordinate to `{C, D}` with
-the relative chains of `(A ∪ B, C ∪ D)`. -/
+/-- The comparison of the chains subordinate to $`\{A, B\}` modulo those subordinate to $`\{C, D\}`
+with the relative chains of $`(A \cup B, C \cup D)`. -/
 private def cokernelToUnion :
     cokernel (boolIncl L hCA hDB) ⟶
       (TopPair.ofInclusion (Set.union_subset_union hCA hDB)).twistedChainComplex
@@ -329,8 +343,9 @@ private lemma relToCokernelRight_comp_cokernelToUnion :
     subsetPairTwistedChainComplexπ_comp_subsetPairTwistedChainComplexMap, ← Category.assoc,
     smallTwistedChainComplexInclusion_comp]
 
-/-- By the small-chain theorem inside `U ∪ V`, the inclusion of the chains subordinate to `{U, V}`
-into those supported in `U ∪ V` is a quasi-isomorphism when `U` and `V` are open in `U ∪ V`. -/
+/-- By the small-chain theorem inside $`U \cup V`, the inclusion of the chains subordinate to
+$`\{U, V\}` into those supported in $`U \cup V` is a quasi-isomorphism when {lean}`U` and {lean}`V`
+are open in $`U \cup V`. -/
 private lemma quasiIso_inclUnion {U V : Set X} (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V)))
     (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) : QuasiIso (inclUnion L U V) :=
   quasiIso_smallTwistedChainComplexInclusion L (Bool.rec U V)
@@ -345,8 +360,8 @@ variable (hA : IsOpen ((↑) ⁻¹' A : Set ↥(A ∪ B)))
   (hD : IsOpen ((↑) ⁻¹' D : Set ↥(C ∪ D)))
 
 include hA hB hC hD in
-/-- By the small-chain theorem inside `A ∪ B` and inside `C ∪ D`, and the five lemma, the comparison
-with the relative chains of `(A ∪ B, C ∪ D)` is a quasi-isomorphism. -/
+/-- By the small-chain theorem inside $`A \cup B` and inside $`C \cup D`, and the five lemma, the
+comparison with the relative chains of $`(A \cup B, C \cup D)` is a quasi-isomorphism. -/
 private lemma quasiIso_cokernelToUnion : QuasiIso (cokernelToUnion L hCA hDB) := by
   have : Mono (boolIncl L hCA hDB) := mono_of_mono_fac (smallTwistedChainComplexInclusion_ι _)
   have hS₁ := cokernelSequence_shortExact (boolIncl L hCA hDB)
@@ -369,8 +384,8 @@ private lemma quasiIso_cokernelToUnion : QuasiIso (cokernelToUnion L hCA hDB) :=
   exact HomologicalComplex.HomologySequence.quasiIso_τ₃ φ hS₁ hS₂ (quasiIso_inclUnion L hC hD)
     (quasiIso_inclUnion L hA hB)
 
-/-- The homology of the chains subordinate to `{A, B}` modulo those subordinate to `{C, D}` is
-`Hₙ(A ∪ B, C ∪ D; L)`. -/
+/-- The homology of the chains subordinate to $`\{A, B\}` modulo those subordinate to $`\{C, D\}` is
+$`H_n(A \cup B, C \cup D; L)`. -/
 private def homologyIsoUnion (n : ℕ) :
     (cokernel (boolIncl L hCA hDB)).homology n ≅
       (TopPair.ofInclusion (Set.union_subset_union hCA hDB)).twistedHomology
@@ -398,12 +413,13 @@ private lemma pairTwistedMayerVietorisToBiprod_eq (n : ℕ) :
 
 /-! #### The long exact sequence -/
 
-/-- The **Mayer–Vietoris connecting morphism** `Hₙ(A ∪ B, C ∪ D; L) ⟶ Hₘ(A ∩ B, C ∩ D; L)`,
-`m + 1 = n`, of the pairs `(A, C)` and `(B, D)` with local coefficients, for `A` and `B` open in
-`A ∪ B` and `C` and `D` open in `C ∪ D`: the connecting morphism of the short exact sequence of
-relative chains of `(A ∩ B, C ∩ D)`, of `(A, C)` and `(B, D)`, and of chains subordinate to
-`{A, B}` modulo those subordinate to `{C, D}`, the homology of the last being identified with
-`Hₙ(A ∪ B, C ∪ D; L)`. -/
+/-- The *Mayer–Vietoris connecting morphism*
+$`H_n(A \cup B, C \cup D; L) \longrightarrow H_m(A \cap B, C \cap D; L)`, $`m + 1 = n`, of the pairs
+$`(A, C)` and $`(B, D)` with local coefficients, for {lean}`A` and {lean}`B` open in $`A \cup B` and
+{lean}`C` and {lean}`D` open in $`C \cup D`: the connecting morphism of the short exact sequence of
+relative chains of $`(A \cap B, C \cap D)`, of $`(A, C)` and $`(B, D)`, and of chains subordinate to
+$`\{A, B\}` modulo those subordinate to $`\{C, D\}`, the homology of the last being identified with
+$`H_n(A \cup B, C \cup D; L)`. -/
 def pairTwistedMayerVietorisδ (n m : ℕ) (h : m + 1 = n := by lia) :
     (TopPair.ofInclusion (Set.union_subset_union hCA hDB)).twistedHomology
         ((pullback (X := TopCat.of ↥(A ∪ B)) (ContinuousMap.subtypeVal (A ∪ B))).obj L) n ⟶
@@ -430,8 +446,8 @@ lemma pairTwistedMayerVietorisFromBiprod_δ (n m : ℕ) (h : m + 1 = n := by lia
     pairTwistedMayerVietorisδ, Category.assoc, Iso.hom_inv_id_assoc]
   exact (shortExact_relShortComplex L hCA hDB).biprod_desc_homologyMap_comp_δ n m (by simpa)
 
-/-- **Exactness of the Mayer–Vietoris sequence of two pairs with local coefficients at
-`Hₘ(A ∩ B, C ∩ D; L)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence of two pairs with local coefficients at
+$`H_m(A \cap B, C \cap D; L)`.* -/
 lemma pairTwistedMayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _
       (pairTwistedMayerVietorisδ_toBiprod L hCA hDB hA hB hC hD n m h)).Exact := by
@@ -443,8 +459,8 @@ lemma pairTwistedMayerVietoris_exact₁ (n m : ℕ) (h : m + 1 = n := by lia) :
   · simp [pairTwistedMayerVietorisToBiprod_eq]
 
 include hA hB hC hD in
-/-- **Exactness of the Mayer–Vietoris sequence of two pairs with local coefficients at
-`Hₙ(A, C; L) ⊞ Hₙ(B, D; L)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence of two pairs with local coefficients at
+$`H_n(A, C; L) \boxplus H_n(B, D; L)`.* -/
 lemma pairTwistedMayerVietoris_exact₂ (n : ℕ) :
     (ShortComplex.mk _ _ (pairTwistedMayerVietorisToBiprod_fromBiprod L hCA hDB n)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1
@@ -454,8 +470,8 @@ lemma pairTwistedMayerVietoris_exact₂ (n : ℕ) :
   · simp [pairTwistedMayerVietorisToBiprod_eq]
   · simp [biprod_desc_homologyMap_comp_homologyIsoUnion_hom]
 
-/-- **Exactness of the Mayer–Vietoris sequence of two pairs with local coefficients at
-`Hₙ(A ∪ B, C ∪ D; L)`.** -/
+/-- *Exactness of the Mayer–Vietoris sequence of two pairs with local coefficients at
+$`H_n(A \cup B, C \cup D; L)`.* -/
 lemma pairTwistedMayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _
       (pairTwistedMayerVietorisFromBiprod_δ L hCA hDB hA hB hC hD n m h)).Exact := by
@@ -467,9 +483,9 @@ lemma pairTwistedMayerVietoris_exact₃ (n m : ℕ) (h : m + 1 = n := by lia) :
   · simp [pairTwistedMayerVietorisδ]
 
 include hA hB hC hD in
-/-- If `Hₖ₊₁(A ∪ B, C ∪ D; L)` vanishes, the first map
-`Hₖ(A ∩ B, C ∩ D; L) ⟶ Hₖ(A, C; L) ⊞ Hₖ(B, D; L)` of the Mayer–Vietoris sequence of two pairs is a
-monomorphism. -/
+/-- If $`H_{k+1}(A \cup B, C \cup D; L)` vanishes, the first map
+$`H_k(A \cap B, C \cap D; L) \longrightarrow H_k(A, C; L) \boxplus H_k(B, D; L)` of the
+Mayer–Vietoris sequence of two pairs is a monomorphism. -/
 lemma mono_pairTwistedMayerVietorisToBiprod {k : ℕ}
     (h : IsZero ((TopPair.ofInclusion (Set.union_subset_union hCA hDB)).twistedHomology
       ((pullback (X := TopCat.of ↥(A ∪ B)) (ContinuousMap.subtypeVal (A ∪ B))).obj L) (k + 1))) :
@@ -477,8 +493,8 @@ lemma mono_pairTwistedMayerVietorisToBiprod {k : ℕ}
   (pairTwistedMayerVietoris_exact₁ L hCA hDB hA hB hC hD (k + 1) k).mono_g (h.eq_of_src _ _)
 
 include hA hB hC hD in
-/-- The map `H₀(A, C; L) ⊞ H₀(B, D; L) ⟶ H₀(A ∪ B, C ∪ D; L)` at the end of the Mayer–Vietoris
-sequence of two pairs is an epimorphism. -/
+/-- The map $`H_0(A, C; L) \boxplus H_0(B, D; L) \longrightarrow H_0(A \cup B, C \cup D; L)` at the
+end of the Mayer–Vietoris sequence of two pairs is an epimorphism. -/
 lemma epi_pairTwistedMayerVietorisFromBiprod_zero :
     Epi (pairTwistedMayerVietorisFromBiprod L hCA hDB 0) := by
   have : Epi ((relShortComplex L hCA hDB).g.f 0) :=
@@ -493,9 +509,9 @@ lemma epi_pairTwistedMayerVietorisFromBiprod_zero :
   infer_instance
 
 include hA hB hC hD in
-/-- **Vanishing propagates along the Mayer–Vietoris sequence of two pairs**: if `Hₙ(A, C; L)` and
-`Hₙ(B, D; L)` vanish, and so does `Hₙ₋₁(A ∩ B, C ∩ D; L)` when `n` is positive, then
-`Hₙ(A ∪ B, C ∪ D; L)` vanishes. -/
+/-- *Vanishing propagates along the Mayer–Vietoris sequence of two pairs*: if $`H_n(A, C; L)` and
+$`H_n(B, D; L)` vanish, and so does $`H_{n-1}(A \cap B, C \cap D; L)` when {lean}`n` is positive,
+then $`H_n(A \cup B, C \cup D; L)` vanishes. -/
 lemma isZero_twistedHomology_ofInclusion_union {n : ℕ}
     (hAC : IsZero ((TopPair.ofInclusion hCA).twistedHomology
       ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L) n))

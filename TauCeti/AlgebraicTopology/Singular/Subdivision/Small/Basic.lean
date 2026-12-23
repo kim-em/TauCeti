@@ -16,14 +16,15 @@ set_option doc.verso true
 /-!
 # Iterated barycentric subdivision produces small simplices
 
-Points of the standard simplex `StdSimplex ℝ N` on a finite type $`N` are measured by their weight
-vectors $`w \colon N \to \mathbb{R}` with the sup metric, which induces the topology of the simplex. If the
-vertices of an affine $`k`-simplex are pairwise at distance at most $`d`, then the vertices of each
-simplex of its barycentric subdivision are pairwise at distance at most $`k / (k + 1) \cdot d`: they
-are the barycenters of a decreasing chain of faces, and the barycenter of a face with at most
-$`k + 1` vertices lies within $`k / (k + 1) \cdot d` of each of its vertices. Since all points of
-the simplex are at distance at most $`1`, the vertex tuples of the $`n`-fold iterated subdivision of
-any affine $`k`-chain are pairwise at distance at most $`(k / (k + 1))^n`.
+Points of the standard simplex {name (full := Convexity.StdSimplex)}`StdSimplex` over $`\mathbb{R}`
+on a finite type $`N` are measured by their weight vectors $`w \colon N \to \mathbb{R}` with the
+sup metric, which induces the topology of the simplex.
+If the vertices of an affine $`k`-simplex are pairwise at distance at most $`d`, then the vertices
+of each simplex of its barycentric subdivision are pairwise at distance at most
+$`k / (k + 1) \cdot d`: they are the barycenters of a decreasing chain of faces, and the barycenter
+of a face with at most $`k + 1` vertices lies within $`k / (k + 1) \cdot d` of each of its vertices.
+Since all points of the simplex are at distance at most $`1`, the vertex tuples of the $`n`-fold
+iterated subdivision of any affine $`k`-chain are pairwise at distance at most $`(k / (k + 1))^n`.
 
 Combined with the Lebesgue number lemma, this shows that for every open cover $`U` of a space $`X`
 and every singular simplex $`\sigma : \Delta^m \to X`, all affine simplices of a sufficiently fine

@@ -10,11 +10,13 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Matrix
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Rescale
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 
+set_option doc.verso true
+
 /-!
 # Nonresonant constant reduction for holomorphic germs
 
-Under positive-degree nonresonance of `A(0)`, the dilation equation reduces a matrix `A` of
-holomorphic germs to its constant system `A(0)`. Existence uses `‖q‖ < 1`. The value at zero
+Under positive-degree nonresonance of $`A(0)`, the dilation equation reduces a matrix $`A` of
+holomorphic germs to its constant system $`A(0)`. Existence uses $`\|q\| < 1`. The value at zero
 determines a solution uniquely.
 -/
 
@@ -33,7 +35,7 @@ open scoped Matrix.Norms.Operator
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The germ of `H(qz) A(0)` at `0`, computed from representatives of `H` and of `A(0)`. -/
+/-- The germ of $`H(qz) A(0)` at $`0`, computed from representatives of {lean}`H` and of $`A(0)`. -/
 private theorem toFilterGerm_rescale_mul_eval (q : ℂˣ)
     {A H_mat : Matrix ι ι ↑((holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ))}
     {F H : ℂ → Matrix ι ι ℂ}
@@ -93,9 +95,9 @@ private theorem stalk_gauge_eq_iff_eventually_comp_mul (q : ℂˣ)
     rw [hLHS, hRHS, Germ.coe_eq]
     exact heq.mono fun z hz ↦ congrFun (congrFun hz i) j
 
-/-- Let `A`, `H₁` and `H₂` be matrices of holomorphic germs at zero. Under positive-degree
-nonresonance of `A(0)`, the equations `σ(Hᵢ) * A(0) = A * Hᵢ` and `H₁(0) = H₂(0)` imply
-`H₁ = H₂`, where `σ` rescales the variable by `q`. -/
+/-- Let {lean}`A`, {lean}`H₁` and {lean}`H₂` be matrices of holomorphic germs at zero. Under
+positive-degree nonresonance of $`A(0)`, the equations $`\sigma(H_i) \cdot A(0) = A \cdot H_i` and
+$`H_1(0) = H_2(0)` imply $`H_1 = H_2`, where $`\sigma` rescales the variable by {lean}`q`. -/
 theorem eq_of_holomorphic_gauge_of_nonresonant
     (A : Matrix ι ι ↑((holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ))) (q : ℂˣ)
     (hres : ∀ m : ℕ, 0 < m →
@@ -132,10 +134,10 @@ namespace GeneralLinearGroup
 
 variable [DecidableEq ι]
 
-/-- **Nonresonant constant reduction over the holomorphic stalk**: for `‖q‖ < 1`, any
-holomorphically invertible system `A` whose constant term `A(0)` satisfies positive-degree
-nonresonance is gauge equivalent by a holomorphically invertible matrix `H` with `H(0) = 1` to
-the constant system `A(0)`. -/
+/-- *Nonresonant constant reduction over the holomorphic stalk*: for $`\|q\| < 1`, any
+holomorphically invertible system {lean}`A` whose constant term $`A(0)` satisfies positive-degree
+nonresonance is gauge equivalent by a holomorphically invertible matrix $`H` with $`H(0) = 1` to
+the constant system $`A(0)`. -/
 theorem exists_holomorphic_gauge_of_nonresonant
     (A : GL ι ↑((holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ))) (q : ℂˣ)
     (hq : ‖(q : ℂ)‖ < 1)

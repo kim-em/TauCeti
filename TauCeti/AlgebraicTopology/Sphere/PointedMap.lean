@@ -11,44 +11,51 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.Geometry.Sphere.LinearIsometry
 import TauCeti.Algebra.Group.ZMultiples
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed maps out of a sphere are classified by homology
 
-Let `X` be an `(n + 1)`-connected space. Pointed maps `(Sⁿ⁺², N) → (X, x)` out of the sphere,
-pointed at its north pole `N`, are the generalized loops of `X` (`GenLoop.sphereEquiv`), and their
-pointed homotopy classes form `πₙ₊₂(X, x)` (`HomotopyGroup.sphereEquiv`). The Hurewicz class of
-such a map is the image of the fundamental class of the sphere, and the Hurewicz map is injective
-on `πₙ₊₂(X, x)` by the Hurewicz theorem. So two pointed maps inducing the same map on
-`Hₙ₊₂(-; ℤ)` are homotopic relative to the north pole
-(`ContinuousMap.homotopicRel_of_singularHomologyMap_eq`). Without any connectivity hypothesis, a
-map `Sⁿ → Y`, `n ≥ 1`, is null-homotopic as soon as the homotopy group `πₙ(Y, y)` at the image of
-the north pole is trivial (`ContinuousMap.nullhomotopic_of_subsingleton_homotopyGroup`).
+Let $`X` be an $`(n + 1)`-connected space. Pointed maps $`(S^{n+2}, N) \to (X, x)` out of the
+sphere, pointed at its north pole $`N`, are the generalized loops of $`X`
+({name}`GenLoop.sphereEquiv`), and their pointed homotopy classes form $`\pi_{n+2}(X, x)`
+({name}`HomotopyGroup.sphereEquiv`). The Hurewicz class of such a map is the image of the
+fundamental class of the sphere, and the Hurewicz map is injective on $`\pi_{n+2}(X, x)` by the
+Hurewicz theorem. So two pointed maps inducing the same map on $`H_{n+2}(-; \mathbb{Z})` are
+homotopic relative to the north pole
+({forward}`ContinuousMap.homotopicRel_of_singularHomologyMap_eq`). Without any connectivity
+hypothesis, a map $`S^n \to Y`, $`n \ge 1`, is null-homotopic as soon as the homotopy group
+$`\pi_n(Y, y)` at the image of the north pole is trivial
+({forward}`ContinuousMap.nullhomotopic_of_subsingleton_homotopyGroup`).
 
-For `X = Sⁿ⁺²` this is the pointed form of Hopf's theorem for self-maps of a sphere of dimension at
-least two: the homotopy class of a pointed self-map is determined by its degree. In particular a
-pointed self-map `δ` of degree `±1`, that is, one inducing a surjection on `Hₙ₊₂(Sⁿ⁺²; ℤ) ≅ ℤ`,
-satisfies `δ ∘ δ ≃ id` relative to the north pole: the induced map on `ℤ` is multiplication by
-`±1`, so its square is the identity. Since the sphere is homogeneous
-(`TauCeti.Sphere.exists_homeomorph_apply_eq`), conjugating by a homeomorphism extends this to
-self-maps fixing any point `y`, with `δ ∘ δ ≃ id` relative to `y`
-(`ContinuousMap.homotopicRel_comp_self_id_of_surjective_singularHomologyMap`). Barraud, Damian,
-Humilière and Oancea use this to retract the double loop space of a sphere off that of a manifold
-in the proof of their Lemma 7.6.
+For $`X = S^{n+2}` this is the pointed form of Hopf's theorem for self-maps of a sphere of dimension
+at least two: the homotopy class of a pointed self-map is determined by its degree. In particular a
+pointed self-map $`\delta` of degree $`\pm1`, that is, one inducing a surjection on
+$`H_{n+2}(S^{n+2}; \mathbb{Z}) \cong \mathbb{Z}`, satisfies $`\delta \circ \delta \simeq id`
+relative to the north pole: the induced map on $`\mathbb{Z}` is multiplication by $`\pm1`, so its
+square is the identity. Since the sphere is homogeneous
+({name}`TauCeti.Sphere.exists_homeomorph_apply_eq`), conjugating by a homeomorphism extends this to
+self-maps fixing any point $`y`, with $`\delta \circ \delta \simeq id` relative to $`y`
+({forward}`ContinuousMap.homotopicRel_comp_self_id_of_surjective_singularHomologyMap`). Barraud,
+Damian, Humilière and Oancea use this to retract the double loop space of a sphere off that of a
+manifold in the proof of their Lemma 7.6.
 
 ## Main results
 
-* `ContinuousMap.nullhomotopic_of_subsingleton_homotopyGroup`: a map out of `Sⁿ` is
-  null-homotopic when `πₙ` vanishes at the image of the north pole.
-* `ContinuousMap.homotopicRel_of_singularHomologyMap_eq`: pointed maps from `Sⁿ⁺²` to an
-  `(n + 1)`-connected space are homotopic relative to the north pole when they agree on
-  `Hₙ₊₂(-; ℤ)`.
-* `ContinuousMap.homotopicRel_comp_self_id_of_surjective_singularHomologyMap`: a pointed self-map
-  of `Sⁿ⁺²` of degree `±1`, at any base point, squares to the identity up to pointed homotopy.
+* {forward}`ContinuousMap.nullhomotopic_of_subsingleton_homotopyGroup`: a map out of $`S^n` is
+  null-homotopic when $`\pi_n` vanishes at the image of the north pole.
+* {forward}`ContinuousMap.homotopicRel_of_singularHomologyMap_eq`: pointed maps from $`S^{n+2}` to
+  an $`(n + 1)`-connected space are homotopic relative to the north pole when they agree on
+  $`H_{n+2}(-; \mathbb{Z})`.
+* {forward}`ContinuousMap.homotopicRel_comp_self_id_of_surjective_singularHomologyMap`: a pointed
+  self-map of $`S^{n+2}` of degree $`\pm1`, at any base point, squares to the identity up to pointed
+  homotopy.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 4.2, Theorem 4.32 and Corollary 4.25.
+* A. Hatcher, _Algebraic Topology_, Section 4.2, Theorem 4.32 and Corollary 4.25.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, proof of Lemma 7.6.
 -/
@@ -60,9 +67,9 @@ open scoped Topology.Homotopy
 
 namespace ContinuousMap
 
-/-- **A map out of a sphere is null-homotopic when the homotopy group it represents is trivial.**
-For `n ≥ 1`, a map `f : Sⁿ → Y` is null-homotopic as soon as `πₙ(Y, f N)` is trivial, where `N`
-is the north pole. -/
+/-- *A map out of a sphere is null-homotopic when the homotopy group it represents is trivial.* For
+$`n \ge 1`, a map $`f : S^n \to Y` is null-homotopic as soon as $`\pi_n(Y, f N)` is trivial, where
+$`N` is the north pole. -/
 theorem nullhomotopic_of_subsingleton_homotopyGroup {Y : Type*} [TopologicalSpace Y] {n : ℕ}
     [NeZero n] (f : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, Y))
     (hf : Subsingleton (HomotopyGroup (Fin n) Y (f (sphereNorthPole n)))) : f.Nullhomotopic := by
@@ -73,9 +80,9 @@ theorem nullhomotopic_of_subsingleton_homotopyGroup {Y : Type*} [TopologicalSpac
 
 variable {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
 
-/-- **Pointed maps out of a sphere are classified by homology.** If `πₖ(X, x)` is trivial for every
-`k < n + 2`, two pointed maps `(Sⁿ⁺², N) → (X, x)` that induce the same map on `Hₙ₊₂(-; ℤ)` are
-homotopic relative to the north pole `N`. -/
+/-- *Pointed maps out of a sphere are classified by homology.* If $`\pi_k(X, x)` is trivial for
+every $`k < n + 2`, two pointed maps $`(S^{n+2}, N) \to (X, x)` that induce the same map on
+$`H_{n+2}(-; \mathbb{Z})` are homotopic relative to the north pole $`N`. -/
 theorem homotopicRel_of_singularHomologyMap_eq
     {f g : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1, X)}
     (hX : ∀ k < n + 2, Subsingleton (HomotopyGroup (Fin k) X x))
@@ -101,8 +108,8 @@ theorem homotopicRel_of_singularHomologyMap_eq
     exact LinearMap.congr_fun h _
   simpa only [hp, hq] using GenLoop.homotopic_iff_toSphere.1 (Quotient.exact hpq)
 
-/-- The case of `homotopicRel_comp_self_id_of_surjective_singularHomologyMap` at the north pole,
-where the homology classification of pointed maps applies directly. -/
+/-- The case of {forward}`homotopicRel_comp_self_id_of_surjective_singularHomologyMap` at the north
+pole, where the homology classification of pointed maps applies directly. -/
 private theorem homotopicRel_comp_self_id_of_surjective_singularHomologyMap_northPole
     {δ : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1,
       sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1)}
@@ -125,9 +132,11 @@ private theorem homotopicRel_comp_self_id_of_surjective_singularHomologyMap_nort
   rw [singularHomologyMap_comp, singularHomologyMap_id]
   exact hinv y
 
-/-- **A pointed self-map of a sphere of degree `±1` is an involution up to pointed homotopy.** If
-a self-map `δ` of `Sⁿ⁺²` fixing a point `y` induces a surjection on `Hₙ₊₂(Sⁿ⁺²; ℤ) ≅ ℤ`, then
-`δ ∘ δ` is homotopic to the identity relative to `y`. -/
+/-- *A pointed self-map of a sphere of degree $`\pm1` is an involution up to pointed homotopy.* If a
+self-map {lean}`δ` of $`S^{n+2}` fixing a point {lean}`y` induces a surjection on
+$`H_{n+2}(S^{n+2}; \mathbb{Z}) \cong \mathbb{Z}`, then $`\delta \circ \delta` is homotopic to the
+identity relative to {lean}`y`.
+-/
 theorem homotopicRel_comp_self_id_of_surjective_singularHomologyMap
     {y : sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1}
     {δ : C(sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1,

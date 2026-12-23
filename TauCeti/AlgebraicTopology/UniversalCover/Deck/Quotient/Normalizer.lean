@@ -9,52 +9,56 @@ import Mathlib.Tactic.Group
 public import TauCeti.Algebra.Group.NormalizerQuotient.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.ActingGroup
 public import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deck group of an intermediate quotient is a normalizer quotient
 
-Let `p : E → X` be a quotient covering map for a group `Γ` acting on `E`, let `H ≤ Γ`, and let
-`q : E → F` present `F` as the quotient of `E` by `H`, so that `p` factors as `r ∘ q` for a
-covering map `r : F → X`. This file computes the deck transformation group of the intermediate
-covering `r`:
+Let $`p : E \to X` be a quotient covering map for a group $`\Gamma` acting on $`E`, let
+$`H \le \Gamma`, and let $`q : E \to F` present $`F` as the quotient of $`E` by $`H`, so that $`p`
+factors as $`r \circ q` for a covering map $`r : F \to X`. This file computes the deck
+transformation group of the intermediate covering $`r`:
 
-  `deck r ≃* N(H) ⧸ H`,
+  $`\operatorname{deck}(r) \simeq_{*} N(H) / H`,
 
-where `N(H)` is the normalizer of `H` in `Γ`. Taking `H = ⊥` recovers
-`IsQuotientCoveringMap.deckMulEquiv`, which identifies `deck p` with `Γ` itself.
+where $`N(H)` is the normalizer of $`H` in $`\Gamma`. Taking $`H = \bot` recovers
+{name}`IsQuotientCoveringMap.deckMulEquiv`, which identifies $`\operatorname{deck}(p)` with
+$`\Gamma` itself.
 
 Only a normalizer element descends to the quotient as a deck transformation: translation by
-`γ` respects the `H`-orbit relation, so descends as a map, exactly when `γ H γ⁻¹ ⊆ H`, while
-the descended map is invertible, hence a homeomorphism, exactly when `γ H γ⁻¹ = H`, that is,
-when `γ` normalizes `H`.
+$`\gamma` respects the $`H`-orbit relation, so descends as a map, exactly when
+$`\gamma H \gamma^{-1} \subseteq H`, while the descended map is invertible, hence a homeomorphism,
+exactly when $`\gamma H \gamma^{-1} = H`, that is, when $`\gamma` normalizes $`H`.
 
-Conversely every deck transformation of `r` arises this way, by uniqueness of lifts. A deck
-transformation `φ` of `r`, precomposed with `q`, and translation by a suitable `γ` followed by
-`q`, are two lifts of `p` through `r` which agree at one point of the preconnected space `E`,
-hence agree everywhere; comparing the translates of a single point then forces `γ` to
-normalize `H`.
+Conversely every deck transformation of $`r` arises this way, by uniqueness of lifts. A deck
+transformation $`\varphi` of $`r`, precomposed with $`q`, and translation by a suitable $`\gamma`
+followed by $`q`, are two lifts of $`p` through $`r` which agree at one point of the preconnected
+space $`E`, hence agree everywhere; comparing the translates of a single point then forces $`\gamma`
+to normalize $`H`.
 
 ## Main declarations
 
-* `IsQuotientCoveringMap.normalizerMap`: translation by a normalizer element,
+* {forward}`IsQuotientCoveringMap.normalizerMap`: translation by a normalizer element,
   descended to the orbit quotient.
-* `IsQuotientCoveringMap.normalizerDeckHom`: the resulting homomorphism from the
-  normalizer to `deck r`.
-* `IsQuotientCoveringMap.ker_normalizerDeckHom`: its kernel is `H`.
-* `IsQuotientCoveringMap.normalizerDeckHom_surjective`: it is surjective when `E`
-  is preconnected and `r` is a covering map.
-* `IsQuotientCoveringMap.normalizerQuotientDeckMulEquiv`: **the deck group of `r`
-  is `N(H) ⧸ H`.**
-* `IsQuotientCoveringMap.quotientDeckMulEquivOfNormal`: for normal `H` this reads
-  `deck r ≃* Γ ⧸ H`.
+* {forward}`IsQuotientCoveringMap.normalizerDeckHom`: the resulting homomorphism from the
+  normalizer to $`\operatorname{deck}(r)`.
+* {forward}`IsQuotientCoveringMap.ker_normalizerDeckHom`: its kernel is $`H`.
+* {forward}`IsQuotientCoveringMap.normalizerDeckHom_surjective`: it is surjective when $`E`
+  is preconnected and $`r` is a covering map.
+* {forward}`IsQuotientCoveringMap.normalizerQuotientDeckMulEquiv`: *the deck group of $`r`
+  is $`N(H) / H`.*
+* {forward}`IsQuotientCoveringMap.quotientDeckMulEquivOfNormal`: for normal $`H` this reads
+  $`\operatorname{deck}(r) \simeq_{*} \Gamma / H`.
 
 ## References
 
-The cover attached to `H ≤ π₁(X, x₀)` has deck group `N(H)/H`, and `π₁(X, x₀)/H` when `H` is
-normal. The quotient-covering-map interface it
-consumes (`Mathlib/Topology/Covering/Quotient.lean`) is due to Junyan Xu, and uniqueness of
-lifts, `IsCoveringMap.eq_of_comp_eq` in `Mathlib/Topology/Covering/Basic.lean`, is due to
-Thomas Browning after Hatcher, *Algebraic Topology*, Proposition 1.34.
+The cover attached to $`H \le \pi_1(X, x_0)` has deck group $`N(H)/H`, and $`\pi_1(X, x_0)/H` when
+$`H` is normal. The quotient-covering-map interface it consumes
+({module}`Mathlib.Topology.Covering.Quotient`) is due to Junyan Xu, and uniqueness of lifts,
+{name}`IsCoveringMap.eq_of_comp_eq` in {module}`Mathlib.Topology.Covering.Basic`, is due to Thomas
+Browning after Hatcher, _Algebraic Topology_, Proposition 1.34.
 -/
 
 public section
@@ -68,13 +72,13 @@ variable {p : E → X} {q : E → F} {r : F → X} {H : Subgroup Γ}
 
 section Descend
 
-/-- Translation by an element of the normalizer of `H`, descended to the quotient of `E` by the
-`H`-action. It is well defined because `γ H γ⁻¹ = H`. -/
+/-- Translation by an element of the normalizer of {lean}`H`, descended to the quotient of {lean}`E`
+by the {lean}`H`-action. It is well defined because $`\gamma H \gamma^{-1} = H`. -/
 def normalizerMap (hq : IsQuotientCoveringMap q H) (γ : Subgroup.normalizer (H : Set Γ))
     (y : F) : F :=
   q ((γ : Γ) • Function.surjInv hq.surjective y)
 
-/-- The descended translation sends the class of `e` to the class of `γ • e`. -/
+/-- The descended translation sends the class of {lean}`e` to the class of $`\gamma \cdot e`. -/
 @[simp]
 theorem normalizerMap_apply (hq : IsQuotientCoveringMap q H)
     (γ : Subgroup.normalizer (H : Set Γ)) (e : E) :
@@ -108,7 +112,7 @@ theorem normalizerMap_mul (hq : IsQuotientCoveringMap q H)
   rw [hq.normalizerMap_apply, hq.normalizerMap_apply, hq.normalizerMap_apply, Subgroup.coe_mul,
     mul_smul]
 
-/-- The descended translation is continuous, because `q` is a quotient map. -/
+/-- The descended translation is continuous, because {lean}`q` is a quotient map. -/
 theorem continuous_normalizerMap (hq : IsQuotientCoveringMap q H) [ContinuousConstSMul Γ E]
     (γ : Subgroup.normalizer (H : Set Γ)) :
     Continuous (hq.normalizerMap γ) := by
@@ -145,8 +149,8 @@ end Descend
 
 section DeckHom
 
-/-- Translation by an element normalizing `H`, as a homomorphism from the normalizer to the
-deck transformation group of the intermediate covering `r`. -/
+/-- Translation by an element normalizing {lean}`H`, as a homomorphism from the normalizer to the
+deck transformation group of the intermediate covering {lean}`r`. -/
 def normalizerDeckHom (hp : IsQuotientCoveringMap p Γ) (hq : IsQuotientCoveringMap q H)
     (hr : r ∘ q = p) : Subgroup.normalizer (H : Set Γ) →* deck r :=
   letI := hp.toContinuousConstSMul
@@ -176,8 +180,8 @@ theorem normalizerDeckHom_symm_apply (hp : IsQuotientCoveringMap p Γ)
     (hp.normalizerDeckHom hq hr γ).val.symm (q e) = q ((γ : Γ)⁻¹ • e) := by
   rw [Homeomorph.symm_apply_eq, hp.normalizerDeckHom_apply, smul_inv_smul]
 
-/-- The kernel of the normalizer-to-deck homomorphism is `H`: a translation descends to the
-identity exactly when it is an `H`-translation, because the `Γ`-action is free. -/
+/-- The kernel of the normalizer-to-deck homomorphism is {lean}`H`: a translation descends to the
+identity exactly when it is an {lean}`H`-translation, because the {lean}`Γ`-action is free. -/
 theorem ker_normalizerDeckHom (hp : IsQuotientCoveringMap p Γ) (hq : IsQuotientCoveringMap q H)
     (hr : r ∘ q = p) [Nonempty E] :
     (hp.normalizerDeckHom hq hr).ker
@@ -200,8 +204,8 @@ theorem ker_normalizerDeckHom (hp : IsQuotientCoveringMap p Γ) (hq : IsQuotient
     rw [hp.normalizerDeckHom_apply]
     exact hq.map_smul (⟨(γ : Γ), hγ⟩ : H)
 
-/-- If translating a fixed point by `γ` is insensitive to an `H`-translation first, then `γ`
-conjugates `H` into itself. -/
+/-- If translating a fixed point by {lean}`γ` is insensitive to an {lean}`H`-translation first, then
+{lean}`γ` conjugates {lean}`H` into itself. -/
 private theorem conj_mem_of_smul_eq (hp : IsQuotientCoveringMap p Γ)
     (hq : IsQuotientCoveringMap q H) {γ : Γ} {e₀ : E}
     (hγ : ∀ h ∈ H, q ((γ * h) • e₀) = q (γ • e₀)) {h : Γ} (hh : h ∈ H) :
@@ -266,10 +270,10 @@ theorem normalizerDeckHom_surjective (hp : IsQuotientCoveringMap p Γ)
   obtain ⟨e, rfl⟩ := hq.surjective y
   rw [hp.normalizerDeckHom_apply, ← hkey]
 
-/-- **The deck group of an intermediate covering is the normalizer quotient.** For a quotient
-covering map `p : E → X` with preconnected nonempty total space, a subgroup `H` of the acting
-group, and the induced covering `r : E / H → X`, translation identifies `N(H) ⧸ H` with
-`deck r`. -/
+/-- *The deck group of an intermediate covering is the normalizer quotient.* For a quotient covering
+map $`p : E \to X` with preconnected nonempty total space, a subgroup {lean}`H` of the acting group,
+and the induced covering $`r : E / H \to X`, translation identifies $`N(H) / H` with {lean}`deck r`.
+-/
 def normalizerQuotientDeckMulEquiv (hp : IsQuotientCoveringMap p Γ)
     (hq : IsQuotientCoveringMap q H) (hr : r ∘ q = p) [PreconnectedSpace E] [Nonempty E]
     (hrc : IsCoveringMap r) :
@@ -279,8 +283,8 @@ def normalizerQuotientDeckMulEquiv (hp : IsQuotientCoveringMap p Γ)
     (QuotientGroup.quotientKerEquivOfSurjective (hp.normalizerDeckHom hq hr)
       (hp.normalizerDeckHom_surjective hq hr hrc))
 
-/-- The normalizer-quotient isomorphism sends the class of `γ` to the descent of translation
-by `γ`. -/
+/-- The normalizer-quotient isomorphism sends the class of {lean}`γ` to the descent of translation
+by {lean}`γ`. -/
 @[simp]
 theorem normalizerQuotientDeckMulEquiv_mk (hp : IsQuotientCoveringMap p Γ)
     (hq : IsQuotientCoveringMap q H) (hr : r ∘ q = p) [PreconnectedSpace E] [Nonempty E]
@@ -313,17 +317,17 @@ theorem deckHomOfNormal_apply (hp : IsQuotientCoveringMap p Γ) (hq : IsQuotient
     (hp.deckHomOfNormal hq hr γ).val (q e) = q (γ • e) :=
   hp.normalizerDeckHom_apply hq hr _ e
 
-/-- The inverse of the deck transformation attached to `γ` is the descent of translation by
-`γ⁻¹`. -/
+/-- The inverse of the deck transformation attached to {lean}`γ` is the descent of translation by
+$`\gamma^{-1}`. -/
 @[simp]
 theorem deckHomOfNormal_symm_apply (hp : IsQuotientCoveringMap p Γ)
     (hq : IsQuotientCoveringMap q H) (hr : r ∘ q = p) (γ : Γ) (e : E) :
     (hp.deckHomOfNormal hq hr γ).val.symm (q e) = q (γ⁻¹ • e) :=
   hp.normalizerDeckHom_symm_apply hq hr _ e
 
-/-- **For a normal subgroup, the deck group of the intermediate covering is `Γ ⧸ H`.** This is
+/-- *For a normal subgroup, the deck group of the intermediate covering is $`\Gamma / H`.* This is
 the general normalizer-quotient identification, read through the algebraic comparison
-`Subgroup.normalizerQuotientEquivQuotientOfNormal` between `N(H) ⧸ H` and `Γ ⧸ H`. -/
+{name}`Subgroup.normalizerQuotientEquivQuotientOfNormal` between $`N(H) / H` and $`\Gamma / H`. -/
 def quotientDeckMulEquivOfNormal (hp : IsQuotientCoveringMap p Γ)
     (hq : IsQuotientCoveringMap q H) (hr : r ∘ q = p) [PreconnectedSpace E] [Nonempty E]
     (hrc : IsCoveringMap r) :
@@ -331,8 +335,8 @@ def quotientDeckMulEquivOfNormal (hp : IsQuotientCoveringMap p Γ)
   (Subgroup.normalizerQuotientEquivQuotientOfNormal H).symm.trans
     (hp.normalizerQuotientDeckMulEquiv hq hr hrc)
 
-/-- The isomorphism `Γ ⧸ H ≃* deck r` sends the class of `γ` to the descent of translation
-by `γ`. -/
+/-- The isomorphism {lean}`Γ ⧸ H ≃* deck r` sends the class of {lean}`γ` to the descent of
+translation by {lean}`γ`. -/
 @[simp]
 theorem quotientDeckMulEquivOfNormal_mk (hp : IsQuotientCoveringMap p Γ)
     (hq : IsQuotientCoveringMap q H) (hr : r ∘ q = p) [PreconnectedSpace E] [Nonempty E]

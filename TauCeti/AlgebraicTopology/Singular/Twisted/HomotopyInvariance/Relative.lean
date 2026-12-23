@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.Basic
 public import TauCeti.Algebra.Homology.Homotopy
 import TauCeti.AlgebraicTopology.SimplicialObject.ChainHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of pairs with local coefficients
@@ -20,24 +23,27 @@ systems at the two ends are identified by transport along the ambient homotopy, 
 than identified without transport. This gives homotopy invariance of the induced relative
 homology maps, even for nonconstant local systems and arbitrary topological pairs.
 
-As an application, the relative twisted homology vanishes modulo a set `S` into which `X` deforms
-through maps keeping `S` inside `S` (`TopPair.isZero_twistedHomology_ofSubset_of_homotopy`), the
-twisted counterpart of `TopPair.isZero_singularHomology_ofSubset_of_homotopy`. The inclusion of
-`S` is then a homotopy equivalence, so this is an instance of the vanishing criterion
-`TopPair.isZero_twistedHomology_of_isIso` of `TauCeti.AlgebraicTopology.Singular.Twisted.Relative`.
-More generally a pair whose identity is homotopic to a map into its subspace has no relative
-twisted homology (`TopPair.isZero_twistedHomology_of_homotopy`); in particular so does a pair
-`(t, s)` in which `t` deformation retracts onto `s` relative to `s`
-(`TopPair.isZero_twistedHomology_ofInclusion_of_homotopyRel`), as for the collar of a boundary.
+As an application, the relative twisted homology vanishes modulo a set $`S` into which $`X` deforms
+through maps keeping $`S` inside $`S`
+({forward}`TopPair.isZero_twistedHomology_ofSubset_of_homotopy`), the twisted counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance")}`TopPair.isZero_singularHomology_ofSubset_of_homotopy`.
+The inclusion of $`S` is then a homotopy equivalence, so this is an instance of the vanishing
+criterion {name}`TopPair.isZero_twistedHomology_of_isIso` of
+{module}`TauCeti.AlgebraicTopology.Singular.Twisted.Relative`. More generally a pair whose identity
+is homotopic to a map into its subspace has no relative twisted homology
+({forward}`TopPair.isZero_twistedHomology_of_homotopy`); in particular so does a pair $`(t, s)` in
+which $`t` deformation retracts onto $`s` relative to $`s`
+({forward}`TopPair.isZero_twistedHomology_ofInclusion_of_homotopyRel`), as for the collar of a
+boundary.
 
-The construction uses the absolute twisted prism homotopy and `Homotopy.descCokernel`,
+The construction uses the absolute twisted prism homotopy and {name}`Homotopy.descCokernel`,
 following the relative untwisted construction in
-`TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance`.
+{module -checked}`TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1 and 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Sections 2.1 and 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section
@@ -159,9 +165,11 @@ open TauCeti
 
 variable {R : Type u} [Ring R]
 
-/-- **Relative twisted homology vanishes modulo a set into which the space deforms.** If a homotopy
-`H` from the identity of `X` to a map `ρ` with values in `S` keeps `S` inside `S`, then
-`Hₙ(X, S; L) = 0` for every local coefficient system `L` on `X`. -/
+/-- *Relative twisted homology vanishes modulo a set into which the space deforms.* If a homotopy
+{lean}`H` from the identity of {lean}`X` to a map {lean}`ρ` with values in {lean}`S` keeps {lean}`S`
+inside {lean}`S`, then $`H_n(X, S; L) = 0` for every local coefficient system {lean}`L` on
+{lean}`X`.
+-/
 theorem isZero_twistedHomology_ofSubset_of_homotopy {X : TopCat.{v}} {S : Set X} {ρ : X ⟶ X}
     (H : (TopCat.Hom.hom (𝟙 X)).Homotopy ρ.hom)
     (hS : ∀ (τ : unitInterval) (x : X), x ∈ S → H (τ, x) ∈ S) (hρ : ∀ x, ρ x ∈ S)
@@ -180,11 +188,12 @@ theorem isZero_twistedHomology_ofSubset_of_homotopy {X : TopCat.{v}} {S : Set X}
       right_inv := ⟨H.symm⟩ }
   exact isZero_twistedHomology_of_isIso (ofSubset S) L (fun k ↦ e.isIso_twistedHomologyMap L k) n
 
-/-- **A pair whose identity deforms into its subspace has no relative twisted homology**: if the
-identity of `P` is homotopic, as a map of pairs, to a map whose map of ambient spaces factors
-through the subspace, then `Hₙ(P; L) = 0` in every degree, for every local coefficient system `L`
-on the ambient space of `P`. This is the twisted counterpart of
-`TopPair.isZero_singularHomology_of_homotopy`. -/
+/-- *A pair whose identity deforms into its subspace has no relative twisted homology*: if the
+identity of {lean}`P` is homotopic, as a map of pairs, to a map whose map of ambient spaces factors
+through the subspace, then $`H_n(P; L) = 0` in every degree, for every local coefficient system
+{lean}`L` on the ambient space of {lean}`P`. This is the twisted counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance")}`TopPair.isZero_singularHomology_of_homotopy`.
+-/
 theorem isZero_twistedHomology_of_homotopy {P : TopPair.{v}} {f : P ⟶ P} (H : Homotopy (𝟙 P) f)
     (g : P.fst ⟶ P.snd) (hg : g ≫ P.map = Hom.fst f)
     (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) (n : ℕ) :
@@ -194,10 +203,12 @@ theorem isZero_twistedHomology_of_homotopy {P : TopPair.{v}} {f : P ⟶ P} (H : 
   -- The identity of the pair induces an isomorphism, so its vanishing forces the target to vanish.
   exact IsZero.of_epi_eq_zero _ h
 
-/-- **A pair with a strong deformation retraction onto its subspace has no relative twisted
-homology.** If `s ⊆ t` and `t` deformation retracts onto `s` relative to `s`, then
-`Hₙ(t, s; L) = 0` in every degree, for every local coefficient system `L` on `t`. This is the
-twisted counterpart of `TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`. -/
+/-- *A pair with a strong deformation retraction onto its subspace has no relative twisted
+homology.* If $`s \subseteq t` and {lean}`t` deformation retracts onto {lean}`s` relative to
+{lean}`s`, then $`H_n(t, s; L) = 0` in every degree, for every local coefficient system {lean}`L` on
+{lean}`t`. This is the twisted counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance")}`TopPair.isZero_singularHomology_ofInclusion_of_homotopyRel`.
+-/
 theorem isZero_twistedHomology_ofInclusion_of_homotopyRel {X : TopCat.{v}} {s t : Set X}
     (hst : s ⊆ t) (r : C(t, s))
     (G : ((ContinuousMap.inclusion hst).comp r).HomotopyRel (ContinuousMap.id t)

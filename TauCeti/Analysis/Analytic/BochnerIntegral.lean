@@ -9,24 +9,27 @@ public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import TauCeti.Analysis.Analytic.ConvergenceRadius
 public import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrating parameter power series against `L¹` weights on compact spaces
+# Integrating parameter power series against $`L^1` weights on compact spaces
 
-Given a parameter family `f : W → C(X, E)` with a formal multilinear series expansion in the uniform
-norm on a compact space `X`, pairing `f w` through a continuous `𝕜`-bilinear map
-`B : E →L[𝕜] F →L[𝕜] G` with an integrable weight `g : X → F` and integrating against `μ` preserves
-the parameter ball and integrates each multilinear coefficient
-(`HasFPowerSeriesOnBall.integral_bilin`).
+Given a parameter family $`f : W \to C(X, E)` with a formal multilinear series expansion in the
+uniform norm on a compact space $`X`, pairing $`f(w)` through a continuous $`\mathbb{k}`-bilinear
+map $`B`, sending $`E` to continuous $`\mathbb{k}`-linear maps from $`F` to $`G`, with an integrable
+weight $`g : X \to F` and integrating against $`\mu` preserves the parameter ball and integrates
+each multilinear coefficient ({forward}`HasFPowerSeriesOnBall.integral_bilin`).
 
 In particular:
 * the integrated partial sums converge uniformly on every strictly smaller parameter ball
-  (`HasFPowerSeriesOnBall.tendstoUniformlyOn_integral_bilin`);
+  ({forward}`HasFPowerSeriesOnBall.tendstoUniformlyOn_integral_bilin`);
 * analyticity at a point or on a neighborhood transports directly through the weighted integral
-  (`AnalyticAt.integral_bilin`, `AnalyticOnNhd.integral_bilin`);
-* in any normed `𝕜`-algebra `A` (not necessarily commutative), both left-weighted and right-weighted
-  integrals `w ↦ ∫ x, f w x * g x ∂μ` and `w ↦ ∫ x, g x * f w x ∂μ` inherit the same radius of
-  convergence.
+  ({forward}`AnalyticAt.integral_bilin`, {forward}`AnalyticOnNhd.integral_bilin`);
+* in any normed $`\mathbb{k}`-algebra $`A` (not necessarily commutative), both left-weighted and
+  right-weighted integrals $`w \mapsto \int f(w)(x) \, g(x) \, d\mu(x)` and
+  $`w \mapsto \int g(x) \, f(w)(x) \, d\mu(x)` inherit the same radius of convergence.
 -/
 
 public section
@@ -44,8 +47,9 @@ variable {X W 𝕜 E F G : Type*} [TopologicalSpace X] [CompactSpace X]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedSpace 𝕜 G] [SMulCommClass ℝ 𝕜 G]
 
-/-- A parameter power series in `C(X, E)` within `s` can be paired through a continuous bilinear map
-with an integrable weight and integrated coefficient by coefficient on the same parameter ball. -/
+/-- A parameter power series in $`C(X, E)` within {lean}`s` can be paired through a continuous
+bilinear map with an integrable weight and integrated coefficient by coefficient on the same
+parameter ball. -/
 theorem HasFPowerSeriesWithinOnBall.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {p : FormalMultilinearSeries 𝕜 W C(X, E)} {s : Set W} {a : W} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesWithinOnBall f p s a r) {g : X → F} (hg : Integrable g μ) :
@@ -54,7 +58,7 @@ theorem HasFPowerSeriesWithinOnBall.integral_bilin (B : E →L[𝕜] F →L[𝕜
   simpa [Function.comp_def] using
     (B.continuousMapIntegralCLM hg).comp_hasFPowerSeriesWithinOnBall hf
 
-/-- A parameter power series in `C(X, E)` can be paired through a continuous bilinear map with an
+/-- A parameter power series in $`C(X, E)` can be paired through a continuous bilinear map with an
 integrable weight and integrated coefficient by coefficient on the same parameter ball. -/
 theorem HasFPowerSeriesOnBall.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {p : FormalMultilinearSeries 𝕜 W C(X, E)} {a : W} {r : ℝ≥0∞}
@@ -63,8 +67,9 @@ theorem HasFPowerSeriesOnBall.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
       ((B.continuousMapIntegralCLM hg).compFormalMultilinearSeries p) a r := by
   simpa [Function.comp_def] using (B.continuousMapIntegralCLM hg).comp_hasFPowerSeriesOnBall hf
 
-/-- Partial sums of a parameter series in `C(X, E)` within `s`, after weighted Bochner integration,
-converge uniformly on every strictly smaller parameter ball intersected with the translated set. -/
+/-- Partial sums of a parameter series in $`C(X, E)` within {lean}`s`, after weighted Bochner
+integration, converge uniformly on every strictly smaller parameter ball intersected with the
+translated set. -/
 theorem HasFPowerSeriesWithinOnBall.tendstoUniformlyOn_integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {p : FormalMultilinearSeries 𝕜 W C(X, E)} {s : Set W} {a : W} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesWithinOnBall f p s a r) {g : X → F} (hg : Integrable g μ)
@@ -77,7 +82,7 @@ theorem HasFPowerSeriesWithinOnBall.tendstoUniformlyOn_integral_bilin (B : E →
     ContinuousLinearMap.continuousMapIntegralCLM_apply] using
     (hf.integral_bilin B hg).tendstoUniformlyOn hr
 
-/-- Partial sums of a parameter series in `C(X, E)`, after weighted Bochner integration, converge
+/-- Partial sums of a parameter series in $`C(X, E)`, after weighted Bochner integration, converge
 uniformly on every strictly smaller parameter ball. -/
 theorem HasFPowerSeriesOnBall.tendstoUniformlyOn_integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {p : FormalMultilinearSeries 𝕜 W C(X, E)} {a : W} {r : ℝ≥0∞}
@@ -89,8 +94,8 @@ theorem HasFPowerSeriesOnBall.tendstoUniformlyOn_integral_bilin (B : E →L[𝕜
   rw [← hasFPowerSeriesWithinOnBall_univ] at hf
   simpa using hf.tendstoUniformlyOn_integral_bilin B hg hr
 
-/-- Pairing an analytic `C(X, E)`-valued parameter family within `s` with an integrable weight and
-integrating produces a function analytic within `s`. -/
+/-- Pairing an analytic $`C(X, E)`-valued parameter family within {lean}`s` with an integrable
+weight and integrating produces a function analytic within {lean}`s`. -/
 theorem AnalyticWithinAt.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {s : Set W} {a : W} (hf : AnalyticWithinAt 𝕜 f s a)
     {g : X → F} (hg : Integrable g μ) :
@@ -98,7 +103,7 @@ theorem AnalyticWithinAt.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
   rcases hf with ⟨p, r, hp⟩
   exact (hp.integral_bilin B hg).analyticWithinAt
 
-/-- Pairing an analytic `C(X, E)`-valued parameter family with an integrable weight and integrating
+/-- Pairing an analytic $`C(X, E)`-valued parameter family with an integrable weight and integrating
 produces an analytic function at the same parameter point. -/
 theorem AnalyticAt.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {a : W} (hf : AnalyticAt 𝕜 f a)
@@ -107,16 +112,16 @@ theorem AnalyticAt.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
   rcases hf with ⟨p, r, hp⟩
   exact (hp.integral_bilin B hg).analyticAt
 
-/-- Pairing an `AnalyticOn` `C(X, E)`-valued family with an integrable weight and integrating
-preserves `AnalyticOn`. -/
+/-- Pairing an {name}`AnalyticOn` $`C(X, E)`-valued family with an integrable weight and integrating
+preserves {name}`AnalyticOn`. -/
 theorem AnalyticOn.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {s : Set W} (hf : AnalyticOn 𝕜 f s)
     {g : X → F} (hg : Integrable g μ) :
     AnalyticOn 𝕜 (fun w ↦ ∫ x, B (f w x) (g x) ∂μ) s := by
   simpa [Function.comp_def] using (B.continuousMapIntegralCLM hg).comp_analyticOn hf
 
-/-- Pairing an `AnalyticOnNhd` `C(X, E)`-valued family with an integrable weight and integrating
-preserves `AnalyticOnNhd`. -/
+/-- Pairing an {name}`AnalyticOnNhd` $`C(X, E)`-valued family with an integrable weight and
+integrating preserves {name}`AnalyticOnNhd`. -/
 theorem AnalyticOnNhd.integral_bilin (B : E →L[𝕜] F →L[𝕜] G)
     {f : W → C(X, E)} {s : Set W} (hf : AnalyticOnNhd 𝕜 f s)
     {g : X → F} (hg : Integrable g μ) :
@@ -133,8 +138,8 @@ variable {X W 𝕜 A : Type*} [TopologicalSpace X] [CompactSpace X]
   [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   [NormedRing A] [NormedAlgebra ℝ A] [NormedAlgebra 𝕜 A] [SMulCommClass ℝ 𝕜 A]
 
-/-- Integrating a `C(X, A)` power series multiplied on the right by an integrable weight in a
-(possibly noncommutative) normed `𝕜`-algebra preserves the parameter ball. -/
+/-- Integrating a $`C(X, A)` power series multiplied on the right by an integrable weight in a
+(possibly noncommutative) normed {lean}`𝕜`-algebra preserves the parameter ball. -/
 theorem HasFPowerSeriesOnBall.integral_mul_of_integrable_right
     {f : W → C(X, A)} {p : FormalMultilinearSeries 𝕜 W C(X, A)} {a : W} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p a r) {g : X → A} (hg : Integrable g μ) :
@@ -143,8 +148,8 @@ theorem HasFPowerSeriesOnBall.integral_mul_of_integrable_right
       a r :=
   hf.integral_bilin (ContinuousLinearMap.mul 𝕜 A) hg
 
-/-- Integrating a `C(X, A)` power series multiplied on the left by an integrable weight in a
-(possibly noncommutative) normed `𝕜`-algebra preserves the parameter ball. -/
+/-- Integrating a $`C(X, A)` power series multiplied on the left by an integrable weight in a
+(possibly noncommutative) normed {lean}`𝕜`-algebra preserves the parameter ball. -/
 theorem HasFPowerSeriesOnBall.integral_mul_of_integrable_left
     {f : W → C(X, A)} {p : FormalMultilinearSeries 𝕜 W C(X, A)} {a : W} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p a r) {g : X → A} (hg : Integrable g μ) :

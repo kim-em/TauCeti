@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Analytic.ConstantOrder.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global division by a distinguished coordinate
@@ -30,10 +33,10 @@ open Filter Function Set Topology
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- Local step of `AnalyticOnNhd.exists_eq_pow_smul_of_analyticOrderAt`: near each point of the
-hyperplane `y = c` over `U`, the function `G` is `(y - c)^m` times an analytic function `u` that is
-nonzero on the hyperplane, and the glued quotient `v` (the punctured slice limit on the hyperplane,
-`q` elsewhere) agrees with `u`. -/
+/-- Local step of {forward}`AnalyticOnNhd.exists_eq_pow_smul_of_analyticOrderAt`: near each point of
+the hyperplane $`y = c` over {lean}`U`, the function {lean}`G` is $`(y - c)^m` times an analytic
+function $`u` that is nonzero on the hyperplane, and the glued quotient {lean}`v` (the punctured
+slice limit on the hyperplane, {lean}`q` elsewhere) agrees with $`u`. -/
 private theorem exists_local_quotient {G : E × 𝕜 → F} {U : Set E} {s : Set 𝕜} {c : 𝕜} {m : ℕ}
     (hG : AnalyticOnNhd 𝕜 G (U ×ˢ s)) (hU : IsOpen U) (hc : c ∈ s)
     (hm : ∀ x ∈ U, analyticOrderAt (fun y ↦ G (x, y)) c = m)
@@ -68,8 +71,8 @@ private theorem exists_local_quotient {G : E × 𝕜 → F} {U : Set E} {s : Set
   · rw [hvq hyc]
     simp [hq, hp, smul_smul, pow_ne_zero m (sub_ne_zero.mpr hyc)]
 
-/-- An analytic function with constant finite slice order along `y = c` on a product domain
-open in its parameter coordinate admits division by `(y - c)^m` on the whole domain. The analytic
+/-- An analytic function with constant finite slice order along $`y = c` on a product domain
+open in its parameter coordinate admits division by $`(y - c)^m` on the whole domain. The analytic
 quotient is nonzero on the hyperplane; it can still vanish elsewhere if the original function
 does. -/
 theorem AnalyticOnNhd.exists_eq_pow_smul_of_analyticOrderAt

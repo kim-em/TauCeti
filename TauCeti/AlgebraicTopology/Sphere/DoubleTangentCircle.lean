@@ -12,69 +12,80 @@ public import TauCeti.AlgebraicTopology.Sphere.TwoFieldFamily
 import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.LoopSpace
 import TauCeti.Data.Fin.Basic
 import TauCeti.Topology.MappingSpace.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double loops of a sphere swept by tangent circles
 
-Let `u` be a unit vector of a real inner product space `E` of dimension `n + 1`, with unit sphere
-`Sⁿ`, and let `v` be a unit vector of the hyperplane `u⊥`. For a point `p` of the unit sphere
-`S_{u⊥}` of `u⊥` orthogonal to `v`, the points of `S_{u⊥}` orthogonal to `v` form the equator
-`Σ = E_{u⊥,p,v}` through `p`, a sphere of dimension `n - 2`. Barraud–Damian–Humilière–Oancea
-(Example 6.20) attach to each `q ∈ Σ` a double loop `σ(q)` of `Sⁿ` at `p`, through the composite
+Let $`u` be a unit vector of a real inner product space $`E` of dimension $`n + 1`, with unit sphere
+$`S^n`, and let $`v` be a unit vector of the hyperplane $`u\bot`. For a point $`p` of the unit
+sphere $`S_{u\bot}` of $`u\bot` orthogonal to $`v`, the points of $`S_{u\bot}` orthogonal to $`v`
+form the equator $`\Sigma = E_{u\bot,p,v}` through $`p`, a sphere of dimension $`n - 2`.
+Barraud–Damian–Humilière–Oancea (Example 6.20) attach to each $`q \in \Sigma` a double loop
+$`\sigma(q)` of $`S^n` at $`p`, through the composite
 
-`Σ = E_{u⊥,p,v} → Ω_p S_{u⊥} → Ω_p Ω_p Sⁿ`
+$`\Sigma = E_{u\bot,p,v} \to \Omega_p S_{u\bot} \to \Omega_p \Omega_p S^n`
 
-of the map `φ_{u⊥,v}`, which sends `q` to the circle of `S_{u⊥}` through `p` tangent to `v` and
-through `q`, and the loop map of `φ_{E,u}`, which sends a point `w` of the equator `S_{u⊥}` of
-`Sⁿ` to the circle of `Sⁿ` through `p` tangent to `u` and through `w`
-(`TauCeti.tangentCircleLoop`, `TauCeti.tangentCircleDoubleLoop`). Explicitly,
+of the map $`\varphi_{u\bot,v}`, which sends $`q` to the circle of $`S_{u\bot}` through $`p` tangent
+to $`v` and through $`q`, and the loop map of $`\varphi_{E,u}`, which sends a point $`w` of the
+equator $`S_{u\bot}` of $`S^n` to the circle of $`S^n` through $`p` tangent to $`u` and through $`w`
+({name}`TauCeti.tangentCircleLoop`, {forward}`TauCeti.tangentCircleDoubleLoop`). Explicitly,
 
-`σ(q)(s)(t) = tangentCircle p u (tangentCircle p v q (2πs)) (2πt)`.
+$`\sigma(q)(s)(t) = \operatorname{tangentCircle}(p, u, \operatorname{tangentCircle}(p, v, q, 2\pi s), 2\pi t)`.
 
-The paper applies this construction at every point `p` of a sphere `S^{4k-1}`, with `u` and `v`
+The paper applies this construction at every point $`p` of a sphere $`S^{4k-1}`, with $`u` and $`v`
 two pointwise orthonormal tangent vector fields (two of the quaternionic fields
-`TauCeti.quaternionFrame`, say), to obtain a family of two-spheres in `Sⁿ` fibred over `Sⁿ`, a
-map from its total space to `Map(S², Sⁿ)` (`TauCeti.twoFieldSphereFamily`); this file treats the
-fibre over one point.
+{name (scope := "TauCeti.Geometry.Sphere.Quaternion")}`TauCeti.quaternionFrame`, say), to obtain a
+family of two-spheres in $`S^n` fibred over $`S^n`, a map from its total space to
+$`\operatorname{Map}(S^2, S^n)` ({name}`TauCeti.twoFieldSphereFamily`); this file treats the fibre
+over one point.
 
-The main result is Proposition 6.21 of the same paper, for `n ≥ 3`: the map `σ : Σ → Ω²Sⁿ`
-induces an isomorphism `σ_* : H_{n-2}(Σ; ℤ) ≅ H_{n-2}(Ω²Sⁿ; ℤ)`
-(`TauCeti.isIso_singularHomologyFunctor_map_tangentCircleDoubleLoop`). Both groups are infinite
-cyclic, so `σ_*` sends the fundamental class of `Σ` to a generator of `H_{n-2}(Ω²Sⁿ; ℤ)`.
+The main result is Proposition 6.21 of the same paper, for $`n \ge 3`: the map
+$`\sigma : \Sigma \to \Omega^2S^n` induces an isomorphism
+$`\sigma_* : H_{n-2}(\Sigma; \mathbb{Z}) \cong H_{n-2}(\Omega^2S^n; \mathbb{Z})`
+({forward}`TauCeti.isIso_singularHomologyFunctor_map_tangentCircleDoubleLoop`). Both groups are
+infinite cyclic, so $`\sigma_*` sends the fundamental class of $`\Sigma` to a generator of
+$`H_{n-2}(\Omega^2S^n; \mathbb{Z})`.
 
-The same holds for the fibres of the fibred family. Over a point `x` of `Sⁿ`, the fibre `Σₓ` is the
-equator through `x` orthogonal to `v x` in the unit sphere of `(u x)⊥`, and on the square the
-restriction `Σₓ → Map_*(S², Sⁿ)` of the family is the family of double loops above for the unit
-vectors `u x` and `v x`, read in `Map_*(S², Sⁿ) ≃ₜ Ω²Sⁿ` with the first cube coordinate as the
-outer loop parameter. So it also induces an isomorphism on `H_{n-2}(-; ℤ)`
-(`TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`): the fibre class of the
-family generates `H_{n-2}(Map_*(S², Sⁿ); ℤ) ≅ ℤ` over every point. At a single point `x₀`, any two
-orthonormal vectors orthogonal to `x₀` give such an equator through `x₀`, so
-`H_{n-2}(Map_*(S², Sⁿ); ℤ)` is infinite cyclic at every base point
-(`TauCeti.nonempty_iso_singularHomology_basedMap_sphere`).
+The same holds for the fibres of the fibred family. Over a point $`x` of $`S^n`, the fibre
+$`\Sigma_x` is the equator through $`x` orthogonal to $`v(x)` in the unit sphere of $`(u x)\bot`,
+and on the square the restriction $`\Sigma_x \to \operatorname{Map}_*(S^2, S^n)` of the family is
+the family of double loops above for the unit vectors $`u(x)` and $`v(x)`, read in the homeomorphism
+$`\operatorname{Map}_*(S^2, S^n) \simeq_{t} \Omega^2S^n` with the first cube coordinate as the outer
+loop parameter. So it also induces an isomorphism on $`H_{n-2}(-; \mathbb{Z})`
+({forward}`TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`): the fibre class of
+the family generates $`H_{n-2}(\operatorname{Map}_*(S^2, S^n); \mathbb{Z}) \cong \mathbb{Z}` over
+every point. At a single point $`x_0`, any two orthonormal vectors orthogonal to $`x_0` give such an
+equator through $`x_0`, so $`H_{n-2}(\operatorname{Map}_*(S^2, S^n); \mathbb{Z})` is infinite cyclic
+at every base point ({forward}`TauCeti.nonempty_iso_singularHomology_basedMap_sphere`).
 
-The proof reads through `σ` a generalized loop `c` of `Σ` that is a homeomorphism off the boundary
-of its cube. Under the loop-space shifts `π_{n-2}(Ω²Sⁿ) ≅ π_{n-1}(ΩSⁿ) ≅ πₙ(Sⁿ)`
-(`HomotopyGroup.pathLoopSpaceMulEquiv_mk_eq_genLoopLoopHomeomorph`) the class of `σ ∘ c` becomes the
-class of the cube `(y, s, t) ↦ σ(c y)(s)(t)`, which is, up to the order of the cube coordinates,
-the family of circles through the circles through the points of `c` (`TauCeti.tangentCircleGenLoop`,
-applied twice). That cube is again a homeomorphism off the boundary, so its class generates
-`πₙ(Sⁿ)`. Both loop-space shifts preserve generating Hurewicz classes
-(`HomotopyGroup.isIso_hurewicz_genLoopLoopHomeomorph_iff`, from the Hurewicz theorem for `Sⁿ` and
-the Hurewicz criterion for the loop spaces `ΩSⁿ` and `Ω²Sⁿ`, which in degree one, for `n = 3`, uses
-that the fundamental group of a loop space is commutative), so the Hurewicz class of `σ ∘ c`
-generates `H_{n-2}(Ω²Sⁿ; ℤ)`, while that of `c` generates `H_{n-2}(Σ; ℤ)`.
+The proof reads through $`\sigma` a generalized loop $`c` of $`\Sigma` that is a homeomorphism off
+the boundary of its cube. Under the loop-space shifts
+$`\pi_{n-2}(\Omega^2S^n) \cong \pi_{n-1}(\Omega S^n) \cong \pi_n(S^n)`
+({name}`HomotopyGroup.pathLoopSpaceMulEquiv_mk_eq_genLoopLoopHomeomorph`) the class of
+$`\sigma \circ c` becomes the class of the cube $`(y, s, t) \mapsto \sigma(c y)(s)(t)`, which is, up
+to the order of the cube coordinates, the family of circles through the circles through the points
+of $`c` ({name}`TauCeti.tangentCircleGenLoop`, applied twice). That cube is again a homeomorphism
+off the boundary, so its class generates $`\pi_n(S^n)`. Both loop-space shifts preserve generating
+Hurewicz classes ({name}`HomotopyGroup.isIso_hurewicz_genLoopLoopHomeomorph_iff`, from the Hurewicz
+theorem for $`S^n` and the Hurewicz criterion for the loop spaces $`\Omega S^n` and $`\Omega^2S^n`,
+which in degree one, for $`n = 3`, uses that the fundamental group of a loop space is commutative),
+so the Hurewicz class of $`\sigma \circ c` generates $`H_{n-2}(\Omega^2S^n; \mathbb{Z})`, while that
+of $`c` generates $`H_{n-2}(\Sigma; \mathbb{Z})`.
 
 ## Main declarations
 
-* `TauCeti.tangentCircleDoubleLoop hu hv p`: the family `σ : Σ → Ω_p Ω_p Sⁿ` of Example 6.20.
-* `TauCeti.isIso_singularHomologyFunctor_map_tangentCircleDoubleLoop`: `σ_*` is an isomorphism
-  `H_{n-2}(Σ; ℤ) ≅ H_{n-2}(Ω²Sⁿ; ℤ)`.
-* `TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`: over every point `x`, the
-  restriction `Σₓ → Map_*(S², Sⁿ)` of the family of two-spheres of two orthonormal tangent fields
-  is an isomorphism on `H_{n-2}(-; ℤ)`.
-* `TauCeti.nonempty_iso_singularHomology_basedMap_sphere`: `H_{n-2}(Map_*(S², Sⁿ); ℤ) ≅ ℤ` at
-  every base point.
+* {forward}`TauCeti.tangentCircleDoubleLoop`, applied to the unit-norm hypotheses for $`u`, $`v`
+  and a base point $`p`: the family $`\sigma : \Sigma \to \Omega_p \Omega_p S^n` of Example 6.20.
+* {forward}`TauCeti.isIso_singularHomologyFunctor_map_tangentCircleDoubleLoop`: $`\sigma_*` is an
+  isomorphism $`H_{n-2}(\Sigma; \mathbb{Z}) \cong H_{n-2}(\Omega^2S^n; \mathbb{Z})`.
+* {forward}`TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`: over every point
+  $`x`, the restriction $`\Sigma_x \to \operatorname{Map}_*(S^2, S^n)` of the family of two-spheres
+  of two orthonormal tangent fields is an isomorphism on $`H_{n-2}(-; \mathbb{Z})`.
+* {forward}`TauCeti.nonempty_iso_singularHomology_basedMap_sphere`:
+  $`H_{n-2}(\operatorname{Map}_*(S^2, S^n); \mathbb{Z}) \cong \mathbb{Z}` at every base point.
 
 ## References
 
@@ -94,17 +105,19 @@ namespace TauCeti
 
 section DoubleLoop
 
-/-! ### The double loops `σ` -/
+/-! ### The double loops $`\sigma` -/
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u : E} {v : (ℝ ∙ u)ᗮ}
 
-/-- **The double loops of Barraud–Damian–Humilière–Oancea, Example 6.20.** For unit vectors `u` of
-`E` and `v` of `u⊥`, and a point `p₀` of the equator `Σ` of the unit sphere of `u⊥` orthogonal to
-`v`, the map `σ : Σ → Ω_p Ω_p Sⁿ` composing `φ_{u⊥,v} : Σ → Ω_p S_{u⊥}` with the loop map of
-`φ_{E,u} : S_{u⊥} → Ω_p Sⁿ`, where `S_{u⊥}` is the equator of `Sⁿ` orthogonal to `u`:
-`σ(q)(s)(t) = tangentCircle p₀ u (tangentCircle p₀ v q (2πs)) (2πt)`
-(`TauCeti.coe_tangentCircleDoubleLoop_apply`). Since `φ_{E,u}` sends `p₀` to the constant loop,
-`σ(q)` is a double loop based at the constant loop. -/
+/-- *The double loops of Barraud–Damian–Humilière–Oancea, Example 6.20.* For unit vectors {lean}`u`
+of {lean}`E` and {lean}`v` of $`u\bot`, and a point {lean}`p₀` of the equator $`\Sigma` of the unit
+sphere of $`u\bot` orthogonal to {lean}`v`, the map $`\sigma : \Sigma \to \Omega_p \Omega_p S^n`
+composing $`\varphi_{u\bot,v} : \Sigma \to \Omega_p S_{u\bot}` with the loop map of
+$`\varphi_{E,u} : S_{u\bot} \to \Omega_p S^n`, where $`S_{u\bot}` is the equator of $`S^n`
+orthogonal to {lean}`u`:
+$`\sigma(q)(s)(t) = \operatorname{tangentCircle}(p_0, u, \operatorname{tangentCircle}(p_0, v, q, 2\pi s), 2\pi t)`
+({forward}`TauCeti.coe_tangentCircleDoubleLoop_apply`). Since $`\varphi_{E,u}` sends {lean}`p₀` to
+the constant loop, $`\sigma(q)` is a double loop based at the constant loop. -/
 def tangentCircleDoubleLoop (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (p₀ : sphereEquator v) :
     C(sphereEquator v, Ω (Ω (sphere (0 : E) 1)
       (orthogonalSphereToEquator u (p₀ : sphere (0 : (ℝ ∙ u)ᗮ) 1) : sphere (0 : E) 1))
@@ -120,8 +133,9 @@ def tangentCircleDoubleLoop (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (p₀ : sphere
         (Path.continuous_uncurry_iff.2 (tangentCircleLoop hv p₀).continuous))
     exact Path.continuous_uncurry_iff.1 (h.congr fun _ => rfl)
 
-/-- The loop `σ(q)(s)` is the circle of `Sⁿ` through `p₀` tangent to `u` and through the point at
-time `s` of the circle of the unit sphere of `u⊥` through `p₀` tangent to `v` and through `q`. -/
+/-- The loop $`\sigma(q)(s)` is the circle of $`S^n` through {lean}`p₀` tangent to {lean}`u` and
+through the point at time {lean}`s` of the circle of the unit sphere of $`u\bot` through {lean}`p₀`
+tangent to {lean}`v` and through {lean}`q`. -/
 theorem tangentCircleDoubleLoop_apply (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (p₀ q : sphereEquator v)
     (s : I) :
     tangentCircleDoubleLoop hu hv p₀ q s = tangentCircleLoop hu (orthogonalSphereToEquator u p₀)
@@ -146,10 +160,10 @@ theorem tangentCircleDoubleLoop_self (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (p₀
 
 /-! ### The class of the double loops -/
 
-/-- Under the two loop-space shifts, a generalized loop `c` of `Σ` read through the double loops
-`σ` becomes the circles through the circles through the points of `c`, with the cube coordinates
-reordered by `GenLoop.congr` along the permutation of `Fin (k + 3)` sending `0`, `1` and `j + 2`
-to `k + 2`, `k + 1` and `j`. -/
+/-- Under the two loop-space shifts, a generalized loop {lean}`c` of $`\Sigma` read through the
+double loops $`\sigma` becomes the circles through the circles through the points of {lean}`c`, with
+the cube coordinates reordered by {name}`GenLoop.congr` along the permutation of {lean}`Fin (k + 3)`
+sending $`0`, $`1` and $`j + 2` to $`k + 2`, $`k + 1` and $`j`. -/
 private theorem genLoopLoopHomeomorph_map_tangentCircleDoubleLoop (hu : ‖u‖ = 1)
     (hv : ‖v‖ = 1) {p₀ : sphereEquator v} {k : ℕ} (c : Ω^ (Fin (k + 1)) (sphereEquator v) p₀) :
     GenLoop.genLoopLoopHomeomorph _ (k + 2) (GenLoop.genLoopLoopHomeomorph _ (k + 1)
@@ -171,10 +185,10 @@ private theorem genLoopLoopHomeomorph_map_tangentCircleDoubleLoop (hu : ‖u‖ 
     tangentCircleGenLoop_apply, GenLoop.map_apply, tangentCircleGenLoop_apply]
   simp only [Fin.tail_def, he₀, he₁, he₂]
 
-/-- If a generalized loop `c` of `Σ` covers `Σ` off its base point and identifies only points of
-the boundary of its cube, then so does the cube of `Sⁿ` that the two loop-space shifts attach to
-`c` read through the double loops `σ`: it is the circles through the circles through the points of
-`c`, up to the order of the coordinates. -/
+/-- If a generalized loop {lean}`c` of $`\Sigma` covers $`\Sigma` off its base point and identifies
+only points of the boundary of its cube, then so does the cube of $`S^n` that the two loop-space
+shifts attach to {lean}`c` read through the double loops $`\sigma`: it is the circles through the
+circles through the points of {lean}`c`, up to the order of the coordinates. -/
 private theorem bijective_toSphere_genLoopLoopHomeomorph_map_tangentCircleDoubleLoop
     (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) {p₀ : sphereEquator v} {k : ℕ}
     (c : Ω^ (Fin (k + 1)) (sphereEquator v) p₀)
@@ -214,13 +228,14 @@ private theorem bijective_toSphere_genLoopLoopHomeomorph_map_tangentCircleDouble
     refine ⟨fun i ↦ y (e.symm i), ?_⟩
     simp only [GenLoop.congr_apply, Equiv.symm_apply_apply, c₂, c₁]
 
-/-- **The double loops generate the homology of the double loop space** (Proposition 6.21 of
-Barraud–Damian–Humilière–Oancea). For a unit vector `u` of a real inner product space `E` of
-dimension `n + 1 ≥ 4`, a unit vector `v` of `u⊥` and a point `p₀` of the equator `Σ` of the unit
-sphere of `u⊥` orthogonal to `v`, the family of double loops `σ : Σ → Ω²Sⁿ` of Example 6.20
-induces an isomorphism `σ_* : H_{n-2}(Σ; ℤ) ≅ H_{n-2}(Ω²Sⁿ; ℤ)`. As `Σ` is a sphere of dimension
-`n - 2`, this says that `σ_*` sends the fundamental class of `Σ` to a generator of
-`H_{n-2}(Ω²Sⁿ; ℤ) ≅ ℤ`. -/
+/-- *The double loops generate the homology of the double loop space* (Proposition 6.21 of
+Barraud–Damian–Humilière–Oancea). For a unit vector {lean}`u` of a real inner product space
+{lean}`E` of dimension $`n + 1 \ge 4`, a unit vector {lean}`v` of $`u\bot` and a point {lean}`p₀` of
+the equator $`\Sigma` of the unit sphere of $`u\bot` orthogonal to {lean}`v`, the family of double
+loops $`\sigma : \Sigma \to \Omega^2S^n` of Example 6.20 induces an isomorphism
+$`\sigma_* : H_{n-2}(\Sigma; \mathbb{Z}) \cong H_{n-2}(\Omega^2S^n; \mathbb{Z})`. As $`\Sigma` is a
+sphere of dimension $`n - 2`, this says that $`\sigma_*` sends the fundamental class of $`\Sigma` to
+a generator of $`H_{n-2}(\Omega^2S^n; \mathbb{Z}) \cong \mathbb{Z}`. -/
 theorem isIso_singularHomologyFunctor_map_tangentCircleDoubleLoop {m : ℕ}
     (hE : Module.finrank ℝ E = m + 4) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (p₀ : sphereEquator v) :
     IsIso (((singularHomologyFunctor (ModuleCat.{0} ℤ) (m + 1)).obj (ModuleCat.of ℤ ℤ)).map
@@ -253,10 +268,13 @@ theorem isIso_singularHomologyFunctor_map_tangentCircleDoubleLoop {m : ℕ}
   rw [GenLoop.hurewicz_map] at hγ
   exact IsIso.of_isIso_comp_left (GenLoop.hurewicz R c) _
 
-/-- For `a = x`, the double loops of `Sⁿ` at `a` are the based maps `(S², north) → (Sⁿ, x)`,
-through `Map_*(S², Sⁿ) ≃ₜ Ω²Sⁿ`. `Ω^[2] X` is `Ω (Ω X)` by definition (`iteratedLoopSpace`
-unfolds via `loopSpace^[2]`), so the inverse of `Map_*(S², Sⁿ) ≃ₜ Ω^[2] Sⁿ` is a homeomorphism out
-of the nested loop space up to this unfolding. -/
+/-- For $`a = x`, the double loops of $`S^n` at {lean}`a` are the based maps
+$`(S^2, \mathrm{north}) \to (S^n, x)`, through the homeomorphism
+$`\operatorname{Map}_*(S^2, S^n) \simeq_{t} \Omega^2S^n`. $`\Omega^{[2]} X` is $`\Omega(\Omega X)`
+by definition ({name (full := TauCeti.BasedTopologicalSpace.iteratedLoopSpace)}`iteratedLoopSpace`
+unfolds via {name (full := TauCeti.BasedTopologicalSpace.loopSpace)}`loopSpace` iterated twice), so
+the inverse of the homeomorphism $`\operatorname{Map}_*(S^2, S^n) \simeq_{t} \Omega^{[2]} S^n` is a
+homeomorphism out of the nested loop space up to this unfolding. -/
 private def doubleLoopBasedMapHomeomorph {a x : sphere (0 : E) 1} (ha : a = x) :
     Ω (Ω (sphere (0 : E) 1) a) (Path.refl a) ≃ₜ
       BasedMap Sphere2 (sphere (0 : E) 1) Sphere2.north x :=
@@ -274,9 +292,9 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u v : sphe
   (h : ∀ x : sphere (0 : E) 1, Orthonormal ℝ ![(x : E), u x, v x])
   (hu : Continuous u) (hv : Continuous v)
 
-/-- On the square, the based two-sphere over `x` of the point `(x, q)` of the fibre is the double
-loop `σ(q)` of `TauCeti.tangentCircleDoubleLoop` for the unit vectors `u x` and `v x`, read with
-the first cube coordinate as the loop parameter of the loop of loops. -/
+/-- On the square, the based two-sphere over {lean}`x` of the point $`(x, q)` of the fibre is the
+double loop $`\sigma(q)` of {name}`TauCeti.tangentCircleDoubleLoop` for the unit vectors {lean}`u x`
+and {lean}`v x`, read with the first cube coordinate as the loop parameter of the loop of loops. -/
 private theorem twoFieldSphereFamilyFiber_sphereCollapse (x : sphere (0 : E) 1)
     (huv : ⟪v x, u x⟫ = 0) (hux : ‖u x‖ = 1)
     (hvx : ‖(⟨v x, Submodule.mem_orthogonal_singleton_iff_inner_left.2 huv⟩ : (ℝ ∙ u x)ᗮ)‖ = 1)
@@ -291,14 +309,16 @@ private theorem twoFieldSphereFamilyFiber_sphereCollapse (x : sphere (0 : E) 1)
     coe_tangentCircleDoubleLoop_apply, Submodule.coe_tangentCircle]
   simp [hp₀]
 
-/-- **The two-spheres over a point generate the homology of the double loop space**
-(Proposition 6.21 of Barraud–Damian–Humilière–Oancea, for the fibred family of Example 6.20). Let
-`u`, `v` be continuous tangent vector fields on the unit sphere `Sⁿ` of a real inner product space
-of dimension `n + 1 ≥ 5`, orthonormal at every point. Over every point `x`, the family of
-two-spheres `σ` restricts to the fibre `Σₓ ≅ Sⁿ⁻²` as a map `Σₓ → Map_*(S², Sⁿ)` into the based
-mapping space, which is the double loop space of `Sⁿ`. This map induces an isomorphism
-`H_{n-2}(Σₓ; ℤ) ≅ H_{n-2}(Map_*(S², Sⁿ); ℤ)`, so it sends the fundamental class of `Σₓ` to a
-generator of `H_{n-2}(Ω²Sⁿ; ℤ) ≅ ℤ`. -/
+/-- *The two-spheres over a point generate the homology of the double loop space* (Proposition 6.21
+of Barraud–Damian–Humilière–Oancea, for the fibred family of Example 6.20). Let {lean}`u`, {lean}`v`
+be continuous tangent vector fields on the unit sphere $`S^n` of a real inner product space of
+dimension $`n + 1 \ge 5`, orthonormal at every point. Over every point {lean}`x`, the family of
+two-spheres $`\sigma` restricts to the fibre $`\Sigma_x \cong S^{n-2}` as a map
+$`\Sigma_x \to \operatorname{Map}_*(S^2, S^n)` into the based mapping space, which is the double
+loop space of $`S^n`. This map induces an isomorphism
+$`H_{n-2}(\Sigma_x; \mathbb{Z}) \cong H_{n-2}(\operatorname{Map}_*(S^2, S^n); \mathbb{Z})`, so it
+sends the fundamental class of $`\Sigma_x` to a generator of
+$`H_{n-2}(\Omega^2S^n; \mathbb{Z}) \cong \mathbb{Z}`. -/
 theorem isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber {m : ℕ}
     (hE : Module.finrank ℝ E = m + 5) (x : sphere (0 : E) 1) :
     IsIso (((singularHomologyFunctor (ModuleCat.{0} ℤ) (m + 2)).obj (ModuleCat.of ℤ ℤ)).map
@@ -351,16 +371,18 @@ theorem isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber {m : ℕ}
 
 end TwoFieldFamily
 
-/-! ### The homology of the based mapping space `Map_*(S², Sⁿ)` in degree `n - 2` -/
+/-! ### The homology of the based mapping space $`\operatorname{Map}_*(S^2, S^n)` in degree $`n - 2`
+-/
 
 section BasedMap
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The homology of `Map_*(S², Sⁿ)` in degree `n - 2` is infinite cyclic** (a consequence of
-Proposition 6.21 of Barraud–Damian–Humilière–Oancea). For the unit sphere `Sⁿ` of a real inner
-product space of dimension `n + 1 ≥ 4` and every point `x₀` of it, the integral homology
-`Hₙ₋₂(Map_*(S², Sⁿ); ℤ)` of the maps `(S², north) → (Sⁿ, x₀)` is isomorphic to `ℤ`. -/
+/-- *The homology of $`\operatorname{Map}_*(S^2, S^n)` in degree $`n - 2` is infinite cyclic* (a
+consequence of Proposition 6.21 of Barraud–Damian–Humilière–Oancea). For the unit sphere $`S^n` of a
+real inner product space of dimension $`n + 1 \ge 4` and every point {lean}`x₀` of it, the integral
+homology $`H_{n-2}(\operatorname{Map}_*(S^2, S^n); \mathbb{Z})` of the maps
+$`(S^2, \mathrm{north}) \to (S^n, x_0)` is isomorphic to $`\mathbb{Z}`. -/
 theorem nonempty_iso_singularHomology_basedMap_sphere {m : ℕ} (hE : Module.finrank ℝ E = m + 4)
     (x₀ : sphere (0 : E) 1) :
     Nonempty (ModuleCat.of ℤ (ULift.{0} ℤ) ≅

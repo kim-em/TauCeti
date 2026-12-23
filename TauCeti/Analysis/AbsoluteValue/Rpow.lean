@@ -12,46 +12,55 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Analysis.MeanInequalitiesPow
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers of an absolute value
 
-For a real absolute value `v` and `t > 0`, the function `x ↦ v x ^ t` is multiplicative, and it is
-an absolute value equivalent to `v` as soon as it satisfies the triangle inequality
-(`AbsoluteValue.rpow`). It need not when `t > 1`: `|·| ^ 2` on `ℚ` does not. It does when it
-is bounded by the real absolute value on the natural numbers, that is, when `v n ^ t ≤ n` for every
-`n : ℕ` (`AbsoluteValue.rpow_add_le_of_forall_natCast`). The proof applies `v` to the binomial
-expansion of `(x + y) ^ n`, which gives `v (x + y) ^ n ≤ (n + 1) * M ^ n` for every `n`, where
-`M ^ t = v x ^ t + v y ^ t`, and takes `n`-th roots.
+For a real absolute value $`v` and $`t > 0`, the function $`x \mapsto v x^t` is multiplicative, and
+it is an absolute value equivalent to $`v` as soon as it satisfies the triangle inequality
+({forward}`AbsoluteValue.rpow`). It need not when $`t > 1`: $`|\cdot|^2` on $`\mathbb{Q}` does not.
+It does when it is bounded by the real absolute value on the natural numbers, that is, when
+$`v n^t \le n` for every $`n : \mathbb{N}` ({forward}`AbsoluteValue.rpow_add_le_of_forall_natCast`).
+The proof applies $`v` to the binomial expansion of $`(x + y)^n`, which gives
+$`v(x + y)^n \le (n + 1) M^n` for every $`n`, where $`M^t = v x^t + v y^t`, and takes $`n`-th
+roots.
 
 This is what lets an absolute value of a field of characteristic zero be raised to the power that
-makes it restrict to the real or a `p`-adic absolute value on `ℚ`
-(`AbsoluteValue.Place.exists_isEquiv_of_isNontrivial_under`).
+makes it restrict to the real or a $`p`-adic absolute value on $`\mathbb{Q}`
+({name (scope := "TauCeti.Analysis.AbsoluteValue.Place")}`AbsoluteValue.Place.exists_isEquiv_of_isNontrivial_under`).
 
 ## Main definitions
 
-* `AbsoluteValue.rpow`: the absolute value `x ↦ v x ^ t`, for `t > 0`, given its triangle
-  inequality. The power of a nonarchimedean absolute value, `AbsoluteValue.nonarchRpow`, is a
+* {forward}`AbsoluteValue.rpow`: the absolute value $`x \mapsto v x^t`, for $`t > 0`, given its
+  triangle inequality. The power of a nonarchimedean absolute value,
+  {name (scope := "TauCeti.Analysis.AbsoluteValue.Nonarchimedean")}`AbsoluteValue.nonarchRpow`, is a
   special case.
 
 ## Main results
 
-* `AbsoluteValue.isEquiv_rpow`: `v` is equivalent to `AbsoluteValue.rpow`.
-* `AbsoluteValue.rpow_add_le_of_forall_natCast`: the triangle inequality for `x ↦ v x ^ t` when
-  `v n ^ t ≤ n` on `ℕ`.
-* `AbsoluteValue.rpow_add_le_of_le_one`: the triangle inequality for `x ↦ v x ^ t` when
-  `0 ≤ t ≤ 1`.
-* `AbsoluteValue.logb_two_apply_two_le_one`: `log₂ (v 2) ≤ 1` for every real absolute value `v`.
+* {forward}`AbsoluteValue.isEquiv_rpow`: $`v` is equivalent to {forward}`AbsoluteValue.rpow`.
+* {forward}`AbsoluteValue.rpow_add_le_of_forall_natCast`: the triangle inequality for
+  $`x \mapsto v x^t` when $`v n^t \le n` on $`\mathbb{N}`.
+* {forward}`AbsoluteValue.rpow_add_le_of_le_one`: the triangle inequality for $`x \mapsto v x^t`
+  when $`0 \le t \le 1`.
+* {forward}`AbsoluteValue.logb_two_apply_two_le_one`: $`\log_2 (v 2) \le 1` for every real absolute
+  value $`v`.
 
-The argument is the one of `normalization_triangle` in Jz Pan's lean-iwasawa
-(`acmepjz/lean-iwasawa` at `7666c16`, branch `autoformalize.v1`, file
-`Iwasawalib/NumberTheory/AbsoluteValue/Normalization.lean`, Apache 2.0).
+The argument is the one of the source's triangle-inequality lemma for the normalization in Jz Pan's
+lean-iwasawa ([acmepjz/lean-iwasawa](https://github.com/acmepjz/lean-iwasawa) at
+[7666c16](https://github.com/acmepjz/lean-iwasawa/commit/7666c16), branch
+[autoformalize.v1](https://github.com/acmepjz/lean-iwasawa/tree/autoformalize.v1), file
+[Iwasawalib/NumberTheory/AbsoluteValue/Normalization.lean](https://github.com/acmepjz/lean-iwasawa/blob/7666c16/Iwasawalib/NumberTheory/AbsoluteValue/Normalization.lean),
+Apache 2.0).
 
 ## References
 
-* E. Artin, *Algebraic Numbers and Algebraic Functions*, Gordon and Breach, 1967, Chapter 1,
+* E. Artin, _Algebraic Numbers and Algebraic Functions_, Gordon and Breach, 1967, Chapter 1,
   Theorem 3.
-* J. W. S. Cassels, *Local Fields*, Cambridge University Press, 1986, Chapter 2, Lemma 2.1.
+* J. W. S. Cassels, _Local Fields_, Cambridge University Press, 1986, Chapter 2, Lemma 2.1.
 -/
 
 public section
@@ -63,8 +72,8 @@ section Semiring
 variable {R : Type*} [Semiring R] (v : AbsoluteValue R ℝ) {t : ℝ} (ht : 0 < t)
   (hadd : ∀ x y, v (x + y) ^ t ≤ v x ^ t + v y ^ t)
 
-/-- The power `x ↦ v x ^ t` of a real absolute value `v`, as an absolute value, when `t > 0` and
-it satisfies the triangle inequality `hadd`. -/
+/-- The power $`x \mapsto v x^t` of a real absolute value {lean}`v`, as an absolute value, when
+$`t > 0` and it satisfies the triangle inequality {lean}`hadd`. -/
 noncomputable def rpow : AbsoluteValue R ℝ where
   toFun x := v x ^ t
   map_mul' x y := by simp [Real.mul_rpow (v.nonneg x) (v.nonneg y)]
@@ -76,20 +85,21 @@ noncomputable def rpow : AbsoluteValue R ℝ where
 theorem rpow_apply (x : R) : v.rpow ht hadd x = v x ^ t :=
   (rfl)
 
-/-- A real absolute value `v` is equivalent to its power `x ↦ v x ^ t`. -/
+/-- A real absolute value {lean}`v` is equivalent to its power $`x \mapsto v x^t`. -/
 theorem isEquiv_rpow : v.IsEquiv (v.rpow ht hadd) := fun x y ↦ by
   simp [Real.rpow_le_rpow_iff (v.nonneg x) (v.nonneg y) ht]
 
-/-- **The triangle inequality for a power at most one.** For `0 ≤ s ≤ 1`,
-`v (x + y) ^ s ≤ v x ^ s + v y ^ s`, so `x ↦ v x ^ s` is an absolute value for `0 < s ≤ 1`. -/
+/-- *The triangle inequality for a power at most one.* For $`0 \le s \le 1`,
+{lean}`v (x + y) ^ s ≤ v x ^ s + v y ^ s`, so $`x \mapsto v x^s` is an absolute value for
+$`0 < s \le 1`. -/
 theorem rpow_add_le_of_le_one {s : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (x y : R) :
     v (x + y) ^ s ≤ v x ^ s + v y ^ s :=
   (Real.rpow_le_rpow (v.nonneg _) (v.add_le x y) hs₀).trans <|
     Real.rpow_add_le_add_rpow (v.nonneg x) (v.nonneg y) hs₀ hs₁
 
 variable {v} in
-/-- The exponent `log₂ (v 2)` of an absolute value `v` is at most `1`, by the triangle inequality
-at `1 + 1`. -/
+/-- The exponent $`\log_2 (v 2)` of an absolute value {lean}`v` is at most $`1`, by the triangle
+inequality at $`1 + 1`. -/
 theorem logb_two_apply_two_le_one : Real.logb 2 (v 2) ≤ 1 := by
   rcases eq_or_ne (v 2) 0 with h | h
   · simp [h]
@@ -105,9 +115,9 @@ variable {R : Type*} [CommSemiring R] (v : AbsoluteValue R ℝ) {t : ℝ} (ht : 
   (h : ∀ n : ℕ, v n ^ t ≤ n)
 
 include ht h in
-/-- If `v n ^ t ≤ n` for every natural number `n`, then each term
-`v x ^ k * v y ^ (n - k) * v (C(n, k))` of the binomial bound for `v ((x + y) ^ n)` is at most
-`M ^ n`, where `M ^ t = v x ^ t + v y ^ t`. -/
+/-- If {lean}`v n ^ t ≤ n` for every natural number {lean}`n`, then each term
+$`v(x)^k \cdot v(y)^{n - k} \cdot v(C(n, k))` of the binomial bound for {lean}`v ((x + y) ^ n)` is
+at most $`M^n`, where $`M^t = v x^t + v y^t`. -/
 private theorem apply_choose_mul_le (x y : R) (n k : ℕ) (hk : k ≤ n) :
     v x ^ k * v y ^ (n - k) * v (n.choose k) ≤ ((v x ^ t + v y ^ t) ^ t⁻¹) ^ n := by
   have hS : 0 ≤ v x ^ t + v y ^ t := by positivity
@@ -125,8 +135,8 @@ private theorem apply_choose_mul_le (x y : R) (n k : ℕ) (hk : k ≤ n) :
   ring
 
 include ht h in
-/-- **The triangle inequality for a power of an absolute value.** If `v n ^ t ≤ n` for every
-natural number `n`, then `v (x + y) ^ t ≤ v x ^ t + v y ^ t`. -/
+/-- *The triangle inequality for a power of an absolute value.* If $`v n^t \le n` for every
+natural number $`n`, then {lean}`v (x + y) ^ t ≤ v x ^ t + v y ^ t`. -/
 theorem rpow_add_le_of_forall_natCast (x y : R) : v (x + y) ^ t ≤ v x ^ t + v y ^ t := by
   set M := (v x ^ t + v y ^ t) ^ t⁻¹
   have hS : 0 ≤ v x ^ t + v y ^ t := by positivity

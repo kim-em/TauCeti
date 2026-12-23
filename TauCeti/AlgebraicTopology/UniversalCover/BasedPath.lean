@@ -10,43 +10,48 @@ public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Order.Basic
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Based paths
 
-For a topological space `X` and a basepoint `x₀ : X`, this file introduces the space
-`BasedPath x₀` of continuous maps `γ : C(I, X)` with `γ 0 = x₀`, topologized as a subspace of
-`C(I, X)` with the compact-open topology. Its quotient by endpoint-preserving homotopy is the
-model `TauCeti.UniversalCover x₀` used to construct the universal cover. When `X` is locally
-path-connected and semilocally simply connected, that quotient is simply connected and its endpoint
-projection is a covering map whose range is the path component of `x₀`
-(`TauCeti/AlgebraicTopology/UniversalCover/Covering.lean`); it is then a universal cover of that
-path component, and of `X` when `X` is path-connected. This file is adapted from
-[#38292](https://github.com/leanprover-community/mathlib4/pull/38292) by Kim Morrison.
+For a topological space $`X` and a basepoint $`x_0 : X`, this file introduces the space
+$`\operatorname{BasedPath}(x_0)` of continuous maps $`\gamma : C(I, X)` with $`\gamma 0 = x_0`,
+topologized as a subspace of $`C(I, X)` with the compact-open topology. Its quotient by
+endpoint-preserving homotopy is the model $`\operatorname{UniversalCover}(x_0)` used to construct
+the universal cover. When $`X` is locally path-connected and semilocally simply connected, that
+quotient is simply connected and its endpoint projection is a covering map whose range is the path
+component of $`x_0` ({module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Covering`); it is
+then a universal cover of that path component, and of $`X` when $`X` is path-connected. This file is
+adapted from [#38292](https://github.com/leanprover-community/mathlib4/pull/38292) by Kim Morrison.
 
-The main results concern the path components of `endpoint ⁻¹' U`. For sufficiently small open
-sets `U`, their images in the universal cover are the sheets over `U`.
+The main results concern the path components of $`\operatorname{endpoint}^{-1}(U)`. For sufficiently
+small open sets $`U`, their images in the universal cover are the sheets over $`U`.
 
 ## Main definitions
 
-* `BasedPath x₀`: the space of based paths out of `x₀`.
-* `BasedPath.deformTerminal`: modify a based path near its endpoint by a short path, without
-  moving far in the compact-open topology.
-* `BasedPath.initialSegmentFamily`: the family `t ↦ γ|_[0, t]` of initial segments.
+* $`\operatorname{BasedPath}(x_0)`: the space of based paths out of $`x_0`.
+* {forward}`BasedPath.deformTerminal`: modify a based path near its endpoint by a short path,
+  without moving far in the compact-open topology.
+* {forward}`BasedPath.initialSegmentFamily`: the family $`t \mapsto \gamma|_{[0, t]}` of initial
+  segments.
 
 ## Main statements
 
-* `BasedPath.isOpenMap_endpoint`: the endpoint map `BasedPath x₀ → X` is open when `X` is
-  locally path-connected.
-* `BasedPath.joinedIn_preimage_of_append`: appending a path inside `U` stays in the same path
-  component of `endpoint ⁻¹' U`.
-* `BasedPath.isOpen_pathComponent_preimage`: in a semilocally simply connected, locally
-  path-connected space, path components of `endpoint ⁻¹' U` are open for open `U`.
-* `BasedPath.toPath_homotopic_of_joinedIn_pathHomotopyTrivial`: based paths with the same
-  endpoint in a common path component of `endpoint ⁻¹' U`, for `U` path-homotopy-trivial, are
-  homotopic.
-* `BasedPath.pathComponentIn_ofPath_eq_of_homotopic`: path components of `endpoint ⁻¹' U` are
-  invariant under endpoint-preserving homotopy.
+* {forward}`BasedPath.isOpenMap_endpoint`: the endpoint map $`\operatorname{BasedPath}(x_0) \to X`
+  is open when $`X` is locally path-connected.
+* {forward}`BasedPath.joinedIn_preimage_of_append`: appending a path inside $`U` stays in the same
+  path component of $`\operatorname{endpoint}^{-1}(U)`.
+* {forward}`BasedPath.isOpen_pathComponent_preimage`: in a semilocally simply connected, locally
+  path-connected space, path components of $`\operatorname{endpoint}^{-1}(U)` are open for open
+  $`U`.
+* {forward}`BasedPath.toPath_homotopic_of_joinedIn_pathHomotopyTrivial`: based paths with the same
+  endpoint in a common path component of $`\operatorname{endpoint}^{-1}(U)`, for $`U`
+  path-homotopy-trivial, are homotopic.
+* {forward}`BasedPath.pathComponentIn_ofPath_eq_of_homotopic`: path components of
+  $`\operatorname{endpoint}^{-1}(U)` are invariant under endpoint-preserving homotopy.
 -/
 
 open scoped unitInterval
@@ -54,7 +59,7 @@ open Set Topology TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The compact-open based-path space out of `x₀`. -/
+/-- The compact-open based-path space out of {lean}`x₀`. -/
 @[expose] public def BasedPath (x₀ : X) :=
   { γ : C(I, X) // γ 0 = x₀ }
 
@@ -69,7 +74,7 @@ public instance : FunLike (BasedPath x₀) I X where
   coe γ := γ.val
   coe_injective _ _ h := Subtype.ext (DFunLike.coe_injective h)
 
-/-- Evaluation `BasedPath x₀ × I → X` is jointly continuous. -/
+/-- Evaluation {lean}`BasedPath x₀ × I → X` is jointly continuous. -/
 public instance : ContinuousEval (BasedPath x₀) I X :=
   .of_continuous_forget continuous_subtypeVal
 
@@ -78,7 +83,7 @@ public instance : ContinuousEval (BasedPath x₀) I X :=
 
 @[simp] public theorem val_apply (γ : BasedPath x₀) (t : I) : γ.val t = γ t := rfl
 
-/-- A map into `BasedPath x₀` is continuous iff its uncurried form is. -/
+/-- A map into {lean}`BasedPath x₀` is continuous iff its uncurried form is. -/
 public theorem continuous_iff {Y : Type*} [TopologicalSpace Y] {f : Y → BasedPath x₀} :
     Continuous f ↔ Continuous fun p : Y × I ↦ f p.1 p.2 :=
   ⟨fun hf ↦ continuous_eval.comp (hf.prodMap continuous_id),
@@ -99,10 +104,12 @@ public theorem continuous_iff {Y : Type*} [TopologicalSpace Y] {f : Y → BasedP
   source' := γ.property
   target' := rfl
 
-/-- Definitional unfolding of `endpoint`. Not a global simp lemma: it overlaps with
-`endpoint_refl` (and other `endpoint_…` lemmas) on the simp normal form, so we instead include it
-explicitly at each site that wants to pass from the named `endpoint γ` to the evaluation
-`γ 1`. -/
+/-- Definitional unfolding of {name}`endpoint`. Not a global simp lemma: it overlaps with
+{forward}`endpoint_refl` (and the other simp lemmas {forward}`endpoint_ofPath`,
+{forward}`endpoint_append`, {forward}`endpoint_deformTerminal` and
+{forward}`endpoint_initialSegmentFamily`) on the simp normal form, so we instead include it
+explicitly at each site that wants to pass from the named {lean}`endpoint γ` to the evaluation
+{lean}`γ 1`. -/
 public theorem endpoint_def (γ : BasedPath x₀) : endpoint γ = γ 1 := rfl
 @[simp] public theorem toPath_apply (γ : BasedPath x₀) (t : I) : toPath γ t = γ t := rfl
 public theorem toPath_source (γ : BasedPath x₀) : toPath γ 0 = x₀ := γ.property
@@ -111,11 +118,12 @@ public theorem toPath_target (γ : BasedPath x₀) : toPath γ 1 = endpoint γ :
 @[ext] public theorem ext {γ γ' : BasedPath x₀} (h : ∀ t, γ t = γ' t) : γ = γ' :=
   DFunLike.ext γ γ' h
 
-/-- The canonical inclusion `Path x₀ y → BasedPath x₀`: package an ordinary path out of `x₀` as a
-based path, forgetting `y` at the type level. The endpoint is recovered as
-`endpoint (ofPath γ) = y` via `endpoint_ofPath`. The map `toPath` is a partial inverse:
-`ofPath γ.toPath = γ` (`ofPath_toPath_self`), and conversely `(ofPath γ).toPath` is `γ` with its
-right endpoint cast to `endpoint (ofPath γ)` (`toPath_ofPath`). -/
+/-- The canonical inclusion {lean}`Path x₀ y → BasedPath x₀`: package an ordinary path out of
+{lean}`x₀` as a based path, forgetting {lean}`y` at the type level. The endpoint is recovered as
+{lean}`endpoint (ofPath γ) = y` via {forward}`endpoint_ofPath`. The map {name}`toPath` is a partial
+inverse: {lean}`∀ γ : BasedPath x₀, ofPath γ.toPath = γ` ({forward}`ofPath_toPath_self`), and
+conversely {lean}`(ofPath γ).toPath` is {lean}`γ` with its right endpoint cast to
+{lean}`endpoint (ofPath γ)` ({forward}`toPath_ofPath`). -/
 @[expose] public def ofPath {y : X} (γ : Path x₀ y) : BasedPath x₀ :=
   ⟨γ.toContinuousMap, γ.source⟩
 
@@ -129,14 +137,15 @@ right endpoint cast to `endpoint (ofPath γ)` (`toPath_ofPath`). -/
 @[simp] public theorem endpoint_ofPath {y : X} (γ : Path x₀ y) : endpoint (ofPath γ) = y :=
   γ.target
 
-/-- The round-trip `ofPath ∘ toPath` is the identity on `BasedPath x₀`. -/
+/-- The round-trip $`\operatorname{ofPath} \circ \operatorname{toPath}` is the identity on
+{lean}`BasedPath x₀`. -/
 @[simp] public theorem ofPath_toPath_self (γ : BasedPath x₀) : ofPath γ.toPath = γ := rfl
 
-/-- `ofPath` is invariant under reindexing the right endpoint via `Path.cast`. -/
+/-- {name}`ofPath` is invariant under reindexing the right endpoint via {name}`Path.cast`. -/
 @[simp] public theorem ofPath_cast {y y' : X} (γ : Path x₀ y) (h : y' = y) :
     ofPath (γ.cast rfl h) = ofPath γ := rfl
 
-/-- The constant based path at `x₀`. -/
+/-- The constant based path at {lean}`x₀`. -/
 @[expose] public def refl (x₀ : X) : BasedPath x₀ :=
   ofPath (Path.refl x₀)
 
@@ -150,11 +159,12 @@ right endpoint cast to `endpoint (ofPath γ)` (`toPath_ofPath`). -/
 @[simp] public theorem ofPath_refl (x₀ : X) :
     ofPath (Path.refl x₀) = refl x₀ := rfl
 
-/-- Append a path `δ` at the endpoint of a based path `γ`, defined as
-`ofPath (γ.toPath.trans δ)`: the half `s ∈ [0, ½]` traverses `γ` at double speed and the half
-`s ∈ [½, 1]` traverses `δ` at double speed (`Path.trans_apply`). The new endpoint is the endpoint
-of `δ` (`endpoint_append`). This is the move used by `joinedIn_preimage_of_append` to slide a
-based path within a path component of `endpoint ⁻¹' U`. -/
+/-- Append a path {lean}`δ` at the endpoint of a based path {lean}`γ`, defined as
+{lean}`ofPath (γ.toPath.trans δ)`: the half $`s \in [0, \tfrac{1}{2}]` traverses {lean}`γ` at double
+speed and the half $`s \in [\tfrac{1}{2}, 1]` traverses {lean}`δ` at double speed
+({name}`Path.trans_apply`). The new endpoint is the endpoint of {lean}`δ`
+({forward}`endpoint_append`). This is the move used by {forward}`joinedIn_preimage_of_append` to
+slide a based path within a path component of $`\operatorname{endpoint}^{-1}(U)`. -/
 -- `append` is exposed so the exported endpoint and `toPath` normal-form lemmas can typecheck
 -- across the module boundary; their result types identify endpoints by unfolding this wrapper.
 @[expose] public noncomputable def append {y : X} (γ : BasedPath x₀)
@@ -180,10 +190,10 @@ section deformTerminal
 
 variable {v : X} (γ : BasedPath x₀) (δ : Path (endpoint γ) v) {a b : ℝ}
 
-/-- Replace the end of a based path `γ` by a path `δ` out of its endpoint: the result agrees with
-`γ` on `[0, a]`, traverses `γ|_[a, 1]` on `[a, b]`, and traverses `δ` on `[b, 1]`. When `a` is
-close to `1` and the range of `δ` lies in a small neighborhood of the endpoint, this stays in
-a prescribed compact-open neighborhood of `γ`. -/
+/-- Replace the end of a based path {lean}`γ` by a path {lean}`δ` out of its endpoint: the result
+agrees with {lean}`γ` on $`[0, a]`, traverses $`\gamma|_{[a, 1]}` on $`[a, b]`, and traverses
+{lean}`δ` on $`[b, 1]`. When {lean}`a` is close to $`1` and the range of {lean}`δ` lies in a small
+neighborhood of the endpoint, this stays in a prescribed compact-open neighborhood of {lean}`γ`. -/
 public noncomputable def deformTerminal (ha : 0 ≤ a) (hab : a < b) (hb : b < 1) :
     BasedPath x₀ :=
   let f : ℝ → X := fun t ↦
@@ -217,8 +227,8 @@ public theorem deformTerminal_apply_of_lt (hbt : b < t) :
   rw [endpoint_def, deformTerminal_apply_of_lt γ δ ha hab hb (by simpa using hb)]
   simp [div_self (sub_ne_zero.2 hb.ne')]
 
-/-- Past time `a`, the deformed path stays in any set containing `γ [a, 1]` and the range of
-`δ`. -/
+/-- Past time {lean}`a`, the deformed path stays in any set containing $`\gamma [a, 1]` and the
+range of {lean}`δ`. -/
 public theorem deformTerminal_apply_mem_of_lt {W : Set X}
     (hγW : MapsTo γ.toPath.extend (Icc a 1) W) (hδW : range δ ⊆ W) (hat : a < t) :
     deformTerminal γ δ ha hab hb t ∈ W := by
@@ -236,9 +246,10 @@ end deformTerminal
 
 /-! ### The endpoint map is open -/
 
-/-- Given a basic compact-open neighborhood of `γ` (finitely many constraints `MapsTo γ K U`),
-there is a path-connected neighborhood `W` of `endpoint γ` and a terminal interval `[a, 1]` such
-that deforming `γ` on `[a, 1]` by any path in `W` stays inside the neighborhood. -/
+/-- Given a basic compact-open neighborhood of {lean}`γ` (finitely many constraints
+{forward_lean}`MapsTo γ K U`), there is a path-connected neighborhood $`W` of {lean}`endpoint γ` and
+a terminal interval $`[a, 1]` such that deforming {lean}`γ` on $`[a, 1]` by any path in $`W` stays
+inside the neighborhood. -/
 private theorem exists_deformTerminal_mapsTo [LocallyPathConnectedSpace X] (γ : BasedPath x₀)
     {S : Set (Set I × Set X)} (hS_fin : S.Finite)
     (hS : ∀ K U, (K, U) ∈ S → IsCompact K ∧ IsOpen U ∧ MapsTo γ K U) :
@@ -281,7 +292,8 @@ private theorem exists_deformTerminal_mapsTo [LocallyPathConnectedSpace X] (γ :
     rw [Path.extend_apply _ ⟨ha.trans hs.1, hs.2⟩]
     exact (hIoc ⟨show (a₀ : ℝ) < s by linarith [hs.1], hs.2⟩).1
 
-/-- The endpoint map `BasedPath x₀ → X` is an open map when `X` is locally path-connected. -/
+/-- The endpoint map {lean}`BasedPath x₀ → X` is an open map when {lean}`X` is locally
+path-connected. -/
 public theorem isOpenMap_endpoint [LocallyPathConnectedSpace X] (x₀ : X) :
     IsOpenMap (endpoint (x₀ := x₀)) := by
   refine IsOpenMap.of_nhds_le fun γ s hs ↦ ?_
@@ -294,7 +306,7 @@ public theorem isOpenMap_endpoint [LocallyPathConnectedSpace X] (x₀ : X) :
 
 /-! ### Initial segments -/
 
-/-- The family `t ↦ γ|_[0, t]` of initial segments of a based path. -/
+/-- The family $`t \mapsto \gamma|_{[0, t]}` of initial segments of a based path. -/
 public noncomputable def initialSegmentFamily (γ : BasedPath x₀) (t : I) :
     BasedPath x₀ :=
   ofPath (γ.toPath.initialSegmentFamily t)
@@ -319,7 +331,7 @@ public noncomputable def initialSegmentFamily (γ : BasedPath x₀) (t : I) :
     Continuous γ.initialSegmentFamily :=
   continuous_iff.mpr γ.toPath.continuous_initialSegmentFamily_uncurry
 
-/-- Appending the initial segments of a path `δ` to a based path is continuous in the
+/-- Appending the initial segments of a path {lean}`δ` to a based path is continuous in the
 parameter. -/
 @[fun_prop] public theorem continuous_append_initialSegmentFamily {z : X}
     (γ : BasedPath x₀) (δ : Path (endpoint γ) z) :
@@ -328,10 +340,10 @@ parameter. -/
     (Path.continuous_uncurry_iff.mpr continuous_const) δ.initialSegmentFamily
     δ.continuous_initialSegmentFamily_uncurry
 
-/-! ### Path components of `endpoint ⁻¹' U` -/
+/-! ### Path components of $`\operatorname{endpoint}^{-1}(U)` -/
 
-/-- Endpoint-preserving homotopic paths to a point `y ∈ U` give joined based paths inside the
-endpoint preimage of `U`. -/
+/-- Endpoint-preserving homotopic paths to a point $`y \in U` give joined based paths inside the
+endpoint preimage of {lean}`U`. -/
 public theorem joinedIn_endpoint_preimage_of_homotopic {y : X} {U : Set X} (hy : y ∈ U)
     {p q : Path x₀ y} (h : p.Homotopic q) :
     JoinedIn (endpoint (x₀ := x₀) ⁻¹' U) (ofPath p) (ofPath q) := by
@@ -343,8 +355,8 @@ public theorem joinedIn_endpoint_preimage_of_homotopic {y : X} {U : Set X} (hy :
   rw [endpoint_ofPath]
   exact hy
 
-/-- Appending a path that stays inside `U` moves a based path within the same path component of
-the endpoint preimage of `U`. -/
+/-- Appending a path that stays inside {lean}`U` moves a based path within the same path component
+of the endpoint preimage of {lean}`U`. -/
 public theorem joinedIn_preimage_of_append {U : Set X} {z : X} (γ : BasedPath x₀)
     (δ : Path (endpoint γ) z) (hδ : range δ ⊆ U) :
     JoinedIn (endpoint (x₀ := x₀) ⁻¹' U) γ (append γ δ) := by
@@ -369,9 +381,10 @@ public theorem joinedIn_preimage_of_append {U : Set X} {z : X} (γ : BasedPath x
 
 /-- Variable-endpoint tube/component theorem.
 
-In a locally path-connected space, if semilocal simple connectivity holds along `α.toPath` and
-`α : BasedPath x₀` has endpoint in an open set `U`, then `α` has an open neighborhood `N` in
-`BasedPath x₀` all of whose members lie in the same path component of `endpoint ⁻¹' U` as `α`. -/
+In a locally path-connected space, if semilocal simple connectivity holds along {lean}`α.toPath` and
+{lean}`α : BasedPath x₀` has endpoint in an open set {lean}`U`, then {lean}`α` has an open
+neighborhood $`N` in {lean}`BasedPath x₀` all of whose members lie in the same path component of
+{lean}`endpoint ⁻¹' U` as {lean}`α`. -/
 public theorem exists_open_nhds_pathComponent_preimage
     [LocallyPathConnectedSpace X] {U : Set X} (hU : IsOpen U)
     (α : BasedPath x₀) (hslsc : SemilocallySimplyConnectedOn (range α.toPath))
@@ -425,7 +438,7 @@ public theorem exists_open_nhds_pathComponent_preimage
   exact (joinedIn_preimage_of_append α ρ (hρ.trans hW_U)).trans
     (joinedIn_endpoint_preimage_of_homotopic (hρ.trans hW_U ρ.target_mem_range) h)
 
-/-- For an open neighborhood `U`, path components of `endpoint ⁻¹' U` are open. -/
+/-- For an open neighborhood {lean}`U`, path components of {lean}`endpoint ⁻¹' U` are open. -/
 public theorem isOpen_pathComponent_preimage
     [SemilocallySimplyConnectedSpace X] [LocallyPathConnectedSpace X]
     {U : Set X} (hU : IsOpen U) (α : BasedPath x₀) :
@@ -436,10 +449,11 @@ public theorem isOpen_pathComponent_preimage
   exact ⟨N, fun γ hγ ↦ hβ.trans (hN γ hγ), hN_open, hβN⟩
 
 -- Ported from https://github.com/leanprover-community/mathlib4/pull/44185.
-/-- If `α` and `β` are based paths with the same endpoint, joined inside `endpoint ⁻¹' U` for a
-path-homotopy-trivial set `U`, then `α.toPath` and `β.toPath` are homotopic (after casting to a
-common endpoint). A path in `BasedPath x₀` from `α` to `β` is a free homotopy from `α` to `β`
-whose endpoint trace is a loop in `U`, and that loop is nullhomotopic. -/
+/-- If {lean}`α` and {lean}`β` are based paths with the same endpoint, joined inside
+{lean}`endpoint ⁻¹' U` for a path-homotopy-trivial set {lean}`U`, then {lean}`α.toPath` and
+{lean}`β.toPath` are homotopic (after casting to a common endpoint). A path in {lean}`BasedPath x₀`
+from {lean}`α` to {lean}`β` is a free homotopy from {lean}`α` to {lean}`β` whose endpoint trace is a
+loop in {lean}`U`, and that loop is nullhomotopic. -/
 public theorem toPath_homotopic_of_joinedIn_pathHomotopyTrivial {U : Set X}
     (hU : IsPathHomotopyTrivial U) {α β : BasedPath x₀} (heq : endpoint α = endpoint β)
     (hαβ : JoinedIn (endpoint (x₀ := x₀) ⁻¹' U) α β) :
@@ -467,9 +481,9 @@ public theorem toPath_homotopic_of_joinedIn_pathHomotopyTrivial {U : Set X}
   exact (Path.Homotopic.trans_right_of_nullhomotopic hL).symm.trans
     (key.trans (Path.Homotopic.refl_trans _))
 
-/-- Path components of `endpoint ⁻¹' U` are invariant under endpoint-preserving homotopy:
-if `p ≃ q` are homotopic paths from `x₀` to `y ∈ U`, then the based paths `ofPath p` and
-`ofPath q` lie in the same path component of `endpoint ⁻¹' U`. -/
+/-- Path components of {lean}`endpoint ⁻¹' U` are invariant under endpoint-preserving homotopy: if
+$`p \simeq q` are homotopic paths from {lean}`x₀` to $`y \in U`, then the based paths
+{lean}`ofPath p` and {lean}`ofPath q` lie in the same path component of {lean}`endpoint ⁻¹' U`. -/
 public theorem pathComponentIn_ofPath_eq_of_homotopic {U : Set X} {y : X} (hy : y ∈ U)
     {p q : Path x₀ y} (h : p.Homotopic q) :
     pathComponentIn (endpoint (x₀ := x₀) ⁻¹' U) (ofPath p) =

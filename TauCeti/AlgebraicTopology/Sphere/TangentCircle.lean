@@ -8,42 +8,48 @@ module
 public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere
 public import TauCeti.AlgebraicTopology.Sphere.Equator
 public import TauCeti.Geometry.Sphere.TangentCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sweeping a sphere by circles tangent to a direction
 
-Let `p` and `u` be orthonormal vectors of a real inner product space `V`. The points `q` of the
-unit sphere `S_V` orthogonal to `u` form the equator `E` through `p` orthogonal to `u`. For each
-`q ∈ E`, `TauCeti.tangentCircle p u q` is the circle on `S_V` through `p` and `q` tangent to `u`
-at `p`, run from `p` proportionally to arc length. Every point of `S_V` other than `p` lies on
-exactly one of these circles, at exactly one time strictly between `0` and `2π`
-(`TauCeti.eq_of_tangentCircle_eq`, `TauCeti.exists_tangentCircle_eq`, in
-`TauCeti.Geometry.Sphere.TangentCircle`). Hence the family of circles, read on a cube through a
-generalized loop `c` of `E` that covers `E` off `p` and identifies only points of the boundary of
-its cube, is a generalized loop of `S_V` one dimension higher with the same two properties
-(`TauCeti.tangentCircleGenLoop`, `TauCeti.eq_or_of_tangentCircleGenLoop_eq`,
-`TauCeti.surjective_tangentCircleGenLoop`). Its pointed map out of the sphere is then a
-homeomorphism, so its Hurewicz class generates the top homology of `S_V`
-(`TauCeti.isIso_hurewicz_tangentCircleGenLoop`).
+Let $`p` and $`u` be orthonormal vectors of a real inner product space $`V`. The points $`q` of the
+unit sphere $`S_V` orthogonal to $`u` form the equator $`E` through $`p` orthogonal to $`u`. For
+each $`q \in E`, {name}`TauCeti.tangentCircle` applied to $`p`, $`u` and $`q` is the circle on
+$`S_V` through $`p` and $`q` tangent to $`u` at $`p`, run from $`p` proportionally to arc length.
+Every point of $`S_V` other than $`p` lies on exactly one of these circles, at exactly one time
+strictly between $`0` and $`2\pi` ({name}`TauCeti.eq_of_tangentCircle_eq`,
+{name}`TauCeti.exists_tangentCircle_eq`, in {module}`TauCeti.Geometry.Sphere.TangentCircle`). Hence
+the family of circles, read on a cube through a generalized loop $`c` of $`E` that covers $`E` off
+$`p` and identifies only points of the boundary of its cube, is a generalized loop of $`S_V` one
+dimension higher with the same two properties ({forward}`TauCeti.tangentCircleGenLoop`,
+{forward}`TauCeti.eq_or_of_tangentCircleGenLoop_eq`,
+{forward}`TauCeti.surjective_tangentCircleGenLoop`). Its pointed map out of the sphere is then a
+homeomorphism, so its Hurewicz class generates the top homology of $`S_V`
+({forward}`TauCeti.isIso_hurewicz_tangentCircleGenLoop`).
 
-This is the family `φ_{V,u} : E_{V,p,u} → Ω_p S_V` of Barraud–Damian–Humilière–Oancea,
+This is the family $`\varphi_{V,u} : E_{V,p,u} \to \Omega_p S_V` of Barraud–Damian–Humilière–Oancea,
 Example 6.20, and the statement that its adjoint represents a generator of the top homotopy and
-homology of `S_V` is the first step of their Proposition 6.21. The two properties proved of the
-circles are those asked of `c`, which is what the composite `Σ_p → Ω_p E → Ω_p Ω_p Sⁿ` of
-Example 6.20 needs: there `c` is itself a family of circles, in a sphere of one dimension less.
-For a sphere of dimension `k + 1`, the cube collapse `TauCeti.cubeToSphere` onto the equator
-`TauCeti.sphereEquator u` meets the hypotheses on `c` (`TauCeti.exists_genLoop_sphereEquator`, in
-`TauCeti.AlgebraicTopology.Sphere.Equator`).
+homology of $`S_V` is the first step of their Proposition 6.21. The two properties proved of the
+circles are those asked of $`c`, which is what the composite
+$`\Sigma_p \to \Omega_p E \to \Omega_p \Omega_p S^n` of Example 6.20 needs: there $`c` is itself a
+family of circles, in a sphere of one dimension less. For a sphere of dimension $`k + 1`, the cube
+collapse {name}`TauCeti.cubeToSphere` onto the equator {name}`TauCeti.sphereEquator` of $`u` meets
+the hypotheses on $`c` ({name}`TauCeti.exists_genLoop_sphereEquator`, in
+{module}`TauCeti.AlgebraicTopology.Sphere.Equator`).
 
 ## Main declarations
 
-* `TauCeti.tangentCircleGenLoop hu c`: the circles through the points of a generalized loop `c`
-  of the equator, as a generalized loop of the sphere.
-* `TauCeti.tangentCircleLoop hu p`: the map `φ_{V,u}` itself, sending a point `q` of the equator
-  to the circle through `p` and `q` as a loop at `p`; `tangentCircleGenLoop` reads it pointwise
-  (`TauCeti.tangentCircleGenLoop_apply`).
-* `TauCeti.isIso_hurewicz_tangentCircleGenLoop`: its Hurewicz class is an isomorphism
-  `R ≅ H_{k+1}(S_V; R)` when `c` is surjective off `p` and identifies only boundary points.
+* {forward}`TauCeti.tangentCircleGenLoop` applied to hu and $`c`: the circles through the points of
+  a generalized loop $`c` of the equator, as a generalized loop of the sphere.
+* {name}`TauCeti.tangentCircleLoop` applied to hu and $`p`: the map $`\varphi_{V,u}` itself, sending
+  a point $`q` of the equator to the circle through $`p` and $`q` as a loop at $`p`;
+  {forward (full := TauCeti.tangentCircleGenLoop)}`tangentCircleGenLoop` reads it pointwise
+  ({forward}`TauCeti.tangentCircleGenLoop_apply`).
+* {forward}`TauCeti.isIso_hurewicz_tangentCircleGenLoop`: its Hurewicz class is an isomorphism
+  $`R \cong H_{k+1}(S_V; R)` when $`c` is surjective off $`p` and identifies only boundary points.
 
 ## References
 
@@ -62,13 +68,13 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u : V}
 
-/-! ### The loops `φ_{V,u}` -/
+/-! ### The loops $`\varphi_{V,u}` -/
 
-/-- The map `φ_{V,u}` of Barraud–Damian–Humilière–Oancea, Example 6.20: for a point `p₀` of the
-equator of the unit sphere `S_V` orthogonal to the unit vector `u`, it sends a point `q` of that
-equator to the circle of `S_V` through `p₀` tangent to `u` and through `q`, run from `p₀`
-proportionally to arc length, as a loop at `p₀`. It sends `p₀` to the constant loop
-(`TauCeti.tangentCircleLoop_self`). -/
+/-- The map $`\varphi_{V,u}` of Barraud–Damian–Humilière–Oancea, Example 6.20: for a point
+{lean}`p₀` of the equator of the unit sphere $`S_V` orthogonal to the unit vector {lean}`u`, it
+sends a point $`q` of that equator to the circle of $`S_V` through {lean}`p₀` tangent to {lean}`u`
+and through $`q`, run from {lean}`p₀` proportionally to arc length, as a loop at {lean}`p₀`. It
+sends {lean}`p₀` to the constant loop ({forward}`TauCeti.tangentCircleLoop_self`). -/
 def tangentCircleLoop (hu : ‖u‖ = 1) (p₀ : sphereEquator u) :
     C(sphereEquator u, Ω (sphere (0 : V) 1) (p₀ : sphere (0 : V) 1)) where
   toFun q :=
@@ -95,7 +101,7 @@ theorem coe_tangentCircleLoop_apply (hu : ‖u‖ = 1) (p₀ q : sphereEquator u
       tangentCircle ((p₀ : sphere (0 : V) 1) : V) u ((q : sphere (0 : V) 1) : V) (2 * π * t) :=
   (rfl)
 
-/-- The circle through `p₀` and `p₀` is the constant loop. -/
+/-- The circle through {lean}`p₀` and {lean}`p₀` is the constant loop. -/
 @[simp]
 theorem tangentCircleLoop_self (hu : ‖u‖ = 1) (p₀ : sphereEquator u) :
     tangentCircleLoop hu p₀ p₀ = Path.refl _ :=
@@ -105,11 +111,12 @@ theorem tangentCircleLoop_self (hu : ‖u‖ = 1) (p₀ : sphereEquator u) :
 
 variable {k : ℕ} {p₀ : sphereEquator u}
 
-/-- **The circles through the points of a generalized loop of the equator.** For a generalized
-loop `c : I^k → E` of the equator `E` at `p₀`, the generalized loop of the unit sphere at `p₀`
-sending `y` to the point at the angle `2π y₀` of the circle through `p₀` tangent to `u` and through
-`c (Fin.tail y)`: it reads the loops `φ_{V,u}` of the points of `c`, the first cube coordinate
-being the loop parameter (`TauCeti.tangentCircleGenLoop_apply`). -/
+/-- *The circles through the points of a generalized loop of the equator.* For a generalized loop
+$`c : I^k \to E` of the equator $`E` at {lean}`p₀`, the generalized loop of the unit sphere at
+{lean}`p₀` sending $`y` to the point at the angle $`2\pi y_0` of the circle through {lean}`p₀`
+tangent to {lean}`u` and through {lean}`c` applied to {name}`Fin.tail` of $`y`: it reads the loops
+$`\varphi_{V,u}` of the points of {lean}`c`, the first cube coordinate being the loop parameter
+({forward}`TauCeti.tangentCircleGenLoop_apply`). -/
 def tangentCircleGenLoop (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sphereEquator u) p₀) :
     Ω^ (Fin (k + 1)) (sphere (0 : V) 1) (p₀ : sphere (0 : V) 1) where
   val :=
@@ -124,9 +131,9 @@ def tangentCircleGenLoop (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sphereEquator u) p
     · rcases h with h | h <;> simp [h]
     · rw [GenLoop.boundary c _ h, tangentCircleLoop_self, Path.refl_apply]
 
-/-- The generalized loop of circles through the points of a generalized loop `c` of the equator
-reads the loops `φ_{V,u}` of the points of `c`, the first cube coordinate being the loop
-parameter. -/
+/-- The generalized loop of circles through the points of a generalized loop {lean}`c` of the
+equator reads the loops $`\varphi_{V,u}` of the points of {lean}`c`, the first cube coordinate being
+the loop parameter. -/
 theorem tangentCircleGenLoop_apply (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sphereEquator u) p₀)
     (y : I^(Fin (k + 1))) :
     tangentCircleGenLoop hu c y = tangentCircleLoop hu p₀ (c (Fin.tail y)) (y 0) :=
@@ -139,8 +146,8 @@ theorem coe_tangentCircleGenLoop_apply (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sphe
       ((c (Fin.tail y) : sphere (0 : V) 1) : V) (2 * π * y 0) :=
   (rfl)
 
-/-- A generalized loop of the equator that covers the equator off `p₀` and identifies only points
-of the boundary sends only points of the boundary to `p₀`. -/
+/-- A generalized loop of the equator that covers the equator off {lean}`p₀` and identifies only
+points of the boundary sends only points of the boundary to {lean}`p₀`. -/
 private lemma mem_boundary_of_eq (c : Ω^ (Fin k) (sphereEquator u) p₀)
     (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
     (hinj : ∀ y z, c y = c z → y = z ∨ y ∈ Cube.boundary (Fin k) ∧ z ∈ Cube.boundary (Fin k))
@@ -158,7 +165,7 @@ private lemma mem_boundary_of_eq (c : Ω^ (Fin k) (sphereEquator u) p₀)
     rcases hinj y 0 (hy.trans (GenLoop.boundary c 0 h0).symm) with rfl | ⟨h, -⟩
     exacts [h0, h]
 
-/-- The generalized loop of circles sends only points of the boundary to `p₀`. -/
+/-- The generalized loop of circles sends only points of the boundary to {lean}`p₀`. -/
 private lemma mem_boundary_of_tangentCircleGenLoop_eq (hu : ‖u‖ = 1)
     (c : Ω^ (Fin k) (sphereEquator u) p₀) (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
     (hinj : ∀ y z, c y = c z → y = z ∨ y ∈ Cube.boundary (Fin k) ∧ z ∈ Cube.boundary (Fin k))
@@ -172,8 +179,8 @@ private lemma mem_boundary_of_tangentCircleGenLoop_eq (hu : ‖u‖ = 1)
       (Subtype.ext (Subtype.ext h))))
   · exact Cube.boundary_fin_succ_iff.2 (Or.inl (eq_zero_or_eq_one_of_cos_two_pi_mul_eq_one h))
 
-/-- **The circles identify only points of the boundary**, when `c` covers the equator off `p₀` and
-identifies only points of the boundary. -/
+/-- *The circles identify only points of the boundary*, when {lean}`c` covers the equator off
+{lean}`p₀` and identifies only points of the boundary. -/
 theorem eq_or_of_tangentCircleGenLoop_eq (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sphereEquator u) p₀)
     (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
     (hinj : ∀ y z, c y = c z → y = z ∨ y ∈ Cube.boundary (Fin k) ∧ z ∈ Cube.boundary (Fin k))
@@ -207,7 +214,7 @@ theorem eq_or_of_tangentCircleGenLoop_eq (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sp
         (Or.inl (by rw [GenLoop.boundary c _ h']))) hne
   rw [← Fin.cons_self_tail y, ← Fin.cons_self_tail z, h0, htail]
 
-/-- **The circles sweep the sphere**, when `c` covers the equator off `p₀`. -/
+/-- *The circles sweep the sphere*, when {lean}`c` covers the equator off {lean}`p₀`. -/
 theorem surjective_tangentCircleGenLoop (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sphereEquator u) p₀)
     (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q) : Function.Surjective (tangentCircleGenLoop hu c) := by
   intro w
@@ -235,10 +242,12 @@ open CategoryTheory Limits
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {u : V} {k : ℕ}
   {p₀ : sphereEquator u} {C : Type*} [Category C] [HasCoproducts.{0} C] [Abelian C] (R : C)
 
-/-- **The circles represent a generator** (Barraud–Damian–Humilière–Oancea, Proposition 6.21, the
-step for `φ_{V,u}`). If the generalized loop `c` of the equator covers the equator off `p₀` and
-identifies only points of the boundary of its cube, then the Hurewicz class of the generalized
-loop of circles through the points of `c` is an isomorphism `R ≅ H_{k+1}(S_V; R)`. -/
+/-- *The circles represent a generator* (Barraud–Damian–Humilière–Oancea, Proposition 6.21, the step
+for $`\varphi_{V,u}`). If the generalized loop {lean}`c` of the equator covers the equator off
+{lean}`p₀` and identifies only points of the boundary of its cube, then the Hurewicz class of the
+generalized loop of circles through the points of {lean}`c` is an isomorphism
+$`R \cong H_{k+1}(S_V; R)`.
+-/
 theorem isIso_hurewicz_tangentCircleGenLoop (hu : ‖u‖ = 1) (c : Ω^ (Fin k) (sphereEquator u) p₀)
     (hsurj : ∀ q, q ≠ p₀ → ∃ y, c y = q)
     (hinj : ∀ y z, c y = c z → y = z ∨ y ∈ Cube.boundary (Fin k) ∧ z ∈ Cube.boundary (Fin k)) :

@@ -10,57 +10,67 @@ public import TauCeti.Geometry.Manifold.Instances.Stiefel.Rotation
 public import TauCeti.Topology.MappingSpace.Sphere.LoopFamily
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The double loops of a sphere swept by orthonormal two-frames
 
-Let `p` be a point of the unit sphere `Sⁿ` of a real inner product space `E`, and let
-`Σ_p = V₂(p^⊥)` be the Stiefel manifold of orthonormal two-frames `x = (u, v)` of the tangent
-space `p^⊥` of the sphere at `p`. Barraud–Damian–Humilière–Oancea (Example 6.16) attach to each
-frame a double loop `σ_{p,u,v}` at `p`, which sweeps the round two-sphere through `p` spanned by
-`p`, `u` and `v`. This file constructs this family and proves the homotopy on which their proof
-of Proposition 6.17 rests.
+Let $`p` be a point of the unit sphere $`S^n` of a real inner product space $`E`, and let
+$`\Sigma_p = V_2(p^\perp)` be the Stiefel manifold of orthonormal two-frames $`x = (u, v)` of the
+tangent space $`p^\perp` of the sphere at $`p`. Barraud–Damian–Humilière–Oancea (Example 6.16)
+attach to each frame a double loop $`\sigma_{p,u,v}` at $`p`, which sweeps the round two-sphere
+through $`p` spanned by $`p`, $`u` and $`v`. This file constructs this family and proves the
+homotopy on which their proof of Proposition 6.17 rests.
 
-For a unit vector `w ⊥ p`, the meridian `γ_w` (`TauCeti.sphereMeridian`) is the half great circle
-from `p` to `-p` leaving `p` in the direction `w`. For a pair `(u, w)` the loop
-`γ_w · γ_u⁻¹` at `p` goes to `-p` along `γ_w` and comes back along `γ_u`
-(`TauCeti.meridianLoop`); this is the map `α` of the source. For a frame `x = (u, v)`:
+For a unit vector $`w \bot p`, the meridian $`\gamma_w` ({forward}`TauCeti.sphereMeridian`) is the
+half great circle from $`p` to $`-p` leaving $`p` in the direction $`w`. For a pair $`(u, w)` the
+loop $`\gamma_w \cdot \gamma_u^{-1}` at $`p` goes to $`-p` along $`\gamma_w` and comes back along
+$`\gamma_u` ({forward}`TauCeti.meridianLoop`); this is the map $`\alpha` of the source. For a frame
+$`x = (u, v)`:
 
-* the loop of loops `Γ_{u,v}` (`TauCeti.rotatingMeridianLoop`) is `θ ↦ γ_w · γ_u⁻¹` for the
-  direction `w = cos θ • u + sin θ • v` turning once around the plane of `u` and `v`; it is a loop
-  in the loop space based at `γ_u · γ_u⁻¹`;
-* the path of loops `χ_u` (`TauCeti.meridianContraction`) runs from the constant loop at `p` to
-  `γ_u · γ_u⁻¹`: at time `s` it goes along `γ_u` up to time `s` and back;
-* the double loop `σ_{p,u,v} = χ_u · Γ_{u,v} · χ_u⁻¹` (`TauCeti.stiefelDoubleLoop`) is based at
-  the constant loop, and depends continuously on the frame (`TauCeti.continuous_stiefelDoubleLoop`).
+* the loop of loops $`\Gamma_{u,v}` ({forward}`TauCeti.rotatingMeridianLoop`) is
+  $`\theta \mapsto \gamma_w \cdot \gamma_u^{-1}` for the direction
+  $`w = \cos \theta \cdot u + \sin \theta \cdot v` turning once around the plane of $`u` and $`v`;
+  it is a loop in the loop space based at $`\gamma_u \cdot \gamma_u^{-1}`;
+* the path of loops $`\chi_u` ({forward}`TauCeti.meridianContraction`) runs from the constant loop
+  at $`p` to $`\gamma_u \cdot \gamma_u^{-1}`: at time $`s` it goes along $`\gamma_u` up to time $`s`
+  and back;
+* the double loop $`\sigma_{p,u,v} = \chi_u \cdot \Gamma_{u,v} \cdot \chi_u^{-1}`
+  ({forward}`TauCeti.stiefelDoubleLoop`) is based at the constant loop, and depends continuously on
+  the frame ({forward}`TauCeti.continuous_stiefelDoubleLoop`).
 
-The source computes the class of the family `σ_p : Σ_p → Ω²Sⁿ` through the evaluation
-`β : Σ_p × S¹ → ΩSⁿ`, `(x, z) ↦ σ_x(z)`. Under the rotation family
-`τ : V₂(p^⊥) × S¹ → S^{n-1} × S^{n-1}`, `((u, v), θ) ↦ (u, cos θ • u + sin θ • v)`
-(`TauCeti.stiefelRotationFamily`), the map `α ∘ τ` is the evaluation of the undoubled loops
-`Γ_{u,v}` (`TauCeti.meridianLoopRotation_eq_loopFamilyCircleMap`). Since conjugating a family of
-loops by a family of paths does not change its free homotopy class
-(`TauCeti.homotopic_loopFamilyCircleMap_trans_symm`), the evaluation `β` is homotopic to `α ∘ τ`
-(`TauCeti.homotopic_loopFamilyCircleMap_stiefelDoubleLoop`). This reduces the class of `β` to the
-degree of `τ` and the class of `α`.
+The source computes the class of the family $`\sigma_p : \Sigma_p \to \Omega^2S^n` through the
+evaluation $`\beta : \Sigma_p \times S^1 \to \Omega S^n`, $`(x, z) \mapsto \sigma_x(z)`. Under the
+rotation family $`\tau : V_2(p^\perp) \times S^1 \to S^{n-1} \times S^{n-1}`,
+$`((u, v), \theta) \mapsto (u, \cos \theta \cdot u + \sin \theta \cdot v)`
+({name}`TauCeti.stiefelRotationFamily`), the map $`\alpha \circ \tau` is the evaluation of the
+undoubled loops $`\Gamma_{u,v}` ({forward}`TauCeti.meridianLoopRotation_eq_loopFamilyCircleMap`).
+Since conjugating a family of loops by a family of paths does not change its free homotopy class
+({name}`TauCeti.homotopic_loopFamilyCircleMap_trans_symm`), the evaluation $`\beta` is homotopic to
+$`\alpha \circ \tau` ({forward}`TauCeti.homotopic_loopFamilyCircleMap_stiefelDoubleLoop`). This
+reduces the class of $`\beta` to the degree of $`\tau` and the class of $`\alpha`.
 
 ## Main declarations
 
-* `TauCeti.sphereMeridian`: the meridian `γ_w : p ⇝ -p`, continuous in `w`
-  (`TauCeti.continuous_sphereMeridian`). Off the poles `±p` every point of the sphere lies on
-  exactly one meridian, at exactly one time (`TauCeti.exists_sphereMeridian_eq`,
-  `TauCeti.eq_and_eq_of_sphereMeridian_eq`).
-* `TauCeti.meridianLoop`: the loop `γ_w · γ_u⁻¹` at `p`, the map `α`.
-* `TauCeti.meridianContraction`: the path of loops `χ_u`, which stays on the meridian `γ_u`
-  (`TauCeti.meridianContraction_apply_mem_range`).
-* `TauCeti.rotatingMeridianLoop`: the loop of loops `Γ_{u,v}`.
-* `TauCeti.stiefelDoubleLoop`: the double loop `σ_{p,u,v}`, with
-  `TauCeti.continuous_stiefelDoubleLoop`.
-* `LinearMap.map_stiefelDoubleLoop`: a linear map carrying `(p, u, v)` to `(q, u', v')` carries
-  `σ_{p,u,v}` to `σ_{q,u',v'}`.
-* `TauCeti.meridianLoopRotation`: the map `α ∘ τ : Σ_p × S¹ → ΩSⁿ`.
-* `TauCeti.homotopic_loopFamilyCircleMap_stiefelDoubleLoop`: the evaluation `β` of the double loops
-  on the circle is homotopic to `α ∘ τ`.
+* {forward}`TauCeti.sphereMeridian`: the meridian $`\gamma_w : p \rightsquigarrow -p`, continuous in
+  $`w` ({forward}`TauCeti.continuous_sphereMeridian`). Off the poles $`\pm p` every point of the
+  sphere lies on exactly one meridian, at exactly one time
+  ({forward}`TauCeti.exists_sphereMeridian_eq`, {forward}`TauCeti.eq_and_eq_of_sphereMeridian_eq`).
+* {forward}`TauCeti.meridianLoop`: the loop $`\gamma_w \cdot \gamma_u^{-1}` at $`p`, the map
+  $`\alpha`.
+* {forward}`TauCeti.meridianContraction`: the path of loops $`\chi_u`, which stays on the meridian
+  $`\gamma_u` ({forward}`TauCeti.meridianContraction_apply_mem_range`).
+* {forward}`TauCeti.rotatingMeridianLoop`: the loop of loops $`\Gamma_{u,v}`.
+* {forward}`TauCeti.stiefelDoubleLoop`: the double loop $`\sigma_{p,u,v}`, with
+  {forward}`TauCeti.continuous_stiefelDoubleLoop`.
+* {forward}`LinearMap.map_stiefelDoubleLoop`: a linear map carrying $`(p, u, v)` to $`(q, u', v')`
+  carries $`\sigma_{p,u,v}` to $`\sigma_{q,u',v'}`.
+* {forward}`TauCeti.meridianLoopRotation`: the map
+  $`\alpha \circ \tau : \Sigma_p \times S^1 \to \Omega S^n`.
+* {forward}`TauCeti.homotopic_loopFamilyCircleMap_stiefelDoubleLoop`: the evaluation $`\beta` of the
+  double loops on the circle is homotopic to $`\alpha \circ \tau`.
 
 ## References
 
@@ -80,11 +90,12 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p : sphere (0 : E) 1)
 
-/-! ### Meridians and the loops `α` -/
+/-! ### Meridians and the loops $`\alpha` -/
 
-/-- The **meridian** `γ_w` of the unit sphere from `p` to `-p` in the direction of a unit vector
-`w` orthogonal to `p`: the half great circle `t ↦ cos (π t) • p + sin (π t) • w`, a geodesic of the
-round metric. -/
+/-- The *meridian* $`\gamma_w` of the unit sphere from {lean}`p` to $`-p` in the direction of a unit
+vector {lean}`w` orthogonal to {lean}`p`: the half great circle
+{lean}`fun t : ℝ => Real.cos (π * t) • (p : E) + Real.sin (π * t) • ((w : (ℝ ∙ (p : E))ᗮ) : E)`, a
+geodesic of the round metric. -/
 def sphereMeridian (w : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) : Path p (-p) where
   toFun t := sphereRotationFamily p (w, Circle.homeomorphSphere (Circle.exp (π * t)))
   continuous_toFun := by
@@ -119,13 +130,13 @@ theorem _root_.Continuous.sphereMeridian {Y : Type*} [TopologicalSpace Y]
   simp only [Function.comp_def, coe_sphereMeridian]
   fun_prop
 
-/-- The meridians depend continuously on the direction, as paths from `p` to `-p`. -/
+/-- The meridians depend continuously on the direction, as paths from {lean}`p` to $`-p`. -/
 @[fun_prop]
 theorem continuous_sphereMeridian : Continuous (sphereMeridian p) :=
   Path.continuous_uncurry_iff.mp (continuous_fst.sphereMeridian p continuous_snd)
 
-/-- The meridians meet only at the poles: a point of the sphere other than `±p` lies on exactly one
-meridian, at exactly one time. -/
+/-- The meridians meet only at the poles: a point of the sphere other than $`\pm p` lies on exactly
+one meridian, at exactly one time. -/
 theorem eq_and_eq_of_sphereMeridian_eq {w w' : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1} {t t' : I}
     (h : sphereMeridian p w t = sphereMeridian p w' t') (hp : sphereMeridian p w t ≠ p)
     (hp' : sphereMeridian p w t ≠ -p) : w = w' ∧ t = t' := by
@@ -149,7 +160,7 @@ theorem eq_and_eq_of_sphereMeridian_eq {w w' : sphere (0 : (ℝ ∙ (p : E))ᗮ)
       at hc
     exact absurd hc (by linarith [sin_pi_mul_nonneg t', (sin_pi_mul_nonneg t).lt_of_ne' ht])
 
-/-- Every point of the sphere other than `±p` lies on a meridian. -/
+/-- Every point of the sphere other than $`\pm p` lies on a meridian. -/
 theorem exists_sphereMeridian_eq {q : sphere (0 : E) 1} (hqp : q ≠ p) (hqp' : q ≠ -p) :
     ∃ w t, sphereMeridian p w t = q := by
   obtain ⟨⟨w, ζ⟩, hζ, hq⟩ := exists_sphereRotationFamily_eq p hqp hqp'
@@ -170,8 +181,9 @@ theorem exists_sphereMeridian_eq {q : sphere (0 : E) 1} (hqp : q ≠ p) (hqp' : 
     rw [mul_div_cancel₀ _ pi_ne_zero, sin_arccos,
       show 1 - (ζ : ℂ).re ^ 2 = (ζ : ℂ).im ^ 2 by linarith, sqrt_sq hζ.le]
 
-/-- The loop `γ_w · γ_u⁻¹` at `p` for a pair `x = (u, w)` of unit vectors orthogonal to `p`: along
-the meridian in the direction `w` to `-p`, and back along the meridian in the direction `u`. -/
+/-- The loop $`\gamma_w \cdot \gamma_u^{-1}` at {lean}`p` for a pair $`x = (u, w)` of unit vectors
+orthogonal to {lean}`p`: along the meridian in the direction $`w` to $`-p`, and back along the
+meridian in the direction $`u`. -/
 def meridianLoop (x : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     Path p p :=
   (sphereMeridian p x.2).trans (sphereMeridian p x.1).symm
@@ -191,11 +203,12 @@ theorem continuous_meridianLoop : Continuous (meridianLoop p) := by
   have h₃ := Path.trans_continuous_family _ h₁ _ (Path.symm_continuous_family _ h₂)
   exact Path.continuous_uncurry_iff.mp h₃
 
-/-! ### The path of loops `χ_u` -/
+/-! ### The path of loops $`\chi_u` -/
 
-/-- The **path of loops `χ_u`** from the constant loop at `p` to `γ_u · γ_u⁻¹`: at time `s` it
-runs along the meridian `γ_u` up to time `s` and back. It is the path in the loop space traced by
-Mathlib's homotopy `Path.Homotopy.reflTransSymm` from the constant loop to `γ_u · γ_u⁻¹`. -/
+/-- The *path of loops $`\chi_u`* from the constant loop at {lean}`p` to
+$`\gamma_u \cdot \gamma_u^{-1}`: at time $`s` it runs along the meridian $`\gamma_u` up to time $`s`
+and back. It is the path in the loop space traced by Mathlib's homotopy
+{name}`Path.Homotopy.reflTransSymm` from the constant loop to $`\gamma_u \cdot \gamma_u^{-1}`. -/
 def meridianContraction (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) :
     Path (Path.refl p) (meridianLoop p (u, u)) where
   toFun := (Path.Homotopy.reflTransSymm (sphereMeridian p u)).eval
@@ -216,18 +229,19 @@ theorem continuous_meridianContraction :
     ((Path.Homotopy.continuous_reflTransSymmAux.comp
       (continuous_fst.snd.prodMk continuous_snd)).subtype_mk _)
 
-/-- The path of loops `χ_u` stays on the meridian `γ_u`. -/
+/-- The path of loops $`\chi_u` stays on the meridian $`\gamma_u`. -/
 theorem meridianContraction_apply_mem_range (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) (s t : I) :
     meridianContraction p u s t ∈ Set.range (sphereMeridian p u) := by
   rw [meridianContraction_apply]
   -- By definition, `Path.Homotopy.reflTransSymm γ` evaluates `γ` at `reflTransSymmAux`.
   exact ⟨⟨Path.Homotopy.reflTransSymmAux (s, t), Path.Homotopy.reflTransSymmAux_mem_I _⟩, rfl⟩
 
-/-! ### The loops of loops `Γ_{u,v}` and the double loops `σ_{p,u,v}` -/
+/-! ### The loops of loops $`\Gamma_{u,v}` and the double loops $`\sigma_{p,u,v}` -/
 
-/-- The **loop of loops `Γ_{u,v}`**, for an orthonormal pair `x = (u, v)` of vectors orthogonal to
-`p`: at time `s` it is the loop `γ_w · γ_u⁻¹` for the direction `w = cos (2πs) • u + sin (2πs) • v`,
-which turns once around the plane of `u` and `v`. -/
+/-- The *loop of loops $`\Gamma_{u,v}`*, for an orthonormal pair $`x = (u, v)` of vectors orthogonal
+to {lean}`p`: at time $`s` it is the loop $`\gamma_w \cdot \gamma_u^{-1}` for the direction
+$`w = \cos(2\pi s) \cdot u + \sin(2\pi s) \cdot v`, which turns once around the plane of $`u` and
+$`v`. -/
 def rotatingMeridianLoop (x : stiefel (ℝ ∙ (p : E))ᗮ 2) :
     Path (meridianLoop p (stiefelProj _ 2 0 x, stiefelProj _ 2 0 x))
       (meridianLoop p (stiefelProj _ 2 0 x, stiefelProj _ 2 0 x)) where
@@ -252,11 +266,11 @@ theorem continuous_rotatingMeridianLoop :
   simp only [rotatingMeridianLoop_apply]
   fun_prop
 
-/-- The **double loop `σ_{p,u,v}`** of Barraud–Damian–Humilière–Oancea, for an orthonormal pair
-`x = (u, v)` of unit tangent vectors of the sphere at `p`: the loop of loops `Γ_{u,v}`
-(`TauCeti.rotatingMeridianLoop`), based at the constant loop by conjugation with the path of loops
-`χ_u` (`TauCeti.meridianContraction`). It sweeps the round two-sphere spanned by `p`, `u` and
-`v`. -/
+/-- The *double loop $`\sigma_{p,u,v}`* of Barraud–Damian–Humilière–Oancea, for an orthonormal pair
+$`x = (u, v)` of unit tangent vectors of the sphere at {lean}`p`: the loop of loops $`\Gamma_{u,v}`
+({name}`TauCeti.rotatingMeridianLoop`), based at the constant loop by conjugation with the path of
+loops $`\chi_u` ({name}`TauCeti.meridianContraction`). It sweeps the round two-sphere spanned by
+{lean}`p`, $`u` and $`v`. -/
 def stiefelDoubleLoop (x : stiefel (ℝ ∙ (p : E))ᗮ 2) : Path (Path.refl p) (Path.refl p) :=
   ((meridianContraction p (stiefelProj _ 2 0 x)).trans (rotatingMeridianLoop p x)).trans
     (meridianContraction p (stiefelProj _ 2 0 x)).symm
@@ -277,7 +291,7 @@ private theorem continuous_meridianContraction_stiefelProj :
   have h := (continuous_meridianContraction p).comp hf
   exact h
 
-/-- The double loops `σ_{p,u,v}` depend continuously on the frame. -/
+/-- The double loops $`\sigma_{p,u,v}` depend continuously on the frame. -/
 theorem continuous_stiefelDoubleLoop : Continuous (stiefelDoubleLoop p) := by
   have h₁ := continuous_meridianContraction_stiefelProj p
   have h₂ : Continuous ↿fun x : stiefel (ℝ ∙ (p : E))ᗮ 2 => rotatingMeridianLoop p x :=
@@ -311,11 +325,11 @@ private theorem _root_.LinearMap.map_meridianLoop (hq : (q : F) = L p)
   · rw [Path.symm_apply, Path.symm_apply]
     exact L.map_sphereMeridian hq h₁ _
 
-/-- **The double loops are equivariant under linear maps.** If a linear map `L : E → F` carries
-the point `p` and the frame `(u, v)` of `p^⊥` to the point `q` and the frame `(u', v')` of `q^⊥`,
-then it carries the double loop `σ_{p,u,v}` to `σ_{q,u',v'}`. The meridians and rotations that
-the double loops are built from are linear combinations of `p`, `u` and `v` whose coefficients only
-depend on the times. -/
+/-- *The double loops are equivariant under linear maps.* If a linear map $`L : E \to F` carries the
+point {lean}`p` and the frame $`(u, v)` of $`p^\perp` to the point {lean}`q` and the frame
+$`(u', v')` of $`q^\perp`, then it carries the double loop $`\sigma_{p,u,v}` to $`\sigma_{q,u',v'}`.
+The meridians and rotations that the double loops are built from are linear combinations of
+{lean}`p`, $`u` and $`v` whose coefficients only depend on the times. -/
 theorem _root_.LinearMap.map_stiefelDoubleLoop (hq : (q : F) = L p)
     {x : stiefel (ℝ ∙ (p : E))ᗮ 2} {y : stiefel (ℝ ∙ (q : F))ᗮ 2}
     (hy : ∀ i, ((y : Fin 2 → (ℝ ∙ (q : F))ᗮ) i : F) = L ((x : Fin 2 → (ℝ ∙ (p : E))ᗮ) i))
@@ -344,9 +358,11 @@ end Equivariance
 
 /-! ### The evaluation of the double loops on the circle -/
 
-/-- The map `α ∘ τ : Σ_p × S¹ → ΩSⁿ` of Barraud–Damian–Humilière–Oancea: a frame `x` and a point
-`z` of the circle are sent to the loop `γ_w · γ_u⁻¹` for `(u, w) = τ(x, z)` the image under the
-Stiefel rotation family, the circle `S¹ ⊆ ℝ²` being identified with the unit circle of `ℂ`. -/
+/-- The map $`\alpha \circ \tau : \Sigma_p \times S^1 \to \Omega S^n` of
+Barraud–Damian–Humilière–Oancea: a frame $`x` and a point $`z` of the circle are sent to the loop
+$`\gamma_w \cdot \gamma_u^{-1}` for $`(u, w) = \tau(x, z)` the image under the Stiefel rotation
+family, the circle $`S^1 \subseteq \mathbb{R}^2` being identified with the unit circle of
+$`\mathbb{C}`. -/
 def meridianLoopRotation : C(stiefel (ℝ ∙ (p : E))ᗮ 2 × Sphere1, Path p p) where
   toFun q := meridianLoop p (stiefelRotationFamily
     (q.1, Circle.homeomorphSphere (EuclideanSpace.sphereHomeomorphCircle q.2)))
@@ -360,7 +376,8 @@ theorem meridianLoopRotation_apply (x : stiefel (ℝ ∙ (p : E))ᗮ 2) (z : Sph
       (x, Circle.homeomorphSphere (EuclideanSpace.sphereHomeomorphCircle z))) :=
   (rfl)
 
-/-- The map `α ∘ τ` is the evaluation on the circle of the loops of loops `Γ_{u,v}`. -/
+/-- The map $`\alpha \circ \tau` is the evaluation on the circle of the loops of loops
+$`\Gamma_{u,v}`. -/
 theorem meridianLoopRotation_eq_loopFamilyCircleMap :
     meridianLoopRotation p = loopFamilyCircleMap (rotatingMeridianLoop p)
       (continuous_rotatingMeridianLoop p) := by
@@ -368,10 +385,11 @@ theorem meridianLoopRotation_eq_loopFamilyCircleMap :
   rw [loopFamilyCircleMap_apply_circleLoop, rotatingMeridianLoop_apply, meridianLoopRotation_apply,
     sphereHomeomorphCircle_circleLoop]
 
-/-- **The evaluation of the double loops `σ_{p,u,v}` on the circle is homotopic to `α ∘ τ`**
-(Barraud–Damian–Humilière–Oancea, proof of Proposition 6.17): the map
-`β : Σ_p × S¹ → ΩSⁿ`, `(x, z) ↦ σ_x(z)`, is homotopic to `TauCeti.meridianLoopRotation`, which sends
-`(x, z)` to `γ_w · γ_u⁻¹` for `(u, w) = τ(x, z)`. -/
+/-- *The evaluation of the double loops $`\sigma_{p,u,v}` on the circle is homotopic to
+$`\alpha \circ \tau`* (Barraud–Damian–Humilière–Oancea, proof of Proposition 6.17): the map
+$`\beta : \Sigma_p \times S^1 \to \Omega S^n`, $`(x, z) \mapsto \sigma_x(z)`, is homotopic to
+{name}`TauCeti.meridianLoopRotation`, which sends $`(x, z)` to $`\gamma_w \cdot \gamma_u^{-1}` for
+$`(u, w) = \tau(x, z)`. -/
 theorem homotopic_loopFamilyCircleMap_stiefelDoubleLoop :
     (loopFamilyCircleMap (stiefelDoubleLoop p)
       (Path.continuous_uncurry_iff.mpr (continuous_stiefelDoubleLoop p))).Homotopic

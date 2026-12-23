@@ -19,57 +19,63 @@ import TauCeti.Analysis.PDE.HeatKernel.ApproximateIdentity
 import TauCeti.Analysis.SpecialFunctions.Pow.Exp.NhdsGTZero
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Real
 import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C¹` approximation by real analytic functions on the line
+# $`C^1` approximation by real analytic functions on the line
 
-Every `C¹` function `f : ℝ → ℝ` can be approximated, together with its derivative, by a real
-analytic function, within any positive continuous tolerance `ε`:
-there is `h`, analytic on all of `ℝ`, with `|h x - f x| < ε x` and `|h' x - f' x| < ε x` for every
-`x` (`ContDiff.exists_analyticOnNhd_abs_sub_lt`). This is the one-variable, first-order case of
+Every $`C^1` function $`f : \mathbb{R} \to \mathbb{R}` can be approximated, together with its
+derivative, by a real analytic function, within any positive continuous tolerance $`\varepsilon`:
+there is $`h`, analytic on all of $`\mathbb{R}`, with $`|h x - f x| < \varepsilon x` and
+$`|h' x - f' x| < \varepsilon x` for every $`x`
+({forward}`ContDiff.exists_analyticOnNhd_abs_sub_lt`). This is the one-variable, first-order case of
 Whitney's analytic approximation theorem. In Łojasiewicz's triangulation of semianalytic sets it
 replaces a smooth positive function with prescribed strict bounds on its values and on its
 derivative by an analytic one satisfying the same strict bounds.
 
 The proof has three steps.
 
-* A compactly supported `C¹` function `g` is approximated, with its derivative, by its heat
-  kernel smoothings `K_t ⋆ g` (`TauCeti.tendstoUniformly_heatKernel_convolution`). The smoothing
-  is the restriction of the entire function `z ↦ ∫ y, g y K_t(z - y)`, which is small in the strip
-  `|im z| ≤ 1 / 2` away from the support of `g` once `t` is small.
-* For a constant tolerance, cut `f` into compactly supported pieces by a partition of unity
-  subordinate to the intervals `(k - 1, k + 1)`, `k ∈ ℤ`, and add up the entire approximations of
-  the pieces. The bounds off the supports make the sum converge locally uniformly on the strip,
-  so it is holomorphic there and its restriction to `ℝ` is real analytic.
-* For a variable tolerance, build a positive `C¹` function `Ψ ≤ ε / 24` with `|Ψ'| ≤ 1`, approximate
-  `-2 log Ψ` by an analytic `ψ` within `1`, and approximate `f exp ψ` within `1` by an analytic
-  `k`. Then `h = k exp (-ψ)` is within `ε` of `f`, since the weight `exp (-ψ)` and its derivative
-  are bounded by a multiple of `Ψ`.
+* A compactly supported $`C^1` function $`g` is approximated, with its derivative, by its heat
+  kernel smoothings $`K_t \star g` ({name}`TauCeti.tendstoUniformly_heatKernel_convolution`). The
+  smoothing is the restriction of the entire function $`z \mapsto \int g(y) K_t(z - y) \, dy`, which
+  is small in the strip $`|im z| \le 1 / 2` away from the support of $`g` once $`t` is small.
+* For a constant tolerance, cut $`f` into compactly supported pieces by a partition of unity
+  subordinate to the intervals $`(k - 1, k + 1)`, $`k \in \mathbb{Z}`, and add up the entire
+  approximations of the pieces. The bounds off the supports make the sum converge locally uniformly
+  on the strip, so it is holomorphic there and its restriction to $`\mathbb{R}` is real analytic.
+* For a variable tolerance, build a positive $`C^1` function $`\Psi \le \varepsilon / 24` with
+  $`|\Psi'| \le 1`, approximate $`-2 \log \Psi` by an analytic $`\psi` within $`1`, and approximate
+  $`f \exp \psi` within $`1` by an analytic $`k`. Then $`h = k \exp (-\psi)` is within
+  $`\varepsilon` of $`f`, since the weight $`\exp (-\psi)` and its derivative are bounded by a
+  multiple of $`\Psi`.
 
 The approximation theorem preserves strict inequalities on values and derivatives. So, given
-pairwise disjoint compact sets `K i` forming a locally finite family, there is an analytic function
-lying above any locally bounded function `L`, above prescribed constants `M i` on `K i`, and
-with derivative of absolute value less than prescribed `ε i > 0` on `K i`
-(`TauCeti.exists_analyticOnNhd_lt_and_abs_deriv_lt`). It approximates a smooth function above
-`L + 1` which is constant near each `K i` (`Continuous.exists_contDiff_lt_eventuallyEq_const`).
+pairwise disjoint compact sets $`K(i)` forming a locally finite family, there is an analytic
+function lying above any locally bounded function $`L`, above prescribed constants $`M(i)` on
+$`K(i)`, and with derivative of absolute value less than prescribed $`\varepsilon i > 0` on $`K(i)`
+({forward}`TauCeti.exists_analyticOnNhd_lt_and_abs_deriv_lt`). It approximates a smooth function
+above $`L + 1` which is constant near each $`K(i)`
+({name}`Continuous.exists_contDiff_lt_eventuallyEq_const`).
 
 The Gaussian transforms of the first step and their bounds are in
-`TauCeti.Analysis.Complex.GaussianTransform`; the partition of unity of the second step and the
-function `Ψ` of the third are in `TauCeti.Geometry.Manifold.PartitionOfUnity.Real`.
+{module}`TauCeti.Analysis.Complex.GaussianTransform`; the partition of unity of the second step and
+the function $`\Psi` of the third are in {module}`TauCeti.Geometry.Manifold.PartitionOfUnity.Real`.
 
 ## Main declarations
 
-* `ContDiff.exists_analyticOnNhd_abs_sub_lt`: the analytic `C¹` approximation theorem.
-* `TauCeti.exists_analyticOnNhd_lt_and_abs_deriv_lt`: an analytic function with prescribed strict
-  lower bounds, and derivatives prescribed small on a locally finite disjoint compact family.
+* {forward}`ContDiff.exists_analyticOnNhd_abs_sub_lt`: the analytic $`C^1` approximation theorem.
+* {forward}`TauCeti.exists_analyticOnNhd_lt_and_abs_deriv_lt`: an analytic function with prescribed
+  strict lower bounds, and derivatives prescribed small on a locally finite disjoint compact family.
 
 ## References
 
-* H. Whitney, *Analytic extensions of differentiable functions defined in closed sets*, Trans.
+* H. Whitney, _Analytic extensions of differentiable functions defined in closed sets_, Trans.
   Amer. Math. Soc. 36 (1934), 63–89.
-* R. Narasimhan, *Analysis on Real and Complex Manifolds*, North-Holland, 1968, §1.6 (Whitney's
+* R. Narasimhan, _Analysis on Real and Complex Manifolds_, North-Holland, 1968, §1.6 (Whitney's
   approximation theorem, proved by convolution with Gaussian kernels and partitions of unity).
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore di
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore di
   Pisa (3) 18 (1964), 449–474, §2, Lemma 10.
 -/
 
@@ -82,9 +88,9 @@ namespace TauCeti
 
 /-! ### Approximating a compactly supported function by entire functions -/
 
-/-- A `C¹` function `g` supported in `[a, b]` is approximated within `η`, with its derivative, by
-the restriction to `ℝ` of an entire function `F`, which is bounded on the strip `|im z| ≤ 1 / 2`
-and at most `δ` there at distance at least `1` from `[a, b]`. -/
+/-- A $`C^1` function {lean}`g` supported in $`[a, b]` is approximated within {lean}`η`, with its
+derivative, by the restriction to $`\mathbb{R}` of an entire function $`F`, which is bounded on the
+strip $`|im z| \le 1 / 2` and at most {lean}`δ` there at distance at least $`1` from $`[a, b]`. -/
 private theorem exists_differentiable_approx {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) {a b : ℝ}
     (hab : a ≤ b) (hgs : tsupport g ⊆ Icc a b) {η δ : ℝ} (hη : 0 < η) (hδ : 0 < δ) :
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
@@ -153,7 +159,7 @@ private theorem exists_differentiable_approx {g : ℝ → ℝ} (hg : ContDiff �
 
 /-! ### Approximation within a constant tolerance -/
 
-/-- The analytic `C¹` approximation theorem for a constant tolerance. -/
+/-- The analytic $`C^1` approximation theorem for a constant tolerance. -/
 private theorem exists_analyticOnNhd_abs_sub_lt_of_pos {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ h : ℝ → ℝ, AnalyticOnNhd ℝ h univ ∧
@@ -236,8 +242,8 @@ private theorem exists_analyticOnNhd_abs_sub_lt_of_pos {f : ℝ → ℝ} (hf : C
 
 /-! ### Approximation within a variable tolerance -/
 
-/-- An analytic weight `exp (-ψ)` whose size and derivative are controlled by a positive
-continuous function: `exp (-ψ x) * (1 + |ψ' x|) ≤ ε x / 2`. -/
+/-- An analytic weight $`\exp (-\psi)` whose size and derivative are controlled by a positive
+continuous function: $`\exp(-\psi(x)) \cdot (1 + |\psi'(x)|) \le \varepsilon(x) / 2`. -/
 private theorem exists_analyticOnNhd_exp_neg_mul_le {ε : ℝ → ℝ} (hε : Continuous ε)
     (hε0 : ∀ x, 0 < ε x) :
     ∃ ψ : ℝ → ℝ, AnalyticOnNhd ℝ ψ univ ∧
@@ -279,9 +285,10 @@ private theorem exists_analyticOnNhd_exp_neg_mul_le {ε : ℝ → ℝ} (hε : Co
 end TauCeti
 
 open TauCeti in
-/-- **Analytic `C¹` approximation on the line.** A `C¹` function `f : ℝ → ℝ` can be approximated
-by a real analytic function `h`, together with its derivative, within any positive continuous
-tolerance `ε`: `|h x - f x| < ε x` and `|h' x - f' x| < ε x` for every `x`. -/
+/-- *Analytic $`C^1` approximation on the line.* A $`C^1` function $`f : \mathbb{R} \to \mathbb{R}`
+can be approximated by a real analytic function $`h`, together with its derivative, within any
+positive continuous tolerance {lean}`ε`: $`|h x - f x| < \varepsilon x` and
+$`|h' x - f' x| < \varepsilon x` for every $`x`. -/
 theorem ContDiff.exists_analyticOnNhd_abs_sub_lt {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) {ε : ℝ → ℝ}
     (hε : Continuous ε) (hε0 : ∀ x, 0 < ε x) :
     ∃ h : ℝ → ℝ, AnalyticOnNhd ℝ h univ ∧
@@ -327,10 +334,11 @@ namespace TauCeti
 
 open Function
 
-/-- **Analytic functions with prescribed strict bounds.** Let `K i` be pairwise disjoint compact
-subsets of `ℝ` forming a locally finite family, and let `L : ℝ → ℝ` be locally bounded above.
-For any constants `M i` and `ε i > 0` there is a real analytic `h` with `L < h` everywhere and,
-on each `K i`, `M i < h` and `|h'| < ε i`. -/
+/-- *Analytic functions with prescribed strict bounds.* Let $`K(i)` be pairwise disjoint compact
+subsets of $`\mathbb{R}` forming a locally finite family, and let $`L : \mathbb{R} \to \mathbb{R}`
+be locally bounded above. For any constants $`M(i)` and $`\varepsilon i > 0` there is a real
+analytic $`h` with $`L < h` everywhere and, on each $`K(i)`, $`M(i) < h` and
+$`|h'| < \varepsilon i`. -/
 theorem exists_analyticOnNhd_lt_and_abs_deriv_lt {ι : Type*} {K : ι → Set ℝ}
     (hK : ∀ i, IsCompact (K i)) (hdisj : Pairwise (Disjoint on K)) (hlf : LocallyFinite K)
     {L : ℝ → ℝ} (hL : ∀ x, ∃ C, ∀ᶠ y in 𝓝 x, L y ≤ C) (M : ι → ℝ) {ε : ι → ℝ}

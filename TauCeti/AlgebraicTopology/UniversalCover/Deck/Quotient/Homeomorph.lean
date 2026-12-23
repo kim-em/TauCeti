@@ -7,32 +7,39 @@ module
 
 public import Mathlib.Topology.Homeomorph.Defs
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit quotient of a regular open map is homeomorphic to the base
 
-For a regular deck action, `Deck.IsRegular.orbitQuotientEquivBase` already identifies the
-deck-orbit quotient `E / deck p` with the base `B` as a bare equivalence. This file upgrades
-that equivalence to a homeomorphism when `p` is continuous and open.
+For a regular deck action,
+{name (full := TauCeti.Deck.IsRegular.orbitQuotientEquivBase)}`Deck.IsRegular.orbitQuotientEquivBase`
+already identifies the deck-orbit quotient $`E / \operatorname{deck}(p)` with the base $`B` as a
+bare equivalence. This file upgrades that equivalence to a homeomorphism when $`p` is continuous and
+open.
 
-This is the abstract form of the universal-covers identity `UniversalCover x₀ / π₁(X, x₀) ≃ X`,
-stated for an arbitrary regular open map rather than the specific based-path cover. The
-covering-map application supplies the continuity and openness hypotheses from
-`IsCoveringMap.continuous` and `IsCoveringMap.isOpenMap`; the total space is not assumed
-preconnected.
+This is the abstract form of the universal-covers identity
+$`\operatorname{UniversalCover}(x_0) / \pi_1(X, x_0) \simeq X`, stated for an arbitrary regular open
+map rather than the specific based-path cover. The covering-map application supplies the continuity
+and openness hypotheses from {name}`IsCoveringMap.continuous` and {name}`IsCoveringMap.isOpenMap`;
+the total space is not assumed preconnected.
 
 ## Main declarations
 
-* `TauCeti.Deck.continuous_orbitQuotientToBase`: a continuous map induces a continuous map
-  `E / deck p → B`.
-* `TauCeti.Deck.isOpenMap_orbitQuotientToBase`: that map is open.
-* `TauCeti.Deck.IsRegular.orbitQuotientHomeomorphBase`: for a regular continuous open map,
-  `E / deck p` is homeomorphic to the base.
+* {forward}`TauCeti.Deck.continuous_orbitQuotientToBase`: a continuous map induces a continuous map
+  $`E / \operatorname{deck}(p) \to B`.
+* {forward}`TauCeti.Deck.isOpenMap_orbitQuotientToBase`: that map is open.
+* {forward}`TauCeti.Deck.IsRegular.orbitQuotientHomeomorphBase`: for a regular continuous open map,
+  $`E / \operatorname{deck}(p)` is homeomorphic to the base.
 
 ## References
 
-`UniversalCover x₀ / π₁(X, x₀) ≃ X` follows from the deck-group identification via Mathlib's
-`IsQuotientCoveringMap`; the present statement is its base-independent regular-cover form.
+$`\operatorname{UniversalCover}(x_0) / \pi_1(X, x_0) \simeq X` follows from the deck-group
+identification via Mathlib's
+{name (scope := "Mathlib.Topology.Covering.Quotient")}`IsQuotientCoveringMap`; the present statement
+is its base-independent regular-cover form.
 -/
 
 public section
@@ -56,8 +63,8 @@ lemma isOpenMap_orbitQuotientToBase (hp : IsOpenMap p) :
 
 namespace IsRegular
 
-/-- For a regular continuous open map, the deck-orbit quotient `E / deck p` is homeomorphic to
-the base. -/
+/-- For a regular continuous open map, the deck-orbit quotient $`E / \operatorname{deck}(p)` is
+homeomorphic to the base. -/
 @[expose] noncomputable def orbitQuotientHomeomorphBase (hreg : IsRegular p) (hcont : Continuous p)
     (hopen : IsOpenMap p) :
     MulAction.orbitRel.Quotient (deck p) E ≃ₜ B :=
@@ -65,7 +72,7 @@ the base. -/
     (continuous_orbitQuotientToBase hcont) (isOpenMap_orbitQuotientToBase hopen)
 
 /-- On the underlying equivalence, the orbit-quotient homeomorphism is
-`orbitQuotientEquivBase`. -/
+{name}`orbitQuotientEquivBase`. -/
 @[simp]
 lemma orbitQuotientHomeomorphBase_apply (hreg : IsRegular p) (hcont : Continuous p)
     (hopen : IsOpenMap p) (x : MulAction.orbitRel.Quotient (deck p) E) :

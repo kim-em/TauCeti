@@ -10,43 +10,49 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Sphere
 public import TauCeti.AlgebraicTopology.Singular.Sphere
 public import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 public import TauCeti.Topology.Homotopy.Antipodal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps into even-dimensional spheres with a normal field
 
-Let `S` be the unit sphere of a real inner product space `E` of dimension `n + 2`, so that `S` has
-dimension `n + 1`. The antipodal map of `S` acts on `Hₙ₊₁(S)` by `(-1) ^ (n + 2)`
-(`TauCeti.singularHomologyFunctor_map_sphere_neg`, in `TauCeti.AlgebraicTopology.Singular.Sphere`),
-so by `-1` when the dimension of `S` is even.
+Let $`S` be the unit sphere of a real inner product space $`E` of dimension $`n + 2`, so that $`S`
+has dimension $`n + 1`. The antipodal map of $`S` acts on $`H_{n+1}(S)` by $`(-1)^{n + 2}`
+({name}`TauCeti.singularHomologyFunctor_map_sphere_neg`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Sphere`), so by $`-1` when the dimension of $`S` is
+even.
 
-A continuous map `f : Y → S` with a nowhere-vanishing field orthogonal to it is homotopic to its
-antipode `-f` (`ContinuousMap.homotopic_neg_of_ne_zero_of_inner_eq_zero`). When `S` has even
-dimension, the map induced by `f` on the top homology of `S` is therefore its own negative
-(`TauCeti.singularHomologyFunctor_map_eq_neg_of_inner_eq_zero`), for coefficients in any abelian
-category. For a class `a` of `πₖ(S)`, `k ≥ 2` even, represented by a map out of the sphere `Sᵏ`
-that admits such a field, the Hurewicz class of `a` is its own negative, so `a ^ 2` lies in the
-kernel of the Hurewicz isomorphism; since `πₖ(S) ≅ ℤ` has no torsion, `a` is trivial
-(`GenLoop.mk_eq_one_of_inner_eq_zero`).
+A continuous map $`f : Y \to S` with a nowhere-vanishing field orthogonal to it is homotopic to its
+antipode $`-f` ({name}`ContinuousMap.homotopic_neg_of_ne_zero_of_inner_eq_zero`). When $`S` has even
+dimension, the map induced by $`f` on the top homology of $`S` is therefore its own negative
+({forward}`TauCeti.singularHomologyFunctor_map_eq_neg_of_inner_eq_zero`), for coefficients in any
+abelian category. For a class $`a` of $`\pi_k(S)`, $`k \ge 2` even, represented by a map out of the
+sphere $`S^k` that admits such a field, the Hurewicz class of $`a` is its own negative, so $`a^2`
+lies in the kernel of the Hurewicz isomorphism; since $`\pi_k(S) \cong \mathbb{Z}` has no torsion,
+$`a` is trivial ({forward}`GenLoop.mk_eq_one_of_inner_eq_zero`).
 
-For the identity of `S` this is the hairy ball theorem. Another instance is the first vector of a
+For the identity of $`S` this is the hairy ball theorem. Another instance is the first vector of a
 family of orthonormal two-frames, whose second vector is a normal field along it: a sphere of
 orthonormal two-frames projects to a nullhomotopic sphere in an even-dimensional sphere
-(`TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`, proved through
-`ContinuousMap.homotopyGroupMap_eq_one_of_homotopic_neg`).
+({name (scope := "TauCeti.Topology.Grassmannian.StiefelFibration.TwoFrame")}`TauCeti.finiteOrthonormalFrame.homotopyGroupMap_forgetLast_eq_const`,
+proved through
+{name (scope := "TauCeti.AlgebraicTopology.Sphere.Antipodal")}`ContinuousMap.homotopyGroupMap_eq_one_of_homotopic_neg`).
 
 ## Main results
 
-* `TauCeti.singularHomologyFunctor_map_eq_neg_of_inner_eq_zero`: a map into an even-dimensional
-  sphere with a nowhere-vanishing normal field induces its own negative on top homology.
-* `GenLoop.mk_eq_one_of_inner_eq_zero`: a class of `πₙ₊₂(Sⁿ⁺²)`, `n` even, whose sphere
-  map has a nowhere-vanishing normal field is trivial.
+* {forward}`TauCeti.singularHomologyFunctor_map_eq_neg_of_inner_eq_zero`: a map into an
+  even-dimensional sphere with a nowhere-vanishing normal field induces its own negative on top
+  homology.
+* {forward}`GenLoop.mk_eq_one_of_inner_eq_zero`: a class of $`\pi_{n+2}(S^{n+2})`, $`n` even, whose
+  sphere map has a nowhere-vanishing normal field is trivial.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5, Theorem 1.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §2.2, properties of degree
-  (the antipodal map has degree `(-1) ^ (n + 1)`), and §4.2, Corollary 4.25.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §2.2, properties of degree
+  (the antipodal map has degree $`(-1)^{n + 1}`), and §4.2, Corollary 4.25.
 -/
 
 public section
@@ -67,11 +73,11 @@ variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
 variable {Y : Type w} [TopologicalSpace Y]
 
-/-- **A map into an even-dimensional sphere with a normal field induces its own negative on top
-homology.** Let `S` be the unit sphere of a real inner product space of dimension `n + 2`, with
-`n` odd, so that `S` has even dimension `n + 1`. If `v : Y → E` is continuous, vanishes nowhere
-and is orthogonal to `f : Y → S` at every point, then `f_* = -f_*` on `Hₙ₊₁`: the map `f` is
-homotopic to its antipode, and the antipodal map acts by `-1`. -/
+/-- *A map into an even-dimensional sphere with a normal field induces its own negative on top
+homology.* Let $`S` be the unit sphere of a real inner product space of dimension $`n + 2`, with
+{lean}`n` odd, so that $`S` has even dimension $`n + 1`. If $`v : Y \to E` is continuous, vanishes
+nowhere and is orthogonal to $`f : Y \to S` at every point, then $`f_* = -f_*` on $`H_{n+1}`: the
+map {lean}`f` is homotopic to its antipode, and the antipodal map acts by $`-1`. -/
 theorem singularHomologyFunctor_map_eq_neg_of_inner_eq_zero (hE : finrank ℝ E = n + 2)
     (hn : Odd n) {f : C(Y, sphere (0 : E) 1)} {v : Y → E} (hv : Continuous v)
     (h0 : ∀ y, v y ≠ 0) (ht : ∀ y, ⟪v y, (f y : E)⟫_ℝ = 0) :
@@ -102,11 +108,11 @@ open TauCeti
 
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
-/-- **A sphere map with a nowhere-vanishing normal field is nullhomotopic in even dimensions.** Let
-`S` be the unit sphere of a real inner product space of dimension `n + 3`, with `n` even, so that
-`S` has even dimension `n + 2`. If the map `Sⁿ⁺² → S` of a generalized loop `p` at `x` admits a
-continuous nowhere-vanishing field `v` orthogonal to it, then the class of `p` in `πₙ₊₂(S, x)` is
-trivial. -/
+/-- *A sphere map with a nowhere-vanishing normal field is nullhomotopic in even dimensions.* Let
+$`S` be the unit sphere of a real inner product space of dimension $`n + 3`, with {lean}`n` even, so
+that $`S` has even dimension $`n + 2`. If the map $`S^{n+2} \to S` of a generalized loop {lean}`p`
+at {lean}`x` admits a continuous nowhere-vanishing field {lean}`v` orthogonal to it, then the class
+of {lean}`p` in $`\pi_{n+2}(S, x)` is trivial. -/
 theorem mk_eq_one_of_inner_eq_zero (hE : finrank ℝ E = n + 3) (hn : Even n)
     {x : sphere (0 : E) 1} (p : Ω^ (Fin (n + 2)) (sphere (0 : E) 1) x)
     {v : sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1 → E} (hv : Continuous v)

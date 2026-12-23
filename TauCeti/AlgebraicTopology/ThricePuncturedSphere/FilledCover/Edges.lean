@@ -9,36 +9,42 @@ public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.Basic
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.SegmentComponents
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.UpperHalfPlaneComponents
 public import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edges and positive triangles in a filled cover
 
 For a finite cover of the thrice-punctured sphere, the connected components over the open
-segment `(0, 1)` are the open edges of its dessin. This file regards those components as subsets
+segment $`(0, 1)` are the open edges of its dessin. This file regards those components as subsets
 of the filled cover and identifies their black and white endpoints. In particular, the added
-point over a component at `0` or `1` lies in the closure of an edge exactly when the corresponding
+point over a component at $`0` or $`1` lies in the closure of an edge exactly when the corresponding
 monodromy cycle contains that edge.
 
 The connected components over the open upper half-plane, the positive triangles of the dessin, are
 likewise regarded as subsets of the filled cover. They are the cells that turn around the added
-points over `∞`, which no edge reaches.
+points over $`\infty`, which no edge reaches.
 
 ## Main definitions
 
-* `FilledCover.edge`: the open edge indexed by a sheet, included in the filled cover.
-* `FilledCover.upperTriangle`: the open positive triangle indexed by a sheet, included in the
-  filled cover.
+* {forward (full := TauCeti.FilledCover.edge)}`FilledCover.edge`: the open edge indexed by a sheet,
+  included in the filled cover.
+* {forward (full := TauCeti.FilledCover.upperTriangle)}`FilledCover.upperTriangle`: the open
+  positive triangle indexed by a sheet, included in the filled cover.
 
 ## Main results
 
-* `FilledCover.exists_mk_eq_of_coe_eq_ofReal_mul`: in a chart in which the cover is a power map
-  and `(0, 1)` is the positive real axis, radial motion stays on one edge.
-* `FilledCover.center_overZero_mem_closure_edge_iff`: the black endpoints of an edge are described
-  by the cycles of `σ0`.
-* `FilledCover.center_overOne_mem_closure_edge_iff`: the white endpoints of an edge are described
-  by the cycles of `σ1`.
-* `FilledCover.center_notMem_edge`, `FilledCover.center_notMem_upperTriangle`: the added points
-  lie on no edge and in no positive triangle.
+* {forward (full := TauCeti.FilledCover.exists_mk_eq_of_coe_eq_ofReal_mul)}`FilledCover.exists_mk_eq_of_coe_eq_ofReal_mul`:
+  in a chart in which the cover is a power map and $`(0, 1)` is the positive real axis, radial
+  motion stays on one edge.
+* {forward (full := TauCeti.FilledCover.center_overZero_mem_closure_edge_iff)}`FilledCover.center_overZero_mem_closure_edge_iff`:
+  the black endpoints of an edge are described by the cycles of {forward_lean}`σ0`.
+* {forward (full := TauCeti.FilledCover.center_overOne_mem_closure_edge_iff)}`FilledCover.center_overOne_mem_closure_edge_iff`:
+  the white endpoints of an edge are described by the cycles of {forward_lean}`σ1`.
+* {forward (full := TauCeti.FilledCover.center_notMem_edge)}`FilledCover.center_notMem_edge`,
+  {forward (full := TauCeti.FilledCover.center_notMem_upperTriangle)}`FilledCover.center_notMem_upperTriangle`:
+  the added points lie on no edge and in no positive triangle.
 -/
 
 public section
@@ -56,8 +62,8 @@ local notation "𝔻*" => Set.Elem (Metric.ball (0 : ℂ) 1 \ {0})
 
 variable {E : Type*} [TopologicalSpace E] {p : E → ThricePuncturedSphere}
 
-/-- The open edge of the filled cover indexed by `i`: the connected component indexed by `i` of
-the preimage of `(0, 1)`, included into the filled surface. -/
+/-- The open edge of the filled cover indexed by {lean}`i`: the connected component indexed by
+{lean}`i` of the preimage of $`(0, 1)`, included into the filled surface. -/
 def edge {n : ℕ} (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (i : Fin n) : Set (FilledCover p) :=
   PunctureFilling.incl (chart p) ''
@@ -88,8 +94,8 @@ theorem mem_edge_iff {n : ℕ} (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} �
   · rintro ⟨x, hx, hi, rfl⟩
     exact ⟨x, ⟨hx, hi⟩, rfl⟩
 
-/-- A point of `E` lies on the open edge indexed by `i` exactly when it lies over `(0, 1)`, in the
-connected component of `p ⁻¹' (0, 1)` indexed by `i`. -/
+/-- A point of {lean}`E` lies on the open edge indexed by {lean}`i` exactly when it lies over
+$`(0, 1)`, in the connected component of $`p^{-1}((0, 1))` indexed by {lean}`i`. -/
 @[simp]
 theorem incl_mem_edge_iff {n : ℕ} (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (i : Fin n) (x : E) :
@@ -118,8 +124,8 @@ theorem center_notMem_edge {n : ℕ} (hp : IsCoveringMap p) (ν : p ⁻¹' {base
   obtain ⟨x, -, -, hx⟩ := (mem_edge_iff hp ν m _).1 h
   exact PunctureFilling.incl_ne_center x i hx
 
-/-- The open positive triangle of the filled cover indexed by `i`: the connected component indexed
-by `i` of the preimage of the upper half-plane, included into the filled surface. -/
+/-- The open positive triangle of the filled cover indexed by {lean}`i`: the connected component
+indexed by {lean}`i` of the preimage of the upper half-plane, included into the filled surface. -/
 def upperTriangle {n : ℕ} (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (i : Fin n) : Set (FilledCover p) :=
   PunctureFilling.incl (chart p) ''
@@ -140,8 +146,8 @@ theorem mem_upperTriangle_iff {n : ℕ} (hp : IsCoveringMap p) (ν : p ⁻¹' {b
   · rintro ⟨x, hx, hi, rfl⟩
     exact ⟨x, ⟨hx, hi⟩, rfl⟩
 
-/-- A point of `E` lies in the open positive triangle indexed by `i` exactly when it lies over the
-upper half-plane, in the connected component of its preimage indexed by `i`. -/
+/-- A point of {lean}`E` lies in the open positive triangle indexed by {lean}`i` exactly when it
+lies over the upper half-plane, in the connected component of its preimage indexed by {lean}`i`. -/
 @[simp]
 theorem incl_mem_upperTriangle_iff {n : ℕ} (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
     (i : Fin n) (x : E) :
@@ -157,7 +163,7 @@ theorem center_notMem_upperTriangle {n : ℕ} (hp : IsCoveringMap p)
   obtain ⟨x, -, -, hx⟩ := (mem_upperTriangle_iff hp ν m _).1 h
   exact PunctureFilling.incl_ne_center x i hx
 
-/-- The radial sequence from `w` towards the missing centre of the punctured disc. -/
+/-- The radial sequence from {lean}`w` towards the missing centre of the punctured disc. -/
 private def radialPoint (w : 𝔻*) (k : ℕ) : 𝔻* :=
   ⟨(1 / (k + 1 : ℝ)) • (w : ℂ), by
     have hk : 0 < (k + 1 : ℝ) := by positivity
@@ -184,9 +190,9 @@ private theorem tendsto_radialPoint_zero (w : 𝔻*) :
     simp [coe_radialPoint]
 
 omit [TopologicalSpace E] in
-/-- Along a map `φ : 𝔻* → E` in which `p` is `w ↦ w ^ e` in the coordinate of `D_q*`, and when
-`(0, 1)` is the positive real axis in that coordinate, a point of `𝔻*` goes over `(0, 1)` exactly
-when its `e`-th power is a positive real. -/
+/-- Along a map $`\varphi : \mathbb{D}^* \to E` in which {lean}`p` is $`w \mapsto w^e` in the
+coordinate of $`D_q^*`, and when $`(0, 1)` is the positive real axis in that coordinate, a point of
+$`\mathbb{D}^*` goes over $`(0, 1)` exactly when its {lean}`e`-th power is a positive real. -/
 theorem mem_unitSegment_iff_of_coe_coord_eq_pow {q : Puncture} {φ : 𝔻* → E} {e : ℕ}
     (hφq : ∀ w, ∃ hw : p (φ w) ∈ q.neighborhood, (q.coord ⟨p (φ w), hw⟩ : ℂ) = (w : ℂ) ^ e)
     (hseg : ∀ z (hz : z ∈ q.neighborhood),
@@ -195,10 +201,10 @@ theorem mem_unitSegment_iff_of_coe_coord_eq_pow {q : Puncture} {φ : 𝔻* → E
   obtain ⟨hw, h⟩ := hφq w
   rw [hseg _ hw, h]
 
-/-- **Radial motion does not change the edge.** Along a continuous map `φ : 𝔻* → E` in which `p`
-is `w ↦ w ^ e` in the coordinate of `D_q*`, where `(0, 1)` is the positive real axis, scaling a
-point of `𝔻*` by a positive real keeps its image over `(0, 1)` and in the same component of
-`p ⁻¹' (0, 1)`. -/
+/-- *Radial motion does not change the edge.* Along a continuous map $`\varphi : \mathbb{D}^* \to E`
+in which {lean}`p` is $`w \mapsto w^e` in the coordinate of $`D_q^*`, where $`(0, 1)` is the
+positive real axis, scaling a point of $`\mathbb{D}^*` by a positive real keeps its image over
+$`(0, 1)` and in the same component of $`p^{-1}((0, 1))`. -/
 theorem exists_mk_eq_of_coe_eq_ofReal_mul {q : Puncture} {φ : 𝔻* → E} {e : ℕ}
     (hφ : Continuous φ)
     (hφq : ∀ w, ∃ hw : p (φ w) ∈ q.neighborhood, (q.coord ⟨p (φ w), hw⟩ : ℂ) = (w : ℂ) ^ e)
@@ -245,8 +251,8 @@ theorem exists_mk_eq_of_coe_eq_ofReal_mul {q : Puncture} {φ : 𝔻* → E} {e :
   exact (connectedComponent_eq
     (pathComponent_subset_component _ (JoinedIn.joined_subtype ⟨γ, hγ⟩))).symm
 
-/-- A filling-chart centre over a puncture in whose coordinate `(0, 1)` is the positive real axis
-is in the closure of an included connected component of `p ⁻¹' (0, 1)` exactly when the chart
+/-- A filling-chart centre over a puncture in whose coordinate $`(0, 1)` is the positive real axis
+is in the closure of an included connected component of $`p^{-1}((0, 1))` exactly when the chart
 meets that component. -/
 private theorem center_mem_closure_component_iff (hp : IsCoveringMap p)
     (hfin : Finite (p ⁻¹' {basePt})) (j : FilledPoint p)
@@ -290,8 +296,8 @@ private theorem center_mem_closure_component_iff (hp : IsCoveringMap p)
         (w' := radialPoint w k) (s := 1 / (k + 1 : ℝ)) (by positivity) (by simp [real_smul]) hw
       exact ⟨_, ⟨hy, hyw.trans hc⟩, rfl⟩
 
-/-- An added point over `0` is a black endpoint of an edge exactly when its punctured-neighborhood
-component is the cycle of that edge under `σ0`. -/
+/-- An added point over $`0` is a black endpoint of an edge exactly when its punctured-neighborhood
+component is the cycle of that edge under {forward_lean}`σ0`. -/
 theorem center_overZero_mem_closure_edge_iff {n : ℕ} (hp : IsCoveringMap p)
     (ν : p ⁻¹' {basePt} ≃ Fin n) (i : Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodZero)) :
@@ -317,8 +323,8 @@ theorem center_overZero_mem_closure_edge_iff {n : ℕ} (hp : IsCoveringMap p)
     obtain ⟨w, rfl⟩ := hxrange
     exact ⟨w, hx, hi⟩
 
-/-- An added point over `1` is a white endpoint of an edge exactly when its punctured-neighborhood
-component is the cycle of that edge under `σ1`. -/
+/-- An added point over $`1` is a white endpoint of an edge exactly when its punctured-neighborhood
+component is the cycle of that edge under {forward_lean}`σ1`. -/
 theorem center_overOne_mem_closure_edge_iff {n : ℕ} (hp : IsCoveringMap p)
     (ν : p ⁻¹' {basePt} ≃ Fin n) (i : Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodOne)) :

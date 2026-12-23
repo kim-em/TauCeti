@@ -8,30 +8,34 @@ module
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Fiber.Transport
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck orbits on fibres
 
 This file packages the quotient of a single fibre by the restricted deck action. Mathlib
-already provides the generic orbit quotient `MulAction.orbitRel.Quotient`; the declarations
+already provides the generic orbit quotient {name}`MulAction.orbitRel.Quotient`; the declarations
 here are the deck-specific spelling and transport API used when pointed covers are compared
 with unpointed covers.
 
-For a map `p : E → B` and a base point `b : B`, `Deck.FiberOrbitQuotient p b` is the set of
-orbits of the action of `deck p` on the fibre `p ⁻¹' {b}`. An over-base homeomorphism
-identifies the corresponding quotients by transporting fibre points and conjugating deck
-transformations. Regularity of the deck action is equivalently surjectivity of `p` together
-with each of these fibre-orbit quotients being a subsingleton.
+For a map $`p : E \to B` and a base point $`b : B`, {forward}`Deck.FiberOrbitQuotient` of $`p` and
+$`b` is the set of orbits of the action of $`\operatorname{deck}(p)` on the fibre
+{forward_lean}`p ⁻¹' {b}`. An over-base homeomorphism identifies the corresponding quotients by
+transporting fibre points and conjugating deck transformations. Regularity of the deck action is
+equivalently surjectivity of $`p` together with each of these fibre-orbit quotients being a
+subsingleton.
 
 ## Main declarations
 
-* `TauCeti.Deck.FiberOrbitQuotient`: the deck-orbit quotient of one fibre.
-* `TauCeti.Deck.fiberOrbitClass`: the quotient map from a fibre to its deck orbit.
-* `TauCeti.Deck.fiberOrbitClass_eq_iff`: equality of fibre-orbit classes is membership in
+* {forward}`TauCeti.Deck.FiberOrbitQuotient`: the deck-orbit quotient of one fibre.
+* {forward}`TauCeti.Deck.fiberOrbitClass`: the quotient map from a fibre to its deck orbit.
+* {forward}`TauCeti.Deck.fiberOrbitClass_eq_iff`: equality of fibre-orbit classes is membership in
   the same deck orbit.
-* `TauCeti.Deck.fiberOrbitQuotientEquiv`: fibre-orbit quotients are invariant under an
+* {forward}`TauCeti.Deck.fiberOrbitQuotientEquiv`: fibre-orbit quotients are invariant under an
   over-base homeomorphism.
-* `TauCeti.Deck.isRegular_iff_surjective_subsingleton_fiberOrbitQuotient`: regularity is
+* {forward}`TauCeti.Deck.isRegular_iff_surjective_subsingleton_fiberOrbitQuotient`: regularity is
   surjectivity plus subsingleton fibre-orbit quotients.
 
 ## References
@@ -49,7 +53,7 @@ namespace Deck
 variable {E F G B : Type*} [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace G]
   {p : E → B} {q : F → B} {r : G → B} {b : B}
 
-/-- The quotient of the fibre over `b` by the restricted action of the deck group. -/
+/-- The quotient of the fibre over {lean}`b` by the restricted action of the deck group. -/
 abbrev FiberOrbitQuotient (p : E → B) (b : B) : Type _ :=
   MulAction.orbitRel.Quotient (deck p) (p ⁻¹' {b})
 
@@ -63,7 +67,7 @@ lemma fiberOrbitClass_eq_mk (e : p ⁻¹' {b}) :
   rfl
 
 /-- Two fibre points have the same deck-orbit class exactly when they lie in the same deck
-orbit. This uses the orientation of `MulAction.orbitRel_apply`: the left point is a member of
+orbit. This uses the orientation of {name}`MulAction.orbitRel_apply`: the left point is a member of
 the orbit of the right point. -/
 lemma fiberOrbitClass_eq_iff (e e' : p ⁻¹' {b}) :
     fiberOrbitClass e = fiberOrbitClass e' ↔ e ∈ MulAction.orbit (deck p) e' := by

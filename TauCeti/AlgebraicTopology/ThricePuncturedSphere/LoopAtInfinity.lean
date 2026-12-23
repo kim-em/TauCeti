@@ -12,59 +12,86 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The peripheral element at infinity is a loop around infinity
 
-The peripheral element `periphInf` of `π₁(ℂ ∖ {0, 1}, 1/2)` is *defined* as
-`(periph1 * periph0)⁻¹`, so that the three peripheral elements have product one. This file proves
-that it is what its name says: the class of a loop around the third puncture `∞`.
+The peripheral element {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periphInf` of
+$`\pi_1(\mathbb{C} \setminus \{0, 1\}, 1/2)` is _defined_ as
+{forward_lean (ns := TauCeti.ThricePuncturedSphere)}`(periph1 * periph0)⁻¹`, so that the three
+peripheral elements have product one. This file proves that it is what its name says: the class of a
+loop around the third puncture $`\infty`.
 
-Let `δ` be the circle `|z| = 3`, traversed counterclockwise once from the point
-`p₊ = 1/2 + (√35/2)·i`, and let `α₊` be the vertical segment from the basepoint `1/2` up to `p₊`.
-The circle `δ` separates the punctures `0` and `1` from `∞`, and the main theorem is
+Let {forward (full := TauCeti.ThricePuncturedSphere.δ)}`δ` be the circle $`|z| = 3`, traversed
+counterclockwise once from the point $`p_+ = 1/2 + (\sqrt{35}/2)\cdot i`, and let $`\alpha_+` be the
+vertical segment from the basepoint $`1/2` up to $`p_+`. The circle
+{forward (full := TauCeti.ThricePuncturedSphere.δ)}`δ` separates the punctures $`0` and $`1` from
+$`\infty`, and the main theorem is
 
-  `α₊ · δ · α₊.symm ≃ γ0 · γ1`
+  $`\alpha_+ \cdot \delta \cdot \alpha_+^{-1} \simeq \gamma_0 \cdot \gamma_1`
 
-as paths in `ℂ ∖ {0, 1}`, where `γ0` and `γ1` are the peripheral loops around `0` and `1`.
-Consequently `periph1 * periph0` is the class of `α₊ · δ · α₊.symm`, and `periphInf` is the class of
-the circle `|z| = 3` traversed **clockwise** in the affine coordinate `z`, transported to the
-basepoint along `α₊`. In the chart `w = 1/z` at `∞` the same circle runs counterclockwise.
+as paths in $`\mathbb{C} \setminus \{0, 1\}`, where {forward_lean}`γ0` and {forward_lean}`γ1` are
+the peripheral loops around $`0` and $`1`. Consequently
+{forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periph1 * periph0` is the class of
+$`\alpha_+ \cdot \delta \cdot \alpha_+^{-1}`, and
+{forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periphInf` is the class of the circle
+$`|z| = 3` traversed *clockwise* in the affine coordinate $`z`, transported to the basepoint along
+$`\alpha_+`. In the chart $`w = 1/z` at $`\infty` the same circle runs counterclockwise.
 
-The anharmonic self-homeomorphism `z ↦ z / (z − 1)` of `ℂ ∖ {0, 1}` fixes the puncture `0` and
-exchanges `1` with `∞`, so it gives a second description of `periphInf`: the image of the loop `γ1`
-around `1`. The map moves the basepoint `1/2` to `−1`; transporting back along the path `α₋₁` from
-`−1` to `1/2` through the closed upper half-plane, it induces an automorphism `mob1InfMulAut` of
-`π₁(ℂ ∖ {0, 1}, 1/2)`, and
+The anharmonic self-homeomorphism $`z \mapsto z / (z - 1)` of $`\mathbb{C} \setminus \{0, 1\}` fixes
+the puncture $`0` and exchanges $`1` with $`\infty`, so it gives a second description of
+{forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periphInf`: the image of the loop
+{forward_lean}`γ1` around $`1`. The map moves the basepoint $`1/2` to $`-1`; transporting back along
+the path $`\alpha_{-1}` from $`-1` to $`1/2` through the closed upper half-plane, it induces an
+automorphism {forward (full := TauCeti.ThricePuncturedSphere.mob1InfMulAut)}`mob1InfMulAut` of
+$`\pi_1(\mathbb{C} \setminus \{0, 1\}, 1/2)`, and
 
-  `mob1InfMulAut periph0 = periph0`,  `mob1InfMulAut periph1 = periphInf`.
+  {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`mob1InfMulAut periph0 = periph0`,
+  {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`mob1InfMulAut periph1 = periphInf`.
 
-These values are what identify pulling covers back along `z ↦ z / (z − 1)` with the exchange of
-the branch points `1` and `∞` on permutation triples.
+These values are what identify pulling covers back along $`z \mapsto z / (z - 1)` with the exchange
+of the branch points $`1` and $`\infty` on permutation triples.
 
 ## Main declarations
 
-* `TauCeti.ThricePuncturedSphere.pPlus`: the point `1/2 + (√35/2)·i` of the circle `|z| = 3`.
-* `TauCeti.ThricePuncturedSphere.αPlus`: the vertical segment from `1/2` to `pPlus`.
-* `TauCeti.ThricePuncturedSphere.δ`: the circle `|z| = 3`, counterclockwise from `pPlus`, with
-  `norm_coe_δ`.
-* `TauCeti.ThricePuncturedSphere.αPlus_trans_δ_trans_symm_homotopic_γ0_trans_γ1`:
-  `α₊ · δ · α₊.symm ≃ γ0 · γ1`.
-* `TauCeti.ThricePuncturedSphere.periph1_mul_periph0_eq_fromPath`,
-  `TauCeti.ThricePuncturedSphere.periphInf_eq_fromPath`: `periph1 * periph0` is the class of
-  `α₊ · δ · α₊.symm`, and `periphInf` is the class of `α₊ · δ.symm · α₊.symm`.
-* `TauCeti.ThricePuncturedSphere.αMob1Inf`: the path from `−1` to `1/2` through the upper
-  half-plane, with `range_αMob1Inf_subset`.
-* `TauCeti.ThricePuncturedSphere.mob1InfMulAut`: the automorphism of `π₁(ℂ ∖ {0, 1}, 1/2)` induced
-  by `z ↦ z / (z − 1)` and `α₋₁`, with `mob1InfMulAut_periph0`, `mob1InfMulAut_periph1` and
-  `mob1InfMulAut_periphInf`, and the values `mob1InfMulAut_symm_periph0` and
-  `mob1InfMulAut_symm_periph1` of its inverse.
+* {forward}`TauCeti.ThricePuncturedSphere.pPlus`: the point $`1/2 + (\sqrt{35}/2)\cdot i` of the
+  circle $`|z| = 3`.
+* {forward}`TauCeti.ThricePuncturedSphere.αPlus`: the vertical segment from $`1/2` to
+  {forward (full := TauCeti.ThricePuncturedSphere.pPlus)}`pPlus`.
+* {forward}`TauCeti.ThricePuncturedSphere.δ`: the circle $`|z| = 3`, counterclockwise from
+  {forward (full := TauCeti.ThricePuncturedSphere.pPlus)}`pPlus`, with
+  {forward (full := TauCeti.ThricePuncturedSphere.norm_coe_δ)}`norm_coe_δ`.
+* {forward}`TauCeti.ThricePuncturedSphere.αPlus_trans_δ_trans_symm_homotopic_γ0_trans_γ1`:
+  $`\alpha_+ \cdot \delta \cdot \alpha_+^{-1} \simeq \gamma_0 \cdot \gamma_1`.
+* {forward}`TauCeti.ThricePuncturedSphere.periph1_mul_periph0_eq_fromPath`,
+  {forward}`TauCeti.ThricePuncturedSphere.periphInf_eq_fromPath`:
+  {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periph1 * periph0` is the class of
+  $`\alpha_+ \cdot \delta \cdot \alpha_+^{-1}`, and
+  {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periphInf` is the class of
+  $`\alpha_+ \cdot \delta^{-1} \cdot \alpha_+^{-1}`.
+* {forward}`TauCeti.ThricePuncturedSphere.αMob1Inf`: the path from $`-1` to $`1/2` through the upper
+  half-plane, with
+  {forward (full := TauCeti.ThricePuncturedSphere.range_αMob1Inf_subset)}`range_αMob1Inf_subset`.
+* {forward}`TauCeti.ThricePuncturedSphere.mob1InfMulAut`: the automorphism of
+  $`\pi_1(\mathbb{C} \setminus \{0, 1\}, 1/2)` induced by $`z \mapsto z / (z - 1)` and
+  $`\alpha_{-1}`, with
+  {forward (full := TauCeti.ThricePuncturedSphere.mob1InfMulAut_periph0)}`mob1InfMulAut_periph0`,
+  {forward (full := TauCeti.ThricePuncturedSphere.mob1InfMulAut_periph1)}`mob1InfMulAut_periph1` and
+  {forward (full := TauCeti.ThricePuncturedSphere.mob1InfMulAut_periphInf)}`mob1InfMulAut_periphInf`,
+  and the values
+  {forward (full := TauCeti.ThricePuncturedSphere.mob1InfMulAut_symm_periph0)}`mob1InfMulAut_symm_periph0`
+  and
+  {forward (full := TauCeti.ThricePuncturedSphere.mob1InfMulAut_symm_periph1)}`mob1InfMulAut_symm_periph1`
+  of its inverse.
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
-  pp. 125–126 (the loops around `0`, `1` and `∞` of the thrice-punctured sphere).
+  pp. 125–126 (the loops around $`0`, $`1` and $`\infty` of the thrice-punctured sphere).
 -/
 
 public section
@@ -75,10 +102,10 @@ namespace TauCeti
 
 namespace ThricePuncturedSphere
 
-/-! ### The circle `|z| = 3` and the segment joining it to the basepoint -/
+/-! ### The circle $`|z| = 3` and the segment joining it to the basepoint -/
 
-/-- The point `p₊ = 1/2 + (√35/2)·i`, where the circle `|z| = 3` meets the line `re z = 1/2` in the
-upper half-plane. -/
+/-- The point $`p_+ = 1/2 + (\sqrt{35}/2)\cdot i`, where the circle $`|z| = 3` meets the line
+{forward_lean}`re z = 1/2` in the upper half-plane. -/
 noncomputable def pPlus : ThricePuncturedSphere :=
   ⟨1 / 2 + √35 / 2 * I, fun h ↦ by simpa using congrArg re h, fun h ↦ by
     have := congrArg re h
@@ -88,7 +115,8 @@ noncomputable def pPlus : ThricePuncturedSphere :=
 theorem coe_pPlus : (pPlus : ℂ) = 1 / 2 + √35 / 2 * I :=
   (rfl)
 
-/-- The vertical segment `α₊` from the basepoint `1/2` up to `p₊ = 1/2 + (√35/2)·i`. -/
+/-- The vertical segment $`\alpha_+` from the basepoint $`1/2` up to
+$`p_+ = 1/2 + (\sqrt{35}/2)\cdot i`. -/
 noncomputable def αPlus : Path basePt pPlus where
   toFun t := ⟨1 / 2 + (t * (√35 / 2) : ℝ) * I, fun h ↦ by simpa using congrArg re h, fun h ↦ by
     have := congrArg re h
@@ -125,9 +153,10 @@ private theorem circleMap_θ₀ : circleMap 0 3 θ₀ = 1 / 2 + √35 / 2 * I :=
 private theorem circleMap_θ₀_add_two_pi : circleMap 0 3 (θ₀ + 2 * π) = 1 / 2 + √35 / 2 * I := by
   rw [(periodic_circleMap 0 3) θ₀, circleMap_θ₀]
 
-/-- The circle `|z| = 3`, traversed counterclockwise once from `p₊`:
-`t ↦ 3·exp(i(arccos(1/6) + 2πt))`, where `p₊ = 3·exp(i·arccos(1/6))`. It separates the punctures
-`0` and `1` from `∞`. -/
+/-- The circle $`|z| = 3`, traversed counterclockwise once from $`p_+`:
+$`t \mapsto 3\cdot\exp(i(\operatorname{arccos}(1/6) + 2\pi t))`, where
+$`p_+ = 3\cdot\exp(i\cdot\operatorname{arccos}(1/6))`. It separates the punctures $`0` and $`1` from
+$`\infty`. -/
 noncomputable def δ : Path pPlus pPlus where
   toFun t := ⟨circleMap 0 3 (θ₀ + 2 * π * t), by
     have hnorm : ‖circleMap 0 3 (θ₀ + 2 * π * t)‖ = 3 := by simp [norm_circleMap_zero]
@@ -140,8 +169,8 @@ noncomputable def δ : Path pPlus pPlus where
 theorem coe_δ (t : unitInterval) : (δ t : ℂ) = circleMap 0 3 (arccos (1 / 6) + 2 * π * t) :=
   (rfl)
 
-/-- The loop `δ` lies on the circle of radius `3` about `0`, which bounds a punctured disc about
-`∞` containing neither `0` nor `1`. -/
+/-- The loop {name}`δ` lies on the circle of radius $`3` about $`0`, which bounds a punctured disc
+about $`\infty` containing neither $`0` nor $`1`. -/
 -- `coe_δ` and `norm_circleMap_zero` already simplify this statement; marking it `@[simp]`
 -- would fail the simpNF linter.
 theorem norm_coe_δ (t : unitInterval) : ‖(δ t : ℂ)‖ = 3 := by
@@ -149,8 +178,8 @@ theorem norm_coe_δ (t : unitInterval) : ‖(δ t : ℂ)‖ = 3 := by
 
 /-! ### The closed upper and lower half-planes -/
 
-/-- The closed half-plane `0 ≤ ε · im z` of `ℂ`, with the punctures `0` and `1` removed from its
-boundary line, is star-convex about `ε · i`. -/
+/-- The closed half-plane $`0 \le \varepsilon \cdot im z` of $`\mathbb{C}`, with the punctures $`0`
+and $`1` removed from its boundary line, is star-convex about $`\varepsilon \cdot i`. -/
 private theorem starConvex_setOf_mul_im {ε : ℝ} (hε : ε ≠ 0) :
     StarConvex ℝ (ε * I) {w : ℂ | (w ≠ 0 ∧ w ≠ 1) ∧ 0 ≤ ε * w.im} := by
   rintro w ⟨⟨hw₀, hw₁⟩, hw⟩ a b ha hb hab
@@ -169,7 +198,8 @@ private theorem starConvex_setOf_mul_im {ε : ℝ} (hε : ε ≠ 0) :
   rw [him]
   nlinarith [mul_nonneg hb hw, mul_nonneg ha (sq_nonneg ε)]
 
-/-- The closed half-plane `0 ≤ ε · im z` of the thrice-punctured sphere is simply connected. -/
+/-- The closed half-plane $`0 \le \varepsilon \cdot im z` of the thrice-punctured sphere is simply
+connected. -/
 private theorem isSimplyConnected_setOf_mul_im {ε : ℝ} (hε : ε ≠ 0) :
     IsSimplyConnected {z : ThricePuncturedSphere | 0 ≤ ε * (z : ℂ).im} := by
   rw [← isOpenEmbedding_coe.isEmbedding.isSimplyConnected_image]
@@ -185,15 +215,15 @@ private theorem isSimplyConnected_setOf_mul_im {ε : ℝ} (hε : ε ≠ 0) :
 
 /-! ### The cut points -/
 
-/-- The time `1/2`, at which `γ0` passes through `−1/2` and `γ1` through `3/2`. -/
+/-- The time $`1/2`, at which {name}`γ0` passes through $`-1/2` and {name}`γ1` through $`3/2`. -/
 private noncomputable def tHalf : unitInterval := ⟨1 / 2, by norm_num, by norm_num⟩
 
-/-- The time `(π − θ₀)/(2π)`, at which `δ` passes through `−3`. -/
+/-- The time $`(\pi - \theta_0)/(2\pi)`, at which {name}`δ` passes through $`-3`. -/
 private noncomputable def tNeg : unitInterval :=
   ⟨(π - θ₀) / (2 * π), div_nonneg (by linarith [θ₀_lt_pi]) (by positivity),
     (div_le_one (by positivity)).2 (by linarith [θ₀_pos, pi_pos])⟩
 
-/-- The time `(2π − θ₀)/(2π)`, at which `δ` passes through `3`. -/
+/-- The time $`(2\pi - \theta_0)/(2\pi)`, at which {name}`δ` passes through $`3`. -/
 private noncomputable def tPos : unitInterval :=
   ⟨(2 * π - θ₀) / (2 * π), div_nonneg (by linarith [θ₀_lt_pi, pi_pos]) (by positivity),
     (div_le_one (by positivity)).2 (by linarith [θ₀_pos])⟩
@@ -233,8 +263,8 @@ private theorem coe_δ_tPos : (δ tPos : ℂ) = (3 : ℝ) := by
   rw [coe_δ, θ₀_add_two_pi_mul_tPos]
   simp [circleMap]
 
-/-- The segment of the real axis between two real points `z = a` and `w = b` of `ℂ ∖ {0, 1}`
-lying on the same side of `0` and on the same side of `1`. -/
+/-- The segment of the real axis between two real points $`z = a` and $`w = b` of
+$`\mathbb{C} \setminus \{0, 1\}` lying on the same side of $`0` and on the same side of $`1`. -/
 private noncomputable def realSegment (z w : ThricePuncturedSphere) (a b : ℝ) (hz : (z : ℂ) = a)
     (hw : (w : ℂ) = b) (h₀ : 0 < a * b) (h₁ : 0 < (a - 1) * (b - 1)) : Path z w where
   toFun t := ⟨((1 - t) * a + t * b : ℝ),
@@ -257,12 +287,12 @@ private theorem range_realSegment_subset (z w : ThricePuncturedSphere) (a b : �
   rintro _ ⟨t, rfl⟩
   simp [realSegment]
 
-/-- The segment of the real axis from `−1/2 = γ0 (1/2)` to `−3 = δ tNeg`. -/
+/-- The segment of the real axis from $`-1/2 = \gamma_0(1/2)` to $`-3` = {lean}`δ tNeg`. -/
 private noncomputable def segNeg : Path (γ0 tHalf) (δ tNeg) :=
   realSegment _ _ (-(1 / 2)) (-3) (by rw [coe_γ0_tHalf, ofReal_neg]) coe_δ_tNeg (by norm_num)
     (by norm_num)
 
-/-- The segment of the real axis from `3/2 = γ1 (1/2)` to `3 = δ tPos`. -/
+/-- The segment of the real axis from $`3/2 = \gamma_1(1/2)` to $`3` = {lean}`δ tPos`. -/
 private noncomputable def segPos : Path (γ1 tHalf) (δ tPos) :=
   realSegment _ _ (3 / 2) 3 coe_γ1_tHalf coe_δ_tPos (by norm_num) (by norm_num)
 
@@ -285,28 +315,28 @@ private theorem im_coe_γ0 (t : unitInterval) : (γ0 t : ℂ).im = 1 / 2 * Real.
 private theorem im_coe_γ1 (t : unitInterval) : (γ1 t : ℂ).im = -(1 / 2) * Real.sin (2 * π * t) := by
   simp only [coe_γ1, circleMap, add_im, one_im, zero_add, im_ofReal_mul, exp_ofReal_mul_I_im]
 
-/-- The arc of `δ` from `p₊` counterclockwise to `−3`, in the upper half-plane. -/
+/-- The arc of {name}`δ` from $`p_+` counterclockwise to $`-3`, in the upper half-plane. -/
 private noncomputable def δ₁ : Path pPlus (δ tNeg) := (δ.subpath 0 tNeg).cast δ.source.symm rfl
 
-/-- The arc of `δ` from `−3` counterclockwise to `3`, in the lower half-plane. -/
+/-- The arc of {name}`δ` from $`-3` counterclockwise to $`3`, in the lower half-plane. -/
 private noncomputable def δ₂ : Path (δ tNeg) (δ tPos) := δ.subpath tNeg tPos
 
-/-- The arc of `δ` from `3` counterclockwise to `p₊`, in the upper half-plane. -/
+/-- The arc of {name}`δ` from $`3` counterclockwise to $`p_+`, in the upper half-plane. -/
 private noncomputable def δ₃ : Path (δ tPos) pPlus := (δ.subpath tPos 1).cast rfl δ.target.symm
 
-/-- The upper half of `γ0`, from `1/2` to `−1/2`. -/
+/-- The upper half of {name}`γ0`, from $`1/2` to $`-1/2`. -/
 private noncomputable def γ0₁ : Path basePt (γ0 tHalf) :=
   (γ0.subpath 0 tHalf).cast γ0.source.symm rfl
 
-/-- The lower half of `γ0`, from `−1/2` to `1/2`. -/
+/-- The lower half of {name}`γ0`, from $`-1/2` to $`1/2`. -/
 private noncomputable def γ0₂ : Path (γ0 tHalf) basePt :=
   (γ0.subpath tHalf 1).cast rfl γ0.target.symm
 
-/-- The lower half of `γ1`, from `1/2` to `3/2`. -/
+/-- The lower half of {name}`γ1`, from $`1/2` to $`3/2`. -/
 private noncomputable def γ1₁ : Path basePt (γ1 tHalf) :=
   (γ1.subpath 0 tHalf).cast γ1.source.symm rfl
 
-/-- The upper half of `γ1`, from `3/2` to `1/2`. -/
+/-- The upper half of {name}`γ1`, from $`3/2` to $`1/2`. -/
 private noncomputable def γ1₂ : Path (γ1 tHalf) basePt :=
   (γ1.subpath tHalf 1).cast rfl γ1.target.symm
 
@@ -334,9 +364,9 @@ private theorem range_αPlus_subset : range αPlus ⊆ {z | 0 ≤ (z : ℂ).im} 
   rintro _ ⟨t, rfl⟩
   simpa using mul_nonneg t.property.1 (by positivity : (0 : ℝ) ≤ √35 / 2)
 
-/-- A subpath of a path whose imaginary part is `r * sin (a + 2 * π * u)` stays in the region
-where the imaginary part satisfies `P`, as soon as `r * sin θ` does on the corresponding interval
-of angles. -/
+/-- A subpath of a path whose imaginary part is $`r \cdot \sin (a + 2 \cdot \pi \cdot u)` stays in
+the region where the imaginary part satisfies {lean}`P`, as soon as $`r \cdot \sin \theta` does on
+the corresponding interval of angles. -/
 private theorem _root_.Path.range_subpath_subset_of_im {x y : ThricePuncturedSphere}
     (p : Path x y) {r a : ℝ}
     (hp : ∀ u : unitInterval, (p u : ℂ).im = r * Real.sin (a + 2 * π * u))
@@ -402,9 +432,10 @@ private theorem range_realSegment_subset_lower (z w : ThricePuncturedSphere) (a 
 
 /-! ### The loop at infinity -/
 
-/-- **The big circle is the product of the two small ones.** The circle `|z| = 3`, traversed
-counterclockwise and transported to the basepoint `1/2` along the vertical segment `α₊`, is
-homotopic in `ℂ ∖ {0, 1}` to the loop `γ0` around `0` followed by the loop `γ1` around `1`. -/
+/-- *The big circle is the product of the two small ones.* The circle $`|z| = 3`, traversed
+counterclockwise and transported to the basepoint $`1/2` along the vertical segment $`\alpha_+`, is
+homotopic in $`\mathbb{C} \setminus \{0, 1\}` to the loop {name}`γ0` around $`0` followed by the
+loop {name}`γ1` around $`1`. -/
 theorem αPlus_trans_δ_trans_symm_homotopic_γ0_trans_γ1 :
     ((αPlus.trans δ).trans αPlus.symm).Homotopic (γ0.trans γ1) := by
   -- the three pairs of pieces, each pair in a common closed half-plane
@@ -434,17 +465,18 @@ theorem αPlus_trans_δ_trans_symm_homotopic_γ0_trans_γ1 :
   rw [mk_δ, mk_γ0, mk_γ1]
   grind
 
-/-- `periph1 * periph0`, the class of `γ0` followed by `γ1`, is the class of the circle `|z| = 3`
-traversed counterclockwise and transported to the basepoint along `α₊`. -/
+/-- {lean}`periph1 * periph0`, the class of {name}`γ0` followed by {name}`γ1`, is the class of the
+circle $`|z| = 3` traversed counterclockwise and transported to the basepoint along $`\alpha_+`. -/
 theorem periph1_mul_periph0_eq_fromPath :
     periph1 * periph0 = FundamentalGroup.fromPath ⟦(αPlus.trans δ).trans αPlus.symm⟧ := by
   rw [periph1_def, periph0_def, FundamentalGroup.mul_def]
   exact CategoryTheory.End.ext
     (Path.Homotopic.Quotient.eq.2 αPlus_trans_δ_trans_symm_homotopic_γ0_trans_γ1).symm
 
-/-- **The peripheral element at infinity is the loop around infinity.** `periphInf` is the class of
-the circle `|z| = 3` traversed clockwise in the affine coordinate `z`, transported to the basepoint
-along `α₊`. In the chart `w = 1/z` at `∞` this circle runs counterclockwise about `w = 0`. -/
+/-- *The peripheral element at infinity is the loop around infinity.* {name}`periphInf` is the class
+of the circle $`|z| = 3` traversed clockwise in the affine coordinate $`z`, transported to the
+basepoint along $`\alpha_+`. In the chart $`w = 1/z` at $`\infty` this circle runs counterclockwise
+about $`w = 0`. -/
 theorem periphInf_eq_fromPath :
     periphInf = FundamentalGroup.fromPath ⟦(αPlus.trans δ.symm).trans αPlus.symm⟧ := by
   rw [periphInf_def, periph1_mul_periph0_eq_fromPath, FundamentalGroup.inv_def]
@@ -455,14 +487,15 @@ theorem periphInf_eq_fromPath :
   -- the class of the reversed loop is the inverse class by definition (`mk_symm` is `rfl`)
   exact CategoryTheory.End.ext (Path.Homotopic.Quotient.eq.2 h)
 
-/-! ### The anharmonic map exchanging `1` and `∞`
+/-! ### The anharmonic map exchanging $`1` and $`\infty`
 
-The self-homeomorphism `mob1Inf : z ↦ z / (z − 1)` fixes the puncture `0`, exchanges the punctures
-`1` and `∞`, and moves the basepoint `1/2` to `−1`. It has real coefficients and reverses the sign
-of the imaginary part, so it exchanges the closed upper and lower half-planes, and the half-plane
-decomposition of the previous section computes the images of the peripheral loops as well. -/
+The self-homeomorphism {name}`mob1Inf` : $`z \mapsto z / (z - 1)` fixes the puncture $`0`, exchanges
+the punctures $`1` and $`\infty`, and moves the basepoint $`1/2` to $`-1`. It has real coefficients
+and reverses the sign of the imaginary part, so it exchanges the closed upper and lower half-planes,
+and the half-plane decomposition of the previous section computes the images of the peripheral loops
+as well. -/
 
-/-- `z ↦ z / (z − 1)` reverses the sign of the imaginary part. -/
+/-- $`z \mapsto z / (z - 1)` reverses the sign of the imaginary part. -/
 private theorem im_coe_mob1Inf (z : ThricePuncturedSphere) :
     (mob1Inf z : ℂ).im = -(z : ℂ).im / normSq ((z : ℂ) - 1) := by
   rw [coe_mob1Inf, div_im, sub_re, sub_im, one_re, one_im, sub_zero]
@@ -478,7 +511,8 @@ private theorem im_coe_mob1Inf_nonneg {z : ThricePuncturedSphere} (hz : (z : ℂ
   rw [im_coe_mob1Inf]
   exact div_nonneg (neg_nonneg.2 hz) (normSq_nonneg _)
 
-/-- `z ↦ z / (z − 1)` carries a path in the closed upper half-plane into the closed lower one. -/
+/-- $`z \mapsto z / (z - 1)` carries a path in the closed upper half-plane into the closed lower
+one. -/
 private theorem range_map_mob1Inf_subset_lower {x y : ThricePuncturedSphere} {γ : Path x y}
     (h : range γ ⊆ {z | 0 ≤ (z : ℂ).im}) :
     range (γ.map mob1Inf.continuous) ⊆ {z | (z : ℂ).im ≤ 0} := by
@@ -486,7 +520,8 @@ private theorem range_map_mob1Inf_subset_lower {x y : ThricePuncturedSphere} {γ
   rw [Set.mem_ofPred_eq, Path.map_coe, Function.comp_apply]
   exact im_coe_mob1Inf_nonpos (h ⟨t, rfl⟩)
 
-/-- `z ↦ z / (z − 1)` carries a path in the closed lower half-plane into the closed upper one. -/
+/-- $`z \mapsto z / (z - 1)` carries a path in the closed lower half-plane into the closed upper
+one. -/
 private theorem range_map_mob1Inf_subset_upper {x y : ThricePuncturedSphere} {γ : Path x y}
     (h : range γ ⊆ {z | (z : ℂ).im ≤ 0}) :
     range (γ.map mob1Inf.continuous) ⊆ {z | 0 ≤ (z : ℂ).im} := by
@@ -504,48 +539,53 @@ private theorem coe_mob1Inf_γ1_tHalf : (mob1Inf (γ1 tHalf) : ℂ) = (3 : ℝ) 
   push_cast
   norm_num
 
-/-- The segment of the real axis from `−1 = mob1Inf (1/2)` to `−1/2 = γ0 (1/2)`. -/
+/-- The segment of the real axis from $`-1 = \operatorname{mob1Inf}(1/2)` to
+$`-1/2 = \gamma_0(1/2)`. -/
 private noncomputable def segLeft : Path (mob1Inf basePt) (γ0 tHalf) :=
   realSegment _ _ (-1) (-(1 / 2)) (by rw [coe_mob1Inf_basePt]; norm_num)
     (by rw [coe_γ0_tHalf, ofReal_neg])
     (by norm_num) (by norm_num)
 
-/-- The segment of the real axis from `1/3 = mob1Inf (−1/2)` to the basepoint `1/2`. -/
+/-- The segment of the real axis from $`1/3 = \operatorname{mob1Inf}(-1/2)` to the basepoint $`1/2`.
+-/
 private noncomputable def segMid : Path (mob1Inf (γ0 tHalf)) basePt :=
   realSegment _ _ (1 / 3) (1 / 2) coe_mob1Inf_γ0_tHalf (by rw [coe_basePt]; norm_num)
     (by norm_num) (by norm_num)
 
-/-- The segment of the real axis from `3/2 = γ1 (1/2)` to `3 = mob1Inf (3/2)`. -/
+/-- The segment of the real axis from $`3/2 = \gamma_1(1/2)` to $`3 = \operatorname{mob1Inf}(3/2)`.
+-/
 private noncomputable def segRight : Path (γ1 tHalf) (mob1Inf (γ1 tHalf)) :=
   realSegment _ _ (3 / 2) 3 coe_γ1_tHalf coe_mob1Inf_γ1_tHalf (by norm_num) (by norm_num)
 
-/-- The path `α₋₁` from `−1 = mob1Inf (1/2)` to the basepoint `1/2` through the closed upper
-half-plane: along the real axis to `−1/2`, then along the upper half of the circle `|z| = 1/2`
-(`range_αMob1Inf_subset`). Any two such paths are homotopic, the closed upper half-plane of
-`ℂ ∖ {0, 1}` being simply connected. -/
+/-- The path $`\alpha_{-1}` from $`-1 = \operatorname{mob1Inf}(1/2)` to the basepoint $`1/2` through
+the closed upper half-plane: along the real axis to $`-1/2`, then along the upper half of the circle
+$`|z| = 1/2` ({forward}`range_αMob1Inf_subset`). Any two such paths are homotopic, the closed upper
+half-plane of $`\mathbb{C} \setminus \{0, 1\}` being simply connected. -/
 noncomputable def αMob1Inf : Path (mob1Inf basePt) basePt :=
   segLeft.trans γ0₁.symm
 
-/-- The path `α₋₁` runs in the closed upper half-plane. -/
+/-- The path $`\alpha_{-1}` runs in the closed upper half-plane. -/
 theorem range_αMob1Inf_subset : range αMob1Inf ⊆ {z | 0 ≤ (z : ℂ).im} := by
   rw [αMob1Inf, Path.trans_range, Path.symm_range]
   exact union_subset (range_realSegment_subset_upper ..) range_γ0₁_subset
 
-/-- The automorphism of `π₁(ℂ ∖ {0, 1}, 1/2)` induced by `z ↦ z / (z − 1)`: the isomorphism onto
-`π₁(ℂ ∖ {0, 1}, −1)` induced by the map, followed by the change of basepoint back to `1/2` along
-`α₋₁`. It sends the class of a loop `γ` to the class of `α₋₁⁻¹ ⬝ (mob1Inf ∘ γ) ⬝ α₋₁`. -/
+/-- The automorphism of $`\pi_1(\mathbb{C} \setminus \{0, 1\}, 1/2)` induced by
+$`z \mapsto z / (z - 1)`: the isomorphism onto $`\pi_1(\mathbb{C} \setminus \{0, 1\}, -1)` induced
+by the map, followed by the change of basepoint back to $`1/2` along $`\alpha_{-1}`. It sends the
+class of a loop $`\gamma` to the class of
+$`\alpha_{-1}^{-1} \cdot (\operatorname{mob1Inf} \circ \gamma) \cdot \alpha_{-1}`. -/
 noncomputable def mob1InfMulAut : MulAut (FundamentalGroup ThricePuncturedSphere basePt) :=
   (FundamentalGroup.homeomorphMulEquiv mob1Inf basePt).trans
     (FundamentalGroup.fundamentalGroupMulEquivOfPath αMob1Inf)
 
-/-- `mob1InfMulAut` is the isomorphism induced by `z ↦ z / (z − 1)` followed by the change of
-basepoint along `α₋₁`. -/
+/-- {name}`mob1InfMulAut` is the isomorphism induced by $`z \mapsto z / (z - 1)` followed by the
+change of basepoint along $`\alpha_{-1}`. -/
 theorem mob1InfMulAut_def :
     mob1InfMulAut = (FundamentalGroup.homeomorphMulEquiv mob1Inf basePt).trans
       (FundamentalGroup.fundamentalGroupMulEquivOfPath αMob1Inf) :=
   (rfl)
 
-/-- The value of `mob1InfMulAut` on the class of a loop. -/
+/-- The value of {name}`mob1InfMulAut` on the class of a loop. -/
 private theorem mob1InfMulAut_fromPath (γ : Path basePt basePt) :
     mob1InfMulAut (FundamentalGroup.fromPath (.mk γ)) =
       FundamentalGroup.fromPath ((Path.Homotopic.Quotient.mk αMob1Inf.symm).trans
@@ -557,8 +597,8 @@ private theorem mob1InfMulAut_fromPath (γ : Path basePt basePt) :
   erw [FundamentalGroup.fundamentalGroupMulEquivOfPath_apply]
   rfl
 
-/-- The class of the image of a loop under `z ↦ z / (z − 1)` is the product of the classes of the
-images of its two halves at the time `1/2`. -/
+/-- The class of the image of a loop under $`z \mapsto z / (z - 1)` is the product of the classes of
+the images of its two halves at the time $`1/2`. -/
 private theorem mk_map_mob1Inf {γ : Path basePt basePt} {p : Path basePt (γ tHalf)}
     {q : Path (γ tHalf) basePt}
     (h : Path.Homotopic.Quotient.mk γ =
@@ -570,7 +610,7 @@ private theorem mk_map_mob1Inf {γ : Path basePt basePt} {p : Path basePt (γ tH
   exact (Path.Homotopic.Quotient.eq.1 (h.trans (Path.Homotopic.Quotient.mk_trans _ _).symm)).map
     ⟨mob1Inf, mob1Inf.continuous⟩
 
-/-- **`z ↦ z / (z − 1)` fixes the peripheral element at `0`.** -/
+/-- *$`z \mapsto z / (z - 1)` fixes the peripheral element at $`0`.* -/
 @[simp]
 theorem mob1InfMulAut_periph0 : mob1InfMulAut periph0 = periph0 := by
   -- The image of `γ0` is the circle `|z + 1/3| = 2/3`, through `−1` and `1/3`. Its lower half,
@@ -598,9 +638,9 @@ theorem mob1InfMulAut_periph0 : mob1InfMulAut periph0 = periph0 := by
     Path.Homotopic.Quotient.mk_symm]
   grind
 
-/-- **`z ↦ z / (z − 1)` carries the peripheral element at `1` to the peripheral element at `∞`.**
-The image of the loop `γ1` around `1` is a loop around `∞`, and transported back to the basepoint
-along `α₋₁` its class is `periphInf`. -/
+/-- *$`z \mapsto z / (z - 1)` carries the peripheral element at $`1` to the peripheral element at
+$`\infty`.* The image of the loop {name}`γ1` around $`1` is a loop around $`\infty`, and transported
+back to the basepoint along $`\alpha_{-1}` its class is {name}`periphInf`. -/
 @[simp]
 theorem mob1InfMulAut_periph1 : mob1InfMulAut periph1 = periphInf := by
   -- The image of `γ1` is the circle `|z − 1| = 2`, run clockwise from `−1`. Its upper half, from
@@ -643,8 +683,8 @@ theorem mob1InfMulAut_periph1 : mob1InfMulAut periph1 = periphInf := by
     Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
     Path.Homotopic.Quotient.trans_assoc, hcancel, hcancel', Path.Homotopic.Quotient.trans_symm]
 
-/-- `z ↦ z / (z − 1)` carries the peripheral element at `∞` to the conjugate
-`periph0⁻¹ * periph1 * periph0` of the peripheral element at `1`. -/
+/-- $`z \mapsto z / (z - 1)` carries the peripheral element at $`\infty` to the conjugate
+{lean}`periph0⁻¹ * periph1 * periph0` of the peripheral element at $`1`. -/
 @[simp]
 theorem mob1InfMulAut_periphInf :
     mob1InfMulAut periphInf = periph0⁻¹ * periph1 * periph0 := by
@@ -652,13 +692,14 @@ theorem mob1InfMulAut_periphInf :
     periphInf_def]
   group
 
-/-- The inverse of `mob1InfMulAut` fixes `periph0`. -/
+/-- The inverse of {name}`mob1InfMulAut` fixes {name}`periph0`. -/
 @[simp]
 theorem mob1InfMulAut_symm_periph0 : mob1InfMulAut.symm periph0 = periph0 := by
   rw [MulEquiv.symm_apply_eq, mob1InfMulAut_periph0]
 
-/-- The inverse of `mob1InfMulAut` carries `periph1` to `periph1⁻¹ * periphInf * periph1`, the
-second component of the branch-point operation exchanging `1` and `∞`. -/
+/-- The inverse of {name}`mob1InfMulAut` carries {name}`periph1` to
+{lean}`periph1⁻¹ * periphInf * periph1`, the second component of the branch-point operation
+exchanging $`1` and $`\infty`. -/
 @[simp]
 theorem mob1InfMulAut_symm_periph1 :
     mob1InfMulAut.symm periph1 = periph1⁻¹ * periphInf * periph1 := by

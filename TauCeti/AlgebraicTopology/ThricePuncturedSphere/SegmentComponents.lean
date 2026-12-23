@@ -11,50 +11,56 @@ import Mathlib.Topology.Algebra.Module.LocallyConvex
 import TauCeti.Analysis.Convex.SimplyConnected
 import TauCeti.Analysis.Complex.OpenSegment
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edges of the dessin of a cover of the thrice-punctured sphere
 
-Let `p : E → ℂ ∖ {0, 1}` be a covering map whose fibre over the basepoint `1/2` is numbered by
-`ν : p ⁻¹' {1/2} ≃ Fin n`, with monodromy triple `(σ0, σ1, σinf)`. The dessin d'enfants of the
-cover is drawn on `E` by the preimage of the real segment from `0` to `1`: its edges are the
-connected components of the preimage of the open segment `(0, 1)`, and its black and white
-vertices are the points added over `0` and `1` when the cover is compactified, that is, the
-connected components of the preimages of the punctured neighborhoods
+Let $`p : E \to \mathbb{C} \setminus \{0, 1\}` be a covering map whose fibre over the basepoint
+$`1/2` is numbered by $`\nu : p^{-1}(\{1/2\}) \simeq \operatorname{Fin}(n)`, with monodromy triple
+$`(\sigma_0, \sigma_1, \sigma_{\infty})`. The dessin d'enfants of the cover is drawn on $`E` by the
+preimage of the real segment from $`0` to $`1`: its edges are the connected components of the
+preimage of the open segment $`(0, 1)`, and its black and white vertices are the points added over
+$`0` and $`1` when the cover is compactified, that is, the connected components of the preimages of
+the punctured neighborhoods
 
-* `D₀* = {z | ‖z‖ < 1/2}` and `D₁* = {z | ‖z - 1‖ < 1/2}`,
+* $`D_0^* = \{z \mid \|z\| < 1/2\}` and $`D_1^* = \{z \mid \|z - 1\| < 1/2\}`,
 
-which are the cycles of `σ0` and of `σ1`
-(`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` and its analogue at `1`).
+which are the cycles of {forward_lean}`σ0` and of {forward_lean}`σ1`
+({name}`IsCoveringMap.sameCycleQuotientσ0EquivConnectedComponents` and its analogue at $`1`).
 
 This file identifies the edges and their incidences with the combinatorial dessin of the triple
-(`TauCeti.PermutationTriple.ribbonGraph`), whose edges are the sheets `Fin n` and whose black and
-white ends of the sheet `i` are its cycles under `σ0` and `σ1`:
+({name (scope := "TauCeti.Combinatorics.RibbonGraph.OfPermutationTriple")}`TauCeti.PermutationTriple.ribbonGraph`),
+whose edges are the sheets {forward_lean}`Fin n` and whose black and white ends of the sheet $`i`
+are its cycles under {forward_lean}`σ0` and {forward_lean}`σ1`:
 
-* the segment `(0, 1)` is simply connected, so each component of its preimage contains exactly
-  one point of the fibre over `1/2`, and the components are numbered by the sheets;
-* the edge of the sheet `i` meets exactly one component over `D₀*`, the one of the cycle of `i`
-  under `σ0`, and exactly one component over `D₁*`, the one of the cycle of `i` under `σ1`.
+* the segment $`(0, 1)` is simply connected, so each component of its preimage contains exactly
+  one point of the fibre over $`1/2`, and the components are numbered by the sheets;
+* the edge of the sheet $`i` meets exactly one component over $`D_0^*`, the one of the cycle of $`i`
+  under {forward_lean}`σ0`, and exactly one component over $`D_1^*`, the one of the cycle of $`i`
+  under {forward_lean}`σ1`.
 
 After compactification, an edge meets the component of an added point exactly when that point is
 an end of the closure of the edge, so these are the incidences of the embedded graph.
 
 ## Main declarations
 
-* `TauCeti.ThricePuncturedSphere.unitSegment`: the open real segment `(0, 1)`.
-* `IsCoveringMap.finEquivConnectedComponentsUnitSegment`: the sheets are the connected components
-  of `p ⁻¹' (0, 1)`, the sheet `i` going to the component of the point it numbers.
-* `IsCoveringMap.exists_common_point_iff_eq_sameCycleQuotientσ0`,
-  `IsCoveringMap.exists_common_point_iff_eq_sameCycleQuotientσ1`: the edge of the sheet `i`
-  meets a component over `D₀*` (respectively `D₁*`) exactly when that component is the cycle of
-  `i` under `σ0` (respectively `σ1`).
+* {forward}`TauCeti.ThricePuncturedSphere.unitSegment`: the open real segment $`(0, 1)`.
+* {forward}`IsCoveringMap.finEquivConnectedComponentsUnitSegment`: the sheets are the connected
+  components of $`p^{-1}((0, 1))`, the sheet $`i` going to the component of the point it numbers.
+* {forward}`IsCoveringMap.exists_common_point_iff_eq_sameCycleQuotientσ0`,
+  {forward}`IsCoveringMap.exists_common_point_iff_eq_sameCycleQuotientσ1`: the edge of the sheet
+  $`i` meets a component over $`D_0^*` (respectively $`D_1^*`) exactly when that component is the
+  cycle of $`i` under {forward_lean}`σ0` (respectively {forward_lean}`σ1`).
 
 ## References
 
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
-  §4.2 (the dessin of a Belyi map is the preimage of `[0, 1]`) and §4.3 (its monodromy).
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, Encyclopaedia of
+  §4.2 (the dessin of a Belyi map is the preimage of $`[0, 1]`) and §4.3 (its monodromy).
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, Encyclopaedia of
   Mathematical Sciences 141, Springer, 2004, §1.3 and §1.5.
 -/
 
@@ -68,10 +74,11 @@ open ThricePuncturedSphere Equiv Equiv.Perm Set Topology
 
 namespace ThricePuncturedSphere
 
-/-! ### The open segment `(0, 1)` -/
+/-! ### The open segment $`(0, 1)` -/
 
-/-- The open real segment `(0, 1)` in the thrice-punctured sphere, along which the edges of the
-dessin of a cover are drawn: the preimage of the open segment `openSegment ℝ 0 1` of `ℂ`. -/
+/-- The open real segment $`(0, 1)` in the thrice-punctured sphere, along which the edges of the
+dessin of a cover are drawn: the preimage of the open segment
+$`\operatorname{openSegment}(\mathbb{R}, 0, 1)` of $`\mathbb{C}`. -/
 def unitSegment : Set ThricePuncturedSphere :=
   ((↑) : ThricePuncturedSphere → ℂ) ⁻¹' openSegment ℝ 0 1
 
@@ -91,12 +98,13 @@ theorem isClosed_unitSegment : IsClosed unitSegment := by
   rw [← preimage_segment_zero_one, ← closure_openSegment]
   exact isClosed_closure.preimage continuous_subtypeVal
 
-/-- The basepoint `1/2` lies on the segment `(0, 1)`. -/
+/-- The basepoint $`1/2` lies on the segment $`(0, 1)`. -/
 theorem basePt_mem_unitSegment : basePt ∈ unitSegment := by
   simp only [mem_unitSegment, coe_basePt]
   norm_num
 
-/-- In the coordinate `z ↦ 2 * z` of `D₀*`, the segment `(0, 1)` is the positive real axis. -/
+/-- In the coordinate $`z \mapsto 2 \cdot z` of $`D_0^*`, the segment $`(0, 1)` is the positive real
+axis. -/
 theorem mem_unitSegment_iff_coord_zero (z : ThricePuncturedSphere)
     (hz : z ∈ Puncture.zero.neighborhood) :
     z ∈ unitSegment ↔ (Puncture.zero.coord ⟨z, hz⟩ : ℂ).im = 0 ∧
@@ -113,8 +121,8 @@ theorem mem_unitSegment_iff_coord_zero (z : ThricePuncturedSphere)
   · rintro ⟨h0, h1⟩
     exact ⟨by linarith, by linarith, hre⟩
 
-/-- In the coordinate `z ↦ 2 * (1 - z)` of `D₁*`, the segment `(0, 1)` is the positive real
-axis. -/
+/-- In the coordinate $`z \mapsto 2 \cdot (1 - z)` of $`D_1^*`, the segment $`(0, 1)` is the
+positive real axis. -/
 theorem mem_unitSegment_iff_coord_one (z : ThricePuncturedSphere)
     (hz : z ∈ Puncture.one.neighborhood) :
     z ∈ unitSegment ↔ (Puncture.one.coord ⟨z, hz⟩ : ℂ).im = 0 ∧
@@ -133,8 +141,8 @@ theorem mem_unitSegment_iff_coord_one (z : ThricePuncturedSphere)
   · rintro ⟨h0, h1⟩
     exact ⟨by linarith, hre, by linarith⟩
 
-/-- A set of `ℂ` lying in the strip `0 < re z < 1` contains neither puncture, so it is the image
-of its preimage in the thrice-punctured sphere. -/
+/-- A set of $`\mathbb{C}` lying in the strip $`0 < \operatorname{re}(z) < 1` contains neither
+puncture, so it is the image of its preimage in the thrice-punctured sphere. -/
 private theorem image_coe_preimage_coe {T : Set ℂ} (hT : ∀ w ∈ T, 0 < w.re ∧ w.re < 1) :
     ((↑) : ThricePuncturedSphere → ℂ) '' ((↑) ⁻¹' T) = T := by
   have h : ((↑) : ThricePuncturedSphere → ℂ) '' ((↑) ⁻¹' T) = {w : ℂ | w ≠ 0 ∧ w ≠ 1} ∩ T :=
@@ -145,21 +153,22 @@ private theorem image_coe_preimage_coe {T : Set ℂ} (hT : ∀ w ∈ T, 0 < w.re
   · rintro rfl
     simpa using (hT _ hw).2
 
-/-- A nonempty convex set of `ℂ` in the strip `0 < re z < 1`, viewed in the thrice-punctured
-sphere, is simply connected. -/
+/-- A nonempty convex set of $`\mathbb{C}` in the strip $`0 < \operatorname{re}(z) < 1`, viewed in
+the thrice-punctured sphere, is simply connected. -/
 private theorem isSimplyConnected_preimage_coe {T : Set ℂ} (hT : Convex ℝ T) (hne : T.Nonempty)
     (hT01 : ∀ w ∈ T, 0 < w.re ∧ w.re < 1) :
     IsSimplyConnected (((↑) : ThricePuncturedSphere → ℂ) ⁻¹' T) := by
   rw [← isOpenEmbedding_coe.isEmbedding.isSimplyConnected_image, image_coe_preimage_coe hT01]
   exact hT.isSimplyConnected hne
 
-/-- The segment `(0, 1)` is simply connected. -/
+/-- The segment $`(0, 1)` is simply connected. -/
 theorem isSimplyConnected_unitSegment : IsSimplyConnected unitSegment :=
   isSimplyConnected_preimage_coe (convex_openSegment 0 1)
     ⟨1 / 2, Complex.mem_openSegment_zero_one.2 ⟨by norm_num, by norm_num, by norm_num⟩⟩
     fun _ hw => (Complex.mem_openSegment_zero_one.1 hw).2
 
-/-- The segment `(0, 1)` is locally path connected, being homeomorphic to a convex set of `ℂ`. -/
+/-- The segment $`(0, 1)` is locally path connected, being homeomorphic to a convex set of
+$`\mathbb{C}`. -/
 instance : LocallyPathConnectedSpace unitSegment := by
   have := (convex_openSegment (𝕜 := ℝ) (0 : ℂ) 1).locallyPathConnectedSpace
   have hf : IsEmbedding fun z : unitSegment => ((z : ThricePuncturedSphere) : ℂ) :=
@@ -171,7 +180,7 @@ instance : LocallyPathConnectedSpace unitSegment := by
     exact image_coe_preimage_coe fun _ hw => (Complex.mem_openSegment_zero_one.1 hw).2
   exact (hf.toHomeomorph.trans (Homeomorph.setCongr hrange)).symm.locallyPathConnectedSpace
 
-/-- The part `(0, 1/2)` of the segment inside the punctured neighborhood of `0` is simply
+/-- The part $`(0, 1/2)` of the segment inside the punctured neighborhood of $`0` is simply
 connected. -/
 private theorem isSimplyConnected_unitSegment_inter_puncturedNeighborhoodZero :
     IsSimplyConnected (unitSegment ∩ puncturedNeighborhoodZero) := by
@@ -191,7 +200,7 @@ private theorem isSimplyConnected_unitSegment_inter_puncturedNeighborhoodZero :
   rw [mem_ofPred_eq]
   norm_num [Complex.norm_div]
 
-/-- The part `(1/2, 1)` of the segment inside the punctured neighborhood of `1` is simply
+/-- The part $`(1/2, 1)` of the segment inside the punctured neighborhood of $`1` is simply
 connected. -/
 private theorem isSimplyConnected_unitSegment_inter_puncturedNeighborhoodOne :
     IsSimplyConnected (unitSegment ∩ puncturedNeighborhoodOne) := by
@@ -220,22 +229,23 @@ variable {n : ℕ} {E : Type*} [TopologicalSpace E] {p : E → ThricePuncturedSp
   (hp : IsCoveringMap p) (ν : p ⁻¹' {basePt} ≃ Fin n)
 
 include hp in
-/-- The preimage of the segment `(0, 1)` is locally path connected, as a cover of it. -/
+/-- The preimage of the segment $`(0, 1)` is locally path connected, as a cover of it. -/
 private theorem locallyPathConnectedSpace_preimage_unitSegment :
     LocallyPathConnectedSpace (p ⁻¹' unitSegment) :=
   (hp.restrictPreimage unitSegment).isLocalHomeomorph.locallyPathConnectedSpace
 
-/-- **The edges are the sheets.** The connected components of the preimage of the segment
-`(0, 1)` are numbered by the sheets: since the segment is simply connected, each component
-contains exactly one point of the fibre over the basepoint `1/2`, and the sheet `i` goes to the
-component of the point `ν.symm i`. These components are the edges of the dessin of the cover. -/
+/-- *The edges are the sheets.* The connected components of the preimage of the segment $`(0, 1)`
+are numbered by the sheets: since the segment is simply connected, each component contains exactly
+one point of the fibre over the basepoint $`1/2`, and the sheet $`i` goes to the component of the
+point {lean}`ν.symm` of $`i`. These components are the edges of the dessin of the cover. -/
 def _root_.IsCoveringMap.finEquivConnectedComponentsUnitSegment :
     Fin n ≃ ConnectedComponents (p ⁻¹' unitSegment) :=
   haveI := locallyPathConnectedSpace_preimage_unitSegment hp
   (ν.symm.trans (hp.fiberEquivZerothHomotopy isSimplyConnected_unitSegment
     basePt_mem_unitSegment)).trans connectedComponentsEquivZerothHomotopy.symm
 
-/-- The edge of the sheet `i` is the component of the point of the fibre that `i` numbers. -/
+/-- The edge of the sheet {lean}`i` is the component of the point of the fibre that {lean}`i`
+numbers. -/
 @[simp]
 theorem _root_.IsCoveringMap.finEquivConnectedComponentsUnitSegment_apply (i : Fin n) :
     hp.finEquivConnectedComponentsUnitSegment ν i =
@@ -256,8 +266,8 @@ section Ends
 variable {S : Set ThricePuncturedSphere} {y : ThricePuncturedSphere} {α : Path basePt y}
 
 include hp in
-/-- The endpoint of the lift of a path `α` of `(0, 1)` from the point of the sheet `i` lies on the
-edge of the sheet `i`. -/
+/-- The endpoint of the lift of a path {lean}`α` of $`(0, 1)` from the point of the sheet {lean}`i`
+lies on the edge of the sheet {lean}`i`. -/
 private theorem finEquivConnectedComponentsUnitSegment_eq_mk (hα : ∀ t, α t ∈ unitSegment)
     (i : Fin n) (hmem : (hp.monodromy (.mk α) (ν.symm i) : E) ∈ p ⁻¹' unitSegment) :
     hp.finEquivConnectedComponentsUnitSegment ν i = ConnectedComponents.mk ⟨_, hmem⟩ := by
@@ -266,9 +276,10 @@ private theorem finEquivConnectedComponentsUnitSegment_eq_mk (hα : ∀ t, α t 
     ((joinedIn_iff_joined hmem _).1 (hp.joinedIn_preimage_monodromy α hα (ν.symm i)).symm)
 
 include hp in
-/-- Let `α` be a path of `(0, 1)` from the basepoint to `y ∈ S`, where `(0, 1) ∩ S` is simply
-connected. A point `x` over `(0, 1) ∩ S` lies in the same component of `p ⁻¹' S` as the endpoint of
-the lift of `α` from the sheet of the edge through `x`. -/
+/-- Let {lean}`α` be a path of $`(0, 1)` from the basepoint to $`y \in S`, where $`(0, 1) \cap S` is
+simply connected. A point {lean}`x` over $`(0, 1) \cap S` lies in the same component of
+{lean}`p ⁻¹' S` as the endpoint of the lift of {lean}`α` from the sheet of the edge through
+{lean}`x`. -/
 private theorem mk_eq_mk_monodromy (hyS : y ∈ unitSegment ∩ S)
     (hS : IsSimplyConnected (unitSegment ∩ S)) (hα : ∀ t, α t ∈ unitSegment) {x : E}
     (hx : p x ∈ unitSegment) (hxS : p x ∈ S)
@@ -303,22 +314,23 @@ private theorem mk_eq_mk_monodromy (hyS : y ∈ unitSegment ∩ S)
 
 end Ends
 
-/-! ### The black ends: the puncture `0` -/
+/-! ### The black ends: the puncture $`0` -/
 
-/-- The point `1/4` lies on the segment `(0, 1)`. -/
+/-- The point $`1/4` lies on the segment $`(0, 1)`. -/
 private theorem zeroBasePt_mem_unitSegment :
     (zeroBasePt : ThricePuncturedSphere) ∈ unitSegment := by
   simp only [mem_unitSegment, coe_zeroBasePt]
   norm_num
 
-/-- The path `αZero` from `1/2` to `1/4` runs along the segment `(0, 1)`. -/
+/-- The path {name}`αZero` from $`1/2` to $`1/4` runs along the segment $`(0, 1)`. -/
 private theorem αZero_mem_unitSegment (t : unitInterval) : αZero t ∈ unitSegment := by
   simp only [mem_unitSegment, coe_αZero, Complex.ofReal_im, Complex.ofReal_re, true_and]
   constructor <;> linarith [t.property.1, t.property.2]
 
-/-- **The black end of an edge is the cycle of its sheet under `σ0`.** A point `x` lying both over
-the segment `(0, 1)` and over the punctured neighborhood `D₀*` of `0` lies in the component of
-`p ⁻¹' D₀*` of the cycle under `σ0` of the sheet numbering the edge through `x`. -/
+/-- *The black end of an edge is the cycle of its sheet under {forward_lean}`σ0`.* A point {lean}`x`
+lying both over the segment $`(0, 1)` and over the punctured neighborhood $`D_0^*` of $`0` lies in
+the component of $`p^{-1}(D_0^*)` of the cycle under {forward_lean}`σ0` of the sheet numbering the
+edge through {lean}`x`. -/
 theorem _root_.IsCoveringMap.mk_eq_sameCycleQuotientσ0EquivConnectedComponents {x : E}
     (hx : p x ∈ unitSegment) (hx0 : p x ∈ puncturedNeighborhoodZero) :
     ConnectedComponents.mk (⟨x, hx0⟩ : p ⁻¹' puncturedNeighborhoodZero) =
@@ -328,7 +340,8 @@ theorem _root_.IsCoveringMap.mk_eq_sameCycleQuotientσ0EquivConnectedComponents 
   exact mk_eq_mk_monodromy hp ν ⟨zeroBasePt_mem_unitSegment, zeroBasePt.property⟩
     isSimplyConnected_unitSegment_inter_puncturedNeighborhoodZero αZero_mem_unitSegment hx hx0 _
 
-/-- The endpoint over `1/4` of the lift of `αZero` from the sheet `i` lies on the edge of `i`. -/
+/-- The endpoint over $`1/4` of the lift of {name}`αZero` from the sheet {lean}`i` lies on the edge
+of {lean}`i`. -/
 theorem _root_.IsCoveringMap.finEquivConnectedComponentsUnitSegment_eq_mk_monodromy_αZero
     (i : Fin n) :
     hp.finEquivConnectedComponentsUnitSegment ν i = ConnectedComponents.mk
@@ -337,9 +350,12 @@ theorem _root_.IsCoveringMap.finEquivConnectedComponentsUnitSegment_eq_mk_monodr
         exact zeroBasePt_mem_unitSegment⟩ :=
   finEquivConnectedComponentsUnitSegment_eq_mk hp ν αZero_mem_unitSegment i _
 
-/-- **The black incidences of the dessin.** The edge of the sheet `i` meets a component `b` of the
-preimage of the punctured neighborhood `D₀*` of `0` exactly when `b` is the component of the cycle
-of `i` under `σ0`, the black end of the sheet `i` in `TauCeti.PermutationTriple.ribbonGraph`. -/
+/-- *The black incidences of the dessin.* The edge of the sheet {lean}`i` meets a component
+{lean}`b` of the preimage of the punctured neighborhood $`D_0^*` of $`0` exactly when {lean}`b` is
+the component of the cycle of {lean}`i` under {forward_lean}`σ0`, the black end of the sheet
+{lean}`i` in
+{name (scope := "TauCeti.Combinatorics.RibbonGraph.OfPermutationTriple")}`TauCeti.PermutationTriple.ribbonGraph`.
+-/
 theorem _root_.IsCoveringMap.exists_common_point_iff_eq_sameCycleQuotientσ0 (i : Fin n)
     (b : ConnectedComponents (p ⁻¹' puncturedNeighborhoodZero)) :
     (∃ (x : E) (hx : p x ∈ unitSegment) (hx0 : p x ∈ puncturedNeighborhoodZero),
@@ -356,22 +372,23 @@ theorem _root_.IsCoveringMap.exists_common_point_iff_eq_sameCycleQuotientσ0 (i 
     · exact (hp.finEquivConnectedComponentsUnitSegment_eq_mk_monodromy_αZero ν i).symm
     · exact (hp.sameCycleQuotientσ0EquivConnectedComponents_mk ν i).symm
 
-/-! ### The white ends: the puncture `1` -/
+/-! ### The white ends: the puncture $`1` -/
 
-/-- The point `3/4` lies on the segment `(0, 1)`. -/
+/-- The point $`3/4` lies on the segment $`(0, 1)`. -/
 private theorem oneBasePt_mem_unitSegment :
     (oneBasePt : ThricePuncturedSphere) ∈ unitSegment := by
   simp only [mem_unitSegment, coe_oneBasePt]
   norm_num
 
-/-- The path `αOne` from `1/2` to `3/4` runs along the segment `(0, 1)`. -/
+/-- The path {name}`αOne` from $`1/2` to $`3/4` runs along the segment $`(0, 1)`. -/
 private theorem αOne_mem_unitSegment (t : unitInterval) : αOne t ∈ unitSegment := by
   simp only [mem_unitSegment, coe_αOne, Complex.ofReal_im, Complex.ofReal_re, true_and]
   constructor <;> linarith [t.property.1, t.property.2]
 
-/-- **The white end of an edge is the cycle of its sheet under `σ1`.** A point `x` lying both over
-the segment `(0, 1)` and over the punctured neighborhood `D₁*` of `1` lies in the component of
-`p ⁻¹' D₁*` of the cycle under `σ1` of the sheet numbering the edge through `x`. -/
+/-- *The white end of an edge is the cycle of its sheet under {forward_lean}`σ1`.* A point {lean}`x`
+lying both over the segment $`(0, 1)` and over the punctured neighborhood $`D_1^*` of $`1` lies in
+the component of $`p^{-1}(D_1^*)` of the cycle under {forward_lean}`σ1` of the sheet numbering the
+edge through {lean}`x`. -/
 theorem _root_.IsCoveringMap.mk_eq_sameCycleQuotientσ1EquivConnectedComponents {x : E}
     (hx : p x ∈ unitSegment) (hx1 : p x ∈ puncturedNeighborhoodOne) :
     ConnectedComponents.mk (⟨x, hx1⟩ : p ⁻¹' puncturedNeighborhoodOne) =
@@ -381,7 +398,8 @@ theorem _root_.IsCoveringMap.mk_eq_sameCycleQuotientσ1EquivConnectedComponents 
   exact mk_eq_mk_monodromy hp ν ⟨oneBasePt_mem_unitSegment, oneBasePt.property⟩
     isSimplyConnected_unitSegment_inter_puncturedNeighborhoodOne αOne_mem_unitSegment hx hx1 _
 
-/-- The endpoint over `3/4` of the lift of `αOne` from the sheet `i` lies on the edge of `i`. -/
+/-- The endpoint over $`3/4` of the lift of {name}`αOne` from the sheet {lean}`i` lies on the edge
+of {lean}`i`. -/
 theorem _root_.IsCoveringMap.finEquivConnectedComponentsUnitSegment_eq_mk_monodromy_αOne
     (i : Fin n) :
     hp.finEquivConnectedComponentsUnitSegment ν i = ConnectedComponents.mk
@@ -390,9 +408,12 @@ theorem _root_.IsCoveringMap.finEquivConnectedComponentsUnitSegment_eq_mk_monodr
         exact oneBasePt_mem_unitSegment⟩ :=
   finEquivConnectedComponentsUnitSegment_eq_mk hp ν αOne_mem_unitSegment i _
 
-/-- **The white incidences of the dessin.** The edge of the sheet `i` meets a component `w` of the
-preimage of the punctured neighborhood `D₁*` of `1` exactly when `w` is the component of the cycle
-of `i` under `σ1`, the white end of the sheet `i` in `TauCeti.PermutationTriple.ribbonGraph`. -/
+/-- *The white incidences of the dessin.* The edge of the sheet {lean}`i` meets a component
+{lean}`w` of the preimage of the punctured neighborhood $`D_1^*` of $`1` exactly when {lean}`w` is
+the component of the cycle of {lean}`i` under {forward_lean}`σ1`, the white end of the sheet
+{lean}`i` in
+{name (scope := "TauCeti.Combinatorics.RibbonGraph.OfPermutationTriple")}`TauCeti.PermutationTriple.ribbonGraph`.
+-/
 theorem _root_.IsCoveringMap.exists_common_point_iff_eq_sameCycleQuotientσ1 (i : Fin n)
     (w : ConnectedComponents (p ⁻¹' puncturedNeighborhoodOne)) :
     (∃ (x : E) (hx : p x ∈ unitSegment) (hx1 : p x ∈ puncturedNeighborhoodOne),

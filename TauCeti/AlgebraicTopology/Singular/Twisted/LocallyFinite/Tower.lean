@@ -9,54 +9,62 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Milnor.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally finite chains as an inverse limit of relative chains
 
-Let `K₀ ⊆ K₁ ⊆ ⋯` be a compact exhaustion of a space `X` and let `L` be a local coefficient system
-on `X`. The relative twisted chain complexes `C(X, X \ Kₙ; L)`, with the quotient maps
-`C(X, X \ Kₙ₊₁; L) ⟶ C(X, X \ Kₙ; L)` of the triples `(X, X \ Kₙ, X \ Kₙ₊₁)`, form a tower of
-chain complexes whose transition maps are surjective in every degree
-(`TauCeti.LocalCoefficientSystem.relativeChainComplexTower`).
+Let $`K_0 \subseteq K_1 \subseteq \cdots` be a compact exhaustion of a space $`X` and let $`L` be a
+local coefficient system on $`X`. The relative twisted chain complexes $`C(X, X \setminus K_n; L)`,
+with the quotient maps $`C(X, X \setminus K_{n+1}; L) \to C(X, X \setminus K_n; L)` of the triples
+$`(X, X \setminus K_n, X \setminus K_{n+1})`, form a tower of chain complexes whose transition maps
+are surjective in every degree
+({forward}`TauCeti.LocalCoefficientSystem.relativeChainComplexTower`).
 
-For a pair `(X, B)` with `X \ B` compact, a locally finite chain has only finitely many simplices
-with nonzero coefficient meeting `X \ B`, and the class in `C(X, B; L)` of its part on those
-simplices is linear in the chain and commutes with the boundaries
-(`TopPair.locallyFiniteChainComplexToRelative`), compatibly with the quotient maps of triples
-(`TauCeti.TopTriple.locallyFiniteChainComplexToRelative_comp_twistedChainComplexTotalToOuter`).
-For the pairs `(X, X \ Kₙ)` these chain maps form a cone over the tower, and this cone is a limit
-(`TauCeti.LocalCoefficientSystem.isLimitLocallyFiniteChainComplexCone`): a compatible family of
-relative chains has well-defined coefficients on every simplex, since a simplex meets some `Kₙ`,
-and the resulting family of coefficients is locally finite, since every point has a neighbourhood
-contained in some `Kₙ`, on which only finitely many coefficients of a finite chain are nonzero.
+For a pair $`(X, B)` with $`X \setminus B` compact, a locally finite chain has only finitely many
+simplices with nonzero coefficient meeting $`X \setminus B`, and the class in $`C(X, B; L)` of its
+part on those simplices is linear in the chain and commutes with the boundaries
+({forward}`TopPair.locallyFiniteChainComplexToRelative`), compatibly with the quotient maps of
+triples
+({forward}`TauCeti.TopTriple.locallyFiniteChainComplexToRelative_comp_twistedChainComplexTotalToOuter`).
+For the pairs $`(X, X \setminus K_n)` these chain maps form a cone over the tower, and this cone is
+a limit ({forward}`TauCeti.LocalCoefficientSystem.isLimitLocallyFiniteChainComplexCone`): a
+compatible family of relative chains has well-defined coefficients on every simplex, since a simplex
+meets some $`K_n`, and the resulting family of coefficients is locally finite, since every point has
+a neighbourhood contained in some $`K_n`, on which only finitely many coefficients of a finite chain
+are nonzero.
 
 Because the transitions are surjective, the Milnor sequence of a tower of complexes applies to this
 limit, so Borel–Moore homology sits in the short exact sequence
-`0 → lim¹ₙ H_{j+1}(X, X \ Kₙ; L) → H^{BM}_j(X; L) → limₙ H_j(X, X \ Kₙ; L) → 0`
-(`TauCeti.LocalCoefficientSystem.limOneToBorelMooreHomology_injective`,
-`TauCeti.LocalCoefficientSystem.exact_limOneToBorelMooreHomology_borelMooreHomologyToLim`,
-`TauCeti.LocalCoefficientSystem.borelMooreHomologyToLim_surjective`), whose right-hand map is
-induced by the relative classes (`TauCeti.LocalCoefficientSystem.limπ_borelMooreHomologyToLim`).
-When `lim¹` vanishes that map is bijective
-(`TauCeti.LocalCoefficientSystem.borelMooreHomologyToLim_bijective`).
+$`0 \to \lim^1_n H_{j+1}(X, X \setminus K_n; L) \to H^{BM}_j(X; L) \to \lim_n H_j(X, X \setminus K_n; L) \to 0`
+({forward}`TauCeti.LocalCoefficientSystem.limOneToBorelMooreHomology_injective`,
+{forward}`TauCeti.LocalCoefficientSystem.exact_limOneToBorelMooreHomology_borelMooreHomologyToLim`,
+{forward}`TauCeti.LocalCoefficientSystem.borelMooreHomologyToLim_surjective`), whose right-hand map
+is induced by the relative classes
+({forward}`TauCeti.LocalCoefficientSystem.limπ_borelMooreHomologyToLim`). When $`\lim^1` vanishes
+that map is bijective ({forward}`TauCeti.LocalCoefficientSystem.borelMooreHomologyToLim_bijective`).
 
 ## Main declarations
 
-* `TopPair.locallyFiniteChainComplexToRelative`: for a pair `(X, B)` with `X \ B` compact, the
-  chain map from locally finite chains to `C(X, B; L)`.
-* `TauCeti.LocalCoefficientSystem.relativeChainComplexTower`: the tower of relative twisted chain
-  complexes of a compact exhaustion, with `relativeChainComplexTower_shift_surjective`.
-* `TauCeti.LocalCoefficientSystem.isLimitLocallyFiniteChainComplexCone`: the locally finite chain
-  complex is the limit of that tower, with `locallyFiniteChainComplexIsoLimComplex` the resulting
-  isomorphism onto the limit complex.
-* `TauCeti.LocalCoefficientSystem.borelMooreHomologyToLim` and
-  `TauCeti.LocalCoefficientSystem.limOneToBorelMooreHomology`: the two maps of the Milnor sequence
-  of Borel–Moore homology.
+* {forward}`TopPair.locallyFiniteChainComplexToRelative`: for a pair $`(X, B)` with $`X \setminus B`
+  compact, the chain map from locally finite chains to $`C(X, B; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.relativeChainComplexTower`: the tower of relative twisted
+  chain complexes of a compact exhaustion, with
+  {forward (full := TauCeti.LocalCoefficientSystem.relativeChainComplexTower_shift_surjective)}`relativeChainComplexTower_shift_surjective`.
+* {forward}`TauCeti.LocalCoefficientSystem.isLimitLocallyFiniteChainComplexCone`: the locally finite
+  chain complex is the limit of that tower, with
+  {forward (full := TauCeti.LocalCoefficientSystem.locallyFiniteChainComplexIsoLimComplex)}`locallyFiniteChainComplexIsoLimComplex`
+  the resulting isomorphism onto the limit complex.
+* {forward}`TauCeti.LocalCoefficientSystem.borelMooreHomologyToLim` and
+  {forward}`TauCeti.LocalCoefficientSystem.limOneToBorelMooreHomology`: the two maps of the Milnor
+  sequence of Borel–Moore homology.
 
 ## References
 
-* J. Milnor, *On axiomatic homology theory*, Pacific J. Math. 12 (1962), 337–341.
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
+* J. Milnor, _On axiomatic homology theory_, Pacific J. Math. 12 (1962), 337–341.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Graduate Texts in Mathematics 170, Chapter V.
 -/
 
 public section
@@ -80,8 +88,8 @@ section ToRelative
 variable (P : TopPair.{v}) (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) {k : ℕ}
   (hP : IsCompact (Set.range P.map)ᶜ)
 
-/-- The class in the relative chains of `P = (X, B)`, with `X \ B` compact, of the part of a
-locally finite chain on the finitely many simplices meeting `X \ B`. -/
+/-- The class in the relative chains of $`P = (X, B)`, with $`X \setminus B` compact, of the part of
+a locally finite chain on the finitely many simplices meeting $`X \setminus B`. -/
 private def toRelativeFun (c : locallyFiniteChains L k) : (P.twistedChainComplex L).X k :=
   ((P.twistedChainComplexπ L).f k).hom <|
     ∑ σ ∈ ((mem_locallyFiniteChains.1 c.property).finite_setOf_inter_nonempty hP).toFinset,
@@ -107,7 +115,8 @@ private lemma twistedChainComplexCoeff_toRelativeFun (c : locallyFiniteChains L 
   exact hS ((Set.Finite.mem_toFinset _).2 ⟨hne, Set.inter_compl_nonempty_iff.2 hσ⟩)
 
 /-- The linear map sending a locally finite chain to the class, in the relative chains of a pair
-`P = (X, B)` with `X \ B` compact, of its part on the finitely many simplices meeting `X \ B`. -/
+$`P = (X, B)` with $`X \setminus B` compact, of its part on the finitely many simplices meeting
+$`X \setminus B`. -/
 def locallyFiniteChainsToRelative :
     locallyFiniteChains L k →ₗ[R] (P.twistedChainComplex L).X k where
   toFun := toRelativeFun P L hP
@@ -156,9 +165,9 @@ lemma locallyFiniteChainsToRelative_locallyFiniteBoundary (c : locallyFiniteChai
       exact hσA ⟨x, TopCat.range_simplexMap_map_subset _ σ hx, hxA⟩
     exact hσ (twistedChainComplexCoeff_d_ιTwistedChainComplex_apply_of_forall_ne L hface _)
 
-/-- The chain map from locally finite chains to the relative twisted chains of a pair
-`P = (X, B)` with `X \ B` compact, sending a locally finite chain to the class of its part on the
-finitely many simplices meeting `X \ B`. -/
+/-- The chain map from locally finite chains to the relative twisted chains of a pair $`P = (X, B)`
+with $`X \setminus B` compact, sending a locally finite chain to the class of its part on the
+finitely many simplices meeting $`X \setminus B`. -/
 def locallyFiniteChainComplexToRelative :
     locallyFiniteChainComplex L ⟶ P.twistedChainComplex L where
   f k := eqToHom (locallyFiniteChainComplex_X L k) ≫
@@ -222,8 +231,9 @@ open LocalCoefficientSystem
 variable {R : Type u} [Ring R] (T : TopTriple.{v})
   (L : LocalCoefficientSystem.{u, v, max v w} R T.fst)
 
-/-- For a triple `(X, A, B)` with `X \ A` and `X \ B` compact, the relative classes of locally
-finite chains in `C(X, B; L)` and `C(X, A; L)` are compatible with the quotient map. -/
+/-- For a triple $`(X, A, B)` with $`X \setminus A` and $`X \setminus B` compact, the relative
+classes of locally finite chains in $`C(X, B; L)` and $`C(X, A; L)` are compatible with the quotient
+map. -/
 @[reassoc (attr := simp)]
 lemma locallyFiniteChainComplexToRelative_comp_twistedChainComplexTotalToOuter
     (hB : IsCompact (Set.range T.totalMap)ᶜ) (hA : IsCompact (Set.range T.outerMap)ᶜ) :
@@ -257,8 +267,9 @@ typings cannot be rewritten, so the limit argument goes through the coefficients
 variable {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, max v w} R X) (K : CompactExhaustion X)
   {k : ℕ}
 
-/-- The tower of relative twisted chain complexes `C(X, X \ Kₙ; L)` of a compact exhaustion `K` of
-`X`, whose transitions are the quotient maps `C(X, X \ Kₙ₊₁; L) ⟶ C(X, X \ Kₙ; L)`. -/
+/-- The tower of relative twisted chain complexes $`C(X, X \setminus K_n; L)` of a compact
+exhaustion {lean}`K` of {lean}`X`, whose transitions are the quotient maps
+$`C(X, X \setminus K_{n+1}; L) \to C(X, X \setminus K_n; L)`. -/
 -- The body is exposed so that the terms of the tower are the relative chain complexes, which the
 -- statements identifying the cone legs and the Milnor maps below need in order to typecheck.
 @[expose]
@@ -309,13 +320,13 @@ lemma relativeChainComplexTower_transition_surjective (i n : ℕ) :
     congrArg (fun g ↦ (g.f i).hom a)
       (twistedChainComplexπ_comp_relativeChainComplexTower_map L K (homOfLE (Nat.le_succ n)).op)⟩
 
-/-- The tower of a compact exhaustion has surjective shift maps in every degree, so its `lim¹`
+/-- The tower of a compact exhaustion has surjective shift maps in every degree, so its $`\lim^1`
 vanishes and the Milnor sequence applies to it. -/
 lemma relativeChainComplexTower_shift_surjective (i : ℕ) :
     Function.Surjective ((relativeChainComplexTower L K).term i).shift :=
   ModuleTower.shift_surjective _ (relativeChainComplexTower_transition_surjective L K i)
 
-/-- The coefficient on a simplex meeting `Kₙ` of a chain in the `n`-th term of the tower. -/
+/-- The coefficient on a simplex meeting $`K_n` of a chain in the {lean}`n`-th term of the tower. -/
 private def towerCoeff (n : ℕ) (σ : (TopCat.toSSet.obj X) _⦋k⦌)
     (hσ : (Set.range (TopCat.simplexMap σ) ∩ K n).Nonempty) :
     ((relativeChainComplexTower L K).obj (op n)).X k ⟶ L.obj (initialVertex σ) :=
@@ -351,7 +362,7 @@ private lemma towerCoeff_map {m n : ℕ} (f : op m ⟶ op n) (σ : (TopCat.toSSe
       a).trans ((TopPair.ofSubset (K m)ᶜ).twistedChainComplexCoeff_twistedChainComplexπ_f_apply L
         σ _ a).symm)
 
-/-- The relative class of a locally finite chain in the `n`-th term of the tower. -/
+/-- The relative class of a locally finite chain in the {lean}`n`-th term of the tower. -/
 private abbrev toTower (n : ℕ) :
     locallyFiniteChainComplex L ⟶ (relativeChainComplexTower L K).obj (op n) :=
   (TopPair.ofSubset (K n)ᶜ).locallyFiniteChainComplexToRelative L
@@ -367,7 +378,7 @@ private lemma towerCoeff_toTower (n : ℕ) (c : locallyFiniteChains L k)
     (TopPair.not_range_simplexMap_subset_range_ofSubset_compl_map_iff.2 hσ)
 
 /-- The locally finite chain complex, with the chain maps to the relative twisted chains of the
-pairs `(X, X \ Kₙ)`, as a cone over the tower of a compact exhaustion. -/
+pairs $`(X, X \setminus K_n)`, as a cone over the tower of a compact exhaustion. -/
 -- The body is exposed so that the point and legs of the cone are visible to its consumers.
 @[expose]
 def locallyFiniteChainComplexCone : Cone (relativeChainComplexTower L K) where
@@ -406,7 +417,7 @@ lemma locallyFiniteChainComplexToRelative_comp_relativeChainComplexTower_map {m 
         (K.isCompact n).compl_range_ofSubset_compl_map :=
   (locallyFiniteChainComplexCone L K).w f
 
-/-- The degree-`k` component of the map from locally finite chains to the limit of the tower,
+/-- The degree-{lean}`k` component of the map from locally finite chains to the limit of the tower,
 precomposed with the identification of its source with the module of locally finite chains. -/
 private abbrev toLim (k : ℕ) : ModuleCat.of R (locallyFiniteChains L k) ⟶
     (relativeChainComplexTower L K).limComplex.X k :=
@@ -429,8 +440,8 @@ private lemma limπ_toLim_apply (n : ℕ) (c : locallyFiniteChains L k) :
   -- chain maps applied to an element is the composite application.
   exact h
 
-/-- A point of the limit of the tower has the same coefficient on a simplex `σ` in every term
-with `σ` meeting the corresponding compact set. -/
+/-- A point of the limit of the tower has the same coefficient on a simplex {name}`σ` in every term
+with {name}`σ` meeting the corresponding compact set. -/
 private lemma towerCoeff_limπ_eq_of_le (x : ((relativeChainComplexTower L K).term k).lim)
     (σ : (TopCat.toSSet.obj X) _⦋k⦌) {m n : ℕ} (hnm : n ≤ m)
     (hn : (Set.range (TopCat.simplexMap σ) ∩ K n).Nonempty)
@@ -494,10 +505,10 @@ instance isIso_isLimitLimComplexCone_lift_locallyFiniteChainComplexCone :
         (eqToHom (locallyFiniteChainComplex_X L k).symm))).1 (bijective_toLim L K)
   exact HomologicalComplex.Hom.isIso_of_components _
 
-/-- **Locally finite chains form the inverse limit of relative chains.** For a compact exhaustion
-`K` of `X`, the locally finite chain complex, with the maps sending a locally finite chain to the
-class of its part on the simplices meeting `Kₙ`, is the limit of the tower of relative twisted
-chain complexes `C(X, X \ Kₙ; L)`. -/
+/-- *Locally finite chains form the inverse limit of relative chains.* For a compact exhaustion
+{lean}`K` of {lean}`X`, the locally finite chain complex, with the maps sending a locally finite
+chain to the class of its part on the simplices meeting $`K_n`, is the limit of the tower of
+relative twisted chain complexes $`C(X, X \setminus K_n; L)`. -/
 def isLimitLocallyFiniteChainComplexCone : IsLimit (locallyFiniteChainComplexCone L K) :=
   IsLimit.ofPointIso (relativeChainComplexTower L K).isLimitLimComplexCone
 
@@ -509,7 +520,8 @@ variable {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, max v w} R X) (K : 
 
 /-- The isomorphism from the locally finite chain complex to the limit complex of the tower of a
 compact exhaustion, whose components are the relative classes of locally finite chains
-(`TauCeti.LocalCoefficientSystem.locallyFiniteChainComplexIsoLimComplex_hom_comp_limComplexπ`). -/
+({forward}`TauCeti.LocalCoefficientSystem.locallyFiniteChainComplexIsoLimComplex_hom_comp_limComplexπ`).
+-/
 def locallyFiniteChainComplexIsoLimComplex :
     locallyFiniteChainComplex L ≅ (relativeChainComplexTower L K).limComplex :=
   (isLimitLocallyFiniteChainComplexCone L K).conePointUniqueUpToIso
@@ -525,8 +537,9 @@ lemma locallyFiniteChainComplexIsoLimComplex_hom_comp_limComplexπ (n : ℕ) :
   IsLimit.conePointUniqueUpToIso_hom_comp _ _ (op n)
 
 /-- The map from Borel–Moore homology to the limit of the relative twisted homology modules
-`H_j(X, X \ Kₙ; L)` of a compact exhaustion, whose components are induced by the relative classes
-of locally finite chains (`TauCeti.LocalCoefficientSystem.limπ_borelMooreHomologyToLim`). -/
+$`H_j(X, X \setminus K_n; L)` of a compact exhaustion, whose components are induced by the relative
+classes of locally finite chains
+({forward}`TauCeti.LocalCoefficientSystem.limπ_borelMooreHomologyToLim`). -/
 def borelMooreHomologyToLim (j : ℕ) :
     borelMooreHomology L j →ₗ[R] ((relativeChainComplexTower L K).homology j).lim :=
   (relativeChainComplexTower L K).homologyToLim j ∘ₗ
@@ -554,9 +567,9 @@ lemma limπ_borelMooreHomologyToLim (j n : ℕ) (x : borelMooreHomology L j) :
         (HomologicalComplex.homologyMap φ j).hom x)
         (locallyFiniteChainComplexIsoLimComplex_hom_comp_limComplexπ L K n))
 
-/-- The map from `lim¹` of the relative twisted homology modules `H_{j+1}(X, X \ Kₙ; L)` of a
-compact exhaustion to Borel–Moore homology in degree `j`: the connecting map of the Milnor
-sequence. -/
+/-- The map from $`\lim^1` of the relative twisted homology modules
+$`H_{j+1}(X, X \setminus K_n; L)` of a compact exhaustion to Borel–Moore homology in degree
+{lean}`j`: the connecting map of the Milnor sequence. -/
 def limOneToBorelMooreHomology (j : ℕ) :
     ((relativeChainComplexTower L K).homology (j + 1)).limOne →ₗ[R] borelMooreHomology L j :=
   (HomologicalComplex.homologyMap (locallyFiniteChainComplexIsoLimComplex L K).inv j).hom ∘ₗ
@@ -580,7 +593,7 @@ theorem limOneToBorelMooreHomology_injective (j : ℕ) :
   rw [limOneToBorelMooreHomology_def, LinearMap.coe_comp]
   exact e.symm.injective.comp (ComplexTower.limOneToHomology_injective _ _)
 
-/-- **The Milnor sequence of Borel–Moore homology** is exact in the middle: the image of `lim¹`
+/-- *The Milnor sequence of Borel–Moore homology* is exact in the middle: the image of $`\lim^1`
 is the kernel of the map to the limit of relative homology. -/
 theorem exact_limOneToBorelMooreHomology_borelMooreHomologyToLim (j : ℕ) :
     Function.Exact (limOneToBorelMooreHomology L K j) (borelMooreHomologyToLim L K j) := by
@@ -607,7 +620,7 @@ theorem borelMooreHomologyToLim_surjective (j : ℕ) :
     j).comp e.surjective
 
 /-- The map from Borel–Moore homology to the limit of the relative twisted homology modules of a
-compact exhaustion is bijective when `lim¹` of the relative homology modules in degree `j + 1`
+compact exhaustion is bijective when $`\lim^1` of the relative homology modules in degree $`j + 1`
 vanishes. -/
 theorem borelMooreHomologyToLim_bijective (j : ℕ)
     [Subsingleton ((relativeChainComplexTower L K).homology (j + 1)).limOne] :

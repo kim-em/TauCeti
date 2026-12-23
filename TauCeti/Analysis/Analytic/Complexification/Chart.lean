@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.Complexification.Basic
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Complexification of analytic charts
 
@@ -22,7 +24,7 @@ choice of a derivative or complex linear extension of a derivative is needed.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 -/
 

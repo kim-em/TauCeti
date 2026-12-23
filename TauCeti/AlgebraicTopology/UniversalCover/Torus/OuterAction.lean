@@ -10,37 +10,44 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.TopologicalMonoid
 public import TauCeti.AlgebraicTopology.UniversalCover.Torus.FundamentalGroup
 public import TauCeti.NumberTheory.Modular.Relations
 public import TauCeti.Topology.Circle.MatrixAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear homeomorphisms of the torus acting on its fundamental group
 
-Identify `π₁(S¹ × S¹, (1, 1))` with `ℤ × ℤ` by the degrees of the two coordinate loops
-(`TauCeti.torusFundamentalGroupMulEquiv`, from
-`TauCeti.AlgebraicTopology.UniversalCover.Torus.FundamentalGroup`). The homeomorphism
-`Matrix.GeneralLinearGroup.torusHomeomorph A`, `(a, b) ↦ (a ^ A₀₀ b ^ A₀₁, a ^ A₁₀ b ^ A₁₁)`, of an
-invertible integral matrix `A` then acts on `π₁` by `A` on column vectors, for any path from the
-base point to its image (`TauCeti.torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath`): the
-degree of a loop `t ↦ x(t) ^ a * y(t) ^ b` is `a deg x + b deg y`
-(`Circle.degree_eq_of_forall_eq_zpow_mul_zpow`), and conjugating a loop by a path does not change
-its degree.
+Identify $`\pi_1(S^1 \times S^1, (1, 1))` with $`\mathbb{Z} \times \mathbb{Z}` by the degrees of the
+two coordinate loops ({name}`TauCeti.torusFundamentalGroupMulEquiv`, from
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Torus.FundamentalGroup`). The homeomorphism
+{forward_lean}`Matrix.GeneralLinearGroup.torusHomeomorph A`,
+$`(a, b) \mapsto (a^A_{00} b^A_{01}, a^A_{10} b^A_{11})`, of an invertible integral matrix $`A` then
+acts on $`\pi_1` by $`A` on column vectors, for any path from the base point to its image
+({forward}`TauCeti.torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath`): the degree of a loop
+$`t \mapsto x(t)^a \cdot y(t)^b` is $`a \operatorname{deg} x + b \operatorname{deg} y`
+({name}`Circle.degree_eq_of_forall_eq_zpow_mul_zpow`), and conjugating a loop by a path does not
+change its degree.
 
-Since `π₁(S¹ × S¹)` is commutative (`FundamentalGroup.instCommGroup`, as `S¹ × S¹` is a
-topological monoid), its outer automorphisms are its automorphisms, so distinct
-matrices give distinct outer actions (`TauCeti.homeomorphOuterAction_torusHomeomorph_injective`).
-For the shear `(u, v) ↦ (u, u + v)`, of matrix `T′ = [[1, 0], [1, 1]]`
-(`TauCeti.ModularGroup.tPrime`), the generator `(1, 0)` goes to `(1, 1)` and `(0, 1)` is fixed;
-its transpose, the shear `(u, v) ↦ (u + v, v)` of matrix `T = [[1, 1], [0, 1]]`
-(`ModularGroup.T`), has a different outer action
-(`TauCeti.homeomorphOuterAction_torusHomeomorph_shear_ne`).
+Since $`\pi_1(S^1 \times S^1)` is commutative ({name}`FundamentalGroup.instCommGroup`, as
+$`S^1 \times S^1` is a topological monoid), its outer automorphisms are its automorphisms, so
+distinct matrices give distinct outer actions
+({forward}`TauCeti.homeomorphOuterAction_torusHomeomorph_injective`). For the shear
+$`(u, v) \mapsto (u, u + v)`, of matrix $`T' = [[1, 0], [1, 1]]`
+({name}`TauCeti.ModularGroup.tPrime`), the generator $`(1, 0)` goes to $`(1, 1)` and $`(0, 1)` is
+fixed; its transpose, the shear $`(u, v) \mapsto (u + v, v)` of matrix $`T = [[1, 1], [0, 1]]`
+({name}`ModularGroup.T`), has a different outer action
+({forward}`TauCeti.homeomorphOuterAction_torusHomeomorph_shear_ne`).
 
 ## Main results
 
-* `TauCeti.torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath`: `A` acts on `π₁` by `A`.
-* `TauCeti.homeomorphOuterAction_torusHomeomorph_injective`: `A ↦ Ψ(A)` is injective on `GL₂(ℤ)`.
-* `TauCeti.torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath_shear` and
-  `TauCeti.homeomorphOuterAction_torusHomeomorph_shear_ne`: the shear `(u, v) ↦ (u, u + v)` acts
-  on `π₁` by `(1, 0) ↦ (1, 1)`, `(0, 1) ↦ (0, 1)`, and its outer action differs from that of its
-  transpose.
+* {forward}`TauCeti.torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath`: $`A` acts on $`\pi_1` by
+  $`A`.
+* {forward}`TauCeti.homeomorphOuterAction_torusHomeomorph_injective`: $`A \mapsto \Psi(A)` is
+  injective on $`\operatorname{GL}_2(\mathbb{Z})`.
+* {forward}`TauCeti.torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath_shear` and
+  {forward}`TauCeti.homeomorphOuterAction_torusHomeomorph_shear_ne`: the shear
+  $`(u, v) \mapsto (u, u + v)` acts on $`\pi_1` by $`(1, 0) \mapsto (1, 1)`,
+  $`(0, 1) \mapsto (0, 1)`, and its outer action differs from that of its transpose.
 -/
 
 public section
@@ -51,9 +58,10 @@ open TauCeti FundamentalGroup Multiplicative Matrix.SpecialLinearGroup
 
 namespace TauCeti
 
-/-- **A linear homeomorphism of the torus acts on `π₁` by its matrix.** For `A ∈ GL₂(ℤ)` and any
-path `δ` from `(1, 1)` to its image, the automorphism of `π₁(S¹ × S¹, (1, 1)) ≅ ℤ × ℤ` induced by
-`Matrix.GeneralLinearGroup.torusHomeomorph A` sends `(p, q)` to `A (p, q)`. -/
+/-- *A linear homeomorphism of the torus acts on $`\pi_1` by its matrix.* For
+$`A \in \operatorname{GL}_2(\mathbb{Z})` and any path {lean}`δ` from $`(1, 1)` to its image, the
+automorphism of $`\pi_1(S^1 \times S^1, (1, 1)) \cong \mathbb{Z} \times \mathbb{Z}` induced by
+{lean}`Matrix.GeneralLinearGroup.torusHomeomorph A` sends $`(p, q)` to $`A(p, q)`. -/
 theorem torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath (A : GL (Fin 2) ℤ)
     (δ : Path ((1 : Circle), (1 : Circle)) (A.torusHomeomorph (1, 1)))
     (g : FundamentalGroup (Circle × Circle) (1, 1)) :
@@ -78,8 +86,9 @@ theorem torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath (A : GL (Fin 2) ℤ
     Circle.degree_eq_of_forall_eq_zpow_mul_zpow γ
       ((γ.map A.torusHomeomorph.continuous).map continuous_snd) (A 1 0) (A 1 1) fun t ↦ by simp]
 
-/-- **Distinct matrices act by distinct outer automorphisms.** The outer action of
-`Matrix.GeneralLinearGroup.torusHomeomorph A` on `π₁(S¹ × S¹, (1, 1))` determines `A`. -/
+/-- *Distinct matrices act by distinct outer automorphisms.* The outer action of
+{forward_lean}`Matrix.GeneralLinearGroup.torusHomeomorph A` on $`\pi_1(S^1 \times S^1, (1, 1))`
+determines $`A`. -/
 theorem homeomorphOuterAction_torusHomeomorph_injective :
     Function.Injective fun A : GL (Fin 2) ℤ ↦
       homeomorphOuterAction ((1 : Circle), (1 : Circle)) A.torusHomeomorph := by
@@ -110,18 +119,18 @@ theorem homeomorphOuterAction_torusHomeomorph_injective :
   fin_cases i <;> fin_cases j
   exacts [h₁.1, h₂.1, h₁.2, h₂.2]
 
-/-- The shear `(u, v) ↦ (u, u + v)` is `(a, b) ↦ (a, a b)` on `S¹ × S¹`. -/
+/-- The shear $`(u, v) \mapsto (u, u + v)` is $`(a, b) \mapsto (a, a b)` on $`S^1 \times S^1`. -/
 theorem torusHomeomorph_toGL_tPrime_apply (q : Circle × Circle) :
     (toGL ModularGroup.tPrime).torusHomeomorph q = (q.1, q.1 * q.2) := by
   simp
 
-/-- The shear `(u, v) ↦ (u + v, v)` is `(a, b) ↦ (a b, b)` on `S¹ × S¹`. -/
+/-- The shear $`(u, v) \mapsto (u + v, v)` is $`(a, b) \mapsto (a b, b)` on $`S^1 \times S^1`. -/
 theorem torusHomeomorph_toGL_T_apply (q : Circle × Circle) :
     (toGL ModularGroup.T).torusHomeomorph q = (q.1 * q.2, q.2) := by
   simp [ModularGroup.coe_T]
 
-/-- **The shear `(u, v) ↦ (u, u + v)` on `π₁`.** It sends the generator `(1, 0)` of
-`π₁(S¹ × S¹) ≅ ℤ²` to `(1, 1)` and fixes `(0, 1)`. -/
+/-- *The shear $`(u, v) \mapsto (u, u + v)` on $`\pi_1`.* It sends the generator $`(1, 0)` of
+$`\pi_1(S^1 \times S^1) \cong \mathbb{Z}^2` to $`(1, 1)` and fixes $`(0, 1)`. -/
 theorem torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath_shear
     (δ : Path ((1 : Circle), (1 : Circle)) ((toGL ModularGroup.tPrime).torusHomeomorph (1, 1))) :
     torusFundamentalGroupMulEquiv (1, 1)
@@ -134,8 +143,9 @@ theorem torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath_shear
   refine ⟨?_, ?_⟩ <;> rw [torusFundamentalGroupMulEquiv_homeomorphMulAutOfPath] <;>
     simp
 
-/-- **The two shears have different outer actions**: the images of `(u, v) ↦ (u, u + v)` and of
-its transpose `(u, v) ↦ (u + v, v)` in `Out(π₁(S¹ × S¹))` differ. -/
+/-- *The two shears have different outer actions*: the images of $`(u, v) \mapsto (u, u + v)` and of
+its transpose $`(u, v) \mapsto (u + v, v)` in $`\operatorname{Out}(\pi_1(S^1 \times S^1))` differ.
+-/
 theorem homeomorphOuterAction_torusHomeomorph_shear_ne :
     homeomorphOuterAction ((1 : Circle), (1 : Circle)) (toGL ModularGroup.tPrime).torusHomeomorph ≠
       homeomorphOuterAction ((1 : Circle), (1 : Circle)) (toGL ModularGroup.T).torusHomeomorph :=

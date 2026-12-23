@@ -7,38 +7,42 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.FundamentalGroup.Basic
 public import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deck transformations as the opposite fundamental group
 
-For a regular covering map `p : E → X` with simply connected total space, the existing
+For a regular covering map $`p : E \to X` with simply connected total space, the existing
 comparison
 
-  `Deck.IsRegular.fundamentalGroupEquiv : FundamentalGroup X x ≃* (deck p)ᵐᵒᵖ`
+  {forward}`Deck.IsRegular.fundamentalGroupEquiv` :
+  {forward_lean}`FundamentalGroup X x ≃* (deck p)ᵐᵒᵖ`
 
 pins the convention: monodromy acts on the right, whereas deck transformations act on the
 left. This file packages the equivalent deck-to-fundamental-group form
 
-  `deck p ≃* (FundamentalGroup X x)ᵐᵒᵖ`
+  $`\operatorname{deck}(p) \simeq_{*} \operatorname{FundamentalGroup}(X, x)^{\mathrm{mop}}`
 
 and records its pointwise characterizations, for cover-classification arguments that pass
 between deck transformations, loop classes, and fibre points.
 
 ## Main declarations
 
-* `TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv`: the deck group is isomorphic to the
+* {forward}`TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv`: the deck group is isomorphic to the
   opposite fundamental group.
-* `TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv_unop_monodromy`: the loop class
+* {forward}`TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv_unop_monodromy`: the loop class
   attached to a deck transformation has monodromy equal to that deck transformation on the
   chosen lift.
-* `TauCeti.Deck.IsRegular.deckEquivFiber_eq_fundamentalGroupEquivFiber`: the deck-to-fibre
+* {forward}`TauCeti.Deck.IsRegular.deckEquivFiber_eq_fundamentalGroupEquivFiber`: the deck-to-fibre
   equivalence and monodromy-to-fibre equivalence agree under this comparison.
 
 ## References
 
-This is a formal consequence of `TauCeti.Deck.IsRegular.fundamentalGroupEquiv`, which in turn
-uses Junyan Xu's `IsQuotientCoveringMap.fundamentalGroupEquiv` from
-`Mathlib.Topology.Homotopy.Lifting`.
+This is a formal consequence of {name}`TauCeti.Deck.IsRegular.fundamentalGroupEquiv`, which in turn
+uses Junyan Xu's {name}`IsQuotientCoveringMap.fundamentalGroupEquiv` from
+{module}`Mathlib.Topology.Homotopy.Lifting`.
 -/
 
 public section
@@ -51,11 +55,11 @@ variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] {p : E → X} {
 
 namespace IsRegular
 
-/-- For a regular covering map `p : E → X` with simply connected total space, the deck group
+/-- For a regular covering map $`p : E \to X` with simply connected total space, the deck group
 is isomorphic to the opposite of the fundamental group of the base:
-`deck p ≃* (FundamentalGroup X x)ᵐᵒᵖ`.
+{lean}`deck p ≃* (FundamentalGroup X x)ᵐᵒᵖ`.
 
-The opposite is the same convention as in `fundamentalGroupEquiv`: deck transformations act
+The opposite is the same convention as in {name}`fundamentalGroupEquiv`: deck transformations act
 on the left, while fundamental-group monodromy acts on the right. -/
 -- The public `rfl` characterization lemmas below need this exposed under Lean's module
 -- export rules, as in the nearby deck-to-fibre equivalences.
@@ -66,7 +70,7 @@ on the left, while fundamental-group monodromy acts on the right. -/
 
 /-- The deck-to-fundamental-group equivalence sends a deck transformation to the opposite
 of the loop class corresponding to the opposite deck transformation under
-`fundamentalGroupEquiv`. -/
+{name}`fundamentalGroupEquiv`. -/
 @[simp]
 lemma deckFundamentalGroupEquiv_apply [SimplyConnectedSpace E]
     (hreg : IsRegular p) (hp : IsCoveringMap p) (e : p ⁻¹' {x}) (φ : deck p) :
@@ -74,8 +78,8 @@ lemma deckFundamentalGroupEquiv_apply [SimplyConnectedSpace E]
       MulOpposite.op ((hreg.fundamentalGroupEquiv hp e).symm (MulOpposite.op φ)) :=
   rfl
 
-/-- The inverse deck-to-fundamental-group equivalence sends `op γ` to the deck
-transformation corresponding to `γ` under `fundamentalGroupEquiv`. -/
+/-- The inverse deck-to-fundamental-group equivalence sends $`op \gamma` to the deck
+transformation corresponding to {lean}`γ` under {name}`fundamentalGroupEquiv`. -/
 @[simp]
 lemma deckFundamentalGroupEquiv_symm_op [SimplyConnectedSpace E]
     (hreg : IsRegular p) (hp : IsCoveringMap p) (e : p ⁻¹' {x}) (γ : FundamentalGroup X x) :
@@ -144,7 +148,7 @@ lemma deckFundamentalGroupEquiv_eq_one_iff [SimplyConnectedSpace E]
     exact h.symm
 
 /-- Under the deck-to-fundamental-group comparison, the deck-to-fibre equivalence for a
-regular cover agrees with the monodromy equivalence from `π₁` to the same fibre. -/
+regular cover agrees with the monodromy equivalence from $`\pi_1` to the same fibre. -/
 lemma deckEquivFiber_eq_fundamentalGroupEquivFiber [SimplyConnectedSpace E]
     (hreg : IsRegular p) (hp : IsCoveringMap p) (e : p ⁻¹' {x}) (φ : deck p) :
     deckEquivFiber hp hreg e φ =

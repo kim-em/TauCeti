@@ -10,56 +10,63 @@ public import TauCeti.AlgebraicTopology.Singular.Torus.Exterior
 public import TauCeti.AlgebraicTopology.Singular.Torus.Lattice
 public import TauCeti.Topology.Category.TopCat.MonObj
 public import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of a lattice quotient is the exterior algebra on the lattice
 
-Let `L : Submodule ℤ E` be a full lattice, `IsZLattice ℝ L`, in a finite-dimensional real normed
-space `E`, and let `E / L` be the standard orbit space `AddAction.orbitRel.Quotient L E`, for
-instance a complex torus. This file proves that its integral singular homology is the exterior
-algebra on the lattice: `Hₙ(E / L; ℤ) ≃ ⋀ⁿ L` for every `n`
-(`Submodule.orbitRelQuotientHomologyEquiv`), naturally in the maps of quotients induced by
+Let $`L`, a $`\mathbb{Z}`-submodule of $`E`, be a full lattice, $`L` satisfies {name}`IsZLattice`
+over $`\mathbb{R}`, in a finite-dimensional real normed space $`E`, and let $`E / L` be the standard
+orbit space {name}`AddAction.orbitRel.Quotient` of $`L` acting on $`E`, for instance a complex
+torus. This file proves that its integral singular homology is the exterior algebra on the lattice:
+$`H_n(E / L; \mathbb{Z}) \simeq \bigwedge^n L` for every $`n`
+({forward}`Submodule.orbitRelQuotientHomologyEquiv`), naturally in the maps of quotients induced by
 continuous lattice-preserving additive maps
-(`Submodule.orbitRelQuotientHomologyEquiv_singularHomologyMap`).
+({forward}`Submodule.orbitRelQuotientHomologyEquiv_singularHomologyMap`).
 
-The quotient `E / L` is a commutative topological group
-(`Submodule.instIsTopologicalAddGroupOrbitRelQuotient`). Monoid objects of `TopCat` are
-multiplicative, so its Pontryagin product lives on `TopCat.of (Multiplicative (E / L))`, which is
-the same topological space as `E / L`. The Pontryagin map `⋀ⁿ H₁(E / L; ℤ) → Hₙ(E / L; ℤ)`
-(`TopCat.pontryaginExteriorPower`) is bijective
-(`Submodule.bijective_pontryaginExteriorPower_orbitRelQuotient`): the circle coordinates of a
-lattice basis (`Module.Basis.orbitRelQuotientLatticeEquiv`) identify `E / L` with the torus `ι → S¹`
-as topological groups, and for the torus this is `TauCeti.bijective_pontryaginExteriorPower_torus`.
-Composing with the exterior powers of `H₁(E / L; ℤ) ≃ L`
-(`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`) gives the isomorphism. Its inverse sends
-`l₁ ∧ ⋯ ∧ lₙ` to the Pontryagin product of the classes of `l₁, …, lₙ`
-(`Submodule.orbitRelQuotientHomologyEquiv_symm_ιMulti`), and in degree one it is the
-identification of first homology with `L` (`Submodule.coe_oneEquiv_orbitRelQuotientHomologyEquiv`).
+The quotient $`E / L` is a commutative topological group
+({name}`Submodule.instIsTopologicalAddGroupOrbitRelQuotient`). Monoid objects of {name}`TopCat` are
+multiplicative, so its Pontryagin product lives on {name}`TopCat.of` applied to
+{name}`Multiplicative` $`(E / L)`, which is the same topological space as $`E / L`. The Pontryagin
+map $`\bigwedge^n H_1(E / L; \mathbb{Z}) \to H_n(E / L; \mathbb{Z})`
+({name}`TopCat.pontryaginExteriorPower`) is bijective
+({forward}`Submodule.bijective_pontryaginExteriorPower_orbitRelQuotient`): the circle coordinates of
+a lattice basis ({name}`Module.Basis.orbitRelQuotientLatticeEquiv`) identify $`E / L` with the torus
+$`\iota \to S^1` as topological groups, and for the torus this is
+{name}`TauCeti.bijective_pontryaginExteriorPower_torus`. Composing with the exterior powers of
+$`H_1(E / L; \mathbb{Z}) \simeq L` ({name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`) gives
+the isomorphism. Its inverse sends $`l_1 \land \cdots \land l_n` to the Pontryagin product of the
+classes of $`l_1, \ldots, l_n` ({forward}`Submodule.orbitRelQuotientHomologyEquiv_symm_ιMulti`), and
+in degree one it is the identification of first homology with $`L`
+({forward}`Submodule.coe_oneEquiv_orbitRelQuotientHomologyEquiv`).
 
-For complex tori, the naturality covers the holomorphic homomorphisms `E / L → E' / L'` induced
-by complex linear maps `f` with `f(L) ⊆ L'`: their restriction of scalars to `ℤ` is continuous
-since `E` is finite-dimensional.
+For complex tori, the naturality covers the holomorphic homomorphisms $`E / L \to E' / L'` induced
+by complex linear maps $`f` with $`f(L) \subseteq L'`: their restriction of scalars to $`\mathbb{Z}`
+is continuous since $`E` is finite-dimensional.
 
-Singular chains with integer coefficients are defined on spaces in the lowest universe, so `E` is a
-type in `Type`.
+Singular chains with integer coefficients are defined on spaces in the lowest universe, so $`E` is a
+type in {lean}`Type`.
 
 ## Main results
 
-* `Submodule.bijective_pontryaginExteriorPower_orbitRelQuotient`: the Pontryagin map
-  `⋀ⁿ H₁(E / L; ℤ) → Hₙ(E / L; ℤ)` is bijective.
-* `Submodule.orbitRelQuotientHomologyEquiv`: the isomorphism `Hₙ(E / L; ℤ) ≃ₗ[ℤ] ⋀ⁿ L`.
-* `Submodule.orbitRelQuotientHomologyEquiv_symm_ιMulti`,
-  `Submodule.coe_oneEquiv_orbitRelQuotientHomologyEquiv`: the inverse on exterior products, and
-  agreement with `AddSubgroup.orbitRelQuotientFirstHomologyEquiv` in degree one.
-* `Submodule.orbitRelQuotientHomologyEquiv_singularHomologyMap`: naturality in lattice-preserving
-  maps.
+* {forward}`Submodule.bijective_pontryaginExteriorPower_orbitRelQuotient`: the Pontryagin map
+  $`\bigwedge^n H_1(E / L; \mathbb{Z}) \to H_n(E / L; \mathbb{Z})` is bijective.
+* {forward}`Submodule.orbitRelQuotientHomologyEquiv`: the isomorphism
+  $`H_n(E / L; \mathbb{Z}) \simeq \bigwedge^n L` of $`\mathbb{Z}`-modules.
+* {forward}`Submodule.orbitRelQuotientHomologyEquiv_symm_ιMulti`,
+  {forward}`Submodule.coe_oneEquiv_orbitRelQuotientHomologyEquiv`: the inverse on exterior products,
+  and agreement with {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` in degree one.
+* {forward}`Submodule.orbitRelQuotientHomologyEquiv_singularHomologyMap`: naturality in
+  lattice-preserving maps.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1, Section 1.3,
   for the dual statement in cohomology.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.C, the Pontryagin ring of a torus.
 -/
 
@@ -76,15 +83,16 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (L : Submodule �
 
 /-! ### The exterior powers of the lattice in homology -/
 
-/-- `AddSubgroup.orbitRelQuotientFirstHomologyEquiv`, with values in `L` itself and read on the
-multiplicative form of `E / L`, the commutative monoid object carrying the Pontryagin product. -/
+/-- {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`, with values in {lean}`L` itself and read
+on the multiplicative form of $`E / L`, the commutative monoid object carrying the Pontryagin
+product. -/
 private def firstHomologyEquiv :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 1).obj (𝟙_ _)).obj
       (TopCat.of (Multiplicative (AddAction.orbitRel.Quotient L E))) ≃ₗ[ℤ] L :=
   L.toAddSubgroup.orbitRelQuotientFirstHomologyEquiv
 
-/-- The map `⋀ⁿ L → Hₙ(E / L; ℤ)` sending `l₁ ∧ ⋯ ∧ lₙ` to the Pontryagin product of the classes
-of `l₁, …, lₙ`. -/
+/-- The map $`\bigwedge^n L \to H_n(E / L; \mathbb{Z})` sending $`l_1 \land \cdots \land l_n` to the
+Pontryagin product of the classes of $`l_1, \ldots, l_n`. -/
 private def exteriorPowerToHomology (n : ℕ) :
     ⋀[ℤ]^n L →ₗ[ℤ] ((singularHomologyFunctor (ModuleCat.{0} ℤ) n).obj (𝟙_ _)).obj
       (TopCat.of (Multiplicative (AddAction.orbitRel.Quotient L E))) :=
@@ -113,8 +121,8 @@ section Naturality
 variable {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (L' : Submodule ℤ E')
   [DiscreteTopology L'] {f : E →ₗ[ℤ] E'} (hf : Continuous f) (hfL : L ≤ L'.comap f)
 
-/-- The map of quotients induced by `f`, as a morphism of the monoid objects of `TopCat` given by
-the multiplicative forms of the quotients. -/
+/-- The map of quotients induced by {lean}`f`, as a morphism of the monoid objects of {name}`TopCat`
+given by the multiplicative forms of the quotients. -/
 private abbrev orbitRelQuotientMapTop :
     TopCat.of (Multiplicative (AddAction.orbitRel.Quotient L E)) ⟶
       TopCat.of (Multiplicative (AddAction.orbitRel.Quotient L' E')) :=
@@ -157,9 +165,9 @@ section CircleCoordinates
 
 variable {ι : Type} [Fintype ι] (b : Module.Basis ι ℤ L)
 
-/-- Circle coordinates, as a continuous homomorphism from the multiplicative form of `E / L`: the
-identification `Module.Basis.orbitRelQuotientLatticeEquiv` of `E / L` with the additive torus, read
-on the unit circles through `TauCeti.unitAddTorusEquivPiCircle`. -/
+/-- Circle coordinates, as a continuous homomorphism from the multiplicative form of $`E / L`: the
+identification {name}`Module.Basis.orbitRelQuotientLatticeEquiv` of $`E / L` with the additive
+torus, read on the unit circles through {name}`TauCeti.unitAddTorusEquivPiCircle`. -/
 private def circleCoordMul :
     Multiplicative (AddAction.orbitRel.Quotient L E) →ₜ* (ι → ULift Circle) where
   toMonoidHom := (MonoidHom.compLeft MulEquiv.ulift.symm.toMonoidHom ι).comp <| MulEquiv.toMonoidHom
@@ -171,10 +179,11 @@ private def circleCoordMul :
 
 end CircleCoordinates
 
-/-- **The homology of `E / L` is the exterior algebra on its first homology.** For a full lattice
-`L` in a finite-dimensional real normed space `E`, the Pontryagin map
-`⋀ⁿ H₁(E / L; ℤ) → Hₙ(E / L; ℤ)` of the commutative topological group `E / L`, sending
-`a₁ ∧ ⋯ ∧ aₙ` to the Pontryagin product `a₁ ⋯ aₙ`, is bijective. -/
+/-- *The homology of $`E / L` is the exterior algebra on its first homology.* For a full lattice
+{lean}`L` in a finite-dimensional real normed space {lean}`E`, the Pontryagin map
+$`\bigwedge^n H_1(E / L; \mathbb{Z}) \to H_n(E / L; \mathbb{Z})` of the commutative topological
+group $`E / L`, sending $`a_1 \land \cdots \land a_n` to the Pontryagin product $`a_1 \cdots a_n`,
+is bijective. -/
 theorem bijective_pontryaginExteriorPower_orbitRelQuotient (n : ℕ) :
     Function.Bijective (TopCat.pontryaginExteriorPower ℤ
       (TopCat.of (Multiplicative (AddAction.orbitRel.Quotient L E))) n) := by
@@ -195,19 +204,21 @@ private theorem bijective_exteriorPowerToHomology (n : ℕ) :
   (bijective_pontryaginExteriorPower_orbitRelQuotient L n).comp
     (exteriorPower.map_bijective (firstHomologyEquiv L).symm.bijective)
 
-/-- **The integral homology of `E / L` is the exterior algebra on `L`.** For a full lattice `L`
-in a finite-dimensional real normed space `E`, for instance the period lattice of a complex torus,
-`Hₙ(E / L; ℤ) ≃ ⋀ⁿ L` for every `n`. The inverse sends `l₁ ∧ ⋯ ∧ lₙ` to the Pontryagin product of
-the classes of `l₁, …, lₙ` (`Submodule.orbitRelQuotientHomologyEquiv_symm_ιMulti`). -/
+/-- *The integral homology of $`E / L` is the exterior algebra on {lean}`L`.* For a full lattice
+{lean}`L` in a finite-dimensional real normed space {lean}`E`, for instance the period lattice of a
+complex torus, $`H_n(E / L; \mathbb{Z}) \simeq \bigwedge^n L` for every {lean}`n`. The inverse sends
+$`l_1 \land \cdots \land l_n` to the Pontryagin product of the classes of $`l_1, \ldots, l_n`
+({forward}`Submodule.orbitRelQuotientHomologyEquiv_symm_ιMulti`). -/
 def orbitRelQuotientHomologyEquiv (n : ℕ) :
     ((singularChains ℤ).obj (TopCat.of (AddAction.orbitRel.Quotient L E))).homology n ≃ₗ[ℤ]
       ⋀[ℤ]^n L :=
   (LinearEquiv.ofBijective _ (bijective_exteriorPowerToHomology L n)).symm
 
-/-- The inverse of `Submodule.orbitRelQuotientHomologyEquiv` sends `l₁ ∧ ⋯ ∧ lₙ` to the
-Pontryagin product of the classes of `l₁, …, lₙ` under
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`. The Pontryagin product is taken on the
-multiplicative form of `E / L`; the classes are carried there and back along `ofAdd` and `toAdd`.
+/-- The inverse of {name}`Submodule.orbitRelQuotientHomologyEquiv` sends
+$`l_1 \land \cdots \land l_n` to the Pontryagin product of the classes of $`l_1, \ldots, l_n` under
+{name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`. The Pontryagin product is taken on the
+multiplicative form of $`E / L`; the classes are carried there and back along
+{name (full := Multiplicative.ofAdd)}`ofAdd` and {name (full := Multiplicative.toAdd)}`toAdd`.
 -/
 @[simp]
 theorem orbitRelQuotientHomologyEquiv_symm_ιMulti {n : ℕ} (v : Fin n → L) :
@@ -227,8 +238,8 @@ theorem orbitRelQuotientHomologyEquiv_symm_ιMulti {n : ℕ} (v : Fin n → L) :
       funext fun _ ↦ (ContinuousMap.singularHomologyMap_id _).symm).trans
     (ContinuousMap.singularHomologyMap_id _).symm
 
-/-- In degree one, `Submodule.orbitRelQuotientHomologyEquiv` is the identification
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` of first homology with the lattice. -/
+/-- In degree one, {name}`Submodule.orbitRelQuotientHomologyEquiv` is the identification
+{name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` of first homology with the lattice. -/
 @[simp]
 theorem coe_oneEquiv_orbitRelQuotientHomologyEquiv
     (c : ((singularChains ℤ).obj (TopCat.of (AddAction.orbitRel.Quotient L E))).homology 1) :
@@ -241,9 +252,9 @@ theorem coe_oneEquiv_orbitRelQuotientHomologyEquiv
 variable {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   (L' : Submodule ℤ E') [DiscreteTopology L'] [IsZLattice ℝ L'] {f : E →ₗ[ℤ] E'}
 
-/-- **Naturality.** Let `f : E → E'` be a continuous additive map carrying the full lattice `L`
-into the full lattice `L'`. On integral homology, the induced map `E / L → E' / L'` acts as the
-exterior powers of the restriction of `f` to the lattices. -/
+/-- *Naturality.* Let $`f : E \to E'` be a continuous additive map carrying the full lattice
+{lean}`L` into the full lattice {lean}`L'`. On integral homology, the induced map
+$`E / L \to E' / L'` acts as the exterior powers of the restriction of {lean}`f` to the lattices. -/
 theorem orbitRelQuotientHomologyEquiv_singularHomologyMap (hf : Continuous f)
     (hfL : L ≤ L'.comap f) (n : ℕ)
     (c : ((singularChains ℤ).obj (TopCat.of (AddAction.orbitRel.Quotient L E))).homology n) :

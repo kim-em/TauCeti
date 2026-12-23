@@ -8,70 +8,80 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.NumberedFiber
 public import TauCeti.Topology.Homotopy.Monodromy.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling connected covers back along a homeomorphism of the base
 
-A homeomorphism `h : X ≃ₜ Y` pulls a covering space `p : E → Y` back to the covering space
-`h.symm ∘ p : E → X` of `X`, with the same total space. This file packages that operation on the
-connected covering spaces of `TauCeti.Topology.Covering.Category` and on the three rigidified
-carriers of `TauCeti.AlgebraicTopology.UniversalCover.Classification.NumberedFiber`, and computes
-its effect on monodromy.
+A homeomorphism $`h : X \simeq_{t} Y` pulls a covering space $`p : E \to Y` back to the covering
+space $`h^{-1} \circ p : E \to X` of $`X`, with the same total space. This file packages that
+operation on the connected covering spaces of {module}`TauCeti.Topology.Covering.Category` and on
+the three rigidified carriers of
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.NumberedFiber`, and computes its
+effect on monodromy.
 
-* `TauCeti.ConnectedCoveringSpace.pullback h` is the functor `ConnectedCoveringSpace Y ⥤
-  ConnectedCoveringSpace X`; it keeps the total space and the maps of total spaces, and composes
-  the projection with `h.symm`. Pulling back along the identity is the identity functor, and
-  pulling back along a composite is the composite of the pullbacks in the reverse order
-  (`TauCeti.ConnectedCoveringSpace.pullback_refl`, `TauCeti.ConnectedCoveringSpace.pullback_trans`),
-  so the self-homeomorphisms of `X` act on its covers through this functor.
-* When `h x = y`, the fibre of the pulled-back cover over `x` is the fibre of the original cover
-  over `y` (`TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv`), and under that identification the
-  monodromy of the pullback along a loop `γ` at `x` is the monodromy of the original cover along
-  the image loop `h ∘ γ` at `y` (`TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv_monodromy`).
-  Pulling back is contravariant: the cover of `X` sees `π₁(X, x)` through the isomorphism
-  `π₁(X, x) ≃* π₁(Y, y)` induced by `h`.
-* Consequently a fibre-numbered cover of `(Y, y)` pulls back to a fibre-numbered cover of
-  `(X, x)` whose numbered monodromy representation is the original one precomposed with that
-  isomorphism (`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_pullback`), a
+* {forward_lean}`TauCeti.ConnectedCoveringSpace.pullback h` is the functor from the connected
+  covering spaces of $`Y` to those of $`X`; it keeps the total space and the maps of total spaces,
+  and composes the projection with {name}`Homeomorph.symm` of $`h`. Pulling back along the identity
+  is the identity functor, and pulling back along a composite is the composite of the pullbacks in
+  the reverse order ({forward}`TauCeti.ConnectedCoveringSpace.pullback_refl`,
+  {forward}`TauCeti.ConnectedCoveringSpace.pullback_trans`), so the self-homeomorphisms of $`X` act
+  on its covers through this functor.
+* When $`h(x) = y`, the fibre of the pulled-back cover over $`x` is the fibre of the original cover
+  over $`y` ({forward}`TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv`), and under that
+  identification the monodromy of the pullback along a loop $`\gamma` at $`x` is the monodromy of
+  the original cover along the image loop $`h \circ \gamma` at $`y`
+  ({forward}`TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv_monodromy`). Pulling back is
+  contravariant: the cover of $`X` sees $`\pi_1(X, x)` through the isomorphism
+  $`\pi_1(X, x) \simeq_{*} \pi_1(Y, y)` induced by $`h`.
+* Consequently a fibre-numbered cover of $`(Y, y)` pulls back to a fibre-numbered cover of
+  $`(X, x)` whose numbered monodromy representation is the original one precomposed with that
+  isomorphism ({forward}`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_pullback`), a
   pointed cover pulls back to a pointed cover, and a bare cover to a bare cover. Pullback descends
   to the isomorphism classes of all three kinds of covers, satisfies the identity and composition
   laws on the nose at every level, and commutes with relabelling and with the forgetful maps
   between the levels.
 
-`TauCeti.ConnectedCoverClass.pullbackSelf` retains a fixed basepoint under any
+{forward}`TauCeti.ConnectedCoverClass.pullbackSelf` retains a fixed basepoint under any
 self-homeomorphism sending the basepoint into its connected component, without choosing a
 connecting path. It satisfies the same contravariant composition law.
 
 For the thrice-punctured sphere this is how the anharmonic self-homeomorphisms act on covers: the
-pullback along `z ↦ 1 − z`, which fixes the basepoint, realizes the exchange of the branch points
-`0` and `1` on monodromy triples.
+pullback along $`z \mapsto 1 - z`, which fixes the basepoint, realizes the exchange of the branch
+points $`0` and $`1` on monodromy triples.
 
 ## Main declarations
 
-* `TauCeti.ConnectedCoveringSpace.pullback`: the pullback functor along a homeomorphism of bases,
-  with `TauCeti.ConnectedCoveringSpace.pullback_refl` and
-  `TauCeti.ConnectedCoveringSpace.pullback_trans`.
-* `TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv`,
-  `TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv_monodromy`: the fibre identification and its
-  compatibility with monodromy.
-* `TauCeti.ConnectedFiberNumberedCover.pullback`, `TauCeti.ConnectedPointedCover.pullback`,
-  `TauCeti.ConnectedCover.pullback`: pullback of numbered, of pointed and of bare covers, with
-  `TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_pullback` computing the
-  numbered monodromy of the pullback, and the laws `pullback_refl` and `pullback_pullback` in each
-  namespace.
-* `TauCeti.ConnectedFiberNumberedCoverClass.pullback`,
-  `TauCeti.ConnectedPointedCoverClass.pullback`, `TauCeti.ConnectedCoverClass.pullback`: the
-  descended maps on isomorphism classes, with their
-  `pullback_mk`, `pullback_refl` and `pullback_pullback` lemmas, the numbered monodromy
-  `TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_pullback`, and the
-  compatibilities `TauCeti.ConnectedFiberNumberedCoverClass.pullback_smul`,
-  `TauCeti.ConnectedFiberNumberedCoverClass.markLabel_pullback`,
-  `TauCeti.ConnectedFiberNumberedCoverClass.forgetNumbering_pullback` and
-  `TauCeti.ConnectedPointedCoverClass.forgetPoint_pullback`.
+* {forward}`TauCeti.ConnectedCoveringSpace.pullback`: the pullback functor along a homeomorphism of
+  bases, with {forward}`TauCeti.ConnectedCoveringSpace.pullback_refl` and
+  {forward}`TauCeti.ConnectedCoveringSpace.pullback_trans`.
+* {forward}`TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv`,
+  {forward}`TauCeti.ConnectedCoveringSpace.pullbackFiberEquiv_monodromy`: the fibre identification
+  and its compatibility with monodromy.
+* {forward}`TauCeti.ConnectedFiberNumberedCover.pullback`,
+  {forward}`TauCeti.ConnectedPointedCover.pullback`, {forward}`TauCeti.ConnectedCover.pullback`:
+  pullback of numbered, of pointed and of bare covers, with
+  {forward}`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_pullback` computing the
+  numbered monodromy of the pullback, and the laws
+  {forward_lean (ns := TauCeti.ConnectedCover)}`pullback_refl` and
+  {forward_lean (ns := TauCeti.ConnectedCover)}`pullback_pullback` in each namespace.
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.pullback`,
+  {forward}`TauCeti.ConnectedPointedCoverClass.pullback`,
+  {forward}`TauCeti.ConnectedCoverClass.pullback`: the descended maps on isomorphism classes, with
+  their {forward_lean (ns := TauCeti.ConnectedFiberNumberedCoverClass)}`pullback_mk`,
+  {forward_lean (ns := TauCeti.ConnectedCover)}`pullback_refl` and
+  {forward_lean (ns := TauCeti.ConnectedCover)}`pullback_pullback` lemmas, the numbered monodromy
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_pullback`, and the
+  compatibilities {forward}`TauCeti.ConnectedFiberNumberedCoverClass.pullback_smul`,
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.markLabel_pullback`,
+  {forward}`TauCeti.ConnectedFiberNumberedCoverClass.forgetNumbering_pullback` and
+  {forward}`TauCeti.ConnectedPointedCoverClass.forgetPoint_pullback`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (change of base for
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (change of base for
   covering spaces and the action of the fundamental group on a fibre).
 -/
 
@@ -87,8 +97,8 @@ variable {X Y Z : TopCat.{u}}
 
 namespace ConnectedCoveringSpace
 
-/-- The pullback of connected covering spaces along a homeomorphism `h : X ≃ₜ Y` of bases: the
-total space is unchanged and the projection is composed with `h.symm`. On morphisms it is the
+/-- The pullback of connected covering spaces along a homeomorphism {lean}`h : X ≃ₜ Y` of bases: the
+total space is unchanged and the projection is composed with {lean}`h.symm`. On morphisms it is the
 identity on maps of total spaces. -/
 -- The total space of the pullback must be visible as the original total space: the statements of
 -- `pullback_obj_proj_apply`, `pullback_map_hom_left` and `pullbackFiberEquiv_apply_coe` apply the
@@ -101,7 +111,7 @@ identity on maps of total spaces. -/
 
 variable (h : X ≃ₜ Y) (c : ConnectedCoveringSpace Y)
 
-/-- The projection of the pullback is the original projection followed by `h.symm`. -/
+/-- The projection of the pullback is the original projection followed by {lean}`h.symm`. -/
 @[simp]
 theorem pullback_obj_proj_apply (e : ((pullback h).obj c : TopCat)) :
     ((pullback h).obj c).proj e = h.symm (c.proj e) :=
@@ -126,8 +136,8 @@ theorem pullback_trans (h' : Y ≃ₜ Z) : pullback (h.trans h') = pullback h' �
 
 variable {x : X} {y : Y} (hx : h x = y)
 
-/-- When `h x = y`, the fibre of the pullback over `x` is the fibre of the original cover over
-`y`: both are the same subset of the common total space. -/
+/-- When {lean}`h x = y`, the fibre of the pullback over {lean}`x` is the fibre of the original
+cover over {lean}`y`: both are the same subset of the common total space. -/
 def pullbackFiberEquiv : ⇑((pullback h).obj c).proj ⁻¹' {x} ≃ ⇑c.proj ⁻¹' {y} :=
   Equiv.subtypeEquivRight fun e =>
     (h.symm_apply_eq.trans (by rw [hx]) : h.symm (c.proj e) = x ↔ c.proj e = y)
@@ -144,9 +154,9 @@ theorem pullbackFiberEquiv_symm_apply_coe (e : ⇑c.proj ⁻¹' {y}) :
     ((pullbackFiberEquiv h c hx).symm e : ((pullback h).obj c : TopCat)) = (e : (c : TopCat)) :=
   (rfl)
 
-/-- **The monodromy of a pullback is the monodromy along the image loop.** Under the fibre
-identification, the pullback along `h` transports a point of the fibre along a loop `γ` at `x`
-exactly as the original cover transports it along `h ∘ γ` at `y`. -/
+/-- *The monodromy of a pullback is the monodromy along the image loop.* Under the fibre
+identification, the pullback along {lean}`h` transports a point of the fibre along a loop {lean}`γ`
+at {lean}`x` exactly as the original cover transports it along $`h \circ \gamma` at {lean}`y`. -/
 theorem pullbackFiberEquiv_monodromy (γ : FundamentalGroup X x)
     (e : ⇑((pullback h).obj c).proj ⁻¹' {x}) :
     pullbackFiberEquiv h c hx (((pullback h).obj c).isCoveringMap_proj.monodromy γ.toPath e) =
@@ -184,8 +194,9 @@ variable (h : X ≃ₜ Y) (h' : Y ≃ₜ Z) {x : X} {y : Y} {z : Z} (hx : h x = 
 
 namespace ConnectedFiberNumberedCover
 
-/-- The pullback of a fibre-numbered cover of `(Y, y)` along a homeomorphism `h` with `h x = y`:
-the pulled-back cover, with the fibre over `x` numbered through the fibre over `y`. -/
+/-- The pullback of a fibre-numbered cover of $`(Y, y)` along a homeomorphism {lean}`h` with
+{lean}`h x = y`: the pulled-back cover, with the fibre over {lean}`x` numbered through the fibre
+over {lean}`y`. -/
 -- The type of `ν` depends on the projected cover, so the statement of `pullback_ν` typechecks only
 -- when this definition is exposed.
 @[expose] def pullback (c : ConnectedFiberNumberedCover y n) : ConnectedFiberNumberedCover x n where
@@ -204,8 +215,8 @@ theorem pullback_ν :
     (c.pullback h hx).ν = (ConnectedCoveringSpace.pullbackFiberEquiv h c.cover hx).trans c.ν :=
   (rfl)
 
-/-- **The numbered monodromy of a pullback is the numbered monodromy precomposed with the induced
-isomorphism of fundamental groups.** -/
+/-- *The numbered monodromy of a pullback is the numbered monodromy precomposed with the induced
+isomorphism of fundamental groups.* -/
 @[simp]
 theorem monodromyRepresentation_pullback :
     (c.pullback h hx).monodromyRepresentation =
@@ -255,7 +266,7 @@ theorem ConnectedFiberNumberedCoverIso.pullback {c c' : ConnectedFiberNumberedCo
 
 namespace ConnectedFiberNumberedCoverClass
 
-/-- Pullback along `h`, on isomorphism classes of fibre-numbered covers. -/
+/-- Pullback along {lean}`h`, on isomorphism classes of fibre-numbered covers. -/
 def pullback : ConnectedFiberNumberedCoverClass y n → ConnectedFiberNumberedCoverClass x n :=
   lift (fun c => mk (c.pullback h hx)) fun _ _ hcc => mk_eq_mk_iff.2 (hcc.pullback h hx)
 
@@ -302,8 +313,9 @@ end ConnectedFiberNumberedCoverClass
 
 namespace ConnectedPointedCover
 
-/-- The pullback of a pointed cover of `(Y, y)` along a homeomorphism `h` with `h x = y`: the
-pulled-back cover, pointed at the same point, which lies over `x` in the pullback. -/
+/-- The pullback of a pointed cover of $`(Y, y)` along a homeomorphism {lean}`h` with
+{lean}`h x = y`: the pulled-back cover, pointed at the same point, which lies over {lean}`x` in the
+pullback. -/
 -- The type of `e` depends on the projected cover, so the statement of `pullback_e` typechecks only
 -- when this definition is exposed.
 @[expose] def pullback (c : ConnectedPointedCover y n) : ConnectedPointedCover x n where
@@ -357,11 +369,12 @@ namespace ConnectedPointedCoverClass
 
 open ConnectedFiberNumberedCoverClass
 
-/-- Pullback along `h`, on isomorphism classes of pointed covers: pull back the class of any
+/-- Pullback along {lean}`h`, on isomorphism classes of pointed covers: pull back the class of any
 numbering of the cover and mark the label of the chosen point again. This does not depend on the
 numbering because pullback commutes with relabelling
-(`TauCeti.ConnectedFiberNumberedCoverClass.pullback_smul`), and it is characterized by
-`TauCeti.ConnectedFiberNumberedCoverClass.markLabel_pullback` and `pullback_mk`. -/
+({name}`TauCeti.ConnectedFiberNumberedCoverClass.pullback_smul`), and it is characterized by
+{forward}`TauCeti.ConnectedFiberNumberedCoverClass.markLabel_pullback` and {forward}`pullback_mk`.
+-/
 noncomputable def pullback (C : ConnectedPointedCoverClass y n) : ConnectedPointedCoverClass x n :=
   Quotient.lift (s := MulAction.orbitRel (Perm (Fin n)) _)
     (fun Ni : ConnectedFiberNumberedCoverClass y n × Fin n => (Ni.1.pullback h hx).markLabel Ni.2)
@@ -417,8 +430,8 @@ end ConnectedPointedCoverClass
 
 namespace ConnectedCover
 
-/-- The pullback of a bare cover of `(Y, y)` of degree `n` along a homeomorphism `h` with
-`h x = y`, a bare cover of `(X, x)` of degree `n`. -/
+/-- The pullback of a bare cover of $`(Y, y)` of degree {lean}`n` along a homeomorphism {lean}`h`
+with {lean}`h x = y`, a bare cover of $`(X, x)` of degree {lean}`n`. -/
 def pullback (c : ConnectedCover y n) : ConnectedCover x n where
   cover := (ConnectedCoveringSpace.pullback h).obj c.cover
   nonempty_equiv_fin :=
@@ -462,11 +475,12 @@ namespace ConnectedCoverClass
 
 open ConnectedFiberNumberedCoverClass
 
-/-- Pullback along `h`, on isomorphism classes of bare covers: pull back the class of any numbering
-of the cover and forget the numbering again. This does not depend on the numbering because pullback
-commutes with relabelling (`TauCeti.ConnectedFiberNumberedCoverClass.pullback_smul`), and it is
-characterized by `TauCeti.ConnectedFiberNumberedCoverClass.forgetNumbering_pullback` and
-`pullback_mk`. -/
+/-- Pullback along {lean}`h`, on isomorphism classes of bare covers: pull back the class of any
+numbering of the cover and forget the numbering again. This does not depend on the numbering because
+pullback commutes with relabelling ({name}`TauCeti.ConnectedFiberNumberedCoverClass.pullback_smul`),
+and it is characterized by
+{forward}`TauCeti.ConnectedFiberNumberedCoverClass.forgetNumbering_pullback` and
+{forward}`pullback_mk`. -/
 noncomputable def pullback (C : ConnectedCoverClass y n) : ConnectedCoverClass x n :=
   Quotient.lift (s := MulAction.orbitRel (Perm (Fin n)) _)
     (fun N : ConnectedFiberNumberedCoverClass y n => (N.pullback h hx).forgetNumbering)
@@ -534,7 +548,7 @@ noncomputable def pullbackSelf (C : ConnectedCoverClass (X := TopCat.of X) x n) 
     (hx : h x ∈ connectedComponent x) : ConnectedCoverClass (X := TopCat.of X) x n :=
   pullback (X := TopCat.of X) (Y := TopCat.of X) h rfl (C.basepointChange hx)
 
-/-- On a representative, `pullbackSelf` changes only the projection of the cover. -/
+/-- On a representative, {name}`pullbackSelf` changes only the projection of the cover. -/
 @[simp] theorem pullbackSelf_mk (c : ConnectedCover (X := TopCat.of X) x n) (h : X ≃ₜ X)
     (hx : h x ∈ connectedComponent x) :
     (mk c).pullbackSelf h hx =

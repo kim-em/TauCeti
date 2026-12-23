@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Reindex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso true
+
 /-!
 # Positive-degree Borel–Moore homology of totally disconnected spaces
 
@@ -20,8 +22,8 @@ infinite discrete space it records an unrestricted product, not a direct sum.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1 and 3.H.
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Chapter V.
+* A. Hatcher, _Algebraic Topology_, Sections 2.1 and 3.H.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Chapter V.
 -/
 
 public section

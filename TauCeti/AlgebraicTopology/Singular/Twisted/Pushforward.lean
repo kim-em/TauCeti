@@ -7,18 +7,21 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing chains of a simply connected space into chains with local coefficients
 
-Let `L` be a local coefficient system on `X` and `f : Z ⟶ X` a map from a simply connected space,
-with a base point `z₀ : Z`.  A singular simplex `σ` of `Z` together with a coefficient
-`a ∈ L(f z₀)` gives a twisted simplex of `X`: the simplex `f ∘ σ` with the coefficient transported
-from `f z₀` to its initial vertex along the path class inside the image of `f`
-(`ContinuousMap.pathClass`).  Extended to integral chains of `Z`, this is the **twisted
-pushforward** `twistedPushforward L f z₀`.  Since `Z` is simply connected, `f^* L` is trivialized
-by these transports, and the twisted pushforward is the composite of this trivialization with the
-pushforward of twisted chains along `f`.
+Let $`L` be a local coefficient system on $`X` and $`f : Z \longrightarrow X` a map from a simply
+connected space, with a base point $`z_0 : Z`. A singular simplex $`\sigma` of $`Z` together with a
+coefficient $`a \in L(f z_0)` gives a twisted simplex of $`X`: the simplex $`f \circ \sigma` with
+the coefficient transported from $`f z_0` to its initial vertex along the path class inside the
+image of $`f` ({name}`ContinuousMap.pathClass`). Extended to integral chains of $`Z`, this is the
+*twisted pushforward* $`\operatorname{twistedPushforward}(L, f, z_0)`. Since $`Z` is simply
+connected, $`f^* L` is trivialized by these transports, and the twisted pushforward is the composite
+of this trivialization with the pushforward of twisted chains along $`f`.
 
 It is the tool to turn a natural transformation between singular chain theories, given on
 contractible models, into one between the corresponding theories with local coefficients: a model
@@ -26,24 +29,24 @@ chain is pushed forward along a simplex or cube, carrying the coefficient of the
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.twistedPushforward L f z₀ n`: the twisted pushforward of
-  integral singular `n`-chains of `Z`.
+* $`\operatorname{twistedPushforward}(L, f, z_0, n)`: the twisted pushforward of
+  integral singular $`n`-chains of $`Z`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.twistedPushforward_simplexChain`: its value on a simplex.
-* `TauCeti.LocalCoefficientSystem.twistedPushforward_d`: it commutes with the boundaries.
-* `TauCeti.LocalCoefficientSystem.twistedPushforward_map`: change of the source along a map of
-  simply connected spaces, with change of base point.
-* `TauCeti.LocalCoefficientSystem.twistedChainComplexMap_twistedPushforward`,
-  `TauCeti.LocalCoefficientSystem.twistedChainComplexCoefficientMap_twistedPushforward`:
+* {forward}`TauCeti.LocalCoefficientSystem.twistedPushforward_simplexChain`: its value on a simplex.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedPushforward_d`: it commutes with the boundaries.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedPushforward_map`: change of the source along a map
+  of simply connected spaces, with change of base point.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexMap_twistedPushforward`,
+  {forward}`TauCeti.LocalCoefficientSystem.twistedChainComplexCoefficientMap_twistedPushforward`:
   naturality in the space and in the coefficient system.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter XIV.
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter XIV.
 -/
 
 public section
@@ -64,9 +67,10 @@ variable {R : Type u} [Ring R] {X Z : TopCat.{v}} [SimplyConnectedSpace Z]
 
 variable (L : LocalCoefficientSystem.{u, v, v} R X) (f : Z ⟶ X) (z₀ : Z)
 
-/-- The **twisted pushforward** of integral singular chains of a simply connected space `Z`
-along `f : Z ⟶ X`: a simplex `σ` with a coefficient `a ∈ L(f z₀)` goes to the twisted simplex
-`f ∘ σ` with the coefficient transported from `f z₀` to its initial vertex. -/
+/-- The *twisted pushforward* of integral singular chains of a simply connected space {lean}`Z`
+along $`f : Z \longrightarrow X`: a simplex {name}`σ` with a coefficient $`a \in L(f z_0)` goes to
+the twisted simplex $`f \circ \sigma` with the coefficient transported from {lean}`f z₀` to its
+initial vertex. -/
 def twistedPushforward (n : ℕ) :
     ((singularChains (ULift.{v} ℤ)).obj Z).X n →ₗ[ULift.{v} ℤ]
       (L.obj (FundamentalGroupoid.mk (f z₀)) →ₗ[R] (twistedChainComplex L).X n) :=
@@ -86,7 +90,7 @@ theorem twistedPushforward_simplexChain {n : ℕ} (σ : (TopCat.toSSet.obj Z) _�
   -- The remaining sides agree by the definition of the composite of `ModuleCat` morphisms.
   rfl
 
-/-- The twisted pushforward of a simplex with coefficient `1`, as a morphism of modules. -/
+/-- The twisted pushforward of a simplex with coefficient $`1`, as a morphism of modules. -/
 theorem twistedPushforward_simplexChain_one {n : ℕ} (σ : (TopCat.toSSet.obj Z) _⦋n⦌) :
     twistedPushforward L f z₀ n (simplexChain σ 1) =
       (L.map (f.hom.pathClass z₀ (TopCat.simplexMap σ (toTopInitialVertex _))) ≫
@@ -186,9 +190,10 @@ theorem twistedPushforward_d {n : ℕ} (y : ((singularChains (ULift.{v} ℤ)).ob
   simp only [map_zsmul, LinearMap.smul_apply, twistedPushforward_simplexChain_one]
   exact hσ
 
-/-- **Change of source.** Pushing forward the image of a chain under a map `g : Z' ⟶ Z` of simply
-connected spaces is pushing forward the chain along `g ≫ f`, from the base point `w₀` of `Z'`,
-after transporting the coefficient from `f z₀` to `f (g w₀)`. -/
+/-- *Change of source.* Pushing forward the image of a chain under a map $`g : Z' \longrightarrow Z`
+of simply connected spaces is pushing forward the chain along $`g \gg f`, from the base point
+{lean}`w₀` of {lean}`Z'`, after transporting the coefficient from {lean}`f z₀` to {lean}`f (g w₀)`.
+-/
 theorem twistedPushforward_map {Z' : TopCat.{v}} [SimplyConnectedSpace Z'] (g : Z' ⟶ Z)
     (w₀ : Z') {n : ℕ} (y : ((singularChains (ULift.{v} ℤ)).obj Z').X n)
     (a : L.obj (FundamentalGroupoid.mk (f z₀))) :
@@ -215,9 +220,9 @@ theorem twistedPushforward_map {Z' : TopCat.{v}} [SimplyConnectedSpace Z'] (g : 
       L.obj (FundamentalGroupoid.mk (f (g (TopCat.simplexMap σ (toTopInitialVertex _)))))) ↦
     (φ ≫ ιTwistedChainComplex L n ((TopCat.toSSet.map (g ≫ f)).app _ σ)).hom a) (L.map_comp _ _)
 
-/-- The twisted pushforward is natural in the space: pushing forward into `Y` along `h` after
-pushing forward into `X` with coefficients in the pulled back system is pushing forward along
-`f ≫ h`. -/
+/-- The twisted pushforward is natural in the space: pushing forward into {lean}`Y` along {lean}`h`
+after pushing forward into {lean}`X` with coefficients in the pulled back system is pushing forward
+along $`f \gg h`. -/
 theorem twistedChainComplexMap_twistedPushforward {Y : TopCat.{v}}
     (L : LocalCoefficientSystem.{u, v, v} R Y) (h : X ⟶ Y) {n : ℕ}
     (y : ((singularChains (ULift.{v} ℤ)).obj Z).X n)

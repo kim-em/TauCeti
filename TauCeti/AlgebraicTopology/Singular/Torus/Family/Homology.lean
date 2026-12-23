@@ -9,38 +9,50 @@ public import TauCeti.Algebra.Module.ZLattice.Family.BaseChange.Fiber
 public import TauCeti.Algebra.Module.ZLattice.Family.Remark
 public import TauCeti.AlgebraicTopology.Singular.Torus.Family.Basic
 public import TauCeti.AlgebraicTopology.Singular.Torus.ZLattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical homology markings of the fibers of a family of tori
 
-For a continuous family `P : Y → Λ →ₗ[ℤ] E` of full lattices in a finite-dimensional real normed
-space `E`, this file extends `TauCeti.torusFamilyMarking : H₁(T_y; ℤ) ≃ₗ[ℤ] Λ` to all degrees via
-`Submodule.orbitRelQuotientHomologyEquiv`, without any basis choice or fibration machinery:
+For a continuous family $`P` from $`Y` to the $`\mathbb{Z}`-linear maps from $`\Lambda` to $`E` of
+full lattices in a finite-dimensional real normed space $`E`, this file extends
+{name}`TauCeti.torusFamilyMarking`, the $`\mathbb{Z}`-linear equivalence
+$`H_1(T_y; \mathbb{Z}) \simeq \Lambda`, to all degrees via
+{name}`Submodule.orbitRelQuotientHomologyEquiv`, without any basis choice or fibration machinery:
 
-* `TauCeti.torusFamilyHomologyMarking`: the canonical marking `Hₙ(T_y; ℤ) ≃ₗ[ℤ] ⋀[ℤ]^n Λ` of the
-  fiber over `y`, agreeing with `TauCeti.torusFamilyMarking` in degree `1`
-  (`TauCeti.oneEquiv_torusFamilyHomologyMarking`).
-* `TauCeti.torusFamilyHomologyMarking_map`: fiberwise naturality along continuous additive maps
-  `φ : E₀ →ₗ[ℤ] E₁` intertwining the period maps with `α : Λ₀ →ₗ[ℤ] Λ₁`.
-* `TauCeti.torusFamilyHomologyMarking_map_of_affine`: the same for affine maps `v ↦ φ v + β`; a
-  translation is homotopic to the identity on a torus, so `β` does not contribute.
-* `TauCeti.exists_torusFamilyFiber_homotopic_of_affine`: a fiber map `[y₀, v] ↦ [y₁, φ v + β]` is
-  homotopic to one sending `[y₀, v]` to `[y₁, φ v]`.
-* `TauCeti.torusFamilyHomologyMarking_singularHomologyMap_affineMap`: an affine action
-  `[y, v] ↦ R g y v +ᵥ b g y` with periods equivariant for `ρ : Representation ℤ Γ Λ` acts on the
-  markings of `Hₙ` by `⋀ⁿ ρ g`.
-* `TauCeti.torusFamilyHomologyMarking_baseChange`, `TauCeti.torusFamilyMarking_baseChange`:
-  invariance under continuous base change `f : C(Z, Y)`.
-* `TauCeti.torusFamilyHomologyMarking_comp_equiv`, `TauCeti.torusFamilyMarking_comp_equiv`:
-  transformation under lattice re-marking by `α : Λ' ≃ₗ[ℤ] Λ`.
+* {forward}`TauCeti.torusFamilyHomologyMarking`: the canonical marking
+  $`H_n(T_y; \mathbb{Z}) \simeq \bigwedge_{\mathbb{Z}}^n \Lambda` (a $`\mathbb{Z}`-linear
+  equivalence) of the fiber over $`y`, agreeing with {name}`TauCeti.torusFamilyMarking` in degree
+  $`1` ({forward}`TauCeti.oneEquiv_torusFamilyHomologyMarking`).
+* {forward}`TauCeti.torusFamilyHomologyMarking_map`: fiberwise naturality along continuous additive
+  maps $`\varphi` from $`E_0` to $`E_1` intertwining the period maps with a $`\mathbb{Z}`-linear map
+  $`\alpha` from $`\Lambda_0` to $`\Lambda_1`.
+* {forward}`TauCeti.torusFamilyHomologyMarking_map_of_affine`: the same for affine maps
+  $`v \mapsto \varphi v + \beta`; a translation is homotopic to the identity on a torus, so $`\beta`
+  does not contribute.
+* {forward}`TauCeti.exists_torusFamilyFiber_homotopic_of_affine`: a fiber map
+  $`[y_0, v] \mapsto [y_1, \varphi v + \beta]` is homotopic to one sending $`[y_0, v]` to
+  $`[y_1, \varphi v]`.
+* {forward}`TauCeti.torusFamilyHomologyMarking_singularHomologyMap_affineMap`: an affine action
+  $`[y, v] \mapsto R(g, y, v) + b(g, y)` with periods equivariant for a representation $`\rho` of
+  $`\Gamma` on $`\Lambda` over $`\mathbb{Z}` ({name}`Representation`) acts on the markings of $`H_n`
+  by $`\bigwedge^n \rho(g)`.
+* {forward}`TauCeti.torusFamilyHomologyMarking_baseChange`,
+  {forward}`TauCeti.torusFamilyMarking_baseChange`: invariance under continuous base change
+  $`f : C(Z, Y)`.
+* {forward}`TauCeti.torusFamilyHomologyMarking_comp_equiv`,
+  {forward}`TauCeti.torusFamilyMarking_comp_equiv`: transformation under lattice re-marking by
+  a $`\mathbb{Z}`-linear equivalence $`\alpha : \Lambda' \simeq \Lambda`.
 
-As in `TauCeti.AlgebraicTopology.Singular.Torus.Family.Basic`, spaces carrying integer singular
-chains live in `Type`.
+As in {module}`TauCeti.AlgebraicTopology.Singular.Torus.Family.Basic`, spaces carrying integer
+singular chains live in {lean}`Type`.
 
 ## References
 
-* C. Birkenhake and H. Lange, *Complex Abelian Varieties*, 2nd ed., Springer, 2004, §§1.1, 1.3, 8.
-* C. Voisin, *Hodge Theory and Complex Algebraic Geometry I*, CUP, 2002, §9.1.
+* C. Birkenhake and H. Lange, _Complex Abelian Varieties_, 2nd ed., Springer, 2004, §§1.1, 1.3, 8.
+* C. Voisin, _Hodge Theory and Complex Algebraic Geometry I_, CUP, 2002, §9.1.
 -/
 
 public section
@@ -61,10 +73,10 @@ variable {Y E : Type} [TopologicalSpace Y] [NormedAddCommGroup E] [NormedSpace �
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y)) (y : Y)
 
-/-- **Canonical marking of fiber homology in degree `n`.** Identifies the `n`-th integral singular
-homology of the torus fiber `T_y` over `y` with `⋀[ℤ]^n Λ`, via
-`TauCeti.torusFamilyFiberHomeomorph`, `Submodule.orbitRelQuotientHomologyEquiv`, and
-`(LinearEquiv.ofInjective (P y) (hinj y)).symm`. -/
+/-- *Canonical marking of fiber homology in degree {lean}`n`.* Identifies the {lean}`n`-th integral
+singular homology of the torus fiber $`T_y` over {lean}`y` with {lean}`⋀[ℤ]^n Λ`, via
+{name}`TauCeti.torusFamilyFiberHomeomorph`, {name}`Submodule.orbitRelQuotientHomologyEquiv`, and
+{lean}`(LinearEquiv.ofInjective (P y) (hinj y)).symm`. -/
 def torusFamilyHomologyMarking (n : ℕ) :
     letI := periodAddAction P
     ((singularChains ℤ).obj (TopCat.of
@@ -81,8 +93,9 @@ def torusFamilyHomologyMarking (n : ℕ) :
     ((LinearMap.range (P y)).orbitRelQuotientHomologyEquiv n)) ≪≫ₗ
     (LinearEquiv.ofInjective (P y) (hinj y)).symm.exteriorPower n
 
-/-- `TauCeti.torusFamilyHomologyMarking` transports a homology class along the inverse fiber
-homeomorphism, applies `Submodule.orbitRelQuotientHomologyEquiv`, and pulls back along `P y`. -/
+/-- {name}`TauCeti.torusFamilyHomologyMarking` transports a homology class along the inverse fiber
+homeomorphism, applies {name}`Submodule.orbitRelQuotientHomologyEquiv`, and pulls back along
+{lean}`P y`. -/
 theorem torusFamilyHomologyMarking_apply (n : ℕ)
     (c : letI := periodAddAction P
       ((singularChains ℤ).obj (TopCat.of
@@ -98,9 +111,10 @@ theorem torusFamilyHomologyMarking_apply (n : ℕ)
     ((torusFamilyFiberHomeomorph P y hcont).toHomotopyEquiv.singularHomologyIso_inv
       (ModuleCat.of ℤ ℤ) n)
 
-/-- The inverse of `TauCeti.torusFamilyHomologyMarking` pushes `w ∈ ⋀[ℤ]^n Λ` forward along `P y`,
-maps to `Hₙ(E / range (P y); ℤ)`, and carries the class into the fiber by
-`TauCeti.torusFamilyFiberHomeomorph`. -/
+/-- The inverse of {name}`TauCeti.torusFamilyHomologyMarking` pushes
+$`w \in \bigwedge_{\mathbb{Z}}^n \Lambda` forward along {lean}`P y`, maps to
+$`H_n(E / \operatorname{range}(P(y)); \mathbb{Z})`, and carries the class into the fiber by
+{name}`TauCeti.torusFamilyFiberHomeomorph`. -/
 theorem torusFamilyHomologyMarking_symm_apply (n : ℕ) (w : ⋀[ℤ]^n Λ) :
     (torusFamilyHomologyMarking P hcont hinj y n).symm w =
       ContinuousMap.singularHomologyMap ℤ n (torusFamilyFiberHomeomorph P y hcont).toContinuousMap
@@ -112,9 +126,9 @@ theorem torusFamilyHomologyMarking_symm_apply (n : ℕ) (w : ⋀[ℤ]^n Λ) :
     ((torusFamilyFiberHomeomorph P y hcont).toHomotopyEquiv.singularHomologyIso_hom
       (ModuleCat.of ℤ ℤ) n))
 
-/-- **Compatibility with the fiber homeomorphism.** On a class carried from
-`E / LinearMap.range (P y)` by `TauCeti.torusFamilyFiberHomeomorph`, pushing the marking forward by
-`P y` recovers `Submodule.orbitRelQuotientHomologyEquiv`. -/
+/-- *Compatibility with the fiber homeomorphism.* On a class carried from $`E` modulo
+{lean}`LinearMap.range (P y)` by {name}`TauCeti.torusFamilyFiberHomeomorph`, pushing the marking
+forward by {lean}`P y` recovers {name}`Submodule.orbitRelQuotientHomologyEquiv`. -/
 @[simp]
 theorem torusFamilyHomologyMarking_singularHomologyMap (n : ℕ)
     (c : ((singularChains ℤ).obj (TopCat.of
@@ -129,9 +143,9 @@ theorem torusFamilyHomologyMarking_singularHomologyMap (n : ℕ)
     LinearEquiv.apply_symm_apply, ← ContinuousMap.singularHomologyMap_comp]
   simp only [Homeomorph.symm_comp_toContinuousMap, ContinuousMap.singularHomologyMap_id]
 
-/-- **Agreement in degree one.** Under `exteriorPower.oneEquiv ℤ Λ : ⋀[ℤ]^1 Λ ≃ₗ[ℤ] Λ`, the
-degree-one marking `TauCeti.torusFamilyHomologyMarking P hcont hinj y 1` is
-`TauCeti.torusFamilyMarking`. -/
+/-- *Agreement in degree one.* Under {lean}`exteriorPower.oneEquiv ℤ Λ : ⋀[ℤ]^1 Λ ≃ₗ[ℤ] Λ`, the
+degree-one marking {lean}`TauCeti.torusFamilyHomologyMarking P hcont hinj y 1` is
+{name}`TauCeti.torusFamilyMarking`. -/
 @[simp]
 theorem oneEquiv_torusFamilyHomologyMarking
     (c : letI := periodAddAction P
@@ -160,10 +174,10 @@ theorem oneEquiv_torusFamilyHomologyMarking
 
 end HomologyMarking
 
-/-- **Fiberwise naturality of `torusFamilyHomologyMarking`.** If a continuous map `g` between torus
-fibers sends `[y₀, v]` to `[y₁, φ v]` for a continuous additive map `φ : E₀ →ₗ[ℤ] E₁` intertwining
-`P₀ y₀` and `P₁ y₁` along `α : Λ₀ →ₗ[ℤ] Λ₁`, then `g` acts on `Hₙ(-; ℤ)` via
-`exteriorPower.map n α`. -/
+/-- *Fiberwise naturality of {name}`torusFamilyHomologyMarking`.* If a continuous map {lean}`g`
+between torus fibers sends $`[y_0, v]` to $`[y_1, \varphi v]` for a continuous additive map
+{lean}`φ : E₀ →ₗ[ℤ] E₁` intertwining {lean}`P₀ y₀` and {lean}`P₁ y₁` along {lean}`α : Λ₀ →ₗ[ℤ] Λ₁`,
+then {lean}`g` acts on $`H_n(-; \mathbb{Z})` via {lean}`exteriorPower.map n α`. -/
 theorem torusFamilyHomologyMarking_map {Y₀ Y₁ E₀ E₁ : Type}
     [TopologicalSpace Y₀] [TopologicalSpace Y₁]
     [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
@@ -243,11 +257,12 @@ theorem torusFamilyHomologyMarking_map {Y₀ Y₁ E₀ E₁ : Type}
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at happ
   rw [torusFamilyHomologyMarking_apply, torusFamilyHomologyMarking_apply, hhom, happ]
 
-/-- **An affine map of torus fibers is homotopic to its linear part.** If a continuous map `g`
-between torus fibers sends `[y₀, v]` to `[y₁, φ v + β]` for a continuous additive map
-`φ : E₀ →ₗ[ℤ] E₁` sending the periods of `P₀ y₀` into those of `P₁ y₁` and a vector `β : E₁`, then
-`g` is homotopic to a continuous map sending `[y₀, v]` to `[y₁, φ v]`, via the straight-line
-homotopy `(s, [y₀, v]) ↦ [y₁, φ v + s • β]`. -/
+/-- *An affine map of torus fibers is homotopic to its linear part.* If a continuous map {lean}`g`
+between torus fibers sends $`[y_0, v]` to $`[y_1, \varphi v + \beta]` for a continuous additive map
+{lean}`φ : E₀ →ₗ[ℤ] E₁` sending the periods of {lean}`P₀ y₀` into those of {lean}`P₁ y₁` and a
+vector $`\beta : E_1`, then {lean}`g` is homotopic to a continuous map sending $`[y_0, v]` to
+$`[y_1, \varphi v]`, via the straight-line homotopy
+$`(s, [y_0, v]) \mapsto [y_1, \varphi v + s \cdot \beta]`. -/
 theorem exists_torusFamilyFiber_homotopic_of_affine {Y₀ Y₁ E₀ E₁ : Type*}
     [TopologicalSpace Y₀] [TopologicalSpace Y₁]
     [AddCommGroup E₀] [TopologicalSpace E₀] [ContinuousAdd E₀]
@@ -308,11 +323,12 @@ theorem exists_torusFamilyFiber_homotopic_of_affine {Y₀ Y₁ E₀ E₁ : Type*
         rw [he]
         exact Subtype.ext ((hK 1 v).trans (by rw [hg, Set.Icc.coe_one, one_smul])) }⟩⟩
 
-/-- **Fiberwise naturality of `torusFamilyHomologyMarking` under affine maps.** If a continuous map
-`g` between torus fibers sends `[y₀, v]` to `[y₁, φ v + β]` for a continuous additive map
-`φ : E₀ →ₗ[ℤ] E₁` intertwining `P₀ y₀` and `P₁ y₁` along `α : Λ₀ →ₗ[ℤ] Λ₁` and a vector `β : E₁`,
-then `g` acts on `Hₙ(-; ℤ)` via `exteriorPower.map n α`, as in the case `β = 0`
-(`TauCeti.torusFamilyHomologyMarking_map`): the translation part does not contribute. -/
+/-- *Fiberwise naturality of {name}`torusFamilyHomologyMarking` under affine maps.* If a continuous
+map {lean}`g` between torus fibers sends $`[y_0, v]` to $`[y_1, \varphi v + \beta]` for a continuous
+additive map {lean}`φ : E₀ →ₗ[ℤ] E₁` intertwining {lean}`P₀ y₀` and {lean}`P₁ y₁` along
+{lean}`α : Λ₀ →ₗ[ℤ] Λ₁` and a vector $`\beta : E_1`, then {lean}`g` acts on $`H_n(-; \mathbb{Z})`
+via {lean}`exteriorPower.map n α`, as in the case $`\beta = 0`
+({name}`TauCeti.torusFamilyHomologyMarking_map`): the translation part does not contribute. -/
 theorem torusFamilyHomologyMarking_map_of_affine {Y₀ Y₁ E₀ E₁ : Type}
     [TopologicalSpace Y₀] [TopologicalSpace Y₁]
     [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [FiniteDimensional ℝ E₀]
@@ -364,12 +380,13 @@ variable {Y E : Type} [TopologicalSpace Y] [NormedAddCommGroup E] [NormedSpace �
   (b : Γ → Y → letI := periodAddAction P; AddAction.orbitRel.Quotient Λ (Y × E))
   (hb : ∀ (g : Γ) (y : Y), torusFamilyProjection P (b g y) = g • y)
 
-/-- **Equivariance of the canonical homology marking.** Let `g` act on the family of tori by the
-affine map `[y, v] ↦ R g y v +ᵥ b g y` (`TauCeti.torusFamilyAffineMap`), with `R g y` continuous,
-and let `φ` be its restriction to a continuous map from the fibre over `y` to the fibre over `y'`
-(so that `y' = g • y`). Then `φ` acts on the markings of `Hₙ` by `⋀ⁿ ρ g`: the marking of `φ_* c`
-at `y'` is `exteriorPower.map n (ρ g)` applied to the marking of `c` at `y`. In degree one this is
-`TauCeti.torusFamilyMarking_singularHomologyMap_affineMap`. -/
+/-- *Equivariance of the canonical homology marking.* Let {lean}`g` act on the family of tori by the
+affine map $`[y, v] \mapsto R(g, y, v) + b(g, y)` ({name}`TauCeti.torusFamilyAffineMap`), with
+{lean}`R g y` continuous, and let {lean}`φ` be its restriction to a continuous map from the fibre
+over {lean}`y` to the fibre over {lean}`y'` (so that $`y' = g \cdot y`). Then {lean}`φ` acts on the
+markings of $`H_n` by $`\bigwedge^n \rho(g)`: the marking of $`\varphi_* c` at {lean}`y'` is
+{lean}`exteriorPower.map n (ρ g)` applied to the marking of {lean}`c` at {lean}`y`. In degree one
+this is {name}`TauCeti.torusFamilyMarking_singularHomologyMap_affineMap`. -/
 theorem torusFamilyHomologyMarking_singularHomologyMap_affineMap {g : Γ} {y y' : Y}
     (φ : letI := periodAddAction P
       C({z : AddAction.orbitRel.Quotient Λ (Y × E) | torusFamilyProjection P z = y},
@@ -399,8 +416,8 @@ variable {Y Z E : Type} [TopologicalSpace Y] [TopologicalSpace Z]
   [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y)) (f : C(Z, Y)) (z : Z)
 
-/-- **Naturality of the canonical homology marking under base change.** Pulling back a continuous
-family of full lattices along `f : C(Z, Y)` preserves the canonical markings in all degrees. -/
+/-- *Naturality of the canonical homology marking under base change.* Pulling back a continuous
+family of full lattices along $`f : C(Z, Y)` preserves the canonical markings in all degrees. -/
 theorem torusFamilyHomologyMarking_baseChange (n : ℕ)
     (c : letI := periodAddAction (P ∘ f); ((singularChains ℤ).obj ((TopCat.ofHom
       ⟨torusFamilyProjection (P ∘ f), continuous_torusFamilyProjection (P ∘ f)⟩).fiber z)).homology
@@ -433,7 +450,7 @@ theorem torusFamilyHomologyMarking_baseChange (n : ℕ)
       (torusFamilyBaseChangeMap_mk P f z v))
     n c₀).trans (by simp)
 
-/-- **Naturality of the degree-one marking under base change.** -/
+/-- *Naturality of the degree-one marking under base change.* -/
 theorem torusFamilyMarking_baseChange
     (c : letI := periodAddAction (P ∘ f); ((singularChains ℤ).obj ((TopCat.ofHom
       ⟨torusFamilyProjection (P ∘ f), continuous_torusFamilyProjection (P ∘ f)⟩).fiber z)).homology
@@ -461,10 +478,10 @@ variable {Y E : Type} [TopologicalSpace Y]
   [∀ y, DiscreteTopology (LinearMap.range (P y))] [∀ y, IsZLattice ℝ (LinearMap.range (P y))]
   (hcont : ∀ l, Continuous fun y ↦ P y l) (hinj : ∀ y, Injective (P y)) (y : Y)
 
-/-- **Effect of re-marking the lattice on fiber homology.** Precomposing `P` with a `ℤ`-linear
-equivalence `α : Λ' ≃ₗ[ℤ] Λ` leaves the period lattices and total space unchanged; under
-`TauCeti.torusFamilyRemarkCommSq`, the `P`-marking of a homology class equals `α.exteriorPower n`
-applied to its `(P ∘ α)`-marking. -/
+/-- *Effect of re-marking the lattice on fiber homology.* Precomposing {lean}`P` with a
+$`\mathbb{Z}`-linear equivalence {lean}`α : Λ' ≃ₗ[ℤ] Λ` leaves the period lattices and total space
+unchanged; under {name}`TauCeti.torusFamilyRemarkCommSq`, the {lean}`P`-marking of a homology class
+equals {lean}`α.exteriorPower n` applied to its $`(P \circ \alpha)`-marking. -/
 theorem torusFamilyHomologyMarking_comp_equiv (n : ℕ)
     (c : letI := periodAddAction fun y ↦ (P y).comp α.toLinearMap; ((singularChains ℤ).obj
       ((TopCat.ofHom ⟨torusFamilyProjection fun y ↦ (P y).comp α.toLinearMap,
@@ -487,8 +504,9 @@ theorem torusFamilyHomologyMarking_comp_equiv (n : ℕ)
     n c).trans ?_
   simp [← LinearEquiv.exteriorPower_toLinearMap]
 
-/-- **Effect of re-marking the lattice in degree one.** Under `TauCeti.torusFamilyRemarkCommSq`,
-the `P`-marking of a degree-one class equals `α` applied to its `(P ∘ α)`-marking. -/
+/-- *Effect of re-marking the lattice in degree one.* Under {name}`TauCeti.torusFamilyRemarkCommSq`,
+the {lean}`P`-marking of a degree-one class equals {lean}`α` applied to its
+$`(P \circ \alpha)`-marking. -/
 theorem torusFamilyMarking_comp_equiv
     (c : letI := periodAddAction fun y ↦ (P y).comp α.toLinearMap; ((singularChains ℤ).obj
       ((TopCat.ofHom ⟨torusFamilyProjection fun y ↦ (P y).comp α.toLinearMap,

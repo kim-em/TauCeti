@@ -10,56 +10,61 @@ public import TauCeti.AlgebraicTopology.Singular.Transfer.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Constant.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular chains of a covering space as twisted chains of its base
 
-Let `p : E ⟶ B` be a covering map and `R` a ring. A singular simplex `τ` of `E` is determined by
-the simplex `p ∘ τ` of `B` together with the sheet over the initial vertex of `p ∘ τ` through
-which `τ` passes, since a singular simplex of `B` lifts uniquely once the lift of one point is
-prescribed. Hence the free module on the singular `n`-simplices of `E` is the direct sum, over the
-singular `n`-simplices `σ` of `B`, of the free module on the sheets over the initial vertex of
-`σ`, which is the fibre of the permutation local system `hp.permutationLocalSystem R` there. This
-identification commutes with the boundary maps: passing to a face moves the initial vertex inside
-`σ`, which moves the sheet by monodromy along a path inside `σ`, and the lift of that path is the
-corresponding path inside `τ`. So the singular chain complex of `E` is isomorphic to the chain
-complex of `B` twisted by the permutation local system
-(`IsCoveringMap.singularChainComplexPermutationIso`), and the same holds for homology
-(`IsCoveringMap.singularHomologyPermutationIso`).
+Let $`p : E \longrightarrow B` be a covering map and $`R` a ring. A singular simplex $`\tau` of $`E`
+is determined by the simplex $`p \circ \tau` of $`B` together with the sheet over the initial vertex
+of $`p \circ \tau` through which $`\tau` passes, since a singular simplex of $`B` lifts uniquely
+once the lift of one point is prescribed. Hence the free module on the singular $`n`-simplices of
+$`E` is the direct sum, over the singular $`n`-simplices $`\sigma` of $`B`, of the free module on
+the sheets over the initial vertex of $`\sigma`, which is the fibre of the permutation local system
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Transfer.PermutationLocalSystem")}`IsCoveringMap.permutationLocalSystem`
+of $`hp` and $`R` there. This identification commutes with the boundary maps: passing to a face
+moves the initial vertex inside $`\sigma`, which moves the sheet by monodromy along a path inside
+$`\sigma`, and the lift of that path is the corresponding path inside $`\tau`. So the singular chain
+complex of $`E` is isomorphic to the chain complex of $`B` twisted by the permutation local system
+({forward}`IsCoveringMap.singularChainComplexPermutationIso`), and the same holds for homology
+({forward}`IsCoveringMap.singularHomologyPermutationIso`).
 
-Under this isomorphism the two maps between the chains of `E` and of `B` are induced by maps of
-coefficient systems between the permutation local system and the constant system with fibre `R`:
+Under this isomorphism the two maps between the chains of $`E` and of $`B` are induced by maps of
+coefficient systems between the permutation local system and the constant system with fibre $`R`:
 
-* `p_* : C(E; R) ⟶ C(B; R)` is induced by the augmentation, which adds up the coefficients of all
-  sheets (`IsCoveringMap.singularChainComplexPermutationIso_hom_comp_augmentation`);
-* when the fibres are finite, the transfer `C(B; R) ⟶ C(E; R)` is induced by the map sending `r`
-  to the sum of all sheets with coefficient `r`
-  (`IsCoveringMap.transfer_comp_singularChainComplexPermutationIso_inv`);
-* for a continuous map `σ : E → E` over the base, `σ_* : C(E; R) ⟶ C(E; R)` is induced by the
-  endomorphism moving each sheet by `σ`
-  (`IsCoveringMap.chainComplexMap_comp_singularChainComplexPermutationIso_hom`);
-* for a continuous section `s` of `p`, `s_* : C(B; R) ⟶ C(E; R)` is induced by the morphism from
-  the constant system sending `r` to `r • s x`
-  (`IsCoveringMap.chainComplexMap_comp_singularChainComplexPermutationIso_hom_of_section`;
-  on homology, read back on `E`,
-  `IsCoveringMap.permutationLocalSystemSection_comp_singularHomologyPermutationIso_inv`).
+* $`p_* : C(E; R) \longrightarrow C(B; R)` is induced by the augmentation, which adds up the
+  coefficients of all sheets
+  ({forward}`IsCoveringMap.singularChainComplexPermutationIso_hom_comp_augmentation`);
+* when the fibres are finite, the transfer $`C(B; R) \longrightarrow C(E; R)` is induced by the map
+  sending $`r` to the sum of all sheets with coefficient $`r`
+  ({forward}`IsCoveringMap.transfer_comp_singularChainComplexPermutationIso_inv`);
+* for a continuous map $`\sigma : E \to E` over the base,
+  $`\sigma_* : C(E; R) \longrightarrow C(E; R)` is induced by the endomorphism moving each sheet by
+  $`\sigma` ({forward}`IsCoveringMap.chainComplexMap_comp_singularChainComplexPermutationIso_hom`);
+* for a continuous section $`s` of $`p`, $`s_* : C(B; R) \longrightarrow C(E; R)` is induced by the
+  morphism from the constant system sending $`r` to $`r \cdot s x`
+  ({forward}`IsCoveringMap.chainComplexMap_comp_singularChainComplexPermutationIso_hom_of_section`;
+  on homology, read back on $`E`,
+  {forward}`IsCoveringMap.permutationLocalSystemSection_comp_singularHomologyPermutationIso_inv`).
 
 These descriptions do not need the covering to be regular, so they describe the transfer of an
 arbitrary finite covering through its permutation local system.
 
-The comparison passes to pairs. For `A ⊆ B`, a simplex of `E` lies in `p⁻¹ A` exactly when its
-image in `B` lies in `A`, so the comparison and its inverse carry the chains of `p⁻¹ A` and the
-twisted chains of `A` into each other. Hence the relative singular chain complex of
-`(E, p⁻¹ A)` is isomorphic to the relative chain complex of `(B, A)` twisted by the permutation
-local system (`IsCoveringMap.singularPairChainComplexPermutationIso`), compatibly with the quotient
-maps from absolute chains, and the same holds for relative homology
-(`IsCoveringMap.singularPairHomologyPermutationIso`,
-`IsCoveringMap.singularHomologyπ_comp_singularPairHomologyPermutationIso_hom`,
-`IsCoveringMap.twistedHomologyπ_comp_singularPairHomologyPermutationIso_inv`).
+The comparison passes to pairs. For $`A \subseteq B`, a simplex of $`E` lies in $`p^{-1} A` exactly
+when its image in $`B` lies in $`A`, so the comparison and its inverse carry the chains of
+$`p^{-1} A` and the twisted chains of $`A` into each other. Hence the relative singular chain
+complex of $`(E, p^{-1} A)` is isomorphic to the relative chain complex of $`(B, A)` twisted by the
+permutation local system ({forward}`IsCoveringMap.singularPairChainComplexPermutationIso`),
+compatibly with the quotient maps from absolute chains, and the same holds for relative homology
+({forward}`IsCoveringMap.singularPairHomologyPermutationIso`,
+{forward}`IsCoveringMap.singularHomologyπ_comp_singularPairHomologyPermutationIso_hom`,
+{forward}`IsCoveringMap.twistedHomologyπ_comp_singularPairHomologyPermutationIso_inv`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H, for homology with local coefficients and the local system of a covering space, and
   Section 3.G, for the transfer.
 -/
@@ -76,9 +81,9 @@ namespace TauCeti.LocalCoefficientSystem
 
 variable {E B : TopCat.{u}} {p : E ⟶ B} {n : SimplexCategoryᵒᵖ}
 
-/-- The point of the fibre of `p` over the initial vertex of `p ∘ τ` through which a singular
-simplex `τ` of `E` passes. For a covering map `p`, this is the sheet that determines the lift `τ`
-of `p ∘ τ`. -/
+/-- The point of the fibre of {lean}`p` over the initial vertex of $`p \circ \tau` through which a
+singular simplex {lean}`τ` of {lean}`E` passes. For a covering map {lean}`p`, this is the sheet that
+determines the lift {lean}`τ` of $`p \circ \tau`. -/
 abbrev initialSheet (τ : (TopCat.toSSet.obj E).obj n) :
     p ⁻¹' {(initialVertex ((TopCat.toSSet.map p).app n τ)).as} :=
   ⟨simplexMap τ (SimplexCategory.toTopInitialVertex n.unop), rfl⟩
@@ -90,8 +95,9 @@ namespace IsCoveringMap
 variable {E B : TopCat.{u}} {p : E ⟶ B} (hp : IsCoveringMap p) (R : Type u) [Ring R]
   {n : SimplexCategoryᵒᵖ}
 
-/-- Monodromy along a path inside the image `p ∘ τ` of a singular simplex `τ` of `E` moves the
-point of `τ` at the start of the path to the point of `τ` at its end. -/
+/-- Monodromy along a path inside the image $`p \circ \tau` of a singular simplex {lean}`τ` of
+{lean}`E` moves the point of {lean}`τ` at the start of the path to the point of {lean}`τ` at its
+end. -/
 theorem monodromy_pathTransport (τ : (TopCat.toSSet.obj E).obj n)
     (z w : SimplexCategory.toTop.{u}.obj n.unop) :
     hp.monodromy (pathTransport ((TopCat.toSSet.map p).app n τ) z w) ⟨simplexMap τ z, rfl⟩ =
@@ -99,7 +105,8 @@ theorem monodromy_pathTransport (τ : (TopCat.toSSet.obj E).obj n)
   rw [← map_pathTransport]
   exact hp.monodromy_map _
 
-/-- The lift of a singular simplex `σ` of `B` through the sheet `e` over its initial vertex. -/
+/-- The lift of a singular simplex {lean}`σ` of {lean}`B` through the sheet {lean}`e` over its
+initial vertex. -/
 private def liftSimplex (σ : (TopCat.toSSet.obj B).obj n)
     (e : p ⁻¹' {(initialVertex σ).as}) : (TopCat.toSSet.map p).app n ⁻¹' {σ} :=
   ((hp.bijOn_simplexMap_apply σ (SimplexCategory.toTopInitialVertex n.unop)).equiv _).symm e
@@ -117,9 +124,9 @@ private lemma simplexMap_liftSimplex (σ : (TopCat.toSSet.obj B).obj n)
   congrArg Subtype.val (Equiv.apply_symm_apply
     ((hp.bijOn_simplexMap_apply σ (SimplexCategory.toTopInitialVertex n.unop)).equiv _) e)
 
-/-- The coefficients at the initial sheet of `τ` in the twisted summand of `p ∘ τ` are the
-coefficients at the sheet `e` in the twisted summand of `σ`, whenever `p ∘ τ = σ` and `τ` passes
-through `e`. -/
+/-- The coefficients at the initial sheet of {lean}`τ` in the twisted summand of $`p \circ \tau` are
+the coefficients at the sheet {lean}`e` in the twisted summand of {lean}`σ`, whenever
+$`p \circ \tau = \sigma` and {lean}`τ` passes through {lean}`e`. -/
 lemma single_initialSheet_ιTwistedChainComplex {k : ℕ} {τ : (TopCat.toSSet.obj E) _⦋k⦌}
     {σ : (TopCat.toSSet.obj B) _⦋k⦌} (h : (TopCat.toSSet.map p).app _ τ = σ)
     {e : p ⁻¹' {(initialVertex σ).as}}
@@ -132,8 +139,8 @@ lemma single_initialSheet_ιTwistedChainComplex {k : ℕ} {τ : (TopCat.toSSet.o
   obtain rfl : initialSheet τ = e := Subtype.ext he
   rfl
 
-/-- Reindexing a simplex `τ` of `E` along `α` moves its initial sheet by the monodromy along the
-vertex transport of `p ∘ τ`. -/
+/-- Reindexing a simplex {lean}`τ` of {lean}`E` along {lean}`α` moves its initial sheet by the
+monodromy along the vertex transport of $`p \circ \tau`. -/
 private lemma single_initialSheet_map_vertexTransport {k l : ℕ} (α : ⦋l⦌ ⟶ ⦋k⦌)
     (τ : (TopCat.toSSet.obj E) _⦋k⦌) :
     hp.permutationLocalSystemSingle R _ (initialSheet τ) ≫
@@ -149,8 +156,9 @@ private lemma single_initialSheet_map_vertexTransport {k l : ℕ} (α : ⦋l⦌ 
     (NatTrans.naturality_apply (TopCat.toSSet.map p) α.op τ)
     (congrArg Subtype.val (hp.monodromy_pathTransport τ _ _)).symm).symm
 
-/-- The component in degree `k` of the comparison: the summand of a simplex `τ` of `E` goes to the
-coefficients at the initial sheet of `τ` in the twisted summand of `p ∘ τ`. -/
+/-- The component in degree {lean}`k` of the comparison: the summand of a simplex $`\tau` of
+{lean}`E` goes to the coefficients at the initial sheet of $`\tau` in the twisted summand of
+$`p \circ \tau`. -/
 private def singularChainComplexPermutationHomX (k : ℕ) :
     ((TopCat.toSSet.obj E).chainComplex (ModuleCat.of R R)).X k ⟶
       (twistedChainComplex (hp.permutationLocalSystem R)).X k :=
@@ -158,8 +166,8 @@ private def singularChainComplexPermutationHomX (k : ℕ) :
     hp.permutationLocalSystemSingle R _ (initialSheet τ) ≫
       ιTwistedChainComplex (hp.permutationLocalSystem R) k ((TopCat.toSSet.map p).app _ τ)
 
-/-- The summand of a simplex `σ` of `B` in the inverse comparison: the coefficients at a sheet `e`
-go to the summand of the lift of `σ` through `e`. -/
+/-- The summand of a simplex {lean}`σ` of {lean}`B` in the inverse comparison: the coefficients at a
+sheet $`e` go to the summand of the lift of {lean}`σ` through $`e`. -/
 private def liftSum {k : ℕ} (σ : (TopCat.toSSet.obj B) _⦋k⦌) :
     (hp.permutationLocalSystem R).obj (initialVertex σ) ⟶
       ((TopCat.toSSet.obj E).chainComplex (ModuleCat.of R R)).X k :=
@@ -176,7 +184,7 @@ private lemma single_liftSum {k : ℕ} (σ : (TopCat.toSSet.obj B) _⦋k⦌)
     (congrArg (liftSum hp R σ).hom (hp.permutationLocalSystemSingle_hom_apply R _ e 1)).trans
       ((Finsupp.linearCombination_single R 1 e).trans (one_smul R _))
 
-/-- The inverse component in degree `k` of the comparison. -/
+/-- The inverse component in degree {lean}`k` of the comparison. -/
 private def singularChainComplexPermutationInvX (k : ℕ) :
     (twistedChainComplex (hp.permutationLocalSystem R)).X k ⟶
       ((TopCat.toSSet.obj E).chainComplex (ModuleCat.of R R)).X k :=
@@ -219,11 +227,11 @@ private def singularChainComplexPermutationIsoX (k : ℕ) :
     exact single_initialSheet_ιTwistedChainComplex hp R (liftSimplex hp σ e).property
       (simplexMap_liftSimplex hp σ e)
 
-/-- **Singular chains of a covering space as twisted chains of the base**: the singular chain
-complex of `E` with coefficients in `R` is isomorphic to the singular chain complex of `B` twisted
-by the permutation local system of `p`. In degree `k`, a singular simplex `τ` of `E` corresponds to
-the simplex `p ∘ τ` of `B` together with the sheet over its initial vertex through which `τ`
-passes. -/
+/-- *Singular chains of a covering space as twisted chains of the base*: the singular chain complex
+of {lean}`E` with coefficients in {lean}`R` is isomorphic to the singular chain complex of {lean}`B`
+twisted by the permutation local system of {lean}`p`. In degree $`k`, a singular simplex $`\tau` of
+{lean}`E` corresponds to the simplex $`p \circ \tau` of {lean}`B` together with the sheet over its
+initial vertex through which $`\tau` passes. -/
 def singularChainComplexPermutationIso :
     (TopCat.toSSet.obj E).chainComplex (ModuleCat.of R R) ≅
       twistedChainComplex (hp.permutationLocalSystem R) :=
@@ -237,9 +245,9 @@ def singularChainComplexPermutationIso :
       Preadditive.sum_comp, Preadditive.comp_sum, Preadditive.zsmul_comp,
       Preadditive.comp_zsmul, single_initialSheet_map_vertexTransport]
 
-/-- The comparison of singular chains of a covering space with twisted chains of the base sends
-the summand of a simplex `τ` to the coefficients at the initial sheet of `τ` in the twisted summand
-of `p ∘ τ`. -/
+/-- The comparison of singular chains of a covering space with twisted chains of the base sends the
+summand of a simplex {lean}`τ` to the coefficients at the initial sheet of {lean}`τ` in the twisted
+summand of $`p \circ \tau`. -/
 @[reassoc (attr := simp)]
 lemma ιChainComplex_singularChainComplexPermutationIso_hom_f {k : ℕ}
     (τ : (TopCat.toSSet.obj E) _⦋k⦌) :
@@ -249,8 +257,8 @@ lemma ιChainComplex_singularChainComplexPermutationIso_hom_f {k : ℕ}
   ιChainComplex_singularChainComplexPermutationHomX hp R τ
 
 /-- The inverse comparison of singular chains of a covering space with twisted chains of the base
-sends the coefficients at the initial sheet of `τ` in the twisted summand of `p ∘ τ` to the summand
-of `τ`. -/
+sends the coefficients at the initial sheet of {lean}`τ` in the twisted summand of $`p \circ \tau`
+to the summand of {lean}`τ`. -/
 @[reassoc (attr := simp)]
 lemma single_ιTwistedChainComplex_singularChainComplexPermutationIso_inv_f {k : ℕ}
     (τ : (TopCat.toSSet.obj E) _⦋k⦌) :
@@ -260,9 +268,10 @@ lemma single_ιTwistedChainComplex_singularChainComplexPermutationIso_inv_f {k :
       (TopCat.toSSet.obj E).ιChainComplex τ := by
   simp [← ιChainComplex_singularChainComplexPermutationIso_hom_f_assoc]
 
-/-- **Projection as a coefficient map**: under the comparison of singular chains of `E` with
-chains of `B` twisted by the permutation local system, `p_* : C(E; R) ⟶ C(B; R)` is induced by the
-augmentation of the permutation local system. -/
+/-- *Projection as a coefficient map*: under the comparison of singular chains of {lean}`E` with
+chains of {lean}`B` twisted by the permutation local system,
+$`p_* : C(E; R) \longrightarrow C(B; R)` is induced by the augmentation of the permutation local
+system. -/
 theorem singularChainComplexPermutationIso_hom_comp_augmentation :
     (hp.singularChainComplexPermutationIso R).hom ≫
         twistedChainComplexCoefficientMap (hp.permutationLocalSystemAugmentation R) ≫
@@ -279,10 +288,10 @@ theorem singularChainComplexPermutationIso_hom_comp_augmentation :
     (ιTwistedChainComplex_twistedChainComplexConstantIso_hom_f B _ k _).trans
       (SSet.ι_chainComplexMap_f _ _ (TopCat.toSSet.map p) (ModuleCat.of R R) τ).symm
 
-/-- **The transfer as a coefficient map**: under the comparison of singular chains of `E` with
-chains of `B` twisted by the permutation local system, the transfer `C(B; R) ⟶ C(E; R)` of a
-covering with finite fibres is induced by the transfer of the permutation local system, which sends
-`r` to the sum of all sheets with coefficient `r`. -/
+/-- *The transfer as a coefficient map*: under the comparison of singular chains of {lean}`E` with
+chains of {lean}`B` twisted by the permutation local system, the transfer
+$`C(B; R) \longrightarrow C(E; R)` of a covering with finite fibres is induced by the transfer of
+the permutation local system, which sends $`r` to the sum of all sheets with coefficient $`r`. -/
 theorem transfer_comp_singularChainComplexPermutationIso_inv (hfin : ∀ b, Finite ↥(p ⁻¹' {b})) :
     (twistedChainComplexConstantIso B (ModuleCat.of R R)).inv ≫
         twistedChainComplexCoefficientMap (hp.permutationLocalSystemTransfer R hfin) ≫
@@ -315,9 +324,9 @@ theorem transfer_comp_singularChainComplexPermutationIso_inv (hfin : ∀ b, Fini
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, ιChainComplex_singularTransfer_f]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) hconst).trans key)
 
-/-- **Singular homology of a covering space as twisted homology of the base**: the singular
-homology of `E` with coefficients in `R` is isomorphic to the singular homology of `B` with
-coefficients in the permutation local system of `p`. -/
+/-- *Singular homology of a covering space as twisted homology of the base*: the singular homology
+of {lean}`E` with coefficients in {lean}`R` is isomorphic to the singular homology of {lean}`B` with
+coefficients in the permutation local system of {lean}`p`. -/
 def singularHomologyPermutationIso (k : ℕ) :
     (TopCat.toSSet.obj E).homology (ModuleCat.of R R) k ≅
       twistedHomology (hp.permutationLocalSystem R) k :=
@@ -337,9 +346,9 @@ lemma singularHomologyPermutationIso_inv (k : ℕ) :
       HomologicalComplex.homologyMap (hp.singularChainComplexPermutationIso R).inv k :=
   (rfl)
 
-/-- **Projection as a coefficient map**, on homology: under the comparison of singular homology
-of `E` with homology of `B` twisted by the permutation local system, `p_*` is induced by the
-augmentation of the permutation local system. -/
+/-- *Projection as a coefficient map*, on homology: under the comparison of singular homology of
+{lean}`E` with homology of {lean}`B` twisted by the permutation local system, $`p_*` is induced by
+the augmentation of the permutation local system. -/
 theorem singularHomologyPermutationIso_hom_comp_augmentation (k : ℕ) :
     (hp.singularHomologyPermutationIso R k).hom ≫
         twistedHomologyCoefficientMap (hp.permutationLocalSystemAugmentation R) k ≫
@@ -351,9 +360,9 @@ theorem singularHomologyPermutationIso_hom_comp_augmentation (k : ℕ) :
   rw [singularHomologyPermutationIso_hom, twistedHomologyConstantIso_hom]
   exact h
 
-/-- **The transfer as a coefficient map**, on homology: under the comparison of singular homology
-of `E` with homology of `B` twisted by the permutation local system, the transfer of a covering
-with finite fibres is induced by the transfer of the permutation local system. -/
+/-- *The transfer as a coefficient map*, on homology: under the comparison of singular homology of
+{lean}`E` with homology of {lean}`B` twisted by the permutation local system, the transfer of a
+covering with finite fibres is induced by the transfer of the permutation local system. -/
 theorem transfer_comp_singularHomologyPermutationIso_inv (hfin : ∀ b, Finite ↥(p ⁻¹' {b}))
     (k : ℕ) :
     (twistedHomologyConstantIso B (ModuleCat.of R R) k).inv ≫
@@ -370,9 +379,10 @@ section FiberMap
 
 variable (σ : C(E, E)) (hσ : ⇑p ∘ ⇑σ = ⇑p)
 
-/-- **The map of chains induced by a map over the base, as a coefficient map**: under the
-comparison of singular chains of `E` with chains of `B` twisted by the permutation local system,
-`σ_* : C(E; R) ⟶ C(E; R)` is induced by the endomorphism moving the sheets by `σ`. -/
+/-- *The map of chains induced by a map over the base, as a coefficient map*: under the comparison
+of singular chains of {lean}`E` with chains of {lean}`B` twisted by the permutation local system,
+$`\sigma_* : C(E; R) \longrightarrow C(E; R)` is induced by the endomorphism moving the sheets by
+{lean}`σ`. -/
 theorem chainComplexMap_comp_singularChainComplexPermutationIso_hom :
     SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom σ)) (ModuleCat.of R R) ≫
         (hp.singularChainComplexPermutationIso R).hom =
@@ -392,9 +402,9 @@ theorem chainComplexMap_comp_singularChainComplexPermutationIso_hom :
     ((DFunLike.congr_fun (TauCeti.TopCat.simplexMap_app _ τ) _).trans
       (Function.fiberMap_apply_coe σ hσ _ (initialSheet τ)).symm)
 
-/-- **The map on homology induced by a map over the base, as a coefficient map**: under the
-comparison of singular homology of `E` with homology of `B` twisted by the permutation local
-system, `σ_*` is induced by the endomorphism moving the sheets by `σ`. -/
+/-- *The map on homology induced by a map over the base, as a coefficient map*: under the comparison
+of singular homology of {lean}`E` with homology of {lean}`B` twisted by the permutation local
+system, $`\sigma_*` is induced by the endomorphism moving the sheets by {lean}`σ`. -/
 @[reassoc]
 theorem homologyMap_comp_singularHomologyPermutationIso_hom (k : ℕ) :
     SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom σ)) (ModuleCat.of R R) k ≫
@@ -411,11 +421,12 @@ section Section
 
 variable (s : C(B, E)) (hs : ∀ b, s b ∈ p ⁻¹' {b})
 
-/-- **The map of chains induced by a section, as a coefficient map**: under the comparison of
-singular chains of `E` with chains of `B` twisted by the permutation local system,
-`s_* : C(B; R) ⟶ C(E; R)` for a continuous section `s` of `p` is induced by the morphism from the
-constant system sending `r` to `r • s x`. The simplex `s ∘ σ` lies over `σ` and passes through the
-sheet `s x` over the initial vertex `x` of `σ`. -/
+/-- *The map of chains induced by a section, as a coefficient map*: under the comparison of singular
+chains of {lean}`E` with chains of {lean}`B` twisted by the permutation local system,
+$`s_* : C(B; R) \longrightarrow C(E; R)` for a continuous section {lean}`s` of {lean}`p` is induced
+by the morphism from the constant system sending $`r` to $`r \cdot s x`. The simplex
+$`s \circ \sigma` lies over $`\sigma` and passes through the sheet $`s x` over the initial vertex
+$`x` of $`\sigma`. -/
 theorem chainComplexMap_comp_singularChainComplexPermutationIso_hom_of_section :
     SSet.chainComplexMap (TopCat.toSSet.map (TopCat.ofHom s)) (ModuleCat.of R R) ≫
         (hp.singularChainComplexPermutationIso R).hom =
@@ -441,10 +452,10 @@ theorem chainComplexMap_comp_singularChainComplexPermutationIso_hom_of_section :
   exact (ιTwistedChainComplex_twistedChainComplexCoefficientMap_f _ k σ).symm.trans
     ((congrArg (· ≫ _) hconst.symm).trans (Category.assoc _ _ _))
 
-/-- **The map on homology induced by a section, as a coefficient map**: under the comparison of
-singular homology of `E` with homology of `B` twisted by the permutation local system,
-`s_* : H(B; R) ⟶ H(E; R)` for a continuous section `s` of `p` is induced by the morphism from the
-constant system sending `r` to `r • s x`. -/
+/-- *The map on homology induced by a section, as a coefficient map*: under the comparison of
+singular homology of {lean}`E` with homology of {lean}`B` twisted by the permutation local system,
+$`s_* : H(B; R) \longrightarrow H(E; R)` for a continuous section {lean}`s` of {lean}`p` is induced
+by the morphism from the constant system sending $`r` to $`r \cdot s x`. -/
 @[reassoc]
 theorem homologyMap_comp_singularHomologyPermutationIso_hom_of_section (k : ℕ) :
     SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom s)) (ModuleCat.of R R) k ≫
@@ -459,10 +470,10 @@ theorem homologyMap_comp_singularHomologyPermutationIso_hom_of_section (k : ℕ)
   -- its composite with the coefficient map is split by `homologyMap_comp` up to that identity.
   exact h.trans (HomologicalComplex.homologyMap_comp _ _ k)
 
-/-- **The map on homology induced by a section, from the coefficient map**: the morphism from the
-constant system sending `r` to `r • s x`, read on `E` through the comparison of singular homology
-of `E` with homology of `B` twisted by the permutation local system, is
-`s_* : H(B; R) ⟶ H(E; R)`. -/
+/-- *The map on homology induced by a section, from the coefficient map*: the morphism from the
+constant system sending $`r` to $`r \cdot s x`, read on {lean}`E` through the comparison of singular
+homology of {lean}`E` with homology of {lean}`B` twisted by the permutation local system, is
+$`s_* : H(B; R) \longrightarrow H(E; R)`. -/
 theorem permutationLocalSystemSection_comp_singularHomologyPermutationIso_inv (k : ℕ) :
     (twistedHomologyConstantIso B (ModuleCat.of R R) k).inv ≫
         twistedHomologyCoefficientMap (hp.permutationLocalSystemSection R s hs) k ≫
@@ -479,9 +490,9 @@ section Pair
 
 variable (A : Set B)
 
-/-- The comparison of singular chains of `E` with twisted chains of `B` carries the chains of
-`p⁻¹ A` into the twisted chains of `A`: followed by the quotient onto the relative twisted chains
-of `(B, A)`, it vanishes on the chains of `p⁻¹ A`. -/
+/-- The comparison of singular chains of {lean}`E` with twisted chains of {lean}`B` carries the
+chains of $`p^{-1} A` into the twisted chains of {lean}`A`: followed by the quotient onto the
+relative twisted chains of $`(B, A)`, it vanishes on the chains of $`p^{-1} A`. -/
 private theorem chainComplexMap_comp_singularChainComplexPermutationIso_hom_comp_eq_zero :
     SSet.chainComplexMap (TopCat.toSSet.map (TopPair.ofSubset (p ⁻¹' A)).map)
         (ModuleCat.of R R) ≫ (hp.singularChainComplexPermutationIso R).hom ≫
@@ -501,9 +512,9 @@ private theorem chainComplexMap_comp_singularChainComplexPermutationIso_hom_comp
     (ιChainComplex_singularChainComplexPermutationIso_hom_f_assoc hp R _ _).trans <|
       ((congrArg (_ ≫ ·) h0).trans comp_zero).trans comp_zero.symm
 
-/-- The inverse comparison of twisted chains of `B` with singular chains of `E` sends the summand
-of a simplex of `B` with values in `A` to chains of `p⁻¹ A`: followed by the quotient onto the
-relative chains of `(E, p⁻¹ A)`, it vanishes on that summand. -/
+/-- The inverse comparison of twisted chains of {lean}`B` with singular chains of {lean}`E` sends
+the summand of a simplex of {lean}`B` with values in {lean}`A` to chains of $`p^{-1} A`: followed by
+the quotient onto the relative chains of $`(E, p^{-1} A)`, it vanishes on that summand. -/
 private theorem ιTwistedChainComplex_singularChainComplexPermutationIso_inv_f_comp_eq_zero {k : ℕ}
     (σ : (TopCat.toSSet.obj B) _⦋k⦌) (hσ : Set.range (simplexMap σ) ⊆ A) :
     ιTwistedChainComplex (hp.permutationLocalSystem R) k σ ≫
@@ -533,9 +544,9 @@ private theorem ιTwistedChainComplex_singularChainComplexPermutationIso_inv_f_c
   rw [h0, ← Category.assoc, h1, Category.assoc] at h2
   exact h2.trans comp_zero.symm
 
-/-- The inverse comparison of twisted chains of `B` with singular chains of `E` carries the twisted
-chains of `A` into the chains of `p⁻¹ A`: followed by the quotient onto the relative chains of
-`(E, p⁻¹ A)`, it vanishes on the twisted chains of `A`. -/
+/-- The inverse comparison of twisted chains of {lean}`B` with singular chains of {lean}`E` carries
+the twisted chains of {lean}`A` into the chains of $`p^{-1} A`: followed by the quotient onto the
+relative chains of $`(E, p^{-1} A)`, it vanishes on the twisted chains of {lean}`A`. -/
 private theorem twistedChainComplexMap_comp_singularChainComplexPermutationIso_inv_comp_eq_zero :
     twistedChainComplexMap (TopPair.ofSubset A).map (hp.permutationLocalSystem R) ≫
         (hp.singularChainComplexPermutationIso R).inv ≫
@@ -552,7 +563,7 @@ private theorem twistedChainComplexMap_comp_singularChainComplexPermutationIso_i
       (by simp; rfl)
 
 /-- The relative comparison of chains, as a map out of the cokernel presenting the relative singular
-chains of `(E, p⁻¹ A)`. -/
+chains of $`(E, p^{-1} A)`. -/
 private def singularPairChainComplexPermutationHom :
     (TopPair.ofSubset (p ⁻¹' A)).singularChainComplex (ModuleCat.of R R) ⟶
       (TopPair.ofSubset A).twistedChainComplex (hp.permutationLocalSystem R) :=
@@ -571,11 +582,11 @@ private theorem singularChainComplexπ_comp_singularPairChainComplexPermutationH
   Cofork.IsColimit.π_desc' (TopPair.isColimitCokernelCoforkSingularChainComplex _
     (ModuleCat.of R R)) _ _
 
-/-- **Relative singular chains of a covering space as relative twisted chains of its base**: for
-a covering map `p : E ⟶ B` and a subset `A ⊆ B`, the relative singular chain complex of
-`(E, p⁻¹ A)` with coefficients in `R` is isomorphic to the relative chain complex of `(B, A)`
-twisted by the permutation local system of `p`. It is induced by the absolute comparison
-`IsCoveringMap.singularChainComplexPermutationIso`. -/
+/-- *Relative singular chains of a covering space as relative twisted chains of its base*: for a
+covering map $`p : E \longrightarrow B` and a subset $`A \subseteq B`, the relative singular chain
+complex of $`(E, p^{-1} A)` with coefficients in {lean}`R` is isomorphic to the relative chain
+complex of $`(B, A)` twisted by the permutation local system of {lean}`p`. It is induced by the
+absolute comparison {name}`IsCoveringMap.singularChainComplexPermutationIso`. -/
 def singularPairChainComplexPermutationIso :
     (TopPair.ofSubset (p ⁻¹' A)).singularChainComplex (ModuleCat.of R R) ≅
       (TopPair.ofSubset A).twistedChainComplex (hp.permutationLocalSystem R) where
@@ -623,10 +634,10 @@ theorem twistedChainComplexπ_comp_singularPairChainComplexPermutationIso_inv :
         (TopPair.ofSubset (p ⁻¹' A)).singularChainComplexπ (ModuleCat.of R R) :=
   (TopPair.ofSubset A).twistedChainComplexπ_comp_twistedChainComplexDesc _ _ _
 
-/-- **Relative singular homology of a covering space as relative twisted homology of its base**:
-for a covering map `p : E ⟶ B` and a subset `A ⊆ B`, the relative singular homology of
-`(E, p⁻¹ A)` with coefficients in `R` is isomorphic to the homology of `(B, A)` with coefficients
-in the permutation local system of `p`. -/
+/-- *Relative singular homology of a covering space as relative twisted homology of its base*: for a
+covering map $`p : E \longrightarrow B` and a subset $`A \subseteq B`, the relative singular
+homology of $`(E, p^{-1} A)` with coefficients in {lean}`R` is isomorphic to the homology of
+$`(B, A)` with coefficients in the permutation local system of {lean}`p`. -/
 def singularPairHomologyPermutationIso (k : ℕ) :
     (TopPair.ofSubset (p ⁻¹' A)).singularHomology (ModuleCat.of R R) k ≅
       (TopPair.ofSubset A).twistedHomology (hp.permutationLocalSystem R) k :=
@@ -645,10 +656,11 @@ lemma singularPairHomologyPermutationIso_inv (k : ℕ) :
       HomologicalComplex.homologyMap (hp.singularPairChainComplexPermutationIso R A).inv k :=
   (rfl)
 
-/-- The relative comparison on homology commutes with the maps from absolute to relative
-homology: under the absolute and relative comparisons, the map `H(E; R) ⟶ H(E, p⁻¹ A; R)` from
-absolute to relative homology corresponds to the map `H(B; L) ⟶ H(B, A; L)` from absolute to
-relative twisted homology, where `L` is the permutation local system `hp.permutationLocalSystem R`.
+/-- The relative comparison on homology commutes with the maps from absolute to relative homology:
+under the absolute and relative comparisons, the map $`H(E; R) \longrightarrow H(E, p^{-1} A; R)`
+from absolute to relative homology corresponds to the map $`H(B; L) \longrightarrow H(B, A; L)` from
+absolute to relative twisted homology, where $`L` is the permutation local system
+{lean}`hp.permutationLocalSystem R`.
 -/
 @[reassoc (attr := simp)]
 theorem singularHomologyπ_comp_singularPairHomologyPermutationIso_hom (k : ℕ) :
@@ -664,10 +676,10 @@ theorem singularHomologyπ_comp_singularPairHomologyPermutationIso_hom (k : ℕ)
         (HomologicalComplex.homologyMap_comp _ _ k))
 
 /-- The inverse relative comparison on homology commutes with the maps from absolute to relative
-homology: under the inverse absolute and relative comparisons, the map `H(B; L) ⟶ H(B, A; L)` from
-absolute to relative twisted homology corresponds to the map `H(E; R) ⟶ H(E, p⁻¹ A; R)` from
-absolute to relative homology, where `L` is the permutation local system
-`hp.permutationLocalSystem R`. -/
+homology: under the inverse absolute and relative comparisons, the map
+$`H(B; L) \longrightarrow H(B, A; L)` from absolute to relative twisted homology corresponds to the
+map $`H(E; R) \longrightarrow H(E, p^{-1} A; R)` from absolute to relative homology, where $`L` is
+the permutation local system {lean}`hp.permutationLocalSystem R`. -/
 @[reassoc (attr := simp)]
 theorem twistedHomologyπ_comp_singularPairHomologyPermutationIso_inv (k : ℕ) :
     (TopPair.ofSubset A).twistedHomologyπ (hp.permutationLocalSystem R) k ≫

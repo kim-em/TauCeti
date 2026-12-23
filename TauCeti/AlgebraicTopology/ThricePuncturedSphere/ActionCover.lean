@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.PermutationTriple.IsoClass
 import all TauCeti.Algebra.GroupAction.PermutationRepresentation
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic
 
+set_option doc.verso true
+
 /-!
 # Associated covers of permutation triples
 
@@ -32,7 +34,7 @@ open ThricePuncturedSphere
 variable {n : ℕ}
 
 /-- The associated covering space of a permutation triple, built from its fundamental
-group action on `Fin n`. -/
+group action on {lean}`Fin n`. -/
 def PermutationTriple.actionCover (t : PermutationTriple n) :
     CoveringSpace (TopCat.of ThricePuncturedSphere) := by
   let ρ := Classical.choose (permutationTriple_surjective t)
@@ -50,7 +52,7 @@ theorem PermutationTriple.actionCover_eq_actionCoveringSpace (t : PermutationTri
   unfold PermutationTriple.actionCover
   rfl
 
-/-- The natural numbering of the fiber of the associated cover by the action set `Fin n`. -/
+/-- The natural numbering of the fiber of the associated cover by the action set {lean}`Fin n`. -/
 def PermutationTriple.actionCoverNumbering (t : PermutationTriple n) :
     ⇑t.actionCover.proj ⁻¹' {basePt} ≃ Fin n := by
   let ρ := Classical.choose (permutationTriple_surjective t)

@@ -8,10 +8,14 @@ module
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.Genus
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.TopBranchedCover.Dessin.Basic
 
+set_option doc.verso true
+
 /-!
 # Euler characteristic and genus comparisons for topological dessins
 
-Matches `TopBranchedCover.IsoClass` invariants with `connectedEulerChar` and `connectedGenus`.
+Matches {name (full := TauCeti.TopBranchedCover.IsoClass)}`TopBranchedCover.IsoClass` invariants
+with {name (full := TauCeti.BipartiteRibbonGraph.connectedEulerChar)}`connectedEulerChar` and
+{name (full := TauCeti.BipartiteRibbonGraph.connectedGenus)}`connectedGenus`.
 -/
 
 public noncomputable section
@@ -24,12 +28,12 @@ universe u
 
 variable {n : ℕ} (c : IsoClass.{0} n)
 
-/-- `IsoClass.equivConnectedRibbonGraph` preserves the Euler characteristic. -/
+/-- {name}`IsoClass.equivConnectedRibbonGraph` preserves the Euler characteristic. -/
 @[simp] theorem connectedEulerChar_equivConnectedRibbonGraph :
     connectedEulerChar n (equivConnectedRibbonGraph.{u} n c) = c.eulerChar := by
   simp [← eulerChar_connectedIsoClassEquiv]
 
-/-- `IsoClass.equivConnectedRibbonGraph` preserves the genus. -/
+/-- {name}`IsoClass.equivConnectedRibbonGraph` preserves the genus. -/
 @[simp] theorem connectedGenus_equivConnectedRibbonGraph :
     connectedGenus n (equivConnectedRibbonGraph.{u} n c) = c.genus := by
   simp [← genus_connectedIsoClassEquiv]

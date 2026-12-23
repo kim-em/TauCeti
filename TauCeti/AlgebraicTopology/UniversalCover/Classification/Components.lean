@@ -8,37 +8,40 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 public import TauCeti.AlgebraicTopology.PathComponent
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering spaces over a locally path-connected base
 
-Let `X` be locally path-connected and semilocally simply connected, with no connectedness
+Let $`X` be locally path-connected and semilocally simply connected, with no connectedness
 assumption. Its connected components are open and coincide with its path components, so
-`TauCeti.connectedComponentsSigmaHomeomorph` identifies `X` with the disjoint union of the
-fibres of `X → ConnectedComponents X`. Each summand satisfies the standing hypotheses for the
-universal-cover construction.
+{name}`TauCeti.connectedComponentsSigmaHomeomorph` identifies $`X` with the disjoint union of the
+fibres of {name}`ConnectedComponents.mk` : $`X \to \operatorname{ConnectedComponents}(X)`. Each
+summand satisfies the standing hypotheses for the universal-cover construction.
 
 The disjoint-union classification in
-`TauCeti.AlgebraicTopology.UniversalCover.Classification.Sigma` therefore applies. Composing the
-resulting covering projection with the component homeomorphism gives a cover of `X`; monodromy
-is transported by `IsCoveringMap.monodromyHomeomorphCompNatIso`. This proves essential
-surjectivity over an arbitrary base. Fullness only needs local path-connectedness, and
-faithfulness has no hypothesis, so monodromy is an equivalence.
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Classification.Sigma` therefore applies. Composing
+the resulting covering projection with the component homeomorphism gives a cover of $`X`; monodromy
+is transported by {name}`IsCoveringMap.monodromyHomeomorphCompNatIso`. This proves essential
+surjectivity over an arbitrary base. Fullness only needs local path-connectedness, and faithfulness
+has no hypothesis, so monodromy is an equivalence.
 
 ## Main declarations
 
-* `TauCeti.CoveringSpace.exists_monodromyFunctor_iso_of_locallyPathConnectedSpace`: every functor
-  from the fundamental groupoid of `X` to types is the monodromy of a covering space.
-* `TauCeti.CoveringSpace.monodromyEquivalenceOfLocallyPathConnectedSpace`: **covering spaces over
-  a locally path-connected, semilocally simply connected base are equivalent to functors from
-  its fundamental groupoid to types.**
+* {forward}`TauCeti.CoveringSpace.exists_monodromyFunctor_iso_of_locallyPathConnectedSpace`: every
+  functor from the fundamental groupoid of $`X` to types is the monodromy of a covering space.
+* {forward}`TauCeti.CoveringSpace.monodromyEquivalenceOfLocallyPathConnectedSpace`: *covering spaces
+  over a locally path-connected, semilocally simply connected base are equivalent to functors from
+  its fundamental groupoid to types.*
 
 ## References
 
 This file consumes the based-path universal-cover construction adapted from Kim Morrison's
 [mathlib4#38292](https://github.com/leanprover-community/mathlib4/pull/38292), and the
 disjoint-union classification built from it. The mathematical classification follows Hatcher,
-*Algebraic Topology*, Section 1.3; no external formalization is copied or adapted here.
+_Algebraic Topology_, Section 1.3; no external formalization is copied or adapted here.
 -/
 
 public section
@@ -56,8 +59,8 @@ variable {X : Type u} [TopologicalSpace X] [LocallyPathConnectedSpace X]
 private abbrev Component (C : ConnectedComponents X) :=
   (ConnectedComponents.mk ⁻¹' {C} : Set X)
 
-/-- **Every fundamental-groupoid action over a locally path-connected, semilocally simply
-connected base is the monodromy of a covering space.** No connectedness hypothesis is imposed on
+/-- *Every fundamental-groupoid action over a locally path-connected, semilocally simply
+connected base is the monodromy of a covering space.* No connectedness hypothesis is imposed on
 the base. -/
 theorem exists_monodromyFunctor_iso_of_locallyPathConnectedSpace
     (F : FundamentalGroupoid X ⥤ Type u) :
@@ -90,9 +93,9 @@ theorem exists_monodromyFunctor_iso_of_locallyPathConnectedSpace
     Functor.isoWhiskerRight componentEquivalence.counitIso F ≪≫
     Functor.leftUnitor F
 
-/-- **Classification of covering spaces over an arbitrary locally path-connected, semilocally
-simply connected base.** Monodromy is an equivalence from covering spaces over `X` to functors
-from the fundamental groupoid of `X` to types. -/
+/-- *Classification of covering spaces over an arbitrary locally path-connected, semilocally
+simply connected base.* Monodromy is an equivalence from covering spaces over {lean}`X` to functors
+from the fundamental groupoid of {lean}`X` to types. -/
 def monodromyEquivalenceOfLocallyPathConnectedSpace (X : Type u) [TopologicalSpace X]
     [LocallyPathConnectedSpace X] [SemilocallySimplyConnectedSpace X] :
     CoveringSpace (TopCat.of X) ≌ (FundamentalGroupoid X ⥤ Type u) :=

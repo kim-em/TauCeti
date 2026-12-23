@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.TotallyDisconnected
 
+set_option doc.verso true
+
 /-!
 # Zeroth Borel–Moore homology of discrete spaces
 
@@ -19,8 +21,8 @@ manifolds.
 
 ## References
 
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Chapter V.
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Chapter V.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
 -/
 
 public section

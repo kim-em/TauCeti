@@ -15,53 +15,65 @@ import TauCeti.Analysis.Quaternion.Basic
 import TauCeti.Geometry.Sphere.Quaternion
 import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 import TauCeti.Topology.MappingSpace.Fibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibered families of two-spheres
 
-Let `Q` be a closed connected oriented `n`-manifold, with evaluation `ev : Map(S², Q) → Q` at the
-north pole. Barraud–Damian–Humilière–Oancea (Definition 6.14) say that `Q` admits a **fibered
-family of 2-spheres** if there are a fibre bundle `π : Σ → Q` of closed oriented manifolds, with
-fibre `Σ_b` of positive dimension, and a map `σ : Σ → Map(S², Q)` over `Q`, `ev ∘ σ = π`, whose
-restriction `σ_b : Σ_b → Ω²Q` to the fibres over `b` sends the fundamental class of `Σ_b` to a
-nonzero class. Their Proposition 6.15 says that `σ_*[Σ]` then lives over the fundamental class of
-`Q`, by naturality of the shriek map of the point `b` (their Corollary 2.13), and has degree above
-`n`, so that `Q` is abundant with 2-spheres (`TauCeti.IsAbundantWithTwoSpheres`).
+Let $`Q` be a closed connected oriented $`n`-manifold, with evaluation
+$`ev : \operatorname{Map}(S^2, Q) \to Q` at the north pole. Barraud–Damian–Humilière–Oancea
+(Definition 6.14) say that $`Q` admits a *fibered family of 2-spheres* if there are a fibre bundle
+$`\pi : \Sigma \to Q` of closed oriented manifolds, with fibre $`\Sigma_b` of positive dimension,
+and a map $`\sigma : \Sigma \to \operatorname{Map}(S^2, Q)` over $`Q`, $`ev \circ \sigma = \pi`,
+whose restriction $`\sigma_b : \Sigma_b \to \Omega^2Q` to the fibres over $`b` sends the fundamental
+class of $`\Sigma_b` to a nonzero class. Their Proposition 6.15 says that $`\sigma_*[\Sigma]` then
+lives over the fundamental class of $`Q`, by naturality of the shriek map of the point $`b` (their
+Corollary 2.13), and has degree above $`n`, so that $`Q` is abundant with 2-spheres
+({name}`TauCeti.IsAbundantWithTwoSpheres`).
 
-The proposition is proved here with no manifold structure on `Σ`
-(`TauCeti.isAbundantWithTwoSpheres_of_fiberedFamily`): `π` is a Serre fibration over a `T₁` space
-`Q` with a chart of dimension `n` at `b`, and the class of `Σ` is any `A ∈ H_{k+n}(Σ; ℤ)`, `k > 0`,
-whose shriek `j_! A ∈ H_k(Σ_b; ℤ)` is sent by `σ_b` to a nonzero class. For a bundle of closed
-oriented manifolds and `A = [Σ]`, the shriek is the fundamental class of the fibre.
+The proposition is proved here with no manifold structure on $`\Sigma`
+({forward}`TauCeti.isAbundantWithTwoSpheres_of_fiberedFamily`): $`\pi` is a Serre fibration over a
+$`T_1` space $`Q` with a chart of dimension $`n` at $`b`, and the class of $`\Sigma` is any
+$`A \in H_{k+n}(\Sigma; \mathbb{Z})`, $`k > 0`, whose shriek $`j_! A \in H_k(\Sigma_b; \mathbb{Z})`
+is sent by $`\sigma_b` to a nonzero class. For a bundle of closed oriented manifolds and
+$`A = [\Sigma]`, the shriek is the fundamental class of the fibre.
 
 ## Spheres with two orthonormal tangent fields
 
-The source's Example 6.20 is the family of two-spheres of a sphere `Sⁿ` with two pointwise
-orthonormal tangent vector fields `u` and `v`, such as `S^{4k-1}` with two of its quaternionic
-fields: over `x ∈ Sⁿ` the parameter space `Σ` of `TauCeti.twoFieldSphereFamily` has the
-`(n - 2)`-sphere `Σₓ` of the points orthogonal to `u x` and `v x`. Its Proposition 6.21, here for
-`n ≥ 4` (`TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`), says that the
-family over `x` is an isomorphism `H_{n-2}(Σₓ; ℤ) ≅ H_{n-2}(Ω²Sⁿ; ℤ)` of infinite cyclic groups.
+The source's Example 6.20 is the family of two-spheres of a sphere $`S^n` with two pointwise
+orthonormal tangent vector fields $`u` and $`v`, such as $`S^{4k-1}` with two of its quaternionic
+fields: over $`x \in S^n` the parameter space $`\Sigma` of {name}`TauCeti.twoFieldSphereFamily` has
+the $`(n - 2)`-sphere $`\Sigma_x` of the points orthogonal to $`u(x)` and $`v(x)`. Its Proposition
+6.21, here for $`n \ge 4`
+({name}`TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`), says that the family
+over $`x` is an isomorphism $`H_{n-2}(\Sigma_x; \mathbb{Z}) \cong H_{n-2}(\Omega^2 S^n; \mathbb{Z})`
+of infinite cyclic groups.
 
-A class `A` of `H_{2n-2}(Σ; ℤ)` whose shriek generates `H_{n-2}(Σₓ; ℤ)` is found without a
-fundamental class of `Σ`. The part `Σ ∖ Σₓ` of `Σ` lies over the contractible punctured sphere
-`Sⁿ ∖ {x}`, so its homology is that of a fibre, an `(n - 2)`-sphere, which vanishes in degree
-`2n - 3`. By the exact sequence of the pair `(Σ, Σ ∖ Σₓ)`, every class of the local homology
-`H_{2n-2}(Σ, Σ ∖ Σₓ; ℤ) ≅ H_{n-2}(Σₓ; ℤ)` is the localization of a class of `Σ`. So every sphere
-`Sⁿ`, `n ≥ 4`, with two orthonormal tangent fields is abundant with 2-spheres
-(`TauCeti.isAbundantWithTwoSpheres_sphere_of_orthonormal`), and in particular so is the unit
-sphere `S^{4k-1}` of `ℍᵏ` for `k ≥ 2` (`TauCeti.isAbundantWithTwoSpheres_sphere_piLp_quaternion`).
-The case `k = 1`, the group of unit quaternions, is
-`TauCeti.isAbundantWithTwoSpheres_sphere_quaternion`.
+A class $`A` of $`H_{2n-2}(\Sigma; \mathbb{Z})` whose shriek generates
+$`H_{n-2}(\Sigma_x; \mathbb{Z})` is found without a fundamental class of $`\Sigma`. The part
+$`\Sigma \setminus \Sigma_x` of $`\Sigma` lies over the contractible punctured sphere
+$`S^n \setminus \{x\}`, so its homology is that of a fibre, an $`(n - 2)`-sphere, which vanishes in
+degree $`2n - 3`. By the exact sequence of the pair $`(\Sigma, \Sigma \setminus \Sigma_x)`, every
+class of the local homology
+$`H_{2n-2}(\Sigma, \Sigma \setminus \Sigma_x; \mathbb{Z}) \cong H_{n-2}(\Sigma_x; \mathbb{Z})` is
+the localization of a class of $`\Sigma`. So every sphere $`S^n`, $`n \ge 4`, with two orthonormal
+tangent fields is abundant with 2-spheres
+({forward}`TauCeti.isAbundantWithTwoSpheres_sphere_of_orthonormal`), and in particular so is the
+unit sphere $`S^{4k-1}` of $`\mathbb{H}^k` for $`k \ge 2`
+({forward}`TauCeti.isAbundantWithTwoSpheres_sphere_piLp_quaternion`). The case $`k = 1`, the group
+of unit quaternions, is
+{name (scope := "TauCeti.AlgebraicTopology.Sphere.Abundant.Group")}`TauCeti.isAbundantWithTwoSpheres_sphere_quaternion`.
 
 ## Main results
 
-* `TauCeti.isAbundantWithTwoSpheres_of_fiberedFamily`: a fibered family of 2-spheres with a class
-  of positive fibre degree makes the base abundant with 2-spheres (Proposition 6.15).
-* `TauCeti.isAbundantWithTwoSpheres_sphere_of_orthonormal`: a sphere `Sⁿ`, `n ≥ 4`, with two
-  pointwise orthonormal tangent vector fields is abundant with 2-spheres.
-* `TauCeti.isAbundantWithTwoSpheres_sphere_piLp_quaternion`: the quaternionic spheres `S^{4k-1}`,
-  `k ≥ 2`, are abundant with 2-spheres.
+* {forward}`TauCeti.isAbundantWithTwoSpheres_of_fiberedFamily`: a fibered family of 2-spheres with a
+  class of positive fibre degree makes the base abundant with 2-spheres (Proposition 6.15).
+* {forward}`TauCeti.isAbundantWithTwoSpheres_sphere_of_orthonormal`: a sphere $`S^n`, $`n \ge 4`,
+  with two pointwise orthonormal tangent vector fields is abundant with 2-spheres.
+* {forward}`TauCeti.isAbundantWithTwoSpheres_sphere_piLp_quaternion`: the quaternionic spheres
+  $`S^{4k-1}`, $`k \ge 2`, are abundant with 2-spheres.
 
 ## References
 
@@ -89,12 +101,14 @@ variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensiona
   (hσ : σ ≫ TopCat.ofHom (mappingSpaceEval Sphere2.north) = π)
 
 include hπ in
-/-- **Fibered families of 2-spheres** (Barraud–Damian–Humilière–Oancea, Proposition 6.15). Let
-`π : Σ ⟶ Q` be a Serre fibration over a `T₁` space with a chart `e` of dimension `n` at `b`, and
-`σ : Σ ⟶ Map(S², Q)` a map over `Q` for evaluation at the north pole. If a class `A ∈ Hₘ(Σ; ℤ)`,
-`m = k + n` with `k > 0`, has a shriek `j_! A ∈ H_k(π⁻¹(b); ℤ)` whose image under the restriction
-`π⁻¹(b) ⟶ Map_*(S², Q)` of `σ` is nonzero, then `Q` is abundant with 2-spheres at `b`: the class
-`σ_* A` lives over the fundamental class and has degree above `n`. -/
+/-- *Fibered families of 2-spheres* (Barraud–Damian–Humilière–Oancea, Proposition 6.15). Let
+$`\pi : \Sigma \longrightarrow Q` be a Serre fibration over a $`T_1` space with a chart {lean}`e` of
+dimension $`n` at {lean}`b`, and $`\sigma : \Sigma \longrightarrow \operatorname{Map}(S^2, Q)` a map
+over {lean}`Q` for evaluation at the north pole. If a class $`A \in H_m(\Sigma; \mathbb{Z})`,
+$`m = k + n` with $`k > 0`, has a shriek $`j_! A \in H_k(\pi^{-1}(b); \mathbb{Z})` whose image under
+the restriction $`\pi^{-1}(b) \longrightarrow \operatorname{Map}_*(S^2, Q)` of {lean}`σ` is nonzero,
+then {lean}`Q` is abundant with 2-spheres at {lean}`b`: the class $`\sigma_* A` lives over the
+fundamental class and has degree above $`n`. -/
 theorem isAbundantWithTwoSpheres_of_fiberedFamily {k m : ℕ} (hk : 0 < k)
     (h : k + finrank ℝ V = m)
     {A : ((TopCat.toSSet.obj S).homology (ModuleCat.of ℤ (ULift.{0} ℤ)) m : ModuleCat.{0} ℤ)}
@@ -121,7 +135,7 @@ private theorem inner_v_u (y : sphere (0 : E) 1) : ⟪v y, u y⟫ = 0 := by
   simpa using (h y).inner_eq_zero (by decide : (2 : Fin 3) ≠ 1)
 
 include h in
-/-- The fibres of the space of equators of `Sⁿ` are spheres of dimension `n - 2`. -/
+/-- The fibres of the space of equators of $`S^n` are spheres of dimension $`n - 2`. -/
 private theorem finrank_equatorFiber {n : ℕ} (hE : finrank ℝ E = n + 1) (hn : 2 ≤ n)
     (y : sphere (0 : E) 1) :
     finrank ℝ (ℝ ∙ (⟨v y, Submodule.mem_orthogonal_singleton_iff_inner_left.2 (inner_v_u h y)⟩ :
@@ -131,8 +145,8 @@ private theorem finrank_equatorFiber {n : ℕ} (hE : finrank ℝ E = n + 1) (hn 
     (fun h0 ↦ by simpa [h0] using (h y).norm_eq_one 2)
 
 include h in
-/-- The fibres of the space of equators of `Sⁿ` have no homology in positive degrees other than
-`n - 2`. -/
+/-- The fibres of the space of equators of $`S^n` have no homology in positive degrees other than
+$`n - 2`. -/
 private theorem isZero_singularHomology_equatorProj_fiber {n : ℕ} (hE : finrank ℝ E = n + 1)
     (hn : 2 ≤ n) (y : sphere (0 : E) 1) (R : ModuleCat.{0} ℤ) {q : ℕ} (hq : q + 1 ≠ n - 2) :
     IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) (q + 1)).obj R).obj
@@ -145,8 +159,8 @@ private theorem isZero_singularHomology_equatorProj_fiber {n : ℕ} (hE : finran
         (orthogonalSphereIsoTwoFieldEquatorsPreimage (inner_v_u h y)).symm)
 
 include h in
-/-- The fibres of the space of equators of `Sⁿ` have nonzero integral homology in degree
-`n - 2`. -/
+/-- The fibres of the space of equators of $`S^n` have nonzero integral homology in degree
+$`n - 2`. -/
 private theorem nontrivial_singularHomology_equatorProj_fiber {n : ℕ} (hE : finrank ℝ E = n + 1)
     (hn : 3 ≤ n) (y : sphere (0 : E) 1) :
     Nontrivial (((singularHomologyFunctor (ModuleCat.{0} ℤ) (n - 2)).obj
@@ -164,7 +178,8 @@ private theorem nontrivial_singularHomology_equatorProj_fiber {n : ℕ} (hE : fi
   simp
 
 variable (u v) in
-/-- The projection `TauCeti.twoFieldEquatorsProj` is `TopCat.ofHom` of the first projection. -/
+/-- The projection {name}`TauCeti.twoFieldEquatorsProj` is {name}`TopCat.ofHom` of the first
+projection. -/
 private theorem twoFieldEquatorsProj_eq :
     twoFieldEquatorsProj u v =
       TopCat.ofHom (ContinuousMap.fst.comp (ContinuousMap.subtypeVal (twoFieldEquators u v))) :=
@@ -173,9 +188,9 @@ private theorem twoFieldEquatorsProj_eq :
 variable (hu : Continuous u) (hv : Continuous v)
 
 include h hu hv in
-/-- Off the fibre over `x`, the space of equators of `Sⁿ` has no homology in degree `2n - 3`: it
-lies over the contractible punctured sphere, so in that degree it has the homology of the fibre
-over `-x`, an `(n - 2)`-sphere. -/
+/-- Off the fibre over {lean}`x`, the space of equators of $`S^n` has no homology in degree
+$`2n - 3`: it lies over the contractible punctured sphere, so in that degree it has the homology of
+the fibre over $`-x`, an $`(n - 2)`-sphere. -/
 private theorem isZero_singularHomology_equatorProj_compl {n : ℕ} (hE : finrank ℝ E = n + 1)
     (hn : 3 ≤ n) (x : sphere (0 : E) 1) :
     IsZero (((singularHomologyFunctor (ModuleCat.{0} ℤ) (2 * n - 3)).obj
@@ -209,8 +224,8 @@ private theorem isZero_singularHomology_equatorProj_compl {n : ℕ} (hE : finran
         (TopCat.isoOfHomeo (Homeomorph.setCongr (preimage_compl (s := {x})))))
 
 include h hu hv in
-/-- In degree `2n - 2`, every class of the local homology of the space of equators of `Sⁿ` along
-the fibre over `x` is the localization of a class of the space of equators. -/
+/-- In degree $`2n - 2`, every class of the local homology of the space of equators of $`S^n` along
+the fibre over {lean}`x` is the localization of a class of the space of equators. -/
 private theorem epi_fiberLocalization_equatorProj {n : ℕ} (hE : finrank ℝ E = n + 1)
     (hn : 3 ≤ n) (x : sphere (0 : E) 1) :
     Epi (fiberLocalization (ModuleCat.of ℤ (ULift.{0} ℤ)) (twoFieldEquatorsProj u v) x
@@ -218,7 +233,7 @@ private theorem epi_fiberLocalization_equatorProj {n : ℕ} (hE : finrank ℝ E 
   (TopPair.singularHomology_exact_relative _ _ (2 * n - 2) (2 * n - 3)).epi_f
     ((isZero_singularHomology_equatorProj_compl h hu hv hE hn x).eq_of_tgt _ _)
 
-/-- The family of two-spheres of the two fields, as a morphism of `TopCat`. -/
+/-- The family of two-spheres of the two fields, as a morphism of {name}`TopCat`. -/
 private abbrev twoFieldSphereFamilyHom :
     TopCat.of (twoFieldEquators u v) ⟶ TopCat.of C(Sphere2, sphere (0 : E) 1) :=
   TopCat.ofHom (twoFieldSphereFamily h hu hv)
@@ -229,8 +244,8 @@ private theorem twoFieldSphereFamilyHom_comp :
   TopCat.hom_ext ((mappingSpaceEval_comp_twoFieldSphereFamily h hu hv).trans
     hom_twoFieldEquatorsProj.symm)
 
-/-- Over `x`, the family of two-spheres is the family of based two-spheres
-`TauCeti.twoFieldSphereFamilyFiber`. -/
+/-- Over {lean}`x`, the family of two-spheres is the family of based two-spheres
+{name}`TauCeti.twoFieldSphereFamilyFiber`. -/
 private theorem preimageMap_twoFieldSphereFamilyHom (x : sphere (0 : E) 1) :
     (twoFieldSphereFamilyHom h hu hv).preimageMap (twoFieldSphereFamilyHom_comp h hu hv)
         ({x} : Set (sphere (0 : E) 1)) =
@@ -243,8 +258,8 @@ private theorem preimageMap_twoFieldSphereFamilyHom (x : sphere (0 : E) 1) :
     (coe_twoFieldEquatorsFiberHomeomorphPreimage_symm_apply z).symm
 
 include h hu hv in
-/-- Over every point of `Sⁿ`, `n ≥ 4`, the family of two-spheres is an isomorphism on
-`H_{n-2}(-; ℤ)` (Proposition 6.21). -/
+/-- Over every point of $`S^n`, $`n \ge 4`, the family of two-spheres is an isomorphism on
+$`H_{n-2}(-; \mathbb{Z})` (Proposition 6.21). -/
 private theorem isIso_singularHomologyFunctor_map_preimageMap {n : ℕ} (hE : finrank ℝ E = n + 1)
     (hn : 4 ≤ n) (x : sphere (0 : E) 1) :
     IsIso (((singularHomologyFunctor (ModuleCat.{0} ℤ) (n - 2)).obj
@@ -259,13 +274,13 @@ private theorem isIso_singularHomologyFunctor_map_preimageMap {n : ℕ} (hE : fi
   infer_instance
 
 include h hu hv in
-/-- **Spheres with two orthonormal tangent fields are abundant with 2-spheres**
-(Barraud–Damian–Humilière–Oancea, Example 6.20 and Propositions 6.15 and 6.21). Let `u` and `v` be
-continuous tangent vector fields on the unit sphere `Sⁿ` of a real inner product space of
-dimension `n + 1`, `n ≥ 4`, with `x`, `u x` and `v x` orthonormal at every point `x`. Then `Sⁿ`
-is abundant with 2-spheres at every point, witnessed by a class of degree `2n - 2` of the
-two-spheres `TauCeti.twoFieldSphereFamily` swept through the equators orthogonal to the two
-fields. -/
+/-- *Spheres with two orthonormal tangent fields are abundant with 2-spheres*
+(Barraud–Damian–Humilière–Oancea, Example 6.20 and Propositions 6.15 and 6.21). Let {lean}`u` and
+{lean}`v` be continuous tangent vector fields on the unit sphere $`S^n` of a real inner product
+space of dimension $`n + 1`, $`n \ge 4`, with {lean}`x`, {lean}`u x` and {lean}`v x` orthonormal at
+every point {lean}`x`. Then $`S^n` is abundant with 2-spheres at every point, witnessed by a class
+of degree $`2n - 2` of the two-spheres {name}`TauCeti.twoFieldSphereFamily` swept through the
+equators orthogonal to the two fields. -/
 theorem isAbundantWithTwoSpheres_sphere_of_orthonormal {n : ℕ} (hE : finrank ℝ E = n + 1)
     (hn : 4 ≤ n) (x : sphere (0 : E) 1) : IsAbundantWithTwoSpheres (sphere (0 : E) 1) n x := by
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_eq_succ hE
@@ -318,10 +333,10 @@ section Quaternion
 
 open scoped Quaternion RightActions
 
-/-- **The quaternionic spheres are abundant with 2-spheres** (Barraud–Damian–Humilière–Oancea,
-Example 6.20). The unit sphere `S^{4k-1}` of the quaternionic coordinate space `ℍᵏ`, `k ≥ 2`, is
-abundant with 2-spheres at every point, through the family of two-spheres of the quaternionic
-tangent fields `y ↦ y • i` and `y ↦ y • j`. -/
+/-- *The quaternionic spheres are abundant with 2-spheres* (Barraud–Damian–Humilière–Oancea, Example
+6.20). The unit sphere $`S^{4k-1}` of the quaternionic coordinate space $`\mathbb{H}^k`, $`k \ge 2`,
+is abundant with 2-spheres at every point, through the family of two-spheres of the quaternionic
+tangent fields $`y \mapsto y \cdot i` and $`y \mapsto y \cdot j`. -/
 theorem isAbundantWithTwoSpheres_sphere_piLp_quaternion {ι : Type} [Fintype ι]
     (hι : 2 ≤ Fintype.card ι) (x : sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) :
     IsAbundantWithTwoSpheres (sphere (0 : PiLp 2 fun _ : ι ↦ ℍ) 1) (4 * Fintype.card ι - 1)

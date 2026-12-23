@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Basic
 
+set_option doc.verso true
+
 /-!
 # Reindexing twisted chains on totally disconnected spaces
 
@@ -18,7 +20,7 @@ to contract positive-degree chains without moving their supports.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
 -/
 
 public section

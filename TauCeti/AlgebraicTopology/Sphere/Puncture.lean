@@ -12,37 +12,41 @@ public import Mathlib.Analysis.Normed.Group.BallSphere
 -- Private: these supply the affine homotopy and the antipode inequality used in proofs below.
 import Mathlib.Analysis.Normed.Module.Ball.Action
 import Mathlib.Topology.Homotopy.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The punctured unit sphere
 
-Removing a point `p` from the unit sphere of a real normed space leaves a set that can be swept
-onto the antipode `-p`: for `x ≠ p` on the sphere the straight segment from `x` to `-p` never
+Removing a point $`p` from the unit sphere of a real normed space leaves a set that can be swept
+onto the antipode $`-p`: for $`x \ne p` on the sphere the straight segment from $`x` to $`-p` never
 meets the origin, so normalising it gives a contraction of the punctured sphere inside the
 sphere. Consequently the inclusion of the punctured sphere into the sphere is null-homotopic, and
 a loop on the sphere that misses even a single point is null-homotopic. The same radial projection
 of straight segments shows that two maps into the sphere that are nowhere antipodal are homotopic.
 
-This is the easy half of the computation of `π₁(Sⁿ)`: the work left over is to homotope an
+This is the easy half of the computation of $`\pi_1(S^n)`: the work left over is to homotope an
 arbitrary loop off a point, which is done in
-`TauCeti.AlgebraicTopology.Sphere.SimplyConnected`.
+{module -checked}`TauCeti.AlgebraicTopology.Sphere.SimplyConnected`.
 
 ## Main declarations
 
-* `Path.homotopic_of_segment_ne_zero`: radial projection of a straight-line
+* {forward}`Path.homotopic_of_segment_ne_zero`: radial projection of a straight-line
   homotopy between sphere paths.
-* `ContinuousMap.homotopic_of_forall_ne_neg`: two maps into the unit sphere that are nowhere
-  antipodal are homotopic.
-* `TauCeti.contractibleSpace_sphere_compl_singleton`: the sphere minus one point is contractible.
-* `TauCeti.nullhomotopic_inclusion_sphere_compl_singleton`: the inclusion of the sphere minus a
-  point into the sphere is null-homotopic.
-* `Path.homotopic_refl_of_notMem_range`: a loop on the unit sphere omitting a point of
+* {forward}`ContinuousMap.homotopic_of_forall_ne_neg`: two maps into the unit sphere that are
+  nowhere antipodal are homotopic.
+* {forward}`TauCeti.contractibleSpace_sphere_compl_singleton`: the sphere minus one point is
+  contractible.
+* {forward}`TauCeti.nullhomotopic_inclusion_sphere_compl_singleton`: the inclusion of the sphere
+  minus a point into the sphere is null-homotopic.
+* {forward}`Path.homotopic_refl_of_notMem_range`: a loop on the unit sphere omitting a point of
   the sphere is null-homotopic.
 
 ## References
 
 The contraction of a punctured sphere onto the antipode of the puncture is the standard one,
-as in Hatcher, *Algebraic Topology*, Section 1.1.
+as in Hatcher, _Algebraic Topology_, Section 1.1.
 -/
 
 public section
@@ -73,8 +77,8 @@ private theorem smul_sub_smul_ne_zero_of_ne {E : Type*} [SeminormedAddCommGroup 
   norm_num at h2
   exact h2
 
-/-- Radial projection of the straight-line homotopy from `f` to `g`, available whenever that
-segment never meets the origin. -/
+/-- Radial projection of the straight-line homotopy from {lean}`f` to {lean}`g`, available whenever
+that segment never meets the origin. -/
 private noncomputable def normalizeSegmentToSphere {Y : Type*} [TopologicalSpace Y]
     (f g : Y → E) (hf : Continuous f) (hg : Continuous g)
     (h0 : ∀ z : I × Y, (1 - (z.1 : ℝ)) • f z.2 + (z.1 : ℝ) • g z.2 ≠ 0) :
@@ -95,8 +99,8 @@ section Segment
 variable {Y : Type*} [TopologicalSpace Y] {f g : Y → E} {hf : Continuous f} {hg : Continuous g}
   {h0 : ∀ z : I × Y, (1 - (z.1 : ℝ)) • f z.2 + (z.1 : ℝ) • g z.2 ≠ 0}
 
-/-- The underlying vector of the segment homotopy at `(u, y)` is the normalization of the point
-of the segment from `f y` to `g y` at time `u`. -/
+/-- The underlying vector of the segment homotopy at $`(u, y)` is the normalization of the point
+of the segment from {lean}`f y` to {lean}`g y` at time {lean}`u`. -/
 private theorem coe_normalizeSegmentToSphere_apply (u : I) (y : Y) :
     ((normalizeSegmentToSphere f g hf hg h0 (u, y) : sphere (0 : E) 1) : E) =
       normalize ((1 - (u : ℝ)) • f y + (u : ℝ) • g y) := by
@@ -104,20 +108,20 @@ private theorem coe_normalizeSegmentToSphere_apply (u : I) (y : Y) :
     ContinuousMap.Homotopy.affine_apply, AffineMap.lineMap_apply_module]
   rfl
 
-/-- The segment homotopy starts at the radial projection of `f`. -/
+/-- The segment homotopy starts at the radial projection of {lean}`f`. -/
 private theorem coe_normalizeSegmentToSphere_zero_left (y : Y) :
     ((normalizeSegmentToSphere f g hf hg h0 (0, y) : sphere (0 : E) 1) : E) = normalize (f y) := by
   rw [coe_normalizeSegmentToSphere_apply]
   simp
 
-/-- The segment homotopy ends at the radial projection of `g`. -/
+/-- The segment homotopy ends at the radial projection of {lean}`g`. -/
 private theorem coe_normalizeSegmentToSphere_one_left (y : Y) :
     ((normalizeSegmentToSphere f g hf hg h0 (1, y) : sphere (0 : E) 1) : E) = normalize (g y) := by
   rw [coe_normalizeSegmentToSphere_apply]
   simp
 
-/-- Where `f` is a unit vector and `g` has the same direction, the segment homotopy stays
-at that vector. -/
+/-- Where {lean}`f` is a unit vector and {lean}`g` has the same direction, the segment homotopy
+stays at that vector. -/
 private theorem coe_normalizeSegmentToSphere_apply_of_normalize_eq {y : Y} {v : E}
     (hfy : f y = v) (hgy : normalize (g y) = v) (hv : ‖v‖ = 1) (u : I) :
     ((normalizeSegmentToSphere f g hf hg h0 (u, y) : sphere (0 : E) 1) : E) = v := by
@@ -188,9 +192,9 @@ theorem _root_.Path.homotopic_of_segment_ne_zero {a b : sphere (0 : E) 1} (γ γ
     · exact congrArg Subtype.val γ.target
     · exact (normalize_eq_self_of_norm_eq_one (hγ'norm 1)).trans (congrArg Subtype.val γ'.target)
 
-/-- **Maps into the unit sphere that are nowhere antipodal are homotopic.** If `f y ≠ -g y` for
-every `y`, the straight segment from `f y` to `g y` never meets the origin, and its radial
-projection is a homotopy from `f` to `g`. -/
+/-- *Maps into the unit sphere that are nowhere antipodal are homotopic.* If $`f y \ne -g y` for
+every $`y`, the straight segment from $`f(y)` to $`g(y)` never meets the origin, and its radial
+projection is a homotopy from {lean}`f` to {lean}`g`. -/
 theorem _root_.ContinuousMap.homotopic_of_forall_ne_neg {Y : Type*} [TopologicalSpace Y]
     {f g : C(Y, sphere (0 : E) 1)} (h : ∀ y, (f y : E) ≠ -(g y : E)) : f.Homotopic g := by
   have hnorm (y : sphere (0 : E) 1) : ‖(y : E)‖ = 1 := mem_sphere_zero_iff_norm.mp y.property
@@ -229,7 +233,7 @@ private theorem normalize_smul_sub_smul_ne_of_ne {x p : E} (hx : ‖x‖ = 1) (h
   simp only [smul_smul, inv_mul_cancel₀ hright'.ne', one_smul] at hinv
   exact hxp hinv.symm
 
-/-- **The unit sphere minus one point is contractible.** Radial projection of the segment towards
+/-- *The unit sphere minus one point is contractible.* Radial projection of the segment towards
 the antipode of the deleted point gives a contraction that stays inside the punctured sphere. -/
 theorem contractibleSpace_sphere_compl_singleton (p : sphere (0 : E) 1) :
     ContractibleSpace ({p}ᶜ : Set (sphere (0 : E) 1)) := by
@@ -272,7 +276,7 @@ theorem contractibleSpace_sphere_compl_singleton (p : sphere (0 : E) 1) :
         simp only [ContinuousMap.const_apply, Subtype.coe_mk, coe_neg_sphere, normalize_neg,
           normalize_eq_self_of_norm_eq_one hp] }
 
-/-- **The inclusion of the unit sphere minus one point into the sphere is null-homotopic.** -/
+/-- *The inclusion of the unit sphere minus one point into the sphere is null-homotopic.* -/
 theorem nullhomotopic_inclusion_sphere_compl_singleton (p : sphere (0 : E) 1) :
     (ContinuousMap.mk (Subtype.val : ({p}ᶜ : Set (sphere (0 : E) 1)) → sphere (0 : E) 1)
       continuous_subtypeVal).Nullhomotopic := by
@@ -282,7 +286,7 @@ theorem nullhomotopic_inclusion_sphere_compl_singleton (p : sphere (0 : E) 1) :
     (ContinuousMap.mk (Subtype.val : ({p}ᶜ : Set (sphere (0 : E) 1)) → sphere (0 : E) 1)
       continuous_subtypeVal)
 
-/-- **A loop on the unit sphere that omits a point of the sphere is null-homotopic.** The loop
+/-- *A loop on the unit sphere that omits a point of the sphere is null-homotopic.* The loop
 runs in the punctured sphere, whose inclusion into the sphere is null-homotopic. -/
 theorem _root_.Path.homotopic_refl_of_notMem_range {x : sphere (0 : E) 1} (γ : Path x x)
     {p : sphere (0 : E) 1} (hp : p ∉ Set.range γ) : γ.Homotopic (Path.refl x) := by

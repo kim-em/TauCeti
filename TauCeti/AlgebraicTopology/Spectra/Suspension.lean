@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Spectra.MappingSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point-set suspension spectra
 
-The suspension spectrum of a pointed simplicial set `K` is the existing free spectrum
-`(SymmetricSpectrum.free 0).obj K`. Its adjunction with level-zero evaluation is
-`SymmetricSpectrum.freeEvaluationAdjunction 0`; no separate spectrum carrier is needed.
+The suspension spectrum of a pointed simplicial set $`K` is the existing free spectrum
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`(SymmetricSpectrum.free 0).obj K`. Its adjunction
+with level-zero evaluation is
+{forward_lean (ns := TauCeti.SymmetricSpectrum)}`SymmetricSpectrum.freeEvaluationAdjunction 0`; no
+separate spectrum carrier is needed.
 
-The isomorphism `SymmetricSpectrum.suspensionLevelIso` identifies its levels with `Sⁿ ∧ K`,
-with the symmetric group permuting the sphere coordinates. Its iterated structure maps
-concatenate sphere coordinates on the left. The suspension spectrum of `S⁰` is the sphere
-spectrum, the unit of the balanced smash product.
+The isomorphism
+{forward (full := TauCeti.SymmetricSpectrum.suspensionLevelIso)}`SymmetricSpectrum.suspensionLevelIso`
+identifies its levels with $`S^n \land K`, with the symmetric group permuting the sphere
+coordinates. Its iterated structure maps concatenate sphere coordinates on the left. The suspension
+spectrum of $`S^0` is the sphere spectrum, the unit of the balanced smash product.
 
 These are point-set constructions. No derived adjunction or stable-equivalence assertion is
 made here.
 
 ## References
 
-* M. Hovey, B. Shipley and J. Smith, *Symmetric spectra*, J. Amer. Math. Soc. 13 (2000),
+* M. Hovey, B. Shipley and J. Smith, _Symmetric spectra_, J. Amer. Math. Soc. 13 (2000),
   Sections 1 and 2.
 -/
 
@@ -36,8 +42,8 @@ namespace TauCeti.SymmetricSpectrum
 
 open scoped DayFunctor
 
-/-- The level formula `(Σ∞ K)ₙ ≅ Sⁿ ∧ K`, oriented from sphere coordinates to the free-spectrum
-carrier. The comparison includes the identity shuffle in Day convolution. -/
+/-- The level formula $`(\Sigma^\infty K)_n \cong S^n \wedge K`, oriented from sphere coordinates to
+the free-spectrum carrier. The comparison includes the identity shuffle in Day convolution. -/
 noncomputable def suspensionLevelIso (K : PointedSSet.{0}) (n : ℕ) :
     PointedSSet.circle.smashPow (Fin n) ⊗ K ≅ (evaluation n).obj ((free 0).obj K) :=
   asIso (SymmetricSequence.tensorFreeZeroι SymmetricSequence.sphere K n)
@@ -97,7 +103,7 @@ noncomputable def suspensionUnitIso : (free 0).obj (𝟙_ PointedSSet.{0}) ≅ �
         (Mod.tensorLeft_smul (Mod.regular SymmetricSequence.sphere) _).symm) ≪≫
     Mod.tensorLeftUnitIso (Mod.regular SymmetricSequence.sphere)
 
-/-- In sphere coordinates the comparison `Σ∞ S⁰ ≅ S` is the right unitor. -/
+/-- In sphere coordinates the comparison $`\Sigma^\infty S^0 \cong S` is the right unitor. -/
 @[simp↓, reassoc (attr := simp↓)]
 lemma suspensionLevelIso_hom_comp_suspensionUnitIso_hom (n : ℕ) :
     (suspensionLevelIso (𝟙_ PointedSSet.{0}) n).hom ≫

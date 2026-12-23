@@ -7,35 +7,43 @@ module
 
 public import TauCeti.AlgebraicTopology.Sphere.ReducedSuspension
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Suspension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The suspension homomorphism of spheres
 
-Let `Sⁿ` be the unit sphere of `EuclideanSpace ℝ (Fin (n + 1))`, pointed at its north pole, and
-`n ≥ 1`. The suspension map `σ : Sⁿ × I → Sⁿ⁺¹` (`TauCeti.sphereSuspensionMap`) collapses
-`Sⁿ × ∂I ∪ {north pole} × I` to the north pole, so it descends to the reduced suspension, where
-it is the homeomorphism `ΣSⁿ ≃ₜ Sⁿ⁺¹` (`TauCeti.cubeSphereReducedSuspensionHomeomorph`).
-Composing the suspension homomorphism `πₘ₊₁(Sⁿ) →* πₘ₊₂(ΣSⁿ)` (`HomotopyGroup.suspension`) with
-it gives the **suspension homomorphism of spheres**
+Let $`S^n` be the unit sphere of {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`, pointed at its
+north pole, and $`n \ge 1`. The suspension map $`\sigma : S^n \times I \to S^{n+1}`
+({name}`TauCeti.sphereSuspensionMap`) collapses
+$`S^n \times \partial I \cup \{\text{north pole}\} \times I` to the north pole, so it descends to
+the reduced suspension, where it is the homeomorphism $`\Sigma S^n \simeq_{t} S^{n+1}`
+({name}`TauCeti.cubeSphereReducedSuspensionHomeomorph`). Composing the suspension homomorphism from
+$`\pi_{m+1}(S^n)` to $`\pi_{m+2}(\Sigma S^n)` ({name}`HomotopyGroup.suspension`) with it gives the
+*suspension homomorphism of spheres*
 
-`E : πₘ₊₁(Sⁿ) →* πₘ₊₂(Sⁿ⁺¹)`, `[p] ↦ [(y, s) ↦ σ (p y, s)]`
+$`E`, a homomorphism from $`\pi_{m+1}(S^n)` to $`\pi_{m+2}(S^{n+1})`,
+$`[p] \mapsto [(y, s) \mapsto \sigma(p(y), s)]`
 
-(`TauCeti.sphereSuspensionHom`, `TauCeti.sphereSuspensionHom_eq_mapHom_comp_suspension`), the
-suspension coordinate `s` last. It sends the class `ιₙ` of the collapse `Iⁿ → Sⁿ` of the boundary
-of the cube to `ιₙ₊₁` (`TauCeti.sphereSuspensionHom_sphereGenLoopClass`), since `σ` reads the cube
-maps with the interval coordinate last.
+({forward}`TauCeti.sphereSuspensionHom`,
+{forward}`TauCeti.sphereSuspensionHom_eq_mapHom_comp_suspension`), the suspension coordinate $`s`
+last. It sends the class $`\iota_n` of the collapse $`I^n \to S^n` of the boundary of the cube to
+$`\iota_{n+1}` ({forward}`TauCeti.sphereSuspensionHom_sphereGenLoopClass`), since $`\sigma` reads
+the cube maps with the interval coordinate last.
 
 ## Main declarations
 
-* `TauCeti.sphereSuspensionHom`: the suspension homomorphism `πₘ₊₁(Sⁿ) →* πₘ₊₂(Sⁿ⁺¹)`.
-* `TauCeti.sphereSuspensionHom_mk`: its value on the class of a generalized loop.
-* `TauCeti.sphereSuspensionHom_sphereGenLoopClass`: it sends `ιₙ` to `ιₙ₊₁`.
+* {forward}`TauCeti.sphereSuspensionHom`: the suspension homomorphism from $`\pi_{m+1}(S^n)` to
+  $`\pi_{m+2}(S^{n+1})`.
+* {forward}`TauCeti.sphereSuspensionHom_mk`: its value on the class of a generalized loop.
+* {forward}`TauCeti.sphereSuspensionHom_sphereGenLoopClass`: it sends $`\iota_n` to $`\iota_{n+1}`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.2 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.2 (the
   suspension homomorphism and the Freudenthal suspension theorem).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VII.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VII.
 -/
 
 public section
@@ -49,11 +57,13 @@ namespace TauCeti
 
 variable (n : ℕ) [NeZero n]
 
-/-- The **suspension homomorphism of spheres** `E : πₘ₊₁(Sⁿ) →* πₘ₊₂(Sⁿ⁺¹)`, sending the class of
-a generalized loop `p` to the class of `(y, s) ↦ σ (p y, s)`, where `σ : Sⁿ × I → Sⁿ⁺¹` is the
-suspension map and `s` is the last cube coordinate (`TauCeti.sphereSuspensionHom_mk`). It is the
-suspension homomorphism `πₘ₊₁(Sⁿ) →* πₘ₊₂(ΣSⁿ)` followed by the map induced by the homeomorphism
-`ΣSⁿ ≃ₜ Sⁿ⁺¹` (`TauCeti.sphereSuspensionHom_eq_mapHom_comp_suspension`). -/
+/-- The *suspension homomorphism of spheres* $`E`, a homomorphism from $`\pi_{m+1}(S^n)` to
+$`\pi_{m+2}(S^{n+1})`, sending the class of a generalized loop $`p` to the class of
+$`(y, s) \mapsto \sigma(p(y), s)`, where $`\sigma : S^n \times I \to S^{n+1}` is the suspension map
+and $`s` is the last cube coordinate ({forward}`TauCeti.sphereSuspensionHom_mk`). It is the
+suspension homomorphism from $`\pi_{m+1}(S^n)` to $`\pi_{m+2}(\Sigma S^n)` followed by the map
+induced by the homeomorphism $`\Sigma S^n \simeq_{t} S^{n+1}`
+({forward}`TauCeti.sphereSuspensionHom_eq_mapHom_comp_suspension`). -/
 def sphereSuspensionHom (m : ℕ) :
     π_ (m + 1) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (sphereNorthPole n) →*
       π_ (m + 2) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1) (sphereNorthPole (n + 1)) :=
@@ -61,8 +71,9 @@ def sphereSuspensionHom (m : ℕ) :
     (by rw [Homeomorph.coe_toContinuousMap, cubeSphereReducedSuspensionHomeomorph_basepoint])).comp
     (HomotopyGroup.suspension _ _ m)
 
-/-- The suspension homomorphism of spheres is the suspension homomorphism `πₘ₊₁(Sⁿ) →* πₘ₊₂(ΣSⁿ)`
-followed by the map induced by the homeomorphism `ΣSⁿ ≃ₜ Sⁿ⁺¹`. -/
+/-- The suspension homomorphism of spheres is the suspension homomorphism from $`\pi_{m+1}(S^n)` to
+$`\pi_{m+2}(\Sigma S^n)` followed by the map induced by the homeomorphism
+$`\Sigma S^n \simeq_{t} S^{n+1}`. -/
 theorem sphereSuspensionHom_eq_mapHom_comp_suspension (m : ℕ) :
     sphereSuspensionHom n m =
       (HomotopyGroup.mapHom (cubeSphereReducedSuspensionHomeomorph n).toContinuousMap
@@ -72,8 +83,9 @@ theorem sphereSuspensionHom_eq_mapHom_comp_suspension (m : ℕ) :
   (rfl)
 
 variable {n} in
-/-- The suspension homomorphism of spheres sends the class of `p` to the class of any generalized
-loop `q` with `q (y, s) = σ (p y, s)`, where `s` is the last cube coordinate. -/
+/-- The suspension homomorphism of spheres sends the class of {lean}`p` to the class of any
+generalized loop {lean}`q` with $`q(y, s) = \sigma(p(y), s)`, where $`s` is the last cube
+coordinate. -/
 theorem sphereSuspensionHom_mk {m : ℕ}
     (p : Ω^ (Fin (m + 1)) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (sphereNorthPole n))
     (q : Ω^ (Fin (m + 2)) (sphere (0 : EuclideanSpace ℝ (Fin (n + 1 + 1))) 1)
@@ -88,8 +100,9 @@ theorem sphereSuspensionHom_mk {m : ℕ}
     rw [GenLoop.map_apply, GenLoop.suspension_apply, Homeomorph.coe_toContinuousMap,
       cubeSphereReducedSuspensionHomeomorph_mk, hq])
 
-/-- **The suspension of `ιₙ` is `ιₙ₊₁`**: the suspension homomorphism sends the class of the
-collapse `Iⁿ → Sⁿ` of the boundary of the cube to the class of the collapse `Iⁿ⁺¹ → Sⁿ⁺¹`. -/
+/-- *The suspension of $`\iota_n` is $`\iota_{n+1}`*: the suspension homomorphism sends the class of
+the collapse $`I^n \to S^n` of the boundary of the cube to the class of the collapse
+$`I^{n+1} \to S^{n+1}`. -/
 @[simp]
 theorem sphereSuspensionHom_sphereGenLoopClass (m : ℕ) :
     sphereSuspensionHom (m + 1) m (sphereGenLoopClass (m + 1)) = sphereGenLoopClass (m + 2) := by

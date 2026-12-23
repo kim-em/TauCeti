@@ -11,50 +11,58 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import TauCeti.Analysis.Analytic.DilationEquation.Linear
 import TauCeti.Topology.Algebra.Module.DilationExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplicative dilation equation `σ (a • z) = σ z ^ d * c z`
+# The multiplicative dilation equation $`\sigma(a \cdot z) = \sigma(z)^d \cdot c(z)`
 
-Let `E` be a complex normed space, `c : E → ℂ` analytic at `0` with `c 0 ≠ 0`, `a` a complex
-number with `1 < ‖a‖` and `d` a natural number. The equation
+Let $`E` be a complex normed space, $`c : E \to \mathbb{C}` analytic at $`0` with $`c 0 \ne 0`, $`a`
+a complex number with $`1 < \|a\|` and $`d` a natural number. The equation
 
-`σ (a • z) = σ z ^ d * c z`
+$`\sigma(a \cdot z) = \sigma(z)^d \cdot c(z)`
 
-for a function `σ` without zeros becomes, for `s = log σ` and `l = log c`, the linear dilation
-equation `s (a • z) = d • s z + l z`. If `a ^ k = d`, the degree `k` is resonant, and the equation
-is solved after `c` is multiplied by the exponential of a homogeneous polynomial of degree `k`.
+for a function $`\sigma` without zeros becomes, for $`s = \log \sigma` and $`l = \log c`, the linear
+dilation equation $`s (a \cdot z) = d \cdot s z + l z`. If $`a^k = d`, the degree $`k` is resonant,
+and the equation is solved after $`c` is multiplied by the exponential of a homogeneous polynomial
+of degree $`k`.
 
-For `a = 2` and `d = 4` this is the doubling equation `σ (2 z) = σ z ^ 4 * c z`, with resonant
-degree `2`: it is solved after `c` is multiplied by the exponential of a quadratic form. A
-solution trivialises, on the universal cover `E` of a complex torus, a line bundle `N` with
-`[2]^* N ≅ N ^ 4`, when `c` expresses this isomorphism in a trivialisation of `N` near `0`.
+For $`a = 2` and $`d = 4` this is the doubling equation $`\sigma(2z) = \sigma(z)^4 \cdot c(z)`, with
+resonant degree $`2`: it is solved after $`c` is multiplied by the exponential of a quadratic form.
+A solution trivialises, on the universal cover $`E` of a complex torus, a line bundle $`N` with
+$`[2]^* N \cong N^4`, when $`c` expresses this isomorphism in a trivialisation of $`N` near $`0`.
 
-When `N` is only given by local trivialisations, `σ` and `c` are read in charts: for each `z` a
-function `Φ z` without zeros near `z`, with analytic changes of chart. The equation is then solved
-by a `σ` without zeros that is analytic in the charts.
+When $`N` is only given by local trivialisations, $`\sigma` and $`c` are read in charts: for each
+$`z` a function $`\Phi z` without zeros near $`z`, with analytic changes of chart. The equation is
+then solved by a $`\sigma` without zeros that is analytic in the charts.
 
 ## Main results
 
-* `AnalyticAt.exists_comp_smul_eq_pow_mul`: if `c` is analytic at `0`, `c 0 ≠ 0`, `1 < ‖a‖` and
-  `a ^ k = d`, there are `σ` analytic at `0` with `σ 0 ≠ 0` and a continuous multilinear map `q`
-  of degree `k` with `σ (a • z) = σ z ^ d * (c z * exp (q (z, …, z)))` for `z` near `0`.
-* `exists_forall_analyticAt_mul_comp_smul_eq_pow_mul`: the equation for all `z`, for `σ` and `c`
-  written in local charts `Φ z` (sections of line bundles in local trivialisations): if `c` has no
-  zeros and is analytic in the charts, `σ` can be taken without zeros and analytic in the charts.
-* `exists_forall_analyticAt_comp_smul_eq_pow_mul`: if moreover `c` is analytic at every point and
-  has no zeros, `σ` can be taken analytic at every point and without zeros, with the equation for
-  all `z`.
+* {forward}`AnalyticAt.exists_comp_smul_eq_pow_mul`: if $`c` is analytic at $`0`, $`c 0 \ne 0`,
+  $`1 < \|a\|` and $`a^k = d`, there are $`\sigma` analytic at $`0` with $`\sigma 0 \ne 0` and a
+  continuous multilinear map $`q` of degree $`k` with
+  $`\sigma(a \cdot z) = \sigma(z)^d \cdot (c(z) \cdot \exp(q(z, \ldots, z)))` for $`z` near $`0`.
+* {forward (full := TauCeti.exists_forall_analyticAt_mul_comp_smul_eq_pow_mul)}`exists_forall_analyticAt_mul_comp_smul_eq_pow_mul`:
+  the equation for all $`z`, for $`\sigma` and $`c` written in local charts $`\Phi z` (sections of
+  line bundles in local trivialisations): if $`c` has no zeros and is analytic in the charts,
+  $`\sigma` can be taken without zeros and analytic in the charts.
+* {forward (full := TauCeti.exists_forall_analyticAt_comp_smul_eq_pow_mul)}`exists_forall_analyticAt_comp_smul_eq_pow_mul`:
+  if moreover $`c` is analytic at every point and has no zeros, $`\sigma` can be taken analytic at
+  every point and without zeros, with the equation for all $`z`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §2, for the Appell–Humbert theorem, the context of the case
-  `a = 2`, `d = 4`.
-* `exists_forall_analyticAt_mul_comp_smul_eq_pow_mul` follows the private lemma
-  `New.exists_analyticAt_mul_double_eq` (`Lib/Shimura/Uniformisation/AppellHumbert`, in the folder
-  `grh` of https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), the case `a = 2`, `d = 4`.
-* Further references are in `TauCeti.Analysis.Analytic.DilationEquation.Linear` and
-  `TauCeti.Topology.Algebra.Module.DilationExtension`.
+* D. Mumford, _Abelian Varieties_, §2, for the Appell–Humbert theorem, the context of the case
+  $`a = 2`, $`d = 4`.
+* {forward (full := TauCeti.exists_forall_analyticAt_mul_comp_smul_eq_pow_mul)}`exists_forall_analyticAt_mul_comp_smul_eq_pow_mul`
+  follows the private lemma of that project for the doubling equation
+  ([Lib/Shimura/Uniformisation/AppellHumbert](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/Uniformisation/AppellHumbert.lean),
+  in the folder grh of https://github.com/lsernau/grh-lean, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), the case
+  $`a = 2`, $`d = 4`.
+* Further references are in {module}`TauCeti.Analysis.Analytic.DilationEquation.Linear` and
+  {module}`TauCeti.Topology.Algebra.Module.DilationExtension`.
 -/
 
 public section
@@ -66,10 +74,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {c : E → ℂ} {a : ℂ} {k d : ℕ}
 
-/-- **The multiplicative dilation equation near zero.** Let `c` be analytic at `0` with
-`c 0 ≠ 0`, and let `1 < ‖a‖` and `a ^ k = d`. Then there are a function `σ`, analytic at `0` with
-`σ 0 ≠ 0`, and a continuous multilinear map `q` of degree `k` such that
-`σ (a • z) = σ z ^ d * (c z * exp (q (z, …, z)))` for `z` near `0`. -/
+/-- *The multiplicative dilation equation near zero.* Let {lean}`c` be analytic at $`0` with
+{lean}`c 0 ≠ 0`, and let $`1 < \|a\|` and $`a^k = d`. Then there are a function $`\sigma`, analytic
+at $`0` with $`\sigma 0 \ne 0`, and a continuous multilinear map $`q` of degree {lean}`k` such that
+$`\sigma(a \cdot z) = \sigma(z)^d \cdot (c(z) \cdot \exp(q(z, \ldots, z)))` for $`z` near $`0`. -/
 theorem _root_.AnalyticAt.exists_comp_smul_eq_pow_mul (hc : AnalyticAt ℂ c 0) (hc0 : c 0 ≠ 0)
     (ha : 1 < ‖a‖) (hk : a ^ k = d) :
     ∃ (σ : E → ℂ) (q : E [×k]→L[ℂ] ℂ), AnalyticAt ℂ σ 0 ∧ σ 0 ≠ 0 ∧
@@ -89,16 +97,19 @@ theorem _root_.AnalyticAt.exists_comp_smul_eq_pow_mul (hc : AnalyticAt ℂ c 0) 
   simp only [neg_apply, smul_apply, smul_eq_mul]
   ring
 
-/-- **The multiplicative dilation equation in local charts.** For each point `z` of a complex
-normed space let `Φ z` be a function without zeros near `z`, a chart at `z`, such that the change
-of chart `Φ 0 / Φ z` is analytic at `z`. Let `c` have no zeros, and let `c` read in the charts at
-`z` and `a • z` be analytic at `z`: `x ↦ c x * Φ (a • z) (a • x) / Φ z x ^ d` is analytic at `z`.
-Let `1 < ‖a‖` and `a ^ k = d`. Then there are a function `σ` without zeros, analytic in the charts
-(`σ * Φ z` is analytic at `z` for every `z`), and a continuous multilinear map `q` of degree `k`
-such that `σ (a • z) = σ z ^ d * (c z * exp (q (z, …, z)))` for all `z`.
+/-- *The multiplicative dilation equation in local charts.* For each point $`z` of a complex normed
+space let $`\Phi z` be a function without zeros near $`z`, a chart at $`z`, such that the change of
+chart $`\Phi 0 / \Phi z` is analytic at $`z`. Let {lean}`c` have no zeros, and let {lean}`c` read in
+the charts at $`z` and $`a \cdot z` be analytic at $`z`:
+$`x \mapsto c(x) \cdot \Phi(a \cdot z, a \cdot x) / \Phi(z, x)^d` is analytic at $`z`. Let
+$`1 < \|a\|` and $`a^k = d`. Then there are a function $`\sigma` without zeros, analytic in the
+charts ($`\sigma \cdot \Phi(z)` is analytic at $`z` for every $`z`), and a continuous multilinear
+map $`q` of degree {lean}`k` such that
+$`\sigma(a \cdot z) = \sigma(z)^d \cdot (c(z) \cdot \exp(q(z, \ldots, z)))` for all $`z`.
 
-Here `σ` and `c` are sections of line bundles written in the trivialisations `Φ z`: for constant
-charts `Φ z = 1` this is `exists_forall_analyticAt_comp_smul_eq_pow_mul`. -/
+Here $`\sigma` and {lean}`c` are sections of line bundles written in the trivialisations $`\Phi z`:
+for constant charts $`\Phi z = 1` this is {forward}`exists_forall_analyticAt_comp_smul_eq_pow_mul`.
+-/
 theorem exists_forall_analyticAt_mul_comp_smul_eq_pow_mul {Φ : E → E → ℂ}
     (hΦ0 : ∀ z, ∀ᶠ w in 𝓝 z, Φ z w ≠ 0) (hΦ : ∀ z, AnalyticAt ℂ (fun w ↦ Φ 0 w / Φ z w) z)
     (hc0 : ∀ z, c z ≠ 0) (hc : ∀ z, AnalyticAt ℂ (fun x ↦ c x * Φ (a • z) (a • x) / Φ z x ^ d) z)
@@ -149,12 +160,14 @@ theorem exists_forall_analyticAt_mul_comp_smul_eq_pow_mul {Φ : E → E → ℂ}
     · rw [h']
       exact mul_ne_zero (pow_ne_zero d hz0) (mul_ne_zero (hc0 z) (exp_ne_zero _))
 
-/-- **The multiplicative dilation equation.** Let `c` be analytic at every point of a complex
-normed space and without zeros, and let `1 < ‖a‖` and `a ^ k = d`. Then there are a function `σ`,
-analytic at every point and without zeros, and a continuous multilinear map `q` of degree `k`
-such that `σ (a • z) = σ z ^ d * (c z * exp (q (z, …, z)))` for all `z`. For `a = 2`, `d = 4` and
-`k = 2` this solves the doubling equation `σ (2 z) = σ z ^ 4 * c z` after `c` is multiplied by the
-exponential of a quadratic form. -/
+/-- *The multiplicative dilation equation.* Let {lean}`c` be analytic at every point of a complex
+normed space and without zeros, and let $`1 < \|a\|` and $`a^k = d`. Then there are a function
+$`\sigma`, analytic at every point and without zeros, and a continuous multilinear map $`q` of
+degree {lean}`k` such that
+$`\sigma(a \cdot z) = \sigma(z)^d \cdot (c(z) \cdot \exp(q(z, \ldots, z)))` for all $`z`. For
+$`a = 2`, $`d = 4` and $`k = 2` this solves the doubling equation
+$`\sigma(2z) = \sigma(z)^4 \cdot c(z)` after {lean}`c` is multiplied by the exponential of a
+quadratic form. -/
 theorem exists_forall_analyticAt_comp_smul_eq_pow_mul (hc : ∀ z, AnalyticAt ℂ c z)
     (hc0 : ∀ z, c z ≠ 0) (ha : 1 < ‖a‖) (hk : a ^ k = d) :
     ∃ (σ : E → ℂ) (q : E [×k]→L[ℂ] ℂ), (∀ z, AnalyticAt ℂ σ z) ∧ (∀ z, σ z ≠ 0) ∧

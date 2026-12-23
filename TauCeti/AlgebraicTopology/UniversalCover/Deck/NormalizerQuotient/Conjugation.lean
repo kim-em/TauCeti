@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Algebra.Group.NormalizerQuotient.Conjugation
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating deck normalizer quotients
 
 An isomorphism of covers over a common base identifies deck groups by conjugation. This file
-records the induced identification on the normalizer quotients `N(H) / H` of deck subgroups.
+records the induced identification on the normalizer quotients $`N(H) / H` of deck subgroups.
 Those quotients are the deck groups of covers attached to subgroups.
 
 ## Main declarations
 
-* `TauCeti.Deck.normalizerQuotientConjEquiv`: conjugation along an over-base homeomorphism
-  identifies `N(H) / H` with `N(conj(H)) / conj(H)`.
+* {forward}`TauCeti.Deck.normalizerQuotientConjEquiv`: conjugation along an over-base homeomorphism
+  identifies $`N(H) / H` with $`N(\operatorname{conj}(H)) / \operatorname{conj}(H)`.
 * Representative formulas for the forward and inverse maps, including composition
   compatibility on representatives.
 
 ## References
 
 Pointed connected covers correspond to subgroups, unpointed connected covers correspond to
-conjugacy classes of subgroups, and the deck group attached to `H` is `N(H) / H`; this file
+conjugacy classes of subgroups, and the deck group attached to $`H` is $`N(H) / H`; this file
 handles the change of basepoint and the isomorphisms of covers.
 -/
 

@@ -7,23 +7,27 @@ module
 
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.PuncturedNeighborhoods
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the puncture coordinates to the sphere
 
 The inverses of the standard puncture coordinates extend across zero to the Riemann sphere.
-At the finite punctures these maps are `w / 2` and `1 - w / 2`; at infinity the map is `2 / w`,
+At the finite punctures these maps are $`w / 2` and $`1 - w / 2`; at infinity the map is $`2 / w`,
 with zero sent to infinity. These continuous parametrisations express the power-map local
 models of a filled cover in the sphere, including their centres.
 
-The inverted coordinate uses `OnePoint.invChart`, so continuity at infinity comes from the
+The inverted coordinate uses {name}`OnePoint.invChart`, so continuity at infinity comes from the
 sphere's existing chart rather than a separate limit argument. For the same reason these maps are
-holomorphic for the complex structure of the sphere (`Puncture.contMDiff_sphereCoordInv`), which is
-what makes the local models of a filled cover holomorphic.
+holomorphic for the complex structure of the sphere
+({forward (full := TauCeti.ThricePuncturedSphere.Puncture.contMDiff_sphereCoordInv)}`Puncture.contMDiff_sphereCoordInv`),
+which is what makes the local models of a filled cover holomorphic.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §1.5(c) and Theorem 8.4.
+* O. Forster, _Lectures on Riemann Surfaces_, §1.5(c) and Theorem 8.4.
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, §1.2.7.
 -/

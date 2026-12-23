@@ -9,40 +9,50 @@ public import Mathlib.Topology.Instances.AddCircle.Defs
 public import TauCeti.Algebra.Group.ZMultiples
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Basic
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Regular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The deck transformation group of the quotient map `𝕜 → AddCircle p`
+# The deck transformation group of the quotient map $`\mathbb{k} \to \operatorname{AddCircle}(p)`
 
-For a topological additive commutative group `𝕜`, this file computes the deck transformations
-of the quotient map `𝕜 → AddCircle p`. Since `AddCircle p = 𝕜 ⧸ zmultiples p`, it gives
+For a topological additive commutative group $`\mathbb{k}`, this file computes the deck
+transformations of the quotient map $`\mathbb{k} \to \operatorname{AddCircle}(p)`. Since
+$`\operatorname{AddCircle}(p) = \mathbb{k} / \operatorname{zmultiples}(p)`, it gives
 
-  `deck ((↑) : 𝕜 → AddCircle p) ≃* Multiplicative (zmultiples p)`.
+  $`\operatorname{deck}(\mathbb{k} \to \operatorname{AddCircle}(p)) \simeq_{*} \operatorname{Multiplicative}(\operatorname{zmultiples}(p))`.
 
-The forward inclusion is elementary. For the converse, a deck transformation `φ` keeps
-`φ e - e` inside the totally disconnected subgroup while varying continuously in `e`, so on a
-preconnected `𝕜` it is constant; that constant is `φ 0`, and `φ` is translation by it.
+The forward inclusion is elementary. For the converse, a deck transformation $`\varphi` keeps
+$`\varphi e - e` inside the totally disconnected subgroup while varying continuously in $`e`, so on
+a preconnected $`\mathbb{k}` it is constant; that constant is $`\varphi 0`, and $`\varphi` is
+translation by it.
 
-When the period subgroup is totally disconnected and `p` is not a torsion element
-(`¬ IsOfFinAddOrder p`), the translation subgroup is infinite cyclic, giving
-`deck ((↑) : 𝕜 → AddCircle p) ≃* Multiplicative ℤ`. In the standard real case, where
-`AddCircle.isCoveringMap_coe` supplies the covering hypothesis, this is the deck group of the
-universal cover `ℝ → S¹`, the algebraic input to the computation `π₁(S¹) ≅ ℤ`.
+When the period subgroup is totally disconnected and $`p` is not a torsion element
+($`\neg \operatorname{IsOfFinAddOrder}(p)`), the translation subgroup is infinite cyclic, giving
+$`\operatorname{deck}(\mathbb{k} \to \operatorname{AddCircle}(p)) \simeq_{*} \operatorname{Multiplicative}(\mathbb{Z})`.
+In the standard real case, where
+{name (scope := "Mathlib.Topology.Covering.AddCircle")}`AddCircle.isCoveringMap_coe` supplies the
+covering hypothesis, this is the deck group of the universal cover $`\mathbb{R} \to S^1`, the
+algebraic input to the computation $`\pi_1(S^1) \cong \mathbb{Z}`.
 
 ## Main declarations
 
-* `TauCeti.Deck.addRightZMultiples`: translation by an element of `zmultiples p` as a deck
-  transformation of `(↑) : 𝕜 → AddCircle p`.
-* `TauCeti.Deck.isRegular_addCircleCoe`: the projection `(↑) : 𝕜 → AddCircle p` has regular
-  deck action.
-* `TauCeti.Deck.addCircleMulEquiv`: the deck group of `(↑) : 𝕜 → AddCircle p` is
-  `Multiplicative (zmultiples p)`.
-* `TauCeti.Deck.addCircleMulEquivInt`: for a totally disconnected period subgroup and a
-  non-torsion period, the deck group is `Multiplicative ℤ`.
+* {forward}`TauCeti.Deck.addRightZMultiples`: translation by an element of
+  $`\operatorname{zmultiples}(p)` as a deck transformation of
+  $`\mathbb{k} \to \operatorname{AddCircle}(p)`.
+* {forward}`TauCeti.Deck.isRegular_addCircleCoe`: the projection
+  $`\mathbb{k} \to \operatorname{AddCircle}(p)` has regular deck action.
+* {forward}`TauCeti.Deck.addCircleMulEquiv`: the deck group of
+  $`\mathbb{k} \to \operatorname{AddCircle}(p)` is
+  $`\operatorname{Multiplicative}(\operatorname{zmultiples}(p))`.
+* {forward}`TauCeti.Deck.addCircleMulEquivInt`: for a totally disconnected period subgroup and a
+  non-torsion period, the deck group is {lean}`Multiplicative ℤ`.
 
 ## References
 
-This consumes Mathlib's covering map `AddCircle.isCoveringMap_coe` and Mathlib's deck
-transformation group `deck`.
+This consumes Mathlib's covering map
+{name (scope := "Mathlib.Topology.Covering.AddCircle")}`AddCircle.isCoveringMap_coe` and Mathlib's
+deck transformation group {name}`deck`.
 -/
 
 public section
@@ -57,16 +67,16 @@ variable {𝕜 : Type*} [AddCommGroup 𝕜] [TopologicalSpace 𝕜] [IsTopologic
   {p : 𝕜}
 
 omit [IsTopologicalAddGroup 𝕜] in
-/-- A homeomorphism of `𝕜` is a deck transformation of `(↑) : 𝕜 → AddCircle p` exactly when it
-moves every point within the period subgroup `zmultiples p`. -/
+/-- A homeomorphism of {lean}`𝕜` is a deck transformation of {lean}`(↑) : 𝕜 → AddCircle p` exactly
+when it moves every point within the period subgroup {lean}`zmultiples p`. -/
 theorem mem_addCircleCoe {φ : 𝕜 ≃ₜ 𝕜} :
     φ ∈ deck ((↑) : 𝕜 → AddCircle p) ↔ ∀ e, φ e - e ∈ zmultiples p :=
   by
     rw [deck.mem_iff, funext_iff]
     exact forall_congr' fun e => QuotientAddGroup.eq_iff_sub_mem
 
-/-- Right translation by an element of `zmultiples p`, as a deck transformation of
-`(↑) : 𝕜 → AddCircle p`. -/
+/-- Right translation by an element of {lean}`zmultiples p`, as a deck transformation of
+{lean}`(↑) : 𝕜 → AddCircle p`. -/
 @[expose] def addRightZMultiples (a : zmultiples p) : deck ((↑) : 𝕜 → AddCircle p) :=
   ⟨Homeomorph.addRight (a : 𝕜), mem_addCircleCoe.2 fun e => by
     simpa only [Homeomorph.coe_addRight, add_sub_cancel_left] using a.property⟩
@@ -97,7 +107,7 @@ theorem addRightZMultiples_injective :
   have := congrArg (fun φ : deck ((↑) : 𝕜 → AddCircle p) => φ.val 0) h
   simpa using this
 
-/-- The projection `(↑) : 𝕜 → AddCircle p` has regular deck action: it is surjective and its
+/-- The projection {lean}`(↑) : 𝕜 → AddCircle p` has regular deck action: it is surjective and its
 deck transformation group acts transitively on every fibre. -/
 theorem isRegular_addCircleCoe : IsRegular ((↑) : 𝕜 → AddCircle p) := by
   rw [isRegular_iff_exists_apply_eq]
@@ -109,7 +119,7 @@ theorem isRegular_addCircleCoe : IsRegular ((↑) : 𝕜 → AddCircle p) := by
   exact ⟨addRightZMultiples ⟨e' - e, hmem⟩, by simp [addRightZMultiples_apply]⟩
 
 /-- On a preconnected domain with totally disconnected period subgroup, a deck transformation of
-`(↑) : 𝕜 → AddCircle p` is right translation by `φ 0`. -/
+{lean}`(↑) : 𝕜 → AddCircle p` is right translation by $`\varphi 0`. -/
 theorem _root_.deck.addCircleCoe_eq_add_apply_zero [PreconnectedSpace 𝕜]
     [TotallyDisconnectedSpace (zmultiples p)] (φ : deck ((↑) : 𝕜 → AddCircle p)) (e : 𝕜) :
     φ.val e = e + φ.val 0 := by
@@ -123,8 +133,8 @@ theorem _root_.deck.addCircleCoe_eq_add_apply_zero [PreconnectedSpace 𝕜]
   rw [h, add_comm]
 
 /-- Right translation by elements of the period subgroup, as a monoid homomorphism from the
-multiplicatively written `zmultiples p` to the deck transformation group of
-`(↑) : 𝕜 → AddCircle p`. This bundles `addRightZMultiples`. -/
+multiplicatively written {lean}`zmultiples p` to the deck transformation group of
+{lean}`(↑) : 𝕜 → AddCircle p`. This bundles {name}`addRightZMultiples`. -/
 @[expose] def addRightZMultiplesHom :
     Multiplicative (zmultiples p) →* deck ((↑) : 𝕜 → AddCircle p) where
   toFun a := addRightZMultiples a.toAdd
@@ -135,7 +145,7 @@ theorem addRightZMultiplesHom_apply (a : Multiplicative (zmultiples p)) :
     addRightZMultiplesHom a = addRightZMultiples a.toAdd :=
   rfl
 
-/-- The deck transformation group of `(↑) : 𝕜 → AddCircle p` on a preconnected domain with
+/-- The deck transformation group of {lean}`(↑) : 𝕜 → AddCircle p` on a preconnected domain with
 totally disconnected period subgroup is the group of translations by the period subgroup. -/
 @[expose] noncomputable def addCircleMulEquiv [PreconnectedSpace 𝕜]
     [TotallyDisconnectedSpace (zmultiples p)] :
@@ -167,9 +177,9 @@ theorem _root_.deck.addCircleMulEquiv_symm_apply_coe [PreconnectedSpace 𝕜]
     _ = φ.val 0 := by rw [MulEquiv.apply_symm_apply]
 
 /-- For a non-torsion period, the deck transformation group of the quotient map
-`(↑) : 𝕜 → AddCircle p` on a preconnected domain with totally disconnected period subgroup is
-infinite cyclic: `Multiplicative ℤ`. In the standard real covering case this is the deck group
-of the universal cover `ℝ → S¹`. -/
+{lean}`(↑) : 𝕜 → AddCircle p` on a preconnected domain with totally disconnected period subgroup is
+infinite cyclic: {lean}`Multiplicative ℤ`. In the standard real covering case this is the deck group
+of the universal cover $`\mathbb{R} \to S^1`. -/
 noncomputable def addCircleMulEquivInt [PreconnectedSpace 𝕜]
     [TotallyDisconnectedSpace (zmultiples p)] (hp : ¬ IsOfFinAddOrder p) :
     Multiplicative ℤ ≃* deck ((↑) : 𝕜 → AddCircle p) :=

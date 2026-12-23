@@ -7,26 +7,30 @@ module
 
 public import TauCeti.AlgebraicTopology.UniversalCover.Covering
 public import TauCeti.Topology.Covering.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countability of universal covers and fundamental groups
 
 The universal cover of a second-countable, locally path-connected, semilocally simply connected
 space is second countable: it is a connected covering space, so
-`IsCoveringMap.secondCountableTopology` applies. Its discrete fibres are therefore countable.
+{name}`IsCoveringMap.secondCountableTopology` applies. Its discrete fibres are therefore countable.
 The basepoint-fibre equivalence then makes the fundamental group countable, without any
 connectedness assumption on the base.
 
 ## Main results
 
-* `TauCeti.UniversalCover.instSecondCountableTopology`: second countability of the universal cover.
-* `TauCeti.countable_fundamentalGroup`: countability of the fundamental group.
+* {forward}`TauCeti.UniversalCover.instSecondCountableTopology`: second countability of the
+  universal cover.
+* {forward}`TauCeti.countable_fundamentalGroup`: countability of the fundamental group.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Proposition 4.40.
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.3.
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.3.
 -/
 
 public section

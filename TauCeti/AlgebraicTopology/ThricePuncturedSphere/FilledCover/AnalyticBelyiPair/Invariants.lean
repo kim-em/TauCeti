@@ -7,15 +7,24 @@ module
 
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.AnalyticBelyiPair.Basic
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.TopBranchedCover.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant comparisons for analytic Belyi pairs
 
-Shows that `AnalyticBelyiPair.isoClassEquivConnectedIsoClass` matches
-`isoClassRamificationPartitions` with `cycleData` (`cycleData_isoClassEquivConnectedIsoClass`),
-`isoClassNatCardAut` with `automorphismOrder`
-(`automorphismOrder_isoClassEquivConnectedIsoClass`), and `IsoClassIsRegular` with `IsRegular`
-(`isRegular_isoClassEquivConnectedIsoClass`), feeding the dessin comparisons.
+Shows that
+{name (full := TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass)}`AnalyticBelyiPair.isoClassEquivConnectedIsoClass`
+matches {forward_lean (ns := TauCeti.AnalyticBelyiPair)}`isoClassRamificationPartitions` with
+{name (full := TauCeti.ConnectedIsoClass.cycleData)}`cycleData`
+({forward (full := TauCeti.AnalyticBelyiPair.cycleData_isoClassEquivConnectedIsoClass)}`cycleData_isoClassEquivConnectedIsoClass`),
+{forward_lean (ns := TauCeti.AnalyticBelyiPair)}`isoClassNatCardAut` with
+{name (full := TauCeti.ConnectedIsoClass.automorphismOrder)}`automorphismOrder`
+({forward (full := TauCeti.AnalyticBelyiPair.automorphismOrder_isoClassEquivConnectedIsoClass)}`automorphismOrder_isoClassEquivConnectedIsoClass`),
+and {forward_lean (ns := TauCeti.AnalyticBelyiPair)}`IsoClassIsRegular` with {name}`IsRegular`
+({forward (full := TauCeti.AnalyticBelyiPair.isRegular_isoClassEquivConnectedIsoClass)}`isRegular_isoClassEquivConnectedIsoClass`),
+feeding the dessin comparisons.
 
 ## References
 
@@ -29,17 +38,18 @@ namespace TauCeti.AnalyticBelyiPair
 
 variable {n : ℕ} (P : Quotient (isoSetoid.{0} n))
 
-/-- `isoClassEquivConnectedIsoClass` matches `isoClassRamificationPartitions` with `cycleData`. -/
+/-- {name}`isoClassEquivConnectedIsoClass` matches {name}`isoClassRamificationPartitions` with
+{name (full := TauCeti.ConnectedIsoClass.cycleData)}`cycleData`. -/
 @[simp] theorem cycleData_isoClassEquivConnectedIsoClass :
     (isoClassEquivConnectedIsoClass n P).cycleData = isoClassRamificationPartitions n P := by
   simp [← equivConnectedIsoClass_toTopBranchedCoverIsoClass]
 
-/-- `isoClassEquivConnectedIsoClass` preserves the order of the automorphism group. -/
+/-- {name}`isoClassEquivConnectedIsoClass` preserves the order of the automorphism group. -/
 @[simp] theorem automorphismOrder_isoClassEquivConnectedIsoClass :
     (isoClassEquivConnectedIsoClass n P).automorphismOrder = isoClassNatCardAut n P := by
   simp [← equivConnectedIsoClass_toTopBranchedCoverIsoClass]
 
-/-- `isoClassEquivConnectedIsoClass` preserves regularity. -/
+/-- {name}`isoClassEquivConnectedIsoClass` preserves regularity. -/
 @[simp] theorem isRegular_isoClassEquivConnectedIsoClass :
     (isoClassEquivConnectedIsoClass n P).IsRegular ↔ IsoClassIsRegular n P := by
   simp [← equivConnectedIsoClass_toTopBranchedCoverIsoClass]

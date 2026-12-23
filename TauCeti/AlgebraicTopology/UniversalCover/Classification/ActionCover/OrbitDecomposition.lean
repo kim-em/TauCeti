@@ -8,16 +8,22 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ActionCover.Basic
 public import TauCeti.Topology.Covering.BalancedProduct.OrbitDecomposition
 
+set_option doc.verso true
+
 /-!
 # Associated covers decompose over label orbits
 
-For a discrete `π₁(X, x)`-set `A`, `BalancedProduct.orbitHomeomorph` gives the homeomorphism
+For a discrete $`\pi_1(X, x)`-set $`A`,
+{name (full := TauCeti.BalancedProduct.orbitHomeomorph)}`BalancedProduct.orbitHomeomorph` gives the
+homeomorphism
 
-`(Σ o : MulAction.orbitRel.Quotient (FundamentalGroup X x) A, ActionCover x o.orbit)
-  ≃ₜ ActionCover x A`.
+$`\left(\Sigma_{o \in A / \pi_1(X, x)} \operatorname{ActionCover}(x, o)\right) \simeq_{t} \operatorname{ActionCover}(x, A)`,
+a homeomorphism from the sigma type over the orbits $`o` of {name}`FundamentalGroup` acting on $`A`
+(the quotient {name}`MulAction.orbitRel.Quotient`) of the action covers of each orbit, to the action
+cover of $`A`.
 
-This file identifies its projection to `X`: on each summand it is the associated-cover
-projection for that orbit. Thus the disjoint-union comparison is over `X`. Each label orbit
+This file identifies its projection to $`X`: on each summand it is the associated-cover
+projection for that orbit. Thus the disjoint-union comparison is over $`X`. Each label orbit
 is nonempty and transitive, without requiring the whole action to be transitive. Empty label
 sets give empty disjoint unions.
 -/

@@ -8,56 +8,62 @@ module
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.Restriction
 import TauCeti.AlgebraicTopology.LocalCoefficient.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local homology system with local coefficients
 
-Let `M` be a Hausdorff space modelled on a finite-dimensional real normed space `E`, that is, a
-topological manifold without boundary, and let `L` be a local coefficient system of modules on
-`M`, which need not be constant. This file assembles the local homology groups
-`Hₖ(M, M ∖ {x}; L)` into a functor out of the fundamental groupoid of `M`,
-`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem L E k`. In the top degree `k = dim E`
-this is the local top-homology system `T_L` of `L`, with fibres `Hₘ(M, M ∖ {x}; L)`, whose sections
-are the local data of fundamental classes with coefficients in `L`.
+Let $`M` be a Hausdorff space modelled on a finite-dimensional real normed space $`E`, that is, a
+topological manifold without boundary, and let $`L` be a local coefficient system of modules on
+$`M`, which need not be constant. This file assembles the local homology groups
+$`H_k(M, M \setminus \{x\}; L)` into a functor out of the fundamental groupoid of $`M`,
+{forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem` applied to $`L`, $`E` and $`k`.
+In the top degree $`k = \dim E` this is the local top-homology system $`T_L` of $`L`, with fibres
+$`H_m(M, M \setminus \{x\}; L)`, whose sections are the local data of fundamental classes with
+coefficients in $`L`.
 
-As for constant coefficients (`TauCeti.localHomologySystem`), the transport is determined by
-compact convex sets of charts. Let `φ : M → E` be an open partial homeomorphism and let
-`K ⊆ φ.target` be compact. For every `x` with `φ x ∈ K` such that `K` is star-convex about
-`φ x`, the restriction `Hₖ(M, M ∖ φ.symm '' K; L) ⟶ Hₖ(M, M ∖ {x}; L)` is an isomorphism
-(`TauCeti.LocalCoefficientSystem.isIso_twistedHomologyComplRestriction_symm_image`). If `K` is
-convex, the transport along a path inside `φ.symm '' K` is the unique map compatible with these
-restrictions at its two endpoints
-(`twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport`),
+As for constant coefficients ({name}`TauCeti.localHomologySystem`), the transport is determined by
+compact convex sets of charts. Let $`\varphi : M \to E` be an open partial homeomorphism and let
+$`K \subseteq \operatorname{target}(\varphi)` be compact. For every $`x` with $`\varphi x \in K`
+such that $`K` is star-convex about $`\varphi x`, the restriction
+$`H_k(M, M \setminus \varphi^{-1}(K); L) \to H_k(M, M \setminus \{x\}; L)` is an isomorphism
+({forward}`TauCeti.LocalCoefficientSystem.isIso_twistedHomologyComplRestriction_symm_image`). If
+$`K` is convex, the transport along a path inside $`\varphi^{-1}(K)` is the unique map compatible
+with these restrictions at its two endpoints
+({forward (full := TauCeti.LocalCoefficientSystem.twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport)}`twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport`),
 and this property together with compatibility with composition characterizes the transport
-(`TauCeti.LocalCoefficientSystem.eq_twistedLocalHomologyTransport`). In particular it does not
-depend on the chosen charts and sets.
+({forward}`TauCeti.LocalCoefficientSystem.eq_twistedLocalHomologyTransport`). In particular it does
+not depend on the chosen charts and sets.
 
-For a constant system with fibre `N`, the identification of twisted homology with constant
-coefficients and ordinary singular homology carries the twisted transport to the transport of
-local homology with coefficients in `N`
-(`twistedLocalHomologyTransport_comp_twistedHomologyConstantIso_hom`), so it is a natural
-isomorphism from this system to the local homology system with coefficients in `N`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystemConstantIso`).
+For a constant system with fibre $`N`, the identification of twisted homology with constant
+coefficients and ordinary singular homology carries the twisted transport to the transport of local
+homology with coefficients in $`N`
+({forward (full := TauCeti.LocalCoefficientSystem.twistedLocalHomologyTransport_comp_twistedHomologyConstantIso_hom)}`twistedLocalHomologyTransport_comp_twistedHomologyConstantIso_hom`),
+so it is a natural isomorphism from this system to the local homology system with coefficients in
+$`N` ({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystemConstantIso`).
 
 ## The proofs
 
-A thickening `V` of `K` in `φ.target` is still star-convex about `φ x`
-(`StarConvex.thickening`), so straight lines to `φ x` contract the part `U` of the source of `φ`
-lying over `V` onto `x`
-(`OpenPartialHomeomorph.starConvexHomotopy`), and the restriction of `L` to `U` is the constant
-system with fibre `L_x` (`TauCeti.LocalCoefficientSystem.pullbackIsoConstantOfHomotopy`); this
-is `TauCeti.LocalCoefficientSystem.exists_iso_constant_of_isCompact`.
-Relative homology modulo the complement of a set only sees the coefficients near its closure
-(`TopPair.twistedHomologyComplIsoOfRestrictIso`), and these identifications commute with
-restriction, so the restriction for `L` is the restriction for the constant system `L_x`. That is
-ordinary restriction of local homology with coefficients in `L_x`, which is an isomorphism
-(`TauCeti.isIso_localHomologyRestriction_symm_image`). The functor is then the transport
-`TauCeti.chartTransport` of the presheaf of local homology groups.
+A thickening $`V` of $`K` in $`\operatorname{target}(\varphi)` is still star-convex about
+$`\varphi x` ({name (scope := "TauCeti.Analysis.Convex.Parallel")}`StarConvex.thickening`), so
+straight lines to $`\varphi x` contract the part $`U` of the source of $`\varphi` lying over $`V`
+onto $`x` ({name}`OpenPartialHomeomorph.starConvexHomotopy`), and the restriction of $`L` to $`U` is
+the constant system with fibre $`L_x`
+({name}`TauCeti.LocalCoefficientSystem.pullbackIsoConstantOfHomotopy`); this is
+{name}`TauCeti.LocalCoefficientSystem.exists_iso_constant_of_isCompact`. Relative homology modulo
+the complement of a set only sees the coefficients near its closure
+({name}`TopPair.twistedHomologyComplIsoOfRestrictIso`), and these identifications commute with
+restriction, so the restriction for $`L` is the restriction for the constant system $`L_x`. That is
+ordinary restriction of local homology with coefficients in $`L_x`, which is an isomorphism
+({name}`TauCeti.isIso_localHomologyRestriction_symm_image`). The functor is then the transport
+{name}`TauCeti.chartTransport` of the presheaf of local homology groups.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the local homology groups `Hₙ(M | x)` and the
-  comparison through `Hₙ(M | B)` for balls `B` in charts, and Section 3.H (local coefficients).
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the local homology groups $`H_n(M | x)` and the
+  comparison through $`H_n(M | B)` for balls $`B` in charts, and Section 3.H (local coefficients).
 -/
 
 public section
@@ -77,9 +83,11 @@ section Chart
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Twisted local homology is constant along a compact star-convex set in a chart.** If
-`K ⊆ φ.target` is compact and star-convex about `φ x`, then for every local coefficient system
-`L` the restriction `Hₖ(M, M ∖ φ.symm '' K; L) ⟶ Hₖ(M, M ∖ {x}; L)` is an isomorphism. -/
+/-- *Twisted local homology is constant along a compact star-convex set in a chart.* If
+{lean}`K ⊆ φ.target` is compact and star-convex about {lean}`φ x`, then for every local coefficient
+system {lean}`L` the restriction
+$`H_k(M, M \setminus \varphi^{-1}(K); L) \to H_k(M, M \setminus \{x\}; L)` is an isomorphism.
+-/
 theorem isIso_twistedHomologyComplRestriction_symm_image (φ : OpenPartialHomeomorph M E)
     {K : Set E} {x : M} (hK : StarConvex ℝ (φ x) K) (hKc : IsCompact K) (hKφ : K ⊆ φ.target)
     (hx : x ∈ φ.source) (hxK : φ x ∈ K) (k : ℕ) :
@@ -105,8 +113,8 @@ theorem isIso_twistedHomologyComplRestriction_symm_image (φ : OpenPartialHomeom
   exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _
     (IsIso.comp_isIso' (Iso.isIso_hom _) (Iso.isIso_hom _)) hcomp
 
-/-- **Twisted local homology is constant along compact convex sets of charts**, in the sense of
-`TauCeti.IsChartConstant`. -/
+/-- *Twisted local homology is constant along compact convex sets of charts*, in the sense of
+{name}`TauCeti.IsChartConstant`. -/
 theorem isChartConstant_twistedLocalHomologyFunctor (k : ℕ) :
     IsChartConstant E (L.twistedLocalHomologyFunctor k) :=
   fun φ _ hK hKc hKφ _ hx hxK ↦
@@ -115,12 +123,13 @@ theorem isChartConstant_twistedLocalHomologyFunctor (k : ℕ) :
 variable [FiniteDimensional ℝ E] [ChartedSpace E M]
 
 variable (E) in
-/-- The transport `Hₖ(M, M ∖ {x}; L) ⟶ Hₖ(M, M ∖ {y}; L)` of local homology with coefficients in
-`L` along a path class from `x` to `y`, for a Hausdorff space `M` modelled on a finite-dimensional
-real normed space `E`: the transport `TauCeti.chartTransportMap` of the presheaf
-`TauCeti.LocalCoefficientSystem.twistedLocalHomologyFunctor`. Along a path inside a compact convex
-set of a chart it is described by
-`twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport`. -/
+/-- The transport $`H_k(M, M \setminus \{x\}; L) \to H_k(M, M \setminus \{y\}; L)` of local homology
+with coefficients in {lean}`L` along a path class from {lean}`x` to {lean}`y`, for a Hausdorff space
+{lean}`M` modelled on a finite-dimensional real normed space {lean}`E`: the transport
+{name}`TauCeti.chartTransportMap` of the presheaf
+{name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyFunctor`. Along a path inside a compact
+convex set of a chart it is described by
+{forward}`twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport`. -/
 def twistedLocalHomologyTransport (k : ℕ) {x y : FundamentalGroupoid (TopCat.of M)} (f : x ⟶ y) :
     L.twistedLocalHomology {x.as} k ⟶ L.twistedLocalHomology {y.as} k :=
   chartTransportMap (M := TopCat.of M) E (L.twistedLocalHomologyFunctor k)
@@ -141,11 +150,12 @@ theorem twistedLocalHomologyTransport_comp (k : ℕ) {x y z : FundamentalGroupoi
   chartTransportMap_comp (L.isChartConstant_twistedLocalHomologyFunctor k) f g
 
 variable (E) in
-/-- **The local homology system with local coefficients.** For a Hausdorff space `M` modelled on a
-finite-dimensional real normed space `E` and a local coefficient system `L` on `M`, the local
-homology groups `Hₖ(M, M ∖ {x}; L)` form a functor out of the fundamental groupoid of `M`, with the
-transport maps `TauCeti.LocalCoefficientSystem.twistedLocalHomologyTransport`. For `k = dim E` it
-is the local top-homology system of `L`. -/
+/-- *The local homology system with local coefficients.* For a Hausdorff space {lean}`M` modelled on
+a finite-dimensional real normed space {lean}`E` and a local coefficient system {lean}`L` on
+{lean}`M`, the local homology groups $`H_k(M, M \setminus \{x\}; L)` form a functor out of the
+fundamental groupoid of {lean}`M`, with the transport maps
+{name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyTransport`. For $`k = \dim E` it is the
+local top-homology system of {lean}`L`. -/
 @[expose, simps]
 def twistedLocalHomologySystem (k : ℕ) : FundamentalGroupoid (TopCat.of M) ⥤ ModuleCat.{u} R where
   obj x := L.twistedLocalHomology {x.as} k
@@ -153,11 +163,13 @@ def twistedLocalHomologySystem (k : ℕ) : FundamentalGroupoid (TopCat.of M) ⥤
   map_id := L.twistedLocalHomologyTransport_id E k
   map_comp := L.twistedLocalHomologyTransport_comp E k
 
-/-- **Transport of twisted local homology along a path in a chart.** Let `K ⊆ φ.target` be compact
-and convex, and let `γ` be a path from `x` to `y` inside `φ.symm '' K`. Then the transport along
-`γ` is compatible with the restrictions `Hₖ(M, M ∖ φ.symm '' K; L) ⟶ Hₖ(M, M ∖ {x}; L)` and
-`Hₖ(M, M ∖ φ.symm '' K; L) ⟶ Hₖ(M, M ∖ {y}; L)`. Since the first of these is an isomorphism
-(`TauCeti.LocalCoefficientSystem.isIso_twistedHomologyComplRestriction_symm_image`), this
+/-- *Transport of twisted local homology along a path in a chart.* Let {lean}`K ⊆ φ.target` be
+compact and convex, and let {lean}`γ` be a path from {lean}`x` to {lean}`y` inside
+{lean}`φ.symm '' K`. Then the transport along {lean}`γ` is compatible with the restrictions
+$`H_k(M, M \setminus \varphi^{-1}(K); L) \to H_k(M, M \setminus \{x\}; L)` and
+$`H_k(M, M \setminus \varphi^{-1}(K); L) \to H_k(M, M \setminus \{y\}; L)`. Since the first of these
+is an isomorphism
+({name}`TauCeti.LocalCoefficientSystem.isIso_twistedHomologyComplRestriction_symm_image`), this
 determines the transport. -/
 @[reassoc, elementwise]
 theorem twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport
@@ -171,11 +183,12 @@ theorem twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport
   map_comp_chartTransportMap (M := TopCat.of M)
     (L.isChartConstant_twistedLocalHomologyFunctor k) φ hK hKc hKφ γ hγ
 
-/-- **Uniqueness of the transport.** A family of maps `Hₖ(M, M ∖ {x}; L) ⟶ Hₖ(M, M ∖ {y}; L)`
-indexed by path classes from `x` to `y`, compatible with composition and satisfying the conclusion
-of `twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport` along paths inside
+/-- *Uniqueness of the transport.* A family of maps
+$`H_k(M, M \setminus \{x\}; L) \to H_k(M, M \setminus \{y\}; L)` indexed by path classes from
+{lean}`x` to {lean}`y`, compatible with composition and satisfying the conclusion of
+{name}`twistedHomologyComplRestriction_comp_twistedLocalHomologyTransport` along paths inside
 compact convex sets of charts, is the transport
-`TauCeti.LocalCoefficientSystem.twistedLocalHomologyTransport`. -/
+{name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyTransport`. -/
 theorem eq_twistedLocalHomologyTransport (k : ℕ)
     (t : ∀ {x y : FundamentalGroupoid (TopCat.of M)}, (x ⟶ y) →
       (L.twistedLocalHomology {x.as} k ⟶ L.twistedLocalHomology {y.as} k))
@@ -192,9 +205,9 @@ theorem eq_twistedLocalHomologyTransport (k : ℕ)
   eq_chartTransportMap (M := TopCat.of M) (L.isChartConstant_twistedLocalHomologyFunctor k) t ht
     hchart f
 
-/-- **Restrictions of a global class are parallel.** The restrictions
-`Hₖ(M, M ∖ M; L) ⟶ Hₖ(M, M ∖ {x}; L)` to the points of `M` are compatible with the transport of
-twisted local homology along every path class, in every degree. -/
+/-- *Restrictions of a global class are parallel.* The restrictions
+$`H_k(M, M \setminus M; L) \to H_k(M, M \setminus \{x\}; L)` to the points of {lean}`M` are
+compatible with the transport of twisted local homology along every path class, in every degree. -/
 @[reassoc (attr := simp)]
 theorem twistedHomologyComplRestriction_univ_comp_twistedLocalHomologyTransport (k : ℕ)
     {x y : FundamentalGroupoid (TopCat.of M)} (f : x ⟶ y) :
@@ -204,8 +217,8 @@ theorem twistedHomologyComplRestriction_univ_comp_twistedLocalHomologyTransport 
   map_univ_comp_chartTransportMap (M := TopCat.of M)
     (L.isChartConstant_twistedLocalHomologyFunctor k) f
 
-/-- The identification of twisted local homology with constant coefficients `N` and ordinary local
-homology with coefficients in `N`, stated with the local homology types. -/
+/-- The identification of twisted local homology with constant coefficients {lean}`N` and ordinary
+local homology with coefficients in {lean}`N`, stated with the local homology types. -/
 private def twistedLocalHomologyConstantIso (N : ModuleCat.{u} R) (S : Set M) (k : ℕ) :
     ((constantFunctor (TopCat.of M)).obj N).twistedLocalHomology S k ≅ localHomology N S k :=
   (TopPair.ofSubset (Sᶜ : Set (TopCat.of M))).twistedHomologyConstantIso N k
@@ -220,11 +233,11 @@ private lemma twistedHomologyComplRestriction_comp_twistedLocalHomologyConstantI
   exact twistedHomologyComplRestriction_comp_twistedHomologyConstantIso_hom
     (X := TopCat.of M) N h k
 
-/-- **For constant coefficients, the twisted transport is the transport of local homology.** For
-the constant system with fibre `N`, the identifications of twisted and ordinary local homology
-(`TopPair.twistedHomologyConstantIso`) carry the transport of twisted local homology along a path
-class to the transport `TauCeti.localHomologyTransport` of local homology with coefficients in
-`N`. -/
+/-- *For constant coefficients, the twisted transport is the transport of local homology.* For the
+constant system with fibre {lean}`N`, the identifications of twisted and ordinary local homology
+({name}`TopPair.twistedHomologyConstantIso`) carry the transport of twisted local homology along a
+path class to the transport {name}`TauCeti.localHomologyTransport` of local homology with
+coefficients in {lean}`N`. -/
 @[reassoc]
 theorem twistedLocalHomologyTransport_comp_twistedHomologyConstantIso_hom (N : ModuleCat.{u} R)
     (k : ℕ) {x y : FundamentalGroupoid (TopCat.of M)} (f : x ⟶ y) :
@@ -257,11 +270,12 @@ theorem twistedLocalHomologyTransport_comp_twistedHomologyConstantIso_hom (N : M
   exact (Iso.hom_inv_id_assoc _ _).symm
 
 variable (E) in
-/-- **For constant coefficients, the twisted local homology system is the local homology
-system.** For the constant system with fibre `N`, the identifications
-`Hₖ(M, M ∖ {x}; N) ≅ Hₖ(M, M ∖ {x}; N)` of twisted and ordinary local homology
-(`TopPair.twistedHomologyConstantIso`) form a natural isomorphism from
-`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem` to `TauCeti.localHomologySystem`. -/
+/-- *For constant coefficients, the twisted local homology system is the local homology system.* For
+the constant system with fibre {lean}`N`, the identifications
+$`H_k(M, M \setminus \{x\}; N) \cong H_k(M, M \setminus \{x\}; N)` of twisted and ordinary local
+homology ({name}`TopPair.twistedHomologyConstantIso`) form a natural isomorphism from
+{name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem` to
+{name}`TauCeti.localHomologySystem`. -/
 def twistedLocalHomologySystemConstantIso (N : ModuleCat.{u} R) (k : ℕ) :
     ((constantFunctor (TopCat.of M)).obj N).twistedLocalHomologySystem E k ≅
       localHomologySystem N M E k :=

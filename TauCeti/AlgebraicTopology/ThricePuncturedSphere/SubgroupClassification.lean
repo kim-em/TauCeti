@@ -8,37 +8,42 @@ module
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.Classification
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.ConjugacyClass
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Pointed.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked permutation triples and finite-index subgroups
 
 A connected permutation triple with a marked sheet determines the subgroup of loops whose
 monodromy fixes that sheet. Relabeling the triple and its marked sheet together does not change
-the subgroup. Conversely, for nonzero `n`, every subgroup of index `n` is obtained this way,
+the subgroup. Conversely, for nonzero $`n`, every subgroup of index $`n` is obtained this way,
 and the marked isomorphism class is unique.
 
-`MarkedIsoClass.subgroupEquiv` is this classification for nonzero `n`. The nonzero hypothesis
-is necessary: the natural-number index of an infinite-index subgroup is zero, whereas there
-are no connected triples on zero sheets. The subgroup map itself is defined for every degree.
+{forward (full := TauCeti.MarkedIsoClass.subgroupEquiv)}`MarkedIsoClass.subgroupEquiv` is this
+classification for nonzero $`n`. The nonzero hypothesis is necessary: the natural-number index of an
+infinite-index subgroup is zero, whereas there are no connected triples on zero sheets. The subgroup
+map itself is defined for every degree.
 
-The classification is the index-`n` slice of the classification of pointed connected covers by
-their recovered subgroups (`TauCeti.ConnectedPointedCoverClass.subgroupEquiv`), composed with the
-inverse of the bijection of pointed covers with marked triples
-(`TauCeti.ConnectedPointedCoverClass.markedClassEquiv`). What makes the two agree is
-`TauCeti.ConnectedPointedCoverClass.subgroup_markedClass`: the subgroup of loops fixing the marked
-sheet is the subgroup recovered by the pointed cover.
+The classification is the index-$`n` slice of the classification of pointed connected covers by
+their recovered subgroups ({name}`TauCeti.ConnectedPointedCoverClass.subgroupEquiv`), composed with
+the inverse of the bijection of pointed covers with marked triples
+({name}`TauCeti.ConnectedPointedCoverClass.markedClassEquiv`). What makes the two agree is
+{forward}`TauCeti.ConnectedPointedCoverClass.subgroup_markedClass`: the subgroup of loops fixing the
+marked sheet is the subgroup recovered by the pointed cover.
 
 Forgetting the marked sheet is passing to the conjugacy class of the subgroup
-(`TauCeti.MarkedIsoClass.forget_eq_forget_iff`). So for nonzero `n` the isomorphism classes of
-connected triples are the conjugacy classes of index-`n` subgroups
-(`TauCeti.ConnectedIsoClass.subgroupConjClassEquiv`): this is the classification of connected
-covers by conjugacy classes of subgroups (`TauCeti.ConnectedCoverClass.subgroupConjClassEquiv`),
-read through the bijection of connected covers with isomorphism classes of triples
-(`TauCeti.ConnectedCoverClass.isoClassEquiv`).
+({forward}`TauCeti.MarkedIsoClass.forget_eq_forget_iff`). So for nonzero $`n` the isomorphism
+classes of connected triples are the conjugacy classes of index-$`n` subgroups
+({forward}`TauCeti.ConnectedIsoClass.subgroupConjClassEquiv`): this is the classification of
+connected covers by conjugacy classes of subgroups
+({name}`TauCeti.ConnectedCoverClass.subgroupConjClassEquiv`), read through the bijection of
+connected covers with isomorphism classes of triples
+({name}`TauCeti.ConnectedCoverClass.isoClassEquiv`).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 1.38.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 1.38.
 -/
 
 public section
@@ -127,7 +132,7 @@ theorem index_subgroup (c : MarkedIsoClass n) : c.subgroup.index = n := by
 
 end MarkedIsoClass
 
-/-- **A pointed class and its marked class recover the same subgroup**: the subgroup of loops
+/-- *A pointed class and its marked class recover the same subgroup*: the subgroup of loops
 fixing the marked sheet is the subgroup recovered by the corresponding pointed cover. -/
 theorem ConnectedPointedCoverClass.subgroup_markedClass
     (C : ConnectedPointedCoverClass (X := TopCat.of ThricePuncturedSphere) basePt n) :
@@ -144,11 +149,11 @@ theorem ConnectedPointedCoverClass.subgroup_markedClass
 
 namespace MarkedIsoClass
 
-/-- **Marked connected triples of nonzero degree `n` classify the index-`n` subgroups of the
-fundamental group of the thrice-punctured sphere**: this is the index-`n` slice of the
-classification of pointed covers (`TauCeti.ConnectedPointedCoverClass.subgroupEquiv`), read
+/-- *Marked connected triples of nonzero degree {lean}`n` classify the index-{lean}`n` subgroups of
+the fundamental group of the thrice-punctured sphere*: this is the index-{lean}`n` slice of the
+classification of pointed covers ({name}`TauCeti.ConnectedPointedCoverClass.subgroupEquiv`), read
 through the bijection of pointed covers with marked triples
-(`TauCeti.ConnectedPointedCoverClass.markedClassEquiv`). -/
+({name}`TauCeti.ConnectedPointedCoverClass.markedClassEquiv`). -/
 noncomputable def subgroupEquiv [NeZero n] :
     MarkedIsoClass n ≃
       {H : Subgroup (FundamentalGroup ThricePuncturedSphere basePt) // H.index = n} :=
@@ -162,7 +167,7 @@ theorem coe_subgroupEquiv_apply [NeZero n] (c : MarkedIsoClass n) :
     ← ConnectedPointedCoverClass.subgroup_markedClass,
     ConnectedPointedCoverClass.markedClass_markedClassEquiv_symm]
 
-/-- The marked class assigned to an index-`n` subgroup recovers that subgroup. -/
+/-- The marked class assigned to an index-{lean}`n` subgroup recovers that subgroup. -/
 @[simp]
 theorem subgroup_subgroupEquiv_symm [NeZero n]
     (H : {H : Subgroup (FundamentalGroup ThricePuncturedSphere basePt) // H.index = n}) :
@@ -175,12 +180,12 @@ end MarkedIsoClass
 
 namespace ConnectedIsoClass
 
-/-- **Isomorphism classes of connected triples of nonzero degree `n` classify the conjugacy classes
-of index-`n` subgroups of the fundamental group of the thrice-punctured sphere**: this is the
-classification of connected covers by conjugacy classes of subgroups
-(`TauCeti.ConnectedCoverClass.subgroupConjClassEquiv`), read through the bijection of connected
-covers with isomorphism classes of connected triples
-(`TauCeti.ConnectedCoverClass.isoClassEquiv`). -/
+/-- *Isomorphism classes of connected triples of nonzero degree {lean}`n` classify the conjugacy
+classes of index-{lean}`n` subgroups of the fundamental group of the thrice-punctured sphere*: this
+is the classification of connected covers by conjugacy classes of subgroups
+({name}`TauCeti.ConnectedCoverClass.subgroupConjClassEquiv`), read through the bijection of
+connected covers with isomorphism classes of connected triples
+({name}`TauCeti.ConnectedCoverClass.isoClassEquiv`). -/
 noncomputable def subgroupConjClassEquiv [NeZero n] :
     ConnectedIsoClass n ≃
       MulAction.orbitRel.Quotient (ConjAct (FundamentalGroup ThricePuncturedSphere basePt))
@@ -206,7 +211,7 @@ end ConnectedIsoClass
 
 namespace MarkedIsoClass
 
-/-- **Forgetting the marked sheet is passing to the conjugacy class of the subgroup.** Two marked
+/-- *Forgetting the marked sheet is passing to the conjugacy class of the subgroup.* Two marked
 connected triples have isomorphic underlying triples exactly when their subgroups of loops fixing
 the marked sheet are conjugate. -/
 theorem forget_eq_forget_iff {c c' : MarkedIsoClass n} :

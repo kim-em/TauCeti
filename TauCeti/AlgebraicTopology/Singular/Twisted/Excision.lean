@@ -11,56 +11,66 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.Small.Relative
 public import TauCeti.Algebra.Homology.ModuleCat.QuasiIso
 import TauCeti.Algebra.Homology.ComplexShape.Basic
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excision for relative singular homology with local coefficients
 
-Let `f : P ⟶ P'` be a map of topological pairs which is an embedding on ambient spaces and whose
-subspace is the full preimage of the subspace of `P'`, and suppose that the ambient space of `P'`
-has an open cover each of whose members lies in the subspace of `P'` or in the image of `f`. Then
-for every local coefficient system `L` on the ambient space of `P'`, with arbitrary module fibres
-over an arbitrary ring, `f` induces a quasi-isomorphism from the relative twisted chains of `P`
-with coefficients in the pullback of `L` to those of `P'` with coefficients in `L`
-(`TopPair.quasiIso_twistedChainComplexMap_of_open_cover`), hence isomorphisms on relative twisted
-homology in every degree (`TopPair.isIso_twistedHomologyMap_of_open_cover`).
+Let $`f : P \longrightarrow P'` be a map of topological pairs which is an embedding on ambient
+spaces and whose subspace is the full preimage of the subspace of $`P'`, and suppose that the
+ambient space of $`P'` has an open cover each of whose members lies in the subspace of $`P'` or in
+the image of $`f`. Then for every local coefficient system $`L` on the ambient space of $`P'`, with
+arbitrary module fibres over an arbitrary ring, $`f` induces a quasi-isomorphism from the relative
+twisted chains of $`P` with coefficients in the pullback of $`L` to those of $`P'` with coefficients
+in $`L` ({forward}`TopPair.quasiIso_twistedChainComplexMap_of_open_cover`), hence isomorphisms on
+relative twisted homology in every degree
+({forward}`TopPair.isIso_twistedHomologyMap_of_open_cover`).
 
-As for constant coefficients (`TauCeti.AlgebraicTopology.Singular.Excision`), this specializes to
-the inclusion of pairs `(A, A ∩ B) ⟶ (X, B)` when the interiors of `A` and `B` cover `X`
-(`TopPair.isIso_twistedHomologyMap_excisionMap`), to excising a set whose closure lies in the
-interior of the subspace (`TopPair.isIso_twistedHomologyMap_excisionMap_compl`), and to computing
-homology modulo the complement of a set `K` in an open neighbourhood `U` of its closure
-(`TopPair.isIso_twistedHomologyMap_excisionMap_of_closure_subset`), in particular of a closed set
-(`TopPair.isIso_twistedHomologyMap_excisionMap_of_isClosed_subset`), each with a chain-level
-`quasiIso_twistedChainComplexMap_` counterpart. The last form is what
-compares relative groups `H_*(U, U ∖ K; L)` of an open subset with those of the ambient space, as
-needed for restriction of locally finite homology to open subsets and for compact pairs.
+As for constant coefficients ({module}`TauCeti.AlgebraicTopology.Singular.Excision`), this
+specializes to the inclusion of pairs $`(A, A \cap B) \longrightarrow (X, B)` when the interiors of
+$`A` and $`B` cover $`X` ({forward}`TopPair.isIso_twistedHomologyMap_excisionMap`), to excising a
+set whose closure lies in the interior of the subspace
+({forward}`TopPair.isIso_twistedHomologyMap_excisionMap_compl`), and to computing homology modulo
+the complement of a set $`K` in an open neighbourhood $`U` of its closure
+({forward}`TopPair.isIso_twistedHomologyMap_excisionMap_of_closure_subset`), in particular of a
+closed set ({forward}`TopPair.isIso_twistedHomologyMap_excisionMap_of_isClosed_subset`), each with a
+chain-level counterpart: {forward}`TopPair.quasiIso_twistedChainComplexMap_excisionMap`,
+{forward}`TopPair.quasiIso_twistedChainComplexMap_excisionMap_compl`,
+{forward}`TopPair.quasiIso_twistedChainComplexMap_excisionMap_of_closure_subset` and
+{forward}`TopPair.quasiIso_twistedChainComplexMap_excisionMap_of_isClosed_subset`. The last
+form is what compares relative groups $`H_*(U, U \setminus K; L)` of an open subset with those of
+the ambient space, as needed for restriction of locally finite homology to open subsets and for
+compact pairs.
 
-So relative homology modulo the complement of a set `K` only sees the coefficients near `K`: if
-the restrictions of `L` and `L'` to an open neighbourhood `U` of the closure of `K` are identified,
-then `Hₘ(X, X ∖ K; L) ≅ Hₘ(X, X ∖ K; L')` (`TopPair.twistedHomologyComplIsoOfRestrictIso`). When
-the identification is the restriction of one on all of `X`, this is the change of coefficients
-(`TopPair.twistedHomologyComplIsoOfRestrictIso_hom_of_iso`). It sends a composite of
+So relative homology modulo the complement of a set $`K` only sees the coefficients near $`K`: if
+the restrictions of $`L` and $`L'` to an open neighbourhood $`U` of the closure of $`K` are
+identified, then $`H_m(X, X \setminus K; L) \cong H_m(X, X \setminus K; L')`
+({forward}`TopPair.twistedHomologyComplIsoOfRestrictIso`). When the identification is the
+restriction of one on all of $`X`, this is the change of coefficients
+({forward}`TopPair.twistedHomologyComplIsoOfRestrictIso_hom_of_iso`). It sends a composite of
 identifications to the composite of the isomorphisms
-(`TopPair.twistedHomologyComplIsoOfRestrictIso_trans`), and it does not depend on the
-neighbourhood: for an open `U' ⊆ U` still containing the closure of `K`, an identification on `U'`
-which agrees with `e` on every fibre induces the same isomorphism
-(`TopPair.twistedHomologyComplIsoOfRestrictIso_eq_of_subset`).
+({forward}`TopPair.twistedHomologyComplIsoOfRestrictIso_trans`), and it does not depend on the
+neighbourhood: for an open $`U' \subseteq U` still containing the closure of $`K`, an identification
+on $`U'` which agrees with $`e` on every fibre induces the same isomorphism
+({forward}`TopPair.twistedHomologyComplIsoOfRestrictIso_eq_of_subset`).
 
 The proof uses two facts about the relative twisted chains of an arbitrary pair, from
-`TauCeti.AlgebraicTopology.Singular.Twisted.Small.Relative`. An ambient chain vanishes in relative
-chains exactly when it is supported in the subspace
-(`TopPair.twistedChainComplexπ_f_apply_eq_zero_iff`), and on a relative cycle, iterated
-barycentric subdivision changes the relative class of a representative by the boundary of the
-class of its subdivision prism (`TopPair.twistedChainComplexπ_f_sub_iterate_twistedSubdivision`).
+{module}`TauCeti.AlgebraicTopology.Singular.Twisted.Small.Relative`. An ambient chain vanishes in
+relative chains exactly when it is supported in the subspace
+({name}`TopPair.twistedChainComplexπ_f_apply_eq_zero_iff`), and on a relative cycle, iterated
+barycentric subdivision changes the relative class of a representative by the boundary of the class
+of its subdivision prism ({name}`TopPair.twistedChainComplexπ_f_sub_iterate_twistedSubdivision`).
 Subdividing a representative until it is subordinate to the cover splits it into the image of a
-chain of `P` and a chain in the subspace of `P'`; this gives surjectivity on homology, and the
+chain of $`P` and a chain in the subspace of $`P'`; this gives surjectivity on homology, and the
 same argument applied to a filling gives injectivity.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, Theorem 2.20 and Proposition 2.21, and
+* A. Hatcher, _Algebraic Topology_, Section 2.1, Theorem 2.20 and Proposition 2.21, and
   Section 3.H.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter VII.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter VII.
 -/
 
 public section
@@ -190,12 +200,12 @@ private lemma exists_d_eq_of_twistedChainComplexMap_f_eq_d {n : ℕ}
     HomologicalComplex.Hom.comm_apply, key, sub_add_cancel]
 
 include hf hsnd hU hcov hUf in
-/-- **Excision for relative singular homology with local coefficients.** Let `f : P ⟶ P'` be a
-map of topological pairs which is an embedding on ambient spaces and whose subspace is the full
-preimage of the subspace of `P'`. If the ambient space of `P'` has an open cover each of whose
-members lies in the subspace of `P'` or in the image of `f`, then `f` induces a
-quasi-isomorphism of relative twisted chain complexes, for every local coefficient system on the
-ambient space of `P'`. -/
+/-- *Excision for relative singular homology with local coefficients.* Let
+$`f : P \longrightarrow P'` be a map of topological pairs which is an embedding on ambient spaces
+and whose subspace is the full preimage of the subspace of {lean}`P'`. If the ambient space of
+{lean}`P'` has an open cover each of whose members lies in the subspace of {lean}`P'` or in the
+image of {lean}`f`, then {lean}`f` induces a quasi-isomorphism of relative twisted chain complexes,
+for every local coefficient system on the ambient space of {lean}`P'`. -/
 theorem quasiIso_twistedChainComplexMap_of_open_cover : QuasiIso (twistedChainComplexMap f L) := by
   rw [quasiIso_iff]
   intro n
@@ -206,9 +216,9 @@ theorem quasiIso_twistedChainComplexMap_of_open_cover : QuasiIso (twistedChainCo
       exists_d_eq_of_twistedChainComplexMap_f_eq_d f L hf hsnd U hU hcov hUf x hx b hb⟩
 
 include hf hsnd hU hcov hUf in
-/-- **Excision for relative singular homology with local coefficients**, on homology: under the
-hypotheses of `TopPair.quasiIso_twistedChainComplexMap_of_open_cover`, the map of pairs induces
-isomorphisms on relative twisted homology in every degree. -/
+/-- *Excision for relative singular homology with local coefficients*, on homology: under the
+hypotheses of {name}`TopPair.quasiIso_twistedChainComplexMap_of_open_cover`, the map of pairs
+induces isomorphisms on relative twisted homology in every degree. -/
 theorem isIso_twistedHomologyMap_of_open_cover (n : ℕ) : IsIso (twistedHomologyMap f L n) := by
   have := quasiIso_twistedChainComplexMap_of_open_cover f L hf hsnd U hU hcov hUf
   infer_instance
@@ -219,9 +229,9 @@ section Subsets
 
 variable {X : TopCat.{v}} (A B : Set X) (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- **Excision with local coefficients.** If the interiors of `A` and `B` cover `X`, the
-inclusion of pairs `(A, A ∩ B) ⟶ (X, B)` induces a quasi-isomorphism of relative twisted chain
-complexes. -/
+/-- *Excision with local coefficients.* If the interiors of {lean}`A` and {lean}`B` cover {lean}`X`,
+the inclusion of pairs $`(A, A \cap B) \longrightarrow (X, B)` induces a quasi-isomorphism of
+relative twisted chain complexes. -/
 theorem quasiIso_twistedChainComplexMap_excisionMap (h : interior A ∪ interior B = Set.univ) :
     QuasiIso (twistedChainComplexMap (excisionMap A B) L) := by
   exact quasiIso_twistedChainComplexMap_of_open_cover (excisionMap A B) L
@@ -230,32 +240,36 @@ theorem quasiIso_twistedChainComplexMap_excisionMap (h : interior A ∪ interior
     (fun b ↦ by cases b <;> exact isOpen_interior) (Set.union_eq_iUnion.symm.trans h)
     (interior_subset_range_or_subset_range_fst_excisionMap A B)
 
-/-- **Excision with local coefficients.** If the interiors of `A` and `B` cover `X`, the
-inclusion of pairs `(A, A ∩ B) ⟶ (X, B)` induces isomorphisms on relative twisted homology. -/
+/-- *Excision with local coefficients.* If the interiors of {lean}`A` and {lean}`B` cover {lean}`X`,
+the inclusion of pairs $`(A, A \cap B) \longrightarrow (X, B)` induces isomorphisms on relative
+twisted homology. -/
 theorem isIso_twistedHomologyMap_excisionMap (h : interior A ∪ interior B = Set.univ) (n : ℕ) :
     IsIso (twistedHomologyMap (excisionMap A B) L n) := by
   have := quasiIso_twistedChainComplexMap_excisionMap A B L h
   infer_instance
 
-/-- **Excision with local coefficients of a set with closure in the interior of the subspace.**
-If `closure Z ⊆ interior B`, the inclusion of pairs `(X ∖ Z, B ∖ Z) ⟶ (X, B)` induces a
-quasi-isomorphism of relative twisted chain complexes. -/
+/-- *Excision with local coefficients of a set with closure in the interior of the subspace.* If
+{lean}`closure Z ⊆ interior B`, the inclusion of pairs
+$`(X \setminus Z, B \setminus Z) \longrightarrow (X, B)` induces a quasi-isomorphism of relative
+twisted chain complexes. -/
 theorem quasiIso_twistedChainComplexMap_excisionMap_compl (Z : Set X)
     (h : closure Z ⊆ interior B) : QuasiIso (twistedChainComplexMap (excisionMap Zᶜ B) L) := by
   exact quasiIso_twistedChainComplexMap_excisionMap Zᶜ B L
     (TauCeti.interior_compl_union_interior_eq_univ_iff.2 h)
 
-/-- **Excision with local coefficients of a set with closure in the interior of the subspace.**
-If `closure Z ⊆ interior B`, the inclusion of pairs `(X ∖ Z, B ∖ Z) ⟶ (X, B)` induces isomorphisms
-on relative twisted homology. -/
+/-- *Excision with local coefficients of a set with closure in the interior of the subspace.* If
+{lean}`closure Z ⊆ interior B`, the inclusion of pairs
+$`(X \setminus Z, B \setminus Z) \longrightarrow (X, B)` induces isomorphisms on relative twisted
+homology. -/
 theorem isIso_twistedHomologyMap_excisionMap_compl (Z : Set X) (h : closure Z ⊆ interior B)
     (n : ℕ) : IsIso (twistedHomologyMap (excisionMap Zᶜ B) L n) := by
   have := quasiIso_twistedChainComplexMap_excisionMap_compl B L Z h
   infer_instance
 
-/-- **Excision with local coefficients onto a neighbourhood of the closure.** If `U` is open and
-contains the closure of `K`, the inclusion of pairs `(U, U ∖ K) ⟶ (X, X ∖ K)` induces a
-quasi-isomorphism of relative twisted chain complexes. -/
+/-- *Excision with local coefficients onto a neighbourhood of the closure.* If {lean}`U` is open and
+contains the closure of {lean}`K`, the inclusion of pairs
+$`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces a quasi-isomorphism of relative
+twisted chain complexes. -/
 theorem quasiIso_twistedChainComplexMap_excisionMap_of_closure_subset {U K : Set X}
     (hU : IsOpen U) (hKU : closure K ⊆ U) :
     QuasiIso (twistedChainComplexMap (excisionMap U Kᶜ) L) := by
@@ -263,26 +277,29 @@ theorem quasiIso_twistedChainComplexMap_excisionMap_of_closure_subset {U K : Set
   rw [Set.union_comm, TauCeti.interior_compl_union_interior_eq_univ_iff, hU.interior_eq]
   exact hKU
 
-/-- **Excision with local coefficients onto a neighbourhood of the closure.** If `U` is open and
-contains the closure of `K`, the inclusion of pairs `(U, U ∖ K) ⟶ (X, X ∖ K)` induces
-isomorphisms on relative twisted homology. -/
+/-- *Excision with local coefficients onto a neighbourhood of the closure.* If {lean}`U` is open and
+contains the closure of {lean}`K`, the inclusion of pairs
+$`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces isomorphisms on relative twisted
+homology. -/
 theorem isIso_twistedHomologyMap_excisionMap_of_closure_subset {U K : Set X} (hU : IsOpen U)
     (hKU : closure K ⊆ U) (n : ℕ) :
     IsIso (twistedHomologyMap (excisionMap U Kᶜ) L n) := by
   have := quasiIso_twistedChainComplexMap_excisionMap_of_closure_subset L hU hKU
   infer_instance
 
-/-- **Excision with local coefficients onto a neighbourhood.** If `U` is open and contains the
-closed set `K`, the inclusion of pairs `(U, U ∖ K) ⟶ (X, X ∖ K)` induces a quasi-isomorphism of
-relative twisted chain complexes. -/
+/-- *Excision with local coefficients onto a neighbourhood.* If {lean}`U` is open and contains the
+closed set {lean}`K`, the inclusion of pairs
+$`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces a quasi-isomorphism of relative
+twisted chain complexes. -/
 theorem quasiIso_twistedChainComplexMap_excisionMap_of_isClosed_subset {U K : Set X}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U) :
     QuasiIso (twistedChainComplexMap (excisionMap U Kᶜ) L) :=
   quasiIso_twistedChainComplexMap_excisionMap_of_closure_subset L hU (hK.closure_eq.symm ▸ hKU)
 
-/-- **Excision with local coefficients onto a neighbourhood.** If `U` is open and contains the
-closed set `K`, the inclusion of pairs `(U, U ∖ K) ⟶ (X, X ∖ K)` induces isomorphisms on relative
-twisted homology. -/
+/-- *Excision with local coefficients onto a neighbourhood.* If {lean}`U` is open and contains the
+closed set {lean}`K`, the inclusion of pairs
+$`(U, U \setminus K) \longrightarrow (X, X \setminus K)` induces isomorphisms on relative twisted
+homology. -/
 theorem isIso_twistedHomologyMap_excisionMap_of_isClosed_subset {U K : Set X} (hU : IsOpen U)
     (hK : IsClosed K) (hKU : K ⊆ U) (n : ℕ) :
     IsIso (twistedHomologyMap (excisionMap U Kᶜ) L n) :=
@@ -294,17 +311,18 @@ section RestrictIso
 
 variable {X : TopCat.{v}} {U K : Set X} {L L' : LocalCoefficientSystem.{u, v, max v w} R X}
 
-/-- Restricting a local coefficient system along the excision inclusion `(A, A ∩ B) ⟶ (X, B)` is
-restricting it to `A`. -/
+/-- Restricting a local coefficient system along the excision inclusion
+$`(A, A \cap B) \longrightarrow (X, B)` is restricting it to {lean}`A`. -/
 lemma pullback_obj_fst_excisionMap (A B : Set X) (L : LocalCoefficientSystem.{u, v, max v w} R X) :
     (pullback (R := R) (Hom.fst (excisionMap A B)).hom).obj L =
       (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of A, X))).obj L :=
   congrArg (fun f ↦ (pullback (R := R) f).obj L) (ContinuousMap.ext (excisionMap_fst_apply A B))
 
-/-- **Relative homology modulo the complement of `K` only sees the coefficients near `K`.** Let
-`K` be a subset of `X` whose closure lies in an open set `U`, and let `e` identify the restrictions
-of `L` and `L'` to `U`. Then `Hₘ(X, X ∖ K; L) ≅ Hₘ(X, X ∖ K; L')`: excise onto `U`, change the
-coefficients along `e`, and undo the excision. -/
+/-- *Relative homology modulo the complement of {lean}`K` only sees the coefficients near
+{lean}`K`.* Let {lean}`K` be a subset of {lean}`X` whose closure lies in an open set {lean}`U`, and
+let {lean}`e` identify the restrictions of {lean}`L` and {lean}`L'` to {lean}`U`. Then
+$`H_m(X, X \setminus K; L) \cong H_m(X, X \setminus K; L')`: excise onto {lean}`U`, change the
+coefficients along {lean}`e`, and undo the excision. -/
 def twistedHomologyComplIsoOfRestrictIso (hU : IsOpen U) (hKU : closure K ⊆ U)
     (e : (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of U, X))).obj L ≅
       (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of U, X))).obj L')
@@ -319,9 +337,9 @@ def twistedHomologyComplIsoOfRestrictIso (hU : IsOpen U) (hKU : closure K ⊆ U)
           (eqToIso (pullback_obj_fst_excisionMap U Kᶜ L')).symm)) ≪≫
     asIso (twistedHomologyMap (excisionMap U Kᶜ) L' m)
 
-/-- The defining square of `TopPair.twistedHomologyComplIsoOfRestrictIso`: after the excision
-inclusion of `(U, U ∖ K)` it is the change of coefficients along `e` followed by the excision
-inclusion. -/
+/-- The defining square of {name}`TopPair.twistedHomologyComplIsoOfRestrictIso`: after the excision
+inclusion of $`(U, U \setminus K)` it is the change of coefficients along {lean}`e` followed by the
+excision inclusion. -/
 @[reassoc]
 lemma twistedHomologyMap_excisionMap_comp_twistedHomologyComplIsoOfRestrictIso_hom
     (hU : IsOpen U) (hKU : closure K ⊆ U)
@@ -345,9 +363,9 @@ lemma twistedHomologyMap_excisionMap_comp_twistedHomologyComplIsoOfRestrictIso_h
   -- `e.hom` by definition of `Iso.trans`.
   rfl
 
-/-- The inverse of `TopPair.twistedHomologyComplIsoOfRestrictIso` after the excision inclusion of
-`(U, U ∖ K)`: it is the change of coefficients along the inverse of `e` followed by the excision
-inclusion. -/
+/-- The inverse of {name}`TopPair.twistedHomologyComplIsoOfRestrictIso` after the excision inclusion
+of $`(U, U \setminus K)`: it is the change of coefficients along the inverse of {lean}`e` followed
+by the excision inclusion. -/
 @[reassoc]
 lemma twistedHomologyMap_excisionMap_comp_twistedHomologyComplIsoOfRestrictIso_inv
     (hU : IsOpen U) (hKU : closure K ⊆ U)
@@ -368,9 +386,9 @@ lemma twistedHomologyMap_excisionMap_comp_twistedHomologyComplIsoOfRestrictIso_i
   -- definition of `Iso.trans`.
   rfl
 
-/-- **Compatibility with a global identification.** If `φ` identifies `L` with `L'` on all of
-`X`, then `TopPair.twistedHomologyComplIsoOfRestrictIso`, for the restriction of `φ` to `U`, is the
-change of coefficients along `φ`. -/
+/-- *Compatibility with a global identification.* If {lean}`φ` identifies {lean}`L` with {lean}`L'`
+on all of {lean}`X`, then {name}`TopPair.twistedHomologyComplIsoOfRestrictIso`, for the restriction
+of {lean}`φ` to {lean}`U`, is the change of coefficients along {lean}`φ`. -/
 lemma twistedHomologyComplIsoOfRestrictIso_hom_of_iso (hU : IsOpen U) (hKU : closure K ⊆ U)
     (φ : L ≅ L') (m : ℕ) :
     (twistedHomologyComplIsoOfRestrictIso hU hKU ((pullback _).mapIso φ) m).hom =
@@ -384,9 +402,9 @@ lemma twistedHomologyComplIsoOfRestrictIso_hom_of_iso (hU : IsOpen U) (hKU : clo
   -- `congr` sees this.
   congr 2
 
-/-- **Changing the coefficients near a set respects composites.** The isomorphism induced by a
-composite `e ≪≫ e'` of identifications on `U` is the composite of the isomorphisms induced by `e`
-and by `e'`. -/
+/-- *Changing the coefficients near a set respects composites.* The isomorphism induced by a
+composite $`e \ll\gg e'` of identifications on {lean}`U` is the composite of the isomorphisms
+induced by {lean}`e` and by {lean}`e'`. -/
 lemma twistedHomologyComplIsoOfRestrictIso_trans
     {L'' : LocalCoefficientSystem.{u, v, max v w} R X} (hU : IsOpen U) (hKU : closure K ⊆ U)
     (e : (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of U, X))).obj L ≅
@@ -407,9 +425,9 @@ lemma twistedHomologyComplIsoOfRestrictIso_trans
   congr 2
 
 variable (K) in
-/-- The inclusion `(U', U' ∖ K) ⟶ (U, U ∖ K)` for `U' ⊆ U`, written out so that its ambient
-component is the inclusion `U' → U` up to unfolding, as the fibres of pulled-back systems
-require. -/
+/-- The inclusion $`(U', U' \setminus K) \longrightarrow (U, U \setminus K)` for $`U' \subseteq U`,
+written out so that its ambient component is the inclusion $`U' \to U` up to unfolding, as the
+fibres of pulled-back systems require. -/
 private def interPairInclusion {U' : Set X} (hUU : U' ⊆ U) : interPair U' Kᶜ ⟶ interPair U Kᶜ :=
   ofHom (TopCat.ofHom ⟨Set.inclusion hUU, continuous_inclusion hUU⟩)
     (TopCat.ofHom ⟨fun z ↦ ⟨Set.inclusion hUU z.val, z.property⟩, by fun_prop⟩) (by ext; rfl)
@@ -419,8 +437,9 @@ private lemma interPairInclusion_comp_excisionMap {U' : Set X} (hUU : U' ⊆ U) 
     interPairInclusion K hUU ≫ excisionMap U Kᶜ = excisionMap U' Kᶜ := by
   ext : 2 <;> rfl
 
-/-- On `(U', U' ∖ K)`, changing the coefficients along `e'` is changing them along the pullback of
-`e` by the inclusion into `(U, U ∖ K)`, when `e` and `e'` agree on every fibre. -/
+/-- On $`(U', U' \setminus K)`, changing the coefficients along {lean}`e'` is changing them along
+the pullback of {lean}`e` by the inclusion into $`(U, U \setminus K)`, when {lean}`e` and {lean}`e'`
+agree on every fibre. -/
 private lemma twistedHomologyCoefficientMap_interPairInclusion {U' : Set X} (hUU : U' ⊆ U)
     (e : (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of U, X))).obj L ≅
       (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of U, X))).obj L')
@@ -456,10 +475,11 @@ private lemma twistedHomologyCoefficientMap_interPairInclusion {U' : Set X} (hUU
   erw [he, fstPullbackCompIso_inv_app, fstPullbackCompIso_inv_app]
   rfl
 
-/-- **Changing the coefficients near a set does not depend on the neighbourhood.** Let `U' ⊆ U` be
-open with the closure of `K` in `U'`, let `e` identify `L` and `L'` on `U`, and let `e'` identify
-them on `U'` with the same component as `e` at every point of `U'`. Then `e` and `e'` induce the
-same isomorphism `Hₘ(X, X ∖ K; L) ≅ Hₘ(X, X ∖ K; L')`. -/
+/-- *Changing the coefficients near a set does not depend on the neighbourhood.* Let
+$`U' \subseteq U` be open with the closure of {lean}`K` in {lean}`U'`, let {lean}`e` identify
+{lean}`L` and {lean}`L'` on {lean}`U`, and let {lean}`e'` identify them on {lean}`U'` with the same
+component as {lean}`e` at every point of {lean}`U'`. Then {lean}`e` and {lean}`e'` induce the same
+isomorphism $`H_m(X, X \setminus K; L) \cong H_m(X, X \setminus K; L')`. -/
 lemma twistedHomologyComplIsoOfRestrictIso_eq_of_subset {U' : Set X} (hU : IsOpen U)
     (hU' : IsOpen U') (hUU : U' ⊆ U) (hKU' : closure K ⊆ U')
     (e : (pullback (R := R) (⟨Subtype.val, continuous_subtypeVal⟩ : C(TopCat.of U, X))).obj L ≅

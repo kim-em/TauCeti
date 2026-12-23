@@ -13,79 +13,92 @@ public import TauCeti.Topology.Sphere.Suspension
 public import TauCeti.Topology.VectorBundle.SphereBundle.Orthogonal
 import TauCeti.Topology.Homotopy.GenLoop.Loop
 import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The family of two-spheres of a sphere carrying two orthonormal tangent fields
 
-Let `Sⁿ` be the unit sphere of a real inner product space `E`, and let `u`, `v` be two tangent
-vector fields on it which are orthonormal at every point: `x`, `u x` and `v x` are orthonormal for
-every `x ∈ Sⁿ`. On the spheres `S^{4k-1}` any two of the quaternionic fields `x <• i`, `x <• j`,
-`x <• k` are such a pair (`TauCeti.orthonormal_vecCons_quaternionFrame_of_ne`).
+Let $`S^n` be the unit sphere of a real inner product space $`E`, and let $`u`, $`v` be two tangent
+vector fields on it which are orthonormal at every point: $`x`, $`u(x)` and $`v(x)` are orthonormal
+for every $`x \in S^n`. On the spheres $`S^{4k-1}` any two of the quaternionic fields $`x <\cdot i`,
+$`x <\cdot j`, $`x <\cdot k` are such a pair
+({name (scope := "TauCeti.Geometry.Sphere.Quaternion")}`TauCeti.orthonormal_vecCons_quaternionFrame_of_ne`).
 
-Over each `x ∈ Sⁿ` lies the equator `Σₓ` of points `q ∈ Sⁿ` orthogonal to `u x` and to `v x`, a
-sphere of dimension `n - 2` through `x`. These equators form the space
-`Σ = {(x, q) | q ∈ Σₓ}` (`TauCeti.twoFieldEquators`), a closed subspace of `Sⁿ × Sⁿ`, compact
-when `E` is finite-dimensional. For `(x, q) ∈ Σ`, Barraud–Damian–Humilière–Oancea (Example 6.20)
-sweep a two-sphere through `x`: first the circle through `x` and `q` tangent to `v x`,
+Over each $`x \in S^n` lies the equator $`\Sigma_x` of points $`q \in S^n` orthogonal to $`u(x)` and
+to $`v(x)`, a sphere of dimension $`n - 2` through $`x`. These equators form the space
+$`\Sigma = \{(x, q) \mid q \in \Sigma_x\}` ({forward}`TauCeti.twoFieldEquators`), a closed subspace
+of $`S^n \times S^n`, compact when $`E` is finite-dimensional. For $`(x, q) \in \Sigma`,
+Barraud–Damian–Humilière–Oancea (Example 6.20) sweep a two-sphere through $`x`: first the circle
+through $`x` and $`q` tangent to $`v(x)`,
 
-`s ↦ w(s) = tangentCircle x (v x) q (2π s)`,
+$`s \mapsto w(s) = \operatorname{tangentCircle}(x, v(x), q, 2\pi s)`,
 
-which stays in the equator orthogonal to `u x` (`TauCeti.twoFieldInnerLoop`); then, through each
-point `w(s)`, the circle through `x` tangent to `u x`,
+which stays in the equator orthogonal to $`u(x)` ({forward}`TauCeti.twoFieldInnerLoop`); then,
+through each point $`w(s)`, the circle through $`x` tangent to $`u(x)`,
 
-`(s, t) ↦ tangentCircle x (u x) (w(s)) (2π t)`.
+$`(s, t) \mapsto \operatorname{tangentCircle}(x, u(x), w(s), 2\pi t)`.
 
-The boundary of the square goes to `x`, so the square descends along the collapse
-`I² → S²` (`TauCeti.sphereCollapse`) to a map `S² → Sⁿ` sending the north pole to `x`. This
-depends continuously on `(x, q)` and gives the family
-(`TauCeti.twoFieldSphereFamily`)
+The boundary of the square goes to $`x`, so the square descends along the collapse $`I^2 \to S^2`
+({name}`TauCeti.sphereCollapse`) to a map $`S^2 \to S^n` sending the north pole to $`x`. This
+depends continuously on $`(x, q)` and gives the family ({forward}`TauCeti.twoFieldSphereFamily`)
 
-`σ : Σ → Map(S², Sⁿ)`,
+$`\sigma : \Sigma \to \operatorname{Map}(S^2, S^n)`,
 
-which lies over `Sⁿ`: evaluation at the north pole sends `σ (x, q)` to `x`
-(`TauCeti.mappingSpaceEval_comp_twoFieldSphereFamily`). This is the commutative square over
-`Sⁿ` required of a fibred family of two-spheres in the source's Definition 6.14, for the family
-of their Example 6.20. That definition also asks `Σ → Sⁿ` to be an oriented locally trivial
+which lies over $`S^n`: evaluation at the north pole sends $`\sigma (x, q)` to $`x`
+({forward}`TauCeti.mappingSpaceEval_comp_twoFieldSphereFamily`). This is the commutative square over
+$`S^n` required of a fibred family of two-spheres in the source's Definition 6.14, for the family of
+their Example 6.20. That definition also asks $`\Sigma \to S^n` to be an oriented locally trivial
 bundle of closed manifolds, with nonvanishing class of a fibre. Over a finite-dimensional space,
-`Σ` is the space of unit vectors orthogonal to the frames `(u x, v x)`
-(`TauCeti.twoFieldEquators_eq_orthogonalSphereBundle`), so the projection `Σ → Sⁿ` is locally
-trivial with fibre a sphere of dimension `n - 2` (`TauCeti.exists_trivialization_twoFieldEquators`)
-and is a Serre fibration (`TauCeti.TopCat.mem_serreFibrations_twoFieldEquators`). The fibre `Σₓ`
-of `Σ` over `x` is the equator orthogonal to `v x` of the unit sphere of the orthogonal complement
-of `u x` (`TauCeti.twoFieldEquatorsFiberHomeomorph`), and over it `σ` restricts to a family of
-based maps `(S², north) → (Sⁿ, x)` (`TauCeti.twoFieldSphereFamilyFiber`). That the class of a fibre
-is nonvanishing for `n ≥ 4`, indeed a generator of `H_{n-2}(Ω²Sⁿ; ℤ)`, is proved in
-`TauCeti.AlgebraicTopology.Sphere.DoubleTangentCircle`
-(`TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`). The orientation and the
-smooth structure are not addressed here.
+$`\Sigma` is the space of unit vectors orthogonal to the frames $`(u(x), v(x))`
+({forward}`TauCeti.twoFieldEquators_eq_orthogonalSphereBundle`), so the projection $`\Sigma \to S^n`
+is locally trivial with fibre a sphere of dimension $`n - 2`
+({forward}`TauCeti.exists_trivialization_twoFieldEquators`) and is a Serre fibration
+({forward}`TauCeti.TopCat.mem_serreFibrations_twoFieldEquators`). The fibre $`\Sigma_x` of $`\Sigma`
+over $`x` is the equator orthogonal to $`v(x)` of the unit sphere of the orthogonal complement of
+$`u(x)` ({forward}`TauCeti.twoFieldEquatorsFiberHomeomorph`), and over it $`\sigma` restricts to a
+family of based maps $`(S^2, \operatorname{north}) \to (S^n, x)`
+({forward}`TauCeti.twoFieldSphereFamilyFiber`). That the class of a fibre is nonvanishing for
+$`n \ge 4`, indeed a generator of $`H_{n-2}(\Omega^2 S^n; \mathbb{Z})`, is proved in
+{module -checked}`TauCeti.AlgebraicTopology.Sphere.DoubleTangentCircle`
+({name (scope := "TauCeti.AlgebraicTopology.Sphere.DoubleTangentCircle")}`TauCeti.isIso_singularHomologyFunctor_map_twoFieldSphereFamilyFiber`).
+The orientation and the smooth structure are not addressed here.
 
-The first cube coordinate `s` runs along the inner circle, as in
-`TauCeti.tangentCircleDoubleLoop`, so that under `Map_*(S², Sⁿ) ≃ₜ Ω²Sⁿ` it is the loop parameter
-of the loop of loops. On the square, `σ (x, q)` is therefore the generalized loop
-`tangentCircleGenLoop` of the inner circle with its two cube coordinates exchanged
-(`TauCeti.twoFieldSphereFamily_sphereCollapse`), so the fibre over `x` is read in the same terms
-as the tangent-circle loops of `TauCeti.AlgebraicTopology.Sphere.TangentCircle`. The point `x`
-itself lies on its equator, and its sphere is constant (`TauCeti.twoFieldSphereFamily_self`).
+The first cube coordinate $`s` runs along the inner circle, as in
+{name (scope := "TauCeti.AlgebraicTopology.Sphere.DoubleTangentCircle")}`TauCeti.tangentCircleDoubleLoop`,
+so that under the homeomorphism $`\operatorname{Map}_*(S^2, S^n) \simeq_{t} \Omega^2 S^n` it is the
+loop parameter of the loop of loops. On the square, $`\sigma (x, q)` is therefore the generalized
+loop {name (full := TauCeti.tangentCircleGenLoop)}`tangentCircleGenLoop` of the inner circle with
+its two cube coordinates exchanged ({forward}`TauCeti.twoFieldSphereFamily_sphereCollapse`), so the
+fibre over $`x` is read in the same terms as the tangent-circle loops of
+{module}`TauCeti.AlgebraicTopology.Sphere.TangentCircle`. The point $`x` itself lies on its equator,
+and its sphere is constant ({forward}`TauCeti.twoFieldSphereFamily_self`).
 
 ## Main declarations
 
-* `TauCeti.twoFieldEquators u v`: the space `Σ` of pairs `(x, q)` with `q ⊥ u x, v x`.
-* `TauCeti.exists_trivialization_twoFieldEquators`,
-  `TauCeti.TopCat.mem_serreFibrations_twoFieldEquators`: `Σ → Sⁿ` is a locally trivial bundle
-  and a Serre fibration.
-* `TauCeti.twoFieldInnerLoop`: the circle through `x` and `q` tangent to `v x`, as a loop in the
-  equator orthogonal to `u x`.
-* `TauCeti.twoFieldSphereFamily`: the family `σ : Σ → Map(S², Sⁿ)`.
-* `TauCeti.twoFieldSphereFamily_sphereCollapse`: on the square, `σ (x, q)` is
-  `tangentCircleGenLoop` of the inner loop, with the cube coordinates exchanged.
-* `TauCeti.mappingSpaceEval_comp_twoFieldSphereFamily`: `σ` lies over the sphere.
-* `TauCeti.twoFieldEquatorsFiberHomeomorph`: the fibre `Σₓ` is an equator of the unit sphere of
-  `(u x)⊥`.
-* `TauCeti.twoFieldEquatorsProj`, `TauCeti.orthogonalSphereIsoTwoFieldEquatorsPreimage`,
-  `TauCeti.finrank_orthogonal_span_twoField`: the projection `Σ → Sⁿ` in `TopCat`, whose fibre
-  over `x` is the unit sphere of the orthogonal complement of `v x` in `(u x)⊥`, a sphere of
-  dimension `n - 2`.
-* `TauCeti.twoFieldSphereFamilyFiber`: the restriction `Σₓ → Map_*(S², Sⁿ)` of `σ` to a fibre.
+* {forward}`TauCeti.twoFieldEquators` of $`u` and $`v`: the space $`\Sigma` of pairs $`(x, q)` with
+  $`q \bot u x, v x`.
+* {forward}`TauCeti.exists_trivialization_twoFieldEquators`,
+  {forward}`TauCeti.TopCat.mem_serreFibrations_twoFieldEquators`: $`\Sigma \to S^n` is a locally
+  trivial bundle and a Serre fibration.
+* {forward}`TauCeti.twoFieldInnerLoop`: the circle through $`x` and $`q` tangent to $`v(x)`, as a
+  loop in the equator orthogonal to $`u(x)`.
+* {forward}`TauCeti.twoFieldSphereFamily`: the family
+  $`\sigma : \Sigma \to \operatorname{Map}(S^2, S^n)`.
+* {forward}`TauCeti.twoFieldSphereFamily_sphereCollapse`: on the square, $`\sigma (x, q)` is
+  {name (full := TauCeti.tangentCircleGenLoop)}`tangentCircleGenLoop` of the inner loop, with the
+  cube coordinates exchanged.
+* {forward}`TauCeti.mappingSpaceEval_comp_twoFieldSphereFamily`: $`\sigma` lies over the sphere.
+* {forward}`TauCeti.twoFieldEquatorsFiberHomeomorph`: the fibre $`\Sigma_x` is an equator of the
+  unit sphere of $`(u x)\bot`.
+* {forward}`TauCeti.twoFieldEquatorsProj`,
+  {forward}`TauCeti.orthogonalSphereIsoTwoFieldEquatorsPreimage`,
+  {forward}`TauCeti.finrank_orthogonal_span_twoField`: the projection $`\Sigma \to S^n` in
+  {name}`TopCat`, whose fibre over $`x` is the unit sphere of the orthogonal complement of $`v(x)`
+  in $`(u x)\bot`, a sphere of dimension $`n - 2`.
+* {forward}`TauCeti.twoFieldSphereFamilyFiber`: the restriction
+  $`\Sigma_x \to \operatorname{Map}_*(S^2, S^n)` of $`\sigma` to a fibre.
 
 ## References
 
@@ -105,10 +118,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The space `Σ` of the equators cut out by two tangent vector fields `u`, `v` of the unit sphere:
-the pairs `(x, q)` of points of the sphere with `q` orthogonal to `u x` and to `v x`. When
-`x`, `u x`, `v x` are orthonormal, the fibre over `x` is a sphere of codimension two through
-`x`. -/
+/-- The space $`\Sigma` of the equators cut out by two tangent vector fields {lean}`u`, {lean}`v` of
+the unit sphere: the pairs $`(x, q)` of points of the sphere with $`q` orthogonal to $`u(x)` and to
+$`v(x)`. When $`x`, $`u(x)`, $`v(x)` are orthonormal, the fibre over $`x` is a sphere of codimension
+two through $`x`. -/
 def twoFieldEquators (u v : sphere (0 : E) 1 → E) : Set (sphere (0 : E) 1 × sphere (0 : E) 1) :=
   {xq | ⟪(xq.2 : E), u xq.1⟫ = 0 ∧ ⟪(xq.2 : E), v xq.1⟫ = 0}
 
@@ -128,22 +141,22 @@ theorem isCompact_twoFieldEquators [FiniteDimensional ℝ E] (hu : Continuous u)
     (hv : Continuous v) : IsCompact (twoFieldEquators u v) :=
   (isClosed_twoFieldEquators hu hv).isCompact
 
-/-- **The space of equators is compact.** -/
+/-- *The space of equators is compact.* -/
 theorem compactSpace_twoFieldEquators [FiniteDimensional ℝ E] (hu : Continuous u)
     (hv : Continuous v) : CompactSpace (twoFieldEquators u v) :=
   isCompact_iff_compactSpace.1 (isCompact_twoFieldEquators hu hv)
 
-/-- The space of equators is the space of unit vectors orthogonal to the frames `(u x, v x)`. -/
+/-- The space of equators is the space of unit vectors orthogonal to the frames $`(u(x), v(x))`. -/
 theorem twoFieldEquators_eq_orthogonalSphereBundle :
     twoFieldEquators u v = orthogonalSphereBundle fun x ↦ ![u x, v x] := by
   ext
   simp [Fin.forall_fin_two]
 
-/-- **The space of equators is a locally trivial bundle over the sphere.** For two continuous
-vector fields `u`, `v` on the unit sphere `Sⁿ` of a finite-dimensional space `E`, orthonormal at
-every point, every point of the sphere lies in the base set of a chart of the projection
-`(x, q) ↦ x` of the space of equators, with fibre the unit sphere of any real normed space `F` of
-dimension `dim E - 2`, a sphere of dimension `n - 2`. -/
+/-- *The space of equators is a locally trivial bundle over the sphere.* For two continuous vector
+fields {lean}`u`, {lean}`v` on the unit sphere $`S^n` of a finite-dimensional space {lean}`E`,
+orthonormal at every point, every point of the sphere lies in the base set of a chart of the
+projection $`(x, q) \mapsto x` of the space of equators, with fibre the unit sphere of any real
+normed space {lean}`F` of dimension $`\dim E - 2`, a sphere of dimension $`n - 2`. -/
 theorem exists_trivialization_twoFieldEquators [FiniteDimensional ℝ E] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] (hu : Continuous u)
     (hv : Continuous v) (huv : ∀ x, Orthonormal ℝ ![u x, v x])
@@ -164,9 +177,10 @@ theorem exists_trivialization_twoFieldEquators [FiniteDimensional ℝ E] {F : Ty
   rw [← hproj]
   exact ⟨e.compHomeomorph _, he⟩
 
-/-- **The space of equators is a Serre fibration over the sphere.** For two continuous vector
-fields `u`, `v` on the unit sphere `Sⁿ` of `E`, orthonormal at every point, the projection
-`(x, q) ↦ x` of the space of equators is a Serre fibration with fibre `Sⁿ⁻²`. -/
+/-- *The space of equators is a Serre fibration over the sphere.* For two continuous vector fields
+{lean}`u`, {lean}`v` on the unit sphere $`S^n` of {lean}`E`, orthonormal at every point, the
+projection $`(x, q) \mapsto x` of the space of equators is a Serre fibration with fibre $`S^{n-2}`.
+-/
 theorem TopCat.mem_serreFibrations_twoFieldEquators [FiniteDimensional ℝ E] (hu : Continuous u)
     (hv : Continuous v) (huv : ∀ x, Orthonormal ℝ ![u x, v x]) :
     TopCat.serreFibrations (_root_.TopCat.ofHom
@@ -193,9 +207,10 @@ section Fiber
 
 variable {x : sphere (0 : E) 1} (huv : ⟪v x, u x⟫ = 0)
 
-/-- **The fibre of the space of equators over a point.** When `v x` is orthogonal to `u x`, the
-fibre `Σₓ = {(x', q) ∈ Σ | x' = x}` is homeomorphic, through `q ↦ (x, q)`, to the equator
-orthogonal to `v x` of the unit sphere of the orthogonal complement of `u x`. -/
+/-- *The fibre of the space of equators over a point.* When {lean}`v x` is orthogonal to
+{lean}`u x`, the fibre $`\Sigma_x = \{(x', q) \in \Sigma \mid x' = x\}` is homeomorphic, through
+$`q \mapsto (x, q)`, to the equator orthogonal to {lean}`v x` of the unit sphere of the orthogonal
+complement of {lean}`u x`. -/
 def twoFieldEquatorsFiberHomeomorph :
     sphereEquator (⟨v x, Submodule.mem_orthogonal_singleton_iff_inner_left.2 huv⟩ : (ℝ ∙ u x)ᗮ) ≃ₜ
       {xq : twoFieldEquators u v // xq.val.1 = x} where
@@ -217,7 +232,7 @@ def twoFieldEquatorsFiberHomeomorph :
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- The homeomorphism `twoFieldEquatorsFiberHomeomorph` sends `q` to `(x, q)`. -/
+/-- The homeomorphism {name}`twoFieldEquatorsFiberHomeomorph` sends {lean}`q` to $`(x, q)`. -/
 @[simp]
 theorem coe_twoFieldEquatorsFiberHomeomorph_apply
     (q : sphereEquator
@@ -227,7 +242,7 @@ theorem coe_twoFieldEquatorsFiberHomeomorph_apply
       (x, (orthogonalSphereToEquator (u x) q : sphere (0 : E) 1)) :=
   Prod.ext rfl (Subtype.ext (coe_orthogonalSphereToEquator _ _).symm)
 
-/-- The inverse of `twoFieldEquatorsFiberHomeomorph` sends `(x, q)` to `q`. -/
+/-- The inverse of {name}`twoFieldEquatorsFiberHomeomorph` sends $`(x, q)` to $`q`. -/
 @[simp]
 theorem coe_twoFieldEquatorsFiberHomeomorph_symm_apply
     (xq : {xq : twoFieldEquators u v // xq.val.1 = x}) :
@@ -236,12 +251,13 @@ theorem coe_twoFieldEquatorsFiberHomeomorph_symm_apply
   (rfl)
 
 variable (u v) in
-/-- The projection `(x, q) ↦ x` of the space of equators, as a morphism of `TopCat`. -/
+/-- The projection $`(x, q) \mapsto x` of the space of equators, as a morphism of {name}`TopCat`. -/
 def twoFieldEquatorsProj :
     _root_.TopCat.of (twoFieldEquators u v) ⟶ _root_.TopCat.of (sphere (0 : E) 1) :=
   _root_.TopCat.ofHom (ContinuousMap.fst.comp (ContinuousMap.subtypeVal (twoFieldEquators u v)))
 
-/-- The projection `TauCeti.twoFieldEquatorsProj` is the first projection `(x, q) ↦ x`. -/
+/-- The projection {name}`TauCeti.twoFieldEquatorsProj` is the first projection $`(x, q) \mapsto x`.
+-/
 @[simp]
 theorem hom_twoFieldEquatorsProj :
     (twoFieldEquatorsProj u v).hom =
@@ -249,8 +265,9 @@ theorem hom_twoFieldEquatorsProj :
   (rfl)
 
 variable (x) in
-/-- The fibre `{(x', q) ∈ Σ | x' = x}` of the space of equators over `x` is the preimage of `x`
-under the projection `TauCeti.twoFieldEquatorsProj`: the two subspaces have the same points. -/
+/-- The fibre $`\{(x', q) \in \Sigma \mid x' = x\}` of the space of equators over {lean}`x` is the
+preimage of {lean}`x` under the projection {name}`TauCeti.twoFieldEquatorsProj`: the two subspaces
+have the same points. -/
 def twoFieldEquatorsFiberHomeomorphPreimage :
     {xq : twoFieldEquators u v // xq.val.1 = x} ≃ₜ (twoFieldEquatorsProj u v ⁻¹' {x} : Set _) where
   toFun xq := ⟨xq.val, xq.property⟩
@@ -258,7 +275,7 @@ def twoFieldEquatorsFiberHomeomorphPreimage :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The homeomorphism `TauCeti.twoFieldEquatorsFiberHomeomorphPreimage` keeps the point of the
+/-- The homeomorphism {name}`TauCeti.twoFieldEquatorsFiberHomeomorphPreimage` keeps the point of the
 space of equators. -/
 @[simp]
 theorem coe_twoFieldEquatorsFiberHomeomorphPreimage_apply
@@ -266,24 +283,25 @@ theorem coe_twoFieldEquatorsFiberHomeomorphPreimage_apply
     (twoFieldEquatorsFiberHomeomorphPreimage x xq : twoFieldEquators u v) = xq.val :=
   (rfl)
 
-/-- The inverse of `TauCeti.twoFieldEquatorsFiberHomeomorphPreimage` keeps the point of the space
-of equators. -/
+/-- The inverse of {name}`TauCeti.twoFieldEquatorsFiberHomeomorphPreimage` keeps the point of the
+space of equators. -/
 @[simp]
 theorem coe_twoFieldEquatorsFiberHomeomorphPreimage_symm_apply
     (xq : (twoFieldEquatorsProj u v ⁻¹' {x} : Set _)) :
     ((twoFieldEquatorsFiberHomeomorphPreimage x).symm xq : twoFieldEquators u v) = xq.val :=
   (rfl)
 
-/-- **The fibre of the projection of the space of equators is a sphere.** When `v x` is
-orthogonal to `u x`, the preimage of `x` under `TauCeti.twoFieldEquatorsProj` is homeomorphic to
-the unit sphere of the orthogonal complement of `v x` in `(u x)⊥`. -/
+/-- *The fibre of the projection of the space of equators is a sphere.* When {lean}`v x` is
+orthogonal to {lean}`u x`, the preimage of {lean}`x` under {name}`TauCeti.twoFieldEquatorsProj` is
+homeomorphic to the unit sphere of the orthogonal complement of {lean}`v x` in $`(u x)\bot`. -/
 def orthogonalSphereIsoTwoFieldEquatorsPreimage :
     _root_.TopCat.of (sphere (0 : (ℝ ∙ (⟨v x, Submodule.mem_orthogonal_singleton_iff_inner_left.2
       huv⟩ : (ℝ ∙ u x)ᗮ))ᗮ) 1) ≅ _root_.TopCat.of (twoFieldEquatorsProj u v ⁻¹' {x} : Set _) :=
   _root_.TopCat.isoOfHomeo ((orthogonalSphereHomeomorphEquator _).trans
     ((twoFieldEquatorsFiberHomeomorph huv).trans (twoFieldEquatorsFiberHomeomorphPreimage x)))
 
-/-- The isomorphism `TauCeti.orthogonalSphereIsoTwoFieldEquatorsPreimage` sends `q` to `(x, q)`. -/
+/-- The isomorphism {name}`TauCeti.orthogonalSphereIsoTwoFieldEquatorsPreimage` sends {lean}`q` to
+$`(x, q)`. -/
 @[simp]
 theorem coe_orthogonalSphereIsoTwoFieldEquatorsPreimage_hom_apply
     (q : sphere (0 : (ℝ ∙ (⟨v x, Submodule.mem_orthogonal_singleton_iff_inner_left.2 huv⟩ :
@@ -295,7 +313,8 @@ theorem coe_orthogonalSphereIsoTwoFieldEquatorsPreimage_hom_apply
   (coe_twoFieldEquatorsFiberHomeomorph_apply huv (orthogonalSphereHomeomorphEquator _ q)).trans
     (by rw [orthogonalSphereHomeomorphEquator_apply])
 
-/-- The inverse of `TauCeti.orthogonalSphereIsoTwoFieldEquatorsPreimage` sends `(x, q)` to `q`. -/
+/-- The inverse of {name}`TauCeti.orthogonalSphereIsoTwoFieldEquatorsPreimage` sends $`(x, q)` to
+$`q`. -/
 @[simp]
 theorem coe_orthogonalSphereIsoTwoFieldEquatorsPreimage_inv_apply
     (xq : (twoFieldEquatorsProj u v ⁻¹' {x} : Set _)) :
@@ -306,9 +325,9 @@ theorem coe_orthogonalSphereIsoTwoFieldEquatorsPreimage_inv_apply
   (congrArg Subtype.val (coe_orthogonalSphereHomeomorphEquator_symm_apply _ _)).trans
     (coe_twoFieldEquatorsFiberHomeomorph_symm_apply huv _)
 
-/-- The fibre of the space of equators of `Sⁿ` is a sphere of dimension `n - 2`: when `u x` and
-`v x` are nonzero and orthogonal in a space of dimension `n + 2`, the orthogonal complement of
-`v x` in `(u x)⊥` has dimension `n`. -/
+/-- The fibre of the space of equators of $`S^n` is a sphere of dimension $`n - 2`: when {lean}`u x`
+and {lean}`v x` are nonzero and orthogonal in a space of dimension $`n + 2`, the orthogonal
+complement of {lean}`v x` in $`(u x)\bot` has dimension {lean}`n`. -/
 theorem finrank_orthogonal_span_twoField {n : ℕ} (hE : Module.finrank ℝ E = n + 2)
     (hu₀ : u x ≠ 0) (hv₀ : v x ≠ 0) :
     Module.finrank ℝ (ℝ ∙ (⟨v x, Submodule.mem_orthogonal_singleton_iff_inner_left.2 huv⟩ :
@@ -325,21 +344,21 @@ section InnerLoop
 variable (xq : twoFieldEquators u v) (hx : Orthonormal ℝ ![(xq.val.1 : E), u xq.val.1, v xq.val.1])
 include hx
 
-/-- The circle through `x` and `q` tangent to `v x` lies on the unit sphere. -/
+/-- The circle through $`x` and $`q` tangent to $`v(x)` lies on the unit sphere. -/
 private theorem norm_tangentCircle_inner (θ : ℝ) :
     ‖tangentCircle (xq.val.1 : E) (v xq.val.1) (xq.val.2 : E) θ‖ = 1 :=
   norm_tangentCircle (norm_eq_of_mem_sphere xq.val.1) hx.norm_eq_one_vecCons_two
     hx.inner_eq_zero_vecCons_zero_two (norm_eq_of_mem_sphere xq.val.2) xq.property.2 θ
 
-/-- The circle through `x` and `q` tangent to `v x` is orthogonal to `u x`. -/
+/-- The circle through $`x` and $`q` tangent to $`v(x)` is orthogonal to $`u(x)`. -/
 private theorem inner_tangentCircle_inner (θ : ℝ) :
     ⟪tangentCircle (xq.val.1 : E) (v xq.val.1) (xq.val.2 : E) θ, u xq.val.1⟫ = 0 :=
   inner_tangentCircle_eq_zero hx.inner_eq_zero_vecCons_zero_one
     (inner_eq_zero_symm.1 hx.inner_eq_zero_vecCons_one_two) xq.property.1 θ
 
-/-- The **inner circle** of the two-sphere of `(x, q)`: the circle through `x` and `q` tangent to
-`v x`, `s ↦ tangentCircle x (v x) q (2π s)`, as a loop at `x` in the equator of the sphere
-orthogonal to `u x`. -/
+/-- The *inner circle* of the two-sphere of $`(x, q)`: the circle through $`x` and $`q` tangent to
+$`v(x)`, $`s \mapsto \operatorname{tangentCircle}(x, v(x), q, 2\pi s)`, as a loop at $`x` in the
+equator of the sphere orthogonal to $`u(x)`. -/
 def twoFieldInnerLoop :
     Ω^ (Fin 1) (sphereEquator (u xq.val.1))
       ⟨xq.val.1, mem_sphereEquator.2 hx.inner_eq_zero_vecCons_zero_one⟩
@@ -365,8 +384,9 @@ variable (h : ∀ x : sphere (0 : E) 1, Orthonormal ℝ ![(x : E), u x, v x])
   (hu : Continuous u) (hv : Continuous v)
 include h hu hv
 
-/-- The two-spheres on the square: `((x, q), y) ↦ tangentCircle x (u x) (w y₀) (2π y₁)`, where
-`w` is the inner circle of `(x, q)`; this is `tangentCircleGenLoop` of `w` with the two cube
+/-- The two-spheres on the square:
+$`((x, q), y) \mapsto \operatorname{tangentCircle}(x, u(x), w(y_0), 2\pi y_1)`, where $`w` is the
+inner circle of $`(x, q)`; this is {name}`tangentCircleGenLoop` of $`w` with the two cube
 coordinates exchanged. -/
 private def twoFieldSquare : C(twoFieldEquators u v × I^(Fin 2), sphere (0 : E) 1) where
   toFun a := GenLoop.congr _ (Equiv.swap 0 1)
@@ -397,17 +417,17 @@ private theorem factorsThrough_twoFieldSquare :
           (h xq.val.1))))
     exact (hb y hy).trans (hb y' hy').symm
 
-/-- **The family of two-spheres of two orthonormal tangent fields** (Barraud–Damian–Humilière–
-Oancea, Example 6.20). For `(x, q)` in the space of equators, `σ (x, q) : S² → Sⁿ` sweeps, through
-each point `w` of the circle through `x` and `q` tangent to `v x`, the circle through `x` and `w`
-tangent to `u x`; it sends the north pole to `x`. -/
+/-- *The family of two-spheres of two orthonormal tangent fields* (Barraud–Damian–Humilière– Oancea,
+Example 6.20). For $`(x, q)` in the space of equators, $`\sigma (x, q) : S^2 \to S^n` sweeps,
+through each point $`w` of the circle through $`x` and $`q` tangent to $`v(x)`, the circle through
+$`x` and $`w` tangent to $`u(x)`; it sends the north pole to $`x`. -/
 def twoFieldSphereFamily : C(twoFieldEquators u v, C(Sphere2, sphere (0 : E) 1)) :=
   ((isQuotientMap_prodMap_id_sphereCollapse 2 Sphere2.north _).lift _
     (factorsThrough_twoFieldSquare h hu hv)).curry
 
-/-- On the square, the two-sphere of `(x, q)` is the generalized loop of the circles through `x`
-tangent to `u x` and through the points of the inner circle `twoFieldInnerLoop`, with the two cube
-coordinates exchanged so that the first one runs along the inner circle. -/
+/-- On the square, the two-sphere of $`(x, q)` is the generalized loop of the circles through $`x`
+tangent to $`u(x)` and through the points of the inner circle {name}`twoFieldInnerLoop`, with the
+two cube coordinates exchanged so that the first one runs along the inner circle. -/
 theorem twoFieldSphereFamily_sphereCollapse (xq : twoFieldEquators u v) (y : I^(Fin 2)) :
     twoFieldSphereFamily h hu hv xq (sphereCollapse 2 Sphere2.north y) =
       GenLoop.congr _ (Equiv.swap 0 1) (tangentCircleGenLoop
@@ -415,8 +435,9 @@ theorem twoFieldSphereFamily_sphereCollapse (xq : twoFieldEquators u v) (y : I^(
   DFunLike.congr_fun ((isQuotientMap_prodMap_id_sphereCollapse 2
     Sphere2.north _).lift_comp _ (factorsThrough_twoFieldSquare h hu hv)) (xq, y)
 
-/-- On the square, the two-sphere of `(x, q)` is
-`y ↦ tangentCircle x (u x) (tangentCircle x (v x) q (2π y₀)) (2π y₁)`. -/
+/-- On the square, the two-sphere of $`(x, q)` is
+$`y \mapsto \operatorname{tangentCircle}(x, u(x), \operatorname{tangentCircle}(x, v(x), q, 2\pi y_0), 2\pi y_1)`.
+-/
 @[simp]
 theorem coe_twoFieldSphereFamily_sphereCollapse (xq : twoFieldEquators u v) (y : I^(Fin 2)) :
     (twoFieldSphereFamily h hu hv xq (sphereCollapse 2 Sphere2.north y) : E) =
@@ -426,7 +447,7 @@ theorem coe_twoFieldSphereFamily_sphereCollapse (xq : twoFieldEquators u v) (y :
     coe_twoFieldInnerLoop_apply]
   simp [Fin.tail]
 
-/-- The two-sphere of `(x, q)` sends the north pole to `x`. -/
+/-- The two-sphere of $`(x, q)` sends the north pole to $`x`. -/
 @[simp]
 theorem twoFieldSphereFamily_north (xq : twoFieldEquators u v) :
     twoFieldSphereFamily h hu hv xq Sphere2.north = xq.val.1 := by
@@ -434,8 +455,8 @@ theorem twoFieldSphereFamily_north (xq : twoFieldEquators u v) :
     twoFieldSphereFamily_sphereCollapse]
   exact GenLoop.boundary _ _ zero_mem_cubeBoundary
 
-/-- **The family of two-spheres lies over the sphere**: evaluation at the north pole sends the
-two-sphere of `(x, q)` to `x`. -/
+/-- *The family of two-spheres lies over the sphere*: evaluation at the north pole sends the
+two-sphere of $`(x, q)` to $`x`. -/
 @[simp]
 theorem mappingSpaceEval_comp_twoFieldSphereFamily :
     (mappingSpaceEval Sphere2.north).comp (twoFieldSphereFamily h hu hv) =
@@ -443,7 +464,7 @@ theorem mappingSpaceEval_comp_twoFieldSphereFamily :
   ext xq
   simp
 
-/-- The two-sphere of the point `(x, x)` of the space of equators is constant at `x`. -/
+/-- The two-sphere of the point $`(x, x)` of the space of equators is constant at {lean}`x`. -/
 @[simp]
 theorem twoFieldSphereFamily_self (x : sphere (0 : E) 1) :
     twoFieldSphereFamily h hu hv ⟨(x, x), mk_self_mem_twoFieldEquators (h x)⟩ =
@@ -452,16 +473,18 @@ theorem twoFieldSphereFamily_self (x : sphere (0 : E) 1) :
   obtain ⟨y, rfl⟩ := sphereCollapse_surjective 2 Sphere2.north z
   exact Subtype.ext (by simp)
 
-/-- **The two-spheres over a point.** Over `x`, the family `σ` restricts to the fibre
-`Σₓ = {(x', q) ∈ Σ | x' = x}` as a family of based maps `(S², north) → (Sⁿ, x)`: the map that
-Definition 6.14 of Barraud–Damian–Humilière–Oancea reads in the double loop space `Ω²Sⁿ`. -/
+/-- *The two-spheres over a point.* Over {lean}`x`, the family $`\sigma` restricts to the fibre
+$`\Sigma_x = \{(x', q) \in \Sigma \mid x' = x\}` as a family of based maps
+$`(S^2, \operatorname{north}) \to (S^n, x)`: the map that Definition 6.14 of
+Barraud–Damian–Humilière–Oancea reads in the double loop space $`\Omega^2S^n`. -/
 def twoFieldSphereFamilyFiber (x : sphere (0 : E) 1) :
     C({xq : twoFieldEquators u v // xq.val.1 = x},
       BasedMap Sphere2 (sphere (0 : E) 1) Sphere2.north x) :=
   BasedMap.lift ((twoFieldSphereFamily h hu hv).comp ⟨Subtype.val, continuous_subtypeVal⟩)
     fun xq ↦ by simpa using xq.property
 
-/-- The based two-sphere of a point `(x, q)` of the fibre over `x` is the two-sphere of `(x, q)`. -/
+/-- The based two-sphere of a point $`(x, q)` of the fibre over {lean}`x` is the two-sphere of
+$`(x, q)`. -/
 @[simp]
 theorem coe_twoFieldSphereFamilyFiber_apply (x : sphere (0 : E) 1)
     (xq : {xq : twoFieldEquators u v // xq.val.1 = x}) :

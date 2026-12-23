@@ -9,51 +9,58 @@ public import TauCeti.AlgebraicTopology.Sphere.Stiefel.SphereFamily
 public import TauCeti.Topology.VectorBundle.SphereBundle.Stiefel
 import TauCeti.Topology.VectorBundle.Section
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibered family of two-spheres of a sphere bundle
 
-Let `E → B` be a real vector bundle whose fibres are real inner product spaces, and let
-`Q = S(E)` be its unit sphere bundle (`TauCeti.sphereBundle`), a bundle of spheres `Sⁿ` over `B`
-when the fibres have dimension `n + 1`. Barraud–Damian–Humilière–Oancea (Proposition 6.23, the
-case of even `n`) take as parameter space over a point `q ∈ Q` the Stiefel manifold of
-orthonormal two-frames of the tangent space at `q` of the sphere fibre through `q`, and put the
-two-spheres of their Example 6.16 into these fibres. Together these frames form the Stiefel
-bundle `Σ = V₃(E)` (`TauCeti.StiefelBundle F E 3`) of orthonormal triples `(q, u, v)` in the
-fibres of `E`, which lies over `Q` by the first vector (`TauCeti.StiefelBundle.sphereProj`).
+Let $`E \to B` be a real vector bundle whose fibres are real inner product spaces, and let
+$`Q = S(E)` be its unit sphere bundle ({name}`TauCeti.sphereBundle`), a bundle of spheres $`S^n`
+over $`B` when the fibres have dimension $`n + 1`. Barraud–Damian–Humilière–Oancea (Proposition
+6.23, the case of even $`n`) take as parameter space over a point $`q \in Q` the Stiefel manifold of
+orthonormal two-frames of the tangent space at $`q` of the sphere fibre through $`q`, and put the
+two-spheres of their Example 6.16 into these fibres. Together these frames form the Stiefel bundle
+$`\Sigma = V_3(E)` ({name}`TauCeti.StiefelBundle` $`F`, $`E`, $`3`) of orthonormal triples
+$`(q, u, v)` in the fibres of $`E`, which lies over $`Q` by the first vector
+({name}`TauCeti.StiefelBundle.sphereProj`).
 
-To a triple `(q, u, v)` in the fibre `E_b` the round two-sphere family of the sphere `S(E_b)`
-(`TauCeti.stiefelSphereFamily`) attaches a map `S² → S(E_b)` sweeping the great two-sphere through
-`q` spanned by `q`, `u` and `v`; including the sphere fibre `S(E_b)` into `Q`
-(`TauCeti.sphereBundleFiberIncl`) gives the family
+To a triple $`(q, u, v)` in the fibre $`E_b` the round two-sphere family of the sphere $`S(E_b)`
+({name}`TauCeti.stiefelSphereFamily`) attaches a map $`S^2 \to S(E_b)` sweeping the great two-sphere
+through $`q` spanned by $`q`, $`u` and $`v`; including the sphere fibre $`S(E_b)` into $`Q`
+({name}`TauCeti.sphereBundleFiberIncl`) gives the family
 
-`σ : Σ → Map(S², Q)` (`TauCeti.stiefelBundleSphereFamily`).
+$`\sigma : \Sigma \to \operatorname{Map}(S^2, Q)` ({forward}`TauCeti.stiefelBundleSphereFamily`).
 
-It is continuous on all of `Σ`, also as the base point moves: the two-sphere of `(q, u, v)` is
-the linear combination of `q`, `u`, `v` whose coefficients are the coordinates of the two-sphere
-of the standard frame of `ℝ³` (`TauCeti.coe_stiefelSphereFamily_apply`), and fibrewise linear
-combinations of continuous maps into a vector bundle are continuous
-(`Continuous.add_totalSpace`, `Continuous.smul_totalSpace`). No continuity of the fibre metric is
-needed.
+It is continuous on all of $`\Sigma`, also as the base point moves: the two-sphere of $`(q, u, v)`
+is the linear combination of $`q`, $`u`, $`v` whose coefficients are the coordinates of the
+two-sphere of the standard frame of $`\mathbb{R}^3` ({name}`TauCeti.coe_stiefelSphereFamily_apply`),
+and fibrewise linear combinations of continuous maps into a vector bundle are continuous
+({name}`Continuous.add_totalSpace`, {name}`Continuous.smul_totalSpace`). No continuity of the fibre
+metric is needed.
 
-The family lies over `Q`: evaluation at the north pole of `S²` is the projection `Σ → Q`
-(`TauCeti.mappingSpaceEval_comp_stiefelBundleSphereFamily`). Over a unit vector `p` of the fibre
-`E_b`, whose fibre in `Σ` consists of the frames of `p^⊥`
-(`TauCeti.StiefelBundle.range_fiberIncl_comp_stiefelFrameIncl`), it is the based family
-`σ_p : V₂(p^⊥) → Map_*(S², S(E_b))` of the sphere `S(E_b)` (`TauCeti.stiefelSphereFamilyFiber`)
-followed by the inclusion `Map_*(S², S(E_b)) → Map_*(S², Q)` of based maps induced by the sphere
-fibre (`TauCeti.stiefelBundleSphereFamily_fiberIncl_stiefelFrameIncl`). This is the compatibility
-of the fibre of `σ` with the based loop inclusion `Ω²Sⁿ → Ω²Q` through which the source compares
-the fibre class of `σ` with the class of Proposition 6.17.
+The family lies over $`Q`: evaluation at the north pole of $`S^2` is the projection $`\Sigma \to Q`
+({forward}`TauCeti.mappingSpaceEval_comp_stiefelBundleSphereFamily`). Over a unit vector $`p` of the
+fibre $`E_b`, whose fibre in $`\Sigma` consists of the frames of $`p^\perp`
+({name}`TauCeti.StiefelBundle.range_fiberIncl_comp_stiefelFrameIncl`), it is the based family
+$`\sigma_p : V_2(p^\perp) \to \operatorname{Map}_*(S^2, S(E_b))` of the sphere $`S(E_b)`
+({name}`TauCeti.stiefelSphereFamilyFiber`) followed by the inclusion
+$`\operatorname{Map}_*(S^2, S(E_b)) \to \operatorname{Map}_*(S^2, Q)` of based maps induced by the
+sphere fibre ({forward}`TauCeti.stiefelBundleSphereFamily_fiberIncl_stiefelFrameIncl`). This is the
+compatibility of the fibre of $`\sigma` with the based loop inclusion $`\Omega^2S^n \to \Omega^2Q`
+through which the source compares the fibre class of $`\sigma` with the class of Proposition 6.17.
 
 ## Main declarations
 
-* `TauCeti.stiefelBundleSphereFamily`: the family `σ : V₃(E) → Map(S², S(E))`.
-* `TauCeti.mappingSpaceEval_comp_stiefelBundleSphereFamily`: it lies over `S(E)`.
-* `TauCeti.stiefelBundleSphereFamily_fiberIncl`: on the frames of one fibre it is the family of
-  two-spheres of the sphere of that fibre.
-* `TauCeti.stiefelBundleSphereFamily_fiberIncl_stiefelFrameIncl`: over a point `p` of `S(E)` it is
-  the based family `σ_p` followed by the inclusion of the sphere fibre through `p`.
+* {forward}`TauCeti.stiefelBundleSphereFamily`: the family
+  $`\sigma : V_3(E) \to \operatorname{Map}(S^2, S(E))`.
+* {forward}`TauCeti.mappingSpaceEval_comp_stiefelBundleSphereFamily`: it lies over $`S(E)`.
+* {forward}`TauCeti.stiefelBundleSphereFamily_fiberIncl`: on the frames of one fibre it is the
+  family of two-spheres of the sphere of that fibre.
+* {forward}`TauCeti.stiefelBundleSphereFamily_fiberIncl_stiefelFrameIncl`: over a point $`p` of
+  $`S(E)` it is the based family $`\sigma_p` followed by the inclusion of the sphere fibre through
+  $`p`.
 
 ## References
 
@@ -78,11 +85,11 @@ variable {B : Type w} [TopologicalSpace B] (F : Type*) [NormedAddCommGroup F] [N
   (E : B → Type w) [∀ b, NormedAddCommGroup (E b)] [∀ b, InnerProductSpace ℝ (E b)]
   [TopologicalSpace (TotalSpace F E)] [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **The family `σ : V₃(E) → Map(S², S(E))` of two-spheres of a sphere bundle**
-(Barraud–Damian–Humilière–Oancea, Proposition 6.23). An orthonormal triple `(q, u, v)` of the
-fibre `E_b` goes to the two-sphere `σ_{q,u,v}` of the sphere `S(E_b)`
-(`TauCeti.stiefelSphereFamily`) through `q` spanned by `q`, `u` and `v`, included into the
-sphere bundle `S(E)`. -/
+/-- *The family $`\sigma : V_3(E) \to \operatorname{Map}(S^2, S(E))` of two-spheres of a sphere
+bundle* (Barraud–Damian–Humilière–Oancea, Proposition 6.23). An orthonormal triple $`(q, u, v)` of
+the fibre $`E_b` goes to the two-sphere $`\sigma_{q,u,v}` of the sphere $`S(E_b)`
+({name}`TauCeti.stiefelSphereFamily`) through $`q` spanned by $`q`, $`u` and $`v`, included into the
+sphere bundle $`S(E)`. -/
 def stiefelBundleSphereFamily : C(StiefelBundle F E 3, C(Sphere2, sphereBundle F E)) :=
   ContinuousMap.curry
     { toFun := fun q ↦ sphereBundleFiberIncl F E q.1.proj (stiefelSphereFamily q.1.frame q.2)
@@ -113,8 +120,8 @@ theorem stiefelBundleSphereFamily_apply (p : StiefelBundle F E 3) (w : Sphere2) 
       sphereBundleFiberIncl F E p.proj (stiefelSphereFamily p.frame w) :=
   (rfl)
 
-/-- **On the frames of one fibre, `σ` is the family of two-spheres of the sphere of that fibre**,
-followed by the inclusion of that sphere into the sphere bundle. -/
+/-- *On the frames of one fibre, $`\sigma` is the family of two-spheres of the sphere of that
+fibre*, followed by the inclusion of that sphere into the sphere bundle. -/
 @[simp]
 theorem stiefelBundleSphereFamily_fiberIncl (b : B) (x : stiefel (E b) 3) :
     stiefelBundleSphereFamily F E (StiefelBundle.fiberIncl F E 3 b x) =
@@ -122,8 +129,8 @@ theorem stiefelBundleSphereFamily_fiberIncl (b : B) (x : stiefel (E b) 3) :
   rw [StiefelBundle.fiberIncl_apply]
   rfl
 
-/-- **The family `σ` lies over the projection to the first vector**: the north pole of the
-two-sphere of `(q, u, v)` goes to `q`. -/
+/-- *The family $`\sigma` lies over the projection to the first vector*: the north pole of the
+two-sphere of $`(q, u, v)` goes to $`q`. -/
 @[simp]
 theorem stiefelBundleSphereFamily_apply_north (p : StiefelBundle F E 3) :
     stiefelBundleSphereFamily F E p Sphere2.north = StiefelBundle.sphereProj F 3 0 p := by
@@ -134,19 +141,21 @@ theorem stiefelBundleSphereFamily_apply_north (p : StiefelBundle F E 3) :
   exact h.symm
 
 variable (F E) in
-/-- The family `σ` is a map over the sphere bundle `S(E)`, from the projection `V₃(E) → S(E)` to
-the first vector to evaluation `Map(S², S(E)) → S(E)` at the north pole. -/
+/-- The family $`\sigma` is a map over the sphere bundle $`S(E)`, from the projection
+$`V_3(E) \to S(E)` to the first vector to evaluation $`\operatorname{Map}(S^2, S(E)) \to S(E)` at
+the north pole. -/
 theorem mappingSpaceEval_comp_stiefelBundleSphereFamily :
     mappingSpaceEval Sphere2.north ∘ stiefelBundleSphereFamily F E =
       StiefelBundle.sphereProj F 3 0 :=
   funext fun p ↦ (mappingSpaceEval_apply _ _).trans (stiefelBundleSphereFamily_apply_north p)
 
-/-- **Over a point `p` of the sphere bundle, `σ` is the based family `σ_p` of the sphere fibre
-through `p`.** The frames over `p` are the frames `(p, u, v)` with `(u, v)` an orthonormal frame of
-`p^⊥` in the fibre `E_b` (`TauCeti.StiefelBundle.range_fiberIncl_comp_stiefelFrameIncl`), and the
-two-sphere of such a frame is the based two-sphere `σ_{p,u,v}` of the sphere `S(E_b)`
-(`TauCeti.stiefelSphereFamilyFiber`), carried to a based map into `S(E)` by the inclusion of the
-sphere fibre. -/
+/-- *Over a point {lean}`p` of the sphere bundle, $`\sigma` is the based family $`\sigma_p` of the
+sphere fibre through {lean}`p`.* The frames over {lean}`p` are the frames $`(p, u, v)` with
+$`(u, v)` an orthonormal frame of $`p^\perp` in the fibre $`E_b`
+({name}`TauCeti.StiefelBundle.range_fiberIncl_comp_stiefelFrameIncl`), and the two-sphere of such a
+frame is the based two-sphere $`\sigma_{p,u,v}` of the sphere $`S(E_b)`
+({name}`TauCeti.stiefelSphereFamilyFiber`), carried to a based map into $`S(E)` by the inclusion of
+the sphere fibre. -/
 theorem stiefelBundleSphereFamily_fiberIncl_stiefelFrameIncl (b : B) (p : sphere (0 : E b) 1)
     (y : stiefel (ℝ ∙ (p : E b))ᗮ 2) :
     stiefelBundleSphereFamily F E (StiefelBundle.fiberIncl F E 3 b (stiefelFrameIncl p 2 y)) =

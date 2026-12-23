@@ -8,35 +8,43 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.AlgebraicTopology.FundamentalGroup.OuterAction
 public import TauCeti.GroupTheory.Automorphism.InfiniteCyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outer action of homeomorphisms of the circle on its fundamental group
 
-Identify `π₁(S¹, x)` with `ℤ` by the degree (`Circle.fundamentalGroupMulEquiv`). Every
-automorphism of `π₁(S¹, x)` is therefore the identity or the inversion
-(`MulAut.eq_one_or_apply_eq_inv_of_mulEquiv_int`), and the reflection `z ↦ z⁻¹`, complex
-conjugation on the unit circle, acts on `π₁(S¹, x)` by negation along any path from `x` to its image
-(`Circle.fundamentalGroupMulEquiv_homeomorphMulAutOfPath_inv`). Since `π₁(S¹, x)` is commutative,
-inner automorphisms are trivial (`TauCeti.OuterAut.mulEquivOfIsMulCommutative`), so the outer action
-`TauCeti.homeomorphOuterAction x : (S¹ ≃ₜ S¹) →* Out(π₁(S¹, x))` sends the reflection to a
-nontrivial class (`Circle.homeomorphOuterAction_inv_ne_one`), it is onto
-(`Circle.homeomorphOuterAction_surjective`), and `Out(π₁(S¹, x))` has exactly two elements
-(`Circle.natCard_outerAut_fundamentalGroup`). The outer action descends to the full mapping
-class group as `TauCeti.mappingClassOuterAction x`, built with `MappingClassGroupFull.lift`, so
-that map is onto the two-element group `Out(π₁(S¹, x))` as well
-(`Circle.mappingClassOuterAction_surjective`).
+Identify $`\pi_1(S^1, x)` with $`\mathbb{Z}` by the degree
+({name}`Circle.fundamentalGroupMulEquiv`). Every automorphism of $`\pi_1(S^1, x)` is therefore the
+identity or the inversion ({name}`MulAut.eq_one_or_apply_eq_inv_of_mulEquiv_int`), and the
+reflection $`z \mapsto z^{-1}`, complex conjugation on the unit circle, acts on $`\pi_1(S^1, x)` by
+negation along any path from $`x` to its image
+({forward}`Circle.fundamentalGroupMulEquiv_homeomorphMulAutOfPath_inv`). Since $`\pi_1(S^1, x)` is
+commutative, inner automorphisms are trivial ({name}`TauCeti.OuterAut.mulEquivOfIsMulCommutative`),
+so the outer action $`\operatorname{homeomorphOuterAction}(x)`, a monoid homomorphism from the group
+of homeomorphisms $`S^1 \simeq_t S^1` to $`\operatorname{Out}(\pi_1(S^1, x))` sends the reflection
+to a nontrivial class ({forward}`Circle.homeomorphOuterAction_inv_ne_one`), it is onto
+({forward}`Circle.homeomorphOuterAction_surjective`), and $`\operatorname{Out}(\pi_1(S^1, x))` has
+exactly two elements ({forward}`Circle.natCard_outerAut_fundamentalGroup`). The outer action
+descends to the full mapping class group as {name}`TauCeti.mappingClassOuterAction` at $`x`, built
+with {name (full := TauCeti.MappingClassGroupFull.lift)}`MappingClassGroupFull.lift`, so that map is
+onto the two-element group $`\operatorname{Out}(\pi_1(S^1, x))` as well
+({forward}`Circle.mappingClassOuterAction_surjective`).
 
 ## Main results
 
-* `Circle.fundamentalGroupMulEquiv_homeomorphMulAutOfPath_inv`: the reflection acts by negation.
-* `Circle.homeomorphOuterAction_inv_ne_one`: its outer class is nontrivial.
-* `Circle.outerAut_eq_one_or_eq_homeomorphOuterAction_inv`: every outer automorphism of
-  `π₁(S¹, x)` is trivial or the class of the reflection.
-* `Circle.homeomorphOuterAction_surjective`: every outer automorphism of `π₁(S¹, x)` comes from a
-  homeomorphism.
-* `Circle.mappingClassOuterAction_surjective`: the same holds for the outer action of the full
-  mapping class group.
-* `Circle.natCard_outerAut_fundamentalGroup`: `Out(π₁(S¹, x))` has two elements.
+* {forward}`Circle.fundamentalGroupMulEquiv_homeomorphMulAutOfPath_inv`: the reflection acts by
+  negation.
+* {forward}`Circle.homeomorphOuterAction_inv_ne_one`: its outer class is nontrivial.
+* {forward}`Circle.outerAut_eq_one_or_eq_homeomorphOuterAction_inv`: every outer automorphism of
+  $`\pi_1(S^1, x)` is trivial or the class of the reflection.
+* {forward}`Circle.homeomorphOuterAction_surjective`: every outer automorphism of $`\pi_1(S^1, x)`
+  comes from a homeomorphism.
+* {forward}`Circle.mappingClassOuterAction_surjective`: the same holds for the outer action of the
+  full mapping class group.
+* {forward}`Circle.natCard_outerAut_fundamentalGroup`: $`\operatorname{Out}(\pi_1(S^1, x))` has two
+  elements.
 -/
 
 public section
@@ -47,8 +55,9 @@ namespace Circle
 
 variable {x : Circle}
 
-/-- **The reflection acts on `π₁(S¹)` by negation.** For any path `δ` from `x` to `x⁻¹`, the
-automorphism of `π₁(S¹, x)` induced by `z ↦ z⁻¹` and transport back along `δ` inverts the degree. -/
+/-- *The reflection acts on $`\pi_1(S^1)` by negation.* For any path {lean}`δ` from {lean}`x` to
+$`x^{-1}`, the automorphism of $`\pi_1(S^1, x)` induced by $`z \mapsto z^{-1}` and transport back
+along {lean}`δ` inverts the degree. -/
 @[simp]
 theorem fundamentalGroupMulEquiv_homeomorphMulAutOfPath_inv
     (δ : Path x (Homeomorph.inv Circle x)) (y : FundamentalGroup Circle x) :
@@ -63,7 +72,7 @@ theorem fundamentalGroupMulEquiv_homeomorphMulAutOfPath_inv
   rw [h]
   exact congrArg _ ((degree_congr _ γ.inv fun _ ↦ rfl).trans (degree_inv γ))
 
-/-- **The reflection has nontrivial outer action on `π₁(S¹)`.** -/
+/-- *The reflection has nontrivial outer action on $`\pi_1(S^1)`.* -/
 theorem homeomorphOuterAction_inv_ne_one :
     homeomorphOuterAction x (Homeomorph.inv Circle) ≠ 1 := by
   let δ := PathConnectedSpace.somePath x (Homeomorph.inv Circle x)
@@ -77,7 +86,7 @@ theorem homeomorphOuterAction_inv_ne_one :
   rw [hδ, MulAut.one_apply, MulEquiv.apply_symm_apply] at h
   exact absurd (Multiplicative.ofAdd.injective (h.trans (ofAdd_neg 1).symm)) (by decide)
 
-/-- **Every outer automorphism of `π₁(S¹)` is trivial or the class of the reflection.** -/
+/-- *Every outer automorphism of $`\pi_1(S^1)` is trivial or the class of the reflection.* -/
 theorem outerAut_eq_one_or_eq_homeomorphOuterAction_inv
     (q : OuterAut (FundamentalGroup Circle x)) :
     q = 1 ∨ q = homeomorphOuterAction x (Homeomorph.inv Circle) := by
@@ -89,14 +98,14 @@ theorem outerAut_eq_one_or_eq_homeomorphOuterAction_inv
   · exact Or.inr (congrArg _ (MulEquiv.ext fun y ↦ (fundamentalGroupMulEquiv x).injective <| by
       rw [h, map_inv, fundamentalGroupMulEquiv_homeomorphMulAutOfPath_inv]))
 
-/-- **Every outer automorphism of `π₁(S¹)` comes from a homeomorphism**: from the identity or
+/-- *Every outer automorphism of $`\pi_1(S^1)` comes from a homeomorphism*: from the identity or
 from the reflection. -/
 theorem homeomorphOuterAction_surjective :
     Function.Surjective (homeomorphOuterAction x : (Circle ≃ₜ Circle) →* _) := fun q ↦ by
   rcases outerAut_eq_one_or_eq_homeomorphOuterAction_inv q with rfl | rfl
   exacts [⟨1, map_one _⟩, ⟨_, rfl⟩]
 
-/-- **Every outer automorphism of `π₁(S¹)` comes from a mapping class**: the outer action of the
+/-- *Every outer automorphism of $`\pi_1(S^1)` comes from a mapping class*: the outer action of the
 full mapping class group of the circle is onto. -/
 theorem mappingClassOuterAction_surjective :
     Function.Surjective (mappingClassOuterAction x : MappingClassGroupFull Circle →* _) := by
@@ -104,8 +113,8 @@ theorem mappingClassOuterAction_surjective :
   obtain ⟨f, rfl⟩ := homeomorphOuterAction_surjective q
   exact ⟨MappingClassGroupFull.mk Circle f, mappingClassOuterAction_mk_eq_homeomorphOuterAction x f⟩
 
-/-- **`Out(π₁(S¹)) = Out(ℤ)` has two elements**, the classes of the identity and of the
-reflection. -/
+/-- *$`\operatorname{Out}(\pi_1(S^1)) = \operatorname{Out}(\mathbb{Z})` has two elements*, the
+classes of the identity and of the reflection. -/
 theorem natCard_outerAut_fundamentalGroup :
     Nat.card (OuterAut (FundamentalGroup Circle x)) = 2 :=
   Nat.card_eq_two_iff.2 ⟨1, homeomorphOuterAction x (Homeomorph.inv Circle),

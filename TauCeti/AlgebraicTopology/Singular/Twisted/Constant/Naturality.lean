@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 
+set_option doc.verso true
+
 /-!
 # The constant-system comparison for relative singular homology
 
@@ -16,14 +18,15 @@ sequences of chains, and hence the connecting maps in the long exact sequences, 
 change of sign. These identities allow calculations with ordinary relative homology to be
 used in the local-coefficient theory.
 
-The restriction and pullback of a constant system are identified with the constant system
-by `LocalCoefficientSystem.pullbackConstantIso`. In particular, the pair-map square retains
-the coefficient comparison on its source rather than treating pullback as a strict equality.
+The restriction and pullback of a constant system are identified with the constant system by
+{name (full := TauCeti.LocalCoefficientSystem.pullbackConstantIso)}`LocalCoefficientSystem.pullbackConstantIso`.
+In particular, the pair-map square retains the coefficient comparison on its source rather than
+treating pullback as a strict equality.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Chapters VII–VIII.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* A. Dold, _Lectures on Algebraic Topology_, Chapters VII–VIII.
 -/
 
 public section
@@ -71,7 +74,7 @@ lemma twistedChainComplexConstantIso_hom_pair_naturality (f : P ⟶ Q) :
       rfl
 
 /-- The inverse of the constant-system comparison on relative chains is natural in maps of pairs:
-the inverse form of `TopPair.twistedChainComplexConstantIso_hom_pair_naturality`. -/
+the inverse form of {name}`TopPair.twistedChainComplexConstantIso_hom_pair_naturality`. -/
 @[reassoc]
 lemma twistedChainComplexConstantIso_inv_pair_naturality (f : P ⟶ Q) :
     singularChainComplexMap f M ≫ (Q.twistedChainComplexConstantIso M).inv =
@@ -98,7 +101,7 @@ lemma twistedHomologyConstantIso_hom_pair_naturality (f : P ⟶ Q) (n : ℕ) :
     twistedHomologyMap, twistedHomologyCoefficientMap] using h
 
 /-- The inverse of the constant-system comparison on relative homology is natural in maps of
-pairs: the inverse form of `TopPair.twistedHomologyConstantIso_hom_pair_naturality`. -/
+pairs: the inverse form of {name}`TopPair.twistedHomologyConstantIso_hom_pair_naturality`. -/
 @[reassoc]
 lemma twistedHomologyConstantIso_inv_pair_naturality (f : P ⟶ Q) (n : ℕ) :
     P.singularHomologyMap f M n ≫ (Q.twistedHomologyConstantIso M n).inv =

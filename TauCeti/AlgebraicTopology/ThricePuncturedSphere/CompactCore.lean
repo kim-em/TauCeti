@@ -8,47 +8,54 @@ module
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.PuncturedNeighborhoods
 public import TauCeti.Topology.Covering.Finite.Basic
 public import TauCeti.Topology.Covering.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact cores of the thrice-punctured sphere
 
-For `ρ > 0`, the *compact core* `compactCore ρ` of `ℂ ∖ {0, 1}` is the set of points at distance
-at least `ρ` from each of the three punctures, measured in the standard local coordinate `z`,
-`1 - z` or `1 / z` at `0`, `1` or `∞`:
+For $`\rho > 0`, the _compact core_
+{forward_lean (ns := TauCeti.ThricePuncturedSphere.Puncture)}`compactCore ρ` of
+$`\mathbb{C} \setminus \{0, 1\}` is the set of points at distance at least $`\rho` from each of the
+three punctures, measured in the standard local coordinate $`z`, $`1 - z` or $`1 / z` at $`0`, $`1`
+or $`\infty`:
 
-  `compactCore ρ = {z | ρ ≤ ‖z‖ ∧ ρ ≤ ‖z - 1‖ ∧ ‖z‖ ≤ ρ⁻¹}`.
+  $`\operatorname{compactCore}(\rho) = \{z \mid \rho \le \|z\| \wedge \rho \le \|z - 1\| \wedge \|z\| \le \rho^{-1}\}`.
 
-It is compact, and every compact subset of `ℂ ∖ {0, 1}` lies in one of them, so the complements
-of the compact cores form a basis of the cocompact filter: going to infinity in `ℂ ∖ {0, 1}`
-means approaching one of the three punctures. The core of radius `1 / 2` is the complement of
-the three standard punctured neighbourhoods.
+It is compact, and every compact subset of $`\mathbb{C} \setminus \{0, 1\}` lies in one of them, so
+the complements of the compact cores form a basis of the cocompact filter: going to infinity in
+$`\mathbb{C} \setminus \{0, 1\}` means approaching one of the three punctures. The core of radius
+$`1 / 2` is the complement of the three standard punctured neighbourhoods.
 
-A finite cover of `ℂ ∖ {0, 1}` is a proper map, so the preimage of every compact core is compact.
-This is the compactness input for filling in the punctures of a finite cover: for small `ρ > 0`,
-the cover is the union of the compact preimage of `compactCore ρ` and of its parts over the closed
-punctured discs `0 < ‖w‖ ≤ ρ` in the coordinates `w` at `0`, `1` and `∞`. In the filling charts,
-each of these parts becomes a finite union of closed discs, hence compact, once its centres are
-added.
+A finite cover of $`\mathbb{C} \setminus \{0, 1\}` is a proper map, so the preimage of every compact
+core is compact. This is the compactness input for filling in the punctures of a finite cover: for
+small $`\rho > 0`, the cover is the union of the compact preimage of
+{forward_lean (ns := TauCeti.ThricePuncturedSphere.Puncture)}`compactCore ρ` and of its parts over
+the closed punctured discs $`0 < \|w\| \le \rho` in the coordinates $`w` at $`0`, $`1` and
+$`\infty`. In the filling charts, each of these parts becomes a finite union of closed discs, hence
+compact, once its centres are added.
 
 ## Main definitions
 
-* `TauCeti.ThricePuncturedSphere.compactCore`: the points at distance at least `ρ` from the
-  three punctures.
+* {forward}`TauCeti.ThricePuncturedSphere.compactCore`: the points at distance at least $`\rho` from
+  the three punctures.
 
 ## Main results
 
-* `TauCeti.ThricePuncturedSphere.isCompact_compactCore`: the compact cores are compact.
-* `TauCeti.ThricePuncturedSphere.exists_subset_compactCore`: every compact set lies in a compact
+* {forward}`TauCeti.ThricePuncturedSphere.isCompact_compactCore`: the compact cores are compact.
+* {forward}`TauCeti.ThricePuncturedSphere.exists_subset_compactCore`: every compact set lies in a
+  compact core.
+* {forward}`TauCeti.ThricePuncturedSphere.hasBasis_cocompact`: the complements of the compact cores
+  form a basis of the cocompact filter.
+* {forward}`TauCeti.ThricePuncturedSphere.compactCore_one_half`: the compact core of radius $`1 / 2`
+  is the complement of the three standard punctured neighbourhoods.
+* {forward}`TauCeti.ThricePuncturedSphere.Puncture.mem_compactCore_iff`: on the standard punctured
+  neighbourhood of a puncture, the compact core of radius $`\rho > 0` is cut out by the standard
+  coordinate having norm at least $`2 \cdot \rho`.
+* {forward}`IsCoveringMap.isCompact_preimage_compactCore`: a covering map of
+  $`\mathbb{C} \setminus \{0, 1\}` with one finite fibre has compact preimage over every compact
   core.
-* `TauCeti.ThricePuncturedSphere.hasBasis_cocompact`: the complements of the compact cores form a
-  basis of the cocompact filter.
-* `TauCeti.ThricePuncturedSphere.compactCore_one_half`: the compact core of radius `1 / 2` is the
-  complement of the three standard punctured neighbourhoods.
-* `TauCeti.ThricePuncturedSphere.Puncture.mem_compactCore_iff`: on the standard punctured
-  neighbourhood of a puncture, the compact core of radius `ρ > 0` is cut out by the standard
-  coordinate having norm at least `2 * ρ`.
-* `IsCoveringMap.isCompact_preimage_compactCore`: a covering map of `ℂ ∖ {0, 1}` with one finite
-  fibre has compact preimage over every compact core.
 
 ## References
 
@@ -65,10 +72,11 @@ namespace TauCeti
 
 namespace ThricePuncturedSphere
 
-/-- The **compact core** of radius `ρ` of the thrice-punctured sphere: the points at distance at
-least `ρ` from `0` and from `1`, and at distance at most `ρ⁻¹` from `0`. In the standard local
-coordinates `z`, `1 - z` and `1 / z` at the three punctures, for `ρ > 0` these are the points whose
-coordinate has norm at least `ρ`. For `ρ ≤ 0`, the compact core is empty. -/
+/-- The *compact core* of radius {lean}`ρ` of the thrice-punctured sphere: the points at distance at
+least {lean}`ρ` from $`0` and from $`1`, and at distance at most $`\rho^{-1}` from $`0`. In the
+standard local coordinates $`z`, $`1 - z` and $`1 / z` at the three punctures, for $`\rho > 0` these
+are the points whose coordinate has norm at least {lean}`ρ`. For $`\rho \le 0`, the compact core is
+empty. -/
 def compactCore (ρ : ℝ) : Set ThricePuncturedSphere :=
   {z | ρ ≤ ‖(z : ℂ)‖ ∧ ρ ≤ ‖(z : ℂ) - 1‖ ∧ ‖(z : ℂ)‖ ≤ ρ⁻¹}
 
@@ -77,8 +85,8 @@ theorem mem_compactCore {ρ : ℝ} {z : ThricePuncturedSphere} :
     z ∈ compactCore ρ ↔ ρ ≤ ‖(z : ℂ)‖ ∧ ρ ≤ ‖(z : ℂ) - 1‖ ∧ ‖(z : ℂ)‖ ≤ ρ⁻¹ :=
   Iff.rfl
 
-/-- The compact core is compact: for `ρ > 0` its image in `ℂ` is closed and bounded and avoids the
-two finite punctures, and for `ρ ≤ 0` it is empty. -/
+/-- The compact core is compact: for $`\rho > 0` its image in $`\mathbb{C}` is closed and bounded
+and avoids the two finite punctures, and for $`\rho \le 0` it is empty. -/
 theorem isCompact_compactCore (ρ : ℝ) : IsCompact (compactCore ρ) := by
   rcases le_or_gt ρ 0 with hρ | hρ
   · have hempty : compactCore ρ = ∅ := eq_empty_of_forall_notMem fun z hz ↦
@@ -97,7 +105,7 @@ theorem isCompact_compactCore (ρ : ℝ) : IsCompact (compactCore ρ) := by
       sub_ne_zero.mp (norm_pos_iff.mp (hρ.trans_le h1))⟩, rfl⟩
   exact isOpenEmbedding_coe.isInducing.isCompact_preimage' hK hrange
 
-/-- **Every compact subset of the thrice-punctured sphere lies in a compact core**: on a compact
+/-- *Every compact subset of the thrice-punctured sphere lies in a compact core*: on a compact
 set, the distances to the three punctures in their local coordinates are bounded below by a
 positive constant. -/
 theorem exists_subset_compactCore {K : Set ThricePuncturedSphere} (hK : IsCompact K) :
@@ -131,9 +139,9 @@ theorem hasBasis_cocompact :
     (fun _ hK ↦ (exists_subset_compactCore hK).imp fun _ h ↦ ⟨h.1, compl_subset_compl.mpr h.2⟩)
     fun ρ _ ↦ ⟨_, isCompact_compactCore ρ, subset_rfl⟩
 
-/-- On the standard punctured neighbourhood of a puncture, the compact core of radius `ρ > 0`
-consists of the points whose standard coordinate has norm at least `2 * ρ`: the cores are the
-complements of the punctured discs of radius `2 * ρ` about the three punctures in these
+/-- On the standard punctured neighbourhood of a puncture, the compact core of radius $`\rho > 0`
+consists of the points whose standard coordinate has norm at least $`2 \cdot \rho`: the cores are
+the complements of the punctured discs of radius $`2 \cdot \rho` about the three punctures in these
 coordinates. -/
 theorem Puncture.mem_compactCore_iff (q : Puncture) {ρ : ℝ} (hρ : 0 < ρ)
     {z : ThricePuncturedSphere} (hz : z ∈ q.neighborhood) :
@@ -170,8 +178,8 @@ theorem Puncture.mem_compactCore_iff (q : Puncture) {ρ : ℝ} (hρ : 0 < ρ)
     have := hinv.2 (by linarith)
     exact ⟨by linarith, by linarith, h⟩
 
-/-- The compact core of radius `1 / 2` is the complement of the three standard punctured
-neighbourhoods of `0`, `1` and `∞`. -/
+/-- The compact core of radius $`1 / 2` is the complement of the three standard punctured
+neighbourhoods of $`0`, $`1` and $`\infty`. -/
 theorem compactCore_one_half : compactCore (1 / 2) =
     (puncturedNeighborhoodZero ∪ puncturedNeighborhoodOne ∪ puncturedNeighborhoodInf)ᶜ := by
   ext z
@@ -181,7 +189,7 @@ end ThricePuncturedSphere
 
 open ThricePuncturedSphere
 
-/-- **The compact core of a finite cover.** A covering map of the thrice-punctured sphere with one
+/-- *The compact core of a finite cover.* A covering map of the thrice-punctured sphere with one
 finite fibre has finite fibres everywhere, so it is proper and the preimage of every compact core
 is compact. -/
 theorem _root_.IsCoveringMap.isCompact_preimage_compactCore {E : Type*} [TopologicalSpace E]

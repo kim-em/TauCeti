@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocallyFinite.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Reindex
 
+set_option doc.verso true
+
 /-!
 # Simplicial reindexing of locally finite twisted chains
 
@@ -18,7 +20,7 @@ using simplicial identities to fill locally finite cycles.
 
 ## References
 
-* G. E. Bredon, *Sheaf Theory*, 2nd ed., Chapter V.
+* G. E. Bredon, _Sheaf Theory_, 2nd ed., Chapter V.
 -/
 
 public section

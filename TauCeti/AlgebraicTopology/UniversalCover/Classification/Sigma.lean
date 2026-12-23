@@ -8,31 +8,34 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Monodromy.Equivalence
 public import TauCeti.Topology.Covering.Sigma
 public import TauCeti.Topology.Homotopy.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering spaces of a disjoint union are classified by their monodromy
 
-Let `X i` be a family of path-connected, locally path-connected, semilocally simply connected
-spaces. Their disjoint union is locally path connected but not path connected, so it falls
-outside the standing hypotheses of `TauCeti.CoveringSpace.monodromyEquivalence`; this file proves
-the classification for it anyway.
+Let $`X(i)` be a family of path-connected, locally path-connected, semilocally simply connected
+spaces. Their disjoint union is locally path connected but not path connected, so it falls outside
+the standing hypotheses of {name}`TauCeti.CoveringSpace.monodromyEquivalence`; this file proves the
+classification for it anyway.
 
-Only essential surjectivity has to be redone: monodromy is always faithful, and it is full over
-any locally path-connected base. A functor `F` out of the fundamental groupoid of `Σ i, X i`
-restricts along the inclusion of each summand, each restriction is the monodromy of a covering
-space of that summand, and the disjoint union of those covering spaces is a covering space of
-`Σ i, X i` whose monodromy is `F`. The comparison is natural because a path in a disjoint union
-stays in the summand it starts in, so every morphism of the fundamental groupoid comes from a
+Only essential surjectivity has to be redone: monodromy is always faithful, and it is full over any
+locally path-connected base. A functor $`F` out of the fundamental groupoid of $`\Sigma i, X i`
+restricts along the inclusion of each summand, each restriction is the monodromy of a covering space
+of that summand, and the disjoint union of those covering spaces is a covering space of
+$`\Sigma i, X i` whose monodromy is $`F`. The comparison is natural because a path in a disjoint
+union stays in the summand it starts in, so every morphism of the fundamental groupoid comes from a
 single summand.
 
 ## Main declarations
 
-* `TauCeti.sigmaMonodromyNatIso`: summandwise identifications of monodromy assemble into one
-  over the disjoint union.
-* `TauCeti.CoveringSpace.exists_monodromyFunctor_iso_sigma`: every functor out of the fundamental
-  groupoid of a disjoint union is the monodromy of a covering space.
-* `TauCeti.CoveringSpace.sigmaMonodromyEquivalence`: **covering spaces of a disjoint union of
-  nice spaces are equivalent to functors from its fundamental groupoid to types.**
+* {forward}`TauCeti.sigmaMonodromyNatIso`: summandwise identifications of monodromy assemble into
+  one over the disjoint union.
+* {forward}`TauCeti.CoveringSpace.exists_monodromyFunctor_iso_sigma`: every functor out of the
+  fundamental groupoid of a disjoint union is the monodromy of a covering space.
+* {forward}`TauCeti.CoveringSpace.sigmaMonodromyEquivalence`: *covering spaces of a disjoint union
+  of nice spaces are equivalent to functors from its fundamental groupoid to types.*
 -/
 
 public section
@@ -47,9 +50,9 @@ namespace TauCeti
 variable {ι : Type u} {E X : ι → Type u} [∀ i, TopologicalSpace (E i)]
   [∀ i, TopologicalSpace (X i)]
 
-/-- **Summandwise identifications of monodromy assemble over a disjoint union.** If the monodromy
-functor of `f i` is isomorphic to the restriction of `G` to the `i`-th summand for every `i`,
-then the monodromy functor of the disjoint union of the `f i` is isomorphic to `G`. -/
+/-- *Summandwise identifications of monodromy assemble over a disjoint union.* If the monodromy
+functor of $`f(i)` is isomorphic to the restriction of {lean}`G` to the $`i`-th summand for every
+$`i`, then the monodromy functor of the disjoint union of the $`f(i)` is isomorphic to {lean}`G`. -/
 def sigmaMonodromyNatIso (f : ∀ i, E i → X i)
     (hf : ∀ i, IsCoveringMap (f i)) (G : FundamentalGroupoid (Σ i, X i) ⥤ Type u)
     (e : ∀ i, (hf i).monodromyFunctor ≅
@@ -78,8 +81,8 @@ variable [∀ i, PathConnectedSpace (X i)] [∀ i, LocallyPathConnectedSpace (X 
 
 namespace CoveringSpace
 
-/-- **Every functor out of the fundamental groupoid of a disjoint union of nice spaces is the
-monodromy of a covering space.** -/
+/-- *Every functor out of the fundamental groupoid of a disjoint union of nice spaces is the
+monodromy of a covering space.* -/
 theorem exists_monodromyFunctor_iso_sigma (F : FundamentalGroupoid (Σ i, X i) ⥤ Type u) :
     ∃ p : CoveringSpace (TopCat.of (Σ i, X i)),
       Nonempty ((monodromyFunctor (TopCat.of (Σ i, X i))).obj p ≅ F) := by
@@ -98,8 +101,8 @@ theorem exists_monodromyFunctor_iso_sigma (F : FundamentalGroupoid (Σ i, X i) �
     IsCoveringMap.monodromyNatIso Q.isCoveringMap_proj hp h hh ≪≫
       sigmaMonodromyNatIso f hf F fun i => (hq i).some
 
-/-- **The classification of covering spaces of a disjoint union by fundamental-groupoid
-actions.** Over a disjoint union of path-connected, locally path-connected, semilocally simply
+/-- *The classification of covering spaces of a disjoint union by fundamental-groupoid
+actions.* Over a disjoint union of path-connected, locally path-connected, semilocally simply
 connected spaces, monodromy is an equivalence from covering spaces to functors from the
 fundamental groupoid to types. -/
 def sigmaMonodromyEquivalence (X : ι → Type u) [∀ i, TopologicalSpace (X i)]

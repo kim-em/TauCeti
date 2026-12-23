@@ -9,38 +9,42 @@ public import TauCeti.Analysis.Analytic.Complexification.Basic
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.Complex.PiBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexification of real analytic functions on open sets
 
-A real analytic function on an open set `U ⊆ ι → ℝ`, with `ι` finite, extends to a holomorphic
-function on an open neighborhood `W ⊆ ι → ℂ` of the real points of `U`. The neighborhood can be
-chosen invariant under complex conjugation and with real points exactly those of `U`, and the
-extension commutes with conjugation. Such an extension is unique near the real points: two
-holomorphic functions on an open neighborhood of the real points of `U` that agree at those
-points agree on a smaller conjugation-invariant open neighborhood of them.
+A real analytic function on an open set $`U \subseteq \iota \to \mathbb{R}`, with $`\iota` finite,
+extends to a holomorphic function on an open neighborhood $`W \subseteq \iota \to \mathbb{C}` of the
+real points of $`U`. The neighborhood can be chosen invariant under complex conjugation and with
+real points exactly those of $`U`, and the extension commutes with conjugation. Such an extension is
+unique near the real points: two holomorphic functions on an open neighborhood of the real points of
+$`U` that agree at those points agree on a smaller conjugation-invariant open neighborhood of them.
 
-The pointwise statement `AnalyticAt.exists_complexification` gives a holomorphic extension on a
-polydisc (a ball for the sup norm) centred at each real point of `U`. The extensions on two such
-polydiscs agree on their intersection: the intersection is convex, it contains the real part of
-each of its points, and near such a real point both extensions agree with the original function
-on the real points, hence agree by the identity theorem on the real points
-(`AnalyticAt.eventuallyEq_of_eventually_real`). The extensions therefore glue to a function on
-the union of the polydiscs. Shrinking each polydisc so that its real points lie in `U` makes the
-real points of the union exactly `U`, and polydiscs centred at real points are invariant under
+The pointwise statement {name}`AnalyticAt.exists_complexification` gives a holomorphic extension on
+a polydisc (a ball for the sup norm) centred at each real point of $`U`. The extensions on two such
+polydiscs agree on their intersection: the intersection is convex, it contains the real part of each
+of its points, and near such a real point both extensions agree with the original function on the
+real points, hence agree by the identity theorem on the real points
+({name}`AnalyticAt.eventuallyEq_of_eventually_real`). The extensions therefore glue to a function on
+the union of the polydiscs. Shrinking each polydisc so that its real points lie in $`U` makes the
+real points of the union exactly $`U`, and polydiscs centred at real points are invariant under
 conjugation.
 
 ## Main declarations
 
-* `AnalyticOnNhd.exists_complexification`: a real analytic function on an open set extends to a
-  holomorphic function on a conjugation-invariant open neighborhood of its real points.
-* `AnalyticOnNhd.exists_complexification_pi`: the same for real analytic maps to `κ → ℝ`.
-* `AnalyticOnNhd.exists_eqOn_of_forall_real`: uniqueness of such an extension on a
+* {forward}`AnalyticOnNhd.exists_complexification`: a real analytic function on an open set extends
+  to a holomorphic function on a conjugation-invariant open neighborhood of its real points.
+* {forward}`AnalyticOnNhd.exists_complexification_pi`: the same for real analytic maps to
+  $`\kappa \to \mathbb{R}`.
+* {forward}`AnalyticOnNhd.exists_eqOn_of_forall_real`: uniqueness of such an extension on a
   conjugation-invariant open neighborhood of the real points.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2.
 -/
 
@@ -73,9 +77,9 @@ private theorem eqOn_inter_ball_of_forall_real {E : Type*} [NormedAddCommGroup E
     ⟨hwa', hwb'⟩ ((hF _ hwa').eventuallyEq_of_eventually_real (hG _ hwb') ?_)
   filter_upwards [(isOpen_ball.inter isOpen_ball).mem_nhds ⟨hwa, hwb⟩] with v hv using hFG v hv
 
-/-- Holomorphic extensions of a function `g` from real-centred polydiscs around the points of an
-open set `U`, each commuting with conjugation, glue to a holomorphic extension on a
-conjugation-invariant open neighborhood of the real points of `U`. -/
+/-- Holomorphic extensions of a function {lean}`g` from real-centred polydiscs around the points of
+an open set {lean}`U`, each commuting with conjugation, glue to a holomorphic extension on a
+conjugation-invariant open neighborhood of the real points of {lean}`U`. -/
 private theorem exists_complexification_of_local {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [StarAddMonoid E] {U : Set (ι → ℝ)} (hU : IsOpen U) (g : (ι → ℝ) → E)
     (hloc : ∀ x ∈ U, ∃ r > (0 : ℝ), ∃ F : (ι → ℂ) → E,
@@ -129,11 +133,11 @@ private theorem exists_complexification_of_local {E : Type*} [NormedAddCommGroup
 
 namespace AnalyticOnNhd
 
-/-- **Complexification of a real analytic function on an open set.** A function of finitely many
-real variables that is analytic on an open set `U` extends to a function `F` of as many complex
-variables that is complex analytic on an open set `W` whose real points are exactly those of `U`.
-The set `W` is invariant under complex conjugation, `F` agrees with `f` at the real points of
-`U`, and `F` commutes with complex conjugation. -/
+/-- *Complexification of a real analytic function on an open set.* A function of finitely many real
+variables that is analytic on an open set {lean}`U` extends to a function $`F` of as many complex
+variables that is complex analytic on an open set $`W` whose real points are exactly those of
+{lean}`U`. The set $`W` is invariant under complex conjugation, $`F` agrees with {lean}`f` at the
+real points of {lean}`U`, and $`F` commutes with complex conjugation. -/
 theorem exists_complexification {f : (ι → ℝ) → ℝ} {U : Set (ι → ℝ)} (hf : AnalyticOnNhd ℝ f U)
     (hU : IsOpen U) :
     ∃ W : Set (ι → ℂ), IsOpen W ∧ (∀ x : ι → ℝ, (fun i ↦ (x i : ℂ)) ∈ W ↔ x ∈ U) ∧
@@ -142,11 +146,12 @@ theorem exists_complexification {f : (ι → ℝ) → ℝ} {U : Set (ι → ℝ)
   exists_complexification_of_local hU (fun x ↦ (f x : ℂ)) fun x hx ↦
     (hf x hx).exists_complexification
 
-/-- **Complexification of a real analytic map on an open set.** A map from `ι → ℝ` to `κ → ℝ`,
-with `ι` and `κ` finite, that is analytic on an open set `U` extends to a map
-`F : (ι → ℂ) → (κ → ℂ)` that is complex analytic on an open set `W` whose real points are exactly
-those of `U`. The set `W` is invariant under complex conjugation, `F` agrees with `f` at the real
-points of `U`, and `F` commutes with complex conjugation. -/
+/-- *Complexification of a real analytic map on an open set.* A map from $`\iota \to \mathbb{R}` to
+$`\kappa \to \mathbb{R}`, with {lean}`ι` and {lean}`κ` finite, that is analytic on an open set
+{lean}`U` extends to a map $`F : (\iota \to \mathbb{C}) \to (\kappa \to \mathbb{C})` that is complex
+analytic on an open set $`W` whose real points are exactly those of {lean}`U`. The set $`W` is
+invariant under complex conjugation, $`F` agrees with {lean}`f` at the real points of {lean}`U`, and
+$`F` commutes with complex conjugation. -/
 theorem exists_complexification_pi [Fintype κ] {f : (ι → ℝ) → κ → ℝ} {U : Set (ι → ℝ)}
     (hf : AnalyticOnNhd ℝ f U) (hU : IsOpen U) :
     ∃ W : Set (ι → ℂ), IsOpen W ∧ (∀ x : ι → ℝ, (fun i ↦ (x i : ℂ)) ∈ W ↔ x ∈ U) ∧
@@ -156,10 +161,10 @@ theorem exists_complexification_pi [Fintype κ] {f : (ι → ℝ) → κ → ℝ
   exists_complexification_of_local hU (fun x k ↦ (f x k : ℂ)) fun x hx ↦
     (hf x hx).exists_complexification_pi
 
-/-- **Uniqueness of complexifications.** Two complex analytic functions of finitely many variables
-on an open neighborhood `W` of the real points of an open set `U`, agreeing at those real points,
-agree on a smaller open set `V ⊆ W` that is invariant under complex conjugation and whose real
-points are exactly those of `U`. -/
+/-- *Uniqueness of complexifications.* Two complex analytic functions of finitely many variables on
+an open neighborhood {lean}`W` of the real points of an open set {lean}`U`, agreeing at those real
+points, agree on a smaller open set $`V \subseteq W` that is invariant under complex conjugation and
+whose real points are exactly those of {lean}`U`. -/
 theorem exists_eqOn_of_forall_real {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {F G : (ι → ℂ) → E} {U : Set (ι → ℝ)} {W : Set (ι → ℂ)} (hF : AnalyticOnNhd ℂ F W)
     (hG : AnalyticOnNhd ℂ G W) (hU : IsOpen U) (hW : IsOpen W)

@@ -9,57 +9,73 @@ public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 public import TauCeti.AlgebraicTopology.Singular.Pontryagin.MooreLoop
 public import TauCeti.AlgebraicTopology.Sphere.Stiefel.DoubleLoop
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The meridian loops of a sphere as a Pontryagin product
 
-Let `p` be a point of the unit sphere `Sⁿ` of a real inner product space `E`, and let
-`S = S(p^⊥)` be the unit tangent sphere at `p`. For directions `u, w ∈ S` the loop
-`α(u, w) = γ_w · γ_u⁻¹` at `p` (`TauCeti.meridianLoop`) runs to `-p` along the meridian in the
-direction `w` and returns along the meridian in the direction `u`. Fix a direction `u₀ ∈ S`, and
-let
+Let $`p` be a point of the unit sphere $`S^n` of a real inner product space $`E`, and let
+$`S = S(p^\perp)` be the unit tangent sphere at $`p`. For directions $`u, w \in S` the loop
+$`\alpha(u, w) = \gamma_w \cdot \gamma_u^{-1}` at $`p` ({name}`TauCeti.meridianLoop`) runs to $`-p`
+along the meridian in the direction $`w` and returns along the meridian in the direction $`u`. Fix a
+direction $`u_0 \in S`, and let
 
-* `λ(w) = γ_w · γ_{u₀}⁻¹` (`TauCeti.meridianLoopFixedReturn`): out along `w`, back along `u₀`;
-* `λ'(u) = γ_{u₀} · γ_u⁻¹` (`TauCeti.meridianLoopFixedDeparture`): out along `u₀`, back along `u`.
+* $`\lambda(w) = \gamma_w \cdot \gamma_{u_0}^{-1}` ({forward}`TauCeti.meridianLoopFixedReturn`): out
+  along $`w`, back along $`u_0`;
+* $`\lambda'(u) = \gamma_{u_0} \cdot \gamma_u^{-1}` ({forward}`TauCeti.meridianLoopFixedDeparture`):
+  out along $`u_0`, back along $`u`.
 
-Shrinking the detour `γ_{u₀}⁻¹ · γ_{u₀}` at `-p` to the constant path, uniformly in `(u, w)`, shows
-that `α` is homotopic to the map `(u, w) ↦ λ(w) · λ'(u)` into the loop space
-(`TauCeti.homotopic_meridianLoop_trans`, from `Path.homotopic_trans_symm_trans_trans_symm`). This
-is the step of Barraud–Damian–Humilière–Oancea's proof of their Proposition 6.17 in which the class
-`α_*([S] × [S])` is reduced to a Pontryagin product.
+Shrinking the detour $`\gamma_{u_0}^{-1} \cdot \gamma_{u_0}` at $`-p` to the constant path,
+uniformly in $`(u, w)`, shows that $`\alpha` is homotopic to the map
+$`(u, w) \mapsto \lambda(w) \cdot \lambda'(u)` into the loop space
+({forward}`TauCeti.homotopic_meridianLoop_trans`, from
+{name}`Path.homotopic_trans_symm_trans_trans_symm`). This is the step of
+Barraud–Damian–Humilière–Oancea's proof of their Proposition 6.17 in which the class
+$`\alpha_*([S] \times [S])` is reduced to a Pontryagin product.
 
 Concatenation of loops on the unit interval is only associative up to homotopy, so the Pontryagin
-product is read on the Moore loop space `Ωᴹ_pSⁿ`, a topological monoid, through the homotopy
-equivalence `MooreLoopSpace.homotopyEquivPath`, which is multiplicative up to homotopy, also for
-families of loops (`Path.homotopic_mooreLoopTrans_comp_prodMap`). In Moore loops, the map
-`(w, u) ↦ γ_w · γ_u⁻¹` (`TauCeti.mooreMeridianLoop`, the departure direction first) is homotopic
-to `(w, u) ↦ λ(w) * λ'(u)` (`TauCeti.homotopic_mooreMeridianLoop_mul`). Hence, since a product of
-two families of loops carries a cross product to a Pontryagin product
-(`TauCeti.map_mulMooreLoop_comp_prodMap_singularHomologyCross`), for classes `a, b` of the singular
-homology of `S` with coefficients in a commutative ring `k`,
+product is read on the Moore loop space $`\Omega^M_p S^n`, a topological monoid, through the
+homotopy equivalence
+{name (full := TauCeti.MooreLoopSpace.homotopyEquivPath)}`MooreLoopSpace.homotopyEquivPath`, which
+is multiplicative up to homotopy, also for families of loops
+({name}`Path.homotopic_mooreLoopTrans_comp_prodMap`). In Moore loops, the map
+$`(w, u) \mapsto \gamma_w \cdot \gamma_u^{-1}` ({forward}`TauCeti.mooreMeridianLoop`, the departure
+direction first) is homotopic to $`(w, u) \mapsto \lambda(w) * \lambda'(u)`
+({forward}`TauCeti.homotopic_mooreMeridianLoop_mul`). Hence, since a product of two families of
+loops carries a cross product to a Pontryagin product
+({name}`TauCeti.map_mulMooreLoop_comp_prodMap_singularHomologyCross`), for classes $`a, b` of the
+singular homology of $`S` with coefficients in a commutative ring $`k`,
 
-`mooreMeridianLoop_* (a × b) = λ_* a · λ'_* b`
+$`\operatorname{mooreMeridianLoop}_*(a \times b) = \lambda_* a \cdot \lambda'_* b`
 
-(`TauCeti.map_mooreMeridianLoop_singularHomologyCross`), and in the original order of the
-variables, for `a ∈ H_i(S)` and `b ∈ H_j(S)`,
+({forward}`TauCeti.map_mooreMeridianLoop_singularHomologyCross`), and in the original order of the
+variables, for $`a \in H_i(S)` and $`b \in H_j(S)`,
 
-`α_* (a × b) = (-1)^(i j) λ_* b · λ'_* a`
+$`\alpha_*(a \times b) = (-1)^{i j} \lambda_* b \cdot \lambda'_* a`
 
-(`TauCeti.map_meridianLoop_singularHomologyCross`). For `a = b = [S]` this is the identity
-`α_*([S] × [S]) = ± x · x'` of the source, with `x = λ_*[S]` and `x' = λ'_*[S]`.
+({forward}`TauCeti.map_meridianLoop_singularHomologyCross`). For $`a = b = [S]` this is the identity
+$`\alpha_*([S] \times [S]) = \pm x \cdot x'` of the source, with $`x = \lambda_*[S]` and
+$`x' = \lambda'_*[S]`.
 
 ## Main declarations
 
-* `TauCeti.meridianLoopFixedReturn`, `TauCeti.meridianLoopFixedDeparture`: the loops `λ` and `λ'`.
-* `TauCeti.meridianLoopFixedTrans`: the loops `(u, w) ↦ λ(w) · λ'(u)`.
-* `TauCeti.homotopic_meridianLoop_trans`: `α(u, w)` is homotopic to `λ(w) · λ'(u)`.
-* `TauCeti.mooreMeridianLoop`: the meridian loops `(w, u) ↦ γ_w · γ_u⁻¹` as Moore loops.
-* `TauCeti.mooreMeridianLoopFixedMul`: the products `(w, u) ↦ λ(w) * λ'(u)` of Moore loops.
-* `TauCeti.homotopic_mooreMeridianLoop_mul`: in Moore loops, the meridian loops are homotopic to
-  `(w, u) ↦ λ(w) * λ'(u)`.
-* `TauCeti.map_mooreMeridianLoop_singularHomologyCross`,
-  `TauCeti.map_meridianLoop_singularHomologyCross`: the image of a cross product is a Pontryagin
-  product.
+* {forward}`TauCeti.meridianLoopFixedReturn`, {forward}`TauCeti.meridianLoopFixedDeparture`: the
+  loops $`\lambda` and $`\lambda'`.
+* {forward}`TauCeti.meridianLoopFixedTrans`: the loops
+  $`(u, w) \mapsto \lambda(w) \cdot \lambda'(u)`.
+* {forward}`TauCeti.homotopic_meridianLoop_trans`: $`\alpha(u, w)` is homotopic to
+  $`\lambda(w) \cdot \lambda'(u)`.
+* {forward}`TauCeti.mooreMeridianLoop`: the meridian loops
+  $`(w, u) \mapsto \gamma_w \cdot \gamma_u^{-1}` as Moore loops.
+* {forward}`TauCeti.mooreMeridianLoopFixedMul`: the products
+  $`(w, u) \mapsto \lambda(w) * \lambda'(u)` of Moore loops.
+* {forward}`TauCeti.homotopic_mooreMeridianLoop_mul`: in Moore loops, the meridian loops are
+  homotopic to $`(w, u) \mapsto \lambda(w) * \lambda'(u)`.
+* {forward}`TauCeti.map_mooreMeridianLoop_singularHomologyCross`,
+  {forward}`TauCeti.map_meridianLoop_singularHomologyCross`: the image of a cross product is a
+  Pontryagin product.
 
 ## References
 
@@ -81,10 +97,10 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p : sphere (0 : E) 1)
   (u₀ : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1)
 
-/-! ### The loops `λ` and `λ'` -/
+/-! ### The loops $`\lambda` and $`\lambda'` -/
 
-/-- The loop `λ(w) = γ_w · γ_{u₀}⁻¹` at `p`: out to `-p` along the meridian in the direction `w`,
-back along the fixed meridian in the direction `u₀`. -/
+/-- The loop $`\lambda(w) = \gamma_w \cdot \gamma_{u_0}^{-1}` at {lean}`p`: out to $`-p` along the
+meridian in the direction $`w`, back along the fixed meridian in the direction {lean}`u₀`. -/
 def meridianLoopFixedReturn : C(sphere (0 : (ℝ ∙ (p : E))ᗮ) 1, Path p p) :=
   ⟨fun w ↦ meridianLoop p (u₀, w), (continuous_meridianLoop p).comp (by fun_prop)⟩
 
@@ -93,8 +109,8 @@ theorem meridianLoopFixedReturn_apply (w : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1) 
     meridianLoopFixedReturn p u₀ w = meridianLoop p (u₀, w) :=
   (rfl)
 
-/-- The loop `λ'(u) = γ_{u₀} · γ_u⁻¹` at `p`: out to `-p` along the fixed meridian in the
-direction `u₀`, back along the meridian in the direction `u`. -/
+/-- The loop $`\lambda'(u) = \gamma_{u_0} \cdot \gamma_u^{-1}` at {lean}`p`: out to $`-p` along the
+fixed meridian in the direction {lean}`u₀`, back along the meridian in the direction $`u`. -/
 def meridianLoopFixedDeparture : C(sphere (0 : (ℝ ∙ (p : E))ᗮ) 1, Path p p) :=
   ⟨fun u ↦ meridianLoop p (u, u₀), (continuous_meridianLoop p).comp (by fun_prop)⟩
 
@@ -103,7 +119,9 @@ theorem meridianLoopFixedDeparture_apply (u : sphere (0 : (ℝ ∙ (p : E))ᗮ) 
     meridianLoopFixedDeparture p u₀ u = meridianLoop p (u, u₀) :=
   (rfl)
 
-/-- The loops `(u, w) ↦ λ(w) · λ'(u) = (γ_w · γ_{u₀}⁻¹) · (γ_{u₀} · γ_u⁻¹)` at `p`. -/
+/-- The loops
+$`(u, w) \mapsto \lambda(w) \cdot \lambda'(u) = (\gamma_w \cdot \gamma_{u_0}^{-1}) \cdot (\gamma_{u_0} \cdot \gamma_u^{-1})`
+at {lean}`p`. -/
 def meridianLoopFixedTrans :
     C(sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : (ℝ ∙ (p : E))ᗮ) 1, Path p p) :=
   ⟨fun x ↦ (meridianLoopFixedReturn p u₀ x.2).trans (meridianLoopFixedDeparture p u₀ x.1),
@@ -117,9 +135,11 @@ theorem meridianLoopFixedTrans_apply
       (meridianLoopFixedReturn p u₀ x.2).trans (meridianLoopFixedDeparture p u₀ x.1) :=
   (rfl)
 
-/-- **The meridian loops factor through a fixed meridian up to homotopy.** The map
-`α : (u, w) ↦ γ_w · γ_u⁻¹` into the loop space at `p` is homotopic to
-`(u, w) ↦ λ(w) · λ'(u) = (γ_w · γ_{u₀}⁻¹) · (γ_{u₀} · γ_u⁻¹)`. -/
+/-- *The meridian loops factor through a fixed meridian up to homotopy.* The map
+$`\alpha : (u, w) \mapsto \gamma_w \cdot \gamma_u^{-1}` into the loop space at {lean}`p` is
+homotopic to
+$`(u, w) \mapsto \lambda(w) \cdot \lambda'(u) = (\gamma_w \cdot \gamma_{u_0}^{-1}) \cdot (\gamma_{u_0} \cdot \gamma_u^{-1})`.
+-/
 theorem homotopic_meridianLoop_trans :
     (⟨meridianLoop p, continuous_meridianLoop p⟩ :
         C(sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : (ℝ ∙ (p : E))ᗮ) 1, Path p p)).Homotopic
@@ -132,8 +152,8 @@ theorem homotopic_meridianLoop_trans :
 
 /-! ### The Pontryagin product in Moore loops -/
 
-/-- The meridian loops `(w, u) ↦ γ_w · γ_u⁻¹` as Moore loops at `p`, with the departure direction
-`w` as the first variable. -/
+/-- The meridian loops $`(w, u) \mapsto \gamma_w \cdot \gamma_u^{-1}` as Moore loops at {lean}`p`,
+with the departure direction $`w` as the first variable. -/
 def mooreMeridianLoop :
     C(sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : (ℝ ∙ (p : E))ᗮ) 1, MooreLoopSpace _ p) :=
   ⟨fun x ↦ (meridianLoop p (x.2, x.1)).toMooreLoop,
@@ -145,7 +165,7 @@ theorem mooreMeridianLoop_apply
     mooreMeridianLoop p x = (meridianLoop p (x.2, x.1)).toMooreLoop :=
   (rfl)
 
-/-- The products `(w, u) ↦ λ(w) * λ'(u)` of Moore loops at `p`. -/
+/-- The products $`(w, u) \mapsto \lambda(w) * \lambda'(u)` of Moore loops at {lean}`p`. -/
 def mooreMeridianLoopFixedMul :
     C(sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 × sphere (0 : (ℝ ∙ (p : E))ᗮ) 1, MooreLoopSpace _ p) :=
   (Path.mulMooreLoop p).comp
@@ -159,8 +179,9 @@ theorem mooreMeridianLoopFixedMul_apply
         (meridianLoopFixedDeparture p u₀ x.2).toMooreLoop :=
   Path.mulMooreLoop_apply _
 
-/-- **In Moore loops, the meridian loops are a product up to homotopy**: the map
-`(w, u) ↦ γ_w · γ_u⁻¹` into the Moore loops at `p` is homotopic to `(w, u) ↦ λ(w) * λ'(u)`. -/
+/-- *In Moore loops, the meridian loops are a product up to homotopy*: the map
+$`(w, u) \mapsto \gamma_w \cdot \gamma_u^{-1}` into the Moore loops at {lean}`p` is homotopic to
+$`(w, u) \mapsto \lambda(w) * \lambda'(u)`. -/
 theorem homotopic_mooreMeridianLoop_mul :
     (mooreMeridianLoop p).Homotopic (mooreMeridianLoopFixedMul p u₀) := by
   have h₁ := (ContinuousMap.Homotopic.refl (MooreLoopSpace.homotopyEquivPath p).symm.toFun).comp
@@ -179,10 +200,12 @@ theorem homotopic_mooreMeridianLoop_mul :
   ext1 x
   simp [Prod.swap]
 
-/-- **The meridian loops carry a cross product to a Pontryagin product.** For classes `a` and `b`
-of the singular homology of the unit tangent sphere `S` with coefficients in a commutative ring
-`k`, the map `(w, u) ↦ γ_w · γ_u⁻¹` into the Moore loops at `p` sends the cross product `a × b` to
-the Pontryagin product `λ_* a · λ'_* b`. -/
+/-- *The meridian loops carry a cross product to a Pontryagin product.* For classes {lean}`a` and
+{lean}`b` of the singular homology of the unit tangent sphere $`S` with coefficients in a
+commutative ring {lean}`k`, the map $`(w, u) \mapsto \gamma_w \cdot \gamma_u^{-1}` into the Moore
+loops at {lean}`p` sends the cross product $`a \times b` to the Pontryagin product
+$`\lambda_* a \cdot \lambda'_* b`.
+-/
 theorem map_mooreMeridianLoop_singularHomologyCross (k : Type u) [CommRing k] {i j n : ℕ}
     (h : i + j = n)
     (a : ((singularHomologyFunctor (ModuleCat.{u} k) i).obj (𝟙_ _)).obj
@@ -214,10 +237,10 @@ theorem map_mooreMeridianLoop_singularHomologyCross (k : Type u) [CommRing k] {i
   rw [← map_mulMooreLoop_comp_prodMap_singularHomologyCross]
   exact (ConcreteCategory.congr_hom hH _).symm
 
-/-- **The meridian loops `α` carry a cross product to a signed Pontryagin product.** For classes
-`a ∈ H_i(S; k)` and `b ∈ H_j(S; k)` of the unit tangent sphere `S`, the map
-`α : (u, w) ↦ γ_w · γ_u⁻¹`, read in the Moore loops at `p`, sends the cross product `a × b` to
-`(-1)^(i j) λ_* b · λ'_* a`. -/
+/-- *The meridian loops $`\alpha` carry a cross product to a signed Pontryagin product.* For classes
+$`a \in H_i(S; k)` and $`b \in H_j(S; k)` of the unit tangent sphere $`S`, the map
+$`\alpha : (u, w) \mapsto \gamma_w \cdot \gamma_u^{-1}`, read in the Moore loops at {lean}`p`, sends
+the cross product $`a \times b` to $`(-1)^{i j} \lambda_* b \cdot \lambda'_* a`. -/
 theorem map_meridianLoop_singularHomologyCross (k : Type u) [CommRing k] {i j n : ℕ}
     (h : i + j = n)
     (a : ((singularHomologyFunctor (ModuleCat.{u} k) i).obj (𝟙_ _)).obj

@@ -11,6 +11,8 @@ import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
 import TauCeti.Algebra.GroupWithZero.Range
 
+set_option doc.verso true
+
 /-!
 # Discreteness of an absolute value
 
@@ -19,8 +21,8 @@ It is invariant under equivalence and, for a nonarchimedean absolute value, says
 that the value group is discrete in the positive reals. For a nontrivial absolute value
 this is also the criterion for its valuation ring to be a discrete valuation ring.
 
-The bridge is Mathlib's `Subgroup.isCyclic_iff_discreteTopology` applied to the value
-group of `AbsoluteValue.toValuation`. The trivial absolute value has a discrete value
+The bridge is Mathlib's {name}`Subgroup.isCyclic_iff_discreteTopology` applied to the value
+group of {name}`AbsoluteValue.toValuation`. The trivial absolute value has a discrete value
 group too, but its valuation ring is the whole field.
 -/
 
@@ -30,7 +32,7 @@ namespace AbsoluteValue
 
 open scoped NNReal
 
-/-- An absolute value is **discrete** if its values strictly below one are bounded away
+/-- An absolute value is *discrete* if its values strictly below one are bounded away
 from one. -/
 def IsDiscrete {R : Type*} [Semiring R] (v : AbsoluteValue R ℝ) : Prop :=
   ∃ c : ℝ, c < 1 ∧ ∀ x, v x < 1 → v x ≤ c
@@ -54,7 +56,7 @@ theorem IsEquiv.isDiscrete_iff (h : v.IsEquiv w) : v.IsDiscrete ↔ w.IsDiscrete
   exact Real.rpow_le_rpow (a.nonneg x) (hbound x (hab.lt_one_iff.mpr hx)) ht.le
 
 /-- A gap below one is equivalent to discreteness of the group of nonzero values in
-`ℝ≥0ˣ`, with its subspace topology. -/
+$`\mathbb{R}\ge0^x`, with its subspace topology. -/
 theorem isDiscrete_iff_discreteTopology_valueGroup {K : Type*} [DivisionRing K]
     {v : AbsoluteValue K ℝ} (hv : IsNonarchimedean v) :
     v.IsDiscrete ↔ DiscreteTopology (v.toValuation hv).valueGroup := by

@@ -9,55 +9,63 @@ public import Mathlib.Analysis.Analytic.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic solutions of the linear dilation equation
 
-Let `l` be a function between normed spaces over a nontrivially normed field `𝕜`, with values in
-a complete space and analytic at `0`, and let `a b : 𝕜` with `1 < ‖a‖`. This file solves the
-equation
+Let $`l` be a function between normed spaces over a nontrivially normed field $`\mathbb{k}`, with
+values in a complete space and analytic at $`0`, and let $`a b : \mathbb{k}` with $`1 < \|a\|`. This
+file solves the equation
 
-`s (a • z) = b • s z + l z`
+$`s (a \cdot z) = b \cdot s z + l z`
 
-for `s` analytic at `0`. If `l z = ∑ pₙ (z, …, z)` near `0`, comparing the parts of degree `n`
-gives `(a ^ n - b) • sₙ = pₙ`. The degrees `n` with `a ^ n = b` are *resonant*: there the equation
-has a solution only if the part of degree `n` of `l` vanishes. For the other degrees
-`sₙ = (a ^ n - b)⁻¹ • pₙ`, and as `‖a ^ n - b‖` tends to infinity the series with these terms
-converges on the same ball as that of `l`. As `1 < ‖a‖`, at most one degree is resonant.
+for $`s` analytic at $`0`. If $`l(z) = \sum p_n(z, \ldots, z)` near $`0`, comparing the parts of
+degree $`n` gives $`(a^n - b) \cdot s_n = p_n`. The degrees $`n` with $`a^n = b` are _resonant_:
+there the equation has a solution only if the part of degree $`n` of $`l` vanishes. For the other
+degrees $`s_n = (a^n - b)^{-1} \cdot p_n`, and as $`\|a^n - b\|` tends to infinity the series with
+these terms converges on the same ball as that of $`l`. As $`1 < \|a\|`, at most one degree is
+resonant.
 
-For `b = a` and `l = 0` the degree `1` is resonant, and the solutions of `s (a • z) = a • s z`
-that are differentiable at `0` are exactly the continuous linear maps: the difference quotients
-of `s` at `0` along the sequence `a⁻¹ ^ n • z` are all equal to `s z`.
-The same argument works on a ball.
-If `s` has derivative `s'` at `0`, `1 < ‖a‖`, and `s (a • z) = a • s z` whenever `‖z‖ < r`, then
-`s z = s' z` whenever `‖z‖ < r`.
+For $`b = a` and $`l = 0` the degree $`1` is resonant, and the solutions of
+$`s (a \cdot z) = a \cdot s z` that are differentiable at $`0` are exactly the continuous linear
+maps: the difference quotients of $`s` at $`0` along the sequence $`{a^{-1}}^n \cdot z` are all
+equal to $`s(z)`. The same argument works on a ball. If $`s` has derivative $`s'` at $`0`,
+$`1 < \|a\|`, and $`s (a \cdot z) = a \cdot s z` whenever $`\|z\| < r`, then $`s(z) = s'(z)`
+whenever $`\|z\| < r`.
 
 ## Main results
 
-* `HasFPowerSeriesOnBall.exists_comp_smul_eq_smul_add`: if `l` has the power series `p` on the
-  ball of radius `r` at `0` and `pₙ (z, …, z) = 0` for the resonant `n`, the function `s` with the
-  power series `(a ^ n - b)⁻¹ • pₙ` on that ball satisfies `s (a • z) = b • s z + l z` whenever
-  `a • z` lies in the ball.
-* `HasFPowerSeriesOnBall.exists_comp_smul_eq_smul_add_sub`: if `a ^ k = b`, the same function
-  satisfies `s (a • z) = b • s z + l z - pₖ (z, …, z)`, with no hypothesis on `p`.
-* `AnalyticAt.exists_comp_smul_eq_smul_add` and `AnalyticAt.exists_comp_smul_eq_smul_add_sub`:
-  the same statements for `l` analytic at `0` over a field of characteristic zero, with the part
-  of degree `n` of `l` written `(n !)⁻¹ • iteratedFDeriv 𝕜 n l 0 (z, …, z)`.
-* `HasFDerivAt.eq_of_comp_smul_eq_smul`: a solution on a ball about `0` agrees on that ball
-  with its derivative at `0`.
-* `DifferentiableAt.eq_fderiv_of_comp_smul_eq_smul`: a solution of `s (a • z) = a • s z` that is
-  differentiable at `0` is the continuous linear map `fderiv 𝕜 s 0`.
+* {forward}`HasFPowerSeriesOnBall.exists_comp_smul_eq_smul_add`: if $`l` has the power series $`p`
+  on the ball of radius $`r` at $`0` and $`p_n (z, \ldots, z) = 0` for the resonant $`n`, the
+  function $`s` with the power series $`(a^n - b)^{-1} \cdot p_n` on that ball satisfies
+  $`s (a \cdot z) = b \cdot s z + l z` whenever $`a \cdot z` lies in the ball.
+* {forward}`HasFPowerSeriesOnBall.exists_comp_smul_eq_smul_add_sub`: if $`a^k = b`, the same
+  function satisfies $`s (a \cdot z) = b \cdot s z + l z - p_k (z, \ldots, z)`, with no hypothesis
+  on $`p`.
+* {forward}`AnalyticAt.exists_comp_smul_eq_smul_add` and
+  {forward}`AnalyticAt.exists_comp_smul_eq_smul_add_sub`: the same statements for $`l` analytic at
+  $`0` over a field of characteristic zero, with the part of degree $`n` of $`l` written
+  $`(n!)^{-1} \cdot \operatorname{iteratedFDeriv}(\mathbb{k}, n, l, 0)(z, \ldots, z)`.
+* {forward}`HasFDerivAt.eq_of_comp_smul_eq_smul`: a solution on a ball about $`0` agrees on that
+  ball with its derivative at $`0`.
+* {forward}`DifferentiableAt.eq_fderiv_of_comp_smul_eq_smul`: a solution of
+  $`s (a \cdot z) = a \cdot s z` that is differentiable at $`0` is the continuous linear map
+  $`\operatorname{fderiv}(\mathbb{k}, s, 0)`.
 
 ## References
 
-* Compare `New.exists_analyticAt_double_eq` (`Lib/Shimura/Uniformisation/AppellHumbert`, in the
-  folder `grh` of https://github.com/lsernau/grh-lean, commit
-  72fead102f663d5c7a407964a13dc0cf9d977207), cited for the doubling equation
-  `σ (2 z) = σ z ^ 4 * c z`. For logarithms that equation is the case `a = 2`, `b = 4` of this
-  file, with resonant degree `2`.
-* `DifferentiableAt.eq_fderiv_of_comp_smul_eq_smul` generalises `New.eq_fderiv_of_double`
-  (`Lib/General/Analysis/HolomorphicIntegrals`, in the same folder and commit of grh-lean, Apache
-  2.0, Copyright 2026 Anthropic, PBC) from `a = 2` over `ℂ` to any `a` with `1 < ‖a‖`.
+* Compare the source's existence lemma for the doubling equation (file
+  Lib/Shimura/Uniformisation/AppellHumbert, in the folder grh of
+  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207), cited for
+  the doubling equation $`\sigma(2 z) = \sigma(z)^4 \cdot c(z)`. For logarithms that equation is the
+  case $`a = 2`, $`b = 4` of this file, with resonant degree $`2`.
+* {forward}`DifferentiableAt.eq_fderiv_of_comp_smul_eq_smul` generalises the source's derivative
+  lemma for the doubling equation (file Lib/General/Analysis/HolomorphicIntegrals, in the same
+  folder and commit of grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC) from $`a = 2` over
+  $`\mathbb{C}` to any $`a` with $`1 < \|a\|`.
 -/
 
 public section
@@ -74,10 +82,11 @@ section Series
 
 variable [CompleteSpace F] {l : E → F} {p : FormalMultilinearSeries 𝕜 E F} {r : ℝ≥0∞} {a b : 𝕜}
 
-/-- **The linear dilation equation, without resonance.** Let `l` have the power series `p` on the
-ball of radius `r` at `0`, and let `1 < ‖a‖`. Suppose that `pₙ (z, …, z) = 0` for all `z` whenever
-`a ^ n = b`. Then the function `s` with the power series `(a ^ n - b)⁻¹ • pₙ` on the same ball
-satisfies `s (a • z) = b • s z + l z` whenever `a • z` lies in the ball. -/
+/-- *The linear dilation equation, without resonance.* Let {lean}`l` have the power series {lean}`p`
+on the ball of radius {lean}`r` at $`0`, and let $`1 < \|a\|`. Suppose that
+$`p_n (z, \ldots, z) = 0` for all $`z` whenever $`a^n = b`. Then the function $`s` with the power
+series $`(a^n - b)^{-1} \cdot p_n` on the same ball satisfies $`s (a \cdot z) = b \cdot s z + l z`
+whenever $`a \cdot z` lies in the ball. -/
 theorem _root_.HasFPowerSeriesOnBall.exists_comp_smul_eq_smul_add
     (hl : HasFPowerSeriesOnBall l p 0 r) (ha : 1 < ‖a‖)
     (hres : ∀ n, a ^ n = b → ∀ z, p n (fun _ ↦ z) = 0) :
@@ -116,10 +125,11 @@ theorem _root_.HasFPowerSeriesOnBall.exists_comp_smul_eq_smul_add
     simpa only [key, zero_add] using hs.hasSum hz
   simpa only [zero_add] using h₁.unique (((hs.hasSum hz').const_smul b).add (hl.hasSum hz'))
 
-/-- **The linear dilation equation at a resonant degree.** Let `l` have the power series `p` on
-the ball of radius `r` at `0`, and let `1 < ‖a‖` and `a ^ k = b`. Then the function `s` with the
-power series `(a ^ n - b)⁻¹ • pₙ` on the same ball, whose term of degree `k` is zero, satisfies
-`s (a • z) = b • s z + l z - pₖ (z, …, z)` whenever `a • z` lies in the ball. -/
+/-- *The linear dilation equation at a resonant degree.* Let {lean}`l` have the power series
+{lean}`p` on the ball of radius {lean}`r` at $`0`, and let $`1 < \|a\|` and $`a^k = b`. Then the
+function $`s` with the power series $`(a^n - b)^{-1} \cdot p_n` on the same ball, whose term of
+degree {lean}`k` is zero, satisfies $`s (a \cdot z) = b \cdot s z + l z - p_k (z, \ldots, z)`
+whenever $`a \cdot z` lies in the ball. -/
 theorem _root_.HasFPowerSeriesOnBall.exists_comp_smul_eq_smul_add_sub
     (hl : HasFPowerSeriesOnBall l p 0 r) (ha : 1 < ‖a‖) {k : ℕ} (hk : a ^ k = b) :
     ∃ s : E → F, HasFPowerSeriesOnBall s (fun n ↦ (a ^ n - b)⁻¹ • p n) 0 r ∧
@@ -151,9 +161,10 @@ section Analytic
 
 variable [CharZero 𝕜] [CompleteSpace F] {l : E → F} {a b : 𝕜}
 
-/-- **The linear dilation equation at a resonant degree, for analytic functions.** Let `l` be
-analytic at `0`, and let `1 < ‖a‖` and `a ^ k = b`. Then there is a function `s`, analytic at `0`,
-with `s (a • z) = b • s z + l z - (k !)⁻¹ • Dᵏ l (0) (z, …, z)` for `z` near `0`. -/
+/-- *The linear dilation equation at a resonant degree, for analytic functions.* Let {lean}`l` be
+analytic at $`0`, and let $`1 < \|a\|` and $`a^k = b`. Then there is a function $`s`, analytic at
+$`0`, with $`s(a \cdot z) = b \cdot s(z) + l(z) - (k!)^{-1} \cdot D^k l(0)(z, \ldots, z)` for $`z`
+near $`0`. -/
 theorem _root_.AnalyticAt.exists_comp_smul_eq_smul_add_sub (hl : AnalyticAt 𝕜 l 0)
     (ha : 1 < ‖a‖) {k : ℕ} (hk : a ^ k = b) :
     ∃ s : E → F, AnalyticAt 𝕜 s 0 ∧ ∀ᶠ z in 𝓝 0,
@@ -165,10 +176,10 @@ theorem _root_.AnalyticAt.exists_comp_smul_eq_smul_add_sub (hl : AnalyticAt 𝕜
   rw [h z hz, ← hp.factorial_smul z k, ← Nat.cast_smul_eq_nsmul 𝕜,
     inv_smul_smul₀ (Nat.cast_ne_zero.2 k.factorial_ne_zero)]
 
-/-- **The linear dilation equation without resonance, for analytic functions.** Let `l` be
-analytic at `0` and let `1 < ‖a‖`. Suppose that the `n`-th derivative of `l` at `0` vanishes
-whenever `a ^ n = b`; this holds if `a ^ n ≠ b` for all `n`. Then there is a function `s`,
-analytic at `0`, with `s (a • z) = b • s z + l z` for `z` near `0`. -/
+/-- *The linear dilation equation without resonance, for analytic functions.* Let {lean}`l` be
+analytic at $`0` and let $`1 < \|a\|`. Suppose that the $`n`-th derivative of {lean}`l` at $`0`
+vanishes whenever $`a^n = b`; this holds if $`a^n \ne b` for all $`n`. Then there is a function
+$`s`, analytic at $`0`, with $`s (a \cdot z) = b \cdot s z + l z` for $`z` near $`0`. -/
 theorem _root_.AnalyticAt.exists_comp_smul_eq_smul_add (hl : AnalyticAt 𝕜 l 0) (ha : 1 < ‖a‖)
     (hres : ∀ n, a ^ n = b → iteratedFDeriv 𝕜 n l 0 = 0) :
     ∃ s : E → F, AnalyticAt 𝕜 s 0 ∧ ∀ᶠ z in 𝓝 0, s (a • z) = b • s z + l z := by
@@ -213,10 +224,11 @@ theorem _root_.HasFDerivAt.eq_of_comp_smul_eq_smul {s : E → F} {s' : E →L[�
     simpa only [norm_pow] using tendsto_pow_atTop_atTop_of_one_lt ha
   exact tendsto_const_nhds_iff.1 ((hs.lim z hlim).congr hq)
 
-/-- **Differentiable solutions of `s (a • z) = a • s z` are linear.** Let `1 < ‖a‖`, and let `s`
-be differentiable at `0` with `s (a • z) = a • s z` for all `z`. Then `s` is the continuous linear
-map `fderiv 𝕜 s 0`. This is the uniqueness statement for the homogeneous linear dilation equation
-with `b = a`, the case in which the degree `1` is resonant. -/
+/-- *Differentiable solutions of $`s (a \cdot z) = a \cdot s z` are linear.* Let $`1 < \|a\|`, and
+let {lean}`s` be differentiable at $`0` with $`s (a \cdot z) = a \cdot s z` for all $`z`. Then
+{lean}`s` is the continuous linear map {lean}`fderiv 𝕜 s 0`. This is the uniqueness statement for
+the homogeneous linear dilation equation with $`b = a`, the case in which the degree $`1` is
+resonant. -/
 theorem _root_.DifferentiableAt.eq_fderiv_of_comp_smul_eq_smul {s : E → F} {a : 𝕜}
     (hs : DifferentiableAt 𝕜 s 0) (ha : 1 < ‖a‖) (h : ∀ z, s (a • z) = a • s z) :
     s = fderiv 𝕜 s 0 := by

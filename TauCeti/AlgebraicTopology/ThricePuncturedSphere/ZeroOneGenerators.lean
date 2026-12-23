@@ -15,36 +15,47 @@ import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 import TauCeti.Topology.Homotopy.Path
 
 import TauCeti.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The positive local generators at `0` and `1`
+# The positive local generators at $`0` and $`1`
 
 The standard punctured neighborhoods of the finite punctures are the punctured discs
-`D₀* = {z | ‖z‖ < 1/2}` and `D₁* = {z | ‖z - 1‖ < 1/2}`. Their fundamental groups are infinite
-cyclic, and this file names a positive generator of each and identifies it with the peripheral
-element of the thrice-punctured sphere at the same puncture:
+$`D_0^* = \{z \mid \|z\| < 1/2\}` and $`D_1^* = \{z \mid \|z - 1\| < 1/2\}`. Their fundamental
+groups are infinite cyclic, and this file names a positive generator of each and identifies it with
+the peripheral element of the thrice-punctured sphere at the same puncture:
 
-* `δZero` is the counterclockwise circle of radius `1/4` about `0`, based at `1/4`, and
-  `δOne` is the counterclockwise circle of radius `1/4` about `1`, based at `3/4`;
-* each generates the fundamental group of its punctured disc (`zpowers_δZero`, `zpowers_δOne`);
-* included into `ℂ ∖ {0, 1}` and transported to the basepoint `1/2` along the real segments
-  `αZero` and `αOne`, they are exactly `periph0` and `periph1`
-  (`transport_δZero_eq_periph0`, `transport_δOne_eq_periph1`).
+* {forward (full := TauCeti.ThricePuncturedSphere.δZero)}`δZero` is the counterclockwise circle of
+  radius $`1/4` about $`0`, based at $`1/4`, and
+  {forward (full := TauCeti.ThricePuncturedSphere.δOne)}`δOne` is the counterclockwise circle of
+  radius $`1/4` about $`1`, based at $`3/4`;
+* each generates the fundamental group of its punctured disc
+  ({forward (full := TauCeti.ThricePuncturedSphere.zpowers_δZero)}`zpowers_δZero`,
+  {forward (full := TauCeti.ThricePuncturedSphere.zpowers_δOne)}`zpowers_δOne`);
+* included into $`\mathbb{C} \setminus \{0, 1\}` and transported to the basepoint $`1/2` along the
+  real segments {forward (full := TauCeti.ThricePuncturedSphere.αZero)}`αZero` and
+  {forward (full := TauCeti.ThricePuncturedSphere.αOne)}`αOne`, they are exactly
+  {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periph0` and
+  {forward_lean (ns := TauCeti.ThricePuncturedSphere)}`periph1`
+  ({forward (full := TauCeti.ThricePuncturedSphere.transport_δZero_eq_periph0)}`transport_δZero_eq_periph0`,
+  {forward (full := TauCeti.ThricePuncturedSphere.transport_δOne_eq_periph1)}`transport_δOne_eq_periph1`).
 
-The peripheral loops `γ0` and `γ1` themselves run on the boundary circles of `D₀*` and `D₁*`, so
-they cannot serve as local loops. The comparison goes through the larger punctured discs of
-radius `1` about each puncture, which avoid the other puncture and contain both the peripheral
-loop and the local one. The direction from the puncture is injective on their fundamental
-groups, and both loops wind once around the puncture, so they are conjugate along the segment
-(`Circle.homotopic_trans_of_degree_map_eq`).
+The peripheral loops {forward_lean}`γ0` and {forward_lean}`γ1` themselves run on the boundary
+circles of $`D_0^*` and $`D_1^*`, so they cannot serve as local loops. The comparison goes through
+the larger punctured discs of radius $`1` about each puncture, which avoid the other puncture and
+contain both the peripheral loop and the local one. The direction from the puncture is injective on
+their fundamental groups, and both loops wind once around the puncture, so they are conjugate along
+the segment ({name}`Circle.homotopic_trans_of_degree_map_eq`).
 
-This identifies the local monodromy used to fill a cover at `0` and at `1` with the first two
+This identifies the local monodromy used to fill a cover at $`0` and at $`1` with the first two
 permutations of its triple, including their orientation. The puncture at infinity is treated in
-`TauCeti.AlgebraicTopology.ThricePuncturedSphere.InfinityGenerator`.
+{module -checked}`TauCeti.AlgebraicTopology.ThricePuncturedSphere.InfinityGenerator`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 1.7 and Proposition 1.18.
+* A. Hatcher, _Algebraic Topology_, Theorem 1.7 and Proposition 1.18.
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §1.2.7, for the punctured discs about the branch values.
@@ -65,7 +76,7 @@ section Direction
 
 variable {S : Set ThricePuncturedSphere} {c : ℂ} {R : ℝ}
 
-/-- A punctured disc of radius at most `1` about `0` or `1` avoids both punctures. -/
+/-- A punctured disc of radius at most $`1` about $`0` or $`1` avoids both punctures. -/
 private theorem ball_diff_subset_range (hc : c = 0 ∨ c = 1) (hR : R ≤ 1) :
     ball c R \ {c} ⊆ range ((↑) : ThricePuncturedSphere → ℂ) := by
   rintro w ⟨hw, hwc⟩
@@ -75,7 +86,8 @@ private theorem ball_diff_subset_range (hc : c = 0 ∨ c = 1) (hR : R ≤ 1) :
   -- Either `w` is the centre itself, or it is the other puncture, at distance `1 ≥ R`.
   all_goals first | exact hwc rfl | (norm_num at hw; linarith)
 
-/-- A subset of `ℂ ∖ {0, 1}` that is a punctured disc of `ℂ`, read in `ℂ`. -/
+/-- A subset of $`\mathbb{C} \setminus \{0, 1\}` that is a punctured disc of $`\mathbb{C}`, read in
+$`\mathbb{C}`. -/
 private def ballHomeomorph (hS : ∀ z : ThricePuncturedSphere, z ∈ S ↔ (z : ℂ) ∈ ball c R \ {c})
     (hsub : ball c R \ {c} ⊆ range ((↑) : ThricePuncturedSphere → ℂ)) :
     S ≃ₜ ↥(ball c R \ {c}) :=
@@ -88,7 +100,7 @@ private theorem coe_ballHomeomorph
     (ballHomeomorph hS hsub z : ℂ) = (z : ThricePuncturedSphere) :=
   Topology.IsEmbedding.homeomorphOfSubsetRange_apply_coe Topology.IsEmbedding.subtypeVal hsub _
 
-/-- The direction `(z - c) / ‖z - c‖` from the puncture `c`. -/
+/-- The direction $`(z - c) / \|z - c\|` from the puncture {lean}`c`. -/
 private def direction (hS : ∀ z : ThricePuncturedSphere, z ∈ S ↔ (z : ℂ) ∈ ball c R \ {c})
     (hsub : ball c R \ {c} ⊆ range ((↑) : ThricePuncturedSphere → ℂ)) : C(S, Circle) :=
   (c.directionFrom (ball c R)).comp ⟨ballHomeomorph hS hsub, (ballHomeomorph hS hsub).continuous⟩
@@ -137,9 +149,9 @@ private theorem degree_map_direction
 
 end Direction
 
-/-! ### The puncture `0` -/
+/-! ### The puncture $`0` -/
 
-/-- The point `1/4` of the punctured neighborhood of `0`. -/
+/-- The point $`1/4` of the punctured neighborhood of $`0`. -/
 def zeroBasePt : puncturedNeighborhoodZero :=
   ⟨⟨1 / 4, by norm_num, by norm_num⟩, by rw [mem_puncturedNeighborhoodZero]; norm_num⟩
 
@@ -147,8 +159,8 @@ def zeroBasePt : puncturedNeighborhoodZero :=
 theorem coe_zeroBasePt : ((zeroBasePt : ThricePuncturedSphere) : ℂ) = 1 / 4 :=
   (rfl)
 
-/-- The counterclockwise circle `t ↦ (1/4)·exp(2πit)` of radius `1/4` about `0`, based at `1/4`,
-as a loop in the punctured neighborhood of `0`. -/
+/-- The counterclockwise circle $`t \mapsto (1/4) \cdot \exp(2\pi i t)` of radius $`1/4` about $`0`,
+based at $`1/4`, as a loop in the punctured neighborhood of $`0`. -/
 def δZero : Path zeroBasePt zeroBasePt where
   toFun t := ⟨⟨circleMap 0 (1 / 4) (2 * π * t), by
       have hnorm : ‖circleMap 0 (1 / 4) (2 * π * t)‖ = 1 / 4 := by simp [norm_circleMap_zero]
@@ -165,7 +177,7 @@ theorem coe_δZero (t : unitInterval) :
     ((δZero t : ThricePuncturedSphere) : ℂ) = circleMap 0 (1 / 4) (2 * π * t) :=
   (rfl)
 
-/-- The real segment `t ↦ 1/2 - t/4` from the basepoint `1/2` to `1/4`. -/
+/-- The real segment $`t \mapsto 1/2 - t/4` from the basepoint $`1/2` to $`1/4`. -/
 def αZero : Path basePt (zeroBasePt : ThricePuncturedSphere) where
   toFun t := ⟨((1 / 2 - t / 4 : ℝ) : ℂ), by
       rw [Ne, ofReal_eq_zero]
@@ -184,7 +196,7 @@ private theorem mem_puncturedNeighborhoodZero_iff_mem_ball (z : ThricePuncturedS
     z ∈ puncturedNeighborhoodZero ↔ (z : ℂ) ∈ ball (0 : ℂ) (1 / 2) \ {0} := by
   simp [mem_puncturedNeighborhoodZero, z.ne_zero]
 
-/-- The standard punctured neighborhood of `0` is path connected. -/
+/-- The standard punctured neighborhood of $`0` is path connected. -/
 theorem isPathConnected_puncturedNeighborhoodZero : IsPathConnected puncturedNeighborhoodZero := by
   have := isPathConnected_iff_pathConnectedSpace.1
     (isPathConnected_ball_sdiff_singleton (by simp [Complex.rank_real_complex])
@@ -193,8 +205,8 @@ theorem isPathConnected_puncturedNeighborhoodZero : IsPathConnected puncturedNei
     mem_puncturedNeighborhoodZero_iff_mem_ball
     (ball_diff_subset_range (.inl rfl) (by norm_num))).symm.pathConnectedSpace
 
-/-- The counterclockwise circle `δZero` generates the fundamental group of the punctured
-neighborhood of `0`. -/
+/-- The counterclockwise circle {name}`δZero` generates the fundamental group of the punctured
+neighborhood of $`0`. -/
 @[simp]
 theorem zpowers_δZero : Subgroup.zpowers (FundamentalGroup.fromPath (.mk δZero)) = ⊤ :=
   Circle.zpowers_fromPath_eq_top_of_degree_map_eq_one
@@ -203,8 +215,8 @@ theorem zpowers_δZero : Subgroup.zpowers (FundamentalGroup.fromPath (.mk δZero
     (degree_map_direction _ _ δZero (r := 1 / 4) (φ := 0) fun t => by
       simp [circleMap])
 
-/-- Include the local generator at `0` and transport it along `αZero.symm`: the result is
-`periph0`. -/
+/-- Include the local generator at $`0` and transport it along {lean}`αZero.symm`: the result is
+{name}`periph0`. -/
 theorem transport_δZero_eq_periph0 :
     (FundamentalGroup.fundamentalGroupMulEquivOfPath αZero).symm
       (FundamentalGroup.map
@@ -241,9 +253,9 @@ theorem transport_δZero_eq_periph0 :
     ← Path.Homotopic.Quotient.mk_trans]
   exact congrArg CategoryTheory.End.of (Quotient.sound h.symm)
 
-/-! ### The puncture `1` -/
+/-! ### The puncture $`1` -/
 
-/-- The point `3/4` of the punctured neighborhood of `1`. -/
+/-- The point $`3/4` of the punctured neighborhood of $`1`. -/
 def oneBasePt : puncturedNeighborhoodOne :=
   ⟨⟨3 / 4, by norm_num, by norm_num⟩, by rw [mem_puncturedNeighborhoodOne]; norm_num⟩
 
@@ -251,8 +263,8 @@ def oneBasePt : puncturedNeighborhoodOne :=
 theorem coe_oneBasePt : ((oneBasePt : ThricePuncturedSphere) : ℂ) = 3 / 4 :=
   (rfl)
 
-/-- The counterclockwise circle `t ↦ 1 - (1/4)·exp(2πit)` of radius `1/4` about `1`, based at
-`3/4`, as a loop in the punctured neighborhood of `1`. -/
+/-- The counterclockwise circle $`t \mapsto 1 - (1/4) \cdot \exp(2\pi i t)` of radius $`1/4` about
+$`1`, based at $`3/4`, as a loop in the punctured neighborhood of $`1`. -/
 def δOne : Path oneBasePt oneBasePt where
   toFun t := ⟨⟨circleMap 1 (-(1 / 4)) (2 * π * t), by
       have hnorm : ‖circleMap 1 (-(1 / 4)) (2 * π * t) - 1‖ = 1 / 4 := by
@@ -269,7 +281,7 @@ theorem coe_δOne (t : unitInterval) :
     ((δOne t : ThricePuncturedSphere) : ℂ) = circleMap 1 (-(1 / 4)) (2 * π * t) :=
   (rfl)
 
-/-- The real segment `t ↦ 1/2 + t/4` from the basepoint `1/2` to `3/4`. -/
+/-- The real segment $`t \mapsto 1/2 + t/4` from the basepoint $`1/2` to $`3/4`. -/
 def αOne : Path basePt (oneBasePt : ThricePuncturedSphere) where
   toFun t := ⟨((1 / 2 + t / 4 : ℝ) : ℂ), by
       rw [Ne, ofReal_eq_zero]
@@ -288,7 +300,7 @@ private theorem mem_puncturedNeighborhoodOne_iff_mem_ball (z : ThricePuncturedSp
     z ∈ puncturedNeighborhoodOne ↔ (z : ℂ) ∈ ball (1 : ℂ) (1 / 2) \ {1} := by
   simp [mem_puncturedNeighborhoodOne, dist_eq_norm, z.ne_one]
 
-/-- The standard punctured neighborhood of `1` is path connected. -/
+/-- The standard punctured neighborhood of $`1` is path connected. -/
 theorem isPathConnected_puncturedNeighborhoodOne : IsPathConnected puncturedNeighborhoodOne := by
   have := isPathConnected_iff_pathConnectedSpace.1
     (isPathConnected_ball_sdiff_singleton (by simp [Complex.rank_real_complex])
@@ -297,8 +309,8 @@ theorem isPathConnected_puncturedNeighborhoodOne : IsPathConnected puncturedNeig
     mem_puncturedNeighborhoodOne_iff_mem_ball
     (ball_diff_subset_range (.inr rfl) (by norm_num))).symm.pathConnectedSpace
 
-/-- The counterclockwise circle `δOne` generates the fundamental group of the punctured
-neighborhood of `1`. -/
+/-- The counterclockwise circle {name}`δOne` generates the fundamental group of the punctured
+neighborhood of $`1`. -/
 @[simp]
 theorem zpowers_δOne : Subgroup.zpowers (FundamentalGroup.fromPath (.mk δOne)) = ⊤ :=
   Circle.zpowers_fromPath_eq_top_of_degree_map_eq_one
@@ -307,8 +319,8 @@ theorem zpowers_δOne : Subgroup.zpowers (FundamentalGroup.fromPath (.mk δOne))
     (degree_map_direction _ _ δOne (r := 1 / 4) (φ := π) fun t => by
       rw [coe_δOne, circleMap_neg_radius, circleMap, add_comm (2 * π * (t : ℝ)) π])
 
-/-- Include the local generator at `1` and transport it along `αOne.symm`: the result is
-`periph1`. -/
+/-- Include the local generator at $`1` and transport it along {lean}`αOne.symm`: the result is
+{name}`periph1`. -/
 theorem transport_δOne_eq_periph1 :
     (FundamentalGroup.fundamentalGroupMulEquivOfPath αOne).symm
       (FundamentalGroup.map

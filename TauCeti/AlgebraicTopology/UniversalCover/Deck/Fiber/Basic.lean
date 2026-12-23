@@ -8,15 +8,19 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Deck.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of deck transformations on a fibre
 
-A deck transformation preserves every fibre of the projection, so each fibre of `p` is a
-`deck p`-stable subset of the total space. This file records that fibre as a `SubMulAction`,
-so that the action of `deck p` on it is the restriction of the tautological action on the total
-space and the two agree on underlying points by definition, and packages the same restriction as
-a multiplicative homomorphism to the homeomorphism group of the fibre.
+A deck transformation preserves every fibre of the projection, so each fibre of $`p` is a
+$`\operatorname{deck}(p)`-stable subset of the total space. This file records that fibre as a
+{name}`SubMulAction`, so that the action of $`\operatorname{deck}(p)` on it is the restriction of
+the tautological action on the total space and the two agree on underlying points by definition, and
+packages the same restriction as a multiplicative homomorphism to the homeomorphism group of the
+fibre.
 
 The comparison between deck transformations and the fundamental group, and the regular-cover
 statements, use the action of deck transformations on individual fibres rather than only on the
@@ -24,13 +28,14 @@ total space.
 
 ## Main definitions
 
-* `TauCeti.Deck.fiberHomeomorphHom`: the homomorphism
-  `deck p →* (p ⁻¹' {b} ≃ₜ p ⁻¹' {b})`.
-* `TauCeti.Deck.fiberSubMulAction`: the fibre over `b` as a `deck p`-stable subset of the
-  total space, and `TauCeti.Deck.instFiberMulAction`: the action of `deck p` it carries.
-* `deck.fiber_stabilizer_eq_stabilizer_coe`: the stabilizer of a fibre point is the
+* {forward}`TauCeti.Deck.fiberHomeomorphHom`: the multiplicative homomorphism from
+  $`\operatorname{deck}(p)` to the group of homeomorphisms of the fibre $`p^{-1}(\{b\})`.
+* {forward}`TauCeti.Deck.fiberSubMulAction`: the fibre over $`b` as a
+  $`\operatorname{deck}(p)`-stable subset of the total space, and
+  {forward}`TauCeti.Deck.instFiberMulAction`: the action of $`\operatorname{deck}(p)` it carries.
+* {forward}`deck.fiber_stabilizer_eq_stabilizer_coe`: the stabilizer of a fibre point is the
   stabilizer of the underlying point of the total space, and
-  `deck.mem_fiber_stabilizer_iff_coe`: membership in a fibre stabilizer is equality on the
+  {forward}`deck.mem_fiber_stabilizer_iff_coe`: membership in a fibre stabilizer is equality on the
   underlying point.
 -/
 
@@ -42,9 +47,9 @@ namespace Deck
 
 variable {E B : Type*} [TopologicalSpace E] {p : E → B} {b : B}
 
-/-- The homomorphism from deck transformations to homeomorphisms of the fibre over `b`.
+/-- The homomorphism from deck transformations to homeomorphisms of the fibre over {lean}`b`.
 
-It sends a deck transformation to its restriction to the subtype `p ⁻¹' {b}`. -/
+It sends a deck transformation to its restriction to the subtype {lean}`p ⁻¹' {b}`. -/
 def fiberHomeomorphHom (p : E → B) (b : B) : deck p →* (p ⁻¹' {b} ≃ₜ p ⁻¹' {b}) where
   toFun φ := deck.fiberHomeomorph φ b
   map_one' := by
@@ -95,11 +100,11 @@ lemma _root_.deck.fiberHomeomorph_zpow (φ : deck p) (n : ℤ) :
     deck.fiberHomeomorph (φ ^ n) b = deck.fiberHomeomorph φ b ^ n :=
   map_zpow (fiberHomeomorphHom p b) φ n
 
-/-- The fibre of `p` over `b`, as a `deck p`-stable subset of the total space: a deck
-transformation fixes the value of `p`, hence maps the fibre over `b` to itself.
+/-- The fibre of {lean}`p` over {lean}`b`, as a {lean}`deck p`-stable subset of the total space: a
+deck transformation fixes the value of {lean}`p`, hence maps the fibre over {lean}`b` to itself.
 
 The body is exposed because the subtype it denotes has to be recognised as the fibre
-`p ⁻¹' {b}` itself, which is what lets the generic `SubMulAction` API apply to the fibre
+{lean}`p ⁻¹' {b}` itself, which is what lets the generic {name}`SubMulAction` API apply to the fibre
 action. -/
 @[expose]
 def fiberSubMulAction (p : E → B) (b : B) : SubMulAction (deck p) E where

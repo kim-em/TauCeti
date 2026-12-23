@@ -12,63 +12,71 @@ public import TauCeti.AlgebraicTopology.UniversalCover.Torus.Lattice
 public import TauCeti.GroupTheory.GroupAction.Quotient.Basic
 import TauCeti.Topology.Algebra.Group.Quotient.RightRel
 import TauCeti.Topology.Homotopy.Homotopic.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first homology of a lattice quotient
 
-Let `L` be a discrete additive subgroup of a simply connected topological additive commutative
-group `E`, for instance a lattice in a finite-dimensional real or complex vector space, and let
-`E / L` be the standard orbit space `AddAction.orbitRel.Quotient L E`. The first singular homology
-group of `E / L` with integer coefficients is `L`
-(`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`). The isomorphism is the composite of the
-Hurewicz isomorphism `H₁(E / L; ℤ) ≅ π₁(E / L)ᵃᵇ` (`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`)
-with the identification `π₁(E / L) ≅ L` of `AddSubgroup.orbitRelQuotientFundamentalGroupEquiv`,
-the fundamental group being already commutative.
+Let $`L` be a discrete additive subgroup of a simply connected topological additive commutative
+group $`E`, for instance a lattice in a finite-dimensional real or complex vector space, and let
+$`E / L` be the standard orbit space {name}`AddAction.orbitRel.Quotient` of $`L` acting on $`E`. The
+first singular homology group of $`E / L` with integer coefficients is $`L`
+({forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`). The isomorphism is the composite of the
+Hurewicz isomorphism $`H_1(E / L; \mathbb{Z}) \cong \pi_1(E / L)^{\mathrm{ab}}`
+({name}`TauCeti.HurewiczOne.hurewiczHomologyAddEquiv`) with the identification
+$`\pi_1(E / L) \cong L` of {name}`AddSubgroup.orbitRelQuotientFundamentalGroupEquiv`, the
+fundamental group being already commutative.
 
-It sends the class of a loop at any point of `E / L` to its period displacement `Γ 1 - Γ 0`, for
-any lift `Γ : I → E` of the loop (`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_loopClass`). It is
-natural: a continuous additive map `f : E → E'` carrying `L` into `L'` acts on first homology,
-through any continuous map of quotients induced by `f`, as the restriction of `f` to the lattices
-(`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap`).
-The same formula holds for a continuous map with affine lift `v ↦ f v + b`, since the target
-translation is homotopic to the identity
-(`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap_of_affine`).
+It sends the class of a loop at any point of $`E / L` to its period displacement
+$`\Gamma 1 - \Gamma 0`, for any lift $`\Gamma : I \to E` of the loop
+({forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_loopClass`). It is natural: a continuous
+additive map $`f : E \to E'` carrying $`L` into $`L'` acts on first homology, through any continuous
+map of quotients induced by $`f`, as the restriction of $`f` to the lattices
+({forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap`). The same formula
+holds for a continuous map with affine lift $`v \mapsto f v + b`, since the target translation is
+homotopic to the identity
+({forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap_of_affine`).
 
-A space `X` given with a homeomorphism `e : E / L ≃ₜ X` inherits the identification
-`H₁(X; ℤ) ≃ₗ[ℤ] L`, transported along `e` (`AddSubgroup.firstHomologyEquivOfHomeomorph`). This
-computes the first homology of a connected commutative Lie group and of a regular Liouville torus.
+A space $`X` given with a homeomorphism $`e \colon E / L \to X` inherits the identification
+$`H_1(X; \mathbb{Z}) \simeq_{\mathbb{Z}} L`, transported along $`e`
+({forward}`AddSubgroup.firstHomologyEquivOfHomeomorph`). This computes the first homology of a
+connected commutative Lie group and of a regular Liouville torus.
 
 For a full lattice in a finite-dimensional complex vector space, this identifies the first integral
 homology of a complex torus with its period lattice, naturally in the homomorphisms of tori induced
-by lattice-preserving linear maps. A discrete submodule `L` of a topological module enters through
-`L.toAddSubgroup`, whose orbit space is definitionally that of `L`.
+by lattice-preserving linear maps. A discrete submodule $`L` of a topological module enters through
+{name}`Submodule.toAddSubgroup` of $`L`, whose orbit space is definitionally that of $`L`.
 
-Singular chains with integer coefficients are defined on spaces in the lowest universe, so `E` is a
-type in `Type`.
+Singular chains with integer coefficients are defined on spaces in the lowest universe, so $`E` is a
+type in {lean}`Type`.
 
 ## Main declarations
 
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv`: the isomorphism `H₁(E / L; ℤ) ≃ₗ[ℤ] L`.
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv`: the Hurewicz class of a
-  loop class at any base point corresponds to its image in `L` under the fundamental-group
-  identification.
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv_loopClass`: the period displacement of a lift.
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap`: naturality in
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`: the isomorphism
+  $`H_1(E / L; \mathbb{Z}) \simeq_{\mathbb{Z}} L`.
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv`: the Hurewicz
+  class of a loop class at any base point corresponds to its image in $`L` under the
+  fundamental-group identification.
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_loopClass`: the period displacement of a
+  lift.
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap`: naturality in
   lattice-preserving maps.
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap_of_affine`: the action of a
-  map with an affine lift on first homology.
-* `AddSubgroup.orbitRelQuotientFirstHomologyEquiv_symm_singularHomologyMap`: the same naturality,
-  for the inverse isomorphism.
-* `AddSubgroup.firstHomologyEquivOfHomeomorph`: the isomorphism `H₁(X; ℤ) ≃ₗ[ℤ] L` for a space `X`
-  homeomorphic to `E / L`.
-* `AddSubgroup.firstHomologyEquivOfHomeomorph_loopClass`: the period displacement of a loop in `X`
-  written through the homeomorphism.
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap_of_affine`: the
+  action of a map with an affine lift on first homology.
+* {forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_symm_singularHomologyMap`: the same
+  naturality, for the inverse isomorphism.
+* {forward}`AddSubgroup.firstHomologyEquivOfHomeomorph`: the isomorphism
+  $`H_1(X; \mathbb{Z}) \simeq_{\mathbb{Z}} L` for a space $`X` homeomorphic to $`E / L`.
+* {forward}`AddSubgroup.firstHomologyEquivOfHomeomorph_loopClass`: the period displacement of a loop
+  in $`X` written through the homeomorphism.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1, Section 1.1.
-* A. Hatcher, *Algebraic Topology*, Theorem 2A.1 for the Hurewicz isomorphism in degree one.
+* A. Hatcher, _Algebraic Topology_, Theorem 2A.1 for the Hurewicz isomorphism in degree one.
 -/
 
 public section
@@ -82,12 +90,12 @@ namespace AddSubgroup
 variable {E : Type} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [SimplyConnectedSpace E] (L : AddSubgroup E) [DiscreteTopology L]
 
-/-- **The first homology of a lattice quotient is the lattice.** For a discrete additive subgroup
-`L` of a simply connected topological additive commutative group `E`, the first singular homology
-group with integer coefficients of `E / L` is `L`: the inverse of the Hurewicz isomorphism at the
-class of `0`, followed by the abelianization of `L.orbitRelQuotientFundamentalGroupEquiv`. The
-choice of base point does not matter
-(`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv`). -/
+/-- *The first homology of a lattice quotient is the lattice.* For a discrete additive subgroup
+{lean}`L` of a simply connected topological additive commutative group {lean}`E`, the first singular
+homology group with integer coefficients of $`E / L` is {lean}`L`: the inverse of the Hurewicz
+isomorphism at the class of $`0`, followed by the abelianization of
+{lean}`L.orbitRelQuotientFundamentalGroupEquiv`. The choice of base point does not matter
+({forward}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv`). -/
 def orbitRelQuotientFirstHomologyEquiv :
     ((singularChains ℤ).obj (TopCat.of (AddAction.orbitRel.Quotient L E))).homology 1 ≃ₗ[ℤ] L :=
   ((hurewiczHomologyAddEquiv (X := TopCat.of (AddAction.orbitRel.Quotient L E))
@@ -95,8 +103,9 @@ def orbitRelQuotientFirstHomologyEquiv :
     (MulEquiv.toAdditiveLeft ((L.orbitRelQuotientFundamentalGroupEquiv _).abelianizationCongr.trans
       Group.Abelianization.equivOfComm.symm))).toIntLinearEquiv
 
-/-- The Hurewicz class of a loop class `γ` at any point `x` of `E / L` corresponds to the element
-of `L` attached to `γ` by `L.orbitRelQuotientFundamentalGroupEquiv`. -/
+/-- The Hurewicz class of a loop class {lean}`γ` at any point {lean}`x` of $`E / L` corresponds to
+the element of {lean}`L` attached to {lean}`γ` by {lean}`L.orbitRelQuotientFundamentalGroupEquiv`.
+-/
 @[simp]
 theorem orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv
     (x : AddAction.orbitRel.Quotient L E)
@@ -115,8 +124,9 @@ theorem orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv
     AddEquiv.symm_apply_apply]
   simp
 
-/-- The inverse of `AddSubgroup.orbitRelQuotientFirstHomologyEquiv` sends `l` to the Hurewicz class
-of the loop class at any point `x` of `E / L` that corresponds to `l`. -/
+/-- The inverse of {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` sends {lean}`l` to the
+Hurewicz class of the loop class at any point {lean}`x` of $`E / L` that corresponds to {lean}`l`.
+-/
 theorem orbitRelQuotientFirstHomologyEquiv_symm_apply (x : AddAction.orbitRel.Quotient L E)
     (l : L) :
     L.orbitRelQuotientFirstHomologyEquiv.symm l =
@@ -126,8 +136,8 @@ theorem orbitRelQuotientFirstHomologyEquiv_symm_apply (x : AddAction.orbitRel.Qu
   rw [LinearEquiv.symm_apply_eq, orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv,
     MulEquiv.apply_symm_apply, toAdd_ofAdd]
 
-/-- **Period displacement.** The homology class of a loop `γ` in `E / L` corresponds to
-`Γ 1 - Γ 0`, for any continuous lift `Γ : I → E` of `γ`. -/
+/-- *Period displacement.* The homology class of a loop {lean}`γ` in $`E / L` corresponds to
+{lean}`Γ 1 - Γ 0`, for any continuous lift $`\Gamma : I \to E` of {lean}`γ`. -/
 theorem orbitRelQuotientFirstHomologyEquiv_loopClass {x : AddAction.orbitRel.Quotient L E}
     (γ : Path x x) (Γ : C(I, E)) (hΓ : _root_.Quotient.mk (AddAction.orbitRel L E) ∘ Γ = γ) :
     (L.orbitRelQuotientFirstHomologyEquiv
@@ -138,9 +148,10 @@ theorem orbitRelQuotientFirstHomologyEquiv_loopClass {x : AddAction.orbitRel.Quo
     orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv,
     L.orbitRelQuotientFundamentalGroupEquiv_fromPath γ Γ hΓ]
 
-/-- **Naturality.** Let `f : E → E'` be a continuous additive map and `φ : E / L → E' / L'` a
-continuous map induced by `f`, so that `f` carries `L` into `L'`. On first homology, `φ` acts as
-the restriction of `f` to the lattices. -/
+/-- *Naturality.* Let $`f : E \to E'` be a continuous additive map and
+$`\varphi : E / L \to E' / L'` a continuous map induced by {lean}`f`, so that {lean}`f` carries
+{lean}`L` into {lean}`L'`. On first homology, {lean}`φ` acts as the restriction of {lean}`f` to the
+lattices. -/
 theorem orbitRelQuotientFirstHomologyEquiv_singularHomologyMap {E' : Type} [AddCommGroup E']
     [TopologicalSpace E'] [IsTopologicalAddGroup E'] [SimplyConnectedSpace E']
     (L' : AddSubgroup E') [DiscreteTopology L'] (f : E →+ E') (hf : Continuous f)
@@ -163,8 +174,8 @@ theorem orbitRelQuotientFirstHomologyEquiv_singularHomologyMap {E' : Type} [AddC
     orbitRelQuotientFirstHomologyEquiv_hurewiczHomologyAddEquiv]
   exact L.orbitRelQuotientFundamentalGroupEquiv_map L' f hf φ hφ x γ
 
-/-- A continuous map `φ : E / L → E' / L'` with affine lift `v ↦ f v + b` acts on first homology
-as the restriction of the continuous additive map `f` to the lattices. -/
+/-- A continuous map $`\varphi : E / L \to E' / L'` with affine lift $`v \mapsto f v + b` acts on
+first homology as the restriction of the continuous additive map {lean}`f` to the lattices. -/
 theorem orbitRelQuotientFirstHomologyEquiv_singularHomologyMap_of_affine
     {E' : Type} [AddCommGroup E'] [TopologicalSpace E'] [IsTopologicalAddGroup E']
     [SimplyConnectedSpace E'] (L' : AddSubgroup E') [DiscreteTopology L'] (f : E →+ E')
@@ -199,9 +210,9 @@ theorem orbitRelQuotientFirstHomologyEquiv_singularHomologyMap_of_affine
   rw [ContinuousMap.singularHomologyMap_eq_of_homotopic ℤ 1 h]
   exact L.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap L' f hf ψ hψ c
 
-/-- **Naturality of the inverse.** Let `f : E → E'` be a continuous additive map and
-`φ : E / L → E' / L'` a continuous map induced by `f`. Then `φ` sends the homology class
-corresponding to `l ∈ L` to the class corresponding to `f l ∈ L'`. -/
+/-- *Naturality of the inverse.* Let $`f : E \to E'` be a continuous additive map and
+$`\varphi : E / L \to E' / L'` a continuous map induced by {lean}`f`. Then {lean}`φ` sends the
+homology class corresponding to $`l \in L` to the class corresponding to {lean}`f l ∈ L'`. -/
 theorem orbitRelQuotientFirstHomologyEquiv_symm_singularHomologyMap {E' : Type} [AddCommGroup E']
     [TopologicalSpace E'] [IsTopologicalAddGroup E'] [SimplyConnectedSpace E']
     (L' : AddSubgroup E') [DiscreteTopology L'] (f : E →+ E') (hf : Continuous f)
@@ -221,10 +232,10 @@ section Homeomorph
 
 variable {X : Type} [TopologicalSpace X]
 
-/-- **The first homology of a space homeomorphic to a lattice quotient is the lattice.** First
-singular homology with integer coefficients of `X` is transported along the inverse of a
-homeomorphism `e : E / L ≃ₜ X` to the orbit space, where
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` identifies it with `L`. -/
+/-- *The first homology of a space homeomorphic to a lattice quotient is the lattice.* First
+singular homology with integer coefficients of {lean}`X` is transported along the inverse of a
+homeomorphism $`e \colon E / L \to X` to the orbit space, where
+{name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` identifies it with {lean}`L`. -/
 def firstHomologyEquivOfHomeomorph (e : AddAction.orbitRel.Quotient L E ≃ₜ X) :
     ((singularChains ℤ).obj (TopCat.of X)).homology 1 ≃ₗ[ℤ] L :=
   -- The homology groups are written as `(singularChains ℤ).obj X).homology 1` rather than through
@@ -236,8 +247,9 @@ def firstHomologyEquivOfHomeomorph (e : AddAction.orbitRel.Quotient L E ≃ₜ X
     (e.toHomotopyEquiv.singularHomologyIso (ModuleCat.of ℤ ℤ) 1).symm.toLinearEquiv
     L.orbitRelQuotientFirstHomologyEquiv
 
-/-- `AddSubgroup.firstHomologyEquivOfHomeomorph` moves a class to the orbit space along the
-inverse of the homeomorphism and applies `AddSubgroup.orbitRelQuotientFirstHomologyEquiv` there. -/
+/-- {name}`AddSubgroup.firstHomologyEquivOfHomeomorph` moves a class to the orbit space along the
+inverse of the homeomorphism and applies {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`
+there. -/
 theorem firstHomologyEquivOfHomeomorph_apply (e : AddAction.orbitRel.Quotient L E ≃ₜ X)
     (c : ((singularChains ℤ).obj (TopCat.of X)).homology 1) :
     L.firstHomologyEquivOfHomeomorph e c =
@@ -254,9 +266,9 @@ theorem firstHomologyEquivOfHomeomorph_apply (e : AddAction.orbitRel.Quotient L 
   exact LinearMap.congr_fun
     (ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map ℤ 1 _).symm c
 
-/-- The inverse of `AddSubgroup.firstHomologyEquivOfHomeomorph` sends `l` to the class that
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` attaches to `l` on the orbit space, carried to `X`
-by the homeomorphism. -/
+/-- The inverse of {name}`AddSubgroup.firstHomologyEquivOfHomeomorph` sends {lean}`l` to the class
+that {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` attaches to {lean}`l` on the orbit
+space, carried to {lean}`X` by the homeomorphism. -/
 theorem firstHomologyEquivOfHomeomorph_symm_apply (e : AddAction.orbitRel.Quotient L E ≃ₜ X)
     (l : L) :
     (L.firstHomologyEquivOfHomeomorph e).symm l =
@@ -274,7 +286,8 @@ theorem firstHomologyEquivOfHomeomorph_symm_apply (e : AddAction.orbitRel.Quotie
     (ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map ℤ 1 _).symm _
 
 /-- On a class carried from the orbit space by the homeomorphism,
-`AddSubgroup.firstHomologyEquivOfHomeomorph` is `AddSubgroup.orbitRelQuotientFirstHomologyEquiv`. -/
+{name}`AddSubgroup.firstHomologyEquivOfHomeomorph` is
+{name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`. -/
 @[simp]
 theorem firstHomologyEquivOfHomeomorph_singularHomologyMap
     (e : AddAction.orbitRel.Quotient L E ≃ₜ X)
@@ -284,8 +297,8 @@ theorem firstHomologyEquivOfHomeomorph_singularHomologyMap
   rw [firstHomologyEquivOfHomeomorph_apply, ← ContinuousMap.singularHomologyMap_comp,
     Homeomorph.symm_comp_toContinuousMap, ContinuousMap.singularHomologyMap_id]
 
-/-- **Period displacement.** The homology class of a loop `γ` in `X` corresponds to `Γ 1 - Γ 0`,
-for any continuous `Γ : I → E` with `γ t = e [Γ t]`. -/
+/-- *Period displacement.* The homology class of a loop {lean}`γ` in {lean}`X` corresponds to
+{lean}`Γ 1 - Γ 0`, for any continuous $`\Gamma : I \to E` with $`\gamma t = e [\Gamma t]`. -/
 theorem firstHomologyEquivOfHomeomorph_loopClass (e : AddAction.orbitRel.Quotient L E ≃ₜ X)
     {x : X} (γ : Path x x) (Γ : C(I, E))
     (hΓ : ∀ t, e (_root_.Quotient.mk (AddAction.orbitRel L E) (Γ t)) = γ t) :

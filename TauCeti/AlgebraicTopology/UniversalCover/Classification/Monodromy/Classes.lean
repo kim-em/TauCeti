@@ -8,45 +8,54 @@ module
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.NumberedFiber
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
 public import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of unnumbered finite connected covers
 
-Numbering the fibre of a connected cover of degree `n` gives a permutation representation
-`π₁(X, x) →* Equiv.Perm (Fin n)` (`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation`).
-Relabelling the fibre conjugates that representation
-(`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_smul`), and the isomorphism
+Numbering the fibre of a connected cover of degree $`n` gives a permutation representation
+a monoid homomorphism from $`\pi_1(X, x)` to $`\operatorname{Perm}(\operatorname{Fin}(n))`
+({name}`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation`). Relabelling the fibre
+conjugates that representation
+({name}`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_smul`), and the isomorphism
 classes of unnumbered covers are the relabelling orbits of the numbered classes
-(`TauCeti.ConnectedFiberNumberedCoverClass.orbitRelQuotientEquiv`). The numbered monodromy
+({name}`TauCeti.ConnectedFiberNumberedCoverClass.orbitRelQuotientEquiv`). The numbered monodromy
 therefore descends to a map from isomorphism classes of unnumbered covers to conjugacy classes of
-representations, `TauCeti.ConnectedCoverClass.monodromyClass`.
+representations, {forward}`TauCeti.ConnectedCoverClass.monodromyClass`.
 
 Over a path-connected, locally path-connected base this map is injective, because a numbered cover
 is determined by its numbered monodromy
-(`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_injective`). Over a
-locally path-connected base every class in its image is that of a pretransitive representation,
-and over a preconnected base the degree is positive. Conversely, over a locally path-connected,
-semilocally simply connected base every transitive representation of positive degree is realised
-(`TauCeti.ConnectedFiberNumberedCover.exists_monodromyRepresentation_eq`). Moving the basepoint
-along a path pulls the monodromy class back along the induced isomorphism of fundamental groups.
+({name}`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentation_injective`). Over a locally
+path-connected base every class in its image is that of a pretransitive representation, and over a
+preconnected base the degree is positive. Conversely, over a locally path-connected, semilocally
+simply connected base every transitive representation of positive degree is realised
+({name}`TauCeti.ConnectedFiberNumberedCover.exists_monodromyRepresentation_eq`). Moving the
+basepoint along a path pulls the monodromy class back along the induced isomorphism of fundamental
+groups.
 
 ## Main declarations
 
-* `TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentationMulActionHom`: numbered
+* {forward}`TauCeti.ConnectedFiberNumberedCoverClass.monodromyRepresentationMulActionHom`: numbered
   monodromy, intertwining relabelling with conjugation.
-* `TauCeti.ConnectedCoverClass.monodromyClass`: the monodromy of an unnumbered cover, up to
-  conjugacy, with `monodromyClass_forgetNumbering` and `monodromyClass_eq_conjugacyClass_iff`
+* {forward}`TauCeti.ConnectedCoverClass.monodromyClass`: the monodromy of an unnumbered cover, up to
+  conjugacy, with
+  {forward (full := TauCeti.ConnectedCoverClass.monodromyClass_forgetNumbering)}`monodromyClass_forgetNumbering`
+  and
+  {forward (full := TauCeti.ConnectedCoverClass.monodromyClass_eq_conjugacyClass_iff)}`monodromyClass_eq_conjugacyClass_iff`
   computing it on numbered representatives.
-* `TauCeti.ConnectedCoverClass.monodromyClass_injective`: monodromy up to conjugacy classifies
-  connected covers of degree `n`.
-* `TauCeti.ConnectedCoverClass.conjugacyClass_mem_range_monodromyClass_iff` and
-  `TauCeti.ConnectedCoverClass.mem_range_monodromyClass_iff`: its image consists of the classes
-  of transitive representations of positive degree.
-* `TauCeti.ConnectedCoverClass.monodromyClass_basepointChange`: moving the basepoint along a path.
+* {forward}`TauCeti.ConnectedCoverClass.monodromyClass_injective`: monodromy up to conjugacy
+  classifies connected covers of degree $`n`.
+* {forward}`TauCeti.ConnectedCoverClass.conjugacyClass_mem_range_monodromyClass_iff` and
+  {forward}`TauCeti.ConnectedCoverClass.mem_range_monodromyClass_iff`: its image consists of the
+  classes of transitive representations of positive degree.
+* {forward}`TauCeti.ConnectedCoverClass.monodromyClass_basepointChange`: moving the basepoint along
+  a path.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (the classification of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (the classification of
   connected covers by the action of the fundamental group on a fibre).
 * E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
@@ -65,8 +74,8 @@ variable {X : TopCat.{u}} {x : X} {n : ℕ}
 
 namespace ConnectedFiberNumberedCoverClass
 
-/-- Numbered monodromy as an equivariant map: relabelling a numbered class by `τ` conjugates its
-numbered monodromy by `τ`. -/
+/-- Numbered monodromy as an equivariant map: relabelling a numbered class by $`\tau` conjugates its
+numbered monodromy by $`\tau`. -/
 noncomputable def monodromyRepresentationMulActionHom :
     ConnectedFiberNumberedCoverClass x n →ₑ[@ConjAct.toConjAct (Perm (Fin n)) _]
       (FundamentalGroup X x →* Perm (Fin n)) where
@@ -85,8 +94,8 @@ namespace ConnectedCoverClass
 
 open ConnectedFiberNumberedCoverClass
 
-/-- The monodromy of a connected cover of degree `n` up to conjugacy: the conjugacy class of the
-numbered monodromy for any numbering of the fibre. -/
+/-- The monodromy of a connected cover of degree {lean}`n` up to conjugacy: the conjugacy class of
+the numbered monodromy for any numbering of the fibre. -/
 noncomputable def monodromyClass (C : ConnectedCoverClass x n) :
     MonoidHom.ConjugacyClass (FundamentalGroup X x) (Perm (Fin n)) :=
   monodromyRepresentationMulActionHom.orbitRelQuotientMap (orbitRelQuotientEquiv.symm C)
@@ -122,9 +131,9 @@ theorem monodromyClass_eq_conjugacyClass_iff {C : ConnectedCoverClass x n}
   exact ⟨k • c, by rw [ConnectedFiberNumberedCover.forgetNumbering_smul],
     (ConnectedFiberNumberedCover.monodromyRepresentation_smul k c).trans hk.symm⟩
 
-/-- **Monodromy up to conjugacy classifies connected covers.** Over a path-connected, locally
-path-connected base, two connected covers of degree `n` with conjugate monodromy representations
-are isomorphic. -/
+/-- *Monodromy up to conjugacy classifies connected covers.* Over a path-connected, locally
+path-connected base, two connected covers of degree {lean}`n` with conjugate monodromy
+representations are isomorphic. -/
 theorem monodromyClass_injective [PathConnectedSpace X] [LocallyPathConnectedSpace X] :
     Function.Injective (monodromyClass (x := x) (n := n)) := by
   unfold monodromyClass
@@ -142,7 +151,7 @@ theorem isPretransitive_range_of_conjugacyClass_mem_range_monodromyClass
   obtain ⟨c, -, rfl⟩ := monodromyClass_eq_conjugacyClass_iff.1 hC
   exact c.isPretransitive_range_monodromyRepresentation
 
-/-- Over a preconnected base, a cover of degree `n` exists only when `n` is positive. -/
+/-- Over a preconnected base, a cover of degree {lean}`n` exists only when {lean}`n` is positive. -/
 theorem ne_zero_of_mem_range_monodromyClass [PreconnectedSpace X]
     {r : MonoidHom.ConjugacyClass (FundamentalGroup X x) (Perm (Fin n))}
     (h : r ∈ Set.range monodromyClass) : n ≠ 0 := by
@@ -171,8 +180,8 @@ theorem conjugacyClass_mem_range_monodromyClass_iff [LocallyPathConnectedSpace X
     isPretransitive_range_of_conjugacyClass_mem_range_monodromyClass h⟩,
     fun ⟨hn, hρ⟩ => conjugacyClass_mem_range_monodromyClass hn hρ⟩
 
-/-- **The image of the monodromy class map.** Over a preconnected, locally path-connected,
-semilocally simply connected base, the monodromy classes of connected covers of degree `n` are the
+/-- *The image of the monodromy class map.* Over a preconnected, locally path-connected, semilocally
+simply connected base, the monodromy classes of connected covers of degree {lean}`n` are the
 conjugacy classes of transitive permutation representations of positive degree. -/
 theorem mem_range_monodromyClass_iff [LocallyPathConnectedSpace X]
     [SemilocallySimplyConnectedSpace X] [PreconnectedSpace X]
@@ -187,11 +196,11 @@ theorem mem_range_monodromyClass_iff [LocallyPathConnectedSpace X]
   · rintro ⟨hn, ρ, rfl, hρ⟩
     exact conjugacyClass_mem_range_monodromyClass hn hρ
 
-/-- **Moving the basepoint along a path pulls the monodromy class back** along the basepoint-change
-isomorphism `π₁(X, x₁) ≃* π₁(X, x₀)`. The connected-component membership needed to move the
-basepoint of an unnumbered cover comes from `γ` via `pathComponent_subset_component`. The
-numbered form of this result is
-`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_basepointChange`. -/
+/-- *Moving the basepoint along a path pulls the monodromy class back* along the basepoint-change
+isomorphism $`\pi_1(X, x_1) \simeq_{*} \pi_1(X, x_0)`. The connected-component membership needed to
+move the basepoint of an unnumbered cover comes from {lean}`γ` via
+{name}`pathComponent_subset_component`. The numbered form of this result is
+{name}`TauCeti.ConnectedFiberNumberedCover.monodromyRepresentation_basepointChange`. -/
 theorem monodromyClass_basepointChange {x₀ x₁ : X} (C : ConnectedCoverClass x₀ n)
     (γ : Path x₀ x₁) :
     (C.basepointChange

@@ -8,62 +8,70 @@ module
 public import Mathlib.Topology.IsLocalHomeomorph
 public import TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.OpenEmbedding
 public import TauCeti.Topology.Category.TopCat.SubsetInclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homology with local coefficients along local homeomorphisms
 
-A local homeomorphism `π : M ⟶ N` between `T₁` spaces, such as a covering map, is an open embedding
-near each point, so it identifies `Hₖ(M, M ∖ {x}; π*L)` with `Hₖ(N, N ∖ {π x}; L)`
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`). The identification
-is read through any open embedding `j : W ⟶ M` along which `j ≫ π` is again an open embedding, so it
-does not depend on the neighbourhood of `x` used to define it, and it is the excision isomorphism
-when `π` itself is an open embedding. Maps intertwining two local homeomorphisms commute with these
-isomorphisms, and so do maps over the base, such as deck transformations of a covering.
+A local homeomorphism $`\pi : M \longrightarrow N` between $`T_1` spaces, such as a covering map,
+is an open embedding near each point, so it identifies $`H_k(M, M \setminus \{x\}; \pi^*L)` with
+$`H_k(N, N \setminus \{\pi(x)\}; L)`
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`). The
+identification is read through any open embedding $`j : W \longrightarrow M` along which
+$`j \gg \pi` is again an open embedding, so it does not depend on the neighbourhood of $`x` used
+to define it, and it is the excision isomorphism when $`\pi` itself is an open embedding. Maps
+intertwining two local homeomorphisms commute with these isomorphisms, and so do maps over the
+base, such as deck transformations of a covering.
 
-This is the counterpart with local coefficients of `TauCeti.localHomologyIsoOfIsLocalHomeomorph`.
-Over a covering space `E → B` with coefficients pulled back from a local system `L` on `B`, it reads
-the local homology of `E` at each point of a fibre as the local homology of `B` at the base point
-with coefficients in `L`. For the orientation double cover of a manifold and `L` the orientation
-local system, it compares the local homology of the cover at each of the two points over `b` with
-the twisted local homology of the manifold at `b`; by the naturality over the base, the deck
-transformation exchanging the two points intertwines the two comparisons.
+This is the counterpart with local coefficients of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.LocalHomeomorph")}`TauCeti.localHomologyIsoOfIsLocalHomeomorph`.
+Over a covering space $`E \to B` with coefficients pulled back from a local system $`L` on $`B`,
+it reads the local homology of $`E` at each point of a fibre as the local homology of $`B` at the
+base point with coefficients in $`L`. For the orientation double cover of a manifold and $`L` the
+orientation local system, it compares the local homology of the cover at each of the two points
+over $`b` with the twisted local homology of the manifold at $`b`; by the naturality over the
+base, the deck transformation exchanging the two points intertwines the two comparisons.
 
 It builds on the maps of twisted local homology along continuous maps and on excision along open
-embeddings (`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap`,
-`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding`).
+embeddings ({name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap`,
+{name}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding`).
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`: for a local
-  homeomorphism `π`, the isomorphism `Hₖ(M, M ∖ {x}; π*L) ≅ Hₖ(N, N ∖ {π x}; L)`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph`: for a
+  local homeomorphism $`\pi`, the isomorphism
+  $`H_k(M, M \setminus \{x\}; \pi^*L) \cong H_k(N, N \setminus \{\pi(x)\}; L)`.
 
 ## Main results
 
-All in the namespace `TauCeti.LocalCoefficientSystem`:
+All in the namespace {name}`TauCeti.LocalCoefficientSystem`:
 
-* `twistedLocalHomologyIsoOfIsOpenEmbedding_hom_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom`
-  : the isomorphism of a local homeomorphism `π`, restricted along an open embedding `j` with
-  `j ≫ π` an open embedding, is the excision isomorphism of `j ≫ π`.
-* `twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_symm_trans`: the isomorphism read on any open set
-  on which `π` is an open embedding.
-* `twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_twistedLocalHomologyIsoOfIsOpenEmbedding`: for an
-  open embedding it is the excision isomorphism.
-* `twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom`: maps intertwining
-  two local homeomorphisms commute with their isomorphisms, and
-  `twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom_of_comp_eq` the same
-  for maps over the base.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsOpenEmbedding_hom_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom`:
+  the isomorphism of a local homeomorphism $`\pi`, restricted along an open embedding $`j` with
+  $`j \gg \pi` an open embedding, is the excision isomorphism of $`j \gg \pi`.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_symm_trans`:
+  the isomorphism read on any open set on which $`\pi` is an open embedding.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_twistedLocalHomologyIsoOfIsOpenEmbedding`:
+  for an open embedding it is the excision isomorphism.
+* {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom`:
+  maps intertwining two local homeomorphisms commute with their isomorphisms, and
+  {forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom_of_comp_eq`
+  the same for maps over the base.
 
 ## Implementation notes
 
 Composites of these maps carry their coefficients through iterated pullbacks, which agree with the
 pullback along the composite only up to an equality of local systems
-(`TauCeti.LocalCoefficientSystem.pullback_obj_comp`). The statements therefore insert the
-corresponding `eqToHom` coefficient maps, and the proofs compare composites through a private map
-`mapOfEq` that absorbs such an equality.
+({name}`TauCeti.LocalCoefficientSystem.pullback_obj_comp`). The statements therefore insert the
+corresponding {name (full := CategoryTheory.eqToHom)}`eqToHom` coefficient maps, and the proofs
+compare composites through a private map {forward}`TauCeti.LocalCoefficientSystem.mapOfEq` that
+absorbs such an equality.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (local homology and its excision into a neighbourhood) and Section 3.H (local
   coefficients).
 -/
@@ -84,14 +92,16 @@ variable {R : Type u} [Ring R] {M N P : TopCat.{v}}
 /-! ### Maps with identified coefficients
 
 Composites of the maps of twisted local homology carry their coefficients through iterated
-pullbacks, which agree with one another only up to equality. The helper `mapOfEq` absorbs such an
-equality into the map, so that composites can be compared by comparing their underlying continuous
-maps (`mapOfEq_comp`, `mapOfEq_congr`). -/
+pullbacks, which agree with one another only up to equality. The helper
+{forward}`TauCeti.LocalCoefficientSystem.mapOfEq` absorbs such an equality into the map, so that
+composites can be compared by comparing their underlying continuous maps
+({forward}`TauCeti.LocalCoefficientSystem.mapOfEq_comp`,
+{forward}`TauCeti.LocalCoefficientSystem.mapOfEq_congr`). -/
 
 section MapOfEq
 
-/-- The map of twisted local homology induced by `j`, with its source coefficients `K` identified
-with `j*L` along the equality `e`. -/
+/-- The map of twisted local homology induced by {lean}`j`, with its source coefficients {lean}`K`
+identified with $`j\cdot L` along the equality {lean}`e`. -/
 private def mapOfEq {K : LocalCoefficientSystem.{u, v, max v w} R M}
     {L : LocalCoefficientSystem.{u, v, max v w} R N} (j : M ⟶ N) (e : K = (pullback j.hom).obj L)
     {S : Set M} {T : Set N} (h : j ⁻¹' T ⊆ S) (k : ℕ) :
@@ -174,10 +184,10 @@ section LocalHomeomorph
 variable [T1Space M] [T1Space N] {π : M ⟶ N} (L : LocalCoefficientSystem.{u, v, max v w} R N)
 
 omit [T1Space M] [T1Space N] in
-/-- **Shrinking to a smaller set.** If `j : W ⟶ M'` maps `V ⊆ W` into `S ⊆ M'` by `j'`, the map
-induced by the inclusion of `V` followed by the map induced by `j` is the map induced by `j'`, with
-the two pullbacks of the coefficients to `V` identified along the square, followed by the map
-induced by the inclusion of `S`. -/
+/-- *Shrinking to a smaller set.* If $`j : W \longrightarrow M'` maps $`V \subseteq W` into
+$`S \subseteq M'` by {lean}`j'`, the map induced by the inclusion of {lean}`V` followed by the map
+induced by {lean}`j` is the map induced by {lean}`j'`, with the two pullbacks of the coefficients to
+{lean}`V` identified along the square, followed by the map induced by the inclusion of {lean}`S`. -/
 private lemma twistedLocalHomologyMap_incl_comp_twistedLocalHomologyMap {W M' : TopCat.{v}}
     (K : LocalCoefficientSystem.{u, v, max v w} R M') {V : Set W} {S : Set M'} {j : W ⟶ M'}
     {j' : TopCat.of V ⟶ TopCat.of S} (hsq : subsetInclusion V ≫ j = j' ≫ subsetInclusion S)
@@ -193,8 +203,9 @@ private lemma twistedLocalHomologyMap_incl_comp_twistedLocalHomologyMap {W M' : 
   rw [← mapOfEq_rfl, ← mapOfEq_rfl, ← mapOfEq_rfl K (subsetInclusion S)]
   exact mapOfEq_comp_mapOfEq_eq hsq rfl rfl _ rfl h₁ h₂ h₃ h₄ k
 
-/-- The isomorphism `Hₖ(M, M ∖ {x}; π*L) ≅ Hₖ(N, N ∖ {π x}; L)` read through an open set `S ∋ x`
-on which `π` is an open embedding: excision into `S`, followed by the map induced by `π` on `S`. -/
+/-- The isomorphism $`H_k(M, M \setminus \{x\}; \pi^*L) \cong H_k(N, N \setminus \{\pi(x)\}; L)`
+read through an open set $`S \ni x` on which {lean}`π` is an open embedding: excision into
+{lean}`S`, followed by the map induced by {lean}`π` on {lean}`S`. -/
 private def isoOfOpen {S : Set M} (hS : IsOpen S) (hπS : IsOpenEmbedding (subsetInclusion S ≫ π))
     {x : M} (hx : x ∈ S) (k : ℕ) :
     ((pullback π.hom).obj L).twistedLocalHomology {x} k ≅ L.twistedLocalHomology {π x} k :=
@@ -204,7 +215,8 @@ private def isoOfOpen {S : Set M} (hS : IsOpen S) (hπS : IsOpenEmbedding (subse
       (eqToIso (pullback_obj_comp (subsetInclusion S).hom π.hom L).symm) k ≪≫
     L.twistedLocalHomologyIsoOfIsOpenEmbedding hπS ⟨x, hx⟩ k
 
-/-- Through the inclusion of `S`, the isomorphism `isoOfOpen` is the map induced by `π` on `S`. -/
+/-- Through the inclusion of {lean}`S`, the isomorphism {name}`isoOfOpen` is the map induced by
+{lean}`π` on {lean}`S`. -/
 private lemma twistedLocalHomologyMap_incl_comp_isoOfOpen_hom {S : Set M} (hS : IsOpen S)
     (hπS : IsOpenEmbedding (subsetInclusion S ≫ π)) {x : M} (hx : x ∈ S) (k : ℕ) :
     ((pullback π.hom).obj L).twistedLocalHomologyMap (subsetInclusion S)
@@ -221,8 +233,9 @@ private lemma twistedLocalHomologyMap_incl_comp_isoOfOpen_hom {S : Set M} (hS : 
     twistedLocalHomologyIsoOfIsOpenEmbedding_hom]
   exact TopPair.twistedHomologyCoefficientIso_hom _ _ =≫ _
 
-/-- Read through an open set `S` on which `π` is an open embedding, the isomorphism of local
-homology induced by `π` restricts along every open embedding `j` with `j ≫ π` an open embedding. -/
+/-- Read through an open set {lean}`S` on which {lean}`π` is an open embedding, the isomorphism of
+local homology induced by {lean}`π` restricts along every open embedding {lean}`j` with $`j \gg \pi`
+an open embedding. -/
 private lemma twistedLocalHomologyMap_comp_isoOfOpen_hom {W : TopCat.{v}} {S : Set M}
     (hS : IsOpen S) (hπS : IsOpenEmbedding (subsetInclusion S ≫ π)) {j : W ⟶ M}
     (hj : IsOpenEmbedding j) (hπj : IsOpenEmbedding (j ≫ π)) {w : W} (hw : j w ∈ S) (k : ℕ) :
@@ -254,7 +267,8 @@ private lemma twistedLocalHomologyMap_comp_isoOfOpen_hom {W : TopCat.{v}} {S : S
   exact mapOfEq_congr hw' _ _ k
 
 omit [T1Space M] [T1Space N] in
-/-- On the source of a chart of `π`, the inclusion followed by `π` is an open embedding. -/
+/-- On the source of a chart of {lean}`π`, the inclusion followed by {lean}`π` is an open embedding.
+-/
 private lemma isOpenEmbedding_incl_comp {e : OpenPartialHomeomorph M N} (he : ⇑π = e) :
     IsOpenEmbedding (subsetInclusion e.source ≫ π) := by
   have : ⇑(subsetInclusion e.source ≫ π) = e ∘ (Subtype.val : e.source → M) :=
@@ -262,21 +276,23 @@ private lemma isOpenEmbedding_incl_comp {e : OpenPartialHomeomorph M N} (he : �
   rw [this]
   exact e.isOpenEmbedding_restrict
 
-/-- **The local homology isomorphism of a local homeomorphism, with local coefficients.** A local
-homeomorphism `π : M ⟶ N` between `T₁` spaces identifies the local homology of `M` at `x`, with
-coefficients pulled back along `π`, with the local homology of `N` at `π x`:
-`Hₖ(M, M ∖ {x}; π*L) ≅ Hₖ(N, N ∖ {π x}; L)`. It is excision into an open neighbourhood of `x` on
-which `π` is an open embedding, followed by the map induced by `π` there, and does not depend on
-that neighbourhood
-(`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_symm_trans`). -/
+/-- *The local homology isomorphism of a local homeomorphism, with local coefficients.* A local
+homeomorphism $`\pi : M \longrightarrow N` between $`T_1` spaces identifies the local homology of
+{lean}`M` at {lean}`x`, with coefficients pulled back along {lean}`π`, with the local homology of
+{lean}`N` at {lean}`π x`:
+$`H_k(M, M \setminus \{x\}; \pi^*L) \cong H_k(N, N \setminus \{\pi(x)\}; L)`. It is excision into an
+open neighbourhood of {lean}`x` on which {lean}`π` is an open embedding, followed by the map induced
+by {lean}`π` there, and does not depend on that neighbourhood
+({forward}`TauCeti.LocalCoefficientSystem.twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_symm_trans`).
+-/
 def twistedLocalHomologyIsoOfIsLocalHomeomorph (hπ : IsLocalHomeomorph π) (x : M) (k : ℕ) :
     ((pullback π.hom).obj L).twistedLocalHomology {x} k ≅ L.twistedLocalHomology {π x} k :=
   let e : OpenPartialHomeomorph M N := Classical.choose (hπ x)
   have he : x ∈ e.source ∧ ⇑π = e := Classical.choose_spec (hπ x)
   isoOfOpen L e.open_source (isOpenEmbedding_incl_comp he.2) he.1 k
 
-/-- The isomorphism of `π` at `x` is `isoOfOpen` on the source of the chart of `π` at `x` chosen in
-its definition. -/
+/-- The isomorphism of {lean}`π` at {lean}`x` is {name}`isoOfOpen` on the source of the chart of
+{lean}`π` at {lean}`x` chosen in its definition. -/
 private lemma twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_isoOfOpen (hπ : IsLocalHomeomorph π)
     (x : M) (k : ℕ) :
     L.twistedLocalHomologyIsoOfIsLocalHomeomorph hπ x k =
@@ -285,10 +301,11 @@ private lemma twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_isoOfOpen (hπ : IsL
         (Classical.choose_spec (hπ x)).1 k :=
   rfl
 
-/-- **The local homology isomorphism of a local homeomorphism, along an open embedding.** For an
-open embedding `j : W ⟶ M` such that `j ≫ π` is an open embedding, the excision isomorphism of `j`
-at `w` followed by the isomorphism of `π` at `j w` is the excision isomorphism of `j ≫ π` at `w`,
-once the iterated pullback of the coefficients is identified with the pullback along `j ≫ π`. -/
+/-- *The local homology isomorphism of a local homeomorphism, along an open embedding.* For an open
+embedding $`j : W \longrightarrow M` such that $`j \gg \pi` is an open embedding, the excision
+isomorphism of {lean}`j` at {lean}`w` followed by the isomorphism of {lean}`π` at {lean}`j w` is the
+excision isomorphism of $`j \gg \pi` at {lean}`w`, once the iterated pullback of the coefficients is
+identified with the pullback along $`j \gg \pi`. -/
 @[reassoc]
 theorem
     twistedLocalHomologyIsoOfIsOpenEmbedding_hom_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom
@@ -303,8 +320,8 @@ theorem
     twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_isoOfOpen,
     twistedLocalHomologyMap_comp_isoOfOpen_hom L _ _ hj hπj, mapOfEq]
 
-/-- The forward map of the isomorphism of `π` at `y = j w`, after a map with identified coefficients
-induced by an open embedding `j` with `j ≫ π` an open embedding. -/
+/-- The forward map of the isomorphism of {lean}`π` at {lean}`y = j w`, after a map with identified
+coefficients induced by an open embedding {lean}`j` with $`j \gg \pi` an open embedding. -/
 @[reassoc]
 private lemma mapOfEq_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom {W : TopCat.{v}}
     (hπ : IsLocalHomeomorph π) {K : LocalCoefficientSystem.{u, v, max v w} R W} {j : W ⟶ M}
@@ -318,10 +335,10 @@ private lemma mapOfEq_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom {W : T
     twistedLocalHomologyMap_comp_isoOfOpen_hom L _ _ hj hπj,
     twistedHomologyCoefficientMap_eqToHom_comp_mapOfEq]
 
-/-- **The local homology isomorphism of a local homeomorphism on a chosen neighbourhood.** On an
-open set `S ∋ x` on which `π` is an open embedding, the isomorphism of `π` is the inverse of
-excision into `S`, followed by the identification of the coefficients and the excision isomorphism
-of `π` restricted to `S`. -/
+/-- *The local homology isomorphism of a local homeomorphism on a chosen neighbourhood.* On an open
+set $`S \ni x` on which {lean}`π` is an open embedding, the isomorphism of {lean}`π` is the inverse
+of excision into {lean}`S`, followed by the identification of the coefficients and the excision
+isomorphism of {lean}`π` restricted to {lean}`S`. -/
 theorem twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_symm_trans (hπ : IsLocalHomeomorph π)
     {S : Set M} (hS : IsOpen S)
     (hπS : IsOpenEmbedding
@@ -348,8 +365,8 @@ theorem twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_symm_trans (hπ : IsLocalH
   exact ((TopPair.ofSubset ({⟨x, hx⟩}ᶜ : Set (TopCat.of S))).twistedHomologyCoefficientIso_hom
     (eqToIso (pullback_obj_comp (subsetInclusion S).hom π.hom L).symm) k =≫ _).symm
 
-/-- For an open embedding, the local homology isomorphism of `π` as a local homeomorphism is its
-excision isomorphism as an open embedding. -/
+/-- For an open embedding, the local homology isomorphism of {lean}`π` as a local homeomorphism is
+its excision isomorphism as an open embedding. -/
 theorem twistedLocalHomologyIsoOfIsLocalHomeomorph_eq_twistedLocalHomologyIsoOfIsOpenEmbedding
     (hπ : IsLocalHomeomorph π) (hπ' : IsOpenEmbedding π) (x : M) (k : ℕ) :
     L.twistedLocalHomologyIsoOfIsLocalHomeomorph hπ x k =
@@ -425,13 +442,15 @@ private lemma twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeo
     mapOfEq_comp]
   exact mapOfEq_congr hw _ _ k
 
-/-- **Naturality of the local homology isomorphisms of local homeomorphisms, with local
-coefficients.** Let `π : M ⟶ N` and `π' : M' ⟶ N'` be local homeomorphisms and let `a : M ⟶ M'`
-and `F : N ⟶ N'` intertwine them, `a ≫ π' = π ≫ F`, with `x` the only point that `a` sends to
-`a x` and `π x` the only point that `F` sends to `π' (a x)`. For a local system `L'` on `N'`, the
-map induced by `a` at `x` followed by the isomorphism of `π'` at `a x` is the isomorphism of `π` at
-`x`, with coefficients `F*L'`, followed by the map induced by `F`, once the two pullbacks of `L'` to
-`M` are identified. -/
+/-- *Naturality of the local homology isomorphisms of local homeomorphisms, with local
+coefficients.* Let $`\pi : M \longrightarrow N` and $`\pi' : M' \longrightarrow N'` be local
+homeomorphisms and let $`a : M \longrightarrow M'` and $`F : N \longrightarrow N'` intertwine them,
+$`a \gg \pi' = \pi \gg F`, with {lean}`x` the only point that {lean}`a` sends to {lean}`a x` and
+{lean}`π x` the only point that {lean}`F` sends to {lean}`π' (a x)`. For a local system {lean}`L'`
+on {lean}`N'`, the map induced by {lean}`a` at {lean}`x` followed by the isomorphism of {lean}`π'`
+at {lean}`a x` is the isomorphism of {lean}`π` at {lean}`x`, with coefficients $`F\cdot L'`,
+followed by the map induced by {lean}`F`, once the two pullbacks of {lean}`L'` to {lean}`M` are
+identified. -/
 @[reassoc]
 theorem twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom
     {M' N' : TopCat.{v}} [T1Space M'] [T1Space N'] {π' : M' ⟶ N'}
@@ -449,13 +468,15 @@ theorem twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_
   (twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom_aux L' hπ hπ' hπa
     rfl _ x h₁ h₂ k).trans (_ ≫= _ ≫= mapOfEq_rfl L' F h₂ k)
 
-/-- **Maps over the base commute with the local homology isomorphisms of local homeomorphisms,
-with local coefficients.** Let `π : M ⟶ N` and `π' : M' ⟶ N` be local homeomorphisms and
-`a : M ⟶ M'` a map over `N`, `a ≫ π' = π`, such as a deck transformation of a covering, with `x`
-the only point of `M` that `a` sends to `a x`. For a local system `L` on `N`, the map induced by `a`
-at `x` followed by the isomorphism of `π'` at `a x` is the isomorphism of `π` at `x`, once the two
-pullbacks of `L` to `M` are identified, with its target `Hₖ(N, N ∖ {π x}; L)` read as
-`Hₖ(N, N ∖ {π' (a x)}; L)` since the two points agree. -/
+/-- *Maps over the base commute with the local homology isomorphisms of local homeomorphisms, with
+local coefficients.* Let $`\pi : M \longrightarrow N` and $`\pi' : M' \longrightarrow N` be local
+homeomorphisms and $`a : M \longrightarrow M'` a map over {lean}`N`, $`a \gg \pi' = \pi`, such as a
+deck transformation of a covering, with {lean}`x` the only point of {lean}`M` that {lean}`a` sends
+to {lean}`a x`. For a local system {lean}`L` on {lean}`N`, the map induced by {lean}`a` at {lean}`x`
+followed by the isomorphism of {lean}`π'` at {lean}`a x` is the isomorphism of {lean}`π` at
+{lean}`x`, once the two pullbacks of {lean}`L` to {lean}`M` are identified, with its target
+$`H_k(N, N \setminus \{\pi(x)\}; L)` read as $`H_k(N, N \setminus \{\pi'(a(x))\}; L)` since the two
+points agree. -/
 @[reassoc]
 theorem twistedLocalHomologyMap_comp_twistedLocalHomologyIsoOfIsLocalHomeomorph_hom_of_comp_eq
     {M' : TopCat.{v}} [T1Space M'] {π' : M' ⟶ N} (hπ : IsLocalHomeomorph π)

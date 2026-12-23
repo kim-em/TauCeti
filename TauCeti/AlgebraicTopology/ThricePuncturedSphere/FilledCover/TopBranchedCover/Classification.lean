@@ -7,14 +7,19 @@ module
 
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.Classification
 public import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.TopBranchedCover.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of topological branched covers by permutation triples
 
-Constructs `TauCeti.TopBranchedCover.IsoClass.equivConnectedIsoClass`, classifying degree-`n`
-topological branched covers of the sphere with branch values in `{0, 1, ∞}` by connected
-degree-`n` permutation triples, evaluates it on `.mk X` (`equivConnectedIsoClass_mk`), and deduces
-`Unique (IsoClass.{0} 1)`, feeding the four-way equivalence and invariant comparisons.
+Constructs {forward}`TauCeti.TopBranchedCover.IsoClass.equivConnectedIsoClass`, classifying
+degree-$`n` topological branched covers of the sphere with branch values in $`\{0, 1, \infty\}` by
+connected degree-$`n` permutation triples, evaluates it on {name}`TauCeti.TopBranchedCover.IsoClass`
+({forward (full := TauCeti.TopBranchedCover.IsoClass.equivConnectedIsoClass_mk)}`equivConnectedIsoClass_mk`),
+and deduces {forward_lean (ns := TauCeti.TopBranchedCover.IsoClass)}`Unique (IsoClass.{0} 1)`,
+feeding the four-way equivalence and invariant comparisons.
 
 ## References
 
@@ -28,17 +33,20 @@ namespace TauCeti.TopBranchedCover.IsoClass
 
 open ThricePuncturedSphere
 
-/-- **Topological branched covers are classified by connected permutation triples.** -/
+/-- *Topological branched covers are classified by connected permutation triples.* -/
 def equivConnectedIsoClass (n : ℕ) : IsoClass.{0} n ≃ ConnectedIsoClass n :=
   (equivConnectedCoverClass n).trans ConnectedCoverClass.isoClassEquiv
 
-/-- `equivConnectedIsoClass` classifies the unbranched cover `c.restrict` of `ℂ ∖ {0, 1}`. -/
+/-- {name}`equivConnectedIsoClass` classifies the unbranched cover {lean}`c.restrict` of
+$`\mathbb{C} \setminus \{0, 1\}`. -/
 theorem equivConnectedIsoClass_apply {n : ℕ} (c : IsoClass.{0} n) :
     equivConnectedIsoClass n c = c.restrict.isoClass := by
   rw [equivConnectedIsoClass, Equiv.trans_apply, equivConnectedCoverClass_apply,
     ConnectedCoverClass.isoClassEquiv_apply]
 
-/-- On `.mk X`, `equivConnectedIsoClass` returns the connected class of its monodromy triple. -/
+/-- On {lean}`(IsoClass.mk X : IsoClass n)`, {name}`equivConnectedIsoClass` returns the connected
+class of its monodromy triple.
+-/
 theorem equivConnectedIsoClass_mk {n : ℕ} (X : TopBranchedCover.{0} n)
     (ν : X.restrict ⁻¹' {basePt} ≃ Fin n) : equivConnectedIsoClass n (.mk X) =
       .mk ⟨X.isCoveringMap_restrict.monodromyTriple ν,

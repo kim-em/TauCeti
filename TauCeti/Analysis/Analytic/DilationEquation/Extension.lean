@@ -8,29 +8,36 @@ module
 public import Mathlib.Analysis.Analytic.Basic
 import Mathlib.Analysis.Analytic.Constructions
 import TauCeti.Topology.Algebra.Module.DilationExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of a dilation equation which are analytic near zero are analytic everywhere
 
-Let `a` be a scalar of norm greater than `1` and `Φ` an everywhere analytic map. A function `σ`
-with `σ (a • z) = Φ (z, σ z)` for all `z` is, near `a • z`, the composition of `Φ` with `σ` near
-`z`. So `σ` is analytic at `a • z` if it is analytic at `z`, and a solution which is analytic at the
-points near `0` is analytic everywhere, by induction along the dilation
-(`forall_of_eventually_nhds_zero_of_forall_smul`).
+Let $`a` be a scalar of norm greater than $`1` and $`\Phi` an everywhere analytic map. A function
+$`\sigma` with $`\sigma(a \cdot z) = \Phi(z, \sigma(z))` for all $`z` is, near $`a \cdot z`, the
+composition of $`\Phi` with $`\sigma` near $`z`. So $`\sigma` is analytic at $`a \cdot z` if it is
+analytic at $`z`, and a solution which is analytic at the points near $`0` is analytic everywhere,
+by induction along the dilation
+({name (full := TauCeti.forall_of_eventually_nhds_zero_of_forall_smul)}`forall_of_eventually_nhds_zero_of_forall_smul`).
 
-Together with `exists_forall_comp_smul_eq_of_eventually` this extends a solution of the equation
-near `0` which is analytic near `0` to an everywhere analytic solution.
+Together with
+{name (full := TauCeti.exists_forall_comp_smul_eq_of_eventually)}`exists_forall_comp_smul_eq_of_eventually`
+this extends a solution of the equation near $`0` which is analytic near $`0` to an everywhere
+analytic solution.
 
 ## Main results
 
-* `analyticAt_of_forall_comp_smul_eq`: if `1 < ‖a‖`, `Φ` is analytic at every point,
-  `σ (a • z) = Φ (z, σ z)` for all `z` and `σ` is analytic at the points near `0`, then `σ` is
-  analytic at every point.
+* {forward (full := TauCeti.analyticAt_of_forall_comp_smul_eq)}`analyticAt_of_forall_comp_smul_eq`:
+  if $`1 < \|a\|`, $`\Phi` is analytic at every point, $`\sigma(a \cdot z) = \Phi(z, \sigma(z))` for
+  all $`z` and $`\sigma` is analytic at the points near $`0`, then $`\sigma` is analytic at every
+  point.
 
 ## References
 
 * The extension itself, and the source of the method, are in
-  `TauCeti.Topology.Algebra.Module.DilationExtension`.
+  {module}`TauCeti.Topology.Algebra.Module.DilationExtension`.
 -/
 
 public section
@@ -42,11 +49,11 @@ namespace TauCeti
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Solutions of a dilation equation which are analytic near zero are analytic everywhere.**
-Let `a` be a scalar of norm greater than `1`, let `Φ` be analytic at every point, and let `σ`
-satisfy `σ (a • z) = Φ (z, σ z)` for all `z`. If `σ` is analytic at the points near `0`, it is
-analytic at every point. When the values lie in a complete space, a function analytic at `0` is
-analytic at the points near `0` (`AnalyticAt.eventually_analyticAt`). -/
+/-- *Solutions of a dilation equation which are analytic near zero are analytic everywhere.* Let
+{lean}`a` be a scalar of norm greater than $`1`, let {lean}`Φ` be analytic at every point, and let
+{lean}`σ` satisfy {lean}`σ (a • z) = Φ (z, σ z)` for all {lean}`z`. If {lean}`σ` is analytic at the
+points near $`0`, it is analytic at every point. When the values lie in a complete space, a function
+analytic at $`0` is analytic at the points near $`0` ({name}`AnalyticAt.eventually_analyticAt`). -/
 theorem analyticAt_of_forall_comp_smul_eq {a : 𝕜} (ha : 1 < ‖a‖) {Φ : E × F → F}
     (hΦ : ∀ p, AnalyticAt 𝕜 Φ p) {σ : E → F} (h0 : ∀ᶠ z in 𝓝 0, AnalyticAt 𝕜 σ z)
     (h : ∀ z, σ (a • z) = Φ (z, σ z)) (z : E) : AnalyticAt 𝕜 σ z := by

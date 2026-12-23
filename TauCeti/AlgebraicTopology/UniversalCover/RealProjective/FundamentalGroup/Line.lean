@@ -9,34 +9,43 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import TauCeti.AlgebraicTopology.NotSimplyConnected
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fundamental group of the real projective line is `ℤ`
+# The fundamental group of the real projective line is $`\mathbb{Z}`
 
-For `n = 1`, real projective space `RP¹` is homeomorphic to the circle `Circle` via
-`TauCeti.RealProjectiveSpace.Line.homeomorphCircle`.
+For $`n = 1`, real projective space $`\mathrm{RP}^1` is homeomorphic to the circle {name}`Circle`
+via {name}`TauCeti.RealProjectiveSpace.Line.homeomorphCircle`.
 
-Transporting the circle computation `π₁(Circle, z) ≃* Multiplicative ℤ`
-(`Circle.fundamentalGroupMulEquiv`) across `RP¹ ≃ₜ Circle` gives
+Transporting the circle computation
+$`\pi_1(\mathrm{Circle}, z) \simeq_{*} \operatorname{Multiplicative}(\mathbb{Z})`
+({name}`Circle.fundamentalGroupMulEquiv`) across $`\mathrm{RP}^1 \simeq_{t} \mathrm{Circle}` gives
 
-  `π₁(RP¹, x) ≃* Multiplicative ℤ`
+  $`\pi_1(\mathrm{RP}^1, x) \simeq_{*} \operatorname{Multiplicative}(\mathbb{Z})`
 
-at any basepoint `x : RealProjectiveSpace 1`.
+at any basepoint {forward_lean (ns := TauCeti)}`(x : RealProjectiveSpace 1)`.
 
-For `2 ≤ n`, the fundamental group computation is developed in the sibling module
-`TauCeti.AlgebraicTopology.UniversalCover.RealProjective.FundamentalGroup.Basic`, yielding
-`π₁(RPⁿ) ≃* ℤˣ`.
+For $`2 \le n`, the fundamental group computation is developed in the sibling module
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.RealProjective.FundamentalGroup.Basic`,
+yielding $`\pi_1(\mathrm{RP}^n) \simeq_{*} \mathbb{Z}^\times`.
 
 ## Main declarations
 
-* `TauCeti.RealProjectiveSpace.Line.fundamentalGroupMulEquiv`: `π₁(RP¹, x) ≃* Multiplicative ℤ` at
-  any basepoint.
-* `TauCeti.RealProjectiveSpace.Line.nontrivial_fundamentalGroup`: `π₁(RP¹, x)` is nontrivial.
-* `TauCeti.RealProjectiveSpace.Line.infinite_fundamentalGroup`: `π₁(RP¹, x)` is infinite.
-* `TauCeti.RealProjectiveSpace.Line.card_fundamentalGroup`: `Nat.card (π₁(RP¹, x)) = 0`,
-  expressing infinitude under the `Nat.card` convention.
-* `TauCeti.RealProjectiveSpace.Line.not_simplyConnectedSpace`: `RP¹` is not simply connected.
-* `TauCeti.RealProjectiveSpace.Line.not_contractibleSpace`: `RP¹` is not contractible.
+* {forward}`TauCeti.RealProjectiveSpace.Line.fundamentalGroupMulEquiv`:
+  $`\pi_1(\mathrm{RP}^1, x) \simeq_{*} \operatorname{Multiplicative}(\mathbb{Z})` at any basepoint.
+* {forward}`TauCeti.RealProjectiveSpace.Line.nontrivial_fundamentalGroup`:
+  $`\pi_1(\mathrm{RP}^1, x)` is nontrivial.
+* {forward}`TauCeti.RealProjectiveSpace.Line.infinite_fundamentalGroup`: $`\pi_1(\mathrm{RP}^1, x)`
+  is infinite.
+* {forward}`TauCeti.RealProjectiveSpace.Line.card_fundamentalGroup`:
+  {forward_lean (ns := TauCeti)}`Nat.card (FundamentalGroup (RealProjectiveSpace 1) x) = 0`,
+  expressing infinitude under the {name}`Nat.card` convention.
+* {forward}`TauCeti.RealProjectiveSpace.Line.not_simplyConnectedSpace`: $`\mathrm{RP}^1` is not
+  simply connected.
+* {forward}`TauCeti.RealProjectiveSpace.Line.not_contractibleSpace`: $`\mathrm{RP}^1` is not
+  contractible.
 -/
 
 public section
@@ -49,33 +58,34 @@ namespace Line
 
 noncomputable section
 
-/-- **The fundamental group of the real projective line is infinite cyclic.** The isomorphism is
-obtained by transporting the complex-circle computation across `homeomorphCircle`. -/
+/-- *The fundamental group of the real projective line is infinite cyclic.* The isomorphism is
+obtained by transporting the complex-circle computation across {name}`homeomorphCircle`. -/
 def fundamentalGroupMulEquiv (x : RealProjectiveSpace 1) :
     FundamentalGroup (RealProjectiveSpace 1) x ≃* Multiplicative ℤ :=
   (FundamentalGroup.homeomorphMulEquiv homeomorphCircle x).trans
     (homeomorphCircle x).fundamentalGroupMulEquiv
 
-/-- `fundamentalGroupMulEquiv` factors as transport along `homeomorphCircle : RP¹ ≃ₜ Circle`,
-followed by the circle fundamental-group computation `Circle.fundamentalGroupMulEquiv` at the
-image basepoint. -/
+/-- {name}`fundamentalGroupMulEquiv` factors as transport along
+$`\operatorname{homeomorphCircle} : \mathrm{RP}^1 \simeq_{t} \mathrm{Circle}`, followed by the
+circle fundamental-group computation {name}`Circle.fundamentalGroupMulEquiv` at the image basepoint.
+-/
 theorem fundamentalGroupMulEquiv_def (x : RealProjectiveSpace 1) :
     fundamentalGroupMulEquiv x =
       (FundamentalGroup.homeomorphMulEquiv homeomorphCircle x).trans
         (homeomorphCircle x).fundamentalGroupMulEquiv :=
   (rfl)
 
-/-- The fundamental group of `RP¹` at any basepoint is nontrivial. -/
+/-- The fundamental group of $`\mathrm{RP}^1` at any basepoint is nontrivial. -/
 theorem nontrivial_fundamentalGroup (x : RealProjectiveSpace 1) :
     Nontrivial (FundamentalGroup (RealProjectiveSpace 1) x) :=
   (fundamentalGroupMulEquiv x).toEquiv.nontrivial
 
-/-- The fundamental group of `RP¹` at any basepoint is infinite. -/
+/-- The fundamental group of $`\mathrm{RP}^1` at any basepoint is infinite. -/
 theorem infinite_fundamentalGroup (x : RealProjectiveSpace 1) :
     Infinite (FundamentalGroup (RealProjectiveSpace 1) x) :=
   Infinite.of_injective _ (fundamentalGroupMulEquiv x).symm.injective
 
-/-- The fundamental group of `RP¹` has `Nat.card` zero because it is infinite. -/
+/-- The fundamental group of $`\mathrm{RP}^1` has {name}`Nat.card` zero because it is infinite. -/
 @[simp]
 theorem card_fundamentalGroup (x : RealProjectiveSpace 1) :
     Nat.card (FundamentalGroup (RealProjectiveSpace 1) x) = 0 := by

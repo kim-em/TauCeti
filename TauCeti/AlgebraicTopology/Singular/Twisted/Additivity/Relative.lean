@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Additivity.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Additivity of relative singular homology with local coefficients
 
@@ -21,14 +23,14 @@ canonical comparison isomorphism. The subspace cofan below retains this comparis
 the coproduct calculation applies to the short exact chain sequences of the pairs themselves.
 
 The construction follows the cokernel argument for ordinary relative additivity in
-`TauCeti.AlgebraicTopology.Singular.Additivity`, using `TopPair.subspaceSystemPullbackIso`
-for the coefficient comparison and `TauCeti.isColimitCofanMkCokernelCofork` for the passage to
-relative chains.
+{module}`TauCeti.AlgebraicTopology.Singular.Additivity`, using
+{name}`TopPair.subspaceSystemPullbackIso` for the coefficient comparison and
+{name}`TauCeti.isColimitCofanMkCokernelCofork` for the passage to relative chains.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Sections 2.1 and 3.H.
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapters I–III.
+* A. Hatcher, _Algebraic Topology_, Sections 2.1 and 3.H.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapters I–III.
 -/
 
 public section

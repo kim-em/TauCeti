@@ -8,39 +8,43 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Relative
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import TauCeti.CategoryTheory.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of relative singular homology with local coefficients
 
-A map of topological pairs `f : (X, A) ⟶ (Y, B)` and a local coefficient system `L` on `Y`
-induce maps from the relative twisted chains and homology of `(X, A)` with coefficients in
-`f⁎L` to those of `(Y, B)` with coefficients in `L`.  The construction descends the map on
+A map of topological pairs $`f : (X, A) \longrightarrow (Y, B)` and a local coefficient system $`L`
+on $`Y` induce maps from the relative twisted chains and homology of $`(X, A)` with coefficients in
+$`f^{*}L` to those of $`(Y, B)` with coefficients in $`L`. The construction descends the map on
 ambient twisted chains through the quotient by the subspace chains. When the ambient map is
-injective and sends no point outside `A` into `B`, for instance for an inclusion `(X, A) ⟶ (Y, A)`,
-the relative map is injective in every degree (`TopPair.twistedChainComplexMap_f_injective`).
+injective and sends no point outside $`A` into $`B`, for instance for an inclusion
+$`(X, A) \longrightarrow (Y, A)`, the relative map is injective in every degree
+({forward}`TopPair.twistedChainComplexMap_f_injective`).
 
-The coefficient system on `A` obtained by first pulling `L` back to `X` and then restricting to
-`A` is canonically isomorphic to the pullback to `A` of the restriction of `L` to `B`.  This
+The coefficient system on $`A` obtained by first pulling $`L` back to $`X` and then restricting to
+$`A` is canonically isomorphic to the pullback to $`A` of the restriction of $`L` to $`B`.  This
 comparison makes the maps on subspace and ambient chains into a morphism of the short exact
 sequences of a pair.  Consequently the relative map commutes with the connecting morphism in the
 long exact sequence, and by the five lemma it is a quasi-isomorphism when the maps on ambient and
-subspace chains are (`TopPair.quasiIso_twistedChainComplexMap_of_quasiIso`).
+subspace chains are ({forward}`TopPair.quasiIso_twistedChainComplexMap_of_quasiIso`).
 
-A map of pairs `f : (X, A) ⟶ (X', A')` whose ambient map lands in `A'` induces zero on relative
-twisted chains and homology (`TopPair.twistedChainComplexMap_eq_zero_of_fac`,
-`TopPair.twistedHomologyMap_eq_zero_of_fac`). This is the local-coefficient form of
-`TopPair.singularHomologyMap_eq_zero_of_fac`.
-Whether a map of pairs induces isomorphisms on relative homology depends on the coefficients only
-up to isomorphism (`TopPair.isIso_twistedHomologyMap_iff_of_iso`).
+A map of pairs $`f : (X, A) \longrightarrow (X', A')` whose ambient map lands in $`A'` induces zero
+on relative twisted chains and homology ({forward}`TopPair.twistedChainComplexMap_eq_zero_of_fac`,
+{forward}`TopPair.twistedHomologyMap_eq_zero_of_fac`). This is the local-coefficient form of
+{name}`TopPair.singularHomologyMap_eq_zero_of_fac`. Whether a map of pairs induces isomorphisms on
+relative homology depends on the coefficients only up to isomorphism
+({forward}`TopPair.isIso_twistedHomologyMap_iff_of_iso`).
 
-Together with `TauCeti.AlgebraicTopology.Singular.Twisted.Basic`, this supplies functoriality of
-twisted singular homology for maps of spaces and maps of pairs.
+Together with {module}`TauCeti.AlgebraicTopology.Singular.Twisted.Basic`, this supplies
+functoriality of twisted singular homology for maps of spaces and maps of pairs.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapters VII--VIII.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapters VII--VIII.
 -/
 
 public section
@@ -66,9 +70,9 @@ def subspaceSystemPullbackIso :
       (LocalCoefficientSystem.pullback g.hom).obj L) (Hom.w f).symm) ≪≫
     (LocalCoefficientSystem.pullbackCompIso (Hom.snd f).hom Q.map.hom).app L
 
-/-- On every fibre, the comparison `TopPair.subspaceSystemPullbackIso` is the identification of
-the fibres of `L` over the two equal images of a point under `P.map ≫ Hom.fst f` and
-`Hom.snd f ≫ Q.map`. -/
+/-- On every fibre, the comparison {name}`TopPair.subspaceSystemPullbackIso` is the identification
+of the fibres of {lean}`L` over the two equal images of a point under {lean}`P.map ≫ Hom.fst f` and
+{lean}`Hom.snd f ≫ Q.map`. -/
 @[simp]
 lemma subspaceSystemPullbackIso_hom_app (x : FundamentalGroupoid P.snd) :
     (subspaceSystemPullbackIso f L).hom.app x =
@@ -82,8 +86,8 @@ lemma subspaceSystemPullbackIso_hom_app (x : FundamentalGroupoid P.snd) :
   -- only up to unfolding.
   exact (Category.id_comp _).trans (Category.comp_id _)
 
-/-- On every fibre, the inverse of the comparison `TopPair.subspaceSystemPullbackIso` is the
-identification of the fibres of `L` over the two equal images of a point. -/
+/-- On every fibre, the inverse of the comparison {name}`TopPair.subspaceSystemPullbackIso` is the
+identification of the fibres of {lean}`L` over the two equal images of a point. -/
 @[simp]
 lemma subspaceSystemPullbackIso_inv_app (x : FundamentalGroupoid P.snd) :
     (subspaceSystemPullbackIso f L).inv.app x =
@@ -179,10 +183,11 @@ lemma twistedChainComplexMap_f_twistedChainComplexπ_f_apply {k : ℕ}
         ((LocalCoefficientSystem.twistedChainComplexMap (Hom.fst f) L).f k c) :=
   ConcreteCategory.congr_hom (twistedChainComplexπ_f_comp_twistedChainComplexMap_f f L k) c
 
-/-- **Relative twisted chains of a subpair inject.** If the ambient component of a map of pairs
-`f : (X, A) ⟶ (Y, B)` is injective and every point of `X` sent into `B` lies in `A`, then `f`
-induces an injective map of relative twisted chains in every degree. For instance, this applies
-to the inclusion `(X, A) ⟶ (Y, A)` for subspaces `A ⊆ X ⊆ Y`. -/
+/-- *Relative twisted chains of a subpair inject.* If the ambient component of a map of pairs
+$`f : (X, A) \longrightarrow (Y, B)` is injective and every point of $`X` sent into $`B` lies in
+$`A`, then {lean}`f` induces an injective map of relative twisted chains in every degree. For
+instance, this applies to the inclusion $`(X, A) \longrightarrow (Y, A)` for subspaces
+$`A \subseteq X \subseteq Y`. -/
 theorem twistedChainComplexMap_f_injective [Mono (Hom.fst f)]
     (hf : Hom.fst f ⁻¹' Set.range Q.map ⊆ Set.range P.map) (k : ℕ) :
     Function.Injective ((twistedChainComplexMap f L).f k).hom := by
@@ -256,7 +261,7 @@ def fstPullbackIdIso (P : TopPair.{v})
       (Hom.fst_id P)) ≪≫
     (LocalCoefficientSystem.pullbackIdIso P.fst).app L
 
-/-- The comparison `TopPair.fstPullbackIdIso` is the identity on every fibre. -/
+/-- The comparison {name}`TopPair.fstPullbackIdIso` is the identity on every fibre. -/
 @[simp]
 lemma fstPullbackIdIso_hom_app (P : TopPair.{v})
     (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) (x : FundamentalGroupoid P.fst) :
@@ -266,7 +271,8 @@ lemma fstPullbackIdIso_hom_app (P : TopPair.{v})
     LocalCoefficientSystem.pullbackIdIso_hom_app_app, eqToIso.hom, eqToHom_app]
   rfl
 
-/-- The inverse of the comparison `TopPair.fstPullbackIdIso` is the identity on every fibre. -/
+/-- The inverse of the comparison {name}`TopPair.fstPullbackIdIso` is the identity on every fibre.
+-/
 @[simp]
 lemma fstPullbackIdIso_inv_app (P : TopPair.{v})
     (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) (x : FundamentalGroupoid P.fst) :
@@ -324,7 +330,7 @@ def fstPullbackCompIso :
       (Hom.fst_comp f g)) ≪≫
     (LocalCoefficientSystem.pullbackCompIso (Hom.fst f).hom (Hom.fst g).hom).app K
 
-/-- The comparison `TopPair.fstPullbackCompIso` is the identity on every fibre. -/
+/-- The comparison {name}`TopPair.fstPullbackCompIso` is the identity on every fibre. -/
 @[simp]
 lemma fstPullbackCompIso_hom_app (x : FundamentalGroupoid P.fst) :
     (fstPullbackCompIso f g K).hom.app x = 𝟙 _ := by
@@ -333,9 +339,9 @@ lemma fstPullbackCompIso_hom_app (x : FundamentalGroupoid P.fst) :
     LocalCoefficientSystem.pullbackCompIso_hom_app_app, eqToIso.hom, eqToHom_app]
   rfl
 
-/-- The comparison `TopPair.fstPullbackCompIso` is the component at `K` of the canonical comparison
-`LocalCoefficientSystem.pullbackCompIso` between pullback along a composite and iterated
-pullback. -/
+/-- The comparison {name}`TopPair.fstPullbackCompIso` is the component at {lean}`K` of the canonical
+comparison {name}`LocalCoefficientSystem.pullbackCompIso` between pullback along a composite and
+iterated pullback. -/
 lemma fstPullbackCompIso_hom :
     (fstPullbackCompIso f g K).hom =
       (LocalCoefficientSystem.pullbackCompIso (Hom.fst f).hom (Hom.fst g).hom).hom.app K := by
@@ -343,7 +349,8 @@ lemma fstPullbackCompIso_hom :
   exact (fstPullbackCompIso_hom_app f g K x).trans
     (LocalCoefficientSystem.pullbackCompIso_hom_app_app _ _ K x).symm
 
-/-- The inverse of the comparison `TopPair.fstPullbackCompIso` is the identity on every fibre. -/
+/-- The inverse of the comparison {name}`TopPair.fstPullbackCompIso` is the identity on every fibre.
+-/
 @[simp]
 lemma fstPullbackCompIso_inv_app (x : FundamentalGroupoid P.fst) :
     (fstPullbackCompIso f g K).inv.app x = 𝟙 _ := by
@@ -352,7 +359,8 @@ lemma fstPullbackCompIso_inv_app (x : FundamentalGroupoid P.fst) :
     LocalCoefficientSystem.pullbackCompIso_inv_app_app, eqToIso.inv, eqToHom_app]
   rfl
 
-/-- Elementwise, the inverse of the comparison `TopPair.fstPullbackCompIso` is the identity. -/
+/-- Elementwise, the inverse of the comparison {name}`TopPair.fstPullbackCompIso` is the identity.
+-/
 lemma fstPullbackCompIso_inv_app_apply (x : FundamentalGroupoid P.fst)
     (y : ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj
       ((LocalCoefficientSystem.pullback (Hom.fst g).hom).obj K)).obj x) :
@@ -360,9 +368,9 @@ lemma fstPullbackCompIso_inv_app_apply (x : FundamentalGroupoid P.fst)
   (ConcreteCategory.congr_hom (fstPullbackCompIso_inv_app f g K x) y).trans
     (ConcreteCategory.id_apply y)
 
-/-- The inverse of the comparison `TopPair.fstPullbackCompIso`, followed by a transport `eqToHom`
-out of the fibre of the pullback along the composite, leaves every element unchanged up to
-heterogeneous equality. -/
+/-- The inverse of the comparison {name}`TopPair.fstPullbackCompIso`, followed by a transport
+{name}`eqToHom` out of the fibre of the pullback along the composite, leaves every element unchanged
+up to heterogeneous equality. -/
 lemma fstPullbackCompIso_inv_app_comp_eqToHom_apply_heq (x : FundamentalGroupoid P.fst)
     {M : ModuleCat.{max v w} R}
     (h : ((LocalCoefficientSystem.pullback (Hom.fst (f ≫ g)).hom).obj K).obj x = M)
@@ -470,10 +478,11 @@ lemma twistedHomologyMap_comp_twistedHomologyCoefficientMap_eqToHom
         twistedHomologyMap f K k := by
   rw [twistedHomologyMap_naturality, eqToHom_map]
 
-/-- **Isomorphic coefficients detect the same isomorphisms.** For an isomorphism `e : L ≅ K` of
-local coefficient systems on the target pair, a map of pairs `f` induces an isomorphism on relative
-homology with coefficients in `L` exactly when it does with coefficients in `K`: the two maps are
-conjugate by the coefficient isomorphisms (`TopPair.twistedHomologyMap_naturality`). -/
+/-- *Isomorphic coefficients detect the same isomorphisms.* For an isomorphism $`e : L \cong K` of
+local coefficient systems on the target pair, a map of pairs {lean}`f` induces an isomorphism on
+relative homology with coefficients in {lean}`L` exactly when it does with coefficients in
+{lean}`K`: the two maps are conjugate by the coefficient isomorphisms
+({name}`TopPair.twistedHomologyMap_naturality`). -/
 lemma isIso_twistedHomologyMap_iff_of_iso {K : LocalCoefficientSystem.{u, v, max v w} R Q.fst}
     (e : L ≅ K) (k : ℕ) :
     IsIso (twistedHomologyMap f L k) ↔ IsIso (twistedHomologyMap f K k) := by
@@ -642,9 +651,10 @@ lemma quasiIso_twistedChainComplexMap_of_quasiIso
 
 section Factorization
 
-/-- **A map of pairs whose ambient map lands in the target subspace is zero on relative chains with
-local coefficients.** If the ambient map `X ⟶ X'` of `f : (X, A) ⟶ (X', A')` factors through
-`A'`, then `f` induces the zero map of relative twisted chain complexes. -/
+/-- *A map of pairs whose ambient map lands in the target subspace is zero on relative chains with
+local coefficients.* If the ambient map $`X \longrightarrow X'` of
+$`f : (X, A) \longrightarrow (X', A')` factors through $`A'`, then {lean}`f` induces the zero map of
+relative twisted chain complexes. -/
 theorem twistedChainComplexMap_eq_zero_of_fac (g : P.fst ⟶ Q.snd) (hg : g ≫ Q.map = Hom.fst f) :
     twistedChainComplexMap f L = 0 := by
   rw [← cancel_epi (P.twistedChainComplexπ _), comp_zero,
@@ -654,9 +664,10 @@ theorem twistedChainComplexMap_eq_zero_of_fac (g : P.fst ⟶ Q.snd) (hg : g ≫ 
   rw [LocalCoefficientSystem.twistedChainComplexMap_comp, Category.assoc, Category.assoc,
     twistedChainComplexMap_comp_twistedChainComplexπ, comp_zero, comp_zero]
 
-/-- **A map of pairs whose ambient map lands in the target subspace is zero on relative homology
-with local coefficients.** If the ambient map `X ⟶ X'` of `f : (X, A) ⟶ (X', A')` factors through
-`A'`, then `f` induces the zero map `Hₙ(X, A; f*L) ⟶ Hₙ(X', A'; L)`. -/
+/-- *A map of pairs whose ambient map lands in the target subspace is zero on relative homology with
+local coefficients.* If the ambient map $`X \longrightarrow X'` of
+$`f : (X, A) \longrightarrow (X', A')` factors through $`A'`, then {lean}`f` induces the zero map
+$`H_n(X, A; f^{*}L) \longrightarrow H_n(X', A'; L)`. -/
 theorem twistedHomologyMap_eq_zero_of_fac (g : P.fst ⟶ Q.snd) (hg : g ≫ Q.map = Hom.fst f)
     (n : ℕ) : twistedHomologyMap f L n = 0 := by
   rw [twistedHomologyMap, twistedChainComplexMap_eq_zero_of_fac f L g hg,
@@ -718,7 +729,7 @@ section EqualMaps
 
 When a map of pairs is only propositionally equal to an identity or to a composite, the
 coefficient systems are matched along equalities of local systems, and the identity and
-composition laws hold after the corresponding `eqToHom` coefficient maps. -/
+composition laws hold after the corresponding {name}`eqToHom` coefficient maps. -/
 
 variable {P' : TopPair.{v}}
 
