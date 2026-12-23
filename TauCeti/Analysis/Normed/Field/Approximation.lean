@@ -15,43 +15,48 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.FieldTheory.PurelyInseparable.Basic
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.FieldTheory.Separable.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating algebraic elements by roots of polynomials over a dense subfield
 
-Let `L` be an algebraically closed normed field over a normed field `K`, and let `k` be a field
-whose image in `K` is dense. Every element of `L` algebraic over `K` is a limit of elements of
-`L` algebraic over `k`: approximate the minimal polynomial over `K` by a monic polynomial over
-`k` (`Polynomial.exists_monic_and_natDegree_eq_and_norm_map_algebraMap_coeff_sub_lt`), which
-splits in `L` and has a root close to the original element by continuity of roots
-(`Polynomial.exists_aroots_norm_sub_lt_of_norm_coeff_sub_lt`).
+Let $`L` be an algebraically closed normed field over a normed field $`K`, and let $`k` be a field
+whose image in $`K` is dense. Every element of $`L` algebraic over $`K` is a limit of elements of
+$`L` algebraic over $`k`: approximate the minimal polynomial over $`K` by a monic polynomial over
+$`k` ({name}`Polynomial.exists_monic_and_natDegree_eq_and_norm_map_algebraMap_coeff_sub_lt`), which
+splits in $`L` and has a root close to the original element by continuity of roots
+({name}`Polynomial.exists_aroots_norm_sub_lt_of_norm_coeff_sub_lt`).
 
-For `k = ℚ` and `K = ℚ_p` this shows that the algebraic numbers are dense in `ℂ_p`, so `ℂ_p` is
-separable.
+For $`k = \mathbb{Q}` and $`K = \mathbb{Q}_p` this shows that the algebraic numbers are dense in
+$`\mathbb{C}_p`, so $`\mathbb{C}_p` is separable.
 
-In the same way the separable closure of a nontrivially normed field `K'` is dense in an
-algebraically closed normed field `L` algebraic over `K'`. In characteristic `p > 0`, an element
-`a ∈ L` has `a ^ p ^ n = b` separable over `K'` for some `n ≥ 1`. For `t ∈ K'` nonzero the
-polynomial `X ^ p ^ n - t X - b` has derivative `-t`, so its roots are separable over `K'`
-(`mem_separableClosure_of_pow_sub_mul_sub_eq_zero`), and by continuity of roots
-(`Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt`) one of them tends to `a` as `t → 0`.
+In the same way the separable closure of a nontrivially normed field $`K'` is dense in an
+algebraically closed normed field $`L` algebraic over $`K'`. In characteristic $`p > 0`, an element
+$`a \in L` has $`a^{p^n} = b` separable over $`K'` for some $`n \ge 1`. For $`t \in K'` nonzero the
+polynomial $`X^{p^n} - t X - b` has derivative $`-t`, so its roots are separable over $`K'`
+({name (full := TauCeti.mem_separableClosure_of_pow_sub_mul_sub_eq_zero)}`mem_separableClosure_of_pow_sub_mul_sub_eq_zero`),
+and by continuity of roots ({name}`Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt`) one of
+them tends to $`a` as $`t \to 0`.
 
 ## Main results
 
-* `IsAlgebraic.exists_monic_and_natDegree_eq_and_aeval_eq_zero_and_norm_sub_lt`: an element of `L`
-  algebraic over `K` is arbitrarily close to a root of a monic polynomial over `k` of the same
-  degree as its minimal polynomial.
-* `IsAlgebraic.mem_closure_setOf_isAlgebraic`: an element of `L` algebraic over `K` lies in the
-  closure of the elements algebraic over `k`.
-* `TauCeti.dense_separableClosure` and `TauCeti.denseRange_separableClosure_completion`: in an
-  algebraically closed normed field algebraic over `K'`, and in its completion, the separable
-  closure of `K'` is dense.
+* {forward}`IsAlgebraic.exists_monic_and_natDegree_eq_and_aeval_eq_zero_and_norm_sub_lt`: an element
+  of $`L` algebraic over $`K` is arbitrarily close to a root of a monic polynomial over $`k` of the
+  same degree as its minimal polynomial.
+* {forward}`IsAlgebraic.mem_closure_setOf_isAlgebraic`: an element of $`L` algebraic over $`K` lies
+  in the closure of the elements algebraic over $`k`.
+* {forward}`TauCeti.dense_separableClosure` and
+  {forward}`TauCeti.denseRange_separableClosure_completion`: in an algebraically closed normed field
+  algebraic over $`K'`, and in its completion, the separable closure of $`K'` is dense.
 
 ## References
 
-* A. M. Robert, *A Course in p-adic Analysis*, Graduate Texts in Mathematics 198, Springer, 2000,
-  Chapter 3, for the density of the algebraic numbers in `ℂ_p` and the separability of `ℂ_p`.
-* A. J. de Jong and M. van der Put, *Étale cohomology of rigid analytic spaces*, Documenta Math.
+* A. M. Robert, _A Course in p-adic Analysis_, Graduate Texts in Mathematics 198, Springer, 2000,
+  Chapter 3, for the density of the algebraic numbers in $`\mathbb{C}_p` and the separability of
+  $`\mathbb{C}_p`.
+* A. J. de Jong and M. van der Put, _Étale cohomology of rigid analytic spaces_, Documenta Math.
   1 (1996), §3.6, for the density of the separable closure.
 -/
 
@@ -64,10 +69,11 @@ section DenseSubfield
 variable {k K L : Type*} [Field k] [NormedField K] [NormedField L] [NormedAlgebra K L]
   [Algebra k K] [Algebra k L] [IsScalarTower k K L] [IsAlgClosed L]
 
-/-- **An element algebraic over `K` is close to a root of a polynomial over a dense subfield `k`**
-of the same degree as its minimal polynomial, in an algebraically closed normed field `L` over `K`:
-for every `δ > 0` there is a monic `g` over `k` with `deg g = deg (minpoly K x)` and a root `y` of
-`g` in `L` with `‖x - y‖ < δ`. -/
+/-- *An element algebraic over {lean}`K` is close to a root of a polynomial over a dense subfield
+{lean}`k`* of the same degree as its minimal polynomial, in an algebraically closed normed field
+{lean}`L` over {lean}`K`: for every $`\delta > 0` there is a monic $`g` over {lean}`k` with
+$`\deg g = \deg(\operatorname{minpoly}(K, x))` and a root $`y` of $`g` in {lean}`L` with
+$`\|x - y\| < \delta`. -/
 theorem IsAlgebraic.exists_monic_and_natDegree_eq_and_aeval_eq_zero_and_norm_sub_lt {x : L}
     (hx : IsAlgebraic K x) (hk : DenseRange (algebraMap k K)) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (g : k[X]) (y : L), g.Monic ∧ (minpoly K x).natDegree = g.natDegree ∧ aeval y g = 0 ∧
@@ -86,8 +92,8 @@ theorem IsAlgebraic.exists_monic_and_natDegree_eq_and_aeval_eq_zero_and_norm_sub
   rwa [mul_div_cancel₀ _ (by positivity), Real.pow_rpow_inv_natCast (div_pos hδ hM).le hn,
     div_mul_cancel₀ _ hM.ne'] at hxb
 
-/-- **Elements algebraic over `K` are limits of elements algebraic over a dense subfield `k`**,
-in an algebraically closed normed field `L` over `K`. -/
+/-- *Elements algebraic over {lean}`K` are limits of elements algebraic over a dense subfield
+{lean}`k`*, in an algebraically closed normed field {lean}`L` over {lean}`K`. -/
 theorem IsAlgebraic.mem_closure_setOf_isAlgebraic {x : L} (hx : IsAlgebraic K x)
     (hk : DenseRange (algebraMap k K)) : x ∈ closure {y : L | IsAlgebraic k y} := by
   refine Metric.mem_closure_iff.mpr fun δ hδ ↦ ?_
@@ -99,9 +105,9 @@ end DenseSubfield
 
 namespace TauCeti
 
-/-- **The separable closure is dense** (de Jong–van der Put, §3.6). In an algebraically closed
-normed field `L`, algebraic over a nontrivially normed field `K'`, the separable closure of `K'`
-is dense. -/
+/-- *The separable closure is dense* (de Jong–van der Put, §3.6). In an algebraically closed normed
+field {lean}`L`, algebraic over a nontrivially normed field {lean}`K'`, the separable closure of
+{lean}`K'` is dense. -/
 theorem dense_separableClosure (K' L : Type*) [NontriviallyNormedField K']
     [NormedField L] [NormedAlgebra K' L] [Algebra.IsAlgebraic K' L] [IsAlgClosed L] :
     Dense (separableClosure K' L : Set L) := by
@@ -152,9 +158,9 @@ theorem dense_separableClosure (K' L : Type*) [NontriviallyNormedField K']
     rwa [Metric.mem_ball, dist_comm, dist_eq_norm]
   · simpa [g, sub_sub] using (mem_roots hgm.ne_zero).1 hy
 
-/-- **The separable closure is dense in the completion.** For an algebraically closed normed field
-`L`, algebraic over a nontrivially normed field `K'`, the separable closure of `K'` in `L` has
-dense image in the completion of `L`. -/
+/-- *The separable closure is dense in the completion.* For an algebraically closed normed field
+{lean}`L`, algebraic over a nontrivially normed field {lean}`K'`, the separable closure of
+{lean}`K'` in {lean}`L` has dense image in the completion of {lean}`L`. -/
 theorem denseRange_separableClosure_completion (K' L : Type*) [NontriviallyNormedField K']
     [NormedField L] [NormedAlgebra K' L] [Algebra.IsAlgebraic K' L] [IsAlgClosed L] :
     DenseRange fun x : separableClosure K' L ↦ ((x : L) : UniformSpace.Completion L) :=

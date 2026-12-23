@@ -8,18 +8,21 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rowwise right multiplication by a matrix
 
-A family `Y : n → d → R` of row vectors, multiplied row by row on the right by a matrix
-`M : Matrix d e R`, gives the family `i ↦ Y i ᵥ* M`. Over a topological commutative semiring this
-is a continuous linear map `Matrix.vecMulRowsCLM M`, so a function whose rows are multiplied by `M`
-can be differentiated by composing with it.
+A family $`Y : n \to d \to R` of row vectors, multiplied row by row on the right by a matrix
+{forward_lean}`(M : Matrix d e R)`, gives the family $`i \mapsto Y(i) M`. Over a topological
+commutative semiring this is a continuous linear map {forward}`Matrix.vecMulRowsCLM` applied to
+$`M`, so a function whose rows are multiplied by $`M` can be differentiated by composing with it.
 
 ## Main definitions
 
-* `Matrix.vecMulRowsCLM`: the continuous linear map `Y ↦ (i ↦ Y i ᵥ* M)`.
+* {forward}`Matrix.vecMulRowsCLM`: the continuous linear map $`Y \mapsto (i \mapsto Y(i) M)`.
 -/
 
 public section
@@ -31,13 +34,13 @@ namespace Matrix
 variable {R : Type*} [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R]
   {n d e : Type*} [Fintype d]
 
-/-- Right multiplication `Y ↦ (i ↦ Y i ᵥ* M)` of every row of a family of row vectors by a
-matrix `M`, as a continuous linear map. -/
+/-- Right multiplication $`Y \mapsto (i \mapsto Y(i) M)` of every row of a family of row vectors by
+a matrix {lean}`M`, as a continuous linear map. -/
 def vecMulRowsCLM (M : Matrix d e R) : (n → d → R) →L[R] (n → e → R) :=
   ContinuousLinearMap.piMap fun _ ↦
     ⟨M.vecMulLinear, continuous_id.matrix_vecMul continuous_const⟩
 
-/-- `Matrix.vecMulRowsCLM M` sends `Y` to `i ↦ Y i ᵥ* M`. -/
+/-- {lean}`Matrix.vecMulRowsCLM M` sends {lean}`Y` to $`i \mapsto Y(i) M`. -/
 @[simp]
 theorem vecMulRowsCLM_apply (M : Matrix d e R) (Y : n → d → R) :
     vecMulRowsCLM M Y = fun i ↦ Y i ᵥ* M := by

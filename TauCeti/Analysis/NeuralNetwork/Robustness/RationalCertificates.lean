@@ -11,20 +11,23 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import TauCeti.LinearAlgebra.Matrix.PosSemidef.LDL
 
+set_option doc.verso true
+
 /-!
 # Rational semidefiniteness certificates
 
-`LDLᵀ` factorizations with nonnegative diagonal entries give exact certificates for
-semidefinite constraints in neural-network robustness verification. A rational matrix `M` is
-certified positive semidefinite by a rational lower unitriangular `L` and a rational `d ≥ 0` with
-`M = L * diagonal d * Lᵀ`, an identity that can be checked exactly; the certificate then
-transfers to the real cast of `M`. Every positive-semidefinite rational matrix has such a
-certificate (`Matrix.PosSemidef.exists_LDL` over `ℚ`, where `Lᴴ = Lᵀ`), and the transfer is
-`Matrix.PosSemidef.map_ratCast`.
+$`LDL^T` factorizations with nonnegative diagonal entries give exact certificates for semidefinite
+constraints in neural-network robustness verification. A rational matrix $`M` is certified positive
+semidefinite by a rational lower unitriangular $`L` and a rational $`d \ge 0` with
+$`M = L \cdot \operatorname{diagonal}(d) \cdot L^T`, an identity that can be checked exactly; the
+certificate then transfers to the real cast of $`M`. Every positive-semidefinite rational matrix has
+such a certificate ({name}`Matrix.PosSemidef.exists_LDL` over $`\mathbb{Q}`, where $`L^H = L^T`),
+and the transfer is {name}`Matrix.PosSemidef.map_ratCast`.
 
-The examples below check the factorization of the rational `2 × 2` all-ones matrix with
-`D = diag(1, 0)` and of `[[2, 1], [1, 1]]` with `D = diag(2, 1/2)`, the failure of `diag(1, -1)`,
-and the passage of a rational factorization to the reals.
+The examples below check the factorization of the rational $`2 \times 2` all-ones matrix with
+$`D = \operatorname{diag}(1, 0)` and of $`[[2, 1], [1, 1]]` with $`D = \operatorname{diag}(2, 1/2)`,
+the failure of $`\operatorname{diag}(1, -1)`, and the passage of a rational factorization to the
+reals.
 -/
 
 namespace TauCeti

@@ -10,19 +10,22 @@ public import Mathlib.FieldTheory.IntermediateField.Basic
 public import TauCeti.Topology.Algebra.UniformRing
 public import TauCeti.Topology.Algebra.Nonarchimedean.Completion.Basic
 
+set_option doc.verso true
+
 /-!
 # Completions of normed fields
 
-The coercion of a normed field `L` into its completion preserves the norm
-(`UniformSpace.Completion.norm_coe`), so an element of `L` of norm greater than `1` still has norm
-greater than `1` in the completion. Hence the completion of a nontrivially normed field is a
-nontrivially normed field.
+The coercion of a normed field $`L` into its completion preserves the norm
+({name}`UniformSpace.Completion.norm_coe`), so an element of $`L` of norm greater than $`1` still
+has norm greater than $`1` in the completion. Hence the completion of a nontrivially normed field is
+a nontrivially normed field.
 
-For an intermediate field `E` of a normed extension `L/K`, `E.completionEmbedding` identifies
-its uniform completion isometrically with the closure of its image in `Completion L`.
-This applies to cyclotomic towers and algebraic fixed fields inside a completed algebraic closure.
-Equivariance for completed automorphisms is developed in
-`TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Completion`.
+For an intermediate field $`E` of a normed extension $`L/K`,
+{forward}`IntermediateField.completionEmbedding` of $`E` identifies its uniform completion
+isometrically with the closure of its image in {name}`UniformSpace.Completion` of $`L`. This applies
+to cyclotomic towers and algebraic fixed fields inside a completed algebraic closure. Equivariance
+for completed automorphisms is developed in
+{module -checked}`TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Completion`.
 -/
 
 public section

@@ -8,41 +8,52 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge integrals of functions with Mellin cutoff decay
 
-The Mellin transform `𝓜χ_ε` of a smoothed cutoff of a `C¹` bump decays like
-`|s|⁻¹ (1 + ε|s|)⁻¹` on vertical strips to the right of `0`, uniformly in `0 < ε ≤ 1`
-(`TauCeti.exists_norm_mellin_smoothCutoff_le`). Multiplying it by a function bounded by `M` and by
-`xˢ` gives a function `f` with `‖f s‖ ≤ K x^{Re s} / (|s| (1 + ε|s|))`, `K = CM`: this is the
+The Mellin transform $`\mathcal{M}\chi_\varepsilon` of a smoothed cutoff of a $`C^1` bump decays
+like $`|s|^{-1} (1 + \varepsilon|s|)^{-1}` on vertical strips to the right of $`0`, uniformly in
+$`0 < \varepsilon \le 1`
+({name (scope := "TauCeti.Analysis.MellinTransform.SmoothCutoff")}`TauCeti.exists_norm_mellin_smoothCutoff_le`).
+Multiplying it by a function bounded by $`M` and by $`x^s` gives a function $`f` with
+$`\|f s\| \le K x^{\operatorname{Re} s} / (|s| (1 + \varepsilon|s|))`, $`K = CM`: this is the
 integrand of the inverse Mellin integral of a smoothed sum, after its line of integration has been
 moved into a region where the Dirichlet series is bounded. The three edges of the U-shaped contour
-of `TauCeti.Contour.integral_vertical_eq_uShaped_symm_add_two_pi_mul_sum_residue` are then
-estimated as follows, for `ε > 0` and `T > 0`:
+of
+{name (scope := "TauCeti.Analysis.Contour.Residue.Rectangle")}`TauCeti.Contour.integral_vertical_eq_uShaped_symm_add_two_pi_mul_sum_residue`
+are then estimated as follows, for $`\varepsilon > 0` and $`T > 0`:
 
-* the two tails `|t| > T` of the vertical line `Re s = σ` contribute at most `2K / (εT)` when
-  `‖f(σ + it)‖ ≤ K / (|s| (1 + ε|s|))`;
-* the left edge `Re s = σ > 0`, `|t| ≤ T`, contributes at most `4K log(1 + T/σ)` when
-  `‖f(σ + it)‖ ≤ K / |s|`: the decay `|s|⁻¹` alone gives the logarithm, without the factor `ε⁻¹`;
-* a horizontal edge `Im s = T ≠ 0`, `σ₁ ≤ Re s ≤ σ₂`, contributes at most
-  `(σ₂ - σ₁) K x^{σ₂} / (εT²)` for `x ≥ 1` when `‖f(σ + iT)‖ ≤ K x^σ / (|s| (1 + ε|s|))`.
+* the two tails $`|t| > T` of the vertical line $`\operatorname{Re} s = \sigma` contribute at most
+  $`2K / (\varepsilon T)` when $`\|f(\sigma + it)\| \le K / (|s| (1 + \varepsilon|s|))`;
+* the left edge $`\operatorname{Re} s = \sigma > 0`, $`|t| \le T`, contributes at most
+  $`4K \log(1 + T/\sigma)` when $`\|f(\sigma + it)\| \le K / |s|`: the decay $`|s|^{-1}` alone gives
+  the logarithm, without the factor $`\varepsilon^{-1}`;
+* a horizontal edge $`\operatorname{Im} s = T \ne 0`,
+  $`\sigma_1 \le \operatorname{Re} s \le \sigma_2`, contributes at most
+  $`(\sigma_2 - \sigma_1) K x^{\sigma_2} / (\varepsilon T^2)` for $`x \ge 1` when
+  $`\|f(\sigma + iT)\| \le K x^\sigma / (|s| (1 + \varepsilon|s|))`.
 
 ## Main results
 
-* `TauCeti.norm_integral_vertical_tail_le`: the tails of a vertical line.
-* `TauCeti.norm_intervalIntegral_vertical_le`: a symmetric segment of a vertical line.
-* `TauCeti.norm_intervalIntegral_horizontal_le`: a horizontal segment.
+* {forward}`TauCeti.norm_integral_vertical_tail_le`: the tails of a vertical line.
+* {forward}`TauCeti.norm_intervalIntegral_vertical_le`: a symmetric segment of a vertical line.
+* {forward}`TauCeti.norm_intervalIntegral_horizontal_le`: a horizontal segment.
 
 ## References
 
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd* blueprint, §4.6 (the bounds of the
-  integrals `I₁`–`I₉` in the proof of the medium-strength prime number theorem),
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>. The formalization in the Tau Ceti
-  fork <https://github.com/TauCetiProject/PrimeNumberTheoremAnd>, file
-  `PrimeNumberTheoremAnd/MediumPNT.lean` at revision `df0ccba` (`I1Bound`, `I2GenBound`,
-  `I3GenBound`, `I5Bound`), proves these bounds for the integrand `-ζ'/ζ(s) 𝓜χ_ε(s) Xˢ`; the
-  statements here isolate the estimates of the edge integrals from the bounds on the integrand.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_ blueprint, §4.6 (the bounds of the
+  integrals $`I_1`–$`I_9` in the proof of the medium-strength prime number theorem),
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`. The formalization in the Tau Ceti
+  fork {url}`https://github.com/TauCetiProject/PrimeNumberTheoremAnd`, file
+  [PrimeNumberTheoremAnd/MediumPNT.lean](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/df0ccba/PrimeNumberTheoremAnd/MediumPNT.lean)
+  at revision [df0ccba](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/commit/df0ccba)
+  (I1Bound, I2GenBound, I3GenBound, I5Bound), proves these bounds for the integrand
+  $`-\zeta'/\zeta(s)\, \mathcal{M}\chi_\varepsilon(s)\, X^s`; the statements here isolate the
+  estimates of the edge integrals from the bounds on the integrand.
 -/
 
 public section
@@ -52,20 +63,22 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- The imaginary part of `σ + tI` is at most its norm. -/
+/-- The imaginary part of $`\sigma + tI` is at most its norm. -/
 private lemma abs_le_norm_ofReal_add_mul_I (σ t : ℝ) : |t| ≤ ‖(σ : ℂ) + t * I‖ := by
   simpa using abs_im_le_norm ((σ : ℂ) + t * I)
 
-/-- If `|t| ≤ ‖z‖` and `ε ≥ 0` then `εt² ≤ ‖z‖ (1 + ε‖z‖)`. -/
+/-- If $`|t| \le \|z\|` and $`\varepsilon \ge 0` then
+$`\varepsilon t^2 \le \|z\| (1 + \varepsilon\|z\|)`. -/
 private lemma mul_sq_le_norm_mul_one_add {ε t : ℝ} {z : ℂ} (hε : 0 ≤ ε) (ht : |t| ≤ ‖z‖) :
     ε * t ^ 2 ≤ ‖z‖ * (1 + ε * ‖z‖) := by
   have h := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg t) ht 2) hε
   rw [sq_abs] at h
   nlinarith [norm_nonneg z]
 
-/-- **The tails of a vertical line.** If `ε > 0`, `T > 0` and
-`‖f(σ + it)‖ ≤ K / (|s| (1 + ε|s|))` at `s = σ + it` for `|t| > T`, then the integral of
-`t ↦ f(σ + it)` over `|t| > T` has norm at most `2K / (εT)`. -/
+/-- *The tails of a vertical line.* If $`\varepsilon > 0`, $`T > 0` and
+$`\|f(\sigma + it)\| \le K / (|s| (1 + \varepsilon|s|))` at $`s = \sigma + it` for $`|t| > T`, then
+the integral of $`t \mapsto f(\sigma + it)` over $`|t| > T` has norm at most
+$`2K / (\varepsilon T)`. -/
 theorem norm_integral_vertical_tail_le {f : ℂ → ℂ} {σ K ε T : ℝ} (hε : 0 < ε) (hT : 0 < T)
     (hf : ∀ t : ℝ, T < |t| →
       ‖f (σ + t * I)‖ ≤ K / (‖(σ : ℂ) + t * I‖ * (1 + ε * ‖(σ : ℂ) + t * I‖))) :
@@ -95,9 +108,9 @@ theorem norm_integral_vertical_tail_le {f : ℂ → ℂ} {σ K ε T : ℝ} (hε 
         rw [integral_const_mul, integral_lt_abs_inv_sq hT.le]
         field_simp
 
-/-- **A symmetric segment of a vertical line.** If `σ > 0`, `T ≥ 0` and
-`‖f(σ + it)‖ ≤ K / |σ + it|` for `|t| ≤ T`, then the integral of `t ↦ f(σ + it)` over `[-T, T]`
-has norm at most `4K log(1 + T/σ)`. -/
+/-- *A symmetric segment of a vertical line.* If $`\sigma > 0`, $`T \ge 0` and
+$`\|f(\sigma + it)\| \le K / |\sigma + it|` for $`|t| \le T`, then the integral of
+$`t \mapsto f(\sigma + it)` over $`[-T, T]` has norm at most $`4K \log(1 + T/\sigma)`. -/
 theorem norm_intervalIntegral_vertical_le {f : ℂ → ℂ} {σ K T : ℝ} (hσ : 0 < σ) (hT : 0 ≤ T)
     (hf : ∀ t ∈ Icc (-T) T, ‖f (σ + t * I)‖ ≤ K / ‖(σ : ℂ) + t * I‖) :
     ‖∫ t in (-T)..T, f (σ + t * I)‖ ≤ 4 * K * Real.log (1 + T / σ) := by
@@ -124,9 +137,11 @@ theorem norm_intervalIntegral_vertical_le {f : ℂ → ℂ} {σ K T : ℝ} (hσ 
           integral_inv_add_abs (notMem_uIcc_of_lt hσ (by linarith)) hT]
         ring
 
-/-- **A horizontal segment.** If `σ₁ ≤ σ₂`, `T ≠ 0`, `ε > 0`, `x ≥ 1` and
-`‖f(σ + iT)‖ ≤ K x^σ / (|s| (1 + ε|s|))` at `s = σ + iT` for `σ₁ ≤ σ ≤ σ₂`, then the integral of
-`σ ↦ f(σ + iT)` over `[σ₁, σ₂]` has norm at most `(σ₂ - σ₁) K x^{σ₂} / (εT²)`. -/
+/-- *A horizontal segment.* If $`\sigma_1 \le \sigma_2`, $`T \ne 0`, $`\varepsilon > 0`, $`x \ge 1`
+and $`\|f(\sigma + iT)\| \le K x^\sigma / (|s| (1 + \varepsilon|s|))` at $`s = \sigma + iT` for
+$`\sigma_1 \le \sigma \le \sigma_2`, then the integral of $`\sigma \mapsto f(\sigma + iT)` over
+$`[\sigma_1, \sigma_2]` has norm at most
+$`(\sigma_2 - \sigma_1) K x^{\sigma_2} / (\varepsilon T^2)`. -/
 theorem norm_intervalIntegral_horizontal_le {f : ℂ → ℂ} {σ₁ σ₂ T K ε x : ℝ} (hσ : σ₁ ≤ σ₂)
     (hT : T ≠ 0) (hε : 0 < ε) (hx : 1 ≤ x)
     (hf : ∀ σ ∈ Icc σ₁ σ₂, ‖f (σ + T * I)‖ ≤

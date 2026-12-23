@@ -10,38 +10,44 @@ public import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import TauCeti.Analysis.Normed.Group.NearbyNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial-fraction sums: continuity and locally uniform convergence
 
-A finite sum of partial fractions `∑_{k ∈ s} (z - β_k)⁻¹ • b_k`, with coefficients in a normed
-space over a normed field, is continuous at every point that is none of its poles
-(`Finset.continuousAt_sum_sub_inv_smul`).
+A finite sum of partial fractions $`\sum_{k \in s} (z - \beta_k)^{-1} \cdot b_k`, with coefficients
+in a normed space over a normed field, is continuous at every point that is none of its poles
+({forward}`Finset.continuousAt_sum_sub_inv_smul`).
 
-A partial-fraction series whose poles come in pairs `± a i` can be summed pairwise. Over any
-normed field, the paired term `1 / (z - a) + 1 / (z + a) = 2 z / (z² - a²)` is `O(‖a‖⁻²)`
-uniformly for `z` in a bounded set (`TauCeti.norm_one_div_sub_add_one_div_add_le`). So for any
-family of poles `a i` in a complete normed field that are nonzero for all but finitely many `i`
-and satisfy `∑ ‖a i‖⁻² < ∞`, the paired series converges uniformly on bounded sets and hence
-locally uniformly on the whole field, even with coefficients of norm at most one. The series
-of squared reciprocals `∑ 1 / (z - a i)²` also converges locally uniformly under these pole
-assumptions. In both series the terms at the poles take their totalized values. The pairing is
-essential for the first powers: for `a n = n + 1` the one-sided series `∑ 1 / (z - a n)` diverges.
+A partial-fraction series whose poles come in pairs $`\pm a i` can be summed pairwise. Over any
+normed field, the paired term $`1 / (z - a) + 1 / (z + a) = 2 z / (z^2 - a^2)` is $`O(\|a\|^{-2})`
+uniformly for $`z` in a bounded set ({forward}`TauCeti.norm_one_div_sub_add_one_div_add_le`). So for
+any family of poles $`a(i)` in a complete normed field that are nonzero for all but finitely many
+$`i` and satisfy $`\sum_i \|a(i)\|^{-2} < \infty`, the paired series converges uniformly on bounded
+sets and hence locally uniformly on the whole field, even with coefficients of norm at most one. The
+series of squared reciprocals $`\sum_i 1 / (z - a(i))^2` also converges locally uniformly under
+these pole assumptions. In both series the terms at the poles take their totalized values. The
+pairing is essential for the first powers: for $`a(n) = n + 1` the one-sided series
+$`\sum_n 1 / (z - a(n))` diverges.
 
 ## Main results
 
-* `Finset.continuousAt_sum_sub_inv_smul`: continuity of a finite partial-fraction sum away from
-  its poles.
-* `TauCeti.norm_one_div_sub_add_one_div_add_le`: the bound `4 R / ‖a‖²` on the paired term.
-* `TauCeti.hasSumUniformlyOn_of_norm_le_inv_sq`: an inverse-square majorant test for uniform
-  convergence on bounded sets.
-* `TauCeti.hasSumUniformlyOn_mul_one_div_sub_add_one_div_add`: uniform convergence on bounded sets
-  of weighted paired series with cofinitely nonzero, inverse-square summable poles.
-* `TauCeti.hasSumLocallyUniformly_mul_one_div_sub_add_one_div_add`: the locally uniform version.
-* `TauCeti.hasSumLocallyUniformly_one_div_sub_add_one_div_add`: the unweighted paired series
-  converges locally uniformly.
-* `TauCeti.hasSumLocallyUniformly_one_div_sub_sq`: locally uniform convergence of the series
-  of squared reciprocals.
+* {forward}`Finset.continuousAt_sum_sub_inv_smul`: continuity of a finite partial-fraction sum away
+  from its poles.
+* {forward}`TauCeti.norm_one_div_sub_add_one_div_add_le`: the bound $`4 R / \|a\|^2` on the paired
+  term.
+* {forward}`TauCeti.hasSumUniformlyOn_of_norm_le_inv_sq`: an inverse-square majorant test for
+  uniform convergence on bounded sets.
+* {forward}`TauCeti.hasSumUniformlyOn_mul_one_div_sub_add_one_div_add`: uniform convergence on
+  bounded sets of weighted paired series with cofinitely nonzero, inverse-square summable poles.
+* {forward}`TauCeti.hasSumLocallyUniformly_mul_one_div_sub_add_one_div_add`: the locally uniform
+  version.
+* {forward}`TauCeti.hasSumLocallyUniformly_one_div_sub_add_one_div_add`: the unweighted paired
+  series converges locally uniformly.
+* {forward}`TauCeti.hasSumLocallyUniformly_one_div_sub_sq`: locally uniform convergence of the
+  series of squared reciprocals.
 -/
 
 public section
@@ -52,8 +58,8 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- The paired term `1 / (z - a) + 1 / (z + a)` is bounded by `4 R / ‖a‖²` when `‖z‖ ≤ R` and
-`2 R ≤ ‖a‖`. -/
+/-- The paired term $`1 / (z - a) + 1 / (z + a)` is bounded by $`4 R / \|a\|^2` when $`\|z\| \le R`
+and $`2 R \le \|a\|`. -/
 theorem norm_one_div_sub_add_one_div_add_le {z a : 𝕜} {R : ℝ} (hz : ‖z‖ ≤ R)
     (ha : 2 * R ≤ ‖a‖) : ‖1 / (z - a) + 1 / (z + a)‖ ≤ 4 * R / ‖a‖ ^ 2 := by
   have hR : 0 ≤ R := (norm_nonneg z).trans hz
@@ -79,8 +85,8 @@ theorem norm_one_div_sub_add_one_div_add_le {z a : 𝕜} {R : ℝ} (hz : ‖z‖
     mul_le_mul_of_nonneg_right hz (sq_nonneg ‖a‖),
     mul_le_mul_of_nonneg_right h2 (mul_nonneg (norm_nonneg z) (sq_nonneg ‖a‖))]
 
-/-- A series converges uniformly on bounded sets if `‖f i z‖ ≤ C R / ‖a i‖²` whenever
-`‖z‖ ≤ R` and `2 * R ≤ ‖a i‖`, and the `a i` are cofinitely nonzero and inverse-square
+/-- A series converges uniformly on bounded sets if $`\|f(i, z)\| \le C(R) / \|a(i)\|^2` whenever
+$`\|z\| \le R` and $`2 R \le \|a(i)\|`, and the $`a(i)` are cofinitely nonzero and inverse-square
 summable. -/
 theorem hasSumUniformlyOn_of_norm_le_inv_sq {E F ι : Type*} [NormedAddGroup E]
     [NormedAddCommGroup F] [CompleteSpace F] {a : ι → E} {f : ι → E → F}
@@ -100,8 +106,8 @@ theorem hasSumUniformlyOn_of_norm_le_inv_sq {E F ι : Type*} [NormedAddGroup E]
 
 variable [CompleteSpace 𝕜] {ι : Type*} {a : ι → 𝕜}
 
-/-- **Uniform convergence of paired partial-fraction series on bounded sets.** If the poles
-`a i` are cofinitely nonzero and inverse-square summable and the coefficients `c i` have norm
+/-- *Uniform convergence of paired partial-fraction series on bounded sets.* If the poles
+$`a(i)` are cofinitely nonzero and inverse-square summable and the coefficients $`c(i)` have norm
 at most one, the weighted paired series converges uniformly on every bounded set, using the
 totalized values at the poles. -/
 theorem hasSumUniformlyOn_mul_one_div_sub_add_one_div_add (ha : ∀ᶠ i in cofinite, a i ≠ 0)
@@ -114,8 +120,8 @@ theorem hasSumUniformlyOn_mul_one_div_sub_add_one_div_add (ha : ∀ᶠ i in cofi
   exact (mul_le_of_le_one_left (norm_nonneg _) (hc i)).trans
     (by simpa only [div_eq_mul_inv] using norm_one_div_sub_add_one_div_add_le hz hi)
 
-/-- **Locally uniform convergence of paired partial-fraction series.** If the poles `a i` are
-cofinitely nonzero and inverse-square summable and the coefficients `c i` have norm at most one,
+/-- *Locally uniform convergence of paired partial-fraction series.* If the poles $`a(i)` are
+cofinitely nonzero and inverse-square summable and the coefficients $`c(i)` have norm at most one,
 the weighted paired series converges locally uniformly, using the totalized values at the poles. -/
 theorem hasSumLocallyUniformly_mul_one_div_sub_add_one_div_add (ha : ∀ᶠ i in cofinite, a i ≠ 0)
     (hs : Summable fun i ↦ (‖a i‖ ^ 2)⁻¹) {c : ι → 𝕜} (hc : ∀ i, ‖c i‖ ≤ 1) :
@@ -157,8 +163,8 @@ namespace Finset
 
 variable {𝕜 E ι : Type*} [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- A finite sum of partial fractions `(z - β_k)⁻¹ • b_k` is continuous at every point that is none
-of its poles `β_k`. -/
+/-- A finite sum of partial fractions $`(z - \beta_k)^{-1} \cdot b_k` is continuous at every point
+that is none of its poles $`\beta_k`. -/
 theorem continuousAt_sum_sub_inv_smul (s : Finset ι) (β : ι → 𝕜) (b : ι → E) {z₀ : 𝕜}
     (h : ∀ k ∈ s, β k ≠ z₀) :
     ContinuousAt (fun z ↦ ∑ k ∈ s, (z - β k)⁻¹ • b k) z₀ :=

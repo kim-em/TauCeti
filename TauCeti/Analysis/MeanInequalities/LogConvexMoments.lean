@@ -8,31 +8,37 @@ module
 public import Mathlib.Analysis.Convex.Function
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log-convexity of the moments of a positive family
 
-For nonnegative weights `w` and positive data `x` on a finite set `s`, the moment sum
-`r ↦ ∑ i ∈ s, w i * x i ^ r` is log-convex on all of `ℝ`:
+For nonnegative weights $`w` and positive data $`x` on a finite set $`s`, the moment sum
+$`r \mapsto \sum_{i \in s} w(i) \cdot x(i)^r` is log-convex on all of $`\mathbb{R}`:
 
-`∑ w x ^ (θ p + (1 - θ) q) ≤ (∑ w x ^ p) ^ θ * (∑ w x ^ q) ^ (1 - θ)` for `0 ≤ θ ≤ 1`.
+$`\sum w x^{\theta p + (1 - \theta) q} \le \left(\sum w x^p\right)^\theta \cdot \left(\sum w x^q\right)^{1 - \theta}`
+for $`0 \le \theta \le 1`.
 
 Mathlib proves this inequality, Lyapunov's inequality, for nonnegative data and nonnegative
-exponents (`Real.lyapunov_inequality_of_nonneg`). For positive data every real exponent is
-allowed: moving the factor `x i ^ min p q` into the weights reduces both exponents to
-nonnegative ones. The logarithmic form says that `r ↦ log (∑ w x ^ r)` is convex on `ℝ`. Since
-the weighted power mean of exponent `r` is `(∑ w x ^ r) ^ r⁻¹`, this is the convexity behind the
-monotonicity of power means in their exponent.
+exponents ({name}`Real.lyapunov_inequality_of_nonneg`). For positive data every real exponent is
+allowed: moving the factor $`x(i)^{\min(p, q)}` into the weights reduces both exponents to
+nonnegative ones. The logarithmic form says that $`r \mapsto \log\left(\sum w x^r\right)` is convex
+on $`\mathbb{R}`. Since the weighted power mean of exponent $`r` is
+$`\left(\sum w x^r\right)^{r^{-1}}`, this is the convexity behind the monotonicity of power means in
+their exponent.
 
 ## Main results
 
-* `TauCeti.lyapunov_inequality_of_pos`: Lyapunov's inequality for positive data and arbitrary
-  real exponents.
-* `TauCeti.convexOn_log_sum_mul_rpow`: `r ↦ log (∑ i ∈ s, w i * x i ^ r)` is convex on `ℝ`.
+* {forward}`TauCeti.lyapunov_inequality_of_pos`: Lyapunov's inequality for positive data and
+  arbitrary real exponents.
+* {forward}`TauCeti.convexOn_log_sum_mul_rpow`:
+  $`r \mapsto \log\left(\sum_{i \in s} w(i) \cdot x(i)^r\right)` is convex on $`\mathbb{R}`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, 2nd ed., Cambridge University
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, 2nd ed., Cambridge University
   Press, 1952, Theorem 17.
 -/
 
@@ -44,10 +50,10 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- **Lyapunov's inequality** for positive data: the weighted moments
-`r ↦ ∑ i ∈ s, w i * x i ^ r` of a positive family are log-convex on all of `ℝ`. Compare
-`Real.lyapunov_inequality_of_nonneg`, which allows zero entries but only nonnegative
-exponents. -/
+/-- *Lyapunov's inequality* for positive data: the weighted moments
+$`r \mapsto \sum_{i \in s} w(i) \cdot x(i)^r` of a positive family are log-convex on all of
+$`\mathbb{R}`. Compare {name}`Real.lyapunov_inequality_of_nonneg`, which allows zero entries but
+only nonnegative exponents. -/
 theorem lyapunov_inequality_of_pos (s : Finset ι) {w x : ι → ℝ} (hw : ∀ i ∈ s, 0 ≤ w i)
     (hx : ∀ i ∈ s, 0 < x i) (p q : ℝ) {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) :
     ∑ i ∈ s, w i * x i ^ (θ * p + (1 - θ) * q) ≤
@@ -64,9 +70,10 @@ theorem lyapunov_inequality_of_pos (s : Finset ι) {w x : ι → ℝ} (hw : ∀ 
   convert h using 4
   ring
 
-/-- **Log-convexity of moments.** For nonnegative weights `w` and positive data `x` on a finite
-set `s`, the function `r ↦ log (∑ i ∈ s, w i * x i ^ r)` is convex on `ℝ`. If every weight
-vanishes, the sum is `0` and the function is the constant `log 0 = 0`. -/
+/-- *Log-convexity of moments.* For nonnegative weights {lean}`w` and positive data {lean}`x` on a
+finite set {lean}`s`, the function $`r \mapsto \log\left(\sum_{i \in s} w(i) \cdot x(i)^r\right)` is
+convex on $`\mathbb{R}`. If every weight vanishes, the sum is $`0` and the function is the constant
+{lean}`log 0 = 0`. -/
 theorem convexOn_log_sum_mul_rpow (s : Finset ι) {w x : ι → ℝ} (hw : ∀ i ∈ s, 0 ≤ w i)
     (hx : ∀ i ∈ s, 0 < x i) :
     ConvexOn ℝ Set.univ fun r : ℝ ↦ log (∑ i ∈ s, w i * x i ^ r) := by

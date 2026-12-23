@@ -10,44 +10,48 @@ public import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
 import TauCeti.Analysis.Convex.SpectralFunction
 import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convexity of trace functions of Hermitian matrices
 
-Let `φ` be a real function convex on a convex set `I ⊆ ℝ`. Then the trace function
-`A ↦ Re tr φ(A)` is convex on the Hermitian matrices with spectrum in `I`: for such `A` and `B`
-and weights `a, b ≥ 0` with `a + b = 1`,
+Let $`\varphi` be a real function convex on a convex set $`I \subseteq \mathbb{R}`. Then the trace
+function $`A \mapsto \operatorname{Re} tr \varphi(A)` is convex on the Hermitian matrices with
+spectrum in $`I`: for such $`A` and $`B` and weights $`a, b \ge 0` with $`a + b = 1`,
 
-`Re tr φ(a • A + b • B) ≤ a Re tr φ(A) + b Re tr φ(B)`,
+$`\operatorname{Re} tr \varphi(a \cdot A + b \cdot B) \le a \operatorname{Re} tr \varphi(A) + b \operatorname{Re} tr \varphi(B)`,
 
-and the inequality reverses when `φ` is concave on `I`. Here `φ(A)` is Mathlib's continuous
-functional calculus `cfc φ A`, and the trace is unnormalized. Note that `φ(a • A + b • B)` need not
-be bounded by `a • φ(A) + b • φ(B)` in the operator order (that is operator convexity, a much
-stronger property, which fails for `t ↦ t ^ 3`); only the traces compare.
+and the inequality reverses when $`\varphi` is concave on $`I`. Here $`\varphi(A)` is Mathlib's
+continuous functional calculus $`\operatorname{cfc}(\varphi, A)`, and the trace is unnormalized.
+Note that $`\varphi(a \cdot A + b \cdot B)` need not be bounded by
+$`a \cdot \varphi(A) + b \cdot \varphi(B)` in the operator order (that is operator convexity, a much
+stronger property, which fails for $`t \mapsto t^3`); only the traces compare.
 
-Since `Re tr φ(A) = ∑ᵢ φ(λᵢ(A))`, the trace function is the spectral function of the symmetric
-function `μ ↦ ∑ᵢ φ(μᵢ)`, which is convex on the box `Iⁿ`; the inequality is therefore the
-concavity of spectral functions, `Matrix.concaveOn_spectralFunction`, applied to
-`μ ↦ -∑ᵢ φ(μᵢ)`.
+Since $`\operatorname{Re} \operatorname{tr} \varphi(A) = \sum_i \varphi(\lambda_i(A))`, the trace
+function is the spectral function of the symmetric function $`\mu \mapsto \sum_i \varphi(\mu_i)`,
+which is convex on the box $`I^n`; the inequality is therefore the concavity of spectral functions,
+{name}`Matrix.concaveOn_spectralFunction`, applied to $`\mu \mapsto -\sum_i \varphi(\mu_i)`.
 
-For the real powers `φ(t) = tʳ` on `[0, ∞)` this compares Schatten norms of convex
+For the real powers $`\varphi(t) = t^r` on $`[0, \infty)` this compares Schatten norms of convex
 combinations of positive matrices; together with McCarthy's superadditivity
-(`TauCeti.Analysis.Matrix.Trace.Superadditive`) it gives Clarkson's inequalities for the Schatten
-classes.
+({module -checked}`TauCeti.Analysis.Matrix.Trace.Superadditive`) it gives Clarkson's inequalities
+for the Schatten classes.
 
 ## Main results
 
-* `Matrix.IsHermitian.re_trace_cfc_smul_add_smul_le`: convexity of `A ↦ Re tr φ(A)` for `φ`
-  convex on `I`.
-* `Matrix.IsHermitian.le_re_trace_cfc_smul_add_smul`: concavity of `A ↦ Re tr φ(A)` for `φ`
-  concave on `I`.
+* {forward}`Matrix.IsHermitian.re_trace_cfc_smul_add_smul_le`: convexity of
+  $`A \mapsto \operatorname{Re} tr \varphi(A)` for $`\varphi` convex on $`I`.
+* {forward}`Matrix.IsHermitian.le_re_trace_cfc_smul_add_smul`: concavity of
+  $`A \mapsto \operatorname{Re} tr \varphi(A)` for $`\varphi` concave on $`I`.
 
 ## References
 
-* A. S. Lewis, *Convex analysis on the Hermitian matrices*, SIAM J. Optim. **6** (1996),
+* A. S. Lewis, _Convex analysis on the Hermitian matrices_, SIAM J. Optim. *6* (1996),
   164–177.
-* E. A. Carlen, *Trace inequalities and quantum entropy: an introductory course*, Contemp. Math.
-  **529** (2010), §2 (convexity of trace functions).
+* E. A. Carlen, _Trace inequalities and quantum entropy: an introductory course_, Contemp. Math.
+  *529* (2010), §2 (convexity of trace functions).
 -/
 
 public section
@@ -57,9 +61,11 @@ namespace Matrix
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι 𝕜}
   {φ : ℝ → ℝ} {I : Set ℝ}
 
-/-- **Convexity of trace functions.** If `φ` is convex on `I ⊆ ℝ` and the Hermitian matrices `A`
-and `B` have spectrum in `I`, then for `a, b ≥ 0` with `a + b = 1`,
-`Re tr φ(a • A + b • B) ≤ a Re tr φ(A) + b Re tr φ(B)`. -/
+/-- *Convexity of trace functions.* If {lean}`φ` is convex on $`I \subseteq \mathbb{R}` and the
+Hermitian matrices {lean}`A` and {lean}`B` have spectrum in {lean}`I`, then for $`a, b \ge 0` with
+$`a + b = 1`,
+$`\operatorname{Re} tr \varphi(a \cdot A + b \cdot B) \le a \operatorname{Re} tr \varphi(A) + b \operatorname{Re} tr \varphi(B)`.
+-/
 theorem IsHermitian.re_trace_cfc_smul_add_smul_le (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hφ : ConvexOn ℝ I φ) (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
@@ -89,9 +95,11 @@ theorem IsHermitian.re_trace_cfc_smul_add_smul_le (hA : A.IsHermitian) (hB : B.I
   simp only [smul_eq_mul] at h
   linarith
 
-/-- **Concavity of trace functions.** If `φ` is concave on `I ⊆ ℝ` and the Hermitian matrices `A`
-and `B` have spectrum in `I`, then for `a, b ≥ 0` with `a + b = 1`,
-`a Re tr φ(A) + b Re tr φ(B) ≤ Re tr φ(a • A + b • B)`. -/
+/-- *Concavity of trace functions.* If {lean}`φ` is concave on $`I \subseteq \mathbb{R}` and the
+Hermitian matrices {lean}`A` and {lean}`B` have spectrum in {lean}`I`, then for $`a, b \ge 0` with
+$`a + b = 1`,
+$`a \operatorname{Re} tr \varphi(A) + b \operatorname{Re} tr \varphi(B) \le \operatorname{Re} tr \varphi(a \cdot A + b \cdot B)`.
+-/
 theorem IsHermitian.le_re_trace_cfc_smul_add_smul (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hφ : ConcaveOn ℝ I φ) (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :

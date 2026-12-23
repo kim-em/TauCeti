@@ -8,44 +8,53 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Convex.Strong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Klein-type trace inequalities
 
-For Hermitian matrices `A` and `B` over `𝕜 = ℝ, ℂ`, choose orthonormal eigenbases
-`(uⱼ)` and `(vₖ)` with respective eigenvalues `(aⱼ)` and `(bₖ)`. The trace of a product of
-functions of `A` and of `B` is the double sum
-`Tr f(A) g(B) = ∑ⱼ,ₖ f(aⱼ) g(bₖ) |⟨uⱼ, vₖ⟩|²`
-(`Matrix.IsHermitian.re_trace_cfc_mul_cfc`). Scalar inequalities between functions of two
+For Hermitian matrices $`A` and $`B` over $`\mathbb{k} = \mathbb{R}, \mathbb{C}`, choose orthonormal
+eigenbases $`(u_j)` and $`(v_k)` with respective eigenvalues $`(a_j)` and $`(b_k)`. The trace of a
+product of functions of $`A` and of $`B` is the double sum
+$`\operatorname{Tr} f(A) g(B) = \sum_{j,k} f(a_j) g(b_k) |\langle u_j, v_k \rangle|^2`
+({name}`Matrix.IsHermitian.re_trace_cfc_mul_cfc`). Scalar inequalities between functions of two
 variables therefore lift to trace inequalities.
 
-* **The generalized Klein inequality** (`TauCeti.re_trace_sum_cfc_mul_cfc_nonneg`): if
-  `∑ i ∈ s, fᵢ(a) gᵢ(h) ≥ 0` for `a ∈ spectrum ℝ A` and `h ∈ spectrum ℝ B`, then
-  `Tr (∑ i ∈ s, fᵢ(A) gᵢ(B)) ≥ 0`. This is in `TauCeti.Analysis.Matrix.FunctionalCalculus`.
-* **Klein's inequality with a derivative**
-  (`ConvexOn.re_trace_sub_mul_cfc_le_of_hasDerivWithinAt`): for `f` convex on `I`, Hermitian
-  `A` and `B` with both spectra in `I`, and derivative `f'` within `I`
-  at every point of the spectrum of `B`,
-  `Tr ((A - B) f'(B)) ≤ Tr (f(A) - f(B))`. It is the generalized Klein inequality for the four
-  pairs `(f, 1)`, `(1, -f)`, `(-id, f')`, `(1, id · f')`, by the supporting-line inequality
-  `f(h) + (a - h) f'(h) ≤ f(a)` (`ConvexOn.add_le_of_hasFDerivWithinAt`).
+* *The generalized Klein inequality* ({name}`TauCeti.re_trace_sum_cfc_mul_cfc_nonneg`): if
+  $`\sum_{i \in s} f_i(a) g_i(h) \ge 0` for $`a \in \operatorname{spectrum}(\mathbb{R}, A)` and
+  $`h \in \operatorname{spectrum}(\mathbb{R}, B)`, then
+  $`\operatorname{Tr} \left(\sum_{i \in s} f_i(A) g_i(B)\right) \ge 0`. This is in
+  {module}`TauCeti.Analysis.Matrix.FunctionalCalculus`.
+* *Klein's inequality with a derivative*
+  ({forward}`ConvexOn.re_trace_sub_mul_cfc_le_of_hasDerivWithinAt`): for $`f` convex on $`I`,
+  Hermitian $`A` and $`B` with both spectra in $`I`, and derivative $`f'` within $`I` at every point
+  of the spectrum of $`B`, $`\operatorname{Tr} ((A - B) f'(B)) \le \operatorname{Tr} (f(A) - f(B))`.
+  It is the generalized Klein inequality for the four pairs $`(f, 1)`, $`(1, -f)`,
+  $`(-\operatorname{id}, f')`, $`(1, id \cdot f')`, by the supporting-line inequality
+  $`f(h) + (a - h) f'(h) \le f(a)` ({name}`ConvexOn.add_le_of_hasFDerivWithinAt`).
 
-For positive semidefinite `ρ` and `σ`, Klein's inequality for the relative entropy,
-`Tr ρ - Tr σ ≤ D(ρ ‖ σ)`, and its equality case are
-`Matrix.PosSemidef.re_trace_sub_trace_le_relativeEntropy` and
-`Matrix.PosSemidef.relativeEntropy_eq_re_trace_sub_trace_iff` in `TauCeti.Analysis.Matrix.Entropy`.
+For positive semidefinite $`\rho` and $`\sigma`, Klein's inequality for the relative entropy,
+$`\operatorname{Tr} \rho - \operatorname{Tr} \sigma \le D(\rho \| \sigma)`, and its equality case
+are
+{name (scope := "TauCeti.Analysis.Matrix.Entropy")}`Matrix.PosSemidef.re_trace_sub_trace_le_relativeEntropy`
+and
+{name (scope := "TauCeti.Analysis.Matrix.Entropy")}`Matrix.PosSemidef.relativeEntropy_eq_re_trace_sub_trace_iff`
+in {module -checked}`TauCeti.Analysis.Matrix.Entropy`.
 
 ## Main results
 
-* `ConvexOn.re_trace_sub_mul_cfc_le_of_hasDerivWithinAt`: Klein's inequality with a derivative.
+* {forward}`ConvexOn.re_trace_sub_mul_cfc_le_of_hasDerivWithinAt`: Klein's inequality with a
+  derivative.
 
 ## References
 
-* J. A. Tropp, *An Introduction to Matrix Concentration Inequalities*, Found. Trends Mach.
-  Learn. **8** (2015), Proposition 8.3.4 (p. 182).
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997),
+* J. A. Tropp, _An Introduction to Matrix Concentration Inequalities_, Found. Trends Mach.
+  Learn. *8* (2015), Proposition 8.3.4 (p. 182).
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997),
   Problem IX.8.13, (IX.64) (p. 281).
-* O. Bratteli, D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, 2nd ed.,
+* O. Bratteli, D. W. Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, 2nd ed.,
   Springer (1997), Lemma 6.2.21 (p. 268).
 * I. Bengtsson, K. Zyczkowski, *Geometry of Quantum States: An Introduction to Quantum
   Entanglement*, 2nd ed., Cambridge University Press (2017), (13.8) (p. 358).
@@ -59,9 +68,10 @@ variable {ι 𝕜 : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
 namespace ConvexOn
 
-/-- **Klein's inequality with a derivative.** For `f` convex on `I` with derivative `f'` within
-`I` at every point of the spectrum of `B`, and Hermitian `A`, `B` with spectra in `I`,
-`Tr ((A - B) f'(B)) ≤ Tr (f(A) - f(B))`. -/
+/-- *Klein's inequality with a derivative.* For {lean}`f` convex on {lean}`I` with derivative
+{lean}`f'` within {lean}`I` at every point of the spectrum of {lean}`B`, and Hermitian {lean}`A`,
+{lean}`B` with spectra in {lean}`I`,
+$`\operatorname{Tr} ((A - B) f'(B)) \le \operatorname{Tr} (f(A) - f(B))`. -/
 theorem re_trace_sub_mul_cfc_le_of_hasDerivWithinAt {f f' : ℝ → ℝ} {I : Set ℝ} (hf : ConvexOn ℝ I f)
     {A B : Matrix ι ι 𝕜} (hd : ∀ x ∈ spectrum ℝ B, HasDerivWithinAt f (f' x) I x)
     (hA : A.IsHermitian)

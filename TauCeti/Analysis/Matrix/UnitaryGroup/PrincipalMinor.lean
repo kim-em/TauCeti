@@ -10,64 +10,76 @@ public import TauCeti.LinearAlgebra.Matrix.Minor
 public import TauCeti.LinearAlgebra.Matrix.PrincipalMinorProd
 import TauCeti.Analysis.Matrix.Polar
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal minors of unitary matrices
 
-Let `k` be a square matrix over `ℝ` or `ℂ`, `s` a finite set of its indices and
-`A = k.toBlock (· ∈ s) (· ∈ s)` the principal submatrix on `s`, so that the principal minor
-`k.principalMinor s` is `det A`. Let `B = k.toBlock (· ∈ s) (· ∉ s)` be the off-diagonal block on
-the same rows. Each row of `k` indexed by `s` is the concatenation of the corresponding rows of `A`
-and `B`, so the Gram matrix of these rows of `k` is `A Aᴴ + B Bᴴ`. If its real trace, the sum of the
-squared norms of these rows, is at most the number `#s` of these rows (as for orthonormal rows,
-whose Gram matrix is `1`), then the determinant–trace inequality
-`Re det (A Aᴴ) ≤ exp (Re tr (A Aᴴ) - #s)` gives
+Let $`k` be a square matrix over $`\mathbb{R}` or $`\mathbb{C}`, $`s` a finite set of its indices
+and $`A = \operatorname{toBlock}(k, \cdot \in s, \cdot \in s)` the principal submatrix on $`s`, so
+that the principal minor {name}`Matrix.principalMinor` of $`k` on $`s` is $`\det A`. Let $`B` =
+{name}`Matrix.toBlock` of $`k` with rows in $`s` and columns not in $`s` be the off-diagonal block
+on the same rows. Each row of $`k` indexed by $`s` is the concatenation of the corresponding rows of
+$`A` and $`B`, so the Gram matrix of these rows of $`k` is $`A A^{\mathsf{H}} + B B^{\mathsf{H}}`.
+If its real trace, the sum of the squared norms of these rows, is at most the number $`\#s` of these
+rows (as for orthonormal rows, whose Gram matrix is $`1`), then the determinant–trace inequality
+$`\operatorname{Re}\det(A A^{\mathsf{H}}) \le \exp(\operatorname{Re}\operatorname{tr}(A A^{\mathsf{H}}) - \#s)`
+gives
 
-`‖det A‖ ^ 2 ≤ exp (-‖B‖ ^ 2)`,
+$`\|\det A\|^2 \le \exp (-\|B\|^2)`,
 
 with the Frobenius norm on the right. So a principal minor of a matrix with orthonormal rows is
 exponentially small in the mass that these rows carry outside the block.
 
-Let `C = k.toBlock (· ∉ s) (· ∈ s)` be the off-diagonal block on the columns in `s`. The squared
-Frobenius norm of the commutator `⁅P, k⁆` of `k` with the coordinate projection `P` onto `s` is
-`‖B‖ ^ 2 + ‖C‖ ^ 2` (`Matrix.frobenius_norm_lie_diagonal_ite_sq`). If the squared norms of the
-rows and of the columns of `k` indexed by `s` sum to at most `2 * #s`, that is
-`2 * ‖A‖ ^ 2 + ‖B‖ ^ 2 + ‖C‖ ^ 2 ≤ 2 * #s`, the same argument gives
+Let $`C` = {name}`Matrix.toBlock` of $`k` with rows not in $`s` and columns in $`s` be the
+off-diagonal block on the columns in $`s`. The squared Frobenius norm of the commutator $`[P, k]` of
+$`k` with the coordinate projection $`P` onto $`s` is $`\|B\|^2 + \|C\|^2`
+({name}`Matrix.frobenius_norm_lie_diagonal_ite_sq`). If the squared norms of the rows and of the
+columns of $`k` indexed by $`s` sum to at most $`2 \cdot \#s`, that is
+$`2 \|A\|^2 + \|B\|^2 + \|C\|^2 \le 2 \cdot \#s`, the same argument gives
 
-`‖det A‖ ^ 2 ≤ exp (-‖⁅P, k⁆‖ ^ 2 / 2)`.
+$`\|\det A\|^2 \le \exp(-\|[P, k]\|^2 / 2)`.
 
-This holds for unitary `k`, and more generally for normal `k` whose rows indexed by `s` satisfy
-the bound above: the diagonal blocks on `s` of `k kᴴ = kᴴ k` then have the same trace.
+This holds for unitary $`k`, and more generally for normal $`k` whose rows indexed by $`s` satisfy
+the bound above: the diagonal blocks on $`s` of $`k k^{\mathsf{H}} = k^{\mathsf{H}} k` then have the
+same trace.
 
-This bounds the principal minors of `k` away from the unitary matrices that commute with `P`. Such
+This bounds the principal minors of $`k` away from the unitary matrices that commute with $`P`. Such
 minors occur in Flensted-Jensen's formula for the coefficients of the discrete series of
-`U(p, q)`, which are means over the maximal compact subgroup of quotients of products of principal
+$`U(p, q)`, which are means over the maximal compact subgroup of quotients of products of principal
 minors.
 
 ## Main results
 
-* `Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_toBlock_sq`: if the squared norms of
-  the rows of `k` indexed by `s` sum to at most `#s`, for instance if these rows are orthonormal,
-  `‖k.principalMinor s‖ ^ 2 ≤ exp (-‖k.toBlock (· ∈ s) (· ∉ s)‖ ^ 2)`.
-* `Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two`: if the squared norms
-  of the rows and of the columns of `k` indexed by `s` sum to at most `2 * #s`,
-  `‖k.principalMinor s‖ ^ 2 ≤ exp (-‖⁅P, k⁆‖ ^ 2 / 2)`.
-* `Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_isStarNormal`: the
-  same bound for normal `k` whose rows indexed by `s` have squared norms summing to at most `#s`.
-* `Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_mem_unitaryGroup`:
-  the same bound for unitary `k`.
-* `Matrix.norm_principalMinor_le_one_of_mem_unitaryGroup`,
-  `Matrix.norm_principalMinorProd_le_one_of_mem_unitaryGroup`: the principal minors of a unitary
-  matrix, and the products of principal minors `Matrix.principalMinorProd` built from them,
-  have norm at most `1`.
+* {forward}`Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_toBlock_sq`: if the squared
+  norms of the rows of $`k` indexed by $`s` sum to at most $`\#s`, for instance if these rows are
+  orthonormal,
+  $`\|\operatorname{principalMinor}(k, s)\|^2 \le \exp(-\|\operatorname{toBlock}(k, \cdot \in s, \cdot \notin s)\|^2)`.
+* {forward}`Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two`: if the squared
+  norms of the rows and of the columns of $`k` indexed by $`s` sum to at most $`2 \cdot \#s`,
+  $`\|\operatorname{principalMinor}(k, s)\|^2 \le \exp(-\|[P, k]\|^2 / 2)`.
+* {forward}`Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_isStarNormal`:
+  the same bound for normal $`k` whose rows indexed by $`s` have squared norms summing to at most
+  $`\#s`.
+* {forward}`Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_mem_unitaryGroup`:
+  the same bound for unitary $`k`.
+* {forward}`Matrix.norm_principalMinor_le_one_of_mem_unitaryGroup`,
+  {forward}`Matrix.norm_principalMinorProd_le_one_of_mem_unitaryGroup`: the principal minors of a
+  unitary matrix, and the products of principal minors {name}`Matrix.principalMinorProd` built from
+  them, have norm at most $`1`.
 
 ## References
 
-* The bound for unitary matrices is adapted from the shorter formal proof of the Riemann
-  hypothesis for Dirichlet `L`-functions (https://github.com/lsernau/grh-lean, commit
-  `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/New/Appendix/DiscreteSeries/OneMinor.lean`, declaration
-  `New.DiscreteSeries.norm_principalMinor_sq_le_exp`.
+* The bound for unitary matrices is adapted from the shorter formal proof of the Riemann hypothesis
+  for Dirichlet $`L`-functions (https://github.com/lsernau/grh-lean, commit
+  [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [grh/src/New/Appendix/DiscreteSeries/OneMinor.lean][OneMinor], declaration the source's lemma
+  bounding the squared norm of a principal minor of a unitary matrix by an exponential.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[OneMinor]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/OneMinor.lean
 -/
 
 public section
@@ -78,10 +90,12 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- The principal minor of `k` on `s` satisfies
-`‖k.principalMinor s‖ ^ 2 ≤ exp (Re tr ((k * kᴴ)ₛₛ) - ‖B‖ ^ 2 - #s)`, where `B` is the block of
-`k` on the rows in `s` and the columns not in `s`. Here `Re tr ((k * kᴴ)ₛₛ) - ‖B‖ ^ 2 = ‖A‖ ^ 2`
-for the principal submatrix `A`, and `‖det A‖ ^ 2 = Re det (A * Aᴴ) ≤ exp (‖A‖ ^ 2 - #s)`. -/
+/-- The principal minor of {lean}`k` on {lean}`s` satisfies
+$`\|\operatorname{principalMinor}(k, s)\|^2 \le \exp(\operatorname{Re}\operatorname{tr}((k k^{\mathsf{H}})_{ss}) - \|B\|^2 - \#s)`,
+where $`B` is the block of {lean}`k` on the rows in {lean}`s` and the columns not in {lean}`s`. Here
+$`\operatorname{Re}\operatorname{tr}((k k^{\mathsf{H}})_{ss}) - \|B\|^2 = \|A\|^2` for the principal
+submatrix $`A`, and
+$`\|\det A\|^2 = \operatorname{Re}\det(A A^{\mathsf{H}}) \le \exp(\|A\|^2 - \#s)`. -/
 private theorem norm_principalMinor_sq_le_exp_re_trace_sub_frobenius_norm_toBlock_sq_sub_card
     (k : Matrix n n 𝕜) (s : Finset n) :
     ‖k.principalMinor s‖ ^ 2 ≤ Real.exp (RCLike.re ((k * kᴴ).toBlock (· ∈ s) (· ∈ s)).trace -
@@ -98,10 +112,11 @@ private theorem norm_principalMinor_sq_le_exp_re_trace_sub_frobenius_norm_toBloc
   refine (posSemidef_self_mul_conjTranspose A).re_det_le_exp_re_trace_sub_card.trans ?_
   rw [Fintype.card_coe, re_trace_mul_conjTranspose_self, ← frobenius_norm_sq_eq_sum_norm_sq]
 
-/-- **Principal minors of matrices with short rows.** If the rows of `k` indexed by `s` have
-squared norms summing to at most the number `#s` of these rows, as for orthonormal rows, the
-principal minor of `k` on `s` satisfies `‖k.principalMinor s‖ ^ 2 ≤ exp (-‖B‖ ^ 2)`, where `B` is
-the block of `k` on the rows in `s` and the columns not in `s`, with its Frobenius norm. -/
+/-- *Principal minors of matrices with short rows.* If the rows of {lean}`k` indexed by {lean}`s`
+have squared norms summing to at most the number $`\#s` of these rows, as for orthonormal rows, the
+principal minor of {lean}`k` on {lean}`s` satisfies
+$`\|\operatorname{principalMinor}(k, s)\|^2 \le \exp(-\|B\|^2)`, where $`B` is the block of
+{lean}`k` on the rows in {lean}`s` and the columns not in {lean}`s`, with its Frobenius norm. -/
 theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_toBlock_sq {k : Matrix n n 𝕜}
     {s : Finset n} (hk : RCLike.re ((k * kᴴ).toBlock (· ∈ s) (· ∈ s)).trace ≤ s.card) :
     ‖k.principalMinor s‖ ^ 2 ≤ Real.exp (-‖k.toBlock (· ∈ s) (· ∉ s)‖ ^ 2) := by
@@ -109,11 +124,12 @@ theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_toBlock_sq {k : Matrix 
     (Real.exp_le_exp.mpr ?_)
   linarith
 
-/-- **Principal minors of matrices with short rows and columns.** If the rows and the columns of
-`k` indexed by a finite set `s` have squared norms summing to at most `2 * #s`, as for a unitary
-matrix, then for the coordinate projection `P` onto `s` the principal minor of `k` on `s`
-satisfies `‖k.principalMinor s‖ ^ 2 ≤ exp (-‖⁅P, k⁆‖ ^ 2 / 2)`, with the Frobenius norm of the
-commutator. -/
+/-- *Principal minors of matrices with short rows and columns.* If the rows and the columns of
+{lean}`k` indexed by a finite set {lean}`s` have squared norms summing to at most $`2 \cdot \#s`, as
+for a unitary matrix, then for the coordinate projection $`P` onto {lean}`s` the principal minor of
+{lean}`k` on {lean}`s` satisfies
+$`\|\operatorname{principalMinor}(k, s)\|^2 \le \exp(-\|[P, k]\|^2 / 2)`, with the Frobenius norm of
+the commutator. -/
 theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two {k : Matrix n n 𝕜}
     {s : Finset n}
     (hk : RCLike.re ((k * kᴴ).toBlock (· ∈ s) (· ∈ s)).trace +
@@ -133,10 +149,11 @@ theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two {k : Mat
   simp only [toBlock, ← conjTranspose_submatrix, frobenius_norm_conjTranspose] at hrow hcol hk ⊢
   linarith
 
-/-- **Principal minors of normal matrices with short rows.** For a normal matrix `k` whose rows
-indexed by a finite set `s` have squared norms summing to at most `#s`, and the coordinate
-projection `P` onto `s`, the principal minor of `k` on `s` satisfies
-`‖k.principalMinor s‖ ^ 2 ≤ exp (-‖⁅P, k⁆‖ ^ 2 / 2)`, with the Frobenius norm of the commutator. -/
+/-- *Principal minors of normal matrices with short rows.* For a normal matrix {lean}`k` whose rows
+indexed by a finite set {lean}`s` have squared norms summing to at most $`\#s`, and the coordinate
+projection $`P` onto {lean}`s`, the principal minor of {lean}`k` on {lean}`s` satisfies
+$`\|\operatorname{principalMinor}(k, s)\|^2 \le \exp(-\|[P, k]\|^2 / 2)`, with the Frobenius norm of
+the commutator. -/
 theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_isStarNormal
     {k : Matrix n n 𝕜} [IsStarNormal k] {s : Finset n}
     (hk : RCLike.re ((k * kᴴ).toBlock (· ∈ s) (· ∈ s)).trace ≤ s.card) :
@@ -146,9 +163,10 @@ theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_isSta
   rw [← star_eq_conjTranspose, star_comm_self', star_eq_conjTranspose]
   linarith
 
-/-- **Principal minors of unitary matrices.** For a unitary matrix `k` and the coordinate
-projection `P` onto a finite set `s` of indices, the principal minor of `k` on `s` satisfies
-`‖k.principalMinor s‖ ^ 2 ≤ exp (-‖⁅P, k⁆‖ ^ 2 / 2)`, with the Frobenius norm of the commutator. -/
+/-- *Principal minors of unitary matrices.* For a unitary matrix {lean}`k` and the coordinate
+projection $`P` onto a finite set {lean}`s` of indices, the principal minor of {lean}`k` on
+{lean}`s` satisfies $`\|\operatorname{principalMinor}(k, s)\|^2 \le \exp(-\|[P, k]\|^2 / 2)`, with
+the Frobenius norm of the commutator. -/
 theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_mem_unitaryGroup
     {k : Matrix n n 𝕜} (hk : k ∈ unitaryGroup n 𝕜) (s : Finset n) :
     ‖k.principalMinor s‖ ^ 2 ≤
@@ -158,7 +176,7 @@ theorem norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_mem_u
   rw [← star_eq_conjTranspose, mem_unitaryGroup_iff.mp hk, toBlock_one_self, trace_one,
     Fintype.card_coe, RCLike.natCast_re]
 
-/-- A principal minor of a unitary matrix has norm at most `1`. -/
+/-- A principal minor of a unitary matrix has norm at most $`1`. -/
 theorem norm_principalMinor_le_one_of_mem_unitaryGroup {k : Matrix n n 𝕜}
     (hk : k ∈ unitaryGroup n 𝕜) (s : Finset n) : ‖k.principalMinor s‖ ≤ 1 :=
   (sq_le_one_iff₀ (norm_nonneg _)).mp <|
@@ -166,8 +184,8 @@ theorem norm_principalMinor_le_one_of_mem_unitaryGroup {k : Matrix n n 𝕜}
       (Real.exp_le_one_iff.mpr (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (sq_nonneg _))
         zero_le_two))
 
-/-- The product of principal minors `m_w(k) = k.principalMinorProd w` of a unitary matrix `k`
-has norm at most `1`. -/
+/-- The product of principal minors $`m_w(k)` = {lean}`k.principalMinorProd w` of a unitary matrix
+{lean}`k` has norm at most $`1`. -/
 theorem norm_principalMinorProd_le_one_of_mem_unitaryGroup {k : Matrix n n 𝕜}
     (hk : k ∈ unitaryGroup n 𝕜) (w : n → ℤ) : ‖k.principalMinorProd w‖ ≤ 1 := by
   have hdet : ‖k.det‖ = 1 := CStarRing.norm_of_mem_unitary (det_of_mem_unitary hk)

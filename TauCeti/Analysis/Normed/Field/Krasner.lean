@@ -10,53 +10,57 @@ public import Mathlib.RingTheory.Henselian
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 import TauCeti.Analysis.AbsoluteValue.Equivalence
 import TauCeti.RingTheory.Valuation.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krasner's lemma over a henselian base
 
-Mathlib proves Krasner's lemma for a complete nonarchimedean base field `K`
-(`IsKrasner.of_completeSpace`). Completeness enters only through the spectral norm: over a
+Mathlib proves Krasner's lemma for a complete nonarchimedean base field $`K`
+({name}`IsKrasner.of_completeSpace`). Completeness enters only through the spectral norm: over a
 complete field the norm of an algebraic extension is the spectral norm, so conjugate elements have
-the same norm. This file shows that the henselian property of the valuation ring of `K` suffices:
-`K` need not be complete.
+the same norm. This file shows that the henselian property of the valuation ring of $`K` suffices:
+$`K` need not be complete.
 
-Let `K` be a nontrivially normed field with an ultrametric norm whose closed unit ball, the
-valuation subring of `NormedField.valuation`, is a henselian local ring, and let `L` be a normed
-field over `K` whose norm extends that of `K`. Two `K`-embeddings `f` and `g` of an algebraic
-extension `M` of `K` into `L` pull the closed unit ball of `L` back to valuation subrings of `M`
-lying over the unit ball of `K`. A henselian valuation subring has a unique prolongation to an
-algebraic extension (`ValuationSubring.existsUnique_comap_eq_of_henselianRing`), so the two
-pullbacks agree, and two such norms with the same unit ball coincide because they agree on the
-nontrivially normed field `K`. In particular conjugate elements of `L` have the same norm, which is
-what the argument of `IsKrasner.of_completeSpace_of_normal` needs. The conjugate is found inside
-`L`, so no normality of `L` and no extension of the norm to an algebraic closure is required.
+Let $`K` be a nontrivially normed field with an ultrametric norm whose closed unit ball, the
+valuation subring of {name}`NormedField.valuation`, is a henselian local ring, and let $`L` be a
+normed field over $`K` whose norm extends that of $`K`. Two $`K`-embeddings $`f` and $`g` of an
+algebraic extension $`M` of $`K` into $`L` pull the closed unit ball of $`L` back to valuation
+subrings of $`M` lying over the unit ball of $`K`. A henselian valuation subring has a unique
+prolongation to an algebraic extension
+({name}`ValuationSubring.existsUnique_comap_eq_of_henselianRing`), so the two pullbacks agree, and
+two such norms with the same unit ball coincide because they agree on the nontrivially normed field
+$`K`. In particular conjugate elements of $`L` have the same norm, which is what the argument of
+{name}`IsKrasner.of_completeSpace_of_normal` needs. The conjugate is found inside $`L`, so no
+normality of $`L` and no extension of the norm to an algebraic closure is required.
 
 The main application is the henselization of a valued field of height one, which is henselian but
 not complete.
 
 ## Main results
 
-* `IsKrasner.of_forall_isConjRoot_norm_eq`: if conjugate elements of an ultrametric normed field
-  `L` over `K` have the same norm, then `IsKrasner K L`.
-* `AlgHom.norm_apply_eq_of_henselianLocalRing`: over a henselian base, all `K`-embeddings of an
-  algebraic extension into a normed `K`-algebra induce the same norm.
-* `IsConjRoot.norm_eq_of_henselianLocalRing`: over a henselian base, conjugate elements have the
-  same norm.
-* `IsKrasner.of_henselianLocalRing`: **Krasner's lemma over a henselian base.**
+* {forward}`IsKrasner.of_forall_isConjRoot_norm_eq`: if conjugate elements of an ultrametric normed
+  field $`L` over $`K` have the same norm, then {name}`IsKrasner` holds for $`K` and $`L`.
+* {forward}`AlgHom.norm_apply_eq_of_henselianLocalRing`: over a henselian base, all $`K`-embeddings
+  of an algebraic extension into a normed $`K`-algebra induce the same norm.
+* {forward}`IsConjRoot.norm_eq_of_henselianLocalRing`: over a henselian base, conjugate elements
+  have the same norm.
+* {forward}`IsKrasner.of_henselianLocalRing`: *Krasner's lemma over a henselian base.*
 
 ## Attribution
 
-The proof of `IsKrasner.of_forall_isConjRoot_norm_eq` adapts that of Mathlib's
-`IsKrasner.of_completeSpace_of_normal` (Jiedong Jiang, in
-`Mathlib/Analysis/Normed/Field/Krasner.lean`), replacing the spectral norm by the hypothesis that
-conjugates have the same norm; `IsKrasner.of_henselianLocalRing` supplies that hypothesis through
-`IsConjRoot.norm_eq_of_henselianLocalRing`.
+The proof of {forward}`IsKrasner.of_forall_isConjRoot_norm_eq` adapts that of Mathlib's
+{name}`IsKrasner.of_completeSpace_of_normal` (Jiedong Jiang, in
+{module}`Mathlib.Analysis.Normed.Field.Krasner`), replacing the spectral norm by the hypothesis that
+conjugates have the same norm; {forward}`IsKrasner.of_henselianLocalRing` supplies that hypothesis
+through {forward}`IsConjRoot.norm_eq_of_henselianLocalRing`.
 
 ## References
 
-* M. Temkin, *Tame distillation and desingularization by `p`-alterations*, Ann. of Math. 186
+* M. Temkin, _Tame distillation and desingularization by $`p`-alterations_, Ann. of Math. 186
   (2017), proof of Lemma 2.5.2, which applies Krasner's lemma over the henselization.
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §4.1
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §4.1
   (unique prolongation over a henselian valuation ring).
 -/
 
@@ -66,11 +70,11 @@ open IntermediateField
 
 namespace IsKrasner
 
-/-- **Krasner's lemma from equal norms of conjugates.** Let `L` be a field over `K` with an
-ultrametric norm. If any two conjugate elements of `L` that are integral over `K` have the same
-norm, then `IsKrasner K L` holds. The proof is that of Mathlib's
-`IsKrasner.of_completeSpace_of_normal`, with the spectral norm replaced by this hypothesis; the
-conjugate is found inside `L`, so `L / K` need not be normal. -/
+/-- *Krasner's lemma from equal norms of conjugates.* Let {lean}`L` be a field over {lean}`K` with
+an ultrametric norm. If any two conjugate elements of {lean}`L` that are integral over {lean}`K`
+have the same norm, then {lean}`IsKrasner K L` holds. The proof is that of Mathlib's
+{name}`IsKrasner.of_completeSpace_of_normal`, with the spectral norm replaced by this hypothesis;
+the conjugate is found inside {lean}`L`, so $`L / K` need not be normal. -/
 theorem of_forall_isConjRoot_norm_eq {K L : Type*} [Field K] [NormedField L] [Algebra K L]
     [IsUltrametricDist L]
     (h : ∀ x x' : L, IsIntegral K x → IsConjRoot K x x' → ‖x‖ = ‖x'‖) : IsKrasner K L where
@@ -114,9 +118,9 @@ variable {K L M : Type*} [NontriviallyNormedField K] [NormedField L] [NormedAlge
 
 namespace AlgHom
 
-/-- Over a nontrivially normed field `K` whose closed unit ball is a henselian local ring, all
-`K`-embeddings of an algebraic extension `M` of `K` into a normed field `L` over `K` induce the
-same norm on `M`. No completeness of `K` is assumed. -/
+/-- Over a nontrivially normed field {lean}`K` whose closed unit ball is a henselian local ring, all
+{lean}`K`-embeddings of an algebraic extension {lean}`M` of {lean}`K` into a normed field {lean}`L`
+over {lean}`K` induce the same norm on {lean}`M`. No completeness of {lean}`K` is assumed. -/
 theorem norm_apply_eq_of_henselianLocalRing [Algebra.IsAlgebraic K M] (f g : M →ₐ[K] L) (x : M) :
     ‖f x‖ = ‖g x‖ := by
   have : IsUltrametricDist L := IsUltrametricDist.of_normedAlgebra K
@@ -147,8 +151,8 @@ theorem norm_apply_eq_of_henselianLocalRing [Algebra.IsAlgebraic K M] (f g : M �
 
 end AlgHom
 
-/-- Over a nontrivially normed field `K` whose closed unit ball is a henselian local ring,
-conjugate elements of a normed field `L` over `K` have the same norm. -/
+/-- Over a nontrivially normed field {lean}`K` whose closed unit ball is a henselian local ring,
+conjugate elements of a normed field {lean}`L` over {lean}`K` have the same norm. -/
 theorem IsConjRoot.norm_eq_of_henselianLocalRing {x x' : L} (hx : IsIntegral K x)
     (h : IsConjRoot K x x') : ‖x‖ = ‖x'‖ := by
   have : Algebra.IsAlgebraic K K⟮x⟯ := isAlgebraic_adjoin_simple hx
@@ -159,12 +163,12 @@ theorem IsConjRoot.norm_eq_of_henselianLocalRing {x x' : L} (hx : IsIntegral K x
 
 namespace IsKrasner
 
-/-- **Krasner's lemma over a henselian base.** Let `K` be a nontrivially normed field with an
-ultrametric norm whose closed unit ball is a henselian local ring, and `L` a normed field over `K`
-whose norm extends that of `K`. Then `IsKrasner K L` holds: if `x` is separable over `K` with all
-its conjugates in `L`, and `y ∈ L` integral over `K` is closer to `x` than every other conjugate
-of `x`, then `x ∈ K⟮y⟯`. Neither completeness of `K` nor normality or algebraicity of `L / K` is
-assumed. -/
+/-- *Krasner's lemma over a henselian base.* Let {lean}`K` be a nontrivially normed field with an
+ultrametric norm whose closed unit ball is a henselian local ring, and {lean}`L` a normed field over
+{lean}`K` whose norm extends that of {lean}`K`. Then {lean}`IsKrasner K L` holds: if $`x` is
+separable over {lean}`K` with all its conjugates in {lean}`L`, and $`y \in L` integral over
+{lean}`K` is closer to $`x` than every other conjugate of $`x`, then $`x \in K(y)`. Neither
+completeness of {lean}`K` nor normality or algebraicity of $`L / K` is assumed. -/
 instance of_henselianLocalRing : IsKrasner K L :=
   have : IsUltrametricDist L := IsUltrametricDist.of_normedAlgebra K
   of_forall_isConjRoot_norm_eq fun _ _ hx h ↦ h.norm_eq_of_henselianLocalRing hx

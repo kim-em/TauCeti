@@ -7,30 +7,35 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Basic
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of meromorphic functions
 
-`Mathlib.Analysis.Meromorphic.Basic` proves `Meromorphic.measurable` for functions meromorphic on
-the whole field `𝕜`. Functions meromorphic only on a subset `s : Set 𝕜`—such as an open disc or an
-interior circle where boundary singularities prevent a global meromorphic extension—still restrict
-to Borel-measurable maps on `s`: the analytic locus in `s` is open in the subspace topology and its
-complement in `s` is countable by `MeromorphicOn.countable_compl_analyticAt_inter`. This file
-records domain-restricted measurability and sphere-restriction helpers for `MeromorphicOn`, and that
-a function meromorphic at a point is differentiable on a punctured neighbourhood of it.
-It also treats products of matrices whose entries are meromorphic at a point.
+{module}`Mathlib.Analysis.Meromorphic.Basic` proves {name}`Meromorphic.measurable` for functions
+meromorphic on the whole field $`\mathbb{k}`. Functions meromorphic only on a subset
+$`s \subseteq \mathbb{k}`—such as an open disc or an interior circle where boundary singularities
+prevent a global meromorphic extension—still restrict to Borel-measurable maps on $`s`: the analytic
+locus in $`s` is open in the subspace topology and its complement in $`s` is countable by
+{name}`MeromorphicOn.countable_compl_analyticAt_inter`. This file records domain-restricted
+measurability and sphere-restriction helpers for {name}`MeromorphicOn`, and that a function
+meromorphic at a point is differentiable on a punctured neighbourhood of it. It also treats products
+of matrices whose entries are meromorphic at a point.
 
 ## Main results
 
-* `MeromorphicOn.measurable_domRestrict`: if `f` is meromorphic on `s`, then `s.domRestrict f` is
-  measurable (with no measurability assumption on `s`).
-* `MeromorphicOn.measurable_comp`: precomposing a function meromorphic on `s` with a measurable map
-  landing in `s` yields a measurable function.
-* `MeromorphicOn.sphere_abs_of_closedBall`: if `f` is meromorphic on `Metric.closedBall c r` with
-  `0 ≤ r`, then `f` is meromorphic on `Metric.sphere c |r|`.
-* `MeromorphicAt.eventually_differentiableAt`: a function meromorphic at `x` is differentiable on a
-  punctured neighbourhood of `x`.
-* `TauCeti.meromorphicAt_matrix_mul_apply` proves that every entry of such a product is
+* {forward}`MeromorphicOn.measurable_domRestrict`: if $`f` is meromorphic on $`s`, then
+  {forward_lean}`Set.domRestrict s f` is measurable (with no measurability assumption on $`s`).
+* {forward}`MeromorphicOn.measurable_comp`: precomposing a function meromorphic on $`s` with a
+  measurable map landing in $`s` yields a measurable function.
+* {forward}`MeromorphicOn.sphere_abs_of_closedBall`: if $`f` is meromorphic on
+  {name}`Metric.closedBall` of center $`c` and radius $`r` with $`0 \le r`, then $`f` is meromorphic
+  on {name}`Metric.sphere` of center $`c` and radius $`|r|`.
+* {forward}`MeromorphicAt.eventually_differentiableAt`: a function meromorphic at $`x` is
+  differentiable on a punctured neighbourhood of $`x`.
+* {forward}`TauCeti.meromorphicAt_matrix_mul_apply` proves that every entry of such a product is
   meromorphic at the same point.
 -/
 
@@ -38,15 +43,17 @@ public section
 
 open Set Topology
 
-/-- A function meromorphic at `x` is differentiable on a punctured neighbourhood of `x`. -/
+/-- A function meromorphic at {lean}`x` is differentiable on a punctured neighbourhood of {lean}`x`.
+-/
 theorem MeromorphicAt.eventually_differentiableAt {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] {f : 𝕜 → E} {x : 𝕜}
     (hf : MeromorphicAt f x) : ∀ᶠ z in 𝓝[≠] x, DifferentiableAt 𝕜 f z :=
   hf.eventually_analyticAt.mono fun _ h ↦ h.differentiableAt
 
-/-- If `f` is meromorphic on `s`, its restriction `s.domRestrict f` to the subtype `s` is
-measurable. Adapts `Meromorphic.measurable` in `Mathlib.Analysis.Meromorphic.Basic` from the whole
-space to an arbitrary subset `s`. -/
+/-- If {lean}`f` is meromorphic on {lean}`s`, its restriction {lean}`s.domRestrict f` to the subtype
+{lean}`s` is measurable. Adapts {name}`Meromorphic.measurable` in
+{module}`Mathlib.Analysis.Meromorphic.Basic` from the whole space to an arbitrary subset {lean}`s`.
+-/
 @[fun_prop]
 theorem MeromorphicOn.measurable_domRestrict
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace 𝕜]
@@ -69,8 +76,8 @@ theorem MeromorphicOn.measurable_domRestrict
     ((hcont.comp_continuous continuous_subtypeVal fun x ↦ x.property).measurable)
     (measurable_of_countable _)
 
-/-- Precomposing a function meromorphic on `s` with a measurable map into `s` produces a measurable
-map. -/
+/-- Precomposing a function meromorphic on {lean}`s` with a measurable map into {lean}`s` produces a
+measurable map. -/
 theorem MeromorphicOn.measurable_comp
     {α 𝕜 E : Type*} [MeasurableSpace α] [NontriviallyNormedField 𝕜] [MeasurableSpace 𝕜]
     [SecondCountableTopology 𝕜] [BorelSpace 𝕜]
@@ -80,8 +87,8 @@ theorem MeromorphicOn.measurable_comp
     Measurable (fun a ↦ f (g a)) := by
   simpa [Function.comp_def] using hf.measurable_domRestrict.comp (hg.codRestrict hgs)
 
-/-- If `f` is meromorphic on `Metric.closedBall c r` with `0 ≤ r`, then `f` is meromorphic on
-`Metric.sphere c |r|`. -/
+/-- If {lean}`f` is meromorphic on {lean}`Metric.closedBall c r` with $`0 \le r`, then {lean}`f` is
+meromorphic on {lean}`Metric.sphere c |r|`. -/
 theorem MeromorphicOn.sphere_abs_of_closedBall
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {f : 𝕜 → E} {c : 𝕜} {r : ℝ} (hf : MeromorphicOn f (Metric.closedBall c r)) (hr : 0 ≤ r) :

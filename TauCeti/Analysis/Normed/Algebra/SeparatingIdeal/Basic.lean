@@ -8,44 +8,49 @@ module
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Analysis.Normed.Operator.SeparatingSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating ideals
 
-A closed two-sided ideal `J` of a topological algebra `B` is a *separating ideal* when, for
-every sequence `b` in `B`, the two nests of closed subspaces
-`closure (b 0 ⋯ b (n - 1) J)` and `closure (J b (n - 1) ⋯ b 0)` are eventually constant.
-Separating ideals are the algebraic shadow of Sinclair's stability lemma: the separating space
-of a surjective algebra homomorphism, or more generally of a linear map into `B` whose
-commutators with the actions of `B` are continuous, is a separating ideal. The structure theory
-of separating ideals in semisimple algebras builds on this to prove the classical
-automatic-continuity theorems.
+A closed two-sided ideal $`J` of a topological algebra $`B` is a _separating ideal_ when, for every
+sequence $`b` in $`B`, the two nests of closed subspaces
+$`\operatorname{closure}(b(0) \cdots b(n - 1, J))` and
+$`\operatorname{closure}(J(b, n - 1) \cdots b(0))` are eventually constant. Separating ideals are
+the algebraic shadow of Sinclair's stability lemma: the separating space of a surjective algebra
+homomorphism, or more generally of a linear map into $`B` whose commutators with the actions of $`B`
+are continuous, is a separating ideal. The structure theory of separating ideals in semisimple
+algebras builds on this to prove the classical automatic-continuity theorems.
 
-The nests are written with products in `Module.End R B` of the multiplication operators
-`LinearMap.mulLeft R (b i)` and `LinearMap.mulRight R (b i)`, so that no identity of `B` is
-needed and the `0`-th term of each nest is the closure of `J` itself.
+The nests are written with products in {name}`Module.End` (the $`R`-linear endomorphisms of
+$`B`) of the multiplication operators {name}`LinearMap.mulLeft` and {name}`LinearMap.mulRight` by
+$`b(i)`, so that no identity of $`B` is needed and the $`0`-th term of each nest is the closure of
+$`J` itself.
 
 ## Main definitions
 
-* `Submodule.IsSeparatingIdeal`: a closed two-sided ideal, given as a scalar submodule, whose
-  left and right nests stabilize along every sequence.
+* {forward}`Submodule.IsSeparatingIdeal`: a closed two-sided ideal, given as a scalar submodule,
+  whose left and right nests stabilize along every sequence.
 
 ## Main results
 
-* `Submodule.isSeparatingIdeal_of_finiteDimensional`: a finite-dimensional two-sided ideal is
-  a separating ideal.
-* `LinearMap.isSeparatingIdeal_separatingSpace`: if `T : E → B` is a linear map between Banach
-  spaces, `B` a Banach algebra, and `x ↦ T (L b x) - b * T x` and `x ↦ T (R b x) - T x * b` are
-  continuous for continuous linear operators `L b` and `R b` on `E`, then the separating space
-  of `T` is a separating ideal. This applies to Banach `B`-bimodules with actions `L` and `R`.
-* `NonUnitalAlgHom.isSeparatingIdeal_separatingSpace`: the separating space of a surjective
+* {forward}`Submodule.isSeparatingIdeal_of_finiteDimensional`: a finite-dimensional two-sided ideal
+  is a separating ideal.
+* {forward}`LinearMap.isSeparatingIdeal_separatingSpace`: if $`T : E \to B` is a linear map between
+  Banach spaces, $`B` a Banach algebra, and $`x \mapsto T(L(b)(x)) - b \cdot T(x)` and
+  $`x \mapsto T(R(b)(x)) - T(x) \cdot b` are continuous for continuous linear operators $`L(b)` and
+  $`R(b)` on $`E`, then the separating space of $`T` is a separating ideal. This applies to Banach
+  $`B`-bimodules with actions $`L` and $`R`.
+* {forward}`NonUnitalAlgHom.isSeparatingIdeal_separatingSpace`: the separating space of a surjective
   homomorphism between Banach algebras, not assumed continuous, is a separating ideal.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §5.2: separating ideals and the
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §5.2: separating ideals and the
   separating spaces of homomorphisms and intertwining maps.
-* A. M. Sinclair, *Automatic Continuity of Linear Operators*, London Math. Soc. Lecture Note
+* A. M. Sinclair, _Automatic Continuity of Linear Operators_, London Math. Soc. Lecture Note
   Series 21.
 -/
 
@@ -61,10 +66,11 @@ variable {R B : Type*} [CommSemiring R] [NonUnitalSemiring B] [Module R B]
   [IsScalarTower R B B] [SMulCommClass R B B] [TopologicalSpace B] [ContinuousAdd B]
   [ContinuousConstSMul R B]
 
-/-- A *separating ideal* of a topological algebra `B` is a closed two-sided ideal `J`, given as a
-scalar submodule, such that for every sequence `b` in `B` the nests of closed subspaces
-`closure (b 0 ⋯ b (n - 1) J)` and `closure (J b (n - 1) ⋯ b 0)` are eventually constant. The
-products are formed in `Module.End R B` from left and right multiplication operators. -/
+/-- A _separating ideal_ of a topological algebra {lean}`B` is a closed two-sided ideal {lean}`J`,
+given as a scalar submodule, such that for every sequence $`b` in {lean}`B` the nests of closed
+subspaces $`\operatorname{closure}(b(0) \cdots b(n - 1, J))` and
+$`\operatorname{closure}(J(b, n - 1) \cdots b(0))` are eventually constant. The products are formed
+in {lean}`Module.End R B` from left and right multiplication operators. -/
 structure IsSeparatingIdeal (J : Submodule R B) : Prop where
   /-- A separating ideal is closed. -/
   isClosed : IsClosed (J : Set B)
@@ -72,10 +78,10 @@ structure IsSeparatingIdeal (J : Submodule R B) : Prop where
   mul_mem_left (b : B) {y : B} : y ∈ J → b * y ∈ J
   /-- A separating ideal is a right ideal. -/
   mul_mem_right (b : B) {y : B} : y ∈ J → y * b ∈ J
-  /-- The left nest `closure (b 0 ⋯ b (n - 1) J)` is eventually constant. -/
+  /-- The left nest $`\operatorname{closure}(b(0) \cdots b(n - 1, J))` is eventually constant. -/
   eventuallyConst_left (b : ℕ → B) : EventuallyConst (fun n ↦
     (J.map ((List.range n).map fun i ↦ LinearMap.mulLeft R (b i)).prod).topologicalClosure) atTop
-  /-- The right nest `closure (J b (n - 1) ⋯ b 0)` is eventually constant. -/
+  /-- The right nest $`\operatorname{closure}(J(b, n - 1) \cdots b(0))` is eventually constant. -/
   eventuallyConst_right (b : ℕ → B) : EventuallyConst (fun n ↦
     (J.map ((List.range n).map fun i ↦ LinearMap.mulRight R (b i)).prod).topologicalClosure) atTop
 
@@ -122,12 +128,12 @@ variable {𝕜 E B : Type*} [NontriviallyNormedField 𝕜]
   [NonUnitalNormedRing B] [NormedSpace 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B]
   [CompleteSpace B]
 
-/-- **Separating spaces of intertwining maps are separating ideals.** Let `T : E → B` be a linear
-map, not assumed continuous, from a Banach space into a Banach algebra, and let `L b` and `R b`
-be continuous linear operators on `E` such that `x ↦ T (L b x) - b * T x` and
-`x ↦ T (R b x) - T x * b` are continuous for each `b`. Then the separating space of `T` is a
-separating ideal of `B`. This applies to a Banach `B`-bimodule `E` with actions `L` and `R`; the
-bimodule laws themselves are not needed. -/
+/-- *Separating spaces of intertwining maps are separating ideals.* Let $`T : E \to B` be a linear
+map, not assumed continuous, from a Banach space into a Banach algebra, and let $`L(b)` and $`R(b)`
+be continuous linear operators on {lean}`E` such that $`x \mapsto T(L(b)(x)) - b \cdot T(x)` and
+$`x \mapsto T(R(b)(x)) - T(x) \cdot b` are continuous for each $`b`. Then the separating space of
+{lean}`T` is a separating ideal of {lean}`B`. This applies to a Banach {lean}`B`-bimodule {lean}`E`
+with actions {lean}`L` and {lean}`R`; the bimodule laws themselves are not needed. -/
 theorem isSeparatingIdeal_separatingSpace (T : E →ₗ[𝕜] B) (L R : B → E →L[𝕜] E)
     (hL : ∀ b, Continuous fun x ↦ T (L b x) - b * T x)
     (hR : ∀ b, Continuous fun x ↦ T (R b x) - T x * b) :
@@ -173,9 +179,9 @@ variable {𝕜 A B : Type*} [NontriviallyNormedField 𝕜]
   [NonUnitalNormedRing B] [NormedSpace 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B]
   [CompleteSpace B]
 
-/-- **The separating space of a surjective homomorphism is a separating ideal.** For a surjective
-homomorphism `θ : A → B` of Banach algebras, not assumed continuous, the separating space of
-`θ` is a separating ideal of `B`. -/
+/-- *The separating space of a surjective homomorphism is a separating ideal.* For a surjective
+homomorphism $`\theta : A \to B` of Banach algebras, not assumed continuous, the separating space of
+{lean}`θ` is a separating ideal of {lean}`B`. -/
 theorem isSeparatingIdeal_separatingSpace (θ : A →ₙₐ[𝕜] B) (hθ : Function.Surjective θ) :
     (θ : A →ₗ[𝕜] B).separatingSpace.IsSeparatingIdeal := by
   -- Multiplying by `b = θ a` in `B` is intertwined by `θ` with multiplying by `a` in `A`.

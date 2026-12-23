@@ -9,37 +9,40 @@ public import TauCeti.Analysis.Normed.Algebra.SeparatingIdeal.Basic
 public import TauCeti.Analysis.Normed.Module.Simple
 public import TauCeti.Analysis.Normed.Module.Simple.Existence
 public import TauCeti.RingTheory.Ideal.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating ideals and primitive ideals
 
-A separating ideal `J` of a unital complex Banach algebra `B` can act nontrivially only on
-finite-dimensional simple modules. Equivalently, if `J` is not contained in a primitive ideal
-`P` of `B`, then the primitive quotient `B ⧸ P` is finite-dimensional. This is the reduction to
+A separating ideal $`J` of a unital complex Banach algebra $`B` can act nontrivially only on
+finite-dimensional simple modules. Equivalently, if $`J` is not contained in a primitive ideal
+$`P` of $`B`, then the primitive quotient $`B / P` is finite-dimensional. This is the reduction to
 primitive quotients in the structure theory of separating ideals, which in turn yields the
 automatic continuity of surjective homomorphisms onto, and derivations on, semisimple Banach
 algebras.
 
-The proof runs the right nest of `J` along a sequence `b` chosen so that the kernels on an
-infinite-dimensional simple Banach module `E` of the products `b (n - 1) ⋯ b 0` strictly
-increase. The closure of `J b (n - 1) ⋯ b 0` annihilates exactly that kernel, so the nest never
-stabilizes. The sequence is built from Rickart's complex Jacobson density when no element of
-`B` acts on `E` with nonzero finite rank; otherwise it uses elements `1 - f` with `f` of finite
+The proof runs the right nest of $`J` along a sequence $`b` chosen so that the kernels on an
+infinite-dimensional simple Banach module $`E` of the products $`b (n - 1) \cdots b 0` strictly
+increase. The closure of $`J b (n - 1) \cdots b 0` annihilates exactly that kernel, so the nest
+never stabilizes. The sequence is built from Rickart's complex Jacobson density when no element of
+$`B` acts on $`E` with nonzero finite rank; otherwise it uses elements $`1 - f` with $`f` of finite
 rank. Algebraic simple modules are reduced to simple Banach modules by
-`IsSimpleModule.exists_complete_norm`.
+{name}`IsSimpleModule.exists_complete_norm`.
 
 ## Main results
 
-* `Submodule.IsSeparatingIdeal.finiteDimensional_of_isSimpleModule`: a simple `B`-module on
-  which some element of a separating ideal acts nontrivially is finite-dimensional.
-* `Submodule.IsSeparatingIdeal.finiteDimensional_quotient_of_isPrimitive`: if a separating
-  ideal is not contained in a primitive ideal `P`, then `B ⧸ P` is finite-dimensional.
+* {forward}`Submodule.IsSeparatingIdeal.finiteDimensional_of_isSimpleModule`: a simple $`B`-module
+  on which some element of a separating ideal acts nontrivially is finite-dimensional.
+* {forward}`Submodule.IsSeparatingIdeal.finiteDimensional_quotient_of_isPrimitive`: if a separating
+  ideal is not contained in a primitive ideal $`P`, then $`B / P` is finite-dimensional.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §5.2: separating ideals and their
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §5.2: separating ideals and their
   primitive quotients.
-* A. M. Sinclair, *Automatic Continuity of Linear Operators*, London Math. Soc. Lecture Note
+* A. M. Sinclair, _Automatic Continuity of Linear Operators_, London Math. Soc. Lecture Note
   Series 21.
 -/
 
@@ -55,7 +58,7 @@ variable {B E : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   [Module B E] [IsScalarTower ℂ B E] [ContinuousSMul B E] [IsSimpleModule B E]
 
-/-- The Banach-module form of `finiteDimensional_of_isSimpleModule`. -/
+/-- The Banach-module form of {forward}`finiteDimensional_of_isSimpleModule`. -/
 private theorem finiteDimensional_of_isSimpleModule_of_completeSpace {J : Submodule ℂ B}
     (hJ : J.IsSeparatingIdeal) {j : B} (hj : j ∈ J) {ξ : E} (hjξ : j • ξ ≠ 0) :
     FiniteDimensional ℂ E := by
@@ -104,10 +107,10 @@ end Banach
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
 
-/-- **Separating ideals act only on finite-dimensional simple modules.** Let `J` be a
-separating ideal of a unital complex Banach algebra `B` and `M` a simple left `B`-module, with
-no topology assumed. If some element of `J` acts nontrivially on `M`, then `M` is
-finite-dimensional over `ℂ`. -/
+/-- *Separating ideals act only on finite-dimensional simple modules.* Let {lean}`J` be a separating
+ideal of a unital complex Banach algebra {lean}`B` and {lean}`M` a simple left {lean}`B`-module,
+with no topology assumed. If some element of {lean}`J` acts nontrivially on {lean}`M`, then
+{lean}`M` is finite-dimensional over $`\mathbb{C}`. -/
 theorem finiteDimensional_of_isSimpleModule {M : Type*} [AddCommGroup M] [Module B M]
     [Module ℂ M] [IsScalarTower ℂ B M] [IsSimpleModule B M] {J : Submodule ℂ B}
     (hJ : J.IsSeparatingIdeal) {j : B} (hj : j ∈ J) {m : M} (hjm : j • m ≠ 0) :
@@ -118,9 +121,9 @@ theorem finiteDimensional_of_isSimpleModule {M : Type*} [AddCommGroup M] [Module
   let : NormedSpace ℂ M := ⟨fun c x ↦ (norm_smul c x).le⟩
   exact finiteDimensional_of_isSimpleModule_of_completeSpace hJ hj hjm
 
-/-- **Separating ideals have finite-dimensional primitive quotients.** If a separating ideal
-`J` of a unital complex Banach algebra `B` is not contained in a primitive ideal `P`, then
-`B ⧸ P` is finite-dimensional over `ℂ`. -/
+/-- *Separating ideals have finite-dimensional primitive quotients.* If a separating ideal {lean}`J`
+of a unital complex Banach algebra {lean}`B` is not contained in a primitive ideal {lean}`P`, then
+$`B / P` is finite-dimensional over $`\mathbb{C}`. -/
 theorem finiteDimensional_quotient_of_isPrimitive {J : Submodule ℂ B}
     (hJ : J.IsSeparatingIdeal) {P : Ideal B} (hP : P.IsPrimitive)
     (hJP : ¬ J ≤ P.restrictScalars ℂ) : FiniteDimensional ℂ (B ⧸ P) := by

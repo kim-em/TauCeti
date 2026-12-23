@@ -11,38 +11,41 @@ public import TauCeti.RingTheory.Jacobson.NonUnital
 import TauCeti.Algebra.Algebra.Unitization
 import TauCeti.Analysis.Normed.Algebra.Jacobson
 import TauCeti.RingTheory.Idempotents.Algebraic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic continuity of surjective homomorphisms onto semisimple Banach algebras
 
-Johnson's theorem: a surjective homomorphism `θ : A → B` of complex Banach algebras, not assumed
-continuous, is continuous whenever `B` is unital and semisimple, meaning that its Jacobson radical
-is zero. The algebra `A` need not be unital.
+Johnson's theorem: a surjective homomorphism $`\theta : A \to B` of complex Banach algebras, not
+assumed continuous, is continuous whenever $`B` is unital and semisimple, meaning that its Jacobson
+radical is zero. The algebra $`A` need not be unital.
 
-The separating space of `θ` is a separating ideal of `B`, hence finite-dimensional because `B` is
-semisimple. A nonzero finite-dimensional ideal of a semisimple algebra contains a nonzero
-idempotent, and the separating space of `θ` contains no nonzero idempotent from the range of
-`θ`. Since `θ` is surjective, the separating space is zero, and `θ` is continuous.
+The separating space of $`\theta` is a separating ideal of $`B`, hence finite-dimensional because
+$`B` is semisimple. A nonzero finite-dimensional ideal of a semisimple algebra contains a nonzero
+idempotent, and the separating space of $`\theta` contains no nonzero idempotent from the range of
+$`\theta`. Since $`\theta` is surjective, the separating space is zero, and $`\theta` is continuous.
 
-For a nonunital `B` with zero Jacobson radical, `θ` extends to a surjective homomorphism of the
-ℓ¹ unitizations, whose target is again semisimple, and continuity of the extension restricts to
-`θ`. Surjectivity cannot be dropped when `B` is noncommutative.
+For a nonunital $`B` with zero Jacobson radical, $`\theta` extends to a surjective homomorphism of
+the ℓ¹ unitizations, whose target is again semisimple, and continuity of the extension restricts to
+$`\theta`. Surjectivity cannot be dropped when $`B` is noncommutative.
 
 ## Main results
 
-* `NonUnitalAlgHom.continuous_of_surjective_of_jacobson_eq_bot`: Johnson's theorem.
-* `NonUnitalAlgHom.continuous_of_surjective_of_nonUnitalJacobson_eq_bot`: Johnson's theorem for
-  a nonunital semisimple target.
-* `NonUnitalAlgHom.isHomeomorph_of_bijective_of_nonUnitalJacobson_eq_bot`: a bijective
+* {forward}`NonUnitalAlgHom.continuous_of_surjective_of_jacobson_eq_bot`: Johnson's theorem.
+* {forward}`NonUnitalAlgHom.continuous_of_surjective_of_nonUnitalJacobson_eq_bot`: Johnson's theorem
+  for a nonunital semisimple target.
+* {forward}`NonUnitalAlgHom.isHomeomorph_of_bijective_of_nonUnitalJacobson_eq_bot`: a bijective
   homomorphism onto a semisimple, possibly nonunital, Banach algebra is a homeomorphism.
-* `AlgEquiv.isHomeomorph_of_jacobson_eq_bot`: an algebra isomorphism from a complex Banach
+* {forward}`AlgEquiv.isHomeomorph_of_jacobson_eq_bot`: an algebra isomorphism from a complex Banach
   algebra onto a semisimple unital complex Banach algebra is a homeomorphism.
 
 ## References
 
-* B. E. Johnson, *The uniqueness of the (complete) norm topology*, Bull. Amer. Math. Soc. 73
+* B. E. Johnson, _The uniqueness of the (complete) norm topology_, Bull. Amer. Math. Soc. 73
   (1967), 537–539.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §5.2, in particular the structure of
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §5.2, in particular the structure of
   separating ideals in semisimple Banach algebras and Johnson's uniqueness-of-norm theorem.
 -/
 
@@ -54,8 +57,8 @@ variable {A B : Type*}
   [NonUnitalNormedRing A] [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
   [CompleteSpace A] [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
 
-/-- **Johnson's theorem.** A surjective homomorphism `θ : A → B` of complex Banach algebras, not
-assumed continuous, is continuous when `B` is unital with zero Jacobson radical. -/
+/-- *Johnson's theorem.* A surjective homomorphism $`\theta : A \to B` of complex Banach algebras,
+not assumed continuous, is continuous when {lean}`B` is unital with zero Jacobson radical. -/
 theorem continuous_of_surjective_of_jacobson_eq_bot (θ : A →ₙₐ[ℂ] B)
     (hθ : Function.Surjective θ) (hB : Ring.jacobson B = ⊥) : Continuous θ := by
   let S := (θ : A →ₗ[ℂ] B).separatingSpace
@@ -69,9 +72,9 @@ theorem continuous_of_surjective_of_jacobson_eq_bot (θ : A →ₙₐ[ℂ] B)
     exact he0 (θ.eq_zero_of_isIdempotentElem_of_mem_separatingSpace he (hθ e) heS)
   exact ((θ : A →ₗ[ℂ] B).continuous_iff_separatingSpace_eq_bot.2 hS0 :)
 
-/-- **Johnson's theorem, nonunital form.** A surjective homomorphism `θ : A → B` of complex Banach
-algebras, not assumed continuous, is continuous when `B` has zero Jacobson radical. Neither
-algebra need be unital. -/
+/-- *Johnson's theorem, nonunital form.* A surjective homomorphism $`\theta : A \to B` of complex
+Banach algebras, not assumed continuous, is continuous when {lean}`B` has zero Jacobson radical.
+Neither algebra need be unital. -/
 theorem continuous_of_surjective_of_nonUnitalJacobson_eq_bot {B : Type*}
     [NonUnitalNormedRing B] [NormedSpace ℂ B] [IsScalarTower ℂ B B] [SMulCommClass ℂ B B]
     [CompleteSpace B] (θ : A →ₙₐ[ℂ] B) (hθ : Function.Surjective θ)
@@ -92,9 +95,9 @@ theorem continuous_of_surjective_of_nonUnitalJacobson_eq_bot {B : Type*}
   refine (WithLp.unitization_isometry_inr (𝕜 := ℂ) (A := B)).comp_continuous_iff.1 ?_
   exact (hc.comp (WithLp.unitization_isometry_inr (𝕜 := ℂ) (A := A)).continuous).congr hΘ
 
-/-- A bijective homomorphism `θ : A → B` of complex Banach algebras, not assumed continuous, is a
-homeomorphism when `B` has zero Jacobson radical. Neither algebra need be unital. The inverse is
-continuous by the open mapping theorem. -/
+/-- A bijective homomorphism $`\theta : A \to B` of complex Banach algebras, not assumed continuous,
+is a homeomorphism when {lean}`B` has zero Jacobson radical. Neither algebra need be unital. The
+inverse is continuous by the open mapping theorem. -/
 theorem isHomeomorph_of_bijective_of_nonUnitalJacobson_eq_bot {B : Type*}
     [NonUnitalNormedRing B] [NormedSpace ℂ B] [IsScalarTower ℂ B B] [SMulCommClass ℂ B B]
     [CompleteSpace B] (θ : A →ₙₐ[ℂ] B) (hθ : Function.Bijective θ)

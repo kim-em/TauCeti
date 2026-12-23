@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Group.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise sums with closed balls in seminormed groups
 
-A point lies outside `s + closedBall 0 r` whenever the closed ball of radius `r` around it misses
-`s`. This locates the support of a convolution with a kernel supported in `closedBall 0 r`.
+A point lies outside $`s + \operatorname{closedBall}(0, r)` whenever the closed ball of radius $`r`
+around it misses $`s`. This locates the support of a convolution with a kernel supported in
+$`\operatorname{closedBall}(0, r)`.
 
-Adding a closed ball of radius `R₁` about `0` to an annulus `closedBall 0 R₂ \ ball 0 r` gives a
-subset of the annulus `closedBall 0 (R₁ + R₂) \ ball 0 (r - R₁)`: the outer radius grows and the
-inner radius shrinks by `R₁`. This locates the frequencies of a product of a function with
+Adding a closed ball of radius $`R_1` about $`0` to an annulus
+{forward_lean (ns := Metric)}`closedBall 0 R₂ \ ball 0 r` gives a subset of the annulus
+{forward_lean (ns := Metric)}`closedBall 0 (R₁ + R₂) \ ball 0 (r - R₁)`: the outer radius grows and
+the inner radius shrinks by $`R_1`. This locates the frequencies of a product of a function with
 frequencies in a ball and a function with frequencies in an annulus.
 
 ## Main declarations
 
-* `TauCeti.notMem_add_closedBall_zero_of_disjoint`: a point whose closed `r`-ball misses `s` is
-  not in `s + closedBall 0 r`.
-* `TauCeti.closedBall_zero_add_diff_ball_subset`: the sum of a closed ball about `0` and an
-  annulus lies in an annulus.
+* {forward}`TauCeti.notMem_add_closedBall_zero_of_disjoint`: a point whose closed $`r`-ball misses
+  $`s` is not in $`s + \operatorname{closedBall}(0, r)`.
+* {forward}`TauCeti.closedBall_zero_add_diff_ball_subset`: the sum of a closed ball about $`0` and
+  an annulus lies in an annulus.
 -/
 
 public section
@@ -33,7 +38,8 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- A point whose closed ball of radius `r` misses `s` is not in `s + closedBall 0 r`. -/
+/-- A point whose closed ball of radius {lean}`r` misses {lean}`s` is not in
+{lean}`s + closedBall 0 r`. -/
 theorem notMem_add_closedBall_zero_of_disjoint {E : Type*} [SeminormedAddCommGroup E]
     {s : Set E} {y : E} {r : ℝ} (hy : Disjoint (closedBall y r) s) :
     y ∉ s + closedBall (0 : E) r := by
@@ -42,8 +48,9 @@ theorem notMem_add_closedBall_zero_of_disjoint {E : Type*} [SeminormedAddCommGro
   rw [mem_closedBall, dist_eq_norm]
   simpa [norm_neg] using ha
 
-/-- The sum of the closed ball of radius `R₁` about `0` and the annulus
-`closedBall 0 R₂ \ ball 0 r` lies in the annulus `closedBall 0 (R₁ + R₂) \ ball 0 (r - R₁)`. -/
+/-- The sum of the closed ball of radius {lean}`R₁` about $`0` and the annulus
+{lean}`closedBall 0 R₂ \ ball 0 r` lies in the annulus
+{lean}`closedBall 0 (R₁ + R₂) \ ball 0 (r - R₁)`. -/
 theorem closedBall_zero_add_diff_ball_subset {E : Type*} [SeminormedAddCommGroup E]
     (R₁ R₂ r : ℝ) :
     closedBall (0 : E) R₁ + (closedBall 0 R₂ \ ball 0 r) ⊆

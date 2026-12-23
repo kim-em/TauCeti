@@ -9,33 +9,36 @@ public import TauCeti.Analysis.Normed.Algebra.Character.Basic
 public import TauCeti.Analysis.Normed.Algebra.Derivation.Exponential
 import Mathlib.Analysis.Complex.Liouville
 import TauCeti.Analysis.Normed.Algebra.SeparatingIdeal.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Singer–Wermer theorem for bounded derivations
 
-**The Singer–Wermer theorem**: a bounded derivation `D` of a commutative complex Banach algebra
-`B` maps `B` into its Jacobson radical. The algebra need not be unital. In particular a
+*The Singer–Wermer theorem*: a bounded derivation $`D` of a commutative complex Banach algebra
+$`B` maps $`B` into its Jacobson radical. The algebra need not be unital. In particular a
 commutative semisimple complex Banach algebra has no nonzero bounded derivations.
 
 ## Main results
 
-* `ContinuousLinearMap.map_apply_eq_zero_of_derivation`: every character of a complex Banach
-  algebra, not necessarily commutative or unital, kills the range of a bounded derivation.
-* `ContinuousLinearMap.apply_mem_nonUnitalJacobson_of_derivation`: the Singer–Wermer theorem for
-  a commutative complex Banach algebra, possibly without unit.
-* `ContinuousLinearMap.apply_mem_jacobson_of_derivation`: the unital form.
-* `ContinuousLinearMap.eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot`: a bounded derivation
-  of a commutative semisimple complex Banach algebra, possibly without unit, is zero.
-* `LinearMap.eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot`: combined with the
+* {forward}`ContinuousLinearMap.map_apply_eq_zero_of_derivation`: every character of a complex
+  Banach algebra, not necessarily commutative or unital, kills the range of a bounded derivation.
+* {forward}`ContinuousLinearMap.apply_mem_nonUnitalJacobson_of_derivation`: the Singer–Wermer
+  theorem for a commutative complex Banach algebra, possibly without unit.
+* {forward}`ContinuousLinearMap.apply_mem_jacobson_of_derivation`: the unital form.
+* {forward}`ContinuousLinearMap.eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot`: a bounded
+  derivation of a commutative semisimple complex Banach algebra, possibly without unit, is zero.
+* {forward}`LinearMap.eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot`: combined with the
   Johnson–Sinclair automatic continuity theorem, every derivation of a commutative semisimple
   complex Banach algebra, possibly without unit, is zero, with no continuity assumption.
-* `LinearMap.eq_zero_of_derivation_of_jacobson_eq_bot`: the unital form.
+* {forward}`LinearMap.eq_zero_of_derivation_of_jacobson_eq_bot`: the unital form.
 
 ## References
 
-* I. M. Singer and J. Wermer, *Derivations on commutative normed algebras*, Math. Ann. 129
+* I. M. Singer and J. Wermer, _Derivations on commutative normed algebras_, Math. Ann. 129
   (1955), 260–264.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.7, the Singer–Wermer theorem.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.7, the Singer–Wermer theorem.
 -/
 
 public section
@@ -49,9 +52,10 @@ section Character
 variable {A F : Type*} [NonUnitalNormedRing A] [NormedSpace ℂ A] [IsScalarTower ℂ A A]
   [SMulCommClass ℂ A A] [CompleteSpace A] [FunLike F A ℂ] [NonUnitalAlgHomClass F ℂ A ℂ]
 
-/-- **Characters kill the range of a bounded derivation.** If `D` is a bounded linear map on a
-complex Banach algebra satisfying the Leibniz rule `D (x * y) = x * D y + D x * y`, then
-`φ (D a) = 0` for every character `φ`, unital or not. The algebra need not be commutative. -/
+/-- *Characters kill the range of a bounded derivation.* If {lean}`D` is a bounded linear map on a
+complex Banach algebra satisfying the Leibniz rule $`D(x \cdot y) = x \cdot D(y) + D(x) \cdot y`,
+then {lean}`φ (D a) = 0` for every character {lean}`φ`, unital or not. The algebra need not be
+commutative. -/
 theorem map_apply_eq_zero_of_derivation (D : A →L[ℂ] A)
     (hD : ∀ x y, D (x * y) = x * D y + D x * y) (φ : F) (a : A) : φ (D a) = 0 := by
   -- For each `z`, `φ ∘ exp (z • D)` is again a character, hence contractive, so
@@ -89,7 +93,7 @@ end Character
 variable {B : Type*} [NonUnitalNormedCommRing B] [NormedSpace ℂ B] [IsScalarTower ℂ B B]
   [SMulCommClass ℂ B B] [CompleteSpace B]
 
-/-- **The Singer–Wermer theorem.** A bounded derivation `D` of a commutative complex Banach
+/-- *The Singer–Wermer theorem.* A bounded derivation {lean}`D` of a commutative complex Banach
 algebra, possibly without unit, takes values in the Jacobson radical. -/
 theorem apply_mem_nonUnitalJacobson_of_derivation (D : B →L[ℂ] B)
     (hD : ∀ x y, D (x * y) = x * D y + D x * y) (a : B) :
@@ -99,7 +103,7 @@ theorem apply_mem_nonUnitalJacobson_of_derivation (D : B →L[ℂ] B)
   TauCeti.mem_nonUnitalJacobson_iff_forall_nonUnitalAlgHom_apply_eq_zero.2 fun φ ↦
     D.map_apply_eq_zero_of_derivation hD φ a
 
-/-- **Commutative semisimple Banach algebras have no nonzero bounded derivations.** A bounded
+/-- *Commutative semisimple Banach algebras have no nonzero bounded derivations.* A bounded
 derivation of a commutative complex Banach algebra, possibly without unit, with zero Jacobson
 radical is zero. -/
 theorem eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot (D : B →L[ℂ] B)
@@ -110,7 +114,7 @@ theorem eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot (D : B →L[ℂ] B)
 
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- **The Singer–Wermer theorem**, unital form: a bounded derivation of a commutative unital
+/-- *The Singer–Wermer theorem*, unital form: a bounded derivation of a commutative unital
 complex Banach algebra takes values in the Jacobson radical. -/
 theorem apply_mem_jacobson_of_derivation (D : A →L[ℂ] A)
     (hD : ∀ x y, D (x * y) = x * D y + D x * y) (a : A) : D a ∈ Ring.jacobson A := by
@@ -120,8 +124,8 @@ end ContinuousLinearMap
 
 namespace LinearMap
 
-/-- **Commutative semisimple Banach algebras have no nonzero derivations**, nonunital form. A
-linear map `D : B → B` on a commutative complex Banach algebra, possibly without unit, with zero
+/-- *Commutative semisimple Banach algebras have no nonzero derivations*, nonunital form. A
+linear map $`D : B \to B` on a commutative complex Banach algebra, possibly without unit, with zero
 Jacobson radical that satisfies the Leibniz rule is zero. No continuity is assumed. -/
 theorem eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot {B : Type*} [NonUnitalNormedCommRing B]
     [NormedSpace ℂ B] [IsScalarTower ℂ B B] [SMulCommClass ℂ B B] [CompleteSpace B]
@@ -134,8 +138,8 @@ theorem eq_zero_of_derivation_of_nonUnitalJacobson_eq_bot {B : Type*} [NonUnital
 
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- **Commutative semisimple Banach algebras have no nonzero derivations.** A linear map
-`D : A → A` on a commutative unital complex Banach algebra with zero Jacobson radical that
+/-- *Commutative semisimple Banach algebras have no nonzero derivations.* A linear map
+$`D : A \to A` on a commutative unital complex Banach algebra with zero Jacobson radical that
 satisfies the Leibniz rule is zero. No continuity is assumed. -/
 theorem eq_zero_of_derivation_of_jacobson_eq_bot (D : A →ₗ[ℂ] A)
     (hD : ∀ x y, D (x * y) = x * D y + D x * y) (hA : Ring.jacobson A = ⊥) : D = 0 := by

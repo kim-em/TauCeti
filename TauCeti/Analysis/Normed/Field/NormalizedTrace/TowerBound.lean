@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Normed.Field.NormalizedTrace.Bound
 
+set_option doc.verso true
+
 /-!
 # Normalized trace bounds along cofinal towers
 
@@ -23,10 +25,10 @@ trace, with a geometric-series specialization.
 
 ## References
 
-* J. Tate, *p-divisible groups* (1967), §3.1.
-* O. Brinon and B. Conrad, *CMI Summer School Notes on p-adic Hodge Theory*,
+* J. Tate, _p-divisible groups_ (1967), §3.1.
+* O. Brinon and B. Conrad, _CMI Summer School Notes on p-adic Hodge Theory_,
   Lemmas 14.1.3–14.1.4, pp. 237–238.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois Representations*, Proposition 1.104.
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois Representations_, Proposition 1.104.
 -/
 
 open scoped BigOperators
@@ -94,8 +96,8 @@ theorem norm_normalizedTrace_le_of_bounded_step_products (E : ℕ → Intermedia
   exact (norm_normalizedTrace_le_prod_of_step K L E h0 C hstep n x hn).trans
     (mul_le_mul_of_nonneg_right (hB n) (norm_nonneg x))
 
-/-- If the partial sums of the losses in the one-step bounds `q ^ (-δ n)` are bounded above
-by `B`, then the normalized trace on the whole extension is bounded by `q ^ (-B)`. -/
+/-- If the partial sums of the losses in the one-step bounds $`q^{-\delta n}` are bounded above
+by {lean}`B`, then the normalized trace on the whole extension is bounded by $`q^{-B}`. -/
 theorem norm_normalizedTrace_le_of_bounded_step_loss_sums (E : ℕ → IntermediateField K L)
     (h0 : E 0 = ⊥) (hcover : ∀ x : L, ∃ n, x ∈ E n)
     {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) (δ : ℕ → ℝ) (B : ℝ)

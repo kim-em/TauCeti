@@ -6,30 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Multiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic double centralizer lemmas
 
-Dependency-light API for Mathlib's multiplier algebra `𝓜(𝕜, A)` of a normed algebra `A`,
-requiring only `Mathlib.Analysis.CStarAlgebra.Multiplier` (without Banach closed-graph theory or
-approximate units):
+Dependency-light API for Mathlib's multiplier algebra $`\mathcal{M}(\mathbb{k}, A)` of a normed
+algebra $`A`, requiring only {module}`Mathlib.Analysis.CStarAlgebra.Multiplier` (without Banach
+closed-graph theory or approximate units):
 
-* `DoubleCentralizer.ext_fst_snd`, `DoubleCentralizer.continuous_toProd`: extensionality and
-  norm continuity of the projection to `(A →L[𝕜] A) × (A →L[𝕜] A)`.
-* `DoubleCentralizer.coe_zero`, `coe_add`, `coe_mul`, `coe_neg`, `coe_sub`, `coe_smul`,
-  `coe_star`, `coe_one`: algebraic compatibility of the canonical inclusion `A → 𝓜(𝕜, A)`.
-* `DoubleCentralizer.ofUnitalAlgEquiv`, `DoubleCentralizer.coeStarAlgEquiv`: for unital normed
-  (`⋆`-)algebras, `A ≃ 𝓜(𝕜, A)`.
-* `DoubleCentralizer.fst_mul`, `DoubleCentralizer.snd_mul`, `DoubleCentralizer.coe_injective`,
-  `DoubleCentralizer.ext_fst`: module laws, injectivity, and left-centralizer extensionality under
-  `FaithfulSMul`.
-* `DoubleCentralizer.norm_fst_le`, `DoubleCentralizer.norm_snd_le`,
-  `DoubleCentralizer.norm_coe_le`, `DoubleCentralizer.continuous_fst_of_opNorm_le`,
-  `DoubleCentralizer.continuous_snd_of_opNorm_le`: basic operator-norm bounds and joint continuity.
-* `DoubleCentralizer.eq_zero_of_forall_mul_coe_eq_zero`,
-  `DoubleCentralizer.eq_zero_of_forall_coe_mul_eq_zero`,
-  `DoubleCentralizer.forall_commute_iff_fst_eq_snd`, `DoubleCentralizer.mem_center_iff`:
-  essentiality and centrality criteria under `FaithfulSMul`.
+* {forward}`DoubleCentralizer.ext_fst_snd`, {forward}`DoubleCentralizer.continuous_toProd`:
+  extensionality and norm continuity of the projection to
+  $`(A \to_{L[\mathbb{k}]} A) \times (A \to_{L[\mathbb{k}]} A)`.
+* {forward}`DoubleCentralizer.coe_zero`, {forward (full := DoubleCentralizer.coe_add)}`coe_add`,
+  {forward (full := DoubleCentralizer.coe_mul)}`coe_mul`,
+  {forward (full := DoubleCentralizer.coe_neg)}`coe_neg`,
+  {forward (full := DoubleCentralizer.coe_sub)}`coe_sub`,
+  {forward (full := DoubleCentralizer.coe_smul)}`coe_smul`,
+  {forward (full := DoubleCentralizer.coe_star)}`coe_star`,
+  {forward (full := DoubleCentralizer.coe_one)}`coe_one`: algebraic compatibility of the canonical
+  inclusion $`A \to \mathcal{M}(\mathbb{k}, A)`.
+* {forward}`DoubleCentralizer.ofUnitalAlgEquiv`, {forward}`DoubleCentralizer.coeStarAlgEquiv`: for
+  unital normed ($`\star`-)algebras, $`A \simeq \mathcal{M}(\mathbb{k}, A)`.
+* {forward}`DoubleCentralizer.fst_mul`, {forward}`DoubleCentralizer.snd_mul`,
+  {forward}`DoubleCentralizer.coe_injective`, {forward}`DoubleCentralizer.ext_fst`: module laws,
+  injectivity, and left-centralizer extensionality under {name}`FaithfulSMul`.
+* {forward}`DoubleCentralizer.norm_fst_le`, {forward}`DoubleCentralizer.norm_snd_le`,
+  {forward}`DoubleCentralizer.norm_coe_le`,
+  {forward}`DoubleCentralizer.continuous_fst_of_opNorm_le`,
+  {forward}`DoubleCentralizer.continuous_snd_of_opNorm_le`: basic operator-norm bounds and joint
+  continuity.
+* {forward}`DoubleCentralizer.eq_zero_of_forall_mul_coe_eq_zero`,
+  {forward}`DoubleCentralizer.eq_zero_of_forall_coe_mul_eq_zero`,
+  {forward}`DoubleCentralizer.forall_commute_iff_fst_eq_snd`,
+  {forward}`DoubleCentralizer.mem_center_iff`: essentiality and centrality criteria under
+  {name}`FaithfulSMul`.
 -/
 
 public section
@@ -66,7 +79,7 @@ theorem norm_snd_le (m : 𝓜(𝕜, A)) : ‖m.snd‖ ≤ ‖m‖ :=
 theorem norm_fst_le (m : 𝓜(𝕜, A)) : ‖m.fst‖ ≤ ‖m‖ :=
   (norm_def m).symm ▸ _root_.norm_fst_le (toProdHom m)
 
-/-- The canonical map of `A` into its multiplier algebra is contractive. -/
+/-- The canonical map of {lean}`A` into its multiplier algebra is contractive. -/
 theorem norm_coe_le (a : A) : ‖(a : 𝓜(𝕜, A))‖ ≤ ‖a‖ := by
   simp only [norm_def, toProdHom_apply, Prod.norm_def, coe_fst, coe_snd, max_le_iff]
   exact ⟨ContinuousLinearMap.opNorm_mul_apply_le 𝕜 A a,
@@ -74,7 +87,7 @@ theorem norm_coe_le (a : A) : ‖(a : 𝓜(𝕜, A))‖ ≤ ‖a‖ := by
       simpa [mul_comm ‖a‖] using norm_mul_le x a⟩
 
 /-- A pointwise continuous family of operator-norm-bounded left centralizers is jointly continuous
-on `X × A`. -/
+on $`X \times A`. -/
 theorem continuous_fst_of_opNorm_le {X : Type*} [TopologicalSpace X] {C : ℝ} {m : X → 𝓜(𝕜, A)}
     (hC : ∀ x, ‖(m x).fst‖ ≤ C) (hm : ∀ a, Continuous fun x => (m x).fst a) :
     Continuous fun p : X × A => (m p.1).fst p.2 :=
@@ -82,44 +95,44 @@ theorem continuous_fst_of_opNorm_le {X : Type*} [TopologicalSpace X] {C : ℝ} {
     (fun x => (m x).fst.lipschitzWith.weaken <| (hC x).trans (Real.le_coe_toNNReal C)) hm
 
 /-- A pointwise continuous family of operator-norm-bounded right centralizers is jointly continuous
-on `X × A`. -/
+on $`X \times A`. -/
 theorem continuous_snd_of_opNorm_le {X : Type*} [TopologicalSpace X] {C : ℝ} {m : X → 𝓜(𝕜, A)}
     (hC : ∀ x, ‖(m x).snd‖ ≤ C) (hm : ∀ a, Continuous fun x => (m x).snd a) :
     Continuous fun p : X × A => (m p.1).snd p.2 :=
   continuous_prod_of_continuous_lipschitzWith' _ C.toNNReal
     (fun x => (m x).snd.lipschitzWith.weaken <| (hC x).trans (Real.le_coe_toNNReal C)) hm
 
-/-- The inclusion of `A` into its multiplier algebra sends `0` to `0`. -/
+/-- The inclusion of {lean}`A` into its multiplier algebra sends $`0` to $`0`. -/
 @[simp, norm_cast]
 theorem coe_zero : ((0 : A) : 𝓜(𝕜, A)) = 0 :=
   ext_fst_snd (fun _ => by simp) (fun _ => by simp)
 
-/-- The inclusion of `A` into its multiplier algebra commutes with addition. -/
+/-- The inclusion of {lean}`A` into its multiplier algebra commutes with addition. -/
 @[simp, norm_cast]
 theorem coe_add (a b : A) : ((a + b : A) : 𝓜(𝕜, A)) = (a : 𝓜(𝕜, A)) + b :=
   ext_fst_snd (fun _ => by simp) (fun _ => by simp)
 
-/-- The inclusion of `A` into its multiplier algebra commutes with multiplication. -/
+/-- The inclusion of {lean}`A` into its multiplier algebra commutes with multiplication. -/
 @[simp, norm_cast]
 theorem coe_mul (a b : A) : ((a * b : A) : 𝓜(𝕜, A)) = (a : 𝓜(𝕜, A)) * b :=
   ext_fst_snd (fun _ => by simp [mul_assoc]) (fun _ => by simp [mul_assoc])
 
-/-- The inclusion of `A` into its multiplier algebra commutes with negation. -/
+/-- The inclusion of {lean}`A` into its multiplier algebra commutes with negation. -/
 @[simp, norm_cast]
 theorem coe_neg (a : A) : ((-a : A) : 𝓜(𝕜, A)) = -(a : 𝓜(𝕜, A)) :=
   ext_fst_snd (fun _ => by simp) (fun _ => by simp)
 
-/-- The inclusion of `A` into its multiplier algebra commutes with subtraction. -/
+/-- The inclusion of {lean}`A` into its multiplier algebra commutes with subtraction. -/
 @[simp, norm_cast]
 theorem coe_sub (a b : A) : ((a - b : A) : 𝓜(𝕜, A)) = (a : 𝓜(𝕜, A)) - b :=
   ext_fst_snd (fun _ => by simp) (fun _ => by simp)
 
-/-- The inclusion of `A` into its multiplier algebra commutes with scalar multiplication. -/
+/-- The inclusion of {lean}`A` into its multiplier algebra commutes with scalar multiplication. -/
 @[simp, norm_cast]
 theorem coe_smul (c : 𝕜) (a : A) : ((c • a : A) : 𝓜(𝕜, A)) = c • (a : 𝓜(𝕜, A)) :=
   ext_fst_snd (fun _ => by simp) (fun _ => by simp)
 
-/-- The inclusion of `A` into its multiplier algebra commutes with the star operation. -/
+/-- The inclusion of {lean}`A` into its multiplier algebra commutes with the star operation. -/
 @[simp, norm_cast]
 theorem coe_star [StarRing 𝕜] [StarRing A] [StarModule 𝕜 A] [NormedStarGroup A] (a : A) :
     ((star a : A) : 𝓜(𝕜, A)) = star (a : 𝓜(𝕜, A)) :=
@@ -131,7 +144,7 @@ section Unital
 
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- The inclusion of a unital algebra into its multiplier algebra sends `1` to `1`. -/
+/-- The inclusion of a unital algebra into its multiplier algebra sends $`1` to $`1`. -/
 @[simp, norm_cast]
 theorem coe_one : ((1 : A) : 𝓜(𝕜, A)) = 1 :=
   ext_fst_snd (fun _ => by simp) (fun _ => by simp)
@@ -145,14 +158,15 @@ theorem fst_apply_eq_fst_one_mul (m : 𝓜(𝕜, A)) (a : A) : m.fst a = m.fst 1
 theorem snd_apply_eq_mul_fst_one (m : 𝓜(𝕜, A)) (a : A) : m.snd a = a * m.fst 1 := by
   simpa using m.central a 1
 
-/-- Every multiplier of a unital normed algebra `A` is the image of `m.fst 1 : A`. -/
+/-- Every multiplier of a unital normed algebra {lean}`A` is the image of {lean}`m.fst 1 : A`. -/
 @[simp] theorem coe_fst_one (m : 𝓜(𝕜, A)) : ((m.fst 1 : A) : 𝓜(𝕜, A)) = m :=
   ext_fst_snd (fun a => (fst_apply_eq_fst_one_mul m a).symm)
     (fun a => (snd_apply_eq_mul_fst_one m a).symm)
 
 variable (𝕜 A) in
-/-- For a unital normed algebra `A`, the canonical inclusion `A → 𝓜(𝕜, A)` is an algebra
-isomorphism with inverse `m ↦ m.fst 1`. -/
+/-- For a unital normed algebra {lean}`A`, the canonical inclusion
+$`A \to \mathcal{M}(\mathbb{k}, A)` is an algebra isomorphism with inverse
+{lean}`fun (m : 𝓜(𝕜, A)) ↦ m.fst 1`. -/
 def ofUnitalAlgEquiv : A ≃ₐ[𝕜] 𝓜(𝕜, A) where
   toFun a := a
   invFun m := m.fst 1
@@ -185,12 +199,12 @@ theorem fst_mul (m : 𝓜(𝕜, A)) (a b : A) : m.fst (a * b) = m.fst a * b :=
   MulOpposite.op_injective <| FaithfulSMul.eq_of_smul_eq_smul fun y => by
     rw [op_smul_eq_mul, op_smul_eq_mul, ← mul_assoc, ← m.central, ← m.central, mul_assoc]
 
-/-- A multiplier times an element of `A` is the element obtained from the left centralizer. -/
+/-- A multiplier times an element of {lean}`A` is the element obtained from the left centralizer. -/
 @[simp]
 theorem mul_coe_eq_coe_fst (m : 𝓜(𝕜, A)) (a : A) : m * (a : 𝓜(𝕜, A)) = (m.fst a : 𝓜(𝕜, A)) :=
   ext_fst_snd (fun _ => by simp [fst_mul]) (fun _ => by simp [m.central])
 
-/-- The canonical map of `A` into its multiplier algebra is injective. -/
+/-- The canonical map of {lean}`A` into its multiplier algebra is injective. -/
 theorem coe_injective : Function.Injective (DoubleCentralizer.coe 𝕜 : A → 𝓜(𝕜, A)) :=
   fun a b h => MulOpposite.op_injective <| FaithfulSMul.eq_of_smul_eq_smul fun y => by
     rw [op_smul_eq_mul, op_smul_eq_mul]
@@ -209,7 +223,7 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedA
 
 variable (𝕜 A) in
 /-- A unital normed star algebra is star-isomorphic to its multiplier algebra through the
-canonical inclusion; the inverse evaluates the left centralizer at `1`. -/
+canonical inclusion; the inverse evaluates the left centralizer at $`1`. -/
 def coeStarAlgEquiv : A ≃⋆ₐ[𝕜] 𝓜(𝕜, A) where
   __ := (coeHom : A →⋆ₙₐ[𝕜] 𝓜(𝕜, A))
   invFun m := m.fst 1
@@ -224,14 +238,14 @@ theorem coeStarAlgEquiv_apply (a : A) : coeStarAlgEquiv 𝕜 A a = (a : 𝓜(�
 theorem coeStarAlgEquiv_symm_apply (m : 𝓜(𝕜, A)) : (coeStarAlgEquiv 𝕜 A).symm m = m.fst 1 :=
   (rfl)
 
-/-- The star isomorphism `coeStarAlgEquiv`, as a nonunital star homomorphism, is the canonical
-inclusion `coeHom`. -/
+/-- The star isomorphism {name}`coeStarAlgEquiv`, as a nonunital star homomorphism, is the canonical
+inclusion {name}`coeHom`. -/
 @[simp]
 theorem coeStarAlgEquiv_toNonUnitalStarAlgHom :
     (coeStarAlgEquiv 𝕜 A).toNonUnitalStarAlgHom = coeHom :=
   NonUnitalStarAlgHom.ext fun _ ↦ rfl
 
-/-- The inverse of `coeStarAlgEquiv` undoes the canonical inclusion `coeHom`. -/
+/-- The inverse of {name}`coeStarAlgEquiv` undoes the canonical inclusion {name}`coeHom`. -/
 @[simp]
 theorem coeStarAlgEquiv_symm_comp_coeHom :
     (coeStarAlgEquiv 𝕜 A).symm.toNonUnitalStarAlgHom.comp coeHom =
@@ -250,7 +264,8 @@ theorem snd_mul (m : 𝓜(𝕜, A)) (a b : A) : m.snd (a * b) = a * m.snd b :=
   FaithfulSMul.eq_of_smul_eq_smul fun y => by
     rw [smul_eq_mul, smul_eq_mul, m.central, mul_assoc, mul_assoc, m.central]
 
-/-- An element of `A` times a multiplier is the element obtained from the right centralizer. -/
+/-- An element of {lean}`A` times a multiplier is the element obtained from the right centralizer.
+-/
 @[simp]
 theorem coe_mul_eq_coe_snd (a : A) (m : 𝓜(𝕜, A)) : (a : 𝓜(𝕜, A)) * m = (m.snd a : 𝓜(𝕜, A)) :=
   ext_fst_snd (fun _ => by simp [m.central]) (fun _ => by simp [snd_mul])
@@ -267,13 +282,13 @@ section Essential
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A] [FaithfulSMul Aᵐᵒᵖ A] [FaithfulSMul A A]
 
-/-- A multiplier whose products with every element of `A` on the right vanish is zero. -/
+/-- A multiplier whose products with every element of {lean}`A` on the right vanish is zero. -/
 theorem eq_zero_of_forall_mul_coe_eq_zero {m : 𝓜(𝕜, A)} (h : ∀ a : A, m * (a : 𝓜(𝕜, A)) = 0) :
     m = 0 :=
   ext_fst fun a => coe_injective (𝕜 := 𝕜) <| by
     simp [← mul_coe_eq_coe_fst, h]
 
-/-- A multiplier whose products with every element of `A` on the left vanish is zero. -/
+/-- A multiplier whose products with every element of {lean}`A` on the left vanish is zero. -/
 theorem eq_zero_of_forall_coe_mul_eq_zero {m : 𝓜(𝕜, A)} (h : ∀ a : A, (a : 𝓜(𝕜, A)) * m = 0) :
     m = 0 := by
   have hsnd (a : A) : m.snd a = 0 := coe_injective (𝕜 := 𝕜) <| by
@@ -284,7 +299,7 @@ theorem eq_zero_of_forall_coe_mul_eq_zero {m : 𝓜(𝕜, A)} (h : ∀ a : A, (a
   simp [← m.central, hsnd]
 
 /-- With zero left and right annihilators, a multiplier commutes with every multiplier if and only
-if its left and right centralizers agree on `A`. -/
+if its left and right centralizers agree on {lean}`A`. -/
 theorem forall_commute_iff_fst_eq_snd {m : 𝓜(𝕜, A)} :
     (∀ n : 𝓜(𝕜, A), Commute m n) ↔ ∀ a : A, m.fst a = m.snd a := by
   refine ⟨fun h a => coe_injective (𝕜 := 𝕜) ?_, fun h n => ext_fst fun c =>
@@ -300,8 +315,8 @@ theorem forall_commute_iff_fst_eq_snd {m : 𝓜(𝕜, A)} :
       _ = d * n.fst (m.snd c) := n.central d (m.snd c)
       _ = d * n.fst (m.fst c) := by rw [h]
 
-/-- With zero left and right annihilators, a multiplier lies in the center of `𝓜(𝕜, A)` if and
-only if its left and right centralizers agree on `A`. -/
+/-- With zero left and right annihilators, a multiplier lies in the center of
+$`\mathcal{M}(\mathbb{k}, A)` if and only if its left and right centralizers agree on {lean}`A`. -/
 theorem mem_center_iff {m : 𝓜(𝕜, A)} :
     m ∈ Subring.center 𝓜(𝕜, A) ↔ ∀ a : A, m.fst a = m.snd a :=
   Subring.mem_center_iff.trans <|

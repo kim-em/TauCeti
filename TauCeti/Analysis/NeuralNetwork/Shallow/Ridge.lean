@@ -12,34 +12,40 @@ public import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ridge functions and the reduction to one variable
 
-A ridge function on a real inner product space `E` is a function `x ↦ h ⟪a, x⟫` with `a ∈ E` and
-`h : ℝ → ℝ` continuous. The linear span of the ridge functions is dense on compact sets of `E`
-(Pinkus, Theorem 3.2): already the exponentials `x ↦ exp ⟪a, x⟫` span a dense subspace, since
+A ridge function on a real inner product space $`E` is a function
+$`x \mapsto h(\langle a, x \rangle)` with $`a \in E` and $`h : \mathbb{R} \to \mathbb{R}`
+continuous. The linear span of the ridge functions is dense on compact sets of $`E` (Pinkus, Theorem
+3.2): already the exponentials $`x \mapsto \exp(\langle a, x \rangle)` span a dense subspace, since
 their restrictions to a compact set span a point-separating subalgebra
-(`exp ⟪a, x⟫ * exp ⟪b, x⟫ = exp ⟪a + b, x⟫`, and `a = x - y` separates `x` from `y`), so the
-Stone–Weierstrass theorem applies. No finite dimension is used.
+($`\exp(\langle a, x \rangle) \cdot \exp(\langle b, x \rangle) = \exp(\langle a + b, x \rangle)`,
+and $`a = x - y` separates $`x` from $`y`), so the Stone–Weierstrass theorem applies. No finite
+dimension is used.
 
-Consequently density of one-hidden-layer networks reduces to one variable (Pinkus,
-Proposition 3.3): if the univariate networks with activation `σ` are dense on compact subsets of
-`ℝ`, then each ridge function `h ⟪a, ·⟫` is approximated by the networks `t ↦ N ⟪a, t⟫` on `E`,
-and so is every function continuous on a compact set. No regularity of `σ` is used.
+Consequently density of one-hidden-layer networks reduces to one variable (Pinkus, Proposition 3.3):
+if the univariate networks with activation $`\sigma` are dense on compact subsets of $`\mathbb{R}`,
+then each ridge function $`h(\langle a, \cdot \rangle)` is approximated by the networks
+$`t \mapsto N(\langle a, t \rangle)` on $`E`, and so is every function continuous on a compact set.
+No regularity of $`\sigma` is used.
 
 ## Main results
 
-* `TauCeti.denseOnCompacts_span_exp_inner`: the exponential ridge functions span a subspace that
-  is dense on compact sets.
-* `TauCeti.denseOnCompacts_span_ridge`: the ridge functions span a subspace, `ridgeSpan univ`,
+* {forward}`TauCeti.denseOnCompacts_span_exp_inner`: the exponential ridge functions span a subspace
   that is dense on compact sets.
-* `TauCeti.denseOnCompacts_shallowNetFunctions_of_real`: density of networks on `ℝ` implies
-  density of networks on `E`.
+* {forward}`TauCeti.denseOnCompacts_span_ridge`: the ridge functions span a subspace,
+  {name}`TauCeti.ridgeSpan` of {name}`Set.univ`, that is dense on compact sets.
+* {forward}`TauCeti.denseOnCompacts_shallowNetFunctions_of_real`: density of networks on
+  $`\mathbb{R}` implies density of networks on $`E`.
 
 ## References
 
-* A. Pinkus, *Approximation theory of the MLP model in neural networks*, Acta Numerica 8 (1999),
+* A. Pinkus, _Approximation theory of the MLP model in neural networks_, Acta Numerica 8 (1999),
   143–195, Theorem 3.2 and Proposition 3.3, pp. 155–156.
 -/
 
@@ -51,20 +57,20 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The restrictions of the exponential ridge functions `x ↦ exp ⟪a, x⟫` to a set `K`, as a
-monoid hom from `Multiplicative E`. -/
+/-- The restrictions of the exponential ridge functions $`x \mapsto \exp(\langle a, x \rangle)` to a
+set {lean}`K`, as a monoid hom from {lean}`Multiplicative E`. -/
 private noncomputable def expInnerHom (K : Set E) : Multiplicative E →* C(K, ℝ) where
   toFun a := ⟨fun x => Real.exp ⟪a.toAdd, (x : E)⟫, by fun_prop⟩
   map_one' := by ext; simp
   map_mul' a b := by ext; simp [inner_add_left, Real.exp_add]
 
-/-- Evaluation of `expInnerHom`. -/
+/-- Evaluation of {name}`expInnerHom`. -/
 @[simp] private lemma expInnerHom_apply (K : Set E) (a : Multiplicative E) (x : K) :
     expInnerHom K a x = Real.exp ⟪a.toAdd, (x : E)⟫ :=
   rfl
 
-/-- The exponential ridge functions `x ↦ exp ⟪a, x⟫` span a subspace of `E → ℝ` that is dense on
-compact sets. -/
+/-- The exponential ridge functions $`x \mapsto \exp(\langle a, x \rangle)` span a subspace of
+$`E \to \mathbb{R}` that is dense on compact sets. -/
 theorem denseOnCompacts_span_exp_inner :
     DenseOnCompacts ((Submodule.span ℝ (Set.range fun (a : E) (x : E) => Real.exp ⟪a, x⟫) :
       Submodule ℝ (E → ℝ)) : Set (E → ℝ)) := by
@@ -103,9 +109,10 @@ theorem denseOnCompacts_span_exp_inner :
   rw [Real.dist_eq, abs_sub_comm, hGx]
   exact hg ⟨x, hx⟩
 
-/-- **Density of ridge functions** (Pinkus, Theorem 3.2): the linear span `ridgeSpan univ` of the
-functions `x ↦ h ⟪a, x⟫`, with `a ∈ E` and `h : ℝ → ℝ` continuous, is dense on compact sets of
-every real inner product space. -/
+/-- *Density of ridge functions* (Pinkus, Theorem 3.2): the linear span
+$`\operatorname{ridgeSpan}(\operatorname{univ})` of the functions
+$`x \mapsto h(\langle a, x \rangle)`, with $`a \in E` and $`h : \mathbb{R} \to \mathbb{R}`
+continuous, is dense on compact sets of every real inner product space. -/
 theorem denseOnCompacts_span_ridge :
     DenseOnCompacts (ridgeSpan (Set.univ : Set E) : Set (E → ℝ)) := by
   refine denseOnCompacts_span_exp_inner.of_approx (subset_trans ?_ (subset_closureOnCompacts _))
@@ -113,9 +120,10 @@ theorem denseOnCompacts_span_ridge :
   rintro _ ⟨a, rfl⟩
   exact compInner_mem_ridgeSpan (Set.mem_univ a) Real.continuous_exp
 
-/-- **Reduction to one variable** (Pinkus, Proposition 3.3): if the univariate networks with
-activation `σ` are dense on compact subsets of `ℝ`, then the networks with activation `σ` are dense
-on compact subsets of `E`. No regularity of `σ` is assumed. -/
+/-- *Reduction to one variable* (Pinkus, Proposition 3.3): if the univariate networks with
+activation {lean}`σ` are dense on compact subsets of $`\mathbb{R}`, then the networks with
+activation {lean}`σ` are dense on compact subsets of {lean}`E`. No regularity of {lean}`σ` is
+assumed. -/
 theorem denseOnCompacts_shallowNetFunctions_of_real {σ : ℝ → ℝ}
     (hσ : DenseOnCompacts (shallowNetFunctions σ ℝ)) :
     DenseOnCompacts (shallowNetFunctions σ E) := by

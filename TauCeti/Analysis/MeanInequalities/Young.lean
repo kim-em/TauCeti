@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict series comparison from Young's inequality
 
-Let `p > 1` and let `a`, `b` be distinct nonnegative real sequences with summable `p`-th
-powers of `a`. If each partial sum of `b ^ p` is at most the corresponding partial sum of
-`a * b ^ (p - 1)`, then the `p`-th powers of `b` are summable and their sum is strictly less
-than that of the `p`-th powers of `a`. This is
-`Real.summable_rpow_and_tsum_lt_of_sum_range_le_mul_rpow`, used in the strict Hardy inequality
-for series.
+Let $`p > 1` and let $`a`, $`b` be distinct nonnegative real sequences with summable $`p`-th powers
+of $`a`. If each partial sum of $`b^p` is at most the corresponding partial sum of
+$`a \cdot b^{p - 1}`, then the $`p`-th powers of $`b` are summable and their sum is strictly less
+than that of the $`p`-th powers of $`a`. This is
+{forward}`Real.summable_rpow_and_tsum_lt_of_sum_range_le_mul_rpow`, used in the strict Hardy
+inequality for series.
 -/
 
 public section
@@ -26,9 +29,10 @@ open Finset
 
 namespace Real
 
-/-- Let `p > 1` and let `a` and `b` be distinct nonnegative sequences with summable `p`-th powers
-of `a`. If each partial sum of `b ^ p` is bounded by the corresponding sum of `a * b ^ (p - 1)`,
-then the `p`-th powers of `b` are summable and their sum is strictly less than that of `a`. -/
+/-- Let $`p > 1` and let {lean}`a` and {lean}`b` be distinct nonnegative sequences with summable
+{lean}`p`-th powers of {lean}`a`. If each partial sum of $`b^p` is bounded by the corresponding sum
+of $`a \cdot b^{p - 1}`, then the {lean}`p`-th powers of {lean}`b` are summable and their sum is
+strictly less than that of {lean}`a`. -/
 theorem summable_rpow_and_tsum_lt_of_sum_range_le_mul_rpow {p : ℝ} (hp : 1 < p)
     {a b : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (hb : ∀ n, 0 ≤ b n)
     (hsa : Summable (fun n ↦ a n ^ p))

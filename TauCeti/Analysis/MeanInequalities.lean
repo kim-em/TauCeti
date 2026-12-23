@@ -11,121 +11,142 @@ import Mathlib.Data.Multiset.Fintype
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonMaclaurin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean inequalities
 
-This file collects classical inequalities complementing `Mathlib.Analysis.MeanInequalities`.
+This file collects classical inequalities complementing {module}`Mathlib.Analysis.MeanInequalities`.
 
-For nonnegative weights `w i` summing to `1`, the weighted geometric mean
-`G(a) = ∏ i, a i ^ w i` of a nonnegative family is superadditive:
+For nonnegative weights $`w(i)` summing to $`1`, the weighted geometric mean
+$`G(a) = \prod_i a(i)^{w(i)}` of a nonnegative family is superadditive:
 
-`G(a) + G(b) ≤ G(a + b)`.
+$`G(a) + G(b) \le G(a + b)`.
 
-Since `G` is also positively homogeneous, this says that the weighted geometric mean is concave on
-the nonnegative orthant. Applied to the eigenvalues of a positive semidefinite matrix `M` with
-equal weights, it gives `1 + det M ^ (1 / n) ≤ det (1 + M) ^ (1 / n)`, the core of Minkowski's
-determinant inequality (`Matrix.PosSemidef.det_rpow_add_det_rpow_le`).
+Since $`G` is also positively homogeneous, this says that the weighted geometric mean is concave on
+the nonnegative orthant. Applied to the eigenvalues of a positive semidefinite matrix $`M` with
+equal weights, it gives $`1 + \det M^{1 / n} \le \det (1 + M)^{1 / n}`, the core of Minkowski's
+determinant inequality
+({name (scope := "TauCeti.Analysis.Matrix.MinkowskiDeterminant")}`Matrix.PosSemidef.det_rpow_add_det_rpow_le`).
 
-The proof divides by `a i + b i` and applies the inequality of arithmetic and geometric means
-`Real.geom_mean_le_arith_mean_weighted` to the two normalized families, whose weighted means add
-up to at most `1`.
+The proof divides by $`a(i) + b(i)` and applies the inequality of arithmetic and geometric means
+{name}`Real.geom_mean_le_arith_mean_weighted` to the two normalized families, whose weighted means
+add up to at most $`1`.
 
-Minkowski's inequality also holds for unconditional sums of `ℝ≥0∞`-valued families over an
-arbitrary index type, with no summability hypotheses: infinite sums and infinite terms are allowed.
-Mathlib states it for finite sums (`ENNReal.Lp_add_le`) and for summable `ℝ≥0`-valued families
-(`NNReal.Lp_add_le_tsum`); the `ℝ≥0∞` form follows from the finite one by taking the supremum over
-finite partial sums. It is the counting-measure case of `ENNReal.lintegral_Lp_add_le`, stated
-without measure theory. It gives the triangle inequality for gauges defined as `ℓᵖ` sums in `ℝ≥0∞`,
-such as the Hilbert–Schmidt energy of an operator. Hölder's inequality holds for such sums in the
-same way, extending `ENNReal.inner_le_Lp_mul_Lq` and `NNReal.inner_le_Lp_mul_Lq_tsum`. The `ℓᵖ`
+Minkowski's inequality also holds for unconditional sums of $`\mathbb{R}\ge0\infty`-valued families
+over an arbitrary index type, with no summability hypotheses: infinite sums and infinite terms are
+allowed. Mathlib states it for finite sums ({name}`ENNReal.Lp_add_le`) and for summable
+$`\mathbb{R}\ge0`-valued families ({name}`NNReal.Lp_add_le_tsum`); the $`\mathbb{R}\ge0\infty` form
+follows from the finite one by taking the supremum over finite partial sums. It is the
+counting-measure case of
+{name (scope := "Mathlib.MeasureTheory.Integral.MeanInequalities")}`ENNReal.lintegral_Lp_add_le`,
+stated without measure theory. It gives the triangle inequality for gauges defined as
+$`\mathcal{l}^p` sums in $`\mathbb{R}\ge0\infty`, such as the Hilbert–Schmidt energy of an operator.
+Hölder's inequality holds for such sums in the same way, extending
+{name}`ENNReal.inner_le_Lp_mul_Lq` and {name}`NNReal.inner_le_Lp_mul_Lq_tsum`. The $`\mathcal{l}^p`
 norm of such a family is antitone in the exponent, which gives the inclusions between Schatten
-classes of operators; over a finite set the comparison reverses at the cost of a power of the
-number of terms (`Real.Lp_le_card_rpow_mul_Lq_of_nonneg`). A double sum of `a j * b k` over the
-band `|j - k| < L` is bounded by
-`2 L` times the `ℓ²` norms of `a` and `b`, the form of Cauchy–Schwarz used to pair almost
-orthogonal Littlewood–Paley blocks.
+classes of operators; over a finite set the comparison reverses at the cost of a power of the number
+of terms ({forward}`Real.Lp_le_card_rpow_mul_Lq_of_nonneg`). A double sum of $`a(j) \cdot b(k)` over
+the band $`|j - k| < L` is bounded by $`2 L` times the $`\mathcal{l}^2` norms of $`a` and $`b`, the
+form of Cauchy–Schwarz used to pair almost orthogonal Littlewood–Paley blocks.
 
-Mathlib states the two-point weighted AM-GM inequality in `ℝ≥0∞` with `ℝ≥0` weights
-(`ENNReal.geom_mean_le_arith_mean2_weighted`); it is restated here for the real weights `1 - θ`
-and `θ`, as they appear in interpolation inequalities such as Prékopa–Leindler.
+Mathlib states the two-point weighted AM-GM inequality in $`\mathbb{R}\ge0\infty` with
+$`\mathbb{R}\ge0` weights ({name}`ENNReal.geom_mean_le_arith_mean2_weighted`); it is restated here
+for the real weights $`1 - \theta` and $`\theta`, as they appear in interpolation inequalities such
+as Prékopa–Leindler.
 
-The two-point weighted AM-GM inequality is also restated after normalizing by positive scalars
-`a` and `b`: `A ^ (1 - θ) * B ^ θ ≤ ((1 - θ) * (A / a) + θ * (B / b)) * (a ^ (1 - θ) * b ^ θ)`,
-strictly when `0 < θ < 1` and `A / a ≠ B / b`. This is the form used to compare volumes of
+The two-point weighted AM-GM inequality is also restated after normalizing by positive scalars $`a`
+and $`b`:
+$`A^{1 - \theta} \cdot B^{\theta} \le ((1 - \theta) \cdot (A / a) + \theta \cdot (B / b)) \cdot (a^{1 - \theta} \cdot b^{\theta})`,
+strictly when $`0 < \theta < 1` and $`A / a \ne B / b`. This is the form used to compare volumes of
 hyperplane sections in the Kneser–Süss equality argument for Brunn–Minkowski.
 
-The triangle inequality for the Euclidean norm on `ℝ²`, applied to finitely many coordinate pairs
-`(a i, b i)`, reads `√((∑ a i) ^ 2 + (∑ b i) ^ 2) ≤ ∑ √(a i ^ 2 + b i ^ 2)`. It bounds a norm
-defined as the Euclidean combination of two component norms, each subadditive, such as the norm
-of a higher-order Sobolev space.
+The triangle inequality for the Euclidean norm on $`\mathbb{R}^2`, applied to finitely many
+coordinate pairs $`(a(i), b(i))`, reads
+$`\sqrt{(\sum a(i))^2 + (\sum b(i))^2} \le \sum \sqrt{a(i)^2 + b(i)^2}`. It bounds a norm defined as
+the Euclidean combination of two component norms, each subadditive, such as the norm of a
+higher-order Sobolev space.
 
-Maclaurin's inequalities `S_l^k ≤ S_k^l` between the elementary symmetric means
-`S_j = σ_j(s) / binom(card s, j)` of a multiset `s` (`Multiset.esymm_div_choose_pow_le_pow`) take
-over `ℝ` the equivalent root form `S_l^{1/l} ≤ S_k^{1/k}` for `1 ≤ k ≤ l`, on the cone
-`σ_1, …, σ_l > 0` and for nonnegative reals. The closed nonnegative orthant lies in the closure of
-the cone, and on its boundary part `σ_l` vanishes. At `k = 1` and `l = card s` this is the
+Maclaurin's inequalities $`S_l^k \le S_k^l` between the elementary symmetric means
+$`S_j = \sigma_j(s) / \operatorname{binom}(\operatorname{card} s, j)` of a multiset $`s`
+({name}`Multiset.esymm_div_choose_pow_le_pow`) take over $`\mathbb{R}` the equivalent root form
+$`S_l^{1/l} \le S_k^{1/k}` for $`1 \le k \le l`, on the cone $`\sigma_1, \ldots, \sigma_l > 0` and
+for nonnegative reals. The closed nonnegative orthant lies in the closure of the cone, and on its
+boundary part $`\sigma_l` vanishes. At $`k = 1` and $`l = \operatorname{card} s` this is the
 inequality of arithmetic and geometric means.
 
 ## Main statements
 
-* `Real.prod_rpow_add_prod_rpow_le_prod_add_rpow`: the weighted geometric mean is superadditive.
-* `Real.prod_rpow_inv_card_add_le`: the same at equal weights `1 / n`, and
-  `Real.multiset_prod_map_rpow_inv_card_add_le` for families indexed by a multiset.
-* `Real.concaveOn_prod_rpow`: the geometric mean is concave on the nonnegative orthant.
-* `Real.sq_add_sq_le_rpow_mul_rpow`: two interpolation bounds combine into one for the Euclidean
-  norms of the pairs.
-* `Real.geom_mean_le_arith_mean2_weighted_div_mul`,
-  `Real.geom_mean_lt_arith_mean2_weighted_div_mul`: two-point weighted AM-GM after normalizing
-  by positive scalars, with the strict form.
-* `Real.sqrt_sum_sq_add_sum_sq_le_sum_sqrt`: the triangle inequality in the plane for finite
-  sums of coordinate pairs.
-* `Real.sqrt_sum_le_sqrt_sum_add_sqrt_sum`: Minkowski's inequality for square roots of finite
-  sums, `√(∑ c i) ≤ √(∑ a i) + √(∑ b i)` when `√(c i) ≤ √(a i) + √(b i)` termwise and `a`, `b`
-  are nonnegative.
-* `Real.le_div_add_rpow_mul_of_le_add_mul_rpow_mul_rpow`: absorption of a power `M^θ`, `θ < 1`,
-  in a bound `M ≤ A + B M^θ N^(1 - θ)`.
-* `Real.mul_rpow_mul_rpow_le_half_add`: Young's inequality
-  `K X^θ F^(1 - θ) ≤ F / 2 + (2 K)^(1/θ) X`, which absorbs half of `F`.
-* `Real.mul_rpow_sub_one_le_sub_one_mul_rpow_add_one`: Young's inequality with the conjugate
-  exponent `p / (p - 1)`, in the form `p x^(p - 1) ≤ (p - 1) x^p + 1` for `1 < p` and `0 ≤ x`.
-* `Real.sq_le_four_mul_mul_of_forall_le`: minimizing over `r > 0`, a bound `d ≤ a / r + r b`
-  for every `r > 0` gives `d ^ 2 ≤ 4 a b`, as in pointwise interpolation inequalities.
-* `Real.mul_rpow_one_add_le_mul_sq_add`: Young's inequality
-  `x y^(1 + θ) ≤ ν y^2 + ν^(1 - q) x^q`, `q = 2 / (1 - θ)`, `-1 ≤ θ < 1`, which absorbs `ν y^2`.
-* `Real.mul_le_mul_rpow_add_div_mul_rpow`: Young's inequality with a parameter,
-  `a b ≤ ε a ^ p + (p ε) ^ (1 - q) / q * b ^ q` for conjugate exponents `p` and `q`.
-* `ENNReal.geom_mean_le_arith_mean2_weighted_ofReal`: two-point weighted AM-GM in `ℝ≥0∞` with
-  the real weights `1 - θ` and `θ`.
-* `ENNReal.geom_mean_eq_arith_mean2_weighted_ofReal_iff`: its equality case, `a = b`, for
-  `0 < θ < 1` and finite `a` and `b`.
-* `ENNReal.Lp_add_le_tsum`: Minkowski's inequality for unconditional sums in `ℝ≥0∞`.
-* `ENNReal.inner_le_Lp_mul_Lq_tsum`: Hölder's inequality for unconditional sums in `ℝ≥0∞`.
-* `TauCeti.sq_tsum_le_tsum_inv_mul_tsum_mul_sq`: the weighted Cauchy–Schwarz inequality
-  `(∑' i, a i) ^ 2 ≤ (∑' i, (w i)⁻¹) * ∑' i, w i * a i ^ 2` for weights `w i ≠ 0, ∞`.
-* `ENNReal.Lq_le_Lp_tsum`: the `ℓᵖ` norm of an `ℝ≥0∞`-valued family is antitone in `p`.
-* `ENNReal.sum_rpow_le_rpow_card_rpow_mul_sum`: conversely, for `0 < ρ ≤ 1`,
-  `∑ i ∈ s, x i ^ ρ ≤ (#s ^ (1 / ρ - 1) * ∑ i ∈ s, x i) ^ ρ`.
-* `ENNReal.tsum_sum_mul_le_of_card_le`: Cauchy–Schwarz for a banded double sum in `ℝ≥0∞`.
-* `Real.Lp_le_mul_Lp_of_nonneg`: termwise domination `0 ≤ f i ≤ c * g i` bounds the finite
-  `ℓᵖ` expression of `f` by `c` times that of `g`.
-* `Real.Lp_const_of_nonneg`: the finite `ℓᵖ` expression of a constant `t ≥ 0` over `s` is
-  `#s ^ (1 / p) * t`.
-* `Real.inner_le_weight_mul_sq_mul_Lp_of_nonneg`: Hölder's inequality with the three exponents
-  `p / (p - 1)`, `2 p` and `2 p`, bounding `∑ w f` by the first and second moments of the weight
-  `w` and the `2 p`-th moment of `f`.
-* `Real.prod_le_sqrt_sum_sq_div_sqrt_card_pow`: AM-GM comparing a product of nonnegative
-  numbers with their root mean square, `∏ i ∈ s, σ i ≤ (√(∑ i ∈ s, σ i ^ 2) / √#s) ^ #s`, and
-  its equality case `Real.prod_eq_sqrt_sum_sq_div_sqrt_card_pow_iff` (all `σ i` agree).
-* `Real.prod_le_sum_div_card_pow`: AM-GM with natural powers,
-  `∏ i ∈ s, a i ≤ ((∑ i ∈ s, a i) / #s) ^ #s` for nonnegative `a i`.
-* `Multiset.esymm_div_choose_rpow_le_rpow`,
-  `Multiset.esymm_div_choose_rpow_le_rpow_of_nonneg`: Maclaurin's inequalities in root form, on
-  the cone `σ_1, …, σ_l > 0` and for nonnegative reals.
+* {forward}`Real.prod_rpow_add_prod_rpow_le_prod_add_rpow`: the weighted geometric mean is
+  superadditive.
+* {forward}`Real.prod_rpow_inv_card_add_le`: the same at equal weights $`1 / n`, and
+  {forward}`Real.multiset_prod_map_rpow_inv_card_add_le` for families indexed by a multiset.
+* {forward}`Real.concaveOn_prod_rpow`: the geometric mean is concave on the nonnegative orthant.
+* {forward}`Real.sq_add_sq_le_rpow_mul_rpow`: two interpolation bounds combine into one for the
+  Euclidean norms of the pairs.
+* {forward}`Real.geom_mean_le_arith_mean2_weighted_div_mul`,
+  {forward}`Real.geom_mean_lt_arith_mean2_weighted_div_mul`: two-point weighted AM-GM after
+  normalizing by positive scalars, with the strict form.
+* {forward}`Real.sqrt_sum_sq_add_sum_sq_le_sum_sqrt`: the triangle inequality in the plane for
+  finite sums of coordinate pairs.
+* {forward}`Real.sqrt_sum_le_sqrt_sum_add_sqrt_sum`: Minkowski's inequality for square roots of
+  finite sums, $`\sqrt{\sum c(i)} \le \sqrt{\sum a(i)} + \sqrt{\sum b(i)}` when
+  $`\sqrt{c i} \le \sqrt{a i} + \sqrt{b i}` termwise and $`a`, $`b` are nonnegative.
+* {forward}`Real.le_div_add_rpow_mul_of_le_add_mul_rpow_mul_rpow`: absorption of a power
+  $`M^{\theta}`, $`\theta < 1`, in a bound $`M \le A + B M^{\theta} N^{1 - \theta}`.
+* {forward}`Real.mul_rpow_mul_rpow_le_half_add`: Young's inequality
+  $`K X^{\theta} F^{1 - \theta} \le F / 2 + (2 K)^{1/\theta} X`, which absorbs half of $`F`.
+* {forward}`Real.mul_rpow_sub_one_le_sub_one_mul_rpow_add_one`: Young's inequality with the
+  conjugate exponent $`p / (p - 1)`, in the form $`p x^{p - 1} \le (p - 1) x^p + 1` for $`1 < p` and
+  $`0 \le x`.
+* {forward}`Real.sq_le_four_mul_mul_of_forall_le`: minimizing over $`r > 0`, a bound
+  $`d \le a / r + r b` for every $`r > 0` gives $`d^2 \le 4 a b`, as in pointwise interpolation
+  inequalities.
+* {forward}`Real.mul_rpow_one_add_le_mul_sq_add`: Young's inequality
+  $`x y^{1 + \theta} \le \nu y^2 + \nu^{1 - q} x^q`, $`q = 2 / (1 - \theta)`, $`-1 \le \theta < 1`,
+  which absorbs $`\nu y^2`.
+* {forward}`Real.mul_le_mul_rpow_add_div_mul_rpow`: Young's inequality with a parameter,
+  $`a b \le \varepsilon a^p + (p \varepsilon)^{1 - q} / q \cdot b^q` for conjugate exponents $`p`
+  and $`q`.
+* {forward}`ENNReal.geom_mean_le_arith_mean2_weighted_ofReal`: two-point weighted AM-GM in
+  $`\mathbb{R}\ge0\infty` with the real weights $`1 - \theta` and $`\theta`.
+* {forward}`ENNReal.geom_mean_eq_arith_mean2_weighted_ofReal_iff`: its equality case, $`a = b`, for
+  $`0 < \theta < 1` and finite $`a` and $`b`.
+* {forward}`ENNReal.Lp_add_le_tsum`: Minkowski's inequality for unconditional sums in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`ENNReal.inner_le_Lp_mul_Lq_tsum`: Hölder's inequality for unconditional sums in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.sq_tsum_le_tsum_inv_mul_tsum_mul_sq`: the weighted Cauchy–Schwarz inequality
+  $`(\sum_i a(i))^2 \le (\sum_i w(i)^{-1}) \cdot \sum_i w(i) a(i)^2` for weights
+  $`w i \ne 0, \infty`.
+* {forward}`ENNReal.Lq_le_Lp_tsum`: the $`\mathcal{l}^p` norm of an $`\mathbb{R}\ge0\infty`-valued
+  family is antitone in $`p`.
+* {forward}`ENNReal.sum_rpow_le_rpow_card_rpow_mul_sum`: conversely, for $`0 < \rho \le 1`,
+  $`\sum_{i \in s} x(i)^{\rho} \le (\#s^{1/\rho - 1} \cdot \sum_{i \in s} x(i))^{\rho}`.
+* {forward}`ENNReal.tsum_sum_mul_le_of_card_le`: Cauchy–Schwarz for a banded double sum in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`Real.Lp_le_mul_Lp_of_nonneg`: termwise domination $`0 \le f(i) \le c \cdot g(i)` bounds
+  the finite $`\mathcal{l}^p` expression of $`f` by $`c` times that of $`g`.
+* {forward}`Real.Lp_const_of_nonneg`: the finite $`\mathcal{l}^p` expression of a constant
+  $`t \ge 0` over $`s` is $`\#s^{1/p} \cdot t`.
+* {forward}`Real.inner_le_weight_mul_sq_mul_Lp_of_nonneg`: Hölder's inequality with the three
+  exponents $`p / (p - 1)`, $`2 p` and $`2 p`, bounding $`\sum w f` by the first and second moments
+  of the weight $`w` and the $`2 p`-th moment of $`f`.
+* {forward}`Real.prod_le_sqrt_sum_sq_div_sqrt_card_pow`: AM-GM comparing a product of nonnegative
+  numbers with their root mean square,
+  $`\prod_{i \in s} \sigma(i) \le (\sqrt{\sum_{i \in s} \sigma(i)^2} / \sqrt{\#s})^{\#s}`, and its
+  equality case {forward}`Real.prod_eq_sqrt_sum_sq_div_sqrt_card_pow_iff` (all $`\sigma i` agree).
+* {forward}`Real.prod_le_sum_div_card_pow`: AM-GM with natural powers,
+  $`\prod_{i \in s} a(i) \le ((\sum_{i \in s} a(i)) / \#s)^{\#s}` for nonnegative $`a(i)`.
+* {forward}`Multiset.esymm_div_choose_rpow_le_rpow`,
+  {forward}`Multiset.esymm_div_choose_rpow_le_rpow_of_nonneg`: Maclaurin's inequalities in root
+  form, on the cone $`\sigma_1, \ldots, \sigma_l > 0` and for nonnegative reals.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, 2nd ed., Cambridge University Press
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, 2nd ed., Cambridge University Press
   1952, Chapter II (§2.22 for Maclaurin's inequalities).
 -/
 
@@ -133,9 +154,9 @@ public section
 
 namespace Real
 
-/-- **Superadditivity of the weighted geometric mean.** For nonnegative weights `w i` summing to
-`1` and nonnegative families `a` and `b`,
-`∏ i ∈ s, a i ^ w i + ∏ i ∈ s, b i ^ w i ≤ ∏ i ∈ s, (a i + b i) ^ w i`. -/
+/-- *Superadditivity of the weighted geometric mean.* For nonnegative weights $`w(i)` summing to
+$`1` and nonnegative families {lean}`a` and {lean}`b`,
+{lean}`∏ i ∈ s, a i ^ w i + ∏ i ∈ s, b i ^ w i ≤ ∏ i ∈ s, (a i + b i) ^ w i`. -/
 theorem prod_rpow_add_prod_rpow_le_prod_add_rpow {ι : Type*} (s : Finset ι) {w a b : ι → ℝ}
     (hw : ∀ i ∈ s, 0 ≤ w i) (hw' : ∑ i ∈ s, w i = 1) (ha : ∀ i ∈ s, 0 ≤ a i)
     (hb : ∀ i ∈ s, 0 ≤ b i) :
@@ -166,8 +187,10 @@ theorem prod_rpow_add_prod_rpow_le_prod_add_rpow {ι : Type*} (s : Finset ι) {w
         mul_le_of_le_one_right (hw i hi) (div_self_le_one _)
     _ = 1 := hw'
 
-/-- The geometric mean `(∏ i, μ i) ^ (1 / n)`, `n = card ι ≥ 1`, is positively homogeneous:
-`(∏ i, t * μ i) ^ (1 / n) = t * (∏ i, μ i) ^ (1 / n)` for `t ≥ 0` and `μ ≥ 0`. -/
+/-- The geometric mean $`(\prod_i \mu(i))^{1/n}`, $`n = \operatorname{card} \iota \ge 1`, is
+positively homogeneous: $`(\prod_i t \mu(i))^{1/n} = t (\prod_i \mu(i))^{1/n}` for $`t \ge 0` and
+$`\mu \ge 0`.
+-/
 theorem prod_mul_rpow_inv_card {ι : Type*} [Fintype ι] [Nonempty ι] {t : ℝ} (ht : 0 ≤ t)
     {μ : ι → ℝ} (hμ : ∀ i, 0 ≤ μ i) :
     (∏ i, t * μ i) ^ (Fintype.card ι : ℝ)⁻¹ = t * (∏ i, μ i) ^ (Fintype.card ι : ℝ)⁻¹ := by
@@ -175,9 +198,11 @@ theorem prod_mul_rpow_inv_card {ι : Type*} [Fintype ι] [Nonempty ι] {t : ℝ}
     mul_rpow (pow_nonneg ht _) (Finset.prod_nonneg fun i _ ↦ hμ i),
     pow_rpow_inv_natCast ht Fintype.card_ne_zero]
 
-/-- **Superadditivity of the geometric mean.** For nonnegative families `a` and `b` indexed by a
-nonempty finite type, `(∏ i, a i) ^ (1 / n) + (∏ i, b i) ^ (1 / n) ≤ (∏ i, (a i + b i)) ^ (1 / n)`,
-where `n = card ι`. This is `Real.prod_rpow_add_prod_rpow_le_prod_add_rpow` at equal weights. -/
+/-- *Superadditivity of the geometric mean.* For nonnegative families {lean}`a` and {lean}`b`
+indexed by a nonempty finite type,
+$`(\prod_i a(i))^{1/n} + (\prod_i b(i))^{1/n} \le (\prod_i (a(i) + b(i)))^{1/n}`, where
+$`n = \operatorname{card} \iota`. This is {name}`Real.prod_rpow_add_prod_rpow_le_prod_add_rpow` at
+equal weights. -/
 theorem prod_rpow_inv_card_add_le {ι : Type*} [Fintype ι] [Nonempty ι] {a b : ι → ℝ}
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i) :
     (∏ i, a i) ^ (Fintype.card ι : ℝ)⁻¹ + (∏ i, b i) ^ (Fintype.card ι : ℝ)⁻¹ ≤
@@ -188,9 +213,10 @@ theorem prod_rpow_inv_card_add_le {ι : Type*} [Fintype ι] [Nonempty ι] {a b :
     (fun _ _ ↦ inv_nonneg.2 (Nat.cast_nonneg _))
     (by simp [Finset.card_univ, Fintype.card_ne_zero]) (fun i _ ↦ ha i) fun i _ ↦ hb i
 
-/-- **Superadditivity of the geometric mean**, for families indexed by a nonempty multiset `s`:
-for `a` and `b` nonnegative on `s`, `(∏ a)^{1/n} + (∏ b)^{1/n} ≤ (∏ (a + b))^{1/n}`, where
-`n = card s`. -/
+/-- *Superadditivity of the geometric mean*, for families indexed by a nonempty multiset {lean}`s`:
+for {lean}`a` and {lean}`b` nonnegative on {lean}`s`,
+$`(\prod a)^{1/n} + (\prod b)^{1/n} \le (\prod (a + b))^{1/n}`, where $`n = \operatorname{card} s`.
+-/
 theorem multiset_prod_map_rpow_inv_card_add_le {ι : Type*} {s : Multiset ι} (hs : s ≠ 0)
     {a b : ι → ℝ} (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 ≤ b i) :
     (s.map a).prod ^ (Multiset.card s : ℝ)⁻¹ + (s.map b).prod ^ (Multiset.card s : ℝ)⁻¹ ≤
@@ -202,8 +228,8 @@ theorem multiset_prod_map_rpow_inv_card_add_le {ι : Type*} {s : Multiset ι} (h
       (a := fun i ↦ a i) (b := fun i ↦ b i) (fun i ↦ ha _ Multiset.coe_mem)
       fun i ↦ hb _ Multiset.coe_mem
 
-/-- **Concavity of the geometric mean.** The geometric mean `μ ↦ (∏ i, μ i) ^ (1 / n)`,
-`n = card ι`, is concave on the nonnegative orthant. -/
+/-- *Concavity of the geometric mean.* The geometric mean $`\mu \mapsto (\prod_i \mu(i))^{1/n}`,
+$`n = \operatorname{card} \iota`, is concave on the nonnegative orthant. -/
 theorem concaveOn_prod_rpow {ι : Type*} [Fintype ι] :
     ConcaveOn ℝ {μ : ι → ℝ | ∀ i, 0 ≤ μ i}
       fun μ ↦ (∏ i, μ i) ^ (Fintype.card ι : ℝ)⁻¹ := by
@@ -219,9 +245,10 @@ theorem concaveOn_prod_rpow {ι : Type*} [Fintype ι] :
   rw [prod_mul_rpow_inv_card ha hμ, prod_mul_rpow_inv_card hb hν] at hsuper
   simpa using hsuper
 
-/-- Two interpolation bounds `a ≤ a₀ ^ (1 - θ) a₁ ^ θ` and `b ≤ b₀ ^ (1 - θ) b₁ ^ θ` combine into
-the interpolation bound for the squared Euclidean norms of the pairs `(a, b)`, `(a₀, b₀)` and
-`(a₁, b₁)`, by Hölder's inequality for two terms. -/
+/-- Two interpolation bounds $`a \le a_0^{1 - \theta} a_1^{\theta}` and
+$`b \le b_0^{1 - \theta} b_1^{\theta}` combine into the interpolation bound for the squared
+Euclidean norms of the pairs $`(a, b)`, $`(a_0, b_0)` and $`(a_1, b_1)`, by Hölder's inequality for
+two terms. -/
 theorem sq_add_sq_le_rpow_mul_rpow {a b a₀ a₁ b₀ b₁ θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (ha₀ : 0 ≤ a₀) (ha₁ : 0 ≤ a₁) (hb₀ : 0 ≤ b₀) (hb₁ : 0 ≤ b₁)
     (hal : a ≤ a₀ ^ (1 - θ) * a₁ ^ θ) (hbl : b ≤ b₀ ^ (1 - θ) * b₁ ^ θ) :
@@ -239,8 +266,9 @@ theorem sq_add_sq_le_rpow_mul_rpow {a b a₀ a₁ b₀ b₁ θ : ℝ} (hθ : θ 
           rpow_pow_comm hb₀, rpow_pow_comm hb₁]
     _ ≤ _ := key
 
-/-- Splitting a weighted geometric mean through positive normalizers `a` and `b`:
-`A ^ (1 - θ) * B ^ θ = (A / a) ^ (1 - θ) * (B / b) ^ θ * (a ^ (1 - θ) * b ^ θ)`. -/
+/-- Splitting a weighted geometric mean through positive normalizers {lean}`a` and {lean}`b`:
+$`A^{1 - \theta} \cdot B^{\theta} = (A / a)^{1 - \theta} \cdot (B / b)^{\theta} \cdot (a^{1 - \theta} \cdot b^{\theta})`.
+-/
 theorem rpow_one_sub_mul_rpow_eq_div_mul {A B a b θ : ℝ} (ha : 0 < a) (hb : 0 < b) :
     A ^ (1 - θ) * B ^ θ = (A / a) ^ (1 - θ) * (B / b) ^ θ * (a ^ (1 - θ) * b ^ θ) := by
   rw [div_rpow_of_pos_right ha, div_rpow_of_pos_right hb]
@@ -248,9 +276,9 @@ theorem rpow_one_sub_mul_rpow_eq_div_mul {A B a b θ : ℝ} (ha : 0 < a) (hb : 0
   have := (rpow_pos_of_pos hb θ).ne'
   field_simp
 
-/-- **Normalized weighted AM-GM.** For positive normalizers `a` and `b`, the weighted geometric
-mean of `A` and `B` is at most the weighted arithmetic mean of `A / a` and `B / b` times the
-weighted geometric mean of `a` and `b`. -/
+/-- *Normalized weighted AM-GM.* For positive normalizers {lean}`a` and {lean}`b`, the weighted
+geometric mean of {lean}`A` and {lean}`B` is at most the weighted arithmetic mean of $`A / a` and
+$`B / b` times the weighted geometric mean of {lean}`a` and {lean}`b`. -/
 theorem geom_mean_le_arith_mean2_weighted_div_mul {A B a b θ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     (ha : 0 < a) (hb : 0 < b) (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) :
     A ^ (1 - θ) * B ^ θ ≤ ((1 - θ) * (A / a) + θ * (B / b)) * (a ^ (1 - θ) * b ^ θ) := by
@@ -259,8 +287,8 @@ theorem geom_mean_le_arith_mean2_weighted_div_mul {A B a b θ : ℝ} (hA : 0 ≤
     (div_nonneg hA ha.le) (div_nonneg hB hb.le) (by ring))
     (mul_nonneg (rpow_nonneg ha.le _) (rpow_nonneg hb.le _))
 
-/-- The strict form of `Real.geom_mean_le_arith_mean2_weighted_div_mul` for `0 < θ < 1` and
-`A / a ≠ B / b`. -/
+/-- The strict form of {name}`Real.geom_mean_le_arith_mean2_weighted_div_mul` for $`0 < \theta < 1`
+and $`A / a \ne B / b`. -/
 theorem geom_mean_lt_arith_mean2_weighted_div_mul {A B a b θ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
     (ha : 0 < a) (hb : 0 < b) (hθ₀ : 0 < θ) (hθ₁ : θ < 1) (hne : A / a ≠ B / b) :
     A ^ (1 - θ) * B ^ θ < ((1 - θ) * (A / a) + θ * (B / b)) * (a ^ (1 - θ) * b ^ θ) := by
@@ -269,8 +297,8 @@ theorem geom_mean_lt_arith_mean2_weighted_div_mul {A B a b θ : ℝ} (hA : 0 ≤
     (by linarith) hθ₀ (div_nonneg hA ha.le) (div_nonneg hB hb.le) (by ring)).2 hne)
     (mul_pos (rpow_pos_of_pos ha _) (rpow_pos_of_pos hb _))
 
-/-- **Triangle inequality in the plane.** For finite families `a` and `b`,
-`√((∑ i ∈ s, a i) ^ 2 + (∑ i ∈ s, b i) ^ 2) ≤ ∑ i ∈ s, √(a i ^ 2 + b i ^ 2)`. -/
+/-- *Triangle inequality in the plane.* For finite families {lean}`a` and {lean}`b`,
+{lean}`√((∑ i ∈ s, a i) ^ 2 + (∑ i ∈ s, b i) ^ 2) ≤ ∑ i ∈ s, √(a i ^ 2 + b i ^ 2)`. -/
 theorem sqrt_sum_sq_add_sum_sq_le_sum_sqrt {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
     √((∑ i ∈ s, a i) ^ 2 + (∑ i ∈ s, b i) ^ 2) ≤ ∑ i ∈ s, √(a i ^ 2 + b i ^ 2) := by
   have h (x y : ℝ) : √(x ^ 2 + y ^ 2) = ‖(⟨x, y⟩ : ℂ)‖ := by
@@ -279,9 +307,9 @@ theorem sqrt_sum_sq_add_sum_sq_le_sum_sqrt {ι : Type*} (s : Finset ι) (a b : �
     Complex.ext (by rw [Complex.re_sum]) (by rw [Complex.im_sum])
   simpa only [h, hsum] using norm_sum_le s fun i => (⟨a i, b i⟩ : ℂ)
 
-/-- **Minkowski's inequality for square roots of finite sums.** If `a` and `b` are nonnegative on
-a finite set `s` and `√(c i) ≤ √(a i) + √(b i)` for every `i ∈ s`, then
-`√(∑ i ∈ s, c i) ≤ √(∑ i ∈ s, a i) + √(∑ i ∈ s, b i)`. -/
+/-- *Minkowski's inequality for square roots of finite sums.* If {lean}`a` and {lean}`b` are
+nonnegative on a finite set {lean}`s` and $`\sqrt{c i} \le \sqrt{a i} + \sqrt{b i}` for every
+$`i \in s`, then {lean}`√(∑ i ∈ s, c i) ≤ √(∑ i ∈ s, a i) + √(∑ i ∈ s, b i)`. -/
 theorem sqrt_sum_le_sqrt_sum_add_sqrt_sum {ι : Type*} {s : Finset ι} {a b c : ι → ℝ}
     (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 ≤ b i)
     (h : ∀ i ∈ s, √(c i) ≤ √(a i) + √(b i)) :
@@ -294,9 +322,9 @@ theorem sqrt_sum_le_sqrt_sum_add_sqrt_sum {ι : Type*} {s : Finset ι} {a b c : 
     Finset.sum_congr rfl fun i hi ↦ sq_sqrt (hb i hi)] at hM
   exact (sqrt_le_sqrt (Finset.sum_le_sum fun i hi ↦ (sqrt_le_iff.1 (h i hi)).2)).trans hM
 
-/-- **Absorption.** If `M ≤ A + B M^θ N^(1 - θ)` with `0 ≤ θ < 1` and `M, B, N ≥ 0`, then
-`M ≤ A / (1 - θ) + B^(1 / (1 - θ)) N`, by Young's inequality
-`M^θ D^(1 - θ) ≤ θ M + (1 - θ) D` for `D = B^(1 / (1 - θ)) N`. -/
+/-- *Absorption.* If $`M \le A + B M^{\theta} N^{1 - \theta}` with $`0 \le \theta < 1` and
+$`M, B, N \ge 0`, then $`M \le A / (1 - \theta) + B^{1 / (1 - \theta)} N`, by Young's inequality
+$`M^{\theta} D^{1 - \theta} \le \theta M + (1 - \theta) D` for $`D = B^{1 / (1 - \theta)} N`. -/
 theorem le_div_add_rpow_mul_of_le_add_mul_rpow_mul_rpow {M A B N θ : ℝ} (hθ0 : 0 ≤ θ)
     (hθ1 : θ < 1) (hM : 0 ≤ M) (hB : 0 ≤ B) (hN : 0 ≤ N)
     (h : M ≤ A + B * M ^ θ * N ^ (1 - θ)) : M ≤ A / (1 - θ) + B ^ (1 / (1 - θ)) * N := by
@@ -314,8 +342,8 @@ theorem le_div_add_rpow_mul_of_le_add_mul_rpow_mul_rpow {M A B N θ : ℝ} (hθ0
   rw [div_add' _ _ _ (by linarith), le_div_iff₀ (by linarith)]
   nlinarith
 
-/-- **Young's inequality for absorption.**
-`K X^θ F^(1-θ) ≤ F / 2 + (2 K)^(1/θ) X` for `K, X, F ≥ 0` and `0 < θ ≤ 1`. -/
+/-- *Young's inequality for absorption.* $`K X^{\theta} F^{1-\theta} \le F / 2 + (2 K)^{1/\theta} X`
+for $`K, X, F \ge 0` and $`0 < \theta \le 1`. -/
 theorem mul_rpow_mul_rpow_le_half_add {K X F θ : ℝ} (hK : 0 ≤ K) (hX : 0 ≤ X)
     (hF : 0 ≤ F) (hθ0 : 0 < θ) (hθ1 : θ ≤ 1) :
     K * (X ^ θ * F ^ (1 - θ)) ≤ F / 2 + (2 * K) ^ θ⁻¹ * X := by
@@ -342,8 +370,8 @@ theorem mul_rpow_mul_rpow_le_half_add {K X F θ : ℝ} (hK : 0 ≤ K) (hX : 0 �
         · exact mul_le_of_le_one_left hp₂ (by linarith)
     _ = _ := by ring
 
-/-- Young's inequality `1 · y ≤ 1 / p + y ^ q / q` for `y = x ^ (p - 1)` and the conjugate
-exponent `q = p / (p - 1)`, in the form `p x ^ (p - 1) ≤ (p - 1) x ^ p + 1`. -/
+/-- Young's inequality $`1 \cdot y \le 1 / p + y^q / q` for $`y = x^{p - 1}` and the conjugate
+exponent $`q = p / (p - 1)`, in the form $`p x^{p - 1} \le (p - 1) x^p + 1`. -/
 theorem mul_rpow_sub_one_le_sub_one_mul_rpow_add_one {p x : ℝ} (hp : 1 < p) (hx : 0 ≤ x) :
     p * x ^ (p - 1) ≤ (p - 1) * x ^ p + 1 := by
   have h := young_inequality_of_nonneg zero_le_one (rpow_nonneg hx (p - 1))
@@ -353,8 +381,8 @@ theorem mul_rpow_sub_one_le_sub_one_mul_rpow_add_one {p x : ℝ} (hp : 1 < p) (h
   calc p * x ^ (p - 1) ≤ p * (1 / p + x ^ p / (p / (p - 1))) := by gcongr
     _ = (p - 1) * x ^ p + 1 := by field_simp; ring
 
-/-- **Optimizing a scale.** Minimizing `a / r + r b` over `r > 0`: a bound `d ≤ a / r + r b` for
-every `r > 0` gives `d ^ 2 ≤ 4 a b`. -/
+/-- *Optimizing a scale.* Minimizing $`a / r + r b` over $`r > 0`: a bound $`d \le a / r + r b` for
+every $`r > 0` gives $`d^2 \le 4 a b`. -/
 theorem sq_le_four_mul_mul_of_forall_le {a b d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hd0 : 0 ≤ d) (h : ∀ r > 0, d ≤ a / r + r * b) : d ^ 2 ≤ 4 * a * b := by
   by_contra! hlt
@@ -372,9 +400,10 @@ theorem sq_le_four_mul_mul_of_forall_le {a b d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤
     rw [le_div_iff₀ hd] at h3
     nlinarith
 
-/-- **Young's inequality for absorbing a square.** For `-1 ≤ θ < 1`, `x, y ≥ 0`, `ν > 0` and
-`q = 2 / (1 - θ)`, `x y ^ (1 + θ) ≤ ν y ^ 2 + ν ^ (1 - q) x ^ q`. This is Young's inequality with
-the conjugate exponents `2 / (1 + θ)` and `q`, with the weight `ν` on the square. -/
+/-- *Young's inequality for absorbing a square.* For $`-1 \le \theta < 1`, $`x, y \ge 0`, $`\nu > 0`
+and $`q = 2 / (1 - \theta)`, $`x y^{1 + \theta} \le \nu y^2 + \nu^{1 - q} x^q`. This is Young's
+inequality with the conjugate exponents $`2 / (1 + \theta)` and $`q`, with the weight {lean}`ν` on
+the square. -/
 theorem mul_rpow_one_add_le_mul_sq_add {θ x y ν : ℝ} (hθ : -1 ≤ θ) (hθ1 : θ < 1) (hx : 0 ≤ x)
     (hy : 0 ≤ y) (hν : 0 < ν) :
     x * y ^ (1 + θ) ≤ ν * y ^ 2 + ν ^ (1 - 2 / (1 - θ)) * x ^ (2 / (1 - θ)) := by
@@ -398,9 +427,10 @@ theorem mul_rpow_one_add_le_mul_sq_add {θ x y ν : ℝ} (hθ : -1 ≤ θ) (hθ1
   · exact mul_le_of_le_one_left (by positivity) (by linarith)
   · exact mul_le_of_le_one_left (by positivity) (by linarith)
 
-/-- **Young's inequality with a parameter.** For conjugate exponents `p` and `q`, every `ε > 0`
-and `a, b ≥ 0`, `a b ≤ ε a ^ p + (p ε) ^ (1 - q) / q * b ^ q`. At `ε = 1 / p` this is Young's
-inequality `Real.young_inequality_of_nonneg`. -/
+/-- *Young's inequality with a parameter.* For conjugate exponents {lean}`p` and {lean}`q`, every
+$`\varepsilon > 0` and $`a, b \ge 0`,
+$`a b \le \varepsilon a^p + (p \varepsilon)^{1 - q} / q \cdot b^q`. At $`\varepsilon = 1 / p` this
+is Young's inequality {name}`Real.young_inequality_of_nonneg`. -/
 theorem mul_le_mul_rpow_add_div_mul_rpow {a b p q ε : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hpq : p.HolderConjugate q) (hε : 0 < ε) :
     a * b ≤ ε * a ^ p + (p * ε) ^ (1 - q) / q * b ^ q := by
@@ -427,17 +457,20 @@ namespace ENNReal
 
 open scoped ENNReal
 
-/-- The weighted AM-GM inequality in `ℝ≥0∞` for the real weights `1 - θ` and `θ`:
-`a ^ (1 - θ) * b ^ θ ≤ ofReal (1 - θ) * a + ofReal θ * b` for `0 ≤ θ ≤ 1`. -/
+/-- The weighted AM-GM inequality in $`\mathbb{R}\ge0\infty` for the real weights $`1 - \theta` and
+{lean}`θ`:
+$`a^{1 - \theta} b^{\theta} \le \operatorname{ofReal}(1 - \theta) a + \operatorname{ofReal}(\theta) b`
+for $`0 \le \theta \le 1`. -/
 theorem geom_mean_le_arith_mean2_weighted_ofReal {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1)
     (a b : ℝ≥0∞) : a ^ (1 - θ) * b ^ θ ≤ ENNReal.ofReal (1 - θ) * a + ENNReal.ofReal θ * b := by
   have h := geom_mean_le_arith_mean2_weighted (1 - θ).toNNReal θ.toNNReal a b <| by
     rw [← Real.toNNReal_add (sub_nonneg.2 hθ₁) hθ₀, sub_add_cancel, Real.toNNReal_one]
   rwa [Real.coe_toNNReal _ (sub_nonneg.2 hθ₁), Real.coe_toNNReal _ hθ₀] at h
 
-/-- The equality case of `ENNReal.geom_mean_le_arith_mean2_weighted_ofReal`: for `0 < θ < 1` and
-finite `a` and `b`, `a ^ (1 - θ) * b ^ θ = ofReal (1 - θ) * a + ofReal θ * b` exactly when
-`a = b`. -/
+/-- The equality case of {name}`ENNReal.geom_mean_le_arith_mean2_weighted_ofReal`: for
+$`0 < \theta < 1` and finite {lean}`a` and {lean}`b`,
+$`a^{1 - \theta} b^{\theta} = \operatorname{ofReal}(1 - \theta) a + \operatorname{ofReal}(\theta) b`
+exactly when $`a = b`. -/
 theorem geom_mean_eq_arith_mean2_weighted_ofReal_iff {θ : ℝ} (hθ₀ : 0 < θ) (hθ₁ : θ < 1)
     {a b : ℝ≥0∞} (ha : a ≠ ∞) (hb : b ≠ ∞) :
     a ^ (1 - θ) * b ^ θ = ENNReal.ofReal (1 - θ) * a + ENNReal.ofReal θ * b ↔ a = b := by
@@ -456,8 +489,8 @@ theorem geom_mean_eq_arith_mean2_weighted_ofReal_iff {θ : ℝ} (hθ₀ : 0 < θ
     · rw [zero_rpow_of_pos (sub_pos.2 hθ₁), zero_mul]
     · rw [← rpow_add _ _ ha0 ha, sub_add_cancel, rpow_one]
 
-/-- **Minkowski's inequality** for unconditional sums in `ℝ≥0∞`: for `1 ≤ p`,
-`(∑' i, (f i + g i) ^ p) ^ (1 / p) ≤ (∑' i, f i ^ p) ^ (1 / p) + (∑' i, g i ^ p) ^ (1 / p)`.
+/-- *Minkowski's inequality* for unconditional sums in $`\mathbb{R}\ge0\infty`: for $`1 \le p`,
+{lean}`(∑' i, (f i + g i) ^ p) ^ (1 / p) ≤ (∑' i, f i ^ p) ^ (1 / p) + (∑' i, g i ^ p) ^ (1 / p)`.
 No summability hypotheses are needed; both sides may be infinite. -/
 theorem Lp_add_le_tsum {ι : Type*} (f g : ι → ℝ≥0∞) {p : ℝ} (hp : 1 ≤ p) :
     (∑' i, (f i + g i) ^ p) ^ (1 / p) ≤
@@ -469,9 +502,10 @@ theorem Lp_add_le_tsum {ι : Type*} (f g : ι → ℝ≥0∞) {p : ℝ} (hp : 1 
   rw [← rpow_inv_le_iff hp0, ← one_div]
   grw [Lp_add_le s f g hp, _root_.sum_le_tsum s, _root_.sum_le_tsum (f := fun i ↦ g i ^ p) s]
 
-/-- **Hölder's inequality** for unconditional sums in `ℝ≥0∞`: for conjugate exponents `p` and `q`,
-`∑' i, f i * g i ≤ (∑' i, f i ^ p) ^ (1 / p) * (∑' i, g i ^ q) ^ (1 / q)`.
-No summability hypotheses are needed; both sides may be infinite. -/
+/-- *Hölder's inequality* for unconditional sums in $`\mathbb{R}\ge0\infty`: for conjugate exponents
+{lean}`p` and {lean}`q`,
+{lean}`∑' i, f i * g i ≤ (∑' i, f i ^ p) ^ (1 / p) * (∑' i, g i ^ q) ^ (1 / q)`. No summability
+hypotheses are needed; both sides may be infinite. -/
 theorem inner_le_Lp_mul_Lq_tsum {ι : Type*} (f g : ι → ℝ≥0∞) {p q : ℝ}
     (hpq : p.HolderConjugate q) :
     ∑' i, f i * g i ≤ (∑' i, f i ^ p) ^ (1 / p) * (∑' i, g i ^ q) ^ (1 / q) := by
@@ -492,12 +526,11 @@ open scoped ENNReal
 
 open ENNReal
 
-/-- **The weighted Cauchy–Schwarz inequality** for unconditional sums in `ℝ≥0∞`: for weights
-`w i` that are neither `0` nor `∞`,
-`(∑' i, a i) ^ 2 ≤ (∑' i, (w i)⁻¹) * ∑' i, w i * a i ^ 2`.
-The sum of `a` is finite when both the weighted sum of squares and the sum of reciprocal
-weights are finite.
-No summability hypotheses are needed; both sides may be infinite. -/
+/-- *The weighted Cauchy–Schwarz inequality* for unconditional sums in $`\mathbb{R}\ge0\infty`: for
+weights $`w(i)` that are neither $`0` nor $`\infty`,
+{lean}`(∑' i, a i) ^ 2 ≤ (∑' i, (w i)⁻¹) * ∑' i, w i * a i ^ 2`. The sum of {lean}`a` is finite when
+both the weighted sum of squares and the sum of reciprocal weights are finite. No summability
+hypotheses are needed; both sides may be infinite. -/
 theorem sq_tsum_le_tsum_inv_mul_tsum_mul_sq {ι : Type*} (a w : ι → ℝ≥0∞) (hw0 : ∀ i, w i ≠ 0)
     (hw : ∀ i, w i ≠ ∞) :
     (∑' i, a i) ^ 2 ≤ (∑' i, (w i)⁻¹) * ∑' i, w i * a i ^ 2 := by
@@ -524,9 +557,10 @@ end TauCeti
 
 namespace ENNReal
 
-/-- The `ℓᵖ` norms of an `ℝ≥0∞`-valued family decrease as the exponent grows: for `0 < p ≤ q`,
-`(∑' i, f i ^ q) ^ (1 / q) ≤ (∑' i, f i ^ p) ^ (1 / p)`. No summability hypotheses are needed;
-both sides may be infinite. This is the unconditional-sum form of `ENNReal.rpow_add_rpow_le`. -/
+/-- The $`\mathcal{l}^p` norms of an $`\mathbb{R}\ge0\infty`-valued family decrease as the exponent
+grows: for $`0 < p \le q`, {lean}`(∑' i, f i ^ q) ^ (1 / q) ≤ (∑' i, f i ^ p) ^ (1 / p)`. No
+summability hypotheses are needed; both sides may be infinite. This is the unconditional-sum form of
+{name (scope := "Mathlib.Analysis.MeanInequalitiesPow")}`ENNReal.rpow_add_rpow_le`. -/
 theorem Lq_le_Lp_tsum {ι : Type*} (f : ι → ℝ≥0∞) {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q) :
     (∑' i, f i ^ q) ^ (1 / q) ≤ (∑' i, f i ^ p) ^ (1 / p) := by
   set S := (∑' i, f i ^ p) ^ (1 / p) with hS
@@ -544,9 +578,10 @@ theorem Lq_le_Lp_tsum {ι : Type*} (f : ι → ℝ≥0∞) {p q : ℝ} (hp : 0 <
         rw [ENNReal.tsum_mul_right, ← hSp, ← rpow_add_of_nonneg _ _ hp.le hpq', add_sub_cancel]
 
 /-- The reverse comparison for finite sums costs a power of the number of terms: for
-`0 < ρ ≤ 1`, `∑ i ∈ s, x i ^ ρ ≤ (#s ^ (1 / ρ - 1) * ∑ i ∈ s, x i) ^ ρ`. This is Hölder's
-inequality `ENNReal.rpow_sum_le_const_mul_sum_rpow` for the numbers `x i ^ ρ` and the exponent
-`1 / ρ ≥ 1`, raised to the power `ρ`. -/
+$`0 < \rho \le 1`,
+$`\sum_{i \in s} x(i)^{\rho} \le (\#s^{1/\rho - 1} \cdot \sum_{i \in s} x(i))^{\rho}`. This is
+Hölder's inequality {name}`ENNReal.rpow_sum_le_const_mul_sum_rpow` for the numbers $`x i^{\rho}` and
+the exponent $`1 / \rho \ge 1`, raised to the power {lean}`ρ`. -/
 theorem sum_rpow_le_rpow_card_rpow_mul_sum {ι : Type*} (s : Finset ι) (x : ι → ℝ≥0∞) {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
     ∑ i ∈ s, x i ^ ρ ≤ ((s.card : ℝ≥0∞) ^ (ρ⁻¹ - 1) * ∑ i ∈ s, x i) ^ ρ := by
@@ -557,10 +592,11 @@ theorem sum_rpow_le_rpow_card_rpow_mul_sum {ι : Type*} (s : Finset ι) (x : ι 
     _ ≤ _ := rpow_le_rpow h hρ.le
 
 
-/-- **Cauchy–Schwarz for a banded double sum.** Let `W i` be finite sets of indices, each with at
-most `L` elements, such that every index `k` lies in at most `L` of them. Summing `a i * b k` over
-the pairs with `k ∈ W i` gives at most `L (∑ a²)^{1/2} (∑ b²)^{1/2}`. No summability hypotheses
-are needed; both sides may be infinite. -/
+/-- *Cauchy–Schwarz for a banded double sum.* Let $`W(i)` be finite sets of indices, each with at
+most {lean}`L` elements, such that every index $`k` lies in at most {lean}`L` of them. Summing
+$`a(i) \cdot b(k)` over the pairs with $`k \in W i` gives at most
+$`L (\sum a^2)^{1/2} (\sum b^2)^{1/2}`. No summability hypotheses are needed; both sides may be
+infinite. -/
 theorem tsum_sum_mul_le_of_card_le {ι : Type*} [DecidableEq ι] (W : ι → Finset ι) {L : ℕ}
     (hW : ∀ i, (W i).card ≤ L) (hW' : ∀ (s : Finset ι) (k : ι), (s.filter (k ∈ W ·)).card ≤ L)
     (a b : ι → ℝ≥0∞) :
@@ -616,8 +652,8 @@ end ENNReal
 
 namespace Real
 
-/-- For `0 < p ≤ q`, the finite `ℓᵖ` expression of a nonnegative family is at most
-`#s ^ (1 / p - 1 / q)` times its `ℓ^q` expression, by weighted Hölder. -/
+/-- For $`0 < p \le q`, the finite $`\mathcal{l}^p` expression of a nonnegative family is at most
+$`\#s^{1/p - 1/q}` times its $`\mathcal{l}^q` expression, by weighted Hölder. -/
 theorem Lp_le_card_rpow_mul_Lq_of_nonneg {ι : Type*} (s : Finset ι) {f : ι → ℝ}
     (hf : ∀ i ∈ s, 0 ≤ f i) {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q) :
     (∑ i ∈ s, f i ^ p) ^ (1 / p) ≤ (s.card : ℝ) ^ (1 / p - 1 / q) *
@@ -642,9 +678,9 @@ theorem Lp_le_card_rpow_mul_Lq_of_nonneg {ι : Type*} (s : Finset ι) {f : ι �
   rw [mul_rpow (rpow_nonneg hcard _) (rpow_nonneg (hnonneg _) _),
     ← rpow_mul hcard, ← rpow_mul (hnonneg _), he₁, he₂]
 
-/-- The `ℓᵖ` expression of a finite nonnegative family dominated termwise by `c` times another is
-at most `c` times the other's: if `0 ≤ f i ≤ c * g i`, then
-`(∑ i ∈ s, f i ^ p) ^ (1 / p) ≤ c * (∑ i ∈ s, g i ^ p) ^ (1 / p)`. -/
+/-- The $`\mathcal{l}^p` expression of a finite nonnegative family dominated termwise by {lean}`c`
+times another is at most {lean}`c` times the other's: if $`0 \le f(i) \le c \cdot g(i)`, then
+{lean}`(∑ i ∈ s, f i ^ p) ^ (1 / p) ≤ c * (∑ i ∈ s, g i ^ p) ^ (1 / p)`. -/
 theorem Lp_le_mul_Lp_of_nonneg {ι : Type*} (s : Finset ι) {f g : ι → ℝ} {p c : ℝ} (hp : 0 < p)
     (hc : 0 ≤ c) (hf : ∀ i ∈ s, 0 ≤ f i) (hfg : ∀ i ∈ s, f i ≤ c * g i) :
     (∑ i ∈ s, f i ^ p) ^ (1 / p) ≤ c * (∑ i ∈ s, g i ^ p) ^ (1 / p) := by
@@ -658,18 +694,19 @@ theorem Lp_le_mul_Lp_of_nonneg {ι : Type*} (s : Finset ι) {f g : ι → ℝ} {
         rw [← Finset.mul_sum, mul_rpow_of_nonneg_left (rpow_nonneg hc p), one_div,
           rpow_rpow_inv hc hp.ne']
 
-/-- The finite `ℓᵖ` expression of a constant `t ≥ 0` over `s` is `#s ^ (1 / p) * t`. -/
+/-- The finite $`\mathcal{l}^p` expression of a constant $`t \ge 0` over {lean}`s` is
+$`\#s^{1/p} \cdot t`. -/
 theorem Lp_const_of_nonneg {ι : Type*} (s : Finset ι) {t p : ℝ} (ht : 0 ≤ t) (hp : p ≠ 0) :
     (∑ _i ∈ s, t ^ p) ^ (1 / p) = (s.card : ℝ) ^ (1 / p) * t := by
   rw [Finset.sum_const, nsmul_eq_mul, mul_rpow s.card.cast_nonneg (rpow_nonneg ht p), one_div,
     rpow_rpow_inv ht hp]
 
-/-- **Hölder's inequality with three factors.** For nonnegative `w`, `f` and `p ≥ 1`,
-`∑ w f ≤ (∑ w) ^ (1 - 1 / p) * (∑ w ^ 2) ^ (1 / (2 p)) * (∑ f ^ (2 p)) ^ (1 / (2 p))`: the
-weighted Hölder inequality `∑ w f ≤ (∑ w) ^ (1 - 1 / p) * (∑ w f ^ p) ^ (1 / p)` followed by
-Cauchy–Schwarz for `w` and `f ^ p`. This is the form in which Burgess's method separates the
-multiplicity of a residue, through the first two moments of the count `w`, from the moment of the
-short character sums `f`. -/
+/-- *Hölder's inequality with three factors.* For nonnegative {lean}`w`, {lean}`f` and $`p \ge 1`,
+$`\sum w f \le (\sum w)^{1 - 1/p} \cdot (\sum w^2)^{1/(2p)} \cdot (\sum f^{2p})^{1/(2p)}`: the
+weighted Hölder inequality $`\sum w f \le (\sum w)^{1 - 1/p} \cdot (\sum w f^p)^{1/p}` followed by
+Cauchy–Schwarz for {lean}`w` and $`f^p`. This is the form in which Burgess's method separates the
+multiplicity of a residue, through the first two moments of the count {lean}`w`, from the moment of
+the short character sums {lean}`f`. -/
 theorem inner_le_weight_mul_sq_mul_Lp_of_nonneg {ι : Type*} (s : Finset ι) {p : ℝ} (hp : 1 ≤ p)
     (w f : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hf : ∀ i, 0 ≤ f i) :
     ∑ i ∈ s, w i * f i ≤ (∑ i ∈ s, w i) ^ (1 - p⁻¹) * (∑ i ∈ s, w i ^ 2) ^ (2 * p)⁻¹ *
@@ -693,8 +730,9 @@ theorem inner_le_weight_mul_sq_mul_Lp_of_nonneg {ι : Type*} (s : Finset ι) {p 
         rw [mul_rpow (rpow_nonneg hX _) (rpow_nonneg hY _), ← rpow_mul hX, ← rpow_mul hY,
           ← mul_inv, mul_assoc]
 
-/-- **Arithmetic and geometric means** for nonnegative numbers, comparing the product with the
-root mean square: `∏ i ∈ s, σ i ≤ (√(∑ i ∈ s, σ i ^ 2) / √#s) ^ #s`. -/
+/-- *Arithmetic and geometric means* for nonnegative numbers, comparing the product with the root
+mean square:
+$`\prod_{i \in s} \sigma(i) \le (\sqrt{\sum_{i \in s} \sigma(i)^2} / \sqrt{\#s})^{\#s}`. -/
 theorem prod_le_sqrt_sum_sq_div_sqrt_card_pow {ι : Type*} (s : Finset ι) (σ : ι → ℝ)
     (hσ : ∀ i ∈ s, 0 ≤ σ i) :
     ∏ i ∈ s, σ i ≤ (√(∑ i ∈ s, σ i ^ 2) / √(s.card : ℝ)) ^ s.card := by
@@ -714,9 +752,10 @@ theorem prod_le_sqrt_sum_sq_div_sqrt_card_pow {ι : Type*} (s : Finset ι) (σ :
   exact (pow_le_pow_iff_left₀ (Finset.prod_nonneg hσ)
     (pow_nonneg (div_nonneg (sqrt_nonneg _) (sqrt_nonneg _)) _) two_ne_zero).mp hamgm
 
-/-- **Equality case of the arithmetic and geometric means** for nonnegative numbers, compared with
-the root mean square: `∏ i ∈ s, σ i = (√(∑ i ∈ s, σ i ^ 2) / √#s) ^ #s` exactly when all the
-`σ i` agree. -/
+/-- *Equality case of the arithmetic and geometric means* for nonnegative numbers, compared with the
+root mean square:
+$`\prod_{i \in s} \sigma(i) = (\sqrt{\sum_{i \in s} \sigma(i)^2} / \sqrt{\#s})^{\#s}` exactly when
+all the $`\sigma i` agree. -/
 theorem prod_eq_sqrt_sum_sq_div_sqrt_card_pow_iff {ι : Type*} (s : Finset ι) (σ : ι → ℝ)
     (hσ : ∀ i ∈ s, 0 ≤ σ i) :
     ∏ i ∈ s, σ i = (√(∑ i ∈ s, σ i ^ 2) / √(s.card : ℝ)) ^ s.card ↔
@@ -749,8 +788,8 @@ theorem prod_eq_sqrt_sum_sq_div_sqrt_card_pow_iff {ι : Type*} (s : Finset ι) (
   exact forall₂_congr fun j hj ↦ forall₂_congr fun k hk ↦
     pow_left_inj₀ (hσ j hj) (hσ k hk) two_ne_zero
 
-/-- **Arithmetic and geometric means** for nonnegative numbers, with natural powers:
-`∏ i ∈ s, a i ≤ ((∑ i ∈ s, a i) / #s) ^ #s`. -/
+/-- *Arithmetic and geometric means* for nonnegative numbers, with natural powers:
+$`\prod_{i \in s} a(i) \le ((\sum_{i \in s} a(i)) / \#s)^{\#s}`. -/
 theorem prod_le_sum_div_card_pow {ι : Type*} (s : Finset ι) (a : ι → ℝ)
     (ha : ∀ i ∈ s, 0 ≤ a i) : ∏ i ∈ s, a i ≤ ((∑ i ∈ s, a i) / s.card) ^ s.card := by
   have h1 := prod_le_sqrt_sum_sq_div_sqrt_card_pow s (fun i ↦ √(a i)) fun _ _ ↦ sqrt_nonneg _
@@ -769,8 +808,9 @@ namespace Multiset
 
 variable (s : Multiset ℝ)
 
-/-- **Maclaurin's inequalities**: if `σ_1(s), …, σ_l(s) > 0`, then the elementary symmetric means
-`S_j = σ_j(s) / binom(card s, j)` satisfy `S_l^{1/l} ≤ S_k^{1/k}` for `1 ≤ k ≤ l`. -/
+/-- *Maclaurin's inequalities*: if $`\sigma_1(s), \ldots, \sigma_l(s) > 0`, then the elementary
+symmetric means $`S_j = \sigma_j(s) / \operatorname{binom}(\operatorname{card} s, j)` satisfy
+$`S_l^{1/l} \le S_k^{1/k}` for $`1 \le k \le l`. -/
 theorem esymm_div_choose_rpow_le_rpow {k l : ℕ} (hk : 1 ≤ k) (hkl : k ≤ l)
     (hpos : ∀ j ∈ Finset.Icc 1 l, 0 < s.esymm j) :
     (s.esymm l / (card s).choose l) ^ (1 / (l : ℝ)) ≤
@@ -785,10 +825,11 @@ theorem esymm_div_choose_rpow_le_rpow {k l : ℕ} (hk : 1 ≤ k) (hkl : k ≤ l)
     ← Real.rpow_mul hk₀.le] at hroot
   convert hroot using 2 <;> field_simp
 
-/-- **Maclaurin's inequalities** for nonnegative reals: if every element of `s` is nonnegative,
-then the elementary symmetric means `S_j = σ_j(s) / binom(card s, j)` satisfy
-`S_l^{1/l} ≤ S_k^{1/k}` for `1 ≤ k ≤ l`. At `k = 1` and `l = card s` this is the inequality of
-arithmetic and geometric means. -/
+/-- *Maclaurin's inequalities* for nonnegative reals: if every element of {lean}`s` is nonnegative,
+then the elementary symmetric means
+$`S_j = \sigma_j(s) / \operatorname{binom}(\operatorname{card} s, j)` satisfy
+$`S_l^{1/l} \le S_k^{1/k}` for $`1 \le k \le l`. At $`k = 1` and {lean}`l = card s` this is the
+inequality of arithmetic and geometric means. -/
 theorem esymm_div_choose_rpow_le_rpow_of_nonneg {k l : ℕ} (hk : 1 ≤ k) (hkl : k ≤ l)
     (hs : ∀ a ∈ s, 0 ≤ a) :
     (s.esymm l / (card s).choose l) ^ (1 / (l : ℝ)) ≤

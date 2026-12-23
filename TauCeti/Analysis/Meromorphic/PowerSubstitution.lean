@@ -9,29 +9,34 @@ public import TauCeti.Analysis.Analytic.PowerSubstitution
 public import TauCeti.Analysis.Meromorphic.LaurentSeries
 public import TauCeti.Analysis.Meromorphic.Pullback
 public import TauCeti.RingTheory.LaurentSeries.Ramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansion under a ramified power substitution
 
-Pullback of meromorphic germs by `z ↦ z ^ d`, for a positive integer `d`, agrees with
-formal exponent expansion `X ↦ X ^ d`. Thus the analytic map on the local coefficient
+Pullback of meromorphic germs by $`z \mapsto z^d`, for a positive integer $`d`, agrees with
+formal exponent expansion $`X \mapsto X^d`. Thus the analytic map on the local coefficient
 field and the formal map on Laurent expansions commute. This is the coefficient-field
 comparison for the local power model of a branched cover. In particular, only exponents
-divisible by `d` occur after pullback, including among the negative exponents.
+divisible by $`d` occur after pullback, including among the negative exponents.
 
 ## Main declarations
 
-* `TauCeti.meromorphicGerms.pullbackPow`: pullback by a positive power at zero.
-* `TauCeti.meromorphicGerms.laurentSeries_pullbackPow`: compatibility with formal expansion.
-* `TauCeti.meromorphicGerms.coeff_laurentSeries_pullbackPow_mul` and
-  `TauCeti.meromorphicGerms.coeff_laurentSeries_pullbackPow_of_not_dvd`: the coefficient formulas.
+* {forward}`TauCeti.meromorphicGerms.pullbackPow`: pullback by a positive power at zero.
+* {forward}`TauCeti.meromorphicGerms.laurentSeries_pullbackPow`: compatibility with formal
+  expansion.
+* {forward}`TauCeti.meromorphicGerms.coeff_laurentSeries_pullbackPow_mul` and
+  {forward}`TauCeti.meromorphicGerms.coeff_laurentSeries_pullbackPow_of_not_dvd`: the coefficient
+  formulas.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §§1–2 (meromorphic functions and
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §§1–2 (meromorphic functions and
   the local power model).
 
-The constructions reuse `TauCeti.meromorphicGerms.pullback` and `LaurentSeries.expand`.
+The constructions reuse {name}`TauCeti.meromorphicGerms.pullback` and {name}`LaurentSeries.expand`.
 -/
 
 public noncomputable section
@@ -42,7 +47,7 @@ namespace TauCeti.meromorphicGerms
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- Pullback of meromorphic germs at zero by `z ↦ z ^ d`. Positive powers preserve
+/-- Pullback of meromorphic germs at zero by $`z \mapsto z^d`. Positive powers preserve
 punctured neighbourhoods, so this does not depend on the value of a representative at zero. -/
 def pullbackPow (d : ℕ+) : meromorphicGerms 𝕜 0 →ₐ[𝕜] meromorphicGerms 𝕜 0 :=
   { pullback (fun z ↦ z ^ (d : ℕ)) (by fun_prop) (zero_pow d.ne_zero)
@@ -78,7 +83,7 @@ theorem pullbackPow_mk (d : ℕ+) (f : 𝕜 → 𝕜) (hf : MeromorphicAt f 0) :
   apply Subtype.ext
   simp only [coe_pullbackPow, coe_mk, Germ.coe_compTendsto, Function.comp_def]
 
-/-- The coordinate pulls back to its `d`-th power. -/
+/-- The coordinate pulls back to its {lean}`d`-th power. -/
 @[simp]
 theorem pullbackPow_coordinate (d : ℕ+) :
     pullbackPow d (coordinate (0 : 𝕜)) = coordinate 0 ^ (d : ℕ) := by
@@ -117,8 +122,8 @@ theorem laurentSeries_pullbackPow (d : ℕ+) (φ : meromorphicGerms 𝕜 0) :
     LaurentSeries.expand_coe, taylorSeries_comp_pow hh (d : ℕ) d.ne_zero]
   simp only [Nat.cast_mul, mul_neg]
 
-/-- After power pullback, the coefficient at exponent `d * n` is the original coefficient
-at exponent `n`, including when `n` is negative. -/
+/-- After power pullback, the coefficient at exponent $`d \cdot n` is the original coefficient
+at exponent {lean}`n`, including when {lean}`n` is negative. -/
 @[simp]
 theorem coeff_laurentSeries_pullbackPow_mul (d : ℕ+) (φ : meromorphicGerms 𝕜 0) (n : ℤ) :
     (laurentSeries 0 (pullbackPow d φ)).coeff ((d : ℤ) * n) =

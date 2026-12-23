@@ -11,21 +11,25 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Subcategory
 public import TauCeti.Analysis.Meromorphic.RegularSingular
 public import TauCeti.CategoryTheory.ObjectProperty.Kernels
 import TauCeti.CategoryTheory.ObjectProperty.FiniteProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of regular singular q-difference modules
 
-For a complex unit `q`, regular singular `q`-difference modules over `ℂ({z})` form a full
-subcategory `(isRegularSingular q).FullSubcategory` of
-`FrobeniusModuleCat (meromorphicGerms.rescale q).toRingEquiv.toRingHom`.
-Because regular singularity is closed under isomorphisms, subobjects, quotients, direct sums,
-tensor products, duals, and contains the zero module and unit module, this full subcategory is
-both an abelian category (with exact inclusion into all difference modules) and a rigid symmetric
-monoidal category.
+For a complex unit $`q`, regular singular $`q`-difference modules over $`\mathbb{C}(\{z\})` form a
+full subcategory
+{forward_lean (ns := TauCeti.FrobeniusModuleCat)}`(isRegularSingular q).FullSubcategory` of
+{forward_lean (ns := TauCeti.FrobeniusModuleCat)}`FrobeniusModuleCat (meromorphicGerms.rescale q).toRingEquiv.toRingHom`.
+Because regular singularity
+is closed under isomorphisms, subobjects, quotients, direct sums, tensor products, duals, and
+contains the zero module and unit module, this full subcategory is both an abelian category (with
+exact inclusion into all difference modules) and a rigid symmetric monoidal category.
 
 ## References
 
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. ÉNS **36** (2003),
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. ÉNS *36* (2003),
   §2.1.
 -/
 
@@ -38,7 +42,8 @@ namespace TauCeti.FrobeniusModuleCat
 
 open holomorphicStructureSheaf
 
-/-- The object property selecting regular singular `q`-difference modules over `ℂ({z})`. -/
+/-- The object property selecting regular singular {lean}`q`-difference modules over
+$`\mathbb{C}(\{z\})`. -/
 def isRegularSingular (q : ℂˣ) :
     ObjectProperty (FrobeniusModuleCat (meromorphicGerms.rescale q).toRingEquiv.toRingHom) :=
   fun M ↦ M.IsRegularSingular

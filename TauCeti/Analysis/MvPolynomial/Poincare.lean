@@ -8,32 +8,38 @@ module
 public import TauCeti.Analysis.MvPolynomial.PolynomialSpace
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.MvPolynomial.PoincareLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré lemma on Euclidean polynomial spaces
 
-`TauCeti.polynomialsDegLE ι m` is the space of real functions on `EuclideanSpace ℝ ι` represented
-by formal polynomials of total degree at most `m`. Building on the analytic calculus, open-set
-rigidity, and derivative identities in `TauCeti.Analysis.MvPolynomial.PolynomialSpace` and formal
-derivative extensionality (`MvPolynomial.pderiv.ext`) in `TauCeti.Algebra.MvPolynomial.PDeriv`,
-this file transports the formal polynomial Poincaré lemma (`MvPolynomial.exists_pderiv_eq`) to
-functions in `polynomialsDegLE`:
+{forward_lean}`TauCeti.polynomialsDegLE ι m` is the space of real functions on
+{forward_lean}`EuclideanSpace ℝ ι` represented by formal polynomials of total degree at most $`m`.
+Building on the analytic calculus, open-set rigidity, and derivative identities in
+{module}`TauCeti.Analysis.MvPolynomial.PolynomialSpace` and formal derivative extensionality
+({name}`MvPolynomial.pderiv.ext`) in {module}`TauCeti.Algebra.MvPolynomial.PDeriv`, this file
+transports the formal polynomial Poincaré lemma ({name}`MvPolynomial.exists_pderiv_eq`) to functions
+in {forward_lean (ns := TauCeti)}`polynomialsDegLE`:
 
-A finite family `p : ι → EuclideanSpace ℝ ι → ℝ` in `polynomialsDegLE ι m` whose coordinate
-derivatives satisfy `fderiv ℝ (p i) x (single j 1) = fderiv ℝ (p j) x (single i 1)` is the
-coordinate gradient of a polynomial function `q ∈ polynomialsDegLE ι (m + 1)`, uniquely
-determined after prescribing `q 0`.
+A finite family {forward_lean (ns := TauCeti)}`p : ι → EuclideanSpace ℝ ι → ℝ` in
+{forward_lean (ns := TauCeti)}`polynomialsDegLE ι m` whose coordinate derivatives satisfy
+$`\operatorname{fderiv}(\mathbb{R}, p(i), x, \operatorname{single}(j, 1)) = \operatorname{fderiv}(\mathbb{R}, p(j), x, \operatorname{single}(i, 1))`
+is the coordinate gradient of a polynomial function
+{forward_lean (ns := TauCeti)}`q ∈ polynomialsDegLE ι (m + 1)`, uniquely determined after
+prescribing $`q(0)`.
 
 ## Main results
 
-* `TauCeti.exists_mem_polynomialsDegLE_fderiv_single_eq`,
-  `TauCeti.existsUnique_mem_polynomialsDegLE_fderiv_single_eq`,
-  `TauCeti.exists_mem_polynomialsDegLE_gradient_eq`: the Euclidean polynomial Poincaré lemma with
-  degree control.
+* {forward}`TauCeti.exists_mem_polynomialsDegLE_fderiv_single_eq`,
+  {forward}`TauCeti.existsUnique_mem_polynomialsDegLE_fderiv_single_eq`,
+  {forward}`TauCeti.exists_mem_polynomialsDegLE_gradient_eq`: the Euclidean polynomial Poincaré
+  lemma with degree control.
 
 ## References
 
-* S. C. Brenner, L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner, L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Springer (2008), §4.3.
 -/
 
@@ -50,10 +56,12 @@ open scoped Gradient
 
 section Poincare
 
-/-- **Polynomial Poincaré lemma on `EuclideanSpace ℝ ι`.** If `p : ι → EuclideanSpace ℝ ι → ℝ` is
-a family of polynomial functions of total degree at most `m` whose coordinate partial derivatives
-commute, then there exists `q ∈ polynomialsDegLE ι (m + 1)` whose coordinate partial derivatives
-are the `p i`. -/
+/-- *Polynomial Poincaré lemma on {lean}`EuclideanSpace ℝ ι`.* If
+{lean}`p : ι → EuclideanSpace ℝ ι → ℝ` is a family of polynomial functions of total degree at most
+{lean}`m` whose coordinate partial derivatives commute, then there exists
+{forward_lean}`q ∈ polynomialsDegLE ι (m + 1)` whose coordinate partial derivatives are the
+{lean}`fun i => p i`.
+-/
 theorem exists_mem_polynomialsDegLE_fderiv_single_eq {ι : Type*} [Finite ι] [DecidableEq ι]
     {m : ℕ} {p : ι → EuclideanSpace ℝ ι → ℝ} (hp : ∀ i, p i ∈ polynomialsDegLE ι m)
     (hclosed : ∀ i j x, fderiv ℝ (p i) x (EuclideanSpace.single j 1) =
@@ -74,8 +82,8 @@ theorem exists_mem_polynomialsDegLE_fderiv_single_eq {ι : Type*} [Finite ι] [D
     exact (mem_restrictTotalDegree ι (m + 1) Q).mp hQdeg
   · rw [Q.fderiv_polynomialEvalₗ_single, hQp i, hPeval i]
 
-/-- A closed family in `polynomialsDegLE ι m` admits a unique potential in
-`polynomialsDegLE ι (m + 1)` with any prescribed value at `0`. -/
+/-- A closed family in {lean}`polynomialsDegLE ι m` admits a unique potential in
+{lean}`polynomialsDegLE ι (m + 1)` with any prescribed value at $`0`. -/
 theorem existsUnique_mem_polynomialsDegLE_fderiv_single_eq {ι : Type*} [Finite ι] [DecidableEq ι]
     {m : ℕ} {p : ι → EuclideanSpace ℝ ι → ℝ} (hp : ∀ i, p i ∈ polynomialsDegLE ι m)
     (hclosed : ∀ i j x, fderiv ℝ (p i) x (EuclideanSpace.single j 1) =
@@ -105,8 +113,8 @@ theorem existsUnique_mem_polynomialsDegLE_fderiv_single_eq {ι : Type*} [Finite 
   · have h0 : polynomialEvalₗ ι Q' 0 = polynomialEvalₗ ι Q 0 := by rw [hQ', hQ, hq'0, hq0]
     simpa only [polynomialEvalₗ_apply, PiLp.zero_apply, ← Pi.zero_def, eval_zero] using h0
 
-/-- Full Euclidean form of `exists_mem_polynomialsDegLE_fderiv_single_eq`, recording both the
-directional Fréchet derivative and the gradient expansion of the potential `q`. -/
+/-- Full Euclidean form of {name}`exists_mem_polynomialsDegLE_fderiv_single_eq`, recording both the
+directional Fréchet derivative and the gradient expansion of the potential $`q`. -/
 theorem exists_mem_polynomialsDegLE_gradient_eq {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ℕ}
     {p : ι → EuclideanSpace ℝ ι → ℝ} (hp : ∀ i, p i ∈ polynomialsDegLE ι m)
     (hclosed : ∀ i j x, fderiv ℝ (p i) x (EuclideanSpace.single j 1) =

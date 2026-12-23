@@ -14,35 +14,39 @@ import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.Topology.Algebra.MvPolynomial
 import TauCeti.MeasureTheory.Integral.Bochner.Markov
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supports of measures from their moments
 
-For a measure `μ` on `ℝ^ι` with every polynomial integrable, this file reads off sets carrying `μ`
-from its moments.
+For a measure $`\mu` on $`\mathbb{R}^{\iota}` with every polynomial integrable, this file reads off
+sets carrying $`\mu` from its moments.
 
 ## Main statements
 
-* `TauCeti.measure_compl_eq_zero_iff_integral_pow_le`: **supports from moment growth**. The
-  measure `μ` is carried by `{x | |gⱼ(x)| ≤ cⱼ for all j}` exactly when
-  `∫ gⱼ^{2n} dμ ≤ Mⱼ cⱼ^{2n}` for all `n` and some `Mⱼ`.
-* `TauCeti.Measure.ext_of_forall_integral_eval_eq_of_support`: a finite measure carried by a
-  compact set is determined by its moments among all measures with finite moments.
-* `TauCeti.integral_eq_zero_and_measure_compl_zeroLocus`: **support in a zero set**. For countable
-  `ι`, if `∫ p dμ ≥ 0` for every `p` in an ideal `I`, then `∫ p dμ = 0` on `I` and `μ` is carried
-  by the zero set of `I`.
+* {forward}`TauCeti.measure_compl_eq_zero_iff_integral_pow_le`: *supports from moment growth*. The
+  measure $`\mu` is carried by $`\{x \mid |g_j(x)| \le c_j \text{ for all } j\}` exactly when
+  $`\int g_j^{2n} \, d\mu \le M_j c_j^{2n}` for all $`n` and some $`M_j`.
+* {forward}`TauCeti.Measure.ext_of_forall_integral_eval_eq_of_support`: a finite measure carried by
+  a compact set is determined by its moments among all measures with finite moments.
+* {forward}`TauCeti.integral_eq_zero_and_measure_compl_zeroLocus`: *support in a zero set*. For
+  countable $`\iota`, if $`\int p \, d\mu \ge 0` for every $`p` in an ideal $`I`, then
+  $`\int p \, d\mu = 0` on $`I` and $`\mu` is carried by the zero set of $`I`.
 
 ## Implementation notes
 
-For moment growth, Markov's inequality gives `μ{|g| ≥ γ} ≤ M (c/γ)^{2n} → 0` for `γ > c`, and
-`{|g| > c}` is the countable union of the sets `{|g| ≥ c + 1/(k + 1)}`. For the zero set,
-`±p ∈ I` gives `∫ p dμ = 0`, `p² ∈ I` gives `p = 0` almost everywhere, and since `ℝ[X_i]` has
-countable dimension for countable `ι`, the zero set of `I` is that of countably many elements of
-`I`. Determinacy in infinitely many variables reduces to the marginals in finitely many variables.
+For moment growth, Markov's inequality gives $`\mu\{|g| \ge \gamma\} \le M (c/\gamma)^{2n} \to 0`
+for $`\gamma > c`, and $`\{|g| > c\}` is the countable union of the sets
+$`\{|g| \ge c + 1/(k + 1)\}`. For the zero set, $`\pm p \in I` gives $`\int p \, d\mu = 0`,
+$`p^2 \in I` gives $`p = 0` almost everywhere, and since $`\mathbb{R}[X_i]` has countable dimension
+for countable $`\iota`, the zero set of $`I` is that of countably many elements of $`I`. Determinacy
+in infinitely many variables reduces to the marginals in finitely many variables.
 
 ## References
 
-* K. Schmüdgen, *The Moment Problem*, Graduate Texts in Mathematics 277, Springer, 2017,
+* K. Schmüdgen, _The Moment Problem_, Graduate Texts in Mathematics 277, Springer, 2017,
   Propositions 12.15, 12.17 and 12.19, pp. 291–292.
 -/
 
@@ -54,9 +58,9 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- **Supports from moment growth.** A measure on `ℝ^ι` with every polynomial integrable is carried
-by `{x | |gⱼ(x)| ≤ cⱼ for all j}` exactly when `∫ gⱼ^{2n} dμ ≤ Mⱼ cⱼ^{2n}` for all `n` and some
-`Mⱼ`. -/
+/-- *Supports from moment growth.* A measure on $`\mathbb{R}^{\iota}` with every polynomial
+integrable is carried by $`\{x \mid |g_j(x)| \le c_j \text{ for all } j\}` exactly when
+$`\int g_j^{2n} \, d\mu \le M_j c_j^{2n}` for all $`n` and some $`M_j`. -/
 theorem measure_compl_eq_zero_iff_integral_pow_le {μ : Measure (ι → ℝ)} {m : ℕ}
     (g : Fin m → MvPolynomial ι ℝ) (c : Fin m → ℝ) (hc : ∀ j, 0 ≤ c j)
     (hμ : ∀ p : MvPolynomial ι ℝ, Integrable (fun x ↦ eval x p) μ) :
@@ -76,9 +80,9 @@ theorem measure_compl_eq_zero_iff_integral_pow_le {μ : Measure (ι → ℝ)} {m
   · rw [hcompl, measure_iUnion_null_iff]
     exact fun j ↦ measure_lt_abs_eq_zero_of_integral_pow_le (hc j) (hpow j) (hM j)
 
-/-- **Support in a zero set**, in countably many variables. If every polynomial is integrable and
-`∫ p dμ ≥ 0` for `p` in an ideal `I`, then `∫ p dμ = 0` on `I` and `μ` is carried by the zero set
-of `I`. -/
+/-- *Support in a zero set*, in countably many variables. If every polynomial is integrable and
+$`\int p \, d\mu \ge 0` for $`p` in an ideal {lean}`I`, then $`\int p \, d\mu = 0` on {lean}`I` and
+{lean}`μ` is carried by the zero set of {lean}`I`. -/
 theorem integral_eq_zero_and_measure_compl_zeroLocus [Countable ι] {μ : Measure (ι → ℝ)}
     (hμ : ∀ p : MvPolynomial ι ℝ, Integrable (fun x ↦ eval x p) μ)
     (I : Ideal (MvPolynomial ι ℝ)) (hI : ∀ p ∈ I, 0 ≤ ∫ x, eval x p ∂μ) :
@@ -147,7 +151,7 @@ private theorem ext_of_support_of_finite [Finite ι] {K : Set (ι → ℝ)}
   exact Measure.ext_of_forall_integral_monomial_eq_of_support (isCompact_closedBall 0 R) hμB hνB
     fun n ↦ by simpa using hmom (∏ i, X i ^ n i)
 
-/-- **Determinacy of compactly carried measures.** A finite measure `μ` carried by a compact set
+/-- *Determinacy of compactly carried measures.* A finite measure {lean}`μ` carried by a compact set
 is determined by its moments among all measures with every polynomial integrable. The number of
 variables need not be finite: the marginals in finitely many variables determine a finite
 measure on the product. -/

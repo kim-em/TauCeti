@@ -8,15 +8,18 @@ module
 public import Mathlib.Basic.ENNReal.BigOperators
 public import TauCeti.Analysis.Normed.Group.Real
 import TauCeti.Algebra.BigOperators.Finset.WeightedVariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weighted variance decomposition in `ℝ≥0∞`
+# The weighted variance decomposition in $`\mathbb{R}\ge0\infty`
 
-For nonnegative real weights `w i` summing to `1` and real points `b i` with weighted mean
-`m = ∑ i, w i * b i`, the weighted variance decomposition `Finset.sum_mul_sub_sq_eq` holds with
-squared extended norms in `ℝ≥0∞`:
+For nonnegative real weights $`w(i)` summing to $`1` and real points $`b(i)` with weighted mean
+$`m = \sum_i w(i) \cdot b(i)`, the weighted variance decomposition {name}`Finset.sum_mul_sub_sq_eq`
+holds with squared extended norms in $`\mathbb{R}\ge0\infty`:
 
-`∑ i, w i * ‖a - b i‖ₑ ^ 2 = ‖a - m‖ₑ ^ 2 + ∑ i, w i * ‖m - b i‖ₑ ^ 2`.
+$`\sum_i w(i) \cdot \|a - b(i)\|_e^2 = \|a - m\|_e^2 + \sum_i w(i) \cdot \|m - b(i)\|_e^2`.
 
 This is the form in which the identity enters lower Lebesgue integrals, for example when it is
 applied pointwise to quantile functions to describe quadratic Wasserstein barycenters on the real
@@ -24,7 +27,8 @@ line.
 
 ## Main results
 
-* `Finset.sum_mul_enorm_sub_sq_eq`: the weighted variance decomposition in `ℝ≥0∞`.
+* {forward}`Finset.sum_mul_enorm_sub_sq_eq`: the weighted variance decomposition in
+  $`\mathbb{R}\ge0\infty`.
 -/
 
 public section
@@ -33,10 +37,11 @@ open scoped ENNReal NNReal
 
 namespace Finset
 
-/-- **The weighted variance decomposition in `ℝ≥0∞`.** If the nonnegative weights `w i` sum to
-`1` over `s`, then for every real `a` the weighted sum `∑ i ∈ s, w i * ‖a - b i‖ₑ ^ 2` equals
-`‖a - m‖ₑ ^ 2 + ∑ i ∈ s, w i * ‖m - b i‖ₑ ^ 2`, where `m = ∑ i ∈ s, w i * b i` is the weighted
-mean of the `b i`. -/
+/-- *The weighted variance decomposition in $`\mathbb{R}\ge0\infty`.* If the nonnegative weights
+$`w(i)` sum to $`1` over {lean}`s`, then for every real {lean}`a` the weighted sum
+{lean}`∑ i ∈ s, w i * ‖a - b i‖ₑ ^ 2` equals
+$`\|a - m\|_e^2 + \sum_{i \in s} w(i) \cdot \|m - b(i)\|_e^2`, where
+$`m = \sum_{i \in s} w(i) \cdot b(i)` is the weighted mean of the $`b(i)`. -/
 theorem sum_mul_enorm_sub_sq_eq {ι : Type*} (s : Finset ι) {w : ι → ℝ≥0}
     (hw : ∑ i ∈ s, w i = 1) (a : ℝ) (b : ι → ℝ) :
     ∑ i ∈ s, (w i : ℝ≥0∞) * ‖a - b i‖ₑ ^ 2 =

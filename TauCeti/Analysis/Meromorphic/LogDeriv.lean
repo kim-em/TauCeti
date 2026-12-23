@@ -10,13 +10,16 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 import TauCeti.Analysis.Calculus.LogDeriv.Symmetry
 import TauCeti.Analysis.Contour.Argument.Principle
 import TauCeti.Analysis.Meromorphic.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite part of a logarithmic derivative
 
-At a point of finite meromorphic order `n`, the logarithmic derivative has at most a simple
-pole. `TauCeti.logDerivFinitePart` extracts the value of the regular part, after subtracting
-`n / (z - a)`. This is also the constant used in removing the main terms from Riesz integrals.
+At a point of finite meromorphic order $`n`, the logarithmic derivative has at most a simple pole.
+{forward}`TauCeti.logDerivFinitePart` extracts the value of the regular part, after subtracting
+$`n / (z - a)`. This is also the constant used in removing the main terms from Riesz integrals.
 -/
 
 public section
@@ -25,8 +28,8 @@ open ComplexConjugate Filter Topology
 
 namespace TauCeti
 
-/-- The constant Laurent coefficient of `logDeriv f` at `a`, obtained by subtracting its
-principal part and taking the value of the meromorphic normal form at `a`. -/
+/-- The constant Laurent coefficient of {lean}`logDeriv f` at {lean}`a`, obtained by subtracting its
+principal part and taking the value of the meromorphic normal form at {lean}`a`. -/
 noncomputable def logDerivFinitePart (f : ℂ → ℂ) (a : ℂ) : ℂ :=
   toMeromorphicNFAt (fun z ↦ logDeriv f z - (meromorphicOrderAt f a).untop₀ / (z - a)) a a
 
@@ -47,7 +50,7 @@ theorem _root_.AnalyticAt.logDerivFinitePart_eq {f g : ℂ → ℂ} {a : ℂ} (h
     ((toMeromorphicNFAt_eq_self.mpr hg.meromorphicNFAt).eventuallyEq)).eq_of_nhds
 
 /-- Subtracting the principal part of a logarithmic derivative leaves an analytic germ,
-including for a function that is identically zero near `a`. -/
+including for a function that is identically zero near {lean}`a`. -/
 theorem _root_.MeromorphicAt.exists_analyticAt_logDeriv_sub_order_div
     {f : ℂ → ℂ} {a : ℂ} (hf : MeromorphicAt f a) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g a ∧
@@ -68,8 +71,8 @@ theorem _root_.AnalyticAt.logDerivFinitePart_eq_logDeriv {f : ℂ → ℂ} {a : 
   (hf.logDeriv ha).logDerivFinitePart_eq
     (by simp [hf.meromorphicNFAt.meromorphicOrderAt_eq_zero_iff.mpr ha])
 
-/-- The finite part of the logarithmic derivative of a reflected function at `a` is the
-conjugate of the original finite part at `conj a`. -/
+/-- The finite part of the logarithmic derivative of a reflected function at {lean}`a` is the
+conjugate of the original finite part at {lean}`conj a`. -/
 @[simp] theorem logDerivFinitePart_conj_conj (f : ℂ → ℂ) (a : ℂ) :
     logDerivFinitePart (conj ∘ f ∘ conj) a = conj (logDerivFinitePart f (conj a)) := by
   have h := congrFun (toMeromorphicNFAt_conj_conj

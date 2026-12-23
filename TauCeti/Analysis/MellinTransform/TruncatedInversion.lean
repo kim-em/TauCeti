@@ -6,28 +6,34 @@ Authors: Robby Sneiderman, The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.MellinInversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated Mellin inversion as truncated Fourier inversion
 
-For `x > 0`, the symmetric truncation at height `T` of Mathlib's Mellin inversion integral,
-`(1 / 2π) ∫_{-T}^{T} x^{-(σ + iy)} • 𝓜f(σ + iy) dy`, is `x^{-σ}` times the truncation at height
-`T / 2π` of the inverse Fourier integral of `h(u) = e^{-σu} f(e^{-u})` at `u = -log x`. This is
-the Mellin-to-Fourier step in the proof of pointwise convergence of truncated Mellin inversion:
-any convergence theorem for truncated Fourier inversion at `-log x` transfers to the Mellin
-truncations at `x`. The identity holds for every `f` and `T`, with no integrability assumption,
-because Mathlib's `mellin_eq_fourier` does.
+For $`x > 0`, the symmetric truncation at height $`T` of Mathlib's Mellin inversion integral,
+$`\frac{1}{2\pi} \int_{-T}^{T} x^{-(\sigma + iy)} \cdot \mathcal{M}f(\sigma + iy)\, dy`, is
+$`x^{-\sigma}` times the truncation at height $`T / 2\pi` of the inverse Fourier integral of
+$`h(u) = e^{-\sigma u} f(e^{-u})` at $`u = -\log x`. This is the Mellin-to-Fourier step in the proof
+of pointwise convergence of truncated Mellin inversion: any convergence theorem for truncated
+Fourier inversion at $`-\log x` transfers to the Mellin truncations at $`x`. The identity holds for
+every $`f` and $`T`, with no integrability assumption, because Mathlib's {name}`mellin_eq_fourier`
+does.
 
 ## Main results
 
-* `TauCeti.intervalIntegral_cpow_smul_mellin_eq`: the truncated Mellin inversion integral as a
-  truncated inverse Fourier integral.
+* {forward}`TauCeti.intervalIntegral_cpow_smul_mellin_eq`: the truncated Mellin inversion integral
+  as a truncated inverse Fourier integral.
 
 ## References
 
 Adapted from Robby Sneiderman's bilateral Laplace inversion in the Prime Number Theorem and more
-project, `PrimeNumberTheoremAnd/LaplaceInversion.lean`
-(<https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>, revision `19a7a38`), which proves
+project,
+[PrimeNumberTheoremAnd/LaplaceInversion.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/19a7a38/PrimeNumberTheoremAnd/LaplaceInversion.lean)
+({url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`, revision
+[19a7a38](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/commit/19a7a38)), which proves
 the Laplace and multiplicative forms by the same reduction to Fourier inversion.
 -/
 
@@ -40,9 +46,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace TauCeti
 
-/-- The truncated Mellin inversion integral of `f` on the line `Re s = σ` at `x > 0` is `x^{-σ}`
-times the truncated inverse Fourier integral of `u ↦ e^{-σu} f(e^{-u})` at `-log x`, the height
-being divided by `2π`. -/
+/-- The truncated Mellin inversion integral of {lean}`f` on the line $`\operatorname{Re} s = \sigma`
+at $`x > 0` is $`x^{-\sigma}` times the truncated inverse Fourier integral of
+$`u \mapsto e^{-\sigma u} f(e^{-u})` at $`-\log x`, the height being divided by $`2\pi`. -/
 theorem intervalIntegral_cpow_smul_mellin_eq (f : ℝ → E) (σ : ℝ) {x : ℝ} (hx : 0 < x) (T : ℝ) :
     (1 / (2 * π)) • ∫ y in -T..T, (x : ℂ) ^ (-(σ + y * I)) • mellin f (σ + y * I) =
       (x : ℂ) ^ (-σ : ℂ) • ∫ t in -(T / (2 * π))..T / (2 * π),

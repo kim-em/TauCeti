@@ -8,47 +8,55 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import TauCeti.Analysis.NonlinearEquations.AffineCovariant
 import TauCeti.Analysis.Calculus.MeanValue.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Predictors for continuation methods
 
-In a continuation method a solution curve `s ↦ x(s)` of a parameter-dependent equation
-`f(x, s) = 0` is followed from `s = 0` by predicting a starting point `x̂(s)` and correcting it
-with Newton's method for `f(·, s)`. A predictor `x̂` has *order* `p` with constant `η` on
-`[-ε, ε]` if `‖x(s) - x̂(s)‖ ≤ η |s| ^ p` for `|s| ≤ ε`.
+In a continuation method a solution curve $`s \mapsto x(s)` of a parameter-dependent equation
+$`f(x, s) = 0` is followed from $`s = 0` by predicting a starting point $`\hat{x}(s)` and correcting
+it with Newton's method for $`f(\cdot, s)`. A predictor $`\hat{x}` has _order_ $`p` with constant
+$`\eta` on $`[-\varepsilon, \varepsilon]` if $`\|x(s) - \hat{x}(s)\| \le \eta |s|^p` for
+$`|s| \le \varepsilon`.
 
-The classical predictor `x̂(s) = x(0)` has order `1` with constant a bound of `‖x'‖` on
-`[-ε, ε]`, and the tangent predictor `x̂(s) = x(0) + s x'(0)` has order `2` with constant `C / 2`
-for a bound `C` of `‖x''‖` on `[-ε, ε]`. Derivatives are taken within `[-ε, ε]`, and neither
-`x'` nor `x''` needs to be continuous: both bounds come from mean value inequalities.
+The classical predictor $`\hat{x}(s) = x(0)` has order $`1` with constant a bound of $`\|x'\|` on
+$`[-\varepsilon, \varepsilon]`, and the tangent predictor $`\hat{x}(s) = x(0) + s x'(0)` has order
+$`2` with constant $`C / 2` for a bound $`C` of $`\|x''\|` on $`[-\varepsilon, \varepsilon]`.
+Derivatives are taken within $`[-\varepsilon, \varepsilon]`, and neither $`x'` nor $`x''` needs to
+be continuous: both bounds come from mean value inequalities.
 
-If `f(·, s)` satisfies the hypotheses of the affine-covariant local Newton theorem on a set `D`
-with constant `ω`, then Newton's method from the predicted point `x̂(s) ∈ D` converges to `x(s)`
-as soon as `η |s| ^ p < 2 / ω` and `B(x(s), η |s| ^ p) ⊆ D`.
+If $`f(\cdot, s)` satisfies the hypotheses of the affine-covariant local Newton theorem on a set
+$`D` with constant $`\omega`, then Newton's method from the predicted point $`\hat{x}(s) \in D`
+converges to $`x(s)` as soon as $`\eta |s|^p < 2 / \omega` and $`B(x(s), \eta |s|^p) \subseteq D`.
 
 ## Main definitions
 
-* `TauCeti.IsPredictorOfOrder x xHat p η ε`: `‖x s - xHat s‖ ≤ η |s| ^ p` for `|s| ≤ ε`.
+* {forward}`TauCeti.IsPredictorOfOrder` $`x` $`xHat` $`p` $`η` $`ε`:
+  $`\|x(s) - \operatorname{xHat}(s)\| \le \eta |s|^p` for $`|s| \le \varepsilon`.
 
 ## Main results
 
-* `TauCeti.isPredictorOfOrder_iff`, `TauCeti.IsPredictorOfOrder.norm_sub_le`,
-  `TauCeti.IsPredictorOfOrder.mono`: the definition, its use at one parameter value, and
+* {forward}`TauCeti.isPredictorOfOrder_iff`, {forward}`TauCeti.IsPredictorOfOrder.norm_sub_le`,
+  {forward}`TauCeti.IsPredictorOfOrder.mono`: the definition, its use at one parameter value, and
   monotonicity in the constant and the interval.
-* `TauCeti.isPredictorOfOrder_const`: the classical predictor has order `1`.
-* `TauCeti.isPredictorOfOrder_tangent`: the tangent predictor has order `2`.
-* `TauCeti.tendsto_newtonSeq_predictor`: Newton's method from the predicted point converges to
-  the point of the curve.
+* {forward}`TauCeti.isPredictorOfOrder_const`: the classical predictor has order $`1`.
+* {forward}`TauCeti.isPredictorOfOrder_tangent`: the tangent predictor has order $`2`.
+* {forward}`TauCeti.tendsto_newtonSeq_predictor`: Newton's method from the predicted point converges
+  to the point of the curve.
 
 ## References
 
-* P. Deuflhard, A. Hohmann, *Numerical Analysis in Modern Scientific Computing: An Introduction*,
+* P. Deuflhard, A. Hohmann, _Numerical Analysis in Modern Scientific Computing: An Introduction_,
   2nd ed., Texts in Applied Mathematics 43, Springer, 2003, §4.4.2: Definition 4.21 and
   Lemma 4.22, p. 104, Lemma 4.23 and Theorem 4.24, p. 105.
 
-The bound for the tangent predictor is adapted, with weaker hypotheses, from
-`norm_sub_tangentPredictor_le` in `NASC/NonlinearEquations/GaussNewtonAndContinuation.lean` of
-B. Braams, `lean-NASC`, <https://github.com/bjbraams/lean-NASC>.
+The bound for the tangent predictor is adapted, with weaker hypotheses, from the source's lemma
+bounding the tangent predictor error in
+[NASC/NonlinearEquations/GaussNewtonAndContinuation.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/NonlinearEquations/GaussNewtonAndContinuation.lean)
+of B. Braams, [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC),
+{url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -62,23 +70,26 @@ section Defs
 
 variable {E : Type*} [SeminormedAddCommGroup E] {x xHat : ℝ → E} {p : ℕ} {η η' ε ε' s : ℝ}
 
-/-- A predictor `x̂` of order `p` with constant `η` for the path `x` on `[-ε, ε]`:
-`‖x(s) - x̂(s)‖ ≤ η |s| ^ p` whenever `|s| ≤ ε`. For `ε < 0` the condition is empty. -/
+/-- A predictor $`\hat{x}` of order {lean}`p` with constant {lean}`η` for the path {lean}`x` on
+$`[-\varepsilon, \varepsilon]`: $`\|x(s) - \hat{x}(s)\| \le \eta |s|^p` whenever
+$`|s| \le \varepsilon`. For $`\varepsilon < 0` the condition is empty. -/
 def IsPredictorOfOrder (x xHat : ℝ → E) (p : ℕ) (η ε : ℝ) : Prop :=
   ∀ s, |s| ≤ ε → ‖x s - xHat s‖ ≤ η * |s| ^ p
 
-/-- The defining condition of a predictor of order `p` with constant `η` on `[-ε, ε]`. -/
+/-- The defining condition of a predictor of order {lean}`p` with constant {lean}`η` on
+$`[-\varepsilon, \varepsilon]`. -/
 theorem isPredictorOfOrder_iff :
     IsPredictorOfOrder x xHat p η ε ↔ ∀ s, |s| ≤ ε → ‖x s - xHat s‖ ≤ η * |s| ^ p :=
   Iff.rfl
 
-/-- The error bound of a predictor of order `p` at a parameter value `s` with `|s| ≤ ε`. -/
+/-- The error bound of a predictor of order {lean}`p` at a parameter value {lean}`s` with
+$`|s| \le \varepsilon`. -/
 theorem IsPredictorOfOrder.norm_sub_le (h : IsPredictorOfOrder x xHat p η ε) (hs : |s| ≤ ε) :
     ‖x s - xHat s‖ ≤ η * |s| ^ p :=
   isPredictorOfOrder_iff.1 h s hs
 
-/-- A predictor of order `p` with constant `η` on `[-ε, ε]` is one with every larger constant on
-every smaller interval. -/
+/-- A predictor of order {lean}`p` with constant {lean}`η` on $`[-\varepsilon, \varepsilon]` is one
+with every larger constant on every smaller interval. -/
 theorem IsPredictorOfOrder.mono (h : IsPredictorOfOrder x xHat p η ε) (hη : η ≤ η')
     (hε : ε' ≤ ε) : IsPredictorOfOrder x xHat p η' ε' :=
   isPredictorOfOrder_iff.2 fun s hs ↦ (h.norm_sub_le (hs.trans hε)).trans
@@ -88,9 +99,10 @@ end Defs
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The classical predictor.** If the path `x` has derivative `x' t` within `[-ε, ε]` at every
-point `t` of that interval, with `‖x' t‖ ≤ η`, then the constant predictor `x̂(s) = x(0)` has
-order `1` with constant `η` on `[-ε, ε]`. -/
+/-- *The classical predictor.* If the path {lean}`x` has derivative $`x'(t)` within
+$`[-\varepsilon, \varepsilon]` at every point $`t` of that interval, with $`\|x' t\| \le \eta`, then
+the constant predictor $`\hat{x}(s) = x(0)` has order $`1` with constant {lean}`η` on
+$`[-\varepsilon, \varepsilon]`. -/
 theorem isPredictorOfOrder_const {x x' : ℝ → E} {η ε : ℝ}
     (hx : ∀ t ∈ Icc (-ε) ε, HasDerivWithinAt x (x' t) (Icc (-ε) ε) t)
     (hη : ∀ t ∈ Icc (-ε) ε, ‖x' t‖ ≤ η) :
@@ -101,9 +113,10 @@ theorem isPredictorOfOrder_const {x x' : ℝ → E} {η ε : ℝ}
   have h := hcv.norm_image_sub_le_of_norm_hasDerivWithin_le hx hη h0 (abs_le.1 hs)
   simpa [Real.norm_eq_abs] using h
 
-/-- **The tangent predictor.** If the path `x` has derivative `x' t`, and `x'` has derivative
-`x'' t`, within `[-ε, ε]` at every point `t` of that interval, with `‖x'' t‖ ≤ C`, then the
-tangent predictor `x̂(s) = x(0) + s x'(0)` has order `2` with constant `C / 2` on `[-ε, ε]`. -/
+/-- *The tangent predictor.* If the path {lean}`x` has derivative $`x'(t)`, and {lean}`x'` has
+derivative $`x''(t)`, within $`[-\varepsilon, \varepsilon]` at every point $`t` of that interval,
+with $`\|x'' t\| \le C`, then the tangent predictor $`\hat{x}(s) = x(0) + s x'(0)` has order $`2`
+with constant $`C / 2` on $`[-\varepsilon, \varepsilon]`. -/
 theorem isPredictorOfOrder_tangent {x x' x'' : ℝ → E} {C ε : ℝ}
     (hx : ∀ t ∈ Icc (-ε) ε, HasDerivWithinAt x (x' t) (Icc (-ε) ε) t)
     (hx' : ∀ t ∈ Icc (-ε) ε, HasDerivWithinAt x' (x'' t) (Icc (-ε) ε) t)
@@ -129,12 +142,13 @@ theorem isPredictorOfOrder_tangent {x x' x'' : ℝ → E} {C ε : ℝ}
 
 variable [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Newton's method from the predicted point.** Fix a parameter value `s` with `|s| ≤ ε`. Let
-`f(·, s)` have invertible derivative `f' s y` at every `y ∈ D`, with
-`‖f'(s, y)⁻¹ (f'(s, z) - f'(s, y)) (z - y)‖ ≤ ω ‖z - y‖²` for `y, z ∈ D`, let `x s` be a zero of
-`f(·, s)`, and let `x̂` be a predictor of order `p` with constant `η` for `x` on `[-ε, ε]`. If
-`η |s| ^ p < 2 / ω`, `x̂(s) ∈ D` and `B(x(s), η |s| ^ p) ⊆ D`, the Newton iterates for `f(·, s)`
-from `x̂(s)` converge to `x(s)`. -/
+/-- *Newton's method from the predicted point.* Fix a parameter value {lean}`s` with
+$`|s| \le \varepsilon`. Let $`f(\cdot, s)` have invertible derivative $`f'(s, y)` at every
+$`y \in D`, with $`\|f'(s, y)^{-1} (f'(s, z) - f'(s, y)) (z - y)\| \le \omega \|z - y\|^2` for
+$`y, z \in D`, let {lean}`x s` be a zero of $`f(\cdot, s)`, and let $`\hat{x}` be a predictor of
+order {lean}`p` with constant {lean}`η` for {lean}`x` on $`[-\varepsilon, \varepsilon]`. If
+$`\eta |s|^p < 2 / \omega`, $`\hat{x}(s) \in D` and $`B(x(s), \eta |s|^p) \subseteq D`, the Newton
+iterates for $`f(\cdot, s)` from $`\hat{x}(s)` converge to $`x(s)`. -/
 theorem tendsto_newtonSeq_predictor {f : ℝ → E → F} {f' : ℝ → E → E →L[ℝ] F} {D : Set E}
     {x xHat : ℝ → E} {p : ℕ} {η ε ω s : ℝ}
     (hf : ∀ y ∈ D, HasFDerivAt (f s) (f' s y) y) (hinv : ∀ y ∈ D, (f' s y).IsInvertible)

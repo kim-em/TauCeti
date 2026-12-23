@@ -10,6 +10,8 @@ import Mathlib.Analysis.MellinInversion
 import TauCeti.Analysis.Fourier.IntegrableUniqueness
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 
+set_option doc.verso true
+
 /-!
 # Uniqueness on a vertical Mellin line
 
@@ -19,8 +21,8 @@ For continuous upper-tail kernels, this identifies both functions on the closed 
 cutoff. In a smoothed explicit formula one can thus identify a continuous prime sum with a
 continuous sum of zero contributions by comparing their Mellin transforms.
 
-The reduction uses Mathlib's `mellin_eq_fourier` and the multiplicative Haar measure `dt / t`,
-which has the same null sets as Lebesgue measure on the positive ray.
+The reduction uses Mathlib's {name}`mellin_eq_fourier` and the multiplicative Haar measure
+$`dt / t`, which has the same null sets as Lebesgue measure on the positive ray.
 -/
 
 public section
@@ -31,7 +33,7 @@ open scoped FourierTransform
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
 /-- Two functions with absolutely convergent Mellin transforms on a common vertical line agree
-almost everywhere on `(0, ∞)` if their transforms agree on that line. -/
+almost everywhere on $`(0, \infty)` if their transforms agree on that line. -/
 theorem MellinConvergent.ae_eq_of_mellin_eq_on_verticalLine {f g : ℝ → E} {c : ℝ}
     (hf : MellinConvergent f c) (hg : MellinConvergent g c)
     (h : EqOn (mellin f) (mellin g) {s : ℂ | s.re = c}) :
@@ -58,8 +60,9 @@ theorem MellinConvergent.ae_eq_of_mellin_eq_on_verticalLine {f g : ℝ → E} {c
 
 namespace TauCeti
 
-/-- A continuous kernel on `[a, ∞)` is determined there by its upper-tail Mellin integral
-`∫ x in Ioi a, x ^ (-s - 1) • f x` on any vertical line of absolute convergence. -/
+/-- A continuous kernel on $`[a, \infty)` is determined there by its upper-tail Mellin integral
+{lean}`fun s : ℂ ↦ ∫ x in Ioi a, (x : ℂ) ^ (-s - 1) • f x` on any vertical line of absolute
+convergence. -/
 theorem eqOn_Ici_of_mellin_integral_Ioi_eq_on_verticalLine {f g : ℝ → E} {a c : ℝ}
     (ha : 0 ≤ a) (hf : ContinuousOn f (Ici a)) (hg : ContinuousOn g (Ici a))
     (hfi : IntegrableOn (fun x : ℝ ↦ (x : ℂ) ^ (-(c : ℂ) - 1) • f x) (Ioi a))

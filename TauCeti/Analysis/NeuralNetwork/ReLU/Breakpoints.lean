@@ -18,17 +18,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Order.Interval.Finset.Basic
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite breakpoint sets for real functions
 
-`AffineOffFinset` records affine agreement on open intervals avoiding a finite set.
-It is preserved by enlarging this set or taking linear combinations. The empty set
-characterizes globally affine functions by `affineOffFinset_empty_iff`.
-Such a function is injective on an order-connected set avoiding the breakpoints on which it is
-nonconstant (`AffineOffFinset.injOn_of_nonconstant`), so its zeros on the complementary intervals
-where it is nonconstant are at most `s.card + 1` points
-(`AffineOffFinset.exists_finset_nonconstant_zeros`).
+{forward (full := TauCeti.AffineOffFinset)}`AffineOffFinset` records affine agreement on open
+intervals avoiding a finite set. It is preserved by enlarging this set or taking linear
+combinations. The empty set characterizes globally affine functions by
+{forward (full := TauCeti.affineOffFinset_empty_iff)}`affineOffFinset_empty_iff`. Such a function is
+injective on an order-connected set avoiding the breakpoints on which it is nonconstant
+({forward (full := TauCeti.AffineOffFinset.injOn_of_nonconstant)}`AffineOffFinset.injOn_of_nonconstant`),
+so its zeros on the complementary intervals where it is nonconstant are at most
+{forward_lean (ns := TauCeti)}`(s : Finset ℝ).card + 1` points
+({forward (full := TauCeti.AffineOffFinset.exists_finset_nonconstant_zeros)}`AffineOffFinset.exists_finset_nonconstant_zeros`).
 -/
 
 public section
@@ -38,21 +43,21 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- `AffineOffFinset g s` means that on each open interval disjoint from `s`,
-the function `g` agrees with a map of the form `fun x => c * x + e`. -/
+/-- {lean}`AffineOffFinset g s` means that on each open interval disjoint from {lean}`s`,
+the function {lean}`g` agrees with a map of the form $`x \mapsto c \cdot x + e`. -/
 def AffineOffFinset (g : ℝ → ℝ) (s : Finset ℝ) : Prop :=
   ∀ ⦃a b : ℝ⦄, Disjoint (Ioo a b) (s : Set ℝ) →
     ∃ c e : ℝ, EqOn g (fun x => c * x + e) (Ioo a b)
 
 -- Not `@[simp]`: leave the predicate intact for the closure lemmas.
-/-- `AffineOffFinset` is equivalent to affine agreement on each disjoint open interval. -/
+/-- {name}`AffineOffFinset` is equivalent to affine agreement on each disjoint open interval. -/
 theorem affineOffFinset_iff {g : ℝ → ℝ} {s : Finset ℝ} :
     AffineOffFinset g s ↔
       ∀ ⦃a b : ℝ⦄, Disjoint (Ioo a b) (s : Set ℝ) →
         ∃ c e : ℝ, EqOn g (fun x => c * x + e) (Ioo a b) :=
   Iff.rfl
 
-/-- An affine function is `AffineOffFinset` for any allowed breakpoint set. -/
+/-- An affine function is {name}`AffineOffFinset` for any allowed breakpoint set. -/
 @[simp]
 theorem AffineOffFinset.affine (c e : ℝ) (s : Finset ℝ) :
     AffineOffFinset (fun x => c * x + e) s := by
@@ -60,7 +65,7 @@ theorem AffineOffFinset.affine (c e : ℝ) (s : Finset ℝ) :
   intro _ _ _
   exact ⟨c, e, eqOn_refl _ _⟩
 
-/-- A function is `AffineOffFinset` for the empty set exactly when it is globally affine. -/
+/-- A function is {name}`AffineOffFinset` for the empty set exactly when it is globally affine. -/
 @[simp]
 theorem affineOffFinset_empty_iff {g : ℝ → ℝ} :
     AffineOffFinset g ∅ ↔ ∃ c e : ℝ, g = (fun x => c * x + e) := by
@@ -87,7 +92,8 @@ theorem affineOffFinset_empty_iff {g : ℝ → ℝ} :
   · rintro ⟨c, e, rfl⟩
     exact AffineOffFinset.affine c e ∅
 
-/-- Enlarging the allowed breakpoint set from `s` to `t` preserves `AffineOffFinset`. -/
+/-- Enlarging the allowed breakpoint set from {lean}`s` to {lean}`t` preserves
+{name}`AffineOffFinset`. -/
 theorem AffineOffFinset.mono {g : ℝ → ℝ} {s t : Finset ℝ}
     (hg : AffineOffFinset g s) (hst : s ⊆ t) : AffineOffFinset g t := by
   apply affineOffFinset_iff.mpr
@@ -95,8 +101,8 @@ theorem AffineOffFinset.mono {g : ℝ → ℝ} {s t : Finset ℝ}
   have hsub : (s : Set ℝ) ⊆ (t : Set ℝ) := Finset.coe_subset.mpr hst
   exact (affineOffFinset_iff.mp hg) (hab.mono_right hsub)
 
-/-- A linear combination of `g` and `h` is affine off the union of their allowed
-breakpoint sets `s` and `t`. -/
+/-- A linear combination of {lean}`g` and {lean}`h` is affine off the union of their allowed
+breakpoint sets {lean}`s` and {lean}`t`. -/
 theorem AffineOffFinset.mul_add_mul {g h : ℝ → ℝ} {s t : Finset ℝ}
     (hg : AffineOffFinset g s) (hh : AffineOffFinset h t) (u v : ℝ) :
     AffineOffFinset (fun x => u * g x + v * h x) (s ∪ t) := by
@@ -112,7 +118,7 @@ theorem AffineOffFinset.mul_add_mul {g h : ℝ → ℝ} {s t : Finset ℝ}
       rw [hg_eq hx, hh_eq hx]
     _ = (u * c + v * d) * x + (u * e + v * f) := by ring
 
-/-- An `AffineOffFinset` function agrees with an affine map on a closed interval
+/-- An {name}`AffineOffFinset` function agrees with an affine map on a closed interval
 disjoint from its breakpoint set. -/
 theorem AffineOffFinset.exists_eqOn_Icc {g : ℝ → ℝ} {s : Finset ℝ} (hg : AffineOffFinset g s)
     {a b : ℝ} (hab : Disjoint (Icc a b) (s : Set ℝ)) :
@@ -130,7 +136,7 @@ theorem AffineOffFinset.exists_eqOn_Icc {g : ℝ → ℝ} {s : Finset ℝ} (hg :
     exact ⟨c, e, heq.mono hinterval⟩
   · exact ⟨0, 0, fun x hx => (hab_le (hx.1.trans hx.2)).elim⟩
 
-/-- An `AffineOffFinset` function agrees with one affine map on each order-connected
+/-- An {name}`AffineOffFinset` function agrees with one affine map on each order-connected
 set disjoint from the breakpoints, including unbounded intervals. -/
 theorem AffineOffFinset.exists_eqOn_of_ordConnected {g : ℝ → ℝ} {s : Finset ℝ}
     (hg : AffineOffFinset g s) {U : Set ℝ} (hU : OrdConnected U)
@@ -159,7 +165,7 @@ theorem AffineOffFinset.exists_eqOn_of_ordConnected {g : ℝ → ℝ} {s : Finse
       exact ⟨0, 0, fun _ hz => hz.elim⟩
     · exact ⟨0, g x, fun z hz => by simp only [zero_mul, zero_add, h z hz x hx]⟩
 
-/-- An `AffineOffFinset` function is injective on any order-connected set disjoint
+/-- An {name}`AffineOffFinset` function is injective on any order-connected set disjoint
 from its breakpoints on which it is nonconstant. -/
 theorem AffineOffFinset.injOn_of_nonconstant {g : ℝ → ℝ} {s : Finset ℝ}
     (hg : AffineOffFinset g s) {U : Set ℝ} (hU : OrdConnected U)
@@ -173,8 +179,8 @@ theorem AffineOffFinset.injOn_of_nonconstant {g : ℝ → ℝ} {s : Finset ℝ}
   rw [heq hx, heq hy] at hxy
   exact mul_left_cancel₀ hc (add_right_cancel hxy)
 
-/-- The zeros of an `AffineOffFinset` function on nonconstant complementary
-intervals form a finite set with at most `s.card + 1` elements. -/
+/-- The zeros of an {name}`AffineOffFinset` function on nonconstant complementary
+intervals form a finite set with at most {lean}`s.card + 1` elements. -/
 theorem AffineOffFinset.exists_finset_nonconstant_zeros {g : ℝ → ℝ} {s : Finset ℝ}
     (hg : AffineOffFinset g s) :
     ∃ r : Finset ℝ, r.card ≤ s.card + 1 ∧ ∀ x, x ∈ r ↔

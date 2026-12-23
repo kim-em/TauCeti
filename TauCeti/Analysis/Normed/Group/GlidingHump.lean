@@ -10,31 +10,35 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import TauCeti.Analysis.Normed.Group.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A gliding hump lemma for absolutely summable rows
 
-Let `a : ℕ → ℕ → E` be an infinite matrix with entries in a Banach space whose rows are absolutely
-summable. Suppose that the row sums over every set of columns tend to zero:
-`∑ₖ∈A a j k → 0` as `j → ∞` for every `A ⊆ ℕ`. Then the diagonal tends to zero:
-`a j j → 0` (`TauCeti.tendsto_diag_zero_of_forall_tendsto_tsum_indicator`).
+Let $`a : \mathbb{N} \to \mathbb{N} \to E` be an infinite matrix with entries in a Banach space
+whose rows are absolutely summable. Suppose that the row sums over every set of columns tend to
+zero: $`\sum_{k \in A} a(j, k) \to 0` as $`j \to \infty` for every $`A \subseteq \mathbb{N}`. Then
+the diagonal tends to zero: $`a j j \to 0`
+({forward}`TauCeti.tendsto_diag_zero_of_forall_tendsto_tsum_indicator`).
 
 This is the diagonal form of the Hahn–Schur theorem. It is the combinatorial step in the
-Orlicz–Pettis theorem, where `a j k = x*ⱼ (uₖ)` for a weak-star null sequence of functionals `x*ⱼ`
-and a weakly subseries summable sequence `uₖ`.
+Orlicz–Pettis theorem, where $`a(j, k) = x^*_j(u_k)` for a weak-star null sequence of functionals
+$`x^*_j` and a weakly subseries summable sequence $`u_k`.
 
-The proof is the classical *gliding hump* argument. If `‖a j j‖ ≥ ε` for infinitely many `j`, one
-chooses rows `j₀ < j₁ < ⋯` among them such that row `jᵢ` is small on the earlier columns
-`j₀, …, jᵢ₋₁` (possible because each column tends to zero, as the case of a singleton `A` shows)
-and has small tail beyond `jᵢ₊₁` (possible because the rows are absolutely summable). On the set
-`A = {j₀, j₁, …}` the sum of row `jᵢ` then stays within `ε / 2` of the diagonal entry `a jᵢ jᵢ`,
-contradicting the hypothesis for this `A`.
+The proof is the classical _gliding hump_ argument. If $`\|a j j\| \ge \varepsilon` for infinitely
+many $`j`, one chooses rows $`j_0 < j_1 < \cdots` among them such that row $`j_i` is small on the
+earlier columns $`j_0, \ldots, j_{i-1}` (possible because each column tends to zero, as the case of
+a singleton $`A` shows) and has small tail beyond $`j_{i+1}` (possible because the rows are
+absolutely summable). On the set $`A = \{j_0, j_1, \ldots\}` the sum of row $`j_i` then stays within
+$`\varepsilon / 2` of the diagonal entry $`a j_i j_i`, contradicting the hypothesis for this $`A`.
 
 ## References
 
-* J. Diestel, *Sequences and Series in Banach Spaces*, Graduate Texts in Mathematics 92,
+* J. Diestel, _Sequences and Series in Banach Spaces_, Graduate Texts in Mathematics 92,
   Springer, 1984, Chapter VII (the gliding hump and the Hahn–Schur theorem).
-* J. Diestel and J. J. Uhl, Jr., *Vector Measures*, Mathematical Surveys 15, American
+* J. Diestel and J. J. Uhl, Jr., _Vector Measures_, Mathematical Surveys 15, American
   Mathematical Society, 1977, Chapter I, §4.
 -/
 
@@ -47,9 +51,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E]
 
 /-- The rows of the gliding hump: if every column tends to zero and the diagonal entries are at
-least `ε` infinitely often, then there are rows `j 0 < j 1 < ⋯` with diagonal entries at least
-`ε`, whose entries in the earlier chosen columns have norm sum below `δ`, and each lying beyond
-the cut-offs `N (j l)` of the earlier ones. -/
+least {lean}`ε` infinitely often, then there are rows $`j 0 < j 1 < \cdots` with diagonal entries at
+least {lean}`ε`, whose entries in the earlier chosen columns have norm sum below {lean}`δ`, and each
+lying beyond the cut-offs $`N(j(l))` of the earlier ones. -/
 private theorem exists_strictMono_glidingHump {a : ℕ → ℕ → E} {ε δ : ℝ} (hδ : 0 < δ)
     (hcol : ∀ k, Tendsto (fun j ↦ a j k) atTop (𝓝 0)) (hfreq : ∃ᶠ j in atTop, ε ≤ ‖a j j‖)
     (N : ℕ → ℕ) :
@@ -73,7 +77,7 @@ private theorem exists_strictMono_glidingHump {a : ℕ → ℕ → E} {ε δ : �
     _ ≤ δ / 4 * 2 := by gcongr; exact sum_geometric_two_le i
     _ < δ := by linarith
 
-/-- **Gliding hump lemma.** If the rows of a matrix with entries in a Banach space are absolutely
+/-- *Gliding hump lemma.* If the rows of a matrix with entries in a Banach space are absolutely
 summable and the row sums over every fixed set of columns tend to zero, then the diagonal entries
 tend to zero. -/
 theorem tendsto_diag_zero_of_forall_tendsto_tsum_indicator [CompleteSpace E] {a : ℕ → ℕ → E}

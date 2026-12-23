@@ -10,25 +10,31 @@ public import Mathlib.Basic.Real.ConjExponents
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's test with weights for double series
 
-For a matrix `k : ι → κ → ℝ≥0∞`, conjugate exponents `p` and `q`, and weights
-`u v : ι → κ → ℝ≥0∞` with `u i j ^ p⁻¹ * v i j ^ q⁻¹ = 1`, bounds `A` on the weighted row sums
-`∑' j, k i j * u i j` and `B` on the weighted column sums `∑' i, k i j * v i j` give
-`∑' i, ∑' j, k i j * a i * b j ≤ A ^ p⁻¹ * B ^ q⁻¹ * ‖a‖_p * ‖b‖_q`
-(`ENNReal.tsum_tsum_mul_mul_le_of_tsum_le`). With `u = v = 1` this is Schur's test for the
-counting measures; the classical weighted test is the case `u i j = (s j / r i) ^ p`,
-`v i j = (r i / s j) ^ q` for positive finite `r` and `s`.
+For a matrix $`k : \iota \to \kappa \to \mathbb{R}\ge0\infty`, conjugate exponents $`p` and $`q`,
+and weights $`u v : \iota \to \kappa \to \mathbb{R}\ge0\infty` with
+$`u(i, j)^{p^{-1}} \cdot v(i, j)^{q^{-1}} = 1`, bounds $`A` on the weighted row sums
+$`\sum_{j} k(i, j) \cdot u(i, j)` and $`B` on the weighted column sums
+$`\sum_{i} k(i, j) \cdot v(i, j)` give
+$`\sum_{i} \sum_{j} k(i, j) \cdot a(i) \cdot b(j) \le A^{p^{-1}} \cdot B^{q^{-1}} \cdot \|a\|_p \cdot \|b\|_q`
+({forward}`ENNReal.tsum_tsum_mul_mul_le_of_tsum_le`). With $`u = v = 1` this is Schur's test for the
+counting measures; the classical weighted test is the case $`u i j = (s j / r i)^p`,
+$`v i j = (r i / s j)^q` for positive finite $`r` and $`s`.
 
-The proof writes `k a b = ((k u) ^ p⁻¹ a) ((k v) ^ q⁻¹ b)` and applies Hölder's inequality
-`ENNReal.inner_le_Lp_mul_Lq_tsum` on `ι × κ`. Everything is in `ℝ≥0∞`, so no summability is
-assumed and both sides may be infinite.
+The proof writes $`k(a, b) = \left((k u)^{p^{-1}}(a)\right) \left((k v)^{q^{-1}}(b)\right)` and
+applies Hölder's inequality {name}`ENNReal.inner_le_Lp_mul_Lq_tsum` on $`\iota \times \kappa`.
+Everything is in $`\mathbb{R}\ge0\infty`, so no summability is assumed and both sides may be
+infinite.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood, and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood, and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   proof of Theorem 318, pp. 228–229, and Theorem 319, p. 230.
 -/
 
@@ -38,10 +44,13 @@ namespace ENNReal
 
 open scoped ENNReal
 
-/-- **Schur's test with weights for double series.** Let `p` and `q` be conjugate exponents and
-let the weights `u`, `v` satisfy `u i j ^ p⁻¹ * v i j ^ q⁻¹ = 1`. If the weighted row sums
-`∑' j, k i j * u i j` are at most `A` and the weighted column sums `∑' i, k i j * v i j` are at
-most `B`, then `∑' i, ∑' j, k i j * a i * b j ≤ A ^ p⁻¹ * B ^ q⁻¹ * ‖a‖_p * ‖b‖_q`. -/
+/-- *Schur's test with weights for double series.* Let {lean}`p` and {lean}`q` be conjugate
+exponents and let the weights {lean}`u`, {lean}`v` satisfy
+$`u(i, j)^{p^{-1}} \cdot v(i, j)^{q^{-1}} = 1`. If the weighted row sums
+$`\sum_{j} k(i, j) \cdot u(i, j)` are at most {lean}`A` and the weighted column sums
+$`\sum_{i} k(i, j) \cdot v(i, j)` are at most {lean}`B`, then
+$`\sum_{i} \sum_{j} k(i, j) \cdot a(i) \cdot b(j) \le A^{p^{-1}} \cdot B^{q^{-1}} \cdot \|a\|_p \cdot \|b\|_q`.
+-/
 theorem tsum_tsum_mul_mul_le_of_tsum_le {ι κ : Type*} (k : ι → κ → ℝ≥0∞) (a : ι → ℝ≥0∞)
     (b : κ → ℝ≥0∞) {p q : ℝ} (hpq : p.HolderConjugate q) {u v : ι → κ → ℝ≥0∞}
     (huv : ∀ i j, u i j ^ p⁻¹ * v i j ^ q⁻¹ = 1) {A B : ℝ≥0∞}

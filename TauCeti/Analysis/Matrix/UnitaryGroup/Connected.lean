@@ -18,41 +18,47 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Bas
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.Algebra.Star.Unitary.Basic
 import TauCeti.Topology.Algebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermitian logarithms and connectedness of the complex unitary group
 
-Every complex unitary matrix `A` is `exp L` for a skew-Hermitian matrix `L` commuting with every
-matrix that commutes with `A`
-(`Matrix.exists_skewHermitian_exp_eq_of_mem_unitaryGroup`): take `L = cfc (fun z ↦ arg z * I) A`,
-using that the spectrum of `A` lies on the unit circle.
-Equivalently, `A = exp (I • H)` for the Hermitian matrix `H = -I • L`
-(`Matrix.UnitaryGroup.exists_expUnitary_eq`).
-This is an existence theorem for each matrix; it does not choose a globally continuous logarithm.
+Every complex unitary matrix $`A` is $`\exp L` for a skew-Hermitian matrix $`L` commuting with every
+matrix that commutes with $`A` ({forward}`Matrix.exists_skewHermitian_exp_eq_of_mem_unitaryGroup`):
+take $`L = \operatorname{cfc}(z \mapsto \arg(z) \cdot I, A)`, using that the spectrum of $`A` lies
+on the unit circle. Equivalently, $`A = \exp (I \cdot H)` for the Hermitian matrix $`H = -I \cdot L`
+({forward}`Matrix.UnitaryGroup.exists_expUnitary_eq`). This is an existence theorem for each matrix;
+it does not choose a globally continuous logarithm.
 
-The existing map `selfAdjoint.expUnitary` is therefore surjective on complex matrices.
+The existing map {name}`selfAdjoint.expUnitary` is therefore surjective on complex matrices.
 Its continuity and the path connectedness of the real vector space of Hermitian matrices give
-`PathConnectedSpace (Matrix.unitaryGroup n ℂ)`, and hence connectedness. No nonemptiness
-assumption on the finite index type is needed.
+{forward_lean}`PathConnectedSpace (Matrix.unitaryGroup n ℂ)`, and hence connectedness. No
+nonemptiness assumption on the finite index type is needed.
 
 The complex special unitary group is path connected as well
-(`Matrix.specialUnitaryGroup.instPathConnectedSpace`): multiplying a unitary matrix `U` by the
-diagonal matrix `diag(conj (det U), 1, …, 1)` (`Matrix.UnitaryGroup.toSpecialUnitaryAt`) is a
-continuous map onto the special unitary group which fixes the special unitary matrices.
+({forward}`Matrix.specialUnitaryGroup.instPathConnectedSpace`): multiplying a unitary matrix $`U` by
+the diagonal matrix $`\operatorname{diag}(\operatorname{conj}(\det U), 1, \ldots, 1)`
+({name}`Matrix.UnitaryGroup.toSpecialUnitaryAt`) is a continuous map onto the special unitary group
+which fixes the special unitary matrices.
 
 ## Provenance
 
-The unitary logarithm `Matrix.exists_skewHermitian_exp_eq_of_mem_unitaryGroup` is the general
-core of `New.exists_expU_eq_maxCompactU`
-(`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean`) of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from the maximal compact subgroup `K_ε` to arbitrary
-complex unitary matrices.
+The unitary logarithm {forward}`Matrix.exists_skewHermitian_exp_eq_of_mem_unitaryGroup` is the
+general core of the source's lemma on exponentials onto the maximal compact subgroup
+([src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension]) of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from the maximal compact subgroup $`K_{\varepsilon}` to
+arbitrary complex unitary matrices.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition,
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition,
   Springer GTM 222, 2015, Chapter 1 (the classical matrix groups).
+
+[HighestVectorExtension]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -66,9 +72,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Every unitary matrix `A ∈ Matrix.unitaryGroup n ℂ` is `NormedSpace.exp L` for a
-skew-Hermitian matrix `L` (`Lᴴ = -L`) that commutes with every matrix `B` commuting
-with `A`. -/
+/-- Every unitary matrix {lean}`A ∈ Matrix.unitaryGroup n ℂ` is {name}`NormedSpace.exp` of $`L` for
+a skew-Hermitian matrix $`L` ($`L^{\mathsf{H}} = -L`) that commutes with every matrix $`B` commuting
+with {lean}`A`. -/
 theorem exists_skewHermitian_exp_eq_of_mem_unitaryGroup
     {A : Matrix n n ℂ} (hA : A ∈ Matrix.unitaryGroup n ℂ) :
     ∃ L : Matrix n n ℂ, Lᴴ = -L ∧ NormedSpace.exp L = A ∧
@@ -91,7 +97,7 @@ namespace Matrix.UnitaryGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Every complex unitary matrix is the exponential of `I` times a Hermitian matrix,
+/-- Every complex unitary matrix is the exponential of $`I` times a Hermitian matrix,
 using Mathlib's exponential map from selfadjoint elements to unitary elements. -/
 theorem exists_expUnitary_eq (g : unitaryGroup n ℂ) :
     ∃ H : selfAdjoint (Matrix n n ℂ), selfAdjoint.expUnitary H = g := by

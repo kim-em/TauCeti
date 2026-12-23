@@ -10,24 +10,27 @@ public import TauCeti.Analysis.Normed.Operator.Completion
 public import TauCeti.Topology.Algebra.UniformRing
 public import TauCeti.FieldTheory.Trace
 import TauCeti.Analysis.Normed.Field.NormalizedTrace.Bound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded normalized traces on completions
 
-A uniform norm bound on the normalized trace of an algebraic extension `L/K`, with `K`
-complete of characteristic zero, extends it to a continuous linear retraction on `Completion L`.
-`Algebra.normalizedTraceCompletionEquiv` splits that completion into constants and the trace
-kernel. This construction applies at complete stages of a tower satisfying the stated normed-field
-hypotheses, once their algebraic trace bound is known.
+A uniform norm bound on the normalized trace of an algebraic extension $`L/K`, with $`K` complete of
+characteristic zero, extends it to a continuous linear retraction on
+{name (full := UniformSpace.Completion)}`Completion` of $`L`.
+{forward}`Algebra.normalizedTraceCompletionEquiv` splits that completion into constants and the
+trace kernel. This construction applies at complete stages of a tower satisfying the stated
+normed-field hypotheses, once their algebraic trace bound is known.
 
-Compatibility with continuous algebra homomorphisms allows comparison between subextensions.
-The same completion construction applies to the bounded normalized trace from one intermediate
-field to another complete intermediate field, with the original trace kernel viewed as a
-subspace of the ambient field. `IntermediateField.normalizedTraceKerCompletionEquiv` identifies
-the completion of the algebraic trace kernel isometrically with the completed trace kernel
-when `E ≤ F`.
-Invariance under completed automorphisms over an ultrametric base is developed in
-`TauCeti.Analysis.Normed.Field.NormalizedTrace.Galois`.
+Compatibility with continuous algebra homomorphisms allows comparison between subextensions. The
+same completion construction applies to the bounded normalized trace from one intermediate field to
+another complete intermediate field, with the original trace kernel viewed as a subspace of the
+ambient field. {forward}`IntermediateField.normalizedTraceKerCompletionEquiv` identifies the
+completion of the algebraic trace kernel isometrically with the completed trace kernel when
+$`E \le F`. Invariance under completed automorphisms over an ultrametric base is developed in
+{module -checked}`TauCeti.Analysis.Normed.Field.NormalizedTrace.Galois`.
 -/
 
 public section

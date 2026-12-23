@@ -14,43 +14,50 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Order.Floor.Digits
 import TauCeti.Analysis.Real.AffineOffFinset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tent map and its iterates
 
-The tent map `Δ(x) = 2σ(x) - 4σ(x - 1/2) + 2σ(x - 1)`, with `σ(t) = max 0 t`, rises from `0` to
-`1` on `[0, 1/2]`, falls back to `0` on `[1/2, 1]` and vanishes off `[0, 1]`. Its iterates are the
-standard example of functions with exponentially many affine pieces computed by deep, narrow ReLU
-networks: on `[0, 1]`, `Δ^[m]` is the sawtooth made of `2 ^ (m - 1)` copies of `Δ` compressed by
-`2 ^ (m - 1)`, while a network of depth `m + 1` and width `3` computes it. This is the function
-behind Telgarsky's depth separation and Yarotsky's approximation of `x ↦ x ^ 2`.
+The tent map $`\Delta(x) = 2\sigma(x) - 4\sigma(x - 1/2) + 2\sigma(x - 1)`, with
+$`\sigma(t) = \max 0 t`, rises from $`0` to $`1` on $`[0, 1/2]`, falls back to $`0` on $`[1/2, 1]`
+and vanishes off $`[0, 1]`. Its iterates are the standard example of functions with exponentially
+many affine pieces computed by deep, narrow ReLU networks: on $`[0, 1]`, $`\Delta^m` is the sawtooth
+made of $`2^{m - 1}` copies of $`\Delta` compressed by $`2^{m - 1}`, while a network of depth
+$`m + 1` and width $`3` computes it. This is the function behind Telgarsky's depth separation and
+Yarotsky's approximation of $`x \mapsto x^2`.
 
 ## Main definitions
 
-* `TauCeti.tent`: the tent map `Δ`.
+* {forward}`TauCeti.tent`: the tent map $`\Delta`.
 
 ## Main statements
 
-* `TauCeti.tent_iterate_succ_eq_tent_fract`: on `[0, 1]`, `Δ^[m + 1] x = Δ(fract (2 ^ m * x))`.
-* `TauCeti.tent_iterate_of_mem_Icc`: on `[k / 2 ^ m, (k + 1) / 2 ^ m]` with `k < 2 ^ m`, the
-  iterate `Δ^[m]` is the affine function `2 ^ m * x - k` when `k` is even and `k + 1 - 2 ^ m * x`
-  when `k` is odd.
-* `TauCeti.tent_iterate_natCast_div_two_pow`: `Δ^[m]` is `0` at the even and `1` at the odd
-  multiples of `2 ^ (-m)` in `[0, 1]`.
-* `TauCeti.tent_iterate_eq_zero_of_notMem_Ioo`: for `m ≠ 0`, `Δ^[m]` vanishes off `(0, 1)`.
-* `TauCeti.affineOffFinset_tent_iterate`: `Δ^[m]` is affine off the `2 ^ m + 1` points
-  `k / 2 ^ m`, `0 ≤ k ≤ 2 ^ m`.
-* `TauCeti.image_subset_of_affineOffFinset_tent_iterate`,
-  `TauCeti.le_card_of_affineOffFinset_tent_iterate`: for `m ≠ 0`, every finite set off which
-  `Δ^[m]` is affine contains these points, so `Δ^[m]` has exactly `2 ^ m + 2` affine pieces.
-* `TauCeti.reluNetComputes_tent_iterate`: `Δ^[m]` is computed by a ReLU network of depth `m + 1`
-  whose hidden layers all have width `3`.
+* {forward}`TauCeti.tent_iterate_succ_eq_tent_fract`: on $`[0, 1]`,
+  $`\Delta^{m + 1}(x) = \Delta(\operatorname{fract}(2^m \cdot x))`.
+* {forward}`TauCeti.tent_iterate_of_mem_Icc`: on $`[k / 2^m, (k + 1) / 2^m]` with $`k < 2^m`, the
+  iterate $`\Delta^m` is the affine function $`2^m \cdot x - k` when $`k` is even and
+  $`k + 1 - 2^m \cdot x` when $`k` is odd.
+* {forward}`TauCeti.tent_iterate_natCast_div_two_pow`: $`\Delta^m` is $`0` at the even and $`1` at
+  the odd multiples of $`2^{-m}` in $`[0, 1]`.
+* {forward}`TauCeti.tent_iterate_eq_zero_of_notMem_Ioo`: for $`m \ne 0`, $`\Delta^m` vanishes off
+  $`(0, 1)`.
+* {forward}`TauCeti.affineOffFinset_tent_iterate`: $`\Delta^m` is affine off the $`2^m + 1` points
+  $`k / 2^m`, $`0 \le k \le 2^m`.
+* {forward}`TauCeti.image_subset_of_affineOffFinset_tent_iterate`,
+  {forward}`TauCeti.le_card_of_affineOffFinset_tent_iterate`: for $`m \ne 0`, every finite set off
+  which $`\Delta^m` is affine contains these points, so $`\Delta^m` has exactly $`2^m + 2` affine
+  pieces.
+* {forward}`TauCeti.reluNetComputes_tent_iterate`: $`\Delta^m` is computed by a ReLU network of
+  depth $`m + 1` whose hidden layers all have width $`3`.
 
 ## References
 
-* Matus Telgarsky, *Benefits of depth in neural networks*, COLT 2016, Lemma 3.11.
-* Matus Telgarsky, *Deep learning theory lecture notes*, 2021, Proposition 5.1.
-* Dmitry Yarotsky, *Error bounds for approximations with deep ReLU networks*, Neural Networks 94
+* Matus Telgarsky, _Benefits of depth in neural networks_, COLT 2016, Lemma 3.11.
+* Matus Telgarsky, _Deep learning theory lecture notes_, 2021, Proposition 5.1.
+* Dmitry Yarotsky, _Error bounds for approximations with deep ReLU networks_, Neural Networks 94
   (2017), proof of Proposition 2.
 -/
 
@@ -60,8 +67,9 @@ open Set
 
 namespace TauCeti
 
-/-- The tent map `Δ(x) = 2σ(x) - 4σ(x - 1/2) + 2σ(x - 1)` with `σ(t) = max 0 t`. It is `2 * x` on
-`[0, 1/2]`, `2 - 2 * x` on `[1/2, 1]` and `0` off `[0, 1]`. -/
+/-- The tent map $`\Delta(x) = 2\sigma(x) - 4\sigma(x - 1/2) + 2\sigma(x - 1)` with
+$`\sigma(t) = \max 0 t`. It is $`2 \cdot x` on $`[0, 1/2]`, $`2 - 2 \cdot x` on $`[1/2, 1]` and $`0`
+off $`[0, 1]`. -/
 noncomputable def tent (x : ℝ) : ℝ :=
   2 * max 0 x - 4 * max 0 (x - 1 / 2) + 2 * max 0 (x - 1)
 
@@ -69,43 +77,43 @@ noncomputable def tent (x : ℝ) : ℝ :=
 theorem tent_def (x : ℝ) : tent x = 2 * max 0 x - 4 * max 0 (x - 1 / 2) + 2 * max 0 (x - 1) :=
   (rfl)
 
-/-- The tent map vanishes on `(-∞, 0]`. -/
+/-- The tent map vanishes on $`(-\infty, 0]`. -/
 theorem tent_of_nonpos {x : ℝ} (hx : x ≤ 0) : tent x = 0 := by
   rw [tent_def, max_eq_left hx, max_eq_left (by linarith), max_eq_left (by linarith)]
   ring
 
-/-- The tent map vanishes on `[1, ∞)`. -/
+/-- The tent map vanishes on $`[1, \infty)`. -/
 theorem tent_of_one_le {x : ℝ} (hx : 1 ≤ x) : tent x = 0 := by
   rw [tent_def, max_eq_right (by linarith), max_eq_right (by linarith), max_eq_right (by linarith)]
   ring
 
-/-- The tent map is `2 * x` on `[0, 1/2]`. -/
+/-- The tent map is $`2 \cdot x` on $`[0, 1/2]`. -/
 theorem tent_of_le_half {x : ℝ} (h₀ : 0 ≤ x) (h : x ≤ 1 / 2) : tent x = 2 * x := by
   rw [tent_def, max_eq_right h₀, max_eq_left (by linarith), max_eq_left (by linarith)]
   ring
 
-/-- The tent map is `2 - 2 * x` on `[1/2, 1]`. -/
+/-- The tent map is $`2 - 2 \cdot x` on $`[1/2, 1]`. -/
 theorem tent_of_half_le {x : ℝ} (h : 1 / 2 ≤ x) (h₁ : x ≤ 1) : tent x = 2 - 2 * x := by
   rw [tent_def, max_eq_right (by linarith), max_eq_right (by linarith), max_eq_left (by linarith)]
   ring
 
-/-- The tent map vanishes at `0`. -/
+/-- The tent map vanishes at $`0`. -/
 @[simp] theorem tent_zero : tent 0 = 0 := tent_of_nonpos le_rfl
 
-/-- The tent map takes its maximum `1` at `1/2`. -/
+/-- The tent map takes its maximum $`1` at $`1/2`. -/
 @[simp] theorem tent_inv_two : tent 2⁻¹ = 1 := by
   rw [tent_of_le_half (by norm_num) (by norm_num)]
   norm_num
 
-/-- The tent map vanishes at `1`. -/
+/-- The tent map vanishes at $`1`. -/
 @[simp] theorem tent_one : tent 1 = 0 := tent_of_one_le le_rfl
 
-/-- The tent map vanishes off the open interval `(0, 1)`. -/
+/-- The tent map vanishes off the open interval $`(0, 1)`. -/
 theorem tent_eq_zero_of_notMem_Ioo {x : ℝ} (hx : x ∉ Ioo 0 1) : tent x = 0 := by
   rw [mem_Ioo, not_and_or, not_lt, not_lt] at hx
   exact hx.elim tent_of_nonpos tent_of_one_le
 
-/-- The tent map takes its values in `[0, 1]`. -/
+/-- The tent map takes its values in $`[0, 1]`. -/
 theorem tent_mem_Icc (x : ℝ) : tent x ∈ Icc 0 1 := by
   rcases le_or_gt x 0 with h₀ | h₀
   · simp [tent_of_nonpos h₀]
@@ -120,10 +128,10 @@ theorem tent_mem_Icc (x : ℝ) : tent x ∈ Icc 0 1 := by
 /-- The tent map is nonnegative. -/
 theorem tent_nonneg (x : ℝ) : 0 ≤ tent x := (tent_mem_Icc x).1
 
-/-- The tent map is at most `1`. -/
+/-- The tent map is at most $`1`. -/
 theorem tent_le_one (x : ℝ) : tent x ≤ 1 := (tent_mem_Icc x).2
 
-/-- The tent map is symmetric about `1/2`. -/
+/-- The tent map is symmetric about $`1/2`. -/
 theorem tent_one_sub (x : ℝ) : tent (1 - x) = tent x := by
   rcases le_or_gt x 0 with h₀ | h₀
   · rw [tent_of_one_le (by linarith), tent_of_nonpos h₀]
@@ -135,8 +143,8 @@ theorem tent_one_sub (x : ℝ) : tent (1 - x) = tent x := by
     ring
   · rw [tent_of_nonpos (by linarith), tent_of_one_le h₁.le]
 
-/-- On `[j, j + 1]`, the tent map of the fractional part is the tent map of `y - j`: the two
-differ only at `y = j + 1`, where both vanish. -/
+/-- On $`[j, j + 1]`, the tent map of the fractional part is the tent map of $`y - j`: the two
+differ only at $`y = j + 1`, where both vanish. -/
 theorem tent_fract_of_mem_Icc {y : ℝ} {j : ℤ} (hy : y ∈ Icc (j : ℝ) (j + 1)) :
     tent (Int.fract y) = tent (y - j) := by
   rcases hy.2.lt_or_eq with h | h
@@ -144,8 +152,8 @@ theorem tent_fract_of_mem_Icc {y : ℝ} {j : ℤ} (hy : y ∈ Icc (j : ℝ) (j +
   · rw [h]
     simp
 
-/-- The tent map of the fractional part is even, since `fract (-y) = 1 - fract y` unless
-`fract y = 0`. -/
+/-- The tent map of the fractional part is even, since
+$`\operatorname{fract}(-y) = 1 - \operatorname{fract}(y)` unless $`\operatorname{fract}(y) = 0`. -/
 theorem tent_fract_neg (y : ℝ) : tent (Int.fract (-y)) = tent (Int.fract y) := by
   by_cases h : Int.fract y = 0
   · rw [h, Int.fract_neg_eq_zero.2 h]
@@ -153,25 +161,26 @@ theorem tent_fract_neg (y : ℝ) : tent (Int.fract (-y)) = tent (Int.fract y) :=
 
 /-! ### Iterates -/
 
-/-- Every iterate of the tent map fixes `0`. -/
+/-- Every iterate of the tent map fixes $`0`. -/
 @[simp] theorem tent_iterate_apply_zero (m : ℕ) : tent^[m] 0 = 0 :=
   Function.iterate_fixed tent_zero m
 
-/-- A positive iterate of the tent map takes its values in `[0, 1]`. -/
+/-- A positive iterate of the tent map takes its values in $`[0, 1]`. -/
 theorem tent_iterate_mem_Icc {m : ℕ} (hm : m ≠ 0) (x : ℝ) : tent^[m] x ∈ Icc 0 1 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm
   rw [Function.iterate_succ_apply']
   exact tent_mem_Icc _
 
-/-- A positive iterate of the tent map vanishes off `(0, 1)`. -/
+/-- A positive iterate of the tent map vanishes off $`(0, 1)`. -/
 theorem tent_iterate_eq_zero_of_notMem_Ioo {m : ℕ} (hm : m ≠ 0) {x : ℝ} (hx : x ∉ Ioo 0 1) :
     tent^[m] x = 0 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm
   rw [Function.iterate_succ_apply, tent_eq_zero_of_notMem_Ioo hx, tent_iterate_apply_zero]
 
-/-- One step of the closed form: on `[0, 1]`, `Δ(fract (2 ^ n * Δ x)) = Δ(fract (2 ^ (n + 1) * x))`.
-On `[0, 1/2]` this is `Δ x = 2 * x`; on `[1/2, 1]`, `2 ^ n * Δ x` is an integer minus
-`2 ^ (n + 1) * x`, and `Δ ∘ fract` is even. -/
+/-- One step of the closed form: on $`[0, 1]`,
+$`\Delta(\operatorname{fract}(2^n \cdot \Delta(x))) = \Delta(\operatorname{fract}(2^{n + 1} \cdot x))`.
+On $`[0, 1/2]` this is $`\Delta(x) = 2 \cdot x`; on $`[1/2, 1]`, $`2^n \cdot \Delta(x)` is an
+integer minus $`2^{n + 1} \cdot x`, and $`\Delta \circ \operatorname{fract}` is even. -/
 private theorem tent_fract_two_pow_mul_tent {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) (n : ℕ) :
     tent (Int.fract (2 ^ n * tent x)) = tent (Int.fract (2 ^ (n + 1) * x)) := by
   rcases le_total x (1 / 2) with h | h
@@ -182,9 +191,9 @@ private theorem tent_fract_two_pow_mul_tent {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 
       ring
     rw [this, Int.fract_add_natCast, tent_fract_neg]
 
-/-- The closed form of the iterates of the tent map on `[0, 1]` (Telgarsky, Lemma 3.11):
-`Δ^[m + 1] x = Δ(fract (2 ^ m * x))`, so `Δ^[m + 1]` consists of `2 ^ m` copies of `Δ`, each
-compressed by `2 ^ m`. -/
+/-- The closed form of the iterates of the tent map on $`[0, 1]` (Telgarsky, Lemma 3.11):
+$`\Delta^{m + 1}(x) = \Delta(\operatorname{fract}(2^m \cdot x))`, so {forward_lean}`Δ^[m + 1]`
+consists of $`2^m` copies of $`\Delta`, each compressed by $`2^m`. -/
 theorem tent_iterate_succ_eq_tent_fract (m : ℕ) {x : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) :
     tent^[m + 1] x = tent (Int.fract (2 ^ m * x)) := by
   induction m generalizing x with
@@ -194,9 +203,9 @@ theorem tent_iterate_succ_eq_tent_fract (m : ℕ) {x : ℝ} (hx : x ∈ Icc (0 :
   | succ m ih =>
     rw [Function.iterate_succ_apply, ih (tent_mem_Icc x), tent_fract_two_pow_mul_tent hx]
 
-/-- On the dyadic interval `[k / 2 ^ m, (k + 1) / 2 ^ m]` with `k < 2 ^ m`, the iterate `Δ^[m]`
-is affine: it rises as `2 ^ m * x - k` from `0` to `1` when `k` is even and falls as
-`k + 1 - 2 ^ m * x` from `1` to `0` when `k` is odd. -/
+/-- On the dyadic interval $`[k / 2^m, (k + 1) / 2^m]` with $`k < 2^m`, the iterate $`\Delta^m`
+is affine: it rises as $`2^m \cdot x - k` from $`0` to $`1` when {lean}`k` is even and falls as
+$`k + 1 - 2^m \cdot x` from $`1` to $`0` when {lean}`k` is odd. -/
 theorem tent_iterate_of_mem_Icc {m k : ℕ} (hk : k < 2 ^ m) {x : ℝ}
     (hx : x ∈ Icc ((k : ℝ) / 2 ^ m) ((k + 1) / 2 ^ m)) :
     tent^[m] x = if Even k then 2 ^ m * x - k else k + 1 - 2 ^ m * x := by
@@ -232,8 +241,8 @@ theorem tent_iterate_of_mem_Icc {m k : ℕ} (hk : k < 2 ^ m) {x : ℝ}
         tent_of_half_le (by linarith) (by linarith)]
       ring
 
-/-- The iterate `Δ^[m]` is `0` at the even and `1` at the odd multiples `k / 2 ^ m` of `2 ^ (-m)`
-in `[0, 1]`. -/
+/-- The iterate $`\Delta^m` is $`0` at the even and $`1` at the odd multiples $`k / 2^m` of
+$`2^{-m}` in $`[0, 1]`. -/
 theorem tent_iterate_natCast_div_two_pow {m k : ℕ} (hk : k ≤ 2 ^ m) :
     tent^[m] ((k : ℝ) / 2 ^ m) = if Even k then 0 else 1 := by
   have h2 : (2 : ℝ) ^ m ≠ 0 := by positivity
@@ -247,9 +256,9 @@ theorem tent_iterate_natCast_div_two_pow {m k : ℕ} (hk : k ≤ 2 ^ m) :
     · rw [tent_iterate_eq_zero_of_notMem_Ioo hm.ne' (by simp),
         ite_eq_left ((Nat.even_pow' hm.ne').2 even_two)]
 
-/-- The iterate `Δ^[m]` is affine off the `2 ^ m + 1` dyadic points `k / 2 ^ m`,
-`0 ≤ k ≤ 2 ^ m`: it is affine on each dyadic interval of length `2 ^ (-m)` in `[0, 1]`, and for
-`m ≠ 0` it vanishes off `[0, 1]`. -/
+/-- The iterate $`\Delta^m` is affine off the $`2^m + 1` dyadic points $`k / 2^m`,
+$`0 \le k \le 2^m`: it is affine on each dyadic interval of length $`2^{-m}` in $`[0, 1]`, and for
+$`m \ne 0` it vanishes off $`[0, 1]`. -/
 theorem affineOffFinset_tent_iterate (m : ℕ) :
     AffineOffFinset tent^[m] ((Finset.range (2 ^ m + 1)).image fun k : ℕ => (k : ℝ) / 2 ^ m) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -273,9 +282,9 @@ theorem affineOffFinset_tent_iterate (m : ℕ) :
       rw [tent_iterate_of_mem_Icc hk (hcell hx), ite_eq_right he]
       ring⟩
 
-/-- To the right of a dyadic point `k / 2 ^ m` with `k < 2 ^ m`, within one dyadic interval, the
-iterate `Δ^[m]` moves away from its value at `k / 2 ^ m` with slope `2 ^ m` when `k` is even and
-`-2 ^ m` when `k` is odd. -/
+/-- To the right of a dyadic point $`k / 2^m` with $`k < 2^m`, within one dyadic interval, the
+iterate $`\Delta^m` moves away from its value at $`k / 2^m` with slope $`2^m` when {lean}`k` is even
+and $`-2^m` when {lean}`k` is odd. -/
 private theorem tent_iterate_add_of_lt {m k : ℕ} (hk : k < 2 ^ m) {δ : ℝ} (hδ₀ : 0 ≤ δ)
     (hδ : δ ≤ 1 / 2 ^ m) :
     tent^[m] ((k : ℝ) / 2 ^ m + δ) =
@@ -285,9 +294,9 @@ private theorem tent_iterate_add_of_lt {m k : ℕ} (hk : k < 2 ^ m) {δ : ℝ} (
     tent_iterate_natCast_div_two_pow hk.le, mul_add, mul_div_cancel₀ _ h2]
   split_ifs <;> ring
 
-/-- To the left of a dyadic point `k / 2 ^ m` with `0 < k ≤ 2 ^ m`, within one dyadic interval,
-the iterate `Δ^[m]` moves away from its value at `k / 2 ^ m` with slope `-2 ^ m` when `k` is even
-and `2 ^ m` when `k` is odd. -/
+/-- To the left of a dyadic point $`k / 2^m` with $`0 < k \le 2^m`, within one dyadic interval, the
+iterate $`\Delta^m` moves away from its value at $`k / 2^m` with slope $`-2^m` when {lean}`k` is
+even and $`2^m` when {lean}`k` is odd. -/
 private theorem tent_iterate_sub_of_pos {m k : ℕ} (hk₀ : 0 < k) (hk : k ≤ 2 ^ m) {δ : ℝ}
     (hδ₀ : 0 ≤ δ) (hδ : δ ≤ 1 / 2 ^ m) :
     tent^[m] ((k : ℝ) / 2 ^ m - δ) =
@@ -303,10 +312,10 @@ private theorem tent_iterate_sub_of_pos {m k : ℕ} (hk₀ : 0 < k) (hk : k ≤ 
   push_cast
   split_ifs <;> ring
 
-/-- For `m ≠ 0` and `0 < δ ≤ 2 ^ (-m)`, the second difference
-`Δ^[m](p - δ) + Δ^[m](p + δ) - 2 Δ^[m](p)` at a dyadic point `p = k / 2 ^ m`, `0 ≤ k ≤ 2 ^ m`,
-does not vanish: the slope of `Δ^[m]` changes at `p`, between `2 ^ m` and `-2 ^ m` inside
-`(0, 1)` and between `0` and `± 2 ^ m` at the endpoints. -/
+/-- For $`m \ne 0` and $`0 < \delta \le 2^{-m}`, the second difference
+$`\Delta^m(p - \delta) + \Delta^m(p + \delta) - 2 \Delta^m(p)` at a dyadic point $`p = k / 2^m`,
+$`0 \le k \le 2^m`, does not vanish: the slope of $`\Delta^m` changes at $`p`, between $`2^m` and
+$`-2^m` inside $`(0, 1)` and between $`0` and $`\pm 2^m` at the endpoints. -/
 private theorem tent_iterate_sub_add_add_ne {m k : ℕ} (hm : m ≠ 0) (hk : k ≤ 2 ^ m) {δ : ℝ}
     (hδ₀ : 0 < δ) (hδ : δ ≤ 1 / 2 ^ m) :
     tent^[m] ((k : ℝ) / 2 ^ m - δ) + tent^[m] ((k : ℝ) / 2 ^ m + δ) ≠
@@ -344,9 +353,9 @@ private theorem tent_iterate_sub_add_add_ne {m k : ℕ} (hm : m ≠ 0) (hk : k �
       linarith [h.2]
     linarith
 
-/-- The breakpoints of `Δ^[m]` cannot be avoided: for `m ≠ 0`, every finite set off which `Δ^[m]`
-is affine contains all `2 ^ m + 1` dyadic points `k / 2 ^ m`, `0 ≤ k ≤ 2 ^ m`, since the slope of
-`Δ^[m]` changes at each of them. -/
+/-- The breakpoints of $`\Delta^m` cannot be avoided: for $`m \ne 0`, every finite set off which
+$`\Delta^m` is affine contains all $`2^m + 1` dyadic points $`k / 2^m`, $`0 \le k \le 2^m`, since
+the slope of $`\Delta^m` changes at each of them. -/
 theorem image_subset_of_affineOffFinset_tent_iterate {m : ℕ} (hm : m ≠ 0) {s : Finset ℝ}
     (hs : AffineOffFinset tent^[m] s) :
     (Finset.range (2 ^ m + 1)).image (fun k : ℕ => (k : ℝ) / 2 ^ m) ⊆ s := by
@@ -367,8 +376,8 @@ theorem image_subset_of_affineOffFinset_tent_iterate {m : ℕ} (hm : m ≠ 0) {s
     hce _ ⟨by linarith, by linarith⟩]
   ring
 
-/-- For `m ≠ 0`, `Δ^[m]` is affine off no set of fewer than `2 ^ m + 1` points: it has exactly
-`2 ^ m + 2` affine pieces on `ℝ`. -/
+/-- For $`m \ne 0`, $`\Delta^m` is affine off no set of fewer than $`2^m + 1` points: it has exactly
+$`2^m + 2` affine pieces on $`\mathbb{R}`. -/
 theorem le_card_of_affineOffFinset_tent_iterate {m : ℕ} (hm : m ≠ 0) {s : Finset ℝ}
     (hs : AffineOffFinset tent^[m] s) : 2 ^ m + 1 ≤ s.card := by
   have hinj : Function.Injective fun k : ℕ => (k : ℝ) / 2 ^ m :=
@@ -379,17 +388,19 @@ theorem le_card_of_affineOffFinset_tent_iterate {m : ℕ} (hm : m ≠ 0) {s : Fi
 
 /-! ### Networks for the iterates -/
 
-/-- The tent map is computed by a ReLU network of depth `2` with three hidden units
-`σ(x)`, `σ(x - 1/2)` and `σ(x - 1)`. -/
+/-- The tent map is computed by a ReLU network of depth $`2` with three hidden units
+$`\sigma(x)`, $`\sigma(x - 1/2)` and $`\sigma(x - 1)`. -/
 theorem reluNetComputes_tent : ReLUNetComputes ![1, 3, 1] fun x : Fin 1 → ℝ => tent (x 0) := by
   refine reluNetComputes_depth_two_iff.2
     ⟨fun _ _ => 1, ![0, -(1 / 2), -1], ![2, -4, 2], 0, fun x => ?_⟩
   simp [Fin.sum_univ_three, dotProduct, tent_def, sub_eq_add_neg]
 
-/-- The iterate `Δ^[m]` of the tent map is computed by a ReLU network of depth `m + 1` whose hidden
-layers all have width `3` (Telgarsky, Lemma 3.11; Yarotsky, proof of Proposition 2): hidden layer
-`i` holds `σ(y)`, `σ(y - 1/2)` and `σ(y - 1)` for `y = Δ^[i - 1] x`, and the next value
-`Δ y = 2σ(y) - 4σ(y - 1/2) + 2σ(y - 1)` is merged into the following affine map. -/
+/-- The iterate $`\Delta^m` of the tent map is computed by a ReLU network of depth $`m + 1` whose
+hidden layers all have width $`3` (Telgarsky, Lemma 3.11; Yarotsky, proof of Proposition 2): hidden
+layer $`i` holds $`\sigma(y)`, $`\sigma(y - 1/2)` and $`\sigma(y - 1)` for
+{forward_lean}`y = Δ^[i - 1] x`, and the next value
+$`\Delta y = 2\sigma(y) - 4\sigma(y - 1/2) + 2\sigma(y - 1)` is merged into the following affine
+map. -/
 theorem reluNetComputes_tent_iterate (m : ℕ) :
     ReLUNetComputes (fun i : Fin (m + 2) => if i = 0 ∨ i = Fin.last (m + 1) then 1 else 3)
       fun x : Fin 1 → ℝ => tent^[m] (x 0) := by

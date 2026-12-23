@@ -12,47 +12,51 @@ public import TauCeti.Analysis.Normed.Field.IntermediateField
 
 import Mathlib.RingTheory.Polynomial.Tower
 import TauCeti.Analysis.Normed.Field.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Temkin's primitive perturbation
 
-Let `L` be a complete normed field, `K` a field with a `K`-algebra structure on `L`, and `M` an
-algebraically closed ultrametric normed field containing `L` isometrically, for instance a
-(completed) algebraic closure of `L` with its spectral norm. For `t ∈ L` write
-`r_K(t) = TauCeti.algebraicRadius K t` for the distance in `M` from `t` to the elements algebraic
-over `K`.
+Let $`L` be a complete normed field, $`K` a field with a $`K`-algebra structure on $`L`, and $`M` an
+algebraically closed ultrametric normed field containing $`L` isometrically, for instance a
+(completed) algebraic closure of $`L` with its spectral norm. For $`t \in L` write $`r_K(t)` =
+{name}`TauCeti.algebraicRadius` of $`K` and $`t` for the distance in $`M` from $`t` to the elements
+algebraic over $`K`.
 
-If `‖t' - t‖ < r_K(t)`, then `t` is transcendental over `K`, and sending `t` to `t'` preserves the
-norm of every polynomial over `K` (`TauCeti.norm_aeval_eq_of_norm_sub_lt`), hence of every
-rational function over `K`, a quotient of two polynomials. So it gives a
-norm-preserving `K`-isomorphism `K(t) ≃ K(t')`, which extends to the closures of these fields in
-`L`. The result is the *primitive perturbation*
-`TauCeti.primitivePerturbation : closure K(t) ≃ₐ[K] closure K(t')`, the unique continuous
-`K`-isomorphism sending `t` to `t'`. It moves every element by a small relative amount:
-`‖φ(x) - x‖ ≤ ‖t' - t‖ / r_K(t) * ‖x‖`, so `‖φ(x) - x‖ < α ‖x‖` for nonzero `x` whenever
-`‖t' - t‖ / r_K(t) < α`.
+If $`\|t' - t\| < r_K(t)`, then $`t` is transcendental over $`K`, and sending $`t` to $`t'`
+preserves the norm of every polynomial over $`K` ({name}`TauCeti.norm_aeval_eq_of_norm_sub_lt`),
+hence of every rational function over $`K`, a quotient of two polynomials. So it gives a
+norm-preserving $`K`-isomorphism $`K(t) \simeq K(t')`, which extends to the closures of these fields
+in $`L`. The result is the _primitive perturbation_ {forward}`TauCeti.primitivePerturbation`, a
+$`K`-algebra isomorphism $`\overline{K(t)} \simeq_{K} \overline{K(t')}` from the closure of $`K(t)`
+to the closure of $`K(t')`: the unique continuous $`K`-isomorphism sending $`t` to $`t'`. It moves
+every element by a small relative amount: $`\|\varphi(x) - x\| \le \|t' - t\| / r_K(t) \cdot \|x\|`,
+so $`\|\varphi(x) - x\| < \alpha \|x\|` for nonzero $`x` whenever $`\|t' - t\| / r_K(t) < \alpha`.
 
 This is the one-generator case of Temkin's perturbation theorem, which compares topological
-transcendence degrees of extensions of complete algebraically closed nonarchimedean fields. For
-`t` algebraic over `K` the radius vanishes (`TauCeti.algebraicRadius_eq_zero_of_isAlgebraic`), so
+transcendence degrees of extensions of complete algebraically closed nonarchimedean fields. For $`t`
+algebraic over $`K` the radius vanishes ({name}`TauCeti.algebraicRadius_eq_zero_of_isAlgebraic`), so
 no perturbation hypothesis can hold.
 
 ## Main declarations
 
-* `TauCeti.primitivePerturbation`: the isomorphism `closure K(t) ≃ₐ[K] closure K(t')` sending `t`
-  to `t'`.
-* `TauCeti.norm_primitivePerturbation_apply`: it preserves norms.
-* `TauCeti.norm_primitivePerturbation_apply_sub_lt`: `‖φ(x) - x‖ < α ‖x‖` for nonzero `x`.
-* `TauCeti.primitivePerturbation_unique`: it is the only continuous `K`-isomorphism sending `t`
-  to `t'`.
-* `TauCeti.primitivePerturbation_symm`: its inverse is the primitive perturbation from `t'`
-  to `t`.
+* {forward}`TauCeti.primitivePerturbation`: the isomorphism of $`K`-algebras from the closure of
+  $`K(t)` to the closure of $`K(t')` sending $`t` to $`t'`.
+* {forward}`TauCeti.norm_primitivePerturbation_apply`: it preserves norms.
+* {forward}`TauCeti.norm_primitivePerturbation_apply_sub_lt`: $`\|\varphi(x) - x\| < \alpha \|x\|`
+  for nonzero $`x`.
+* {forward}`TauCeti.primitivePerturbation_unique`: it is the only continuous $`K`-isomorphism
+  sending $`t` to $`t'`.
+* {forward}`TauCeti.primitivePerturbation_symm`: its inverse is the primitive perturbation from
+  $`t'` to $`t`.
 
 ## References
 
-* M. Temkin, *Topological transcendence degree*, J. Algebra 568 (2021), Lemma 3.1.6 and
+* M. Temkin, _Topological transcendence degree_, J. Algebra 568 (2021), Lemma 3.1.6 and
   §§3.1.1–3.1.3.
-* M. Temkin, *Stable modification of relative curves*, J. Algebraic Geom. 19 (2010), Lemma 6.3.2.
+* M. Temkin, _Stable modification of relative curves_, J. Algebraic Geom. 19 (2010), Lemma 6.3.2.
 -/
 
 public section
@@ -68,8 +72,8 @@ variable {K L M : Type*} [Field K] [NormedField L] [NormedField M] [IsUltrametri
   {t t' : L}
 
 omit [IsUltrametricDist M] [IsAlgClosed M] in
-/-- The image in `M` of the value at `t` of a rational function `u` is the quotient of the values
-of its numerator and denominator at the image of `t`. -/
+/-- The image in {lean}`M` of the value at {lean}`t` of a rational function {lean}`u` is the
+quotient of the values of its numerator and denominator at the image of {lean}`t`. -/
 private theorem algebraMap_algEquivOfTranscendental (ht : Transcendental K t) (u : RatFunc K) :
     algebraMap L M (RatFunc.algEquivOfTranscendental t ht u) =
       aeval (algebraMap L M t) u.num / aeval (algebraMap L M t) u.denom := by
@@ -102,7 +106,9 @@ private theorem transcendental_right : Transcendental K t' := by
   rw [algebraicRadius_eq_of_dist_lt (by rw [dist_eq_norm]; exact norm_algebraMap_sub_lt h)]
   exact algebraicRadius_pos h
 
-/-- The perturbation `K(t) ≃ₐ[K] K(t')` sending `t` to `t'`, before passing to closures. -/
+/-- The perturbation {lean}`K⟮t⟯ ≃ₐ[K] K⟮t'⟯` sending {lean}`t` to {lean}`t'`, before passing to
+closures.
+-/
 private def simplePerturbation : K⟮t⟯ ≃ₐ[K] K⟮t'⟯ :=
   (RatFunc.algEquivOfTranscendental t (transcendental_left h)).symm.trans
     (RatFunc.algEquivOfTranscendental t' (transcendental_right h))
@@ -112,7 +118,7 @@ private theorem simplePerturbation_gen :
     simplePerturbation h (AdjoinSimple.gen K t) = AdjoinSimple.gen K t' :=
   Subtype.ext <| by simp [simplePerturbation, AdjoinSimple.coe_gen]
 
-/-- The rational-function form of the perturbation estimates, computed in `M`. -/
+/-- The rational-function form of the perturbation estimates, computed in {lean}`M`. -/
 private theorem norm_coe_simplePerturbation (x : K⟮t⟯) :
     ‖(simplePerturbation h x : L) - x‖ ≤
         ‖t' - t‖ / algebraicRadius K (algebraMap L M t) * ‖(x : L)‖ ∧
@@ -141,19 +147,20 @@ end Estimates
 
 variable [CompleteSpace L]
 
-/-- Temkin's *primitive perturbation*. Let `L` be a complete normed field, contained isometrically
-in an algebraically closed ultrametric normed field `M`. If `t, t' ∈ L` satisfy
-`‖t' - t‖ < r_K(t)`, where `r_K(t) = TauCeti.algebraicRadius K t` is computed in `M`, this is the
-`K`-algebra isomorphism between the closures of `K(t)` and `K(t')` in `L` sending `t` to `t'`
-(`TauCeti.primitivePerturbation_apply_inclusion_gen`). It preserves norms, and it is the unique
-continuous such isomorphism (`TauCeti.primitivePerturbation_unique`). -/
+/-- Temkin's _primitive perturbation_. Let {lean}`L` be a complete normed field, contained
+isometrically in an algebraically closed ultrametric normed field {lean}`M`. If $`t, t' \in L`
+satisfy $`\|t' - t\| < r_K(t)`, where $`r_K(t)` = {name}`TauCeti.algebraicRadius` of $`K` and $`t`
+is computed in {lean}`M`, this is the {lean}`K`-algebra isomorphism between the closures of $`K(t)`
+and $`K(t')` in {lean}`L` sending {lean}`t` to {lean}`t'`
+({forward}`TauCeti.primitivePerturbation_apply_inclusion_gen`). It preserves norms, and it is the
+unique continuous such isomorphism ({forward}`TauCeti.primitivePerturbation_unique`). -/
 def primitivePerturbation (h : ‖t' - t‖ < algebraicRadius K (algebraMap L M t)) :
     K⟮t⟯.topologicalClosure ≃ₐ[K] K⟮t'⟯.topologicalClosure :=
   (simplePerturbation h).extendTopologicalClosure (norm_coe_simplePerturbation_apply h)
 
 variable (h : ‖t' - t‖ < algebraicRadius K (algebraMap L M t))
 
-/-- The primitive perturbation sends `t` to `t'`. -/
+/-- The primitive perturbation sends {lean}`t` to {lean}`t'`. -/
 @[simp]
 theorem primitivePerturbation_apply_inclusion_gen :
     primitivePerturbation h (inclusion K⟮t⟯.le_topologicalClosure (AdjoinSimple.gen K t)) =
@@ -170,8 +177,8 @@ theorem norm_primitivePerturbation_apply (x : K⟮t⟯.topologicalClosure) :
 theorem continuous_primitivePerturbation : Continuous (primitivePerturbation h) :=
   AlgEquiv.continuous_extendTopologicalClosure _ _
 
-/-- The primitive perturbation moves every element `x` by at most `‖t' - t‖ / r_K(t)` times its
-norm. -/
+/-- The primitive perturbation moves every element {lean}`x` by at most $`\|t' - t\| / r_K(t)` times
+its norm. -/
 theorem norm_primitivePerturbation_apply_sub_le (x : K⟮t⟯.topologicalClosure) :
     ‖(primitivePerturbation h x : L) - x‖ ≤
       ‖t' - t‖ / algebraicRadius K (algebraMap L M t) * ‖(x : L)‖ := by
@@ -180,16 +187,16 @@ theorem norm_primitivePerturbation_apply_sub_le (x : K⟮t⟯.topologicalClosure
   rw [primitivePerturbation, AlgEquiv.extendTopologicalClosure_apply_inclusion]
   exact (norm_coe_simplePerturbation h a).1
 
-/-- If `‖t' - t‖ / r_K(t) < α`, the primitive perturbation moves every nonzero `x` by less than
-`α ‖x‖`. -/
+/-- If $`\|t' - t\| / r_K(t) < \alpha`, the primitive perturbation moves every nonzero {lean}`x` by
+less than $`\alpha \|x\|`. -/
 theorem norm_primitivePerturbation_apply_sub_lt {α : ℝ}
     (hα : ‖t' - t‖ / algebraicRadius K (algebraMap L M t) < α) {x : K⟮t⟯.topologicalClosure}
     (hx : x ≠ 0) : ‖(primitivePerturbation h x : L) - x‖ < α * ‖(x : L)‖ :=
   (norm_primitivePerturbation_apply_sub_le h x).trans_lt <|
     mul_lt_mul_of_pos_right hα (norm_pos_iff.mpr (Subtype.coe_ne_coe.mpr hx))
 
-/-- The primitive perturbation is the only continuous `K`-algebra isomorphism between the closures
-of `K(t)` and `K(t')` sending `t` to `t'`. -/
+/-- The primitive perturbation is the only continuous {lean}`K`-algebra isomorphism between the
+closures of $`K(t)` and $`K(t')` sending {lean}`t` to {lean}`t'`. -/
 theorem primitivePerturbation_unique
     (g : K⟮t⟯.topologicalClosure ≃ₐ[K] K⟮t'⟯.topologicalClosure) (hg : Continuous g)
     (hgt : g (inclusion K⟮t⟯.le_topologicalClosure (AdjoinSimple.gen K t)) =
@@ -204,8 +211,8 @@ theorem primitivePerturbation_unique
     exact hgt.trans (congrArg _ (simplePerturbation_gen h)).symm
   exact congr($this x)
 
-/-- The inverse of the primitive perturbation from `t` to `t'` is the primitive perturbation from
-`t'` to `t`. -/
+/-- The inverse of the primitive perturbation from {lean}`t` to {lean}`t'` is the primitive
+perturbation from {lean}`t'` to {lean}`t`. -/
 theorem primitivePerturbation_symm
     (h' : ‖t - t'‖ < algebraicRadius K (algebraMap L M t')) :
     (primitivePerturbation h).symm = primitivePerturbation h' := by
@@ -215,7 +222,7 @@ theorem primitivePerturbation_symm
   · rw [AlgEquiv.symm_apply_eq]
     exact (primitivePerturbation_apply_inclusion_gen h).symm
 
-/-- For `t' = t` the primitive perturbation is the identity. -/
+/-- For $`t' = t` the primitive perturbation is the identity. -/
 @[simp]
 theorem primitivePerturbation_self (h : ‖t - t‖ < algebraicRadius K (algebraMap L M t)) :
     primitivePerturbation h = AlgEquiv.refl :=

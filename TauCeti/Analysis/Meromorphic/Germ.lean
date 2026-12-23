@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Basic
 public import Mathlib.Order.Filter.Germ.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The field of meromorphic germs at a point
 
-Let `𝕜` be a nontrivially normed field and `a : 𝕜`. A function meromorphic at `a` is only
-determined, as such, on a punctured neighbourhood of `a`: Mathlib's `MeromorphicAt` ignores the
-value at `a` itself. This file collects the germs along the punctured neighbourhood filter
-`𝓝[≠] a` of the functions `𝕜 → 𝕜` which are meromorphic at `a` into a subring
-`TauCeti.meromorphicGerms 𝕜 a` of Mathlib's ring of germs `Filter.Germ (𝓝[≠] a) 𝕜`, and shows
-that it is a field. Constant functions give its natural algebra structure over `𝕜`.
+Let $`\mathbb{k}` be a nontrivially normed field and $`a : \mathbb{k}`. A function meromorphic at
+$`a` is only determined, as such, on a punctured neighbourhood of $`a`: Mathlib's
+{name}`MeromorphicAt` ignores the value at $`a` itself. This file collects the germs along the
+punctured neighbourhood filter $`\mathcal{N}[\ne] a` of the functions $`\mathbb{k} \to \mathbb{k}`
+which are meromorphic at $`a` into a subring {forward}`TauCeti.meromorphicGerms` 𝕜 a, built from
+$`\mathbb{k}` and $`a` of Mathlib's ring of germs {name}`Filter.Germ` along $`\mathcal{N}[\ne] a`
+with values in $`\mathbb{k}`, and shows that it is a field. Constant functions give
+its natural algebra structure over $`\mathbb{k}`.
 
 The inverse of a germ is the pointwise inverse. It is a multiplicative inverse because, by the
-principle of isolated zeros (`MeromorphicAt.eventually_eq_zero_or_eventually_ne_zero`), a
+principle of isolated zeros ({name}`MeromorphicAt.eventually_eq_zero_or_eventually_ne_zero`), a
 meromorphic function whose punctured germ is nonzero vanishes at no point of some punctured
-neighbourhood (`MeromorphicAt.germ_ne_zero_iff`).
+neighbourhood ({forward}`MeromorphicAt.germ_ne_zero_iff`).
 
-For `𝕜 = ℂ` this is the local field of meromorphic functions in one variable; it is identified
-with the fraction field of the ring of holomorphic germs at `a` in
-`TauCeti.Geometry.Manifold.Complex.StructureSheaf.MeromorphicGerm`.
+For $`\mathbb{k} = \mathbb{C}` this is the local field of meromorphic functions in one variable; it
+is identified with the fraction field of the ring of holomorphic germs at $`a` in
+{module -checked}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.MeromorphicGerm`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §1.
 -/
 
@@ -39,8 +44,8 @@ open Filter Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {a : 𝕜}
 
-/-- A function meromorphic at `a` has a nonzero germ on the punctured neighbourhoods of `a`
-exactly when it vanishes at no point of some punctured neighbourhood of `a`. -/
+/-- A function meromorphic at {lean}`a` has a nonzero germ on the punctured neighbourhoods of
+{lean}`a` exactly when it vanishes at no point of some punctured neighbourhood of {lean}`a`. -/
 theorem MeromorphicAt.germ_ne_zero_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {f : 𝕜 → E} (hf : MeromorphicAt f a) :
     (f : Germ (𝓝[≠] a) E) ≠ 0 ↔ ∀ᶠ z in 𝓝[≠] a, f z ≠ 0 := by
@@ -51,7 +56,8 @@ theorem MeromorphicAt.germ_ne_zero_iff {E : Type*} [NormedAddCommGroup E] [Norme
 namespace TauCeti
 
 variable (𝕜) in
-/-- The germs on the punctured neighbourhoods of `a` of the functions meromorphic at `a`. -/
+/-- The germs on the punctured neighbourhoods of {lean}`a` of the functions meromorphic at
+{lean}`a`. -/
 def meromorphicGerms (a : 𝕜) : Subring (Germ (𝓝[≠] a) 𝕜) where
   carrier := {φ | ∃ f : 𝕜 → 𝕜, MeromorphicAt f a ∧ (f : Germ (𝓝[≠] a) 𝕜) = φ}
   mul_mem' := by
@@ -66,14 +72,14 @@ def meromorphicGerms (a : 𝕜) : Subring (Germ (𝓝[≠] a) 𝕜) where
     rintro _ ⟨f, hf, rfl⟩
     exact ⟨-f, hf.neg, rfl⟩
 
-/-- A punctured germ is meromorphic at `a` when it is the germ of a function meromorphic at
-`a`. -/
+/-- A punctured germ is meromorphic at {lean}`a` when it is the germ of a function meromorphic at
+{lean}`a`. -/
 theorem mem_meromorphicGerms_iff {φ : Germ (𝓝[≠] a) 𝕜} :
     φ ∈ meromorphicGerms 𝕜 a ↔ ∃ f : 𝕜 → 𝕜, MeromorphicAt f a ∧ (f : Germ (𝓝[≠] a) 𝕜) = φ :=
   Iff.rfl
 
-/-- The germ of a function lies in `meromorphicGerms 𝕜 a` exactly when the function is
-meromorphic at `a`. -/
+/-- The germ of a function lies in {lean}`meromorphicGerms 𝕜 a` exactly when the function is
+meromorphic at {lean}`a`. -/
 @[simp]
 theorem coe_mem_meromorphicGerms {f : 𝕜 → 𝕜} :
     (f : Germ (𝓝[≠] a) 𝕜) ∈ meromorphicGerms 𝕜 a ↔ MeromorphicAt f a :=
@@ -187,8 +193,8 @@ theorem mk_inv {f : 𝕜 → 𝕜} (hf : MeromorphicAt f a) :
   apply Subtype.ext
   simp only [coe_mk, coe_inv, Germ.coe_inv]
 
-/-- The germs of functions meromorphic at `a`, on punctured neighbourhoods of `a`, form a
-field. -/
+/-- The germs of functions meromorphic at {lean}`a`, on punctured neighbourhoods of {lean}`a`, form
+a field. -/
 instance instField : Field (meromorphicGerms 𝕜 a) where
   mul_inv_cancel φ hφ := by
     obtain ⟨f, hf, rfl⟩ := exists_mk φ

@@ -10,15 +10,17 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.Analysis.Normed.Group.AddCircle.Cosecant.Weighted
 
-/-!
-# Cosecant row bound for well-spaced points on `UnitAddCircle`
+set_option doc.verso true
 
-This file recovers Bombieri's circular cosecant row bound for `δ`-separated finite families
+/-!
+# Cosecant row bound for well-spaced points on {name}`UnitAddCircle`
+
+This file recovers Bombieri's circular cosecant row bound for $`\delta`-separated finite families
 from the weighted estimate with constant weights.
 
 ## References
 
-* E. Bombieri, *A note on the large sieve*, Acta Arithmetica **18** (1971), 401–404, p. 404
+* E. Bombieri, _A note on the large sieve_, Acta Arithmetica *18* (1971), 401–404, p. 404
   (the reciprocal-sine-squared row estimate).
 -/
 
@@ -28,8 +30,9 @@ open Real
 
 namespace TauCeti
 
-/-- Bombieri's cosecant row bound: for any `δ`-separated finite family in `UnitAddCircle` (`0 < δ`)
-and any `i ∈ s`, `∑ j ∈ s.erase i, (sin (π * (x i - x j)) ^ 2)⁻¹ ≤ π ^ 2 / (12 * δ ^ 2)`. -/
+/-- Bombieri's cosecant row bound: for any {lean}`δ`-separated finite family in
+{name}`UnitAddCircle` ($`0 < \delta`) and any $`i \in s`,
+{lean}`∑ j ∈ s.erase i, (sin (π * (x i - x j)) ^ 2)⁻¹ ≤ π ^ 2 / (12 * δ ^ 2)`. -/
 theorem sum_erase_inv_sin_sq_le {ι : Type*} [DecidableEq ι] {s : Finset ι} {x : ι → ℝ} {δ : ℝ}
     (hδ : 0 < δ)
     (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ ‖((x i - x j : ℝ) : UnitAddCircle)‖)

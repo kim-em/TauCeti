@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Polynomial.Puiseux.Lazard
 public import TauCeti.Analysis.MvPolynomial.Lazard.RootFactorization
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Map
 
+set_option doc.verso true
+
 /-!
 # Constructed Lazard root multisets
 
@@ -34,8 +36,8 @@ namespace Polynomial
 variable {ι : Type*} [Fintype ι] {n : ℕ}
 
 /-- The factorial substitution keeps the prepared scalar unit in the factorization: for a fixed
-center `z` and all small nonzero `y`, the complexified rotated polynomial along the monomial curve
-factors through the pole-removed root functions. -/
+center {lean}`z` and all small nonzero $`y`, the complexified rotated polynomial along the monomial
+curve factors through the pole-removed root functions. -/
 private theorem eventually_eval_monomialCurve_eq_prod_of_laurent
     (p : Polynomial (MvPolynomial (Fin n) ℝ)) {a : ι → ℝ} {ρ R : ℝ} (hρ : 0 < ρ) (hR : 0 < R)
     {c : Fin n → ℕ} {vLead : Fin n →₀ ℕ} {Φ : (ι → ℂ) → Fin n → ℂ} {s : Fin n → ℝ}
@@ -76,10 +78,10 @@ private theorem eventually_eval_monomialCurve_eq_prod_of_laurent
   simpa only [Function.comp_def, ← pow_mul, hlead', ← Int.natCast_mul, zpow_natCast,
     hyr hy0'] using hsplit
 
-/-- The roots of the complexified Lazard evaluation at a nearby center `x` are the finite limits of
-the Laurent branches, and the weight of its Lazard exponent, with respect to the factorial-scaled
-evaluator, equals the factorial-scaled weight of the leading coefficient plus the sum of the
-negative branch exponents. -/
+/-- The roots of the complexified Lazard evaluation at a nearby center {lean}`x` are the finite
+limits of the Laurent branches, and the weight of its Lazard exponent, with respect to the
+factorial-scaled evaluator, equals the factorial-scaled weight of the leading coefficient plus the
+sum of the negative branch exponents. -/
 private theorem roots_weight_lazardEval_of_laurent
     (p : Polynomial (MvPolynomial (Fin n) ℝ)) {a x : ι → ℝ} {ρ R : ℝ} (hρ : 0 < ρ)
     (hR : 0 < R) (hx : dist x a < ρ) {c : Fin n → ℕ} {vLead : Fin n →₀ ℕ}

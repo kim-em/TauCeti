@@ -9,23 +9,26 @@ public import Mathlib.Analysis.Normed.Field.Ultra
 public import Mathlib.Algebra.Algebra.Equiv
 
 import TauCeti.Analysis.Normed.Group.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric normed fields from algebra maps
 
 A normed field is ultrametric as soon as the image of some algebra's scalars lies in its
 closed unit ball, since the natural numbers then lie there too. This is the algebra-map form
-of Mathlib's `IsUltrametricDist.isUltrametricDist_of_forall_norm_natCast_le_one`.
+of Mathlib's {name}`IsUltrametricDist.isUltrametricDist_of_forall_norm_natCast_le_one`.
 
-In an ultrametric normed field, relative closeness passes to quotients: if `a'` and `b'` are
-relatively `ε`-close to `a` and `b ≠ 0`, and `‖b'‖ = ‖b‖`, then `a' / b'` is relatively `ε`-close
-to `a / b` (`IsUltrametricDist.norm_div_sub_div_le`).
+In an ultrametric normed field, relative closeness passes to quotients: if $`a'` and $`b'` are
+relatively $`\varepsilon`-close to $`a` and $`b \ne 0`, and $`\|b'\| = \|b\|`, then $`a' / b'` is
+relatively $`\varepsilon`-close to $`a / b` ({forward}`IsUltrametricDist.norm_div_sub_div_le`).
 
 A zero sum of iterates of a nonexpanding additive map yields a bound on the norm of an
 element by its displacement
-(`AddMonoidHom.norm_le_inv_norm_natCast_mul_norm_apply_sub_of_sum_iterate_eq_zero`).
+({forward}`AddMonoidHom.norm_le_inv_norm_natCast_mul_norm_apply_sub_of_sum_iterate_eq_zero`).
 The corresponding power displacement of an algebra automorphism is bounded by its first-step
-displacement (`AlgEquiv.norm_pow_apply_sub_le`).
+displacement ({forward}`AlgEquiv.norm_pow_apply_sub_le`).
 -/
 
 public section
@@ -39,8 +42,9 @@ theorem isUltrametricDist_of_forall_norm_algebraMap_le_one {R C : Type*}
   isUltrametricDist_of_forall_norm_natCast_le_one fun n ↦ by
     simpa using hR (n : R)
 
-/-- In an ultrametric normed field, if `a'` and `b'` are relatively `ε`-close to `a` and `b ≠ 0`,
-and `‖b'‖ = ‖b‖`, then `a' / b'` is relatively `ε`-close to `a / b`. -/
+/-- In an ultrametric normed field, if {lean}`a'` and {lean}`b'` are relatively {lean}`ε`-close to
+{lean}`a` and $`b \ne 0`, and $`\|b'\| = \|b\|`, then $`a' / b'` is relatively {lean}`ε`-close to
+$`a / b`. -/
 theorem norm_div_sub_div_le {M : Type*} [NormedField M] [IsUltrametricDist M] {a b a' b' : M}
     {ε : ℝ} (hb : b ≠ 0) (ha : ‖a' - a‖ ≤ ε * ‖a‖) (hb' : ‖b' - b‖ ≤ ε * ‖b‖)
     (hbb : ‖b'‖ = ‖b‖) : ‖a' / b' - a / b‖ ≤ ε * ‖a / b‖ := by

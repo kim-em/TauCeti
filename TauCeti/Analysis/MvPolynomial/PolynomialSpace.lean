@@ -16,63 +16,71 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.Analysis.MvPolynomial.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-degree polynomial functions on Euclidean space
 
-`TauCeti.polynomialsDegLE ι m` is the subspace of real functions on `EuclideanSpace ℝ ι`
-represented by multivariate polynomials of total degree at most `m`. It is the special case of
-`TauCeti.polynomialsDegLEVia` with the standard Euclidean coordinates. Evaluation is injective,
-so this space is linearly equivalent to the corresponding formal polynomial space and has
-dimension `(m + Fintype.card ι).choose (Fintype.card ι)`.
+{forward_lean}`TauCeti.polynomialsDegLE ι m` is the subspace of real functions on
+{forward_lean}`EuclideanSpace ℝ ι` represented by multivariate polynomials of total degree at most
+$`m`. It is the special case of {name}`TauCeti.polynomialsDegLEVia` with the standard Euclidean
+coordinates. Evaluation is injective, so this space is linearly equivalent to the corresponding
+formal polynomial space and has dimension $`\binom{m + |\iota|}{|\iota|}`.
 
 These are functions on the whole Euclidean space, before restriction to a domain or passage
 to almost-everywhere classes. In particular, degree zero means exactly the constant functions,
 also when the coordinate type is empty.
 
-Evaluating a real multilinear map on the diagonal gives a polynomial function of degree at most
-the number of its arguments (`MultilinearMap.apply_const_mem_polynomialsDegLE`); this covers
-affine functions, of degree at most one (`AffineMap.coe_mem_polynomialsDegLE`), finite products
-of linear inner-product forms (`TauCeti.prod_inner_mem_polynomialsDegLE`), and
-every partial sum of a real formal multilinear series belongs to `polynomialsDegLE ι (N - 1)`
-(`FormalMultilinearSeries.partialSum_mem_polynomialsDegLE`). Polynomial functions of bounded degree
-are closed under pointwise products and powers (`TauCeti.mul_mem_polynomialsDegLE`,
-`TauCeti.finset_prod_mem_polynomialsDegLE`, `TauCeti.prod_coord_mem_polynomialsDegLE`,
-`TauCeti.pow_mem_polynomialsDegLE`).
+Evaluating a real multilinear map on the diagonal gives a polynomial function of degree at most the
+number of its arguments ({forward}`MultilinearMap.apply_const_mem_polynomialsDegLE`); this covers
+affine functions, of degree at most one ({forward}`AffineMap.coe_mem_polynomialsDegLE`), finite
+products of linear inner-product forms ({forward}`TauCeti.prod_inner_mem_polynomialsDegLE`), and
+every partial sum of a real formal multilinear series belongs to
+{forward_lean (ns := TauCeti)}`polynomialsDegLE ι (N - 1)`
+({forward}`FormalMultilinearSeries.partialSum_mem_polynomialsDegLE`). Polynomial functions of
+bounded degree are closed under pointwise products and powers
+({forward}`TauCeti.mul_mem_polynomialsDegLE`, {forward}`TauCeti.finset_prod_mem_polynomialsDegLE`,
+{forward}`TauCeti.prod_coord_mem_polynomialsDegLE`, {forward}`TauCeti.pow_mem_polynomialsDegLE`).
 
-Substituting polynomial functions of total degree at most `d` for the coordinates multiplies the
-total degree bound by `d` (`TauCeti.comp_mem_polynomialsDegLE`). In particular, precomposing with
-an affine map `EuclideanSpace ℝ ι →ᵃ[ℝ] EuclideanSpace ℝ κ` does not raise the total degree
-(`TauCeti.comp_affineMap_mem_polynomialsDegLE`), and neither does a translation
-(`TauCeti.comp_add_mem_polynomialsDegLE`). For an affine equivalence, precomposition is a linear
-equivalence `AffineEquiv.polynomialsDegLECongr` between the spaces of polynomial functions of
-total degree at most `m`. This is how polynomial spaces are transported between a reference
-simplex and an arbitrary one, or restricted to a face, in finite element interpolation.
+Substituting polynomial functions of total degree at most $`d` for the coordinates multiplies the
+total degree bound by $`d` ({forward}`TauCeti.comp_mem_polynomialsDegLE`). In particular,
+precomposing with an affine map {forward_lean}`EuclideanSpace ℝ ι →ᵃ[ℝ] EuclideanSpace ℝ κ` does not
+raise the total degree ({forward}`TauCeti.comp_affineMap_mem_polynomialsDegLE`), and neither does a
+translation ({forward}`TauCeti.comp_add_mem_polynomialsDegLE`). For an affine equivalence,
+precomposition is a linear equivalence {forward}`AffineEquiv.polynomialsDegLECongr` between the
+spaces of polynomial functions of total degree at most $`m`. This is how polynomial spaces are
+transported between a reference simplex and an arbitrary one, or restricted to a face, in finite
+element interpolation.
 
 The file also develops the foundational calculus of these polynomial functions on
-`EuclideanSpace ℝ ι`:
+{forward_lean}`EuclideanSpace ℝ ι`:
 
-* Every function in `polynomialsDegLE ι m` is real-analytic on `EuclideanSpace ℝ ι`, hence `C^n`
-  for every `n` (`MvPolynomial.analyticOnNhd_polynomialEvalₗ`,
-  `MvPolynomial.contDiff_polynomialEvalₗ`, `TauCeti.analyticOnNhd_of_mem_polynomialsDegLE`,
-  `TauCeti.contDiff_of_mem_polynomialsDegLE`).
+* Every function in {forward_lean (ns := TauCeti)}`polynomialsDegLE ι m` is real-analytic on
+  {forward_lean}`EuclideanSpace ℝ ι`, hence $`C^n` for every $`n`
+  ({forward}`MvPolynomial.analyticOnNhd_polynomialEvalₗ`,
+  {forward}`MvPolynomial.contDiff_polynomialEvalₗ`,
+  {forward}`TauCeti.analyticOnNhd_of_mem_polynomialsDegLE`,
+  {forward}`TauCeti.contDiff_of_mem_polynomialsDegLE`).
 * Two polynomial functions agreeing on a nonempty open set, or almost everywhere there with respect
-  to an open-positive measure, agree everywhere on `EuclideanSpace ℝ ι`
-  (`TauCeti.polynomialEvalₗ_eq_of_eqOn_isOpen`,
-  `TauCeti.eq_of_mem_polynomialsDegLE_of_eqOn_isOpen`,
-  `TauCeti.eq_of_mem_polynomialsDegLE_of_ae_eq_isOpen`).
-* Coordinate and directional Fréchet derivatives and gradients of `polynomialEvalₗ ι p` agree with
-  the evaluated formal partial derivatives (`MvPolynomial.fderiv_polynomialEvalₗ_single`,
-  `MvPolynomial.fderiv_polynomialEvalₗ_apply`, `MvPolynomial.gradient_polynomialEvalₗ`);
-  directional differentiation lowers the degree bound by at most one
-  (`TauCeti.fderiv_apply_mem_polynomialsDegLE`), and every iterated Fréchet derivative of order
-  strictly exceeding `m` vanishes identically
-  (`TauCeti.iteratedFDeriv_eq_zero_of_mem_polynomialsDegLE`).
+  to an open-positive measure, agree everywhere on {forward_lean}`EuclideanSpace ℝ ι`
+  ({forward}`TauCeti.polynomialEvalₗ_eq_of_eqOn_isOpen`,
+  {forward}`TauCeti.eq_of_mem_polynomialsDegLE_of_eqOn_isOpen`,
+  {forward}`TauCeti.eq_of_mem_polynomialsDegLE_of_ae_eq_isOpen`).
+* Coordinate and directional Fréchet derivatives and gradients of
+  {forward_lean (ns := TauCeti)}`polynomialEvalₗ ι p` agree with the evaluated formal partial
+  derivatives ({forward}`MvPolynomial.fderiv_polynomialEvalₗ_single`,
+  {forward}`MvPolynomial.fderiv_polynomialEvalₗ_apply`,
+  {forward}`MvPolynomial.gradient_polynomialEvalₗ`); directional differentiation lowers the degree
+  bound by at most one ({forward}`TauCeti.fderiv_apply_mem_polynomialsDegLE`), and every iterated
+  Fréchet derivative of order strictly exceeding $`m` vanishes identically
+  ({forward}`TauCeti.iteratedFDeriv_eq_zero_of_mem_polynomialsDegLE`).
 
-The construction uses Mathlib's `MvPolynomial.evalₗ`, `MvPolynomial.funext`, and
-`AnalyticOnNhd.eval_continuousLinearMap`, together with `TauCeti.finrank_restrictTotalDegree`,
-`MvPolynomial.totalDegree_pderiv_le`, and the Euclidean polynomial derivative formulas from
-`TauCeti.Analysis.MvPolynomial.Jacobian`.
+The construction uses Mathlib's {name}`MvPolynomial.evalₗ`, {name}`MvPolynomial.funext`, and
+{name}`AnalyticOnNhd.eval_continuousLinearMap`, together with
+{name}`TauCeti.finrank_restrictTotalDegree`, {name}`MvPolynomial.totalDegree_pderiv_le`, and the
+Euclidean polynomial derivative formulas from {module}`TauCeti.Analysis.MvPolynomial.Jacobian`.
 -/
 
 public section
@@ -107,7 +115,7 @@ theorem polynomialEvalₗ_injective : Function.Injective (polynomialEvalₗ ι) 
   simpa only [polynomialEvalₗ_apply, PiLp.continuousLinearEquiv_symm_apply,
     PiLp.toLp_apply] using hx
 
-/-- The subspace of real polynomial functions of total degree at most `m`. -/
+/-- The subspace of real polynomial functions of total degree at most {lean}`m`. -/
 def polynomialsDegLE (m : ℕ) : Submodule ℝ (EuclideanSpace ℝ ι → ℝ) :=
   polynomialsDegLEVia (EuclideanSpace.equiv ι ℝ) m
 
@@ -218,7 +226,8 @@ theorem _root_.MultilinearMap.apply_const_mem_polynomialsDegLE [Finite ι] {κ :
     conv_rhs => rw [← b.sum_repr x, m.map_sum]
     simp [m.map_smul_univ, b, mul_comm]
 
-/-- An affine function on `EuclideanSpace ℝ ι` is a polynomial function of degree at most one. -/
+/-- An affine function on {lean}`EuclideanSpace ℝ ι` is a polynomial function of degree at most one.
+-/
 theorem _root_.AffineMap.coe_mem_polynomialsDegLE [Finite ι]
     (f : EuclideanSpace ℝ ι →ᵃ[ℝ] ℝ) : ⇑f ∈ polynomialsDegLE ι 1 := by
   rw [f.decomp]
@@ -226,8 +235,8 @@ theorem _root_.AffineMap.coe_mem_polynomialsDegLE [Finite ι]
   simpa using (MultilinearMap.ofSubsingleton (RingHom.id ℝ) (EuclideanSpace ℝ ι) ℝ (0 : Fin 1)
     f.linear).apply_const_mem_polynomialsDegLE
 
-/-- Every partial sum `p.partialSum N` of a real formal multilinear series on Euclidean space is a
-polynomial function of degree at most `N - 1`. -/
+/-- Every partial sum {lean}`p.partialSum N` of a real formal multilinear series on Euclidean space
+is a polynomial function of degree at most $`N - 1`. -/
 theorem _root_.FormalMultilinearSeries.partialSum_mem_polynomialsDegLE {ι : Type*} [Finite ι]
     [ContinuousAdd (EuclideanSpace ℝ ι)] [ContinuousConstSMul ℝ (EuclideanSpace ℝ ι)]
     (p : FormalMultilinearSeries ℝ (EuclideanSpace ℝ ι) ℝ) (N : ℕ) :
@@ -257,8 +266,8 @@ theorem finset_prod_mem_polynomialsDegLE {α : Type*} (s : Finset α)
     (∏ a ∈ s, f a) ∈ polynomialsDegLE ι (∑ a ∈ s, d a) :=
   prod_mem_polynomialsDegLEVia (c := EuclideanSpace.equiv ι ℝ) s hf
 
-/-- A finite product of coordinate projections indexed by `S : Finset α` has total degree at most
-`S.card`. -/
+/-- A finite product of coordinate projections indexed by {lean}`S : Finset α` has total degree at
+most {lean}`S.card`. -/
 theorem prod_coord_mem_polynomialsDegLE {α : Type*} (S : Finset α) (I : α → ι) :
     (fun x : EuclideanSpace ℝ ι ↦ ∏ l ∈ S, x (I l)) ∈ polynomialsDegLE ι S.card := by
   convert finset_prod_mem_polynomialsDegLE S fun l _ ↦
@@ -266,7 +275,8 @@ theorem prod_coord_mem_polynomialsDegLE {α : Type*} (S : Finset α) (I : α →
   · simp
   · ext x; simp
 
-/-- The `n`-th power of a polynomial function of degree at most `m` has degree at most `n * m`. -/
+/-- The {lean}`n`-th power of a polynomial function of degree at most {lean}`m` has degree at most
+$`n \cdot m`. -/
 theorem pow_mem_polynomialsDegLE {m : ℕ} {f : EuclideanSpace ℝ ι → ℝ}
     (hf : f ∈ polynomialsDegLE ι m) (n : ℕ) : f ^ n ∈ polynomialsDegLE ι (n * m) :=
   pow_mem_polynomialsDegLEVia (c := EuclideanSpace.equiv ι ℝ) hf n
@@ -277,7 +287,7 @@ end Operations
 instance [Finite ι] (m : ℕ) : FiniteDimensional ℝ (polynomialsDegLE ι m) :=
   inferInstanceAs (Module.Finite ℝ (polynomialsDegLEVia (EuclideanSpace.equiv ι ℝ) m))
 
-/-- The dimension of polynomial functions of total degree at most `m` is the number of
+/-- The dimension of polynomial functions of total degree at most {lean}`m` is the number of
 monomials of that degree or less. -/
 @[simp]
 theorem finrank_polynomialsDegLE [Fintype ι] (m : ℕ) :
@@ -288,8 +298,8 @@ theorem finrank_polynomialsDegLE [Fintype ι] (m : ℕ) :
 
 end Basic
 
-/-- A finite product of at most `m` linear inner-product forms on `EuclideanSpace ℝ ι` belongs to
-`TauCeti.polynomialsDegLE ι m`. -/
+/-- A finite product of at most {lean}`m` linear inner-product forms on {lean}`EuclideanSpace ℝ ι`
+belongs to {lean}`TauCeti.polynomialsDegLE ι m`. -/
 theorem prod_inner_mem_polynomialsDegLE {ι α : Type*} [Fintype ι] (s : Finset α)
     (a : α → EuclideanSpace ℝ ι) {m : ℕ} (hm : s.card ≤ m) :
     (fun x : EuclideanSpace ℝ ι => ∏ l ∈ s, ⟪a l, x⟫_ℝ) ∈ polynomialsDegLE ι m := by
@@ -302,13 +312,13 @@ theorem prod_inner_mem_polynomialsDegLE {ι α : Type*} [Fintype ι] (s : Finset
 
 section Affine
 
-/-! ### Invariance under affine maps -/
+/-! ## Invariance under affine maps -/
 
 variable {ι κ : Type*}
 
-/-- **Composition.** If every coordinate of `F` is a polynomial function of total degree at most
-`d`, then precomposing a polynomial function of total degree at most `m` with `F` gives a
-polynomial function of total degree at most `m * d`. -/
+/-- *Composition.* If every coordinate of {lean}`F` is a polynomial function of total degree at most
+{lean}`d`, then precomposing a polynomial function of total degree at most {lean}`m` with {lean}`F`
+gives a polynomial function of total degree at most $`m \cdot d`. -/
 theorem comp_mem_polynomialsDegLE {m d : ℕ} {q : EuclideanSpace ℝ κ → ℝ}
     (hq : q ∈ polynomialsDegLE κ m) {F : EuclideanSpace ℝ ι → EuclideanSpace ℝ κ}
     (hF : ∀ j, (fun x ↦ F x j) ∈ polynomialsDegLE ι d) :
@@ -320,7 +330,7 @@ theorem comp_mem_polynomialsDegLE {m d : ℕ} {q : EuclideanSpace ℝ κ → ℝ
   simpa using hF j
 
 /-- Each coordinate of an affine map between Euclidean spaces is a polynomial function of total
-degree at most `1`. -/
+degree at most $`1`. -/
 theorem _root_.AffineMap.apply_mem_polynomialsDegLE_one [Finite ι]
     (F : EuclideanSpace ℝ ι →ᵃ[ℝ] EuclideanSpace ℝ κ) (j : κ) :
     (fun x ↦ F x j) ∈ polynomialsDegLE ι 1 := by
@@ -334,15 +344,16 @@ theorem _root_.AffineMap.apply_mem_polynomialsDegLE_one [Finite ι]
   exact add_mem (const_mem_polynomialsDegLE ι 1 _) <| Submodule.sum_mem _ fun i _ ↦
     Submodule.smul_mem _ _ ((coordinate_mem_polynomialsDegLE_iff ι 1 i).2 le_rfl)
 
-/-- **Affine invariance.** Precomposing a polynomial function of total degree at most `m` with an
-affine map between Euclidean spaces gives a polynomial function of total degree at most `m`. -/
+/-- *Affine invariance.* Precomposing a polynomial function of total degree at most {lean}`m` with
+an affine map between Euclidean spaces gives a polynomial function of total degree at most
+{lean}`m`. -/
 theorem comp_affineMap_mem_polynomialsDegLE [Finite ι] {m : ℕ} {q : EuclideanSpace ℝ κ → ℝ}
     (hq : q ∈ polynomialsDegLE κ m) (F : EuclideanSpace ℝ ι →ᵃ[ℝ] EuclideanSpace ℝ κ) :
     q ∘ F ∈ polynomialsDegLE ι m := by
   simpa using comp_mem_polynomialsDegLE hq F.apply_mem_polynomialsDegLE_one
 
-/-- **Translation invariance.** Translating a polynomial function of total degree at most `m` on
-`EuclideanSpace ℝ ι` gives a polynomial function of total degree at most `m`. -/
+/-- *Translation invariance.* Translating a polynomial function of total degree at most {lean}`m` on
+{lean}`EuclideanSpace ℝ ι` gives a polynomial function of total degree at most {lean}`m`. -/
 theorem comp_add_mem_polynomialsDegLE {m : ℕ}
     {q : EuclideanSpace ℝ ι → ℝ} (hq : q ∈ polynomialsDegLE ι m) (c : EuclideanSpace ℝ ι) :
     (fun x ↦ q (x + c)) ∈ polynomialsDegLE ι m := by
@@ -351,7 +362,7 @@ theorem comp_add_mem_polynomialsDegLE {m : ℕ}
       (const_mem_polynomialsDegLE ι 1 (c j))
 
 /-- Precomposition with an affine equivalence of Euclidean spaces preserves and reflects
-membership in the polynomial functions of total degree at most `m`. -/
+membership in the polynomial functions of total degree at most {lean}`m`. -/
 @[simp]
 theorem _root_.AffineEquiv.comp_mem_polynomialsDegLE_iff [Finite ι] {m : ℕ}
     {q : EuclideanSpace ℝ κ → ℝ} (e : EuclideanSpace ℝ ι ≃ᵃ[ℝ] EuclideanSpace ℝ κ) :
@@ -366,7 +377,7 @@ theorem _root_.AffineEquiv.comp_mem_polynomialsDegLE_iff [Finite ι] {m : ℕ}
   simp
 
 /-- Precomposition with an injective affine self-map of a finite-dimensional Euclidean space
-preserves and reflects membership in the polynomial functions of total degree at most `m`. -/
+preserves and reflects membership in the polynomial functions of total degree at most {lean}`m`. -/
 theorem comp_affineMap_mem_polynomialsDegLE_iff_of_injective [Finite ι] {m : ℕ}
     {q : EuclideanSpace ℝ ι → ℝ} {F : EuclideanSpace ℝ ι →ᵃ[ℝ] EuclideanSpace ℝ ι}
     (hF : Function.Injective F) :
@@ -379,7 +390,7 @@ theorem comp_affineMap_mem_polynomialsDegLE_iff_of_injective [Finite ι] {m : �
 variable [Finite ι]
 
 /-- Precomposition with an affine equivalence of Euclidean spaces maps the polynomial functions of
-total degree at most `m` on the target onto those on the source. -/
+total degree at most {lean}`m` on the target onto those on the source. -/
 theorem _root_.AffineEquiv.map_funLeft_polynomialsDegLE
     (e : EuclideanSpace ℝ ι ≃ᵃ[ℝ] EuclideanSpace ℝ κ) (m : ℕ) :
     (polynomialsDegLE κ m).map (LinearMap.funLeft ℝ ℝ e) = polynomialsDegLE ι m := by
@@ -394,7 +405,7 @@ theorem _root_.AffineEquiv.map_funLeft_polynomialsDegLE
   · ext x
     simp
 
-/-- The linear equivalence between polynomial functions of total degree at most `m` given by
+/-- The linear equivalence between polynomial functions of total degree at most {lean}`m` given by
 precomposition with an affine equivalence of Euclidean spaces. -/
 def _root_.AffineEquiv.polynomialsDegLECongr (e : EuclideanSpace ℝ ι ≃ᵃ[ℝ] EuclideanSpace ℝ κ)
     (m : ℕ) :
@@ -432,27 +443,29 @@ section Analytic
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Evaluating a real multivariate polynomial on `EuclideanSpace ℝ ι` is real-analytic on the whole
-space. -/
+/-- Evaluating a real multivariate polynomial on {lean}`EuclideanSpace ℝ ι` is real-analytic on the
+whole space. -/
 theorem _root_.MvPolynomial.analyticOnNhd_polynomialEvalₗ (p : MvPolynomial ι ℝ) :
     AnalyticOnNhd ℝ (polynomialEvalₗ ι p) Set.univ := by
   rw [polynomialEvalₗ_eq_fun]
   exact AnalyticOnNhd.eval_continuousLinearMap
     (EuclideanSpace.equiv ι ℝ).toContinuousLinearMap p
 
-/-- Evaluating a real multivariate polynomial on `EuclideanSpace ℝ ι` is `C^n` for every `n`. -/
+/-- Evaluating a real multivariate polynomial on {lean}`EuclideanSpace ℝ ι` is $`C^n` for every
+{lean}`n`. -/
 theorem _root_.MvPolynomial.contDiff_polynomialEvalₗ {n : WithTop ℕ∞} (p : MvPolynomial ι ℝ) :
     ContDiff ℝ n (polynomialEvalₗ ι p) :=
   p.analyticOnNhd_polynomialEvalₗ.contDiff.of_le le_top
 
-/-- Every polynomial function in `polynomialsDegLE ι m` is real-analytic on `EuclideanSpace ℝ ι`. -/
+/-- Every polynomial function in {lean}`polynomialsDegLE ι m` is real-analytic on
+{lean}`EuclideanSpace ℝ ι`. -/
 theorem analyticOnNhd_of_mem_polynomialsDegLE {m : ℕ} {f : EuclideanSpace ℝ ι → ℝ}
     (hf : f ∈ polynomialsDegLE ι m) :
     AnalyticOnNhd ℝ f Set.univ := by
   obtain ⟨p, -, rfl⟩ := (mem_polynomialsDegLE_iff ι).mp hf
   exact p.analyticOnNhd_polynomialEvalₗ
 
-/-- Every polynomial function in `polynomialsDegLE ι m` is `C^n` for every `n`. -/
+/-- Every polynomial function in {lean}`polynomialsDegLE ι m` is $`C^n` for every {lean}`n`. -/
 theorem contDiff_of_mem_polynomialsDegLE {m : ℕ} {n : WithTop ℕ∞} {f : EuclideanSpace ℝ ι → ℝ}
     (hf : f ∈ polynomialsDegLE ι m) :
     ContDiff ℝ n f :=
@@ -467,7 +480,7 @@ section Rigidity
 variable {ι : Type*} [Finite ι]
 
 /-- Two formal polynomials whose evaluations agree on a nonempty open subset of
-`EuclideanSpace ℝ ι` are equal. -/
+{lean}`EuclideanSpace ℝ ι` are equal. -/
 theorem polynomialEvalₗ_eq_of_eqOn_isOpen {p q : MvPolynomial ι ℝ}
     {s : Set (EuclideanSpace ℝ ι)} (hs : IsOpen s) (hs_ne : s.Nonempty)
     (heq : Set.EqOn (polynomialEvalₗ ι p) (polynomialEvalₗ ι q) s) :
@@ -478,8 +491,8 @@ theorem polynomialEvalₗ_eq_of_eqOn_isOpen {p q : MvPolynomial ι ℝ}
   exact p.analyticOnNhd_polynomialEvalₗ.eq_of_eventuallyEq
     q.analyticOnNhd_polynomialEvalₗ (heq.eventuallyEq_of_mem (hs.mem_nhds hz₀))
 
-/-- Two polynomial functions agreeing on a nonempty open subset of `EuclideanSpace ℝ ι` are equal
-everywhere. -/
+/-- Two polynomial functions agreeing on a nonempty open subset of {lean}`EuclideanSpace ℝ ι` are
+equal everywhere. -/
 theorem eq_of_mem_polynomialsDegLE_of_eqOn_isOpen {m₁ m₂ : ℕ} {f g : EuclideanSpace ℝ ι → ℝ}
     (hf : f ∈ polynomialsDegLE ι m₁) (hg : g ∈ polynomialsDegLE ι m₂)
     {s : Set (EuclideanSpace ℝ ι)} (hs : IsOpen s) (hs_ne : s.Nonempty) (heq : Set.EqOn f g s) :
@@ -490,7 +503,7 @@ theorem eq_of_mem_polynomialsDegLE_of_eqOn_isOpen {m₁ m₂ : ℕ} {f g : Eucli
     (analyticOnNhd_of_mem_polynomialsDegLE hg) (heq.eventuallyEq_of_mem (hs.mem_nhds hz₀))
 
 /-- Two polynomial functions agreeing almost everywhere on a nonempty open subset of
-`EuclideanSpace ℝ ι` with respect to an open-positive measure are equal everywhere. -/
+{lean}`EuclideanSpace ℝ ι` with respect to an open-positive measure are equal everywhere. -/
 theorem eq_of_mem_polynomialsDegLE_of_ae_eq_isOpen {m₁ m₂ : ℕ}
     [MeasurableSpace (EuclideanSpace ℝ ι)] {mu : Measure (EuclideanSpace ℝ ι)}
     [mu.IsOpenPosMeasure] {f g : EuclideanSpace ℝ ι → ℝ}
@@ -510,8 +523,8 @@ end Rigidity
 
 section Derivatives
 
-/-- Differentiating `polynomialEvalₗ ι p` in the `i`-th standard coordinate direction evaluates
-`pderiv i p`. -/
+/-- Differentiating {lean}`polynomialEvalₗ ι p` in the {lean}`i`-th standard coordinate direction
+evaluates {lean}`pderiv i p`. -/
 @[simp]
 theorem _root_.MvPolynomial.fderiv_polynomialEvalₗ_single {ι : Type*} [Finite ι] [DecidableEq ι]
     (p : MvPolynomial ι ℝ) (x : EuclideanSpace ℝ ι) (i : ι) :
@@ -520,16 +533,16 @@ theorem _root_.MvPolynomial.fderiv_polynomialEvalₗ_single {ι : Type*} [Finite
   rw [polynomialEvalₗ_eq_fun, polynomialEvalₗ_apply]
   exact p.fderiv_eval_euclidean_single x i
 
-/-- The directional Fréchet derivative of `polynomialEvalₗ ι p` at `x` along `v` is the inner
-product of the evaluated formal gradient with `v`. -/
+/-- The directional Fréchet derivative of {lean}`polynomialEvalₗ ι p` at {lean}`x` along {lean}`v`
+is the inner product of the evaluated formal gradient with {lean}`v`. -/
 theorem _root_.MvPolynomial.fderiv_polynomialEvalₗ_apply {ι : Type*} [Fintype ι]
     (p : MvPolynomial ι ℝ) (x v : EuclideanSpace ℝ ι) :
     fderiv ℝ (polynomialEvalₗ ι p) x v = ∑ i, polynomialEvalₗ ι (pderiv i p) x * v i := by
   rw [polynomialEvalₗ_eq_fun]
   simpa only [polynomialEvalₗ_apply] using p.fderiv_eval_euclidean_apply x v
 
-/-- The Euclidean gradient of `polynomialEvalₗ ι p` at `x` expands in the standard basis with
-coefficients `polynomialEvalₗ ι (pderiv i p) x`. -/
+/-- The Euclidean gradient of {lean}`polynomialEvalₗ ι p` at {lean}`x` expands in the standard basis
+with coefficients {forward_lean}`polynomialEvalₗ ι (pderiv i p) x`. -/
 theorem _root_.MvPolynomial.gradient_polynomialEvalₗ {ι : Type*} [Fintype ι] [DecidableEq ι]
     (p : MvPolynomial ι ℝ) (x : EuclideanSpace ℝ ι) :
     ∇ (polynomialEvalₗ ι p) x =
@@ -538,8 +551,8 @@ theorem _root_.MvPolynomial.gradient_polynomialEvalₗ {ι : Type*} [Fintype ι]
   ext v
   simp [p.fderiv_polynomialEvalₗ_apply, EuclideanSpace.inner_single_left, mul_comm]
 
-/-- Differentiating a polynomial function of degree at most `m` in a fixed direction produces a
-polynomial function of degree at most `m - 1`. -/
+/-- Differentiating a polynomial function of degree at most {lean}`m` in a fixed direction produces
+a polynomial function of degree at most $`m - 1`. -/
 theorem fderiv_apply_mem_polynomialsDegLE {ι : Type*} [Finite ι] {m : ℕ}
     {f : EuclideanSpace ℝ ι → ℝ} (hf : f ∈ polynomialsDegLE ι m) (v : EuclideanSpace ℝ ι) :
     (fun x ↦ fderiv ℝ f x v) ∈ polynomialsDegLE ι (m - 1) := by
@@ -554,8 +567,8 @@ theorem fderiv_apply_mem_polynomialsDegLE {ι : Type*} [Finite ι] {m : ℕ}
   rw [polynomialEvalₗ_mem_polynomialsDegLE_iff]
   exact (p.totalDegree_pderiv_le i).trans (Nat.sub_le_sub_right hp 1)
 
-/-- Every iterated Fréchet derivative of order strictly above `m` vanishes on
-`polynomialsDegLE ι m`. -/
+/-- Every iterated Fréchet derivative of order strictly above {lean}`m` vanishes on
+{lean}`polynomialsDegLE ι m`. -/
 theorem iteratedFDeriv_eq_zero_of_mem_polynomialsDegLE {ι : Type*} [Fintype ι] {m k : ℕ}
     (hmk : m < k) {f : EuclideanSpace ℝ ι → ℝ} (hf : f ∈ polynomialsDegLE ι m) :
     iteratedFDeriv ℝ k f = 0 := by

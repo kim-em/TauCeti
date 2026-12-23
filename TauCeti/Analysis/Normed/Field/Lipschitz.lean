@@ -10,32 +10,38 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 import TauCeti.Algebra.Field.LinearFractional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reciprocal of a Lipschitz function and local Möbius bounds
 
-If `f` takes values in a normed division ring, is `K`-Lipschitz on a set `s` and stays at norm at
-least `m > 0` there, then `x ↦ (f x)⁻¹` is `K / m²`-Lipschitz on `s`, because
-`dist a⁻¹ b⁻¹ = dist a b / (‖a‖ ‖b‖)` (`dist_inv_inv₀`). This is how a coefficient bounded below,
-such as the normal component of a uniformly elliptic coefficient field, is divided out while
-keeping Lipschitz control.
+If $`f` takes values in a normed division ring, is $`K`-Lipschitz on a set $`s` and stays at norm at
+least $`m > 0` there, then $`x \mapsto (f x)^{-1}` is $`K / m^2`-Lipschitz on $`s`, because
+$`\operatorname{dist} a^{-1} b^{-1} = \operatorname{dist} a b / (\|a\| \|b\|)`
+({name}`dist_inv_inv₀`). This is how a coefficient bounded below, such as the normal component of a
+uniformly elliptic coefficient field, is divided out while keeping Lipschitz control.
 
-The map `y ↦ c ^ 2 / y` is `1`-Lipschitz on `{y | ‖c‖ ≤ ‖y‖}` in any normed division ring
-(`TauCeti.norm_sq_div_sub_sq_div_le`). Similarly, a linear fractional transformation
-`t ↦ (a * t + b) / (c * t + d)` over a normed field keeps denominator norm at least
-`‖c * w + d‖ / 2` and distorts distances from `w` by at most `2 * ‖a * d - b * c‖ / ‖c * w + d‖ ^ 2`
-on `{t | ‖c‖ * ‖t - w‖ ≤ ‖c * w + d‖ / 2}` (`TauCeti.div_two_le_norm_mul_add`,
-`TauCeti.norm_moebius_sub_moebius_le`).
+The map $`y \mapsto c^2 / y` is $`1`-Lipschitz on $`\{y \mid \|c\| \le \|y\|\}` in any normed
+division ring ({forward}`TauCeti.norm_sq_div_sub_sq_div_le`). Similarly, a linear fractional
+transformation $`t \mapsto (a \cdot t + b) / (c \cdot t + d)` over a normed field keeps denominator
+norm at least $`\|c \cdot w + d\| / 2` and distorts distances from $`w` by at most
+$`2 \cdot \|a \cdot d - b \cdot c\| / \|c \cdot w + d\|^2` on
+$`\{t \mid \|c\| \cdot \|t - w\| \le \|c \cdot w + d\| / 2\}`
+({forward}`TauCeti.div_two_le_norm_mul_add`, {forward}`TauCeti.norm_moebius_sub_moebius_le`).
 
 ## Main results
 
-* `LipschitzOnWith.inv_of_le_norm`: the reciprocal of a function Lipschitz on `s` and bounded away
-  from zero there is Lipschitz on `s`.
-* `TauCeti.norm_sq_div_sub_sq_div_le`: `y ↦ c ^ 2 / y` is `1`-Lipschitz on `{y | ‖c‖ ≤ ‖y‖}`.
-* `TauCeti.div_two_le_norm_mul_add`: if `‖c * (t - w)‖ ≤ ‖c * w + d‖ / 2`, then
-  `‖c * w + d‖ / 2 ≤ ‖c * t + d‖`.
-* `TauCeti.norm_moebius_sub_moebius_le`: local distance bound for `(a * t + b) / (c * t + d)` near
-  a base point `w` when `‖c‖ * ‖t - w‖ ≤ ‖c * w + d‖ / 2`.
+* {forward}`LipschitzOnWith.inv_of_le_norm`: the reciprocal of a function Lipschitz on $`s` and
+  bounded away from zero there is Lipschitz on $`s`.
+* {forward}`TauCeti.norm_sq_div_sub_sq_div_le`: $`y \mapsto c^2 / y` is $`1`-Lipschitz on
+  $`\{y \mid \|c\| \le \|y\|\}`.
+* {forward}`TauCeti.div_two_le_norm_mul_add`: if $`\|c \cdot (t - w)\| \le \|c \cdot w + d\| / 2`,
+  then $`\|c \cdot w + d\| / 2 \le \|c \cdot t + d\|`.
+* {forward}`TauCeti.norm_moebius_sub_moebius_le`: local distance bound for
+  $`(a \cdot t + b) / (c \cdot t + d)` near a base point $`w` when
+  $`\|c\| \cdot \|t - w\| \le \|c \cdot w + d\| / 2`.
 -/
 
 public section
@@ -46,8 +52,8 @@ namespace LipschitzOnWith
 
 variable {α 𝕜 : Type*} [PseudoMetricSpace α] [NormedDivisionRing 𝕜]
 
-/-- The reciprocal of a `K`-Lipschitz function on `s` whose norm is at least `m > 0` on `s` is
-`K / m²`-Lipschitz on `s`. -/
+/-- The reciprocal of a {lean}`K`-Lipschitz function on {lean}`s` whose norm is at least $`m > 0` on
+{lean}`s` is $`K / m^2`-Lipschitz on {lean}`s`. -/
 theorem inv_of_le_norm {f : α → 𝕜} {s : Set α} {K m : ℝ≥0} (hf : LipschitzOnWith K f s)
     (hm : 0 < m) (hfm : ∀ x ∈ s, (m : ℝ) ≤ ‖f x‖) :
     LipschitzOnWith (K / m ^ 2) (fun x => (f x)⁻¹) s :=
@@ -68,8 +74,8 @@ end LipschitzOnWith
 
 namespace TauCeti
 
-/-- In a normed division ring, `y ↦ c ^ 2 / y` is `1`-Lipschitz on the points whose norm is at
-least `‖c‖`. -/
+/-- In a normed division ring, $`y \mapsto c^2 / y` is $`1`-Lipschitz on the points whose norm is at
+least $`\|c\|`. -/
 theorem norm_sq_div_sub_sq_div_le {𝕜 : Type*} [NormedDivisionRing 𝕜] {c x y : 𝕜}
     (hx : ‖c‖ ≤ ‖x‖) (hy : ‖c‖ ≤ ‖y‖) :
     ‖c ^ 2 / x - c ^ 2 / y‖ ≤ ‖x - y‖ := by
@@ -86,8 +92,8 @@ theorem norm_sq_div_sub_sq_div_le {𝕜 : Type*} [NormedDivisionRing 𝕜] {c x 
         mul_le_mul_of_nonneg_right hb (by positivity)
     _ = ‖x - y‖ := mul_div_cancel₀ _ (mul_pos hx0 hy0).ne'
 
-/-- In a seminormed ring, if `c * (t - w)` has norm at most half that of `c * w + d`, then
-`c * t + d` has norm at least `‖c * w + d‖ / 2`. -/
+/-- In a seminormed ring, if $`c \cdot (t - w)` has norm at most half that of $`c \cdot w + d`, then
+$`c \cdot t + d` has norm at least $`\|c \cdot w + d\| / 2`. -/
 theorem div_two_le_norm_mul_add {R : Type*} [SeminormedRing R] {c d w t : R}
     (h : ‖c * (t - w)‖ ≤ ‖c * w + d‖ / 2) :
     ‖c * w + d‖ / 2 ≤ ‖c * t + d‖ := by
@@ -98,10 +104,10 @@ theorem div_two_le_norm_mul_add {R : Type*} [SeminormedRing R] {c d w t : R}
   rw [hsub, ← neg_sub t w, mul_neg, norm_neg] at htri
   linarith
 
-/-- **Local distance bound for a linear fractional transformation.** Over a normed field, whenever
-`‖c‖ * ‖t - w‖ ≤ ‖c * w + d‖ / 2`,
-`‖(a * t + b) / (c * t + d) - (a * w + b) / (c * w + d)‖ ≤
-2 * ‖a * d - b * c‖ / ‖c * w + d‖ ^ 2 * ‖t - w‖`. -/
+/-- *Local distance bound for a linear fractional transformation.* Over a normed field, whenever
+$`\|c\| \cdot \|t - w\| \le \|c \cdot w + d\| / 2`,
+{lean}`‖(a * t + b) / (c * t + d) - (a * w + b) / (c * w + d)‖ ≤ 2 * ‖a * d - b * c‖ / ‖c * w + d‖ ^ 2 * ‖t - w‖`.
+-/
 theorem norm_moebius_sub_moebius_le {𝕜 : Type*} [NormedField 𝕜] {a b c d w t : 𝕜}
     (h : ‖c‖ * ‖t - w‖ ≤ ‖c * w + d‖ / 2) :
     ‖(a * t + b) / (c * t + d) - (a * w + b) / (c * w + d)‖ ≤

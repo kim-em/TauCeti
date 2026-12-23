@@ -10,21 +10,27 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Analysis.MellinTransform.Growth
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Mellin transforms with a positive cutoff
 
-Removing a neighbourhood of zero makes the Mellin transform of a locally integrable,
-exponentially decaying kernel entire. On the imaginary axis its norm is controlled by the
-unweighted tail mass for `dt / t` by `TauCeti.norm_mellin_indicator_Ioi_le_integral_rpow_mul_norm`
-in `TauCeti.Analysis.MellinTransform.Basic`. On a closed strip to the right of that axis, only
-`t > 1` needs a higher moment. The estimates keep the tail mass explicit, so that a bound on
-that mass can be used as a boundary estimate in the three-lines theorem.
+Removing a neighbourhood of zero makes the Mellin transform of a locally integrable, exponentially
+decaying kernel entire. On the imaginary axis its norm is controlled by the unweighted tail mass for
+$`dt / t` by {name}`TauCeti.norm_mellin_indicator_Ioi_le_integral_rpow_mul_norm` in
+{module}`TauCeti.Analysis.MellinTransform.Basic`. On a closed strip to the right of that axis, only
+$`t > 1` needs a higher moment. The estimates keep the tail mass explicit, so that a bound on that
+mass can be used as a boundary estimate in the three-lines theorem.
 
-This is the analytic step for the truncated theta mollifier in
-`New.mollifier` and `New.three_lines_bound_of_LFunction_eq_zero` of the shorter formal proof
-(lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`). In the normalization
-`θ(t) = √t ∑ₙ c(n) w(nt)`, the mollifier is the truncated Mellin transform of `θ` at `s - 1/2`,
-so its critical-line bound uses the estimate at `Re (s - 1/2) = 0`.
+This is the analytic step for the truncated theta mollifier in the source's mollifier definition and
+[`New.three_lines_bound_of_LFunction_eq_zero`][GRH-206] of the shorter formal proof
+(lsernau/grh-lean, [commit 72fead1][GRH-commit]). In the normalization
+$`\theta(t) = \sqrt{t} \sum_n c(n) w(nt)`, the mollifier is the truncated Mellin transform of
+$`\theta` at $`s - 1/2`, so its critical-line bound uses the estimate at
+$`\operatorname{Re} (s - 1/2) = 0`.
+
+[GRH-206]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/QuadraticTwist.lean#L206
+[GRH-commit]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -71,8 +77,8 @@ theorem differentiable_mellin_indicator_Ioi_of_isBigO_exp {f : ℝ → E} {r c :
   obtain ⟨hloc, htop, hbot⟩ := mellin_indicator_Ioi_bounds hr hf hdecay (s.re - 1)
   exact mellin_differentiableAt_of_isBigO_rpow_exp hc hloc htop hbot (sub_one_lt _)
 
-/-- For `0 ≤ Re s ≤ R`, bound a truncated Mellin transform by its absolute mass on the
-imaginary axis plus a Gamma moment of the exponential majorant above `1`. In applications
+/-- For $`0 \le \operatorname{Re} s \le R`, bound a truncated Mellin transform by its absolute mass
+on the imaginary axis plus a Gamma moment of the exponential majorant above $`1`. In applications
 where the cutoff tends to zero, the Gamma term is independent of the cutoff. -/
 theorem norm_mellin_indicator_Ioi_le_add_of_norm_le_exp_neg_mul_rpow
     {f : ℝ → E} {r C c α R : ℝ} (hr : 0 ≤ r) (hc : 0 < c) (hα : 0 < α)

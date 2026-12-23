@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trailing coefficients of analytic germs, under scaling, and on the real axis
 
-At an analytic germ of order `n`, the trailing coefficient is the `n`-th Taylor coefficient
-(`AnalyticAt.meromorphicTrailingCoeffAt_eq_inv_factorial_smul_iteratedDeriv`).
+At an analytic germ of order $`n`, the trailing coefficient is the $`n`-th Taylor coefficient
+({forward}`AnalyticAt.meromorphicTrailingCoeffAt_eq_inv_factorial_smul_iteratedDeriv`).
 Dividing the germ by the corresponding power of the displacement tends to this coefficient
-(`AnalyticAt.tendsto_inv_pow_smul_meromorphicTrailingCoeffAt`).
+({forward}`AnalyticAt.tendsto_inv_pow_smul_meromorphicTrailingCoeffAt`).
 
-Mathlib's `meromorphicTrailingCoeffAt_comp_add_const_eq_meromorphicTrailingCoeffAt` shows that the
-trailing coefficient is invariant under translation of the variable. Scaling the variable by a
-nonzero constant `c` instead multiplies it by `c ^ n`, where `n` is the meromorphic order:
-`TauCeti.meromorphicTrailingCoeffAt_comp_mul_const`. Both are special cases of Mathlib's
-`MeromorphicAt.meromorphicTrailingCoeffAt_comp`. Taking `c = -1` shows that, when `2 ≠ 0` in
-`𝕜`, a meromorphic germ at zero invariant under negation has even finite order
-(`TauCeti.even_of_meromorphicOrderAt_eq_of_even`).
+Mathlib's {name}`meromorphicTrailingCoeffAt_comp_add_const_eq_meromorphicTrailingCoeffAt` shows that
+the trailing coefficient is invariant under translation of the variable. Scaling the variable by a
+nonzero constant $`c` instead multiplies it by $`c^n`, where $`n` is the meromorphic order:
+{forward}`TauCeti.meromorphicTrailingCoeffAt_comp_mul_const`. Both are special cases of Mathlib's
+{name}`MeromorphicAt.meromorphicTrailingCoeffAt_comp`. Taking $`c = -1` shows that, when $`2 \ne 0`
+in $`\mathbb{k}`, a meromorphic germ at zero invariant under negation has even finite order
+({forward}`TauCeti.even_of_meromorphicOrderAt_eq_of_even`).
 
-Subtracting a nonzero constant `c` from a function vanishing at `x` gives trailing coefficient
-`-c` there: `TauCeti.meromorphicTrailingCoeffAt_fun_sub_const_of_meromorphicOrderAt_pos`.
+Subtracting a nonzero constant $`c` from a function vanishing at $`x` gives trailing coefficient
+$`-c` there: {forward}`TauCeti.meromorphicTrailingCoeffAt_fun_sub_const_of_meromorphicOrderAt_pos`.
 
 At a real pole, real values bounded below to its right imply a positive real trailing
 coefficient: multiplication by the positive power cancelling the pole sends the lower bound to
@@ -37,8 +40,8 @@ public section
 
 open Filter Topology
 
-/-- Dividing an analytic germ of finite order `n` by the `n`-th power of the displacement
-tends to its trailing coefficient, also for vector-valued germs. -/
+/-- Dividing an analytic germ of finite order {lean}`n` by the {lean}`n`-th power of the
+displacement tends to its trailing coefficient, also for vector-valued germs. -/
 theorem AnalyticAt.tendsto_inv_pow_smul_meromorphicTrailingCoeffAt
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {x : 𝕜} {n : ℕ}
@@ -54,8 +57,8 @@ theorem AnalyticAt.tendsto_inv_pow_smul_meromorphicTrailingCoeffAt
   simpa only [hord, WithTop.untop₀_coe, hnormalized] using
     hf.meromorphicAt.tendsto_nhds_meromorphicTrailingCoeffAt
 
-/-- At an analytic point of finite order `n`, the trailing coefficient is the Taylor
-coefficient of degree `n`. -/
+/-- At an analytic point of finite order {lean}`n`, the trailing coefficient is the Taylor
+coefficient of degree {lean}`n`. -/
 theorem AnalyticAt.meromorphicTrailingCoeffAt_eq_inv_factorial_smul_iteratedDeriv
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] {f : 𝕜 → E} {x : 𝕜} {n : ℕ}
@@ -75,8 +78,8 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E]
 
-/-- Scaling the variable by a nonzero constant `c` multiplies the trailing coefficient by
-`c ^ n`, where `n` is the meromorphic order at the scaled point. -/
+/-- Scaling the variable by a nonzero constant {lean}`c` multiplies the trailing coefficient by
+$`c^n`, where $`n` is the meromorphic order at the scaled point. -/
 theorem meromorphicTrailingCoeffAt_comp_mul_const {f : 𝕜 → E} {x c : 𝕜} (hc : c ≠ 0) :
     meromorphicTrailingCoeffAt (f ∘ (· * c)) x =
       c ^ (meromorphicOrderAt f (x * c)).untop₀ • meromorphicTrailingCoeffAt f (x * c) := by
@@ -100,8 +103,8 @@ theorem meromorphicTrailingCoeffAt_comp_mul_const {f : 𝕜 → E} {x c : 𝕜} 
           (g := (· * c⁻¹)) (by fun_prop)
     simp [hf, hcomp]
 
-/-- At a pole `x` of `F`, subtracting `F` from a function analytic at `x` negates the trailing
-coefficient. -/
+/-- At a pole {lean}`x` of {lean}`F`, subtracting {lean}`F` from a function analytic at {lean}`x`
+negates the trailing coefficient. -/
 theorem _root_.AnalyticAt.meromorphicTrailingCoeffAt_fun_sub_of_neg {P F : 𝕜 → E} {x : 𝕜}
     (hP : AnalyticAt 𝕜 P x) (hF : meromorphicOrderAt F x < 0) :
     meromorphicTrailingCoeffAt (fun z ↦ P z - F z) x = -meromorphicTrailingCoeffAt F x := by
@@ -111,8 +114,8 @@ theorem _root_.AnalyticAt.meromorphicTrailingCoeffAt_fun_sub_of_neg {P F : 𝕜 
   simpa only [meromorphicTrailingCoeffAt_fun_neg, sub_eq_add_neg, add_comm (P _)] using
     hP.meromorphicAt.meromorphicTrailingCoeffAt_fun_add_eq_left_of_lt hlt
 
-/-- Subtracting a nonzero constant `c` from a function with a zero (of positive meromorphic order)
-at `x` gives trailing coefficient `-c` at `x`. -/
+/-- Subtracting a nonzero constant {lean}`c` from a function with a zero (of positive meromorphic
+order) at {lean}`x` gives trailing coefficient $`-c` at {lean}`x`. -/
 theorem meromorphicTrailingCoeffAt_fun_sub_const_of_meromorphicOrderAt_pos {f : 𝕜 → E} {x : 𝕜}
     {c : E} (hf : 0 < meromorphicOrderAt f x) (hc : c ≠ 0) :
     meromorphicTrailingCoeffAt (fun z ↦ f z - c) x = -c := by
@@ -124,7 +127,7 @@ theorem meromorphicTrailingCoeffAt_fun_sub_const_of_meromorphicOrderAt_pos {f : 
     analyticAt_const.meromorphicTrailingCoeffAt_of_ne_zero (neg_ne_zero.2 hc)
   simpa [neg_add_eq_sub, hconst] using hf'.meromorphicTrailingCoeffAt_fun_add_eq_left_of_lt hlt
 
-/-- At a real pole of `F`, the trailing coefficient is positive real if the values just to its
+/-- At a real pole of {lean}`F`, the trailing coefficient is positive real if the values just to its
 right on the real axis are real and bounded below. -/
 theorem meromorphicTrailingCoeffAt_pos_of_eventually_real_bddBelow
     {F : ℂ → ℂ} {β M : ℝ} (hp : meromorphicOrderAt F (β : ℂ) < 0)

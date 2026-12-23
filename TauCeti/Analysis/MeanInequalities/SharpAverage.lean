@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
+set_option doc.verso true
+
 /-!
 # A sharp asymmetric bound for powers of arithmetic means
 
-For `r > 1` and nonnegative `a`, `c`, weighted convexity gives
-`((a + c) / 2) ^ r ≤ a ^ r + (2 ^ (r / (r - 1)) - 1) ^ (1 - r) * c ^ r`.
-The coefficient of `c ^ r` is attained at `a = c / (2 ^ (r / (r - 1)) - 1)`.
+For $`r > 1` and nonnegative $`a`, $`c`, weighted convexity gives
+$`((a + c) / 2)^r \le a^r + (2^{r / (r - 1)} - 1)^{1 - r} \cdot c^r`.
+The coefficient of $`c^r` is attained at $`a = c / (2^{r / (r - 1)} - 1)`.
 We record the equality calculation alongside the bound.
 -/
 
@@ -22,8 +24,8 @@ public section
 namespace TauCeti
 
 /-- A sharp asymmetric bound on the real power of an arithmetic mean.
-The coefficient of `a ^ r` is one; equality holds when
-`a = c / (2 ^ (r / (r - 1)) - 1)`. -/
+The coefficient of $`a^r` is one; equality holds when
+$`a = c / (2^{r / (r - 1)} - 1)`. -/
 theorem add_div_two_rpow_le {r : ℝ} (hr : 1 < r) {a c : ℝ}
     (ha : 0 ≤ a) (hc : 0 ≤ c) :
     ((a + c) / 2) ^ r ≤ a ^ r + (2 ^ (r / (r - 1)) - 1) ^ (1 - r) * c ^ r := by
@@ -46,9 +48,9 @@ theorem add_div_two_rpow_le {r : ℝ} (hr : 1 < r) {a c : ℝ}
     Real.mul_rpow (by norm_num) hk.le, hpow]
   field_simp
 
-/-- The difference between the power of `(t + 1) / 2` and the power of `t`,
-for `t = (2 ^ (r / (r - 1)) - 1)⁻¹`, is the sharp coefficient in
-`add_div_two_rpow_le`. -/
+/-- The difference between the power of $`(t + 1) / 2` and the power of $`t`,
+for $`t = (2^{r / (r - 1)} - 1)^{-1}`, is the sharp coefficient in
+{name}`add_div_two_rpow_le`. -/
 theorem add_one_div_two_rpow_sub_rpow_inv_sub_one {r : ℝ} (hr : 1 < r) :
     (((2 ^ (r / (r - 1)) - 1)⁻¹ + 1) / 2) ^ r -
       ((2 ^ (r / (r - 1)) - 1)⁻¹ : ℝ) ^ r =

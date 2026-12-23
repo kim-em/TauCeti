@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.RingTheory.MvPolynomial.Jacobian.Basic
 import Mathlib.Topology.Algebra.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic derivatives of multivariate polynomial families
@@ -18,15 +21,16 @@ import Mathlib.Topology.Algebra.Algebra
 The formal partial derivatives of a multivariate polynomial give its Fréchet derivative on the
 finite coordinate space over any nontrivially normed field. For a family of equations, with the
 product topology on its target, this identifies the analytic derivative with the linear map of
-`TauCeti.jacobiMatrixAt`. In particular the derivative is surjective exactly when the Jacobian
+{name}`TauCeti.jacobiMatrixAt`. In particular the derivative is surjective exactly when the Jacobian
 matrix is, and the evaluation map of the family is analytic. For a single polynomial, read as a
 scalar-valued function, the derivative is surjective exactly where some partial derivative does
-not vanish (`MvPolynomial.surjective_fderiv_eval_iff`).
+not vanish ({forward}`MvPolynomial.surjective_fderiv_eval_iff`).
 
-For real or complex Euclidean coordinate spaces, we also give the derivative applied to an
-arbitrary direction and to a standard coordinate direction, and record that evaluating a polynomial
-over any normed commutative `𝕜`-algebra (`[RCLike 𝕜]`) on `EuclideanSpace 𝕜 σ` is `C^k` for every
-`k : ℕ∞ω` (`MvPolynomial.contDiff_eval_euclidean_algebraMap`).
+For real or complex Euclidean coordinate spaces, we also give the derivative applied to an arbitrary
+direction and to a standard coordinate direction, and record that evaluating a polynomial over any
+normed commutative $`\mathbb{k}`-algebra ({forward_lean}`[RCLike 𝕜]`) on
+{forward_lean}`EuclideanSpace 𝕜 σ` is $`C^k` for every $`k` in {lean}`WithTop ℕ∞`
+({forward}`MvPolynomial.contDiff_eval_euclidean_algebraMap`).
 -/
 
 public section
@@ -62,9 +66,9 @@ theorem MvPolynomial.hasFDerivAt_eval (p : MvPolynomial σ 𝕜) (x : σ → �
         Pi.single_apply, apply_ite, mul_comm, mul_left_comm]
 
 omit [Fintype σ] in
-/-- **The Jacobian criterion for a single polynomial.** The derivative of polynomial evaluation
-at `x` is surjective exactly when some formal partial derivative of the polynomial is nonzero
-at `x`. -/
+/-- *The Jacobian criterion for a single polynomial.* The derivative of polynomial evaluation
+at {lean}`x` is surjective exactly when some formal partial derivative of the polynomial is nonzero
+at {lean}`x`. -/
 theorem MvPolynomial.surjective_fderiv_eval_iff [Finite σ] (p : MvPolynomial σ 𝕜) (x : σ → 𝕜) :
     Function.Surjective (fderiv 𝕜 (fun y ↦ eval y p) x) ↔ ∃ j, eval x (pderiv j p) ≠ 0 := by
   classical
@@ -94,9 +98,10 @@ theorem fderiv_eval_euclidean_apply (p : MvPolynomial σ 𝕜)
     congrArg (fun L ↦ L v) h.fderiv
 
 omit [Fintype σ] in
-/-- Differentiating polynomial evaluation in a standard coordinate direction gives evaluation
-of the corresponding formal partial derivative. This also simplifies derivatives along
-`EuclideanSpace.basisFun`, whose simp normal form is `EuclideanSpace.single i 1`. -/
+/-- Differentiating polynomial evaluation in a standard coordinate direction gives evaluation of the
+corresponding formal partial derivative. This also simplifies derivatives along
+{name}`EuclideanSpace.basisFun`, whose simp normal form is {lean}`EuclideanSpace.single i (1 : 𝕜)`.
+-/
 @[simp]
 theorem fderiv_eval_euclidean_single [Finite σ] [DecidableEq σ] (p : MvPolynomial σ 𝕜)
     (x : EuclideanSpace 𝕜 σ) (i : σ) :
@@ -106,8 +111,9 @@ theorem fderiv_eval_euclidean_single [Finite σ] [DecidableEq σ] (p : MvPolynom
   simp [fderiv_eval_euclidean_apply, PiLp.single_apply]
 
 open scoped ContDiff in
-/-- Evaluating a polynomial over a normed commutative `𝕜`-algebra (`[RCLike 𝕜]`) on
-`EuclideanSpace 𝕜 σ` is `C^k` for every `k : ℕ∞ω` (in particular analytic for `k = ω`). -/
+/-- Evaluating a polynomial over a normed commutative {lean}`𝕜`-algebra ({lean}`[RCLike 𝕜]`) on
+{lean}`EuclideanSpace 𝕜 σ` is $`C^k` for every {lean}`k : ℕ∞ω` (in particular analytic for
+$`k = \omega`). -/
 theorem contDiff_eval_euclidean_algebraMap {R : Type*} [NormedCommRing R] [NormedAlgebra 𝕜 R]
     {k : ℕ∞ω} (p : MvPolynomial σ R) :
     ContDiff 𝕜 k fun x : EuclideanSpace 𝕜 σ ↦ eval (fun i ↦ algebraMap 𝕜 R (x i)) p := by

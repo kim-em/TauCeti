@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.FieldTheory.NormalizedTrace
 
+set_option doc.verso true
+
 /-!
 # Lower bound on normalized-trace norm bounds
 
@@ -19,7 +21,7 @@ public section
 
 namespace Algebra
 
-/-- A norm bound for the normalized trace at `1` forces the bound constant to be at least one. -/
+/-- A norm bound for the normalized trace at $`1` forces the bound constant to be at least one. -/
 theorem one_le_of_norm_normalizedTrace_one_le (K L : Type*) [NormedField K] [NormedField L]
     [Algebra K L] [CharZero K] [Algebra.IsIntegral K L] {C : ℝ}
     (h : ‖normalizedTrace K L (1 : L)‖ ≤ C * ‖(1 : L)‖) : 1 ≤ C := by

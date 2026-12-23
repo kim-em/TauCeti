@@ -15,45 +15,60 @@ import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.Analysis.MeanInequalities.LogSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baum–Eagon growth transforms of polynomials on products of simplices
 
-For a block map `b : σ → ι` on a finite coordinate type `σ`, the product of probability simplices
-`TauCeti.ProdSimplex b` consists of nonnegative vectors `x : σ → ℝ` whose coordinates sum to `1`
-on every fiber of `b`. Given a real multivariate polynomial `P : MvPolynomial σ ℝ`, the block total
-`TauCeti.blockTotal P b x j` is `∑ k with b k = b j, x k * (∂P/∂X_k)(x)`, and the Baum–Eagon
-growth transform `TauCeti.growthTransform P b x` maps `j` to
-`x j * (∂P/∂X_j)(x) / blockTotal P b x j` on blocks of nonzero total and leaves `x j` unchanged
-on blocks of total `0`.
+For a block map $`b : \sigma \to \iota` on a finite coordinate type $`\sigma`, the product of
+probability simplices {forward}`TauCeti.ProdSimplex` of $`b` consists of nonnegative vectors
+$`x : \sigma \to \mathbb{R}` whose coordinates sum to $`1` on every fiber of $`b`. Given a real
+multivariate polynomial {forward_lean (ns := TauCeti)}`(P : MvPolynomial σ ℝ)`, the block total
+$`\operatorname{blockTotal}(P, b, x, j)` is
+$`\sum_{k : b(k) = b(j)} x(k) \cdot (\partial P/\partial X_k)(x)`, and the Baum–Eagon growth
+transform $`\operatorname{growthTransform}(P, b, x)` maps $`j` to
+$`x(j) \cdot (\partial P/\partial X_j)(x) / \operatorname{blockTotal}(P, b, x, j)` on blocks of
+nonzero total and leaves {forward_lean (ns := TauCeti)}`(x : σ → ℝ) j` unchanged on blocks of total
+$`0`.
 
-When `P` has nonnegative coefficients, `growthTransform P b` maps `ProdSimplex b` into itself,
-never decreases `P`, and preserves `P(x)` only at fixed points (`eval_le_eval_growthTransform`).
-At an interior point (`∀ j, 0 < x j`), the fixed points of `growthTransform P b` are precisely the
-critical points of `P` along directions whose block sums vanish (`growthTransform_eq_self_iff`).
+When $`P` has nonnegative coefficients, $`\operatorname{growthTransform}(P, b)` maps
+$`\operatorname{ProdSimplex}(b)` into itself, never decreases $`P`, and preserves $`P(x)` only at
+fixed points
+({forward (full := TauCeti.eval_le_eval_growthTransform)}`eval_le_eval_growthTransform`). At an
+interior point ({forward_lean (ns := TauCeti)}`∀ j, 0 < (x : σ → ℝ) j`), the fixed points of
+$`\operatorname{growthTransform}(P, b)` are precisely the critical points of $`P` along directions
+whose block sums vanish
+({forward (full := TauCeti.growthTransform_eq_self_iff)}`growthTransform_eq_self_iff`).
 
 ## Main definitions
 
-* `TauCeti.ProdSimplex`: the product of simplices determined by a block map `b : σ → ι`.
-* `TauCeti.blockTotal`: the sum `∑ k with b k = b j, x k * (∂P/∂X_k)(x)` over the block of `j`.
-* `TauCeti.growthTransform`: the Baum–Eagon growth transform on `ProdSimplex b`.
+* {forward}`TauCeti.ProdSimplex`: the product of simplices determined by a block map
+  $`b : \sigma \to \iota`.
+* {forward}`TauCeti.blockTotal`: the sum
+  $`\sum_{k : b(k) = b(j)} x(k) \cdot (\partial P/\partial X_k)(x)` over the block of $`j`.
+* {forward}`TauCeti.growthTransform`: the Baum–Eagon growth transform on
+  $`\operatorname{ProdSimplex}(b)`.
 
 ## Main results
 
-* `TauCeti.blockTotal_eq_zero_iff`: for nonnegative `P` and `x`, a block total vanishes if and only
-  if every weighted partial derivative `x k * (∂P/∂X_k)(x)` in that block vanishes.
-* `TauCeti.growthTransform_mem_prodSimplex`: the growth transform preserves `ProdSimplex b`.
-* `TauCeti.eval_le_eval_growthTransform`: the Baum–Eagon–Sell growth inequality and strictness at
-  non-fixed points.
-* `TauCeti.growthTransform_eq_self_iff`: interior fixed points coincide with critical points on
-  `ProdSimplex b`.
+* {forward}`TauCeti.blockTotal_eq_zero_iff`: for nonnegative $`P` and $`x`, a block total vanishes
+  if and only if every weighted partial derivative $`x(k) \cdot (\partial P/\partial X_k)(x)` in
+  that block vanishes.
+* {forward}`TauCeti.growthTransform_mem_prodSimplex`: the growth transform preserves
+  $`\operatorname{ProdSimplex}(b)`.
+* {forward}`TauCeti.eval_le_eval_growthTransform`: the Baum–Eagon–Sell growth inequality and
+  strictness at non-fixed points.
+* {forward}`TauCeti.growthTransform_eq_self_iff`: interior fixed points coincide with critical
+  points on $`\operatorname{ProdSimplex}(b)`.
 
 ## References
 
 * L. E. Baum and J. A. Eagon, *An inequality with applications to statistical estimation for
   probabilistic functions of Markov processes and to a model for ecology*, Bull. Amer. Math. Soc.
   73 (1967), 360–363.
-* L. E. Baum and G. R. Sell, *Growth transformations for functions on manifolds*, Pacific J. Math.
+* L. E. Baum and G. R. Sell, _Growth transformations for functions on manifolds_, Pacific J. Math.
   27 (1968), 211–227, Theorem 9 and p. 219.
 -/
 
@@ -67,52 +82,56 @@ section Definitions
 
 variable {σ ι : Type*} [Fintype σ] [DecidableEq ι]
 
-/-- The product of probability simplices cut out by a block map `b : σ → ι`: nonnegative vectors
-whose coordinates sum to `1` on every block. -/
+/-- The product of probability simplices cut out by a block map $`b : \sigma \to \iota`: nonnegative
+vectors whose coordinates sum to $`1` on every block. -/
 def ProdSimplex (b : σ → ι) : Set (σ → ℝ) :=
   {x | (∀ j, 0 ≤ x j) ∧ ∀ j, ∑ k with b k = b j, x k = 1}
 
-/-- Membership in `ProdSimplex b`: all coordinates are nonnegative and each block sums to `1`. -/
+/-- Membership in {lean}`ProdSimplex b`: all coordinates are nonnegative and each block sums to
+$`1`. -/
 @[simp]
 theorem mem_prodSimplex_iff {b : σ → ι} {x : σ → ℝ} :
     x ∈ ProdSimplex b ↔ (∀ j, 0 ≤ x j) ∧ ∀ j, ∑ k with b k = b j, x k = 1 :=
   Iff.rfl
 
-/-- The block total `∑ k with b k = b j, x k * (∂P/∂X_k)(x)` over the block of coordinate `j`. -/
+/-- The block total $`\sum_{k : b(k) = b(j)} x(k) \cdot (\partial P/\partial X_k)(x)` over the block
+of coordinate {lean}`j`.
+-/
 noncomputable def blockTotal (P : MvPolynomial σ ℝ) (b : σ → ι) (x : σ → ℝ) (j : σ) : ℝ :=
   ∑ k with b k = b j, x k * MvPolynomial.eval x (MvPolynomial.pderiv k P)
 
-/-- Unfolding lemma for `blockTotal`. -/
+/-- Unfolding lemma for {name}`blockTotal`. -/
 theorem blockTotal_def (P : MvPolynomial σ ℝ) (b : σ → ι) (x : σ → ℝ) (j : σ) :
     blockTotal P b x j = ∑ k with b k = b j, x k * MvPolynomial.eval x (MvPolynomial.pderiv k P) :=
   by rfl
 
-/-- Two coordinates in the same block have the same `blockTotal`. -/
+/-- Two coordinates in the same block have the same {name}`blockTotal`. -/
 theorem blockTotal_congr_of_eq (P : MvPolynomial σ ℝ) (b : σ → ι) (x : σ → ℝ) {j k : σ}
     (h : b j = b k) : blockTotal P b x j = blockTotal P b x k := by
   simp only [blockTotal_def, h]
 
-/-- The Baum–Eagon growth transform of `P` at `x`: on each block of nonzero total,
-`x j * (∂P/∂X_j)(x)` divided by the block total; on a block of total `0`, `x j` itself. -/
+/-- The Baum–Eagon growth transform of {lean}`P` at {lean}`x`: on each block of nonzero total,
+$`x(j) \cdot (\partial P/\partial X_j)(x)` divided by the block total; on a block of total $`0`,
+{lean}`x j` itself. -/
 noncomputable def growthTransform (P : MvPolynomial σ ℝ) (b : σ → ι) (x : σ → ℝ) (j : σ) : ℝ :=
   if blockTotal P b x j = 0 then x j
   else x j * MvPolynomial.eval x (MvPolynomial.pderiv j P) / blockTotal P b x j
 
-/-- Unfolding lemma for `growthTransform`. -/
+/-- Unfolding lemma for {name}`growthTransform`. -/
 theorem growthTransform_apply (P : MvPolynomial σ ℝ) (b : σ → ι) (x : σ → ℝ) (j : σ) :
     growthTransform P b x j =
       if blockTotal P b x j = 0 then x j
       else x j * MvPolynomial.eval x (MvPolynomial.pderiv j P) / blockTotal P b x j :=
   by rfl
 
-/-- On a block of total `0`, `growthTransform` leaves the coordinate unchanged. -/
+/-- On a block of total $`0`, {name}`growthTransform` leaves the coordinate unchanged. -/
 theorem growthTransform_eq_self_of_blockTotal_eq_zero {P : MvPolynomial σ ℝ} {b : σ → ι}
     {x : σ → ℝ} {j : σ} (h : blockTotal P b x j = 0) :
     growthTransform P b x j = x j := by
   simp [growthTransform_apply, h]
 
-/-- On a block of nonzero total, `growthTransform` rescales `x j * (∂P/∂X_j)(x)` by the block
-total. -/
+/-- On a block of nonzero total, {name}`growthTransform` rescales
+$`x(j) \cdot (\partial P/\partial X_j)(x)` by the block total. -/
 theorem growthTransform_eq_div_of_blockTotal_ne_zero {P : MvPolynomial σ ℝ} {b : σ → ι}
     {x : σ → ℝ} {j : σ} (h : blockTotal P b x j ≠ 0) :
     growthTransform P b x j =
@@ -125,15 +144,15 @@ section GrowthTransform
 
 variable {σ ι : Type*} [Fintype σ] [DecidableEq ι]
 
-/-- For a polynomial with nonnegative coefficients and a nonnegative vector `x`, every block total
-is nonnegative. -/
+/-- For a polynomial with nonnegative coefficients and a nonnegative vector {lean}`x`, every block
+total is nonnegative. -/
 theorem blockTotal_nonneg {P : MvPolynomial σ ℝ} (hP : ∀ m, 0 ≤ P.coeff m)
     (b : σ → ι) {x : σ → ℝ} (hx : ∀ k, 0 ≤ x k) (j : σ) :
     0 ≤ blockTotal P b x j :=
   Finset.sum_nonneg fun k _ ↦ MvPolynomial.mul_eval_pderiv_nonneg hP hx k
 
-/-- The Baum–Eagon growth transform maps `ProdSimplex b` into itself whenever `P` has nonnegative
-coefficients. -/
+/-- The Baum–Eagon growth transform maps {lean}`ProdSimplex b` into itself whenever {lean}`P` has
+nonnegative coefficients. -/
 theorem growthTransform_mem_prodSimplex (P : MvPolynomial σ ℝ) (hP : ∀ m, 0 ≤ P.coeff m)
     (b : σ → ι) {x : σ → ℝ} (hx : x ∈ ProdSimplex b) :
     growthTransform P b x ∈ ProdSimplex b := by
@@ -162,8 +181,9 @@ theorem growthTransform_mem_prodSimplex (P : MvPolynomial σ ℝ) (hP : ∀ m, 0
             simp_rw [div_eq_mul_inv, ← Finset.sum_mul, blockTotal_def]
         _ = 1 := div_self hW
 
-/-- When `P(x) = 0` for a polynomial with nonnegative coefficients at a nonnegative vector `x`,
-every coordinate weight `x j * (∂P/∂X_j)(x)` vanishes, so `growthTransform P b x = x`. -/
+/-- When $`P(x) = 0` for a polynomial with nonnegative coefficients at a nonnegative vector
+{lean}`x`, every coordinate weight $`x(j) \cdot (\partial P/\partial X_j)(x)` vanishes, so
+{lean}`growthTransform P b x = x`. -/
 theorem growthTransform_eq_self_of_eval_eq_zero {P : MvPolynomial σ ℝ} (hP : ∀ m, 0 ≤ P.coeff m)
     (b : σ → ι) {x : σ → ℝ} (hx : ∀ j, 0 ≤ x j) (h0 : MvPolynomial.eval x P = 0) :
     growthTransform P b x = x := by
@@ -190,9 +210,9 @@ private lemma pos_of_mul_eval_pderiv_pos {P : MvPolynomial σ ℝ} {x : σ → �
   have : x j = 0 := le_antisymm (not_lt.mp hx0) (hx j)
   simp [this] at hw
 
-/-- For a polynomial `P` with nonnegative coefficients and a nonnegative vector `x`, the block
-total at `j₀` vanishes if and only if every weighted partial derivative `x k * (∂P/∂X_k)(x)` in
-the block of `j₀` vanishes. -/
+/-- For a polynomial {lean}`P` with nonnegative coefficients and a nonnegative vector {lean}`x`, the
+block total at {lean}`j₀` vanishes if and only if every weighted partial derivative
+$`x(k) \cdot (\partial P/\partial X_k)(x)` in the block of {lean}`j₀` vanishes. -/
 theorem blockTotal_eq_zero_iff {P : MvPolynomial σ ℝ} (hP : ∀ m, 0 ≤ P.coeff m)
     (b : σ → ι) {x : σ → ℝ} (hx : ∀ k, 0 ≤ x k) (j₀ : σ) :
     blockTotal P b x j₀ = 0 ↔
@@ -421,9 +441,9 @@ private lemma growthTransform_eq_self_of_block_contrib_eq_zero {P : MvPolynomial
     rw [growthTransform_eq_div_of_blockTotal_ne_zero hW.ne', blockTotal_def]
     exact hxj.symm
 
-/-- **The Baum–Eagon–Sell growth inequality**: for a polynomial `P` with nonnegative coefficients
-and a point `x ∈ ProdSimplex b`, the growth transform maps `x` into `ProdSimplex b`, does not
-decrease `P`, and preserves `P(x)` only at a fixed point. -/
+/-- *The Baum–Eagon–Sell growth inequality*: for a polynomial {lean}`P` with nonnegative
+coefficients and a point {lean}`x ∈ ProdSimplex b`, the growth transform maps {lean}`x` into
+{lean}`ProdSimplex b`, does not decrease {lean}`P`, and preserves $`P(x)` only at a fixed point. -/
 theorem eval_le_eval_growthTransform (P : MvPolynomial σ ℝ) (hP : ∀ m, 0 ≤ P.coeff m)
     (b : σ → ι) {x : σ → ℝ} (hx : x ∈ ProdSimplex b) :
     growthTransform P b x ∈ ProdSimplex b ∧
@@ -466,9 +486,10 @@ theorem eval_le_eval_growthTransform (P : MvPolynomial σ ℝ) (hP : ∀ m, 0 �
     exact growthTransform_eq_self_of_block_contrib_eq_zero hP b hx
       (hcontrib_zero (b j) (Finset.mem_image_of_mem b (Finset.mem_univ j)))
 
-/-- For a polynomial `P` with nonnegative coefficients, at an interior point of `ProdSimplex b` (all
-coordinates positive), the Baum–Eagon growth transform fixes `x` if and only if the gradient of `P`
-at `x` vanishes along every direction whose block sums are `0`. -/
+/-- For a polynomial {lean}`P` with nonnegative coefficients, at an interior point of
+{lean}`ProdSimplex b` (all coordinates positive), the Baum–Eagon growth transform fixes {lean}`x` if
+and only if the gradient of {lean}`P` at {lean}`x` vanishes along every direction whose block sums
+are $`0`. -/
 theorem growthTransform_eq_self_iff (P : MvPolynomial σ ℝ) (hP : ∀ m, 0 ≤ P.coeff m)
     (b : σ → ι) {x : σ → ℝ} (hx : x ∈ ProdSimplex b) (hpos : ∀ j, 0 < x j) :
     growthTransform P b x = x ↔

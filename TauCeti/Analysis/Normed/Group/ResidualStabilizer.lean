@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Algebra.OpenSubgroup
 
+set_option doc.verso true
+
 /-!
 # Stabilizer of a function modulo the open unit ball
 
@@ -24,7 +26,7 @@ namespace TauCeti
 variable {G E : Type*} [Group G] [SeminormedAddCommGroup E] [IsUltrametricDist E]
   (f : G → E)
 
-/-- The left translations fixing `f` modulo the open unit ball. -/
+/-- The left translations fixing {lean}`f` modulo the open unit ball. -/
 def residualStabilizer : Subgroup G where
   carrier := {g | ∀ x, ‖f (g * x) - f x‖ < 1}
   one_mem' := by simp

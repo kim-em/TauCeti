@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Polynomial.Divisor
 
+set_option doc.verso true
+
 /-!
 # The open-disc index of a rational function
 
@@ -18,7 +20,7 @@ The latter comparison uses orders of germs, so values assigned at poles do not a
 
 ## References
 
-Hongjie Yu, *Comptage des systèmes locaux ℓ-adiques sur une courbe*,
+Hongjie Yu, _Comptage des systèmes locaux ℓ-adiques sur une courbe_,
 [arXiv:1807.04659v5](https://arxiv.org/abs/1807.04659v5), Corollary 6.1.2, p. 43.
 -/
 

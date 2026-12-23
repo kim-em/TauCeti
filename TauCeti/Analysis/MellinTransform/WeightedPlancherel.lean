@@ -13,44 +13,50 @@ import TauCeti.MeasureTheory.Function.L2Space.Integral
 import TauCeti.MeasureTheory.Function.WeightL2Isometry
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plancherel's identity for the Mellin transform on a vertical line
 
-For a real number `c` let `X²_c` be the `L²` space of the measure `x ^ (2c - 1) dx` on `(0, ∞)`,
-`TauCeti.mellinL2Measure c`. If `f` lies in `X²_c` and its Mellin transform converges absolutely on
-the line `Re s = c`, then `τ ↦ mellin f (c + τ i)` is square integrable and
+For a real number $`c` let $`X^2_c` be the $`L^2` space of the measure $`x^{2c - 1} dx` on
+$`(0, \infty)`, {forward_lean}`TauCeti.mellinL2Measure c`. If $`f` lies in $`X^2_c` and its Mellin
+transform converges absolutely on the line $`\operatorname{Re} s = c`, then
+$`\tau \mapsto \operatorname{mellin}(f)(c + \tau i)` is square integrable and
 
-`∫₀^∞ ‖f(x)‖² x ^ (2c - 1) dx = (2π)⁻¹ ∫ ‖mellin f (c + τ i)‖² dτ`.
+$`\int_0^\infty \|f(x)\|^2 x^{2c - 1}\, dx = (2\pi)^{-1} \int \|\operatorname{mellin}(f)(c + \tau i)\|^2\, d\tau`.
 
-Multiplication by `x ^ (c - 1/2)` carries `X²_c` to `L²(0, ∞)` and translates the Mellin transform
-by `c - 1/2`, which reduces the identity to the line `Re s = 1/2`, proved in
-`TauCeti.Analysis.MellinTransform.Plancherel`. The functions take values in a complex Hilbert
-space.
+Multiplication by $`x^{c - 1/2}` carries $`X^2_c` to $`L^2(0, \infty)` and translates the Mellin
+transform by $`c - 1/2`, which reduces the identity to the line $`\operatorname{Re} s = 1/2`, proved
+in {module}`TauCeti.Analysis.MellinTransform.Plancherel`. The functions take values in a complex
+Hilbert space.
 
 ## Main declarations
 
-* `TauCeti.mellinL2Measure`: the measure `x ^ (2c - 1) dx` on `(0, ∞)`. It is Lebesgue measure on
-  `(0, ∞)` for `c = 1/2`, has the same null sets for every `c`, and
-  `∫ g ∂(mellinL2Measure c) = ∫₀^∞ x ^ (2c - 1) g(x) dx`.
-* `TauCeti.eLpNorm_mellinL2Measure`: the `L²` norm of `f` in `X²_c` is the `L²(0, ∞)` norm of
-  `x ^ (c - 1/2) f(x)`.
-* `TauCeti.memLp_mellinL2Measure_iff`: `f ∈ X²_c` if and only if `x ^ (c - 1/2) f(x)` is in
-  `L²(0, ∞)`.
-* `MellinConvergent.integral_norm_sq_mul_rpow_eq`: square integrability of the transform on the line
-  and Plancherel's identity.
-* `MellinConvergent.integral_rpow_smul_inner_eq`: the polarized identity, for inner products.
+* {forward}`TauCeti.mellinL2Measure`: the measure $`x^{2c - 1} dx` on $`(0, \infty)`. It is Lebesgue
+  measure on $`(0, \infty)` for $`c = 1/2`, has the same null sets for every $`c`, and
+  $`\int g \, d(\operatorname{mellinL2Measure}(c)) = \int_0^\infty x^{2c - 1} g(x)\, dx`.
+* {forward}`TauCeti.eLpNorm_mellinL2Measure`: the $`L^2` norm of $`f` in $`X^2_c` is the
+  $`L^2(0, \infty)` norm of $`x^{c - 1/2} f(x)`.
+* {forward}`TauCeti.memLp_mellinL2Measure_iff`: $`f \in X^2_c` if and only if $`x^{c - 1/2} f(x)` is
+  in $`L^2(0, \infty)`.
+* {forward}`MellinConvergent.integral_norm_sq_mul_rpow_eq`: square integrability of the transform on
+  the line and Plancherel's identity.
+* {forward}`MellinConvergent.integral_rpow_smul_inner_eq`: the polarized identity, for inner
+  products.
 
 ## References
 
 * C. Bardaro, P. L. Butzer, I. Mantellini and G. Schmeisser, *Mellin Analysis, Transform Theory, and
   Applications*, Birkhäuser, 2025, Proposition 7.1, p. 201, and Lemmas 7.4–7.5, p. 204.
-* R. B. Paris and D. Kaminski, *Asymptotics and Mellin–Barnes Integrals*, Cambridge University
+* R. B. Paris and D. Kaminski, _Asymptotics and Mellin–Barnes Integrals_, Cambridge University
   Press, 2001, (3.1.11)–(3.1.14), p. 83.
 
-The statements for complex-valued functions are adapted from B. Braams, `lean-SFIT`
-(<https://github.com/bjbraams/lean-SFIT>), `SFIT/Mellin/Plancherel.lean`; the proofs here use
-the case `c = 1/2` instead.
+The statements for complex-valued functions are adapted from B. Braams, lean-SFIT
+({url}`https://github.com/bjbraams/lean-SFIT`),
+[SFIT/Mellin/Plancherel.lean](https://github.com/bjbraams/lean-SFIT/blob/main/SFIT/Mellin/Plancherel.lean);
+the proofs here use the case $`c = 1/2` instead.
 -/
 
 public section
@@ -63,32 +69,33 @@ open scoped InnerProductSpace Real
 
 namespace TauCeti
 
-/-- The measure `x ^ (2c - 1) dx` on the half-line `(0, ∞)`, as a measure on `ℝ`. Its `L²` space is
-the natural domain of the Mellin transform on the line `Re s = c`. -/
+/-- The measure $`x^{2c - 1} dx` on the half-line $`(0, \infty)`, as a measure on $`\mathbb{R}`. Its
+$`L^2` space is the natural domain of the Mellin transform on the line $`\operatorname{Re} s = c`.
+-/
 def mellinL2Measure (c : ℝ) : Measure ℝ :=
   (volume.restrict (Ioi 0)).withDensity fun x => ENNReal.ofReal (x ^ (2 * c - 1))
 
-/-- The defining formula of `TauCeti.mellinL2Measure`. -/
+/-- The defining formula of {name}`TauCeti.mellinL2Measure`. -/
 theorem mellinL2Measure_def (c : ℝ) : mellinL2Measure c =
     (volume.restrict (Ioi 0)).withDensity fun x => ENNReal.ofReal (x ^ (2 * c - 1)) := (rfl)
 
-/-- The measure `x ^ (2c - 1) dx` is σ-finite. -/
+/-- The measure $`x^{2c - 1} dx` is σ-finite. -/
 instance (c : ℝ) : SigmaFinite (mellinL2Measure c) := by
   rw [mellinL2Measure_def]
   infer_instance
 
-/-- For `c = 1/2` the measure `x ^ (2c - 1) dx` is Lebesgue measure on `(0, ∞)`. -/
+/-- For $`c = 1/2` the measure $`x^{2c - 1} dx` is Lebesgue measure on $`(0, \infty)`. -/
 @[simp]
 theorem mellinL2Measure_one_half : mellinL2Measure 2⁻¹ = volume.restrict (Ioi 0) := by
   simp [mellinL2Measure_def]
 
-/-- The measure `x ^ (2c - 1) dx` has the same null sets as Lebesgue measure on `(0, ∞)`. -/
+/-- The measure $`x^{2c - 1} dx` has the same null sets as Lebesgue measure on $`(0, \infty)`. -/
 theorem ae_mellinL2Measure (c : ℝ) : ae (mellinL2Measure c) = ae (volume.restrict (Ioi 0)) := by
   refine le_antisymm (withDensity_absolutelyContinuous _ _).ae_le
     (absolutelyContinuous_withDensity_ofReal (by fun_prop) ?_).ae_le
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx using Real.rpow_pos_of_pos hx _
 
-/-- The measure `x ^ (2c - 1) dx` lives on `(0, ∞)`. -/
+/-- The measure $`x^{2c - 1} dx` lives on $`(0, \infty)`. -/
 @[simp]
 theorem mellinL2Measure_Iic_zero (c : ℝ) : mellinL2Measure c (Iic 0) = 0 := by
   have h : ∀ᵐ x ∂mellinL2Measure c, x ∉ Iic 0 := by
@@ -96,15 +103,15 @@ theorem mellinL2Measure_Iic_zero (c : ℝ) : mellinL2Measure c (Iic 0) = 0 := by
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx using notMem_Iic.2 hx
   simpa only [not_not, ofPred_mem_eq] using ae_iff.1 h
 
-/-- The integral against `x ^ (2c - 1) dx` is the weighted integral over `(0, ∞)`. -/
+/-- The integral against $`x^{2c - 1} dx` is the weighted integral over $`(0, \infty)`. -/
 theorem integral_mellinL2Measure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (c : ℝ)
     (g : ℝ → E) :
     ∫ x, g x ∂mellinL2Measure c = ∫ x in Ioi 0, x ^ (2 * c - 1) • g x := by
   refine MeasureTheory.integral_withDensity_ofReal (by fun_prop) ?_ g
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx using Real.rpow_nonneg hx.le _
 
-/-- The `L²` norm for `x ^ (2c - 1) dx` of `f` is the `L²` norm on `(0, ∞)` of
-`x ^ (c - 1/2) f(x)`. -/
+/-- The $`L^2` norm for $`x^{2c - 1} dx` of {lean}`f` is the $`L^2` norm on $`(0, \infty)` of
+$`x^{c - 1/2} f(x)`. -/
 theorem eLpNorm_mellinL2Measure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (c : ℝ)
     (f : ℝ → E) :
     eLpNorm f 2 (mellinL2Measure c) =
@@ -132,8 +139,8 @@ theorem eLpNorm_mellinL2Measure {E : Type*} [NormedAddCommGroup E] [NormedSpace 
       Real.rpow_zero, one_smul]
   rw [eLpNorm_of_not_aestronglyMeasurable h₁, eLpNorm_of_not_aestronglyMeasurable h₂]
 
-/-- A function is square integrable for `x ^ (2c - 1) dx` if and only if `x ^ (c - 1/2) f(x)` is
-square integrable on `(0, ∞)`. -/
+/-- A function is square integrable for $`x^{2c - 1} dx` if and only if $`x^{c - 1/2} f(x)` is
+square integrable on $`(0, \infty)`. -/
 theorem memLp_mellinL2Measure_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {c : ℝ}
     {f : ℝ → E} :
     MemLp f 2 (mellinL2Measure c) ↔
@@ -149,10 +156,12 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   {f g : ℝ → E} {c : ℝ}
 
-/-- **Plancherel's identity for the Mellin transform on the line `Re s = c`.** If the Mellin
-transform of `f` converges absolutely at `c` and `f` is square integrable for `x ^ (2c - 1) dx` on
-`(0, ∞)`, then `τ ↦ mellin f (c + τ i)` is square integrable, and
-`∫₀^∞ ‖f(x)‖² x ^ (2c - 1) dx = (2π)⁻¹ ∫ ‖mellin f (c + τ i)‖² dτ`. -/
+/-- *Plancherel's identity for the Mellin transform on the line $`\operatorname{Re} s = c`.* If the
+Mellin transform of {lean}`f` converges absolutely at {lean}`c` and {lean}`f` is square integrable
+for $`x^{2c - 1} dx` on $`(0, \infty)`, then $`\tau \mapsto \operatorname{mellin}(f)(c + \tau i)` is
+square integrable, and
+$`\int_0^\infty \|f(x)\|^2 x^{2c - 1}\, dx = (2\pi)^{-1} \int \|\operatorname{mellin}(f)(c + \tau i)\|^2\, d\tau`.
+-/
 theorem integral_norm_sq_mul_rpow_eq (hf : MellinConvergent f c)
     (hf₂ : MemLp f 2 (mellinL2Measure c)) :
     MemLp (fun τ : ℝ => mellin f (c + τ * I)) 2 volume ∧
@@ -190,10 +199,12 @@ theorem integral_norm_sq_mul_rpow_eq (hf : MellinConvergent f c)
   refine ⟨h₁, ?_⟩
   rw [h₂, hsq, inv_mul_cancel_left₀ Real.two_pi_pos.ne']
 
-/-- **Parseval's identity for the Mellin transform on the line `Re s = c`**, the polarized form of
-`MellinConvergent.integral_norm_sq_mul_rpow_eq`: for `f` and `g` whose Mellin transforms converge
-absolutely at `c` and which are square integrable for `x ^ (2c - 1) dx` on `(0, ∞)`,
-`∫₀^∞ x ^ (2c - 1) ⟪f(x), g(x)⟫ dx = (2π)⁻¹ ∫ ⟪mellin f (c + τ i), mellin g (c + τ i)⟫ dτ`. -/
+/-- *Parseval's identity for the Mellin transform on the line $`\operatorname{Re} s = c`*, the
+polarized form of {name}`MellinConvergent.integral_norm_sq_mul_rpow_eq`: for {lean}`f` and {lean}`g`
+whose Mellin transforms converge absolutely at {lean}`c` and which are square integrable for
+$`x^{2c - 1} dx` on $`(0, \infty)`,
+$`\int_0^\infty x^{2c - 1} \langle f(x), g(x)\rangle\, dx = (2\pi)^{-1} \int \langle \operatorname{mellin}(f)(c + \tau i), \operatorname{mellin}(g)(c + \tau i)\rangle\, d\tau`.
+-/
 theorem integral_rpow_smul_inner_eq (hf : MellinConvergent f c)
     (hf₂ : MemLp f 2 (mellinL2Measure c)) (hg : MellinConvergent g c)
     (hg₂ : MemLp g 2 (mellinL2Measure c)) :

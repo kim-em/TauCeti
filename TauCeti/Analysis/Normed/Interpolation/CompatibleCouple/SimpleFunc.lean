@@ -9,33 +9,36 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
 public import TauCeti.MeasureTheory.Function.SimpleFunc.Compatible
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple approximation in the intersection of a compatible couple
 
 Compatible endpoint functions admit common simple approximations taking values in the fibre
-intersection. If the first function belongs to `Lᵖ⁰` with `1 ≤ p₀ < ∞` and the second to
-`Lᵖ¹` with `1 ≤ p₁ ≤ ∞`, the first endpoint error tends to zero and the second is eventually
-bounded by a finite constant. Consequently the geometric mean of the endpoint errors tends to
-zero, including when the second exponent is infinity. These are the simple approximants needed
-for density in interpolation spaces of Bochner functions.
+intersection. If the first function belongs to $`L^{p0}` with $`1 \le p_0 < \infty` and the second
+to $`L^{p1}` with $`1 \le p_1 \le \infty`, the first endpoint error tends to zero and the second is
+eventually bounded by a finite constant. Consequently the geometric mean of the endpoint errors
+tends to zero, including when the second exponent is infinity. These are the simple approximants
+needed for density in interpolation spaces of Bochner functions.
 
-The construction uses `MeasureTheory.MemLp.exists_compatible_simpleFunc_tendsto_eLpNorm_sub`
+The construction uses {name}`MeasureTheory.MemLp.exists_compatible_simpleFunc_tendsto_eLpNorm_sub`
 and packages its compatible pairs as intersection-valued simple functions.
 
 For a Bochner couple whose endpoint embeddings identify a pair exactly when its fibre embeddings
-agree almost everywhere, `TauCeti.CompatibleCouple.exists_inter_ae_eq` realizes compatible
+agree almost everywhere, {forward}`TauCeti.CompatibleCouple.exists_inter_ae_eq` realizes compatible
 endpoint functions in the endpoint intersection, and
-`TauCeti.CompatibleCouple.exists_simpleFunc_inter_tendsto_norm_interFst_sub` approximates every
-endpoint-intersection element by finite-measure simple functions in the fibre intersection.
-Hence, for any additive map out of the endpoint intersection with dense range and an
-interpolation inequality, such as the inclusion into a complex or real interpolation space, the
-images of these elements are dense
-(`TauCeti.CompatibleCouple.dense_simpleFunc_inter_of_norm_le_rpow_mul_rpow`).
+{forward}`TauCeti.CompatibleCouple.exists_simpleFunc_inter_tendsto_norm_interFst_sub` approximates
+every endpoint-intersection element by finite-measure simple functions in the fibre intersection.
+Hence, for any additive map out of the endpoint intersection with dense range and an interpolation
+inequality, such as the inclusion into a complex or real interpolation space, the images of these
+elements are dense
+({forward}`TauCeti.CompatibleCouple.dense_simpleFunc_inter_of_norm_le_rpow_mul_rpow`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.2 (interpolation of Bochner spaces).
 -/
 
@@ -54,9 +57,9 @@ variable {𝕜 X₀ X₁ V α : Type*} [NormedField 𝕜]
 
 /-- Compatible endpoint functions have simple approximants with finite-measure support in the fibre
 intersection. The first endpoint error tends to zero, the second is bounded by the norm of the
-second function plus `1/n` (a vacuous bound at `n = 0`, where `1/n = ∞`), and every nontrivial
-geometric mean of the errors tends to zero.
-The measure is arbitrary, and the second endpoint exponent may be infinite. -/
+second function plus $`1/n` (a vacuous bound at $`n = 0`, where $`1/n = \infty`), and every
+nontrivial geometric mean of the errors tends to zero. The measure is arbitrary, and the second
+endpoint exponent may be infinite. -/
 theorem exists_simpleFunc_inter_tendsto_eLpNorm_sub
     (C : CompatibleCouple 𝕜 X₀ X₁ V) {f₀ : α → X₀} {f₁ : α → X₁}
     (hf₀ : MemLp f₀ p₀ μ) (hf₁ : MemLp f₁ p₁ μ)
@@ -113,11 +116,12 @@ variable {𝕜 S X₀ X₁ V W : Type*} [NormedField 𝕜] [MeasurableSpace S]
   (D : CompatibleCouple 𝕜 (Lp X₀ p₀ μ) P W)
 
 /-- A pair of endpoint functions whose fibre embeddings agree almost everywhere represents an
-element of the endpoint intersection of a Bochner couple whose upper endpoint is a subspace `P` of
-`Lp X₁ p₁ μ`. The first function must be in `MemLp` for `p₀`, the subspace `P` must contain the
-class of the second function, and the endpoint embeddings must identify a pair whenever its fibre
-embeddings agree almost everywhere. The functions need not be simple; for instance, the
-projections of any fibre-intersection-valued function with these properties are covered. -/
+element of the endpoint intersection of a Bochner couple whose upper endpoint is a subspace
+{lean}`P` of {lean}`Lp X₁ p₁ μ`. The first function must be in {name}`MemLp` for {lean}`p₀`, the
+subspace {lean}`P` must contain the class of the second function, and the endpoint embeddings must
+identify a pair whenever its fibre embeddings agree almost everywhere. The functions need not be
+simple; for instance, the projections of any fibre-intersection-valued function with these
+properties are covered. -/
 theorem exists_inter_ae_eq {f₀ : S → X₀} {f₁ : S → X₁} (h₀ : MemLp f₀ p₀ μ)
     (hP : ∃ g : P, (g.val : S → X₁) =ᵐ[μ] f₁)
     (hc : ∀ᵐ s ∂μ, C.embed₀ (f₀ s) = C.embed₁ (f₁ s))
@@ -133,14 +137,13 @@ theorem exists_inter_ae_eq {f₀ : S → X₀} {f₁ : S → X₁} (h₀ : MemLp
   · simpa only [D.interFst_apply] using h₀.coeFn_toLp
   · simpa only [D.interSnd_apply] using hg
 
-/-- Consider a couple of Bochner spaces with finite first exponent `p₀`, whose endpoint
+/-- Consider a couple of Bochner spaces with finite first exponent {lean}`p₀`, whose endpoint
 embeddings identify a pair exactly when its fibre embeddings agree almost everywhere. Then
-finite-measure simple functions in the fibre intersection approximate every
-endpoint-intersection element in the first endpoint norm, with bounded second endpoint error.
-The second endpoint may be a subspace `P` of `Lp X₁ p₁ μ`, provided it contains the classes of
-the second projections of finite-measure simple functions in the fibre intersection; this
-includes the support-restricted infinity endpoint. No completeness or σ-finiteness assumption is
-needed. -/
+finite-measure simple functions in the fibre intersection approximate every endpoint-intersection
+element in the first endpoint norm, with bounded second endpoint error. The second endpoint may be a
+subspace {lean}`P` of {lean}`Lp X₁ p₁ μ`, provided it contains the classes of the second projections
+of finite-measure simple functions in the fibre intersection; this includes the support-restricted
+infinity endpoint. No completeness or σ-finiteness assumption is needed. -/
 theorem exists_simpleFunc_inter_tendsto_norm_interFst_sub (hp₀ : p₀ ≠ ∞)
     (hP : ∀ w : SimpleFunc S C.inter, μ (support w) < ∞ →
       ∃ g : P, (g.val : S → X₁) =ᵐ[μ] w.map C.interSnd)
@@ -179,14 +182,14 @@ theorem exists_simpleFunc_inter_tendsto_norm_interFst_sub (hp₀ : p₀ ≠ ∞)
           rw [← Submodule.norm_coe, Lp.norm_def, ← ENNReal.toReal_one]
           exact ENNReal.toReal_le_add hbound (Lp.eLpNorm_ne_top _) ENNReal.one_ne_top
 
-/-- **A simple core for interpolation-type maps.** Consider a couple of Bochner spaces as in
-`TauCeti.CompatibleCouple.exists_simpleFunc_inter_tendsto_norm_interFst_sub`, and an additive map
-`T` out of its endpoint intersection with dense range satisfying an interpolation inequality
-`‖T u‖ ≤ c ‖u‖_{X₀} ^ (1 - θ) ‖u‖_{X₁} ^ θ` with `0 ≤ θ < 1`. Then the images under `T` of the
-endpoint-intersection elements represented by finite-measure simple functions in the fibre
-intersection are dense. The simple approximants converge in the first endpoint with bounded
-errors in the second, which suffices by
-`TauCeti.CompatibleCouple.tendsto_of_norm_le_rpow_mul_rpow`. -/
+/-- *A simple core for interpolation-type maps.* Consider a couple of Bochner spaces as in
+{name}`TauCeti.CompatibleCouple.exists_simpleFunc_inter_tendsto_norm_interFst_sub`, and an additive
+map {lean}`T` out of its endpoint intersection with dense range satisfying an interpolation
+inequality `‖T u‖ ≤ c ‖u‖_{X₀} ^ (1 - θ) ‖u‖_{X₁} ^ θ` with $`0 \le \theta < 1`. Then the images
+under {lean}`T` of the endpoint-intersection elements represented by finite-measure simple functions
+in the fibre intersection are dense. The simple approximants converge in the first endpoint with
+bounded errors in the second, which suffices by
+{name}`TauCeti.CompatibleCouple.tendsto_of_norm_le_rpow_mul_rpow`. -/
 theorem dense_simpleFunc_inter_of_norm_le_rpow_mul_rpow {E F : Type*} [SeminormedAddCommGroup E]
     [FunLike F D.inter E] [AddMonoidHomClass F D.inter E] (T : F) (hT : DenseRange T)
     {θ c : ℝ} (hθ : θ ∈ Ico 0 1)

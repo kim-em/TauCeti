@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Analysis.MvPolynomial.PolynomialSpace
 public import TauCeti.RingTheory.MvPolynomial.RaviartThomas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal traces of Raviart–Thomas fields
 
-On an affine hyperplane `⟪n, x⟫ = c` the normal component `n · v` of a field `v` of the
-Raviart–Thomas space `RT_k = P_k^d + x H_k` (`TauCeti.raviartThomas`) agrees with a polynomial of
-total degree at most `k`, although `v` itself has degree `k + 1` (Ern and Guermond, Lemma 14.7,
-pp. 163–164). For `v = p + x q` with `p ∈ P_k^d` and `q` homogeneous of degree `k`,
-`n · v = n · p + (n · x) q = n · p + c q` on the hyperplane.
+On an affine hyperplane $`\langle n, x \rangle = c` the normal component $`n \cdot v` of a field
+$`v` of the Raviart–Thomas space $`RT_k = P_k^d + x H_k` ({name}`TauCeti.raviartThomas`) agrees with
+a polynomial of total degree at most $`k`, although $`v` itself has degree $`k + 1` (Ern and
+Guermond, Lemma 14.7, pp. 163–164). For $`v = p + x q` with $`p \in P_k^d` and $`q` homogeneous of
+degree $`k`, $`n \cdot v = n \cdot p + (n \cdot x) q = n \cdot p + c q` on the hyperplane.
 
 ## Main definitions
 
-* `TauCeti.normalComp v n x`: the normal component `∑ₗ nₗ vₗ(x)` of a real polynomial field `v`
-  at a point `x` of `EuclideanSpace ℝ ι`, in the direction `n`.
+* {forward}`TauCeti.normalComp` of $`v`, $`n` and $`x`: the normal component $`\sum_l n_l v_l(x)` of
+  a real polynomial field $`v` at a point $`x` of {forward_lean}`EuclideanSpace ℝ ι`, in the
+  direction $`n`.
 
 ## Main results
 
-* `TauCeti.exists_normalComp_eq_of_mem_raviartThomas`: the normal component of a real field of
-  `RT_k` on the hyperplane `⟪n, x⟫ = c` of `EuclideanSpace ℝ ι` is a polynomial function of
-  total degree at most `k`.
+* {forward}`TauCeti.exists_normalComp_eq_of_mem_raviartThomas`: the normal component of a real field
+  of $`RT_k` on the hyperplane $`\langle n, x \rangle = c` of {forward_lean}`EuclideanSpace ℝ ι` is
+  a polynomial function of total degree at most $`k`.
 
 ## References
 
-* A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Springer,
+* A. Ern and J.-L. Guermond, _Finite Elements I: Approximation and Interpolation_, Springer,
   2021, Lemma 14.7, pp. 163–164.
 -/
 
@@ -45,8 +49,8 @@ open scoped InnerProductSpace
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The normal component `∑ₗ nₗ vₗ(x)` of the real polynomial field `v` at the point `x`, in the
-direction `n`. -/
+/-- The normal component $`\sum_l n_l v_l(x)` of the real polynomial field {lean}`v` at the point
+{lean}`x`, in the direction {lean}`n`. -/
 def normalComp (v : ι → MvPolynomial ι ℝ) (n x : EuclideanSpace ℝ ι) : ℝ :=
   ∑ l, n l * polynomialEvalₗ ι (v l) x
 
@@ -67,9 +71,10 @@ theorem normalComp_def (v : ι → MvPolynomial ι ℝ) (n x : EuclideanSpace �
     (n x : EuclideanSpace ℝ ι) : normalComp (a • v) n x = a * normalComp v n x := by
   simp [normalComp_def, Finset.mul_sum, mul_left_comm]
 
-/-- **Normal traces of Raviart–Thomas fields** (Ern and Guermond, Lemma 14.7): on every affine
-hyperplane `⟪n, x⟫ = c` of `EuclideanSpace ℝ ι`, the normal component `normalComp v n` of a field
-`v ∈ RT_k` agrees with a polynomial function of total degree at most `k`. -/
+/-- *Normal traces of Raviart–Thomas fields* (Ern and Guermond, Lemma 14.7): on every affine
+hyperplane $`\langle n, x \rangle = c` of {lean}`EuclideanSpace ℝ ι`, the normal component
+{lean}`normalComp v n` of a field $`v \in RT_k` agrees with a polynomial function of total degree at
+most {lean}`k`. -/
 theorem exists_normalComp_eq_of_mem_raviartThomas {k : ℕ} {v : ι → MvPolynomial ι ℝ}
     (hv : v ∈ raviartThomas ι ℝ k) (n : EuclideanSpace ℝ ι) (c : ℝ) :
     ∃ r ∈ restrictTotalDegree ι ℝ k,

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Meromorphic.Germ
 public import TauCeti.Topology.OpenPartialHomeomorph.Continuity
 
+set_option doc.verso true
+
 /-!
 # Pullback of meromorphic germs
 
@@ -20,12 +22,13 @@ Pullback depends only on the germ of the map and is contravariantly functorial. 
 homeomorphism analytic in both directions induces an equivalence of the meromorphic germ
 fields. Its inverse is pullback by the inverse local homeomorphism.
 
-The construction follows the analytic-germ pullback `TauCeti.analyticGerms.pullback`, using
-Mathlib's `Filter.Germ.compTendsto` on punctured rather than ordinary neighbourhoods.
+The construction follows the analytic-germ pullback
+{name (scope := "TauCeti.Analysis.Analytic.Germ")}`TauCeti.analyticGerms.pullback`, using Mathlib's
+{name}`Filter.Germ.compTendsto` on punctured rather than ordinary neighbourhoods.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §1.
+* Otto Forster, _Lectures on Riemann Surfaces_, §1.
 -/
 
 public noncomputable section

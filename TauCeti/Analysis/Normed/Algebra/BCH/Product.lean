@@ -8,22 +8,26 @@ module
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import TauCeti.RingTheory.PowerSeries.Exp.Product
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds and sum of the coefficients of a product of exponentials minus one
 
-For elements `x` and `y` of a seminormed ℚ-algebra, `TauCeti.BCH.expProductSubOneCoeff`
-gives the coefficients of the formal series `exp(t x) * exp(t y) - 1`.
-`TauCeti.BCH.norm_expProductSubOneCoeff_le_dividedPower` bounds the norm of the coefficient
-of degree `n` by `(‖x‖ + ‖y‖) ^ n / n!`. In particular, `TauCeti.BCH.norm_expProductSubOneCoeff_le`
-gives a geometric bound for estimating the logarithm in the Baker--Campbell--Hausdorff series.
-Neither commutativity nor the normalization `‖1‖ = 1` is required.
+For elements $`x` and $`y` of a seminormed ℚ-algebra, {name}`TauCeti.BCH.expProductSubOneCoeff`
+gives the coefficients of the formal series $`\exp(t(x)) \cdot \exp(t(y)) - 1`.
+{forward}`TauCeti.BCH.norm_expProductSubOneCoeff_le_dividedPower` bounds the norm of the coefficient
+of degree $`n` by $`(\|x\| + \|y\|)^n / n!`. In particular,
+{forward}`TauCeti.BCH.norm_expProductSubOneCoeff_le` gives a geometric bound for estimating the
+logarithm in the Baker--Campbell--Hausdorff series. Neither commutativity nor the normalization
+$`\|1\| = 1` is required.
 
-The coefficient norms are summable for all `x` and `y`
-(`TauCeti.BCH.summable_norm_expProductSubOneCoeff`). If the seminormed algebra is complete,
-the series at `t = 1` converges to `exp x * exp y - 1`
-(`TauCeti.BCH.hasSum_expProductSubOneCoeff`). Near the origin this gives the expansion of
-`u` to substitute into the series for `log(1 + u)`.
+The coefficient norms are summable for all $`x` and $`y`
+({forward}`TauCeti.BCH.summable_norm_expProductSubOneCoeff`). If the seminormed algebra is complete,
+the series at $`t = 1` converges to $`\exp x \cdot \exp y - 1`
+({forward}`TauCeti.BCH.hasSum_expProductSubOneCoeff`). Near the origin this gives the expansion of
+$`u` to substitute into the series for $`\log(1 + u)`.
 -/
 
 public section
@@ -35,7 +39,7 @@ open Associative Finset
 variable {R : Type*} [SeminormedRing R] [NormedAlgebra ℚ R]
 
 /-- The coefficients of the ordered product minus one are bounded in norm by the coefficients
-of the scalar exponential at `‖x‖ + ‖y‖`. -/
+of the scalar exponential at $`\|x\| + \|y\|`. -/
 theorem norm_expProductSubOneCoeff_le_dividedPower (x y : R) (n : ℕ) :
     ‖expProductSubOneCoeff x y n‖ ≤ dividedPower n (‖x‖ + ‖y‖) := by
   by_cases hn : n = 0
@@ -53,7 +57,7 @@ theorem norm_expProductSubOneCoeff_le_dividedPower (x y : R) (n : ℕ) :
   exact (norm_mul_pow_le (x ^ i) y j).trans
     (mul_le_mul_of_nonneg_right (norm_pow_le' x hi) (by positivity))
 
-/-- A geometric bound on the coefficients of `exp(t x) * exp(t y) - 1` in every degree. -/
+/-- A geometric bound on the coefficients of $`\exp(t(x)) \cdot \exp(t(y)) - 1` in every degree. -/
 theorem norm_expProductSubOneCoeff_le (x y : R) (n : ℕ) :
     ‖expProductSubOneCoeff x y n‖ ≤ (‖x‖ + ‖y‖) ^ n := by
   refine (norm_expProductSubOneCoeff_le_dividedPower x y n).trans ?_
@@ -62,7 +66,7 @@ theorem norm_expProductSubOneCoeff_le (x y : R) (n : ℕ) :
 
 open NormedSpace
 
-/-- The coefficients of `exp(t x) * exp(t y) - 1` are absolutely summable in any
+/-- The coefficients of $`\exp(t(x)) \cdot \exp(t(y)) - 1` are absolutely summable in any
 seminormed ℚ-algebra, with no restriction on the norms of the inputs. -/
 theorem summable_norm_expProductSubOneCoeff (x y : R) :
     Summable (fun n ↦ ‖expProductSubOneCoeff x y n‖) := by

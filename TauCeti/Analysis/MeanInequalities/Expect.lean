@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Algebra.Order.BigOperators.Expect
 
+set_option doc.verso true
+
 /-!
 # Hölder's inequality for finite averages
 

@@ -8,24 +8,28 @@ module
 public import TauCeti.Topology.Algebra.MvPolynomial.HomogeneousSubmodule
 public import Mathlib.Analysis.Analytic.Polynomial
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity on the coefficient space of homogeneous polynomials
 
-Over a nontrivially normed field `𝕜`, evaluation of a homogeneous polynomial in finitely many
-variables, and of its partial derivatives, is analytic in the coefficients and the point jointly.
-This is the holomorphic counterpart, over `ℂ`, of the joint continuity statements in
-`TauCeti.Topology.Algebra.MvPolynomial.HomogeneousSubmodule`.
+Over a nontrivially normed field $`\mathbb{k}`, evaluation of a homogeneous polynomial in finitely
+many variables, and of its partial derivatives, is analytic in the coefficients and the point
+jointly. This is the holomorphic counterpart, over $`\mathbb{C}`, of the joint continuity statements
+in {module}`TauCeti.Topology.Algebra.MvPolynomial.HomogeneousSubmodule`.
 
-The coefficient space `homogeneousSubmodule σ 𝕜 n` carries the module topology but no chosen
-norm, so it cannot itself be the domain of `AnalyticAt`. The statements are therefore made along
-an arbitrary continuous linear parametrization `Φ` of the coefficients by a normed space, for
-instance the inverse of the coefficient equivalence `TauCeti.homogeneousCoeffEquiv n`.
+The coefficient space $`\operatorname{homogeneousSubmodule}(\sigma, \mathbb{k}, n)` carries the
+module topology but no chosen norm, so it cannot itself be the domain of {name}`AnalyticAt`. The
+statements are therefore made along an arbitrary continuous linear parametrization $`\Phi` of the
+coefficients by a normed space, for instance the inverse of the coefficient equivalence
+{forward}`TauCeti.homogeneousCoeffEquiv` at degree $`n`.
 
 ## Main results
 
-* `TauCeti.analyticAt_eval_homogeneousSubmodule_comp`,
-  `TauCeti.analyticAt_eval_pderiv_homogeneousSubmodule_comp`: evaluation and the evaluated
+* {forward}`TauCeti.analyticAt_eval_homogeneousSubmodule_comp`,
+  {forward}`TauCeti.analyticAt_eval_pderiv_homogeneousSubmodule_comp`: evaluation and the evaluated
   partial derivatives are analytic in the coefficients and the point jointly.
 -/
 
@@ -38,10 +42,10 @@ open MvPolynomial
 variable {σ 𝕜 F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [Fintype σ]
 
-/-- **Evaluation is analytic in the coefficients and the point.** For any continuous linear
-parametrization `Φ` of the homogeneous polynomials of degree `n` by a normed space, for instance
-the inverse of the coefficient equivalence `homogeneousCoeffEquiv n`, the map
-`(a, v) ↦ (Φ a)(v)` is analytic. -/
+/-- *Evaluation is analytic in the coefficients and the point.* For any continuous linear
+parametrization {lean}`Φ` of the homogeneous polynomials of degree {lean}`n` by a normed space, for
+instance the inverse of the coefficient equivalence $`\operatorname{homogeneousCoeffEquiv}(n)`, the
+map $`(a, v) \mapsto (\Phi a)(v)` is analytic. -/
 theorem analyticAt_eval_homogeneousSubmodule_comp {n : ℕ}
     (Φ : F →L[𝕜] homogeneousSubmodule σ 𝕜 n) (z : F × (σ → 𝕜)) :
     AnalyticAt 𝕜 (fun q : F × (σ → 𝕜) ↦ eval q.2 (Φ q.1 : MvPolynomial σ 𝕜)) z := by
@@ -54,7 +58,7 @@ theorem analyticAt_eval_homogeneousSubmodule_comp {n : ℕ}
       (ContinuousLinearMap.proj i ∘L ContinuousLinearMap.snd 𝕜 F (σ → 𝕜)) z).pow _)
 
 /-- The partial derivatives of a homogeneous polynomial, evaluated at a point, are analytic in the
-coefficients and the point, along any continuous linear parametrization `Φ` of the
+coefficients and the point, along any continuous linear parametrization {lean}`Φ` of the
 coefficients. -/
 theorem analyticAt_eval_pderiv_homogeneousSubmodule_comp {n : ℕ}
     (Φ : F →L[𝕜] homogeneousSubmodule σ 𝕜 n) (j : σ) (z : F × (σ → 𝕜)) :

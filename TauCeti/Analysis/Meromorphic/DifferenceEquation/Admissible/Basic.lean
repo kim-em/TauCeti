@@ -11,32 +11,39 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Bl
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.GroupTheory.QuotientGroup.PowMonoidHom
 import TauCeti.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible directions and admissible domains for q-difference summation
 
-For a field `K`, a unit `q : Kˣ`, integral slopes `μ : ι → ℤ`, and constant matrices `C i`, a
-direction `c : Kˣ` is *admissible* (`TauCeti.IsAdmissibleDirection`) when
-`c^(μ j - μ i) * α ∉ q^ℤ * β` for all `i, j` with `μ i < μ j`, `α ∈ σ(C i)`, and `β ∈ σ(C j)`.
-Over an algebraically closed field `K`, admissibility is equivalent to bijectivity of every
-shifted coefficient operator `-Matrix.sylvesterMap ((c : K)^(μ j - μ i) • C i) ((q : K)^k • C j)`
-(`TauCeti.isAdmissibleDirection_iff_forall_bijective_neg_sylvesterMap`). When `ι` is finite and
-every `C i` is invertible, the non-admissible classes form a finite subset `forbiddenDirections`
-of `Kˣ / q^ℤ` (`TauCeti.finite_forbiddenDirections`).
-The same finiteness result for a Levi matrix is
-`TauCeti.finite_forbiddenDirections_of_mem_leviSubgroup`.
+For a field $`K`, a unit $`q : K^x`, integral slopes $`\mu : \iota \to \mathbb{Z}`, and constant
+matrices $`C(i)`, a direction $`c : K^x` is _admissible_ ({forward}`TauCeti.IsAdmissibleDirection`)
+when $`c^{\mu j - \mu i} \cdot \alpha \notin q^{\mathbb{Z}} \cdot \beta` for all $`i, j` with
+$`\mu i < \mu j`, $`\alpha \in \sigma(C i)`, and $`\beta \in \sigma(C j)`. Over an algebraically
+closed field $`K`, admissibility is equivalent to bijectivity of every shifted coefficient operator
+$`-\operatorname{sylvesterMap}(c^{\mu j - \mu i} \cdot C(i), q^k \cdot C(j))` (see
+{name}`Matrix.sylvesterMap`)
+({forward}`TauCeti.isAdmissibleDirection_iff_forall_bijective_neg_sylvesterMap`). When $`\iota` is
+finite and every $`C(i)` is invertible, the non-admissible classes form a finite subset
+{forward (full := TauCeti.forbiddenDirections)}`forbiddenDirections` of $`K^x / q^{\mathbb{Z}}`
+({forward}`TauCeti.finite_forbiddenDirections`). The same finiteness result for a Levi matrix is
+{forward}`TauCeti.finite_forbiddenDirections_of_mem_leviSubgroup`.
 
-Over a normed field `𝕜`, `TauCeti.admissibleDomain q c` is `{z : 𝕜 | z ≠ 0 ∧ Θ_q(z / c) ≠ 0}`.
-When `𝕜` is complete, `‖q‖ < 1`, and `c ≠ 0`, this is `𝕜ˣ \ (-c * q^ℤ)`, equivalently the
-preimage of `𝕜ˣ / q^ℤ \ {[-c]}`. For `q ≠ 0` and `c ≠ 0` it is `q`-invariant and depends only on
-the class of `c` modulo `q^ℤ`; over `ℂ` with `‖q‖ < 1` and `c ≠ 0`, it is open and contains a
-punctured neighborhood of every nonzero point.
+Over a normed field $`\mathbb{k}`, {forward}`TauCeti.admissibleDomain` applied to $`q` and $`c` is
+$`\{z \in \mathbb{k} \mid z \ne 0 \wedge \Theta_q(z / c) \ne 0\}`. When $`\mathbb{k}` is complete,
+$`\|q\| < 1`, and $`c \ne 0`, this is $`\mathbb{k}^x \setminus (-c \cdot q^{\mathbb{Z}})`,
+equivalently the preimage of $`\mathbb{k}^x / q^{\mathbb{Z}} \setminus \{[-c]\}`. For $`q \ne 0` and
+$`c \ne 0` it is $`q`-invariant and depends only on the class of $`c` modulo $`q^{\mathbb{Z}}`; over
+$`\mathbb{C}` with $`\|q\| < 1` and $`c \ne 0`, it is open and contains a punctured neighborhood of
+every nonzero point.
 
 ## References
 
-* J. Sauloy, *q-Stokes phenomenon* (2024), Theorem 3.1 and Lemma 3.2.
+* J. Sauloy, _q-Stokes phenomenon_ (2024), Theorem 3.1 and Lemma 3.2.
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
-  equations*, Astérisque **355** (2013), Chapters 5–6.
+  equations*, Astérisque *355* (2013), Chapters 5–6.
 -/
 
 public noncomputable section
@@ -51,14 +58,15 @@ section Admissible
 
 variable {K ι : Type*} [Field K] {r : ι → Type*}
 
-/-- A direction `c : Kˣ` is admissible for `(q, μ, C)` if `c^(μ j - μ i) * α ∉ q^ℤ * β`
-whenever `μ i < μ j`, `α ∈ σ(C i)`, and `β ∈ σ(C j)`. -/
+/-- A direction $`c : K^x` is admissible for $`(q, \mu, C)` if
+$`c^{\mu j - \mu i} \cdot \alpha \notin q^{\mathbb{Z}} \cdot \beta` whenever $`\mu i < \mu j`,
+$`\alpha \in \sigma(C i)`, and $`\beta \in \sigma(C j)`. -/
 def IsAdmissibleDirection [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     (q : Kˣ) (μ : ι → ℤ) (C : ∀ i, Matrix (r i) (r i) K) (c : Kˣ) : Prop :=
   ∀ i j, μ i < μ j → ∀ α ∈ spectrum K (C i), ∀ β ∈ spectrum K (C j), ∀ k : ℤ,
     (c : K) ^ (μ j - μ i) * α ≠ (q : K) ^ k * β
 
-/-- Unfolding characterization of `IsAdmissibleDirection`. -/
+/-- Unfolding characterization of {name}`IsAdmissibleDirection`. -/
 theorem isAdmissibleDirection_iff [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     {q : Kˣ} {μ : ι → ℤ} {C : ∀ i, Matrix (r i) (r i) K} {c : Kˣ} :
     IsAdmissibleDirection q μ C c ↔
@@ -66,7 +74,8 @@ theorem isAdmissibleDirection_iff [∀ i, Fintype (r i)] [∀ i, DecidableEq (r 
         (c : K) ^ (μ j - μ i) * α ≠ (q : K) ^ k * β :=
   Iff.rfl
 
-/-- Admissibility of a direction `c : Kˣ` depends only on its class in `Kˣ ⧸ Subgroup.zpowers q`. -/
+/-- Admissibility of a direction $`c : K^x` depends only on its class in
+{lean}`Kˣ ⧸ Subgroup.zpowers q`. -/
 theorem isAdmissibleDirection_iff_of_quotientGroup_mk_eq
     [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     {q : Kˣ} {μ : ι → ℤ} {C : ∀ i, Matrix (r i) (r i) K} {c₁ c₂ : Kˣ}
@@ -101,8 +110,8 @@ private theorem isAdmissibleDirection_iff_forall_nonresonant
     Units.val_zpow_eq_zpow_val, smul_eq_mul, forall_exists_index, and_imp,
     forall_apply_eq_imp_iff₂, ne_comm]
 
-/-- An admissible direction yields spectral nonresonance between `(c^(μ j - μ i) • C i)` and
-`C j` at every positive slope gap `μ i < μ j`. -/
+/-- An admissible direction yields spectral nonresonance between {lean}`(c^(μ j - μ i) • C i)` and
+{lean}`C j` at every positive slope gap {lean}`μ i < μ j`. -/
 theorem IsAdmissibleDirection.nonresonant [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     {q : Kˣ} {μ : ι → ℤ} {C : ∀ i, Matrix (r i) (r i) K} {c : Kˣ}
     (hc : IsAdmissibleDirection q μ C c) {i j : ι} (hij : μ i < μ j) :
@@ -110,9 +119,10 @@ theorem IsAdmissibleDirection.nonresonant [∀ i, Fintype (r i)] [∀ i, Decidab
       (q : K) ^ k * β ≠ α :=
   isAdmissibleDirection_iff_forall_nonresonant.mp hc i j hij
 
-/-- Over an algebraically closed field, a direction `c : Kˣ` is admissible if and only if for
-every positive slope gap `μ i < μ j` and every `k : ℤ`, the shifted block operator
-`-Matrix.sylvesterMap ((c : K)^(μ j - μ i) • C i) ((q : K)^k • C j)` is bijective. -/
+/-- Over an algebraically closed field, a direction $`c : K^x` is admissible if and only if for
+every positive slope gap $`\mu i < \mu j` and every $`k : \mathbb{Z}`, the shifted block operator
+$`-\operatorname{sylvesterMap}(c^{\mu j - \mu i} \cdot C(i), q^k \cdot C(j))` (see
+{name}`Matrix.sylvesterMap`) is bijective. -/
 theorem isAdmissibleDirection_iff_forall_bijective_neg_sylvesterMap
     [IsAlgClosed K] [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     {q : Kˣ} {μ : ι → ℤ} {C : ∀ i, Matrix (r i) (r i) K} {c : Kˣ} :
@@ -126,15 +136,15 @@ theorem isAdmissibleDirection_iff_forall_bijective_neg_sylvesterMap
   exact ⟨fun h i j hij k α hα β hβ ↦ h i j hij α hα β hβ k,
     fun h i j hij α hα β hβ k ↦ h i j hij k α hα β hβ⟩
 
-/-- The set of non-admissible directions in the quotient `Kˣ / q^ℤ` (the elliptic quotient when
-`K = ℂ` and `0 < ‖q‖ < 1`). -/
+/-- The set of non-admissible directions in the quotient $`K^x / q^{\mathbb{Z}}` (the elliptic
+quotient when $`K = \mathbb{C}` and $`0 < \|q\| < 1`). -/
 def forbiddenDirections [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     (q : Kˣ) (μ : ι → ℤ) (C : ∀ i, Matrix (r i) (r i) K) :
     Set (Kˣ ⧸ Subgroup.zpowers q) :=
   {x | ∃ c : Kˣ, QuotientGroup.mk c = x ∧ ¬ IsAdmissibleDirection q μ C c}
 
-/-- A direction class `[c]` lies in `forbiddenDirections q μ C` if and only if `c` is not
-admissible. -/
+/-- A direction class $`[c]` lies in {lean}`forbiddenDirections q μ C` if and only if {lean}`c` is
+not admissible. -/
 @[simp]
 theorem mk_mem_forbiddenDirections_iff [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     {q : Kˣ} {μ : ι → ℤ} {C : ∀ i, Matrix (r i) (r i) K} {c : Kˣ} :
@@ -143,7 +153,8 @@ theorem mk_mem_forbiddenDirections_iff [∀ i, Fintype (r i)] [∀ i, DecidableE
   ⟨fun ⟨_, hmk, hc'⟩ ↦ mt (isAdmissibleDirection_iff_of_quotientGroup_mk_eq hmk).mpr hc',
     fun hc ↦ ⟨c, rfl, hc⟩⟩
 
-/-- A direction class `[c]` avoids `forbiddenDirections q μ C` if and only if `c` is admissible. -/
+/-- A direction class $`[c]` avoids {lean}`forbiddenDirections q μ C` if and only if {lean}`c` is
+admissible. -/
 theorem mk_notMem_forbiddenDirections_iff [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     {q : Kˣ} {μ : ι → ℤ} {C : ∀ i, Matrix (r i) (r i) K} {c : Kˣ} :
     QuotientGroup.mk (s := Subgroup.zpowers q) c ∉ forbiddenDirections q μ C ↔
@@ -196,8 +207,8 @@ private theorem forbiddenDirections_subset_biUnion [∀ i, Fintype (r i)]
   exact Set.mem_biUnion (Set.mem_univ i)
     (Set.mem_biUnion hij ⟨c, rfl, α, hα, β, hβ, k, hk⟩)
 
-/-- When every `C i` is invertible and `ι` is finite, there are only finitely many forbidden
-directions in `Kˣ ⧸ Subgroup.zpowers q`. -/
+/-- When every $`C(i)` is invertible and {lean}`ι` is finite, there are only finitely many forbidden
+directions in {lean}`Kˣ ⧸ Subgroup.zpowers q`. -/
 theorem finite_forbiddenDirections [Finite ι] [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
     (q : Kˣ) (μ : ι → ℤ) {C : ∀ i, Matrix (r i) (r i) K} (hC : ∀ i, IsUnit (C i)) :
     (forbiddenDirections q μ C).Finite :=
@@ -225,8 +236,8 @@ open Matrix TauCeti.BlockTriangularGroup
 
 variable {K m : Type*} [Field K] [Fintype m] [DecidableEq m]
 
-/-- The forbidden directions of a finite-rank Levi matrix `C ∈ leviSubgroup μ K` form a finite
-subset of `Kˣ ⧸ Subgroup.zpowers q`. -/
+/-- The forbidden directions of a finite-rank Levi matrix {lean}`C ∈ leviSubgroup μ K` form a finite
+subset of {lean}`Kˣ ⧸ Subgroup.zpowers q`. -/
 theorem finite_forbiddenDirections_of_mem_leviSubgroup (q : Kˣ) (μ : m → ℤ) {C : GL m K}
     (hC : C ∈ leviSubgroup μ K) :
     (forbiddenDirections q (id : ℤ → ℤ) (fun a ↦ (leviDiagBlock hC a).val)).Finite := by
@@ -258,24 +269,25 @@ section NormedField
 
 variable {𝕜 : Type*} [NormedField 𝕜]
 
-/-- The set of nonzero points `z` where `Θ_q(z / c) ≠ 0`. When `𝕜` is complete with `‖q‖ < 1`
-and `c ≠ 0`, this is `𝕜ˣ \ (-c * q^ℤ)`; for `q ≠ 0` and `c ≠ 0` it is `q`-invariant, and over
-`ℂ` it is open. -/
+/-- The set of nonzero points $`z` where $`\Theta_q(z / c) \ne 0`. When {lean}`𝕜` is complete with
+$`\|q\| < 1` and $`c \ne 0`, this is $`\mathbb{k}^x \setminus (-c \cdot q^{\mathbb{Z}})`; for
+$`q \ne 0` and $`c \ne 0` it is {lean}`q`-invariant, and over $`\mathbb{C}` it is open. -/
 def admissibleDomain (q c : 𝕜) : Set 𝕜 :=
   {z : 𝕜 | z ≠ 0 ∧ multTheta q (z / c) ≠ 0}
 
-/-- Membership in `admissibleDomain q c` means `z ≠ 0` and `Θ_q(z / c) ≠ 0`. -/
+/-- Membership in {lean}`admissibleDomain q c` means $`z \ne 0` and $`\Theta_q(z / c) \ne 0`. -/
 @[simp]
 theorem mem_admissibleDomain_iff (q c z : 𝕜) :
     z ∈ admissibleDomain q c ↔ z ≠ 0 ∧ multTheta q (z / c) ≠ 0 :=
   Iff.rfl
 
-/-- Every point of `admissibleDomain q c` avoids the zeros of `z ↦ Θ_q(z / c)`. -/
+/-- Every point of {lean}`admissibleDomain q c` avoids the zeros of $`z \mapsto \Theta_q(z / c)`. -/
 theorem multTheta_div_ne_zero_of_mem_admissibleDomain {q c z : 𝕜}
     (hz : z ∈ admissibleDomain q c) : multTheta q (z / c) ≠ 0 :=
   ((mem_admissibleDomain_iff q c z).mp hz).2
 
-/-- Multiplication by `q` preserves `admissibleDomain q c` whenever `q ≠ 0` and `c ≠ 0`. -/
+/-- Multiplication by {lean}`q` preserves {lean}`admissibleDomain q c` whenever $`q \ne 0` and
+$`c \ne 0`. -/
 @[simp high]
 theorem mul_mem_admissibleDomain_iff {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c ≠ 0) :
     q * z ∈ admissibleDomain q c ↔ z ∈ admissibleDomain q c := by
@@ -290,13 +302,15 @@ theorem mul_mem_admissibleDomain_iff {q c z : 𝕜} (hq₀ : q ≠ 0) (hc : c �
 theorem ne_zero_of_mem_admissibleDomain {q c z : 𝕜} (hz : z ∈ admissibleDomain q c) : z ≠ 0 :=
   ((mem_admissibleDomain_iff q c z).mp hz).1
 
-/-- Multiplication by `q` preserves `admissibleDomain q c` for units `q` and `c`. -/
+/-- Multiplication by {lean}`q` preserves {name}`admissibleDomain` of $`q` and $`c` for units
+{lean}`q` and {lean}`c`.
+-/
 theorem mul_mem_admissibleDomain {q c : 𝕜ˣ} {z : 𝕜}
     (hz : z ∈ admissibleDomain (q : 𝕜) (c : 𝕜)) : (q : 𝕜) * z ∈ admissibleDomain (q : 𝕜) (c : 𝕜) :=
   (mul_mem_admissibleDomain_iff q.ne_zero c.ne_zero).mpr hz
 
-/-- The domain `admissibleDomain q c` depends only on the class of `c` in
-`𝕜ˣ ⧸ Subgroup.zpowers q`. -/
+/-- The domain {name}`admissibleDomain` of $`q` and $`c` depends only on the class of $`c` in
+{lean}`𝕜ˣ ⧸ Subgroup.zpowers q`. -/
 theorem admissibleDomain_eq_of_quotientGroup_mk_eq {q : 𝕜ˣ} {c₁ c₂ : 𝕜ˣ}
     (hmk : QuotientGroup.mk (s := Subgroup.zpowers q) c₁ = QuotientGroup.mk c₂) :
     admissibleDomain (q : 𝕜) (c₁ : 𝕜) = admissibleDomain (q : 𝕜) (c₂ : 𝕜) := by
@@ -313,8 +327,8 @@ section CompleteSpace
 
 variable [CompleteSpace 𝕜]
 
-/-- For `‖q‖ < 1` and `c ≠ 0` in a complete normed field, `admissibleDomain q c` is
-`𝕜ˣ \ (-c * q^ℤ)`. -/
+/-- For $`\|q\| < 1` and $`c \ne 0` in a complete normed field, {lean}`admissibleDomain q c` is
+$`\mathbb{k}^x \setminus (-c \cdot q^{\mathbb{Z}})`. -/
 theorem mem_admissibleDomain_iff_forall_ne {q c z : 𝕜} (hq : ‖q‖ < 1) (hc : c ≠ 0) :
     z ∈ admissibleDomain q c ↔ z ≠ 0 ∧ ∀ k : ℤ, z ≠ -(c * q ^ k) := by
   rw [mem_admissibleDomain_iff]
@@ -324,8 +338,9 @@ theorem mem_admissibleDomain_iff_forall_ne {q c z : 𝕜} (hq : ‖q‖ < 1) (hc
   exact forall_congr' fun k ↦ not_congr <| by
     rw [div_eq_iff hc, neg_mul, mul_comm (q ^ k) c, eq_comm]
 
-/-- For `‖q‖ < 1` in a complete normed field and units `c, z : 𝕜ˣ`, `(z : 𝕜)` belongs to
-`admissibleDomain q c` if and only if `[z] ≠ [-c]` in `𝕜ˣ ⧸ Subgroup.zpowers q`. -/
+/-- For $`\|q\| < 1` in a complete normed field and units $`c, z : \mathbb{k}^x`,
+$`(z : \mathbb{k})` belongs to {name}`admissibleDomain` of $`q` and $`c` if and only if
+$`[z] \ne [-c]` in {lean}`𝕜ˣ ⧸ Subgroup.zpowers q`. -/
 theorem val_mem_admissibleDomain_iff_mk_ne_mk_neg {q c z : 𝕜ˣ} (hq : ‖(q : 𝕜)‖ < 1) :
     (z : 𝕜) ∈ admissibleDomain (q : 𝕜) (c : 𝕜) ↔
       QuotientGroup.mk (s := Subgroup.zpowers q) z ≠ QuotientGroup.mk (-c) := by
@@ -342,7 +357,7 @@ end NormedField
 
 section Complex
 
-/-- For `‖q‖ < 1` and `c ≠ 0` over `ℂ`, `admissibleDomain q c` is open. -/
+/-- For $`\|q\| < 1` and $`c \ne 0` over $`\mathbb{C}`, {lean}`admissibleDomain q c` is open. -/
 theorem isOpen_admissibleDomain {q c : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) :
     IsOpen (admissibleDomain q c) := by
   refine isOpen_iff_mem_nhds.mpr fun z hz ↦ ?_
@@ -351,8 +366,8 @@ theorem isOpen_admissibleDomain {q c : ℂ} (hq : ‖q‖ < 1) (hc : c ≠ 0) :
   filter_upwards [isOpen_compl_singleton.mem_nhds hz.1, hne] with w hw1 hw2
   exact ⟨hw1, hw2⟩
 
-/-- For `‖q‖ < 1` and `c ≠ 0` over `ℂ`, `admissibleDomain q c` belongs to the punctured
-neighborhood filter `𝓝[≠] z₀` of every nonzero point `z₀`. -/
+/-- For $`\|q\| < 1` and $`c \ne 0` over $`\mathbb{C}`, {lean}`admissibleDomain q c` belongs to the
+punctured neighborhood filter $`\mathcal{N}[\ne] z_0` of every nonzero point {lean}`z₀`. -/
 theorem admissibleDomain_mem_nhdsNE {q : ℂ} (hq : ‖q‖ < 1) {c : ℂ} (hc : c ≠ 0)
     {z₀ : ℂ} (hz₀ : z₀ ≠ 0) :
     admissibleDomain q c ∈ 𝓝[≠] z₀ := by

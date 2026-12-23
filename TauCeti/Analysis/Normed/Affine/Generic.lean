@@ -14,23 +14,25 @@ public import Mathlib.GroupTheory.CosetCover
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Generic points for affine arrangements
 
-Adapted from `Mei/Geometry/Affine/Generic.lean` at commit `7f1e4c7`. The non-openness example is
-adapted from `Mei/Geometry/Affine/Generic/Examples.lean` at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`; original copyright and author credit are retained.
+Adapted from Mei/Geometry/Affine/Generic.lean at commit 7f1e4c7. The non-openness example is
+adapted from Mei/Geometry/Affine/Generic/Examples.lean at commit
+3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca; original copyright and author credit are retained.
 
 The common complement of countably many proper affine subspaces of a
 real normed affine space with finite-dimensional direction is dense and is a Gδ set. For a finite
 family the complement is open, whereas the common generic locus of infinitely many point
 arrangements need not be open. These statements allow arbitrarily small
 perturbations avoiding all the prescribed affine exceptions. Countably many affine
-subspaces not containing `A` can also be avoided in any nonempty relatively open subset
-of `A`, using `AffineIsometryEquiv.constVSub` to pass to its direction space.
-Relatively, finitely many affine subspaces covering all points of an affine subspace `A`
+subspaces not containing $`A` can also be avoided in any nonempty relatively open subset
+of $`A`, using {name}`AffineIsometryEquiv.constVSub` to pass to its direction space.
+Relatively, finitely many affine subspaces covering all points of an affine subspace $`A`
 near one of its points
-include one whose direction contains that of `A`.
+include one whose direction contains that of $`A`.
 
 For affine obstacles of codimension at least two, a freely chosen vertex can
 avoid all the affine spans with a countable family of fixed endpoints. This
@@ -69,9 +71,9 @@ theorem dense_compl_of_ne_top (S : AffineSubspace ℝ P) (hS : S ≠ ⊤) :
     Dense (S : Set P)ᶜ :=
   interior_eq_empty_iff_dense_compl.mp (S.interior_eq_empty_of_ne_top hS)
 
-/-- If finitely many affine subspaces cover all points of `A` near a point of `A`, then
-the direction of one of them contains the direction of `A`. In particular, finitely many
-affine subspaces of smaller dimension never cover a relative neighbourhood in `A`. -/
+/-- If finitely many affine subspaces cover all points of {lean}`A` near a point of {lean}`A`, then
+the direction of one of them contains the direction of {lean}`A`. In particular, finitely many
+affine subspaces of smaller dimension never cover a relative neighbourhood in {lean}`A`. -/
 theorem exists_direction_le_of_forall_mem {ι : Type*} [Finite ι]
     (A : AffineSubspace ℝ P) (E : ι → AffineSubspace ℝ P) {x : P} (hx : x ∈ A)
     {U : Set P} (hU : U ∈ nhds x) (hcover : ∀ y ∈ A, y ∈ U → ∃ j, y ∈ E j) :
@@ -299,9 +301,9 @@ end Topology
 
 section Example
 
-/-- The common generic locus of the arrangements `point (1 / (j + 1))` of the real line is not
-open: the exceptional points `1 / (j + 1)` accumulate at `0`, which is a common generic point.
-This contrasts with the finite case `isOpen_isGeneric`. -/
+/-- The common generic locus of the arrangements $`\operatorname{point}(1 / (j + 1))` of the real
+line is not open: the exceptional points $`1 / (j + 1)` accumulate at $`0`, which is a common
+generic point. This contrasts with the finite case {name}`isOpen_isGeneric`. -/
 theorem not_isOpen_setOf_forall_isGeneric_point :
     ¬ IsOpen {x : ℝ | ∀ j : ℕ,
       (point (1 / ((j : ℝ) + 1)) : ExceptionalArrangement ℝ ℝ).IsGeneric x} := by

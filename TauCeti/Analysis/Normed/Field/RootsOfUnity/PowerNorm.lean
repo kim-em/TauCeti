@@ -9,45 +9,56 @@ public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
 public import TauCeti.RingTheory.Valuation.NormNormalization
 import TauCeti.RingTheory.RootsOfUnity.Ultrametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Distance from `1` of powers of prime-power roots of unity
+# Distance from $`1` of powers of prime-power roots of unity
 
-In an ultrametric normed field `K`, a primitive `p ^ (h + 1)`-th root of unity `ζ` (with `p` prime)
-satisfies `‖ζ - 1‖ ^ φ(p ^ (h + 1)) = ‖p‖` (`IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`).
-For any nonzero `j` with `j.factorization p ≤ h`, the power `ζ ^ j` is a primitive
-`p ^ (h - j.factorization p + 1)`-th root of unity, which gives the exact power identity
-`‖ζ ^ j - 1‖ = ‖ζ - 1‖ ^ (p ^ j.factorization p)` (`IsPrimitiveRoot.norm'_pow_sub_one_eq_pow`,
-in `TauCeti.RingTheory.RootsOfUnity.Ultrametric`).
+In an ultrametric normed field $`K`, a primitive $`p^{h + 1}`-th root of unity $`\zeta` (with $`p`
+prime) satisfies $`\|\zeta - 1\|^{\varphi}(p^{h + 1}) = \|p\|`
+({name}`IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`). For any nonzero $`j` with
+{forward_lean}`Nat.factorization j p ≤ h`, the power $`\zeta^j` is a primitive
+{forward_lean}`p ^ (h - Nat.factorization j p + 1)`-th root of unity, which gives the exact power
+identity $`\|\zeta^j - 1\| = \|\zeta - 1\|^{p^{\operatorname{factorization}(j, p)}}`
+({name}`IsPrimitiveRoot.norm'_pow_sub_one_eq_pow`, in
+{module}`TauCeti.RingTheory.RootsOfUnity.Ultrametric`).
 
-Consequently, if `ζ ^ p ^ h = 1` and `‖p‖ < c ≤ ‖ζ - 1‖ ^ m`, then `c ≤ ‖ζ ^ j - 1‖` for all
-`1 ≤ j ≤ m` (`TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one`, in the same module). This file
-gives the equivalent additive-valuation formulation for `AddValuation.ofNorm`.
+Consequently, if $`\zeta^{p^h} = 1` and $`\|p\| < c \le \|\zeta - 1\|^m`, then
+$`c \le \|\zeta^j - 1\|` for all $`1 \le j \le m`
+({name}`TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one`, in the same module). This file gives
+the equivalent additive-valuation formulation for {name}`AddValuation.ofNorm`.
 
 ## Main results
 
-* `AddValuation.ofNorm_pow_sub_one_le`:
-  `AddValuation.ofNorm b hb (ζ ^ j - 1) ≤ ρ` whenever `1 < b`, `p` is prime, `ζ ^ p ^ h = 1`,
-  `1 ≤ j ≤ m`, `ρ < AddValuation.ofNorm b hb (p : K)`, and
-  `AddValuation.ofNorm b hb (ζ - 1) ≤ ρ / m`.
+* {forward}`AddValuation.ofNorm_pow_sub_one_le`: writing $`v_b` for {name}`AddValuation.ofNorm`
+  with base $`b`, $`v_b(\zeta^j - 1) \le \rho` whenever $`1 < b`, $`p` is prime,
+  $`\zeta^{p^h} = 1`, $`1 \le j \le m`, $`\rho < v_b(p)`, and $`v_b(\zeta - 1) \le \rho / m`.
 
 ## Provenance
 
-Adapted from `New.Selmer.ellVal_pow_sub_one_of_isPrimitiveRoot` and
-`New.Selmer.ellVal_pow_sub_one_le` in `grh/src/Lib/General/NumberTheory/GaussValuation.lean` of
-https://github.com/lsernau/grh-lean (commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `intQpBar ℓ` to arbitrary ultrametric
-normed fields `K` and formulated both directly in terms of norms and via `AddValuation.ofNorm`.
+Adapted from the source's lemma on powers of a primitive root of unity minus one and
+the source's general upper bound lemma for such powers in
+[grh/src/Lib/General/NumberTheory/GaussValuation.lean][GaussValuation] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from $`\operatorname{intQpBar}(\mathcal{l})` to arbitrary ultrametric normed
+fields $`K` and formulated both directly in terms of norms and via {name}`AddValuation.ofNorm`.
+
+[GaussValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/GaussValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- Additive-valuation form of `TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one`: in an
-ultrametric normed field, if `1 < b`, `p` is prime, `ζ ^ p ^ h = 1`, `1 ≤ j ≤ m`,
-`ρ < AddValuation.ofNorm b hb (p : K)`, and `AddValuation.ofNorm b hb (ζ - 1) ≤ ρ / m`, then
-`AddValuation.ofNorm b hb (ζ ^ j - 1) ≤ ρ`. -/
+/-- Additive-valuation form of {name}`TauCeti.le_norm_pow_sub_one_of_pow_prime_pow_eq_one`: in an
+ultrametric normed field, if $`1 < b`, {lean}`p` is prime, $`\zeta^{p^h} = 1`, $`1 \le j \le m`,
+{lean}`ρ < AddValuation.ofNorm b hb (p : K)`, and
+{lean}`AddValuation.ofNorm b hb (ζ - 1) ≤ ((ρ / m : ℝ) : WithTop ℝ)`, then
+{lean}`AddValuation.ofNorm b hb (ζ ^ j - 1) ≤ ρ`. -/
 theorem AddValuation.ofNorm_pow_sub_one_le {b : ℝ} (hb : 1 < b) {p h m j : ℕ} (hp : p.Prime)
     {ζ : K} (hζ : ζ ^ p ^ h = 1) (hj : 1 ≤ j) (hjm : j ≤ m) {ρ : ℝ}
     (hρ : (ρ : WithTop ℝ) < AddValuation.ofNorm b hb (p : K))

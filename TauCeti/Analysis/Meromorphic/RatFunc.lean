@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Meromorphic.Rescale
 public import TauCeti.RingTheory.LaurentSeries.RatFunc
 
+set_option doc.verso true
+
 /-!
 # Rational functions in the local coordinate
 
-Evaluating a rational function at the local coordinate `z - a` defines a meromorphic
+Evaluating a rational function at the local coordinate $`z - a` defines a meromorphic
 germ, including when its denominator vanishes at the centre. Its Laurent expansion in
 that coordinate is the usual formal expansion of the rational function at zero.
 At the origin this factors the equivariant embedding of rational functions into Laurent
@@ -34,7 +36,7 @@ theorem transcendental_coordinate (a : 𝕜) : Transcendental 𝕜 (coordinate a
   exact RatFunc.transcendental_apply_X (IsScalarTower.toAlgHom 𝕜 (RatFunc 𝕜) 𝕜⸨X⸩)
     (algebraMap (RatFunc 𝕜) 𝕜⸨X⸩).injective h
 
-/-- Evaluation of rational functions in the local coordinate `z - a` as meromorphic germs. -/
+/-- Evaluation of rational functions in the local coordinate $`z - a` as meromorphic germs. -/
 def ofRatFunc (a : 𝕜) : RatFunc 𝕜 →ₐ[𝕜] meromorphicGerms 𝕜 a :=
   𝕜⟮coordinate a⟯.val.comp
     (RatFunc.algEquivOfTranscendental _ (transcendental_coordinate a)).toAlgHom

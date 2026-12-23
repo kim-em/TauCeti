@@ -15,58 +15,66 @@ import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The damped Newton method
 
-Newton's method for a system `f x = 0` converges only from starting points close to a zero. The
+Newton's method for a system $`f(x) = 0` converges only from starting points close to a zero. The
 damped Newton method of Stoer and Bulirsch globalizes it: it keeps the Newton direction
-`d = Df(x)⁻¹ f(x)` but shortens the step to `x - 2⁻ⁱ d`, choosing the step length by a
-sufficient-decrease test on the merit function `h(x) = ‖f x‖²`.
+$`d = Df(x)^{-1} f(x)` but shortens the step to $`x - 2^{-i} d`, choosing the step length by a
+sufficient-decrease test on the merit function $`h(x) = \|f(x)\|^2`.
 
-Let `γ(x) = 1 / (‖Df(x)‖ ‖Df(x)⁻¹‖)` be the reciprocal condition number of the derivative. The step
-length `2⁻ʲ` is acceptable at `x` when
-`h(x - 2⁻ʲ d) ≤ h(x) - 2⁻ʲ (γ(x) / 4) ‖d‖ ‖Dh(x)‖`. A damped Newton step takes the least acceptable
-`j` and moves to the point `x - 2⁻ⁱ d`, `i ≤ j`, of least merit among `x - 2⁻ˡ d`, `l ≤ j`.
+Let $`\gamma(x) = 1 / (\|Df(x)\| \|Df(x)^{-1}\|)` be the reciprocal condition number of the
+derivative. The step length $`2^{-j}` is acceptable at $`x` when
+$`h(x - 2^{-j} d) \le h(x) - 2^{-j} (\gamma(x) / 4) \|d\| \|Dh(x)\|`. A damped Newton step takes the
+least acceptable $`j` and moves to the point $`x - 2^{-i} d`, $`i \le j`, of least merit among
+$`x - 2^{-l} d`, $`l \le j`.
 
-The Newton direction is a descent direction of `h`: `Dh(x)(-d) = -2 h(x)`, so at a point where
-`Df(x)` is invertible, `x` is stationary for `h` exactly when it is a zero of `f`. Since moreover
-`γ(x) ‖d‖ ‖Dh(x)‖ ≤ 2 h(x)`, some step length is always acceptable, and damped Newton sequences
-exist from every starting point. Along them `h` is nonincreasing. Suppose the derivative is
-continuous and invertible at a cluster point `z`. If `f z ≠ 0`, a fixed step length is acceptable
-throughout a neighborhood of `z` and guarantees a uniform positive decrease there. Repeated visits
-would contradict `h ≥ 0`, so `f z = 0`. If the level set `K = {x | h x ≤ h x₀}` is compact,
-`f` is `C¹` on an open neighborhood of `K` and `Df` is invertible throughout `K`, every damped
-Newton sequence starting at `x₀` has a cluster point and every cluster point is a zero of `f`.
+The Newton direction is a descent direction of $`h`: $`Dh(x)(-d) = -2 h(x)`, so at a point where
+$`Df(x)` is invertible, $`x` is stationary for $`h` exactly when it is a zero of $`f`. Since
+moreover $`\gamma(x) \|d\| \|Dh(x)\| \le 2 h(x)`, some step length is always acceptable, and damped
+Newton sequences exist from every starting point. Along them $`h` is nonincreasing. Suppose the
+derivative is continuous and invertible at a cluster point $`z`. If $`f z \ne 0`, a fixed step
+length is acceptable throughout a neighborhood of $`z` and guarantees a uniform positive decrease
+there. Repeated visits would contradict $`h \ge 0`, so $`f(z) = 0`. If the level set
+$`K = \{x \mid h(x) \le h(x_0)\}` is compact, $`f` is $`C^1` on an open neighborhood of $`K` and
+$`Df` is invertible throughout $`K`, every damped Newton sequence starting at $`x_0` has a cluster
+point and every cluster point is a zero of $`f`.
 
-The function `f : E → F` maps a real normed space to a real inner product space; `E` needs to be
+The function $`f : E \to F` maps a real normed space to a real inner product space; $`E` needs to be
 complete for the uniform neighborhood estimates and the convergence theorems. Inverses are
-`ContinuousLinearMap.inverse`, which is `0` at a noninvertible map, so `newtonDir f x = 0` there
-and every step length is acceptable.
+{name}`ContinuousLinearMap.inverse`, which is $`0` at a noninvertible map, so
+$`\operatorname{newtonDir}(f, x) = 0` there and every step length is acceptable.
 
 ## Main definitions
 
-The Newton direction `TauCeti.newtonDir` is defined with the Newton map, and the reciprocal
-condition number `TauCeti.invCond` with operator norms.
+The Newton direction {name}`TauCeti.newtonDir` is defined with the Newton map, and the reciprocal
+condition number {name}`TauCeti.invCond` with operator norms.
 
-* `TauCeti.sqResidual`: the merit function `‖f x‖²`.
-* `TauCeti.dampedDecrease`: the decrease `(γ(x) / 4) ‖d‖ ‖Dh(x)‖` asked for per unit step length.
-* `TauCeti.IsDampedAcceptable`: the acceptance test for the step length `2⁻ʲ`.
-* `TauCeti.IsDampedNewtonStep`, `TauCeti.IsDampedNewtonSeq`: damped Newton steps and sequences.
+* {forward}`TauCeti.sqResidual`: the merit function $`\|f(x)\|^2`.
+* {forward}`TauCeti.dampedDecrease`: the decrease $`(\gamma(x) / 4) \|d\| \|Dh(x)\|` asked for per
+  unit step length.
+* {forward}`TauCeti.IsDampedAcceptable`: the acceptance test for the step length $`2^{-j}`.
+* {forward}`TauCeti.IsDampedNewtonStep`, {forward}`TauCeti.IsDampedNewtonSeq`: damped Newton steps
+  and sequences.
 
 ## Main results
 
-* `TauCeti.fderiv_sqResidual_neg_newtonDir`: the descent identity `Dh(x)(-d) = -2 h(x)`.
-* `TauCeti.fderiv_sqResidual_eq_zero_iff`: where `Df(x)` is invertible, stationary points of `h`
-  are exactly the zeros of `f`.
-* `TauCeti.exists_isDampedNewtonSeq`: damped Newton sequences exist from every starting point.
-* `TauCeti.IsDampedNewtonSeq.eq_zero_of_mapClusterPt`: a cluster point at which the derivative of
-  `f` is continuous and invertible is a zero of `f`.
-* `TauCeti.dampedNewton_global`: global convergence on a compact level set.
+* {forward}`TauCeti.fderiv_sqResidual_neg_newtonDir`: the descent identity $`Dh(x)(-d) = -2 h(x)`.
+* {forward}`TauCeti.fderiv_sqResidual_eq_zero_iff`: where $`Df(x)` is invertible, stationary points
+  of $`h` are exactly the zeros of $`f`.
+* {forward}`TauCeti.exists_isDampedNewtonSeq`: damped Newton sequences exist from every starting
+  point.
+* {forward}`TauCeti.IsDampedNewtonSeq.eq_zero_of_mapClusterPt`: a cluster point at which the
+  derivative of $`f` is continuous and invertible is a zero of $`f`.
+* {forward}`TauCeti.dampedNewton_global`: global convergence on a compact level set.
 
 ## References
 
-* J. Stoer, R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002, §5.4.2,
+* J. Stoer, R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002, §5.4.2,
   (5.4.2.2)–(5.4.2.4) and Theorem (5.4.2.5), pp. 309–310.
 -/
 
@@ -81,7 +89,7 @@ section SqResidual
 
 variable {E F : Type*} [NormedAddCommGroup F]
 
-/-- The merit function `h(x) = ‖f x‖²` of the damped Newton method. -/
+/-- The merit function $`h(x) = \|f(x)\|^2` of the damped Newton method. -/
 noncomputable def sqResidual (f : E → F) (x : E) : ℝ :=
   ‖f x‖ ^ 2
 
@@ -109,21 +117,21 @@ theorem differentiableAt_sqResidual {f : E → F} {x : E} (hf : DifferentiableAt
     DifferentiableAt ℝ (sqResidual f) x :=
   hf.hasFDerivAt.norm_sq.differentiableAt
 
-/-- The derivative of the merit function: `Dh(x) v = 2 ⟪f x, Df(x) v⟫`. -/
+/-- The derivative of the merit function: $`Dh(x) v = 2 \langle f(x), Df(x) v \rangle`. -/
 theorem fderiv_sqResidual {f : E → F} {x : E} (hf : DifferentiableAt ℝ f x) :
     fderiv ℝ (sqResidual f) x = 2 • (innerSL ℝ (f x)).comp (fderiv ℝ f x) :=
   hf.hasFDerivAt.norm_sq.fderiv
 
-/-- **Descent of the Newton direction** (Stoer–Bulirsch, (5.4.2.2)): where `Df(x)` is invertible,
-`Dh(x)(-d) = -2 h(x)` for the Newton direction `d`. -/
+/-- *Descent of the Newton direction* (Stoer–Bulirsch, (5.4.2.2)): where $`Df(x)` is invertible,
+$`Dh(x)(-d) = -2 h(x)` for the Newton direction $`d`. -/
 theorem fderiv_sqResidual_neg_newtonDir {f : E → F} {x : E}
     (hinv : (fderiv ℝ f x).IsInvertible) :
     fderiv ℝ (sqResidual f) x (-newtonDir f x) = -2 * sqResidual f x := by
   rw [fderiv_sqResidual (differentiableAt_of_isInvertible_fderiv hinv)]
   simp [fderiv_apply_newtonDir hinv, sqResidual_def]
 
-/-- **Stationary points of the merit function** (Stoer–Bulirsch, (5.4.2.3)): where `Df(x)` is
-invertible, `Dh(x) = 0` exactly when `f x = 0`. -/
+/-- *Stationary points of the merit function* (Stoer–Bulirsch, (5.4.2.3)): where $`Df(x)` is
+invertible, $`Dh(x) = 0` exactly when {lean}`f x = 0`. -/
 theorem fderiv_sqResidual_eq_zero_iff {f : E → F} {x : E} (hinv : (fderiv ℝ f x).IsInvertible) :
     fderiv ℝ (sqResidual f) x = 0 ↔ f x = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -133,7 +141,7 @@ theorem fderiv_sqResidual_eq_zero_iff {f : E → F} {x : E} (hinv : (fderiv ℝ 
     simp
 
 /-- The decrease asked for by the damped Newton test satisfies
-`γ(x) ‖d‖ ‖Dh(x)‖ ≤ 2 h(x)` (Stoer–Bulirsch, proof of Theorem (5.4.2.5)). -/
+$`\gamma(x) \|d\| \|Dh(x)\| \le 2 h(x)` (Stoer–Bulirsch, proof of Theorem (5.4.2.5)). -/
 theorem invCond_mul_norm_newtonDir_mul_norm_fderiv_sqResidual_le (f : E → F) (x : E) :
     invCond (fderiv ℝ f x) * ‖newtonDir f x‖ * ‖fderiv ℝ (sqResidual f) x‖ ≤
       2 * sqResidual f x := by
@@ -163,8 +171,9 @@ theorem invCond_mul_norm_newtonDir_mul_norm_fderiv_sqResidual_le (f : E → F) (
         exact mul_nonneg zero_le_two (sqResidual_nonneg f x)
     _ = 2 * sqResidual f x := one_mul _
 
-/-- The decrease `(γ / 4) ‖d‖ ‖Dh(x)‖` per unit step length asked for by the damped Newton test,
-where `d` is the Newton direction, `h` the merit function and `γ = invCond (Df(x))`. -/
+/-- The decrease $`(\gamma / 4) \|d\| \|Dh(x)\|` per unit step length asked for by the damped Newton
+test, where $`d` is the Newton direction, $`h` the merit function and $`\gamma` the value of
+{forward}`TauCeti.invCond` at $`Df(x)`. -/
 noncomputable def dampedDecrease (f : E → F) (x : E) : ℝ :=
   invCond (fderiv ℝ f x) / 4 * ‖newtonDir f x‖ * ‖fderiv ℝ (sqResidual f) x‖
 
@@ -178,15 +187,16 @@ theorem dampedDecrease_nonneg (f : E → F) (x : E) : 0 ≤ dampedDecrease f x :
   rw [dampedDecrease_def]
   positivity
 
-/-- The decrease asked for by the damped Newton test is at most the merit `h(x)`. -/
+/-- The decrease asked for by the damped Newton test is at most the merit $`h(x)`. -/
 theorem dampedDecrease_le_sqResidual (f : E → F) (x : E) : dampedDecrease f x ≤ sqResidual f x := by
   rw [dampedDecrease_def]
   linarith [invCond_mul_norm_newtonDir_mul_norm_fderiv_sqResidual_le f x, sqResidual_nonneg f x]
 
-/-- The damped Newton test (Stoer–Bulirsch, (5.4.2.4)): the step length `2⁻ʲ` is acceptable at
-`x` when `h(x - 2⁻ʲ d) ≤ h(x) - 2⁻ʲ (γ / 4) ‖d‖ ‖Dh(x)‖`, where `d` is the Newton direction, `h`
-the merit function and `γ = invCond (Df(x))`. The required decrease per unit step length is
-`dampedDecrease f x`, so the test subtracts `2⁻ʲ * dampedDecrease f x`. -/
+/-- The damped Newton test (Stoer–Bulirsch, (5.4.2.4)): the step length $`2^{-j}` is acceptable at
+{lean}`x` when $`h(x - 2^{-j} d) \le h(x) - 2^{-j} (\gamma / 4) \|d\| \|Dh(x)\|`, where $`d` is the
+Newton direction, $`h` the merit function and $`\gamma = \operatorname{invCond}(Df(x))`. The
+required decrease per unit step length is {lean}`dampedDecrease f x`, so the test subtracts
+$`2^{-j} \cdot \operatorname{dampedDecrease}(f, x)`. -/
 def IsDampedAcceptable (f : E → F) (x : E) (j : ℕ) : Prop :=
   sqResidual f (x - (1 / 2 : ℝ) ^ j • newtonDir f x) ≤
     sqResidual f x - (1 / 2 : ℝ) ^ j * dampedDecrease f x
@@ -196,8 +206,9 @@ theorem isDampedAcceptable_iff {f : E → F} {x : E} {j : ℕ} :
       sqResidual f x - (1 / 2 : ℝ) ^ j * dampedDecrease f x :=
   Iff.rfl
 
-/-- A damped Newton step from `x` to `y` (Stoer–Bulirsch, (5.4.2.4)): `j` is the least acceptable
-exponent and `y = x - 2⁻ⁱ d` for some `i ≤ j` minimizing `h(x - 2⁻ˡ d)` over `l ≤ j`. -/
+/-- A damped Newton step from {lean}`x` to {lean}`y` (Stoer–Bulirsch, (5.4.2.4)): $`j` is the least
+acceptable exponent and $`y = x - 2^{-i} d` for some $`i \le j` minimizing $`h(x - 2^{-l} d)` over
+$`l \le j`. -/
 def IsDampedNewtonStep (f : E → F) (x y : E) : Prop :=
   ∃ j, IsLeast {j | IsDampedAcceptable f x j} j ∧ ∃ i ≤ j,
     y = x - (1 / 2 : ℝ) ^ i • newtonDir f x ∧
@@ -218,8 +229,9 @@ theorem isDampedNewtonSeq_iff {f : E → F} {x : ℕ → E} :
     IsDampedNewtonSeq f x ↔ ∀ k, IsDampedNewtonStep f (x k) (x (k + 1)) :=
   Iff.rfl
 
-/-- If `Df(x)` is invertible and `c < 2 h(x)`, then `h(x - t d) < h(x) - t c` for all sufficiently
-small positive `t`, where `d` is the Newton direction. For `c ≥ 0`, `h` strictly decreases. -/
+/-- If $`Df(x)` is invertible and $`c < 2 h(x)`, then $`h(x - t d) < h(x) - t c` for all
+sufficiently small positive $`t`, where $`d` is the Newton direction. For $`c \ge 0`, $`h` strictly
+decreases. -/
 theorem eventually_sqResidual_sub_smul_newtonDir_lt {f : E → F} {x : E}
     (hinv : (fderiv ℝ f x).IsInvertible) {c : ℝ} (hc : c < 2 * sqResidual f x) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), sqResidual f (x - t • newtonDir f x) < sqResidual f x - t * c := by
@@ -233,8 +245,8 @@ theorem eventually_sqResidual_sub_smul_newtonDir_lt {f : E → F} {x : E}
   apply lt_sub_iff_add_lt.mpr
   simpa [sub_eq_add_neg, smul_neg] using ht
 
-/-- Every sufficiently short step length `2⁻ʲ` is acceptable; no hypothesis on `f` is needed, since
-the Newton direction is `0` wherever `Df(x)` is not invertible. -/
+/-- Every sufficiently short step length $`2^{-j}` is acceptable; no hypothesis on {lean}`f` is
+needed, since the Newton direction is $`0` wherever $`Df(x)` is not invertible. -/
 theorem eventually_isDampedAcceptable (f : E → F) (x : E) :
     ∀ᶠ j in atTop, IsDampedAcceptable f x j := by
   by_cases hd : newtonDir f x = 0
@@ -290,8 +302,8 @@ theorem IsDampedNewtonSeq.antitone_sqResidual {f : E → F} {x : ℕ → E}
     (hx : IsDampedNewtonSeq f x) : Antitone fun k ↦ sqResidual f (x k) :=
   antitone_nat_of_succ_le fun k ↦ (hx k).sqResidual_le
 
-/-- The merit function `h` is at most `(1 - 2t) h(x) + C t ‖d‖` at `x - t d` when the derivative of
-`h` stays within `C` of `Dh(x)` on a convex set containing both points. -/
+/-- The merit function $`h` is at most $`(1 - 2t) h(x) + C t \|d\|` at $`x - t d` when the
+derivative of $`h` stays within {lean}`C` of $`Dh(x)` on a convex set containing both points. -/
 private theorem sqResidual_sub_smul_newtonDir_le {f : E → F} {s : Set E} {x : E} {t C : ℝ}
     (hs : Convex ℝ s) (hd : ∀ y ∈ s, DifferentiableAt ℝ f y)
     (hC : ∀ y ∈ s, ‖fderiv ℝ (sqResidual f) y - fderiv ℝ (sqResidual f) x‖ ≤ C)
@@ -309,7 +321,7 @@ private theorem sqResidual_sub_smul_newtonDir_le {f : E → F} {s : Set E} {x : 
     simpa [hdir, hD, norm_smul, abs_of_nonneg ht, Real.norm_eq_abs] using hmv
   nlinarith [(abs_le.1 h).2]
 
-/-- The derivative of the merit function is continuous at a point near which `f` is
+/-- The derivative of the merit function is continuous at a point near which {lean}`f` is
 differentiable and at which its derivative is continuous. -/
 private theorem continuousAt_fderiv_sqResidual {f : E → F} {z : E}
     (hd : ∀ᶠ y in 𝓝 z, DifferentiableAt ℝ f y) (hc : ContinuousAt (fderiv ℝ f) z) :
@@ -319,8 +331,8 @@ private theorem continuousAt_fderiv_sqResidual {f : E → F} {z : E}
     (((innerSL ℝ).continuous.continuousAt.comp hfc).clm_comp hc).const_smul 2
   exact h.congr (hd.mono fun y hy ↦ (fderiv_sqResidual hy).symm)
 
-/-- Near a point `z` that is not a zero of `f`, where the derivative is continuous and invertible,
-the required decrease per unit step length is bounded below by a positive constant. -/
+/-- Near a point {lean}`z` that is not a zero of {lean}`f`, where the derivative is continuous and
+invertible, the required decrease per unit step length is bounded below by a positive constant. -/
 theorem exists_eventually_lt_dampedDecrease [CompleteSpace E] {f : E → F} {z : E}
     (hc : ContinuousAt (fderiv ℝ f) z) (hinv : (fderiv ℝ f z).IsInvertible) (hfz : f z ≠ 0) :
     ∃ c > 0, ∀ᶠ y in 𝓝 z, c < dampedDecrease f y := by
@@ -340,8 +352,8 @@ theorem exists_eventually_lt_dampedDecrease [CompleteSpace E] {f : E → F} {z :
     positivity
   exact ⟨_, half_pos hgz, hg.eventually (lt_mem_nhds (half_lt_self hgz))⟩
 
-/-- Near a point `z` that is not a zero of `f`, where the derivative is continuous and invertible,
-a single step length is acceptable at every point. -/
+/-- Near a point {lean}`z` that is not a zero of {lean}`f`, where the derivative is continuous and
+invertible, a single step length is acceptable at every point. -/
 theorem exists_eventually_isDampedAcceptable [CompleteSpace E] {f : E → F} {z : E}
     (hc : ContinuousAt (fderiv ℝ f) z) (hinv : (fderiv ℝ f z).IsInvertible) (hfz : f z ≠ 0) :
     ∃ j : ℕ, ∀ᶠ y in 𝓝 z, IsDampedAcceptable f y j := by
@@ -391,9 +403,9 @@ theorem exists_eventually_isDampedAcceptable [CompleteSpace E] {f : E → F} {z 
   linarith [mul_le_mul_of_nonneg_left (dampedDecrease_le_sqResidual f y) ht,
     mul_le_mul_of_nonneg_left hhy.le ht]
 
-/-- **Cluster points of damped Newton sequences are zeros** (Stoer–Bulirsch, Theorem (5.4.2.5)):
-if the derivative of `f` is continuous and invertible at a cluster point `z` of a damped Newton
-sequence, then `f z = 0`. -/
+/-- *Cluster points of damped Newton sequences are zeros* (Stoer–Bulirsch, Theorem (5.4.2.5)): if
+the derivative of {lean}`f` is continuous and invertible at a cluster point {lean}`z` of a damped
+Newton sequence, then {lean}`f z = 0`. -/
 theorem IsDampedNewtonSeq.eq_zero_of_mapClusterPt [CompleteSpace E] {f : E → F} {x : ℕ → E}
     {z : E} (hx : IsDampedNewtonSeq f x) (hz : MapClusterPt z atTop x)
     (hc : ContinuousAt (fderiv ℝ f) z) (hinv : (fderiv ℝ f z).IsInvertible) : f z = 0 := by
@@ -412,10 +424,11 @@ theorem IsDampedNewtonSeq.eq_zero_of_mapClusterPt [CompleteSpace E] {f : E → F
   have := mul_lt_mul_of_pos_left hk.2 (by positivity : (0 : ℝ) < (1 / 2) ^ j)
   linarith
 
-/-- **Global convergence of the damped Newton method** (Stoer–Bulirsch, Theorem (5.4.2.5)). If the
-level set `K = {x | h x ≤ h x₀}` is compact, `f` is `C¹` on an open set containing `K` and `Df` is
-invertible on `K`, then a damped Newton sequence from `x₀` exists, and every such sequence stays
-in `K`, has a cluster point in `K`, and all its cluster points are zeros of `f`. -/
+/-- *Global convergence of the damped Newton method* (Stoer–Bulirsch, Theorem (5.4.2.5)). If the
+level set $`K = \{x \mid h(x) \le h(x_0)\}` is compact, {lean}`f` is $`C^1` on an open set
+containing $`K` and $`Df` is invertible on $`K`, then a damped Newton sequence from {lean}`x₀`
+exists, and every such sequence stays in $`K`, has a cluster point in $`K`, and all its cluster
+points are zeros of {lean}`f`. -/
 theorem dampedNewton_global [CompleteSpace E] {f : E → F} {x₀ : E} {U : Set E}
     (hK : IsCompact {x | sqResidual f x ≤ sqResidual f x₀}) (hU : IsOpen U)
     (hKU : {x | sqResidual f x ≤ sqResidual f x₀} ⊆ U) (hf : ContDiffOn ℝ 1 f U)

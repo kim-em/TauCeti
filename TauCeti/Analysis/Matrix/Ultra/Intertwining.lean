@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Matrix.Ultra.Mul
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 import Mathlib.Analysis.Normed.Ring.Ultra
 
+set_option doc.verso true
+
 /-!
 # Ultrametric bounds for normalized intertwiners
 
@@ -17,19 +19,24 @@ source and target frames are related by an intertwining identity up to a scalar,
 the source frame pays for a normalization of the output. This also applies to tensor products
 of integral branching matrices, with the scalar factors multiplied across the tensor factors.
 
-The branching application follows the finite-place argument of `New.Data.GaugeLe.restrictToY`
-and `New.Data.GaugeLe.restrictToY_of_diag` in [grh-lean, `ChainValuation.lean`][short-proof].
+The branching application follows the finite-place argument of
+[New.Data.GaugeLe.restrictToY][ChainValuation-349] and
+[New.Data.GaugeLe.restrictToY_of_diag][ChainValuation-296] in
+[grh-lean, ChainValuation.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainValuation.lean
+[ChainValuation-349]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainValuation.lean#L349
+[ChainValuation-296]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainValuation.lean#L296
 -/
 
 public section
 
 namespace Matrix
 
-/-- Suppose `B` has entries of norm at most one, and intertwines the coordinate changes `S` and
-`T` up to a scalar `a`. Scaling by `c` with `‖c‖ ≤ ‖a‖` does not increase the sup norm from the
-`S`-coordinates of the input to the `T`-coordinates of the output. -/
+/-- Suppose {lean}`B` has entries of norm at most one, and intertwines the coordinate changes
+{lean}`S` and {lean}`T` up to a scalar {lean}`a`. Scaling by {lean}`c` with $`\|c\| \le \|a\|` does
+not increase the sup norm from the {lean}`S`-coordinates of the input to the {lean}`T`-coordinates
+of the output. -/
 theorem norm_smul_mulVec_mulVec_le_of_mul_eq_smul {K m n : Type*}
     [SeminormedRing K] [NormMulClass K] [IsUltrametricDist K] [Fintype m] [Fintype n]
     (B : Matrix n m K) (S : Matrix m m K) (T : Matrix n n K) (x : m → K) {a c : K}

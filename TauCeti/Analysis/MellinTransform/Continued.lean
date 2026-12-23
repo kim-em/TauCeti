@@ -12,98 +12,118 @@ import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.Normed.Field.PartialFraction
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continued Mellin transforms (DLMF 2.5.17–2.5.28)
 
-Let `f` be locally integrable on `(0, ∞)`. Its Mellin transform `𝓜f(z) = ∫₀^∞ t^{z-1} f(t) dt`
-converges absolutely only on a vertical strip, whose left edge is set by the behaviour of `f` at
-`0+` and whose right edge by its behaviour at `+∞`. An asymptotic expansion of `f` at either end
-continues `𝓜f` across that edge, with simple poles: residue `a_k` at `-α_k` for an expansion at
-`0+`, and residue `-b_k` at `β_k` for an expansion at `+∞`.
+Let $`f` be locally integrable on $`(0, \infty)`. Its Mellin transform
+$`\mathcal{M}f(z) = \int_0^\infty t^{z-1} f(t)\,dt` converges absolutely only on a vertical strip,
+whose left edge is set by the behaviour of $`f` at $`0+` and whose right edge by its behaviour at
+$`+\infty`. An asymptotic expansion of $`f` at either end continues $`\mathcal{M}f` across that
+edge, with simple poles: residue $`a_k` at $`-\alpha_k` for an expansion at $`0+`, and residue
+$`-b_k` at $`\beta_k` for an expansion at $`+\infty`.
 
-If `f(t) ∼ ∑ a_k t^{α_k}` as `t → 0+`, subtracting the first `n` terms on `(0, 1]` and integrating
-them exactly gives (DLMF 2.5.26)
+If $`f(t) \sim \sum a_k t^{\alpha_k}` as $`t \to 0+`, subtracting the first $`n` terms on $`(0, 1]`
+and integrating them exactly gives (DLMF 2.5.26)
 
-`mellinContAtZero f a α n z = ∫₀¹ t^{z-1} (f(t) - ∑_{k<n} a_k t^{α_k}) dt + ∑_{k<n} a_k/(z + α_k)
-  + ∫₁^∞ t^{z-1} f(t) dt`,
+$`\operatorname{mellinContAtZero}(f, a, \alpha, n, z) = \int_0^1 t^{z-1} (f(t) - \sum_{k<n} a_k t^{\alpha_k})\,dt + \sum_{k<n} a_k/(z + \alpha_k) + \int_1^\infty t^{z-1} f(t)\,dt`,
 
-and if `f(t) ∼ ∑ b_k t^{-β_k}` as `t → +∞`, symmetrically (DLMF 2.5.28)
+and if $`f(t) \sim \sum b_k t^{-\beta_k}` as $`t \to +\infty`, symmetrically (DLMF 2.5.28)
 
-`mellinContAtTop f b β n z = ∫₀¹ t^{z-1} f(t) dt + ∫₁^∞ t^{z-1} (f(t) - ∑_{k<n} b_k t^{-β_k}) dt
-  - ∑_{k<n} b_k/(z - β_k)`.
+$`\operatorname{mellinContAtTop}(f, b, \beta, n, z) = \int_0^1 t^{z-1} f(t)\,dt + \int_1^\infty t^{z-1} (f(t) - \sum_{k<n} b_k t^{-\beta_k})\,dt - \sum_{k<n} b_k/(z - \beta_k)`.
 
-The expansions are `Asymptotics.HasAsymptoticExpansion` in the scales `t ↦ t^{α_k}` along `𝓝[>] 0`
-and `t ↦ t^{-β_k}` along `atTop`. For `f = O(t^{-b})` at `+∞`, `mellinContAtZero f a α n` minus
-its principal parts `a_k/(z + α_k)` is holomorphic on the strip `-Re α_n < Re z < b`, and for
-`f = O(t^c)` at `0+`, `mellinContAtTop f b β n` plus `b_k/(z - β_k)` is holomorphic on
-`-c < Re z < Re β_n`. Successive continuations agree where both are defined, and every one of them
-equals `𝓜f(z)` wherever the Mellin integral converges absolutely. The last statement needs no
-restriction on `z`: a nonzero coefficient `a_k` of an expansion with strictly increasing
-`Re α_k` forces `Re (z + α_k) > 0` at every point of absolute convergence.
+The expansions are {name}`Asymptotics.HasAsymptoticExpansion` in the scales
+$`t \mapsto t^{\alpha_k}` along $`\mathcal{N}[>] 0` and $`t \mapsto t^{-\beta_k}` along
+{name (full := Filter.atTop)}`atTop`. For $`f = O(t^{-b})` at $`+\infty`,
+$`\operatorname{mellinContAtZero}(f, a, \alpha, n)` minus its principal parts $`a_k/(z + \alpha_k)`
+is holomorphic on the strip $`-\operatorname{Re} \alpha_n < \operatorname{Re} z < b`, and for
+$`f = O(t^c)` at $`0+`, $`\operatorname{mellinContAtTop}(f, b, \beta, n)` plus $`b_k/(z - \beta_k)`
+is holomorphic on $`-c < \operatorname{Re} z < \operatorname{Re} \beta_n`. Successive continuations
+agree where both are defined, and every one of them equals $`\mathcal{M}f(z)` wherever the Mellin
+integral converges absolutely. The last statement needs no restriction on $`z`: a nonzero
+coefficient $`a_k` of an expansion with strictly increasing $`\operatorname{Re} \alpha_k` forces
+$`\operatorname{Re} (z + \alpha_k) > 0` at every point of absolute convergence.
 
-The two continuations are exchanged by the substitution `t ↦ t⁻¹`
-(`TauCeti.mellinContAtTop_eq_mellinContAtZero`), which is how the results at `+∞` are derived
-from those at `0+`. The split point `1` of the defining formulas may be moved to any `R > 0`, the
-explicit terms `a_k/(z + α_k)` becoming `a_k R^{z+α_k}/(z + α_k)`; with the substitution `u = x t`
-this shows that the continuation of `t ↦ f(x t)`, whose coefficients are `x^{α_k} a_k` (respectively
-`x^{-β_k} b_k`), is `x^{-z}` times that of `f`, as for the Mellin transform itself.
+The two continuations are exchanged by the substitution $`t \mapsto t^{-1}`
+({forward}`TauCeti.mellinContAtTop_eq_mellinContAtZero`), which is how the results at $`+\infty` are
+derived from those at $`0+`. The split point $`1` of the defining formulas may be moved to any
+$`R > 0`, the explicit terms $`a_k/(z + \alpha_k)` becoming $`a_k R^{z+\alpha_k}/(z + \alpha_k)`;
+with the substitution $`u = x t` this shows that the continuation of $`t \mapsto f(x t)`, whose
+coefficients are $`x^{\alpha_k} a_k` (respectively $`x^{-\beta_k} b_k`), is $`x^{-z}` times that of
+$`f`, as for the Mellin transform itself.
 
-These continuations are the analytic input of the Mellin-transform methods for the asymptotics
-of integrals `∫₀^∞ f(t) h(xt) dt` (DLMF §2.5(iii)) and of the distributional methods of DLMF §2.6.
+These continuations are the analytic input of the Mellin-transform methods for the asymptotics of
+integrals $`\int_0^\infty f(t) h(xt)\,dt` (DLMF §2.5(iii)) and of the distributional methods of DLMF
+§2.6.
 
 ## Main definitions
 
-* `TauCeti.mellinContAtZero f a α n`: the continuation through `n` terms of an expansion at `0+`.
-* `TauCeti.mellinContAtTop f b β n`: the continuation through `n` terms of an expansion at `+∞`.
+* {forward_lean (ns := TauCeti)}`mellinContAtZero f a α n`: the continuation through $`n` terms
+  of an expansion at $`0+`.
+* {forward_lean (ns := TauCeti)}`mellinContAtTop f b β n`: the continuation through $`n` terms of
+  an expansion at $`+\infty`.
 
 ## Main results
 
-* `TauCeti.mellinContAtZero_indicator_Ioc`, `TauCeti.mellinContAtTop_indicator_Ioi`: the
-  continuations of the truncations `(Ioc 0 1).indicator f` and `(Ioi 1).indicator f` are those of
-  `f` with the complementary Mellin integral removed (DLMF 2.5.25, 2.5.27).
-* `TauCeti.mellinContAtZero_zero_eq_mellin`, `TauCeti.mellinContAtTop_zero_eq_mellin`: with no
-  terms subtracted, each continuation is the Mellin integral split at `1`.
-* `TauCeti.mellinContAtZero_eq_mellin`, `TauCeti.mellinContAtTop_eq_mellin`: the continuations
-  agree with `mellin f` wherever it converges absolutely.
-* `TauCeti.mellinContAtZero_eq_of_le`, `TauCeti.mellinContAtTop_eq_of_le`: independence of the
-  number of terms where the domains overlap. `TauCeti.mellinContAtTop_eq_of_le_of_isBigO`: the
-  same at `+∞` from remainder bounds at the intermediate orders only.
-* `TauCeti.differentiableOn_mellinContAtZero_sub_sum`,
-  `TauCeti.differentiableOn_mellinContAtTop_add_sum`: holomorphy on the whole strip after removing
-  the principal parts `a_k/(z + α_k)` (DLMF 2.5.25) and `-b_k/(z - β_k)` (DLMF 2.5.27).
-* `TauCeti.differentiableAt_mellinContAtZero`, `TauCeti.differentiableAt_mellinContAtTop`:
-  holomorphy away from the poles `-α_k` and `β_k`.
-* `TauCeti.tendsto_mellinContAtTop_add_inv_smul`: at a candidate pole `β_j` inside the strip, the
-  continuation minus its principal part tends to `mellinContAtTop f b β n β_j`, the finite part
-  (DLMF 2.6.29). `TauCeti.tendsto_mellinContAtTop_add_inv_smul_of_integrableOn`: the same limit
-  within a closed half-plane `σ ≤ Re z` containing `β_j`, when `t ^ (σ - 1) f(t)` is integrable
-  on `(0, 1]`.
-* `TauCeti.add_re_pos_of_mellinConvergent`, `TauCeti.re_lt_of_mellinConvergent`: a nonzero
-  coefficient bounds the strip of absolute convergence.
-* `TauCeti.mellinContAtZero_spec`, `TauCeti.mellinContAtTop_spec`: these properties assembled
-  for a continuation through an expansion with strictly increasing real parts of the exponents.
-* `TauCeti.mellinContAtZero_eq_split`, `TauCeti.mellinContAtTop_eq_split`: the defining formulas
-  with the split point `1` moved to any `R > 0`.
-* `TauCeti.mellinContAtZero_comp_mul_left`, `TauCeti.mellinContAtTop_comp_mul_left`: rescaling the
-  variable by `x > 0` multiplies the continuation by `x^{-z}`.
-* `TauCeti.mellinContAtTop_succ_natCast_add_one`,
-  `TauCeti.mellinContAtTop_natCast_add_one_eq_integral`: for an expansion in the powers
-  `t^{-k-α}`, `0 < α < 1`, the continuation at `s + 1 ≤ n` ignores the term `k = n`, and the one
-  through `n + 1` terms at `n + 1` is the Mellin integral of the remainder.
-* `TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add`: for `α = 1`, the value at the
-  candidate pole `n + 1` through `n + 1` terms is `∫₀¹ tⁿ f_n(t) dt + ∫₁^∞ tⁿ f_{n+1}(t) dt`.
-  `TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add_of_lt`: through `n` terms, the value at
-  every candidate pole `s + 1`, `s < n`, is `∫₀¹ tˢ f_s(t) dt + ∫₁^∞ tˢ f_{s+1}(t) dt`.
-* `TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`: for `α = 1`, the values at the
-  candidate poles `s + 1`, `s < n`, are the finite parts of DLMF 2.6.29, as limits within
-  `Re w ≥ 1`.
+* {forward}`TauCeti.mellinContAtZero_indicator_Ioc`,
+  {forward}`TauCeti.mellinContAtTop_indicator_Ioi`: the continuations of the truncations the
+  {name}`Set.indicator` of $`(0, 1]` applied to $`f` and the {name}`Set.indicator` of $`(1, \infty)`
+  applied to $`f` are those of $`f` with the complementary Mellin integral removed (DLMF 2.5.25,
+  2.5.27).
+* {forward}`TauCeti.mellinContAtZero_zero_eq_mellin`,
+  {forward}`TauCeti.mellinContAtTop_zero_eq_mellin`: with no terms subtracted, each continuation is
+  the Mellin integral split at $`1`.
+* {forward}`TauCeti.mellinContAtZero_eq_mellin`, {forward}`TauCeti.mellinContAtTop_eq_mellin`: the
+  continuations agree with $`\operatorname{mellin}(f)` wherever it converges absolutely.
+* {forward}`TauCeti.mellinContAtZero_eq_of_le`, {forward}`TauCeti.mellinContAtTop_eq_of_le`:
+  independence of the number of terms where the domains overlap.
+  {forward}`TauCeti.mellinContAtTop_eq_of_le_of_isBigO`: the same at $`+\infty` from remainder
+  bounds at the intermediate orders only.
+* {forward}`TauCeti.differentiableOn_mellinContAtZero_sub_sum`,
+  {forward}`TauCeti.differentiableOn_mellinContAtTop_add_sum`: holomorphy on the whole strip after
+  removing the principal parts $`a_k/(z + \alpha_k)` (DLMF 2.5.25) and $`-b_k/(z - \beta_k)` (DLMF
+  2.5.27).
+* {forward}`TauCeti.differentiableAt_mellinContAtZero`,
+  {forward}`TauCeti.differentiableAt_mellinContAtTop`: holomorphy away from the poles $`-\alpha_k`
+  and $`\beta_k`.
+* {forward}`TauCeti.tendsto_mellinContAtTop_add_inv_smul`: at a candidate pole $`\beta_j` inside the
+  strip, the continuation minus its principal part tends to
+  $`\operatorname{mellinContAtTop}(f, b, \beta, n, \beta_j)`, the finite part (DLMF 2.6.29).
+  {forward}`TauCeti.tendsto_mellinContAtTop_add_inv_smul_of_integrableOn`: the same limit within a
+  closed half-plane $`\sigma \le \operatorname{Re} z` containing $`\beta_j`, when
+  $`t^{\sigma - 1} f(t)` is integrable on $`(0, 1]`.
+* {forward}`TauCeti.add_re_pos_of_mellinConvergent`, {forward}`TauCeti.re_lt_of_mellinConvergent`: a
+  nonzero coefficient bounds the strip of absolute convergence.
+* {forward}`TauCeti.mellinContAtZero_spec`, {forward}`TauCeti.mellinContAtTop_spec`: these
+  properties assembled for a continuation through an expansion with strictly increasing real parts
+  of the exponents.
+* {forward}`TauCeti.mellinContAtZero_eq_split`, {forward}`TauCeti.mellinContAtTop_eq_split`: the
+  defining formulas with the split point $`1` moved to any $`R > 0`.
+* {forward}`TauCeti.mellinContAtZero_comp_mul_left`,
+  {forward}`TauCeti.mellinContAtTop_comp_mul_left`: rescaling the variable by $`x > 0` multiplies
+  the continuation by $`x^{-z}`.
+* {forward}`TauCeti.mellinContAtTop_succ_natCast_add_one`,
+  {forward}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral`: for an expansion in the powers
+  $`t^{-k-\alpha}`, $`0 < \alpha < 1`, the continuation at $`s + 1 \le n` ignores the term $`k = n`,
+  and the one through $`n + 1` terms at $`n + 1` is the Mellin integral of the remainder.
+* {forward}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add`: for $`\alpha = 1`, the value
+  at the candidate pole $`n + 1` through $`n + 1` terms is
+  $`\int_0^1 t^n f_n(t)\,dt + \int_1^\infty t^n f_{n+1}(t)\,dt`.
+  {forward}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add_of_lt`: through $`n` terms, the
+  value at every candidate pole $`s + 1`, $`s < n`, is
+  $`\int_0^1 t^s f_s(t)\,dt + \int_1^\infty t^s f_{s+1}(t)\,dt`.
+* {forward}`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`: for $`\alpha = 1`, the
+  values at the candidate poles $`s + 1`, $`s < n`, are the finite parts of DLMF 2.6.29, as limits
+  within $`\operatorname{Re} w \ge 1`.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.5(ii)–(iii),
-  <https://dlmf.nist.gov/2.5.ii>.
-* R. Wong, *Asymptotic Approximations of Integrals*, Academic Press, 1989, Chapter III.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.5(ii)–(iii),
+  {url}`https://dlmf.nist.gov/2.5.ii`.
+* R. Wong, _Asymptotic Approximations of Integrals_, Academic Press, 1989, Chapter III.
 -/
 
 public section
@@ -117,14 +137,14 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-! ### Continuation through an expansion at `0+` -/
+/-! ### Continuation through an expansion at $`0+` -/
 
-/-- The Mellin transform of `f` continued to the left through the first `n` terms of an expansion
-`f(t) ∼ ∑ a_k t^{α_k}` as `t → 0+` (DLMF 2.5.26):
-`∫₀¹ t^{z-1} (f(t) - ∑_{k<n} a_k t^{α_k}) dt + ∑_{k<n} a_k/(z + α_k) + ∫₁^∞ t^{z-1} f(t) dt`.
-When `a`, `α` form an asymptotic expansion of `f` at `0+` with strictly increasing `Re α_k`, every
-`n` gives `mellin f z` where the Mellin integral converges absolutely
-(`TauCeti.mellinContAtZero_eq_mellin`). -/
+/-- The Mellin transform of {lean}`f` continued to the left through the first {lean}`n` terms of an
+expansion $`f(t) \sim \sum a_k t^{\alpha_k}` as $`t \to 0+` (DLMF 2.5.26):
+$`\int_0^1 t^{z-1} (f(t) - \sum_{k<n} a_k t^{\alpha_k})\,dt + \sum_{k<n} a_k/(z + \alpha_k) + \int_1^\infty t^{z-1} f(t)\,dt`.
+When {lean}`a`, {lean}`α` form an asymptotic expansion of {lean}`f` at $`0+` with strictly
+increasing $`\operatorname{Re} \alpha_k`, every {lean}`n` gives {lean}`mellin f z` where the Mellin
+integral converges absolutely ({forward}`TauCeti.mellinContAtZero_eq_mellin`). -/
 def mellinContAtZero (f : ℝ → E) (a : ℕ → E) (α : ℕ → ℂ) (n : ℕ) (z : ℂ) : E :=
   (∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (z - 1) • (f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ α k • a k)) +
     ∑ k ∈ Finset.range n, (z + α k)⁻¹ • a k + ∫ t : ℝ in Ioi 1, (t : ℂ) ^ (z - 1) • f t
@@ -135,9 +155,10 @@ theorem mellinContAtZero_def (f : ℝ → E) (a : ℕ → E) (α : ℕ → ℂ) 
         ∑ k ∈ Finset.range n, (z + α k)⁻¹ • a k + ∫ t : ℝ in Ioi 1, (t : ℂ) ^ (z - 1) • f t :=
   (rfl)
 
-/-- **DLMF 2.5.25.** The continuation of `𝓜f₁` through an expansion at `0+`, for the truncation
-`f₁ = (Ioc 0 1).indicator f`, is that of `𝓜f` with the Mellin integral over `(1, ∞)` removed:
-`∫₀¹ t^{z-1} (f(t) - ∑_{k<n} a_k t^{α_k}) dt + ∑_{k<n} a_k/(z + α_k)`. -/
+/-- *DLMF 2.5.25.* The continuation of $`\mathcal{M}f_1` through an expansion at $`0+`, for the
+truncation $`f_1 =` {lean}`(Ioc 0 1).indicator f`, is that of $`\mathcal{M}f` with the Mellin
+integral over $`(1, \infty)` removed:
+$`\int_0^1 t^{z-1} (f(t) - \sum_{k<n} a_k t^{\alpha_k})\,dt + \sum_{k<n} a_k/(z + \alpha_k)`. -/
 theorem mellinContAtZero_indicator_Ioc (f : ℝ → E) (a : ℕ → E) (α : ℕ → ℂ) (n : ℕ) (z : ℂ) :
     mellinContAtZero ((Ioc 0 1).indicator f) a α n z =
       mellinContAtZero f a α n z - ∫ t : ℝ in Ioi 1, (t : ℂ) ^ (z - 1) • f t := by
@@ -156,7 +177,7 @@ section AtZero
 
 variable {f : ℝ → E} {a : ℕ → E} {α : ℕ → ℂ} {n : ℕ} {z : ℂ}
 
-/-- With no terms subtracted, the continued transform is the Mellin integral split at `1`. -/
+/-- With no terms subtracted, the continued transform is the Mellin integral split at $`1`. -/
 theorem mellinContAtZero_zero_eq_mellin (hf : MellinConvergent f z) :
     mellinContAtZero f a α 0 z = mellin f z := by
   rw [mellinContAtZero_def, mellin, ← Ioc_union_Ioi_eq_Ioi zero_le_one,
@@ -165,7 +186,7 @@ theorem mellinContAtZero_zero_eq_mellin (hf : MellinConvergent f z) :
   simp only [Finset.range_zero, Finset.sum_empty, sub_zero, add_zero]
 
 /-- Subtracting one more term leaves the continued transform unchanged, provided the remainder
-integral converges and the new term is zero or has convergent Mellin integral over `(0, 1]`. -/
+integral converges and the new term is zero or has convergent Mellin integral over $`(0, 1]`. -/
 theorem mellinContAtZero_succ [CompleteSpace E]
     (hint : IntegrableOn (fun t : ℝ ↦
       (t : ℂ) ^ (z - 1) • (f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ α k • a k)) (Ioc 0 1))
@@ -184,8 +205,9 @@ theorem mellinContAtZero_succ [CompleteSpace E]
     integral_Ioc_cpow_smul_cpow_smul hn, Finset.sum_range_succ]
   abel
 
-/-- The continued transforms through `n ≤ m` terms agree on the domain `-Re α_n < Re z` of the
-first, for an expansion at `0+` with `Re α_k` increasing. -/
+/-- The continued transforms through $`n \le m` terms agree on the domain
+$`-\operatorname{Re} \alpha_n < \operatorname{Re} z` of the first, for an expansion at $`0+` with
+$`\operatorname{Re} \alpha_k` increasing. -/
 theorem mellinContAtZero_eq_of_le [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (hexp : HasAsymptoticExpansion (𝓝[>] 0) (fun k (t : ℝ) ↦ (t : ℂ) ^ α k) a f)
     (hα : Monotone fun k ↦ (α k).re) {m : ℕ} (hnm : n ≤ m) (hz : -(α n).re < z.re) :
@@ -200,9 +222,10 @@ theorem mellinContAtZero_eq_of_le [CompleteSpace E] (hf : LocallyIntegrableOn f 
       ((hf.sub (locallyIntegrableOn_sum_cpow_smul α a m))) hm hzm)
       (Or.inr (by rw [add_re]; linarith)), ih]
 
-/-- Removing the principal parts `a_k/(z + α_k)` leaves a function holomorphic on the whole strip
-`-Re α_n < Re z < b`, for `f = O(t^{-b})` at `+∞` (DLMF 2.5.25). The bound at `0+` is the `n`th
-remainder bound of an expansion `HasAsymptoticExpansion (𝓝[>] 0) (fun k t ↦ t ^ α k) a f`. -/
+/-- Removing the principal parts $`a_k/(z + \alpha_k)` leaves a function holomorphic on the whole
+strip $`-\operatorname{Re} \alpha_n < \operatorname{Re} z < b`, for $`f = O(t^{-b})` at $`+\infty`
+(DLMF 2.5.25). The bound at $`0+` is the {lean}`n`th remainder bound of an expansion
+{lean}`HasAsymptoticExpansion (𝓝[>] 0) (fun k (t : ℝ) ↦ (t : ℂ) ^ α k) a f`. -/
 theorem differentiableOn_mellinContAtZero_sub_sum (hf : LocallyIntegrableOn f (Ioi 0))
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ α k • a k) =O[𝓝[>] 0]
       fun t ↦ (t : ℂ) ^ α n)
@@ -219,8 +242,9 @@ theorem differentiableOn_mellinContAtZero_sub_sum (hf : LocallyIntegrableOn f (I
   simp only [mellinContAtZero_def, Pi.add_apply, Pi.sub_apply]
   abel
 
-/-- The continued transform is holomorphic on the strip `-Re α_n < Re z < b` away from the poles
-`-α_k`, `k < n`. -/
+/-- The continued transform is holomorphic on the strip
+$`-\operatorname{Re} \alpha_n < \operatorname{Re} z < b` away from the poles $`-\alpha_k`, $`k < n`.
+-/
 theorem differentiableAt_mellinContAtZero (hf : LocallyIntegrableOn f (Ioi 0))
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ α k • a k) =O[𝓝[>] 0]
       fun t ↦ (t : ℂ) ^ α n)
@@ -237,9 +261,9 @@ theorem differentiableAt_mellinContAtZero (hf : LocallyIntegrableOn f (Ioi 0))
         (hpole k (Finset.mem_range.mp hk))).smul_const (a k)
   simpa only [sub_add_cancel] using h₁.fun_add h₂
 
-/-- If the Mellin integral of `f` converges absolutely at `z` and the earlier nonzero coefficients
-satisfy `0 < Re (z + α_j)`, the remainder after `n` terms has absolutely convergent Mellin integral
-over `(0, 1]`. -/
+/-- If the Mellin integral of {lean}`f` converges absolutely at {lean}`z` and the earlier nonzero
+coefficients satisfy $`0 < \operatorname{Re} (z + \alpha_j)`, the remainder after {lean}`n` terms
+has absolutely convergent Mellin integral over $`(0, 1]`. -/
 private theorem integrableOn_Ioc_sub_sum_of_mellinConvergent (hfz : MellinConvergent f z)
     (h : ∀ j < n, a j ≠ 0 → 0 < (z + α j).re) :
     IntegrableOn (fun t : ℝ ↦
@@ -251,9 +275,11 @@ private theorem integrableOn_Ioc_sub_sum_of_mellinConvergent (hfz : MellinConver
     exact integrableOn_zero
   · exact integrableOn_Ioc_cpow_smul_cpow_smul (h j (Finset.mem_range.mp hj) hj0) _
 
-/-- If the remainder after `k + 1` terms is `O(t ^ α_{k+1})` with `Re α_k < Re α_{k+1}` and
-`a_k ≠ 0`, then near `0` the remainder after `k` terms is so large that
-`t ^ (Re (z + α_k) - 1) ≤ (2 / ‖a_k‖) ‖t^{z-1} (f(t) - ∑_{j<k} a_j t^{α_j})‖`. -/
+/-- If the remainder after $`k + 1` terms is $`O(t^{\alpha}_{k+1})` with
+$`\operatorname{Re} \alpha_k < \operatorname{Re} \alpha_{k+1}` and $`a_k \ne 0`, then near $`0` the
+remainder after {lean}`k` terms is so large that
+$`t^{\operatorname{Re} (z + \alpha_k) - 1} \le (2 / \|a_k\|) \|t^{z-1} (f(t) - \sum_{j<k} a_j t^{\alpha_j})\|`.
+-/
 private theorem eventually_rpow_le_norm_cpow_smul_sub_sum {k : ℕ}
     (hk1 : (fun t : ℝ ↦ f t - ∑ j ∈ Finset.range (k + 1), (t : ℂ) ^ α j • a j) =O[𝓝[>] 0]
       fun t ↦ (t : ℂ) ^ α (k + 1))
@@ -290,9 +316,9 @@ private theorem eventually_rpow_le_norm_cpow_smul_sub_sum {k : ℕ}
     _ ≤ t ^ (z - 1).re * (2 / ‖a k‖ * ‖g k t‖) := by gcongr
     _ = 2 / ‖a k‖ * ‖(t : ℂ) ^ (z - 1) • g k t‖ := by rw [hnorm]; ring
 
-/-- A nonzero coefficient `a_k` of an expansion of `f` at `0+` with strictly increasing `Re α_k`
-bounds the strip of absolute convergence of the Mellin transform of `f`: if it converges at `z`,
-then `0 < Re (z + α_k)`. -/
+/-- A nonzero coefficient $`a_k` of an expansion of {lean}`f` at $`0+` with strictly increasing
+$`\operatorname{Re} \alpha_k` bounds the strip of absolute convergence of the Mellin transform of
+{lean}`f`: if it converges at {lean}`z`, then $`0 < \operatorname{Re} (z + \alpha_k)`. -/
 theorem add_re_pos_of_mellinConvergent
     (hexp : HasAsymptoticExpansion (𝓝[>] 0) (fun k (t : ℝ) ↦ (t : ℂ) ^ α k) a f)
     (hα : StrictMono fun k ↦ (α k).re) (hfz : MellinConvergent f z) {k : ℕ} (hk : a k ≠ 0) :
@@ -321,8 +347,9 @@ theorem add_re_pos_of_mellinConvergent
   have := (intervalIntegral.integrableOn_Ioo_rpow_iff hδ).mp hpow
   linarith
 
-/-- Wherever the Mellin integral of `f` converges absolutely, every continued transform through an
-expansion of `f` at `0+` with strictly increasing `Re α_k` equals `mellin f z`. -/
+/-- Wherever the Mellin integral of {lean}`f` converges absolutely, every continued transform
+through an expansion of {lean}`f` at $`0+` with strictly increasing $`\operatorname{Re} \alpha_k`
+equals {lean}`mellin f z`. -/
 theorem mellinContAtZero_eq_mellin [CompleteSpace E]
     (hexp : HasAsymptoticExpansion (𝓝[>] 0) (fun k (t : ℝ) ↦ (t : ℂ) ^ α k) a f)
     (hα : StrictMono fun k ↦ (α k).re) (hfz : MellinConvergent f z) (n : ℕ) :
@@ -335,11 +362,14 @@ theorem mellinContAtZero_eq_mellin [CompleteSpace E]
     rw [mellinContAtZero_succ (integrableOn_Ioc_sub_sum_of_mellinConvergent hfz fun j _ ↦
       hpos j) (or_iff_not_imp_left.mpr (hpos n)), ih]
 
-/-- The continuation at `0+` assembled (DLMF 2.5.25–2.5.26): for an expansion of `f` at `0+` with
-strictly increasing `Re α_k` and `f = O(t^{-b})` at `+∞`, `mellinContAtZero f a α n` is holomorphic
-on the strip `-Re α_n < Re z < b` away from the poles `-α_k`, agrees with the continuation through
-`m` terms on `-Re α_{min n m} < Re z`, equals `mellin f` on `-Re α_0 < Re z < b`, and minus its
-principal parts `a_k/(z + α_k)` is holomorphic on the whole strip. -/
+/-- The continuation at $`0+` assembled (DLMF 2.5.25–2.5.26): for an expansion of {lean}`f` at $`0+`
+with strictly increasing $`\operatorname{Re} \alpha_k` and $`f = O(t^{-b})` at $`+\infty`,
+{lean}`mellinContAtZero f a α n` is holomorphic on the strip
+$`-\operatorname{Re} \alpha_n < \operatorname{Re} z < b` away from the poles $`-\alpha_k`, agrees
+with the continuation through $`m` terms on
+$`-\operatorname{Re} \alpha_{\min n m} < \operatorname{Re} z`, equals {lean}`mellin f` on
+$`-\operatorname{Re} \alpha_0 < \operatorname{Re} z < b`, and minus its principal parts
+$`a_k/(z + \alpha_k)` is holomorphic on the whole strip. -/
 theorem mellinContAtZero_spec [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (hexp : HasAsymptoticExpansion (𝓝[>] 0) (fun k (t : ℝ) ↦ (t : ℂ) ^ α k) a f)
     (hα : StrictMono fun k ↦ (α k).re) {b : ℝ} (hb : f =O[atTop] (· ^ (-b))) (n : ℕ) :
@@ -364,10 +394,9 @@ theorem mellinContAtZero_spec [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi
     exact mellinContAtZero_eq_mellin hexp hα
       (mellinConvergent_of_isBigO_rpow hf hb hz.2 hbot hz.1) n
 
-/-- The continuation at `0+` may be split at any `R > 0` instead of `1`:
-`∫₀^R t^{z-1} (f(t) - ∑_{k<n} a_k t^{α_k}) dt + ∑_{k<n} a_k R^{z+α_k}/(z + α_k)
-  + ∫_R^∞ t^{z-1} f(t) dt`, wherever the integrals of the defining formula converge and no
-`z + α_k` vanishes. -/
+/-- The continuation at $`0+` may be split at any $`R > 0` instead of $`1`:
+$`\int_0^R t^{z-1} (f(t) - \sum_{k<n} a_k t^{\alpha_k})\,dt + \sum_{k<n} a_k R^{z+\alpha_k}/(z + \alpha_k) + \int_R^\infty t^{z-1} f(t)\,dt`,
+wherever the integrals of the defining formula converge and no $`z + \alpha_k` vanishes. -/
 theorem mellinContAtZero_eq_split [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (h0 : IntegrableOn (fun t : ℝ ↦
       (t : ℂ) ^ (z - 1) • (f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ α k • a k)) (Ioc 0 1))
@@ -391,8 +420,9 @@ theorem mellinContAtZero_eq_split [CompleteSpace E] (hf : LocallyIntegrableOn f 
   rw [mellinContAtZero_def, hS]
   linear_combination (norm := module) -h
 
-/-- Rescaling the variable of the continuation at `0+`: the continuation of `t ↦ f (x t)`, whose
-expansion at `0+` has coefficients `x^{α_k} a_k`, is `x^{-z}` times that of `f`. -/
+/-- Rescaling the variable of the continuation at $`0+`: the continuation of
+{lean}`fun t ↦ f (x * t)`, whose expansion at $`0+` has coefficients $`x^{\alpha_k} a_k`, is
+$`x^{-z}` times that of {lean}`f`. -/
 theorem mellinContAtZero_comp_mul_left [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (h0 : IntegrableOn (fun t : ℝ ↦
       (t : ℂ) ^ (z - 1) • (f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ α k • a k)) (Ioc 0 1))
@@ -417,14 +447,14 @@ theorem mellinContAtZero_comp_mul_left [CompleteSpace E] (hf : LocallyIntegrable
 
 end AtZero
 
-/-! ### Continuation through an expansion at `+∞` -/
+/-! ### Continuation through an expansion at $`+\infty` -/
 
-/-- The Mellin transform of `f` continued to the right through the first `n` terms of an
-expansion `f(t) ∼ ∑ b_k t^{-β_k}` as `t → +∞` (DLMF 2.5.28):
-`∫₀¹ t^{z-1} f(t) dt + ∫₁^∞ t^{z-1} (f(t) - ∑_{k<n} b_k t^{-β_k}) dt - ∑_{k<n} b_k/(z - β_k)`.
-When `b`, `β` form an asymptotic expansion of `f` at `+∞` with strictly increasing `Re β_k`, every
-`n` gives `mellin f z` where the Mellin integral converges absolutely
-(`TauCeti.mellinContAtTop_eq_mellin`). -/
+/-- The Mellin transform of {lean}`f` continued to the right through the first {lean}`n` terms of an
+expansion $`f(t) \sim \sum b_k t^{-\beta_k}` as $`t \to +\infty` (DLMF 2.5.28):
+$`\int_0^1 t^{z-1} f(t)\,dt + \int_1^\infty t^{z-1} (f(t) - \sum_{k<n} b_k t^{-\beta_k})\,dt - \sum_{k<n} b_k/(z - \beta_k)`.
+When {lean}`b`, {lean}`β` form an asymptotic expansion of {lean}`f` at $`+\infty` with strictly
+increasing $`\operatorname{Re} \beta_k`, every {lean}`n` gives {lean}`mellin f z` where the Mellin
+integral converges absolutely ({forward}`TauCeti.mellinContAtTop_eq_mellin`). -/
 def mellinContAtTop (f : ℝ → E) (b : ℕ → E) (β : ℕ → ℂ) (n : ℕ) (z : ℂ) : E :=
   (∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (z - 1) • f t) +
     (∫ t : ℝ in Ioi 1, (t : ℂ) ^ (z - 1) • (f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-β k) • b k)) -
@@ -438,9 +468,10 @@ theorem mellinContAtTop_def (f : ℝ → E) (b : ℕ → E) (β : ℕ → ℂ) (
         ∑ k ∈ Finset.range n, (z - β k)⁻¹ • b k :=
   (rfl)
 
-/-- **DLMF 2.5.27.** The continuation of `𝓜f₂` through an expansion at `+∞`, for the truncation
-`f₂ = (Ioi 1).indicator f`, is that of `𝓜f` with the Mellin integral over `(0, 1]` removed:
-`∫₁^∞ t^{z-1} (f(t) - ∑_{k<n} b_k t^{-β_k}) dt - ∑_{k<n} b_k/(z - β_k)`. -/
+/-- *DLMF 2.5.27.* The continuation of $`\mathcal{M}f_2` through an expansion at $`+\infty`, for the
+truncation $`f_2 =` {lean}`(Ioi 1).indicator f`, is that of $`\mathcal{M}f` with the Mellin integral
+over $`(0, 1]` removed:
+$`\int_1^\infty t^{z-1} (f(t) - \sum_{k<n} b_k t^{-\beta_k})\,dt - \sum_{k<n} b_k/(z - \beta_k)`. -/
 theorem mellinContAtTop_indicator_Ioi (f : ℝ → E) (b : ℕ → E) (β : ℕ → ℂ) (n : ℕ) (z : ℂ) :
     mellinContAtTop ((Ioi 1).indicator f) b β n z =
       mellinContAtTop f b β n z - ∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (z - 1) • f t := by
@@ -459,14 +490,15 @@ section AtTop
 
 variable {f : ℝ → E} {b : ℕ → E} {β : ℕ → ℂ} {n : ℕ} {z : ℂ}
 
-/-- Substituting `t⁻¹` turns the remainder of an expansion at `+∞` into the remainder of the
-reflected expansion at `0+`. -/
+/-- Substituting $`t^{-1}` turns the remainder of an expansion at $`+\infty` into the remainder of
+the reflected expansion at $`0+`. -/
 private theorem sub_sum_comp_inv {t : ℝ} (ht : 0 < t) (n : ℕ) :
     f t⁻¹⁻¹ - ∑ k ∈ Finset.range n, ((t⁻¹ : ℝ) : ℂ) ^ β k • b k =
       f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-β k) • b k := by
   simp only [inv_inv, ofReal_inv, inv_cpow_ofReal_nonneg ht.le, cpow_neg]
 
-/-- The continuation at `+∞` is the continuation at `0+` of `t ↦ f t⁻¹`, at `-z`. -/
+/-- The continuation at $`+\infty` is the continuation at $`0+` of $`t \mapsto f t^{-1}`, at $`-z`.
+-/
 theorem mellinContAtTop_eq_mellinContAtZero (f : ℝ → E) (b : ℕ → E) (β : ℕ → ℂ) (n : ℕ)
     (z : ℂ) : mellinContAtTop f b β n z = mellinContAtZero (fun t ↦ f t⁻¹) b β n (-z) := by
   have hS : ∑ k ∈ Finset.range n, (-z + β k)⁻¹ • b k =
@@ -485,14 +517,16 @@ theorem mellinContAtTop_eq_mellinContAtZero (f : ℝ → E) (b : ℕ → E) (β 
     integral_Ioc_cpow_smul_eq_integral_Ioi_comp_inv f z]
   abel
 
-/-- With no terms subtracted, the continuation at `+∞` is the Mellin integral split at `1`. -/
+/-- With no terms subtracted, the continuation at $`+\infty` is the Mellin integral split at $`1`.
+-/
 theorem mellinContAtTop_zero_eq_mellin (hf : MellinConvergent f z) :
     mellinContAtTop f b β 0 z = mellin f z := by
   rw [mellinContAtTop_eq_mellinContAtZero, mellinContAtZero_zero_eq_mellin
     ((mellinConvergent_comp_inv_iff f (-z)).mpr (by rwa [neg_neg])), mellin_comp_inv, neg_neg]
 
-/-- Subtracting one more term leaves the continuation at `+∞` unchanged, provided the remainder
-integral converges and the new term is zero or has convergent Mellin integral over `(1, ∞)`. -/
+/-- Subtracting one more term leaves the continuation at $`+\infty` unchanged, provided the
+remainder integral converges and the new term is zero or has convergent Mellin integral over
+$`(1, \infty)`. -/
 theorem mellinContAtTop_succ [CompleteSpace E]
     (hint : IntegrableOn (fun t : ℝ ↦
       (t : ℂ) ^ (z - 1) • (f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-β k) • b k)) (Ioi 1))
@@ -504,9 +538,10 @@ theorem mellinContAtTop_succ [CompleteSpace E]
   exact hint.congr_fun (fun t ht ↦ by rw [sub_sum_comp_inv (zero_lt_one.trans ht)])
     measurableSet_Ioi
 
-/-- The continuations at `+∞` through `n ≤ m` terms agree at `z` when, for every intermediate
-order `n ≤ k < m`, the remainder after `k` terms is `O(t^{-Re β_k})` at `+∞` and
-`Re z < Re β_k`. -/
+/-- The continuations at $`+\infty` through $`n \le m` terms agree at {lean}`z` when, for every
+intermediate order $`n \le k < m`, the remainder after $`k` terms is
+$`O(t^{-\operatorname{Re} \beta_k})` at $`+\infty` and
+$`\operatorname{Re} z < \operatorname{Re} \beta_k`. -/
 theorem mellinContAtTop_eq_of_le_of_isBigO [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     {m : ℕ} (hnm : n ≤ m)
     (hrem : ∀ k, n ≤ k → k < m →
@@ -525,8 +560,9 @@ theorem mellinContAtTop_eq_of_le_of_isBigO [CompleteSpace E] (hf : LocallyIntegr
       (Or.inr hzm), ih (fun k hk hkm ↦ hrem k hk (hkm.trans (Nat.lt_succ_self m)))
       (fun k hk hkm ↦ hz k hk (hkm.trans (Nat.lt_succ_self m)))]
 
-/-- The continuations at `+∞` through `n ≤ m` terms agree on the domain `Re z < Re β_n` of the
-first, for an expansion at `+∞` with `Re β_k` increasing. -/
+/-- The continuations at $`+\infty` through $`n \le m` terms agree on the domain
+$`\operatorname{Re} z < \operatorname{Re} \beta_n` of the first, for an expansion at $`+\infty` with
+$`\operatorname{Re} \beta_k` increasing. -/
 theorem mellinContAtTop_eq_of_le [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (hexp : HasAsymptoticExpansion atTop (fun k (t : ℝ) ↦ (t : ℂ) ^ (-β k)) b f)
     (hβ : Monotone fun k ↦ (β k).re) {m : ℕ} (hnm : n ≤ m) (hz : z.re < (β n).re) :
@@ -534,10 +570,11 @@ theorem mellinContAtTop_eq_of_le [CompleteSpace E] (hf : LocallyIntegrableOn f (
   mellinContAtTop_eq_of_le_of_isBigO hf hnm (fun k _ _ ↦ hexp.isBigO k)
     fun _ hk _ ↦ hz.trans_le (hβ hk)
 
-/-- Removing the principal parts `-b_k/(z - β_k)`, i.e. adding `∑ b_k/(z - β_k)`, leaves a function
-holomorphic on the whole strip `-c < Re z < Re β_n`, for `f = O(t^c)` at `0+` (DLMF 2.5.27). The
-bound at `+∞` is the `n`th remainder bound of an expansion
-`HasAsymptoticExpansion atTop (fun k t ↦ t ^ (-β k)) b f`. -/
+/-- Removing the principal parts $`-b_k/(z - \beta_k)`, i.e. adding $`\sum b_k/(z - \beta_k)`,
+leaves a function holomorphic on the whole strip
+$`-c < \operatorname{Re} z < \operatorname{Re} \beta_n`, for $`f = O(t^c)` at $`0+` (DLMF 2.5.27).
+The bound at $`+\infty` is the {lean}`n`th remainder bound of an expansion
+{lean}`HasAsymptoticExpansion atTop (fun k (t : ℝ) ↦ (t : ℂ) ^ (-β k)) b f`. -/
 theorem differentiableOn_mellinContAtTop_add_sum (hf : LocallyIntegrableOn f (Ioi 0))
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-β k) • b k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-β n))
@@ -555,8 +592,8 @@ theorem differentiableOn_mellinContAtTop_add_sum (hf : LocallyIntegrableOn f (Io
   simp only [mellinContAtTop_def, Pi.add_apply, Pi.sub_apply]
   abel
 
-/-- The continuation at `+∞` is holomorphic on the strip `-c < Re z < Re β_n` away from the poles
-`β_k`, `k < n`. -/
+/-- The continuation at $`+\infty` is holomorphic on the strip
+$`-c < \operatorname{Re} z < \operatorname{Re} \beta_n` away from the poles $`\beta_k`, $`k < n`. -/
 theorem differentiableAt_mellinContAtTop (hf : LocallyIntegrableOn f (Ioi 0))
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-β k) • b k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-β n))
@@ -573,15 +610,18 @@ theorem differentiableAt_mellinContAtTop (hf : LocallyIntegrableOn f (Ioi 0))
         (sub_ne_zero.mpr (hpole k (Finset.mem_range.mp hk)))).smul_const (b k)
   simpa only [add_sub_cancel_right] using h₁.fun_sub h₂
 
-/-- **The finite part from the right** (DLMF 2.6.29). Let `f` be locally integrable on `(0, ∞)`
-with `f(t) - ∑_{k<n} b_k t^{-β_k} = O(t^{-Re β_n})` as `t → +∞`, and let `t ^ (σ - 1) f(t)` be
-integrable on `(0, 1]`, which makes the integral over `(0, 1]` converge on the closed half-plane
-`σ ≤ Re z` but possibly nowhere to its left. Let `β_j`, `j < n`, satisfy
-`σ ≤ Re β_j < Re β_n`, and let no other `β_k`, `k < n`, equal it. Then removing the principal part
-`-b_j/(z - β_j)` from the continuation at `+∞` leaves a function that tends to
-`mellinContAtTop f b β n β_j` as `z → β_j` within `σ ≤ Re z`. The integrals in `mellinContAtTop`
-are Bochner integrals, which are `0` when `E` is not complete; for complete `E` this limit is the
-finite part of the continued Mellin transform. -/
+/-- *The finite part from the right* (DLMF 2.6.29). Let {lean}`f` be locally integrable on
+$`(0, \infty)` with $`f(t) - \sum_{k<n} b_k t^{-\beta_k} = O(t^{-\operatorname{Re} \beta_n})` as
+$`t \to +\infty`, and let $`t^{\sigma - 1} f(t)` be integrable on $`(0, 1]`, which makes the
+integral over $`(0, 1]` converge on the closed half-plane $`\sigma \le \operatorname{Re} z` but
+possibly nowhere to its left. Let $`\beta_j`, $`j < n`, satisfy
+$`\sigma \le \operatorname{Re} \beta_j < \operatorname{Re} \beta_n`, and let no other $`\beta_k`,
+$`k < n`, equal it. Then removing the principal part $`-b_j/(z - \beta_j)` from the continuation at
+$`+\infty` leaves a function that tends to
+$`\operatorname{mellinContAtTop}(f, b, \beta, n, \beta_j)` as $`z \to \beta_j` within
+$`\sigma \le \operatorname{Re} z`. The integrals in {name}`mellinContAtTop` are Bochner integrals,
+which are $`0` when {lean}`E` is not complete; for complete {lean}`E` this limit is the finite part
+of the continued Mellin transform. -/
 theorem tendsto_mellinContAtTop_add_inv_smul_of_integrableOn (hf : LocallyIntegrableOn f (Ioi 0))
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-β k) • b k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-β n))
@@ -612,15 +652,17 @@ theorem tendsto_mellinContAtTop_add_inv_smul_of_integrableOn (hf : LocallyIntegr
       (fun z _ ↦ hsplit z) (hsplit _)
   simpa only [sub_self, inv_zero, zero_smul, add_zero] using h.tendsto
 
-/-- **The finite part at a candidate pole** (DLMF 2.5.27, 2.6.29). Let `f` be locally integrable
-on `(0, ∞)` with `f(t) - ∑_{k<n} b_k t^{-β_k} = O(t^{-Re β_n})` as `t → +∞` and `f = O(t^c)` at
-`0+`. Let `β_j`, `j < n`, lie in the strip `-c < Re z < Re β_n`, and let no other `β_k`, `k < n`,
-equal it; it is a simple pole when `b_j ≠ 0`. Removing the principal part `-b_j/(z - β_j)` from
-the continuation at `+∞` leaves a function that tends to `mellinContAtTop f b β n β_j` as
-`z → β_j`: at `z = β_j` the defining formula drops the singular term, since
-`(β_j - β_j)⁻¹ = 0`. As for `TauCeti.tendsto_mellinContAtTop_add_inv_smul_of_integrableOn`, this is
-a statement about the Bochner integrals in `mellinContAtTop`, which is the finite part of
-DLMF 2.6.29 for complete `E`. -/
+/-- *The finite part at a candidate pole* (DLMF 2.5.27, 2.6.29). Let {lean}`f` be locally integrable
+on $`(0, \infty)` with $`f(t) - \sum_{k<n} b_k t^{-\beta_k} = O(t^{-\operatorname{Re} \beta_n})` as
+$`t \to +\infty` and $`f = O(t^c)` at $`0+`. Let $`\beta_j`, $`j < n`, lie in the strip
+$`-c < \operatorname{Re} z < \operatorname{Re} \beta_n`, and let no other $`\beta_k`, $`k < n`,
+equal it; it is a simple pole when $`b_j \ne 0`. Removing the principal part $`-b_j/(z - \beta_j)`
+from the continuation at $`+\infty` leaves a function that tends to
+$`\operatorname{mellinContAtTop}(f, b, \beta, n, \beta_j)` as $`z \to \beta_j`: at $`z = \beta_j`
+the defining formula drops the singular term, since $`(\beta_j - \beta_j)^{-1} = 0`. As for
+{name}`TauCeti.tendsto_mellinContAtTop_add_inv_smul_of_integrableOn`, this is a statement about the
+Bochner integrals in {name}`mellinContAtTop`, which is the finite part of DLMF 2.6.29 for complete
+{lean}`E`. -/
 theorem tendsto_mellinContAtTop_add_inv_smul (hf : LocallyIntegrableOn f (Ioi 0))
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-β k) • b k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-β n))
@@ -640,9 +682,9 @@ theorem tendsto_mellinContAtTop_add_inv_smul (hf : LocallyIntegrableOn f (Ioi 0)
   simpa only [nhdsWithin_eq_nhds.mpr hmem] using
     tendsto_mellinContAtTop_add_inv_smul_of_integrableOn hf hn hσ hj hσj.le hjn hβ
 
-/-- A nonzero coefficient `b_k` of an expansion of `f` at `+∞` with strictly increasing `Re β_k`
-bounds the strip of absolute convergence of the Mellin transform of `f`: if it converges at `z`,
-then `Re z < Re β_k`. -/
+/-- A nonzero coefficient $`b_k` of an expansion of {lean}`f` at $`+\infty` with strictly increasing
+$`\operatorname{Re} \beta_k` bounds the strip of absolute convergence of the Mellin transform of
+{lean}`f`: if it converges at {lean}`z`, then $`\operatorname{Re} z < \operatorname{Re} \beta_k`. -/
 theorem re_lt_of_mellinConvergent
     (hexp : HasAsymptoticExpansion atTop (fun k (t : ℝ) ↦ (t : ℂ) ^ (-β k)) b f)
     (hβ : StrictMono fun k ↦ (β k).re) (hfz : MellinConvergent f z) {k : ℕ} (hk : b k ≠ 0) :
@@ -652,8 +694,9 @@ theorem re_lt_of_mellinConvergent
   rw [add_re, neg_re] at h
   linarith
 
-/-- Wherever the Mellin integral of `f` converges absolutely, every continuation through an
-expansion of `f` at `+∞` with strictly increasing `Re β_k` equals `mellin f z`. -/
+/-- Wherever the Mellin integral of {lean}`f` converges absolutely, every continuation through an
+expansion of {lean}`f` at $`+\infty` with strictly increasing $`\operatorname{Re} \beta_k` equals
+{lean}`mellin f z`. -/
 theorem mellinContAtTop_eq_mellin [CompleteSpace E]
     (hexp : HasAsymptoticExpansion atTop (fun k (t : ℝ) ↦ (t : ℂ) ^ (-β k)) b f)
     (hβ : StrictMono fun k ↦ (β k).re) (hfz : MellinConvergent f z) (n : ℕ) :
@@ -662,11 +705,14 @@ theorem mellinContAtTop_eq_mellin [CompleteSpace E]
     hexp.comp_inv_atTop hβ
     ((mellinConvergent_comp_inv_iff f (-z)).mpr (by rwa [neg_neg])) n, mellin_comp_inv, neg_neg]
 
-/-- The continuation at `+∞` assembled (DLMF 2.5.27–2.5.28): for an expansion of `f` at `+∞` with
-strictly increasing `Re β_k` and `f = O(t^c)` at `0+`, `mellinContAtTop f b β n` is holomorphic on
-the strip `-c < Re z < Re β_n` away from the poles `β_k`, agrees with the continuation through `m`
-terms on `Re z < Re β_{min n m}`, equals `mellin f` on `-c < Re z < Re β_0`, and with its principal
-parts `-b_k/(z - β_k)` removed (i.e. plus `∑ b_k/(z - β_k)`) is holomorphic on the whole strip. -/
+/-- The continuation at $`+\infty` assembled (DLMF 2.5.27–2.5.28): for an expansion of {lean}`f` at
+$`+\infty` with strictly increasing $`\operatorname{Re} \beta_k` and $`f = O(t^c)` at $`0+`,
+{lean}`mellinContAtTop f b β n` is holomorphic on the strip
+$`-c < \operatorname{Re} z < \operatorname{Re} \beta_n` away from the poles $`\beta_k`, agrees with
+the continuation through $`m` terms on $`\operatorname{Re} z < \operatorname{Re} \beta_{\min n m}`,
+equals {lean}`mellin f` on $`-c < \operatorname{Re} z < \operatorname{Re} \beta_0`, and with its
+principal parts $`-b_k/(z - \beta_k)` removed (i.e. plus $`\sum b_k/(z - \beta_k)`) is holomorphic
+on the whole strip. -/
 theorem mellinContAtTop_spec [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (hexp : HasAsymptoticExpansion atTop (fun k (t : ℝ) ↦ (t : ℂ) ^ (-β k)) b f)
     (hβ : StrictMono fun k ↦ (β k).re) {c : ℝ} (hc : f =O[𝓝[>] 0] (· ^ c)) (n : ℕ) :
@@ -691,10 +737,9 @@ theorem mellinContAtTop_spec [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 
     exact mellinContAtTop_eq_mellin hexp hβ
       (mellinConvergent_of_isBigO_rpow hf htop hz.2 (by simpa only [neg_neg] using hc) hz.1) n
 
-/-- The continuation at `+∞` may be split at any `R > 0` instead of `1`:
-`∫₀^R t^{z-1} f(t) dt + ∫_R^∞ t^{z-1} (f(t) - ∑_{k<n} b_k t^{-β_k}) dt
-  - ∑_{k<n} b_k R^{z-β_k}/(z - β_k)`, wherever the integrals of the defining formula converge and
-no `z - β_k` vanishes. -/
+/-- The continuation at $`+\infty` may be split at any $`R > 0` instead of $`1`:
+$`\int_0^R t^{z-1} f(t)\,dt + \int_R^\infty t^{z-1} (f(t) - \sum_{k<n} b_k t^{-\beta_k})\,dt - \sum_{k<n} b_k R^{z-\beta_k}/(z - \beta_k)`,
+wherever the integrals of the defining formula converge and no $`z - \beta_k` vanishes. -/
 theorem mellinContAtTop_eq_split [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (h0 : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • f t) (Ioc 0 1))
     (h1 : IntegrableOn (fun t : ℝ ↦
@@ -721,8 +766,9 @@ theorem mellinContAtTop_eq_split [CompleteSpace E] (hf : LocallyIntegrableOn f (
   rw [mellinContAtTop_def, hS]
   linear_combination (norm := module) -h
 
-/-- Rescaling the variable of the continuation at `+∞`: the continuation of `t ↦ f (x t)`, whose
-expansion at `+∞` has coefficients `x^{-β_k} b_k`, is `x^{-z}` times that of `f`. -/
+/-- Rescaling the variable of the continuation at $`+\infty`: the continuation of
+{lean}`fun t ↦ f (x * t)`, whose expansion at $`+\infty` has coefficients $`x^{-\beta_k} b_k`, is
+$`x^{-z}` times that of {lean}`f`. -/
 theorem mellinContAtTop_comp_mul_left [CompleteSpace E] (hf : LocallyIntegrableOn f (Ioi 0))
     (h0 : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • f t) (Ioc 0 1))
     (h1 : IntegrableOn (fun t : ℝ ↦
@@ -747,29 +793,32 @@ theorem mellinContAtTop_comp_mul_left [CompleteSpace E] (hf : LocallyIntegrableO
 
 end AtTop
 
-/-! ### Expansions in the powers `t^{-k-α}`, `0 < α ≤ 1`
+/-! ### Expansions in the powers $`t^{-k-\alpha}`, $`0 < \alpha \le 1`
 
-For an expansion `f(t) = ∑_{k<n} a_k t^{-k-α} + O(t^{-n-α})` at `+∞` with `0 < α < 1`, the
-continued Mellin transform `mellinContAtTop f a (k ↦ k + α) n` at the integers `s + 1 ≤ n` does
-not change when the term `k = n` is also subtracted
-(`TauCeti.mellinContAtTop_succ_natCast_add_one`).
-For an expansion through `n + 1` terms, `f(t) = ∑_{k≤n} a_k t^{-k-α} + O(t^{-n-1-α})`, its value at
-`n + 1` through `n + 1` terms is the absolutely convergent Mellin integral of the remainder
-(`TauCeti.mellinContAtTop_natCast_add_one_eq_integral`). These are the moments `𝓜f(s + 1)` that
-appear in the expansions of Stieltjes transforms and fractional integrals (DLMF §2.6).
+For an expansion $`f(t) = \sum_{k<n} a_k t^{-k-\alpha} + O(t^{-n-\alpha})` at $`+\infty` with
+$`0 < \alpha < 1`, the continued Mellin transform
+$`\operatorname{mellinContAtTop}(f, a, k \mapsto k + \alpha, n)` at the integers $`s + 1 \le n` does
+not change when the term $`k = n` is also subtracted
+({forward}`TauCeti.mellinContAtTop_succ_natCast_add_one`). For an expansion through $`n + 1` terms,
+$`f(t) = \sum_{k\le n} a_k t^{-k-\alpha} + O(t^{-n-1-\alpha})`, its value at $`n + 1` through
+$`n + 1` terms is the absolutely convergent Mellin integral of the remainder
+({forward}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral`). These are the moments
+$`\mathcal{M}f(s + 1)` that appear in the expansions of Stieltjes transforms and fractional
+integrals (DLMF §2.6).
 
-For `α = 1` the integers `s + 1` are the candidate poles. The value at `n + 1` through `n + 1`
-terms, with the singular term dropped, is `∫₀¹ tⁿ f_n(t) dt + ∫₁^∞ tⁿ f_{n+1}(t) dt`
-(`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add`), and the values at `s + 1`, `s < n`,
-are the finite parts of DLMF 2.6.29, as limits within `Re w ≥ 1`
-(`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`). -/
+For $`\alpha = 1` the integers $`s + 1` are the candidate poles. The value at $`n + 1` through
+$`n + 1` terms, with the singular term dropped, is
+$`\int_0^1 t^n f_n(t)\,dt + \int_1^\infty t^n f_{n+1}(t)\,dt`
+({forward}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add`), and the values at $`s + 1`,
+$`s < n`, are the finite parts of DLMF 2.6.29, as limits within $`\operatorname{Re} w \ge 1`
+({forward}`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`). -/
 
 section PowerExpansion
 
 variable {α : ℝ} {f : ℝ → E} {a : ℕ → E}
 
-/-- At `+∞`, `t ^ (w - 1)` times the remainder after `j` terms, `Re w < j + α`, is integrable on
-`(1, ∞)`. -/
+/-- At $`+\infty`, $`t^{w - 1}` times the remainder after {lean}`j` terms,
+$`\operatorname{Re} w < j + \alpha`, is integrable on $`(1, \infty)`. -/
 theorem integrableOn_Ioi_cpow_smul_sub_sum (hf : LocallyIntegrableOn f (Ioi 0)) {j : ℕ}
     (hj : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range j, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-((j : ℂ) + α)))
@@ -782,8 +831,8 @@ theorem integrableOn_Ioi_cpow_smul_sub_sum (hf : LocallyIntegrableOn f (Ioi 0)) 
   have h := hj.trans (isTheta_ofReal_cpow_rpow (eventually_gt_atTop 0) (-((j : ℂ) + α))).isBigO
   rwa [hre] at h
 
-/-- `tⁿ` times the remainder after `n + 1` terms is integrable on `(0, ∞)` when `f` is locally
-integrable on `(0, ∞)` and `tⁿ f(t)` is integrable on `(0, 1]`. -/
+/-- $`t^n` times the remainder after $`n + 1` terms is integrable on $`(0, \infty)` when {lean}`f`
+is locally integrable on $`(0, \infty)` and $`t^n f(t)` is integrable on $`(0, 1]`. -/
 theorem integrableOn_pow_smul_sub_sum_succ (hα₀ : 0 < α) (hα₁ : α < 1)
     (hf : LocallyIntegrableOn f (Ioi 0)) {n : ℕ}
     (h₀ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ n • f t) (Ioc 0 1))
@@ -797,7 +846,7 @@ theorem integrableOn_pow_smul_sub_sum_succ (hα₀ : 0 < α) (hα₁ : α < 1)
     integrableOn_Ioi_cpow_smul_sub_sum hf hn (w := (n : ℂ) + 1)
       (by push_cast; simp only [add_re, natCast_re, one_re]; linarith)
 
-/-- An expansion at `+∞` through `n + 1` terms gives one through `n` terms. -/
+/-- An expansion at $`+\infty` through $`n + 1` terms gives one through {lean}`n` terms. -/
 theorem isBigO_sub_sum_of_succ {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range (n + 1), (t : ℂ) ^ (-((k : ℂ) + α)) • a k)
       =O[atTop] fun t ↦ (t : ℂ) ^ (-(((n + 1 : ℕ) : ℂ) + α))) :
@@ -818,7 +867,7 @@ theorem isBigO_sub_sum_of_succ {n : ℕ}
   rw [Finset.sum_range_succ]
   abel
 
-/-- An expansion at `+∞` through `n` terms gives one through every `m ≤ n` terms. -/
+/-- An expansion at $`+\infty` through {lean}`n` terms gives one through every $`m \le n` terms. -/
 theorem isBigO_sub_sum_of_le {m n : ℕ} (hmn : m ≤ n)
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-((n : ℂ) + α))) :
@@ -828,8 +877,8 @@ theorem isBigO_sub_sum_of_le {m n : ℕ} (hmn : m ≤ n)
   | base => exact hn
   | succ n _ ih => exact ih (isBigO_sub_sum_of_succ hn)
 
-/-- Subtracting the term `k = n` does not change the continued Mellin transform at `s + 1`,
-`s < n`. -/
+/-- Subtracting the term $`k = n` does not change the continued Mellin transform at $`s + 1`,
+$`s < n`. -/
 theorem mellinContAtTop_succ_natCast_add_one [CompleteSpace E] (hα₀ : 0 < α)
     (hf : LocallyIntegrableOn f (Ioi 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]
@@ -842,9 +891,9 @@ theorem mellinContAtTop_succ_natCast_add_one [CompleteSpace E] (hα₀ : 0 < α)
     (by simp only [add_re, natCast_re, one_re]; linarith))
     (Or.inr (by simp only [add_re, natCast_re, ofReal_re, one_re]; linarith))
 
-/-- At `n + 1`, the continued Mellin transform through `n + 1` terms is the absolutely convergent
-Mellin integral of the remainder `f_{n+1}`, when `f` is locally integrable on `(0, ∞)` and `tⁿ f(t)`
-is integrable on `(0, 1]`. -/
+/-- At $`n + 1`, the continued Mellin transform through $`n + 1` terms is the absolutely convergent
+Mellin integral of the remainder $`f_{n+1}`, when {lean}`f` is locally integrable on $`(0, \infty)`
+and $`t^n f(t)` is integrable on $`(0, 1]`. -/
 theorem mellinContAtTop_natCast_add_one_eq_integral [CompleteSpace E] (hα₀ : 0 < α)
     (hα₁ : α < 1) (hf : LocallyIntegrableOn f (Ioi 0)) {n : ℕ}
     (h₀ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ n • f t) (Ioc 0 1))
@@ -862,18 +911,20 @@ theorem mellinContAtTop_natCast_add_one_eq_integral [CompleteSpace E] (hα₀ : 
   rw [integral_Ioc_pow_smul_sub_sum h₀ (by push_cast; linarith)]
   abel
 
-/-- At `n + 1`, the continued Mellin transform through `n + 1` terms of an expansion with
-exponents `k + 1` is `∫₀¹ tⁿ f_n(t) dt + ∫₁^∞ tⁿ f_{n+1}(t) dt`: the term `k = n`, whose candidate
-pole is at `n + 1`, drops out of the defining formula. This is an identity of the Bochner integrals
-in that formula, which needs no hypothesis at `+∞`; when the integral over `(1, ∞)` does not
-converge, both sides carry its junk value `0`. When `f` is moreover locally integrable on
-`(0, ∞)` and satisfies the remainder bound `f_{n+1}(t) = O(t^{-n-2})`, it converges absolutely,
-and the left side is then the limit of
-`mellinContAtTop f a (k ↦ k + 1) (n + 1) w + a_n / (w - n - 1)` as `w → n + 1` within the
-closed half-plane `Re w ≥ n + 1`, where the integrability of `tⁿ f(t)` on `(0, 1]` makes the
-integral over `(0, 1]` converge (`TauCeti.tendsto_mellinContAtTop_add_inv_smul_of_integrableOn`
-with `σ = n + 1`). For complete `E` this is the finite part of DLMF 2.6.29 at `n + 1`; see
-`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add_of_lt` for every candidate pole. -/
+/-- At $`n + 1`, the continued Mellin transform through $`n + 1` terms of an expansion with
+exponents $`k + 1` is $`\int_0^1 t^n f_n(t)\,dt + \int_1^\infty t^n f_{n+1}(t)\,dt`: the term
+$`k = n`, whose candidate pole is at $`n + 1`, drops out of the defining formula. This is an
+identity of the Bochner integrals in that formula, which needs no hypothesis at $`+\infty`; when the
+integral over $`(1, \infty)` does not converge, both sides carry its junk value $`0`. When {lean}`f`
+is moreover locally integrable on $`(0, \infty)` and satisfies the remainder bound
+$`f_{n+1}(t) = O(t^{-n-2})`, it converges absolutely, and the left side is then the limit of
+$`\operatorname{mellinContAtTop}(f, a, k \mapsto k + 1, n + 1, w) + a_n / (w - n - 1)` as
+$`w \to n + 1` within the closed half-plane $`\operatorname{Re} w \ge n + 1`, where the
+integrability of $`t^n f(t)` on $`(0, 1]` makes the integral over $`(0, 1]` converge
+({name}`TauCeti.tendsto_mellinContAtTop_add_inv_smul_of_integrableOn` with $`\sigma = n + 1`). For
+complete {lean}`E` this is the finite part of DLMF 2.6.29 at $`n + 1`; see
+{forward}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add_of_lt` for every candidate pole.
+-/
 theorem mellinContAtTop_natCast_add_one_eq_integral_add [CompleteSpace E] {n : ℕ}
     (h₀ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ n • f t) (Ioc 0 1)) :
     mellinContAtTop f a (fun k ↦ (k : ℂ) + 1) (n + 1) ((n : ℂ) + 1) =
@@ -889,12 +940,12 @@ theorem mellinContAtTop_natCast_add_one_eq_integral_add [CompleteSpace E] {n : �
   simp only [add_sub_cancel_right, cpow_natCast]
   abel
 
-/-- **The finite parts at the candidate poles `s + 1`, evaluated** (DLMF 2.6.29). Let `f` be
-locally integrable on `(0, ∞)` with `f(t) - ∑_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as `t → +∞`, and
-let `s < n` with `tˢ f(t)` integrable on `(0, 1]`. Then the continued Mellin transform through
-`n` terms at its candidate pole `s + 1`, with the singular term dropped, is
-`∫₀¹ tˢ f_s(t) dt + ∫₁^∞ tˢ f_{s+1}(t) dt`, where `f_j(t) = f(t) - ∑_{k<j} a_k t^{-k-1}`; both
-integrals converge absolutely. -/
+/-- *The finite parts at the candidate poles $`s + 1`, evaluated* (DLMF 2.6.29). Let {lean}`f` be
+locally integrable on $`(0, \infty)` with $`f(t) - \sum_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as
+$`t \to +\infty`, and let $`s < n` with $`t^s f(t)` integrable on $`(0, 1]`. Then the continued
+Mellin transform through {lean}`n` terms at its candidate pole $`s + 1`, with the singular term
+dropped, is $`\int_0^1 t^s f_s(t)\,dt + \int_1^\infty t^s f_{s+1}(t)\,dt`, where
+$`f_j(t) = f(t) - \sum_{k<j} a_k t^{-k-1}`; both integrals converge absolutely. -/
 theorem mellinContAtTop_natCast_add_one_eq_integral_add_of_lt [CompleteSpace E]
     (hf : LocallyIntegrableOn f (Ioi 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + 1)) • a k) =O[atTop]
@@ -918,15 +969,19 @@ theorem mellinContAtTop_natCast_add_one_eq_integral_add_of_lt [CompleteSpace E]
       exact_mod_cast Nat.add_lt_add_right hk 1]
   exact mellinContAtTop_natCast_add_one_eq_integral_add h₀
 
-/-- **The finite parts at the candidate poles `s + 1`** (DLMF 2.6.29). Let `f` be locally
-integrable on `[0, ∞)` with `f(t) - ∑_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as `t → +∞`, the
-hypotheses of `TauCeti.stieltjes_eq_log`, and let `𝓜f = mellinContAtTop f a (k ↦ k + 1) n`.
-For `s < n`, `𝓜f(w) + a_s / (w - s - 1)` tends to
-`d_s = mellinContAtTop f a (k ↦ k + 1) n (s + 1)` as `w → s + 1` within the closed half-plane
-`Re w ≥ 1`, where `∫₀¹ t^{w-1} f(t) dt` converges because `f` is integrable on `(0, 1]`. For
-`s ≥ 1` this half-plane is a neighbourhood of `s + 1`; at `s = 0` the continued transform `𝓜f(w)`
-need not be defined for `Re w < 1`. The integrals in `mellinContAtTop` are Bochner integrals, so
-`d_s` is the finite part of DLMF 2.6.29 when `E` is complete, as in `TauCeti.stieltjes_eq_log`. -/
+/-- *The finite parts at the candidate poles $`s + 1`* (DLMF 2.6.29). Let {lean}`f` be locally
+integrable on $`[0, \infty)` with $`f(t) - \sum_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as
+$`t \to +\infty`, the hypotheses of
+{name (scope := "TauCeti.Analysis.MellinTransform.Stieltjes")}`TauCeti.stieltjes_eq_log`, and let
+$`\mathcal{M}f =` {lean}`mellinContAtTop f a (fun k : ℕ ↦ (k : ℂ) + 1) n`. For $`s < n`,
+$`\mathcal{M}f(w) + a_s / (w - s - 1)` tends to $`d_s =`
+{lean}`mellinContAtTop f a (fun k : ℕ ↦ (k : ℂ) + 1) n ((s : ℂ) + 1)` as $`w \to s + 1` within the
+closed half-plane $`\operatorname{Re} w \ge 1`, where $`\int_0^1 t^{w-1} f(t)\,dt` converges because
+{lean}`f` is integrable on $`(0, 1]`. For $`s \ge 1` this half-plane is a neighbourhood of $`s + 1`;
+at $`s = 0` the continued transform $`\mathcal{M}f(w)` need not be defined for
+$`\operatorname{Re} w < 1`. The integrals in {name}`mellinContAtTop` are Bochner integrals, so
+$`d_s` is the finite part of DLMF 2.6.29 when {lean}`E` is complete, as in
+{name (scope := "TauCeti.Analysis.MellinTransform.Stieltjes")}`TauCeti.stieltjes_eq_log`. -/
 theorem tendsto_mellinContAtTop_natCast_add_one_add_inv_smul (hf : LocallyIntegrableOn f (Ici 0))
     {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + 1)) • a k) =O[atTop]

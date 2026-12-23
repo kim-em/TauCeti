@@ -8,30 +8,35 @@ module
 public import Mathlib.Topology.Germ
 public import TauCeti.Algebra.Algebra.Rat
 public import TauCeti.Analysis.Normed.Algebra.Logarithm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the local logarithm
 
-This file proves that continuous ring homomorphisms commute with `NormedSpace.log` wherever
+This file proves that continuous ring homomorphisms commute with {name}`NormedSpace.log` wherever
 the source logarithm series is summable. On the open unit ball about one this gives a local
 identity, which also yields an equality of germs at one.
 
 ## Main results
 
-* `NormedSpace.map_logSeries_apply`: naturality of each homogeneous term.
-* `NormedSpace.map_log_of_summable`: naturality wherever the source series is summable.
-* `NormedSpace.map_log_of_mem_ball`: naturality on the open unit ball about one.
-* `NormedSpace.eventually_map_log`: naturality near one.
-* `NormedSpace.map_log_germ`: naturality as an equality of germs.
-* `NormedSpace.map_log_germ_continuousMapClass`: the `simp` form of `map_log_germ`.
-* `NormedSpace.algebraMap_log_comm_of_mem_ball`: the structure map of a normed algebra commutes
-  with `log` on the open unit ball about one of the scalar field.
-* `RingEquiv.map_log_of_continuous`: a ring isomorphism that is a homeomorphism commutes with
-  `log` everywhere.
+* {forward}`NormedSpace.map_logSeries_apply`: naturality of each homogeneous term.
+* {forward}`NormedSpace.map_log_of_summable`: naturality wherever the source series is summable.
+* {forward}`NormedSpace.map_log_of_mem_ball`: naturality on the open unit ball about one.
+* {forward}`NormedSpace.eventually_map_log`: naturality near one.
+* {forward}`NormedSpace.map_log_germ`: naturality as an equality of germs.
+* {forward}`NormedSpace.map_log_germ_continuousMapClass`: the {tactic}`simp` form of
+  {forward (full := NormedSpace.map_log_germ)}`map_log_germ`.
+* {forward}`NormedSpace.algebraMap_log_comm_of_mem_ball`: the structure map of a normed algebra
+  commutes with $`\log` on the open unit ball about one of the scalar field.
+* {forward}`RingEquiv.map_log_of_continuous`: a ring isomorphism that is a homeomorphism commutes
+  with $`\log` everywhere.
 
 ## See also
 
-* `NormedSpace.map_exp_of_mem_ball` in Mathlib's exponential naturality development.
+* {name (scope := "Mathlib.Analysis.Normed.Algebra.Exponential")}`NormedSpace.map_exp_of_mem_ball`
+  in Mathlib's exponential naturality development.
 -/
 
 public section
@@ -48,7 +53,7 @@ variable {𝕂 𝕃 A B : Type*} [Field 𝕂] [CharZero 𝕂] [Field 𝕃] [Char
 variable [Ring A] [Algebra 𝕂 A] [TopologicalSpace A] [IsTopologicalRing A]
 variable [Ring B] [Algebra 𝕃 B] [TopologicalSpace B] [IsTopologicalRing B]
 
-/-- Ring homomorphisms commute with each homogeneous term of `logSeries`. -/
+/-- Ring homomorphisms commute with each homogeneous term of {name}`logSeries`. -/
 theorem map_logSeries_apply {F : Type*} [FunLike F A B] [RingHomClass F A B]
     (f : F) {n : ℕ} (v : Fin n → A) :
     f (logSeries 𝕂 A n v) = logSeries 𝕃 B n (f ∘ v) := by
@@ -84,21 +89,21 @@ section Normed
 variable {A B : Type*} [NormedRing A] [NormedAlgebra ℚ A] [CompleteSpace A]
 variable [Ring B] [TopologicalSpace B] [IsTopologicalRing B] [T2Space B]
 
-/-- Continuous ring homomorphisms commute with `log` on the open unit ball about one. -/
+/-- Continuous ring homomorphisms commute with {name}`log` on the open unit ball about one. -/
 theorem map_log_of_mem_ball {F : Type*} [FunLike F A B] [RingHomClass F A B]
     (f : F) (hf : Continuous f) {x : A} (hx : x ∈ Metric.ball (1 : A) 1) :
     f (log x) = log (f x) := by
   have hx' : ‖x - 1‖ < 1 := by simpa [Metric.mem_ball, dist_eq_norm] using hx
   exact map_log_of_summable f hf (logSeries_summable_of_norm_lt_one ℚ A hx')
 
-/-- A continuous ring homomorphism commutes with `log` near one. -/
+/-- A continuous ring homomorphism commutes with {name}`log` near one. -/
 theorem eventually_map_log {F : Type*} [FunLike F A B] [RingHomClass F A B]
     (f : F) (hf : Continuous f) :
     ∀ᶠ x in 𝓝 (1 : A), f (log x) = log (f x) := by
   filter_upwards [Metric.ball_mem_nhds (1 : A) zero_lt_one] with x hx
   exact map_log_of_mem_ball f hf hx
 
-/-- Continuous ring homomorphisms commute with the germ of `log` at one. -/
+/-- Continuous ring homomorphisms commute with the germ of {name}`log` at one. -/
 theorem map_log_germ {F : Type*} [FunLike F A B] [RingHomClass F A B]
     (f : F) (hf : Continuous f) :
     (↑(f ∘ log) : Germ (𝓝 (1 : A)) B) =
@@ -108,8 +113,9 @@ theorem map_log_germ {F : Type*} [FunLike F A B] [RingHomClass F A B]
   filter_upwards [eventually_map_log f hf] with x hx
   exact hx
 
-/-- Continuous ring homomorphisms in a `ContinuousMapClass` commute with the germ of `log` at
-one. This is the `simp` form of `map_log_germ`, which takes an explicit continuity proof. -/
+/-- Continuous ring homomorphisms in a {name}`ContinuousMapClass` commute with the germ of
+{name}`log` at one. This is the {tactic}`simp` form of {name}`map_log_germ`, which takes an explicit
+continuity proof. -/
 @[simp]
 theorem map_log_germ_continuousMapClass {F : Type*} [FunLike F A B]
     [ContinuousMapClass F A B] [RingHomClass F A B] (f : F) :
@@ -125,9 +131,9 @@ section AlgebraMap
 variable {𝕂 A : Type*} [NontriviallyNormedField 𝕂] [CharZero 𝕂] [CompleteSpace 𝕂]
   [NormedRing A] [NormedAlgebra 𝕂 A]
 
-/-- The structure map of a normed algebra commutes with `log` on the open unit ball about one of
-the scalar field. No condition is put on `‖(1 : A)‖`, so `algebraMap 𝕂 A x` need not lie in the
-open unit ball about one of `A`. -/
+/-- The structure map of a normed algebra commutes with {name}`log` on the open unit ball about one
+of the scalar field. No condition is put on $`\|(1 : A)\|`, so {lean}`algebraMap 𝕂 A x` need not lie
+in the open unit ball about one of {lean}`A`. -/
 theorem algebraMap_log_comm_of_mem_ball {x : 𝕂} (hx : x ∈ Metric.ball (1 : 𝕂) 1) :
     algebraMap 𝕂 A (log x) = log (algebraMap 𝕂 A x) := by
   have hx' : ‖x - 1‖ < 1 := by simpa [Metric.mem_ball, dist_eq_norm] using hx
@@ -144,10 +150,10 @@ section RingEquiv
 variable {A B : Type*} [Ring A] [TopologicalSpace A] [IsTopologicalRing A]
   [Ring B] [TopologicalSpace B] [IsTopologicalRing B] [T2Space B]
 
-/-- A ring isomorphism that is a homeomorphism commutes with `log` everywhere. The logarithm
-series of `x` is mapped termwise to that of `σ x`, and `σ` preserves summability and `tsum`
-because it has a continuous inverse. When `A` has no `ℚ`-algebra structure, neither has `B`, and
-both sides are `0`. -/
+/-- A ring isomorphism that is a homeomorphism commutes with {name}`log` everywhere. The logarithm
+series of {lean}`x` is mapped termwise to that of {lean}`σ x`, and {lean}`σ` preserves summability
+and {name}`tsum` because it has a continuous inverse. When {lean}`A` has no $`\mathbb{Q}`-algebra
+structure, neither has {lean}`B`, and both sides are $`0`. -/
 theorem _root_.RingEquiv.map_log_of_continuous (σ : A ≃+* B) (hσ : Continuous σ)
     (hσ' : Continuous σ.symm) (x : A) : σ (log x) = log (σ x) := by
   by_cases hQ : Nonempty (Algebra ℚ A)

@@ -22,7 +22,7 @@ set_option doc.verso true
 Combining an integral adjugate lift of a conjugated diagonal weight projector with a
 denominator-clearing multiplier $`\kappa : B` ($`\theta \kappa \ne 0`) yields coefficients
 $`z : \iota \to K` of norm $`\le 1` recovering every compatible weight multiplicity
-`|{i | w = k₁ i}|` from traces up to $`(\theta \kappa)^{-1}`.
+$`|\{i \mid w = k_1(i)\}|` from traces up to $`(\theta \kappa)^{-1}`.
 
 ## Main results
 
@@ -31,8 +31,8 @@ $`z : \iota \to K` of norm $`\le 1` recovering every compatible weight multiplic
 
 ## Provenance
 
-Adapted and generalized from `New.Period.exists_uniform_trace_sum_eq_jump` in
-[src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] of `grh-lean`
+Adapted and generalized from the source's uniform trace-sum jump theorem in
+[src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] of the grh-lean project
 (https://github.com/lsernau/grh-lean at commit
 [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
 PBC).
@@ -49,12 +49,13 @@ open Matrix
 
 /-- Bounded-denominator trace formula for weight multiplicities: given an integral adjugate lift of
 the conjugated weight projector and a multiplier $`\kappa : B` ({lean}`θ κ ≠ 0`) satisfying
-{lean}`hbound` (`‖θ (κ * z)‖ ≤ 1` whenever $`e \cdot z` lies in the image of {lean}`O`), there exist
-coefficients $`z : \iota \to K` with $`\|z s\| \le 1` such that
-`(θ κ)⁻¹ * ∑ s, z s * (u (ε s)).trace = |{i | w = k₁ i}|` for every unit matrix $`P`, weight map
-$`k_1`, and family `u : T → Matrix κ' κ' K` with `u x = 1` whose entries
+{lean}`hbound` ($`\|\theta(\kappa z)\| \le 1` whenever $`e \cdot z` lies in the image of {lean}`O`),
+there exist coefficients $`z : \iota \to K` with $`\|z s\| \le 1` such that
+$`(\theta(\kappa))^{-1} \cdot \sum_s z(s) \cdot \operatorname{trace}(u(\varepsilon(s))) = |\{i \mid w = k_1(i)\}|`
+for every unit matrix $`P`, weight map $`k_1`, and family
+$`u : T \to \operatorname{Matrix}(\kappa', \kappa', K)` with $`u(x) = 1` whose entries
 $`((P^{-1} \cdot u \cdot)(i, c))` agree with functionals in the {lean}`K`-span of
-`β '' {l | k l = k₁ i}`. -/
+$`\beta(\{l \mid k(l) = k_1(i)\})`. -/
 theorem exists_forall_norm_le_one_and_inv_mul_sum_mul_trace_eq_card_filter
     {R₀ A S B K T ι α : Type*} [CommSemiring R₀] [CommSemiring A] [CommRing S] [CommRing B]
     [NormedField K] [Algebra R₀ B] [Algebra R₀ K] [Algebra A S] [Algebra A B]

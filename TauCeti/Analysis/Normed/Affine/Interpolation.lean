@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import TauCeti.LinearAlgebra.AffineSpace.Independent
 
+set_option doc.verso true
+
 /-!
 # Affine interpolation on independent points
 
@@ -18,9 +20,9 @@ affine map that is injective on a set with affinely independent image has a cont
 left inverse on the affine span of that set, hence on its convex hull. This allows inverse
 simplicial maps to be checked one simplex at a time.
 
-The extension is the algebraic one, `AffineIndependent.exists_affineMap_apply_eq`, whose linear
-part is continuous because the space is finite-dimensional. See Rourke--Sanderson, *Introduction
-to Piecewise-Linear Topology*, Chapter 1, for affine maps of simplices.
+The extension is the algebraic one, {name}`AffineIndependent.exists_affineMap_apply_eq`, whose
+linear part is continuous because the space is finite-dimensional. See Rourke--Sanderson,
+*Introduction to Piecewise-Linear Topology*, Chapter 1, for affine maps of simplices.
 -/
 
 public section

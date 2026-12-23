@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Coboundary
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded Hochschild cohomology
 
@@ -17,8 +19,9 @@ of the differential; its coboundaries are zero in degree zero and the range of t
 differential otherwise. The cohomology is their algebraic quotient, without taking the closure
 of the coboundaries. In particular, no Hausdorff or Banach structure is asserted on cohomology.
 
-The coefficient actions are the bounded bilinear maps `L R : A →L[𝕜] E →L[𝕜] E` used by
-`ContinuousLinearMap.hochschildBimoduleCoboundary`. They need not be unital or contractive.
+The coefficient actions are the bounded bilinear maps $`L` and $`R` (each a continuous linear map
+from $`A` to the continuous linear endomorphisms of $`E`, over $`𝕜`) used by
+{name}`ContinuousLinearMap.hochschildBimoduleCoboundary`. They need not be unital or contractive.
 Neither completeness nor a unit of the algebra is needed here.
 
 The class map and its universal property use the general module-complex API. In degree zero
@@ -29,8 +32,8 @@ derivation, without imposing closedness on the space of inner derivations.
 
 ## References
 
-* B. E. Johnson, *Cohomology in Banach algebras*, Mem. Amer. Math. Soc. 127 (1972).
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.8.
+* B. E. Johnson, _Cohomology in Banach algebras_, Mem. Amer. Math. Soc. 127 (1972).
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.8.
 -/
 
 public section
@@ -105,7 +108,7 @@ def hochschildBimoduleCochainComplex : CochainComplex (ModuleCat 𝕜) ℕ :=
     fun _ ↦ ModuleCat.hom_ext <| congrArg ContinuousLinearMap.toLinearMap
       (hochschildBimoduleCoboundary_comp_hochschildBimoduleCoboundary L R hL hR hLR)
 
-/-- The degree-`n` term is the space of bounded `n`-multilinear cochains. -/
+/-- The degree-{lean}`n` term is the space of bounded {lean}`n`-multilinear cochains. -/
 def hochschildBimoduleCochainComplexXIso (n : ℕ) :
     (hochschildBimoduleCochainComplex L R hL hR hLR).X n ≅
       ModuleCat.of 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E) :=
@@ -297,7 +300,7 @@ private def zeroCocyclesEquiv : hochschildBimoduleCocycles L R 0 ≃ₗ[𝕜]
     mk_surjective L R hL hR hLR 0⟩
 
 /-- Degree-zero bounded cohomology is the centre of the coefficient bimodule, realized as
-`ker (x ↦ (a ↦ L a x - R a x))`. -/
+$`\ker (x \mapsto (a \mapsto L a x - R a x))`. -/
 def zeroEquiv : hochschildBimoduleCohomology L R hL hR hLR 0 ≃ₗ[𝕜] (L - R).flip.ker :=
   (zeroCocyclesEquiv L R hL hR hLR).symm.trans <|
     (continuousMultilinearCurryFin0 𝕜 A E).toLinearEquiv.ofSubmodules

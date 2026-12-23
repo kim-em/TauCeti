@@ -11,21 +11,23 @@ public import TauCeti.Analysis.Meromorphic.DifferenceEquation.PoleBound
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 
+set_option doc.verso true
+
 /-!
 # Stokes transitions on overlaps of admissible domains
 
-Given two pole-bounded gauges from a common model to the same system, for contracting `q` (‖q‖ < 1),
-the transition `F⁻¹ * G` is holomorphic, block upper unitriangular and horizontal for the model.
-On a triple overlap the transitions satisfy the cocycle identity. These statements
-take the gauges as inputs and do not require a choice of summation procedure.
+Given two pole-bounded gauges from a common model to the same system, for contracting $`q` (‖q‖ <
+1), the transition $`F^{-1} \cdot G` is holomorphic, block upper unitriangular and horizontal for
+the model. On a triple overlap the transitions satisfy the cocycle identity. These statements take
+the gauges as inputs and do not require a choice of summation procedure.
 
 ## References
 
 * J. Sauloy, *Classification analytique locale des équations aux q-différences de pentes
-  arbitraires*, Ann. Fac. Sci. Toulouse **33** (2024), 647–679, after Corollary 3.4.
+  arbitraires*, Ann. Fac. Sci. Toulouse *33* (2024), 647–679, after Corollary 3.4.
   https://doi.org/10.5802/afst.1784
-* J.-P. Ramis, J. Sauloy, C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), §4.4.
+* J.-P. Ramis, J. Sauloy, C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), §4.4.
 -/
 
 public section
@@ -119,7 +121,7 @@ theorem blockUnitriangular_stokesTransition (hF : HasSlopePoleBound q μ c F)
   TauCeti.blockUnitriangular_stokesTransition
     (hF.blockUnitriangular hz.1) (hG.blockUnitriangular hz.2)
 
-/-- For contracting `q`, the transition is holomorphic on the overlap. -/
+/-- For contracting {lean}`q`, the transition is holomorphic on the overlap. -/
 theorem analyticOnNhd_stokesTransition (hq : ‖(q : ℂ)‖ < 1)
     (hF : HasSlopePoleBound q μ c F) (hG : HasSlopePoleBound q μ d G) (i j : ι) :
     AnalyticOnNhd ℂ (fun z ↦ (stokesTransition F G z) i j)

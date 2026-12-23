@@ -14,37 +14,42 @@ import TauCeti.Analysis.Asymptotics.TruncatedPowerSeries
 import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Topology.Algebra.Field
 import TauCeti.Topology.Algebra.Polynomial.AlgebraMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric Baker--Campbell--Hausdorff formula to third order
 
-In a complete normed algebra `𝔸` over `ℝ` or `ℂ` (more generally, over a nontrivially normed
-field with continuous `ℚ`-scalar multiplication), the symmetric product of exponentials satisfies
+In a complete normed algebra $`\mathbb{A}` over $`\mathbb{R}` or $`\mathbb{C}` (more generally, over
+a nontrivially normed field with continuous $`\mathbb{Q}`-scalar multiplication), the symmetric
+product of exponentials satisfies
 
-`exp (t/2 • A) * exp (t • B) * exp (t/2 • A) = exp (t • (A + B) + t ^ 3 • D) + O(t ^ 5)`
+$`\exp (t/2 \cdot A) \cdot \exp (t \cdot B) \cdot \exp (t/2 \cdot A) = \exp (t \cdot (A + B) + t^3 \cdot D) + O(t^5)`
 
-as `t → 0`, with `D = -[A, [A, B]] / 24 + [B, [B, A]] / 12` and `[X, Y] = X * Y - Y * X`. This is
-the third-order symmetric Baker--Campbell--Hausdorff formula behind the Strang splitting: the
-terms of even degree cancel, so the local error of the symmetric splitting is of order three.
+as $`t \to 0`, with $`D = -[A, [A, B]] / 24 + [B, [B, A]] / 12` and
+$`[X, Y] = X \cdot Y - Y \cdot X`. This is the third-order symmetric Baker--Campbell--Hausdorff
+formula behind the Strang splitting: the terms of even degree cancel, so the local error of the
+symmetric splitting is of order three.
 
-The proof truncates each exponential after its terms of degree four. The truncations are
-polynomials in `t` with coefficients in `𝔸`, evaluated at the central element `algebraMap t`;
-their product differs from the truncation of the right-hand side by a polynomial divisible by
-`X ^ 5`, which is a finite coefficient computation. The truncation errors are `O(t ^ 5)` by the
-Taylor estimate for the exponential.
+The proof truncates each exponential after its terms of degree four. The truncations are polynomials
+in $`t` with coefficients in $`\mathbb{A}`, evaluated at the central element
+{forward_lean}`algebraMap t`; their product differs from the truncation of the right-hand side by a
+polynomial divisible by $`X^5`, which is a finite coefficient computation. The truncation errors are
+$`O(t^5)` by the Taylor estimate for the exponential.
 
 ## Main results
 
-* `TauCeti.exp_strang_sub_exp_isBigO`: the symmetric Baker--Campbell--Hausdorff formula to third
-  order.
+* {forward}`TauCeti.exp_strang_sub_exp_isBigO`: the symmetric Baker--Campbell--Hausdorff formula to
+  third order.
 
 ## References
 
-* E. Hairer, C. Lubich and G. Wanner, *Geometric Numerical Integration*, 2nd ed., Springer, 2006,
+* E. Hairer, C. Lubich and G. Wanner, _Geometric Numerical Integration_, 2nd ed., Springer, 2006,
   Section III.4.2, equations (4.14)–(4.15), pp. 86–87.
-* Adapted from the user project `lean-NASC` (https://github.com/bjbraams/lean-NASC), file
-  `NASC/StiffAndGeometric/GeometricIntegration.lean`, theorem
-  `NASC.strang_exp_sub_corrected_exp_isBigO`.
+* Adapted from the user project lean-NASC (https://github.com/bjbraams/lean-NASC), file
+  NASC/StiffAndGeometric/GeometricIntegration.lean, theorem
+  giving the source's $`O(t^5)` bound for the Strang splitting against the corrected exponential.
 -/
 
 public section
@@ -61,12 +66,12 @@ section Algebraic
 variable {𝕂 𝔸 : Type*} [Field 𝕂] [Ring 𝔸] [Algebra 𝕂 𝔸]
 
 variable (𝕂) in
-/-- The truncation `1 + P + P ^ 2 / 2 + P ^ 3 / 6 + P ^ 4 / 24` of the exponential series. -/
+/-- The truncation $`1 + P + P^2 / 2 + P^3 / 6 + P^4 / 24` of the exponential series. -/
 private def expTrunc {R : Type*} [Ring R] [Module 𝕂 R] (P : R) : R :=
   1 + P + (2⁻¹ : 𝕂) • P ^ 2 + (6⁻¹ : 𝕂) • P ^ 3 + (24⁻¹ : 𝕂) • P ^ 4
 
 variable (𝕂) in
-/-- The cubic correction `-[A, [A, B]] / 24 + [B, [B, A]] / 12` of the symmetric
+/-- The cubic correction $`-[A, [A, B]] / 24 + [B, [B, A]] / 12` of the symmetric
 Baker--Campbell--Hausdorff formula. -/
 private def strangCorrection (A B : 𝔸) : 𝔸 :=
   -(1 / 24 : 𝕂) • (A * (A * B - B * A) - (A * B - B * A) * A) +
@@ -80,7 +85,7 @@ private def strangDefect (A B : 𝔸) : 𝔸[X] :=
       expTrunc 𝕂 (monomial 1 ((1 / 2 : 𝕂) • A)) -
     expTrunc 𝕂 (monomial 1 (A + B) + monomial 3 (strangCorrection 𝕂 A B))
 
-/-- The coefficients of degree below four of `strangDefect` vanish. -/
+/-- The coefficients of degree below four of {name}`strangDefect` vanish. -/
 private theorem coeff_strangDefect_of_lt_four [CharZero 𝕂] (A B : 𝔸) {d : ℕ} (hd : d < 4) :
     (strangDefect 𝕂 A B).coeff d = 0 := by
   interval_cases d <;>
@@ -93,7 +98,7 @@ private theorem coeff_strangDefect_of_lt_four [CharZero 𝕂] (A B : 𝔸) {d : 
       smul_mul_assoc, smul_smul, mul_assoc] <;>
     module
 
-/-- The coefficient of degree four of `strangDefect` vanishes. -/
+/-- The coefficient of degree four of {name}`strangDefect` vanishes. -/
 private theorem coeff_strangDefect_four [CharZero 𝕂] (A B : 𝔸) :
     (strangDefect 𝕂 A B).coeff 4 = 0 := by
   simp only [strangDefect, expTrunc, strangCorrection, coeff_sub, coeff_add,
@@ -105,12 +110,12 @@ private theorem coeff_strangDefect_four [CharZero 𝕂] (A B : 𝔸) :
     smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc]
   module
 
-/-- `X ^ 5` divides `strangDefect`: the two truncations agree in every degree below five. -/
+/-- $`X^5` divides {name}`strangDefect`: the two truncations agree in every degree below five. -/
 private theorem X_pow_five_dvd_strangDefect [CharZero 𝕂] (A B : 𝔸) : X ^ 5 ∣ strangDefect 𝕂 A B :=
   X_pow_dvd_iff.mpr fun _ hd ↦ (Nat.lt_succ_iff_lt_or_eq.mp hd).elim
     (coeff_strangDefect_of_lt_four A B) fun h ↦ h ▸ coeff_strangDefect_four A B
 
-/-- Evaluation at `algebraMap 𝕂 𝔸 t` commutes with the truncated exponential. -/
+/-- Evaluation at {lean}`algebraMap 𝕂 𝔸 t` commutes with the truncated exponential. -/
 private theorem evalAlgebraMapRingHom_expTrunc (t : 𝕂) (P : 𝔸[X]) :
     evalAlgebraMapRingHom 𝔸 t (expTrunc 𝕂 P) = expTrunc 𝕂 (evalAlgebraMapRingHom 𝔸 t P) := by
   have h (c : 𝕂) (Q : 𝔸[X]) :
@@ -122,8 +127,9 @@ end Algebraic
 
 variable {𝕂 𝔸 : Type*} [NontriviallyNormedField 𝕂] [NormedRing 𝔸] [NormedAlgebra 𝕂 𝔸]
 
-/-- The exponential of a polynomial without constant term, evaluated at `algebraMap 𝕂 𝔸 t`,
-agrees with the evaluation of its truncated exponential polynomial up to `O(t ^ 5)`. -/
+/-- The exponential of a polynomial without constant term, evaluated at {lean}`algebraMap 𝕂 𝔸`
+applied to $`t`, agrees with the evaluation of its truncated exponential polynomial up to $`O(t^5)`.
+-/
 private theorem isBigO_exp_evalAlgebraMapRingHom_sub [ContinuousSMul ℚ 𝕂] [CompleteSpace 𝔸]
     (P : 𝔸[X]) (hP : P.coeff 0 = 0) :
     (fun t : 𝕂 ↦ exp (evalAlgebraMapRingHom 𝔸 t P) - evalAlgebraMapRingHom 𝔸 t (expTrunc 𝕂 P))
@@ -138,10 +144,11 @@ private theorem isBigO_exp_evalAlgebraMapRingHom_sub [ContinuousSMul ℚ 𝕂] [
   · rw [evalAlgebraMapRingHom_expTrunc]
     simp [expTrunc, Finset.sum_range_succ, Nat.factorial]
 
-/-- **The symmetric Baker--Campbell--Hausdorff formula to third order.** In a complete normed
-algebra over `ℝ` or `ℂ` (or any nontrivially normed field with continuous `ℚ`-scalar
-multiplication), `exp (t/2 • A) * exp (t • B) * exp (t/2 • A) = exp (t • (A + B) + t ^ 3 • D) +
-O(t ^ 5)` as `t → 0`, with `D = -[A, [A, B]] / 24 + [B, [B, A]] / 12`. -/
+/-- *The symmetric Baker--Campbell--Hausdorff formula to third order.* In a complete normed algebra
+over $`\mathbb{R}` or $`\mathbb{C}` (or any nontrivially normed field with continuous
+$`\mathbb{Q}`-scalar multiplication),
+$`\exp(\tfrac{t}{2} \cdot A) \exp(t \cdot B) \exp(\tfrac{t}{2} \cdot A) = \exp(t \cdot (A + B) + t^3 \cdot D) + O(t^5)`
+as $`t \to 0`, with $`D = -[A, [A, B]] / 24 + [B, [B, A]] / 12`. -/
 theorem exp_strang_sub_exp_isBigO [ContinuousSMul ℚ 𝕂] [CompleteSpace 𝔸] (A B : 𝔸) :
     (fun t : 𝕂 ↦ exp ((t / 2) • A) * exp (t • B) * exp ((t / 2) • A) -
         exp (t • (A + B) + t ^ 3 • (-(1 / 24 : 𝕂) • (A * (A * B - B * A) - (A * B - B * A) * A) +

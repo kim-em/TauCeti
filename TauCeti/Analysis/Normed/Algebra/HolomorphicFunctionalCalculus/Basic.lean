@@ -10,47 +10,58 @@ public import Mathlib.Topology.ContinuousMap.Compact
 public import TauCeti.Analysis.Complex.HolomorphicFunctions.Germ
 public import TauCeti.Analysis.Contour.Cycle.Grid
 public import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Cycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic germ calculus
 
-For an element `a` of a complex Banach algebra, `holomorphicCalculus a` is a unital
-complex-algebra homomorphism from holomorphic germs near its spectrum to the algebra.
-Its restrictions to open domains are continuous for the compact-open topology, with an
-explicit contour norm bound. It sends the coordinate germ to `a`. Its value is the
-normalized resolvent integral over any null-homologous cycle in the holomorphic domain
-that avoids the spectrum and winds once around it. Thus it is independent of the
-representative, the domain, and the cycle.
+For an element $`a` of a complex Banach algebra,
+{forward (full := TauCeti.holomorphicCalculus)}`holomorphicCalculus` applied to $`a` is a unital
+complex-algebra homomorphism from holomorphic germs near its spectrum to the algebra. Its
+restrictions to open domains are continuous for the compact-open topology, with an explicit contour
+norm bound. It sends the coordinate germ to $`a`. Its value is the normalized resolvent integral
+over any null-homologous cycle in the holomorphic domain that avoids the spectrum and winds once
+around it. Thus it is independent of the representative, the domain, and the cycle.
 
-The construction first gives `holomorphicCalculusOn a U hU` on holomorphic functions
-on an open neighbourhood `U` of the spectrum, then descends along restriction to germs.
-Multiplicativity uses two nested grid cycles, not a connectedness assumption on the
-spectrum. The zero algebra and its empty spectrum are included. No normalization of
-the norm of the identity is assumed.
+The construction first gives
+{forward (full := TauCeti.holomorphicCalculusOn)}`holomorphicCalculusOn` applied to $`a`, $`U` and
+the openness hypothesis $`hU` on holomorphic functions on an open neighbourhood $`U` of the
+spectrum, then descends along restriction to germs. Multiplicativity uses two nested grid cycles,
+not a connectedness assumption on the spectrum. The zero algebra and its empty spectrum are
+included. No normalization of the norm of the identity is assumed.
 
 This file also establishes the core algebraic and functorial properties—commutation, naturality,
 and scalar specialization from the contour definition, character evaluation from naturality and
-scalar point evaluation (`AlgHom.map_holomorphicCalculus_eq_eval`), and resolvent/rational
+scalar point evaluation ({forward}`AlgHom.map_holomorphicCalculus_eq_eval`), and resolvent/rational
 evaluation formulas as algebraic consequences of coordinate evaluation (via
-`AlgHom.map_holomorphicGermsOfFun_*`):
-* **Commutation**: every element commuting with `a` commutes with `f(a)`, and values of the
+{name}`AlgHom.map_holomorphicGermsOfFun_sub_inv_eq_resolvent`,
+{name}`AlgHom.map_holomorphicGermsOfFun_inv` and {name}`AlgHom.map_holomorphicGermsOfFun_div`):
+* *Commutation*: every element commuting with $`a` commutes with $`f(a)`, and values of the
   calculus at commuting elements commute with one another.
-* **Naturality**: continuous unital complex-algebra homomorphisms and equivalences commute with
-  `holomorphicCalculusOn` and `holomorphicCalculus`.
-* **Resolvent kernels and rational functions**: `holomorphicCalculus a` evaluates `(w - ·)⁻¹` to
-  `resolvent a w` for `w ∉ spectrum ℂ a` (and `holomorphicCalculusOn a U ha` does so for `w ∉ U`),
-  and sends reciprocals, quotients `f(z) / g(z)`, and rational functions `p(z) / q(z)` (with
-  denominator nonvanishing on `spectrum ℂ a`) to `f(a)⁻¹`, `f(a) g(a)⁻¹`, and `p(a) q(a)⁻¹`.
-* **Scalar specialization**: on `ℂ`, the calculus is point evaluation, so any complex character on
-  a Banach algebra evaluates the calculus by point evaluation at the character value.
+* *Naturality*: continuous unital complex-algebra homomorphisms and equivalences commute with
+  {forward (full := TauCeti.holomorphicCalculusOn)}`holomorphicCalculusOn` and
+  {forward (full := TauCeti.holomorphicCalculus)}`holomorphicCalculus`.
+* *Resolvent kernels and rational functions*:
+  {forward (full := TauCeti.holomorphicCalculus)}`holomorphicCalculus` applied to $`a` evaluates
+  $`(w - \cdot)^{-1}` to $`\operatorname{resolvent}(a, w)` for
+  $`w \notin \operatorname{spectrum}(\mathbb{C}, a)` (and
+  {forward (full := TauCeti.holomorphicCalculusOn)}`holomorphicCalculusOn` on an open
+  neighbourhood $`U` of the spectrum does so for $`w \notin U`), and sends reciprocals,
+  quotients $`f(z) / g(z)`, and rational functions $`p(z) / q(z)` (with
+  denominator nonvanishing on $`\operatorname{spectrum}(\mathbb{C}, a)`) to $`f(a)^{-1}`,
+  $`f(a) g(a)^{-1}`, and $`p(a) q(a)^{-1}`.
+* *Scalar specialization*: on $`\mathbb{C}`, the calculus is point evaluation, so any complex
+  character on a Banach algebra evaluates the calculus by point evaluation at the character value.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.4.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, VII.4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.4.
+* J. B. Conway, _A Course in Functional Analysis_, second edition, VII.4.
 
-The integral identities are those of `TauCeti.Contour.Cycle`; descent uses
-`TauCeti.holomorphicGerms.lift`.
+The integral identities are those of {name}`TauCeti.Contour.Cycle`; descent uses
+{name}`TauCeti.holomorphicGerms.lift`.
 -/
 
 public noncomputable section
@@ -206,8 +217,8 @@ theorem holomorphicCalculusOn_eq_integral (a : A) (U : Opens ℂ) (ha : spectrum
       (2 * π * I)⁻¹ • Cycle.integral (fun z => extend f z • resolvent a z) Γ :=
   calculusValue_eq_integral a U ha f Γ hΓ hn hw
 
-/-- The contour bound for the holomorphic calculus. A bound `M` for the function and `R`
-for the resolvent on the trace gives their product times the cycle length and `(2π)⁻¹`.
+/-- The contour bound for the holomorphic calculus. A bound {lean}`M` for the function and {lean}`R`
+for the resolvent on the trace gives their product times the cycle length and $`(2\pi)^{-1}`.
 The cycle length is the sum of the generator lengths weighted by absolute coefficients. -/
 theorem norm_holomorphicCalculusOn_le (a : A) (U : Opens ℂ) (ha : spectrum ℂ a ⊆ U)
     (f : holomorphicFunctions U) (Γ : Cycle) (hΓ : Γ.IsIn (U \ spectrum ℂ a))
@@ -322,7 +333,7 @@ open TauCeti TauCeti.Contour TauCeti.HolomorphicFunctions
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- Every element commuting with `a` commutes with `holomorphicCalculusOn a U ha f`. -/
+/-- Every element commuting with {lean}`a` commutes with {lean}`holomorphicCalculusOn a U ha f`. -/
 theorem Commute.holomorphicCalculusOn_right {a b : A} (hb : Commute b a) (U : Opens ℂ)
     (ha : spectrum ℂ a ⊆ U) (f : holomorphicFunctions U) :
     Commute b (holomorphicCalculusOn a U ha f) := by
@@ -332,7 +343,7 @@ theorem Commute.holomorphicCalculusOn_right {a b : A} (hb : Commute b a) (U : Op
     ((differentiableOn_extend f).continuousOn.mono fun _ hz ↦ (Cycle.isIn_iff.mp hΓ hz).1)
     (Cycle.isIn_iff.mpr fun _ hz ↦ spectrum.notMem_iff.mp (Cycle.isIn_iff.mp hΓ hz).2)).smul_right _
 
-/-- Every element commuting with `a` commutes with `holomorphicCalculus a g`. -/
+/-- Every element commuting with {lean}`a` commutes with {lean}`holomorphicCalculus a g`. -/
 theorem Commute.holomorphicCalculus_right {a b : A} (hb : Commute b a)
     (g : holomorphicGerms (spectrum ℂ a)) :
     Commute b (holomorphicCalculus a g) := by
@@ -352,7 +363,7 @@ namespace AlgHom
 
 open TauCeti TauCeti.Contour TauCeti.HolomorphicFunctions
 
-/-- Continuous unital complex-algebra homomorphisms preserve `holomorphicCalculusOn`. -/
+/-- Continuous unital complex-algebra homomorphisms preserve {name}`holomorphicCalculusOn`. -/
 theorem map_holomorphicCalculusOn {F A B : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
     [FunLike F A B] [AlgHomClass F ℂ A B] (φ : F) (hφ : Continuous φ) (a : A)
@@ -380,8 +391,8 @@ theorem map_holomorphicCalculusOn {F A B : Type*} [NormedRing A] [NormedAlgebra 
   refine Cycle.integral_congr fun z hz ↦ ?_
   rw [hL, map_smul, AlgHom.map_resolvent φ (Cycle.isIn_iff.mp hR hz)]
 
-/-- Continuous unital complex-algebra homomorphisms preserve `holomorphicCalculus`, restricting the
-germ from `spectrum ℂ a` to `spectrum ℂ (φ a)`. -/
+/-- Continuous unital complex-algebra homomorphisms preserve {name}`holomorphicCalculus`,
+restricting the germ from {lean}`spectrum ℂ a` to {lean}`spectrum ℂ (φ a)`. -/
 theorem map_holomorphicCalculus {F A B : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
     [FunLike F A B] [AlgHomClass F ℂ A B] (φ : F) (hφ : Continuous φ) (a : A)
@@ -402,14 +413,14 @@ open TauCeti TauCeti.HolomorphicFunctions
 variable {A B : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
   [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
 
-/-- Continuous unital algebra homomorphisms commute with `holomorphicCalculusOn`. -/
+/-- Continuous unital algebra homomorphisms commute with {name}`holomorphicCalculusOn`. -/
 theorem map_holomorphicCalculusOn (φ : A →A[ℂ] B) (a : A) (U : Opens ℂ)
     (ha : spectrum ℂ a ⊆ U) (f : holomorphicFunctions U) :
     φ (holomorphicCalculusOn a U ha f) =
       holomorphicCalculusOn (φ a) U ((AlgHom.spectrum_apply_subset φ a).trans ha) f :=
   AlgHom.map_holomorphicCalculusOn φ φ.continuous a U ha f
 
-/-- Continuous unital algebra homomorphisms commute with `holomorphicCalculus`. -/
+/-- Continuous unital algebra homomorphisms commute with {name}`holomorphicCalculus`. -/
 theorem map_holomorphicCalculus (φ : A →A[ℂ] B) (a : A)
     (g : holomorphicGerms (spectrum ℂ a)) :
     φ (holomorphicCalculus a g) =
@@ -426,14 +437,14 @@ open TauCeti TauCeti.HolomorphicFunctions
 variable {A B : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
   [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B]
 
-/-- Continuous unital algebra equivalences commute with `holomorphicCalculusOn`. -/
+/-- Continuous unital algebra equivalences commute with {name}`holomorphicCalculusOn`. -/
 theorem map_holomorphicCalculusOn (φ : A ≃A[ℂ] B) (a : A) (U : Opens ℂ)
     (ha : spectrum ℂ a ⊆ U) (f : holomorphicFunctions U) :
     φ (holomorphicCalculusOn a U ha f) =
       holomorphicCalculusOn (φ a) U ((AlgHom.spectrum_apply_subset φ a).trans ha) f :=
   AlgHom.map_holomorphicCalculusOn φ φ.continuous a U ha f
 
-/-- Continuous unital algebra equivalences commute with `holomorphicCalculus`. -/
+/-- Continuous unital algebra equivalences commute with {name}`holomorphicCalculus`. -/
 theorem map_holomorphicCalculus (φ : A ≃A[ℂ] B) (a : A)
     (g : holomorphicGerms (spectrum ℂ a)) :
     φ (holomorphicCalculus a g) =
@@ -451,8 +462,9 @@ section ResolventAndRational
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- For `w ∉ spectrum ℂ a` (witnessed by analyticity of `z ↦ (w - z)⁻¹` near `spectrum ℂ a`),
-the holomorphic germ calculus maps `(w - ·)⁻¹` to `resolvent a w`. -/
+/-- For {lean}`w ∉ spectrum ℂ a` (witnessed by analyticity of $`z \mapsto (w - z)^{-1}` near
+{lean}`spectrum ℂ a`), the holomorphic germ calculus maps $`(w - \cdot)^{-1}` to
+{lean}`resolvent a w`. -/
 @[simp]
 theorem holomorphicCalculus_sub_inv (a : A) (w : ℂ)
     (hf : AnalyticOnNhd ℂ (fun z ↦ (w - z)⁻¹) (spectrum ℂ a)) :
@@ -460,8 +472,9 @@ theorem holomorphicCalculus_sub_inv (a : A) (w : ℂ)
   (holomorphicCalculus a).map_holomorphicGermsOfFun_sub_inv_eq_resolvent
     (holomorphicCalculus_id a) hf
 
-/-- On an open neighbourhood `U` of `spectrum ℂ a` avoiding `w` (witnessed by differentiability of
-`z ↦ (w - z)⁻¹` on `U`), `holomorphicCalculusOn` maps `(w - ·)⁻¹` to `resolvent a w`. -/
+/-- On an open neighbourhood {lean}`U` of {lean}`spectrum ℂ a` avoiding {lean}`w` (witnessed by
+differentiability of $`z \mapsto (w - z)^{-1}` on {lean}`U`), {name}`holomorphicCalculusOn` maps
+$`(w - \cdot)^{-1}` to {lean}`resolvent a w`. -/
 @[simp]
 theorem holomorphicCalculusOn_sub_inv (a : A) (U : Opens ℂ) (ha : spectrum ℂ a ⊆ U)
     (w : ℂ) (hf : DifferentiableOn ℂ (fun z ↦ (w - z)⁻¹) U) :
@@ -486,9 +499,9 @@ theorem holomorphicCalculus_ofFun_div (a : A) {f g : ℂ → ℂ}
         Ring.inverse (holomorphicCalculus a (holomorphicGerms.ofFun g hg)) :=
   (holomorphicCalculus a).map_holomorphicGermsOfFun_div hf hg hne
 
-/-- **Rational functions in the holomorphic calculus.** If `p, q : Polynomial ℂ` and `q` has no
-zeros on `spectrum ℂ a`, then the holomorphic calculus sends `z ↦ p(z) / q(z)` to
-`p(a) q(a)⁻¹`. -/
+/-- *Rational functions in the holomorphic calculus.* If {lean}`(p : Polynomial ℂ)`,
+{lean}`(q : Polynomial ℂ)` and {lean}`q` has no zeros on {lean}`spectrum ℂ a`, then the holomorphic
+calculus sends $`z \mapsto p(z) / q(z)` to $`p(a) q(a)^{-1}`. -/
 theorem holomorphicCalculus_div_polynomial (a : A) (p q : Polynomial ℂ)
     (hq : ∀ z ∈ spectrum ℂ a, q.eval z ≠ 0) :
     holomorphicCalculus a
@@ -501,8 +514,8 @@ theorem holomorphicCalculus_div_polynomial (a : A) (p q : Polynomial ℂ)
       ((AnalyticOnNhd.eval_polynomial q).mono (subset_univ _)) hq,
     holomorphicCalculus_polynomial, holomorphicCalculus_polynomial]
 
-/-- On an open neighbourhood `U` of `spectrum ℂ a` where `q` does not vanish, the calculus sends
-`z ↦ p(z) / q(z)` to `p(a) q(a)⁻¹`. -/
+/-- On an open neighbourhood {lean}`U` of {lean}`spectrum ℂ a` where {lean}`q` does not vanish, the
+calculus sends $`z \mapsto p(z) / q(z)` to $`p(a) q(a)^{-1}`. -/
 theorem holomorphicCalculusOn_div_polynomial (a : A) (U : Opens ℂ) (ha : spectrum ℂ a ⊆ U)
     (p q : Polynomial ℂ) (hq : ∀ z ∈ U, q.eval z ≠ 0) :
     holomorphicCalculusOn a U ha
@@ -516,7 +529,7 @@ end ResolventAndRational
 
 section Scalar
 
-/-- On `ℂ`, `holomorphicCalculusOn c` is point evaluation at `c`. -/
+/-- On $`\mathbb{C}`, {lean}`holomorphicCalculusOn c` is point evaluation at {lean}`c`. -/
 @[simp]
 theorem holomorphicCalculusOn_complex (c : ℂ) (U : Opens ℂ) (hc : spectrum ℂ c ⊆ U)
     (f : holomorphicFunctions U) :
@@ -533,7 +546,7 @@ theorem holomorphicCalculusOn_complex (c : ℂ) (U : Opens ℂ) (hc : spectrum �
     hw c hc_mem, mul_one, extend_apply f ⟨c, hc hc_mem⟩, smul_eq_mul,
     inv_mul_cancel_left₀ two_pi_I_ne_zero]
 
-/-- On `ℂ`, `holomorphicCalculus c` evaluates germs at `c`. -/
+/-- On $`\mathbb{C}`, {lean}`holomorphicCalculus c` evaluates germs at {lean}`c`. -/
 @[simp]
 theorem holomorphicCalculus_complex (c : ℂ) (g : holomorphicGerms (spectrum ℂ c)) :
     holomorphicCalculus c g = holomorphicGerms.eval c (by simp [spectrum.mem_iff]) g := by
@@ -548,8 +561,8 @@ namespace AlgHom
 
 open TauCeti HolomorphicFunctions
 
-/-- Any complex character on a unital complex Banach algebra `B` evaluates the holomorphic germ
-calculus by point evaluation at `φ b`. -/
+/-- Any complex character on a unital complex Banach algebra {lean}`B` evaluates the holomorphic
+germ calculus by point evaluation at {lean}`φ b`. -/
 theorem map_holomorphicCalculus_eq_eval {F B : Type*} [NormedRing B] [NormedAlgebra ℂ B]
     [CompleteSpace B] [FunLike F B ℂ] [AlgHomClass F ℂ B ℂ] (φ : F) (b : B)
     (g : holomorphicGerms (spectrum ℂ b)) :

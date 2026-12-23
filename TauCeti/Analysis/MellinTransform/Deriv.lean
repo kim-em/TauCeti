@@ -12,23 +12,28 @@ import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.RealParameter
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.MellinTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transforms of derivatives
 
-For a `C¹` function `f` with compact support not containing `0`, integration by parts on the
-half-line gives `𝓜(f')(s) = -(s - 1) 𝓜f(s - 1)` (`mellin_deriv`), and so the Euler derivative
-`x f'(x)` is diagonal: `𝓜(x f')(s) = -s 𝓜f(s)` (`mellin_mul_deriv`). The boundary terms vanish
-because `f` vanishes near `0` and near `∞`; in logarithmic coordinates `x = e^{-u}` the function
-`u ↦ f(e^{-u})` has compact support.
+For a $`C^1` function $`f` with compact support not containing $`0`, integration by parts on the
+half-line gives $`\mathcal{M}(f')(s) = -(s - 1)\, \mathcal{M}f(s - 1)`
+({forward (full := TauCeti.mellin_deriv)}`mellin_deriv`), and so the Euler derivative $`x f'(x)` is
+diagonal: $`\mathcal{M}(x f')(s) = -s\, \mathcal{M}f(s)`
+({forward (full := TauCeti.mellin_mul_deriv)}`mellin_mul_deriv`). The boundary terms vanish because
+$`f` vanishes near $`0` and near $`\infty`; in logarithmic coordinates $`x = e^{-u}` the function
+$`u \mapsto f(e^{-u})` has compact support.
 
 ## Main results
 
-* `TauCeti.mellin_deriv`: `𝓜(f')(s) = -(s - 1) 𝓜f(s - 1)`.
-* `TauCeti.mellin_mul_deriv`: `𝓜(x f')(s) = -s 𝓜f(s)`.
+* {forward}`TauCeti.mellin_deriv`: $`\mathcal{M}(f')(s) = -(s - 1)\, \mathcal{M}f(s - 1)`.
+* {forward}`TauCeti.mellin_mul_deriv`: $`\mathcal{M}(x f')(s) = -s\, \mathcal{M}f(s)`.
 
-Adapted from B. Braams, `lean-SFVK`, `SFVK/AffineHeisenberg/Affine.lean`
-(<https://github.com/bjbraams/lean-SFVK>).
+Adapted from B. Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK), the file
+SFVK/AffineHeisenberg/Affine.lean ({url}`https://github.com/bjbraams/lean-SFVK`).
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Mellin transform of a derivative.** For a `C¹` function `f` with compact support not
-containing `0`, `𝓜(f')(s) = -(s - 1) 𝓜f(s - 1)` for every `s`. -/
+/-- *Mellin transform of a derivative.* For a $`C^1` function {lean}`f` with compact support not
+containing $`0`, $`\mathcal{M}(f')(s) = -(s - 1)\, \mathcal{M}f(s - 1)` for every {lean}`s`. -/
 theorem mellin_deriv {f : ℝ → E} (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f)
     (hf0 : (0 : ℝ) ∉ tsupport f) (s : ℂ) :
     mellin (deriv f) s = -(s - 1) • mellin f (s - 1) := by
@@ -67,8 +72,8 @@ theorem mellin_deriv {f : ℝ → E} (hf : ContDiff ℝ 1 f) (hfc : HasCompactSu
   rw [mellin_eq_integral_exp_smul, mellin_eq_integral_exp_smul]
   exact h
 
-/-- **Mellin transform of the Euler derivative.** For a `C¹` function `f` with compact support
-not containing `0`, `𝓜(x f'(x))(s) = -s 𝓜f(s)` for every `s`. -/
+/-- *Mellin transform of the Euler derivative.* For a $`C^1` function {lean}`f` with compact support
+not containing $`0`, $`\mathcal{M}(x f'(x))(s) = -s\, \mathcal{M}f(s)` for every {lean}`s`. -/
 theorem mellin_mul_deriv {f : ℝ → E} (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f)
     (hf0 : (0 : ℝ) ∉ tsupport f) (s : ℂ) :
     mellin (fun x ↦ (x : ℂ) • deriv f x) s = -s • mellin f s := by

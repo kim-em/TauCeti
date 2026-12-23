@@ -19,75 +19,82 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
 import TauCeti.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansion of fractional integrals (DLMF 2.6.45, 2.6.47)
 
-The Riemann–Liouville fractional integral of order `μ > 0` is
-`I^μ f(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) f(t) dt` (DLMF 2.6.33). Let `f` be locally integrable on
-`[0, ∞)` and continuous on `(0, ∞)`, with an expansion at `+∞`
-`f(t) = ∑_{k<n} a_k t^{-k-α} + f_n(t)`, `f_n(t) = O(t^{-n-α})`, where `0 < α < 1`. Then for every
-`x > 0` (DLMF 2.6.45)
+The Riemann–Liouville fractional integral of order $`\mu > 0` is
+$`I^{\mu} f(x) = \Gamma(\mu)^{-1} \int_0^x (x - t)^{\mu - 1} f(t)\,dt` (DLMF 2.6.33). Let $`f` be
+locally integrable on $`[0, \infty)` and continuous on $`(0, \infty)`, with an expansion at
+$`+\infty` $`f(t) = \sum_{k<n} a_k t^{-k-\alpha} + f_n(t)`, $`f_n(t) = O(t^{-n-\alpha})`, where
+$`0 < \alpha < 1`. Then for every $`x > 0` (DLMF 2.6.45)
 
-`I^μ f(x) = ∑_{s<n} a_s Γ(1 - s - α) / Γ(μ + 1 - s - α) x^(μ - s - α)
-  - ∑_{s=1}^n c_s / Γ(μ + 1 - s) x^(μ - s) + x⁻ⁿ δ_n(x)`,
+$`I^{\mu} f(x) = \sum_{s<n} a_s \Gamma(1 - s - \alpha) / \Gamma(\mu + 1 - s - \alpha) x^{\mu - s - \alpha} - \sum_{s=1}^n c_s / \Gamma(\mu + 1 - s) x^{\mu - s} + x^{-n} \delta_n(x)`,
 
-`δ_n(x) = ∑_{j ≤ n} C(n, j) Γ(μ + 1) / Γ(μ + 1 - j) I^μ(t^(n - j) f_{n,j})(x)` (DLMF 2.6.47),
+$`\delta_n(x) = \sum_{j \le n} C(n, j) \Gamma(\mu + 1) / \Gamma(\mu + 1 - j) I^{\mu}(t^{n - j} f_{n,j})(x)`
+(DLMF 2.6.47),
 
-where `f_{n,j}` is the `j`-th repeated integral of `f_n` from `+∞` and
-`(s - 1)! c_s = (-1)^s 𝓜f(s)`, with `𝓜f = mellinContAtTop f a (k ↦ k + α) n` the Mellin transform
-of `f` continued through the first `n` terms of the expansion (DLMF 2.5.28), as for the Stieltjes
-transform (`TauCeti.stieltjes_eq`). The first sum comes from termwise integration of the
-expansion of `f`, with the Beta integrals continued past their poles; the second is the part that
-termwise integration misses.
+where $`f_{n,j}` is the $`j`-th repeated integral of $`f_n` from $`+\infty` and
+$`(s - 1)!\, c_s = (-1)^s \mathcal{M}f(s)`, with
+$`\mathcal{M}f = \operatorname{mellinContAtTop}(f, a, k \mapsto k + \alpha, n)` the Mellin transform
+of $`f` continued through the first $`n` terms of the expansion (DLMF 2.5.28), as for the Stieltjes
+transform ({name (scope := "TauCeti.Analysis.MellinTransform.Stieltjes")}`TauCeti.stieltjes_eq`).
+The first sum comes from termwise integration of the expansion of $`f`, with the Beta integrals
+continued past their poles; the second is the part that termwise integration misses.
 
-The case `α = 1` (DLMF 2.6.46), where logarithms appear, is not treated here.
+The case $`\alpha = 1` (DLMF 2.6.46), where logarithms appear, is not treated here.
 
 ## Main definitions
 
-* `TauCeti.fractionalIntegral`: the Riemann–Liouville fractional integral `I^μ`.
-* `TauCeti.repeatedIntegralAtTop`: the repeated integrals `g_j` of `g` from `+∞`, with
-  `g_j' = g_{j-1}` (DLMF 2.6.15).
+* {forward}`TauCeti.fractionalIntegral`: the Riemann–Liouville fractional integral $`I^{\mu}`.
+* {forward}`TauCeti.repeatedIntegralAtTop`: the repeated integrals $`g_j` of $`g` from $`+\infty`,
+  with $`g_j' = g_{j-1}` (DLMF 2.6.15).
 
 ## Main results
 
-* `TauCeti.fractionalIntegral_eq`: the exact identity DLMF 2.6.45 for every `x > 0`.
-* `TauCeti.intervalIntegrable_rpow_sub_smul_pow_smul_repeatedIntegralAtTop`, with
-  `TauCeti.intervalIntegrable_rpow_sub_smul_of_continuousOn` from
-  `TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds`: the integrals in it converge
-  absolutely.
-* `TauCeti.sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ`: integration by parts along
-  a chain of antiderivatives, `δ_{n+1}(x) = x δ_n(x)` plus a boundary term at `0`.
-* `TauCeti.repeatedIntegralAtTop_succ_eq_neg_integral`, `TauCeti.hasDerivAt_repeatedIntegralAtTop`:
-  Cauchy's formula for repeated integration from `+∞` and the derivatives of the repeated
-  integrals.
-  Cauchy's formula rests on the Fubini step `TauCeti.integral_Ioi_integral_Ioi_pow_smul` of
-  `TauCeti.MeasureTheory.Integral.Prod`, and the repeated integrals of `f_n` converge by
-  `TauCeti.integrableOn_Ioi_sub_pow_smul` of `TauCeti.MeasureTheory.Integral.Asymptotics`.
-* `TauCeti.fractionalIntegral_one`: `I^1 g(x) = ∫₀^x g(t) dt`; `TauCeti.fractionalIntegral_zero`:
-  `I^0 g = 0`, through Mathlib's `Γ(0)⁻¹ = 0`.
-* `TauCeti.fractionalIntegral_rpow`: the Beta integral
-  `I^μ(t^β)(x) = Γ(β + 1) / Γ(β + μ + 1) x^(β + μ)`.
+* {forward}`TauCeti.fractionalIntegral_eq`: the exact identity DLMF 2.6.45 for every $`x > 0`.
+* {forward}`TauCeti.intervalIntegrable_rpow_sub_smul_pow_smul_repeatedIntegralAtTop`, with
+  {name}`TauCeti.intervalIntegrable_rpow_sub_smul_of_continuousOn` from
+  {module}`TauCeti.MeasureTheory.Integral.IntervalIntegral.PowerBounds`: the integrals in it
+  converge absolutely.
+* {forward}`TauCeti.sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ`: integration by
+  parts along a chain of antiderivatives, $`\delta_{n+1}(x) = x \delta_n(x)` plus a boundary term at
+  $`0`.
+* {forward}`TauCeti.repeatedIntegralAtTop_succ_eq_neg_integral`,
+  {forward}`TauCeti.hasDerivAt_repeatedIntegralAtTop`: Cauchy's formula for repeated integration
+  from $`+\infty` and the derivatives of the repeated integrals. Cauchy's formula rests on the
+  Fubini step {name}`TauCeti.integral_Ioi_integral_Ioi_pow_smul` of
+  TauCeti.MeasureTheory.Integral.Prod, and the repeated integrals of $`f_n` converge by
+  {name}`TauCeti.integrableOn_Ioi_sub_pow_smul` of
+  {module}`TauCeti.MeasureTheory.Integral.Asymptotics`.
+* {forward}`TauCeti.fractionalIntegral_one`: $`I^1 g(x) = \int_0^x g(t)\,dt`;
+  {forward}`TauCeti.fractionalIntegral_zero`: $`I^0 g = 0`, through Mathlib's $`\Gamma(0)^{-1} = 0`.
+* {forward}`TauCeti.fractionalIntegral_rpow`: the Beta integral
+  $`I^{\mu}(t^{\beta})(x) = \Gamma(\beta + 1) / \Gamma(\beta + \mu + 1) x^{\beta + \mu}`.
 
 ## Implementation notes
 
-DLMF derives 2.6.45 by convolving distributions. Here it is proved by induction on `n`, without
-distributions. Formally `δ_n(x) = xⁿ (d/dx)ⁿ I^μ f_{n,n}(x)`, and the step from `n` to `n + 1` is
-the identity `δ_{n+1} = x δ'_n + Γ(μ)⁻¹ (μ - 1)⋯(μ - n) x^μ f_{n+1,n+1}(0)`, where `δ'_n` is
-`δ_n` built from the repeated integrals of `f_{n+1}` instead of `f_n`. It is proved by the
-fundamental theorem of calculus for the explicit primitive
-`W(t) = -(x - t)^μ ∑_{j ≤ n} C(n, j) (μ - 1)⋯(μ - j) t^(n - j) f_{n+1,j+1}(t)`. The boundary value
-`f_{n+1,n+1}(0)` is `c_{n+1}` (with `𝓜f` continued through `n + 1` terms), and the difference
-`δ'_n - δ_n` comes from the repeated integrals of the single power `a_n t^{-n-α}`, which are
-powers again; they sum to the first term through the Chu–Vandermonde identity for falling
-factorials. The falling factorials
-`μ (μ - 1) ⋯ (μ - j + 1)` are `(descPochhammer ℝ j).eval μ`; in the statement they are written
-`Γ(μ + 1) / Γ(μ + 1 - j)` as in DLMF.
+DLMF derives 2.6.45 by convolving distributions. Here it is proved by induction on $`n`, without
+distributions. Formally $`\delta_n(x) = x^n (d/dx)^n I^{\mu} f_{n,n}(x)`, and the step from $`n` to
+$`n + 1` is the identity
+$`\delta_{n+1} = x \delta'_n + \Gamma(\mu)^{-1} (\mu - 1)\cdots(\mu - n) x^{\mu} f_{n+1,n+1}(0)`,
+where $`\delta'_n` is $`\delta_n` built from the repeated integrals of $`f_{n+1}` instead of $`f_n`.
+It is proved by the fundamental theorem of calculus for the explicit primitive
+$`W(t) = -(x - t)^{\mu} \sum_{j \le n} C(n, j) (\mu - 1)\cdots(\mu - j) t^{n - j} f_{n+1,j+1}(t)`.
+The boundary value $`f_{n+1,n+1}(0)` is $`c_{n+1}` (with $`\mathcal{M}f` continued through $`n + 1`
+terms), and the difference $`\delta'_n - \delta_n` comes from the repeated integrals of the single
+power $`a_n t^{-n-\alpha}`, which are powers again; they sum to the first term through the
+Chu–Vandermonde identity for falling factorials. The falling factorials
+$`\mu (\mu - 1) \cdots (\mu - j + 1)` are {forward_lean}`(descPochhammer ℝ j).eval μ`; in the
+statement they are written $`\Gamma(\mu + 1) / \Gamma(\mu + 1 - j)` as in DLMF.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.6(iii), equations (2.6.33)–(2.6.47),
-  <https://dlmf.nist.gov/2.6.iii>.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.6(iii), equations (2.6.33)–(2.6.47),
+  {url}`https://dlmf.nist.gov/2.6.iii`.
 -/
 
 public section
@@ -103,36 +110,37 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Fractional integrals and repeated integrals -/
 
-/-- The Riemann–Liouville fractional integral of order `μ` (DLMF 2.6.33),
-`I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) g(t) dt`. -/
+/-- The Riemann–Liouville fractional integral of order {lean}`μ` (DLMF 2.6.33),
+$`I^{\mu} g(x) = \Gamma(\mu)^{-1} \int_0^x (x - t)^{\mu - 1} g(t)\,dt`. -/
 noncomputable def fractionalIntegral (μ : ℝ) (g : ℝ → E) (x : ℝ) : E :=
   (Real.Gamma μ)⁻¹ • ∫ t in (0 : ℝ)..x, (x - t) ^ (μ - 1) • g t
 
-/-- The defining formula of `TauCeti.fractionalIntegral`. -/
+/-- The defining formula of {name}`TauCeti.fractionalIntegral`. -/
 theorem fractionalIntegral_def (μ : ℝ) (g : ℝ → E) (x : ℝ) :
     fractionalIntegral μ g x = (Real.Gamma μ)⁻¹ • ∫ t in (0 : ℝ)..x, (x - t) ^ (μ - 1) • g t :=
   (rfl)
 
-/-- The `j`-th repeated integral of `g` from `+∞` (DLMF 2.6.15): `g` itself for `j = 0`, and
-`(-1)^j / (j - 1)! ∫_t^∞ (τ - t)^(j - 1) g(τ) dτ` for `j ≥ 1`. Where the integrals converge, its
-derivative is the repeated integral of order `j - 1` (`TauCeti.hasDerivAt_repeatedIntegralAtTop`),
-and it is `-∫_t^∞` of that one (`TauCeti.repeatedIntegralAtTop_succ_eq_neg_integral`). -/
+/-- The $`j`-th repeated integral of {lean}`g` from $`+\infty` (DLMF 2.6.15): {lean}`g` itself for
+$`j = 0`, and $`(-1)^j / (j - 1)! \int_t^{\infty} (\tau - t)^{j - 1} g(\tau)\,d\tau` for $`j \ge 1`.
+Where the integrals converge, its derivative is the repeated integral of order $`j - 1`
+({forward}`TauCeti.hasDerivAt_repeatedIntegralAtTop`), and it is $`-\int_t^{\infty}` of that one
+({forward}`TauCeti.repeatedIntegralAtTop_succ_eq_neg_integral`). -/
 noncomputable def repeatedIntegralAtTop (g : ℝ → E) : ℕ → ℝ → E
   | 0 => g
   | j + 1 => fun t ↦ ((-1) ^ (j + 1) / (j ! : ℝ)) • ∫ τ in Ioi t, (τ - t) ^ j • g τ
 
-/-- The repeated integral of order `0` is the function itself. -/
+/-- The repeated integral of order $`0` is the function itself. -/
 @[simp]
 theorem repeatedIntegralAtTop_zero (g : ℝ → E) : repeatedIntegralAtTop g 0 = g :=
   (rfl)
 
-/-- The defining formula of the repeated integral of order `j + 1`. -/
+/-- The defining formula of the repeated integral of order $`j + 1`. -/
 theorem repeatedIntegralAtTop_succ (g : ℝ → E) (j : ℕ) (t : ℝ) :
     repeatedIntegralAtTop g (j + 1) t =
       ((-1) ^ (j + 1) / (j ! : ℝ)) • ∫ τ in Ioi t, (τ - t) ^ j • g τ :=
   (rfl)
 
-/-- The repeated integral of order `1` is `-∫_t^∞ g`. -/
+/-- The repeated integral of order $`1` is $`-\int_t^{\infty} g`. -/
 theorem repeatedIntegralAtTop_one (g : ℝ → E) (t : ℝ) :
     repeatedIntegralAtTop g 1 t = -∫ τ in Ioi t, g τ := by
   simp [repeatedIntegralAtTop_succ]
@@ -154,8 +162,8 @@ theorem repeatedIntegralAtTop_sub {g₁ g₂ : ℝ → E} {t : ℝ} {j : ℕ}
       repeatedIntegralAtTop g₁ (j + 1) t - repeatedIntegralAtTop g₂ (j + 1) t := by
   simp only [repeatedIntegralAtTop_succ, smul_sub, integral_sub h₁ h₂]
 
-/-- If `(τ - t)^j g(τ)` is integrable on `(t, ∞)`, then the repeated integral of order `j` is
-integrable on `(t, ∞)`. -/
+/-- If $`(\tau - t)^j g(\tau)` is integrable on $`(t, \infty)`, then the repeated integral of order
+{lean}`j` is integrable on $`(t, \infty)`. -/
 theorem integrableOn_repeatedIntegralAtTop {g : ℝ → E} {t : ℝ} {j : ℕ}
     (hg : IntegrableOn (fun τ ↦ (τ - t) ^ j • g τ) (Ioi t)) :
     IntegrableOn (repeatedIntegralAtTop g j) (Ioi t) := by
@@ -166,9 +174,9 @@ theorem integrableOn_repeatedIntegralAtTop {g : ℝ → E} {t : ℝ} {j : ℕ}
       measurableSet_Ioi
     exact (integral_Ioi_integral_Ioi_pow_smul hg).1.smul _
 
-/-- **Repeated integration** (Cauchy's formula, from `+∞`): if `(τ - t)^j g(τ)` is integrable on
-`(t, ∞)`, then the repeated integral of order `j + 1` at `t` is `-∫_t^∞` of the one of order
-`j`. -/
+/-- *Repeated integration* (Cauchy's formula, from $`+\infty`): if $`(\tau - t)^j g(\tau)` is
+integrable on $`(t, \infty)`, then the repeated integral of order $`j + 1` at {lean}`t` is
+$`-\int_t^{\infty}` of the one of order {lean}`j`. -/
 theorem repeatedIntegralAtTop_succ_eq_neg_integral {g : ℝ → E} {t : ℝ} {j : ℕ}
     (hg : IntegrableOn (fun τ ↦ (τ - t) ^ j • g τ) (Ioi t)) :
     repeatedIntegralAtTop g (j + 1) t = -∫ s in Ioi t, repeatedIntegralAtTop g j s := by
@@ -182,8 +190,9 @@ theorem repeatedIntegralAtTop_succ_eq_neg_integral {g : ℝ → E} {t : ℝ} {j 
     field_simp
     ring
 
-/-- One step of `TauCeti.hasDerivAt_repeatedIntegralAtTop`: if the repeated integral of order `j`
-is continuous on `(a, ∞)`, then the one of order `j + 1` has it as derivative there. -/
+/-- One step of {forward}`TauCeti.hasDerivAt_repeatedIntegralAtTop`: if the repeated integral of
+order {lean}`j` is continuous on $`(a, \infty)`, then the one of order $`j + 1` has it as derivative
+there. -/
 private theorem hasDerivAt_repeatedIntegralAtTop_of_continuousOn [CompleteSpace E] {g : ℝ → E}
     {a : ℝ} {j : ℕ} (hc : ContinuousOn (repeatedIntegralAtTop g j) (Ioi a))
     (hint : ∀ s, a < s → IntegrableOn (fun τ ↦ (τ - s) ^ j • g τ) (Ioi s)) {t : ℝ} (ht : a < t) :
@@ -197,9 +206,10 @@ private theorem hasDerivAt_repeatedIntegralAtTop_of_continuousOn [CompleteSpace 
   rw [neg_neg] at h
   exact h.congr_of_eventuallyEq heq.symm
 
-/-- The repeated integrals of `g` differentiate down the chain: if `g` is continuous on `(a, ∞)`
-and every `(τ - s)^i g(τ)`, `i ≤ j`, is integrable on `(s, ∞)` for `s > a`, then the repeated
-integral of order `j + 1` has derivative the one of order `j` at every `t > a`. -/
+/-- The repeated integrals of {lean}`g` differentiate down the chain: if {lean}`g` is continuous on
+$`(a, \infty)` and every $`(\tau - s)^i g(\tau)`, $`i \le j`, is integrable on $`(s, \infty)` for
+$`s > a`, then the repeated integral of order $`j + 1` has derivative the one of order {lean}`j` at
+every $`t > a`. -/
 theorem hasDerivAt_repeatedIntegralAtTop [CompleteSpace E] {g : ℝ → E} {a : ℝ}
     (hcont : ContinuousOn g (Ioi a)) {j : ℕ}
     (hint : ∀ i ≤ j, ∀ s, a < s → IntegrableOn (fun τ ↦ (τ - s) ^ i • g τ) (Ioi s))
@@ -213,9 +223,9 @@ theorem hasDerivAt_repeatedIntegralAtTop [CompleteSpace E] {g : ℝ → E} {a : 
     refine hasDerivAt_repeatedIntegralAtTop_of_continuousOn (fun s hs ↦ ?_) (hint _ le_rfl) ht
     exact (ih (fun i hi ↦ hint i (hi.trans j.le_succ)) hs).continuousAt.continuousWithinAt
 
-/-- The repeated integral of order `j + 1`, multiplied by `t ^ k`, is continuous from the right at
-`0` when `τ^(k + j) g(τ)` is integrable on `(0, ∞)`. Its value at `0` is
-`0 ^ k (-1)^(j + 1) / j! ∫_0^∞ τ^j g(τ) dτ`, which is `0` for `k ≥ 1`. -/
+/-- The repeated integral of order $`j + 1`, multiplied by $`t^k`, is continuous from the right at
+$`0` when $`\tau^{k + j} g(\tau)` is integrable on $`(0, \infty)`. Its value at $`0` is
+$`0^k (-1)^{j + 1} / j! \int_0^{\infty} \tau^j g(\tau)\,d\tau`, which is $`0` for $`k \ge 1`. -/
 theorem continuousWithinAt_pow_smul_repeatedIntegralAtTop {g : ℝ → E} {k j : ℕ}
     (hg : IntegrableOn (fun τ ↦ τ ^ (k + j) • g τ) (Ioi 0)) :
     ContinuousWithinAt (fun t ↦ t ^ k • repeatedIntegralAtTop g (j + 1) t) (Ici 0) 0 := by
@@ -254,9 +264,9 @@ theorem continuousWithinAt_pow_smul_repeatedIntegralAtTop {g : ℝ → E} {k j :
 /-! ### Integration by parts along a chain of antiderivatives -/
 
 open Polynomial in
-/-- The coefficient identity behind `TauCeti.sum_deriv_eq_sub_sum` at an index `k + 1 ≤ m`:
-it combines `C(m + 1, k + 1) = C(m, k) + C(m, k + 1)`, `(m - k) C(m, k) = (k + 1) C(m, k + 1)` and
-`μ^{(k+1)} = μ (μ - 1)^{(k)}`. -/
+/-- The coefficient identity behind {forward}`TauCeti.sum_deriv_eq_sub_sum` at an index
+$`k + 1 \le m`: it combines $`C(m + 1, k + 1) = C(m, k) + C(m, k + 1)`,
+$`(m - k) C(m, k) = (k + 1) C(m, k + 1)` and $`\mu^{(k+1)} = \mu (\mu - 1)^{(k)}`. -/
 private theorem chain_coeff_eq {m k : ℕ} (hk : k < m) (μ x s u : ℝ) :
     (m.choose (k + 1) : ℝ) * eval (μ - 1) (descPochhammer ℝ (k + 1)) * ((x - s) * u) *
         s ^ (m - (k + 1)) +
@@ -283,9 +293,10 @@ private theorem chain_coeff_eq {m k : ℕ} (hk : k < m) (μ x s u : ℝ) :
 
 open Polynomial in
 /-- The pointwise identity behind
-`TauCeti.sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ`:
-the derivative of `W(s) = -(x - s)^μ ∑_{j ≤ m} C(m, j) (μ - 1)^{(j)} s^(m - j) g_{j+1}`, with
-`(x - s)^μ = (x - s) u` and `g_{j+1}' = g_j`, collected against the two sums of the identity. -/
+{forward}`TauCeti.sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ`: the derivative of
+$`W(s) = -(x - s)^{\mu} \sum_{j \le m} C(m, j) (\mu - 1)^{(j)} s^{m - j} g_{j+1}`, with
+$`(x - s)^{\mu} = (x - s) u` and $`g_{j+1}' = g_j`, collected against the two sums of the identity.
+-/
 private theorem sum_deriv_eq_sub_sum (m : ℕ) (μ x s u : ℝ) (g : ℕ → E) :
     (∑ j ∈ Finset.range (m + 1),
       (((m.choose j : ℝ) * (descPochhammer ℝ j).eval (μ - 1) * ((x - s) * u)) •
@@ -342,8 +353,8 @@ private theorem sum_deriv_eq_sub_sum (m : ℕ) (μ x s u : ℝ) (g : ℕ → E) 
     ring
   rw [h0, hm]
   linear_combination (norm := module) hsum
-/-- The derivative of the primitive `W` in
-`TauCeti.sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ`. -/
+/-- The derivative of the primitive $`W` in
+{forward}`TauCeti.sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ`. -/
 private theorem hasDerivAt_neg_sum_rpow_sub_smul_pow_smul {μ x s : ℝ} (hs : s < x) {m : ℕ}
     {G : ℕ → ℝ → E} (hderiv : ∀ j ≤ m, HasDerivAt (G (j + 1)) (G j s) s) :
     HasDerivAt (fun s ↦ -∑ j ∈ Finset.range (m + 1),
@@ -365,15 +376,15 @@ private theorem hasDerivAt_neg_sum_rpow_sub_smul_pow_smul {μ x s : ℝ} (hs : s
   simp only [hv]
   rw [sum_deriv_eq_sub_sum m μ x s ((x - s) ^ (μ - 1)) (fun j ↦ G j s), neg_sub]
 
-/-- **Integration by parts along a chain of antiderivatives.** Let `G 0, …, G (m + 1)` satisfy
-`(G (j + 1))' = G j` on `(0, x)`, with every `t^(m - j) G (j + 1)(t)` continuous on `[0, x]`, and
-let the fractional integrals below converge absolutely. Then, for `μ > 0`,
+/-- *Integration by parts along a chain of antiderivatives.* Let $`G 0, \ldots, G (m + 1)` satisfy
+$`(G(j + 1))' = G(j)` on $`(0, x)`, with every $`t^{m - j} G (j + 1)(t)` continuous on $`[0, x]`,
+and let the fractional integrals below converge absolutely. Then, for $`\mu > 0`,
 
-`∑_{j ≤ m+1} C(m+1, j) μ^{(j)} I^μ(t^(m+1-j) G_j)(x)
-  = x ∑_{j ≤ m} C(m, j) μ^{(j)} I^μ(t^(m-j) G_j)(x) + Γ(μ)⁻¹ (μ - 1)^{(m)} x^μ G_{m+1}(0)`,
+$`\sum_{j \le m+1} C(m+1, j) \mu^{(j)} I^{\mu}(t^{m+1-j} G_j)(x) = x \sum_{j \le m} C(m, j) \mu^{(j)} I^{\mu}(t^{m-j} G_j)(x) + \Gamma(\mu)^{-1} (\mu - 1)^{(m)} x^{\mu} G_{m+1}(0)`,
 
-where `μ^{(j)} = μ (μ - 1) ⋯ (μ - j + 1)` is the falling factorial `(descPochhammer ℝ j).eval μ`.
-Formally, both sums are `x^n (d/dx)^n I^μ G_n(x)` for `n = m + 1` and `n = m`. -/
+where $`\mu^{(j)} = \mu (\mu - 1) \cdots (\mu - j + 1)` is the falling factorial
+{forward_lean}`(descPochhammer ℝ j).eval μ`. Formally, both sums are $`x^n (d/dx)^n I^{\mu} G_n(x)`
+for $`n = m + 1` and $`n = m`. -/
 theorem sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ [CompleteSpace E] {μ x : ℝ}
     (hμ : 0 < μ) (hx : 0 < x) {m : ℕ} {G : ℕ → ℝ → E}
     (hderiv : ∀ j ≤ m, ∀ t ∈ Ioo 0 x, HasDerivAt (G (j + 1)) (G j t) t)
@@ -439,7 +450,7 @@ theorem sum_choose_mul_descPochhammer_smul_fractionalIntegral_succ [CompleteSpac
 
 /-! ### Fractional integrals of powers -/
 
-/-- The fractional integral at `x ≥ 0` only depends on the values on `(0, x]`. -/
+/-- The fractional integral at $`x \ge 0` only depends on the values on $`(0, x]`. -/
 theorem fractionalIntegral_congr {μ x : ℝ} (hx : 0 ≤ x) {g₁ g₂ : ℝ → E}
     (h : EqOn g₁ g₂ (Ioc 0 x)) : fractionalIntegral μ g₁ x = fractionalIntegral μ g₂ x := by
   simp only [fractionalIntegral_def]
@@ -470,20 +481,22 @@ theorem fractionalIntegral_smul_const [CompleteSpace E] (μ : ℝ) (g : ℝ → 
   simp only [fractionalIntegral_def, smul_smul, smul_eq_mul]
   rw [intervalIntegral.integral_smul_const, smul_smul]
 
-/-- The fractional integral of order `1` is the integral from `0`: `I^1 g(x) = ∫₀^x g(t) dt`. -/
+/-- The fractional integral of order $`1` is the integral from $`0`:
+$`I^1 g(x) = \int_0^x g(t)\,dt`. -/
 @[simp]
 theorem fractionalIntegral_one (g : ℝ → E) (x : ℝ) :
     fractionalIntegral 1 g x = ∫ t in (0 : ℝ)..x, g t := by
   simp [fractionalIntegral_def]
 
-/-- The fractional integral of order `0` vanishes identically, because Mathlib's Gamma function
-has `Γ(0) = 0` and so `Γ(0)⁻¹ = 0`. -/
+/-- The fractional integral of order $`0` vanishes identically, because Mathlib's Gamma function
+has $`\Gamma(0) = 0` and so $`\Gamma(0)^{-1} = 0`. -/
 @[simp]
 theorem fractionalIntegral_zero (g : ℝ → E) (x : ℝ) : fractionalIntegral 0 g x = 0 := by
   simp [fractionalIntegral_def]
 
 /-- The fractional integral of a power is a Beta integral:
-`I^μ (t ↦ t^β)(x) = Γ(β + 1) / Γ(β + μ + 1) x^(β + μ)` for `β > -1`, `μ > 0` and `x > 0`. -/
+$`I^{\mu} (t \mapsto t^{\beta})(x) = \Gamma(\beta + 1) / \Gamma(\beta + \mu + 1) x^{\beta + \mu}`
+for $`\beta > -1`, $`\mu > 0` and $`x > 0`. -/
 theorem fractionalIntegral_rpow {μ β : ℝ} (hμ : 0 < μ) (hβ : -1 < β) {x : ℝ} (hx : 0 < x) :
     fractionalIntegral μ (fun t ↦ t ^ β) x =
       Real.Gamma (β + 1) / Real.Gamma (β + μ + 1) * x ^ (β + μ) := by
@@ -500,11 +513,11 @@ theorem fractionalIntegral_rpow {μ β : ℝ} (hμ : 0 < μ) (hβ : -1 < β) {x 
   have hΓ : Real.Gamma μ ≠ 0 := (Real.Gamma_pos_of_pos hμ).ne'
   field_simp
 
-/-! ### Remainders of an expansion at `+∞` -/
+/-! ### Remainders of an expansion at $`+\infty` -/
 
 variable {α : ℝ} {f : ℝ → E} {a : ℕ → E}
 
-/-- The remainder `f_m(t) = f(t) - ∑_{k<m} a_k t^(-k-α)`, with real powers. -/
+/-- The remainder $`f_m(t) = f(t) - \sum_{k<m} a_k t^{-k-\alpha}`, with real powers. -/
 private noncomputable def rem (f : ℝ → E) (a : ℕ → E) (α : ℝ) (m : ℕ) (t : ℝ) : E :=
   f t - ∑ k ∈ Finset.range m, t ^ (-((k : ℝ) + α)) • a k
 
@@ -518,7 +531,7 @@ private theorem continuousOn_rem (hfc : ContinuousOn f (Ioi 0)) (m : ℕ) :
   hfc.sub (continuousOn_finsetSum _ fun _ _ ↦
     (continuousOn_id.rpow_const fun _ ht ↦ Or.inl (ne_of_gt ht)).smul continuousOn_const)
 
-/-- Near `0`, `t^k f_m(t)` is integrable on `(0, 1]` for `m ≤ k + 1`. -/
+/-- Near $`0`, $`t^k f_m(t)` is integrable on $`(0, 1]` for $`m \le k + 1`. -/
 private theorem integrableOn_Ioc_pow_smul_rem (hα₁ : α < 1) (hf : LocallyIntegrableOn f (Ici 0))
     {k m : ℕ} (hkm : m ≤ k + 1) :
     IntegrableOn (fun t ↦ t ^ k • rem f a α m t) (Ioc 0 1) := by
@@ -535,7 +548,7 @@ private theorem integrableOn_Ioc_pow_smul_rem (hα₁ : α < 1) (hf : LocallyInt
     simp only [smul_smul]
     rw [sub_eq_add_neg, Real.rpow_add ht.1, Real.rpow_natCast]
 
-/-- `τ^(m - 1) f_m(τ)` is integrable on `(0, ∞)`. -/
+/-- $`\tau^{m - 1} f_m(\tau)` is integrable on $`(0, \infty)`. -/
 private theorem integrableOn_Ioi_pow_smul_rem (hα₀ : 0 < α) (hα₁ : α < 1)
     (hf : LocallyIntegrableOn f (Ici 0)) (hfc : ContinuousOn f (Ioi 0)) {k m : ℕ}
     (hkm : k + 1 = m) (hn : rem f a α m =O[atTop] fun t ↦ t ^ (-((m : ℝ) + α))) :
@@ -567,8 +580,8 @@ private theorem hasDerivAt_repeatedIntegralAtTop_rem [CompleteSpace E] (hα₀ :
   hasDerivAt_repeatedIntegralAtTop (continuousOn_rem hfc m)
     (fun _ hi s hs ↦ integrableOn_Ioi_sub_pow_smul_rem hfc hn hα₀ (hi.trans_lt hj) hs s) ht
 
-/-- `t^k` times the repeated integral of order `j + 1` of `f_m`, `k + j + 1 = m`, is continuous
-on `[0, x]`. -/
+/-- $`t^k` times the repeated integral of order $`j + 1` of $`f_m`, $`k + j + 1 = m`, is continuous
+on $`[0, x]`. -/
 private theorem continuousOn_pow_smul_repeatedIntegralAtTop_rem [CompleteSpace E] (hα₀ : 0 < α)
     (hα₁ : α < 1) (hf : LocallyIntegrableOn f (Ici 0)) (hfc : ContinuousOn f (Ioi 0)) {m : ℕ}
     (hn : rem f a α m =O[atTop] fun t ↦ t ^ (-((m : ℝ) + α))) {k j : ℕ} (hkj : k + (j + 1) = m)
@@ -582,7 +595,7 @@ private theorem continuousOn_pow_smul_repeatedIntegralAtTop_rem [CompleteSpace E
   · exact ((continuous_pow k).continuousAt.smul (hasDerivAt_repeatedIntegralAtTop_rem hα₀ hfc hn
       (by omega) ht0).continuousAt).continuousWithinAt
 
-/-- The integrals `I^μ(t^(m - j) f_{m,j})(x)` converge absolutely, `j ≤ m`. -/
+/-- The integrals $`I^{\mu}(t^{m - j} f_{m,j})(x)` converge absolutely, $`j \le m`. -/
 private theorem intervalIntegrable_rpow_sub_smul_pow_smul_rem [CompleteSpace E] {μ : ℝ}
     (hμ : 0 < μ) (hα₀ : 0 < α) (hα₁ : α < 1) (hf : LocallyIntegrableOn f (Ici 0))
     (hfc : ContinuousOn f (Ioi 0)) {m : ℕ}
@@ -611,7 +624,8 @@ private theorem intervalIntegrable_rpow_sub_smul_pow_smul_rem [CompleteSpace E] 
 
 /-! ### The repeated integrals of a power -/
 
-/-- The power `τ^(-(n + α)) c` times `(τ - u)^i`, `i < n`, is integrable on `(s, ∞)`, `s > 0`. -/
+/-- The power $`\tau^{-(n + \alpha)} c` times $`(\tau - u)^i`, $`i < n`, is integrable on
+$`(s, \infty)`, $`s > 0`. -/
 private theorem integrableOn_Ioi_sub_pow_smul_rpow_smul (hα₀ : 0 < α) (n : ℕ) (c : E) {i : ℕ}
     (hi : i < n) {s : ℝ} (hs : 0 < s) (u : ℝ) :
     IntegrableOn (fun τ ↦ (τ - u) ^ i • τ ^ (-((n : ℝ) + α)) • c) (Ioi s) := by
@@ -622,8 +636,8 @@ private theorem integrableOn_Ioi_sub_pow_smul_rpow_smul (hα₀ : 0 < α) (n : �
     (IsBigO.of_bound ‖c‖ (Eventually.of_forall fun τ ↦ by rw [norm_smul, mul_comm]))
     (by linarith) hs u
 
-/-- The repeated integrals of `τ ↦ τ^(-(n + α)) c` of order `j ≤ n` are
-`(-α)^{(n-j)} / (-α)^{(n)} t^(j - n - α) c`. -/
+/-- The repeated integrals of $`\tau \mapsto \tau^{-(n + \alpha)} c` of order $`j \le n` are
+$`(-\alpha)^{(n-j)} / (-\alpha)^{(n)} t^{j - n - \alpha} c`. -/
 private theorem repeatedIntegralAtTop_rpow_smul [CompleteSpace E] (hα₀ : 0 < α) (n : ℕ) (c : E)
     {j : ℕ} (hj : j ≤ n) {t : ℝ} (ht : 0 < t) :
     repeatedIntegralAtTop (fun τ ↦ τ ^ (-((n : ℝ) + α)) • c) j t =
@@ -654,7 +668,7 @@ private theorem repeatedIntegralAtTop_rpow_smul [CompleteSpace E] (hα₀ : 0 < 
     push_cast
     ring
 
-/-- Subtracting the term `k = n` from the remainder subtracts the repeated integrals of that
+/-- Subtracting the term $`k = n` from the remainder subtracts the repeated integrals of that
 power. -/
 private theorem repeatedIntegralAtTop_rem_succ (hα₀ : 0 < α)
     (hfc : ContinuousOn f (Ioi 0)) {n : ℕ}
@@ -672,8 +686,8 @@ private theorem repeatedIntegralAtTop_rem_succ (hα₀ : 0 < α)
     refine setIntegral_congr_fun measurableSet_Ioi fun τ _ ↦ ?_
     simp only [rem_succ, smul_sub]
 
-/-- On `(0, ∞)`, `t^(n - j)` times the repeated integral of order `j ≤ n` of `τ^(-(n + α)) c` is
-`t^(-α)` times a constant. -/
+/-- On $`(0, \infty)`, $`t^{n - j}` times the repeated integral of order $`j \le n` of
+$`\tau^{-(n + \alpha)} c` is $`t^{-\alpha}` times a constant. -/
 private theorem pow_smul_repeatedIntegralAtTop_rpow_smul [CompleteSpace E] (hα₀ : 0 < α) (n : ℕ)
     (c : E) {j : ℕ} (hj : j ≤ n) {t : ℝ} (ht : 0 < t) :
     t ^ (n - j) • repeatedIntegralAtTop (fun τ ↦ τ ^ (-((n : ℝ) + α)) • c) j t =
@@ -700,8 +714,8 @@ private theorem intervalIntegrable_rpow_sub_smul_pow_smul_repeatedIntegralAtTop_
   rw [uIoc_of_le hx.le] at ht
   simp only [pow_smul_repeatedIntegralAtTop_rpow_smul hα₀ n c hj ht.1, e]
 
-/-- The terms of `δ_n` coming from the power `τ^(-(n + α)) c` sum to
-`Γ(1 - n - α) / Γ(μ + 1 - n - α) x^(μ - α) c`. -/
+/-- The terms of $`\delta_n` coming from the power $`\tau^{-(n + \alpha)} c` sum to
+$`\Gamma(1 - n - \alpha) / \Gamma(\mu + 1 - n - \alpha) x^{\mu - \alpha} c`. -/
 private theorem sum_smul_fractionalIntegral_rpow_smul [CompleteSpace E] {μ : ℝ} (hμ : 0 < μ)
     (hα₀ : 0 < α) (hα₁ : α < 1) (n : ℕ) (c : E) {x : ℝ} (hx : 0 < x) :
     ∑ j ∈ Finset.range (n + 1), ((n.choose j : ℝ) * (descPochhammer ℝ j).eval μ) •
@@ -740,14 +754,15 @@ private theorem sum_smul_fractionalIntegral_rpow_smul [CompleteSpace E] {μ : �
 
 /-! ### The induction step -/
 
-/-- The sum `δ_m(x) = ∑_{j ≤ m} C(m, j) μ^{(j)} I^μ(t^(m - j) f_{m,j})(x)` of DLMF 2.6.47. -/
+/-- The sum $`\delta_m(x) = \sum_{j \le m} C(m, j) \mu^{(j)} I^{\mu}(t^{m - j} f_{m,j})(x)` of DLMF
+2.6.47. -/
 private noncomputable def delta (μ : ℝ) (f : ℝ → E) (a : ℕ → E) (α : ℝ) (m : ℕ) (x : ℝ) : E :=
   ∑ j ∈ Finset.range (m + 1), ((m.choose j : ℝ) * (descPochhammer ℝ j).eval μ) •
     fractionalIntegral μ (fun t ↦ t ^ (m - j) • repeatedIntegralAtTop (rem f a α m) j t) x
 
-/-- The induction step for `TauCeti.fractionalIntegral_eq`:
-`δ_{n+1}(x) = x (δ_n(x) - Γ(1 - n - α) / Γ(μ + 1 - n - α) x^(μ - α) a_n)
-  + Γ(μ)⁻¹ (μ - 1)^{(n)} x^μ f_{n+1,n+1}(0)`. -/
+/-- The induction step for {forward}`TauCeti.fractionalIntegral_eq`:
+$`\delta_{n+1}(x) = x (\delta_n(x) - \Gamma(1 - n - \alpha) / \Gamma(\mu + 1 - n - \alpha) x^{\mu - \alpha} a_n) + \Gamma(\mu)^{-1} (\mu - 1)^{(n)} x^{\mu} f_{n+1,n+1}(0)`.
+-/
 private theorem delta_succ [CompleteSpace E] {μ : ℝ} (hμ : 0 < μ) (hα₀ : 0 < α) (hα₁ : α < 1)
     (hf : LocallyIntegrableOn f (Ici 0)) (hfc : ContinuousOn f (Ioi 0)) {n : ℕ}
     (hn : rem f a α (n + 1) =O[atTop] fun t ↦ t ^ (-(((n + 1 : ℕ) : ℝ) + α)))
@@ -798,7 +813,7 @@ section Complex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {α : ℝ} {f : ℝ → E} {a : ℕ → E}
 
-/-- On `[0, ∞)`, the remainder with complex powers is the one with real powers. -/
+/-- On $`[0, \infty)`, the remainder with complex powers is the one with real powers. -/
 private theorem sub_sum_cpow_smul_eq_rem (m : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     f t - ∑ k ∈ Finset.range m, (t : ℂ) ^ (-((k : ℂ) + α)) • a k = rem f a α m t := by
   simp only [rem]
@@ -829,9 +844,9 @@ private theorem isBigO_rem {m : ℕ}
   filter_upwards [eventually_ge_atTop 0] with t ht
   exact sub_sum_cpow_smul_eq_rem m ht
 
-/-- **The remainder integrals converge** (DLMF 2.6.47): under the hypotheses of
-`TauCeti.fractionalIntegral_eq`, the integrals `I^μ(t^(n - j) f_{n,j})(x)`, `j ≤ n`, converge
-absolutely for every `x > 0`. -/
+/-- *The remainder integrals converge* (DLMF 2.6.47): under the hypotheses of
+{forward}`TauCeti.fractionalIntegral_eq`, the integrals $`I^{\mu}(t^{n - j} f_{n,j})(x)`,
+$`j \le n`, converge absolutely for every $`x > 0`. -/
 theorem intervalIntegrable_rpow_sub_smul_pow_smul_repeatedIntegralAtTop [CompleteSpace E] {μ : ℝ}
     (hμ : 0 < μ) (hα₀ : 0 < α) (hα₁ : α < 1) (hf : LocallyIntegrableOn f (Ici 0))
     (hfc : ContinuousOn f (Ioi 0)) {n : ℕ}
@@ -847,7 +862,8 @@ theorem intervalIntegrable_rpow_sub_smul_pow_smul_repeatedIntegralAtTop [Complet
 
 /-! ### The expansion -/
 
-/-- At `n + 1`, `𝓜f(n + 1)` is `∫₀^∞ tⁿ f_{n+1}(t) dt`, written with the real remainder. -/
+/-- At $`n + 1`, $`\mathcal{M}f(n + 1)` is $`\int_0^{\infty} t^n f_{n+1}(t)\,dt`, written with the
+real remainder. -/
 private theorem mellinContAtTop_natCast_add_one_eq_integral_rem [CompleteSpace E] (hα₀ : 0 < α)
     (hα₁ : α < 1) (hf : LocallyIntegrableOn f (Ici 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range (n + 1), (t : ℂ) ^ (-((k : ℂ) + α)) • a k)
@@ -897,24 +913,26 @@ private theorem fractionalIntegral_eq_aux [CompleteSpace E] {μ : ℝ} (hμ : 0 
       Real.rpow_sub hx μ ((n + 1 : ℕ) : ℝ), Real.rpow_natCast]
     match_scalars <;> field_simp <;> ring
 
-/-- **Expansion of fractional integrals** (DLMF 2.6.45, `0 < α < 1`). Let `μ > 0`, and let `f` be
-locally integrable on `[0, ∞)` and continuous on `(0, ∞)`, with
-`f(t) - ∑_{k<n} a_k t^{-k-α} = O(t^{-n-α})` as `t → +∞`. Then for every `x > 0` the
-Riemann–Liouville integral `I^μ f(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) f(t) dt` is
+/-- *Expansion of fractional integrals* (DLMF 2.6.45, $`0 < \alpha < 1`). Let $`\mu > 0`, and let
+{lean}`f` be locally integrable on $`[0, \infty)` and continuous on $`(0, \infty)`, with
+$`f(t) - \sum_{k<n} a_k t^{-k-\alpha} = O(t^{-n-\alpha})` as $`t \to +\infty`. Then for every
+$`x > 0` the Riemann–Liouville integral
+$`I^{\mu} f(x) = \Gamma(\mu)^{-1} \int_0^x (x - t)^{\mu - 1} f(t)\,dt` is
 
-`I^μ f(x) = ∑_{s<n} a_s Γ(1 - s - α) / Γ(μ + 1 - s - α) x^(μ - s - α)
-  + ∑_{s<n} (-1)^s / s! 𝓜f(s + 1) / Γ(μ - s) x^(μ - s - 1) + x⁻ⁿ δ_n(x)`,
+$`I^{\mu} f(x) = \sum_{s<n} a_s \Gamma(1 - s - \alpha) / \Gamma(\mu + 1 - s - \alpha) x^{\mu - s - \alpha} + \sum_{s<n} (-1)^s / s!\, \mathcal{M}f(s + 1) / \Gamma(\mu - s) x^{\mu - s - 1} + x^{-n} \delta_n(x)`,
 
-`δ_n(x) = ∑_{j ≤ n} C(n, j) Γ(μ + 1) / Γ(μ + 1 - j) I^μ(t^(n - j) f_{n,j})(x)` (DLMF 2.6.47),
+$`\delta_n(x) = \sum_{j \le n} C(n, j) \Gamma(\mu + 1) / \Gamma(\mu + 1 - j) I^{\mu}(t^{n - j} f_{n,j})(x)`
+(DLMF 2.6.47),
 
-where `f_n(t) = f(t) - ∑_{k<n} a_k t^{-k-α}`, `f_{n,j}` is its `j`-th repeated integral from `+∞`
-(`TauCeti.repeatedIntegralAtTop`), and `𝓜f = mellinContAtTop f a (k ↦ k + α) n` is the continued
-Mellin transform. In DLMF's notation `(s - 1)! c_s = (-1)^s 𝓜f(s)` (DLMF 2.6.18), so the second sum
-is `-∑_{s=1}^n c_s / Γ(μ + 1 - s) x^(μ - s)`. Reciprocal Gamma factors are `(Real.Gamma _)⁻¹`,
-which vanish at the poles, so the identity holds for every `μ > 0`, integers included. The
-integrals on both sides converge absolutely
-(`TauCeti.intervalIntegrable_rpow_sub_smul_of_continuousOn` and
-`TauCeti.intervalIntegrable_rpow_sub_smul_pow_smul_repeatedIntegralAtTop`). -/
+where $`f_n(t) = f(t) - \sum_{k<n} a_k t^{-k-\alpha}`, $`f_{n,j}` is its $`j`-th repeated integral
+from $`+\infty` ({name}`TauCeti.repeatedIntegralAtTop`), and
+$`\mathcal{M}f = \operatorname{mellinContAtTop}(f, a, k \mapsto k + \alpha, n)` is the continued
+Mellin transform. In DLMF's notation $`(s - 1)!\, c_s = (-1)^s \mathcal{M}f(s)` (DLMF 2.6.18), so
+the second sum is $`-\sum_{s=1}^n c_s / \Gamma(\mu + 1 - s) x^{\mu - s}`. Reciprocal Gamma factors
+are {lean}`(Real.Gamma _)⁻¹`, which vanish at the poles, so the identity holds for every $`\mu > 0`,
+integers included. The integrals on both sides converge absolutely
+({name}`TauCeti.intervalIntegrable_rpow_sub_smul_of_continuousOn` and
+{name}`TauCeti.intervalIntegrable_rpow_sub_smul_pow_smul_repeatedIntegralAtTop`). -/
 theorem fractionalIntegral_eq [CompleteSpace E] {μ : ℝ} (hμ : 0 < μ) (hα₀ : 0 < α) (hα₁ : α < 1)
     (hf : LocallyIntegrableOn f (Ici 0)) (hfc : ContinuousOn f (Ioi 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]

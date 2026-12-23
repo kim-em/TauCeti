@@ -9,6 +9,9 @@ public import TauCeti.Analysis.MvPolynomial.HasseDerivBound
 public import TauCeti.Analysis.Matrix.DeterminantBound
 public import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.JetEvaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on multivariate jet minors
@@ -18,16 +21,16 @@ and one column per monomial. Bounds on the coordinates of the evaluation points 
 product-binomial bounds on its entries. This file applies these bounds to a full-row minor
 on any chosen columns, using either the factorial entry estimate or Hadamard's inequality.
 
-`MvPolynomial.norm_det_jetMatrix_submatrix_le_factorial_prod_sup'` uses the maximum of the
+{forward}`MvPolynomial.norm_det_jetMatrix_submatrix_le_factorial_prod_sup'` uses the maximum of the
 product-binomial bounds over a finite support. For real or complex coefficients,
-`MvPolynomial.norm_det_jetMatrix_submatrix_le_prod_sqrt_sum` instead uses the Euclidean row
+{forward}`MvPolynomial.norm_det_jetMatrix_submatrix_le_prod_sqrt_sum` instead uses the Euclidean row
 norms, bounded by square roots of sums of squared product-binomial bounds on the chosen
 columns. Neither estimate assumes that the minor is nonzero or that the nodes are distinct.
-An empty row family gives the determinant and bounds `1`.
+An empty row family gives the determinant and bounds $`1`.
 
-The entry estimates are from `MvPolynomial.norm_eval_hasseDeriv_monomial_one_le`; the
-determinant estimates use `Matrix.norm_det_le_factorial_prod` and
-`Matrix.norm_det_le_prod_norm_toLp`.
+The entry estimates are from {name}`MvPolynomial.norm_eval_hasseDeriv_monomial_one_le`; the
+determinant estimates use {name}`Matrix.norm_det_le_factorial_prod` and
+{name}`Matrix.norm_det_le_prod_norm_toLp`.
 -/
 
 public section

@@ -12,35 +12,42 @@ public import Mathlib.Topology.MetricSpace.CoveringNumbers
 import Mathlib.Analysis.Normed.Group.Uniform
 import TauCeti.Combinatorics.Additive.ImageCard
 import TauCeti.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covers in seminormed groups
 
 ## Main results
 
-* `Metric.IsCover.exists_norm_sub_le`: every point of a set covered by `N` at radius `ε` lies
-  within `ε` of some point of `N`, stated with the norm of the difference.
-* `Metric.IsCover.card_le_card_filter_norm_le_mul_card`: the pigeonhole principle for differences.
-  If a finite set `A` is covered by a finite set `C` at radius `r`, then `#A` is at most `#C` times
-  the number of differences `x - y` with `x, y ∈ A` and `‖x - y‖ ≤ 2 r`.
-* `Metric.IsSeparated.card_add_eq_mul_card`: packing by disjoint translates. If the points of `C`
-  are more than `2 ρ` apart and every element of `S` has norm at most `ρ`, then the sums `c + s`
-  are pairwise distinct, so `#(C + S) = #C * #S`.
-* `Finset.exists_isCover_card_mul_card_le_card_add` and
-  `Finset.packingNumber_two_mul_mul_card_le_card_add`: for a finite set `A` and such an `S`, `A`
-  has a `2 ρ`-net `C ⊆ A` whose cardinality is the packing number of `A` at scale `2 ρ` and with
-  `#C * #S ≤ #(A + S)`. In particular, that packing number times `#S` is at most `#(A + S)`.
+* {forward}`Metric.IsCover.exists_norm_sub_le`: every point of a set covered by $`N` at radius
+  $`\varepsilon` lies within $`\varepsilon` of some point of $`N`, stated with the norm of the
+  difference.
+* {forward}`Metric.IsCover.card_le_card_filter_norm_le_mul_card`: the pigeonhole principle for
+  differences. If a finite set $`A` is covered by a finite set $`C` at radius $`r`, then $`\#A` is
+  at most $`\#C` times the number of differences $`x - y` with $`x, y \in A` and
+  $`\|x - y\| \le 2 r`.
+* {forward}`Metric.IsSeparated.card_add_eq_mul_card`: packing by disjoint translates. If the points
+  of $`C` are more than $`2 \rho` apart and every element of $`S` has norm at most $`\rho`, then the
+  sums $`c + s` are pairwise distinct, so $`\#(C + S) = \#C \cdot \#S`.
+* {forward}`Finset.exists_isCover_card_mul_card_le_card_add` and
+  {forward}`Finset.packingNumber_two_mul_mul_card_le_card_add`: for a finite set $`A` and such an
+  $`S`, $`A` has a $`2 \rho`-net $`C \subseteq A` whose cardinality is the packing number of $`A` at
+  scale $`2 \rho` and with $`\#C \cdot \#S \le \#(A + S)`. In particular, that packing number times
+  $`\#S` is at most $`\#(A + S)`.
 
-The pigeonhole principle bounds `#A` from above by the size of a cover times a count of short
+The pigeonhole principle bounds $`\#A` from above by the size of a cover times a count of short
 differences. The packing bounds go the other way: they bound the size of a net, or the packing
 number, from above by a ratio of cardinalities. For a symmetric generalized arithmetic progression
-`Q` and `S = {x ∈ Q | ‖x‖ ≤ ρ}`, this bounds the metric entropy of subsets of a dilate of `Q` in
-terms of the dispersion `#Q / #{x ∈ Q | ‖x‖ ≤ 1}`. Tao and Vu use both kinds of count in their
-proof that the weak elements of a progression have small metric entropy.
+$`Q` and $`S = \{x \in Q \mid \|x\| \le \rho\}`, this bounds the metric entropy of subsets of a
+dilate of $`Q` in terms of the dispersion $`\#Q / \#\{x \in Q \mid \|x\| \le 1\}`. Tao and Vu use
+both kinds of count in their proof that the weak elements of a progression have small metric
+entropy.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, https://arxiv.org/abs/0708.2895, Lemma 6.4 and the proof of Lemma 9.1.
 -/
 
@@ -49,7 +56,8 @@ public section
 open Metric Finset
 open scoped NNReal Pointwise
 
-/-- A point of a set covered by `N` at radius `ε` is within `ε` of some point of `N`. -/
+/-- A point of a set covered by {lean}`N` at radius {lean}`ε` is within {lean}`ε` of some point of
+{lean}`N`. -/
 theorem Metric.IsCover.exists_norm_sub_le {E : Type*} [SeminormedAddCommGroup E]
     {ε : NNReal} {s N : Set E} (h : IsCover ε s N) {x : E} (hx : x ∈ s) :
     ∃ u ∈ N, ‖x - u‖ ≤ ε := by
@@ -57,9 +65,9 @@ theorem Metric.IsCover.exists_norm_sub_le {E : Type*} [SeminormedAddCommGroup E]
     simpa only [Set.mem_iUnion, exists_prop] using h.subset_iUnion_closedBall hx
   exact ⟨u, hu, by simpa only [mem_closedBall, dist_eq_norm] using hxu⟩
 
-/-- **Pigeonhole principle for differences** (Tao–Vu, Lemma 6.4). If a finite set `A` is covered
-by a finite set `C` at radius `r`, then `#A` is at most `#C` times the number of elements of
-`A - A` of norm at most `2 r`. -/
+/-- *Pigeonhole principle for differences* (Tao–Vu, Lemma 6.4). If a finite set {lean}`A` is covered
+by a finite set {lean}`C` at radius {lean}`r`, then {lean}`#A` is at most {lean}`#C` times the
+number of elements of $`A - A` of norm at most {lean}`2 * r`. -/
 theorem Metric.IsCover.card_le_card_filter_norm_le_mul_card {E : Type*} [SeminormedAddCommGroup E]
     [DecidableEq E] {r : ℝ≥0} {A C : Finset E} (h : IsCover r (A : Set E) C) :
     #A ≤ #{x ∈ A - A | ‖x‖ ≤ 2 * r} * #C := by
@@ -73,9 +81,9 @@ theorem Metric.IsCover.card_le_card_filter_norm_le_mul_card {E : Type*} [Seminor
     _ ≤ r + r := add_le_add (hf x hx) (hf y hy)
     _ = 2 * r := (two_mul _).symm
 
-/-- **Packing by disjoint translates.** If the points of `C` are more than `2 ρ` apart and every
-element of `S` has norm at most `ρ`, then the sums `c + s` with `c ∈ C` and `s ∈ S` are pairwise
-distinct, so `C + S` has exactly `#C * #S` elements. -/
+/-- *Packing by disjoint translates.* If the points of {lean}`C` are more than $`2 \rho` apart and
+every element of {lean}`S` has norm at most {lean}`ρ`, then the sums $`c + s` with $`c \in C` and
+$`s \in S` are pairwise distinct, so $`C + S` has exactly {lean}`#C * #S` elements. -/
 theorem Metric.IsSeparated.card_add_eq_mul_card {E : Type*} [SeminormedAddGroup E]
     [DecidableEq E] {ρ : ℝ≥0} {C S : Finset E} (hC : IsSeparated (2 * ρ : ℝ≥0) (C : Set E))
     (hS : ∀ x ∈ S, ‖x‖ ≤ ρ) : #(C + S) = #C * #S := by
@@ -91,9 +99,9 @@ theorem Metric.IsSeparated.card_add_eq_mul_card {E : Type*} [SeminormedAddGroup 
     exact hpq ▸ hball _ _ hq.2
   exact Prod.ext h₁ (add_left_cancel (hpq.trans (by rw [h₁])))
 
-/-- **Nets from packing.** If every element of `S` has norm at most `ρ`, then a finite set `A` has
-a `2 ρ`-net `C ⊆ A` with as many elements as the packing number of `A` at scale `2 ρ` and with
-`#C * #S ≤ #(A + S)`. -/
+/-- *Nets from packing.* If every element of {lean}`S` has norm at most {lean}`ρ`, then a finite set
+{lean}`A` has a $`2 \rho`-net $`C \subseteq A` with as many elements as the packing number of
+{lean}`A` at scale $`2 \rho` and with $`\#C \cdot \#S \le \#(A + S)`. -/
 theorem Finset.exists_isCover_card_mul_card_le_card_add {E : Type*} [SeminormedAddGroup E]
     [DecidableEq E] {ρ : ℝ≥0} (A : Finset E) {S : Finset E} (hS : ∀ x ∈ S, ‖x‖ ≤ ρ) :
     ∃ C : Finset E, C ⊆ A ∧ IsCover (2 * ρ) (A : Set E) C ∧
@@ -106,9 +114,10 @@ theorem Finset.exists_isCover_card_mul_card_le_card_add {E : Type*} [SeminormedA
   rw [← hsep.card_add_eq_mul_card hS]
   exact card_le_card (add_subset_add_right hCA)
 
-/-- **Packing bound.** If every element of `S` has norm at most `ρ`, then the packing number of a
-finite set `A` at scale `2 ρ`, times `#S`, is at most `#(A + S)`: the translates of `S` by a
-`2 ρ`-separated subset of `A` are disjoint subsets of `A + S`. -/
+/-- *Packing bound.* If every element of {lean}`S` has norm at most {lean}`ρ`, then the packing
+number of a finite set {lean}`A` at scale $`2 \rho`, times {lean}`#S`, is at most {lean}`#(A + S)`:
+the translates of {lean}`S` by a $`2 \rho`-separated subset of {lean}`A` are disjoint subsets of
+$`A + S`. -/
 theorem Finset.packingNumber_two_mul_mul_card_le_card_add {E : Type*} [SeminormedAddGroup E]
     [DecidableEq E] {ρ : ℝ≥0} (A : Finset E) {S : Finset E} (hS : ∀ x ∈ S, ‖x‖ ≤ ρ) :
     packingNumber (2 * ρ) (A : Set E) * #S ≤ #(A + S) := by

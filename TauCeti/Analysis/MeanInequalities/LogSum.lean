@@ -11,53 +11,62 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The log-sum inequality
 
-For a finset `s`, nonnegative reals `a i` and positive reals `b i` on `s`, the **log-sum
-inequality** is
+For a finset $`s`, nonnegative reals $`a(i)` and positive reals $`b(i)` on $`s`, the *log-sum
+inequality* is
 
-`(∑ i ∈ s, a i) * log ((∑ i ∈ s, a i) / ∑ i ∈ s, b i) ≤ ∑ i ∈ s, a i * log (a i / b i)`,
+$`\left(\sum_{i \in s} a(i)\right) \log\left(\frac{\sum_{i \in s} a(i)}{\sum_{i \in s} b(i)}\right) \le \sum_{i \in s} a(i) \log\left(\frac{a(i)}{b(i)}\right)`,
 
-with equality exactly when `a` is proportional to `b` on `s`. A zero `a i` contributes
-`0 * log 0 = 0` to the right side, which is the intended value. For the empty finset both sides
-are `0` and the proportionality condition holds.
+with equality exactly when $`a` is proportional to $`b` on $`s`. A zero $`a(i)` contributes
+$`0 \cdot \log 0 = 0` to the right side, which is the intended value. For the empty finset both
+sides are $`0` and the proportionality condition holds.
 
-For the finite measures `μ` and `ν` with masses `a` and `b` on `s`, the Kullback-Leibler
-divergence `InformationTheory.klDiv μ ν` is `∑ i ∈ s, a i * log (a i / b i) + ∑ b - ∑ a`, so
-adding `∑ b - ∑ a` to both sides of the log-sum inequality gives the real form
-`InformationTheory.mul_log_le_toReal_klDiv` of Mathlib's `InformationTheory.mul_log_le_klDiv`.
-When `∑ a = ∑ b` the log-sum inequality is the Gibbs inequality.
+For the finite measures $`\mu` and $`\nu` with masses $`a` and $`b` on $`s`, the Kullback-Leibler
+divergence $`\operatorname{klDiv}(\mu, \nu)` is
+$`\sum_{i \in s} a(i) \log\left(\frac{a(i)}{b(i)}\right) + \sum b - \sum a`, so adding
+$`\sum b - \sum a` to both sides of the log-sum inequality gives the real form
+{name (scope := "Mathlib.InformationTheory.KullbackLeibler.Basic")}`InformationTheory.mul_log_le_toReal_klDiv`
+of Mathlib's
+{name (scope := "Mathlib.InformationTheory.KullbackLeibler.Basic")}`InformationTheory.mul_log_le_klDiv`.
+When $`\sum a = \sum b` the log-sum inequality is the Gibbs inequality.
 
 ## Main results
 
-* `TauCeti.sum_mul_log_div_le`: the log-sum inequality.
-* `TauCeti.sum_mul_log_div_le_of_nonneg`: the log-sum inequality allowing zero denominators
+* {forward}`TauCeti.sum_mul_log_div_le`: the log-sum inequality.
+* {forward}`TauCeti.sum_mul_log_div_le_of_nonneg`: the log-sum inequality allowing zero denominators
   when the corresponding numerators also vanish.
-* `TauCeti.sum_mul_log_div_eq_iff`: equality holds if and only if `a i = c * b i` on `s` for
-  some real `c`.
-* `TauCeti.neg_log_sum_le_sum_mul_log_div`, `TauCeti.sum_mul_log_div_eq_neg_log_sum_iff`: for
-  positive weights `w` and a point `y` of the probability simplex,
-  `-log (∑ a, w a) ≤ ∑ a, y a * log (y a / w a)`, with equality exactly at the normalized weights
-  `TauCeti.normalizeWeights w`. This is the variational characterization of the Gibbs
-  distribution `w / ∑ w`.
-* `TauCeti.sum_mul_le_log_sum_mul_exp`, `TauCeti.log_sum_mul_exp_le_sum_normalizeWeights_mul`:
-  for a point `p` of the probability simplex and a function `x`, the `p`-mean of `x` is at most
-  `log (∑ i, p i * exp (x i))` (Jensen's inequality for `exp`), and this logarithm is at most the
-  mean of `x` under the Gibbs distribution `normalizeWeights fun i ↦ p i * exp (x i)`.
-* `TauCeti.sum_mul_log_div_sub_log_nonneg`,
-  `TauCeti.eq_div_sum_of_sum_mul_log_div_sub_log_eq_zero`: unnormalized discrete Gibbs inequality
-  and its equality case on a finset with sub-probability weights `y`.
+* {forward}`TauCeti.sum_mul_log_div_eq_iff`: equality holds if and only if $`a(i) = c \cdot b(i)` on
+  $`s` for some real $`c`.
+* {forward}`TauCeti.neg_log_sum_le_sum_mul_log_div`,
+  {forward}`TauCeti.sum_mul_log_div_eq_neg_log_sum_iff`: for positive weights $`w` and a point $`y`
+  of the probability simplex,
+  $`-\log\left(\sum_a w(a)\right) \le \sum_a y(a) \log\left(\frac{y(a)}{w(a)}\right)`, with equality
+  exactly at the normalized weights {forward}`TauCeti.normalizeWeights` of $`w`. This is the
+  variational characterization of the Gibbs distribution $`w / \sum w`.
+* {forward}`TauCeti.sum_mul_le_log_sum_mul_exp`,
+  {forward}`TauCeti.log_sum_mul_exp_le_sum_normalizeWeights_mul`: for a point $`p` of the
+  probability simplex and a function $`x`, the $`p`-mean of $`x` is at most
+  $`\log\left(\sum_i p(i) \exp(x(i))\right)` (Jensen's inequality for $`\exp`), and this logarithm
+  is at most the mean of $`x` under the Gibbs distribution {forward}`TauCeti.normalizeWeights` of
+  $`i \mapsto p(i) \exp(x(i))`.
+* {forward}`TauCeti.sum_mul_log_div_sub_log_nonneg`,
+  {forward}`TauCeti.eq_div_sum_of_sum_mul_log_div_sub_log_eq_zero`: unnormalized discrete Gibbs
+  inequality and its equality case on a finset with sub-probability weights $`y`.
 
 The proofs of the log-sum inequality are Jensen's inequality for the strictly convex function
-`x ↦ x * log x` (`Real.strictConvexOn_mul_log`) with weights `b i / ∑ b` at the points
-`a i / b i`, and its equality case `StrictConvexOn.eq_of_le_map_sum`. The bound by the Gibbs
-mean is the log-sum inequality for the Gibbs distribution against `p`.
+$`x \mapsto x \cdot \log x` ({name}`Real.strictConvexOn_mul_log`) with weights $`b(i) / \sum b` at
+the points $`a(i) / b(i)`, and its equality case {name}`StrictConvexOn.eq_of_le_map_sum`. The bound
+by the Gibbs mean is the log-sum inequality for the Gibbs distribution against $`p`.
 
 ## References
 
-* T. M. Cover, J. A. Thomas, *Elements of Information Theory*, Theorem 2.7.1.
+* T. M. Cover, J. A. Thomas, _Elements of Information Theory_, Theorem 2.7.1.
 -/
 
 public section
@@ -90,8 +99,9 @@ private theorem sum_mul_log_div_eq_mul_jensen (hb : ∀ i ∈ s, 0 < b i) :
   simp only [smul_eq_mul]
   field_simp [(hb i hi).ne']
 
-/-- The **log-sum inequality**: for `a ≥ 0` and `b > 0` on a finset `s`,
-`(∑ a) * log ((∑ a) / ∑ b) ≤ ∑ a i * log (a i / b i)`. -/
+/-- The *log-sum inequality*: for $`a \ge 0` and $`b > 0` on a finset {lean}`s`,
+$`\left(\sum a\right) \log\left(\frac{\sum a}{\sum b}\right) \le \sum a(i) \log\left(\frac{a(i)}{b(i)}\right)`.
+-/
 theorem sum_mul_log_div_le (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 < b i) :
     (∑ i ∈ s, a i) * log ((∑ i ∈ s, a i) / ∑ i ∈ s, b i) ≤
       ∑ i ∈ s, a i * log (a i / b i) := by
@@ -105,8 +115,8 @@ theorem sum_mul_log_div_le (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 < 
     (by rw [← sum_div, div_self hB.ne'])
     fun i hi ↦ Set.mem_Ici.2 (div_nonneg (ha i hi) (hb i hi).le)
 
-/-- The log-sum inequality for nonnegative `a` and `b`, where `a` vanishes
-on the zero set of `b` in `s`. -/
+/-- The log-sum inequality for nonnegative {lean}`a` and {lean}`b`, where {lean}`a` vanishes
+on the zero set of {lean}`b` in {lean}`s`. -/
 theorem sum_mul_log_div_le_of_nonneg (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 ≤ b i)
     (hzero : ∀ i ∈ s, b i = 0 → a i = 0) :
     (∑ i ∈ s, a i) * log ((∑ i ∈ s, a i) / ∑ i ∈ s, b i) ≤
@@ -123,9 +133,10 @@ theorem sum_mul_log_div_le_of_nonneg (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i �
     hsum _ (fun i hi hz ↦ by simp only [hzero i hi hz, zero_mul])] at h
   exact h
 
-/-- The equality case of the **log-sum inequality**: for `a ≥ 0` and `b > 0` on a finset `s`,
-`(∑ a) * log ((∑ a) / ∑ b) = ∑ a i * log (a i / b i)` if and only if `a = c * b` on `s` for some
-real `c`. -/
+/-- The equality case of the *log-sum inequality*: for $`a \ge 0` and $`b > 0` on a finset
+{lean}`s`,
+$`\left(\sum a\right) \log\left(\frac{\sum a}{\sum b}\right) = \sum a(i) \log\left(\frac{a(i)}{b(i)}\right)`
+if and only if $`a = c \cdot b` on {lean}`s` for some real $`c`. -/
 theorem sum_mul_log_div_eq_iff (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 0 < b i) :
     (∑ i ∈ s, a i) * log ((∑ i ∈ s, a i) / ∑ i ∈ s, b i) =
         ∑ i ∈ s, a i * log (a i / b i) ↔
@@ -156,16 +167,17 @@ theorem sum_mul_log_div_eq_iff (ha : ∀ i ∈ s, 0 ≤ a i) (hb : ∀ i ∈ s, 
     · simp [hB]
     · rw [mul_div_assoc, div_self hB, mul_one]
 
-/-- **The Gibbs inequality on the simplex.** For positive weights `w` on a finite type and a point
-`y` of the probability simplex, `-log (∑ a, w a) ≤ ∑ a, y a * log (y a / w a)`. -/
+/-- *The Gibbs inequality on the simplex.* For positive weights {lean}`w` on a finite type and a
+point {lean}`y` of the probability simplex, {lean}`-log (∑ a, w a) ≤ ∑ a, y a * log (y a / w a)`. -/
 theorem neg_log_sum_le_sum_mul_log_div [Fintype κ] {w : κ → ℝ} (hw : ∀ a, 0 < w a) {y : κ → ℝ}
     (hy : y ∈ simplex κ) : -log (∑ a, w a) ≤ ∑ a, y a * log (y a / w a) := by
   have h := sum_mul_log_div_le (s := univ) (fun a _ ↦ (mem_simplex_iff.1 hy).1 a) fun a _ ↦ hw a
   rwa [(mem_simplex_iff.1 hy).2, one_mul, one_div, log_inv] at h
 
-/-- The equality case of the Gibbs inequality on the simplex: for positive weights `w` on a finite
-type, a point `y` of the probability simplex satisfies
-`∑ a, y a * log (y a / w a) = -log (∑ a, w a)` exactly when it is the normalization of `w`. -/
+/-- The equality case of the Gibbs inequality on the simplex: for positive weights {lean}`w` on a
+finite type, a point {lean}`y` of the probability simplex satisfies
+{lean}`∑ a, y a * log (y a / w a) = -log (∑ a, w a)` exactly when it is the normalization of
+{lean}`w`. -/
 theorem sum_mul_log_div_eq_neg_log_sum_iff [Fintype κ] {w : κ → ℝ} (hw : ∀ a, 0 < w a)
     {y : κ → ℝ} (hy : y ∈ simplex κ) :
     ∑ a, y a * log (y a / w a) = -log (∑ a, w a) ↔ y = normalizeWeights w := by
@@ -186,15 +198,17 @@ theorem sum_mul_log_div_eq_neg_log_sum_iff [Fintype κ] {w : κ → ℝ} (hw : �
   · rintro rfl
     exact ⟨(∑ b, w b)⁻¹, fun a _ ↦ by rw [normalizeWeights_apply, div_eq_inv_mul]⟩
 
-/-- A sum `∑ i, p i * exp (x i)` with nonnegative weights `p` of nonzero total is positive. -/
+/-- A sum {lean}`∑ i, p i * exp (x i)` with nonnegative weights {lean}`p` of nonzero total is
+positive. -/
 theorem sum_mul_exp_pos [Fintype κ] {p : κ → ℝ} (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i ≠ 0)
     (x : κ → ℝ) : 0 < ∑ i, p i * exp (x i) := by
   obtain ⟨i, -, hi⟩ := exists_ne_zero_of_sum_ne_zero hsum
   exact sum_pos' (fun j _ ↦ mul_nonneg (hp j) (exp_pos _).le)
     ⟨i, mem_univ i, mul_pos ((hp i).lt_of_ne' hi) (exp_pos _)⟩
 
-/-- **Jensen's inequality for the exponential**, in logarithmic form: for a point `p` of the
-probability simplex, the `p`-mean of `x` is at most `log (∑ i, p i * exp (x i))`. -/
+/-- *Jensen's inequality for the exponential*, in logarithmic form: for a point {lean}`p` of the
+probability simplex, the {lean}`p`-mean of {lean}`x` is at most {lean}`log (∑ i, p i * exp (x i))`.
+-/
 theorem sum_mul_le_log_sum_mul_exp [Fintype κ] {p : κ → ℝ} (hp : p ∈ simplex κ) (x : κ → ℝ) :
     ∑ i, p i * x i ≤ log (∑ i, p i * exp (x i)) := by
   have hp' := mem_simplex_iff.1 hp
@@ -203,9 +217,9 @@ theorem sum_mul_le_log_sum_mul_exp [Fintype κ] {p : κ → ℝ} (hp : p ∈ sim
   simp only [smul_eq_mul] at h
   exact (le_log_iff_exp_le ((exp_pos _).trans_le h)).2 h
 
-/-- For a point `p` of the probability simplex,
-`log (∑ i, p i * exp (x i))` is at most the mean of `x` under the Gibbs distribution
-`normalizeWeights fun i ↦ p i * exp (x i)`. -/
+/-- For a point {lean}`p` of the probability simplex,
+{lean}`log (∑ i, p i * exp (x i))` is at most the mean of {lean}`x` under the Gibbs distribution
+{lean}`normalizeWeights fun i ↦ p i * exp (x i)`. -/
 theorem log_sum_mul_exp_le_sum_normalizeWeights_mul [Fintype κ] {p : κ → ℝ}
     (hp : p ∈ simplex κ) (x : κ → ℝ) :
     log (∑ i, p i * exp (x i)) ≤ ∑ i, normalizeWeights (fun j ↦ p j * exp (x j)) i * x i := by
@@ -243,9 +257,10 @@ private theorem sum_mul_log_div_sub_log_eq_sub {α : Type*} (s : Finset α)
     rw [log_div hwk.ne' hW.ne', log_div hwk.ne' hyk.ne']
     ring
 
-/-- Discrete Gibbs inequality: for nonnegative weights `w` on `s` with total `W = ∑ k ∈ s, w k`
-and nonnegative `y` with `∑ k ∈ s, y k ≤ 1` and `y k > 0` whenever `w k > 0`,
-`∑ k ∈ s, w k * (log (w k / W) - log (y k)) ≥ 0`. -/
+/-- Discrete Gibbs inequality: for nonnegative weights {lean}`w` on {lean}`s` with total
+$`W = \sum_{k \in s} w(k)` and nonnegative {lean}`y` with {lean}`∑ k ∈ s, y k ≤ 1` and $`y(k) > 0`
+whenever $`w(k) > 0`,
+$`\sum_{k \in s} w(k) \left(\log\left(\frac{w(k)}{W}\right) - \log(y(k))\right) \ge 0`. -/
 theorem sum_mul_log_div_sub_log_nonneg {α : Type*} (s : Finset α)
     {w y : α → ℝ} (hw : ∀ k ∈ s, 0 ≤ w k)
     (hy : ∀ k ∈ s, 0 ≤ y k) (hysum : ∑ k ∈ s, y k ≤ 1)
@@ -266,8 +281,8 @@ theorem sum_mul_log_div_sub_log_nonneg {α : Type*} (s : Finset α)
     rw [sum_mul_log_div_sub_log_eq_sub s hw hW hypos]
     nlinarith
 
-/-- Equality case of the discrete Gibbs inequality: when `∑ k ∈ s, y k ≤ 1` and the Gibbs sum
-vanishes, `y k = w k / ∑ j ∈ s, w j` for every `k ∈ s`. -/
+/-- Equality case of the discrete Gibbs inequality: when {lean}`∑ k ∈ s, y k ≤ 1` and the Gibbs sum
+vanishes, {lean}`y k = w k / ∑ j ∈ s, w j` for every $`k \in s`. -/
 theorem eq_div_sum_of_sum_mul_log_div_sub_log_eq_zero {α : Type*} (s : Finset α)
     {w y : α → ℝ} (hw : ∀ k ∈ s, 0 ≤ w k) (hW : 0 < ∑ k ∈ s, w k)
     (hy : ∀ k ∈ s, 0 ≤ y k) (hysum : ∑ k ∈ s, y k ≤ 1)

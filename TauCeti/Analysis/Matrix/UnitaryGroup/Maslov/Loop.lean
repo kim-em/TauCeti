@@ -11,82 +11,91 @@ public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Path
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.RealImage
 public import TauCeti.Topology.Algebra.Star.Unitary
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Orthogonal.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of paths of unitary frames and of loops of Lagrangian subspaces
 
-A unitary matrix `U` frames the Lagrangian subspace `U ℝⁿ` (`Matrix.realImage`) of `ℂⁿ`. Two
-Maslov indices are attached to a path `γ` of unitary frames:
+A unitary matrix $`U` frames the Lagrangian subspace $`U \mathbb{R}^n` ({name}`Matrix.realImage`) of
+$`\mathbb{C}^n`. Two Maslov indices are attached to a path $`\gamma` of unitary frames:
 
-* Souriau's spectral formula for the Robbin–Salamon index of the path of Lagrangians `γ t ℝⁿ`
-  relative to `ℝⁿ` (`Matrix.UnitaryGroup.maslovIndex`), a real number, defined for every path;
+* Souriau's spectral formula for the Robbin–Salamon index of the path of Lagrangians
+  $`\gamma t \mathbb{R}^n` relative to $`\mathbb{R}^n` ({name}`Matrix.UnitaryGroup.maslovIndex`), a
+  real number, defined for every path;
 * the native Maslov index of loops of maximal totally real subspaces
-  (`TauCeti.TotallyRealLoop.maslovIndex`), the degree of the loop of Maslov phases
-  `t ↦ ρ(ℝⁿ, γ t ℝⁿ)`, defined when the path of subspaces closes up, and the relative Maslov
-  index of two paths with common endpoints (`TauCeti.TotallyRealPath.relativeMaslovIndex`).
+  ({name}`TauCeti.TotallyRealLoop.maslovIndex`), the degree of the loop of Maslov phases
+  $`t \mapsto \rho(\mathbb{R}^n, \gamma t \mathbb{R}^n)`, defined when the path of subspaces closes
+  up, and the relative Maslov index of two paths with common endpoints
+  ({name}`TauCeti.TotallyRealPath.relativeMaslovIndex`).
 
 This file shows that they agree.
 
-The Lagrangian `U ℝⁿ` and the Souriau map `U Uᵀ` determine each other
-(`Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq`): two unitary frames of the same
-subspace differ by a real orthogonal matrix, which does not change `U Uᵀ`; conversely, if
-`U Uᵀ = V Vᵀ` then `O = V⁻¹ U` is unitary with `O Oᵀ = 1`, so `Oᵀ = O⁻¹ = Oᴴ`, its entries are
-real and `U ℝⁿ = V O ℝⁿ = V ℝⁿ`. So a path of unitary frames gives a closed loop of Lagrangians
-(`Matrix.UnitaryGroup.realImageLoop`) exactly when its Souriau maps close up, which is the
-hypothesis under which the spectral terms of Souriau's formula cancel.
+The Lagrangian $`U \mathbb{R}^n` and the Souriau map $`U U^T` determine each other
+({forward}`Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq`): two unitary frames of the
+same subspace differ by a real orthogonal matrix, which does not change $`U U^T`; conversely, if
+$`U U^T = V V^T` then $`O = V^{-1} U` is unitary with $`O O^T = 1`, so $`O^T = O^{-1} = O^H`, its
+entries are real and $`U \mathbb{R}^n = V O \mathbb{R}^n = V \mathbb{R}^n`. So a path of unitary
+frames gives a closed loop of Lagrangians ({forward}`Matrix.UnitaryGroup.realImageLoop`) exactly
+when its Souriau maps close up, which is the hypothesis under which the spectral terms of Souriau's
+formula cancel.
 
-The Maslov phase of `U ℝⁿ` relative to `ℝⁿ` is `det U / conj (det U) = (det U)²`, the determinant
-of the Souriau map (`Matrix.UnitaryGroup.maslovPhase_realImage`). Both indices are therefore
-read off the same loop `t ↦ det (γ t γ tᵀ)` of the circle:
+The Maslov phase of $`U \mathbb{R}^n` relative to $`\mathbb{R}^n` is
+$`\det(U) / \operatorname{conj}(\det(U)) = (\det(U))^2`, the determinant of the Souriau map
+({forward}`Matrix.UnitaryGroup.maslovPhase_realImage`). Both indices are therefore read off the same
+loop $`t \mapsto \det(\gamma(t) \gamma(t)^T)` of the circle:
 
-* **The loop comparison.** If the Souriau maps of the endpoints agree, the native Maslov index of
-  the loop `t ↦ γ t ℝⁿ` is Souriau's index of `γ`
-  (`Matrix.UnitaryGroup.maslovIndex_realImageLoop`).
-* **The path comparison.** For two paths of unitary frames with the same Lagrangians at the
-  endpoints, the relative Maslov index of their paths of Lagrangians is the difference of their
-  Souriau indices (`Matrix.UnitaryGroup.relativeMaslovIndex_realImagePath`): the angle terms
-  differ by the degree of the loop of quotients, and the spectral terms cancel.
-* **Every loop of maximal totally real subspaces.** The native Maslov index of every loop of
-  maximal totally real subspaces of `ℂⁿ` equals Souriau's index of some path `γ : Path U V` of
-  unitary frames with `U Uᵀ = V Vᵀ`, whose loop of Lagrangians `t ↦ γ t ℝⁿ` has the same native
-  Maslov index (`TauCeti.TotallyRealLoop.exists_maslovIndex_eq_unitaryGroup_maslovIndex`). This
-  combines the loop comparison with the deformation of a totally real loop to a Lagrangian one,
-  `TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`.
+* *The loop comparison.* If the Souriau maps of the endpoints agree, the native Maslov index of
+  the loop $`t \mapsto \gamma t \mathbb{R}^n` is Souriau's index of $`\gamma`
+  ({forward}`Matrix.UnitaryGroup.maslovIndex_realImageLoop`).
+* *The path comparison.* For two paths of unitary frames with the same Lagrangians at the endpoints,
+  the relative Maslov index of their paths of Lagrangians is the difference of their Souriau indices
+  ({forward}`Matrix.UnitaryGroup.relativeMaslovIndex_realImagePath`): the angle terms differ by the
+  degree of the loop of quotients, and the spectral terms cancel.
+* *Every loop of maximal totally real subspaces.* The native Maslov index of every loop of maximal
+  totally real subspaces of $`\mathbb{C}^n` equals Souriau's index of some path
+  $`\gamma : \operatorname{Path}(U, V)` of unitary frames with $`U U^T = V V^T`, whose loop of
+  Lagrangians $`t \mapsto \gamma t \mathbb{R}^n` has the same native Maslov index
+  ({forward}`TauCeti.TotallyRealLoop.exists_maslovIndex_eq_unitaryGroup_maslovIndex`). This combines
+  the loop comparison with the deformation of a totally real loop to a Lagrangian one,
+  {name}`TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`.
 
 In particular the Robbin–Salamon index of a closed path of Lagrangians, as given by Souriau's
-formula, has the sign and normalization of the native loop invariant, which counts half-turns of
-the determinant of a frame. Through the loop comparison, Souriau's index of paths whose Lagrangians
+formula, has the sign and normalization of the native loop invariant, which counts half-turns of the
+determinant of a frame. Through the loop comparison, Souriau's index of paths whose Lagrangians
 close up inherits the invariance of the native index under free homotopies, along which the
-endpoints move (`Matrix.UnitaryGroup.maslovIndex_eq_of_homotopy_of_souriau_eq`). For a general
-path it is not invariant under arbitrary free homotopies, but it is invariant under homotopies
-along whose endpoints the eigenvalue `1` of the Souriau map keeps its multiplicity
-(`Matrix.UnitaryGroup.maslovIndex_eq_of_homotopy_of_rootMultiplicity_eq`).
+endpoints move ({forward}`Matrix.UnitaryGroup.maslovIndex_eq_of_homotopy_of_souriau_eq`). For a
+general path it is not invariant under arbitrary free homotopies, but it is invariant under
+homotopies along whose endpoints the eigenvalue $`1` of the Souriau map keeps its multiplicity
+({name}`Matrix.UnitaryGroup.maslovIndex_eq_of_homotopy_of_rootMultiplicity_eq`).
 
 ## Main declarations
 
-* `Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq`: unitary frames frame the same
-  Lagrangian exactly when they have the same Souriau map.
-* `Matrix.UnitaryGroup.maslovPhase_realImage`: the Maslov phase of `U ℝⁿ` relative to `ℝⁿ` is
-  `det (U Uᵀ)`.
-* `Matrix.UnitaryGroup.realImagePath`, `Matrix.UnitaryGroup.realImageLoop`: the path and
-  the loop `t ↦ γ t ℝⁿ` of Lagrangians framed by a path `γ` of unitary frames.
-* `Matrix.UnitaryGroup.maslovIndex_realImageLoop`: the loop comparison.
-* `Matrix.UnitaryGroup.relativeMaslovIndex_realImagePath`: the path comparison.
-* `Matrix.UnitaryGroup.maslovIndex_eq_of_homotopy_of_souriau_eq`: free homotopy invariance of
-  Souriau's index of paths whose Lagrangians close up.
-* `TauCeti.TotallyRealLoop.exists_maslovIndex_eq_unitaryGroup_maslovIndex`: the native Maslov
-  index of every loop of maximal totally real subspaces of `ℂⁿ` equals Souriau's index of some
-  path `γ : Path U V` of unitary frames with `U Uᵀ = V Vᵀ`.
+* {forward}`Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq`: unitary frames frame the
+  same Lagrangian exactly when they have the same Souriau map.
+* {forward}`Matrix.UnitaryGroup.maslovPhase_realImage`: the Maslov phase of $`U \mathbb{R}^n`
+  relative to $`\mathbb{R}^n` is $`\det(U(U^T))`.
+* {forward}`Matrix.UnitaryGroup.realImagePath`, {forward}`Matrix.UnitaryGroup.realImageLoop`: the
+  path and the loop $`t \mapsto \gamma t \mathbb{R}^n` of Lagrangians framed by a path $`\gamma` of
+  unitary frames.
+* {forward}`Matrix.UnitaryGroup.maslovIndex_realImageLoop`: the loop comparison.
+* {forward}`Matrix.UnitaryGroup.relativeMaslovIndex_realImagePath`: the path comparison.
+* {forward}`Matrix.UnitaryGroup.maslovIndex_eq_of_homotopy_of_souriau_eq`: free homotopy invariance
+  of Souriau's index of paths whose Lagrangians close up.
+* {forward}`TauCeti.TotallyRealLoop.exists_maslovIndex_eq_unitaryGroup_maslovIndex`: the native
+  Maslov index of every loop of maximal totally real subspaces of $`\mathbb{C}^n` equals Souriau's
+  index of some path $`\gamma : \operatorname{Path}(U, V)` of unitary frames with $`U U^T = V V^T`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Theorem 2.3 (the loop property: on loops the index is the Maslov index of the loop).
-* J.-M. Souriau, *Construction explicite de l'indice de Maslov. Applications*, Group theoretical
-  methods in physics, Lecture Notes in Physics **50**, Springer, 1976, 117--148.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
-  Press, 2017, Section 2.3 (the Lagrangian Grassmannian `U(n) / O(n)`, the map `U ↦ U Uᵀ` and
-  the Maslov index of loops of Lagrangian subspaces as the degree of `det²`).
+* J.-M. Souriau, _Construction explicite de l'indice de Maslov. Applications_, Group theoretical
+  methods in physics, Lecture Notes in Physics *50*, Springer, 1976, 117--148.
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University Press,
+  2017, Section 2.3 (the Lagrangian Grassmannian $`U(n) / O(n)`, the map $`U \mapsto U U^T` and the
+  Maslov index of loops of Lagrangian subspaces as the degree of $`\det^2`).
 -/
 
 public section
@@ -98,8 +107,9 @@ namespace Matrix.UnitaryGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Unitary frames of the same Lagrangian are the frames with the same Souriau map.** For
-unitary `U` and `V`, the Lagrangians `U ℝⁿ` and `V ℝⁿ` agree exactly when `U Uᵀ = V Vᵀ`. -/
+/-- *Unitary frames of the same Lagrangian are the frames with the same Souriau map.* For unitary
+{lean}`U` and {lean}`V`, the Lagrangians $`U \mathbb{R}^n` and $`V \mathbb{R}^n` agree exactly when
+$`U U^T = V V^T`. -/
 theorem realImage_eq_realImage_iff_souriau_eq {U V : unitaryGroup n ℂ} :
     (U : Matrix n n ℂ).realImage = (V : Matrix n n ℂ).realImage ↔ souriau U = souriau V := by
   constructor
@@ -128,8 +138,9 @@ theorem realImage_eq_realImage_iff_souriau_eq {U V : unitaryGroup n ℂ} :
     rw [hU, realImage_mul_map_ofReal _ ((isUnit_iff_isUnit_det _).2
       (isUnit_det_of_right_inverse ((mem_orthogonalGroup_iff _ _).1 hN)))]
 
-/-- **The Maslov phase of a unitary frame.** The Maslov phase of the Lagrangian `U ℝⁿ` relative to
-`ℝⁿ` is `det U / conj (det U) = (det U)²`, the determinant of the Souriau map `U Uᵀ`. -/
+/-- *The Maslov phase of a unitary frame.* The Maslov phase of the Lagrangian $`U \mathbb{R}^n`
+relative to $`\mathbb{R}^n` is $`\det(U) / \operatorname{conj}(\det(U)) = (\det(U))^2`, the
+determinant of the Souriau map $`U U^T`. -/
 theorem maslovPhase_realImage (U : unitaryGroup n ℂ) :
     TauCeti.isMaximalTotallyReal_realSubspace.maslovPhase
         (isMaximalTotallyReal_realImage (det_isUnit U).ne_zero) =
@@ -150,7 +161,8 @@ theorem maslovPhase_realImage (U : unitaryGroup n ℂ) :
 
 /-! ### Paths and loops of Lagrangians framed by unitary frames -/
 
-/-- The **path of Lagrangians** `t ↦ γ t ℝⁿ` framed by a path `γ` of unitary frames. -/
+/-- The *path of Lagrangians* $`t \mapsto \gamma t \mathbb{R}^n` framed by a path {lean}`γ` of
+unitary frames. -/
 noncomputable def realImagePath {U V : unitaryGroup n ℂ} (γ : Path U V) :
     TauCeti.TotallyRealPath (EuclideanSpace ℂ n) where
   toFun t := (γ t : Matrix n n ℂ).realImage
@@ -165,18 +177,19 @@ theorem realImagePath_apply {U V : unitaryGroup n ℂ} (γ : Path U V) (t : I) :
     realImagePath γ t = (γ t : Matrix n n ℂ).realImage :=
   (rfl)
 
-/-- The path of Lagrangians framed by `γ` starts at `U ℝⁿ`. -/
+/-- The path of Lagrangians framed by {lean}`γ` starts at $`U \mathbb{R}^n`. -/
 theorem realImagePath_zero {U V : unitaryGroup n ℂ} (γ : Path U V) :
     realImagePath γ 0 = (U : Matrix n n ℂ).realImage := by
   simp
 
-/-- The path of Lagrangians framed by `γ` ends at `V ℝⁿ`. -/
+/-- The path of Lagrangians framed by {lean}`γ` ends at $`V \mathbb{R}^n`. -/
 theorem realImagePath_one {U V : unitaryGroup n ℂ} (γ : Path U V) :
     realImagePath γ 1 = (V : Matrix n n ℂ).realImage := by
   simp
 
-/-- The **loop of Lagrangians** `t ↦ γ t ℝⁿ` framed by a path `γ` of unitary frames whose Souriau
-maps close up, `U Uᵀ = V Vᵀ`, so that `U ℝⁿ = V ℝⁿ`. -/
+/-- The *loop of Lagrangians* $`t \mapsto \gamma t \mathbb{R}^n` framed by a path {lean}`γ` of
+unitary frames whose Souriau maps close up, $`U U^T = V V^T`, so that
+$`U \mathbb{R}^n = V \mathbb{R}^n`. -/
 noncomputable def realImageLoop {U V : unitaryGroup n ℂ} (γ : Path U V)
     (h : souriau U = souriau V) : TauCeti.TotallyRealLoop (EuclideanSpace ℂ n) :=
   (realImagePath γ).toTotallyRealLoop <| by
@@ -190,10 +203,10 @@ theorem realImageLoop_apply {U V : unitaryGroup n ℂ} (γ : Path U V) (h : sour
 
 /-! ### Comparison of the Maslov indices -/
 
-/-- **The native Maslov index of a Lagrangian loop is Souriau's index.** For a path `γ` of unitary
-frames whose Souriau maps close up, the Maslov index of the loop of Lagrangians `t ↦ γ t ℝⁿ`, the
-degree of its loop of Maslov phases, is Souriau's spectral formula for the Robbin–Salamon index of
-`γ`. -/
+/-- *The native Maslov index of a Lagrangian loop is Souriau's index.* For a path {lean}`γ` of
+unitary frames whose Souriau maps close up, the Maslov index of the loop of Lagrangians
+$`t \mapsto \gamma t \mathbb{R}^n`, the degree of its loop of Maslov phases, is Souriau's spectral
+formula for the Robbin–Salamon index of {lean}`γ`. -/
 theorem maslovIndex_realImageLoop {U V : unitaryGroup n ℂ} (γ : Path U V)
     (h : souriau U = souriau V) : ((realImageLoop γ h).maslovIndex : ℝ) = maslovIndex γ := by
   rw [maslovIndex_eq_degree γ h, (realImageLoop γ h).maslovIndex_eq_degree
@@ -203,9 +216,10 @@ theorem maslovIndex_realImageLoop {U V : unitaryGroup n ℂ} (γ : Path U V)
     maslovPhase_realImage]
   simp
 
-/-- **Relative Maslov index and Souriau's index.** For two paths `γ` and `δ` of unitary frames
-whose paths of Lagrangians `t ↦ γ t ℝⁿ` and `t ↦ δ t ℝⁿ` have the same endpoints, their relative
-Maslov index is the difference of the Souriau indices of `γ` and `δ`. -/
+/-- *Relative Maslov index and Souriau's index.* For two paths {lean}`γ` and {lean}`δ` of unitary
+frames whose paths of Lagrangians $`t \mapsto \gamma t \mathbb{R}^n` and
+$`t \mapsto \delta t \mathbb{R}^n` have the same endpoints, their relative Maslov index is the
+difference of the Souriau indices of {lean}`γ` and {lean}`δ`. -/
 theorem relativeMaslovIndex_realImagePath {U V U' V' : unitaryGroup n ℂ} (γ : Path U V)
     (δ : Path U' V') (h₀ : realImagePath γ 0 = realImagePath δ 0)
     (h₁ : realImagePath γ 1 = realImagePath δ 1) :
@@ -248,11 +262,12 @@ theorem relativeMaslovIndex_realImagePath {U V U' V' : unitaryGroup n ℂ} (γ :
   rw [(eq_div_iff (by positivity : (2 * Real.pi) ≠ 0)).2 hdeg.symm]
   ring
 
-/-- **Free homotopy invariance.** Let `F` be a continuous two-parameter family of unitary frames
-such that for every `s` the path of Lagrangians `t ↦ F (s, t) ℝⁿ` closes up, that is, the endpoint
-frames of `t ↦ F (s, t)` have the same Souriau map. If `t ↦ F (0, t)` and `t ↦ F (1, t)` frame the
-same paths of Lagrangians as `γ₀` and `γ₁`, that is, have the same Souriau maps, then `γ₀` and
-`γ₁` have the same Robbin–Salamon index, although the endpoints move along the homotopy. -/
+/-- *Free homotopy invariance.* Let {lean}`F` be a continuous two-parameter family of unitary frames
+such that for every $`s` the path of Lagrangians $`t \mapsto F (s, t) \mathbb{R}^n` closes up, that
+is, the endpoint frames of $`t \mapsto F (s, t)` have the same Souriau map. If $`t \mapsto F (0, t)`
+and $`t \mapsto F (1, t)` frame the same paths of Lagrangians as {lean}`γ₀` and {lean}`γ₁`, that is,
+have the same Souriau maps, then {lean}`γ₀` and {lean}`γ₁` have the same Robbin–Salamon index,
+although the endpoints move along the homotopy. -/
 theorem maslovIndex_eq_of_homotopy_of_souriau_eq {U₀ V₀ U₁ V₁ : unitaryGroup n ℂ}
     (γ₀ : Path U₀ V₀) (γ₁ : Path U₁ V₁) (F : I × I → unitaryGroup n ℂ) (hF : Continuous F)
     (h₀ : ∀ t, souriau (F (0, t)) = souriau (γ₀ t)) (h₁ : ∀ t, souriau (F (1, t)) = souriau (γ₁ t))
@@ -278,10 +293,11 @@ open Matrix Matrix.UnitaryGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Every loop of maximal totally real subspaces of `ℂⁿ` has a Souriau index.** There is a
-path `γ` of unitary frames whose Souriau maps close up such that the loop of Lagrangians
-`t ↦ γ t ℝⁿ` has the native Maslov index of `Λ`, and that index is Souriau's index of `γ`.
-See also `TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`. -/
+/-- *Every loop of maximal totally real subspaces of $`\mathbb{C}^n` has a Souriau index.* There is
+a path $`\gamma` of unitary frames whose Souriau maps close up such that the loop of Lagrangians
+$`t \mapsto \gamma t \mathbb{R}^n` has the native Maslov index of {lean}`Λ`, and that index is
+Souriau's index of $`\gamma`. See also
+{name}`TauCeti.TotallyRealLoop.exists_unitary_maslovIndex_eq`. -/
 theorem exists_maslovIndex_eq_unitaryGroup_maslovIndex
     (Λ : TotallyRealLoop (EuclideanSpace ℂ n)) :
     ∃ (U V : unitaryGroup n ℂ) (γ : Path U V) (h : souriau U = souriau V),

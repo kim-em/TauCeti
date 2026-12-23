@@ -11,17 +11,19 @@ public import TauCeti.Analysis.Meromorphic.Pullback
 public import TauCeti.RingTheory.LaurentSeries.Rescale
 public import TauCeti.Topology.ContinuousOn.PuncturedNhds
 
+set_option doc.verso true
+
 /-!
 # Rescaling meromorphic germs at zero
 
-Pullback by `z ↦ q z` acts on the field of meromorphic germs for each unit `q`.
+Pullback by $`z \mapsto q z` acts on the field of meromorphic germs for each unit $`q`.
 Laurent expansion intertwines this action with formal rescaling, including on germs
 with a pole. Thus the fixed germs for a unit of infinite order are precisely the scalars.
 
 For the complex coefficient fields see Ramis, Sauloy and Zhang,
-*Local analytic classification of q-difference equations*, §2.1.1.
+_Local analytic classification of q-difference equations_, §2.1.1.
 We use the meromorphic pullback and the Taylor series substitution formula
-`TauCeti.taylorSeries_comp_mul_left`.
+{name}`TauCeti.taylorSeries_comp_mul_left`.
 -/
 
 public noncomputable section
@@ -49,7 +51,7 @@ private def pullbackMulHom : 𝕜ˣ →* (meromorphicGerms 𝕜 0 →ₐ[𝕜] m
     obtain ⟨f, hf, rfl⟩ := exists_mk φ
     simp [AlgHom.mul_apply, pullbackMul, Function.comp_def, mul_assoc, mul_left_comm]
 
-/-- The action of units by pullback of a meromorphic germ at zero along `z ↦ q z`. -/
+/-- The action of units by pullback of a meromorphic germ at zero along $`z \mapsto q z`. -/
 def rescale : 𝕜ˣ →* (meromorphicGerms 𝕜 0 ≃ₐ[𝕜] meromorphicGerms 𝕜 0) :=
   (AlgEquiv.algHomUnitsEquiv 𝕜 _).toMonoidHom.comp pullbackMulHom.toHomUnits
 
@@ -74,7 +76,7 @@ theorem rescale_mk (q : 𝕜ˣ) (f : 𝕜 → 𝕜) (hf : MeromorphicAt f 0) :
   apply Subtype.ext
   simp only [coe_rescale, coe_mk, Germ.coe_compTendsto, Function.comp_def]
 
-/-- Rescaling multiplies the local coordinate by `q`. -/
+/-- Rescaling multiplies the local coordinate by {lean}`q`. -/
 @[simp]
 theorem rescale_coordinate (q : 𝕜ˣ) :
     rescale q (coordinate (0 : 𝕜)) = algebraMap 𝕜 _ (q : 𝕜) * coordinate 0 := by

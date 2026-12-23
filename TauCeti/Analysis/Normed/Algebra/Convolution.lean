@@ -9,23 +9,27 @@ public import TauCeti.Analysis.Normed.Module.Finite.Dual
 public import TauCeti.Analysis.Normed.Module.TensorProduct.Ultra
 public import TauCeti.Algebra.Coalgebra.Convolution.Scalar
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sup norms on convolution algebras
 
 The dual of a finite module over a ring mapping into the unit ball of an ultrametric
-field carries the sup norm `LinearMap.supNorm`. Exterior products have exactly the
+field carries the sup norm {name}`LinearMap.supNorm`. Exterior products have exactly the
 product norm. Convolution is submultiplicative, since it is an exterior product
 precomposed with comultiplication; its unit has norm at most one. The convolution sup norm
-is also bundled as the ultrametric ring seminorm `WithConv.supNormRingSeminorm`.
+is also bundled as the ultrametric ring seminorm {forward}`WithConv.supNormRingSeminorm`.
 
-For a bialgebra, transposing multiplication maps its convolution algebra into that of its
-tensor square without increasing the sup norm. For coalgebras `M` and `N`, the counit maps
-`WithConv.tensorCounitRight` and `WithConv.tensorCounitLeft` (defined in
-`TauCeti.Algebra.Coalgebra.Convolution.Scalar`) into the convolution algebra of `M ⊗[R] N` are
-the exterior products with the convolution unit, so `WithConv.supNorm_mulTensor` gives their norms.
-These estimates are independent of any choice of generators or basis.
-No norm instances are installed on linear maps or on `WithConv`.
+For a bialgebra, transposing multiplication maps its convolution algebra into that of its tensor
+square without increasing the sup norm. For coalgebras $`M` and $`N`, the counit maps
+{name}`WithConv.tensorCounitRight` and {name}`WithConv.tensorCounitLeft` (defined in
+{module}`TauCeti.Algebra.Coalgebra.Convolution.Scalar`) into the convolution algebra of
+$`M \otimes_{R} N` are the exterior products with the convolution unit, so
+{forward}`WithConv.supNorm_mulTensor` gives their norms. These estimates are independent of any
+choice of generators or basis. No norm instances are installed on linear maps or on
+{name}`WithConv`.
 
 ## References
 
@@ -33,8 +37,8 @@ These norms on convolution algebras are the setting of the bound for the cokerne
 Hodge–Tate map in L. Alpöge's formal Lean proof of the Riemann hypothesis for Dirichlet
 L-functions (2026), https://github.com/leanprover-community/riemann-hypothesis. The estimates
 here are elementary, and the formalization is independent of that source. The exterior
-convolution product and its multiplicativity are supplied by `WithConv.mulTensor` and
-`WithConv.mulTensor_convMul`.
+convolution product and its multiplicativity are supplied by {name}`WithConv.mulTensor` and
+{name}`WithConv.mulTensor_convMul`.
 -/
 
 public section

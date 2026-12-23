@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements of spectral radius zero, and closed sets avoiding the spectrum
 
 The spectral radius of an element vanishes exactly when its quasispectrum, or in a unital
-algebra its spectrum, is contained in `{0}`. In a complex Banach algebra these are the
+algebra its spectrum, is contained in $`\{0\}`. In a complex Banach algebra these are the
 quasinilpotent elements, by Gelfand's formula. Both statements are algebraic: they need a
 norm only on the scalars, and no completeness.
 
@@ -20,51 +23,59 @@ increase spectral radii: it can only shrink quasispectra.
 
 Finally, in a normed algebra with summable geometric series, such as a complete one, a closed set
 avoiding the spectrum of an element also avoids the spectra of all nearby elements
-(`spectrum.eventually_disjoint_of_isClosed`), a consequence of the upper hemicontinuity of the
-spectrum; over any normed field the same holds for compact subsets of the resolvent set
-(`IsCompact.eventually_subset_resolventSet`), since invertibility is an open condition, and on
-such a set the resolvents of nearby elements converge uniformly
-(`IsCompact.tendstoUniformlyOn_resolvent`). Moreover the spectrum of an element `k` lies within
-`‖k - 1‖` of `1` (`spectrum.norm_sub_one_le_of_mem`).
-When the algebra also carries an isometric star involution, the spectrum of `a + star a` lies
-within `2 * ‖a - 1‖` of `2` (`spectrum.norm_sub_two_le_of_mem_add_star`), so its real spectrum
-is strictly positive whenever `‖a - 1‖ < 1` (`spectrum.pos_of_mem_add_star_of_norm_sub_one_lt`).
-We also record injectivity and zero-character characterizations for
-`NonUnitalAlgHom.toStrongDual`.
+({forward}`spectrum.eventually_disjoint_of_isClosed`), a consequence of the upper hemicontinuity of
+the spectrum; over any normed field the same holds for compact subsets of the resolvent set
+({forward}`IsCompact.eventually_subset_resolventSet`), since invertibility is an open condition, and
+on such a set the resolvents of nearby elements converge uniformly
+({forward}`IsCompact.tendstoUniformlyOn_resolvent`). Moreover the spectrum of an element $`k` lies
+within $`\|k - 1\|` of $`1` ({forward}`spectrum.norm_sub_one_le_of_mem`). When the algebra also
+carries an isometric star involution, the spectrum of $`a + \operatorname{star}(a)` lies within
+$`2 \cdot \|a - 1\|` of $`2` ({forward}`spectrum.norm_sub_two_le_of_mem_add_star`), so its real
+spectrum is strictly positive whenever $`\|a - 1\| < 1`
+({forward}`spectrum.pos_of_mem_add_star_of_norm_sub_one_lt`). We also record injectivity and
+zero-character characterizations for {name}`NonUnitalAlgHom.toStrongDual`.
 
 ## Main results
 
-* `TauCeti.spectralRadius_eq_zero_iff` and
-  `TauCeti.spectralRadius_eq_zero_iff_spectrum_subset_singleton_zero`: spectral radius vanishes
-  iff the (quasi)spectrum lies in `{0}`.
-* `TauCeti.spectralRadius_lt_iff_of_isCompact`: a positive strict upper bound on the norms of
-  all points of a compact spectrum is a strict upper bound on the spectral radius, and conversely.
-* `TauCeti.spectralRadius_lt_of_isCompact_of_isUnit`: a compact spectrum has spectral radius less
-  than `r > 0` when `μ - a` is invertible for every `μ` with `r ≤ ‖μ‖ₑ`.
-* `NonUnitalAlgHom.spectralRadius_apply_le`: nonunital algebra homomorphisms do not increase
-  spectral radii.
-* `spectrum.eventually_disjoint_of_isClosed`: upper hemicontinuity for closed sets avoiding the
-  spectrum, over a proper field of scalars.
-* `IsCompact.eventually_subset_resolventSet`: a compact subset of the resolvent set of `a` lies in
-  the resolvent sets of all elements near `a`, over any normed field.
-* `IsCompact.tendstoUniformlyOn_resolvent`: resolvents of nearby elements converge uniformly on
-  compact subsets of the resolvent set.
-* `spectrum.norm_sub_one_le_of_mem`: `‖t - 1‖ ≤ ‖k - 1‖` for `t ∈ spectrum 𝕜 k`.
-* `spectrum.norm_sub_two_le_of_mem_add_star`: `‖t - 2‖ ≤ 2 * ‖a - 1‖` for
-  `t ∈ spectrum 𝕜 (a + star a)`.
-* `spectrum.pos_of_mem_add_star_of_norm_sub_one_lt`: `0 < t` for `t ∈ spectrum ℝ (a + star a)`
-  when `‖a - 1‖ < 1`.
+* {forward}`TauCeti.spectralRadius_eq_zero_iff` and
+  {forward}`TauCeti.spectralRadius_eq_zero_iff_spectrum_subset_singleton_zero`: spectral radius
+  vanishes iff the (quasi)spectrum lies in $`\{0\}`.
+* {forward}`TauCeti.spectralRadius_lt_iff_of_isCompact`: a positive strict upper bound on the norms
+  of all points of a compact spectrum is a strict upper bound on the spectral radius, and
+  conversely.
+* {forward}`TauCeti.spectralRadius_lt_of_isCompact_of_isUnit`: a compact spectrum has spectral
+  radius less than $`r > 0` when $`\mu - a` is invertible for every $`\mu` with
+  $`r \le \|\mu\|_{e}`.
+* {forward}`NonUnitalAlgHom.spectralRadius_apply_le`: nonunital algebra homomorphisms do not
+  increase spectral radii.
+* {forward}`spectrum.eventually_disjoint_of_isClosed`: upper hemicontinuity for closed sets avoiding
+  the spectrum, over a proper field of scalars.
+* {forward}`IsCompact.eventually_subset_resolventSet`: a compact subset of the resolvent set of $`a`
+  lies in the resolvent sets of all elements near $`a`, over any normed field.
+* {forward}`IsCompact.tendstoUniformlyOn_resolvent`: resolvents of nearby elements converge
+  uniformly on compact subsets of the resolvent set.
+* {forward}`spectrum.norm_sub_one_le_of_mem`: $`\|t - 1\| \le \|k - 1\|` for
+  $`t \in \operatorname{spectrum}(\mathbb{k}, k)`.
+* {forward}`spectrum.norm_sub_two_le_of_mem_add_star`: $`\|t - 2\| \le 2 \cdot \|a - 1\|` for
+  $`t \in \operatorname{spectrum}(\mathbb{k}, a + \operatorname{star}(a))`.
+* {forward}`spectrum.pos_of_mem_add_star_of_norm_sub_one_lt`: $`0 < t` for
+  $`t \in \operatorname{spectrum}(\mathbb{R}, a + \operatorname{star}(a))` when $`\|a - 1\| < 1`.
 
 ## Provenance
 
-* `IsCompact.eventually_subset_resolventSet` generalizes D. Boffi, *Finite element approximation
-  of eigenvalue problems*, Acta Numerica 19 (2010), Theorem 9.1, from norm-convergent sequences of
-  operators to neighbourhoods of an element of a normed algebra.
-* `spectrum.norm_sub_two_le_of_mem_add_star` and `spectrum.pos_of_mem_add_star_of_norm_sub_one_lt`
-  generalize `pos_of_mem_spectrum_add_star` from
-  `grh/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean` of
+* {forward}`IsCompact.eventually_subset_resolventSet` generalizes D. Boffi, *Finite element
+  approximation of eigenvalue problems*, Acta Numerica 19 (2010), Theorem 9.1, from norm-convergent
+  sequences of operators to neighbourhoods of an element of a normed algebra.
+* {forward}`spectrum.norm_sub_two_le_of_mem_add_star` and
+  {forward}`spectrum.pos_of_mem_add_star_of_norm_sub_one_lt` generalize
+  the source's lemma that points of the spectrum of $`a + \operatorname{star}(a)` are positive from
+  [grh/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean][MatricesNearIdentity] of
   [grh-lean](https://github.com/lsernau/grh-lean) (commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[MatricesNearIdentity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -74,13 +85,13 @@ namespace TauCeti
 variable {𝕜 A : Type*} [NormedField 𝕜]
 
 /-- The spectral radius of an element vanishes exactly when its quasispectrum is contained
-in `{0}`. -/
+in $`\{0\}`. -/
 theorem spectralRadius_eq_zero_iff [NonUnitalRing A] [Module 𝕜 A] {a : A} :
     spectralRadius 𝕜 a = 0 ↔ quasispectrum 𝕜 a ⊆ {0} := by
   simp [spectralRadius_def, Set.subset_def]
 
 /-- In a unital algebra, the spectral radius of an element vanishes exactly when its spectrum
-is contained in `{0}`. -/
+is contained in $`\{0\}`. -/
 theorem spectralRadius_eq_zero_iff_spectrum_subset_singleton_zero [Ring A] [Algebra 𝕜 A]
     {a : A} :
     spectralRadius 𝕜 a = 0 ↔ spectrum 𝕜 a ⊆ {0} := by
@@ -88,8 +99,9 @@ theorem spectralRadius_eq_zero_iff_spectrum_subset_singleton_zero [Ring A] [Alge
     and_iff_left subset_rfl]
 
 open scoped ENNReal in
-/-- For a compact spectrum and a positive bound `r`, the spectral radius is less than `r`
-exactly when every spectral value has norm less than `r`. The spectrum may be empty. -/
+/-- For a compact spectrum and a positive bound {lean}`r`, the spectral radius is less than
+{lean}`r` exactly when every spectral value has norm less than {lean}`r`. The spectrum may be empty.
+-/
 theorem spectralRadius_lt_iff_of_isCompact [Ring A] [Algebra 𝕜 A] {a : A} {r : ℝ≥0∞}
     (hr : 0 < r) (hs : IsCompact (spectrum 𝕜 a)) :
     spectralRadius 𝕜 a < r ↔ ∀ z ∈ spectrum 𝕜 a, ‖z‖ₑ < r := by
@@ -100,8 +112,8 @@ theorem spectralRadius_lt_iff_of_isCompact [Ring A] [Algebra 𝕜 A] {a : A} {r 
   simp [hr]
 
 open scoped ENNReal in
-/-- For a compact spectrum and a positive bound `r`, the spectral radius is less than `r` when
-`μ - a` is invertible for every scalar `μ` with `r ≤ ‖μ‖ₑ`. -/
+/-- For a compact spectrum and a positive bound {lean}`r`, the spectral radius is less than
+{lean}`r` when $`\mu - a` is invertible for every scalar $`\mu` with $`r \le \|\mu\|_{e}`. -/
 theorem spectralRadius_lt_of_isCompact_of_isUnit [Ring A] [Algebra 𝕜 A] {a : A} {r : ℝ≥0∞}
     (hr : 0 < r) (hs : IsCompact (spectrum 𝕜 a))
     (h : ∀ μ : 𝕜, r ≤ ‖μ‖ₑ → IsUnit (algebraMap 𝕜 A μ - a)) :
@@ -126,7 +138,7 @@ section StrongDual
 variable {𝕜 A : Type*} [NormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [HasSummableGeomSeries A]
 
-/-- `NonUnitalAlgHom.toStrongDual` is injective. -/
+/-- {name}`NonUnitalAlgHom.toStrongDual` is injective. -/
 theorem toStrongDual_injective :
     Function.Injective (toStrongDual (𝕜 := 𝕜) (A := A)) := fun _ _ h =>
   DFunLike.ext _ _ fun a => congrArg (fun f : StrongDual 𝕜 A => f a) h
@@ -162,10 +174,10 @@ theorem spectrum.eventually_disjoint_of_isClosed {𝕜 A : Type*} [NormedField �
   exact Set.subset_compl_iff_disjoint_left.mp (subset_of_mem_nhdsSet hb)
 
 open Topology in
-/-- A compact subset of the resolvent set of `a` lies in the resolvent sets of all nearby
-elements (no spurious modes). Unlike `spectrum.eventually_disjoint_of_isClosed`, this needs no
+/-- A compact subset of the resolvent set of {lean}`a` lies in the resolvent sets of all nearby
+elements (no spurious modes). Unlike {name}`spectrum.eventually_disjoint_of_isClosed`, this needs no
 properness of the scalar field. It generalizes the statement for a norm-convergent sequence of
-operators in D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19
+operators in D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19
 (2010), Theorem 9.1. -/
 theorem IsCompact.eventually_subset_resolventSet {𝕜 A : Type*} [NormedField 𝕜]
     [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A] {K : Set 𝕜} (hK : IsCompact K)
@@ -176,10 +188,10 @@ theorem IsCompact.eventually_subset_resolventSet {𝕜 A : Type*} [NormedField �
   exact (Units.isOpen.preimage hc).eventually_mem (x := (a, z)) (h hz)
 
 open Filter Topology in
-/-- **Uniform convergence of resolvents.** On a compact subset `K` of the resolvent set of `a`, the
-resolvents of elements near `a` converge uniformly to the resolvent of `a`. By
-`IsCompact.eventually_subset_resolventSet`, `K` also lies in the resolvent sets of the nearby
-elements. -/
+/-- *Uniform convergence of resolvents.* On a compact subset {lean}`K` of the resolvent set of
+{lean}`a`, the resolvents of elements near {lean}`a` converge uniformly to the resolvent of
+{lean}`a`. By {name}`IsCompact.eventually_subset_resolventSet`, {lean}`K` also lies in the resolvent
+sets of the nearby elements. -/
 theorem IsCompact.tendstoUniformlyOn_resolvent {𝕜 A : Type*} [NormedField 𝕜] [NormedRing A]
     [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A] {a : A} {K : Set 𝕜} (hK : IsCompact K)
     (h : K ⊆ resolventSet 𝕜 a) :
@@ -197,8 +209,8 @@ theorem IsCompact.tendstoUniformlyOn_resolvent {𝕜 A : Type*} [NormedField �
   rw [nhdsWithin_eq_nhds.2 hs] at hv
   exact Filter.mem_of_superset hv fun b hb z hz ↦ hvu b hb z hz
 
-/-- The spectrum of an element `k` of a normed algebra with summable geometric series (for instance
-a complete one) lies within `‖k - 1‖` of `1`. -/
+/-- The spectrum of an element {lean}`k` of a normed algebra with summable geometric series (for
+instance a complete one) lies within $`\|k - 1\|` of $`1`. -/
 theorem spectrum.norm_sub_one_le_of_mem {𝕜 A : Type*} [NormedField 𝕜] [NormedRing A]
     [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A] {k : A} {t : 𝕜} (ht : t ∈ spectrum 𝕜 k) :
     ‖t - 1‖ ≤ ‖k - 1‖ := by
@@ -209,7 +221,7 @@ theorem spectrum.norm_sub_one_le_of_mem {𝕜 A : Type*} [NormedField 𝕜] [Nor
   exact spectrum.norm_le_norm_of_mem h
 
 /-- In a normed star-algebra with summable geometric series and isometric star, every spectral value
-of `a + star a` lies within `2 * ‖a - 1‖` of `2`. -/
+of {lean}`a + star a` lies within $`2 \cdot \|a - 1\|` of $`2`. -/
 theorem spectrum.norm_sub_two_le_of_mem_add_star {𝕜 A : Type*} [NormedField 𝕜] [NormedRing A]
     [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A] [StarRing A] [NormedStarGroup A] {a : A} {t : 𝕜}
     (ht : t ∈ spectrum 𝕜 (a + star a)) :
@@ -226,7 +238,7 @@ theorem spectrum.norm_sub_two_le_of_mem_add_star {𝕜 A : Type*} [NormedField �
     _ = 2 * ‖a - 1‖ := by rw [norm_star, two_mul]
 
 /-- In a real normed star-algebra with summable geometric series and isometric star, if
-`‖a - 1‖ < 1`, then every element of `spectrum ℝ (a + star a)` is strictly positive. -/
+$`\|a - 1\| < 1`, then every element of {lean}`spectrum ℝ (a + star a)` is strictly positive. -/
 theorem spectrum.pos_of_mem_add_star_of_norm_sub_one_lt {A : Type*} [NormedRing A]
     [NormedAlgebra ℝ A] [HasSummableGeomSeries A] [StarRing A] [NormedStarGroup A] {a : A}
     (ha : ‖a - 1‖ < 1) {t : ℝ} (ht : t ∈ spectrum ℝ (a + star a)) :

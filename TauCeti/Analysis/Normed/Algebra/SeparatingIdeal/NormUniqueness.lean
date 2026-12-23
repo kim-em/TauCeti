@@ -7,38 +7,43 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 public import TauCeti.Analysis.Normed.Algebra.SeparatingIdeal.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the complete norm on a semisimple Banach algebra
 
-Johnson's uniqueness-of-norm theorem: a complex algebra with zero Jacobson radical carries at
-most one complete algebra norm up to equivalence. If `f` and `g` are submultiplicative norms on
-`A` with `f (c • x) ≤ ‖c‖ * f x` for scalars `c` (and so `ℂ`-homogeneous), under which `A` is
-complete, then there are positive constants with `f x ≤ C₁ * g x` and `g x ≤ C₂ * f x` for every
-`x`. The algebra `A` need not be unital, and semisimplicity is the purely algebraic condition that
-the Jacobson radical of `A`, defined through its unitization when `A` has no unit, is zero.
+Johnson's uniqueness-of-norm theorem: a complex algebra with zero Jacobson radical carries at most
+one complete algebra norm up to equivalence. If $`f` and $`g` are submultiplicative norms on $`A`
+with $`f(c \cdot x) \le \|c\| \cdot f(x)` for scalars $`c` (and so $`\mathbb{C}`-homogeneous), under
+which $`A` is complete, then there are positive constants with $`f(x) \le C_1 \cdot g(x)` and
+$`g(x) \le C_2 \cdot f(x)` for every $`x`. The algebra $`A` need not be unital, and semisimplicity
+is the purely algebraic condition that the Jacobson radical of $`A`, defined through its unitization
+when $`A` has no unit, is zero.
 
-The two norms are placed on two copies of `A`, which are complex Banach algebras. The identity
+The two norms are placed on two copies of $`A`, which are complex Banach algebras. The identity
 map between the copies is a surjective algebra homomorphism onto a semisimple Banach algebra, so
 it is continuous by Johnson's automatic-continuity theorem. Applying this in both directions
 gives the two norm bounds.
 
-The norm-indexed copy of `A` follows the construction of `AlgebraNorm.copy` in Mathlib's
-`Mathlib.Analysis.Normed.Unbundled.IsPowMulUnique`, where a norm is placed on a type synonym and
-the identity map between two such copies is bounded to compare the norms.
+The norm-indexed copy of $`A` follows the construction of
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.IsPowMulUnique")}`AlgebraNorm.copy` in Mathlib's
+{module -checked}`Mathlib.Analysis.Normed.Unbundled.IsPowMulUnique`, where a norm is placed on a
+type synonym and the identity map between two such copies is bounded to compare the norms.
 
 ## Main results
 
-* `RingNorm.exists_le_mul_and_le_mul_of_nonUnitalJacobson_eq_bot`: two complete
+* {forward}`RingNorm.exists_le_mul_and_le_mul_of_nonUnitalJacobson_eq_bot`: two complete
   scalar-compatible ring norms on a possibly nonunital semisimple complex algebra are equivalent.
-* `AlgebraNorm.exists_le_mul_and_le_mul_of_jacobson_eq_bot`: two complete algebra norms on a
-  unital semisimple complex algebra are equivalent.
+* {forward}`AlgebraNorm.exists_le_mul_and_le_mul_of_jacobson_eq_bot`: two complete algebra norms on
+  a unital semisimple complex algebra are equivalent.
 
 ## References
 
-* B. E. Johnson, *The uniqueness of the (complete) norm topology*, Bull. Amer. Math. Soc. 73
+* B. E. Johnson, _The uniqueness of the (complete) norm topology_, Bull. Amer. Math. Soc. 73
   (1967), 537–539.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §5.2.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §5.2.
 -/
 
 noncomputable section
@@ -47,7 +52,8 @@ namespace RingNorm
 
 variable {A : Type*} [NonUnitalRing A] [Module ℂ A]
 
-/-- A copy of `A` whose norm is the ring norm `N`, compatible with scalars by `_hN`. -/
+/-- A copy of {lean}`A` whose norm is the ring norm {lean}`N`, compatible with scalars by
+{lean}`_hN`. -/
 def Copy (N : RingNorm A) (_hN : ∀ (c : ℂ) (x : A), N (c • x) ≤ ‖c‖ * N x) : Type _ := A
 
 variable (N : RingNorm A) (hN : ∀ (c : ℂ) (x : A), N (c • x) ≤ ‖c‖ * N x)
@@ -79,9 +85,9 @@ namespace RingNorm
 
 variable {A : Type*} [NonUnitalRing A] [Module ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
 
-/-- **Johnson's uniqueness-of-norm theorem.** On a complex algebra `A` with zero Jacobson radical,
-not necessarily unital, any two ring norms compatible with scalars, under which `A` is complete,
-are equivalent. -/
+/-- *Johnson's uniqueness-of-norm theorem.* On a complex algebra {lean}`A` with zero Jacobson
+radical, not necessarily unital, any two ring norms compatible with scalars, under which {lean}`A`
+is complete, are equivalent. -/
 theorem exists_le_mul_and_le_mul_of_nonUnitalJacobson_eq_bot (f g : RingNorm A)
     (hfs : ∀ (c : ℂ) (x : A), f (c • x) ≤ ‖c‖ * f x)
     (hgs : ∀ (c : ℂ) (x : A), g (c • x) ≤ ‖c‖ * g x)
@@ -109,8 +115,8 @@ namespace AlgebraNorm
 
 variable {A : Type*} [Ring A] [Algebra ℂ A]
 
-/-- **Johnson's uniqueness-of-norm theorem.** On a unital complex algebra `A` with zero Jacobson
-radical, any two algebra norms under which `A` is complete are equivalent. -/
+/-- *Johnson's uniqueness-of-norm theorem.* On a unital complex algebra {lean}`A` with zero Jacobson
+radical, any two algebra norms under which {lean}`A` is complete are equivalent. -/
 theorem exists_le_mul_and_le_mul_of_jacobson_eq_bot (f g : AlgebraNorm ℂ A)
     (hf : letI := f.toAddGroupNorm.toNormedAddCommGroup; CompleteSpace A)
     (hg : letI := g.toAddGroupNorm.toNormedAddCommGroup; CompleteSpace A)

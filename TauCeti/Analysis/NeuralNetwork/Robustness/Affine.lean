@@ -11,37 +11,45 @@ public import TauCeti.Analysis.Normed.Module.Dual.Pi
 import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact robustness certificates for affine classifiers
 
-An affine classifier on a real normed space `X` has logits `f y j = φ j y + b j` for continuous
-linear functionals `φ j` and biases `b j`. The gap of the class `i` over `j` at `y` is
-`f y i - f y j = (φ i - φ j) y + (b i - b j)`, an affine function whose slope has operator norm
-`‖φ i - φ j‖`, the dual norm of the row `φ i - φ j`. On an open ball of radius `r > 0` about `x`
-the infimum of this gap is `(f x i - f x j) - r * ‖φ i - φ j‖`, so the ball is certified with
-class `i` exactly when every gap is positive at `x` and at least `r * ‖φ i - φ j‖` there. Unlike
-the Lipschitz-margin certificates of `TauCeti.Analysis.NeuralNetwork.Robustness.Margin`, this
-criterion is exact, and it computes the certified radius:
-`inf_{j ≠ i} max (f x i - f x j) 0 / ‖φ i - φ j‖` in `ℝ≥0∞`, a term with a positive gap and
-`φ i = φ j` being `⊤`.
+An affine classifier on a real normed space $`X` has logits $`f y j = \varphi j y + b j` for
+continuous linear functionals $`\varphi j` and biases $`b j`. The gap of the class $`i` over $`j` at
+$`y` is $`f y i - f y j = (\varphi i - \varphi j) y + (b i - b j)`, an affine function whose slope
+has operator norm $`\|\varphi i - \varphi j\|`, the dual norm of the row $`\varphi i - \varphi j`.
+On an open ball of radius $`r > 0` about $`x` the infimum of this gap is
+$`(f x i - f x j) - r \cdot \|\varphi i - \varphi j\|`, so the ball is certified with class $`i`
+exactly when every gap is positive at $`x` and at least $`r \cdot \|\varphi i - \varphi j\|` there.
+Unlike the Lipschitz-margin certificates of
+{module}`TauCeti.Analysis.NeuralNetwork.Robustness.Margin`, this criterion is exact, and it computes
+the certified radius: $`\inf_{j \ne i} \max (f x i - f x j) 0 / \|\varphi i - \varphi j\|` in
+$`\mathbb{R}\ge0\infty`, a term with a positive gap and $`\varphi i = \varphi j` being
+{lean}`(⊤ : ENNReal)`.
 
-For a matrix classifier `y ↦ W *ᵥ y + b` the dual norms are explicit. On `η → ℝ`, whose norm is
-the sup norm, the dual norm of the row `W i - W j` is its `ℓ¹` norm `∑ p, |W i p - W j p|`; on
-`EuclideanSpace ℝ η` it is its `ℓ²` norm. For the identity classifier `y ↦ y` the row difference
-`eᵢ - eⱼ` has `ℓ¹` norm `2` and `ℓ²` norm `√2`.
+For a matrix classifier $`y \mapsto W y + b` the dual norms are explicit. On $`\eta \to \mathbb{R}`,
+whose norm is the sup norm, the dual norm of the row $`W i - W j` is its $`\mathcal{l}^1` norm
+$`\sum_p |W i p - W j p|`; on {forward_lean}`EuclideanSpace ℝ η` it is its $`\mathcal{l}^2` norm.
+For the identity classifier $`y \mapsto y` the row difference $`e_i - e_j` has $`\mathcal{l}^1` norm
+$`2` and $`\mathcal{l}^2` norm $`\sqrt{2}`.
 
 ## Main declarations
 
-* `TauCeti.certifiedOn_ball_affine_iff`: the exact certificate on a ball for an affine
+* {forward}`TauCeti.certifiedOn_ball_affine_iff`: the exact certificate on a ball for an affine
   classifier.
-* `TauCeti.certifiedRadius_affine`: the certified radius of an affine classifier.
-* `TauCeti.certifiedOn_ball_mulVec_add_iff`, `TauCeti.certifiedRadius_mulVec_add`: the same for a
-  matrix classifier on `η → ℝ` with the sup norm.
-* `TauCeti.certifiedOn_ball_mulVec_ofLp_add_iff`, `TauCeti.certifiedRadius_mulVec_ofLp_add`: the
-  same for a matrix classifier on `EuclideanSpace ℝ η`.
-* `TauCeti.certifiedRadius_ofLp_eq_iInf`, `TauCeti.certifiedRadius_id_eq_iInf`: the certified
-  radius of the identity classifier on `EuclideanSpace ℝ ι` and on `ι → ℝ` with the sup norm.
+* {forward}`TauCeti.certifiedRadius_affine`: the certified radius of an affine classifier.
+* {forward}`TauCeti.certifiedOn_ball_mulVec_add_iff`, {forward}`TauCeti.certifiedRadius_mulVec_add`:
+  the same for a matrix classifier on $`\eta \to \mathbb{R}` with the sup norm.
+* {forward}`TauCeti.certifiedOn_ball_mulVec_ofLp_add_iff`,
+  {forward}`TauCeti.certifiedRadius_mulVec_ofLp_add`: the same for a matrix classifier on
+  {forward_lean}`EuclideanSpace ℝ η`.
+* {forward}`TauCeti.certifiedRadius_ofLp_eq_iInf`, {forward}`TauCeti.certifiedRadius_id_eq_iInf`:
+  the certified radius of the identity classifier on {forward_lean}`EuclideanSpace ℝ ι` and on
+  $`\iota \to \mathbb{R}` with the sup norm.
 -/
 
 public section
@@ -56,10 +64,10 @@ section Affine
 variable {X ι : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
   {φ : ι → StrongDual ℝ X} {b : ι → ℝ} {i : ι} {x : X}
 
-/-- **Exact certificate for an affine classifier.** For `r > 0`, the affine classifier
-`y ↦ (φ j y + b j)_j` is certified on the open ball of radius `r` about `x` with class `i` if and
-only if every gap `g_j = (φ i x + b i) - (φ j x + b j)` with `j ≠ i` is positive and at least
-`r * ‖φ i - φ j‖`. -/
+/-- *Exact certificate for an affine classifier.* For $`r > 0`, the affine classifier
+$`y \mapsto (\varphi j y + b j)_j` is certified on the open ball of radius {lean}`r` about {lean}`x`
+with class {lean}`i` if and only if every gap $`g_j = (\varphi i x + b i) - (\varphi j x + b j)`
+with $`j \ne i` is positive and at least $`r \cdot \|\varphi i - \varphi j\|`. -/
 theorem certifiedOn_ball_affine_iff {r : ℝ} (hr : 0 < r) :
     CertifiedOn (fun y j => φ j y + b j) (ball x r) i ↔
       ∀ j, j ≠ i → 0 < φ i x + b i - (φ j x + b j) ∧
@@ -77,11 +85,12 @@ theorem certifiedOn_ball_affine_iff {r : ℝ} (hr : 0 < r) :
     have := (key j).1 ⟨by linarith [(h j hj).1], by linarith [(h j hj).2]⟩ y hy
     linarith
 
-/-- **Certified radius of an affine classifier.** The certified radius of the affine classifier
-`y ↦ (φ j y + b j)_j` at `x` for class `i` is the infimum over `j ≠ i` of the gap
-`(φ i x + b i) - (φ j x + b j)`, truncated at `0`, divided by the dual norm `‖φ i - φ j‖`, computed
-in `ℝ≥0∞`. A term with a positive gap and `φ i = φ j` is `⊤`, and a term with a nonpositive gap is
-`0`, matching `certifiedRadius_eq_zero` when `i` is not predicted at `x`. -/
+/-- *Certified radius of an affine classifier.* The certified radius of the affine classifier
+$`y \mapsto (\varphi j y + b j)_j` at {lean}`x` for class {lean}`i` is the infimum over $`j \ne i`
+of the gap $`(\varphi i x + b i) - (\varphi j x + b j)`, truncated at $`0`, divided by the dual norm
+$`\|\varphi i - \varphi j\|`, computed in $`\mathbb{R}\ge0\infty`. A term with a positive gap and
+$`\varphi i = \varphi j` is {lean}`(⊤ : ENNReal)`, and a term with a nonpositive gap is $`0`,
+matching {name}`certifiedRadius_eq_zero` when {lean}`i` is not predicted at {lean}`x`. -/
 theorem certifiedRadius_affine :
     certifiedRadius (fun y j => φ j y + b j) x i =
       ⨅ (j) (_ : j ≠ i), ENNReal.ofReal (φ i x + b i - (φ j x + b j)) / ‖φ i - φ j‖ₑ := by
@@ -105,31 +114,33 @@ section Matrix
 
 variable {ι η : Type*} [Fintype η] {W : Matrix ι η ℝ} {b : ι → ℝ} {i : ι}
 
-/-- The rows of `W`, as continuous linear functionals on `η → ℝ`. -/
+/-- The rows of {lean}`W`, as continuous linear functionals on $`\eta \to \mathbb{R}`. -/
 private noncomputable def rowCLM (W : Matrix ι η ℝ) (j : ι) : StrongDual ℝ (η → ℝ) :=
   (ContinuousLinearMap.proj j).comp (Matrix.mulVecLin W).toContinuousLinearMap
 
 private theorem rowCLM_apply (W : Matrix ι η ℝ) (j : ι) (y : η → ℝ) :
     rowCLM W j y = (W *ᵥ y) j := (rfl)
 
-/-- The dual norm of a difference of rows of `W` on `η → ℝ` with the sup norm is the `ℓ¹` norm
-of that difference. -/
+/-- The dual norm of a difference of rows of {lean}`W` on $`\eta \to \mathbb{R}` with the sup norm
+is the $`\mathcal{l}^1` norm of that difference. -/
 private theorem norm_rowCLM_sub_rowCLM (W : Matrix ι η ℝ) (i j : ι) :
     ‖rowCLM W i - rowCLM W j‖ = ∑ p, |W i p - W j p| := by
   classical
   rw [StrongDual.norm_eq_sum_norm_apply_single]
   simp [rowCLM_apply, Real.norm_eq_abs]
 
-/-- The matrix classifier `y ↦ W *ᵥ y + b` is the affine classifier of the rows of `W`. -/
+/-- The matrix classifier {lean}`fun y => W *ᵥ y + b` is the affine classifier of the rows of
+{lean}`W`. -/
 private theorem affine_eq_rowCLM (W : Matrix ι η ℝ) (b : ι → ℝ) :
     (fun y => W *ᵥ y + b) = fun y j => rowCLM W j y + b j := by
   ext y j
   simp [rowCLM_apply]
 
-/-- **Exact certificate for a matrix classifier in the sup norm.** For `r > 0`, the classifier
-`y ↦ W *ᵥ y + b` on `η → ℝ` is certified on the sup-norm ball of radius `r` about `x` with class
-`i` if and only if every gap `g_j = (W *ᵥ x + b) i - (W *ᵥ x + b) j` with `j ≠ i` is positive
-and at least `r * ∑ p, |W i p - W j p|`, the `ℓ¹` norm of the row difference. -/
+/-- *Exact certificate for a matrix classifier in the sup norm.* For $`r > 0`, the classifier
+{lean}`fun y => W *ᵥ y + b` on $`\eta \to \mathbb{R}` is certified on the sup-norm ball of radius
+{lean}`r` about {lean}`x` with class {lean}`i` if and only if every gap
+$`g_j = (W x + b) i - (W x + b) j` with $`j \ne i` is positive and at least
+$`r \cdot \sum_p |W i p - W j p|`, the $`\mathcal{l}^1` norm of the row difference. -/
 theorem certifiedOn_ball_mulVec_add_iff {x : η → ℝ} {r : ℝ} (hr : 0 < r) :
     CertifiedOn (fun y => W *ᵥ y + b) (ball x r) i ↔
       ∀ j, j ≠ i → 0 < (W *ᵥ x + b) i - (W *ᵥ x + b) j ∧
@@ -138,9 +149,10 @@ theorem certifiedOn_ball_mulVec_add_iff {x : η → ℝ} {r : ℝ} (hr : 0 < r) 
   simpa [rowCLM_apply, norm_rowCLM_sub_rowCLM] using
     certifiedOn_ball_affine_iff (φ := rowCLM W) (b := b) (i := i) (x := x) hr
 
-/-- **Certified radius of a matrix classifier in the sup norm.** The certified radius of
-`y ↦ W *ᵥ y + b` at `x : η → ℝ` for class `i` and the sup norm is the infimum over `j ≠ i` of the
-gap, truncated at `0`, divided by the `ℓ¹` norm `∑ p, |W i p - W j p|` of the row difference. -/
+/-- *Certified radius of a matrix classifier in the sup norm.* The certified radius of
+{lean}`fun y => W *ᵥ y + b` at $`x : \eta \to \mathbb{R}` for class {lean}`i` and the sup norm is
+the infimum over $`j \ne i` of the gap, truncated at $`0`, divided by the $`\mathcal{l}^1` norm
+$`\sum_p |W i p - W j p|` of the row difference. -/
 theorem certifiedRadius_mulVec_add {x : η → ℝ} :
     certifiedRadius (fun y => W *ᵥ y + b) x i =
       ⨅ (j) (_ : j ≠ i), ENNReal.ofReal ((W *ᵥ x + b) i - (W *ᵥ x + b) j) /
@@ -148,24 +160,25 @@ theorem certifiedRadius_mulVec_add {x : η → ℝ} :
   rw [affine_eq_rowCLM, certifiedRadius_affine]
   simp [rowCLM_apply, ← ofReal_norm, norm_rowCLM_sub_rowCLM]
 
-/-- The matrix classifier `y ↦ W *ᵥ ofLp y + b` on Euclidean space is the affine classifier of the
-inner products with the rows of `W`. -/
+/-- The matrix classifier {lean}`fun y : EuclideanSpace ℝ η => W *ᵥ ofLp y + b` on Euclidean space
+is the affine classifier of the inner products with the rows of {lean}`W`. -/
 private theorem affine_eq_innerSL (W : Matrix ι η ℝ) (b : ι → ℝ) :
     (fun y : EuclideanSpace ℝ η => W *ᵥ ofLp y + b) =
       fun y j => innerSL ℝ (toLp 2 (W j)) y + b j := by
   ext y j
   simp [innerSL_toLp_row_apply]
 
-/-- The dual norm of a difference of rows of `W` on Euclidean space is the `ℓ²` norm of that
-difference. -/
+/-- The dual norm of a difference of rows of {lean}`W` on Euclidean space is the $`\mathcal{l}^2`
+norm of that difference. -/
 private theorem norm_innerSL_sub_innerSL (W : Matrix ι η ℝ) (i j : ι) :
     ‖innerSL ℝ (toLp 2 (W i)) - innerSL ℝ (toLp 2 (W j))‖ = ‖toLp 2 (W i - W j)‖ := by
   rw [← map_sub, ← WithLp.toLp_sub, innerSL_apply_norm]
 
-/-- **Exact certificate for a matrix classifier in `ℓ²`.** For `r > 0`, the classifier
-`y ↦ W *ᵥ ofLp y + b` on `EuclideanSpace ℝ η` is certified on the ball of radius `r` about `x` with
-class `i` if and only if every gap `g_j` with `j ≠ i` is positive and at least
-`r * ‖toLp 2 (W i - W j)‖`, the `ℓ²` norm of the row difference. -/
+/-- *Exact certificate for a matrix classifier in $`\mathcal{l}^2`.* For $`r > 0`, the classifier
+{lean}`fun y : EuclideanSpace ℝ η => W *ᵥ ofLp y + b` on {lean}`EuclideanSpace ℝ η` is certified on
+the ball of radius {lean}`r` about {lean}`x` with class {lean}`i` if and only if every gap $`g_j`
+with $`j \ne i` is positive and at least $`r \cdot \|W i - W j\|_2`, the $`\mathcal{l}^2` norm of
+the row difference. -/
 theorem certifiedOn_ball_mulVec_ofLp_add_iff {x : EuclideanSpace ℝ η} {r : ℝ} (hr : 0 < r) :
     CertifiedOn (fun y : EuclideanSpace ℝ η => W *ᵥ ofLp y + b) (ball x r) i ↔
       ∀ j, j ≠ i → 0 < (W *ᵥ ofLp x + b) i - (W *ᵥ ofLp x + b) j ∧
@@ -173,10 +186,10 @@ theorem certifiedOn_ball_mulVec_ofLp_add_iff {x : EuclideanSpace ℝ η} {r : �
   rw [affine_eq_innerSL, certifiedOn_ball_affine_iff hr]
   simp [innerSL_toLp_row_apply, norm_innerSL_sub_innerSL]
 
-/-- **Certified radius of a matrix classifier in `ℓ²`.** The certified radius of
-`y ↦ W *ᵥ ofLp y + b` at `x : EuclideanSpace ℝ η` for class `i` and the Euclidean norm is the
-infimum over `j ≠ i` of the gap, truncated at `0`, divided by the `ℓ²` norm of the row
-difference. -/
+/-- *Certified radius of a matrix classifier in $`\mathcal{l}^2`.* The certified radius of
+{lean}`fun y : EuclideanSpace ℝ η => W *ᵥ ofLp y + b` at {lean}`x : EuclideanSpace ℝ η` for class
+{lean}`i` and the Euclidean norm is the infimum over $`j \ne i` of the gap, truncated at $`0`,
+divided by the $`\mathcal{l}^2` norm of the row difference. -/
 theorem certifiedRadius_mulVec_ofLp_add {x : EuclideanSpace ℝ η} :
     certifiedRadius (fun y : EuclideanSpace ℝ η => W *ᵥ ofLp y + b) x i =
       ⨅ (j) (_ : j ≠ i), ENNReal.ofReal ((W *ᵥ ofLp x + b) i - (W *ᵥ ofLp x + b) j) /
@@ -191,11 +204,12 @@ section Identity
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Certified radius of the identity classifier in `ℓ²`.** The certified radius of the identity
-classifier `y ↦ y` on `EuclideanSpace ℝ ι` with class `i` at `x` is the infimum in `ℝ≥0∞` of
-`max 0 (x i - x j) / √2` over the rivals `j ≠ i`, so it is `⊤` when `i` has no rival. When `x`
-predicts `i` and `i` has a rival, it is the Euclidean distance from `x` to the nearest tie
-hyperplane `y i = y j` with `j ≠ i`; when `x` does not predict `i`, it is `0`. -/
+/-- *Certified radius of the identity classifier in $`\mathcal{l}^2`.* The certified radius of the
+identity classifier $`y \mapsto y` on {lean}`EuclideanSpace ℝ ι` with class {lean}`i` at {lean}`x`
+is the infimum in $`\mathbb{R}\ge0\infty` of $`\max 0 (x i - x j) / \sqrt{2}` over the rivals
+$`j \ne i`, so it is {lean}`(⊤ : ENNReal)` when {lean}`i` has no rival. When {lean}`x` predicts
+{lean}`i` and {lean}`i` has a rival, it is the Euclidean distance from {lean}`x` to the nearest tie
+hyperplane $`y i = y j` with $`j \ne i`; when {lean}`x` does not predict {lean}`i`, it is $`0`. -/
 theorem certifiedRadius_ofLp_eq_iInf (x : EuclideanSpace ℝ ι) (i : ι) :
     certifiedRadius (fun y : EuclideanSpace ℝ ι => ofLp y) x i =
       ⨅ (j) (_ : j ≠ i), ENNReal.ofReal ((x i - x j) / √2) := by
@@ -208,9 +222,10 @@ theorem certifiedRadius_ofLp_eq_iInf (x : EuclideanSpace ℝ ι) (i : ι) :
   simp [hrow, PiLp.toLp_single, ← ofReal_norm, EuclideanSpace.norm_single_one_sub_single_one hj,
     ENNReal.ofReal_div_of_pos]
 
-/-- **Certified radius of the identity classifier in the sup norm.** The certified radius of the
-identity classifier `y ↦ y` on `ι → ℝ`, with the sup norm, with class `i` at `x` is the infimum in
-`ℝ≥0∞` of `max 0 (x i - x j) / 2` over the rivals `j ≠ i`, so it is `⊤` when `i` has no rival. -/
+/-- *Certified radius of the identity classifier in the sup norm.* The certified radius of the
+identity classifier $`y \mapsto y` on $`\iota \to \mathbb{R}`, with the sup norm, with class
+{lean}`i` at {lean}`x` is the infimum in $`\mathbb{R}\ge0\infty` of $`\max(0, x(i) - x(j)) / 2` over
+the rivals $`j \ne i`, so it is {lean}`(⊤ : ENNReal)` when {lean}`i` has no rival. -/
 theorem certifiedRadius_id_eq_iInf (x : ι → ℝ) (i : ι) :
     certifiedRadius (fun y : ι → ℝ => y) x i =
       ⨅ (j) (_ : j ≠ i), ENNReal.ofReal ((x i - x j) / 2) := by

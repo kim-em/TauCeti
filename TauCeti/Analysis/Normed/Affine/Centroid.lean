@@ -8,29 +8,34 @@ module
 public import Mathlib.Analysis.Normed.Group.AddTorsor
 public import Mathlib.Analysis.Normed.Module.Basic
 public import TauCeti.LinearAlgebra.AffineSpace.Centroid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances to the centroid of finitely many points
 
-For a nonempty finite family of points `p i`, `i ∈ s`, in a pseudometric affine space over a
-real seminormed space, whose pairwise distances are at most `d`, the centroid `s.centroid ℝ p`
-lies within `(1 - 1 / #s) * d` of each point `p j`, `j ∈ s`. More precisely, the centroid of a
-nonempty subfamily `t ⊆ s` lies within `(1 - #t / #s) * d` of the whole family’s centroid.
-These are the estimates behind the shrinking of barycentric subdivision: the vertices of a
-simplex of the barycentric subdivision of a `k`-simplex of diameter `d` are centroids of nested
-faces, hence lie within `k / (k + 1) * d` of each other.
+For a nonempty finite family of points $`p(i)`, $`i \in s`, in a pseudometric affine space over a
+real seminormed space, whose pairwise distances are at most $`d`, the centroid
+{name}`Finset.centroid` over ℝ of $`p` on $`s` lies within $`(1 - 1 / \#s) \cdot d` of each point
+$`p(j)`, $`j \in s`. More precisely, the centroid of a nonempty subfamily $`t \subseteq s` lies
+within $`(1 - \#t / \#s) \cdot d` of the whole family’s centroid. These are the estimates behind the
+shrinking of barycentric subdivision: the vertices of a simplex of the barycentric subdivision of a
+$`k`-simplex of diameter $`d` are centroids of nested faces, hence lie within $`k / (k + 1) \cdot d`
+of each other.
 
 ## Main results
 
-* `Finset.dist_centroid_le_sum_dist`: distance to the centroid is bounded by the average distance.
-* `Finset.dist_centroid_le`: the centroid lies in every closed ball containing the points.
-* `Finset.dist_centroid_apply_le`: the distance from the centroid to one of the points.
-* `Finset.dist_centroid_centroid_le_of_subset`: the distance between the centroids of a family
-  and of a nonempty subfamily.
+* {forward}`Finset.dist_centroid_le_sum_dist`: distance to the centroid is bounded by the average
+  distance.
+* {forward}`Finset.dist_centroid_le`: the centroid lies in every closed ball containing the points.
+* {forward}`Finset.dist_centroid_apply_le`: the distance from the centroid to one of the points.
+* {forward}`Finset.dist_centroid_centroid_le_of_subset`: the distance between the centroids of a
+  family and of a nonempty subfamily.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21, step (2).
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21, step (2).
 -/
 
 public section
@@ -60,9 +65,9 @@ theorem dist_centroid_le (hs : s.Nonempty) {q : P} {r : ℝ} (h : ∀ i ∈ s, d
   rw [inv_mul_le_iff₀ (by simpa using hs.card_pos)]
   simpa using sum_le_card_nsmul s _ r h
 
-/-- If the distances from points outside a nonempty subfamily to points inside it are at most `d`,
-the centroids are at distance at most `(1 - #t / #s) * d`. In particular, the bound is zero when
-the two index sets agree. -/
+/-- If the distances from points outside a nonempty subfamily to points inside it are at most
+{lean}`d`, the centroids are at distance at most {lean}`(1 - #t / #s) * d`. In particular, the bound
+is zero when the two index sets agree. -/
 theorem dist_centroid_centroid_le_of_subset [DecidableEq ι] {d : ℝ}
     (hd : ∀ i ∈ s \ t, ∀ j ∈ t, dist (p i) (p j) ≤ d) (hts : t ⊆ s) (ht : t.Nonempty) :
     dist (t.centroid ℝ p) (s.centroid ℝ p) ≤ (1 - (#t : ℝ) / #s) * d := by
@@ -88,8 +93,9 @@ theorem dist_centroid_centroid_le_of_subset [DecidableEq ι] {d : ℝ}
       rw [card_sdiff_of_subset hts, Nat.cast_sub (card_le_card hts)]
       field_simp
 
-/-- If `j ∈ s` and the other points `p i`, `i ∈ s.erase j`, are at distance at most `d` from `p j`,
-then the centroid lies within `(1 - 1 / #s) * d` of `p j`. -/
+/-- If $`j \in s` and the other points $`p(i)`, $`i \in s \setminus \{j\}`, are at distance at most
+{lean}`d` from {lean}`p j`, then the centroid lies within {lean}`(1 - 1 / #s) * d` of {lean}`p j`.
+-/
 theorem dist_centroid_apply_le [DecidableEq ι] {d : ℝ} {j : ι}
     (hd : ∀ i ∈ s.erase j, dist (p i) (p j) ≤ d)
     (hj : j ∈ s) : dist (s.centroid ℝ p) (p j) ≤ (1 - (#s : ℝ)⁻¹) * d := by

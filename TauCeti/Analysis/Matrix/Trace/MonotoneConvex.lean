@@ -13,39 +13,45 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Order
 import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Analysis.Matrix.UnitaryGroup.SchurHorn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone and convex trace functions
 
-For a real function `f` and a Hermitian matrix `A` over `𝕜 = ℝ, ℂ` whose spectrum lies in a set
-`I`, the trace `Tr f(A)` of the functional calculus is `∑ᵢ f(λᵢ)`, the sum over the eigenvalues
-of `A`. This file proves three classical properties of `A ↦ Tr f(A)`.
+For a real function $`f` and a Hermitian matrix $`A` over $`\mathbb{k} = \mathbb{R}, \mathbb{C}`
+whose spectrum lies in a set $`I`, the trace $`\operatorname{Tr} f(A)` of the functional calculus is
+$`\sum_i f(\lambda_i)`, the sum over the eigenvalues of $`A`. This file proves three classical
+properties of $`A \mapsto \operatorname{Tr} f(A)`.
 
-* **Monotonicity** (`TauCeti.re_trace_cfc_le_of_le`): if `f` is monotone on `I` and `A ≤ B` in
-  the Loewner order, then `Tr f(A) ≤ Tr f(B)`, since every sorted eigenvalue of `A` is at most
-  the corresponding one of `B`.
-* **Peierls's inequality** (`TauCeti.sum_le_re_trace_cfc`): if `f` is convex on `I`, then
-  `∑ᵢ f(⟨uᵢ, A uᵢ⟩) ≤ Tr f(A)` for the columns `uᵢ` of every unitary matrix `U`. The diagonal
-  entries `⟨uᵢ, A uᵢ⟩` of `Uᴴ A U` are the averages `∑ⱼ |wᵢⱼ|² λⱼ` of the eigenvalues, where
-  `W = Uᴴ V` for the eigenvector unitary `V` of `A`, and the weights `|wᵢⱼ|²` form a doubly
-  stochastic matrix (`Matrix.IsHermitian.exists_mem_doublyStochastic_re_diag_eq_mulVec`), so
-  Jensen's inequality applies.
-* **Convexity** (`TauCeti.convexOn_re_trace_cfc`): if `f` is convex on `I`, then `A ↦ Tr f(A)`
-  is convex on the Hermitian matrices with spectrum in `I`. With `U` the eigenvector unitary of
-  `C = a A + b B`, the eigenvalues of `C` are the diagonal entries `a ⟨uᵢ, A uᵢ⟩ + b ⟨uᵢ, B uᵢ⟩`;
-  scalar convexity and Peierls's inequality for `A` and `B` conclude.
+* *Monotonicity* ({forward}`TauCeti.re_trace_cfc_le_of_le`): if $`f` is monotone on $`I` and
+  $`A \le B` in the Loewner order, then $`\operatorname{Tr} f(A) \le \operatorname{Tr} f(B)`, since
+  every sorted eigenvalue of $`A` is at most the corresponding one of $`B`.
+* *Peierls's inequality* ({forward}`TauCeti.sum_le_re_trace_cfc`): if $`f` is convex on $`I`, then
+  $`\sum_i f(\langle u_i, A u_i\rangle) \le \operatorname{Tr} f(A)` for the columns $`u_i` of every
+  unitary matrix $`U`. The diagonal entries $`\langle u_i, A u_i\rangle` of $`U^H A U` are the
+  averages $`\sum_j |w_{ij}|^2 \lambda_j` of the eigenvalues, where $`W = U^H V` for the eigenvector
+  unitary $`V` of $`A`, and the weights $`|w_{ij}|^2` form a doubly stochastic matrix
+  ({name}`Matrix.IsHermitian.exists_mem_doublyStochastic_re_diag_eq_mulVec`), so Jensen's inequality
+  applies.
+* *Convexity* ({forward}`TauCeti.convexOn_re_trace_cfc`): if $`f` is convex on $`I`, then
+  $`A \mapsto \operatorname{Tr} f(A)` is convex on the Hermitian matrices with spectrum in $`I`.
+  With $`U` the eigenvector unitary of $`C = a A + b B`, the eigenvalues of $`C` are the diagonal
+  entries $`a \langle u_i, A u_i\rangle + b \langle u_i, B u_i\rangle`; scalar convexity and
+  Peierls's inequality for $`A` and $`B` conclude.
 
 ## Main results
 
-* `TauCeti.re_trace_cfc_le_of_le`: monotone trace functions.
-* `TauCeti.sum_le_re_trace_cfc`: Peierls's inequality.
-* `TauCeti.convexOn_re_trace_cfc`: convex trace functions.
+* {forward}`TauCeti.re_trace_cfc_le_of_le`: monotone trace functions.
+* {forward}`TauCeti.sum_le_re_trace_cfc`: Peierls's inequality.
+* {forward}`TauCeti.convexOn_re_trace_cfc`: convex trace functions.
 
 ## References
 
-* J. A. Tropp, *An Introduction to Matrix Concentration Inequalities*, Found. Trends Mach.
-  Learn. **8** (2015), Proposition 8.3.3 (p. 181).
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997),
+* J. A. Tropp, _An Introduction to Matrix Concentration Inequalities_, Found. Trends Mach.
+  Learn. *8* (2015), Proposition 8.3.3 (p. 181).
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997),
   Problem IX.8.14 (p. 281).
 * I. Bengtsson, K. Zyczkowski, *Geometry of Quantum States: An Introduction to Quantum
   Entanglement*, 2nd ed., Cambridge University Press (2017), (13.11) (p. 358) and
@@ -62,9 +68,10 @@ variable {ι 𝕜 : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 namespace TauCeti
 
 open scoped ComplexOrder in
-/-- **Monotone trace functions.** If `f` is monotone on `I`, `A ≤ B` in the Loewner order, and
-the spectra of `A` and `B` lie in `I`, then `Tr f(A) ≤ Tr f(B)`. Since `B - A` is Hermitian, `A`
-is Hermitian exactly when `B` is; otherwise both functional calculi are `0` by convention. -/
+/-- *Monotone trace functions.* If {lean}`f` is monotone on {lean}`I`, $`A \le B` in the Loewner
+order, and the spectra of {lean}`A` and {lean}`B` lie in {lean}`I`, then
+$`\operatorname{Tr} f(A) \le \operatorname{Tr} f(B)`. Since $`B - A` is Hermitian, {lean}`A` is
+Hermitian exactly when {lean}`B` is; otherwise both functional calculi are $`0` by convention. -/
 theorem re_trace_cfc_le_of_le {f : ℝ → ℝ} {I : Set ℝ} (hf : MonotoneOn f I)
     {A B : Matrix ι ι 𝕜} (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) (hAB : A ≤ B) :
     RCLike.re (cfc f A).trace ≤ RCLike.re (cfc f B).trace := by
@@ -86,9 +93,10 @@ theorem re_trace_cfc_le_of_le {f : ℝ → ℝ} {I : Set ℝ} (hf : MonotoneOn f
   exact Finset.sum_le_sum fun k _ ↦
     hf (hmem hA hAI k) (hmem hB hBI k) (hA.eigenvalues₀_le_eigenvalues₀_of_le hAB k)
 
-/-- **Peierls's inequality.** If `f` is convex on `I` and `A` is a Hermitian matrix with
-spectrum in `I`, then `∑ᵢ f(⟨uᵢ, A uᵢ⟩) ≤ Tr f(A)` for the columns `uᵢ` of every unitary matrix
-`U`, the numbers `⟨uᵢ, A uᵢ⟩` being the diagonal entries of `Uᴴ * A * U`. -/
+/-- *Peierls's inequality.* If {lean}`f` is convex on {lean}`I` and {lean}`A` is a Hermitian matrix
+with spectrum in {lean}`I`, then $`\sum_i f(\langle u_i, A u_i\rangle) \le \operatorname{Tr} f(A)`
+for the columns $`u_i` of every unitary matrix {lean}`U`, the numbers $`\langle u_i, A u_i\rangle`
+being the diagonal entries of {lean}`Uᴴ * A * U`. -/
 theorem sum_le_re_trace_cfc {f : ℝ → ℝ} {I : Set ℝ} (hf : ConvexOn ℝ I f)
     {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) (hAI : spectrum ℝ A ⊆ I)
     {U : Matrix ι ι 𝕜} (hU : U ∈ unitaryGroup ι 𝕜) :
@@ -99,8 +107,9 @@ theorem sum_le_re_trace_cfc {f : ℝ → ℝ} {I : Set ℝ} (hf : ConvexOn ℝ I
   simpa only [← hdiag] using hf.sum_map_mulVec_le_of_mem_doublyStochastic hP
     fun i ↦ hAI (hA.eigenvalues_mem_spectrum_real i)
 
-/-- **Convex trace functions.** If `f` is convex on `I`, then `A ↦ Tr f(A)` is convex on the
-Hermitian matrices with spectrum in `I`. -/
+/-- *Convex trace functions.* If {lean}`f` is convex on {lean}`I`, then
+$`A \mapsto \operatorname{Tr} f(A)` is convex on the Hermitian matrices with spectrum in {lean}`I`.
+-/
 theorem convexOn_re_trace_cfc {f : ℝ → ℝ} {I : Set ℝ} (hf : ConvexOn ℝ I f) :
     ConvexOn ℝ {A : Matrix ι ι 𝕜 | A.IsHermitian ∧ spectrum ℝ A ⊆ I}
       (fun A ↦ RCLike.re (cfc f A).trace) := by

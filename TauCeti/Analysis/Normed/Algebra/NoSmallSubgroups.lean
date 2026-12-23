@@ -15,47 +15,54 @@ import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Topology.Algebra.Group.Units
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No small subgroups in the units of a normed ring
 
-Let `A` be a normed ring with `‖n • a‖ = ‖n‖ * ‖a‖` for integers `n`, such as `ℤ`, `ℝ`, `ℂ`,
-or an algebra of bounded operators, and let `r < 1`. An element `z ≠ 1` of `A` has a power at
-distance more than `r` from `1`: the identity `w² - 1 = 2 • (w - 1) + (w - 1)²` shows that squaring
-multiplies the distance `‖w - 1‖` to `1` by at least `2 - ‖w - 1‖`, which is at least `2 - r > 1`
-as long as `w` stays within `r` of `1`. Hence the only subgroup of `Aˣ` inside the closed ball
-of radius `r` around `1` is trivial. For the unit circle alone,
-Mathlib's `Circle.eq_one_of_forall_pow_mem_centeredArc_pi_div_two` is the analogous statement; the
-version here applies to characters with values in `ℂˣ` that need not be unitary.
+Let $`A` be a normed ring with $`\|n \cdot a\| = \|n\| \cdot \|a\|` for integers $`n`, such as
+$`\mathbb{Z}`, $`\mathbb{R}`, $`\mathbb{C}`, or an algebra of bounded operators, and let $`r < 1`.
+An element $`z \ne 1` of $`A` has a power at distance more than $`r` from $`1`: the identity
+$`w^2 - 1 = 2 \cdot (w - 1) + (w - 1)^2` shows that squaring multiplies the distance $`\|w - 1\|` to
+$`1` by at least $`2 - \|w - 1\|`, which is at least $`2 - r > 1` as long as $`w` stays within $`r`
+of $`1`. Hence the only subgroup of $`A^x` inside the closed ball of radius $`r` around $`1` is
+trivial. For the unit circle alone, Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.Circle")}`Circle.eq_one_of_forall_pow_mem_centeredArc_pi_div_two`
+is the analogous statement; the version here applies to characters with values in $`\mathbb{C}^x`
+that need not be unitary.
 
-Integer norm homogeneity is expressed by `NormSMulClass ℤ A`. It holds in every real normed
-space, but also permits rings without a real scalar action. For bounded operators over a normed
-`ℝ`-algebra it is the instance `ContinuousLinearMap.normSMulClass_int`. For a generic real normed
-space, the instance can be supplied locally using `norm_zsmul` from
-`Mathlib.Analysis.Normed.Module.Basic`:
+Integer norm homogeneity is expressed by the class {name}`NormSMulClass` for $`\mathbb{Z}` acting on
+$`A`. It holds in every real normed space, but also permits rings without a real scalar action.
+For bounded operators over a normed $`\mathbb{R}`-algebra it is the instance
+{name (scope := "TauCeti.Analysis.Normed.Operator.Basic")}`ContinuousLinearMap.normSMulClass_int`.
+For a generic real normed space, the instance can be supplied locally using
+{name (scope := "Mathlib.Analysis.Normed.Module.Basic")}`norm_zsmul` from
+{module -checked}`Mathlib.Analysis.Normed.Module.Basic`:
 
-```lean
+```
 have : NormSMulClass ℤ A :=
   ⟨fun n a ↦ by simpa only [Int.norm_cast_real] using norm_zsmul ℝ n a⟩
 ```
 
-For a continuous homomorphism `f` from a topological group `G` to `Aˣ`, the preimage of such a
-ball is a neighbourhood of `1`, and every subgroup of `G` inside it lies in the kernel of `f`.
+For a continuous homomorphism $`f` from a topological group $`G` to $`A^x`, the preimage of such a
+ball is a neighbourhood of $`1`, and every subgroup of $`G` inside it lies in the kernel of $`f`.
 This is how a continuous character of a group with arbitrarily small open subgroups, such as the
 units of a nonarchimedean local field, is seen to be trivial on one of them.
 
 ## Main results
 
-* `TauCeti.two_sub_norm_sub_one_mul_norm_sub_one_le_norm_sq_sub_one`: squaring multiplies the
-  distance `‖w - 1‖` to `1` by at least `2 - ‖w - 1‖`.
-* `TauCeti.eq_one_of_forall_norm_pow_sub_one_le`: an element all of whose powers lie within
-  a fixed distance `r < 1` of `1` is `1`.
-* `ContinuousMonoidHom.exists_mem_nhds_one_forall_le_ker`: a continuous homomorphism into `Aˣ` is
-  trivial on every subgroup contained in a suitable neighbourhood of `1`.
-* `ContinuousMonoidHom.isOpen_ker_of_compactSpace_of_totallyDisconnectedSpace`: a continuous
-  homomorphism from a profinite group into `Aˣ` has open kernel.
-* `ContinuousMonoidHom.isOfFinOrder_apply_of_compactSpace_of_totallyDisconnectedSpace`: the
-  values of a continuous homomorphism from a profinite group into `A` have finite order.
+* {forward}`TauCeti.two_sub_norm_sub_one_mul_norm_sub_one_le_norm_sq_sub_one`: squaring multiplies
+  the distance $`\|w - 1\|` to $`1` by at least $`2 - \|w - 1\|`.
+* {forward}`TauCeti.eq_one_of_forall_norm_pow_sub_one_le`: an element all of whose powers lie within
+  a fixed distance $`r < 1` of $`1` is $`1`.
+* {forward}`ContinuousMonoidHom.exists_mem_nhds_one_forall_le_ker`: a continuous homomorphism into
+  $`A^x` is trivial on every subgroup contained in a suitable neighbourhood of $`1`.
+* {forward}`ContinuousMonoidHom.isOpen_ker_of_compactSpace_of_totallyDisconnectedSpace`: a
+  continuous homomorphism from a profinite group into $`A^x` has open kernel.
+* {forward}`ContinuousMonoidHom.isOfFinOrder_apply_of_compactSpace_of_totallyDisconnectedSpace`: the
+  values of a continuous homomorphism from a profinite group into $`A` have finite order.
 -/
 
 public section
@@ -68,9 +75,9 @@ section
 
 variable {A : Type*} [SeminormedRing A] [NormSMulClass ℤ A]
 
-/-- **Squaring pushes an element near `1` away from `1`.** Squaring multiplies the distance
-`‖w - 1‖` to `1` by at least `2 - ‖w - 1‖`, a factor greater than `1` when `‖w - 1‖ < 1`. The
-ring may be seminormed; its norm is homogeneous under integer scalar multiplication. -/
+/-- *Squaring pushes an element near $`1` away from $`1`.* Squaring multiplies the distance
+$`\|w - 1\|` to $`1` by at least $`2 - \|w - 1\|`, a factor greater than $`1` when $`\|w - 1\| < 1`.
+The ring may be seminormed; its norm is homogeneous under integer scalar multiplication. -/
 theorem two_sub_norm_sub_one_mul_norm_sub_one_le_norm_sq_sub_one (w : A) :
     (2 - ‖w - 1‖) * ‖w - 1‖ ≤ ‖w ^ 2 - 1‖ := by
   have hsq : w ^ 2 - 1 = (2 : ℤ) • (w - 1) + (w - 1) * (w - 1) := by
@@ -84,10 +91,10 @@ end
 
 variable {A : Type*} [NormedRing A] [NormSMulClass ℤ A]
 
-/-- **No small subgroups.** In a normed ring whose norm is homogeneous under integer scalar
-multiplication, an element all of whose powers lie within a fixed distance `r < 1` of `1` is
-`1` itself. The bound `r < 1` cannot be relaxed to `r = 1`: in `ℝ`, all powers of `0` lie
-within `1` of `1`. -/
+/-- *No small subgroups.* In a normed ring whose norm is homogeneous under integer scalar
+multiplication, an element all of whose powers lie within a fixed distance $`r < 1` of $`1` is $`1`
+itself. The bound $`r < 1` cannot be relaxed to $`r = 1`: in $`\mathbb{R}`, all powers of $`0` lie
+within $`1` of $`1`. -/
 theorem eq_one_of_forall_norm_pow_sub_one_le {z : A} {r : ℝ} (hr : r < 1)
     (h : ∀ n : ℕ, ‖z ^ n - 1‖ ≤ r) : z = 1 := by
   by_contra hz
@@ -112,10 +119,10 @@ namespace ContinuousMonoidHom
 
 variable {G A : Type*} [Group G] [TopologicalSpace G] [NormedRing A] [NormSMulClass ℤ A]
 
-/-- **A continuous homomorphism into `Aˣ` kills every small subgroup.** For a continuous
-homomorphism `f` from a group with a topology to the units of a normed ring whose norm is
-homogeneous under integer scalar multiplication, there is a neighbourhood `N` of `1` such
-that every subgroup contained in `N` lies in the kernel of `f`. -/
+/-- *A continuous homomorphism into $`A^x` kills every small subgroup.* For a continuous
+homomorphism {lean}`f` from a group with a topology to the units of a normed ring whose norm is
+homogeneous under integer scalar multiplication, there is a neighbourhood $`N` of $`1` such
+that every subgroup contained in $`N` lies in the kernel of {lean}`f`. -/
 theorem exists_mem_nhds_one_forall_le_ker (f : G →ₜ* Aˣ) :
     ∃ N ∈ 𝓝 (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ N → H ≤ f.ker := by
   -- Take for `N` the preimage of the open ball of radius `1 / 2` around `1`.
@@ -138,8 +145,8 @@ theorem isOpen_ker_of_compactSpace_of_totallyDisconnectedSpace
   obtain ⟨H, hH⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one hU h1U
   exact Subgroup.isOpen_mono (hNker H.toSubgroup (hH.trans hUN)) H.isOpen
 
-/-- **Values of a continuous homomorphism from a profinite group to a normed ring have finite
-order** when the norm is homogeneous under integer scalar multiplication, as in `ℂ`. Such a
+/-- *Values of a continuous homomorphism from a profinite group to a normed ring have finite
+order* when the norm is homogeneous under integer scalar multiplication, as in $`\mathbb{C}`. Such a
 homomorphism is trivial on an open subgroup, which has finite index. -/
 theorem isOfFinOrder_apply_of_compactSpace_of_totallyDisconnectedSpace
     [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] (f : G →ₜ* A) (g : G) :

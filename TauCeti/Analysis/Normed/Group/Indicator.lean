@@ -8,15 +8,19 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Algebra.Group.Indicator
 import TauCeti.Algebra.BigOperators.Group.Finset.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm estimates for finite sums of indicators
 
-A function `f` with values in a finite set `V` is the sum of the indicators of its level sets
-`f ⁻¹' {v}` at the heights `v ∈ V`. Replacing each level set by a subset `G v` produces a function
-that differs from `f` only on the union of the differences `f ⁻¹' {v} \ G v`, and there by at most
-`∑ v ∈ V, ‖v‖` (`TauCeti.norm_sub_sum_indicator_le`). This controls the error of finite-valued
-approximations obtained by shrinking the level sets of `f`.
+A function $`f` with values in a finite set $`V` is the sum of the indicators of its level sets
+{forward_lean}`f ⁻¹' {v}` at the heights $`v \in V`. Replacing each level set by a subset $`G(v)`
+produces a function that differs from $`f` only on the union of the differences
+$`f^{-1}(\{v\}) \setminus G(v)`, and there by at most $`\sum_{v \in V} \|v\|`
+({forward}`TauCeti.norm_sub_sum_indicator_le`). This controls the error of finite-valued
+approximations obtained by shrinking the level sets of $`f`.
 -/
 
 public section
@@ -25,8 +29,9 @@ open Set
 
 namespace TauCeti
 
-/-- Replacing the level sets `f ⁻¹' {v}` of a finite-valued function by subsets `G v` changes it
-only on the union of the differences, and there by at most the sum of the norms of its values. -/
+/-- Replacing the level sets {forward_lean}`f ⁻¹' {v}` of a finite-valued function by subsets
+$`G(v)` changes it only on the union of the differences, and there by at most the sum of the norms
+of its values. -/
 theorem norm_sub_sum_indicator_le {Ω E : Type*} [SeminormedAddCommGroup E] {f : Ω → E}
     {V : Finset E} (hV : ∀ ω, f ω ∈ V) {G : E → Set Ω} (hG : ∀ v ∈ V, G v ⊆ f ⁻¹' {v}) (ω : Ω) :
     ‖f ω - ∑ v ∈ V, (G v).indicator (fun _ => v) ω‖ ≤

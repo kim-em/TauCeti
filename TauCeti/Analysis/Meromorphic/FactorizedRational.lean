@@ -8,26 +8,31 @@ module
 public import Mathlib.Analysis.Meromorphic.FactorizedRational
 public import Mathlib.Analysis.Calculus.LogDeriv
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation, logarithmic derivative and splitting of factorized rational functions
 
-For a finitely supported exponent `d : 𝕜 → ℤ`, Mathlib's `Function.FactorizedRational` studies
-the function `∏ᶠ u, (· - u) ^ d u`. This file adds four facts about it:
+For a finitely supported exponent $`d : \mathbb{k} \to \mathbb{Z}`, Mathlib's
+{module}`Mathlib.Analysis.Meromorphic.FactorizedRational` (namespace Function.FactorizedRational)
+studies the function $`\prod_u (\cdot - u)^{d(u)}`. This file adds four facts about it:
 
-* `Function.FactorizedRational.finprod_apply_eq_prod`: its value at a point is the finite product
-  `∏ u ∈ support d, (y - u) ^ d u`;
-* `Function.FactorizedRational.logDeriv_eq_finsum`: at a point `z` with `d z = 0` its logarithmic
-  derivative is `∑ᶠ u, d u / (z - u)`;
-* `Function.FactorizedRational.logDeriv_sub_sum_eq`: a local factorization `f = P * g`
+* {forward}`Function.FactorizedRational.finprod_apply_eq_prod`: its value at a point is the finite
+  product $`\prod_{u \in \operatorname{support}(d)} (y - u)^{d(u)}`;
+* {forward}`Function.FactorizedRational.logDeriv_eq_finsum`: at a point $`z` with $`d(z) = 0` its
+  logarithmic derivative is $`\sum_u d(u) / (z - u)`;
+* {forward}`Function.FactorizedRational.logDeriv_sub_sum_eq`: a local factorization $`f = P \cdot g`
   identifies the logarithmic derivative remaining after subtracting the divisor contribution;
-* `Function.FactorizedRational.finprod_eq_finprod_mul_finprod_sub`: if `d'` vanishes wherever `d`
-  does, it is the product of the factorized rational functions with exponents `d'` and `d - d'`.
+* {forward}`Function.FactorizedRational.finprod_eq_finprod_mul_finprod_sub`: if $`d'` vanishes
+  wherever $`d` does, it is the product of the factorized rational functions with exponents $`d'`
+  and $`d - d'`.
 
-It also bounds the partial-fraction sums `∑ᶠ u, d u / (z - u)` occurring in these formulas:
+It also bounds the partial-fraction sums $`\sum_u d(u) / (z - u)` occurring in these formulas:
 
-* `TauCeti.norm_finsum_div_sub_sub_div_sub_le`: for nonnegative integer multiplicities indexed
-  by complex points, the sum differs from its term at one point by at most the total
+* {forward}`TauCeti.norm_finsum_div_sub_sub_div_sub_le`: for nonnegative integer multiplicities
+  indexed by complex points, the sum differs from its term at one point by at most the total
   multiplicity over the distance to the others.
 -/
 
@@ -39,17 +44,17 @@ open scoped Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {d : 𝕜 → ℤ}
 
-/-- The value at `y` of the finitely supported product `∏ᶠ u, (· - u) ^ d u`, as a finite
-product over the support of `d`. -/
+/-- The value at {lean}`y` of the finitely supported product {lean}`∏ᶠ u, (· - u) ^ d u`, as a
+finite product over the support of {lean}`d`. -/
 theorem finprod_apply_eq_prod (hd : d.support.Finite) (y : 𝕜) :
     (∏ᶠ u, (· - u) ^ d u) y = ∏ u ∈ hd.toFinset, (y - u) ^ d u :=
   (congrFun (finprod_eq_fun hd) y).trans <|
     finprod_eq_prod_of_mulSupport_subset _ fun u hu ↦
       hd.mem_toFinset.2 fun h ↦ hu (by simp [h])
 
-/-- **Logarithmic derivative of a factorized rational function.** If `d` has finite support,
-then at a point `z` with `d z = 0` the logarithmic derivative of `∏ᶠ u, (· - u) ^ d u` is
-`∑ᶠ u, d u / (z - u)`. -/
+/-- *Logarithmic derivative of a factorized rational function.* If {lean}`d` has finite support,
+then at a point {lean}`z` with {lean}`d z = 0` the logarithmic derivative of
+{lean}`∏ᶠ u, (· - u) ^ d u` is {lean}`∑ᶠ u, d u / (z - u)`. -/
 theorem logDeriv_eq_finsum (hd : d.support.Finite) {z : 𝕜} (hz : d z = 0) :
     logDeriv (∏ᶠ u, (· - u) ^ d u) z = ∑ᶠ u, (d u : 𝕜) / (z - u) := by
   classical
@@ -81,9 +86,9 @@ theorem logDeriv_sub_sum_eq {f g : 𝕜 → 𝕜} (hd : d.support.Finite) {z : �
       (fun u hu ↦ hd.mem_toFinset.mpr fun hzero ↦ hu (by simp [hzero]))]
   simp
 
-/-- **Splitting a factorized rational function.** If `d` has finite support and `d'` vanishes
-wherever `d` does, then `∏ᶠ u, (· - u) ^ d u` is the product of the factorized rational functions
-with exponents `d'` and `d - d'`. -/
+/-- *Splitting a factorized rational function.* If {lean}`d` has finite support and {lean}`d'`
+vanishes wherever {lean}`d` does, then {lean}`∏ᶠ u, (· - u) ^ d u` is the product of the factorized
+rational functions with exponents {lean}`d'` and $`d - d'`. -/
 theorem finprod_eq_finprod_mul_finprod_sub {d' : 𝕜 → ℤ} (hd : d.support.Finite)
     (h : d'.support ⊆ d.support) :
     (∏ᶠ u, (· - u) ^ d u) = (∏ᶠ u, (· - u) ^ d' u) * ∏ᶠ u, (· - u) ^ (d u - d' u) := by
@@ -108,11 +113,12 @@ end Function.FactorizedRational
 
 namespace TauCeti
 
-/-- **Separating one pole from a partial-fraction sum.** Let `D : ℂ → ℤ` be nonnegative with
-finite support, such as the divisor of an analytic function on a closed disc, and let `δ > 0`
-bound from below the distance from `z` to every point `ρ ≠ β` of the support. Then the sum of
-`D ρ / (z - ρ)` differs from its term at `β` by at most the total multiplicity `∑ D ρ` divided
-by `δ`. The term at `β` is `0` when `β` is off the support. -/
+/-- *Separating one pole from a partial-fraction sum.* Let $`D : \mathbb{C} \to \mathbb{Z}` be
+nonnegative with finite support, such as the divisor of an analytic function on a closed disc, and
+let $`\delta > 0` bound from below the distance from {lean}`z` to every point $`\rho \ne \beta` of
+the support. Then the sum of $`D \rho / (z - \rho)` differs from its term at {lean}`β` by at most
+the total multiplicity {lean}`∑ᶠ ρ, D ρ` divided by {lean}`δ`. The term at {lean}`β` is $`0` when
+{lean}`β` is off the support. -/
 theorem norm_finsum_div_sub_sub_div_sub_le {D : ℂ → ℤ} (hD : ∀ ρ, 0 ≤ D ρ)
     (hfin : (Function.support D).Finite) {z β : ℂ} {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ ρ, D ρ ≠ 0 → ρ ≠ β → δ ≤ ‖z - ρ‖) :

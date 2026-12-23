@@ -12,38 +12,49 @@ public import TauCeti.Topology.Compactification.OnePoint.ComplSingleton
 import TauCeti.Algebra.Algebra.Unitization
 import TauCeti.Topology.Algebra.Module.Spaces.CharacterSpace
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character space of a unitization
 
-For a nonunital normed `𝕜`-algebra `A`, `Unitization 𝕜 A` carries the product topology from
-`𝕜 × A`. Every continuous nonunital character `χ : characterSpace 𝕜 A` extends by unitality
-(`Unitization.lift`) to a character `u ↦ u.fst + χ u.snd` on `Unitization 𝕜 A` distinct from the
-augmentation character `ε : u ↦ u.fst`, and restricting characters of `Unitization 𝕜 A` along
-`Unitization.inr : A → Unitization 𝕜 A` inverts this extension.
+For a nonunital normed $`\mathbb{k}`-algebra $`A`, {forward_lean}`Unitization 𝕜 A` carries the
+product topology from $`\mathbb{k} \times A`. Every continuous nonunital character
+$`\chi : \operatorname{characterSpace}(\mathbb{k}, A)` extends by unitality
+({name}`Unitization.lift`) to a character
+$`u \mapsto \operatorname{fst}(u) + \chi(\operatorname{snd}(u))` on {forward_lean}`Unitization 𝕜 A`
+distinct from the augmentation character $`\varepsilon : u \mapsto \operatorname{fst}(u)`, and
+restricting characters of {forward_lean}`Unitization 𝕜 A` along {name}`Unitization.inr` from $`A` to
+{forward_lean}`Unitization 𝕜 A` inverts this extension.
 
 ## Main definitions and results
 
-* `Unitization.augmentation`: the augmentation character `u ↦ u.fst` in
-  `characterSpace 𝕜 (Unitization 𝕜 A)`, whose kernel on `Unitization 𝕜 A` is `Set.range inr`.
-* `WeakDual.CharacterSpace.unitizationComplAugmentationHomeomorph`: the weak-star homeomorphism
-  between `characterSpace 𝕜 A` and
-  `{φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}` given by unital
-  extension `u ↦ u.fst + χ u.snd` and restriction along `inr`.
-* `WeakDual.CharacterSpace.instCompactSpaceCharacterSpaceUnitization` and
-  `WeakDual.CharacterSpace.onePointHomeomorphUnitization`: when `𝕜` is proper and `A` is complete
-  (with no regular-norm assumption on `A`), `characterSpace 𝕜 (Unitization 𝕜 A)` is compact and
-  homeomorphic to `OnePoint (characterSpace 𝕜 A)` with `∞` sent to `Unitization.augmentation 𝕜 A`.
-* `Unitization.isOpen_singleton_augmentation_of_forall_mul_eq`,
-  `Unitization.isClopen_singleton_augmentation`, and
-  `WeakDual.CharacterSpace.compactSpace_of_forall_mul_eq`: when `A` has a right (in particular,
-  two-sided) multiplicative identity, `{augmentation 𝕜 A}` is open in
-  `characterSpace 𝕜 (Unitization 𝕜 A)` and `characterSpace 𝕜 A` is compact.
+* {forward}`Unitization.augmentation`: the augmentation character $`u \mapsto \operatorname{fst}(u)`
+  in $`\operatorname{characterSpace}(\mathbb{k}, \operatorname{Unitization}(\mathbb{k}, A))`, whose
+  kernel on {forward_lean}`Unitization 𝕜 A` is {name}`Set.range` of {name}`Unitization.inr`.
+* {forward}`WeakDual.CharacterSpace.unitizationComplAugmentationHomeomorph`: the weak-star
+  homeomorphism between $`\operatorname{characterSpace}(\mathbb{k}, A)` and
+  $`\{\varphi : \operatorname{characterSpace}(\mathbb{k}, \operatorname{Unitization}(\mathbb{k}, A)) \mid \varphi \ne \operatorname{augmentation}(\mathbb{k}, A)\}`
+  given by unital extension $`u \mapsto \operatorname{fst}(u) + \chi(\operatorname{snd}(u))` and
+  restriction along {name}`Unitization.inr`.
+* {forward}`WeakDual.CharacterSpace.instCompactSpaceCharacterSpaceUnitization` and
+  {forward}`WeakDual.CharacterSpace.onePointHomeomorphUnitization`: when $`\mathbb{k}` is proper and
+  $`A` is complete (with no regular-norm assumption on $`A`),
+  $`\operatorname{characterSpace}(\mathbb{k}, \operatorname{Unitization}(\mathbb{k}, A))` is compact
+  and homeomorphic to $`\operatorname{OnePoint}(\operatorname{characterSpace}(\mathbb{k}, A))` with
+  $`\infty` sent to $`\operatorname{augmentation}(\mathbb{k}, A)`.
+* {forward}`Unitization.isOpen_singleton_augmentation_of_forall_mul_eq`,
+  {forward}`Unitization.isClopen_singleton_augmentation`, and
+  {forward}`WeakDual.CharacterSpace.compactSpace_of_forall_mul_eq`: when $`A` has a right (in
+  particular, two-sided) multiplicative identity, $`\{\operatorname{augmentation}(\mathbb{k}, A)\}`
+  is open in $`\operatorname{characterSpace}(\mathbb{k}, \operatorname{Unitization}(\mathbb{k}, A))`
+  and $`\operatorname{characterSpace}(\mathbb{k}, A)` is compact.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, §VIII.2.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §2.1.
+* J. B. Conway, _A Course in Functional Analysis_, §VIII.2.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §2.1.
 -/
 
 public section
@@ -57,8 +68,8 @@ section NormedAlgebra
 variable (𝕜 A : Type*) [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- The augmentation character `u ↦ u.fst` on `Unitization 𝕜 A` as an element of
-`characterSpace 𝕜 (Unitization 𝕜 A)`. -/
+/-- The augmentation character $`u \mapsto \operatorname{fst}(u)` on {lean}`Unitization 𝕜 A` as an
+element of {lean}`characterSpace 𝕜 (Unitization 𝕜 A)`. -/
 noncomputable def augmentation : characterSpace 𝕜 (Unitization 𝕜 A) where
   val := StrongDual.toWeakDual
     { (fstHom 𝕜 A).toLinearMap with cont := Unitization.continuous_fst }
@@ -68,29 +79,32 @@ noncomputable def augmentation : characterSpace 𝕜 (Unitization 𝕜 A) where
 
 variable {𝕜 A}
 
-/-- `augmentation 𝕜 A` extracts the scalar component `u.fst`. -/
+/-- {lean}`augmentation 𝕜 A` extracts the scalar component {lean}`u.fst`. -/
 @[simp]
 theorem augmentation_apply (u : Unitization 𝕜 A) :
     augmentation 𝕜 A u = u.fst := (rfl)
 
-/-- The augmentation character vanishes on elements of `A` embedded via `Unitization.inr`. -/
+/-- The augmentation character vanishes on elements of {lean}`A` embedded via
+{name}`Unitization.inr`. -/
 theorem augmentation_inr (a : A) :
     augmentation 𝕜 A (a : Unitization 𝕜 A) = 0 :=
   fst_inr 𝕜 a
 
-/-- On scalars embedded via `Unitization.inl`, the augmentation character recovers the scalar. -/
+/-- On scalars embedded via {name}`Unitization.inl`, the augmentation character recovers the scalar.
+-/
 theorem augmentation_inl (k : 𝕜) :
     augmentation 𝕜 A (inl k : Unitization 𝕜 A) = k :=
   fst_inl A k
 
-/-- Viewed as an `AlgHom`, `augmentation 𝕜 A` is `Unitization.fstHom 𝕜 A`. -/
+/-- Viewed as an {name}`AlgHom`, {lean}`augmentation 𝕜 A` is {lean}`Unitization.fstHom 𝕜 A`. -/
 @[simp]
 theorem toAlgHom_augmentation :
     CharacterSpace.toAlgHom (augmentation 𝕜 A) = fstHom 𝕜 A := by
   ext
   rfl
 
-/-- The image of `A` in `Unitization 𝕜 A` is the kernel of the augmentation character. -/
+/-- The image of {lean}`A` in {lean}`Unitization 𝕜 A` is the kernel of the augmentation character.
+-/
 theorem range_inr_eq_ker_augmentation :
     Set.range (inr : A → Unitization 𝕜 A) =
       (RingHom.ker (augmentation 𝕜 A : Unitization 𝕜 A →+* 𝕜) : Set (Unitization 𝕜 A)) := by
@@ -98,22 +112,22 @@ theorem range_inr_eq_ker_augmentation :
   exact ⟨by rintro ⟨a, rfl⟩; simp, fun hu ↦ ⟨u.snd, inr_snd_of_fst_eq_zero <| by
     rwa [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, augmentation_apply] at hu⟩⟩
 
-/-- A character of `Unitization 𝕜 A` equals the augmentation character if and only if it vanishes on
-`A`. -/
+/-- A character of {lean}`Unitization 𝕜 A` equals the augmentation character if and only if it
+vanishes on {lean}`A`. -/
 theorem eq_augmentation_iff {φ : characterSpace 𝕜 (Unitization 𝕜 A)} :
     φ = augmentation 𝕜 A ↔ ∀ a : A, φ (a : Unitization 𝕜 A) = 0 :=
   ⟨fun h a ↦ by simp [h],
    fun h ↦ algHom_ext'' fun a ↦ (h a).trans (augmentation_inr a).symm⟩
 
-/-- A character of `Unitization 𝕜 A` differs from the augmentation character if and only if it is
-nonzero at some element of `A`. -/
+/-- A character of {lean}`Unitization 𝕜 A` differs from the augmentation character if and only if it
+is nonzero at some element of {lean}`A`. -/
 theorem ne_augmentation_iff {φ : characterSpace 𝕜 (Unitization 𝕜 A)} :
     φ ≠ augmentation 𝕜 A ↔ ∃ a : A, φ (a : Unitization 𝕜 A) ≠ 0 := by
   simp [eq_augmentation_iff]
 
 omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
-/-- Every character of `Unitization 𝕜 A` sends an idempotent `e : A` (`e * e = e`) to `0` or `1` in
-`𝕜`. -/
+/-- Every character of {lean}`Unitization 𝕜 A` sends an idempotent $`e : A` ($`e \cdot e = e`) to
+$`0` or $`1` in {lean}`𝕜`. -/
 theorem apply_inr_eq_zero_or_one {e : A} (he : e * e = e)
     (φ : characterSpace 𝕜 (Unitization 𝕜 A)) :
     φ (e : Unitization 𝕜 A) = 0 ∨ φ (e : Unitization 𝕜 A) = 1 := by
@@ -121,16 +135,18 @@ theorem apply_inr_eq_zero_or_one {e : A} (he : e * e = e)
     rw [mul_sub, mul_one, ← map_mul, ← inr_mul, he, sub_self]
   exact (mul_eq_zero.mp hidem).imp_right sub_eq_zero.mp
 
-/-- When `e : A` is a right multiplicative identity on `A`, a character of `Unitization 𝕜 A` equals
-the augmentation character if and only if it vanishes at `e`. -/
+/-- When $`e : A` is a right multiplicative identity on {lean}`A`, a character of
+{lean}`Unitization 𝕜 A` equals the augmentation character if and only if it vanishes at {lean}`e`.
+-/
 theorem eq_augmentation_iff_apply_inr_eq_zero {e : A} (he : ∀ a : A, a * e = a)
     {φ : characterSpace 𝕜 (Unitization 𝕜 A)} :
     φ = augmentation 𝕜 A ↔ φ (e : Unitization 𝕜 A) = 0 := by
   refine ⟨fun h ↦ by simp [h], fun h0 ↦ eq_augmentation_iff.2 fun a ↦ ?_⟩
   rw [← he a, inr_mul, map_mul, h0, mul_zero]
 
-/-- When `e : A` is a right multiplicative identity on `A`, a character of `Unitization 𝕜 A` differs
-from the augmentation character if and only if it sends `e` to `1`. -/
+/-- When $`e : A` is a right multiplicative identity on {lean}`A`, a character of
+{lean}`Unitization 𝕜 A` differs from the augmentation character if and only if it sends {lean}`e` to
+$`1`. -/
 theorem ne_augmentation_iff_apply_inr_eq_one {e : A} (he : ∀ a : A, a * e = a)
     {φ : characterSpace 𝕜 (Unitization 𝕜 A)} :
     φ ≠ augmentation 𝕜 A ↔ φ (e : Unitization 𝕜 A) = 1 := by
@@ -139,8 +155,9 @@ theorem ne_augmentation_iff_apply_inr_eq_one {e : A} (he : ∀ a : A, a * e = a)
   · simp [h0]
   · simp [h1]
 
-/-- When `A` admits a right multiplicative identity `e`, the singleton `{augmentation 𝕜 A}` is open
-in `characterSpace 𝕜 (Unitization 𝕜 A)`. -/
+/-- When {lean}`A` admits a right multiplicative identity {lean}`e`, the singleton
+$`\{\operatorname{augmentation}(\mathbb{k}, A)\}` is open in
+{lean}`characterSpace 𝕜 (Unitization 𝕜 A)`. -/
 theorem isOpen_singleton_augmentation_of_forall_mul_eq {e : A} (he : ∀ a : A, a * e = a) :
     IsOpen ({augmentation 𝕜 A} : Set (characterSpace 𝕜 (Unitization 𝕜 A))) := by
   have heq :
@@ -153,16 +170,16 @@ theorem isOpen_singleton_augmentation_of_forall_mul_eq {e : A} (he : ∀ a : A, 
   exact isClosed_singleton.isOpen_compl.preimage
     ((WeakDual.continuous_eval continuous_id (e : Unitization 𝕜 A)).comp continuous_subtypeVal)
 
-/-- When `A` is a subsingleton, the augmentation character is the unique character of
-`Unitization 𝕜 A`. -/
+/-- When {lean}`A` is a subsingleton, the augmentation character is the unique character of
+{lean}`Unitization 𝕜 A`. -/
 noncomputable instance instUniqueCharacterSpace [Subsingleton A] :
     Unique (characterSpace 𝕜 (Unitization 𝕜 A)) where
   default := augmentation 𝕜 A
   uniq φ := eq_augmentation_iff.2 fun a ↦ by
     rw [Subsingleton.elim a 0, inr_zero, map_zero]
 
-/-- When `A` is a subsingleton, there are no characters of `Unitization 𝕜 A` other than the
-augmentation character. -/
+/-- When {lean}`A` is a subsingleton, there are no characters of {lean}`Unitization 𝕜 A` other than
+the augmentation character. -/
 instance instIsEmptyComplAugmentation [Subsingleton A] :
     IsEmpty {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ augmentation 𝕜 A} :=
   ⟨fun φ ↦ φ.property (Subsingleton.elim φ.val _)⟩
@@ -173,8 +190,8 @@ section UnitalAlgebra
 
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- When `A` is unital, `{augmentation 𝕜 A}` is clopen in
-`characterSpace 𝕜 (Unitization 𝕜 A)`. -/
+/-- When {lean}`A` is unital, $`\{\operatorname{augmentation}(\mathbb{k}, A)\}` is clopen in
+{lean}`characterSpace 𝕜 (Unitization 𝕜 A)`. -/
 theorem isClopen_singleton_augmentation :
     IsClopen ({augmentation 𝕜 A} : Set (characterSpace 𝕜 (Unitization 𝕜 A))) :=
   ⟨isClosed_singleton, isOpen_singleton_augmentation_of_forall_mul_eq mul_one⟩
@@ -190,8 +207,9 @@ section Extension
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- Unital extension of a character `χ : characterSpace 𝕜 A` to a character of `Unitization 𝕜 A`
-distinct from `Unitization.augmentation 𝕜 A`, sending `u` to `u.fst + χ u.snd`. -/
+/-- Unital extension of a character {lean}`χ : characterSpace 𝕜 A` to a character of
+{lean}`Unitization 𝕜 A` distinct from {lean}`Unitization.augmentation 𝕜 A`, sending $`u` to
+$`\operatorname{fst}(u) + \chi(\operatorname{snd}(u))`. -/
 noncomputable def unitizationExtend (χ : characterSpace 𝕜 A) :
     {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A} :=
   let L : Unitization 𝕜 A →ₐ[𝕜] 𝕜 := Unitization.lift (toNonUnitalAlgHom χ)
@@ -209,23 +227,26 @@ noncomputable def unitizationExtend (χ : characterSpace 𝕜 A) :
       rw [← CharacterSpace.coe_coe]
       simpa [L] using ha⟩
 
-/-- `unitizationExtend χ` evaluates on `u : Unitization 𝕜 A` as `u.fst + χ u.snd`. -/
+/-- {lean}`unitizationExtend χ` evaluates on {lean}`u : Unitization 𝕜 A` as {lean}`u.fst + χ u.snd`.
+-/
 @[simp]
 theorem unitizationExtend_apply (χ : characterSpace 𝕜 A) (u : Unitization 𝕜 A) :
     (unitizationExtend χ).val u = u.fst + χ u.snd := (rfl)
 
-/-- On elements of `A` embedded in `Unitization 𝕜 A`, `unitizationExtend χ` agrees with `χ`. -/
+/-- On elements of {lean}`A` embedded in {lean}`Unitization 𝕜 A`, {lean}`unitizationExtend χ` agrees
+with {lean}`χ`. -/
 theorem unitizationExtend_apply_inr (χ : characterSpace 𝕜 A) (a : A) :
     (unitizationExtend χ).val (a : Unitization 𝕜 A) = χ a := by
   simp
 
-/-- Viewed as an `AlgHom`, `(unitizationExtend χ).1` is `Unitization.lift (toNonUnitalAlgHom χ)`. -/
+/-- Viewed as an {name}`AlgHom`, {lean}`(unitizationExtend χ).1` is
+{lean}`Unitization.lift (toNonUnitalAlgHom χ)`. -/
 @[simp]
 theorem toAlgHom_unitizationExtend (χ : characterSpace 𝕜 A) :
     toAlgHom (unitizationExtend χ).val = Unitization.lift (toNonUnitalAlgHom χ) := (rfl)
 
-/-- Restriction of a non-augmentation character of `Unitization 𝕜 A` along
-`Unitization.inr : A → Unitization 𝕜 A` to an element of `characterSpace 𝕜 A`. -/
+/-- Restriction of a non-augmentation character of {lean}`Unitization 𝕜 A` along
+{lean}`Unitization.inr : A → Unitization 𝕜 A` to an element of {lean}`characterSpace 𝕜 A`. -/
 noncomputable def unitizationRestrict
     (φ : {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}) :
     characterSpace 𝕜 A :=
@@ -241,27 +262,27 @@ noncomputable def unitizationRestrict
           simpa using DFunLike.congr_fun (StrongDual.toWeakDual.map_eq_zero_iff.mp h0) a
       · simp [Unitization.inr_mul]⟩
 
-/-- `unitizationRestrict φ` restricts `φ.1` along `Unitization.inr`. -/
+/-- {lean}`unitizationRestrict φ` restricts {lean}`φ.1` along {name}`Unitization.inr`. -/
 @[simp]
 theorem unitizationRestrict_apply
     (φ : {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}) (a : A) :
     unitizationRestrict φ a = φ.val (a : Unitization 𝕜 A) := (rfl)
 
-/-- Viewed as a `NonUnitalAlgHom`, `unitizationRestrict φ` is
-`Unitization.lift.symm (toAlgHom φ.1)`. -/
+/-- Viewed as a {name}`NonUnitalAlgHom`, {lean}`unitizationRestrict φ` is
+{lean}`Unitization.lift.symm (toAlgHom φ.1)`. -/
 @[simp]
 theorem toNonUnitalAlgHom_unitizationRestrict
     (φ : {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}) :
     toNonUnitalAlgHom (unitizationRestrict φ) = Unitization.lift.symm (toAlgHom φ.val) := (rfl)
 
-/-- Restricting `unitizationExtend χ` recovers `χ`. -/
+/-- Restricting {lean}`unitizationExtend χ` recovers {lean}`χ`. -/
 @[simp]
 theorem unitizationRestrict_unitizationExtend (χ : characterSpace 𝕜 A) :
     unitizationRestrict (unitizationExtend χ) = χ := by
   ext a
   simp
 
-/-- Extending `unitizationRestrict φ` recovers `φ`. -/
+/-- Extending {lean}`unitizationRestrict φ` recovers {lean}`φ`. -/
 @[simp]
 theorem unitizationExtend_unitizationRestrict
     (φ : {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}) :
@@ -269,9 +290,10 @@ theorem unitizationExtend_unitizationRestrict
   Subtype.ext <| Unitization.algHom_ext'' (unitizationExtend_apply_inr _)
 
 variable (𝕜 A) in
-/-- Weak-star homeomorphism between `characterSpace 𝕜 A` and the punctured character space
-`{φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}` given by unital
-extension `χ ↦ (u ↦ u.fst + χ u.snd)` and restriction along `Unitization.inr`. -/
+/-- Weak-star homeomorphism between {lean}`characterSpace 𝕜 A` and the punctured character space
+{lean}`{φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}` given by unital
+extension {lean}`fun (χ : characterSpace 𝕜 A) (u : Unitization 𝕜 A) => u.fst + χ u.snd` and
+restriction along {name}`Unitization.inr`. -/
 noncomputable def unitizationComplAugmentationHomeomorph :
     characterSpace 𝕜 A ≃ₜ
       {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A} where
@@ -292,19 +314,21 @@ noncomputable def unitizationComplAugmentationHomeomorph :
     exact (WeakDual.continuous_eval continuous_id (a : Unitization 𝕜 A)).comp
       (continuous_subtypeVal.comp continuous_subtypeVal)
 
-/-- `unitizationComplAugmentationHomeomorph 𝕜 A` applies `unitizationExtend`. -/
+/-- {lean}`unitizationComplAugmentationHomeomorph 𝕜 A` applies {name}`unitizationExtend`. -/
 @[simp]
 theorem unitizationComplAugmentationHomeomorph_apply (χ : characterSpace 𝕜 A) :
     unitizationComplAugmentationHomeomorph 𝕜 A χ = unitizationExtend χ := (rfl)
 
-/-- `(unitizationComplAugmentationHomeomorph 𝕜 A).symm` applies `unitizationRestrict`. -/
+/-- {lean}`(unitizationComplAugmentationHomeomorph 𝕜 A).symm` applies {name}`unitizationRestrict`.
+-/
 @[simp]
 theorem unitizationComplAugmentationHomeomorph_symm_apply
     (φ : {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}) :
     (unitizationComplAugmentationHomeomorph 𝕜 A).symm φ = unitizationRestrict φ := (rfl)
 
-/-- For any nonunital Banach algebra `A` over a proper nontrivially normed field `𝕜`, the character
-space of `Unitization 𝕜 A` is compact (with no regular-norm assumption on `A`). -/
+/-- For any nonunital Banach algebra {lean}`A` over a proper nontrivially normed field {lean}`𝕜`,
+the character space of {lean}`Unitization 𝕜 A` is compact (with no regular-norm assumption on
+{lean}`A`). -/
 instance instCompactSpaceCharacterSpaceUnitization [ProperSpace 𝕜] [CompleteSpace A] :
     CompactSpace (characterSpace 𝕜 (Unitization 𝕜 A)) := by
   rw [← isCompact_iff_compactSpace]
@@ -343,8 +367,8 @@ instance instCompactSpaceCharacterSpaceUnitization [ProperSpace 𝕜] [CompleteS
   rw [← himg]
   exact isCompact_union_zero.image hg
 
-/-- When a nonunital Banach algebra `A` over a proper nontrivially normed field `𝕜` has a right
-multiplicative identity, `characterSpace 𝕜 A` is compact. -/
+/-- When a nonunital Banach algebra {lean}`A` over a proper nontrivially normed field {lean}`𝕜` has
+a right multiplicative identity, {lean}`characterSpace 𝕜 A` is compact. -/
 theorem compactSpace_of_forall_mul_eq [ProperSpace 𝕜] [CompleteSpace A] {e : A}
     (he : ∀ a : A, a * e = a) : CompactSpace (characterSpace 𝕜 A) := by
   have : CompactSpace
@@ -354,43 +378,47 @@ theorem compactSpace_of_forall_mul_eq [ProperSpace 𝕜] [CompleteSpace A] {e : 
   exact (unitizationComplAugmentationHomeomorph 𝕜 A).symm.compactSpace
 
 variable (𝕜 A) in
-/-- When `𝕜` is proper and `A` is complete, `OnePoint (characterSpace 𝕜 A)` is canonically
-homeomorphic to `characterSpace 𝕜 (Unitization 𝕜 A)`, sending `∞` to `Unitization.augmentation 𝕜 A`
-and `(χ : characterSpace 𝕜 A)` to `u ↦ u.fst + χ u.snd`. -/
+/-- When {lean}`𝕜` is proper and {lean}`A` is complete, {lean}`OnePoint (characterSpace 𝕜 A)` is
+canonically homeomorphic to {lean}`characterSpace 𝕜 (Unitization 𝕜 A)`, sending $`\infty` to
+{lean}`Unitization.augmentation 𝕜 A` and $`(\chi : \operatorname{characterSpace}(\mathbb{k}, A))` to
+$`u \mapsto \operatorname{fst}(u) + \chi(\operatorname{snd}(u))`. -/
 noncomputable def onePointHomeomorphUnitization [ProperSpace 𝕜] [CompleteSpace A] :
     OnePoint (characterSpace 𝕜 A) ≃ₜ characterSpace 𝕜 (Unitization 𝕜 A) :=
   (unitizationComplAugmentationHomeomorph 𝕜 A).onePointCongr.trans
     (TauCeti.onePointComplSingletonHomeomorph (Unitization.augmentation 𝕜 A))
 
-/-- `onePointHomeomorphUnitization 𝕜 A` sends `∞` to `Unitization.augmentation 𝕜 A`. -/
+/-- {lean}`onePointHomeomorphUnitization 𝕜 A` sends $`\infty` to
+{lean}`Unitization.augmentation 𝕜 A`. -/
 @[simp]
 theorem onePointHomeomorphUnitization_apply_infty [ProperSpace 𝕜] [CompleteSpace A] :
     onePointHomeomorphUnitization 𝕜 A ∞ = Unitization.augmentation 𝕜 A := by
   simp [onePointHomeomorphUnitization]
 
-/-- `onePointHomeomorphUnitization 𝕜 A` sends a finite point `χ` to `(unitizationExtend χ).1`. -/
+/-- {lean}`onePointHomeomorphUnitization 𝕜 A` sends a finite point {lean}`χ` to
+{lean}`(unitizationExtend χ).1`. -/
 @[simp]
 theorem onePointHomeomorphUnitization_apply_coe [ProperSpace 𝕜] [CompleteSpace A]
     (χ : characterSpace 𝕜 A) :
     onePointHomeomorphUnitization 𝕜 A χ = (unitizationExtend χ).val := by
   simp [onePointHomeomorphUnitization]
 
-/-- `(onePointHomeomorphUnitization 𝕜 A).symm` sends `Unitization.augmentation 𝕜 A` to `∞`. -/
+/-- {lean}`(onePointHomeomorphUnitization 𝕜 A).symm` sends {lean}`Unitization.augmentation 𝕜 A` to
+$`\infty`. -/
 @[simp]
 theorem onePointHomeomorphUnitization_symm_apply_augmentation [ProperSpace 𝕜] [CompleteSpace A] :
     (onePointHomeomorphUnitization 𝕜 A).symm (Unitization.augmentation 𝕜 A) = ∞ := by
   simp [onePointHomeomorphUnitization]
 
-/-- Away from `Unitization.augmentation 𝕜 A`, `(onePointHomeomorphUnitization 𝕜 A).symm` restricts
-along `Unitization.inr`. -/
+/-- Away from {lean}`Unitization.augmentation 𝕜 A`, {lean}`(onePointHomeomorphUnitization 𝕜 A).symm`
+restricts along {name}`Unitization.inr`. -/
 theorem onePointHomeomorphUnitization_symm_apply_of_ne [ProperSpace 𝕜] [CompleteSpace A]
     {φ : characterSpace 𝕜 (Unitization 𝕜 A)} (hφ : φ ≠ Unitization.augmentation 𝕜 A) :
     (onePointHomeomorphUnitization 𝕜 A).symm φ = (unitizationRestrict ⟨φ, hφ⟩ : OnePoint _) := by
   rw [Homeomorph.symm_apply_eq, onePointHomeomorphUnitization_apply_coe,
     unitizationExtend_unitizationRestrict]
 
-/-- On a punctured character `φ`, `(onePointHomeomorphUnitization 𝕜 A).symm φ.1` equals
-`unitizationRestrict φ`. -/
+/-- On a punctured character {lean}`φ`, {lean}`(onePointHomeomorphUnitization 𝕜 A).symm φ.1` equals
+{lean}`unitizationRestrict φ`. -/
 @[simp]
 theorem onePointHomeomorphUnitization_symm_apply_coe [ProperSpace 𝕜] [CompleteSpace A]
     (φ : {φ : characterSpace 𝕜 (Unitization 𝕜 A) // φ ≠ Unitization.augmentation 𝕜 A}) :

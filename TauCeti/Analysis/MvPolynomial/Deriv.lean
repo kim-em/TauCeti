@@ -8,30 +8,34 @@ module
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of polynomial functions along a coordinate line
 
-For a polynomial `F` in variables indexed by `ι` over a nontrivially normed field and a point
-`x`, the function `w ↦ F(x₁, …, w, …)` obtained by varying the coordinate `xᵢ` has derivative
-`w ↦ (∂F/∂Xᵢ)(x₁, …, w, …)`. Iterating, the derivatives along this line of the exponential
-polynomial `w ↦ F(…, w, …) exp(a w + b)` are given by the Leibniz rule
+For a polynomial $`F` in variables indexed by $`\iota` over a nontrivially normed field and a point
+$`x`, the function $`w \mapsto F(x_1, \ldots, w, \ldots)` obtained by varying the coordinate $`x_i`
+has derivative $`w \mapsto (\partial F/\partial X_i)(x_1, \ldots, w, \ldots)`. Iterating, the
+derivatives along this line of the exponential polynomial
+$`w \mapsto F(\ldots, w, \ldots) \exp(a w + b)` are given by the Leibniz rule
 
-`(d/dw)^σ [F(…, w, …) exp(a w + b)] = (∑_{k ≤ σ} (σ choose k) a^(σ - k) (∂ᵏF/∂Xᵢᵏ)(…, w, …))
-  exp(a w + b)`.
+$`\left(\frac{d}{dw}\right)^{\sigma} \left[F(\ldots, w, \ldots) \exp(a w + b)\right] = \left(\sum_{k \le \sigma} \binom{\sigma}{k} a^{\sigma - k} \frac{\partial^k F}{\partial X_i^k}(\ldots, w, \ldots)\right) \exp(a w + b)`.
 
-This is the form in which derivatives of the auxiliary functions `z^τ exp(t ⟨λ, z⟩)` of
-transcendence theory are evaluated in interpolation determinants.
+This is the form in which derivatives of the auxiliary functions
+$`z^{\tau} \exp(t \langle \lambda, z \rangle)` of transcendence theory are evaluated in
+interpolation determinants.
 
 ## Main results
 
-* `MvPolynomial.hasDerivAt_eval_update`: the derivative along the `i`-th coordinate line is the
-  evaluated partial derivative `pderiv i`.
-* `MvPolynomial.iteratedDeriv_eval_update_mul_cexp`: the Leibniz formula above.
+* {forward}`MvPolynomial.hasDerivAt_eval_update`: the derivative along the $`i`-th coordinate line
+  is the evaluated partial derivative $`\operatorname{pderiv}(i)`.
+* {forward}`MvPolynomial.iteratedDeriv_eval_update_mul_cexp`: the Leibniz formula above.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Springer (2000),
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Springer (2000),
   §9.2.1.
 -/
 
@@ -45,8 +49,8 @@ section Field
 
 variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [DecidableEq ι]
 
-/-- The derivative of a polynomial function along the `i`-th coordinate line through `x` is the
-partial derivative `pderiv i`, evaluated on the same line. -/
+/-- The derivative of a polynomial function along the {lean}`i`-th coordinate line through {lean}`x`
+is the partial derivative $`\operatorname{pderiv}(i)`, evaluated on the same line. -/
 theorem hasDerivAt_eval_update (F : MvPolynomial ι 𝕜) (x : ι → 𝕜) (i : ι) (w : 𝕜) :
     HasDerivAt (fun w ↦ eval (update x i w) F) (eval (update x i w) (pderiv i F)) w := by
   induction F using MvPolynomial.induction_on with
@@ -62,9 +66,10 @@ theorem hasDerivAt_eval_update (F : MvPolynomial ι 𝕜) (x : ι → 𝕜) (i :
 
 end Field
 
-/-- The Leibniz formula for the iterated derivatives along the `i`-th coordinate line of the
-exponential polynomial `w ↦ F(…, w, …) exp(a w + b)`:
-`(d/dw)^σ = ∑_{k ≤ σ} (σ choose k) a^(σ - k) (∂ᵏF/∂Xᵢᵏ)(…, w, …) exp(a w + b)`. -/
+/-- The Leibniz formula for the iterated derivatives along the {lean}`i`-th coordinate line of the
+exponential polynomial $`w \mapsto F(\ldots, w, \ldots) \exp(a w + b)`:
+$`\left(\frac{d}{dw}\right)^{\sigma} = \sum_{k \le \sigma} \binom{\sigma}{k} a^{\sigma - k} \frac{\partial^k F}{\partial X_i^k}(\ldots, w, \ldots) \exp(a w + b)`.
+-/
 theorem iteratedDeriv_eval_update_mul_cexp {ι : Type*} [DecidableEq ι] (F : MvPolynomial ι ℂ)
     (x : ι → ℂ) (i : ι) (a b : ℂ) (σ : ℕ) :
     iteratedDeriv σ (fun w ↦ eval (update x i w) F * Complex.exp (a * w + b)) = fun w ↦

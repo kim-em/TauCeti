@@ -9,20 +9,23 @@ public import TauCeti.Algebra.Category.FrobeniusModuleCat.Matrix.InvariantLattic
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.DiscreteValuationRing
 public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Rescale
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular singular q-difference modules
 
-A meromorphic q-difference module is regular singular at zero if it has a full holomorphic
-lattice stable under its Frobenius and its inverse. In coordinates, this is equivalent to
-the existence of a meromorphic gauge whose transformed system matrix is holomorphically
-invertible at zero. This supplies the holomorphic representatives used in constant
-reduction. The invariant-lattice criterion also gives closure under direct sums, tensor
-products, duals, difference submodules and quotients. The constant systems
-`TauCeti.MatrixDifferenceSystem.ofConstant q C` with `C ∈ GLₙ(ℂ)` are regular singular.
+A meromorphic q-difference module is regular singular at zero if it has a full holomorphic lattice
+stable under its Frobenius and its inverse. In coordinates, this is equivalent to the existence of a
+meromorphic gauge whose transformed system matrix is holomorphically invertible at zero. This
+supplies the holomorphic representatives used in constant reduction. The invariant-lattice criterion
+also gives closure under direct sums, tensor products, duals, difference submodules and quotients.
+The constant systems {forward_lean}`TauCeti.MatrixDifferenceSystem.ofConstant q C` with
+$`C \in \operatorname{GL}_n(\mathbb{C})` are regular singular.
 
 For the holomorphically invertible representatives, see Jacques Sauloy,
-*Systèmes aux q-différences singuliers réguliers*, §1.1.
+_Systèmes aux q-différences singuliers réguliers_, §1.1.
 -/
 
 public noncomputable section
@@ -110,7 +113,8 @@ theorem isRegularSingular_toFrobeniusModule_iff
           (toMeromorphicGerms_injective 0)))
 
 -- Expose the size so that the matrix projection and gauge comparisons use `Fin n` directly.
-/-- The constant `q`-difference system with coefficient matrix `C ∈ GLₙ(ℂ)` over `ℂ({z})`. -/
+/-- The constant {lean}`q`-difference system with coefficient matrix
+$`C \in \operatorname{GL}_n(\mathbb{C})` over $`\mathbb{C}(\{z\})`. -/
 @[expose] def ofConstant (q : ℂˣ) {n : ℕ} (C : GL (Fin n) ℂ) :
     MatrixDifferenceSystem (meromorphicGerms.rescale q).toRingEquiv.toRingHom :=
   ⟨n, GeneralLinearGroup.map (algebraMap ℂ (meromorphicGerms ℂ 0)) C⟩
@@ -122,7 +126,7 @@ theorem isRegularSingular_toFrobeniusModule_iff
     (ofConstant q C).matrix = GeneralLinearGroup.map (algebraMap ℂ (meromorphicGerms ℂ 0)) C :=
   (rfl)
 
-/-- Every constant `q`-difference system is regular singular at zero. -/
+/-- Every constant {lean}`q`-difference system is regular singular at zero. -/
 theorem isRegularSingular_ofConstant (q : ℂˣ) {n : ℕ} (C : GL (Fin n) ℂ) :
     (ofConstant q C).toFrobeniusModule.IsRegularSingular := by
   refine FrobeniusModuleCat.hasInvariantLattice_of_systemMatrix_eq_map
@@ -139,8 +143,8 @@ end MatrixDifferenceSystem
 
 namespace FrobeniusModuleCat
 
-/-- A `q`-difference module over `ℂ({z})` isomorphic to the realization of a constant system is
-regular singular. -/
+/-- A {lean}`q`-difference module over $`\mathbb{C}(\{z\})` isomorphic to the realization of a
+constant system is regular singular. -/
 theorem isRegularSingular_of_iso_ofConstant {q : ℂˣ}
     {M : FrobeniusModuleCat (meromorphicGerms.rescale q).toRingEquiv.toRingHom} {n : ℕ}
     {C : GL (Fin n) ℂ} (e : M ≅ (MatrixDifferenceSystem.ofConstant q C).toFrobeniusModule) :

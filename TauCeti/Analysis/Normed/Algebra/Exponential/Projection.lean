@@ -8,12 +8,14 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
+set_option doc.verso true
+
 /-!
 # Local injectivity of a projected exponential
 
-If `P` is a left inverse of `B`, zero is the only solution near zero
-of `P (exp (B z) - 1) = 0`. The transversality proof in
-`TauCeti.Geometry.Lie.Subgroup.Transverse` uses this analytic result.
+If $`P` is a left inverse of $`B`, zero is the only solution near zero
+of $`P(\exp(B(z)) - 1) = 0`. The transversality proof in
+{module -checked}`TauCeti.Geometry.Lie.Subgroup.Transverse` uses this analytic result.
 -/
 
 public section

@@ -8,56 +8,73 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.RingTheory.MvPolynomial.Harmonic.Bidegree
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complex linear forms as polynomials in `z` and `conj z`
+# Complex linear forms as polynomials in $`z` and $`\operatorname{conj}(z)`
 
-For a vector `η ∈ ℂ^ι`, polynomials in the variables `zⱼ = X (Sum.inl j)` and
-`ζⱼ = X (Sum.inr j)`, where `ζⱼ` stands for `conj zⱼ`:
+For a vector $`\eta \in \mathbb{C}^{\iota}`, polynomials in the variables
+$`z_j = X(\operatorname{Sum.inl}(j))` and $`\zeta_j = X(\operatorname{Sum.inr}(j))`, where
+$`\zeta_j` stands for $`\operatorname{conj}(z_j)`:
 
-* `TauCeti.complexLinearForm η`: `w = ⟪η, z⟫ = ∑ⱼ conj ηⱼ zⱼ`, of bidegree `(1, 0)`;
-* `TauCeti.conjLinearForm η`: `v = ∑ⱼ ηⱼ ζⱼ`, standing for `conj w`, of bidegree `(0, 1)`;
-* `TauCeti.transverseNormSq η`: `s = |z|² - w v`, of bidegree `(1, 1)`. At `z = ξ` its value is
-  `‖ξ‖² - ‖⟪η, ξ⟫‖²`, which for a unit vector `η` is the squared norm of the component of `ξ`
-  orthogonal to `η`.
+* $`\operatorname{complexLinearForm}(\eta)`:
+  $`w = \langle \eta, z \rangle = \sum_j \operatorname{conj}(\eta_j) z_j`, of bidegree $`(1, 0)`;
+* $`\operatorname{conjLinearForm}(\eta)`: $`v = \sum_j \eta_j \zeta_j`, standing for
+  $`\operatorname{conj}(w)`, of bidegree $`(0, 1)`;
+* $`\operatorname{transverseNormSq}(\eta)`: $`s = |z|^2 - w v`, of bidegree $`(1, 1)`. At $`z = \xi`
+  its value is $`\|\xi\|^2 - \|\langle \eta, \xi \rangle\|^2`, which for a unit vector $`\eta` is
+  the squared norm of the component of $`\xi` orthogonal to $`\eta`.
 
-`TauCeti.evalC ξ` evaluates at `(ξ, conj ξ)` over any `RCLike` field.
+$`\operatorname{evalC}(\xi)` evaluates at $`(\xi, \operatorname{conj}(\xi))` over any {name}`RCLike`
+field.
 
-These are the complex counterparts of `TauCeti.linearForm`. Each comes with its partial
-derivatives, its value at `(ξ, conj ξ)` and its bidegree.
+These are the complex counterparts of
+{name (scope := "TauCeti.Analysis.MvPolynomial.LinearForm")}`TauCeti.linearForm`. Each comes with
+its partial derivatives, its value at $`(\xi, \operatorname{conj}(\xi))` and its bidegree.
 
-The proof of harmonicity of `TauCeti.diskHarmonic` uses the product rule to compute the
-complex Laplacian of each term `s^a w^b v^c`. We give the identities it needs for
-`L = MvPolynomial.complexLaplacian` and `Γ = MvPolynomial.complexGradientPairing`.
+The proof of harmonicity of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Zonal.Disk.Harmonic")}`TauCeti.diskHarmonic` uses
+the product rule to compute the complex Laplacian of each term $`s^a w^b v^c`. We give the
+identities it needs for $`L` = {name}`MvPolynomial.complexLaplacian` and $`\Gamma` =
+{name}`MvPolynomial.complexGradientPairing`.
 
 ## Main results
 
-* `TauCeti.evalC_complexLinearForm`, `TauCeti.evalC_conjLinearForm`,
-  `TauCeti.evalC_transverseNormSq`: the values at `zⱼ ↦ ξⱼ`, `ζⱼ ↦ conj ξⱼ`.
-* `TauCeti.isWeightedHomogeneous_complexLinearForm`,
-  `TauCeti.isWeightedHomogeneous_conjLinearForm`, `TauCeti.isWeightedHomogeneous_transverseNormSq`:
-  the bidegrees `(1, 0)`, `(0, 1)` and `(1, 1)`.
-* `TauCeti.complexLaplacian_complexLinearForm`, `TauCeti.complexLaplacian_conjLinearForm`
-  and their `_pow` variants show that `L` vanishes on `w`, `v` and their powers for any `η`.
+* {forward}`TauCeti.evalC_complexLinearForm`, {forward}`TauCeti.evalC_conjLinearForm`,
+  {forward}`TauCeti.evalC_transverseNormSq`: the values at $`z_j \mapsto \xi_j`,
+  $`\zeta_j \mapsto \operatorname{conj}(\xi_j)`.
+* {forward}`TauCeti.isWeightedHomogeneous_complexLinearForm`,
+  {forward}`TauCeti.isWeightedHomogeneous_conjLinearForm`,
+  {forward}`TauCeti.isWeightedHomogeneous_transverseNormSq`: the bidegrees $`(1, 0)`, $`(0, 1)` and
+  $`(1, 1)`.
+* {forward}`TauCeti.complexLaplacian_complexLinearForm`,
+  {forward}`TauCeti.complexLaplacian_conjLinearForm` and their power variants
+  {forward}`TauCeti.complexLaplacian_complexLinearForm_pow` and
+  {forward}`TauCeti.complexLaplacian_conjLinearForm_pow` show that $`L` vanishes on $`w`, $`v` and
+  their powers for any $`\eta`.
 
-For a unit axis `η` in dimension `n = Fintype.card ι`, we also prove
+For a unit axis $`\eta` in dimension $`n` = {name}`Fintype.card` of $`\iota`, we also prove
 
-* `TauCeti.complexLaplacian_transverseNormSq` and
-  `TauCeti.complexLaplacian_transverseNormSq_pow_succ` give `L(s) = n - 1` and
-  `L(s^(k+1)) = (k+1)(k+n-1)s^k`.
-* `TauCeti.complexGradientPairing_transverseNormSq_self` gives `Γ(s, s) = 2s`.
-* `TauCeti.complexGradientPairing_transverseNormSq_complexLinearForm` and
-  `TauCeti.complexGradientPairing_transverseNormSq_conjLinearForm` give
-  `Γ(s, w) = Γ(s, v) = 0`.
-* `TauCeti.complexGradientPairing_complexLinearForm_pow_conjLinearForm_pow` gives
-  `Γ(w^b, v^c) = b c w^(b-1) v^(c-1)`.
-* `TauCeti.complexLaplacian_transverseNormSq_pow_mul_complexLinearForm_pow_mul_conjLinearForm_pow`
-  computes `L(s^a w^b v^c)`.
+* {forward}`TauCeti.complexLaplacian_transverseNormSq` and
+  {forward}`TauCeti.complexLaplacian_transverseNormSq_pow_succ` give $`L(s) = n - 1` and
+  $`L(s^{k+1}) = (k+1)(k+n-1)s^k`.
+* {forward}`TauCeti.complexGradientPairing_transverseNormSq_self` gives $`\Gamma(s, s) = 2s`.
+* {forward}`TauCeti.complexGradientPairing_transverseNormSq_complexLinearForm` and
+  {forward}`TauCeti.complexGradientPairing_transverseNormSq_conjLinearForm` give
+  $`\Gamma(s, w) = \Gamma(s, v) = 0`.
+* {forward}`TauCeti.complexGradientPairing_complexLinearForm_pow_conjLinearForm_pow` gives
+  $`\Gamma(w^b, v^c) = b c w^{b-1} v^{c-1}`.
+* {forward}`TauCeti.complexLaplacian_transverseNormSq_pow_mul_complexLinearForm_pow_mul_conjLinearForm_pow`
+  computes $`L(s^a w^b v^c)`.
 
-These use `EuclideanSpace.sum_conj_mul_self`: `∑ⱼ conj xⱼ xⱼ = ‖x‖²` for a Euclidean vector `x`.
+These use {name}`EuclideanSpace.sum_conj_mul_self`: $`\sum_j \operatorname{conj}(x_j) x_j = \|x\|^2`
+for a Euclidean vector $`x`.
 
-Adapted from lean-SFVK (B. Braams, `lean-SFVK`, <https://github.com/bjbraams/lean-SFVK>), file
-`SFVK/Spheres/Basic/Disk.lean`.
+Adapted from lean-SFVK (B. Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK),
+{url}`https://github.com/bjbraams/lean-SFVK`), file
+[SFVK/Spheres/Basic/Disk.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/Spheres/Basic/Disk.lean).
 -/
 
 public section
@@ -71,7 +88,7 @@ namespace TauCeti
 
 variable {ι : Type*} {𝕜 : Type*} [RCLike 𝕜]
 
-/-- Evaluate a polynomial in two families of variables at `(ξ, conj ξ)`. -/
+/-- Evaluate a polynomial in two families of variables at $`(\xi, \operatorname{conj}(\xi))`. -/
 def evalC (ξ : EuclideanSpace 𝕜 ι) : MvPolynomial (ι ⊕ ι) 𝕜 →+* 𝕜 :=
   eval (Sum.elim (fun j ↦ ξ j) fun j ↦ conj (ξ j))
 
@@ -91,7 +108,8 @@ theorem evalC_X_inl (ξ : EuclideanSpace 𝕜 ι) (j : ι) : evalC ξ (X (.inl j
 theorem evalC_X_inr (ξ : EuclideanSpace 𝕜 ι) (j : ι) : evalC ξ (X (.inr j)) = conj (ξ j) := by
   simp [evalC_def]
 
-/-- Evaluation at `(ξ, conj ξ)` turns scalar multiplication into multiplication. -/
+/-- Evaluation at $`(\xi, \operatorname{conj}(\xi))` turns scalar multiplication into
+multiplication. -/
 @[simp]
 theorem evalC_smul (ξ : EuclideanSpace 𝕜 ι) (a : 𝕜) (f : MvPolynomial (ι ⊕ ι) 𝕜) :
     evalC ξ (a • f) = a * evalC ξ f := by
@@ -99,71 +117,75 @@ theorem evalC_smul (ξ : EuclideanSpace 𝕜 ι) (a : 𝕜) (f : MvPolynomial (�
 
 variable [Fintype ι]
 
-/-- At `(ξ, conj ξ)`, the squared norm polynomial takes the value `‖ξ‖²`. -/
+/-- At $`(\xi, \operatorname{conj}(\xi))`, the squared norm polynomial takes the value $`\|\xi\|^2`.
+-/
 @[simp]
 theorem evalC_complexNormSq (ξ : EuclideanSpace 𝕜 ι) :
     evalC ξ (complexNormSq ι 𝕜) = (‖ξ‖ : 𝕜) ^ 2 := by
   rw [evalC_def, eval_complexNormSq, ← EuclideanSpace.sum_conj_mul_self]
   exact Finset.sum_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- The linear form `w = ⟪η, z⟫ = ∑ⱼ conj ηⱼ zⱼ` in the variables `zⱼ = X (Sum.inl j)`. -/
+/-- The linear form $`w = \langle \eta, z \rangle = \sum_j \operatorname{conj}(\eta_j) z_j` in the
+variables $`z_j = X(\operatorname{Sum.inl}(j))`. -/
 def complexLinearForm (η : EuclideanSpace ℂ ι) : MvPolynomial (ι ⊕ ι) ℂ :=
   ∑ j, C (conj (η j)) * X (Sum.inl j)
 
-/-- The linear form `v = ∑ⱼ ηⱼ ζⱼ` in the variables `ζⱼ = X (Sum.inr j)`, which stand for
-`conj zⱼ`; it stands for `conj ⟪η, z⟫`. -/
+/-- The linear form $`v = \sum_j \eta_j \zeta_j` in the variables
+$`\zeta_j = X(\operatorname{Sum.inr}(j))`, which stand for $`\operatorname{conj}(z_j)`; it stands
+for $`\operatorname{conj}(\langle \eta, z \rangle)`. -/
 def conjLinearForm (η : EuclideanSpace ℂ ι) : MvPolynomial (ι ⊕ ι) ℂ :=
   ∑ j, C (η j) * X (Sum.inr j)
 
-/-- The polynomial `s = |z|² - w v`, with `w = complexLinearForm η` and `v = conjLinearForm η`.
-At `(ξ, conj ξ)` its value is `‖ξ‖² - ‖⟪η, ξ⟫‖²` (`TauCeti.evalC_transverseNormSq`). -/
+/-- The polynomial $`s = |z|^2 - w v`, with $`w = \operatorname{complexLinearForm}(\eta)` and
+$`v = \operatorname{conjLinearForm}(\eta)`. At $`(\xi, \operatorname{conj}(\xi))` its value is
+$`\|\xi\|^2 - \|\langle \eta, \xi \rangle\|^2` ({forward}`TauCeti.evalC_transverseNormSq`). -/
 def transverseNormSq (η : EuclideanSpace ℂ ι) : MvPolynomial (ι ⊕ ι) ℂ :=
   complexNormSq ι ℂ - complexLinearForm η * conjLinearForm η
 
-/-- The linear form `w` is `∑ⱼ conj ηⱼ zⱼ`. -/
+/-- The linear form $`w` is $`\sum_j \operatorname{conj}(\eta_j) z_j`. -/
 theorem complexLinearForm_def (η : EuclideanSpace ℂ ι) :
     complexLinearForm η = ∑ j, C (conj (η j)) * X (Sum.inl j) := by
   rw [complexLinearForm]
 
-/-- The linear form `v` is `∑ⱼ ηⱼ ζⱼ`. -/
+/-- The linear form $`v` is $`\sum_j \eta_j \zeta_j`. -/
 theorem conjLinearForm_def (η : EuclideanSpace ℂ ι) :
     conjLinearForm η = ∑ j, C (η j) * X (Sum.inr j) := by
   rw [conjLinearForm]
 
-/-- The polynomial `s` is `|z|² - w v`. -/
+/-- The polynomial $`s` is $`|z|^2 - w v`. -/
 theorem transverseNormSq_def (η : EuclideanSpace ℂ ι) :
     transverseNormSq η = complexNormSq ι ℂ - complexLinearForm η * conjLinearForm η := by
   rw [transverseNormSq]
 
-/-- `∂w/∂zⱼ = conj ηⱼ`. -/
+/-- $`\partial w/\partial z_j = \operatorname{conj}(\eta_j)`. -/
 @[simp]
 theorem pderiv_inl_complexLinearForm (η : EuclideanSpace ℂ ι) (j : ι) :
     pderiv (Sum.inl j) (complexLinearForm η) = C (conj (η j)) := by
   classical
   simp [complexLinearForm_def, pderiv_X, Pi.single_apply]
 
-/-- `∂w/∂ζⱼ = 0`. -/
+/-- $`\partial w/\partial\zeta_j = 0`. -/
 @[simp]
 theorem pderiv_inr_complexLinearForm (η : EuclideanSpace ℂ ι) (j : ι) :
     pderiv (Sum.inr j) (complexLinearForm η) = 0 := by
   classical
   simp [complexLinearForm_def, pderiv_X]
 
-/-- `∂v/∂zⱼ = 0`. -/
+/-- $`\partial v/\partial z_j = 0`. -/
 @[simp]
 theorem pderiv_inl_conjLinearForm (η : EuclideanSpace ℂ ι) (j : ι) :
     pderiv (Sum.inl j) (conjLinearForm η) = 0 := by
   classical
   simp [conjLinearForm_def, pderiv_X]
 
-/-- `∂v/∂ζⱼ = ηⱼ`. -/
+/-- $`\partial v/\partial\zeta_j = \eta_j`. -/
 @[simp]
 theorem pderiv_inr_conjLinearForm (η : EuclideanSpace ℂ ι) (j : ι) :
     pderiv (Sum.inr j) (conjLinearForm η) = C (η j) := by
   classical
   simp [conjLinearForm_def, pderiv_X, Pi.single_apply]
 
-/-- `∂s/∂zⱼ = ζⱼ - conj ηⱼ v`. -/
+/-- $`\partial s/\partial z_j = \zeta_j - \operatorname{conj}(\eta_j, v)`. -/
 @[simp]
 theorem pderiv_inl_transverseNormSq (η : EuclideanSpace ℂ ι) (j : ι) :
     pderiv (Sum.inl j) (transverseNormSq η) =
@@ -171,26 +193,29 @@ theorem pderiv_inl_transverseNormSq (η : EuclideanSpace ℂ ι) (j : ι) :
   classical
   simp [transverseNormSq_def, complexNormSq_def, pderiv_X, Pi.single_apply, mul_comm]
 
-/-- `∂s/∂ζⱼ = zⱼ - w ηⱼ`. -/
+/-- $`\partial s/\partial\zeta_j = z_j - w \eta_j`. -/
 @[simp]
 theorem pderiv_inr_transverseNormSq (η : EuclideanSpace ℂ ι) (j : ι) :
     pderiv (Sum.inr j) (transverseNormSq η) = X (Sum.inl j) - complexLinearForm η * C (η j) := by
   classical
   simp [transverseNormSq_def, complexNormSq_def, pderiv_X, Pi.single_apply]
 
-/-- At `zⱼ ↦ ξⱼ`, the linear form `w` takes the value `⟪η, ξ⟫`. -/
+/-- At $`z_j \mapsto \xi_j`, the linear form $`w` takes the value {lean}`⟪η, ξ⟫_ℂ`. -/
 @[simp]
 theorem evalC_complexLinearForm (η ξ : EuclideanSpace ℂ ι) :
     evalC ξ (complexLinearForm η) = ⟪η, ξ⟫_ℂ := by
   simp [complexLinearForm_def, PiLp.inner_apply, mul_comm]
 
-/-- At `ζⱼ ↦ conj ξⱼ`, the linear form `v` takes the value `conj ⟪η, ξ⟫`. -/
+/-- At $`\zeta_j \mapsto \operatorname{conj}(\xi_j)`, the linear form $`v` takes the value
+{lean}`conj ⟪η, ξ⟫_ℂ`. -/
 @[simp]
 theorem evalC_conjLinearForm (η ξ : EuclideanSpace ℂ ι) :
     evalC ξ (conjLinearForm η) = conj ⟪η, ξ⟫_ℂ := by
   simp [conjLinearForm_def, PiLp.inner_apply, mul_comm]
 
-/-- At `zⱼ ↦ ξⱼ`, `ζⱼ ↦ conj ξⱼ`, the polynomial `s` takes the value `‖ξ‖² - ‖⟪η, ξ⟫‖²`. -/
+/-- At $`z_j \mapsto \xi_j`, $`\zeta_j \mapsto \operatorname{conj}(\xi_j)`, the polynomial $`s`
+takes the value $`\|\xi\|^2 - \|\langle \eta, \xi \rangle\|^2`.
+-/
 @[simp]
 theorem evalC_transverseNormSq (η ξ : EuclideanSpace ℂ ι) :
     evalC ξ (transverseNormSq η) =
@@ -199,7 +224,7 @@ theorem evalC_transverseNormSq (η ξ : EuclideanSpace ℂ ι) :
     evalC_complexNormSq, Complex.mul_conj, Complex.normSq_eq_norm_sq]
   simp
 
-/-- The linear form `w` has bidegree `(1, 0)`. -/
+/-- The linear form $`w` has bidegree $`(1, 0)`. -/
 theorem isWeightedHomogeneous_complexLinearForm (η : EuclideanSpace ℂ ι) :
     (complexLinearForm η).IsWeightedHomogeneous (bidegreeWeight ι) (1, 0) := by
   rw [← mem_weightedHomogeneousSubmodule, complexLinearForm_def]
@@ -208,7 +233,7 @@ theorem isWeightedHomogeneous_complexLinearForm (η : EuclideanSpace ℂ ι) :
   exact Submodule.smul_mem _ _ (by
     simpa [bidegreeWeight_inl] using isWeightedHomogeneous_X ℂ (bidegreeWeight ι) (.inl j))
 
-/-- The linear form `v` has bidegree `(0, 1)`. -/
+/-- The linear form $`v` has bidegree $`(0, 1)`. -/
 theorem isWeightedHomogeneous_conjLinearForm (η : EuclideanSpace ℂ ι) :
     (conjLinearForm η).IsWeightedHomogeneous (bidegreeWeight ι) (0, 1) := by
   rw [← mem_weightedHomogeneousSubmodule, conjLinearForm_def]
@@ -217,7 +242,7 @@ theorem isWeightedHomogeneous_conjLinearForm (η : EuclideanSpace ℂ ι) :
   exact Submodule.smul_mem _ _ (by
     simpa [bidegreeWeight_inr] using isWeightedHomogeneous_X ℂ (bidegreeWeight ι) (.inr j))
 
-/-- The polynomial `s = |z|² - w v` has bidegree `(1, 1)`. -/
+/-- The polynomial $`s = |z|^2 - w v` has bidegree $`(1, 1)`. -/
 theorem isWeightedHomogeneous_transverseNormSq (η : EuclideanSpace ℂ ι) :
     (transverseNormSq η).IsWeightedHomogeneous (bidegreeWeight ι) (1, 1) := by
   rw [← mem_weightedHomogeneousSubmodule, transverseNormSq_def]
@@ -225,22 +250,22 @@ theorem isWeightedHomogeneous_transverseNormSq (η : EuclideanSpace ℂ ι) :
   simpa using (isWeightedHomogeneous_complexLinearForm η).mul
     (isWeightedHomogeneous_conjLinearForm η)
 
-/-- The complex Laplacian annihilates `complexLinearForm η`. -/
+/-- The complex Laplacian annihilates {lean}`complexLinearForm η`. -/
 @[simp] theorem complexLaplacian_complexLinearForm (η : EuclideanSpace ℂ ι) :
     complexLaplacian (complexLinearForm η) = 0 :=
   (isWeightedHomogeneous_complexLinearForm η).complexLaplacian_eq_zero_right
 
-/-- Every power of `complexLinearForm η` is harmonic. -/
+/-- Every power of {lean}`complexLinearForm η` is harmonic. -/
 @[simp] theorem complexLaplacian_complexLinearForm_pow (η : EuclideanSpace ℂ ι) (k : ℕ) :
     complexLaplacian (complexLinearForm η ^ k) = 0 := by
   simp [complexLaplacian_apply]
 
-/-- The complex Laplacian annihilates `conjLinearForm η`. -/
+/-- The complex Laplacian annihilates {lean}`conjLinearForm η`. -/
 @[simp] theorem complexLaplacian_conjLinearForm (η : EuclideanSpace ℂ ι) :
     complexLaplacian (conjLinearForm η) = 0 :=
   (isWeightedHomogeneous_conjLinearForm η).complexLaplacian_eq_zero_left
 
-/-- Every power of `conjLinearForm η` is harmonic. -/
+/-- Every power of {lean}`conjLinearForm η` is harmonic. -/
 @[simp] theorem complexLaplacian_conjLinearForm_pow (η : EuclideanSpace ℂ ι) (k : ℕ) :
     complexLaplacian (conjLinearForm η ^ k) = 0 := by
   simp [complexLaplacian_apply]
@@ -255,18 +280,19 @@ private theorem sum_C_conj_mul_C : ∑ j, C (conj (η j)) * C (η j) =
   simp_rw [← C_mul, ← map_sum, EuclideanSpace.sum_conj_mul_self, hη]
   simp
 
-/-- Multiplying `f` by `C (conj ηⱼ) C ηⱼ` and summing over `j` gives `f`, since `‖η‖ = 1`. -/
+/-- Multiplying {lean}`f` by $`C(\operatorname{conj}(\eta_j), C, \eta_j)` and summing over $`j`
+gives {lean}`f`, since $`\|\eta\| = 1`. -/
 private theorem sum_mul_C_conj_mul_C (f : MvPolynomial (ι ⊕ ι) ℂ) :
     ∑ j, f * (C (conj (η j)) * C (η j)) = f := by
   rw [← Finset.mul_sum, sum_C_conj_mul_C hη, mul_one]
 
-/-- For a unit axis, the gradient pairing of `w` with its conjugate `v` is one. -/
+/-- For a unit axis, the gradient pairing of $`w` with its conjugate $`v` is one. -/
 @[simp]
 theorem complexGradientPairing_complexLinearForm_conjLinearForm :
     complexGradientPairing (complexLinearForm η) (conjLinearForm η) = 1 := by
   simp [complexGradientPairing_def, sum_C_conj_mul_C hη]
 
-/-- For a unit axis, the complex Laplacian of `s` is the transverse dimension. -/
+/-- For a unit axis, the complex Laplacian of $`s` is the transverse dimension. -/
 @[simp]
 theorem complexLaplacian_transverseNormSq :
     complexLaplacian (transverseNormSq η) =
@@ -274,7 +300,7 @@ theorem complexLaplacian_transverseNormSq :
   rw [transverseNormSq_def, map_sub, complexLaplacian_mul, complexLaplacian_complexNormSq]
   simp [hη]
 
-/-- For a unit axis, the gradient pairing of `s` with itself is `2s`. -/
+/-- For a unit axis, the gradient pairing of $`s` with itself is $`2s`. -/
 @[simp]
 theorem complexGradientPairing_transverseNormSq_self :
     complexGradientPairing (transverseNormSq η) (transverseNormSq η) = 2 * transverseNormSq η := by
@@ -303,7 +329,7 @@ theorem complexGradientPairing_transverseNormSq_self :
         exact Finset.sum_congr rfl fun j _ ↦ by ring
     _ = 2 * transverseNormSq η := by rw [h1, h2, h3, h4, transverseNormSq_def]; ring
 
-/-- For a unit axis, the gradient pairing of `s` with `w` vanishes. -/
+/-- For a unit axis, the gradient pairing of $`s` with $`w` vanishes. -/
 @[simp]
 theorem complexGradientPairing_transverseNormSq_complexLinearForm :
     complexGradientPairing (transverseNormSq η) (complexLinearForm η) = 0 := by
@@ -316,7 +342,7 @@ theorem complexGradientPairing_transverseNormSq_complexLinearForm :
     pderiv_inl_complexLinearForm, pderiv_inr_complexLinearForm, mul_zero, zero_add, sub_mul,
     Finset.sum_sub_distrib, hA, hB, sub_self]
 
-/-- For a unit axis, the gradient pairing of `s` with `v` vanishes. -/
+/-- For a unit axis, the gradient pairing of $`s` with $`v` vanishes. -/
 @[simp]
 theorem complexGradientPairing_transverseNormSq_conjLinearForm :
     complexGradientPairing (transverseNormSq η) (conjLinearForm η) = 0 := by
@@ -329,7 +355,7 @@ theorem complexGradientPairing_transverseNormSq_conjLinearForm :
     pderiv_inl_conjLinearForm, pderiv_inr_conjLinearForm, mul_zero, add_zero, sub_mul,
     Finset.sum_sub_distrib, hA, hB, sub_self]
 
-/-- For a unit axis, the gradient pairing of `w^b` and `v^c` is `bc w^(b-1) v^(c-1)`. -/
+/-- For a unit axis, the gradient pairing of $`w^b` and $`v^c` is $`bc w^{b-1} v^{c-1}`. -/
 @[simp]
 theorem complexGradientPairing_complexLinearForm_pow_conjLinearForm_pow (b c : ℕ) :
     complexGradientPairing (complexLinearForm η ^ b) (conjLinearForm η ^ c) =
@@ -340,7 +366,8 @@ theorem complexGradientPairing_complexLinearForm_pow_conjLinearForm_pow (b c : �
     add_zero]
   exact (Finset.sum_congr rfl fun _ _ ↦ by ring).trans (sum_mul_C_conj_mul_C hη _)
 
-/-- For a unit axis in dimension `n = Fintype.card ι`, `L(s^(k+1)) = (k+1)(k+n-1)s^k`. -/
+/-- For a unit axis in dimension $`n` = {name}`Fintype.card` of $`\iota`,
+$`L(s^{k+1}) = (k+1)(k+n-1)s^k`. -/
 @[simp]
 theorem complexLaplacian_transverseNormSq_pow_succ (k : ℕ) :
     complexLaplacian (transverseNormSq η ^ (k + 1)) =
@@ -355,8 +382,8 @@ theorem complexLaplacian_transverseNormSq_pow_succ (k : ℕ) :
     push_cast
     ring
 
-/-- **The complex Laplacian of `sᵃ wᵇ vᶜ`** for a unit axis in dimension
-`n = Fintype.card ι` is `a(a + n - 2) sᵃ⁻¹ wᵇ vᶜ + bc sᵃ wᵇ⁻¹ vᶜ⁻¹`. -/
+/-- *The complex Laplacian of $`s^a w^b v^c`* for a unit axis in dimension $`n` =
+{name}`Fintype.card` of $`\iota` is $`a(a + n - 2) s^{a-1} w^b v^c + bc s^a w^{b-1} v^{c-1}`. -/
 theorem complexLaplacian_transverseNormSq_pow_mul_complexLinearForm_pow_mul_conjLinearForm_pow
     (a b c : ℕ) :
     complexLaplacian (transverseNormSq η ^ a * (complexLinearForm η ^ b * conjLinearForm η ^ c)) =

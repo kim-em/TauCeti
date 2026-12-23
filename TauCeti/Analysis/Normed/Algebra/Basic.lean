@@ -9,33 +9,40 @@ public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas for normed algebras
 
 This file collects basic constructions and lemmas for normed algebras:
 
-* `TauCeti.normedAlgebraRatOfReal`: much of Mathlib's API for `NormedSpace.exp` (for example
-  `NormedSpace.exp_continuous`) assumes a normed `ℚ`-algebra; this names the restriction of scalars
-  that makes every real normed algebra a normed `ℚ`-algebra so files can enable it locally.
-* `TauCeti.norm_algebraMap_le_norm_one_mul` and `TauCeti.norm_algebraMap_le_of_norm_one_le_one`:
-  in a seminormed `R`-algebra `A` with a contractive scalar action, the structure map satisfies
-  `‖algebraMap R A a‖ ≤ ‖(1 : A)‖ * ‖a‖`, so it is contractive when `‖(1 : A)‖ ≤ 1`.
-* `TauCeti.eq_zero_of_norm_sub_one_lt_one_of_mul_eq_neg_mul`: in a normed ring that is a real
-  normed space, an element anticommuting with an element within distance `< 1` of `1` vanishes.
-  `TauCeti.apply_eq_zero_of_mul_eq_neg_mul` is its form for operators on a complex normed space
-  restricted to a common invariant submodule.
-* `AlgEquiv.norm_map` and `AlgEquiv.isometry`: every `𝕜`-algebra equivalence `F ≃ₐ[𝕜] 𝕜` from a
-  seminormed `𝕜`-algebra with `‖1‖ = 1` to its base normed field preserves the norm and is an
-  isometry.
+* {forward}`TauCeti.normedAlgebraRatOfReal`: much of Mathlib's API for
+  {name (scope := "Mathlib.Analysis.Normed.Algebra.Exponential")}`NormedSpace.exp` (for example
+  {name (scope := "Mathlib.Analysis.Normed.Algebra.Exponential")}`NormedSpace.exp_continuous`)
+  assumes a normed $`\mathbb{Q}`-algebra; this names the restriction of scalars that makes every
+  real normed algebra a normed $`\mathbb{Q}`-algebra so files can enable it locally.
+* {forward}`TauCeti.norm_algebraMap_le_norm_one_mul` and
+  {forward}`TauCeti.norm_algebraMap_le_of_norm_one_le_one`: in a seminormed $`R`-algebra $`A` with a
+  contractive scalar action, the structure map satisfies
+  $`\|\operatorname{algebraMap}(R, A, a)\| \le \|(1 : A)\| \cdot \|a\|`, so it is contractive when
+  $`\|(1 : A)\| \le 1`.
+* {forward}`TauCeti.eq_zero_of_norm_sub_one_lt_one_of_mul_eq_neg_mul`: in a normed ring that is a
+  real normed space, an element anticommuting with an element within distance $`< 1` of $`1`
+  vanishes. {forward}`TauCeti.apply_eq_zero_of_mul_eq_neg_mul` is its form for operators on a
+  complex normed space restricted to a common invariant submodule.
+* {forward}`AlgEquiv.norm_map` and {forward}`AlgEquiv.isometry`: every $`\mathbb{k}`-algebra
+  equivalence of $`F` onto $`\mathbb{k}` from a seminormed $`\mathbb{k}`-algebra with $`\|1\| = 1`
+  to its base normed field preserves the norm and is an isometry.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a seminormed `R`-algebra `A` with a contractive scalar action, the structure map is
-bounded by the norm of the identity: `‖algebraMap R A a‖ ≤ ‖(1 : A)‖ * ‖a‖`. -/
+/-- In a seminormed {lean}`R`-algebra {lean}`A` with a contractive scalar action, the structure map
+is bounded by the norm of the identity: {lean}`‖algebraMap R A a‖ ≤ ‖(1 : A)‖ * ‖a‖`. -/
 theorem norm_algebraMap_le_norm_one_mul {R A : Type*} [SeminormedCommRing R]
     [SeminormedRing A] [Algebra R A] [IsBoundedSMul R A] (a : R) :
     ‖algebraMap R A a‖ ≤ ‖(1 : A)‖ * ‖a‖ := by
@@ -47,8 +54,8 @@ theorem isBounded_algebraMap {R A : Type*} [SeminormedCommRing R] [SeminormedRin
     [Algebra R A] [IsBoundedSMul R A] : (algebraMap R A).IsBounded :=
   exists_pos_bound_of_bound ‖(1 : A)‖ (f := algebraMap R A) norm_algebraMap_le_norm_one_mul
 
-/-- In a seminormed `R`-algebra `A` with a contractive scalar action and `‖(1 : A)‖ ≤ 1`, the
-structure map is contractive: `‖algebraMap R A a‖ ≤ ‖a‖`. -/
+/-- In a seminormed {lean}`R`-algebra {lean}`A` with a contractive scalar action and
+$`\|(1 : A)\| \le 1`, the structure map is contractive: {lean}`‖algebraMap R A a‖ ≤ ‖a‖`. -/
 theorem norm_algebraMap_le_of_norm_one_le_one {R A : Type*} [SeminormedCommRing R]
     [SeminormedRing A] [Algebra R A] [IsBoundedSMul R A] (h1 : ‖(1 : A)‖ ≤ 1) (a : R) :
     ‖algebraMap R A a‖ ≤ ‖a‖ :=
@@ -57,19 +64,20 @@ theorem norm_algebraMap_le_of_norm_one_le_one {R A : Type*} [SeminormedCommRing 
 variable {R : Type*} [SeminormedRing R] [NormedAlgebra ℝ R]
 
 /-- A real normed algebra regarded as a rational normed algebra, by restricting scalars along
-`ℚ → ℝ`.
+$`\mathbb{Q} \to \mathbb{R}`.
 
-This is not a global instance: algebras such as `ℂ` already carry a `ℚ`-algebra structure
-(for example through Mathlib's `normedAlgebraRat`) that is not reducibly defeq to this one, so
-a global instance would create a diamond. Enable it where needed with
-`attribute [local instance] TauCeti.normedAlgebraRatOfReal`. -/
+This is not a global instance: algebras such as $`\mathbb{C}` already carry a $`\mathbb{Q}`-algebra
+structure (for example through Mathlib's {name}`normedAlgebraRat`) that is not reducibly defeq to
+this one, so a global instance would create a diamond. Enable it where needed with
+{lit}`attribute [local instance] TauCeti.normedAlgebraRatOfReal`. -/
 noncomputable abbrev normedAlgebraRatOfReal : NormedAlgebra ℚ R :=
   .restrictScalars ℚ ℝ R
 
-/-- **An element anticommuting with an element close to `1` vanishes.** In a normed ring that is
-a real normed space, such as an algebra of operators on a real or complex normed space, if
-`s * a = -(a * s)` and `‖s - 1‖ < 1`, then `a = 0`: indeed
-`2 • a = -((s - 1) * a + a * (s - 1))`, whose norm is at most `2 * ‖s - 1‖ * ‖a‖`. -/
+/-- *An element anticommuting with an element close to $`1` vanishes.* In a normed ring that is a
+real normed space, such as an algebra of operators on a real or complex normed space, if
+$`s \cdot a = -(a \cdot s)` and $`\|s - 1\| < 1`, then $`a = 0`: indeed
+$`2 \cdot a = -((s - 1) \cdot a + a \cdot (s - 1))`, whose norm is at most
+$`2 \cdot \|s - 1\| \cdot \|a\|`. -/
 theorem eq_zero_of_norm_sub_one_lt_one_of_mul_eq_neg_mul {A : Type*} [NormedRing A]
     [NormedSpace ℝ A] {s a : A} (hs : ‖s - 1‖ < 1) (h : s * a = -(a * s)) : a = 0 := by
   have key : (2 : ℝ) • a = -((s - 1) * a + a * (s - 1)) := by
@@ -83,11 +91,11 @@ theorem eq_zero_of_norm_sub_one_lt_one_of_mul_eq_neg_mul {A : Type*} [NormedRing
       _ = 2 * (‖s - 1‖ * ‖a‖) := by ring
   exact norm_eq_zero.mp <| le_antisymm (by nlinarith [norm_nonneg a]) (norm_nonneg a)
 
-/-- **An operator anticommuting with one close to the identity on an invariant submodule vanishes
-there.** If the bounded operators `S` and `A` on a complex normed space preserve a submodule `V`,
-`S * A = -(A * S)`, and `S` moves every element of `V` by at most `δ < 1` times its norm, then
-`A` vanishes on `V`: the restrictions to `V` satisfy
-`TauCeti.eq_zero_of_norm_sub_one_lt_one_of_mul_eq_neg_mul`. -/
+/-- *An operator anticommuting with one close to the identity on an invariant submodule vanishes
+there.* If the bounded operators {lean}`S` and {lean}`A` on a complex normed space preserve a
+submodule {lean}`V`, $`S \cdot A = -(A \cdot S)`, and {lean}`S` moves every element of {lean}`V` by
+at most $`\delta < 1` times its norm, then {lean}`A` vanishes on {lean}`V`: the restrictions to
+{lean}`V` satisfy {name}`TauCeti.eq_zero_of_norm_sub_one_lt_one_of_mul_eq_neg_mul`. -/
 theorem apply_eq_zero_of_mul_eq_neg_mul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {V : Submodule ℂ E} {S A : E →L[ℂ] E} (hS : ∀ x ∈ V, S x ∈ V) (hA : ∀ x ∈ V, A x ∈ V)
     (h : S * A = -(A * S)) {δ : ℝ} (hδ : δ < 1) (hSV : ∀ x ∈ V, ‖S x - x‖ ≤ δ * ‖x‖) {x : E}
@@ -109,8 +117,8 @@ namespace AlgEquiv
 
 variable {𝕜 F : Type*} [NormedField 𝕜] [SeminormedRing F] [NormOneClass F] [NormedAlgebra 𝕜 F]
 
-/-- Every `𝕜`-algebra equivalence from a seminormed `𝕜`-algebra `F` with `‖1‖ = 1` to its base
-normed field `𝕜` preserves the norm. -/
+/-- Every {lean}`𝕜`-algebra equivalence from a seminormed {lean}`𝕜`-algebra {lean}`F` with
+$`\|1\| = 1` to its base normed field {lean}`𝕜` preserves the norm. -/
 @[simp]
 theorem norm_map (e : F ≃ₐ[𝕜] 𝕜) (x : F) : ‖e x‖ = ‖x‖ := by
   have hx : algebraMap 𝕜 F (e x) = x := by
@@ -118,8 +126,8 @@ theorem norm_map (e : F ≃ₐ[𝕜] 𝕜) (x : F) : ‖e x‖ = ‖x‖ := by
   nth_rw 2 [← hx]
   rw [norm_algebraMap']
 
-/-- Every `𝕜`-algebra equivalence from a seminormed `𝕜`-algebra `F` with `‖1‖ = 1` to its base
-normed field `𝕜` is an isometry. -/
+/-- Every {lean}`𝕜`-algebra equivalence from a seminormed {lean}`𝕜`-algebra {lean}`F` with
+$`\|1\| = 1` to its base normed field {lean}`𝕜` is an isometry. -/
 theorem isometry (e : F ≃ₐ[𝕜] 𝕜) : Isometry e :=
   AddMonoidHomClass.isometry_of_norm e e.norm_map
 

@@ -14,54 +14,60 @@ import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Calculus.MeanValue.Quadratic
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inexact Newton methods
 
-Let `E` be a Banach space and `F` a normed space, and let `f : E → F` have derivative `f' x` at
-every point `x` of a ball about a zero `x⋆`, with `f'(x⋆)` invertible.
-An *inexact Newton sequence* with forcing terms `η` solves the Newton equation only up to a
-relative residual: `‖f(x_k) + f'(x_k)(x_{k+1} - x_k)‖ ≤ η_k ‖f(x_k)‖`
-(`TauCeti.IsInexactNewtonSeq`).
+Let $`E` be a Banach space and $`F` a normed space, and let $`f : E \to F` have derivative $`f'(x)`
+at every point $`x` of a ball about a zero $`x^\star`, with $`f'(x^\star)` invertible. An _inexact
+Newton sequence_ with forcing terms $`\eta` solves the Newton equation only up to a relative
+residual: $`\|f(x_k) + f'(x_k)(x_{k+1} - x_k)\| \le \eta_k \|f(x_k)\|`
+({forward}`TauCeti.IsInexactNewtonSeq`).
 
-Writing `e = x - x⋆` and `x₊ = x + s`, at a point where `f'(x)` is invertible
-`e₊ = f'(x)⁻¹ ((f x + f'(x) s) - (f x - f'(x) e))`. The first term is the residual of the step,
-of norm at most `η ‖f x‖ ≤ η L ‖e‖`, and the second is the error of the linearization at `x`,
-which is `o(e)` when `f'` is continuous at `x⋆` and `O(‖e‖²)` when `f'` is Lipschitz. Hence:
+Writing $`e = x - x^\star` and $`x_+ = x + s`, at a point where $`f'(x)` is invertible
+$`e_+ = f'(x)^{-1} ((f x + f'(x) s) - (f x - f'(x) e))`. The first term is the residual of the step,
+of norm at most $`\eta \|f x\| \le \eta L \|e\|`, and the second is the error of the linearization
+at $`x`, which is $`o(e)` when $`f'` is continuous at $`x^\star` and $`O(\|e\|^2)` when $`f'` is
+Lipschitz. Hence:
 
-* with a Lipschitz derivative, `‖x₊ - x⋆‖ ≤ K (‖e‖ + η) ‖e‖` near `x⋆`;
-* with `f'` continuous at `x⋆`, forcing terms bounded by a small `ηBar` give q-linear convergence,
-  and forcing terms tending to `0` give superlinear convergence.
+* with a Lipschitz derivative, $`\|x_+ - x^\star\| \le K (\|e\| + \eta) \|e\|` near $`x^\star`;
+* with $`f'` continuous at $`x^\star`, forcing terms bounded by a small $`\bar{\eta}` give q-linear
+  convergence, and forcing terms tending to $`0` give superlinear convergence.
 
-The forcing terms may be negative; a step with `η < 0` forces `f x = 0` and `f'(x) s = 0`.
+The forcing terms may be negative; a step with $`\eta < 0` forces $`f(x) = 0` and $`f'(x)\, s = 0`.
 
 ## Main definitions
 
-* `TauCeti.IsInexactNewtonSeq f f' η x`: `x` is an inexact Newton sequence with forcing terms `η`.
+* {forward_lean}`TauCeti.IsInexactNewtonSeq f f' η x`: $`x` is an inexact Newton sequence
+  with forcing terms $`\eta`.
 
 ## Main results
 
-* `TauCeti.inexactNewton_step_le`: with `f'` continuous at `x⋆`, there is `C` such that for every
-  `ε > 0`, near `x⋆` every inexact Newton step with forcing term `η` has
-  `‖x + s - x⋆‖ ≤ (C max η 0 + ε) ‖x - x⋆‖`.
-* `TauCeti.inexactNewton_one_step`: the one-step estimate under a Lipschitz derivative.
-* `TauCeti.inexactNewton_linear`: local q-linear convergence for small forcing terms.
-* `TauCeti.inexactNewton_superlinear`: local superlinear convergence for forcing terms tending to
-  `0`.
+* {forward}`TauCeti.inexactNewton_step_le`: with $`f'` continuous at $`x^\star`, there is $`C` such
+  that for every $`\varepsilon > 0`, near $`x^\star` every inexact Newton step with forcing term
+  $`\eta` has $`\|x + s - x^\star\| \le (C \max(\eta, 0) + \varepsilon) \|x - x^\star\|`.
+* {forward}`TauCeti.inexactNewton_one_step`: the one-step estimate under a Lipschitz derivative.
+* {forward}`TauCeti.inexactNewton_linear`: local q-linear convergence for small forcing terms.
+* {forward}`TauCeti.inexactNewton_superlinear`: local superlinear convergence for forcing terms
+  tending to $`0`.
 
 ## References
 
-* C. T. Kelley, *Iterative Methods for Linear and Nonlinear Equations*, SIAM, 1995: (6.1),
+* C. T. Kelley, _Iterative Methods for Linear and Nonlinear Equations_, SIAM, 1995: (6.1),
   p. 95, Theorem 6.1.1, p. 95, and Theorem 6.1.2, p. 96.
-* J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., Springer, 2006: (11.17) and
+* J. Nocedal, S. J. Wright, _Numerical Optimization_, 2nd ed., Springer, 2006: (11.17) and
   Framework 11.2, p. 277, and Theorem 11.3, p. 278.
 
-The linear-convergence statement corresponds to `exists_inexactNewton_linear_bound` of
-B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>), file
-`NASC/NonlinearEquations/Newton.lean`, here for maps between two spaces with a derivative given on
-a ball. The neighbourhood bounds behind all four results (an invertible derivative with bounded
-inverse and an `o(x - x⋆)` linearization error) adapt the proof of `TauCeti.newtonMap_sub_isLittleO`
-in `TauCeti.Analysis.NonlinearEquations.Superlinear`.
+The linear-convergence statement corresponds to the source's linear-bound lemma for inexact Newton
+of B. Braams, lean-NASC ({url}`https://github.com/bjbraams/lean-NASC`), file
+NASC/NonlinearEquations/Newton.lean, here for maps between two spaces with a derivative given on a
+ball. The neighbourhood bounds behind all four results (an invertible derivative with bounded
+inverse and an $`o(x - x^\star)` linearization error) adapt the proof of
+{name (scope := "TauCeti.Analysis.NonlinearEquations.Superlinear")}`TauCeti.newtonMap_sub_isLittleO`
+in {module -checked}`TauCeti.Analysis.NonlinearEquations.Superlinear`.
 -/
 
 public section
@@ -74,12 +80,13 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- An **inexact Newton sequence** with forcing terms `η` (Nocedal–Wright, (11.17); Kelley, (6.1)):
-the step `s_k = x_{k+1} - x_k` satisfies `‖f(x_k) + f'(x_k) s_k‖ ≤ η_k ‖f(x_k)‖`. -/
+/-- An *inexact Newton sequence* with forcing terms {lean}`η` (Nocedal–Wright, (11.17); Kelley,
+(6.1)): the step $`s_k = x_{k+1} - x_k` satisfies $`\|f(x_k) + f'(x_k) s_k\| \le \eta_k \|f(x_k)\|`.
+-/
 def IsInexactNewtonSeq (f : E → F) (f' : E → E →L[ℝ] F) (η : ℕ → ℝ) (x : ℕ → E) : Prop :=
   ∀ k, ‖f (x k) + f' (x k) (x (k + 1) - x k)‖ ≤ η k * ‖f (x k)‖
 
-/-- Unfolding `TauCeti.IsInexactNewtonSeq`. -/
+/-- Unfolding {name}`TauCeti.IsInexactNewtonSeq`. -/
 theorem isInexactNewtonSeq_iff {f : E → F} {f' : E → E →L[ℝ] F} {η : ℕ → ℝ} {x : ℕ → E} :
     IsInexactNewtonSeq f f' η x ↔
       ∀ k, ‖f (x k) + f' (x k) (x (k + 1) - x k)‖ ≤ η k * ‖f (x k)‖ :=
@@ -87,9 +94,10 @@ theorem isInexactNewtonSeq_iff {f : E → F} {f' : E → E →L[ℝ] F} {η : �
 
 variable [CompleteSpace E]
 
-/-- Near a zero `x⋆` with `f'(x⋆)` invertible and `f'` continuous at `x⋆`, the derivative is
-invertible with inverse bounded by `M`, `‖f x‖ ≤ L ‖x - x⋆‖`, and the linearization error
-`f x - f'(x)(x - x⋆)` is at most `ε ‖x - x⋆‖`, for any `ε > 0`. -/
+/-- Near a zero $`x^\star` with $`f'(x^\star)` invertible and {lean}`f'` continuous at $`x^\star`,
+the derivative is invertible with inverse bounded by $`M`, $`\|f(x)\| \le L \|x - x^\star\|`, and
+the linearization error $`f(x) - f'(x)(x - x^\star)` is at most $`\varepsilon \|x - x^\star\|`, for
+any $`\varepsilon > 0`. -/
 private theorem eventually_inexactNewton_bounds {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E}
     {κ : ℝ} (hκ : 0 < κ) (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hf' : ContinuousAt f' xStar) (hzero : f xStar = 0) (hinv : (f' xStar).IsInvertible) :
@@ -120,11 +128,11 @@ private theorem eventually_inexactNewton_bounds {f : E → F} {f' : E → E →L
         norm_add_le_of_le hxf ((f' xStar).le_opNorm _)
     _ = (‖f' xStar‖ + 1) * ‖x - xStar‖ := by ring
 
-/-- **The inexact Newton step near a nondegenerate zero.** Let `f` have derivative `f' x` on a
-ball about `x⋆`, with `f'` continuous at `x⋆`, `f(x⋆) = 0` and `f'(x⋆)` invertible. There is
-`C ≥ 0` such that for every `ε > 0` there is `δ > 0` with
-`‖x + s - x⋆‖ ≤ (C max η 0 + ε) ‖x - x⋆‖` whenever `x ∈ B(x⋆, δ)` and
-`‖f x + f'(x) s‖ ≤ η ‖f x‖`. -/
+/-- *The inexact Newton step near a nondegenerate zero.* Let {lean}`f` have derivative $`f'(x)` on a
+ball about $`x^\star`, with {lean}`f'` continuous at $`x^\star`, $`f(x^\star) = 0` and
+$`f'(x^\star)` invertible. There is $`C \ge 0` such that for every $`\varepsilon > 0` there is
+$`\delta > 0` with $`\|x + s - x^\star\| \le (C \max(\eta, 0) + \varepsilon) \|x - x^\star\|`
+whenever $`x \in B(x^\star, \delta)` and $`\|f x + f'(x) s\| \le \eta \|f x\|`. -/
 theorem inexactNewton_step_le {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E} {κ : ℝ}
     (hκ : 0 < κ) (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hf' : ContinuousAt f' xStar) (hzero : f xStar = 0) (hinv : (f' xStar).IsInvertible) :
@@ -146,10 +154,11 @@ theorem inexactNewton_step_le {f : E → F} {f' : E → E →L[ℝ] F} {xStar : 
     _ = (M * L * max η 0 + ε) * ‖x - xStar‖ := by
         field_simp
 
-/-- **The one-step estimate of inexact Newton** (Kelley, Theorem 6.1.1). Let `f` have derivative
-`f' x` on a ball about `x⋆`, with `f'` Lipschitz there, `f(x⋆) = 0` and `f'(x⋆)` invertible.
-There are `δ > 0` and `K` with `‖x + s - x⋆‖ ≤ K (‖x - x⋆‖ + η) ‖x - x⋆‖` whenever
-`x ∈ B(x⋆, δ)` and `‖f x + f'(x) s‖ ≤ η ‖f x‖`. -/
+/-- *The one-step estimate of inexact Newton* (Kelley, Theorem 6.1.1). Let {lean}`f` have derivative
+$`f'(x)` on a ball about $`x^\star`, with {lean}`f'` Lipschitz there, $`f(x^\star) = 0` and
+$`f'(x^\star)` invertible. There are $`\delta > 0` and $`K` with
+$`\|x + s - x^\star\| \le K (\|x - x^\star\| + \eta) \|x - x^\star\|` whenever
+$`x \in B(x^\star, \delta)` and $`\|f x + f'(x) s\| \le \eta \|f x\|`. -/
 theorem inexactNewton_one_step {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E} {κ γ : ℝ}
     (hκ : 0 < κ) (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ∀ y ∈ ball xStar κ, ‖f' x - f' y‖ ≤ γ * ‖x - y‖)
@@ -207,11 +216,12 @@ theorem inexactNewton_one_step {f : E → F} {f' : E → E →L[ℝ] F} {xStar :
   rw [he0, norm_zero] at h0 ⊢
   nlinarith [norm_nonneg (f x + f' x s)]
 
-/-- **Local linear convergence of inexact Newton** (Nocedal–Wright, Theorem 11.3(i); Kelley,
-Theorem 6.1.2). Let `f` have derivative `f' x` on a ball about `x⋆`, with `f'` continuous at `x⋆`,
-`f(x⋆) = 0` and `f'(x⋆)` invertible. There are `ηBar > 0`, `δ > 0` and `q < 1` such that every
-inexact Newton sequence with forcing terms `η_k ≤ ηBar` starting in `B(x⋆, δ)` stays there,
-contracts its error by `q` at every step, and converges to `x⋆`. -/
+/-- *Local linear convergence of inexact Newton* (Nocedal–Wright, Theorem 11.3(i); Kelley, Theorem
+6.1.2). Let {lean}`f` have derivative $`f'(x)` on a ball about $`x^\star`, with {lean}`f'`
+continuous at $`x^\star`, $`f(x^\star) = 0` and $`f'(x^\star)` invertible. There are
+$`\bar{\eta} > 0`, $`\delta > 0` and $`q < 1` such that every inexact Newton sequence with forcing
+terms $`\eta_k \le \bar{\eta}` starting in $`B(x^\star, \delta)` stays there, contracts its error by
+$`q` at every step, and converges to $`x^\star`. -/
 theorem inexactNewton_linear {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E} {κ : ℝ}
     (hκ : 0 < κ) (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hf' : ContinuousAt f' xStar) (hzero : f xStar = 0) (hinv : (f' xStar).IsInvertible) :
@@ -247,11 +257,11 @@ theorem inexactNewton_linear {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 2⁻¹)
     (by norm_num)).mul_const ‖x 0 - xStar‖
 
-/-- **Local superlinear convergence of inexact Newton** (Nocedal–Wright, Theorem 11.3(ii);
-Kelley, Theorem 6.1.2). Under the hypotheses of `TauCeti.inexactNewton_linear` there are
-`ηBar > 0` and `δ > 0` such that every inexact Newton sequence starting in `B(x⋆, δ)` whose forcing
-terms are bounded by `ηBar` and tend to `0` converges to `x⋆` superlinearly:
-`x_{k+1} - x⋆ = o(x_k - x⋆)`. -/
+/-- *Local superlinear convergence of inexact Newton* (Nocedal–Wright, Theorem 11.3(ii); Kelley,
+Theorem 6.1.2). Under the hypotheses of {name}`TauCeti.inexactNewton_linear` there are
+$`\bar{\eta} > 0` and $`\delta > 0` such that every inexact Newton sequence starting in
+$`B(x^\star, \delta)` whose forcing terms are bounded by $`\bar{\eta}` and tend to $`0` converges to
+$`x^\star` superlinearly: $`x_{k+1} - x^\star = o(x_k - x^\star)`. -/
 theorem inexactNewton_superlinear {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E} {κ : ℝ}
     (hκ : 0 < κ) (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hf' : ContinuousAt f' xStar) (hzero : f xStar = 0) (hinv : (f' xStar).IsInvertible) :

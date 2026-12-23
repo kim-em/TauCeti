@@ -9,48 +9,54 @@ public import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Ries
 public import TauCeti.Analysis.Contour.Cycle.Circle
 public import TauCeti.Analysis.Normed.Operator.IdempotentRange
 import TauCeti.Analysis.Normed.Algebra.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of Riesz idempotents
 
-Let `a` be an element of a complex Banach algebra `A` and let the circle `|z - μ| = r` miss the
-spectrum `σ(a)`. Then the part of `σ(a)` inside the circle is a clopen part of the spectrum,
-`TauCeti.spectrumBallClopens a μ r`, and its Riesz idempotent is the contour integral
-`(2πi)⁻¹ ∮_{|z - μ| = r} (z1 - a)⁻¹ dz` (`TauCeti.rieszIdempotent_spectrumBallClopens`).
+Let $`a` be an element of a complex Banach algebra $`A` and let the circle $`|z - \mu| = r` miss the
+spectrum $`\sigma(a)`. Then the part of $`\sigma(a)` inside the circle is a clopen part of the
+spectrum, {forward_lean}`TauCeti.spectrumBallClopens a μ r`, and its Riesz idempotent is the contour
+integral $`(2\pi i)^{-1} \oint_{|z - \mu| = r} (z 1 - a)^{-1} \, dz`
+({forward}`TauCeti.rieszIdempotent_spectrumBallClopens`).
 
-The circle also misses the spectra of all elements near `a`, and on it their resolvents converge
-uniformly to that of `a` (`IsCompact.tendstoUniformlyOn_resolvent`). Integrating, the Riesz
+The circle also misses the spectra of all elements near $`a`, and on it their resolvents converge
+uniformly to that of $`a` ({name}`IsCompact.tendstoUniformlyOn_resolvent`). Integrating, the Riesz
 idempotent of the part of the spectrum inside a fixed circle depends continuously on the element
-(`TauCeti.continuousAt_rieszIdempotent_spectrumBallClopens`). For operators on a complex Banach
-space, nearby idempotents have isomorphic ranges, so the spectral subspace of the part of the
+({forward}`TauCeti.continuousAt_rieszIdempotent_spectrumBallClopens`). For operators on a complex
+Banach space, nearby idempotents have isomorphic ranges, so the spectral subspace of the part of the
 spectrum inside the circle keeps its isomorphism type, and in particular its dimension, under small
 perturbations in operator norm.
 
-This is the mechanism behind the spectral approximation theory of compact operators: if `T_n → T`
-in norm and the circle isolates a nonzero eigenvalue `μ` of a compact operator `T`, then for large
-`n` the spectral subspace of `T_n` for the disc has dimension `finrank (maxGenEigenspace T μ)`;
-this corollary is proved in `TauCeti.Analysis.Normed.Operator.Compact.SpectralProjection`.
+This is the mechanism behind the spectral approximation theory of compact operators: if $`T_n \to T`
+in norm and the circle isolates a nonzero eigenvalue $`\mu` of a compact operator $`T`, then for
+large $`n` the spectral subspace of $`T_n` for the disc has dimension
+$`\operatorname{finrank}(\operatorname{maxGenEigenspace}(T, \mu))`; this corollary is proved in
+{module -checked}`TauCeti.Analysis.Normed.Operator.Compact.SpectralProjection`.
 
 ## Main results
 
-* `TauCeti.spectrumBallClopens`: the part of the spectrum inside a circle missing it.
-* `TauCeti.image_coe_spectrumBallClopens`: as a subset of `ℂ`, this part is the set of spectral
-  values in the open disc.
-* `TauCeti.disjoint_sphere_spectrum_of_inter_closedBall_eq_singleton` and
-  `TauCeti.mem_spectrumBallClopens_iff_eq_of_inter_closedBall_eq_singleton`: if `μ` is the only
-  spectral value in the closed disc, the circle misses the spectrum and the part inside it is `{μ}`.
-* `TauCeti.rieszIdempotent_spectrumBallClopens`: its Riesz idempotent is a circle integral of the
-  resolvent.
-* `TauCeti.continuousAt_rieszIdempotent_spectrumBallClopens`: continuity of the Riesz idempotent
-  of the part of the spectrum inside a fixed circle.
-* `TauCeti.eventually_nonempty_continuousLinearEquiv_range_rieszIdempotent_spectrumBallClopens`
-  and `TauCeti.eventually_finrank_range_rieszIdempotent_spectrumBallClopens_eq`: for operators,
-  the ranges of these idempotents are isomorphic for all nearby operators.
+* {forward}`TauCeti.spectrumBallClopens`: the part of the spectrum inside a circle missing it.
+* {forward}`TauCeti.image_coe_spectrumBallClopens`: as a subset of $`\mathbb{C}`, this part is the
+  set of spectral values in the open disc.
+* {forward}`TauCeti.disjoint_sphere_spectrum_of_inter_closedBall_eq_singleton` and
+  {forward}`TauCeti.mem_spectrumBallClopens_iff_eq_of_inter_closedBall_eq_singleton`: if $`\mu` is
+  the only spectral value in the closed disc, the circle misses the spectrum and the part inside it
+  is $`\{\mu\}`.
+* {forward}`TauCeti.rieszIdempotent_spectrumBallClopens`: its Riesz idempotent is a circle integral
+  of the resolvent.
+* {forward}`TauCeti.continuousAt_rieszIdempotent_spectrumBallClopens`: continuity of the Riesz
+  idempotent of the part of the spectrum inside a fixed circle.
+* {forward}`TauCeti.eventually_nonempty_continuousLinearEquiv_range_rieszIdempotent_spectrumBallClopens`
+  and {forward}`TauCeti.eventually_finrank_range_rieszIdempotent_spectrumBallClopens_eq`: for
+  operators, the ranges of these idempotents are isomorphic for all nearby operators.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer, Chapter IV, §3.4.
-* D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19 (2010),
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer, Chapter IV, §3.4.
+* D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19 (2010),
   Theorem 9.1.
 -/
 
@@ -68,9 +74,10 @@ section Clopens
 variable {A : Type*} [Ring A] [Algebra ℂ A]
 
 open Classical in
-/-- The part of the spectrum of `a` inside the circle `sphere μ r`, as a clopen subset of the
-spectrum. It is the set of spectral values `x` with `dist x μ < r` whenever the circle misses the
-spectrum (`TauCeti.mem_spectrumBallClopens`), and `⊥` otherwise. -/
+/-- The part of the spectrum of {lean}`a` inside the circle {lean}`sphere μ r`, as a clopen subset
+of the spectrum. It is the set of spectral values $`x` with $`\operatorname{dist} x \mu < r`
+whenever the circle misses the spectrum ({forward}`TauCeti.mem_spectrumBallClopens`), and
+{lean}`(⊥ : Clopens (spectrum ℂ a))` otherwise. -/
 def spectrumBallClopens (a : A) (μ : ℂ) (r : ℝ) : Clopens (spectrum ℂ a) :=
   if h : Disjoint (sphere μ r) (spectrum ℂ a) then
     ⟨Subtype.val ⁻¹' ball μ r, isClopen_preimage_val isOpen_ball
@@ -89,8 +96,9 @@ theorem spectrumBallClopens_eq_bot_of_not_disjoint {a : A} {μ : ℂ} {r : ℝ}
     (h : ¬Disjoint (sphere μ r) (spectrum ℂ a)) : spectrumBallClopens a μ r = ⊥ := by
   rw [spectrumBallClopens, dite_eq_right h]
 
-/-- When the circle `sphere μ r` misses the spectrum of `a`, the part of the spectrum inside it,
-viewed in `ℂ`, is the set of spectral values in the open disc `ball μ r`. -/
+/-- When the circle {lean}`sphere μ r` misses the spectrum of {lean}`a`, the part of the spectrum
+inside it, viewed in $`\mathbb{C}`, is the set of spectral values in the open disc {lean}`ball μ r`.
+-/
 theorem image_coe_spectrumBallClopens {a : A} {μ : ℂ} {r : ℝ}
     (h : Disjoint (sphere μ r) (spectrum ℂ a)) :
     ((↑) '' (spectrumBallClopens a μ r : Set (spectrum ℂ a)) : Set ℂ) =
@@ -98,8 +106,8 @@ theorem image_coe_spectrumBallClopens {a : A} {μ : ℂ} {r : ℝ}
   ext z
   simp [mem_spectrumBallClopens h, and_comm]
 
-/-- If `μ` is the only spectral value of `a` in the closed disc `closedBall μ r` with `0 < r`, the
-circle `sphere μ r` misses the spectrum. -/
+/-- If {lean}`μ` is the only spectral value of {lean}`a` in the closed disc {lean}`closedBall μ r`
+with $`0 < r`, the circle {lean}`sphere μ r` misses the spectrum. -/
 theorem disjoint_sphere_spectrum_of_inter_closedBall_eq_singleton {a : A} {μ : ℂ} {r : ℝ}
     (hr : 0 < r) (hiso : spectrum ℂ a ∩ closedBall μ r = {μ}) :
     Disjoint (sphere μ r) (spectrum ℂ a) := Set.disjoint_left.2 fun z hz hσ ↦ by
@@ -108,8 +116,8 @@ theorem disjoint_sphere_spectrum_of_inter_closedBall_eq_singleton {a : A} {μ : 
   rw [hz', mem_sphere, dist_self] at hz
   exact hr.ne hz
 
-/-- If `μ` is the only spectral value of `a` in the closed disc `closedBall μ r` with `0 < r`, the
-part of the spectrum inside the circle `sphere μ r` is `{μ}`. -/
+/-- If {lean}`μ` is the only spectral value of {lean}`a` in the closed disc {lean}`closedBall μ r`
+with $`0 < r`, the part of the spectrum inside the circle {lean}`sphere μ r` is $`\{\mu\}`. -/
 theorem mem_spectrumBallClopens_iff_eq_of_inter_closedBall_eq_singleton {a : A} {μ : ℂ} {r : ℝ}
     (hr : 0 < r) (hiso : spectrum ℂ a ∩ closedBall μ r = {μ}) {x : spectrum ℂ a} :
     x ∈ spectrumBallClopens a μ r ↔ (x : ℂ) = μ := by
@@ -124,8 +132,8 @@ section Circles
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The cycle `C(μ, r) + C(μ, R) - C(μ, ρ)` winds once around the points inside the circle of
-radius `r`. -/
+/-- The cycle $`C(\mu, r) + C(\mu, R) - C(\mu, \rho)` winds once around the points inside the circle
+of radius {lean}`r`. -/
 private theorem windingNumber_circleCycle_add_sub_of_dist_lt {μ w : ℂ} {r ρ R : ℝ}
     (hr : dist w μ < r) (hρ : dist w μ < ρ) (hR : dist w μ < R) :
     windingNumber w (circleCycle μ r + circleCycle μ R - circleCycle μ ρ) = 1 := by
@@ -134,8 +142,8 @@ private theorem windingNumber_circleCycle_add_sub_of_dist_lt {μ w : ℂ} {r ρ 
     windingNumber_circleCycle_eq_one_of_dist_lt hρ]
   simp
 
-/-- The cycle `C(μ, r) + C(μ, R) - C(μ, ρ)` does not wind around the points of the annulus
-`r < |z - μ| < ρ`. -/
+/-- The cycle $`C(\mu, r) + C(\mu, R) - C(\mu, \rho)` does not wind around the points of the annulus
+$`r < |z - \mu| < \rho`. -/
 private theorem windingNumber_circleCycle_add_sub_of_lt_dist_of_dist_lt {μ w : ℂ} {r ρ R : ℝ}
     (hr₀ : 0 ≤ r) (hr : r < dist w μ) (hρ : dist w μ < ρ) (hR : dist w μ < R) :
     windingNumber w (circleCycle μ r + circleCycle μ R - circleCycle μ ρ) = 0 := by
@@ -144,8 +152,8 @@ private theorem windingNumber_circleCycle_add_sub_of_lt_dist_of_dist_lt {μ w : 
     windingNumber_circleCycle_eq_one_of_dist_lt hρ]
   simp
 
-/-- The cycle `C(μ, r) + C(μ, R) - C(μ, ρ)` winds once around the points of the annulus
-`ρ < |z - μ| < R`. -/
+/-- The cycle $`C(\mu, r) + C(\mu, R) - C(\mu, \rho)` winds once around the points of the annulus
+$`\rho < |z - \mu| < R`. -/
 private theorem windingNumber_circleCycle_add_sub_of_lt_dist {μ w : ℂ} {r ρ R : ℝ}
     (hr₀ : 0 ≤ r) (hρ₀ : 0 ≤ ρ) (hrρ : r ≤ ρ) (hρ : ρ < dist w μ) (hR : dist w μ < R) :
     windingNumber w (circleCycle μ r + circleCycle μ R - circleCycle μ ρ) = 1 := by
@@ -154,8 +162,8 @@ private theorem windingNumber_circleCycle_add_sub_of_lt_dist {μ w : ℂ} {r ρ 
     windingNumber_circleCycle_eq_zero_of_lt_dist hρ₀ hρ]
   simp
 
-/-- The integral over `C(μ, r) + C(μ, R) - C(μ, ρ)` of a function vanishing on the two outer
-circles is its integral over the circle of radius `r`. -/
+/-- The integral over $`C(\mu, r) + C(\mu, R) - C(\mu, \rho)` of a function vanishing on the two
+outer circles is its integral over the circle of radius {lean}`r`. -/
 private theorem integral_circleCycle_add_sub {μ : ℂ} {r ρ R : ℝ} (hρ : 0 ≤ ρ) (hR : 0 ≤ R)
     {f : ℂ → E} (hfρ : ∀ z ∈ sphere μ ρ, f z = 0) (hfR : ∀ z ∈ sphere μ R, f z = 0) :
     integral f (circleCycle μ r + circleCycle μ R - circleCycle μ ρ) = ∮ z in C(μ, r), f z := by
@@ -175,8 +183,8 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 omit [CompleteSpace A] in
 /-- In the configuration of the circle-integral formula below, the cycle
-`C(μ, r) + C(μ, R) - C(μ, ρ₃)` lies in the neighbourhood `ball μ ρ₁ ∪ (closedBall μ ρ₂)ᶜ` of the
-spectrum and misses the spectrum. -/
+$`C(\mu, r) + C(\mu, R) - C(\mu, \rho_3)` lies in the neighbourhood
+{lean}`ball μ ρ₁ ∪ (closedBall μ ρ₂)ᶜ` of the spectrum and misses the spectrum. -/
 private theorem isIn_circleCycle_add_sub {a : A} {μ : ℂ} {r ρ₁ ρ₂ ρ₃ R : ℝ}
     (hr : 0 ≤ r) (h₁ : r < ρ₁) (h₂ : ρ₁ < ρ₂) (h₃ : ρ₂ < ρ₃) (h₄ : ρ₃ < R)
     (hσ : ∀ z ∈ spectrum ℂ a, dist z μ < r ∨ ρ₃ < dist z μ ∧ dist z μ < R)
@@ -197,8 +205,9 @@ private theorem isIn_circleCycle_add_sub {a : A} {μ : ℂ} {r ρ₁ ρ₂ ρ₃
   · exact ⟨Or.inl (mem_ball.2 (by linarith [mem_sphere.1 hz])), h.notMem_of_mem_left hz⟩
 
 /-- The circle-integral formula for the Riesz idempotent of the part of the spectrum inside the
-circle of radius `r`, given radii `r < ρ₁ < ρ₂ < ρ₃ < R` such that every point of the spectrum lies
-inside the circle of radius `r` or in the annulus `ρ₃ < |z - μ| < R`. -/
+circle of radius {lean}`r`, given radii $`r < \rho_1 < \rho_2 < \rho_3 < R` such that every point of
+the spectrum lies inside the circle of radius {lean}`r` or in the annulus $`\rho_3 < |z - \mu| < R`.
+-/
 private theorem rieszIdempotent_spectrumBallClopens_of_lt {a : A} {μ : ℂ} {r ρ₁ ρ₂ ρ₃ R : ℝ}
     (hr : 0 ≤ r) (h₁ : r < ρ₁) (h₂ : ρ₁ < ρ₂) (h₃ : ρ₂ < ρ₃) (h₄ : ρ₃ < R)
     (hσ : ∀ z ∈ spectrum ℂ a, dist z μ < r ∨ ρ₃ < dist z μ ∧ dist z μ < R)
@@ -249,9 +258,9 @@ private theorem rieszIdempotent_spectrumBallClopens_of_lt {a : A} {μ : ℂ} {r 
     intro z hz
     simp [χ, not_lt.2 (show ρ₁ ≤ dist z μ by linarith [mem_sphere.1 hz])]
 
-/-- **The Riesz idempotent of the part of the spectrum inside a circle.** If the circle
-`sphere μ r` misses the spectrum of `a`, the Riesz idempotent of the part of the spectrum inside
-it is `(2πi)⁻¹ ∮_{|z - μ| = r} (z1 - a)⁻¹ dz`. -/
+/-- *The Riesz idempotent of the part of the spectrum inside a circle.* If the circle
+{lean}`sphere μ r` misses the spectrum of {lean}`a`, the Riesz idempotent of the part of the
+spectrum inside it is $`(2\pi i)^{-1} \oint_{|z - \mu| = r} (z 1 - a)^{-1} \, dz`. -/
 theorem rieszIdempotent_spectrumBallClopens {a : A} {μ : ℂ} {r : ℝ} (hr : 0 ≤ r)
     (h : Disjoint (sphere μ r) (spectrum ℂ a)) :
     rieszIdempotent a (spectrumBallClopens a μ r) =
@@ -277,9 +286,9 @@ theorem rieszIdempotent_spectrumBallClopens {a : A} {μ : ℂ} {r : ℝ} (hr : 0
   · exact Or.inl (by linarith)
   · exact Or.inr ⟨by linarith, hR⟩
 
-/-- **Continuity of Riesz idempotents.** If the circle `sphere μ r` misses the spectrum of `a`, the
-Riesz idempotent of the part of the spectrum inside the circle depends continuously on the
-element, at `a`. -/
+/-- *Continuity of Riesz idempotents.* If the circle {lean}`sphere μ r` misses the spectrum of
+{lean}`a`, the Riesz idempotent of the part of the spectrum inside the circle depends continuously
+on the element, at {lean}`a`. -/
 theorem continuousAt_rieszIdempotent_spectrumBallClopens {a : A} {μ : ℂ} {r : ℝ}
     (h : Disjoint (sphere μ r) (spectrum ℂ a)) :
     ContinuousAt (fun b ↦ rieszIdempotent b (spectrumBallClopens b μ r)) a := by
@@ -319,9 +328,10 @@ section Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Stability of spectral subspaces.** If the circle `sphere μ r` misses the spectrum of an
-operator `T`, then for every operator `S` near `T` in norm the range of the Riesz idempotent of the
-part of the spectrum of `S` inside the circle is isomorphic to that of `T`. -/
+/-- *Stability of spectral subspaces.* If the circle {lean}`sphere μ r` misses the spectrum of an
+operator {lean}`T`, then for every operator $`S` near {lean}`T` in norm the range of the Riesz
+idempotent of the part of the spectrum of $`S` inside the circle is isomorphic to that of {lean}`T`.
+-/
 theorem eventually_nonempty_continuousLinearEquiv_range_rieszIdempotent_spectrumBallClopens
     {T : E →L[ℂ] E} {μ : ℂ} {r : ℝ} (h : Disjoint (sphere μ r) (spectrum ℂ T)) :
     ∀ᶠ S in 𝓝 T, Nonempty ((rieszIdempotent T (spectrumBallClopens T μ r)).range ≃L[ℂ]
@@ -336,7 +346,7 @@ theorem eventually_nonempty_continuousLinearEquiv_range_rieszIdempotent_spectrum
     (fun p ↦ p.property) (P T))
 
 /-- The dimension of the spectral subspace of the part of the spectrum inside a circle missing the
-spectrum of `T` is the same for all operators near `T` in norm. -/
+spectrum of {lean}`T` is the same for all operators near {lean}`T` in norm. -/
 theorem eventually_finrank_range_rieszIdempotent_spectrumBallClopens_eq
     {T : E →L[ℂ] E} {μ : ℂ} {r : ℝ} (h : Disjoint (sphere μ r) (spectrum ℂ T)) :
     ∀ᶠ S in 𝓝 T, Module.finrank ℂ (rieszIdempotent S (spectrumBallClopens S μ r)).range =

@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.Normed.Ring.Ultra
 public import TauCeti.NumberTheory.Padics.Factorial
 
+set_option doc.verso true
+
 /-!
 # Factorial bounds without a normalization of the prime norm
 
 In an ultrametric field of characteristic zero, a prime of norm less than one determines
 the norm of every nonzero natural number. Legendre's bound consequently gives
-`‖p‖ ^ (n / (p - 1)) ≤ ‖n!‖`, with no normalization of `‖p‖`.
+$`\|p\|^{n / (p - 1)} \le \|n!\|`, with no normalization of $`\|p\|`.
 These estimates control factorial denominators in divided powers.
 
-The bound on the multiplicity of `p` in `n!` is Legendre's formula, used here in the form
-`TauCeti.multiplicity_factorial_le_div`.
+The bound on the multiplicity of $`p` in $`n!` is Legendre's formula, used here in the form
+{name}`TauCeti.multiplicity_factorial_le_div`.
 -/
 
 public section
@@ -37,7 +39,7 @@ theorem rpow_div_le_norm_factorial (hp : p.Prime) (hpC : ‖(p : C)‖ < 1) (m :
   exact Real.rpow_le_rpow_of_exponent_ge (norm_pos_iff.mpr (Nat.cast_ne_zero.mpr hp.ne_zero))
     hpC.le (multiplicity_factorial_le_div p m)
 
-/-- Inverse factorials grow at most geometrically with base `‖p‖ ^ (-(p - 1)⁻¹)`. -/
+/-- Inverse factorials grow at most geometrically with base $`\|p\|^{-(p - 1)^{-1}}`. -/
 theorem norm_inv_factorial_le_norm_natCast_rpow_pow (hp : p.Prime) (hpC : ‖(p : C)‖ < 1) (m : ℕ) :
     ‖(m.factorial : C)⁻¹‖ ≤ (‖(p : C)‖ ^ (-((p : ℝ) - 1)⁻¹)) ^ m := by
   have hp0 : 0 < ‖(p : C)‖ := norm_pos_iff.mpr (Nat.cast_ne_zero.mpr hp.ne_zero)

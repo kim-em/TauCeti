@@ -8,33 +8,36 @@ module
 import Mathlib.Analysis.Analytic.Constructions
 public import TauCeti.Analysis.Normed.Algebra.Logarithm.Inverse
 public import TauCeti.Analysis.Normed.Algebra.Logarithm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Baker--Campbell--Hausdorff map
 
-This file defines the germ at `(0, 0)` represented by
-`log (exp x * exp y)` in a complete normed `ℚ`-algebra. Using a germ records
+This file defines the germ at $`(0, 0)` represented by
+$`\log(\exp x \cdot \exp y)` in a complete normed $`\mathbb{Q}`-algebra. Using a germ records
 that this expression is a local logarithm; its values away from the origin
 have no mathematical role.
 
 The exponential of this germ is the product of the two exponentials. Its
 restrictions to either coordinate axis are the identity germ, and over a
-characteristic-zero nontrivially normed field with continuous `ℚ`-scalar multiplication
-(for instance `ℝ` or `ℂ`) its chosen representative is analytic at the origin.
+characteristic-zero nontrivially normed field with continuous $`\mathbb{Q}`-scalar multiplication
+(for instance $`\mathbb{R}` or $`\mathbb{C}`) its chosen representative is analytic at the origin.
 
 ## Main declarations
 
-* `NormedSpace.localBCH`: the local Baker--Campbell--Hausdorff germ.
-* `NormedSpace.localBCH_def`: its defining representative equation.
-* `NormedSpace.localBCH_sliceLeft` and `NormedSpace.localBCH_sliceRight`: the
+* {forward}`NormedSpace.localBCH`: the local Baker--Campbell--Hausdorff germ.
+* {forward}`NormedSpace.localBCH_def`: its defining representative equation.
+* {forward}`NormedSpace.localBCH_sliceLeft` and {forward}`NormedSpace.localBCH_sliceRight`: the
   endpoint equations.
-* `NormedSpace.localBCH_map_exp`: the local exponential equation.
-* `NormedSpace.analyticAt_localBCH_representative`: the defining representative
+* {forward}`NormedSpace.localBCH_map_exp`: the local exponential equation.
+* {forward}`NormedSpace.analyticAt_localBCH_representative`: the defining representative
   is analytic at the origin.
-* `NormedSpace.localBCH_tendsto`: the germ tends to zero at the origin.
-* `NormedSpace.eq_localBCH_of_tendsto_of_map_exp_eq`: uniqueness among germs
+* {forward}`NormedSpace.localBCH_tendsto`: the germ tends to zero at the origin.
+* {forward}`NormedSpace.eq_localBCH_of_tendsto_of_map_exp_eq`: uniqueness among germs
   tending to zero with the same exponential image.
-* `NormedSpace.map_localBCH`: continuous ring homomorphisms commute with the
+* {forward}`NormedSpace.map_localBCH`: continuous ring homomorphisms commute with the
   local BCH germ.
 -/
 
@@ -48,14 +51,14 @@ namespace NormedSpace
 
 variable (A : Type*) [NormedRing A]
 
-/-- The germ at `(0, 0)` represented by the local logarithm
-`fun p ↦ log (exp p.1 * exp p.2)` of `exp p.1 * exp p.2`. -/
+/-- The germ at $`(0, 0)` represented by the local logarithm
+{lean}`fun p : A × A ↦ log (exp p.1 * exp p.2)` of $`\exp(p_1) \exp(p_2)`. -/
 def localBCH [hR : NormedAlgebra ℚ A] [hA : CompleteSpace A] : Germ (𝓝 ((0, 0) : A × A)) A :=
   let _ := hR
   let _ := hA
   (fun p : A × A ↦ log (exp p.1 * exp p.2) : A × A → A)
 
-/-- `localBCH` is the germ of `fun p ↦ log (exp p.1 * exp p.2)`. -/
+/-- {name}`localBCH` is the germ of {lean}`fun p : A × A ↦ log (exp p.1 * exp p.2)`. -/
 theorem localBCH_def [NormedAlgebra ℚ A] [CompleteSpace A] :
     localBCH A =
       (↑(fun p : A × A ↦ log (exp p.1 * exp p.2)) :
@@ -72,7 +75,7 @@ section Analytic
 variable (𝕂 : Type*) [NontriviallyNormedField 𝕂] [CharZero 𝕂] [ContinuousSMul ℚ 𝕂]
   [NormedAlgebra 𝕂 A] [CompleteSpace A]
 
-/-- The representative defining `localBCH` is analytic at the origin. -/
+/-- The representative defining {name}`localBCH` is analytic at the origin. -/
 theorem analyticAt_localBCH_representative :
     AnalyticAt 𝕂 (fun p : A × A ↦ log (exp p.1 * exp p.2)) (0, 0) := by
   simpa [Function.comp_def] using (analyticAt_log_one 𝕂 A).comp_of_eq
@@ -122,7 +125,8 @@ theorem localBCH_tendsto : (localBCH A).Tendsto (𝓝 0) := by
       ((continuous_fst.tendsto ((0, 0) : A × A)).exp.mul (continuous_snd.tendsto (0, 0)).exp)
   simpa only [log_one, Function.comp_def] using (analyticAt_log_one ℚ A).continuousAt.tendsto.comp h
 
-/-- A germ tending to zero with the same exponential image as `localBCH` equals `localBCH`. -/
+/-- A germ tending to zero with the same exponential image as {name}`localBCH` equals
+{name}`localBCH`. -/
 theorem eq_localBCH_of_tendsto_of_map_exp_eq (f : Germ (𝓝 ((0, 0) : A × A)) A)
     (hf : f.Tendsto (𝓝 0)) (hmap : f.map exp = (localBCH A).map exp) : f = localBCH A := by
   induction f using Germ.inductionOn with

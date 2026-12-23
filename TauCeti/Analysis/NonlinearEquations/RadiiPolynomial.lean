@@ -13,52 +13,58 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Topology.MetricSpace.Contracting
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radii polynomial form of the Newton–Kantorovich theorem
 
-Computer-assisted proofs locate a zero of a map `F : X → Y` between Banach spaces near a
-numerical approximation `x₀` by choosing an injective approximate inverse `A : Y → X` of
-`DF(x₀)` and showing that the Newton-like operator `T x = x - A F(x)` is a contraction of a
-closed ball `B_r(x₀)` into itself. Zeros of `F` are exactly the fixed points of `T`.
+Computer-assisted proofs locate a zero of a map $`F : X \to Y` between Banach spaces near a
+numerical approximation $`x_0` by choosing an injective approximate inverse $`A : Y \to X` of
+$`DF(x_0)` and showing that the Newton-like operator $`T(x) = x - A F(x)` is a contraction of a
+closed ball $`B_r(x_0)` into itself. Zeros of $`F` are exactly the fixed points of $`T`.
 
-The general form bounds the derivative of `T` by a nondecreasing function of the distance to
-`x₀`: if `‖T x₀ - x₀‖ ≤ Y₀`, `‖DT(x)‖ ≤ g(‖x - x₀‖)` on `B_r(x₀)`,
-`Y₀ + ∫₀^r g ≤ r` and `g(r) < 1`, then `T` has a unique fixed point in `B_r(x₀)`. The integral
-appears because `‖T x - T x₀‖ ≤ ∫₀^‖x - x₀‖ g` (`TauCeti.norm_add_sub_sub_le_integral`), which
-is sharper than the Lipschitz bound `g(r) ‖x - x₀‖` used for the contraction.
+The general form bounds the derivative of $`T` by a nondecreasing function of the distance to
+$`x_0`: if $`\|T x_0 - x_0\| \le Y_0`, $`\|DT(x)\| \le g(\|x - x_0\|)` on $`B_r(x_0)`,
+$`Y_0 + \int_0^r g \le r` and $`g(r) < 1`, then $`T` has a unique fixed point in $`B_r(x_0)`. The
+integral appears because $`\|T(x) - T(x_0)\| \le \int_0^{\|x - x_0\|} g`
+({name}`TauCeti.norm_add_sub_sub_le_integral`), which is sharper than the Lipschitz bound
+$`g(r) \|x - x_0\|` used for the contraction.
 
-The radii polynomial theorem is the case `g(s) = Z₁ + Z₂ s`, where `Z₁` bounds
-`‖I - A DF(x₀)‖` and `Z₂` is a Lipschitz constant for `A DF` at `x₀`: the conditions become
-`Y₀ + Z₁ r + Z₂ r² / 2 ≤ r` and `Z₁ + Z₂ r < 1`.
+The radii polynomial theorem is the case $`g(s) = Z_1 + Z_2 s`, where $`Z_1` bounds
+$`\|I - A\, DF(x_0)\|` and $`Z_2` is a Lipschitz constant for $`A\, DF` at $`x_0`: the conditions
+become $`Y_0 + Z_1 r + Z_2 r^2 / 2 \le r` and $`Z_1 + Z_2 r < 1`.
 
 ## Main results
 
-* `TauCeti.existsUnique_fixedPoint_of_norm_fderiv_le`: the fixed point theorem for `T` with a
-  nondecreasing derivative bound `g`.
-* `ContinuousLinearMap.existsUnique_eq_zero_of_norm_id_sub_comp_fderiv_le`: the corresponding
-  zero-finding theorem for `F` and an injective `A`.
-* `ContinuousLinearMap.existsUnique_eq_zero_of_radii_polynomial`: the radii polynomial form of the
-  Newton–Kantorovich theorem.
+* {forward}`TauCeti.existsUnique_fixedPoint_of_norm_fderiv_le`: the fixed point theorem for $`T`
+  with a nondecreasing derivative bound $`g`.
+* {forward}`ContinuousLinearMap.existsUnique_eq_zero_of_norm_id_sub_comp_fderiv_le`: the
+  corresponding zero-finding theorem for $`F` and an injective $`A`.
+* {forward}`ContinuousLinearMap.existsUnique_eq_zero_of_radii_polynomial`: the radii polynomial form
+  of the Newton–Kantorovich theorem.
 
 ## Implementation notes
 
-All balls are closed. The zero-finding theorems do not assume that `F` is differentiable, let
-alone `C¹`: since `fderiv` is `0` where `F` is not differentiable, the bound
-`‖I - A DF(x)‖ < 1` already forces differentiability on `B_r(x₀)`. A bound on
-`A (DF(x) - DF(x₀))` over a larger ball `B_R(x₀)`, `r ≤ R`, restricts to `B_r(x₀)`, and the
-radius may be `0`.
+All balls are closed. The zero-finding theorems do not assume that $`F` is differentiable, let
+alone $`C^1`: since {name}`fderiv` is $`0` where $`F` is not differentiable, the bound
+$`\|I - A\, DF(x)\| < 1` already forces differentiability on $`B_r(x_0)`. A bound on
+$`A (DF(x) - DF(x_0))` over a larger ball $`B_R(x_0)`, $`r \le R`, restricts to $`B_r(x_0)`, and the
+radius may be $`0`.
 
-The contraction argument in `TauCeti.existsUnique_fixedPoint_of_norm_fderiv_le` is adapted from
-B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>), file
-`NASC/VerifiedComputation/Enclosures.lean`, through the existence proof of Plum's theorem in
-`TauCeti.Analysis.Calculus.PlumEnclosure`.
+The contraction argument in {forward}`TauCeti.existsUnique_fixedPoint_of_norm_fderiv_le` is adapted
+from B. Braams, [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), file
+[NASC/VerifiedComputation/Enclosures.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/VerifiedComputation/Enclosures.lean),
+through the existence proof of Plum's theorem in
+{module -checked}`TauCeti.Analysis.Calculus.PlumEnclosure`.
 
 ## References
 
-* J. B. van den Berg and J.-P. Lessard, *Rigorous numerics in dynamics*, Notices Amer. Math. Soc.
+* J. B. van den Berg and J.-P. Lessard, _Rigorous numerics in dynamics_, Notices Amer. Math. Soc.
   62 (2015), 1057–1061.
-* S. Day, J.-P. Lessard and K. Mischaikow, *Validated continuation for equilibria of PDEs*,
+* S. Day, J.-P. Lessard and K. Mischaikow, _Validated continuation for equilibria of PDEs_,
   SIAM J. Numer. Anal. 45 (2007), 1398–1424.
 -/
 
@@ -71,10 +77,10 @@ namespace TauCeti
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **A fixed point theorem with a derivative bound.** Let `T` be differentiable on the closed
-ball of radius `r ≥ 0` about `x₀`, with `‖T x₀ - x₀‖ ≤ Y₀` and `‖DT(x)‖ ≤ g(‖x - x₀‖)` there,
-where `g` is nondecreasing on `[0, r]`. If `Y₀ + ∫₀^r g ≤ r` and `g(r) < 1`, then `T` has a
-unique fixed point in that ball. -/
+/-- *A fixed point theorem with a derivative bound.* Let {lean}`T` be differentiable on the closed
+ball of radius $`r \ge 0` about {lean}`x₀`, with {lean}`‖T x₀ - x₀‖ ≤ Y₀` and
+$`\|DT(x)\| \le g(\|x - x_0\|)` there, where {lean}`g` is nondecreasing on $`[0, r]`. If
+$`Y_0 + \int_0^r g \le r` and $`g(r) < 1`, then {lean}`T` has a unique fixed point in that ball. -/
 theorem existsUnique_fixedPoint_of_norm_fderiv_le [CompleteSpace X] {T : X → X} {x₀ : X}
     {r Y₀ : ℝ} {g : ℝ → ℝ} (hr : 0 ≤ r) (hg : MonotoneOn g (Icc 0 r))
     (hT : ∀ x ∈ closedBall x₀ r, DifferentiableAt ℝ T x) (hY₀ : ‖T x₀ - x₀‖ ≤ Y₀)
@@ -132,11 +138,12 @@ namespace ContinuousLinearMap
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- **The Newton–Kantorovich theorem with a derivative bound.** Let `A` be an injective continuous
-linear map with `‖A F(x₀)‖ ≤ Y₀` and `‖I - A DF(x)‖ ≤ g(‖x - x₀‖)` on the closed ball of radius
-`r ≥ 0` about `x₀`, where `g` is nondecreasing on `[0, r]`. If `Y₀ + ∫₀^r g ≤ r` and `g(r) < 1`,
-then `F` has a unique zero in that ball. Differentiability of `F` on the ball is not assumed: it
-follows from `g(r) < 1`, since `fderiv` is `0` at a point where `F` is not differentiable. -/
+/-- *The Newton–Kantorovich theorem with a derivative bound.* Let {lean}`A` be an injective
+continuous linear map with $`\|A F(x_0)\| \le Y_0` and $`\|I - A\, DF(x)\| \le g(\|x - x_0\|)` on
+the closed ball of radius $`r \ge 0` about {lean}`x₀`, where {lean}`g` is nondecreasing on
+$`[0, r]`. If $`Y_0 + \int_0^r g \le r` and $`g(r) < 1`, then {lean}`F` has a unique zero in that
+ball. Differentiability of {lean}`F` on the ball is not assumed: it follows from $`g(r) < 1`, since
+{name}`fderiv` is $`0` at a point where {lean}`F` is not differentiable. -/
 theorem existsUnique_eq_zero_of_norm_id_sub_comp_fderiv_le [CompleteSpace X] {F : X → Y}
     (A : Y →L[ℝ] X) (hA : Function.Injective A) {x₀ : X} {r Y₀ : ℝ} {g : ℝ → ℝ} (hr : 0 ≤ r)
     (hg : MonotoneOn g (Icc 0 r)) (hY₀ : ‖A (F x₀)‖ ≤ Y₀)
@@ -166,10 +173,11 @@ theorem existsUnique_eq_zero_of_norm_id_sub_comp_fderiv_le [CompleteSpace X] {F 
     (fun x hx ↦ by rw [(hTd hx).fderiv]; exact hZ x hx) hrad hcontr
   simpa only [hfix] using h
 
-/-- **The radii polynomial form of the Newton–Kantorovich theorem.** Let `A` be an injective
-continuous linear map with `‖A F(x₀)‖ ≤ Y₀`, `‖I - A DF(x₀)‖ ≤ Z₁` and
-`‖A (DF(x) - DF(x₀))‖ ≤ Z₂ ‖x - x₀‖` on the closed ball of radius `r ≥ 0` about `x₀`. If
-`Y₀ + Z₁ r + Z₂ r² / 2 ≤ r` and `Z₁ + Z₂ r < 1`, then `F` has a unique zero in that ball. -/
+/-- *The radii polynomial form of the Newton–Kantorovich theorem.* Let {lean}`A` be an injective
+continuous linear map with $`\|A F(x_0)\| \le Y_0`, $`\|I - A\, DF(x_0)\| \le Z_1` and
+$`\|A (DF(x) - DF(x_0))\| \le Z_2 \|x - x_0\|` on the closed ball of radius $`r \ge 0` about
+{lean}`x₀`. If $`Y_0 + Z_1 r + Z_2 r^2 / 2 \le r` and $`Z_1 + Z_2 r < 1`, then {lean}`F` has a
+unique zero in that ball. -/
 theorem existsUnique_eq_zero_of_radii_polynomial [CompleteSpace X] {F : X → Y}
     (A : Y →L[ℝ] X) (hA : Function.Injective A) {x₀ : X} {r Y₀ Z₁ Z₂ : ℝ} (hr : 0 ≤ r)
     (hY₀ : ‖A (F x₀)‖ ≤ Y₀)

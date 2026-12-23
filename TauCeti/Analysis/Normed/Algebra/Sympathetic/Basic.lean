@@ -9,42 +9,49 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.Algebra.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sympathetic algebras
 
-Let `C` be a normed field and `p` a natural number (in the intended application, `C` is the
-completion of an algebraic closure of a `p`-adic field). Following Colmez, a commutative Banach
-`C`-algebra `Λ` is *sympathetic* when
+Let $`C` be a normed field and $`p` a natural number (in the intended application, $`C` is the
+completion of an algebraic closure of a $`p`-adic field). Following Colmez, a commutative Banach
+$`C`-algebra $`\Lambda` is _sympathetic_ when
 
-* its norm is spectral, that is power-multiplicative: `‖x ^ n‖ = ‖x‖ ^ n` for `n ≥ 1`;
-* it is connected: `Λ` is nonzero and `0` and `1` are its only idempotents (equivalently, its
-  spectrum is connected);
-* every element of the open unit ball around `1` has a `p`-th root.
+* its norm is spectral, that is power-multiplicative: $`\|x^n\| = \|x\|^n` for $`n \ge 1`;
+* it is connected: $`\Lambda` is nonzero and $`0` and $`1` are its only idempotents (equivalently,
+  its spectrum is connected);
+* every element of the open unit ball around $`1` has a $`p`-th root.
 
-Colmez and Nizioł add two conditions, which make the category behave well when the residue field
-of `C` is countable: the continuous `C`-algebra maps `Λ → C` (the `C`-valued points) separate
-the elements of `Λ`, and `Λ` is of countable type, the span of a sequence being dense.
+Colmez and Nizioł add two conditions, which make the category behave well when the residue field of
+$`C` is countable: the continuous $`C`-algebra maps $`\Lambda \to C` (the $`C`-valued points)
+separate the elements of $`\Lambda`, and $`\Lambda` is of countable type, the span of a sequence
+being dense.
 
-Sympathetic algebras with continuous `C`-algebra maps form the category
-`TauCeti.SympatheticAlgebra p C`. Its covariant functors to `ℚ_p`-vector spaces are the
-sympathetic Vector Spaces on which Banach–Colmez spaces are built. When `C` is complete and
-algebraically closed, `C` itself is a sympathetic algebra (`TauCeti.SympatheticAlgebra.point`), the
-point at which those functors are evaluated to recover their `C`-points.
+Sympathetic algebras with continuous $`C`-algebra maps form the category
+{forward}`TauCeti.SympatheticAlgebra` of $`p` and $`C`. Its covariant functors to
+$`\mathbb{Q}_p`-vector spaces are the sympathetic Vector Spaces on which Banach–Colmez spaces are
+built. When $`C` is complete and algebraically closed, $`C` itself is a sympathetic algebra
+({forward}`TauCeti.SympatheticAlgebra.point`), the point at which those functors are evaluated to
+recover their $`C`-points.
 
 ## Main definitions
 
-* `TauCeti.IsSympathetic p C Λ`: the normed `C`-algebra `Λ` is sympathetic.
-* `TauCeti.SympatheticAlgebra p C`: the category of sympathetic Banach `C`-algebras, with
-  continuous `C`-algebra homomorphisms as morphisms.
-* `TauCeti.SympatheticAlgebra.point p C`: the field `C` as a sympathetic algebra over itself.
+* {forward}`TauCeti.IsSympathetic` of $`p`, $`C` and $`\Lambda`: the normed $`C`-algebra
+  $`\Lambda` is sympathetic.
+* {forward}`TauCeti.SympatheticAlgebra` of $`p` and $`C`: the category of sympathetic Banach
+  $`C`-algebras, with continuous $`C`-algebra homomorphisms as morphisms.
+* {forward}`TauCeti.SympatheticAlgebra.point` of $`p` and $`C`: the field $`C` as a sympathetic
+  algebra over itself.
 
 ## References
 
-* P. Colmez, *Espaces de Banach de dimension finie*, J. Inst. Math. Jussieu 1 (2002), 331–439,
+* P. Colmez, _Espaces de Banach de dimension finie_, J. Inst. Math. Jussieu 1 (2002), 331–439,
   §2.
-* P. Colmez and W. Nizioł, *On the cohomology of `p`-adic analytic spaces, II: The
-  `C_st`-conjecture* (2025), §3.1.1 and footnote 6.
+* P. Colmez and W. Nizioł, *On the cohomology of $`p`-adic analytic spaces, II: The
+  $`C_{\mathrm{st}}`-conjecture* (2025), §3.1.1 and footnote 6.
 -/
 
 public section
@@ -55,31 +62,31 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- A normed commutative `C`-algebra `Λ` is **sympathetic** (Colmez; with the two extra conditions
-of Colmez–Nizioł) when its norm is power-multiplicative, it is connected, the `p`-th power map
-hits every element at distance less than `1` from `1`, its `C`-valued points separate its
-elements, and it is of countable type. Completeness is not part of this predicate; the objects of
-`TauCeti.SympatheticAlgebra p C` are complete. -/
+/-- A normed commutative {lean}`C`-algebra {lean}`Λ` is *sympathetic* (Colmez; with the two extra
+conditions of Colmez–Nizioł) when its norm is power-multiplicative, it is connected, the
+{lean}`p`-th power map hits every element at distance less than $`1` from $`1`, its {lean}`C`-valued
+points separate its elements, and it is of countable type. Completeness is not part of this
+predicate; the objects of {lean}`TauCeti.SympatheticAlgebra p C` are complete. -/
 structure IsSympathetic (p : ℕ) (C : Type u) (Λ : Type v) [NormedField C] [NormedCommRing Λ]
     [NormedAlgebra C Λ] : Prop where
-  /-- The norm is spectral: `‖x ^ n‖ = ‖x‖ ^ n` for `n ≥ 1`. -/
+  /-- The norm is spectral: $`\|x^n\| = \|x\|^n` for $`n \ge 1`. -/
   isPowMul_norm : IsPowMul (norm : Λ → ℝ)
   /-- A connected algebra is nonzero. -/
   nontrivial : Nontrivial Λ
-  /-- A connected algebra has no idempotents other than `0` and `1`. -/
+  /-- A connected algebra has no idempotents other than $`0` and $`1`. -/
   eq_zero_or_eq_one_of_isIdempotentElem : ∀ e : Λ, IsIdempotentElem e → e = 0 ∨ e = 1
-  /-- Every element at distance less than `1` from `1` is a `p`-th power. -/
+  /-- Every element at distance less than $`1` from $`1` is a {lean}`p`-th power. -/
   exists_pow_eq : ∀ x : Λ, ‖x - 1‖ < 1 → ∃ y : Λ, y ^ p = x
-  /-- The continuous `C`-algebra maps `Λ → C` separate the elements of `Λ`. -/
+  /-- The continuous {lean}`C`-algebra maps $`\Lambda \to C` separate the elements of {lean}`Λ`. -/
   exists_apply_ne_zero : ∀ x : Λ, x ≠ 0 → ∃ φ : Λ →A[C] C, φ x ≠ 0
-  /-- `Λ` is of countable type: some sequence has dense `C`-linear span. -/
+  /-- {lean}`Λ` is of countable type: some sequence has dense {lean}`C`-linear span. -/
   exists_dense_span : ∃ v : ℕ → Λ, Dense (Submodule.span C (Set.range v) : Set Λ)
 
 namespace IsSympathetic
 
 variable {p : ℕ} {C : Type u} {Λ : Type v} [NormedField C] [NormedCommRing Λ] [NormedAlgebra C Λ]
 
-/-- The `C`-valued points of a sympathetic algebra are jointly injective. -/
+/-- The {lean}`C`-valued points of a sympathetic algebra are jointly injective. -/
 theorem eq_of_forall_apply_eq (h : IsSympathetic p C Λ) {x y : Λ}
     (hxy : ∀ φ : Λ →A[C] C, φ x = φ y) : x = y := by
   by_contra hne
@@ -90,8 +97,8 @@ end IsSympathetic
 
 variable (p : ℕ) (C : Type u) [NormedField C]
 
-/-- An algebraically closed normed field `C` is a sympathetic algebra over itself, for every
-`p ≠ 0`. -/
+/-- An algebraically closed normed field {lean}`C` is a sympathetic algebra over itself, for every
+$`p \ne 0`. -/
 theorem isSympathetic_self [IsAlgClosed C] (hp : p ≠ 0) : IsSympathetic p C C where
   isPowMul_norm x n _ := _root_.norm_pow x n
   nontrivial := inferInstance
@@ -103,9 +110,9 @@ theorem isSympathetic_self [IsAlgClosed C] (hp : p ≠ 0) : IsSympathetic p C C 
       fun v => ⟨v, mul_one v⟩]
     exact dense_univ⟩
 
-/-- **The category of sympathetic algebras** over `C`: complete normed commutative `C`-algebras
-that are sympathetic (`TauCeti.IsSympathetic`). Its morphisms are the continuous `C`-algebra
-homomorphisms. -/
+/-- *The category of sympathetic algebras* over {lean}`C`: complete normed commutative
+{lean}`C`-algebras that are sympathetic ({name}`TauCeti.IsSympathetic`). Its morphisms are the
+continuous {lean}`C`-algebra homomorphisms. -/
 structure SympatheticAlgebra where
   /-- The underlying Banach algebra. -/
   carrier : Type v
@@ -125,17 +132,17 @@ instance : CoeSort (SympatheticAlgebra.{u, v} p C) (Type v) := ⟨carrier⟩
 
 attribute [coe] carrier
 
-/-- The sympathetic algebra given by a complete sympathetic normed `C`-algebra. -/
+/-- The sympathetic algebra given by a complete sympathetic normed {lean}`C`-algebra. -/
 abbrev of (Λ : Type v) [NormedCommRing Λ] [NormedAlgebra C Λ] [CompleteSpace Λ]
     (h : IsSympathetic p C Λ) : SympatheticAlgebra.{u, v} p C :=
   ⟨Λ, h⟩
 
 variable {Λ Λ' Λ'' : SympatheticAlgebra.{u, v} p C}
 
-/-- A morphism of sympathetic algebras: a continuous `C`-algebra homomorphism. -/
+/-- A morphism of sympathetic algebras: a continuous {lean}`C`-algebra homomorphism. -/
 @[ext]
 structure Hom (Λ Λ' : SympatheticAlgebra.{u, v} p C) where
-  /-- The underlying continuous `C`-algebra homomorphism. -/
+  /-- The underlying continuous {lean}`C`-algebra homomorphism. -/
   hom : Λ →A[C] Λ'
 
 instance : Category (SympatheticAlgebra.{u, v} p C) where
@@ -156,7 +163,7 @@ theorem hom_comp (f : Λ ⟶ Λ') (g : Λ' ⟶ Λ'') : (f ≫ g).hom = g.hom.com
 theorem hom_ext {f f' : Λ ⟶ Λ'} (h : f.hom = f'.hom) : f = f' :=
   Hom.ext h
 
-/-- The morphism of sympathetic algebras given by a continuous `C`-algebra homomorphism. -/
+/-- The morphism of sympathetic algebras given by a continuous {lean}`C`-algebra homomorphism. -/
 abbrev ofHom (f : Λ →A[C] Λ') : Λ ⟶ Λ' :=
   ⟨f⟩
 
@@ -169,8 +176,8 @@ theorem ofHom_hom (f : Λ ⟶ Λ') : ofHom f.hom = f :=
   (rfl)
 
 variable (p C) in
-/-- **The point**: a complete, algebraically closed normed field `C` as a sympathetic algebra
-over itself. Evaluating a sympathetic Vector Space here gives its `C`-points. -/
+/-- *The point*: a complete, algebraically closed normed field {lean}`C` as a sympathetic algebra
+over itself. Evaluating a sympathetic Vector Space here gives its {lean}`C`-points. -/
 abbrev point [CompleteSpace C] [IsAlgClosed C] [NeZero p] : SympatheticAlgebra.{u, u} p C :=
   of C (isSympathetic_self p C (NeZero.ne p))
 

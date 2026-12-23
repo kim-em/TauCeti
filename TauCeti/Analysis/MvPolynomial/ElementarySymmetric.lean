@@ -10,26 +10,31 @@ public import TauCeti.Analysis.MvPolynomial.Jacobian
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of the elementary symmetric functions
 
-Over a nontrivially normed field `𝕜`, the elementary symmetric function
-`σ_{k+1}(μ) = e_{k+1}(μ)` of `μ : σ → 𝕜` is differentiable, and its partial derivative in the
-`i`-th coordinate is `σ_{k;i}(μ)`, the value of `e_k` with the `i`-th entry of `μ` set to zero:
+Over a nontrivially normed field $`\mathbb{k}`, the elementary symmetric function
+$`\sigma_{k+1}(\mu) = e_{k+1}(\mu)` of $`\mu : \sigma \to \mathbb{k}` is differentiable, and its
+partial derivative in the $`i`-th coordinate is $`\sigma_{k;i}(\mu)`, the value of $`e_k` with the
+$`i`-th entry of $`\mu` set to zero:
 
-`∂σ_{k+1}/∂μ_i = σ_{k;i}`.
+$`\partial\sigma_{k+1}/\partial\mu_i = \sigma_{k;i}`.
 
-This is the analytic form of `TauCeti.eval_pderiv_esymm_succ`. It is the gradient of `σ_{k+1}`
-that enters the ellipticity of the Hessian operators `σ_k^{1/k}` on the Gårding cones and the
-concavity of Hessian quotients. The derivative of `σ_0 = 1` is zero (`MvPolynomial.esymm_zero`).
+This is the analytic form of {name}`TauCeti.eval_pderiv_esymm_succ`. It is the gradient of
+$`\sigma_{k+1}` that enters the ellipticity of the Hessian operators $`\sigma_k^{1/k}` on the
+Gårding cones and the concavity of Hessian quotients. The derivative of $`\sigma_0 = 1` is zero
+({name}`MvPolynomial.esymm_zero`).
 
 ## Main results
 
-* `TauCeti.hasFDerivAt_eval_esymm_succ`: the Fréchet derivative of `σ_{k+1}` at `μ` is
-  `v ↦ ∑_i σ_{k;i}(μ) v_i`.
-* `TauCeti.fderiv_eval_esymm_succ_single`: the partial derivative `∂σ_{k+1}/∂μ_i (μ)` is
-  `σ_{k;i}(μ)`.
+* {forward}`TauCeti.hasFDerivAt_eval_esymm_succ`: the Fréchet derivative of $`\sigma_{k+1}` at
+  $`\mu` is $`v \mapsto \sum_i \sigma_{k;i}(\mu) v_i`.
+* {forward}`TauCeti.fderiv_eval_esymm_succ_single`: the partial derivative
+  $`\partial\sigma_{k+1}/\partial\mu_i (\mu)` is $`\sigma_{k;i}(\mu)`.
 -/
 
 public section
@@ -40,25 +45,26 @@ namespace TauCeti
 
 variable {𝕜 σ : Type*} [NontriviallyNormedField 𝕜] [Fintype σ] [DecidableEq σ]
 
-/-- **The derivative of an elementary symmetric function**: the Fréchet derivative of
-`σ_{k+1}` at `μ` is `v ↦ ∑_i σ_{k;i}(μ) v_i`, where `σ_{k;i}(μ)` is the value of `e_k` with the
-`i`-th entry of `μ` set to zero. -/
+/-- *The derivative of an elementary symmetric function*: the Fréchet derivative of $`\sigma_{k+1}`
+at {lean}`μ` is $`v \mapsto \sum_i \sigma_{k;i}(\mu) v_i`, where $`\sigma_{k;i}(\mu)` is the value
+of $`e_k` with the $`i`-th entry of {lean}`μ` set to zero. -/
 theorem hasFDerivAt_eval_esymm_succ (μ : σ → 𝕜) (k : ℕ) :
     HasFDerivAt (fun ν ↦ eval ν (esymm σ 𝕜 (k + 1)))
       (∑ i, eval (update μ i 0) (esymm σ 𝕜 k) •
         (ContinuousLinearMap.proj i : (σ → 𝕜) →L[𝕜] 𝕜)) μ := by
   simpa only [eval_pderiv_esymm_succ] using (esymm σ 𝕜 (k + 1)).hasFDerivAt_eval μ
 
-/-- **The partial derivatives of an elementary symmetric function**:
-`∂σ_{k+1}/∂μ_i (μ) = σ_{k;i}(μ)`, the value of `e_k` with the `i`-th entry of `μ` set to zero. -/
+/-- *The partial derivatives of an elementary symmetric function*:
+$`\partial\sigma_{k+1}/\partial\mu_i (\mu) = \sigma_{k;i}(\mu)`, the value of $`e_k` with the
+{lean}`i`-th entry of {lean}`μ` set to zero. -/
 @[simp]
 theorem fderiv_eval_esymm_succ_single (μ : σ → 𝕜) (i : σ) (k : ℕ) :
     fderiv 𝕜 (fun ν ↦ eval ν (esymm σ 𝕜 (k + 1))) μ (Pi.single i 1) =
       eval (update μ i 0) (esymm σ 𝕜 k) := by
   simp [(hasFDerivAt_eval_esymm_succ μ k).fderiv, Pi.single_apply]
 
-/-- The restriction of the elementary symmetric function of degree `j + 1` to the coordinate
-line through `μ` in direction `i` has derivative `σ_{j;i}(μ)` at zero. -/
+/-- The restriction of the elementary symmetric function of degree $`j + 1` to the coordinate
+line through {lean}`μ` in direction {lean}`i` has derivative $`\sigma_{j;i}(\mu)` at zero. -/
 theorem hasDerivAt_esymm_coordinate (μ : σ → 𝕜) (i : σ) (j : ℕ) :
     HasDerivAt (fun t : 𝕜 ↦ eval (μ + t • Pi.single i 1) (esymm σ 𝕜 (j + 1)))
       (eval (update μ i 0) (esymm σ 𝕜 j)) 0 := by

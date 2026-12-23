@@ -9,24 +9,28 @@ public import Mathlib.Analysis.Normed.Field.Basic
 
 import Mathlib.Algebra.Order.GroupWithZero.Basic
 import Mathlib.Analysis.Normed.Group.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequences with a power recursion cannot decay at the negative end
 
-Let `x : ℤ → 𝕜` be a sequence in a normed division ring with `x i ^ Q = x (i + d)` for all `i`,
-where `d` is positive. Going back by `d` steps takes a `Q`-th root, so the norms along a backward
-progression stay bounded below by `min 1 ‖x i‖`. Hence such a sequence is zero if it tends to zero
-at `-∞`. This is the mechanism that rules out nonzero sections of a negative twist on a ring of
-power series in characteristic `p`, where `Q` is a power of `p`.
+Let $`x : \mathbb{Z} \to \mathbb{k}` be a sequence in a normed division ring with
+$`x i^Q = x (i + d)` for all $`i`, where $`d` is positive. Going back by $`d` steps takes a $`Q`-th
+root, so the norms along a backward progression stay bounded below by $`\min 1 \|x i\|`. Hence such
+a sequence is zero if it tends to zero at $`-\infty`. This is the mechanism that rules out nonzero
+sections of a negative twist on a ring of power series in characteristic $`p`, where $`Q` is a power
+of $`p`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_pow_eq_of_tendsto_atBot`: a sequence with `x i ^ Q = x (i + d)` for all `i`
-  that tends to zero at `-∞` is zero.
+* {forward}`TauCeti.eq_zero_of_pow_eq_of_tendsto_atBot`: a sequence with $`x i^Q = x (i + d)` for
+  all $`i` that tends to zero at $`-\infty` is zero.
 
 ## References
 
-L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
 arXiv:2102.13459 (2021).
 -/
 
@@ -38,7 +42,7 @@ public section
 
 variable {𝕜 : Type*} [NormedDivisionRing 𝕜]
 
-/-- Along the backward progression `i - d * k`, the norms stay above `min 1 ‖x i‖`. -/
+/-- Along the backward progression $`i - d \cdot k`, the norms stay above {lean}`min 1 ‖x i‖`. -/
 private theorem min_one_norm_le_norm_of_pow_eq {Q d : ℕ} {x : ℤ → 𝕜}
     (hx : ∀ i, x i ^ Q = x (i + d)) (i : ℤ) (k : ℕ) :
     min 1 ‖x i‖ ≤ ‖x (i - ((d * k : ℕ) : ℤ))‖ := by
@@ -61,8 +65,8 @@ private theorem min_one_norm_le_norm_of_pow_eq {Q d : ℕ} {x : ℤ → 𝕜}
     have h2 := pow_le_of_le_one (norm_nonneg (x (i - ((d * (k + 1) : ℕ) : ℤ)))) h1.le hQ.ne'
     linarith
 
-/-- A sequence `x : ℤ → 𝕜` with `x i ^ Q = x (i + d)` for all `i` and some `d > 0` is zero as soon
-as it tends to zero at `-∞`. -/
+/-- A sequence $`x : \mathbb{Z} \to \mathbb{k}` with $`x i^Q = x (i + d)` for all $`i` and some
+$`d > 0` is zero as soon as it tends to zero at $`-\infty`. -/
 theorem eq_zero_of_pow_eq_of_tendsto_atBot {Q d : ℕ} (hd : 0 < d) {x : ℤ → 𝕜}
     (hx : ∀ i, x i ^ Q = x (i + d)) (hdecay : Tendsto x atBot (𝓝 0)) : x = 0 := by
   funext i

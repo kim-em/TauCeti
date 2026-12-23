@@ -10,14 +10,16 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.MellinTransform.Basic
 
+set_option doc.verso true
+
 /-!
 # One-sided Mellin bounds on windows
 
-The weighted positive-part integral on `[Y, Y ^ L]` becomes an exponentially weighted
-integral on `[U, L * U]` under `Y = exp U`, by `TauCeti.intervalIntegral_mul_exp_comp_exp`. A
-pointwise power bound on arbitrarily far-out windows implies a subpower bound for the
-positive-part integrals on such windows. These are the two forms of localization needed to
-pass from Laplace to Mellin criteria.
+The weighted positive-part integral on $`[Y, Y^L]` becomes an exponentially weighted integral on
+$`[U, L \cdot U]` under $`Y = \exp U`, by {name}`TauCeti.intervalIntegral_mul_exp_comp_exp`. A
+pointwise power bound on arbitrarily far-out windows implies a subpower bound for the positive-part
+integrals on such windows. These are the two forms of localization needed to pass from Laplace to
+Mellin criteria.
 -/
 
 public section
@@ -40,7 +42,7 @@ theorem frequently_integral_mul_rpow_le_rpow_iff (g : ℝ → ℝ) (L θ η : �
     Real.exp_mul]
 
 /-- An upper power bound on arbitrarily far-out scale windows gives arbitrarily far-out windows
-on which the weighted positive-part integral is at most `Y ^ η`, for any `η > 0`. -/
+on which the weighted positive-part integral is at most $`Y^{\eta}`, for any $`\eta > 0`. -/
 theorem HasWindows.frequently_integral_mul_rpow_le_rpow {G : ℝ → ℝ} {L C θ η : ℝ}
     (h : HasWindows {y | G y ≤ C * y ^ θ} L) (hη : 0 < η) :
     ∃ᶠ Y in atTop, (∫ y in Y..(Y ^ L), max (G y) 0 * y ^ (-(θ + 1))) ≤ Y ^ η := by

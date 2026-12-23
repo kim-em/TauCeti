@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finsupp.Defs
 public import TauCeti.Analysis.LaplaceTransform.Mellin
 
+set_option doc.verso true
+
 /-!
 # Mellin transforms of weighted real parts
 
@@ -15,7 +17,8 @@ If a family of complex inputs is paired by conjugation, the Mellin transform of 
 real-weighted sum of their real parts is the same sum of the pairwise averaged transforms.
 The logarithmic variable makes this a one-sided Laplace transform, with absolute convergence
 included. The formula applies to families of Riesz remainders paired by character inversion,
-as in `Deduction.Gm` and `Deduction.Gchi_conj` in Levent Alpöge's
+as in the external project's definition Deduction.Gm and its conjugation lemma for Deduction.Gchi
+in Levent Alpöge's
 [formalization](https://github.com/leanprover-community/riemann-hypothesis).
 -/
 
@@ -29,7 +32,7 @@ namespace TauCeti
 /-- The Laplace transform of the real-weighted family sum in logarithmic coordinates is the
 weighted sum of the averaged Mellin transforms of each input and its conjugate partner.
 Absolute convergence is needed only on the support, since it passes to the conjugate
-partners. The map `j` need not be an involution, and the weights may have either sign. -/
+partners. The map {lean}`j` need not be an involution, and the weights may have either sign. -/
 theorem hasLaplace_comp_exp_finsupp_sum_re {ι : Type*} (w : ι →₀ ℝ) {G : ι → ℝ → ℂ}
     {j : ι → ι} {s : ℂ} {z : ι → ℂ}
     (hconj : ∀ i ∈ w.support, ∀ y > 1, G (j i) y = conj (G i y))

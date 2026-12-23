@@ -8,52 +8,59 @@ module
 public import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Max pooling and its Lipschitz constants
 
 A max-pooling layer of a neural network replaces each window of positions of its input by the
-largest entry in that window. Here a family of windows is any map `S : κ → Finset ι` between
-index types, and `TauCeti.maxPool S x k` is the supremum of `x : ι → R` over the window `S k`,
-with the value `0` on an empty window; for linearly ordered values it is attained as a maximum.
-Two-dimensional max pooling over `kh × kw` windows with stride `s` on each channel of an image
-with `C` channels is the case `ι = Fin C × Fin H × Fin W`,
-`κ = Fin C × Fin H' × Fin W'`, with `S (c, i, j)` the positions `(c, s i + a, s j + b)`; windows
-may overlap, and padded or truncated windows are allowed.
+largest entry in that window. Here a family of windows is any map
+{forward_lean (ns := TauCeti)}`S : κ → Finset ι` between index types, and {forward}`TauCeti.maxPool`
+$`S\ x\ k` is the supremum of $`x : \iota \to R` over the window $`S(k)`, with the value $`0` on an
+empty window; for linearly ordered values it is attained as a maximum. Two-dimensional max pooling
+over $`kh \times kw` windows with stride $`s` on each channel of an image with $`C` channels is the
+case $`\iota = \operatorname{Fin}(C) \times \operatorname{Fin}(H) \times \operatorname{Fin}(W)`,
+$`\kappa = \operatorname{Fin}(C) \times \operatorname{Fin}(H') \times \operatorname{Fin}(W')`, with
+$`S(c, i, j)` the positions $`(c, s i + a, s j + b)`; windows may overlap, and padded or truncated
+windows are allowed.
 
-This file gives the basic API of the layer and computes its Lipschitz constants. In the sup norms
-of `ι → R` and `κ → R`, for values in a linearly ordered normed group with solid norm such as `ℝ`,
-the layer is `1`-Lipschitz. For the sums of squares (the `ℓ²` norms) the
-least nonnegative constant `L` with
-`∑ k, (maxPool S x k - maxPool S y k) ^ 2 ≤ L * ∑ i, (x i - y i) ^ 2` is
-`TauCeti.windowOverlap S`, the largest number of windows containing one position; so the least
-`ℓ²` Lipschitz constant of max pooling is its square root. The derivative of the layer is in
-`TauCeti.Analysis.NeuralNetwork.MaxPool.Deriv`.
+This file gives the basic API of the layer and computes its Lipschitz constants. In the sup norms of
+$`\iota \to R` and $`\kappa \to R`, for values in a linearly ordered normed group with solid norm
+such as $`\mathbb{R}`, the layer is $`1`-Lipschitz. For the sums of squares (the $`\mathcal{l}^2`
+norms) the least nonnegative constant $`L` with
+$`\sum_k (\operatorname{maxPool}(S, x, k) - \operatorname{maxPool}(S, y, k))^2 \le L \sum_i (x(i) - y(i))^2`
+is {forward}`TauCeti.windowOverlap` of $`S`, the largest number of windows containing one position;
+so the least $`\mathcal{l}^2` Lipschitz constant of max pooling is its square root. The derivative
+of the layer is in {module -checked}`TauCeti.Analysis.NeuralNetwork.MaxPool.Deriv`.
 
 ## Main definitions
 
-* `TauCeti.maxPool S x`: max pooling of `x` over the windows `S`.
-* `TauCeti.windowOverlap S`: the largest number of windows of `S` containing one position.
+* {forward}`TauCeti.maxPool` of $`S` and $`x`: max pooling of $`x` over the windows $`S`.
+* {forward}`TauCeti.windowOverlap` of $`S`: the largest number of windows of $`S` containing one
+  position.
 
 ## Main results
 
-* `TauCeti.exists_mem_abs_maxPool_sub_maxPool_le`: the change of the maximum over a nonempty
-  window is bounded by the change of one entry of that window.
-* `TauCeti.lipschitzWith_one_maxPool`: max pooling is `1`-Lipschitz in the sup norms.
-* `TauCeti.sum_sq_maxPool_sub_maxPool_le`:
-  `∑ k, (maxPool S x k - maxPool S y k) ^ 2 ≤ windowOverlap S * ∑ i, (x i - y i) ^ 2`.
-* `TauCeti.isLeast_sum_sq_maxPool_sub_maxPool`: `windowOverlap S` is the least such nonnegative
-  constant.
+* {forward}`TauCeti.exists_mem_abs_maxPool_sub_maxPool_le`: the change of the maximum over a
+  nonempty window is bounded by the change of one entry of that window.
+* {forward}`TauCeti.lipschitzWith_one_maxPool`: max pooling is $`1`-Lipschitz in the sup norms.
+* {forward}`TauCeti.sum_sq_maxPool_sub_maxPool_le`:
+  $`\sum_k (\operatorname{maxPool}(S, x, k) - \operatorname{maxPool}(S, y, k))^2 \le \operatorname{windowOverlap}(S) \sum_i (x(i) - y(i))^2`.
+* {forward}`TauCeti.isLeast_sum_sq_maxPool_sub_maxPool`: {forward}`TauCeti.windowOverlap` of $`S` is
+  the least such nonnegative constant.
 
 ## References
 
-* I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*, MIT Press, 2016, §9.3: pooling.
+* I. Goodfellow, Y. Bengio and A. Courville, _Deep Learning_, MIT Press, 2016, §9.3: pooling.
 
 ## Prior formalizations
 
-* B. Koonce, *Verified Deep Learning with Lean 4* (repository brettkoonce/lean4-mlir), proves the
-  sup-norm bound for max pooling over product windows on `Fin` arrays
-  (`LeanMlir/Proofs/Architectures/WindowMax.lean`, `Proofs.windowMax_close`).
+* B. Koonce, _Verified Deep Learning with Lean 4_ (repository brettkoonce/lean4-mlir), proves the
+  sup-norm bound for max pooling over product windows on {name}`Fin` arrays
+  ([LeanMlir/Proofs/Architectures/WindowMax.lean](https://github.com/brettkoonce/lean4-mlir/blob/main/LeanMlir/Proofs/Architectures/WindowMax.lean),
+  the source's window-maximum closeness theorem).
 -/
 
 public section
@@ -70,9 +77,9 @@ section Order
 
 variable [SemilatticeSup R] [Zero R]
 
-/-- Max pooling over the family of windows `S : κ → Finset ι`: the entry at `k` is the supremum of
-`x` over the window `S k` (a maximum when `R` is linearly ordered), and `0` when `S k` is
-empty. -/
+/-- Max pooling over the family of windows {lean}`S : κ → Finset ι`: the entry at $`k` is the
+supremum of {lean}`x` over the window $`S(k)` (a maximum when {lean}`R` is linearly ordered), and
+$`0` when $`S(k)` is empty. -/
 noncomputable def maxPool (S : κ → Finset ι) (x : ι → R) : κ → R :=
   fun k => if hk : (S k).Nonempty then (S k).sup' hk x else 0
 
@@ -94,7 +101,8 @@ theorem le_maxPool {i : ι} (hi : i ∈ S k) : x i ≤ maxPool S x k := by
 theorem maxPool_le_iff (hk : (S k).Nonempty) {a : R} : maxPool S x k ≤ a ↔ ∀ i ∈ S k, x i ≤ a := by
   rw [maxPool_apply_of_nonempty S x hk, sup'_le_iff]
 
-/-- If the entry at `j ∈ S k` is a maximum of `x` on the window `S k`, it is the pooled value. -/
+/-- If the entry at {lean}`j ∈ S k` is a maximum of {lean}`x` on the window {lean}`S k`, it is the
+pooled value. -/
 theorem maxPool_eq_of_forall_le {j : ι} (hj : j ∈ S k) (h : ∀ i ∈ S k, x i ≤ x j) :
     maxPool S x k = x j :=
   le_antisymm ((maxPool_le_iff ⟨j, hj⟩).2 h) (le_maxPool hj)
@@ -107,8 +115,8 @@ theorem maxPool_zero : maxPool S (0 : ι → R) = 0 := by
   · simp [hk]
   · exact maxPool_eq_of_forall_le hj fun _ _ => le_rfl
 
-/-- Max pooling of a nonnegative multiple of an indicator: the pooled value is `a` on the windows
-containing its position and `0` on the others. -/
+/-- Max pooling of a nonnegative multiple of an indicator: the pooled value is {lean}`a` on the
+windows containing its position and $`0` on the others. -/
 theorem maxPool_single [DecidableEq ι] (S : κ → Finset ι) (i₀ : ι) {a : R} (ha : 0 ≤ a) (k : κ) :
     maxPool S (Pi.single i₀ a) k = if i₀ ∈ S k then a else 0 := by
   split_ifs with hi₀
@@ -135,8 +143,8 @@ section Lipschitz
 
 variable (S : κ → Finset ι)
 
-/-- If `x i` is the pooled value of the window `S k` containing `i`, the pool at `x` exceeds the
-pool at any `y` by at most `x i - y i`. -/
+/-- If {lean}`x i` is the pooled value of the window {lean}`S k` containing {lean}`i`, the pool at
+{lean}`x` exceeds the pool at any {lean}`y` by at most {lean}`x i - y i`. -/
 theorem maxPool_sub_maxPool_le [AddCommGroup R] [LinearOrder R] [IsOrderedAddMonoid R]
     {x y : ι → R} {k : κ} {i : ι} (hi : i ∈ S k) (hxi : maxPool S x k = x i) :
     maxPool S x k - maxPool S y k ≤ x i - y i := by
@@ -169,7 +177,7 @@ theorem sq_maxPool_sub_maxPool_le_sum [Ring R] [LinearOrder R] [IsOrderedRing R]
   rw [sq_abs, sq_abs] at h2
   exact h2.trans (single_le_sum (f := fun i => (x i - y i) ^ 2) (fun _ _ => sq_nonneg _) hi)
 
-/-- Max pooling is `1`-Lipschitz for the sup norms, for values in any linearly ordered normed group
+/-- Max pooling is $`1`-Lipschitz for the sup norms, for values in any linearly ordered normed group
 with a solid norm. -/
 theorem lipschitzWith_one_maxPool [NormedAddCommGroup R] [LinearOrder R] [IsOrderedAddMonoid R]
     [HasSolidNorm R] [Fintype ι] [Fintype κ] :
@@ -184,14 +192,14 @@ theorem lipschitzWith_one_maxPool [NormedAddCommGroup R] [LinearOrder R] [IsOrde
 
 end Lipschitz
 
-/-! ### The `ℓ²` Lipschitz constant -/
+/-! ### The $`\mathcal{l}^2` Lipschitz constant -/
 
 section Overlap
 
 variable [Fintype ι] [DecidableEq ι] [Fintype κ] (S : κ → Finset ι)
 
-/-- The largest number of windows of `S` containing one position, `max_i #{k | i ∈ S k}`, and `0`
-when `ι` is empty. -/
+/-- The largest number of windows of {lean}`S` containing one position,
+$`\max_i \#\{k \mid i \in S(k)\}`, and $`0` when {lean}`ι` is empty. -/
 def windowOverlap : ℕ :=
   univ.sup fun i => #{k | i ∈ S k}
 
@@ -211,8 +219,8 @@ theorem windowOverlap_le_iff {n : ℕ} : windowOverlap S ≤ n ↔ ∀ i, #{k | 
 theorem windowOverlap_of_isEmpty [IsEmpty ι] : windowOverlap S = 0 := by
   simp [windowOverlap]
 
-/-- The squared `ℓ²` distance of two pooled arrays is at most `windowOverlap S` times the squared
-`ℓ²` distance of the inputs. -/
+/-- The squared $`\mathcal{l}^2` distance of two pooled arrays is at most {lean}`windowOverlap S`
+times the squared $`\mathcal{l}^2` distance of the inputs. -/
 theorem sum_sq_maxPool_sub_maxPool_le [Ring R] [LinearOrder R] [IsOrderedRing R]
     (x y : ι → R) :
     ∑ k, (maxPool S x k - maxPool S y k) ^ 2 ≤ windowOverlap S * ∑ i, (x i - y i) ^ 2 := by
@@ -226,10 +234,12 @@ theorem sum_sq_maxPool_sub_maxPool_le [Ring R] [LinearOrder R] [IsOrderedRing R]
           (Nat.mono_cast (card_filter_mem_le_windowOverlap S i)) (sq_nonneg _)
     _ = windowOverlap S * ∑ i, (x i - y i) ^ 2 := (mul_sum _ _ _).symm
 
-/-- The least constant `L ≥ 0` with
-`∑ k, (maxPool S x k - maxPool S y k) ^ 2 ≤ L * ∑ i, (x i - y i) ^ 2` for all `x` and `y` is the
-largest number `windowOverlap S` of windows containing one position. So the least Lipschitz
-constant of max pooling for the `ℓ²` norms is `√(windowOverlap S)`. -/
+/-- The least constant $`L \ge 0` with
+$`\sum_k (\operatorname{maxPool}(S, x, k) - \operatorname{maxPool}(S, y, k))^2 \le L \sum_i (x(i) - y(i))^2`
+for all $`x` and $`y` is the largest number {lean}`windowOverlap S` of windows containing one
+position. So the least Lipschitz constant of max pooling for the $`\mathcal{l}^2` norms is
+$`\sqrt{\operatorname{windowOverlap}(S)}`.
+-/
 theorem isLeast_sum_sq_maxPool_sub_maxPool [Ring R] [LinearOrder R] [IsOrderedRing R] :
     IsLeast {L : R | 0 ≤ L ∧ ∀ x y : ι → R,
         ∑ k, (maxPool S x k - maxPool S y k) ^ 2 ≤ L * ∑ i, (x i - y i) ^ 2}

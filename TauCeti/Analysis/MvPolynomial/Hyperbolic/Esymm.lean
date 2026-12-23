@@ -8,44 +8,51 @@ module
 public import TauCeti.Analysis.MvPolynomial.Hyperbolic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolicity of the elementary symmetric polynomials and their Gårding cones
 
-Let `σ` be a finite type with `n` elements and `e = (1, …, 1)`. For `k ≤ n`, the elementary
-symmetric polynomial `σ_k` is hyperbolic of degree `k` in the direction `e`
-(`MvPolynomial.isHyperbolic_esymm`), and its Gårding cone is
+Let $`\sigma` be a finite type with $`n` elements and $`e = (1, \ldots, 1)`. For $`k \le n`, the
+elementary symmetric polynomial $`\sigma_k` is hyperbolic of degree $`k` in the direction $`e`
+({forward}`MvPolynomial.isHyperbolic_esymm`), and its Gårding cone is
 
-`Γ(σ_k, e) = Γ_k = {λ | σ_1(λ) > 0, …, σ_k(λ) > 0}`
+$`\Gamma(\sigma_k, e) = \Gamma_k = \{\lambda \mid \sigma_1(\lambda) > 0, \ldots, \sigma_k(\lambda) > 0\}`
 
-(`MvPolynomial.gardingCone_esymm`). For `k = 0` both sides are the whole space: `σ_0 = 1` is a
-positive constant and the conditions are vacuous.
+({forward}`MvPolynomial.gardingCone_esymm`). For $`k = 0` both sides are the whole space:
+$`\sigma_0 = 1` is a positive constant and the conditions are vacuous.
 
-The proof starts from `σ_n = X₁ ⋯ X_n`, which is hyperbolic in the direction `e` with the open
-positive orthant as Gårding cone (`MvPolynomial.isHyperbolic_esymm_card`,
-`MvPolynomial.gardingCone_esymm_card`), and differentiates in the direction `e`:
-`D_e σ_{k+1} = Σᵢ ∂ᵢ σ_{k+1} = (n − k)·σ_k` (`TauCeti.sum_pderiv_esymm_succ`), so Rolle's
-theorem in the form
-`MvPolynomial.IsHyperbolic.sum_smul_pderiv` passes hyperbolicity from `σ_{k+1}` to `σ_k`, and the
-Gårding cones are nested, `Γ(σ_{k+1}, e) ⊆ Γ(σ_k, e)`
-(`MvPolynomial.gardingCone_esymm_subset`). Every `σ_j` is positive on its own cone, which
-gives `Γ(σ_k, e) ⊆ Γ_k`. Conversely, for `λ ∈ Γ_k` and `t ≥ 0` every term of the shift expansion
-`σ_k(λ + t e) = Σ_{j ≤ k} binom(n − j, k − j) σ_j(λ) t^{k − j}` is nonnegative and the term
-`j = k` is `σ_k(λ) > 0`.
+The proof starts from $`\sigma_n = X_1 \cdots X_n`, which is hyperbolic in the direction $`e` with
+the open positive orthant as Gårding cone ({forward}`MvPolynomial.isHyperbolic_esymm_card`,
+{forward}`MvPolynomial.gardingCone_esymm_card`), and differentiates in the direction $`e`:
+$`D_e \sigma_{k+1} = \sum_i \partial_i \sigma_{k+1} = (n - k) \cdot \sigma_k`
+({name}`TauCeti.sum_pderiv_esymm_succ`), so Rolle's theorem in the form
+{name}`MvPolynomial.IsHyperbolic.sum_smul_pderiv` passes hyperbolicity from $`\sigma_{k+1}` to
+$`\sigma_k`, and the Gårding cones are nested,
+$`\Gamma(\sigma_{k+1}, e) \subseteq \Gamma(\sigma_k, e)`
+({forward}`MvPolynomial.gardingCone_esymm_subset`). Every $`\sigma_j` is positive on its own cone,
+which gives $`\Gamma(\sigma_k, e) \subseteq \Gamma_k`. Conversely, for $`\lambda \in \Gamma_k` and
+$`t \ge 0` every term of the shift expansion
+$`\sigma_k(\lambda + t e) = \sum_{j \le k} \binom{n - j}{k - j} \sigma_j(\lambda) t^{k - j}` is
+nonnegative and the term $`j = k` is $`\sigma_k(\lambda) > 0`.
 
 ## Main results
 
-* `MvPolynomial.isHyperbolic_esymm_card`, `MvPolynomial.gardingCone_esymm_card`: `σ_n` is
-  hyperbolic in the direction `e`, with the open positive orthant as Gårding cone.
-* `MvPolynomial.isHyperbolic_esymm`: `σ_k` is hyperbolic of degree `k` in the direction `e`, for
-  `k ≤ n`.
-* `MvPolynomial.gardingCone_esymm_subset`: `Γ(σ_k, e) ⊆ Γ(σ_j, e)` for `j ≤ k`.
-* `MvPolynomial.gardingCone_esymm`: `Γ(σ_k, e) = {σ_1 > 0, …, σ_k > 0}`.
+* {forward}`MvPolynomial.isHyperbolic_esymm_card`, {forward}`MvPolynomial.gardingCone_esymm_card`:
+  $`\sigma_n` is hyperbolic in the direction $`e`, with the open positive orthant as Gårding cone.
+* {forward}`MvPolynomial.isHyperbolic_esymm`: $`\sigma_k` is hyperbolic of degree $`k` in the
+  direction $`e`, for $`k \le n`.
+* {forward}`MvPolynomial.gardingCone_esymm_subset`:
+  $`\Gamma(\sigma_k, e) \subseteq \Gamma(\sigma_j, e)` for $`j \le k`.
+* {forward}`MvPolynomial.gardingCone_esymm`:
+  $`\Gamma(\sigma_k, e) = \{\sigma_1 > 0, \ldots, \sigma_k > 0\}`.
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), §2.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), §2.
 -/
 
 public section
@@ -56,8 +63,9 @@ namespace MvPolynomial
 
 variable {σ : Type*} [Fintype σ]
 
-/-- The elementary symmetric polynomial `σ_n = X₁ ⋯ X_n` in all `n` variables is hyperbolic of
-degree `n` in the direction `e = (1, …, 1)`: `σ_n(x + t • e) = ∏ᵢ (xᵢ + t)`. -/
+/-- The elementary symmetric polynomial $`\sigma_n = X_1 \cdots X_n` in all $`n` variables is
+hyperbolic of degree $`n` in the direction $`e = (1, \ldots, 1)`:
+$`\sigma_n(x + t \cdot e) = \prod_i (x_i + t)`. -/
 theorem isHyperbolic_esymm_card :
     IsHyperbolic (esymm σ ℝ (Fintype.card σ)) (Fintype.card σ) 1 where
   isHomogeneous := isHomogeneous_esymm _
@@ -67,8 +75,8 @@ theorem isHyperbolic_esymm_card :
     exact Polynomial.Splits.prod fun i _ ↦ Polynomial.Splits.of_natDegree_le_one <| by
       simp [add_comm]
 
-/-- The Gårding cone of `σ_n = X₁ ⋯ X_n` in the direction `e = (1, …, 1)` is the open positive
-orthant. -/
+/-- The Gårding cone of $`\sigma_n = X_1 \cdots X_n` in the direction $`e = (1, \ldots, 1)` is the
+open positive orthant. -/
 theorem gardingCone_esymm_card :
     gardingCone (esymm σ ℝ (Fintype.card σ)) 1 = {x | ∀ i, 0 < x i} := by
   ext x
@@ -79,9 +87,9 @@ theorem gardingCone_esymm_card :
     exact h (-x i) (by linarith) (Finset.prod_eq_zero (Finset.mem_univ i) (by ring))
   · linarith [h i]
 
-/-- **`σ_k` is hyperbolic in the direction `e`.** For `k ≤ n`, the elementary symmetric
-polynomial `σ_k` in `n` variables is hyperbolic of degree `k` in the direction
-`e = (1, …, 1)`. -/
+/-- *$`\sigma_k` is hyperbolic in the direction $`e`.* For $`k \le n`, the elementary symmetric
+polynomial $`\sigma_k` in $`n` variables is hyperbolic of degree {lean}`k` in the direction
+$`e = (1, \ldots, 1)`. -/
 theorem isHyperbolic_esymm {k : ℕ} (hk : k ≤ Fintype.card σ) :
     IsHyperbolic (esymm σ ℝ k) k 1 := by
   obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le' hk
@@ -95,7 +103,7 @@ theorem isHyperbolic_esymm {k : ℕ} (hk : k ≤ Fintype.card σ) :
     simp only [Pi.one_apply, one_smul, TauCeti.sum_pderiv_esymm_succ, Nat.add_sub_cancel] at h
     exact (isHyperbolic_smul_left_iff (Nat.cast_pos.2 (by omega))).1 h
 
-/-- `Γ(σ_{k+1}, e) ⊆ Γ(σ_k, e)` for `k < n`, by Rolle's theorem. -/
+/-- $`\Gamma(\sigma_{k+1}, e) \subseteq \Gamma(\sigma_k, e)` for $`k < n`, by Rolle's theorem. -/
 private theorem gardingCone_esymm_succ_subset_of_lt {k : ℕ} (hk : k < Fintype.card σ) :
     gardingCone (esymm σ ℝ (k + 1)) 1 ⊆ gardingCone (esymm σ ℝ k) 1 := by
   have h := (isHyperbolic_esymm (σ := σ) hk).gardingCone_subset_sum_smul_pderiv
@@ -103,15 +111,16 @@ private theorem gardingCone_esymm_succ_subset_of_lt {k : ℕ} (hk : k < Fintype.
   simp only [Pi.one_apply, one_smul, TauCeti.sum_pderiv_esymm_succ] at h
   rwa [gardingCone_smul_left (Nat.cast_ne_zero.2 (Nat.sub_ne_zero_of_lt hk))] at h
 
-/-- `Γ(σ_k, e) ⊆ Γ(σ_j, e)` for `j ≤ k ≤ n`. -/
+/-- $`\Gamma(\sigma_k, e) \subseteq \Gamma(\sigma_j, e)` for $`j \le k \le n`. -/
 private theorem gardingCone_esymm_subset_of_le {j k : ℕ} (hjk : j ≤ k) (hk : k ≤ Fintype.card σ) :
     gardingCone (esymm σ ℝ k) 1 ⊆ gardingCone (esymm σ ℝ j) 1 := by
   induction k, hjk using Nat.le_induction with
   | base => exact subset_rfl
   | succ k _ ih => exact (gardingCone_esymm_succ_subset_of_lt hk).trans (ih (by omega))
 
-/-- **The Gårding cone of `σ_k` is `Γ_k`.** `Γ(σ_k, e)` is the set of points where
-`σ_1, …, σ_k` are positive. For `k > n` both sides are empty, since `σ_k = 0`. -/
+/-- *The Gårding cone of $`\sigma_k` is $`\Gamma_k`.* $`\Gamma(\sigma_k, e)` is the set of points
+where $`\sigma_1, \ldots, \sigma_k` are positive. For $`k > n` both sides are empty, since
+$`\sigma_k = 0`. -/
 theorem gardingCone_esymm (k : ℕ) :
     gardingCone (esymm σ ℝ k) 1 = {x | ∀ j, 1 ≤ j → j ≤ k → 0 < eval x (esymm σ ℝ j)} := by
   by_cases hk : k ≤ Fintype.card σ
@@ -142,7 +151,8 @@ theorem gardingCone_esymm (k : ℕ) :
       · have := hx j hj0 (Nat.lt_succ_iff.1 (mem_range.1 hj))
         positivity
 
-/-- **The Gårding cones of the `σ_k` are nested**: `Γ(σ_k, e) ⊆ Γ(σ_j, e)` for `j ≤ k`. -/
+/-- *The Gårding cones of the $`\sigma_k` are nested*:
+$`\Gamma(\sigma_k, e) \subseteq \Gamma(\sigma_j, e)` for $`j \le k`. -/
 theorem gardingCone_esymm_subset {j k : ℕ} (hjk : j ≤ k) :
     gardingCone (esymm σ ℝ k) 1 ⊆ gardingCone (esymm σ ℝ j) 1 := by
   rw [gardingCone_esymm, gardingCone_esymm]

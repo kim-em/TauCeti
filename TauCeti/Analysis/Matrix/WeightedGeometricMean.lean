@@ -16,21 +16,25 @@ import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted geometric mean of matrices
 
-For a positive definite first argument and a positive semidefinite second argument, the
-determinant of the weighted geometric mean is the weighted product of the determinants. On the
-commuting tensor pair `1 ⊗ₖ B`, `A ⊗ₖ 1`, the weighted geometric mean is the Kronecker product
-of real powers `A ^ p ⊗ₖ B ^ (1 - p)`.
+For a positive definite first argument and a positive semidefinite second argument, the determinant
+of the weighted geometric mean is the weighted product of the determinants. On the commuting tensor
+pair $`1 \otimes_k B`, $`A \otimes_k 1`, the weighted geometric mean is the Kronecker product of
+real powers $`A^{p} \otimes_k B^{1 - p}`.
 
 ## Main results
 
-* `Matrix.PosDef.wgm_eq_rpow_mul_rpow`: the usual product formula for commuting arguments.
-* `Matrix.PosDef.det_wgm`: determinant of the weighted geometric mean.
-* `Matrix.PosDef.wgm_one_kronecker_kronecker_one`: the commuting pair `1 ⊗ₖ B` and `A ⊗ₖ 1` of
-  positive definite matrices has weighted geometric mean `A ^ p ⊗ₖ B ^ (1 - p)`.
+* {forward}`Matrix.PosDef.wgm_eq_rpow_mul_rpow`: the usual product formula for commuting arguments.
+* {forward}`Matrix.PosDef.det_wgm`: determinant of the weighted geometric mean.
+* {forward}`Matrix.PosDef.wgm_one_kronecker_kronecker_one`: the commuting pair $`1 \otimes_k B` and
+  $`A \otimes_k 1` of positive definite matrices has weighted geometric mean
+  $`A^{p} \otimes_k B^{1 - p}`.
 -/
 
 public section
@@ -119,9 +123,9 @@ theorem PosDef.det_wgm (hA : A.PosDef) (hB : B.PosSemidef) (t : ℝ) :
   exact_mod_cast Real.mul_inv_mul_rpow_eq_rpow_one_sub_mul_rpow t hAd
 
 open scoped Kronecker in
-/-- **The commuting perspective at a tensor pair.** For positive definite `A` and `B`, the
-weighted geometric mean of the commuting pair `1 ⊗ₖ B` and `A ⊗ₖ 1` is
-`A ^ p ⊗ₖ B ^ (1 - p)`. -/
+/-- *The commuting perspective at a tensor pair.* For positive definite {lean}`A` and {lean}`B`, the
+weighted geometric mean of the commuting pair $`1 \otimes_k B` and $`A \otimes_k 1` is
+$`A^{p} \otimes_k B^{1 - p}`. -/
 theorem PosDef.wgm_one_kronecker_kronecker_one {ι κ : Type*} [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ] {A : Matrix ι ι 𝕜} {B : Matrix κ κ 𝕜} (hA : A.PosDef)
     (hB : B.PosDef) (p : ℝ) :

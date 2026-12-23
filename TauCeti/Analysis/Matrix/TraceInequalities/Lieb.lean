@@ -13,46 +13,52 @@ import TauCeti.Analysis.Matrix.PosDef
 import TauCeti.Analysis.Matrix.Rpow
 import TauCeti.Analysis.Matrix.WeightedGeometricMean
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lieb's concavity theorem, tensor form
 
-For `p, q ≥ 0` with `p + q ≤ 1`, the map `(A, B) ↦ A ^ p ⊗ₖ B ^ q` is jointly concave on pairs of
-positive semidefinite matrices, in the Loewner order: for `t ∈ [0, 1]`,
+For $`p, q \ge 0` with $`p + q \le 1`, the map $`(A, B) \mapsto A^p \otimes B^q` is jointly concave
+on pairs of positive semidefinite matrices, in the Loewner order: for $`t \in [0, 1]`,
 
-`(1 - t) • (A₀ ^ p ⊗ₖ B₀ ^ q) + t • (A₁ ^ p ⊗ₖ B₁ ^ q) ≤ Aₜ ^ p ⊗ₖ Bₜ ^ q`,
+$`(1 - t) \cdot (A_0^p \otimes B_0^q) + t \cdot (A_1^p \otimes B_1^q) \le A_t^p \otimes B_t^q`,
 
-where `Aₜ = (1 - t) • A₀ + t • A₁` and `Bₜ = (1 - t) • B₀ + t • B₁`. Powers are real powers
-`cfc (fun x : ℝ ↦ x ^ p)`. This is the tensor form of Lieb's concavity theorem; its trace forms
-`Tr (Kᴴ A ^ p K B ^ q)` follow from it through `vec K`.
+where $`A_t = (1 - t) \cdot A_0 + t \cdot A_1` and $`B_t = (1 - t) \cdot B_0 + t \cdot B_1`. Powers
+are real powers $`\operatorname{cfc}(x \mapsto x^p)`. This is the tensor form of Lieb's concavity
+theorem; its trace forms $`\operatorname{Tr}(K^H A^p K B^q)` follow from it through
+$`\operatorname{vec}(K)`.
 
 ## Main results
 
-* `TauCeti.kronecker_rpow_jointly_concave`: Lieb's concavity theorem in tensor form.
+* {forward}`TauCeti.kronecker_rpow_jointly_concave`: Lieb's concavity theorem in tensor form.
 
 ## Implementation notes
 
-For `q = 1 - p` and positive definite arguments, `A ^ p ⊗ₖ B ^ (1 - p)` is the operator
-perspective of `t ↦ t ^ p` at the commuting pair `C = A ⊗ₖ 1`, `D = 1 ⊗ₖ B`
-(`Matrix.PosDef.wgm_one_kronecker_kronecker_one`). Since `t ↦ t ^ p` is operator concave, the
-operator perspective of its negative is jointly convex
-(`TauCeti.IsOperatorConvexOn.opMean_sum_smul_le`), and `(1 - t) • (A₀ ⊗ₖ 1) + t • (A₁ ⊗ₖ 1)` is
-`Aₜ ⊗ₖ 1`, while `(1 - t) • (1 ⊗ₖ B₀) + t • (1 ⊗ₖ B₁)` is `1 ⊗ₖ Bₜ`.
+For $`q = 1 - p` and positive definite arguments, $`A^p \otimes B^{1 - p}` is the operator
+perspective of $`t \mapsto t^p` at the commuting pair $`C = A \otimes 1`, $`D = 1 \otimes B`
+({name}`Matrix.PosDef.wgm_one_kronecker_kronecker_one`). Since $`t \mapsto t^p` is operator concave,
+the operator perspective of its negative is jointly convex
+({name}`TauCeti.IsOperatorConvexOn.opMean_sum_smul_le`), and
+$`(1 - t) \cdot (A_0 \otimes 1) + t \cdot (A_1 \otimes 1)` is $`A_t \otimes 1`, while
+$`(1 - t) \cdot (1 \otimes B_0) + t \cdot (1 \otimes B_1)` is $`1 \otimes B_t`.
 
-For `0 < r = p + q < 1`, the factors commute, so
-`A ^ p ⊗ₖ B ^ q = (A ^ (p / r) ⊗ₖ B ^ (q / r)) ^ r`, and `X ↦ X ^ r` is operator monotone and
-operator concave: concavity, then the case `p / r + q / r = 1` under the monotone `X ↦ X ^ r`,
-give the claim (Bhatia's hint to Exercise IX.6.4). For `p = q = 0`
-both sides are `1`. Positive semidefinite arguments are the limits of `A + ε • 1` and `B + ε • 1`
-as `ε → 0⁺`, and the real powers with nonnegative exponent are continuous on Hermitian matrices.
+For $`0 < r = p + q < 1`, the factors commute, so
+$`A^p \otimes B^q = (A^{p / r} \otimes B^{q / r})^r`, and $`X \mapsto X^r` is operator monotone and
+operator concave: concavity, then the case $`p / r + q / r = 1` under the monotone $`X \mapsto X^r`,
+give the claim (Bhatia's hint to Exercise IX.6.4). For $`p = q = 0` both sides are $`1`. Positive
+semidefinite arguments are the limits of $`A + \varepsilon \cdot 1` and $`B + \varepsilon \cdot 1`
+as $`\varepsilon \to 0^+`, and the real powers with nonnegative exponent are continuous on Hermitian
+matrices.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Theorem IX.6.3,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Theorem IX.6.3,
   p. 273, and Exercise IX.6.4, p. 274.
-* B. Simon, *Loewner's Theorem on Monotone Matrix Functions*, Grundlehren der mathematischen
+* B. Simon, _Loewner's Theorem on Monotone Matrix Functions_, Grundlehren der mathematischen
   Wissenschaften 354, Springer, 2019, Theorem 38.3, p. 388.
-* J. A. Tropp, *An Introduction to Matrix Concentration Inequalities*, Foundations and Trends in
+* J. A. Tropp, _An Introduction to Matrix Concentration Inequalities_, Foundations and Trends in
   Machine Learning 8, 2015, Definition 8.6.1 and (8.6.1), p. 194.
 -/
 
@@ -67,8 +73,8 @@ open Matrix
 
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- Lieb's concavity for `q = 1 - p` on positive definite matrices, from the joint convexity of
-the operator perspective of `t ↦ -t ^ p`. -/
+/-- Lieb's concavity for $`q = 1 - p` on positive definite matrices, from the joint convexity of
+the operator perspective of $`t \mapsto -t^p`. -/
 private theorem kronecker_rpow_one_sub_jointly_concave_of_posDef {p : ℝ} (hp : p ∈ Icc (0 : ℝ) 1)
     {A₀ A₁ : Matrix ι ι ℂ} {B₀ B₁ : Matrix κ κ ℂ} (hA₀ : A₀.PosDef) (hA₁ : A₁.PosDef)
     (hB₀ : B₀.PosDef) (hB₁ : B₁.PosDef) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -99,9 +105,9 @@ private theorem kronecker_rpow_one_sub_jointly_concave_of_posDef {p : ℝ} (hp :
     (hB₀.one_sub_smul_add_smul hB₁ ht), hA₀.wgm_one_kronecker_kronecker_one hB₀,
     hA₁.wgm_one_kronecker_kronecker_one hB₁] at h
 
-/-- Lieb's concavity on positive definite matrices, for `p + q ≤ 1`. For `0 < r = p + q`,
-`A ^ p ⊗ₖ B ^ q` is the `r`-th power of `A ^ (p / r) ⊗ₖ B ^ (1 - p / r)`, and `X ↦ X ^ r` is
-operator concave and operator monotone. -/
+/-- Lieb's concavity on positive definite matrices, for $`p + q \le 1`. For $`0 < r = p + q`,
+$`A^p \otimes B^q` is the $`r`-th power of $`A^{p / r} \otimes B^{1 - p / r}`, and $`X \mapsto X^r`
+is operator concave and operator monotone. -/
 private theorem kronecker_rpow_jointly_concave_of_posDef {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
     (hpq : p + q ≤ 1) {A₀ A₁ : Matrix ι ι ℂ} {B₀ B₁ : Matrix κ κ ℂ} (hA₀ : A₀.PosDef)
     (hA₁ : A₁.PosDef) (hB₀ : B₀.PosDef) (hB₁ : B₁.PosDef) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -157,11 +163,11 @@ private theorem kronecker_rpow_jointly_concave_of_posDef {p q : ℝ} (hp : 0 ≤
           (kronecker_rpow_one_sub_jointly_concave_of_posDef hp' hA₀ hA₁ hB₀ hB₁ ht)
     _ = _ := hXr hAt hBt
 
-/-- **Lieb's concavity theorem, tensor form.** For `p, q ≥ 0` with `p + q ≤ 1`, the map
-`(A, B) ↦ A ^ p ⊗ₖ B ^ q` is jointly concave on pairs of positive semidefinite matrices: for
-`t ∈ [0, 1]`,
-`(1 - t) • (A₀ ^ p ⊗ₖ B₀ ^ q) + t • (A₁ ^ p ⊗ₖ B₁ ^ q) ≤ Aₜ ^ p ⊗ₖ Bₜ ^ q`, where
-`Aₜ = (1 - t) • A₀ + t • A₁` and `Bₜ = (1 - t) • B₀ + t • B₁`. -/
+/-- *Lieb's concavity theorem, tensor form.* For $`p, q \ge 0` with $`p + q \le 1`, the map
+$`(A, B) \mapsto A^p \otimes B^q` is jointly concave on pairs of positive semidefinite matrices: for
+$`t \in [0, 1]`,
+$`(1 - t) \cdot (A_0^p \otimes B_0^q) + t \cdot (A_1^p \otimes B_1^q) \le A_t^p \otimes B_t^q`,
+where $`A_t = (1 - t) \cdot A_0 + t \cdot A_1` and $`B_t = (1 - t) \cdot B_0 + t \cdot B_1`. -/
 theorem kronecker_rpow_jointly_concave {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ 1)
     {A₀ A₁ : Matrix ι ι ℂ} {B₀ B₁ : Matrix κ κ ℂ} (hA₀ : A₀.PosSemidef) (hA₁ : A₁.PosSemidef)
     (hB₀ : B₀.PosSemidef) (hB₁ : B₁.PosSemidef) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :

@@ -10,43 +10,51 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dyadic condensation of weighted `ℓ_q` norms of antitone sequences
+# Dyadic condensation of weighted $`\mathcal{l}_q` norms of antitone sequences
 
-Cauchy's condensation test compares the sum of an antitone sequence `a` with the sum of
-`2^k a_{2^k}`. This file proves the weighted `ℓ_q` form of this comparison for every exponent
-`0 < q ≤ ∞` and every real weight exponent `s`: for antitone `a : ℕ → ℝ≥0∞`, the two quantities
+Cauchy's condensation test compares the sum of an antitone sequence $`a` with the sum of
+$`2^k a_{2^k}`. This file proves the weighted $`\mathcal{l}_q` form of this comparison for every
+exponent $`0 < q \le \infty` and every real weight exponent $`s`: for antitone
+$`a : \mathbb{N} \to \mathbb{R}\ge0\infty`, the two quantities
 
-`‖((n + 1)^{s - 1/q} a_n)_{n ≥ 0}‖_{ℓ_q}` and `a_0 + ‖(2^{ks} a_{2^k})_{k ≥ 0}‖_{ℓ_q}`
+$`\|((n + 1)^{s - 1/q} a_n)_{n \ge 0}\|_{\mathcal{l}_q}` and
+$`a_0 + \|(2^{ks} a_{2^k})_{k \ge 0}\|_{\mathcal{l}_q}`
 
-are each bounded by a constant times the other, the constant depending only on `s` and `q`.
-For `q = ∞` the weight is `(n + 1)^s`, since `1 / q = 0`. The `ℓ_q` quasi-norm of a sequence is
-its `L^q` seminorm `eLpNorm · q count` for the counting measure.
+are each bounded by a constant times the other, the constant depending only on $`s` and $`q`. For
+$`q = \infty` the weight is $`(n + 1)^s`, since $`1 / q = 0`. The $`\mathcal{l}_q` quasi-norm of a
+sequence is its $`L^q` seminorm
+{forward_lean (ns := TauCeti)}`fun f : ℕ → ENNReal => MeasureTheory.eLpNorm f q MeasureTheory.Measure.count`
+for the counting measure.
 
-For the sequence `a_n = E_n(f)` of errors of best approximation of an approximation scheme, the
-first quantity is Pietsch's approximation quasi-norm of `f` and the second its dyadic
+For the sequence $`a_n = E_n(f)` of errors of best approximation of an approximation scheme, the
+first quantity is Pietsch's approximation quasi-norm of $`f` and the second its dyadic
 quasi-norm, so the comparison says that both define the same approximation spaces.
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_add_one_rpow_mul_le_of_antitone`: the weighted `ℓ_q` norm is
-  controlled by its dyadic condensation.
-* `TauCeti.exists_add_eLpNorm_two_rpow_mul_le_of_antitone`: the dyadic condensation is
-  controlled by the weighted `ℓ_q` norm, for `q ≠ 0`.
+* {forward}`TauCeti.exists_eLpNorm_add_one_rpow_mul_le_of_antitone`: the weighted $`\mathcal{l}_q`
+  norm is controlled by its dyadic condensation.
+* {forward}`TauCeti.exists_add_eLpNorm_two_rpow_mul_le_of_antitone`: the dyadic condensation is
+  controlled by the weighted $`\mathcal{l}_q` norm, for $`q \ne 0`.
 
 ## Implementation notes
 
-On the dyadic block `2^k ≤ n < 2^{k+1}` the weight `(n + 1)^t` lies within a factor `2^{|t|}`
-of `2^{tk}`, and `a_{2^{k+1}} ≤ a_n ≤ a_{2^k}`. For finite `q = r` the block has `2^k` terms, and
-`2^k · 2^{(s - 1/r) k r} = 2^{skr}`, so the `r`-th power of the block sum is comparable to
-`(2^{ks} a_{2^k})^r`; for `q = ∞` the supremum over the block is comparable to `2^{ks} a_{2^k}`.
+On the dyadic block $`2^k \le n < 2^{k+1}` the weight $`(n + 1)^t` lies within a factor $`2^{|t|}`
+of $`2^{tk}`, and $`a_{2^{k+1}} \le a_n \le a_{2^k}`. For finite $`q = r` the block has $`2^k`
+terms, and $`2^k \cdot 2^{(s - 1/r) k r} = 2^{skr}`, so the $`r`-th power of the block sum is
+comparable to $`(2^{ks} a_{2^k})^r`; for $`q = \infty` the supremum over the block is comparable to
+$`2^{ks} a_{2^k}`.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Grundlehren 303, Springer,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Grundlehren 303, Springer,
   1993, Chapter 7.
-* A. Pietsch, *Approximation spaces*, J. Approx. Theory 32 (1981), 115–134.
+* A. Pietsch, _Approximation spaces_, J. Approx. Theory 32 (1981), 115–134.
 -/
 
 public section
@@ -56,15 +64,15 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The bounds `2^k ≤ n + 1 ≤ 2^{k+1}` on the dyadic block `2^k ≤ n < 2^{k+1}`. -/
+/-- The bounds $`2^k \le n + 1 \le 2^{k+1}` on the dyadic block $`2^k \le n < 2^{k+1}`. -/
 private theorem two_pow_le_natCast_add_one {n k : ℕ} (h₁ : 2 ^ k ≤ n) (h₂ : n < 2 ^ (k + 1)) :
     (2 : ℝ≥0∞) ^ k ≤ n + 1 ∧ (n : ℝ≥0∞) + 1 ≤ 2 ^ (k + 1) := by
   constructor <;> exact_mod_cast (by omega)
 
 variable {s r t : ℝ} {a : ℕ → ℝ≥0∞}
 
-/-- The exponent identity `2^k · 2^{tkr} = 2^{skr}` for `t r = s r - 1`, which holds for
-`t = s - 1/r`. -/
+/-- The exponent identity $`2^k \cdot 2^{tkr} = 2^{skr}` for {lean}`t * r = s * r - 1`, which holds
+for $`t = s - 1/r`. -/
 private theorem two_pow_mul_two_rpow (htr : t * r = s * r - 1) (k : ℕ) :
     (2 : ℝ≥0∞) ^ k * 2 ^ (t * k * r) = 2 ^ (s * k * r) := by
   rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_add _ _ two_ne_zero ENNReal.ofNat_ne_top]
@@ -74,8 +82,8 @@ private theorem two_pow_mul_two_rpow (htr : t * r = s * r - 1) (k : ℕ) :
 private theorem sub_one_div_mul (hr : 0 < r) : (s - 1 / r) * r = s * r - 1 := by
   field_simp
 
-/-- For `t r = s r - 1`, summing `(2^{tk} x)^r` over the `2^k` terms of the dyadic block
-`[2^k, 2^{k+1})` gives `(2^{sk} x)^r`. -/
+/-- For {lean}`t * r = s * r - 1`, summing $`(2^{tk} x)^r` over the $`2^k` terms of the dyadic block
+$`[2^k, 2^{k+1})` gives $`(2^{sk} x)^r`. -/
 private theorem sum_Ico_two_pow_const_rpow (hr : 0 < r) (htr : t * r = s * r - 1) (k : ℕ)
     (x : ℝ≥0∞) :
     ∑ _n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)), ((2 : ℝ≥0∞) ^ (t * k) * x) ^ r =
@@ -84,8 +92,8 @@ private theorem sum_Ico_two_pow_const_rpow (hr : 0 < r) (htr : t * r = s * r - 1
   simp only [ENNReal.mul_rpow_of_nonneg _ _ hr.le, ← ENNReal.rpow_mul]
   rw [← mul_assoc, two_pow_mul_two_rpow htr k]
 
-/-- The `r`-th power sum of the weighted sequence is at most `a_0^r` plus a constant times that
-of its dyadic condensation. -/
+/-- The {lean}`r`-th power sum of the weighted sequence is at most $`a_0^r` plus a constant times
+that of its dyadic condensation. -/
 private theorem tsum_rpow_le (hr : 0 < r) (ha : Antitone a) :
     ∑' n : ℕ, (((n : ℝ≥0∞) + 1) ^ (s - 1 / r) * a n) ^ r ≤
       a 0 ^ r + 2 ^ (|s - 1 / r| * r) * ∑' k : ℕ, ((2 : ℝ≥0∞) ^ (s * k) * a (2 ^ k)) ^ r := by
@@ -109,7 +117,7 @@ private theorem tsum_rpow_le (hr : 0 < r) (ha : Antitone a) :
     _ = 2 ^ (|t| * r) * ((2 : ℝ≥0∞) ^ (s * k) * a (2 ^ k)) ^ r := by
         rw [sum_Ico_two_pow_const_rpow hr htr]
 
-/-- The `r`-th power sum of the dyadic condensation is at most a constant times that of the
+/-- The {lean}`r`-th power sum of the dyadic condensation is at most a constant times that of the
 weighted sequence. -/
 private theorem tsum_two_rpow_rpow_le (hr : 0 < r) (ha : Antitone a) :
     ∑' k : ℕ, ((2 : ℝ≥0∞) ^ (s * k) * a (2 ^ k)) ^ r ≤
@@ -153,8 +161,8 @@ private theorem tsum_two_rpow_rpow_le (hr : 0 < r) (ha : Antitone a) :
           gcongr
           exact le_add_self
 
-/-- For `q = ∞`: the supremum of the weighted sequence is at most `2^{|s|}` times `a_0` plus the
-supremum of its dyadic condensation. -/
+/-- For $`q = \infty`: the supremum of the weighted sequence is at most $`2^{|s|}` times $`a_0` plus
+the supremum of its dyadic condensation. -/
 private theorem iSup_add_one_rpow_mul_le (ha : Antitone a) :
     ⨆ n : ℕ, ((n : ℝ≥0∞) + 1) ^ s * a n ≤
       2 ^ |s| * (a 0 + ⨆ k : ℕ, (2 : ℝ≥0∞) ^ (s * k) * a (2 ^ k)) := by
@@ -177,8 +185,8 @@ private theorem iSup_add_one_rpow_mul_le (ha : Antitone a) :
         gcongr
         exact (le_iSup (fun k : ℕ ↦ (2 : ℝ≥0∞) ^ (s * k) * a (2 ^ k)) k).trans le_add_self
 
-/-- For `q = ∞`: the supremum of the dyadic condensation is at most `2^{|s|}` times that of the
-weighted sequence, by comparing `2^{ks} a_{2^k}` with the term `n = 2^k`. -/
+/-- For $`q = \infty`: the supremum of the dyadic condensation is at most $`2^{|s|}` times that of
+the weighted sequence, by comparing $`2^{ks} a_{2^k}` with the term $`n = 2^k`. -/
 private theorem iSup_two_rpow_mul_le (a : ℕ → ℝ≥0∞) :
     ⨆ k : ℕ, (2 : ℝ≥0∞) ^ (s * k) * a (2 ^ k) ≤
       2 ^ |s| * ⨆ n : ℕ, ((n : ℝ≥0∞) + 1) ^ s * a n := by
@@ -194,7 +202,7 @@ private theorem iSup_two_rpow_mul_le (a : ℕ → ℝ≥0∞) :
         gcongr
         exact le_iSup (fun n : ℕ ↦ ((n : ℝ≥0∞) + 1) ^ s * a n) (2 ^ k)
 
-/-- For `r > 0`, `(x^r + c S)^{1/r} ≤ (1 + c)^{1/r} (x + S^{1/r})`. -/
+/-- For $`r > 0`, $`(x^r + c S)^{1/r} \le (1 + c)^{1/r} (x + S^{1/r})`. -/
 private theorem rpow_add_mul_le (hr : 0 < r) (x S c : ℝ≥0∞) :
     (x ^ r + c * S) ^ (1 / r) ≤ (1 + c) ^ (1 / r) * (x + S ^ (1 / r)) := by
   have h : x ^ r + c * S ≤ (1 + c) * (x + S ^ (1 / r)) ^ r := by
@@ -208,13 +216,14 @@ private theorem rpow_add_mul_le (hr : 0 < r) (x S c : ℝ≥0∞) :
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity), one_div,
           ENNReal.rpow_rpow_inv hr.ne']
 
-/-- `2 ^ x` is finite, so it is the coercion of a nonnegative real. -/
+/-- $`2^x` is finite, so it is the coercion of a nonnegative real. -/
 private theorem exists_coe_eq_two_rpow (x : ℝ) : ∃ C : ℝ≥0, (C : ℝ≥0∞) = 2 ^ x :=
   ⟨_, ENNReal.coe_toNNReal (ENNReal.rpow_ne_top_of_nonneg' two_pos ENNReal.ofNat_ne_top)⟩
 
-/-- **Dyadic condensation, upper bound.** For every real `s` and every exponent `q` there is a
-constant `C` such that every antitone `a : ℕ → ℝ≥0∞` satisfies
-`‖((n + 1)^{s - 1/q} a_n)_n‖_{ℓ_q} ≤ C (a_0 + ‖(2^{ks} a_{2^k})_k‖_{ℓ_q})`. -/
+/-- *Dyadic condensation, upper bound.* For every real {lean}`s` and every exponent {lean}`q` there
+is a constant $`C` such that every antitone $`a : \mathbb{N} \to \mathbb{R}\ge0\infty` satisfies
+$`\|((n + 1)^{s - 1/q} a_n)_n\|_{\mathcal{l}_q} \le C (a_0 + \|(2^{ks} a_{2^k})_k\|_{\mathcal{l}_q})`.
+-/
 theorem exists_eLpNorm_add_one_rpow_mul_le_of_antitone (s : ℝ) (q : ℝ≥0∞) :
     ∃ C : ℝ≥0, ∀ a : ℕ → ℝ≥0∞, Antitone a →
       eLpNorm (fun n : ℕ ↦ ((n : ℝ≥0∞) + 1) ^ (s - 1 / q.toReal) * a n) q count ≤
@@ -240,9 +249,10 @@ theorem exists_eLpNorm_add_one_rpow_mul_le_of_antitone (s : ℝ) (q : ℝ≥0∞
           exact tsum_rpow_le hr ha
       _ ≤ _ := rpow_add_mul_le hr _ _ _
 
-/-- **Dyadic condensation, lower bound.** For every real `s` and every exponent `q ≠ 0` there is
-a constant `C` such that every antitone `a : ℕ → ℝ≥0∞` satisfies
-`a_0 + ‖(2^{ks} a_{2^k})_k‖_{ℓ_q} ≤ C ‖((n + 1)^{s - 1/q} a_n)_n‖_{ℓ_q}`. -/
+/-- *Dyadic condensation, lower bound.* For every real {lean}`s` and every exponent $`q \ne 0` there
+is a constant $`C` such that every antitone $`a : \mathbb{N} \to \mathbb{R}\ge0\infty` satisfies
+$`a_0 + \|(2^{ks} a_{2^k})_k\|_{\mathcal{l}_q} \le C \|((n + 1)^{s - 1/q} a_n)_n\|_{\mathcal{l}_q}`.
+-/
 theorem exists_add_eLpNorm_two_rpow_mul_le_of_antitone (s : ℝ) {q : ℝ≥0∞} (hq0 : q ≠ 0) :
     ∃ C : ℝ≥0, ∀ a : ℕ → ℝ≥0∞, Antitone a →
       a 0 + eLpNorm (fun k : ℕ ↦ (2 : ℝ≥0∞) ^ (s * k) * a (2 ^ k)) q count ≤

@@ -12,48 +12,54 @@ public import TauCeti.Analysis.Meromorphic.PrincipalPart
 import TauCeti.Analysis.Calculus.FormalMultilinearSeries
 import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.LaurentSeries.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laurent expansion of a meromorphic germ
 
-Let `𝕜` be a nontrivially normed field and `a : 𝕜`. A meromorphic germ `φ` at `a` is represented as
-`(z - a)⁻ᴺ h z` with `h` analytic at `a`; its **Laurent expansion**
-`TauCeti.meromorphicGerms.laurentSeries φ` is the formal Laurent series `X⁻ᴺ T`, where `T` is the
-Taylor series of `h` at `a` (`TauCeti.taylorSeries`). It does not depend on the representation
-(`TauCeti.meromorphicGerms.laurentSeries_eq`).
+Let $`\mathbb{k}` be a nontrivially normed field and $`a : \mathbb{k}`. A meromorphic germ
+$`\varphi` at $`a` is represented as $`(z - a)^{-N} h(z)` with $`h` analytic at $`a`; its *Laurent
+expansion*, the image of $`\varphi` under {forward}`TauCeti.meromorphicGerms.laurentSeries`, is the
+formal Laurent series $`X^{-N} T`, where $`T` is the Taylor series of $`h` at $`a`
+({name}`TauCeti.taylorSeries`). It does not depend on the representation
+({forward}`TauCeti.meromorphicGerms.laurentSeries_eq`).
 
-The Laurent expansion is a homomorphism of `𝕜`-algebras from the field of meromorphic germs to the
-field `𝕜⸨X⸩` of formal Laurent series, so it is injective: a meromorphic germ is determined by its
-Laurent coefficients. Its multiplicativity is the product formula for Laurent coefficients; since
-both factors are bounded below, each coefficient of a product is the finite convolution computed
-by multiplication in `𝕜⸨X⸩`. The expansion sends the coordinate `z - a` to `X`, so a polynomial in
-`(z - a)⁻¹` goes to the same polynomial in `X⁻¹`. Consequently its negative coefficients are the
-coefficients of the principal part `TauCeti.meromorphicGerms.principalPart φ`, and its
-nonnegative coefficients are the Taylor coefficients of the regular part.
+The Laurent expansion is a homomorphism of $`\mathbb{k}`-algebras from the field of meromorphic
+germs to the field $`\mathbb{k}(\!(X)\!)` of formal Laurent series, so it is injective: a
+meromorphic germ is determined by its Laurent coefficients. Its multiplicativity is the product
+formula for Laurent coefficients; since both factors are bounded below, each coefficient of a
+product is the finite convolution computed by multiplication in $`\mathbb{k}(\!(X)\!)`. The
+expansion sends the coordinate $`z - a` to $`X`, so a polynomial in $`(z - a)^{-1}` goes to the same
+polynomial in $`X^{-1}`. Consequently its negative coefficients are the coefficients of the
+principal part of $`\varphi` ({name}`TauCeti.meromorphicGerms.principalPart`), and its nonnegative
+coefficients are the Taylor coefficients of the regular part.
 
 ## Main declarations
 
-* `TauCeti.meromorphicGerms.laurentSeries`: the Laurent expansion, as an algebra homomorphism.
-* `TauCeti.meromorphicGerms.laurentSeries_eq`: its value through any representation
-  `(z - a)⁻ᴺ h z` with `h` analytic at `a`.
-* `TauCeti.meromorphicGerms.orderTop_laurentSeries`: the Laurent order equals the germ order,
-  with both equal to `⊤` for the zero germ.
-* `TauCeti.meromorphicGerms.coeff_laurentSeries_mul_eq_sum`: each coefficient of a product is a
-  finite convolution over the interval determined by lower bounds on the germ orders.
-* `TauCeti.meromorphicGerms.coeff_principalPart_mul`: the negative coefficients of a product
-  are finite convolutions with limits determined by lower bounds on the germ orders.
-* `TauCeti.meromorphicGerms.laurentSeries_injective`: a meromorphic germ is determined by its
-  Laurent expansion.
-* `TauCeti.meromorphicGerms.laurentSeries_evalInvSub`: the expansion of a polynomial in
-  `(z - a)⁻¹`.
-* `TauCeti.meromorphicGerms.coeff_laurentSeries_neg`: the negative coefficients are those of the
-  principal part.
-* `TauCeti.meromorphicGerms.coeff_laurentSeries_natCast`: the nonnegative coefficients are the
-  Taylor coefficients of the regular part.
+* {forward}`TauCeti.meromorphicGerms.laurentSeries`: the Laurent expansion, as an algebra
+  homomorphism.
+* {forward}`TauCeti.meromorphicGerms.laurentSeries_eq`: its value through any representation
+  $`(z - a)^{-N} h(z)` with $`h` analytic at $`a`.
+* {forward}`TauCeti.meromorphicGerms.orderTop_laurentSeries`: the Laurent order equals the germ
+  order, with both equal to {lean}`(⊤ : WithTop ℤ)` for the zero germ.
+* {forward}`TauCeti.meromorphicGerms.coeff_laurentSeries_mul_eq_sum`: each coefficient of a product
+  is a finite convolution over the interval determined by lower bounds on the germ orders.
+* {forward}`TauCeti.meromorphicGerms.coeff_principalPart_mul`: the negative coefficients of a
+  product are finite convolutions with limits determined by lower bounds on the germ orders.
+* {forward}`TauCeti.meromorphicGerms.laurentSeries_injective`: a meromorphic germ is determined by
+  its Laurent expansion.
+* {forward}`TauCeti.meromorphicGerms.laurentSeries_evalInvSub`: the expansion of a polynomial in
+  $`(z - a)^{-1}`.
+* {forward}`TauCeti.meromorphicGerms.coeff_laurentSeries_neg`: the negative coefficients are those
+  of the principal part.
+* {forward}`TauCeti.meromorphicGerms.coeff_laurentSeries_natCast`: the nonnegative coefficients are
+  the Taylor coefficients of the regular part.
 
 ## References
 
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.3.
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 5, §1.3.
 -/
 
 public noncomputable section
@@ -65,8 +71,8 @@ namespace TauCeti.meromorphicGerms
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {a : 𝕜}
 
-/-- Every meromorphic germ at `a` is the germ of `(z - a)⁻ᴺ h z` for some `N` and some `h`
-analytic at `a`. -/
+/-- Every meromorphic germ at {lean}`a` is the germ of $`(z - a)^{-N} h(z)` for some $`N` and some
+$`h` analytic at {lean}`a`. -/
 theorem exists_eq_inv_pow_mul (φ : meromorphicGerms 𝕜 a) :
     ∃ N : ℕ, ∃ h : 𝕜 → 𝕜, AnalyticAt 𝕜 h a ∧
       (φ : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ ((z - a) ^ N)⁻¹ * h z : 𝕜 → 𝕜) := by
@@ -75,7 +81,8 @@ theorem exists_eq_inv_pow_mul (φ : meromorphicGerms 𝕜 a) :
   filter_upwards [self_mem_nhdsWithin] with z (hz : z ≠ a)
   rw [smul_eq_mul, inv_mul_cancel_left₀ (pow_ne_zero N (sub_ne_zero.2 hz))]
 
-/-- The Laurent expansion `X⁻ᴺ T` of `(z - a)⁻ᴺ h z` does not depend on the representation. -/
+/-- The Laurent expansion $`X^{-N} T` of $`(z - a)^{-N} h(z)` does not depend on the representation.
+-/
 private theorem single_mul_taylorSeries_eq {N M : ℕ} {h k : 𝕜 → 𝕜} (hh : AnalyticAt 𝕜 h a)
     (hk : AnalyticAt 𝕜 k a)
     (hhk : (fun z ↦ ((z - a) ^ N)⁻¹ * h z) =ᶠ[𝓝[≠] a] fun z ↦ ((z - a) ^ M)⁻¹ * k z) :
@@ -118,8 +125,8 @@ private theorem laurentSeriesFun_eq {φ : meromorphicGerms 𝕜 a} {N : ℕ} {h 
   obtain ⟨hh', hφ'⟩ := (exists_eq_inv_pow_mul φ).choose_spec.choose_spec
   exact single_mul_taylorSeries_eq hh' hh (Germ.coe_eq.1 (hφ'.symm.trans hφ))
 
-/-- A representation `(z - a)⁻ᴺ h z` of a meromorphic germ can be raised to the exponent
-`N + M`, as `(z - a)⁻⁽ᴺ⁺ᴹ⁾ ((z - a) ^ M h z)`. -/
+/-- A representation $`(z - a)^{-N} h(z)` of a meromorphic germ can be raised to the exponent
+$`N + M`, as $`(z - a)^{-(N+M)} \left((z - a)^M h(z)\right)`. -/
 private theorem coe_eq_inv_pow_add_mul {φ : meromorphicGerms 𝕜 a} {N : ℕ} {h : 𝕜 → 𝕜}
     (hφ : (φ : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ ((z - a) ^ N)⁻¹ * h z : 𝕜 → 𝕜)) (M : ℕ) :
     (φ : Germ (𝓝[≠] a) 𝕜) =
@@ -129,8 +136,8 @@ private theorem coe_eq_inv_pow_add_mul {φ : meromorphicGerms 𝕜 a} {N : ℕ} 
   field_simp
   ring
 
-/-- The product of the germs of `(z - a)⁻ᴺ h z` and `(z - a)⁻ᴹ k z` is the germ of
-`(z - a)⁻⁽ᴺ⁺ᴹ⁾ (h z * k z)`. -/
+/-- The product of the germs of $`(z - a)^{-N} h(z)` and $`(z - a)^{-M} k(z)` is the germ of
+$`(z - a)^{-(N+M)} (h(z) k(z))`. -/
 private theorem coe_mul_eq_inv_pow_mul {φ ψ : meromorphicGerms 𝕜 a} {N M : ℕ} {h k : 𝕜 → 𝕜}
     (hφ : (φ : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ ((z - a) ^ N)⁻¹ * h z : 𝕜 → 𝕜))
     (hψ : (ψ : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ ((z - a) ^ M)⁻¹ * k z : 𝕜 → 𝕜)) :
@@ -142,7 +149,7 @@ private theorem coe_mul_eq_inv_pow_mul {φ ψ : meromorphicGerms 𝕜 a} {N M : 
   simp only [Pi.mul_apply, pow_add, mul_inv]
   ring
 
-/-- The constant germ `c` is the germ of `(z - a)⁻⁰ c`. -/
+/-- The constant germ {lean}`c` is the germ of $`(z - a)^{-0} c`. -/
 private theorem coe_algebraMap_eq_inv_pow_mul (c : 𝕜) :
     ((algebraMap 𝕜 (meromorphicGerms 𝕜 a) c : meromorphicGerms 𝕜 a) : Germ (𝓝[≠] a) 𝕜) =
       (fun z ↦ ((z - a) ^ 0)⁻¹ * (fun _ ↦ c) z : 𝕜 → 𝕜) := by
@@ -155,9 +162,9 @@ private theorem laurentSeriesFun_algebraMap (c : 𝕜) :
     ofPowerSeries_C, Nat.cast_zero, neg_zero, single_zero_one, one_mul]
 
 variable (a) in
-/-- The **Laurent expansion** of a meromorphic germ at `a`: for a germ represented by
-`(z - a)⁻ᴺ h z` with `h` analytic at `a`, it is `X⁻ᴺ` times the Taylor series of `h` at `a`.
-It is a homomorphism of `𝕜`-algebras into the formal Laurent series. -/
+/-- The *Laurent expansion* of a meromorphic germ at {lean}`a`: for a germ represented by
+$`(z - a)^{-N} h(z)` with $`h` analytic at {lean}`a`, it is $`X^{-N}` times the Taylor series of
+$`h` at {lean}`a`. It is a homomorphism of {lean}`𝕜`-algebras into the formal Laurent series. -/
 def laurentSeries : meromorphicGerms 𝕜 a →ₐ[𝕜] LaurentSeries 𝕜 where
   toFun := laurentSeriesFun
   map_one' := by
@@ -191,16 +198,16 @@ def laurentSeries : meromorphicGerms 𝕜 a →ₐ[𝕜] LaurentSeries 𝕜 wher
   commutes' c := by
     rw [laurentSeriesFun_algebraMap, LaurentSeries.algebraMap_apply]
 
-/-- **The Laurent expansion through a representation.** If `φ` is the germ of `(z - a)⁻ᴺ h z`
-with `h` analytic at `a`, then its Laurent expansion is `X⁻ᴺ` times the Taylor series of `h`
-at `a`. -/
+/-- *The Laurent expansion through a representation.* If {lean}`φ` is the germ of
+$`(z - a)^{-N} h(z)` with {lean}`h` analytic at {lean}`a`, then its Laurent expansion is $`X^{-N}`
+times the Taylor series of {lean}`h` at {lean}`a`. -/
 theorem laurentSeries_eq {φ : meromorphicGerms 𝕜 a} {N : ℕ} {h : 𝕜 → 𝕜}
     (hh : AnalyticAt 𝕜 h a)
     (hφ : (φ : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ ((z - a) ^ N)⁻¹ * h z : 𝕜 → 𝕜)) :
     laurentSeries a φ = single (-(N : ℤ)) 1 * ofPowerSeries ℤ 𝕜 (taylorSeries h a) :=
   laurentSeriesFun_eq hh hφ
 
-/-- The Laurent expansion of the germ of a function analytic at `a` is its Taylor series. -/
+/-- The Laurent expansion of the germ of a function analytic at {lean}`a` is its Taylor series. -/
 @[simp]
 theorem laurentSeries_mk_of_analyticAt {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f a) :
     laurentSeries a (mk f hf.meromorphicAt) = ofPowerSeries ℤ 𝕜 (taylorSeries f a) := by
@@ -246,7 +253,7 @@ theorem exists_meromorphicGerm_with_laurentSeries_coeff_of_coeff_bound [Complete
     rw [laurentSeries_mk_of_analyticAt hs.analyticAt, LaurentSeries.coeff_coe_powerSeries,
       hs.coeff_taylorSeries, coeff_mkPiRingSeries]
 
-/-- The Laurent expansion of the coordinate `z - a` is the variable `X`. -/
+/-- The Laurent expansion of the coordinate $`z - a` is the variable {name}`X`. -/
 @[simp]
 theorem laurentSeries_coordinate : laurentSeries a (coordinate a) = single 1 1 := by
   rw [coordinate_eq_mk a, laurentSeries_mk_of_analyticAt (by fun_prop), taylorSeries_sub_const,
@@ -258,8 +265,9 @@ theorem laurentSeries_coordinate_zpow (d : ℤ) :
     laurentSeries a (coordinate a ^ d) = single d 1 := by
   rw [map_zpow₀, laurentSeries_coordinate, ← RatFunc.single_zpow]
 
-/-- If `f` agrees with `(z - a) ^ m * u z` near `a` away from `a`, with `u` analytic at `a`,
-its Laurent expansion is `X ^ m` times the Taylor series of `u` at `a`. -/
+/-- If {lean}`f` agrees with {lean}`fun z ↦ (z - a) ^ m * u z` near {lean}`a` away from {lean}`a`,
+with {lean}`u` analytic at {lean}`a`, its Laurent expansion is $`X^m` times the Taylor series of
+{lean}`u` at {lean}`a`. -/
 theorem laurentSeries_eq_zpow {f u : 𝕜 → 𝕜} {hf : MeromorphicAt f a} {m : ℤ}
     (hu : AnalyticAt 𝕜 u a) (h : f =ᶠ[𝓝[≠] a] fun z ↦ (z - a) ^ m * u z) :
     laurentSeries a (mk f hf) = single m 1 * ofPowerSeries ℤ 𝕜 (taylorSeries u a) := by
@@ -269,13 +277,13 @@ theorem laurentSeries_eq_zpow {f u : 𝕜 → 𝕜} {hf : MeromorphicAt f a} {m 
   rw [hφ, map_mul, map_zpow₀, laurentSeries_coordinate, ← RatFunc.single_zpow,
     laurentSeries_mk_of_analyticAt hu]
 
-/-- **Uniqueness of Laurent expansions.** A meromorphic germ is determined by its Laurent
+/-- *Uniqueness of Laurent expansions.* A meromorphic germ is determined by its Laurent
 expansion. -/
 theorem laurentSeries_injective : Injective (laurentSeries (𝕜 := 𝕜) a) :=
   (laurentSeries a).toRingHom.injective
 
 /-- The order of the formal Laurent expansion is the meromorphic order of the germ.
-The zero germ has order `⊤` on both sides. -/
+The zero germ has order {lean}`(⊤ : WithTop ℤ)` on both sides. -/
 @[simp]
 theorem orderTop_laurentSeries (φ : meromorphicGerms 𝕜 a) :
     (laurentSeries a φ).orderTop = order φ := by
@@ -302,7 +310,8 @@ theorem coeff_laurentSeries_mul_eq_sum {φ ψ : meromorphicGerms 𝕜 a} {l r : 
     (by simpa only [orderTop_laurentSeries] using hl)
     (by simpa only [orderTop_laurentSeries] using hr) n
 
-/-- The Laurent expansion of the polynomial `P` in `(z - a)⁻¹` is `P` evaluated at `X⁻¹`. -/
+/-- The Laurent expansion of the polynomial {lean}`P` in $`(z - a)^{-1}` is {lean}`P` evaluated at
+$`X^{-1}`. -/
 theorem laurentSeries_evalInvSub (P : 𝕜[X]) :
     laurentSeries a (evalInvSub a P) = P.eval₂ HahnSeries.C (single (-1) 1) := by
   have hX : evalInvSub a X = (coordinate a)⁻¹ := Subtype.ext <| by
@@ -318,8 +327,8 @@ theorem laurentSeries_evalInvSub (P : 𝕜[X]) :
   · simp [hC, LaurentSeries.algebraMap_apply]
   · simp [hX, map_inv₀, hinv]
 
-/-- The coefficients of the Laurent expansion of a polynomial `P` in `(z - a)⁻¹`, as a sum over
-the coefficients of `P`. -/
+/-- The coefficients of the Laurent expansion of a polynomial {lean}`P` in $`(z - a)^{-1}`, as a sum
+over the coefficients of {lean}`P`. -/
 private theorem coeff_laurentSeries_evalInvSub_eq_sum (P : 𝕜[X]) (n : ℤ) :
     (laurentSeries a (evalInvSub a P)).coeff n =
       ∑ i ∈ Finset.range (P.natDegree + 1), if n = -(i : ℤ) then P.coeff i else 0 := by
@@ -328,8 +337,8 @@ private theorem coeff_laurentSeries_evalInvSub_eq_sum (P : 𝕜[X]) (n : ℤ) :
   simp only [single_pow, C_mul_eq_smul, HahnSeries.coeff_smul, coeff_single, one_pow, smul_eq_mul,
     mul_ite, mul_one, mul_zero, smul_neg, nsmul_one]
 
-/-- The coefficient of `X ^ (-k)` in the Laurent expansion of a polynomial `P` in `(z - a)⁻¹` is
-the coefficient of `X ^ k` in `P`. -/
+/-- The coefficient of $`X^{-k}` in the Laurent expansion of a polynomial {lean}`P` in
+$`(z - a)^{-1}` is the coefficient of $`X^k` in {lean}`P`. -/
 @[simp]
 theorem coeff_laurentSeries_evalInvSub (P : 𝕜[X]) (k : ℕ) :
     (laurentSeries a (evalInvSub a P)).coeff (-(k : ℤ)) = P.coeff k := by
@@ -342,7 +351,7 @@ theorem coeff_laurentSeries_evalInvSub (P : 𝕜[X]) (k : ℕ) :
     rw [Finset.mem_range] at hk
     omega
 
-/-- The Laurent expansion of a polynomial in `(z - a)⁻¹` has no positive coefficients. -/
+/-- The Laurent expansion of a polynomial in $`(z - a)^{-1}` has no positive coefficients. -/
 @[simp]
 theorem coeff_laurentSeries_evalInvSub_of_pos (P : 𝕜[X]) {n : ℤ} (hn : 0 < n) :
     (laurentSeries a (evalInvSub a P)).coeff n = 0 := by
@@ -358,8 +367,8 @@ private theorem laurentSeries_eq_evalInvSub_add {φ : meromorphicGerms 𝕜 a} {
   rw [← laurentSeries_mk_of_analyticAt hg, ← map_add,
     ← sub_eq_iff_eq_add'.1 (Subtype.ext (by rw [hφg, coe_mk]))]
 
-/-- **Negative Laurent coefficients.** For `k ≠ 0`, the coefficient of `X ^ (-k)` in the Laurent
-expansion of a meromorphic germ is the coefficient of `X ^ k` in its principal part. -/
+/-- *Negative Laurent coefficients.* For $`k \ne 0`, the coefficient of $`X^{-k}` in the Laurent
+expansion of a meromorphic germ is the coefficient of $`X^k` in its principal part. -/
 @[simp]
 theorem coeff_laurentSeries_neg (φ : meromorphicGerms 𝕜 a) {k : ℕ} (hk : k ≠ 0) :
     (laurentSeries a φ).coeff (-(k : ℤ)) = (principalPart φ).coeff k := by
@@ -370,8 +379,8 @@ theorem coeff_laurentSeries_neg (φ : meromorphicGerms 𝕜 a) {k : ℕ} (hk : k
   simp only [Nat.castOrderEmbedding_apply] at hm
   omega
 
-/-- The coefficient of degree `k + 1` in the principal part of a product is the finite
-convolution in Laurent degree `-(k + 1)` over the interval given by bounds on the germ orders. -/
+/-- The coefficient of degree $`k + 1` in the principal part of a product is the finite
+convolution in Laurent degree $`-(k + 1)` over the interval given by bounds on the germ orders. -/
 theorem coeff_principalPart_mul {φ ψ : meromorphicGerms 𝕜 a} {l r : ℤ}
     (hl : (l : WithTop ℤ) ≤ order φ) (hr : (r : WithTop ℤ) ≤ order ψ) (k : ℕ) :
     (principalPart (φ * ψ)).coeff (k + 1) =
@@ -380,10 +389,10 @@ theorem coeff_principalPart_mul {φ ψ : meromorphicGerms 𝕜 a} {l r : ℤ}
   rw [← coeff_laurentSeries_neg _ (Nat.succ_ne_zero k)]
   exact coeff_laurentSeries_mul_eq_sum hl hr _
 
-/-- **Nonnegative Laurent coefficients.** If `g` is analytic at `a` and represents the regular
-part `φ - P((z - a)⁻¹)` of a meromorphic germ `φ` with principal part `P`, then the coefficient of
-`X ^ n`, `n ≥ 0`, in the Laurent expansion of `φ` is the `n`-th Taylor coefficient of `g` at
-`a`. -/
+/-- *Nonnegative Laurent coefficients.* If {lean}`g` is analytic at {lean}`a` and represents the
+regular part $`\varphi - P((z - a)^{-1})` of a meromorphic germ {lean}`φ` with principal part $`P`,
+then the coefficient of $`X^n`, $`n \ge 0`, in the Laurent expansion of {lean}`φ` is the
+{lean}`n`-th Taylor coefficient of {lean}`g` at {lean}`a`. -/
 theorem coeff_laurentSeries_natCast {φ : meromorphicGerms 𝕜 a} {g : 𝕜 → 𝕜}
     (hg : AnalyticAt 𝕜 g a)
     (hφg : ((φ - evalInvSub a (principalPart φ) : meromorphicGerms 𝕜 a) : Germ (𝓝[≠] a) 𝕜) = g)

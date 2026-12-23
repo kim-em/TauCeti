@@ -11,58 +11,66 @@ public import TauCeti.Topology.MetricSpace.SphericallyComplete
 
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import TauCeti.Analysis.Normed.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated lattices over a nonarchimedean field
 
-Let `K` be a nontrivially normed field with an ultrametric norm, with valuation ring `𝒪[K]` (the
-closed unit ball) and maximal ideal `𝓂[K]` (the open unit ball). This file relates the
-`𝓂[K]`-saturation of `TauCeti.IsValuationSaturated` to the metric structure of `K`.
+Let $`K` be a nontrivially normed field with an ultrametric norm, with valuation ring
+$`\mathcal{O}[K]` (the closed unit ball) and maximal ideal $`\mathcal{m}[K]` (the open unit ball).
+This file relates the $`\mathcal{m}[K]`-saturation of {name}`TauCeti.IsValuationSaturated` to the
+metric structure of $`K`.
 
-Bounded `𝒪[K]`-submodules of `ι → K` are transported along `𝒪[K]`-linear equivalences by
-`LinearEquiv.isBounded_image_iff_of_integer`, and saturation by
-`TauCeti.isValuationSaturated_congr`.
+Bounded $`\mathcal{O}[K]`-submodules of $`\iota \to K` are transported along
+$`\mathcal{O}[K]`-linear equivalences by {name}`LinearEquiv.isBounded_image_iff_of_integer`, and
+saturation by {name}`TauCeti.isValuationSaturated_congr`.
 
-If the norm of `K` is dense, for instance if its value group is all of `ℝ_{>0}`, the maximal
-ideal `𝓂[K]` is not finitely generated, so `𝒪[K]` and every principal lattice `a • 𝒪[K]` in `K`
-are `𝓂[K]`-saturated. For a discretely valued field such as `ℚ_p` this fails: `ℤ_p` is not
-saturated with respect to its maximal ideal `p ℤ_p`.
+If the norm of $`K` is dense, for instance if its value group is all of $`\mathbb{R}_{>0}`, the
+maximal ideal $`\mathcal{m}[K]` is not finitely generated, so $`\mathcal{O}[K]` and every principal
+lattice $`a \cdot \mathcal{O}[K]` in $`K` are $`\mathcal{m}[K]`-saturated. For a discretely valued
+field such as $`\mathbb{Q}_p` this fails: $`\mathbb{Z}_p` is not saturated with respect to its
+maximal ideal $`p \mathbb{Z}_p`.
 
-Conversely, if `K` is spherically complete and its norm takes every positive real value, every
-bounded `𝓂[K]`-saturated `𝒪[K]`-submodule of `K^r` is free of rank at most `r` (Bhatt–Scholze,
-Lemma 6.14). In rank one a bounded submodule of `K` is a closed or an open ball about `0`;
-saturation excludes the open ball, and the value-group hypothesis makes the closed ball
-principal. In general, the part of the lattice on which one coordinate vanishes is again
+Conversely, if $`K` is spherically complete and its norm takes every positive real value, every
+bounded $`\mathcal{m}[K]`-saturated $`\mathcal{O}[K]`-submodule of $`K^r` is free of rank at most
+$`r` (Bhatt–Scholze, Lemma 6.14). In rank one a bounded submodule of $`K` is a closed or an open
+ball about $`0`; saturation excludes the open ball, and the value-group hypothesis makes the closed
+ball principal. In general, the part of the lattice on which one coordinate vanishes is again
 saturated, hence free by induction, and spherical completeness shows that the image of that
 coordinate is saturated, hence principal, so that the lattice is an extension of free modules.
-Without the value-group hypothesis the statement fails: if `‖K^×‖` is dense but not all of
-`ℝ_{>0}`, a closed ball whose radius is not a norm is saturated but not finitely generated.
+Without the value-group hypothesis the statement fails: if $`\|K^\times\|` is dense but not all of
+$`\mathbb{R}_{>0}`, a closed ball whose radius is not a norm is saturated but not finitely
+generated.
 
 ## Main results
 
-* `TauCeti.isValuationSaturated_integer`, `TauCeti.isValuationSaturated_integer_span_singleton`:
-  for a densely normed field, `𝒪[K]` and every principal lattice `a • 𝒪[K]` in `K` are
-  `𝓂[K]`-saturated.
-* `TauCeti.not_isValuationSaturated_maximalIdeal_integer`: the open unit ball `𝓂[K]` is not
-  `𝓂[K]`-saturated.
-* `TauCeti.exists_eq_span_singleton_of_isValuationSaturated`: if the norm of `K` takes every
-  positive real value, a bounded saturated submodule of `K` is a principal lattice.
-* `TauCeti.exists_forall_smul_add_sum_smul_mem`: over a spherically complete field, let `e` be a
-  finite family in an `𝒪[K]`-submodule `M` such that every `K`-linear combination of `e` lying in
-  `M` is an `𝒪[K]`-linear combination, and let `a n` be nonzero elements of `𝒪[K]` of
-  nondecreasing norm. If each `a n • z` lies in `M + K e`, a single coefficient family `t` puts
-  `a n • (z + ∑ i, t i • e i)` in `M` for every `n`.
-* `TauCeti.IsValuationSaturated.exists_add_sum_smul_mem`: let `K` be a densely normed,
-  spherically complete field, `M` a saturated lattice and `e` a finite family in `M` such that
-  every `K`-linear combination of `e` lying in `M` is an `𝒪[K]`-linear combination. If `a • z`
-  lies in `M + K e` for every `a ∈ 𝓂[K]`, then so does `z`.
-* `TauCeti.exists_basis_of_isValuationSaturated`: over a spherically complete field whose norm
-  takes every positive real value, a bounded saturated submodule of `ι → K` has a finite basis
-  of cardinality at most that of `ι`.
+* {forward}`TauCeti.isValuationSaturated_integer`,
+  {forward}`TauCeti.isValuationSaturated_integer_span_singleton`: for a densely normed field,
+  $`\mathcal{O}[K]` and every principal lattice $`a \cdot \mathcal{O}[K]` in $`K` are
+  $`\mathcal{m}[K]`-saturated.
+* {forward}`TauCeti.not_isValuationSaturated_maximalIdeal_integer`: the open unit ball
+  $`\mathcal{m}[K]` is not $`\mathcal{m}[K]`-saturated.
+* {forward}`TauCeti.exists_eq_span_singleton_of_isValuationSaturated`: if the norm of $`K` takes
+  every positive real value, a bounded saturated submodule of $`K` is a principal lattice.
+* {forward}`TauCeti.exists_forall_smul_add_sum_smul_mem`: over a spherically complete field, let
+  $`e` be a finite family in an $`\mathcal{O}[K]`-submodule $`M` such that every $`K`-linear
+  combination of $`e` lying in $`M` is an $`\mathcal{O}[K]`-linear combination, and let $`a(n)` be
+  nonzero elements of $`\mathcal{O}[K]` of nondecreasing norm. If each $`a n \cdot z` lies in
+  $`M + K e`, a single coefficient family $`t` puts $`a(n) \cdot (z + \sum_i t(i) \cdot e(i))` in
+  $`M` for every $`n`.
+* {forward}`TauCeti.IsValuationSaturated.exists_add_sum_smul_mem`: let $`K` be a densely normed,
+  spherically complete field, $`M` a saturated lattice and $`e` a finite family in $`M` such that
+  every $`K`-linear combination of $`e` lying in $`M` is an $`\mathcal{O}[K]`-linear combination. If
+  $`a \cdot z` lies in $`M + K e` for every $`a \in \mathcal{m}[K]`, then so does $`z`.
+* {forward}`TauCeti.exists_basis_of_isValuationSaturated`: over a spherically complete field whose
+  norm takes every positive real value, a bounded saturated submodule of $`\iota \to K` has a finite
+  basis of cardinality at most that of $`\iota`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*,
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_,
   Invent. Math. 209 (2017), Lemma 6.14.
 -/
 
@@ -73,8 +81,8 @@ open scoped NormedField
 
 namespace TauCeti
 
-/-- Over a nontrivially normed nonarchimedean field, the open unit ball `𝓂[K]` is not saturated
-with respect to itself. -/
+/-- Over a nontrivially normed nonarchimedean field, the open unit ball $`\mathcal{m}[K]` is not
+saturated with respect to itself. -/
 theorem not_isValuationSaturated_maximalIdeal_integer {K : Type*} [NontriviallyNormedField K]
     [IsUltrametricDist K] :
     ¬ IsValuationSaturated (Valued.integer K) (maximalIdeal (Valued.integer K))
@@ -89,14 +97,15 @@ section DenselyNormed
 
 variable {K : Type*} [DenselyNormedField K] [IsUltrametricDist K]
 
-/-- Over a densely normed nonarchimedean field `K`, the valuation ring `𝒪[K]` is saturated with
-respect to its maximal ideal. -/
+/-- Over a densely normed nonarchimedean field {lean}`K`, the valuation ring $`\mathcal{O}[K]` is
+saturated with respect to its maximal ideal. -/
 theorem isValuationSaturated_integer :
     IsValuationSaturated (Valued.integer K) (maximalIdeal (Valued.integer K)) (Valued.integer K) :=
   isValuationSaturated_maximalIdeal_self not_fg_maximalIdeal_integer
 
-/-- Over a densely normed nonarchimedean field `K`, every principal lattice `a • 𝒪[K]` in `K`,
-including `a = 0`, is saturated with respect to the maximal ideal of `𝒪[K]`. -/
+/-- Over a densely normed nonarchimedean field {lean}`K`, every principal lattice
+$`a \cdot \mathcal{O}[K]` in {lean}`K`, including $`a = 0`, is saturated with respect to the maximal
+ideal of $`\mathcal{O}[K]`. -/
 theorem isValuationSaturated_integer_span_singleton (a : K) :
     IsValuationSaturated (Valued.integer K) (maximalIdeal (Valued.integer K))
       (Valued.integer K ∙ a) :=
@@ -114,9 +123,10 @@ section Lattice
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-/-- **Bounded saturated lattices of rank one are principal.** Let `K` be a nonarchimedean field
-whose norm takes every positive real value. A bounded `𝒪[K]`-submodule of `K` which is
-`𝓂[K]`-saturated is a principal lattice `a • 𝒪[K]`, possibly with `a = 0`. -/
+/-- *Bounded saturated lattices of rank one are principal.* Let {lean}`K` be a nonarchimedean field
+whose norm takes every positive real value. A bounded $`\mathcal{O}[K]`-submodule of {lean}`K` which
+is $`\mathcal{m}[K]`-saturated is a principal lattice $`a \cdot \mathcal{O}[K]`, possibly with
+$`a = 0`. -/
 theorem exists_eq_span_singleton_of_isValuationSaturated
     (hK : ∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r) {M : Submodule (Valued.integer K) K}
     (hb : Bornology.IsBounded (M : Set K))
@@ -181,12 +191,13 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Spherica
   {E : Type*} [AddCommGroup E] [Module K E] [Module (Valued.integer K) E]
   [IsScalarTower (Valued.integer K) K E]
 
-/-- **Common coefficients by spherical completeness.** Let `K` be a spherically complete
-nonarchimedean field, `M` an `𝒪[K]`-submodule of a `K`-vector space `E`, and `e` a finite family
-in `M` such that every `K`-linear combination of `e` lying in `M` is an `𝒪[K]`-linear
-combination. Let `a` be a sequence of nonzero elements of `𝒪[K]` of nondecreasing norm such that
-for each `n` some `a n • z + ∑ i, t i • e i` lies in `M`. Then a single coefficient family `t`
-puts `a n • (z + ∑ i, t i • e i)` in `M` for every `n`. -/
+/-- *Common coefficients by spherical completeness.* Let {lean}`K` be a spherically complete
+nonarchimedean field, {lean}`M` an $`\mathcal{O}[K]`-submodule of a {lean}`K`-vector space
+{lean}`E`, and {lean}`e` a finite family in {lean}`M` such that every {lean}`K`-linear combination
+of {lean}`e` lying in {lean}`M` is an $`\mathcal{O}[K]`-linear combination. Let {lean}`a` be a
+sequence of nonzero elements of $`\mathcal{O}[K]` of nondecreasing norm such that for each $`n` some
+$`a(n) \cdot z + \sum_i t(i) \cdot e(i)` lies in {lean}`M`. Then a single coefficient family $`t`
+puts $`a(n) \cdot (z + \sum_i t(i) \cdot e(i))` in {lean}`M` for every $`n`. -/
 theorem exists_forall_smul_add_sum_smul_mem {M : Submodule (Valued.integer K) E}
     {ι : Type*} [Fintype ι] {e : ι → E} (he : ∀ i, e i ∈ M)
     (hspan : ∀ t : ι → K, ∑ i, t i • e i ∈ M →
@@ -252,12 +263,13 @@ variable {K : Type*} [DenselyNormedField K] [IsUltrametricDist K]
 variable [SphericallyCompleteSpace K] {E : Type*} [AddCommGroup E] [Module K E]
   [Module (Valued.integer K) E] [IsScalarTower (Valued.integer K) K E]
 
-/-- **Extension across a free sublattice.** Let `K` be a densely normed, spherically complete
-nonarchimedean field and `M` an `𝓂[K]`-saturated `𝒪[K]`-submodule of a `K`-vector space `E`. Let
-`e` be a finite family in `M` such that every `K`-linear combination of `e` lying in `M` is an
-`𝒪[K]`-linear combination. If `a • z` lies in `M + K e` for every `a ∈ 𝓂[K]`, then so does `z`.
-This expresses the vanishing of `Ext¹(𝓂[K], 𝒪[K]ⁿ)` in the form used to split a saturated
-lattice along a free sublattice. -/
+/-- *Extension across a free sublattice.* Let {lean}`K` be a densely normed, spherically complete
+nonarchimedean field and {lean}`M` an $`\mathcal{m}[K]`-saturated $`\mathcal{O}[K]`-submodule of a
+{lean}`K`-vector space {lean}`E`. Let {lean}`e` be a finite family in {lean}`M` such that every
+{lean}`K`-linear combination of {lean}`e` lying in {lean}`M` is an $`\mathcal{O}[K]`-linear
+combination. If $`a \cdot z` lies in $`M + K e` for every $`a \in \mathcal{m}[K]`, then so does
+{lean}`z`. This expresses the vanishing of $`\operatorname{Ext}^1(\mathcal{m}[K], \mathcal{O}[K]^n)`
+in the form used to split a saturated lattice along a free sublattice. -/
 theorem IsValuationSaturated.exists_add_sum_smul_mem {M : Submodule (Valued.integer K) E}
     (hM : IsValuationSaturated (Valued.integer K) (maximalIdeal (Valued.integer K)) M)
     {ι : Type*} [Fintype ι] {e : ι → E}
@@ -279,8 +291,9 @@ theorem IsValuationSaturated.exists_add_sum_smul_mem {M : Submodule (Valued.inte
   rw [hd, mul_comm, mul_smul]
   exact M.smul_mem d (ht n)
 
-/-- The image of an `𝓂[K]`-saturated lattice `M ⊆ ι → K` under the `i`-th coordinate is
-saturated, provided the sublattice of `M` on which this coordinate vanishes has a finite basis. -/
+/-- The image of an $`\mathcal{m}[K]`-saturated lattice $`M \subseteq \iota \to K` under the
+{lean}`i`-th coordinate is saturated, provided the sublattice of {lean}`M` on which this coordinate
+vanishes has a finite basis. -/
 private theorem isValuationSaturated_map_proj {ι : Type*}
     {M : Submodule (Valued.integer K) (ι → K)}
     (hM : IsValuationSaturated (Valued.integer K) (maximalIdeal (Valued.integer K)) M) (i : ι)
@@ -343,10 +356,11 @@ section FiniteFree
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [SphericallyCompleteSpace K]
 
-/-- **Bounded saturated lattices are finite free** (Bhatt–Scholze, Lemma 6.14). Let `K` be a
+/-- *Bounded saturated lattices are finite free* (Bhatt–Scholze, Lemma 6.14). Let {lean}`K` be a
 spherically complete nonarchimedean field whose norm takes every positive real value. A bounded
-`𝒪[K]`-submodule of `ι → K`, `ι` finite, which is `𝓂[K]`-saturated is a free `𝒪[K]`-module of
-rank at most the cardinality of `ι`. -/
+$`\mathcal{O}[K]`-submodule of $`\iota \to K`, {lean}`ι` finite, which is
+$`\mathcal{m}[K]`-saturated is a free $`\mathcal{O}[K]`-module of rank at most the cardinality of
+{lean}`ι`. -/
 theorem exists_basis_of_isValuationSaturated (hK : ∀ r : ℝ, 0 < r → ∃ x : K, ‖x‖ = r)
     {ι : Type*} [Fintype ι] {M : Submodule (Valued.integer K) (ι → K)}
     (hb : Bornology.IsBounded (M : Set (ι → K)))

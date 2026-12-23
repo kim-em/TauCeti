@@ -7,14 +7,17 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bochner integrals of intersection-valued functions
 
-For a Banach couple `(X₀, X₁)`, a function with values in the intersection `X₀ ∩ X₁` that is
-Bochner integrable in both endpoint spaces has its sum-space integral in the intersection: the
-pair of its two endpoint integrals is an element of `X₀ ∩ X₁` whose image in `X₀ + X₁` is the
-sum-space integral (`TauCeti.CompatibleCouple.exists_fstToSum_interFst_eq_integral`).
+For a Banach couple $`(X_0, X_1)`, a function with values in the intersection $`X_0 \cap X_1` that
+is Bochner integrable in both endpoint spaces has its sum-space integral in the intersection: the
+pair of its two endpoint integrals is an element of $`X_0 \cap X_1` whose image in $`X_0 + X_1` is
+the sum-space integral ({forward}`TauCeti.CompatibleCouple.exists_fstToSum_interFst_eq_integral`).
 -/
 
 public section
@@ -32,8 +35,8 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   {C : CompatibleCouple 𝕜 X₀ X₁ V}
 
 /-- An intersection-valued function that is Bochner integrable in both endpoint spaces has its
-sum-space integral in the intersection: the pair of its two endpoint integrals lies in `X₀ ∩ X₁`
-and maps to the sum-space integral. -/
+sum-space integral in the intersection: the pair of its two endpoint integrals lies in
+$`X_0 \cap X_1` and maps to the sum-space integral. -/
 theorem exists_fstToSum_interFst_eq_integral [CompleteSpace X₀] [CompleteSpace X₁] {α : Type*}
     [MeasurableSpace α] {μ : Measure α} {f : α → C.inter}
     (h₀ : Integrable (fun a ↦ C.interFst (f a)) μ) (h₁ : Integrable (fun a ↦ C.interSnd (f a)) μ) :

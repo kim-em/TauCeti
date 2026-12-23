@@ -8,47 +8,56 @@ module
 public import TauCeti.Analysis.MvPolynomial.PolynomialSpace
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 import TauCeti.RingTheory.MvPolynomial.Polarization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial functions on a real inner product space
 
-`TauCeti.polynomialsOfDegreeLE E t` is the span of the powers `x ↦ ⟪a, x⟫ ^ k`, with `a ∈ E`
-and `k ≤ t`, in the real functions on a real inner product space `E`. When `E` is
-finite-dimensional it is the space of all real polynomial functions of degree at most `t` on `E`
-(`OrthonormalBasis.polynomialsOfDegreeLE_eq_map`). This is the space whose averages define
-spherical designs.
+{forward}`TauCeti.polynomialsOfDegreeLE` $`E` $`t` is the span of the powers
+$`x \mapsto \langle a, x\rangle^k`, with $`a \in E` and $`k \le t`, in the real functions on a real
+inner product space $`E`. When $`E` is finite-dimensional it is the space of all real polynomial
+functions of degree at most $`t` on $`E` ({forward}`OrthonormalBasis.polynomialsOfDegreeLE_eq_map`).
+This is the space whose averages define spherical designs.
 
-In the coordinates of an orthonormal basis it is the space `TauCeti.polynomialsDegLE` of
-functions given by multivariate polynomials of total degree at most `t`
-(`OrthonormalBasis.polynomialsOfDegreeLE_eq_map`): a power of a linear form expands into monomials
-of the same degree, and conversely, by polarization
-(`TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`), the powers of linear
+In the coordinates of an orthonormal basis it is the space {name}`TauCeti.polynomialsDegLE` of
+functions given by multivariate polynomials of total degree at most $`t`
+({forward}`OrthonormalBasis.polynomialsOfDegreeLE_eq_map`): a power of a linear form expands into
+monomials of the same degree, and conversely, by polarization
+({name}`TauCeti.MvPolynomial.span_sum_smul_X_pow_eq_homogeneousSubmodule`), the powers of linear
 forms span all homogeneous polynomials of their degree. Polarization in two variables also shows,
-without any finiteness assumption on `E`, that the product of members of these spans for `s` and
-`t` lies in the span for `s + t` (`TauCeti.mul_mem_polynomialsOfDegreeLE`).
+without any finiteness assumption on $`E`, that the product of members of these spans for $`s` and
+$`t` lies in the span for $`s + t` ({forward}`TauCeti.mul_mem_polynomialsOfDegreeLE`).
 
 ## Main definitions
 
-* `TauCeti.polynomialsOfDegreeLE E t`: the span of the powers `⟪a, ·⟫ ^ k` with `k ≤ t`; for
-  finite-dimensional `E`, the polynomial functions of degree at most `t` on `E`.
+* {forward}`TauCeti.polynomialsOfDegreeLE` $`E` $`t`: the span of the powers
+  $`\langle a, \cdot\rangle^k` with $`k \le t`; for finite-dimensional $`E`, the polynomial
+  functions of degree at most $`t` on $`E`.
 
 ## Main results
 
-* `TauCeti.polynomialsOfDegreeLE_le_iff`, `TauCeti.mem_polynomialsOfDegreeLE_iff`:
-  universal-property and membership characterizations of `polynomialsOfDegreeLE E t`.
-* `OrthonormalBasis.polynomialsOfDegreeLE_eq_map`: in the coordinates of an orthonormal basis
-  indexed by `ι`, `polynomialsOfDegreeLE E t` is the image of `polynomialsDegLE ι t`.
-* `TauCeti.polynomialsOfDegreeLE_euclideanSpace`: on `EuclideanSpace ℝ ι` the two spaces agree.
-* `TauCeti.eval_inner_mem_polynomialsOfDegreeLE`: a homogeneous polynomial of degree `d`
-  evaluated at linear forms `⟪a i, ·⟫` has degree at most `d`.
-* `TauCeti.mul_mem_polynomialsOfDegreeLE`, `Finset.prod_mem_polynomialsOfDegreeLE`: products add
-  degrees.
-* The instance `FiniteDimensional ℝ (polynomialsOfDegreeLE E t)` when `E` is finite-dimensional.
-* `TauCeti.continuous_of_mem_polynomialsOfDegreeLE`: polynomial functions are continuous.
+* {forward}`TauCeti.polynomialsOfDegreeLE_le_iff`, {forward}`TauCeti.mem_polynomialsOfDegreeLE_iff`:
+  universal-property and membership characterizations of {forward}`TauCeti.polynomialsOfDegreeLE`
+  $`E` $`t`.
+* {forward}`OrthonormalBasis.polynomialsOfDegreeLE_eq_map`: in the coordinates of an orthonormal
+  basis indexed by $`\iota`, {forward}`TauCeti.polynomialsOfDegreeLE` $`E` $`t` is the image of
+  {forward_lean (ns := TauCeti)}`polynomialsDegLE ι t`.
+* {forward}`TauCeti.polynomialsOfDegreeLE_euclideanSpace`: on {forward_lean}`EuclideanSpace ℝ ι` the
+  two spaces agree.
+* {forward}`TauCeti.eval_inner_mem_polynomialsOfDegreeLE`: a homogeneous polynomial of degree $`d`
+  evaluated at linear forms $`\langle a(i), \cdot\rangle` has degree at most $`d`.
+* {forward}`TauCeti.mul_mem_polynomialsOfDegreeLE`,
+  {forward}`Finset.prod_mem_polynomialsOfDegreeLE`: products add degrees.
+* The instance
+  $`\operatorname{FiniteDimensional}(\mathbb{R}, \operatorname{polynomialsOfDegreeLE}(E, t))` when
+  $`E` is finite-dimensional.
+* {forward}`TauCeti.continuous_of_mem_polynomialsOfDegreeLE`: polynomial functions are continuous.
 
 ## References
 
-* P. Delsarte, J. M. Goethals and J. J. Seidel, *Spherical codes and designs*, Geom. Dedicata 6
+* P. Delsarte, J. M. Goethals and J. J. Seidel, _Spherical codes and designs_, Geom. Dedicata 6
   (1977), 363–388, §2 (polynomial functions on the sphere).
 -/
 
@@ -65,27 +74,29 @@ section Basic
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The span of the powers `⟪a, ·⟫ ^ k` with `k ≤ t` in the real functions on a real inner
-product space `E`. When `E` is finite-dimensional, these are exactly the polynomial functions of
-degree `≤ t` on `E` (`OrthonormalBasis.polynomialsOfDegreeLE_eq_map`). -/
+/-- The span of the powers $`\langle a, \cdot\rangle^k` with $`k \le t` in the real functions on a
+real inner product space {lean}`E`. When {lean}`E` is finite-dimensional, these are exactly the
+polynomial functions of degree $`\le t` on {lean}`E`
+({forward}`OrthonormalBasis.polynomialsOfDegreeLE_eq_map`). -/
 def polynomialsOfDegreeLE (t : ℕ) : Submodule ℝ (E → ℝ) :=
   Submodule.span ℝ {f | ∃ (a : E) (k : ℕ), k ≤ t ∧ f = fun x ↦ ⟪a, x⟫_ℝ ^ k}
 
-/-- `polynomialsOfDegreeLE E t` is spanned by the powers `⟪a, ·⟫ ^ k` with `k ≤ t`. -/
+/-- {lean}`polynomialsOfDegreeLE E t` is spanned by the powers $`\langle a, \cdot\rangle^k` with
+$`k \le t`. -/
 theorem polynomialsOfDegreeLE_def (t : ℕ) :
     polynomialsOfDegreeLE E t =
       Submodule.span ℝ {f | ∃ (a : E) (k : ℕ), k ≤ t ∧ f = fun x ↦ ⟪a, x⟫_ℝ ^ k} :=
   (rfl)
 
-/-- A submodule contains `polynomialsOfDegreeLE E t` if and only if it contains every power
-`⟪a, ·⟫ ^ k` with `k ≤ t`. -/
+/-- A submodule contains {lean}`polynomialsOfDegreeLE E t` if and only if it contains every power
+$`\langle a, \cdot\rangle^k` with $`k \le t`. -/
 theorem polynomialsOfDegreeLE_le_iff {t : ℕ} {M : Submodule ℝ (E → ℝ)} :
     polynomialsOfDegreeLE E t ≤ M ↔ ∀ (a : E) (k : ℕ), k ≤ t → (fun x ↦ ⟪a, x⟫_ℝ ^ k) ∈ M := by
   rw [polynomialsOfDegreeLE_def, Submodule.span_le]
   exact ⟨fun h a k hk ↦ h ⟨a, k, hk, rfl⟩, by rintro h _ ⟨a, k, hk, rfl⟩; exact h a k hk⟩
 
-/-- A function belongs to `polynomialsOfDegreeLE E t` if and only if it is a finite linear
-combination of powers `⟪aᵢ, ·⟫ ^ kᵢ` with `kᵢ ≤ t`. -/
+/-- A function belongs to {lean}`polynomialsOfDegreeLE E t` if and only if it is a finite linear
+combination of powers $`\langle a_i, \cdot\rangle^{k_i}` with $`k_i \le t`. -/
 theorem mem_polynomialsOfDegreeLE_iff {t : ℕ} {f : E → ℝ} :
     f ∈ polynomialsOfDegreeLE E t ↔
       ∃ (m : ℕ) (c : Fin m → ℝ) (a : Fin m → E) (k : Fin m → ℕ),
@@ -109,7 +120,8 @@ theorem mem_polynomialsOfDegreeLE_iff {t : ℕ} {f : E → ℝ} :
 
 variable {E}
 
-/-- The power `⟪a, ·⟫ ^ k` is a polynomial function of degree at most `t` when `k ≤ t`. -/
+/-- The power $`\langle a, \cdot\rangle^k` is a polynomial function of degree at most {lean}`t` when
+$`k \le t`. -/
 theorem inner_pow_mem_polynomialsOfDegreeLE {t k : ℕ} (hk : k ≤ t) (a : E) :
     (fun x ↦ ⟪a, x⟫_ℝ ^ k) ∈ polynomialsOfDegreeLE E t :=
   Submodule.subset_span ⟨a, k, hk, rfl⟩
@@ -138,8 +150,8 @@ theorem continuous_of_mem_polynomialsOfDegreeLE {t : ℕ} {f : E → ℝ}
   | add f g _ _ hf hg => exact hf.add hg
   | smul c f _ hf => exact hf.const_smul c
 
-/-- A homogeneous polynomial `p` of degree `d`, evaluated at the linear forms `⟪a i, ·⟫`, is a
-polynomial function of degree at most `d`. -/
+/-- A homogeneous polynomial {lean}`p` of degree {lean}`d`, evaluated at the linear forms
+$`\langle a(i), \cdot\rangle`, is a polynomial function of degree at most {lean}`d`. -/
 theorem eval_inner_mem_polynomialsOfDegreeLE {σ : Type*} {d : ℕ}
     {p : MvPolynomial σ ℝ} (hp : p ∈ homogeneousSubmodule σ ℝ d) (a : σ → E) :
     (fun x ↦ eval (fun i ↦ ⟪a i, x⟫_ℝ) p) ∈ polynomialsOfDegreeLE E d := by
@@ -165,8 +177,8 @@ theorem eval_inner_mem_polynomialsOfDegreeLE {σ : Type*} {d : ℕ}
     ext x
     simp [φ, sum_inner, real_inner_smul_left]
 
-/-- The product of polynomial functions of degrees at most `s` and `t` is a polynomial function of
-degree at most `s + t`. -/
+/-- The product of polynomial functions of degrees at most {lean}`s` and {lean}`t` is a polynomial
+function of degree at most $`s + t`. -/
 theorem mul_mem_polynomialsOfDegreeLE {s t : ℕ} {f g : E → ℝ}
     (hf : f ∈ polynomialsOfDegreeLE E s) (hg : g ∈ polynomialsOfDegreeLE E t) :
     f * g ∈ polynomialsOfDegreeLE E (s + t) := by
@@ -186,8 +198,8 @@ theorem mul_mem_polynomialsOfDegreeLE {s t : ℕ} {f g : E → ℝ}
     simp
   exact hle (Submodule.mul_mem_mul hf hg)
 
-/-- A finite product of polynomial functions of degrees at most `d i` is a polynomial function of
-degree at most `∑ i ∈ s, d i`. -/
+/-- A finite product of polynomial functions of degrees at most $`d(i)` is a polynomial function of
+degree at most {lean}`∑ i ∈ s, d i`. -/
 theorem _root_.Finset.prod_mem_polynomialsOfDegreeLE {α : Type*} (s : Finset α) {d : α → ℕ}
     {f : α → E → ℝ} (hf : ∀ i ∈ s, f i ∈ polynomialsOfDegreeLE E (d i)) :
     (∏ i ∈ s, f i) ∈ polynomialsOfDegreeLE E (∑ i ∈ s, d i) := by
@@ -207,8 +219,9 @@ section Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*} [Fintype ι]
 
-/-- In the coordinates of an orthonormal basis `b`, the polynomial functions of degree at most `t`
-are the functions `x ↦ p (b.repr x)` with `p` a polynomial of total degree at most `t`. -/
+/-- In the coordinates of an orthonormal basis {lean}`b`, the polynomial functions of degree at most
+{lean}`t` are the functions $`x \mapsto p(c(x))`, where $`c` is {lean}`b.repr`, with $`p` a
+polynomial of total degree at most {lean}`t`. -/
 theorem _root_.OrthonormalBasis.polynomialsOfDegreeLE_eq_map (b : OrthonormalBasis ι ℝ E) (t : ℕ) :
     polynomialsOfDegreeLE E t = (polynomialsDegLE ι t).map (LinearMap.funLeft ℝ ℝ b.repr) := by
   apply le_antisymm
@@ -233,8 +246,8 @@ theorem _root_.OrthonormalBasis.polynomialsOfDegreeLE_eq_map (b : OrthonormalBas
     ext x
     simp [LinearMap.funLeft_apply, polynomialEvalₗ_apply, b.repr_apply_apply]
 
-/-- On `EuclideanSpace ℝ ι`, the polynomial functions of degree at most `t` are those given by
-polynomials of total degree at most `t` in the coordinates. -/
+/-- On {lean}`EuclideanSpace ℝ ι`, the polynomial functions of degree at most {lean}`t` are those
+given by polynomials of total degree at most {lean}`t` in the coordinates. -/
 theorem polynomialsOfDegreeLE_euclideanSpace (t : ℕ) :
     polynomialsOfDegreeLE (EuclideanSpace ℝ ι) t = polynomialsDegLE ι t := by
   rw [(EuclideanSpace.basisFun ι ℝ).polynomialsOfDegreeLE_eq_map]
@@ -246,7 +259,7 @@ theorem polynomialsOfDegreeLE_euclideanSpace (t : ℕ) :
   simp [LinearMap.funLeft_apply, hx]
 
 /-- On a finite-dimensional real inner product space, the polynomial functions of degree at most
-`t` form a finite-dimensional space. -/
+{lean}`t` form a finite-dimensional space. -/
 instance [FiniteDimensional ℝ E] (t : ℕ) : FiniteDimensional ℝ (polynomialsOfDegreeLE E t) := by
   rw [(stdOrthonormalBasis ℝ E).polynomialsOfDegreeLE_eq_map]
   infer_instance

@@ -11,18 +11,21 @@ public import Mathlib.Topology.Algebra.Star
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 import TauCeti.Analysis.Normed.Algebra.GelfandRadius
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stein series in a normed ring
 
-If the powers of `g` tend to zero, they decay at a geometric rate. The factors
-`star g ^ k * q` stay bounded by continuity of the involution. Thus the series
-`∑' k, star g ^ k * q * g ^ k` converges in a complete ring, even when the involution
-does not preserve the norm.
+If the powers of $`g` tend to zero, they decay at a geometric rate. The factors
+$`\operatorname{star}(g)^k \cdot q` stay bounded by continuity of the involution. Thus the series
+$`\sum_{k} \operatorname{star}(g)^k \cdot q \cdot g^k` converges in a complete ring, even when the
+involution does not preserve the norm.
 
-In a normed ring, `IsTopologicallyNilpotent.star_mul_mul_sub_eq_neg_iff` identifies this sum
-as the unique solution of the Stein equation. The difference of any two solutions vanishes by
-`IsTopologicallyNilpotent.eq_zero_of_star_mul_mul_eq`.
+In a normed ring, {forward}`IsTopologicallyNilpotent.star_mul_mul_sub_eq_neg_iff` identifies this
+sum as the unique solution of the Stein equation. The difference of any two solutions vanishes by
+{name}`IsTopologicallyNilpotent.eq_zero_of_star_mul_mul_eq`.
 -/
 
 public section

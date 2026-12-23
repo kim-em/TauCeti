@@ -13,63 +13,68 @@ public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TauCeti.RingTheory.Nilpotent.Log
 import TauCeti.RingTheory.Nilpotent.Exp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite exponentials and logarithms as continuous and analytic maps
 
-Let `A` be a topological ring which is a `ℚ`-algebra. The finite exponential `IsNilpotent.exp`
-and the finite logarithm `IsNilpotent.log` are purely algebraic: they are the truncations
-`∑ i < n, a ^ i / i!` and `∑ i < n, (-1) ^ (i + 1) / i • (u - 1) ^ i` of the exponential and
-logarithm series, valid when `a ^ n = 0`, respectively `(u - 1) ^ n = 0`. This file compares
-them with the analytic maps of the topological algebra and records their topological properties.
+Let $`A` be a topological ring which is a $`\mathbb{Q}`-algebra. The finite exponential
+{name}`IsNilpotent.exp` and the finite logarithm {name}`IsNilpotent.log` are purely algebraic: they
+are the truncations $`\sum_{i < n} a^i / i!` and
+{forward_lean}`∑ i < n, (-1) ^ (i + 1) / i • (u - 1) ^ i` of the exponential and logarithm series,
+valid when $`a^n = 0`, respectively $`(u - 1)^n = 0`. This file compares them with the analytic maps
+of the topological algebra and records their topological properties.
 
-* On nilpotent elements the exponential series of `NormedSpace.exp` terminates, so the finite
-  exponential is the exponential of the topological algebra; for a matrix algebra over `ℝ` or
-  `ℂ` this is the matrix exponential of Lie theory. Likewise the logarithm series
-  `NormedSpace.log` terminates on unipotent elements and equals the finite logarithm.
-* For a fixed bound `n`, the finite exponential is continuous on `{a | a ^ n = 0}` and the
-  finite logarithm is continuous on `{u | (u - 1) ^ n = 0}`, because there they agree with the
-  degree-`n` truncations, which are polynomial maps. In a normed algebra over a nontrivially
-  normed field they are analytic there for the same reason.
-* Consequently, on any set `s` of elements killed by a common power, the exponential is a
-  homeomorphism `s ≃ₜ exp '' s` with inverse the logarithm. Taking `s = {a | a ^ n = 0}`, whose
-  image is `{u | (u - 1) ^ n = 0}` by `IsNilpotent.image_exp_setOf_pow_eq_zero`, the nilpotent
-  and unipotent elements with a common bound are homeomorphic. If `s` is star-convex and
-  nonempty, for instance a real or complex linear subspace, then `exp '' s` is contractible,
-  hence simply connected.
+* On nilpotent elements the exponential series of {name}`NormedSpace.exp` terminates, so the finite
+  exponential is the exponential of the topological algebra; for a matrix algebra over $`\mathbb{R}`
+  or $`\mathbb{C}` this is the matrix exponential of Lie theory. Likewise the logarithm series
+  {name}`NormedSpace.log` terminates on unipotent elements and equals the finite logarithm.
+* For a fixed bound $`n`, the finite exponential is continuous on {forward_lean}`{a | a ^ n = 0}`
+  and the finite logarithm is continuous on {forward_lean}`{u | (u - 1) ^ n = 0}`, because there
+  they agree with the degree-$`n` truncations, which are polynomial maps. In a normed algebra over a
+  nontrivially normed field they are analytic there for the same reason.
+* Consequently, on any set $`s` of elements killed by a common power, the exponential is a
+  homeomorphism $`s \simeq_t \exp '' s` with inverse the logarithm. Taking
+  {forward_lean}`s = {a | a ^ n = 0}`, whose image is {forward_lean}`{u | (u - 1) ^ n = 0}` by
+  {name}`IsNilpotent.image_exp_setOf_pow_eq_zero`, the nilpotent and unipotent elements with a
+  common bound are homeomorphic. If $`s` is star-convex and nonempty, for instance a real or complex
+  linear subspace, then $`\exp '' s` is contractible, hence simply connected.
 
-The last statement is aimed at unipotent groups over `ℂ`. Every element `X` of a complex
-subspace `𝔲` of strictly upper triangular `n × n` matrices satisfies `X ^ n = 0`, so `exp '' 𝔲`
-is contractible and simply connected. The complex points of a unipotent group realized inside the
-upper unitriangular matrices are of this form, with `𝔲` its Lie algebra.
+The last statement is aimed at unipotent groups over $`\mathbb{C}`. Every element $`X` of a complex
+subspace $`\mathfrak{u}` of strictly upper triangular $`n \times n` matrices satisfies $`X^n = 0`,
+so $`\exp '' \mathfrak{u}` is contractible and simply connected. The complex points of a unipotent
+group realized inside the upper unitriangular matrices are of this form, with $`\mathfrak{u}` its
+Lie algebra.
 
 ## Main results
 
-* `NormedSpace.exp_eq_sum_of_pow_eq_zero`: if `a ^ n = 0`, then `NormedSpace.exp a` is the
-  truncated exponential series, over any field of characteristic zero;
-  `NormedSpace.exp_eq_one_add_of_sq_eq_zero` is the square-zero case `exp a = 1 + a`.
-* `IsNilpotent.normedSpace_exp_eq_exp`: on a nilpotent element, `NormedSpace.exp` is the finite
-  exponential.
-* `IsNilpotent.normedSpace_log_eq_log`: on a unipotent element, `NormedSpace.log` is the finite
-  logarithm.
-* `IsNilpotent.continuousOn_exp`, `IsNilpotent.continuousOn_log`: continuity on the elements
-  satisfying a fixed nilpotency bound.
-* `IsNilpotent.analyticOn_exp`, `IsNilpotent.analyticOn_log`: analyticity there, in a normed
-  algebra.
-* `IsNilpotent.expImageHomeomorph`: the exponential is a homeomorphism from a set with a common
-  nilpotency bound onto its image, with inverse the logarithm.
-* `IsNilpotent.contractibleSpace_image_exp`, `IsNilpotent.simplyConnectedSpace_image_exp`: the
-  exponential image of a nonempty star-convex set with a common nilpotency bound is contractible
-  and simply connected.
-* `Subgroup.contractibleSpace_of_expSMulHom_log_mem`: a subgroup of unipotent units with
+* {forward}`NormedSpace.exp_eq_sum_of_pow_eq_zero`: if $`a^n = 0`, then {name}`NormedSpace.exp` of
+  $`a` is the truncated exponential series, over any field of characteristic zero;
+  {forward}`NormedSpace.exp_eq_one_add_of_sq_eq_zero` is the square-zero case $`\exp a = 1 + a`.
+* {forward}`IsNilpotent.normedSpace_exp_eq_exp`: on a nilpotent element, {name}`NormedSpace.exp` is
+  the finite exponential.
+* {forward}`IsNilpotent.normedSpace_log_eq_log`: on a unipotent element, {name}`NormedSpace.log` is
+  the finite logarithm.
+* {forward}`IsNilpotent.continuousOn_exp`, {forward}`IsNilpotent.continuousOn_log`: continuity on
+  the elements satisfying a fixed nilpotency bound.
+* {forward}`IsNilpotent.analyticOn_exp`, {forward}`IsNilpotent.analyticOn_log`: analyticity there,
+  in a normed algebra.
+* {forward}`IsNilpotent.expImageHomeomorph`: the exponential is a homeomorphism from a set with a
+  common nilpotency bound onto its image, with inverse the logarithm.
+* {forward}`IsNilpotent.contractibleSpace_image_exp`,
+  {forward}`IsNilpotent.simplyConnectedSpace_image_exp`: the exponential image of a nonempty
+  star-convex set with a common nilpotency bound is contractible and simply connected.
+* {forward}`Subgroup.contractibleSpace_of_expSMulHom_log_mem`: a subgroup of unipotent units with
   a common nilpotency bound is contractible if it contains all real scalar exponentials
   of its logarithms.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222
   (2015), §§2.1 and 2.3, for the matrix exponential and logarithm.
-* J. E. Humphreys, *Linear Algebraic Groups*, Springer GTM 21 (1975), for the polynomial
+* J. E. Humphreys, _Linear Algebraic Groups_, Springer GTM 21 (1975), for the polynomial
   exponential and logarithm of nilpotent and unipotent matrices in characteristic zero.
 -/
 
@@ -82,16 +87,16 @@ namespace NormedSpace
 variable (𝕂 : Type*) {A : Type*} [Field 𝕂] [CharZero 𝕂] [Ring A] [Algebra 𝕂 A]
   [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- If `a ^ n = 0`, the exponential series terminates: `NormedSpace.exp a` is its truncation
-`∑ i < n, a ^ i / i!`, with coefficients in any field `𝕂` of characteristic zero over which `A`
-is an algebra. -/
+/-- If $`a^n = 0`, the exponential series terminates: {lean}`NormedSpace.exp a` is its truncation
+$`\sum_{i < n} a^i / i!`, with coefficients in any field {lean}`𝕂` of characteristic zero over which
+{lean}`A` is an algebra. -/
 theorem exp_eq_sum_of_pow_eq_zero {a : A} {n : ℕ} (ha : a ^ n = 0) :
     exp a = ∑ i ∈ range n, (i.factorial : 𝕂)⁻¹ • a ^ i := by
   rw [exp_eq_tsum 𝕂]
   exact tsum_eq_sum fun i hi => by rw [pow_eq_zero_of_le (by simpa using hi) ha, smul_zero]
 
 include 𝕂 in
-/-- An element of square zero has exponential `1 + a`. -/
+/-- An element of square zero has exponential $`1 + a`. -/
 theorem exp_eq_one_add_of_sq_eq_zero {a : A} (ha : a ^ 2 = 0) : exp a = 1 + a := by
   simp [exp_eq_sum_of_pow_eq_zero 𝕂 ha, sum_range_succ]
 
@@ -103,13 +108,13 @@ section TopologicalAlgebra
 
 variable {A : Type*} [Ring A] [Algebra ℚ A] [TopologicalSpace A] [IsTopologicalRing A]
 
-/-- On a nilpotent element the exponential series terminates: `NormedSpace.exp` agrees with the
-finite exponential. -/
+/-- On a nilpotent element the exponential series terminates: {name}`NormedSpace.exp` agrees with
+the finite exponential. -/
 theorem normedSpace_exp_eq_exp {a : A} (ha : IsNilpotent a) : NormedSpace.exp a = exp a := by
   obtain ⟨n, hn⟩ := ha
   rw [NormedSpace.exp_eq_sum_of_pow_eq_zero ℚ hn, exp_eq_sum hn]
 
-/-- On a unipotent element the logarithm series terminates: `NormedSpace.log` agrees with the
+/-- On a unipotent element the logarithm series terminates: {name}`NormedSpace.log` agrees with the
 finite logarithm. -/
 theorem normedSpace_log_eq_log {a : A} (ha : IsNilpotent (a - 1)) : NormedSpace.log a = log a := by
   obtain ⟨n, hn⟩ := ha
@@ -123,8 +128,8 @@ theorem continuousOn_exp (n : ℕ) : ContinuousOn (exp : A → A) {a | a ^ n = 0
     fun_prop
   exact h.continuousOn.congr fun _ ha => exp_eq_sum ha
 
-/-- The finite logarithm is continuous on the elements `u` with `(u - 1) ^ n = 0` for a fixed
-`n`. -/
+/-- The finite logarithm is continuous on the elements $`u` with $`(u - 1)^n = 0` for a fixed
+{lean}`n`. -/
 theorem continuousOn_log (n : ℕ) : ContinuousOn (log : A → A) {u | (u - 1) ^ n = 0} := by
   have h : Continuous fun u : A => ∑ i ∈ range n, ((-1 : ℚ) ^ (i + 1) / i) • (u - 1) ^ i := by
     simp_rw [Algebra.smul_def]
@@ -148,13 +153,13 @@ noncomputable def expImageHomeomorph {s : Set A} {n : ℕ} (hs : ∀ a ∈ s, a 
     rintro _ ⟨a, ha, rfl⟩
     exact pow_exp_sub_one_eq_zero (hs a ha)).mapsToRestrict _
 
-/-- The homeomorphism `expImageHomeomorph` is the finite exponential. -/
+/-- The homeomorphism {name}`expImageHomeomorph` is the finite exponential. -/
 @[simp]
 theorem coe_expImageHomeomorph_apply {s : Set A} {n : ℕ} (hs : ∀ a ∈ s, a ^ n = 0) (a : s) :
     (expImageHomeomorph hs a : A) = exp (a : A) :=
   (rfl)
 
-/-- The inverse of `expImageHomeomorph` is the finite logarithm. -/
+/-- The inverse of {name}`expImageHomeomorph` is the finite logarithm. -/
 @[simp]
 theorem coe_expImageHomeomorph_symm_apply {s : Set A} {n : ℕ} (hs : ∀ a ∈ s, a ^ n = 0)
     (u : exp '' s) : ((expImageHomeomorph hs).symm u : A) = log (u : A) :=
@@ -192,8 +197,8 @@ theorem analyticOn_exp (n : ℕ) : AnalyticOn 𝕜 (exp : A → A) {a | a ^ n = 
     fun_prop
   exact (h.analyticOn.mono (subset_univ _)).congr fun _ ha => exp_eq_sum ha
 
-/-- In a normed algebra, the finite logarithm is analytic on the elements `u` with
-`(u - 1) ^ n = 0` for a fixed `n`. -/
+/-- In a normed algebra, the finite logarithm is analytic on the elements $`u` with
+$`(u - 1)^n = 0` for a fixed {lean}`n`. -/
 theorem analyticOn_log (n : ℕ) : AnalyticOn 𝕜 (log : A → A) {u | (u - 1) ^ n = 0} := by
   have h : AnalyticOnNhd 𝕜
       (fun u : A => ∑ i ∈ range n, ((-1 : ℚ) ^ (i + 1) / i) • (u - 1) ^ i) univ := by
@@ -215,7 +220,7 @@ variable {A : Type*} [Ring A] [Algebra ℚ A] [Algebra ℝ A]
 
 /-- A subgroup of unipotent units is contractible if the differences from one have a
 uniform nilpotency bound and every real scalar exponential of a logarithm stays in the
-group. The contraction is `g ↦ exp ((1 - t) • log g)` and fixes the identity. -/
+group. The contraction is $`g \mapsto \exp ((1 - t) \cdot \log g)` and fixes the identity. -/
 theorem contractibleSpace_of_expSMulHom_log_mem (G : Subgroup Aˣ) {n : ℕ}
     (hn : ∀ g ∈ G, ((g : A) - 1) ^ n = 0)
     (hcurve : ∀ (g : G) (t : ℝ),

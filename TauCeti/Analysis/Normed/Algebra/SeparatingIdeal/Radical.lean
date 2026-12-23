@@ -9,41 +9,44 @@ public import TauCeti.Analysis.Normed.Algebra.SeparatingIdeal.Primitive
 public import TauCeti.Analysis.Normed.Ring.Primitive
 public import TauCeti.Topology.Algebra.Module.Baire
 import Mathlib.Topology.Baire.CompleteMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating ideals modulo the radical
 
-Let `J` be a separating ideal of a unital complex Banach algebra `B`. Only finitely many
-primitive ideals of `B` fail to contain `J`, and each of them has a finite-dimensional
-quotient. Since the radical of `B` is the intersection of its primitive ideals, `J` embeds
-modulo `J ∩ rad B` into the finite product of these quotients. Hence `J ∩ rad B` has finite
-codimension in `J`, and in a semisimple Banach algebra every separating ideal is
-finite-dimensional. This is the finiteness half of the structure theorem for separating ideals,
-on which the automatic continuity of surjective homomorphisms onto, and of derivations on,
-semisimple Banach algebras rests.
+Let $`J` be a separating ideal of a unital complex Banach algebra $`B`. Only finitely many primitive
+ideals of $`B` fail to contain $`J`, and each of them has a finite-dimensional quotient. Since the
+radical of $`B` is the intersection of its primitive ideals, $`J` embeds modulo
+$`J \cap \operatorname{rad} B` into the finite product of these quotients. Hence
+$`J \cap \operatorname{rad} B` has finite codimension in $`J`, and in a semisimple Banach algebra
+every separating ideal is finite-dimensional. This is the finiteness half of the structure theorem
+for separating ideals, on which the automatic continuity of surjective homomorphisms onto, and of
+derivations on, semisimple Banach algebras rests.
 
 The finiteness is proved by contradiction. An infinite family of primitive ideals not containing
-`J` contains a sequence `P 0, P 1, …` in which no ideal contains an earlier one: an increasing
-chain is ruled out because `B ⧸ P 0` is finite-dimensional. Using that primitive ideals are
-prime and closed, and the Baire category theorem in the Banach space `P n`, one chooses
-`b n ∈ P n` so that each product `b 0 ⋯ b (n - 1)` lies outside every `P m` with `m ≥ n`. The
-left nest `closure (b 0 ⋯ b (n - 1) J)` of `J` then strictly decreases: its `n + 1`-st term lies
-in `P n` and its `n`-th term does not.
+$`J` contains a sequence $`P 0, P 1, \ldots` in which no ideal contains an earlier one: an
+increasing chain is ruled out because $`B / P 0` is finite-dimensional. Using that primitive ideals
+are prime and closed, and the Baire category theorem in the Banach space $`P(n)`, one chooses
+$`b n \in P n` so that each product $`b 0 \cdots b (n - 1)` lies outside every $`P(m)` with
+$`m \ge n`. The left nest $`\operatorname{closure}(b(0) \cdots b(n - 1, J))` of $`J` then strictly
+decreases: its $`n + 1`-st term lies in $`P(n)` and its $`n`-th term does not.
 
 ## Main results
 
-* `Submodule.IsSeparatingIdeal.finite_setOf_isPrimitive_and_not_le`: a separating ideal is
+* {forward}`Submodule.IsSeparatingIdeal.finite_setOf_isPrimitive_and_not_le`: a separating ideal is
   contained in all but finitely many primitive ideals.
-* `Submodule.IsSeparatingIdeal.finiteDimensional_quotient_comap_jacobson`: a separating ideal
-  `J` is finite-dimensional modulo `J ∩ rad B`.
-* `Submodule.IsSeparatingIdeal.finiteDimensional_of_jacobson_eq_bot`: every separating ideal of
-  a semisimple unital complex Banach algebra is finite-dimensional.
+* {forward}`Submodule.IsSeparatingIdeal.finiteDimensional_quotient_comap_jacobson`: a separating
+  ideal $`J` is finite-dimensional modulo $`J \cap \operatorname{rad} B`.
+* {forward}`Submodule.IsSeparatingIdeal.finiteDimensional_of_jacobson_eq_bot`: every separating
+  ideal of a semisimple unital complex Banach algebra is finite-dimensional.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §5.2: the structure of separating
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §5.2: the structure of separating
   ideals.
-* A. M. Sinclair, *Automatic Continuity of Linear Operators*, London Math. Soc. Lecture Note
+* A. M. Sinclair, _Automatic Continuity of Linear Operators_, London Math. Soc. Lecture Note
   Series 21.
 -/
 
@@ -55,9 +58,9 @@ namespace Submodule.IsSeparatingIdeal
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℂ B] [CompleteSpace B] {J : Submodule ℂ B}
 
-/-- In a sequence of primitive ideals `P n` in which no ideal contains an earlier one, let `c` lie
-outside every `P m` with `m ≥ n`. Then Baire category in the Banach space `P n` gives `b ∈ P n`
-with `c * b` outside every `P m` with `m > n`. -/
+/-- In a sequence of primitive ideals {lean}`P n` in which no ideal contains an earlier one, let
+{lean}`c` lie outside every $`P(m)` with $`m \ge n`. Then Baire category in the Banach space
+{lean}`P n` gives $`b \in P n` with $`c \cdot b` outside every $`P(m)` with $`m > n`. -/
 private theorem exists_mem_forall_mul_notMem (P : ℕ → Ideal B) (hP : ∀ n, (P n).IsPrimitive)
     (hPP : ∀ m n, m < n → ¬ P m ≤ P n) (n : ℕ) (c : B) (hc : ∀ m, n ≤ m → c ∉ P m) :
     ∃ b ∈ P n, ∀ m, n < m → c * b ∉ P m := by
@@ -79,8 +82,8 @@ private theorem exists_mem_forall_mul_notMem (P : ℕ → Ideal B) (hP : ∀ n, 
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hm
   simpa [F, K] using hx k
 
-/-- There is no sequence of primitive ideals `P n`, none containing the separating ideal `J`,
-in which no ideal contains an earlier one. -/
+/-- There is no sequence of primitive ideals $`P(n)`, none containing the separating ideal
+{lean}`J`, in which no ideal contains an earlier one. -/
 private theorem false_of_forall_not_le (hJ : J.IsSeparatingIdeal) (P : ℕ → Ideal B)
     (hP : ∀ n, (P n).IsPrimitive) (hJP : ∀ n, ¬ J ≤ (P n).restrictScalars ℂ)
     (hPP : ∀ m n, m < n → ¬ P m ≤ P n) : False := by
@@ -116,9 +119,9 @@ private theorem false_of_forall_not_le (hJ : J.IsSeparatingIdeal) (P : ℕ → I
   have hWN : W (N + 1) = W N := hN N le_rfl
   exact hnle N (hWN ▸ hle N)
 
-/-- **A separating ideal lies in all but finitely many primitive ideals.** For a separating
-ideal `J` of a unital complex Banach algebra `B`, only finitely many primitive ideals of `B` do
-not contain `J`. -/
+/-- *A separating ideal lies in all but finitely many primitive ideals.* For a separating ideal
+{lean}`J` of a unital complex Banach algebra {lean}`B`, only finitely many primitive ideals of
+{lean}`B` do not contain {lean}`J`. -/
 theorem finite_setOf_isPrimitive_and_not_le (hJ : J.IsSeparatingIdeal) :
     {P : Ideal B | P.IsPrimitive ∧ ¬ J ≤ P.restrictScalars ℂ}.Finite := by
   by_contra hinf
@@ -145,9 +148,9 @@ theorem finite_setOf_isPrimitive_and_not_le (hJ : J.IsSeparatingIdeal) :
     exact N.succ_ne_self (g.injective (e.injective (Subtype.ext h.symm)))
   · exact false_of_forall_not_le hJ P hP hJP hg
 
-/-- **A separating ideal is finite-dimensional modulo the radical.** For a separating ideal `J`
-of a unital complex Banach algebra `B`, the quotient of `J` by `J ∩ rad B` is finite-dimensional
-over `ℂ`. -/
+/-- *A separating ideal is finite-dimensional modulo the radical.* For a separating ideal {lean}`J`
+of a unital complex Banach algebra {lean}`B`, the quotient of {lean}`J` by
+$`J \cap \operatorname{rad} B` is finite-dimensional over $`\mathbb{C}`. -/
 theorem finiteDimensional_quotient_comap_jacobson (hJ : J.IsSeparatingIdeal) :
     FiniteDimensional ℂ (J ⧸ ((Ring.jacobson B).restrictScalars ℂ).comap J.subtype) := by
   let S := {P : Ideal B | P.IsPrimitive ∧ ¬ J ≤ P.restrictScalars ℂ}
@@ -171,9 +174,9 @@ theorem finiteDimensional_quotient_comap_jacobson (hJ : J.IsSeparatingIdeal) :
   rw [← hker]
   exact Module.Finite.equiv φ.quotKerEquivRange.symm
 
-/-- **Separating ideals of semisimple Banach algebras are finite-dimensional.** If `B` is a
-unital complex Banach algebra with zero Jacobson radical, every separating ideal of `B` is
-finite-dimensional over `ℂ`. -/
+/-- *Separating ideals of semisimple Banach algebras are finite-dimensional.* If {lean}`B` is a
+unital complex Banach algebra with zero Jacobson radical, every separating ideal of {lean}`B` is
+finite-dimensional over $`\mathbb{C}`. -/
 theorem finiteDimensional_of_jacobson_eq_bot (hJ : J.IsSeparatingIdeal)
     (hB : Ring.jacobson B = ⊥) : FiniteDimensional ℂ J := by
   have := hJ.finiteDimensional_quotient_comap_jacobson

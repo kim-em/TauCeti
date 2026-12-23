@@ -9,35 +9,44 @@ public import TauCeti.Analysis.Normed.Algebra.Amenable.Basic
 import Mathlib.Analysis.Normed.Module.Completion
 import TauCeti.Analysis.Normed.Module.Dual.Bidual
 import TauCeti.Analysis.Normed.Module.Dual.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bidual innerness for amenable normed algebras
 
-This file establishes bidual innerness results for amenable normed algebras over `ℝ` or `ℂ`:
+This file establishes bidual innerness results for amenable normed algebras over $`\mathbb{R}` or
+$`\mathbb{C}`:
 
-* `TauCeti.IsAmenable.exists_eq_bidual_dualAction_sub_dualAction`: every bounded derivation into
-  the bidual `X**` of a normed `A`-bimodule `X` in the universe of `A` is inner, with no
-  completeness assumption on `A` or `X` and no universe constraint between the scalar field and `A`.
-* `TauCeti.IsAmenable.exists_mem_ker_precomp_precomp_eq_dualAction_sub`: for a bounded closed-range
-  operator `T : X →L[𝕜] Y` between Banach spaces in `Type u` whose kernel is invariant under
-  bounded bimodule actions `L` and `R` on `X`, the bidual identification
-  `ContinuousLinearMap.bidualKerEquivKerPrecompPrecomp` identifies `(ker T)**` isometrically with
-  `ker T**`, producing an implementing element in `ker T**` for any bounded derivation valued in
-  `ker T**`.
+* {forward}`TauCeti.IsAmenable.exists_eq_bidual_dualAction_sub_dualAction`: every bounded derivation
+  into the bidual $`X\cdot\cdot` of a normed $`A`-bimodule $`X` in the universe of $`A` is inner,
+  with no completeness assumption on $`A` or $`X` and no universe constraint between the scalar
+  field and $`A`.
+* {forward}`TauCeti.IsAmenable.exists_mem_ker_precomp_precomp_eq_dualAction_sub`: for a bounded
+  closed-range operator a continuous $`\Bbbk`-linear map $`T` from $`X` to $`Y` between Banach
+  spaces in {forward_lean}`Type u` whose kernel is invariant under bounded bimodule actions $`L` and
+  $`R` on $`X`, the bidual identification
+  {name}`ContinuousLinearMap.bidualKerEquivKerPrecompPrecomp` identifies $`(\ker T)\cdot\cdot`
+  isometrically with $`\ker T\cdot\cdot`, producing an implementing element in $`\ker T\cdot\cdot`
+  for any bounded derivation valued in $`\ker T\cdot\cdot`.
 
 ## Main results
 
-* `TauCeti.IsAmenable.exists_eq_bidual_dualAction_sub_dualAction`
-* `TauCeti.IsAmenable.exists_mem_ker_precomp_precomp_eq_dualAction_sub`
+* {forward}`TauCeti.IsAmenable.exists_eq_bidual_dualAction_sub_dualAction`
+* {forward}`TauCeti.IsAmenable.exists_mem_ker_precomp_precomp_eq_dualAction_sub`
 
 ## Implementation notes
 
-`IsAmenable 𝕜 A` quantifies over Banach bimodules in `Type u`, whereas for `X : Type u` and
-`𝕜 : Type v` the dual `X* = X →L[𝕜] 𝕜` lies in `Type (max u v)`. When `A` is nontrivial,
-Hahn–Banach supplies a nonzero `e` in the completion `Â` of `A` and `π ∈ Â*` with `π e = 1`,
-exhibiting `X*` as a bounded bimodule retract of the Banach bimodule `X →L[𝕜] Â : Type u`; when `A`
-is subsingleton, every derivation is zero. Thus `IsAmenable 𝕜 A` applies directly to derivations
-into `X**` without requiring completeness of `A` or `X`, or tying `u` and `v`.
+{forward}`TauCeti.IsAmenable` (for $`𝕜` and $`A`) quantifies over Banach bimodules in
+{forward_lean}`Type u`, whereas for {forward_lean}`(X : Type u)` and {forward_lean}`(𝕜 : Type v)`
+the dual $`X^*`, i.e. {forward_lean}`X →L[𝕜] 𝕜`, lies in {forward_lean}`Type (max u v)`. When $`A`
+is nontrivial, Hahn–Banach supplies a nonzero $`e` in the completion {forward_lean}`Â` of $`A` and
+$`\pi \in \hat{A}^*` with $`\pi e = 1`, exhibiting $`X^*` as a bounded bimodule retract of the
+Banach bimodule of continuous $`\Bbbk`-linear maps from $`X` to $`\hat{A}`, which lies in
+{forward_lean}`Type u`; when $`A` is subsingleton, every derivation is zero. Thus
+{forward}`TauCeti.IsAmenable` (for $`𝕜` and $`A`) applies directly to derivations into
+$`X\cdot\cdot` without requiring completeness of $`A` or $`X`, or tying $`u` and $`v`.
 -/
 
 public section
@@ -60,9 +69,10 @@ variable {𝕜 : Type v} {A : Type u} [RCLike 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
 omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
-/-- In an amenable normed algebra `A : Type u` over `𝕜 : Type v` (`ℝ` or `ℂ`), every bounded
-derivation into the bidual `X**` of a normed `A`-bimodule `X : Type u` is inner, with no
-completeness hypothesis on `A` or `X` and no universe constraint between `u` and `v`. -/
+/-- In an amenable normed algebra {lean}`A : Type u` over {lean}`𝕜 : Type v` ($`\mathbb{R}` or
+$`\mathbb{C}`), every bounded derivation into the bidual $`X\cdot\cdot` of a normed
+{lean}`A`-bimodule {lean}`X : Type u` is inner, with no completeness hypothesis on {lean}`A` or
+{lean}`X` and no universe constraint between $`u` and $`v`. -/
 theorem IsAmenable.exists_eq_bidual_dualAction_sub_dualAction
     (h : IsAmenable 𝕜 A) {X : Type u} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     {L R : A →L[𝕜] X →L[𝕜] X}
@@ -119,10 +129,11 @@ theorem IsAmenable.exists_eq_bidual_dualAction_sub_dualAction
   rw [hDa, hΨ a, map_sub, precomp_dualAction_apply hιR, precomp_dualAction_apply hιL]
 
 omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
-/-- In an amenable normed algebra `A` over `ℝ` or `ℂ`, if `T : X →L[𝕜] Y` is a closed-range
-operator between Banach spaces in `Type u` whose kernel is invariant under bounded bimodule actions
-`L` and `R` on `X`, then every bounded derivation `D₀ : A →L[𝕜] X**` taking values in `ker T**` is
-implemented by an element `N ∈ ker T**`. -/
+/-- In an amenable normed algebra {lean}`A` over $`\mathbb{R}` or $`\mathbb{C}`, if
+{lean}`T : X →L[𝕜] Y` is a closed-range operator between Banach spaces in {lean}`Type u` whose
+kernel is invariant under bounded bimodule actions {lean}`L` and {lean}`R` on {lean}`X`, then every
+bounded derivation $`D_0`, a continuous $`\Bbbk`-linear map from $`A` to $`X^{**}`, taking values in
+$`\ker T\cdot\cdot` is implemented by an element $`N \in \ker T\cdot\cdot`. -/
 theorem IsAmenable.exists_mem_ker_precomp_precomp_eq_dualAction_sub
     (h : IsAmenable 𝕜 A) {X Y : Type u}
     [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]

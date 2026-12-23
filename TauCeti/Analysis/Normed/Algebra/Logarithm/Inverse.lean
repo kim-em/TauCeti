@@ -14,42 +14,48 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.Analytic.OfScalars
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local inverse equations for the Banach algebra logarithm
 
-This file proves that `NormedSpace.log` and the exponential are inverse near zero and one, in
-a complete normed `ℚ`-algebra (the setting of Mathlib's scalar-free exponential results such as
-`NormedSpace.exp_add_of_commute`). In a complete real normed algebra it extends these identities
-to the explicit balls `‖x - 1‖ < 1` and `‖x‖ < Real.log 2`, and deduces that the logarithm sends
-the inverse of a unit near one to the negative of its logarithm.
+This file proves that {name}`NormedSpace.log` and the exponential are inverse near zero and one, in
+a complete normed $`\mathbb{Q}`-algebra (the setting of Mathlib's scalar-free exponential results
+such as {name}`NormedSpace.exp_add_of_commute`). In a complete real normed algebra it extends these
+identities to the explicit balls $`\|x - 1\| < 1` and $`\|x\| < \log 2`, and deduces that the
+logarithm sends the inverse of a unit near one to the negative of its logarithm.
 
 ## Main results
 
-* `NormedSpace.eventually_log_exp`: near zero, `log (exp x) = x`.
-* `NormedSpace.eventually_exp_log`: near one, `exp (log x) = x`.
-* `NormedSpace.range_exp_mem_nhds_one`: the range of the exponential is a neighbourhood of one.
-* `NormedSpace.exists_mem_nhds_injOn_exp`: the exponential is injective on a neighbourhood of zero.
-* `NormedSpace.exists_mem_nhds_injOn_exp_and_commute_of_commute_exp` gives a local converse to
-  `Commute.exp_left`. An element near zero has the same centralizer as its exponential.
-* `NormedSpace.image_exp_mem_nhds_one` sends neighborhoods of zero to neighborhoods of one.
-* `NormedSpace.exp_log_of_norm_sub_one_lt_one`: `exp (log x) = x` on `‖x - 1‖ < 1` in a complete
-  real normed algebra.
-* `NormedSpace.log_exp_of_norm_lt_log_two`: `log (exp x) = x` on `‖x‖ < Real.log 2` in a complete
-  real normed algebra.
-* `NormedSpace.log_units_inv_of_norm_sub_one_lt_half`: `log ↑u⁻¹ = -log ↑u` for a unit `u` with
-  `‖(u : B) - 1‖ < 2⁻¹` in a complete real normed algebra.
+* {forward}`NormedSpace.eventually_log_exp`: near zero, $`\log(\exp x) = x`.
+* {forward}`NormedSpace.eventually_exp_log`: near one, $`\exp(\log x) = x`.
+* {forward}`NormedSpace.range_exp_mem_nhds_one`: the range of the exponential is a neighbourhood of
+  one.
+* {forward}`NormedSpace.exists_mem_nhds_injOn_exp`: the exponential is injective on a neighbourhood
+  of zero.
+* {forward}`NormedSpace.exists_mem_nhds_injOn_exp_and_commute_of_commute_exp` gives a local converse
+  to {name}`Commute.exp_left`. An element near zero has the same centralizer as its exponential.
+* {forward}`NormedSpace.image_exp_mem_nhds_one` sends neighborhoods of zero to neighborhoods of one.
+* {forward}`NormedSpace.exp_log_of_norm_sub_one_lt_one`: $`\exp(\log x) = x` on $`\|x - 1\| < 1` in
+  a complete real normed algebra.
+* {forward}`NormedSpace.log_exp_of_norm_lt_log_two`: $`\log(\exp x) = x` on $`\|x\| < \log 2` in a
+  complete real normed algebra.
+* {forward}`NormedSpace.log_units_inv_of_norm_sub_one_lt_half`: $`\log(u^{-1}) = -\log(u)` for a
+  unit $`u` with $`\|(u : B) - 1\| < 2^{-1}` in a complete real normed algebra.
 
 ## Implementation notes
 
-The power series of `NormedSpace.log` and of the exponential have rational coefficients, and so do
-their formal compositions. These rational coefficients are identified over `ℝ`, where `Real.log`
-and `Real.exp` are inverse, and the identities then hold in every complete normed `ℚ`-algebra.
+The power series of {name}`NormedSpace.log` and of the exponential have rational coefficients, and
+so do their formal compositions. These rational coefficients are identified over $`\mathbb{R}`,
+where {name}`Real.log` and {name}`Real.exp` are inverse, and the identities then hold in every
+complete normed $`\mathbb{Q}`-algebra.
 
-The explicit-radius identities over `ℝ` extend these local identities by analytic continuation:
-`NormedSpace.log` is analytic on the unit ball about one (`NormedSpace.analyticOnNhd_log_ball_one`)
-and the exponential is entire, so the relevant compositions agree with the identity on the whole
-connected ball once they agree near its centre.
+The explicit-radius identities over $`\mathbb{R}` extend these local identities by analytic
+continuation: {name}`NormedSpace.log` is analytic on the unit ball about one
+({name}`NormedSpace.analyticOnNhd_log_ball_one`) and the exponential is entire, so the relevant
+compositions agree with the identity on the whole connected ball once they agree near its centre.
 -/
 
 public section
@@ -153,7 +159,7 @@ private theorem compCoeff_expCoeff_logCoeff : compCoeff expCoeff logCoeff = oneA
 
 variable (A : Type*) [NormedRing A] [NormedAlgebra ℚ A] [CompleteSpace A]
 
-/-- Near zero, taking `log` after the exponential is the identity. -/
+/-- Near zero, taking {name}`log` after the exponential is the identity. -/
 theorem eventually_log_exp : ∀ᶠ x in 𝓝 (0 : A), log (exp x) = x := by
   have hlog : HasFPowerSeriesAt (log : A → A) (logSeries ℚ A) (exp 0) := by
     simpa only [exp_zero] using (log_hasFPowerSeriesOnBall ℚ A).hasFPowerSeriesAt
@@ -165,7 +171,7 @@ theorem eventually_log_exp : ∀ᶠ x in 𝓝 (0 : A), log (exp x) = x := by
   filter_upwards [hzero.eventually_eq_zero] with x hx
   exact sub_eq_zero.mp hx
 
-/-- Near one, exponentiating `log` is the identity. -/
+/-- Near one, exponentiating {name}`log` is the identity. -/
 theorem eventually_exp_log : ∀ᶠ x in 𝓝 (1 : A), exp (log x) = x := by
   have hexp : HasFPowerSeriesAt (exp : A → A) (expSeries ℚ A) (log 1) := by
     simpa only [log_one] using exp_hasFPowerSeriesAt_zero (𝕂 := ℚ) (𝔸 := A)
@@ -185,7 +191,7 @@ neighbourhood of one. -/
 theorem range_exp_mem_nhds_one : Set.range (exp : A → A) ∈ 𝓝 (1 : A) :=
   (eventually_exp_log A).mono fun x hx ↦ ⟨log x, hx⟩
 
-/-- Near zero, the exponential is injective and the converse of `Commute.exp_left` holds. -/
+/-- Near zero, the exponential is injective and the converse of {name}`Commute.exp_left` holds. -/
 theorem exists_mem_nhds_injOn_exp_and_commute_of_commute_exp :
     ∃ U ∈ 𝓝 (0 : A), Set.InjOn exp U ∧ ∀ x ∈ U, ∀ y : A, Commute (exp x) y → Commute x y := by
   have h : Set.LeftInvOn log exp {x : A | log (exp x) = x} := fun _ hx ↦ hx
@@ -193,7 +199,7 @@ theorem exists_mem_nhds_injOn_exp_and_commute_of_commute_exp :
   intro x hx y hc
   simpa only [h.eq hx] using hc.log_left
 
-/-- The exponential is injective on a neighbourhood of zero, on which `log` inverts it. -/
+/-- The exponential is injective on a neighbourhood of zero, on which {name}`log` inverts it. -/
 theorem exists_mem_nhds_injOn_exp : ∃ s ∈ 𝓝 (0 : A), Set.InjOn (exp : A → A) s := by
   obtain ⟨s, hs, hi, -⟩ := exists_mem_nhds_injOn_exp_and_commute_of_commute_exp A
   exact ⟨s, hs, hi⟩
@@ -216,7 +222,7 @@ variable {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
-/-- On the open unit ball about one, `exp (log x) = x`. -/
+/-- On the open unit ball about one, {lean}`exp (log x) = x`. -/
 theorem exp_log_of_norm_sub_one_lt_one {x : B} (hx : ‖x - 1‖ < 1) :
     exp (log x) = x := by
   have hcomp : AnalyticOnNhd ℝ (fun y : B ↦ exp (log y)) (Metric.ball 1 1) :=
@@ -225,7 +231,7 @@ theorem exp_log_of_norm_sub_one_lt_one {x : B} (hx : ‖x - 1‖ < 1) :
     (convex_ball (1 : B) 1).isPreconnected (Metric.mem_ball_self zero_lt_one)
     (eventually_exp_log B) (by rwa [Metric.mem_ball, dist_eq_norm])
 
-/-- On the open ball of radius `Real.log 2` about zero, `log (exp x) = x`. -/
+/-- On the open ball of radius {lean}`Real.log 2` about zero, {lean}`log (exp x) = x`. -/
 theorem log_exp_of_norm_lt_log_two {x : B} (hx : ‖x‖ < Real.log 2) :
     log (exp x) = x := by
   have hexp_mem : ∀ y ∈ Metric.ball (0 : B) (Real.log 2), exp y ∈ Metric.ball (1 : B) 1 :=
@@ -241,7 +247,7 @@ theorem log_exp_of_norm_lt_log_two {x : B} (hx : ‖x‖ < Real.log 2) :
     (Metric.mem_ball_self (Real.log_pos one_lt_two))
     (eventually_log_exp B) (by rwa [Metric.mem_ball, dist_zero_right])
 
-/-- For a unit `u` with `‖(u : B) - 1‖ < 2⁻¹`, `log ↑u⁻¹ = -log ↑u`. -/
+/-- For a unit {lean}`u` with $`\|(u : B) - 1\| < 2^{-1}`, {lean}`log (↑u⁻¹ : B) = -log (u : B)`. -/
 theorem log_units_inv_of_norm_sub_one_lt_half (u : Bˣ) (hu : ‖(u : B) - 1‖ < 2⁻¹) :
     log (↑u⁻¹ : B) = -log (u : B) := by
   have h1 : ‖(u : B) - 1‖ < 1 := hu.trans (by norm_num)

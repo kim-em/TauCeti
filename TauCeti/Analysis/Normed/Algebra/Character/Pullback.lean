@@ -10,12 +10,14 @@ public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Algebra.Algebra.Spectrum
 
+set_option doc.verso true
+
 /-!
 # Pullback of characters
 
 An algebra homomorphism pulls scalar characters back continuously for the weak-star topologies,
 even when the homomorphism itself is not assumed continuous. This construction extends
-Mathlib's `WeakDual.CharacterSpace.compContinuousMap` from star algebra homomorphisms to
+Mathlib's {name}`WeakDual.CharacterSpace.compContinuousMap` from star algebra homomorphisms to
 algebra homomorphisms, using the same scalar automatic-continuity argument.
 
 For a homomorphism with dense range whose image units lift to units, pullback identifies the
@@ -24,9 +26,9 @@ in the image norm by the spectral bound and therefore extends to the target alge
 
 ## References
 
-* G. K. Pedersen, *Analysis Now*, §4.2, Exercises 11–12.
-* The pullback construction adapts Mathlib's
-  `WeakDual.CharacterSpace.compContinuousMap` in `Mathlib.Analysis.CStarAlgebra.GelfandDuality`.
+* G. K. Pedersen, _Analysis Now_, §4.2, Exercises 11–12.
+* The pullback construction adapts Mathlib's {name}`WeakDual.CharacterSpace.compContinuousMap` in
+  {module}`Mathlib.Analysis.CStarAlgebra.GelfandDuality`.
 -/
 
 public section
@@ -185,8 +187,8 @@ variable {𝕜 A B C : Type*} [NontriviallyNormedField 𝕜]
   [NormedRing B] [NormedAlgebra 𝕜 B] [CompleteSpace B]
   [NormedRing C] [NormedAlgebra 𝕜 C] [CompleteSpace C]
 
-/-- An algebra equivalence `e : A ≃ₐ[𝕜] B` between unital Banach algebras induces a weak-star
-homeomorphism `characterSpace 𝕜 B ≃ₜ characterSpace 𝕜 A` by character pullback. -/
+/-- An algebra equivalence {lean}`e : A ≃ₐ[𝕜] B` between unital Banach algebras induces a weak-star
+homeomorphism {lean}`characterSpace 𝕜 B ≃ₜ characterSpace 𝕜 A` by character pullback. -/
 noncomputable def characterSpaceHomeomorph (e : A ≃ₐ[𝕜] B) :
     characterSpace 𝕜 B ≃ₜ characterSpace 𝕜 A where
   toFun := e.toAlgHom.characterPullback

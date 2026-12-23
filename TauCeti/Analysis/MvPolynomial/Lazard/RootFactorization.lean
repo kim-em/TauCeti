@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.MvPolynomial.Lazard.Uniform
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Algebra.Polynomial.Bivariate
 
+set_option doc.verso true
+
 /-!
 # Lazard evaluations from Laurent branches
 
@@ -143,10 +145,11 @@ theorem weight_lazardExponent_eq_of_laurent
       a + ∑ i, min (e i) 0 :=
   (lazardEval_eq_C_mul_prod_of_laurent p x c hc hu hu0 hw hw0 hfac).1
 
-/-- **Constant removed exponents from global Laurent exponents.** Suppose one evaluator controls
-the removed Lazard exponents of `p` on `S`, and at every point of `S` the monomial-curve
-specialization has a Laurent factorization with the same scalar exponent `a` and the same root
-exponents `e`. The removed Lazard exponent of `p` is then constant on `S`.
+/-- *Constant removed exponents from global Laurent exponents.* Suppose one evaluator controls the
+removed Lazard exponents of {lean}`p` on {lean}`S`, and at every point of {lean}`S` the
+monomial-curve specialization has a Laurent factorization with the same scalar exponent {lean}`a`
+and the same root exponents {lean}`e`. The removed Lazard exponent of {lean}`p` is then constant on
+{lean}`S`.
 
 The analytic unit factors and the finite root limits may vary with the point. Their only role is
 to make each Laurent factorization nondegenerate; the preceding weight formula shows that all

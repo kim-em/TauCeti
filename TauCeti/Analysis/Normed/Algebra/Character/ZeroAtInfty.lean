@@ -13,32 +13,44 @@ import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.Topology.ContinuousMap.ZeroAtInftyUnitization
 import TauCeti.Analysis.Normed.Algebra.Character.Pullback
 import TauCeti.Topology.ContinuousMap.Ideals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Character space of `C₀(Y, 𝕜)`
+# Character space of $`C_0(Y, \mathbb{k})`
 
-For a compact Hausdorff space `X` and `RCLike 𝕜`, Mathlib's `WeakDual.CharacterSpace.homeoEval`
-identifies `X` with `characterSpace 𝕜 C(X, 𝕜)` by point evaluation.
+For a compact Hausdorff space $`X` and {forward_lean}`RCLike 𝕜`, Mathlib's
+{name}`WeakDual.CharacterSpace.homeoEval` identifies $`X` with
+$`\operatorname{characterSpace}(\Bbbk, C(X, \Bbbk))` by point evaluation.
 
-This file extends point-evaluation duality to weakly locally compact Hausdorff spaces `Y` by
-combining `WeakDual.CharacterSpace.homeoEval` on `OnePoint Y`, Mathlib's unitization equivalence
-`ZeroAtInftyContinuousMap.unitizationAlgEquiv : Unitization 𝕜 C₀(Y, 𝕜) ≃ₐ[𝕜] C(OnePoint Y, 𝕜)`,
-and the unitization character-space homeomorphisms from
-`TauCeti.Analysis.Normed.Algebra.Character.Unitization`:
+This file extends point-evaluation duality to weakly locally compact Hausdorff spaces $`Y` by
+combining {name}`WeakDual.CharacterSpace.homeoEval` on {forward_lean}`OnePoint Y`, Mathlib's
+unitization equivalence {name}`ZeroAtInftyContinuousMap.unitizationAlgEquiv`, the
+$`\Bbbk`-algebra isomorphism
+$`\operatorname{Unitization}(\Bbbk, C_0(Y, \Bbbk)) \simeq_{\mathrm{a}[\Bbbk]}
+C(\operatorname{OnePoint} Y, \Bbbk)`, and
+the unitization character-space homeomorphisms from
+{module}`TauCeti.Analysis.Normed.Algebra.Character.Unitization`:
 
-* `WeakDual.CharacterSpace.unitizationZeroAtInftyHomeoEval`: point evaluation identifies
-  `OnePoint Y` with `characterSpace 𝕜 (Unitization 𝕜 C₀(Y, 𝕜))`, sending `∞` to
-  `Unitization.augmentation 𝕜 C₀(Y, 𝕜)` and `(y : Y)` to `u ↦ u.fst + u.snd y`;
-* `WeakDual.CharacterSpace.zeroAtInftyHomeoEval`: restricting to finite points gives the
-  nonunital evaluation homeomorphism `Y ≃ₜ characterSpace 𝕜 C₀(Y, 𝕜)`, `y ↦ (f ↦ f y)`;
-* `WeakDual.CharacterSpace.onePointCongr_zeroAtInftyHomeoEval_trans_onePointHomeomorphUnitization`:
-  extending `zeroAtInftyHomeoEval Y 𝕜` to `OnePoint Y` and composing with
-  `onePointHomeomorphUnitization 𝕜 C₀(Y, 𝕜)` recovers `unitizationZeroAtInftyHomeoEval Y 𝕜`.
+* {forward}`WeakDual.CharacterSpace.unitizationZeroAtInftyHomeoEval`: point evaluation identifies
+  {forward_lean}`OnePoint Y` with
+  $`\operatorname{characterSpace}(\Bbbk, \operatorname{Unitization}(\Bbbk, C_0(Y, \Bbbk)))`, sending
+  $`\infty` to {name}`Unitization.augmentation` at $`𝕜` and $`C_0(Y, \Bbbk)`, and $`(y : Y)` to
+  $`u \mapsto \operatorname{fst}(u) + \operatorname{snd}(u)(y)`;
+* {forward}`WeakDual.CharacterSpace.zeroAtInftyHomeoEval`: restricting to finite points gives the
+  nonunital evaluation homeomorphism
+  $`Y \simeq_{t} \operatorname{characterSpace}(\Bbbk, C_0(Y, \Bbbk))`, $`y \mapsto (f \mapsto f y)`;
+* {forward}`WeakDual.CharacterSpace.onePointCongr_zeroAtInftyHomeoEval_trans_onePointHomeomorphUnitization`:
+  extending {forward}`WeakDual.CharacterSpace.zeroAtInftyHomeoEval` at $`Y` and $`𝕜` to
+  {forward_lean}`OnePoint Y` and composing with
+  $`\operatorname{onePointHomeomorphUnitization}(\Bbbk, C_0(Y, \Bbbk))` recovers
+  {forward}`WeakDual.CharacterSpace.unitizationZeroAtInftyHomeoEval` at $`Y` and $`𝕜`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, §VIII.2.
-* G. J. Murphy, *C⋆-Algebras and Operator Theory*, §2.1.
+* J. B. Conway, _A Course in Functional Analysis_, §VIII.2.
+* G. J. Murphy, _C⋆-Algebras and Operator Theory_, §2.1.
 -/
 
 public section
@@ -52,23 +64,25 @@ section ZeroAtInftyEval
 
 variable (Y 𝕜 : Type*) [TopologicalSpace Y] [WeaklyLocallyCompactSpace Y] [T2Space Y] [RCLike 𝕜]
 
-/-- Point evaluation identifies `OnePoint Y` with the character space of
-`Unitization 𝕜 C₀(Y, 𝕜)`, sending `∞` to `Unitization.augmentation 𝕜 C₀(Y, 𝕜)` and `(y : Y)` to
-`u ↦ u.fst + u.snd y`. -/
+/-- Point evaluation identifies {lean}`OnePoint Y` with the character space of
+{lean}`Unitization 𝕜 C₀(Y, 𝕜)`, sending $`\infty` to {lean}`Unitization.augmentation 𝕜 C₀(Y, 𝕜)` and
+$`(y : Y)` to $`u \mapsto \operatorname{fst}(u) + \operatorname{snd}(u)(y)`. -/
 noncomputable def unitizationZeroAtInftyHomeoEval :
     OnePoint Y ≃ₜ characterSpace 𝕜 (Unitization 𝕜 C₀(Y, 𝕜)) :=
   (homeoEval (OnePoint Y) 𝕜).trans
     (AlgEquiv.characterSpaceHomeomorph (A := Unitization 𝕜 C₀(Y, 𝕜)) (B := C(OnePoint Y, 𝕜))
       (ZeroAtInftyContinuousMap.unitizationAlgEquiv Y 𝕜 𝕜))
 
-/-- `unitizationZeroAtInftyHomeoEval Y 𝕜` sends `∞` to `Unitization.augmentation 𝕜 C₀(Y, 𝕜)`. -/
+/-- {lean}`unitizationZeroAtInftyHomeoEval Y 𝕜` sends $`\infty` to
+{lean}`Unitization.augmentation 𝕜 C₀(Y, 𝕜)`. -/
 @[simp]
 theorem unitizationZeroAtInftyHomeoEval_apply_infty :
     unitizationZeroAtInftyHomeoEval Y 𝕜 ∞ = Unitization.augmentation 𝕜 C₀(Y, 𝕜) := by
   ext u
   simp [unitizationZeroAtInftyHomeoEval]
 
-/-- `(unitizationZeroAtInftyHomeoEval Y 𝕜).symm` sends `Unitization.augmentation 𝕜 C₀(Y, 𝕜)` to `∞`.
+/-- {lean}`(unitizationZeroAtInftyHomeoEval Y 𝕜).symm` sends
+{lean}`Unitization.augmentation 𝕜 C₀(Y, 𝕜)` to $`\infty`.
 -/
 @[simp]
 theorem unitizationZeroAtInftyHomeoEval_symm_apply_augmentation :
@@ -76,16 +90,16 @@ theorem unitizationZeroAtInftyHomeoEval_symm_apply_augmentation :
   rw [Homeomorph.symm_apply_eq]
   exact (unitizationZeroAtInftyHomeoEval_apply_infty Y 𝕜).symm
 
-/-- `unitizationZeroAtInftyHomeoEval Y 𝕜` evaluates `u` at a finite point `y : Y` as
-`u.fst + u.snd y`. -/
+/-- {lean}`unitizationZeroAtInftyHomeoEval Y 𝕜` evaluates {lean}`u` at a finite point $`y : Y` as
+{lean}`u.fst + u.snd y`. -/
 @[simp]
 theorem unitizationZeroAtInftyHomeoEval_apply_coe (y : Y) (u : Unitization 𝕜 C₀(Y, 𝕜)) :
     unitizationZeroAtInftyHomeoEval Y 𝕜 y u = u.fst + u.snd y := by
   simp [unitizationZeroAtInftyHomeoEval]
 
-/-- Natural homeomorphism between a weakly locally compact Hausdorff space `Y` and
-`characterSpace 𝕜 C₀(Y, 𝕜)` given by point evaluation `y ↦ (f ↦ f y)`. This is the nonunital
-counterpart of `WeakDual.CharacterSpace.homeoEval`. -/
+/-- Natural homeomorphism between a weakly locally compact Hausdorff space {lean}`Y` and
+{lean}`characterSpace 𝕜 C₀(Y, 𝕜)` given by point evaluation $`y \mapsto (f \mapsto f y)`. This is
+the nonunital counterpart of {name}`WeakDual.CharacterSpace.homeoEval`. -/
 noncomputable def zeroAtInftyHomeoEval :
     Y ≃ₜ characterSpace 𝕜 C₀(Y, 𝕜) :=
   OnePoint.isOpenEmbedding_coe.isEmbedding.toHomeomorph.trans <|
@@ -95,23 +109,23 @@ noncomputable def zeroAtInftyHomeoEval :
       exact (unitizationZeroAtInftyHomeoEval Y 𝕜).injective.ne_iff.symm).trans
       (unitizationComplAugmentationHomeomorph 𝕜 C₀(Y, 𝕜)).symm
 
-/-- `zeroAtInftyHomeoEval Y 𝕜 y` evaluates `f : C₀(Y, 𝕜)` at `y`. -/
+/-- {lean}`zeroAtInftyHomeoEval Y 𝕜 y` evaluates $`f : C_0(Y, \mathbb{k})` at {lean}`y`. -/
 @[simp]
 theorem zeroAtInftyHomeoEval_apply (y : Y) (f : C₀(Y, 𝕜)) :
     zeroAtInftyHomeoEval Y 𝕜 y f = f y := by
   simp [zeroAtInftyHomeoEval]
 
-/-- On finite points `y : Y`, `unitizationZeroAtInftyHomeoEval Y 𝕜 y` is the unital extension of
-`zeroAtInftyHomeoEval Y 𝕜 y`. -/
+/-- On finite points $`y : Y`, {lean}`unitizationZeroAtInftyHomeoEval Y 𝕜 y` is the unital extension
+of {lean}`zeroAtInftyHomeoEval Y 𝕜 y`. -/
 theorem unitizationZeroAtInftyHomeoEval_coe_eq_unitizationExtend (y : Y) :
     unitizationZeroAtInftyHomeoEval Y 𝕜 y =
       (unitizationExtend (zeroAtInftyHomeoEval Y 𝕜 y)).val := by
   ext u
   simp
 
-/-- On a punctured character `φ` of `Unitization 𝕜 C₀(Y, 𝕜)`,
-`(unitizationZeroAtInftyHomeoEval Y 𝕜).symm φ.1` equals
-`(zeroAtInftyHomeoEval Y 𝕜).symm (unitizationRestrict φ)`. -/
+/-- On a punctured character {lean}`φ` of {lean}`Unitization 𝕜 C₀(Y, 𝕜)`,
+{lean}`(unitizationZeroAtInftyHomeoEval Y 𝕜).symm φ.1` equals
+{lean}`(zeroAtInftyHomeoEval Y 𝕜).symm (unitizationRestrict φ)`. -/
 @[simp]
 theorem unitizationZeroAtInftyHomeoEval_symm_apply_coe
     (φ : {φ : characterSpace 𝕜 (Unitization 𝕜 C₀(Y, 𝕜)) //
@@ -121,8 +135,9 @@ theorem unitizationZeroAtInftyHomeoEval_symm_apply_coe
   rw [Homeomorph.symm_apply_eq, unitizationZeroAtInftyHomeoEval_coe_eq_unitizationExtend,
     Homeomorph.apply_symm_apply, unitizationExtend_unitizationRestrict]
 
-/-- Extending `zeroAtInftyHomeoEval Y 𝕜` to `OnePoint Y` and composing with
-`onePointHomeomorphUnitization 𝕜 C₀(Y, 𝕜)` recovers `unitizationZeroAtInftyHomeoEval Y 𝕜`. -/
+/-- Extending {lean}`zeroAtInftyHomeoEval Y 𝕜` to {lean}`OnePoint Y` and composing with
+{lean}`onePointHomeomorphUnitization 𝕜 C₀(Y, 𝕜)` recovers
+{lean}`unitizationZeroAtInftyHomeoEval Y 𝕜`. -/
 theorem onePointCongr_zeroAtInftyHomeoEval_trans_onePointHomeomorphUnitization :
     (zeroAtInftyHomeoEval Y 𝕜).onePointCongr.trans
         (onePointHomeomorphUnitization 𝕜 C₀(Y, 𝕜)) =

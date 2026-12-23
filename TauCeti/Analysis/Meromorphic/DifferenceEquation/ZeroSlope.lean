@@ -16,15 +16,18 @@ import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.Matrix.MaxAbsRowSum
 import TauCeti.LinearAlgebra.Dimension.Submodule
 
+set_option doc.verso true
+
 /-!
 # Slope zero for analytic difference equations
 
-For a constant invertible matrix `C`, the slope-zero operator `x ↦ x(qz) - C x(z)` on
-meromorphic vector germs acts diagonally in Laurent degrees by `q^m I - C`. When `q` has
-infinite multiplicative order, only finitely many exponents `m : ℤ` have `q^m ∈ spectrum 𝕜 C`.
-Laurent projection identifies the kernel and (over a complete field with `‖q‖ < 1`) the cokernel
-with the finite products of `ker (q^m I - C)` and `coker (q^m I - C)` over resonant degrees,
-giving Euler characteristic zero and bijectivity in the nonresonant case.
+For a constant invertible matrix $`C`, the slope-zero operator $`x \mapsto x(qz) - C x(z)` on
+meromorphic vector germs acts diagonally in Laurent degrees by $`q^m I - C`. When $`q` has infinite
+multiplicative order, only finitely many exponents $`m : \mathbb{Z}` have
+$`q^m \in \operatorname{spectrum}(\mathbb{k}, C)`. Laurent projection identifies the kernel and
+(over a complete field with $`\|q\| < 1`) the cokernel with the finite products of
+$`\ker(q^m I - C)` and $`\operatorname{coker}(q^m I - C)` over resonant degrees, giving Euler
+characteristic zero and bijectivity in the nonresonant case.
 
 ## References
 
@@ -43,27 +46,30 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] [Decidabl
 
 local notation "K" => meromorphicGerms 𝕜 0
 
-/-- The finite set of integer exponents `m` at which `q^m` lies in the spectrum of `C`. -/
+/-- The finite set of integer exponents $`m` at which $`q^m` lies in the spectrum of {lean}`C`. -/
 def zeroSlopeResonantFinset (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q) (C : Matrix ι ι 𝕜) :
     Finset ℤ :=
   (C.finite_spectrum.preimage (f := fun m : ℤ ↦ (q : 𝕜) ^ m) fun a _ b _ hab ↦
     injective_zpow_iff_not_isOfFinOrder.mpr hq
       (Units.ext (by simpa only [Units.val_zpow_eq_zpow_val] using hab))).toFinset
 
-/-- An integer `m` lies in `zeroSlopeResonantFinset q hq C` iff `q^m ∈ spectrum 𝕜 C`. -/
+/-- An integer {lean}`m` lies in {lean}`zeroSlopeResonantFinset q hq C` iff
+$`q^m \in \operatorname{spectrum}(\mathbb{k}, C)`. -/
 @[simp]
 theorem mem_zeroSlopeResonantFinset (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q) (C : Matrix ι ι 𝕜)
     (m : ℤ) :
     m ∈ zeroSlopeResonantFinset q hq C ↔ (q : 𝕜) ^ m ∈ spectrum 𝕜 C := by
   simp [zeroSlopeResonantFinset]
 
-/-- An integer `m` lies in `zeroSlopeResonantFinset q hq C` iff `q^m I - C` is not a unit. -/
+/-- An integer {lean}`m` lies in {lean}`zeroSlopeResonantFinset q hq C` iff $`q^m I - C` is not a
+unit. -/
 theorem mem_zeroSlopeResonantFinset_iff_not_isUnit (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q)
     (C : Matrix ι ι 𝕜) (m : ℤ) :
     m ∈ zeroSlopeResonantFinset q hq C ↔ ¬ IsUnit ((q : 𝕜) ^ m • (1 : Matrix ι ι 𝕜) - C) := by
   rw [mem_zeroSlopeResonantFinset, spectrum.mem_iff, Algebra.algebraMap_eq_smul_one]
 
-/-- The slope-zero difference operator acts on degree-`m` Laurent coefficients by `q^m I - C`. -/
+/-- The slope-zero difference operator acts on degree-{lean}`m` Laurent coefficients by
+$`q^m I - C`. -/
 theorem vectorLaurentCoeff_rescaleSubMonomial_zero (q : 𝕜ˣ) (C : Matrix ι ι 𝕜)
     (x : ι → K) (m : ℤ) :
     vectorLaurentCoeff m (rescaleSubMonomial q 0 C x) =
@@ -89,7 +95,7 @@ private theorem vectorLaurentCoeff_sum_coe_sort_vectorLaurentMonomial (S : Finse
   split_ifs <;> rfl
 
 /-- Projecting to resonant Laurent coefficients identifies the kernel of the slope-zero
-difference operator with the finite product of `ker (q^m I - C)`. -/
+difference operator with the finite product of $`\ker(q^m I - C)`. -/
 def zeroSlopeKerEquiv (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q) (C : Matrix ι ι 𝕜) :
     LinearMap.ker (rescaleSubMonomial q 0 C) ≃ₗ[𝕜]
       (m : zeroSlopeResonantFinset q hq C) →
@@ -126,13 +132,13 @@ def zeroSlopeKerEquiv (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q) (C : Matrix ι ι �
   map_add' x y := by ext m i; simp
   map_smul' c x := by ext m i; simp
 
-/-- Evaluation of `zeroSlopeKerEquiv` takes the degree-`m` Laurent coefficient. -/
+/-- Evaluation of {name}`zeroSlopeKerEquiv` takes the degree-{lean}`m` Laurent coefficient. -/
 @[simp]
 theorem zeroSlopeKerEquiv_apply (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q) (C : Matrix ι ι 𝕜)
     (x : LinearMap.ker (rescaleSubMonomial q 0 C)) (m : zeroSlopeResonantFinset q hq C) :
     (zeroSlopeKerEquiv q hq C x m).val = vectorLaurentCoeff m x.val := (rfl)
 
-/-- The inverse of `zeroSlopeKerEquiv` sums the resonant Laurent monomials. -/
+/-- The inverse of {name}`zeroSlopeKerEquiv` sums the resonant Laurent monomials. -/
 @[simp]
 theorem zeroSlopeKerEquiv_symm_val (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q) (C : Matrix ι ι 𝕜)
     (v : (m : zeroSlopeResonantFinset q hq C) →
@@ -141,7 +147,7 @@ theorem zeroSlopeKerEquiv_symm_val (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q) (C : Ma
       ∑ m : zeroSlopeResonantFinset q hq C, vectorLaurentMonomial m (v m).val := (rfl)
 
 /-- The kernel dimension of the slope-zero difference operator is the sum of the nullities of
-`q^m I - C` over the resonant degrees. -/
+$`q^m I - C` over the resonant degrees. -/
 theorem finrank_ker_rescaleSubMonomial_zero (q : 𝕜ˣ) (hq : ¬ IsOfFinOrder q)
     (C : Matrix ι ι 𝕜) :
     Module.finrank 𝕜 (LinearMap.ker (rescaleSubMonomial q 0 C)) =
@@ -246,9 +252,9 @@ section Complete
 
 variable [CompleteSpace 𝕜]
 
-/-- Over a complete field with `‖q‖ < 1`, projecting to resonant Laurent degrees identifies
+/-- Over a complete field with $`\|q\| < 1`, projecting to resonant Laurent degrees identifies
 the cokernel of the slope-zero difference operator with the finite product of
-`coker (q^m I - C)`. -/
+$`\operatorname{coker}(q^m I - C)`. -/
 def zeroSlopeCokerEquiv (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1) (C : Matrix.GeneralLinearGroup ι 𝕜) :
     ((ι → K) ⧸ LinearMap.range (rescaleSubMonomial q 0 C.val)) ≃ₗ[𝕜]
       (m : zeroSlopeResonantFinset q
@@ -267,7 +273,7 @@ def zeroSlopeCokerEquiv (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1) (C : Matrix.Gen
         Submodule.Quotient.mk_eq_zero] at hm'),
       zeroSlopeCokerProj_surjective q _ C.val⟩
 
-/-- Evaluating `zeroSlopeCokerEquiv` on a quotient class projects its resonant Laurent
+/-- Evaluating {name}`zeroSlopeCokerEquiv` on a quotient class projects its resonant Laurent
 coefficients. -/
 @[simp]
 theorem zeroSlopeCokerEquiv_mk (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
@@ -278,8 +284,8 @@ theorem zeroSlopeCokerEquiv_mk (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
       Submodule.Quotient.mk (vectorLaurentCoeff m y) :=
   zeroSlopeCokerProj_mk q _ C.val y m
 
-/-- Over a complete field with `‖q‖ < 1`, the cokernel dimension of the slope-zero difference
-operator is the sum of the cokernel dimensions of `q^m I - C` over the resonant degrees. -/
+/-- Over a complete field with $`\|q\| < 1`, the cokernel dimension of the slope-zero difference
+operator is the sum of the cokernel dimensions of $`q^m I - C` over the resonant degrees. -/
 theorem finrank_quotient_range_rescaleSubMonomial_zero (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     (C : Matrix.GeneralLinearGroup ι 𝕜) :
     Module.finrank 𝕜 ((ι → K) ⧸ LinearMap.range (rescaleSubMonomial q 0 C.val)) =
@@ -293,7 +299,7 @@ theorem finrank_quotient_range_rescaleSubMonomial_zero (q : 𝕜ˣ) (hq : ‖(q 
     fun m ↦ Module.finrank 𝕜 ((ι → 𝕜) ⧸
       LinearMap.range (((q : 𝕜) ^ m • (1 : Matrix ι ι 𝕜) - C.val).mulVecLin))
 
-/-- **Euler characteristic zero at slope zero.** Over a complete field with `‖q‖ < 1`, the
+/-- *Euler characteristic zero at slope zero.* Over a complete field with $`\|q\| < 1`, the
 kernel and cokernel of the slope-zero difference operator have the same finite dimension. -/
 theorem finrank_ker_eq_finrank_quotient_range_rescaleSubMonomial_zero (q : 𝕜ˣ)
     (hq : ‖(q : 𝕜)‖ < 1) (C : Matrix.GeneralLinearGroup ι 𝕜) :
@@ -305,7 +311,7 @@ theorem finrank_ker_eq_finrank_quotient_range_rescaleSubMonomial_zero (q : 𝕜�
   exact Finset.sum_congr rfl fun m _ ↦
     (LinearMap.finrank_quotient_range_eq_finrank_ker _).symm
 
-/-- Over a complete field with `‖q‖ < 1`, a nonresonant slope-zero difference operator is
+/-- Over a complete field with $`\|q\| < 1`, a nonresonant slope-zero difference operator is
 bijective. -/
 theorem rescaleSubMonomial_zero_bijective_of_forall_isUnit (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     (C : Matrix.GeneralLinearGroup ι 𝕜)

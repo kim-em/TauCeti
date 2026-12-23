@@ -9,44 +9,50 @@ public import TauCeti.Analysis.Asymptotics.Lemmas
 public import TauCeti.Analysis.Normed.Algebra.Basic
 public import TauCeti.Analysis.Normed.Algebra.BCH.Local
 public import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-order term of the local Baker--Campbell--Hausdorff germ
 
-The local Baker--Campbell--Hausdorff germ of `TauCeti/Analysis/Normed/Algebra/BCH/Local.lean` is
-represented by `fun p ↦ log (exp p.1 * exp p.2)`.  This file proves the law that fixes
+The local Baker--Campbell--Hausdorff germ of {module}`TauCeti.Analysis.Normed.Algebra.BCH.Local` is
+represented by $`p \mapsto \log(\exp(p_1) \cdot \exp(p_2))`.  This file proves the law that fixes
 its expansion at the origin:
 
-`log (exp x * exp y) = x + y + 2⁻¹ • (x * y - y * x) + O(‖(x, y)‖ ^ 3)`.
+$`\log (\exp x \cdot \exp y) = x + y + 2^{-1} \cdot (x \cdot y - y \cdot x) + O(\|(x, y)\|^3)`.
 
-The second-order term `x * y - y * x` is the commutator `⁅x, y⁆` of the Lie ring underlying the
-associative ring, so this is the familiar `x + y + ½⁅x, y⁆` of the Baker--Campbell--Hausdorff
-series.  It is written as a difference of products rather than as a bracket because
-`LieRing.ofAssociativeRing` is not an instance.
+The second-order term $`x \cdot y - y \cdot x` is the commutator $`[x, y]` of the Lie ring
+underlying the associative ring, so this is the familiar $`x + y + \tfrac{1}{2}[x, y]` of the
+Baker--Campbell--Hausdorff series. It is written as a difference of products rather than as a
+bracket because {name (scope := "Mathlib.Algebra.Lie.OfAssociative")}`LieRing.ofAssociativeRing` is
+not an instance.
 
-The proof is the classical formal computation, carried out with the two quadratic Taylor
-estimates that the ingredients satisfy, `NormedSpace.isBigO_exp_sub_quadratic` and
-`NormedSpace.isBigO_log_one_add_sub_quadratic`.  Writing `u = exp x * exp y - 1` and `q = x + y`:
+The proof is the classical formal computation, carried out with the two quadratic Taylor estimates
+that the ingredients satisfy, {name}`NormedSpace.isBigO_exp_sub_quadratic` and
+{name}`NormedSpace.isBigO_log_one_add_sub_quadratic`. Writing $`u = \exp x \cdot \exp y - 1` and
+$`q = x + y`:
 
-* multiplying the two quadratic truncations gives `u = q + 2⁻¹ • q ^ 2 + 2⁻¹ • (x * y - y * x)`
-  to third order, the three leftover monomials `x * y ^ 2`, `x ^ 2 * y` and `x ^ 2 * y ^ 2` being
-  of order at least three;
-* hence `u - q` is of order two, so `u ^ 2` and `q ^ 2` agree to third order;
-* and `log (1 + u) = u - 2⁻¹ • u ^ 2` to third order, with `‖u‖` of order one, so the two
-  quadratic terms cancel and only `q + 2⁻¹ • (x * y - y * x)` survives.
+* multiplying the two quadratic truncations gives
+  $`u = q + 2^{-1} \cdot q^2 + 2^{-1} \cdot (x \cdot y - y \cdot x)` to third order, the three
+  leftover monomials $`x \cdot y^2`, $`x^2 \cdot y` and $`x^2 \cdot y^2` being of order at least
+  three;
+* hence $`u - q` is of order two, so $`u^2` and $`q^2` agree to third order;
+* and $`\log (1 + u) = u - 2^{-1} \cdot u^2` to third order, with $`\|u\|` of order one, so the two
+  quadratic terms cancel and only $`q + 2^{-1} \cdot (x \cdot y - y \cdot x)` survives.
 
 Only the germ at the origin is involved, so the statement transfers to any representative of
-`NormedSpace.localBCH`.
+{name}`NormedSpace.localBCH`.
 
 ## Main results
 
-* `NormedSpace.isBigO_exp_mul_exp_sub_one_sub_quadratic`: the quadratic Taylor estimate for
-  `exp x * exp y - 1`.
-* `NormedSpace.isBigO_log_exp_mul_exp_sub_firstOrder`: **the first-order law**, that
+* {forward}`NormedSpace.isBigO_exp_mul_exp_sub_one_sub_quadratic`: the quadratic Taylor estimate for
+  $`\exp x \cdot \exp y - 1`.
+* {forward}`NormedSpace.isBigO_log_exp_mul_exp_sub_firstOrder`: *the first-order law*, that
   the representative of the local Baker--Campbell--Hausdorff germ is
-  `x + y + 2⁻¹ • (x * y - y * x)` up to `O(‖(x, y)‖ ^ 3)`.
-* `NormedSpace.isBigO_sub_firstOrder_of_coe_eq_localBCH`: the same for an arbitrary representative
-  of `NormedSpace.localBCH`.
+  $`x + y + 2^{-1} \cdot (x \cdot y - y \cdot x)` up to $`O(\|(x, y)\|^3)`.
+* {forward}`NormedSpace.isBigO_sub_firstOrder_of_coe_eq_localBCH`: the same for an arbitrary
+  representative of {name}`NormedSpace.localBCH`.
 -/
 
 public section
@@ -86,7 +92,7 @@ private lemma exp_mul_exp_sub_quadratic_eq (x y : A) :
   abel
 
 omit [CompleteSpace A] in
-/-- The monomials of degree at least three left over by `exp_mul_exp_sub_quadratic_eq` are of
+/-- The monomials of degree at least three left over by {name}`exp_mul_exp_sub_quadratic_eq` are of
 order three. -/
 private lemma isBigO_cubic_remainder :
     (fun p : A × A ↦ (2⁻¹ : ℝ) • (p.1 * p.2 ^ 2) + (2⁻¹ : ℝ) • (p.1 ^ 2 * p.2) +
@@ -109,8 +115,8 @@ private lemma isBigO_cubic_remainder :
     ((hcube₃.const_smul_left (2⁻¹ : ℝ)).const_smul_left (2⁻¹ : ℝ))
   simpa using h
 
-/-- The two terms of `exp_mul_exp_sub_quadratic_eq` that come from the Taylor remainders of
-`exp x` and `exp y` are of order three. -/
+/-- The two terms of {name}`exp_mul_exp_sub_quadratic_eq` that come from the Taylor remainders of
+$`\exp x` and $`\exp y` are of order three. -/
 private lemma isBigO_exp_remainder_mul :
     (fun p : A × A ↦ (exp p.1 - (1 + p.1 + (2⁻¹ : ℝ) • p.1 ^ 2)) * exp p.2 +
         (1 + p.1 + (2⁻¹ : ℝ) • p.1 ^ 2) * (exp p.2 - (1 + p.2 + (2⁻¹ : ℝ) • p.2 ^ 2)))
@@ -145,7 +151,7 @@ private lemma isBigO_exp_remainder_mul :
     simpa using hbddTrunc.mul hexpSnd
   exact hleft.add hright
 
-/-- **The quadratic Taylor estimate for `exp x * exp y - 1`.**  Multiplying the two quadratic
+/-- *The quadratic Taylor estimate for $`\exp x \cdot \exp y - 1`.*  Multiplying the two quadratic
 truncations of the exponential leaves monomials of degree at least three. -/
 theorem isBigO_exp_mul_exp_sub_one_sub_quadratic :
     (fun p : A × A ↦ exp p.1 * exp p.2 - 1 - (p.1 + p.2) -
@@ -157,7 +163,8 @@ theorem isBigO_exp_mul_exp_sub_one_sub_quadratic :
 /-! ### The first-order law -/
 
 omit [CompleteSpace A] in
-/-- The homogeneous quadratic term `2⁻¹ • x ^ 2 + x * y + 2⁻¹ • y ^ 2` is of order two. -/
+/-- The homogeneous quadratic term $`2^{-1} \cdot x^2 + x \cdot y + 2^{-1} \cdot y^2` is of order
+two. -/
 private lemma isBigO_quadratic_truncation :
     (fun p : A × A ↦ (2⁻¹ : ℝ) • p.1 ^ 2 + p.1 * p.2 + (2⁻¹ : ℝ) • p.2 ^ 2)
       =O[𝓝 ((0, 0) : A × A)] fun p ↦ ‖p‖ ^ 2 := by
@@ -171,7 +178,7 @@ private lemma isBigO_quadratic_truncation :
     ((hsnd.pow 2).const_smul_left (2⁻¹ : ℝ))
   simpa using h
 
-/-- The difference `exp x * exp y - 1` differs from `x + y` by a term of order two. -/
+/-- The difference $`\exp x \cdot \exp y - 1` differs from $`x + y` by a term of order two. -/
 private lemma isBigO_exp_mul_exp_sub_one_sub_add :
     (fun p : A × A ↦ exp p.1 * exp p.2 - 1 - (p.1 + p.2))
       =O[𝓝 ((0, 0) : A × A)] fun p ↦ ‖p‖ ^ 2 := by
@@ -181,7 +188,7 @@ private lemma isBigO_exp_mul_exp_sub_one_sub_add :
     (.of_forall fun p ↦ ?_) EventuallyEq.rfl
   abel_nf
 
-/-- The difference `exp x * exp y - 1` is of order one. -/
+/-- The difference $`\exp x \cdot \exp y - 1` is of order one. -/
 private lemma isBigO_exp_mul_exp_sub_one :
     (fun p : A × A ↦ exp p.1 * exp p.2 - 1) =O[𝓝 ((0, 0) : A × A)] fun p ↦ ‖p‖ := by
   have hsum : (fun p : A × A ↦ p.1 + p.2) =O[𝓝 ((0, 0) : A × A)] fun p ↦ ‖p‖ :=
@@ -193,7 +200,7 @@ private lemma isBigO_exp_mul_exp_sub_one :
     (.of_forall fun p ↦ ?_) EventuallyEq.rfl
   abel_nf
 
-/-- The squares of `exp x * exp y - 1` and `x + y` agree to third order. -/
+/-- The squares of $`\exp x \cdot \exp y - 1` and $`x + y` agree to third order. -/
 private lemma isBigO_exp_mul_exp_sub_one_sq_sub_add_sq :
     (fun p : A × A ↦ (exp p.1 * exp p.2 - 1) ^ 2 - (p.1 + p.2) ^ 2)
       =O[𝓝 ((0, 0) : A × A)] fun p ↦ ‖p‖ ^ 3 := by
@@ -229,9 +236,9 @@ private lemma isBigO_log_exp_mul_exp_sub_quadratic :
       (isBigO_log_one_add_sub_quadratic ℝ A).comp_tendsto htendsto
   exact h.trans ((isBigO_exp_mul_exp_sub_one A).norm_left.pow 3)
 
-/-- **The first-order law of the local Baker--Campbell--Hausdorff germ.**  Its defining
-representative is `x + y + 2⁻¹ • (x * y - y * x)` up to third order at the origin; the
-second-order term is half the commutator. -/
+/-- *The first-order law of the local Baker--Campbell--Hausdorff germ.* Its defining representative
+is $`x + y + 2^{-1} \cdot (x \cdot y - y \cdot x)` up to third order at the origin; the second-order
+term is half the commutator. -/
 theorem isBigO_log_exp_mul_exp_sub_firstOrder :
     (fun p : A × A ↦ log (exp p.1 * exp p.2) -
         (p.1 + p.2 + (2⁻¹ : ℝ) • (p.1 * p.2 - p.2 * p.1)))

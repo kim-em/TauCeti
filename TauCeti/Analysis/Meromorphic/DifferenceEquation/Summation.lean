@@ -16,30 +16,41 @@ import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.DegreeComponent.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.RaisesDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic summation gauges for integral-slope q-difference systems
 
-Let `q : ℂˣ` satisfy `0 < ‖(q : ℂ)‖ < 1`, `μ : m → ℤ` be an integral slope labelling on a finite
-index type `m`, and `C ∈ leviSubgroup μ ℂ` be an invertible block-diagonal constant matrix. The
-pointwise graded model is `scaleRowsBySlopeEval μ C.val z`, with `(i, j)` entry `C i j * z^(-μ i)`.
+Let $`q : \mathbb{C}^x` satisfy $`0 < \|(q : \mathbb{C})\| < 1`, $`\mu : m \to \mathbb{Z}` be an
+integral slope labelling on a finite index type $`m`, and
+$`C \in \operatorname{leviSubgroup}(\mu, \mathbb{C})` be an invertible block-diagonal constant
+matrix. The pointwise graded model is $`\operatorname{scaleRowsBySlopeEval}(\mu, C, z)`, with
+$`(i, j)` entry $`C(i, j) \cdot z^{-\mu(i)}`.
 
-For any admissible direction `c : ℂˣ` and holomorphic block upper-triangular system `A` on `ℂˣ`
-whose diagonal blocks agree with `scaleRowsBySlopeEval μ C.val`, this file constructs a
-pole-bounded block upper-unitriangular meromorphic gauge `F_c = summationGauge` satisfying
-`F_c (q * z) * scaleRowsBySlopeEval μ C.val z = A z * F_c z` on `admissibleDomain q c`
-(`exists_hasSlopePoleBound_rescale_mul_eq`, `eqOn_of_hasSlopePoleBound_of_rescale_mul_eq`), proves
-independence of the representative `c` modulo `q^ℤ` (`summationGauge_eq_of_quotientGroup_mk_eq`),
-and proves uniqueness on `admissibleDomain q c`, also for `F₂ * F₁⁻¹` between systems with the same
-graded model (`summationGauge_mul_inv_rescale_mul`, `eqOn_summationGauge_mul_inv`). Specializations
-to Birkhoff–Guenther normal forms conclude the file.
+For any admissible direction $`c : \mathbb{C}^x` and holomorphic block upper-triangular system $`A`
+on $`\mathbb{C}^x` whose diagonal blocks agree with $`\operatorname{scaleRowsBySlopeEval}(\mu, C)`,
+this file constructs a pole-bounded block upper-unitriangular meromorphic gauge $`F_c` =
+{forward}`TauCeti.summationGauge` satisfying
+$`F_c(q z) \cdot \operatorname{scaleRowsBySlopeEval}(\mu, C, z) = A(z) \cdot F_c(z)` on
+$`\operatorname{admissibleDomain}(q, c)`
+({forward (full := TauCeti.exists_hasSlopePoleBound_rescale_mul_eq)}`exists_hasSlopePoleBound_rescale_mul_eq`,
+{forward (full := TauCeti.eqOn_of_hasSlopePoleBound_of_rescale_mul_eq)}`eqOn_of_hasSlopePoleBound_of_rescale_mul_eq`),
+proves independence of the representative $`c` modulo $`q^{\mathbb{Z}}`
+({forward (full := TauCeti.summationGauge_eq_of_quotientGroup_mk_eq)}`summationGauge_eq_of_quotientGroup_mk_eq`),
+and proves uniqueness on $`\operatorname{admissibleDomain}(q, c)`, also for $`F_2 \cdot F_1^{-1}`
+between systems with the same graded model
+({forward (full := TauCeti.summationGauge_mul_inv_rescale_mul)}`summationGauge_mul_inv_rescale_mul`,
+{forward (full := TauCeti.eqOn_summationGauge_mul_inv)}`eqOn_summationGauge_mul_inv`).
+Specializations to Birkhoff–Guenther normal forms conclude the file.
 
 ## References
 
 * J. Sauloy, *Classification analytique locale des équations aux q-différences de pentes
-  arbitraires*, Ann. Fac. Sci. Toulouse **33** (2024), 647–679, Theorem 3.1 and Lemma 3.2.
-* J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), Chapters 5–6.
+  arbitraires*, Ann. Fac. Sci. Toulouse *33* (2024), 647–679, Theorem 3.1 and Lemma 3.2.
+* J.-P. Ramis, J. Sauloy and C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), Chapters 5–6.
 -/
 
 public noncomputable section
@@ -267,8 +278,9 @@ private theorem eq_of_thetaConj_gauge_eq {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) 
       hX_eq (fun _ _ ↦ by rw [Matrix.zero_mul, Matrix.mul_zero, sub_self])
     exact sub_eq_zero.mp (congrArg (fun M ↦ M ⟨i, rfl⟩ ⟨j, by omega⟩) (hX0 hz))
 
-/-- Uniqueness of pole-bounded block upper-unitriangular gauges from `scaleRowsBySlopeEval μ C.val`
-to `A` along an admissible direction `c`, unique on `admissibleDomain q c`. -/
+/-- Uniqueness of pole-bounded block upper-unitriangular gauges from
+{lean}`scaleRowsBySlopeEval μ C.val` to {lean}`A` along an admissible direction {lean}`c`, unique on
+$`\operatorname{admissibleDomain}(q, c)`. -/
 theorem eqOn_of_hasSlopePoleBound_of_rescale_mul_eq (q c : ℂˣ) {μ : m → ℤ} {C : GL m ℂ}
     (hC : C ∈ leviSubgroup μ ℂ)
     (hc : IsAdmissibleDirection q (id : ℤ → ℤ) (fun a ↦ (leviDiagBlock hC a).val) c)
@@ -425,7 +437,8 @@ private theorem exists_holomorphic_thetaConj_upto {q : ℂˣ} (hq : ‖(q : ℂ)
     exact step_holomorphic_thetaConj_upto hq hC hc hA_diff hA_diag N hH_bu hH_diff hH_eq
 
 /-- Existence of a pole-bounded block upper-unitriangular meromorphic gauge from
-`scaleRowsBySlopeEval μ C.val` to `A` along any admissible direction `c` (when `‖q‖ < 1`). -/
+{lean}`scaleRowsBySlopeEval μ C.val` to {lean}`A` along any admissible direction {lean}`c` (when
+$`\|q\| < 1`). -/
 theorem exists_hasSlopePoleBound_rescale_mul_eq {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) (c : ℂˣ)
     {μ : m → ℤ} {C : GL m ℂ} (hC : C ∈ leviSubgroup μ ℂ)
     (hc : IsAdmissibleDirection q (id : ℤ → ℤ) (fun a ↦ (leviDiagBlock hC a).val) c)
@@ -473,8 +486,9 @@ variable (hA_diff : ∀ i j, DifferentiableOn ℂ (fun z ↦ A z i j) {0}ᶜ)
 variable (hA_tri : ∀ z ≠ 0, (A z).BlockTriangular μ)
 variable (hA_diag : ∀ z ≠ 0, ∀ i j, μ i = μ j → A z i j = scaleRowsBySlopeEval μ C.val z i j)
 
-/-- The canonical meromorphic summation gauge `F_c` from `scaleRowsBySlopeEval μ C.val` to `A`
-along an admissible direction `c`, extended by the identity off `admissibleDomain q c`. -/
+/-- The canonical meromorphic summation gauge $`F_c` from {lean}`scaleRowsBySlopeEval μ C.val` to
+{lean}`A` along an admissible direction {lean}`c`, extended by the identity off
+$`\operatorname{admissibleDomain}(q, c)`. -/
 def summationGauge : ℂ → Matrix m m ℂ :=
   fun z ↦ by
     classical
@@ -494,14 +508,14 @@ private theorem summationGauge_of_mem {z : ℂ} (hz : z ∈ admissibleDomain (q 
     summationGauge hq c hC hc hA_diff hA_tri hA_diag z = 1 := by
   simp [summationGauge, hz]
 
-/-- `summationGauge` satisfies the slope pole bound for `(q, μ, c)`. -/
+/-- {name}`summationGauge` satisfies the slope pole bound for $`(q, \mu, c)`. -/
 theorem hasSlopePoleBound_summationGauge :
     HasSlopePoleBound q μ c (summationGauge hq c hC hc hA_diff hA_tri hA_diag) :=
   (exists_hasSlopePoleBound_rescale_mul_eq hq c hC hc hA_diff hA_tri hA_diag).choose_spec.1.congr
     fun _ hz ↦ (summationGauge_of_mem hq c hC hc hA_diff hA_tri hA_diag hz).symm
 
-/-- `summationGauge` satisfies `F_c(qz) * scaleRowsBySlopeEval μ C.val z = A(z) * F_c(z)`
-on `admissibleDomain q c`. -/
+/-- {name}`summationGauge` satisfies $`F_c(qz)` times {lean}`scaleRowsBySlopeEval μ C.val z` equals
+$`A(z) \cdot F_c(z)` on $`\operatorname{admissibleDomain}(q, c)`. -/
 theorem summationGauge_rescale_mul {z : ℂ} (hz : z ∈ admissibleDomain (q : ℂ) (c : ℂ)) :
     summationGauge hq c hC hc hA_diff hA_tri hA_diag ((q : ℂ) * z) *
         scaleRowsBySlopeEval μ C.val z =
@@ -512,7 +526,8 @@ theorem summationGauge_rescale_mul {z : ℂ} (hz : z ∈ admissibleDomain (q : �
     exact
       (exists_hasSlopePoleBound_rescale_mul_eq hq c hC hc hA_diff hA_tri hA_diag).choose_spec.2 z hz
 
-/-- Uniqueness characterization of `summationGauge` on `admissibleDomain q c`. -/
+/-- Uniqueness characterization of {name}`summationGauge` on
+$`\operatorname{admissibleDomain}(q, c)`. -/
 theorem eqOn_summationGauge {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q μ c F)
     (hFeq : ∀ z ∈ admissibleDomain (q : ℂ) (c : ℂ),
       F ((q : ℂ) * z) * scaleRowsBySlopeEval μ C.val z = A z * F z) :
@@ -546,7 +561,7 @@ theorem eq_summationGauge {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q
   (eq_summationGauge hq c hC hc _ _ _ (hasSlopePoleBound_one q μ c)
     (fun _ _ ↦ by simp) (fun _ _ ↦ rfl)).symm
 
-/-- `summationGauge` depends only on the class of `c` modulo `q^ℤ`. -/
+/-- {name}`summationGauge` depends only on the class of $`c` modulo $`q^{\mathbb{Z}}`. -/
 theorem summationGauge_eq_of_quotientGroup_mk_eq {c₁ c₂ : ℂˣ}
     (hmk : QuotientGroup.mk (s := Subgroup.zpowers q) c₁ = QuotientGroup.mk c₂)
     (hc₁ : IsAdmissibleDirection q (id : ℤ → ℤ) (fun a ↦ (leviDiagBlock hC a).val) c₁) :
@@ -571,8 +586,8 @@ variable (hA₂_tri : ∀ z ≠ 0, (A₂ z).BlockTriangular μ)
 variable (hA₂_diag : ∀ z ≠ 0, ∀ i j, μ i = μ j → A₂ z i j = scaleRowsBySlopeEval μ C.val z i j)
 
 
-/-- For two systems `A₁` and `A₂` sharing the same graded model, `F₂ * F₁⁻¹` gauges `A₁` to `A₂`
-on `admissibleDomain q c`. -/
+/-- For two systems {lean}`A₁` and {lean}`A₂` sharing the same graded model, $`F_2 \cdot F_1^{-1}`
+gauges {lean}`A₁` to {lean}`A₂` on $`\operatorname{admissibleDomain}(q, c)`. -/
 theorem summationGauge_mul_inv_rescale_mul {z : ℂ} (hz : z ∈ admissibleDomain (q : ℂ) (c : ℂ)) :
     (summationGauge hq c hC hc hA₂_diff hA₂_tri hA₂_diag ((q : ℂ) * z) *
       (summationGauge hq c hC hc hA₁_diff hA₁_tri hA₁_diag ((q : ℂ) * z))⁻¹) * A₁ z =
@@ -595,8 +610,8 @@ theorem summationGauge_mul_inv_rescale_mul {z : ℂ} (hz : z ∈ admissibleDomai
     exact hm.symm
   rw [Matrix.mul_assoc, hinv, ← Matrix.mul_assoc, h2, Matrix.mul_assoc]
 
-/-- Any pole-bounded gauge from `A₁` to `A₂` (sharing the same graded model) agrees with
-`F₂ * F₁⁻¹` on `admissibleDomain q c`. -/
+/-- Any pole-bounded gauge from {lean}`A₁` to {lean}`A₂` (sharing the same graded model) agrees with
+$`F_2 \cdot F_1^{-1}` on $`\operatorname{admissibleDomain}(q, c)`. -/
 theorem eqOn_summationGauge_mul_inv {G : ℂ → Matrix m m ℂ} (hG : HasSlopePoleBound q μ c G)
     (hGeq : ∀ z ∈ admissibleDomain (q : ℂ) (c : ℂ), G ((q : ℂ) * z) * A₁ z = A₂ z * G z) :
     Set.EqOn G (fun z ↦
@@ -624,8 +639,8 @@ variable (hC : C ∈ leviSubgroup μ ℂ)
 variable (hc : IsAdmissibleDirection q (id : ℤ → ℤ) (fun a ↦ (leviDiagBlock hC a).val) c)
 
 /-- The canonical meromorphic summation gauge for a Birkhoff–Guenther normal form with
-coordinates `u` along an admissible direction `c`, extended by the identity off
-`admissibleDomain q c`. -/
+coordinates {lean}`u` along an admissible direction {lean}`c`, extended by the identity off
+$`\operatorname{admissibleDomain}(q, c)`. -/
 def birkhoffGuentherSummationGauge (u : meromorphicGerms.BirkhoffGuentherParam μ ℂ) :
     ℂ → Matrix m m ℂ :=
   summationGauge hq c hC hc (differentiableOn_birkhoffGuentherEval μ C.val u)

@@ -9,18 +9,22 @@ public import TauCeti.Analysis.Normed.Interpolation.Regular
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
 import TauCeti.Analysis.Normed.Module.Dual.Adjoint
 
-/-!
-# The non-regular couple `(C₀(ℕ, E), ℓ^∞(ℕ, E))`
+set_option doc.verso true
 
-`CompatibleCouple.c0LpInfty 𝕜 E` embeds `C₀(ℕ, E)` and `ℓ^∞(ℕ, E)` into `ℓ^∞(ℕ, E)`. Its first
-projection `interFst` is surjective onto `C₀(ℕ, E)`, whereas `interSnd` is not dense in
-`ℓ^∞(ℕ, E)` when `E` is nontrivial. Thus one-sided density suffices neither for
-`CompatibleCouple.IsRegular` nor for injectivity of dual restriction on the other endpoint,
-motivating the two-sided density hypothesis in `CompatibleCouple.dual`.
+/-!
+# The non-regular couple $`(C_0(\mathbb{N}, E), \mathcal{l}^{\infty}(\mathbb{N}, E))`
+
+`CompatibleCouple.c0LpInfty 𝕜 E` embeds $`C_0(\mathbb{N}, E)` and
+$`\mathcal{l}^{\infty}(\mathbb{N}, E)` into $`\mathcal{l}^{\infty}(\mathbb{N}, E)`. Its first
+projection `interFst` is surjective onto $`C_0(\mathbb{N}, E)`, whereas `interSnd` is not dense in
+$`\mathcal{l}^{\infty}(\mathbb{N}, E)` when $`E` is nontrivial. Thus one-sided density suffices
+neither for {name (full := TauCeti.CompatibleCouple.IsRegular)}`CompatibleCouple.IsRegular` nor for
+injectivity of dual restriction on the other endpoint, motivating the two-sided density hypothesis
+in {name (full := TauCeti.CompatibleCouple.dual)}`CompatibleCouple.dual`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §2.7 and §4.2.
 -/
 
@@ -33,8 +37,9 @@ namespace TauCeti.CompatibleCouple
 
 variable (𝕜 E : Type*) [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The compatible couple `(C₀(ℕ, E), ℓ^∞(ℕ, E))` inside `ℓ^∞(ℕ, E)`, whose intersection is
-`C₀(ℕ, E)`: dense in the first endpoint and closed in the second. -/
+/-- The compatible couple $`(C_0(\mathbb{N}, E), \mathcal{l}^{\infty}(\mathbb{N}, E))` inside
+$`\mathcal{l}^{\infty}(\mathbb{N}, E)`, whose intersection is $`C_0(\mathbb{N}, E)`: dense in the
+first endpoint and closed in the second. -/
 def c0LpInfty : CompatibleCouple 𝕜 C₀(ℕ, E) (lp (fun _ : ℕ ↦ E) ∞) (lp (fun _ : ℕ ↦ E) ∞) where
   embed₀ := (ZeroAtInftyContinuousMap.toLpInfty 𝕜).toContinuousLinearMap
   embed₁ := ContinuousLinearMap.id 𝕜 _
@@ -45,17 +50,20 @@ def c0LpInfty : CompatibleCouple 𝕜 C₀(ℕ, E) (lp (fun _ : ℕ ↦ E) ∞) 
     (c0LpInfty 𝕜 E).embed₀ = (ZeroAtInftyContinuousMap.toLpInfty 𝕜).toContinuousLinearMap := (rfl)
 @[simp] theorem c0LpInfty_embed₁ : (c0LpInfty 𝕜 E).embed₁ = ContinuousLinearMap.id 𝕜 _ := (rfl)
 
-/-- The first projection from the intersection of `(C₀(ℕ, E), ℓ^∞(ℕ, E))` onto `C₀(ℕ, E)` is
+/-- The first projection from the intersection of
+$`(C_0(\mathbb{N}, E), \mathcal{l}^{\infty}(\mathbb{N}, E))` onto $`C_0(\mathbb{N}, E)` is
 surjective. -/
 theorem c0LpInfty_interFst_surjective : Function.Surjective (c0LpInfty 𝕜 E).interFst := fun f =>
   ⟨⟨(f, ZeroAtInftyContinuousMap.toLpInfty 𝕜 f), by simp⟩, by simp⟩
 
-/-- The intersection of `(C₀(ℕ, E), ℓ^∞(ℕ, E))` is dense in the first endpoint `C₀(ℕ, E)`. -/
+/-- The intersection of $`(C_0(\mathbb{N}, E), \mathcal{l}^{\infty}(\mathbb{N}, E))` is dense in the
+first endpoint $`C_0(\mathbb{N}, E)`. -/
 theorem denseRange_c0LpInfty_interFst : DenseRange (c0LpInfty 𝕜 E).interFst :=
   (c0LpInfty_interFst_surjective 𝕜 E).denseRange
 
-/-- When `E` is nontrivial, the intersection of `(C₀(ℕ, E), ℓ^∞(ℕ, E))` is not dense in
-`ℓ^∞(ℕ, E)`. -/
+/-- When {lean}`E` is nontrivial, the intersection of
+$`(C_0(\mathbb{N}, E), \mathcal{l}^{\infty}(\mathbb{N}, E))` is not dense in
+$`\mathcal{l}^{\infty}(\mathbb{N}, E)`. -/
 theorem not_denseRange_c0LpInfty_interSnd [Nontrivial E] :
     ¬ DenseRange (c0LpInfty 𝕜 E).interSnd := by
   intro hd; obtain ⟨e, he⟩ := exists_ne (0 : E)
@@ -73,12 +81,14 @@ theorem not_denseRange_c0LpInfty_interSnd [Nontrivial E] :
     exact norm_sub_norm_le e (x.val.1 n)
   rw [dist_eq_norm] at hy; linarith
 
-/-- When `E` is nontrivial, `(C₀(ℕ, E), ℓ^∞(ℕ, E))` is not regular. -/
+/-- When {lean}`E` is nontrivial, $`(C_0(\mathbb{N}, E), \mathcal{l}^{\infty}(\mathbb{N}, E))` is
+not regular. -/
 theorem not_isRegular_c0LpInfty [Nontrivial E] : ¬ (c0LpInfty 𝕜 E).IsRegular :=
   fun h => not_denseRange_c0LpInfty_interSnd 𝕜 E h.denseRange_interSnd
 
-/-- Over `RCLike` scalars and for nontrivial `E`, restriction from `(ℓ^∞(ℕ, E))*` to
-`(C₀(ℕ, E) ∩ ℓ^∞(ℕ, E))*` is not injective. -/
+/-- Over {name}`RCLike` scalars and for nontrivial {lean}`E`, restriction from
+$`(\mathcal{l}^{\infty}(\mathbb{N}, E))^*` to
+$`(C_0(\mathbb{N}, E) \cap \mathcal{l}^{\infty}(\mathbb{N}, E))^*` is not injective. -/
 theorem not_injective_precomp_c0LpInfty_interSnd {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [Nontrivial E] : ¬ Function.Injective
       (ContinuousLinearMap.precomp 𝕜 (c0LpInfty 𝕜 E).interSnd :

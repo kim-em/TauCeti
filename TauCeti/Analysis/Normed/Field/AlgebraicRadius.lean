@@ -12,42 +12,47 @@ public import TauCeti.RingTheory.AlgebraicIndependent.Topological
 
 import Mathlib.Data.Multiset.Fintype
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radius of an element over a subfield
 
-For a `K`-algebra `M` with a metric, the *radius* of `t ∈ M` over `K` is its distance
-`r_K(t) = inf_c dist t c` to the set of elements `c` of `M` algebraic over `K`
-(`TauCeti.algebraicRadius`). It vanishes exactly when `t` lies in the closure of the algebraic
-elements, so for a complete algebraically closed `M` exactly when `t` lies in the completed
-algebraic closure of `K` in `M`. Its positivity is the topological algebraic independence of
-`{t}`.
+For a $`K`-algebra $`M` with a metric, the _radius_ of $`t \in M` over $`K` is its distance
+$`r_K(t) = \inf_c \operatorname{dist} t c` to the set of elements $`c` of $`M` algebraic over $`K`
+({forward}`TauCeti.algebraicRadius`). It vanishes exactly when $`t` lies in the closure of the
+algebraic elements, so for a complete algebraically closed $`M` exactly when $`t` lies in the
+completed algebraic closure of $`K` in $`M`. Its positivity is the topological algebraic
+independence of $`\{t\}`.
 
-In an algebraically closed ultrametric normed field `M`, a polynomial over `K` factors into
-linear factors `X - c` with `c` algebraic over `K`. If `‖t' - t‖ < r_K(t)`, then
-`‖t' - c‖ = ‖t - c‖` for all such `c`, and the ultrametric inequality gives, for every
-`p ∈ K[X]`,
-`‖p(t') - p(t)‖ ≤ ‖t' - t‖ / r_K(t) * ‖p(t)‖` and `‖p(t')‖ = ‖p(t)‖`.
+In an algebraically closed ultrametric normed field $`M`, a polynomial over $`K` factors into
+linear factors $`X - c` with $`c` algebraic over $`K`. If $`\|t' - t\| < r_K(t)`, then
+$`\|t' - c\| = \|t - c\|` for all such $`c`, and the ultrametric inequality gives, for every
+$`p \in K[X]`,
+$`\|p(t') - p(t)\| \le \|t' - t\| / r_K(t) \cdot \|p(t)\|` and $`\|p(t')\| = \|p(t)\|`.
 These estimates are the input to Temkin's primitive perturbation, which identifies the completions
-of `K(t)` and `K(t')`.
+of $`K(t)` and $`K(t')`.
 
 ## Main declarations
 
-* `TauCeti.algebraicRadius K t`: the distance from `t` to the elements algebraic over `K`.
-* `TauCeti.algebraicRadius_eq_zero_iff`: the radius vanishes if and only if `t` is in the closure
-  of the elements algebraic over `K`.
-* `TauCeti.algebraicRadius_pos_iff_isTopAlgIndependent_singleton`: the radius is positive if and
-  only if `{t}` is topologically algebraically independent over `K`.
-* `TauCeti.algebraicRadius_eq_of_dist_lt`: in an ultrametric space, moving `t` by less than its
-  radius does not change the radius.
-* `TauCeti.norm_aeval_sub_aeval_le`: the perturbation estimate
-  `‖p(t') - p(t)‖ ≤ ‖t' - t‖ / r_K(t) * ‖p(t)‖`.
-* `TauCeti.norm_aeval_eq_of_norm_sub_lt`: `‖p(t')‖ = ‖p(t)‖` when `‖t' - t‖ < r_K(t)`.
+* {forward}`TauCeti.algebraicRadius` of $`K` and $`t`: the distance from $`t` to the elements
+  algebraic over $`K`.
+* {forward}`TauCeti.algebraicRadius_eq_zero_iff`: the radius vanishes if and only if $`t` is in the
+  closure of the elements algebraic over $`K`.
+* {forward}`TauCeti.algebraicRadius_pos_iff_isTopAlgIndependent_singleton`: the radius is positive
+  if and only if $`\{t\}` is topologically algebraically independent over $`K`.
+* {forward}`TauCeti.algebraicRadius_eq_of_dist_lt`: in an ultrametric space, moving $`t` by less
+  than its radius does not change the radius.
+* {forward}`TauCeti.norm_aeval_sub_aeval_le`: the perturbation estimate
+  $`\|p(t') - p(t)\| \le \|t' - t\| / r_K(t) \cdot \|p(t)\|`.
+* {forward}`TauCeti.norm_aeval_eq_of_norm_sub_lt`: $`\|p(t')\| = \|p(t)\|` when
+  $`\|t' - t\| < r_K(t)`.
 
 ## References
 
-* M. Temkin, *Topological transcendence degree*, J. Algebra 568 (2021), §§3.1.1–3.1.3.
-* M. Temkin, *Stable modification of relative curves*, J. Algebraic Geom. 19 (2010), Lemma 6.3.2.
+* M. Temkin, _Topological transcendence degree_, J. Algebra 568 (2021), §§3.1.1–3.1.3.
+* M. Temkin, _Stable modification of relative curves_, J. Algebraic Geom. 19 (2010), Lemma 6.3.2.
 -/
 
 public section
@@ -60,9 +65,9 @@ section Metric
 
 variable (K : Type*) {M : Type*} [CommRing K] [Ring M] [Algebra K M] [PseudoMetricSpace M]
 
-/-- The radius `r_K(t)` of `t` over `K`: the distance from `t` to the set of elements of `M`
-algebraic over `K`. It vanishes exactly on the closure of the algebraic elements
-(`TauCeti.algebraicRadius_eq_zero_iff`). -/
+/-- The radius $`r_K(t)` of {lean}`t` over {lean}`K`: the distance from {lean}`t` to the set of
+elements of {lean}`M` algebraic over {lean}`K`. It vanishes exactly on the closure of the algebraic
+elements ({forward}`TauCeti.algebraicRadius_eq_zero_iff`). -/
 noncomputable def algebraicRadius (t : M) : ℝ :=
   infDist t {c : M | IsAlgebraic K c}
 
@@ -89,8 +94,8 @@ theorem le_algebraicRadius_iff {r : ℝ} :
     r ≤ algebraicRadius K t ↔ ∀ c : M, IsAlgebraic K c → r ≤ dist t c :=
   le_infDist ⟨0, isAlgebraic_zero⟩
 
-/-- The radius of `t` over `K` vanishes if and only if `t` is in the closure of the elements
-algebraic over `K`. -/
+/-- The radius of {lean}`t` over {lean}`K` vanishes if and only if {lean}`t` is in the closure of
+the elements algebraic over {lean}`K`. -/
 theorem algebraicRadius_eq_zero_iff :
     algebraicRadius K t = 0 ↔ t ∈ closure {c : M | IsAlgebraic K c} :=
   (mem_closure_iff_infDist_zero ⟨0, isAlgebraic_zero⟩).symm
@@ -101,8 +106,8 @@ theorem algebraicRadius_pos_iff :
 
 variable [IsUltrametricDist M]
 
-/-- In an ultrametric space, moving `t` by less than its radius over `K` does not change the
-radius: every algebraic `c` is then at the same distance from `t'` as from `t`. -/
+/-- In an ultrametric space, moving {lean}`t` by less than its radius over {lean}`K` does not change
+the radius: every algebraic $`c` is then at the same distance from {lean}`t'` as from {lean}`t`. -/
 theorem algebraicRadius_eq_of_dist_lt (h : dist t' t < algebraicRadius K t) :
     algebraicRadius K t' = algebraicRadius K t := by
   have hdist {c : M} (hc : IsAlgebraic K c) : dist t' c = dist t c := by
@@ -115,8 +120,8 @@ theorem algebraicRadius_eq_of_dist_lt (h : dist t' t < algebraicRadius K t) :
 
 end Metric
 
-/-- The radius of `t` over `K` is positive if and only if `{t}` is topologically algebraically
-independent over `K`. -/
+/-- The radius of {lean}`t` over {lean}`K` is positive if and only if {lean}`({t} : Set M)` is
+topologically algebraically independent over {lean}`K`. -/
 theorem algebraicRadius_pos_iff_isTopAlgIndependent_singleton {K M : Type*} [Field K] [Field M]
     [Algebra K M] [PseudoMetricSpace M] {t : M} :
     0 < algebraicRadius K t ↔ IsTopAlgIndependent K {t} := by
@@ -127,8 +132,8 @@ section Normed
 variable {K M : Type*} [CommRing K] [NormedField M] [IsUltrametricDist M] [IsAlgClosed M]
   [Algebra K M] {t t' : M}
 
-/-- The perturbation estimate: if `‖t' - t‖ < r_K(t)`, then for every polynomial `p` over `K`,
-`‖p(t') - p(t)‖ ≤ ‖t' - t‖ / r_K(t) * ‖p(t)‖`. -/
+/-- The perturbation estimate: if $`\|t' - t\| < r_K(t)`, then for every polynomial {lean}`p` over
+{lean}`K`, $`\|p(t') - p(t)\| \le \|t' - t\| / r_K(t) \cdot \|p(t)\|`. -/
 theorem norm_aeval_sub_aeval_le (h : ‖t' - t‖ < algebraicRadius K t) (p : K[X]) :
     ‖aeval t' p - aeval t p‖ ≤ ‖t' - t‖ / algebraicRadius K t * ‖aeval t p‖ := by
   set r := algebraicRadius K t
@@ -167,8 +172,8 @@ theorem norm_aeval_sub_aeval_le (h : ‖t' - t‖ < algebraicRadius K t) (p : K[
       ≤ ‖q.leadingCoeff‖ * (‖t' - t‖ / r * ‖(q.roots.map (t - ·)).prod‖) := by gcongr
     _ = ‖t' - t‖ / r * (‖q.leadingCoeff‖ * ‖(q.roots.map (t - ·)).prod‖) := mul_left_comm ..
 
-/-- If `‖t' - t‖ < r_K(t)`, then `t ↦ t'` preserves the norm of every polynomial expression over
-`K`: `‖p(t')‖ = ‖p(t)‖`. -/
+/-- If $`\|t' - t\| < r_K(t)`, then $`t \mapsto t'` preserves the norm of every polynomial
+expression over {lean}`K`: $`\|p(t')\| = \|p(t)\|`. -/
 theorem norm_aeval_eq_of_norm_sub_lt (h : ‖t' - t‖ < algebraicRadius K t) (p : K[X]) :
     ‖aeval t' p‖ = ‖aeval t p‖ := by
   have hr : 0 < algebraicRadius K t := (norm_nonneg _).trans_lt h

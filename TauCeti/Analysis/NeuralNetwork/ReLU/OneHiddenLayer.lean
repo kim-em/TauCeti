@@ -9,24 +9,30 @@ public import TauCeti.Analysis.NeuralNetwork.ReLU.Constructions
 public import TauCeti.Analysis.Real.AffineOffFinset
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One hidden layer suffices in one variable
 
-A continuous function `g : ℝ → ℝ` that is affine off a nonempty finite set `s` is computed by a
-ReLU network of depth `2` with `s.card + 1` hidden units. With `p` the largest point of `s`, the
-units are `σ(x - p)` and `σ(a - x)` for `a ∈ s`, and the output bias is a constant. Conversely,
-`TauCeti.exists_affineOffFinset_card_lt_prod` shows that a network of depth `2` with `k` hidden
-units is affine off a set of at most `k` points. So a continuous function with `q ≥ 2` affine
-pieces needs at least `q - 1` hidden units in one hidden layer, and `q` suffice.
+A continuous function $`g : \mathbb{R} \to \mathbb{R}` that is affine off a nonempty finite set $`s`
+is computed by a ReLU network of depth $`2` with $`\operatorname{card}(s) + 1` hidden units. With
+$`p` the largest point of $`s`, the units are $`\sigma(x - p)` and $`\sigma(a - x)` for $`a \in s`,
+and the output bias is a constant. Conversely,
+{name (scope := "TauCeti.Analysis.NeuralNetwork.ReLU.AffinePieces")}`TauCeti.exists_affineOffFinset_card_lt_prod`
+shows that a network of depth $`2` with $`k` hidden units is affine off a set of at most $`k`
+points. So a continuous function with $`q \ge 2` affine pieces needs at least $`q - 1` hidden units
+in one hidden layer, and $`q` suffice.
 
-The set `s` must be nonempty: `x ↦ x` is affine off `∅`, but a single unit computes
-`x ↦ v * σ(w * x + b) + c`, which is constant on a half-line or everywhere.
+The set $`s` must be nonempty: $`x \mapsto x` is affine off $`\emptyset`, but a single unit computes
+$`x \mapsto v \cdot \sigma(w \cdot x + b) + c`, which is constant on a half-line or everywhere.
 
 ## Main statements
 
-* `TauCeti.reluNetComputes_of_affineOffFinset`: a continuous function on `ℝ` affine off a nonempty
-  finite set `s` is computed by a network of widths `1, s.card + 1, 1`.
+* {forward}`TauCeti.reluNetComputes_of_affineOffFinset`: a continuous function on $`\mathbb{R}`
+  affine off a nonempty finite set $`s` is computed by a network of widths
+  $`1, \operatorname{card}(s) + 1, 1`.
 
 ## References
 
@@ -40,9 +46,9 @@ namespace TauCeti
 
 open Matrix
 
-/-- One hidden layer suffices in one variable (Arora, Basu, Mianjy and Mukherjee, Theorem 2.2):
-a continuous function `g : ℝ → ℝ` affine off a nonempty finite set `s` is computed by a ReLU
-network of depth `2` with `s.card + 1` hidden units. -/
+/-- One hidden layer suffices in one variable (Arora, Basu, Mianjy and Mukherjee, Theorem 2.2): a
+continuous function $`g : \mathbb{R} \to \mathbb{R}` affine off a nonempty finite set {lean}`s` is
+computed by a ReLU network of depth $`2` with {lean}`s.card + 1` hidden units. -/
 theorem reluNetComputes_of_affineOffFinset {g : ℝ → ℝ} {s : Finset ℝ} (hc : Continuous g)
     (hg : AffineOffFinset g s) (hs : s.Nonempty) :
     ReLUNetComputes ![1, s.card + 1, 1] fun x : Fin 1 → ℝ => g (x 0) := by

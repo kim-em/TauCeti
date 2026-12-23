@@ -7,31 +7,38 @@ module
 
 public import Mathlib.Analysis.Normed.Group.AddCircle
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz maps and multiples of small points of the circle
 
-On `AddCircle p` the norm is the distance to the nearest multiple of the period, so it is at most
-`|p| / 2`. Multiplying a point `x` by `n` multiplies its norm by `n` as long as `n * ‖x‖` stays
-at most `|p| / 2`. Consequently, if `x ≠ 0` and `2 ^ n • x = 0`, the repeated doublings of `x`
-cannot all stay small: some `2 ^ k • x` with `k < n` has norm at least `|p| / 4`. This is the
-expansion estimate behind the topological entropy of the doubling map. Conversely, every point `x`
-is `n` times a point of norm `‖x‖ / n`, so a step of length at most `n t` on the circle is `n`
-times a step of length at most `t`. The norm lifts to a `1`-Lipschitz function on `ℝ`.
+On {forward_lean}`AddCircle (p : ℝ)` the norm is the distance to the nearest multiple of the period,
+so it is at most $`|p| / 2`. Multiplying a point $`x` by $`n` multiplies its norm by $`n` as long as
+$`n \cdot \|x\|` stays at most $`|p| / 2`. Consequently, if $`x \ne 0` and $`2^n \cdot x = 0`, the
+repeated doublings of $`x` cannot all stay small: some $`2^k \cdot x` with $`k < n` has norm at
+least $`|p| / 4`. This is the expansion estimate behind the topological entropy of the doubling map.
+Conversely, every point $`x` is $`n` times a point of norm $`\|x\| / n`, so a step of length at most
+$`n t` on the circle is $`n` times a step of length at most $`t`. The norm lifts to a $`1`-Lipschitz
+function on $`\mathbb{R}`.
 
 ## Main results
 
-* `AddCircle.exists_coe_eq_and_abs_eq_norm`: every point has a real representative whose
-  absolute value equals the circle norm, by Mathlib's `AddCircle.norm_eq`.
-* `AddCircle.lipschitzWith_of_lift`: a Lipschitz lift gives a map between additive circles
+* {forward}`AddCircle.exists_coe_eq_and_abs_eq_norm`: every point has a real representative whose
+  absolute value equals the circle norm, by Mathlib's {name}`AddCircle.norm_eq`.
+* {forward}`AddCircle.lipschitzWith_of_lift`: a Lipschitz lift gives a map between additive circles
   with the same Lipschitz constant.
-* `AddCircle.lipschitzWith_norm_coe`: `x ↦ ‖(x : AddCircle p)‖` is `1`-Lipschitz on `ℝ`.
-* `AddCircle.exists_nsmul_eq_and_norm_eq_div`: every point `x` is `n • y` with `‖y‖ = ‖x‖ / n`.
-* `AddCircle.exists_abs_lt_and_eq_add_of_dist_lt`: a point within distance `ε` of `y` is `y + e`
-  for a real `e` with `|e| < ε`.
-* `AddCircle.norm_nsmul_of_mul_norm_le`: `‖n • x‖ = n * ‖x‖` when `n * ‖x‖ ≤ |p| / 2`.
-* `AddCircle.exists_le_norm_two_pow_nsmul`: a nonzero point killed by `2 ^ n` has a multiple
-  `2 ^ k • x`, `k < n`, of norm at least `|p| / 4`.
+* {forward}`AddCircle.lipschitzWith_norm_coe`:
+  {forward_lean}`fun x : ℝ => ‖(x : AddCircle (p : ℝ))‖` is $`1`-Lipschitz on $`\mathbb{R}`.
+* {forward}`AddCircle.exists_nsmul_eq_and_norm_eq_div`: every point $`x` is $`n \cdot y` with
+  $`\|y\| = \|x\| / n`.
+* {forward}`AddCircle.exists_abs_lt_and_eq_add_of_dist_lt`: a point within distance $`\varepsilon`
+  of $`y` is $`y + e` for a real $`e` with $`|e| < \varepsilon`.
+* {forward}`AddCircle.norm_nsmul_of_mul_norm_le`: $`\|n \cdot x\| = n \cdot \|x\|` when
+  $`n \cdot \|x\| \le |p| / 2`.
+* {forward}`AddCircle.exists_le_norm_two_pow_nsmul`: a nonzero point killed by $`2^n` has a multiple
+  $`2^k \cdot x`, $`k < n`, of norm at least $`|p| / 4`.
 -/
 
 public section
@@ -48,8 +55,8 @@ theorem exists_coe_eq_and_abs_eq_norm (x : AddCircle p) :
   rw [coe_sub, sub_eq_self, coe_eq_zero_iff]
   exact ⟨round (p⁻¹ * y), zsmul_eq_mul _ _⟩
 
-/-- A map between additive circles with a `C`-Lipschitz lift is `C`-Lipschitz for the quotient
-metrics. The source and target periods may differ or vanish. -/
+/-- A map between additive circles with a {lean}`C`-Lipschitz lift is {lean}`C`-Lipschitz for the
+quotient metrics. The source and target periods may differ or vanish. -/
 theorem lipschitzWith_of_lift {q : ℝ} {φ : AddCircle p → AddCircle q} {F : ℝ → ℝ} {C : NNReal}
     (hL : LipschitzWith C F) (hφ : ∀ x : ℝ, φ x = F x) : LipschitzWith C φ := by
   refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
@@ -61,7 +68,7 @@ theorem lipschitzWith_of_lift {q : ℝ} {φ : AddCircle p → AddCircle q} {F : 
   refine QuotientAddGroup.norm_mk_le_norm.trans ?_
   simpa only [dist_eq_norm, add_sub_cancel_right, Real.norm_eq_abs] using hL.dist_le_mul (t + y) y
 
-/-- The norm of `AddCircle p` lifts to a `1`-Lipschitz function on `ℝ`. -/
+/-- The norm of {lean}`AddCircle p` lifts to a $`1`-Lipschitz function on $`\mathbb{R}`. -/
 theorem lipschitzWith_norm_coe : LipschitzWith 1 fun x : ℝ ↦ ‖(x : AddCircle p)‖ := by
   refine LipschitzWith.of_dist_le_mul fun a b ↦ ?_
   rw [NNReal.coe_one, one_mul, Real.dist_eq, Real.dist_eq]
@@ -69,14 +76,15 @@ theorem lipschitzWith_norm_coe : LipschitzWith 1 fun x : ℝ ↦ ‖(x : AddCirc
   rw [← coe_sub, ← Real.norm_eq_abs]
   exact QuotientAddGroup.norm_mk_le_norm
 
-/-- A point of the circle within distance `ε` of `y` is `y + e` for a real `e` with `|e| < ε`. -/
+/-- A point of the circle within distance {lean}`ε` of {lean}`y` is $`y + e` for a real $`e` with
+$`|e| < \varepsilon`. -/
 theorem exists_abs_lt_and_eq_add_of_dist_lt {x y : AddCircle p} {ε : ℝ} (h : dist x y < ε) :
     ∃ e : ℝ, |e| < ε ∧ x = y + e := by
   obtain ⟨e, he, hn⟩ := (x - y).exists_coe_eq_and_abs_eq_norm
   exact ⟨e, by rwa [hn, ← dist_eq_norm], by rw [he, add_sub_cancel]⟩
 
-/-- Every point `x` of the circle is `n` times a point of norm `‖x‖ / n`, for `n ≠ 0`: divide a
-representative of minimal absolute value by `n`. -/
+/-- Every point {lean}`x` of the circle is {lean}`n` times a point of norm $`\|x\| / n`, for
+$`n \ne 0`: divide a representative of minimal absolute value by {lean}`n`. -/
 theorem exists_nsmul_eq_and_norm_eq_div (x : AddCircle p) {n : ℕ} (hn : n ≠ 0) :
     ∃ y : AddCircle p, n • y = x ∧ ‖y‖ = ‖x‖ / n := by
   obtain ⟨t, rfl, ht⟩ := x.exists_coe_eq_and_abs_eq_norm
@@ -86,8 +94,8 @@ theorem exists_nsmul_eq_and_norm_eq_div (x : AddCircle p) {n : ℕ} (hn : n ≠ 
   refine QuotientAddGroup.norm_mk_le_norm.trans_eq ?_
   rw [Real.norm_eq_abs, abs_div, Nat.abs_cast, ht]
 
-/-- Multiplying a point `x` of the circle by `n` multiplies its norm by `n`, as long as
-`n * ‖x‖` is at most half the period. -/
+/-- Multiplying a point {lean}`x` of the circle by {lean}`n` multiplies its norm by {lean}`n`, as
+long as $`n \cdot \|x\|` is at most half the period. -/
 theorem norm_nsmul_of_mul_norm_le {x : AddCircle p} {n : ℕ} (h : n * ‖x‖ ≤ |p| / 2) :
     ‖n • x‖ = n * ‖x‖ := by
   obtain ⟨s, hs, hnorm⟩ := x.exists_coe_eq_and_abs_eq_norm
@@ -98,7 +106,7 @@ theorem norm_nsmul_of_mul_norm_le {x : AddCircle p} {n : ℕ} (h : n * ‖x‖ �
   · exact norm_eq_of_zero
   · exact (norm_coe_eq_abs_iff p hp).mpr h
 
-/-- If `x ≠ 0` and `2 ^ n • x = 0`, then some `2 ^ k • x` with `k < n` has norm at least a
+/-- If $`x \ne 0` and $`2^n \cdot x = 0`, then some $`2^k \cdot x` with $`k < n` has norm at least a
 quarter of the period. -/
 theorem exists_le_norm_two_pow_nsmul {x : AddCircle p} (hx : x ≠ 0) {n : ℕ}
     (hn : 2 ^ n • x = 0) : ∃ k < n, |p| / 4 ≤ ‖2 ^ k • x‖ := by

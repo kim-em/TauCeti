@@ -9,34 +9,38 @@ public import TauCeti.Analysis.NeuralNetwork.ReLU.Basic
 public import TauCeti.Analysis.Real.AffineOffFinset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the affine pieces of univariate ReLU networks
 
-A ReLU network on `ℝ` with hidden widths `d 1, …, d (L - 1)` computes a function that is affine
-off a set of fewer than `(d 1 + 1) ⋯ (d (L - 1) + 1)` points, so it has at most that many affine
-pieces. Layer by layer, every unit of hidden layer `i` is affine off one common set `Bᵢ`. The
-pre-activations of layer `i + 1` are linear combinations of these units, hence affine off `Bᵢ`,
-and each of the `d (i + 1)` rectifiers adds at most one zero in each of the `Bᵢ.card + 1` open
-intervals cut out by `Bᵢ`, so `B_(i+1).card + 1 ≤ (Bᵢ.card + 1) * (d (i + 1) + 1)`. The affine
-output layer adds no breakpoint.
+A ReLU network on $`\mathbb{R}` with hidden widths $`d 1, \ldots, d (L - 1)` computes a function
+that is affine off a set of fewer than $`(d 1 + 1) \cdots (d (L - 1) + 1)` points, so it has at most
+that many affine pieces. Layer by layer, every unit of hidden layer $`i` is affine off one common
+set $`B_i`. The pre-activations of layer $`i + 1` are linear combinations of these units, hence
+affine off $`B_i`, and each of the $`d(i + 1)` rectifiers adds at most one zero in each of the
+$`|B_i| + 1` open intervals cut out by $`B_i`, so
+$`|B_{i+1}| + 1 \le (|B_i| + 1)(d(i + 1) + 1)`. The affine output layer adds no breakpoint.
 
-The induction is stated for an input curve `u : ℝ → ℝ^(d 0)` whose coordinates are affine off a
-common finite set, which covers the restriction of a network on `ℝⁿ` to a line as well as the
-univariate case.
+The induction is stated for an input curve $`u : \mathbb{R} \to \mathbb{R}^{d 0}` whose coordinates
+are affine off a common finite set, which covers the restriction of a network on $`\mathbb{R}^n` to
+a line as well as the univariate case.
 
 ## Main statements
 
-* `TauCeti.exists_affineOffFinset_evalPrefix_reluSpec`: along such a curve, every prefix of a
-  ReLU network is affine off one set whose size is controlled by the hidden widths below it.
-* `TauCeti.exists_affineOffFinset_card_lt_prod`: a function `ℝ → ℝ` computed by a ReLU network
-  of widths `d` is affine off a set of fewer than `∏ i ∈ hiddenLayers L, (d i + 1)` points.
+* {forward}`TauCeti.exists_affineOffFinset_evalPrefix_reluSpec`: along such a curve, every prefix of
+  a ReLU network is affine off one set whose size is controlled by the hidden widths below it.
+* {forward}`TauCeti.exists_affineOffFinset_card_lt_prod`: a function $`\mathbb{R} \to \mathbb{R}`
+  computed by a ReLU network of widths $`d` is affine off a set of fewer than
+  $`\prod_{i \in \operatorname{hiddenLayers}(L)} (d(i) + 1)` points.
 
 ## References
 
 * Raman Arora, Amitabh Basu, Poorya Mianjy and Anirbit Mukherjee, *Understanding Deep Neural
   Networks with Rectified Linear Units*, ICLR 2018, Lemma D.5.
-* Matus Telgarsky, *Deep learning theory lecture notes*, 2021, Lemma 5.1.
+* Matus Telgarsky, _Deep learning theory lecture notes_, 2021, Lemma 5.1.
 -/
 
 public section
@@ -47,8 +51,8 @@ open Matrix Neuromanifold
 
 variable {L : ℕ}
 
-/-- The hidden layers up to layer `i + 1` are those up to layer `i`, together with layer
-`i + 1` when it is hidden; the product of `f` over them gains the factor `f (i + 1)` exactly
+/-- The hidden layers up to layer $`i + 1` are those up to layer {lean}`i`, together with layer
+$`i + 1` when it is hidden; the product of {lean}`f` over them gains the factor $`f(i + 1)` exactly
 then. -/
 private theorem prod_hiddenLayers_filter_le_succ (f : Fin (L + 1) → ℕ) (i : Fin L) :
     ∏ j ∈ (hiddenLayers L).filter (· ≤ i.succ), f j =
@@ -71,9 +75,9 @@ private theorem prod_hiddenLayers_filter_le_succ (f : Fin (L + 1) → ℕ) (i : 
 
 variable {d : Fin (L + 1) → ℕ}
 
-/-- Along a curve `u` whose input coordinates are affine off `s`, every unit of prefix `i` of a
-ReLU network is affine off one set `B ⊇ s`, where `B.card + 1` is at most `s.card + 1` times the
-product of `d j + 1` over the hidden layers `j ≤ i`. -/
+/-- Along a curve {lean}`u` whose input coordinates are affine off {lean}`s`, every unit of prefix
+{lean}`i` of a ReLU network is affine off one set $`B \supseteq s`, where $`|B| + 1` is at most
+{lean}`s.card + 1` times the product of $`d(j) + 1` over the hidden layers $`j \le i`. -/
 theorem exists_affineOffFinset_evalPrefix_reluSpec (θ : (reluSpec d).Parameters)
     {u : ℝ → Fin (d 0) → ℝ} {s : Finset ℝ} (hu : ∀ j, AffineOffFinset (fun t => u t j) s)
     (i : Fin (L + 1)) :
@@ -125,9 +129,9 @@ theorem exists_affineOffFinset_evalPrefix_reluSpec (θ : (reluSpec d).Parameters
         (by omega : i.val + 1 = L), id]
       exact hpre k
 
-/-- A function `g : ℝ → ℝ` computed by a ReLU network of widths `d` is affine off a set of fewer
-than `∏ i ∈ hiddenLayers L, (d i + 1)` points. So `g` has at most `(d 1 + 1) ⋯ (d (L - 1) + 1)`
-affine pieces. -/
+/-- A function $`g : \mathbb{R} \to \mathbb{R}` computed by a ReLU network of widths {lean}`d` is
+affine off a set of fewer than {lean}`∏ i ∈ hiddenLayers L, (d i + 1)` points. So {lean}`g` has at
+most $`(d 1 + 1) \cdots (d (L - 1) + 1)` affine pieces. -/
 theorem exists_affineOffFinset_card_lt_prod {g : ℝ → ℝ}
     (hg : ReLUNetComputes d fun x : Fin 1 → ℝ => g (x 0)) :
     ∃ s : Finset ℝ, AffineOffFinset g s ∧ s.card < ∏ i ∈ hiddenLayers L, (d i + 1) := by

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.MvPolynomial.Lazard.RootFactorization
 import TauCeti.Topology.LocallyConstant.Preconnected
 import Mathlib.Analysis.Analytic.Constructions
 
+set_option doc.verso true
+
 /-!
 # Constancy of removed Lazard exponents from Laurent factorizations
 
@@ -39,8 +41,8 @@ variable {𝕜 ι E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {n : ℕ}
 
 /-- Local Laurent forms with fixed scalar and branch exponents force the removed Lazard
-base exponent to be constant near the parameter within `U`. The evaluator must separate the
-removed exponents within `U` near that parameter. Ordinary fibers may be nullified. -/
+base exponent to be constant near the parameter within {lean}`U`. The evaluator must separate the
+removed exponents within {lean}`U` near that parameter. Ordinary fibers may be nullified. -/
 theorem eventually_lazardExponent_eq_of_laurent
     (p : MvPolynomial (Fin n) (Polynomial 𝕜))
     (φ : E → Fin n → 𝕜) (c : Fin n → ℕ) {U : Set E} {x : E} (hx : x ∈ U)
@@ -95,7 +97,7 @@ theorem eventually_lazardExponent_eq_of_laurent
 
 /-- On a preconnected parameter set, local complete Laurent forms with locally fixed scalar
 and branch exponents give one removed Lazard base-exponent vector, provided a common evaluator
-separates all removed exponents on `U`. The local units and integer exponents may differ from
+separates all removed exponents on {lean}`U`. The local units and integer exponents may differ from
 one neighborhood to another. -/
 theorem lazardExponent_eq_of_locally_laurent
     (p : MvPolynomial (Fin n) (Polynomial 𝕜))

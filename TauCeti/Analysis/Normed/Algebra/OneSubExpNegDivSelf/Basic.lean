@@ -10,32 +10,37 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.Normed.Algebra.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quotient `(1 - exp (-a)) / a`
+# The quotient $`(1 - \exp (-a)) / a`
 
-This basic file packages the power series representing `(1 - exp (-a)) / a` without requiring `a`
+This basic file packages the power series representing $`(1 - \exp (-a)) / a` without requiring $`a`
 to be invertible. In a complete normed algebra over a normed characteristic-zero field the series is
 summable at every point. It is the analytic factor in the differential of a Lie-group exponential
 map.
 
 ## Main results
 
-* `oneSubExpNegDivSelf`: the series `∑ n, (n + 1)!⁻¹ • (-a)ⁿ`.
-* `summable_oneSubExpNegDivSelf`: the series is summable in a complete normed algebra.
-* `commute_oneSubExpNegDivSelf`: the series commutes with its argument.
-* `mul_oneSubExpNegDivSelf`: multiplying the series by `a` gives `1 - exp (-a)`.
-* `oneSubExpNegDivSelf_mul`: the corresponding right-multiplication identity.
-* `map_oneSubExpNegDivSelf`: continuous ring homomorphisms preserve the series.
-* `norm_oneSubExpNegDivSelf_sub_one_le`: over `ℝ` or `ℂ`, the series differs from `1` by at most
-  `exp ‖a‖ - 1`.
-* `isUnit_oneSubExpNegDivSelf`: consequently it is a unit when `‖a‖ < log 2`.
-* `Real.tsum_pow_div_factorial_succ`: over `ℝ`, `∑ yⁿ / (n + 1)! = (exp y - 1) / y` for `y ≠ 0`.
+* {forward}`oneSubExpNegDivSelf`: the series $`\sum_{n} ((n + 1)!)^{-1} \cdot (-a)^n`.
+* {forward}`summable_oneSubExpNegDivSelf`: the series is summable in a complete normed algebra.
+* {forward}`commute_oneSubExpNegDivSelf`: the series commutes with its argument.
+* {forward}`mul_oneSubExpNegDivSelf`: multiplying the series by $`a` gives $`1 - \exp (-a)`.
+* {forward}`oneSubExpNegDivSelf_mul`: the corresponding right-multiplication identity.
+* {forward}`map_oneSubExpNegDivSelf`: continuous ring homomorphisms preserve the series.
+* {forward}`norm_oneSubExpNegDivSelf_sub_one_le`: over $`\mathbb{R}` or $`\mathbb{C}`, the series
+  differs from $`1` by at most $`\exp \|a\| - 1`.
+* {forward}`isUnit_oneSubExpNegDivSelf`: consequently it is a unit when $`\|a\| < \log 2`.
+* {forward}`Real.tsum_pow_div_factorial_succ`: over $`\mathbb{R}`,
+  $`\sum_{n} y^n / (n + 1)! = (\exp(y) - 1) / y` for $`y \ne 0`.
 
 ## References
 
-* Mathlib's `exp_mem_spectrum_exp`, whose proof supplies the shifted-exponential series argument
-  adapted here.
+* Mathlib's
+  {name (scope := "Mathlib.Analysis.Normed.Algebra.Spectrum")}`spectrum.exp_mem_spectrum_exp`, whose
+  proof supplies the shifted-exponential series argument adapted here.
 -/
 
 public section
@@ -50,17 +55,17 @@ variable {𝕂 A : Type*} [Field 𝕂] [Ring A] [Algebra 𝕂 A] [TopologicalSpa
   [IsTopologicalRing A]
 
 variable (𝕂) in
-/-- The value of `(1 - exp (-a)) / a` with its removable singularity filled in, defined by a power
+/-- The value of $`(1 - \exp (-a)) / a` with its removable singularity filled in, defined by a power
 series. The series is summable everywhere in the complete normed-algebra setting below. -/
 def oneSubExpNegDivSelf (a : A) : A :=
   FormalMultilinearSeries.ofScalarsSum (E := A) (fun n ↦ ((n + 1).factorial⁻¹ : 𝕂)) (-a)
 
-/-- The defining series for `oneSubExpNegDivSelf`. -/
+/-- The defining series for {name}`oneSubExpNegDivSelf`. -/
 theorem oneSubExpNegDivSelf_eq_tsum (a : A) :
     oneSubExpNegDivSelf 𝕂 a = ∑' n : ℕ, ((n + 1).factorial⁻¹ : 𝕂) • (-a) ^ n :=
   FormalMultilinearSeries.ofScalars_sum_eq _ _
 
-/-- The quotient with its removable singularity filled in takes the value `1` at zero. -/
+/-- The quotient with its removable singularity filled in takes the value $`1` at zero. -/
 @[simp]
 theorem oneSubExpNegDivSelf_zero : oneSubExpNegDivSelf 𝕂 (0 : A) = 1 := by
   simp [oneSubExpNegDivSelf]
@@ -79,7 +84,7 @@ section Normed
 variable {𝕂 A : Type*} [NontriviallyNormedField 𝕂] [CharZero 𝕂] [ContinuousSMul ℚ 𝕂]
   [NormedRing A] [NormedAlgebra 𝕂 A] [CompleteSpace A]
 
-/-- The series defining `oneSubExpNegDivSelf` is summable in a complete normed algebra. -/
+/-- The series defining {name}`oneSubExpNegDivSelf` is summable in a complete normed algebra. -/
 theorem summable_oneSubExpNegDivSelf (a : A) :
     Summable fun n : ℕ ↦ ((n + 1).factorial⁻¹ : 𝕂) • (-a) ^ n := by
   -- Each term is `(n + 1)⁻¹` times an exponential-series term, and `‖(n + 1)⁻¹‖ < 1` eventually.
@@ -126,7 +131,7 @@ variable {𝕂 A B : Type*} [NontriviallyNormedField 𝕂] [CharZero 𝕂]
   [ContinuousSMul ℚ 𝕂] [NormedRing A] [NormedAlgebra 𝕂 A] [CompleteSpace A]
   [Ring B] [Algebra 𝕂 B] [TopologicalSpace B] [IsTopologicalRing B] [T2Space B]
 
-/-- Any continuous ring homomorphism commutes with `oneSubExpNegDivSelf`. -/
+/-- Any continuous ring homomorphism commutes with {name}`oneSubExpNegDivSelf`. -/
 theorem map_oneSubExpNegDivSelf {F : Type*} [FunLike F A B] [RingHomClass F A B]
     (f : F) (hf : Continuous f) (a : A) :
     f (oneSubExpNegDivSelf 𝕂 a) = oneSubExpNegDivSelf 𝕂 (f a) := by
@@ -140,8 +145,8 @@ section Bound
 
 variable {𝕂 A : Type*} [RCLike 𝕂] [NormedRing A] [NormedAlgebra 𝕂 A] [CompleteSpace A]
 
-/-- The filled-in quotient differs from `1` by at most `exp ‖a‖ - 1`: its series is `1` plus terms
-dominated by those of `exp ‖a‖ - 1`. -/
+/-- The filled-in quotient differs from $`1` by at most $`\exp \|a\| - 1`: its series is $`1` plus
+terms dominated by those of $`\exp \|a\| - 1`. -/
 theorem norm_oneSubExpNegDivSelf_sub_one_le (a : A) :
     ‖oneSubExpNegDivSelf 𝕂 a - 1‖ ≤ Real.exp ‖a‖ - 1 := by
   rw [oneSubExpNegDivSelf_eq_tsum, (summable_oneSubExpNegDivSelf a).tsum_eq_zero_add]
@@ -156,8 +161,8 @@ theorem norm_oneSubExpNegDivSelf_sub_one_le (a : A) :
     (norm_nonneg _) (by positivity)
   exact inv_anti₀ (by positivity) (by exact_mod_cast Nat.factorial_le (Nat.le_succ _))
 
-/-- For `‖a‖ < log 2` the filled-in quotient is a unit, since it then lies within distance `1`
-of `1`. -/
+/-- For $`\|a\| < \log 2` the filled-in quotient is a unit, since it then lies within distance $`1`
+of $`1`. -/
 theorem isUnit_oneSubExpNegDivSelf {a : A} (ha : ‖a‖ < Real.log 2) :
     IsUnit (oneSubExpNegDivSelf 𝕂 a) := by
   have h : ‖1 - oneSubExpNegDivSelf 𝕂 a‖ < 1 := by
@@ -172,8 +177,8 @@ end Bound
 
 section Real
 
-/-- Over `ℝ`, the series `∑_{n ≥ 0} yⁿ / (n + 1)!` of `oneSubExpNegDivSelf` at `-y` sums to
-`(exp y - 1) / y` for `y ≠ 0`. -/
+/-- Over $`\mathbb{R}`, the series $`\sum_{n \ge 0} y^n / (n + 1)!` of {name}`oneSubExpNegDivSelf`
+at $`-y` sums to {lean}`(exp y - 1) / y` for $`y \ne 0`. -/
 theorem Real.tsum_pow_div_factorial_succ {y : ℝ} (hy : y ≠ 0) :
     ∑' n : ℕ, y ^ n / ((n + 1).factorial : ℝ) = (Real.exp y - 1) / y := by
   have h := mul_oneSubExpNegDivSelf (𝕂 := ℝ) (-y)

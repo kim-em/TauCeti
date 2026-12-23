@@ -9,32 +9,35 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Dirac.Def
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 import TauCeti.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kantorovich inequality
 
-For data in an interval `[m, M]` with `0 < m`, the product of the mean and the mean of the
-reciprocals is at most `(M + m) ^ 2 / (4 * M * m)`. This file proves the inequality for a
+For data in an interval $`[m, M]` with $`0 < m`, the product of the mean and the mean of the
+reciprocals is at most $`(M + m)^2 / (4 \cdot M \cdot m)`. This file proves the inequality for a
 probability measure and for finite weights, and shows that the bound is attained.
 
 ## Main results
 
-* `TauCeti.integral_mul_integral_inv_le`: the Kantorovich inequality for a probability measure:
-  if `m ≤ f ≤ M` almost everywhere with `0 < m`, then
-  `(∫ f) * (∫ f⁻¹) ≤ (M + m) ^ 2 / (4 * M * m)`.
-* `TauCeti.sum_mul_mul_sum_div_le`: the finite weighted form, for nonnegative weights summing
-  to `1`, in a linearly ordered field.
-* `TauCeti.integral_mul_integral_inv_half_dirac_add_dirac`: the bound is attained by the law
-  giving mass `1 / 2` to each of `m` and `M`.
+* {forward}`TauCeti.integral_mul_integral_inv_le`: the Kantorovich inequality for a probability
+  measure: if $`m \le f \le M` almost everywhere with $`0 < m`, then
+  $`\left(\int f\right) \cdot \left(\int f^{-1}\right) \le \frac{(M + m)^2}{4 M m}`.
+* {forward}`TauCeti.sum_mul_mul_sum_div_le`: the finite weighted form, for nonnegative weights
+  summing to $`1`, in a linearly ordered field.
+* {forward}`TauCeti.integral_mul_integral_inv_half_dirac_add_dirac`: the bound is attained by the
+  law giving mass $`1 / 2` to each of $`m` and $`M`.
 
 The integral and finite forms combine two ordered-field lemmas from
-`TauCeti.Algebra.Order.Field.Basic`: integrating or summing `t + m * M / t ≤ m + M`
-(`TauCeti.add_mul_div_le_add`) gives `A + m * M * B ≤ m + M` for the two means `A` and `B`, and
-`TauCeti.mul_le_sq_div_of_add_mul_le` turns this into the bound on `A * B`.
+{module}`TauCeti.Algebra.Order.Field.Basic`: integrating or summing $`t + m \cdot M / t \le m + M`
+({name}`TauCeti.add_mul_div_le_add`) gives $`A + m \cdot M \cdot B \le m + M` for the two means $`A`
+and $`B`, and {name}`TauCeti.mul_le_sq_div_of_add_mul_le` turns this into the bound on $`A \cdot B`.
 
 ## References
 
-* P. S. Bullen, *Handbook of Means and Their Inequalities*, Ch. III, Thm 5(a), p. 235.
+* P. S. Bullen, _Handbook of Means and Their Inequalities_, Ch. III, Thm 5(a), p. 235.
 
 The proofs were written for Tau Ceti with AI assistance (Claude).
 -/
@@ -46,8 +49,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The Kantorovich inequality for a probability measure: if `m ≤ f ≤ M` almost everywhere with
-`0 < m`, then `(∫ f) * (∫ f⁻¹) ≤ (M + m) ^ 2 / (4 * M * m)`. -/
+/-- The Kantorovich inequality for a probability measure: if $`m \le f \le M` almost everywhere with
+$`0 < m`, then $`\left(\int f\right) \cdot \left(\int f^{-1}\right) \le \frac{(M + m)^2}{4 M m}`. -/
 theorem integral_mul_integral_inv_le {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsProbabilityMeasure μ] {f : α → ℝ} {m M : ℝ} (hm : 0 < m)
     (hfb : ∀ᵐ a ∂μ, f a ∈ Icc m M) :
@@ -77,9 +80,9 @@ theorem integral_mul_integral_inv_le {α : Type*} [MeasurableSpace α] {μ : Mea
   rw [mul_assoc]
   exact mul_le_sq_div_of_add_mul_le (mul_pos hM hm) (by positivity) (by linarith)
 
-/-- The finite weighted Kantorovich inequality: for nonnegative weights `w` summing to `1` on
-`s` and `m ≤ x i ≤ M` on `s` with `0 < m`,
-`(∑ i ∈ s, w i * x i) * (∑ i ∈ s, w i / x i) ≤ (M + m) ^ 2 / (4 * M * m)`. -/
+/-- The finite weighted Kantorovich inequality: for nonnegative weights {lean}`w` summing to $`1` on
+{lean}`s` and $`m \le x i \le M` on {lean}`s` with $`0 < m`,
+{lean}`(∑ i ∈ s, w i * x i) * (∑ i ∈ s, w i / x i) ≤ (M + m) ^ 2 / (4 * M * m)`. -/
 theorem sum_mul_mul_sum_div_le {K ι : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {s : Finset ι} {w x : ι → K} {m M : K} (hw : ∀ i ∈ s, 0 ≤ w i) (hw1 : ∑ i ∈ s, w i = 1)
     (hm : 0 < m) (hx : ∀ i ∈ s, x i ∈ Icc m M) :
@@ -102,8 +105,9 @@ theorem sum_mul_mul_sum_div_le {K ι : Type*} [Field K] [LinearOrder K] [IsStric
   rw [mul_assoc]
   exact mul_le_sq_div_of_add_mul_le (mul_pos hM hm) (by positivity) (by linarith)
 
-/-- The Kantorovich bound is attained: for nonzero `m` and `M`, the law giving mass `1 / 2` to
-each of `m` and `M` has `(∫ x) * (∫ x⁻¹) = (M + m) ^ 2 / (4 * M * m)`. -/
+/-- The Kantorovich bound is attained: for nonzero {lean}`m` and {lean}`M`, the law giving mass
+$`1 / 2` to each of {lean}`m` and {lean}`M` has
+$`\left(\int x\right) \cdot \left(\int x^{-1}\right) = \frac{(M + m)^2}{4 M m}`. -/
 theorem integral_mul_integral_inv_half_dirac_add_dirac {m M : ℝ} (hm : m ≠ 0) (hM : M ≠ 0) :
     (∫ x, x ∂((2⁻¹ : ℝ≥0∞) • (Measure.dirac m + Measure.dirac M))) *
         (∫ x, x⁻¹ ∂((2⁻¹ : ℝ≥0∞) • (Measure.dirac m + Measure.dirac M))) =

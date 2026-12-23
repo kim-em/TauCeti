@@ -9,15 +9,17 @@ public import Mathlib.Data.Matrix.Mul
 public import TauCeti.Analysis.Meromorphic.LaurentSeries.Vector
 public import TauCeti.Analysis.Meromorphic.Rescale
 
+set_option doc.verso true
+
 /-!
 # Normalized meromorphic difference operators
 
-For a constant matrix `C` and a natural exponent `d`, the normalized operator
-`rescaleSubMonomial q d C` acts on meromorphic vector germs at zero by
-`x ↦ x(qz) - z^d C x(z)`; it is the negative-slope operator for `d > 0` and the slope-zero
-operator for `d = 0`. The normalized positive-slope operator `monomialMulRescaleSub q d D`
-acts by `x ↦ z^d D x(qz) - x(z)`. This file defines both operators and proves their Laurent
-coefficient recurrences.
+For a constant matrix $`C` and a natural exponent $`d`, the normalized operator
+$`\operatorname{rescaleSubMonomial}(q, d, C)` acts on meromorphic vector germs at zero by
+$`x \mapsto x(qz) - z^d C x(z)`; it is the negative-slope operator for $`d > 0` and the slope-zero
+operator for $`d = 0`. The normalized positive-slope operator
+$`\operatorname{monomialMulRescaleSub}(q, d, D)` acts by $`x \mapsto z^d D x(qz) - x(z)`. This file
+defines both operators and proves their Laurent coefficient recurrences.
 -/
 
 public noncomputable section
@@ -31,7 +33,7 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 
 local notation "K" => meromorphicGerms 𝕜 0
 
-/-- The normalized equation for a system with matrix `z^d C`, as a map over the
+/-- The normalized equation for a system with matrix $`z^d C`, as a map over the
 constant field. -/
 def rescaleSubMonomial (q : 𝕜ˣ) (d : ℕ) (C : Matrix ι ι 𝕜) :
     (ι → K) →ₗ[𝕜] (ι → K) :=
@@ -59,7 +61,7 @@ theorem coeff_laurentSeries_rescaleSubMonomial (q : 𝕜ˣ) (d : ℕ) (C : Matri
   rw [← RatFunc.single_one_eq_pow, coeff_single_mul, one_mul, map_sum, HahnSeries.coeff_sum]
   exact Finset.sum_congr rfl fun j _ ↦ coeff_laurentSeries_smul (C i j) (x j) (m - d)
 
-/-- The Laurent coefficient vector of `rescaleSubMonomial q d C x` in degree `m`. -/
+/-- The Laurent coefficient vector of {lean}`rescaleSubMonomial q d C x` in degree {lean}`m`. -/
 theorem vectorLaurentCoeff_rescaleSubMonomial (q : 𝕜ˣ) (d : ℕ) (C : Matrix ι ι 𝕜)
     (x : ι → K) (m : ℤ) :
     vectorLaurentCoeff m (rescaleSubMonomial q d C x) =
@@ -68,8 +70,8 @@ theorem vectorLaurentCoeff_rescaleSubMonomial (q : 𝕜ˣ) (d : ℕ) (C : Matrix
   simpa only [vectorLaurentCoeff_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Matrix.mulVec,
     dotProduct] using coeff_laurentSeries_rescaleSubMonomial q d C x i m
 
-/-- The normalized positive-slope operator `x ↦ z^d D x(qz) - x(z)`. When `D` is invertible, it
-is the normalized equation for the system with matrix `z^(-d) D⁻¹`. -/
+/-- The normalized positive-slope operator $`x \mapsto z^d D x(qz) - x(z)`. When {lean}`D` is
+invertible, it is the normalized equation for the system with matrix $`z^{-d} D^{-1}`. -/
 def monomialMulRescaleSub (q : 𝕜ˣ) (d : ℕ) (D : Matrix ι ι 𝕜) :
     (ι → K) →ₗ[𝕜] (ι → K) :=
   (coordinate (0 : 𝕜) ^ d) •
@@ -84,8 +86,8 @@ theorem monomialMulRescaleSub_apply (q : 𝕜ˣ) (d : ℕ) (D : Matrix ι ι �
       coordinate (0 : 𝕜) ^ d * ∑ j, D i j • rescale q (x j) - x i := by
   simp [monomialMulRescaleSub, smul_eq_mul]
 
-/-- The normalized positive-slope operator in matrix form: `x ↦ z^d D x(qz) - x`, where `D` acts
-through its entrywise image in the meromorphic germs. -/
+/-- The normalized positive-slope operator in matrix form: $`x \mapsto z^d D x(qz) - x`, where
+{lean}`D` acts through its entrywise image in the meromorphic germs. -/
 theorem monomialMulRescaleSub_eq_mulVec (q : 𝕜ˣ) (d : ℕ) (D : Matrix ι ι 𝕜) (x : ι → K) :
     monomialMulRescaleSub q d D x =
       coordinate (0 : 𝕜) ^ d • (D.map (algebraMap 𝕜 K)).mulVec (rescale q ∘ x) - x := by
@@ -109,7 +111,7 @@ theorem coeff_laurentSeries_monomialMulRescaleSub (q : 𝕜ˣ) (d : ℕ) (D : Ma
     Units.val_zpow_eq_zpow_val]
   ring
 
-/-- The Laurent coefficient vector of `monomialMulRescaleSub q d D x` in degree `m`. -/
+/-- The Laurent coefficient vector of {lean}`monomialMulRescaleSub q d D x` in degree {lean}`m`. -/
 theorem vectorLaurentCoeff_monomialMulRescaleSub (q : 𝕜ˣ) (d : ℕ) (D : Matrix ι ι 𝕜)
     (x : ι → K) (m : ℤ) :
     vectorLaurentCoeff m (monomialMulRescaleSub q d D x) =

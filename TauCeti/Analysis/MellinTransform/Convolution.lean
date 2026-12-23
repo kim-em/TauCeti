@@ -8,72 +8,94 @@ module
 public import Mathlib.Analysis.MellinInversion
 public import Mathlib.Analysis.Convolution
 public import TauCeti.Analysis.MellinTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin convolution and the Parseval formula (DLMF 2.5.3–2.5.5)
 
-The multiplicative Mellin convolution `mellinConv f g x = ∫₀^∞ f(y) g(x/y) dy/y` has Mellin
-transform `𝓜f(s) 𝓜g(s)` wherever both transforms on the right converge absolutely. For
-`I(x) = ∫₀^∞ f(t) h(xt) dt`, which is the Mellin convolution of `y ↦ f(1/y)/y` with `h`, this
-gives `𝓜I(z) = 𝓜f(1 - z) 𝓜h(z)`. If moreover both transforms converge absolutely on a vertical
-line `Re z = c`, their product is integrable along that line, and `I` is continuous at `x > 0`,
-Mellin inversion gives the Parseval formula
-`I(x) = (2πi)⁻¹ ∫_{c-i∞}^{c+i∞} x^{-z} 𝓜f(1 - z) 𝓜h(z) dz`.
+The multiplicative Mellin convolution
+$`\operatorname{mellinConv}(f, g, x) = \int_0^\infty f(y) g(x/y)\, dy/y` has Mellin transform
+$`\mathcal{M}f(s)\, \mathcal{M}g(s)` wherever both transforms on the right converge absolutely. For
+$`I(x) = \int_0^\infty f(t) h(xt)\, dt`, which is the Mellin convolution of $`y \mapsto f(1/y)/y`
+with $`h`, this gives $`\mathcal{M}I(z) = \mathcal{M}f(1 - z)\, \mathcal{M}h(z)`. If moreover both
+transforms converge absolutely on a vertical line $`\operatorname{Re} z = c`, their product is
+integrable along that line, and $`I` is continuous at $`x > 0`, Mellin inversion gives the Parseval
+formula
+$`I(x) = (2\pi i)^{-1} \int_{c-i\infty}^{c+i\infty} x^{-z} \mathcal{M}f(1 - z)\, \mathcal{M}h(z)\, dz`.
 
-The proofs pass to logarithmic coordinates (`TauCeti.mellinConvergent_iff_integrable_exp_smul`
-and `TauCeti.mellin_eq_integral_exp_smul`). The substitution `t = e^{-u}` turns the multiplicative
-convolution into an ordinary convolution, so absolute convergence and the product formula come
-from `MeasureTheory.Integrable.integrable_convolution` and `MeasureTheory.integral_convolution`,
-and commutativity on `(0, ∞)` comes from `MeasureTheory.convolution_symm`. The raw
-logarithmic-coordinate identity is stated for continuous real-bilinear maps before imposing
-convergence.
+The proofs pass to logarithmic coordinates ({name}`TauCeti.mellinConvergent_iff_integrable_exp_smul`
+and {name}`TauCeti.mellin_eq_integral_exp_smul`). The substitution $`t = e^{-u}` turns the
+multiplicative convolution into an ordinary convolution, so absolute convergence and the product
+formula come from {name}`MeasureTheory.Integrable.integrable_convolution` and
+{name}`MeasureTheory.integral_convolution`, and commutativity on $`(0, \infty)` comes from
+{name}`MeasureTheory.convolution_symm`. The raw logarithmic-coordinate identity is stated for
+continuous real-bilinear maps before imposing convergence.
 
 ## Main definitions
 
-* `TauCeti.mellinConv f g`: the multiplicative Mellin convolution `∫₀^∞ f(y) g(x/y) dy/y`.
+* {forward_lean}`TauCeti.mellinConv f g`: the multiplicative Mellin convolution
+  $`\int_0^\infty f(y) g(x/y)\, dy/y`.
 
 ## Main results
 
-* `ContinuousLinearMap.integral_inv_smul_bilinear_eq_convolution`: the raw multiplicative integral
-  in logarithmic coordinates, without measurability, convergence or completeness hypotheses.
-* `TauCeti.mellinConv_exp_neg_eq_convolution`: in logarithmic coordinates `x = e^{-u}` the Mellin
-  convolution is an ordinary convolution, with no integrability hypothesis.
-* `TauCeti.mellinConv_comm_of_pos`: `mellinConv f g x = mellinConv g f x` for `x > 0`, with no
+* {forward}`ContinuousLinearMap.integral_inv_smul_bilinear_eq_convolution`: the raw multiplicative
+  integral in logarithmic coordinates, without measurability, convergence or completeness
+  hypotheses.
+* {forward}`TauCeti.mellinConv_exp_neg_eq_convolution`: in logarithmic coordinates $`x = e^{-u}` the
+  Mellin convolution is an ordinary convolution, with no integrability hypothesis.
+* {forward}`TauCeti.mellinConv_comm_of_pos`:
+  {forward_lean (ns := TauCeti)}`mellinConv f g x = mellinConv g f x` for $`x > 0`, with no
   integrability hypothesis.
-* `TauCeti.mellinConv_const_mul_left`, `TauCeti.mellinConv_const_mul_right`: scalar homogeneity in
-  each argument; `TauCeti.mellinConv_add_left`, `TauCeti.mellinConv_add_right`: additivity in each
-  argument where both component integrals converge.
-* `TauCeti.mellinConv_congr`, `TauCeti.mellinConv_congr_ae`: at `x > 0` the convolution only
-  depends on the values on `(0, ∞)`, and only on their classes up to null sets there.
-* `TauCeti.support_mellinConv_inter_Ioi_subset_Icc`: if `f` and `g` vanish on `(0, ∞)` off
-  `[a, b]` and `[c, d]` with `0 ≤ c`, then `mellinConv f g` vanishes on `(0, ∞)` off
-  `[a * c, b * d]`.
-* `TauCeti.hasMellin_mellinConv`: if `f` and `g` are Mellin convergent at `s`, the Mellin
-  transform of `mellinConv f g` is `𝓜f(s) 𝓜g(s)`, with absolute convergence.
-* `TauCeti.mellinConv_comp_inv_div_eq_integral_mul_comp_mul`:
-  `mellinConv (fun y ↦ f y⁻¹ / y) h x = ∫₀^∞ f(t) h(xt) dt`.
-* `TauCeti.hasMellin_integral_mul_comp_mul`: if `f` is Mellin convergent at `1 - z` and `h` at
-  `z`, the Mellin transform of `∫₀^∞ f(t) h(xt) dt` is `𝓜f(1 - z) 𝓜h(z)` (DLMF 2.5.3–2.5.4).
-* `TauCeti.hasMellin_integral_conj_mul_comp_mul`: if `g` is Mellin convergent at `s` and `h` at
-  `1 - conj s`, the Mellin transform of `∫₀^∞ conj (h t) g(xt) dt` is `𝓜g(s) conj (𝓜h(1 - conj s))`.
-* `TauCeti.integral_mul_comp_mul_eq_mellinInv`: the Parseval formula (DLMF 2.5.5), under the
-  hypotheses above.
+* {forward}`TauCeti.mellinConv_const_mul_left`, {forward}`TauCeti.mellinConv_const_mul_right`:
+  scalar homogeneity in each argument; {forward}`TauCeti.mellinConv_add_left`,
+  {forward}`TauCeti.mellinConv_add_right`: additivity in each argument where both component
+  integrals converge.
+* {forward}`TauCeti.mellinConv_congr`, {forward}`TauCeti.mellinConv_congr_ae`: at $`x > 0` the
+  convolution only depends on the values on $`(0, \infty)`, and only on their classes up to null
+  sets there.
+* {forward}`TauCeti.support_mellinConv_inter_Ioi_subset_Icc`: if $`f` and $`g` vanish on
+  $`(0, \infty)` off $`[a, b]` and $`[c, d]` with $`0 \le c`, then
+  {forward_lean (ns := TauCeti)}`mellinConv f g` vanishes on $`(0, \infty)` off
+  $`[a \cdot c, b \cdot d]`.
+* {forward}`TauCeti.hasMellin_mellinConv`: if $`f` and $`g` are Mellin convergent at $`s`, the
+  Mellin transform of {forward_lean (ns := TauCeti)}`mellinConv f g` is
+  $`\mathcal{M}f(s)\, \mathcal{M}g(s)`, with absolute convergence.
+* {forward}`TauCeti.mellinConv_comp_inv_div_eq_integral_mul_comp_mul`:
+  $`\operatorname{mellinConv}(y \mapsto f(y^{-1})/y, h, x) = \int_0^\infty f(t) h(xt)\, dt`.
+* {forward}`TauCeti.hasMellin_integral_mul_comp_mul`: if $`f` is Mellin convergent at $`1 - z` and
+  $`h` at $`z`, the Mellin transform of $`\int_0^\infty f(t) h(xt)\, dt` is
+  $`\mathcal{M}f(1 - z)\, \mathcal{M}h(z)` (DLMF 2.5.3–2.5.4).
+* {forward}`TauCeti.hasMellin_integral_conj_mul_comp_mul`: if $`g` is Mellin convergent at $`s` and
+  $`h` at $`1 - \operatorname{conj}(s)`, the Mellin transform of
+  $`\int_0^\infty \operatorname{conj}(h(t))\, g(xt)\, dt` is
+  $`\mathcal{M}g(s)\, \operatorname{conj}(\mathcal{M}h(1 - \operatorname{conj}(s)))`.
+* {forward}`TauCeti.integral_mul_comp_mul_eq_mellinInv`: the Parseval formula (DLMF 2.5.5), under
+  the hypotheses above.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.5(i), <https://dlmf.nist.gov/2.5.i>.
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd*,
-  <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>, file
-  `PrimeNumberTheoremAnd/MellinCalculus.lean` at revision
-  `a4fb6989b07e9c76b511807ae93e33e25b820e9b` (blueprint §4.3, Definition 4.3.1 and Lemma 4.3.2).
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.5(i),
+  {url}`https://dlmf.nist.gov/2.5.i`.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_,
+  {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`, file
+  [PrimeNumberTheoremAnd/MellinCalculus.lean][MellinCalculus] at revision
+  [a4fb6989b07e9c76b511807ae93e33e25b820e9b][PrimeNumberTheoremAnd-a4fb698] (blueprint §4.3,
+  Definition 4.3.1 and Lemma 4.3.2).
 
-The logarithmic-coordinate identity, the product formulas and the Parseval formula are adapted
-from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), files
-`DLMFMathlib/Analysis/MellinConvolution.lean` and
-`DLMF/AsymptoticApproximations/Mellin/Transforms.lean`. The definition `mellinConv` and the
-statements of its commutativity and support bounds follow `MellinConvolution`,
-`MellinConvolutionSymmetric` and `support_MellinConvolution_subsets` in the PNT+ file above; the
-proofs here go through logarithmic coordinates instead.
+The logarithmic-coordinate identity, the product formulas and the Parseval formula are adapted from
+the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), files
+[DLMFMathlib/Analysis/MellinConvolution.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMFMathlib/Analysis/MellinConvolution.lean)
+and
+[DLMF/AsymptoticApproximations/Mellin/Transforms.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/AsymptoticApproximations/Mellin/Transforms.lean).
+The definition {forward (full := TauCeti.mellinConv)}`mellinConv` and the statements of its
+commutativity and support bounds follow the PNT+ definition of the Mellin convolution, its symmetry
+lemma and its support lemma in the PNT+ file above; the proofs here go through logarithmic
+coordinates instead.
+
+[MellinCalculus]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/a4fb6989b07e9c76b511807ae93e33e25b820e9b/PrimeNumberTheoremAnd/MellinCalculus.lean
+[PrimeNumberTheoremAnd-a4fb698]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/a4fb6989b07e9c76b511807ae93e33e25b820e9b
 -/
 
 public section
@@ -105,12 +127,12 @@ namespace TauCeti
 
 /-! ### Multiplicative Mellin convolution -/
 
-/-- The multiplicative Mellin convolution of two complex-valued functions on `(0, ∞)`:
-`(mellinConv f g) x = ∫ y in (0, ∞), f y * g (x / y) / y`. -/
+/-- The multiplicative Mellin convolution of two complex-valued functions on $`(0, \infty)`:
+{forward_lean}`(mellinConv f g) x = ∫ y in Set.Ioi 0, f y * g (x / y) / y`. -/
 noncomputable def mellinConv (f g : ℝ → ℂ) (x : ℝ) : ℂ :=
   ∫ y in Ioi (0 : ℝ), f y * g (x / y) / y
 
-/-- Definitional unfolding of `mellinConv`. -/
+/-- Definitional unfolding of {name}`mellinConv`. -/
 theorem mellinConv_def (f g : ℝ → ℂ) (x : ℝ) :
     mellinConv f g x = ∫ y in Ioi (0 : ℝ), f y * g (x / y) / y := (rfl)
 
@@ -122,19 +144,20 @@ theorem mellinConv_zero_left (g : ℝ → ℂ) (x : ℝ) : mellinConv 0 g x = 0 
 theorem mellinConv_zero_right (f : ℝ → ℂ) (x : ℝ) : mellinConv f 0 x = 0 := by
   simp [mellinConv_def]
 
-/-- Left scalar homogeneity of `mellinConv`. -/
+/-- Left scalar homogeneity of {name}`mellinConv`. -/
 theorem mellinConv_const_mul_left (c : ℂ) (f g : ℝ → ℂ) (x : ℝ) :
     mellinConv (fun y ↦ c * f y) g x = c * mellinConv f g x := by
   simp only [mellinConv_def, mul_assoc, mul_div_assoc, integral_const_mul]
 
-/-- Right scalar homogeneity of `mellinConv`. -/
+/-- Right scalar homogeneity of {name}`mellinConv`. -/
 theorem mellinConv_const_mul_right (c : ℂ) (f g : ℝ → ℂ) (x : ℝ) :
     mellinConv f (fun y ↦ c * g y) x = c * mellinConv f g x := by
   rw [mellinConv_def, mellinConv_def, ← integral_const_mul]
   refine setIntegral_congr_fun measurableSet_Ioi fun y _ ↦ ?_
   ring
 
-/-- For `x > 0`, `mellinConv f g x` depends on `f` and `g` only through their values on `(0, ∞)`. -/
+/-- For $`x > 0`, {forward_lean}`mellinConv f g x` depends on $`f` and $`g` only through their
+values on $`(0, \infty)`. -/
 theorem mellinConv_congr {f₁ f₂ g₁ g₂ : ℝ → ℂ} (hf : EqOn f₁ f₂ (Ioi 0))
     (hg : EqOn g₁ g₂ (Ioi 0)) {x : ℝ} (hx : 0 < x) :
     mellinConv f₁ g₁ x = mellinConv f₂ g₂ x := by
@@ -142,8 +165,8 @@ theorem mellinConv_congr {f₁ f₂ g₁ g₂ : ℝ → ℂ} (hf : EqOn f₁ f�
   refine setIntegral_congr_fun measurableSet_Ioi fun y hy ↦ ?_
   rw [hf hy, hg (div_pos hx hy)]
 
-/-- In logarithmic coordinates `x = e^{-u}` the Mellin convolution is the ordinary convolution of
-`v ↦ f (e^{-v})` and `v ↦ g (e^{-v})`, with no integrability hypothesis. -/
+/-- In logarithmic coordinates $`x = e^{-u}` the Mellin convolution is the ordinary convolution of
+$`v \mapsto f (e^{-v})` and $`v \mapsto g (e^{-v})`, with no integrability hypothesis. -/
 theorem mellinConv_exp_neg_eq_convolution (f g : ℝ → ℂ) (u : ℝ) :
     mellinConv f g (Real.exp (-u)) =
       convolution (fun v : ℝ ↦ f (Real.exp (-v))) (fun v : ℝ ↦ g (Real.exp (-v)))
@@ -161,7 +184,8 @@ theorem mellinConv_comm_of_pos (f g : ℝ → ℂ) {x : ℝ} (hx : 0 < x) :
     mellinConv_exp_neg_eq_convolution,
     convolution_symm (ContinuousLinearMap.mul ℝ ℂ) (by ext a b; simp)]
 
-/-- For `x > 0`, `mellinConv f g x` only depends on `f` and `g` up to null subsets of `(0, ∞)`. -/
+/-- For $`x > 0`, {forward_lean}`mellinConv f g x` only depends on $`f` and $`g` up to null subsets
+of $`(0, \infty)`. -/
 theorem mellinConv_congr_ae {f₁ f₂ g₁ g₂ : ℝ → ℂ} (hf : f₁ =ᵐ[volume.restrict (Ioi 0)] f₂)
     (hg : g₁ =ᵐ[volume.restrict (Ioi 0)] g₂) {x : ℝ} (hx : 0 < x) :
     mellinConv f₁ g₁ x = mellinConv f₂ g₂ x := by
@@ -173,7 +197,7 @@ theorem mellinConv_congr_ae {f₁ f₂ g₁ g₂ : ℝ → ℂ} (hf : f₁ =ᵐ[
   -- Commutativity on `(0, ∞)` moves `g` into the first slot.
   rw [hleft g₁ hf, mellinConv_comm_of_pos _ _ hx, hleft f₂ hg, mellinConv_comm_of_pos _ _ hx]
 
-/-- Left additivity of `mellinConv` where both component integrals converge. -/
+/-- Left additivity of {name}`mellinConv` where both component integrals converge. -/
 theorem mellinConv_add_left {f₁ f₂ g : ℝ → ℂ} {x : ℝ}
     (h₁ : IntegrableOn (fun y : ℝ ↦ f₁ y * g (x / y) / y) (Ioi 0))
     (h₂ : IntegrableOn (fun y : ℝ ↦ f₂ y * g (x / y) / y) (Ioi 0)) :
@@ -183,7 +207,7 @@ theorem mellinConv_add_left {f₁ f₂ g : ℝ → ℂ} {x : ℝ}
   simp only [Pi.add_apply]
   ring
 
-/-- Right additivity of `mellinConv` where both component integrals converge. -/
+/-- Right additivity of {name}`mellinConv` where both component integrals converge. -/
 theorem mellinConv_add_right {f g₁ g₂ : ℝ → ℂ} {x : ℝ}
     (h₁ : IntegrableOn (fun y : ℝ ↦ f y * g₁ (x / y) / y) (Ioi 0))
     (h₂ : IntegrableOn (fun y : ℝ ↦ f y * g₂ (x / y) / y) (Ioi 0)) :
@@ -193,8 +217,9 @@ theorem mellinConv_add_right {f g₁ g₂ : ℝ → ℂ} {x : ℝ}
   simp only [Pi.add_apply]
   ring
 
-/-- If `f` vanishes on `(0, ∞)` off `[a, b]` and `g` vanishes on `(0, ∞)` off `[c, d]` with
-`0 ≤ c`, then `mellinConv f g` vanishes on `(0, ∞)` off `[a * c, b * d]`. -/
+/-- If {lean}`f` vanishes on $`(0, \infty)` off $`[a, b]` and {lean}`g` vanishes on $`(0, \infty)`
+off $`[c, d]` with $`0 \le c`, then {lean}`mellinConv f g` vanishes on $`(0, \infty)` off
+$`[a \cdot c, b \cdot d]`. -/
 theorem support_mellinConv_inter_Ioi_subset_Icc {f g : ℝ → ℂ} {a b c d : ℝ} (hc : 0 ≤ c)
     (hf : Function.support f ∩ Ioi 0 ⊆ Icc a b) (hg : Function.support g ∩ Ioi 0 ⊆ Icc c d) :
     Function.support (mellinConv f g) ∩ Ioi 0 ⊆ Icc (a * c) (b * d) := by
@@ -221,8 +246,8 @@ theorem support_mellinConv_inter_Ioi_subset_Icc {f g : ℝ → ℂ} {a b c d : �
 
 /-! ### Mellin product formulas -/
 
-/-- The weighted form of `TauCeti.mellinConv_exp_neg_eq_convolution`: the weight `e^{-su}` of the
-Mellin transform in logarithmic coordinates distributes over the convolution. -/
+/-- The weighted form of {name}`TauCeti.mellinConv_exp_neg_eq_convolution`: the weight $`e^{-su}` of
+the Mellin transform in logarithmic coordinates distributes over the convolution. -/
 private lemma exp_mul_mellinConv_eq_convolution (f g : ℝ → ℂ) (s : ℂ) (u : ℝ) :
     cexp (-s * u) * mellinConv f g (Real.exp (-u)) =
       convolution (fun v : ℝ => cexp (-s * v) * f (Real.exp (-v)))
@@ -239,8 +264,8 @@ private lemma exp_mul_mellinConv_eq_convolution (f g : ℝ → ℂ) (s : ℂ) (u
   rw [← he]
   ring
 
-/-- The Mellin transform of the multiplicative convolution `mellinConv f g` is the product of the
-Mellin transforms, with absolute convergence. -/
+/-- The Mellin transform of the multiplicative convolution {lean}`mellinConv f g` is the product of
+the Mellin transforms, with absolute convergence. -/
 theorem hasMellin_mellinConv {f g : ℝ → ℂ} {s : ℂ}
     (hf : MellinConvergent f s) (hg : MellinConvergent g s) :
     HasMellin (mellinConv f g) s (mellin f s * mellin g s) := by
@@ -258,8 +283,8 @@ theorem hasMellin_mellinConv {f g : ℝ → ℂ} {s : ℂ}
   · rw [hlog, hfun, integral_convolution (ContinuousLinearMap.mul ℂ ℂ) hfi hgi]
     simp only [ContinuousLinearMap.mul_apply', ← hlog]
 
-/-- The substitution `y = 1/t` turns `mellinConv (fun y ↦ f y⁻¹ / y) h x` into
-`∫₀^∞ f(t) h(xt) dt`. -/
+/-- The substitution $`y = 1/t` turns {lean}`mellinConv (fun y ↦ f y⁻¹ / y) h x` into
+$`\int_0^\infty f(t) h(xt)\, dt`. -/
 theorem mellinConv_comp_inv_div_eq_integral_mul_comp_mul (f h : ℝ → ℂ) (x : ℝ) :
     mellinConv (fun y ↦ f y⁻¹ / y) h x = ∫ t in Ioi 0, f t * h (x * t) := by
   rw [mellinConv_def]
@@ -277,9 +302,9 @@ theorem mellinConv_comp_inv_div_eq_integral_mul_comp_mul (f h : ℝ → ℂ) (x 
   rw [hleft] at he
   simpa only [neg_neg, mellin, sub_self, cpow_zero, one_smul] using he
 
-/-- DLMF 2.5.3–2.5.4: if `𝓜f(1 - z)` and `𝓜h(z)` converge absolutely, then
-`I(x) = ∫₀^∞ f(t) h(xt) dt` has the absolutely convergent Mellin transform
-`𝓜I(z) = 𝓜f(1 - z) 𝓜h(z)`. -/
+/-- DLMF 2.5.3–2.5.4: if $`\mathcal{M}f(1 - z)` and $`\mathcal{M}h(z)` converge absolutely, then
+$`I(x) = \int_0^\infty f(t) h(xt)\, dt` has the absolutely convergent Mellin transform
+$`\mathcal{M}I(z) = \mathcal{M}f(1 - z)\, \mathcal{M}h(z)`. -/
 theorem hasMellin_integral_mul_comp_mul {f h : ℝ → ℂ} {z : ℂ} (hf : MellinConvergent f (1 - z))
     (hh : MellinConvergent h z) :
     HasMellin (fun x => ∫ t in Ioi 0, f t * h (x * t)) z (mellin f (1 - z) * mellin h z) := by
@@ -291,9 +316,11 @@ theorem hasMellin_integral_mul_comp_mul {f h : ℝ → ℂ} {z : ℂ} (hf : Mell
     simpa only [smul_eq_mul, div_eq_inv_mul] using mellin_inv_smul_comp_inv f z
   rwa [hmel] at he
 
-/-- The Mellin transform of the autocorrelation `x ↦ ∫₀^∞ conj (h t) g(xt) dt` of `g` against
-`h`: if `𝓜g(s)` and `𝓜h(1 - conj s)` converge absolutely, it is
-`𝓜g(s) conj (𝓜h(1 - conj s))`, with absolute convergence. -/
+/-- The Mellin transform of the autocorrelation
+$`x \mapsto \int_0^\infty \operatorname{conj}(h(t))\, g(xt)\, dt` of {lean}`g` against {lean}`h`: if
+$`\mathcal{M}g(s)` and $`\mathcal{M}h(1 - \operatorname{conj}(s))` converge absolutely, it is
+$`\mathcal{M}g(s)\, \operatorname{conj}(\mathcal{M}h(1 - \operatorname{conj}(s)))`, with absolute
+convergence. -/
 theorem hasMellin_integral_conj_mul_comp_mul {g h : ℝ → ℂ} {s : ℂ} (hg : MellinConvergent g s)
     (hh : MellinConvergent h (1 - conj s)) :
     HasMellin (fun x ↦ ∫ t in Ioi 0, conj (h t) * g (x * t)) s
@@ -303,9 +330,11 @@ theorem hasMellin_integral_conj_mul_comp_mul {g h : ℝ → ℂ} {s : ℂ} (hg :
   have hm := hasMellin_integral_mul_comp_mul hc hg
   rwa [mellin_conj, map_sub, map_one, mul_comm] at hm
 
-/-- DLMF 2.5.5, the Parseval formula: if `𝓜f(1 - z)` and `𝓜h(z)` converge absolutely on the line
-`Re z = c`, their product is integrable along that line, and `I(x) = ∫₀^∞ f(t) h(xt) dt` is
-continuous at `x > 0`, then `I(x) = (2πi)⁻¹ ∫_{c-i∞}^{c+i∞} x^{-z} 𝓜f(1 - z) 𝓜h(z) dz`. -/
+/-- DLMF 2.5.5, the Parseval formula: if $`\mathcal{M}f(1 - z)` and $`\mathcal{M}h(z)` converge
+absolutely on the line $`\operatorname{Re} z = c`, their product is integrable along that line, and
+$`I(x) = \int_0^\infty f(t) h(xt)\, dt` is continuous at $`x > 0`, then
+$`I(x) = (2\pi i)^{-1} \int_{c-i\infty}^{c+i\infty} x^{-z} \mathcal{M}f(1 - z)\, \mathcal{M}h(z)\, dz`.
+-/
 theorem integral_mul_comp_mul_eq_mellinInv {f h : ℝ → ℂ} {c x : ℝ} (hx : 0 < x)
     (hconv : ∀ z : ℂ, z.re = c → MellinConvergent f (1 - z) ∧ MellinConvergent h z)
     (hint : VerticalIntegrable (fun z => mellin f (1 - z) * mellin h z) c)

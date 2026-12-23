@@ -9,6 +9,8 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Trace
 import TauCeti.Analysis.Matrix.L2OpNorm
 
+set_option doc.verso true
+
 /-!
 # The normalized matrix trace
 

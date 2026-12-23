@@ -14,30 +14,33 @@ public import TauCeti.Analysis.Analytic.DilationEquation.ConstantReduction.Stalk
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.Resonance
 
+set_option doc.verso true
+
 /-!
 # Constant reduction of regular singular q-difference systems
 
-For `0 < |q| < 1`, every regular singular `q`-difference system over `ℂ({z})` is meromorphically
-gauge equivalent to an invertible constant system `C ∈ GLₙ(ℂ)` whose eigenvalues lie in the
-half-open fundamental annulus `|q| < |a| ≤ 1`, including when `C` has repeated eigenvalues or
-nontrivial Jordan blocks.
+For $`0 < |q| < 1`, every regular singular $`q`-difference system over $`\mathbb{C}(\{z\})` is
+meromorphically gauge equivalent to an invertible constant system
+$`C \in \operatorname{GL}_n(\mathbb{C})` whose eigenvalues lie in the half-open fundamental annulus
+$`|q| < |a| \le 1`, including when $`C` has repeated eigenvalues or nontrivial Jordan blocks.
 
 The reduction combines two steps:
-1. A shearing gauge (`Matrix.GeneralLinearGroup.exists_shear_forall_charpoly_roots_norm_mem_Ioc`)
-   places the characteristic roots of the constant term inside `|q| < |a| ≤ 1`.
-2. In that annulus the positive-degree operators `X ↦ q^m X C - C X` are bijective, so
-   nonresonant convergent constant reduction (`AnalyticAt.exists_comp_mul_mul_eq_mul`) produces a
-   holomorphically invertible gauge from `C` to the sheared system, unique once its value at zero
-   is prescribed.
+1. A shearing gauge
+   ({name}`Matrix.GeneralLinearGroup.exists_shear_forall_charpoly_roots_norm_mem_Ioc`) places the
+   characteristic roots of the constant term inside $`|q| < |a| \le 1`.
+2. In that annulus the positive-degree operators $`X \mapsto q^m X C - C X` are bijective, so
+   nonresonant convergent constant reduction ({name}`AnalyticAt.exists_comp_mul_mul_eq_mul`)
+   produces a holomorphically invertible gauge from $`C` to the sheared system, unique once its
+   value at zero is prescribed.
 
-Consequently, for `0 < |q| < 1`, a local `q`-difference module over `ℂ({z})` is regular singular
-precisely when it is isomorphic to the realization of a constant system.
+Consequently, for $`0 < |q| < 1`, a local $`q`-difference module over $`\mathbb{C}(\{z\})` is
+regular singular precisely when it is isomorphic to the realization of a constant system.
 
 ## References
 
 * J. Sauloy, *Systèmes aux q-différences singuliers réguliers : classification, matrice de
-  connexion et monodromie*, Ann. Inst. Fourier **50** (2000), §§1.1.1 and 1.1.3–1.1.4.
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. ÉNS **36** (2003),
+  connexion et monodromie*, Ann. Inst. Fourier *50* (2000), §§1.1.1 and 1.1.3–1.1.4.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. ÉNS *36* (2003),
   §2.1.
 -/
 
@@ -58,9 +61,10 @@ namespace GeneralLinearGroup
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Constant reduction of a holomorphically invertible system**: for `‖q‖ < 1`, every
-holomorphically invertible system at zero is meromorphically gauge equivalent to a constant
-matrix `C ∈ GL ι ℂ` whose spectrum lies in the fundamental annulus `‖q‖ < ‖a‖ ≤ 1`. -/
+/-- *Constant reduction of a holomorphically invertible system*: for $`\|q\| < 1`, every
+holomorphically invertible system at zero is meromorphically gauge equivalent to a constant matrix
+$`C \in \operatorname{GL} \iota \mathbb{C}` whose spectrum lies in the fundamental annulus
+$`\|q\| < \|a\| \le 1`. -/
 theorem exists_gauge_const_of_norm_lt_one
     (A : GL ι ↑((holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ))) (q : ℂˣ)
     (hq : ‖(q : ℂ)‖ < 1) :
@@ -108,8 +112,9 @@ open holomorphicStructureSheaf
 
 namespace MatrixDifferenceSystem
 
-/-- For `‖q‖ < 1`, every regular singular matrix system over `ℂ({z})` is meromorphically gauge
-equivalent to a constant system whose eigenvalues lie in `‖q‖ < ‖a‖ ≤ 1`. -/
+/-- For $`\|q\| < 1`, every regular singular matrix system over $`\mathbb{C}(\{z\})` is
+meromorphically gauge equivalent to a constant system whose eigenvalues lie in
+$`\|q\| < \|a\| \le 1`. -/
 theorem exists_gauge_ofConstant_of_isRegularSingular {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1)
     (A : MatrixDifferenceSystem (meromorphicGerms.rescale q).toRingEquiv.toRingHom)
     (hA : A.toFrobeniusModule.IsRegularSingular) :
@@ -143,8 +148,9 @@ end MatrixDifferenceSystem
 
 namespace FrobeniusModuleCat
 
-/-- For `‖q‖ < 1`, every regular singular `q`-difference module over `ℂ({z})` is isomorphic to a
-constant system whose eigenvalues lie in the fundamental annulus `‖q‖ < ‖a‖ ≤ 1`. -/
+/-- For $`\|q\| < 1`, every regular singular {lean}`q`-difference module over $`\mathbb{C}(\{z\})`
+is isomorphic to a constant system whose eigenvalues lie in the fundamental annulus
+$`\|q\| < \|a\| \le 1`. -/
 theorem exists_iso_ofConstant_of_isRegularSingular {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1)
     {M : FrobeniusModuleCat (meromorphicGerms.rescale q).toRingEquiv.toRingHom}
     (hM : M.IsRegularSingular) :
@@ -163,8 +169,8 @@ theorem exists_iso_ofConstant_of_isRegularSingular {q : ℂˣ} (hq : ‖(q : ℂ
       (eqToIso (congrArg MatrixDifferenceSystem.toFrobeniusModule hgauge))
   exact ⟨A.size, C, hspec, ⟨eA.symm.trans eG⟩⟩
 
-/-- For `‖q‖ < 1`, a `q`-difference module over `ℂ({z})` is regular singular if and only if it
-is isomorphic to a constant system with eigenvalues in `‖q‖ < ‖a‖ ≤ 1`. -/
+/-- For $`\|q\| < 1`, a {lean}`q`-difference module over $`\mathbb{C}(\{z\})` is regular singular if
+and only if it is isomorphic to a constant system with eigenvalues in $`\|q\| < \|a\| \le 1`. -/
 theorem isRegularSingular_iff_exists_iso_ofConstant_norm_mem_Ioc {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1)
     (M : FrobeniusModuleCat (meromorphicGerms.rescale q).toRingEquiv.toRingHom) :
     M.IsRegularSingular ↔
@@ -174,8 +180,8 @@ theorem isRegularSingular_iff_exists_iso_ofConstant_norm_mem_Ioc {q : ℂˣ} (hq
   ⟨exists_iso_ofConstant_of_isRegularSingular hq, fun ⟨_, _, _, ⟨e⟩⟩ ↦
     isRegularSingular_of_iso_ofConstant e⟩
 
-/-- For `‖q‖ < 1`, a `q`-difference module over `ℂ({z})` is regular singular if and only if it
-is isomorphic to a constant system. -/
+/-- For $`\|q\| < 1`, a {lean}`q`-difference module over $`\mathbb{C}(\{z\})` is regular singular if
+and only if it is isomorphic to a constant system. -/
 theorem isRegularSingular_iff_exists_iso_ofConstant {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1)
     (M : FrobeniusModuleCat (meromorphicGerms.rescale q).toRingEquiv.toRingHom) :
     M.IsRegularSingular ↔

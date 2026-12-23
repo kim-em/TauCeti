@@ -13,45 +13,55 @@ import TauCeti.Analysis.Convex.Sequence.DiscreteConcave
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 import TauCeti.RingTheory.MvPolynomial.Symmetric.NewtonMaclaurin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Newton–Maclaurin inequalities on the cones `Γ_k`
+# The Newton–Maclaurin inequalities on the cones $`\Gamma_k`
 
-For `λ ∈ ℝⁿ` write `σ_k(λ)` for the elementary symmetric polynomial `MvPolynomial.esymm` evaluated
-at `λ` and `S_k = σ_k / binom(n, k)` for the normalized function `TauCeti.normalizedEsymm`. The
-cone `Γ_k = {λ | σ_1(λ) > 0, …, σ_k(λ) > 0}` is `TauCeti.hessianCone n k`. It is open
-(`TauCeti.isOpen_hessianCone`), the cones are nested, `Γ_k ⊆ Γ_j` for `j ≤ k`
-(`TauCeti.hessianCone_subset_hessianCone`), and `Γ_1` is the half-space `σ_1 > 0`
-(`TauCeti.hessianCone_one`).
+For $`\lambda \in \mathbb{R}^n` write $`\sigma_k(\lambda)` for the elementary symmetric polynomial
+{name}`MvPolynomial.esymm` evaluated at $`\lambda` and
+$`S_k = \sigma_k / \operatorname{binom}(n, k)` for the normalized function
+{forward}`TauCeti.normalizedEsymm`. The cone
+$`\Gamma_k = \{\lambda \mid \sigma_1(\lambda) > 0, \ldots, \sigma_k(\lambda) > 0\}` is
+{forward_lean}`TauCeti.hessianCone n k`. It is open ({forward}`TauCeti.isOpen_hessianCone`), the
+cones are nested, $`\Gamma_k \subseteq \Gamma_j` for $`j \le k`
+({forward}`TauCeti.hessianCone_subset_hessianCone`), and $`\Gamma_1` is the half-space
+$`\sigma_1 > 0` ({forward}`TauCeti.hessianCone_one`).
 
 ## Main results
 
-* `TauCeti.normalizedEsymm_mul_normalizedEsymm_le_sq`: **Newton's inequalities**
-  `S_k S_{k+2} ≤ S_{k+1}²` for every `λ ∈ ℝⁿ`, and
-  `TauCeti.eq_of_normalizedEsymm_mul_normalizedEsymm_eq_sq`: equality with `S_{k+2} ≠ 0` (for
-  instance on `Γ_n` when `k + 2 ≤ n`) forces all `λ_i` to be equal.
-* `TauCeti.normalizedEsymm_div_rpow_le`: the **generalized Newton–Maclaurin inequality**
-  `(S_r / S_s)^{1/(r - s)} ≤ (S_k / S_l)^{1/(k - l)}` on `Γ_r` for `s < r`, `l < k ≤ r`, `l ≤ s`.
-* `TauCeti.normalizedEsymm_rpow_le`: **Maclaurin's inequalities** `S_l^{1/l} ≤ S_k^{1/k}` on `Γ_l`
-  for `1 ≤ k ≤ l`, with `TauCeti.normalizedEsymm_rpow_le_of_mem_closure` on the closure of `Γ_l`
-  and `TauCeti.normalizedEsymm_rpow_le_of_nonneg` on the closed positive orthant.
-* `TauCeti.choose_rpow_mul_prod_rpow_le_eval_esymm_rpow`: its case `l = n` on the closed positive
-  orthant, `binom(n, k)^{1/k} (∏ᵢ λᵢ)^{1/n} ≤ σ_k(λ)^{1/k}`.
+* {forward}`TauCeti.normalizedEsymm_mul_normalizedEsymm_le_sq`: *Newton's inequalities*
+  $`S_k S_{k+2} \le S_{k+1}^2` for every $`\lambda \in \mathbb{R}^n`, and
+  {forward}`TauCeti.eq_of_normalizedEsymm_mul_normalizedEsymm_eq_sq`: equality with $`S_{k+2} \ne 0`
+  (for instance on $`\Gamma_n` when $`k + 2 \le n`) forces all $`\lambda_i` to be equal.
+* {forward}`TauCeti.normalizedEsymm_div_rpow_le`: the *generalized Newton–Maclaurin inequality*
+  $`(S_r / S_s)^{1/(r - s)} \le (S_k / S_l)^{1/(k - l)}` on $`\Gamma_r` for $`s < r`,
+  $`l < k \le r`, $`l \le s`.
+* {forward}`TauCeti.normalizedEsymm_rpow_le`: *Maclaurin's inequalities* $`S_l^{1/l} \le S_k^{1/k}`
+  on $`\Gamma_l` for $`1 \le k \le l`, with
+  {forward}`TauCeti.normalizedEsymm_rpow_le_of_mem_closure` on the closure of $`\Gamma_l` and
+  {forward}`TauCeti.normalizedEsymm_rpow_le_of_nonneg` on the closed positive orthant.
+* {forward}`TauCeti.choose_rpow_mul_prod_rpow_le_eval_esymm_rpow`: its case $`l = n` on the closed
+  positive orthant,
+  $`\operatorname{binom}(n, k)^{1/k} (\prod_i \lambda_i)^{1/n} \le \sigma_k(\lambda)^{1/k}`.
 
 ## Implementation notes
 
 Newton's inequalities, their equality case and Maclaurin's inequalities on the orthant are the
-multiset versions `Multiset.esymm_div_choose_mul_esymm_div_choose_le_sq`,
-`Multiset.eq_of_esymm_div_choose_mul_esymm_div_choose_eq_sq` and
-`Multiset.esymm_div_choose_rpow_le_rpow_of_nonneg`, applied to the multiset of entries of `λ`. The
-generalized Newton–Maclaurin inequality follows from the concavity of `j ↦ log S_j` on `[0, r]`.
+multiset versions {name}`Multiset.esymm_div_choose_mul_esymm_div_choose_le_sq`,
+{name}`Multiset.eq_of_esymm_div_choose_mul_esymm_div_choose_eq_sq` and
+{name}`Multiset.esymm_div_choose_rpow_le_rpow_of_nonneg`, applied to the multiset of entries of
+$`\lambda`. The generalized Newton–Maclaurin inequality follows from the concavity of
+$`j \mapsto \log S_j` on $`[0, r]`.
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, Global
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, Global
   theory of minimal surfaces, Clay Math. Proc. 2 (2005), Proposition 2.7, Corollary 2.8 and
   Lemma 2.10.
-* S. Dinew and S. Kołodziej, *A priori estimates for complex Hessian equations*, Anal. PDE 7
+* S. Dinew and S. Kołodziej, _A priori estimates for complex Hessian equations_, Anal. PDE 7
   (2014), §1.
 -/
 
@@ -65,39 +75,41 @@ section Normalized
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **normalized elementary symmetric function** `S_k(λ) = σ_k(λ) / binom(n, k)` of
-`λ : ι → ℝ`, where `n` is the cardinality of `ι`. -/
+/-- The *normalized elementary symmetric function*
+$`S_k(\lambda) = \sigma_k(\lambda) / \operatorname{binom}(n, k)` of
+$`\lambda : \iota \to \mathbb{R}`, where $`n` is the cardinality of {lean}`ι`. -/
 noncomputable def normalizedEsymm (k : ℕ) (μ : ι → ℝ) : ℝ :=
   eval μ (esymm ι ℝ k) / (Fintype.card ι).choose k
 
-/-- The defining formula of `TauCeti.normalizedEsymm`. -/
+/-- The defining formula of {name}`TauCeti.normalizedEsymm`. -/
 theorem normalizedEsymm_def (k : ℕ) (μ : ι → ℝ) :
     normalizedEsymm k μ = eval μ (esymm ι ℝ k) / (Fintype.card ι).choose k := by
   rw [normalizedEsymm]
 
-/-- `S_0 = 1`. -/
+/-- $`S_0 = 1`. -/
 @[simp]
 theorem normalizedEsymm_zero (μ : ι → ℝ) : normalizedEsymm 0 μ = 1 := by
   simp [normalizedEsymm]
 
-/-- `S_k = 0` for `k > n`. -/
+/-- $`S_k = 0` for $`k > n`. -/
 @[simp]
 theorem normalizedEsymm_of_card_lt {k : ℕ} (h : Fintype.card ι < k) (μ : ι → ℝ) :
     normalizedEsymm k μ = 0 := by
   rw [normalizedEsymm, Nat.choose_eq_zero_of_lt h, Nat.cast_zero, div_zero]
 
-/-- `S_n = ∏ λ_i` for `n` the cardinality of `ι`. -/
+/-- $`S_n = \prod \lambda_i` for $`n` the cardinality of {lean}`ι`. -/
 @[simp]
 theorem normalizedEsymm_card (μ : ι → ℝ) : normalizedEsymm (Fintype.card ι) μ = ∏ i, μ i := by
   simp [normalizedEsymm, esymm_card]
 
-/-- `S_n = ∏ λ_i` for `λ : Fin n → ℝ`, the form of `TauCeti.normalizedEsymm_card` that applies
-after `simp` has rewritten `Fintype.card (Fin n)` to `n`. -/
+/-- $`S_n = \prod \lambda_i` for $`\lambda : \operatorname{Fin}(n) \to \mathbb{R}`, the form of
+{name}`TauCeti.normalizedEsymm_card` that applies after {tactic}`simp` has rewritten
+{lean}`Fintype.card (Fin n)` to {lean}`n`. -/
 @[simp]
 theorem normalizedEsymm_card_fin {n : ℕ} (μ : Fin n → ℝ) : normalizedEsymm n μ = ∏ i, μ i := by
   simpa using normalizedEsymm_card μ
 
-/-- `S_k(1, …, 1) = 1` for `k ≤ n`, where `n` is the cardinality of `ι`. -/
+/-- $`S_k(1, \ldots, 1) = 1` for $`k \le n`, where $`n` is the cardinality of {lean}`ι`. -/
 @[simp]
 theorem normalizedEsymm_one_right {k : ℕ} (hk : k ≤ Fintype.card ι) :
     normalizedEsymm k (1 : ι → ℝ) = 1 := by
@@ -110,25 +122,26 @@ private theorem normalizedEsymm_eq_esymm_div_choose (k : ℕ) (μ : ι → ℝ) 
   rw [normalizedEsymm, ← aeval_eq_eval, aeval_esymm_eq_multiset_esymm, Multiset.card_map,
     Finset.card_val, Finset.card_univ]
 
-/-- `S_k` is continuous. -/
+/-- $`S_k` is continuous. -/
 @[fun_prop]
 theorem continuous_normalizedEsymm (k : ℕ) : Continuous (normalizedEsymm (ι := ι) k) :=
   (MvPolynomial.continuous_eval _).div_const _
 
-/-- `S_k(λ) ≥ 0` when every entry of `λ` is nonnegative. -/
+/-- $`S_k(\lambda) \ge 0` when every entry of $`\lambda` is nonnegative. -/
 theorem normalizedEsymm_nonneg {μ : ι → ℝ} (hμ : ∀ i, 0 ≤ μ i) (k : ℕ) :
     0 ≤ normalizedEsymm k μ := by
   rw [normalizedEsymm_eq_esymm_div_choose]
   exact div_nonneg (Multiset.esymm_nonneg (Multiset.forall_mem_map_iff.2 fun i _ ↦ hμ i) k)
     (Nat.cast_nonneg _)
 
-/-- **Newton's inequality** `S_k S_{k+2} ≤ S_{k+1}²`, for every `λ ∈ ℝⁿ` and every `k`. -/
+/-- *Newton's inequality* $`S_k S_{k+2} \le S_{k+1}^2`, for every $`\lambda \in \mathbb{R}^n` and
+every {lean}`k`. -/
 theorem normalizedEsymm_mul_normalizedEsymm_le_sq (μ : ι → ℝ) (k : ℕ) :
     normalizedEsymm k μ * normalizedEsymm (k + 2) μ ≤ normalizedEsymm (k + 1) μ ^ 2 := by
   simpa only [normalizedEsymm_eq_esymm_div_choose] using
     Multiset.esymm_div_choose_mul_esymm_div_choose_le_sq _ k
 
-/-- **Strict unnormalized Newton inequality** when the middle elementary symmetric value is
+/-- *Strict unnormalized Newton inequality* when the middle elementary symmetric value is
 nonzero. -/
 theorem eval_esymm_mul_eval_esymm_lt_sq_of_ne_zero {K : Type*}
     [Field K] [LinearOrder K] [IsStrictOrderedRing K] {j : ℕ} (μ : ι → K)
@@ -138,11 +151,11 @@ theorem eval_esymm_mul_eval_esymm_lt_sq_of_ne_zero {K : Type*}
   simp only [← aeval_eq_eval, aeval_esymm_eq_multiset_esymm] at hmid ⊢
   exact (univ.val.map μ).esymm_mul_esymm_lt_sq_of_ne_zero hmid
 
-/-- The equality case of Newton's inequality: if `S_{k+2}(λ) ≠ 0` and
-`S_k(λ) S_{k+2}(λ) = S_{k+1}(λ)²`, then all `λ_i` are equal. The hypothesis `S_{k+2} ≠ 0` holds on
-`Γ_{k+2}`, in particular on `Γ_n` when `k + 2 ≤ n`
-(`TauCeti.normalizedEsymm_pos_of_mem_hessianCone`); without it
-`λ = (1, 0, 0)` and `k = 1` give equality with unequal entries. -/
+/-- The equality case of Newton's inequality: if $`S_{k+2}(\lambda) \ne 0` and
+$`S_k(\lambda) S_{k+2}(\lambda) = S_{k+1}(\lambda)^2`, then all $`\lambda_i` are equal. The
+hypothesis $`S_{k+2} \ne 0` holds on $`\Gamma_{k+2}`, in particular on $`\Gamma_n` when
+$`k + 2 \le n` ({forward}`TauCeti.normalizedEsymm_pos_of_mem_hessianCone`); without it
+$`\lambda = (1, 0, 0)` and $`k = 1` give equality with unequal entries. -/
 theorem eq_of_normalizedEsymm_mul_normalizedEsymm_eq_sq {μ : ι → ℝ} {k : ℕ}
     (hne : normalizedEsymm (k + 2) μ ≠ 0)
     (h : normalizedEsymm k μ * normalizedEsymm (k + 2) μ = normalizedEsymm (k + 1) μ ^ 2)
@@ -152,8 +165,8 @@ theorem eq_of_normalizedEsymm_mul_normalizedEsymm_eq_sq {μ : ι → ℝ} {k : �
     _ (Multiset.mem_map_of_mem _ (Finset.mem_univ_val i)) _
     (Multiset.mem_map_of_mem _ (Finset.mem_univ_val j))
 
-/-- **Maclaurin's inequality** `S_l^{1/l} ≤ S_k^{1/k}` for `1 ≤ k ≤ l` and `λ` with nonnegative
-entries. -/
+/-- *Maclaurin's inequality* $`S_l^{1/l} \le S_k^{1/k}` for $`1 \le k \le l` and $`\lambda` with
+nonnegative entries. -/
 theorem normalizedEsymm_rpow_le_of_nonneg {k l : ℕ} {μ : ι → ℝ} (hμ : ∀ i, 0 ≤ μ i)
     (hk : 1 ≤ k) (hkl : k ≤ l) :
     normalizedEsymm l μ ^ (1 / (l : ℝ)) ≤ normalizedEsymm k μ ^ (1 / (k : ℝ)) := by
@@ -161,9 +174,9 @@ theorem normalizedEsymm_rpow_le_of_nonneg {k l : ℕ} {μ : ι → ℝ} (hμ : �
     Multiset.esymm_div_choose_rpow_le_rpow_of_nonneg _ hk hkl
       (Multiset.forall_mem_map_iff.2 fun i _ ↦ hμ i)
 
-/-- **Maclaurin's inequality between `σ_k` and `σ_n`**:
-`binom(n, k)^{1/k} (∏ᵢ λᵢ)^{1/n} ≤ σ_k(λ)^{1/k}` for `1 ≤ k ≤ n` and `λ` with nonnegative
-entries, where `n = |ι|`. -/
+/-- *Maclaurin's inequality between $`\sigma_k` and $`\sigma_n`*:
+$`\operatorname{binom}(n, k)^{1/k} (\prod_i \lambda_i)^{1/n} \le \sigma_k(\lambda)^{1/k}` for
+$`1 \le k \le n` and $`\lambda` with nonnegative entries, where $`n = |\iota|`. -/
 theorem choose_rpow_mul_prod_rpow_le_eval_esymm_rpow {k : ℕ} {μ : ι → ℝ} (hμ : ∀ i, 0 ≤ μ i)
     (hk : 1 ≤ k) (hkn : k ≤ Fintype.card ι) :
     ((Fintype.card ι).choose k : ℝ) ^ (k : ℝ)⁻¹ * (∏ i, μ i) ^ (Fintype.card ι : ℝ)⁻¹ ≤
@@ -180,59 +193,61 @@ end Normalized
 
 section Cone
 
-/-- The cone `Γ_k = {λ | σ_1(λ) > 0, …, σ_k(λ) > 0}` of `ℝⁿ`. -/
+/-- The cone $`\Gamma_k = \{\lambda \mid \sigma_1(\lambda) > 0, \ldots, \sigma_k(\lambda) > 0\}` of
+$`\mathbb{R}^n`. -/
 def hessianCone (n k : ℕ) : Set (Fin n → ℝ) :=
   {μ | ∀ j ∈ Finset.Icc 1 k, 0 < eval μ (esymm (Fin n) ℝ j)}
 
-/-- The defining property of `TauCeti.hessianCone`. -/
+/-- The defining property of {name}`TauCeti.hessianCone`. -/
 @[simp]
 theorem mem_hessianCone {n k : ℕ} {μ : Fin n → ℝ} :
     μ ∈ hessianCone n k ↔ ∀ j ∈ Finset.Icc 1 k, 0 < eval μ (esymm (Fin n) ℝ j) :=
   Iff.rfl
 
-/-- A vector with positive entries lies in `Γ_k` for every `k ≤ n`. -/
+/-- A vector with positive entries lies in $`\Gamma_k` for every $`k \le n`. -/
 theorem mem_hessianCone_of_pos {n k : ℕ} {μ : Fin n → ℝ} (hμ : ∀ i, 0 < μ i) (hk : k ≤ n) :
     μ ∈ hessianCone n k := fun j hj ↦ by
   rw [← aeval_eq_eval, aeval_esymm_eq_multiset_esymm, Finset.esymm_map_val]
   exact Finset.sum_pos (fun A _ ↦ Finset.prod_pos fun i _ ↦ hμ i)
     (Finset.powersetCard_nonempty.mpr (by simpa using (Finset.mem_Icc.mp hj).2.trans hk))
 
-/-- `σ_k > 0` on `Γ_k`. -/
+/-- $`\sigma_k > 0` on $`\Gamma_k`. -/
 theorem eval_esymm_pos_of_mem_hessianCone {n k : ℕ} {μ : Fin n → ℝ} (hμ : μ ∈ hessianCone n k) :
     0 < eval μ (esymm (Fin n) ℝ k) := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simp
   · exact hμ k (Finset.mem_Icc.2 ⟨hk, le_rfl⟩)
 
-/-- The Hessian cone `Γ_k` is open. -/
+/-- The Hessian cone $`\Gamma_k` is open. -/
 theorem isOpen_hessianCone (n k : ℕ) : IsOpen (hessianCone n k) := by
   have h : hessianCone n k = ⋂ j ∈ Icc 1 k, {μ | 0 < eval μ (esymm (Fin n) ℝ j)} := by
     ext; simp
   rw [h]
   exact isOpen_biInter_finset fun j _ ↦ isOpen_lt continuous_const (MvPolynomial.continuous_eval _)
 
-/-- The Hessian cones are nested: `Γ_k ⊆ Γ_j` for `j ≤ k`. -/
+/-- The Hessian cones are nested: $`\Gamma_k \subseteq \Gamma_j` for $`j \le k`. -/
 theorem hessianCone_subset_hessianCone {n k j : ℕ} (hjk : j ≤ k) :
     hessianCone n k ⊆ hessianCone n j := fun _ hμ ↦ mem_hessianCone.2 fun i hi ↦
   mem_hessianCone.1 hμ i (mem_Icc.2 ⟨(mem_Icc.1 hi).1, (mem_Icc.1 hi).2.trans hjk⟩)
 
-/-- `Γ_{max(k, p)}` is the intersection of `Γ_k` and `Γ_p`. -/
+/-- $`\Gamma_{\max(k, p)}` is the intersection of $`\Gamma_k` and $`\Gamma_p`. -/
 theorem hessianCone_max_eq_inter (n k p : ℕ) :
     hessianCone n (max k p) = hessianCone n k ∩ hessianCone n p :=
   Antitone.map_sup (fun _ _ h ↦ hessianCone_subset_hessianCone h) k p
 
-/-- `Γ_1` is the half-space `σ_1 = λ_1 + ⋯ + λ_n > 0`. -/
+/-- $`\Gamma_1` is the half-space $`\sigma_1 = \lambda_1 + \cdots + \lambda_n > 0`. -/
 theorem hessianCone_one (n : ℕ) : hessianCone n 1 = {μ : Fin n → ℝ | 0 < ∑ i, μ i} := by
   ext μ
   simp [esymm_one]
 
-/-- `Γ_k ⊆ Γ_1` for `k ≥ 1`: every point of `Γ_k` has positive coordinate sum. -/
+/-- $`\Gamma_k \subseteq \Gamma_1` for $`k \ge 1`: every point of $`\Gamma_k` has positive
+coordinate sum. -/
 theorem sum_pos_of_mem_hessianCone {n k : ℕ} (hk : 1 ≤ k) {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n k) : 0 < ∑ i, μ i := by
   have := hessianCone_subset_hessianCone hk hμ
   rwa [hessianCone_one] at this
 
-/-- On `Γ_k`, `S_j > 0` for every `j ≤ k`, including `S_0 = 1`. -/
+/-- On $`\Gamma_k`, $`S_j > 0` for every $`j \le k`, including $`S_0 = 1`. -/
 theorem normalizedEsymm_pos_of_mem_hessianCone {n k j : ℕ} {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n k) (hj : j ≤ k) : 0 < normalizedEsymm j μ := by
   rcases Nat.eq_zero_or_pos j with rfl | hj0
@@ -242,8 +257,8 @@ theorem normalizedEsymm_pos_of_mem_hessianCone {n k j : ℕ} {μ : Fin n → ℝ
   rw [normalizedEsymm_eq_esymm_div_choose]
   exact Multiset.esymm_div_choose_pos _ hσ
 
-/-- The **generalized Newton–Maclaurin inequality**: for `0 ≤ s < r`, `0 ≤ l < k ≤ r` with `l ≤ s`
-and `λ ∈ Γ_r`, `(S_r / S_s)^{1/(r - s)} ≤ (S_k / S_l)^{1/(k - l)}`. -/
+/-- The *generalized Newton–Maclaurin inequality*: for $`0 \le s < r`, $`0 \le l < k \le r` with
+$`l \le s` and $`\lambda \in \Gamma_r`, $`(S_r / S_s)^{1/(r - s)} \le (S_k / S_l)^{1/(k - l)}`. -/
 theorem normalizedEsymm_div_rpow_le {n r s k l : ℕ} {μ : Fin n → ℝ}
     (hμ : μ ∈ hessianCone n r) (hsr : s < r) (hlk : l < k) (hkr : k ≤ r) (hls : l ≤ s) :
     (normalizedEsymm r μ / normalizedEsymm s μ) ^ (1 / ((r : ℝ) - s)) ≤
@@ -267,19 +282,20 @@ theorem normalizedEsymm_div_rpow_le {n r s k l : ℕ} {μ : Fin n → ℝ}
     Real.log_div (hpos k hkr).ne' (hpos l (by omega)).ne', mul_one_div, mul_one_div]
   exact key
 
-/-- **Maclaurin's inequality** `S_l^{1/l} ≤ S_k^{1/k}` for `1 ≤ k ≤ l` and `λ ∈ Γ_l`. -/
+/-- *Maclaurin's inequality* $`S_l^{1/l} \le S_k^{1/k}` for $`1 \le k \le l` and
+$`\lambda \in \Gamma_l`. -/
 theorem normalizedEsymm_rpow_le {n k l : ℕ} {μ : Fin n → ℝ} (hμ : μ ∈ hessianCone n l)
     (hk : 1 ≤ k) (hkl : k ≤ l) :
     normalizedEsymm l μ ^ (1 / (l : ℝ)) ≤ normalizedEsymm k μ ^ (1 / (k : ℝ)) := by
   simpa using normalizedEsymm_div_rpow_le hμ (s := 0) (l := 0) (by omega) (by omega) hkl le_rfl
 
-/-- On the closure of `Γ_l`, `S_j ≥ 0` for `j ≤ l`. -/
+/-- On the closure of $`\Gamma_l`, $`S_j \ge 0` for $`j \le l`. -/
 theorem normalizedEsymm_nonneg_of_mem_closure {n l j : ℕ} {μ : Fin n → ℝ}
     (hμ : μ ∈ closure (hessianCone n l)) (hj : j ≤ l) : 0 ≤ normalizedEsymm j μ :=
   closure_minimal (fun _ hν ↦ (normalizedEsymm_pos_of_mem_hessianCone hν hj).le)
     (isClosed_le continuous_const (continuous_normalizedEsymm j)) hμ
 
-/-- **Maclaurin's inequality** on the closure of `Γ_l`. -/
+/-- *Maclaurin's inequality* on the closure of $`\Gamma_l`. -/
 theorem normalizedEsymm_rpow_le_of_mem_closure {n k l : ℕ} {μ : Fin n → ℝ}
     (hμ : μ ∈ closure (hessianCone n l)) (hk : 1 ≤ k) (hkl : k ≤ l) :
     normalizedEsymm l μ ^ (1 / (l : ℝ)) ≤ normalizedEsymm k μ ^ (1 / (k : ℝ)) := by
@@ -288,7 +304,7 @@ theorem normalizedEsymm_rpow_le_of_mem_closure {n k l : ℕ} {μ : Fin n → ℝ
   exact closure_minimal (fun _ hν ↦ normalizedEsymm_rpow_le hν hk hkl)
     (isClosed_le (hc l (hk.trans hkl)) (hc k hk)) hμ
 
-/-- The closed positive orthant lies in the closure of `Γ_k` for `k ≤ n`. -/
+/-- The closed positive orthant lies in the closure of $`\Gamma_k` for $`k \le n`. -/
 theorem mem_closure_hessianCone_of_nonneg {n k : ℕ} {μ : Fin n → ℝ} (hμ : ∀ i, 0 ≤ μ i)
     (hk : k ≤ n) : μ ∈ closure (hessianCone n k) := by
   have ht : Filter.Tendsto (fun ε : ℝ ↦ μ + ε • (1 : Fin n → ℝ)) (nhdsWithin 0 (Set.Ioi 0))

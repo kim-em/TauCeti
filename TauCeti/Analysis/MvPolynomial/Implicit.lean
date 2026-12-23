@@ -10,6 +10,9 @@ public import TauCeti.Analysis.MvPolynomial.Jacobian
 import TauCeti.Analysis.Calculus.ImplicitFunction.Data
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.LinearAlgebra.Matrix.MaximalMinor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Implicit function charts for polynomial equations
@@ -19,27 +22,27 @@ at a zero of a polynomial family, an invertible square Jacobian minor using ever
 row gives a chart on the common zero set. The chart projects onto the coordinates outside the
 selected columns.
 
-Built from `ImplicitFunctionData.levelSetChart`, this chart provides local coordinates on
+Built from {name}`ImplicitFunctionData.levelSetChart`, this chart provides local coordinates on
 point spaces of submersive presentations. For relative presentations it solves the equations
 while allowing the free coordinates, including coefficient parameters, to vary.
 
-The coordinates of a chart can also be further polynomials `T` instead of variables: it suffices
-that the Jacobian matrices of the equations and of `T` at the zero together form an invertible
+The coordinates of a chart can also be further polynomials $`T` instead of variables: it suffices
+that the Jacobian matrices of the equations and of $`T` at the zero together form an invertible
 linear map. The inverse of such a chart is then analytic, because the inverse of the polynomial map
-`y ↦ (p(y), T(y))` is analytic wherever its derivative is invertible.
+$`y \mapsto (p(y), T(y))` is analytic wherever its derivative is invertible.
 
 ## Main results
 
-* `TauCeti.exists_openPartialHomeomorph_zeroSet`: the chart of the zero set given by the
+* {forward}`TauCeti.exists_openPartialHomeomorph_zeroSet`: the chart of the zero set given by the
   coordinates outside the columns of an invertible maximal minor of the Jacobian.
-* `TauCeti.exists_openPartialHomeomorph_zeroSet_eval`: the chart given by polynomials completing
-  the Jacobian to an invertible map, with analytic inverse.
+* {forward}`TauCeti.exists_openPartialHomeomorph_zeroSet_eval`: the chart given by polynomials
+  completing the Jacobian to an invertible map, with analytic inverse.
 
 ## References
 
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Enseign. Math. (2) 58 (2012),
   §4, p. 11.
-* V. Platonov, A. Rapinchuk and I. Rapinchuk, *Algebraic Groups and Number Theory*, vol. 1,
+* V. Platonov, A. Rapinchuk and I. Rapinchuk, _Algebraic Groups and Number Theory_, vol. 1,
   second edition, §3.1.
 -/
 
@@ -106,10 +109,11 @@ theorem exists_openPartialHomeomorph_zeroSet [Finite ι] [Fintype σ] [Decidable
   simp [d, implicitData]
 
 open scoped ContDiff Matrix in
-/-- **Analytic charts on polynomial zero sets.** At a common zero `x` of polynomial equations `p`,
-let polynomials `T` complete the Jacobian of `p` to an invertible one: `v ↦ (J_p(x) v, J_T(x) v)`
-is a bijection `K^ι → K^σ × K^τ`. Then the values of `T` are a chart of the zero set at `x`, and
-the inverse chart is analytic at every point of its target. -/
+/-- *Analytic charts on polynomial zero sets.* At a common zero {lean}`x` of polynomial equations
+{lean}`p`, let polynomials {lean}`T` complete the Jacobian of {lean}`p` to an invertible one:
+$`v \mapsto (J_p(x) v, J_T(x) v)` is a bijection $`K^{\iota} \to K^{\sigma} \times K^{\tau}`. Then
+the values of {lean}`T` are a chart of the zero set at {lean}`x`, and the inverse chart is analytic
+at every point of its target. -/
 theorem exists_openPartialHomeomorph_zeroSet_eval [Fintype ι] {τ : Type*} [Fintype τ]
     (T : τ → MvPolynomial ι K) (x : {y : ι → K | (fun j ↦ eval y (p j)) = 0})
     (hJ : Function.Bijective fun v ↦

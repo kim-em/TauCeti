@@ -10,73 +10,89 @@ public import TauCeti.Analysis.Normed.Algebra.Arens.Basic
 public import TauCeti.Analysis.Normed.Module.Dual.Bimodule
 import TauCeti.Analysis.Normed.Module.Dual.ClusterPt
 import TauCeti.Analysis.Normed.Module.Dual.Goldstine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Virtual diagonals of Banach algebras
 
-Let `A` be a possibly nonunital Banach algebra over `𝕜`. Its completed projective tensor square
-`A ⊗̂π A` carries the outer bimodule actions `mulLeft 𝕜 A` and `mulRight 𝕜 A`, and multiplication
-induces the bounded bimodule contraction `Δ = CompletedProjectiveTensor.mul' 𝕜 A : A ⊗̂π A →L[𝕜] A`.
-Giving each bidual the iterated dual actions `dualAction (dualAction ·)`, an element
-`M ∈ (A ⊗̂π A)**` is a *virtual diagonal* of `A` (`TauCeti.IsVirtualDiagonal`) if
+Let $`A` be a possibly nonunital Banach algebra over $`\mathbb{k}`. Its completed projective tensor
+square $`A \mathbin{\hat{\otimes}_\pi} A` carries the outer bimodule actions
+$`\operatorname{mulLeft}(\mathbb{k}, A)` and $`\operatorname{mulRight}(\mathbb{k}, A)`, and
+multiplication induces the bounded bimodule contraction
+$`\Delta = \operatorname{mul}'(\mathbb{k}, A)`, a continuous $`\mathbb{k}`-linear map from
+$`A \mathbin{\hat{\otimes}_\pi} A` to $`A`. Giving each bidual the iterated dual actions
+$`\operatorname{dualAction}(\operatorname{dualAction}(\cdot))`, an element
+$`M \in (A \mathbin{\hat{\otimes}_\pi} A)^{**}` is a _virtual diagonal_ of $`A`
+({forward}`TauCeti.IsVirtualDiagonal`) if
 
-`a · M = M · a` and `a · Δ** M = J_A a`
+$`a \cdot M = M \cdot a` and $`a \cdot \Delta\cdot\cdot M = J_A(a)`
 
-for every `a : A`, where `J_A = NormedSpace.inclusionInDoubleDual 𝕜 A`. Virtual diagonals linearize
-approximate diagonals into a single element of `(A ⊗̂π A)**`: they give B. E. Johnson's bidual
+for every $`a : A`, where $`J_A = \operatorname{inclusionInDoubleDual}(\mathbb{k}, A)` (see
+{name}`NormedSpace.inclusionInDoubleDual`). Virtual diagonals linearize approximate diagonals into a
+single element of $`(A \mathbin{\hat{\otimes}_\pi} A)^{**}`: they give B. E. Johnson's bidual
 characterization of amenable Banach algebras and allow derivation innerness and kernel corrections
 to be carried out algebraically without repeated weak-star limits.
 
-Because `Δ` intertwines the outer actions with left and right multiplication on `A`, the
-commutation law `a · M = M · a` automatically gives the symmetric identity `Δ** M · a = J_A a`,
-and `Δ** M` is a mixed identity of `A**` for the two Arens products (`arensMul 𝕜 A F (Δ** M) = F`
-and `arensMulRev 𝕜 A (Δ** M) F = F`).
+Because $`\Delta` intertwines the outer actions with left and right multiplication on $`A`, the
+commutation law $`a \cdot M = M \cdot a` automatically gives the symmetric identity
+$`\Delta\cdot\cdot M \cdot a = J_A(a)`, and $`\Delta\cdot\cdot M` is a mixed identity of
+$`A\cdot\cdot` for the two Arens products
+($`\operatorname{arensMul}(\mathbb{k}, A, F, \Delta\cdot\cdot M) = F` and
+$`\operatorname{arensMulRev}(\mathbb{k}, A, \Delta\cdot\cdot M, F) = F`).
 
-Any weak-star cluster point in `(A ⊗̂π A)**` of an approximate diagonal is a virtual diagonal, so
-over a proper scalar field an approximate diagonal bounded by `C` yields a virtual diagonal of norm
-at most `C` by Banach–Alaoglu. Conversely, over `ℝ` or `ℂ`, bidual norm approximation
-(`StrongDual.exists_norm_le_and_forall_norm_sub_lt`) approximates a virtual
-diagonal `M` on every finite subset of `A` by tensors of norm at most `‖M‖`, producing an
-approximate diagonal bounded by `‖M‖`. Thus a Banach algebra over `ℝ` or `ℂ` has a virtual diagonal
-of norm at most `C` if and only if it has an approximate diagonal bounded by `C`.
+Any weak-star cluster point in $`(A \mathbin{\hat{\otimes}_\pi} A)^{**}` of an approximate diagonal
+is a virtual diagonal, so over a proper scalar field an approximate diagonal bounded by $`C` yields
+a virtual diagonal of norm at most $`C` by Banach–Alaoglu. Conversely, over $`\mathbb{R}` or
+$`\mathbb{C}`, bidual norm approximation ({name}`StrongDual.exists_norm_le_and_forall_norm_sub_lt`)
+approximates a virtual diagonal $`M` on every finite subset of $`A` by tensors of norm at most
+$`\|M\|`, producing an approximate diagonal bounded by $`\|M\|`. Thus a Banach algebra over
+$`\mathbb{R}` or $`\mathbb{C}` has a virtual diagonal of norm at most $`C` if and only if it has an
+approximate diagonal bounded by $`C`.
 
-Moreover, pushing the operator `Φ : A ⊗̂π A →L[𝕜] E*` induced by `(a, b) ↦ a · D b` through a
-virtual diagonal `M` shows directly that every bounded derivation `D` into the dual `E*` of a
-seminormed `A`-bimodule `E` is inner (`IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction`, and
-hence `IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction`).
+Moreover, pushing the operator $`\Phi`, a continuous $`\mathbb{k}`-linear map from
+$`A \mathbin{\hat{\otimes}_\pi} A` to $`E^*`, induced by $`(a, b) \mapsto a \cdot D b` through a
+virtual diagonal $`M` shows directly that every bounded derivation $`D` into the dual $`E^*` of a
+seminormed $`A`-bimodule $`E` is inner
+({forward (full := TauCeti.IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction)}`IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction`,
+and hence
+{forward (full := TauCeti.IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction)}`IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction`).
 
 ## Main definitions
 
-* `TauCeti.IsVirtualDiagonal`: virtual diagonals in `(A ⊗̂π A)**`.
+* {forward}`TauCeti.IsVirtualDiagonal`: virtual diagonals in
+  $`(A \mathbin{\hat{\otimes}_\pi} A)^{**}`.
 
 ## Main results
 
-* `TauCeti.isVirtualDiagonal_iff`: pointwise characterization of `IsVirtualDiagonal` on
-  `(A ⊗̂π A)*` and `A*`.
-* `TauCeti.IsVirtualDiagonal.dualAction_mul_flip_precomp_precomp_mul'`,
-  `TauCeti.IsVirtualDiagonal.arensMul_precomp_precomp_mul'`,
-  `TauCeti.IsVirtualDiagonal.arensMulRev_precomp_precomp_mul'`: right-action symmetry and
-  mixed-identity laws for `Δ** M`.
-* `TauCeti.IsApproximateDiagonal.isVirtualDiagonal_of_mapClusterPt`,
-  `TauCeti.IsApproximateDiagonal.isVirtualDiagonal_inclusionInDoubleDual`, and
-  `TauCeti.IsApproximateDiagonal.exists_isVirtualDiagonal`: passage from approximate diagonals to
-  virtual diagonals.
-* `TauCeti.IsVirtualDiagonal.exists_isApproximateDiagonal`: passage from a virtual diagonal `M` to
-  an approximate diagonal bounded by `‖M‖`.
-* `TauCeti.exists_isVirtualDiagonal_norm_le_iff_exists_isApproximateDiagonal` and
-  `TauCeti.exists_isVirtualDiagonal_iff_exists_isApproximateDiagonal`: equivalence of virtual
-  diagonals and bounded approximate diagonals.
-* `TauCeti.IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction` and
-  `TauCeti.IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction`: virtual diagonals (over a
-  complete field) and bounded approximate diagonals (over a proper field) force all bounded
+* {forward}`TauCeti.isVirtualDiagonal_iff`: pointwise characterization of
+  {forward (full := TauCeti.IsVirtualDiagonal)}`IsVirtualDiagonal` on
+  $`(A \mathbin{\hat{\otimes}_\pi} A)^*` and $`A^*`.
+* {forward}`TauCeti.IsVirtualDiagonal.dualAction_mul_flip_precomp_precomp_mul'`,
+  {forward}`TauCeti.IsVirtualDiagonal.arensMul_precomp_precomp_mul'`,
+  {forward}`TauCeti.IsVirtualDiagonal.arensMulRev_precomp_precomp_mul'`: right-action symmetry and
+  mixed-identity laws for $`\Delta\cdot\cdot M`.
+* {forward}`TauCeti.IsApproximateDiagonal.isVirtualDiagonal_of_mapClusterPt`,
+  {forward}`TauCeti.IsApproximateDiagonal.isVirtualDiagonal_inclusionInDoubleDual`, and
+  {forward}`TauCeti.IsApproximateDiagonal.exists_isVirtualDiagonal`: passage from approximate
+  diagonals to virtual diagonals.
+* {forward}`TauCeti.IsVirtualDiagonal.exists_isApproximateDiagonal`: passage from a virtual diagonal
+  $`M` to an approximate diagonal bounded by $`\|M\|`.
+* {forward}`TauCeti.exists_isVirtualDiagonal_norm_le_iff_exists_isApproximateDiagonal` and
+  {forward}`TauCeti.exists_isVirtualDiagonal_iff_exists_isApproximateDiagonal`: equivalence of
+  virtual diagonals and bounded approximate diagonals.
+* {forward}`TauCeti.IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction` and
+  {forward}`TauCeti.IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction`: virtual diagonals
+  (over a complete field) and bounded approximate diagonals (over a proper field) force all bounded
   derivations into dual bimodules to be inner.
 
 ## References
 
-* B. E. Johnson, *Approximate diagonals and cohomology of certain annihilator Banach algebras*,
+* B. E. Johnson, _Approximate diagonals and cohomology of certain annihilator Banach algebras_,
   Amer. J. Math. 94 (1972), 685–698.
-* V. Runde, *Lectures on Amenability*, Springer, 2002, §2.2, Theorem 2.2.4.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.9.
+* V. Runde, _Lectures on Amenability_, Springer, 2002, §2.2, Theorem 2.2.4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.9.
 -/
 
 public section
@@ -101,17 +117,21 @@ section VirtualDiagonal
 variable (𝕜 : Type*) {A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
 
-/-- An element `M` of `(A ⊗̂π A)**` is a *virtual diagonal* of the Banach algebra `A` if
-`a · M = M · a` and `a · Δ** M = J_A a` for every `a : A`, where `A ⊗̂π A` has the outer actions
-`mulLeft 𝕜 A` and `mulRight 𝕜 A`, `A` has left multiplication `ContinuousLinearMap.mul 𝕜 A`, each
-bidual carries the iterated dual actions `dualAction (dualAction ·)`, `Δ = mul' 𝕜 A` is the
-multiplication map, and `J_A = inclusionInDoubleDual 𝕜 A` is the canonical map into `A**`. -/
+/-- An element {lean}`M` of $`(A \mathbin{\hat{\otimes}_\pi} A)^{**}` is a _virtual diagonal_ of the
+Banach algebra {lean}`A` if $`a \cdot M = M \cdot a` and $`a \cdot \Delta\cdot\cdot M = J_A(a)` for
+every $`a : A`, where $`A \mathbin{\hat{\otimes}_\pi} A` has the outer actions {lean}`mulLeft 𝕜 A`
+and {lean}`mulRight 𝕜 A`, {lean}`A` has left multiplication {lean}`ContinuousLinearMap.mul 𝕜 A`,
+each bidual carries the iterated dual actions
+$`\operatorname{dualAction}(\operatorname{dualAction}(\cdot))`, $`\Delta` = {lean}`mul' 𝕜 A` is the
+multiplication map, and $`J_A = \operatorname{inclusionInDoubleDual}(\mathbb{k}, A)` is the
+canonical map into $`A\cdot\cdot`. -/
 structure IsVirtualDiagonal
     (M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))) : Prop where
-  /-- The biduals of the outer left and right actions of `A` agree on `M`: `a · M = M · a`. -/
+  /-- The biduals of the outer left and right actions of {lean}`A` agree on {lean}`M`:
+  $`a \cdot M = M \cdot a`. -/
   dualAction_mulLeft_eq_mulRight (a : A) :
     dualAction (dualAction (mulLeft 𝕜 A)) a M = dualAction (dualAction (mulRight 𝕜 A)) a M
-  /-- Left action of `a` on `Δ** M` recovers the canonical image `J_A a`. -/
+  /-- Left action of {lean}`a` on $`\Delta\cdot\cdot M` recovers the canonical image $`J_A a`. -/
   dualAction_mul_precomp_precomp_mul' (a : A) :
     dualAction (dualAction (ContinuousLinearMap.mul 𝕜 A)) a
       (precomp 𝕜 (precomp 𝕜 (mul' 𝕜 A)) M) = inclusionInDoubleDual 𝕜 A a
@@ -122,15 +142,17 @@ namespace IsVirtualDiagonal
 
 variable {M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))}
 
-/-- Pointwise form of `a · M = M · a`: `M (φ ∘ mulLeft a) = M (φ ∘ mulRight a)` for every
-`φ ∈ (A ⊗̂π A)*`. -/
+/-- Pointwise form of $`a \cdot M = M \cdot a`:
+$`M(\varphi \circ \operatorname{mulLeft}(a)) = M(\varphi \circ \operatorname{mulRight}(a))` for
+every $`\varphi \in (A \mathbin{\hat{\otimes}_\pi} A)^*`. -/
 theorem apply_comp_mulLeft_eq_mulRight (hM : IsVirtualDiagonal 𝕜 M) (a : A)
     (φ : StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A)) :
     M (φ.comp (mulLeft 𝕜 A a)) = M (φ.comp (mulRight 𝕜 A a)) := by
   have h := congr($(hM.dualAction_mulLeft_eq_mulRight a) φ)
   simpa only [dualAction_apply_apply, dualAction_apply, precomp_apply, comp_apply] using h
 
-/-- Pointwise form of `a · Δ** M = J_A a`: `M (f ∘ mul a ∘ Δ) = f a` for every `f ∈ A*`. -/
+/-- Pointwise form of $`a \cdot \Delta\cdot\cdot M = J_A(a)`:
+$`M(f \circ \operatorname{mul}(a) \circ \Delta) = f(a)` for every $`f \in A^*`. -/
 theorem apply_comp_mul_comp_mul' (hM : IsVirtualDiagonal 𝕜 M) (a : A) (f : StrongDual 𝕜 A) :
     M ((f.comp (ContinuousLinearMap.mul 𝕜 A a)).comp (mul' 𝕜 A)) = f a := by
   have h := congr($(hM.dualAction_mul_precomp_precomp_mul' a) f)
@@ -139,8 +161,8 @@ theorem apply_comp_mul_comp_mul' (hM : IsVirtualDiagonal 𝕜 M) (a : A) (f : St
 
 end IsVirtualDiagonal
 
-/-- Pointwise characterization of a virtual diagonal by its functional equations on `(A ⊗̂π A)*` and
-`A*`. -/
+/-- Pointwise characterization of a virtual diagonal by its functional equations on
+$`(A \mathbin{\hat{\otimes}_\pi} A)^*` and $`A^*`. -/
 theorem isVirtualDiagonal_iff
     {M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))} :
     IsVirtualDiagonal 𝕜 M ↔
@@ -163,8 +185,8 @@ section Algebraic
 
 variable {M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))}
 
-/-- Construct a virtual diagonal from its pointwise functional equations on `(A ⊗̂π A)*` and
-`A*`. -/
+/-- Construct a virtual diagonal from its pointwise functional equations on
+$`(A \mathbin{\hat{\otimes}_\pi} A)^*` and $`A^*`. -/
 theorem of_forall_apply
     (hcomm : ∀ (a : A) (φ : StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A)),
       M (φ.comp (mulLeft 𝕜 A a)) = M (φ.comp (mulRight 𝕜 A a)))
@@ -174,13 +196,14 @@ theorem of_forall_apply
   isVirtualDiagonal_iff.2 ⟨hcomm, hmul⟩
 
 /-- Pointwise right-multiplication identity for a virtual diagonal:
-`M (f ∘ (· * a) ∘ Δ) = f a` for every `f ∈ A*`. -/
+$`M(f \circ (\cdot \cdot a) \circ \Delta) = f(a)` for every $`f \in A^*`. -/
 theorem apply_comp_mul_flip_comp_mul' (hM : IsVirtualDiagonal 𝕜 M) (a : A) (f : StrongDual 𝕜 A) :
     M ((f.comp ((ContinuousLinearMap.mul 𝕜 A).flip a)).comp (mul' 𝕜 A)) = f a := by
   rw [comp_assoc, ← mul'_comp_mulRight, ← comp_assoc, ← hM.apply_comp_mulLeft_eq_mulRight a,
     comp_assoc, mul'_comp_mulLeft, ← comp_assoc, hM.apply_comp_mul_comp_mul']
 
-/-- Right action of `a` on `Δ** M` also recovers `J_A a`: `Δ** M · a = J_A a`. -/
+/-- Right action of {lean}`a` on $`\Delta\cdot\cdot M` also recovers $`J_A a`:
+$`\Delta\cdot\cdot M \cdot a = J_A(a)`. -/
 theorem dualAction_mul_flip_precomp_precomp_mul' (hM : IsVirtualDiagonal 𝕜 M) (a : A) :
     dualAction (dualAction (ContinuousLinearMap.mul 𝕜 A).flip) a
       (precomp 𝕜 (precomp 𝕜 (mul' 𝕜 A)) M) = inclusionInDoubleDual 𝕜 A a :=
@@ -188,8 +211,8 @@ theorem dualAction_mul_flip_precomp_precomp_mul' (hM : IsVirtualDiagonal 𝕜 M)
     simpa only [dualAction_apply_apply, dualAction_apply, precomp_apply, comp_apply, dual_def] using
       hM.apply_comp_mul_flip_comp_mul' a f
 
-/-- The image `Δ** M` of a virtual diagonal in `A**` is a right identity for the first Arens
-product. -/
+/-- The image $`\Delta\cdot\cdot M` of a virtual diagonal in $`A\cdot\cdot` is a right identity for
+the first Arens product. -/
 theorem arensMul_precomp_precomp_mul' (hM : IsVirtualDiagonal 𝕜 M)
     (F : StrongDual 𝕜 (StrongDual 𝕜 A)) :
     arensMul 𝕜 A F (precomp 𝕜 (precomp 𝕜 (mul' 𝕜 A)) M) = F := by
@@ -202,8 +225,8 @@ theorem arensMul_precomp_precomp_mul' (hM : IsVirtualDiagonal 𝕜 M)
   ext m
   simp
 
-/-- The image `Δ** M` of a virtual diagonal in `A**` is a left identity for the second Arens
-product. -/
+/-- The image $`\Delta\cdot\cdot M` of a virtual diagonal in $`A\cdot\cdot` is a left identity for
+the second Arens product. -/
 theorem arensMulRev_precomp_precomp_mul' (hM : IsVirtualDiagonal 𝕜 M)
     (F : StrongDual 𝕜 (StrongDual 𝕜 A)) :
     arensMulRev 𝕜 A (precomp 𝕜 (precomp 𝕜 (mul' 𝕜 A)) M) F = F := by
@@ -220,8 +243,9 @@ end Algebraic
 
 end IsVirtualDiagonal
 
-/-- Any weak-star cluster point in `(A ⊗̂π A)**` of an approximate diagonal is a virtual diagonal.
-The approximate diagonal need not be norm bounded once the cluster point is given. -/
+/-- Any weak-star cluster point in $`(A \mathbin{\hat{\otimes}_\pi} A)^{**}` of an approximate
+diagonal is a virtual diagonal. The approximate diagonal need not be norm bounded once the cluster
+point is given. -/
 theorem IsApproximateDiagonal.isVirtualDiagonal_of_mapClusterPt
     {l : Filter (CompletedProjectiveTensor 𝕜 A A)} (hl : IsApproximateDiagonal 𝕜 l)
     {M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))}
@@ -238,16 +262,17 @@ theorem IsApproximateDiagonal.isVirtualDiagonal_of_mapClusterPt
     simpa only [Function.comp_def, comp_apply, mul_apply'] using
       (f.continuous.tendsto a).comp (hl.tendsto_mul_mul' a)
 
-/-- If the constant filter `pure m` on `A ⊗̂π A` is an approximate diagonal, then the canonical
-bidual image of `m` is a virtual diagonal. -/
+/-- If the constant filter {lean}`(pure m : Filter (CompletedProjectiveTensor 𝕜 A A))` on
+$`A \mathbin{\hat{\otimes}_\pi} A` is an approximate diagonal, then the canonical bidual image of
+{lean}`m` is a virtual diagonal. -/
 theorem IsApproximateDiagonal.isVirtualDiagonal_inclusionInDoubleDual
     {m : CompletedProjectiveTensor 𝕜 A A} (hm : IsApproximateDiagonal 𝕜 (pure m)) :
     IsVirtualDiagonal 𝕜 (inclusionInDoubleDual 𝕜 _ m) :=
   hm.isVirtualDiagonal_of_mapClusterPt
     (tendsto_pure_nhds (fun x ↦ StrongDual.toWeakDual (inclusionInDoubleDual 𝕜 _ x)) m).mapClusterPt
 
-/-- Over a proper scalar field, a Banach algebra with an approximate diagonal bounded by `C` has a
-virtual diagonal of norm at most `C`. -/
+/-- Over a proper scalar field, a Banach algebra with an approximate diagonal bounded by {lean}`C`
+has a virtual diagonal of norm at most {lean}`C`. -/
 theorem IsApproximateDiagonal.exists_isVirtualDiagonal [ProperSpace 𝕜]
     {l : Filter (CompletedProjectiveTensor 𝕜 A A)} (hl : IsApproximateDiagonal 𝕜 l) {C : ℝ}
     (hC : ∀ᶠ m in l, ‖m‖ ≤ C) :
@@ -264,8 +289,8 @@ section Goldstine
 variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
 
-/-- Over `ℝ` or `ℂ`, every virtual diagonal `M` of a Banach algebra `A` yields an approximate
-diagonal bounded by `‖M‖`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, every virtual diagonal {lean}`M` of a Banach algebra
+{lean}`A` yields an approximate diagonal bounded by $`\|M\|`. -/
 theorem IsVirtualDiagonal.exists_isApproximateDiagonal
     {M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))}
     (hM : IsVirtualDiagonal 𝕜 M) :
@@ -306,8 +331,8 @@ theorem IsVirtualDiagonal.exists_isApproximateDiagonal
   rw [hS_inr ⟨a, ha⟩, hz_inr ⟨a, ha⟩, comp_apply, mul_apply'] at h₂
   exact ⟨h₁, h₂⟩
 
-/-- Over `ℝ` or `ℂ`, a Banach algebra has a virtual diagonal of norm at most `C` if and only if it
-has an approximate diagonal bounded by `C`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, a Banach algebra has a virtual diagonal of norm at most
+{lean}`C` if and only if it has an approximate diagonal bounded by {lean}`C`. -/
 theorem exists_isVirtualDiagonal_norm_le_iff_exists_isApproximateDiagonal {C : ℝ} :
     (∃ M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A)),
       IsVirtualDiagonal 𝕜 M ∧ ‖M‖ ≤ C) ↔
@@ -317,8 +342,8 @@ theorem exists_isVirtualDiagonal_norm_le_iff_exists_isApproximateDiagonal {C : �
   obtain ⟨l, hl, hm⟩ := hM.exists_isApproximateDiagonal
   exact ⟨l, hl, hm.mono fun _ h ↦ h.trans hMC⟩
 
-/-- Over `ℝ` or `ℂ`, a Banach algebra has a virtual diagonal if and only if it has a bounded
-approximate diagonal. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, a Banach algebra has a virtual diagonal if and only if it
+has a bounded approximate diagonal. -/
 theorem exists_isVirtualDiagonal_iff_exists_isApproximateDiagonal :
     (∃ M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A)),
       IsVirtualDiagonal 𝕜 M) ↔
@@ -336,7 +361,7 @@ section Subsingleton
 variable (𝕜 : Type*) {A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Subsingleton A]
 
-/-- In a zero Banach algebra, `0` is a virtual diagonal. -/
+/-- In a zero Banach algebra, $`0` is a virtual diagonal. -/
 theorem isVirtualDiagonal_zero :
     IsVirtualDiagonal 𝕜 (0 : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))) := by
   simpa using (isApproximateDiagonal_pure_zero 𝕜 (A := A)).isVirtualDiagonal_inclusionInDoubleDual
@@ -348,15 +373,15 @@ section Unital
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
   [CompleteSpace A]
 
-/-- In a unital Banach algebra, the canonical bidual image of a diagonal `m ∈ A ⊗̂π A` is a virtual
-diagonal. -/
+/-- In a unital Banach algebra, the canonical bidual image of a diagonal
+$`m \in A \mathbin{\hat{\otimes}_\pi} A` is a virtual diagonal. -/
 theorem isVirtualDiagonal_inclusionInDoubleDual {m : CompletedProjectiveTensor 𝕜 A A}
     (hm : ∀ a, mulLeft 𝕜 A a m = mulRight 𝕜 A a m) (h1 : mul' 𝕜 A m = 1) :
     IsVirtualDiagonal 𝕜 (inclusionInDoubleDual 𝕜 _ m) :=
   (isApproximateDiagonal_pure hm h1).isVirtualDiagonal_inclusionInDoubleDual
 
 variable (𝕜) in
-/-- For a complete base field over itself, the canonical bidual image of `1 ⊗ 1` is a virtual
+/-- For a complete base field over itself, the canonical bidual image of $`1 \otimes 1` is a virtual
 diagonal. -/
 theorem isVirtualDiagonal_inclusionInDoubleDual_one_tmul_one [CompleteSpace 𝕜] :
     IsVirtualDiagonal 𝕜
@@ -375,14 +400,16 @@ variable {𝕜 A E : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing 
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   {L R : A →L[𝕜] E →L[𝕜] E}
 
-/-- The bounded operator `A ⊗̂π A → E*` induced by the bounded bilinear map `(a, b) ↦ a · D b`. -/
+/-- The bounded operator $`A \mathbin{\hat{\otimes}_\pi} A \to E^*` induced by the bounded bilinear
+map $`(a, b) \mapsto a \cdot D b`. -/
 private abbrev leftDerivationLift [CompleteSpace 𝕜] (R : A →L[𝕜] E →L[𝕜] E)
     (D : A →L[𝕜] StrongDual 𝕜 E) : CompletedProjectiveTensor 𝕜 A A →L[𝕜] StrongDual 𝕜 E :=
   let : NormedAddCommGroup (StrongDual 𝕜 E) := ContinuousLinearMap.normedAddCommGroup
   liftIsometry 𝕜 A A (StrongDual 𝕜 E) ((compL 𝕜 E E 𝕜).bilinearComp D R).flip
 
-/-- The commutator of `Φ m` with `a`, where `Φ` is induced by `(a, b) ↦ a · D b`:
-`a · Φ m - Φ m · a = Φ (a · m - m · a) + Δ m · D a`. -/
+/-- The commutator of $`\Phi m` with {lean}`a`, where $`\Phi` is induced by
+$`(a, b) \mapsto a \cdot D b`:
+$`a \cdot \Phi m - \Phi m \cdot a = \Phi (a \cdot m - m \cdot a) + \Delta m \cdot D a`. -/
 private theorem dualAction_leftDerivationLift_sub [CompleteSpace 𝕜]
     (hR : ∀ a b x, R (a * b) x = R b (R a x)) (hLR : ∀ a b x, L a (R b x) = R b (L a x))
     {D : A →L[𝕜] StrongDual 𝕜 E}
@@ -402,11 +429,12 @@ private theorem dualAction_leftDerivationLift_sub [CompleteSpace 𝕜]
   ext x
   simpa using congr($key m x)
 
-/-- If a Banach algebra `A` over a complete scalar field has a virtual diagonal `M`, then every
-bounded derivation `D` of `A` into the dual `E*` of a seminormed `A`-bimodule `E` is inner:
-`D a = a · φ - φ · a` for some `φ ∈ E*`, where `E*` has left action `dualAction R` and right action
-`dualAction L`. Neither `A` nor the actions need to be unital or contractive, and `E` need not be
-complete or essential. -/
+/-- If a Banach algebra {lean}`A` over a complete scalar field has a virtual diagonal {lean}`M`,
+then every bounded derivation {lean}`D` of {lean}`A` into the dual $`E^*` of a seminormed
+{lean}`A`-bimodule {lean}`E` is inner: $`D a = a \cdot \varphi - \varphi \cdot a` for some
+$`\varphi \in E^*`, where $`E^*` has left action {lean}`dualAction R` and right action
+{lean}`dualAction L`. Neither {lean}`A` nor the actions need to be unital or contractive, and
+{lean}`E` need not be complete or essential. -/
 theorem IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction [CompleteSpace 𝕜]
     {M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A))}
     (hM : IsVirtualDiagonal 𝕜 M)
@@ -459,11 +487,12 @@ theorem IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction [CompleteSpace �
   simp only [dualAction_apply_apply, sub_apply, add_apply, hDφψ, hρR, hρL]
   ring
 
-/-- If a Banach algebra `A` over a proper scalar field has a bounded approximate diagonal, then
-every bounded derivation `D` of `A` into the dual `E*` of a seminormed `A`-bimodule `E` is inner:
-`D a = a · φ - φ · a` for some `φ ∈ E*`, where `E*` has left action `dualAction R` and right action
-`dualAction L`. Neither `A` nor the actions need to be unital or contractive, and `E` need not be
-complete or essential. -/
+/-- If a Banach algebra {lean}`A` over a proper scalar field has a bounded approximate diagonal,
+then every bounded derivation {lean}`D` of {lean}`A` into the dual $`E^*` of a seminormed
+{lean}`A`-bimodule {lean}`E` is inner: $`D a = a \cdot \varphi - \varphi \cdot a` for some
+$`\varphi \in E^*`, where $`E^*` has left action {lean}`dualAction R` and right action
+{lean}`dualAction L`. Neither {lean}`A` nor the actions need to be unital or contractive, and
+{lean}`E` need not be complete or essential. -/
 theorem IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction [ProperSpace 𝕜]
     {l : Filter (CompletedProjectiveTensor 𝕜 A A)} (h : IsApproximateDiagonal 𝕜 l) {C : ℝ}
     (hC : ∀ᶠ m in l, ‖m‖ ≤ C)

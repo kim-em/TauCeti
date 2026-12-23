@@ -13,74 +13,82 @@ public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 import TauCeti.Analysis.Normed.Algebra.GelfandRadius
 import TauCeti.Analysis.Normed.Algebra.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz idempotents
 
-Let `a` be an element of a complex Banach algebra `A`, and let `K` be a clopen part of its
-spectrum `σ(a)`. The *Riesz idempotent* `rieszIdempotent a K` is the value of the holomorphic
-calculus at the indicator germ of `K`, a function equal to `1` near `K` and to `0` near
-`σ(a) \ K`. Equivalently (`TauCeti.holomorphicCalculus_ofFun_eq_integral`), it is
-`(2πi)⁻¹ ∫_Γ χ(z) (z1 - a)⁻¹ dz` for such a function `χ` and any admissible cycle `Γ` around
-`σ(a)` (`TauCeti.rieszIdempotent_eq_integral`).
+Let $`a` be an element of a complex Banach algebra $`A`, and let $`K` be a clopen part of its
+spectrum $`\sigma(a)`. The _Riesz idempotent_ $`\operatorname{rieszIdempotent}(a, K)` is the value
+of the holomorphic calculus at the indicator germ of $`K`, a function equal to $`1` near $`K` and to
+$`0` near $`\sigma(a) \setminus K`. Equivalently
+({name}`TauCeti.holomorphicCalculus_ofFun_eq_integral`), it is
+$`(2\pi i)^{-1} \int_\Gamma \chi(z) (z 1 - a)^{-1} \, dz` for such a function $`\chi` and any
+admissible cycle $`\Gamma` around $`\sigma(a)` ({forward}`TauCeti.rieszIdempotent_eq_integral`).
 
 Since the calculus is a unital algebra homomorphism, the Riesz idempotents inherit the Boolean
-algebra of clopen parts of `σ(a)`: for a finite partition of `σ(a)` into clopen parts they are
-complete orthogonal idempotents, that is, pairwise orthogonal idempotents summing to `1`. They
-commute with every element commuting with `a`. The spectral mapping theorem shows that
-`rieszIdempotent a K` vanishes exactly when `K` is empty, so distinct clopen parts have
-distinct Riesz idempotents.
+algebra of clopen parts of $`\sigma(a)`: for a finite partition of $`\sigma(a)` into clopen parts
+they are complete orthogonal idempotents, that is, pairwise orthogonal idempotents summing to $`1`.
+They commute with every element commuting with $`a`. The spectral mapping theorem shows that
+$`\operatorname{rieszIdempotent}(a, K)` vanishes exactly when $`K` is empty, so distinct clopen
+parts have distinct Riesz idempotents.
 
-The idempotent `p = rieszIdempotent a K` cuts out the part `K` of the spectrum: in the corner
-ring `p A p` (`IsIdempotentElem.Corner`), whose unit is `p`, the compression of `μ - a` is a
-unit exactly when `μ ∉ K` (`TauCeti.isUnit_compress_rieszIdempotent_iff`), so the spectrum of
-the compression of `a` in this corner is `K` (`TauCeti.spectrum_compress_rieszIdempotent`).
-Equivalently, `(μ - a) p + (1 - p)` is a unit of `A` exactly when `μ ∉ K`.
+The idempotent $`p = \operatorname{rieszIdempotent}(a, K)` cuts out the part $`K` of the spectrum:
+in the corner ring $`p A p` ({name}`IsIdempotentElem.Corner`), whose unit is $`p`, the compression
+of $`\mu - a` is a unit exactly when $`\mu \notin K`
+({forward}`TauCeti.isUnit_compress_rieszIdempotent_iff`), so the spectrum of the compression of $`a`
+in this corner is $`K` ({forward}`TauCeti.spectrum_compress_rieszIdempotent`). Equivalently,
+$`(\mu - a) p + (1 - p)` is a unit of $`A` exactly when $`\mu \notin K`.
 
-When `K` is the part `{μ}` of the spectrum, this pins `p` down: `a - μ` is quasinilpotent on the
-range of `p` and invertible on the range of `1 - p`, and these two properties characterize `p`
-among the idempotents commuting with `a` (`TauCeti.rieszIdempotent_eq_iff`). For a compact operator
-and `μ ≠ 0`, this identifies `p` with the projection of the stable Riesz splitting of `T - μ`
-(`IsCompactOperator.exists_forall_range_rieszIdempotent_eq_ker_pow`).
+When $`K` is the part $`\{\mu\}` of the spectrum, this pins $`p` down: $`a - \mu` is quasinilpotent
+on the range of $`p` and invertible on the range of $`1 - p`, and these two properties characterize
+$`p` among the idempotents commuting with $`a` ({forward}`TauCeti.rieszIdempotent_eq_iff`). For a
+compact operator and $`\mu \ne 0`, this identifies $`p` with the projection of the stable Riesz
+splitting of $`T - \mu`
+({name (scope := "TauCeti.Analysis.Normed.Operator.Compact.SpectralProjection")}`IsCompactOperator.exists_forall_range_rieszIdempotent_eq_ker_pow`).
 
-For a bounded operator `T` on a complex Banach space, the ranges of the Riesz idempotents of `K`
+For a bounded operator $`T` on a complex Banach space, the ranges of the Riesz idempotents of $`K`
 and of its complement are closed topological complements, each invariant under every operator
-commuting with `T`. Hence an operator with disconnected spectrum has a nonzero proper closed
+commuting with $`T`. Hence an operator with disconnected spectrum has a nonzero proper closed
 hyperinvariant subspace.
 
 ## Main results
 
-* `TauCeti.rieszIdempotent`: the Riesz idempotent of a clopen part of the spectrum, with its
-  contour-integral formula `TauCeti.rieszIdempotent_eq_integral`.
-* `TauCeti.rieszIdempotent_inf`, `TauCeti.rieszIdempotent_compl`,
-  `TauCeti.rieszIdempotent_mul_rieszIdempotent_of_disjoint` and
-  `TauCeti.sum_rieszIdempotent_eq_one`: products, complements, orthogonality and sum one.
-* `TauCeti.orthogonalIdempotents_rieszIdempotent` and
-  `TauCeti.completeOrthogonalIdempotents_rieszIdempotent`: the same facts in the language of
-  Mathlib's `OrthogonalIdempotents` and `CompleteOrthogonalIdempotents`.
-* `Commute.rieszIdempotent_right`: commutation with the commutant of `a`.
-* `TauCeti.rieszIdempotent_eq_zero_iff` and `TauCeti.rieszIdempotent_eq_one_iff`, and the
-  injectivity of `K ↦ rieszIdempotent a K` (`TauCeti.rieszIdempotent_injective`).
-* `TauCeti.isUnit_sub_mul_rieszIdempotent_add_iff` and
-  `TauCeti.isUnit_compress_rieszIdempotent_iff`: the corner spectrum of `a` cut out by
-  `rieszIdempotent a K` is `K`, stated as an equality in
-  `TauCeti.spectrum_compress_rieszIdempotent`.
-* `TauCeti.spectralRadius_sub_mul_rieszIdempotent_eq_zero`,
-  `TauCeti.isUnit_sub_mul_one_sub_rieszIdempotent_add` and `TauCeti.rieszIdempotent_eq_iff`: the
-  Riesz idempotent of `{μ}` is the unique idempotent commuting with `a` on whose range `a - μ` is
-  quasinilpotent and on whose complementary range it is invertible.
-* `ContinuousLinearMap.ker_rieszIdempotent`,
-  `ContinuousLinearMap.isTopCompl_range_rieszIdempotent_range_rieszIdempotent_compl` and
-  `Commute.range_rieszIdempotent_mem_invtSubmodule`: the spectral decomposition of a bounded
-  operator into closed hyperinvariant subspaces.
-* `exists_isClosed_ne_bot_ne_top_forall_commute_mem_invtSubmodule_of_not_isPreconnected`
-  (in the `ContinuousLinearMap` namespace): an operator with disconnected spectrum has a
+* {forward}`TauCeti.rieszIdempotent`: the Riesz idempotent of a clopen part of the spectrum, with
+  its contour-integral formula {forward}`TauCeti.rieszIdempotent_eq_integral`.
+* {forward}`TauCeti.rieszIdempotent_inf`, {forward}`TauCeti.rieszIdempotent_compl`,
+  {forward}`TauCeti.rieszIdempotent_mul_rieszIdempotent_of_disjoint` and
+  {forward}`TauCeti.sum_rieszIdempotent_eq_one`: products, complements, orthogonality and sum one.
+* {forward}`TauCeti.orthogonalIdempotents_rieszIdempotent` and
+  {forward}`TauCeti.completeOrthogonalIdempotents_rieszIdempotent`: the same facts in the language
+  of Mathlib's {name}`OrthogonalIdempotents` and {name}`CompleteOrthogonalIdempotents`.
+* {forward}`Commute.rieszIdempotent_right`: commutation with the commutant of $`a`.
+* {forward}`TauCeti.rieszIdempotent_eq_zero_iff` and {forward}`TauCeti.rieszIdempotent_eq_one_iff`,
+  and the injectivity of $`K \mapsto \operatorname{rieszIdempotent}(a, K)`
+  ({forward}`TauCeti.rieszIdempotent_injective`).
+* {forward}`TauCeti.isUnit_sub_mul_rieszIdempotent_add_iff` and
+  {forward}`TauCeti.isUnit_compress_rieszIdempotent_iff`: the corner spectrum of $`a` cut out by
+  $`\operatorname{rieszIdempotent}(a, K)` is $`K`, stated as an equality in
+  {forward}`TauCeti.spectrum_compress_rieszIdempotent`.
+* {forward}`TauCeti.spectralRadius_sub_mul_rieszIdempotent_eq_zero`,
+  {forward}`TauCeti.isUnit_sub_mul_one_sub_rieszIdempotent_add` and
+  {forward}`TauCeti.rieszIdempotent_eq_iff`: the Riesz idempotent of $`\{\mu\}` is the unique
+  idempotent commuting with $`a` on whose range $`a - \mu` is quasinilpotent and on whose
+  complementary range it is invertible.
+* {forward}`ContinuousLinearMap.ker_rieszIdempotent`,
+  {forward}`ContinuousLinearMap.isTopCompl_range_rieszIdempotent_range_rieszIdempotent_compl` and
+  {forward}`Commute.range_rieszIdempotent_mem_invtSubmodule`: the spectral decomposition of a
+  bounded operator into closed hyperinvariant subspaces.
+* {forward (full := ContinuousLinearMap.exists_isClosed_ne_bot_ne_top_forall_commute_mem_invtSubmodule_of_not_isPreconnected)}`exists_isClosed_ne_bot_ne_top_forall_commute_mem_invtSubmodule_of_not_isPreconnected`
+  (in the {name}`ContinuousLinearMap` namespace): an operator with disconnected spectrum has a
   nonzero proper closed hyperinvariant subspace.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.4.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, VII.4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.4.
+* J. B. Conway, _A Course in Functional Analysis_, second edition, VII.4.
 -/
 
 public noncomputable section
@@ -93,8 +101,8 @@ open holomorphicGerms
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- The **Riesz idempotent** of a clopen part `K` of the spectrum of `a`: the value of the
-holomorphic calculus at a function equal to `1` near `K` and to `0` near the rest of the
+/-- The *Riesz idempotent* of a clopen part {lean}`K` of the spectrum of {lean}`a`: the value of the
+holomorphic calculus at a function equal to $`1` near {lean}`K` and to $`0` near the rest of the
 spectrum. -/
 def rieszIdempotent (a : A) (K : Clopens (spectrum ℂ a)) : A :=
   holomorphicCalculus a (indicator K)
@@ -107,9 +115,10 @@ theorem isIdempotentElem_rieszIdempotent (a : A) (K : Clopens (spectrum ℂ a)) 
   (isIdempotentElem_indicator K).map _
 
 open Complex Real in
-/-- **Riesz integral formula.** If `χ` is holomorphic and idempotent on an open neighbourhood `U`
-of the spectrum and equals `1` on the spectrum exactly on `K`, the Riesz idempotent of `K` is
-`(2πi)⁻¹ ∫_Γ χ(z) (z1 - a)⁻¹ dz` for any admissible cycle `Γ` in `U` around the spectrum. -/
+/-- *Riesz integral formula.* If {lean}`χ` is holomorphic and idempotent on an open neighbourhood
+{lean}`U` of the spectrum and equals $`1` on the spectrum exactly on {lean}`K`, the Riesz idempotent
+of {lean}`K` is $`(2\pi i)^{-1} \int_\Gamma \chi(z) (z 1 - a)^{-1} \, dz` for any admissible cycle
+{lean}`Γ` in {lean}`U` around the spectrum. -/
 theorem rieszIdempotent_eq_integral (a : A) (K : Clopens (spectrum ℂ a)) {U : Set ℂ}
     (hU : IsOpen U) (ha : spectrum ℂ a ⊆ U) {χ : ℂ → ℂ} (hχ : DifferentiableOn ℂ χ U)
     (hidem : ∀ z ∈ U, IsIdempotentElem (χ z))
@@ -163,7 +172,7 @@ theorem rieszIdempotent_finsetSup (a : A) {ι : Type*} {t : Finset ι}
     rieszIdempotent a (t.sup K) = ∑ i ∈ t, rieszIdempotent a (K i) := by
   simp [rieszIdempotent_def, indicator_finsetSup hK]
 
-/-- The Riesz idempotents of a finite partition of the spectrum into clopen parts sum to `1`. -/
+/-- The Riesz idempotents of a finite partition of the spectrum into clopen parts sum to $`1`. -/
 theorem sum_rieszIdempotent_eq_one (a : A) {ι : Type*} [Fintype ι]
     {K : ι → Clopens (spectrum ℂ a)} (hK : Pairwise (Disjoint on K))
     (hcover : ∀ x : spectrum ℂ a, ∃ i, x ∈ K i) :
@@ -195,7 +204,7 @@ end TauCeti
 
 open TauCeti
 
-/-- Every element commuting with `a` commutes with the Riesz idempotents of `a`. -/
+/-- Every element commuting with {lean}`a` commutes with the Riesz idempotents of {lean}`a`. -/
 theorem Commute.rieszIdempotent_right {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] {a b : A} (hb : Commute b a) (K : Clopens (spectrum ℂ a)) :
     Commute b (rieszIdempotent a K) :=
@@ -211,7 +220,8 @@ theorem commute_rieszIdempotent (a : A) (K : Clopens (spectrum ℂ a)) :
     Commute a (rieszIdempotent a K) :=
   (Commute.refl a).rieszIdempotent_right K
 
-/-- `1` lies in the spectrum of the Riesz idempotent of `K` exactly when `K` is nonempty. -/
+/-- $`1` lies in the spectrum of the Riesz idempotent of {lean}`K` exactly when {lean}`K` is
+nonempty. -/
 theorem one_mem_spectrum_rieszIdempotent_iff (a : A) (K : Clopens (spectrum ℂ a)) :
     1 ∈ spectrum ℂ (rieszIdempotent a K) ↔ K ≠ ⊥ := by
   rw [rieszIdempotent_def, spectrum_holomorphicCalculus, spectrum_eq]
@@ -220,8 +230,8 @@ theorem one_mem_spectrum_rieszIdempotent_iff (a : A) (K : Clopens (spectrum ℂ 
   · simp [hK, ← SetLike.mem_coe] at hxK
   · exact eq_empty_of_forall_notMem fun y hy ↦ h y ⟨y.property, hy⟩
 
-/-- `0` lies in the spectrum of the Riesz idempotent of `K` exactly when `K` is not the whole
-spectrum. -/
+/-- $`0` lies in the spectrum of the Riesz idempotent of {lean}`K` exactly when {lean}`K` is not the
+whole spectrum. -/
 theorem zero_mem_spectrum_rieszIdempotent_iff (a : A) (K : Clopens (spectrum ℂ a)) :
     0 ∈ spectrum ℂ (rieszIdempotent a K) ↔ K ≠ ⊤ := by
   rw [rieszIdempotent_def, spectrum_holomorphicCalculus, spectrum_eq]
@@ -239,7 +249,7 @@ theorem rieszIdempotent_eq_zero_iff (a : A) (K : Clopens (spectrum ℂ a)) :
   rw [h, spectrum.mem_iff] at h1
   simp at h1
 
-/-- A Riesz idempotent is `1` exactly when its part of the spectrum is the whole spectrum. -/
+/-- A Riesz idempotent is $`1` exactly when its part of the spectrum is the whole spectrum. -/
 @[simp]
 theorem rieszIdempotent_eq_one_iff (a : A) (K : Clopens (spectrum ℂ a)) :
     rieszIdempotent a K = 1 ↔ K = ⊤ := by
@@ -259,8 +269,8 @@ theorem rieszIdempotent_inj {a : A} {K L : Clopens (spectrum ℂ a)} :
     rieszIdempotent a K = rieszIdempotent a L ↔ K = L :=
   (rieszIdempotent_injective a).eq_iff
 
-/-- **Corner spectrum**, unit form: for `p = rieszIdempotent a K`, the element
-`(μ - a) p + (1 - p)` is a unit exactly when `μ` lies outside `K`. -/
+/-- *Corner spectrum*, unit form: for $`p = \operatorname{rieszIdempotent}(a, K)`, the element
+$`(\mu - a) p + (1 - p)` is a unit exactly when {lean}`μ` lies outside {lean}`K`. -/
 theorem isUnit_sub_mul_rieszIdempotent_add_iff (a : A) (K : Clopens (spectrum ℂ a)) (μ : ℂ) :
     IsUnit ((algebraMap ℂ A μ - a) * rieszIdempotent a K + (1 - rieszIdempotent a K)) ↔
       μ ∉ ((↑) '' (K : Set (spectrum ℂ a)) : Set ℂ) := by
@@ -276,9 +286,10 @@ theorem isUnit_sub_mul_rieszIdempotent_add_iff (a : A) (K : Clopens (spectrum �
     · simpa [eval_indicator_of_mem hxK, sub_eq_zero] using fun h' ↦ h _ hxK h'.symm
     · simp [eval_indicator_of_notMem hxK]
 
-/-- **Corner spectrum**: for `p = rieszIdempotent a K`, the compression `p (μ - a) p` of `μ - a`
-is a unit of the corner ring `p A p`, whose unit is `p`, exactly when `μ` lies outside `K`. Thus
-the spectrum of `a` in this corner is `K` (`TauCeti.spectrum_compress_rieszIdempotent`). -/
+/-- *Corner spectrum*: for $`p = \operatorname{rieszIdempotent}(a, K)`, the compression
+$`p (\mu - a) p` of $`\mu - a` is a unit of the corner ring $`p A p`, whose unit is $`p`, exactly
+when {lean}`μ` lies outside {lean}`K`. Thus the spectrum of {lean}`a` in this corner is {lean}`K`
+({forward}`TauCeti.spectrum_compress_rieszIdempotent`). -/
 theorem isUnit_compress_rieszIdempotent_iff (a : A) (K : Clopens (spectrum ℂ a)) (μ : ℂ) :
     IsUnit ((isIdempotentElem_rieszIdempotent a K).compress (algebraMap ℂ A μ - a)) ↔
       μ ∉ ((↑) '' (K : Set (spectrum ℂ a)) : Set ℂ) := by
@@ -286,8 +297,8 @@ theorem isUnit_compress_rieszIdempotent_iff (a : A) (K : Clopens (spectrum ℂ a
     ((Algebra.commute_algebraMap_left μ _).sub_left (commute_rieszIdempotent a K)).symm,
     add_comm, isUnit_sub_mul_rieszIdempotent_add_iff]
 
-/-- **Exact corner spectrum**: for `p = rieszIdempotent a K`, the spectrum of the compression
-`p a p` of `a` in the corner ring `p A p` is `K`. -/
+/-- *Exact corner spectrum*: for $`p = \operatorname{rieszIdempotent}(a, K)`, the spectrum of the
+compression $`p a p` of {lean}`a` in the corner ring $`p A p` is {lean}`K`. -/
 theorem spectrum_compress_rieszIdempotent (a : A) (K : Clopens (spectrum ℂ a)) :
     spectrum ℂ ((isIdempotentElem_rieszIdempotent a K).compress a) =
       ((↑) '' (K : Set (spectrum ℂ a)) : Set ℂ) := by
@@ -295,8 +306,9 @@ theorem spectrum_compress_rieszIdempotent (a : A) (K : Clopens (spectrum ℂ a))
   rw [spectrum.mem_iff, ← IsIdempotentElem.compress_algebraMap, ← IsIdempotentElem.compress_sub,
     isUnit_compress_rieszIdempotent_iff, not_not]
 
-/-- If the part `K` of the spectrum lies in `{μ}`, then `a - μ` is quasinilpotent on the range of
-`p = rieszIdempotent a K`: the spectral radius of `(μ - a) p` vanishes. -/
+/-- If the part {lean}`K` of the spectrum lies in $`\{\mu\}`, then $`a - \mu` is quasinilpotent on
+the range of $`p = \operatorname{rieszIdempotent}(a, K)`: the spectral radius of $`(\mu - a) p`
+vanishes. -/
 theorem spectralRadius_sub_mul_rieszIdempotent_eq_zero (a : A) {K : Clopens (spectrum ℂ a)}
     {μ : ℂ} (hK : ∀ x ∈ K, (x : ℂ) = μ) :
     spectralRadius ℂ ((algebraMap ℂ A μ - a) * rieszIdempotent a K) = 0 := by
@@ -311,9 +323,9 @@ theorem spectralRadius_sub_mul_rieszIdempotent_eq_zero (a : A) {K : Clopens (spe
   · simp [eval_indicator_of_mem hxK, ← hK _ hxK]
   · simp [eval_indicator_of_notMem hxK]
 
-/-- If the part `K` of the spectrum contains `μ` whenever `μ` is a spectral value, then `a - μ`
-is invertible on the range of `1 - p` for `p = rieszIdempotent a K`: the element
-`(μ - a) (1 - p) + p` is a unit. -/
+/-- If the part {lean}`K` of the spectrum contains {lean}`μ` whenever {lean}`μ` is a spectral value,
+then $`a - \mu` is invertible on the range of $`1 - p` for
+$`p = \operatorname{rieszIdempotent}(a, K)`: the element $`(\mu - a) (1 - p) + p` is a unit. -/
 theorem isUnit_sub_mul_one_sub_rieszIdempotent_add (a : A) {K : Clopens (spectrum ℂ a)} {μ : ℂ}
     (hK : ∀ x : spectrum ℂ a, (x : ℂ) = μ → x ∈ K) :
     IsUnit ((algebraMap ℂ A μ - a) * (1 - rieszIdempotent a K) + rieszIdempotent a K) := by
@@ -321,10 +333,10 @@ theorem isUnit_sub_mul_one_sub_rieszIdempotent_add (a : A) {K : Clopens (spectru
     (SetLike.mem_coe.mp hx : x ∈ Kᶜ) (hK x hxμ)
   rwa [rieszIdempotent_compl, sub_sub_cancel] at h
 
-/-- **The Riesz idempotent of an isolated point.** Let `K` be the part `{μ}` of the spectrum of
-`a`, empty when `μ` is not a spectral value. Then `q` is the Riesz idempotent of `K` exactly when
-`q` is an idempotent commuting with `a` such that `a - μ` is quasinilpotent on the range of `q`
-and invertible on the range of `1 - q`. -/
+/-- *The Riesz idempotent of an isolated point.* Let {lean}`K` be the part $`\{\mu\}` of the
+spectrum of {lean}`a`, empty when {lean}`μ` is not a spectral value. Then {lean}`q` is the Riesz
+idempotent of {lean}`K` exactly when {lean}`q` is an idempotent commuting with {lean}`a` such that
+$`a - \mu` is quasinilpotent on the range of {lean}`q` and invertible on the range of $`1 - q`. -/
 theorem rieszIdempotent_eq_iff (a : A) {K : Clopens (spectrum ℂ a)} {μ : ℂ}
     (hK : ∀ x : spectrum ℂ a, x ∈ K ↔ (x : ℂ) = μ) {q : A} :
     rieszIdempotent a K = q ↔ IsIdempotentElem q ∧ Commute q a ∧
@@ -359,8 +371,8 @@ theorem rieszIdempotent_eq_iff (a : A) {K : Clopens (spectrum ℂ a)} {μ : ℂ}
 
 end TauCeti
 
-/-- The range of the Riesz idempotent of `K` is invariant under every operator commuting with
-`T`: it is a hyperinvariant subspace of `T`. -/
+/-- The range of the Riesz idempotent of {lean}`K` is invariant under every operator commuting with
+{lean}`T`: it is a hyperinvariant subspace of {lean}`T`. -/
 theorem Commute.range_rieszIdempotent_mem_invtSubmodule {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {T S : E →L[ℂ] E} (hS : Commute S T)
     (K : Clopens (spectrum ℂ T)) :
@@ -374,8 +386,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
 
 open Module.End
 
-/-- The kernel of the Riesz idempotent of `K` is the range of the Riesz idempotent of the
-complementary part `Kᶜ` of the spectrum. -/
+/-- The kernel of the Riesz idempotent of {lean}`K` is the range of the Riesz idempotent of the
+complementary part $`K^c` of the spectrum. -/
 theorem ker_rieszIdempotent (T : E →L[ℂ] E) (K : Clopens (spectrum ℂ T)) :
     (rieszIdempotent T K).ker = (rieszIdempotent T Kᶜ).range := by
   have hP : IsIdempotentElem ((rieszIdempotent T K : E →L[ℂ] E) : E →ₗ[ℂ] E) :=
@@ -383,10 +395,10 @@ theorem ker_rieszIdempotent (T : E →L[ℂ] E) (K : Clopens (spectrum ℂ T)) :
   rw [rieszIdempotent_compl, LinearMap.IsIdempotentElem.ker_eq_range_one_sub hP, toLinearMap_sub,
     toLinearMap_one]
 
-/-- **Spectral decomposition** of a bounded operator: for a clopen part `K` of the spectrum of
-`T`, the ranges of the Riesz idempotents of `K` and of its complement are topological
+/-- *Spectral decomposition* of a bounded operator: for a clopen part {lean}`K` of the spectrum of
+{lean}`T`, the ranges of the Riesz idempotents of {lean}`K` and of its complement are topological
 complements. Both are closed and hyperinvariant
-(`Commute.range_rieszIdempotent_mem_invtSubmodule`). -/
+({name}`Commute.range_rieszIdempotent_mem_invtSubmodule`). -/
 theorem isTopCompl_range_rieszIdempotent_range_rieszIdempotent_compl (T : E →L[ℂ] E)
     (K : Clopens (spectrum ℂ T)) :
     Submodule.IsTopCompl (rieszIdempotent T K).range (rieszIdempotent T Kᶜ).range :=

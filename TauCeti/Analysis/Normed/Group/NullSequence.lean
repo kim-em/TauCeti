@@ -8,18 +8,21 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Data.Set.Countable
 import TauCeti.Order.Filter.Cofinite.Seq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null sequences
 
-In a seminormed commutative group, the tail suprema `⨆ j, ‖u (N + j) - v‖` of a sequence `u`
-converging to `v` form a null sequence (`Filter.Tendsto.tendsto_iSup_norm_add_sub`).
+In a seminormed commutative group, the tail suprema $`\sup_j \|u(N + j) - v\|` of a sequence $`u`
+converging to $`v` form a null sequence ({forward}`Filter.Tendsto.tendsto_iSup_norm_add_sub`).
 
 ## Assembling null sequences from countably many finite sets
 
 In a seminormed group, countably many finite sets whose norms are bounded by a sequence tending
-to `0`, together with one further finite set, can all be listed in the range of a single sequence
-tending to `0`. This is how null sequences are built from finite nets at shrinking scales, as in
+to $`0`, together with one further finite set, can all be listed in the range of a single sequence
+tending to $`0`. This is how null sequences are built from finite nets at shrinking scales, as in
 Grothendieck's compactness lemma.
 -/
 
@@ -27,7 +30,7 @@ public section
 
 open Filter Metric Set Topology
 
-/-- If `u n → v`, the tail suprema `⨆ j, ‖u (N + j) - v‖` tend to `0`. -/
+/-- If $`u n \to v`, the tail suprema $`\sup_j \|u(N + j) - v\|` tend to $`0`. -/
 theorem Filter.Tendsto.tendsto_iSup_norm_add_sub {F : Type*} [SeminormedAddCommGroup F]
     {u : ℕ → F} {v : F} (h : Tendsto u atTop (𝓝 v)) :
     Tendsto (fun N ↦ ⨆ j, ‖u (N + j) - v‖) atTop (𝓝 0) := by
@@ -43,9 +46,9 @@ variable {E : Type*} [SeminormedAddGroup E]
 
 namespace TauCeti
 
-/-- Countably many finite sets, the `k`-th inside the closed ball of radius `r k → 0` about the
+/-- Countably many finite sets, the $`k`-th inside the closed ball of radius $`r k \to 0` about the
 origin, together with one further finite set, lie in the range of a single sequence tending
-to `0`. -/
+to $`0`. -/
 theorem exists_tendsto_zero_union_iUnion_subset_range {A : Set E} {B : ℕ → Set E}
     {r : ℕ → ℝ} (hA : A.Finite) (hB : ∀ k, (B k).Finite) (hBr : ∀ k, ∀ z ∈ B k, ‖z‖ ≤ r k)
     (hr : Tendsto r atTop (𝓝 0)) :

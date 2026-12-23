@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Meromorphic.Continuation
 import TauCeti.Analysis.Meromorphic.Conj
 
+set_option doc.verso true
+
 /-!
 # Reflection of meromorphic continuation
 

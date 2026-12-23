@@ -11,42 +11,48 @@ import Mathlib.Topology.Algebra.Module.TransferInstance
 import TauCeti.Analysis.Calculus.MeanValue.Quadratic
 import TauCeti.Analysis.Normed.Group.RelativeApproximation
 import TauCeti.Analysis.Normed.Operator.ApproximateInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine-covariant local Newton theorem
 
-Let `f : E → F` have an invertible derivative `f' x` at every point `x` of a set `D ⊆ E`,
-satisfying the affine-covariant Lipschitz condition
-`‖f'(x)⁻¹ (f'(y) - f'(x)) (y - x)‖ ≤ ω ‖y - x‖²` for `x, y ∈ D`. If `x⋆` is a zero of `f` and
-the segment `[x, x⋆]` lies in `D`, one Newton step from `x` satisfies
-`‖N(x) - x⋆‖ ≤ (ω / 2) ‖x - x⋆‖²`. Hence the Newton iterates from `x₀ ∈ D` with
-`ρ = ‖x₀ - x⋆‖ < 2 / ω` and `B(x⋆, ρ) ⊆ D` stay in `D` and converge quadratically to `x⋆`, and
-for convex `D ∋ x⋆` the zero `x⋆` is the only zero of `f` in `D ∩ B(x⋆, 2 / ω)` with invertible
-derivative. The convergence theorem needs neither convexity of `D` nor `x⋆ ∈ D`: the segments
-from the iterates to `x⋆` lie in `B(x⋆, ρ)` apart from their first endpoint.
+Let $`f : E \to F` have an invertible derivative $`f'(x)` at every point $`x` of a set
+$`D \subseteq E`, satisfying the affine-covariant Lipschitz condition
+$`\|f'(x)^{-1} (f'(y) - f'(x)) (y - x)\| \le \omega \|y - x\|^2` for $`x, y \in D`. If $`x^\star` is
+a zero of $`f` and the segment $`[x, x^\star]` lies in $`D`, one Newton step from $`x` satisfies
+$`\|N(x) - x^\star\| \le (\omega / 2) \|x - x^\star\|^2`. Hence the Newton iterates from
+$`x_0 \in D` with $`\rho = \|x_0 - x^\star\| < 2 / \omega` and $`B(x^\star, \rho) \subseteq D` stay
+in $`D` and converge quadratically to $`x^\star`, and for convex $`D \ni x^\star` the zero
+$`x^\star` is the only zero of $`f` in $`D \cap B(x^\star, 2 / \omega)` with invertible derivative.
+The convergence theorem needs neither convexity of $`D` nor $`x^\star \in D`: the segments from the
+iterates to $`x^\star` lie in $`B(x^\star, \rho)` apart from their first endpoint.
 
 The one-step estimate applies the mean value inequality to
-`g(t) = f'(x)⁻¹ (f(x + t h) - f(x) - t f'(x) h)` with `h = x⋆ - x`, whose derivative is bounded by
-`ω t ‖h‖²`, so `‖g(1)‖ ≤ (ω / 2) ‖h‖²`; no integral is used, so neither space needs to be
-complete.
+$`g(t) = f'(x)^{-1} (f(x + t h) - f(x) - t f'(x) h)` with $`h = x^\star - x`, whose derivative is
+bounded by $`\omega t \|h\|^2`, so $`\|g(1)\| \le (\omega / 2) \|h\|^2`; no integral is used, so
+neither space needs to be complete.
 
 ## Main results
 
-* `StarConvex.newtonMap_bounds_of_affineCovariant` bounds the step when the normalized
+* {forward}`StarConvex.newtonMap_bounds_of_affineCovariant` bounds the step when the normalized
   derivative is close to the identity. At points of continuity in the closure it also
   bounds the new residual or the distance to a zero.
-* `TauCeti.norm_newtonMap_sub_le_of_affineCovariant`: the one-step estimate
-  `‖newtonMap f x - x⋆‖ ≤ (ω / 2) ‖x - x⋆‖²`.
-* `TauCeti.newtonSeq_mem_and_norm_sub_le_of_affineCovariant`: the iterates stay in `D` and
-  satisfy the a priori bound `(ω / 2) ‖x_k - x⋆‖ ≤ ((ω / 2) ‖x₀ - x⋆‖) ^ (2 ^ k)`.
-* `TauCeti.newtonSeq_affineCovariant`: the Newton iterates stay in `D`, satisfy the quadratic
-  error bound, lie in `B(x⋆, ρ)` from the first step on when `x₀ ≠ x⋆`, and converge to `x⋆`.
-* `TauCeti.eq_of_affineCovariant_of_eq_zero`: for convex `D ∋ x⋆`, `x⋆` is the only zero of `f`
-  in `D ∩ B(x⋆, 2 / ω)` with invertible derivative.
+* {forward}`TauCeti.norm_newtonMap_sub_le_of_affineCovariant`: the one-step estimate
+  $`\|\operatorname{newtonMap}(f, x) - x^\star\| \le (\omega / 2) \|x - x^\star\|^2`.
+* {forward}`TauCeti.newtonSeq_mem_and_norm_sub_le_of_affineCovariant`: the iterates stay in $`D` and
+  satisfy the a priori bound
+  $`(\omega / 2) \|x_k - x^\star\| \le ((\omega / 2) \|x_0 - x^\star\|)^{2^k}`.
+* {forward}`TauCeti.newtonSeq_affineCovariant`: the Newton iterates stay in $`D`, satisfy the
+  quadratic error bound, lie in $`B(x^\star, \rho)` from the first step on when $`x_0 \ne x^\star`,
+  and converge to $`x^\star`.
+* {forward}`TauCeti.eq_of_affineCovariant_of_eq_zero`: for convex $`D \ni x^\star`, $`x^\star` is
+  the only zero of $`f` in $`D \cap B(x^\star, 2 / \omega)` with invertible derivative.
 
 ## References
 
-* P. Deuflhard, A. Hohmann, *Numerical Analysis in Modern Scientific Computing: An Introduction*,
+* P. Deuflhard, A. Hohmann, _Numerical Analysis in Modern Scientific Computing: An Introduction_,
   2nd ed., Texts in Applied Mathematics 43, Springer, 2003, Theorem 4.10, pp. 88–89.
 * P. Deuflhard, *Newton Methods for Nonlinear Problems: Affine Invariance and Adaptive
   Algorithms*, Springer Series in Computational Mathematics 35, Springer, 2011, Theorem 2.3,
@@ -66,12 +72,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]
 
 open ContinuousLinearMap in
-/-- **Newton step with an approximate linearization.** Suppose `D` is star-convex about
-`x`, and `f` has derivative `f' x` at `x` and derivative `f' w` within `D` at each `w ∈ D`.
-Suppose geometric series of operators of norm less than one converge on `E` and
-`‖A⁻¹ ∘ f' x - 1‖ ≤ c < 1`. A directional bound on `D` controls the distance from the
-new iterate to each zero in the closure where `f` is continuous within `D`. The residual
-bound requires `newtonMap f x ∈ closure D` and continuity of `f` there within `D`. -/
+/-- *Newton step with an approximate linearization.* Suppose {lean}`D` is star-convex about
+{lean}`x`, and {lean}`f` has derivative {lean}`f' x` at {lean}`x` and derivative $`f'(w)` within
+{lean}`D` at each $`w \in D`. Suppose geometric series of operators of norm less than one converge
+on {lean}`E` and $`\|A^{-1} \circ f' x - 1\| \le c < 1`. A directional bound on {lean}`D` controls
+the distance from the new iterate to each zero in the closure where {lean}`f` is continuous within
+{lean}`D`. The residual bound requires {lean}`newtonMap f x ∈ closure D` and continuity of {lean}`f`
+there within {lean}`D`. -/
 theorem _root_.StarConvex.newtonMap_bounds_of_affineCovariant
     [HasSummableGeomSeries (E →L[ℝ] E)]
     {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E} {L c : ℝ} {x : E} {A : E ≃L[ℝ] F}
@@ -117,10 +124,11 @@ end
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **One affine-covariant Newton step.** Let the segment `[x, x⋆]` lie in `D`, `f` have
-derivative `f' y` at every `y ∈ D`, `f' x` be invertible, and
-`‖f'(x)⁻¹ (f'(y) - f'(x)) (y - x)‖ ≤ ω ‖y - x‖²` for `y ∈ D`. If `x⋆` is a zero of `f`, then
-`‖newtonMap f x - x⋆‖ ≤ (ω / 2) ‖x - x⋆‖²`. -/
+/-- *One affine-covariant Newton step.* Let the segment $`[x, x^\star]` lie in {lean}`D`, {lean}`f`
+have derivative $`f'(y)` at every $`y \in D`, {lean}`f' x` be invertible, and
+$`\|f'(x)^{-1} (f'(y) - f'(x)) (y - x)\| \le \omega \|y - x\|^2` for $`y \in D`. If $`x^\star` is a
+zero of {lean}`f`, then
+$`\|\operatorname{newtonMap}(f, x) - x^\star\| \le (\omega / 2) \|x - x^\star\|^2`. -/
 theorem norm_newtonMap_sub_le_of_affineCovariant {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E}
     {ω : ℝ} {x xStar : E} (hS : segment ℝ x xStar ⊆ D) (hf : ∀ y ∈ D, HasFDerivAt f (f' y) y)
     (hinv : (f' x).IsInvertible)
@@ -135,7 +143,8 @@ theorem norm_newtonMap_sub_le_of_affineCovariant {f : E → F} {f' : E → E →
     abel
   rwa [h1, norm_sub_rev xStar] at key
 
-/-- The rate `q = (ω / 2) ρ` of the affine-covariant Newton iteration from `ρ < 2 / ω`. -/
+/-- The rate $`q = (\omega / 2) \rho` of the affine-covariant Newton iteration from
+$`\rho < 2 / \omega`. -/
 private lemma affineCovariant_rate {ω ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 2 / ω) :
     0 < ω ∧ 0 ≤ ω / 2 * ρ ∧ ω / 2 * ρ < 1 := by
   have hω : 0 < ω := (div_pos_iff_of_pos_left two_pos).1 (hρ0.trans_lt hρ)
@@ -144,19 +153,22 @@ private lemma affineCovariant_rate {ω ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 2
   linarith
 
 omit [NormedSpace ℝ E] in
-/-- An a priori bound `(ω / 2) ‖y - x⋆‖ ≤ q ^ (2 ^ (k + 1))` with `0 < q = (ω / 2) ρ < 1` puts `y`
-in the open ball `B(x⋆, ρ)` when `ω > 0`. -/
+/-- An a priori bound $`(\omega / 2) \|y - x^\star\| \le q^{2^{k + 1}}` with
+$`0 < q = (\omega / 2) \rho < 1` puts {lean}`y` in the open ball $`B(x^\star, \rho)` when
+$`\omega > 0`. -/
 private lemma mem_ball_of_affineCovariant_bound {ω ρ : ℝ} {y xStar : E} (k : ℕ)
     (hω : 0 < ω) (h0 : 0 < ω / 2 * ρ) (hq1 : ω / 2 * ρ < 1)
     (hy : ω / 2 * ‖y - xStar‖ ≤ (ω / 2 * ρ) ^ 2 ^ (k + 1)) : y ∈ ball xStar ρ := by
   refine mem_ball_iff_norm.2 (lt_of_mul_lt_mul_left ?_ (by positivity : 0 ≤ ω / 2))
   exact hy.trans_lt (pow_lt_self_of_lt_one₀ h0 hq1 (Nat.one_lt_two_pow (Nat.succ_ne_zero k)))
 
-/-- **A priori bound of the affine-covariant Newton iteration.** Let `f` have invertible derivative
-`f' x` at every `x ∈ D`, with `‖f'(x)⁻¹ (f'(y) - f'(x)) (y - x)‖ ≤ ω ‖y - x‖²` for `x, y ∈ D`, and
-let `x⋆` be a zero of `f`. From `x₀ ∈ D` with `ρ = ‖x₀ - x⋆‖ < 2 / ω` and `B(x⋆, ρ) ⊆ D`, the
-Newton iterates stay in `D`, satisfy `‖x_{k+1} - x⋆‖ ≤ (ω / 2) ‖x_k - x⋆‖²` and
-`(ω / 2) ‖x_k - x⋆‖ ≤ ((ω / 2) ρ) ^ (2 ^ k)`. `D` need not be convex. -/
+/-- *A priori bound of the affine-covariant Newton iteration.* Let {lean}`f` have invertible
+derivative $`f'(x)` at every $`x \in D`, with
+$`\|f'(x)^{-1} (f'(y) - f'(x)) (y - x)\| \le \omega \|y - x\|^2` for $`x, y \in D`, and let
+$`x^\star` be a zero of {lean}`f`. From $`x_0 \in D` with $`\rho = \|x_0 - x^\star\| < 2 / \omega`
+and $`B(x^\star, \rho) \subseteq D`, the Newton iterates stay in {lean}`D`, satisfy
+$`\|x_{k+1} - x^\star\| \le (\omega / 2) \|x_k - x^\star\|^2` and
+$`(\omega / 2) \|x_k - x^\star\| \le ((\omega / 2) \rho)^{2^k}`. {lean}`D` need not be convex. -/
 theorem newtonSeq_mem_and_norm_sub_le_of_affineCovariant {f : E → F} {f' : E → E →L[ℝ] F}
     {D : Set E} {ω : ℝ} {xStar x₀ : E}
     (hf : ∀ x ∈ D, HasFDerivAt f (f' x) x) (hinv : ∀ x ∈ D, (f' x).IsInvertible)
@@ -211,13 +223,14 @@ theorem newtonSeq_mem_and_norm_sub_le_of_affineCovariant {f : E → F} {f' : E �
   rw [newtonSeq_succ]
   exact hstep _ (H k).1 (hle _ k (H k).2)
 
-/-- **Affine-covariant local convergence of Newton's method** (Deuflhard–Hohmann, Theorem 4.10;
-Deuflhard, Theorem 2.3). Let `f` have invertible derivative `f' x` at every `x ∈ D`, with
-`‖f'(x)⁻¹ (f'(y) - f'(x)) (y - x)‖ ≤ ω ‖y - x‖²` for `x, y ∈ D`, and let `x⋆` be a zero of `f`.
-From `x₀ ∈ D` with `ρ = ‖x₀ - x⋆‖ < 2 / ω` and `B(x⋆, ρ) ⊆ D`, the Newton iterates stay in `D`,
-satisfy `‖x_{k+1} - x⋆‖ ≤ (ω / 2) ‖x_k - x⋆‖²`, lie in `B(x⋆, ρ)` from `k = 1` on when
-`x₀ ≠ x⋆`, and converge to `x⋆`. The sources assume `D` convex and `x⋆ ∈ D`; neither is needed
-here, and neither space needs to be complete. -/
+/-- *Affine-covariant local convergence of Newton's method* (Deuflhard–Hohmann, Theorem 4.10;
+Deuflhard, Theorem 2.3). Let {lean}`f` have invertible derivative $`f'(x)` at every $`x \in D`, with
+$`\|f'(x)^{-1} (f'(y) - f'(x)) (y - x)\| \le \omega \|y - x\|^2` for $`x, y \in D`, and let
+$`x^\star` be a zero of {lean}`f`. From $`x_0 \in D` with $`\rho = \|x_0 - x^\star\| < 2 / \omega`
+and $`B(x^\star, \rho) \subseteq D`, the Newton iterates stay in {lean}`D`, satisfy
+$`\|x_{k+1} - x^\star\| \le (\omega / 2) \|x_k - x^\star\|^2`, lie in $`B(x^\star, \rho)` from
+$`k = 1` on when $`x_0 \ne x^\star`, and converge to $`x^\star`. The sources assume {lean}`D` convex
+and $`x^\star \in D`; neither is needed here, and neither space needs to be complete. -/
 theorem newtonSeq_affineCovariant {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E} {ω : ℝ}
     {xStar x₀ : E}
     (hf : ∀ x ∈ D, HasFDerivAt f (f' x) x) (hinv : ∀ x ∈ D, (f' x).IsInvertible)
@@ -242,11 +255,12 @@ theorem newtonSeq_affineCovariant {f : E → F} {f' : E → E →L[ℝ] F} {D : 
     rw [div_mul_eq_mul_div, le_div_iff₀ hω]
     linarith [(H k).2.2]
 
-/-- **Uniqueness of the zero** (Deuflhard–Hohmann, Theorem 4.10; Deuflhard, Theorem 2.3). Let `D`
-be convex, `f` have derivative `f' x` at every `x ∈ D`, and let `x⋆ ∈ D` be a zero of `f`. Then
-every zero `z ∈ D ∩ B(x⋆, 2 / ω)` of `f` with invertible `f' z` and
-`‖f'(z)⁻¹ (f'(y) - f'(z)) (y - z)‖ ≤ ω ‖y - z‖²` for `y ∈ D` equals `x⋆`; the sources assume
-both conditions at every point of `D`. -/
+/-- *Uniqueness of the zero* (Deuflhard–Hohmann, Theorem 4.10; Deuflhard, Theorem 2.3). Let
+{lean}`D` be convex, {lean}`f` have derivative $`f'(x)` at every $`x \in D`, and let
+$`x^\star \in D` be a zero of {lean}`f`. Then every zero $`z \in D \cap B(x^\star, 2 / \omega)` of
+{lean}`f` with invertible {lean}`f' z` and
+$`\|f'(z)^{-1} (f'(y) - f'(z)) (y - z)\| \le \omega \|y - z\|^2` for $`y \in D` equals $`x^\star`;
+the sources assume both conditions at every point of {lean}`D`. -/
 theorem eq_of_affineCovariant_of_eq_zero {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E} {ω : ℝ}
     {xStar z : E} (hDc : Convex ℝ D) (hf : ∀ x ∈ D, HasFDerivAt f (f' x) x)
     (hxStar : xStar ∈ D) (hzero : f xStar = 0) (hz : z ∈ D) (hinv : (f' z).IsInvertible)

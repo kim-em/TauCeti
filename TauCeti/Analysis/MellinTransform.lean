@@ -10,27 +10,33 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 public import TauCeti.MeasureTheory.Measure.Haar.MultHaar
 import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transforms of dilations and exponentials
 
-`HasMellin.comp_mul_right` transports a convergent Mellin transform under a positive dilation,
-combining Mathlib's `MellinConvergent.comp_mul_left` and `mellin_comp_mul_right`.
+{forward}`HasMellin.comp_mul_right` transports a convergent Mellin transform under a positive
+dilation, combining Mathlib's {name}`MellinConvergent.comp_mul_left` and
+{name}`mellin_comp_mul_right`.
 
-For `c > 0` the Mellin transform of `t ↦ e^(-c t)` converges on `0 < Re z`
-(`TauCeti.mellinConvergent_exp_neg_mul`). At `c = 1` this is the convergence of Euler's integral
-for `Γ(z)` (`Complex.GammaIntegral_convergent`), and the scaling `t ↦ c t` is Mathlib's
-`MellinConvergent.comp_mul_left`. Its value `c^(-z) Γ(z)` is Mathlib's
-`Complex.integral_cpow_mul_exp_neg_mul_Ioi`; at `c = 1` it is `Γ(z)`
-(`TauCeti.hasMellin_exp_neg`). Written against the multiplicative Haar measure
-`dt / t` (`TauCeti.multHaar`), these give integrability and evaluation of `t ^ z e^(-c t)`
-(`TauCeti.integrable_multHaar_cpow_mul_exp_neg_mul`,
-`TauCeti.integral_multHaar_cpow_mul_exp_neg_mul`) and their `Γ_ℝ` specialization for
-`t ^ (z / 2) e^(-π a² t)` (`TauCeti.integrable_multHaar_cpow_div_two_mul_exp_neg_pi_mul_sq`,
-`TauCeti.integral_multHaar_cpow_div_two_mul_exp_neg_pi_mul_sq`), which are the one-place gamma
-integrals produced by Gaussians in Hecke's integral representations of zeta and L-functions. The
-substitution `u = t²` gives the Gaussian form `∫ t ^ w e^(-b t²) dt / t = Γ(w / 2) b ^ (-w / 2) / 2`
-(`TauCeti.integral_multHaar_cpow_mul_exp_neg_mul_sq`).
+For $`c > 0` the Mellin transform of $`t \mapsto e^{-c t}` converges on $`0 < \operatorname{Re} z`
+({forward}`TauCeti.mellinConvergent_exp_neg_mul`). At $`c = 1` this is the convergence of Euler's
+integral for $`\Gamma(z)` ({name}`Complex.GammaIntegral_convergent`), and the scaling
+$`t \mapsto c t` is Mathlib's {name}`MellinConvergent.comp_mul_left`. Its value $`c^{-z} \Gamma(z)`
+is Mathlib's {name}`Complex.integral_cpow_mul_exp_neg_mul_Ioi`; at $`c = 1` it is $`\Gamma(z)`
+({forward}`TauCeti.hasMellin_exp_neg`). Written against the multiplicative Haar measure $`dt / t`
+({name}`TauCeti.multHaar`), these give integrability and evaluation of $`t^z e^{-c t}`
+({forward}`TauCeti.integrable_multHaar_cpow_mul_exp_neg_mul`,
+{forward}`TauCeti.integral_multHaar_cpow_mul_exp_neg_mul`) and their $`\Gamma_{\mathbb{R}}`
+specialization for $`t^{z / 2} e^{-\pi a^2 t}`
+({forward}`TauCeti.integrable_multHaar_cpow_div_two_mul_exp_neg_pi_mul_sq`,
+{forward}`TauCeti.integral_multHaar_cpow_div_two_mul_exp_neg_pi_mul_sq`), which are the one-place
+gamma integrals produced by Gaussians in Hecke's integral representations of zeta and L-functions.
+The substitution $`u = t^2` gives the Gaussian form
+$`\int t^w e^{-b t^2} \, dt / t = \Gamma(w / 2) b^{-w / 2} / 2`
+({forward}`TauCeti.integral_multHaar_cpow_mul_exp_neg_mul_sq`).
 -/
 
 public section
@@ -40,27 +46,30 @@ open scoped Real
 
 namespace TauCeti
 
-/-- For `c > 0` the Mellin transform of `t ↦ e^(-c t)` converges on `0 < Re z`. -/
+/-- For $`c > 0` the Mellin transform of $`t \mapsto e^{-c t}` converges on
+$`0 < \operatorname{Re} z`. -/
 theorem mellinConvergent_exp_neg_mul {c : ℝ} (hc : 0 < c) {z : ℂ} (hz : 0 < z.re) :
     MellinConvergent (fun t : ℝ ↦ (Real.exp (-(c * t)) : ℂ)) z := by
   refine (MellinConvergent.comp_mul_left (f := fun t : ℝ ↦ (Real.exp (-t) : ℂ)) hc).mpr ?_
   exact (GammaIntegral_convergent hz).congr_fun (fun t _ ↦ mul_comm _ _) measurableSet_Ioi
 
-/-- Euler's integral as a Mellin transform: on `0 < Re z` the Mellin transform of `t ↦ e^(-t)`
-converges and equals `Γ(z)`. -/
+/-- Euler's integral as a Mellin transform: on $`0 < \operatorname{Re} z` the Mellin transform of
+$`t \mapsto e^{-t}` converges and equals $`\Gamma(z)`. -/
 theorem hasMellin_exp_neg {z : ℂ} (hz : 0 < z.re) :
     HasMellin (fun t : ℝ ↦ (Real.exp (-t) : ℂ)) z (Gamma z) :=
   ⟨(GammaIntegral_convergent hz).congr_fun (fun t _ ↦ mul_comm _ _) measurableSet_Ioi,
     by rw [← GammaIntegral_eq_mellin, Gamma_eq_integral hz]⟩
 
-/-- For `c > 0` and `0 < Re z`, `t ↦ t ^ z * exp (-c t)` is integrable against `dt / t`. -/
+/-- For $`c > 0` and $`0 < \operatorname{Re} z`,
+{lean}`fun t : ℝ ↦ (t : ℂ) ^ z * (Real.exp (-(c * t)) : ℂ)` is integrable against $`dt / t`. -/
 theorem integrable_multHaar_cpow_mul_exp_neg_mul {c : ℝ} (hc : 0 < c) {z : ℂ} (hz : 0 < z.re) :
     Integrable (fun t : ℝ ↦ (t : ℂ) ^ z * (Real.exp (-(c * t)) : ℂ)) multHaar := by
   simpa only [smul_eq_mul] using integrable_multHaar_cpow_smul_iff.mpr
     (mellinConvergent_exp_neg_mul hc hz)
 
-/-- For `c ≥ 0` and `0 < Re z`, `∫ t ^ z exp (-c t) dt / t = c ^ (-z) * Γ(z)`. When `c = 0`,
-`t ↦ t ^ z` is not integrable against `dt / t` and both sides vanish. -/
+/-- For $`c \ge 0` and $`0 < \operatorname{Re} z`,
+$`\int t^z \exp(-c t) \, dt / t = c^{-z} \Gamma(z)`. When $`c = 0`, $`t \mapsto t^z` is not
+integrable against $`dt / t` and both sides vanish. -/
 theorem integral_multHaar_cpow_mul_exp_neg_mul {c : ℝ} (hc : 0 ≤ c) {z : ℂ} (hz : 0 < z.re) :
     ∫ t : ℝ, (t : ℂ) ^ z * (Real.exp (-(c * t)) : ℂ) ∂multHaar =
       (c : ℂ) ^ (-z) * Gamma z := by
@@ -72,14 +81,16 @@ theorem integral_multHaar_cpow_mul_exp_neg_mul {c : ℝ} (hc : 0 ≤ c) {z : ℂ
     rw [h, integral_cpow_mul_exp_neg_mul_Ioi hz hc', one_div, inv_cpow_ofReal_nonneg hc'.le,
       ← cpow_neg]
 
-/-- For `a ≠ 0` and `0 < Re z`, `t ↦ t ^ (z / 2) * exp (-π a² t)` is integrable against `dt / t`. -/
+/-- For $`a \ne 0` and $`0 < \operatorname{Re} z`, $`t \mapsto t^{z / 2} \exp(-\pi a^2 t)` is
+integrable against $`dt / t`. -/
 theorem integrable_multHaar_cpow_div_two_mul_exp_neg_pi_mul_sq {a : ℝ} (ha : a ≠ 0) {z : ℂ}
     (hz : 0 < z.re) :
     Integrable (fun t : ℝ ↦ (t : ℂ) ^ (z / 2) * (Real.exp (-(π * a ^ 2 * t)) : ℂ)) multHaar :=
   integrable_multHaar_cpow_mul_exp_neg_mul (by positivity) (by rw [div_ofNat_re]; exact half_pos hz)
 
-/-- For `a : ℝ` and `0 < Re z`, `∫ t ^ (z / 2) exp (-π a² t) dt / t = Γ_ℝ(z) * |a| ^ (-z)`.
-When `a = 0`, `t ↦ t ^ (z / 2)` is not integrable against `dt / t` and both sides vanish. -/
+/-- For $`a : \mathbb{R}` and $`0 < \operatorname{Re} z`,
+$`\int t^{z / 2} \exp(-\pi a^2 t) \, dt / t = \Gamma_{\mathbb{R}}(z) |a|^{-z}`. When $`a = 0`,
+$`t \mapsto t^{z / 2}` is not integrable against $`dt / t` and both sides vanish. -/
 theorem integral_multHaar_cpow_div_two_mul_exp_neg_pi_mul_sq (a : ℝ) {z : ℂ} (hz : 0 < z.re) :
     ∫ t : ℝ, (t : ℂ) ^ (z / 2) * (Real.exp (-(π * a ^ 2 * t)) : ℂ) ∂multHaar =
       Gammaℝ z * ((|a| : ℝ) : ℂ) ^ (-z) := by
@@ -89,8 +100,8 @@ theorem integral_multHaar_cpow_div_two_mul_exp_neg_pi_mul_sq (a : ℝ) {z : ℂ}
     neg_div, Nat.cast_ofNat, mul_neg, mul_div_cancel₀ _ two_ne_zero]
   ring
 
-/-- `∫ t ^ w e^(-b t²) dt / t = Γ(w / 2) b ^ (-w / 2) / 2` for `b > 0` and `re w > 0`: the
-substitution `u = t²` halves `dt / t`. -/
+/-- $`\int t^w e^{-b t^2} \, dt / t = \Gamma(w / 2) b^{-w / 2} / 2` for $`b > 0` and
+{lean}`re w > 0`: the substitution $`u = t^2` halves $`dt / t`. -/
 theorem integral_multHaar_cpow_mul_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) {w : ℂ} (hw : 0 < w.re) :
     ∫ t, (t : ℂ) ^ w * (Real.exp (-(b * t ^ 2)) : ℂ) ∂multHaar =
       (1 / 2 : ℂ) * ((b : ℂ) ^ (-(w / 2)) * Gamma (w / 2)) := by
@@ -116,15 +127,15 @@ namespace HasMellin
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- Dilation of the Mellin variable preserves convergence and multiplies the transform by
-`a^(-s)`. -/
+$`a^{-s}`. -/
 theorem comp_mul_right {f : ℝ → E} {s : ℂ} {m : E} (h : HasMellin f s m)
     {a : ℝ} (ha : 0 < a) : HasMellin (fun t ↦ f (t * a)) s ((a : ℂ) ^ (-s) • m) := by
   constructor
   · simpa only [mul_comm] using (MellinConvergent.comp_mul_left (f := f) (s := s) ha).mpr h.1
   · rw [mellin_comp_mul_right f s ha, h.2]
 
-/-- Replacing `f(t)` by `c • f(t / a)` for positive `a` preserves Mellin convergence
-and multiplies the transform at `s` by `c * a^s`. -/
+/-- Replacing $`f(t)` by $`c \cdot f(t / a)` for positive {lean}`a` preserves Mellin convergence
+and multiplies the transform at {lean}`s` by $`c \cdot a^s`. -/
 theorem const_smul_comp_div {f : ℝ → E} {s : ℂ} {m : E} (h : HasMellin f s m)
     (c : ℂ) {a : ℝ} (ha : 0 < a) :
     HasMellin (fun t ↦ c • f (t / a)) s ((c * (a : ℂ) ^ s) • m) := by

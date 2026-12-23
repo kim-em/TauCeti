@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Topology.MetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible additive group norms
 
-Two additive group norms bounded by constant multiples of one another induce the same
-uniformity. `AddGroupNorm.toNormedAddCommGroupOfUniformity` installs a new norm while retaining
-the original uniformity and topology definitionally. In particular, existing completeness
-and continuity proofs remain usable. This construction is shared by adapted and rounded norms.
-`AddGroupSeminorm.toSeminormedAddCommGroupOfUniformity` is the analogous construction for an
-additive group seminorm whose uniformity agrees with a given uniform structure.
+Two additive group norms bounded by constant multiples of one another induce the same uniformity.
+{forward}`AddGroupNorm.toNormedAddCommGroupOfUniformity` installs a new norm while retaining the
+original uniformity and topology definitionally. In particular, existing completeness and continuity
+proofs remain usable. This construction is shared by adapted and rounded norms.
+{forward}`AddGroupSeminorm.toSeminormedAddCommGroupOfUniformity` is the analogous construction for
+an additive group seminorm whose uniformity agrees with a given uniform structure.
 -/
 
 public section

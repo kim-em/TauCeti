@@ -11,61 +11,68 @@ import TauCeti.Algebra.BigOperators.AlternatingSum
 import TauCeti.Data.Fin.PartialProd
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.RingTheory.HochschildCohomology.Coboundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded Hochschild coboundary of a bounded bimodule
 
-Let `A` be a possibly nonunital normed algebra over a nontrivially normed field `𝕜` and `E` a
-normed space. A bounded bimodule structure on `E` is given by two bounded bilinear maps
-`L R : A →L[𝕜] E →L[𝕜] E`, with `a · x = L a x` and `x · a = R a x`, satisfying
-`L (a * b) x = L a (L b x)`, `R (a * b) x = R b (R a x)` and `L a (R b x) = R b (L a x)`.
-The actions need not be contractive or unital.
+Let $`A` be a possibly nonunital normed algebra over a nontrivially normed field $`\mathbb{k}` and
+$`E` a normed space. A bounded bimodule structure on $`E` is given by two bounded bilinear maps
+$`L, R : A \to_{L[\mathbb{k}]} E \to_{L[\mathbb{k}]} E` (iterated {name}`ContinuousLinearMap`s),
+with $`a \cdot x = L a x` and $`x \cdot a = R a x`, satisfying $`L(a \cdot b, x) = L(a, L(b, x))`,
+$`R(a \cdot b, x) = R(b, R(a, x))` and $`L(a, R(b, x)) = R(b, L(a, x))`. The actions need not be
+contractive or unital.
 
-A bounded Hochschild `n`-cochain of `A` with coefficients in `E` is a bounded `n`-multilinear map
-`T : Aⁿ → E`, i.e. an element of `ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E`; the
-`0`-cochains are the constant maps, i.e. the elements of `E`. This file constructs the bounded
-Hochschild coboundary `δ : Cⁿ(A, E) → Cⁿ⁺¹(A, E)`,
+A bounded Hochschild $`n`-cochain of $`A` with coefficients in $`E` is a bounded $`n`-multilinear
+map $`T : A^n \to E`, i.e. an element of {name}`ContinuousMultilinearMap` over $`\mathbb{k}` from
+the family $`(A)_{i : \operatorname{Fin} n}` to $`E`; the $`0`-cochains are the constant maps,
+i.e. the elements of $`E`. This file constructs the bounded Hochschild coboundary
+$`\delta : C^n(A, E) \to C^{n+1}(A, E)`,
 
-`(δT)(a₀, …, aₙ) = L a₀ (T (a₁, …, aₙ)) + ∑_{j < n} (-1)ʲ⁺¹ T(a₀, …, aⱼaⱼ₊₁, …, aₙ)`
-`  + (-1)ⁿ⁺¹ R aₙ (T (a₀, …, aₙ₋₁))`,
+$`(\delta T)(a_0, \ldots, a_n) = L(a_0, T(a_1, \ldots, a_n)) + \sum_{j < n} (-1)^{j+1} T(a_0, \ldots, a_j a_{j+1}, \ldots, a_n)`
+$`+ (-1)^{n+1} R a_n (T (a_0, \ldots, a_{n-1}))`,
 
-as a bounded linear map, the alternating sum of bounded cofaces `∂ᵢ`. The operator norm of `δ` is
-at most `‖L‖ + n + ‖R‖`. The cofaces satisfy the cosimplicial identities, so `δ ∘ δ = 0`. In low
-degrees the coboundary of a constant cochain `x` is the inner derivation `a ↦ L a x - R a x`, so
-the degree-zero cocycles are the central elements of `E`, and the degree-one cocycles are the
-bounded derivations `D (a * b) = L a (D b) + R b (D a)`.
+as a bounded linear map, the alternating sum of bounded cofaces $`\partial_i`. The operator norm of
+$`\delta` is at most $`\|L\| + n + \|R\|`. The cofaces satisfy the cosimplicial identities, so
+$`\delta \circ \delta = 0`. In low degrees the coboundary of a constant cochain $`x` is the inner
+derivation $`a \mapsto L a x - R a x`, so the degree-zero cocycles are the central elements of $`E`,
+and the degree-one cocycles are the bounded derivations $`D(a \cdot b) = L(a, D(b)) + R(b, D(a))`.
 
-The inner cofaces are the bounded versions of `TauCeti.hochschildCoface`, and the cosimplicial
-identities come from those of the coface formulas `TauCeti.hochschildBimoduleCofaceFun`; the
+The inner cofaces are the bounded versions of {name}`TauCeti.hochschildCoface`, and the cosimplicial
+identities come from those of the coface formulas {name}`TauCeti.hochschildBimoduleCofaceFun`; the
 algebraic coboundary with coefficients in a bimodule over a unital algebra is
-`TauCeti.hochschildBimoduleCoboundary`. The present construction keeps the actions as bounded
+{name}`TauCeti.hochschildBimoduleCoboundary`. The present construction keeps the actions as bounded
 bilinear maps, so that it applies to nonunital Banach algebras and to bimodules whose actions are
 not unital.
 
 ## Main definitions
 
-* `ContinuousLinearMap.hochschildBimoduleCoface`: the bounded cofaces `∂ᵢ`.
-* `ContinuousLinearMap.hochschildBimoduleCoboundary`: the bounded Hochschild coboundary
-  `δ = ∑ᵢ (-1)ⁱ ∂ᵢ`.
+* {forward}`ContinuousLinearMap.hochschildBimoduleCoface`: the bounded cofaces $`\partial_i`.
+* {forward}`ContinuousLinearMap.hochschildBimoduleCoboundary`: the bounded Hochschild coboundary
+  $`\delta = \sum_i (-1)^i \partial_i`.
 
 ## Main results
 
-* `ContinuousLinearMap.hochschildBimoduleCoboundary_apply_eq_add_sum_add`: the explicit formula
-  for `δ`.
-* `ContinuousLinearMap.norm_hochschildBimoduleCoboundary_le`: `‖δ‖ ≤ ‖L‖ + n + ‖R‖`.
-* `ContinuousLinearMap.hochschildBimoduleCoface_hochschildBimoduleCoface`: the cosimplicial
-  identities `∂_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ ∂_j` for `i ≤ j`.
-* `ContinuousLinearMap.hochschildBimoduleCoboundary_hochschildBimoduleCoboundary`: `δ (δ T) = 0`.
-* `ContinuousLinearMap.hochschildBimoduleCoboundary_constOfIsEmpty_eq_zero_iff`: the degree-zero
-  cocycles are the central elements.
-* `ContinuousLinearMap.hochschildBimoduleCoboundary_ofSubsingleton_eq_zero_iff`: the degree-one
-  cocycles are the bounded derivations.
+* {forward}`ContinuousLinearMap.hochschildBimoduleCoboundary_apply_eq_add_sum_add`: the explicit
+  formula for $`\delta`.
+* {forward}`ContinuousLinearMap.norm_hochschildBimoduleCoboundary_le`:
+  $`\|\delta\| \le \|L\| + n + \|R\|`.
+* {forward}`ContinuousLinearMap.hochschildBimoduleCoface_hochschildBimoduleCoface`: the cosimplicial
+  identities $`\partial_{j+1} \circ \partial_i = \partial_i \circ \partial_j` for $`i \le j`.
+* {forward}`ContinuousLinearMap.hochschildBimoduleCoboundary_hochschildBimoduleCoboundary`:
+  $`\delta(\delta(T)) = 0`.
+* {forward}`ContinuousLinearMap.hochschildBimoduleCoboundary_constOfIsEmpty_eq_zero_iff`: the
+  degree-zero cocycles are the central elements.
+* {forward}`ContinuousLinearMap.hochschildBimoduleCoboundary_ofSubsingleton_eq_zero_iff`: the
+  degree-one cocycles are the bounded derivations.
 
 ## References
 
-* B. E. Johnson, *Cohomology in Banach algebras*, Mem. Amer. Math. Soc. 127 (1972).
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.8.
-* A. Ya. Helemskii, *The Homology of Banach and Topological Algebras*, Chapter I.
+* B. E. Johnson, _Cohomology in Banach algebras_, Mem. Amer. Math. Soc. 127 (1972).
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.8.
+* A. Ya. Helemskii, _The Homology of Banach and Topological Algebras_, Chapter I.
 -/
 
 public section
@@ -81,7 +88,7 @@ variable {𝕜 A E : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing 
 section Coface
 
 variable (n) in
-/-- The zeroth coface `(∂₀T)(a₀, …, aₙ) = L a₀ (T (a₁, …, aₙ))`. -/
+/-- The zeroth coface $`(\partial_0 T)(a_0, \ldots, a_n) = L(a_0, T(a_1, \ldots, a_n))`. -/
 private def leftCoface (L : A →L[𝕜] E →L[𝕜] E) :
     ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ A) E :=
@@ -98,7 +105,7 @@ private theorem leftCoface_apply (L : A →L[𝕜] E →L[𝕜] E)
     flip_apply, compContinuousMultilinearMapL_apply, compContinuousMultilinearMap_coe]
 
 variable (n) in
-/-- The last coface `(∂ₙ₊₁T)(a₀, …, aₙ) = R aₙ (T (a₀, …, aₙ₋₁))`. -/
+/-- The last coface $`(\partial_{n+1} T)(a_0, \ldots, a_n) = R(a_n, T(a_0, \ldots, a_{n-1}))`. -/
 private def rightCoface (R : A →L[𝕜] E →L[𝕜] E) :
     ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ A) E :=
@@ -137,8 +144,8 @@ private theorem norm_rightCoface_le (R : A →L[𝕜] E →L[𝕜] E) : ‖right
     _ = ‖R‖ * ‖T‖ * ((∏ k : Fin n, ‖a k.castSucc‖) * ‖a (Fin.last n)‖) := by
         simp only [Fin.init]; ring
 
-/-- The inner coface multiplying the entries `j` and `j + 1`, a bounded version of
-`TauCeti.hochschildCoface`. -/
+/-- The inner coface multiplying the entries {lean}`j` and $`j + 1`, a bounded version of
+{name}`TauCeti.hochschildCoface`. -/
 private def contractCoface (j : Fin (n + 1)) :
     ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ A) E →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 2) ↦ A) E :=
@@ -167,16 +174,17 @@ private theorem norm_contractCoface_le (j : Fin (n + 1)) :
     ‖(contractCoface j : ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ A) E →L[𝕜] _)‖ ≤ 1 :=
   MultilinearMap.mkContinuousLinear_norm_le _ zero_le_one _
 
-/-- The inner cofaces of cochains with `n` arguments, indexed by `Fin n`. -/
+/-- The inner cofaces of cochains with {lean}`n` arguments, indexed by {lean}`Fin n`. -/
 private def innerCoface : ∀ {n : ℕ}, Fin n →
     ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ A) E
   | 0, j => j.elim0
   | _ + 1, j => contractCoface j
 
-/-- The `i`-th bounded Hochschild coface, sending a bounded cochain `T` in `n` arguments to a
-bounded cochain in `n + 1` arguments: the zeroth coface acts by the first entry through `L`, the
-last coface acts by the last entry through `R`, and the others multiply two adjacent entries. -/
+/-- The {lean}`i`-th bounded Hochschild coface, sending a bounded cochain $`T` in {lean}`n`
+arguments to a bounded cochain in $`n + 1` arguments: the zeroth coface acts by the first entry
+through {lean}`L`, the last coface acts by the last entry through {lean}`R`, and the others multiply
+two adjacent entries. -/
 def hochschildBimoduleCoface (L R : A →L[𝕜] E →L[𝕜] E) (i : Fin (n + 2)) :
     ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ A) E :=
@@ -213,16 +221,16 @@ theorem hochschildBimoduleCoface_castSucc_succ_apply (j : Fin n)
   | zero => exact j.elim0
   | succ n => rw [hochschildBimoduleCoface_castSucc_succ, contractCoface_apply]
 
-/-- The inner cofaces multiply two adjacent entries, with the index written as `j.succ.castSucc`
-rather than `j.castSucc.succ`. -/
+/-- The inner cofaces multiply two adjacent entries, with the index written as
+{lean}`j.succ.castSucc` rather than {lean}`j.castSucc.succ`. -/
 theorem hochschildBimoduleCoface_succ_castSucc_apply (j : Fin n)
     (T : ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E) (a : Fin (n + 1) → A) :
     hochschildBimoduleCoface L R j.succ.castSucc T a =
       T (Fin.contractNth j.castSucc (· * ·) a) := by
   rw [← Fin.succ_castSucc, hochschildBimoduleCoface_castSucc_succ_apply]
 
-/-- The norm of the `i`-th coface is at most `‖L‖` for the zeroth coface, `‖R‖` for the last one,
-and `1` for the inner ones. -/
+/-- The norm of the {lean}`i`-th coface is at most $`\|L\|` for the zeroth coface, $`\|R\|` for the
+last one, and $`1` for the inner ones. -/
 private theorem norm_hochschildBimoduleCoface_le (i : Fin (n + 2)) :
     ‖hochschildBimoduleCoface L R i‖ ≤
       Fin.cases ‖L‖ (Fin.lastCases ‖R‖ fun _ ↦ 1) i := by
@@ -242,7 +250,8 @@ private theorem norm_hochschildBimoduleCoface_le (i : Fin (n + 2)) :
         rw [hochschildBimoduleCoface_castSucc_succ]
         exact norm_contractCoface_le j
 
-/-- The bounded cofaces evaluate by the coface formulas `TauCeti.hochschildBimoduleCofaceFun`. -/
+/-- The bounded cofaces evaluate by the coface formulas {name}`TauCeti.hochschildBimoduleCofaceFun`.
+-/
 private theorem coe_hochschildBimoduleCoface (i : Fin (n + 2))
     (T : ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E) :
     ⇑(hochschildBimoduleCoface L R i T) =
@@ -259,7 +268,8 @@ private theorem coe_hochschildBimoduleCoface (i : Fin (n + 2))
       rw [hochschildBimoduleCoface_castSucc_succ_apply,
         TauCeti.hochschildBimoduleCofaceFun_castSucc_succ]
 
-/-- The cosimplicial identity `∂_{j+1} ∘ ∂ᵢ = ∂ᵢ ∘ ∂_j` for `i ≤ j`, for a bounded bimodule. -/
+/-- The cosimplicial identity $`\partial_{j+1} \circ \partial_i = \partial_i \circ \partial_j` for
+$`i \le j`, for a bounded bimodule. -/
 theorem hochschildBimoduleCoface_hochschildBimoduleCoface
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))
     (hLR : ∀ a b x, L a (R b x) = R b (L a x)) {i j : Fin (n + 2)} (hij : i ≤ j)
@@ -276,11 +286,12 @@ section Coboundary
 
 variable (L R : A →L[𝕜] E →L[𝕜] E)
 
-/-- The bounded Hochschild coboundary `δ` on bounded cochains with coefficients in the bimodule
-given by the actions `L` and `R`, the alternating sum `∑ᵢ (-1)ⁱ ∂ᵢ` of the cofaces. Explicitly
-(`ContinuousLinearMap.hochschildBimoduleCoboundary_apply_eq_add_sum_add`),
-`(δT)(a₀, …, aₙ) = L a₀ (T (a₁, …, aₙ)) + ∑_{j < n} (-1)ʲ⁺¹ T(a₀, …, aⱼaⱼ₊₁, …, aₙ)
-  + (-1)ⁿ⁺¹ R aₙ (T (a₀, …, aₙ₋₁))`. -/
+/-- The bounded Hochschild coboundary $`\delta` on bounded cochains with coefficients in the
+bimodule given by the actions {lean}`L` and {lean}`R`, the alternating sum
+$`\sum_i (-1)^i \partial_i` of the cofaces. Explicitly
+({forward}`ContinuousLinearMap.hochschildBimoduleCoboundary_apply_eq_add_sum_add`),
+$`(\delta T)(a_0, \ldots, a_n) = L(a_0, T(a_1, \ldots, a_n)) + \sum_{j < n} (-1)^{j+1} T(a_0, \ldots, a_j a_{j+1}, \ldots, a_n) + (-1)^{n+1} R(a_n, T(a_0, \ldots, a_{n-1}))`.
+-/
 def hochschildBimoduleCoboundary (n : ℕ) :
     ContinuousMultilinearMap 𝕜 (fun _ : Fin n ↦ A) E →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : Fin (n + 1) ↦ A) E :=
@@ -304,8 +315,8 @@ theorem hochschildBimoduleCoboundary_apply_eq_add_sum_add
   rw [hochschildBimoduleCoboundary_apply, Fin.sum_univ_succ, Fin.sum_univ_castSucc]
   simp [add_assoc]
 
-/-- The operator norm of the bounded Hochschild coboundary on `n`-cochains is at most
-`‖L‖ + n + ‖R‖`. -/
+/-- The operator norm of the bounded Hochschild coboundary on {lean}`n`-cochains is at most
+$`\|L\| + n + \|R\|`. -/
 theorem norm_hochschildBimoduleCoboundary_le :
     ‖hochschildBimoduleCoboundary L R n‖ ≤ ‖L‖ + n + ‖R‖ := by
   rw [hochschildBimoduleCoboundary]
@@ -347,8 +358,8 @@ theorem hochschildBimoduleCoboundary_comp_hochschildBimoduleCoboundary
   ContinuousLinearMap.ext
     (hochschildBimoduleCoboundary_hochschildBimoduleCoboundary L R hL hR hLR)
 
-/-- The coboundary of the degree-zero cochain with value `x` is the inner derivation
-`a ↦ L a x - R a x`. -/
+/-- The coboundary of the degree-zero cochain with value {lean}`x` is the inner derivation
+$`a \mapsto L a x - R a x`. -/
 theorem hochschildBimoduleCoboundary_constOfIsEmpty (x : E) (a : Fin 1 → A) :
     hochschildBimoduleCoboundary L R 0
         (ContinuousMultilinearMap.constOfIsEmpty 𝕜 (fun _ : Fin 0 ↦ A) x) a =
@@ -370,8 +381,8 @@ theorem hochschildBimoduleCoboundary_constOfIsEmpty_eq_zero_iff (x : E) :
     rw [hochschildBimoduleCoboundary_constOfIsEmpty, h, sub_self,
       _root_.zero_apply]
 
-/-- The coboundary of a degree-one cochain `D`:
-`(δD)(a₀, a₁) = L a₀ (D a₁) - D (a₀ a₁) + R a₁ (D a₀)`. -/
+/-- The coboundary of a degree-one cochain {lean}`D`:
+$`(\delta D)(a_0, a_1) = L(a_0, D(a_1)) - D(a_0 a_1) + R(a_1, D(a_0))`. -/
 theorem hochschildBimoduleCoboundary_ofSubsingleton (D : A →L[𝕜] E) (a : Fin 2 → A) :
     hochschildBimoduleCoboundary L R 1 (ContinuousMultilinearMap.ofSubsingleton 𝕜 A E
         0 D) a =
@@ -382,7 +393,7 @@ theorem hochschildBimoduleCoboundary_ofSubsingleton (D : A →L[𝕜] E) (a : Fi
   simp [sub_eq_add_neg]
 
 /-- A degree-one cochain is a cocycle exactly when it is a bounded derivation into the bimodule:
-`D (a * b) = L a (D b) + R b (D a)`. -/
+$`D(a \cdot b) = L(a, D(b)) + R(b, D(a))`. -/
 theorem hochschildBimoduleCoboundary_ofSubsingleton_eq_zero_iff (D : A →L[𝕜] E) :
     hochschildBimoduleCoboundary L R 1 (ContinuousMultilinearMap.ofSubsingleton 𝕜 A E
         0 D) = 0 ↔

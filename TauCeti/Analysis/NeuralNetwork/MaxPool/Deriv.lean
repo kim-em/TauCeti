@@ -11,38 +11,43 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of max pooling
 
-Backpropagation through a max-pooling layer sends the cotangent of each window to the position
-that attains the maximum. This file justifies that rule. For a choice `σ : κ → ι` of one position
-in each window, `TauCeti.poolSelection S σ` is the continuous linear map `y ↦ (k ↦ y (σ k))` on
-nonempty windows (and `0` on empty ones), the 0/1 selection matrix of `σ`.
+Backpropagation through a max-pooling layer sends the cotangent of each window to the position that
+attains the maximum. This file justifies that rule. For a choice $`\sigma : \kappa \to \iota` of one
+position in each window, {forward_lean}`TauCeti.poolSelection S σ` is the continuous linear map
+$`y \mapsto (k \mapsto y(\sigma(k)))` on nonempty windows (and $`0` on empty ones), the 0/1
+selection matrix of $`\sigma`.
 
-* Off ties, max pooling is differentiable: if `σ k` is the unique maximizer of `x` on every
-  nonempty window `S k`, then the Fréchet derivative of `TauCeti.maxPool S` at `x` is
-  `TauCeti.poolSelection S σ`.
-* Every tie-breaking rule is correct almost everywhere: if `σ x k` is any maximizer of `x` on each
-  nonempty window, with no measurability assumed on `σ`, then the selection map of `σ x` is the
-  derivative of max pooling at Lebesgue-almost every `x`. Indeed the entries of almost every `x`
-  are pairwise distinct, and then every maximizer is unique.
+* Off ties, max pooling is differentiable: if $`\sigma k` is the unique maximizer of $`x` on every
+  nonempty window $`S(k)`, then the Fréchet derivative of {name}`TauCeti.maxPool` applied to $`S` at
+  $`x` is {forward_lean}`TauCeti.poolSelection S σ`.
+* Every tie-breaking rule is correct almost everywhere: if $`\sigma x k` is any maximizer of $`x` on
+  each nonempty window, with no measurability assumed on $`\sigma`, then the selection map of
+  $`\sigma x` is the derivative of max pooling at Lebesgue-almost every $`x`. Indeed the entries of
+  almost every $`x` are pairwise distinct, and then every maximizer is unique.
 
-At a tie the derivative may not exist: on one window `{0, 1}`, max pooling along `(t, 0)` is
-`max t 0`, which has no derivative at `t = 0`.
+At a tie the derivative may not exist: on one window $`\{0, 1\}`, max pooling along $`(t, 0)` is
+{forward_lean}`max t 0`, which has no derivative at $`t = 0`.
 
 ## Main definitions
 
-* `TauCeti.poolSelection S σ`: the selection map of a choice `σ` of one position per window.
+* {forward_lean}`TauCeti.poolSelection S σ`: the selection map of a choice $`\sigma` of one position
+  per window.
 
 ## Main results
 
-* `TauCeti.maxPool_eq_poolSelection`: max pooling agrees with the selection map of any choice of
-  maximizers.
-* `TauCeti.hasFDerivAt_maxPool`: off ties, the derivative of max pooling is the selection map of
-  the maximizers.
-* `TauCeti.ae_hasFDerivAt_maxPool`: for any rule choosing maximizers, the selection map is the
-  derivative of max pooling at almost every input.
+* {forward}`TauCeti.maxPool_eq_poolSelection`: max pooling agrees with the selection map of any
+  choice of maximizers.
+* {forward}`TauCeti.hasFDerivAt_maxPool`: off ties, the derivative of max pooling is the selection
+  map of the maximizers.
+* {forward}`TauCeti.ae_hasFDerivAt_maxPool`: for any rule choosing maximizers, the selection map is
+  the derivative of max pooling at almost every input.
 
 ## References
 
@@ -52,11 +57,14 @@ At a tie the derivative may not exist: on one window `{0, 1}`, max pooling along
 
 ## Prior formalizations
 
-* B. Koonce, *Verified Deep Learning with Lean 4* (repository brettkoonce/lean4-mlir), proves the
-  derivative off ties for product windows on `Fin` arrays
-  (`LeanMlir/Proofs/Architectures/WindowMax.lean`, `Proofs.windowMax_flat_hasFDerivAt`).
-* TorchLean (repository lean-dojo/TorchLean, `TorchLean/NN/Op/Pool.lean`) proves it for strided,
-  padded and dilated pooling windows (`TorchLean.Tensor.hasFDerivAt_pool`).
+* B. Koonce, _Verified Deep Learning with Lean 4_ (repository brettkoonce/lean4-mlir), proves the
+  derivative off ties for product windows on {name}`Fin` arrays
+  ([LeanMlir/Proofs/Architectures/WindowMax.lean](https://github.com/brettkoonce/lean4-mlir/blob/HEAD/LeanMlir/Proofs/Architectures/WindowMax.lean),
+  its derivative theorem for the flattened window max).
+* TorchLean (repository lean-dojo/TorchLean,
+  [TorchLean/NN/Op/Pool.lean](https://github.com/lean-dojo/TorchLean/blob/HEAD/TorchLean/NN/Op/Pool.lean)) proves it for strided,
+  padded and dilated pooling windows (its pooling derivative theorem in the namespace
+  TorchLean.Tensor).
 -/
 
 public section
@@ -67,8 +75,9 @@ namespace TauCeti
 
 variable {ι κ : Type*} (S : κ → Finset ι)
 
-/-- The selection map of a choice `σ : κ → ι` of one position per window: `y ↦ (k ↦ y (σ k))` on
-the nonempty windows of `S`, and `0` on the empty ones. -/
+/-- The selection map of a choice $`\sigma : \kappa \to \iota` of one position per window:
+$`y \mapsto (k \mapsto y(\sigma(k)))` on the nonempty windows of {lean}`S`, and $`0` on the empty
+ones. -/
 noncomputable def poolSelection (σ : κ → ι) : (ι → ℝ) →L[ℝ] (κ → ℝ) :=
   ContinuousLinearMap.pi fun k =>
     if (S k).Nonempty then ContinuousLinearMap.proj (σ k) else 0
@@ -79,8 +88,8 @@ theorem poolSelection_apply (σ : κ → ι) (y : ι → ℝ) (k : κ) :
   unfold poolSelection
   split_ifs <;> simp [*]
 
-/-- Max pooling of `x` is the selection map of any choice `σ` of a maximizer of `x` in each
-nonempty window, applied to `x`. -/
+/-- Max pooling of {lean}`x` is the selection map of any choice {lean}`σ` of a maximizer of
+{lean}`x` in each nonempty window, applied to {lean}`x`. -/
 theorem maxPool_eq_poolSelection {x : ι → ℝ} {σ : κ → ι}
     (hσ : ∀ k, (S k).Nonempty → σ k ∈ S k ∧ ∀ i ∈ S k, x i ≤ x (σ k)) :
     maxPool S x = poolSelection S σ x := by
@@ -90,9 +99,9 @@ theorem maxPool_eq_poolSelection {x : ι → ℝ} {σ : κ → ι}
   · simp only [poolSelection_apply, hk, ite_true]
     exact maxPool_eq_of_forall_le (hσ k hk).1 (hσ k hk).2
 
-/-- Off ties, max pooling is differentiable with the selection map as derivative: if `σ k` is the
-unique maximizer of `x` on every nonempty window `S k`, then the derivative of `maxPool S` at `x`
-is `poolSelection S σ`. -/
+/-- Off ties, max pooling is differentiable with the selection map as derivative: if $`\sigma k` is
+the unique maximizer of {lean}`x` on every nonempty window $`S(k)`, then the derivative of
+$`\operatorname{maxPool}(S)` at {lean}`x` is {lean}`poolSelection S σ`. -/
 theorem hasFDerivAt_maxPool {x : ι → ℝ} {σ : κ → ι}
     (hσ : ∀ k, (S k).Nonempty → σ k ∈ S k ∧ ∀ i ∈ S k, i ≠ σ k → x i < x (σ k)) :
     HasFDerivAt (maxPool S) (poolSelection S σ) x := by
@@ -114,9 +123,10 @@ theorem hasFDerivAt_maxPool {x : ι → ℝ} {σ : κ → ι}
   exact HasFDerivAtFilter.isLittleOTVS
     (((ContinuousLinearMap.proj k).comp (poolSelection S σ)).hasFDerivAt.congr_of_eventuallyEq heq)
 
-/-- Any tie-breaking rule gives the derivative of max pooling almost everywhere: if `σ x k` is a
-maximizer of `x` on each nonempty window `S k`, then for Lebesgue-almost every `x` the derivative
-of `maxPool S` at `x` is `poolSelection S (σ x)`. No measurability of `σ` is assumed. -/
+/-- Any tie-breaking rule gives the derivative of max pooling almost everywhere: if $`\sigma x k` is
+a maximizer of $`x` on each nonempty window $`S(k)`, then for Lebesgue-almost every $`x` the
+derivative of $`\operatorname{maxPool}(S)` at $`x` is $`\operatorname{poolSelection}(S, \sigma(x))`.
+No measurability of {lean}`σ` is assumed. -/
 theorem ae_hasFDerivAt_maxPool [Fintype ι] (σ : (ι → ℝ) → κ → ι)
     (hσ : ∀ x k, (S k).Nonempty → σ x k ∈ S k ∧ ∀ i ∈ S k, x i ≤ x (σ x k)) :
     ∀ᵐ x, HasFDerivAt (maxPool S) (poolSelection S (σ x)) x := by

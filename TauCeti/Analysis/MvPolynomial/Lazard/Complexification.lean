@@ -9,6 +9,8 @@ public import TauCeti.Analysis.MvPolynomial.Lazard.Basic
 public import TauCeti.Analysis.Analytic.Complexification.Basic
 import Mathlib.Analysis.Analytic.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Complex preparation of constant real Lazard valuations
 
@@ -27,15 +29,15 @@ the same monomial deformation used for Lazard evaluations, even when they vanish
 the real centers. These are the complex unit hypotheses used in parameterized Puiseux
 splitting; neither complex valuation constancy nor prepared units are assumed.
 
-The preparation reuses `TauCeti.exists_isLazardEvaluator_analytic_units` and the
-real-point identity theorem `AnalyticAt.eventually_eq_zero_of_eventually_real`.
+The preparation reuses {name}`TauCeti.exists_isLazardEvaluator_analytic_units` and the
+real-point identity theorem {name}`AnalyticAt.eventually_eq_zero_of_eventually_real`.
 
 ## References
 
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, Journal of Symbolic Computation 92 (2019), Sections 4 and 5,
   Lemma 4.4 and Proposition 5.6.
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser (2002), Chapter 2.
 -/
 
@@ -113,7 +115,7 @@ variable {σ ι κ : Type*} [LinearOrder σ] [Fintype σ] [Fintype ι] [Finite �
 /-- Real analytic centers with locally constant finite Lazard valuations admit one
 conjugation-compatible complexification and one evaluator giving complex power-times-unit
 forms for the entire finite family on a common polydisc. The evaluator also separates any
-prescribed finite set `V`, allowing the same curve for the removed base exponents of a
+prescribed finite set {lean}`V`, allowing the same curve for the removed base exponents of a
 polynomial being lifted. The complex slice orders are the evaluator weights. -/
 theorem exists_complexification_isLazardEvaluator_analytic_units
     (P : κ → MvPolynomial σ ℝ) {φ : (ι → ℝ) → σ → ℝ} {a : ι → ℝ}

@@ -14,6 +14,8 @@ import TauCeti.RingTheory.Huber.ClosedSubmodule
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.Topology.Algebra.Ring.Ideal
 
+set_option doc.verso true
+
 /-!
 # Automatic continuity into finite-dimensional algebras
 
@@ -24,7 +26,7 @@ on finite-dimensional quotients without assuming continuity of the original homo
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   §§3.7.2 and 3.7.5.
 -/
 

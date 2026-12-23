@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Meromorphic.LaurentSeries
 import TauCeti.RingTheory.LaurentSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Laurent coefficients of meromorphic vector germs
 
@@ -29,7 +31,8 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜]
 
 local notation "K" => meromorphicGerms 𝕜 0
 
-/-- The vector of Laurent coefficients in degree `m` of a vector of meromorphic germs at zero. -/
+/-- The vector of Laurent coefficients in degree {lean}`m` of a vector of meromorphic germs at zero.
+-/
 def vectorLaurentCoeff (m : ℤ) : (ι → K) →ₗ[𝕜] (ι → 𝕜) :=
   LinearMap.pi fun i ↦
     { toFun := fun x ↦ (laurentSeries 0 (x i)).coeff m
@@ -50,7 +53,7 @@ theorem vectorLaurentCoeff_injective :
   ext m
   simpa only [vectorLaurentCoeff_apply] using congrArg (fun c : ℤ → ι → 𝕜 ↦ c m i) h
 
-/-- Embed a constant vector as a Laurent monomial germ of degree `m` at zero. -/
+/-- Embed a constant vector as a Laurent monomial germ of degree {lean}`m` at zero. -/
 def vectorLaurentMonomial (m : ℤ) : (ι → 𝕜) →ₗ[𝕜] (ι → K) :=
   LinearMap.pi fun i ↦ (LinearMap.proj i).smulRight (coordinate (0 : 𝕜) ^ m)
 
@@ -59,8 +62,8 @@ def vectorLaurentMonomial (m : ℤ) : (ι → 𝕜) →ₗ[𝕜] (ι → K) :=
 theorem vectorLaurentMonomial_apply (m : ℤ) (a : ι → 𝕜) (i : ι) :
     vectorLaurentMonomial m a i = a i • coordinate (0 : 𝕜) ^ m := (rfl)
 
-/-- A Laurent monomial vector germ of degree `m` has coefficient `a` in degree `m` and zero
-elsewhere. -/
+/-- A Laurent monomial vector germ of degree {lean}`m` has coefficient {lean}`a` in degree {lean}`m`
+and zero elsewhere. -/
 @[simp]
 theorem vectorLaurentCoeff_vectorLaurentMonomial (m n : ℤ) (a : ι → 𝕜) :
     vectorLaurentCoeff n (vectorLaurentMonomial m a) = if n = m then a else 0 := by
@@ -70,8 +73,8 @@ theorem vectorLaurentCoeff_vectorLaurentMonomial (m n : ℤ) (a : ι → 𝕜) :
     ← RatFunc.single_zpow, coeff_single]
   split <;> simp
 
-/-- The degree-`n` Laurent coefficient vector of a finite sum of Laurent monomial vector germs
-over `S` is `v n` if `n ∈ S` and zero otherwise. -/
+/-- The degree-{lean}`n` Laurent coefficient vector of a finite sum of Laurent monomial vector germs
+over {lean}`S` is {lean}`v n` if $`n \in S` and zero otherwise. -/
 theorem vectorLaurentCoeff_sum_vectorLaurentMonomial (S : Finset ℤ) (v : ℤ → ι → 𝕜) (n : ℤ) :
     vectorLaurentCoeff n (∑ m ∈ S, vectorLaurentMonomial m (v m)) =
       if n ∈ S then v n else 0 := by

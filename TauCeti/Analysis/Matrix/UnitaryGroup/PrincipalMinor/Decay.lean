@@ -11,30 +11,38 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.LinearAlgebra.Matrix.PrincipalMinorProd
 import TauCeti.Analysis.Matrix.UnitaryGroup.PrincipalMinor
 import TauCeti.Analysis.Matrix.WeightCommutatorSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian decay of principal-minor products on the unitary group
 
-For a unitary matrix `k ∈ Matrix.unitaryGroup n 𝕜` over an `RCLike` field `𝕜` and an integer weight
-`w : n → ℤ`, multiplying the one-minor Gaussian bound
-`Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_mem_unitaryGroup` over
-all thresholds `t` in the range of `w` and evaluating the sum of squared commutator norms via
-`Matrix.sum_Ioc_frobenius_norm_lie_diagonal_ite_sq_eq_sum_abs_sub_mul` gives the Gaussian decay
-estimate `‖k.principalMinorProd w‖ ^ 2 ≤ exp (-(∑ i, ∑ j, |w i - w j| * ‖k i j‖ ^ 2) / 2)`.
+For a unitary matrix $`k` in {name}`Matrix.unitaryGroup` for $`n` and $`\mathbb{k}` over an
+{name}`RCLike` field $`\mathbb{k}` and an integer weight $`w : n \to \mathbb{Z}`, multiplying the
+one-minor Gaussian bound
+{name}`Matrix.norm_principalMinor_sq_le_exp_neg_frobenius_norm_lie_sq_div_two_of_mem_unitaryGroup`
+over all thresholds $`t` in the range of $`w` and evaluating the sum of squared commutator norms via
+{name}`Matrix.sum_Ioc_frobenius_norm_lie_diagonal_ite_sq_eq_sum_abs_sub_mul` gives the Gaussian
+decay estimate
+$`\|\operatorname{principalMinorProd}(k, w)\|^2 \le \exp\left(-\frac{\sum_i \sum_j |w(i) - w(j)| \, \|k_{ij}\|^2}{2}\right)`.
 
 ## Main results
 
-* `TauCeti.norm_principalMinorProd_sq_le_exp_of_mem_unitaryGroup`: Gaussian decay of
-  `‖k.principalMinorProd w‖ ^ 2` for `k ∈ Matrix.unitaryGroup n 𝕜`.
+* {forward}`TauCeti.norm_principalMinorProd_sq_le_exp_of_mem_unitaryGroup`: Gaussian decay of
+  $`\|\operatorname{principalMinorProd}(k, w)\|^2` for $`k` in {name}`Matrix.unitaryGroup`.
 
 ## References
 
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
   (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from
-  `New.DiscreteSeries.norm_weightMinors_sq_le_exp` in
-  `src/New/Appendix/DiscreteSeries/GaussianShape.lean`, generalized from `maxCompactU ε` / `ℂ`
-  to `Matrix.unitaryGroup n 𝕜` over any `[RCLike 𝕜]`.
+  the source's Gaussian-shape bound on the squared norm of the weight minors in
+  [src/New/Appendix/DiscreteSeries/GaussianShape.lean][GaussianShape], generalized from
+  $`\operatorname{maxCompactU}(\varepsilon)` / $`\mathbb{C}` to {name}`Matrix.unitaryGroup` over any
+  {forward_lean}`[RCLike 𝕜]`.
+
+[GaussianShape]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/GaussianShape.lean
 -/
 
 public section
@@ -44,9 +52,10 @@ open scoped Matrix.Norms.Frobenius
 
 namespace TauCeti
 
-/-- On the unitary group `Matrix.unitaryGroup n 𝕜`, the product of principal minors
-`k.principalMinorProd w` satisfies the Gaussian decay bound
-`‖k.principalMinorProd w‖ ^ 2 ≤ exp (-(∑ i, ∑ j, |w i - w j| * ‖k i j‖ ^ 2) / 2)`. -/
+/-- On the unitary group {lean}`Matrix.unitaryGroup n 𝕜`, the product of principal minors
+{lean}`k.principalMinorProd w` satisfies the Gaussian decay bound
+$`\|\operatorname{principalMinorProd}(k, w)\|^2 \le \exp\left(-\frac{\sum_i \sum_j |w(i) - w(j)| \, \|k_{ij}\|^2}{2}\right)`.
+-/
 theorem norm_principalMinorProd_sq_le_exp_of_mem_unitaryGroup {n 𝕜 : Type*} [Fintype n]
     [DecidableEq n] [RCLike 𝕜] {k : Matrix n n 𝕜} (hk : k ∈ Matrix.unitaryGroup n 𝕜)
     (w : n → ℤ) :

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
 
+set_option doc.verso true
+
 /-!
 # Maps of compatible intersections
 

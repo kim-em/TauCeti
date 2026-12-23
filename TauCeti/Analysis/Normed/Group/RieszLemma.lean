@@ -8,29 +8,34 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz's lemma for a prescribed vector
 
-This file records the translated form `TauCeti.riesz_lemma_translate` of Riesz's lemma: in a
-seminormed group, for any `r < 1`, a prescribed vector `x` can be moved by an element of a closed
-additive submonoid `F` to a vector `x - y` with `r * ‖x - y‖ ≤ ‖x - y - z‖` for every `z ∈ F`.
-Unlike Mathlib's `riesz_lemma`, this keeps track of the prescribed vector: the witness `x - y` lies
-in `x - F`, which is the coset `x + F` when `F` is an additive subgroup, such as a submodule. This
-is what an approximate Gram–Schmidt process needs. No scalar action is involved.
+This file records the translated form {forward}`TauCeti.riesz_lemma_translate` of Riesz's lemma: in
+a seminormed group, for any $`r < 1`, a prescribed vector $`x` can be moved by an element of a
+closed additive submonoid $`F` to a vector $`x - y` with $`r \cdot \|x - y\| \le \|x - y - z\|` for
+every $`z \in F`. Unlike Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Module.RieszLemma")}`riesz_lemma`, this keeps track of the
+prescribed vector: the witness $`x - y` lies in $`x - F`, which is the coset $`x + F` when $`F` is
+an additive subgroup, such as a submodule. This is what an approximate Gram–Schmidt process needs.
+No scalar action is involved.
 
 The relative form for subspaces of seminormed spaces is in
-`TauCeti.Analysis.Normed.Module.RieszLemma`.
+{module -checked}`TauCeti.Analysis.Normed.Module.RieszLemma`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Riesz's lemma**, translated form: for a closed additive submonoid `F` of a seminormed group
-(for instance a closed submodule, via `Submodule.toAddSubmonoid`), a vector `x` and `r < 1`, some
-`y ∈ F` satisfies `r * ‖x - y‖ ≤ ‖x - y - z‖` for every `z ∈ F`, so `x - y` is almost as far from
-`F` as its norm. For `x ∈ F` one may take `y = x`. -/
+/-- *Riesz's lemma*, translated form: for a closed additive submonoid {lean}`F` of a seminormed
+group (for instance a closed submodule, via {name}`Submodule.toAddSubmonoid`), a vector {lean}`x`
+and $`r < 1`, some $`y \in F` satisfies $`r \cdot \|x - y\| \le \|x - y - z\|` for every $`z \in F`,
+so $`x - y` is almost as far from {lean}`F` as its norm. For $`x \in F` one may take $`y = x`. -/
 theorem riesz_lemma_translate {E : Type*} [SeminormedAddCommGroup E] {F : AddSubmonoid E}
     (hFc : IsClosed (F : Set E)) (x : E) {r : ℝ} (hr : r < 1) :
     ∃ y ∈ F, ∀ z ∈ F, r * ‖x - y‖ ≤ ‖x - y - z‖ := by

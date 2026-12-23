@@ -9,43 +9,52 @@ public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Algebra.MvPolynomial.CommRing
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient l¹-norm of a multivariate polynomial
 
-This file defines the coefficient l¹-norm, also called the length, of a multivariate polynomial
-over a seminormed commutative ring: the sum `ℓ(p) = ∑ₘ ‖cₘ‖` of the norms of its coefficients.
+This file defines the coefficient l¹-norm, also called the length, of a multivariate polynomial over
+a seminormed commutative ring: the sum $`\ell(p) = \sum_m \|c_m\|` of the norms of its coefficients.
 It is subadditive and submultiplicative, and it controls substitutions: after substituting
-polynomials `fᵢ` for the variables, the length of `p(f)` is at most
-`∑ₘ ‖cₘ‖ ∏ᵢ ℓ(fᵢ) ^ mᵢ`. Values at a point `l` of a finite product are bounded by
-`ℓ(p) max(1, ‖l‖) ^ deg p`, so polynomials grow at most polynomially for the sup norm.
+polynomials $`f_i` for the variables, the length of $`p(f)` is at most
+$`\sum_m \|c_m\| \prod_i \ell(f_i)^{m_i}`. Values at a point $`l` of a finite product are bounded by
+$`\ell(p) \max(1, \|l\|)^{\deg p}`, so polynomials grow at most polynomially for the sup norm.
 
-Over `ℤ` the length is the quantity `∑ₘ |cₘ|` of Liouville's inequality for values of integer
-polynomials (`MvPolynomial.l1Norm_eq_sum_abs_coeff`, `Height.logHeight₁_aeval_le`), so these
+Over $`\mathbb{Z}` the length is the quantity $`\sum_m |c_m|` of Liouville's inequality for values
+of integer polynomials ({forward}`MvPolynomial.l1Norm_eq_sum_abs_coeff`,
+{name (scope := "TauCeti.NumberTheory.Height.Evaluation")}`Height.logHeight₁_aeval_le`), so these
 bounds turn explicit polynomial expressions in algebraic numbers into height bounds for their
-values. The one-variable counterpart is `Polynomial.l1Norm`.
+values. The one-variable counterpart is
+{name (scope := "TauCeti.Analysis.Polynomial.L1Norm")}`Polynomial.l1Norm`.
 
 ## Main definitions
 
-* `MvPolynomial.l1Norm`: the sum of the norms of the coefficients of a multivariate polynomial.
+* {forward}`MvPolynomial.l1Norm`: the sum of the norms of the coefficients of a multivariate
+  polynomial.
 
 ## Main results
 
-* `MvPolynomial.l1Norm_add_le`, `MvPolynomial.l1Norm_sub_le`, `MvPolynomial.l1Norm_sum_le` and
-  `MvPolynomial.l1Norm_smul_le`: the length is subadditive, and scaling by `c` multiplies it by at
-  most `‖c‖`.
-* `MvPolynomial.l1Norm_sum_C_mul_X_le`: a linear form `∑ k ∈ s, c k X (f k)` has length at most
-  `∑ k ∈ s, ‖c k‖`.
-* `MvPolynomial.l1Norm_neg`, `MvPolynomial.l1Norm_eq_zero_iff` and `MvPolynomial.l1Norm_map`:
-  invariance under negation and norm-preserving coefficient maps, and vanishing exactly at `0`.
-* `MvPolynomial.l1Norm_mul_le`, `MvPolynomial.l1Norm_prod_le` and `MvPolynomial.l1Norm_pow_le`:
-  the length is submultiplicative.
-* `MvPolynomial.l1Norm_eq_sum_abs_coeff`: over `ℤ`, the length is `∑ₘ |cₘ|`.
-* `MvPolynomial.l1Norm_aeval_le`: the substitution bound
-  `ℓ(p(f)) ≤ ∑ₘ ‖cₘ‖ ∏ᵢ ℓ(fᵢ) ^ mᵢ`.
-* `MvPolynomial.norm_eval_le_l1Norm_mul_max_one_pow`: the evaluation bound
-  `‖p(l)‖ ≤ ℓ(p) max(1, ‖l‖) ^ deg p` for the sup norm on a finite product, and its weakening
-  `MvPolynomial.norm_eval_le_l1Norm_mul_one_add_norm_pow` with weight `1 + ‖l‖`.
+* {forward}`MvPolynomial.l1Norm_add_le`, {forward}`MvPolynomial.l1Norm_sub_le`,
+  {forward}`MvPolynomial.l1Norm_sum_le` and {forward}`MvPolynomial.l1Norm_smul_le`: the length is
+  subadditive, and scaling by $`c` multiplies it by at most $`\|c\|`.
+* {forward}`MvPolynomial.l1Norm_sum_C_mul_X_le`: a linear form $`\sum_{k \in s} c(k) X_{f(k)}` has
+  length at most $`\sum_{k \in s} \|c(k)\|`.
+* {forward}`MvPolynomial.l1Norm_neg`, {forward}`MvPolynomial.l1Norm_eq_zero_iff` and
+  {forward}`MvPolynomial.l1Norm_map`: invariance under negation and norm-preserving coefficient
+  maps, and vanishing exactly at $`0`.
+* {forward}`MvPolynomial.l1Norm_mul_le`, {forward}`MvPolynomial.l1Norm_prod_le` and
+  {forward}`MvPolynomial.l1Norm_pow_le`: the length is submultiplicative.
+* {forward}`MvPolynomial.l1Norm_eq_sum_abs_coeff`: over $`\mathbb{Z}`, the length is
+  $`\sum_m |c_m|`.
+* {forward}`MvPolynomial.l1Norm_aeval_le`: the substitution bound
+  $`\ell(p(f)) \le \sum_m \|c_m\| \prod_i \ell(f_i)^{m_i}`.
+* {forward}`MvPolynomial.norm_eval_le_l1Norm_mul_max_one_pow`: the evaluation bound
+  $`\|p(l)\| \le \ell(p) \max(1, \|l\|)^{\deg p}` for the sup norm on a finite product, and its
+  weakening {forward}`MvPolynomial.norm_eval_le_l1Norm_mul_one_add_norm_pow` with weight
+  $`1 + \|l\|`.
 -/
 
 public section
@@ -61,7 +70,7 @@ coefficients. -/
 noncomputable def l1Norm (p : MvPolynomial σ R) : ℝ :=
   ∑ m ∈ p.support, ‖p.coeff m‖
 
-/-- The defining formula of `MvPolynomial.l1Norm`. -/
+/-- The defining formula of {name}`MvPolynomial.l1Norm`. -/
 theorem l1Norm_def (p : MvPolynomial σ R) : p.l1Norm = ∑ m ∈ p.support, ‖p.coeff m‖ :=
   (rfl)
 
@@ -71,8 +80,9 @@ theorem l1Norm_eq_sum_of_support_subset (p : MvPolynomial σ R) {s : Finset (σ 
     (h : p.support ⊆ s) : p.l1Norm = ∑ m ∈ s, ‖p.coeff m‖ :=
   sum_subset h fun m _ hm ↦ by rw [notMem_support_iff.1 hm, norm_zero]
 
-/-- Over `ℤ`, the length is the sum `∑ₘ |cₘ|` of the absolute values of the coefficients, the
-quantity in Liouville's inequality `Height.logHeight₁_aeval_le`. -/
+/-- Over $`\mathbb{Z}`, the length is the sum $`\sum_m |c_m|` of the absolute values of the
+coefficients, the quantity in Liouville's inequality
+{name (scope := "TauCeti.NumberTheory.Height.Evaluation")}`Height.logHeight₁_aeval_le`. -/
 theorem l1Norm_eq_sum_abs_coeff (p : MvPolynomial σ ℤ) :
     p.l1Norm = ∑ m ∈ p.support, |(p.coeff m : ℝ)| := by
   simp only [l1Norm_def, Int.norm_eq_abs]
@@ -120,29 +130,29 @@ theorem l1Norm_rename_of_injective (p : MvPolynomial σ R) {f : σ → τ}
     sum_image (Finsupp.mapDomain_injective hf).injOn]
   simp only [coeff_rename_mapDomain _ hf]
 
-/-- The monomial `c X^m` has length `‖c‖`. -/
+/-- The monomial $`c X^m` has length $`\|c\|`. -/
 @[simp]
 theorem l1Norm_monomial (m : σ →₀ ℕ) (c : R) : (monomial m c).l1Norm = ‖c‖ := by
   classical
   rw [l1Norm_eq_sum_of_support_subset _ support_monomial_subset, sum_singleton, coeff_monomial,
     ite_eq_left_iff.2 fun h ↦ (h rfl).elim]
 
-/-- The constant polynomial `c` has length `‖c‖`. -/
+/-- The constant polynomial {lean}`c` has length $`\|c\|`. -/
 @[simp]
 theorem l1Norm_C (c : R) : (C c : MvPolynomial σ R).l1Norm = ‖c‖ :=
   l1Norm_monomial 0 c
 
-/-- The polynomial `1` has length `1`. -/
+/-- The polynomial $`1` has length $`1`. -/
 @[simp]
 theorem l1Norm_one [NormOneClass R] : (1 : MvPolynomial σ R).l1Norm = 1 := by
   rw [← C_1, l1Norm_C, norm_one]
 
-/-- A variable has length `1`. -/
+/-- A variable has length $`1`. -/
 @[simp]
 theorem l1Norm_X [NormOneClass R] (i : σ) : (X i : MvPolynomial σ R).l1Norm = 1 := by
   rw [X, l1Norm_monomial, norm_one]
 
-/-- **The triangle inequality** for the length. -/
+/-- *The triangle inequality* for the length. -/
 theorem l1Norm_add_le (p q : MvPolynomial σ R) : (p + q).l1Norm ≤ p.l1Norm + q.l1Norm := by
   classical
   rw [l1Norm_eq_sum_of_support_subset (p + q) support_add,
@@ -164,20 +174,20 @@ theorem l1Norm_sum_le {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ R
     rw [sum_insert ha, sum_insert ha]
     exact (l1Norm_add_le _ _).trans (add_le_add le_rfl ih)
 
-/-- A linear form `∑ k ∈ s, c k X (f k)` has length at most `∑ k ∈ s, ‖c k‖`. -/
+/-- A linear form $`\sum_{k \in s} c(k) X_{f(k)}` has length at most {lean}`∑ k ∈ s, ‖c k‖`. -/
 theorem l1Norm_sum_C_mul_X_le {ι : Type*} (s : Finset ι) (c : ι → R) (f : ι → σ) :
     (∑ k ∈ s, C (c k) * X (f k) : MvPolynomial σ R).l1Norm ≤ ∑ k ∈ s, ‖c k‖ := by
   refine (l1Norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ ↦ ?_)
   rw [C_mul_X_eq_monomial, l1Norm_monomial]
 
-/-- Multiplying a polynomial by a scalar `c` multiplies its length by at most `‖c‖`. -/
+/-- Multiplying a polynomial by a scalar {lean}`c` multiplies its length by at most $`\|c\|`. -/
 theorem l1Norm_smul_le (c : R) (p : MvPolynomial σ R) : (c • p).l1Norm ≤ ‖c‖ * p.l1Norm := by
   rw [l1Norm_eq_sum_of_support_subset (c • p) support_smul, l1Norm_def, mul_sum]
   exact sum_le_sum fun m _ ↦ by
     rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
     exact norm_mul_le _ _
 
-/-- **The length is submultiplicative.** -/
+/-- *The length is submultiplicative.* -/
 theorem l1Norm_mul_le (p q : MvPolynomial σ R) : (p * q).l1Norm ≤ p.l1Norm * q.l1Norm := by
   have hpq : p * q = ∑ a ∈ p.support, ∑ b ∈ q.support,
       monomial (a + b) (p.coeff a * q.coeff b) := by
@@ -200,13 +210,13 @@ theorem l1Norm_prod_le [NormOneClass R] {ι : Type*} (s : Finset ι) (f : ι →
     exact (l1Norm_mul_le _ _).trans
       (mul_le_mul_of_nonneg_left ih (l1Norm_nonneg _))
 
-/-- The length of the `k`-th power is at most the `k`-th power of the length. -/
+/-- The length of the {lean}`k`-th power is at most the {lean}`k`-th power of the length. -/
 theorem l1Norm_pow_le [NormOneClass R] (p : MvPolynomial σ R) (k : ℕ) :
     (p ^ k).l1Norm ≤ p.l1Norm ^ k := by
   simpa using l1Norm_prod_le (range k) fun _ ↦ p
 
-/-- Substituting polynomials `fᵢ` for the variables in the monomial `c X^m` gives a polynomial of
-length at most `‖c‖ ∏ᵢ ℓ(fᵢ) ^ mᵢ`. -/
+/-- Substituting polynomials $`f_i` for the variables in the monomial $`c X^m` gives a polynomial of
+length at most $`\|c\| \prod_i \ell(f_i)^{m_i}`. -/
 theorem l1Norm_aeval_monomial_le [NormOneClass R] (f : σ → MvPolynomial τ R) (m : σ →₀ ℕ)
     (c : R) : (aeval f (monomial m c)).l1Norm ≤ ‖c‖ * m.prod fun i k ↦ (f i).l1Norm ^ k := by
   rw [aeval_monomial, algebraMap_eq]
@@ -215,19 +225,20 @@ theorem l1Norm_aeval_monomial_le [NormOneClass R] (f : σ → MvPolynomial τ R)
   refine mul_le_mul_of_nonneg_left ((l1Norm_prod_le _ _).trans ?_) (norm_nonneg c)
   exact prod_le_prod₀ (fun i _ ↦ l1Norm_nonneg _) fun i _ ↦ l1Norm_pow_le _ _
 
-/-- **The substitution bound.** Substituting polynomials `fᵢ` for the variables of `p` gives a
-polynomial of length at most `∑ₘ ‖cₘ‖ ∏ᵢ ℓ(fᵢ) ^ mᵢ`, where `cₘ` are the coefficients of `p`. -/
+/-- *The substitution bound.* Substituting polynomials $`f_i` for the variables of {lean}`p` gives a
+polynomial of length at most $`\sum_m \|c_m\| \prod_i \ell(f_i)^{m_i}`, where $`c_m` are the
+coefficients of {lean}`p`. -/
 theorem l1Norm_aeval_le [NormOneClass R] (f : σ → MvPolynomial τ R) (p : MvPolynomial σ R) :
     (aeval f p).l1Norm ≤ ∑ m ∈ p.support, ‖p.coeff m‖ * m.prod fun i k ↦ (f i).l1Norm ^ k := by
   conv_lhs => rw [p.as_sum, map_sum]
   exact (l1Norm_sum_le _ _).trans (sum_le_sum fun m _ ↦ l1Norm_aeval_monomial_le f m _)
 
-/-- **The evaluation bound.** At a point `l` of a finite product, with the sup norm, the value of
-`p` has norm at most `ℓ(p) max(1, ‖l‖) ^ deg p`.
+/-- *The evaluation bound.* At a point {lean}`l` of a finite product, with the sup norm, the value
+of {lean}`p` has norm at most $`\ell(p) \max(1, \|l\|)^{\deg p}`.
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-PBC), file `src/Lib/Weil/Fock/Basic.lean`, `New.Fock.exists_norm_eval_le_exp`, which bounds the
-value of a complex polynomial by an exponential in `‖l‖`. -/
+PBC), file src/Lib/Weil/Fock/Basic.lean, the source's evaluation lemma for Fock spaces, which bounds
+the value of a complex polynomial by an exponential in $`\|l\|`. -/
 theorem norm_eval_le_l1Norm_mul_max_one_pow [NormOneClass R] [Fintype σ] (p : MvPolynomial σ R)
     (l : σ → R) :
     ‖eval l p‖ ≤ p.l1Norm * max 1 ‖l‖ ^ p.totalDegree := by
@@ -245,7 +256,8 @@ theorem norm_eval_le_l1Norm_mul_max_one_pow [NormOneClass R] [Fintype σ] (p : M
         rw [prod_pow_eq_pow_sum]
         exact pow_le_pow_right₀ (le_max_left _ _) h_deg
 
-/-- The evaluation bound with the weight `1 + ‖l‖`: `‖p(l)‖ ≤ ℓ(p) (1 + ‖l‖) ^ deg p`. -/
+/-- The evaluation bound with the weight $`1 + \|l\|`: $`\|p(l)\| \le \ell(p) (1 + \|l\|)^{\deg p}`.
+-/
 theorem norm_eval_le_l1Norm_mul_one_add_norm_pow [NormOneClass R] [Fintype σ]
     (p : MvPolynomial σ R) (l : σ → R) :
     ‖eval l p‖ ≤ p.l1Norm * (1 + ‖l‖) ^ p.totalDegree :=

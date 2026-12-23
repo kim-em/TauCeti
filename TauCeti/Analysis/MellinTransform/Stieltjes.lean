@@ -17,83 +17,91 @@ import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansion of Stieltjes transforms (DLMF 2.6.27–2.6.30)
 
-Let `f` be locally integrable on `[0, ∞)` with an expansion at `+∞`
-`f(t) = ∑_{k<n} a_k t^{-k-α} + f_n(t)`, `f_n(t) = O(t^{-n-α})`, where `0 < α < 1`. Its Stieltjes
-transform `∫₀^∞ f(t) / (t + z) dt` then has, for every `z` in the slit plane, the exact expansion
-(DLMF 2.6.27)
+Let $`f` be locally integrable on $`[0, \infty)` with an expansion at $`+\infty`
+$`f(t) = \sum_{k<n} a_k t^{-k-\alpha} + f_n(t)`, $`f_n(t) = O(t^{-n-\alpha})`, where
+$`0 < \alpha < 1`. Its Stieltjes transform $`\int_0^\infty f(t) / (t + z) \, dt` then has, for every
+$`z` in the slit plane, the exact expansion (DLMF 2.6.27)
 
-`∫₀^∞ f(t) / (t + z) dt = π / sin (π α) ∑_{k<n} (-1)^k a_k z^{-k-α}
-  + ∑_{s<n} (-1)^s 𝓜f(s + 1) z^{-s-1} + R_n(z)`,
+$`\int_0^\infty f(t) / (t + z) \, dt = \frac{\pi}{\sin(\pi \alpha)} \sum_{k<n} (-1)^k a_k z^{-k-\alpha} + \sum_{s<n} (-1)^s \mathcal{M}f(s + 1) z^{-s-1} + R_n(z)`,
 
-`R_n(z) = (-1)ⁿ z⁻ⁿ ∫₀^∞ tⁿ f_n(t) / (t + z) dt` (DLMF 2.6.30), where
-`𝓜f = mellinContAtTop f a (k ↦ k + α) n` is the Mellin transform of `f` continued through the
-first `n` terms of the expansion (DLMF 2.5.28). In DLMF's notation `(s - 1)! c_s = (-1)^s 𝓜f(s)`,
-so the second sum is `-∑_{s=1}^n (s - 1)! c_s z^{-s}`. The remainder is `O(‖z‖^{-n-α})` as
-`z → ∞` in every closed sector `|arg z| ≤ π - δ`, `δ > 0`, so the identity is the asymptotic
+$`R_n(z) = (-1)^n z^{-n} \int_0^\infty t^n f_n(t) / (t + z) \, dt` (DLMF 2.6.30), where
+$`\mathcal{M}f` = {name}`TauCeti.mellinContAtTop` applied to $`f`, $`a`, $`k \mapsto k + \alpha` and
+$`n` is the Mellin transform of $`f` continued through the first $`n` terms of the expansion (DLMF
+2.5.28). In DLMF's notation $`(s - 1)! \, c_s = (-1)^s \mathcal{M}f(s)`, so the second sum is
+$`-\sum_{s=1}^n (s - 1)! c_s z^{-s}`. The remainder is $`O(\|z\|^{-n-\alpha})` as $`z \to \infty` in
+every closed sector $`|\arg z| \le \pi - \delta`, $`\delta > 0`, so the identity is the asymptotic
 expansion of the Stieltjes transform. The second sum is the part that termwise integration of the
-expansion of `f` misses (DLMF 2.6.6–2.6.7).
+expansion of $`f` misses (DLMF 2.6.6–2.6.7).
 
-For `α = 1`, where the terms of the expansion of `f` are `a_k t^{-k-1}`, the model integral
-`∫₀^∞ t^{-1} / (t + z) dt` diverges at `0`, the candidate poles of the continued Mellin transform
-are exactly the points `s + 1` where the second sum evaluates it, and `log z` appears
-(DLMF 2.6.28):
+For $`\alpha = 1`, where the terms of the expansion of $`f` are $`a_k t^{-k-1}`, the model integral
+$`\int_0^\infty t^{-1} / (t + z) \, dt` diverges at $`0`, the candidate poles of the continued
+Mellin transform are exactly the points $`s + 1` where the second sum evaluates it, and $`\log z`
+appears (DLMF 2.6.28):
 
-`∫₀^∞ f(t) / (t + z) dt = ∑_{s<n} (-1)^s z^{-s-1} (a_s log z + d_s) + R_n(z)`,
+$`\int_0^\infty f(t) / (t + z) \, dt = \sum_{s<n} (-1)^s z^{-s-1} (a_s \log z + d_s) + R_n(z)`,
 
-with the same remainder `R_n` and `R_n(z) = O(‖z‖^{-n-1} log ‖z‖)` in closed sectors. Here
-`𝓜f = mellinContAtTop f a (k ↦ k + 1) n` is the Mellin transform of `f` continued through the
-first `n` terms of this expansion. The constants appear in the statement as `d_s = 𝓜f(s + 1)`,
-whose defining formula drops the singular term at the candidate pole `w = s + 1`. They are the
-finite parts `d_s = lim_{w → s+1} (𝓜f(w) + a_s / (w - s - 1))` of DLMF 2.6.29, the limit taken
-within the closed half-plane `Re w ≥ 1`
-(`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`). This half-plane is a
-neighbourhood of `s + 1` for `s ≥ 1`. At `s = 0` the restriction is needed under
-local integrability alone, since `𝓜f(w)` need not be defined for `Re w < 1`. When moreover
-`f = O(t^c)` as `t → 0+` for some `c > -1`, the limit at `s = 0` is also a limit over a full
-neighbourhood (`TauCeti.tendsto_mellinContAtTop_add_inv_smul`).
+with the same remainder $`R_n` and $`R_n(z) = O(\|z\|^{-n-1} \log \|z\|)` in closed sectors. Here
+$`\mathcal{M}f` = {name}`TauCeti.mellinContAtTop` applied to $`f`, $`a`, $`k \mapsto k + 1` and $`n`
+is the Mellin transform of $`f` continued through the first $`n` terms of this expansion. The
+constants appear in the statement as $`d_s = \mathcal{M}f(s + 1)`, whose defining formula drops the
+singular term at the candidate pole $`w = s + 1`. They are the finite parts
+$`d_s = \lim_{w \to s+1} (\mathcal{M}f(w) + a_s / (w - s - 1))` of DLMF 2.6.29, the limit taken
+within the closed half-plane $`\operatorname{Re} w \ge 1`
+({name}`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`). This half-plane is a
+neighbourhood of $`s + 1` for $`s \ge 1`. At $`s = 0` the restriction is needed under local
+integrability alone, since $`\mathcal{M}f(w)` need not be defined for $`\operatorname{Re} w < 1`.
+When moreover $`f = O(t^c)` as $`t \to 0+` for some $`c > -1`, the limit at $`s = 0` is also a limit
+over a full neighbourhood ({name}`TauCeti.tendsto_mellinContAtTop_add_inv_smul`).
 
 ## Main results
 
-* `TauCeti.integrableOn_inv_add_smul`: the Stieltjes integral converges absolutely for `z` in the
-  slit plane, under the hypotheses of the expansion.
-* `TauCeti.integrableOn_pow_mul_inv_add_smul_sub_sum`: the remainder integrals converge
-  absolutely for `z` in the slit plane.
-* `TauCeti.stieltjes_eq`: the exact identity DLMF 2.6.27, for `z` in the slit plane.
-* `TauCeti.isBigO_stieltjes_remainder`: `R_n(z) = O(‖z‖^{-n-α})` in closed sectors.
-* `TauCeti.stieltjes_eq_log`: the exact identity DLMF 2.6.28 for `α = 1`.
-* `TauCeti.isBigO_stieltjes_log_remainder`: `R_n(z) = O(‖z‖^{-n-1} log ‖z‖)` in closed sectors,
-  for `α = 1`.
+* {forward}`TauCeti.integrableOn_inv_add_smul`: the Stieltjes integral converges absolutely for $`z`
+  in the slit plane, under the hypotheses of the expansion.
+* {forward}`TauCeti.integrableOn_pow_mul_inv_add_smul_sub_sum`: the remainder integrals converge
+  absolutely for $`z` in the slit plane.
+* {forward}`TauCeti.stieltjes_eq`: the exact identity DLMF 2.6.27, for $`z` in the slit plane.
+* {forward}`TauCeti.isBigO_stieltjes_remainder`: $`R_n(z) = O(\|z\|^{-n-\alpha})` in closed sectors.
+* {forward}`TauCeti.stieltjes_eq_log`: the exact identity DLMF 2.6.28 for $`\alpha = 1`.
+* {forward}`TauCeti.isBigO_stieltjes_log_remainder`: $`R_n(z) = O(\|z\|^{-n-1} \log \|z\|)` in
+  closed sectors, for $`\alpha = 1`.
 
 ## Implementation notes
 
-DLMF derives 2.6.27 by distributional methods. Here it is proved by induction on `n`, without
-distributions. The case `n = 0` is the definition of `R_0`. Passing from `n` to `n + 1`
-uses `tⁿ⁺¹ / (t + z) = tⁿ - z tⁿ / (t + z)`: the first part gives
-`∫₀^∞ tⁿ f_{n+1}(t) dt`, which is `𝓜f(n + 1)` because the Mellin integral of `f_{n+1}`
-converges absolutely at `n + 1`. The new term `a_n t^{-n-α}` contributes the model integral
-`∫₀^∞ t^{-α} / (t + z) dt = π / sin (π α) * z^{-α}` (`Complex.integral_cpow_neg_mul_inv_add`).
-The continued Mellin transform at `s + 1 ≤ n` is unchanged by subtracting the term `k = n`.
+DLMF derives 2.6.27 by distributional methods. Here it is proved by induction on $`n`, without
+distributions. The case $`n = 0` is the definition of $`R_0`. Passing from $`n` to $`n + 1` uses
+$`t^{n+1} / (t + z) = t^n - z t^n / (t + z)`: the first part gives
+$`\int_0^\infty t^n f_{n+1}(t) \, dt`, which is $`\mathcal{M}f(n + 1)` because the Mellin integral
+of $`f_{n+1}` converges absolutely at $`n + 1`. The new term $`a_n t^{-n-\alpha}` contributes the
+model integral
+$`\int_0^\infty t^{-\alpha} / (t + z) \, dt = \pi / \sin(\pi \alpha) \cdot z^{-\alpha}`
+({name}`Complex.integral_cpow_neg_mul_inv_add`). The continued Mellin transform at $`s + 1 \le n` is
+unchanged by subtracting the term $`k = n`.
 
-For `α = 1` the integral `∫₀^∞ tⁿ f_{n+1}(t) dt` can diverge at `0` (it does when `a_n ≠ 0`),
-so the induction step splits `(0, ∞)` at `1` instead: on `(0, 1]` it keeps `f_n`, on `(1, ∞)` it
-subtracts the new term `a_n t^{-n-1}`. Writing `(t + z)⁻¹ = z⁻¹ - z⁻¹ t (t + z)⁻¹`, the
-coefficient `a_n` collects `+∫₁^∞ t^{-1} (t + z)⁻¹ dt = z⁻¹ log (1 + z)` from `(1, ∞)`
-(`TauCeti.integral_Ioi_inv_mul_inv_add`) and `-z⁻¹ ∫₀¹ (t + z)⁻¹ dt = -z⁻¹ [log (1 + z) - log z]`
-from `(0, 1]`, and these cancel to `z⁻¹ log (1 + z) - z⁻¹ [log (1 + z) - log z] = z⁻¹ log z`.
-What remains is `∫₀¹ tⁿ f_n + ∫₁^∞ tⁿ f_{n+1}`, which is the continued Mellin transform at its
-candidate pole `n + 1` with the singular term dropped
-(`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add`). The finite-part limits of DLMF 2.6.29
-(`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`) live with the continued Mellin
-transform, since they do not involve the Stieltjes transform.
+For $`\alpha = 1` the integral $`\int_0^\infty t^n f_{n+1}(t) \, dt` can diverge at $`0` (it does
+when $`a_n \ne 0`), so the induction step splits $`(0, \infty)` at $`1` instead: on $`(0, 1]` it
+keeps $`f_n`, on $`(1, \infty)` it subtracts the new term $`a_n t^{-n-1}`. Writing
+$`(t + z)^{-1} = z^{-1} - z^{-1} t (t + z)^{-1}`, the coefficient $`a_n` collects
+$`+\int_1^\infty t^{-1} (t + z)^{-1} \, dt = z^{-1} \log (1 + z)` from $`(1, \infty)`
+({name}`TauCeti.integral_Ioi_inv_mul_inv_add`) and
+$`-z^{-1} \int_0^1 (t + z)^{-1} \, dt = -z^{-1} [\log (1 + z) - \log z]` from $`(0, 1]`, and these
+cancel to $`z^{-1} \log (1 + z) - z^{-1} [\log (1 + z) - \log z] = z^{-1} \log z`. What remains is
+$`\int_0^1 t^n f_n + \int_1^\infty t^n f_{n+1}`, which is the continued Mellin transform at its
+candidate pole $`n + 1` with the singular term dropped
+({name}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add`). The finite-part limits of DLMF
+2.6.29 ({name}`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`) live with the
+continued Mellin transform, since they do not involve the Stieltjes transform.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.6(ii), equations (2.6.8)–(2.6.30),
-  <https://dlmf.nist.gov/2.6.ii>.
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.6(ii), equations (2.6.8)–(2.6.30),
+  {url}`https://dlmf.nist.gov/2.6.ii`.
 -/
 
 public section
@@ -108,10 +116,11 @@ variable {α : ℝ} {f : ℝ → E} {a : ℕ → E}
 
 /-! ### Integrability of the remainders -/
 
-/-- `t ^ m (t + z)⁻¹` times the remainder after `j` terms, `m < j + α < m + 2`, is integrable on
-`(0, ∞)` for `z` in the slit plane, when `f` is locally integrable on `(0, ∞)` and `t ^ m f(t)` is
-integrable on `(0, 1]`. With `m = j = n` this is the absolute convergence of the remainder integral
-of `TauCeti.stieltjes_eq` (`0 < α < 1`) and of `TauCeti.stieltjes_eq_log` (`α = 1`). -/
+/-- $`t^m (t + z)^{-1}` times the remainder after {lean}`j` terms, $`m < j + \alpha < m + 2`, is
+integrable on $`(0, \infty)` for {lean}`z` in the slit plane, when {lean}`f` is locally integrable
+on $`(0, \infty)` and $`t^m f(t)` is integrable on $`(0, 1]`. With $`m = j = n` this is the absolute
+convergence of the remainder integral of {forward}`TauCeti.stieltjes_eq` ($`0 < \alpha < 1`) and of
+{forward}`TauCeti.stieltjes_eq_log` ($`\alpha = 1`). -/
 theorem integrableOn_pow_mul_inv_add_smul_sub_sum (hf : LocallyIntegrableOn f (Ioi 0)) {m : ℕ}
     (h₀ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ m • f t) (Ioc 0 1)) {j : ℕ}
     (hj : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range j, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]
@@ -146,10 +155,11 @@ theorem integrableOn_pow_mul_inv_add_smul_sub_sum (hf : LocallyIntegrableOn f (I
       _ ≤ t ^ m * (C * t⁻¹) := by gcongr; linarith
       _ = C * (t ^ m / t) := by ring
 
-/-- **Convergence of the Stieltjes integral.** Let `f` be locally integrable on `(0, ∞)` and
-integrable on `(0, 1]`, with `f(t) - ∑_{k<n} a_k t^{-k-α} = O(t^{-n-α})` as `t → +∞` for some
-`0 < α ≤ 1`, the hypotheses of `TauCeti.stieltjes_eq` and `TauCeti.stieltjes_eq_log`. Then
-`∫₀^∞ f(t) / (t + z) dt` converges absolutely for every `z` in the slit plane. -/
+/-- *Convergence of the Stieltjes integral.* Let {lean}`f` be locally integrable on $`(0, \infty)`
+and integrable on $`(0, 1]`, with $`f(t) - \sum_{k<n} a_k t^{-k-\alpha} = O(t^{-n-\alpha})` as
+$`t \to +\infty` for some $`0 < \alpha \le 1`, the hypotheses of {forward}`TauCeti.stieltjes_eq` and
+{forward}`TauCeti.stieltjes_eq_log`. Then $`\int_0^\infty f(t) / (t + z) \, dt` converges absolutely
+for every {lean}`z` in the slit plane. -/
 theorem integrableOn_inv_add_smul (hα₀ : 0 < α) (hα₁ : α ≤ 1) (hf : LocallyIntegrableOn f (Ioi 0))
     (h₀ : IntegrableOn f (Ioc 0 1)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]
@@ -162,8 +172,8 @@ theorem integrableOn_inv_add_smul (hα₀ : 0 < α) (hα₁ : α ≤ 1) (hf : Lo
 
 /-! ### The expansion -/
 
-/-- The kernel recurrence `tⁿ (t + z)⁻¹ = z⁻¹ tⁿ - z⁻¹ tⁿ⁺¹ (t + z)⁻¹`, for `t > 0` and `z` in
-the slit plane. -/
+/-- The kernel recurrence $`t^n (t + z)^{-1} = z^{-1} t^n - z^{-1} t^{n+1} (t + z)^{-1}`, for
+$`t > 0` and {lean}`z` in the slit plane. -/
 private theorem pow_mul_inv_add_eq {z : ℂ} (hz : z ∈ slitPlane) (n : ℕ) {t : ℝ} (ht : 0 < t) :
     (t : ℂ) ^ n * ((t : ℂ) + z)⁻¹ =
       z⁻¹ * (t : ℂ) ^ n - z⁻¹ * ((t : ℂ) ^ (n + 1) * ((t : ℂ) + z)⁻¹) := by
@@ -172,8 +182,8 @@ private theorem pow_mul_inv_add_eq {z : ℂ} (hz : z ∈ slitPlane) (n : ℕ) {t
   field_simp
   ring
 
-/-- Splitting `tⁿ⁺¹ / (t + z) = tⁿ - z tⁿ / (t + z)` in the remainder integral: the first part is
-a Mellin integral, the second the remainder integral of one order lower. -/
+/-- Splitting $`t^{n+1} / (t + z) = t^n - z t^n / (t + z)` in the remainder integral: the first part
+is a Mellin integral, the second the remainder integral of one order lower. -/
 private theorem integral_pow_succ_mul_inv_add_smul {z : ℂ} (hz : z ∈ slitPlane) {n : ℕ}
     {g : ℝ → E} (h₁ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ n • g t) (Ioi 0))
     (h₂ : IntegrableOn (fun t : ℝ ↦ ((t : ℂ) ^ n * ((t : ℂ) + z)⁻¹) • g t) (Ioi 0)) :
@@ -190,8 +200,9 @@ private theorem integral_pow_succ_mul_inv_add_smul {z : ℂ} (hz : z ∈ slitPla
   congr 1
   linear_combination (-((-1) ^ n * z⁻¹ ^ n)) * pow_mul_inv_add_eq hz n ht
 
-/-- Subtracting `t^{-n-α} c` from `g` subtracts the model integral
-`∫₀^∞ t^{-α} / (t + z) dt = π / sin (π α) * z^{-α}` times `c` from the remainder integral. -/
+/-- Subtracting $`t^{-n-\alpha} c` from {lean}`g` subtracts the model integral
+$`\int_0^\infty t^{-\alpha} / (t + z) \, dt = \pi / \sin(\pi \alpha) \cdot z^{-\alpha}` times
+{lean}`c` from the remainder integral. -/
 private theorem integral_pow_mul_inv_add_smul_sub_cpow_smul [CompleteSpace E] (hα₀ : 0 < α)
     (hα₁ : α < 1) {z : ℂ} (hz : z ∈ slitPlane) {n : ℕ} {g : ℝ → E}
     (hg : IntegrableOn (fun t : ℝ ↦ ((t : ℂ) ^ n * ((t : ℂ) + z)⁻¹) • g t) (Ioi 0)) (c : E) :
@@ -212,8 +223,8 @@ private theorem integral_pow_mul_inv_add_smul_sub_cpow_smul [CompleteSpace E] (h
     ← integral_cpow_neg_mul_inv_add hα₀ hα₁ hz, ← integral_smul_const,
     setIntegral_congr_fun measurableSet_Ioi hmodel]
 
-/-- The induction step for `TauCeti.stieltjes_eq`: the right side of the expansion through
-`n + 1` terms equals the right side through `n` terms. -/
+/-- The induction step for {forward}`TauCeti.stieltjes_eq`: the right side of the expansion through
+$`n + 1` terms equals the right side through {lean}`n` terms. -/
 private theorem stieltjes_rhs_succ [CompleteSpace E] (hα₀ : 0 < α) (hα₁ : α < 1)
     (hf : LocallyIntegrableOn f (Ici 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range (n + 1), (t : ℂ) ^ (-((k : ℂ) + α)) • a k)
@@ -270,17 +281,17 @@ private theorem stieltjes_rhs_succ [CompleteSpace E] (hα₀ : 0 < α) (hα₁ :
   simp only [hR', hR]
   abel
 
-/-- **Expansion of the Stieltjes transform** (DLMF 2.6.27, `0 < α < 1`). Let `f` be locally
-integrable on `[0, ∞)` with `f(t) - ∑_{k<n} a_k t^{-k-α} = O(t^{-n-α})` as `t → +∞`. Then for
-every `z` in the slit plane
+/-- *Expansion of the Stieltjes transform* (DLMF 2.6.27, $`0 < \alpha < 1`). Let {lean}`f` be
+locally integrable on $`[0, \infty)` with $`f(t) - \sum_{k<n} a_k t^{-k-\alpha} = O(t^{-n-\alpha})`
+as $`t \to +\infty`. Then for every {lean}`z` in the slit plane
 
-`∫₀^∞ f(t) / (t + z) dt = π / sin (π α) ∑_{k<n} (-1)^k a_k z^{-k-α}
-  + ∑_{s<n} (-1)^s z^{-s-1} 𝓜f(s + 1) + (-1)ⁿ z⁻ⁿ ∫₀^∞ tⁿ f_n(t) / (t + z) dt`,
+$`\int_0^\infty f(t) / (t + z) \, dt = \frac{\pi}{\sin(\pi \alpha)} \sum_{k<n} (-1)^k a_k z^{-k-\alpha} + \sum_{s<n} (-1)^s z^{-s-1} \mathcal{M}f(s + 1) + (-1)^n z^{-n} \int_0^\infty t^n f_n(t) / (t + z) \, dt`,
 
-with `f_n(t) = f(t) - ∑_{k<n} a_k t^{-k-α}` and `𝓜f = mellinContAtTop f a (k ↦ k + α) n` the
-continued Mellin transform. All powers of `z` are principal. The last term is the remainder
-`R_n(z)` of DLMF 2.6.30, which is `O(‖z‖^{-n-α})` in closed sectors
-(`TauCeti.isBigO_stieltjes_remainder`). -/
+with $`f_n(t) = f(t) - \sum_{k<n} a_k t^{-k-\alpha}` and
+$`\mathcal{M}f = \operatorname{mellinContAtTop}(f, a, k \mapsto k + \alpha, n)` the continued Mellin
+transform. All powers of {lean}`z` are principal. The last term is the remainder $`R_n(z)` of DLMF
+2.6.30, which is $`O(\|z\|^{-n-\alpha})` in closed sectors
+({forward}`TauCeti.isBigO_stieltjes_remainder`). -/
 theorem stieltjes_eq [CompleteSpace E] (hα₀ : 0 < α) (hα₁ : α < 1)
     (hf : LocallyIntegrableOn f (Ici 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]
@@ -299,12 +310,12 @@ theorem stieltjes_eq [CompleteSpace E] (hα₀ : 0 < α) (hα₁ : α < 1)
     rw [stieltjes_rhs_succ hα₀ hα₁ hf hn hz]
     exact ih (isBigO_sub_sum_of_succ hn)
 
-/-! ### The expansion for `α = 1` -/
+/-! ### The expansion for $`\alpha = 1` -/
 
-/-- The pointwise identities behind `TauCeti.integral_pow_mul_inv_add_smul_eq_log`: with
-`h = g - t^{-n-1} c`, on `(0, 1]` and on `(1, ∞)` respectively,
-`tⁿ (t + z)⁻¹ g = z⁻¹ tⁿ g - z⁻¹ tⁿ⁺¹ (t + z)⁻¹ h - z⁻¹ (t + z)⁻¹ c` and
-`tⁿ (t + z)⁻¹ g = z⁻¹ tⁿ h - z⁻¹ tⁿ⁺¹ (t + z)⁻¹ h + t⁻¹ (t + z)⁻¹ c`. -/
+/-- The pointwise identities behind {forward}`TauCeti.integral_pow_mul_inv_add_smul_eq_log`: with
+$`h = g - t^{-n-1} c`, on $`(0, 1]` and on $`(1, \infty)` respectively,
+$`t^n (t + z)^{-1} g = z^{-1} t^n g - z^{-1} t^{n+1} (t + z)^{-1} h - z^{-1} (t + z)^{-1} c` and
+$`t^n (t + z)^{-1} g = z^{-1} t^n h - z^{-1} t^{n+1} (t + z)^{-1} h + t^{-1} (t + z)^{-1} c`. -/
 private theorem pow_mul_inv_add_smul_eq {z : ℂ} (hz : z ∈ slitPlane) {n : ℕ} {t : ℝ}
     (ht : 0 < t) (x c : E) :
     ((t : ℂ) ^ n * ((t : ℂ) + z)⁻¹) • x =
@@ -336,13 +347,14 @@ private theorem pow_mul_inv_add_smul_eq {z : ℂ} (hz : z ∈ slitPlane) {n : �
   · linear_combination (norm := module) hg • x - hc₁ • c
   · linear_combination (norm := module) hg • x - hc₂ • c
 
-/-- The induction step of `TauCeti.stieltjes_eq_log` for a remainder `g`, with
-`h = g - t^{-n-1} c`. Splitting `(0, ∞)` at `1` and using `(t + z)⁻¹ = z⁻¹ - z⁻¹ t (t + z)⁻¹`,
+/-- The induction step of {forward}`TauCeti.stieltjes_eq_log` for a remainder {lean}`g`, with
+$`h = g - t^{-n-1} c`. Splitting $`(0, \infty)` at $`1` and using
+$`(t + z)^{-1} = z^{-1} - z^{-1} t (t + z)^{-1}`,
 
-`∫₀^∞ tⁿ g / (t + z) dt = z⁻¹ (log z • c + ∫₀¹ tⁿ g + ∫₁^∞ tⁿ h) - z⁻¹ ∫₀^∞ tⁿ⁺¹ h / (t + z) dt`.
+$`\int_0^\infty t^n g / (t + z) \, dt = z^{-1} (\log z \cdot c + \int_0^1 t^n g + \int_1^\infty t^n h) - z^{-1} \int_0^\infty t^{n+1} h / (t + z) \, dt`.
 
-The term `log z • c` comes from `∫₀¹ (t + z)⁻¹ dt = log (1 + z) - log z` and
-`∫₁^∞ t⁻¹ (t + z)⁻¹ dt = z⁻¹ log (1 + z)`. -/
+The term {lean}`log z • c` comes from $`\int_0^1 (t + z)^{-1} \, dt = \log (1 + z) - \log z` and
+$`\int_1^\infty t^{-1} (t + z)^{-1} \, dt = z^{-1} \log (1 + z)`. -/
 private theorem integral_pow_mul_inv_add_smul_eq_log [CompleteSpace E] {z : ℂ}
     (hz : z ∈ slitPlane) {n : ℕ} {g : ℝ → E} (c : E)
     (h₁ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ n • g t) (Ioc 0 1))
@@ -406,8 +418,8 @@ private theorem integral_pow_mul_inv_add_smul_eq_log [CompleteSpace E] {z : ℂ}
       (h₄.mono_set (Ioi_subset_Ioi zero_le_one)), hI₁, hI₂, log_one]
   module
 
-/-- The induction step for `TauCeti.stieltjes_eq_log`: the right side of the expansion through
-`n + 1` terms equals the right side through `n` terms. -/
+/-- The induction step for {forward}`TauCeti.stieltjes_eq_log`: the right side of the expansion
+through $`n + 1` terms equals the right side through {lean}`n` terms. -/
 private theorem stieltjes_log_rhs_succ [CompleteSpace E] (hf : LocallyIntegrableOn f (Ici 0))
     {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range (n + 1), (t : ℂ) ^ (-((k : ℂ) + 1)) • a k)
@@ -467,23 +479,24 @@ private theorem stieltjes_log_rhs_succ [CompleteSpace E] (hf : LocallyIntegrable
     mellinContAtTop_natCast_add_one_eq_integral_add h01, hstep]
   module
 
-/-- **Expansion of the Stieltjes transform** (DLMF 2.6.28, `α = 1`). Let `f` be locally integrable
-on `[0, ∞)` with `f(t) - ∑_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as `t → +∞`. Then for every `z` in
-the slit plane
+/-- *Expansion of the Stieltjes transform* (DLMF 2.6.28, $`\alpha = 1`). Let {lean}`f` be locally
+integrable on $`[0, \infty)` with $`f(t) - \sum_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as
+$`t \to +\infty`. Then for every {lean}`z` in the slit plane
 
-`∫₀^∞ f(t) / (t + z) dt = ∑_{s<n} (-1)^s z^{-s-1} (a_s log z + d_s)
-  + (-1)ⁿ z⁻ⁿ ∫₀^∞ tⁿ f_n(t) / (t + z) dt`,
+$`\int_0^\infty f(t) / (t + z) \, dt = \sum_{s<n} (-1)^s z^{-s-1} (a_s \log z + d_s) + (-1)^n z^{-n} \int_0^\infty t^n f_n(t) / (t + z) \, dt`,
 
-with `f_n(t) = f(t) - ∑_{k<n} a_k t^{-k-1}` and the principal logarithm and powers. The constants
-`d_s = mellinContAtTop f a (k ↦ k + 1) n (s + 1)` (DLMF's constants with a tilde, not the `d_s` of
-DLMF 2.6.21) are the values of the continued Mellin transform `𝓜f` at its candidate poles
-`s + 1` with the singular term dropped. They are the finite parts
-`d_s = lim_{w → s+1} (𝓜f(w) + a_s / (w - s - 1))` (DLMF 2.6.29), the limit taken within `Re w ≥ 1`
-(`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`).
-Explicitly, `d_s = ∫₀¹ tˢ f_s(t) dt + ∫₁^∞ tˢ f_{s+1}(t) dt`
-(`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add_of_lt`). The last term is the remainder
-`R_n(z)` of DLMF 2.6.30, which is `O(‖z‖^{-n-1} log ‖z‖)` in closed sectors
-(`TauCeti.isBigO_stieltjes_log_remainder`). -/
+with $`f_n(t) = f(t) - \sum_{k<n} a_k t^{-k-1}` and the principal logarithm and powers. The
+constants $`d_s` = {name}`TauCeti.mellinContAtTop` applied to $`f`, $`a`, $`k \mapsto k + 1` and
+$`n`, evaluated at $`s + 1` (DLMF's constants with a tilde, not the $`d_s` of DLMF 2.6.21) are the
+values of the continued Mellin transform $`\mathcal{M}f` at its candidate poles $`s + 1` with the
+singular term dropped. They are the finite parts
+$`d_s = \lim_{w \to s+1} (\mathcal{M}f(w) + a_s / (w - s - 1))` (DLMF 2.6.29), the limit taken
+within $`\operatorname{Re} w \ge 1`
+({name}`TauCeti.tendsto_mellinContAtTop_natCast_add_one_add_inv_smul`). Explicitly,
+$`d_s = \int_0^1 t^s f_s(t) \, dt + \int_1^\infty t^s f_{s+1}(t) \, dt`
+({name}`TauCeti.mellinContAtTop_natCast_add_one_eq_integral_add_of_lt`). The last term is the
+remainder $`R_n(z)` of DLMF 2.6.30, which is $`O(\|z\|^{-n-1} \log \|z\|)` in closed sectors
+({forward}`TauCeti.isBigO_stieltjes_log_remainder`). -/
 theorem stieltjes_eq_log [CompleteSpace E] (hf : LocallyIntegrableOn f (Ici 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + 1)) • a k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-((n : ℂ) + 1)))
@@ -503,13 +516,13 @@ theorem stieltjes_eq_log [CompleteSpace E] (hf : LocallyIntegrableOn f (Ici 0)) 
 
 /-! ### The remainder bound -/
 
-/-- The norm of the remainder with its prefactor: `‖(-1)ⁿ z⁻ⁿ x‖ = ‖z‖⁻ⁿ ‖x‖`. -/
+/-- The norm of the remainder with its prefactor: $`\|(-1)^n z^{-n} x\| = \|z\|^{-n} \|x\|`. -/
 private theorem norm_neg_one_pow_mul_inv_pow_smul (z : ℂ) (n : ℕ) (x : E) :
     ‖((-1) ^ n * z⁻¹ ^ n) • x‖ = ‖z‖⁻¹ ^ n * ‖x‖ := by
   rw [norm_smul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, norm_pow, norm_inv]
 
-/-- On the sector `|arg z| ≤ π - δ`, the integrand of the remainder is at most
-`sin (δ / 2)⁻¹ tⁿ ‖x‖ / (t + ‖z‖)`. -/
+/-- On the sector $`|\arg z| \le \pi - \delta`, the integrand of the remainder is at most
+$`\sin (\delta / 2)^{-1} t^n \|x\| / (t + \|z\|)`. -/
 private theorem norm_pow_mul_inv_add_smul_le_div {n : ℕ} {δ : ℝ} (hδ : 0 < δ) {z : ℂ}
     (hz : |z.arg| ≤ Real.pi - δ) {t : ℝ} (ht : 0 < t) (x : E) :
     ‖((t : ℂ) ^ n * ((t : ℂ) + z)⁻¹) • x‖ ≤
@@ -524,8 +537,9 @@ private theorem norm_pow_mul_inv_add_smul_le_div {n : ℕ} {δ : ℝ} (hδ : 0 <
         gcongr
     _ = _ := by ring
 
-/-- For `0 < t ≤ T` and `z ≠ 0` in the sector `|arg z| ≤ π - δ`, the integrand of the
-remainder is at most `sin (δ / 2)⁻¹ (T + 1) / ‖z‖ ψ(t)` with `ψ(t) = ‖tⁿ (t + 1)⁻¹ x‖`. -/
+/-- For $`0 < t \le T` and $`z \ne 0` in the sector $`|\arg z| \le \pi - \delta`, the integrand of
+the remainder is at most $`\sin (\delta / 2)^{-1} (T + 1) / \|z\| \psi(t)` with
+$`\psi(t) = \|t^n (t + 1)^{-1} x\|`. -/
 private theorem norm_pow_mul_inv_add_smul_le_of_le {n : ℕ} {T δ : ℝ} (hδ : 0 < δ) {z : ℂ}
     (hz : |z.arg| ≤ Real.pi - δ) (hr : 0 < ‖z‖) {t : ℝ} (ht : 0 < t) (htT : t ≤ T) (x : E) :
     ‖((t : ℂ) ^ n * ((t : ℂ) + z)⁻¹) • x‖ ≤
@@ -543,8 +557,8 @@ private theorem norm_pow_mul_inv_add_smul_le_of_le {n : ℕ} {T δ : ℝ} (hδ :
   rw [hψt, div_mul_div_comm, div_le_div_iff₀ (by positivity) (mul_pos hr (by positivity))]
   nlinarith [mul_le_mul_of_nonneg_left hineq hX]
 
-/-- If `‖x‖ ≤ C t^{-n-α}`, then on the sector `|arg z| ≤ π - δ` the integrand of the remainder
-is at most `sin (δ / 2)⁻¹ C t^{-α} / (t + ‖z‖)`. -/
+/-- If $`\|x\| \le C t^{-n-\alpha}`, then on the sector $`|\arg z| \le \pi - \delta` the integrand
+of the remainder is at most $`\sin (\delta / 2)^{-1} C t^{-\alpha} / (t + \|z\|)`. -/
 private theorem norm_pow_mul_inv_add_smul_le_of_norm_le {n : ℕ} {C δ : ℝ} (hδ : 0 < δ) {z : ℂ}
     (hz : |z.arg| ≤ Real.pi - δ) {t : ℝ} (ht : 0 < t) {x : E}
     (hx : ‖x‖ ≤ C * ‖(t : ℂ) ^ (-((n : ℂ) + α))‖) :
@@ -561,13 +575,13 @@ private theorem norm_pow_mul_inv_add_smul_le_of_norm_le {n : ℕ} {C δ : ℝ} (
       rw [Real.rpow_neg_natCast_add ht, inv_pow]
       field_simp
 
-/-- The pointwise bound behind `TauCeti.isBigO_stieltjes_remainder`. Let `g = f_n` with
-`‖g t‖ ≤ C t^{-n-α}` for `t ≥ T`, `T ≥ 1`, and let `z` lie in the sector `|arg z| ≤ π - δ`
-with `z ≠ 0`. Then the integrand of the remainder is at most
-`sin (δ / 2)⁻¹ ((T + 1) / ‖z‖ ψ(t) + C t^{-α} / (t + ‖z‖))`, where
-`ψ(t) = tⁿ ‖g t‖ / (t + 1)`. Its integrability over `(0, ∞)` is not claimed here: for `g = f_n` it
-follows from `TauCeti.integrableOn_pow_mul_inv_add_smul_sub_sum` at `z = 1`, as in
-`TauCeti.isBigO_stieltjes_remainder`. -/
+/-- The pointwise bound behind {forward}`TauCeti.isBigO_stieltjes_remainder`. Let $`g = f_n` with
+$`\|g t\| \le C t^{-n-\alpha}` for $`t \ge T`, $`T \ge 1`, and let {lean}`z` lie in the sector
+$`|\arg z| \le \pi - \delta` with $`z \ne 0`. Then the integrand of the remainder is at most
+$`\sin (\delta / 2)^{-1} ((T + 1) / \|z\| \psi(t) + C t^{-\alpha} / (t + \|z\|))`, where
+$`\psi(t) = t^n \|g t\| / (t + 1)`. Its integrability over $`(0, \infty)` is not claimed here: for
+$`g = f_n` it follows from {name}`TauCeti.integrableOn_pow_mul_inv_add_smul_sub_sum` at $`z = 1`, as
+in {forward}`TauCeti.isBigO_stieltjes_remainder`. -/
 private theorem norm_pow_mul_inv_add_smul_le {g : ℝ → E} {n : ℕ} {C T δ : ℝ}
     (hT : ∀ t, T ≤ t → ‖g t‖ ≤ C * ‖(t : ℂ) ^ (-((n : ℂ) + α))‖) (hT1 : 1 ≤ T)
     (hC0 : 0 ≤ C) (hδ : 0 < δ) {z : ℂ} (hz : |z.arg| ≤ Real.pi - δ) (hr : 0 < ‖z‖) {t : ℝ}
@@ -583,10 +597,12 @@ private theorem norm_pow_mul_inv_add_smul_le {g : ℝ → E} {n : ℕ} {C T δ :
   · exact le_add_of_nonneg_of_le (by positivity)
       (norm_pow_mul_inv_add_smul_le_of_norm_le hδ hz ht (hT t hTt))
 
-/-- **The remainder of the Stieltjes expansion** (DLMF 2.6.30, `0 < α < 1`). If `f` is locally
-integrable on `[0, ∞)` and `f(t) - ∑_{k<n} a_k t^{-k-α} = O(t^{-n-α})` as `t → +∞`, then the
-remainder `R_n(z) = (-1)ⁿ z⁻ⁿ ∫₀^∞ tⁿ f_n(t) / (t + z) dt` of `TauCeti.stieltjes_eq` is
-`O(‖z‖^{-n-α})` as `z → ∞` in every closed sector `|arg z| ≤ π - δ`, `δ > 0`. -/
+/-- *The remainder of the Stieltjes expansion* (DLMF 2.6.30, $`0 < \alpha < 1`). If {lean}`f` is
+locally integrable on $`[0, \infty)` and $`f(t) - \sum_{k<n} a_k t^{-k-\alpha} = O(t^{-n-\alpha})`
+as $`t \to +\infty`, then the remainder
+$`R_n(z) = (-1)^n z^{-n} \int_0^\infty t^n f_n(t) / (t + z) \, dt` of {name}`TauCeti.stieltjes_eq`
+is $`O(\|z\|^{-n-\alpha})` as $`z \to \infty` in every closed sector $`|\arg z| \le \pi - \delta`,
+$`\delta > 0`. -/
 theorem isBigO_stieltjes_remainder (hα₀ : 0 < α) (hα₁ : α < 1)
     (hf : LocallyIntegrableOn f (Ici 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + α)) • a k) =O[atTop]
@@ -643,14 +659,16 @@ theorem isBigO_stieltjes_remainder (hα₀ : 0 < α) (hα₁ : α < 1)
     _ = _ := by ring
 
 
-/-! ### The remainder bound for `α = 1` -/
+/-! ### The remainder bound for $`\alpha = 1` -/
 
-/-- The integrated bound behind `TauCeti.isBigO_stieltjes_log_remainder`. Let `g = f_n` with
-`‖g t‖ ≤ C t^{-n-1}` for `t ≥ T`, `T ≥ 1`, and let `z` lie in the sector `|arg z| ≤ π - δ` with
-`log ‖z‖ ≥ 1`. Then the remainder integral is at most `K log ‖z‖ / ‖z‖`, where
-`K = sin (δ / 2)⁻¹ ((T + 1) ∫₀^∞ ψ + 2 C)` and `ψ(t) = tⁿ ‖g t‖ / (t + 1)`: the integral over
-`(0, T]` is compared with `ψ`, the integral over `(T, ∞)` with
-`∫_T^∞ 1 / (t (t + ‖z‖)) dt = (log (T + ‖z‖) - log T) / ‖z‖ ≤ 2 log ‖z‖ / ‖z‖`. -/
+/-- The integrated bound behind {forward}`TauCeti.isBigO_stieltjes_log_remainder`. Let $`g = f_n`
+with $`\|g t\| \le C t^{-n-1}` for $`t \ge T`, $`T \ge 1`, and let {lean}`z` lie in the sector
+$`|\arg z| \le \pi - \delta` with $`\log \|z\| \ge 1`. Then the remainder integral is at most
+$`K \log \|z\| / \|z\|`, where $`K = \sin(\delta / 2)^{-1} ((T + 1) \int_0^\infty \psi + 2 C)` and
+$`\psi(t) = t^n \|g t\| / (t + 1)`: the integral over $`(0, T]` is compared with $`\psi`, the
+integral over $`(T, \infty)` with
+$`\int_T^{\infty} 1 / (t (t + \|z\|)) dt = (\log (T + \|z\|) - \log T) / \|z\| \le 2 \log \|z\| / \|z\|`.
+-/
 private theorem norm_integral_pow_mul_inv_add_smul_le_log {g : ℝ → E} {n : ℕ} {C T δ : ℝ}
     (hT : ∀ t, T ≤ t → ‖g t‖ ≤ C * ‖(t : ℂ) ^ (-((n : ℂ) + 1))‖) (hT1 : 1 ≤ T) (hC0 : 0 ≤ C)
     (hδ : 0 < δ) {z : ℂ} (hz : |z.arg| ≤ Real.pi - δ) (hlog : 1 ≤ Real.log ‖z‖)
@@ -705,12 +723,14 @@ private theorem norm_integral_pow_mul_inv_add_smul_le_log {g : ℝ → E} {n : �
       · gcongr
     _ = _ := by ring
 
-/-- **The remainder of the Stieltjes expansion for `α = 1`** (DLMF 2.6.30). If `f` is locally
-integrable on `[0, ∞)` and `f(t) - ∑_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as `t → +∞`, then the
-remainder `R_n(z) = (-1)ⁿ z⁻ⁿ ∫₀^∞ tⁿ f_n(t) / (t + z) dt` of `TauCeti.stieltjes_eq_log` is
-`O(‖z‖^{-n-1} log ‖z‖)` as `z → ∞` in every closed sector `|arg z| ≤ π - δ`, `δ > 0`. The bound
-holds for every `E`, but the integral is that remainder only for complete `E`, the setting of
-`TauCeti.stieltjes_eq_log`; for incomplete `E` the Bochner integral is `0`. -/
+/-- *The remainder of the Stieltjes expansion for $`\alpha = 1`* (DLMF 2.6.30). If {lean}`f` is
+locally integrable on $`[0, \infty)` and $`f(t) - \sum_{k<n} a_k t^{-k-1} = O(t^{-n-1})` as
+$`t \to +\infty`, then the remainder
+$`R_n(z) = (-1)^n z^{-n} \int_0^\infty t^n f_n(t) / (t + z) \, dt` of
+{name}`TauCeti.stieltjes_eq_log` is $`O(\|z\|^{-n-1} \log \|z\|)` as $`z \to \infty` in every closed
+sector $`|\arg z| \le \pi - \delta`, $`\delta > 0`. The bound holds for every {lean}`E`, but the
+integral is that remainder only for complete {lean}`E`, the setting of
+{name}`TauCeti.stieltjes_eq_log`; for incomplete {lean}`E` the Bochner integral is $`0`. -/
 theorem isBigO_stieltjes_log_remainder (hf : LocallyIntegrableOn f (Ici 0)) {n : ℕ}
     (hn : (fun t : ℝ ↦ f t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + 1)) • a k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-((n : ℂ) + 1)))

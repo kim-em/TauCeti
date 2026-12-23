@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Asymptotics.Sum.EulerMaclaurin
 public import TauCeti.Analysis.MellinTransform.UpperTail
 import Mathlib.MeasureTheory.Function.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper Mellin tails of the sawtooth
 
-Write `B₁({x}) = {x} - 1/2` for the sawtooth, the periodic Bernoulli function
-`bernoulliFun 1 (Int.fract x)`. Since `|B₁({x})| ≤ 1/2`, its tail integral against `x^(-s-1)` over
-`(a, ∞)`, `a > 0`, converges absolutely for `0 < Re s`, with
-`‖∫_a^∞ B₁({x}) x^(-s-1) dx‖ ≤ a^(-σ)/(2σ)`, `σ = Re s`. Writing `{x} = B₁({x}) + 1/2` relates
-it to the tail integral of the fractional part. These tails are the remainders of the
-first-order Euler–Maclaurin formula for `x ↦ x^(-s)`, as in the continuation of the Riemann zeta
-function.
+Write $`B_1(\{x\}) = \{x\} - 1/2` for the sawtooth, the periodic Bernoulli function
+{forward_lean}`bernoulliFun 1 (Int.fract x)`. Since $`|B_1(\{x\})| \le 1/2`, its tail integral
+against $`x^{-s-1}` over $`(a, \infty)`, $`a > 0`, converges absolutely for
+$`0 < \operatorname{Re} s`, with
+$`\left\|\int_a^\infty B_1(\{x\})\, x^{-s-1}\, dx\right\| \le a^{-\sigma}/(2\sigma)`,
+$`\sigma = \operatorname{Re} s`. Writing $`\{x\} = B_1(\{x\}) + 1/2` relates it to the tail integral
+of the fractional part. These tails are the remainders of the first-order Euler–Maclaurin formula
+for $`x \mapsto x^{-s}`, as in the continuation of the Riemann zeta function.
 
 ## Main results
 
-* `TauCeti.isBigO_sawtooth`: the sawtooth viewed in `ℂ` is `O(x ^ 0)` at infinity.
-* `TauCeti.integrableOn_sawtooth_mul_cpow`: the tail integral converges absolutely.
-* `TauCeti.norm_integral_sawtooth_mul_cpow_le`: its bound `a^(-σ)/(2σ)`.
-* `TauCeti.integral_fract_mul_cpow_eq_integral_sawtooth_add`:
-  `∫_a^∞ {x} x^(-s-1) dx = ∫_a^∞ B₁({x}) x^(-s-1) dx + a^(-s)/(2s)`.
+* {forward}`TauCeti.isBigO_sawtooth`: the sawtooth viewed in $`\mathbb{C}` is $`O(x^0)` at infinity.
+* {forward}`TauCeti.integrableOn_sawtooth_mul_cpow`: the tail integral converges absolutely.
+* {forward}`TauCeti.norm_integral_sawtooth_mul_cpow_le`: its bound $`a^{-\sigma}/(2\sigma)`.
+* {forward}`TauCeti.integral_fract_mul_cpow_eq_integral_sawtooth_add`:
+  $`\int_a^\infty \{x\}\, x^{-s-1}\, dx = \int_a^\infty B_1(\{x\})\, x^{-s-1}\, dx + a^{-s}/(2s)`.
 -/
 
 public section
@@ -35,16 +39,16 @@ open Complex MeasureTheory
 
 namespace TauCeti
 
-/-- The sawtooth viewed in `ℂ` is `O(x ^ 0)` at infinity, the form of growth hypothesis taken by
-`TauCeti.differentiableOn_integral_mul_cpow_of_isBigO`; see `TauCeti.isBigO_bernoulliFun_one_fract`
-for the real sawtooth. -/
+/-- The sawtooth viewed in $`\mathbb{C}` is $`O(x^0)` at infinity, the form of growth hypothesis
+taken by {name}`TauCeti.differentiableOn_integral_mul_cpow_of_isBigO`; see
+{name}`TauCeti.isBigO_bernoulliFun_one_fract` for the real sawtooth. -/
 theorem isBigO_sawtooth :
     (fun x : ℝ ↦ (bernoulliFun 1 (Int.fract x) : ℂ)) =O[Filter.atTop] fun x : ℝ ↦ x ^ (0 : ℝ) :=
   (isBigO_ofReal_left.mpr (isBigO_bernoulliFun_one_fract Filter.atTop)).congr_right fun x ↦
     (Real.rpow_zero x).symm
 
-/-- The tail integral of the sawtooth `B₁({x}) = {x} - 1/2` against `x^(-s-1)` converges
-absolutely on `(a, ∞)` for `a > 0` and `0 < Re s`. -/
+/-- The tail integral of the sawtooth $`B_1(\{x\}) = \{x\} - 1/2` against $`x^{-s-1}` converges
+absolutely on $`(a, \infty)` for $`a > 0` and $`0 < \operatorname{Re} s`. -/
 theorem integrableOn_sawtooth_mul_cpow {a : ℝ} (ha : 0 < a) {s : ℂ} (hs : 0 < s.re) :
     IntegrableOn (fun x : ℝ ↦ (bernoulliFun 1 (Int.fract x) : ℂ) * (x : ℂ) ^ (-(s + 1)))
       (Set.Ioi a) :=
@@ -52,16 +56,19 @@ theorem integrableOn_sawtooth_mul_cpow {a : ℝ} (ha : 0 < a) {s : ℂ} (hs : 0 
     ((continuous_ofReal.comp (continuous_bernoulliFun 1)).measurable.comp
       measurable_fract).aestronglyMeasurable (fun x _ ↦ norm_bernoulliFun_one_fract_le x) hs
 
-/-- **The bound for the sawtooth tail.** For `a > 0` and `σ = Re s > 0`,
-`‖∫_a^∞ B₁({x}) x^(-s-1) dx‖ ≤ a^(-σ)/(2σ)`, where `B₁({x}) = {x} - 1/2`. -/
+/-- *The bound for the sawtooth tail.* For $`a > 0` and $`\sigma = \operatorname{Re} s > 0`,
+$`\left\|\int_a^\infty B_1(\{x\})\, x^{-s-1}\, dx\right\| \le a^{-\sigma}/(2\sigma)`, where
+$`B_1(\{x\}) = \{x\} - 1/2`. -/
 theorem norm_integral_sawtooth_mul_cpow_le {a : ℝ} (ha : 0 < a) {s : ℂ} (hs : 0 < s.re) :
     ‖∫ x in Set.Ioi a, (bernoulliFun 1 (Int.fract x) : ℂ) * (x : ℂ) ^ (-(s + 1))‖ ≤
       a ^ (-s.re) / (2 * s.re) :=
   (norm_integral_mul_cpow_le_of_bound ha (fun x _ ↦ norm_bernoulliFun_one_fract_le x) hs).trans_eq
     (by ring)
 
-/-- On `(a, ∞)`, `a > 0`, writing the fractional part as `{x} = B₁({x}) + 1/2` splits its tail
-integral: `∫_a^∞ {x} x^(-s-1) dx = ∫_a^∞ B₁({x}) x^(-s-1) dx + a^(-s)/(2s)` for `0 < Re s`. -/
+/-- On $`(a, \infty)`, $`a > 0`, writing the fractional part as $`\{x\} = B_1(\{x\}) + 1/2` splits
+its tail integral:
+$`\int_a^\infty \{x\}\, x^{-s-1}\, dx = \int_a^\infty B_1(\{x\})\, x^{-s-1}\, dx + a^{-s}/(2s)` for
+$`0 < \operatorname{Re} s`. -/
 theorem integral_fract_mul_cpow_eq_integral_sawtooth_add {a : ℝ} (ha : 0 < a) {s : ℂ}
     (hs : 0 < s.re) :
     ∫ x in Set.Ioi a, ((Int.fract x : ℝ) : ℂ) * (x : ℂ) ^ (-(s + 1)) =

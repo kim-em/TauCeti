@@ -8,36 +8,45 @@ module
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of homogeneous polynomials on dilated polydiscs
 
-Let `P : MvPolynomial ι 𝕜` be homogeneous of degree `d` over an `RCLike` field `𝕜`. By
-homogeneity, a bound `‖eval w P‖ ≤ B` on the polydisc `∀ i, ‖w i‖ ≤ ρ` scales to the bound
-`B * t ^ d` on the dilated polydisc `∀ i, ‖z i‖ ≤ t * ρ`. Bounding each coordinate by the
-`ℓ²`-norm gives the corollaries below. Since `σ (eval z P) = eval (σ ∘ z) (P.map σ)` for a ring
-automorphism `σ` of `𝕜`, the bounds transfer to conjugates.
+Let $`P : \operatorname{MvPolynomial}(\iota, \mathbb{k})` be homogeneous of degree $`d` over an
+{name}`RCLike` field $`\mathbb{k}`. By homogeneity, a bound $`\|\operatorname{eval}(w, P)\| \le B`
+on the polydisc $`\forall i, \|w(i)\| \le \rho` scales to the bound $`B \cdot t^d` on the dilated
+polydisc $`\forall i, \|z(i)\| \le t \cdot \rho`. Bounding each coordinate by the
+$`\mathcal{l}^2`-norm gives the corollaries below. Since
+$`\sigma(\operatorname{eval}(z, P)) = \operatorname{eval}(\sigma \circ z, \operatorname{map}(\sigma, P))`
+for a ring automorphism $`\sigma` of $`\mathbb{k}`, the bounds transfer to conjugates.
 
 ## Main results
 
-* `MvPolynomial.IsHomogeneous.norm_eval_le_mul_pow`: polydisc scaling.
-* `MvPolynomial.IsHomogeneous.norm_eval_le_mul_div_pow`: if `∑ i, ‖z i‖ ^ 2 ≤ r ^ 2`, then
-  `‖eval z P‖ ≤ B * (r / ρ) ^ d`.
-* `MvPolynomial.IsHomogeneous.norm_eval_le_mul_exp`: Gaussian growth,
-  `‖eval z P‖ ≤ B * exp (d * (∑ i, ‖z i‖ ^ 2) / (2 * ρ ^ 2))`.
-* `MvPolynomial.IsHomogeneous.norm_ringEquiv_eval_le_mul_exp`: the same bound for
-  `σ (eval z P)`.
+* {forward}`MvPolynomial.IsHomogeneous.norm_eval_le_mul_pow`: polydisc scaling.
+* {forward}`MvPolynomial.IsHomogeneous.norm_eval_le_mul_div_pow`: if $`\sum_i \|z(i)\|^2 \le r^2`,
+  then $`\|\operatorname{eval}(z, P)\| \le B \cdot (r / \rho)^d`.
+* {forward}`MvPolynomial.IsHomogeneous.norm_eval_le_mul_exp`: Gaussian growth,
+  $`\|\operatorname{eval}(z, P)\| \le B \cdot \exp\left(\frac{d \cdot \sum_i \|z(i)\|^2}{2 \rho^2}\right)`.
+* {forward}`MvPolynomial.IsHomogeneous.norm_ringEquiv_eval_le_mul_exp`: the same bound for
+  $`\sigma(\operatorname{eval}(z, P))`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`New.norm_map_eval_le_of_isHomogeneous` and `New.hasConjugateGrowth_of_isHomogeneous` in
-`src/New/UpperBound/Kernels/DefiniteKernelSize.lean`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), the source's norm bound for evaluations of homogeneous polynomials and the source's
+conjugate-growth lemma for homogeneous polynomials in
+[src/New/UpperBound/Kernels/DefiniteKernelSize.lean][DefiniteKernelSize].
 
 Ports the approach of @weiwensangsang,
 [Tau Ceti PR #47860](https://github.com/TauCetiProject/TauCeti/pull/47860) (and the earlier
 [#47752](https://github.com/TauCetiProject/TauCeti/pull/47752)).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DefiniteKernelSize]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Kernels/DefiniteKernelSize.lean
 -/
 
 public section
@@ -48,8 +57,8 @@ namespace MvPolynomial.IsHomogeneous
 
 variable {ι 𝕜 : Type*} [RCLike 𝕜] {P : MvPolynomial ι 𝕜} {d : ℕ} {ρ B : ℝ}
 
-/-- Polydisc scaling: if `‖eval w P‖ ≤ B` whenever every `‖w i‖ ≤ ρ`, then
-`‖eval z P‖ ≤ B * t ^ d` whenever every `‖z i‖ ≤ t * ρ`. -/
+/-- Polydisc scaling: if $`\|\operatorname{eval}(w, P)\| \le B` whenever every $`\|w i\| \le \rho`,
+then {lean}`‖eval z P‖ ≤ B * t ^ d` whenever every $`\|z(i)\| \le t \cdot \rho`. -/
 theorem norm_eval_le_mul_pow (hP : P.IsHomogeneous d)
     (hB : ∀ w : ι → 𝕜, (∀ i, ‖w i‖ ≤ ρ) → ‖eval w P‖ ≤ B) {t : ℝ} (ht : 0 < t) {z : ι → 𝕜}
     (hz : ∀ i, ‖z i‖ ≤ t * ρ) : ‖eval z P‖ ≤ B * t ^ d := by
@@ -61,8 +70,8 @@ theorem norm_eval_le_mul_pow (hP : P.IsHomogeneous d)
     simpa [abs_of_pos ht, div_eq_inv_mul] using h
   exact (div_le_iff₀ (pow_pos ht d)).1 h'
 
-/-- If `‖eval w P‖ ≤ B` on the polydisc of radius `ρ > 0` and `∑ i, ‖z i‖ ^ 2 ≤ r ^ 2` with
-`0 ≤ r`, then `‖eval z P‖ ≤ B * (r / ρ) ^ d`. -/
+/-- If $`\|\operatorname{eval}(w, P)\| \le B` on the polydisc of radius $`\rho > 0` and
+{lean}`∑ i, ‖z i‖ ^ 2 ≤ r ^ 2` with $`0 \le r`, then {lean}`‖eval z P‖ ≤ B * (r / ρ) ^ d`. -/
 theorem norm_eval_le_mul_div_pow [Fintype ι] (hP : P.IsHomogeneous d) (hρ : 0 < ρ)
     (hB : ∀ w : ι → 𝕜, (∀ i, ‖w i‖ ≤ ρ) → ‖eval w P‖ ≤ B) {r : ℝ} (hr : 0 ≤ r) {z : ι → 𝕜}
     (hz : ∑ i, ‖z i‖ ^ 2 ≤ r ^ 2) : ‖eval z P‖ ≤ B * (r / ρ) ^ d := by
@@ -82,8 +91,9 @@ theorem norm_eval_le_mul_div_pow [Fintype ι] (hP : P.IsHomogeneous d) (hρ : 0 
       simpa [zero_pow hd.ne'] using hP.eval_smul (0 : 𝕜) (0 : ι → 𝕜)
     simp only [h0, norm_zero, zero_div, zero_pow hd.ne', mul_zero, le_refl]
 
-/-- Gaussian growth: if `‖eval w P‖ ≤ B` on the polydisc of radius `ρ > 0`, then
-`‖eval z P‖ ≤ B * exp (d * (∑ i, ‖z i‖ ^ 2) / (2 * ρ ^ 2))` for every `z`. -/
+/-- Gaussian growth: if $`\|\operatorname{eval}(w, P)\| \le B` on the polydisc of radius
+$`\rho > 0`, then {lean}`‖eval z P‖ ≤ B * exp (d * (∑ i, ‖z i‖ ^ 2) / (2 * ρ ^ 2))` for every
+{lean}`z`. -/
 theorem norm_eval_le_mul_exp [Fintype ι] (hP : P.IsHomogeneous d) (hρ : 0 < ρ)
     (hB : ∀ w : ι → 𝕜, (∀ i, ‖w i‖ ≤ ρ) → ‖eval w P‖ ≤ B) (z : ι → 𝕜) :
     ‖eval z P‖ ≤ B * exp (d * (∑ i, ‖z i‖ ^ 2) / (2 * ρ ^ 2)) := by
@@ -102,8 +112,8 @@ theorem norm_eval_le_mul_exp [Fintype ι] (hP : P.IsHomogeneous d) (hρ : 0 < ρ
       congr 1
       ring
 
-/-- Conjugate growth: `norm_eval_le_mul_exp` with every value and coordinate taken through a
-ring automorphism `σ` of `𝕜`. -/
+/-- Conjugate growth: {name}`norm_eval_le_mul_exp` with every value and coordinate taken through a
+ring automorphism {lean}`σ` of {lean}`𝕜`. -/
 theorem norm_ringEquiv_eval_le_mul_exp [Fintype ι] (hP : P.IsHomogeneous d) (σ : 𝕜 ≃+* 𝕜)
     (hρ : 0 < ρ) (hB : ∀ w : ι → 𝕜, (∀ i, ‖σ (w i)‖ ≤ ρ) → ‖σ (eval w P)‖ ≤ B) (z : ι → 𝕜) :
     ‖σ (eval z P)‖ ≤ B * exp (d * (∑ i, ‖σ (z i)‖ ^ 2) / (2 * ρ ^ 2)) := by

@@ -15,30 +15,37 @@ import TauCeti.Analysis.Complex.Laurent.Expansion
 import TauCeti.LinearAlgebra.Matrix.Resonance
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.Algebra.Module.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Single-block holomorphic q-difference solver on `ℂˣ`
+# Single-block holomorphic q-difference solver on $`\mathbb{C}^x`
 
-For `q : ℂˣ` and square matrices `A` and `B`, this file solves the single-block holomorphic
-`q`-difference equation `X(q * z) * B - A * X(z) = Y(z)` on `ℂˣ`:
+For $`q : \mathbb{C}^x` and square matrices $`A` and $`B`, this file solves the single-block
+holomorphic $`q`-difference equation $`X(q \cdot z) \cdot B - A \cdot X(z) = Y(z)` on
+$`\mathbb{C}^x`:
 
-* `TauCeti.eqOn_of_differentiableOn_rescale_mul_sub_mul_eq`: under the nonresonance condition
-  `∀ α ∈ σ(A), ∀ β ∈ σ(B), ∀ k : ℤ, q^k * β ≠ α`, any two holomorphic solutions on `ℂˣ` with the
-  same holomorphic right-hand side coincide on `ℂˣ`.
-* `TauCeti.exists_differentiableOn_rescale_mul_sub_mul_eq`: when `‖q‖ < 1`, `A` and `B` are
-  invertible, nonresonance holds, and `Y` is holomorphic on `ℂˣ`, there exists a holomorphic
-  solution `X` on `ℂˣ`.
+* {forward}`TauCeti.eqOn_of_differentiableOn_rescale_mul_sub_mul_eq`: under the nonresonance
+  condition
+  $`\forall \alpha \in \sigma(A), \forall \beta \in \sigma(B), \forall k \in \mathbb{Z}, q^k \beta \ne \alpha`,
+  any two holomorphic solutions on $`\mathbb{C}^x` with the same holomorphic right-hand side
+  coincide on $`\mathbb{C}^x`.
+* {forward}`TauCeti.exists_differentiableOn_rescale_mul_sub_mul_eq`: when $`\|q\| < 1`, $`A` and
+  $`B` are invertible, nonresonance holds, and $`Y` is holomorphic on $`\mathbb{C}^x`, there exists
+  a holomorphic solution $`X` on $`\mathbb{C}^x`.
 
-The proof expands `Y` in a bilateral Laurent series on `ℂˣ`, represents the `k`-th Laurent
-coefficient operator `X ↦ q^k X B - A X` on `(m → n → ℂ) →L[ℂ] (m → n → ℂ)` via
-`Matrix.mulLeftCLM` and `Matrix.mulRightCLM`, and bounds its operator-norm inverse uniformly as
-`k → +∞` and as `k → -∞`.
+The proof expands $`Y` in a bilateral Laurent series on $`\mathbb{C}^x`, represents the $`k`-th
+Laurent coefficient operator $`X \mapsto q^k X B - A X` on
+{forward_lean}`(m → n → ℂ) →L[ℂ] (m → n → ℂ)` via {name}`Matrix.mulLeftCLM` and
+{name}`Matrix.mulRightCLM`, and bounds its operator-norm inverse uniformly as $`k \to +\infty` and
+as $`k \to -\infty`.
 
 ## References
 
-* J. Sauloy, *q-Stokes phenomenon* (2024), Theorem 3.1 and Lemma 3.2.
+* J. Sauloy, _q-Stokes phenomenon_ (2024), Theorem 3.1 and Lemma 3.2.
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
-  equations*, Astérisque **355** (2013), Chapters 5–6.
+  equations*, Astérisque *355* (2013), Chapters 5–6.
 -/
 
 public noncomputable section
@@ -172,8 +179,8 @@ private theorem bijective_blockCoeffCLM {m n : Type*} [Fintype m] [Fintype n]
 
 end NormedOperator
 
-/-- Uniqueness of holomorphic solutions on `ℂˣ` to `X(q * z) * B - A * X(z) = Y(z)` under
-nonresonance. -/
+/-- Uniqueness of holomorphic solutions on $`\mathbb{C}^x` to
+$`X(q \cdot z) \cdot B - A \cdot X(z) = Y(z)` under nonresonance. -/
 theorem eqOn_of_differentiableOn_rescale_mul_sub_mul_eq {m n : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] (q : ℂˣ) (A : Matrix m m ℂ) (B : Matrix n n ℂ)
     (hspec : ∀ α ∈ spectrum ℂ A, ∀ β ∈ spectrum ℂ B, ∀ k : ℤ, (q : ℂ) ^ k * β ≠ α)
@@ -210,8 +217,9 @@ theorem eqOn_of_differentiableOn_rescale_mul_sub_mul_eq {m n : Type*} [Fintype m
   simp_rw [hcoeff0, smul_zero] at hsum
   exact sub_eq_zero.mp (Matrix.ext fun i j ↦ (congr_fun₂ (hsum.unique hasSum_zero).symm i j).symm)
 
-/-- Existence of a holomorphic solution on `ℂˣ` to `X(q * z) * B - A * X(z) = Y(z)` when
-`‖q‖ < 1`, `A` and `B` are invertible, nonresonance holds, and `Y` is holomorphic on `ℂˣ`. -/
+/-- Existence of a holomorphic solution on $`\mathbb{C}^x` to
+$`X(q \cdot z) \cdot B - A \cdot X(z) = Y(z)` when $`\|q\| < 1`, {lean}`A` and {lean}`B` are
+invertible, nonresonance holds, and {lean}`Y` is holomorphic on $`\mathbb{C}^x`. -/
 theorem exists_differentiableOn_rescale_mul_sub_mul_eq {m n : Type*} [Fintype m] [Fintype n]
     [DecidableEq m] [DecidableEq n] {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1)
     {A : Matrix m m ℂ} (hA : IsUnit A) {B : Matrix n n ℂ} (hB : IsUnit B)

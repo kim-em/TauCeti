@@ -9,43 +9,50 @@ public import Mathlib.Analysis.Normed.Group.AddCircle
 public import Mathlib.Analysis.Normed.Group.Constructions
 import TauCeti.Analysis.Normed.Group.AddCircle
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Metric bounds and circular packing on `UnitAddCircle`
+# Metric bounds and circular packing on {name}`UnitAddCircle`
 
 This file records elementary metric and geometric estimates on the unit additive circle
-`UnitAddCircle = ℝ / ℤ`:
+$`\operatorname{UnitAddCircle} = \mathbb{R} / \mathbb{Z}`:
 
-* `Real.norm_unitAddCircle_sub_le_abs_sub_round`: circle norm of `a - b` is at most the distance
-  between centered rounded representatives `(a - round a) - (b - round b)`.
-* `UnitAddTorus.norm_coe_pi_of_abs_le`: on vectors with coordinates in `[-1/2, 1/2]`, the
-  quotient map to the torus `UnitAddTorus ι = (ℝ / ℤ)^ι` preserves the sup norm, and
-  `UnitAddTorus.exists_coe_pi_eq`: every point of the torus lifts to such a vector.
-* `UnitAddTorus.exists_nsmul_eq_and_norm_eq_div`: every point `x` of the torus is `n • y` with
-  `‖y‖ = ‖x‖ / n`, so a step of length at most `n t` is `n` times a step of length at most `t`.
-* `TauCeti.card_filter_floor_norm_unitAddCircle_div_le_two`: circular radial bin-packing bound
-  showing that at most two points of a `δ`-separated finite family lie in each shell
-  `m δ ≤ ‖(c - x j : UnitAddCircle)‖ < (m + 1) δ`.
-* `TauCeti.card_le_one_of_half_lt_of_unitAddCircle_separated`: since every point of `UnitAddCircle`
-  has norm at most `1 / 2`, a `δ`-separated finite family with `1 / 2 < δ` has at most one element.
-* `TauCeti.one_div_mul_le_norm_div_sub_div`: distinct reduced fractions `a / p` and `b / q` in
-  `[0, 1)` are at circular distance at least `1 / (p q)`.
+* {forward}`Real.norm_unitAddCircle_sub_le_abs_sub_round`: circle norm of $`a - b` is at most the
+  distance between centered rounded representatives {forward_lean}`(a - round a) - (b - round b)`.
+* {forward}`UnitAddTorus.norm_coe_pi_of_abs_le`: on vectors with coordinates in $`[-1/2, 1/2]`, the
+  quotient map to the torus $`\operatorname{UnitAddTorus}(\iota) = (\mathbb{R} / \mathbb{Z})^\iota`
+  preserves the sup norm, and {forward}`UnitAddTorus.exists_coe_pi_eq`: every point of the torus
+  lifts to such a vector.
+* {forward}`UnitAddTorus.exists_nsmul_eq_and_norm_eq_div`: every point $`x` of the torus is
+  $`n \cdot y` with $`\|y\| = \|x\| / n`, so a step of length at most $`n t` is $`n` times a step of
+  length at most $`t`.
+* {forward}`TauCeti.card_filter_floor_norm_unitAddCircle_div_le_two`: circular radial bin-packing
+  bound showing that at most two points of a $`\delta`-separated finite family lie in each shell
+  $`m \delta \le \|c - x(j)\| < (m + 1) \delta` (norm in {name}`UnitAddCircle`).
+* {forward}`TauCeti.card_le_one_of_half_lt_of_unitAddCircle_separated`: since every point of
+  {name}`UnitAddCircle` has norm at most $`1 / 2`, a $`\delta`-separated finite family with
+  $`1 / 2 < \delta` has at most one element.
+* {forward}`TauCeti.one_div_mul_le_norm_div_sub_div`: distinct reduced fractions $`a / p` and
+  $`b / q` in $`[0, 1)` are at circular distance at least $`1 / (p q)`.
 
 ## References
 
-* E. Bombieri, *A note on the large sieve*, Acta Arithmetica **18** (1971), 401–404, p. 404
-  (the radial intervals `I_m` and the at-most-two-points-per-interval claim; here taken half-open
-  `[m δ, (m + 1) δ)` via `⌊· / δ⌋₊ = m` so that adjacent endpoints do not overlap).
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 16, §16.1 (the separation of the
-  fractions `a / q` with `q ≤ Q`).
+* E. Bombieri, _A note on the large sieve_, Acta Arithmetica *18* (1971), 401–404, p. 404 (the
+  radial intervals $`I_m` and the at-most-two-points-per-interval claim; here taken half-open
+  $`[m \delta, (m + 1) \delta)` via $`\lfloor\cdot / \delta\rfloor_+ = m` so that adjacent endpoints
+  do not overlap).
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 16, §16.1 (the separation of the
+  fractions $`a / q` with $`q \le Q`).
 -/
 
 public section
 
 namespace Real
 
-/-- For any `a b : ℝ`, the norm of `((a - b : ℝ) : UnitAddCircle)` is at most the distance
-between the centered fractional representatives `(a - round a) - (b - round b)`. -/
+/-- For any $`a b : \mathbb{R}`, the norm of {lean}`((a - b : ℝ) : UnitAddCircle)` is at most the
+distance between the centered fractional representatives {lean}`(a - round a) - (b - round b)`. -/
 theorem norm_unitAddCircle_sub_le_abs_sub_round (a b : ℝ) :
     ‖((a - b : ℝ) : UnitAddCircle)‖ ≤ |(a - round a) - (b - round b)| := by
   have hcoe : ((a - b : ℝ) : UnitAddCircle) =
@@ -62,8 +69,8 @@ namespace UnitAddTorus
 
 variable {ι : Type*} [Fintype ι]
 
-/-- On vectors with coordinates in `[-1/2, 1/2]`, the quotient map `ℝ^ι → (ℝ / ℤ)^ι` preserves
-the sup norm. -/
+/-- On vectors with coordinates in $`[-1/2, 1/2]`, the quotient map
+$`\mathbb{R}^{\iota} \to (\mathbb{R} / \mathbb{Z})^{\iota}` preserves the sup norm. -/
 theorem norm_coe_pi_of_abs_le {t : ι → ℝ} (ht : ∀ i, |t i| ≤ 1 / 2) :
     ‖(fun i ↦ (t i : UnitAddCircle) : UnitAddTorus ι)‖ = ‖t‖ := by
   have hi (i : ι) : ‖(t i : UnitAddCircle)‖ = ‖t i‖ := by
@@ -74,8 +81,8 @@ theorem norm_coe_pi_of_abs_le {t : ι → ℝ} (ht : ∀ i, |t i| ≤ 1 / 2) :
   · exact (hi i).trans_le (norm_le_pi_norm t i)
   · exact (hi i).symm.trans_le (norm_le_pi_norm (fun i ↦ (t i : UnitAddCircle)) i)
 
-/-- Every point of the torus `(ℝ / ℤ)^ι` is the image of a vector with coordinates in
-`[-1/2, 1/2]` and the same sup norm. -/
+/-- Every point of the torus $`(\mathbb{R} / \mathbb{Z})^{\iota}` is the image of a vector with
+coordinates in $`[-1/2, 1/2]` and the same sup norm. -/
 theorem exists_coe_pi_eq (d : UnitAddTorus ι) :
     ∃ t : ι → ℝ, (fun i ↦ (t i : UnitAddCircle)) = d ∧ (∀ i, |t i| ≤ 1 / 2) ∧ ‖t‖ = ‖d‖ := by
   choose t ht hn using fun i ↦ (d i).exists_coe_eq_and_abs_eq_norm
@@ -84,8 +91,8 @@ theorem exists_coe_pi_eq (d : UnitAddTorus ι) :
   have hcoe : (fun i ↦ (t i : UnitAddCircle)) = d := funext ht
   exact ⟨t, hcoe, habs, by rw [← norm_coe_pi_of_abs_le habs, hcoe]⟩
 
-/-- Every point `x` of the torus `(ℝ / ℤ)^ι` is `n` times a point of sup norm `‖x‖ / n`, for
-`n ≠ 0`. -/
+/-- Every point {lean}`x` of the torus $`(\mathbb{R} / \mathbb{Z})^{\iota}` is {lean}`n` times a
+point of sup norm $`\|x\| / n`, for $`n \ne 0`. -/
 theorem exists_nsmul_eq_and_norm_eq_div (x : UnitAddTorus ι) {n : ℕ} (hn : n ≠ 0) :
     ∃ y : UnitAddTorus ι, n • y = x ∧ ‖y‖ = ‖x‖ / n := by
   choose y hy hny using fun i ↦ (x i).exists_nsmul_eq_and_norm_eq_div hn
@@ -106,9 +113,10 @@ theorem norm_coe_unitAddTorus_lt {ι : Type*} [Fintype ι] {x : ι → ℝ} {r :
   refine (pi_norm_lt_iff hr).2 fun i ↦ ?_
   exact QuotientAddGroup.norm_mk_le_norm.trans_lt ((pi_norm_lt_iff hr).1 h i)
 
-/-- Circular radial bin-packing bound: around any center `c : ℝ`, each radial bin
-`⌊‖c - x j‖ / δ⌋₊ = m` of a `δ`-separated finite family in `UnitAddCircle` contains at most two
-indices `j ∈ s` (at most one on each side of `c`). -/
+/-- Circular radial bin-packing bound: around any center $`c : \mathbb{R}`, each radial bin
+$`\lfloor\|c - x j\| / \delta\rfloor_+ = m` of a {lean}`δ`-separated finite family in
+{name}`UnitAddCircle` contains at most two indices $`j \in s` (at most one on each side of
+{lean}`c`). -/
 theorem card_filter_floor_norm_unitAddCircle_div_le_two {ι : Type*}
     {s : Finset ι} {x : ι → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ ‖((x i - x j : ℝ) : UnitAddCircle)‖)
@@ -153,8 +161,8 @@ theorem card_filter_floor_norm_unitAddCircle_div_le_two {ι : Type*}
   dsimp only [B] at hpart hpos_card hneg_card
   omega
 
-/-- Because every point of `UnitAddCircle` has norm at most `1 / 2`, a `δ`-separated finite family
-with `1 / 2 < δ` has cardinality at most `1`. -/
+/-- Because every point of {name}`UnitAddCircle` has norm at most $`1 / 2`, a {lean}`δ`-separated
+finite family with $`1 / 2 < \delta` has cardinality at most $`1`. -/
 theorem card_le_one_of_half_lt_of_unitAddCircle_separated {ι : Type*} {s : Finset ι}
     {x : ι → ℝ} {δ : ℝ} (hδ : 1 / 2 < δ)
     (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ ‖((x i - x j : ℝ) : UnitAddCircle)‖) :
@@ -166,10 +174,10 @@ theorem card_le_one_of_half_lt_of_unitAddCircle_separated {ι : Type*} {s : Fins
       (x := ((x i - x j : ℝ) : UnitAddCircle))
   linarith [hsep i hi j hj hne]
 
-/-- **Circular separation of reduced fractions.** If `a / p` and `b / q` are reduced fractions in
-`[0, 1)` with `(a, p) ≠ (b, q)`, their images in `UnitAddCircle` are at distance at least
-`1 / (p q)`. In particular the Farey fractions with denominators at most `Q` are
-`1 / Q ^ 2`-separated in `UnitAddCircle`. -/
+/-- *Circular separation of reduced fractions.* If $`a / p` and $`b / q` are reduced fractions in
+$`[0, 1)` with $`(a, p) \ne (b, q)`, their images in {name}`UnitAddCircle` are at distance at least
+$`1 / (p q)`. In particular the Farey fractions with denominators at most $`Q` are
+$`1 / Q^2`-separated in {name}`UnitAddCircle`. -/
 theorem one_div_mul_le_norm_div_sub_div {a b p q : ℕ} (hap : a < p) (hbq : b < q)
     (ha : a.Coprime p) (hb : b.Coprime q) (hne : (a, p) ≠ (b, q)) :
     1 / ((p : ℝ) * q) ≤ ‖((a / p - b / q : ℝ) : UnitAddCircle)‖ := by

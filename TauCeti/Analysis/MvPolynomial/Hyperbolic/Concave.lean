@@ -16,60 +16,67 @@ import Mathlib.Topology.Algebra.Order.Polynomial
 import TauCeti.Analysis.Convex.Strong
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.MvPolynomial.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gårding's theorem: concavity of `p^{1/m}` on the Gårding cone
+# Gårding's theorem: concavity of $`p^{1/m}` on the Gårding cone
 
-Let `p` be a real polynomial, hyperbolic of degree `m ≥ 1` in the direction `a`
-(`MvPolynomial.IsHyperbolic`), with Gårding cone `Γ = Γ(p, a)`. Then `p^{1/m}` is superadditive
-on `Γ` (`MvPolynomial.IsHyperbolic.eval_rpow_add_le`):
+Let $`p` be a real polynomial, hyperbolic of degree $`m \ge 1` in the direction $`a`
+({name}`MvPolynomial.IsHyperbolic`), with Gårding cone $`\Gamma = \Gamma(p, a)`. Then $`p^{1/m}` is
+superadditive on $`\Gamma` ({forward}`MvPolynomial.IsHyperbolic.eval_rpow_add_le`):
 
-`p(x)^{1/m} + p(y)^{1/m} ≤ p(x + y)^{1/m}` for `x, y ∈ Γ`,
+$`p(x)^{1/m} + p(y)^{1/m} \le p(x + y)^{1/m}` for $`x, y \in \Gamma`,
 
-and, being positively homogeneous of degree one (`MvPolynomial.IsHomogeneous.eval_smul_rpow`), it
-is concave on the convex cone `Γ` (`MvPolynomial.IsHyperbolic.concaveOn_rpow`). This is the
-concavity part of Gårding's theorem.
+and, being positively homogeneous of degree one
+({forward}`MvPolynomial.IsHomogeneous.eval_smul_rpow`), it is concave on the convex cone $`\Gamma`
+({forward}`MvPolynomial.IsHyperbolic.concaveOn_rpow`). This is the concavity part of Gårding's
+theorem.
 
-As a consequence, if `b` lies in the closure of `Γ` but `-b` does not, then the directional
-derivative `D_b p = ∑ᵢ bᵢ ∂p/∂Xᵢ` is positive on `Γ`
-(`MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure`).
+As a consequence, if $`b` lies in the closure of $`\Gamma` but $`-b` does not, then the directional
+derivative $`D_b p = \sum_i b_i \frac{\partial p}{\partial X_i}` is positive on $`\Gamma`
+({forward}`MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure`).
 
-Its tangent form is **Gårding's inequality**
-(`MvPolynomial.IsHyperbolic.mul_rpow_mul_rpow_le_eval_sum_smul_pderiv`): for `x` and `y` in the
-closure of `Γ`,
+Its tangent form is *Gårding's inequality*
+({forward}`MvPolynomial.IsHyperbolic.mul_rpow_mul_rpow_le_eval_sum_smul_pderiv`): for $`x` and $`y`
+in the closure of $`\Gamma`,
 
-`m p(y)^{1/m} p(x)^{1 - 1/m} ≤ D_y p(x) = ∑ᵢ yᵢ ∂p/∂Xᵢ (x)`.
+$`m \, p(y)^{1/m} p(x)^{1 - 1/m} \le D_y p(x) = \sum_i y_i \frac{\partial p}{\partial X_i}(x)`.
 
 ## Implementation notes
 
-By Gårding's theorem on the directions (`MvPolynomial.IsHyperbolic.of_mem_gardingCone`), `p` is
-hyperbolic in the direction `y`, with the same cone. So `t ↦ p(x + t • y)` splits with leading
-coefficient `p(y)` and `m` roots `rᵢ`, all negative since `x ∈ Γ(p, y)`:
-`p(x + t • y) = p(y) ∏ᵢ (t - rᵢ)`. At `t = 0` and `t = 1` this gives `p(x) = p(y) ∏ᵢ (-rᵢ)` and
-`p(x + y) = p(y) ∏ᵢ (1 - rᵢ)`, and the inequality is the superadditivity of the geometric mean
-(`Real.multiset_prod_map_rpow_inv_card_add_le`) for the families `-rᵢ` and `1`.
+By Gårding's theorem on the directions ({name}`MvPolynomial.IsHyperbolic.of_mem_gardingCone`), $`p`
+is hyperbolic in the direction $`y`, with the same cone. So $`t \mapsto p(x + t \cdot y)` splits
+with leading coefficient $`p(y)` and $`m` roots $`r_i`, all negative since $`x \in \Gamma(p, y)`:
+$`p(x + t \cdot y) = p(y) \prod_i (t - r_i)`. At $`t = 0` and $`t = 1` this gives
+$`p(x) = p(y) \prod_i (-r_i)` and $`p(x + y) = p(y) \prod_i (1 - r_i)`, and the inequality is the
+superadditivity of the geometric mean ({name}`Real.multiset_prod_map_rpow_inv_card_add_le`) for the
+families $`-r_i` and $`1`.
 
-For the derivative, fix `x ∈ Γ` and let `q(t) = p(x + t • b)`. The ray `x + t • b`, `t ≥ 0`, lies
-in `Γ`, since `Γ + closure Γ ⊆ Γ` (`MvPolynomial.IsHyperbolic.add_mem_gardingCone_of_mem_closure`),
-so `t ↦ q(t)^{1/m}` is concave on `[0, ∞)`. If `q'(0) ≤ 0`, concavity gives `0 < q(t) ≤ q(0)`
-for `t ≥ 0`, and a polynomial bounded on a half-line is constant
-(`Polynomial.isBoundedUnder_abs_atTop_iff`). Then the whole line `x + ℝ • b` avoids the zeros of
-`p`; it meets `Γ` at `x` and `Γ` is closed in `{p ≠ 0}`
-(`MvPolynomial.IsHyperbolic.mem_gardingCone_of_mem_closure`), so the line lies in `Γ`. Hence
-`s • x - b = s • (x - s⁻¹ • b) ∈ Γ` for every `s > 0`, and letting `s → 0` puts `-b` in the
-closure of `Γ`.
+For the derivative, fix $`x \in \Gamma` and let $`q(t) = p(x + t \cdot b)`. The ray
+$`x + t \cdot b`, $`t \ge 0`, lies in $`\Gamma`, since
+$`\Gamma + \operatorname{closure}(\Gamma) \subseteq \Gamma`
+({name}`MvPolynomial.IsHyperbolic.add_mem_gardingCone_of_mem_closure`), so $`t \mapsto q(t)^{1/m}`
+is concave on $`[0, \infty)`. If $`q'(0) \le 0`, concavity gives $`0 < q(t) \le q(0)` for
+$`t \ge 0`, and a polynomial bounded on a half-line is constant
+({name}`Polynomial.isBoundedUnder_abs_atTop_iff`). Then the whole line $`x + \mathbb{R} \cdot b`
+avoids the zeros of $`p`; it meets $`\Gamma` at $`x` and $`\Gamma` is closed in $`\{p \ne 0\}`
+({name}`MvPolynomial.IsHyperbolic.mem_gardingCone_of_mem_closure`), so the line lies in $`\Gamma`.
+Hence $`s \cdot x - b = s \cdot (x - s^{-1} \cdot b) \in \Gamma` for every $`s > 0`, and letting
+$`s \to 0` puts $`-b` in the closure of $`\Gamma`.
 
-For Gårding's inequality with `x` and `y` in `Γ`, the function `p^{1/m}` is concave on `Γ` and
-positively homogeneous of degree one, so it lies below its tangent hyperplane through the origin
-at `x` (`ConcaveOn.le_apply_of_hasFDerivAt_of_homogeneous`):
-`p(y)^{1/m} ≤ (1/m) p(x)^{1/m - 1} D_y p(x)`. Both sides of Gårding's inequality are continuous
-in `(x, y)`, which extends it to the closure of `Γ`.
+For Gårding's inequality with $`x` and $`y` in $`\Gamma`, the function $`p^{1/m}` is concave on
+$`\Gamma` and positively homogeneous of degree one, so it lies below its tangent hyperplane through
+the origin at $`x` ({name}`ConcaveOn.le_apply_of_hasFDerivAt_of_homogeneous`):
+$`p(y)^{1/m} \le (1/m) p(x)^{1/m - 1} D_y p(x)`. Both sides of Gårding's inequality are continuous
+in $`(x, y)`, which extends it to the closure of $`\Gamma`.
 
 ## References
 
-* L. Gårding, *An inequality for hyperbolic polynomials*, J. Math. Mech. 8 (1959), 957–965.
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), §2.
+* L. Gårding, _An inequality for hyperbolic polynomials_, J. Math. Mech. 8 (1959), 957–965.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), §2.
 -/
 
 public section
@@ -80,8 +87,8 @@ variable {σ : Type*} {p : MvPolynomial σ ℝ} {m : ℕ} {a : σ → ℝ}
 
 namespace MvPolynomial.IsHomogeneous
 
-/-- For a homogeneous polynomial of degree `m ≥ 1` and `p(x) ≥ 0`, `p^{1/m}` is positively
-homogeneous of degree one: `p(θ • x)^{1/m} = θ p(x)^{1/m}` for `θ ≥ 0`. -/
+/-- For a homogeneous polynomial of degree $`m \ge 1` and $`p(x) \ge 0`, $`p^{1/m}` is positively
+homogeneous of degree one: $`p(\theta \cdot x)^{1/m} = \theta p(x)^{1/m}` for $`\theta \ge 0`. -/
 theorem eval_smul_rpow (hp : p.IsHomogeneous m) (hm : 1 ≤ m) {x : σ → ℝ}
     (hx : 0 ≤ eval x p) {θ : ℝ} (hθ : 0 ≤ θ) :
     eval (θ • x) p ^ (m : ℝ)⁻¹ = θ * eval x p ^ (m : ℝ)⁻¹ := by
@@ -92,8 +99,9 @@ end MvPolynomial.IsHomogeneous
 
 namespace MvPolynomial.IsHyperbolic
 
-/-- **Gårding's theorem, superadditivity.** For `p` hyperbolic of degree `m ≥ 1` in the direction
-`a`, `p(x)^{1/m} + p(y)^{1/m} ≤ p(x + y)^{1/m}` for `x` and `y` in the Gårding cone `Γ(p, a)`. -/
+/-- *Gårding's theorem, superadditivity.* For {lean}`p` hyperbolic of degree $`m \ge 1` in the
+direction {lean}`a`, $`p(x)^{1/m} + p(y)^{1/m} \le p(x + y)^{1/m}` for {lean}`x` and {lean}`y` in
+the Gårding cone $`\Gamma(p, a)`. -/
 theorem eval_rpow_add_le (hp : IsHyperbolic p m a) (hm : 1 ≤ m) {x y : σ → ℝ}
     (hx : x ∈ gardingCone p a) (hy : y ∈ gardingCone p a) :
     eval x p ^ (m : ℝ)⁻¹ + eval y p ^ (m : ℝ)⁻¹ ≤ eval (x + y) p ^ (m : ℝ)⁻¹ := by
@@ -131,9 +139,9 @@ theorem eval_rpow_add_le (hp : IsHyperbolic p m a) (hm : 1 ≤ m) {x y : σ → 
   rw [h0, h1, Real.mul_rpow hpy hA, Real.mul_rpow hpy hB]
   nlinarith [Real.rpow_nonneg hpy (m : ℝ)⁻¹]
 
-/-- **Gårding's theorem, concavity.** For `p` hyperbolic of degree `m` in the direction `a`,
-`p^{1/m}` is concave on the Gårding cone `Γ(p, a)`. For `m = 0` the exponent `1/m` is the junk
-value `0`, and the function is the constant `1`. -/
+/-- *Gårding's theorem, concavity.* For {lean}`p` hyperbolic of degree {lean}`m` in the direction
+{lean}`a`, $`p^{1/m}` is concave on the Gårding cone $`\Gamma(p, a)`. For $`m = 0` the exponent
+$`1/m` is the junk value $`0`, and the function is the constant $`1`. -/
 theorem concaveOn_rpow (hp : IsHyperbolic p m a) :
     ConcaveOn ℝ (gardingCone p a) fun x ↦ eval x p ^ (m : ℝ)⁻¹ := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -151,8 +159,8 @@ theorem concaveOn_rpow (hp : IsHyperbolic p m a) :
   exact hp.eval_rpow_add_le hm (smul_mem_gardingCone hp.isHomogeneous hx hθ')
     (smul_mem_gardingCone hp.isHomogeneous hy hη')
 
-/-- A real polynomial `q`, positive on `[0, ∞)`, with `q^{1/m}` concave there for some `m ≥ 1` and
-`q'(0) ≤ 0`, satisfies `q(t) ≤ q(0)` for `t ≥ 0`. -/
+/-- A real polynomial {lean}`q`, positive on $`[0, \infty)`, with $`q^{1/m}` concave there for some
+$`m \ge 1` and $`q'(0) \le 0`, satisfies $`q(t) \le q(0)` for $`t \ge 0`. -/
 private theorem eval_le_eval_zero_of_concaveOn_rpow {q : Polynomial ℝ} (hm : 1 ≤ m)
     (hpos : ∀ t, 0 ≤ t → 0 < q.eval t)
     (hconc : ConcaveOn ℝ (Ici 0) fun t ↦ q.eval t ^ (m : ℝ)⁻¹) (hle : q.derivative.eval 0 ≤ 0)
@@ -171,10 +179,10 @@ private theorem eval_le_eval_zero_of_concaveOn_rpow {q : Polynomial ℝ} (hm : 1
   have hm' : (0 : ℝ) < (m : ℝ)⁻¹ := inv_pos.2 (by exact_mod_cast hm)
   exact (Real.rpow_le_rpow_iff (hpos t ht.le).le (hpos 0 le_rfl).le hm').1 this
 
-/-- **Positivity of the directional derivatives in the closure of the cone.** Let `p` be
-hyperbolic of degree `m ≥ 1` in the direction `a`, and let `b` lie in the closure of the Gårding
-cone `Γ(p, a)` with `-b` not in it. Then the directional derivative `D_b p = ∑ᵢ bᵢ ∂p/∂Xᵢ` is
-positive on `Γ(p, a)`. -/
+/-- *Positivity of the directional derivatives in the closure of the cone.* Let {lean}`p` be
+hyperbolic of degree $`m \ge 1` in the direction {lean}`a`, and let {lean}`b` lie in the closure of
+the Gårding cone $`\Gamma(p, a)` with $`-b` not in it. Then the directional derivative
+$`D_b p = \sum_i b_i \frac{\partial p}{\partial X_i}` is positive on $`\Gamma(p, a)`. -/
 theorem eval_sum_smul_pderiv_pos_of_mem_closure [Fintype σ] (hp : IsHyperbolic p m a)
     (hm : 1 ≤ m) {b : σ → ℝ} (hb : b ∈ closure (gardingCone p a))
     (hb' : -b ∉ closure (gardingCone p a)) {x : σ → ℝ} (hx : x ∈ gardingCone p a) :
@@ -224,7 +232,7 @@ theorem eval_sum_smul_pderiv_pos_of_mem_closure [Fintype σ] (hp : IsHyperbolic 
     convert smul_mem_gardingCone hp.isHomogeneous (hline (-s⁻¹)) hs using 1
     match_scalars <;> field_simp
 
-/-- **Gårding's inequality**, for `x` and `y` in the cone. -/
+/-- *Gårding's inequality*, for {lean}`x` and {lean}`y` in the cone. -/
 private theorem mul_rpow_mul_rpow_le_eval_sum_smul_pderiv_of_mem [Fintype σ]
     (hp : IsHyperbolic p m a) (hm : 1 ≤ m) {x y : σ → ℝ} (hx : x ∈ gardingCone p a)
     (hy : y ∈ gardingCone p a) :
@@ -250,11 +258,11 @@ private theorem mul_rpow_mul_rpow_le_eval_sum_smul_pderiv_of_mem [Fintype σ]
           (eval x p / eval x p ^ (m : ℝ)⁻¹) := by gcongr
     _ = D := by field_simp
 
-/-- **Gårding's inequality.** For `p` hyperbolic of degree `m` in the direction `a` and `x`, `y`
-in the closure of the Gårding cone `Γ(p, a)`,
-`m p(y)^{1/m} p(x)^{1 - 1/m} ≤ D_y p(x) = ∑ᵢ yᵢ ∂p/∂Xᵢ (x)`. This is the tangent inequality of
-the concave function `p^{1/m}`, positively homogeneous of degree one, at `x`. In degree `m = 0`
-both sides vanish. -/
+/-- *Gårding's inequality.* For {lean}`p` hyperbolic of degree {lean}`m` in the direction {lean}`a`
+and {lean}`x`, {lean}`y` in the closure of the Gårding cone $`\Gamma(p, a)`,
+$`m \, p(y)^{1/m} p(x)^{1 - 1/m} \le D_y p(x) = \sum_i y_i \frac{\partial p}{\partial X_i}(x)`. This
+is the tangent inequality of the concave function $`p^{1/m}`, positively homogeneous of degree one,
+at {lean}`x`. In degree $`m = 0` both sides vanish. -/
 theorem mul_rpow_mul_rpow_le_eval_sum_smul_pderiv [Fintype σ] (hp : IsHyperbolic p m a)
     {x y : σ → ℝ} (hx : x ∈ closure (gardingCone p a)) (hy : y ∈ closure (gardingCone p a)) :
     m * eval y p ^ (m : ℝ)⁻¹ * eval x p ^ (1 - (m : ℝ)⁻¹) ≤ eval x (∑ i, y i • pderiv i p) := by

@@ -7,24 +7,27 @@ module
 
 public import TauCeti.Analysis.Meromorphic.Identity
 public import Mathlib.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical meromorphic continuation from a half-plane
 
-`meromorphicContinuation σ f` selects the meromorphic normal form agreeing with `f` on
-`σ < re s`, or zero if none exists. Normal form removes the freedom to change values at
-isolated points: removable singularities take their limiting values and poles take zero.
-This makes continued Dirichlet series canonical without asserting value identities between
-arbitrary representatives at poles.
+$`\operatorname{meromorphicContinuation}(\sigma, f)` selects the meromorphic normal form agreeing
+with $`f` on $`\sigma < re s`, or zero if none exists. Normal form removes the freedom to change
+values at isolated points: removable singularities take their limiting values and poles take zero.
+This makes continued Dirichlet series canonical without asserting value identities between arbitrary
+representatives at poles.
 
 The comparison API first identifies punctured germs everywhere, then reads values where the
 representatives are analytic. Multiplying by a function that is analytic without zeros on the
-initial half-plane commutes with continuation (`TauCeti.meromorphicContinuation_smul`), whether
-or not a continuation exists; this compares Dirichlet series differing by finitely many Euler
-factors. Real horizontal translation likewise commutes with continuation
-(`TauCeti.meromorphicContinuation_comp_sub_ofReal`). The construction uses Mathlib's
-`toMeromorphicNFOn` and its local normal-form identity principle. The results allow values in a
-complex normed space.
+initial half-plane commutes with continuation ({forward}`TauCeti.meromorphicContinuation_smul`),
+whether or not a continuation exists; this compares Dirichlet series differing by finitely many
+Euler factors. Real horizontal translation likewise commutes with continuation
+({forward}`TauCeti.meromorphicContinuation_comp_sub_ofReal`). The construction uses Mathlib's
+{name}`toMeromorphicNFOn` and its local normal-form identity principle. The results allow values in
+a complex normed space.
 -/
 
 public section
@@ -68,7 +71,7 @@ theorem eq_of_meromorphicNFOn_of_eqOn_halfPlane
       (meromorphicOn_univ.mp hf.meromorphicOn)
       (meromorphicOn_univ.mp hg.meromorphicOn) hfg 0) (mem_univ z)
 
-/-- The unique whole-plane meromorphic normal form agreeing with `f` on `σ < re s`,
+/-- The unique whole-plane meromorphic normal form agreeing with {lean}`f` on $`\sigma < re s`,
 or zero when no such continuation exists. Existence must be proved separately before
 using its agreement with the original function. -/
 noncomputable def meromorphicContinuation (σ : ℝ) (f : ℂ → E) : ℂ → E := by
@@ -155,7 +158,7 @@ theorem meromorphicContinuation_eq_of_le {τ : ℝ} (hστ : σ ≤ τ)
   intro s hs
   exact meromorphicContinuation_eqOn h (lt_of_le_of_lt hστ hs)
 
-/-- The canonical continuation only reads `f` on the initial half-plane. -/
+/-- The canonical continuation only reads {lean}`f` on the initial half-plane. -/
 theorem meromorphicContinuation_congr (hfg : EqOn f g {s | σ < s.re}) :
     meromorphicContinuation σ f = meromorphicContinuation σ g := by
   by_cases h : ∃ g' : ℂ → E, MeromorphicNFOn g' univ ∧ EqOn g' g {s | σ < s.re}
@@ -164,10 +167,10 @@ theorem meromorphicContinuation_congr (hfg : EqOn f g {s | σ < s.re}) :
   · rw [meromorphicContinuation_of_not_exists h, meromorphicContinuation_of_not_exists]
     exact fun ⟨h', hh', hh'f⟩ ↦ h ⟨h', hh', hh'f.trans hfg⟩
 
-/-- **Continuation commutes with real horizontal translation.** Translating the argument of `f`
-right by `τ : ℝ` translates its initial half-plane from `σ < re s` to `σ + τ < re s` and
-translates its canonical meromorphic continuation by the same amount, whether or not a
-continuation exists. -/
+/-- *Continuation commutes with real horizontal translation.* Translating the argument of {lean}`f`
+right by $`\tau : \mathbb{R}` translates its initial half-plane from $`\sigma < re s` to
+$`\sigma + \tau < re s` and translates its canonical meromorphic continuation by the same amount,
+whether or not a continuation exists. -/
 theorem meromorphicContinuation_comp_sub_ofReal (σ : ℝ) (f : ℂ → E) (τ : ℝ) :
     meromorphicContinuation (σ + τ) (fun z ↦ f (z - τ)) =
       fun z ↦ meromorphicContinuation σ f (z - τ) := by
@@ -190,7 +193,7 @@ theorem meromorphicContinuation_comp_sub_ofReal (σ : ℝ) (f : ℂ → E) (τ :
         simpa only [mem_ofPred_eq, Complex.add_re, Complex.ofReal_re] using add_lt_add_left hz τ
       simpa using hgf hz'
 
-/-- If `f` is analytic on the initial half-plane, so is its canonical continuation. -/
+/-- If {lean}`f` is analytic on the initial half-plane, so is its canonical continuation. -/
 theorem analyticOnNhd_meromorphicContinuation (hf : AnalyticOnNhd ℂ f {s | σ < s.re}) :
     AnalyticOnNhd ℂ (meromorphicContinuation σ f) {s | σ < s.re} := by
   by_cases h : ∃ g : ℂ → E, MeromorphicNFOn g univ ∧ EqOn g f {s | σ < s.re}
@@ -200,11 +203,11 @@ theorem analyticOnNhd_meromorphicContinuation (hf : AnalyticOnNhd ℂ f {s | σ 
   · rw [meromorphicContinuation_of_not_exists h]
     exact analyticOnNhd_const
 
-/-- **Continuation commutes with multiplication by a function without zeros.** Let `f` be
-analytic on `σ < re s`, and let `c` be meromorphic on the plane, analytic and nonvanishing on
-that half-plane. Then `c • f` has a continuation exactly when `f` has one, and the canonical
-continuation of `c • f` is the normal form of `c` times that of `f`. When no continuation
-exists both sides are zero. -/
+/-- *Continuation commutes with multiplication by a function without zeros.* Let {lean}`f` be
+analytic on $`\sigma < re s`, and let {lean}`c` be meromorphic on the plane, analytic and
+nonvanishing on that half-plane. Then $`c \cdot f` has a continuation exactly when {lean}`f` has
+one, and the canonical continuation of $`c \cdot f` is the normal form of {lean}`c` times that of
+{lean}`f`. When no continuation exists both sides are zero. -/
 theorem meromorphicContinuation_smul {c : ℂ → ℂ} (hc : Meromorphic c)
     (hca : AnalyticOnNhd ℂ c {s | σ < s.re}) (hc0 : ∀ s : ℂ, σ < s.re → c s ≠ 0)
     (hf : AnalyticOnNhd ℂ f {s | σ < s.re}) :
@@ -231,9 +234,9 @@ theorem meromorphicContinuation_smul {c : ℂ → ℂ} (hc : Meromorphic c)
   exact h ⟨meromorphicContinuation σ f, meromorphicNFOn_meromorphicContinuation σ f,
     fun s hs ↦ (meromorphicContinuation_apply hqm hqa hq (hqa s hs)).trans (hq hs)⟩
 
-/-- **Continuation commutes with multiplication by a function without zeros, as germs.** Under
-the hypotheses of `meromorphicContinuation_smul`, the canonical continuation of `c • f` has the
-punctured germ of `c` times the canonical continuation of `f` at every point. -/
+/-- *Continuation commutes with multiplication by a function without zeros, as germs.* Under the
+hypotheses of {name}`meromorphicContinuation_smul`, the canonical continuation of $`c \cdot f` has
+the punctured germ of {lean}`c` times the canonical continuation of {lean}`f` at every point. -/
 theorem meromorphicContinuation_smul_eventuallyEq {c : ℂ → ℂ} (hc : Meromorphic c)
     (hca : AnalyticOnNhd ℂ c {s | σ < s.re}) (hc0 : ∀ s : ℂ, σ < s.re → c s ≠ 0)
     (hf : AnalyticOnNhd ℂ f {s | σ < s.re}) (z : ℂ) :
@@ -242,9 +245,10 @@ theorem meromorphicContinuation_smul_eventuallyEq {c : ℂ → ℂ} (hc : Meromo
   exact (hc.smul (meromorphicOn_univ.mp (meromorphicNFOn_meromorphicContinuation σ f
     ).meromorphicOn)).meromorphicOn.toMeromorphicNFOn_eq_self_on_nhdsNE (mem_univ z)
 
-/-- **Continuation commutes with multiplication by a function without zeros, on the initial
-half-plane.** Under the hypotheses of `meromorphicContinuation_smul`, the canonical continuation
-of `c • f` is `c` times the canonical continuation of `f` at every point of `σ < re s`. -/
+/-- *Continuation commutes with multiplication by a function without zeros, on the initial
+half-plane.* Under the hypotheses of {name}`meromorphicContinuation_smul`, the canonical
+continuation of $`c \cdot f` is {lean}`c` times the canonical continuation of {lean}`f` at every
+point of $`\sigma < re s`. -/
 theorem meromorphicContinuation_smul_apply {c : ℂ → ℂ} (hc : Meromorphic c)
     (hca : AnalyticOnNhd ℂ c {s | σ < s.re}) (hc0 : ∀ s : ℂ, σ < s.re → c s ≠ 0)
     (hf : AnalyticOnNhd ℂ f {s | σ < s.re}) {s : ℂ} (hs : σ < s.re) :

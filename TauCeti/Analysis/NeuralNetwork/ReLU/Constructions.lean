@@ -11,36 +11,48 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Group.MinMax
 import TauCeti.Data.Matrix.ColumnRowPartitioned
 import TauCeti.Geometry.Neuromanifold.MLP.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Building ReLU networks
 
 This file assembles new ReLU networks from given ones, keeping track of depth and widths.
 
-* A network of depth `L + 2` is a ReLU layer `x ↦ σ(W x + b)` followed by a network of depth
-  `L + 1` (`reluNetRealizes_cons_iff`); a network of depth `1` is an affine map
-  (`reluNetRealizes_depth_one_iff`) and one of depth `0` the identity
-  (`reluNetRealizes_depth_zero_iff`). Every other construction is an induction on these.
-* Composition: if networks of depths `L₁ ≥ 1` and `M + 1` realize `g : ℝⁿ → ℝᵏ` and
-  `h : ℝᵏ → ℝᵐ`, a network of depth `L₁ + M` realizes `h ∘ g`
-  (`ReLUNetRealizes.comp`). The last affine map of the first network is merged with the first
-  affine map of the second, so the widths are those of the first network without its output
-  layer followed by those of the second without its input layer. The special cases with an
-  affine map on either side keep the depth (`ReLUNetRealizes.comp_affine`,
-  `ReLUNetRealizes.affine_comp`).
+* A network of depth $`L + 2` is a ReLU layer $`x \mapsto \sigma(W x + b)` followed by a network of
+  depth $`L + 1` ({forward (full := TauCeti.reluNetRealizes_cons_iff)}`reluNetRealizes_cons_iff`); a
+  network of depth $`1` is an affine map
+  ({forward (full := TauCeti.reluNetRealizes_depth_one_iff)}`reluNetRealizes_depth_one_iff`) and one
+  of depth $`0` the identity
+  ({forward (full := TauCeti.reluNetRealizes_depth_zero_iff)}`reluNetRealizes_depth_zero_iff`).
+  Every other construction is an induction on these.
+* Composition: if networks of depths $`L_1 \ge 1` and $`M + 1` realize
+  $`g : \mathbb{R}^n \to \mathbb{R}^k` and $`h : \mathbb{R}^k \to \mathbb{R}^m`, a network of depth
+  $`L_1 + M` realizes $`h \circ g`
+  ({forward (full := TauCeti.ReLUNetRealizes.comp)}`ReLUNetRealizes.comp`). The last affine map of
+  the first network is merged with the first affine map of the second, so the widths are those of
+  the first network without its output layer followed by those of the second without its input
+  layer. The special cases with an affine map on either side keep the depth
+  ({forward (full := TauCeti.ReLUNetRealizes.comp_affine)}`ReLUNetRealizes.comp_affine`,
+  {forward (full := TauCeti.ReLUNetRealizes.affine_comp)}`ReLUNetRealizes.affine_comp`).
 * Parallel sums: two networks of the same depth run side by side with added widths, on separate
-  inputs (`ReLUNetRealizes.parallel`) or, at depth at least `1`, on a shared one
-  (`ReLUNetRealizes.append`).
-  For scalar outputs this gives `a f + b f' + c` with hidden widths `d i + d' i`
-  (`ReLUNetComputes.mul_add_mul_add_const`).
-* One hidden layer: a network of depth `2` and hidden width `k` computes exactly the sums
-  `∑ i, v i * σ(w i ⬝ᵥ x + b i) + c` (`reluNetComputes_depth_two_iff`).
-* Affine maps: since `t = σ(t) - σ(-t)`, an affine map `ℝⁿ → ℝᵐ` is realized at every depth
-  `L + 1` with all hidden widths `m + m` (`reluNetRealizes_affine`, and
-  `reluNetComputes_affine` for `m = 1`).
-* Depth padding: composing with the identity network of depth `2` on `ℝᵐ` adds a hidden layer
-  of `m + m` units without changing the function (`ReLUNetRealizes.pad`,
-  `ReLUNetComputes.pad`).
+  inputs ({forward (full := TauCeti.ReLUNetRealizes.parallel)}`ReLUNetRealizes.parallel`) or, at
+  depth at least $`1`, on a shared one
+  ({forward (full := TauCeti.ReLUNetRealizes.append)}`ReLUNetRealizes.append`). For scalar outputs
+  this gives $`a f + b f' + c` with hidden widths $`d(i) + d'(i)`
+  ({forward (full := TauCeti.ReLUNetComputes.mul_add_mul_add_const)}`ReLUNetComputes.mul_add_mul_add_const`).
+* One hidden layer: a network of depth $`2` and hidden width $`k` computes exactly the sums
+  $`\sum_i v(i) \, \sigma(w(i) \cdot x + b(i)) + c`
+  ({forward (full := TauCeti.reluNetComputes_depth_two_iff)}`reluNetComputes_depth_two_iff`).
+* Affine maps: since $`t = \sigma(t) - \sigma(-t)`, an affine map $`\mathbb{R}^n \to \mathbb{R}^m`
+  is realized at every depth $`L + 1` with all hidden widths $`m + m`
+  ({forward (full := TauCeti.reluNetRealizes_affine)}`reluNetRealizes_affine`, and
+  {forward (full := TauCeti.reluNetComputes_affine)}`reluNetComputes_affine` for $`m = 1`).
+* Depth padding: composing with the identity network of depth $`2` on $`\mathbb{R}^m` adds a hidden
+  layer of $`m + m` units without changing the function
+  ({forward (full := TauCeti.ReLUNetRealizes.pad)}`ReLUNetRealizes.pad`,
+  {forward (full := TauCeti.ReLUNetComputes.pad)}`ReLUNetComputes.pad`).
 
 ## References
 
@@ -58,8 +70,8 @@ variable {L n m : ℕ}
 
 /-! ### Peeling off the first layer -/
 
-/-- On parameters assembled by `Fin.cons`, a ReLU network of depth at least `2` applies its first
-affine layer, the rectifier, and then the network formed by the remaining layers. -/
+/-- On parameters assembled by {name}`Fin.cons`, a ReLU network of depth at least $`2` applies its
+first affine layer, the rectifier, and then the network formed by the remaining layers. -/
 private theorem realize_reluSpec_cons {d : Fin (L + 1) → ℕ} (hL : L ≠ 0)
     (θ₀ : Matrix (Fin (d 0)) (Fin n) ℝ × (Fin (d 0) → ℝ)) (θ : (reluSpec d).Parameters)
     (x : Fin n → ℝ) :
@@ -76,8 +88,8 @@ private theorem realize_reluSpec_cons {d : Fin (L + 1) → ℕ} (hL : L ≠ 0)
   exact (congrFun (MLPSpec.realize_cons (reluSpec (Fin.cons n d : Fin (L + 2) → ℕ)) θ₀ θ) x).trans
     (congrArg ((reluSpec d).realize θ) hact)
 
-/-- The networks of depth `0` realize exactly the identity maps, up to the identification of
-`ℝⁿ` with `ℝᵐ` when `n = m`. -/
+/-- The networks of depth $`0` realize exactly the identity maps, up to the identification of
+$`\mathbb{R}^n` with $`\mathbb{R}^m` when $`n = m`. -/
 theorem reluNetRealizes_depth_zero_iff {d : Fin 1 → ℕ} {g : (Fin n → ℝ) → Fin m → ℝ} :
     ReLUNetRealizes d g ↔ d 0 = n ∧ ∃ h : n = m, ∀ x, g x = x ∘ Fin.cast h.symm := by
   constructor
@@ -89,7 +101,7 @@ theorem reluNetRealizes_depth_zero_iff {d : Fin 1 → ℕ} {g : (Fin n → ℝ) 
     exact ⟨rfl, rfl, finZeroElim, fun x =>
       (MLPSpec.realize_depth_zero (reluSpec d) finZeroElim x).trans (hg x).symm⟩
 
-/-- The networks of depth `1` realize exactly the affine maps `x ↦ W x + b`. -/
+/-- The networks of depth $`1` realize exactly the affine maps $`x \mapsto W x + b`. -/
 theorem reluNetRealizes_depth_one_iff {d : Fin 2 → ℕ} {g : (Fin n → ℝ) → Fin m → ℝ} :
     ReLUNetRealizes d g ↔ d 0 = n ∧ d (Fin.last 1) = m ∧
       ∃ (W : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ), ∀ x, g x = W *ᵥ x + b := by
@@ -103,9 +115,9 @@ theorem reluNetRealizes_depth_one_iff {d : Fin 2 → ℕ} {g : (Fin n → ℝ) �
     let θ : (reluSpec d).Parameters := Fin.cons (W, b) finZeroElim
     exact ⟨rfl, rfl, θ, fun x => (MLPSpec.realize_depth_one (reluSpec d) θ x).trans (hg x).symm⟩
 
-/-- A network of depth `L + 1 ≥ 2` with input width `n` and remaining widths `d` realizes `g`
-exactly when `g` is a ReLU layer `x ↦ σ(W x + b)` into `ℝ^(d 0)` followed by a map that a network
-of widths `d` realizes. -/
+/-- A network of depth $`L + 1 \ge 2` with input width {lean}`n` and remaining widths {lean}`d`
+realizes {lean}`g` exactly when {lean}`g` is a ReLU layer $`x \mapsto \sigma(W x + b)` into
+$`\mathbb{R}^{d 0}` followed by a map that a network of widths {lean}`d` realizes. -/
 theorem reluNetRealizes_cons_iff {d : Fin (L + 1) → ℕ} (hL : L ≠ 0)
     {g : (Fin n → ℝ) → Fin m → ℝ} :
     ReLUNetRealizes (Fin.cons n d : Fin (L + 2) → ℕ) g ↔
@@ -130,8 +142,8 @@ theorem reluNetRealizes_cons_iff {d : Fin (L + 1) → ℕ} (hL : L ≠ 0)
     refine ⟨rfl, rfl, Fin.cons (W.submatrix (Fin.cast hin) id, b ∘ Fin.cast hin) θ, fun x => ?_⟩
     exact (realize_reluSpec_cons hL _ θ x).trans ((hθ _).trans (congrArg (· ∘ _) (hg x).symm))
 
-/-- Prepending a ReLU layer `x ↦ σ(W x + b)` to a network of depth `L ≥ 1` gives a network of depth
-`L + 1` whose input width is that of the new layer. -/
+/-- Prepending a ReLU layer $`x \mapsto \sigma(W x + b)` to a network of depth $`L \ge 1` gives a
+network of depth $`L + 1` whose input width is that of the new layer. -/
 theorem ReLUNetRealizes.comp_relu_affine {k : ℕ} {d : Fin (L + 1) → ℕ} (hL : L ≠ 0)
     {g : (Fin k → ℝ) → Fin m → ℝ} (h : ReLUNetRealizes d g) (W : Matrix (Fin k) (Fin n) ℝ)
     (b : Fin k → ℝ) :
@@ -140,7 +152,7 @@ theorem ReLUNetRealizes.comp_relu_affine {k : ℕ} {d : Fin (L + 1) → ℕ} (hL
   obtain rfl := h.input_width
   exact (reluNetRealizes_cons_iff hL).2 ⟨W, b, g, h, fun _ => rfl⟩
 
-/-- The widths of a network realizing a map on `ℝⁿ` start with `n`. -/
+/-- The widths of a network realizing a map on $`\mathbb{R}^n` start with {lean}`n`. -/
 private theorem ReLUNetRealizes.eq_cons_tail {d : Fin (L + 2) → ℕ}
     {g : (Fin n → ℝ) → Fin m → ℝ} (h : ReLUNetRealizes d g) : d = Fin.cons n (Fin.tail d) := by
   rw [← h.input_width]
@@ -148,8 +160,8 @@ private theorem ReLUNetRealizes.eq_cons_tail {d : Fin (L + 2) → ℕ}
 
 /-! ### Composition -/
 
-/-- Precomposing a network of depth `L ≥ 1` with an affine map `x ↦ W x + b` keeps the depth:
-the affine map is merged into the first layer, whose input width becomes `n`. -/
+/-- Precomposing a network of depth $`L \ge 1` with an affine map $`x \mapsto W x + b` keeps the
+depth: the affine map is merged into the first layer, whose input width becomes {lean}`n`. -/
 theorem ReLUNetRealizes.comp_affine {k : ℕ} {d : Fin (L + 1) → ℕ} (hL : L ≠ 0)
     {h : (Fin k → ℝ) → Fin m → ℝ} (hh : ReLUNetRealizes d h) (W : Matrix (Fin k) (Fin n) ℝ)
     (b : Fin k → ℝ) :
@@ -166,10 +178,11 @@ theorem ReLUNetRealizes.comp_affine {k : ℕ} {d : Fin (L + 1) → ℕ} (hL : L 
     simp only [Pi.add_apply, add_assoc]
 
 /-- Composition of ReLU networks (Arora, Basu, Mianjy and Mukherjee, Lemma D.1): if a network of
-depth `L₁ ≥ 1` and widths `d₁` realizes `g : ℝⁿ → ℝᵏ` and a network of depth `M + 1` and widths
-`d₂` realizes `h : ℝᵏ → ℝᵐ`, then a network of depth `L₁ + M` realizes `h ∘ g`. Its widths are
-`d₁ 0, …, d₁ (L₁ - 1)` followed by `d₂ 1, …, d₂ (M + 1)`: the output layer of the first network
-and the input layer of the second disappear, their affine maps being merged. -/
+depth $`L_1 \ge 1` and widths {lean}`d₁` realizes $`g : \mathbb{R}^n \to \mathbb{R}^k` and a network
+of depth $`M + 1` and widths {lean}`d₂` realizes $`h : \mathbb{R}^k \to \mathbb{R}^m`, then a
+network of depth $`L_1 + M` realizes $`h \circ g`. Its widths are $`d_1 0, \ldots, d_1 (L_1 - 1)`
+followed by $`d_2 1, \ldots, d_2 (M + 1)`: the output layer of the first network and the input layer
+of the second disappear, their affine maps being merged. -/
 theorem ReLUNetRealizes.comp {L₁ M k : ℕ} {d₁ : Fin (L₁ + 1) → ℕ} {d₂ : Fin (M + 2) → ℕ}
     {g : (Fin n → ℝ) → Fin k → ℝ} {h : (Fin k → ℝ) → Fin m → ℝ}
     (hh : ReLUNetRealizes d₂ h) (hg : ReLUNetRealizes d₁ g) (hL₁ : L₁ ≠ 0) :
@@ -201,17 +214,18 @@ theorem ReLUNetRealizes.comp {L₁ M k : ℕ} {d₁ : Fin (L₁ + 1) → ℕ} {d
 
 /-! ### Affine maps and depth padding -/
 
-/-- The `(m + m) × m` matrix with the identity above its negative. -/
+/-- The $`(m + m) \times m` matrix with the identity above its negative. -/
 private def plusMinus (m : ℕ) : Matrix (Fin (m + m)) (Fin m) ℝ :=
   reindex finSumFinEquiv (Equiv.refl _) (fromRows 1 (-1))
 
-/-- The transpose of `plusMinus m` subtracts the last `m` entries of a vector from the first. -/
+/-- The transpose of {lean}`plusMinus m` subtracts the last {lean}`m` entries of a vector from the
+first. -/
 private theorem transpose_plusMinus_mulVec (v : Fin (m + m) → ℝ) :
     (plusMinus m)ᵀ *ᵥ v = v ∘ Fin.castAdd m - v ∘ Fin.natAdd m := by
   rw [plusMinus, transpose_reindex, transpose_fromRows, reindex_fromCols_mulVec, transpose_one,
     transpose_neg, transpose_one, one_mulVec, neg_mulVec, one_mulVec, sub_eq_add_neg]
 
-/-- With `E = plusMinus m`, `Eᵀ σ(E y) = σ(y) - σ(-y) = y`. -/
+/-- With $`E = \operatorname{plusMinus}(m)`, $`E^T \sigma(E y) = \sigma(y) - \sigma(-y) = y`. -/
 private theorem transpose_plusMinus_mulVec_relu (y : Fin m → ℝ) :
     (plusMinus m)ᵀ *ᵥ (fun i => max 0 ((plusMinus m *ᵥ y) i)) = y := by
   rw [transpose_plusMinus_mulVec, plusMinus, reindex_fromRows_mulVec]
@@ -221,10 +235,10 @@ private theorem transpose_plusMinus_mulVec_relu (y : Fin m → ℝ) :
   rw [max_comm 0, max_comm 0]
   exact max_zero_sub_max_neg_zero_eq_self (y j)
 
-/-- An affine map `x ↦ W x + b` from `ℝⁿ` to `ℝᵐ` is realized at every depth `L + 1`, with all
-hidden widths `m + m` (Arora, Basu, Mianjy and Mukherjee, Lemma D.4, for depth `2`). Each hidden
-layer stores `σ(y)` and `σ(-y)` for the current value `y`, from which the next layer recovers
-`y = σ(y) - σ(-y)`. -/
+/-- An affine map $`x \mapsto W x + b` from $`\mathbb{R}^n` to $`\mathbb{R}^m` is realized at every
+depth $`L + 1`, with all hidden widths $`m + m` (Arora, Basu, Mianjy and Mukherjee, Lemma D.4, for
+depth $`2`). Each hidden layer stores $`\sigma(y)` and $`\sigma(-y)` for the current value $`y`,
+from which the next layer recovers $`y = \sigma(y) - \sigma(-y)`. -/
 theorem reluNetRealizes_affine (L : ℕ) (W : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) :
     ReLUNetRealizes (Fin.cons n (Fin.snoc (fun _ : Fin L => m + m) m) : Fin (L + 2) → ℕ)
       fun x => W *ᵥ x + b := by
@@ -244,9 +258,9 @@ theorem reluNetRealizes_affine (L : ℕ) (W : Matrix (Fin m) (Fin n) ℝ) (b : F
     rw [← mulVec_mulVec]
     simp only [← Pi.add_apply, ← mulVec_add, add_zero, transpose_plusMinus_mulVec_relu]
 
-/-- Depth padding: a network of depth `L ≥ 1` realizing `g : ℝⁿ → ℝᵐ` gives one of depth `L + 1`
-realizing `g`, whose last hidden layer has `m + m` units: it is composed with the identity network
-`y ↦ σ(y) - σ(-y)` of depth `2`. -/
+/-- Depth padding: a network of depth $`L \ge 1` realizing $`g : \mathbb{R}^n \to \mathbb{R}^m`
+gives one of depth $`L + 1` realizing {lean}`g`, whose last hidden layer has $`m + m` units: it is
+composed with the identity network $`y \mapsto \sigma(y) - \sigma(-y)` of depth $`2`. -/
 theorem ReLUNetRealizes.pad {d : Fin (L + 1) → ℕ} {g : (Fin n → ℝ) → Fin m → ℝ}
     (h : ReLUNetRealizes d g) (hL : L ≠ 0) :
     ReLUNetRealizes (L := L + 1) (Fin.append (Fin.init d) ![m + m, m] : Fin (L + 2) → ℕ) g := by
@@ -260,8 +274,8 @@ theorem ReLUNetRealizes.pad {d : Fin (L + 1) → ℕ} {g : (Fin n → ℝ) → F
   refine this.congr_widths rfl fun i => ?_
   simp [hw]
 
-/-- Postcomposing a network of depth `L ≥ 1` with an affine map `y ↦ W y + b` keeps the depth: the
-affine map is merged into the output layer, whose width becomes `p`. -/
+/-- Postcomposing a network of depth $`L \ge 1` with an affine map $`y \mapsto W y + b` keeps the
+depth: the affine map is merged into the output layer, whose width becomes {lean}`p`. -/
 theorem ReLUNetRealizes.affine_comp {p : ℕ} {d : Fin (L + 1) → ℕ}
     {g : (Fin n → ℝ) → Fin m → ℝ} (h : ReLUNetRealizes d g) (hL : L ≠ 0)
     (W : Matrix (Fin p) (Fin m) ℝ) (b : Fin p → ℝ) :
@@ -278,8 +292,9 @@ section Parallel
 variable {n₁ n₂ m₁ m₂ : ℕ}
 
 /-- Parallel networks (Arora, Basu, Mianjy and Mukherjee, Lemma D.2): networks of the same depth
-`L` realizing `g₁ : ℝ^n₁ → ℝ^m₁` and `g₂ : ℝ^n₂ → ℝ^m₂` give a network of depth `L` and widths
-`d₁ + d₂` realizing `g₁ × g₂` on `ℝ^(n₁ + n₂)`, with block-diagonal weights. -/
+{lean}`L` realizing $`g_1 : \mathbb{R}^n_1 \to \mathbb{R}^m_1` and
+$`g_2 : \mathbb{R}^n_2 \to \mathbb{R}^m_2` give a network of depth {lean}`L` and widths $`d_1 + d_2`
+realizing $`g_1 \times g_2` on $`\mathbb{R}^{n_1 + n_2}`, with block-diagonal weights. -/
 theorem ReLUNetRealizes.parallel {d₁ d₂ : Fin (L + 1) → ℕ} {g₁ : (Fin n₁ → ℝ) → Fin m₁ → ℝ}
     {g₂ : (Fin n₂ → ℝ) → Fin m₂ → ℝ} (h₁ : ReLUNetRealizes d₁ g₁) (h₂ : ReLUNetRealizes d₂ g₂) :
     ReLUNetRealizes (d₁ + d₂)
@@ -327,9 +342,9 @@ theorem ReLUNetRealizes.parallel {d₁ d₂ : Fin (L + 1) → ℕ} {g₁ : (Fin 
       refine key.congr_widths rfl fun i => ?_
       refine Fin.cases ?_ (fun j => ?_) i <;> simp [hin₁, hin₂, Fin.tail]
 
-/-- Networks of the same depth `L ≥ 1` realizing `g₁ : ℝⁿ → ℝ^m₁` and `g₂ : ℝⁿ → ℝ^m₂` give a
-network of depth `L` realizing `x ↦ (g₁ x, g₂ x)`, with input width `n` and every other width
-`d₁ i + d₂ i`. -/
+/-- Networks of the same depth $`L \ge 1` realizing $`g_1 : \mathbb{R}^n \to \mathbb{R}^m_1` and
+$`g_2 : \mathbb{R}^n \to \mathbb{R}^m_2` give a network of depth {lean}`L` realizing
+$`x \mapsto (g_1 x, g_2 x)`, with input width {lean}`n` and every other width $`d_1 i + d_2 i`. -/
 theorem ReLUNetRealizes.append {d₁ d₂ : Fin (L + 1) → ℕ} {g₁ : (Fin n → ℝ) → Fin m₁ → ℝ}
     {g₂ : (Fin n → ℝ) → Fin m₂ → ℝ} (h₁ : ReLUNetRealizes d₁ g₁) (h₂ : ReLUNetRealizes d₂ g₂)
     (hL : L ≠ 0) :
@@ -345,8 +360,9 @@ end Parallel
 
 /-! ### Scalar networks -/
 
-/-- An affine function `x ↦ a ⬝ᵥ x + c` on `ℝⁿ` is computed at every depth `L + 1`, with all
-hidden widths `2` (Arora, Basu, Mianjy and Mukherjee, Lemma D.4, for depth `2`). -/
+/-- An affine function {lean}`fun x ↦ a ⬝ᵥ x + c` on $`\mathbb{R}^n` is computed at every depth
+$`L + 1`, with all hidden widths $`2` (Arora, Basu, Mianjy and Mukherjee, Lemma D.4, for depth
+$`2`). -/
 theorem reluNetComputes_affine (L : ℕ) (a : Fin n → ℝ) (c : ℝ) :
     ReLUNetComputes (Fin.cons n (Fin.snoc (fun _ : Fin L => 2) 1) : Fin (L + 2) → ℕ)
       fun x => a ⬝ᵥ x + c := by
@@ -355,9 +371,10 @@ theorem reluNetComputes_affine (L : ℕ) (a : Fin n → ℝ) (c : ℝ) :
   funext x _
   simp [mulVec]
 
-/-- The networks of depth `2` with hidden width `k` compute exactly the functions
-`x ↦ ∑ i, v i * max 0 (w i ⬝ᵥ x + b i) + c`: one rectified unit per hidden neuron, with input
-weights `w i` and bias `b i`, combined with output weights `v i` and output bias `c`. -/
+/-- The networks of depth $`2` with hidden width {lean}`k` compute exactly the functions
+$`x \mapsto \sum_i v(i) \max(0, w(i) \cdot x + b(i)) + c`: one rectified unit per hidden neuron,
+with input weights $`w(i)` and bias $`b(i)`, combined with output weights $`v(i)` and output bias
+$`c`. -/
 theorem reluNetComputes_depth_two_iff {k : ℕ} {f : (Fin n → ℝ) → ℝ} :
     ReLUNetComputes ![n, k, 1] f ↔ ∃ (w : Fin k → Fin n → ℝ) (b v : Fin k → ℝ) (c : ℝ),
       ∀ x, f x = ∑ i, v i * max 0 (w i ⬝ᵥ x + b i) + c := by
@@ -385,8 +402,8 @@ theorem reluNetComputes_depth_two_iff {k : ℕ} {f : (Fin n → ℝ) → ℝ} :
     -- The hidden width `![k, 1] 0` unfolds to `k`.
     exact hf x
 
-/-- Composing a network that realizes `g : ℝⁿ → ℝᵏ` with one that computes `h : ℝᵏ → ℝ`, as in
-`ReLUNetRealizes.comp`. -/
+/-- Composing a network that realizes $`g : \mathbb{R}^n \to \mathbb{R}^k` with one that computes
+$`h : \mathbb{R}^k \to \mathbb{R}`, as in {name}`ReLUNetRealizes.comp`. -/
 theorem ReLUNetComputes.comp {L₁ M k : ℕ} {d₁ : Fin (L₁ + 1) → ℕ} {d₂ : Fin (M + 2) → ℕ}
     {g : (Fin n → ℝ) → Fin k → ℝ} {h : (Fin k → ℝ) → ℝ} (hh : ReLUNetComputes d₂ h)
     (hg : ReLUNetRealizes d₁ g) (hL₁ : L₁ ≠ 0) :
@@ -394,16 +411,17 @@ theorem ReLUNetComputes.comp {L₁ M k : ℕ} {d₁ : Fin (L₁ + 1) → ℕ} {d
       (Fin.append (Fin.init d₁) (Fin.tail d₂) : Fin (L₁ + (M + 1)) → ℕ) (h ∘ g) :=
   reluNetComputes_iff_reluNetRealizes.2 ((reluNetComputes_iff_reluNetRealizes.1 hh).comp hg hL₁)
 
-/-- Depth padding for scalar networks: a network of depth `L ≥ 1` computing `f` gives one of depth
-`L + 1` computing `f`, by appending a hidden layer of two units and `t = σ(t) - σ(-t)`. -/
+/-- Depth padding for scalar networks: a network of depth $`L \ge 1` computing {lean}`f` gives one
+of depth $`L + 1` computing {lean}`f`, by appending a hidden layer of two units and
+$`t = \sigma(t) - \sigma(-t)`. -/
 theorem ReLUNetComputes.pad {d : Fin (L + 1) → ℕ} {f : (Fin n → ℝ) → ℝ}
     (h : ReLUNetComputes d f) (hL : L ≠ 0) :
     ReLUNetComputes (L := L + 1) (Fin.append (Fin.init d) ![2, 1] : Fin (L + 2) → ℕ) f :=
   reluNetComputes_iff_reluNetRealizes.2 ((reluNetComputes_iff_reluNetRealizes.1 h).pad hL)
 
-/-- Parallel sums of scalar networks (Arora, Basu, Mianjy and Mukherjee, Lemma D.2): if networks
-of the same depth `L ≥ 1` with widths `d₁` and `d₂` compute `f₁` and `f₂`, a network of depth `L`
-with hidden widths `d₁ i + d₂ i` computes `a f₁ + b f₂ + c`. -/
+/-- Parallel sums of scalar networks (Arora, Basu, Mianjy and Mukherjee, Lemma D.2): if networks of
+the same depth $`L \ge 1` with widths {lean}`d₁` and {lean}`d₂` compute {lean}`f₁` and {lean}`f₂`, a
+network of depth {lean}`L` with hidden widths $`d_1 i + d_2 i` computes $`a f_1 + b f_2 + c`. -/
 theorem ReLUNetComputes.mul_add_mul_add_const {d₁ d₂ : Fin (L + 1) → ℕ}
     {f₁ f₂ : (Fin n → ℝ) → ℝ} (h₁ : ReLUNetComputes d₁ f₁) (h₂ : ReLUNetComputes d₂ f₂)
     (hL : L ≠ 0) (a b c : ℝ) :

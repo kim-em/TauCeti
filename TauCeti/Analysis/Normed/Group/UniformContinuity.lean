@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly small finite families of increments
@@ -16,8 +19,9 @@ families of increments with vanishing sup norm. The finite index type may vary a
 filter. In particular, this controls continuous-path increments along vanishing-mesh grids
 in a compact time interval, as needed in Taylor remainder estimates for Itô's formula.
 
-On the whole space, the oscillation `sup {‖f x - f y‖ₑ | dist x y < r}` of a uniformly continuous
-function tends to `0` as `r → 0+` (`UniformContinuous.tendsto_iSup_enorm_sub`).
+On the whole space, the oscillation $`\sup \{\|f(x) - f(y)\|_e \mid \operatorname{dist}(x, y) < r\}`
+of a uniformly continuous function tends to $`0` as $`r \to 0+`
+({forward}`UniformContinuous.tendsto_iSup_enorm_sub`).
 -/
 
 public section
@@ -48,8 +52,8 @@ theorem tendsto_norm_sub_of_dist_le {X E ι : Type*} [PseudoMetricSpace X]
 
 end UniformContinuousOn
 
-/-- The oscillation `sup {‖f x - f y‖ₑ | dist x y < r}` of a uniformly continuous `f` tends to `0`
-as `r → 0+`. -/
+/-- The oscillation $`\sup \{\|f(x) - f(y)\|_e \mid \operatorname{dist}(x, y) < r\}` of a uniformly
+continuous {lean}`f` tends to $`0` as $`r \to 0+`. -/
 theorem UniformContinuous.tendsto_iSup_enorm_sub {X E : Type*} [PseudoMetricSpace X]
     [SeminormedAddCommGroup E] {f : X → E} (hf : UniformContinuous f) :
     Tendsto (fun r : ℝ => ⨆ (x : X) (y : X) (_ : dist x y < r), ‖f x - f y‖ₑ) (𝓝[>] 0)

@@ -14,39 +14,46 @@ import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Log.Eval
 import TauCeti.RingTheory.PowerSeries.OpenDisc.AnalyticSubst
 import TauCeti.RingTheory.PowerSeries.TateAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm on the open unit disc of a complete ultrametric field
 
-Let `E` be a complete ultrametric normed field, for instance a finite extension of `ℚ_[p]` or
-`ℂ_[p]`. Mathlib's logarithm `NormedSpace.log` is given on the open unit disc about `1` by the
-series `log (1 + z) = ∑ (-1) ^ (n + 1) zⁿ / n` (`NormedSpace.hasSum_log_of_norm_sub_one_lt_one`).
-This file proves that it turns products of principal units into sums on the *whole* disc:
+Let $`E` be a complete ultrametric normed field, for instance a finite extension of $`\mathbb{Q}_p`
+or $`\mathbb{C}_p`. Mathlib's logarithm {name}`NormedSpace.log` is given on the open unit disc about
+$`1` by the series $`\log(1 + z) = \sum (-1)^{n + 1} z^n / n`
+({name (scope := "TauCeti.Analysis.Normed.Algebra.Logarithm.Basic")}`NormedSpace.hasSum_log_of_norm_sub_one_lt_one`).
+This file proves that it turns products of principal units into sums on the _whole_ disc:
 
-`log (x * y) = log x + log y` for `‖x - 1‖ < 1` and `‖y - 1‖ < 1`.
+$`\log (x \cdot y) = \log x + \log y` for $`\|x - 1\| < 1` and $`\|y - 1\| < 1`.
 
-For a normed `ℚ_[p]`-algebra, on the smaller disc of radius `p ^ (-1 / (p - 1))` where the
-logarithm inverts the exponential, this is `TauCeti.log_mul_of_norm_sub_one_lt`. On the whole
-disc there is no exponential to fall back on (at `p = 2` the root of unity `-1` lies in the disc
-and `log (-1) = 0`), so the identity is obtained from the formal identity
-`log ((1 + X) (1 + c X)) = log (1 + X) + log (1 + c X)` of `PowerSeries.logOf_mul`. For
-`‖c‖ ≤ 1` the polynomial `(1 + X) (1 + c X) - 1` maps the open unit disc into itself with Gauss
-norm less than one on every smaller closed disc, so substituting it into the logarithm series is
-an analytic substitution on the open unit disc, and point evaluation commutes with it
-(`TauCeti.PowerSeries.OnOpenDisc.evalAt_analyticSubst`). Evaluating at `z` gives the identity for
-`x = 1 + z` and `y = 1 + c z`; after ordering the two factors by norm every pair of principal
-units has this form. Outside characteristic zero `NormedSpace.log` is the junk value `0`, and the
-identity is trivial.
+For a normed $`\mathbb{Q}_p`-algebra, on the smaller disc of radius $`p^{-1 / (p - 1)}` where the
+logarithm inverts the exponential, this is
+{name (scope := "TauCeti.NumberTheory.Padics.Exp.Disc")}`TauCeti.log_mul_of_norm_sub_one_lt`. On the
+whole disc there is no exponential to fall back on (at $`p = 2` the root of unity $`-1` lies in the
+disc and $`\log (-1) = 0`), so the identity is obtained from the formal identity
+$`\log((1 + X)(1 + c(X))) = \log(1 + X) + \log(1 + c(X))` of {name}`PowerSeries.logOf_mul`. For
+$`\|c\| \le 1` the polynomial $`(1 + X)(1 + c X) - 1` maps the open unit disc into itself with Gauss
+norm less than one on every smaller closed disc, so substituting it into the logarithm series is an
+analytic substitution on the open unit disc, and point evaluation commutes with it
+({name}`TauCeti.PowerSeries.OnOpenDisc.evalAt_analyticSubst`). Evaluating at $`z` gives the identity
+for $`x = 1 + z` and $`y = 1 + c z`; after ordering the two factors by norm every pair of principal
+units has this form. Outside characteristic zero {name}`NormedSpace.log` is the junk value $`0`, and
+the identity is trivial.
 
 ## Main results
 
-* `NormedSpace.log_mul_of_norm_sub_one_lt_one`: `log (x * y) = log x + log y` on principal units.
-* `NormedSpace.log_pow_of_norm_sub_one_lt_one`: `log (x ^ n) = n * log x` on principal units.
+* {forward}`NormedSpace.log_mul_of_norm_sub_one_lt_one`: $`\log (x \cdot y) = \log x + \log y` on
+  principal units.
+* {forward}`NormedSpace.log_pow_of_norm_sub_one_lt_one`: $`\log (x^n) = n \cdot \log x` on principal
+  units.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, 2nd ed., Chapter IV, §1.
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, 2nd ed., Chapter IV, §1.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
 -/
 
 public section
@@ -55,12 +62,12 @@ open PowerSeries TauCeti.PowerSeries
 
 attribute [local instance] TauCeti.PowerSeries.OnOpenDisc.radius_pos
 
-/-- The polynomial `(1 + X) (1 + c X) - 1 = (1 + c) X + c X²`, whose substitution into the logarithm
-series gives the product law. -/
+/-- The polynomial $`(1 + X) (1 + c X) - 1 = (1 + c) X + c X^2`, whose substitution into the
+logarithm series gives the product law. -/
 private noncomputable def productPoly {R : Type*} [CommRing R] (c : R) : Polynomial R :=
   Polynomial.C (1 + c) * Polynomial.X + Polynomial.C c * Polynomial.X ^ 2
 
-/-- Formally, `log (1 + ((1 + X) (1 + c X) - 1)) = log (1 + X) + log (1 + c X)`. -/
+/-- Formally, $`\log(1 + ((1 + X)(1 + c(X)) - 1)) = \log(1 + X) + \log(1 + c(X))`. -/
 private theorem subst_log_productPoly {R : Type*} [CommRing R] [Algebra ℚ R] (c : R) :
     (PowerSeries.log R).subst (productPoly c : R⟦X⟧) =
       PowerSeries.log R + rescale c (PowerSeries.log R) := by
@@ -75,8 +82,8 @@ private theorem subst_log_productPoly {R : Type*} [CommRing R] [Algebra ℚ R] (
 
 variable {E : Type*} [NormedField E] [IsUltrametricDist E]
 
-/-- For `‖c‖ ≤ 1`, the polynomial `(1 + c) X + c X²` has Gauss norm less than one on every closed
-disc of radius less than one. -/
+/-- For $`\|c\| \le 1`, the polynomial $`(1 + c) X + c X^2` has Gauss norm less than one on every
+closed disc of radius less than one. -/
 private theorem norm_restrict_productPoly_lt {c : E} (hc : ‖c‖ ≤ 1) (s : Set.Ioo (0 : ℝ) 1) :
     ‖OnOpenDisc.restrict s (OnOpenDisc.polynomialHom (productPoly c))‖ < 1 := by
   have hs0 : (0 : ℝ) ≤ s := s.property.1.le
@@ -99,8 +106,8 @@ variable [CompleteSpace E]
 
 namespace NormedSpace
 
-/-- The product law in the normalized form `x = 1 + z`, `y = 1 + c z` with `‖c‖ ≤ 1`: evaluate
-the analytic substitution of `(1 + c) X + c X²` into `log (1 + X)` at `z`. -/
+/-- The product law in the normalized form $`x = 1 + z`, $`y = 1 + c z` with $`\|c\| \le 1`:
+evaluate the analytic substitution of $`(1 + c) X + c X^2` into $`\log (1 + X)` at {lean}`z`. -/
 private theorem log_one_add_mul_one_add_mul [CharZero E] {z c : E} (hz : ‖z‖ < 1)
     (hc : ‖c‖ ≤ 1) : log ((1 + z) * (1 + c * z)) = log (1 + z) + log (1 + c * z) := by
   have : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
@@ -130,8 +137,8 @@ private theorem log_one_add_mul_one_add_mul [CharZero E] {z c : E} (hz : ‖z‖
     Algebra.algebraMap_self, RingHom.id_apply]
   ring
 
-/-- **The logarithm is a homomorphism on principal units.** In a complete ultrametric normed
-field, `log (x * y) = log x + log y` whenever `‖x - 1‖ < 1` and `‖y - 1‖ < 1`. -/
+/-- *The logarithm is a homomorphism on principal units.* In a complete ultrametric normed
+field, {lean}`log (x * y) = log x + log y` whenever $`\|x - 1\| < 1` and $`\|y - 1\| < 1`. -/
 theorem log_mul_of_norm_sub_one_lt_one {x y : E} (hx : ‖x - 1‖ < 1) (hy : ‖y - 1‖ < 1) :
     log (x * y) = log x + log y := by
   -- Outside characteristic zero the logarithm is the junk value `0`.
@@ -150,7 +157,8 @@ theorem log_mul_of_norm_sub_one_lt_one {x y : E} (hx : ‖x - 1‖ < 1) (hy : �
   have h := log_one_add_mul_one_add_mul hx hc
   rwa [div_mul_cancel₀ _ h0, add_sub_cancel, add_sub_cancel] at h
 
-/-- On principal units the logarithm turns powers into multiples: `log (x ^ n) = n * log x`. -/
+/-- On principal units the logarithm turns powers into multiples: {lean}`log (x ^ n) = n * log x`.
+-/
 theorem log_pow_of_norm_sub_one_lt_one {x : E} (hx : ‖x - 1‖ < 1) (n : ℕ) :
     log (x ^ n) = n * log x := by
   induction n with

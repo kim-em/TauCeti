@@ -11,21 +11,23 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Bl
 import TauCeti.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Choosing common admissible directions
 
 A countable family of countable systems of invertible blocks over an uncountable field admits a
-common direction outside any prescribed countable set of classes modulo `q^ℤ`. Each system
-excludes countably many classes by `Units.countable_forbiddenDirections`.
+common direction outside any prescribed countable set of classes modulo $`q^{\mathbb{Z}}`. Each
+system excludes countably many classes by {name}`Units.countable_forbiddenDirections`.
 
 For the diagonal blocks of a block triangular unit only the slopes in the image of the grading
-need to be checked. In particular a countable family of such units over `ℂ` admits
+need to be checked. In particular a countable family of such units over $`\mathbb{C}` admits
 a common summation direction. This selection does not require the dilation to contract.
 
 ## References
 
 * J. Sauloy, *Classification analytique locale des équations aux q-différences de pentes
-  arbitraires*, Ann. Fac. Sci. Toulouse **33** (2024), §3, https://doi.org/10.5802/afst.1784.
+  arbitraires*, Ann. Fac. Sci. Toulouse *33* (2024), §3, https://doi.org/10.5802/afst.1784.
 -/
 
 public section
@@ -38,8 +40,8 @@ namespace Units
 
 variable {K : Type*} [Field K]
 
-/-- Over an uncountable field, countably many systems of countably many invertible blocks
-admit a common direction outside any prescribed countable set of classes modulo `q^ℤ`. -/
+/-- Over an uncountable field, countably many systems of countably many invertible blocks admit a
+common direction outside any prescribed countable set of classes modulo $`q^{\mathbb{Z}}`. -/
 theorem exists_forall_isAdmissibleDirection [Uncountable K] {J : Type*} [Countable J]
     {ι : J → Type*} [∀ j, Countable (ι j)] {r : ∀ j, ι j → Type*}
     [∀ j i, Fintype (r j i)] [∀ j i, DecidableEq (r j i)]
@@ -53,8 +55,8 @@ theorem exists_forall_isAdmissibleDirection [Uncountable K] {J : Type*} [Countab
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- Admissibility for all integer-indexed diagonal blocks of `C` is equivalent to admissibility
-for the blocks whose slope lies in `Set.range μ`. -/
+/-- Admissibility for all integer-indexed diagonal blocks of {lean}`C` is equivalent to
+admissibility for the blocks whose slope lies in {lean}`Set.range μ`. -/
 theorem isAdmissibleDirection_toSquareBlock_iff_range
     (q : Kˣ) (μ : m → ℤ) (C : Matrix m m K) (c : Kˣ) :
     IsAdmissibleDirection q id (fun s : ℤ ↦ C.toSquareBlock μ s) c ↔
@@ -87,7 +89,7 @@ theorem exists_forall_isAdmissibleDirection_toSquareBlock [Uncountable K]
   exact ⟨c, hc, fun j ↦ (isAdmissibleDirection_toSquareBlock_iff_range q (μ j) _ c).mpr
     (by simpa only [coe_diagBlock] using h j)⟩
 
-/-- If the quotient by powers of `q` is infinite, the diagonal blocks of any block triangular
+/-- If the quotient by powers of {lean}`q` is infinite, the diagonal blocks of any block triangular
 unit admit an admissible direction. No contraction hypothesis is needed. -/
 theorem exists_isAdmissibleDirection_toSquareBlock (q : Kˣ)
     [Infinite (Kˣ ⧸ Subgroup.zpowers q)] (μ : m → ℤ) {C : GL m K}

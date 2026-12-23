@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.MvPolynomial.Equiv
 public import TauCeti.Analysis.Normed.Field.RootsOfUnity.PolynomialValue
 
+set_option doc.verso true
+
 /-!
 # Specializing the last variable at a primitive root of unity minus one
 
@@ -23,18 +25,22 @@ namespace TauCeti
 
 open MvPolynomial
 
-/-- **One common level for specializing the last variable of a polynomial family.**
-Let `K` be an ultrametric normed field in which the prime `p` satisfies `‖(p : K)‖ < 1`, and
-let `φ : O →+* K` map a discrete valuation ring into the closed unit ball of `K`. Fix the number
-`n` of remaining variables, a finite index type `ι`, positive real numbers `c` and `ε`, and a
-total-degree cutoff `D`. There is a bound `M` chosen before the polynomial family.
+/-- *One common level for specializing the last variable of a polynomial family.* Let {lean}`K` be
+an ultrametric normed field in which the prime {lean}`p` satisfies $`\|(p : K)\| < 1`, and let
+{lean}`φ : O →+* K` map a discrete valuation ring into the closed unit ball of {lean}`K`. Fix the
+number {lean}`n` of remaining variables, a finite index type {lean}`ι`, positive real numbers
+{lean}`c` and {lean}`ε`, and a total-degree cutoff {lean}`D`. There is a bound $`M` chosen before
+the polynomial family.
 
-Suppose each member of a family `P` of polynomials over `O` in `n + 1` variables has a
-coefficient `a` with `c ≤ ‖φ a‖` on a monomial of total degree at most `D`. There are a level
-`1 ≤ m ≤ M` with `1 / totient (p ^ m) ≤ ε` and, for each member `P j`, an exponent vector `u j`
-in the remaining variables of total degree at most `D`. For every primitive `p ^ m`-th root
-`ζ` in `K`, let `Q` be obtained from `P j` by mapping coefficients through `φ` and specializing
-the last variable at `ζ - 1`. Then `Q.coeff (u j) ≠ 0` and `c * ‖(p : K)‖ ^ ε ≤ ‖Q.coeff (u j)‖`.
+Suppose each member of a family $`P` of polynomials over {lean}`O` in $`n + 1` variables has a
+coefficient $`a` with $`c \le \|\varphi a\|` on a monomial of total degree at most {lean}`D`. There
+are a level $`1 \le m \le M` with $`1 / \operatorname{totient}(p^m) \le \varepsilon` and, for each
+member $`P(j)`, an exponent vector $`u(j)` in the remaining variables of total degree at most
+{lean}`D`. For every primitive $`p^m`-th root $`\zeta` in {lean}`K`, let $`Q` be obtained from
+$`P(j)` by mapping coefficients through {lean}`φ` and specializing the last variable at
+$`\zeta - 1`. Then $`\operatorname{coeff}(Q, u(j)) \ne 0` and
+$`c \cdot \|p\|^{\varepsilon} \le \|\operatorname{coeff}(Q, u(j))\|` (with $`p` viewed in
+{lean}`K`).
 -/
 theorem exists_level_le_norm_coeff_specialize_last_sub_one
     {K O ι : Type*} [NormedField K] [IsUltrametricDist K]

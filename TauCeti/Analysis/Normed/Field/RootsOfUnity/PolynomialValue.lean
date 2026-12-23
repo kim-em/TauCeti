@@ -10,51 +10,57 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import TauCeti.Analysis.Polynomial.DominantTerm
 public import TauCeti.RingTheory.RootsOfUnity.Ultrametric
 import TauCeti.Data.Nat.Totient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Values of polynomials at `ζ - 1` for roots of unity of a well-chosen order
+# Values of polynomials at $`\zeta - 1` for roots of unity of a well-chosen order
 
-Let `g` be a polynomial over an ultrametric normed field. At a radius `r` where one weighted
-coefficient norm `‖g_k‖ rᵏ` is strictly larger than all the others, the value at a point of norm
-`r ≤ 1` is at least `‖g_d‖ r ^ D` for `d ≤ D` (`Polynomial.norm_coeff_mul_pow_le_norm_eval`),
-and the radii in `(0, 1)` without such a dominant term are at most `d + #S` if `g_d ≠ 0` and the
-coefficient norms at least `‖g_d‖` lie in a finite set `S`
-(`Polynomial.card_le_of_forall_not_exists_norm_coeff_mul_pow_lt`); both are in
-`TauCeti.Analysis.Polynomial.DominantTerm`.
+Let $`g` be a polynomial over an ultrametric normed field. At a radius $`r` where one weighted
+coefficient norm $`\|g_k\| r^k` is strictly larger than all the others, the value at a point of norm
+$`r \le 1` is at least $`\|g_d\| r^D` for $`d \le D`
+({name}`Polynomial.norm_coeff_mul_pow_le_norm_eval`), and the radii in $`(0, 1)` without such a
+dominant term are at most $`d + \#S` if $`g_d \ne 0` and the coefficient norms at least $`\|g_d\|`
+lie in a finite set $`S` ({name}`Polynomial.card_le_of_forall_not_exists_norm_coeff_mul_pow_lt`);
+both are in {module}`TauCeti.Analysis.Polynomial.DominantTerm`.
 
-A primitive root of unity `ζ` of order `p ^ m`, `m ≥ 1`, satisfies
-`‖ζ - 1‖ = ‖p‖ ^ (1 / φ(p ^ m))` (`IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`), and
-these radii are pairwise distinct when `0 < ‖p‖ < 1`. So among `#ι (D + #S) + 1` consecutive
-levels one avoids the radii without a dominant term of each of the polynomials `f j`, `j : ι`,
-which gives `TauCeti.exists_level_le_norm_eval_sub_one`: for a fixed finite index type `ι` there
-is a bound `M₁`, depending only on `p`, `ε`, `D`, `#S` and `#ι` and not on the polynomials or
-their degrees, such that for every family `f : ι → K[X]` with a coefficient of norm at least `c`
-in degree at most `D` and with their coefficient norms at least `c` in `S`, some level
-`1 ≤ m ≤ M₁` with `1 / φ(p ^ m) ≤ ε` has `f j (ζ - 1) ≠ 0` and `c ‖p‖ ^ ε ≤ ‖f j (ζ - 1)‖` for
-every `j` and every primitive `p ^ m`-th root of unity `ζ`. With the valuation `v` normalised by
-`v(p) = 1` and `c = ‖p‖ ^ v₀`, this reads `v(f j (ζ - 1)) ≤ v₀ + ε` and `v(ζ - 1) ≤ ε`.
-`TauCeti.exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow` gives the case where the
-nonzero coefficient norms are powers of a real number `q` with `|q| ≤ 1`, and
-`TauCeti.exists_level_le_norm_eval₂_sub_one` the case of polynomials over a discrete valuation
-ring `O` mapped into the closed unit ball of `K`, such as the ring of integers of a finite
-extension of `ℚ_[p]` inside `ℂ_[p]`, or `ℤ_[p]` in a normed `ℚ_[p]`-algebra. The statements
-quantify over primitive roots `ζ` in `K` itself; they say something only when `K` contains them,
-for instance when `K` is algebraically closed.
+A primitive root of unity $`\zeta` of order $`p^m`, $`m \ge 1`, satisfies
+$`\|\zeta - 1\| = \|p\|^{1 / \varphi(p^m)}`
+({name}`IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`), and these radii are pairwise distinct
+when $`0 < \|p\| < 1`. So among $`\#\iota (D + \#S) + 1` consecutive levels one avoids the radii
+without a dominant term of each of the polynomials $`f(j)`, $`j : \iota`, which gives
+{forward}`TauCeti.exists_level_le_norm_eval_sub_one`: for a fixed finite index type $`\iota` there
+is a bound $`M_1`, depending only on $`p`, $`\varepsilon`, $`D`, $`\#S` and $`\#\iota` and not on
+the polynomials or their degrees, such that for every family $`f : \iota \to K[X]` with a
+coefficient of norm at least $`c` in degree at most $`D` and with their coefficient norms at least
+$`c` in $`S`, some level $`1 \le m \le M_1` with $`1 / \varphi(p^m) \le \varepsilon` has
+$`f j (\zeta - 1) \ne 0` and $`c \|p\|^{\varepsilon} \le \|f j (\zeta - 1)\|` for every $`j` and
+every primitive $`p^m`-th root of unity $`\zeta`. With the valuation $`v` normalised by $`v(p) = 1`
+and $`c = \|p\|^{v_0}`, this reads $`v(f j (\zeta - 1)) \le v_0 + \varepsilon` and
+$`v(\zeta - 1) \le \varepsilon`.
+{forward}`TauCeti.exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow` gives the case where the
+nonzero coefficient norms are powers of a real number $`q` with $`|q| \le 1`, and
+{forward}`TauCeti.exists_level_le_norm_eval₂_sub_one` the case of polynomials over a discrete
+valuation ring $`O` mapped into the closed unit ball of $`K`, such as the ring of integers of a
+finite extension of $`\mathbb{Q}_p` inside $`\mathbb{C}_p`, or $`\mathbb{Z}_p` in a normed
+$`\mathbb{Q}_p`-algebra. The statements quantify over primitive roots $`\zeta` in $`K` itself; they
+say something only when $`K` contains them, for instance when $`K` is algebraically closed.
 
 ## Main results
 
-* `TauCeti.exists_level_le_norm_eval_sub_one`,
-  `TauCeti.exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow` and
-  `TauCeti.exists_level_le_norm_eval₂_sub_one`: one level of roots of unity at which finitely
-  many polynomials are nonzero and not too small.
+* {forward}`TauCeti.exists_level_le_norm_eval_sub_one`,
+  {forward}`TauCeti.exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow` and
+  {forward}`TauCeti.exists_level_le_norm_eval₂_sub_one`: one level of roots of unity at which
+  finitely many polynomials are nonzero and not too small.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4 (Newton polygons).
 * The formal proof https://github.com/leanprover-community/riemann-hypothesis states a related
-  choice of levels for polynomials of a second kind,
-  `GlobalTheory.T.exists_level_order_exponents_small_valuation_determinants`.
+  choice of levels for polynomials of a second kind, the source's theorem on the existence of a
+  level with order exponents of small valuation for determinants.
 -/
 
 public section
@@ -65,7 +71,7 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {p : ℕ}
 
-/-- Beyond some level, `D + 1 ≤ ε φ(p ^ (m + 1))`. -/
+/-- Beyond some level, $`D + 1 \le \varepsilon \varphi(p^{m + 1})`. -/
 private lemma exists_add_one_le_mul_totient (hp : p.Prime) (D : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ a : ℕ, ∀ m, a ≤ m → (D : ℝ) + 1 ≤ ε * (p ^ (m + 1)).totient := by
   obtain ⟨a, ha⟩ := exists_nat_gt (((D : ℝ) + 1) / ε)
@@ -80,9 +86,9 @@ private lemma exists_add_one_le_mul_totient (hp : p.Prime) (D : ℕ) {ε : ℝ} 
   linarith
 
 omit [IsUltrametricDist K] in
-/-- **Pigeonhole over a window of levels.** If `0 < ‖p‖ < 1`, among the levels `m + 1` for `m`
-in a window of `#ι (D + #S) + 1` consecutive integers, one has, for each `f j`, a strictly
-dominant weighted coefficient norm at the radius `‖p‖ ^ (1 / φ(p ^ (m + 1)))`. -/
+/-- *Pigeonhole over a window of levels.* If $`0 < \|p\| < 1`, among the levels $`m + 1` for $`m`
+in a window of $`\#\iota (D + \#S) + 1` consecutive integers, one has, for each $`f(j)`, a strictly
+dominant weighted coefficient norm at the radius $`\|p\|^{1 / \varphi(p^{m + 1})}`. -/
 private lemma exists_mem_Ico_forall_exists_lt (hp0 : 0 < ‖(p : K)‖)
     (hp : ‖(p : K)‖ < 1) {ι : Type*} [Fintype ι] {D : ℕ} {S : Finset ℝ} {c : ℝ} (hc : 0 < c)
     (a : ℕ) (f : ι → K[X]) (hf : ∀ j, ∃ d ≤ D, c ≤ ‖(f j).coeff d‖)
@@ -126,19 +132,21 @@ private lemma exists_mem_Ico_forall_exists_lt (hp0 : 0 < ‖(p : K)‖)
   rw [Finset.sum_const, smul_eq_mul, Finset.card_univ, hW, Nat.card_Ico] at hcard
   omega
 
-/-- **One level of roots of unity for finitely many polynomials.** Let `K` be an ultrametric
-normed field, `p` a prime with `‖p‖ < 1` and `ι` a finite type. Fix `D`, a finite set `S` of
-reals, `c > 0` and `ε > 0`. There is `M₁`, depending only on `p`, `ε`, `D`, `#S` and `#ι`, such
-that for every family `f : ι → K[X]` of polynomials, each with a coefficient of norm at least `c`
-in some degree at most `D`, and all of whose coefficient norms at least `c` lie in `S`, some level
-`1 ≤ m ≤ M₁` with `1 / φ(p ^ m) ≤ ε` satisfies, for every primitive `p ^ m`-th root of unity `ζ`
-and every `j`, `f j (ζ - 1) ≠ 0` and `c ‖p‖ ^ ε ≤ ‖f j (ζ - 1)‖`. The bound `M₁` does not
-depend on the polynomials, nor on their degrees, and `m ≤ M₁` gives a level `m ≤ M` for every
-`M ≥ M₁`. For the valuation `v` with `v(p) = 1` and `c = ‖p‖ ^ v₀`, the last conclusion says
-`v(f j (ζ - 1)) ≤ v₀ + ε`; the level condition says `v(ζ - 1) ≤ ε`, as
-`v(ζ - 1) = 1 / φ(p ^ m)` by `IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`. The roots
-`ζ` range over `K`: if `K` has no primitive `p ^ m`-th root of unity, the last conclusion is
-vacuous. -/
+/-- *One level of roots of unity for finitely many polynomials.* Let {lean}`K` be an ultrametric
+normed field, {lean}`p` a prime with $`\|p\| < 1` and {lean}`ι` a finite type. Fix {lean}`D`, a
+finite set {lean}`S` of reals, $`c > 0` and $`\varepsilon > 0`. There is $`M_1`, depending only on
+{lean}`p`, {lean}`ε`, {lean}`D`, $`\#S` and $`\#\iota`, such that for every family
+$`f : \iota \to K[X]` of polynomials, each with a coefficient of norm at least {lean}`c` in some
+degree at most {lean}`D`, and all of whose coefficient norms at least {lean}`c` lie in {lean}`S`,
+some level $`1 \le m \le M_1` with $`1 / \varphi(p^m) \le \varepsilon` satisfies, for every
+primitive $`p^m`-th root of unity $`\zeta` and every $`j`, $`f j (\zeta - 1) \ne 0` and
+$`c \|p\|^{\varepsilon} \le \|f j (\zeta - 1)\|`. The bound $`M_1` does not depend on the
+polynomials, nor on their degrees, and $`m \le M_1` gives a level $`m \le M` for every $`M \ge M_1`.
+For the valuation $`v` with $`v(p) = 1` and $`c = \|p\|^{v_0}`, the last conclusion says
+$`v(f j (\zeta - 1)) \le v_0 + \varepsilon`; the level condition says
+$`v(\zeta - 1) \le \varepsilon`, as $`v(\zeta - 1) = 1 / \varphi(p^m)` by
+{name}`IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`. The roots $`\zeta` range over
+{lean}`K`: if {lean}`K` has no primitive $`p^m`-th root of unity, the last conclusion is vacuous. -/
 theorem exists_level_le_norm_eval_sub_one [Fact p.Prime] (hp : ‖(p : K)‖ < 1) {ι : Type*}
     [Finite ι] (D : ℕ) (S : Finset ℝ) {c ε : ℝ} (hc : 0 < c) (hε : 0 < ε) :
     ∃ M₁ : ℕ, ∀ f : ι → K[X], (∀ j, ∃ d ≤ D, c ≤ ‖(f j).coeff d‖) →
@@ -185,7 +193,7 @@ theorem exists_level_le_norm_eval_sub_one [Fact p.Prime] (hp : ‖(p : K)‖ < 1
       (norm_coeff_mul_pow_le_norm_eval hdD hx1 hk)
   exact ⟨norm_pos_iff.1 ((mul_pos hc (Real.rpow_pos_of_pos hp0 _)).trans_le hle), hle⟩
 
-/-- Powers `q ^ n` with `|q| ≤ 1` that are at least `c > 0` take finitely many values. -/
+/-- Powers $`q^n` with $`|q| \le 1` that are at least $`c > 0` take finitely many values. -/
 private lemma exists_forall_pow_eq {q c : ℝ} (hq : |q| ≤ 1) (hc : 0 < c) :
     ∃ N : ℕ, ∀ n : ℕ, c ≤ q ^ n → ∃ n' < N, q ^ n' = q ^ n := by
   rcases hq.lt_or_eq with hq1 | hq1
@@ -200,14 +208,16 @@ private lemma exists_forall_pow_eq {q c : ℝ} (hq : |q| ≤ 1) (hc : 0 < c) :
     conv_rhs => rw [← Nat.mod_add_div n 2]
     rw [pow_add, pow_mul, ← sq_abs, hq1, one_pow, one_pow, mul_one]
 
-/-- **One level of roots of unity, for coefficients with discrete norms.** The case of
-`TauCeti.exists_level_le_norm_eval_sub_one` in which every nonzero coefficient of every `f j`
-has norm a power of a real number `q` with `|q| ≤ 1`, as for coefficients in a discrete
-valuation ring with uniformiser of norm `q`: for a finite type `ι` there is `M₁`, depending only
-on `p`, `ε`, `D`, `c`, `q` and `#ι`, such that for every family `f : ι → K[X]` of such
-polynomials, each with a coefficient of norm at least `c > 0` in some degree at most `D`, some
-level `1 ≤ m ≤ M₁` with `1 / φ(p ^ m) ≤ ε` satisfies `f j (ζ - 1) ≠ 0` and
-`c ‖p‖ ^ ε ≤ ‖f j (ζ - 1)‖` for every primitive `p ^ m`-th root of unity `ζ` and every `j`. -/
+/-- *One level of roots of unity, for coefficients with discrete norms.* The case of
+{name}`TauCeti.exists_level_le_norm_eval_sub_one` in which every nonzero coefficient of every
+$`f(j)` has norm a power of a real number {lean}`q` with $`|q| \le 1`, as for coefficients in a
+discrete valuation ring with uniformiser of norm {lean}`q`: for a finite type {lean}`ι` there is
+$`M_1`, depending only on {lean}`p`, {lean}`ε`, {lean}`D`, {lean}`c`, {lean}`q` and $`\#\iota`, such
+that for every family $`f : \iota \to K[X]` of such polynomials, each with a coefficient of norm at
+least $`c > 0` in some degree at most {lean}`D`, some level $`1 \le m \le M_1` with
+$`1 / \varphi(p^m) \le \varepsilon` satisfies $`f j (\zeta - 1) \ne 0` and
+$`c \|p\|^{\varepsilon} \le \|f j (\zeta - 1)\|` for every primitive $`p^m`-th root of unity
+$`\zeta` and every $`j`. -/
 theorem exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow [Fact p.Prime]
     (hp : ‖(p : K)‖ < 1) {ι : Type*} [Finite ι] (D : ℕ) {q : ℝ} (hq : |q| ≤ 1) {c ε : ℝ}
     (hc : 0 < c) (hε : 0 < ε) :
@@ -227,16 +237,18 @@ theorem exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow [Fact p.Prime]
   · obtain ⟨n', hn', heq⟩ := hN n (hn ▸ hi)
     exact Finset.mem_image.2 ⟨n', Finset.mem_range.2 hn', heq.trans hn.symm⟩
 
-/-- **One level of roots of unity, for polynomials over a discrete valuation ring.** Let `O` be
-a discrete valuation ring and `φ : O →+* K` a ring map into the closed unit ball, for instance
-the inclusion of the ring of integers of a finite extension of `ℚ_[p]` into `ℂ_[p]`, and let `ι`
-be a finite type. There is `M₁`, depending only on `p`, `ε`, `D`, `c`, `φ` and `#ι`, such that
-for every family `f : ι → O[X]` of polynomials, each with a coefficient `a` with `c ≤ ‖φ a‖` in
-some degree at most `D`, some level `1 ≤ m ≤ M₁` with `1 / φ(p ^ m) ≤ ε` satisfies
-`f j (ζ - 1) ≠ 0` and `c ‖p‖ ^ ε ≤ ‖f j (ζ - 1)‖`, evaluated through `φ`, for every primitive
-`p ^ m`-th root of unity `ζ` in `K` and every `j`. The nonzero elements of `O` are units times
-powers of a uniformiser `ϖ`, so this is the case of
-`TauCeti.exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow` for `q = ‖φ ϖ‖`. -/
+/-- *One level of roots of unity, for polynomials over a discrete valuation ring.* Let {lean}`O` be
+a discrete valuation ring and {lean}`φ : O →+* K` a ring map into the closed unit ball, for instance
+the inclusion of the ring of integers of a finite extension of $`\mathbb{Q}_p` into $`\mathbb{C}_p`,
+and let {lean}`ι` be a finite type. There is $`M_1`, depending only on {lean}`p`, {lean}`ε`,
+{lean}`D`, {lean}`c`, {lean}`φ` and $`\#\iota`, such that for every family $`f : \iota \to O[X]` of
+polynomials, each with a coefficient $`a` with $`c \le \|\varphi a\|` in some degree at most
+{lean}`D`, some level $`1 \le m \le M_1` with $`1 / \varphi(p^m) \le \varepsilon` satisfies
+$`f j (\zeta - 1) \ne 0` and $`c \|p\|^{\varepsilon} \le \|f j (\zeta - 1)\|`, evaluated through
+{lean}`φ`, for every primitive $`p^m`-th root of unity $`\zeta` in {lean}`K` and every $`j`. The
+nonzero elements of {lean}`O` are units times powers of a uniformiser $`\varpi`, so this is the case
+of {name}`TauCeti.exists_level_le_norm_eval_sub_one_of_norm_coeff_eq_pow` for
+$`q = \|\varphi \varpi\|`. -/
 theorem exists_level_le_norm_eval₂_sub_one [Fact p.Prime] (hp : ‖(p : K)‖ < 1) {ι : Type*}
     [Finite ι] {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] (φ : O →+* K)
     (hφ : ∀ a, ‖φ a‖ ≤ 1) (D : ℕ) {c ε : ℝ} (hc : 0 < c) (hε : 0 < ε) :

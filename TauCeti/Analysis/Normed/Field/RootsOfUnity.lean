@@ -10,53 +10,59 @@ public import TauCeti.RingTheory.RootsOfUnity.Ultrametric
 public import Mathlib.Analysis.Normed.Ring.Finite
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
 public import Mathlib.Topology.Algebra.Valued.NormedValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances from roots of unity to one
 
-In an ultrametric normed field, primitive roots of the same order have the same distance
-from one, so factoring the cyclotomic polynomial at one computes a power of that distance
-(`IsPrimitiveRoot.norm'_sub_one_eq` and `IsPrimitiveRoot.norm'_sub_one_pow_totient`, in
-`TauCeti.RingTheory.RootsOfUnity.Ultrametric`). In prime order `p`, this gives
-`‖ζ - 1‖ ^ (p - 1) = ‖p‖`, the identity used to compute the radius of cyclotomic translations in
-p-adic analysis.
+In an ultrametric normed field, primitive roots of the same order have the same distance from one,
+so factoring the cyclotomic polynomial at one computes a power of that distance
+({name}`IsPrimitiveRoot.norm'_sub_one_eq` and {name}`IsPrimitiveRoot.norm'_sub_one_pow_totient`, in
+{module}`TauCeti.RingTheory.RootsOfUnity.Ultrametric`). In prime order $`p`, this gives
+$`\|\zeta - 1\|^{p - 1} = \|p\|`, the identity used to compute the radius of cyclotomic translations
+in p-adic analysis.
 
-More generally, the cyclotomic polynomial of order `p ^ (k + 1)` takes the value `p` at one, and
-that of an order other than one and a prime power takes the value one. So a primitive root of
-order `p ^ (k + 1)` satisfies `‖ζ - 1‖ ^ φ(p ^ (k + 1)) = ‖p‖`, and one whose order is neither
-one nor a prime power lies at distance one from one. If moreover `‖p‖ < 1`, every other prime has
-norm one, and these combine into the lower bound `‖p‖ ≤ ‖ζ - 1‖ ^ (p - 1)` for every root of unity
-`ζ ≠ 1`. Over `ℚ_[p]` and its extensions, where `‖p‖ = p⁻¹`, this is the classical bound
-`|ζ - 1| ≥ p ^ (-1 / (p - 1))`: the open ball of that radius about one contains no root of unity
-other than one. This is the cyclotomic input to the congruence argument of Borel showing that
-arithmetic groups have neat subgroups of finite index (see Milne, Proposition 3.5).
+More generally, the cyclotomic polynomial of order $`p^{k + 1}` takes the value $`p` at one, and
+that of an order other than one and a prime power takes the value one. So a primitive root of order
+$`p^{k + 1}` satisfies $`\|\zeta - 1\|^{\varphi}(p^{k + 1}) = \|p\|`, and one whose order is neither
+one nor a prime power lies at distance one from one. If moreover $`\|p\| < 1`, every other prime has
+norm one, and these combine into the lower bound $`\|p\| \le \|\zeta - 1\|^{p - 1}` for every root
+of unity $`\zeta \ne 1`. Over $`\mathbb{Q}_p` and its extensions, where $`\|p\| = p^{-1}`, this is
+the classical bound $`|\zeta - 1| \ge p^{-1 / (p - 1)}`: the open ball of that radius about one
+contains no root of unity other than one. This is the cyclotomic input to the congruence argument of
+Borel showing that arithmetic groups have neat subgroups of finite index (see Milne, Proposition
+3.5).
 
 The factorization and the enumeration of primitive roots are Mathlib's
-`Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots` and
-`IsPrimitiveRoot.card_primitiveRoots`; the values at one are Mathlib's
-`Polynomial.eval_one_cyclotomic_prime_pow` and `Polynomial.eval_one_cyclotomic_of_not_isPrimePow`.
+{name}`Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots` and
+{name}`IsPrimitiveRoot.card_primitiveRoots`; the values at one are Mathlib's
+{name}`Polynomial.eval_one_cyclotomic_prime_pow` and
+{name}`Polynomial.eval_one_cyclotomic_of_not_isPrimePow`.
 
-A square root `i` of `-1` is a fourth root of unity, so it has norm one in any normed ring whose
-norm is multiplicative (`TauCeti.norm_eq_one_of_sq_eq_neg_one`), and in a nonarchimedean normed
-field it lies in the valuation ring (`TauCeti.mem_integer_of_sq_eq_neg_one`).
+A square root $`i` of $`-1` is a fourth root of unity, so it has norm one in any normed ring whose
+norm is multiplicative ({forward}`TauCeti.norm_eq_one_of_sq_eq_neg_one`), and in a nonarchimedean
+normed field it lies in the valuation ring ({forward}`TauCeti.mem_integer_of_sq_eq_neg_one`).
 
 ## Main results
 
-* `IsPrimitiveRoot.norm'_sub_one_pow_totient` (in `TauCeti.RingTheory.RootsOfUnity.Ultrametric`):
-  `‖ζ - 1‖ ^ φ(n)` is the norm of the value of the `n`th cyclotomic polynomial at one, and
-  `IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`: in order `p ^ (k + 1)` it is `‖p‖`.
-* `IsPrimitiveRoot.norm_sub_one_eq_one_of_ne_pow`: if `‖p‖ < 1`, a primitive root whose order is
-  not a power of `p` lies at distance one from one.
-* `IsPrimitiveRoot.norm_natCast_le_norm_sub_one_pow`: if `‖p‖ < 1`, then
-  `‖p‖ ≤ ‖ζ - 1‖ ^ (p - 1)` for every primitive root of order `n ≠ 1`.
-* `IsOfFinOrder.eq_one_of_norm_sub_one_pow_lt`: a root of unity with
-  `‖ζ - 1‖ ^ (p - 1) < ‖p‖` is one.
-* `TauCeti.norm_eq_one_of_sq_eq_neg_one`, `TauCeti.mem_integer_of_sq_eq_neg_one`: a square root
-  of `-1` has norm one and lies in the valuation ring.
+* {name}`IsPrimitiveRoot.norm'_sub_one_pow_totient` (in
+  {module}`TauCeti.RingTheory.RootsOfUnity.Ultrametric`): $`\|\zeta - 1\|^{\varphi}(n)` is the norm
+  of the value of the $`n`th cyclotomic polynomial at one, and
+  {name}`IsPrimitiveRoot.norm'_sub_one_pow_totient_prime_pow`: in order $`p^{k + 1}` it is $`\|p\|`.
+* {forward}`IsPrimitiveRoot.norm_sub_one_eq_one_of_ne_pow`: if $`\|p\| < 1`, a primitive root whose
+  order is not a power of $`p` lies at distance one from one.
+* {forward}`IsPrimitiveRoot.norm_natCast_le_norm_sub_one_pow`: if $`\|p\| < 1`, then
+  $`\|p\| \le \|\zeta - 1\|^{p - 1}` for every primitive root of order $`n \ne 1`.
+* {forward}`IsOfFinOrder.eq_one_of_norm_sub_one_pow_lt`: a root of unity with
+  $`\|\zeta - 1\|^{p - 1} < \|p\|` is one.
+* {forward}`TauCeti.norm_eq_one_of_sq_eq_neg_one`, {forward}`TauCeti.mem_integer_of_sq_eq_neg_one`:
+  a square root of $`-1` has norm one and lies in the valuation ring.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §3, Proposition 3.5.
+* J. S. Milne, _Introduction to Shimura varieties_, §3, Proposition 3.5.
 -/
 
 public section
@@ -66,8 +72,8 @@ namespace IsPrimitiveRoot
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 variable {n : ℕ} [NeZero n] {ζ ξ : K}
 
-/-- In prime order, the `(p - 1)`st power of the distance from a primitive root to one
-is the norm of `p`. This includes order two and requires no completeness hypothesis. -/
+/-- In prime order, the $`(p - 1)`st power of the distance from a primitive root to one
+is the norm of {lean}`p`. This includes order two and requires no completeness hypothesis. -/
 theorem norm_sub_one_pow_prime_sub_one {p : ℕ} [Fact p.Prime]
     (hζ : IsPrimitiveRoot ζ p) : ‖ζ - 1‖ ^ (p - 1) = ‖(p : K)‖ := by
   simpa [Nat.totient_prime (Fact.out : p.Prime), Polynomial.eval_one_cyclotomic_prime]
@@ -81,9 +87,9 @@ theorem norm_sub_one_eq_one_of_not_isPrimePow (hζ : IsPrimitiveRoot ζ n) (hn1 
   rw [Polynomial.eval_one_cyclotomic_of_not_isPrimePow hn1 hn, norm_one] at h
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) (Nat.totient_pos.2 (NeZero.pos n)).ne').1 h
 
-/-- If a prime `p` has norm less than one, a primitive root whose order is not a power of `p`
-lies at distance one from one. This covers both a nontrivial order prime to `p` and an order
-with a nontrivial part prime to `p`. -/
+/-- If a prime {lean}`p` has norm less than one, a primitive root whose order is not a power of
+{lean}`p` lies at distance one from one. This covers both a nontrivial order prime to {lean}`p` and
+an order with a nontrivial part prime to {lean}`p`. -/
 theorem norm_sub_one_eq_one_of_ne_pow {p : ℕ} (hp : p.Prime) (hpK : ‖(p : K)‖ < 1)
     (hζ : IsPrimitiveRoot ζ n) (hn : ∀ k, n ≠ p ^ k) : ‖ζ - 1‖ = 1 := by
   by_cases hpow : IsPrimePow n
@@ -100,9 +106,10 @@ theorem norm_sub_one_eq_one_of_ne_pow {p : ℕ} (hp : p.Prime) (hpK : ‖(p : K)
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) (Nat.totient_pos.2 (NeZero.pos _)).ne').1 h
   · exact hζ.norm_sub_one_eq_one_of_not_isPrimePow (fun h ↦ hn 0 (by simpa using h)) hpow
 
-/-- **Distance of roots of unity from one.** If a prime `p` has norm less than one, every
-primitive root of unity `ζ` of order `n ≠ 1` satisfies `‖p‖ ≤ ‖ζ - 1‖ ^ (p - 1)`. When `‖p‖ = p⁻¹`,
-as over `ℚ_[p]` and its extensions, this says `‖ζ - 1‖ ≥ p ^ (-1 / (p - 1))`. -/
+/-- *Distance of roots of unity from one.* If a prime {lean}`p` has norm less than one, every
+primitive root of unity {lean}`ζ` of order $`n \ne 1` satisfies $`\|p\| \le \|\zeta - 1\|^{p - 1}`.
+When $`\|p\| = p^{-1}`, as over $`\mathbb{Q}_p` and its extensions, this says
+$`\|\zeta - 1\| \ge p^{-1 / (p - 1)}`. -/
 theorem norm_natCast_le_norm_sub_one_pow {p : ℕ} (hp : p.Prime) (hpK : ‖(p : K)‖ < 1)
     (hζ : IsPrimitiveRoot ζ n) (hn1 : n ≠ 1) : ‖(p : K)‖ ≤ ‖ζ - 1‖ ^ (p - 1) := by
   by_cases hpow : ∃ k, n = p ^ k
@@ -122,9 +129,9 @@ theorem norm_natCast_le_norm_sub_one_pow {p : ℕ} (hp : p.Prime) (hpK : ‖(p :
 
 end IsPrimitiveRoot
 
-/-- **Roots of unity near one are trivial.** If a prime `p` has norm less than one, the only
-root of unity `ζ` with `‖ζ - 1‖ ^ (p - 1) < ‖p‖` is `1`. When `‖p‖ = p⁻¹` the condition says
-that `ζ` lies in the open ball of radius `p ^ (-1 / (p - 1))` about one. -/
+/-- *Roots of unity near one are trivial.* If a prime {lean}`p` has norm less than one, the only
+root of unity {lean}`ζ` with $`\|\zeta - 1\|^{p - 1} < \|p\|` is $`1`. When $`\|p\| = p^{-1}` the
+condition says that {lean}`ζ` lies in the open ball of radius $`p^{-1 / (p - 1)}` about one. -/
 theorem IsOfFinOrder.eq_one_of_norm_sub_one_pow_lt {K : Type*} [NormedField K]
     [IsUltrametricDist K] {p : ℕ} (hp : p.Prime) (hpK : ‖(p : K)‖ < 1) {ζ : K}
     (hζ : IsOfFinOrder ζ) (h : ‖ζ - 1‖ ^ (p - 1) < ‖(p : K)‖) : ζ = 1 := by
@@ -135,13 +142,13 @@ theorem IsOfFinOrder.eq_one_of_norm_sub_one_pow_lt {K : Type*} [NormedField K]
 
 namespace TauCeti
 
-/-- A square root `i` of `-1` in a normed ring with multiplicative norm has norm one. -/
+/-- A square root {lean}`i` of $`-1` in a normed ring with multiplicative norm has norm one. -/
 theorem norm_eq_one_of_sq_eq_neg_one {R : Type*} [NormedRing R] [NormMulClass R] [NormOneClass R]
     {i : R} (hi : i ^ 2 = -1) : ‖i‖ = 1 :=
   (pow_eq_one_iff_of_nonneg (norm_nonneg i) two_ne_zero).mp (by rw [← norm_pow, hi, norm_neg,
     norm_one])
 
-/-- A square root `i` of `-1` in a nonarchimedean normed field lies in its valuation ring. -/
+/-- A square root {lean}`i` of $`-1` in a nonarchimedean normed field lies in its valuation ring. -/
 theorem mem_integer_of_sq_eq_neg_one {K : Type*} [NormedField K] [IsUltrametricDist K] {i : K}
     (hi : i ^ 2 = -1) : i ∈ (NormedField.valuation (K := K)).integer := by
   rw [Valuation.mem_integer_iff, NormedField.valuation_apply, ← NNReal.coe_le_one, coe_nnNorm,

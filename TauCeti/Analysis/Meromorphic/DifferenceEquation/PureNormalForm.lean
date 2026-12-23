@@ -15,22 +15,25 @@ import Mathlib.Algebra.Category.ModuleCat.Biproducts
 import Mathlib.Algebra.Order.Floor.BigOperators
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
 
+set_option doc.verso true
+
 /-!
 # Pure q-difference normal forms
 
-For a rational slope `a / r` with `r : ℕ+`, fixing a root `p^r = q` and restricting scalars
-from the ramified extension `Ramified 𝕜 r` to `meromorphicGerms 𝕜 0` on the rank-one system
-`Y(pu) = c u^(-a) Y(u)` yields the pure normal form `E(r, a, c)`. We compute its rank `r` and
-determinant order `-a`, identify its dual `E(r, -a, c⁻¹)` and twist by rank-one integral-slope
-modules, construct parameter-change isomorphisms `E(r, a, c₁) ≅ E(r, a, c₂)` when
-`c₂ = c₁ p^k η^a`, and split its ramified base change into rank-one pieces when `𝕜` is
-complete and has enough `r`-th roots of unity.
+For a rational slope $`a / r` with $`r : \mathbb{N}+`, fixing a root $`p^r = q` and restricting
+scalars from the ramified extension $`\operatorname{Ramified}(\mathbb{k}, r)` to
+$`\operatorname{meromorphicGerms}(\mathbb{k}, 0)` on the rank-one system $`Y(pu) = c u^{-a} Y(u)`
+yields the pure normal form $`E(r, a, c)`. We compute its rank $`r` and determinant order $`-a`,
+identify its dual $`E(r, -a, c^{-1})` and twist by rank-one integral-slope modules, construct
+parameter-change isomorphisms $`E(r, a, c_1) \cong E(r, a, c_2)` when $`c_2 = c_1 p^k \eta^a`, and
+split its ramified base change into rank-one pieces when $`\mathbb{k}` is complete and has enough
+$`r`-th roots of unity.
 
 ## References
 
-* J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference equations*,
+* J.-P. Ramis, J. Sauloy and C. Zhang, _Local analytic classification of q-difference equations_,
   Astérisque 355 (2013), §2.2.2.
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Ann. Fac. Sci.
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Ann. Fac. Sci.
   Toulouse Math. (6) 16 (2007), Proposition 1.3 and Corollaries 1.5–1.7.
 -/
 
@@ -49,7 +52,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 local notation "K" => meromorphicGerms 𝕜 0
 
-/-- The rank-one Frobenius module `Y(pu) = c u^(-a) Y(u)` over `Ramified 𝕜 r`. -/
+/-- The rank-one Frobenius module $`Y(pu) = c u^{-a} Y(u)` over {lean}`Ramified 𝕜 r`. -/
 @[expose]
 def ramifiedRankOne (r : ℕ+) (p : 𝕜ˣ) (a : ℤ) (c : 𝕜ˣ) :
     FrobeniusModuleCat
@@ -70,11 +73,11 @@ def ramifiedRankOne (r : ℕ+) (p : 𝕜ˣ) (a : ℤ) (c : 𝕜ˣ) :
     (Ramified.rescale 𝕜 r p) F
   ofFrobenius (ModuleCat.of (Ramified 𝕜 r) (Ramified 𝕜 r)) F.toLinearMap
 
-/-- The underlying module of `ramifiedRankOne r p a c` is `Ramified 𝕜 r`. -/
+/-- The underlying module of {lean}`ramifiedRankOne r p a c` is {lean}`Ramified 𝕜 r`. -/
 theorem ramifiedRankOne_carrier (r : ℕ+) (p : 𝕜ˣ) (a : ℤ) (c : 𝕜ˣ) :
     (ramifiedRankOne r p a c).carrier = ModuleCat.of (Ramified 𝕜 r) (Ramified 𝕜 r) := rfl
 
-/-- Action of the Frobenius operator on `ramifiedRankOne r p a c`. -/
+/-- Action of the Frobenius operator on {lean}`ramifiedRankOne r p a c`. -/
 @[simp]
 theorem ramifiedRankOne_frobenius (r : ℕ+) (p : 𝕜ˣ) (a : ℤ) (c : 𝕜ˣ) (x : Ramified 𝕜 r) :
     (ramifiedRankOne r p a c).frobenius x =
@@ -85,16 +88,16 @@ theorem ramifiedRankOne_frobenius (r : ℕ+) (p : 𝕜ˣ) (a : ℤ) (c : 𝕜ˣ)
   -- The semilinear composition first rescales `x` and then multiplies by the coefficient.
   rfl
 
-/-- The pure rational-slope normal form `E(r, a, c)` obtained by restricting scalars from
-`Ramified 𝕜 r` to `meromorphicGerms 𝕜 0` on `ramifiedRankOne r p a c`. -/
+/-- The pure rational-slope normal form $`E(r, a, c)` obtained by restricting scalars from
+{lean}`Ramified 𝕜 r` to {lean}`meromorphicGerms 𝕜 0` on {lean}`ramifiedRankOne r p a c`. -/
 @[expose]
 def pureNormalForm (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ) (c : 𝕜ˣ) :
     FrobeniusModuleCat ((rescale q).toRingEquiv : K →+* K) :=
   (restrictScalars (algebraMap K (Ramified 𝕜 r))
     (Ramified.algebraMap_comp_rescale 𝕜 r p hp)).obj (ramifiedRankOne r p a c)
 
-/-- Underlying `K`-linear identification
-`(pureNormalForm q r p hp a c).carrier ≃ₗ[K] Ramified 𝕜 r`. -/
+/-- Underlying $`K`-linear identification a $`K`-linear equivalence from the carrier of
+{lean}`pureNormalForm q r p hp a c` to {lean}`Ramified 𝕜 r`. -/
 def pureNormalFormCarrierEquiv (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ)
     (c : 𝕜ˣ) :
     (pureNormalForm q r p hp a c).carrier ≃ₗ[K] Ramified 𝕜 r :=
@@ -102,7 +105,8 @@ def pureNormalFormCarrierEquiv (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r
       (Ramified.algebraMap_comp_rescale 𝕜 r p hp)).app (ramifiedRankOne r p a c)) ≪≫
     ModuleCat.restrictScalarsAlgebraMapIso (R := K) (S := Ramified 𝕜 r) _).toLinearEquiv
 
-/-- `pureNormalFormCarrierEquiv` agrees on elements with `restrictScalarsCompForgetIso`. -/
+/-- {name}`pureNormalFormCarrierEquiv` agrees on elements with {name}`restrictScalarsCompForgetIso`.
+-/
 theorem pureNormalFormCarrierEquiv_apply_eq (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a : ℤ) (c : 𝕜ˣ) (y : (pureNormalForm q r p hp a c).carrier) :
     pureNormalFormCarrierEquiv q r p hp a c y =
@@ -110,8 +114,8 @@ theorem pureNormalFormCarrierEquiv_apply_eq (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ)
         (Ramified.algebraMap_comp_rescale 𝕜 r p hp)).hom.app (ramifiedRankOne r p a c) y :=
   ModuleCat.restrictScalarsAlgebraMapIso_hom_apply (R := K) (S := Ramified 𝕜 r) (Ramified 𝕜 r) _
 
-/-- `pureNormalFormCarrierEquiv` intertwines the Frobenius of `E(r, a, c)` and
-`ramifiedRankOne`. -/
+/-- {name}`pureNormalFormCarrierEquiv` intertwines the Frobenius of $`E(r, a, c)` and
+{name}`ramifiedRankOne`. -/
 @[simp]
 theorem pureNormalFormCarrierEquiv_frobenius (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a : ℤ) (c : 𝕜ˣ) (x : (pureNormalForm q r p hp a c).carrier) :
@@ -121,7 +125,7 @@ theorem pureNormalFormCarrierEquiv_frobenius (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ
   exact restrictScalarsCompForgetIso_hom_app_frobenius (algebraMap K (Ramified 𝕜 r))
     (Ramified.algebraMap_comp_rescale 𝕜 r p hp) (ramifiedRankOne r p a c) x
 
-/-- Inverse compatibility of `pureNormalFormCarrierEquiv` with the Frobenius operators. -/
+/-- Inverse compatibility of {name}`pureNormalFormCarrierEquiv` with the Frobenius operators. -/
 theorem pureNormalFormCarrierEquiv_symm_frobenius (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ)
     (hp : p ^ (r : ℕ) = q) (a : ℤ) (c : 𝕜ˣ) (y : Ramified 𝕜 r) :
     (pureNormalFormCarrierEquiv q r p hp a c).symm ((ramifiedRankOne r p a c).frobenius y) =
@@ -135,12 +139,12 @@ theorem pureNormalFormCarrierEquiv_symm_frobenius (q : 𝕜ˣ) (r : ℕ+) (p : �
 section CompleteBase
 variable [CompleteSpace 𝕜]
 
-/-- The standard `K`-basis `1, u, ..., u^(r-1)` of `pureNormalForm q r p hp a c`. -/
+/-- The standard $`K`-basis $`1, u, \ldots, u^{r-1}` of {lean}`pureNormalForm q r p hp a c`. -/
 def pureNormalFormBasis (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ) (c : 𝕜ˣ) :
     Module.Basis (Fin r) K (pureNormalForm q r p hp a c).carrier :=
   (Ramified.basis 𝕜 r).map (pureNormalFormCarrierEquiv q r p hp a c).symm
 
-/-- Under `pureNormalFormCarrierEquiv`, the `j`-th basis vector is `u ^ j`. -/
+/-- Under {name}`pureNormalFormCarrierEquiv`, the {lean}`j`-th basis vector is $`u^j`. -/
 @[simp]
 theorem pureNormalFormCarrierEquiv_pureNormalFormBasis (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ)
     (hp : p ^ (r : ℕ) = q) (a : ℤ) (c : 𝕜ˣ) (j : Fin r) :
@@ -153,14 +157,14 @@ instance (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ)
     Module.Finite K (pureNormalForm q r p hp a c).carrier :=
   Module.Finite.of_basis (pureNormalFormBasis q r p hp a c)
 
-/-- The pure normal form `E(r, a, c)` has rank `r` over `meromorphicGerms 𝕜 0`. -/
+/-- The pure normal form $`E(r, a, c)` has rank {lean}`r` over {lean}`meromorphicGerms 𝕜 0`. -/
 @[simp]
 theorem finrank_pureNormalForm (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ)
     (c : 𝕜ˣ) :
     Module.finrank K (pureNormalForm q r p hp a c).carrier = (r : ℕ) := by
   rw [Module.finrank_eq_card_basis (pureNormalFormBasis q r p hp a c), Fintype.card_fin]
 
-/-- Action of the Frobenius operator of `E(r, a, c)` on `pureNormalFormBasis`. -/
+/-- Action of the Frobenius operator of $`E(r, a, c)` on {name}`pureNormalFormBasis`. -/
 theorem frobenius_pureNormalFormBasis (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a : ℤ) (c : 𝕜ˣ) (j : Fin r) :
     (pureNormalForm q r p hp a c).frobenius (pureNormalFormBasis q r p hp a c j) =
@@ -231,8 +235,8 @@ private theorem det_inv_systemMatrix_pureNormalForm (q : 𝕜ˣ) (r : ℕ+) (p :
   rw [heq, Matrix.det_permute, Matrix.det_diagonal, Equiv.Perm.sign_symm]
   simp only [σ, w, Units.smul_def, zsmul_eq_mul]
 
-/-- The determinant of the system matrix (the matrix `A` of `Y(qz) = A Y(z)` in
-`pureNormalFormBasis`) of `E(r, a, c)` has meromorphic order `-a`. -/
+/-- The determinant of the system matrix (the matrix $`A` of $`Y(qz) = A Y(z)` in
+{name}`pureNormalFormBasis`) of $`E(r, a, c)` has meromorphic order $`-a`. -/
 @[simp↓]
 theorem order_det_systemMatrix_pureNormalForm (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a : ℤ) (c : 𝕜ˣ) :
@@ -328,16 +332,16 @@ private theorem pureNormalFormDualIso_frobenius (q : 𝕜ˣ) (r : ℕ+) (p : �
     Ramified.basis_coord_rescale, Fin.val_zero, pow_zero, one_smul, hp]
   simp only [c1, c2, RingHom.coe_coe, AlgEquiv.coe_toRingEquiv]
 
-/-- The dual of `E(r, a, c)` is isomorphic to `E(r, -a, c⁻¹)`. -/
+/-- The dual of $`E(r, a, c)` is isomorphic to $`E(r, -a, c^{-1})`. -/
 def pureNormalFormDualIso (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ)
     (c : 𝕜ˣ) :
     (pureNormalForm q r p hp a c).dual ≅ pureNormalForm q r p hp (-a) c⁻¹ :=
   (isoMkOfFrobenius (pureNormalFormDualCarrierIso q r p hp a c)
     (pureNormalFormDualIso_frobenius q r p hp a c)).symm
 
-/-- The isomorphism from `E(r, -a, c⁻¹)` to `E(r, a, c) dual` acts via the zeroth coordinate of
-the product in `Ramified 𝕜 r`. By `FrobeniusModuleCat.dual_carrier`, the result is evaluated
-as a linear form on the carrier of `E(r, a, c)`. -/
+/-- The isomorphism from $`E(r, -a, c^{-1})` to the dual of $`E(r, a, c)` acts via the zeroth
+coordinate of the product in {lean}`Ramified 𝕜 r`. By {name}`FrobeniusModuleCat.dual_carrier`, the
+result is evaluated as a linear form on the carrier of $`E(r, a, c)`. -/
 @[simp]
 theorem pureNormalFormDualIso_inv_apply (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a : ℤ) (c : 𝕜ˣ) (m : (pureNormalForm q r p hp (-a) c⁻¹).carrier)
@@ -350,8 +354,10 @@ theorem pureNormalFormDualIso_inv_apply (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp
   rw [pureNormalFormDualIso, Iso.symm_inv, isoMkOfFrobenius_hom_hom_f,
     pureNormalFormDualCarrierIso_hom_apply, pureNormalFormDualEquiv_apply]
 
-/-- Pairing `E(r, a, c) dual` with `E(r, a, c)` via `pureNormalFormDualIso` recovers the dual
-evaluation, using `FrobeniusModuleCat.dual_carrier` to view the dual element as a linear form. -/
+/-- Pairing the dual of $`E(r, a, c)` with $`E(r, a, c)` via {name}`pureNormalFormDualIso` recovers
+the dual evaluation, using {name}`FrobeniusModuleCat.dual_carrier` to view the dual element as a
+linear form.
+-/
 theorem basis_coord_zero_pureNormalFormDualIso_hom (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ)
     (hp : p ^ (r : ℕ) = q) (a : ℤ) (c : 𝕜ˣ)
     (φ : (pureNormalForm q r p hp a c).dual.carrier)
@@ -471,8 +477,8 @@ private theorem isIso_extendScalarsPureNormalFormOneIso (q : 𝕜ˣ) (r : ℕ+) 
     exact ModuleCat.isIso_extendRestrictScalarsAdj_homEquiv_symm_of_isBaseChange hg
   exact isIso_of_reflects_iso ψ (FrobeniusModuleCat.forget _)
 
-/-- Base change of the integral-slope normal form `E(1, b, d)` to `Ramified 𝕜 r` has
-ramified exponent `r * b` and constant `d`. -/
+/-- Base change of the integral-slope normal form $`E(1, b, d)` to {lean}`Ramified 𝕜 r` has
+ramified exponent $`r \cdot b` and constant {lean}`d`. -/
 def extendScalarsPureNormalFormOneIso (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (b : ℤ) (d : 𝕜ˣ) :
     (extendScalars (algebraMap K (Ramified 𝕜 r))
@@ -485,8 +491,8 @@ def extendScalarsPureNormalFormOneIso (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp :
   haveI : IsIso ψ := isIso_extendScalarsPureNormalFormOneIso q r p hp b d
   asIso ψ
 
-/-- The scalar-change comparison sends `1 ⊗ₜ v` to the image of the degree-one germ of `v`
-in the ramified field. -/
+/-- The scalar-change comparison sends $`1 \otimes v` to the image of the degree-one germ of
+{lean}`v` in the ramified field. -/
 @[simp↓]
 theorem extendScalarsPureNormalFormOneIso_hom_apply_one_tmul (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ)
     (hp : p ^ (r : ℕ) = q) (b : ℤ) (d : 𝕜ˣ)
@@ -537,7 +543,7 @@ def ramifiedRankOneTensorIso (r : ℕ+) (p : 𝕜ˣ) (a b : ℤ) (c d : 𝕜ˣ) 
           (ramified_leftUnitor_hom_tmul r x0 y0).symm
       exact h1.trans (h2.trans h3)
 
-/-- The ramified rank-one tensor comparison sends `x ⊗ₜ y` to `x * y`. -/
+/-- The ramified rank-one tensor comparison sends $`x \otimes y` to $`x \cdot y`. -/
 @[simp↓]
 theorem ramifiedRankOneTensorIso_hom_apply_tmul (r : ℕ+) (p : 𝕜ˣ) (a b : ℤ)
     (c d : 𝕜ˣ) (x y : Ramified 𝕜 r) :
@@ -548,8 +554,8 @@ theorem ramifiedRankOneTensorIso_hom_apply_tmul (r : ℕ+) (p : 𝕜ˣ) (a b : �
   exact (ConcreteCategory.congr_hom (isoMkOfFrobenius_hom_hom_f _ _) _).trans
     (ramified_leftUnitor_hom_tmul r x y)
 
-/-- Tensoring `E(r, a, c)` by the rank-one integer-slope module `E(1, b, d)` shifts `(a, c)` to
-`(a + r b, c d)`. -/
+/-- Tensoring $`E(r, a, c)` by the rank-one integer-slope module $`E(1, b, d)` shifts $`(a, c)` to
+$`(a + r b, c d)`. -/
 def pureNormalFormTensorRankOneIso (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a b : ℤ) (c d : 𝕜ˣ) :
     pureNormalForm q r p hp a c ⊗ pureNormalForm q 1 q (by simp) b d ≅
@@ -585,8 +591,9 @@ private theorem pureNormalFormTensorRankOneIso_eval_t (q : 𝕜ˣ) (r : ℕ+) (p
     ramifiedRankOneTensorIso_hom_apply_tmul,
     ← pureNormalFormCarrierEquiv_apply_eq q r p hp a c m]
 
-/-- Under `pureNormalFormCarrierEquiv`, `pureNormalFormTensorRankOneIso` maps a pure tensor
-`m ⊗ₜ n` to the product of `m` with the base-field embedding of `n` in `Ramified 𝕜 r`. -/
+/-- Under {name}`pureNormalFormCarrierEquiv`, {name}`pureNormalFormTensorRankOneIso` maps a pure
+tensor $`m \otimes n` to the product of {lean}`m` with the base-field embedding of {lean}`n` in
+{lean}`Ramified 𝕜 r`. -/
 @[simp]
 theorem pureNormalFormTensorRankOneIso_hom_apply_tmul (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ)
     (hp : p ^ (r : ℕ) = q) (a b : ℤ) (c d : 𝕜ˣ)
@@ -687,8 +694,8 @@ private theorem pureNormalFormIsoOfEqMul_frobenius (q : 𝕜ˣ) (r : ℕ+) (p : 
     ((map_ne_zero (algebraMap 𝕜 K)).mpr p.ne_zero)
   field_simp [hp_ne]
 
-/-- Rescaling `c` by a power `p^k` and an `r`-th root of unity `(η : 𝕜ˣ) ^ a` yields an
-isomorphism `E(r, a, c₁) ≅ E(r, a, c₂)`. -/
+/-- Rescaling $`c` by a power $`p^k` and an {lean}`r`-th root of unity $`(\eta : \mathbb{k}^x)^a`
+yields an isomorphism $`E(r, a, c_1) \cong E(r, a, c_2)`. -/
 def pureNormalFormIsoOfEqMul (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ)
     {c₁ c₂ : 𝕜ˣ} (η : rootsOfUnity (r : ℕ) 𝕜) (k : ℤ)
     (hc : c₂ = c₁ * p ^ k * (η : 𝕜ˣ) ^ a) :
@@ -696,8 +703,8 @@ def pureNormalFormIsoOfEqMul (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r :
   isoMkOfFrobenius (pureNormalFormIsoOfEqMulCarrier q r p hp a c₁ c₂ η k)
     (pureNormalFormIsoOfEqMul_frobenius q r p hp a η k hc)
 
-/-- Under `pureNormalFormCarrierEquiv`, `pureNormalFormIsoOfEqMul` multiplies by `u ^ k` and
-applies the Kummer automorphism `η⁻¹`. -/
+/-- Under {name}`pureNormalFormCarrierEquiv`, {name}`pureNormalFormIsoOfEqMul` multiplies by $`u^k`
+and applies the Kummer automorphism $`\eta^{-1}`. -/
 @[simp]
 theorem pureNormalFormIsoOfEqMul_hom_apply (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a : ℤ) {c₁ c₂ : 𝕜ˣ} (η : rootsOfUnity (r : ℕ) 𝕜) (k : ℤ)
@@ -710,9 +717,9 @@ theorem pureNormalFormIsoOfEqMul_hom_apply (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) 
     pureNormalFormIsoOfEqMulCarrier_apply, LinearEquiv.apply_symm_apply,
     pureNormalFormIsoOfEqMulEquiv_apply]
 
-/-- The map from the ramified base change of `E(r, a, c)` to the `η`-twisted rank-one module.
-It is a projection in the direct-sum splitting when `𝕜` is complete and has enough
-`r`-th roots of unity. -/
+/-- The map from the ramified base change of $`E(r, a, c)` to the {lean}`η`-twisted rank-one module.
+It is a projection in the direct-sum splitting when {lean}`𝕜` is complete and has enough
+{lean}`r`-th roots of unity. -/
 def extendScalarsPureNormalFormProj (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ)
     (c : 𝕜ˣ) (η : rootsOfUnity (r : ℕ) 𝕜) :
     (extendScalars (algebraMap K (Ramified 𝕜 r))
@@ -722,7 +729,7 @@ def extendScalarsPureNormalFormProj (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p
     (Ramified.algebraMap_comp_rescale 𝕜 r p hp)).homEquiv _ _).symm
     (pureNormalFormIsoOfEqMul q r p hp a η 0 (by simp)).hom
 
-/-- Evaluation of `extendScalarsPureNormalFormProj` on a pure tensor `1 ⊗ₜ m`. -/
+/-- Evaluation of {name}`extendScalarsPureNormalFormProj` on a pure tensor $`1 \otimes m`. -/
 @[simp↓]
 theorem extendScalarsPureNormalFormProj_apply_one_tmul (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ)
     (hp : p ^ (r : ℕ) = q) (a : ℤ) (c : 𝕜ˣ) (η : rootsOfUnity (r : ℕ) 𝕜)
@@ -851,8 +858,9 @@ private theorem isIso_extendScalarsPureNormalFormLift (q : 𝕜ˣ) (r : ℕ+) (p
     exact (eAll ≪≫ cmp.symm).isIso_hom
   exact isIso_of_reflects_iso ψ (FrobeniusModuleCat.forget _)
 
-/-- Over a field with enough `r`-th roots of unity, the ramified base change of `E(r, a, c)`
-splits into the direct sum of the rank-one modules `ramifiedRankOne r p a (c * (η : 𝕜ˣ) ^ a)`. -/
+/-- Over a field with enough {lean}`r`-th roots of unity, the ramified base change of $`E(r, a, c)`
+splits into the direct sum of the rank-one modules
+{lean}`fun η : rootsOfUnity (r : ℕ) 𝕜 ↦ ramifiedRankOne r p a (c * (η : 𝕜ˣ) ^ a)`. -/
 def extendScalarsPureNormalFormIso (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q) (a : ℤ)
     (c : 𝕜ˣ) [CompleteSpace 𝕜] [HasEnoughRootsOfUnity 𝕜 (r : ℕ)] :
     (extendScalars (algebraMap K (Ramified 𝕜 r))
@@ -861,7 +869,8 @@ def extendScalarsPureNormalFormIso (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p 
   haveI := isIso_extendScalarsPureNormalFormLift q r p hp a c
   asIso (biproduct.lift (extendScalarsPureNormalFormProj q r p hp a c))
 
-/-- Projection compatibility of `extendScalarsPureNormalFormIso` onto the `η`-th direct summand. -/
+/-- Projection compatibility of {name}`extendScalarsPureNormalFormIso` onto the {lean}`η`-th direct
+summand. -/
 @[simp]
 theorem extendScalarsPureNormalFormIso_hom_π (q : 𝕜ˣ) (r : ℕ+) (p : 𝕜ˣ) (hp : p ^ (r : ℕ) = q)
     (a : ℤ) (c : 𝕜ˣ) [CompleteSpace 𝕜] [HasEnoughRootsOfUnity 𝕜 (r : ℕ)]

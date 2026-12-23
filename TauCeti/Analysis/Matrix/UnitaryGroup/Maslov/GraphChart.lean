@@ -8,69 +8,76 @@ module
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Crossing
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Loop
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph chart of the Lagrangian Grassmannian
 
-A unitary frame `U` of the Lagrangian `Λ = U ℝⁿ ⊆ ℂⁿ` has Souriau map `W = U Uᵀ`
-(`Matrix.UnitaryGroup.souriau`), which only depends on `Λ`. The Lagrangian `Λ` is the graph
-`{x + i A x | x ∈ ℝⁿ}` of a real symmetric matrix `A` exactly when `W` does not have the eigenvalue
-`-1`, that is, when `1 + W` is invertible
-(`Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff`), and this happens exactly when `Λ` is
-transverse to `iℝⁿ`: its only vector with purely imaginary coordinates is `0`
-(`Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff_forall_re_eq_zero`). The matrix `A` is
-then unique: `Λ` is the graph of `A` exactly when `W` is the Cayley transform
-`(1 + i A) (1 - i A)⁻¹` of `A` (`Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq_cayley`),
-and the Cayley transform is inverted by the inverse Cayley transform `i (1 - W) (1 + W)⁻¹`
-(`Matrix.inverseCayley`).
+A unitary frame $`U` of the Lagrangian $`\Lambda = U \mathbb{R}^n \subseteq \mathbb{C}^n` has
+Souriau map $`W = U U^T` ({name}`Matrix.UnitaryGroup.souriau`), which only depends on $`\Lambda`.
+The Lagrangian $`\Lambda` is the graph $`\{x + i A x \mid x \in \mathbb{R}^n\}` of a real symmetric
+matrix $`A` exactly when $`W` does not have the eigenvalue $`-1`, that is, when $`1 + W` is
+invertible ({forward}`Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff`), and this happens exactly
+when $`\Lambda` is transverse to $`i\mathbb{R}^n`: its only vector with purely imaginary coordinates
+is $`0` ({forward}`Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff_forall_re_eq_zero`). The
+matrix $`A` is then unique: $`\Lambda` is the graph of $`A` exactly when $`W` is the Cayley
+transform $`(1 + i A) (1 - i A)^{-1}` of $`A`
+({forward}`Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq_cayley`), and the Cayley
+transform is inverted by the inverse Cayley transform $`i (1 - W) (1 + W)^{-1}`
+({name}`Matrix.inverseCayley`).
 
-The **graph chart** of `U` (`Matrix.UnitaryGroup.graphChart`) is the real symmetric matrix
-`i (1 - W) (1 + W)⁻¹`. It is continuous on the open set of frames with `1 + W` invertible
-(`Matrix.UnitaryGroup.continuousOn_graphChart`), and on this set `U ℝⁿ` is the graph of
-`graphChart U` (`Matrix.UnitaryGroup.realImage_eq_realImage_graphChart`). This is the chart of the
-Lagrangian Grassmannian by symmetric matrices around `ℝⁿ` in which Robbin and Salamon compute
-crossing forms: the graph of `A` meets `ℝⁿ` in the kernel of `A`.
+The *graph chart* of $`U` ({forward}`Matrix.UnitaryGroup.graphChart`) is the real symmetric matrix
+$`i (1 - W) (1 + W)^{-1}`. It is continuous on the open set of frames with $`1 + W` invertible
+({forward}`Matrix.UnitaryGroup.continuousOn_graphChart`), and on this set $`U \mathbb{R}^n` is the
+graph of $`\operatorname{graphChart}(U)`
+({forward}`Matrix.UnitaryGroup.realImage_eq_realImage_graphChart`). This is the chart of the
+Lagrangian Grassmannian by symmetric matrices around $`\mathbb{R}^n` in which Robbin and Salamon
+compute crossing forms: the graph of $`A` meets $`\mathbb{R}^n` in the kernel of $`A`.
 
 In the chart, the localization axiom and the crossing form formula, stated in
-`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Localization` and
-`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Crossing` for paths of frames given together with
-the symmetric matrices of their graphs, hold for every path of frames along which `1 + W` stays
-invertible, with the graph charts as the symmetric matrices
-(`Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_isUnit_det_one_add_souriau` and
-`Matrix.UnitaryGroup.maslovIndex_eq_crossingForm_add_finsum_of_isUnit_det_one_add_souriau`).
+{module}`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Localization` and
+{module}`TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Crossing` for paths of frames given together
+with the symmetric matrices of their graphs, hold for every path of frames along which $`1 + W`
+stays invertible, with the graph charts as the symmetric matrices
+({forward}`Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_isUnit_det_one_add_souriau` and
+{forward}`Matrix.UnitaryGroup.maslovIndex_eq_crossingForm_add_finsum_of_isUnit_det_one_add_souriau`).
 
 ## Main definitions
 
-* `Matrix.UnitaryGroup.graphChart`: the symmetric matrix whose graph is the Lagrangian framed by
-  `U`, when `1 + U Uᵀ` is invertible.
+* {forward}`Matrix.UnitaryGroup.graphChart`: the symmetric matrix whose graph is the Lagrangian
+  framed by $`U`, when $`1 + U U^T` is invertible.
 
 ## Main results
 
-* `Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq_cayley`: a unitary frame frames the
-  graph of a real symmetric matrix `A` exactly when its Souriau map is the Cayley transform of `A`.
-* `Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff`: the Lagrangian framed by `U` is the graph
-  of a real symmetric matrix exactly when `1 + U Uᵀ` is invertible.
-* `Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff_forall_re_eq_zero`: this happens exactly
-  when the Lagrangian is transverse to `iℝⁿ`.
-* `Matrix.UnitaryGroup.realImage_eq_realImage_graphChart`,
-  `Matrix.UnitaryGroup.graphChart_eq_of_realImage_eq`: it is then the graph of the graph chart,
-  and of no other symmetric matrix.
-* `Matrix.UnitaryGroup.continuousOn_graphChart`: the graph chart is continuous on the open set
-  `Matrix.UnitaryGroup.isOpen_setOf_isUnit_det_one_add_souriau` of frames where it is a chart.
-* `Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_isUnit_det_one_add_souriau`: the
+* {forward}`Matrix.UnitaryGroup.realImage_eq_realImage_iff_souriau_eq_cayley`: a unitary frame
+  frames the graph of a real symmetric matrix $`A` exactly when its Souriau map is the Cayley
+  transform of $`A`.
+* {forward}`Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff`: the Lagrangian framed by $`U` is
+  the graph of a real symmetric matrix exactly when $`1 + U U^T` is invertible.
+* {forward}`Matrix.UnitaryGroup.isUnit_det_one_add_souriau_iff_forall_re_eq_zero`: this happens
+  exactly when the Lagrangian is transverse to $`i\mathbb{R}^n`.
+* {forward}`Matrix.UnitaryGroup.realImage_eq_realImage_graphChart`,
+  {forward}`Matrix.UnitaryGroup.graphChart_eq_of_realImage_eq`: it is then the graph of the graph
+  chart, and of no other symmetric matrix.
+* {forward}`Matrix.UnitaryGroup.continuousOn_graphChart`: the graph chart is continuous on the open
+  set {forward}`Matrix.UnitaryGroup.isOpen_setOf_isUnit_det_one_add_souriau` of frames where it is a
+  chart.
+* {forward}`Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_isUnit_det_one_add_souriau`: the
   localization axiom for paths of frames in the chart.
-* `Matrix.UnitaryGroup.maslovIndex_eq_crossingForm_add_finsum_of_isUnit_det_one_add_souriau`:
+* {forward}`Matrix.UnitaryGroup.maslovIndex_eq_crossingForm_add_finsum_of_isUnit_det_one_add_souriau`:
   the crossing form formula for paths of frames in the chart with regular crossings.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Section 2 (Lagrangians transverse to a fixed Lagrangian as graphs of symmetric maps, and the
   crossing form computed in such a chart).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 2.3 (the charts of the Lagrangian Grassmannian by symmetric matrices).
-* J.-M. Souriau, *Construction explicite de l'indice de Maslov. Applications*, Group theoretical
-  methods in physics, Lecture Notes in Physics **50** (1976), 117--148.
+* J.-M. Souriau, _Construction explicite de l'indice de Maslov. Applications_, Group theoretical
+  methods in physics, Lecture Notes in Physics *50* (1976), 117--148.
 -/
 
 public section
@@ -84,9 +91,9 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### Frames of graphs -/
 
-/-- **Frames of graphs are the frames with a Cayley Souriau map.** For a real symmetric matrix `A`,
-a unitary frame `U` frames the graph `{x + i A x}` of `A` exactly when its Souriau map `U Uᵀ` is
-the Cayley transform `(1 + i A) (1 - i A)⁻¹` of `A`. -/
+/-- *Frames of graphs are the frames with a Cayley Souriau map.* For a real symmetric matrix
+{lean}`A`, a unitary frame {lean}`U` frames the graph $`\{x + i A x\}` of {lean}`A` exactly when its
+Souriau map $`U U^T` is the Cayley transform $`(1 + i A) (1 - i A)^{-1}` of {lean}`A`. -/
 theorem realImage_eq_realImage_iff_souriau_eq_cayley {U : unitaryGroup n ℂ} {A : Matrix n n ℝ}
     (hA : A.IsHermitian) :
     (U : Matrix n n ℂ).realImage = (1 + Complex.I • A.map ((↑) : ℝ → ℂ)).realImage ↔
@@ -96,12 +103,12 @@ theorem realImage_eq_realImage_iff_souriau_eq_cayley {U : unitaryGroup n ℂ} {A
 
 /-! ### The graph chart -/
 
-/-- The **graph chart** of a unitary frame `U`: the real part of the inverse Cayley transform
-`i (1 - W) (1 + W)⁻¹` of its Souriau map `W = U Uᵀ`, which is a real symmetric matrix
-(`Matrix.UnitaryGroup.map_ofReal_graphChart`). When `1 + W` is invertible, the Lagrangian `U ℝⁿ`
-is the graph `{x + i A x}` of `A = graphChart U`
-(`Matrix.UnitaryGroup.realImage_eq_realImage_graphChart`), and of no other symmetric matrix
-(`Matrix.UnitaryGroup.graphChart_eq_of_realImage_eq`). Otherwise it is `0`. -/
+/-- The *graph chart* of a unitary frame {lean}`U`: the real part of the inverse Cayley transform
+$`i (1 - W) (1 + W)^{-1}` of its Souriau map $`W = U U^T`, which is a real symmetric matrix
+({forward}`Matrix.UnitaryGroup.map_ofReal_graphChart`). When $`1 + W` is invertible, the Lagrangian
+$`U \mathbb{R}^n` is the graph $`\{x + i A x\}` of $`A = \operatorname{graphChart}(U)`
+({forward}`Matrix.UnitaryGroup.realImage_eq_realImage_graphChart`), and of no other symmetric matrix
+({forward}`Matrix.UnitaryGroup.graphChart_eq_of_realImage_eq`). Otherwise it is $`0`. -/
 noncomputable def graphChart (U : unitaryGroup n ℂ) : Matrix n n ℝ :=
   (inverseCayley (souriau U : Matrix n n ℂ)).map Complex.re
 
@@ -121,15 +128,15 @@ theorem isHermitian_graphChart (U : unitaryGroup n ℂ) : (graphChart U).IsHermi
   isHermitian_iff_isSymm.2 <|
     IsSymm.map (transpose_inverseCayley (transpose_coe_souriau U)) Complex.re
 
-/-- **The Souriau map is the Cayley transform of the graph chart** when `1 + U Uᵀ` is
+/-- *The Souriau map is the Cayley transform of the graph chart* when $`1 + U U^T` is
 invertible. -/
 theorem cayley_graphChart {U : unitaryGroup n ℂ}
     (hU : IsUnit (1 + (souriau U : Matrix n n ℂ)).det) :
     cayley ((graphChart U).map ((↑) : ℝ → ℂ)) = souriau U := by
   rw [map_ofReal_graphChart, cayley_inverseCayley hU]
 
-/-- **Uniqueness of the graph chart.** If the Souriau map of `U` is the Cayley transform of a real
-symmetric matrix `A`, then `A` is the graph chart of `U`. -/
+/-- *Uniqueness of the graph chart.* If the Souriau map of {lean}`U` is the Cayley transform of a
+real symmetric matrix {lean}`A`, then {lean}`A` is the graph chart of {lean}`U`. -/
 theorem graphChart_eq_of_souriau_eq_cayley {U : unitaryGroup n ℂ} {A : Matrix n n ℝ}
     (hA : A.IsHermitian) (h : (souriau U : Matrix n n ℂ) = cayley (A.map ((↑) : ℝ → ℂ))) :
     graphChart U = A := by
@@ -137,8 +144,8 @@ theorem graphChart_eq_of_souriau_eq_cayley {U : unitaryGroup n ℂ} {A : Matrix 
   ext i j
   simp
 
-/-- **The Lagrangian of a frame in the chart is the graph of its graph chart.** When `1 + U Uᵀ` is
-invertible, `U ℝⁿ = {x + i A x}` for `A = graphChart U`. -/
+/-- *The Lagrangian of a frame in the chart is the graph of its graph chart.* When $`1 + U U^T` is
+invertible, $`U \mathbb{R}^n = \{x + i A x\}` for $`A = \operatorname{graphChart}(U)`. -/
 theorem realImage_eq_realImage_graphChart {U : unitaryGroup n ℂ}
     (hU : IsUnit (1 + (souriau U : Matrix n n ℂ)).det) :
     (U : Matrix n n ℂ).realImage =
@@ -146,17 +153,19 @@ theorem realImage_eq_realImage_graphChart {U : unitaryGroup n ℂ}
   (realImage_eq_realImage_iff_souriau_eq_cayley (isHermitian_graphChart U)).2
     (cayley_graphChart hU).symm
 
-/-- **The graph chart is the only symmetric matrix of the graph.** If `U ℝⁿ` is the graph
-`{x + i A x}` of a real symmetric matrix `A`, then `A` is the graph chart of `U`. -/
+/-- *The graph chart is the only symmetric matrix of the graph.* If $`U \mathbb{R}^n` is the graph
+$`\{x + i A x\}` of a real symmetric matrix {lean}`A`, then {lean}`A` is the graph chart of
+{lean}`U`.
+-/
 theorem graphChart_eq_of_realImage_eq {U : unitaryGroup n ℂ} {A : Matrix n n ℝ}
     (hA : A.IsHermitian)
     (h : (U : Matrix n n ℂ).realImage = (1 + Complex.I • A.map ((↑) : ℝ → ℂ)).realImage) :
     graphChart U = A :=
   graphChart_eq_of_souriau_eq_cayley hA ((realImage_eq_realImage_iff_souriau_eq_cayley hA).1 h)
 
-/-- **The domain of the graph chart.** The Lagrangian `U ℝⁿ` framed by a unitary matrix `U` is the
-graph `{x + i A x}` of a real symmetric matrix `A` exactly when `1 + U Uᵀ` is invertible, that is,
-when `-1` is not an eigenvalue of the Souriau map. -/
+/-- *The domain of the graph chart.* The Lagrangian $`U \mathbb{R}^n` framed by a unitary matrix
+{lean}`U` is the graph $`\{x + i A x\}` of a real symmetric matrix $`A` exactly when $`1 + U U^T` is
+invertible, that is, when $`-1` is not an eigenvalue of the Souriau map. -/
 theorem isUnit_det_one_add_souriau_iff {U : unitaryGroup n ℂ} :
     IsUnit (1 + (souriau U : Matrix n n ℂ)).det ↔
       ∃ A : Matrix n n ℝ, A.IsHermitian ∧
@@ -166,7 +175,8 @@ theorem isUnit_det_one_add_souriau_iff {U : unitaryGroup n ℂ} :
   rw [(realImage_eq_realImage_iff_souriau_eq_cayley hA).1 h]
   exact isUnit_det_one_add_cayley _
 
-/-- A vector `z` with `U Uᵀ z = -z` satisfies `Uᵀ z = -Uᴴ z`, and so does its conjugate. -/
+/-- A vector {lean}`z` with $`U U^T z = -z` satisfies $`U^T z = -U^H z`, and so does its conjugate.
+-/
 private theorem transpose_mulVec_eq_neg_of_souriau_mulVec_eq_neg {U : unitaryGroup n ℂ}
     {z : n → ℂ} (hz : (souriau U : Matrix n n ℂ) *ᵥ z = -z) :
     (U : Matrix n n ℂ)ᵀ *ᵥ z = -((U : Matrix n n ℂ)ᴴ *ᵥ z) ∧
@@ -179,9 +189,9 @@ private theorem transpose_mulVec_eq_neg_of_souriau_mulVec_eq_neg {U : unitaryGro
   simpa [star_mulVec, ← mulVec_transpose, conjTranspose_transpose_eq_transpose_conjTranspose,
     eq_neg_iff_add_eq_zero, add_comm] using congrArg star h
 
-/-- If `-1` is an eigenvalue of the Souriau map `U Uᵀ`, there is a nonzero real vector `x` with
-`Uᵀ x = -Uᴴ x`: one of the real vectors `w + conj w` and `i (w - conj w)` built from an
-eigenvector `w`. -/
+/-- If $`-1` is an eigenvalue of the Souriau map $`U U^T`, there is a nonzero real vector $`x` with
+$`U^T x = -U^H x`: one of the real vectors $`w + \operatorname{conj}(w)` and
+$`i(w - \operatorname{conj}(w))` built from an eigenvector {lean}`w`. -/
 private theorem exists_star_eq_ne_zero_transpose_mulVec_eq_neg {U : unitaryGroup n ℂ}
     {w : n → ℂ} (hw0 : w ≠ 0) (hW : (souriau U : Matrix n n ℂ) *ᵥ w = -w) :
     ∃ x : n → ℂ, star x = x ∧ x ≠ 0 ∧
@@ -200,8 +210,8 @@ private theorem exists_star_eq_ne_zero_transpose_mulVec_eq_neg {U : unitaryGroup
       abel
   · exact ⟨w + star w, by simp [add_comm], hp, by rw [mulVec_add, mulVec_add, h₁, h₂, neg_add]⟩
 
-/-- A real vector `x` with `Uᵀ x = -Uᴴ x` gives the vector `i x = U (i Uᴴ x)` of `U ℝⁿ`: the
-vector `i Uᴴ x` is real. -/
+/-- A real vector {lean}`x` with $`U^T x = -U^H x` gives the vector $`i x = U (i U^H x)` of
+$`U \mathbb{R}^n`: the vector $`i U^H x` is real. -/
 private theorem toLp_I_smul_mem_realImage {U : unitaryGroup n ℂ} {x : n → ℂ} (hx : star x = x)
     (hxU : (U : Matrix n n ℂ)ᵀ *ᵥ x = -((U : Matrix n n ℂ)ᴴ *ᵥ x)) :
     WithLp.toLp 2 (Complex.I • x) ∈ (U : Matrix n n ℂ).realImage := by
@@ -214,9 +224,9 @@ private theorem toLp_I_smul_mem_realImage {U : unitaryGroup n ℂ} {x : n → �
   refine mem_realImage_iff_exists_mulVec.2 ⟨fun k ↦ (y k).re, ?_⟩
   rw [hyre, hy, mulVec_smul, mulVec_mulVec, hUU, one_mulVec]
 
-/-- **The domain of the graph chart is the set of Lagrangians transverse to `iℝⁿ`.** For a unitary
-frame `U`, the matrix `1 + U Uᵀ` is invertible exactly when the only vector of `U ℝⁿ` with purely
-imaginary coordinates is `0`. -/
+/-- *The domain of the graph chart is the set of Lagrangians transverse to $`i\mathbb{R}^n`.* For a
+unitary frame {lean}`U`, the matrix $`1 + U U^T` is invertible exactly when the only vector of
+$`U \mathbb{R}^n` with purely imaginary coordinates is $`0`. -/
 theorem isUnit_det_one_add_souriau_iff_forall_re_eq_zero {U : unitaryGroup n ℂ} :
     IsUnit (1 + (souriau U : Matrix n n ℂ)).det ↔
       ∀ v ∈ (U : Matrix n n ℂ).realImage, (∀ i, (v i).re = 0) → v = 0 := by
@@ -242,7 +252,7 @@ theorem isUnit_det_one_add_souriau_iff_forall_re_eq_zero {U : unitaryGroup n ℂ
       simp [Complex.conj_eq_iff_im.1 (congrFun hx k)])
     exact hx0 ((smul_eq_zero.1 h0).resolve_left Complex.I_ne_zero)
 
-/-- The frames on which the graph chart is a chart, those `U` with `1 + U Uᵀ` invertible, form an
+/-- The frames on which the graph chart is a chart, those $`U` with $`1 + U U^T` invertible, form an
 open set. -/
 theorem isOpen_setOf_isUnit_det_one_add_souriau :
     IsOpen {U : unitaryGroup n ℂ | IsUnit (1 + (souriau U : Matrix n n ℂ)).det} := by
@@ -251,7 +261,7 @@ theorem isOpen_setOf_isUnit_det_one_add_souriau :
     (continuous_const.add (continuous_subtypeVal.comp continuous_souriau)).matrix_det
     continuous_const
 
-/-- **The graph chart is continuous** on the frames `U` with `1 + U Uᵀ` invertible. -/
+/-- *The graph chart is continuous* on the frames {lean}`U` with $`1 + U U^T` invertible. -/
 theorem continuousOn_graphChart :
     ContinuousOn (graphChart (n := n))
       {U : unitaryGroup n ℂ | IsUnit (1 + (souriau U : Matrix n n ℂ)).det} :=
@@ -261,10 +271,11 @@ theorem continuousOn_graphChart :
 
 /-! ### The Maslov index in the graph chart -/
 
-/-- **The localization axiom in the graph chart.** Let `γ` be a path of unitary frames along which
-`1 + γ t γ tᵀ` stays invertible, so that the Lagrangians `γ t ℝⁿ` are the graphs of the symmetric
-matrices `graphChart (γ t)`. Then the Maslov index of `γ` relative to `ℝⁿ` is half the change of
-the signature of the graph chart. -/
+/-- *The localization axiom in the graph chart.* Let {lean}`γ` be a path of unitary frames along
+which $`1 + \gamma t \gamma t^T` stays invertible, so that the Lagrangians $`\gamma t \mathbb{R}^n`
+are the graphs of the symmetric matrices $`\operatorname{graphChart}(\gamma(t))`. Then the Maslov
+index of {lean}`γ` relative to $`\mathbb{R}^n` is half the change of the signature of the graph
+chart. -/
 theorem maslovIndex_eq_signature_sub_of_isUnit_det_one_add_souriau {U V : unitaryGroup n ℂ}
     (γ : Path U V) (hγ : ∀ t, IsUnit (1 + (souriau (γ t) : Matrix n n ℂ)).det) :
     maslovIndex γ = (signature (graphChart V) - signature (graphChart U) : ℝ) / 2 := by
@@ -272,13 +283,14 @@ theorem maslovIndex_eq_signature_sub_of_isUnit_det_one_add_souriau {U V : unitar
     (continuousOn_graphChart.comp_continuous γ.continuous hγ) (fun t ↦ isHermitian_graphChart _)
     fun t ↦ (cayley_graphChart (hγ t)).symm
 
-/-- **The crossing form formula in the graph chart.** Let `γ` be a path of unitary frames along
-which `1 + γ t γ tᵀ` stays invertible, and write `A t = graphChart (γ t)` for `t ∈ [0, 1]`, so
-that `γ t ℝⁿ` is the graph of `A t` and meets `ℝⁿ` in the kernel of `A t`. Suppose that at every
-crossing `t ∈ [0, 1]`, where `A t` is singular, `A` has entrywise derivative `A' t` within
-`[0, 1]` and the crossing form `Matrix.crossingForm (A t) (A' t)` is nondegenerate. Then the Maslov
-index of `γ` relative to `ℝⁿ` is the sum of the signatures of the crossing forms, the crossings at
-the endpoints counting one half. -/
+/-- *The crossing form formula in the graph chart.* Let {lean}`γ` be a path of unitary frames along
+which $`1 + \gamma t \gamma t^T` stays invertible, and write
+$`A(t) = \operatorname{graphChart}(\gamma(t))` for $`t \in [0, 1]`, so that $`\gamma t \mathbb{R}^n`
+is the graph of $`A(t)` and meets $`\mathbb{R}^n` in the kernel of $`A(t)`. Suppose that at every
+crossing $`t \in [0, 1]`, where $`A(t)` is singular, $`A` has entrywise derivative $`A'(t)` within
+$`[0, 1]` and the crossing form {name}`Matrix.crossingForm` of $`A(t)` and $`A'(t)` is
+nondegenerate. Then the Maslov index of {lean}`γ` relative to $`\mathbb{R}^n` is the sum of the
+signatures of the crossing forms, the crossings at the endpoints counting one half. -/
 theorem maslovIndex_eq_crossingForm_add_finsum_of_isUnit_det_one_add_souriau
     {U V : unitaryGroup n ℂ} (γ : Path U V)
     (hγ : ∀ t, IsUnit (1 + (souriau (γ t) : Matrix n n ℂ)).det) {A' : ℝ → Matrix n n ℝ}

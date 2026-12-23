@@ -16,40 +16,42 @@ import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Analysis.Normed.Algebra.GelfandRadius
 import TauCeti.Analysis.Normed.Algebra.Logarithm.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Banach algebra logarithm under a spectral radius condition
 
-In a real or complex Banach algebra the logarithm series `log x = ∑ (-1)^(n+1) (x - 1)ⁿ / n`
-converges, and `exp (log x) = x`, as soon as the Gelfand radius `lim ‖(x - 1)ⁿ‖^(1/n)` is less
-than one, however large the norm of `x - 1` is. In a complex Banach algebra the Gelfand radius is
-the spectral radius. This is the form in which the logarithm enters backward error analysis of
-matrix functions, where `x - 1` is a residual whose spectral radius, not its norm, is controlled.
+In a real or complex Banach algebra the logarithm series $`\log x = \sum (-1)^{n+1} (x - 1)^n / n`
+converges, and $`\exp(\log x) = x`, as soon as the Gelfand radius $`\lim \|(x - 1)^n\|^{1/n}` is
+less than one, however large the norm of $`x - 1` is. In a complex Banach algebra the Gelfand radius
+is the spectral radius. This is the form in which the logarithm enters backward error analysis of
+matrix functions, where $`x - 1` is a residual whose spectral radius, not its norm, is controlled.
 
 ## Main results
 
-* `NormedSpace.hasSum_log_of_gelfandRadius_sub_one_lt_one`: over any nontrivially normed field
-  of characteristic zero, the logarithm series converges to `log x` when the Gelfand radius
-  `lim ‖(x - 1)ⁿ‖^(1/n)` is less than one; over `ℂ` this is `ρ(x - 1) < 1`.
-* `NormedSpace.exp_log_of_gelfandRadius_sub_one_lt_one`: in a real Banach algebra,
-  `exp (log x) = x` when the Gelfand radius of `x - 1` is less than one.
-* `NormedSpace.exp_log_of_spectralRadius_sub_one_lt_one`: in a complex Banach algebra,
-  `exp (log x) = x` when `ρ(x - 1) < 1`.
-* `Commute.exp_add_log_exp_neg_mul`: if `x` and `y` commute and the Gelfand radius of
-  `e^{-x} y - 1` is less than one, then `y = exp (x + log (e^{-x} y))`.
+* {forward}`NormedSpace.hasSum_log_of_gelfandRadius_sub_one_lt_one`: over any nontrivially normed
+  field of characteristic zero, the logarithm series converges to $`\log x` when the Gelfand radius
+  $`\lim \|(x - 1)^n\|^{1/n}` is less than one; over $`\mathbb{C}` this is $`\rho(x - 1) < 1`.
+* {forward}`NormedSpace.exp_log_of_gelfandRadius_sub_one_lt_one`: in a real Banach algebra,
+  $`\exp(\log x) = x` when the Gelfand radius of $`x - 1` is less than one.
+* {forward}`NormedSpace.exp_log_of_spectralRadius_sub_one_lt_one`: in a complex Banach algebra,
+  $`\exp(\log x) = x` when $`\rho(x - 1) < 1`.
+* {forward}`Commute.exp_add_log_exp_neg_mul`: if $`x` and $`y` commute and the Gelfand radius of
+  $`e^{-x} y - 1` is less than one, then $`y = \exp (x + \log (e^{-x} y))`.
 
 ## Implementation notes
 
-Write `u = x - 1`. The series `t ↦ ∑ (-1)^(n+1) tⁿ uⁿ / n` in the real variable `t` has radius
-of convergence at least `1 / r(u) > 1`, where `r(u) = lim ‖uⁿ‖^(1/n)` is the Gelfand radius, and it
-sums to `log (1 + t u)`. So `t ↦ exp (log (1 + t u))` and `t ↦ 1 + t u` are analytic on an
-interval containing `0` and `1`.
-They agree near `0` by `NormedSpace.exp_log_of_norm_sub_one_lt_one`, hence at `t = 1` by the
-identity theorem.
+Write $`u = x - 1`. The series $`t \mapsto \sum (-1)^{n+1} t^n u^n / n` in the real variable $`t`
+has radius of convergence at least $`1 / r(u) > 1`, where $`r(u) = \lim \|u^n\|^{1/n}` is the
+Gelfand radius, and it sums to $`\log(1 + t(u))`. So $`t \mapsto \exp(\log(1 + t u))` and
+$`t \mapsto 1 + t u` are analytic on an interval containing $`0` and $`1`. They agree near $`0` by
+{name}`NormedSpace.exp_log_of_norm_sub_one_lt_one`, hence at $`t = 1` by the identity theorem.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, (1.1), p. 2.
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, (1.1), p. 2.
 -/
 
 public section
@@ -63,12 +65,13 @@ namespace NormedSpace
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸]
 
-/-- The power series `t ↦ ∑ ((-1) ^ (n + 1) / n) • tⁿ • uⁿ` of `t ↦ log (1 + t • u)`. -/
+/-- The power series $`t \mapsto \sum ((-1)^{n + 1} / n) \cdot t^n \cdot u^n` of
+$`t \mapsto \log (1 + t \cdot u)`. -/
 private def logOneAddSmulSeries (u : 𝔸) : FormalMultilinearSeries ℝ ℝ 𝔸 :=
   fun n ↦ ContinuousMultilinearMap.mkPiRing ℝ (Fin n) (((-1) ^ (n + 1) / n : ℝ) • u ^ n)
 
 omit [CompleteSpace 𝔸] in
-/-- The radius of `logOneAddSmulSeries u` is at least `1 / gelfandRadius u`. -/
+/-- The radius of {lean}`logOneAddSmulSeries u` is at least {lean}`1 / gelfandRadius u`. -/
 private theorem le_radius_logOneAddSmulSeries (u : 𝔸) {r : ℝ≥0}
     (hr : gelfandRadius u * r < 1) : (r : ℝ≥0∞) ≤ (logOneAddSmulSeries u).radius := by
   rcases eq_or_ne r 0 with rfl | hr0
@@ -89,10 +92,11 @@ private theorem le_radius_logOneAddSmulSeries (u : 𝔸) {r : ℝ≥0}
     _ ≤ C * (r : ℝ)⁻¹ ^ n * (r : ℝ) ^ n := by gcongr; exact hC n
     _ = C := by rw [mul_assoc, ← mul_pow, inv_mul_cancel₀ hr0'.ne', one_pow, mul_one]
 
-/-- **The logarithm series under a spectral radius condition.** If the Gelfand radius
-`lim ‖(x - 1)ⁿ‖^(1/n)` is less than one, then `log x = ∑ (-1) ^ (n + 1) (x - 1) ^ n / n`,
-whatever the norm of `x - 1`. Over `ℂ` the hypothesis is `ρ(x - 1) < 1`, by
-`spectrum.spectralRadius_eq_gelfandRadius`. -/
+/-- *The logarithm series under a spectral radius condition.* If the Gelfand radius
+$`\lim \|(x - 1)^n\|^{1/n}` is less than one, then
+{lean}`log x = ∑' n : ℕ, ((-1) ^ (n + 1) / n : 𝕂) • (x - 1) ^ n`, whatever the norm of $`x - 1`.
+Over $`\mathbb{C}` the hypothesis is $`\rho(x - 1) < 1`, by
+{name}`spectrum.spectralRadius_eq_gelfandRadius`. -/
 theorem hasSum_log_of_gelfandRadius_sub_one_lt_one (𝕂 : Type*) [NontriviallyNormedField 𝕂]
     [CharZero 𝕂] {A : Type*} [NormedRing A] [NormedAlgebra 𝕂 A] [CompleteSpace A] {x : A}
     (hx : gelfandRadius (x - 1) < 1) :
@@ -105,9 +109,9 @@ theorem hasSum_log_of_gelfandRadius_sub_one_lt_one (𝕂 : Type*) [NontriviallyN
     simp [logSeries_eq_ofScalars]
   · exact (ENNReal.ofReal_lt_one.2 hx).trans_le (one_le_logSeries_radius 𝕂 𝕂)
 
-/-- **`exp ∘ log` under a Gelfand radius condition.** In a real Banach algebra, if the Gelfand
-radius `lim ‖(x - 1)ⁿ‖^(1/n)` is less than one, then `exp (log x) = x`, whatever the norm of
-`x - 1`. -/
+/-- *$`\exp \circ \log` under a Gelfand radius condition.* In a real Banach algebra, if the Gelfand
+radius $`\lim \|(x - 1)^n\|^{1/n}` is less than one, then {lean}`exp (log x) = x`, whatever the norm
+of $`x - 1`. -/
 theorem exp_log_of_gelfandRadius_sub_one_lt_one {x : 𝔸}
     (hx : gelfandRadius (x - 1) < 1) : exp (log x) = x := by
   set u := x - 1 with hu
@@ -147,8 +151,8 @@ theorem exp_log_of_gelfandRadius_sub_one_lt_one {x : 𝔸}
     (Metric.mem_eball_self hR0) hev h1
   simpa [hsum 1 h1, hu] using this
 
-/-- **`exp ∘ log` under a spectral radius condition.** In a complex Banach algebra, if
-`ρ(x - 1) < 1`, then `exp (log x) = x`, whatever the norm of `x - 1`. -/
+/-- *$`\exp \circ \log` under a spectral radius condition.* In a complex Banach algebra, if
+$`\rho(x - 1) < 1`, then {lean}`exp (log x) = x`, whatever the norm of $`x - 1`. -/
 theorem exp_log_of_spectralRadius_sub_one_lt_one {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] {x : A} (hx : spectralRadius ℂ (x - 1) < 1) : exp (log x) = x :=
   exp_log_of_gelfandRadius_sub_one_lt_one <| by
@@ -162,9 +166,9 @@ variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpac
 
 -- The names `NormedSpace.exp` and `NormedSpace.log` are written in full below: in the `Commute`
 -- namespace, `exp` and `log` would resolve to `Commute.exp` and `Commute.log`.
-/-- If `x` and `y` commute and the Gelfand radius of `e^{-x} y - 1` is less than one (in a complex
-Banach algebra: `ρ(e^{-x} y - 1) < 1`), then `y = exp (x + log (e^{-x} y))`: the logarithm of
-`e^{-x} y` measures how far `y` is from `e^x`. -/
+/-- If {lean}`x` and {lean}`y` commute and the Gelfand radius of $`e^{-x} y - 1` is less than one
+(in a complex Banach algebra: $`\rho(e^{-x} y - 1) < 1`), then $`y = \exp (x + \log (e^{-x} y))`:
+the logarithm of $`e^{-x} y` measures how far {lean}`y` is from $`e^x`. -/
 theorem Commute.exp_add_log_exp_neg_mul {x y : 𝔸} (h : Commute x y)
     (hy : gelfandRadius (NormedSpace.exp (-x) * y - 1) < 1) :
     NormedSpace.exp (x + NormedSpace.log (NormedSpace.exp (-x) * y)) = y := by

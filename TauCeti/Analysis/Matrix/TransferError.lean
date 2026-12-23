@@ -9,32 +9,35 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import TauCeti.LinearAlgebra.Matrix.Control.TransferFunction
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer error in balanced truncation
 
 At imaginary frequencies where the full and reduced pencils are invertible, discarding states
-associated with a single Hankel singular value `σ` changes the transfer matrix by at most
-`2 * σ` in the Euclidean operator norm, regardless of multiplicity. For the error `L` and a
-residual pairing `U`, the two Lyapunov equations give
+associated with a single Hankel singular value $`\sigma` changes the transfer matrix by at most
+$`2 \cdot \sigma` in the Euclidean operator norm, regardless of multiplicity. For the error $`L` and
+a residual pairing $`U`, the two Lyapunov equations give
 
-* `Lᴴ * L = Uᴴ + U`,
-* `Uᴴ * U = σ ^ 2 • (Lᴴ * L)`.
+* $`L^H L = U^H + U`,
+* $`U^H U = \sigma^2 (L^H L)`.
 
-Thus `‖L‖² ≤ 2 ‖U‖ = 2 σ ‖L‖`, even for singular Gramians.
-`Matrix.norm_transferFunction_sub_reducedTransfer_le` uses the trial and test spaces of
-`Matrix.reducedTransfer`; its test map is the ordinary transpose.
+Thus $`\|L\|^2 \le 2 \|U\| = 2 \sigma \|L\|`, even for singular Gramians.
+{forward}`Matrix.norm_transferFunction_sub_reducedTransfer_le` uses the trial and test spaces of
+{name}`Matrix.reducedTransfer`; its test map is the ordinary transpose.
 
-In balanced coordinates, `Matrix.norm_transferFunction_sub_transferFunction_submatrix_castLE_le`
-adds these bounds one coordinate at a time. An intermediate pencil can be singular at the
-desired frequency. The proof works off the finite set of poles and takes a limit using only
-the two endpoint transfer functions.
+In balanced coordinates,
+{forward}`Matrix.norm_transferFunction_sub_transferFunction_submatrix_castLE_le` adds these bounds
+one coordinate at a time. An intermediate pencil can be singular at the desired frequency. The proof
+works off the finite set of poles and takes a limit using only the two endpoint transfer functions.
 
 ## References
 
 * P. Benner, S. Gugercin and K. Willcox, *A survey of projection-based model reduction
   methods for parametric dynamical systems*, SIAM Review 57 (2015), p. 501.
-* L. Grüne, *Complexity Reduction in Control*, University of Bayreuth lecture notes,
+* L. Grüne, _Complexity Reduction in Control_, University of Bayreuth lecture notes,
   summer semester 2021, Theorem 4.12, p. 30. Grüne sums over distinct discarded
   singular values at a cut between blocks. Here the residual identities give a
   pointwise estimate, and the coordinate sum allows a cut within a block.
@@ -123,9 +126,9 @@ private theorem norm_le_of_residual (hσ : 0 ≤ σ) (hP : P.IsHermitian) (hQ : 
 
 variable [Fintype r] [DecidableEq r] {V W : Matrix n r ℂ}
 
-/-- **Single-value truncation bound.** At a regular imaginary frequency the transfer
-error is at most twice the discarded value `σ`. The test kernel is a subspace on which
-`P Q` acts by `σ²`, orthogonal to the trial space for the `Q` form. -/
+/-- *Single-value truncation bound.* At a regular imaginary frequency the transfer
+error is at most twice the discarded value {lean}`σ`. The test kernel is a subspace on which
+{lean}`P * Q` acts by $`\sigma^2`, orthogonal to the trial space for the {lean}`Q` form. -/
 theorem norm_transferFunction_sub_reducedTransfer_le (hs : star s = -s) (hσ : 0 ≤ σ)
     (hP : P.IsHermitian) (hQ : Q.IsHermitian)
     (hc : A * P + P * Aᴴ + B * Bᴴ = 0) (ho : Aᴴ * Q + Q * A + Cᴴ * C = 0)
@@ -186,9 +189,9 @@ private theorem diagonal_kernel (e : r → n) {η : n → ℝ}
   · funext i
     rw [select_mulVec, mulVec_diagonal, he, mul_zero, Pi.zero_apply]
 
-/-- At an imaginary frequency `s` where the full and retained pencils are invertible,
-discarding coordinates of common diagonal value `σ` changes the transfer matrix by at
-most `2 * σ` in the Euclidean operator norm, regardless of multiplicity. -/
+/-- At an imaginary frequency {lean}`s` where the full and retained pencils are invertible,
+discarding coordinates of common diagonal value {lean}`σ` changes the transfer matrix by at
+most $`2 \cdot \sigma` in the Euclidean operator norm, regardless of multiplicity. -/
 theorem norm_transferFunction_sub_transferFunction_submatrix_le (e : r → n)
     (hinj : Function.Injective e)
     {η : n → ℝ} (hs : star s = -s) (hσ : 0 ≤ σ) (hdisc : ∀ j, j ∉ Set.range e → η j = σ)
@@ -244,7 +247,7 @@ private theorem transfer_continuous_at (B : Matrix n m ℂ) (C : Matrix p n ℂ)
   exact (continuousAt_transferFunction B C hk).comp
     (f := fun t : ℝ => (t : ℂ) * Complex.I) hi.continuousAt
 
-/-- **Balanced truncation error bound.** At any regular imaginary frequency, dropping
+/-- *Balanced truncation error bound.* At any regular imaginary frequency, dropping
 the last coordinates costs at most twice the sum of the discarded diagonal values in
 the Euclidean operator norm. Only the full and final pencils must be regular there.
 The values need not be ordered, strictly positive or distinct. -/

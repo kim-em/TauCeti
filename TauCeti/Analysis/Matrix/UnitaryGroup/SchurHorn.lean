@@ -9,76 +9,83 @@ public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import TauCeti.Analysis.InnerProductSpace.SchurHorn
 public import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonals of unitary orbits: the Schur–Horn theorem for matrices
 
-For a real tuple `w`, the unitary orbit `{U diag(w) Uᴴ | U ∈ U(n)}` consists of the Hermitian
-matrices with spectrum `w`. Under the pairing `⟨H, X⟩ = -i tr(H X)` between Hermitian matrices and
-the Lie algebra `u(n)`, a diagonal element `X = i diag(θ)` of the Lie algebra of the diagonal
-torus pairs with `H` to `∑ₖ θₖ Hₖₖ` (`Matrix.neg_I_mul_trace_mul_diagonal_I_mul`). So the moment
-map of the diagonal torus on this orbit sends a matrix to its list of diagonal entries, and the
-image of this moment map is the set of diagonals of the orbit. This file shows that it is the
-*permutohedron* of `w`, the convex hull of the rearrangements `w ∘ σ`
-(`Matrix.range_re_diag_unitary_mul_diagonal_mul_star`).
+For a real tuple $`w`, the unitary orbit $`\{U \operatorname{diag}(w) U^H \mid U \in U(n)\}`
+consists of the Hermitian matrices with spectrum $`w`. Under the pairing
+$`\langle H, X\rangle = -i tr(H X)` between Hermitian matrices and the Lie algebra $`u(n)`, a
+diagonal element $`X = i \operatorname{diag}(\theta)` of the Lie algebra of the diagonal torus pairs
+with $`H` to $`\sum_k \theta_k H_{kk}` ({forward}`Matrix.neg_I_mul_trace_mul_diagonal_I_mul`). So
+the moment map of the diagonal torus on this orbit sends a matrix to its list of diagonal entries,
+and the image of this moment map is the set of diagonals of the orbit. This file shows that it is
+the _permutohedron_ of $`w`, the convex hull of the rearrangements $`w \circ \sigma`
+({forward}`Matrix.range_re_diag_unitary_mul_diagonal_mul_star`).
 
-The entries of `U diag(w) Uᴴ` on the diagonal are `∑ᵢ |Uₖᵢ|² wᵢ`
-(`Matrix.mul_diagonal_mul_star_apply_self`), and the matrix `(|Uₖᵢ|²)` of a unitary `U` is doubly
-stochastic (`Matrix.of_norm_sq_mem_doublyStochastic`), so by Birkhoff's theorem the diagonal lies
-in the permutohedron (Schur). Conversely (Horn), every point of the permutohedron is a diagonal of
-the orbit: the rows of a unitary matrix form an orthonormal basis of `EuclideanSpace 𝕜 ι`, which
-turns the operator form of Horn's theorem,
-`LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_of_mem_convexHull`, into a
-statement about unitary matrices. For a Hermitian matrix `A`, the spectral theorem puts `A` in
-the orbit of the diagonal matrix of its eigenvalues, so the diagonals of the matrices `U A Uᴴ`
-form the permutohedron of the eigenvalues of `A`
-(`Matrix.IsHermitian.range_re_diag_unitary_mul_mul_star`). Repeated eigenvalues are allowed; they
-give smaller orbits with the same description of the diagonals.
+The entries of $`U \operatorname{diag}(w) U^H` on the diagonal are $`\sum_i |U_{ki}|^2 w_i`
+({forward}`Matrix.mul_diagonal_mul_star_apply_self`), and the matrix $`(|U_{ki}|^2)` of a unitary
+$`U` is doubly stochastic ({forward}`Matrix.of_norm_sq_mem_doublyStochastic`), so by Birkhoff's
+theorem the diagonal lies in the permutohedron (Schur). Conversely (Horn), every point of the
+permutohedron is a diagonal of the orbit: the rows of a unitary matrix form an orthonormal basis of
+{forward_lean}`EuclideanSpace 𝕜 ι`, which turns the operator form of Horn's theorem,
+{name}`LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_of_mem_convexHull`, into
+a statement about unitary matrices. For a Hermitian matrix $`A`, the spectral theorem puts $`A` in
+the orbit of the diagonal matrix of its eigenvalues, so the diagonals of the matrices $`U A U^H`
+form the permutohedron of the eigenvalues of $`A`
+({forward}`Matrix.IsHermitian.range_re_diag_unitary_mul_mul_star`). Repeated eigenvalues are
+allowed; they give smaller orbits with the same description of the diagonals.
 
 Two special cases are worked out.
 
-* The orbit of `diag(c, 0, …, 0)` consists of the matrices `c v vᴴ` of rank at most one, for unit
-  vectors `v` (`Matrix.mul_diagonal_single_mul_star`). When `c ≠ 0` it is a copy of the
-  projective space of lines in `𝕜ⁿ`: `ℂℙⁿ⁻¹` for `𝕜 = ℂ` and `ℝℙⁿ⁻¹` for `𝕜 = ℝ`.
-  Its diagonals form the simplex with vertices `c eᵢ`, the standard simplex scaled by `c`
-  (`Matrix.range_re_diag_unitary_mul_diagonal_single_mul_star`).
-* In size two, the explicit real symmetric matrix `!![d₁, b; b, d₂]` with
-  `b = √((l₁ - d₁) (d₁ - l₂))` has characteristic polynomial `(X - l₁) (X - l₂)` whenever
-  `l₂ ≤ d₁ ≤ l₁` and `d₁ + d₂ = l₁ + l₂`, so it realizes every diagonal majorized by a given pair
-  of eigenvalues; conversely, these inequalities are forced
-  (`Matrix.exists_isSymm_fin_two_charpoly_eq_iff`).
+* The orbit of $`\operatorname{diag}(c, 0, \ldots, 0)` consists of the matrices $`c v v^H` of rank
+  at most one, for unit vectors $`v` ({forward}`Matrix.mul_diagonal_single_mul_star`). When
+  $`c \ne 0` it is a copy of the projective space of lines in $`\mathbb{k}^n`: $`\mathbb{CP}^{n-1}`
+  for $`\mathbb{k} = \mathbb{C}` and $`\mathbb{RP}^{n-1}` for $`\mathbb{k} = \mathbb{R}`. Its
+  diagonals form the simplex with vertices $`c e_i`, the standard simplex scaled by $`c`
+  ({forward}`Matrix.range_re_diag_unitary_mul_diagonal_single_mul_star`).
+* In size two, the explicit real symmetric matrix {forward_lean}`!![d₁, b; b, d₂]` with
+  $`b = \sqrt{(l_1 - d_1) (d_1 - l_2)}` has characteristic polynomial $`(X - l_1) (X - l_2)`
+  whenever $`l_2 \le d_1 \le l_1` and $`d_1 + d_2 = l_1 + l_2`, so it realizes every diagonal
+  majorized by a given pair of eigenvalues; conversely, these inequalities are forced
+  ({forward}`Matrix.exists_isSymm_fin_two_charpoly_eq_iff`).
 
 ## Main results
 
-* `Matrix.neg_I_mul_trace_mul_diagonal_I_mul`: the pairing `-i tr(H · i diag(θ))` is
-  `∑ₖ θₖ Hₖₖ`, so the moment map of the diagonal torus reads off the diagonal.
-* `Matrix.of_norm_sq_mem_doublyStochastic`: the squared moduli of the entries of a unitary matrix
-  form a doubly stochastic matrix.
-* `Matrix.re_diag_mul_diagonal_mul_star_mem_convexHull`: Schur's theorem, the diagonal of
-  `U diag(w) Uᴴ` lies in the permutohedron of `w`.
-* `Matrix.exists_mem_unitaryGroup_re_diag_mul_diagonal_mul_star_eq`: Horn's theorem, every point
-  of the permutohedron of `w` is the diagonal of some `U diag(w) Uᴴ`.
-* `Matrix.range_re_diag_unitary_mul_diagonal_mul_star`: the diagonals of the unitary orbit of
-  `diag(w)` form exactly the permutohedron of `w`.
-* `Matrix.IsHermitian.range_re_diag_unitary_mul_mul_star`: the same for the unitary orbit of a
-  Hermitian matrix and the permutohedron of its eigenvalues.
-* `Matrix.IsHermitian.exists_mem_doublyStochastic_re_diag_eq_mulVec`: the diagonal of `Uᴴ A U`
-  is the image of the eigenvalues of `A` under a doubly stochastic matrix.
-* `Matrix.IsHermitian.re_diag_conjTranspose_mul_mul_mem`: the diagonal entries of `Uᴴ A U` lie
-  in every convex set containing the spectrum of `A`.
-* `Matrix.range_re_diag_unitary_mul_diagonal_single_mul_star`: the orbit of `diag(c, 0, …, 0)` has
-  the simplex with vertices `c eᵢ` as its diagonals.
-* `Matrix.exists_isSymm_fin_two_charpoly_eq_iff`: the `2 × 2` case, with an explicit matrix.
+* {forward}`Matrix.neg_I_mul_trace_mul_diagonal_I_mul`: the pairing
+  $`-i \operatorname{tr}(H \cdot i \operatorname{diag}(\theta))` is $`\sum_k \theta_k H_{kk}`, so
+  the moment map of the diagonal torus reads off the diagonal.
+* {forward}`Matrix.of_norm_sq_mem_doublyStochastic`: the squared moduli of the entries of a unitary
+  matrix form a doubly stochastic matrix.
+* {forward}`Matrix.re_diag_mul_diagonal_mul_star_mem_convexHull`: Schur's theorem, the diagonal of
+  $`U \operatorname{diag}(w) U^H` lies in the permutohedron of $`w`.
+* {forward}`Matrix.exists_mem_unitaryGroup_re_diag_mul_diagonal_mul_star_eq`: Horn's theorem, every
+  point of the permutohedron of $`w` is the diagonal of some $`U \operatorname{diag}(w) U^H`.
+* {forward}`Matrix.range_re_diag_unitary_mul_diagonal_mul_star`: the diagonals of the unitary orbit
+  of $`\operatorname{diag}(w)` form exactly the permutohedron of $`w`.
+* {forward}`Matrix.IsHermitian.range_re_diag_unitary_mul_mul_star`: the same for the unitary orbit
+  of a Hermitian matrix and the permutohedron of its eigenvalues.
+* {forward}`Matrix.IsHermitian.exists_mem_doublyStochastic_re_diag_eq_mulVec`: the diagonal of
+  $`U^H A U` is the image of the eigenvalues of $`A` under a doubly stochastic matrix.
+* {forward}`Matrix.IsHermitian.re_diag_conjTranspose_mul_mul_mem`: the diagonal entries of
+  $`U^H A U` lie in every convex set containing the spectrum of $`A`.
+* {forward}`Matrix.range_re_diag_unitary_mul_diagonal_single_mul_star`: the orbit of
+  $`\operatorname{diag}(c, 0, \ldots, 0)` has the simplex with vertices $`c e_i` as its diagonals.
+* {forward}`Matrix.exists_isSymm_fin_two_charpoly_eq_iff`: the $`2 \times 2` case, with an explicit
+  matrix.
 
 ## References
 
 * I. Schur, *Über eine Klasse von Mittelbildungen mit Anwendungen auf die
-  Determinantentheorie*, Sitzungsber. Berl. Math. Ges. **22** (1923), 9–20.
-* A. Horn, *Doubly stochastic matrices and the diagonal of a rotation matrix*, Amer. J. Math.
-  **76** (1954), 620–630.
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. **14** (1982),
+  Determinantentheorie*, Sitzungsber. Berl. Math. Ges. *22* (1923), 9–20.
+* A. Horn, _Doubly stochastic matrices and the diagonal of a rotation matrix_, Amer. J. Math.
+  *76* (1954), 620–630.
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. *14* (1982),
   1–15, §1 (the Schur–Horn theorem as a moment-map convexity statement).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer (2001), §27.
 -/
 
@@ -91,10 +98,11 @@ namespace Matrix
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
-/-- **The diagonal torus reads off the diagonal.** Under the pairing `⟨H, X⟩ = -i tr(H X)`
-between Hermitian matrices and `u(n)`, the element `X = i diag(θ)` of the Lie algebra of the
-diagonal torus pairs with `H` to `∑ₖ θₖ Hₖₖ`. Hence the moment map of the diagonal torus on a
-unitary orbit of Hermitian matrices sends a matrix to its diagonal. -/
+/-- *The diagonal torus reads off the diagonal.* Under the pairing
+$`\langle H, X\rangle = -i tr(H X)` between Hermitian matrices and $`u(n)`, the element
+$`X = i \operatorname{diag}(\theta)` of the Lie algebra of the diagonal torus pairs with {lean}`H`
+to $`\sum_k \theta_k H_{kk}`. Hence the moment map of the diagonal torus on a unitary orbit of
+Hermitian matrices sends a matrix to its diagonal. -/
 theorem neg_I_mul_trace_mul_diagonal_I_mul (H : Matrix ι ι ℂ) (θ : ι → ℝ) :
     -Complex.I * (H * diagonal fun k ↦ Complex.I * θ k).trace = ∑ k, θ k * H k k := by
   simp only [trace, diag, mul_diagonal, Finset.mul_sum]
@@ -103,8 +111,8 @@ theorem neg_I_mul_trace_mul_diagonal_I_mul (H : Matrix ι ι ℂ) (θ : ι → �
 
 /-! ### Schur's theorem: diagonals lie in the permutohedron -/
 
-/-- The diagonal entries of `U diag(w) Uᴴ` are the weighted sums `∑ᵢ |Uₖᵢ|² wᵢ` of `w`; when
-`U` is unitary these are averages of `w`. -/
+/-- The diagonal entries of $`U \operatorname{diag}(w) U^H` are the weighted sums
+$`\sum_i |U_{ki}|^2 w_i` of {lean}`w`; when {lean}`U` is unitary these are averages of {lean}`w`. -/
 theorem mul_diagonal_mul_star_apply_self (U : Matrix ι ι 𝕜) (w : ι → ℝ) (k : ι) :
     (U * diagonal (fun i ↦ (w i : 𝕜)) * star U) k k = ((∑ i, ‖U k i‖ ^ 2 * w i : ℝ) : 𝕜) := by
   rw [Matrix.mul_apply]
@@ -114,13 +122,13 @@ theorem mul_diagonal_mul_star_apply_self (U : Matrix ι ι 𝕜) (w : ι → ℝ
   rw [← RCLike.mul_conj]
   ring
 
-/-- The real parts of the diagonal entries of `U diag(w) Uᴴ` are the weighted sums
-`∑ᵢ |Uₖᵢ|² wᵢ` of `w`; when `U` is unitary these are averages of `w`. -/
+/-- The real parts of the diagonal entries of $`U \operatorname{diag}(w) U^H` are the weighted sums
+$`\sum_i |U_{ki}|^2 w_i` of {lean}`w`; when {lean}`U` is unitary these are averages of {lean}`w`. -/
 theorem re_mul_diagonal_mul_star_apply_self (U : Matrix ι ι 𝕜) (w : ι → ℝ) (k : ι) :
     RCLike.re ((U * diagonal (fun i ↦ (w i : 𝕜)) * star U) k k) = ∑ i, ‖U k i‖ ^ 2 * w i := by
   rw [mul_diagonal_mul_star_apply_self, RCLike.ofReal_re]
 
-/-- **Unitary matrices are unistochastic.** The squared moduli `|Uₖᵢ|²` of the entries of a
+/-- *Unitary matrices are unistochastic.* The squared moduli $`|U_{ki}|^2` of the entries of a
 unitary matrix form a doubly stochastic matrix. -/
 theorem of_norm_sq_mem_doublyStochastic {U : Matrix ι ι 𝕜} (hU : U ∈ unitaryGroup ι 𝕜) :
     (of fun k i ↦ ‖U k i‖ ^ 2) ∈ doublyStochastic ℝ ι := by
@@ -135,8 +143,8 @@ theorem of_norm_sq_mem_doublyStochastic {U : Matrix ι ι 𝕜} (hU : U ∈ unit
       one_apply_eq] at h
     simpa only [of_apply] using (by exact_mod_cast h : ∑ k, ‖U k i‖ ^ 2 = 1)
 
-/-- **Schur's theorem.** For a unitary `U`, the diagonal of `U diag(w) Uᴴ` lies in the convex hull
-of the rearrangements `w ∘ σ` of `w`. -/
+/-- *Schur's theorem.* For a unitary {lean}`U`, the diagonal of $`U \operatorname{diag}(w) U^H` lies
+in the convex hull of the rearrangements $`w \circ \sigma` of {lean}`w`. -/
 theorem re_diag_mul_diagonal_mul_star_mem_convexHull {U : Matrix ι ι 𝕜}
     (hU : U ∈ unitaryGroup ι 𝕜) (w : ι → ℝ) :
     (fun k ↦ RCLike.re ((U * diagonal (fun i ↦ (w i : 𝕜)) * star U) k k)) ∈
@@ -147,8 +155,8 @@ theorem re_diag_mul_diagonal_mul_star_mem_convexHull {U : Matrix ι ι 𝕜}
 
 /-! ### Horn's theorem: every point of the permutohedron is a diagonal -/
 
-/-- **Horn's theorem.** Every point `d` of the convex hull of the rearrangements of `w` is the
-diagonal of `U diag(w) Uᴴ` for some unitary `U`. -/
+/-- *Horn's theorem.* Every point {lean}`d` of the convex hull of the rearrangements of {lean}`w` is
+the diagonal of $`U \operatorname{diag}(w) U^H` for some unitary $`U`. -/
 theorem exists_mem_unitaryGroup_re_diag_mul_diagonal_mul_star_eq {w d : ι → ℝ}
     (hd : d ∈ convexHull ℝ (Set.range fun σ : Equiv.Perm ι ↦ w ∘ σ)) :
     ∃ U ∈ unitaryGroup ι 𝕜,
@@ -190,10 +198,10 @@ theorem exists_mem_unitaryGroup_re_diag_mul_diagonal_mul_star_eq {w d : ι → �
   rw [hUe k, inner_re_symm, OrthonormalBasis.reindex_apply, Equiv.symm_symm]
   simpa [T] using he (eqv k)
 
-/-- **The Schur–Horn theorem.** The diagonals of the matrices `U diag(w) Uᴴ`, for `U` unitary,
-form exactly the convex hull of the rearrangements of `w`. In the language of moment maps: the
-image of the unitary orbit of `diag(w)` under the moment map of the diagonal torus is the
-permutohedron of `w`. -/
+/-- *The Schur–Horn theorem.* The diagonals of the matrices $`U \operatorname{diag}(w) U^H`, for
+$`U` unitary, form exactly the convex hull of the rearrangements of {lean}`w`. In the language of
+moment maps: the image of the unitary orbit of $`\operatorname{diag}(w)` under the moment map of the
+diagonal torus is the permutohedron of {lean}`w`. -/
 theorem range_re_diag_unitary_mul_diagonal_mul_star (w : ι → ℝ) :
     (Set.range fun (U : unitaryGroup ι 𝕜) (k : ι) ↦
       RCLike.re ((U * diagonal (fun i ↦ (w i : 𝕜)) * star U : Matrix ι ι 𝕜) k k)) =
@@ -205,9 +213,9 @@ theorem range_re_diag_unitary_mul_diagonal_mul_star (w : ι → ℝ) :
   · obtain ⟨U, hU, hUd⟩ := exists_mem_unitaryGroup_re_diag_mul_diagonal_mul_star_eq (𝕜 := 𝕜) hd
     exact ⟨⟨U, hU⟩, funext hUd⟩
 
-/-- **The Schur–Horn theorem for a Hermitian matrix.** The diagonals of the matrices `U A Uᴴ`,
-for `U` unitary, form exactly the convex hull of the rearrangements of the eigenvalues of the
-Hermitian matrix `A`. -/
+/-- *The Schur–Horn theorem for a Hermitian matrix.* The diagonals of the matrices $`U A U^H`,
+for $`U` unitary, form exactly the convex hull of the rearrangements of the eigenvalues of the
+Hermitian matrix {lean}`A`. -/
 theorem IsHermitian.range_re_diag_unitary_mul_mul_star {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) :
     (Set.range fun (U : unitaryGroup ι 𝕜) (k : ι) ↦
       RCLike.re ((U * A * star U : Matrix ι ι 𝕜) k k)) =
@@ -228,9 +236,9 @@ theorem IsHermitian.range_re_diag_unitary_mul_mul_star {A : Matrix ι ι 𝕜} (
 
 namespace IsHermitian
 
-/-- **Schur's averaging, doubly stochastic form.** For a Hermitian matrix `A` and a unitary `U`,
-the real parts of the diagonal entries of `Uᴴ * A * U` are the image `P *ᵥ λ` of the eigenvalues
-`λ` of `A` under a doubly stochastic matrix `P`. -/
+/-- *Schur's averaging, doubly stochastic form.* For a Hermitian matrix {lean}`A` and a unitary
+{lean}`U`, the real parts of the diagonal entries of {lean}`Uᴴ * A * U` are the image $`P \lambda`
+of the eigenvalues $`\lambda` of {lean}`A` under a doubly stochastic matrix $`P`. -/
 theorem exists_mem_doublyStochastic_re_diag_eq_mulVec {A : Matrix ι ι 𝕜} (hA : A.IsHermitian)
     {U : Matrix ι ι 𝕜} (hU : U ∈ unitaryGroup ι 𝕜) :
     ∃ P ∈ doublyStochastic ℝ ι,
@@ -248,8 +256,8 @@ theorem exists_mem_doublyStochastic_re_diag_eq_mulVec {A : Matrix ι ι 𝕜} (h
   rw [hconj, re_mul_diagonal_mul_star_apply_self]
   simp [mulVec, dotProduct]
 
-/-- For a Hermitian matrix `A` with spectrum in a convex set `I` and a unitary `U`, the real parts
-of the diagonal entries of `Uᴴ * A * U` lie in `I`. -/
+/-- For a Hermitian matrix {lean}`A` with spectrum in a convex set {lean}`I` and a unitary
+{lean}`U`, the real parts of the diagonal entries of {lean}`Uᴴ * A * U` lie in {lean}`I`. -/
 theorem re_diag_conjTranspose_mul_mul_mem {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) {I : Set ℝ}
     (hI : Convex ℝ I) (hAI : spectrum ℝ A ⊆ I) {U : Matrix ι ι 𝕜} (hU : U ∈ unitaryGroup ι 𝕜)
     (i : ι) : RCLike.re ((Uᴴ * A * U) i i) ∈ I := by
@@ -263,8 +271,9 @@ end IsHermitian
 
 /-! ### Orbits of rank at most one and the standard simplex -/
 
-/-- The unitary orbit of `diag(0, …, c, …, 0)` consists of matrices of rank at most one: `U`
-conjugates it to `c v vᴴ`, where `v` is the column of `U` at the position of `c`. -/
+/-- The unitary orbit of $`\operatorname{diag}(0, \ldots, c, \ldots, 0)` consists of matrices of
+rank at most one: {lean}`U` conjugates it to $`c v v^H`, where $`v` is the column of {lean}`U` at
+the position of {lean}`c`. -/
 theorem mul_diagonal_single_mul_star (U : Matrix ι ι 𝕜) (i₀ : ι) (c : ℝ) :
     U * diagonal (fun i ↦ ((Pi.single i₀ c : ι → ℝ) i : 𝕜)) * star U =
       (c : 𝕜) • vecMulVec (fun k ↦ U k i₀) (star fun k ↦ U k i₀) := by
@@ -274,10 +283,11 @@ theorem mul_diagonal_single_mul_star (U : Matrix ι ι 𝕜) (i₀ : ι) (c : �
     vecMulVec_apply, Pi.star_apply, smul_eq_mul]
   ring
 
-/-- **The Schur–Horn theorem in rank at most one.** The diagonals of the unitary orbit of
-`diag(0, …, c, …, 0)`, the matrices `c v vᴴ` for unit vectors `v`, form the simplex with vertices
-`c eᵢ`, the standard simplex scaled by `c`. For `c ≠ 0` this orbit is the projective space of
-lines in `𝕜ⁿ` (`ℂℙⁿ⁻¹` when `𝕜 = ℂ`), and the simplex is its moment image. -/
+/-- *The Schur–Horn theorem in rank at most one.* The diagonals of the unitary orbit of
+$`\operatorname{diag}(0, \ldots, c, \ldots, 0)`, the matrices $`c v v^H` for unit vectors $`v`, form
+the simplex with vertices $`c e_i`, the standard simplex scaled by {lean}`c`. For $`c \ne 0` this
+orbit is the projective space of lines in $`\mathbb{k}^n` ($`\mathbb{CP}^{n-1}` when
+$`\mathbb{k} = \mathbb{C}`), and the simplex is its moment image. -/
 theorem range_re_diag_unitary_mul_diagonal_single_mul_star (i₀ : ι) (c : ℝ) :
     (Set.range fun (U : unitaryGroup ι 𝕜) (k : ι) ↦
       RCLike.re ((U * diagonal (fun i ↦ ((Pi.single i₀ c : ι → ℝ) i : 𝕜)) * star U :
@@ -294,12 +304,13 @@ theorem range_re_diag_unitary_mul_diagonal_single_mul_star (i₀ : ι) (c : ℝ)
     ext k
     simp [Pi.single_apply, Equiv.swap_apply_eq_iff]
 
-/-! ### The `2 × 2` case -/
+/-! ### The $`2 \times 2` case -/
 
-/-- **The `2 × 2` Schur–Horn theorem.** For `l₂ ≤ l₁`, a real symmetric `2 × 2` matrix with
-diagonal `(d₁, d₂)` and characteristic polynomial `(X - l₁) (X - l₂)` exists exactly when
-`(d₁, d₂)` is majorized by `(l₁, l₂)`, that is, when `l₂ ≤ d₁ ≤ l₁` and `d₁ + d₂ = l₁ + l₂`. In
-that case `!![d₁, b; b, d₂]` with `b = √((l₁ - d₁) (d₁ - l₂))` is such a matrix. -/
+/-- *The $`2 \times 2` Schur–Horn theorem.* For $`l_2 \le l_1`, a real symmetric $`2 \times 2`
+matrix with diagonal $`(d_1, d_2)` and characteristic polynomial $`(X - l_1) (X - l_2)` exists
+exactly when $`(d_1, d_2)` is majorized by $`(l_1, l_2)`, that is, when $`l_2 \le d_1 \le l_1` and
+$`d_1 + d_2 = l_1 + l_2`. In that case {forward_lean}`!![d₁, b; b, d₂]` with
+$`b = \sqrt{(l_1 - d_1) (d_1 - l_2)}` is such a matrix. -/
 theorem exists_isSymm_fin_two_charpoly_eq_iff {l₁ l₂ d₁ d₂ : ℝ} (hl : l₂ ≤ l₁) :
     (∃ A : Matrix (Fin 2) (Fin 2) ℝ, A.IsSymm ∧ A 0 0 = d₁ ∧ A 1 1 = d₂ ∧
       A.charpoly = (X - C l₁) * (X - C l₂)) ↔ l₂ ≤ d₁ ∧ d₁ ≤ l₁ ∧ d₁ + d₂ = l₁ + l₂ := by

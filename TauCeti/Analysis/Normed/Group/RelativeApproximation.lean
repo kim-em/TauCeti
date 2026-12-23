@@ -9,21 +9,26 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 public import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps within relative error of an additive map
 
-A map `f : U → V` from an additive group to a seminormed additive group is within relative error
-`δ` of an additive map `A` on a set `p` when `‖f x - f y - A (x - y)‖ ≤ δ * ‖A (x - y)‖` for all
-`x y ∈ p`. Such a map satisfies `(1 - δ) ‖A x - A y‖ ≤ ‖f x - f y‖ ≤ (1 + δ) ‖A x - A y‖` on `p`.
-If `A` is injective and the relative error is some `ε < 1`, then `f ∘ invFun A` is therefore
-`(1 + ε)`-Lipschitz and `(1 - ε)⁻¹`-antilipschitz on `A '' p`. If `U` also carries a
-pseudo-emetric for which `A` is `c`-antilipschitz and `δ < 1`, then `f` is
-`c (1 - δ)⁻¹`-antilipschitz on `p` (`AntilipschitzWith.domRestrict_of_approx`).
+A map $`f : U \to V` from an additive group to a seminormed additive group is within relative error
+$`\delta` of an additive map $`A` on a set $`p` when
+$`\|f(x) - f(y) - A(x - y)\| \le \delta \|A(x - y)\|` for all $`x y \in p`. Such a map satisfies
+$`(1 - \delta) \|A x - A y\| \le \|f x - f y\| \le (1 + \delta) \|A x - A y\|` on $`p`. If $`A` is
+injective and the relative error is some $`\varepsilon < 1`, then
+$`f \circ \operatorname{invFun}(A)` is therefore $`(1 + \varepsilon)`-Lipschitz and
+$`(1 - \varepsilon)^{-1}`-antilipschitz on $`A '' p`. If $`U` also carries a pseudo-emetric for
+which $`A` is $`c`-antilipschitz and $`\delta < 1`, then $`f` is
+$`c (1 - \delta)^{-1}`-antilipschitz on $`p` ({forward}`AntilipschitzWith.domRestrict_of_approx`).
 
-The pointwise estimate `TauCeti.one_sub_mul_norm_le_and_norm_le_one_add_mul_norm`
-bounds `‖x‖` above and below
-when `x` is within a relative error of `y`.
+The pointwise estimate {forward}`TauCeti.one_sub_mul_norm_le_and_norm_le_one_add_mul_norm`
+bounds $`\|x\|` above and below
+when $`x` is within a relative error of $`y`.
 
 These estimates turn a piecewise approximation of a differentiable map by linear maps, with
 small relative error, into bi-Lipschitz bounds on each piece; the decomposition into injective
@@ -37,7 +42,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- A vector `x` within `c ‖y‖` of `y` has norm between `(1 - c) ‖y‖` and `(1 + c) ‖y‖`. -/
+/-- A vector {lean}`x` within $`c \|y\|` of {lean}`y` has norm between $`(1 - c) \|y\|` and
+$`(1 + c) \|y\|`. -/
 theorem one_sub_mul_norm_le_and_norm_le_one_add_mul_norm {G : Type*} [SeminormedAddGroup G]
     {x y : G} {c : ℝ}
     (h : ‖x - y‖ ≤ c * ‖y‖) :
@@ -51,24 +57,25 @@ section AddGroup
 variable {U V 𝓕 : Type*} [AddGroup U] [SeminormedAddCommGroup V] [FunLike 𝓕 U V]
   [AddMonoidHomClass 𝓕 U V] {f : U → V} {p : Set U} {A : 𝓕} {δ : ℝ}
 
-/-- A map within relative error `δ` of an additive map `A` on `p` satisfies
-`(1 - δ) ‖A x - A y‖ ≤ ‖f x - f y‖` there. -/
+/-- A map within relative error {lean}`δ` of an additive map {lean}`A` on {lean}`p` satisfies
+$`(1 - \delta) \|A x - A y\| \le \|f x - f y\|` there. -/
 theorem one_sub_mul_norm_sub_le_norm_sub
     (happ : ∀ x ∈ p, ∀ y ∈ p, ‖f x - f y - A (x - y)‖ ≤ δ * ‖A (x - y)‖) {x y : U} (hx : x ∈ p)
     (hy : y ∈ p) : (1 - δ) * ‖A x - A y‖ ≤ ‖f x - f y‖ :=
   (one_sub_mul_norm_le_and_norm_le_one_add_mul_norm
     (by simpa only [map_sub] using happ x hx y hy)).1
 
-/-- A map within relative error `δ` of an additive map `A` on `p` satisfies
-`‖f x - f y‖ ≤ (1 + δ) ‖A x - A y‖` there. -/
+/-- A map within relative error {lean}`δ` of an additive map {lean}`A` on {lean}`p` satisfies
+$`\|f x - f y\| \le (1 + \delta) \|A x - A y\|` there. -/
 theorem norm_sub_le_one_add_mul_norm_sub
     (happ : ∀ x ∈ p, ∀ y ∈ p, ‖f x - f y - A (x - y)‖ ≤ δ * ‖A (x - y)‖) {x y : U} (hx : x ∈ p)
     (hy : y ∈ p) : ‖f x - f y‖ ≤ (1 + δ) * ‖A x - A y‖ :=
   (one_sub_mul_norm_le_and_norm_le_one_add_mul_norm
     (by simpa only [map_sub] using happ x hx y hy)).2
 
-/-- A map `f` within relative error `ε < 1` of an injective additive map `A` on `p`, read through
-`A`, is `(1 + ε)`-Lipschitz and `(1 - ε)⁻¹`-antilipschitz on `A '' p`. -/
+/-- A map {lean}`f` within relative error $`\varepsilon < 1` of an injective additive map {lean}`A`
+on {lean}`p`, read through {lean}`A`, is $`(1 + \varepsilon)`-Lipschitz and
+$`(1 - \varepsilon)^{-1}`-antilipschitz on $`A '' p`. -/
 theorem _root_.Function.Injective.lipschitzOnWith_and_antilipschitzWith_of_approx {ε : ℝ≥0}
     (hA : Injective A) (hε : ε < 1)
     (happ : ∀ x ∈ p, ∀ y ∈ p, ‖f x - f y - A (x - y)‖ ≤ ε * ‖A (x - y)‖) :
@@ -85,8 +92,8 @@ theorem _root_.Function.Injective.lipschitzOnWith_and_antilipschitzWith_of_appro
     rw [le_inv_mul_iff₀ hε', NNReal.coe_sub hε.le, NNReal.coe_one]
     exact one_sub_mul_norm_sub_le_norm_sub happ hx hy
 
-/-- A map within relative error `δ < 1` of a `c`-antilipschitz additive map `A` on `p` is
-`c (1 - δ)⁻¹`-antilipschitz on `p`. -/
+/-- A map within relative error $`\delta < 1` of a {lean}`c`-antilipschitz additive map {lean}`A` on
+{lean}`p` is $`c (1 - \delta)^{-1}`-antilipschitz on {lean}`p`. -/
 theorem _root_.AntilipschitzWith.domRestrict_of_approx [PseudoEMetricSpace U] {c : ℝ≥0}
     (hA : AntilipschitzWith c A) (hδ : δ < 1)
     (happ : ∀ x ∈ p, ∀ y ∈ p, ‖f x - f y - A (x - y)‖ ≤ δ * ‖A (x - y)‖) :

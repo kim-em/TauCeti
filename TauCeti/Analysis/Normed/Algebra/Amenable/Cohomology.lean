@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Analysis.Normed.Algebra.Amenable.Diagonal
 public import TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomological characterizations of amenable normed algebras
 
-This file connects `TauCeti.IsAmenable` to bounded Hochschild cohomology
-`ContinuousLinearMap.hochschildBimoduleCohomology`:
+This file connects {name}`TauCeti.IsAmenable` to bounded Hochschild cohomology
+{name}`ContinuousLinearMap.hochschildBimoduleCohomology`:
 
-* `TauCeti.isAmenable_iff_forall_subsingleton_hochschildBimoduleCohomology_one`: by definition, a
-  normed algebra `A` is amenable if and only if `H¹(A, E*)` vanishes for every Banach `A`-bimodule
-  `E` in the universe of `A`.
-* `TauCeti.IsAmenable.subsingleton_hochschildBimoduleCohomology_one`: for an amenable Banach
-  algebra over `ℝ` or `ℂ`, `H¹(A, E*)` vanishes for every normed `A`-bimodule `E` in any universe.
+* {forward}`TauCeti.isAmenable_iff_forall_subsingleton_hochschildBimoduleCohomology_one`: by
+  definition, a normed algebra $`A` is amenable if and only if $`H^1(A, E^*)` vanishes for every
+  Banach $`A`-bimodule $`E` in the universe of $`A`.
+* {forward}`TauCeti.IsAmenable.subsingleton_hochschildBimoduleCohomology_one`: for an amenable
+  Banach algebra over $`\mathbb{R}` or $`\mathbb{C}`, $`H^1(A, E^*)` vanishes for every normed
+  $`A`-bimodule $`E` in any universe.
 -/
 
 public section
@@ -41,7 +45,7 @@ variable (𝕜 : Type v) (A : Type u) [NontriviallyNormedField 𝕜] [NonUnitalN
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
 /-- A normed algebra is amenable exactly when the first bounded Hochschild cohomology
-`H¹(A, E*)` vanishes for every Banach `A`-bimodule `E` in the universe of `A`. -/
+$`H^1(A, E^*)` vanishes for every Banach {lean}`A`-bimodule $`E` in the universe of {lean}`A`. -/
 theorem isAmenable_iff_forall_subsingleton_hochschildBimoduleCohomology_one :
     IsAmenable 𝕜 A ↔ ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
       (L R : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b x, L (a * b) x = L a (L b x))
@@ -65,8 +69,9 @@ section ArbitraryUniverse
 variable {𝕜 : Type v} {A : Type u} [RCLike 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
 
-/-- For an amenable Banach algebra `A` over `ℝ` or `ℂ`, the first bounded Hochschild cohomology
-`H¹(A, E*)` vanishes for every normed `A`-bimodule `E` in any universe. -/
+/-- For an amenable Banach algebra {lean}`A` over $`\mathbb{R}` or $`\mathbb{C}`, the first bounded
+Hochschild cohomology $`H^1(A, E^*)` vanishes for every normed {lean}`A`-bimodule {lean}`E` in any
+universe. -/
 theorem IsAmenable.subsingleton_hochschildBimoduleCohomology_one (h : IsAmenable 𝕜 A)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     (L R : A →L[𝕜] E →L[𝕜] E) (hL : ∀ a b x, L (a * b) x = L a (L b x))

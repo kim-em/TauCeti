@@ -7,22 +7,27 @@ module
 
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
 public import TauCeti.Analysis.Normed.Module.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexifying a real compatible couple
 
-Complex interpolation of a compatible couple `(X₀, X₁)` of *real* normed spaces goes through a
-compatible couple `(Y₀, Y₁)` of complex normed spaces with real-linear maps `J₀ : X₀ → Y₀`,
-`J₁ : X₁ → Y₁` that agree on the intersection. This file provides the intersection-level API for
-such data:
+Complex interpolation of a compatible couple $`(X_0, X_1)` of _real_ normed spaces goes through a
+compatible couple $`(Y_0, Y_1)` of complex normed spaces with real-linear maps $`J_0 : X_0 \to Y_0`,
+$`J_1 : X_1 \to Y_1` that agree on the intersection. This file provides the intersection-level API
+for such data:
 
-* `TauCeti.CompatibleCouple.interOfReal`: the induced real-linear map `X₀ ∩ X₁ → Y₀ ∩ Y₁`;
-* `TauCeti.CompatibleCouple.complexify`: the canonical choice, the couple of complexifications
-  `X₀_ℂ = X₀ ⊕ i X₀` and `X₁_ℂ` with their Taylor norms, inside the complexification of the real
-  sum space `X₀ + X₁`. Its intersection consists of the pairs whose real parts and imaginary parts
-  lie in `X₀ ∩ X₁` (`TauCeti.CompatibleCouple.mem_complexify_inter_iff`), and complexified real
-  maps that agree on `X₀ ∩ X₁` agree on it
-  (`TauCeti.CompatibleCouple.complexify_fstToSum_complexify_interFst`).
+* {forward}`TauCeti.CompatibleCouple.interOfReal`: the induced real-linear map
+  $`X_0 \cap X_1 \to Y_0 \cap Y_1`;
+* {forward}`TauCeti.CompatibleCouple.complexify`: the canonical choice, the couple of
+  complexifications $`{X_0}_{\mathbb{C}} = X_0 \oplus i X_0` and $`{X_1}_{\mathbb{C}}` with their
+  Taylor norms, inside the complexification of the real sum space $`X_0 + X_1`. Its intersection
+  consists of the pairs whose real parts and imaginary parts lie in $`X_0 \cap X_1`
+  ({forward}`TauCeti.CompatibleCouple.mem_complexify_inter_iff`), and complexified real maps that
+  agree on $`X_0 \cap X_1` agree on it
+  ({forward}`TauCeti.CompatibleCouple.complexify_fstToSum_complexify_interFst`).
 
 ## References
 
@@ -48,9 +53,9 @@ variable {C : CompatibleCouple ℝ X₀ X₁ V}
   (J₀ : X₀ →L[ℝ] Y₀) (J₁ : X₁ →L[ℝ] Y₁)
   (hJ : ∀ x : C.inter, D.embed₀ (J₀ (C.interFst x)) = D.embed₁ (J₁ (C.interSnd x)))
 
-/-- Real-linear maps `J₀ : X₀ → Y₀`, `J₁ : X₁ → Y₁` from the endpoints of a real couple to those
-of a complex couple, agreeing on the intersection, map `X₀ ∩ X₁` real-linearly into `Y₀ ∩ Y₁` by
-`x ↦ (J₀ x, J₁ x)`. -/
+/-- Real-linear maps $`J_0 : X_0 \to Y_0`, $`J_1 : X_1 \to Y_1` from the endpoints of a real couple
+to those of a complex couple, agreeing on the intersection, map $`X_0 \cap X_1` real-linearly into
+$`Y_0 \cap Y_1` by $`x \mapsto (J_0 x, J_1 x)`. -/
 def interOfReal : C.inter →L[ℝ] D.inter where
   toFun x := ⟨(J₀ (C.interFst x), J₁ (C.interSnd x)), D.mem_inter_iff.2 (hJ x)⟩
   map_add' x y := by ext <;> simp
@@ -79,9 +84,9 @@ section Complexify
 
 variable [ContinuousAdd V] (C : CompatibleCouple ℝ X₀ X₁ V)
 
-/-- The complexification of a real couple `(X₀, X₁)`: the couple of complexifications
-`X₀_ℂ = X₀ ⊕ i X₀` and `X₁_ℂ`, with their Taylor norms, in the complexification of the sum space
-`X₀ + X₁`. -/
+/-- The complexification of a real couple $`(X_0, X_1)`: the couple of complexifications
+$`{X_0}_{\mathbb{C}} = X_0 \oplus i X_0` and $`{X_1}_{\mathbb{C}}`, with their Taylor norms, in the
+complexification of the sum space $`X_0 + X_1`. -/
 def complexify : CompatibleCouple ℂ (Complexification X₀) (Complexification X₁)
     (Complexification C.SumSpace) where
   embed₀ := C.fstToSum.complexify
@@ -99,15 +104,17 @@ theorem complexify_embed₁ : C.complexify.embed₁ = C.sndToSum.complexify :=
 
 variable {C}
 
-/-- A pair of elements of `X₀_ℂ` and `X₁_ℂ` lies in the intersection of the complexified couple
-exactly when the pairs of their real parts and of their imaginary parts lie in `X₀ ∩ X₁`. -/
+/-- A pair of elements of $`{X_0}_{\mathbb{C}}` and $`{X_1}_{\mathbb{C}}` lies in the intersection
+of the complexified couple exactly when the pairs of their real parts and of their imaginary parts
+lie in $`X_0 \cap X_1`. -/
 theorem mem_complexify_inter_iff {z : Complexification X₀ × Complexification X₁} :
     z ∈ C.complexify.inter ↔ (z.1.re, z.2.re) ∈ C.inter ∧ (z.1.im, z.2.im) ∈ C.inter := by
   simp only [mem_inter_iff, complexify_embed₀, complexify_embed₁, Complexification.ext_iff,
     ContinuousLinearMap.complexify_apply_re, ContinuousLinearMap.complexify_apply_im,
     fstToSum_eq_sndToSum_iff]
 
-/-- The real embeddings `X₀ → X₀_ℂ` and `X₁ → X₁_ℂ` agree on `X₀ ∩ X₁`. -/
+/-- The real embeddings $`X_0 \to {X_0}_{\mathbb{C}}` and $`X_1 \to {X_1}_{\mathbb{C}}` agree on
+$`X_0 \cap X_1`. -/
 theorem complexify_embed₀_ofRealLI_interFst (x : C.inter) :
     C.complexify.embed₀ ((Complexification.ofRealLI X₀).toContinuousLinearMap (C.interFst x)) =
       C.complexify.embed₁
@@ -121,8 +128,8 @@ variable {X₀' X₁' V' : Type*} [NormedAddCommGroup X₀'] [NormedSpace ℝ X�
   (hT : ∀ x : C.inter, C'.embed₀ (T₀ (C.interFst x)) = C'.embed₁ (T₁ (C.interSnd x)))
 
 include hT in
-/-- Complexified real maps that agree on `X₀ ∩ X₁` agree on the intersection of the complexified
-couple. -/
+/-- Complexified real maps that agree on $`X_0 \cap X_1` agree on the intersection of the
+complexified couple. -/
 theorem complexify_fstToSum_complexify_interFst (y : C.complexify.inter) :
     C'.complexify.fstToSum (T₀.complexify (C.complexify.interFst y)) =
       C'.complexify.sndToSum (T₁.complexify (C.complexify.interSnd y)) := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Meromorphic.Basic
 import TauCeti.Topology.Algebra.Module.DilationExtension
 
+set_option doc.verso true
+
 /-!
 # Meromorphic continuation along a contracting dilation
 

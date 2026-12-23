@@ -11,11 +11,13 @@ public import TauCeti.RingTheory.MvPolynomial.JetPairing.Fischer
 import TauCeti.RingTheory.MvPolynomial.JetPairing.LineRestriction
 import TauCeti.RingTheory.MvPolynomial.OrderAt
 
+set_option doc.verso true
+
 /-!
 # The Fischer pairing on homogeneous polynomials
 
 Powers of linear forms represent evaluation up to a factorial in the Fischer pairing,
-by the line restriction formula `MvPolynomial.jetPairing_linearForm_pow`. Multiples of
+by the line restriction formula {name}`MvPolynomial.jetPairing_linearForm_pow`. Multiples of
 the squared radius pair to zero against harmonic polynomials.
 -/
 

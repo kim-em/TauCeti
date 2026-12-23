@@ -11,25 +11,29 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder duality for extended nonnegative series
 
-Bounds on pairings against families with finite `ℓ^q` norm control the `ℓ^p` norm for
-conjugate exponents. This transfers bilinear inequalities for nonnegative kernels to
+Bounds on pairings against families with finite $`\mathcal{l}^q` norm control the $`\mathcal{l}^p`
+norm for conjugate exponents. This transfers bilinear inequalities for nonnegative kernels to
 operator bounds, including when the input sequences or the pairing bound take infinite values.
 
-The `ℓ^p` norm of a finite family `f` with `∑ fᵢ ^ p < ∞` is attained by the explicit weights
-`gᵢ = fᵢ ^ (p - 1) / (∑ⱼ fⱼ ^ p) ^ (1 / q)`, which lie in the unit ball of `ℓ^q`
-(`ENNReal.sum_mul_rpow_sub_one_mul_inv_eq`, `ENNReal.sum_rpow_sub_one_mul_inv_rpow_le_one`).
-These weights are explicit functions of `f`, so they remain measurable when `f` depends
-measurably on a parameter; this is what norming a mixed norm `Lʳ(ℓ^p)` requires. Scaled by a
-power of the norm, they give the test vectors of a mixed-norm duality argument
-(`ENNReal.sum_rpow_mul_mul_eq`, `ENNReal.sum_rpow_mul_rpow_le`). Every `ℓ^p` sum
-is the supremum of such finite sums with the terms truncated at finite heights
-(`ENNReal.tsum_rpow_eq_iSup_sum_min_rpow`). Hölder's inequality for a finite sum whose second factor
-carries the power `p - 1` reads `∑ᵢ xᵢ yᵢ ^ (p - 1) ≤ ‖x‖ₚ ‖y‖ₚ ^ (p - 1)`, including `p = 1`
-(`ENNReal.sum_mul_rpow_sub_one_le`).
+The $`\mathcal{l}^p` norm of a finite family $`f` with $`\sum_i f_i^p < \infty` is attained by the
+explicit weights $`g_i = f_i^{p - 1} / (\sum_j f_j^p)^{1 / q}`, which lie in the unit ball of
+$`\mathcal{l}^q` ({forward}`ENNReal.sum_mul_rpow_sub_one_mul_inv_eq`,
+{forward}`ENNReal.sum_rpow_sub_one_mul_inv_rpow_le_one`). These weights are explicit functions of
+$`f`, so they remain measurable when $`f` depends measurably on a parameter; this is what norming a
+mixed norm $`L^r(\mathcal{l}^p)` requires. Scaled by a power of the norm, they give the test vectors
+of a mixed-norm duality argument ({forward}`ENNReal.sum_rpow_mul_mul_eq`,
+{forward}`ENNReal.sum_rpow_mul_rpow_le`). Every $`\mathcal{l}^p` sum is the supremum of such finite
+sums with the terms truncated at finite heights ({forward}`ENNReal.tsum_rpow_eq_iSup_sum_min_rpow`).
+Hölder's inequality for a finite sum whose second factor carries the power $`p - 1` reads
+$`\sum_i x_i y_i^{p - 1} \le \|x\|_p \|y\|_p^{p - 1}`, including $`p = 1`
+({forward}`ENNReal.sum_mul_rpow_sub_one_le`).
 -/
 
 public section
@@ -38,9 +42,10 @@ open scoped ENNReal
 
 namespace ENNReal
 
-/-- A bound on the pairing against every family of finite `ℓ^q` norm bounds the `ℓ^p` norm
-of an extended nonnegative family, for conjugate exponents `p` and `q`. In particular, the
-conclusion gives finiteness of the `ℓ^p` norm whenever the pairing bound is finite. -/
+/-- A bound on the pairing against every family of finite $`\mathcal{l}^q` norm bounds the
+$`\mathcal{l}^p` norm of an extended nonnegative family, for conjugate exponents {lean}`p` and
+{lean}`q`. In particular, the conclusion gives finiteness of the $`\mathcal{l}^p` norm whenever the
+pairing bound is finite. -/
 theorem rpow_tsum_le_of_forall_tsum_mul_le {ι : Type*} {f : ι → ℝ≥0∞} {C : ℝ≥0∞}
     {p q : ℝ} (hpq : p.HolderConjugate q)
     (h : ∀ g : ι → ℝ≥0∞, (∑' i, g i ^ q) ≠ ∞ →
@@ -81,8 +86,8 @@ theorem rpow_tsum_le_of_forall_tsum_mul_le {ι : Type*} {f : ι → ℝ≥0∞} 
   rw [← rpow_inv_le_iff hpq.pos, ← hpq.symm.one_sub_inv]
   exact rpow_one_sub_le_of_le_mul_rpow (inv_lt_one_of_one_lt₀ hpq.symm.lt) hS hS'
 
-/-- An `ℓ^p` bound for the image of a family under a nonnegative matrix follows from the
-corresponding bilinear bound tested against families of finite `ℓ^q` norm. -/
+/-- An $`\mathcal{l}^p` bound for the image of a family under a nonnegative matrix follows from the
+corresponding bilinear bound tested against families of finite $`\mathcal{l}^q` norm. -/
 theorem tsum_rpow_tsum_mul_le_of_forall_tsum_tsum_mul_le {ι κ : Type*} {k : ι → κ → ℝ≥0∞}
     {a : ι → ℝ≥0∞} {C : ℝ≥0∞} {p q : ℝ} (hpq : p.HolderConjugate q)
     (h : ∀ b : κ → ℝ≥0∞, (∑' j, b j ^ q) ≠ ∞ →
@@ -96,9 +101,11 @@ theorem tsum_rpow_tsum_mul_le_of_forall_tsum_tsum_mul_le {ι κ : Type*} {k : ι
   rwa [rpow_inv_le_iff hpq.pos, mul_rpow_of_nonneg _ _ hpq.nonneg,
     rpow_inv_rpow hpq.ne_zero] at h'
 
-/-- The explicit weights `gᵢ = fᵢ ^ (p - 1) / (∑ⱼ fⱼ ^ p) ^ (1 / q)` attain the `ℓ^p` norm of a
-finite family `f` with finite `∑ fᵢ ^ p`: `∑ᵢ fᵢ gᵢ = (∑ᵢ fᵢ ^ p) ^ (1 / p)`. They lie in the
-unit ball of `ℓ^q` by `ENNReal.sum_rpow_sub_one_mul_inv_rpow_le_one`. -/
+/-- The explicit weights $`g_i = f_i^{p - 1} / (\sum_j f_j^p)^{1 / q}` attain the $`\mathcal{l}^p`
+norm of a finite family {lean}`f` with finite $`\sum_i f_i^p`:
+$`\sum_i f_i g_i = (\sum_i f_i^p)^{1 / p}`. They lie in the unit ball of $`\mathcal{l}^q` by
+{forward}`ENNReal.sum_rpow_sub_one_mul_inv_rpow_le_one`.
+-/
 theorem sum_mul_rpow_sub_one_mul_inv_eq {ι : Type*} {s : Finset ι} {f : ι → ℝ≥0∞} {p q : ℝ}
     (hpq : p.HolderConjugate q) (hf : ∑ i ∈ s, f i ^ p ≠ ∞) :
     ∑ i ∈ s, f i * (f i ^ (p - 1) * ((∑ j ∈ s, f j ^ p) ^ (1 / q))⁻¹) =
@@ -118,8 +125,8 @@ theorem sum_mul_rpow_sub_one_mul_inv_eq {ι : Type*} {s : Finset ι} {f : ι →
     _ = S ^ (1 / p) := ENNReal.mul_inv_cancel_right (rpow_pos (pos_iff_ne_zero.2 h0) hf).ne'
       (rpow_ne_top_of_nonneg hpq.symm.one_div_nonneg hf)
 
-/-- The weights `fᵢ ^ (p - 1) / (∑ⱼ fⱼ ^ p) ^ (1 / q)` of
-`ENNReal.sum_mul_rpow_sub_one_mul_inv_eq` lie in the unit ball of `ℓ^q`. -/
+/-- The weights $`f_i^{p - 1} / (\sum_j f_j^p)^{1 / q}` of
+{name}`ENNReal.sum_mul_rpow_sub_one_mul_inv_eq` lie in the unit ball of $`\mathcal{l}^q`. -/
 theorem sum_rpow_sub_one_mul_inv_rpow_le_one {ι : Type*} {s : Finset ι} {f : ι → ℝ≥0∞}
     {p q : ℝ} (hpq : p.HolderConjugate q) :
     ∑ i ∈ s, (f i ^ (p - 1) * ((∑ j ∈ s, f j ^ p) ^ (1 / q))⁻¹) ^ q ≤ 1 := by
@@ -127,11 +134,11 @@ theorem sum_rpow_sub_one_mul_inv_rpow_le_one {ι : Type*} {s : Finset ι} {f : �
     ← rpow_mul, one_div_mul_cancel hpq.symm.ne_zero, rpow_one, ← Finset.sum_mul]
   exact ENNReal.mul_inv_le_one _
 
-/-- Scaling the norming weights `wₖ = xₖ ^ (q - 1) / X ^ (q - 1)` of
-`ENNReal.sum_mul_rpow_sub_one_mul_inv_eq` by `X ^ (p - 1)`, where
-`X = (∑ₖ xₖ ^ q) ^ (1 / q)` is finite, gives a test vector `φₖ = X ^ (p - 1) wₖ` that pairs with
-`x` to `X ^ p`: `∑ₖ φₖ xₖ = X ^ p`. Its `ℓ^{q'}` norm is bounded by
-`ENNReal.sum_rpow_mul_rpow_le`. -/
+/-- Scaling the norming weights $`w_k = x_k^{q - 1} / X^{q - 1}` of
+{name}`ENNReal.sum_mul_rpow_sub_one_mul_inv_eq` by $`X^{p - 1}`, where $`X = (\sum_k x_k^q)^{1 / q}`
+is finite, gives a test vector $`\varphi_k = X^{p - 1} w_k` that pairs with {lean}`x` to $`X^p`:
+$`\sum_k \varphi_k x_k = X^p`. Its $`\mathcal{l}^{q'}` norm is bounded by
+{forward}`ENNReal.sum_rpow_mul_rpow_le`. -/
 theorem sum_rpow_mul_mul_eq {ι : Type*} (s : Finset ι) (x : ι → ℝ≥0∞) {p q : ℝ} (hp : 1 ≤ p)
     (hq : 1 < q) (hx : ∑ i ∈ s, x i ^ q ≠ ∞) :
     ∑ i ∈ s, ((∑ j ∈ s, x j ^ q) ^ q⁻¹) ^ (p - 1) *
@@ -147,9 +154,10 @@ theorem sum_rpow_mul_mul_eq {ι : Type*} (s : Finset ι) (x : ι → ℝ≥0∞)
   rw [hXp, mul_comm, ← h, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The test vector `φₖ = X ^ (p - 1) wₖ` of `ENNReal.sum_rpow_mul_mul_eq`, with
-`X = (∑ₖ xₖ ^ q) ^ (1 / q)`, has `ℓ^{q'}` norm at most `X ^ (p - 1)`, for the conjugate exponents
-`q' = q / (q - 1)` and `p' = p / (p - 1)`: `(∑ₖ φₖ ^ q') ^ (p' / q') ≤ X ^ p`. -/
+/-- The test vector $`\varphi_k = X^{p - 1} w_k` of {name}`ENNReal.sum_rpow_mul_mul_eq`, with
+$`X = (\sum_k x_k^q)^{1 / q}`, has $`\mathcal{l}^{q'}` norm at most $`X^{p - 1}`, for the conjugate
+exponents $`q' = q / (q - 1)` and $`p' = p / (p - 1)`: $`(\sum_k \varphi_k^{q'})^{p' / q'} \le X^p`.
+-/
 theorem sum_rpow_mul_rpow_le {ι : Type*} (s : Finset ι) (x : ι → ℝ≥0∞) {p q : ℝ} (hp : 1 < p)
     (hq : 1 < q) :
     (∑ i ∈ s, (((∑ j ∈ s, x j ^ q) ^ q⁻¹) ^ (p - 1) *
@@ -172,8 +180,8 @@ theorem sum_rpow_mul_rpow_le {ι : Type*} (s : Finset ι) (x : ι → ℝ≥0∞
         rw [mul_one, ← rpow_mul, ← rpow_mul, mul_div_cancel₀ _ hqq'.symm.ne_zero,
           hpp'.sub_one_mul_conj]
 
-/-- **Hölder's inequality against a power.** For `1 ≤ p` and finite families `x`, `y`,
-`∑ᵢ xᵢ yᵢ ^ (p - 1) ≤ (∑ᵢ xᵢ ^ p) ^ (1 / p) (∑ᵢ yᵢ ^ p) ^ ((p - 1) / p)`. -/
+/-- *Hölder's inequality against a power.* For $`1 \le p` and finite families {lean}`x`, {lean}`y`,
+$`\sum_i x_i y_i^{p - 1} \le (\sum_i x_i^p)^{1 / p} (\sum_i y_i^p)^{(p - 1) / p}`. -/
 theorem sum_mul_rpow_sub_one_le {ι : Type*} (s : Finset ι) (x y : ι → ℝ≥0∞) {p : ℝ}
     (hp : 1 ≤ p) :
     ∑ i ∈ s, x i * y i ^ (p - 1) ≤
@@ -184,8 +192,8 @@ theorem sum_mul_rpow_sub_one_le {ι : Type*} (s : Finset ι) (x y : ι → ℝ�
   refine (inner_le_Lp_mul_Lq s x (fun i ↦ y i ^ (p - 1)) hpq).trans_eq ?_
   simp only [← rpow_mul, hpq.sub_one_mul_conj, one_div, inv_div]
 
-/-- An `ℓ^p` sum is the supremum of its finite partial sums with every term truncated at a
-finite height. -/
+/-- An $`\mathcal{l}^p` sum is the supremum of its finite partial sums with every term truncated at
+a finite height. -/
 theorem tsum_rpow_eq_iSup_sum_min_rpow {ι : Type*} (f : ι → ℝ≥0∞) {p : ℝ} (hp : 0 < p) :
     ∑' i, f i ^ p = ⨆ n : Finset ι × ℕ, ∑ i ∈ n.1, min (f i) n.2 ^ p := by
   rw [_root_.tsum_eq_iSup_sum, iSup_prod]

@@ -22,19 +22,21 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Scalar
 
+set_option doc.verso true
+
 /-!
 # Shearing of holomorphically invertible q-difference systems
 
 Over the holomorphic stalk at zero, a meromorphic gauge can move the eigenvalues of the
 constant term into the fundamental annulus. For an elementary shear, a constant change of
 basis puts an eigenline in a coordinate direction. Multiplying that coordinate by the local
-parameter multiplies its eigenvalue by `q`. The vanishing entries in its column supply the
+parameter multiplies its eigenvalue by $`q`. The vanishing entries in its column supply the
 divisibility needed for the new system and its inverse to be holomorphic.
 
-See J. Sauloy, *Systèmes aux q-différences singuliers réguliers*, §1.1.3, for the shearing
-argument. We use `TauCeti.exists_smul_eq_of_ne_zero` to move an eigenvector into a coordinate line
-and `TauCeti.existsUnique_norm_zpow_mul_mem_Ioc` to choose the shift for each root.
-The resulting matrices provide the starting point for nonresonant constant reduction.
+See J. Sauloy, _Systèmes aux q-différences singuliers réguliers_, §1.1.3, for the shearing argument.
+We use {name}`TauCeti.exists_smul_eq_of_ne_zero` to move an eigenvector into a coordinate line and
+{name}`TauCeti.existsUnique_norm_zpow_mul_mem_Ioc` to choose the shift for each root. The resulting
+matrices provide the starting point for nonresonant constant reduction.
 -/
 
 public noncomputable section
@@ -119,11 +121,12 @@ private theorem exists_constant_conj_column (A : GL ι 𝒪) {a : ℂ}
   simpa only [mulVec_single_one, col_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul,
     mul_one, mul_zero, mul_ite, eq_comm] using congrFun hcol j
 
-/-- The diagonal of the meromorphic gauge for a shear in the `i`-th coordinate. -/
+/-- The diagonal of the meromorphic gauge for a shear in the {lean}`i`-th coordinate. -/
 private def shearDiagonal (i : ι) (j : ι) : Kˣ :=
   if j = i then Units.mk0 _ (meromorphicGerms.coordinate_ne_zero (0 : ℂ)) else 1
 
-/-- The transformed matrix, using `v` as the quotients by the local coordinate in column `i`. -/
+/-- The transformed matrix, using {lean}`v` as the quotients by the local coordinate in column
+{lean}`i`. -/
 private def coordinateShearMatrix (A : Matrix ι ι 𝒪) (q : ℂˣ) (i : ι)
     (v : ∀ j, j ≠ i → 𝒪) : Matrix ι ι 𝒪 :=
   of fun j k ↦ if hj : j = i then
@@ -194,9 +197,9 @@ private theorem exists_coordinate_shear (A : GL ι 𝒪) (q : ℂˣ) (i : ι) (a
   simpa only [diagonal_mul, mul_diagonal, Matrix.map_apply] using
     coordinateShearMatrix_entry A.val q i v hv j k
 
-/-- An elementary meromorphic shear changes one occurrence of the eigenvalue `a` into `q * a`.
-Both the original and the transformed system matrices are invertible over the holomorphic stalk,
-and their remaining characteristic roots agree with multiplicities. -/
+/-- An elementary meromorphic shear changes one occurrence of the eigenvalue {lean}`a` into
+$`q \cdot a`. Both the original and the transformed system matrices are invertible over the
+holomorphic stalk, and their remaining characteristic roots agree with multiplicities. -/
 theorem exists_shear_charpoly_roots
     (A : GL ι ↑((holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ))) (q : ℂˣ) {a : ℂ}
     (ha : a ∈ (A.val.map ev₀).charpoly.roots) :
@@ -292,9 +295,9 @@ private theorem exists_shear_of_root_powers (A : GL ι 𝒪) (q : ℂˣ)
       obtain ⟨H, D, hH, hD⟩ := ih _ hlt B s' hs' h' rfl
       exact ⟨H * G, D, map_mul_mul_eq_mul_mul hG hH, hD⟩
 
-/-- A holomorphically invertible q-difference system admits a meromorphic gauge to a
-holomorphically invertible system whose constant term has characteristic roots in
-`‖q‖ < ‖a‖ ≤ 1`. The construction permits repeated eigenvalues and nontrivial Jordan blocks. -/
+/-- A holomorphically invertible q-difference system admits a meromorphic gauge to a holomorphically
+invertible system whose constant term has characteristic roots in $`\|q\| < \|a\| \le 1`. The
+construction permits repeated eigenvalues and nontrivial Jordan blocks. -/
 theorem exists_shear_forall_charpoly_roots_norm_mem_Ioc
     (A : GL ι ↑((holomorphicStructureSheaf 𝓘(ℂ) ℂ).presheaf.stalk (0 : ℂ))) (q : ℂˣ)
     (hq : ‖(q : ℂ)‖ < 1) :

@@ -13,73 +13,96 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Normed.Module.Quotient
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex interpolation method
 
-For a compatible couple `(X₀, X₁)` of complex normed spaces and `0 ≤ θ ≤ 1`, Calderón's complex
-interpolation space `[X₀, X₁]_θ` consists of the values `F θ` of the *admissible* functions `F`:
-bounded continuous functions on the closed strip `0 ≤ re z ≤ 1` with values in the sum `X₀ + X₁`,
-holomorphic in the open strip, whose restrictions `t ↦ F (j + i t)` to the two boundary lines are
-continuous functions into `X_j` vanishing at infinity. The norm of `u ∈ [X₀, X₁]_θ` is the
-infimum of `max_j sup_t ‖F (j + i t)‖_{X_j}` over the admissible `F` with `F θ = u`.
+For a compatible couple $`(X_0, X_1)` of complex normed spaces and $`0 \le \theta \le 1`, Calderón's
+complex interpolation space $`[X_0, X_1]_{\theta}` consists of the values $`F \theta` of the
+_admissible_ functions $`F`: bounded continuous functions on the closed strip $`0 \le re z \le 1`
+with values in the sum $`X_0 + X_1`, holomorphic in the open strip, whose restrictions
+`t ↦ F (j + i t)` to the two boundary lines are continuous functions into $`X_j` vanishing at
+infinity. The norm of $`u \in [X_0, X_1]_{\theta}` is the infimum of
+$`\max_j \sup_t \|F (j + i t)\|_{X_j}` over the admissible $`F` with $`F \theta = u`.
 
 By Hadamard's three-lines theorem
-(`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁'`), an admissible
+({name}`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁'`), an admissible
 function is determined on the closed strip by its two boundary traces, and it is
 bounded there in the sum norm by their sup norms. We therefore realise the Banach space of
 admissible functions through their boundary traces:
 
 * `CompatibleCouple.IsBoundedStripFunction F g` and `CompatibleCouple.IsStripFunction F g`:
-  holomorphic bounded strip functions with bounded continuous boundary traces `g` (respectively,
-  boundary traces in `C₀(ℝ, X₀) × C₀(ℝ, X₁)`). Both satisfy the three-lines bound
-  `‖F z‖ ≤ ‖g₀‖ ^ (1 - re z) * ‖g₁‖ ^ re z` (`IsBoundedStripFunction.norm_le_rpow_mul_rpow`,
-  `IsStripFunction.norm_le_rpow_mul_rpow`). The values of an admissible function on the boundary
-  lines vanish at infinity (`IsStripFunction.tendsto_apply_mul_I`,
-  `IsStripFunction.tendsto_apply_one_add_mul_I`), so a constant function is admissible only when
-  it is zero (`CompatibleCouple.isStripFunction_const_iff`), although every constant with value in
-  the intersection is a bounded-boundary strip function (`IsBoundedStripFunction.const`);
-* `CompatibleCouple.stripTraces`: the submodule of `C₀(ℝ, X₀) × C₀(ℝ, X₁)` of the boundary
-  traces of admissible functions, normed by `max ‖g₀‖ ‖g₁‖`. It is closed when `X₀` and `X₁` are
-  complete (`CompatibleCouple.isClosed_stripTraces`), hence then a Banach space;
-* `CompatibleCouple.stripFunction g`: the admissible function with traces `g`, extended by zero
+  holomorphic bounded strip functions with bounded continuous boundary traces $`g` (respectively,
+  boundary traces in $`C_0(\mathbb{R}, X_0) \times C_0(\mathbb{R}, X_1)`). Both satisfy the
+  three-lines bound `‖F z‖ ≤ ‖g₀‖ ^ (1 - re z) * ‖g₁‖ ^ re z`
+  ({forward (full := TauCeti.CompatibleCouple.IsBoundedStripFunction.norm_le_rpow_mul_rpow)}`IsBoundedStripFunction.norm_le_rpow_mul_rpow`,
+  {forward (full := TauCeti.CompatibleCouple.IsStripFunction.norm_le_rpow_mul_rpow)}`IsStripFunction.norm_le_rpow_mul_rpow`).
+  The values of an admissible function on the boundary lines vanish at infinity
+  ({forward (full := TauCeti.CompatibleCouple.IsStripFunction.tendsto_apply_mul_I)}`IsStripFunction.tendsto_apply_mul_I`,
+  {forward (full := TauCeti.CompatibleCouple.IsStripFunction.tendsto_apply_one_add_mul_I)}`IsStripFunction.tendsto_apply_one_add_mul_I`),
+  so a constant function is admissible only when it is zero
+  ({forward (full := TauCeti.CompatibleCouple.isStripFunction_const_iff)}`CompatibleCouple.isStripFunction_const_iff`),
+  although every constant with value in the intersection is a bounded-boundary strip function
+  ({forward (full := TauCeti.CompatibleCouple.IsBoundedStripFunction.const)}`IsBoundedStripFunction.const`);
+* {forward (full := TauCeti.CompatibleCouple.stripTraces)}`CompatibleCouple.stripTraces`: the
+  submodule of $`C_0(\mathbb{R}, X_0) \times C_0(\mathbb{R}, X_1)` of the boundary traces of
+  admissible functions, normed by $`\max \|g_0\| \|g_1\|`. It is closed when $`X_0` and $`X_1` are
+  complete
+  ({forward (full := TauCeti.CompatibleCouple.isClosed_stripTraces)}`CompatibleCouple.isClosed_stripTraces`),
+  hence then a Banach space;
+* `CompatibleCouple.stripFunction g`: the admissible function with traces $`g`, extended by zero
   off the closed strip, and `CompatibleCouple.stripEval z`, the continuous linear evaluation
-  `g ↦ F z`, of norm at most one;
-* `CompatibleCouple.ComplexMethodSpace θ`: the quotient of `stripTraces` by the kernel of
-  `stripEval θ`, with its quotient (infimum) norm, a Banach space when `X₀` and `X₁` are. The
-  map `ComplexMethodSpace.toSum` embeds it injectively into the sum space without increasing
-  norms, with image the values `F θ` of admissible functions
-  (`ComplexMethodSpace.exists_toSum_eq_iff`), and each such `F` bounds the norm of `F θ` by the
-  norm of its traces (`ComplexMethodSpace.norm_le_of_toSum_eq`);
-* `CompatibleCouple.isStripFunction_stripGaussian_smul`: multiplying a bounded holomorphic
-  function with boundary values `f₀ t ∈ X₀`, `f₁ t ∈ X₁` by the Gaussian factor
-  `exp (δ (z - θ)²)` (`Complex.HadamardThreeLines.stripGaussian`), `δ > 0`, gives an admissible
-  function with traces `Complex.HadamardThreeLines.stripGaussianSMul`; the factor is removed in
-  the limit `δ → 0` (`Real.le_of_forall_pos_le_exp_mul`). The Gaussian-damped traces lie in
-  `stripTraces` (`CompatibleCouple.stripGaussianSMul_mem_stripTraces`) and evaluate at `θ` to the
-  undamped value (`CompatibleCouple.stripEval_stripGaussianSMul`). The same damping turns a
-  bounded-boundary strip function into an admissible one
-  (`CompatibleCouple.IsBoundedStripFunction.exists_isStripFunction_stripGaussian_smul_and_norm_le`),
+  $`g \mapsto F z`, of norm at most one;
+* `CompatibleCouple.ComplexMethodSpace θ`: the quotient of
+  {forward (full := TauCeti.CompatibleCouple.stripTraces)}`stripTraces` by the kernel of
+  `stripEval θ`, with its quotient (infimum) norm, a Banach space when $`X_0` and $`X_1` are. The
+  map
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.toSum)}`ComplexMethodSpace.toSum`
+  embeds it injectively into the sum space without increasing norms, with image the values
+  $`F \theta` of admissible functions
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.exists_toSum_eq_iff)}`ComplexMethodSpace.exists_toSum_eq_iff`),
+  and each such $`F` bounds the norm of $`F \theta` by the norm of its traces
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_le_of_toSum_eq)}`ComplexMethodSpace.norm_le_of_toSum_eq`);
+* {forward (full := TauCeti.CompatibleCouple.isStripFunction_stripGaussian_smul)}`CompatibleCouple.isStripFunction_stripGaussian_smul`:
+  multiplying a bounded holomorphic function with boundary values $`f_0 t \in X_0`, $`f_1 t \in X_1`
+  by the Gaussian factor $`\exp (\delta (z - \theta)^2)`
+  ({name (full := TauCeti.Complex.HadamardThreeLines.stripGaussian)}`Complex.HadamardThreeLines.stripGaussian`),
+  $`\delta > 0`, gives an admissible function with traces
+  {name (full := TauCeti.Complex.HadamardThreeLines.stripGaussianSMul)}`Complex.HadamardThreeLines.stripGaussianSMul`;
+  the factor is removed in the limit $`\delta \to 0` ({name}`Real.le_of_forall_pos_le_exp_mul`). The
+  Gaussian-damped traces lie in
+  {forward (full := TauCeti.CompatibleCouple.stripTraces)}`stripTraces`
+  ({forward (full := TauCeti.CompatibleCouple.stripGaussianSMul_mem_stripTraces)}`CompatibleCouple.stripGaussianSMul_mem_stripTraces`)
+  and evaluate at $`\theta` to the undamped value
+  ({forward (full := TauCeti.CompatibleCouple.stripEval_stripGaussianSMul)}`CompatibleCouple.stripEval_stripGaussianSMul`).
+  The same damping turns a bounded-boundary strip function into an admissible one
+  ({forward (full := TauCeti.CompatibleCouple.IsBoundedStripFunction.exists_isStripFunction_stripGaussian_smul_and_norm_le)}`CompatibleCouple.IsBoundedStripFunction.exists_isStripFunction_stripGaussian_smul_and_norm_le`),
   so bounded-boundary strip functions also bound the interpolation norm
-  (`ComplexMethodSpace.norm_le_of_isBoundedStripFunction`);
-* `ComplexMethodSpace.ofInter`, `ComplexMethodSpace.toFst`, `ComplexMethodSpace.toSnd`: the
-  intersection embeds without increasing norms (`ComplexMethodSpace.norm_ofInter_le`), using the
-  admissible functions `exp (δ (z - θ)²) x` with `δ → 0`
-  (`ComplexMethodSpace.norm_le_of_isBoundedStripFunction`), and at `θ = 0, 1` evaluating the
-  boundary traces `g₀, g₁` at `t = 0` (recovering `F 0` and `F 1`) gives contractive injections
-  `[X₀, X₁]_0 →L[ℂ] X₀` and `[X₀, X₁]_1 →L[ℂ] X₁`;
-* `ComplexMethodSpace.norm_refl`: for the couple `(X, X)`, the complex method gives back the norm
-  of `X`.
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_le_of_isBoundedStripFunction)}`ComplexMethodSpace.norm_le_of_isBoundedStripFunction`);
+* {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.ofInter)}`ComplexMethodSpace.ofInter`,
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.toFst)}`ComplexMethodSpace.toFst`,
+  {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.toSnd)}`ComplexMethodSpace.toSnd`:
+  the intersection embeds without increasing norms
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_ofInter_le)}`ComplexMethodSpace.norm_ofInter_le`),
+  using the admissible functions $`\exp (\delta (z - \theta)^2) x` with $`\delta \to 0`
+  ({forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_le_of_isBoundedStripFunction)}`ComplexMethodSpace.norm_le_of_isBoundedStripFunction`),
+  and at $`\theta = 0, 1` evaluating the boundary traces $`g_0, g_1` at $`t = 0` (recovering `F 0`
+  and `F 1`) gives contractive injections `[X₀, X₁]_0 →L[ℂ] X₀` and `[X₀, X₁]_1 →L[ℂ] X₁`;
+* {forward (full := TauCeti.CompatibleCouple.ComplexMethodSpace.norm_refl)}`ComplexMethodSpace.norm_refl`:
+  for the couple $`(X, X)`, the complex method gives back the norm of $`X`.
 
 Bounded analytic families, Stein's interpolation theorem, exact interpolation functoriality,
 retracts, and endpoint isomorphisms are developed in
-`TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map`.
+{module -checked}`TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Map`.
 
 ## References
 
-* A.-P. Calderón, *Intermediate spaces and interpolation, the complex method*, Studia Math. 24
+* A.-P. Calderón, _Intermediate spaces and interpolation, the complex method_, Studia Math. 24
   (1964), 113–190.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §4.1 (Lemma 4.1.1) and §4.2 (Lemma 4.2.1).
 -/
 
@@ -101,16 +124,17 @@ variable {X₀ X₁ V : Type*}
 
 /-! ### Admissible functions on the strip -/
 
-/-- `F` is a *bounded-boundary strip function* for `C`, with bounded continuous boundary traces
-`g = (g₀, g₁) : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)` on `re z = 0` and `re z = 1`. -/
+/-- {name}`F` is a _bounded-boundary strip function_ for {lean}`C`, with bounded continuous boundary
+traces `g = (g₀, g₁) : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)` on {forward_lean}`re z = 0` and
+{forward_lean}`re z = 1`. -/
 structure IsBoundedStripFunction (F : ℂ → C.SumSpace) (g : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)) : Prop where
-  /-- `F` is holomorphic on the open strip and continuous on its closure. -/
+  /-- {name}`F` is holomorphic on the open strip and continuous on its closure. -/
   diffContOnCl : DiffContOnCl ℂ F (verticalStrip 0 1)
-  /-- `F` is bounded on the closed strip. -/
+  /-- {name}`F` is bounded on the closed strip. -/
   isBounded : Bornology.IsBounded (F '' verticalClosedStrip 0 1)
-  /-- On `re z = 0`, `F` takes the values of `g₀` in `X₀`. -/
+  /-- On {forward_lean}`re z = 0`, {name}`F` takes the values of $`g_0` in {lean}`X₀`. -/
   apply_mul_I (t : ℝ) : F (t * I) = C.fstToSum (g.1 t)
-  /-- On `re z = 1`, `F` takes the values of `g₁` in `X₁`. -/
+  /-- On {forward_lean}`re z = 1`, {name}`F` takes the values of $`g_1` in {lean}`X₁`. -/
   apply_one_add_mul_I (t : ℝ) : F (1 + t * I) = C.sndToSum (g.2 t)
 
 namespace IsBoundedStripFunction
@@ -157,7 +181,7 @@ theorem sub (hF : C.IsBoundedStripFunction F g) (hG : C.IsBoundedStripFunction G
     C.IsBoundedStripFunction (F - G) (g - h) := by
   simpa [sub_eq_add_neg] using hF.add (hG.const_smul (-1))
 
-/-- **Three-lines bound** for bounded-boundary strip functions. -/
+/-- *Three-lines bound* for bounded-boundary strip functions. -/
 theorem norm_le_rpow_mul_rpow (hF : C.IsBoundedStripFunction F g) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) : ‖F z‖ ≤ ‖g.1‖ ^ (1 - z.re) * ‖g.2‖ ^ z.re := by
   have hB : BddAbove ((norm ∘ F) '' verticalClosedStrip 0 1) :=
@@ -169,7 +193,7 @@ theorem norm_le_rpow_mul_rpow (hF : C.IsBoundedStripFunction F g) {z : ℂ}
   · rw [← re_add_im w, hw, ofReal_one, hF.apply_one_add_mul_I]
     exact (C.norm_sndToSum_le _).trans (g.2.norm_coe_le_norm _)
 
-/-- **Maximum principle** for bounded-boundary strip functions. -/
+/-- *Maximum principle* for bounded-boundary strip functions. -/
 theorem norm_le (hF : C.IsBoundedStripFunction F g) {z : ℂ} (hz : z ∈ verticalClosedStrip 0 1) :
     ‖F z‖ ≤ ‖g‖ :=
   (hF.norm_le_rpow_mul_rpow hz).trans (g.norm_fst_rpow_mul_norm_snd_rpow_le hz)
@@ -180,33 +204,34 @@ theorem eqOn (hF : C.IsBoundedStripFunction F g) (hG : C.IsBoundedStripFunction 
   simpa [sub_eq_zero] using (hF.sub hG).norm_le hz
 end IsBoundedStripFunction
 
-/-- `F` is an *admissible function* for the complex method, with boundary traces
-`g = (g₀, g₁)`: it is bounded on the closed strip `0 ≤ re z ≤ 1`, holomorphic on the open strip
-and continuous up to its boundary, and its values on the boundary lines are
-`F (t * I) = g₀ t ∈ X₀` and `F (1 + t * I) = g₁ t ∈ X₁`. The traces are continuous and vanish at
-infinity since `g₀ : C₀(ℝ, X₀)` and `g₁ : C₀(ℝ, X₁)`. -/
+/-- {name}`F` is an _admissible function_ for the complex method, with boundary traces
+$`g = (g_0, g_1)`: it is bounded on the closed strip $`0 \le re z \le 1`, holomorphic on the open
+strip and continuous up to its boundary, and its values on the boundary lines are
+$`F(t \cdot I) = g_0(t) \in X_0` and $`F(1 + t \cdot I) = g_1(t) \in X_1`. The traces are continuous
+and vanish at infinity since $`g_0 : C_0(\mathbb{R}, X_0)` and $`g_1 : C_0(\mathbb{R}, X_1)`. -/
 structure IsStripFunction (F : ℂ → C.SumSpace) (g : C₀(ℝ, X₀) × C₀(ℝ, X₁)) : Prop where
-  /-- `F` is holomorphic on the open strip and continuous on the closed strip. -/
+  /-- {name}`F` is holomorphic on the open strip and continuous on the closed strip. -/
   diffContOnCl : DiffContOnCl ℂ F (verticalStrip 0 1)
-  /-- `F` is bounded on the closed strip. -/
+  /-- {name}`F` is bounded on the closed strip. -/
   isBounded : Bornology.IsBounded (F '' verticalClosedStrip 0 1)
-  /-- On the line `re z = 0`, `F` takes the values of `g₀` in `X₀`. -/
+  /-- On the line {forward_lean}`re z = 0`, {name}`F` takes the values of $`g_0` in {lean}`X₀`. -/
   apply_mul_I (t : ℝ) : F (t * I) = C.fstToSum (g.1 t)
-  /-- On the line `re z = 1`, `F` takes the values of `g₁` in `X₁`. -/
+  /-- On the line {forward_lean}`re z = 1`, {name}`F` takes the values of $`g_1` in {lean}`X₁`. -/
   apply_one_add_mul_I (t : ℝ) : F (1 + t * I) = C.sndToSum (g.2 t)
 
 namespace IsStripFunction
 
 variable {C} {F G : ℂ → C.SumSpace} {g h : C₀(ℝ, X₀) × C₀(ℝ, X₁)}
 
-/-- `F` with boundary traces `g : C₀(ℝ, X₀) × C₀(ℝ, X₁)` is an admissible strip function if and
-only if it is a bounded-boundary strip function for `(g.1.toBCF, g.2.toBCF)`. -/
+/-- {name}`F` with boundary traces $`g : C_0(\mathbb{R}, X_0) \times C_0(\mathbb{R}, X_1)` is an
+admissible strip function if and only if it is a bounded-boundary strip function for
+{lean}`(g.1.toBCF, g.2.toBCF)`. -/
 theorem isBoundedStripFunction_iff :
     C.IsStripFunction F g ↔ C.IsBoundedStripFunction F (g.1.toBCF, g.2.toBCF) :=
   ⟨fun hF => ⟨hF.diffContOnCl, hF.isBounded, hF.apply_mul_I, hF.apply_one_add_mul_I⟩,
     fun hF => ⟨hF.diffContOnCl, hF.isBounded, hF.apply_mul_I, hF.apply_one_add_mul_I⟩⟩
 
-/-- Every admissible strip function with traces in `C₀` is a bounded-boundary strip function. -/
+/-- Every admissible strip function with traces in $`C_0` is a bounded-boundary strip function. -/
 theorem isBoundedStripFunction (hF : C.IsStripFunction F g) :
     C.IsBoundedStripFunction F (g.1.toBCF, g.2.toBCF) := isBoundedStripFunction_iff.1 hF
 
@@ -225,10 +250,11 @@ theorem add (hF : C.IsStripFunction F g) (hG : C.IsStripFunction G h) :
 theorem const_smul (hF : C.IsStripFunction F g) (c : ℂ) : C.IsStripFunction (c • F) (c • g) :=
   isBoundedStripFunction_iff.2 (by convert hF.isBoundedStripFunction.const_smul c <;> ext <;> simp)
 
-/-- Multiplying an admissible function by a scalar function `c`, holomorphic on the open strip,
-continuous up to its boundary and bounded on the closed strip, gives an admissible function. Its
-boundary traces are any `g'` with `g'₀ t = c (t * I) • g₀ t` and `g'₁ t = c (1 + t * I) • g₁ t`;
-they are supplied by the caller, since they vanish at infinity only as products. -/
+/-- Multiplying an admissible function by a scalar function {lean}`c`, holomorphic on the open
+strip, continuous up to its boundary and bounded on the closed strip, gives an admissible function.
+Its boundary traces are any {lean}`g'` with $`g'_0(t) = c(t \cdot I) \cdot g_0(t)` and
+$`g'_1(t) = c(1 + t \cdot I) \cdot g_1(t)`; they are supplied by the caller, since they vanish at
+infinity only as products. -/
 theorem smul (hF : C.IsStripFunction F g) {c : ℂ → ℂ} (hc : DiffContOnCl ℂ c (verticalStrip 0 1))
     {K : ℝ} (hK : ∀ z ∈ verticalClosedStrip 0 1, ‖c z‖ ≤ K) {g' : C₀(ℝ, X₀) × C₀(ℝ, X₁)}
     (hg'₀ : ∀ t, g'.1 t = c (t * I) • g.1 t) (hg'₁ : ∀ t, g'.2 t = c (1 + t * I) • g.2 t) :
@@ -239,15 +265,15 @@ theorem sub (hF : C.IsStripFunction F g) (hG : C.IsStripFunction G h) :
     C.IsStripFunction (F - G) (g - h) := by
   simpa [sub_eq_add_neg] using hF.add (hG.const_smul (-1))
 
-/-- **Three-lines bound.** On the closed strip, an admissible function with boundary traces
-`(g₀, g₁)` satisfies `‖F z‖ ≤ ‖g₀‖ ^ (1 - re z) * ‖g₁‖ ^ re z`. -/
+/-- *Three-lines bound.* On the closed strip, an admissible function with boundary traces
+$`(g_0, g_1)` satisfies `‖F z‖ ≤ ‖g₀‖ ^ (1 - re z) * ‖g₁‖ ^ re z`. -/
 theorem norm_le_rpow_mul_rpow (hF : C.IsStripFunction F g) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) : ‖F z‖ ≤ ‖g.1‖ ^ (1 - z.re) * ‖g.2‖ ^ z.re := by
   simpa [ZeroAtInftyContinuousMap.norm_toBCF_eq_norm] using
     hF.isBoundedStripFunction.norm_le_rpow_mul_rpow hz
 
-/-- **Maximum principle.** On the closed strip, an admissible function is bounded in the sum norm
-by the norm `max ‖g₀‖ ‖g₁‖` of its boundary traces. -/
+/-- *Maximum principle.* On the closed strip, an admissible function is bounded in the sum norm
+by the norm $`\max \|g_0\| \|g_1\|` of its boundary traces. -/
 theorem norm_le (hF : C.IsStripFunction F g) {z : ℂ} (hz : z ∈ verticalClosedStrip 0 1) :
     ‖F z‖ ≤ ‖g‖ :=
   (hF.norm_le_rpow_mul_rpow hz).trans (g.norm_fst_rpow_mul_norm_snd_rpow_le hz)
@@ -257,18 +283,18 @@ theorem eqOn (hF : C.IsStripFunction F g) (hG : C.IsStripFunction G g) :
     EqOn F G (verticalClosedStrip 0 1) :=
   hF.isBoundedStripFunction.eqOn hG.isBoundedStripFunction
 
-/-- **Boundary vanishing on `re z = 0`.** The values `F (t * I)` of an admissible function on the
-line `re z = 0` tend to `0` in the sum space as `|t| → ∞`, since they are the values of its trace
-`g₀ ∈ C₀(ℝ, X₀)`. -/
+/-- *Boundary vanishing on {forward_lean}`re z = 0`.* The values $`F(t \cdot I)` of an admissible
+function on the line {forward_lean}`re z = 0` tend to $`0` in the sum space as $`|t| \to \infty`,
+since they are the values of its trace $`g_0 \in C_0(\mathbb{R}, X_0)`. -/
 theorem tendsto_apply_mul_I (hF : C.IsStripFunction F g) :
     Tendsto (fun t : ℝ => F (t * I)) (cocompact ℝ) (𝓝 0) := by
   have h := (C.fstToSum.continuous.tendsto 0).comp (ZeroAtInftyContinuousMapClass.zero_at_infty g.1)
   rw [map_zero] at h
   exact h.congr fun t => (hF.apply_mul_I t).symm
 
-/-- **Boundary vanishing on `re z = 1`.** The values `F (1 + t * I)` of an admissible function on
-the line `re z = 1` tend to `0` in the sum space as `|t| → ∞`, since they are the values of its
-trace `g₁ ∈ C₀(ℝ, X₁)`. -/
+/-- *Boundary vanishing on {forward_lean}`re z = 1`.* The values $`F(1 + t \cdot I)` of an
+admissible function on the line {forward_lean}`re z = 1` tend to $`0` in the sum space as
+$`|t| \to \infty`, since they are the values of its trace $`g_1 \in C_0(\mathbb{R}, X_1)`. -/
 theorem tendsto_apply_one_add_mul_I (hF : C.IsStripFunction F g) :
     Tendsto (fun t : ℝ => F (1 + t * I)) (cocompact ℝ) (𝓝 0) := by
   have h := (C.sndToSum.continuous.tendsto 0).comp (ZeroAtInftyContinuousMapClass.zero_at_infty g.2)
@@ -278,11 +304,11 @@ theorem tendsto_apply_one_add_mul_I (hF : C.IsStripFunction F g) :
 end IsStripFunction
 
 variable {C} in
-/-- **Constant admissible functions.** A constant function `z ↦ v` on the strip is admissible
-with boundary traces `g` only when `v = 0` and `g = 0`: its values on the boundary lines do not
-vanish at infinity otherwise (`IsStripFunction.tendsto_apply_mul_I`). By contrast, the constant
-function with value in the intersection is a bounded-boundary strip function
-(`IsBoundedStripFunction.const`), whose traces need only be bounded. -/
+/-- *Constant admissible functions.* A constant function $`z \mapsto v` on the strip is admissible
+with boundary traces {lean}`g` only when $`v = 0` and $`g = 0`: its values on the boundary lines do
+not vanish at infinity otherwise ({name}`IsStripFunction.tendsto_apply_mul_I`). By contrast, the
+constant function with value in the intersection is a bounded-boundary strip function
+({name}`IsBoundedStripFunction.const`), whose traces need only be bounded. -/
 @[simp]
 theorem isStripFunction_const_iff {v : C.SumSpace} {g : C₀(ℝ, X₀) × C₀(ℝ, X₁)} :
     C.IsStripFunction (fun _ => v) g ↔ v = 0 ∧ g = 0 := by
@@ -294,10 +320,11 @@ theorem isStripFunction_const_iff {v : C.SumSpace} {g : C₀(ℝ, X₀) × C₀(
   · exact C.sndToSum_injective (by simpa [hv] using (hF.apply_one_add_mul_I t).symm)
 
 variable {C} in
-/-- **Gaussian damping of a bounded holomorphic function.** Let `Φ` be holomorphic on the strip,
-continuous and bounded on its closure, with values `f₀ t ∈ X₀` on the line `re z = 0` and
-`f₁ t ∈ X₁` on the line `re z = 1` for bounded continuous `f₀`, `f₁`. For `δ > 0` the function
-`exp (δ (z - θ)²) Φ z` is admissible, with the damped boundary values as traces. -/
+/-- *Gaussian damping of a bounded holomorphic function.* Let {lean}`Φ` be holomorphic on the strip,
+continuous and bounded on its closure, with values $`f_0 t \in X_0` on the line
+{forward_lean}`re z = 0` and $`f_1 t \in X_1` on the line {forward_lean}`re z = 1` for bounded
+continuous {lean}`f₀`, {lean}`f₁`. For $`\delta > 0` the function
+$`\exp (\delta (z - \theta)^2) \Phi z` is admissible, with the damped boundary values as traces. -/
 theorem isStripFunction_stripGaussian_smul {Φ : ℂ → C.SumSpace} {f₀ : ℝ →ᵇ X₀} {f₁ : ℝ →ᵇ X₁}
     {δ : ℝ} (hδ : 0 < δ) (θ : ℝ)
     (hΦ : DiffContOnCl ℂ Φ (verticalStrip 0 1))
@@ -320,8 +347,9 @@ theorem isStripFunction_stripGaussian_smul {Φ : ℂ → C.SumSpace} {f₀ : ℝ
 namespace IsBoundedStripFunction
 variable {C} {F : ℂ → C.SumSpace} {g : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)}
 
-/-- Damping a bounded-boundary strip function by `exp (δ (z - θ)²)` (`δ > 0`) yields an admissible
-strip function with `C₀` boundary traces of norm at most `exp (δ (|θ| + 1)²) ‖g‖`. -/
+/-- Damping a bounded-boundary strip function by $`\exp (\delta (z - \theta)^2)` ($`\delta > 0`)
+yields an admissible strip function with $`C_0` boundary traces of norm at most
+$`\exp (\delta (|\theta| + 1)^2) \|g\|`. -/
 theorem exists_isStripFunction_stripGaussian_smul_and_norm_le (hF : C.IsBoundedStripFunction F g)
     {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) : ∃ g' : C₀(ℝ, X₀) × C₀(ℝ, X₁),
       C.IsStripFunction (fun z => stripGaussian δ θ z • F z) g' ∧
@@ -336,10 +364,11 @@ end IsBoundedStripFunction
 
 /-! ### The space of boundary traces -/
 
-/-- The boundary traces `(g₀, g₁)` of the admissible functions of the complex method, a submodule
-of `C₀(ℝ, X₀) × C₀(ℝ, X₁)`. With the induced norm `max ‖g₀‖ ‖g₁‖` it is isometric to the space of
-admissible functions with the norm `max_j sup_t ‖F (j + i t)‖_{X_j}`, since an admissible function
-is determined by its traces (`CompatibleCouple.IsStripFunction.eqOn`). -/
+/-- The boundary traces $`(g_0, g_1)` of the admissible functions of the complex method, a submodule
+of $`C_0(\mathbb{R}, X_0) \times C_0(\mathbb{R}, X_1)`. With the induced norm
+$`\max \|g_0\| \|g_1\|` it is isometric to the space of admissible functions with the norm
+$`\max_j \sup_t \|F (j + i t)\|_{X_j}`, since an admissible function is determined by its traces
+({name}`CompatibleCouple.IsStripFunction.eqOn`). -/
 def stripTraces : Submodule ℂ (C₀(ℝ, X₀) × C₀(ℝ, X₁)) where
   carrier := {g | ∃ F, C.IsStripFunction F g}
   add_mem' := fun ⟨F, hF⟩ ⟨G, hG⟩ => ⟨F + G, hF.add hG⟩
@@ -350,16 +379,16 @@ variable {C} in
 theorem mem_stripTraces_iff {g : C₀(ℝ, X₀) × C₀(ℝ, X₁)} :
     g ∈ C.stripTraces ↔ ∃ F, C.IsStripFunction F g :=
   Iff.rfl
-/-- The values of the trace `g₀` on the line `re z = 0` are bounded by `‖g‖`. -/
+/-- The values of the trace $`g_0` on the line {forward_lean}`re z = 0` are bounded by $`\|g\|`. -/
 theorem norm_stripTraces_fst_apply_le (g : C.stripTraces) (t : ℝ) : ‖g.val.1 t‖ ≤ ‖g‖ :=
   (g.val.1.norm_coe_le_norm t).trans (norm_fst_le _)
-/-- The values of the trace `g₁` on the line `re z = 1` are bounded by `‖g‖`. -/
+/-- The values of the trace $`g_1` on the line {forward_lean}`re z = 1` are bounded by $`\|g\|`. -/
 theorem norm_stripTraces_snd_apply_le (g : C.stripTraces) (t : ℝ) : ‖g.val.2 t‖ ≤ ‖g‖ :=
   (g.val.2.norm_coe_le_norm t).trans (norm_snd_le _)
 
-/-- The admissible function with boundary traces `g`, extended by zero off the closed strip. On
-the closed strip it agrees with every admissible function with these traces
-(`CompatibleCouple.stripFunction_eq`). -/
+/-- The admissible function with boundary traces {lean}`g`, extended by zero off the closed strip.
+On the closed strip it agrees with every admissible function with these traces
+({forward}`CompatibleCouple.stripFunction_eq`). -/
 def stripFunction (g : C.stripTraces) : ℂ → C.SumSpace :=
   (verticalClosedStrip 0 1).indicator (mem_stripTraces_iff.1 g.property).choose
 
@@ -433,15 +462,15 @@ theorem stripFunction_smul (c : ℂ) (g : C.stripTraces) :
   · exact stripFunction_eq ((C.isStripFunction_stripFunction g).const_smul c) hz
   · simp [C.stripFunction_eq_zero _ hz]
 
-/-- The admissible function with traces `g` is bounded by `‖g‖` everywhere. -/
+/-- The admissible function with traces {lean}`g` is bounded by $`\|g\|` everywhere. -/
 theorem norm_stripFunction_le (g : C.stripTraces) (z : ℂ) : ‖C.stripFunction g z‖ ≤ ‖g‖ := by
   by_cases hz : z ∈ verticalClosedStrip 0 1
   · exact (C.isStripFunction_stripFunction g).norm_le hz
   · simp [C.stripFunction_eq_zero _ hz]
 
-/-- Evaluation `g ↦ F z` of the admissible function with traces `g` at a point `z`, a continuous
-linear map of norm at most one. It vanishes for `z` off the closed strip
-(`CompatibleCouple.stripEval_eq_zero`). -/
+/-- Evaluation $`g \mapsto F z` of the admissible function with traces $`g` at a point {lean}`z`, a
+continuous linear map of norm at most one. It vanishes for {lean}`z` off the closed strip
+({forward}`CompatibleCouple.stripEval_eq_zero`). -/
 def stripEval (z : ℂ) : C.stripTraces →L[ℂ] C.SumSpace :=
   LinearMap.mkContinuous
     { toFun g := C.stripFunction g z
@@ -462,8 +491,9 @@ theorem norm_stripEval_le (z : ℂ) : ‖C.stripEval z‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun g => by
     simpa using C.norm_stripFunction_le g z
 
-/-- The boundary traces of the admissible functions form a closed subspace when `X₀` and `X₁` are
-complete: a uniform limit of admissible functions on the closed strip is admissible. -/
+/-- The boundary traces of the admissible functions form a closed subspace when {lean}`X₀` and
+{lean}`X₁` are complete: a uniform limit of admissible functions on the closed strip is admissible.
+-/
 theorem isClosed_stripTraces [CompleteSpace X₀] [CompleteSpace X₁] :
     IsClosed (C.stripTraces : Set (C₀(ℝ, X₀) × C₀(ℝ, X₁))) := by
   refine IsSeqClosed.isClosed fun {u g} hu hlim => ?_
@@ -527,14 +557,14 @@ instance (z : ℂ) : IsClosed ((C.stripEval z).ker : Set C.stripTraces) :=
 
 /-! ### The complex interpolation space -/
 
-/-- The complex interpolation space `[X₀, X₁]_θ` of the couple, for `0 ≤ θ ≤ 1`: the quotient of
-the space of admissible functions (realised by their boundary traces, `stripTraces`) by those
-vanishing at `θ`, with the quotient norm
+/-- The complex interpolation space $`[X_0, X_1]_{\theta}` of the couple, for $`0 \le \theta \le 1`:
+the quotient of the space of admissible functions (realised by their boundary traces,
+{name}`stripTraces`) by those vanishing at {lean}`θ`, with the quotient norm
 `‖u‖_θ = inf {‖g‖ | F θ = u for the admissible function F with traces g}`
-(`ComplexMethodSpace.norm_lt_iff`). It is a Banach space when `X₀` and `X₁` are, and it embeds
-injectively into the sum space by `ComplexMethodSpace.toSum`. For `θ` outside `[0, 1]` the
-evaluation `stripEval θ` vanishes, so the space is zero
-(`ComplexMethodSpace.eq_zero_of_notMem`). -/
+({forward}`ComplexMethodSpace.norm_lt_iff`). It is a Banach space when {lean}`X₀` and {lean}`X₁`
+are, and it embeds injectively into the sum space by {forward}`ComplexMethodSpace.toSum`. For
+{lean}`θ` outside $`[0, 1]` the evaluation `stripEval θ` vanishes, so the space is zero
+({forward}`ComplexMethodSpace.eq_zero_of_notMem`). -/
 def ComplexMethodSpace (θ : ℝ) : Type _ :=
   C.stripTraces ⧸ (C.stripEval θ).ker
 
@@ -552,7 +582,7 @@ instance [CompleteSpace X₀] [CompleteSpace X₁] : CompleteSpace (C.ComplexMet
   inferInstanceAs (CompleteSpace (C.stripTraces ⧸ (C.stripEval θ).ker))
 
 variable (θ) in
-/-- The class in `[X₀, X₁]_θ` of the admissible function with boundary traces `g`. -/
+/-- The class in $`[X_0, X_1]_{\theta}` of the admissible function with boundary traces $`g`. -/
 def mk : C.stripTraces →L[ℂ] C.ComplexMethodSpace θ :=
   (C.stripEval θ).ker.mkQL
 
@@ -564,8 +594,8 @@ theorem mk_eq_mk_iff {g h : C.stripTraces} :
   rw [← sub_eq_zero, ← map_sub, ← sub_eq_zero (a := C.stripEval θ g), ← map_sub]
   exact Submodule.Quotient.mk_eq_zero _
 
-/-- The quotient norm of `[X₀, X₁]_θ`: `‖u‖_θ < r` exactly when `u` is the class of boundary
-traces of norm less than `r`. -/
+/-- The quotient norm of $`[X_0, X_1]_{\theta}`: $`\|u\|_{\theta} < r` exactly when {lean}`u` is the
+class of boundary traces of norm less than {lean}`r`. -/
 theorem norm_lt_iff {u : C.ComplexMethodSpace θ} {r : ℝ} :
     ‖u‖ < r ↔ ∃ g, mk θ g = u ∧ ‖g‖ < r :=
   QuotientAddGroup.norm_lt_iff
@@ -578,7 +608,7 @@ section Lift
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] [TopologicalSpace E]
 
 /-- A continuous linear map on admissible traces descends to the interpolation space when it
-vanishes on the traces whose value at `θ` is zero. -/
+vanishes on the traces whose value at {lean}`θ` is zero. -/
 def lift (A : C.stripTraces →L[ℂ] E) (hA : ∀ g, C.stripEval θ g = 0 → A g = 0) :
     C.ComplexMethodSpace θ →L[ℂ] E :=
   (C.stripEval θ).ker.liftQL A hA
@@ -600,8 +630,9 @@ theorem norm_lift {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
     (A : C.stripTraces →L[ℂ] E) (hA : ∀ g, C.stripEval θ g = 0 → A g = 0) :
     ‖lift A hA‖ = ‖A‖ := (C.stripEval θ).ker.norm_liftQL A hA
 
-/-- A map from `[X₀, X₁]_θ` has norm at most `K ≥ 0` when `‖T (mk θ g)‖ ≤ K ‖g‖` for all traces
-`g`, the norm of `[X₀, X₁]_θ` being the quotient norm. -/
+/-- A map from $`[X_0, X_1]_{\theta}` has norm at most $`K \ge 0` when
+$`\|T (mk \theta g)\| \le K \|g\|` for all traces $`g`, the norm of $`[X_0, X_1]_{\theta}` being the
+quotient norm. -/
 theorem opNorm_le_of_norm_apply_mk_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℂ E]
     {T : C.ComplexMethodSpace θ →L[ℂ] E} {K : ℝ} (hK : 0 ≤ K)
     (h : ∀ g, ‖T (mk θ g)‖ ≤ K * ‖g‖) : ‖T‖ ≤ K := by
@@ -609,7 +640,7 @@ theorem opNorm_le_of_norm_apply_mk_le {E : Type*} [SeminormedAddCommGroup E] [No
     simpa using congrArg T ((mk_eq_mk_iff (h := 0)).2 (by simpa using hg))) fun _ ↦ rfl, norm_lift]
   exact (T.comp (mk θ)).opNorm_le_bound hK h
 
-/-- The inclusion of `[X₀, X₁]_θ` into the sum space, `F ↦ F θ`. -/
+/-- The inclusion of $`[X_0, X_1]_{\theta}` into the sum space, $`F \mapsto F \theta`. -/
 def toSum : C.ComplexMethodSpace θ →L[ℂ] C.SumSpace :=
   (C.stripEval θ).ker.liftQL (C.stripEval θ) le_rfl
 
@@ -623,30 +654,30 @@ theorem toSum_injective : Function.Injective (toSum : C.ComplexMethodSpace θ �
   obtain ⟨h, rfl⟩ := mk_surjective v
   exact mk_eq_mk_iff.2 (by simpa using huv)
 
-/-- Elements of `[X₀, X₁]_θ` are determined by their images in the sum space. -/
+/-- Elements of $`[X_0, X_1]_{\theta}` are determined by their images in the sum space. -/
 @[ext]
 theorem ext {u v : C.ComplexMethodSpace θ} (h : toSum u = toSum v) : u = v :=
   toSum_injective h
 
-/-- For `θ` outside `[0, 1]`, the space `[X₀, X₁]_θ` is zero. -/
+/-- For {lean}`θ` outside $`[0, 1]`, the space $`[X_0, X_1]_{\theta}` is zero. -/
 theorem eq_zero_of_notMem (hθ : θ ∉ Icc 0 1) (u : C.ComplexMethodSpace θ) : u = 0 := by
   ext
   obtain ⟨g, rfl⟩ := mk_surjective u
   rw [toSum_mk, C.stripEval_eq_zero (by simpa using hθ), map_zero, zero_apply]
 
-/-- The inclusion of `[X₀, X₁]_θ` into the sum space does not increase norms. -/
+/-- The inclusion of $`[X_0, X_1]_{\theta}` into the sum space does not increase norms. -/
 theorem norm_toSum_le (u : C.ComplexMethodSpace θ) : ‖toSum u‖ ≤ ‖u‖ := by
   refine le_of_forall_gt fun r hr => ?_
   obtain ⟨g, rfl, hg⟩ := norm_lt_iff.1 hr
   rw [toSum_mk]
   exact ((C.stripEval θ).le_of_opNorm_le (C.norm_stripEval_le θ) g).trans_lt (by simpa using hg)
 
-/-- The inclusion of `[X₀, X₁]_θ` into the sum space has operator norm at most one. -/
+/-- The inclusion of $`[X_0, X_1]_{\theta}` into the sum space has operator norm at most one. -/
 theorem opNorm_toSum_le : ‖(toSum : C.ComplexMethodSpace θ →L[ℂ] C.SumSpace)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u => by simpa using norm_toSum_le u
 
-/-- An element of the sum space lies in `[X₀, X₁]_θ` exactly when it is the value at `θ` of an
-admissible function. -/
+/-- An element of the sum space lies in $`[X_0, X_1]_{\theta}` exactly when it is the value at
+{lean}`θ` of an admissible function. -/
 theorem exists_toSum_eq_iff (hθ : θ ∈ Icc 0 1) {u : C.SumSpace} :
     (∃ v : C.ComplexMethodSpace θ, toSum v = u) ↔
       ∃ F g, C.IsStripFunction F g ∧ F θ = u := by
@@ -658,8 +689,8 @@ theorem exists_toSum_eq_iff (hθ : θ ∈ Icc 0 1) {u : C.SumSpace} :
     exact ⟨mk θ ⟨g, F, hF⟩, by
       simpa using stripFunction_eq hF (by simpa using hθ)⟩
 
-/-- For `0 ≤ θ ≤ 1`, an admissible function `F` with boundary traces `g` and `F θ = u` bounds the
-norm of `u` by the norm of `g`. -/
+/-- For $`0 \le \theta \le 1`, an admissible function {name}`F` with boundary traces {lean}`g` and
+$`F \theta = u` bounds the norm of {lean}`u` by the norm of {lean}`g`. -/
 theorem norm_le_of_toSum_eq (hθ : θ ∈ Icc 0 1) {u : C.ComplexMethodSpace θ}
     {F : ℂ → C.SumSpace} {g : C₀(ℝ, X₀) × C₀(ℝ, X₁)} (hF : C.IsStripFunction F g)
     (hu : toSum u = F θ) : ‖u‖ ≤ ‖g‖ := by
@@ -667,8 +698,8 @@ theorem norm_le_of_toSum_eq (hθ : θ ∈ Icc 0 1) {u : C.ComplexMethodSpace θ}
     rw [hu, toSum_mk, stripEval_apply, stripFunction_eq hF (by simpa using hθ)]
   exact this ▸ norm_mk_le _
 
-/-- **Bergh–Löfström, Lemma 4.2.1.** For `0 ≤ θ ≤ 1`, a bounded-boundary strip function `F` with
-traces `g` and `F θ = toSum u` bounds `‖u‖_θ` by `‖g‖`. -/
+/-- *Bergh–Löfström, Lemma 4.2.1.* For $`0 \le \theta \le 1`, a bounded-boundary strip function
+{name}`F` with traces {lean}`g` and {lean}`F θ = toSum u` bounds $`\|u\|_{\theta}` by $`\|g\|`. -/
 theorem norm_le_of_isBoundedStripFunction (hθ : θ ∈ Icc 0 1) {u : C.ComplexMethodSpace θ}
     {F : ℂ → C.SumSpace} {g : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)} (hF : C.IsBoundedStripFunction F g)
     (hu : toSum u = F θ) : ‖u‖ ≤ ‖g‖ := by
@@ -698,7 +729,8 @@ theorem stripGaussianSMul_mem_stripTraces {δ : ℝ} (hδ : 0 < δ) (θ : ℝ)
   mem_stripTraces_iff.2 ⟨_, isStripFunction_stripGaussian_smul hδ θ hΦ hb h₀ h₁⟩
 
 variable {C} in
-/-- For `0 ≤ θ ≤ 1`, the Gaussian-damped traces of `Φ` evaluate at `θ` to `Φ θ`. -/
+/-- For $`0 \le \theta \le 1`, the Gaussian-damped traces of {lean}`Φ` evaluate at {lean}`θ` to
+{lean}`Φ θ`. -/
 theorem stripEval_stripGaussianSMul {δ : ℝ} (hδ : 0 < δ) {θ : ℝ} (hθ : θ ∈ Icc 0 1)
     (hΦ : DiffContOnCl ℂ Φ (verticalStrip 0 1))
     (hb : Bornology.IsBounded (Φ '' verticalClosedStrip 0 1))
@@ -716,8 +748,8 @@ private theorem isBounded_image_const (x : C.inter) :
     Bornology.IsBounded ((fun _ : ℂ => C.fstToSum (C.interFst x)) '' verticalClosedStrip 0 1) :=
   isBounded_iff_forall_norm_le.2 ⟨_, by rintro _ ⟨z, -, rfl⟩; rfl⟩
 
-/-- The continuous linear map sending `x ∈ X₀ ∩ X₁` to the admissible boundary trace of
-`z ↦ exp (δ (z - θ)²) x` (`δ > 0`, `θ : ℝ`). -/
+/-- The continuous linear map sending $`x \in X_0 \cap X_1` to the admissible boundary trace of
+$`z \mapsto \exp (\delta (z - \theta)^2) x` ($`\delta > 0`, $`\theta : \mathbb{R}`). -/
 def gaussianTrace {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) : C.inter →L[ℂ] C.stripTraces :=
   (LinearMap.mkContinuous
       { toFun x := (stripGaussianSMul hδ θ 0 (.const ℝ (C.interFst x)),
@@ -747,14 +779,16 @@ def gaussianTrace {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) : C.inter →L[ℂ] C.str
       exp ((δ : ℂ) * (1 + t * I - θ) ^ 2) • C.interSnd x := by
   simp [gaussianTrace, stripGaussian_apply]
 
-/-- `C.gaussianTrace hδ θ x` is the admissible boundary trace of `z ↦ exp (δ (z - θ)²) x`. -/
+/-- {lean}`C.gaussianTrace hδ θ x` is the admissible boundary trace of
+$`z \mapsto \exp (\delta (z - \theta)^2) x`. -/
 theorem isStripFunction_gaussianTrace {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) (x : C.inter) :
     C.IsStripFunction (fun z => stripGaussian δ θ z • C.fstToSum (C.interFst x))
       (C.gaussianTrace hδ θ x) :=
   isStripFunction_stripGaussian_smul hδ θ diffContOnCl_const (C.isBounded_image_const x)
     (fun _ => rfl) fun _ => C.fstToSum_interFst x
 
-/-- Evaluating `C.gaussianTrace hδ θ x` at `z` on the closed strip yields `exp (δ (z - θ)²) x`. -/
+/-- Evaluating {lean}`C.gaussianTrace hδ θ x` at {lean}`z` on the closed strip yields
+$`\exp (\delta (z - \theta)^2) x`. -/
 theorem stripEval_gaussianTrace {δ : ℝ} (hδ : 0 < δ) (θ : ℝ) (x : C.inter) {z : ℂ}
     (hz : z ∈ verticalClosedStrip 0 1) : C.stripEval z (C.gaussianTrace hδ θ x) =
       exp ((δ : ℂ) * (z - θ) ^ 2) • C.fstToSum (C.interFst x) := by
@@ -766,33 +800,33 @@ namespace ComplexMethodSpace
 variable {C}
 
 variable (θ : ℝ) in
-/-- The inclusion of the intersection `X₀ ∩ X₁` into `[X₀, X₁]_θ`, the class of the admissible
-function `exp ((z - θ)²) x`. For `0 ≤ θ ≤ 1` it lies over the inclusion of the intersection into
-the sum space (`ComplexMethodSpace.toSum_ofInter`) and does not increase norms
-(`ComplexMethodSpace.norm_ofInter_le`). -/
+/-- The inclusion of the intersection $`X_0 \cap X_1` into $`[X_0, X_1]_{\theta}`, the class of the
+admissible function $`\exp ((z - \theta)^2) x`. For $`0 \le \theta \le 1` it lies over the inclusion
+of the intersection into the sum space ({forward}`ComplexMethodSpace.toSum_ofInter`) and does not
+increase norms ({forward}`ComplexMethodSpace.norm_ofInter_le`). -/
 def ofInter : C.inter →L[ℂ] C.ComplexMethodSpace θ := (mk θ).comp (C.gaussianTrace one_pos θ)
 
-/-- For `0 ≤ θ ≤ 1`, the inclusion of the intersection into `[X₀, X₁]_θ` lies over its inclusion
-into the sum space. -/
+/-- For $`0 \le \theta \le 1`, the inclusion of the intersection into $`[X_0, X_1]_{\theta}` lies
+over its inclusion into the sum space. -/
 @[simp]
 theorem toSum_ofInter {θ : ℝ} (hθ : θ ∈ Icc 0 1) (x : C.inter) :
     toSum (ofInter θ x) = C.fstToSum (C.interFst x) := by
   simpa [ofInter] using C.stripEval_gaussianTrace one_pos θ x (z := θ) (by simpa using hθ)
 
-/-- For `0 ≤ θ ≤ 1`, the intersection embeds into `[X₀, X₁]_θ` without increasing norms:
-`‖x‖_θ ≤ max ‖x‖_{X₀} ‖x‖_{X₁}`. -/
+/-- For $`0 \le \theta \le 1`, the intersection embeds into $`[X_0, X_1]_{\theta}` without
+increasing norms: $`\|x\|_{\theta} \le \max \|x\|_{X_0} \|x\|_{X_1}`. -/
 theorem norm_ofInter_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) (x : C.inter) : ‖ofInter θ x‖ ≤ ‖x‖ :=
   (norm_le_of_isBoundedStripFunction hθ (IsBoundedStripFunction.const x) (toSum_ofInter hθ x)).trans
     (norm_prod_le_iff.2 ⟨(BoundedContinuousFunction.norm_const_le _).trans (C.norm_interFst_le x),
       (BoundedContinuousFunction.norm_const_le _).trans (C.norm_interSnd_le x)⟩)
 
-/-- For `0 ≤ θ ≤ 1`, the inclusion of the intersection into `[X₀, X₁]_θ` has operator norm at
-most one. -/
+/-- For $`0 \le \theta \le 1`, the inclusion of the intersection into $`[X_0, X_1]_{\theta}` has
+operator norm at most one. -/
 theorem opNorm_ofInter_le {θ : ℝ} (hθ : θ ∈ Icc 0 1) :
     ‖(ofInter θ : C.inter →L[ℂ] C.ComplexMethodSpace θ)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by simpa using norm_ofInter_le hθ x
 
-/-- The contractive injection `[X₀, X₁]_0 →L[ℂ] X₀`, sending the class of `g` to `g₀ 0`. -/
+/-- The contractive injection `[X₀, X₁]_0 →L[ℂ] X₀`, sending the class of $`g` to $`g_0 0`. -/
 def toFst : C.ComplexMethodSpace 0 →L[ℂ] X₀ :=
   lift ((ZeroAtInftyContinuousMap.evalCLM ℂ 0).comp
       ((ContinuousLinearMap.fst ℂ C₀(ℝ, X₀) C₀(ℝ, X₁)).comp C.stripTraces.subtypeL))
@@ -812,7 +846,7 @@ theorem norm_toFst_le (u : C.ComplexMethodSpace 0) : ‖toFst u‖ ≤ ‖u‖ :
 @[simp] theorem toFst_ofInter (x : C.inter) : toFst (ofInter 0 x) = C.interFst x :=
   C.fstToSum_injective <| by rw [fstToSum_toFst, toSum_ofInter ⟨le_rfl, zero_le_one⟩]
 
-/-- The contractive injection `[X₀, X₁]_1 →L[ℂ] X₁`, sending the class of `g` to `g₁ 0`. -/
+/-- The contractive injection `[X₀, X₁]_1 →L[ℂ] X₁`, sending the class of $`g` to $`g_1 0`. -/
 def toSnd : C.ComplexMethodSpace 1 →L[ℂ] X₁ :=
   lift ((ZeroAtInftyContinuousMap.evalCLM ℂ 0).comp
       ((ContinuousLinearMap.snd ℂ C₀(ℝ, X₀) C₀(ℝ, X₁)).comp C.stripTraces.subtypeL))
@@ -833,8 +867,8 @@ theorem norm_toSnd_le (u : C.ComplexMethodSpace 1) : ‖toSnd u‖ ≤ ‖u‖ :
   C.sndToSum_injective <| by
     rw [sndToSum_toSnd, toSum_ofInter ⟨zero_le_one, le_rfl⟩, C.fstToSum_interFst]
 
-/-- For the couple `(X, X)`, the norm of `[X, X]_θ` is the norm of `X`: the inclusion into the sum
-space, which is `X`, is an isometry. -/
+/-- For the couple $`(X, X)`, the norm of $`[X, X]_{\theta}` is the norm of {lean}`X`: the inclusion
+into the sum space, which is {lean}`X`, is an isometry. -/
 theorem norm_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {θ : ℝ}
     (u : (refl ℂ X).ComplexMethodSpace θ) : ‖u‖ = ‖toSum u‖ := by
   by_cases hθ : θ ∈ Icc 0 1
@@ -849,9 +883,9 @@ theorem norm_refl {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {θ : �
       _ = ‖toSum u‖ := by simp [x, norm_refl_sumSpaceEmbed]
   · simp [eq_zero_of_notMem hθ u]
 
-/-- For `0 ≤ θ ≤ 1`, the complex interpolation space of the couple `(X, X)` is `X` itself:
-`[X, X]_θ ≃ₗᵢ[ℂ] X`, sending `u` to the element of `X` that it represents
-(`ComplexMethodSpace.reflEquiv_apply`). -/
+/-- For $`0 \le \theta \le 1`, the complex interpolation space of the couple $`(X, X)` is {lean}`X`
+itself: `[X, X]_θ ≃ₗᵢ[ℂ] X`, sending $`u` to the element of {lean}`X` that it represents
+({forward}`ComplexMethodSpace.reflEquiv_apply`). -/
 def reflEquiv {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {θ : ℝ}
     (hθ : θ ∈ Icc 0 1) : (refl ℂ X).ComplexMethodSpace θ ≃ₗᵢ[ℂ] X :=
   LinearIsometryEquiv.ofSurjective
@@ -866,7 +900,8 @@ theorem reflEquiv_apply {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {
     reflEquiv hθ u = (refl ℂ X).sumSpaceEmbed (toSum u) :=
   (rfl)
 
-/-- The inverse of `ComplexMethodSpace.reflEquiv` sends `x` to the class of `x` in the sum space. -/
+/-- The inverse of {name}`ComplexMethodSpace.reflEquiv` sends {lean}`x` to the class of {lean}`x` in
+the sum space. -/
 @[simp]
 theorem toSum_reflEquiv_symm_apply {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {θ : ℝ}
     (hθ : θ ∈ Icc 0 1) (x : X) :

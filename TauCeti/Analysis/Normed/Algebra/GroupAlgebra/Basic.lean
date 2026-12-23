@@ -8,50 +8,64 @@ module
 public import Mathlib.Algebra.Star.StarAlgHom
 public import TauCeti.MeasureTheory.Group.Convolution.Pointwise
 public import TauCeti.MeasureTheory.Group.Convolution.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L¹` group convolution Banach `⋆`-algebra
+# The $`L^1` group convolution Banach $`\star`-algebra
 
-For a topological group `G` equipped with a left-invariant Borel measure `μ` that is locally finite
-and inner regular for compact sets of finite measure (in particular, any regular left Haar measure
-on a locally compact group, without assuming σ-compactness or second countability) and an `RCLike`
-scalar field `𝕜` (such as `ℝ` or `ℂ`), this file equips `Lp 𝕜 1 μ` with its group convolution
-algebra structure.
+For a topological group $`G` equipped with a left-invariant Borel measure $`\mu` that is locally
+finite and inner regular for compact sets of finite measure (in particular, any regular left Haar
+measure on a locally compact group, without assuming σ-compactness or second countability) and an
+{name}`RCLike` scalar field $`\mathbb{k}` (such as $`\mathbb{R}` or $`\mathbb{C}`), this file equips
+$`\operatorname{Lp}(\mathbb{k}, 1, \mu)` with its group convolution algebra structure.
 
-Because `Lp 𝕜 1 μ` already carries the pointwise conjugation `Star` instance, we package elements
-of the group algebra in a one-field wrapper `TauCeti.L1GroupAlgebra 𝕜 μ` with projections
-`L1GroupAlgebra.toConv` and `L1GroupAlgebra.ofConv`, matching
-`TauCeti.CStarAction.ConvolutionAlgebra`:
+Because $`\operatorname{Lp}(\mathbb{k}, 1, \mu)` already carries the pointwise conjugation
+{name}`Star` instance, we package elements of the group algebra in a one-field wrapper
+{forward}`TauCeti.L1GroupAlgebra` 𝕜 μ with projections
+{forward (full := TauCeti.L1GroupAlgebra.toConv)}`L1GroupAlgebra.toConv` and
+{forward (full := TauCeti.L1GroupAlgebra.ofConv)}`L1GroupAlgebra.ofConv`, matching
+{name (scope := "TauCeti.Analysis.CStarAlgebra.Action.Convolution.Algebra")}`TauCeti.CStarAction.ConvolutionAlgebra`:
 
-* **Banach space structure:** `L1GroupAlgebra 𝕜 μ` inherits `NormedAddCommGroup`, `NormedSpace 𝕜`,
-  and `CompleteSpace` along `L1GroupAlgebra.linearIsometryEquiv 𝕜 𝕜 μ`.
-* **Convolution product (`NonUnitalNormedRing`):** Multiplication is defined via the operator-valued
-  Bochner integral `MeasureTheory.Lp.convolutionL μ 1 ENNReal.one_ne_top`, giving associativity,
-  submultiplicativity `‖f * g‖ ≤ ‖f‖ * ‖g‖`, and multiplicativity of the Haar integral
-  `L1GroupAlgebra.integralNonUnitalAlgHom` without any Fubini or Hausdorff assumption.
-* **Pointwise convolution formulas:** When `G` is locally compact Hausdorff and `μ` is a regular
-  left Haar measure, `(f * g).ofConv` is represented `μ`-almost everywhere both by the left-hand
-  formula `x ↦ ∫ y, f.ofConv y * g.ofConv (y⁻¹ * x) ∂μ` (`L1GroupAlgebra.ofConv_mul_ae_eq`) and by
-  the modular right-hand formula
-  `x ↦ ∫ z, (Measure.modularCharacter z : ℝ) • (f.ofConv (x * z⁻¹) * g.ofConv z) ∂μ`
-  (`L1GroupAlgebra.ofConv_mul_ae_eq_modularCharacter`).
-* **Modular involution (`StarRing`, `NormedStarGroup`, `StarModule 𝕜`):** On a locally compact group
-  with regular left Haar measure `μ`, `star f` is `Lp.modularInversion μ 1 𝕜 (star f.ofConv)`,
-  represented `μ`-almost everywhere by `x ↦ (Measure.modularCharacter x : ℝ) • star (f.ofConv x⁻¹)`.
-  It is an isometric conjugate-linear anti-automorphism of `L1GroupAlgebra 𝕜 μ` intertwining left
-  and right translations (`L1GroupAlgebra.star_leftTranslation`,
-  `L1GroupAlgebra.star_rightTranslation`) and making Haar integration a `⋆`-homomorphism
-  (`L1GroupAlgebra.integralStarAlgHom`).
-* **Comparison of regular Haar normalizations:** Any two regular left Haar measures `μ` and `ν` on
-  `G` yield a canonical isometric `⋆`-algebra isomorphism
-  `L1GroupAlgebra.haarStarAlgEquiv 𝕜 μ ν : L1GroupAlgebra 𝕜 μ ≃⋆ₐ[𝕜] L1GroupAlgebra 𝕜 ν`
+* *Banach space structure:* {forward}`TauCeti.L1GroupAlgebra` 𝕜 μ inherits
+  {name}`NormedAddCommGroup`, {forward_lean}`NormedSpace 𝕜`, and {name}`CompleteSpace` along
+  {forward}`TauCeti.L1GroupAlgebra.linearIsometryEquiv` 𝕜 𝕜 μ.
+* *Convolution product ({name}`NonUnitalNormedRing`):* Multiplication is defined via the
+  operator-valued Bochner integral {name}`MeasureTheory.Lp.convolutionL` applied to μ, $`1` and
+  {name}`ENNReal.one_ne_top`, giving associativity, submultiplicativity
+  $`\|f \cdot g\| \le \|f\| \cdot \|g\|`, and multiplicativity of the Haar integral
+  {forward (full := TauCeti.L1GroupAlgebra.integralNonUnitalAlgHom)}`L1GroupAlgebra.integralNonUnitalAlgHom`
+  without any Fubini or Hausdorff assumption.
+* *Pointwise convolution formulas:* When $`G` is locally compact Hausdorff and $`\mu` is a regular
+  left Haar measure, the {forward}`TauCeti.L1GroupAlgebra.ofConv` projection of $`f * g` is
+  represented $`\mu`-almost everywhere both by the left-hand formula
+  $`x \mapsto \int f(y)\, g(y^{-1} x)\, d\mu(y)`
+  ({forward (full := TauCeti.L1GroupAlgebra.ofConv_mul_ae_eq)}`L1GroupAlgebra.ofConv_mul_ae_eq`) and
+  by the modular right-hand formula
+  $`x \mapsto \int \operatorname{modularCharacter}(z) \cdot (f(x z^{-1})\, g(z))\, d\mu(z)`
+  ({forward (full := TauCeti.L1GroupAlgebra.ofConv_mul_ae_eq_modularCharacter)}`L1GroupAlgebra.ofConv_mul_ae_eq_modularCharacter`).
+* *Modular involution ({name}`StarRing`, {name}`NormedStarGroup`, {forward_lean}`StarModule 𝕜`):* On
+  a locally compact group with regular left Haar measure $`\mu`, $`\operatorname{star}(f)` is the
+  image of the pointwise {name}`star` of $`f` under {name}`MeasureTheory.Lp.modularInversion` (with
+  $`\mu`, $`1`, $`\mathbb{k}`), represented $`\mu`-almost everywhere by
+  $`x \mapsto \operatorname{modularCharacter}(x) \cdot \operatorname{star}(f(x^{-1}))`. It is an
+  isometric conjugate-linear anti-automorphism of {forward}`TauCeti.L1GroupAlgebra` 𝕜 μ intertwining
+  left and right translations
+  ({forward (full := TauCeti.L1GroupAlgebra.star_leftTranslation)}`L1GroupAlgebra.star_leftTranslation`,
+  {forward (full := TauCeti.L1GroupAlgebra.star_rightTranslation)}`L1GroupAlgebra.star_rightTranslation`)
+  and making Haar integration a $`\star`-homomorphism
+  ({forward (full := TauCeti.L1GroupAlgebra.integralStarAlgHom)}`L1GroupAlgebra.integralStarAlgHom`).
+* *Comparison of regular Haar normalizations:* Any two regular left Haar measures $`\mu` and $`\nu`
+  on $`G` yield a canonical isometric $`\star`-algebra isomorphism
+  {forward_lean (ns := TauCeti)}`L1GroupAlgebra.haarStarAlgEquiv 𝕜 μ ν : L1GroupAlgebra 𝕜 μ ≃⋆ₐ[𝕜] L1GroupAlgebra 𝕜 ν`
   preserving norm and Haar integral and intertwining left and right translations.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §2.5.
-* E. Hewitt and K. A. Ross, *Abstract Harmonic Analysis*, Vol. I, 2nd ed., Springer (1979), §20.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, Clarendon Press (2000), §3.3.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §2.5.
+* E. Hewitt and K. A. Ross, _Abstract Harmonic Analysis_, Vol. I, 2nd ed., Springer (1979), §20.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, Clarendon Press (2000), §3.3.
 -/
 
 public section
@@ -63,16 +77,17 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The `L¹` group convolution algebra of a group `G` with respect to a measure `μ` and scalars `𝕜`,
-whose underlying Banach space is `Lp 𝕜 1 μ` (`G →₁[μ] 𝕜`), equipped with convolution as
-multiplication and the modular involution `x ↦ c(x) • star (f x⁻¹)` as `star`. Use
-`L1GroupAlgebra.toConv` and `L1GroupAlgebra.ofConv` to pass to and from `Lp 𝕜 1 μ`, whose own `star`
-is pointwise conjugation. -/
+/-- The $`L^1` group convolution algebra of a group {lean}`G` with respect to a measure {lean}`μ`
+and scalars {lean}`𝕜`, whose underlying Banach space is {lean}`Lp 𝕜 1 μ` ({lean}`G →₁[μ] 𝕜`),
+equipped with convolution as multiplication and the modular involution
+$`x \mapsto c(x) \cdot \operatorname{star}(f(x^{-1}))` as {name}`star`. Use
+{forward}`L1GroupAlgebra.toConv` and {forward}`L1GroupAlgebra.ofConv` to pass to and from
+{lean}`Lp 𝕜 1 μ`, whose own {name}`star` is pointwise conjugation. -/
 structure L1GroupAlgebra {G : Type*} [MeasurableSpace G] (𝕜 : Type*) [NormedAddCommGroup 𝕜]
     (μ : Measure G) where
-  /-- Regard an `L¹` equivalence class as an element of the group convolution algebra. -/
+  /-- Regard an $`L^1` equivalence class as an element of the group convolution algebra. -/
   toConv ::
-  /-- The underlying `L¹` equivalence class of an element of the group convolution algebra. -/
+  /-- The underlying $`L^1` equivalence class of an element of the group convolution algebra. -/
   ofConv : Lp 𝕜 1 μ
 
 namespace L1GroupAlgebra
@@ -102,7 +117,8 @@ theorem ext {f g : L1GroupAlgebra 𝕜 μ} (h : f.ofConv = g.ofConv) : f = g :=
   ofConv_injective h
 
 variable (𝕜 μ) in
-/-- `L1GroupAlgebra.ofConv` and `L1GroupAlgebra.toConv` as an equivalence with `Lp 𝕜 1 μ`. -/
+/-- {name}`L1GroupAlgebra.ofConv` and {name}`L1GroupAlgebra.toConv` as an equivalence with
+{lean}`Lp 𝕜 1 μ`. -/
 def equiv : L1GroupAlgebra 𝕜 μ ≃ Lp 𝕜 1 μ where
   toFun := ofConv
   invFun := toConv
@@ -121,7 +137,7 @@ instance : AddCommGroup (L1GroupAlgebra 𝕜 μ) :=
   (equiv 𝕜 μ).addCommGroup
 
 variable (𝕜 μ) in
-/-- `L1GroupAlgebra.ofConv` as an additive equivalence with `Lp 𝕜 1 μ`. -/
+/-- {name}`L1GroupAlgebra.ofConv` as an additive equivalence with {lean}`Lp 𝕜 1 μ`. -/
 def addEquiv : L1GroupAlgebra 𝕜 μ ≃+ Lp 𝕜 1 μ where
   __ := equiv 𝕜 μ
   map_add' _ _ := rfl
@@ -149,7 +165,8 @@ theorem norm_ofConv (f : L1GroupAlgebra 𝕜 μ) : ‖f.ofConv‖ = ‖f‖ :=
 theorem norm_toConv (f : Lp 𝕜 1 μ) : ‖(toConv f : L1GroupAlgebra 𝕜 μ)‖ = ‖f‖ :=
   (rfl)
 
-/-- The `L¹` norm of `f : L1GroupAlgebra 𝕜 μ` is the Haar integral of `‖f.ofConv ·‖`. -/
+/-- The $`L^1` norm of {lean}`f : L1GroupAlgebra 𝕜 μ` is the Haar integral of
+{lean}`fun x ↦ ‖f.ofConv x‖`. -/
 theorem norm_eq_integral_norm (f : L1GroupAlgebra 𝕜 μ) :
     ‖f‖ = ∫ x, ‖f.ofConv x‖ ∂μ :=
   L1.norm_eq_integral_norm f.ofConv
@@ -203,7 +220,8 @@ theorem toConv_sub (f g : Lp 𝕜 1 μ) :
     (toConv (f - g) : L1GroupAlgebra 𝕜 μ) = toConv f - toConv g :=
   (rfl)
 
-/-- Package an integrable function `f : G → 𝕜` as an element of `L1GroupAlgebra 𝕜 μ`. -/
+/-- Package an integrable function $`f : G \to \mathbb{k}` as an element of
+{lean}`L1GroupAlgebra 𝕜 μ`. -/
 def ofIntegrable {f : G → 𝕜} (hf : Integrable f μ) : L1GroupAlgebra 𝕜 μ :=
   toConv (hf.toL1 f)
 
@@ -247,7 +265,7 @@ instance [NormedRing R] [NormedRing S] [NormedAddCommGroup 𝕜] [Module R 𝕜]
   smul_comm r s f := by ext1; exact smul_comm r s f.ofConv
 
 variable (R 𝕜 μ) in
-/-- `L1GroupAlgebra.ofConv` as a linear isometry equivalence with `Lp 𝕜 1 μ`. -/
+/-- {name}`L1GroupAlgebra.ofConv` as a linear isometry equivalence with {lean}`Lp 𝕜 1 μ`. -/
 def linearIsometryEquiv [NormedField R] [NormedAddCommGroup 𝕜] [NormedSpace R 𝕜] :
     L1GroupAlgebra 𝕜 μ ≃ₗᵢ[R] Lp 𝕜 1 μ where
   __ := addEquiv 𝕜 μ
@@ -271,7 +289,8 @@ instance [NormedField R] [NormedAddCommGroup 𝕜] [NormedSpace R 𝕜] :
     exact norm_smul_le r f.ofConv
 
 variable (𝕜 μ) in
-/-- Integration against `μ` as a continuous `𝕜`-linear functional on `L1GroupAlgebra 𝕜 μ`. -/
+/-- Integration against {lean}`μ` as a continuous {lean}`𝕜`-linear functional on
+{lean}`L1GroupAlgebra 𝕜 μ`. -/
 def integralCLM [RCLike 𝕜] : L1GroupAlgebra 𝕜 μ →L[𝕜] 𝕜 :=
   (L1.integralCLM' (μ := μ) 𝕜).comp
     (linearIsometryEquiv 𝕜 𝕜 μ).toContinuousLinearEquiv.toContinuousLinearMap
@@ -283,7 +302,7 @@ theorem integralCLM_apply [RCLike 𝕜] (f : L1GroupAlgebra 𝕜 μ) :
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, linearIsometryEquiv_apply,
     ← L1.integral_eq', L1.integral_eq_integral]
 
-/-- Integration against `μ` on `L1GroupAlgebra 𝕜 μ` has operator norm at most `1`. -/
+/-- Integration against {lean}`μ` on {lean}`L1GroupAlgebra 𝕜 μ` has operator norm at most $`1`. -/
 theorem norm_integralCLM_le [RCLike 𝕜] : ‖integralCLM 𝕜 μ‖ ≤ 1 :=
   (integralCLM 𝕜 μ).opNorm_le_bound zero_le_one fun f ↦ by
     rw [integralCLM_apply, ← L1.integral_eq_integral, one_mul, norm_def]
@@ -317,7 +336,8 @@ theorem toConv_convolutionL (f g : Lp 𝕜 1 μ) :
       toConv f * toConv g :=
   (rfl)
 
-/-- **Submultiplicativity of group convolution** on `L1GroupAlgebra 𝕜 μ`: `‖f * g‖ ≤ ‖f‖ * ‖g‖`. -/
+/-- *Submultiplicativity of group convolution* on {lean}`L1GroupAlgebra 𝕜 μ`:
+$`\|f \cdot g\| \le \|f\| \cdot \|g\|`. -/
 theorem norm_mul_le (f g : L1GroupAlgebra 𝕜 μ) : ‖f * g‖ ≤ ‖f‖ * ‖g‖ :=
   Lp.norm_convolutionL_apply_le f.ofConv g.ofConv
 
@@ -352,7 +372,8 @@ theorem integral_mul (f g : L1GroupAlgebra 𝕜 μ) :
   simpa only [ofConv_mul, smul_eq_mul] using Lp.integral_convolutionL f.ofConv g.ofConv
 
 variable (𝕜 μ) in
-/-- Haar integration as a nonunital `𝕜`-algebra homomorphism `L1GroupAlgebra 𝕜 μ →ₙₐ[𝕜] 𝕜`. -/
+/-- Haar integration as a nonunital {lean}`𝕜`-algebra homomorphism
+{lean}`L1GroupAlgebra 𝕜 μ →ₙₐ[𝕜] 𝕜`. -/
 def integralNonUnitalAlgHom : L1GroupAlgebra 𝕜 μ →ₙₐ[𝕜] 𝕜 where
   toFun f := integralCLM 𝕜 μ f
   map_mul' f g := by
@@ -384,17 +405,20 @@ variable {G 𝕜 : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {μ : Measure G} [μ.IsHaarMeasure] [μ.Regular]
   [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
 
-/-- **Left-hand pointwise convolution formula.** On a locally compact Hausdorff group `G` with a
-regular left Haar measure `μ` (without σ-compactness or second countability), `(f * g).ofConv`
-agrees `μ`-almost everywhere with `x ↦ ∫ y, f.ofConv y * g.ofConv (y⁻¹ * x) ∂μ`. -/
+/-- *Left-hand pointwise convolution formula.* On a locally compact Hausdorff group {lean}`G` with a
+regular left Haar measure {lean}`μ` (without σ-compactness or second countability),
+{lean}`(f * g).ofConv` agrees {lean}`μ`-almost everywhere with
+$`x \mapsto \int f(y)\, g(y^{-1} x)\, d\mu(y)`. -/
 theorem ofConv_mul_ae_eq (f g : L1GroupAlgebra 𝕜 μ) :
     (f * g).ofConv =ᵐ[μ] fun x ↦ ∫ y, f.ofConv y * g.ofConv (y⁻¹ * x) ∂μ := by
   simpa only [ofConv_mul, smul_eq_mul] using
     Lp.convolutionL_ae_eq (hp := ENNReal.one_ne_top) f.ofConv g.ofConv
 
-/-- **Right-hand modular pointwise convolution formula.** On a locally compact Hausdorff group `G`
-with regular left Haar measure `μ`, `(f * g).ofConv` agrees `μ`-almost everywhere with
-`x ↦ ∫ z, (Measure.modularCharacter z : ℝ) • (f.ofConv (x * z⁻¹) * g.ofConv z) ∂μ`. -/
+/-- *Right-hand modular pointwise convolution formula.* On a locally compact Hausdorff group
+{lean}`G` with regular left Haar measure {lean}`μ`, {lean}`(f * g).ofConv` agrees {lean}`μ`-almost
+everywhere with
+$`x \mapsto \int \operatorname{modularCharacter}(z) \cdot (f(x z^{-1})\, g(z))\, d\mu(z)`.
+-/
 theorem ofConv_mul_ae_eq_modularCharacter (f g : L1GroupAlgebra 𝕜 μ) :
     (f * g).ofConv =ᵐ[μ]
       fun x ↦ ∫ z, (modularCharacter z : ℝ) • (f.ofConv (x * z⁻¹) * g.ofConv z) ∂μ := by
@@ -415,8 +439,8 @@ section LeftTranslation
 variable [μ.IsMulLeftInvariant] [NormedField 𝕜]
 
 variable (𝕜 μ) in
-/-- Left translation `g ↦ L_g` on `L1GroupAlgebra 𝕜 μ`, where
-`(L_g f).ofConv x = f.ofConv (g⁻¹ * x)` almost everywhere, as a group homomorphism into linear
+/-- Left translation $`g \mapsto L_g` on {lean}`L1GroupAlgebra 𝕜 μ`, where
+$`(L_g f)(x) = f(g^{-1} x)` almost everywhere, as a group homomorphism into linear
 isometry equivalences. -/
 def leftTranslation : G →* (L1GroupAlgebra 𝕜 μ ≃ₗᵢ[𝕜] L1GroupAlgebra 𝕜 μ) where
   toFun g := (linearIsometryEquiv 𝕜 𝕜 μ).trans
@@ -433,12 +457,12 @@ theorem coeFn_ofConv_leftTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     (leftTranslation 𝕜 μ g f).ofConv =ᵐ[μ] fun x ↦ f.ofConv (g⁻¹ * x) :=
   Lp.coeFn_leftTranslation g f.ofConv
 
-/-- Left translation preserves Haar integrals on `L1GroupAlgebra 𝕜 μ`. -/
+/-- Left translation preserves Haar integrals on {lean}`L1GroupAlgebra 𝕜 μ`. -/
 theorem integral_leftTranslation [NormedSpace ℝ 𝕜] (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     ∫ x, (leftTranslation 𝕜 μ g f).ofConv x ∂μ = ∫ x, f.ofConv x ∂μ :=
   Lp.integral_leftTranslation g f.ofConv
 
-/-- Left translation on `L1GroupAlgebra 𝕜 μ` is strongly continuous in the group variable. -/
+/-- Left translation on {lean}`L1GroupAlgebra 𝕜 μ` is strongly continuous in the group variable. -/
 theorem continuous_leftTranslation_apply [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
     (f : L1GroupAlgebra 𝕜 μ) :
     Continuous fun g : G ↦ leftTranslation 𝕜 μ g f :=
@@ -452,7 +476,7 @@ variable [μ.IsMulLeftInvariant] [IsLocallyFiniteMeasure μ] [μ.InnerRegularCom
   [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
 
 /-- Left translation acts on the left factor of a convolution product:
-`L_g (f * h) = L_g f * h`. -/
+$`L_g(f \cdot h) = L_g(f) \cdot h`. -/
 theorem leftTranslation_mul (g : G) (f h : L1GroupAlgebra 𝕜 μ) :
     leftTranslation 𝕜 μ g (f * h) = leftTranslation 𝕜 μ g f * h := by
   ext1
@@ -466,8 +490,8 @@ variable [LocallyCompactSpace G] [μ.IsHaarMeasure] [μ.Regular]
   [NormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
 
 variable (𝕜 μ) in
-/-- Weighted right translation `g ↦ R_g` on `L1GroupAlgebra 𝕜 μ`, where
-`(R_g f).ofConv x = c(g⁻¹) • f.ofConv (x * g)` almost everywhere, as a group homomorphism into
+/-- Weighted right translation $`g \mapsto R_g` on {lean}`L1GroupAlgebra 𝕜 μ`, where
+$`(R_g f)(x) = c(g^{-1}) \cdot f(x g)` almost everywhere, as a group homomorphism into
 linear isometry equivalences. -/
 def rightTranslation : G →* (L1GroupAlgebra 𝕜 μ ≃ₗᵢ[𝕜] L1GroupAlgebra 𝕜 μ) where
   toFun g := (linearIsometryEquiv 𝕜 𝕜 μ).trans
@@ -480,25 +504,25 @@ theorem ofConv_rightTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     (rightTranslation 𝕜 μ g f).ofConv = Lp.rightTranslation μ 1 𝕜 g f.ofConv :=
   (rfl)
 
-/-- Almost-everywhere formula for weighted right translation on `L1GroupAlgebra 𝕜 μ`. -/
+/-- Almost-everywhere formula for weighted right translation on {lean}`L1GroupAlgebra 𝕜 μ`. -/
 theorem coeFn_ofConv_rightTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     (rightTranslation 𝕜 μ g f).ofConv =ᵐ[μ]
       fun x ↦ (modularCharacter g⁻¹ : ℝ) • f.ofConv (x * g) := by
   simpa only [ofConv_rightTranslation, ENNReal.toReal_one, inv_one, Real.rpow_one] using
     Lp.coeFn_rightTranslation (𝕜 := 𝕜) g f.ofConv
 
-/-- Weighted right translation preserves Haar integrals on `L1GroupAlgebra 𝕜 μ`. -/
+/-- Weighted right translation preserves Haar integrals on {lean}`L1GroupAlgebra 𝕜 μ`. -/
 theorem integral_rightTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     ∫ x, (rightTranslation 𝕜 μ g f).ofConv x ∂μ = ∫ x, f.ofConv x ∂μ :=
   Lp.integral_rightTranslation g f.ofConv
 
-/-- Weighted right translation on `L1GroupAlgebra 𝕜 μ` is strongly continuous in the group
+/-- Weighted right translation on {lean}`L1GroupAlgebra 𝕜 μ` is strongly continuous in the group
 variable. -/
 theorem continuous_rightTranslation_apply (f : L1GroupAlgebra 𝕜 μ) :
     Continuous fun g : G ↦ rightTranslation 𝕜 μ g f :=
   continuous_toConv.comp (Lp.continuous_rightTranslation_apply ENNReal.one_ne_top f.ofConv)
 
-/-- Left translation commutes with weighted right translation on `L1GroupAlgebra 𝕜 μ`. -/
+/-- Left translation commutes with weighted right translation on {lean}`L1GroupAlgebra 𝕜 μ`. -/
 theorem leftTranslation_rightTranslation (g h : G) (f : L1GroupAlgebra 𝕜 μ) :
     leftTranslation 𝕜 μ h (rightTranslation 𝕜 μ g f) =
       rightTranslation 𝕜 μ g (leftTranslation 𝕜 μ h f) := by
@@ -513,7 +537,7 @@ variable [LocallyCompactSpace G] [μ.IsHaarMeasure] [μ.Regular]
   [NontriviallyNormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
 
 /-- Weighted right translation acts on the right factor of a convolution product:
-`R_g (f * h) = f * R_g h`. -/
+$`R_g(f \cdot h) = f \cdot R_g(h)`. -/
 theorem rightTranslation_mul (g : G) (f h : L1GroupAlgebra 𝕜 μ) :
     rightTranslation 𝕜 μ g (f * h) = f * rightTranslation 𝕜 μ g h := by
   ext1
@@ -523,7 +547,7 @@ end RightTranslationMul
 
 end Translations
 
-/-! ### Modular involution (`⋆`-algebra structure) -/
+/-! ### Modular involution ($`\star`-algebra structure) -/
 
 section Star
 
@@ -536,9 +560,10 @@ section StarModule
 variable [NormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
   [StarRing 𝕜] [NormedStarGroup 𝕜]
 
-/-- The **modular involution** on `L1GroupAlgebra 𝕜 μ`: `star f` corresponds to
-`Lp.modularInversion μ 1 𝕜 (star f.ofConv)`, represented almost everywhere by
-`x ↦ (Measure.modularCharacter x : ℝ) • star (f.ofConv x⁻¹)`. -/
+/-- The *modular involution* on {lean}`L1GroupAlgebra 𝕜 μ`: $`\operatorname{star}(f)` corresponds to
+the image of the pointwise {name}`star` of $`f` under {name}`MeasureTheory.Lp.modularInversion`
+(with $`\mu`, $`1`, $`\mathbb{k}`), represented almost everywhere by
+$`x \mapsto \operatorname{modularCharacter}(x) \cdot \operatorname{star}(f(x^{-1}))`. -/
 instance : Star (L1GroupAlgebra 𝕜 μ) where
   star f := toConv (Lp.modularInversion μ 1 𝕜 (star f.ofConv))
 
@@ -547,7 +572,8 @@ theorem ofConv_star (f : L1GroupAlgebra 𝕜 μ) :
     (star f).ofConv = Lp.modularInversion μ 1 𝕜 (star f.ofConv) :=
   (rfl)
 
-/-- Pointwise formula for the modular involution on `L1GroupAlgebra 𝕜 μ`, almost everywhere. -/
+/-- Pointwise formula for the modular involution on {lean}`L1GroupAlgebra 𝕜 μ`, almost everywhere.
+-/
 theorem coeFn_ofConv_star (f : L1GroupAlgebra 𝕜 μ) :
     (star f).ofConv =ᵐ[μ] fun x ↦ (modularCharacter x : ℝ) • star (f.ofConv x⁻¹) := by
   filter_upwards [Lp.coeFn_modularInversion (𝕜 := 𝕜) (star f.ofConv),
@@ -555,7 +581,7 @@ theorem coeFn_ofConv_star (f : L1GroupAlgebra 𝕜 μ) :
   rw [ofConv_star, h₁, ENNReal.toReal_one, inv_one, Real.rpow_one, h₂, Pi.star_apply]
 
 /-- Modular involution swaps left translation and weighted right translation on
-`L1GroupAlgebra 𝕜 μ`: `star (L_g f) = R_g (star f)`. -/
+{lean}`L1GroupAlgebra 𝕜 μ`: $`\operatorname{star}(L_g(f)) = R_g(\operatorname{star}(f))`. -/
 theorem star_leftTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     star (leftTranslation 𝕜 μ g f) = rightTranslation 𝕜 μ g (star f) := by
   ext1
@@ -581,13 +607,13 @@ instance : NormedStarGroup (L1GroupAlgebra 𝕜 μ) where
     rw [norm_def, norm_def, ofConv_star, LinearIsometryEquiv.norm_map, norm_star]
 
 /-- Modular involution swaps weighted right translation and left translation on
-`L1GroupAlgebra 𝕜 μ`: `star (R_g f) = L_g (star f)`. -/
+{lean}`L1GroupAlgebra 𝕜 μ`: $`\operatorname{star}(R_g(f)) = L_g(\operatorname{star}(f))`. -/
 theorem star_rightTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     star (rightTranslation 𝕜 μ g f) = leftTranslation 𝕜 μ g (star f) := by
   apply star_injective
   rw [star_star, star_leftTranslation, star_star]
 
-/-- The Haar integral of `star f` is `star` of the Haar integral of `f`. -/
+/-- The Haar integral of {lean}`star f` is {name}`star` of the Haar integral of {lean}`f`. -/
 theorem integral_star (f : L1GroupAlgebra 𝕜 μ) :
     ∫ x, (star f).ofConv x ∂μ = star (∫ x, f.ofConv x ∂μ) := by
   rw [ofConv_star, Lp.integral_modularInversion, integral_congr_ae (Lp.coeFn_star f.ofConv)]
@@ -606,8 +632,9 @@ instance instStarRing : StarRing (L1GroupAlgebra 𝕜 μ) where
   star_add := star_add
 
 variable (𝕜 μ) in
-/-- Haar integration as a nonunital `⋆`-algebra homomorphism `L1GroupAlgebra 𝕜 μ →⋆ₙₐ[𝕜] 𝕜`
-(corresponding to the integrated form of the trivial unitary representation of `G`). -/
+/-- Haar integration as a nonunital $`\star`-algebra homomorphism
+{lean}`L1GroupAlgebra 𝕜 μ →⋆ₙₐ[𝕜] 𝕜` (corresponding to the integrated form of the trivial unitary
+representation of {lean}`G`). -/
 def integralStarAlgHom : L1GroupAlgebra 𝕜 μ →⋆ₙₐ[𝕜] 𝕜 where
   __ := integralNonUnitalAlgHom 𝕜 μ
   map_star' f := by
@@ -642,9 +669,9 @@ section LinearIsometry
 variable [NormedField 𝕜] [NormedSpace ℝ 𝕜] [SMulCommClass ℝ 𝕜 𝕜]
 
 variable (𝕜 μ ν) in
-/-- Canonical linear isometry equivalence `L1GroupAlgebra 𝕜 μ ≃ₗᵢ[𝕜] L1GroupAlgebra 𝕜 ν` relating
-any two regular left Haar measures `μ` and `ν` on `G`, multiplying representatives by
-`(Measure.haarScalarFactor μ ν : ℝ)`. -/
+/-- Canonical linear isometry equivalence {lean}`L1GroupAlgebra 𝕜 μ ≃ₗᵢ[𝕜] L1GroupAlgebra 𝕜 ν`
+relating any two regular left Haar measures {lean}`μ` and {lean}`ν` on {lean}`G`, multiplying
+representatives by {lean}`(Measure.haarScalarFactor μ ν : ℝ)`. -/
 def haarLinearIsometryEquiv : L1GroupAlgebra 𝕜 μ ≃ₗᵢ[𝕜] L1GroupAlgebra 𝕜 ν :=
   (linearIsometryEquiv 𝕜 𝕜 μ).trans
     ((Lp.haarMeasureCongrₗᵢ μ ν 1 𝕜).trans (linearIsometryEquiv 𝕜 𝕜 ν).symm)
@@ -654,7 +681,7 @@ theorem ofConv_haarLinearIsometryEquiv (f : L1GroupAlgebra 𝕜 μ) :
     (haarLinearIsometryEquiv 𝕜 μ ν f).ofConv = Lp.haarMeasureCongrₗᵢ μ ν 1 𝕜 f.ofConv :=
   (rfl)
 
-/-- Almost-everywhere formula for `haarLinearIsometryEquiv 𝕜 μ ν`. -/
+/-- Almost-everywhere formula for {lean}`haarLinearIsometryEquiv 𝕜 μ ν`. -/
 theorem coeFn_ofConv_haarLinearIsometryEquiv (f : L1GroupAlgebra 𝕜 μ) :
     (haarLinearIsometryEquiv 𝕜 μ ν f).ofConv =ᵐ[ν]
       fun x ↦ (haarScalarFactor μ ν : ℝ) • f.ofConv x := by
@@ -666,7 +693,7 @@ theorem haarLinearIsometryEquiv_refl :
     haarLinearIsometryEquiv 𝕜 μ μ = LinearIsometryEquiv.refl 𝕜 (L1GroupAlgebra 𝕜 μ) := by
   ext1 f; ext1; simp
 
-/-- `haarLinearIsometryEquiv` composes functorially across three regular Haar measures. -/
+/-- {name}`haarLinearIsometryEquiv` composes functorially across three regular Haar measures. -/
 theorem haarLinearIsometryEquiv_trans :
     (haarLinearIsometryEquiv 𝕜 μ ν).trans (haarLinearIsometryEquiv 𝕜 ν ρ) =
       haarLinearIsometryEquiv 𝕜 μ ρ := by
@@ -684,13 +711,14 @@ theorem haarLinearIsometryEquiv_symm :
     haarLinearIsometryEquiv_trans, haarLinearIsometryEquiv_refl]
   rfl
 
-/-- `haarLinearIsometryEquiv 𝕜 μ ν` preserves Haar integrals. -/
+/-- {lean}`haarLinearIsometryEquiv 𝕜 μ ν` preserves Haar integrals. -/
 theorem integral_haarLinearIsometryEquiv (f : L1GroupAlgebra 𝕜 μ) :
     ∫ x, (haarLinearIsometryEquiv 𝕜 μ ν f).ofConv x ∂ν = ∫ x, f.ofConv x ∂μ := by
   rw [ofConv_haarLinearIsometryEquiv]
   exact Lp.integral_haarMeasureCongrₗᵢ (ν := ν) (𝕜 := 𝕜) f.ofConv
 
-/-- `haarLinearIsometryEquiv 𝕜 μ ν` intertwines left translations on `L1GroupAlgebra`. -/
+/-- {lean}`haarLinearIsometryEquiv 𝕜 μ ν` intertwines left translations on {name}`L1GroupAlgebra`.
+-/
 theorem haarLinearIsometryEquiv_leftTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     haarLinearIsometryEquiv 𝕜 μ ν (leftTranslation 𝕜 μ g f) =
       leftTranslation 𝕜 ν g (haarLinearIsometryEquiv 𝕜 μ ν f) := by
@@ -699,7 +727,8 @@ theorem haarLinearIsometryEquiv_leftTranslation (g : G) (f : L1GroupAlgebra 𝕜
     Lp.haarMeasureCongrₗᵢ_leftTranslation (ν := ν) (𝕜 := 𝕜),
     ofConv_leftTranslation, ofConv_haarLinearIsometryEquiv]
 
-/-- `haarLinearIsometryEquiv 𝕜 μ ν` intertwines weighted right translations on `L1GroupAlgebra`. -/
+/-- {lean}`haarLinearIsometryEquiv 𝕜 μ ν` intertwines weighted right translations on
+{name}`L1GroupAlgebra`. -/
 theorem haarLinearIsometryEquiv_rightTranslation (g : G) (f : L1GroupAlgebra 𝕜 μ) :
     haarLinearIsometryEquiv 𝕜 μ ν (rightTranslation 𝕜 μ g f) =
       rightTranslation 𝕜 ν g (haarLinearIsometryEquiv 𝕜 μ ν f) := by
@@ -715,9 +744,9 @@ section StarAlgEquiv
 variable [RCLike 𝕜]
 
 variable (𝕜 μ ν) in
-/-- **Invariance of the group convolution Banach `⋆`-algebra under Haar rescaling.** Any two regular
-left Haar measures `μ` and `ν` on `G` yield a canonical isometric `⋆`-algebra isomorphism
-`L1GroupAlgebra 𝕜 μ ≃⋆ₐ[𝕜] L1GroupAlgebra 𝕜 ν`. -/
+/-- *Invariance of the group convolution Banach $`\star`-algebra under Haar rescaling.* Any two
+regular left Haar measures {lean}`μ` and {lean}`ν` on {lean}`G` yield a canonical isometric
+$`\star`-algebra isomorphism {lean}`L1GroupAlgebra 𝕜 μ ≃⋆ₐ[𝕜] L1GroupAlgebra 𝕜 ν`. -/
 def haarStarAlgEquiv : L1GroupAlgebra 𝕜 μ ≃⋆ₐ[𝕜] L1GroupAlgebra 𝕜 ν where
   __ := (haarLinearIsometryEquiv 𝕜 μ ν).toLinearEquiv
   map_mul' f g := by
@@ -743,16 +772,16 @@ theorem haarStarAlgEquiv_apply (f : L1GroupAlgebra 𝕜 μ) :
     haarStarAlgEquiv 𝕜 μ ν f = haarLinearIsometryEquiv 𝕜 μ ν f :=
   (rfl)
 
-/-- `haarStarAlgEquiv 𝕜 μ ν` preserves the `L¹` norm. -/
+/-- {lean}`haarStarAlgEquiv 𝕜 μ ν` preserves the $`L^1` norm. -/
 theorem norm_haarStarAlgEquiv (f : L1GroupAlgebra 𝕜 μ) :
     ‖haarStarAlgEquiv 𝕜 μ ν f‖ = ‖f‖ :=
   (haarLinearIsometryEquiv 𝕜 μ ν).norm_map f
 
-/-- `haarStarAlgEquiv 𝕜 μ ν` is an isometry. -/
+/-- {lean}`haarStarAlgEquiv 𝕜 μ ν` is an isometry. -/
 theorem isometry_haarStarAlgEquiv : Isometry (haarStarAlgEquiv 𝕜 μ ν) :=
   (haarLinearIsometryEquiv 𝕜 μ ν).isometry
 
-/-- `haarStarAlgEquiv 𝕜 μ ν` intertwines the Haar integration `⋆`-homomorphisms. -/
+/-- {lean}`haarStarAlgEquiv 𝕜 μ ν` intertwines the Haar integration $`\star`-homomorphisms. -/
 theorem integralStarAlgHom_haarStarAlgEquiv (f : L1GroupAlgebra 𝕜 μ) :
     integralStarAlgHom 𝕜 ν (haarStarAlgEquiv 𝕜 μ ν f) = integralStarAlgHom 𝕜 μ f := by
   rw [integralStarAlgHom_apply, integralStarAlgHom_apply, coe_haarStarAlgEquiv,
@@ -772,7 +801,7 @@ theorem haarStarAlgEquiv_symm :
       haarLinearIsometryEquiv_refl]
     rfl
 
-/-- `haarStarAlgEquiv` composes functorially across three regular Haar measures. -/
+/-- {name}`haarStarAlgEquiv` composes functorially across three regular Haar measures. -/
 theorem haarStarAlgEquiv_trans :
     (haarStarAlgEquiv 𝕜 μ ν).trans (haarStarAlgEquiv 𝕜 ν ρ) =
       haarStarAlgEquiv 𝕜 μ ρ :=

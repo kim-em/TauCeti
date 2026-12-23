@@ -9,13 +9,16 @@ public import Mathlib.Analysis.MellinInversion
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.MellinTransform.Basic
 
+set_option doc.verso true
+
 /-!
 # Mellin energy on the critical line
 
-The measure `dt` on the positive half-line corresponds under the Mellin transform to
-`dv / (2π)` on `s = 1/2 + iv`. In logarithmic coordinates this follows from Mathlib's
-`mellin_eq_fourier` and the `L¹ ∩ L²` Plancherel identity
-`MeasureTheory.Integrable.integral_norm_fourier_sq_eq` in `TauCeti.Analysis.Fourier.LpSpace`.
+The measure $`dt` on the positive half-line corresponds under the Mellin transform to $`dv / (2\pi)`
+on $`s = 1/2 + iv`. In logarithmic coordinates this follows from Mathlib's {name}`mellin_eq_fourier`
+and the $`L^1 \cap L^2` Plancherel identity
+{name}`MeasureTheory.Integrable.integral_norm_fourier_sq_eq` in
+{module}`TauCeti.Analysis.Fourier.LpSpace`.
 -/
 
 public section
@@ -65,16 +68,16 @@ private theorem mellin_plancherel (hf : MemLp f 2 (volume.restrict (Ioi 0)))
   rw [integral_neg_eq_self (fun u ↦ Real.exp u • ‖f (Real.exp u)‖ ^ 2),
     integral_comp_exp (fun t ↦ ‖f t‖ ^ 2)]
 
-/-- An absolutely convergent Mellin transform at `1/2` of a square-integrable function
+/-- An absolutely convergent Mellin transform at $`1/2` of a square-integrable function
 on the positive half-line is square integrable along the critical line. -/
 theorem memLp_mellin_one_half_add_mul_I (hf : MemLp f 2 (volume.restrict (Ioi 0)))
     (hm : MellinConvergent f (1 / 2)) :
     MemLp (fun v : ℝ ↦ mellin f (1 / 2 + v * Complex.I)) 2 :=
   (hf.mellin_plancherel hm).1
 
-/-- **Mellin Plancherel identity.** For a square-integrable function on the positive
-half-line with absolutely convergent Mellin transform at `1/2`, the integral of the
-squared norm along `Re s = 1/2` is `2π` times the original squared norm. -/
+/-- *Mellin Plancherel identity.* For a square-integrable function on the positive
+half-line with absolutely convergent Mellin transform at $`1/2`, the integral of the
+squared norm along $`\operatorname{Re} s = 1/2` is $`2\pi` times the original squared norm. -/
 theorem integral_norm_mellin_one_half_add_mul_I_sq (hf : MemLp f 2 (volume.restrict (Ioi 0)))
     (hm : MellinConvergent f (1 / 2)) :
     ∫ v : ℝ, ‖mellin f (1 / 2 + v * Complex.I)‖ ^ 2 =

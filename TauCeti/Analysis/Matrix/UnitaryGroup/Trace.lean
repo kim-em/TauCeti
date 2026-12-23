@@ -7,20 +7,26 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 import TauCeti.Analysis.Matrix.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of a unitary matrix
 
-The entries of a unitary matrix `U` over `ℝ` or `ℂ` have norm at most one
-(`entry_norm_bound_of_unitary`), so `‖tr (U - 1)‖ ≤ 2 · card n`. The trace also detects the
-identity: `‖U - 1‖² = re tr ((U - 1)(U - 1)ᴴ) = 2 · card n - 2 · re tr U` for the Frobenius norm,
-so `U = 1` as soon as `re tr U = card n`.
+The entries of a unitary matrix $`U` over $`\mathbb{R}` or $`\mathbb{C}` have norm at most one
+({name}`entry_norm_bound_of_unitary`), so $`\|tr (U - 1)\| \le 2 \cdot \operatorname{card} n`. The
+trace also detects the identity:
+$`\|U - 1\|^2 = \operatorname{re} \operatorname{tr} ((U - 1)(U - 1)^H) = 2 \cdot \operatorname{card} n - 2 \cdot \operatorname{re} \operatorname{tr} U`
+for the Frobenius norm, so $`U = 1` as soon as
+$`\operatorname{re} \operatorname{tr} U = \operatorname{card} n`.
 
 ## Main results
 
-* `Matrix.norm_trace_sub_one_le_of_mem_unitaryGroup`: `‖tr (U - 1)‖ ≤ 2 · card n`.
-* `Matrix.eq_one_of_re_trace_eq_card`: a unitary matrix whose trace has real part `card n` is
-  the identity.
+* {forward}`Matrix.norm_trace_sub_one_le_of_mem_unitaryGroup`:
+  $`\|tr (U - 1)\| \le 2 \cdot \operatorname{card} n`.
+* {forward}`Matrix.eq_one_of_re_trace_eq_card`: a unitary matrix whose trace has real part
+  $`\operatorname{card} n` is the identity.
 -/
 
 public section
@@ -29,8 +35,9 @@ namespace Matrix
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-/-- The trace of `U - 1`, for a unitary matrix `U` over `ℝ` or `ℂ`, has norm at most
-`2 · card n`, since every diagonal entry of `U` has norm at most one. -/
+/-- The trace of $`U - 1`, for a unitary matrix {lean}`U` over $`\mathbb{R}` or $`\mathbb{C}`, has
+norm at most $`2 \cdot \operatorname{card} n`, since every diagonal entry of {lean}`U` has norm at
+most one. -/
 theorem norm_trace_sub_one_le_of_mem_unitaryGroup {U : Matrix n n 𝕜}
     (hU : U ∈ unitaryGroup n 𝕜) : ‖(U - 1).trace‖ ≤ 2 * Fintype.card n := by
   calc ‖(U - 1).trace‖ ≤ ∑ i, ‖(U - 1) i i‖ := norm_sum_le _ _
@@ -39,8 +46,9 @@ theorem norm_trace_sub_one_le_of_mem_unitaryGroup {U : Matrix n n 𝕜}
         linarith [norm_sub_le (U i i) 1, norm_one (α := 𝕜), entry_norm_bound_of_unitary hU i i]
     _ = 2 * Fintype.card n := by simp [mul_comm]
 
-/-- A unitary matrix over `ℝ` or `ℂ` whose trace has real part `card n` is the identity: the
-squared Frobenius norm of `U - 1` is `2 · card n - 2 · re tr U`. -/
+/-- A unitary matrix over $`\mathbb{R}` or $`\mathbb{C}` whose trace has real part
+$`\operatorname{card} n` is the identity: the squared Frobenius norm of $`U - 1` is
+$`2 \cdot \operatorname{card} n - 2 \cdot re tr U`. -/
 theorem eq_one_of_re_trace_eq_card {U : Matrix n n 𝕜} (hU : U ∈ unitaryGroup n 𝕜)
     (h : RCLike.re U.trace = Fintype.card n) : U = 1 := by
   have hU' : U * Uᴴ = 1 := mem_unitaryGroup_iff.mp hU

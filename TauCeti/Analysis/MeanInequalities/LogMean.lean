@@ -10,44 +10,48 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic mean
 
-The logarithmic mean of two positive reals is `L(a, b) = (a - b) / (log a - log b)` for `a ≠ b`
-and `L(a, a) = a`. It lies strictly between the geometric mean and the power mean of exponent
-`1 / 3` (Lin), and the exponent `1 / 3` cannot be lowered.
+The logarithmic mean of two positive reals is $`L(a, b) = (a - b) / (\log a - \log b)` for
+$`a \ne b` and $`L(a, a) = a`. It lies strictly between the geometric mean and the power mean of
+exponent $`1 / 3` (Lin), and the exponent $`1 / 3` cannot be lowered.
 
 ## Main definitions
 
-* `TauCeti.logMean a b`: the logarithmic mean, with value `a` on the diagonal. It is meant for
-  `a, b > 0`; elsewhere it is the same formula with Lean's `Real.log`.
+* {forward_lean}`TauCeti.logMean a b`: the logarithmic mean, with value $`a` on the diagonal. It is
+  meant for $`a, b > 0`; elsewhere it is the same formula with Lean's {name}`Real.log`.
 
 ## Main results
 
-* `TauCeti.logMean_eq_integral`: `L(a, b) = ∫₀¹ a ^ (1 - t) b ^ t dt` for `a, b > 0`;
-* `TauCeti.logMean_mul_mul`: `L(k a, k b) = k L(a, b)` for nonzero `a`, `b`;
-* `TauCeti.sqrt_mul_lt_logMean`: `√(a b) < L(a, b)` for distinct `a, b > 0`;
-* `TauCeti.logMean_lt_powerMean`: `L(a, b) < M_(1/3)(a, b)` for distinct `a, b > 0`, where
-  `M_(1/3)` is the power mean of exponent `1 / 3` with equal weights (Lin's inequality);
-* `TauCeti.sqrt_mul_lt_logMean_and_logMean_lt_powerMean`: both bounds together;
-* `TauCeti.exists_powerMean_lt_logMean`: for every `r < 1 / 3` some `a, b > 0` have
-  `M_r(a, b) < L(a, b)`.
+* {forward}`TauCeti.logMean_eq_integral`: $`L(a, b) = \int_0^1 a^{1 - t} b^t \, dt` for $`a, b > 0`;
+* {forward}`TauCeti.logMean_mul_mul`: $`L(k a, k b) = k L(a, b)` for nonzero $`a`, $`b`;
+* {forward}`TauCeti.sqrt_mul_lt_logMean`: $`\sqrt{a b} < L(a, b)` for distinct $`a, b > 0`;
+* {forward}`TauCeti.logMean_lt_powerMean`: $`L(a, b) < M_{1/3}(a, b)` for distinct $`a, b > 0`,
+  where $`M_{1/3}` is the power mean of exponent $`1 / 3` with equal weights (Lin's inequality);
+* {forward}`TauCeti.sqrt_mul_lt_logMean_and_logMean_lt_powerMean`: both bounds together;
+* {forward}`TauCeti.exists_powerMean_lt_logMean`: for every $`r < 1 / 3` some $`a, b > 0` have
+  $`M_r(a, b) < L(a, b)`.
 
 ## Method
 
-Both sides of each bound are homogeneous of degree one, so it suffices to compare at `(1, t ^ 2)`
-and `(1, t ^ 3)`. The geometric bound is `log t < sinh (log t) = (t - t⁻¹) / 2` for `t > 1`
-and its reverse for `t < 1`. Lin's bound is the sign of
-`g (t) = log t - 8 (t ^ 3 - 1) / (3 (1 + t) ^ 3)`, which vanishes at `1` and has derivative
-`(t - 1) ^ 4 / (t (1 + t) ^ 4)`. For the sharpness, at `(e ^ (-s), e ^ s)` the logarithmic mean
-is `sinh s / s ≥ 1 + s ^ 2 / 6`, while `M_r = cosh (r s) ^ (1 / r) ≤ exp (r s ^ 2 / 2)`.
+Both sides of each bound are homogeneous of degree one, so it suffices to compare at $`(1, t^2)` and
+$`(1, t^3)`. The geometric bound is $`\log t < \operatorname{sinh}(\log t) = (t - t^{-1}) / 2` for
+$`t > 1` and its reverse for $`t < 1`. Lin's bound is the sign of
+$`g (t) = \log t - 8 (t^3 - 1) / (3 (1 + t)^3)`, which vanishes at $`1` and has derivative
+$`(t - 1)^4 / (t (1 + t)^4)`. For the sharpness, at $`(e^{-s}, e^s)` the logarithmic mean is
+$`\operatorname{sinh}(s) / s \ge 1 + s^2 / 6`, while
+$`M_r = \operatorname{cosh}(r s)^{1 / r} \le \exp(r s^2 / 2)`.
 
 ## References
 
-* P. S. Bullen, *Handbook of Means and Their Inequalities*, Kluwer, 2003, Chapter II,
+* P. S. Bullen, _Handbook of Means and Their Inequalities_, Kluwer, 2003, Chapter II,
   Theorem 15, p. 168; Chapter VI, Theorem 7 and Remark (xi), pp. 388–389.
-* T. P. Lin, The power mean and the logarithmic mean, *Amer. Math. Monthly* 81 (1974), 879–883.
+* T. P. Lin, The power mean and the logarithmic mean, _Amer. Math. Monthly_ 81 (1974), 879–883.
 -/
 
 public section
@@ -56,12 +60,12 @@ open Real Set
 
 namespace TauCeti
 
-/-- The logarithmic mean `(a - b) / (log a - log b)` of `a` and `b`, with value `a` when
-`a = b`. It is meant for `a, b > 0`. -/
+/-- The logarithmic mean {lean}`(a - b) / (log a - log b)` of {lean}`a` and {lean}`b`, with value
+{lean}`a` when $`a = b`. It is meant for $`a, b > 0`. -/
 noncomputable def logMean (a b : ℝ) : ℝ :=
   if a = b then a else (a - b) / (Real.log a - Real.log b)
 
-/-- The defining formula of `TauCeti.logMean`. -/
+/-- The defining formula of {name}`TauCeti.logMean`. -/
 theorem logMean_def (a b : ℝ) :
     logMean a b = if a = b then a else (a - b) / (Real.log a - Real.log b) := (rfl)
 
@@ -69,7 +73,7 @@ theorem logMean_def (a b : ℝ) :
 @[simp] theorem logMean_self (a : ℝ) : logMean a a = a := by
   simp [logMean_def]
 
-/-- The logarithmic mean of distinct numbers is `(a - b) / (log a - log b)`. -/
+/-- The logarithmic mean of distinct numbers is {lean}`(a - b) / (log a - log b)`. -/
 theorem logMean_of_ne {a b : ℝ} (h : a ≠ b) :
     logMean a b = (a - b) / (Real.log a - Real.log b) := by
   simp [logMean_def, h]
@@ -81,8 +85,8 @@ theorem logMean_comm (a b : ℝ) : logMean a b = logMean b a := by
   rw [logMean_of_ne h, logMean_of_ne h.symm, ← neg_sub b a, ← neg_sub (Real.log b),
     neg_div_neg_eq]
 
-/-- The logarithmic mean is homogeneous of degree one: `L(k a, k b) = k L(a, b)` for every `k`
-and nonzero `a` and `b`. -/
+/-- The logarithmic mean is homogeneous of degree one: $`L(k a, k b) = k L(a, b)` for every
+{lean}`k` and nonzero {lean}`a` and {lean}`b`. -/
 theorem logMean_mul_mul (k : ℝ) {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
     logMean (k * a) (k * b) = k * logMean a b := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -101,13 +105,14 @@ theorem logMean_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : 0 < logMean a b := b
   · rw [logMean_of_ne h.ne']
     exact div_pos (sub_pos.2 h) (sub_pos.2 (Real.log_lt_log hb h))
 
-/-- For nonzero `a`, `b` the logarithmic mean is `a` times that of `1` and `b / a`. -/
+/-- For nonzero {lean}`a`, {lean}`b` the logarithmic mean is {lean}`a` times that of $`1` and
+$`b / a`. -/
 theorem logMean_eq_mul_logMean_one_div {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
     logMean a b = a * logMean 1 (b / a) := by
   rw [← logMean_mul_mul a one_ne_zero (div_ne_zero hb ha), mul_one, mul_div_cancel₀ b ha]
 
-/-- **The integral representation of the logarithmic mean**: for `a, b > 0`,
-`L(a, b) = ∫₀¹ a ^ (1 - t) b ^ t dt`. -/
+/-- *The integral representation of the logarithmic mean*: for $`a, b > 0`,
+$`L(a, b) = \int_0^1 a^{1 - t} b^t \, dt`. -/
 theorem logMean_eq_integral {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     logMean a b = ∫ t in (0 : ℝ)..1, a ^ (1 - t) * b ^ t := by
   have hfun (t : ℝ) : a ^ (1 - t) * b ^ t =
@@ -134,7 +139,7 @@ theorem logMean_eq_integral {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   field_simp
   ring
 
-/-- The normalized geometric bound: `t < L(1, t ^ 2)` for `t > 0`, `t ≠ 1`. -/
+/-- The normalized geometric bound: $`t < L(1, t^2)` for $`t > 0`, $`t \ne 1`. -/
 private theorem lt_logMean_one_sq {t : ℝ} (ht : 0 < t) (ht1 : t ≠ 1) :
     t < logMean 1 (t ^ 2) := by
   have hne : (1 : ℝ) ≠ t ^ 2 := fun h ↦
@@ -153,8 +158,8 @@ private theorem lt_logMean_one_sq {t : ℝ} (ht : 0 < t) (ht1 : t ≠ 1) :
     rw [lt_div_iff_of_neg (by linarith)]
     linarith
 
-/-- **The logarithmic mean exceeds the geometric mean**: `√(a b) < L(a, b)` for distinct
-`a, b > 0` (Bullen, Chapter II, Theorem 15). -/
+/-- *The logarithmic mean exceeds the geometric mean*: $`\sqrt{a b} < L(a, b)` for distinct
+$`a, b > 0` (Bullen, Chapter II, Theorem 15). -/
 theorem sqrt_mul_lt_logMean {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) :
     Real.sqrt (a * b) < logMean a b := by
   set t := Real.sqrt (b / a) with ht_def
@@ -172,11 +177,11 @@ theorem sqrt_mul_lt_logMean {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b
   rw [hsqrt, logMean_eq_mul_logMean_one_div ha.ne' hb.ne', ← ht2]
   exact mul_lt_mul_of_pos_left (lt_logMean_one_sq ht ht1) ha
 
-/-- The function `g (t) = log t - 8 (t ^ 3 - 1) / (3 (1 + t) ^ 3)` of Lin's bound. -/
+/-- The function $`g (t) = \log t - 8 (t^3 - 1) / (3 (1 + t)^3)` of Lin's bound. -/
 private noncomputable def linAux (t : ℝ) : ℝ :=
   Real.log t - 8 * (t ^ 3 - 1) / (3 * (1 + t) ^ 3)
 
-/-- The derivative of Lin's auxiliary function is `(t - 1) ^ 4 / (t (1 + t) ^ 4)`. -/
+/-- The derivative of Lin's auxiliary function is $`(t - 1)^4 / (t (1 + t)^4)`. -/
 private theorem hasDerivAt_linAux {t : ℝ} (ht : 0 < t) :
     HasDerivAt linAux ((t - 1) ^ 4 / (t * (1 + t) ^ 4)) t := by
   have hn : HasDerivAt (fun t : ℝ ↦ 8 * (t ^ 3 - 1)) (24 * t ^ 2) t := by
@@ -193,12 +198,12 @@ private theorem hasDerivAt_linAux {t : ℝ} (ht : 0 < t) :
   field_simp
   ring
 
-/-- The derivative of Lin's auxiliary function is positive away from `1`. -/
+/-- The derivative of Lin's auxiliary function is positive away from $`1`. -/
 private theorem linAux_deriv_pos {t : ℝ} (ht : 0 < t) (ht1 : t ≠ 1) :
     0 < (t - 1) ^ 4 / (t * (1 + t) ^ 4) :=
   div_pos ((even_two_mul 2).pow_pos (sub_ne_zero.2 ht1)) (by positivity)
 
-/-- Lin's auxiliary function is strictly increasing on `(0, 1]`. -/
+/-- Lin's auxiliary function is strictly increasing on $`(0, 1]`. -/
 private theorem strictMonoOn_linAux_Ioc : StrictMonoOn linAux (Ioc 0 1) :=
   strictMonoOn_of_hasDerivWithinAt_pos (convex_Ioc 0 1)
     (fun t ht ↦ (hasDerivAt_linAux ht.1).continuousAt.continuousWithinAt)
@@ -206,7 +211,7 @@ private theorem strictMonoOn_linAux_Ioc : StrictMonoOn linAux (Ioc 0 1) :=
       rw [interior_Ioc] at ht
       exact linAux_deriv_pos ht.1 ht.2.ne
 
-/-- Lin's auxiliary function is strictly increasing on `[1, ∞)`. -/
+/-- Lin's auxiliary function is strictly increasing on $`[1, \infty)`. -/
 private theorem strictMonoOn_linAux_Ici : StrictMonoOn linAux (Ici 1) :=
   strictMonoOn_of_hasDerivWithinAt_pos (convex_Ici 1)
     (fun t ht ↦ (hasDerivAt_linAux (zero_lt_one.trans_le ht)).continuousAt.continuousWithinAt)
@@ -215,11 +220,11 @@ private theorem strictMonoOn_linAux_Ici : StrictMonoOn linAux (Ici 1) :=
       rw [interior_Ici] at ht
       exact linAux_deriv_pos (zero_lt_one.trans ht) ht.ne'
 
-/-- Lin's auxiliary function vanishes at `1`. -/
+/-- Lin's auxiliary function vanishes at $`1`. -/
 private theorem linAux_one : linAux 1 = 0 := by
   norm_num [linAux]
 
-/-- **Lin's bound, normalized**: `L(1, t ^ 3) < ((1 + t) / 2) ^ 3` for `t > 0`, `t ≠ 1`. -/
+/-- *Lin's bound, normalized*: $`L(1, t^3) < ((1 + t) / 2)^3` for $`t > 0`, $`t \ne 1`. -/
 theorem logMean_one_pow_three_lt {t : ℝ} (ht : 0 < t) (ht1 : t ≠ 1) :
     logMean 1 (t ^ 3) < ((1 + t) / 2) ^ 3 := by
   have hne : (1 : ℝ) ≠ t ^ 3 := fun h ↦
@@ -236,8 +241,8 @@ theorem logMean_one_pow_three_lt {t : ℝ} (ht : 0 < t) (ht1 : t ≠ 1) :
     rw [div_lt_iff_of_neg (by linarith [Real.log_pos h])]
     nlinarith
 
-/-- The power mean of exponent `1 / 3` of `a` and `b` with equal weights is
-`((a ^ (1/3) + b ^ (1/3)) / 2) ^ 3`, here at `b = a t ^ 3`. -/
+/-- The power mean of exponent $`1 / 3` of {lean}`a` and $`b` with equal weights is
+$`((a^{1/3} + b^{1/3}) / 2)^3`, here at $`b = a t^3`. -/
 private theorem powerMean_one_third_mul_pow_three {a t : ℝ} (ha : 0 ≤ a) (ht : 0 ≤ t) :
     powerMean ![1 / 2, 1 / 2] ![a, a * t ^ 3] (1 / 3) = a * ((1 + t) / 2) ^ 3 := by
   have hx : ![a, a * t ^ 3] = a • ![1, t ^ 3] := by
@@ -256,8 +261,8 @@ private theorem powerMean_one_third_mul_pow_three {a t : ℝ} (ha : 0 ≤ a) (ht
   rw [h13, inv_inv, Real.rpow_natCast]
   ring
 
-/-- **Lin's inequality**: `L(a, b) < M_(1/3)(a, b)` for distinct `a, b > 0`, where `M_(1/3)` is
-the power mean of exponent `1 / 3` with equal weights (Bullen, Chapter VI, Remark (xi)). -/
+/-- *Lin's inequality*: $`L(a, b) < M_{1/3}(a, b)` for distinct $`a, b > 0`, where $`M_{1/3}` is
+the power mean of exponent $`1 / 3` with equal weights (Bullen, Chapter VI, Remark (xi)). -/
 theorem logMean_lt_powerMean {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) :
     logMean a b < powerMean ![1 / 2, 1 / 2] ![a, b] (1 / 3) := by
   set t := (b / a) ^ (1 / 3 : ℝ) with ht_def
@@ -276,13 +281,13 @@ theorem logMean_lt_powerMean {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ 
     powerMean_one_third_mul_pow_three ha.le ht.le]
   exact mul_lt_mul_of_pos_left (logMean_one_pow_three_lt ht ht1) ha
 
-/-- **Lin's bounds**: `√(a b) < L(a, b) < M_(1/3)(a, b)` for distinct `a, b > 0`. -/
+/-- *Lin's bounds*: $`\sqrt{a b} < L(a, b) < M_{1/3}(a, b)` for distinct $`a, b > 0`. -/
 theorem sqrt_mul_lt_logMean_and_logMean_lt_powerMean {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hab : a ≠ b) :
     Real.sqrt (a * b) < logMean a b ∧ logMean a b < powerMean ![1 / 2, 1 / 2] ![a, b] (1 / 3) :=
   ⟨sqrt_mul_lt_logMean ha hb hab, logMean_lt_powerMean ha hb hab⟩
 
-/-- The logarithmic mean of `e ^ (-s)` and `e ^ s` is `sinh s / s`. -/
+/-- The logarithmic mean of $`e^{-s}` and $`e^s` is {lean}`sinh s / s`. -/
 private theorem logMean_exp_neg_exp {s : ℝ} (hs : s ≠ 0) :
     logMean (Real.exp (-s)) (Real.exp s) = Real.sinh s / s := by
   have hne : Real.exp (-s) ≠ Real.exp s := fun h ↦ hs (by linarith [Real.exp_injective h])
@@ -290,8 +295,8 @@ private theorem logMean_exp_neg_exp {s : ℝ} (hs : s ≠ 0) :
   field_simp
   ring
 
-/-- The power mean of `e ^ (-s)` and `e ^ s` with equal weights at the exponent `r` is
-`cosh (r s) ^ (1 / r)`; both sides are `1` at `r = 0`. -/
+/-- The power mean of $`e^{-s}` and $`e^s` with equal weights at the exponent {lean}`r` is
+{lean}`Real.cosh (r * s) ^ (1 / r)`; both sides are $`1` at $`r = 0`. -/
 private theorem powerMean_exp_neg_exp (r s : ℝ) :
     powerMean ![1 / 2, 1 / 2] ![Real.exp (-s), Real.exp s] r = Real.cosh (r * s) ^ r⁻¹ := by
   rcases eq_or_ne r 0 with rfl | hr
@@ -304,9 +309,9 @@ private theorem powerMean_exp_neg_exp (r s : ℝ) :
   rw [← Real.exp_mul, ← Real.exp_mul]
   ring_nf
 
-/-- **Sharpness of Lin's bound**: for every `r < 1 / 3` there are `a, b > 0` with
-`M_r(a, b) < L(a, b)`, so the exponent `1 / 3` in `TauCeti.logMean_lt_powerMean` is the least
-possible (Bullen, Chapter VI, Theorem 7). -/
+/-- *Sharpness of Lin's bound*: for every $`r < 1 / 3` there are $`a, b > 0` with
+$`M_r(a, b) < L(a, b)`, so the exponent $`1 / 3` in {name}`TauCeti.logMean_lt_powerMean` is the
+least possible (Bullen, Chapter VI, Theorem 7). -/
 theorem exists_powerMean_lt_logMean {r : ℝ} (hr : r < 1 / 3) :
     ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ powerMean ![1 / 2, 1 / 2] ![a, b] r < logMean a b := by
   rcases le_or_gt r 0 with hr0 | hr0

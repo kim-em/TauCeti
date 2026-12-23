@@ -12,13 +12,15 @@ import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Analysis.Convex.HermiteHadamard
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cosecant.Basic
 
+set_option doc.verso true
+
 /-!
 # Weighted cosecant row bound
 
 A square-cosecant row sum with individual spacing weights is bounded by the reciprocal
 of the spacing at the reference point. Unlike a uniform-separation estimate, this retains
 the different spacings of the entries. This is the diagonal estimate in the weighted finite
-Hilbert inequality: Montgomery and Vaughan, *Hilbert's inequality*, J. London Math. Soc.
+Hilbert inequality: Montgomery and Vaughan, _Hilbert's inequality_, J. London Math. Soc.
 (2) 8 (1974), 73–82, Lemma 2.
 -/
 
@@ -66,11 +68,11 @@ private theorem halfSpacing_intervals_fract {ι : Type*} [DecidableEq ι] {s : F
       ((hsep j (Finset.mem_of_mem_erase hj) k (Finset.mem_of_mem_erase hk) hne).trans hdist)
       pi_pos.le
 
-/-- The sum of squared cosecants over `s.erase i` with weights `δ j` is at most
-`4 / (π² * δ i)`. Each `δ j` is a lower bound for all circular distances from `x j` to the
-other points. Only the reference spacing must be positive; negative weights contribute
-nonpositively and need not be excluded. This is the diagonal estimate from Montgomery and
-Vaughan, *Hilbert's inequality* (1974), Lemma 2. -/
+/-- The sum of squared cosecants over {lean}`s.erase i` with weights $`\delta j` is at most
+$`4 / (\pi^2 \cdot \delta(i))`. Each $`\delta j` is a lower bound for all circular distances from
+$`x(j)` to the other points. Only the reference spacing must be positive; negative weights
+contribute nonpositively and need not be excluded. This is the diagonal estimate from Montgomery and
+Vaughan, _Hilbert's inequality_ (1974), Lemma 2. -/
 theorem sum_erase_div_sin_sq_le {ι : Type*} [DecidableEq ι] {s : Finset ι}
     {x δ : ι → ℝ} {i : ι} (hi : i ∈ s) (hδi : 0 < δ i)
     (hsep : ∀ j ∈ s, ∀ k ∈ s, j ≠ k → δ j ≤ ‖((x j - x k : ℝ) : UnitAddCircle)‖) :

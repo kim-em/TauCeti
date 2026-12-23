@@ -10,22 +10,29 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Moduli of scalar families up to a norm power
 
-For a family of positive integers `N`, the relation `HasNormUpToPower N c f` allows the squared
-norm of `c` to differ from `f²` by a constant times a fixed integral power of `N`. It is preserved
-by multiplication and inversion, even for families that vanish. At a reference point where both
-`N` and `f` are `1` and `c` is nonzero, division by the reference scalar removes the constant.
+For a family of positive integers $`N`, the relation {forward}`TauCeti.HasNormUpToPower` of $`N`,
+$`c` and $`f` allows the squared norm of $`c` to differ from $`f^2` by a constant times a fixed
+integral power of $`N`. It is preserved by multiplication and inversion, even for families that
+vanish. At a reference point where both $`N` and $`f` are $`1` and $`c` is nonzero, division by the
+reference scalar removes the constant.
 
 This relation lets one track the moduli of scalar factors in chain Gram identities while leaving
 the exponents of the norms of the twisting moduli unspecified.
 
 ## References
 
-* `New.Data.HasAbsUpToNormPower` and `New.Data.HasAbsUpToNormPower.exists_norm_div_eq` in
-  `grh/src/New/Determinant/Chain/Moduli.lean` of <https://github.com/lsernau/grh-lean>,
-  revision `72fead102f663d5c7a407964a13dc0cf9d977207`.
+* the source's predicate HasAbsUpToNormPower (in the namespace New.Data) and the source's lemma on
+  the norm of a quotient by the reference value, stated for that predicate in
+  [grh/src/New/Determinant/Chain/Moduli.lean][Moduli] of {url}`https://github.com/lsernau/grh-lean`,
+  revision [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1].
+
+[Moduli]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/Moduli.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -34,14 +41,14 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- The squared norms of `c` agree with the squares of `f` up to one real factor and one
-integral power of the positive integer family `N`. Both witnesses are uniform in the index. -/
+/-- The squared norms of {lean}`c` agree with the squares of {lean}`f` up to one real factor and one
+integral power of the positive integer family {lean}`N`. Both witnesses are uniform in the index. -/
 def HasNormUpToPower {ι 𝕜 : Type*} [Norm 𝕜] (N : ι → ℕ+) (c : ι → 𝕜) (f : ι → ℝ) : Prop :=
   ∃ (C : ℝ) (k : ℤ), ∀ i, ‖c i‖ ^ 2 = C * ((N i : ℕ) : ℝ) ^ k * f i ^ 2
 
 variable {ι 𝕜 : Type*} {N : ι → ℕ+}
 
-/-- The defining squared norm identity of `HasNormUpToPower`. -/
+/-- The defining squared norm identity of {name}`HasNormUpToPower`. -/
 theorem hasNormUpToPower_iff [Norm 𝕜] {c : ι → 𝕜} {f : ι → ℝ} :
     HasNormUpToPower N c f ↔
       ∃ (C : ℝ) (k : ℤ), ∀ i, ‖c i‖ ^ 2 = C * ((N i : ℕ) : ℝ) ^ k * f i ^ 2 :=
@@ -49,25 +56,25 @@ theorem hasNormUpToPower_iff [Norm 𝕜] {c : ι → 𝕜} {f : ι → ℝ} :
 
 namespace HasNormUpToPower
 
-/-- If compensating the squared norm by one integral power of `N` makes it constant, its
-modulus up to a power of `N` is `1`. -/
+/-- If compensating the squared norm by one integral power of {lean}`N` makes it constant, its
+modulus up to a power of {lean}`N` is $`1`. -/
 theorem of_norm_sq_mul_zpow_eq_const [Norm 𝕜] {c : ι → 𝕜} {C : ℝ} {k : ℤ}
     (h : ∀ i, ‖c i‖ ^ 2 * ((N i : ℕ) : ℝ) ^ k = C) : HasNormUpToPower N c 1 := by
   refine ⟨C, -k, fun i ↦ ?_⟩
   have hpow : ((N i : ℕ) : ℝ) ^ k ≠ 0 := by positivity
   simpa [zpow_neg, div_eq_mul_inv] using (eq_div_iff hpow).2 (h i)
 
-/-- A constant family has modulus `1` up to a power of `N`. -/
+/-- A constant family has modulus $`1` up to a power of {lean}`N`. -/
 theorem const [Norm 𝕜] (N : ι → ℕ+) (a : 𝕜) : HasNormUpToPower N (fun _ ↦ a) 1 :=
   ⟨‖a‖ ^ 2, 0, by simp⟩
 
-/-- The constant family `1` has modulus `1` up to a power of `N`. -/
+/-- The constant family $`1` has modulus $`1` up to a power of {lean}`N`. -/
 @[simp] theorem one [Norm 𝕜] [One 𝕜] (N : ι → ℕ+) : HasNormUpToPower N (1 : ι → 𝕜) 1 :=
   const N 1
 
 variable {c c' : ι → 𝕜} {f f' : ι → ℝ}
 
-/-- Taking the pointwise absolute value of the modulus preserves `HasNormUpToPower`. -/
+/-- Taking the pointwise absolute value of the modulus preserves {name}`HasNormUpToPower`. -/
 theorem abs [Norm 𝕜] (h : HasNormUpToPower N c f) : HasNormUpToPower N c (fun i ↦ |f i|) := by
   obtain ⟨C, k, hk⟩ := hasNormUpToPower_iff.mp h
   exact hasNormUpToPower_iff.mpr ⟨C, k, by simpa only [sq_abs] using hk⟩
@@ -88,15 +95,15 @@ section DivisionRing
 variable [NormedDivisionRing 𝕜]
 
 /-- Pointwise inversion inverts the modulus, with the exponent negated. Inversion at zeros
-uses the ordinary field convention `0⁻¹ = 0`. -/
+uses the ordinary field convention $`0^{-1} = 0`. -/
 theorem inv (h : HasNormUpToPower N c f) : HasNormUpToPower N c⁻¹ f⁻¹ := by
   obtain ⟨C, k, hk⟩ := hasNormUpToPower_iff.mp h
   refine ⟨C⁻¹, -k, fun i ↦ ?_⟩
   simp [norm_inv, inv_pow, hk, zpow_neg, mul_comm, mul_left_comm]
 
-/-- A nonzero reference value at which `N` and `f` both equal `1` removes the constant factor.
-The conclusion uses `|f i|` because `f` may take negative values. The exponent is `k / 2`
-for an integer `k`. -/
+/-- A nonzero reference value at which {lean}`N` and {lean}`f` both equal $`1` removes the constant
+factor. The conclusion uses $`|f(i)|` because {lean}`f` may take negative values. The exponent is
+$`k / 2` for an integer $`k`. -/
 theorem exists_norm_div_eq (h : HasNormUpToPower N c f) {i₀ : ι} (hN : N i₀ = 1)
     (hf : f i₀ = 1) (hc : c i₀ ≠ 0) :
     ∃ k : ℤ, ∀ i, ‖c i / c i₀‖ = ((N i : ℕ) : ℝ) ^ ((k : ℝ) / 2) * |f i| := by

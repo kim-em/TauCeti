@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.Meromorphic.RatFunc
 public import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Laurent
 
+set_option doc.verso true
+
 /-!
 # Meromorphic germs of rational functions at infinity
 
-In the reciprocal coordinate `w`, a rational function `f` defines the germ of `f(1 / w)`
+In the reciprocal coordinate $`w`, a rational function $`f` defines the germ of $`f(1 / w)`
 at zero. Its analytic Laurent expansion is the formal expansion at infinity, and the
-dilation `z ↦ q z` acts on the germ by `w ↦ q⁻¹ w`.
+dilation $`z \mapsto q z` acts on the germ by $`w \mapsto q^{-1} w`.
 -/
 
 public noncomputable section
@@ -36,7 +38,7 @@ theorem ofRatFuncAtInfty_apply (f : RatFunc 𝕜) :
 theorem ofRatFuncAtInfty_X : ofRatFuncAtInfty (RatFunc.X : RatFunc 𝕜) = (coordinate 0)⁻¹ := by
   simp [ofRatFuncAtInfty_apply]
 
-/-- Rational dilation by `q` becomes dilation by `q⁻¹` on germs at infinity. -/
+/-- Rational dilation by {lean}`q` becomes dilation by $`q^{-1}` on germs at infinity. -/
 @[simp]
 theorem ofRatFuncAtInfty_rescale (q : 𝕜ˣ) (f : RatFunc 𝕜) :
     ofRatFuncAtInfty (TauCeti.RatFunc.rescale q f) = rescale q⁻¹ (ofRatFuncAtInfty f) := by

@@ -11,28 +11,35 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℓ¹`-sum of norms of a finitely supported function
+# The $`\mathcal{l}^1`-sum of norms of a finitely supported function
 
-For a finitely supported function `f : α →₀ E` into a seminormed group, the sum
-`f.sum fun _ a ↦ ‖a‖` of the norms of its values is its `ℓ¹`-norm. This file records the
-estimates that make this sum a seminorm on `α →₀ E` and control it under the operations on finitely
-supported functions: it is subadditive, invariant under negation, multiplied by at most `‖d‖`
-under multiplication by an integer `d`, does not increase under `Finsupp.mapDomain`, and is
-multiplied by at most `C` under `Finsupp.mapRange` along a map multiplying norms by at most `C`.
+For a finitely supported function $`f` from $`\alpha` to $`E` into a seminormed group, the sum
+$`\sum_{x \in \operatorname{supp} f} \|f(x)\|` of the norms of its values is its
+$`\mathcal{l}^1`-norm. This file records the estimates that make this sum a seminorm on the finitely
+supported functions from $`\alpha` to $`E` and control it under the operations on finitely supported
+functions: it is subadditive, invariant under negation, multiplied by at most $`\|d\|` under
+multiplication by an integer $`d`, does not increase under {name}`Finsupp.mapDomain`, and is
+multiplied by at most $`C` under {name}`Finsupp.mapRange` along a map multiplying norms by at most
+$`C`.
 
-These are the estimates on the `ℓ¹`-norm of simplicial chains, which are finitely supported
-functions on simplices.
+These are the estimates on the $`\mathcal{l}^1`-norm of simplicial chains, which are finitely
+supported functions on simplices.
 
-The `ℓ¹`-norm of `h : G →₀ 𝕜` on a magma `G` also bounds the eigenvalues of right convolution
-by `h` on bounded functions: if `f : G → E` is bounded and not identically zero, and
-`Σ_{g'} h(g') • f(g g') = θ • f(g)` for every `g`, then `‖θ‖ ≤ Σ_g ‖h g‖`
-(`Finsupp.norm_le_sum_norm_of_sum_smul_mul_eq_smul`).
+The $`\mathcal{l}^1`-norm of $`h` from $`G` to $`\Bbbk`, finitely supported, on a magma $`G` also
+bounds the eigenvalues of right convolution by $`h` on bounded functions: if $`f : G \to E` is
+bounded and not identically zero, and $`\Sigma_{g'} h(g') \cdot f(g g') = \theta \cdot f(g)` for
+every $`g`, then $`\|\theta\| \le \Sigma_g \|h g\|`
+({forward}`Finsupp.norm_le_sum_norm_of_sum_smul_mul_eq_smul`).
 
-Finally, if each member `f i` of a family of functions indexed by the support of `w : ι →₀ 𝕜` is
-bounded by a constant multiple of a fixed function `g` on a set, so is the weighted sum
-`w.sum fun i c ↦ c • f i x` (`Finsupp.exists_norm_sum_smul_le_of_forall_mem_support`).
+Finally, if each member $`f(i)` of a family of functions indexed by the support of $`w`, a finitely
+supported function from $`\iota` to $`\Bbbk` is bounded by a constant multiple of a fixed function
+$`g` on a set, so is the weighted sum $`\sum_{i} w(i) \cdot f(i, x)`
+({forward}`Finsupp.exists_norm_sum_smul_le_of_forall_mem_support`).
 -/
 
 public section
@@ -41,16 +48,16 @@ namespace Finsupp
 
 variable {α β E F : Type*} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
 
-/-- The `ℓ¹`-sum of norms of a finitely supported function is nonnegative. -/
+/-- The $`\mathcal{l}^1`-sum of norms of a finitely supported function is nonnegative. -/
 theorem sum_norm_nonneg (f : α →₀ E) : 0 ≤ f.sum fun _ a ↦ ‖a‖ :=
   Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
 
-/-- The `ℓ¹`-sum of norms can be computed over any finite set containing the support. -/
+/-- The $`\mathcal{l}^1`-sum of norms can be computed over any finite set containing the support. -/
 theorem sum_norm_eq_sum_of_support_subset (f : α →₀ E) {s : Finset α} (hs : f.support ⊆ s) :
     (f.sum fun _ a ↦ ‖a‖) = ∑ a ∈ s, ‖f a‖ :=
   sum_of_support_subset f hs _ fun _ _ ↦ norm_zero
 
-/-- **The triangle inequality** for the `ℓ¹`-sum of norms. -/
+/-- *The triangle inequality* for the $`\mathcal{l}^1`-sum of norms. -/
 theorem sum_norm_add_le (f g : α →₀ E) :
     ((f + g).sum fun _ a ↦ ‖a‖) ≤ (f.sum fun _ a ↦ ‖a‖) + g.sum fun _ a ↦ ‖a‖ := by
   classical
@@ -59,35 +66,37 @@ theorem sum_norm_add_le (f g : α →₀ E) :
     sum_norm_eq_sum_of_support_subset g Finset.subset_union_right, ← Finset.sum_add_distrib]
   exact Finset.sum_le_sum fun a _ ↦ norm_add_le (f a) (g a)
 
-/-- The `ℓ¹`-sum of norms is invariant under negation. -/
+/-- The $`\mathcal{l}^1`-sum of norms is invariant under negation. -/
 @[simp]
 theorem sum_norm_neg (f : α →₀ E) : ((-f).sum fun _ a ↦ ‖a‖) = f.sum fun _ a ↦ ‖a‖ := by
   rw [sum_neg_index fun _ ↦ norm_zero]
   simp only [norm_neg]
 
-/-- Multiplying a finitely supported function by an integer `d` multiplies its `ℓ¹`-sum of norms by
-at most `‖d‖`. -/
+/-- Multiplying a finitely supported function by an integer {lean}`d` multiplies its
+$`\mathcal{l}^1`-sum of norms by at most $`\|d\|`. -/
 theorem sum_norm_zsmul_le (d : ℤ) (f : α →₀ E) :
     ((d • f).sum fun _ a ↦ ‖a‖) ≤ ‖d‖ * f.sum fun _ a ↦ ‖a‖ := by
   rw [sum_norm_eq_sum_of_support_subset (d • f) support_smul, sum, Finset.mul_sum]
   exact Finset.sum_le_sum fun a _ ↦ by
     simpa only [FunLike.coe_smul, Pi.smul_apply] using norm_zsmul_le d (f a)
 
-/-- **Pushing a finitely supported function forward does not increase its `ℓ¹`-sum of norms.** -/
+/-- *Pushing a finitely supported function forward does not increase its $`\mathcal{l}^1`-sum of
+norms.* -/
 theorem sum_norm_mapDomain_le (φ : α → β) (f : α →₀ E) :
     ((mapDomain φ f).sum fun _ a ↦ ‖a‖) ≤ f.sum fun _ a ↦ ‖a‖ :=
   sum_mapDomain_index_le (fun _ ↦ norm_nonneg _) (fun _ ↦ norm_add_le) f
 
-/-- **Changing the values along a map multiplying norms by at most `C`** multiplies the `ℓ¹`-sum
-of norms by at most `C`. -/
+/-- *Changing the values along a map multiplying norms by at most {lean}`C`* multiplies the
+$`\mathcal{l}^1`-sum of norms by at most {lean}`C`. -/
 theorem sum_norm_mapRange_le {ψ : E → F} (hψ : ψ 0 = 0) {C : ℝ} (hC : ∀ x, ‖ψ x‖ ≤ C * ‖x‖)
     (f : α →₀ E) : ((mapRange ψ hψ f).sum fun _ a ↦ ‖a‖) ≤ C * f.sum fun _ a ↦ ‖a‖ := by
   rw [sum_mapRange_index fun _ ↦ norm_zero, sum, sum, Finset.mul_sum]
   exact Finset.sum_le_sum fun a _ ↦ hC (f a)
 
-/-- Let `f` be a bounded, not identically zero function on a magma `G` with values in a normed
-group, and `h : G →₀ 𝕜` such that `Σ_{g'} h(g') f(g g') = θ f(g)` for every `g`. Then the
-eigenvalue `θ` of right convolution by `h` has norm at most the `ℓ¹` norm `Σ_g ‖h g‖` of `h`. -/
+/-- Let {lean}`f` be a bounded, not identically zero function on a magma {lean}`G` with values in a
+normed group, and {lean}`h : G →₀ 𝕜` such that $`\Sigma_{g'} h(g') f(g g') = \theta f(g)` for every
+$`g`. Then the eigenvalue {lean}`θ` of right convolution by {lean}`h` has norm at most the
+$`\mathcal{l}^1` norm $`\Sigma_g \|h g\|` of {lean}`h`. -/
 theorem norm_le_sum_norm_of_sum_smul_mul_eq_smul {𝕜 G E : Type*} [SeminormedRing 𝕜] [Mul G]
     [NormedAddCommGroup E] [Module 𝕜 E] [NormSMulClass 𝕜 E] {f : G → E}
     (hf : BddAbove (Set.range fun g ↦ ‖f g‖)) (hf₀ : f ≠ 0) (h : G →₀ 𝕜) {θ : 𝕜}
@@ -105,9 +114,10 @@ theorem norm_le_sum_norm_of_sum_smul_mul_eq_smul {𝕜 G E : Type*} [SeminormedR
   rw [Real.mul_iSup_of_nonneg (norm_nonneg θ)]
   exact ciSup_le key
 
-/-- If, on a set `s`, each function `f i` with `i` in the support of the weights `w` is bounded in
-norm by a constant multiple of `g`, then so is the weighted sum `w.sum fun i c ↦ c • f i x`.
-The constants may depend on `i`, and `g` need not be nonnegative. -/
+/-- If, on a set {lean}`s`, each function $`f(i)` with $`i` in the support of the weights {lean}`w`
+is bounded in norm by a constant multiple of {lean}`g`, then so is the weighted sum
+$`\sum_{i} w(i) \cdot f(i, x)`. The constants may depend on $`i`, and {lean}`g` need not be
+nonnegative. -/
 theorem exists_norm_sum_smul_le_of_forall_mem_support {ι X 𝕜 : Type*} [SeminormedRing 𝕜]
     [Module 𝕜 E] [IsBoundedSMul 𝕜 E] (w : ι →₀ 𝕜) (f : ι → X → E) (g : X → ℝ) (s : Set X)
     (h : ∀ i ∈ w.support, ∃ C : ℝ, ∀ x ∈ s, ‖f i x‖ ≤ C * g x) :

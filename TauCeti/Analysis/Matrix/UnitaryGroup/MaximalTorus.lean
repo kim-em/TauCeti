@@ -9,21 +9,23 @@ public import TauCeti.Analysis.Matrix.UnitaryGroup.Torus
 public import TauCeti.Geometry.Lie.Subgroup.Torus
 import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugacy of maximal tori in the unitary group
 
-Every commutative subgroup of `U(n)` is conjugate into the diagonal torus: a commuting family
+Every commutative subgroup of $`U(n)` is conjugate into the diagonal torus: a commuting family
 of unitary matrices admits one common unitary diagonalizer. Compactness, connectedness, and
 closedness of the subgroup are not needed for this containment.
 
 The diagonal torus is compact and connected, being the continuous image of a product of
 circles. Its self-centralizing property makes it a maximal torus in the sense of
-`TauCeti.Lie.IsMaximalTorus`. Consequently every maximal torus of `U(n)` is conjugate to it,
-and any two maximal tori of `U(n)` are conjugate.
+{name}`TauCeti.Lie.IsMaximalTorus`. Consequently every maximal torus of $`U(n)` is conjugate to it,
+and any two maximal tori of $`U(n)` are conjugate.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98
   (1985), Chapter IV, §1.
 -/
 
@@ -35,7 +37,7 @@ open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Every commutative subgroup of `U(n)` is simultaneously conjugate into its diagonal torus.
+/-- Every commutative subgroup of $`U(n)` is simultaneously conjugate into its diagonal torus.
 No topological assumptions on the subgroup are needed. -/
 theorem exists_map_conj_le_unitaryTorus {H : Subgroup (unitaryGroup n ℂ)}
     [IsMulCommutative H] :
@@ -62,14 +64,14 @@ theorem isTorus_unitaryTorus : Lie.IsTorus (unitaryTorus n) := by
   exact ⟨hset ▸ isCompact_range continuous_unitaryTorusHom,
     hset ▸ isConnected_range continuous_unitaryTorusHom, inferInstance⟩
 
-/-- The diagonal torus is a maximal torus of `U(n)`. -/
+/-- The diagonal torus is a maximal torus of $`U(n)`. -/
 theorem isMaximalTorus_unitaryTorus : Lie.IsMaximalTorus (unitaryTorus n) := by
   rw [Lie.isMaximalTorus_iff]
   refine ⟨isTorus_unitaryTorus, fun H hH hle => ?_⟩
   have := hH.isMulCommutative
   exact (eq_unitaryTorus_of_isMulCommutative hle).le
 
-/-- Every maximal torus of `U(n)` is conjugate to the diagonal torus. -/
+/-- Every maximal torus of $`U(n)` is conjugate to the diagonal torus. -/
 theorem exists_map_conj_eq_unitaryTorus {T : Subgroup (unitaryGroup n ℂ)}
     (hT : Lie.IsMaximalTorus T) :
     ∃ u : unitaryGroup n ℂ, T.map (MulAut.conj u).toMonoidHom = unitaryTorus n := by
@@ -82,7 +84,7 @@ theorem exists_map_conj_eq_unitaryTorus {T : Subgroup (unitaryGroup n ℂ)}
   exact (hT.map_mulEquiv e.toMulEquiv e.continuous e.symm.continuous).eq_of_le
     isTorus_unitaryTorus hu
 
-/-- The maximal tori of `U(n)` are exactly the conjugates of its diagonal torus. -/
+/-- The maximal tori of $`U(n)` are exactly the conjugates of its diagonal torus. -/
 theorem isMaximalTorus_iff_exists_map_conj_eq_unitaryTorus
     {T : Subgroup (unitaryGroup n ℂ)} :
     Lie.IsMaximalTorus T ↔
@@ -97,7 +99,7 @@ theorem isMaximalTorus_iff_exists_map_conj_eq_unitaryTorus
   rw [← hu] at h
   simpa [Subgroup.map_map] using h
 
-/-- Any two maximal tori of `U(n)` are conjugate. -/
+/-- Any two maximal tori of $`U(n)` are conjugate. -/
 theorem exists_map_conj_eq_of_isMaximalTorus {T S : Subgroup (unitaryGroup n ℂ)}
     (hT : Lie.IsMaximalTorus T) (hS : Lie.IsMaximalTorus S) :
     ∃ u : unitaryGroup n ℂ, T.map (MulAut.conj u).toMonoidHom = S := by

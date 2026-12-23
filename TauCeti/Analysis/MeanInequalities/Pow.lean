@@ -13,69 +13,79 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.Absorb
 import TauCeti.Topology.ContinuousOn.CompactDomination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A uniform strict power mean inequality
 
-For `1 ≤ q` and nonnegative `s`, `t`, the power mean inequality
-`(s + t) ^ q ≤ 2 ^ (q - 1) * (s ^ q + t ^ q)` is `NNReal.rpow_add_le_mul_rpow_add_rpow`. So
-`u ^ q ≤ 2 ^ (q - 1) * (s ^ q + t ^ q)` for every `0 ≤ u ≤ s + t`. For `1 < q` this inequality
-for `u ^ q` is strict unless `s = t` and `u = s + t`: if `s ≠ t`, by strict convexity of
-`t ↦ t ^ q`, and if `u < s + t`, because `t ↦ t ^ q` is strictly increasing.
+For $`1 \le q` and nonnegative $`s`, $`t`, the power mean inequality
+$`(s + t)^q \le 2^{q - 1} \cdot (s^q + t^q)` is {name}`NNReal.rpow_add_le_mul_rpow_add_rpow`. So
+$`u^q \le 2^{q - 1} \cdot (s^q + t^q)` for every $`0 \le u \le s + t`. For $`1 < q` this inequality
+for $`u^q` is strict unless $`s = t` and $`u = s + t`: if $`s \ne t`, by strict convexity of
+$`t \mapsto t^q`, and if $`u < s + t`, because $`t \mapsto t^q` is strictly increasing.
 
-The improvement is uniform once `u` is bounded away from `2 * s`: for each `0 < δ` there is
-`κ > 0` with `u ^ q ≤ (1 - κ) * 2 ^ (q - 1) * (s ^ q + t ^ q)` whenever `0 ≤ s`, `0 ≤ t`,
-`0 ≤ u ≤ s + t` and `u ≤ (2 - δ) * s`. Since `(2 - δ) * s ≤ s` for `δ ≥ 1`, it is enough to treat
-`0 < δ ≤ 1`. The right-hand side is symmetric in `s` and `t`, and the cutoff is not, but it
-survives passing to the larger scale: if `s ≤ t`, then `u ≤ (2 - δ) * s ≤ (2 - δ) * t` because
-`2 - δ ≥ 0`. So it is enough to treat `t ≤ s`. If `s = 0`, then `t = u = 0` and both sides vanish.
-Otherwise, rescaling to `s = 1`, the strict inequality holds at `u = min (1 + r) (2 - δ)` for every
-ratio `r = t / s ∈ [0, 1]`: by strict convexity when `r < 1`, and because `2 - δ < 2` when
-`r = 1`. Compactness of `[0, 1]` makes the gap a uniform fraction of the right-hand side. This is
-the scalar step of `TauCeti.exists_forall_norm_add_rpow_le`: in a uniformly convex space, the
-power mean inequality for `‖a + b‖ ^ q` improves by a uniform factor below `1` when `a` and `b`
-are separated relative to their size, `η (‖a‖ ^ q + ‖b‖ ^ q) ≤ ‖a - b‖ ^ q` with `η > 0`. Without
-such a relative separation there is no uniform improvement.
+The improvement is uniform once $`u` is bounded away from $`2 \cdot s`: for each $`0 < \delta` there
+is $`\kappa > 0` with $`u^q \le (1 - \kappa) \cdot 2^{q - 1} \cdot (s^q + t^q)` whenever $`0 \le s`,
+$`0 \le t`, $`0 \le u \le s + t` and $`u \le (2 - \delta) \cdot s`. Since
+$`(2 - \delta) \cdot s \le s` for $`\delta \ge 1`, it is enough to treat $`0 < \delta \le 1`. The
+right-hand side is symmetric in $`s` and $`t`, and the cutoff is not, but it survives passing to the
+larger scale: if $`s \le t`, then $`u \le (2 - \delta) \cdot s \le (2 - \delta) \cdot t` because
+$`2 - \delta \ge 0`. So it is enough to treat $`t \le s`. If $`s = 0`, then $`t = u = 0` and both
+sides vanish. Otherwise, rescaling to $`s = 1`, the strict inequality holds at
+$`u = \min (1 + r) (2 - \delta)` for every ratio $`r = t / s \in [0, 1]`: by strict convexity when
+$`r < 1`, and because $`2 - \delta < 2` when $`r = 1`. Compactness of $`[0, 1]` makes the gap a
+uniform fraction of the right-hand side. This is the scalar step of
+{name (scope := "TauCeti.Analysis.Convex.Uniform.Rpow")}`TauCeti.exists_forall_norm_add_rpow_le`: in
+a uniformly convex space, the power mean inequality for $`\|a + b\|^q` improves by a uniform factor
+below $`1` when $`a` and $`b` are separated relative to their size,
+$`\eta (\|a\|^q + \|b\|^q) \le \|a - b\|^q` with $`\eta > 0`. Without such a relative separation
+there is no uniform improvement.
 
 ## Main results
 
-* `Real.rpow_add_le_mul_rpow_add_rpow`: the power mean inequality
-  `(s + t) ^ q ≤ 2 ^ (q - 1) * (s ^ q + t ^ q)` for `1 ≤ q`, `0 ≤ s` and `0 ≤ t`, in `ℝ`.
-* `Real.rpow_add_le_two_rpow_max_sub_one_mul_rpow_add_rpow`: the bound
-  `(s + t) ^ q ≤ 2 ^ (max q 1 - 1) * (s ^ q + t ^ q)`, valid for every `0 ≤ q`.
-* `Real.rpow_le_mul_rpow_add_rpow_of_le_add`: hence
-  `u ^ q ≤ 2 ^ (q - 1) * (a ^ q * x ^ q + b ^ q * y ^ q)` whenever `0 ≤ u ≤ a x + b y`, for
-  nonnegative `a`, `b`, `x` and `y`.
-* `Real.rpow_lt_mul_rpow_add_rpow_of_le_add_of_ne_or_lt_add`:
-  `u ^ q < 2 ^ (q - 1) * (s ^ q + t ^ q)` for `1 < q`, `0 ≤ s`, `0 ≤ t` and `0 ≤ u ≤ s + t`, when
-  `s ≠ t` or `u < s + t`.
-* `Real.exists_rpow_le_of_le_add_of_le_two_sub_mul`: for `1 < q` and `0 < δ` there is `κ > 0`
-  with `u ^ q ≤ (1 - κ) * 2 ^ (q - 1) * (s ^ q + t ^ q)` whenever `0 ≤ s`, `0 ≤ t`,
-  `0 ≤ u ≤ s + t` and `u ≤ (2 - δ) * s`.
-* `Real.le_mul_sum_rpow_rpow_of_le_sum_mul`: for Hölder conjugates `r` and `q`, the bounds
-  `S ≤ ∑ a i b i` and `∑ b i ^ r ≤ c S ^ (r - 1)` give `S ≤ c (∑ a i ^ q) ^ (r - 1)`, by Hölder's
-  inequality and absorbing the resulting power of `S`.
-* `ENNReal.le_two_rpow_mul_add_of_rpow_le`: for `0 < ρ ≤ 1`, the `ρ`-triangle inequality
-  `c ^ ρ ≤ a ^ ρ + b ^ ρ` in `ℝ≥0∞` gives `c ≤ 2 ^ (ρ⁻¹ - 1) * (a + b)`, by the power mean
-  inequality `ENNReal.rpow_add_le_mul_rpow_add_rpow` with the exponent `ρ⁻¹ ≥ 1`.
+* {forward}`Real.rpow_add_le_mul_rpow_add_rpow`: the power mean inequality
+  $`(s + t)^q \le 2^{q - 1} \cdot (s^q + t^q)` for $`1 \le q`, $`0 \le s` and $`0 \le t`, in
+  $`\mathbb{R}`.
+* {forward}`Real.rpow_add_le_two_rpow_max_sub_one_mul_rpow_add_rpow`: the bound
+  $`(s + t)^q \le 2^{\max q 1 - 1} \cdot (s^q + t^q)`, valid for every $`0 \le q`.
+* {forward}`Real.rpow_le_mul_rpow_add_rpow_of_le_add`: hence
+  $`u^q \le 2^{q - 1} \cdot (a^q \cdot x^q + b^q \cdot y^q)` whenever $`0 \le u \le a x + b y`, for
+  nonnegative $`a`, $`b`, $`x` and $`y`.
+* {forward}`Real.rpow_lt_mul_rpow_add_rpow_of_le_add_of_ne_or_lt_add`:
+  $`u^q < 2^{q - 1} \cdot (s^q + t^q)` for $`1 < q`, $`0 \le s`, $`0 \le t` and
+  $`0 \le u \le s + t`, when $`s \ne t` or $`u < s + t`.
+* {forward}`Real.exists_rpow_le_of_le_add_of_le_two_sub_mul`: for $`1 < q` and $`0 < \delta` there
+  is $`\kappa > 0` with $`u^q \le (1 - \kappa) \cdot 2^{q - 1} \cdot (s^q + t^q)` whenever
+  $`0 \le s`, $`0 \le t`, $`0 \le u \le s + t` and $`u \le (2 - \delta) \cdot s`.
+* {forward}`Real.le_mul_sum_rpow_rpow_of_le_sum_mul`: for Hölder conjugates $`r` and $`q`, the
+  bounds $`S \le \sum_i a(i) b(i)` and $`\sum_i b(i)^r \le c \cdot S^{r - 1}` give
+  $`S \le c \cdot \left(\sum_i a(i)^q\right)^{r - 1}`, by Hölder's inequality and absorbing the
+  resulting power of $`S`.
+* {forward}`ENNReal.le_two_rpow_mul_add_of_rpow_le`: for $`0 < \rho \le 1`, the $`\rho`-triangle
+  inequality $`c^{\rho} \le a^{\rho} + b^{\rho}` in $`\mathbb{R}\ge0\infty` gives
+  $`c \le 2^{\rho^{-1} - 1} \cdot (a + b)`, by the power mean inequality
+  {name}`ENNReal.rpow_add_le_mul_rpow_add_rpow` with the exponent $`\rho^{-1} \ge 1`.
 -/
 
 public section
 
 namespace Real
 
-/-- **The power mean inequality for two reals.** For `1 ≤ q`, `0 ≤ s` and `0 ≤ t`,
-`(s + t) ^ q ≤ 2 ^ (q - 1) * (s ^ q + t ^ q)`. This is `NNReal.rpow_add_le_mul_rpow_add_rpow`
-in `ℝ`. -/
+/-- *The power mean inequality for two reals.* For $`1 \le q`, $`0 \le s` and $`0 \le t`,
+$`(s + t)^q \le 2^{q - 1} \cdot (s^q + t^q)`. This is {name}`NNReal.rpow_add_le_mul_rpow_add_rpow`
+in $`\mathbb{R}`. -/
 theorem rpow_add_le_mul_rpow_add_rpow {q s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hq : 1 ≤ q) :
     (s + t) ^ q ≤ 2 ^ (q - 1) * (s ^ q + t ^ q) := by
   exact_mod_cast NNReal.rpow_add_le_mul_rpow_add_rpow ⟨s, hs⟩ ⟨t, ht⟩ hq
 
-/-- **The power mean inequality for every nonnegative exponent.** For `0 ≤ q`, `0 ≤ s` and
-`0 ≤ t`, `(s + t) ^ q ≤ 2 ^ (max q 1 - 1) * (s ^ q + t ^ q)`. For `1 ≤ q` this is
-`Real.rpow_add_le_mul_rpow_add_rpow`, and for `q ≤ 1` the constant is `1` and this is
-Mathlib's `Real.rpow_add_le_add_rpow`. This is the real form of
-`ENNReal.rpow_add_le_two_rpow_max_sub_one_mul_rpow_add_rpow`. -/
+/-- *The power mean inequality for every nonnegative exponent.* For $`0 \le q`, $`0 \le s` and
+$`0 \le t`, {lean}`(s + t) ^ q ≤ 2 ^ (max q 1 - 1) * (s ^ q + t ^ q)`. For $`1 \le q` this is
+{name}`Real.rpow_add_le_mul_rpow_add_rpow`, and for $`q \le 1` the constant is $`1` and this is
+Mathlib's {name}`Real.rpow_add_le_add_rpow`. This is the real form of
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Pow.NNReal")}`ENNReal.rpow_add_le_two_rpow_max_sub_one_mul_rpow_add_rpow`.
+-/
 theorem rpow_add_le_two_rpow_max_sub_one_mul_rpow_add_rpow {q s t : ℝ} (hs : 0 ≤ s)
     (ht : 0 ≤ t) (hq : 0 ≤ q) : (s + t) ^ q ≤ 2 ^ (max q 1 - 1) * (s ^ q + t ^ q) := by
   rcases le_total 1 q with h | h
@@ -84,8 +94,9 @@ theorem rpow_add_le_two_rpow_max_sub_one_mul_rpow_add_rpow {q s t : ℝ} (hs : 0
   · rw [max_eq_right h, sub_self, rpow_zero, one_mul]
     exact rpow_add_le_add_rpow hs ht hq h
 
-/-- **The power mean inequality below a weighted sum.** For `1 ≤ q`, nonnegative `a`, `b`, `x`
-and `y`, and `0 ≤ u ≤ a x + b y`, `u ^ q ≤ 2 ^ (q - 1) * (a ^ q * x ^ q + b ^ q * y ^ q)`. -/
+/-- *The power mean inequality below a weighted sum.* For $`1 \le q`, nonnegative {lean}`a`,
+{lean}`b`, {lean}`x` and {lean}`y`, and $`0 \le u \le a x + b y`,
+$`u^q \le 2^{q - 1} \cdot (a^q \cdot x^q + b^q \cdot y^q)`. -/
 theorem rpow_le_mul_rpow_add_rpow_of_le_add {q u a b x y : ℝ} (hq : 1 ≤ q) (hu : 0 ≤ u)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : u ≤ a * x + b * y) :
     u ^ q ≤ 2 ^ (q - 1) * (a ^ q * x ^ q + b ^ q * y ^ q) := by
@@ -93,8 +104,8 @@ theorem rpow_le_mul_rpow_add_rpow_of_le_add {q u a b x y : ℝ} (hq : 1 ≤ q) (
   exact (rpow_le_rpow hu h (zero_le_one.trans hq)).trans
     (rpow_add_le_mul_rpow_add_rpow (mul_nonneg ha hx) (mul_nonneg hb hy) hq)
 
-/-- **A strict power mean inequality.** For `1 < q`, `0 ≤ s`, `0 ≤ t` and `0 ≤ u ≤ s + t`,
-`u ^ q < 2 ^ (q - 1) * (s ^ q + t ^ q)` unless `s = t` and `u = s + t`. -/
+/-- *A strict power mean inequality.* For $`1 < q`, $`0 \le s`, $`0 \le t` and $`0 \le u \le s + t`,
+$`u^q < 2^{q - 1} \cdot (s^q + t^q)` unless $`s = t` and $`u = s + t`. -/
 theorem rpow_lt_mul_rpow_add_rpow_of_le_add_of_ne_or_lt_add (u : ℝ) {q s t : ℝ} (hq : 1 < q)
     (hs : 0 ≤ s) (ht : 0 ≤ t) (hu : 0 ≤ u) (hus : u ≤ s + t) (hne : s ≠ t ∨ u < s + t) :
     u ^ q < 2 ^ (q - 1) * (s ^ q + t ^ q) := by
@@ -116,9 +127,10 @@ theorem rpow_lt_mul_rpow_add_rpow_of_le_add_of_ne_or_lt_add (u : ℝ) {q s t : �
         rw [rpow_sub_one two_ne_zero]
         ring
 
-/-- The normalized gap behind `Real.exists_rpow_le_of_le_add_of_le_two_sub_mul`: for `1 < q` and
-`0 < δ ≤ 2`, at `s = 1` and `t = r ∈ [0, 1]`, the `q`-th power of the largest admissible
-`u = min (1 + r) (2 - δ)` is a uniform fraction below the power mean bound. -/
+/-- The normalized gap behind {forward}`Real.exists_rpow_le_of_le_add_of_le_two_sub_mul`: for
+$`1 < q` and $`0 < \delta \le 2`, at $`s = 1` and $`t = r \in [0, 1]`, the {lean}`q`-th power of the
+largest admissible $`u = \min (1 + r) (2 - \delta)` is a uniform fraction below the power mean
+bound. -/
 private theorem exists_min_rpow_le_one_sub_mul {q δ : ℝ} (hq : 1 < q) (hδ : 0 < δ)
     (hδ2 : δ ≤ 2) :
     ∃ κ, 0 < κ ∧ ∀ r ∈ Set.Icc (0 : ℝ) 1,
@@ -147,10 +159,10 @@ private theorem exists_min_rpow_le_one_sub_mul {q δ : ℝ} (hq : 1 < q) (hδ : 
   have h' : m r ^ q ≤ (1 - A⁻¹) * f r := by linarith
   simpa only [m, f] using h'
 
-/-- **A uniform strict power mean inequality.** For `1 < q` and `0 < δ` there is `κ > 0`
-such that `u ^ q ≤ (1 - κ) * 2 ^ (q - 1) * (s ^ q + t ^ q)` whenever `0 ≤ s`, `0 ≤ t` and
-`0 ≤ u ≤ min (s + t) ((2 - δ) * s)`. This is the scalar part of
-`TauCeti.exists_forall_norm_add_rpow_le`. -/
+/-- *A uniform strict power mean inequality.* For $`1 < q` and $`0 < \delta` there is $`\kappa > 0`
+such that $`u^q \le (1 - \kappa) \cdot 2^{q - 1} \cdot (s^q + t^q)` whenever $`0 \le s`, $`0 \le t`
+and $`0 \le u \le \min(s + t, (2 - \delta) \cdot s)`. This is the scalar part of
+{name (scope := "TauCeti.Analysis.Convex.Uniform.Rpow")}`TauCeti.exists_forall_norm_add_rpow_le`. -/
 theorem exists_rpow_le_of_le_add_of_le_two_sub_mul {q δ : ℝ} (hq : 1 < q) (hδ : 0 < δ) :
     ∃ κ, 0 < κ ∧ ∀ s t u : ℝ, 0 ≤ s → 0 ≤ t → 0 ≤ u → u ≤ s + t → u ≤ (2 - δ) * s →
       u ^ q ≤ (1 - κ) * 2 ^ (q - 1) * (s ^ q + t ^ q) := by
@@ -191,9 +203,10 @@ theorem exists_rpow_le_of_le_add_of_le_two_sub_mul {q δ : ℝ} (hq : 1 < q) (h�
         rw [hr_def, div_rpow ht hs.le]
         field_simp
 
-/-- **Absorbing Hölder's inequality for finite sums.** Let `r` and `q` be Hölder conjugate, let
-`a` and `b` be nonnegative on `s` and let `0 ≤ c`. If `S ≤ ∑ i ∈ s, a i * b i` and
-`∑ i ∈ s, b i ^ r ≤ c * S ^ (r - 1)`, then `S ≤ c * (∑ i ∈ s, a i ^ q) ^ (r - 1)`. -/
+/-- *Absorbing Hölder's inequality for finite sums.* Let {lean}`r` and {lean}`q` be Hölder
+conjugate, let {lean}`a` and {lean}`b` be nonnegative on {lean}`s` and let $`0 \le c`. If
+{lean}`S ≤ ∑ i ∈ s, a i * b i` and {lean}`∑ i ∈ s, b i ^ r ≤ c * S ^ (r - 1)`, then
+{lean}`S ≤ c * (∑ i ∈ s, a i ^ q) ^ (r - 1)`. -/
 theorem le_mul_sum_rpow_rpow_of_le_sum_mul {ι : Type*} {s : Finset ι} {a b : ι → ℝ}
     {r q c S : ℝ} (hrq : r.HolderConjugate q) (hc : 0 ≤ c) (ha : ∀ i ∈ s, 0 ≤ a i)
     (hb : ∀ i ∈ s, 0 ≤ b i) (h₁ : S ≤ ∑ i ∈ s, a i * b i)
@@ -223,16 +236,16 @@ end Real
 
 namespace ENNReal
 
-/-- For `0 < ρ ≤ 1`, the constant `2 ^ (ρ⁻¹ - 1)` of the power mean inequality with the exponent
-`ρ⁻¹` is at least `1`. -/
+/-- For $`0 < \rho \le 1`, the constant $`2^{\rho^{-1} - 1}` of the power mean inequality with the
+exponent $`\rho^{-1}` is at least $`1`. -/
 theorem one_le_two_rpow_inv_sub_one {ρ : ℝ} (hρ₀ : 0 < ρ) (hρ₁ : ρ ≤ 1) :
     (1 : ℝ≥0∞) ≤ 2 ^ (ρ⁻¹ - 1) := by
   rcases (sub_nonneg.2 (one_le_inv₀ hρ₀ |>.2 hρ₁)).eq_or_lt with h | h
   · rw [← h, ENNReal.rpow_zero]
   · exact ENNReal.one_le_rpow one_le_two h
 
-/-- The `ρ`-triangle inequality `c ^ ρ ≤ a ^ ρ + b ^ ρ`, `0 < ρ ≤ 1`, gives
-`c ≤ 2 ^ (ρ⁻¹ - 1) (a + b)`. -/
+/-- The {lean}`ρ`-triangle inequality $`c^{\rho} \le a^{\rho} + b^{\rho}`, $`0 < \rho \le 1`, gives
+$`c \le 2^{\rho^{-1} - 1} (a + b)`. -/
 theorem le_two_rpow_mul_add_of_rpow_le {a b c : ℝ≥0∞} {ρ : ℝ} (hρ₀ : 0 < ρ)
     (hρ₁ : ρ ≤ 1) (h : c ^ ρ ≤ a ^ ρ + b ^ ρ) : c ≤ 2 ^ (ρ⁻¹ - 1) * (a + b) := by
   calc c = (c ^ ρ) ^ ρ⁻¹ := (ENNReal.rpow_rpow_inv hρ₀.ne' c).symm

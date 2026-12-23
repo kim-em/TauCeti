@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Completion
 
 import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
 
+set_option doc.verso true
+
 /-!
 # Galois invariance of completed normalized traces
 

@@ -7,32 +7,40 @@ module
 
 public import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Spectrum
 public import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition for the holomorphic functional calculus
 
-If `f` is a holomorphic germ near `spectrum ℂ a` and `g` is a holomorphic germ near
-`spectrum ℂ (holomorphicCalculus a f)` (which equals `spectrum ℂ f` by the spectral mapping
-theorem), then evaluating `holomorphicCalculus` of `holomorphicCalculus a f` at `g` agrees with
-evaluating `holomorphicCalculus a` at the composite germ `g ∘ f`.
+If $`f` is a holomorphic germ near $`\operatorname{spectrum}(\mathbb{C}, a)` and $`g` is a
+holomorphic germ near
+$`\operatorname{spectrum}(\mathbb{C}, \operatorname{holomorphicCalculus}(a, f))` (which equals
+$`\operatorname{spectrum}(\mathbb{C}, f)` by the spectral mapping theorem), then evaluating
+{name}`TauCeti.holomorphicCalculus` of $`\operatorname{holomorphicCalculus}(a, f)` at $`g` agrees
+with evaluating $`\operatorname{holomorphicCalculus}(a)` at the composite germ $`g \circ f`.
 
 Rather than computing iterated nested contour integrals, the proof deduces composition directly from
-the uniqueness theorem (`AlgHom.eq_holomorphicCalculus_of_forall_continuous`), the spectral mapping
-theorem (`spectrum_holomorphicCalculus`), and compact-open continuity of precomposition on algebras
-of holomorphic functions (`HolomorphicFunctions.continuous_comp`).
+the uniqueness theorem ({name}`AlgHom.eq_holomorphicCalculus_of_forall_continuous`), the spectral
+mapping theorem
+({name (full := TauCeti.spectrum_holomorphicCalculus)}`spectrum_holomorphicCalculus`), and
+compact-open continuity of precomposition on algebras of holomorphic functions
+({name (full := TauCeti.HolomorphicFunctions.continuous_comp)}`HolomorphicFunctions.continuous_comp`).
 
 ## Main results
 
-* `TauCeti.holomorphicCalculus_comp`: germ-level composition `g(f(a)) = (g ∘ f)(a)`.
-* `TauCeti.holomorphicCalculus_ofFun_comp`: represented analytic germ form.
-* `TauCeti.holomorphicCalculusOn_comp`, `TauCeti.holomorphicCalculusOn_comp_restrict`, and
-  `TauCeti.holomorphicCalculusOn_of_comp`: open-domain forms.
+* {forward}`TauCeti.holomorphicCalculus_comp`: germ-level composition $`g(f(a)) = (g \circ f)(a)`.
+* {forward}`TauCeti.holomorphicCalculus_ofFun_comp`: represented analytic germ form.
+* {forward}`TauCeti.holomorphicCalculusOn_comp`,
+  {forward}`TauCeti.holomorphicCalculusOn_comp_restrict`, and
+  {forward}`TauCeti.holomorphicCalculusOn_of_comp`: open-domain forms.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, Theorem 2.4.9.
-* N. Bourbaki, *Théories spectrales*, Ch. I, §4, No. 4, Proposition 5.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, Theorem VII.4.7.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, Theorem 2.4.9.
+* N. Bourbaki, _Théories spectrales_, Ch. I, §4, No. 4, Proposition 5.
+* J. B. Conway, _A Course in Functional Analysis_, second edition, Theorem VII.4.7.
 -/
 
 public noncomputable section
@@ -45,9 +53,9 @@ open HolomorphicFunctions
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- **Composition theorem for the holomorphic germ calculus.** For every Banach-algebra element `a`,
-holomorphic germ `f` near `spectrum ℂ a`, and holomorphic germ `g` near
-`spectrum ℂ (holomorphicCalculus a f)`, `g(f(a)) = (g ∘ f)(a)`. -/
+/-- *Composition theorem for the holomorphic germ calculus.* For every Banach-algebra element
+{lean}`a`, holomorphic germ {lean}`f` near {lean}`spectrum ℂ a`, and holomorphic germ {lean}`g` near
+{lean}`spectrum ℂ (holomorphicCalculus a f)`, $`g(f(a)) = (g \circ f)(a)`. -/
 @[simp]
 theorem holomorphicCalculus_comp (a : A) (f : holomorphicGerms (spectrum ℂ a))
     (g : holomorphicGerms (spectrum ℂ (holomorphicCalculus a f))) :
@@ -85,8 +93,9 @@ theorem holomorphicCalculus_comp (a : A) (f : holomorphicGerms (spectrum ℂ a))
     rw [heq]
     exact (continuous_holomorphicCalculusOn a U' haU').comp (continuous_comp f₁ hf₁V)
 
-/-- **Composition theorem (represented analytic germ form).** If `f` is analytic near `spectrum ℂ a`
-and `g` is analytic near a set `t` containing `f '' spectrum ℂ a`, then `g(f(a)) = (g ∘ f)(a)`. -/
+/-- *Composition theorem (represented analytic germ form).* If {lean}`f` is analytic near
+{lean}`spectrum ℂ a` and {lean}`g` is analytic near a set {lean}`t` containing
+{lean}`f '' spectrum ℂ a`, then $`g(f(a)) = (g \circ f)(a)`. -/
 theorem holomorphicCalculus_ofFun_comp (a : A) (f : ℂ → ℂ)
     (hf : AnalyticOnNhd ℂ f (spectrum ℂ a)) {t : Set ℂ} (ht : f '' spectrum ℂ a ⊆ t)
     (g : ℂ → ℂ) (hg : AnalyticOnNhd ℂ g t) :
@@ -101,8 +110,8 @@ theorem holomorphicCalculus_ofFun_comp (a : A) (f : ℂ → ℂ)
       ((spectrum_holomorphicCalculus a (holomorphicGerms.ofFun f hf)).trans_subset hst) g hg,
     holomorphicCalculus_comp, holomorphicGerms.comp_restrict, holomorphicGerms.comp_ofFun]
 
-/-- **Composition theorem on open domains.** If `f : holomorphicFunctions U` maps `U` into `V`, then
-for `g : holomorphicFunctions V`, `g(f(a)) = (g ∘ f)(a)`. -/
+/-- *Composition theorem on open domains.* If {lean}`f : holomorphicFunctions U` maps {lean}`U` into
+{lean}`V`, then for {lean}`g : holomorphicFunctions V`, $`g(f(a)) = (g \circ f)(a)`. -/
 @[simp]
 theorem holomorphicCalculusOn_comp (a : A) {U V : Opens ℂ} (ha : spectrum ℂ a ⊆ U)
     (f : holomorphicFunctions U) (hfV : MapsTo (extend f) U V)
@@ -123,8 +132,8 @@ theorem holomorphicCalculusOn_comp (a : A) {U V : Opens ℂ} (ha : spectrum ℂ 
     _ = holomorphicCalculusOn a U ha (comp f hfV g) :=
           holomorphicCalculus_toGerm a U ha (comp f hfV g)
 
-/-- Open-domain composition when `f : holomorphicFunctions U` maps only a smaller neighbourhood
-`U' ≤ U` of `spectrum ℂ a` into `V`. -/
+/-- Open-domain composition when {lean}`f : holomorphicFunctions U` maps only a smaller
+neighbourhood $`U' \le U` of {lean}`spectrum ℂ a` into {lean}`V`. -/
 theorem holomorphicCalculusOn_comp_restrict (a : A) {U U' V : Opens ℂ} (ha : spectrum ℂ a ⊆ U)
     (ha' : spectrum ℂ a ⊆ U') (hU'U : U' ≤ U) (f : holomorphicFunctions U)
     (hfV : MapsTo (extend (HolomorphicFunctions.restrict hU'U f)) U' V)
@@ -139,7 +148,7 @@ theorem holomorphicCalculusOn_comp_restrict (a : A) {U U' V : Opens ℂ} (ha : s
   intro hb
   exact holomorphicCalculusOn_comp a ha' (HolomorphicFunctions.restrict hU'U f) hfV hb g
 
-/-- **Composition theorem on open domains (ambient differentiable representatives).** -/
+/-- *Composition theorem on open domains (ambient differentiable representatives).* -/
 theorem holomorphicCalculusOn_of_comp (a : A) {U V : Opens ℂ} (ha : spectrum ℂ a ⊆ U)
     (f : ℂ → ℂ) (hf : DifferentiableOn ℂ f U) (hfV : MapsTo f U V)
     (hb : spectrum ℂ (holomorphicCalculusOn a U ha (of U f hf)) ⊆ V)

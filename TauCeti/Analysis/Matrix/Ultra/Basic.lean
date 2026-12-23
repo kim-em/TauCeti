@@ -12,65 +12,72 @@ public import TauCeti.Analysis.Polynomial.Ultra
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 public import TauCeti.LinearAlgebra.Matrix.Minor
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant estimates for matrices over ultrametric seminormed rings
 
-Over an ultrametric seminormed commutative ring `R` with `‖1‖ = 1`, the Leibniz expansion of a
-determinant is a sum of signed products, so the ultrametric inequality bounds the determinant by
-the largest of those products rather than by their sum. If the entries satisfy
-`‖A i j‖ ≤ c i * d j`, every Leibniz product is bounded by `(∏ i, c i) * ∏ j, d j`, and hence so is
-the determinant (`Matrix.norm_det_le_prod_mul_prod`). No multiplicativity of the norm and no
-nonnegativity of `c` or `d` is assumed; the norm need only be submultiplicative.
+Over an ultrametric seminormed commutative ring $`R` with $`\|1\| = 1`, the Leibniz expansion of a
+determinant is a sum of signed products, so the ultrametric inequality bounds the determinant by the
+largest of those products rather than by their sum. If the entries satisfy
+$`\|A(i, j)\| \le c(i) \cdot d(j)`, every Leibniz product is bounded by
+$`\left(\prod_i c(i)\right) \cdot \prod_j d(j)`, and hence so is the determinant
+({forward}`Matrix.norm_det_le_prod_mul_prod`). No multiplicativity of the norm and no nonnegativity
+of $`c` or $`d` is assumed; the norm need only be submultiplicative.
 
-Taking `d = 1` gives the bound of a determinant by the product of row bounds
-(`Matrix.norm_det_le_prod_of_norm_le`), and hence the corresponding bound for a principal minor
-(`Matrix.norm_principalMinor_le`). Applied to the principal minors of the expansion
-`Matrix.coeff_charpolyRev`, these bounds control the coefficients of `det (1 - X A)`
-(`Matrix.norm_coeff_charpolyRev_le`). These are the estimates from which convergence and growth of
-Fredholm determinants of compact operators on nonarchimedean Banach spaces are derived.
+Taking $`d = 1` gives the bound of a determinant by the product of row bounds
+({forward}`Matrix.norm_det_le_prod_of_norm_le`), and hence the corresponding bound for a principal
+minor ({forward}`Matrix.norm_principalMinor_le`). Applied to the principal minors of the expansion
+{name}`Matrix.coeff_charpolyRev`, these bounds control the coefficients of $`\det(1 - X(A))`
+({forward}`Matrix.norm_coeff_charpolyRev_le`). These are the estimates from which convergence and
+growth of Fredholm determinants of compact operators on nonarchimedean Banach spaces are derived.
 
 Over a normed field, with no ultrametric assumption, a principal minor whose rows are rescaled by
-nonzero `(d i)⁻¹` to a minor of norm one has norm exactly `∏ i ∈ s, ‖d i‖`
-(`Matrix.norm_principalMinor_eq_prod`).
+nonzero $`(d i)^{-1}` to a minor of norm one has norm exactly $`\prod_{i \in s} \|d(i)\|`
+({forward}`Matrix.norm_principalMinor_eq_prod`).
 
-Two-sided entry bounds also control each principal minor by the product of the diagonal
-factors `c i * d i` (`Matrix.norm_principalMinor_le_prod_mul`).
-For a matrix indexed by `ℕ` with antitone row bounds `r`, every principal minor of size `n + 1`
-other than the leading one on `range (n + 1)` is bounded by `(∏ i ∈ range n, r i) * r (n + 1)`
-(`Matrix.norm_principalMinor_le_prod_range_mul`).
-The two-sided form `‖A i j‖ ≤ σ ^ (w i - w' j)`, with integer weights `w`, `w'` and
-`0 < σ ≤ 1`, bounds each principal minor by `σ ^ (∑ i ∈ s, (w i - w' i))`
-(`Matrix.norm_principalMinor_le_zpow`) and the `k`-th coefficient by `σ ^ m` whenever `m` is a
-lower bound for the sums
-`∑ i ∈ s, (w i - w' i)` over the `k`-element sets `s` (`Matrix.norm_coeff_charpolyRev_le_zpow`).
-The bound depends only on the differences `w i - w' i` along the diagonal, although the entry
-bounds compare a row weight with an unrelated column weight.
+Two-sided entry bounds also control each principal minor by the product of the diagonal factors
+$`c(i) \cdot d(i)` ({forward}`Matrix.norm_principalMinor_le_prod_mul`). For a matrix indexed by
+$`\mathbb{N}` with antitone row bounds $`r`, every principal minor of size $`n + 1` other than the
+leading one on {forward_lean}`Finset.range (n + 1)` is bounded by
+$`\left(\prod_{i \in \operatorname{range}(n)} r(i)\right) \cdot r(n + 1)`
+({forward}`Matrix.norm_principalMinor_le_prod_range_mul`). The two-sided form
+$`\|A i j\| \le \sigma^{w i - w' j}`, with integer weights $`w`, $`w'` and $`0 < \sigma \le 1`,
+bounds each principal minor by $`\sigma^{\sum_{i \in s} (w(i) - w'(i))}`
+({forward}`Matrix.norm_principalMinor_le_zpow`) and the $`k`-th coefficient by $`\sigma^m` whenever
+$`m` is a lower bound for the sums $`\sum_{i \in s} (w(i) - w'(i))` over the $`k`-element sets $`s`
+({forward}`Matrix.norm_coeff_charpolyRev_le_zpow`). The bound depends only on the differences
+$`w(i) - w'(i)` along the diagonal, although the entry bounds compare a row weight with an unrelated
+column weight.
 
 ## Main results
 
-* `Matrix.norm_det_le_prod_mul_prod`, `Matrix.norm_det_le_prod_of_norm_le`,
-  `Matrix.norm_principalMinor_le`, `Matrix.norm_principalMinor_le_prod_mul`,
-  `Matrix.norm_principalMinor_le_zpow`, `Matrix.norm_principalMinor_le_prod_range_mul`:
-  determinant and principal-minor bounds.
-* `Matrix.norm_principalMinor_eq_prod`: the exact norm of a principal minor from a normalised
-  minor of norm one.
-* `TauCeti.norm_coeff_charpolyRev_le_of_principalMinor_le`,
-  `Matrix.norm_coeff_charpolyRev_le`, `Matrix.norm_coeff_charpolyRev_le_of_norm_le`,
-  `Matrix.norm_coeff_charpolyRev_le_zpow`: coefficient bounds for `det (1 - X A)`.
-* `Matrix.norm_coeff_det_le_of_natDegree_le_one`: the same bounds for the coefficients of
+* {forward}`Matrix.norm_det_le_prod_mul_prod`, {forward}`Matrix.norm_det_le_prod_of_norm_le`,
+  {forward}`Matrix.norm_principalMinor_le`, {forward}`Matrix.norm_principalMinor_le_prod_mul`,
+  {forward}`Matrix.norm_principalMinor_le_zpow`,
+  {forward}`Matrix.norm_principalMinor_le_prod_range_mul`: determinant and principal-minor bounds.
+* {forward}`Matrix.norm_principalMinor_eq_prod`: the exact norm of a principal minor from a
+  normalised minor of norm one.
+* {forward}`TauCeti.norm_coeff_charpolyRev_le_of_principalMinor_le`,
+  {forward}`Matrix.norm_coeff_charpolyRev_le`,
+  {forward}`Matrix.norm_coeff_charpolyRev_le_of_norm_le`,
+  {forward}`Matrix.norm_coeff_charpolyRev_le_zpow`: coefficient bounds for $`\det(1 - X(A))`.
+* {forward}`Matrix.norm_coeff_det_le_of_natDegree_le_one`: the same bounds for the coefficients of
   determinants of polynomials of degree at most one, from the product bound
-  `TauCeti.norm_coeff_prod_le_of_natDegree_le_one`.
-* `Matrix.norm_sum_coeff_charpolyRev_smul_pow_apply_le`: the entries of the coefficients of the
-  Fredholm resolvent `adjugate (1 - X A)` obey the row-bound estimate of `det (1 - X A)`.
-* `TauCeti.norm_det_sub_le`, `TauCeti.norm_principalMinor_sub_le`: perturbation bounds on
-  entrywise bounded sets.
+  {name}`TauCeti.norm_coeff_prod_le_of_natDegree_le_one`.
+* {forward}`Matrix.norm_sum_coeff_charpolyRev_smul_pow_apply_le`: the entries of the coefficients of
+  the Fredholm resolvent $`\operatorname{adjugate}(1 - X(A))` obey the row-bound estimate of
+  $`\det(1 - X(A))`.
+* {forward}`TauCeti.norm_det_sub_le`, {forward}`TauCeti.norm_principalMinor_sub_le`: perturbation
+  bounds on entrywise bounded sets.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
-* K. S. Kedlaya, *A little p-adic numerical analysis*, MIT 18.787 notes (2007), §3.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
+* K. S. Kedlaya, _A little p-adic numerical analysis_, MIT 18.787 notes (2007), §3.
 -/
 
 public section
@@ -79,8 +86,8 @@ open Equiv Finset Polynomial
 
 namespace TauCeti
 
-/-- A common nonnegative bound on the size-`k` principal minors bounds the `k`-th
-coefficient of `det (1 - X A)` over an ultrametric seminormed commutative ring. -/
+/-- A common nonnegative bound on the size-{lean}`k` principal minors bounds the {lean}`k`-th
+coefficient of $`\det(1 - X(A))` over an ultrametric seminormed commutative ring. -/
 theorem norm_coeff_charpolyRev_le_of_principalMinor_le {ι R : Type*}
     [Fintype ι] [DecidableEq ι] [SeminormedCommRing R] [IsUltrametricDist R]
     {A : Matrix ι ι R} {k : ℕ} {C : ℝ} (hC : 0 ≤ C)
@@ -100,8 +107,8 @@ namespace Matrix
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι]
   [SeminormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
 
-/-- **Two-sided determinant bound.** Over an ultrametric seminormed ring with `‖1‖ = 1`, if
-`‖A i j‖ ≤ c i * d j` for all entries, then `‖det A‖ ≤ (∏ i, c i) * ∏ j, d j`. -/
+/-- *Two-sided determinant bound.* Over an ultrametric seminormed ring with $`\|1\| = 1`, if
+$`\|A(i, j)\| \le c(i) \cdot d(j)` for all entries, then {lean}`‖det A‖ ≤ (∏ i, c i) * ∏ j, d j`. -/
 theorem norm_det_le_prod_mul_prod {A : Matrix ι ι R} {c d : ι → ℝ}
     (h : ∀ i j, ‖A i j‖ ≤ c i * d j) : ‖A.det‖ ≤ (∏ i, c i) * ∏ j, d j := by
   rw [det_apply]
@@ -112,14 +119,14 @@ theorem norm_det_le_prod_mul_prod {A : Matrix ι ι R} {c d : ι → ℝ}
     _ ≤ ∏ i, c (σ i) * d i := prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun i _ ↦ h _ _
     _ = (∏ i, c i) * ∏ j, d j := by rw [prod_mul_distrib, Equiv.prod_comp]
 
-/-- **Row bound.** Over an ultrametric seminormed ring with `‖1‖ = 1`, the determinant is bounded by
-the product of bounds for its rows. -/
+/-- *Row bound.* Over an ultrametric seminormed ring with $`\|1\| = 1`, the determinant is bounded
+by the product of bounds for its rows. -/
 theorem norm_det_le_prod_of_norm_le {A : Matrix ι ι R} {c : ι → ℝ} (h : ∀ i j, ‖A i j‖ ≤ c i) :
     ‖A.det‖ ≤ ∏ i, c i := by
   simpa using norm_det_le_prod_mul_prod (d := 1) (by simpa using h)
 
 omit [Fintype ι] in
-/-- **Minor bound.** Over an ultrametric seminormed ring with `‖1‖ = 1`, a principal minor is
+/-- *Minor bound.* Over an ultrametric seminormed ring with $`\|1\| = 1`, a principal minor is
 bounded by the product of the row bounds over its indices. -/
 theorem norm_principalMinor_le {A : Matrix ι ι R} {r : ι → ℝ} (hA : ∀ i j, ‖A i j‖ ≤ r i)
     (s : Finset ι) : ‖A.principalMinor s‖ ≤ ∏ i ∈ s, r i := by
@@ -146,9 +153,9 @@ theorem norm_principalMinor_le_zpow {A : Matrix ι ι R} {σ : ℝ} (hσ : 0 < �
   simpa only [← zpow_add₀ hσ.ne', ← sub_eq_add_neg,
     prod_zpow_eq_zpow_sum_of_isUnit s hσ.ne'.isUnit] using norm_principalMinor_le_prod_mul h s
 
-/-- **Nonleading minors.** If `‖A i j‖ ≤ r i` with `r` antitone, every principal minor of size
-`n + 1` other than the leading one on `range (n + 1)` has norm at most
-`(∏ i ∈ range n, r i) * r (n + 1)`. -/
+/-- *Nonleading minors.* If $`\|A i j\| \le r i` with {lean}`r` antitone, every principal minor of
+size $`n + 1` other than the leading one on {lean}`range (n + 1)` has norm at most
+{lean}`(∏ i ∈ range n, r i) * r (n + 1)`. -/
 theorem norm_principalMinor_le_prod_range_mul {A : Matrix ℕ ℕ R} {r : ℕ → ℝ} (hr : Antitone r)
     (hA : ∀ i j, ‖A i j‖ ≤ r i) {s : Finset ℕ} {n : ℕ} (hs : #s = n + 1)
     (hne : s ≠ range (n + 1)) :
@@ -157,9 +164,9 @@ theorem norm_principalMinor_le_prod_range_mul {A : Matrix ℕ ℕ R} {r : ℕ �
     (fun i ↦ (norm_nonneg _).trans (hA i 0)) hr hs fun hsub ↦
       hne (eq_of_subset_of_card_le hsub (by rw [hs, card_range]))
 
-/-- **Coefficient bound.** If `‖A i j‖ ≤ c i * d j` for all entries and `C ≥ 0` bounds
-`(∏ i ∈ s, c i) * ∏ i ∈ s, d i` for every `k`-element set `s`, then `C` bounds the `k`-th
-coefficient of `det (1 - X A)`. -/
+/-- *Coefficient bound.* If $`\|A(i, j)\| \le c(i) \cdot d(j)` for all entries and $`C \ge 0` bounds
+$`\left(\prod_{i \in s} c(i)\right) \cdot \prod_{i \in s} d(i)` for every {lean}`k`-element set
+$`s`, then {name}`C` bounds the {lean}`k`-th coefficient of $`\det(1 - X(A))`. -/
 theorem norm_coeff_charpolyRev_le {A : Matrix ι ι R} {c d : ι → ℝ}
     (h : ∀ i j, ‖A i j‖ ≤ c i * d j) {k : ℕ} {C : ℝ} (hC : 0 ≤ C)
     (hs : ∀ s : Finset ι, s.card = k → (∏ i ∈ s, c i) * ∏ i ∈ s, d i ≤ C) :
@@ -168,18 +175,19 @@ theorem norm_coeff_charpolyRev_le {A : Matrix ι ι R} {c d : ι → ℝ}
   exact (norm_principalMinor_le_prod_mul h s).trans
     (by simpa only [prod_mul_distrib] using hs s hs')
 
-/-- **Coefficient bound from row bounds.** If `c i` bounds the `i`-th row of `A` and `C ≥ 0`
-bounds `∏ i ∈ s, c i` for every `k`-element set `s`, then `C` bounds the `k`-th coefficient of
-`det (1 - X A)`. -/
+/-- *Coefficient bound from row bounds.* If $`c(i)` bounds the $`i`-th row of {lean}`A` and
+$`C \ge 0` bounds $`\prod_{i \in s} c(i)` for every {lean}`k`-element set $`s`, then {name}`C`
+bounds the {lean}`k`-th coefficient of $`\det(1 - X(A))`. -/
 theorem norm_coeff_charpolyRev_le_of_norm_le {A : Matrix ι ι R} {c : ι → ℝ}
     (h : ∀ i j, ‖A i j‖ ≤ c i) {k : ℕ} {C : ℝ} (hC : 0 ≤ C)
     (hs : ∀ s : Finset ι, s.card = k → ∏ i ∈ s, c i ≤ C) :
     ‖A.charpolyRev.coeff k‖ ≤ C :=
   norm_coeff_charpolyRev_le (d := 1) (by simpa using h) hC (by simpa using hs)
 
-/-- **Two-sided weighted coefficient bound.** Let `0 < σ ≤ 1` and let `w`, `w'` be integer
-weights with `‖A i j‖ ≤ σ ^ (w i - w' j)`. If `m ≤ ∑ i ∈ s, (w i - w' i)` for every `k`-element
-set `s`, then `‖coeff k (det (1 - X A))‖ ≤ σ ^ m`. -/
+/-- *Two-sided weighted coefficient bound.* Let $`0 < \sigma \le 1` and let {lean}`w`, {lean}`w'` be
+integer weights with $`\|A i j\| \le \sigma^{w i - w' j}`. If $`m \le \sum_{i \in s} (w(i) - w'(i))`
+for every {lean}`k`-element set $`s`, then
+$`\|\operatorname{coeff}(\det(1 - X A), k)\| \le \sigma^m`. -/
 theorem norm_coeff_charpolyRev_le_zpow {A : Matrix ι ι R} {σ : ℝ} (hσ₀ : 0 < σ) (hσ₁ : σ ≤ 1)
     {w w' : ι → ℤ} (h : ∀ i j, ‖A i j‖ ≤ σ ^ (w i - w' j)) {k : ℕ} {m : ℤ}
     (hm : ∀ s : Finset ι, s.card = k → m ≤ ∑ i ∈ s, (w i - w' i)) :
@@ -188,11 +196,11 @@ theorem norm_coeff_charpolyRev_le_zpow {A : Matrix ι ι R} {σ : ℝ} (hσ₀ :
     (norm_principalMinor_le_zpow hσ₀ h s).trans
       (zpow_le_zpow_right_of_le_one₀ hσ₀ hσ₁ (hm s hs))
 
-/-- **Coefficients of a determinant of linear polynomials.** Over an ultrametric seminormed ring
-with `‖1‖ = 1`, let `M` be a matrix of polynomials of degree at most one whose constant
-coefficients have norm at most one and whose linear coefficients in row `i` have norm at most
-`r i`. If `c ≥ 0` bounds `∏ i ∈ s, r i` for every `m`-element set `s`, then `c` bounds the
-`m`-th coefficient of `det M`. -/
+/-- *Coefficients of a determinant of linear polynomials.* Over an ultrametric seminormed ring with
+$`\|1\| = 1`, let {lean}`M` be a matrix of polynomials of degree at most one whose constant
+coefficients have norm at most one and whose linear coefficients in row $`i` have norm at most
+$`r(i)`. If $`c \ge 0` bounds $`\prod_{i \in s} r(i)` for every {lean}`m`-element set $`s`, then
+{lean}`c` bounds the {lean}`m`-th coefficient of {lean}`det M`. -/
 theorem norm_coeff_det_le_of_natDegree_le_one {M : Matrix ι ι R[X]} {r : ι → ℝ}
     (hdeg : ∀ i j, (M i j).natDegree ≤ 1) (h₀ : ∀ i j, ‖(M i j).coeff 0‖ ≤ 1)
     (h₁ : ∀ i j, ‖(M i j).coeff 1‖ ≤ r i) {m : ℕ} {c : ℝ} (hc : 0 ≤ c)
@@ -206,11 +214,13 @@ theorem norm_coeff_det_le_of_natDegree_le_one {M : Matrix ι ι R[X]} {r : ι �
   simpa only [prod_map, Equiv.coe_toEmbedding] using
     hs (t.map σ.toEmbedding) (by rw [card_map, ht])
 
-/-- **Fredholm resolvent bound.** If `r i` bounds the `i`-th row of `A` and `c ≥ 0` bounds
-`∏ i ∈ s, r i` for every `m`-element set `s`, then `c` bounds every entry of the `m`-th
-coefficient `∑ k ∈ range (m + 1), c k • A ^ (m - k)` of `adjugate (1 - X A)`, where `c k` are
-the coefficients of `det (1 - X A)`. This is the same bound as for the `m`-th coefficient of
-`det (1 - X A)` itself (`Matrix.norm_coeff_charpolyRev_le_of_norm_le`). -/
+/-- *Fredholm resolvent bound.* If {lean}`r i` bounds the {lean}`i`-th row of {lean}`A` and
+$`c \ge 0` bounds $`\prod_{i \in s} r(i)` for every {lean}`m`-element set $`s`, then {lean}`c`
+bounds every entry of the {lean}`m`-th coefficient
+$`\sum_{k \in \operatorname{range}(m + 1)} c(k) \cdot A^{m - k}` of
+$`\operatorname{adjugate}(1 - X(A))`, where $`c(k)` are the coefficients of $`\det(1 - X(A))`. This
+is the same bound as for the {lean}`m`-th coefficient of $`\det(1 - X(A))` itself
+({name}`Matrix.norm_coeff_charpolyRev_le_of_norm_le`). -/
 theorem norm_sum_coeff_charpolyRev_smul_pow_apply_le {A : Matrix ι ι R} {r : ι → ℝ}
     (hA : ∀ i j, ‖A i j‖ ≤ r i) {m : ℕ} {c : ℝ} (hc : 0 ≤ c)
     (hs : ∀ s : Finset ι, s.card = m → ∏ i ∈ s, r i ≤ c) (i j : ι) :
@@ -235,9 +245,9 @@ section NormedField
 
 variable {K : Type*} [NormedField K]
 
-/-- **Minors of a normalised matrix.** If the matrix with entries `(d i)⁻¹ * A i j` has a principal
-minor of norm one on `s`, and the `d i` with `i ∈ s` are nonzero, then the principal minor of `A`
-on `s` has norm `∏ i ∈ s, ‖d i‖`. -/
+/-- *Minors of a normalised matrix.* If the matrix with entries $`d(i)^{-1} \cdot A(i, j)` has a
+principal minor of norm one on {lean}`s`, and the $`d(i)` with $`i \in s` are nonzero, then the
+principal minor of {lean}`A` on {lean}`s` has norm {lean}`∏ i ∈ s, ‖d i‖`. -/
 theorem norm_principalMinor_eq_prod {ι : Type*} [DecidableEq ι] {A : Matrix ι ι K} {d : ι → K}
     {s : Finset ι} (hd : ∀ i ∈ s, d i ≠ 0)
     (hminor : ‖(of fun i j ↦ (d i)⁻¹ * A i j).principalMinor s‖ = 1) :
@@ -257,8 +267,8 @@ end Matrix
 
 namespace TauCeti
 
-/-- Determinants over an ultrametric seminormed ring are Lipschitz on entrywise bounded sets,
-with constant `M ^ (Fintype.card ι - 1)` and no factorial loss. This includes empty matrices. -/
+/-- Determinants over an ultrametric seminormed ring are Lipschitz on entrywise bounded sets, with
+constant {lean}`M ^ (Fintype.card ι - 1)` and no factorial loss. This includes empty matrices. -/
 theorem norm_det_sub_le {ι R : Type*} [Fintype ι] [DecidableEq ι]
     [SeminormedCommRing R] [IsUltrametricDist R]
     {A B : Matrix ι ι R} {M ε : ℝ} (hε : 0 ≤ ε)
@@ -277,7 +287,7 @@ theorem norm_det_sub_le {ι R : Type*} [Fintype ι] [DecidableEq ι]
     (fun i _ ↦ hA (σ i) i) (fun i _ ↦ hB (σ i) i) (fun i _ ↦ hAB (σ i) i)
 
 /-- Principal minors are Lipschitz on entrywise bounded sets, independently of the choice of
-indices. The empty principal minors are both one, so the estimate also includes `s = ∅`. -/
+indices. The empty principal minors are both one, so the estimate also includes $`s = \emptyset`. -/
 theorem norm_principalMinor_sub_le {ι R : Type*} [DecidableEq ι]
     [SeminormedCommRing R] [IsUltrametricDist R]
     {A B : Matrix ι ι R} {M ε : ℝ} {s : Finset ι}

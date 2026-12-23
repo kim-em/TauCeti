@@ -7,57 +7,64 @@ module
 
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Crossing
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of a pair of paths of Lagrangian graphs
 
-For real symmetric matrices `A` and `B`, the graphs `{x + i A x}` and `{x + i B x}` are Lagrangian
-subspaces of `ℂⁿ`, and they meet in the image of the kernel of `A - B`
-(`Matrix.realImage_one_add_I_smul_inf_realImage_one_add_I_smul`, in
-`TauCeti.LinearAlgebra.TotallyReal.Euclidean`). This file computes the Maslov
-index `Matrix.UnitaryGroup.pairMaslovIndex` of a pair of paths of such graphs.
+For real symmetric matrices $`A` and $`B`, the graphs $`\{x + i A x\}` and $`\{x + i B x\}` are
+Lagrangian subspaces of $`\mathbb{C}^n`, and they meet in the image of the kernel of $`A - B`
+({name}`Matrix.realImage_one_add_I_smul_inf_realImage_one_add_I_smul`, in
+{module}`TauCeti.LinearAlgebra.TotallyReal.Euclidean`). This file computes the Maslov index
+{name}`Matrix.UnitaryGroup.pairMaslovIndex` of a pair of paths of such graphs.
 
-**Localization** (`Matrix.UnitaryGroup.pairMaslovIndex_eq_signature_sub_of_souriau_eq_cayley`).
-If `t ↦ A t` and `t ↦ B t` are continuous paths of real symmetric matrices, and `γ` and `δ` paths
-of unitary frames of their graphs, then the pair index is half the change of the signature of the
-difference:
+*Localization*
+({forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_signature_sub_of_souriau_eq_cayley`). If
+$`t \mapsto A t` and $`t \mapsto B t` are continuous paths of real symmetric matrices, and $`\gamma`
+and $`\delta` paths of unitary frames of their graphs, then the pair index is half the change of the
+signature of the difference:
 
-`μ(Gr A, Gr B) = (sign (A 1 - B 1) - sign (A 0 - B 0)) / 2`.
+$`\mu(\operatorname{Gr} A, \operatorname{Gr} B) = (\operatorname{sign}(A(1) - B(1)) - \operatorname{sign}(A(0) - B(0))) / 2`.
 
 This is the localization axiom of Robbin and Salamon for pairs. The proof deforms the pair
-`(Gr A, Gr B)` through the pairs `(Gr (A - s B), Gr ((1 - s) B))`, `0 ≤ s ≤ 1`, to the pair
-`(Gr (A - B), ℝⁿ)`, whose index is given by the localization axiom
-`Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_souriau_eq_cayley` relative to `ℝⁿ`. Along
-the deformation the two graphs still meet in the image of the kernel of `A - B`, so the
-intersections at the endpoints keep their dimension and the homotopy axiom
-`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_homotopy_of_finrank_eq` applies. The frames of the
-deformation come from `Matrix.UnitaryGroup.exists_continuousMap_realImage_eq_and_souriau_eq_cayley`
-over the unit square.
+$`(\operatorname{Gr} A, \operatorname{Gr} B)` through the pairs
+$`(\operatorname{Gr}(A - s B), \operatorname{Gr}((1 - s) B))`, $`0 \le s \le 1`, to the pair
+$`(\operatorname{Gr}(A - B), \mathbb{R}^n)`, whose index is given by the localization axiom
+{name}`Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_souriau_eq_cayley` relative to
+$`\mathbb{R}^n`. Along the deformation the two graphs still meet in the image of the kernel of
+$`A - B`, so the intersections at the endpoints keep their dimension and the homotopy axiom
+{name}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_homotopy_of_finrank_eq` applies. The frames of the
+deformation come from
+{name}`Matrix.UnitaryGroup.exists_continuousMap_realImage_eq_and_souriau_eq_cayley` over the unit
+square.
 
-**Crossing forms**
-(`Matrix.UnitaryGroup.pairMaslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley`). The
-crossings of the pair are the parameters at which the two graphs meet, that is, at which `A t - B t`
-is singular. If at each of them `A - B` has a derivative `C' t` and the crossing form
-`Matrix.crossingForm (A t - B t) (C' t)` is nondegenerate, the pair index is the sum of the
-signatures of the crossing forms, the crossings at the endpoints counting one half. When `A` and `B`
-have derivatives `A' t` and `B' t`, so that `C' t = A' t - B' t`, this crossing form is, in the
-frames `x ↦ x + i A x` and `x ↦ x + i B x` with velocities `x ↦ i A' x` and `x ↦ i B' x`, the
-difference `Γ(Λ, t) - Γ(Λ', t)` of the crossing forms `ω (Z x, Z' x)` of the two paths on their
-intersection: the crossing form of a pair of Robbin and Salamon
-(`Matrix.crossingForm_sub_sub_apply`).
+*Crossing forms*
+({forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley`).
+The crossings of the pair are the parameters at which the two graphs meet, that is, at which
+$`A(t) - B(t)` is singular. If at each of them $`A - B` has a derivative $`C'(t)` and the crossing
+form {name}`Matrix.crossingForm` of $`A(t) - B(t)` and $`C'(t)` is nondegenerate, the pair index is
+the sum of the signatures of the crossing forms, the crossings at the endpoints counting one half.
+When $`A` and $`B` have derivatives $`A'(t)` and $`B'(t)`, so that $`C'(t) = A'(t) - B'(t)`, this
+crossing form is, in the frames $`x \mapsto x + i A x` and $`x \mapsto x + i B x` with velocities
+$`x \mapsto i A' x` and $`x \mapsto i B' x`, the difference
+$`\Gamma(\Lambda, t) - \Gamma(\Lambda', t)` of the crossing forms $`\omega(Z(x), Z'(x))` of the two
+paths on their intersection: the crossing form of a pair of Robbin and Salamon
+({forward}`Matrix.crossingForm_sub_sub_apply`).
 
 ## Main results
 
-* `Matrix.crossingForm_sub_sub_apply`: the crossing form of `A - B` and `A' - B'` is the difference
-  of the crossing forms of the two paths of graphs in their frames.
-* `Matrix.UnitaryGroup.pairMaslovIndex_eq_signature_sub_of_souriau_eq_cayley`: the localization
-  axiom for pairs of paths of graphs.
-* `Matrix.UnitaryGroup.pairMaslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley`: the
-  crossing form formula for pairs of paths of graphs with regular crossings.
+* {forward}`Matrix.crossingForm_sub_sub_apply`: the crossing form of $`A - B` and $`A' - B'` is the
+  difference of the crossing forms of the two paths of graphs in their frames.
+* {forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_signature_sub_of_souriau_eq_cayley`: the
+  localization axiom for pairs of paths of graphs.
+* {forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley`:
+  the crossing form formula for pairs of paths of graphs with regular crossings.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Section 3 (the Maslov index of a pair of Lagrangian paths, its localization axiom and the
   crossing form of a pair).
 -/
@@ -73,11 +80,12 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### The crossing form of a pair of graphs -/
 
-/-- **The crossing form of a pair of graphs, in frames.** Frame the graphs `{x + i A x}` and
-`{x + i B x}` by `x ↦ x + i A x` and `x ↦ x + i B x`, with velocities `x ↦ i A' x` and
-`x ↦ i B' x`. At a vector `x` of the kernel of `A - B`, where the two frames meet, the crossing
-form of `A - B` and `A' - B'` is the difference of the crossing forms `Im ⟪Z x, Z' x⟫` of the two
-paths: the crossing form `Γ(Λ, t) - Γ(Λ', t)` of the pair of Robbin and Salamon. -/
+/-- *The crossing form of a pair of graphs, in frames.* Frame the graphs $`\{x + i A x\}` and
+$`\{x + i B x\}` by $`x \mapsto x + i A x` and $`x \mapsto x + i B x`, with velocities
+$`x \mapsto i A' x` and $`x \mapsto i B' x`. At a vector {lean}`x` of the kernel of $`A - B`, where
+the two frames meet, the crossing form of $`A - B` and $`A' - B'` is the difference of the crossing
+forms $`\operatorname{Im} \langle Z(x), Z'(x) \rangle` of the two paths: the crossing form
+$`\Gamma(\Lambda, t) - \Gamma(\Lambda', t)` of the pair of Robbin and Salamon. -/
 theorem crossingForm_sub_sub_apply (A A' B B' : Matrix n n ℝ)
     (x : LinearMap.ker (A - B).mulVecLin) :
     crossingForm (A - B) (A' - B') x =
@@ -89,11 +97,11 @@ namespace UnitaryGroup
 
 /-! ### The localization axiom for pairs -/
 
-/-- **The localization axiom for pairs of paths of graphs.** Let `t ↦ A t` and `t ↦ B t` be
-continuous paths of real symmetric matrices, and `γ` and `δ` paths of unitary frames of their
-graphs `{x + i A t x}` and `{x + i B t x}`, that is, with Souriau maps the Cayley transforms of
-`A t` and `B t`. Then the Maslov index of the pair is half the change of the signature of
-`A - B`. -/
+/-- *The localization axiom for pairs of paths of graphs.* Let $`t \mapsto A t` and $`t \mapsto B t`
+be continuous paths of real symmetric matrices, and {lean}`γ` and {lean}`δ` paths of unitary frames
+of their graphs $`\{x + i A(t) x\}` and $`\{x + i B(t) x\}`, that is, with Souriau maps the Cayley
+transforms of $`A(t)` and $`B(t)`. Then the Maslov index of the pair is half the change of the
+signature of $`A - B`. -/
 theorem pairMaslovIndex_eq_signature_sub_of_souriau_eq_cayley {U V U' V' : unitaryGroup n ℂ}
     (γ : Path U V) (δ : Path U' V') {A B : I → Matrix n n ℝ} (hAc : Continuous A)
     (hBc : Continuous B) (hA : ∀ t, (A t).IsHermitian) (hB : ∀ t, (B t).IsHermitian)
@@ -137,15 +145,16 @@ theorem pairMaslovIndex_eq_signature_sub_of_souriau_eq_cayley {U V U' V' : unita
 
 /-! ### Crossing forms -/
 
-/-- **The crossing form formula for pairs of paths of graphs.** Let `t ↦ A t` and `t ↦ B t` be
-paths of real symmetric matrices, continuous on `[0, 1]`, and `γ` and `δ` paths of unitary frames
-of their graphs `{x + i A t x}` and `{x + i B t x}`. The crossings of the pair are the parameters
-`t ∈ [0, 1]` at which the two graphs meet, where `A t - B t` is singular. Suppose that at each of
-them `A - B` has entrywise derivative `C' t` within `[0, 1]` and the crossing form
-`Matrix.crossingForm (A t - B t) (C' t)` is nondegenerate. Then the Maslov index of the pair is the
-sum of the signatures of the crossing forms, the crossings at the endpoints counting one half.
-For differentiable `A` and `B`, `C' t = A' t - B' t` and the crossing form is the difference of the
-crossing forms of the two paths (`Matrix.crossingForm_sub_sub_apply`). -/
+/-- *The crossing form formula for pairs of paths of graphs.* Let $`t \mapsto A t` and
+$`t \mapsto B t` be paths of real symmetric matrices, continuous on $`[0, 1]`, and {lean}`γ` and
+{lean}`δ` paths of unitary frames of their graphs $`\{x + i A(t) x\}` and $`\{x + i B(t) x\}`. The
+crossings of the pair are the parameters $`t \in [0, 1]` at which the two graphs meet, where
+$`A(t) - B(t)` is singular. Suppose that at each of them $`A - B` has entrywise derivative $`C'(t)`
+within $`[0, 1]` and the crossing form {name}`Matrix.crossingForm` of $`A(t) - B(t)` and $`C'(t)` is
+nondegenerate. Then the Maslov index of the pair is the sum of the signatures of the crossing forms,
+the crossings at the endpoints counting one half. For differentiable {lean}`A` and {lean}`B`,
+$`C'(t) = A'(t) - B'(t)` and the crossing form is the difference of the crossing forms of the two
+paths ({name}`Matrix.crossingForm_sub_sub_apply`). -/
 theorem pairMaslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley
     {U V U' V' : unitaryGroup n ℂ} (γ : Path U V) (δ : Path U' V') {A B C' : ℝ → Matrix n n ℝ}
     (hAc : ContinuousOn A (Icc 0 1)) (hBc : ContinuousOn B (Icc 0 1))

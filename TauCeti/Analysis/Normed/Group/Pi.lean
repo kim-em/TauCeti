@@ -10,38 +10,43 @@ public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms on products
 
 The norm on a nonempty finite product of seminormed groups is the maximum of the coordinate norms,
-so it is attained at some coordinate (`Pi.exists_norm_apply_eq_norm`). Hence for every positive
-exponent `n` its `n`-th power is at most the sum of the `n`-th powers of the coordinate norms
-(`Pi.norm_pow_le_sum_norm_pow`). For seminormed rings with multiplicative norms, the norm of a
-power is the power of the norm (`Pi.norm_pow`), and multiplying by a family of unit-norm elements
-preserves the norm (`Pi.norm_mul_of_forall_norm_eq_one`). Replacing a coordinate of a point of the
-closed ball of radius `R` about `0` by an element of norm at most `R` stays in that ball
-(`Pi.norm_update_le`).
+so it is attained at some coordinate ({forward}`Pi.exists_norm_apply_eq_norm`). Hence for every
+positive exponent $`n` its $`n`-th power is at most the sum of the $`n`-th powers of the coordinate
+norms ({forward}`Pi.norm_pow_le_sum_norm_pow`). For seminormed rings with multiplicative norms, the
+norm of a power is the power of the norm ({forward}`Pi.norm_pow`), and multiplying by a family of
+unit-norm elements preserves the norm ({forward}`Pi.norm_mul_of_forall_norm_eq_one`). Replacing a
+coordinate of a point of the closed ball of radius $`R` about $`0` by an element of norm at most
+$`R` stays in that ball ({forward}`Pi.norm_update_le`).
 
-Over an arbitrary index type, every coordinate of `Pi.single i c` has norm at most `‖c‖`
-(`Pi.norm_single_apply_le`).
+Over an arbitrary index type, every coordinate of {name}`Pi.single` $`i` $`c` has norm at most
+$`\|c\|` ({forward}`Pi.norm_single_apply_le`).
 
 In a finite product of copies of one seminormed group, a difference of two coordinates has norm at
-most twice the norm (`Pi.norm_sub_le_two_mul_norm`). For real coordinates this is
-`|v i - v j| ≤ 2 * ‖v‖` (`Pi.abs_sub_le_two_mul_norm`), with equality at `v = eᵢ - eⱼ`
-(`Pi.abs_sub_eq_two_mul_norm_single_sub_single`). For a non-unital seminormed ring, a row of
-coefficients against a vector satisfies `‖∑ⱼ aⱼ wⱼ‖ ≤ (∑ⱼ ‖aⱼ‖) ‖w‖` (`Pi.norm_sum_mul_le`). In a
-finite product of seminormed groups, the decay weight `(1 + ‖s‖) ^ (-k |ι|)` is at most the
-product `∏ᵢ (1 + ‖sᵢ‖) ^ (-k)` of the coordinate weights (`Pi.inv_one_add_norm_pow_le_prod`).
-Pointwise norm domination bounds every power of the sup norm of a sampled quotient by one
-(`TauCeti.norm_sampled_div_pow_le_one`).
-In a finite product the sum of the `p`-th powers of the coordinate norms is at most `|ι| ‖v‖ ^ p`
-(`Pi.sum_norm_pow_le_card_mul_norm_pow`). For a real vector, the dot product `x ⬝ᵥ x` is therefore
-at most `|ι| ‖x‖²` (`TauCeti.dotProduct_self_le_card_mul_sq_norm`); conversely each coordinate
-satisfies `x i ^ 2 ≤ x ⬝ᵥ x`, so `x ⬝ᵥ x ≤ B ^ 2` with `0 ≤ B` gives `‖x‖ ≤ B`
-(`TauCeti.norm_le_of_dotProduct_self_le_sq`). Over a seminormed ring, the map
-`x ↦ x - (∑ i, ℓ i * x i - t) • a` moves a point of norm `R` to one of norm at most
-`R + ‖a‖ ((∑ i, ‖ℓ i‖) R + ‖t‖)` (`TauCeti.norm_sub_sum_mul_sub_smul_le`).
+most twice the norm ({forward}`Pi.norm_sub_le_two_mul_norm`). For real coordinates this is
+$`|v(i) - v(j)| \le 2 \|v\|` ({forward}`Pi.abs_sub_le_two_mul_norm`), with equality at
+$`v = e_i - e_j` ({forward}`Pi.abs_sub_eq_two_mul_norm_single_sub_single`). For a non-unital
+seminormed ring, a row of coefficients against a vector satisfies
+$`\|\sum_j a_j w_j\| \le (\sum_j \|a_j\|) \|w\|` ({forward}`Pi.norm_sum_mul_le`). In a finite
+product of seminormed groups, the decay weight $`(1 + \|s\|)^{-k |\iota|}` is at most the product
+$`\prod_i (1 + \|s_i\|)^{-k}` of the coordinate weights
+({forward}`Pi.inv_one_add_norm_pow_le_prod`). Pointwise norm domination bounds every power of the
+sup norm of a sampled quotient by one ({forward}`TauCeti.norm_sampled_div_pow_le_one`). In a finite
+product the sum of the $`p`-th powers of the coordinate norms is at most $`|\iota| \|v\|^p`
+({forward}`Pi.sum_norm_pow_le_card_mul_norm_pow`). For a real vector, the dot product $`x \cdot x`
+is therefore at most $`|\iota| \|x\|^2` ({forward}`TauCeti.dotProduct_self_le_card_mul_sq_norm`);
+conversely each coordinate satisfies $`x(i)^2 \le x \cdot x`, so $`x \cdot x \le B^2` with
+$`0 \le B` gives $`\|x\| \le B` ({forward}`TauCeti.norm_le_of_dotProduct_self_le_sq`). Over a
+seminormed ring, the map $`x \mapsto x - (\sum_i \ell(i) x(i) - t) \cdot a` moves a point of norm
+$`R` to one of norm at most $`R + \|a\| ((\sum_i \|\ell(i)\|) R + \|t\|)`
+({forward}`TauCeti.norm_sub_sum_mul_sub_smul_le`).
 -/
 
 public section
@@ -53,8 +58,8 @@ theorem Pi.exists_norm_apply_eq_norm {ι : Type*} [Fintype ι] [Nonempty ι] {E 
     Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun i ↦ ‖f i‖₊
   exact ⟨i, by rw [Pi.norm_def, hi, coe_nnNorm]⟩
 
-/-- The `n`-th power of the norm on a finite product is at most the sum of the `n`-th powers of
-the coordinate norms, for every positive exponent `n`. -/
+/-- The {lean}`n`-th power of the norm on a finite product is at most the sum of the {lean}`n`-th
+powers of the coordinate norms, for every positive exponent {lean}`n`. -/
 theorem Pi.norm_pow_le_sum_norm_pow {ι : Type*} [Fintype ι] {E : ι → Type*}
     [∀ i, SeminormedAddGroup (E i)] (f : ∀ i, E i) {n : ℕ} (hn : n ≠ 0) :
     ‖f‖ ^ n ≤ ∑ i, ‖f i‖ ^ n := by
@@ -65,8 +70,8 @@ theorem Pi.norm_pow_le_sum_norm_pow {ι : Type*} [Fintype ι] {E : ι → Type*}
   exact Finset.single_le_sum (f := fun i ↦ ‖f i‖ ^ n) (fun _ _ ↦ by positivity)
     (Finset.mem_univ i)
 
-/-- The sum of the `p`-th powers of the coordinate norms on a finite product is at most the number
-of coordinates times the `p`-th power of the norm. -/
+/-- The sum of the {lean}`p`-th powers of the coordinate norms on a finite product is at most the
+number of coordinates times the {lean}`p`-th power of the norm. -/
 theorem Pi.sum_norm_pow_le_card_mul_norm_pow {ι : Type*} [Fintype ι] {E : ι → Type*}
     [∀ i, SeminormedAddGroup (E i)] (f : ∀ i, E i) (p : ℕ) :
     ∑ i, ‖f i‖ ^ p ≤ Fintype.card ι * ‖f‖ ^ p := by
@@ -98,7 +103,7 @@ theorem Pi.norm_mul_of_forall_norm_eq_one {ι : Type*} [Fintype ι] {R : ι → 
   · exact (h i).trans_le (norm_le_pi_norm x i)
   · exact (h i).symm.trans_le (norm_le_pi_norm (a * x) i)
 
-/-- Every coordinate of `Pi.single i c` has norm at most `‖c‖`, over any index type. -/
+/-- Every coordinate of {lean}`Pi.single i c` has norm at most $`\|c\|`, over any index type. -/
 theorem Pi.norm_single_apply_le {ι : Type*} [DecidableEq ι] {E : ι → Type*}
     [∀ i, SeminormedAddGroup (E i)] (i j : ι) (c : E i) :
     ‖(Pi.single i c : ∀ j, E j) j‖ ≤ ‖c‖ := by
@@ -106,8 +111,8 @@ theorem Pi.norm_single_apply_le {ι : Type*} [DecidableEq ι] {E : ι → Type*}
   · simp
   · simp [Pi.single_eq_of_ne h]
 
-/-- Replacing a coordinate of a point of norm at most `R` in a finite product by an element of norm
-at most `R` gives a point of norm at most `R`. -/
+/-- Replacing a coordinate of a point of norm at most {lean}`R` in a finite product by an element of
+norm at most {lean}`R` gives a point of norm at most {lean}`R`. -/
 theorem Pi.norm_update_le {ι : Type*} [Fintype ι] [DecidableEq ι] {E : ι → Type*}
     [∀ i, SeminormedAddGroup (E i)] {x : ∀ i, E i} {i : ι} {y : E i} {R : ℝ} (hx : ‖x‖ ≤ R)
     (hy : ‖y‖ ≤ R) : ‖Function.update x i y‖ ≤ R :=
@@ -127,7 +132,7 @@ theorem Pi.abs_sub_le_two_mul_norm {ι : Type*} [Fintype ι] (v : ι → ℝ) (i
   rw [← Real.norm_eq_abs]
   exact Pi.norm_sub_le_two_mul_norm v i j
 
-/-- The vector `eᵢ - eⱼ` attains the bound `Pi.abs_sub_le_two_mul_norm`. -/
+/-- The vector $`e_i - e_j` attains the bound {name}`Pi.abs_sub_le_two_mul_norm`. -/
 theorem Pi.abs_sub_eq_two_mul_norm_single_sub_single {ι : Type*} [Fintype ι] [DecidableEq ι]
     (i j : ι) :
     |(Pi.single i 1 - Pi.single j 1 : ι → ℝ) i - (Pi.single i 1 - Pi.single j 1 : ι → ℝ) j| =
@@ -137,7 +142,8 @@ theorem Pi.abs_sub_eq_two_mul_norm_single_sub_single {ι : Type*} [Fintype ι] [
   rw [← dist_eq_norm, dist_single_single i j _ _ hij]
   norm_num [hij, hij.symm]
 
-/-- In the sup norm, a row of coefficients against a vector: `‖∑ⱼ aⱼ wⱼ‖ ≤ (∑ⱼ ‖aⱼ‖) ‖w‖`. -/
+/-- In the sup norm, a row of coefficients against a vector:
+$`\|\sum_j a_j w_j\| \le (\sum_j \|a_j\|) \|w\|`. -/
 theorem Pi.norm_sum_mul_le {ι : Type*} [Fintype ι] {E : Type*} [NonUnitalSeminormedRing E]
     (a w : ι → E) :
     ‖∑ j, a j * w j‖ ≤ (∑ j, ‖a j‖) * ‖w‖ := by
@@ -145,7 +151,8 @@ theorem Pi.norm_sum_mul_le {ι : Type*} [Fintype ι] {E : Type*} [NonUnitalSemin
   exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ ↦ (norm_mul_le _ _).trans
     (mul_le_mul_of_nonneg_left (norm_le_pi_norm w j) (norm_nonneg _)))
 
-/-- In the sup norm on a finite product, `(1 + ‖s‖) ^ (-k |ι|) ≤ ∏ᵢ (1 + ‖sᵢ‖) ^ (-k)`. -/
+/-- In the sup norm on a finite product, $`(1 + \|s\|)^{-k |\iota|} \le \prod_i (1 + \|s_i\|)^{-k}`.
+-/
 theorem Pi.inv_one_add_norm_pow_le_prod {ι : Type*} [Fintype ι] {E : ι → Type*}
     [∀ i, SeminormedAddGroup (E i)] (s : ∀ i, E i) (k : ℕ) :
     ((1 + ‖s‖) ^ (k * Fintype.card ι))⁻¹ ≤ ∏ i, ((1 + ‖s i‖) ^ k)⁻¹ := by
@@ -170,9 +177,9 @@ theorem TauCeti.dotProduct_self_le_card_mul_sq_norm {ι : Type*} [Fintype ι] (x
     x ⬝ᵥ x ≤ Fintype.card ι * ‖x‖ ^ 2 := by
   simpa [dotProduct, sq] using Pi.sum_norm_pow_le_card_mul_norm_pow x 2
 
-/-- A real vector whose Euclidean length is at most `B` has sup norm at most `B`:
-`x ⬝ᵥ x ≤ B ^ 2` and `0 ≤ B` give `‖x‖ ≤ B`. This is a converse of
-`TauCeti.dotProduct_self_le_card_mul_sq_norm`. -/
+/-- A real vector whose Euclidean length is at most {lean}`B` has sup norm at most {lean}`B`:
+{lean}`x ⬝ᵥ x ≤ B ^ 2` and $`0 \le B` give $`\|x\| \le B`. This is a converse of
+{name}`TauCeti.dotProduct_self_le_card_mul_sq_norm`. -/
 theorem TauCeti.norm_le_of_dotProduct_self_le_sq {ι : Type*} [Fintype ι] {x : ι → ℝ} {B : ℝ}
     (hB : 0 ≤ B) (hx : x ⬝ᵥ x ≤ B ^ 2) : ‖x‖ ≤ B := by
   refine (pi_norm_le_iff_of_nonneg hB).2 fun i ↦ ?_
@@ -180,8 +187,8 @@ theorem TauCeti.norm_le_of_dotProduct_self_le_sq {ι : Type*} [Fintype ι] {x : 
   exact (Finset.single_le_sum (f := fun j ↦ x j * x j) (fun j _ ↦ mul_self_nonneg _)
     (Finset.mem_univ i)).trans hx
 
-/-- The map `x ↦ x - (∑ i, ℓ i * x i - t) • a` sends a point of norm `R` to a point of norm at most
-`R + ‖a‖ ((∑ i, ‖ℓ i‖) R + ‖t‖)`, for the sup norm. -/
+/-- The map $`x \mapsto x - (\sum_i \ell(i) x(i) - t) \cdot a` sends a point of norm $`R` to a point
+of norm at most $`R + \|a\| ((\sum_i \|\ell(i)\|) R + \|t\|)`, for the sup norm. -/
 theorem TauCeti.norm_sub_sum_mul_sub_smul_le {ι 𝕜 : Type*} [Fintype ι] [SeminormedRing 𝕜]
     (ℓ a x : ι → 𝕜) (t : 𝕜) :
     ‖x - (∑ i, ℓ i * x i - t) • a‖ ≤ ‖x‖ + ‖a‖ * ((∑ i, ‖ℓ i‖) * ‖x‖ + ‖t‖) := by

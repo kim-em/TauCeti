@@ -11,13 +11,16 @@ public import TauCeti.Analysis.MellinTransform.Windows
 import TauCeti.Analysis.LaplaceTransform.Mellin
 import TauCeti.Analysis.LaplaceTransform.Window.Landau
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Windowed Landau theorem for upper Mellin transforms
 
-A bound on the positive part on arbitrarily far-out power windows `[Y, Y ^ L]` excludes
+A bound on the positive part on arbitrarily far-out power windows $`[Y, Y^L]` excludes
 poles of an upper Mellin transform if they are simple with positive residue at real poles.
-This is the Mellin form of the windowed Laplace criterion, using `y = exp u` to transfer
+This is the Mellin form of the windowed Laplace criterion, using $`y = \exp u` to transfer
 both the transform and the window integrals. In particular, a pointwise upper power bound
 on those windows suffices. Without the sign and simplicity assumptions, the same windows
 force any nonempty set of poles in the half-plane to have a real rightmost pole with negative
@@ -32,11 +35,11 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- An upper Mellin transform continued meromorphically to `re z > θ` has no poles there if
-all poles there are simple, all real poles there have positive real part of the residue, and
-the positive-part Mellin integral on `[Y, Y ^ L]` is at most `Y ^ η` for arbitrarily large `Y`
-for each `η > 0`. The integral representing `F` on `re z > A` must converge absolutely;
-the upper growth bound on `G` is needed only almost everywhere. -/
+/-- An upper Mellin transform continued meromorphically to $`re z > \theta` has no poles there if
+all poles there are simple, all real poles there have positive real part of the residue, and the
+positive-part Mellin integral on $`[Y, Y^L]` is at most $`Y^{\eta}` for arbitrarily large $`Y` for
+each $`\eta > 0`. The integral representing {lean}`F` on {forward_lean}`re z > A` must converge
+absolutely; the upper growth bound on {lean}`G` is needed only almost everywhere. -/
 theorem meromorphicOrderAt_nonneg_of_mellin_window_of_simple_poles
     {G : ℝ → ℝ} {F : ℂ → ℂ} {A θ L B : ℝ} (hL : 1 < L)
     (hG : ∀ᵐ y ∂volume.restrict (Ioi 1), max (G y) 0 ≤ B * y ^ A)
@@ -76,12 +79,13 @@ theorem meromorphicOrderAt_nonneg_of_mellin_hasWindows_of_simple_poles
   exact meromorphicOrderAt_nonneg_of_mellin_window_of_simple_poles hL hG hF hM hsimple hres
     (fun _ hη ↦ hwin.frequently_integral_mul_rpow_le_rpow hη)
 
-/-- **Windowed Landau theorem for the upper Mellin transform.** Suppose `F` continues the
-absolutely convergent upper Mellin transform of `G` from `Re z > A` to `Re z > θ`. If for each
-`η > 0` there are arbitrarily far-out power windows `[Y, Y ^ L]` on which the positive-part
-integral at exponent `θ` is at most `Y ^ η`, then either there are no poles in `Re z > θ` or
-there is a real rightmost pole there with a strictly negative real leading Laurent coefficient.
-No pointwise growth bound on `G` is required. -/
+/-- *Windowed Landau theorem for the upper Mellin transform.* Suppose {lean}`F` continues the
+absolutely convergent upper Mellin transform of {lean}`G` from $`\operatorname{Re} z > A` to
+$`\operatorname{Re} z > \theta`. If for each $`\eta > 0` there are arbitrarily far-out power windows
+$`[Y, Y^L]` on which the positive-part integral at exponent {lean}`θ` is at most $`Y^{\eta}`, then
+either there are no poles in $`\operatorname{Re} z > \theta` or there is a real rightmost pole there
+with a strictly negative real leading Laurent coefficient. No pointwise growth bound on {lean}`G` is
+required. -/
 theorem meromorphicOrderAt_nonneg_or_exists_rightmost_real_pole_of_mellin_window
     {G : ℝ → ℝ} {F : ℂ → ℂ} {A θ L : ℝ} (hL : 1 < L)
     (hF : MeromorphicOn F {z | θ < z.re})

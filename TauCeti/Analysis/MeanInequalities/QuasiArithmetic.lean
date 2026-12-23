@@ -10,41 +10,50 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Convex.AffineOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-arithmetic means
 
-For a generator `φ : ℝ → ℝ`, a set `I`, weights `w` and data `x` on a finite type, the
-quasi-arithmetic mean is `M_φ(x; w) = φ⁻¹ (∑ i, w i * φ (x i))`, the inverse taken on `I`
-(`Function.invFunOn φ I`). It is the point `m ∈ I` with `φ m = ∑ i, w i * φ (x i)` whenever `φ`
-is injective on `I` and this average lies in `φ '' I`, as it does for `φ` continuous and injective
-(in particular strictly monotone) on an order-connected `I`, nonnegative weights of sum `1` and
-data in `I`; the generator `φ = id` gives the weighted arithmetic mean.
+For a generator $`\varphi : \mathbb{R} \to \mathbb{R}`, a set $`I`, weights $`w` and data $`x` on a
+finite type, the quasi-arithmetic mean is
+$`M_{\varphi}(x; w) = \varphi^{-1}\left(\sum_i w(i) \varphi(x(i))\right)`, the inverse taken on $`I`
+({forward_lean}`Function.invFunOn φ I`). It is the point $`m \in I` with
+$`\varphi(m) = \sum_i w(i) \varphi(x(i))` whenever $`\varphi` is injective on $`I` and this average
+lies in $`\varphi '' I`, as it does for
+$`\varphi` continuous and injective (in particular strictly monotone) on an order-connected $`I`,
+nonnegative weights of sum $`1` and data in $`I`; the generator $`\varphi = id` gives the weighted
+arithmetic mean.
 
 ## Main definitions
 
-* `TauCeti.quasiArithMean φ I w x`: the quasi-arithmetic mean with generator `φ` on `I`.
+* {forward_lean (ns := TauCeti)}`TauCeti.quasiArithMean φ I (w : Fin n → ℝ) x`: the quasi-arithmetic
+  mean with generator $`\varphi` on $`I`.
 
 ## Main results
 
-* `TauCeti.quasiArithMean_mem`, `TauCeti.apply_quasiArithMean`: for nonnegative weights of sum `1`
-  and data in `I`, the mean lies in `I` and `φ` maps it to `∑ i, w i * φ (x i)`;
-  `TauCeti.quasiArithMean_eq_of_apply_eq` characterizes it by these two properties.
-* `TauCeti.le_quasiArithMean_of_forall_le`, `TauCeti.quasiArithMean_le_of_forall_le`,
-  `TauCeti.quasiArithMean_mem_Icc`: the mean is internal, between the smallest and the largest
-  entry.
-* `TauCeti.quasiArithMean_le_quasiArithMean`: if `ψ ∘ φ⁻¹` is convex on `φ '' I`, then
-  `M_φ ≤ M_ψ` (Jensen's inequality).
-* `TauCeti.quasiArithMean_le_quasiArithMean_iff`: **comparison**, `M_φ ≤ M_ψ` for all finite
-  weighted data in `I` exactly when `ψ ∘ φ⁻¹` is convex on `φ '' I`.
-* `TauCeti.quasiArithMean_eq_iff`: **equivalence**, `M_φ = M_ψ` for all finite weighted data in
-  `I` exactly when `ψ = a φ + b` on `I` with `a > 0`.
+* {forward}`TauCeti.quasiArithMean_mem`, {forward}`TauCeti.apply_quasiArithMean`: for nonnegative
+  weights of sum $`1` and data in $`I`, the mean lies in $`I` and $`\varphi` maps it to
+  $`\sum_i w(i) \varphi(x(i))`; {forward}`TauCeti.quasiArithMean_eq_of_apply_eq` characterizes it by
+  these two properties.
+* {forward}`TauCeti.le_quasiArithMean_of_forall_le`,
+  {forward}`TauCeti.quasiArithMean_le_of_forall_le`, {forward}`TauCeti.quasiArithMean_mem_Icc`: the
+  mean is internal, between the smallest and the largest entry.
+* {forward}`TauCeti.quasiArithMean_le_quasiArithMean`: if $`\psi \circ \varphi^{-1}` is convex on
+  $`\varphi '' I`, then $`M_{\varphi} \le M_{\psi}` (Jensen's inequality).
+* {forward}`TauCeti.quasiArithMean_le_quasiArithMean_iff`: *comparison*, $`M_{\varphi} \le M_{\psi}`
+  for all finite weighted data in $`I` exactly when $`\psi \circ \varphi^{-1}` is convex on
+  $`\varphi '' I`.
+* {forward}`TauCeti.quasiArithMean_eq_iff`: *equivalence*, $`M_{\varphi} = M_{\psi}` for all finite
+  weighted data in $`I` exactly when $`\psi = a \varphi + b` on $`I` with $`a > 0`.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, 2nd ed., Cambridge University
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, 2nd ed., Cambridge University
   Press, 1952, Theorems 83 and 92, pp. 66 and 75.
-* P. S. Bullen, *Handbook of Means and Their Inequalities*, Kluwer, 2003, Ch. IV, §1.2,
+* P. S. Bullen, _Handbook of Means and Their Inequalities_, Kluwer, 2003, Ch. IV, §1.2,
   Theorem 5, p. 271, and Theorem 5, p. 276.
 -/
 
@@ -56,38 +65,39 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The quasi-arithmetic mean `φ⁻¹ (∑ i, w i * φ (x i))` with generator `φ` on the set `I`, the
-inverse taken on `I`. If `φ` is injective on `I` and `∑ i, w i * φ (x i) ∈ φ '' I`, it is the
-unique `m ∈ I` with `φ m = ∑ i, w i * φ (x i)`; this holds for `φ` continuous and injective on an
-order-connected `I`, nonnegative weights of sum `1` and data in `I`. If the average is not in
-`φ '' I`, it is the junk value of `Function.invFunOn`. -/
+/-- The quasi-arithmetic mean {lean}`φ⁻¹ (∑ i, w i * φ (x i))` with generator {lean}`φ` on the set
+{lean}`I`, the inverse taken on {lean}`I`. If {lean}`φ` is injective on {lean}`I` and
+{lean}`∑ i, w i * φ (x i) ∈ φ '' I`, it is the unique $`m \in I` with
+$`\varphi(m) = \sum_i w(i) \varphi(x(i))`; this holds for {lean}`φ` continuous and injective on an
+order-connected {lean}`I`, nonnegative weights of sum $`1` and data in {lean}`I`. If the average is
+not in $`\varphi '' I`, it is the junk value of {name}`Function.invFunOn`. -/
 noncomputable def quasiArithMean (φ : ℝ → ℝ) (I : Set ℝ) (w x : ι → ℝ) : ℝ :=
   invFunOn φ I (∑ i, w i * φ (x i))
 
-/-- The quasi-arithmetic mean is the inverse of `φ` on `I` at the weighted average of the values
-of `φ`. -/
+/-- The quasi-arithmetic mean is the inverse of {lean}`φ` on {lean}`I` at the weighted average of
+the values of {lean}`φ`. -/
 theorem quasiArithMean_def (φ : ℝ → ℝ) (I : Set ℝ) (w x : ι → ℝ) :
     quasiArithMean φ I w x = invFunOn φ I (∑ i, w i * φ (x i)) :=
   (rfl)
 
 variable {φ ψ : ℝ → ℝ} {I : Set ℝ} {w x : ι → ℝ}
 
-/-- **Characterization.** For `φ` injective on `I`, a point `m ∈ I` with
-`φ m = ∑ i, w i * φ (x i)` is the quasi-arithmetic mean. -/
+/-- *Characterization.* For {lean}`φ` injective on {lean}`I`, a point $`m \in I` with
+{lean}`φ m = ∑ i, w i * φ (x i)` is the quasi-arithmetic mean. -/
 theorem quasiArithMean_eq_of_apply_eq (hφi : InjOn φ I) {m : ℝ} (hm : m ∈ I)
     (h : φ m = ∑ i, w i * φ (x i)) : quasiArithMean φ I w x = m := by
   rw [quasiArithMean_def, ← h]
   exact hφi.leftInvOn_invFunOn hm
 
-/-- The quasi-arithmetic mean of a constant family in `I` with weights of sum `1` is the
+/-- The quasi-arithmetic mean of a constant family in {lean}`I` with weights of sum $`1` is the
 constant. -/
 theorem quasiArithMean_const (hφi : InjOn φ I) {c : ℝ} (hc : c ∈ I) (hw1 : ∑ i, w i = 1) :
     quasiArithMean φ I w (fun _ ↦ c) = c :=
   quasiArithMean_eq_of_apply_eq hφi hc (by rw [← sum_mul, hw1, one_mul])
 
-/-- If the image `φ '' I` is convex, then for nonnegative weights of sum `1` and data in `I` the
-weighted average of the values of `φ` is a value of `φ` on `I`, so the mean lies in `I` and `φ`
-maps it to that average. -/
+/-- If the image $`\varphi '' I` is convex, then for nonnegative weights of sum $`1` and data in
+{lean}`I` the weighted average of the values of {lean}`φ` is a value of {lean}`φ` on {lean}`I`, so
+the mean lies in {lean}`I` and {lean}`φ` maps it to that average. -/
 private theorem quasiArithMean_spec (hJ : Convex ℝ (φ '' I)) (hw : ∀ i, 0 ≤ w i)
     (hw1 : ∑ i, w i = 1) (hx : ∀ i, x i ∈ I) :
     quasiArithMean φ I w x ∈ I ∧ φ (quasiArithMean φ I w x) = ∑ i, w i * φ (x i) := by
@@ -96,22 +106,22 @@ private theorem quasiArithMean_spec (hJ : Convex ℝ (φ '' I)) (hw : ∀ i, 0 �
       hJ.sum_mem (fun i _ ↦ hw i) hw1 fun i _ ↦ mem_image_of_mem φ (hx i)
   exact ⟨invFunOn_mem hmem, invFunOn_eq hmem⟩
 
-/-- For a continuous generator on an order-connected set `I`, nonnegative weights of sum `1` and
-data in `I`, the quasi-arithmetic mean lies in `I`. -/
+/-- For a continuous generator on an order-connected set {lean}`I`, nonnegative weights of sum $`1`
+and data in {lean}`I`, the quasi-arithmetic mean lies in {lean}`I`. -/
 theorem quasiArithMean_mem (hI : I.OrdConnected) (hφc : ContinuousOn φ I) (hw : ∀ i, 0 ≤ w i)
     (hw1 : ∑ i, w i = 1) (hx : ∀ i, x i ∈ I) : quasiArithMean φ I w x ∈ I :=
   (quasiArithMean_spec (hI.isPreconnected.image φ hφc).ordConnected.convex hw hw1 hx).1
 
-/-- For a continuous generator on an order-connected set `I`, nonnegative weights of sum `1` and
-data in `I`, `φ` maps the quasi-arithmetic mean to `∑ i, w i * φ (x i)`. -/
+/-- For a continuous generator on an order-connected set {lean}`I`, nonnegative weights of sum $`1`
+and data in {lean}`I`, {lean}`φ` maps the quasi-arithmetic mean to {lean}`∑ i, w i * φ (x i)`. -/
 theorem apply_quasiArithMean (hI : I.OrdConnected) (hφc : ContinuousOn φ I)
     (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1) (hx : ∀ i, x i ∈ I) :
     φ (quasiArithMean φ I w x) = ∑ i, w i * φ (x i) :=
   (quasiArithMean_spec (hI.isPreconnected.image φ hφc).ordConnected.convex hw hw1 hx).2
 
 /-- A lower bound of the data is a lower bound of the quasi-arithmetic mean, for a continuous
-strictly increasing generator on an order-connected set `I`, nonnegative weights of sum `1` and
-data in `I`. -/
+strictly increasing generator on an order-connected set {lean}`I`, nonnegative weights of sum $`1`
+and data in {lean}`I`. -/
 theorem le_quasiArithMean_of_forall_le (hI : I.OrdConnected) (hφc : ContinuousOn φ I)
     (hφm : StrictMonoOn φ I) (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1) (hx : ∀ i, x i ∈ I)
     {c : ℝ} (h : ∀ i, c ≤ x i) : c ≤ quasiArithMean φ I w x := by
@@ -125,8 +135,8 @@ theorem le_quasiArithMean_of_forall_le (hI : I.OrdConnected) (hφc : ContinuousO
       (hφm.monotoneOn (hx i) (hx j) (hi ▸ inf'_le _ (mem_univ j))) (hw j)
 
 /-- An upper bound of the data is an upper bound of the quasi-arithmetic mean, for a continuous
-strictly increasing generator on an order-connected set `I`, nonnegative weights of sum `1` and
-data in `I`. -/
+strictly increasing generator on an order-connected set {lean}`I`, nonnegative weights of sum $`1`
+and data in {lean}`I`. -/
 theorem quasiArithMean_le_of_forall_le (hI : I.OrdConnected) (hφc : ContinuousOn φ I)
     (hφm : StrictMonoOn φ I) (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1) (hx : ∀ i, x i ∈ I)
     {c : ℝ} (h : ∀ i, x i ≤ c) : quasiArithMean φ I w x ≤ c := by
@@ -140,10 +150,10 @@ theorem quasiArithMean_le_of_forall_le (hI : I.OrdConnected) (hφc : ContinuousO
         (hφm.monotoneOn (hx j) (hx i) (hi ▸ le_sup' _ (mem_univ j))) (hw j)
     _ = φ (x i) := by rw [← sum_mul, hw1, one_mul]
 
-/-- **Well defined and internal.** For a continuous strictly increasing generator on an
-order-connected set `I`, nonnegative weights of sum `1` and data in `I`, the quasi-arithmetic
-mean lies in `I`, `φ` maps it to `∑ i, w i * φ (x i)`, and it lies between the smallest and the
-largest entry. -/
+/-- *Well defined and internal.* For a continuous strictly increasing generator on an
+order-connected set {lean}`I`, nonnegative weights of sum $`1` and data in {lean}`I`, the
+quasi-arithmetic mean lies in {lean}`I`, {lean}`φ` maps it to {lean}`∑ i, w i * φ (x i)`, and it
+lies between the smallest and the largest entry. -/
 theorem quasiArithMean_mem_Icc [Nonempty ι] (hI : I.OrdConnected) (hφc : ContinuousOn φ I)
     (hφm : StrictMonoOn φ I) (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1) (hx : ∀ i, x i ∈ I) :
     quasiArithMean φ I w x ∈ I ∧ φ (quasiArithMean φ I w x) = ∑ i, w i * φ (x i) ∧
@@ -153,9 +163,10 @@ theorem quasiArithMean_mem_Icc [Nonempty ι] (hI : I.OrdConnected) (hφc : Conti
     le_quasiArithMean_of_forall_le hI hφc hφm hw hw1 hx fun k ↦ inf'_le _ (mem_univ k),
     quasiArithMean_le_of_forall_le hI hφc hφm hw hw1 hx fun k ↦ le_sup' _ (mem_univ k)⟩
 
-/-- **Jensen's inequality for quasi-arithmetic means.** If `ψ ∘ φ⁻¹` is convex on `φ '' I`, for
-`φ` injective on `I` and `ψ` continuous and strictly increasing on an order-connected set `I`,
-then `M_φ ≤ M_ψ` for nonnegative weights of sum `1` and data in `I`. -/
+/-- *Jensen's inequality for quasi-arithmetic means.* If $`\psi \circ \varphi^{-1}` is convex on
+$`\varphi '' I`, for {lean}`φ` injective on {lean}`I` and {lean}`ψ` continuous and strictly
+increasing on an order-connected set {lean}`I`, then $`M_{\varphi} \le M_{\psi}` for nonnegative
+weights of sum $`1` and data in {lean}`I`. -/
 theorem quasiArithMean_le_quasiArithMean (hI : I.OrdConnected) (hφi : InjOn φ I)
     (hψc : ContinuousOn ψ I) (hψm : StrictMonoOn ψ I)
     (hconv : ConvexOn ℝ (φ '' I) (ψ ∘ invFunOn φ I)) (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1)
@@ -167,16 +178,17 @@ theorem quasiArithMean_le_quasiArithMean (hI : I.OrdConnected) (hφi : InjOn φ 
   simp only [smul_eq_mul, comp_apply, hφi.leftInvOn_invFunOn (hx _)] at h
   rwa [quasiArithMean_def]
 
-/-- Two weights `a, b ≥ 0` of sum `1` and two points `y, z ∈ I` satisfy the hypotheses on weights
-and data of the results above. -/
+/-- Two weights $`a, b \ge 0` of sum $`1` and two points $`y, z \in I` satisfy the hypotheses on
+weights and data of the results above. -/
 private theorem pair_weights_data {a b y z : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
     (hy : y ∈ I) (hz : z ∈ I) :
     (∀ i, 0 ≤ (![a, b] : Fin 2 → ℝ) i) ∧ ∑ i, (![a, b] : Fin 2 → ℝ) i = 1 ∧
       ∀ i, (![y, z] : Fin 2 → ℝ) i ∈ I :=
   ⟨by simp [Fin.forall_fin_two, ha, hb], by simpa using hab, by simp [Fin.forall_fin_two, hy, hz]⟩
 
-/-- For two points `y, z ∈ I` with weights `a, b ≥ 0` of sum `1`, `ψ` maps `M_ψ` to the weighted
-average of the values of `ψ ∘ φ⁻¹` at `φ y` and `φ z`. -/
+/-- For two points $`y, z \in I` with weights $`a, b \ge 0` of sum $`1`, {lean}`ψ` maps $`M_{\psi}`
+to the weighted average of the values of $`\psi \circ \varphi^{-1}` at {lean}`φ y` and {lean}`φ z`.
+-/
 private theorem apply_quasiArithMean_pair (hI : I.OrdConnected) (hφi : InjOn φ I)
     (hψc : ContinuousOn ψ I) {y z a b : ℝ} (hy : y ∈ I) (hz : z ∈ I) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hab : a + b = 1) :
@@ -186,15 +198,16 @@ private theorem apply_quasiArithMean_pair (hI : I.OrdConnected) (hφi : InjOn φ
   rw [apply_quasiArithMean hI hψc hw hw1 hx]
   simp [Fin.sum_univ_two, hφi.leftInvOn_invFunOn hy, hφi.leftInvOn_invFunOn hz]
 
-/-- For two points `y, z ∈ I` with weights `a, b`, `ψ` maps `M_φ` to the value of `ψ ∘ φ⁻¹` at
-the weighted average of `φ y` and `φ z`. -/
+/-- For two points $`y, z \in I` with weights $`a, b`, {lean}`ψ` maps $`M_{\varphi}` to the value of
+$`\psi \circ \varphi^{-1}` at the weighted average of {lean}`φ y` and {lean}`φ z`. -/
 private theorem apply_quasiArithMean_pair_left (a b y z : ℝ) :
     ψ (quasiArithMean φ I ![a, b] ![y, z]) = (ψ ∘ invFunOn φ I) (a • φ y + b • φ z) := by
   simp [quasiArithMean_def, Fin.sum_univ_two]
 
-/-- **Comparison of quasi-arithmetic means.** For continuous generators on an order-connected set
-`I`, with `φ` injective and `ψ` strictly increasing there, `M_φ ≤ M_ψ` for all finite weighted
-data in `I` exactly when `ψ ∘ φ⁻¹` is convex on `φ '' I`. -/
+/-- *Comparison of quasi-arithmetic means.* For continuous generators on an order-connected set
+{lean}`I`, with {lean}`φ` injective and {lean}`ψ` strictly increasing there,
+$`M_{\varphi} \le M_{\psi}` for all finite weighted data in {lean}`I` exactly when
+$`\psi \circ \varphi^{-1}` is convex on $`\varphi '' I`. -/
 theorem quasiArithMean_le_quasiArithMean_iff (hI : I.OrdConnected) (hφc : ContinuousOn φ I)
     (hφi : InjOn φ I) (hψc : ContinuousOn ψ I) (hψm : StrictMonoOn ψ I) :
     (∀ (n : ℕ) (w x : Fin n → ℝ), (∀ i, 0 ≤ w i) → ∑ i, w i = 1 → (∀ i, x i ∈ I) →
@@ -208,9 +221,9 @@ theorem quasiArithMean_le_quasiArithMean_iff (hI : I.OrdConnected) (hφc : Conti
   exact hψm.monotoneOn (quasiArithMean_mem hI hφc hw hw1 hx)
     (quasiArithMean_mem hI hψc hw hw1 hx) (h 2 _ _ hw hw1 hx)
 
-/-- **Equivalent generators.** For continuous strictly increasing generators `φ, ψ` on an
-order-connected set `I`, `M_φ = M_ψ` for all finite weighted data in `I` exactly when
-`ψ = a φ + b` on `I` for some `a > 0` and `b`. -/
+/-- *Equivalent generators.* For continuous strictly increasing generators $`\varphi, \psi` on an
+order-connected set {lean}`I`, $`M_{\varphi} = M_{\psi}` for all finite weighted data in {lean}`I`
+exactly when $`\psi = a \varphi + b` on {lean}`I` for some $`a > 0` and $`b`. -/
 theorem quasiArithMean_eq_iff (hI : I.OrdConnected) (hφc : ContinuousOn φ I)
     (hφm : StrictMonoOn φ I) (hψc : ContinuousOn ψ I) (hψm : StrictMonoOn ψ I) :
     (∀ (n : ℕ) (w x : Fin n → ℝ), (∀ i, 0 ≤ w i) → ∑ i, w i = 1 → (∀ i, x i ∈ I) →

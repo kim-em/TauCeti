@@ -9,37 +9,50 @@ public import TauCeti.Analysis.Complex.HolomorphicFunctions.Cauchy
 public import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Basic
 import TauCeti.Analysis.Contour.Cycle.Polygon
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the holomorphic functional calculus
 
-Any unital complex-algebra homomorphism `Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A` into a complex
-Banach algebra `A` that sends the coordinate germ to `a` and whose restriction `Φ ∘ toGerm haV` to
-every open neighbourhood `V` of `spectrum ℂ a` is continuous for the compact-open topology coincides
-with `holomorphicCalculus a`.
+Any unital complex-algebra homomorphism ({name}`AlgHom`) $`\Phi` from the germ algebra
+{name}`TauCeti.holomorphicGerms` of $`\operatorname{spectrum}(\mathbb{C}, a)` into a complex Banach
+algebra $`A` that sends the coordinate germ to $`a` and whose restriction
+$`\Phi \circ \operatorname{toGerm}(\mathit{haV})` to every open neighbourhood $`V` of
+$`\operatorname{spectrum}(\mathbb{C}, a)` is continuous for the compact-open topology coincides with
+$`\operatorname{holomorphicCalculus}(a)`.
 
 The proof avoids Runge's theorem by working directly in the inductive system of open neighbourhoods
-of `spectrum ℂ a`: given a representative `f : holomorphicFunctions U` on `spectrum ℂ a ⊆ U`,
-`IsCompact.exists_open_segments_cycle_windingNumber_eq_one` produces a smaller open neighbourhood
-`V` of `spectrum ℂ a` with `V ≤ U` and a polygonal cycle `Γ` carried on a finite segment family `E`
-in `U \ V`. In `holomorphicFunctions V`, the rational Cauchy Riemann sums
-`cauchyRiemannSum V (extend f) E hEV N` converge to `restrict hVU f`; applying `Φ ∘ toGerm haV`
-turns each Cauchy kernel into a resolvent of `a`, and the resulting Banach-algebra Riemann sums
-converge to the contour integral defining `holomorphicCalculusOn a U ha f`.
+of $`\operatorname{spectrum}(\mathbb{C}, a)`: given a representative
+$`f : \operatorname{holomorphicFunctions}(U)` on
+$`\operatorname{spectrum}(\mathbb{C}, a) \subseteq U`,
+{name}`IsCompact.exists_open_segments_cycle_windingNumber_eq_one` produces a smaller open
+neighbourhood $`V` of $`\operatorname{spectrum}(\mathbb{C}, a)` with $`V \le U` and a polygonal
+cycle $`\Gamma` carried on a finite segment family $`E` in $`U \setminus V`. In
+{forward_lean (ns := TauCeti)}`holomorphicFunctions V`, the rational Cauchy Riemann sums
+$`\operatorname{cauchyRiemannSum}(V, \operatorname{extend}(f), E, \mathit{hEV}, N)` converge to
+$`\operatorname{restrict}(\mathit{hVU}, f)`; applying
+$`\Phi \circ \operatorname{toGerm}(\mathit{haV})` turns each Cauchy kernel into a resolvent of $`a`,
+and the resulting Banach-algebra Riemann sums converge to the contour integral defining
+$`\operatorname{holomorphicCalculusOn}(a, U, \mathit{ha}, f)`.
 
 ## Main results
 
-* `AlgHom.tendsto_toGerm_cauchyRiemannSum`: the images of Cauchy Riemann sums under `Φ ∘ toGerm`
-  converge in `A` to `holomorphicCalculusOn a U ha f`.
-* `AlgHom.eq_holomorphicCalculus_of_forall_continuous` and
-  `TauCeti.existsUnique_holomorphicCalculus`: uniqueness of `holomorphicCalculus a`.
-* `TauCeti.holomorphicCalculusOn_cauchyKernel`: `holomorphicCalculusOn a V haV` sends Cauchy
-  kernels outside `V` to resolvents of `a`.
+* {forward}`AlgHom.tendsto_toGerm_cauchyRiemannSum`: the images of Cauchy Riemann sums under
+  $`\Phi \circ \operatorname{toGerm}` converge in $`A` to
+  $`\operatorname{holomorphicCalculusOn}(a, U, \mathit{ha}, f)`.
+* {forward}`AlgHom.eq_holomorphicCalculus_of_forall_continuous` and
+  {forward}`TauCeti.existsUnique_holomorphicCalculus`: uniqueness of
+  $`\operatorname{holomorphicCalculus}(a)`.
+* {forward}`TauCeti.holomorphicCalculusOn_cauchyKernel`:
+  $`\operatorname{holomorphicCalculusOn}(a, V, \mathit{haV})` sends Cauchy kernels outside $`V` to
+  resolvents of $`a`.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, Theorem 2.4.4.
-* N. Bourbaki, *Théories spectrales*, Ch. I, §4, No. 3, Théorème 1.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, Theorem 2.4.4.
+* N. Bourbaki, _Théories spectrales_, Ch. I, §4, No. 3, Théorème 1.
 -/
 
 public noncomputable section
@@ -57,13 +70,16 @@ universe u
 
 variable {A : Type u} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- For any unital complex-algebra homomorphism `Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A`
-sending the coordinate germ to `a` (with no continuity assumption on `Φ`), if `spectrum ℂ a ⊆ V`,
-`V ≤ U`, `f : holomorphicFunctions U`, and `E` is a finite segment family in `U \ V` carrying a
-cycle `Γ` that is null-homologous in `U`, winds once around every point of `spectrum ℂ a`, and
-integrates continuous `A`-valued functions as the sum of their segment integrals over `E`, then the
-images of the Cauchy Riemann sums `cauchyRiemannSum V (extend f) E hEV` under `Φ ∘ toGerm haV`
-converge in `A` to `holomorphicCalculusOn a U (haV.trans hVU) f`. -/
+/-- For any unital complex-algebra homomorphism {lean}`Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A`
+sending the coordinate germ to {lean}`a` (with no continuity assumption on {lean}`Φ`), if
+{lean}`spectrum ℂ a ⊆ V`, $`V \le U`, $`f : \operatorname{holomorphicFunctions}(U)`, and {lean}`E`
+is a finite segment family in $`U \setminus V` carrying a cycle {lean}`Γ` that is null-homologous in
+{lean}`U`, winds once around every point of {lean}`spectrum ℂ a`, and integrates continuous
+{lean}`A`-valued functions as the sum of their segment integrals over {lean}`E`, then the images of
+the Cauchy Riemann sums {lean}`cauchyRiemannSum V (extend f) E hEV` under {lean}`Φ ∘ toGerm haV`
+converge in {lean}`A` to
+$`\operatorname{holomorphicCalculusOn}(a, U, \mathit{haV}.\operatorname{trans}(\mathit{hVU}), f)`.
+-/
 theorem tendsto_toGerm_cauchyRiemannSum {a : A}
     (Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A)
     (hid : Φ (holomorphicGerms.ofFun id analyticOnNhd_id) = a)
@@ -107,10 +123,11 @@ theorem tendsto_toGerm_cauchyRiemannSum {a : A}
   exact ((tendsto_finsetSum E hseg).const_smul (2 * π * I)⁻¹).congr fun N ↦
     (Φ.toGerm_cauchyRiemannSum hid haV (extend f) E hEV N).symm
 
-/-- **Uniqueness of the holomorphic functional calculus.** Any unital complex-algebra homomorphism
-`Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A` that sends the coordinate germ to `a` and whose
-restriction `Φ ∘ toGerm haV` to every open neighbourhood `V` of `spectrum ℂ a` is continuous for the
-compact-open topology equals `holomorphicCalculus a`. -/
+/-- *Uniqueness of the holomorphic functional calculus.* Any unital complex-algebra homomorphism
+{lean}`Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A` that sends the coordinate germ to {lean}`a` and
+whose restriction $`\Phi \circ \operatorname{toGerm}(\mathit{haV})` to every open neighbourhood $`V`
+of {lean}`spectrum ℂ a` is continuous for the compact-open topology equals
+{lean}`holomorphicCalculus a`. -/
 theorem eq_holomorphicCalculus_of_forall_continuous {a : A}
     (Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A)
     (hid : Φ (holomorphicGerms.ofFun id analyticOnNhd_id) = a)
@@ -142,19 +159,20 @@ open HolomorphicFunctions
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- On an open neighbourhood `V` of `spectrum ℂ a`, `holomorphicCalculusOn` sends the Cauchy kernel
-`cauchyKernel V w hw` to `resolvent a w`. -/
+/-- On an open neighbourhood {lean}`V` of {lean}`spectrum ℂ a`, {name}`holomorphicCalculusOn` sends
+the Cauchy kernel {lean}`cauchyKernel V w hw` to {lean}`resolvent a w`. -/
 @[simp]
 theorem holomorphicCalculusOn_cauchyKernel (a : A) (V : Opens ℂ) (haV : spectrum ℂ a ⊆ V)
     (w : ℂ) (hw : w ∉ (V : Set ℂ)) :
     holomorphicCalculusOn a V haV (cauchyKernel V w hw) = resolvent a w := by
   rw [cauchyKernel_def, holomorphicCalculusOn_sub_inv]
 
-/-- **Existence and uniqueness of the holomorphic functional calculus.** For every element `a` of a
-complex Banach algebra `A`, `holomorphicCalculus a` is the unique unital complex-algebra
-homomorphism `Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A` sending the coordinate germ to `a` whose
-restriction `Φ ∘ toGerm haV` to every open neighbourhood `V` of `spectrum ℂ a` is continuous for the
-compact-open topology. -/
+/-- *Existence and uniqueness of the holomorphic functional calculus.* For every element {lean}`a`
+of a complex Banach algebra {lean}`A`, {lean}`holomorphicCalculus a` is the unique unital
+complex-algebra homomorphism $`\Phi` in {lean}`holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A` sending
+the coordinate germ to {lean}`a` whose restriction $`\Phi \circ \operatorname{toGerm}(\mathit{haV})`
+to every open neighbourhood $`V` of {lean}`spectrum ℂ a` is continuous for the compact-open
+topology. -/
 theorem existsUnique_holomorphicCalculus (a : A) :
     ∃! Φ : holomorphicGerms (spectrum ℂ a) →ₐ[ℂ] A,
       Φ (holomorphicGerms.ofFun id analyticOnNhd_id) = a ∧

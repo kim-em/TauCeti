@@ -10,33 +10,38 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 public import TauCeti.LinearAlgebra.Matrix.TranslateOp
 
 import TauCeti.Analysis.Matrix.Ultra.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric contraction of matrix-weighted translation operators
 
-Over an ultrametric seminormed commutative ring `k`, the operator
-`TauCeti.matrixTranslateOp s tr A` multiplies uniform bounds by at most the largest norm of an
-entry of the matrices `A u`, `u ∈ s`, since the ultrametric inequality removes the factors coming
-from the number of terms. Over an ultrametric normed field, rescaling by the inverse of an entry
-of largest norm (or of `1`, if larger) gives a contraction for the uniform norm. The scalar can
-be taken to be `-1` when every `A u` with `u ∈ s` is the identity.
+Over an ultrametric seminormed commutative ring $`k`, the operator {name}`TauCeti.matrixTranslateOp`
+applied to $`s`, $`\operatorname{tr}` and $`A` multiplies uniform bounds by at most the largest norm
+of an entry of the matrices $`A(u)`, $`u \in s`, since the ultrametric inequality removes the
+factors coming from the number of terms. Over an ultrametric normed field, rescaling by the inverse
+of an entry of largest norm (or of $`1`, if larger) gives a contraction for the uniform norm. The
+scalar can be taken to be $`-1` when every $`A(u)` with $`u \in s` is the identity.
 
 ## Main results
 
-* `TauCeti.norm_matrixTranslateOp_apply_le`: if the entries of the `A u`, `u ∈ s`, have norm
-  at most `c`, the operator multiplies uniform bounds by at most `c`.
-* `TauCeti.exists_ultrametric_contraction_matrixTranslateOp`: there is `a ≠ 0`, equal to `-1`
-  when `A u = 1` for every `u ∈ s`, such that `a • matrixTranslateOp s tr A` does not increase
-  uniform bounds.
+* {forward}`TauCeti.norm_matrixTranslateOp_apply_le`: if the entries of the $`A(u)`, $`u \in s`,
+  have norm at most $`c`, the operator multiplies uniform bounds by at most $`c`.
+* {forward}`TauCeti.exists_ultrametric_contraction_matrixTranslateOp`: there is $`a \ne 0`, equal to
+  $`-1` when $`A(u) = 1` for every $`u \in s`, such that {name}`TauCeti.matrixTranslateOp` of $`s`,
+  $`\operatorname{tr}` and $`A`, scaled by $`a` does not increase uniform bounds.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`New.GaloisRep.exists_padicModel_hecke_contraction` in
-`src/Lib/GaloisRep/WeightCongruence.lean`.
-Ports the approach of @weiwensangsang,
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), the source's lemma on Hecke contractions of $`p`-adic models in
+[src/Lib/GaloisRep/WeightCongruence.lean][WeightCongruence]. Ports the approach of @weiwensangsang,
 [Tau Ceti PR #54323](https://github.com/TauCetiProject/TauCeti/pull/54323).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[WeightCongruence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/WeightCongruence.lean
 -/
 
 public section
@@ -47,9 +52,9 @@ open Matrix Finset
 
 variable {k G ι α : Type*} [Fintype ι]
 
-/-- **Ultrametric bound.** Over an ultrametric seminormed commutative ring, if every entry of every
-`A u` with `u ∈ s` has norm at most `c`, then `matrixTranslateOp s tr A` multiplies uniform bounds
-by at most `c`. -/
+/-- *Ultrametric bound.* Over an ultrametric seminormed commutative ring, if every entry of every
+$`A(u)` with $`u \in s` has norm at most {lean}`c`, then {lean}`matrixTranslateOp s tr A` multiplies
+uniform bounds by at most {lean}`c`. -/
 theorem norm_matrixTranslateOp_apply_le [SeminormedCommRing k] [IsUltrametricDist k]
     (s : Finset α) (tr : α → G → G) (A : α → Matrix ι ι k) {c : ℝ} (hc : 0 ≤ c)
     (hA : ∀ u ∈ s, ∀ i b, ‖A u i b‖ ≤ c) {φ : G × ι → k} {r : ℝ} (hφ : ∀ z, ‖φ z‖ ≤ r)
@@ -61,9 +66,10 @@ theorem norm_matrixTranslateOp_apply_le [SeminormedCommRing k] [IsUltrametricDis
   refine (norm_le_pi_norm _ _).trans <| (norm_mulVec_le_of_norm_le hc (hA u hu) _).trans ?_
   exact mul_le_mul_of_nonneg_left ((pi_norm_le_iff_of_nonneg hr).2 fun b ↦ hφ _) hc
 
-/-- **Ultrametric contraction normalization.** Over an ultrametric normed field, there is a
-scalar `a ≠ 0`, equal to `-1` when every `A u` with `u ∈ s` is the identity, such that
-`a • matrixTranslateOp s tr A` maps functions bounded by `r` to functions bounded by `r`. -/
+/-- *Ultrametric contraction normalization.* Over an ultrametric normed field, there is a scalar
+$`a \ne 0`, equal to $`-1` when every $`A(u)` with $`u \in s` is the identity, such that
+{name}`TauCeti.matrixTranslateOp` of $`s`, $`\operatorname{tr}` and $`A`, scaled by $`a` maps
+functions bounded by $`r` to functions bounded by $`r`. -/
 theorem exists_ultrametric_contraction_matrixTranslateOp [NormedField k] [IsUltrametricDist k]
     [DecidableEq ι] (s : Finset α) (tr : α → G → G)
     (A : α → Matrix ι ι k) :

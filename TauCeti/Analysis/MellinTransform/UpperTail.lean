@@ -8,47 +8,56 @@ module
 public import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.MellinTransform.Beta
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper Mellin tails
 
-Integrating a kernel against `t ^ (-(s + 1))` over `(a, ∞)`, `a > 0`, gives a holomorphic function
-on `r < re s` when the kernel is `O(t ^ r)` at infinity. This holds even without local
-integrability: in that case all the totalized integrals vanish. Absolute convergence and
-differentiation under the integral sign require local integrability on the closed ray, including
-its boundary point `a`. On `0 < re s`, a measurable kernel bounded by `C` on `(a, ∞)` gives an
-absolutely convergent integral over `(a, ∞)` of norm at most `C a ^ (-re s) / re s`.
+Integrating a kernel against $`t^{-(s + 1)}` over $`(a, \infty)`, $`a > 0`, gives a holomorphic
+function on $`r < \operatorname{re} s` when the kernel is $`O(t^r)` at infinity. This holds even
+without local integrability: in that case all the totalized integrals vanish. Absolute convergence
+and differentiation under the integral sign require local integrability on the closed ray, including
+its boundary point $`a`. On $`0 < \operatorname{re} s`, a measurable kernel bounded by $`C` on
+$`(a, \infty)` gives an absolutely convergent integral over $`(a, \infty)` of norm at most
+$`C a^{-re s} / re s`.
 
-The proofs cut off kernels below `a` and use `mellin_indicator_Ici` to express the resulting
-integrals as Mellin transforms. These upper tails occur in partial summation, in the
-fractional-part formula for the Riemann zeta function, and in first-order Euler–Maclaurin
-remainders at arbitrary positive cutoffs.
+The proofs cut off kernels below $`a` and use
+{name (full := TauCeti.mellin_indicator_Ici)}`mellin_indicator_Ici` to express the resulting
+integrals as Mellin transforms. These upper tails occur in partial summation, in the fractional-part
+formula for the Riemann zeta function, and in first-order Euler–Maclaurin remainders at arbitrary
+positive cutoffs.
 
 ## Motivation and provenance
 
-These upper tails control analytic Abel remainders in Dirichlet-series continuation. One
-application motivating the general kernel interface is Matteo Cipollina's
-[PNT+ Abel-kernel formalization](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e316efa96ec1faa14c06dccf912b7f1bcefb4d2a/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaAbelKernel.lean).
+These upper tails control analytic Abel remainders in Dirichlet-series continuation. One application
+motivating the general kernel interface is Matteo Cipollina's [PNT+ Abel-kernel
+formalization](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/e316efa96ec1faa14c06dccf912b7f1bcefb4d2a/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaAbelKernel.lean).
 The bounded-kernel estimate is extracted from the native partial-sum norm estimate in
-`TauCeti.NumberTheory.LSeries.SumCoeff`; the proofs use the existing Mellin suppliers.
+{module -checked}`TauCeti.NumberTheory.LSeries.SumCoeff`; the proofs use the existing Mellin
+suppliers.
 
 ## Main results
 
-* `TauCeti.differentiableOn_integral_mul_cpow_of_isBigO`: holomorphy from an upper power bound.
-* `TauCeti.integrableOn_mul_cpow_of_isBigO` and
-  `TauCeti.integrableOn_mul_log_mul_cpow_of_isBigO`: absolute convergence of the upper tail and its
-  `log t`-weighted companion with local integrability.
-* `TauCeti.hasDerivAt_integral_mul_cpow_of_isBigO`: complex derivative of the upper tail on
-  `r < Re s` with local integrability.
-* `TauCeti.integrableOn_mul_cpow_of_bound`: absolute convergence for a bounded kernel.
-* `TauCeti.norm_integral_mul_cpow_le_of_bound`: the explicit bound for a bounded kernel.
-* `TauCeti.integrableOn_ramp_mul_cpow` and `TauCeti.integral_ramp_mul_cpow`: integrability and
-  Mellin transform `r ^ (-s) / (s * (s - 1))` of the ramp `y ↦ (y / r - 1) * y ^ (-s - 1)` on
-  `(r, ∞)` for `0 < r` and `1 < Re s`.
-* `TauCeti.integrableOn_ramp_mul_rpow` and `TauCeti.integral_ramp_mul_rpow`: the same for the real
-  ramp `y ↦ (y / r - 1) * y ^ (-σ - 1)` with `1 < σ`.
-* `TauCeti.hasMellin_max_one_sub_mul_inv`: the Mellin transform `r ^ (1 - s) / (s * (s - 1))` of
-  `y ↦ max (1 - r * y⁻¹) 0` at `1 - s`, for `0 < r` and `1 < Re s`.
+* {forward}`TauCeti.differentiableOn_integral_mul_cpow_of_isBigO`: holomorphy from an upper power
+  bound.
+* {forward}`TauCeti.integrableOn_mul_cpow_of_isBigO` and
+  {forward}`TauCeti.integrableOn_mul_log_mul_cpow_of_isBigO`: absolute convergence of the upper tail
+  and its $`\log t`-weighted companion with local integrability.
+* {forward}`TauCeti.hasDerivAt_integral_mul_cpow_of_isBigO`: complex derivative of the upper tail on
+  $`r < \operatorname{Re} s` with local integrability.
+* {forward}`TauCeti.integrableOn_mul_cpow_of_bound`: absolute convergence for a bounded kernel.
+* {forward}`TauCeti.norm_integral_mul_cpow_le_of_bound`: the explicit bound for a bounded kernel.
+* {forward}`TauCeti.integrableOn_ramp_mul_cpow` and {forward}`TauCeti.integral_ramp_mul_cpow`:
+  integrability and Mellin transform $`r^{-s} / (s \cdot (s - 1))` of the ramp
+  $`y \mapsto (y / r - 1) \cdot y^{-s - 1}` on $`(r, \infty)` for $`0 < r` and
+  $`1 < \operatorname{Re} s`.
+* {forward}`TauCeti.integrableOn_ramp_mul_rpow` and {forward}`TauCeti.integral_ramp_mul_rpow`: the
+  same for the real ramp $`y \mapsto (y / r - 1) \cdot y^{-\sigma - 1}` with $`1 < \sigma`.
+* {forward}`TauCeti.hasMellin_max_one_sub_mul_inv`: the Mellin transform
+  $`r^{1 - s} / (s \cdot (s - 1))` of $`y \mapsto \max(1 - r y^{-1}, 0)` at $`1 - s`, for $`0 < r`
+  and $`1 < \operatorname{Re} s`.
 -/
 
 public section
@@ -58,7 +67,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- A cutoff below `a > 0` gives Mellin convergence, log-weighted convergence, and the complex
+/-- A cutoff below $`a > 0` gives Mellin convergence, log-weighted convergence, and the complex
 derivative in its strip. -/
 private theorem upperTail_mellin_regular {g : ℝ → ℂ} {r a : ℝ} (ha : 0 < a) {s : ℂ}
     (hg : LocallyIntegrableOn g (Ici a)) (hO : g =O[atTop] fun t ↦ t ^ r)
@@ -86,9 +95,10 @@ private theorem upperTail_mellin_regular {g : ℝ → ℂ} {r a : ℝ} (ha : 0 <
   exact ⟨mellinConvergent_of_isBigO_rpow hlocal htop hstrip hbot (sub_one_lt (-s).re),
     mellin_hasDerivAt_of_isBigO_rpow hlocal htop hstrip hbot (sub_one_lt (-s).re)⟩
 
-/-- **Holomorphy of an integral against `t ^ (-(s + 1))`.** If `a > 0` and `g` is `O(t ^ r)` at
-infinity, then `s ↦ ∫ t in Set.Ioi a, g t * t ^ (-(s + 1))` is complex-differentiable on `r < Re s`.
-No local-integrability hypothesis is needed: if it fails, all these Bochner integrals are zero. -/
+/-- *Holomorphy of an integral against $`t^{-(s + 1)}`.* If $`a > 0` and {lean}`g` is $`O(t^r)` at
+infinity, then {lean}`fun s : ℂ ↦ ∫ t in Set.Ioi a, g t * (t : ℂ) ^ (-(s + 1))` is
+complex-differentiable on $`r < \operatorname{Re} s`. No local-integrability hypothesis is needed:
+if it fails, all these Bochner integrals are zero. -/
 theorem differentiableOn_integral_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : ℝ} (ha : 0 < a)
     (hO : g =O[atTop] fun t ↦ t ^ r) :
     DifferentiableOn ℂ (fun s : ℂ ↦ ∫ t in Set.Ioi a, g t * (t : ℂ) ^ (-(s + 1)))
@@ -120,8 +130,9 @@ theorem differentiableOn_integral_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : �
     rw [heq]
     exact differentiableOn_const 0
 
-/-- If `g` is locally integrable on `[a, ∞)`, `a > 0`, and `O(t ^ r)` at infinity, then
-`t ↦ g t * t ^ (-(s + 1))` is integrable on `(a, ∞)` for `r < Re s`. -/
+/-- If {lean}`g` is locally integrable on $`[a, \infty)`, $`a > 0`, and $`O(t^r)` at infinity, then
+{lean}`fun t : ℝ ↦ g t * (t : ℂ) ^ (-(s + 1))` is integrable on $`(a, \infty)` for
+$`r < \operatorname{Re} s`. -/
 theorem integrableOn_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : ℝ} (ha : 0 < a)
     (hg : LocallyIntegrableOn g (Set.Ici a)) (hO : g =O[atTop] fun t ↦ t ^ r) {s : ℂ}
     (hs : r < s.re) :
@@ -133,8 +144,10 @@ theorem integrableOn_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : ℝ} (ha : 0 < 
   rw [Set.indicator_of_mem (Set.mem_Ici.mpr (Set.mem_Ioi.mp ht).le), smul_eq_mul, mul_comm,
     neg_add']
 
-/-- If `g` is locally integrable on `[a, ∞)`, `a > 0`, and `O(t ^ r)` at infinity, then
-`t ↦ g t * log t * t ^ (-(s + 1))` is integrable on `(a, ∞)` for `r < Re s`. -/
+/-- If {lean}`g` is locally integrable on $`[a, \infty)`, $`a > 0`, and $`O(t^r)` at infinity, then
+{lean}`fun t : ℝ ↦ g t * (Real.log t : ℂ) * (t : ℂ) ^ (-(s + 1))` is integrable on $`(a, \infty)`
+for $`r < \operatorname{Re} s`.
+-/
 theorem integrableOn_mul_log_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : ℝ} (ha : 0 < a)
     (hg : LocallyIntegrableOn g (Set.Ici a)) (hO : g =O[atTop] fun t ↦ t ^ r) {s : ℂ}
     (hs : r < s.re) :
@@ -147,10 +160,10 @@ theorem integrableOn_mul_log_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : ℝ} (h
     smul_eq_mul, neg_add']
   ring
 
-/-- **Derivative of an integral against `t ^ (-(s + 1))`.** If `g` is locally integrable on
-`[a, ∞)`, `a > 0`, and `O(t ^ r)` at infinity, then on `r < Re s` the complex derivative of
-`z ↦ ∫ t in Set.Ioi a, g t * t ^ (-(z + 1))` at `s` is
-`-∫ t in Set.Ioi a, g t * log t * t ^ (-(s + 1))`. -/
+/-- *Derivative of an integral against $`t^{-(s + 1)}`.* If {lean}`g` is locally integrable on
+$`[a, \infty)`, $`a > 0`, and $`O(t^r)` at infinity, then on $`r < \operatorname{Re} s` the complex
+derivative of {lean}`fun z : ℂ ↦ ∫ t in Set.Ioi a, g t * (t : ℂ) ^ (-(z + 1))` at {lean}`s` is
+{lean}`-∫ t in Set.Ioi a, g t * log t * t ^ (-(s + 1))`. -/
 theorem hasDerivAt_integral_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : ℝ} (ha : 0 < a)
     (hg : LocallyIntegrableOn g (Set.Ici a)) (hO : g =O[atTop] fun t ↦ t ^ r) {s : ℂ}
     (hs : r < s.re) :
@@ -175,7 +188,8 @@ theorem hasDerivAt_integral_mul_cpow_of_isBigO {g : ℝ → ℂ} {r a : ℝ} (ha
   rw [Complex.real_smul, smul_eq_mul, neg_add']
   ring
 
-/-- The pointwise domination of `g t * t ^ (-(s + 1))` by `C * t ^ (-(re s + 1))` on `(a, ∞)`. -/
+/-- The pointwise domination of $`g(t) \cdot t^{-(s + 1)}` by $`C \cdot t^{-(re s + 1)}` on
+$`(a, \infty)`. -/
 private theorem ae_norm_mul_cpow_le_of_bound {g : ℝ → ℂ} {C a : ℝ} (ha : 0 < a)
     (hg : ∀ t ∈ Set.Ioi a, ‖g t‖ ≤ C) (s : ℂ) :
     ∀ᵐ t ∂volume.restrict (Set.Ioi a), ‖g t * (t : ℂ) ^ (-(s + 1))‖ ≤ C * t ^ (-(s.re + 1)) := by
@@ -184,8 +198,9 @@ private theorem ae_norm_mul_cpow_le_of_bound {g : ℝ → ℂ} {C a : ℝ} (ha :
   simp only [neg_re, add_re, one_re]
   exact mul_le_mul_of_nonneg_right (hg t ht) (Real.rpow_nonneg (ha.trans ht).le _)
 
-/-- If `g` is measurable with `‖g t‖ ≤ C` on `(a, ∞)`, `a > 0`, then `t ↦ g t * t ^ (-(s + 1))` is
-integrable on `(a, ∞)` for `0 < Re s`. -/
+/-- If {lean}`g` is measurable with $`\|g t\| \le C` on $`(a, \infty)`, $`a > 0`, then
+{lean}`fun t : ℝ ↦ g t * (t : ℂ) ^ (-(s + 1))` is integrable on $`(a, \infty)` for
+$`0 < \operatorname{Re} s`. -/
 theorem integrableOn_mul_cpow_of_bound {g : ℝ → ℂ} {C a : ℝ} (ha : 0 < a)
     (hgm : AEStronglyMeasurable g (volume.restrict (Set.Ioi a)))
     (hg : ∀ t ∈ Set.Ioi a, ‖g t‖ ≤ C) {s : ℂ} (hs : 0 < s.re) :
@@ -194,8 +209,9 @@ theorem integrableOn_mul_cpow_of_bound {g : ℝ → ℂ} {C a : ℝ} (ha : 0 < a
     (hgm.mul (measurable_ofReal.pow_const _).aestronglyMeasurable)
     (ae_norm_mul_cpow_le_of_bound ha hg s)
 
-/-- If `‖g t‖ ≤ C` on `(a, ∞)`, `a > 0`, then
-`‖∫ t in Set.Ioi a, g t * t ^ (-(s + 1))‖ ≤ C * a ^ (-s.re) / s.re` on `Re(s) > 0`. -/
+/-- If $`\|g t\| \le C` on $`(a, \infty)`, $`a > 0`, then
+{lean}`‖∫ t in Set.Ioi a, g t * t ^ (-(s + 1))‖ ≤ C * a ^ (-s.re) / s.re` on
+$`\operatorname{Re}(s) > 0`. -/
 theorem norm_integral_mul_cpow_le_of_bound {g : ℝ → ℂ} {C a : ℝ} (ha : 0 < a)
     (hg : ∀ t ∈ Set.Ioi a, ‖g t‖ ≤ C) {s : ℂ} (hs : 0 < s.re) :
     ‖∫ t in Set.Ioi a, g t * (t : ℂ) ^ (-(s + 1))‖ ≤ C * a ^ (-s.re) / s.re := by
@@ -208,8 +224,8 @@ theorem norm_integral_mul_cpow_le_of_bound {g : ℝ → ℂ} {C a : ℝ} (ha : 0
       rw [integral_const_mul, integral_Ioi_rpow_of_lt (by linarith) ha, hexp, neg_div_neg_eq,
         mul_div_assoc]
 
-/-- For `0 < r` and `1 < s.re`, the Mellin transform of `y ↦ max (1 - r * y⁻¹) 0` at `1 - s` is
-`r ^ (1 - s) / (s * (s - 1))`. -/
+/-- For $`0 < r` and {lean}`1 < s.re`, the Mellin transform of $`y \mapsto \max(1 - r y^{-1}, 0)` at
+$`1 - s` is $`r^{1 - s} / (s \cdot (s - 1))`. -/
 theorem hasMellin_max_one_sub_mul_inv {r : ℝ} (hr : 0 < r) {s : ℂ} (hs : 1 < s.re) :
     HasMellin (fun y : ℝ ↦ ((max (1 - r * y⁻¹) 0 : ℝ) : ℂ)) (1 - s)
       ((r : ℂ) ^ (1 - s) / (s * (s - 1))) := by
@@ -243,8 +259,8 @@ private theorem mul_ramp_mul_cpow_eq {r y : ℝ} (hr : 0 < r) (hy : r < y) (s : 
           rw [Complex.cpow_one]
           field_simp [Complex.ofReal_ne_zero.mpr hr.ne', hyc]
 
-/-- For `0 < r` and `1 < s.re`, the ramp term `y ↦ (y / r - 1) * y ^ (-s - 1)` is integrable on
-`(r, ∞)`. -/
+/-- For $`0 < r` and {lean}`1 < s.re`, the ramp term $`y \mapsto (y / r - 1) \cdot y^{-s - 1}` is
+integrable on $`(r, \infty)`. -/
 theorem integrableOn_ramp_mul_cpow {r : ℝ} (hr : 0 < r) {s : ℂ} (hs : 1 < s.re) :
     IntegrableOn (fun y : ℝ ↦ ((y : ℂ) / r - 1) * (y : ℂ) ^ (-s - 1)) (Set.Ioi r) := by
   have hm := (hasMellin_max_one_sub_mul_inv hr hs).1
@@ -255,8 +271,8 @@ theorem integrableOn_ramp_mul_cpow {r : ℝ} (hr : 0 < r) {s : ℂ} (hs : 1 < s.
   refine IntegrableOn.congr_fun (h1.const_mul (r : ℂ)⁻¹) (fun y hy ↦ ?_) measurableSet_Ioi
   rw [mul_ramp_mul_cpow_eq hr hy s, inv_mul_cancel_left₀ (Complex.ofReal_ne_zero.mpr hr.ne')]
 
-/-- For `0 < r` and `1 < s.re`, the Mellin integral of `y ↦ (y / r - 1) * y ^ (-s - 1)` on
-`(r, ∞)` equals `r ^ (-s) / (s * (s - 1))`. -/
+/-- For $`0 < r` and {lean}`1 < s.re`, the Mellin integral of
+$`y \mapsto (y / r - 1) \cdot y^{-s - 1}` on $`(r, \infty)` equals $`r^{-s} / (s \cdot (s - 1))`. -/
 theorem integral_ramp_mul_cpow {r : ℝ} (hr : 0 < r) {s : ℂ} (hs : 1 < s.re) :
     ∫ y in Set.Ioi r, ((y : ℂ) / r - 1) * (y : ℂ) ^ (-s - 1) =
       (r : ℂ) ^ (-s) / (s * (s - 1)) := by
@@ -286,23 +302,25 @@ theorem integral_ramp_mul_cpow {r : ℝ} (hr : 0 < r) {s : ℂ} (hs : 1 < s.re) 
           rw [sub_eq_neg_add, Complex.cpow_add _ _ hrc, Complex.cpow_one]
           field_simp
 
-/-- For `0 ≤ y`, the complex ramp term at a real exponent `σ` is the cast of the real ramp term. -/
+/-- For $`0 \le y`, the complex ramp term at a real exponent {lean}`σ` is the cast of the real ramp
+term. -/
 private theorem ramp_mul_cpow_ofReal {r y : ℝ} (hy : 0 ≤ y) (σ : ℝ) :
     ((y : ℂ) / r - 1) * (y : ℂ) ^ (-(σ : ℂ) - 1) = (((y / r - 1) * y ^ (-σ - 1) : ℝ) : ℂ) := by
   rw [Complex.ofReal_mul, Complex.ofReal_cpow hy]
   push_cast
   ring
 
-/-- For `0 < r` and `1 < σ`, the real ramp term `y ↦ (y / r - 1) * y ^ (-σ - 1)` is integrable on
-`(r, ∞)`. -/
+/-- For $`0 < r` and $`1 < \sigma`, the real ramp term
+$`y \mapsto (y / r - 1) \cdot y^{-\sigma - 1}` is integrable on $`(r, \infty)`. -/
 theorem integrableOn_ramp_mul_rpow {r : ℝ} (hr : 0 < r) {σ : ℝ} (hσ : 1 < σ) :
     IntegrableOn (fun y : ℝ ↦ (y / r - 1) * y ^ (-σ - 1)) (Set.Ioi r) := by
   have h := (integrableOn_ramp_mul_cpow hr (s := σ) (by simpa using hσ)).congr_fun
     (fun y hy ↦ ramp_mul_cpow_ofReal (hr.trans hy).le σ) measurableSet_Ioi
   simpa using h.re
 
-/-- For `0 < r` and `1 < σ`, the integral of the real ramp term `y ↦ (y / r - 1) * y ^ (-σ - 1)`
-on `(r, ∞)` equals `r ^ (-σ) / (σ * (σ - 1))`. -/
+/-- For $`0 < r` and $`1 < \sigma`, the integral of the real ramp term
+$`y \mapsto (y / r - 1) \cdot y^{-\sigma - 1}` on $`(r, \infty)` equals
+$`r^{-\sigma} / (\sigma \cdot (\sigma - 1))`. -/
 theorem integral_ramp_mul_rpow {r : ℝ} (hr : 0 < r) {σ : ℝ} (hσ : 1 < σ) :
     ∫ y in Set.Ioi r, (y / r - 1) * y ^ (-σ - 1) = r ^ (-σ) / (σ * (σ - 1)) := by
   apply Complex.ofReal_injective

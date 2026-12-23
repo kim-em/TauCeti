@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent subballs
@@ -13,17 +16,21 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsor
 A ball tangent at a prescribed point of a sphere can be shrunk into any neighborhood of that
 point, keeping its center on the original radius and its interior inside the original ball.
 
-For `x` on `sphere c r`, the ball of radius `δ` about the point at distance `δ` from `x` on the
-line through `x` and `c` lies in `ball x (2 * δ)`, and inside `ball c r` (moving towards `c`,
-`δ ≤ r`) or outside it (moving away from `c`).
+For $`x` on $`\operatorname{sphere}(c, r)`, the ball of radius $`\delta` about the point at distance
+$`\delta` from $`x` on the line through $`x` and $`c` lies in
+$`\operatorname{ball}(x, 2 \cdot \delta)`, and inside $`\operatorname{ball}(c, r)` (moving towards
+$`c`, $`\delta \le r`) or outside it (moving away from $`c`).
 
 ## Main results
 
-* `TauCeti.exists_tangent_subball`: arbitrarily small tangent subballs at a point of a sphere.
-* `TauCeti.ball_lineMap_subset_ball_inter_ball`: the ball of radius `δ` about
-  `lineMap x c (δ / r)` lies in `ball c r ∩ ball x (2 * δ)`.
-* `TauCeti.ball_lineMap_neg_subset_compl_ball_inter_ball`: the ball of radius `δ` about
-  `lineMap x c (-(δ / r))` lies in `(ball c r)ᶜ ∩ ball x (2 * δ)`.
+* {forward}`TauCeti.exists_tangent_subball`: arbitrarily small tangent subballs at a point of a
+  sphere.
+* {forward}`TauCeti.ball_lineMap_subset_ball_inter_ball`: the ball of radius $`\delta` about
+  $`\operatorname{lineMap}(x, c, \delta / r)` lies in
+  $`\operatorname{ball}(c, r) \cap \operatorname{ball}(x, 2 \cdot \delta)`.
+* {forward}`TauCeti.ball_lineMap_neg_subset_compl_ball_inter_ball`: the ball of radius $`\delta`
+  about $`\operatorname{lineMap}(x, c, -(\delta / r))` lies in
+  $`\operatorname{ball}(c, r)^{\mathsf{c}} \cap \operatorname{ball}(x, 2 \cdot \delta)`.
 -/
 
 public section
@@ -63,8 +70,9 @@ section Segment
 variable {V P : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V] [PseudoMetricSpace P]
   [NormedAddTorsor V P] {x c : P} {r δ : ℝ}
 
-/-- For `x` on `sphere c r` and `δ ≤ r`, the ball of radius `δ` about the point at distance `δ`
-from `x` towards `c` lies inside both `ball c r` and `ball x (2 * δ)`. -/
+/-- For {lean}`x` on {lean}`sphere c r` and $`\delta \le r`, the ball of radius {lean}`δ` about the
+point at distance {lean}`δ` from {lean}`x` towards {lean}`c` lies inside both {lean}`ball c r` and
+{lean}`ball x (2 * δ)`. -/
 theorem ball_lineMap_subset_ball_inter_ball (hx : dist x c = r) (hδr : δ ≤ r) :
     ball (AffineMap.lineMap x c (δ / r)) δ ⊆ ball c r ∩ ball x (2 * δ) := by
   rcases le_or_gt δ 0 with hδ | hδ
@@ -77,8 +85,9 @@ theorem ball_lineMap_subset_ball_inter_ball (hx : dist x c = r) (hδr : δ ≤ r
     field_simp
   exact Set.subset_inter (ball_subset_ball' (by linarith)) (ball_subset_ball' (by linarith))
 
-/-- For `x` on `sphere c r`, `r > 0`, the ball of radius `δ` about the point at distance `δ` from
-`x` away from `c` lies outside `ball c r` and inside `ball x (2 * δ)`. -/
+/-- For {lean}`x` on {lean}`sphere c r`, $`r > 0`, the ball of radius {lean}`δ` about the point at
+distance {lean}`δ` from {lean}`x` away from {lean}`c` lies outside {lean}`ball c r` and inside
+{lean}`ball x (2 * δ)`. -/
 theorem ball_lineMap_neg_subset_compl_ball_inter_ball (hx : dist x c = r) (hr : 0 < r) :
     ball (AffineMap.lineMap x c (-(δ / r))) δ ⊆ (ball c r)ᶜ ∩ ball x (2 * δ) := by
   rcases le_or_gt δ 0 with hδ | hδ

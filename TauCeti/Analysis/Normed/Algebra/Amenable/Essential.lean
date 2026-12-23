@@ -7,31 +7,34 @@ module
 
 public import TauCeti.Analysis.Normed.Algebra.Amenable.Basic
 public import TauCeti.Analysis.Normed.Algebra.Derivation.Essential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of amenability to essential bimodules
 
-Let `A` be a normed algebra with a bounded two-sided approximate identity. This file proves that `A`
-is amenable if and only if every bounded derivation into the dual of an essential Banach
-`A`-bimodule (in the universe of `A`) is inner
-(`TauCeti.isAmenable_iff_forall_essential_exists_eq_dualAction_sub_dualAction`; Runde,
+Let $`A` be a normed algebra with a bounded two-sided approximate identity. This file proves that
+$`A` is amenable if and only if every bounded derivation into the dual of an essential Banach
+$`A`-bimodule (in the universe of $`A`) is inner
+({forward}`TauCeti.isAmenable_iff_forall_essential_exists_eq_dualAction_sub_dualAction`; Runde,
 Proposition 2.1.5).
 
-Given any Banach `A`-bimodule `E`, its two-sided essential part
-`E_ess = ContinuousLinearMap.essentialBimoduleSubmodule L R` is a closed sub-bimodule that is
-itself both left- and right-essential. Innerness on `E_ess` lifts back to `E` via
-`TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_essential`.
+Given any Banach $`A`-bimodule $`E`, its two-sided essential part $`E_{\mathrm{ess}}` =
+{name}`ContinuousLinearMap.essentialBimoduleSubmodule` applied to $`L` and $`R` is a closed
+sub-bimodule that is itself both left- and right-essential. Innerness on $`E_{\mathrm{ess}}` lifts
+back to $`E` via {name}`TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_essential`.
 
 ## Main results
 
-* `TauCeti.isAmenable_iff_forall_essential_exists_eq_dualAction_sub_dualAction`: a normed algebra
-  with a bounded two-sided approximate identity is amenable if and only if every bounded derivation
-  into the dual of an essential Banach bimodule is inner.
+* {forward}`TauCeti.isAmenable_iff_forall_essential_exists_eq_dualAction_sub_dualAction`: a normed
+  algebra with a bounded two-sided approximate identity is amenable if and only if every bounded
+  derivation into the dual of an essential Banach bimodule is inner.
 
 ## References
 
-* V. Runde, *Lectures on Amenability*, Springer, 2002, Proposition 2.1.5.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.8.
+* V. Runde, _Lectures on Amenability_, Springer, 2002, Proposition 2.1.5.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.8.
 -/
 
 public section
@@ -44,9 +47,9 @@ open Filter ContinuousLinearMap
 
 namespace TauCeti
 
-/-- **Reduction of amenability to essential bimodules** (Runde, Proposition 2.1.5). A normed
-algebra with a bounded two-sided approximate identity is amenable if and only if every bounded
-derivation into the dual of an essential Banach `A`-bimodule (in the universe of `A`) is inner. -/
+/-- *Reduction of amenability to essential bimodules* (Runde, Proposition 2.1.5). A normed algebra
+with a bounded two-sided approximate identity is amenable if and only if every bounded derivation
+into the dual of an essential Banach {lean}`A`-bimodule (in the universe of {lean}`A`) is inner. -/
 theorem isAmenable_iff_forall_essential_exists_eq_dualAction_sub_dualAction
     {𝕜 : Type v} {A : Type u} [NontriviallyNormedField 𝕜]
     [IsRCLikeNormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]

@@ -7,40 +7,44 @@ module
 
 public import TauCeti.Analysis.Normed.Module.Dual.Bimodule
 import TauCeti.Analysis.Normed.Module.Dual.ClusterPt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic closure and restriction lemmas for bounded derivations
 
-Let `A` be a normed algebra acting on a seminormed space `E` through bounded bilinear maps
-`L R : A →L[𝕜] E →L[𝕜] E`, and let `D` be a bounded derivation from `A` into a bounded bimodule
-or a dual bimodule `E*`. This file provides basic algebraic and submodule-restriction tools:
+Let $`A` be a normed algebra acting on a seminormed space $`E` through bounded bilinear maps
+$`L, R \colon A \to_{L[\Bbbk]} (E \to_{L[\Bbbk]} E)`, and let $`D` be a bounded derivation from $`A`
+into a bounded bimodule or a dual bimodule $`E^*`. This file provides basic algebraic and
+submodule-restriction tools:
 
-* inner derivations satisfy the derivation law (`TauCeti.flip_sub_flip_mul_apply`), and
+* inner derivations satisfy the derivation law ({forward}`TauCeti.flip_sub_flip_mul_apply`), and
   subtracting an inner derivation from a bounded derivation preserves it
-  (`TauCeti.sub_flip_sub_flip_mul_apply`);
-* restricting the values of a dual-valued bounded derivation to a jointly invariant submodule `p`
+  ({forward}`TauCeti.sub_flip_sub_flip_mul_apply`);
+* restricting the values of a dual-valued bounded derivation to a jointly invariant submodule $`p`
   preserves the derivation law for the restricted actions
-  (`Submodule.precomp_subtypeL_comp_mul_apply`);
-* when the restriction to a jointly invariant submodule `p` is inner, Hahn–Banach extension
-  produces a bounded derivation `D₁` annihilating `p` such that `D` equals `D₁` plus an inner
-  derivation (`TauCeti.exists_eq_add_dualAction_sub_dualAction_of_restrict`);
-* when `A` has a bounded right approximate identity, any bounded derivation into `E*` annihilating
-  all left action products `L b x` is inner
-  (`TauCeti.exists_eq_dualAction_sub_dualAction_of_forall_apply_left_eq_zero`).
+  ({forward}`Submodule.precomp_subtypeL_comp_mul_apply`);
+* when the restriction to a jointly invariant submodule $`p` is inner, Hahn–Banach extension
+  produces a bounded derivation $`D_1` annihilating $`p` such that $`D` equals $`D_1` plus an inner
+  derivation ({forward}`TauCeti.exists_eq_add_dualAction_sub_dualAction_of_restrict`);
+* when $`A` has a bounded right approximate identity, any bounded derivation into $`E^*`
+  annihilating all left action products $`L(b)(x)` is inner
+  ({forward}`TauCeti.exists_eq_dualAction_sub_dualAction_of_forall_apply_left_eq_zero`).
 
 ## Main results
 
-* `TauCeti.flip_sub_flip_mul_apply` and `TauCeti.sub_flip_sub_flip_mul_apply`: inner derivations
-  satisfy the derivation law, and bounded derivations are closed under subtracting inner
-  derivations.
-* `Submodule.precomp_subtypeL_comp_mul_apply`: restricting a dual-valued derivation to a jointly
-  invariant submodule preserves its Leibniz law.
-* `TauCeti.exists_eq_add_dualAction_sub_dualAction_of_restrict`: Hahn–Banach reduction of a bounded
-  derivation that is inner on a jointly invariant submodule to a derivation vanishing on that
-  submodule plus an inner derivation.
-* `TauCeti.exists_eq_dualAction_sub_dualAction_of_forall_apply_left_eq_zero`: weak-star innerness
-  for a bounded derivation into `E*` annihilating all left action products over an algebra with a
-  bounded right approximate identity.
+* {forward}`TauCeti.flip_sub_flip_mul_apply` and {forward}`TauCeti.sub_flip_sub_flip_mul_apply`:
+  inner derivations satisfy the derivation law, and bounded derivations are closed under subtracting
+  inner derivations.
+* {forward}`Submodule.precomp_subtypeL_comp_mul_apply`: restricting a dual-valued derivation to a
+  jointly invariant submodule preserves its Leibniz law.
+* {forward}`TauCeti.exists_eq_add_dualAction_sub_dualAction_of_restrict`: Hahn–Banach reduction of a
+  bounded derivation that is inner on a jointly invariant submodule to a derivation vanishing on
+  that submodule plus an inner derivation.
+* {forward}`TauCeti.exists_eq_dualAction_sub_dualAction_of_forall_apply_left_eq_zero`: weak-star
+  innerness for a bounded derivation into $`E^*` annihilating all left action products over an
+  algebra with a bounded right approximate identity.
 -/
 
 public section
@@ -58,7 +62,7 @@ variable {𝕜 A E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- An inner derivation `a ↦ L a x - R a x` into a bounded bimodule satisfies the derivation
+/-- An inner derivation $`a \mapsto L a x - R a x` into a bounded bimodule satisfies the derivation
 law. -/
 theorem flip_sub_flip_mul_apply {L R : A →L[𝕜] F →L[𝕜] F}
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))
@@ -91,9 +95,11 @@ theorem _root_.Submodule.precomp_subtypeL_comp_mul_apply {L R : A →L[𝕜] E �
         dualAction (L.restrictAction p hLp) b (((precomp 𝕜 p.subtypeL) ∘L D) a) := by
   simp only [comp_apply, hD, map_add, precomp_apply, dualAction_restrictAction_comp_subtypeL]
 
-/-- If a bounded derivation `D : A →L[𝕜] E*` restricts to an inner derivation on a jointly invariant
-submodule `p`, Hahn–Banach produces a bounded derivation `D₁` annihilating `p` and an element
-`ψ : E*` with `D a = D₁ a + (dualAction R a ψ - dualAction L a ψ)`. -/
+/-- If a bounded derivation {lean}`(D : A →L[𝕜] StrongDual 𝕜 E)` restricts to an inner derivation on
+a jointly invariant submodule {lean}`p`, Hahn–Banach produces a bounded derivation $`D_1`
+annihilating {lean}`p` and an element $`\psi : E^*` with
+$`D(a) = D_1(a) + (\operatorname{dualAction}(R, a, \psi) - \operatorname{dualAction}(L, a, \psi))`.
+-/
 theorem exists_eq_add_dualAction_sub_dualAction_of_restrict [IsRCLikeNormedField 𝕜]
     {L R : A →L[𝕜] E →L[𝕜] E}
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))
@@ -123,8 +129,9 @@ theorem exists_eq_add_dualAction_sub_dualAction_of_restrict [IsRCLikeNormedField
       congrArg (fun f : StrongDual 𝕜 p ↦ f ⟨x, hx⟩) hcomp
   · simp
 
-/-- Weak-star residual innerness: if `A` has a bounded right approximate identity, then any
-bounded derivation `D : A →L[𝕜] E*` annihilating all left action products `L b x` is inner. -/
+/-- Weak-star residual innerness: if {lean}`A` has a bounded right approximate identity, then any
+bounded derivation {lean}`(D : A →L[𝕜] StrongDual 𝕜 E)` annihilating all left action products
+$`L(b)(x)` is inner. -/
 theorem exists_eq_dualAction_sub_dualAction_of_forall_apply_left_eq_zero
     [IsRCLikeNormedField 𝕜] {L R : A →L[𝕜] E →L[𝕜] E}
     {l : Filter A} [l.NeBot] {C : ℝ} (hC : ∀ᶠ e in l, ‖e‖ ≤ C)

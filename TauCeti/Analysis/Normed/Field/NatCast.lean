@@ -15,30 +15,35 @@ import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.NumberTheory.Ostrowski
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverses of natural numbers in a normed field
 
-In a normed field `K` of characteristic zero the norm restricts to an absolute value on `ℚ`. By
-Ostrowski's theorem it is trivial, a power of the real absolute value, or a power `|·|_p ^ s` of a
-`p`-adic absolute value. In each case the inverse of a positive integer has at most polynomial
-size: `‖n⁻¹‖ ≤ n ^ c` for a constant `c ≥ 0`. In the `p`-adic case `c = s` (`|n|_p ≥ 1 / n`), in
-the other two cases `c = 0`. In positive characteristic the natural numbers lie in a finite field,
-so every nonzero one has norm `1` and again `c = 0`.
+In a normed field $`K` of characteristic zero the norm restricts to an absolute value on
+$`\mathbb{Q}`. By Ostrowski's theorem it is trivial, a power of the real absolute value, or a power
+$`|\cdot|_p^s` of a $`p`-adic absolute value. In each case the inverse of a positive integer has at
+most polynomial size: $`\|n^{-1}\| \le n^c` for a constant $`c \ge 0`. In the $`p`-adic case
+$`c = s` ($`|n|_p \ge 1 / n`), in the other two cases $`c = 0`. In positive characteristic the
+natural numbers lie in a finite field, so every nonzero one has norm $`1` and again $`c = 0`.
 
-Consequently `‖n⁻¹‖ qⁿ → 0` for every `0 ≤ q < 1`. In characteristic zero this is the estimate
-that makes termwise integration of power series lose only an arbitrarily small amount of
+Consequently $`\|n^{-1}\| q^n \to 0` for every $`0 \le q < 1`. In characteristic zero this is the
+estimate that makes termwise integration of power series lose only an arbitrarily small amount of
 convergence radius; the norm estimates themselves hold in every characteristic.
 
 ## Main results
 
-* `NormedField.charZero_of_norm_natCast_ne_one`: a nonzero natural-number cast whose norm
+* {forward}`NormedField.charZero_of_norm_natCast_ne_one`: a nonzero natural-number cast whose norm
   differs from one forces characteristic zero, even in a normed division ring.
-* `NormedField.exists_norm_inv_natCast_le_rpow`: `‖(n : K)⁻¹‖ ≤ n ^ c` for some `c ≥ 0`.
-* `NormedField.tendsto_norm_inv_natCast_mul_pow`: `‖(n : K)⁻¹‖ * q ^ n → 0` for `0 ≤ q < 1`.
-* `NormedField.tendsto_norm_inv_intCast_mul_zpow_atTop`,
-  `NormedField.tendsto_norm_inv_intCast_mul_zpow_atBot`: the same along the integers, as `n → ∞`
-  for `0 ≤ q < 1` and as `n → -∞` for `1 < q`.
+* {forward}`NormedField.exists_norm_inv_natCast_le_rpow`: $`\|(n : K)^{-1}\| \le n^c` for some
+  $`c \ge 0`.
+* {forward}`NormedField.tendsto_norm_inv_natCast_mul_pow`: $`\|(n : K)^{-1}\| \cdot q^n \to 0` for
+  $`0 \le q < 1`.
+* {forward}`NormedField.tendsto_norm_inv_intCast_mul_zpow_atTop`,
+  {forward}`NormedField.tendsto_norm_inv_intCast_mul_zpow_atBot`: the same along the integers, as
+  $`n \to \infty` for $`0 \le q < 1` and as $`n \to -\infty` for $`1 < q`.
 -/
 
 public section
@@ -62,8 +67,8 @@ open Filter Topology
 
 variable (K : Type*) [NormedField K]
 
-/-- **Inverses of natural numbers have polynomial size.** In a normed field there is `c ≥ 0`
-with `‖(n : K)⁻¹‖ ≤ n ^ c` for every natural number `n`. -/
+/-- *Inverses of natural numbers have polynomial size.* In a normed field there is $`c \ge 0`
+with $`\|(n : K)^{-1}\| \le n^c` for every natural number $`n`. -/
 theorem exists_norm_inv_natCast_le_rpow :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ n : ℕ, ‖(n : K)⁻¹‖ ≤ (n : ℝ) ^ c := by
   by_cases hK : CharZero K
@@ -132,7 +137,7 @@ theorem exists_norm_inv_natCast_le_rpow :
       rw [AbsoluteValue.not_isNontrivial_iff] at hnt
       rw [hnt n (by exact_mod_cast hn.ne'), neg_zero, Real.rpow_zero]
 
-/-- In a normed field, `‖(n : K)⁻¹‖ * q ^ n → 0` for every `0 ≤ q < 1`:
+/-- In a normed field, $`\|(n : K)^{-1}\| \cdot q^n \to 0` for every $`0 \le q < 1`:
 the inverses of the natural numbers grow more slowly than any exponential. -/
 theorem tendsto_norm_inv_natCast_mul_pow {q : ℝ} (hq₀ : 0 ≤ q) (hq₁ : q < 1) :
     Tendsto (fun n : ℕ ↦ ‖(n : K)⁻¹‖ * q ^ n) atTop (𝓝 0) := by
@@ -148,8 +153,8 @@ theorem tendsto_norm_inv_natCast_mul_pow {q : ℝ} (hq₀ : 0 ≤ q) (hq₁ : q 
           (Nat.le_ceil c)
     _ = (n : ℝ) ^ ⌈c⌉₊ := Real.rpow_natCast _ _
 
-/-- In a normed field, `‖(n : K)⁻¹‖ * q ^ n → 0` as the integer `n` tends to `∞`, for every
-`0 ≤ q < 1`. -/
+/-- In a normed field, $`\|(n : K)^{-1}\| \cdot q^n \to 0` as the integer $`n` tends to $`\infty`,
+for every $`0 \le q < 1`. -/
 theorem tendsto_norm_inv_intCast_mul_zpow_atTop {q : ℝ} (hq₀ : 0 ≤ q) (hq₁ : q < 1) :
     Tendsto (fun n : ℤ ↦ ‖(n : K)⁻¹‖ * q ^ n) atTop (𝓝 0) := by
   refine ((tendsto_norm_inv_natCast_mul_pow K hq₀ hq₁).comp
@@ -159,8 +164,8 @@ theorem tendsto_norm_inv_intCast_mul_zpow_atTop {q : ℝ} (hq₀ : 0 ≤ q) (hq�
   obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
   simp
 
-/-- In a normed field, `‖(n : K)⁻¹‖ * q ^ n → 0` as the integer `n` tends to `-∞`, for every
-`q > 1`. -/
+/-- In a normed field, $`\|(n : K)^{-1}\| \cdot q^n \to 0` as the integer $`n` tends to $`-\infty`,
+for every $`q > 1`. -/
 theorem tendsto_norm_inv_intCast_mul_zpow_atBot {q : ℝ} (hq : 1 < q) :
     Tendsto (fun n : ℤ ↦ ‖(n : K)⁻¹‖ * q ^ n) atBot (𝓝 0) := by
   refine ((tendsto_norm_inv_intCast_mul_zpow_atTop K (inv_nonneg.2 (zero_le_one.trans hq.le))

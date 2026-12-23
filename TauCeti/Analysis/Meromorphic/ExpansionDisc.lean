@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.NearestPointOnVerticalLine
 
+set_option doc.verso true
+
 /-!
 # Analytic expansion discs for meromorphic functions
 
@@ -20,26 +22,26 @@ is analytic, or the real-centred disc isolates a real pole of maximal real part.
 ensures that pole-free regions have no removable singularities.
 
 This is the analytic form of the disc selection used in Levent Alpöge's windowed Landau theorem
-(`Deduction.landau_window`). It uses the discrete-set dichotomy
-`TauCeti.exists_ball_inter_eq_singleton_or_exists_real_ball_inter_eq_singleton`.
+(the source's windowed Landau lemma). It uses the discrete-set dichotomy
+{name}`TauCeti.exists_ball_inter_eq_singleton_or_exists_real_ball_inter_eq_singleton`.
 -/
 
 public section
 
 open Complex Filter Metric Set
 
-/-- Let `f` be in meromorphic normal form on the half-plane `θ < re z`. Suppose it has a pole
-in that half-plane and all such poles lie to the left of `re z = σ`. Then either:
+/-- Let {lean}`f` be in meromorphic normal form on the half-plane $`\theta < re z`. Suppose it has a
+pole in that half-plane and all such poles lie to the left of $`re z = \sigma`. Then either:
 
-* a disc centred at `σ + γ * I` isolates a pole `ρ` distinct from its centre, and `f` is analytic
-  on the punctured disc and on the equal-radius disc about `σ`; or
-* a disc centred at `σ` isolates a real pole `β > θ` of maximal real part, and `f` is analytic
-  on that disc punctured at `β`.
+* a disc centred at $`\sigma + \gamma \cdot I` isolates a pole $`\rho` distinct from its centre, and
+  {lean}`f` is analytic on the punctured disc and on the equal-radius disc about {lean}`σ`; or
+* a disc centred at {lean}`σ` isolates a real pole $`\beta > \theta` of maximal real part, and
+  {lean}`f` is analytic on that disc punctured at $`\beta`.
 
-The radius is at most `σ - θ` in both cases. The two punctured discs exclude the pole, not the
-expansion centre. For an arbitrary meromorphic function, apply this to `toMeromorphicNFOn`;
-`meromorphicOrderAt_toMeromorphicNFOn` identifies its poles with those of the original function
-in the half-plane. -/
+The radius is at most $`\sigma - \theta` in both cases. The two punctured discs exclude the pole,
+not the expansion centre. For an arbitrary meromorphic function, apply this to
+{name}`toMeromorphicNFOn`; {name}`meromorphicOrderAt_toMeromorphicNFOn` identifies its poles with
+those of the original function in the half-plane. -/
 theorem MeromorphicNFOn.exists_analytic_discs_or_rightmost_real_pole
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℂ → E} {θ σ : ℝ} (hf : MeromorphicNFOn f {z | θ < z.re})

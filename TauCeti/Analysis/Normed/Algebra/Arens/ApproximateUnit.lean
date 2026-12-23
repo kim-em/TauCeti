@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Algebra.Arens.Basic
 public import TauCeti.Analysis.Normed.Module.Dual.ClusterPt
 public import Mathlib.Topology.ApproximateUnit
 
+set_option doc.verso true
+
 /-!
 # Approximate identities and mixed identities in the bidual
 
@@ -29,7 +31,7 @@ over the real and complex numbers.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.6.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.6.
 -/
 
 public section

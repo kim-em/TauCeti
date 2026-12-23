@@ -13,14 +13,17 @@ import TauCeti.Analysis.Normed.Algebra.Jacobson
 import TauCeti.Analysis.Normed.Algebra.Unitization.Basic
 import TauCeti.RingTheory.Jacobson.Spectrum
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters and the radical of commutative Banach algebras
 
-A character of a complex algebra `A` is an algebra homomorphism `A → ℂ`. In the nonunital setting
-it is a nonunital algebra homomorphism, and the zero map is allowed. By Mathlib's
-`NonUnitalAlgHom.norm_apply_le_self`, a nonunital character of a Banach algebra is bounded by the
-norm, with no unit and no continuity assumption, because its values lie in the quasispectrum.
+A character of a complex algebra $`A` is an algebra homomorphism $`A \to \mathbb{C}`. In the
+nonunital setting it is a nonunital algebra homomorphism, and the zero map is allowed. By Mathlib's
+{name}`NonUnitalAlgHom.norm_apply_le_self`, a nonunital character of a Banach algebra is bounded by
+the norm, with no unit and no continuity assumption, because its values lie in the quasispectrum.
 
 Every character kills the Jacobson radical. In a commutative complex Banach algebra the converse
 holds. By Gelfand–Mazur every point of the spectrum is the value of a character, so an element
@@ -35,21 +38,22 @@ Banach algebras are automatically continuous.
 
 ## Main results
 
-* `WeakDual.CharacterSpace.isCompact_union_zero`,
-  `WeakDual.CharacterSpace.instLocallyCompactSpace`: the character space of any nonunital Banach
-  algebra over a proper nontrivially normed field is locally compact, realized inside the weak-star
-  compact closed unit ball as `(characterSpace 𝕜 A ∪ {0}) \ {0}`.
-* `TauCeti.Ring.mem_jacobson_iff_forall_algHom_apply_eq_zero`,
-  `TauCeti.ker_gelfandTransform`: in a commutative unital complex Banach algebra the radical is
-  the common kernel of the characters, which is the kernel of the Gelfand transform.
-* `TauCeti.mem_nonUnitalJacobson_iff_forall_nonUnitalAlgHom_apply_eq_zero`: the same for the
-  radical of a commutative nonunital complex Banach algebra and its nonunital characters.
+* {forward}`WeakDual.CharacterSpace.isCompact_union_zero`,
+  {forward}`WeakDual.CharacterSpace.instLocallyCompactSpace`: the character space of any nonunital
+  Banach algebra over a proper nontrivially normed field is locally compact, realized inside the
+  weak-star compact closed unit ball as
+  $`(\operatorname{characterSpace}(\Bbbk, A) \cup \{0\}) \setminus \{0\}`.
+* {forward}`TauCeti.Ring.mem_jacobson_iff_forall_algHom_apply_eq_zero`,
+  {forward}`TauCeti.ker_gelfandTransform`: in a commutative unital complex Banach algebra the
+  radical is the common kernel of the characters, which is the kernel of the Gelfand transform.
+* {forward}`TauCeti.mem_nonUnitalJacobson_iff_forall_nonUnitalAlgHom_apply_eq_zero`: the same for
+  the radical of a commutative nonunital complex Banach algebra and its nonunital characters.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §1.5 for the radical, and its
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §1.5 for the radical, and its
   Gelfand theory of commutative Banach algebras.
-* The Gelfand–Mazur step is Mathlib's `WeakDual.CharacterSpace.mem_spectrum_iff_exists`.
+* The Gelfand–Mazur step is Mathlib's {name}`WeakDual.CharacterSpace.mem_spectrum_iff_exists`.
 -/
 
 public section
@@ -112,7 +116,7 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [ProperSpace 𝕜] [Non
   [NormedSpace 𝕜 A] [CompleteSpace A]
 
 /-- For a nonunital Banach algebra over a proper nontrivially normed field,
-`characterSpace 𝕜 A ∪ {0}` is weak-star compact inside `WeakDual 𝕜 A`. -/
+{lean}`characterSpace 𝕜 A ∪ {0}` is weak-star compact inside {lean}`WeakDual 𝕜 A`. -/
 theorem isCompact_union_zero :
     IsCompact (characterSpace 𝕜 A ∪ {0} : Set (WeakDual 𝕜 A)) := by
   refine (WeakDual.isCompact_closedBall 0 1).of_isClosed_subset
@@ -124,8 +128,8 @@ theorem isCompact_union_zero :
   · simp
 
 /-- The character space of any nonunital Banach algebra over a proper nontrivially normed field is
-locally compact: `characterSpace 𝕜 A ∪ {0}` is weak-star compact, and `characterSpace 𝕜 A` is the
-open complement of `0` inside it. -/
+locally compact: {lean}`characterSpace 𝕜 A ∪ {0}` is weak-star compact, and
+{lean}`characterSpace 𝕜 A` is the open complement of $`0` inside it. -/
 instance instLocallyCompactSpace : LocallyCompactSpace (characterSpace 𝕜 A) := by
   let K : Set (WeakDual 𝕜 A) := characterSpace 𝕜 A ∪ {0}
   have : CompactSpace K := isCompact_iff_compactSpace.mp isCompact_union_zero

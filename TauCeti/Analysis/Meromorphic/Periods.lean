@@ -9,25 +9,29 @@ public import TauCeti.Algebra.Group.Periods
 public import TauCeti.Analysis.Meromorphic.Identity
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Topology.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periods of meromorphic functions
 
-The periods of a meromorphic function on `ℝ` or `ℂ` that is not constant off a discrete set form
-a discrete subgroup. If nonzero periods `pₙ` tend to `0`, then near a point `z₀` where `f` is
-analytic the function `f - f z₀` vanishes at the points `z₀ + pₙ`, so it vanishes near `z₀` by
-the principle of isolated zeros, and `f` is constant off a discrete set by the identity theorem.
+The periods of a meromorphic function on $`\mathbb{R}` or $`\mathbb{C}` that is not constant off a
+discrete set form a discrete subgroup. If nonzero periods $`p_n` tend to $`0`, then near a point
+$`z_0` where $`f` is analytic the function $`f - f z_0` vanishes at the points $`z_0 + p_n`, so it
+vanishes near $`z_0` by the principle of isolated zeros, and $`f` is constant off a discrete set by
+the identity theorem.
 
 ## Main results
 
-* `Meromorphic.discreteTopology_periods`: the periods of a meromorphic function on `ℝ` or `ℂ`
-  that is not constant off a discrete set form a discrete subgroup.
+* {forward}`Meromorphic.discreteTopology_periods`: the periods of a meromorphic function on
+  $`\mathbb{R}` or $`\mathbb{C}` that is not constant off a discrete set form a discrete subgroup.
 
 ## References
 
-* E. Freitag and R. Busam, *Complex Analysis*, 2nd ed., Universitext, Springer, 2009, Appendix
+* E. Freitag and R. Busam, _Complex Analysis_, 2nd ed., Universitext, Springer, 2009, Appendix
   to V.1, p. 259.
-* J. V. Armitage and W. F. Eberlein, *Elliptic Functions*, London Mathematical Society Student
+* J. V. Armitage and W. F. Eberlein, _Elliptic Functions_, London Mathematical Society Student
   Texts 67, Cambridge University Press, 2006, Lemmas 3.1 and 3.2, p. 63.
 -/
 
@@ -38,8 +42,8 @@ open scoped Topology
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E}
 
-/-- **Discreteness of the periods.** The periods of a meromorphic function on `ℝ` or `ℂ` that is
-not constant off a discrete set form a discrete subgroup. -/
+/-- *Discreteness of the periods.* The periods of a meromorphic function on $`\mathbb{R}` or
+$`\mathbb{C}` that is not constant off a discrete set form a discrete subgroup. -/
 theorem Meromorphic.discreteTopology_periods (hf : Meromorphic f)
     (hc : ¬ ∃ c : E, f =ᶠ[codiscrete 𝕜] fun _ ↦ c) : DiscreteTopology (Function.periods f) := by
   rw [discreteTopology_iff_isOpen_singleton_zero, Metric.isOpen_singleton_iff]

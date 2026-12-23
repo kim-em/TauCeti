@@ -13,37 +13,41 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superlinear convergence of Newton's method without a Lipschitz condition
 
-Let `E` be a Banach space and `f : E → F` have derivative `f' x` at every point near a zero `x⋆`,
-with `f'` continuous at `x⋆` and `f'(x⋆)` invertible. No Lipschitz or Hölder condition is imposed
-on `f'`. Then the Newton map is superlinear at `x⋆`,
-`newtonMap f x - x⋆ = o(x - x⋆)` as `x → x⋆`, and consequently there is a ball about `x⋆` from
-which the Newton iterates never leave, converge to `x⋆`, and converge superlinearly:
-`x_{k+1} - x⋆ = o(x_k - x⋆)`.
+Let $`E` be a Banach space and $`f : E \to F` have derivative $`f'(x)` at every point near a zero
+$`x^{\star}`, with $`f'` continuous at $`x^{\star}` and $`f'(x^{\star})` invertible. No Lipschitz or
+Hölder condition is imposed on $`f'`. Then the Newton map is superlinear at $`x^{\star}`,
+$`\operatorname{newtonMap}(f, x) - x^{\star} = o(x - x^{\star})` as $`x \to x^{\star}`, and
+consequently there is a ball about $`x^{\star}` from which the Newton iterates never leave, converge
+to $`x^{\star}`, and converge superlinearly: $`x_{k+1} - x^{\star} = o(x_k - x^{\star})`.
 
-Without a Lipschitz condition on `f'` the convergence need not be quadratic; under the
+Without a Lipschitz condition on $`f'` the convergence need not be quadratic; under the
 affine-covariant Lipschitz condition the quadratic rate is proved in
-`TauCeti.Analysis.NonlinearEquations.AffineCovariant`.
+{module -checked}`TauCeti.Analysis.NonlinearEquations.AffineCovariant`.
 
-Writing `r(x) = f'(x)(x - x⋆) - f(x)`, a Newton step at a point where `f'(x)` is invertible is
-`newtonMap f x - x⋆ = f'(x)⁻¹ r(x)`. Since `f(x⋆) = 0`,
-`r(x) = (f'(x) - f'(x⋆))(x - x⋆) - (f(x) - f(x⋆) - f'(x⋆)(x - x⋆))`, which is `o(x - x⋆)` by
-continuity of `f'` at `x⋆` and differentiability of `f` at `x⋆`. Completeness of `E` makes the
-invertible maps an open set on which inversion is continuous, so `f'(x)⁻¹` exists and is bounded
-near `x⋆`.
+Writing $`r(x) = f'(x)(x - x^{\star}) - f(x)`, a Newton step at a point where $`f'(x)` is invertible
+is $`\operatorname{newtonMap}(f, x) - x^{\star} = f'(x)^{-1} r(x)`. Since $`f(x^{\star}) = 0`,
+$`r(x) = (f'(x) - f'(x^{\star}))(x - x^{\star}) - (f(x) - f(x^{\star}) - f'(x^{\star})(x - x^{\star}))`,
+which is $`o(x - x^{\star})` by continuity of $`f'` at $`x^{\star}` and differentiability of $`f` at
+$`x^{\star}`. Completeness of $`E` makes the invertible maps an open set on which inversion is
+continuous, so $`f'(x)^{-1}` exists and is bounded near $`x^{\star}`.
 
 ## Main results
 
-* `TauCeti.newtonMap_sub_isLittleO`: `newtonMap f x - x⋆ = o(x - x⋆)` as `x → x⋆`.
-* `TauCeti.newtonSeq_superlinear`: local convergence of the Newton sequence to `x⋆` from a ball
-  that it never leaves, with superlinear rate.
+* {forward}`TauCeti.newtonMap_sub_isLittleO`:
+  $`\operatorname{newtonMap}(f, x) - x^{\star} = o(x - x^{\star})` as $`x \to x^{\star}`.
+* {forward}`TauCeti.newtonSeq_superlinear`: local convergence of the Newton sequence to $`x^{\star}`
+  from a ball that it never leaves, with superlinear rate.
 
 ## References
 
-* J. Nocedal, S. J. Wright, *Numerical Optimization*, 2nd ed., Springer, 2006, Theorem 11.2 and
+* J. Nocedal, S. J. Wright, _Numerical Optimization_, 2nd ed., Springer, 2006, Theorem 11.2 and
   (11.8), p. 276.
 -/
 
@@ -57,9 +61,10 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **The Newton map is superlinear at a nondegenerate zero.** Let `E` be complete, let `f` have
-derivative `f' x` at every point `x` near `x⋆`, let `f'` be continuous at `x⋆` with `f'(x⋆)`
-invertible, and let `f(x⋆) = 0`. Then `newtonMap f x - x⋆ = o(x - x⋆)` as `x → x⋆`. -/
+/-- *The Newton map is superlinear at a nondegenerate zero.* Let {lean}`E` be complete, let
+{lean}`f` have derivative $`f'(x)` at every point $`x` near $`x^{\star}`, let {lean}`f'` be
+continuous at $`x^{\star}` with $`f'(x^{\star})` invertible, and let $`f(x^{\star}) = 0`. Then
+$`\operatorname{newtonMap}(f, x) - x^{\star} = o(x - x^{\star})` as $`x \to x^{\star}`. -/
 theorem newtonMap_sub_isLittleO {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E}
     (hf : ∀ᶠ x in 𝓝 xStar, HasFDerivAt f (f' x) x) (hf' : ContinuousAt f' xStar)
     (hinv : (f' xStar).IsInvertible) (hzero : f xStar = 0) :
@@ -90,10 +95,11 @@ theorem newtonMap_sub_isLittleO {f : E → F} {f' : E → E →L[ℝ] F} {xStar 
     exact ((f' x).inverse.le_opNorm _).trans (by gcongr)
   exact hO.trans_isLittleO hr
 
-/-- **Local superlinear convergence of Newton's method.** Under the hypotheses of
-`TauCeti.newtonMap_sub_isLittleO` there is `δ > 0` such that from every `x₀ ∈ B(x⋆, δ)` the
-Newton sequence stays in `B(x⋆, δ)`, converges to `x⋆`, and converges superlinearly:
-`x_{k+1} - x⋆ = o(x_k - x⋆)` as `k → ∞`. -/
+/-- *Local superlinear convergence of Newton's method.* Under the hypotheses of
+{name}`TauCeti.newtonMap_sub_isLittleO` there is $`\delta > 0` such that from every
+$`x_0 \in B(x^{\star}, \delta)` the Newton sequence stays in $`B(x^{\star}, \delta)`, converges to
+$`x^{\star}`, and converges superlinearly: $`x_{k+1} - x^{\star} = o(x_k - x^{\star})` as
+$`k \to \infty`. -/
 theorem newtonSeq_superlinear {f : E → F} {f' : E → E →L[ℝ] F} {xStar : E}
     (hf : ∀ᶠ x in 𝓝 xStar, HasFDerivAt f (f' x) x) (hf' : ContinuousAt f' xStar)
     (hinv : (f' xStar).IsInvertible) (hzero : f xStar = 0) :

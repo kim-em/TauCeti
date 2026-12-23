@@ -14,37 +14,42 @@ import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of special unitary matrices with a central commutator
 
-Let `ζ` be a primitive `r`-th root of unity, `r = card n`. This file shows that the twisted
-commutator relation `[A, B] = A B A⁻¹ B⁻¹ = ζ • 1` has a solution in `SU(n)`, unique up to
-simultaneous conjugation by `SU(n)`. Such pairs are the holonomies of flat `SU(r)`-connections
-on the once-punctured torus with central holonomy `ζ` around the puncture, so this is the
-statement that the twisted representation space of the torus, the genus-one fixed-determinant
-moduli space of rank `r` and degree coprime to `r`, is a single point.
+Let $`\zeta` be a primitive $`r`-th root of unity, $`r = \operatorname{card} n`. This file shows
+that the twisted commutator relation $`[A, B] = A B A^{-1} B^{-1} = \zeta \cdot 1` has a solution in
+$`\operatorname{SU}(n)`, unique up to simultaneous conjugation by $`\operatorname{SU}(n)`. Such
+pairs are the holonomies of flat $`\operatorname{SU}(r)`-connections on the once-punctured torus
+with central holonomy $`\zeta` around the puncture, so this is the statement that the twisted
+representation space of the torus, the genus-one fixed-determinant moduli space of rank $`r` and
+degree coprime to $`r`, is a single point.
 
-Existence uses the clock and shift matrices. For uniqueness, `A B = ζ • (B A)` says that `B`
-maps each eigenvector of `A` to an eigenvector with the eigenvalue multiplied by `ζ`; starting
-from a unit eigenvector `v`, the vectors `v, B v, …, B ^ (r - 1) v` are an orthonormal eigenbasis
-of `A`, in which `A` is diagonal and `B` is a cyclic shift. The determinant fixes both the
-eigenvalues of `A` up to a power of `ζ` and the scalar `B ^ r`, so two solutions have the same
-normal form and the change of eigenbasis conjugates one into the other.
+Existence uses the clock and shift matrices. For uniqueness, $`A B = \zeta \cdot (B A)` says that
+$`B` maps each eigenvector of $`A` to an eigenvector with the eigenvalue multiplied by $`\zeta`;
+starting from a unit eigenvector $`v`, the vectors $`v, B v, \ldots, B^{r - 1} v` are an orthonormal
+eigenbasis of $`A`, in which $`A` is diagonal and $`B` is a cyclic shift. The determinant fixes both
+the eigenvalues of $`A` up to a power of $`\zeta` and the scalar $`B^r`, so two solutions have the
+same normal form and the change of eigenbasis conjugates one into the other.
 
 ## Main results
 
-* `Matrix.coe_commutatorElement_eq_smul_one_iff`: `⁅A, B⁆ = ζ • 1` exactly when `A B = ζ • (B A)`.
-* `Matrix.coe_pow_card_eq_of_coe_commutatorElement_eq_smul_one`: for a solution `(A, B)` in
-  `SU(n)`, `A ^ r = B ^ r = (-1) ^ (r + 1) • 1`.
-* `Matrix.exists_coe_commutatorElement_eq_smul_one`: the twisted relation has a solution in
-  `SU(n)`.
-* `Matrix.exists_conj_eq_of_coe_commutatorElement_eq_smul_one`: any two solutions are conjugate
-  by a single element of `SU(n)`.
+* {forward}`Matrix.coe_commutatorElement_eq_smul_one_iff`: $`[A, B] = \zeta \cdot 1` exactly when
+  $`A B = \zeta \cdot (B A)`.
+* {forward}`Matrix.coe_pow_card_eq_of_coe_commutatorElement_eq_smul_one`: for a solution $`(A, B)`
+  in $`\operatorname{SU}(n)`, $`A^r = B^r = (-1)^{r + 1} \cdot 1`.
+* {forward}`Matrix.exists_coe_commutatorElement_eq_smul_one`: the twisted relation has a solution in
+  $`\operatorname{SU}(n)`.
+* {forward}`Matrix.exists_conj_eq_of_coe_commutatorElement_eq_smul_one`: any two solutions are
+  conjugate by a single element of $`\operatorname{SU}(n)`.
 
 ## References
 
-* K. Wehrheim and C. Woodward, *Floer field theory for coprime rank and degree*,
+* K. Wehrheim and C. Woodward, _Floer field theory for coprime rank and degree_,
   Theorem 3.3.3(c) and Remark 3.3.7.
 -/
 
@@ -56,8 +61,9 @@ open scoped commutatorElement
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The twisted commutator relation.** For special unitary matrices, the group commutator
-`⁅A, B⁆ = A B A⁻¹ B⁻¹` is the scalar matrix `ζ • 1` exactly when `A B = ζ • (B A)`. -/
+/-- *The twisted commutator relation.* For special unitary matrices, the group commutator
+$`[A, B] = A B A^{-1} B^{-1}` is the scalar matrix $`\zeta \cdot 1` exactly when
+$`A B = \zeta \cdot (B A)`. -/
 theorem coe_commutatorElement_eq_smul_one_iff {α : Type*} [CommRing α] [StarRing α]
     {A B : specialUnitaryGroup n α} {ζ : α} :
     ((⁅A, B⁆ : specialUnitaryGroup n α) : Matrix n n α) = ζ • 1 ↔
@@ -75,7 +81,8 @@ section Eigenframe
 
 /-! ### The eigenframe of a twisted pair -/
 
-/-- The frame whose columns are `B ^ k v` for `k < card n`, indexed through `Fintype.equivFin`. -/
+/-- The frame whose columns are $`B^k v` for $`k < \operatorname{card} n`, indexed through
+{name}`Fintype.equivFin`. -/
 private noncomputable def eigenframe (B : Matrix n n ℂ) (v : n → ℂ) : Matrix n n ℂ :=
   of fun i k => (B ^ (Fintype.equivFin n k : ℕ) *ᵥ v) i
 
@@ -86,7 +93,8 @@ private theorem eigenframe_mulVec_single (B : Matrix n n ℂ) (v : n → ℂ) (k
 
 variable {A B : Matrix n n ℂ} {ζ μ : ℂ} {v : n → ℂ}
 
-/-- For a unit eigenvector `v` of `A`, the frame `v, B v, …, B ^ (card n - 1) v` is unitary. -/
+/-- For a unit eigenvector {lean}`v` of {lean}`A`, the frame
+$`v, B v, \ldots, B^{\operatorname{card} n - 1} v` is unitary. -/
 private theorem eigenframe_mem_unitaryGroup (hA : A ∈ unitaryGroup n ℂ)
     (hB : B ∈ unitaryGroup n ℂ) (h : A * B = ζ • (B * A))
     (hζ : IsPrimitiveRoot ζ (Fintype.card n)) (hv : A *ᵥ v = μ • v) (hvv : star v ⬝ᵥ v = 1) :
@@ -114,7 +122,7 @@ private theorem eigenframe_mem_unitaryGroup (hA : A ∈ unitaryGroup n ℂ)
       (mul_left_cancel₀ hμ he)
     exact (Fintype.equivFin n).injective (Fin.ext this)
 
-/-- In the eigenframe, `A` is the diagonal matrix with entries `μ ζ ^ k`. -/
+/-- In the eigenframe, {lean}`A` is the diagonal matrix with entries $`\mu \zeta^k`. -/
 private theorem mul_eigenframe (h : A * B = ζ • (B * A)) (hv : A *ᵥ v = μ • v) :
     A * eigenframe B v =
       eigenframe B v * diagonal fun k => μ * ζ ^ (Fintype.equivFin n k : ℕ) := by
@@ -123,8 +131,9 @@ private theorem mul_eigenframe (h : A * B = ζ • (B * A)) (hv : A *ᵥ v = μ 
     ← smul_eq_mul _ (1 : ℂ), Pi.single_smul, mulVec_smul, eigenframe_mulVec_single,
     mulVec_pow_mulVec_of_mul_eq_smul_mul h hv]
 
-/-- The matrix form of `Matrix.coe_pow_card_eq_of_coe_commutatorElement_eq_smul_one`: if `A` and
-`B` are unitary, `det A = 1` and `A B = ζ • (B A)`, then `A ^ card n = (-1) ^ (card n + 1) • 1`. -/
+/-- The matrix form of {forward}`Matrix.coe_pow_card_eq_of_coe_commutatorElement_eq_smul_one`: if
+{lean}`A` and {lean}`B` are unitary, {lean}`det A = 1` and $`A B = \zeta \cdot (B A)`, then
+{lean}`A ^ Fintype.card n = (-1 : ℂ) ^ (Fintype.card n + 1) • (1 : Matrix n n ℂ)`. -/
 private theorem pow_card_eq_of_mul_eq_smul_mul {A B : Matrix n n ℂ} {ζ : ℂ}
     (hA : A ∈ unitaryGroup n ℂ) (hB : B ∈ unitaryGroup n ℂ) (hdet : A.det = 1)
     (h : A * B = ζ • (B * A)) (hζ : IsPrimitiveRoot ζ (Fintype.card n)) :
@@ -167,9 +176,9 @@ private theorem pow_card_eq_of_mul_eq_smul_mul {A B : Matrix n n ℂ} {ζ : ℂ}
     ← smul_one_mul] at hpow
   exact (hUunit.mul_left_inj.mp hpow).symm
 
-/-- Two twisted pairs with the same scalar `B ^ card n` and unit eigenvectors `v`, `v'` of `A`,
-`A'` for the same eigenvalue are conjugate by the unitary matrix `W` sending the eigenframe
-`B ^ k v` to the eigenframe `B' ^ k v'`. -/
+/-- Two twisted pairs with the same scalar {lean}`B ^ Fintype.card n` and unit eigenvectors
+{lean}`v`, {lean}`v'` of {lean}`A`, {lean}`A'` for the same eigenvalue are conjugate by the unitary
+matrix $`W` sending the eigenframe $`B^k v` to the eigenframe $`B'^k v'`. -/
 private theorem exists_unitary_conj_of_eigenframe [Nonempty n] {A B A' B' : Matrix n n ℂ}
     {ζ μ s : ℂ} {v v' : n → ℂ} (hA : A ∈ unitaryGroup n ℂ) (hB : B ∈ unitaryGroup n ℂ)
     (hA' : A' ∈ unitaryGroup n ℂ) (hB' : B' ∈ unitaryGroup n ℂ) (h : A * B = ζ • (B * A))
@@ -211,9 +220,10 @@ private theorem exists_unitary_conj_of_eigenframe [Nonempty n] {A B A' B' : Matr
 
 end Eigenframe
 
-/-- **The `r`-th powers of a twisted pair.** If `A, B ∈ SU(n)` satisfy `⁅A, B⁆ = ζ • 1` for a
-primitive `r`-th root of unity `ζ`, `r = card n`, then `A ^ r` and `B ^ r` are both the scalar
-matrix `(-1) ^ (r + 1) • 1`. -/
+/-- *The $`r`-th powers of a twisted pair.* If $`A, B \in \operatorname{SU}(n)` satisfy
+$`[A, B] = \zeta \cdot 1` for a primitive $`r`-th root of unity {lean}`ζ`,
+$`r = \operatorname{card} n`, then $`A^r` and $`B^r` are both the scalar matrix
+$`(-1)^{r + 1} \cdot 1`. -/
 theorem coe_pow_card_eq_of_coe_commutatorElement_eq_smul_one {A B : specialUnitaryGroup n ℂ}
     {ζ : ℂ} (hζ : IsPrimitiveRoot ζ (Fintype.card n))
     (h : ((⁅A, B⁆ : specialUnitaryGroup n ℂ) : Matrix n n ℂ) = ζ • 1) :
@@ -232,9 +242,10 @@ theorem coe_pow_card_eq_of_coe_commutatorElement_eq_smul_one {A B : specialUnita
     hAB hζ, pow_card_eq_of_mul_eq_smul_mul hB hA (mem_specialUnitaryGroup_iff.mp B.property).2
     hBA hζ.inv⟩
 
-/-- **Existence of twisted pairs.** For a primitive `r`-th root of unity `ζ`, `r = card n`, there
-are `A, B ∈ SU(n)` with `⁅A, B⁆ = ζ • 1`: suitable scalar multiples of the shift matrix
-`e_k ↦ e_(k-1)` and the clock matrix `diag(1, ζ, …, ζ ^ (r - 1))`. -/
+/-- *Existence of twisted pairs.* For a primitive $`r`-th root of unity {lean}`ζ`,
+$`r = \operatorname{card} n`, there are $`A, B \in \operatorname{SU}(n)` with
+$`[A, B] = \zeta \cdot 1`: suitable scalar multiples of the shift matrix $`e_k \mapsto e_{k-1}` and
+the clock matrix $`\operatorname{diag}(1, \zeta, \ldots, \zeta^{r - 1})`. -/
 theorem exists_coe_commutatorElement_eq_smul_one {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ (Fintype.card n)) :
     ∃ A B : specialUnitaryGroup n ℂ,
@@ -269,9 +280,10 @@ theorem exists_coe_commutatorElement_eq_smul_one {ζ : ℂ}
   refine ⟨⟨_, ha⟩, ⟨_, hb⟩, coe_commutatorElement_eq_smul_one_iff.mpr ?_⟩
   simp only [smul_mul_smul_comm, hPC, smul_smul, mul_comm]
 
-/-- **Uniqueness of twisted pairs.** For a primitive `r`-th root of unity `ζ`, `r = card n`, any two
-pairs `(A, B)`, `(A', B')` in `SU(n)` with `⁅A, B⁆ = ⁅A', B'⁆ = ζ • 1` are conjugate by a single
-element of `SU(n)`. -/
+/-- *Uniqueness of twisted pairs.* For a primitive $`r`-th root of unity {lean}`ζ`,
+$`r = \operatorname{card} n`, any two pairs $`(A, B)`, $`(A', B')` in $`\operatorname{SU}(n)` with
+$`[A, B] = [A', B'] = \zeta \cdot 1` are conjugate by a single element of $`\operatorname{SU}(n)`.
+-/
 theorem exists_conj_eq_of_coe_commutatorElement_eq_smul_one {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ (Fintype.card n)) {A B A' B' : specialUnitaryGroup n ℂ}
     (h : ((⁅A, B⁆ : specialUnitaryGroup n ℂ) : Matrix n n ℂ) = ζ • 1)

@@ -11,31 +11,36 @@ import Mathlib.Analysis.Meromorphic.NormalForm
 import TauCeti.Algebra.GroupWithZero.Basic
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.GroupTheory.QuotientGroup.PowMonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slope-pole-bounded block upper-unitriangular gauges
 
-For `q, c : ℂˣ` and an integer slope function `μ : m → ℤ`, a matrix-valued function
-`F : ℂ → Matrix m m ℂ` satisfies `TauCeti.HasSlopePoleBound q μ c F` if on
-`admissibleDomain q c` it is block upper-unitriangular for `μ`, and for every positive-gap pair
-`μ i < μ j`, multiplying `F z i j` by `Θ_q(z / c)^(μ j - μ i)` yields a function extending
-holomorphically to `ℂˣ`.
+For $`q, c : \mathbb{C}^x` and an integer slope function $`\mu : m \to \mathbb{Z}`, a matrix-valued
+function {forward_lean (ns := TauCeti)}`(F : ℂ → Matrix m m ℂ)` satisfies
+$`\operatorname{HasSlopePoleBound}(q, \mu, c, F)` if on $`\operatorname{admissibleDomain}(q, c)` it
+is block upper-unitriangular for $`\mu`, and for every positive-gap pair $`\mu i < \mu j`,
+multiplying $`F(z, i, j)` by $`\Theta_q(z / c)^{\mu j - \mu i}` yields a function extending
+holomorphically to $`\mathbb{C}^x`.
 
-For contracting `q` (`‖q‖ < 1`), this is equivalent to requiring block upper-unitriangularity on
-`admissibleDomain q c`, entrywise meromorphicity on `ℂˣ`, entrywise analyticity on
-`admissibleDomain q c`, and meromorphic order lower bounds `-(μ j - μ i)` on `ℂˣ` at all
-positive-gap entries `μ i < μ j`; see
-`hasSlopePoleBound_iff_blockUnitriangular_meromorphicOn_analyticOnNhd_le_meromorphicOrderAt`.
-For any unit `q : ℂˣ`, `HasSlopePoleBound` depends only on the class of `c` in `ℂˣ / q^ℤ`
-(`TauCeti.hasSlopePoleBound_iff_of_quotientGroup_mk_eq`) and, for finite `m`, is closed under
-pointwise matrix multiplication and inversion (`TauCeti.HasSlopePoleBound.mul`,
-`TauCeti.HasSlopePoleBound.inv`).
+For contracting $`q` ($`\|q\| < 1`), this is equivalent to requiring block upper-unitriangularity on
+$`\operatorname{admissibleDomain}(q, c)`, entrywise meromorphicity on $`\mathbb{C}^x`, entrywise
+analyticity on $`\operatorname{admissibleDomain}(q, c)`, and meromorphic order lower bounds
+$`-(\mu j - \mu i)` on $`\mathbb{C}^x` at all positive-gap entries $`\mu i < \mu j`; see
+{forward (full := TauCeti.hasSlopePoleBound_iff_blockUnitriangular_meromorphicOn_analyticOnNhd_le_meromorphicOrderAt)}`hasSlopePoleBound_iff_blockUnitriangular_meromorphicOn_analyticOnNhd_le_meromorphicOrderAt`.
+For any unit $`q : \mathbb{C}^x`, {forward (full := TauCeti.HasSlopePoleBound)}`HasSlopePoleBound`
+depends only on the class of $`c` in $`\mathbb{C}^x / q^{\mathbb{Z}}`
+({forward}`TauCeti.hasSlopePoleBound_iff_of_quotientGroup_mk_eq`) and, for finite $`m`, is closed
+under pointwise matrix multiplication and inversion ({forward}`TauCeti.HasSlopePoleBound.mul`,
+{forward}`TauCeti.HasSlopePoleBound.inv`).
 
 ## References
 
-* J. Sauloy, *q-Stokes phenomenon* (2024), Theorem 3.1 and Lemma 3.2.
+* J. Sauloy, _q-Stokes phenomenon_ (2024), Theorem 3.1 and Lemma 3.2.
 * J.-P. Ramis, J. Sauloy and C. Zhang, *Local analytic classification of q-difference
-  equations*, Astérisque **355** (2013), Chapters 5–6.
+  equations*, Astérisque *355* (2013), Chapters 5–6.
 -/
 
 public noncomputable section
@@ -46,17 +51,18 @@ namespace TauCeti
 
 variable {m : Type*} [DecidableEq m]
 
-/-- A matrix function `F : ℂ → Matrix m m ℂ` satisfies the slope pole bound for `(q, μ, c)` if
-on `admissibleDomain q c` it is block upper-unitriangular for `μ`, and for every positive-gap
-entry `μ i < μ j`, multiplying `F z i j` by `Θ_q(z / c)^(μ j - μ i)` yields a function extending
-holomorphically to all of `ℂˣ`. -/
+/-- A matrix function {lean}`F : ℂ → Matrix m m ℂ` satisfies the slope pole bound for $`(q, \mu, c)`
+if on $`\operatorname{admissibleDomain}(q, c)` it is block upper-unitriangular for {lean}`μ`, and
+for every positive-gap entry $`\mu i < \mu j`, multiplying $`F(z, i, j)` by
+$`\Theta_q(z / c)^{\mu j - \mu i}` yields a function extending holomorphically to all of
+$`\mathbb{C}^x`. -/
 def HasSlopePoleBound (q : ℂˣ) (μ : m → ℤ) (c : ℂˣ) (F : ℂ → Matrix m m ℂ) : Prop :=
   (∀ z ∈ admissibleDomain (q : ℂ) (c : ℂ), (F z).BlockUnitriangular μ) ∧
     ∀ i j, μ i < μ j → ∃ X : ℂ → ℂ, DifferentiableOn ℂ X {0}ᶜ ∧
       Set.EqOn (fun z ↦ multTheta (q : ℂ) (z / c) ^ (μ j - μ i).toNat * F z i j)
         X (admissibleDomain (q : ℂ) (c : ℂ))
 
-/-- Unfolding characterization of `HasSlopePoleBound`. -/
+/-- Unfolding characterization of {name}`HasSlopePoleBound`. -/
 theorem hasSlopePoleBound_iff (q : ℂˣ) (μ : m → ℤ) (c : ℂˣ) (F : ℂ → Matrix m m ℂ) :
     HasSlopePoleBound q μ c F ↔
       (∀ z ∈ admissibleDomain (q : ℂ) (c : ℂ), (F z).BlockUnitriangular μ) ∧
@@ -65,15 +71,16 @@ theorem hasSlopePoleBound_iff (q : ℂˣ) (μ : m → ℤ) (c : ℂˣ) (F : ℂ 
             X (admissibleDomain (q : ℂ) (c : ℂ)) :=
   Iff.rfl
 
-/-- A pole-bounded matrix function is block upper-unitriangular on `admissibleDomain q c`. -/
+/-- A pole-bounded matrix function is block upper-unitriangular on
+$`\operatorname{admissibleDomain}(q, c)`. -/
 theorem HasSlopePoleBound.blockUnitriangular {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ}
     {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q μ c F)
     {z : ℂ} (hz : z ∈ admissibleDomain (q : ℂ) (c : ℂ)) :
     (F z).BlockUnitriangular μ :=
   hF.1 z hz
 
-/-- Every entry `F z i j` with `μ i ≤ μ j` of a pole-bounded matrix function has a holomorphic
-extension of `Θ_q(z / c)^(μ j - μ i) * F z i j` to `ℂˣ`. -/
+/-- Every entry $`F(z, i, j)` with {lean}`μ i ≤ μ j` of a pole-bounded matrix function has a
+holomorphic extension of $`\Theta_q(z / c)^{\mu j - \mu i} \cdot F(z, i, j)` to $`\mathbb{C}^x`. -/
 theorem HasSlopePoleBound.exists_differentiableOn_pow_mul {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ}
     {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q μ c F) {i j : m} (hij : μ i ≤ μ j) :
     ∃ X : ℂ → ℂ, DifferentiableOn ℂ X {0}ᶜ ∧
@@ -84,7 +91,7 @@ theorem HasSlopePoleBound.exists_differentiableOn_pow_mul {q : ℂˣ} {μ : m �
   · refine ⟨fun _ ↦ (1 : Matrix m m ℂ) i j, differentiableOn_const _, fun z hz ↦ ?_⟩
     simp [heq, (hF.1 z hz).apply_of_eq heq]
 
-/-- The constant identity matrix satisfies `HasSlopePoleBound` for every `(q, μ, c)`. -/
+/-- The constant identity matrix satisfies {name}`HasSlopePoleBound` for every $`(q, \mu, c)`. -/
 @[simp]
 theorem hasSlopePoleBound_one (q : ℂˣ) (μ : m → ℤ) (c : ℂˣ) :
     HasSlopePoleBound q μ c (fun _ ↦ (1 : Matrix m m ℂ)) := by
@@ -93,8 +100,8 @@ theorem hasSlopePoleBound_one (q : ℂˣ) (μ : m → ℤ) (c : ℂˣ) :
   have hne : i ≠ j := fun h ↦ hij.ne (congrArg μ h)
   simp [Matrix.one_apply_ne hne]
 
-/-- Two matrix functions that agree on `admissibleDomain q c` satisfy `HasSlopePoleBound`
-simultaneously. -/
+/-- Two matrix functions that agree on $`\operatorname{admissibleDomain}(q, c)` satisfy
+{name}`HasSlopePoleBound` simultaneously. -/
 theorem hasSlopePoleBound_congr {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ} {F G : ℂ → Matrix m m ℂ}
     (hFG : Set.EqOn F G (admissibleDomain (q : ℂ) (c : ℂ))) :
     HasSlopePoleBound q μ c F ↔ HasSlopePoleBound q μ c G := by
@@ -105,7 +112,7 @@ theorem hasSlopePoleBound_congr {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ} {F G : 
   · obtain ⟨X, hXd, hXe⟩ := h2 i j hij
     exact ⟨X, hXd, fun z hz ↦ by dsimp only; rw [hFG hz]; exact hXe hz⟩
 
-/-- Agreement on `admissibleDomain q c` preserves `HasSlopePoleBound`. -/
+/-- Agreement on $`\operatorname{admissibleDomain}(q, c)` preserves {name}`HasSlopePoleBound`. -/
 theorem HasSlopePoleBound.congr {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ} {F G : ℂ → Matrix m m ℂ}
     (hF : HasSlopePoleBound q μ c F) (hFG : Set.EqOn F G (admissibleDomain (q : ℂ) (c : ℂ))) :
     HasSlopePoleBound q μ c G :=
@@ -124,7 +131,8 @@ private theorem eqOn_div_of_eqOn_pow_mul {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ
     rw [← hXe hz, mul_div_cancel_left₀ _
       (pow_ne_zero _ (multTheta_div_ne_zero_of_mem_admissibleDomain hz))]
 
-/-- For contracting `q`, every entry of a pole-bounded matrix function is meromorphic on `ℂˣ`. -/
+/-- For contracting {lean}`q`, every entry of a pole-bounded matrix function is meromorphic on
+$`\mathbb{C}^x`. -/
 theorem HasSlopePoleBound.meromorphicOn {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) {μ : m → ℤ} {c : ℂˣ}
     {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q μ c F) (i j : m) :
     MeromorphicOn (fun z ↦ F z i j) {0}ᶜ := by
@@ -144,8 +152,8 @@ theorem HasSlopePoleBound.meromorphicOn {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) {
     have hθana := (analyticAt_multTheta_div hq (Units.ne_zero c) hz₀).pow (μ j - μ i).toNat
     exact (hXana.meromorphicAt.div hθana.meromorphicAt).congr hev.symm
 
-/-- For contracting `q`, every entry of a pole-bounded matrix function is complex analytic on
-`admissibleDomain q c`. -/
+/-- For contracting {lean}`q`, every entry of a pole-bounded matrix function is complex analytic on
+$`\operatorname{admissibleDomain}(q, c)`. -/
 theorem HasSlopePoleBound.analyticOnNhd {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) {μ : m → ℤ} {c : ℂˣ}
     {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q μ c F) (i j : m) :
     AnalyticOnNhd ℂ (fun z ↦ F z i j) (admissibleDomain (q : ℂ) (c : ℂ)) := by
@@ -163,8 +171,8 @@ theorem HasSlopePoleBound.analyticOnNhd {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) {
     filter_upwards [(isOpen_admissibleDomain hq (Units.ne_zero c)).mem_nhds hz₀] with z hz
     exact (eqOn_div_of_eqOn_pow_mul hXe hz).symm
 
-/-- For contracting `q` and positive slope gap `μ i < μ j`, the meromorphic order of `F z i j`
-at every `z₀ ≠ 0` is at least `-(μ j - μ i)`. -/
+/-- For contracting {lean}`q` and positive slope gap {lean}`μ i < μ j`, the meromorphic order of
+$`F(z, i, j)` at every $`z_0 \ne 0` is at least {lean}`-(μ j - μ i)`. -/
 theorem HasSlopePoleBound.le_meromorphicOrderAt {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) {μ : m → ℤ}
     {c : ℂˣ} {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q μ c F)
     {i j : m} (hij : μ i < μ j) {z₀ : ℂ} (hz₀ : z₀ ≠ 0) :
@@ -192,9 +200,10 @@ theorem HasSlopePoleBound.le_meromorphicOrderAt {q : ℂˣ} (hq : ‖(q : ℂ)�
     · rw [hdz]; norm_cast; omega
     · norm_cast; omega
 
-/-- For contracting `q`, a function `F` that is block upper-unitriangular on `admissibleDomain q c`,
-entrywise meromorphic on `ℂˣ`, analytic on `admissibleDomain q c`, and of meromorphic order at
-least `-(μ j - μ i)` at every positive-gap entry `μ i < μ j` satisfies `HasSlopePoleBound`. -/
+/-- For contracting {lean}`q`, a function {lean}`F` that is block upper-unitriangular on
+$`\operatorname{admissibleDomain}(q, c)`, entrywise meromorphic on $`\mathbb{C}^x`, analytic on
+$`\operatorname{admissibleDomain}(q, c)`, and of meromorphic order at least $`-(\mu j - \mu i)` at
+every positive-gap entry $`\mu i < \mu j` satisfies {name}`HasSlopePoleBound`. -/
 theorem hasSlopePoleBound_of_meromorphicOn {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) {μ : m → ℤ} {c : ℂˣ}
     {F : ℂ → Matrix m m ℂ}
     (h1 : ∀ z ∈ admissibleDomain (q : ℂ) (c : ℂ), (F z).BlockUnitriangular μ)
@@ -241,10 +250,10 @@ theorem hasSlopePoleBound_of_meromorphicOn {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1
   exact ((toMeromorphicNFOn_eq_toMeromorphicNFAt hg_mer hz'.1).trans
     (congrFun (toMeromorphicNFAt_eq_self.mpr hg_ana.meromorphicNFAt) z)).symm
 
-/-- For contracting `q`, `HasSlopePoleBound q μ c F` is equivalent to block upper-unitriangularity
-on `admissibleDomain q c`, entrywise meromorphicity on `ℂˣ`, analyticity on `admissibleDomain q c`,
-and meromorphic order lower bounds `-(μ j - μ i)` on `ℂˣ` at all positive-gap entries
-`μ i < μ j`. -/
+/-- For contracting {lean}`q`, {lean}`HasSlopePoleBound q μ c F` is equivalent to block
+upper-unitriangularity on $`\operatorname{admissibleDomain}(q, c)`, entrywise meromorphicity on
+$`\mathbb{C}^x`, analyticity on $`\operatorname{admissibleDomain}(q, c)`, and meromorphic order
+lower bounds $`-(\mu j - \mu i)` on $`\mathbb{C}^x` at all positive-gap entries $`\mu i < \mu j`. -/
 theorem hasSlopePoleBound_iff_blockUnitriangular_meromorphicOn_analyticOnNhd_le_meromorphicOrderAt
     {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1) (μ : m → ℤ) (c : ℂˣ) (F : ℂ → Matrix m m ℂ) :
     HasSlopePoleBound q μ c F ↔
@@ -257,9 +266,10 @@ theorem hasSlopePoleBound_iff_blockUnitriangular_meromorphicOn_analyticOnNhd_le_
       fun _ _ hij _ hz₀ ↦ h.le_meromorphicOrderAt hq hij hz₀⟩,
     fun ⟨h1, h2, h3, h4⟩ ↦ hasSlopePoleBound_of_meromorphicOn hq h1 h2 h3 h4⟩
 
-/-- A matrix function satisfying `HasSlopePoleBound q μ c F` admits a block upper-unitriangular
-holomorphic matrix `H` on `ℂˣ` intertwining `F` with the diagonal theta matrix
-`diag(Θ_q(z / c)^{μ i})` on `admissibleDomain q c`. -/
+/-- A matrix function satisfying {lean}`HasSlopePoleBound q μ c F` admits a block
+upper-unitriangular holomorphic matrix $`H` on $`\mathbb{C}^x` intertwining {lean}`F` with the
+diagonal theta matrix $`\operatorname{diag}(\Theta_q(z / c)^{\mu i})` on
+$`\operatorname{admissibleDomain}(q, c)`. -/
 theorem HasSlopePoleBound.exists_blockUnitriangular_differentiableOn [Fintype m]
     {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ} {F : ℂ → Matrix m m ℂ} (hF : HasSlopePoleBound q μ c F) :
     ∃ H : ℂ → Matrix m m ℂ,
@@ -292,9 +302,10 @@ theorem HasSlopePoleBound.exists_blockUnitriangular_differentiableOn [Fintype m]
       · subst heq; exact mul_comm _ _
       · simp [Matrix.one_apply_ne heq]
 
-/-- If `F` is block upper-unitriangular on `admissibleDomain q c` and intertwined there with a
-holomorphic matrix `H` on `ℂˣ` by `diag(Θ_q(z / c)^{μ i})`, then `F` satisfies
-`HasSlopePoleBound q μ c F`. -/
+/-- If {lean}`F` is block upper-unitriangular on $`\operatorname{admissibleDomain}(q, c)` and
+intertwined there with a holomorphic matrix {lean}`H` on $`\mathbb{C}^x` by
+$`\operatorname{diag}(\Theta_q(z / c)^{\mu i})`, then {lean}`F` satisfies
+{lean}`HasSlopePoleBound q μ c F`. -/
 theorem hasSlopePoleBound_of_diagonal_mul_eq [Fintype m]
     {q : ℂˣ} {μ : m → ℤ} {c : ℂˣ} {F H : ℂ → Matrix m m ℂ}
     (hF : ∀ z ∈ admissibleDomain (q : ℂ) (c : ℂ), (F z).BlockUnitriangular μ)
@@ -376,7 +387,8 @@ private theorem HasSlopePoleBound.of_quotientGroup_mk_eq
   dsimp only at hXe' ⊢
   rw [hθ, mul_pow, mul_assoc, hXe']
 
-/-- `HasSlopePoleBound` depends only on the class of `c` in `ℂˣ ⧸ Subgroup.zpowers q`. -/
+/-- {name}`HasSlopePoleBound` depends only on the class of $`c` in {lean}`ℂˣ ⧸ Subgroup.zpowers q`.
+-/
 theorem hasSlopePoleBound_iff_of_quotientGroup_mk_eq
     {q : ℂˣ} (μ : m → ℤ) {c₁ c₂ : ℂˣ}
     (hmk : QuotientGroup.mk (s := Subgroup.zpowers q) c₁ = QuotientGroup.mk c₂)

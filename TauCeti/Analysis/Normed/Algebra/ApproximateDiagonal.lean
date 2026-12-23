@@ -12,72 +12,87 @@ public import TauCeti.Analysis.Normed.Module.TensorProduct.Completion
 import TauCeti.Analysis.Normed.Module.Dual.Bilinear
 import TauCeti.Analysis.Normed.Module.Dual.ClusterPt
 import TauCeti.Topology.MetricSpace.SimultaneousApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate diagonals of Banach algebras
 
-Let `A` be a possibly nonunital normed algebra over `𝕜`. The completed projective tensor product
-`A ⊗̂π A` is a Banach `A`-bimodule for the *outer* actions `c · (x ⊗ y) = (c * x) ⊗ y` and
-`(x ⊗ y) · c = x ⊗ (y * c)`, written `mulLeft 𝕜 A c` and `mulRight 𝕜 A c`. They are bounded
-bilinear maps `A →L[𝕜] A ⊗̂π A →L[𝕜] A ⊗̂π A`, the interface used for Banach bimodules in
-`TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Coboundary`. When `A` is complete,
-multiplication induces the bounded bimodule map `Δ : A ⊗̂π A →L[𝕜] A`, `x ⊗ y ↦ x * y`, here
-`CompletedProjectiveTensor.mul' 𝕜 A` after its algebraic counterpart `LinearMap.mul'`. It is a
-contraction, and by Cohen's factorization theorem it is surjective as soon as `A` has a bounded
-left approximate identity.
+Let $`A` be a possibly nonunital normed algebra over $`\mathbb{k}`. The completed projective tensor
+product $`A \hat{\otimes}_\pi A` is a Banach $`A`-bimodule for the _outer_ actions
+$`c \cdot (x \otimes y) = (c \cdot x) \otimes y` and
+$`(x \otimes y) \cdot c = x \otimes (y \cdot c)`, written
+$`\operatorname{mulLeft}(\mathbb{k}, A, c)` and $`\operatorname{mulRight}(\mathbb{k}, A, c)`. They
+are bounded bilinear maps
+$`A \to_{L[\mathbb{k}]} A \hat{\otimes}_\pi A \to_{L[\mathbb{k}]} A \hat{\otimes}_\pi A`, the
+interface used for Banach bimodules in
+{module -checked}`TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Coboundary`. When $`A` is
+complete, multiplication induces the bounded bimodule map
+$`\Delta : A \hat{\otimes}_\pi A \to_{L[\mathbb{k}]} A`, $`x \otimes y \mapsto x \cdot y`, here
+$`\operatorname{mul'}(\mathbb{k}, A)` after its algebraic
+counterpart {name}`LinearMap.mul'`. It is a contraction, and by Cohen's factorization theorem it is
+surjective as soon as $`A` has a bounded left approximate identity.
 
-An *approximate diagonal* of `A` is a proper filter `l` on `A ⊗̂π A` along which
-`a · m - m · a → 0` and `a * Δ m → a` for every `a`; it is *bounded by `C`* when `‖m‖ ≤ C`
-eventually along `l`. This is B. E. Johnson's notion: a Banach algebra is amenable exactly when it
-has a bounded approximate diagonal. Recording approximate diagonals as filters, rather than nets,
-follows the convention for approximate identities in
-`TauCeti.Analysis.Normed.Ring.ApproximateUnit`.
+An _approximate diagonal_ of $`A` is a proper filter $`l` on $`A \hat{\otimes}_\pi A` along which
+$`a \cdot m - m \cdot a \to 0` and $`a \cdot \Delta(m) \to a` for every $`a`; it is _bounded by
+$`C`_ when $`\|m\| \le C` eventually along $`l`. This is B. E. Johnson's notion: a Banach algebra is
+amenable exactly when it has a bounded approximate diagonal. Recording approximate diagonals as
+filters, rather than nets, follows the convention for approximate identities in
+{module -checked}`TauCeti.Analysis.Normed.Ring.ApproximateUnit`.
 
-The image of an approximate diagonal under `Δ` is a two-sided approximate identity, bounded by
-`C` when the diagonal is: `a * Δ m → a` is assumed, and
-`Δ m * a = Δ (m · a) = a * Δ m - Δ (a · m - m · a) → a`. In particular, a Banach algebra with a
-bounded approximate diagonal has a bounded approximate identity.
+The image of an approximate diagonal under $`\Delta` is a two-sided approximate identity, bounded by
+$`C` when the diagonal is: $`a \cdot \Delta(m) \to a` is assumed, and
+$`\Delta(m) \cdot a = \Delta(m \cdot a) = a \cdot \Delta(m) - \Delta(a \cdot m - m \cdot a) \to a`.
+In particular, a Banach algebra with a bounded approximate diagonal has a bounded approximate
+identity.
 
 ## Main definitions
 
-* `TauCeti.CompletedProjectiveTensor.mulLeft` and `TauCeti.CompletedProjectiveTensor.mulRight`:
-  the outer bimodule actions of `A` on `A ⊗̂π A`.
-* `TauCeti.CompletedProjectiveTensor.mul'`: the multiplication map `Δ : A ⊗̂π A →L[𝕜] A`.
-* `TauCeti.IsApproximateDiagonal`: approximate diagonals.
+* {forward}`TauCeti.CompletedProjectiveTensor.mulLeft` and
+  {forward}`TauCeti.CompletedProjectiveTensor.mulRight`: the outer bimodule actions of $`A` on
+  $`A \hat{\otimes}_\pi A`.
+* {forward}`TauCeti.CompletedProjectiveTensor.mul'`: the multiplication map
+  $`\Delta : A \hat{\otimes}_\pi A \to_{L[\mathbb{k}]} A`.
+* {forward}`TauCeti.IsApproximateDiagonal`: approximate diagonals.
 
 ## Main results
 
-* `TauCeti.CompletedProjectiveTensor.mulLeft_mul_apply`,
-  `TauCeti.CompletedProjectiveTensor.mulRight_mul_apply` and
-  `TauCeti.CompletedProjectiveTensor.mulLeft_mulRight_apply_comm`: the bimodule laws.
-* `TauCeti.CompletedProjectiveTensor.mul'_comp_mulLeft`,
-  `TauCeti.CompletedProjectiveTensor.mul'_mulLeft_apply`,
-  `TauCeti.CompletedProjectiveTensor.mul'_comp_mulRight`, and
-  `TauCeti.CompletedProjectiveTensor.mul'_mulRight_apply`: `Δ` is a bimodule map.
-* `TauCeti.CompletedProjectiveTensor.mul'_surjective`: `Δ` is surjective when `A` has a bounded
-  left approximate identity.
-* `TauCeti.CompletedProjectiveTensor.exists_bidual_mul_comp_mul'_eq_of_isApproximateUnit`:
-  a bounded two-sided approximate identity lifts to a weak-star cluster point `E₀ ∈ (A ⊗̂π A)**`
-  satisfying `E₀ (f ∘ mul a ∘ Δ) = f a` and `E₀ (f ∘ (· * a) ∘ Δ) = f a`.
-* `TauCeti.CompletedProjectiveTensor.mapL_comp_mulLeft`,
-  `TauCeti.CompletedProjectiveTensor.mapL_comp_mulRight` and
-  `TauCeti.CompletedProjectiveTensor.mul'_comp_mapL`: a bounded operator `f : A → B` compatible with
-  multiplication induces `f ⊗ f : A ⊗̂π A → B ⊗̂π B` compatible with the outer actions and with `Δ`.
-* `TauCeti.IsApproximateDiagonal.isApproximateUnit_map`: `Δ` maps an approximate diagonal to an
-  approximate identity.
-* `TauCeti.IsApproximateDiagonal.exists_isApproximateUnit`: a Banach algebra with an approximate
-  diagonal bounded by `C` has a two-sided approximate identity bounded by `C`.
-* `TauCeti.exists_isApproximateDiagonal_iff_forall_finset`: finite-set criterion for an approximate
-  diagonal bounded by `C`.
-* `TauCeti.IsApproximateDiagonal.prod`: approximate diagonals of `A` and `B` give an approximate
-  diagonal of `A × B` along the inclusions of the factors.
+* {forward}`TauCeti.CompletedProjectiveTensor.mulLeft_mul_apply`,
+  {forward}`TauCeti.CompletedProjectiveTensor.mulRight_mul_apply` and
+  {forward}`TauCeti.CompletedProjectiveTensor.mulLeft_mulRight_apply_comm`: the bimodule laws.
+* {forward}`TauCeti.CompletedProjectiveTensor.mul'_comp_mulLeft`,
+  {forward}`TauCeti.CompletedProjectiveTensor.mul'_mulLeft_apply`,
+  {forward}`TauCeti.CompletedProjectiveTensor.mul'_comp_mulRight`, and
+  {forward}`TauCeti.CompletedProjectiveTensor.mul'_mulRight_apply`: $`\Delta` is a bimodule map.
+* {forward}`TauCeti.CompletedProjectiveTensor.mul'_surjective`: $`\Delta` is surjective when $`A`
+  has a bounded left approximate identity.
+* {forward}`TauCeti.CompletedProjectiveTensor.exists_bidual_mul_comp_mul'_eq_of_isApproximateUnit`:
+  a bounded two-sided approximate identity lifts to a weak-star cluster point
+  $`E_0 \in (A \hat{\otimes}_\pi A)^{**}` satisfying
+  $`E_0(f \circ \operatorname{mul}(a) \circ \Delta) = f(a)` and
+  $`E_0(f \circ (\cdot \cdot a) \circ \Delta) = f(a)`.
+* {forward}`TauCeti.CompletedProjectiveTensor.mapL_comp_mulLeft`,
+  {forward}`TauCeti.CompletedProjectiveTensor.mapL_comp_mulRight` and
+  {forward}`TauCeti.CompletedProjectiveTensor.mul'_comp_mapL`: a bounded operator $`f : A \to B`
+  compatible with multiplication induces
+  $`f \otimes f : A \hat{\otimes}_\pi A \to B \hat{\otimes}_\pi B` compatible with the outer actions
+  and with $`\Delta`.
+* {forward}`TauCeti.IsApproximateDiagonal.isApproximateUnit_map`: $`\Delta` maps an approximate
+  diagonal to an approximate identity.
+* {forward}`TauCeti.IsApproximateDiagonal.exists_isApproximateUnit`: a Banach algebra with an
+  approximate diagonal bounded by $`C` has a two-sided approximate identity bounded by $`C`.
+* {forward}`TauCeti.exists_isApproximateDiagonal_iff_forall_finset`: finite-set criterion for an
+  approximate diagonal bounded by $`C`.
+* {forward}`TauCeti.IsApproximateDiagonal.prod`: approximate diagonals of $`A` and $`B` give an
+  approximate diagonal of $`A \times B` along the inclusions of the factors.
 
 ## References
 
-* B. E. Johnson, *Approximate diagonals and cohomology of certain annihilator Banach algebras*,
+* B. E. Johnson, _Approximate diagonals and cohomology of certain annihilator Banach algebras_,
   Amer. J. Math. 94 (1972), 685–698.
-* V. Runde, *Lectures on Amenability*, Springer, 2002, §2.2.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.9.
+* V. Runde, _Lectures on Amenability_, Springer, 2002, §2.2.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.9.
 -/
 
 public section
@@ -101,8 +116,8 @@ section Actions
 variable (𝕜 A : Type*) [NontriviallyNormedField 𝕜] [NonUnitalSeminormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- The outer left action of `A` on `A ⊗̂π A`, `c · (x ⊗ y) = (c * x) ⊗ y`, as a bounded bilinear
-map. -/
+/-- The outer left action of {lean}`A` on $`A \hat{\otimes}_\pi A`,
+$`c \cdot (x \otimes y) = (c \cdot x) \otimes y`, as a bounded bilinear map. -/
 noncomputable def mulLeft : A →L[𝕜] CompletedProjectiveTensor 𝕜 A A →L[𝕜]
     CompletedProjectiveTensor 𝕜 A A :=
   LinearMap.mkContinuous
@@ -113,8 +128,8 @@ noncomputable def mulLeft : A →L[𝕜] CompletedProjectiveTensor 𝕜 A A →L
       simpa using mul_le_mul (ContinuousLinearMap.opNorm_mul_apply_le 𝕜 A c)
         ContinuousLinearMap.norm_id_le (norm_nonneg _) (norm_nonneg c)
 
-/-- The outer right action of `A` on `A ⊗̂π A`, `(x ⊗ y) · c = x ⊗ (y * c)`, as a bounded bilinear
-map. -/
+/-- The outer right action of {lean}`A` on $`A \hat{\otimes}_\pi A`,
+$`(x \otimes y) \cdot c = x \otimes (y \cdot c)`, as a bounded bilinear map. -/
 noncomputable def mulRight : A →L[𝕜] CompletedProjectiveTensor 𝕜 A A →L[𝕜]
     CompletedProjectiveTensor 𝕜 A A :=
   LinearMap.mkContinuous
@@ -129,47 +144,47 @@ noncomputable def mulRight : A →L[𝕜] CompletedProjectiveTensor 𝕜 A A →
 
 variable {𝕜 A}
 
-/-- The outer left action of `c` is the operator induced by left multiplication by `c` on the
-first factor. -/
+/-- The outer left action of {lean}`c` is the operator induced by left multiplication by {lean}`c`
+on the first factor. -/
 theorem mulLeft_apply (c : A) :
     mulLeft 𝕜 A c = mapL (ContinuousLinearMap.mul 𝕜 A c) (.id 𝕜 A) :=
   (rfl)
 
-/-- The outer right action of `c` is the operator induced by right multiplication by `c` on the
-second factor. -/
+/-- The outer right action of {lean}`c` is the operator induced by right multiplication by {lean}`c`
+on the second factor. -/
 theorem mulRight_apply (c : A) :
     mulRight 𝕜 A c = mapL (.id 𝕜 A) ((ContinuousLinearMap.mul 𝕜 A).flip c) :=
   (rfl)
 
-/-- The outer left action on pure tensors: `c · (x ⊗ y) = (c * x) ⊗ y`. -/
+/-- The outer left action on pure tensors: $`c \cdot (x \otimes y) = (c \cdot x) \otimes y`. -/
 @[simp]
 theorem mulLeft_apply_coe_tmul (c x y : A) :
     mulLeft 𝕜 A c (⟨x ⊗ₜ y⟩ : ProjectiveTensor 𝕜 A A) =
       ((⟨(c * x) ⊗ₜ y⟩ : ProjectiveTensor 𝕜 A A) : CompletedProjectiveTensor 𝕜 A A) := by
   simp [mulLeft_apply]
 
-/-- The outer right action on pure tensors: `(x ⊗ y) · c = x ⊗ (y * c)`. -/
+/-- The outer right action on pure tensors: $`(x \otimes y) \cdot c = x \otimes (y \cdot c)`. -/
 @[simp]
 theorem mulRight_apply_coe_tmul (c x y : A) :
     mulRight 𝕜 A c (⟨x ⊗ₜ y⟩ : ProjectiveTensor 𝕜 A A) =
       ((⟨x ⊗ₜ (y * c)⟩ : ProjectiveTensor 𝕜 A A) : CompletedProjectiveTensor 𝕜 A A) := by
   simp [mulRight_apply]
 
-/-- The outer left action is a left action: `(a * b) · m = a · (b · m)`. -/
+/-- The outer left action is a left action: $`(a \cdot b) \cdot m = a \cdot (b \cdot m)`. -/
 theorem mulLeft_mul_apply (a b : A) (m : CompletedProjectiveTensor 𝕜 A A) :
     mulLeft 𝕜 A (a * b) m = mulLeft 𝕜 A a (mulLeft 𝕜 A b m) := by
   have : mulLeft 𝕜 A (a * b) = mulLeft 𝕜 A a ∘L mulLeft 𝕜 A b := by
     ext; simp [mul_assoc]
   exact congr($this m)
 
-/-- The outer right action is a right action: `m · (a * b) = (m · a) · b`. -/
+/-- The outer right action is a right action: $`m \cdot (a \cdot b) = (m \cdot a) \cdot b`. -/
 theorem mulRight_mul_apply (a b : A) (m : CompletedProjectiveTensor 𝕜 A A) :
     mulRight 𝕜 A (a * b) m = mulRight 𝕜 A b (mulRight 𝕜 A a m) := by
   have : mulRight 𝕜 A (a * b) = mulRight 𝕜 A b ∘L mulRight 𝕜 A a := by
     ext; simp [mul_assoc]
   exact congr($this m)
 
-/-- The outer left and right actions commute: `a · (m · b) = (a · m) · b`. -/
+/-- The outer left and right actions commute: $`a \cdot (m \cdot b) = (a \cdot m) \cdot b`. -/
 theorem mulLeft_mulRight_apply_comm (a b : A) (m : CompletedProjectiveTensor 𝕜 A A) :
     mulLeft 𝕜 A a (mulRight 𝕜 A b m) = mulRight 𝕜 A b (mulLeft 𝕜 A a m) := by
   have : mulLeft 𝕜 A a ∘L mulRight 𝕜 A b = mulRight 𝕜 A b ∘L mulLeft 𝕜 A a := by
@@ -183,14 +198,15 @@ section Multiplication
 variable (𝕜 A : Type*) [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
 
-/-- The multiplication map `Δ : A ⊗̂π A →L[𝕜] A`, `x ⊗ y ↦ x * y`, of a Banach algebra: the
-bounded counterpart of `LinearMap.mul'`. -/
+/-- The multiplication map $`\Delta` : {lean}`CompletedProjectiveTensor 𝕜 A A →L[𝕜] A`,
+$`x \otimes y \mapsto x \cdot y`, of a Banach algebra: the bounded
+counterpart of {name}`LinearMap.mul'`. -/
 noncomputable def mul' : CompletedProjectiveTensor 𝕜 A A →L[𝕜] A :=
   liftIsometry 𝕜 A A A (ContinuousLinearMap.mul 𝕜 A)
 
 variable {𝕜 A}
 
-/-- The multiplication map on pure tensors: `Δ (x ⊗ y) = x * y`. -/
+/-- The multiplication map on pure tensors: $`\Delta(x \otimes y) = x \cdot y`. -/
 @[simp]
 theorem mul'_coe_tmul (x y : A) : mul' 𝕜 A (⟨x ⊗ₜ y⟩ : ProjectiveTensor 𝕜 A A) = x * y := by
   simp [mul', ProjectiveTensor.liftIsometry_apply_tmul]
@@ -200,19 +216,19 @@ theorem norm_mul'_le : ‖mul' 𝕜 A‖ ≤ 1 := by
   rw [mul', LinearIsometryEquiv.norm_map]
   exact ContinuousLinearMap.opNorm_mul_le 𝕜 A
 
-/-- The multiplication map does not increase norms: `‖Δ m‖ ≤ ‖m‖`. -/
+/-- The multiplication map does not increase norms: $`\|\Delta m\| \le \|m\|`. -/
 theorem norm_mul'_apply_le (m : CompletedProjectiveTensor 𝕜 A A) : ‖mul' 𝕜 A m‖ ≤ ‖m‖ := by
   simpa using (mul' 𝕜 A).le_of_opNorm_le norm_mul'_le m
 
 /-- Operator form of left-action intertwining for the multiplication map:
-`Δ ∘L mulLeft c = mul c ∘L Δ`. -/
+$`\Delta \circ \operatorname{mulLeft}(c) = \operatorname{mul}(c) \circ \Delta`. -/
 theorem mul'_comp_mulLeft (c : A) :
     mul' 𝕜 A ∘L mulLeft 𝕜 A c = ContinuousLinearMap.mul 𝕜 A c ∘L mul' 𝕜 A := by
   ext
   simp [mul_assoc]
 
 /-- The multiplication map intertwines the outer left action with left multiplication:
-`Δ (c · m) = c * Δ m`. -/
+$`\Delta(c \cdot m) = c \cdot \Delta(m)`. -/
 @[simp]
 theorem mul'_mulLeft_apply (c : A) (m : CompletedProjectiveTensor 𝕜 A A) :
     mul' 𝕜 A (mulLeft 𝕜 A c m) = c * mul' 𝕜 A m := by
@@ -220,14 +236,15 @@ theorem mul'_mulLeft_apply (c : A) (m : CompletedProjectiveTensor 𝕜 A A) :
     congr($(mul'_comp_mulLeft c) m)
 
 /-- Operator form of right-action intertwining for the multiplication map:
-`Δ ∘L mulRight c = (mul.flip c) ∘L Δ`. -/
+$`\Delta \circ \operatorname{mulRight}(c) = \operatorname{flip}(\operatorname{mul})(c) \circ \Delta`.
+-/
 theorem mul'_comp_mulRight (c : A) :
     mul' 𝕜 A ∘L mulRight 𝕜 A c = (ContinuousLinearMap.mul 𝕜 A).flip c ∘L mul' 𝕜 A := by
   ext
   simp [mul_assoc]
 
 /-- The multiplication map intertwines the outer right action with right multiplication:
-`Δ (m · c) = Δ m * c`. -/
+$`\Delta(m \cdot c) = \Delta(m) \cdot c`. -/
 @[simp]
 theorem mul'_mulRight_apply (c : A) (m : CompletedProjectiveTensor 𝕜 A A) :
     mul' 𝕜 A (mulRight 𝕜 A c m) = mul' 𝕜 A m * c := by
@@ -236,9 +253,9 @@ theorem mul'_mulRight_apply (c : A) (m : CompletedProjectiveTensor 𝕜 A A) :
 
 end Multiplication
 
-/-- By Cohen's factorization theorem, the multiplication map `Δ : A ⊗̂π A → A` of a Banach algebra
-with a bounded left approximate identity is surjective: every element is even the image of a pure
-tensor. -/
+/-- By Cohen's factorization theorem, the multiplication map $`\Delta : A \hat{\otimes}_\pi A \to A`
+of a Banach algebra with a bounded left approximate identity is surjective: every element is even
+the image of a pure tensor. -/
 theorem mul'_surjective {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
     [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] {l : Filter A} [l.NeBot]
     {C : ℝ} (hC : ∀ᶠ e in l, ‖e‖ ≤ C) (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) :
@@ -246,9 +263,10 @@ theorem mul'_surjective {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [
   let ⟨a, y, _, h⟩ := exists_mul_eq_of_tendsto_mul_right 𝕜 hC hl x
   ⟨(⟨a ⊗ₜ y⟩ : ProjectiveTensor 𝕜 A A), by simpa using h⟩
 
-/-- If a Banach algebra `A` over a proper scalar field has a bounded two-sided approximate
-identity, then there is `E₀ ∈ (A ⊗̂π A)**` satisfying `E₀ (f ∘ mul a ∘ Δ) = f a` and
-`E₀ (f ∘ (· * a) ∘ Δ) = f a` for all `a : A` and `f ∈ A*`. -/
+/-- If a Banach algebra {lean}`A` over a proper scalar field has a bounded two-sided approximate
+identity, then there is $`E_0 \in (A \hat{\otimes}_\pi A)^{**}` satisfying
+$`E_0(f \circ \operatorname{mul}(a) \circ \Delta) = f(a)` and
+$`E_0(f \circ (\cdot \cdot a) \circ \Delta) = f(a)` for all $`a : A` and $`f \in A^*`. -/
 theorem exists_bidual_mul_comp_mul'_eq_of_isApproximateUnit {𝕜 A : Type*}
     [NontriviallyNormedField 𝕜] [ProperSpace 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
     [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
@@ -291,28 +309,32 @@ variable {𝕜 A B : Type*} [NontriviallyNormedField 𝕜] [NonUnitalSeminormedR
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [NonUnitalSeminormedRing B]
   [NormedSpace 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] (f : A →L[𝕜] B)
 
-/-- If `f : A → B` carries left multiplication by `c` to left multiplication by `c'`, then
-`f ⊗ f` carries the outer left action of `c` to that of `c'`. This applies to `c' = f c` when `f`
-is multiplicative, and to the inclusion of a factor of a product algebra. -/
+/-- If $`f : A \to B` carries left multiplication by {lean}`c` to left multiplication by {lean}`c'`,
+then $`f \otimes f` carries the outer left action of {lean}`c` to that of {lean}`c'`. This applies
+to {lean}`c' = f c` when {lean}`f` is multiplicative, and to the inclusion of a factor of a product
+algebra. -/
 theorem mapL_comp_mulLeft {c : A} {c' : B} (h : ∀ x, f (c * x) = c' * f x) :
     mapL f f ∘L mulLeft 𝕜 A c = mulLeft 𝕜 B c' ∘L mapL f f := by
   ext
   simp [h]
 
-/-- If `f (c * x) = c' * f x` for all `x`, then `(f ⊗ f) (c · m) = c' · (f ⊗ f) m`. -/
+/-- If $`f(c \cdot x) = c' \cdot f(x)` for all $`x`, then
+$`(f \otimes f) (c \cdot m) = c' \cdot (f \otimes f) m`. -/
 theorem mapL_mulLeft_apply {c : A} {c' : B} (h : ∀ x, f (c * x) = c' * f x)
     (m : CompletedProjectiveTensor 𝕜 A A) :
     mapL f f (mulLeft 𝕜 A c m) = mulLeft 𝕜 B c' (mapL f f m) :=
   congr($(mapL_comp_mulLeft f h) m)
 
-/-- If `f : A → B` carries right multiplication by `c` to right multiplication by `c'`, then
-`f ⊗ f` carries the outer right action of `c` to that of `c'`. -/
+/-- If $`f : A \to B` carries right multiplication by {lean}`c` to right multiplication by
+{lean}`c'`, then $`f \otimes f` carries the outer right action of {lean}`c` to that of {lean}`c'`.
+-/
 theorem mapL_comp_mulRight {c : A} {c' : B} (h : ∀ x, f (x * c) = f x * c') :
     mapL f f ∘L mulRight 𝕜 A c = mulRight 𝕜 B c' ∘L mapL f f := by
   ext
   simp [h]
 
-/-- If `f (x * c) = f x * c'` for all `x`, then `(f ⊗ f) (m · c) = (f ⊗ f) m · c'`. -/
+/-- If $`f(x \cdot c) = f(x) \cdot c'` for all $`x`, then
+$`(f \otimes f) (m \cdot c) = (f \otimes f) m \cdot c'`. -/
 theorem mapL_mulRight_apply {c : A} {c' : B} (h : ∀ x, f (x * c) = f x * c')
     (m : CompletedProjectiveTensor 𝕜 A A) :
     mapL f f (mulRight 𝕜 A c m) = mulRight 𝕜 B c' (mapL f f m) :=
@@ -327,14 +349,15 @@ variable {𝕜 A B : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing 
   [NormedSpace 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B]
   (f : A →L[𝕜] B)
 
-/-- A multiplicative bounded operator `f` intertwines the multiplication maps:
-`Δ ∘L (f ⊗ f) = f ∘L Δ`. -/
+/-- A multiplicative bounded operator {lean}`f` intertwines the multiplication maps:
+$`\Delta \circ (f \otimes f) = f \circ \Delta`. -/
 theorem mul'_comp_mapL (hf : ∀ x y, f (x * y) = f x * f y) :
     mul' 𝕜 B ∘L mapL f f = f ∘L mul' 𝕜 A := by
   ext
   simp [hf]
 
-/-- A multiplicative bounded operator `f` satisfies `Δ ((f ⊗ f) m) = f (Δ m)`. -/
+/-- A multiplicative bounded operator {lean}`f` satisfies
+$`\Delta((f \otimes f)(m)) = f(\Delta(m))`. -/
 theorem mul'_mapL_apply (hf : ∀ x y, f (x * y) = f x * f y)
     (m : CompletedProjectiveTensor 𝕜 A A) :
     mul' 𝕜 B (mapL f f m) = f (mul' 𝕜 A m) :=
@@ -351,24 +374,25 @@ section ApproximateDiagonal
 variable (𝕜 : Type*) {A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
 
-/-- A filter `l` on `A ⊗̂π A` is an *approximate diagonal* of the Banach algebra `A` if it is
-proper and, along `l`, `a · m - m · a → 0` and `a * Δ m → a` for every `a`, where `Δ` is the
-multiplication map. It is *bounded by `C`* when `‖m‖ ≤ C` eventually along `l`. -/
+/-- A filter {lean}`l` on $`A \hat{\otimes}_\pi A` is an _approximate diagonal_ of the Banach
+algebra {lean}`A` if it is proper and, along {lean}`l`, $`a \cdot m - m \cdot a \to 0` and
+$`a \cdot \Delta(m) \to a` for every $`a`, where $`\Delta` is the multiplication map. It is _bounded
+by $`C`_ when $`\|m\| \le C` eventually along {lean}`l`. -/
 structure IsApproximateDiagonal (l : Filter (CompletedProjectiveTensor 𝕜 A A)) : Prop where
-  /-- The outer actions of every `a` asymptotically agree along `l`. -/
+  /-- The outer actions of every {lean}`a` asymptotically agree along {lean}`l`. -/
   tendsto_mulLeft_sub_mulRight (a : A) :
     Tendsto (fun m ↦ mulLeft 𝕜 A a m - mulRight 𝕜 A a m) l (𝓝 0)
-  /-- The image of `l` under the multiplication map is a right approximate identity. -/
+  /-- The image of {lean}`l` under the multiplication map is a right approximate identity. -/
   tendsto_mul_mul' (a : A) : Tendsto (fun m ↦ a * mul' 𝕜 A m) l (𝓝 a)
-  /-- The filter is not `⊥`. -/
+  /-- The filter is not {lean}`(⊥ : Filter (CompletedProjectiveTensor 𝕜 A A))`. -/
   protected [neBot : l.NeBot]
 
 variable {𝕜} {l : Filter (CompletedProjectiveTensor 𝕜 A A)}
 
 namespace IsApproximateDiagonal
 
-/-- If `l` is an approximate diagonal and `⊥ < l' ≤ l`, then `l'` is also an approximate
-diagonal. -/
+/-- If {lean}`l` is an approximate diagonal and $`\bot < l' \le l`, then {lean}`l'` is also an
+approximate diagonal. -/
 theorem mono (h : IsApproximateDiagonal 𝕜 l) {l' : Filter (CompletedProjectiveTensor 𝕜 A A)}
     (hle : l' ≤ l) [l'.NeBot] : IsApproximateDiagonal 𝕜 l' where
   tendsto_mulLeft_sub_mulRight a := (h.tendsto_mulLeft_sub_mulRight a).mono_left hle
@@ -385,8 +409,9 @@ theorem isApproximateUnit_map (h : IsApproximateDiagonal 𝕜 l) :
     simpa [Function.comp_def] using (h.tendsto_mul_mul' a).sub hΔ
   neBot := have := h.neBot; inferInstance
 
-/-- A Banach algebra with an approximate diagonal bounded by `C` has a two-sided approximate
-identity bounded by `C`: the image of the approximate diagonal under the multiplication map. -/
+/-- A Banach algebra with an approximate diagonal bounded by {lean}`C` has a two-sided approximate
+identity bounded by {lean}`C`: the image of the approximate diagonal under the multiplication map.
+-/
 theorem exists_isApproximateUnit (h : IsApproximateDiagonal 𝕜 l) {C : ℝ}
     (hC : ∀ᶠ m in l, ‖m‖ ≤ C) :
     ∃ l' : Filter A, l'.IsApproximateUnit ∧ ∀ᶠ e in l', ‖e‖ ≤ C :=
@@ -395,8 +420,8 @@ theorem exists_isApproximateUnit (h : IsApproximateDiagonal 𝕜 l) {C : ℝ}
 
 end IsApproximateDiagonal
 
-/-- Filter-product characterization of `TauCeti.IsApproximateDiagonal`, bundling the two
-convergence conditions into `A ⊗̂π A × A`. -/
+/-- Filter-product characterization of {name}`TauCeti.IsApproximateDiagonal`, bundling the two
+convergence conditions into $`(A \hat{\otimes}_\pi A) \times A`. -/
 theorem isApproximateDiagonal_iff_neBot_and_tendsto_prod :
     IsApproximateDiagonal 𝕜 l ↔ l.NeBot ∧ ∀ a : A,
       Tendsto (fun m ↦ (mulLeft 𝕜 A a m - mulRight 𝕜 A a m, a * mul' 𝕜 A m)) l (𝓝 (0, a)) := by
@@ -407,9 +432,9 @@ theorem isApproximateDiagonal_iff_neBot_and_tendsto_prod :
           tendsto_mul_mul' := fun a ↦ (h a).2
           neBot := hne }
 
-/-- A Banach algebra has an approximate diagonal bounded by `C` if and only if every finite subset
-of `A` satisfies both approximate-diagonal conditions to any accuracy at a single element of
-`A ⊗̂π A` of norm at most `C`. -/
+/-- A Banach algebra has an approximate diagonal bounded by {lean}`C` if and only if every finite
+subset of {lean}`A` satisfies both approximate-diagonal conditions to any accuracy at a single
+element of $`A \hat{\otimes}_\pi A` of norm at most {lean}`C`. -/
 theorem exists_isApproximateDiagonal_iff_forall_finset {C : ℝ} :
     (∃ l : Filter (CompletedProjectiveTensor 𝕜 A A),
       IsApproximateDiagonal 𝕜 l ∧ ∀ᶠ m in l, ‖m‖ ≤ C) ↔
@@ -424,7 +449,7 @@ theorem exists_isApproximateDiagonal_iff_forall_finset {C : ℝ} :
       (x := fun a : A ↦ ((0 : CompletedProjectiveTensor 𝕜 A A), a))
 
 variable (𝕜) in
-/-- In a zero Banach algebra, `0` is a constant approximate diagonal. -/
+/-- In a zero Banach algebra, $`0` is a constant approximate diagonal. -/
 theorem isApproximateDiagonal_pure_zero [Subsingleton A] :
     IsApproximateDiagonal 𝕜 (pure (0 : CompletedProjectiveTensor 𝕜 A A)) where
   tendsto_mulLeft_sub_mulRight a := by
@@ -439,11 +464,12 @@ variable {𝕜 A B : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing 
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [NonUnitalNormedRing B]
   [NormedSpace 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B]
 
-/-- **Approximate diagonals of a product.** If `l₁` and `l₂` are approximate diagonals of the
-Banach algebras `A` and `B`, then the tensors `(ι₁ ⊗ ι₁) m₁ + (ι₂ ⊗ ι₂) m₂`, for `(m₁, m₂)` along
-`l₁ ×ˢ l₂`, form an approximate diagonal of `A × B`; here `ι₁` and `ι₂` are the inclusions of the
-factors. Since `ι₁ ⊗ ι₁` and `ι₂ ⊗ ι₂` are bounded operators, it is bounded when `l₁` and `l₂`
-are. -/
+/-- *Approximate diagonals of a product.* If {lean}`l₁` and {lean}`l₂` are approximate diagonals of
+the Banach algebras {lean}`A` and {lean}`B`, then the tensors
+$`(\iota_1 \otimes \iota_1) m_1 + (\iota_2 \otimes \iota_2) m_2`, for $`(m_1, m_2)` along
+{lean}`l₁ ×ˢ l₂`, form an approximate diagonal of $`A \times B`; here $`\iota_1` and $`\iota_2` are
+the inclusions of the factors. Since $`\iota_1 \otimes \iota_1` and $`\iota_2 \otimes \iota_2` are
+bounded operators, it is bounded when {lean}`l₁` and {lean}`l₂` are. -/
 theorem IsApproximateDiagonal.prod {l₁ : Filter (CompletedProjectiveTensor 𝕜 A A)}
     {l₂ : Filter (CompletedProjectiveTensor 𝕜 B B)} (h₁ : IsApproximateDiagonal 𝕜 l₁)
     (h₂ : IsApproximateDiagonal 𝕜 l₂) :
@@ -487,8 +513,10 @@ section Unital
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
   [CompleteSpace A]
 
-/-- In a unital Banach algebra, a *diagonal*, that is an element `m` of `A ⊗̂π A` commuting with
-`A` for the outer actions and with `Δ m = 1`, is a constant approximate diagonal. -/
+/-- In a unital Banach algebra, a _diagonal_, that is an element {lean}`m` of
+$`A \hat{\otimes}_\pi A` commuting with {lean}`A` for the outer actions and with $`\Delta m = 1`, is
+a constant approximate diagonal.
+-/
 theorem isApproximateDiagonal_pure {m : CompletedProjectiveTensor 𝕜 A A}
     (hm : ∀ a, mulLeft 𝕜 A a m = mulRight 𝕜 A a m) (h1 : mul' 𝕜 A m = 1) :
     IsApproximateDiagonal 𝕜 (pure m) where
@@ -497,7 +525,7 @@ theorem isApproximateDiagonal_pure {m : CompletedProjectiveTensor 𝕜 A A}
   tendsto_mul_mul' a := by simpa [h1] using tendsto_pure_nhds (fun m ↦ a * mul' 𝕜 A m) m
 
 variable (𝕜) in
-/-- The base field, as a Banach algebra over itself, has the diagonal `1 ⊗ 1`. -/
+/-- The base field, as a Banach algebra over itself, has the diagonal $`1 \otimes 1`. -/
 theorem isApproximateDiagonal_pure_one_tmul_one [CompleteSpace 𝕜] :
     IsApproximateDiagonal 𝕜
       (pure ((⟨1 ⊗ₜ 1⟩ : ProjectiveTensor 𝕜 𝕜 𝕜) : CompletedProjectiveTensor 𝕜 𝕜 𝕜)) :=

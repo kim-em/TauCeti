@@ -11,61 +11,67 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.Topology.Algebra.Group.Neighborhood
 import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TauCeti.Analysis.Normed.Group.BallSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of seminormed and ultrametric groups
 
-For a subgroup `S` of a seminormed commutative group `M`, an element `s ∈ S` minimises `‖m / s'‖`
-over `s' ∈ S` if and only if `‖m / s‖` attains the quotient seminorm `‖(m : M ⧸ S)‖`
-(`QuotientGroup.norm_div_eq_norm_mk_iff`), so every coset has a least-norm element precisely when
-every class in `M ⧸ S` has a representative of the same norm
-(`QuotientGroup.exists_mk_eq_and_norm_eq_iff`). The additive, submodule and ideal counterparts
-give the corresponding characterisations of strict closedness for submodules and for two-sided
-ideals of possibly noncommutative seminormed rings.
+For a subgroup $`S` of a seminormed commutative group $`M`, an element $`s \in S` minimises
+$`\|m / s'\|` over $`s' \in S` if and only if $`\|m / s\|` attains the quotient seminorm
+$`\|(m : M / S)\|` ({forward}`QuotientGroup.norm_div_eq_norm_mk_iff`), so every coset has a
+least-norm element precisely when every class in $`M / S` has a representative of the same norm
+({forward}`QuotientGroup.exists_mk_eq_and_norm_eq_iff`). The additive, submodule and ideal
+counterparts give the corresponding characterisations of strict closedness for submodules and for
+two-sided ideals of possibly noncommutative seminormed rings.
 
-If every element of `S` of positive seminorm has seminorm at least twice that of `m`, then `m`
-attains the quotient seminorm of its class (`QuotientGroup.norm_mk_eq_norm`); elements of seminorm
-zero impose no condition. So the projection `M → M ⧸ S` preserves the distance between two points
-whose distance is at most half the seminorm of every element of `S` of positive seminorm
-(`QuotientGroup.dist_mk_eq_dist`); for a lattice in a normed space this says that the projection to
-the torus is an isometry on small sets.
+If every element of $`S` of positive seminorm has seminorm at least twice that of $`m`, then $`m`
+attains the quotient seminorm of its class ({forward}`QuotientGroup.norm_mk_eq_norm`); elements of
+seminorm zero impose no condition. So the projection $`M \to M / S` preserves the distance between
+two points whose distance is at most half the seminorm of every element of $`S` of positive seminorm
+({forward}`QuotientGroup.dist_mk_eq_dist`); for a lattice in a normed space this says that the
+projection to the torus is an isometry on small sets.
 
-For any subgroup of a seminormed group, a lower bound `2 * r` on the norms of nonidentity
-elements gives injectivity of the projection to left cosets on every open ball of radius `r`
-(`QuotientGroup.injOn_mk_ball`).
+For any subgroup of a seminormed group, a lower bound $`2 \cdot r` on the norms of nonidentity
+elements gives injectivity of the projection to left cosets on every open ball of radius $`r`
+({forward}`QuotientGroup.injOn_mk_ball`).
 
-For a proper seminormed commutative group `M`, every quotient `M ⧸ S` is proper
-(`QuotientGroup.instProperSpace`).
+For a proper seminormed commutative group $`M`, every quotient $`M / S` is proper
+({forward}`QuotientGroup.instProperSpace`).
 For a closed additive subgroup of a proper seminormed commutative group, every class has a
 representative attaining its quotient seminorm. If the nonzero subgroup elements have norm at
-least `r > 0`, the projection is a homeomorphism on the open ball of radius `r / 2` about zero
-and an isometry on the open ball of radius `r / 4`.
+least $`r > 0`, the projection is a homeomorphism on the open ball of radius $`r / 2` about zero
+and an isometry on the open ball of radius $`r / 4`.
 
-When `M` is ultrametric, the quotient seminorm on `M ⧸ S` is again ultrametric: each class has
+When $`M` is ultrametric, the quotient seminorm on $`M / S` is again ultrametric: each class has
 representatives whose norms approximate its quotient norm, and the ultrametric inequality for a
 product of such representatives descends to the quotient. The additive form covers quotients of
 modules by submodules and of commutative seminormed rings by ideals, so residue norms of
 nonarchimedean Banach algebras are again nonarchimedean.
 
 This file also develops characterizations and operator-norm invariance for Mathlib's normed
-quotient maps (`NormedAddGroupHom.IsQuotient`, also called metric surjections):
-* contractivity plus arbitrarily close norm lifts (`NormedAddGroupHom.isQuotient_iff_norm_lift`);
-* mapping every open ball centered at `0` onto the open ball of the same radius
-  (`NormedAddGroupHom.isQuotient_iff_image_ball`);
-* expressing target seminorms as infima over preimages (`NormedAddGroupHom.isQuotient_iff_iInf`);
+quotient maps ({name}`NormedAddGroupHom.IsQuotient`, also called metric surjections):
+* contractivity plus arbitrarily close norm lifts
+  ({forward}`NormedAddGroupHom.isQuotient_iff_norm_lift`);
+* mapping every open ball centered at $`0` onto the open ball of the same radius
+  ({forward}`NormedAddGroupHom.isQuotient_iff_image_ball`);
+* expressing target seminorms as infima over preimages
+  ({forward}`NormedAddGroupHom.isQuotient_iff_iInf`);
 * closure under identities, surjective isometries, and composition;
-* preservation of operator norms under precomposition (`NormedAddGroupHom.IsQuotient.norm_comp`,
-  `NormedAddGroupHom.IsQuotient.nnnorm_comp`) and unit norm onto spaces with nontrivial topology
-  (`NormedAddGroupHom.IsQuotient.norm_eq_one`).
+* preservation of operator norms under precomposition
+  ({forward}`NormedAddGroupHom.IsQuotient.norm_comp`,
+  {forward}`NormedAddGroupHom.IsQuotient.nnnorm_comp`) and unit norm onto spaces with nontrivial
+  topology ({forward}`NormedAddGroupHom.IsQuotient.norm_eq_one`).
 
-Finally, `TauCeti.isInducing_of_openQuotient_isometry` gives a topological-inducing criterion for
-an additive group homomorphism between open quotients of seminormed additive groups intertwined by
-an isometry whose image of the source kernel is dense in the target kernel.
+Finally, {forward}`TauCeti.isInducing_of_openQuotient_isometry` gives a topological-inducing
+criterion for an additive group homomorphism between open quotients of seminormed additive groups
+intertwined by an isometry whose image of the source kernel is dense in the target kernel.
 
 ## References
 
-* A. Pietsch, *Operator Ideals*, North-Holland (1980), §B.3.2 and §C.3.2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), §2.2.
+* A. Pietsch, _Operator Ideals_, North-Holland (1980), §B.3.2 and §C.3.2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), §2.2.
 -/
 
 public section
@@ -78,10 +84,10 @@ section LeastNorm
 
 variable {M : Type*} [SeminormedCommGroup M] {S : Subgroup M}
 
-/-- For `s ∈ S`, the element `m / s` attains the quotient seminorm of `m` modulo `S` if and only
-if `s` minimises `‖m / s'‖` over `S`. -/
-@[to_additive /-- For `s ∈ S`, the element `m - s` attains the quotient seminorm of `m` modulo `S`
-if and only if `s` minimises `‖m - s'‖` over `S`. -/]
+/-- For $`s \in S`, the element $`m / s` attains the quotient seminorm of {lean}`m` modulo {lean}`S`
+if and only if {lean}`s` minimises $`\|m / s'\|` over {lean}`S`. -/
+@[to_additive /-- For $`s \in S`, the element $`m - s` attains the quotient seminorm of {lean}`m`
+modulo {lean}`S` if and only if {lean}`s` minimises $`\|m - s'\|` over {lean}`S`. -/]
 theorem norm_div_eq_norm_mk_iff {m s : M} (hs : s ∈ S) :
     ‖m / s‖ = ‖(m : M ⧸ S)‖ ↔ ∀ s' ∈ S, ‖m / s‖ ≤ ‖m / s'‖ := by
   constructor
@@ -101,10 +107,10 @@ theorem norm_div_eq_norm_mk_iff {m s : M} (hs : s ∈ S) :
         QuotientGroup.eq.mpr (by simpa [div_eq_mul_inv, mul_comm, mul_left_comm] using hs)
       exact hmk ▸ norm_mk_le_norm
 
-/-- Every class in `M ⧸ S` has a representative attaining its quotient seminorm if and only if
-every coset of `S` has an element of least seminorm. -/
-@[to_additive /-- Every class in `M ⧸ S` has a representative attaining its quotient seminorm if
-and only if every coset of `S` has an element of least seminorm. -/]
+/-- Every class in $`M / S` has a representative attaining its quotient seminorm if and only if
+every coset of {lean}`S` has an element of least seminorm. -/
+@[to_additive /-- Every class in $`M / S` has a representative attaining its quotient seminorm if
+and only if every coset of {lean}`S` has an element of least seminorm. -/]
 theorem exists_mk_eq_and_norm_eq_iff :
     (∀ x : M ⧸ S, ∃ m : M, (m : M ⧸ S) = x ∧ ‖m‖ = ‖x‖) ↔
       ∀ m : M, ∃ s ∈ S, ∀ s' ∈ S, ‖m / s‖ ≤ ‖m / s'‖ := by
@@ -126,10 +132,10 @@ theorem exists_mk_eq_and_norm_eq_iff :
 end LeastNorm
 
 open Metric Set in
-/-- If the nonidentity elements of a subgroup have norm at least `2 * r`, the projection to
-left cosets is injective on every open ball of radius `r`. -/
-@[to_additive /-- If the nonzero elements of an additive subgroup have norm at least `2 * r`,
-the projection to left cosets is injective on every open ball of radius `r`. -/]
+/-- If the nonidentity elements of a subgroup have norm at least $`2 \cdot r`, the projection to
+left cosets is injective on every open ball of radius {lean}`r`. -/
+@[to_additive /-- If the nonzero elements of an additive subgroup have norm at least $`2 \cdot r`,
+the projection to left cosets is injective on every open ball of radius {lean}`r`. -/]
 theorem injOn_mk_ball {M : Type*} [SeminormedGroup M] {S : Subgroup M} (c : M) {r : ℝ}
     (hsep : ∀ a ∈ S, a ≠ 1 → 2 * r ≤ ‖a‖) :
     InjOn ((↑) : M → M ⧸ S) (ball c r) := by
@@ -143,10 +149,11 @@ section Small
 
 variable {M : Type*} [SeminormedCommGroup M] {S : Subgroup M}
 
-/-- If every element of `S` of positive seminorm has at least twice the seminorm of `m`, then the
-quotient seminorm of `m` modulo `S` is the seminorm of `m`. -/
-@[to_additive /-- If every element of `S` of positive seminorm has at least twice the seminorm of
-`m`, then the quotient seminorm of `m` modulo `S` is the seminorm of `m`. -/]
+/-- If every element of {lean}`S` of positive seminorm has at least twice the seminorm of {lean}`m`,
+then the quotient seminorm of {lean}`m` modulo {lean}`S` is the seminorm of {lean}`m`. -/
+@[to_additive /-- If every element of {lean}`S` of positive seminorm has at least twice the seminorm
+of {lean}`m`, then the quotient seminorm of {lean}`m` modulo {lean}`S` is the seminorm of {lean}`m`.
+-/]
 theorem norm_mk_eq_norm {m : M} (h : ∀ s ∈ S, 0 < ‖s‖ → 2 * ‖m‖ ≤ ‖s‖) :
     ‖(m : M ⧸ S)‖ = ‖m‖ := by
   refine le_antisymm norm_mk_le_norm (le_norm_iff.2 fun m' hm' ↦ ?_)
@@ -157,10 +164,11 @@ theorem norm_mk_eq_norm {m : M} (h : ∀ s ∈ S, 0 < ‖s‖ → 2 * ‖m‖ �
     rwa [norm_div_rev, ← h0, add_zero] at this
   · linarith [h _ hs hpos, norm_div_le m' m]
 
-/-- The projection to `M ⧸ S` preserves the distance between `x` and `y` when every element of `S`
-of positive seminorm has at least twice that distance as seminorm. -/
-@[to_additive /-- The projection to `M ⧸ S` preserves the distance between `x` and `y` when every
-element of `S` of positive seminorm has at least twice that distance as seminorm. -/]
+/-- The projection to $`M / S` preserves the distance between {lean}`x` and {lean}`y` when every
+element of {lean}`S` of positive seminorm has at least twice that distance as seminorm. -/
+@[to_additive /-- The projection to $`M / S` preserves the distance between {lean}`x` and {lean}`y`
+when every element of {lean}`S` of positive seminorm has at least twice that distance as seminorm.
+-/]
 theorem dist_mk_eq_dist {x y : M} (h : ∀ s ∈ S, 0 < ‖s‖ → 2 * dist x y ≤ ‖s‖) :
     dist (x : M ⧸ S) y = dist x y := by
   rw [dist_eq_norm_div, dist_eq_norm_div, ← QuotientGroup.mk_div]
@@ -209,14 +217,14 @@ section Submodule
 
 variable {R M : Type*} [Ring R] [SeminormedAddCommGroup M] [Module R M]
 
-/-- For `s ∈ S`, the vector `m - s` attains the quotient seminorm of `m` modulo the submodule `S`
-if and only if `s` minimises `‖m - s'‖` over `S`. -/
+/-- For $`s \in S`, the vector $`m - s` attains the quotient seminorm of {lean}`m` modulo the
+submodule {lean}`S` if and only if {lean}`s` minimises $`\|m - s'\|` over {lean}`S`. -/
 theorem Submodule.Quotient.norm_sub_eq_norm_mk_iff {S : Submodule R M} {m s : M} (hs : s ∈ S) :
     ‖m - s‖ = ‖(Submodule.Quotient.mk m : M ⧸ S)‖ ↔ ∀ s' ∈ S, ‖m - s‖ ≤ ‖m - s'‖ :=
   QuotientAddGroup.norm_sub_eq_norm_mk_iff (S := S.toAddSubgroup) hs
 
-/-- Every class in `M ⧸ S` has a representative attaining its quotient seminorm if and only if
-every coset of the submodule `S` has a vector of least seminorm. -/
+/-- Every class in $`M / S` has a representative attaining its quotient seminorm if and only if
+every coset of the submodule {lean}`S` has a vector of least seminorm. -/
 theorem Submodule.Quotient.exists_mk_eq_and_norm_eq_iff {S : Submodule R M} :
     (∀ x : M ⧸ S, ∃ m : M, Submodule.Quotient.mk m = x ∧ ‖m‖ = ‖x‖) ↔
       ∀ m : M, ∃ s ∈ S, ∀ s' ∈ S, ‖m - s‖ ≤ ‖m - s'‖ :=
@@ -233,14 +241,14 @@ section Ideal
 
 variable {R : Type*} [SeminormedRing R] {I : Ideal R} [I.IsTwoSided]
 
-/-- For `s ∈ I`, the element `r - s` attains the quotient seminorm of `r` modulo the two-sided
-ideal `I` if and only if `s` minimises `‖r - s'‖` over `I`. -/
+/-- For $`s \in I`, the element $`r - s` attains the quotient seminorm of {lean}`r` modulo the
+two-sided ideal {lean}`I` if and only if {lean}`s` minimises $`\|r - s'\|` over {lean}`I`. -/
 theorem Ideal.Quotient.norm_sub_eq_norm_mk_iff {r s : R} (hs : s ∈ I) :
     ‖r - s‖ = ‖Ideal.Quotient.mk I r‖ ↔ ∀ s' ∈ I, ‖r - s‖ ≤ ‖r - s'‖ :=
   Submodule.Quotient.norm_sub_eq_norm_mk_iff (S := I) hs
 
-/-- Every residue class in `R ⧸ I` has a representative attaining its quotient seminorm if and only
-if every coset of the two-sided ideal `I` has an element of least seminorm. -/
+/-- Every residue class in $`R / I` has a representative attaining its quotient seminorm if and only
+if every coset of the two-sided ideal {lean}`I` has an element of least seminorm. -/
 theorem Ideal.Quotient.exists_mk_eq_and_norm_eq_iff :
     (∀ x : R ⧸ I, ∃ r : R, Ideal.Quotient.mk I r = x ∧ ‖r‖ = ‖x‖) ↔
       ∀ r : R, ∃ s ∈ I, ∀ s' ∈ I, ‖r - s‖ ≤ ‖r - s'‖ :=
@@ -270,9 +278,10 @@ theorem norm_apply_le_mul_of_norm_lift {X Y Z : Type*} [Norm X] [Norm Y] [Norm Z
 
 open Filter Topology
 
-/-- If `q : G ↠ Q` and `q' : G' ↠ Q'` are open quotient homomorphisms from seminormed additive
-groups intertwined by an isometry `f : G → G'` and a homomorphism `ι : Q → Q'`, and `f (ker q)` is
-dense in `ker q'`, then `ι` is topologically inducing. -/
+/-- If $`q : G \twoheadrightarrow Q` and $`q' : G' \twoheadrightarrow Q'` are open quotient
+homomorphisms from seminormed additive groups intertwined by an isometry $`f : G \to G'` and a
+homomorphism $`\iota : Q \to Q'`, and $`f(\ker q)` is dense in $`\ker q'`, then {lean}`ι` is
+topologically inducing. -/
 theorem isInducing_of_openQuotient_isometry {G G' Q Q' Fq Fq' Fι : Type*}
     [SeminormedAddGroup G] [SeminormedAddGroup G']
     [AddGroup Q] [TopologicalSpace Q] [IsTopologicalAddGroup Q]
@@ -326,7 +335,8 @@ theorem IsQuotient.norm_le_one {f : NormedAddGroupHom M N} (hf : f.IsQuotient) :
 theorem IsQuotient.nnnorm_le_one {f : NormedAddGroupHom M N} (hf : f.IsQuotient) : ‖f‖₊ ≤ 1 := by
   exact_mod_cast hf.norm_le_one
 
-/-- Construct `NormedAddGroupHom.IsQuotient` from contractivity and arbitrarily close norm lifts. -/
+/-- Construct {name}`NormedAddGroupHom.IsQuotient` from contractivity and arbitrarily close norm
+lifts. -/
 theorem IsQuotient.of_norm_lift {f : NormedAddGroupHom M N} (h₁ : ‖f‖ ≤ 1)
     (h₂ : ∀ {ε : ℝ}, 0 < ε → ∀ y : N, ∃ x : M, f x = y ∧ ‖x‖ < ‖y‖ + ε) : f.IsQuotient where
   surjective y := by
@@ -346,7 +356,7 @@ theorem IsQuotient.of_norm_lift {f : NormedAddGroupHom M N} (h₁ : ‖f‖ ≤ 
       have hker : x' - x ∈ f.ker := by simp [f.mem_ker, map_sub, hx']
       exact (csInf_le hbdd ⟨x' - x, hker, congrArg norm (add_sub_cancel x x')⟩).trans_lt hlt
 
-/-- **Norm-lifting characterization.** A bounded additive homomorphism is a normed quotient map if
+/-- *Norm-lifting characterization.* A bounded additive homomorphism is a normed quotient map if
 and only if it has operator norm at most one and lifts every target element to preimages of norm
 arbitrarily close to its norm. -/
 theorem isQuotient_iff_norm_lift {f : NormedAddGroupHom M N} :
@@ -354,7 +364,7 @@ theorem isQuotient_iff_norm_lift {f : NormedAddGroupHom M N} :
       ‖f‖ ≤ 1 ∧ ∀ {ε : ℝ}, 0 < ε → ∀ y : N, ∃ x : M, f x = y ∧ ‖x‖ < ‖y‖ + ε :=
   ⟨fun hf ↦ ⟨hf.norm_le_one, hf.norm_lift⟩, fun ⟨h₁, h₂⟩ ↦ .of_norm_lift h₁ h₂⟩
 
-/-- Every open ball centered at `0` in the codomain is contained in the image of the open ball of
+/-- Every open ball centered at $`0` in the codomain is contained in the image of the open ball of
 the same radius under a normed quotient map. -/
 theorem IsQuotient.ball_subset_image_ball {f : NormedAddGroupHom M N} (hf : f.IsQuotient)
     (r : ℝ) : Metric.ball (0 : N) r ⊆ f '' Metric.ball 0 r := fun y hy ↦ by
@@ -362,20 +372,20 @@ theorem IsQuotient.ball_subset_image_ball {f : NormedAddGroupHom M N} (hf : f.Is
   obtain ⟨x, hx, hlt⟩ := hf.norm_lift (sub_pos.mpr hy') y
   exact ⟨x, mem_ball_zero_iff.mpr (hlt.trans_eq (add_sub_cancel ‖y‖ r)), hx⟩
 
-/-- A normed quotient map sends each open ball centered at `0` onto the open ball of the same
+/-- A normed quotient map sends each open ball centered at $`0` onto the open ball of the same
 radius. -/
 theorem IsQuotient.image_ball {f : NormedAddGroupHom M N} (hf : f.IsQuotient) (r : ℝ) :
     f '' Metric.ball 0 r = Metric.ball 0 r := by
   refine subset_antisymm ?_ (hf.ball_subset_image_ball r)
   simpa using ((f.lipschitzWith.weaken hf.nnnorm_le_one).mapsTo_ball one_ne_zero 0 r).image_subset
 
-/-- Construct `NormedAddGroupHom.IsQuotient` from contractivity and open-ball lifting. -/
+/-- Construct {name}`NormedAddGroupHom.IsQuotient` from contractivity and open-ball lifting. -/
 theorem IsQuotient.of_ball_subset_image_ball {f : NormedAddGroupHom M N} (h₁ : ‖f‖ ≤ 1)
     (h₂ : ∀ r : ℝ, Metric.ball (0 : N) r ⊆ f '' Metric.ball 0 r) : f.IsQuotient :=
   .of_norm_lift h₁ fun hε y ↦ TauCeti.exists_apply_eq_norm_lt_add h₂ y hε
 
-/-- **Open-ball characterization.** A bounded additive homomorphism is a normed quotient map if and
-only if it maps each open ball centered at `0` onto the open ball of the same radius. -/
+/-- *Open-ball characterization.* A bounded additive homomorphism is a normed quotient map if and
+only if it maps each open ball centered at $`0` onto the open ball of the same radius. -/
 theorem isQuotient_iff_image_ball {f : NormedAddGroupHom M N} :
     f.IsQuotient ↔ ∀ r : ℝ, f '' Metric.ball 0 r = Metric.ball 0 r := by
   refine ⟨fun hf ↦ hf.image_ball, fun h ↦ .of_ball_subset_image_ball ?_ fun r ↦ (h r).ge⟩
@@ -385,8 +395,8 @@ theorem isQuotient_iff_image_ball {f : NormedAddGroupHom M N} :
   rw [← h (‖x‖ + ε)]
   exact ⟨x, mem_ball_zero_iff.mpr (lt_add_of_pos_right ‖x‖ hε), rfl⟩
 
-/-- A normed quotient map expresses the seminorm of every `y` as the infimum of the seminorms of
-its preimages. -/
+/-- A normed quotient map expresses the seminorm of every {lean}`y` as the infimum of the seminorms
+of its preimages. -/
 theorem IsQuotient.norm_eq_iInf {f : NormedAddGroupHom M N} (hf : f.IsQuotient) (y : N) :
     ‖y‖ = ⨅ x : {x : M // f x = y}, ‖x.val‖ := by
   have : Nonempty {x : M // f x = y} := nonempty_subtype.mpr (hf.surjective y)
@@ -397,7 +407,7 @@ theorem IsQuotient.norm_eq_iInf {f : NormedAddGroupHom M N} (hf : f.IsQuotient) 
   obtain ⟨x, hx, hlt⟩ := hf.norm_lift hε y
   exact (ciInf_le hbdd ⟨x, hx⟩).trans_lt hlt
 
-/-- **Preimage-infimum characterization.** A bounded additive homomorphism is a normed quotient map
+/-- *Preimage-infimum characterization.* A bounded additive homomorphism is a normed quotient map
 if and only if it has norm at most one, is surjective, and expresses every target seminorm as the
 infimum over preimages. -/
 theorem isQuotient_iff_iInf {f : NormedAddGroupHom M N} :
@@ -440,8 +450,8 @@ theorem IsQuotient.comp {g : NormedAddGroupHom N P} {f : NormedAddGroupHom M N}
   obtain ⟨x, rfl, hx⟩ := hf.norm_lift (half_pos hε) y
   exact ⟨x, rfl, by linarith⟩
 
-/-- If `q` lifts every element `y` to preimages of norm arbitrarily close to `‖y‖`, then
-precomposition with `q` cannot decrease operator norms. -/
+/-- If {lean}`q` lifts every element $`y` to preimages of norm arbitrarily close to $`\|y\|`, then
+precomposition with {lean}`q` cannot decrease operator norms. -/
 theorem le_norm_comp_of_forall_exists_lt {q : NormedAddGroupHom M N}
     (hq : ∀ {ε : ℝ}, 0 < ε → ∀ y : N, ∃ x : M, q x = y ∧ ‖x‖ < ‖y‖ + ε)
     (T : NormedAddGroupHom N P) : ‖T‖ ≤ ‖T.comp q‖ :=

@@ -20,64 +20,75 @@ import TauCeti.Analysis.Normed.Field.Approximation
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The separable closure of a dense subfield inside the separable closure of a completion
 
-Let `L` be a complete nonarchimedean normed field, `K` a field whose image in `L` is dense, and
-`Ω` a field over `L`. Every element of `Ω` separable over `L` generates the same extension of `L`
-as some element of `Ω` separable over `K`. Consequently the separable closure of `L` in `Ω` is
-generated over `L` by the separable closure of `K` in `Ω`, and every finite separable extension
-of `L` inside `Ω` is `L⟮y⟯` for an element `y` separable over `K`.
+Let $`L` be a complete nonarchimedean normed field, $`K` a field whose image in $`L` is dense, and
+$`\Omega` a field over $`L`. Every element of $`\Omega` separable over $`L` generates the same
+extension of $`L` as some element of $`\Omega` separable over $`K`. Consequently the separable
+closure of $`L` in $`\Omega` is generated over $`L` by the separable closure of $`K` in $`\Omega`,
+and every finite separable extension of $`L` inside $`\Omega` is $`L(y)` for an element $`y`
+separable over $`K`.
 
-If moreover `ι : Kbar →ₐ[K] Ω` embeds a separably closed field over `K`, the separable closure of
-`L` in `Ω` lies in the compositum `L · ι(Kbar)`, two `L`-algebra maps out of `Ω` that agree on
-`ι(Kbar)` agree on the separable closure of `L` in `Ω`, and every finite separable extension of
-`L` inside `Ω` is `L⟮ι β⟯` for some `β ∈ Kbar`. For a number field `F`, a finite place `v`,
-`L = F_v`, `Ω = F_v^alg` and `Kbar = F^alg` this is the comparison of the global and local
-algebraic closures: an `F_v`-automorphism of `F_v^alg` fixing `ι(F^alg)` is the identity, so
-restriction along `ι` from the absolute Galois group of `F_v` to that of `F` is injective. This is
-the key step towards identifying the former with a decomposition group of `F`, which is not done
-here.
+If moreover $`\iota`, a $`K`-algebra map from $`\operatorname{Kbar}` to $`\Omega`, embeds a
+separably closed field over $`K`, the separable closure of $`L` in $`\Omega` lies in the compositum
+$`L \cdot \iota(\operatorname{Kbar})`, two $`L`-algebra maps out of $`\Omega` that agree on
+$`\iota(\operatorname{Kbar})` agree on the separable closure of $`L` in $`\Omega`, and every finite
+separable extension of $`L` inside $`\Omega` is $`L(\iota(\beta))` for some
+$`\beta \in \operatorname{Kbar}`. For a number field $`F`, a finite place $`v`, $`L = F_v`,
+$`\Omega = F_v^{\mathrm{alg}}` and $`\operatorname{Kbar} = F^{\mathrm{alg}}` this is the comparison
+of the global and local algebraic closures: an $`F_v`-automorphism of $`F_v^{\mathrm{alg}}` fixing
+$`\iota(F^{\mathrm{alg}})` is the identity, so restriction along $`\iota` from the absolute Galois
+group of $`F_v` to that of $`F` is injective. This is the key step towards identifying the former
+with a decomposition group of $`F`, which is not done here.
 
 ## Main results
 
-* `IsSeparable.exists_isSeparable_adjoin_simple_eq_of_denseRange`: an element separable over `L`
-  generates the same extension of `L` as an element separable over `K`.
-* `TauCeti.IntermediateField.adjoin_separableClosure_eq_of_denseRange`: the separable closure of
-  `L` in `Ω` is generated over `L` by the separable closure of `K` in `Ω`; when `Ω / L` is
-  separable, `Ω` is generated over `L` by the elements separable, or algebraic, over `K`
-  (`adjoin_separableClosure_eq_top_of_denseRange`, `adjoin_algebraicClosure_eq_top_of_denseRange`).
-* `IntermediateField.exists_isSeparable_eq_adjoin_simple_of_denseRange`: every finite
-  separable extension of `L` inside `Ω` is `L⟮y⟯` with `y` separable over `K`.
-* `TauCeti.IntermediateField.countable_setOf_finiteDimensional_and_isSeparable_of_denseRange`:
-  for `K` countable, the finite separable extensions of `L` inside `Ω` are countably many.
-* `TauCeti.IntermediateField.separableClosure_le_adjoin_range_of_denseRange`: the separable
-  closure of `L` in `Ω` lies in `L · ι(Kbar)`; when `Ω / L` is separable, `Ω = L · ι(Kbar)`
-  (`adjoin_range_eq_top_of_denseRange`).
-* `TauCeti.IntermediateField.eqOn_separableClosure_of_isSepClosed_of_denseRange`: `L`-algebra maps
-  out of `Ω` agreeing on `ι(Kbar)` agree on the separable closure of `L` in `Ω`; they are equal
-  when `Ω / L` is separable (`algHom_ext_of_isSepClosed_of_denseRange`), or algebraic with a
-  reduced target (`algHom_ext_of_isAlgebraic_of_isSepClosed_of_denseRange`).
-* `IntermediateField.exists_eq_adjoin_simple_of_denseRange`: every finite separable
-  extension of `L` inside `Ω` is `L⟮ι β⟯`.
+* {forward}`IsSeparable.exists_isSeparable_adjoin_simple_eq_of_denseRange`: an element separable
+  over $`L` generates the same extension of $`L` as an element separable over $`K`.
+* {forward}`TauCeti.IntermediateField.adjoin_separableClosure_eq_of_denseRange`: the separable
+  closure of $`L` in $`\Omega` is generated over $`L` by the separable closure of $`K` in $`\Omega`;
+  when $`\Omega / L` is separable, $`\Omega` is generated over $`L` by the elements separable, or
+  algebraic, over $`K`
+  ({forward (full := TauCeti.IntermediateField.adjoin_separableClosure_eq_top_of_denseRange)}`adjoin_separableClosure_eq_top_of_denseRange`,
+  {forward (full := TauCeti.IntermediateField.adjoin_algebraicClosure_eq_top_of_denseRange)}`adjoin_algebraicClosure_eq_top_of_denseRange`).
+* {forward}`IntermediateField.exists_isSeparable_eq_adjoin_simple_of_denseRange`: every finite
+  separable extension of $`L` inside $`\Omega` is $`L(y)` with $`y` separable over $`K`.
+* {forward}`TauCeti.IntermediateField.countable_setOf_finiteDimensional_and_isSeparable_of_denseRange`:
+  for $`K` countable, the finite separable extensions of $`L` inside $`\Omega` are countably many.
+* {forward}`TauCeti.IntermediateField.separableClosure_le_adjoin_range_of_denseRange`: the separable
+  closure of $`L` in $`\Omega` lies in $`L \cdot \iota(\operatorname{Kbar})`; when $`\Omega / L` is
+  separable, $`\Omega = L \cdot \iota(\operatorname{Kbar})`
+  ({forward (full := TauCeti.IntermediateField.adjoin_range_eq_top_of_denseRange)}`adjoin_range_eq_top_of_denseRange`).
+* {forward}`TauCeti.IntermediateField.eqOn_separableClosure_of_isSepClosed_of_denseRange`:
+  $`L`-algebra maps out of $`\Omega` agreeing on $`\iota(\operatorname{Kbar})` agree on the
+  separable closure of $`L` in $`\Omega`; they are equal when $`\Omega / L` is separable
+  ({forward (full := TauCeti.IntermediateField.algHom_ext_of_isSepClosed_of_denseRange)}`algHom_ext_of_isSepClosed_of_denseRange`),
+  or algebraic with a reduced target
+  ({forward (full := TauCeti.IntermediateField.algHom_ext_of_isAlgebraic_of_isSepClosed_of_denseRange)}`algHom_ext_of_isAlgebraic_of_isSepClosed_of_denseRange`).
+* {forward}`IntermediateField.exists_eq_adjoin_simple_of_denseRange`: every finite separable
+  extension of $`L` inside $`\Omega` is $`L(\iota(\beta))`.
 
 ## Implementation notes
 
-The first result is proved in an algebraic closure of `L` with its spectral norm, after embedding
-`L⟮x⟯` there. The minimal polynomial of `x` over `L` is approximated by a monic polynomial `g` over
-`K` of the same degree with a root `y` close to `x`
-(`IsAlgebraic.exists_monic_and_natDegree_eq_and_aeval_eq_zero_and_norm_sub_lt`), Krasner's lemma
-(`IsKrasner.krasner`) gives `L⟮x⟯ ≤ L⟮y⟯`, and comparing degrees gives equality. Then
-`g.map (algebraMap K L)` is the minimal polynomial of `y` over `L`, which is separable, so `g` and
-hence `y` are separable over `K`. A trivially normed `L` is discrete, so `K` maps onto `L` and
-`y = x` works.
+The first result is proved in an algebraic closure of $`L` with its spectral norm, after embedding
+$`L(x)` there. The minimal polynomial of $`x` over $`L` is approximated by a monic polynomial $`g`
+over $`K` of the same degree with a root $`y` close to $`x`
+({name}`IsAlgebraic.exists_monic_and_natDegree_eq_and_aeval_eq_zero_and_norm_sub_lt`), Krasner's
+lemma ({name}`IsKrasner.krasner`) gives $`L(x) \le L(y)`, and comparing degrees gives equality. Then
+$`g` mapped by {name}`Polynomial.map` along {name}`algebraMap` from $`K` to $`L` is the minimal
+polynomial of $`y` over $`L`, which is separable, so $`g` and hence $`y` are separable over $`K`. A
+trivially normed $`L` is discrete, so $`K` maps onto $`L` and $`y = x` works.
 
 ## References
 
-* H. Darmon, F. Diamond, R. Taylor, *Fermat's Last Theorem*, Current Developments in
-  Mathematics 1995, §2.1, for the case `K = ℚ`, `L = ℚ_p`.
-* B. Conrad, *Completion of algebraic closure*, Math 248A handout, Corollary 3.3, for the
+* H. Darmon, F. Diamond, R. Taylor, _Fermat's Last Theorem_, Current Developments in
+  Mathematics 1995, §2.1, for the case $`K = \mathbb{Q}`, $`L = \mathbb{Q}_p`.
+* B. Conrad, _Completion of algebraic closure_, Math 248A handout, Corollary 3.3, for the
   approximation of separable polynomials.
 -/
 
@@ -85,8 +96,8 @@ public section
 
 open IntermediateField Polynomial
 
-/-- `IsSeparable.exists_isSeparable_adjoin_simple_eq_of_denseRange` in an algebraic closure of a
-nontrivially normed `L`, which carries the spectral norm. -/
+/-- {forward}`IsSeparable.exists_isSeparable_adjoin_simple_eq_of_denseRange` in an algebraic closure
+of a nontrivially normed {lean}`L`, which carries the spectral norm. -/
 private theorem exists_isSeparable_adjoin_simple_eq_of_isAlgClosed {K L Ω : Type*} [Field K]
     [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L] [Algebra K L] [Field Ω]
     [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic L Ω]
@@ -137,9 +148,9 @@ private theorem exists_isSeparable_adjoin_simple_eq_of_isAlgClosed {K L Ω : Typ
 variable {K L Ω : Type*} [Field K] [NormedField L] [CompleteSpace L] [IsUltrametricDist L]
   [Algebra K L] [Field Ω] [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω]
 
-/-- An element of a field `Ω` over a complete nonarchimedean field `L`, separable over `L`,
-generates the same extension of `L` as an element of `Ω` separable over a dense subfield `K` of
-`L`. -/
+/-- An element of a field {lean}`Ω` over a complete nonarchimedean field {lean}`L`, separable over
+{lean}`L`, generates the same extension of {lean}`L` as an element of {lean}`Ω` separable over a
+dense subfield {lean}`K` of {lean}`L`. -/
 theorem IsSeparable.exists_isSeparable_adjoin_simple_eq_of_denseRange {x : Ω}
     (hx : IsSeparable L x) (hK : DenseRange (algebraMap K L)) :
     ∃ y : Ω, IsSeparable K y ∧ L⟮x⟯ = L⟮y⟯ := by
@@ -171,8 +182,9 @@ theorem IsSeparable.exists_isSeparable_adjoin_simple_eq_of_denseRange {x : Ω}
 
 namespace TauCeti.IntermediateField
 
-/-- The separable closure of a complete nonarchimedean field `L` in a field `Ω` is generated over
-`L` by the elements of `Ω` separable over a dense subfield `K` of `L`. -/
+/-- The separable closure of a complete nonarchimedean field {lean}`L` in a field {lean}`Ω` is
+generated over {lean}`L` by the elements of {lean}`Ω` separable over a dense subfield {lean}`K` of
+{lean}`L`. -/
 theorem adjoin_separableClosure_eq_of_denseRange (hK : DenseRange (algebraMap K L)) :
     adjoin L ((separableClosure K Ω : IntermediateField K Ω) : Set Ω) = separableClosure L Ω := by
   refine le_antisymm (separableClosure.adjoin_le K L Ω) fun x hx ↦ ?_
@@ -181,16 +193,16 @@ theorem adjoin_separableClosure_eq_of_denseRange (hK : DenseRange (algebraMap K 
   exact adjoin_simple_le_iff.mp (hxy.trans_le (adjoin_simple_le_iff.mpr
     (subset_adjoin L _ (mem_separableClosure_iff.mpr hy))))
 
-/-- A separable extension `Ω` of a complete nonarchimedean field `L` is generated over `L` by the
-elements separable over a dense subfield `K` of `L`. -/
+/-- A separable extension {lean}`Ω` of a complete nonarchimedean field {lean}`L` is generated over
+{lean}`L` by the elements separable over a dense subfield {lean}`K` of {lean}`L`. -/
 theorem adjoin_separableClosure_eq_top_of_denseRange [Algebra.IsSeparable L Ω]
     (hK : DenseRange (algebraMap K L)) :
     adjoin L ((separableClosure K Ω : IntermediateField K Ω) : Set Ω) = ⊤ := by
   rw [adjoin_separableClosure_eq_of_denseRange hK, _root_.separableClosure.eq_top_iff]
   infer_instance
 
-/-- A separable extension `Ω` of a complete nonarchimedean field `L` is generated over `L` by the
-elements algebraic over a dense subfield `K` of `L`. -/
+/-- A separable extension {lean}`Ω` of a complete nonarchimedean field {lean}`L` is generated over
+{lean}`L` by the elements algebraic over a dense subfield {lean}`K` of {lean}`L`. -/
 theorem adjoin_algebraicClosure_eq_top_of_denseRange [Algebra.IsSeparable L Ω]
     (hK : DenseRange (algebraMap K L)) :
     adjoin L ((algebraicClosure K Ω : IntermediateField K Ω) : Set Ω) = ⊤ :=
@@ -198,8 +210,9 @@ theorem adjoin_algebraicClosure_eq_top_of_denseRange [Algebra.IsSeparable L Ω]
     (adjoin.mono L _ _ fun _ hy ↦
       mem_algebraicClosure_iff.mpr (mem_separableClosure_iff.mp hy).isIntegral.isAlgebraic)
 
-/-- Every finite separable extension of a complete nonarchimedean field `L` inside a field `Ω` is
-generated by one element of `Ω` separable over a dense subfield `K` of `L`. -/
+/-- Every finite separable extension of a complete nonarchimedean field {lean}`L` inside a field
+{lean}`Ω` is generated by one element of {lean}`Ω` separable over a dense subfield {lean}`K` of
+{lean}`L`. -/
 theorem _root_.IntermediateField.exists_isSeparable_eq_adjoin_simple_of_denseRange
     (hK : DenseRange (algebraMap K L))
     (E : IntermediateField L Ω) [FiniteDimensional L E] [Algebra.IsSeparable L E] :
@@ -210,8 +223,8 @@ theorem _root_.IntermediateField.exists_isSeparable_eq_adjoin_simple_of_denseRan
     E.val.injective).exists_isSeparable_adjoin_simple_eq_of_denseRange hK
   exact ⟨y, hy, hE.trans hαy⟩
 
-/-- For a countable dense subfield `K` of a complete nonarchimedean field `L`, the finite
-separable extensions of `L` inside a field `Ω` are countably many. -/
+/-- For a countable dense subfield {lean}`K` of a complete nonarchimedean field {lean}`L`, the
+finite separable extensions of {lean}`L` inside a field {lean}`Ω` are countably many. -/
 theorem countable_setOf_finiteDimensional_and_isSeparable_of_denseRange [Countable K]
     (hK : DenseRange (algebraMap K L)) :
     {E : IntermediateField L Ω | FiniteDimensional L E ∧ Algebra.IsSeparable L E}.Countable := by
@@ -221,25 +234,27 @@ theorem countable_setOf_finiteDimensional_and_isSeparable_of_denseRange [Countab
 
 variable {Kbar : Type*} [Field Kbar] [Algebra K Kbar] [IsSepClosed Kbar]
 
-/-- **The global closure generates the local closure.** If `ι : Kbar →ₐ[K] Ω` embeds a separably
-closed field over a dense subfield `K` of a complete nonarchimedean field `L` into a field `Ω` over
-`L`, then the separable closure of `L` in `Ω` lies in the compositum `L · ι(Kbar)`. -/
+/-- *The global closure generates the local closure.* If {lean}`ι : Kbar →ₐ[K] Ω` embeds a separably
+closed field over a dense subfield {lean}`K` of a complete nonarchimedean field {lean}`L` into a
+field {lean}`Ω` over {lean}`L`, then the separable closure of {lean}`L` in {lean}`Ω` lies in the
+compositum $`L \cdot \iota(\operatorname{Kbar})`. -/
 theorem separableClosure_le_adjoin_range_of_denseRange (hK : DenseRange (algebraMap K L))
     (ι : Kbar →ₐ[K] Ω) : separableClosure L Ω ≤ adjoin L (Set.range ι) :=
   (adjoin_separableClosure_eq_of_denseRange hK).ge.trans <| adjoin.mono L _ _ fun _ hy ↦
     AlgHom.mem_fieldRange.mp (ι.separableClosure_le_fieldRange hy)
 
-/-- **The global closure generates the local closure.** If `ι : Kbar →ₐ[K] Ω` embeds a separably
-closed field over a dense subfield `K` of a complete nonarchimedean field `L` into a separable
-extension `Ω` of `L`, then `Ω` is the compositum `L · ι(Kbar)`. -/
+/-- *The global closure generates the local closure.* If {lean}`ι : Kbar →ₐ[K] Ω` embeds a separably
+closed field over a dense subfield {lean}`K` of a complete nonarchimedean field {lean}`L` into a
+separable extension {lean}`Ω` of {lean}`L`, then {lean}`Ω` is the compositum
+$`L \cdot \iota(\operatorname{Kbar})`. -/
 theorem adjoin_range_eq_top_of_denseRange [Algebra.IsSeparable L Ω]
     (hK : DenseRange (algebraMap K L)) (ι : Kbar →ₐ[K] Ω) : adjoin L (Set.range ι) = ⊤ :=
   top_unique <| ((_root_.separableClosure.eq_top_iff L Ω).mpr inferInstance).ge.trans
     (separableClosure_le_adjoin_range_of_denseRange hK ι)
 
-/-- Two `L`-algebra maps out of a field `Ω` over a complete nonarchimedean field `L` that agree on
-the image of a separably closed field over a dense subfield `K` of `L` agree on the separable
-closure of `L` in `Ω`. -/
+/-- Two {lean}`L`-algebra maps out of a field {lean}`Ω` over a complete nonarchimedean field
+{lean}`L` that agree on the image of a separably closed field over a dense subfield {lean}`K` of
+{lean}`L` agree on the separable closure of {lean}`L` in {lean}`Ω`. -/
 theorem eqOn_separableClosure_of_isSepClosed_of_denseRange (hK : DenseRange (algebraMap K L))
     (ι : Kbar →ₐ[K] Ω) {B : Type*} [Semiring B] [Algebra L B] ⦃φ₁ φ₂ : Ω →ₐ[L] B⦄
     (h : ∀ b, φ₁ (ι b) = φ₂ (ι b)) : Set.EqOn φ₁ φ₂ (separableClosure L Ω) := by
@@ -251,27 +266,28 @@ theorem eqOn_separableClosure_of_isSepClosed_of_denseRange (hK : DenseRange (alg
   obtain ⟨b, rfl⟩ := AlgHom.mem_fieldRange.mp (ι.separableClosure_le_fieldRange hy)
   exact h b
 
-/-- Two `L`-algebra maps out of a separable extension `Ω` of a complete nonarchimedean field `L`
-that agree on the image of a separably closed field over a dense subfield `K` of `L` are equal.
-In particular an `L`-automorphism of `Ω` fixing `ι(Kbar)` is the identity. -/
+/-- Two {lean}`L`-algebra maps out of a separable extension {lean}`Ω` of a complete nonarchimedean
+field {lean}`L` that agree on the image of a separably closed field over a dense subfield {lean}`K`
+of {lean}`L` are equal. In particular an {lean}`L`-automorphism of {lean}`Ω` fixing
+$`\iota(\operatorname{Kbar})` is the identity. -/
 theorem algHom_ext_of_isSepClosed_of_denseRange [Algebra.IsSeparable L Ω]
     (hK : DenseRange (algebraMap K L)) (ι : Kbar →ₐ[K] Ω) {B : Type*} [Semiring B] [Algebra L B]
     ⦃φ₁ φ₂ : Ω →ₐ[L] B⦄ (h : ∀ b, φ₁ (ι b) = φ₂ (ι b)) : φ₁ = φ₂ :=
   algHom_ext_of_adjoin_eq_top (adjoin_range_eq_top_of_denseRange hK ι) (Set.forall_mem_range.mpr h)
 
-/-- Two `L`-algebra maps into a reduced ring, out of an algebraic extension `Ω` of a complete
-nonarchimedean field `L`, that agree on the image of a separably closed field over a dense
-subfield `K` of `L` are equal: they agree on the separable closure of `L` in `Ω`, over which `Ω`
-is purely inseparable. -/
+/-- Two {lean}`L`-algebra maps into a reduced ring, out of an algebraic extension {lean}`Ω` of a
+complete nonarchimedean field {lean}`L`, that agree on the image of a separably closed field over a
+dense subfield {lean}`K` of {lean}`L` are equal: they agree on the separable closure of {lean}`L` in
+{lean}`Ω`, over which {lean}`Ω` is purely inseparable. -/
 theorem algHom_ext_of_isAlgebraic_of_isSepClosed_of_denseRange [Algebra.IsAlgebraic L Ω]
     (hK : DenseRange (algebraMap K L)) (ι : Kbar →ₐ[K] Ω) {B : Type*} [CommRing B] [IsReduced B]
     [Algebra L B] ⦃φ₁ φ₂ : Ω →ₐ[L] B⦄ (h : ∀ b, φ₁ (ι b) = φ₂ (ι b)) : φ₁ = φ₂ :=
   IsPurelyInseparable.injective_restrictDomain (separableClosure L Ω) Ω L B <| AlgHom.ext fun x ↦
     eqOn_separableClosure_of_isSepClosed_of_denseRange hK ι h x.property
 
-/-- Every finite separable extension of a complete nonarchimedean field `L` inside a field `Ω` is
-generated by the image of one element of a separably closed field over a dense subfield `K` of
-`L`. -/
+/-- Every finite separable extension of a complete nonarchimedean field {lean}`L` inside a field
+{lean}`Ω` is generated by the image of one element of a separably closed field over a dense subfield
+{lean}`K` of {lean}`L`. -/
 theorem _root_.IntermediateField.exists_eq_adjoin_simple_of_denseRange
     (hK : DenseRange (algebraMap K L)) (ι : Kbar →ₐ[K] Ω) (E : IntermediateField L Ω)
     [FiniteDimensional L E] [Algebra.IsSeparable L E] : ∃ b : Kbar, E = L⟮ι b⟯ := by

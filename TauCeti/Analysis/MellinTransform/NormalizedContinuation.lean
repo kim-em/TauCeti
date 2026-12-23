@@ -19,51 +19,59 @@ import TauCeti.Analysis.Complex.IteratedDeriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Mellin continuation
 
-Let `f : ℝ → ℂ` be smooth on the closed half-line `[0, ∞)`, with every iterated derivative
-decaying exponentially at `+∞` (`TauCeti.IsSmoothExpDecay`). Its Mellin transform `M(f, s)`
-converges on `0 < Re s`, and the quotient `M(f, s) / Γ(s)` extends to an entire function
-`L_f = TauCeti.normalizedMellinContinuation f` with values
+Let $`f : \mathbb{R} \to \mathbb{C}` be smooth on the closed half-line $`[0, \infty)`, with every
+iterated derivative decaying exponentially at $`+\infty` ({forward}`TauCeti.IsSmoothExpDecay`). Its
+Mellin transform $`M(f, s)` converges on $`0 < \operatorname{Re} s`, and the quotient
+$`M(f, s) / \Gamma(s)` extends to an entire function $`L_f` =
+{forward_lean (ns := TauCeti)}`normalizedMellinContinuation f` with values
 
-`L_f(-n) = (-1)ⁿ f⁽ⁿ⁾(0)`.
+$`L_f(-n) = (-1)^n f^{(n)}(0)`.
 
 The extension is given by coherent half-plane formulas, not by the totalized quotient: for every
-natural `N` with `0 < Re s + N`,
+natural $`N` with $`0 < \operatorname{Re} s + N`,
 
-`L_f(s) = (-1)ᴺ M(f⁽ᴺ⁾, s + N) / Γ(s + N)`
+$`L_f(s) = (-1)^N M(f^{(N)}, s + N) / \Gamma(s + N)`
 
-(`TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_eq`). Integration by parts gives
-`M(f⁽ⁿ⁺¹⁾, s + 1) = -s M(f⁽ⁿ⁾, s)`, and the recurrence `Γ(s + 1) = s Γ(s)` identifies the
-formulas on their overlaps. Derivatives are taken within `[0, ∞)`, so only the values of `f` on the
-closed half-line matter. At the poles of `Γ` the totalized quotient is `0`, while for instance
-`f(t) = e^{-t}` has `L_f = 1`.
+({forward}`TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_eq`). Integration by parts gives
+$`M(f^{(n+1)}, s + 1) = -s M(f^{(n)}, s)`, and the recurrence $`\Gamma(s + 1) = s \Gamma(s)`
+identifies the formulas on their overlaps. Derivatives are taken within $`[0, \infty)`, so only the
+values of $`f` on the closed half-line matter. At the poles of $`\Gamma` the totalized quotient is
+$`0`, while for instance $`f(t) = e^{-t}` has $`L_f = 1`.
 
 This normalization of Mellin transforms is the analytic source of the values of the Riemann zeta
-function at negative integers: applied to the Bernoulli kernel `t / (e^t - 1)` it gives
-`s ζ(s + 1)`, and the values at `-n` become derivatives at the origin, that is, Bernoulli numbers.
+function at negative integers: applied to the Bernoulli kernel $`t / (e^t - 1)` it gives
+$`s \zeta(s + 1)`, and the values at $`-n` become derivatives at the origin, that is, Bernoulli
+numbers.
 
 ## Main results
 
-* `TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_eq`: the coherent half-plane formulas.
-* `TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_eq_mellin_div`: on `0 < Re s` the
-  continuation is `M(f, s) / Γ(s)`.
-* `TauCeti.IsSmoothExpDecay.differentiable_normalizedMellinContinuation`: it is entire.
-* `TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_neg_nat`: `L_f(-n) = (-1)ⁿ f⁽ⁿ⁾(0)`.
-* `TauCeti.IsSmoothExpDecay.eq_normalizedMellinContinuation`: uniqueness among entire functions
-  agreeing with `M(f, s) / Γ(s)` on `0 < Re s`.
-* `TauCeti.isSmoothExpDecay_ofReal`, `TauCeti.isSmoothExpDecay_ofReal_of_contDiff`: the
-  hypotheses for a real function viewed as a complex one.
-* `TauCeti.exists_normalizedMellinContinuation`: the existence statement, with the decay given by
-  explicit bounds `‖f⁽ⁿ⁾(t)‖ ≤ C e^{-c t}`.
-* `TauCeti.normalizedMellinContinuation_exp_neg_mul`: for `a > 0`, `f(t) = e^{-a t}` has
-  `L_f(s) = a^{-s}`.
+* {forward}`TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_eq`: the coherent half-plane
+  formulas.
+* {forward}`TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_eq_mellin_div`: on
+  $`0 < \operatorname{Re} s` the continuation is $`M(f, s) / \Gamma(s)`.
+* {forward}`TauCeti.IsSmoothExpDecay.differentiable_normalizedMellinContinuation`: it is entire.
+* {forward}`TauCeti.IsSmoothExpDecay.normalizedMellinContinuation_neg_nat`:
+  $`L_f(-n) = (-1)^n f^{(n)}(0)`.
+* {forward}`TauCeti.IsSmoothExpDecay.eq_normalizedMellinContinuation`: uniqueness among entire
+  functions agreeing with $`M(f, s) / \Gamma(s)` on $`0 < \operatorname{Re} s`.
+* {forward}`TauCeti.isSmoothExpDecay_ofReal`,
+  {forward}`TauCeti.isSmoothExpDecay_ofReal_of_contDiff`: the hypotheses for a real function viewed
+  as a complex one.
+* {forward}`TauCeti.exists_normalizedMellinContinuation`: the existence statement, with the decay
+  given by explicit bounds $`\|f^{(n)}(t)\| \le C e^{-c t}`.
+* {forward}`TauCeti.normalizedMellinContinuation_exp_neg_mul`: for $`a > 0`, $`f(t) = e^{-a t}` has
+  $`L_f(s) = a^{-s}`.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Theorem 2.4 and
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Theorem 2.4 and
   its proof.
 -/
 
@@ -74,29 +82,30 @@ open scoped Topology ContDiff
 
 namespace TauCeti
 
-/-- A function `f : ℝ → ℂ` is smooth with exponentially decaying derivatives on `[0, ∞)`: it is
-`C^∞` on the closed half-line (smooth of every finite order, which does not require real
-analyticity), and for each `n` its `n`-th derivative within `[0, ∞)` is `O(e^{-c t})` at `+∞`
-for some rate `c > 0`. These are the hypotheses of the normalized Mellin continuation
-`TauCeti.normalizedMellinContinuation`. -/
+/-- A function $`f : \mathbb{R} \to \mathbb{C}` is smooth with exponentially decaying derivatives on
+$`[0, \infty)`: it is $`C^{\infty}` on the closed half-line (smooth of every finite order, which
+does not require real analyticity), and for each $`n` its $`n`-th derivative within $`[0, \infty)`
+is $`O(e^{-c t})` at $`+\infty` for some rate $`c > 0`. These are the hypotheses of the normalized
+Mellin continuation {forward}`TauCeti.normalizedMellinContinuation`. -/
 structure IsSmoothExpDecay (f : ℝ → ℂ) : Prop where
-  /-- `f` is smooth on the closed half-line. -/
+  /-- {lean}`f` is smooth on the closed half-line. -/
   contDiffOn : ContDiffOn ℝ ∞ f (Ici 0)
-  /-- Every derivative within the closed half-line decays exponentially at `+∞`. -/
+  /-- Every derivative within the closed half-line decays exponentially at $`+\infty`. -/
   isBigO_exp : ∀ n : ℕ, ∃ c : ℝ, 0 < c ∧
     iteratedDerivWithin n f (Ici 0) =O[atTop] fun t ↦ Real.exp (-c * t)
 
-/-- The normalized Mellin continuation `L_f` of `f : ℝ → ℂ`: at `s` it is
-`(-1)ᴺ M(f⁽ᴺ⁾, s + N) / Γ(s + N)` with `N = ⌊-Re s⌋₊ + 1`, so that `0 < Re s + N`. Here `f⁽ᴺ⁾`
-is the `N`-th derivative within `[0, ∞)`. For `f` satisfying `TauCeti.IsSmoothExpDecay` every `N`
-with `0 < Re s + N` gives the same value, and `L_f` is the entire continuation of
-`M(f, s) / Γ(s)` from `0 < Re s`. -/
+/-- The normalized Mellin continuation $`L_f` of $`f : \mathbb{R} \to \mathbb{C}`: at {lean}`s` it
+is $`(-1)^N M(f^{(N)}, s + N) / \Gamma(s + N)` with $`N = \lfloor-\operatorname{Re} s\rfloor_+ + 1`,
+so that $`0 < \operatorname{Re} s + N`. Here $`f^{(N)}` is the $`N`-th derivative within
+$`[0, \infty)`. For {lean}`f` satisfying {name}`TauCeti.IsSmoothExpDecay` every $`N` with
+$`0 < \operatorname{Re} s + N` gives the same value, and $`L_f` is the entire continuation of
+$`M(f, s) / \Gamma(s)` from $`0 < \operatorname{Re} s`. -/
 noncomputable def normalizedMellinContinuation (f : ℝ → ℂ) (s : ℂ) : ℂ :=
   (-1) ^ (⌊-s.re⌋₊ + 1) *
       mellin (iteratedDerivWithin (⌊-s.re⌋₊ + 1) f (Ici 0)) (s + (⌊-s.re⌋₊ + 1 : ℕ)) /
     Gamma (s + (⌊-s.re⌋₊ + 1 : ℕ))
 
-/-- The normalized Mellin continuation only depends on the values of `f` on `[0, ∞)`. -/
+/-- The normalized Mellin continuation only depends on the values of {lean}`f` on $`[0, \infty)`. -/
 theorem normalizedMellinContinuation_congr {f g : ℝ → ℂ} (h : EqOn f g (Ici 0)) :
     normalizedMellinContinuation f = normalizedMellinContinuation g := by
   ext s
@@ -108,8 +117,8 @@ theorem normalizedMellinContinuation_congr {f g : ℝ → ℂ} (h : EqOn f g (Ic
       simp only [hN (Ioi_subset_Ici_self ht)]
   rw [normalizedMellinContinuation, normalizedMellinContinuation, hM]
 
-/-- The normalized Mellin continuation commutes with multiplication by a constant. No hypothesis
-on `f` is needed: derivatives within `[0, ∞)` and Mellin transforms commute with constant
+/-- The normalized Mellin continuation commutes with multiplication by a constant. No hypothesis on
+{lean}`f` is needed: derivatives within $`[0, \infty)` and Mellin transforms commute with constant
 multiples, including at their junk values. -/
 theorem normalizedMellinContinuation_const_mul (f : ℝ → ℂ) (a : ℂ) :
     normalizedMellinContinuation (fun t ↦ a * f t) =
@@ -126,7 +135,7 @@ namespace IsSmoothExpDecay
 
 variable {f g : ℝ → ℂ}
 
-/-- The hypotheses only concern the values on `[0, ∞)`. -/
+/-- The hypotheses only concern the values on $`[0, \infty)`. -/
 theorem congr (hf : IsSmoothExpDecay f) (h : EqOn f g (Ici 0)) : IsSmoothExpDecay g where
   contDiffOn := hf.contDiffOn.congr fun t ht ↦ (h ht).symm
   isBigO_exp n := by
@@ -135,9 +144,9 @@ theorem congr (hf : IsSmoothExpDecay f) (h : EqOn f g (Ici 0)) : IsSmoothExpDeca
     filter_upwards [eventually_ge_atTop 0] with t ht
     exact iteratedDerivWithin_congr h ht
 
-/-- Smoothness on `[0, ∞)` together with explicit eventual bounds
-`‖f⁽ⁿ⁾(t)‖ ≤ C e^{-c t}` with `c > 0` for every derivative within `[0, ∞)` gives
-`IsSmoothExpDecay f`. -/
+/-- Smoothness on $`[0, \infty)` together with explicit eventual bounds
+$`\|f^{(n)}(t)\| \le C e^{-c t}` with $`c > 0` for every derivative within $`[0, \infty)` gives
+{lean}`IsSmoothExpDecay f`. -/
 theorem of_bound (hsmooth : ContDiffOn ℝ ∞ f (Ici 0))
     (hdecay : ∀ n : ℕ, ∃ C c : ℝ, 0 < c ∧
       ∀ᶠ t in atTop, ‖iteratedDerivWithin n f (Ici 0) t‖ ≤ C * Real.exp (-c * t)) :
@@ -172,26 +181,26 @@ theorem const_mul (hf : IsSmoothExpDecay f) (a : ℂ) : IsSmoothExpDecay fun t �
     refine ⟨c, hc, (hO.const_mul_left a).congr' ?_ EventuallyEq.rfl⟩
     exact EventuallyEq.of_eq (funext fun t ↦ (iteratedDerivWithin_const_mul_field a f).symm)
 
-/-- Every derivative within `[0, ∞)` is continuous on `[0, ∞)`. -/
+/-- Every derivative within $`[0, \infty)` is continuous on $`[0, \infty)`. -/
 theorem continuousOn_iteratedDerivWithin (hf : IsSmoothExpDecay f) (n : ℕ) :
     ContinuousOn (iteratedDerivWithin n f (Ici 0)) (Ici 0) :=
   hf.contDiffOn.continuousOn_iteratedDerivWithin (mod_cast le_top) (uniqueDiffOn_Ici 0)
 
-/-- At a positive point, the `n`-th derivative within `[0, ∞)` has the `(n + 1)`-st as its
-derivative. -/
+/-- At a positive point, the {lean}`n`-th derivative within $`[0, \infty)` has the $`(n + 1)`-st as
+its derivative. -/
 theorem hasDerivAt_iteratedDerivWithin (hf : IsSmoothExpDecay f) (n : ℕ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (iteratedDerivWithin n f (Ici 0)) (iteratedDerivWithin (n + 1) f (Ici 0) t) t :=
   hf.contDiffOn.hasDerivAt_iteratedDerivWithin (mod_cast WithTop.coe_lt_top _) (Ici_mem_nhds ht)
 
-/-- Each derivative within `[0, ∞)` tends to zero at `+∞`. -/
+/-- Each derivative within $`[0, \infty)` tends to zero at $`+\infty`. -/
 theorem tendsto_iteratedDerivWithin_atTop (hf : IsSmoothExpDecay f) (n : ℕ) :
     Tendsto (iteratedDerivWithin n f (Ici 0)) atTop (𝓝 0) := by
   obtain ⟨c, hc, hO⟩ := hf.isBigO_exp n
   exact hO.trans_tendsto <| Real.tendsto_exp_atBot.comp <|
     tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hc)
 
-/-- Each derivative within `[0, ∞)` is bounded near `0⁺`, in the form used by Mathlib's Mellin
-convergence criteria. -/
+/-- Each derivative within $`[0, \infty)` is bounded near $`0^+`, in the form used by Mathlib's
+Mellin convergence criteria. -/
 private theorem isBigO_nhdsGT_zero (hf : IsSmoothExpDecay f) (n : ℕ) :
     iteratedDerivWithin n f (Ici 0) =O[𝓝[>] 0] (· ^ (-(0 : ℝ))) := by
   have h := ((hf.continuousOn_iteratedDerivWithin n) 0 self_mem_Ici).mono
@@ -204,21 +213,24 @@ private theorem locallyIntegrableOn (hf : IsSmoothExpDecay f) (n : ℕ) :
   ((hf.continuousOn_iteratedDerivWithin n).mono Ioi_subset_Ici_self).locallyIntegrableOn
     measurableSet_Ioi
 
-/-- The Mellin transform of each derivative within `[0, ∞)` converges on `0 < Re s`. -/
+/-- The Mellin transform of each derivative within $`[0, \infty)` converges on
+$`0 < \operatorname{Re} s`. -/
 theorem mellinConvergent (hf : IsSmoothExpDecay f) (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
     MellinConvergent (iteratedDerivWithin n f (Ici 0)) s := by
   obtain ⟨c, hc, hO⟩ := hf.isBigO_exp n
   exact mellinConvergent_of_isBigO_rpow_exp hc (hf.locallyIntegrableOn n) hO
     (hf.isBigO_nhdsGT_zero n) hs
 
-/-- The Mellin transform of each derivative within `[0, ∞)` is holomorphic on `0 < Re s`. -/
+/-- The Mellin transform of each derivative within $`[0, \infty)` is holomorphic on
+$`0 < \operatorname{Re} s`. -/
 theorem differentiableAt_mellin (hf : IsSmoothExpDecay f) (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
     DifferentiableAt ℂ (mellin (iteratedDerivWithin n f (Ici 0))) s := by
   obtain ⟨c, hc, hO⟩ := hf.isBigO_exp n
   exact mellin_differentiableAt_of_isBigO_rpow_exp hc (hf.locallyIntegrableOn n) hO
     (hf.isBigO_nhdsGT_zero n) hs
 
-/-- **Integration by parts.** On `0 < Re s`, `M(f⁽ⁿ⁺¹⁾, s + 1) = -s M(f⁽ⁿ⁾, s)`. -/
+/-- *Integration by parts.* On $`0 < \operatorname{Re} s`,
+$`M(f^{(n+1)}, s + 1) = -s M(f^{(n)}, s)`. -/
 theorem mellin_iteratedDerivWithin_succ (hf : IsSmoothExpDecay f) (n : ℕ) {s : ℂ}
     (hs : 0 < s.re) :
     mellin (iteratedDerivWithin (n + 1) f (Ici 0)) (s + 1) =
@@ -263,8 +275,8 @@ theorem mellin_iteratedDerivWithin_succ (hf : IsSmoothExpDecay f) (n : ℕ) {s :
   congr 1 with t
   ring
 
-/-- One step of coherence: the formulas with `N` and `N + 1` derivatives agree on
-`0 < Re s + N`. -/
+/-- One step of coherence: the formulas with {lean}`N` and $`N + 1` derivatives agree on
+$`0 < \operatorname{Re} s + N`. -/
 private theorem shifted_succ (hf : IsSmoothExpDecay f) {s : ℂ} {N : ℕ} (hN : 0 < s.re + N) :
     (-1) ^ (N + 1) * mellin (iteratedDerivWithin (N + 1) f (Ici 0)) (s + (N + 1 : ℕ)) /
         Gamma (s + (N + 1 : ℕ)) =
@@ -286,8 +298,8 @@ private theorem shifted_eq_of_le (hf : IsSmoothExpDecay f) {s : ℂ} {N M : ℕ}
   | succ M hNM ih =>
     rw [← ih, hf.shifted_succ (lt_of_lt_of_le hN (by gcongr))]
 
-/-- **Coherence.** For every natural `N` with `0 < Re s + N`, the normalized Mellin continuation
-is `(-1)ᴺ M(f⁽ᴺ⁾, s + N) / Γ(s + N)`. -/
+/-- *Coherence.* For every natural {lean}`N` with $`0 < \operatorname{Re} s + N`, the normalized
+Mellin continuation is $`(-1)^N M(f^{(N)}, s + N) / \Gamma(s + N)`. -/
 theorem normalizedMellinContinuation_eq (hf : IsSmoothExpDecay f) {s : ℂ} {N : ℕ}
     (hN : 0 < s.re + N) :
     normalizedMellinContinuation f s =
@@ -299,7 +311,7 @@ theorem normalizedMellinContinuation_eq (hf : IsSmoothExpDecay f) {s : ℂ} {N :
   rw [normalizedMellinContinuation, ← hf.shifted_eq_of_le h₀ (le_max_left _ N),
     hf.shifted_eq_of_le hN (le_max_right _ N)]
 
-/-- On `0 < Re s`, the normalized Mellin continuation is `M(f, s) / Γ(s)`. -/
+/-- On $`0 < \operatorname{Re} s`, the normalized Mellin continuation is $`M(f, s) / \Gamma(s)`. -/
 theorem normalizedMellinContinuation_eq_mellin_div (hf : IsSmoothExpDecay f) {s : ℂ}
     (hs : 0 < s.re) : normalizedMellinContinuation f s = mellin f s / Gamma s := by
   simpa using hf.normalizedMellinContinuation_eq (N := 0) (by simpa using hs)
@@ -322,8 +334,8 @@ theorem differentiable_normalizedMellinContinuation (hf : IsSmoothExpDecay f) :
   exact (hm.const_mul _).mul ((differentiable_one_div_Gamma _).comp s₀
     (differentiableAt_id.add_const _))
 
-/-- **Values at nonpositive integers.** `L_f(-n) = (-1)ⁿ f⁽ⁿ⁾(0)`, with the derivative taken
-within `[0, ∞)`. -/
+/-- *Values at nonpositive integers.* $`L_f(-n) = (-1)^n f^{(n)}(0)`, with the derivative taken
+within $`[0, \infty)`. -/
 theorem normalizedMellinContinuation_neg_nat (hf : IsSmoothExpDecay f) (n : ℕ) :
     normalizedMellinContinuation f (-n) = (-1) ^ n * iteratedDerivWithin n f (Ici 0) 0 := by
   have hN : 0 < (-(n : ℂ)).re + (n + 1 : ℕ) := by simp
@@ -339,8 +351,8 @@ theorem normalizedMellinContinuation_neg_nat (hf : IsSmoothExpDecay f) (n : ℕ)
   rw [hFTC, pow_succ]
   ring
 
-/-- **Uniqueness.** An entire function that agrees with `M(f, s) / Γ(s)` on `0 < Re s` is the
-normalized Mellin continuation of `f`. -/
+/-- *Uniqueness.* An entire function that agrees with $`M(f, s) / \Gamma(s)` on
+$`0 < \operatorname{Re} s` is the normalized Mellin continuation of {lean}`f`. -/
 theorem eq_normalizedMellinContinuation (hf : IsSmoothExpDecay f) {F : ℂ → ℂ}
     (hF : Differentiable ℂ F) (h : ∀ s : ℂ, 0 < s.re → F s = mellin f s / Gamma s) :
     F = normalizedMellinContinuation f := by
@@ -365,10 +377,11 @@ theorem normalizedMellinContinuation_add (hf : IsSmoothExpDecay f) (hg : IsSmoot
 
 end IsSmoothExpDecay
 
-/-- **Normalized Mellin continuation.** If `f : ℝ → ℂ` is smooth on `[0, ∞)` and every derivative
-within `[0, ∞)` is eventually bounded by `C e^{-c t}` with `c > 0`, then `M(f, s) / Γ(s)` on
-`0 < Re s` extends to an entire function `F` with `F(-n) = (-1)ⁿ f⁽ⁿ⁾(0)`. The function `F` is
-`TauCeti.normalizedMellinContinuation f`. -/
+/-- *Normalized Mellin continuation.* If $`f : \mathbb{R} \to \mathbb{C}` is smooth on
+$`[0, \infty)` and every derivative within $`[0, \infty)` is eventually bounded by $`C e^{-c t}`
+with $`c > 0`, then $`M(f, s) / \Gamma(s)` on $`0 < \operatorname{Re} s` extends to an entire
+function $`F` with $`F(-n) = (-1)^n f^{(n)}(0)`. The function $`F` is
+{lean}`TauCeti.normalizedMellinContinuation f`. -/
 theorem exists_normalizedMellinContinuation (f : ℝ → ℂ) (hsmooth : ContDiffOn ℝ ∞ f (Ici 0))
     (hdecay : ∀ n : ℕ, ∃ C c : ℝ, 0 < c ∧
       ∀ᶠ t in atTop, ‖iteratedDerivWithin n f (Ici 0) t‖ ≤ C * Real.exp (-c * t)) :
@@ -380,8 +393,9 @@ theorem exists_normalizedMellinContinuation (f : ℝ → ℂ) (hsmooth : ContDif
     fun _ hs ↦ hf.normalizedMellinContinuation_eq_mellin_div hs,
     hf.normalizedMellinContinuation_neg_nat⟩
 
-/-- A real function that is smooth on `[0, ∞)`, with every derivative within `[0, ∞)` decaying
-exponentially at `+∞`, is smooth with exponentially decaying derivatives as a complex function. -/
+/-- A real function that is smooth on $`[0, \infty)`, with every derivative within $`[0, \infty)`
+decaying exponentially at $`+\infty`, is smooth with exponentially decaying derivatives as a complex
+function. -/
 theorem isSmoothExpDecay_ofReal {f : ℝ → ℝ} (hsmooth : ContDiffOn ℝ ∞ f (Ici 0))
     (hdecay : ∀ n : ℕ, ∃ c : ℝ, 0 < c ∧
       iteratedDerivWithin n f (Ici 0) =O[atTop] fun t ↦ Real.exp (-c * t)) :
@@ -392,8 +406,8 @@ theorem isSmoothExpDecay_ofReal {f : ℝ → ℝ} (hsmooth : ContDiffOn ℝ ∞ 
     exact ⟨c, hc, (isBigO_ofReal_left.mpr hO).congr_left fun t ↦
       (iteratedDerivWithin_ofReal_comp f (Ici 0) n t).symm⟩
 
-/-- A real function smooth on `ℝ`, with every derivative decaying exponentially at `+∞`, is smooth
-with exponentially decaying derivatives as a complex function. -/
+/-- A real function smooth on $`\mathbb{R}`, with every derivative decaying exponentially at
+$`+\infty`, is smooth with exponentially decaying derivatives as a complex function. -/
 theorem isSmoothExpDecay_ofReal_of_contDiff {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
     (hdecay : ∀ n : ℕ, ∃ c : ℝ, 0 < c ∧
       iteratedDeriv n f =O[atTop] fun t ↦ Real.exp (-c * t)) :
@@ -405,8 +419,8 @@ theorem isSmoothExpDecay_ofReal_of_contDiff {f : ℝ → ℝ} (hf : ContDiff ℝ
   exact (iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Ici 0)
     (hf.contDiffAt.of_le (mod_cast le_top)) ht).symm
 
-/-- For `a > 0`, the exponential `t ↦ e^{-a t}` is smooth with exponentially decaying
-derivatives on `[0, ∞)`. -/
+/-- For $`a > 0`, the exponential $`t \mapsto e^{-a t}` is smooth with exponentially decaying
+derivatives on $`[0, \infty)`. -/
 theorem isSmoothExpDecay_exp_neg_mul {a : ℝ} (ha : 0 < a) :
     IsSmoothExpDecay fun t : ℝ ↦ cexp (-(a * t)) := by
   have hd (t : ℝ) : HasDerivAt (fun t : ℝ ↦ cexp (-(a * t))) (-a * cexp (-(a * t))) t := by
@@ -430,8 +444,9 @@ theorem isSmoothExpDecay_exp_neg_mul {a : ℝ} (ha : 0 < a) :
   rw [hD n ht, norm_mul, norm_exp, Real.norm_of_nonneg (Real.exp_pos _).le]
   simp [neg_mul]
 
-/-- For `a > 0`, the normalized Mellin continuation of `t ↦ e^{-a t}` is `s ↦ a^{-s}`. In
-particular `t ↦ e^{-t}` has continuation `1`, and `t ↦ e^{-2t}` has value `8` at `-3`. -/
+/-- For $`a > 0`, the normalized Mellin continuation of $`t \mapsto e^{-a t}` is
+$`s \mapsto a^{-s}`. In particular $`t \mapsto e^{-t}` has continuation $`1`, and
+$`t \mapsto e^{-2t}` has value $`8` at $`-3`. -/
 theorem normalizedMellinContinuation_exp_neg_mul {a : ℝ} (ha : 0 < a) :
     normalizedMellinContinuation (fun t : ℝ ↦ cexp (-(a * t))) = fun s ↦ (a : ℂ) ^ (-s) := by
   refine ((isSmoothExpDecay_exp_neg_mul ha).eq_normalizedMellinContinuation ?_

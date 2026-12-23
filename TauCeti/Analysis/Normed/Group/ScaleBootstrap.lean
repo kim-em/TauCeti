@@ -7,32 +7,39 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Algebra.Order.Archimedean.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bootstrapping estimates along scales of seminormed groups
 
-Let `X` and `Y` be read in families of seminormed groups indexed by an order `r : ℝ`, through maps
-`A r : X → Z r` and additive maps `B s : Y → Z' s`, as functions and sections on a manifold are
-read in the Sobolev spaces `H^r` of finitely many charts. Let `R : X → Y` gain every order from
-one fixed order `s₀`: for every `s` there is a constant `C` with `‖B s (R x)‖ ≤ C ‖A s₀ x‖`.
+Let $`X` and $`Y` be read in families of seminormed groups indexed by an order $`r : \mathbb{R}`,
+through maps $`A r : X \to Z r` and additive maps $`B s : Y \to Z' s`, as functions and sections on
+a manifold are read in the Sobolev spaces $`H^r` of finitely many charts. Let $`R : X \to Y` gain
+every order from one fixed order $`s_0`: for every $`s` there is a constant $`C` with
+$`\|B s (R x)\| \le C \|A s_0 x\|`.
 
-Suppose `R = L R G + R'`, where `L : Y → Y` loses `d > 0` orders, `G : X → X` gains `d` orders and
-`R'` gains every order from every order. Then `L R G` gains every order from `s₀ - d`, hence so
-does `R`, and by induction `R` gains every order from every order `s₀ - k d`, so from every order
-when the norms `‖A r x‖` increase with `r`
-(`TauCeti.forall_exists_norm_le_of_eq_comp_comp_add`). Moreover `R - L R G` gains every order
-from `s₀` as soon as `G` is bounded at the order `s₀` (`TauCeti.exists_norm_sub_comp_comp_le`).
+Suppose $`R = L R G + R'`, where $`L : Y \to Y` loses $`d > 0` orders, $`G : X \to X` gains $`d`
+orders and $`R'` gains every order from every order. Then $`L R G` gains every order from
+$`s_0 - d`, hence so does $`R`, and by induction $`R` gains every order from every order
+$`s_0 - k d`, so from every order when the norms $`\|A r x\|` increase with $`r`
+({forward}`TauCeti.forall_exists_norm_le_of_eq_comp_comp_add`). Moreover $`R - L R G` gains every
+order from $`s_0` as soon as $`G` is bounded at the order $`s_0`
+({forward}`TauCeti.exists_norm_sub_comp_comp_le`).
 
-These are the norm estimates behind the recognition of operators commuting with an elliptic
-operator as classical pseudodifferential operators, on functions
-(`TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_comp_eq`) and on sections of
-vector bundles (`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`).
+These are the norm estimates behind the recognition of operators commuting with an elliptic operator
+as classical pseudodifferential operators, on functions
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Remainder")}`TauCeti.sub_mem_smoothingPseudodifferentialOperators_of_comp_comp_eq`)
+and on sections of vector bundles
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev.Remainder")}`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`).
 
 ## Main results
 
-* `TauCeti.exists_norm_sub_comp_comp_le`: if `R` gains every order from `s₀`, so does `R - L R G`.
-* `TauCeti.forall_exists_norm_le_of_eq_comp_comp_add`: if `R = L R G + R'` and `R` gains every
-  order from `s₀`, then `R` gains every order from every order.
+* {forward}`TauCeti.exists_norm_sub_comp_comp_le`: if $`R` gains every order from $`s_0`, so does
+  $`R - L R G`.
+* {forward}`TauCeti.forall_exists_norm_le_of_eq_comp_comp_add`: if $`R = L R G + R'` and $`R` gains
+  every order from $`s_0`, then $`R` gains every order from every order.
 -/
 
 public section
@@ -44,8 +51,8 @@ variable {X Y : Type*} [AddGroup Y] {Z Z' : ℝ → Type*} [∀ r, SeminormedAdd
   [∀ s, FunLike (𝓑 s) Y (Z' s)] [∀ s, AddMonoidHomClass (𝓑 s) Y (Z' s)]
   (A : ∀ r, 𝓐 r) (B : ∀ s, 𝓑 s) {R : X → Y} {L : Y → Y} {G : X → X} {d s₀ : ℝ}
 
-/-- If `R` gains every order from `s₀`, so does `R - L R G`, for `L` losing `d` orders and `G`
-bounded at the order `s₀`. -/
+/-- If {lean}`R` gains every order from {lean}`s₀`, so does $`R - L R G`, for {lean}`L` losing
+{lean}`d` orders and {lean}`G` bounded at the order {lean}`s₀`. -/
 theorem exists_norm_sub_comp_comp_le (hL : ∀ s, ∃ C, ∀ y, ‖B s (L y)‖ ≤ C * ‖B (s + d) y‖)
     (hG : ∃ C, ∀ x, ‖A s₀ (G x)‖ ≤ C * ‖A s₀ x‖)
     (h : ∀ s, ∃ C, ∀ x, ‖B s (R x)‖ ≤ C * ‖A s₀ x‖) (s : ℝ) :
@@ -69,10 +76,11 @@ theorem exists_norm_sub_comp_comp_le (hL : ∀ s, ∃ C, ∀ y, ‖B s (L y)‖ 
           exact le_mul_of_le_mul_of_nonneg_right (hC₄ x) (le_abs_self _) (norm_nonneg _)
     _ = (|C₁| + |C₂| * (|C₃| * |C₄|)) * ‖A s₀ x‖ := by ring
 
-/-- **Bootstrapping a remainder.** Let `R = L R G + R'`, where `L` loses `d > 0` orders, `G` gains
-`d` orders and `R'` gains every order from every order. If `R` gains every order from `s₀` and the
-norms `‖A r x‖` increase with `r`, then `R` gains every order from every order: for all `r` and `s`
-there is a constant `C` with `‖B s (R x)‖ ≤ C ‖A r x‖`. -/
+/-- *Bootstrapping a remainder.* Let $`R = L R G + R'`, where {lean}`L` loses $`d > 0` orders,
+{lean}`G` gains {lean}`d` orders and {lean}`R'` gains every order from every order. If {lean}`R`
+gains every order from {lean}`s₀` and the norms $`\|A r x\|` increase with {lean}`r`, then {lean}`R`
+gains every order from every order: for all {lean}`r` and {lean}`s` there is a constant $`C` with
+$`\|B s (R x)\| \le C \|A r x\|`. -/
 theorem forall_exists_norm_le_of_eq_comp_comp_add {R' : X → Y}
     (hA : ∀ x, Monotone fun r ↦ ‖A r x‖)
     (hL : ∀ s, ∃ C, ∀ y, ‖B s (L y)‖ ≤ C * ‖B (s + d) y‖)

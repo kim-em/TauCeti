@@ -11,28 +11,31 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.MellinTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin decay on vertical strips
 
-A function of class `C^N` on the positive half-line whose positive closed support
-`tsupport f ∩ Ioi 0` is compact
-has Mellin transform of size `O((1 + |Im s|)⁻ᴺ)`, uniformly as `Re s` ranges over any
-compact set. The Mellin transform integrates only over the positive half-line, so negative-side
-support need not be bounded or separated from zero. In particular, smooth functions with compact
-positive support separated from zero have decay of every finite order on vertical strips.
-This decay is used in absolutely convergent explicit formulas.
+A function of class $`C^N` on the positive half-line whose positive closed support
+{forward_lean}`tsupport (f : ℝ → ℂ) ∩ Set.Ioi 0` is compact has Mellin transform of size
+$`O((1 + |\operatorname{Im} s|)^{-N})`, uniformly as $`\operatorname{Re} s` ranges over any compact
+set. The Mellin transform integrates only over the positive half-line, so negative-side support need
+not be bounded or separated from zero. In particular, smooth functions with compact positive support
+separated from zero have decay of every finite order on vertical strips. This decay is used in
+absolutely convergent explicit formulas.
 
-For a function of class `C¹` on the positive half-line with compact positive closed support,
-`s⁻¹ • mellin f s` is integrable on every vertical line `Re s = σ ≠ 0`, which is
-what Mellin inversion of the Mellin transform `mellin f s / s` of the upper tail
-`∫_{(x,∞)} f(y) dy/y` requires.
+For a function of class $`C^1` on the positive half-line with compact positive closed support,
+$`s^{-1} \cdot \operatorname{mellin}(f, s)` is integrable on every vertical line
+$`\operatorname{Re} s = \sigma \ne 0`, which is what Mellin inversion of the Mellin transform
+{forward_lean}`mellin f s / s` of the upper tail $`\int_{(x,\infty)} f(y) dy/y` requires.
 
 Mellin transforms on vertical lines are Fourier transforms in the logarithmic coordinate.
 The estimate holds for complex normed-space targets without assuming completeness.
 
-The finite-order statement is motivated by the `C¹` bump estimate
-[MellinOfPsi in PNT+](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/a6eae76b4b06abf85b456a5491ff7a983879b9c8/PrimeNumberTheoremAnd/MellinCalculus.lean#L398).
+The finite-order statement is motivated by the $`C^1` bump estimate [MellinOfPsi in
+PNT+](https://github.com/TauCetiProject/PrimeNumberTheoremAnd/blob/a6eae76b4b06abf85b456a5491ff7a983879b9c8/PrimeNumberTheoremAnd/MellinCalculus.lean#L398).
 -/
 
 public noncomputable section
@@ -138,9 +141,9 @@ section Endpoint
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- If a function is `C^N` on the positive half-line and its positive closed support is compact,
+/-- If a function is $`C^N` on the positive half-line and its positive closed support is compact,
 its Mellin transform decays
-with order `N` in the imaginary direction, uniformly over any compact set of real parts.
+with order {lean}`N` in the imaginary direction, uniformly over any compact set of real parts.
 No restriction on the negative-side values or regularity is required. -/
 theorem exists_one_add_abs_im_pow_mul_norm_mellin_le {N : ℕ} {f : ℝ → E}
     (hf : ContDiffOn ℝ N f (Ioi 0)) (hc : IsCompact (tsupport f ∩ Ioi 0))
@@ -169,9 +172,11 @@ section CompactPositiveSupport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- For a `C¹` function on `(0, ∞)` with compact positive closed support, `s ↦ s⁻¹ • mellin f s` is
-integrable on every vertical line `Re s = σ` with `σ ≠ 0`: the transform decays like `|Im s|⁻¹`
-and `s⁻¹` supplies a second factor `|Im s|⁻¹`. -/
+/-- For a $`C^1` function on $`(0, \infty)` with compact positive closed support,
+{lean}`fun s : ℂ ↦ s⁻¹ • mellin f s` is integrable on every vertical line
+$`\operatorname{Re} s = \sigma` with $`\sigma \ne 0`: the transform decays like
+$`|\operatorname{Im} s|^{-1}` and $`s^{-1}` supplies a second factor $`|\operatorname{Im} s|^{-1}`.
+-/
 theorem _root_.ContDiffOn.verticalIntegrable_inv_smul_mellin {f : ℝ → E}
     (hf : ContDiffOn ℝ 1 f (Ioi 0)) (hc : IsCompact (tsupport f ∩ Ioi 0)) {σ : ℝ} (hσ : σ ≠ 0) :
     Complex.VerticalIntegrable (fun s ↦ s⁻¹ • mellin f s) σ := by
@@ -204,15 +209,16 @@ theorem _root_.ContDiffOn.verticalIntegrable_inv_smul_mellin {f : ℝ → E}
       le_div_iff₀ (by positivity)]
     exact key
 
-/-- For a `C¹` function `f : ℝ → ℂ` on `(0, ∞)` with compact positive closed support,
-`s ↦ mellin f s / s` is integrable on every vertical line `Re s = σ` with `σ ≠ 0`. -/
+/-- For a $`C^1` function $`f : \mathbb{R} \to \mathbb{C}` on $`(0, \infty)` with compact positive
+closed support, {lean}`fun s : ℂ ↦ mellin f s / s` is integrable on every vertical line
+$`\operatorname{Re} s = \sigma` with $`\sigma \ne 0`. -/
 theorem _root_.ContDiffOn.verticalIntegrable_mellin_div {f : ℝ → ℂ}
     (hf : ContDiffOn ℝ 1 f (Ioi 0)) (hc : IsCompact (tsupport f ∩ Ioi 0)) {σ : ℝ} (hσ : σ ≠ 0) :
     Complex.VerticalIntegrable (fun s ↦ mellin f s / s) σ := by
   simpa only [smul_eq_mul, inv_mul_eq_div] using hf.verticalIntegrable_inv_smul_mellin hc hσ
 
-/-- For a `C¹` function with compact positive closed support, the energy on any
-vertical line is integrable with weight `(1 + |v|)^r` for every `r < 1`. This includes
+/-- For a $`C^1` function with compact positive closed support, the energy on any
+vertical line is integrable with weight $`(1 + |v|)^r` for every $`r < 1`. This includes
 weights dominating logarithmic growth. -/
 theorem _root_.ContDiffOn.integrable_one_add_abs_rpow_mul_norm_mellin_sq {f : ℝ → E}
     (hf : ContDiffOn ℝ 1 f (Ioi 0)) (hc : IsCompact (tsupport f ∩ Ioi 0))

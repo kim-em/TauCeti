@@ -15,33 +15,40 @@ import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import TauCeti.Algebra.MvPolynomial.SumsOfSquares.Basic
 import TauCeti.Algebra.Ring.Semireal
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonnegative polynomials of degree at most two are sums of squares
 
-A real polynomial of total degree at most `2` that is nonnegative on `σ → ℝ` is a sum of squares of
-polynomials (`MvPolynomial.isSumSq_of_totalDegree_le_two`), in any number of variables. This is
-Hilbert's positive case of quadratic polynomials, beside the case of one variable
-(`Polynomial.exists_eq_sq_add_sq_of_nonneg`); the Motzkin polynomial
-(`TauCeti.not_isSumSq_motzkin`), of degree `6`, shows that the bound on the degree matters.
+A real polynomial of total degree at most $`2` that is nonnegative on $`\sigma \to \mathbb{R}` is a
+sum of squares of polynomials ({forward}`MvPolynomial.isSumSq_of_totalDegree_le_two`), in any number
+of variables. This is Hilbert's positive case of quadratic polynomials, beside the case of one
+variable
+({name (scope := "TauCeti.Algebra.Polynomial.RealClosed.SumTwoSquares")}`Polynomial.exists_eq_sq_add_sq_of_nonneg`);
+the Motzkin polynomial
+({name (scope := "TauCeti.Algebra.MvPolynomial.Motzkin")}`TauCeti.not_isSumSq_motzkin`), of degree
+$`6`, shows that the bound on the degree matters.
 
 The proof goes through the Gram matrix criterion
-(`MvPolynomial.exists_sum_sq_iff_exists_posSemidef`). Write
-`f = c + ∑ⱼ bⱼ xⱼ + ∑_{i, j} c_{ij} xᵢ xⱼ`, that is, `f = ∑_{a, b} G_{ab} y_a y_b` for a
-symmetric matrix `G` indexed by `Option σ`, where `y_none = 1` and `y_(some j) = xⱼ`. For a vector
-`v` with `v none = t ≠ 0`, the quadratic form of `G` at `v` is `t² f(v / t)`, which is nonnegative;
-by continuity it is nonnegative everywhere, so `G` is positive semidefinite
-(`Matrix.PosSemidef.of_dotProduct_mulVec_nonneg_of_apply_eq_one`) and the criterion applies. In
-infinitely many variables, `f` involves only finitely many of them.
+({name}`MvPolynomial.exists_sum_sq_iff_exists_posSemidef`). Write
+$`f = c + \sum_j b_j x_j + \sum_{i, j} c_{ij} x_i x_j`, that is, $`f = \sum_{a, b} G_{ab} y_a y_b`
+for a symmetric matrix $`G` indexed by {forward_lean}`Option σ`, where
+$`y_{\operatorname{none}} = 1` and $`y_{\operatorname{some}(j)} = x_j`. For a vector $`v` with
+$`v(\operatorname{none}) = t \ne 0`, the quadratic form of $`G` at $`v` is $`t^2 f(v / t)`, which is
+nonnegative; by continuity it is nonnegative everywhere, so $`G` is positive semidefinite
+({name}`Matrix.PosSemidef.of_dotProduct_mulVec_nonneg_of_apply_eq_one`) and the criterion applies.
+In infinitely many variables, $`f` involves only finitely many of them.
 
 ## Main results
 
-* `MvPolynomial.isSumSq_of_totalDegree_le_two`: a nonnegative real polynomial of total degree at
-  most `2` is a sum of squares.
+* {forward}`MvPolynomial.isSumSq_of_totalDegree_le_two`: a nonnegative real polynomial of total
+  degree at most $`2` is a sum of squares.
 
 ## References
 
-* B. Reznick, *Some concrete aspects of Hilbert's 17th problem*, in *Real algebraic geometry and
+* B. Reznick, _Some concrete aspects of Hilbert's 17th problem_, in *Real algebraic geometry and
   ordered structures*, Contemp. Math. 253 (2000), 251–272, §2 and §3a.
 -/
 
@@ -53,8 +60,8 @@ namespace MvPolynomial
 
 variable {σ : Type*}
 
-/-- The exponents of the monomials `1` and `xⱼ`, indexed by `Option σ`: `none` gives the exponent
-`0` of `1`, and `some j` the exponent of `xⱼ`. -/
+/-- The exponents of the monomials $`1` and $`x_j`, indexed by {lean}`Option σ`: {name}`none` gives
+the exponent $`0` of $`1`, and {forward_lean}`some j` the exponent of $`x_j`. -/
 private noncomputable def linearExponent : Option σ → σ →₀ ℕ :=
   fun a ↦ a.elim 0 (Finsupp.single · 1)
 
@@ -62,7 +69,7 @@ private theorem linearExponent_injective : Function.Injective (linearExponent (�
   rintro (_ | i) (_ | j) h <;> simp_all [linearExponent, Finsupp.single_eq_zero,
     Finsupp.single_left_inj, eq_comm (a := (0 : σ →₀ ℕ))]
 
-/-- An exponent of degree at most `2` is the sum of two exponents of degree at most `1`. -/
+/-- An exponent of degree at most $`2` is the sum of two exponents of degree at most $`1`. -/
 private theorem exists_eq_linearExponent_add {α : σ →₀ ℕ} (hα : α.degree ≤ 2) :
     ∃ a b : Option σ, α = linearExponent a + linearExponent b := by
   classical
@@ -78,8 +85,8 @@ private theorem exists_eq_linearExponent_add {α : σ →₀ ℕ} (hα : α.degr
     rw [hij, Multiset.insert_eq_cons, ← Multiset.singleton_add, Multiset.toFinsupp_add]
     simp [linearExponent]
 
-/-- A polynomial of total degree at most `2` is `∑_{a, b} U_{ab} y_a y_b` for some matrix `U`, where
-`y_none = 1` and `y_(some j) = xⱼ`. -/
+/-- A polynomial of total degree at most $`2` is $`\sum_{a, b} U_{ab} y_a y_b` for some matrix $`U`,
+where $`y_{\operatorname{none}} = 1` and $`y_{\operatorname{some}(j)} = x_j`. -/
 private theorem exists_eq_sum_monomial_linearExponent [Fintype σ] {R : Type*} [CommSemiring R]
     {f : MvPolynomial σ R} (hf : f.totalDegree ≤ 2) :
     ∃ U : Matrix (Option σ) (Option σ) R,
@@ -96,13 +103,14 @@ private theorem exists_eq_sum_monomial_linearExponent [Fintype σ] {R : Type*} [
   rw [← hc, Fintype.sum_prod_type]
   simp [smul_monomial]
 
-/-- The value of `y_a y_b` at `x`, where `y_none = 1` and `y_(some j) = xⱼ`. -/
+/-- The value of $`y_a y_b` at {lean}`x`, where $`y_{\operatorname{none}} = 1` and
+$`y_{\operatorname{some}(j)} = x_j`. -/
 private theorem eval_monomial_linearExponent_add (x : σ → ℝ) (a b : Option σ) (c : ℝ) :
     eval x (monomial (linearExponent a + linearExponent b) c) = c * a.elim 1 x * b.elim 1 x := by
   rw [eval_monomial, Finsupp.prod_add_index' (by simp) (by simp [pow_add]), mul_assoc]
   rcases a with _ | i <;> rcases b with _ | j <;> simp [linearExponent]
 
-/-- **Nonnegative polynomials of degree at most two are sums of squares**, in finitely many
+/-- *Nonnegative polynomials of degree at most two are sums of squares*, in finitely many
 variables. -/
 private theorem isSumSq_of_totalDegree_le_two_of_finite [Finite σ] {f : MvPolynomial σ ℝ}
     (hf : f.totalDegree ≤ 2) (hnn : ∀ x : σ → ℝ, 0 ≤ eval x f) : IsSumSq f := by
@@ -148,9 +156,9 @@ private theorem isSumSq_of_totalDegree_le_two_of_finite [Finite σ] {f : MvPolyn
       simp only [submatrix_apply, Equiv.symm_apply_apply, he]⟩
   exact hq ▸ IsSumSq.sum_sq _ _
 
-/-- **Nonnegative polynomials of degree at most two are sums of squares** (Reznick 2000, §3a): a
-real polynomial of total degree at most `2` that is nonnegative on `σ → ℝ` is a sum
-of squares of polynomials. -/
+/-- *Nonnegative polynomials of degree at most two are sums of squares* (Reznick 2000, §3a): a real
+polynomial of total degree at most $`2` that is nonnegative on $`\sigma \to \mathbb{R}` is a sum of
+squares of polynomials. -/
 theorem isSumSq_of_totalDegree_le_two {f : MvPolynomial σ ℝ} (hf : f.totalDegree ≤ 2)
     (hnn : ∀ x : σ → ℝ, 0 ≤ eval x f) : IsSumSq f := by
   classical

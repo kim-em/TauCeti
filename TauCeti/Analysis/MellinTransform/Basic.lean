@@ -9,110 +9,126 @@ public import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Topology.Instances.Real.TSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic identities for Mellin transforms
 
-For `0 ≤ a`, the Mellin transform of `(Ioi a).indicator f` is the upper Mellin integral
-`∫ u in Ioi a, u ^ (s - 1) • f u`, and it converges exactly when that integrand is integrable
-on `Ioi a`. These identities let a Mellin transform be split into tails over `(0, a]` and
-`(a, ∞)`.
+For $`0 \le a`, the Mellin transform of {forward_lean}`(Set.Ioi (a : ℝ)).indicator (f : ℝ → ℂ)` is
+the upper Mellin integral $`\int_{(a, \infty)} u^{s - 1} f(u) \, du`, and it converges exactly when
+that integrand is integrable on $`(a, \infty)`. These identities let a Mellin transform be split
+into tails over $`(0, a]` and $`(a, \infty)`.
 
-The substitution `t = e^{-u}` turns the Mellin integrand of `f` at `s` into
-`e^{-su} f(e^{-u})` on the whole real line, and the substitution `t ↦ 1/t` relates the Mellin
-transform of `t⁻¹ f(t⁻¹)` at `s` to that of `f` at `1 - s`, and exchanges the Mellin integrals
-over `(0, 1]` and `(1, ∞)`; the substitution `u = x t` moves their common endpoint `1` to `x`.
-Power bounds at `0+` and `+∞` give absolute convergence and holomorphy of these two partial
+The substitution $`t = e^{-u}` turns the Mellin integrand of $`f` at $`s` into $`e^{-su} f(e^{-u})`
+on the whole real line, and the substitution $`t \mapsto 1/t` relates the Mellin transform of
+$`t^{-1} f(t^{-1})` at $`s` to that of $`f` at $`1 - s`, and exchanges the Mellin integrals over
+$`(0, 1]` and $`(1, \infty)`; the substitution $`u = x t` moves their common endpoint $`1` to $`x`.
+Power bounds at $`0+` and $`+\infty` give absolute convergence and holomorphy of these two partial
 Mellin integrals.
 
-The Mellin transform reads a function only on `(0, ∞)`, so functions agreeing almost everywhere
-there have the same transform, with the same convergence. Kernels extended by zero off `(0, ∞)`
-are compared with their unextended forms this way. A finite sum of kernels with absolutely
-convergent Mellin transforms at a common parameter can be transformed term by term. A real-power
-substitution rescales the parameter, and multiplying the kernel by a complex power shifts it.
+The Mellin transform reads a function only on $`(0, \infty)`, so functions agreeing almost
+everywhere there have the same transform, with the same convergence. Kernels extended by zero off
+$`(0, \infty)` are compared with their unextended forms this way. A finite sum of kernels with
+absolutely convergent Mellin transforms at a common parameter can be transformed term by term. A
+real-power substitution rescales the parameter, and multiplying the kernel by a complex power shifts
+it.
 
 ## Main results
 
-* `HasMellin.finsetSum`: finite sums preserve absolute convergence and transform term by term.
-* `HasMellin.comp_rpow`, `HasMellin.cpow_smul`: power substitutions and power weights transport
-  both convergence and the value of the transform; `HasMellin.comp_sq` is the substitution
-  `t ↦ t ^ 2`.
-* `TauCeti.hasMellin_congr_ae`, `TauCeti.hasMellin_congr`: functions agreeing almost everywhere
-  or pointwise on `(0, ∞)` have the same Mellin transform and convergence.
-* `TauCeti.mellinConvergent_indicator_Ioi_iff`: convergence of the Mellin transform of an
+* {forward}`HasMellin.finsetSum`: finite sums preserve absolute convergence and transform term by
+  term.
+* {forward}`HasMellin.comp_rpow`, {forward}`HasMellin.cpow_smul`: power substitutions and power
+  weights transport both convergence and the value of the transform; {forward}`HasMellin.comp_sq` is
+  the substitution $`t \mapsto t^2`.
+* {forward}`TauCeti.hasMellin_congr_ae`, {forward}`TauCeti.hasMellin_congr`: functions agreeing
+  almost everywhere or pointwise on $`(0, \infty)` have the same Mellin transform and convergence.
+* {forward}`TauCeti.mellinConvergent_indicator_Ioi_iff`: convergence of the Mellin transform of an
   upper-tail indicator is integrability of the upper Mellin integrand.
-* `TauCeti.mellin_indicator_Ioi`, `TauCeti.mellin_indicator_Ici`: the Mellin transform of an
-  open or closed upper-tail indicator is the upper Mellin integral.
-* `TauCeti.norm_mellin_indicator_Ioi_le_integral_rpow_mul_norm`: the norm of the upper Mellin
-  integral is bounded by the absolute moment at `Re s`.
-* `TauCeti.mellinConvergent_indicator_iff_of_subset_Ioi`,
-  `TauCeti.mellin_indicator_of_subset_Ioi`: the same for the indicator of any measurable subset of
-  `(0, ∞)`.
-* `TauCeti.mellinConvergent_comp_inv_iff`: the Mellin transform of `t ↦ f t⁻¹` converges at `s`
-  exactly when that of `f` converges at `-s`.
-* `TauCeti.integral_Ioc_cpow_smul_eq_integral_Ioi_comp_inv`,
-  `TauCeti.integrableOn_Ioc_cpow_smul_iff_integrableOn_Ioi_comp_inv`: the substitution `t ↦ t⁻¹`
-  exchanges the Mellin integrals over `(0, 1]` and `(1, ∞)`, with their absolute convergence.
-* `TauCeti.integrableOn_Ioc_cpow_smul_cpow_smul`, `TauCeti.integral_Ioc_cpow_smul_cpow_smul`: for
-  `0 < Re (z + w)`, `∫₀¹ t^{z-1} t^w c dt = c / (z + w)`, with absolute convergence.
-* `MeasureTheory.IntegrableOn.pow_smul_Ioc`, `TauCeti.integrableOn_Ioc_pow_smul_cpow_smul`: on
-  `(0, 1]`, `t ^ m f(t)` is integrable for `f` integrable on `(0, 1]`, and so is
-  `t ^ m t ^ (-k-α) c` for `k + α < m + 1`.
-* `MeasureTheory.IntegrableOn.pow_smul_sub_sum_Ioc`, `TauCeti.integral_Ioc_pow_smul_sub_sum`: on
-  `(0, 1]`, `t ^ m` times the remainder after `j` terms of a power sum `∑ a_k t^{-k-α}`,
-  `j + α < m + 2`, is integrable when `t ^ m f(t)` is, and its integral subtracts the principal
-  parts `a_k / (m + 1 - k - α)`.
-* `TauCeti.continuousOn_sum_cpow_smul`, `TauCeti.locallyIntegrableOn_sum_cpow_smul`,
-  `TauCeti.locallyIntegrableOn_cpow_smul`: finite power sums `∑_{k<n} t^{w_k} c_k` are continuous
-  on `(0, ∞)`, and multiplying by `t^z` keeps local integrability there.
-* `TauCeti.intervalIntegral_cpow_smul_cpow_smul`, `TauCeti.intervalIntegral_cpow_smul_sum`: for
-  `z + w ≠ 0`, `∫_1^R t^{z-1} t^w c dt = (R^{z+w} - 1)/(z + w) c`, and the same termwise for a
-  finite power sum.
-* `TauCeti.integral_Ioc_add_integral_Ioi_eq`: moving the common endpoint of
-  `∫_{(0,1]} F + ∫_{(1,∞)} G` from `1` to `R > 0` adds `∫_1^R (F - G)`.
-* `TauCeti.sum_cpow_smul_cpow_smul_eq_sum_mul_cpow_smul`: rescaling the variable of a finite power
-  sum, `∑ t^{w_k} x^{w_k} c_k = ∑ (x t)^{w_k} c_k` for `0 ≤ x`.
-* `TauCeti.integrableOn_and_integral_kernel_mul_sum_cpow`: finite power sums against a
+* {forward}`TauCeti.mellin_indicator_Ioi`, {forward}`TauCeti.mellin_indicator_Ici`: the Mellin
+  transform of an open or closed upper-tail indicator is the upper Mellin integral.
+* {forward}`TauCeti.norm_mellin_indicator_Ioi_le_integral_rpow_mul_norm`: the norm of the upper
+  Mellin integral is bounded by the absolute moment at $`\operatorname{Re} s`.
+* {forward}`TauCeti.mellinConvergent_indicator_iff_of_subset_Ioi`,
+  {forward}`TauCeti.mellin_indicator_of_subset_Ioi`: the same for the indicator of any measurable
+  subset of $`(0, \infty)`.
+* {forward}`TauCeti.mellinConvergent_comp_inv_iff`: the Mellin transform of $`t \mapsto f t^{-1}`
+  converges at $`s` exactly when that of $`f` converges at $`-s`.
+* {forward}`TauCeti.integral_Ioc_cpow_smul_eq_integral_Ioi_comp_inv`,
+  {forward}`TauCeti.integrableOn_Ioc_cpow_smul_iff_integrableOn_Ioi_comp_inv`: the substitution
+  $`t \mapsto t^{-1}` exchanges the Mellin integrals over $`(0, 1]` and $`(1, \infty)`, with their
+  absolute convergence.
+* {forward}`TauCeti.integrableOn_Ioc_cpow_smul_cpow_smul`,
+  {forward}`TauCeti.integral_Ioc_cpow_smul_cpow_smul`: for $`0 < \operatorname{Re} (z + w)`,
+  $`\int_0^1 t^{z-1} t^w c \, dt = c / (z + w)`, with absolute convergence.
+* {forward}`MeasureTheory.IntegrableOn.pow_smul_Ioc`,
+  {forward}`TauCeti.integrableOn_Ioc_pow_smul_cpow_smul`: on $`(0, 1]`, $`t^m f(t)` is integrable
+  for $`f` integrable on $`(0, 1]`, and so is $`t^m t^{-k-\alpha} c` for $`k + \alpha < m + 1`.
+* {forward}`MeasureTheory.IntegrableOn.pow_smul_sub_sum_Ioc`,
+  {forward}`TauCeti.integral_Ioc_pow_smul_sub_sum`: on $`(0, 1]`, $`t^m` times the remainder after
+  $`j` terms of a power sum $`\sum a_k t^{-k-\alpha}`, $`j + \alpha < m + 2`, is integrable when
+  $`t^m f(t)` is, and its integral subtracts the principal parts $`a_k / (m + 1 - k - \alpha)`.
+* {forward}`TauCeti.continuousOn_sum_cpow_smul`,
+  {forward}`TauCeti.locallyIntegrableOn_sum_cpow_smul`,
+  {forward}`TauCeti.locallyIntegrableOn_cpow_smul`: finite power sums $`\sum_{k<n} t^{w_k} c_k` are
+  continuous on $`(0, \infty)`, and multiplying by $`t^z` keeps local integrability there.
+* {forward}`TauCeti.intervalIntegral_cpow_smul_cpow_smul`,
+  {forward}`TauCeti.intervalIntegral_cpow_smul_sum`: for $`z + w \ne 0`,
+  $`\int_1^R t^{z-1} t^w c dt = (R^{z+w} - 1)/(z + w) c`, and the same termwise for a finite power
+  sum.
+* {forward}`TauCeti.integral_Ioc_add_integral_Ioi_eq`: moving the common endpoint of
+  $`\int_{(0,1]} F + \int_{(1,\infty)} G` from $`1` to $`R > 0` adds $`\int_1^R (F - G)`.
+* {forward}`TauCeti.sum_cpow_smul_cpow_smul_eq_sum_mul_cpow_smul`: rescaling the variable of a
+  finite power sum, $`\sum t^{w_k} x^{w_k} c_k = \sum (x t)^{w_k} c_k` for $`0 \le x`.
+* {forward}`TauCeti.integrableOn_and_integral_kernel_mul_sum_cpow`: finite power sums against a
   dilated kernel are integrable and evaluate termwise at its convergent Mellin moments.
-* `TauCeti.integral_Ioc_cpow_smul_comp_mul_left`, `TauCeti.integral_Ioi_cpow_smul_comp_mul_left`:
-  the substitution `u = x t` turns the Mellin integrals of `t ↦ g (x t)` over `(0, 1]` and
-  `(1, ∞)` into `x^{-z}` times those of `g` over `(0, x]` and `(x, ∞)`.
-* `TauCeti.integrableOn_Ioc_cpow_smul_of_isBigO`, `TauCeti.integrableOn_Ioi_cpow_smul_of_isBigO`,
-  `TauCeti.differentiableAt_integral_Ioc_cpow_smul_of_isBigO`,
-  `TauCeti.differentiableAt_integral_Ioi_cpow_smul_of_isBigO`: absolute convergence and
-  holomorphy of the Mellin integrals over `(0, 1]` and `(1, ∞)` from power bounds.
-* `TauCeti.mellinConvergent_indicator_Ioc_of_isBigO`,
-  `TauCeti.mellinConvergent_indicator_Ioi_of_isBigO`: the half-planes of convergence of the
-  Mellin transforms of the truncations `(Ioc 0 1).indicator f` and `(Ioi 1).indicator f` (DLMF
-  Table 2.5.1).
-* `TauCeti.integrableOn_Ioc_cpow_smul_of_le`, `TauCeti.continuousOn_integral_Ioc_cpow_smul`:
-  absolute convergence and continuity of the Mellin integral over `(0, 1]` on a closed half-plane
-  `σ ≤ Re z` where `t ^ (σ - 1) g(t)` is integrable.
-* `TauCeti.mellin_ofReal_zero`, `TauCeti.mellinConvergent_ofReal_zero_iff`: at `s = 0` the
-  Mellin transform of a real function is the real integral `∫_{(0,∞)} f(x) dx/x`.
-* `MellinConvergent.of_support_inter_Ioi_subset_Icc`: for a function vanishing on `(0, ∞)` off a
-  compact interval `[a, b]` with `0 < a`, convergence at one exponent gives convergence at every
-  exponent.
-* `MellinConvergent.locallyIntegrableOn`: a function whose Mellin transform converges at some
-  exponent is locally integrable on `(0, ∞)`.
-* `MeasureTheory.LocallyIntegrableOn.mellinConvergent_of_isCompact_tsupport_inter_Ioi`,
-  `IsCompact.differentiable_mellin_of_tsupport_inter_Ioi`: a function locally integrable on
-  `(0, ∞)` with compact positive closed support `tsupport f ∩ Ioi 0` is Mellin convergent at every
-  exponent, and the Mellin transform of any function with compact positive closed support is
-  entire.
-* `ContinuousLinearMap.map_mellin`: continuous linear maps commute with convergent Mellin
+* {forward}`TauCeti.integral_Ioc_cpow_smul_comp_mul_left`,
+  {forward}`TauCeti.integral_Ioi_cpow_smul_comp_mul_left`: the substitution $`u = x t` turns the
+  Mellin integrals of $`t \mapsto g(x t)` over $`(0, 1]` and $`(1, \infty)` into $`x^{-z}` times
+  those of $`g` over $`(0, x]` and $`(x, \infty)`.
+* {forward}`TauCeti.integrableOn_Ioc_cpow_smul_of_isBigO`,
+  {forward}`TauCeti.integrableOn_Ioi_cpow_smul_of_isBigO`,
+  {forward}`TauCeti.differentiableAt_integral_Ioc_cpow_smul_of_isBigO`,
+  {forward}`TauCeti.differentiableAt_integral_Ioi_cpow_smul_of_isBigO`: absolute convergence and
+  holomorphy of the Mellin integrals over $`(0, 1]` and $`(1, \infty)` from power bounds.
+* {forward}`TauCeti.mellinConvergent_indicator_Ioc_of_isBigO`,
+  {forward}`TauCeti.mellinConvergent_indicator_Ioi_of_isBigO`: the half-planes of convergence of the
+  Mellin transforms of the truncations {forward_lean}`(Set.Ioc (0 : ℝ) 1).indicator (f : ℝ → ℂ)` and
+  {forward_lean}`(Set.Ioi (1 : ℝ)).indicator (f : ℝ → ℂ)` (DLMF Table 2.5.1).
+* {forward}`TauCeti.integrableOn_Ioc_cpow_smul_of_le`,
+  {forward}`TauCeti.continuousOn_integral_Ioc_cpow_smul`: absolute convergence and continuity of the
+  Mellin integral over $`(0, 1]` on a closed half-plane $`\sigma \le \operatorname{Re} z` where
+  $`t^{\sigma - 1} g(t)` is integrable.
+* {forward}`TauCeti.mellin_ofReal_zero`, {forward}`TauCeti.mellinConvergent_ofReal_zero_iff`: at
+  $`s = 0` the Mellin transform of a real function is the real integral
+  $`\int_{(0,\infty)} f(x) dx/x`.
+* {forward}`MellinConvergent.of_support_inter_Ioi_subset_Icc`: for a function vanishing on
+  $`(0, \infty)` off a compact interval $`[a, b]` with $`0 < a`, convergence at one exponent gives
+  convergence at every exponent.
+* {forward}`MellinConvergent.locallyIntegrableOn`: a function whose Mellin transform converges at
+  some exponent is locally integrable on $`(0, \infty)`.
+* {forward}`MeasureTheory.LocallyIntegrableOn.mellinConvergent_of_isCompact_tsupport_inter_Ioi`,
+  {forward}`IsCompact.differentiable_mellin_of_tsupport_inter_Ioi`: a function locally integrable on
+  $`(0, \infty)` with compact positive closed support
+  {forward_lean}`tsupport (f : ℝ → ℂ) ∩ Set.Ioi 0` is Mellin convergent at every exponent, and the
+  Mellin transform of any function with compact positive closed support is entire.
+* {forward}`ContinuousLinearMap.map_mellin`: continuous linear maps commute with convergent Mellin
   transforms.
-* `TauCeti.mellinConvergent_ofReal_of_support_inter_Ioi_subset_Icc`: a real function vanishing on
-  `(0, ∞)` off a compact interval `[a, b]` with `0 < a`, with `x ↦ f x / x` integrable on
-  `(0, ∞)`, converges at every exponent.
-* `TauCeti.mellinConvergent_iff_integrable_exp_smul`, `TauCeti.mellin_eq_integral_exp_smul`:
-  absolute convergence and value of the Mellin transform in logarithmic coordinates.
-* `TauCeti.mellinConvergent_inv_smul_comp_inv`, `TauCeti.mellin_inv_smul_comp_inv`: the Mellin
-  transform of `t⁻¹ f(t⁻¹)` at `s` is that of `f` at `1 - s`.
-* `TauCeti.mellinConvergent_conj_iff`, `TauCeti.mellin_conj`: the Mellin transform of
-  `t ↦ conj (f t)` at `s` is the conjugate of that of `f` at `conj s`, with the same convergence.
-* `TauCeti.intervalIntegral_mul_exp_comp_exp`: logarithmic coordinates turn a finite real Mellin
-  integral into an exponentially weighted integral.
+* {forward}`TauCeti.mellinConvergent_ofReal_of_support_inter_Ioi_subset_Icc`: a real function
+  vanishing on $`(0, \infty)` off a compact interval $`[a, b]` with $`0 < a`, with
+  $`x \mapsto f x / x` integrable on $`(0, \infty)`, converges at every exponent.
+* {forward}`TauCeti.mellinConvergent_iff_integrable_exp_smul`,
+  {forward}`TauCeti.mellin_eq_integral_exp_smul`: absolute convergence and value of the Mellin
+  transform in logarithmic coordinates.
+* {forward}`TauCeti.mellinConvergent_inv_smul_comp_inv`,
+  {forward}`TauCeti.mellin_inv_smul_comp_inv`: the Mellin transform of $`t^{-1} f(t^{-1})` at $`s`
+  is that of $`f` at $`1 - s`.
+* {forward}`TauCeti.mellinConvergent_conj_iff`, {forward}`TauCeti.mellin_conj`: the Mellin transform
+  of $`t \mapsto \operatorname{conj}(f(t))` at $`s` is the conjugate of that of $`f` at
+  $`\operatorname{conj}(s)`, with the same convergence.
+* {forward}`TauCeti.intervalIntegral_mul_exp_comp_exp`: logarithmic coordinates turn a finite real
+  Mellin integral into an exponentially weighted integral.
 -/
 
 public section
@@ -131,23 +147,23 @@ theorem HasMellin.finsetSum {E ι : Type*} [NormedAddCommGroup E] [NormedSpace �
   · simp only [mellin, Finset.smul_sum, integral_finsetSum t hi]
     exact Finset.sum_congr rfl fun i hit ↦ (h i hit).2
 
-/-- Substituting `t ^ a` for `t` with `a ≠ 0` transports an absolutely convergent Mellin
-transform at `s / a` to one at `s`, with its value scaled by `|a|⁻¹`. -/
+/-- Substituting $`t^a` for $`t` with $`a \ne 0` transports an absolutely convergent Mellin
+transform at $`s / a` to one at {lean}`s`, with its value scaled by {lean}`|a|⁻¹`. -/
 theorem HasMellin.comp_rpow {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {s : ℂ} {a : ℝ} {m : E} (h : HasMellin f (s / a) m) (ha : a ≠ 0) :
     HasMellin (fun t ↦ f (t ^ a)) s (|a|⁻¹ • m) :=
   ⟨(MellinConvergent.comp_rpow ha).mpr h.1, (mellin_comp_rpow f s a).trans (congrArg _ h.2)⟩
 
-/-- Substituting `t ^ 2` for `t` transports an absolutely convergent Mellin transform at `s / 2`
-to one at `s`, with its value halved. -/
+/-- Substituting $`t^2` for $`t` transports an absolutely convergent Mellin transform at $`s / 2`
+to one at {lean}`s`, with its value halved. -/
 theorem HasMellin.comp_sq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {s : ℂ} {m : E} (h : HasMellin f (s / 2) m) :
     HasMellin (fun t ↦ f (t ^ 2)) s ((2⁻¹ : ℝ) • m) := by
   have h2 : HasMellin f (s / ((2 : ℝ) : ℂ)) m := by rwa [ofReal_ofNat]
   simpa only [Real.rpow_two, abs_two] using h2.comp_rpow two_ne_zero
 
-/-- Weighting a kernel by `t ^ a` shifts its absolutely convergent Mellin transform from
-`s + a` to `s`, without changing its value. -/
+/-- Weighting a kernel by $`t^a` shifts its absolutely convergent Mellin transform from
+$`s + a` to {lean}`s`, without changing its value. -/
 theorem HasMellin.cpow_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {s a : ℂ} {m : E} (h : HasMellin f (s + a) m) :
     HasMellin (fun t ↦ (t : ℂ) ^ a • f t) s m :=
@@ -157,7 +173,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Functions that agree almost everywhere on `(0, ∞)` have the same Mellin transform,
+/-- Functions that agree almost everywhere on $`(0, \infty)` have the same Mellin transform,
 with the same convergence. -/
 theorem hasMellin_congr_ae {f g : ℝ → E} (h : f =ᵐ[volume.restrict (Ioi 0)] g) {s : ℂ} {m : E} :
     HasMellin f s m ↔ HasMellin g s m := by
@@ -165,40 +181,41 @@ theorem hasMellin_congr_ae {f g : ℝ → E} (h : f =ᵐ[volume.restrict (Ioi 0)
   simp only [HasMellin, MellinConvergent, IntegrableOn, mellin,
     integrable_congr h', integral_congr_ae h']
 
-/-- Functions that agree on `(0, ∞)` have the same Mellin transform, with the same convergence. -/
+/-- Functions that agree on $`(0, \infty)` have the same Mellin transform, with the same
+convergence. -/
 theorem hasMellin_congr {f g : ℝ → E} (h : EqOn f g (Ioi 0)) {s : ℂ} {m : E} :
     HasMellin f s m ↔ HasMellin g s m :=
   hasMellin_congr_ae (h.eventuallyEq_of_mem (ae_restrict_mem measurableSet_Ioi))
 
-/-- For a measurable `s ⊆ (0, ∞)`, the Mellin transform of `s.indicator f` converges exactly when
-the Mellin integrand of `f` is integrable on `s`. -/
+/-- For a measurable $`s \subseteq (0, \infty)`, the Mellin transform of {lean}`s.indicator f`
+converges exactly when the Mellin integrand of {lean}`f` is integrable on {lean}`s`. -/
 theorem mellinConvergent_indicator_iff_of_subset_Ioi {f : ℝ → E} {s : Set ℝ}
     (hs : MeasurableSet s) (hs0 : s ⊆ Ioi 0) {z : ℂ} :
     MellinConvergent (s.indicator f) z ↔ IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • f t) s := by
   simp_rw [MellinConvergent, ← indicator_smul, integrableOn_indicator_iff hs.nullMeasurableSet,
     inter_eq_left.mpr hs0]
 
-/-- For a measurable `s ⊆ (0, ∞)`, the Mellin transform of `s.indicator f` is the Mellin integral
-of `f` over `s`. -/
+/-- For a measurable $`s \subseteq (0, \infty)`, the Mellin transform of {lean}`s.indicator f` is
+the Mellin integral of {lean}`f` over {lean}`s`. -/
 theorem mellin_indicator_of_subset_Ioi (f : ℝ → E) {s : Set ℝ} (hs : MeasurableSet s)
     (hs0 : s ⊆ Ioi 0) (z : ℂ) :
     mellin (s.indicator f) z = ∫ t : ℝ in s, (t : ℂ) ^ (z - 1) • f t := by
   simp_rw [mellin, ← indicator_smul, setIntegral_indicator hs, inter_eq_right.mpr hs0]
 
-/-- For `0 ≤ a`, the Mellin transform of `(Ioi a).indicator f` converges at `s` exactly when the
-upper Mellin integrand `u ^ (s - 1) • f u` is integrable on `Ioi a`. -/
+/-- For $`0 \le a`, the Mellin transform of {lean}`(Ioi a).indicator f` converges at {lean}`s`
+exactly when the upper Mellin integrand $`u^{s - 1} \cdot f u` is integrable on {lean}`Ioi a`. -/
 theorem mellinConvergent_indicator_Ioi_iff {f : ℝ → E} {a : ℝ} (ha : 0 ≤ a) {s : ℂ} :
     MellinConvergent ((Ioi a).indicator f) s ↔
       IntegrableOn (fun u : ℝ ↦ (u : ℂ) ^ (s - 1) • f u) (Ioi a) :=
   mellinConvergent_indicator_iff_of_subset_Ioi measurableSet_Ioi (Ioi_subset_Ioi ha)
 
-/-- For `0 ≤ a`, the Mellin transform of `(Ioi a).indicator f` is the upper Mellin integral of
-`f` over `Ioi a`. -/
+/-- For $`0 \le a`, the Mellin transform of {lean}`(Ioi a).indicator f` is the upper Mellin integral
+of {lean}`f` over {lean}`Ioi a`. -/
 theorem mellin_indicator_Ioi (f : ℝ → E) {a : ℝ} (ha : 0 ≤ a) (s : ℂ) :
     mellin ((Ioi a).indicator f) s = ∫ (u : ℝ) in Ioi a, (u : ℂ) ^ (s - 1) • f u :=
   mellin_indicator_of_subset_Ioi f measurableSet_Ioi (Ioi_subset_Ioi ha) s
 
-/-- On a measurable subset of the positive half-line the absolute moment at `Re s`
+/-- On a measurable subset of the positive half-line the absolute moment at $`\operatorname{Re} s`
 bounds the norm of the corresponding Mellin integral. -/
 theorem norm_mellin_indicator_le_integral_rpow_mul_norm (f : ℝ → E) {u : Set ℝ}
     (hu : MeasurableSet u) (hu₀ : u ⊆ Ioi 0) (s : ℂ) :
@@ -208,8 +225,8 @@ theorem norm_mellin_indicator_le_integral_rpow_mul_norm (f : ℝ → E) {u : Set
   refine setIntegral_congr_fun hu fun t ht ↦ ?_
   rw [norm_smul, norm_cpow_eq_rpow_re_of_pos (hu₀ ht), sub_re, one_re]
 
-/-- Bound the norm of a truncated Mellin transform by the absolute moment at `Re s`.
-On the imaginary axis this is the `dt / t` mass of the kernel's norm above the cutoff. -/
+/-- Bound the norm of a truncated Mellin transform by the absolute moment at $`\operatorname{Re} s`.
+On the imaginary axis this is the $`dt / t` mass of the kernel's norm above the cutoff. -/
 theorem norm_mellin_indicator_Ioi_le_integral_rpow_mul_norm (f : ℝ → E) {r : ℝ} (hr : 0 ≤ r)
     (s : ℂ) : ‖mellin ((Ioi r).indicator f) s‖ ≤ ∫ t in Ioi r, t ^ (s.re - 1) * ‖f t‖ :=
   norm_mellin_indicator_le_integral_rpow_mul_norm f measurableSet_Ioi (Ioi_subset_Ioi hr) s
@@ -225,15 +242,17 @@ theorem mellin_indicator_Ici (f : ℝ → E) {a : ℝ} (ha : 0 ≤ a) (s : ℂ) 
     (Ioi_ae_eq_Ici (a := a)))] with t ht
   rw [ht]
 
-/-- The Mellin integral of `t ↦ f t⁻¹` converges absolutely at `s` exactly when that of `f`
-converges absolutely at `-s`; this is the convergence companion of `mellin_comp_inv`. -/
+/-- The Mellin integral of $`t \mapsto f t^{-1}` converges absolutely at {lean}`s` exactly when that
+of {lean}`f` converges absolutely at $`-s`; this is the convergence companion of
+{name}`mellin_comp_inv`. -/
 theorem mellinConvergent_comp_inv_iff (f : ℝ → E) (s : ℂ) :
     MellinConvergent (fun t ↦ f t⁻¹) s ↔ MellinConvergent f (-s) := by
   have hs : s / ((-1 : ℝ) : ℂ) = -s := by push_cast; ring
   simpa only [Real.rpow_neg_one, hs] using
     MellinConvergent.comp_rpow (f := f) (s := s) (a := -1) (by norm_num)
 
-/-- Restricting `t ↦ f t⁻¹` to `(1, ∞)` and substituting `t⁻¹` restricts `f` to `(0, 1)`. -/
+/-- Restricting $`t \mapsto f t^{-1}` to $`(1, \infty)` and substituting $`t^{-1}` restricts
+{lean}`f` to $`(0, 1)`. -/
 private theorem indicator_Ioi_one_comp_inv {F : Type*} [Zero F] (f : ℝ → F) :
     (fun t : ℝ ↦ (Ioi 1).indicator (fun u ↦ f u⁻¹) t⁻¹) = (Ioo 0 1).indicator f := by
   ext t
@@ -242,16 +261,16 @@ private theorem indicator_Ioi_one_comp_inv {F : Type*} [Zero F] (f : ℝ → F) 
   · rw [indicator_of_notMem fun h ↦ (inv_nonpos.mpr ht).not_gt (zero_lt_one.trans h),
       indicator_of_notMem fun (h : t ∈ Ioo 0 1) ↦ ht.not_gt h.1]
 
-/-- The substitution `t ↦ t⁻¹` exchanges the Mellin integrals over `(0, 1]` and `(1, ∞)`:
-`∫₀¹ t^{z-1} f(t) dt = ∫₁^∞ t^{-z-1} f(t⁻¹) dt`. -/
+/-- The substitution $`t \mapsto t^{-1}` exchanges the Mellin integrals over $`(0, 1]` and
+$`(1, \infty)`: $`\int_0^1 t^{z-1} f(t) \, dt = \int_1^\infty t^{-z-1} f(t^{-1}) \, dt`. -/
 theorem integral_Ioc_cpow_smul_eq_integral_Ioi_comp_inv (f : ℝ → E) (z : ℂ) :
     ∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (z - 1) • f t = ∫ t : ℝ in Ioi 1, (t : ℂ) ^ (-z - 1) • f t⁻¹ := by
   rw [integral_Ioc_eq_integral_Ioo, ← mellin_indicator_of_subset_Ioi f measurableSet_Ioo
     Ioo_subset_Ioi_self, ← indicator_Ioi_one_comp_inv, mellin_comp_inv,
     mellin_indicator_Ioi _ zero_le_one]
 
-/-- The substitution `t ↦ t⁻¹` exchanges absolute convergence of the Mellin integrals over
-`(0, 1]` and `(1, ∞)`. -/
+/-- The substitution $`t \mapsto t^{-1}` exchanges absolute convergence of the Mellin integrals over
+$`(0, 1]` and $`(1, \infty)`. -/
 theorem integrableOn_Ioc_cpow_smul_iff_integrableOn_Ioi_comp_inv (f : ℝ → E) (z : ℂ) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • f t) (Ioc 0 1) ↔
       IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (-z - 1) • f t⁻¹) (Ioi 1) := by
@@ -259,14 +278,15 @@ theorem integrableOn_Ioc_cpow_smul_iff_integrableOn_Ioi_comp_inv (f : ℝ → E)
     measurableSet_Ioo Ioo_subset_Ioi_self, ← indicator_Ioi_one_comp_inv,
     ← mellinConvergent_indicator_Ioi_iff zero_le_one, mellinConvergent_comp_inv_iff]
 
-/-- For `0 < Re (z + w)`, the function `t ↦ t^{z-1} t^w c` is integrable on `(0, 1]`. -/
+/-- For $`0 < \operatorname{Re} (z + w)`, the function $`t \mapsto t^{z-1} t^w c` is integrable on
+$`(0, 1]`. -/
 theorem integrableOn_Ioc_cpow_smul_cpow_smul {z w : ℂ} (hzw : 0 < (z + w).re) (c : E) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • ((t : ℂ) ^ w • c)) (Ioc 0 1) := by
   have h := ((mellinConvergent_indicator_iff_of_subset_Ioi measurableSet_Ioc
     Ioc_subset_Ioi_self).mp (hasMellin_cpow_Ioc w (by rwa [← add_re])).1).smul_const c
   simpa only [smul_assoc, IntegrableOn] using h
 
-/-- For `0 < Re (z + w)`, `∫₀¹ t^{z-1} t^w c dt = c / (z + w)`. -/
+/-- For $`0 < \operatorname{Re} (z + w)`, $`\int_0^1 t^{z-1} t^w c \, dt = c / (z + w)`. -/
 theorem integral_Ioc_cpow_smul_cpow_smul [CompleteSpace E] {z w : ℂ}
     (hzw : 0 < (z + w).re) (c : E) :
     ∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (z - 1) • ((t : ℂ) ^ w • c) = (z + w)⁻¹ • c := by
@@ -275,7 +295,7 @@ theorem integral_Ioc_cpow_smul_cpow_smul [CompleteSpace E] {z w : ℂ}
   simp_rw [← smul_assoc]
   rw [integral_smul_const, h, one_div]
 
-/-- If `f` is integrable on `(0, 1]`, then so is `t ^ m f(t)`. -/
+/-- If {lean}`f` is integrable on $`(0, 1]`, then so is $`t^m f(t)`. -/
 theorem _root_.MeasureTheory.IntegrableOn.pow_smul_Ioc {f : ℝ → E} (hf : IntegrableOn f (Ioc 0 1))
     (m : ℕ) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ m • f t) (Ioc 0 1) := by
@@ -285,7 +305,7 @@ theorem _root_.MeasureTheory.IntegrableOn.pow_smul_Ioc {f : ℝ → E} (hf : Int
   rw [norm_pow, norm_real, Real.norm_of_nonneg ht.1.le]
   exact pow_le_one₀ ht.1.le ht.2
 
-/-- Near `0`, `t ^ m t ^ (-k-α) c` is integrable on `(0, 1]` for `k + α < m + 1`. -/
+/-- Near $`0`, $`t^m t^{-k-\alpha} c` is integrable on $`(0, 1]` for $`k + \alpha < m + 1`. -/
 theorem integrableOn_Ioc_pow_smul_cpow_smul {α : ℝ} {m k : ℕ} (hkm : (k : ℝ) + α < m + 1)
     (c : E) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ m • ((t : ℂ) ^ (-((k : ℂ) + α)) • c)) (Ioc 0 1) := by
@@ -294,8 +314,8 @@ theorem integrableOn_Ioc_pow_smul_cpow_smul {α : ℝ} {m k : ℕ} (hkm : (k : �
     (fun t _ ↦ ?_) measurableSet_Ioc
   simp only [add_sub_cancel_right, cpow_natCast]
 
-/-- Near `0`, if `t ^ m f(t)` is integrable on `(0, 1]`, then so is `t ^ m` times the remainder
-after `j` terms, `j + α < m + 2`. -/
+/-- Near $`0`, if $`t^m f(t)` is integrable on $`(0, 1]`, then so is $`t^m` times the remainder
+after {lean}`j` terms, $`j + \alpha < m + 2`. -/
 theorem _root_.MeasureTheory.IntegrableOn.pow_smul_sub_sum_Ioc {α : ℝ} {f : ℝ → E} {a : ℕ → E}
     {m : ℕ}
     (h₀ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ m • f t) (Ioc 0 1)) {j : ℕ}
@@ -307,8 +327,9 @@ theorem _root_.MeasureTheory.IntegrableOn.pow_smul_sub_sum_Ioc {α : ℝ} {f : �
   have hk : (k : ℝ) + 1 ≤ j := by exact_mod_cast Finset.mem_range.mp hk
   linarith
 
-/-- Near `0`, integrating `t ^ m` times the remainder after `j` terms, `j + α < m + 2`, over
-`(0, 1]` subtracts from `∫₀¹ tᵐ f(t) dt` the principal parts `a_k / (m + 1 - k - α)`, `k < j`. -/
+/-- Near $`0`, integrating $`t^m` times the remainder after {lean}`j` terms, $`j + \alpha < m + 2`,
+over $`(0, 1]` subtracts from $`\int_0^1 t^m f(t) \, dt` the principal parts
+$`a_k / (m + 1 - k - \alpha)`, $`k < j`. -/
 theorem integral_Ioc_pow_smul_sub_sum [CompleteSpace E] {α : ℝ} {f : ℝ → E} {a : ℕ → E}
     {m : ℕ}
     (h₀ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ m • f t) (Ioc 0 1)) {j : ℕ}
@@ -332,26 +353,27 @@ theorem integral_Ioc_pow_smul_sub_sum [CompleteSpace E] {α : ℝ} {f : ℝ → 
 
 /-! ### Finite power sums and the split point -/
 
-/-- The function `t ↦ ∑_{k<n} t^{w_k} c_k` is continuous on `(0, ∞)`. -/
+/-- The function $`t \mapsto \sum_{k<n} t^{w_k} c_k` is continuous on $`(0, \infty)`. -/
 theorem continuousOn_sum_cpow_smul (w : ℕ → ℂ) (c : ℕ → E) (n : ℕ) :
     ContinuousOn (fun t : ℝ ↦ ∑ k ∈ Finset.range n, (t : ℂ) ^ w k • c k) (Ioi 0) :=
   continuousOn_finsetSum _ fun _ _ _ ht ↦
     ((continuousAt_ofReal_cpow_const _ _ (Or.inr (ne_of_gt ht))).smul
       continuousAt_const).continuousWithinAt
 
-/-- The function `t ↦ ∑_{k<n} t^{w_k} c_k` is locally integrable on `(0, ∞)`. -/
+/-- The function $`t \mapsto \sum_{k<n} t^{w_k} c_k` is locally integrable on $`(0, \infty)`. -/
 theorem locallyIntegrableOn_sum_cpow_smul (w : ℕ → ℂ) (c : ℕ → E) (n : ℕ) :
     LocallyIntegrableOn (fun t : ℝ ↦ ∑ k ∈ Finset.range n, (t : ℂ) ^ w k • c k) (Ioi 0) :=
   (continuousOn_sum_cpow_smul w c n).locallyIntegrableOn measurableSet_Ioi
 
-/-- The function `t ↦ t^z • g t` is locally integrable on `(0, ∞)` when `g` is. -/
+/-- The function $`t \mapsto t^z \cdot g t` is locally integrable on $`(0, \infty)` when {lean}`g`
+is. -/
 theorem locallyIntegrableOn_cpow_smul {g : ℝ → E} (hg : LocallyIntegrableOn g (Ioi 0))
     (z : ℂ) : LocallyIntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ z • g t) (Ioi 0) :=
   hg.continuousOn_smul isOpen_Ioi.isLocallyClosed fun _ ht ↦
     (continuousAt_ofReal_cpow_const _ _ (Or.inr (ne_of_gt ht))).continuousWithinAt
 
-/-- Moving the common endpoint of `∫_{(0,1]} F + ∫_{(1,∞)} G` from `1` to `R > 0` adds
-`∫_1^R (F - G)`. -/
+/-- Moving the common endpoint of $`\int_{(0,1]} F + \int_{(1,\infty)} G` from $`1` to $`R > 0` adds
+$`\int_1^R (F - G)`. -/
 theorem integral_Ioc_add_integral_Ioi_eq {F G : ℝ → E}
     (hF : LocallyIntegrableOn F (Ioi 0)) (hG : LocallyIntegrableOn G (Ioi 0))
     (hF1 : IntegrableOn F (Ioc 0 1)) (hG1 : IntegrableOn G (Ioi 1)) {R : ℝ} (hR : 0 < R) :
@@ -372,7 +394,7 @@ theorem integral_Ioc_add_integral_Ioi_eq {F G : ℝ → E}
     intervalIntegral.integral_sub hFi hGc.intervalIntegrable]
   abel
 
-/-- `∫_1^R t^{z-1} t^w c dt = (R^{z+w} - 1)/(z + w) c` for `R > 0` and `z + w ≠ 0`. -/
+/-- $`\int_1^R t^{z-1} t^w c dt = (R^{z+w} - 1)/(z + w) c` for $`R > 0` and $`z + w \ne 0`. -/
 theorem intervalIntegral_cpow_smul_cpow_smul [CompleteSpace E] {z w : ℂ} (hzw : z + w ≠ 0)
     {R : ℝ} (hR : 0 < R) (c : E) :
     ∫ t in (1 : ℝ)..R, (t : ℂ) ^ (z - 1) • ((t : ℂ) ^ w • c) =
@@ -388,7 +410,7 @@ theorem intervalIntegral_cpow_smul_cpow_smul [CompleteSpace E] {z w : ℂ} (hzw 
   simp only [sub_add_cancel, ofReal_one, one_cpow]
   rw [div_eq_inv_mul]
 
-/-- `∫_1^R t^{z-1} ∑_{k<n} t^{w_k} c_k dt = ∑_{k<n} (R^{z+w_k} - 1)/(z + w_k) c_k`. -/
+/-- $`\int_1^R t^{z-1} \sum_{k<n} t^{w_k} c_k dt = \sum_{k<n} (R^{z+w_k} - 1)/(z + w_k) c_k`. -/
 theorem intervalIntegral_cpow_smul_sum [CompleteSpace E] {z : ℂ} {w : ℕ → ℂ} {n : ℕ}
     (hzw : ∀ k < n, z + w k ≠ 0) {R : ℝ} (hR : 0 < R) (c : ℕ → E) :
     ∫ t in (1 : ℝ)..R, (t : ℂ) ^ (z - 1) • ∑ k ∈ Finset.range n, (t : ℂ) ^ w k • c k =
@@ -402,8 +424,8 @@ theorem intervalIntegral_cpow_smul_sum [CompleteSpace E] {z : ℂ} {w : ℕ → 
       (fun t (ht : t ∈ uIcc 1 R) ↦ ?_) isCompact_uIcc).intervalIntegrable
     exact (lt_min one_pos hR).trans_le ht.1
 
-/-- Rescaling the variable of a finite power sum: for `0 ≤ x`,
-`∑_{k<n} t^{w_k} x^{w_k} c_k = ∑_{k<n} (x t)^{w_k} c_k`. -/
+/-- Rescaling the variable of a finite power sum: for $`0 \le x`,
+$`\sum_{k<n} t^{w_k} x^{w_k} c_k = \sum_{k<n} (x t)^{w_k} c_k`. -/
 theorem sum_cpow_smul_cpow_smul_eq_sum_mul_cpow_smul {x : ℝ} (hx : 0 ≤ x) (w : ℕ → ℂ)
     (c : ℕ → E) (n : ℕ) (t : ℝ) :
     ∑ k ∈ Finset.range n, (t : ℂ) ^ w k • (x : ℂ) ^ w k • c k =
@@ -412,10 +434,11 @@ theorem sum_cpow_smul_cpow_smul_eq_sum_mul_cpow_smul {x : ℝ} (hx : 0 ≤ x) (w
 
 /-! ### Rescaling the variable -/
 
-/-- **Mellin moments of a dilated kernel.** If the Mellin transform of `f` converges at `α s`
-for each `s < N` and `x > 0`, then the dilated kernel `f(xt)` is integrable on `(0, ∞)` against
-`∑_{s<N} c_s t^{α_s - 1}`, and the integral is `∑_{s<N} x^{-α_s} 𝓜f(α_s) c_s`.
-Mellin convergence includes a.e. strong measurability of each weighted kernel. -/
+/-- *Mellin moments of a dilated kernel.* If the Mellin transform of {lean}`f` converges at
+$`\alpha s` for each $`s < N` and $`x > 0`, then the dilated kernel $`f(xt)` is integrable on
+$`(0, \infty)` against $`\sum_{s<N} c_s t^{\alpha_s - 1}`, and the integral is
+$`\sum_{s<N} x^{-\alpha_s} \mathcal{M}f(\alpha_s) c_s`. Mellin convergence includes a.e. strong
+measurability of each weighted kernel. -/
 theorem integrableOn_and_integral_kernel_mul_sum_cpow {f : ℝ → ℂ} {x : ℝ} {α c : ℕ → ℂ} {N : ℕ}
     (hM : ∀ s < N, MellinConvergent f (α s))
     (hx : 0 < x) :
@@ -445,8 +468,8 @@ theorem integrableOn_and_integral_kernel_mul_sum_cpow {f : ℝ → ℂ} {x : ℝ
 
 
 
-/-- Rescaling the argument multiplies the Mellin integrand by a power: for `x > 0`,
-`t^{z-1} g(xt) = (x^{-z} x) ((xt)^{z-1} g(xt))`. -/
+/-- Rescaling the argument multiplies the Mellin integrand by a power: for $`x > 0`,
+$`t^{z-1} g(xt) = (x^{-z} x) ((xt)^{z-1} g(xt))`. -/
 private theorem cpow_smul_comp_mul_left (g : ℝ → E) (z : ℂ) {x : ℝ} (hx : 0 < x) (t : ℝ) :
     (t : ℂ) ^ (z - 1) • g (x * t) =
       ((x : ℂ) ^ (-z) * x) • (((x * t : ℝ) : ℂ) ^ (z - 1) • g (x * t)) := by
@@ -456,8 +479,8 @@ private theorem cpow_smul_comp_mul_left (g : ℝ → E) (z : ℂ) {x : ℝ} (hx 
   congr 1
   field_simp
 
-/-- The factor `x^{-z} x` of `cpow_smul_comp_mul_left` absorbs the Jacobian `x⁻¹` of the
-substitution `u = x t`. -/
+/-- The factor $`x^{-z} x` of {name}`cpow_smul_comp_mul_left` absorbs the Jacobian $`x^{-1}` of the
+substitution $`u = x t`. -/
 private theorem cpow_neg_mul_smul_inv_smul (z : ℂ) {x : ℝ} (hx : x ≠ 0) (v : E) :
     ((x : ℂ) ^ (-z) * x) • (x⁻¹ • v) = (x : ℂ) ^ (-z) • v := by
   have hx0 : (x : ℂ) ≠ 0 := ofReal_ne_zero.mpr hx
@@ -466,8 +489,8 @@ private theorem cpow_neg_mul_smul_inv_smul (z : ℂ) {x : ℝ} (hx : x ≠ 0) (v
   push_cast
   field_simp
 
-/-- For `x > 0`, the Mellin integral over `(0, 1]` of `t ↦ g (x t)` is `x^{-z}` times the Mellin
-integral of `g` over `(0, x]`. -/
+/-- For $`x > 0`, the Mellin integral over $`(0, 1]` of $`t \mapsto g(x t)` is $`x^{-z}` times the
+Mellin integral of {lean}`g` over $`(0, x]`. -/
 theorem integral_Ioc_cpow_smul_comp_mul_left (g : ℝ → E) (z : ℂ) {x : ℝ} (hx : 0 < x) :
     ∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (z - 1) • g (x * t) =
       (x : ℂ) ^ (-z) • ∫ u : ℝ in Ioc 0 x, (u : ℂ) ^ (z - 1) • g u := by
@@ -477,8 +500,8 @@ theorem integral_Ioc_cpow_smul_comp_mul_left (g : ℝ → E) (z : ℂ) {x : ℝ}
     mul_zero, mul_one, intervalIntegral.integral_of_le hx.le,
     cpow_neg_mul_smul_inv_smul z hx.ne']
 
-/-- For `x > 0`, the Mellin integral over `(1, ∞)` of `t ↦ g (x t)` is `x^{-z}` times the Mellin
-integral of `g` over `(x, ∞)`. -/
+/-- For $`x > 0`, the Mellin integral over $`(1, \infty)` of $`t \mapsto g(x t)` is $`x^{-z}` times
+the Mellin integral of {lean}`g` over $`(x, \infty)`. -/
 theorem integral_Ioi_cpow_smul_comp_mul_left (g : ℝ → E) (z : ℂ) {x : ℝ} (hx : 0 < x) :
     ∫ t : ℝ in Ioi 1, (t : ℂ) ^ (z - 1) • g (x * t) =
       (x : ℂ) ^ (-z) • ∫ u : ℝ in Ioi x, (u : ℂ) ^ (z - 1) • g u := by
@@ -486,7 +509,7 @@ theorem integral_Ioi_cpow_smul_comp_mul_left (g : ℝ → E) (z : ℂ) {x : ℝ}
     integral_smul, integral_comp_mul_left_Ioi (fun u : ℝ ↦ (u : ℂ) ^ (z - 1) • g u) 1 hx,
     mul_one, cpow_neg_mul_smul_inv_smul z hx.ne']
 
-/-! ### Mellin integrals over `(0, 1]` and `(1, ∞)` from power bounds -/
+/-! ### Mellin integrals over $`(0, 1]` and $`(1, \infty)` from power bounds -/
 
 section Truncated
 
@@ -496,8 +519,8 @@ open scoped Topology
 variable {g : ℝ → E}
 
 omit [NormedSpace ℂ E] in
-/-- The restriction of `g` to `(0, 1]` keeps the Mellin hypotheses of `g` at `0+` and has every
-power decay at `+∞`. -/
+/-- The restriction of {lean}`g` to $`(0, 1]` keeps the Mellin hypotheses of {lean}`g` at $`0+` and
+has every power decay at $`+\infty`. -/
 private theorem indicator_Ioc_mellin_hyp (hg : LocallyIntegrableOn g (Ioi 0)) {b : ℝ}
     (hg0 : g =O[𝓝[>] 0] (· ^ (-b))) (a : ℝ) :
     LocallyIntegrableOn ((Ioc 0 1).indicator g) (Ioi 0) ∧
@@ -514,8 +537,8 @@ private theorem indicator_Ioc_mellin_hyp (hg : LocallyIntegrableOn g (Ioi 0)) {b
     exact (indicator_of_mem (Ioo_subset_Ioc_self ht) g).symm
 
 omit [NormedSpace ℂ E] in
-/-- The restriction of `g` to `(1, ∞)` keeps the Mellin hypotheses of `g` at `+∞` and has every
-power bound at `0+`. -/
+/-- The restriction of {lean}`g` to $`(1, \infty)` keeps the Mellin hypotheses of {lean}`g` at
+$`+\infty` and has every power bound at $`0+`. -/
 private theorem indicator_Ioi_mellin_hyp (hg : LocallyIntegrableOn g (Ioi 0)) {a : ℝ}
     (hg1 : g =O[atTop] (· ^ (-a))) (b : ℝ) :
     LocallyIntegrableOn ((Ioi 1).indicator g) (Ioi 0) ∧
@@ -531,8 +554,8 @@ private theorem indicator_Ioi_mellin_hyp (hg : LocallyIntegrableOn g (Ioi 0)) {a
     filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with t ht
     exact (indicator_of_notMem (fun (h : 1 < t) ↦ ht.2.not_gt h) g).symm
 
-/-- The Mellin integral over `(0, 1]` converges absolutely on `b < Re z` when the function is
-locally integrable on `(0, ∞)` and `O(t^{-b})` as `t → 0+`. -/
+/-- The Mellin integral over $`(0, 1]` converges absolutely on $`b < \operatorname{Re} z` when the
+function is locally integrable on $`(0, \infty)` and $`O(t^{-b})` as $`t \to 0+`. -/
 theorem integrableOn_Ioc_cpow_smul_of_isBigO (hg : LocallyIntegrableOn g (Ioi 0)) {b : ℝ}
     (hg0 : g =O[𝓝[>] 0] (· ^ (-b))) {z : ℂ} (hz : b < z.re) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • g t) (Ioc 0 1) := by
@@ -540,8 +563,8 @@ theorem integrableOn_Ioc_cpow_smul_of_isBigO (hg : LocallyIntegrableOn g (Ioi 0)
   exact (mellinConvergent_indicator_iff_of_subset_Ioi measurableSet_Ioc Ioc_subset_Ioi_self).mp
     (mellinConvergent_of_isBigO_rpow h₁ h₂ (lt_add_one _) h₃ hz)
 
-/-- The Mellin integral over `(1, ∞)` converges absolutely on `Re z < a` when the function is
-locally integrable on `(0, ∞)` and `O(t^{-a})` as `t → +∞`. -/
+/-- The Mellin integral over $`(1, \infty)` converges absolutely on $`\operatorname{Re} z < a` when
+the function is locally integrable on $`(0, \infty)` and $`O(t^{-a})` as $`t \to +\infty`. -/
 theorem integrableOn_Ioi_cpow_smul_of_isBigO (hg : LocallyIntegrableOn g (Ioi 0)) {a : ℝ}
     (hg1 : g =O[atTop] (· ^ (-a))) {z : ℂ} (hz : z.re < a) :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • g t) (Ioi 1) := by
@@ -549,26 +572,26 @@ theorem integrableOn_Ioi_cpow_smul_of_isBigO (hg : LocallyIntegrableOn g (Ioi 0)
   exact (mellinConvergent_indicator_iff_of_subset_Ioi measurableSet_Ioi
     (Ioi_subset_Ioi zero_le_one)).mp (mellinConvergent_of_isBigO_rpow h₁ h₂ hz h₃ (sub_one_lt _))
 
-/-- **DLMF Table 2.5.1, first row.** If `f` is locally integrable on `(0, ∞)` and
-`f(t) = O(t^α)` as `t → 0+`, the Mellin transform of the truncation `f₁ = (Ioc 0 1).indicator f`
-converges absolutely on `Re z > -α`. -/
+/-- *DLMF Table 2.5.1, first row.* If {lean}`f` is locally integrable on $`(0, \infty)` and
+$`f(t) = O(t^{\alpha})` as $`t \to 0+`, the Mellin transform of the truncation $`f_1` =
+{lean}`(Ioc (0 : ℝ) 1).indicator f` converges absolutely on $`\operatorname{Re} z > -\alpha`. -/
 theorem mellinConvergent_indicator_Ioc_of_isBigO {f : ℝ → E} (hf : LocallyIntegrableOn f (Ioi 0))
     {α : ℝ} (hf0 : f =O[𝓝[>] 0] (· ^ α)) {z : ℂ} (hz : -α < z.re) :
     MellinConvergent ((Ioc 0 1).indicator f) z :=
   (mellinConvergent_indicator_iff_of_subset_Ioi measurableSet_Ioc Ioc_subset_Ioi_self).mpr
     (integrableOn_Ioc_cpow_smul_of_isBigO hf (by rwa [neg_neg]) hz)
 
-/-- **DLMF Table 2.5.1, second row.** If `f` is locally integrable on `(0, ∞)` and
-`f(t) = O(t^{-b})` as `t → +∞`, the Mellin transform of the truncation
-`f₂ = (Ioi 1).indicator f` converges absolutely on `Re z < b`. -/
+/-- *DLMF Table 2.5.1, second row.* If {lean}`f` is locally integrable on $`(0, \infty)` and
+$`f(t) = O(t^{-b})` as $`t \to +\infty`, the Mellin transform of the truncation
+$`f_2` = {lean}`(Ioi (1 : ℝ)).indicator f` converges absolutely on $`\operatorname{Re} z < b`. -/
 theorem mellinConvergent_indicator_Ioi_of_isBigO {f : ℝ → E} (hf : LocallyIntegrableOn f (Ioi 0))
     {b : ℝ} (hf1 : f =O[atTop] (· ^ (-b))) {z : ℂ} (hz : z.re < b) :
     MellinConvergent ((Ioi 1).indicator f) z :=
   (mellinConvergent_indicator_Ioi_iff zero_le_one).mpr
     (integrableOn_Ioi_cpow_smul_of_isBigO hf hf1 hz)
 
-/-- The Mellin integral over `(0, 1]` is holomorphic on `b < Re z` when the function is locally
-integrable on `(0, ∞)` and `O(t^{-b})` as `t → 0+`. -/
+/-- The Mellin integral over $`(0, 1]` is holomorphic on $`b < \operatorname{Re} z` when the
+function is locally integrable on $`(0, \infty)` and $`O(t^{-b})` as $`t \to 0+`. -/
 theorem differentiableAt_integral_Ioc_cpow_smul_of_isBigO (hg : LocallyIntegrableOn g (Ioi 0))
     {b : ℝ} (hg0 : g =O[𝓝[>] 0] (· ^ (-b))) {z : ℂ} (hz : b < z.re) :
     DifferentiableAt ℂ (fun w : ℂ ↦ ∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (w - 1) • g t) z := by
@@ -577,9 +600,9 @@ theorem differentiableAt_integral_Ioc_cpow_smul_of_isBigO (hg : LocallyIntegrabl
   rwa [show mellin ((Ioc 0 1).indicator g) = _ from
     funext (mellin_indicator_of_subset_Ioi g measurableSet_Ioc Ioc_subset_Ioi_self)] at h
 
-/-- If `t ^ (σ - 1) g(t)` is integrable on `(0, 1]`, then `g` is a.e. strongly measurable there,
-since the weight vanishes nowhere on `(0, 1]`, and for `σ ≤ Re z` the Mellin integrand at `z` is
-dominated by `‖t ^ (σ - 1) g(t)‖`. -/
+/-- If $`t^{\sigma - 1} g(t)` is integrable on $`(0, 1]`, then {lean}`g` is a.e. strongly measurable
+there, since the weight vanishes nowhere on $`(0, 1]`, and for $`\sigma \le \operatorname{Re} z` the
+Mellin integrand at $`z` is dominated by $`\|t^{\sigma - 1} g(t)\|`. -/
 private theorem aestronglyMeasurable_and_norm_cpow_smul_le {σ : ℝ}
     (hσ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ ((σ : ℂ) - 1) • g t) (Ioc 0 1)) :
     AEStronglyMeasurable g (volume.restrict (Ioc 0 1)) ∧
@@ -595,8 +618,9 @@ private theorem aestronglyMeasurable_and_norm_cpow_smul_le {σ : ℝ}
     exact mul_le_mul_of_nonneg_right
       (Real.rpow_le_rpow_of_exponent_ge ht0 ht1 (by linarith)) (norm_nonneg _)
 
-/-- The Mellin integral over `(0, 1]` converges absolutely on the closed half-plane `σ ≤ Re z`
-when it does at `σ`: there `‖t ^ (z - 1) g(t)‖ ≤ ‖t ^ (σ - 1) g(t)‖`. -/
+/-- The Mellin integral over $`(0, 1]` converges absolutely on the closed half-plane
+$`\sigma \le \operatorname{Re} z` when it does at {lean}`σ`: there
+$`\|t^{z - 1} g(t)\| \le \|t^{\sigma - 1} g(t)\|`. -/
 theorem integrableOn_Ioc_cpow_smul_of_le {σ : ℝ}
     (hσ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ ((σ : ℂ) - 1) • g t) (Ioc 0 1)) {z : ℂ}
     (hz : σ ≤ z.re) : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (z - 1) • g t) (Ioc 0 1) :=
@@ -604,8 +628,9 @@ theorem integrableOn_Ioc_cpow_smul_of_le {σ : ℝ}
     (aestronglyMeasurable_and_norm_cpow_smul_le hσ).1)
     ((aestronglyMeasurable_and_norm_cpow_smul_le hσ).2 z hz)
 
-/-- The Mellin integral over `(0, 1]` is continuous on the closed half-plane `σ ≤ Re z` when
-`t ^ (σ - 1) g(t)` is integrable on `(0, 1]`: there `‖t ^ (z - 1) g(t)‖ ≤ ‖t ^ (σ - 1) g(t)‖`. -/
+/-- The Mellin integral over $`(0, 1]` is continuous on the closed half-plane
+$`\sigma \le \operatorname{Re} z` when $`t^{\sigma - 1} g(t)` is integrable on $`(0, 1]`: there
+$`\|t^{z - 1} g(t)\| \le \|t^{\sigma - 1} g(t)\|`. -/
 theorem continuousOn_integral_Ioc_cpow_smul {σ : ℝ}
     (hσ : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ ((σ : ℂ) - 1) • g t) (Ioc 0 1)) :
     ContinuousOn (fun z : ℂ ↦ ∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (z - 1) • g t) {z | σ ≤ z.re} := by
@@ -615,8 +640,8 @@ theorem continuousOn_integral_Ioc_cpow_smul {σ : ℝ}
   exact ((continuous_id.sub continuous_const).const_cpow
     (Or.inl (ofReal_ne_zero.mpr ht.1.ne'))).continuousOn.smul continuousOn_const
 
-/-- The Mellin integral over `(1, ∞)` is holomorphic on `Re z < a` when the function is locally
-integrable on `(0, ∞)` and `O(t^{-a})` as `t → +∞`. -/
+/-- The Mellin integral over $`(1, \infty)` is holomorphic on $`\operatorname{Re} z < a` when the
+function is locally integrable on $`(0, \infty)` and $`O(t^{-a})` as $`t \to +\infty`. -/
 theorem differentiableAt_integral_Ioi_cpow_smul_of_isBigO (hg : LocallyIntegrableOn g (Ioi 0))
     {a : ℝ} (hg1 : g =O[atTop] (· ^ (-a))) {z : ℂ} (hz : z.re < a) :
     DifferentiableAt ℂ (fun w : ℂ ↦ ∫ t : ℝ in Ioi 1, (t : ℂ) ^ (w - 1) • g t) z := by
@@ -627,16 +652,16 @@ theorem differentiableAt_integral_Ioi_cpow_smul_of_isBigO (hg : LocallyIntegrabl
 
 end Truncated
 
-/-- For a real function `f`, the Mellin transform of `f` at `0` is the real integral
-`∫_{(0,∞)} f(x) dx/x`. -/
+/-- For a real function {lean}`f`, the Mellin transform of {lean}`f` at $`0` is the real integral
+$`\int_{(0,\infty)} f(x) dx/x`. -/
 theorem mellin_ofReal_zero (f : ℝ → ℝ) :
     mellin (fun x ↦ (f x : ℂ)) 0 = ((∫ x in Ioi 0, f x / x : ℝ) : ℂ) := by
   rw [mellin, ← integral_complex_ofReal]
   refine setIntegral_congr_fun measurableSet_Ioi fun x _ ↦ ?_
   simp [cpow_neg_one, div_eq_inv_mul]
 
-/-- For a real function `f`, absolute convergence of the Mellin transform at `0` is
-integrability of `x ↦ f x / x` on `(0, ∞)`. -/
+/-- For a real function {lean}`f`, absolute convergence of the Mellin transform at $`0` is
+integrability of $`x \mapsto f x / x` on $`(0, \infty)`. -/
 theorem mellinConvergent_ofReal_zero_iff (f : ℝ → ℝ) :
     MellinConvergent (fun x ↦ (f x : ℂ)) 0 ↔ IntegrableOn (fun x ↦ f x / x) (Ioi 0) := by
   rw [MellinConvergent, integrableOn_congr_fun (g := fun x ↦ ((f x / x : ℝ) : ℂ))
@@ -653,8 +678,8 @@ private lemma exp_smul_cpow_smul_comp_neg (f : ℝ → E) (s : ℂ) (u : ℝ) :
   push_cast
   ring
 
-/-- Under the substitution `t = e^{-u}`, absolute Mellin convergence of `f` at `s` is
-integrability of `u ↦ e^{-su} f(e^{-u})` on the real line. -/
+/-- Under the substitution $`t = e^{-u}`, absolute Mellin convergence of {lean}`f` at {lean}`s` is
+integrability of $`u \mapsto e^{-su} f(e^{-u})` on the real line. -/
 theorem mellinConvergent_iff_integrable_exp_smul (f : ℝ → E) (s : ℂ) :
     MellinConvergent f s ↔ Integrable (fun u : ℝ ↦ cexp (-s * u) • f (Real.exp (-u))) := by
   rw [MellinConvergent, ← integrable_comp_exp,
@@ -667,7 +692,8 @@ theorem mellinConvergent_ofReal_iff_integrable_exp_smul (f : ℝ → E) (c : ℝ
   rw [mellinConvergent_iff_integrable_exp_smul]
   simp only [← Complex.ofReal_neg, ← Complex.ofReal_mul, ← ofReal_exp, Complex.coe_smul]
 
-/-- The Mellin transform in logarithmic coordinates: `𝓜f(s) = ∫_ℝ e^{-su} f(e^{-u}) du`. -/
+/-- The Mellin transform in logarithmic coordinates:
+$`\mathcal{M}f(s) = \int_{\mathbb{R}} e^{-su} f(e^{-u}) \, du`. -/
 theorem mellin_eq_integral_exp_smul (f : ℝ → E) (s : ℂ) :
     mellin f s = ∫ u : ℝ, cexp (-s * u) • f (Real.exp (-u)) := by
   calc mellin f s = ∫ x : ℝ, Real.exp x • ((Real.exp x : ℂ) ^ (s - 1) • f (Real.exp x)) :=
@@ -680,8 +706,8 @@ theorem mellin_eq_integral_exp_smul (f : ℝ → E) (s : ℂ) :
         exact h.symm
     _ = _ := by simp only [exp_smul_cpow_smul_comp_neg]
 
-/-- If the Mellin transform of `f` converges absolutely at `1 - s`, then that of
-`t ↦ t⁻¹ f(t⁻¹)` converges absolutely at `s`. -/
+/-- If the Mellin transform of {lean}`f` converges absolutely at $`1 - s`, then that of
+$`t \mapsto t^{-1} f(t^{-1})` converges absolutely at {lean}`s`. -/
 theorem mellinConvergent_inv_smul_comp_inv {f : ℝ → E} {s : ℂ}
     (hf : MellinConvergent f (1 - s)) :
     MellinConvergent (fun t : ℝ ↦ (t : ℂ)⁻¹ • f t⁻¹) s := by
@@ -691,30 +717,30 @@ theorem mellinConvergent_inv_smul_comp_inv {f : ℝ → E} {s : ℂ}
     (MellinConvergent.cpow_smul (f := fun t ↦ f t⁻¹) (s := s) (a := -1)).mpr
       (by rwa [← sub_eq_add_neg])
 
-/-- The Mellin transform of `t ↦ t⁻¹ f(t⁻¹)` at `s` is the Mellin transform of `f` at
-`1 - s`. -/
+/-- The Mellin transform of $`t \mapsto t^{-1} f(t^{-1})` at {lean}`s` is the Mellin transform of
+{lean}`f` at $`1 - s`. -/
 theorem mellin_inv_smul_comp_inv (f : ℝ → E) (s : ℂ) :
     mellin (fun t : ℝ ↦ (t : ℂ)⁻¹ • f t⁻¹) s = mellin f (1 - s) := by
   have h := mellin_cpow_smul (fun t ↦ f t⁻¹) s (-1)
   simp only [cpow_neg_one] at h
   rw [h, mellin_comp_inv, neg_add, neg_neg, ← sub_eq_neg_add]
 
-/-- On `(0, ∞)` the Mellin integrand of `t ↦ conj (f t)` at `s` is the conjugate of the Mellin
-integrand of `f` at `conj s`. -/
+/-- On $`(0, \infty)` the Mellin integrand of $`t \mapsto \operatorname{conj}(f(t))` at {lean}`s` is
+the conjugate of the Mellin integrand of {lean}`f` at {lean}`conj s`. -/
 private theorem cpow_sub_one_mul_conj {t : ℝ} (ht : 0 ≤ t) (f : ℝ → ℂ) (s : ℂ) :
     (t : ℂ) ^ (s - 1) • conj (f t) = conj ((t : ℂ) ^ (conj s - 1) • f t) := by
   rw [smul_eq_mul, smul_eq_mul, map_mul, ← ofReal_cpow_conj ht, map_sub, map_one, conj_conj]
 
-/-- The Mellin integral of `t ↦ conj (f t)` converges absolutely at `s` exactly when that of `f`
-converges absolutely at `conj s`. -/
+/-- The Mellin integral of $`t \mapsto \operatorname{conj}(f(t))` converges absolutely at {lean}`s`
+exactly when that of {lean}`f` converges absolutely at {lean}`conj s`. -/
 theorem mellinConvergent_conj_iff (f : ℝ → ℂ) (s : ℂ) :
     MellinConvergent (fun t ↦ conj (f t)) s ↔ MellinConvergent f (conj s) := by
   rw [MellinConvergent, integrableOn_congr_fun (fun t ht ↦ cpow_sub_one_mul_conj
     (le_of_lt ht) f s) measurableSet_Ioi]
   exact LinearIsometryEquiv.integrable_comp_iff conjLIE
 
-/-- The Mellin transform of `t ↦ conj (f t)` at `s` is the conjugate of the Mellin transform of
-`f` at `conj s`. -/
+/-- The Mellin transform of $`t \mapsto \operatorname{conj}(f(t))` at {lean}`s` is the conjugate of
+the Mellin transform of {lean}`f` at {lean}`conj s`. -/
 theorem mellin_conj (f : ℝ → ℂ) (s : ℂ) :
     mellin (fun t ↦ conj (f t)) s = conj (mellin f (conj s)) := by
   rw [mellin, mellin, ← integral_conj]
@@ -736,8 +762,8 @@ theorem intervalIntegral_mul_exp_comp_exp (f : ℝ → ℝ) (a b θ : ℝ) :
 
 end TauCeti
 
-/-- A function vanishing on `(0, ∞)` off a compact interval `[a, b]` with `0 < a`, whose Mellin
-transform converges absolutely at one exponent, converges absolutely at every exponent. -/
+/-- A function vanishing on $`(0, \infty)` off a compact interval $`[a, b]` with $`0 < a`, whose
+Mellin transform converges absolutely at one exponent, converges absolutely at every exponent. -/
 theorem MellinConvergent.of_support_inter_Ioi_subset_Icc {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℝ → E} {a b : ℝ} (ha : 0 < a)
     (hf : Function.support f ∩ Ioi 0 ⊆ Icc a b)
@@ -751,8 +777,8 @@ theorem MellinConvergent.of_support_inter_Ioi_subset_Icc {E : Type*} [NormedAddC
   · rw [smul_smul, ← cpow_add _ _ (ofReal_ne_zero.mpr (ha.trans_le ht.1).ne'), sub_add_sub_cancel]
   · rw [Function.notMem_support.mp fun h ↦ ht.2 (hf ⟨h, ht.1⟩), smul_zero]
 
-/-- A function locally integrable on `(0, ∞)` whose positive closed support `tsupport f ∩ Ioi 0`
-is compact is Mellin convergent at every exponent. -/
+/-- A function locally integrable on $`(0, \infty)` whose positive closed support
+{lean}`tsupport f ∩ Ioi 0` is compact is Mellin convergent at every exponent. -/
 theorem MeasureTheory.LocallyIntegrableOn.mellinConvergent_of_isCompact_tsupport_inter_Ioi
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℝ → E}
     (hf : LocallyIntegrableOn f (Ioi 0)) (hc : IsCompact (tsupport f ∩ Ioi 0)) (s : ℂ) :
@@ -764,7 +790,7 @@ theorem MeasureTheory.LocallyIntegrableOn.mellinConvergent_of_isCompact_tsupport
       (Asymptotics.isBigO_zero _ _)) (by linarith)
 
 /-- A function whose Mellin transform converges at some exponent is locally integrable on
-`(0, ∞)`. -/
+$`(0, \infty)`. -/
 theorem MellinConvergent.locallyIntegrableOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : ℝ → E} {s : ℂ} (h : MellinConvergent f s) : LocallyIntegrableOn f (Ioi 0) :=
   (TauCeti.locallyIntegrableOn_cpow_smul (IntegrableOn.locallyIntegrableOn h) (1 - s)).congr <| by
@@ -773,9 +799,9 @@ theorem MellinConvergent.locallyIntegrableOn {E : Type*} [NormedAddCommGroup E] 
     rw [← mul_smul, ← Complex.cpow_add _ _ this, show 1 - s + (s - 1) = 0 by ring,
       Complex.cpow_zero, one_smul]
 
-/-- The Mellin transform of a function with compact positive closed support is entire. If `f` is not
-locally integrable on `(0, ∞)`, then no `t ↦ t ^ (s - 1) • f t` is integrable there, so the Mellin
-transform is the zero function. -/
+/-- The Mellin transform of a function with compact positive closed support is entire. If {lean}`f`
+is not locally integrable on $`(0, \infty)`, then no $`t \mapsto t^{s - 1} \cdot f t` is integrable
+there, so the Mellin transform is the zero function. -/
 theorem IsCompact.differentiable_mellin_of_tsupport_inter_Ioi
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℝ → E}
     (hc : IsCompact (tsupport f ∩ Ioi 0)) : Differentiable ℂ (mellin f) := by
@@ -801,8 +827,8 @@ theorem ContinuousLinearMap.map_mellin {E F : Type*} [NormedAddCommGroup E] [Nor
 
 namespace TauCeti
 
-/-- A real function vanishing on `(0, ∞)` off a compact interval `[a, b]` with `0 < a`, with
-`x ↦ f x / x` integrable on `(0, ∞)`, is Mellin convergent at every exponent. -/
+/-- A real function vanishing on $`(0, \infty)` off a compact interval $`[a, b]` with $`0 < a`, with
+$`x \mapsto f x / x` integrable on $`(0, \infty)`, is Mellin convergent at every exponent. -/
 theorem mellinConvergent_ofReal_of_support_inter_Ioi_subset_Icc {f : ℝ → ℝ} {a b : ℝ}
     (ha : 0 < a) (hf : Function.support f ∩ Ioi 0 ⊆ Icc a b)
     (hfi : IntegrableOn (fun x ↦ f x / x) (Ioi 0)) (s : ℂ) :

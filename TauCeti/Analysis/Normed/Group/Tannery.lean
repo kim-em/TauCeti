@@ -10,44 +10,49 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dominated convergence: `ℓ^r` norms, suprema and power series
+# Dominated convergence: $`\mathcal{l}^r` norms, suprema and power series
 
-Tannery's theorem (`tendsto_tsum_of_dominated_convergence`) passes a limit through a series whose
-terms are dominated by a summable sequence. This file records its consequences in two groups.
+Tannery's theorem ({name}`tendsto_tsum_of_dominated_convergence`) passes a limit through a series
+whose terms are dominated by a summable sequence. This file records its consequences in two groups.
 
-## `ℓ^r` norms and suprema
+## $`\mathcal{l}^r` norms and suprema
 
-For families `b t j ≥ 0` of real numbers dominated by a sequence `a j` and tending to `0`
+For families $`b t j \ge 0` of real numbers dominated by a sequence $`a(j)` and tending to $`0`
 termwise:
 
-* `TauCeti.tendsto_tsum_rpow_rpow_of_dominated`: if `∑ⱼ (a j)^r < ∞`, `r > 0`, then the `ℓ^r` norms
-  `(∑ⱼ (b t j)^r)^{1/r}` tend to `0`;
-* `TauCeti.tendsto_iSup_of_dominated`: if `a j → 0`, then the suprema `⨆ⱼ b t j` tend to `0`.
+* {forward}`TauCeti.tendsto_tsum_rpow_rpow_of_dominated`: if $`\sum_j a(j)^r < \infty`, $`r > 0`,
+  then the $`\mathcal{l}^r` norms $`\left(\sum_j b(t, j)^r\right)^{1/r}` tend to $`0`;
+* {forward}`TauCeti.tendsto_iSup_of_dominated`: if $`a j \to 0`, then the suprema $`\sup_j b(t, j)`
+  tend to $`0`.
 
-Applied to the weighted Littlewood–Paley blocks of `T t u - u`, these show that operators `T t`
-converging blockwise and bounded blockwise converge strongly on the Besov spaces `B^s_{p,q}` with
-`q < ∞` and on the little Besov spaces.
+Applied to the weighted Littlewood–Paley blocks of $`T(t)(u) - u`, these show that operators $`T(t)`
+converging blockwise and bounded blockwise converge strongly on the Besov spaces $`B^s_{p,q}` with
+$`q < \infty` and on the little Besov spaces.
 
 ## Power series
 
-For power series over a complete normed ring, coefficientwise convergence with a dominating
-sequence `M` of coefficient bounds gives uniform convergence of the sums on every closed ball
-`‖z‖ ≤ R` with `∑ₖ M k Rᵏ < ∞` (`TauCeti.tendstoUniformlyOn_tsum_mul_pow_of_dominated`), and
-locally uniform convergence when this holds for every `R`
-(`TauCeti.tendstoLocallyUniformly_tsum_mul_pow_of_dominated`). This is the form in which limits
-of rescaled polynomials, such as the Mehler–Heine limits of orthogonal polynomials, are passed
-to their limiting entire functions.
+For power series over a complete normed ring, coefficientwise convergence with a dominating sequence
+$`M` of coefficient bounds gives uniform convergence of the sums on every closed ball $`\|z\| \le R`
+with $`\sum_k M(k) R^k < \infty` ({forward}`TauCeti.tendstoUniformlyOn_tsum_mul_pow_of_dominated`),
+and locally uniform convergence when this holds for every $`R`
+({forward}`TauCeti.tendstoLocallyUniformly_tsum_mul_pow_of_dominated`). This is the form in which
+limits of rescaled polynomials, such as the Mehler–Heine limits of orthogonal polynomials, are
+passed to their limiting entire functions.
 -/
 
 public section
 
 open Filter Topology in
-/-- **Dominated convergence for `ℓ^r` norms.** If `0 ≤ b t j ≤ a j` with `∑ⱼ (a j)^r < ∞`, `r > 0`,
-and each `b t j → 0` along `l`, then `(∑ⱼ (b t j)^r)^{1/r} → 0` along `l`. Applied to the weighted
-blocks of `T t u - u`, this is strong continuity of a family of operators `T t` on a Besov space
-with `q < ∞` that converge blockwise and are bounded blockwise. -/
+/-- *Dominated convergence for $`\mathcal{l}^r` norms.* If $`0 \le b t j \le a j` with
+$`\sum_j a(j)^r < \infty`, $`r > 0`, and each $`b t j \to 0` along {lean}`l`, then
+$`\left(\sum_j b(t, j)^r\right)^{1/r} \to 0` along {lean}`l`. Applied to the weighted blocks of
+$`T(t)(u) - u`, this is strong continuity of a family of operators $`T(t)` on a Besov space with
+$`q < \infty` that converge blockwise and are bounded blockwise. -/
 theorem TauCeti.tendsto_tsum_rpow_rpow_of_dominated {α ι : Type*} {l : Filter α}
     {b : α → ι → ℝ} {a : ι → ℝ} {r : ℝ} (hr : 0 < r) (hb0 : ∀ t j, 0 ≤ b t j)
     (hba : ∀ t j, b t j ≤ a j) (hb : ∀ j, Tendsto (fun t ↦ b t j) l (𝓝 0))
@@ -64,9 +69,10 @@ theorem TauCeti.tendsto_tsum_rpow_rpow_of_dominated {α ι : Type*} {l : Filter 
   rwa [Real.zero_rpow (one_div_pos.2 hr).ne'] at h
 
 open Filter Topology in
-/-- **Dominated convergence for `ℓ^∞` norms of null sequences.** If `0 ≤ b t j ≤ a j` with
-`a j → 0` as `j → ∞`, and each `b t j → 0` along `l`, then `⨆ⱼ b t j → 0` along `l`: beyond some
-`N` every `b t j` is small uniformly in `t`, and the finitely many others converge. -/
+/-- *Dominated convergence for $`\mathcal{l}^{\infty}` norms of null sequences.* If
+$`0 \le b t j \le a j` with $`a j \to 0` as $`j \to \infty`, and each $`b t j \to 0` along
+{lean}`l`, then $`\sup_j b(t, j) \to 0` along {lean}`l`: beyond some $`N` every $`b(t, j)` is small
+uniformly in $`t`, and the finitely many others converge. -/
 theorem TauCeti.tendsto_iSup_of_dominated {α : Type*} {l : Filter α} {b : α → ℕ → ℝ}
     {a : ℕ → ℝ} (hb0 : ∀ t j, 0 ≤ b t j) (hba : ∀ t j, b t j ≤ a j)
     (hb : ∀ j, Tendsto (fun t ↦ b t j) l (𝓝 0)) (ha : Tendsto a atTop (𝓝 0)) :
@@ -85,9 +91,10 @@ theorem TauCeti.tendsto_iSup_of_dominated {α : Type*} {l : Filter α} {b : α �
     exact (hba t j).trans ((le_abs_self _).trans hNj.le)
 
 open Filter Topology Metric in
-/-- **Tannery's theorem for power series.** If the coefficients `a t k` tend to `b k` along `l`
-for each `k`, and are bounded, eventually along `l`, by `M k` with `∑ₖ M k Rᵏ < ∞`, then the
-power series `∑ₖ a t k zᵏ` tend to `∑ₖ b k zᵏ` uniformly on the closed ball `‖z‖ ≤ R`. -/
+/-- *Tannery's theorem for power series.* If the coefficients $`a(t, k)` tend to $`b(k)` along
+{lean}`l` for each $`k`, and are bounded, eventually along {lean}`l`, by $`M(k)` with
+$`\sum_k M(k) R^k < \infty`, then the power series $`\sum_k a(t, k) z^k` tend to $`\sum_k b(k) z^k`
+uniformly on the closed ball $`\|z\| \le R`. -/
 theorem TauCeti.tendstoUniformlyOn_tsum_mul_pow_of_dominated {ι 𝕜 : Type*} [NormedRing 𝕜]
     [CompleteSpace 𝕜] {l : Filter ι} {a : ι → ℕ → 𝕜} {b : ℕ → 𝕜} {M : ℕ → ℝ} {R : ℝ}
     (hlim : ∀ k, Tendsto (a · k) l (𝓝 (b k))) (hbound : ∀ᶠ t in l, ∀ k, ‖a t k‖ ≤ M k)
@@ -144,9 +151,10 @@ theorem TauCeti.tendstoUniformlyOn_tsum_mul_pow_of_dominated {ι 𝕜 : Type*} [
   · simpa only [norm_sub_rev] using het
 
 open Filter Topology Metric in
-/-- **Tannery's theorem for entire power series.** If the coefficients `a t k` tend to `b k`
-along `l` for each `k`, and are bounded, eventually along `l`, by `M k` with `∑ₖ M k Rᵏ < ∞` for
-every `R`, then the power series `∑ₖ a t k zᵏ` tend to `∑ₖ b k zᵏ` locally uniformly. -/
+/-- *Tannery's theorem for entire power series.* If the coefficients $`a(t, k)` tend to $`b(k)`
+along {lean}`l` for each $`k`, and are bounded, eventually along {lean}`l`, by $`M(k)` with
+$`\sum_k M(k) R^k < \infty` for every $`R`, then the power series $`\sum_k a(t, k) z^k` tend to
+$`\sum_k b(k) z^k` locally uniformly. -/
 theorem TauCeti.tendstoLocallyUniformly_tsum_mul_pow_of_dominated {ι 𝕜 : Type*} [NormedRing 𝕜]
     [CompleteSpace 𝕜] {l : Filter ι} {a : ι → ℕ → 𝕜} {b : ℕ → 𝕜} {M : ℕ → ℝ}
     (hlim : ∀ k, Tendsto (a · k) l (𝓝 (b k))) (hbound : ∀ᶠ t in l, ∀ k, ‖a t k‖ ≤ M k)

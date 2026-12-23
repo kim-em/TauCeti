@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 
+set_option doc.verso true
+
 /-!
 # Local bounds for the exponential map
 

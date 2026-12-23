@@ -13,15 +13,18 @@ public import TauCeti.LinearAlgebra.Matrix.Laurent
 import Mathlib.LinearAlgebra.Finsupp.LSum
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 import TauCeti.RingTheory.LaurentSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent coefficients of meromorphic germ matrices
 
-Laurent expansion at zero is taken entrywise. Finitely supported families of coefficient
-matrices evaluate to Laurent polynomial matrices via
-`TauCeti.meromorphicGerms.matrixOfLaurentCoeffs`, and evaluation is injective, commutes with
-coefficientwise reindexing, and carries `Finsupp.laurentMatrixMul` and `Finsupp.laurentKronecker`
-to the matrix and Kronecker products of Laurent sums.
+Laurent expansion at zero is taken entrywise. Finitely supported families of coefficient matrices
+evaluate to Laurent polynomial matrices via
+{forward}`TauCeti.meromorphicGerms.matrixOfLaurentCoeffs`, and evaluation is injective, commutes
+with coefficientwise reindexing, and carries {name}`Finsupp.laurentMatrixMul` and
+{name}`Finsupp.laurentKronecker` to the matrix and Kronecker products of Laurent sums.
 -/
 
 public noncomputable section
@@ -33,7 +36,8 @@ namespace Matrix
 
 variable {K m n : Type*} [NontriviallyNormedField K]
 
-/-- The matrix of Laurent coefficients in degree `k` of a matrix of meromorphic germs at zero. -/
+/-- The matrix of Laurent coefficients in degree {lean}`k` of a matrix of meromorphic germs at zero.
+-/
 def meromorphicLaurentCoeff (H : Matrix m n (meromorphicGerms K 0)) (k : ℤ) : Matrix m n K :=
   H.map fun h ↦ (laurentSeries 0 h).coeff k
 
@@ -210,15 +214,15 @@ theorem matrixOfLaurentCoeffs_mapRange_reindex {m' n' : Type*} (e₁ : m ≃ m')
 
 variable {α β : Type*}
 
-/-- Evaluate a tuple of `(n - m).toNat` coefficient matrices in Laurent degrees
-`-n ≤ ℓ < -m`. When `n ≤ m`, the empty tuple maps to zero. -/
+/-- Evaluate a tuple of {lean}`(n - m).toNat` coefficient matrices in Laurent degrees
+$`-n \le \mathcal{l} < -m`. When $`n \le m`, the empty tuple maps to zero. -/
 def blockLaurentPolyToGerm (m n : ℤ) :
     (Fin (n - m).toNat → Matrix α β K) →ₗ[K] Matrix α β (meromorphicGerms K 0) :=
   matrixOfLaurentCoeffs.comp <|
     (Finsupp.lmapDomain (Matrix α β K) K fun r : Fin (n - m).toNat ↦ (r : ℤ) - n).comp
       (Finsupp.linearEquivFunOnFinite K (Matrix α β K) _).symm.toLinearMap
 
-/-- Evaluation of `blockLaurentPolyToGerm` as a finite sum. -/
+/-- Evaluation of {name}`blockLaurentPolyToGerm` as a finite sum. -/
 theorem blockLaurentPolyToGerm_apply (m n : ℤ) (u : Fin (n - m).toNat → Matrix α β K) :
     blockLaurentPolyToGerm m n u = ∑ r : Fin (n - m).toNat,
       coordinate (0 : K) ^ ((r : ℤ) - n) • (u r).map (algebraMap K _) := by
@@ -226,7 +230,7 @@ theorem blockLaurentPolyToGerm_apply (m n : ℤ) (u : Fin (n - m).toNat → Matr
     Finsupp.lmapDomain_apply, Finsupp.mapDomain_fintype, map_sum,
     Finsupp.linearEquivFunOnFinite_symm_apply, matrixOfLaurentCoeffs_single]
 
-/-- The coefficient matrix of an interval polynomial in the degree indexed by `r`. -/
+/-- The coefficient matrix of an interval polynomial in the degree indexed by {lean}`r`. -/
 @[simp↓]
 theorem meromorphicLaurentCoeff_blockLaurentPolyToGerm_fin (m n : ℤ)
     (u : Fin (n - m).toNat → Matrix α β K) (r : Fin (n - m).toNat) :
@@ -261,8 +265,8 @@ theorem _root_.Matrix.blockLaurentPolyToGerm_meromorphicLaurentCoeff {m n : ℤ}
     exact hdegree ▸ meromorphicLaurentCoeff_blockLaurentPolyToGerm_fin m n _ r
   · rw [meromorphicLaurentCoeff_blockLaurentPolyToGerm_eq_zero _ hℓ, hY ℓ hℓ]
 
-/-- A matrix germ lies in the range of `blockLaurentPolyToGerm m n` exactly when every
-coefficient matrix outside `-n ≤ ℓ < -m` is zero. -/
+/-- A matrix germ lies in the range of {lean}`blockLaurentPolyToGerm (K := K) m n` exactly when
+every coefficient matrix outside $`-n \le \mathcal{l} < -m` is zero. -/
 theorem mem_range_blockLaurentPolyToGerm_iff {m n : ℤ} (Y : Matrix α β (meromorphicGerms K 0)) :
     Y ∈ LinearMap.range (blockLaurentPolyToGerm m n) ↔
       ∀ ℓ : ℤ, ¬(-n ≤ ℓ ∧ ℓ < -m) → Y.meromorphicLaurentCoeff ℓ = 0 := by

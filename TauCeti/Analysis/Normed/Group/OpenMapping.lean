@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Group.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open additive maps with bounded lifts
 
-An additive map between seminormed groups is open if every element has a preimage
-whose norm is bounded by a fixed multiple of its norm (`TauCeti.isOpenMap_of_exists_norm_le`), and
-is an open quotient map when it is also continuous (`TauCeti.isOpenQuotientMap_of_exists_norm_le`).
-Neither completeness nor a Banach hypothesis is required. When the target is a normed group,
-additive `‖y‖ + ε` approximate preimages along a zero-preserving map give a `2`-bounded preimage
-(`TauCeti.exists_norm_le_two_mul_of_forall_pos_exists_norm_le_add`).
+An additive map between seminormed groups is open if every element has a preimage whose norm is
+bounded by a fixed multiple of its norm ({forward}`TauCeti.isOpenMap_of_exists_norm_le`), and is an
+open quotient map when it is also continuous
+({forward}`TauCeti.isOpenQuotientMap_of_exists_norm_le`). Neither completeness nor a Banach
+hypothesis is required. When the target is a normed group, additive $`\|y\| + \varepsilon`
+approximate preimages along a zero-preserving map give a $`2`-bounded preimage
+({forward}`TauCeti.exists_norm_le_two_mul_of_forall_pos_exists_norm_le_add`).
 -/
 
 public section
@@ -52,8 +56,9 @@ theorem isOpenQuotientMap_of_exists_norm_le {E F 𝓕 : Type*}
     (h : ∀ y, ∃ x, f x = y ∧ ‖x‖ ≤ K * ‖y‖) : IsOpenQuotientMap f :=
   ⟨fun y ↦ let ⟨x, hx, _⟩ := h y; ⟨x, hx⟩, hf, isOpenMap_of_exists_norm_le f h⟩
 
-/-- If an element `y` of a normed group `F` admits preimages along a zero-preserving map `f` of norm
-at most `‖y‖ + ε` for every `ε > 0`, then `y` admits a preimage of norm at most `2 * ‖y‖`. -/
+/-- If an element {lean}`y` of a normed group {lean}`F` admits preimages along a zero-preserving map
+{lean}`f` of norm at most $`\|y\| + \varepsilon` for every $`\varepsilon > 0`, then {lean}`y` admits
+a preimage of norm at most $`2 \cdot \|y\|`. -/
 theorem exists_norm_le_two_mul_of_forall_pos_exists_norm_le_add {E F 𝓕 : Type*}
     [SeminormedAddGroup E] [NormedAddGroup F] [FunLike 𝓕 E F] [ZeroHomClass 𝓕 E F] {f : 𝓕}
     {y : F} (h : ∀ ε > 0, ∃ x, f x = y ∧ ‖x‖ ≤ ‖y‖ + ε) :

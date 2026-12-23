@@ -9,47 +9,56 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Count
 import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete Hardy inequalities with geometric weights
 
-For `s > 0`, `ρ > 0` and every exponent `0 < q ≤ ∞` there is a constant `C` such that every
-sequence `a : ℕ → ℝ≥0∞` satisfies the two inequalities
+For $`s > 0`, $`\rho > 0` and every exponent $`0 < q \le \infty` there is a constant $`C` such that
+every sequence $`a : \mathbb{N} \to \mathbb{R}\ge0\infty` satisfies the two inequalities
 
-`‖(2^{ks} (∑_{j ≥ k} a_j^ρ)^{1/ρ})_k‖_{ℓ_q} ≤ C ‖(2^{ks} a_k)_k‖_{ℓ_q}` (tails),
+$`\|(2^{ks} (\sum_{j \ge k} a_j^{\rho})^{1/\rho})_k\|_{\mathcal{l}_q} \le C \|(2^{ks} a_k)_k\|_{\mathcal{l}_q}`
+(tails),
 
-`‖(2^{-ks} (∑_{j ≤ k} a_j^ρ)^{1/ρ})_k‖_{ℓ_q} ≤ C ‖(2^{-ks} a_k)_k‖_{ℓ_q}` (partial sums).
+$`\|(2^{-ks} (\sum_{j \le k} a_j^{\rho})^{1/\rho})_k\|_{\mathcal{l}_q} \le C \|(2^{-ks} a_k)_k\|_{\mathcal{l}_q}`
+(partial sums).
 
-The `ℓ_q` quasi-norm of a sequence is its `L^q` seminorm `eLpNorm · q count` for the counting
-measure. These inequalities hold for the whole range `0 < q ≤ ∞` and `ρ > 0`: neither is assumed
-to be at least `1`. They are the basic tool of approximation theory for comparing the decay of a
-sequence of errors of best approximation `E_{2^k}(f)` at dyadic levels with the decay of the
-blocks of a decomposition of `f`, and of the discrete real interpolation method.
+The $`\mathcal{l}_q` quasi-norm of a sequence is its $`L^q` seminorm {name}`MeasureTheory.eLpNorm`
+$`\cdot` $`q` {name}`MeasureTheory.Measure.count` for the counting measure. These inequalities hold
+for the whole range $`0 < q \le \infty` and $`\rho > 0`: neither is assumed to be at least $`1`.
+They are the basic tool of approximation theory for comparing the decay of a sequence of errors of
+best approximation $`E_{2^k}(f)` at dyadic levels with the decay of the blocks of a decomposition of
+$`f`, and of the discrete real interpolation method.
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le`: for `c > 0`, the two-sided
-  geometric maximal function `k ↦ ⨆ j, 2^{-c|k - j|} b_j` is bounded on `ℓ_q` for every `q`.
-* `TauCeti.exists_eLpNorm_two_rpow_mul_rpow_tsum_le`: the tail inequality.
-* `TauCeti.exists_eLpNorm_two_rpow_neg_mul_rpow_sum_range_le`: the partial-sum inequality.
+* {forward}`TauCeti.exists_eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le`: for $`c > 0`, the
+  two-sided geometric maximal function $`k \mapsto \sup_j 2^{-c|k - j|} b_j` is bounded on
+  $`\mathcal{l}_q` for every $`q`.
+* {forward}`TauCeti.exists_eLpNorm_two_rpow_mul_rpow_tsum_le`: the tail inequality.
+* {forward}`TauCeti.exists_eLpNorm_two_rpow_neg_mul_rpow_sum_range_le`: the partial-sum inequality.
 
 ## Implementation notes
 
 The usual route writes the left-hand sides as convolutions with geometric sequences and applies
-Young's inequality in `ℓ_{q/ρ}`, which needs `q ≥ ρ`, and a separate argument for `q < ρ`. Both
-cases are avoided here by a domination of the terms by a maximal function. With `b_j = 2^{js} a_j`,
-each term of the tail satisfies `2^{ks} a_j = 2^{-(j - k)s / 2} 2^{-(j - k)s / 2} b_j`, and the
-second factor times `b_j` is at most `M_k = ⨆ j, 2^{-s|k - j| / 2} b_j`; so the `ρ`-sum is at most
-`(∑_m 2^{-sρ|m| / 2}) M_k^ρ`, with a constant independent of `k`. The partial sums are handled in
-the same way with `b_j = 2^{-js} a_j`. It remains to bound `M` on `ℓ_q`: for `q = ∞` because the
-weights are at most `1`, and for `q < ∞` because `M_k^q ≤ ∑_j 2^{-sq|k - j| / 2} b_j^q`, whose sum
-over `k` is at most `(∑_m 2^{-sq|m| / 2}) ∑_j b_j^q`.
+Young's inequality in $`\mathcal{l}_{q/\rho}`, which needs $`q \ge \rho`, and a separate argument
+for $`q < \rho`. Both cases are avoided here by a domination of the terms by a maximal function.
+With $`b_j = 2^{js} a_j`, each term of the tail satisfies
+$`2^{ks} a_j = 2^{-(j - k)s / 2} 2^{-(j - k)s / 2} b_j`, and the second factor times $`b_j` is at
+most $`M_k = \sup_j 2^{-s|k - j| / 2} b_j`; so the $`\rho`-sum is at most
+$`(\sum_m 2^{-s\rho|m| / 2}) M_k^\rho`, with a constant independent of $`k`. The partial sums are
+handled in the same way with $`b_j = 2^{-js} a_j`. It remains to bound $`M` on $`\mathcal{l}_q`: for
+$`q = \infty` because the weights are at most $`1`, and for $`q < \infty` because
+$`M_k^q \le \sum_j 2^{-sq|k - j| / 2} b_j^q`, whose sum over $`k` is at most
+$`(\sum_m 2^{-sq|m| / 2}) \sum_j b_j^q`.
 
 ## References
 
-* R. A. DeVore and G. G. Lorentz, *Constructive Approximation*, Grundlehren 303, Springer, 1993,
+* R. A. DeVore and G. G. Lorentz, _Constructive Approximation_, Grundlehren 303, Springer, 1993,
   Chapter 2 (Hardy inequalities for sequences).
-* R. A. DeVore and V. A. Popov, *Interpolation of Besov spaces*, Trans. Amer. Math. Soc. **305**
+* R. A. DeVore and V. A. Popov, _Interpolation of Besov spaces_, Trans. Amer. Math. Soc. *305*
   (1988), 397–414.
 -/
 
@@ -60,8 +69,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- If the terms `x i` are dominated by `2^{-c|k - e i|} M` along an injective reindexing `e` of
-`ℕ`, then `(∑ x_i^ρ)^{1/ρ} ≤ (∑_{m ∈ ℤ} 2^{-cρ|m|})^{1/ρ} M`. -/
+/-- If the terms $`x(i)` are dominated by $`2^{-c|k - e i|} M` along an injective reindexing
+{lean}`e` of $`\mathbb{N}`, then
+$`(\sum x_i^\rho)^{1/\rho} \le (\sum_{m \in \mathbb{Z}} 2^{-c\rho|m|})^{1/\rho} M`. -/
 private theorem rpow_tsum_rpow_le_of_le {ι : Type*} {c ρ : ℝ} (hρ : 0 < ρ) {k : ℕ} {e : ι → ℕ}
     (he : Function.Injective e) {x : ι → ℝ≥0∞} {M : ℝ≥0∞}
     (hx : ∀ i, x i ≤ (2 : ℝ≥0∞) ^ (-(c * |(k : ℝ) - e i|)) * M) :
@@ -91,10 +101,12 @@ private theorem rpow_tsum_rpow_le_of_le {ι : Type*} {c ρ : ℝ} (hρ : 0 < ρ)
         rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul,
           mul_one_div_cancel hρ.ne', ENNReal.rpow_one]
 
-/-- For `0 < q < ∞`, the `ℓ_q` norm of the two-sided geometric maximal function
-`k ↦ ⨆ j, 2^{-c|k - j|} b_j` is at most `(∑_{m ∈ ℤ} 2^{-cq|m|})^{1/q} ‖b‖_{ℓ_q}`. The constant is
-finite when `c > 0` (see `tsum_two_rpow_neg_mul_abs_ne_top`) and infinite when `c ≤ 0`; the
-resulting boundedness for every `q` is `exists_eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le`. -/
+/-- For $`0 < q < \infty`, the $`\mathcal{l}_q` norm of the two-sided geometric maximal function
+$`k \mapsto \sup_j 2^{-c|k - j|} b_j` is at most
+$`(\sum_{m \in \mathbb{Z}} 2^{-cq|m|})^{1/q} \|b\|_{\mathcal{l}_q}`. The constant is finite when
+$`c > 0` (see {name}`tsum_two_rpow_neg_mul_abs_ne_top`) and infinite when $`c \le 0`; the resulting
+boundedness for every {lean}`q` is {forward}`exists_eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le`.
+-/
 theorem eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq : q ≠ ∞)
     (c : ℝ) (b : ℕ → ℝ≥0∞) :
     eLpNorm (fun k : ℕ ↦ ⨆ j : ℕ, (2 : ℝ≥0∞) ^ (-(c * |(k : ℝ) - j|)) * b j) q count ≤
@@ -132,9 +144,10 @@ theorem eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le {q : ℝ≥0∞} (hq0 : q �
         ENNReal.rpow_le_rpow hsum (by positivity)
     _ = _ := ENNReal.mul_rpow_of_nonneg _ _ (by positivity)
 
-/-- **The two-sided geometric maximal function is bounded on `ℓ_q`.** For `c > 0` and every
-exponent `q` there is a constant `C` such that every `b : ℕ → ℝ≥0∞` satisfies
-`‖(⨆ j, 2^{-c|k - j|} b_j)_k‖_{ℓ_q} ≤ C ‖b‖_{ℓ_q}`. -/
+/-- *The two-sided geometric maximal function is bounded on $`\mathcal{l}_q`.* For $`c > 0` and
+every exponent {lean}`q` there is a constant $`C` such that every
+$`b : \mathbb{N} \to \mathbb{R}\ge0\infty` satisfies
+$`\|(\sup_j 2^{-c|k - j|} b_j)_k\|_{\ell_q} \le C \|b\|_{\ell_q}`. -/
 theorem exists_eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le {c : ℝ} (hc : 0 < c) (q : ℝ≥0∞) :
     ∃ C : ℝ≥0, ∀ b : ℕ → ℝ≥0∞,
       eLpNorm (fun k : ℕ ↦ ⨆ j : ℕ, (2 : ℝ≥0∞) ^ (-(c * |(k : ℝ) - j|)) * b j) q count ≤
@@ -159,9 +172,9 @@ theorem exists_eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le {c : ℝ} (hc : 0 < 
   rw [ENNReal.coe_toNNReal hZ]
   exact eLpNorm_iSup_two_rpow_neg_mul_abs_sub_mul_le hq0 hq c b
 
-/-- Passing from a pointwise domination by the two-sided geometric maximal function of `b`, with
-the constant `(∑_{m ∈ ℤ} 2^{-sρ|m|/2})^{1/ρ}` produced by `rpow_tsum_rpow_le_of_le`, to an `ℓ_q`
-bound by `b`. -/
+/-- Passing from a pointwise domination by the two-sided geometric maximal function of $`b`, with
+the constant $`(\sum_{m \in \mathbb{Z}} 2^{-s\rho|m|/2})^{1/\rho}` produced by
+{name}`rpow_tsum_rpow_le_of_le`, to an $`\mathcal{l}_q` bound by $`b`. -/
 private theorem exists_eLpNorm_le_of_le_iSup {s ρ : ℝ} (hs : 0 < s) (hρ : 0 < ρ) (q : ℝ≥0∞) :
     ∃ C : ℝ≥0, ∀ f b : ℕ → ℝ≥0∞,
       (∀ k, f k ≤ (∑' m : ℤ, (2 : ℝ≥0∞) ^ (-(s / 2 * ρ * |(m : ℝ)|))) ^ (1 / ρ) *
@@ -180,14 +193,15 @@ private theorem exists_eLpNorm_le_of_le_iSup {s ρ : ℝ} (hs : 0 < s) (hρ : 0 
     _ ≤ Z.toNNReal * (C₁ * eLpNorm b q count) := by gcongr; exact hC₁ b
     _ = (Z.toNNReal * C₁ : ℝ≥0) * eLpNorm b q count := by push_cast; ring
 
-/-- `2^x * 2^y = 1` in `ℝ≥0∞` when `x + y = 0`. -/
+/-- $`2^x \cdot 2^y = 1` in $`\mathbb{R}\ge0\infty` when $`x + y = 0`. -/
 private theorem two_rpow_mul_two_rpow_of_add_eq_zero {x y : ℝ} (h : x + y = 0) :
     (2 : ℝ≥0∞) ^ x * 2 ^ y = 1 := by
   rw [← ENNReal.rpow_add _ _ two_ne_zero ENNReal.ofNat_ne_top, h, ENNReal.rpow_zero]
 
-/-- Weighting the `ρ`-sum of the terms `a (e i)` by `2^{t_k}`, where the weights grow away from
-`k` like `t_{e i} - t_k = s|k - e i|`, gives at most the constant of `exists_eLpNorm_le_of_le_iSup`
-times the two-sided geometric maximal function of `b_j = 2^{t_j} a_j` at `k`. -/
+/-- Weighting the {lean}`ρ`-sum of the terms $`a(e(i))` by $`2^{t_k}`, where the weights grow away
+from {lean}`k` like $`t_{e i} - t_k = s|k - e i|`, gives at most the constant of
+{name}`exists_eLpNorm_le_of_le_iSup` times the two-sided geometric maximal function of
+$`b_j = 2^{t_j} a_j` at {lean}`k`. -/
 private theorem two_rpow_mul_rpow_tsum_le_mul_iSup {ι : Type*} {s ρ : ℝ} (hρ : 0 < ρ)
     {t : ℕ → ℝ} {k : ℕ} {e : ι → ℕ} (he : Function.Injective e)
     (ht : ∀ i, t (e i) - t k = s * |(k : ℝ) - e i|) (a : ℕ → ℝ≥0∞) :
@@ -220,9 +234,10 @@ private theorem two_rpow_mul_rpow_tsum_le_mul_iSup {ι : Type*} {s ρ : ℝ} (h�
         rw [mul_left_comm, ← mul_assoc ((2 : ℝ≥0∞) ^ t k),
           two_rpow_mul_two_rpow_of_add_eq_zero (add_neg_cancel _), one_mul]
 
-/-- **Discrete Hardy inequality for tails.** For `s > 0`, `ρ > 0` and every exponent `q` there is
-a constant `C` such that every `a : ℕ → ℝ≥0∞` satisfies
-`‖(2^{ks} (∑_{j ≥ k} a_j^ρ)^{1/ρ})_k‖_{ℓ_q} ≤ C ‖(2^{ks} a_k)_k‖_{ℓ_q}`. -/
+/-- *Discrete Hardy inequality for tails.* For $`s > 0`, $`\rho > 0` and every exponent {lean}`q`
+there is a constant $`C` such that every $`a : \mathbb{N} \to \mathbb{R}\ge0\infty` satisfies
+$`\|(2^{ks} (\sum_{j \ge k} a_j^{\rho})^{1/\rho})_k\|_{\mathcal{l}_q} \le C \|(2^{ks} a_k)_k\|_{\mathcal{l}_q}`.
+-/
 theorem exists_eLpNorm_two_rpow_mul_rpow_tsum_le {s ρ : ℝ} (hs : 0 < s) (hρ : 0 < ρ)
     (q : ℝ≥0∞) :
     ∃ C : ℝ≥0, ∀ a : ℕ → ℝ≥0∞,
@@ -237,9 +252,11 @@ theorem exists_eLpNorm_two_rpow_mul_rpow_tsum_le {s ρ : ℝ} (hs : 0 < s) (hρ 
   push_cast
   ring
 
-/-- **Discrete Hardy inequality for partial sums.** For `s > 0`, `ρ > 0` and every exponent `q`
-there is a constant `C` such that every `a : ℕ → ℝ≥0∞` satisfies
-`‖(2^{-ks} (∑_{j ≤ k} a_j^ρ)^{1/ρ})_k‖_{ℓ_q} ≤ C ‖(2^{-ks} a_k)_k‖_{ℓ_q}`. -/
+/-- *Discrete Hardy inequality for partial sums.* For $`s > 0`, $`\rho > 0` and every exponent
+{lean}`q` there is a constant $`C` such that every $`a : \mathbb{N} \to \mathbb{R}\ge0\infty`
+satisfies
+$`\|(2^{-ks} (\sum_{j \le k} a_j^{\rho})^{1/\rho})_k\|_{\mathcal{l}_q} \le C \|(2^{-ks} a_k)_k\|_{\mathcal{l}_q}`.
+-/
 theorem exists_eLpNorm_two_rpow_neg_mul_rpow_sum_range_le {s ρ : ℝ} (hs : 0 < s) (hρ : 0 < ρ)
     (q : ℝ≥0∞) :
     ∃ C : ℝ≥0, ∀ a : ℕ → ℝ≥0∞,

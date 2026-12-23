@@ -10,6 +10,9 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted power means
@@ -22,34 +25,38 @@ The comparison is strict exactly when two positive-weight entries differ. The me
 continuous in its exponent; the derivative of the logarithm of the moment sum supplies
 the limit at zero. It is monotone and positively homogeneous in the entries, lies between
 the smallest and the largest entry of positive weight, and tends to these extremes as the
-exponent tends to `-∞` and `∞`.
+exponent tends to $`-\infty` and $`\infty`.
 
 The strict comparison of positive exponents uses Mathlib's
-`StrictConvexOn.map_sum_lt_iff_of_nonneg` for the strictly convex real-power function.
-The comparison with exponent zero uses Mathlib's
-`Real.geom_mean_lt_arith_mean_weighted_iff_of_nonneg`, the strict weighted AM–GM criterion.
-The limit at `∞` squeezes the mean between `w j ^ r⁻¹ max x` and `(∑ w) ^ r⁻¹ max x`; the
-limit at `-∞` follows through `TauCeti.powerMean_neg`. The squeeze is adapted from
-`tendsto_weighted_sum_rpow_rpow_inv_atTop` in `DLMF/AlgebraicAnalytic/Algebra/Means.lean` of the
-project `lean-DLMF` (https://github.com/bjbraams/lean-DLMF).
+{name}`StrictConvexOn.map_sum_lt_iff_of_nonneg` for the strictly convex real-power function. The
+comparison with exponent zero uses Mathlib's
+{name}`Real.geom_mean_lt_arith_mean_weighted_iff_of_nonneg`, the strict weighted AM–GM criterion.
+The limit at $`\infty` squeezes the mean between $`w(j)^{r^{-1}} \max x` and
+$`(\sum w)^{r^{-1}} \max x`; the limit at $`-\infty` follows through
+{forward}`TauCeti.powerMean_neg`. The squeeze is adapted from the source's limit lemma for weighted
+power sums at infinity in
+[DLMF/AlgebraicAnalytic/Algebra/Means.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AlgebraicAnalytic/Algebra/Means.lean)
+of the project lean-DLMF (https://github.com/bjbraams/lean-DLMF).
 
 ## Main results
 
-* `TauCeti.powerMean_le_powerMean`: the comparison for all real exponents.
-* `TauCeti.powerMean_lt_powerMean_iff`: the strictness criterion on the support of the weights.
-* `TauCeti.powerMean_eq_powerMean_iff`: equality exactly for constant supported entries.
-* `TauCeti.continuous_powerMean`: continuity across the geometric-mean case.
-* `TauCeti.le_powerMean_of_forall_le`, `TauCeti.powerMean_le_of_forall_le`: internality.
-* `TauCeti.powerMean_smul`: positive homogeneity in the entries.
-* `TauCeti.tendsto_powerMean_atTop`, `TauCeti.tendsto_powerMean_atBot`,
-  `TauCeti.tendsto_powerMean_atTop_atBot`: for nonnegative weights, not necessarily of total
-  mass one, the power mean tends to the largest entry of nonzero weight at `∞` (for nonnegative
-  entries) and to the smallest one at `-∞` (for positive entries).
+* {forward}`TauCeti.powerMean_le_powerMean`: the comparison for all real exponents.
+* {forward}`TauCeti.powerMean_lt_powerMean_iff`: the strictness criterion on the support of the
+  weights.
+* {forward}`TauCeti.powerMean_eq_powerMean_iff`: equality exactly for constant supported entries.
+* {forward}`TauCeti.continuous_powerMean`: continuity across the geometric-mean case.
+* {forward}`TauCeti.le_powerMean_of_forall_le`, {forward}`TauCeti.powerMean_le_of_forall_le`:
+  internality.
+* {forward}`TauCeti.powerMean_smul`: positive homogeneity in the entries.
+* {forward}`TauCeti.tendsto_powerMean_atTop`, {forward}`TauCeti.tendsto_powerMean_atBot`,
+  {forward}`TauCeti.tendsto_powerMean_atTop_atBot`: for nonnegative weights, not necessarily of
+  total mass one, the power mean tends to the largest entry of nonzero weight at $`\infty` (for
+  nonnegative entries) and to the smallest one at $`-\infty` (for positive entries).
 
 ## References
 
-Hardy, Littlewood and Pólya, *Inequalities*, Theorem 16. NIST Digital Library of Mathematical
-Functions, equations 1.2.23 and 1.2.24, for the limits at `±∞`.
+Hardy, Littlewood and Pólya, _Inequalities_, Theorem 16. NIST Digital Library of Mathematical
+Functions, equations 1.2.23 and 1.2.24, for the limits at $`\pm\infty`.
 -/
 
 public section
@@ -327,7 +334,7 @@ theorem powerMean_lt_powerMean_iff {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
   by_contra hconst
   exact hlt.ne (powerMean_eq_of_not_nonconstant hw hw1 (fun i hi ↦ (hx i hi.ne').le) hconst r s)
 
-/-- **The power-mean inequality**, for arbitrary ordered real exponents. -/
+/-- *The power-mean inequality*, for arbitrary ordered real exponents. -/
 theorem powerMean_le_powerMean {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1)
     (hx : ∀ i, w i ≠ 0 → 0 < x i) {r s : ℝ} (hrs : r ≤ s) : powerMean w x r ≤ powerMean w x s := by
   rcases hrs.eq_or_lt with rfl | hrs
@@ -489,8 +496,8 @@ theorem powerMean_smul {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, 
         (Real.sum_mul_rpow_nonneg univ (fun i _ ↦ hw i) (fun i _ hi ↦ hx i hi.ne') r),
       Real.rpow_rpow_inv hk hr]
 
-/-- At a positive exponent `r`, one entry of nonzero weight bounds the power mean from below
-by `w j ^ r⁻¹ * x j`. -/
+/-- At a positive exponent {lean}`r`, one entry of nonzero weight bounds the power mean from below
+by {lean}`w j ^ r⁻¹ * x j`. -/
 private theorem rpow_inv_mul_le_powerMean {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
     (hx : ∀ i, w i ≠ 0 → 0 ≤ x i) {j : ι} (hj : w j ≠ 0) {r : ℝ} (hr : 0 < r) :
     w j ^ r⁻¹ * x j ≤ powerMean w x r := by
@@ -504,8 +511,8 @@ private theorem rpow_inv_mul_le_powerMean {w x : ι → ℝ} (hw : ∀ i, 0 ≤ 
   · simp [hi]
   · exact mul_nonneg (hw i) (Real.rpow_nonneg (hx i hi) r)
 
-/-- At a positive exponent `r`, a nonnegative upper bound `c` of the entries of nonzero weight
-bounds the power mean from above by `(∑ i, w i) ^ r⁻¹ * c`. -/
+/-- At a positive exponent {lean}`r`, a nonnegative upper bound {lean}`c` of the entries of nonzero
+weight bounds the power mean from above by {lean}`(∑ i, w i) ^ r⁻¹ * c`. -/
 private theorem powerMean_le_sum_rpow_inv_mul {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
     (hx : ∀ i, w i ≠ 0 → 0 ≤ x i) {c : ℝ} (hc0 : 0 ≤ c) (hc : ∀ i, w i ≠ 0 → x i ≤ c) {r : ℝ}
     (hr : 0 < r) : powerMean w x r ≤ (∑ i, w i) ^ r⁻¹ * c := by
@@ -523,7 +530,7 @@ private theorem powerMean_le_sum_rpow_inv_mul {w x : ι → ℝ} (hw : ∀ i, 0 
 
 /-- For nonnegative weights, not necessarily of total mass one, and entries nonnegative on the
 support of the weights, the power mean tends to the largest entry of nonzero weight as the
-exponent tends to `∞`. -/
+exponent tends to $`\infty`. -/
 theorem tendsto_powerMean_atTop {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
     (hx : ∀ i, w i ≠ 0 → 0 ≤ x i) {j : ι} (hj : w j ≠ 0) (hmax : ∀ i, w i ≠ 0 → x i ≤ x j) :
     Tendsto (powerMean w x) atTop (𝓝 (x j)) := by
@@ -539,7 +546,7 @@ theorem tendsto_powerMean_atTop {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
 
 /-- For nonnegative weights, not necessarily of total mass one, and entries positive on the
 support of the weights, the power mean tends to the smallest entry of nonzero weight as the
-exponent tends to `-∞`. -/
+exponent tends to $`-\infty`. -/
 theorem tendsto_powerMean_atBot {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
     (hx : ∀ i, w i ≠ 0 → 0 < x i) {j : ι} (hj : w j ≠ 0) (hmin : ∀ i, w i ≠ 0 → x j ≤ x i) :
     Tendsto (powerMean w x) atBot (𝓝 (x j)) := by
@@ -550,8 +557,8 @@ theorem tendsto_powerMean_atBot {w x : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
   rw [Function.comp_apply, ← powerMean_neg hw fun i hi ↦ (hx i hi).le, neg_neg]
 
 /-- For positive weights, not necessarily of total mass one, and positive entries, the power
-mean tends to the largest entry as the exponent tends to `∞` and to the smallest entry as it
-tends to `-∞`. -/
+mean tends to the largest entry as the exponent tends to $`\infty` and to the smallest entry as it
+tends to $`-\infty`. -/
 theorem tendsto_powerMean_atTop_atBot [Nonempty ι] {w x : ι → ℝ} (hw : ∀ i, 0 < w i)
     (hx : ∀ i, 0 < x i) :
     Tendsto (powerMean w x) atTop (𝓝 (univ.sup' univ_nonempty x)) ∧

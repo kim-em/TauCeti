@@ -15,59 +15,67 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Data.ZMod.ValMinAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-padded convolution layers and circular convolution on a torus
 
-A zero-padded convolution layer `TauCeti.conv2d s p W` on `h × w` images is compared with the
-circular cross-correlation on the torus `ZMod n × ZMod n'` with the kernel `W` wrapped onto the
-torus. When `h + kh ≤ n + 1` and `w + kw ≤ n' + 1`, the full cross-correlation of the zero-extended
-image with `W` takes its nonzero values in a box of at most `n × n'` integer positions, and on that
+A zero-padded convolution layer {name}`TauCeti.conv2d` with stride $`s`, padding $`p` and kernel
+$`W` on $`h \times w` images is compared with the circular cross-correlation on the torus
+{forward_lean}`ZMod n × ZMod n'` with the kernel $`W` wrapped onto the torus. When
+$`h + kh \le n + 1` and $`w + kw \le n' + 1`, the full cross-correlation of the zero-extended image
+with $`W` takes its nonzero values in a box of at most $`n \times n'` integer positions, and on that
 box it agrees with the circular cross-correlation of the image placed on the torus. A layer with a
-positive stride reads each of these values at most once, so its energy is at most the energy of
-the circular cross-correlation. With the operator norm of the circular convolution, computed from
-the Fourier symbols of the wrapped kernel, this bounds the `ℓ²` norm of a zero-padded layer.
+positive stride reads each of these values at most once, so its energy is at most the energy of the
+circular cross-correlation. With the operator norm of the circular convolution, computed from the
+Fourier symbols of the wrapped kernel, this bounds the $`\mathcal{l}^2` norm of a zero-padded layer.
 
 ## Main definitions
 
-* `TauCeti.embedKernel n n' W`: the kernel `W` wrapped onto `ZMod n × ZMod n'`; its value at
-  `(r, t)` is the sum of the taps `W o c a b` with `a ≡ r (mod n)` and `b ≡ t (mod n')`.
-* `TauCeti.torusPad n n' x`: the image `x` placed on `ZMod n × ZMod n'`; at `(r, t)` it reads the
-  zero extension of `x` at `(r.val, t.val)`. When `n` and `n'` are positive these are the
-  representatives `0 ≤ r.val < n` and `0 ≤ t.val < n'`, so it reads `x` where they lie in the
-  image and `0` elsewhere.
+* {forward}`TauCeti.embedKernel` applied to $`n`, $`n'` and $`W`: the kernel $`W` wrapped onto
+  {forward_lean}`ZMod n × ZMod n'`; its value at $`(r, t)` is the sum of the taps $`W(o, c, a, b)`
+  with $`a \equiv r(\operatorname{mod}(n))` and $`b \equiv t(\operatorname{mod}(n'))`.
+* $`\operatorname{torusPad}(n, n', x)`: the image $`x` placed on {forward_lean}`ZMod n × ZMod n'`;
+  at $`(r, t)` it reads the zero extension of $`x` at
+  $`(\operatorname{val}(r), \operatorname{val}(t))`. When $`n` and $`n'` are positive these are the
+  representatives $`0 \le \operatorname{val}(r) < n` and $`0 \le \operatorname{val}(t) < n'`, so it
+  reads $`x` where they lie in the image and $`0` elsewhere.
 
 ## Main results
 
-* `TauCeti.embedKernel_natCast`: when the kernel fits in the torus, the wrapped kernel reads the
-  taps of the kernel.
-* `TauCeti.sum_embedKernel_mul`: a sum against the wrapped kernel over the torus is the sum against
-  the kernel over its taps.
-* `TauCeti.torusPad_intCast`: away from the wrap-around, the image placed on the torus reads the
-  zero extension of the image; `TauCeti.torusPad_natCast`: when the image fits in the torus, it
-  reads the entries of the image.
-* `TauCeti.sum_embedKernel_mul_torusPad_intCast`: on the box `-kh < t₁ < h`, `-kw < t₂ < w`, the
-  circular cross-correlation at the residues of `(t₁, t₂)` is the full cross-correlation of the
-  zero-extended image with `W` at `(t₁, t₂)`.
-* `TauCeti.sum_sq_conv2d_le_sum_sq_circular`: for a positive stride, every padding and every
-  output size, the sum of the squares of the entries of `conv2d s p W x` is at most the sum of the
-  squares of the circular cross-correlation of `torusPad n n' x` with `embedKernel n n' W`.
-* `TauCeti.sum_sq_torusPad_le`: placing the image on the torus does not increase its sum of
+* {forward}`TauCeti.embedKernel_natCast`: when the kernel fits in the torus, the wrapped kernel
+  reads the taps of the kernel.
+* {forward}`TauCeti.sum_embedKernel_mul`: a sum against the wrapped kernel over the torus is the sum
+  against the kernel over its taps.
+* {forward}`TauCeti.torusPad_intCast`: away from the wrap-around, the image placed on the torus
+  reads the zero extension of the image; {forward}`TauCeti.torusPad_natCast`: when the image fits in
+  the torus, it reads the entries of the image.
+* {forward}`TauCeti.sum_embedKernel_mul_torusPad_intCast`: on the box $`-kh < t_1 < h`,
+  $`-kw < t_2 < w`, the circular cross-correlation at the residues of $`(t_1, t_2)` is the full
+  cross-correlation of the zero-extended image with $`W` at $`(t_1, t_2)`.
+* {forward}`TauCeti.sum_sq_conv2d_le_sum_sq_circular`: for a positive stride, every padding and
+  every output size, the sum of the squares of the entries of $`\operatorname{conv2d}(s, p, W, x)`
+  is at most the sum of the squares of the circular cross-correlation of
+  $`\operatorname{torusPad}(n, n', x)` with $`\operatorname{embedKernel}(n, n', W)`.
+* {forward}`TauCeti.sum_sq_torusPad_le`: placing the image on the torus does not increase its sum of
   squares.
-* `TauCeti.sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq`: for a positive stride, a zero-padded layer
-  on real images is bounded in `ℓ²` by the `ℓ²` operator norm of the matrix
-  `TauCeti.circularConvMatrix (embedKernel n n' W)` of the circular convolution with the wrapped
-  kernel.
-* `TauCeti.sum_sq_conv2d_le`: for a positive stride, the sum of the squares of the entries of
-  `conv2d s p W x` is at most `σ²` times that of `x`, where `σ` is the largest `ℓ²` operator norm
-  of the symbols `TauCeti.convSymbol (embedKernel n n' W) u v`, that is the operator norm of the
-  circular convolution with the wrapped kernel.
+* {forward}`TauCeti.sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq`: for a positive stride, a zero-padded
+  layer on real images is bounded in $`\mathcal{l}^2` by the $`\mathcal{l}^2` operator norm of the
+  matrix $`\operatorname{circularConvMatrix}(\operatorname{embedKernel}(n, n', W))` of the circular
+  convolution with the wrapped kernel.
+* {forward}`TauCeti.sum_sq_conv2d_le`: for a positive stride, the sum of the squares of the entries
+  of $`\operatorname{conv2d}(s, p, W, x)` is at most $`\sigma^2` times that of $`x`, where $`\sigma`
+  is the largest $`\mathcal{l}^2` operator norm of the symbols
+  $`\operatorname{convSymbol}(\operatorname{embedKernel}(n, n', W), u, v)`, that is the operator
+  norm of the circular convolution with the wrapped kernel.
 
 ## References
 
-* H. Sedghi, V. Gupta and P. M. Long, *The singular values of convolutional layers*, ICLR 2019,
+* H. Sedghi, V. Gupta and P. M. Long, _The singular values of convolutional layers_, ICLR 2019,
   arXiv:1805.10408v2, §1 (p. 2): the circular layer as an approximation of the zero-padded one;
-  `TauCeti.sum_sq_conv2d_le` is a one-sided comparison.
+  {forward}`TauCeti.sum_sq_conv2d_le` is a one-sided comparison.
 -/
 
 public section
@@ -80,8 +88,9 @@ variable {R : Type*} {O C kh kw h w oh ow : ℕ}
 
 /-! ### The kernel and the image on the torus -/
 
-/-- The kernel `W` wrapped onto the torus `ZMod n × ZMod n'`: its value at `(r, t)` is the sum of
-the taps `W o c a b` with `a ≡ r (mod n)` and `b ≡ t (mod n')`. -/
+/-- The kernel {lean}`W` wrapped onto the torus {lean}`ZMod n × ZMod n'`: its value at $`(r, t)` is
+the sum of the taps $`W(o, c, a, b)` with $`a \equiv r(\operatorname{mod}(n))` and
+$`b \equiv t(\operatorname{mod}(n'))`. -/
 def embedKernel [AddCommMonoid R] (n n' : ℕ) (W : Fin O → Fin C → Fin kh → Fin kw → R) :
     Fin O → Fin C → ZMod n → ZMod n' → R :=
   fun o c r t => ∑ a : Fin kh, ∑ b : Fin kw,
@@ -94,10 +103,12 @@ theorem embedKernel_apply [AddCommMonoid R] (n n' : ℕ) (W : Fin O → Fin C �
       if ((a : ℕ) : ZMod n) = r ∧ ((b : ℕ) : ZMod n') = t then W o c a b else 0 :=
   (rfl)
 
-/-- The image `x` placed on the torus `ZMod n × ZMod n'`: the entry of channel `c` at `(r, t)` is
-the zero-extended read `padRead x c r.val t.val`. When `n` and `n'` are positive, `r.val` and
-`t.val` are the representatives `0 ≤ r.val < n` and `0 ≤ t.val < n'`, so the entry is the entry of
-`x` there when they lie in the image and `0` otherwise. -/
+/-- The image {lean}`x` placed on the torus {lean}`ZMod n × ZMod n'`: the entry of channel $`c` at
+$`(r, t)` is the zero-extended read
+$`\operatorname{padRead}(x, c, \operatorname{val}(r), \operatorname{val}(t))`. When {lean}`n` and
+{lean}`n'` are positive, $`\operatorname{val}(r)` and $`\operatorname{val}(t)` are the
+representatives $`0 \le \operatorname{val}(r) < n` and $`0 \le \operatorname{val}(t) < n'`, so the
+entry is the entry of {lean}`x` there when they lie in the image and $`0` otherwise. -/
 def torusPad [Zero R] (n n' : ℕ) (x : Fin C → Fin h → Fin w → R) :
     Fin C → ZMod n → ZMod n' → R :=
   fun c r t => padRead x c (r.val : ℤ) (t.val : ℤ)
@@ -107,8 +118,8 @@ theorem torusPad_apply [Zero R] (n n' : ℕ) (x : Fin C → Fin h → Fin w → 
     (r : ZMod n) (t : ZMod n') : torusPad n n' x c r t = padRead x c (r.val : ℤ) (t.val : ℤ) :=
   (rfl)
 
-/-- When the kernel fits in the torus, the wrapped kernel reads `W o c a b` at the residues of `a`
-and `b`. -/
+/-- When the kernel fits in the torus, the wrapped kernel reads {lean}`W o c a b` at the residues of
+{lean}`a` and {lean}`b`. -/
 @[simp]
 theorem embedKernel_natCast [AddCommMonoid R] {n n' : ℕ} (hkh : kh ≤ n) (hkw : kw ≤ n')
     (W : Fin O → Fin C → Fin kh → Fin kw → R) (o : Fin O) (c : Fin C) (a : Fin kh) (b : Fin kw) :
@@ -151,7 +162,7 @@ theorem torusPad_add [AddZeroClass R] (n n' : ℕ) (x y : Fin C → Fin h → Fi
   simp [torusPad_apply]
 
 /-- A sum against the wrapped kernel over the torus is the sum against the kernel over its taps,
-the tap `(a, b)` reading at the residues of `a` and `b`. -/
+the tap $`(a, b)` reading at the residues of $`a` and $`b`. -/
 theorem sum_embedKernel_mul [NonUnitalNonAssocSemiring R] {n n' : ℕ} [NeZero n] [NeZero n']
     (W : Fin O → Fin C → Fin kh → Fin kw → R) (o : Fin O) (c : Fin C) (f : ZMod n → ZMod n' → R) :
     ∑ r : ZMod n, ∑ t : ZMod n', embedKernel n n' W o c r t * f r t =
@@ -163,9 +174,9 @@ section Pad
 
 variable [Zero R] (x : Fin C → Fin h → Fin w → R) (c : Fin C)
 
-/-- If the first coordinate `m` lies in `[h - n, n)` and the second `m'` in `[w - n', n')`, the
-zero extension of the image reads the same value at `(m, m')` and at the representatives of their
-residues modulo `n` and `n'`. -/
+/-- If the first coordinate {lean}`m` lies in $`[h - n, n)` and the second {lean}`m'` in
+$`[w - n', n')`, the zero extension of the image reads the same value at $`(m, m')` and at the
+representatives of their residues modulo {lean}`n` and {lean}`n'`. -/
 theorem padRead_emod {n n' : ℕ} {m m' : ℤ} (hm₁ : h ≤ m + n) (hm₂ : m < n) (hm'₁ : w ≤ m' + n')
     (hm'₂ : m' < n') : padRead x c (m % n) (m' % n') = padRead x c m m' := by
   have key {n h : ℕ} {m : ℤ} (hm : h ≤ m + n) (hm' : m < n) :
@@ -181,9 +192,9 @@ theorem padRead_emod {n n' : ℕ} {m m' : ℤ} (hm₁ : h ≤ m + n) (hm₂ : m 
   · rw [h₁, h₂]
   all_goals rw [padRead_eq_zero _ _ (by omega), padRead_eq_zero _ _ (by omega)]
 
-/-- Away from the wrap-around, the image placed on the torus reads the zero extension of the
-image: if `m` lies in `[h - n, n)` and `m'` in `[w - n', n')`, then the entry at the residues of
-`m` and `m'` is `padRead x c m m'`. -/
+/-- Away from the wrap-around, the image placed on the torus reads the zero extension of the image:
+if {lean}`m` lies in $`[h - n, n)` and {lean}`m'` in $`[w - n', n')`, then the entry at the residues
+of {lean}`m` and {lean}`m'` is {lean}`padRead x c m m'`. -/
 theorem torusPad_intCast {n n' : ℕ} {m m' : ℤ} (hm₁ : h ≤ m + n) (hm₂ : m < n)
     (hm'₁ : w ≤ m' + n') (hm'₂ : m' < n') :
     torusPad n n' x c (m : ZMod n) (m' : ZMod n') = padRead x c m m' := by
@@ -192,8 +203,8 @@ theorem torusPad_intCast {n n' : ℕ} {m m' : ℤ} (hm₁ : h ≤ m + n) (hm₂ 
   have : NeZero n' := ⟨by rintro rfl; omega⟩
   rw [torusPad_apply, ZMod.val_intCast, ZMod.val_intCast, padRead_emod x c hm₁ hm₂ hm'₁ hm'₂]
 
-/-- When the image fits in the torus, the image placed on the torus reads `x c u v` at the
-residues of `u` and `v`. -/
+/-- When the image fits in the torus, the image placed on the torus reads {lean}`x c u v` at the
+residues of {lean}`u` and {lean}`v`. -/
 @[simp]
 theorem torusPad_natCast {n n' : ℕ} (hh : h ≤ n) (hw : w ≤ n') (u : Fin h) (v : Fin w) :
     torusPad n n' x c ((u : ℕ) : ZMod n) ((v : ℕ) : ZMod n') = x c u v := by
@@ -202,10 +213,10 @@ theorem torusPad_natCast {n n' : ℕ} (hh : h ≤ n) (hw : w ≤ n') (u : Fin h)
 
 end Pad
 
-/-- On the box `-kh < t₁ < h`, `-kw < t₂ < w`, if `h + kh ≤ n + 1` and `w + kw ≤ n' + 1`, the
-circular cross-correlation of the image placed on the torus with the wrapped kernel, read at the
-residues of `t₁` and `t₂`, is the full cross-correlation of the zero-extended image with the
-kernel at `(t₁, t₂)`. -/
+/-- On the box $`-kh < t_1 < h`, $`-kw < t_2 < w`, if $`h + kh \le n + 1` and $`w + kw \le n' + 1`,
+the circular cross-correlation of the image placed on the torus with the wrapped kernel, read at the
+residues of {lean}`t₁` and {lean}`t₂`, is the full cross-correlation of the zero-extended image with
+the kernel at $`(t_1, t_2)`. -/
 theorem sum_embedKernel_mul_torusPad_intCast [NonUnitalNonAssocSemiring R] {n n' : ℕ} [NeZero n]
     [NeZero n'] (hn : h + kh ≤ n + 1) (hn' : w + kw ≤ n' + 1)
     (W : Fin O → Fin C → Fin kh → Fin kw → R) (x : Fin C → Fin h → Fin w → R) (o : Fin O)
@@ -233,11 +244,11 @@ section Energy
 
 variable [Semiring R] [LinearOrder R] [IsOrderedRing R] [ExistsAddOfLE R]
 
-/-- For a positive stride `s`, every padding `p` and every output size, if `h + kh ≤ n + 1` and
-`w + kw ≤ n' + 1`, the sum of the squares of the entries of the zero-padded layer
-`conv2d s p W x` is at most the sum of the squares of the entries of the circular
-cross-correlation, on the torus `ZMod n × ZMod n'`, of the image placed on the torus with the
-kernel wrapped onto it. -/
+/-- For a positive stride {lean}`s`, every padding {lean}`p` and every output size, if
+$`h + kh \le n + 1` and $`w + kw \le n' + 1`, the sum of the squares of the entries of the
+zero-padded layer {lean}`conv2d s p W x` is at most the sum of the squares of the entries of the
+circular cross-correlation, on the torus {lean}`ZMod n × ZMod n'`, of the image placed on the torus
+with the kernel wrapped onto it. -/
 theorem sum_sq_conv2d_le_sum_sq_circular {n n' : ℕ} [NeZero n] [NeZero n'] {s : ℕ} (hs : s ≠ 0)
     (hn : h + kh ≤ n + 1) (hn' : w + kw ≤ n' + 1) (p : ℕ) (W : Fin O → Fin C → Fin kh → Fin kw → R)
     (x : Fin C → Fin h → Fin w → R) :
@@ -291,7 +302,7 @@ theorem sum_sq_conv2d_le_sum_sq_circular {n n' : ℕ} [NeZero n] [NeZero n'] {s 
     rw [hcirc _ _ hij]
 
 /-- Placing the image on the torus does not increase its sum of squares: the entries of
-`torusPad n n' x` are entries of `x` at distinct positions, or `0`. -/
+{lean}`torusPad n n' x` are entries of {lean}`x` at distinct positions, or $`0`. -/
 theorem sum_sq_torusPad_le {n n' : ℕ} [NeZero n] [NeZero n'] (x : Fin C → Fin h → Fin w → R) :
     ∑ c, ∑ r : ZMod n, ∑ t : ZMod n', torusPad n n' x c r t ^ 2 ≤
       ∑ c, ∑ u : Fin h, ∑ v : Fin w, x c u v ^ 2 := by
@@ -331,18 +342,19 @@ theorem sum_sq_torusPad_le {n n' : ℕ} [NeZero n] [NeZero n'] (x : Fin C → Fi
 
 end Energy
 
-/-! ### The `ℓ²` bound by the circular convolution -/
+/-! ### The $`\mathcal{l}^2` bound by the circular convolution -/
 
 section L2
 
 open scoped Matrix.Norms.L2Operator
 
-/-- **A zero-padded layer is bounded in `ℓ²` by the circular convolution.** For a positive stride
-`s`, every padding `p` and every output size, if `h + kh ≤ n + 1` and `w + kw ≤ n' + 1`, the sum
-of the squares of the entries of `conv2d s p W x` is at most `‖M‖ ^ 2` times the sum of the squares
-of the entries of `x`, where `‖M‖` is the `ℓ²` operator norm of the matrix
-`M = circularConvMatrix (embedKernel n n' W)` of the circular convolution on `ZMod n × ZMod n'`
-with the kernel wrapped onto the torus. -/
+/-- *A zero-padded layer is bounded in $`\mathcal{l}^2` by the circular convolution.* For a positive
+stride {lean}`s`, every padding {lean}`p` and every output size, if $`h + kh \le n + 1` and
+$`w + kw \le n' + 1`, the sum of the squares of the entries of {lean}`conv2d s p W x` is at most
+$`\|M\|^2` times the sum of the squares of the entries of {lean}`x`, where $`\|M\|` is the
+$`\mathcal{l}^2` operator norm of the matrix
+$`M = \operatorname{circularConvMatrix}(\operatorname{embedKernel}(n, n', W))` of the circular
+convolution on {lean}`ZMod n × ZMod n'` with the kernel wrapped onto the torus. -/
 theorem sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq {n n' : ℕ} [NeZero n] [NeZero n'] {s : ℕ}
     (hs : s ≠ 0) (hn : h + kh ≤ n + 1) (hn' : w + kw ≤ n' + 1) (p : ℕ)
     (W : Fin O → Fin C → Fin kh → Fin kw → ℝ) (x : Fin C → Fin h → Fin w → ℝ) :
@@ -358,12 +370,14 @@ theorem sum_sq_conv2d_le_l2_opNorm_sq_mul_sum_sq {n n' : ℕ} [NeZero n] [NeZero
     _ ≤ _ := hcirc
     _ ≤ _ := mul_le_mul_of_nonneg_left (sum_sq_torusPad_le x) (sq_nonneg _)
 
-/-- **The `ℓ²` bound of a zero-padded layer by a circular convolution.** For a positive stride
-`s`, every padding `p` and every output size, if `h + kh ≤ n + 1` and `w + kw ≤ n' + 1`, then
-`∑ (conv2d s p W x)² ≤ σ² ∑ x²`, where `σ` is the largest `ℓ²` operator norm of the symbols
-`convSymbol (embedKernel n n' W) u v` over the `n n'` frequencies `(u, v)`. By
-`TauCeti.l2_opNorm_circularConvMatrix`, `σ` is the `ℓ²` operator norm of the circular convolution
-on `ZMod n × ZMod n'` with the kernel `W` wrapped onto the torus. -/
+/-- *The $`\mathcal{l}^2` bound of a zero-padded layer by a circular convolution.* For a positive
+stride {lean}`s`, every padding {lean}`p` and every output size, if $`h + kh \le n + 1` and
+$`w + kw \le n' + 1`, then $`\sum (\operatorname{conv2d}(s, p, W, x))^2 \le \sigma^2 \sum x^2`,
+where $`\sigma` is the largest $`\mathcal{l}^2` operator norm of the symbols
+$`\operatorname{convSymbol}(\operatorname{embedKernel}(n, n', W), u, v)` over the $`n n'`
+frequencies $`(u, v)`. By {name}`TauCeti.l2_opNorm_circularConvMatrix`, $`\sigma` is the
+$`\mathcal{l}^2` operator norm of the circular convolution on {lean}`ZMod n × ZMod n'` with the
+kernel {lean}`W` wrapped onto the torus. -/
 theorem sum_sq_conv2d_le {n n' : ℕ} [NeZero n] [NeZero n'] {s : ℕ} (hs : s ≠ 0)
     (hn : h + kh ≤ n + 1) (hn' : w + kw ≤ n' + 1) (p : ℕ) (W : Fin O → Fin C → Fin kh → Fin kw → ℝ)
     (x : Fin C → Fin h → Fin w → ℝ) :

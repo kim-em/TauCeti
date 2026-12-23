@@ -9,13 +9,15 @@ public import Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Transverse corrections in exponential coordinates
 
-Let `B` map a Banach space into a Banach algebra over a real or complex
-scalar field. If `P` is a continuous linear left inverse of `B`, then near
-`(0, 1)` there is a local solution
-`θ(u, a)` of `P (exp (B u) * a * exp (B (-θ(u, a))) - 1) = 0`.
+Let $`B` map a Banach space into a Banach algebra over a real or complex
+scalar field. If $`P` is a continuous linear left inverse of $`B`, then near
+$`(0, 1)` there is a local solution
+$`\theta(u, a)` of $`P(\exp(B(u)) \cdot a \cdot \exp(B(-\theta(u, a))) - 1) = 0`.
 
 ## References
 

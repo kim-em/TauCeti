@@ -8,11 +8,13 @@ module
 public import Mathlib.Analysis.Meromorphic.Order
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Meromorphic order as a logarithmic slope
 
-For a meromorphic function of finite order at `x`, the quotient
-`log ‖f z‖ / log ‖z - x‖` tends to that order as `z → x`, `z ≠ x`.
+For a meromorphic function of finite order at $`x`, the quotient
+$`\log \|f z\| / \log \|z - x\|` tends to that order as $`z \to x`, $`z \ne x`.
 This detects both zeros and poles from norm asymptotics, without computing a Laurent series.
 The result holds for functions valued in a normed space over any nontrivially normed field.
 -/

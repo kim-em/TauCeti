@@ -13,48 +13,52 @@ import TauCeti.Analysis.Complex.Germ.Idempotent
 import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Basic
 import TauCeti.RingTheory.Idempotents.Lifting.Jacobson
 import TauCeti.RingTheory.Jacobson.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting idempotents modulo the Jacobson radical of a Banach algebra
 
-Let `A` be a complex Banach algebra. If `x ∈ A` is idempotent up to a quasinilpotent error, that
-is, `x - x ^ 2` has spectrum contained in `{0}`, then the spectrum of `x` lies in `{0, 1}`. The
-holomorphic calculus applied to the germ equal to `1` near `1` and to `0` near `0` gives the Riesz
-idempotent `p` of the part `{1}` of this spectrum. Since `(1 - e)(1 - z) + e z` is an invertible
-germ, where `e` is that germ and `z` the coordinate, `p - x` is a multiple of `x - x ^ 2` and `p`
-is a multiple of `x`, by elements commuting with `x`. Hence `p` is an idempotent congruent to `x`
-modulo any given left ideal containing `x - x ^ 2`
-(`TauCeti.exists_isIdempotentElem_sub_mem_of_spectrum_subset_singleton_zero`).
+Let $`A` be a complex Banach algebra. If $`x \in A` is idempotent up to a quasinilpotent error, that
+is, $`x - x^2` has spectrum contained in $`\{0\}`, then the spectrum of $`x` lies in $`\{0, 1\}`.
+The holomorphic calculus applied to the germ equal to $`1` near $`1` and to $`0` near $`0` gives the
+Riesz idempotent $`p` of the part $`\{1\}` of this spectrum. Since $`(1 - e)(1 - z) + e z` is an
+invertible germ, where $`e` is that germ and $`z` the coordinate, $`p - x` is a multiple of
+$`x - x^2` and $`p` is a multiple of $`x`, by elements commuting with $`x`. Hence $`p` is an
+idempotent congruent to $`x` modulo any given left ideal containing $`x - x^2`
+({forward}`TauCeti.exists_isIdempotentElem_sub_mem_of_spectrum_subset_singleton_zero`).
 
 Every element of the Jacobson radical is quasinilpotent, so idempotents lift along any ring
-homomorphism `f : A →+* S` whose kernel lies in the Jacobson radical of `A`, for instance the
-quotient map `A →+* A ⧸ Ring.jacobson A`. As over a nil ideal, the lift can be made orthogonal
-to a given idempotent, and finite families of orthogonal idempotents, or complete families of
-orthogonal idempotents, lift to families of the same kind. These are the Banach-algebra
-counterparts of Mathlib's lifting theorems along nil ideals,
-`exists_isIdempotentElem_mul_eq_zero_of_ker_isNilpotent` and
-`OrthogonalIdempotents.lift_of_isNilpotent_ker`, whose orthogonalisation `e' ↦ (1 - e₂) e'` we
-follow; the polynomial lift used there is replaced by the holomorphic calculus. The family
-statements are the general theorems along a kernel in the Jacobson radical
-(`OrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn` and
-`CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn`), applied to the corestriction
-of `f` to its range.
+homomorphism $`f` from $`A` to $`S` whose kernel lies in the Jacobson radical of $`A`, for instance
+the quotient map {name}`Ideal.Quotient.mk` from $`A` onto the quotient of $`A` by its Jacobson
+radical {name}`Ring.jacobson` of $`A`. As over a nil ideal, the lift can be made orthogonal to a
+given idempotent, and finite families of orthogonal idempotents, or complete families of orthogonal
+idempotents, lift to families of the same kind. These are the Banach-algebra counterparts of
+Mathlib's lifting theorems along nil ideals,
+{name}`exists_isIdempotentElem_mul_eq_zero_of_ker_isNilpotent` and
+{name}`OrthogonalIdempotents.lift_of_isNilpotent_ker`, whose orthogonalisation
+$`e' \mapsto (1 - e_2) e'` we follow; the polynomial lift used there is replaced by the holomorphic
+calculus. The family statements are the general theorems along a kernel in the Jacobson radical
+({name}`OrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn` and
+{name}`CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson_of_surjOn`), applied to the
+corestriction of $`f` to its range.
 
 ## Main results
 
-* `TauCeti.exists_isIdempotentElem_sub_mem_of_spectrum_subset_singleton_zero`: an element `x`
-  with `x - x ^ 2` quasinilpotent is congruent to an idempotent modulo a given left ideal
-  containing `x - x ^ 2`.
-* `TauCeti.exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson` and
-  `TauCeti.exists_isIdempotentElem_eq_of_ker_le_jacobson`: idempotents lift along a ring
+* {forward}`TauCeti.exists_isIdempotentElem_sub_mem_of_spectrum_subset_singleton_zero`: an element
+  $`x` with $`x - x^2` quasinilpotent is congruent to an idempotent modulo a given left ideal
+  containing $`x - x^2`.
+* {forward}`TauCeti.exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson` and
+  {forward}`TauCeti.exists_isIdempotentElem_eq_of_ker_le_jacobson`: idempotents lift along a ring
   homomorphism whose kernel lies in the Jacobson radical, orthogonally to a given idempotent.
-* `OrthogonalIdempotents.lift_of_ker_le_jacobson` and
-  `CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson`: finite (complete) families of
+* {forward}`OrthogonalIdempotents.lift_of_ker_le_jacobson` and
+  {forward}`CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson`: finite (complete) families of
   orthogonal idempotents lift along such homomorphisms.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.4.
 -/
 
 public section
@@ -67,9 +71,10 @@ namespace TauCeti
 
 open holomorphicGerms
 
-/-- On a set `s ⊆ {0, 1}`, the germ `e` equal to `1` near `1` and to `0` near `0` is an idempotent
-with `e - z` a multiple of `z - z ^ 2` and `e` a multiple of `z`, where `z` is the coordinate:
-indeed `(e - z) t = (2e - 1)(z - z ^ 2)` and `e t = e z` for the unit `t = (1 - e)(1 - z) + e z`. -/
+/-- On a set {lean}`s ⊆ {0, 1}`, the germ $`e` equal to $`1` near $`1` and to $`0` near $`0` is an
+idempotent with $`e - z` a multiple of $`z - z^2` and $`e` a multiple of $`z`, where $`z` is the
+coordinate: indeed $`(e - z) t = (2e - 1)(z - z^2)` and $`e t = e z` for the unit
+$`t = (1 - e)(1 - z) + e z`. -/
 private theorem exists_isIdempotentElem_germ {s : Set ℂ} (hs : ∀ μ ∈ s, μ = 0 ∨ μ = 1) :
     ∃ e c d : holomorphicGerms s, IsIdempotentElem e ∧
       e - ofFun id analyticOnNhd_id =
@@ -104,9 +109,10 @@ private theorem exists_isIdempotentElem_germ {s : Set ℂ} (hs : ∀ μ ∈ s, �
     by linear_combination (z - e) * ht' + (t' * (2 * z - 1)) * he,
     by linear_combination (-e) * ht' + (t' * (2 * z - 1)) * he⟩
 
-/-- **Idempotents lift through a quasinilpotent defect.** If `x - x ^ 2` is quasinilpotent in a
-complex Banach algebra, then for a given left ideal `I` containing `x - x ^ 2`, `x` is congruent to
-an idempotent `p` modulo `I`, and `p = u * x` for some `u` commuting with `x`. -/
+/-- *Idempotents lift through a quasinilpotent defect.* If $`x - x^2` is quasinilpotent in a complex
+Banach algebra, then for a given left ideal {lean}`I` containing $`x - x^2`, {lean}`x` is congruent
+to an idempotent $`p` modulo {lean}`I`, and $`p = u \cdot x` for some $`u` commuting with {lean}`x`.
+-/
 theorem exists_isIdempotentElem_sub_mem_of_spectrum_subset_singleton_zero {I : Ideal A} {x : A}
     (hx : spectrum ℂ (x - x ^ 2) ⊆ {0}) (hxI : x - x ^ 2 ∈ I) :
     ∃ p : A, IsIdempotentElem p ∧ p - x ∈ I ∧ ∃ u : A, Commute u x ∧ p = u * x := by
@@ -144,10 +150,10 @@ private theorem exists_isIdempotentElem_eq_mul_of_ker_le_jacobson
     exists_isIdempotentElem_sub_mem_of_spectrum_subset_singleton_zero hσ hker
   exact ⟨u * x, hp, sub_eq_zero.1 (by simpa using hpx), u, rfl⟩
 
-/-- **Orthogonal idempotents lift modulo the Jacobson radical.** Let `f : A →+* S` be a ring
-homomorphism from a complex Banach algebra whose kernel lies in the Jacobson radical. An
-idempotent `e₁` in the range of `f`, orthogonal to the image of an idempotent `e₂`, lifts to an
-idempotent of `A` orthogonal to `e₂`. -/
+/-- *Orthogonal idempotents lift modulo the Jacobson radical.* Let {lean}`f : A →+* S` be a ring
+homomorphism from a complex Banach algebra whose kernel lies in the Jacobson radical. An idempotent
+{lean}`e₁` in the range of {lean}`f`, orthogonal to the image of an idempotent {lean}`e₂`, lifts to
+an idempotent of {lean}`A` orthogonal to {lean}`e₂`. -/
 theorem exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson
     (h : RingHom.ker f ≤ Ring.jacobson A) (e₁ : S) (he : e₁ ∈ f.range)
     (he₁ : IsIdempotentElem e₁) (e₂ : A) (he₂ : IsIdempotentElem e₂) (he₁e₂ : e₁ * f e₂ = 0)
@@ -173,7 +179,7 @@ theorem exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson
   -- `e₂ (1 - e₂) p = (e₂ - e₂ e₂) p = 0`, since `e₂` is idempotent.
   · rw [← mul_assoc, mul_sub, mul_one, he₂.eq, sub_self, zero_mul]
 
-/-- **Idempotents lift modulo the Jacobson radical.** An idempotent in the range of a ring
+/-- *Idempotents lift modulo the Jacobson radical.* An idempotent in the range of a ring
 homomorphism from a complex Banach algebra whose kernel lies in the Jacobson radical is the image
 of an idempotent. -/
 theorem exists_isIdempotentElem_eq_of_ker_le_jacobson (h : RingHom.ker f ≤ Ring.jacobson A)
@@ -182,7 +188,7 @@ theorem exists_isIdempotentElem_eq_of_ker_le_jacobson (h : RingHom.ker f ≤ Rin
   simpa using exists_isIdempotentElem_mul_eq_zero_of_ker_le_jacobson h e he he' 0 .zero
     (by simp) (by simp)
 
-/-- Idempotents lift along the corestriction of `f` to its range. -/
+/-- Idempotents lift along the corestriction of {lean}`f` to its range. -/
 private theorem surjOn_rangeRestrict_of_ker_le_jacobson (h : RingHom.ker f ≤ Ring.jacobson A) :
     Set.SurjOn f.rangeRestrict {e | IsIdempotentElem e} {e | IsIdempotentElem e} := by
   intro y (hy : IsIdempotentElem y)
@@ -196,7 +202,7 @@ open TauCeti
 
 variable {S : Type*} [Ring S] {f : A →+* S}
 
-/-- **Orthogonal idempotents lift modulo the Jacobson radical.** A finite family of orthogonal
+/-- *Orthogonal idempotents lift modulo the Jacobson radical.* A finite family of orthogonal
 idempotents in the range of a ring homomorphism from a complex Banach algebra whose kernel lies
 in the Jacobson radical is the image of a family of orthogonal idempotents. -/
 theorem OrthogonalIdempotents.lift_of_ker_le_jacobson {I : Type*} [Finite I] {e : I → S}
@@ -210,7 +216,7 @@ theorem OrthogonalIdempotents.lift_of_ker_le_jacobson {I : Type*} [Finite I] {e 
     (by simp) (by simp)
   exact ⟨e', h₁, funext fun i ↦ congr_arg Subtype.val (congr_fun h₂ i)⟩
 
-/-- **Complete orthogonal idempotents lift modulo the Jacobson radical.** A finite complete family
+/-- *Complete orthogonal idempotents lift modulo the Jacobson radical.* A finite complete family
 of orthogonal idempotents in the range of a ring homomorphism from a complex Banach algebra whose
 kernel lies in the Jacobson radical is the image of a complete family of orthogonal idempotents. -/
 theorem CompleteOrthogonalIdempotents.lift_of_ker_le_jacobson {I : Type*} [Fintype I]

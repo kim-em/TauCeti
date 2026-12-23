@@ -11,26 +11,29 @@ public import TauCeti.Analysis.MellinTransform.Basic
 public import Mathlib.MeasureTheory.Integral.Gamma
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth bounds for Mellin tails with exponential decay
 
-The tail over `(1, ∞)` of `u^R exp(-c u^α) du/u` converges for every real `R` and
-`c, α > 0`, and is bounded by the positive Gamma moment at `(R+1)/α` when `R > -1`.
-In particular this bound remains finite at `R = 0`. These estimates provide the quantitative
-ingredient for the split Mellin method of proving order-one growth for completed L-functions.
-On a half-plane `Re s ≤ R` the upper Mellin integral is bounded by the tail at the fixed
-exponent `R`, independently of `Im s`; this gives boundedness on vertical strips.
-More generally, for any kernel locally integrable on `[1, ∞)` with stretched-exponential decay
-`f =O[atTop] fun u ↦ exp (-c * u ^ α)`, splitting `(1, ∞)` at an eventual threshold recovers
-integrability, half-plane boundedness, and global `exp (C (1 + ‖s‖) log (2 + ‖s‖))` growth.
-A kernel a.e. strongly measurable on `(0, ∞)` and bounded there by `C₀ exp (-c u^α)` has a
-convergent Mellin transform on the half-plane `Re s > 0`:
-`TauCeti.mellinConvergent_of_norm_le_exp_neg_mul_rpow`.
+The tail over $`(1, \infty)` of $`u^R \exp(-c u^{\alpha}) du/u` converges for every real $`R` and
+$`c, \alpha > 0`, and is bounded by the positive Gamma moment at $`(R+1)/\alpha` when $`R > -1`. In
+particular this bound remains finite at $`R = 0`. These estimates provide the quantitative
+ingredient for the split Mellin method of proving order-one growth for completed L-functions. On a
+half-plane $`\operatorname{Re} s \le R` the upper Mellin integral is bounded by the tail at the
+fixed exponent $`R`, independently of $`\operatorname{Im} s`; this gives boundedness on vertical
+strips. More generally, for any kernel locally integrable on $`[1, \infty)` with
+stretched-exponential decay $`f(u) = O(\exp(-c u^{\alpha}))` as $`u \to \infty`, splitting
+$`(1, \infty)` at an eventual threshold recovers integrability, half-plane boundedness, and global
+$`\exp (C (1 + \|s\|) \log (2 + \|s\|))` growth. A kernel a.e. strongly measurable on $`(0, \infty)`
+and bounded there by $`C_0 \exp(-c u^{\alpha})` has a convergent Mellin transform on the half-plane
+$`\operatorname{Re} s > 0`: {forward}`TauCeti.mellinConvergent_of_norm_le_exp_neg_mul_rpow`.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Chapter 5.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Chapter 5.
 -/
 
 public section
@@ -38,7 +41,7 @@ public section
 open Real Set MeasureTheory Filter Topology Asymptotics
 
 namespace TauCeti
-/-- The exponentially decaying Mellin-tail majorant over `(1, ∞)` is integrable for every real
+/-- The exponentially decaying Mellin-tail majorant over $`(1, \infty)` is integrable for every real
 power. -/
 theorem integrableOn_rpow_mul_exp_neg_mul_rpow_div {R c α : ℝ}
     (hc : 0 < c) (hα : 0 < α) :
@@ -58,7 +61,7 @@ theorem integrableOn_rpow_mul_exp_neg_mul_rpow_div {R c α : ℝ}
         · exact hu.le
         · exact le_abs_self R
 
-/-- A Mellin-tail moment is bounded by the shifted Gamma moment for every exponent `R > -1`,
+/-- A Mellin-tail moment is bounded by the shifted Gamma moment for every exponent $`R > -1`,
 including exponent zero. -/
 theorem integral_rpow_mul_exp_neg_mul_rpow_div_le_Gamma {R c α : ℝ}
     (hR : -1 < R) (hc : 0 < c) (hα : 0 < α) :
@@ -143,8 +146,9 @@ theorem norm_integral_cpow_smul_le_mul_Gamma {f : ℝ → E} {C₀ c α : ℝ}
     _ ≤ _ := mul_le_mul_of_nonneg_left
       (integral_rpow_mul_exp_neg_mul_rpow_div_le_Gamma (by linarith [norm_nonneg s]) hc hα) hC₀
 
-/-- On the half-plane `Re s ≤ R`, the upper Mellin integral of an exponentially decaying kernel
-is bounded by the tail moment at the fixed exponent `R`, uniformly in `Im s`. -/
+/-- On the half-plane $`\operatorname{Re} s \le R`, the upper Mellin integral of an exponentially
+decaying kernel is bounded by the tail moment at the fixed exponent {lean}`R`, uniformly in
+$`\operatorname{Im} s`. -/
 theorem norm_integral_cpow_smul_le_of_re_le {f : ℝ → E} {C₀ c α R : ℝ}
     (hc : 0 < c) (hα : 0 < α)
     (hbound : ∀ u ∈ Ioi 1, ‖f u‖ ≤ C₀ * exp (-c * u ^ α)) {s : ℂ} (hs : s.re ≤ R) :
@@ -267,9 +271,9 @@ private theorem exists_Ioi_norm_le_exp_neg_mul_rpow {F : Type*} [SeminormedAddGr
   refine ⟨T, C₀, fun u hu ↦ ?_⟩
   simpa [Real.norm_eq_abs, abs_of_pos (exp_pos _)] using hT u hu.le
 
-/-- A kernel locally integrable on `[1, ∞)` with stretched-exponential decay
-`f =O[atTop] fun u ↦ exp (-c * u ^ α)` has an absolutely convergent upper Mellin integral at every
-complex argument. -/
+/-- A kernel locally integrable on $`[1, \infty)` with stretched-exponential decay
+{lean}`f =O[atTop] fun u ↦ exp (-c * u ^ α)` has an absolutely convergent upper Mellin integral at
+every complex argument. -/
 theorem integrableOn_cpow_smul_of_isBigO_exp_neg_mul_rpow {f : ℝ → E} {c α : ℝ}
     (hf : LocallyIntegrableOn f (Ici 1)) (hc : 0 < c) (hα : 0 < α)
     (hf_top : f =O[atTop] fun u ↦ exp (-c * u ^ α)) (s : ℂ) :
@@ -282,9 +286,10 @@ theorem integrableOn_cpow_smul_of_isBigO_exp_neg_mul_rpow {f : ℝ → E} {c α 
     ← congr_fun (indicator_union_of_disjoint Ioc_disjoint_Ioi_same f) u,
     indicator_of_mem (Ioi_subset_Ioc_union_Ioi hu)]
 
-/-- On any half-plane `Re s ≤ R`, the upper Mellin integral of a kernel locally integrable on
-`[1, ∞)` with stretched-exponential decay `f =O[atTop] fun u ↦ exp (-c * u ^ α)` is uniformly
-bounded independently of `Im s`. -/
+/-- On any half-plane $`\operatorname{Re} s \le R`, the upper Mellin integral of a kernel locally
+integrable on $`[1, \infty)` with stretched-exponential decay
+{lean}`f =O[atTop] fun u ↦ exp (-c * u ^ α)` is uniformly bounded independently of
+$`\operatorname{Im} s`. -/
 theorem exists_norm_integral_cpow_smul_le_of_re_le_of_isBigO {f : ℝ → E} {c α : ℝ}
     (hf : LocallyIntegrableOn f (Ici 1)) (hc : 0 < c) (hα : 0 < α)
     (hf_top : f =O[atTop] fun u ↦ exp (-c * u ^ α)) (R : ℝ) :
@@ -307,9 +312,9 @@ theorem exists_norm_integral_cpow_smul_le_of_re_le_of_isBigO {f : ℝ → E} {c 
     (norm_integral_cpow_smul_indicator_Ioc_le hf M (le_max_right R 0) (hs.trans (le_max_left R 0)))
     (norm_integral_cpow_smul_le_of_re_le hc hα hboundM hs))
 
-/-- A kernel locally integrable on `[1, ∞)` with stretched-exponential decay
-`f =O[atTop] fun u ↦ exp (-c * u ^ α)` gives global logarithmic-exponential growth of its upper
-Mellin integral. -/
+/-- A kernel locally integrable on $`[1, \infty)` with stretched-exponential decay
+{lean}`f =O[atTop] fun u ↦ exp (-c * u ^ α)` gives global logarithmic-exponential growth of its
+upper Mellin integral. -/
 theorem exists_norm_integral_cpow_smul_le_exp_mul_log_of_isBigO {f : ℝ → E} {c α : ℝ}
     (hf : LocallyIntegrableOn f (Ici 1)) (hc : 0 < c) (hα : 0 < α)
     (hf_top : f =O[atTop] fun u ↦ exp (-c * u ^ α)) :
@@ -353,9 +358,9 @@ theorem exists_norm_integral_cpow_smul_le_exp_mul_log_of_isBigO {f : ℝ → E} 
     _ ≤ _ := Real.mul_exp_mul_one_add_mul_log_two_add_le hD.le (norm_nonneg s)
 
 
-/-- A kernel a.e. strongly measurable on `(0, ∞)` and bounded there by a stretched exponential,
-`‖f u‖ ≤ C₀ exp (-c u ^ α)` with `c, α > 0`, has an absolutely convergent Mellin transform at every
-`s` with `0 < Re s`. -/
+/-- A kernel a.e. strongly measurable on $`(0, \infty)` and bounded there by a stretched
+exponential, $`\|f u\| \le C_0 \exp (-c u^{\alpha})` with $`c, \alpha > 0`, has an absolutely
+convergent Mellin transform at every {lean}`s` with $`0 < \operatorname{Re} s`. -/
 theorem mellinConvergent_of_norm_le_exp_neg_mul_rpow {f : ℝ → E} {C₀ c α : ℝ} (hc : 0 < c)
     (hα : 0 < α) (hf : AEStronglyMeasurable f (volume.restrict (Ioi 0)))
     (hbound : ∀ u ∈ Ioi 0, ‖f u‖ ≤ C₀ * exp (-c * u ^ α)) {s : ℂ} (hs : 0 < s.re) :

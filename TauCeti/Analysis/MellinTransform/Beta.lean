@@ -10,23 +10,28 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.RingTheory.Polynomial.Pochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mellin transform of the Beta weight
 
-For `0 < Re (s + a)` and `-1 < Re b`, the function `t ↦ t^a (1 - t)^b` on `(0, 1]`, extended by
-zero to the rest of `(0, ∞)`, has a convergent Mellin transform at `s`, and
+For $`0 < \operatorname{Re} (s + a)` and $`-1 < \operatorname{Re} b`, the function
+$`t \mapsto t^a (1 - t)^b` on $`(0, 1]`, extended by zero to the rest of $`(0, \infty)`, has a
+convergent Mellin transform at $`s`, and
 
-`∫₀^1 t^{s - 1} t^a (1 - t)^b dt = B(s + a, b + 1)`,
+$`\int_0^1 t^{s - 1} t^a (1 - t)^b \, dt = B(s + a, b + 1)`,
 
-where `B = Complex.betaIntegral` is Euler's Beta integral of the first kind (DLMF 5.12.1).
+where {forward_lean}`B = Complex.betaIntegral` is Euler's Beta integral of the first kind (DLMF
+5.12.1).
 
 ## Main results
 
-* `TauCeti.hasMellin_cpow_mul_one_sub_cpow_Ioc`: the Mellin transform of the Beta weight
-  `t^a (1 - t)^b` on `(0, 1]` is `B(s + a, b + 1)`.
-* `TauCeti.hasMellin_max_one_sub_pow_div_factorial`: at positive integral order, the normalized
-  cutoff has Mellin transform equal to the reciprocal of a rising Pochhammer polynomial.
+* {forward}`TauCeti.hasMellin_cpow_mul_one_sub_cpow_Ioc`: the Mellin transform of the Beta weight
+  $`t^a (1 - t)^b` on $`(0, 1]` is $`B(s + a, b + 1)`.
+* {forward}`TauCeti.hasMellin_max_one_sub_pow_div_factorial`: at positive integral order, the
+  normalized cutoff has Mellin transform equal to the reciprocal of a rising Pochhammer polynomial.
 
 ## References
 
@@ -39,9 +44,9 @@ open Set MeasureTheory Complex
 
 namespace TauCeti
 
-/-- **The Mellin transform of the Beta weight.** For `0 < Re (s + a)` and `-1 < Re b`, the
-function `t ↦ t^a (1 - t)^b` on `(0, 1]`, extended by zero, has Mellin transform `B(s + a, b + 1)`
-at `s`. -/
+/-- *The Mellin transform of the Beta weight.* For $`0 < \operatorname{Re} (s + a)` and
+$`-1 < \operatorname{Re} b`, the function $`t \mapsto t^a (1 - t)^b` on $`(0, 1]`, extended by zero,
+has Mellin transform $`B(s + a, b + 1)` at {lean}`s`. -/
 theorem hasMellin_cpow_mul_one_sub_cpow_Ioc {a b s : ℂ} (hsa : 0 < (s + a).re)
     (hb : -1 < b.re) :
     HasMellin ((Ioc 0 1).indicator fun t : ℝ ↦ (t : ℂ) ^ a * (1 - (t : ℂ)) ^ b) s
@@ -62,8 +67,8 @@ theorem hasMellin_cpow_mul_one_sub_cpow_Ioc {a b s : ℂ} (hsa : 0 < (s + a).re)
     smul_eq_mul] at h
   exact h
 
-/-- For `1 ≤ j` and `0 < Re s`, the Mellin transform of
-`(max (1 - t) 0)^j / j!` is `1 / (s(s + 1) ⋯ (s + j))`. -/
+/-- For $`1 \le j` and $`0 < \operatorname{Re} s`, the Mellin transform of
+$`(\max (1 - t) 0)^j / j!` is $`1 / (s(s + 1) \cdots (s + j))`. -/
 theorem hasMellin_max_one_sub_pow_div_factorial (j : ℕ) (hj : 1 ≤ j) {s : ℂ}
     (hs : 0 < s.re) :
     HasMellin (fun t : ℝ ↦ ((max (1 - t) 0 : ℝ) : ℂ) ^ j / (j.factorial : ℂ)) s

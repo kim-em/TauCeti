@@ -7,28 +7,34 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Firm nonexpansiveness on seminormed groups
 
-`FirmlyNonexpansiveOn` uses only the squared distances between inputs, outputs, and residuals.
-It is preserved by domain restriction (`FirmlyNonexpansiveOn.mono`) and by passing to the
-residual map (`FirmlyNonexpansiveOn_sub_iff`), and implies nonexpansiveness
-(`FirmlyNonexpansiveOn.lipschitzOnWith_one`).
+{forward (full := TauCeti.FirmlyNonexpansiveOn)}`FirmlyNonexpansiveOn` uses only the squared
+distances between inputs, outputs, and residuals. It is preserved by domain restriction
+({forward (full := TauCeti.FirmlyNonexpansiveOn.mono)}`FirmlyNonexpansiveOn.mono`) and by passing to
+the residual map
+({forward (full := TauCeti.FirmlyNonexpansiveOn_sub_iff)}`FirmlyNonexpansiveOn_sub_iff`), and
+implies nonexpansiveness
+({forward (full := TauCeti.FirmlyNonexpansiveOn.lipschitzOnWith_one)}`FirmlyNonexpansiveOn.lipschitzOnWith_one`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A map `T` is firmly nonexpansive on `s` if the squared distances between its values
+/-- A map {lean}`T` is firmly nonexpansive on {lean}`s` if the squared distances between its values
 and between the corresponding residuals sum to at most the squared input distance.
 See Bauschke–Combettes, Definition 4.1(i). -/
 def FirmlyNonexpansiveOn {E : Type*} [SeminormedAddCommGroup E] (T : E → E) (s : Set E) : Prop :=
   ∀ x ∈ s, ∀ y ∈ s, ‖T x - T y‖ ^ 2 + ‖(x - T x) - (y - T y)‖ ^ 2 ≤ ‖x - y‖ ^ 2
 
-/-- Unpack firm nonexpansiveness on `s` as the squared-distance inequality for
-each pair of points in `s`. -/
+/-- Unpack firm nonexpansiveness on {lean}`s` as the squared-distance inequality for
+each pair of points in {lean}`s`. -/
 theorem FirmlyNonexpansiveOn.iff_norm_sub_sq_add_le {E : Type*} [SeminormedAddCommGroup E]
     {T : E → E} {s : Set E} :
     FirmlyNonexpansiveOn T s ↔

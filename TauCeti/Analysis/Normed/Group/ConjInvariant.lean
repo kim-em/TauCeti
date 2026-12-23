@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation-invariant group seminorms and norms
@@ -17,14 +20,14 @@ Such seminorms give orientation-independent seminorms of products around loops:
 cyclically rotating the factors, or reversing them and inverting each factor, preserves the norm.
 These identities are useful for holonomy with noncommutative coefficients.
 
-The metric is Mathlib's `GroupNorm.toNormedGroup`; no metric instance is installed globally.
-Conversely, `GroupNorm.ofLeftInvariantMetric` uses `NormedGroup.ofMulDist'` and `normGroupNorm`
-to recover a group norm from a left-invariant metric.
+The metric is Mathlib's {name}`GroupNorm.toNormedGroup`; no metric instance is installed globally.
+Conversely, {forward}`GroupNorm.ofLeftInvariantMetric` uses {name}`NormedGroup.ofMulDist'` and
+{name}`normGroupNorm` to recover a group norm from a left-invariant metric.
 
-Conjugation invariance is preserved by pullback along homomorphisms, nonnegative scalar
-multiples, sums and pointwise maxima of seminorms. For group norms, `GroupNorm.comp` pulls back
-along an injective homomorphism (along the inclusion of a subgroup this is the restricted norm),
-and `GroupNorm.smulOfPos` multiplies by a positive real.
+Conjugation invariance is preserved by pullback along homomorphisms, nonnegative scalar multiples,
+sums and pointwise maxima of seminorms. For group norms, {forward}`GroupNorm.comp` pulls back along
+an injective homomorphism (along the inclusion of a subgroup this is the restricted norm), and
+{forward}`GroupNorm.smulOfPos` multiplies by a positive real.
 -/
 
 public section
@@ -117,7 +120,7 @@ namespace GroupNorm
 variable {G : Type*} [Group G]
 
 /-- The associated metric is right invariant exactly when the norm is conjugation invariant.
-Left invariance is already supplied by `GroupNorm.toNormedGroup`. -/
+Left invariance is already supplied by {name}`GroupNorm.toNormedGroup`. -/
 theorem isConjInvariant_iff_dist_mul_right (ℓ : GroupNorm G) :
     ℓ.toGroupSeminorm.IsConjInvariant ↔
       letI := ℓ.toNormedGroup
@@ -134,8 +137,8 @@ section Metric
 
 variable [MetricSpace G]
 
-/-- A left-invariant metric gives the group norm `g ↦ dist 1 g`.
-This packages Mathlib's `NormedGroup.ofMulDist'` and `normGroupNorm`. -/
+/-- A left-invariant metric gives the group norm $`g \mapsto \operatorname{dist} 1 g`.
+This packages Mathlib's {name}`NormedGroup.ofMulDist'` and {name}`normGroupNorm`. -/
 def ofLeftInvariantMetric (hleft : ∀ g h k : G, dist (k * g) (k * h) = dist g h) :
     GroupNorm G := by
   letI : Norm G := ⟨fun g => dist 1 g⟩
@@ -174,14 +177,14 @@ end Metric
   ext g
   simp [dist_eq_norm_inv_mul, norm]
 
-/-! ### Constructions -/
+/-! ## Constructions -/
 
 section Constructions
 
 variable {H : Type*} [Group H]
 
 /-- The pullback of a group norm along an injective homomorphism. Along the inclusion of a
-subgroup `K`, `ℓ.comp K.subtype_injective` is the restriction of the norm to `K`. -/
+subgroup $`K` (which is injective), the pullback is the restriction of the norm to $`K`. -/
 def comp (ℓ : GroupNorm G) {f : H →* G} (hf : Function.Injective f) : GroupNorm H where
   toGroupSeminorm := ℓ.toGroupSeminorm.comp f
   eq_one_of_map_eq_zero' _ h := hf <| by

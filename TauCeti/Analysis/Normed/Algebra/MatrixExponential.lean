@@ -25,41 +25,46 @@ public import TauCeti.Analysis.Matrix.Normed
 public import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.LinearAlgebra.Matrix.Exponential.UpperTriangular
 import TauCeti.LinearAlgebra.Matrix.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix exponential
 
-For a square matrix `A` over `ℝ` or `ℂ` (any `RCLike` field),
+For a square matrix $`A` over $`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field),
 
-`det (exp A) = exp (trace A)`.
+$`\det(\exp A) = \exp(\operatorname{trace}(A))`.
 
-This is listed as a TODO in Mathlib's `Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean`.
+This is listed as a TODO in Mathlib's {module}`Mathlib.Analysis.Normed.Algebra.MatrixExponential`.
 No diagonalization is involved, so the identity holds for every matrix, including the real
-matrices that are not diagonalizable over `ℂ` either.
+matrices that are not diagonalizable over $`\mathbb{C}` either.
 
-The file also records the exponential identities that are specific to matrices: the reciprocal
-laws `exp A * exp (-A) = 1` and `exp (-A) * exp A = 1`, together with their forms against an
-arbitrary factor, for an arbitrary matrix over any complete normed entry ring; the invariance of
-the trace under conjugation by the two exponential weights in either order, which needs
-commutative entries; the entrywise effect of conjugating by the exponential line of a real
-diagonal matrix; the half-split identity `exp A = exp (A / 2) * exp (A / 2)`; and, for a
-Hermitian matrix `K`, the positivity of `Tr (exp K)` and of `x ↦ Tr (exp K * x)`, and the
-criterion `det (exp K) = 1 ↔ trace K = 0`.
+The file also records the exponential identities that are specific to matrices: the reciprocal laws
+$`\exp A \cdot \exp (-A) = 1` and $`\exp (-A) \cdot \exp A = 1`, together with their forms against
+an arbitrary factor, for an arbitrary matrix over any complete normed entry ring; the invariance of
+the trace under conjugation by the two exponential weights in either order, which needs commutative
+entries; the entrywise effect of conjugating by the exponential line of a real diagonal matrix; the
+half-split identity $`\exp A = \exp (A / 2) \cdot \exp (A / 2)`; and, for a Hermitian matrix $`K`,
+the positivity of $`\operatorname{Tr}(\exp K)` and of
+$`x \mapsto \operatorname{Tr}(\exp(K) \cdot x)`, and the criterion
+$`\det(\exp K) = 1 \leftrightarrow \operatorname{trace}(K) = 0`.
 
-For a matrix `X` with entries in a complete normed algebra over a nontrivially normed field of
-characteristic zero, the derivative of the exponential line `t ↦ exp (t • X)` at `t` is given
-entrywise by `exp (t • X) * X` whenever `t • X` lies in the convergence ball. At zero, a positive
-convergence radius suffices, and the derivatives are the entries of `X`.
+For a matrix $`X` with entries in a complete normed algebra over a nontrivially normed field of
+characteristic zero, the derivative of the exponential line $`t \mapsto \exp (t \cdot X)` at $`t` is
+given entrywise by $`\exp (t \cdot X) \cdot X` whenever $`t \cdot X` lies in the convergence ball.
+At zero, a positive convergence radius suffices, and the derivatives are the entries of $`X`.
 
 ## The argument
 
-The function `f t = det (exp (t • A))` is a homomorphism from the additive group of the field to
-its multiplicative monoid, because the exponentials of the commuting matrices `s • A` and `t • A`
-multiply. Its derivative at `0` is `trace A`: the curve `t ↦ exp (t • A)` leaves the identity with
-velocity `A`, and the derivative of the determinant at the identity is the trace
-(`Matrix.hasFDerivAt_det_one`). The homomorphism property transports this to every point, so
-`f' = trace A • f`, and then `t ↦ f t * exp (-t • trace A)` has vanishing derivative and is the
-constant `1`. Evaluating at `t = 1` gives the identity.
+The function $`f t = \det (\exp (t \cdot A))` is a homomorphism from the additive group of the field
+to its multiplicative monoid, because the exponentials of the commuting matrices $`s \cdot A` and
+$`t \cdot A` multiply. Its derivative at $`0` is {tactic}`trace A`: the curve
+$`t \mapsto \exp (t \cdot A)` leaves the identity with velocity $`A`, and the derivative of the
+determinant at the identity is the trace ({name}`Matrix.hasFDerivAt_det_one`). The homomorphism
+property transports this to every point, so $`f' = \operatorname{trace}(A) \cdot f`, and then
+$`t \mapsto f(t) \cdot \exp(-t \cdot \operatorname{trace}(A))` has vanishing derivative and is the
+constant $`1`. Evaluating at $`t = 1` gives the identity.
 
 The rational exponential series converges entrywise over any complete normed rational-algebra
 coefficient ring. In particular, two matrices have the same indicated entry in their
@@ -70,72 +75,78 @@ exponential of its eigenvalue.
 
 ## Main results
 
-* `Matrix.exp_series_hasSum_exp_apply`: the rational exponential series at a matrix entry.
-* `Matrix.IsUpperTriangular.exp_submatrix`: restriction to order-connected index sets.
-* `Matrix.exp_apply_eq_of_forall_pow_apply_eq`: comparison of exponential entries through powers.
-* `Matrix.exp_mul_eq_mul_exp_of_mul_eq_mul`: a rectangular intertwiner also intertwines the
+* {forward}`Matrix.exp_series_hasSum_exp_apply`: the rational exponential series at a matrix entry.
+* {forward}`Matrix.IsUpperTriangular.exp_submatrix`: restriction to order-connected index sets.
+* {forward}`Matrix.exp_apply_eq_of_forall_pow_apply_eq`: comparison of exponential entries through
+  powers.
+* {forward}`Matrix.exp_mul_eq_mul_exp_of_mul_eq_mul`: a rectangular intertwiner also intertwines the
   exponentials.
-* `Matrix.mul_eq_mul_iff_eventuallyEq_exp_smul_mul`: an intertwining identity near zero
+* {forward}`Matrix.mul_eq_mul_iff_eventuallyEq_exp_smul_mul`: an intertwining identity near zero
   characterizes intertwining of the generators.
-* `Matrix.mul_eq_mul_iff_forall_exp_smul_mul_eq_mul_exp_smul` characterizes generator intertwining
-  by intertwining the exponential lines at every time over a field with continuous rational
-  scalar multiplication.
-* `Matrix.vecMul_exp_eq_self_of_vecMul_eq_zero`: a row vector killed by a matrix is fixed by its
-  exponential.
-* `Matrix.vecMul_eq_zero_iff_forall_vecMul_exp_smul`: generator stationarity is equivalent to
-  being fixed by all nonnegative-time exponentials.
-* `Matrix.exp_mulVec_eq_self_of_mulVec_eq_zero`: a column vector killed by a matrix is fixed by its
-  exponential.
-* `Matrix.exp_mulVec_of_mulVec_eq_smul`: the exponential of a matrix acts on an eigenvector by
-  the exponential of its eigenvalue.
-* `Matrix.IsUpperTriangular.exp_apply_diag`: diagonal entries of a triangular exponential.
-* `Matrix.IsUpperTriangular.exp_apply_diag_pos`: real diagonal entries exponentiate to positive
-  real diagonal entries.
-* `Matrix.StrictBlockTriangular.normedSpace_exp_apply_of_le` and
-  `Matrix.StrictBlockTriangular.det_normedSpace_exp_eq_one`: the exponential of a strictly
-  block-triangular matrix agrees with the identity wherever `b j ≤ b i` and has determinant one.
-* `Matrix.det_exp`: `det (exp A) = exp (trace A)`.
-* `Matrix.hasDerivAt_exp_smul_apply_of_mem_ball` gives the entrywise derivative at `t` when
-  `t • X` lies in the convergence ball.
-* `Matrix.hasDerivAt_exp_smul_apply_zero` gives the entry of `X` as the derivative at zero
+* {forward}`Matrix.mul_eq_mul_iff_forall_exp_smul_mul_eq_mul_exp_smul` characterizes generator
+  intertwining by intertwining the exponential lines at every time over a field with continuous
+  rational scalar multiplication.
+* {forward}`Matrix.vecMul_exp_eq_self_of_vecMul_eq_zero`: a row vector killed by a matrix is fixed
+  by its exponential.
+* {forward}`Matrix.vecMul_eq_zero_iff_forall_vecMul_exp_smul`: generator stationarity is equivalent
+  to being fixed by all nonnegative-time exponentials.
+* {forward}`Matrix.exp_mulVec_eq_self_of_mulVec_eq_zero`: a column vector killed by a matrix is
+  fixed by its exponential.
+* {forward}`Matrix.exp_mulVec_of_mulVec_eq_smul`: the exponential of a matrix acts on an eigenvector
+  by the exponential of its eigenvalue.
+* {forward}`Matrix.IsUpperTriangular.exp_apply_diag`: diagonal entries of a triangular exponential.
+* {forward}`Matrix.IsUpperTriangular.exp_apply_diag_pos`: real diagonal entries exponentiate to
+  positive real diagonal entries.
+* {forward}`Matrix.StrictBlockTriangular.normedSpace_exp_apply_of_le` and
+  {forward}`Matrix.StrictBlockTriangular.det_normedSpace_exp_eq_one`: the exponential of a strictly
+  block-triangular matrix agrees with the identity wherever $`b j \le b i` and has determinant one.
+* {forward}`Matrix.det_exp`: $`\det(\exp A) = \exp(\operatorname{trace}(A))`.
+* {forward}`Matrix.hasDerivAt_exp_smul_apply_of_mem_ball` gives the entrywise derivative at $`t`
+  when $`t \cdot X` lies in the convergence ball.
+* {forward}`Matrix.hasDerivAt_exp_smul_apply_zero` gives the entry of $`X` as the derivative at zero
   when the convergence radius is positive.
-* `Matrix.hasDerivAt_exp_smul_apply` gives the entrywise derivative at any `t` over a field
-  with continuous rational scalar multiplication.
-* `Matrix.apply_eq_zero_of_forall_exp_smul_apply_eq_zero`: an entry of `X` vanishes if that entry
-  of `exp (t • X)` vanishes for every scalar `t`.
-* `Matrix.exp_mul_exp_neg`, `Matrix.exp_neg_mul_exp`, `Matrix.exp_mul_exp_neg_mul`,
-  `Matrix.exp_neg_mul_exp_mul`: the reciprocal laws for the exponential of an arbitrary matrix,
-  in both orientations.
-* `Matrix.exp_mem_unitary_of_mem_skewAdjoint`: the exponential of a skew-adjoint matrix is
+* {forward}`Matrix.hasDerivAt_exp_smul_apply` gives the entrywise derivative at any $`t` over a
+  field with continuous rational scalar multiplication.
+* {forward}`Matrix.apply_eq_zero_of_forall_exp_smul_apply_eq_zero`: an entry of $`X` vanishes if
+  that entry of $`\exp (t \cdot X)` vanishes for every scalar $`t`.
+* {forward}`Matrix.exp_mul_exp_neg`, {forward}`Matrix.exp_neg_mul_exp`,
+  {forward}`Matrix.exp_mul_exp_neg_mul`, {forward}`Matrix.exp_neg_mul_exp_mul`: the reciprocal laws
+  for the exponential of an arbitrary matrix, in both orientations.
+* {forward}`Matrix.exp_mem_unitary_of_mem_skewAdjoint`: the exponential of a skew-adjoint matrix is
   unitary.
-* `Matrix.trace_exp_neg_mul_mul_exp`, `Matrix.trace_exp_mul_mul_exp_neg`: conjugating by the two
-  exponential weights preserves the trace, in both orientations.
-* `Matrix.exp_neg_smul_diagonal_mul_mul_exp_smul_diagonal_apply`: conjugating by the exponential
-  line of a real diagonal matrix `diagonal d` multiplies entry `(i, j)` by `e^{t (d j - d i)}`.
-* `Matrix.exp_eq_mul_exp_half`: the exponential of a matrix is the square of its half.
-* `Matrix.IsHermitian.trace_exp_mul_nonneg` and `Matrix.IsHermitian.trace_exp_pos`: positivity of
-  the trace of the exponential of a Hermitian matrix and of the functional `x ↦ Tr (exp K * x)`.
-* `Matrix.IsHermitian.det_exp_eq_one_iff`: the exponential of a Hermitian matrix has determinant
-  one exactly when the matrix is trace-free.
+* {forward}`Matrix.trace_exp_neg_mul_mul_exp`, {forward}`Matrix.trace_exp_mul_mul_exp_neg`:
+  conjugating by the two exponential weights preserves the trace, in both orientations.
+* {forward}`Matrix.exp_neg_smul_diagonal_mul_mul_exp_smul_diagonal_apply`: conjugating by the
+  exponential line of a real diagonal matrix $`\operatorname{diagonal}(d)` multiplies entry
+  $`(i, j)` by $`e^{t (d(j) - d(i))}`.
+* {forward}`Matrix.exp_eq_mul_exp_half`: the exponential of a matrix is the square of its half.
+* {forward}`Matrix.IsHermitian.trace_exp_mul_nonneg` and
+  {forward}`Matrix.IsHermitian.trace_exp_pos`: positivity of the trace of the exponential of a
+  Hermitian matrix and of the functional $`x \mapsto \operatorname{Tr}(\exp(K) \cdot x)`.
+* {forward}`Matrix.IsHermitian.det_exp_eq_one_iff`: the exponential of a Hermitian matrix has
+  determinant one exactly when the matrix is trace-free.
 
 ## References
 
-* Axiom Math's [CycleCutoff](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/Lumping.lean#L33-L70)
-  (Apache 2.0): the rectangular intertwining proof adapts its exponential-series argument
-  for pullback intertwiners.
-* Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+* Axiom Math's
+  [CycleCutoff](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/Generator/Lumping.lean#L33-L70)
+  (Apache 2.0): the rectangular intertwining proof adapts its exponential-series argument for
+  pullback intertwiners.
+* Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
   Section 5.3.1, for the exponential of a Hamiltonian as an unnormalised Gibbs weight.
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
-  Chapter 2, where the identity is proved by triangularizing `A`; the differential argument used
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
+  Chapter 2, where the identity is proved by triangularizing $`A`; the differential argument used
   here avoids any normal form.
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
   (Apache 2.0, Copyright 2026 Anthropic, PBC):
-  `Matrix.StrictBlockTriangular.normedSpace_exp_apply_of_le` and
-  `Matrix.StrictBlockTriangular.det_normedSpace_exp_eq_one` are adapted from
-  `New.DiscreteSeries.exp_apply_eq_one_apply_of_le` and
-  `New.DiscreteSeries.isBorelMatrix_exp_neg_lowerMask` in
-  `src/New/Appendix/DiscreteSeries/OneMinor.lean`.
+  {forward}`Matrix.StrictBlockTriangular.normedSpace_exp_apply_of_le` and
+  {forward}`Matrix.StrictBlockTriangular.det_normedSpace_exp_eq_one` are adapted from
+  the source's lemma that the exponential agrees with the identity at comparable indices and
+  the source's lemma that the exponential of the negated lower mask is a Borel matrix in
+  [src/New/Appendix/DiscreteSeries/OneMinor.lean][OneMinor].
+
+[OneMinor]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/OneMinor.lean
 -/
 
 public section
@@ -207,7 +218,7 @@ theorem exp_mulVec_eq_self_of_mulVec_eq_zero {l : Type*} [Fintype l] [DecidableE
     exp_mul_eq_mul_exp_of_mul_eq_mul h
 
 /-- The exponential of a matrix acts on an eigenvector by the exponential of its eigenvalue: if
-`M *ᵥ v = μ • v`, then `exp M *ᵥ v = exp μ • v`. The statement also covers `v = 0`. -/
+{lean}`M *ᵥ v = μ • v`, then {lean}`exp M *ᵥ v = exp μ • v`. The statement also covers $`v = 0`. -/
 theorem exp_mulVec_of_mulVec_eq_smul {𝔸 l : Type*} [NormedCommRing 𝔸] [NormedAlgebra ℚ 𝔸]
     [CompleteSpace 𝔸] [Fintype l] [DecidableEq l] {M : Matrix l l 𝔸} {v : l → 𝔸} {μ : 𝔸}
     (hM : M *ᵥ v = μ • v) : exp M *ᵥ v = exp μ • v := by
@@ -292,9 +303,10 @@ section StrictBlockTriangular
 
 variable {n R α : Type*} [Fintype n] [DecidableEq n] [LinearOrder α] {b : n → α}
 
-/-- If `M` is strictly block triangular for a ranking `b : n → α` (not necessarily injective),
-then `exp M` agrees with the identity matrix wherever `b j ≤ b i`, for any ring topology on the
-matrices. In particular, `exp M` is block triangular for `b` with identity diagonal blocks. -/
+/-- If {lean}`M` is strictly block triangular for a ranking $`b : n \to \alpha` (not necessarily
+injective), then {lean}`exp M` agrees with the identity matrix wherever {lean}`b j ≤ b i`, for any
+ring topology on the matrices. In particular, {lean}`exp M` is block triangular for {lean}`b` with
+identity diagonal blocks. -/
 theorem StrictBlockTriangular.normedSpace_exp_apply_of_le [Ring R] [Algebra ℚ R]
     [TopologicalSpace (Matrix n n R)] [IsTopologicalRing (Matrix n n R)] {M : Matrix n n R}
     (hM : M.StrictBlockTriangular b) {i j : n} (hij : b j ≤ b i) :
@@ -302,8 +314,8 @@ theorem StrictBlockTriangular.normedSpace_exp_apply_of_le [Ring R] [Algebra ℚ 
   rw [(isNilpotent_of_apply_eq_zero_of_le (M := M) fun _ _ h ↦ hM h).normedSpace_exp_eq_exp,
     hM.exp_apply_of_le hij]
 
-/-- The exponential of a strictly block-triangular matrix over a commutative `ℚ`-algebra has
-determinant one, for any ring topology on the matrices. -/
+/-- The exponential of a strictly block-triangular matrix over a commutative $`\mathbb{Q}`-algebra
+has determinant one, for any ring topology on the matrices. -/
 theorem StrictBlockTriangular.det_normedSpace_exp_eq_one [CommRing R] [Algebra ℚ R]
     [TopologicalSpace (Matrix n n R)] [IsTopologicalRing (Matrix n n R)] {M : Matrix n n R}
     (hM : M.StrictBlockTriangular b) : (NormedSpace.exp M).det = 1 := by
@@ -336,7 +348,7 @@ end PositiveDiagonal
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕂 : Type*} [RCLike 𝕂]
 
-/-- **The determinant of the exponential of a matrix is the exponential of its trace.** -/
+/-- *The determinant of the exponential of a matrix is the exponential of its trace.* -/
 theorem det_exp (A : Matrix n n 𝕂) : det (exp A) = exp (trace A) := by
   set f : 𝕂 → 𝕂 := fun t => det (exp (t • A)) with hf_def
   have hmul (s t : 𝕂) : f (s + t) = f s * f t := by
@@ -404,7 +416,8 @@ theorem hasDerivAt_exp_smul_apply [ContinuousSMul ℚ 𝕂]
   hasDerivAt_exp_smul_apply_of_mem_ball X i j t
     ((expSeries_radius_eq_top 𝕂 (Matrix m m A)).symm ▸ edist_lt_top _ _)
 
-/-- An entry of `X` vanishes if that entry of `exp (t • X)` vanishes for every `t : 𝕂`. -/
+/-- An entry of {lean}`X` vanishes if that entry of $`\exp (t \cdot X)` vanishes for every
+$`t : \mathbb{K}`. -/
 theorem apply_eq_zero_of_forall_exp_smul_apply_eq_zero [ContinuousSMul ℚ 𝕂]
     {X : Matrix m m A} {i j : m} (h : ∀ t : 𝕂, exp (t • X) i j = 0) : X i j = 0 := by
   have hX := hasDerivAt_exp_smul_apply_zero X i j (expSeries_radius_pos 𝕂 (Matrix m m A))
@@ -551,12 +564,12 @@ end Matrix
 
 /-! ### Exponential identities for matrices
 
-These are the matrix restatements used by the Gibbs-state development. The reciprocal laws hold
-for an arbitrary matrix over a normed entry ring, not only for scalar multiples, and the trace
+These are the matrix restatements used by the Gibbs-state development. The reciprocal laws hold for
+an arbitrary matrix over a normed entry ring, not only for scalar multiples, and the trace
 identities likewise over a commutative entry ring. Each law is stated in both orientations, so the
-`@[simp]` set cancels the two exponential weights wherever `simp`'s normal form puts them. The half
-split and the Hermitian results need an `RCLike` field, and the positivity statements use the order
-on the entries.
+{attr}`@[simp]` set cancels the two exponential weights wherever {tactic}`simp`'s normal form puts
+them. The half split and the Hermitian results need an {name}`RCLike` field, and the positivity
+statements use the order on the entries.
 -/
 
 namespace Matrix
@@ -564,7 +577,7 @@ namespace Matrix
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
 /-- The exponential of a matrix is the square of the exponential of its half,
-`exp A = exp (A / 2) * exp (A / 2)`. -/
+{lean}`exp A = exp (A / 2) * exp (A / 2)`. -/
 theorem exp_eq_mul_exp_half {𝕜 : Type*} [RCLike 𝕜] (A : Matrix m m 𝕜) :
     NormedSpace.exp A =
       NormedSpace.exp ((1 / 2 : ℝ) • A) * NormedSpace.exp ((1 / 2 : ℝ) • A) := by
@@ -600,7 +613,8 @@ theorem exp_neg_mul_exp_mul (A x : Matrix m m 𝔸) :
   rw [← Matrix.mul_assoc, exp_neg_mul_exp, Matrix.one_mul]
 
 /-- The exponential of a skew-adjoint matrix is unitary. This is
-`NormedSpace.exp_mem_unitary_of_mem_skewAdjoint` for matrices, which need no choice of norm. -/
+{name}`NormedSpace.exp_mem_unitary_of_mem_skewAdjoint` for matrices, which need no choice of norm.
+-/
 theorem exp_mem_unitary_of_mem_skewAdjoint [StarRing 𝔸] [ContinuousStar 𝔸] {A : Matrix m m 𝔸}
     (hA : A ∈ skewAdjoint (Matrix m m 𝔸)) : NormedSpace.exp A ∈ unitary (Matrix m m 𝔸) := by
   rw [Unitary.mem_iff, star_eq_conjTranspose, ← exp_conjTranspose, ← star_eq_conjTranspose,
@@ -629,7 +643,8 @@ theorem trace_exp_mul_mul_exp_neg (A x : Matrix m m 𝔸) :
 end CommutativeEntries
 
 /-- Conjugating by the exponential line of a real diagonal matrix rescales each entry: entry
-`(i, j)` of `exp (-t • diagonal d) * B * exp (t • diagonal d)` is `e^{t (d j - d i)} * B i j`. -/
+$`(i, j)` of {lean}`exp (-t • diagonal d) * B * exp (t • diagonal d)` is
+$`e^{t (d(j) - d(i))} \cdot B(i, j)`. -/
 theorem exp_neg_smul_diagonal_mul_mul_exp_smul_diagonal_apply (d : m → ℝ) (B : Matrix m m ℝ)
     (t : ℝ) (i j : m) :
     (exp ((-t) • diagonal d) * B * exp (t • diagonal d)) i j =
@@ -644,7 +659,8 @@ namespace IsHermitian
 
 variable {𝕜 : Type*} [RCLike 𝕜] {K : Matrix m m 𝕜}
 
-/-- For a Hermitian matrix `K`, the functional `x ↦ Tr (exp K * x)` is positive. -/
+/-- For a Hermitian matrix {lean}`K`, the functional $`x \mapsto \operatorname{Tr}(\exp(K) \cdot x)`
+is positive. -/
 theorem trace_exp_mul_nonneg (hK : K.IsHermitian) {x : Matrix m m 𝕜}
     (hx : 0 ≤ x) : 0 ≤ (NormedSpace.exp K * x).trace := by
   have hP : (NormedSpace.exp ((1 / 2 : ℝ) • K)).IsHermitian :=
@@ -656,8 +672,8 @@ theorem trace_exp_mul_nonneg (hK : K.IsHermitian) {x : Matrix m m 𝕜}
   simpa only [hF, Matrix.mul_assoc] using
     star_left_conjugate_nonneg hx (NormedSpace.exp ((1 / 2 : ℝ) • K))
 
-/-- The exponential of a Hermitian matrix `K` has determinant one exactly when `K` is trace-free:
-`det (exp K) = exp (trace K)` and the trace of `K` is real. -/
+/-- The exponential of a Hermitian matrix {lean}`K` has determinant one exactly when {lean}`K` is
+trace-free: $`\det(\exp K) = \exp(\operatorname{trace}(K))` and the trace of {lean}`K` is real. -/
 theorem det_exp_eq_one_iff (hK : K.IsHermitian) :
     (NormedSpace.exp K).det = 1 ↔ K.trace = 0 := by
   have hre : ((RCLike.re K.trace : ℝ) : 𝕜) = K.trace :=
@@ -669,7 +685,7 @@ theorem det_exp_eq_one_iff (hK : K.IsHermitian) :
 
 variable [Nonempty m]
 
-/-- For a Hermitian matrix `K` the exponential `exp K` has positive trace. -/
+/-- For a Hermitian matrix {lean}`K` the exponential $`\exp K` has positive trace. -/
 theorem trace_exp_pos (hK : K.IsHermitian) :
     0 < (NormedSpace.exp K).trace := by
   have h := Matrix.PosDef.conjTranspose_mul_self (NormedSpace.exp ((1 / 2 : ℝ) • K))

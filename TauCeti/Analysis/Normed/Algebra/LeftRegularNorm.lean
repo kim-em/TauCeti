@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Mul
 public import Mathlib.Topology.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing the identity by the left regular representation
 
-A unital normed algebra is boundedly isomorphic to its left regular representation,
-with norm `‖a‖_* = ‖ContinuousLinearMap.mul 𝕜 A a‖`. This norm is submultiplicative,
-lies between `‖a‖ / ‖1‖` and `‖a‖`, and is complete when the original norm is complete.
-For a nonzero algebra its identity has norm one. Thus norm-one constructions can be
-applied after a bounded algebra equivalence, rather than imposing a normalization on
-the original algebra. The equivalence is not in general an isometry.
+A unital normed algebra is boundedly isomorphic to its left regular representation, with norm
+$`\|a\|_* = \|L_a\|`, where $`L_a` is {name}`ContinuousLinearMap.mul` applied to $`\Bbbk`, $`A` and
+$`a`. This norm is submultiplicative, lies between $`\|a\| / \|1\|` and $`\|a\|`, and is complete
+when the original norm is complete. For a nonzero algebra its identity has norm one. Thus norm-one
+constructions can be applied after a bounded algebra equivalence, rather than imposing a
+normalization on the original algebra. The equivalence is not in general an isometry.
 
-`LeftRegularNorm` is realized as a subalgebra of bounded operators, so its algebra and
-norm structures are inherited rather than reconstructed on the original carrier.
+{forward (full := TauCeti.LeftRegularNorm)}`LeftRegularNorm` is realized as a subalgebra of bounded
+operators, so its algebra and norm structures are inherited rather than reconstructed on the
+original carrier.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5.
-* The construction uses Mathlib's `NonUnitalAlgHom.Lmul`, `AlgEquiv.ofInjective`,
-  and the operator norm on `ContinuousLinearMap`.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5.
+* The construction uses Mathlib's {name}`NonUnitalAlgHom.Lmul`, {name}`AlgEquiv.ofInjective`,
+  and the operator norm on {name}`ContinuousLinearMap`.
 -/
 
 public section
@@ -98,7 +102,7 @@ theorem norm_equiv_le (a : A) : ‖equiv 𝕜 A a‖ ≤ ‖a‖ := by
   rw [← ContinuousAlgEquiv.coe_toAlgEquiv, equiv_toAlgEquiv]
   exact norm_algEquiv_le 𝕜 A a
 
-/-- The original norm is controlled by the left regular norm with comparison constant `‖1‖`. -/
+/-- The original norm is controlled by the left regular norm with comparison constant $`\|1\|`. -/
 theorem norm_le_norm_equiv_mul_norm_one (a : A) :
     ‖a‖ ≤ ‖equiv 𝕜 A a‖ * ‖(1 : A)‖ := by
   rw [← ContinuousAlgEquiv.coe_toAlgEquiv, equiv_toAlgEquiv]

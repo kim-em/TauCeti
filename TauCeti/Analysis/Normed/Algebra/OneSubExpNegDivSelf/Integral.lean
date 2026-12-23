@@ -9,20 +9,23 @@ public import TauCeti.Analysis.Normed.Algebra.OneSubExpNegDivSelf.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An integral formula for the filled exponential quotient
 
-This file identifies the filled quotient `(1 - exp (-a)) / a` with the integral of the
-exponential along the line segment from `0` to `-a`. The formula remains valid when `a` is not
+This file identifies the filled quotient $`(1 - \exp (-a)) / a` with the integral of the
+exponential along the line segment from $`0` to $`-a`. The formula remains valid when $`a` is not
 invertible. This representation describes the analytic factor in the differential of a
 Lie-group exponential map.
 
 ## Main results
 
-* `oneSubExpNegDivSelf_eq_integral_exp`:
-  `oneSubExpNegDivSelf ℝ a = ∫ t in 0..1, exp (t • -a)`.
-* `continuous_oneSubExpNegDivSelf`: consequently the filled quotient is continuous.
+* {forward}`oneSubExpNegDivSelf_eq_integral_exp`:
+  $`\operatorname{oneSubExpNegDivSelf}_{\mathbb{R}}(a) = \int_0^1 \exp(t \cdot (-a))\, dt`.
+* {forward}`continuous_oneSubExpNegDivSelf`: consequently the filled quotient is continuous.
 -/
 
 public section
@@ -35,7 +38,7 @@ noncomputable section
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 /-- The regularized exponential quotient is the integral of the exponential along the line
-segment from `0` to `-a`. -/
+segment from $`0` to $`-a`. -/
 theorem oneSubExpNegDivSelf_eq_integral_exp (a : A) :
     oneSubExpNegDivSelf ℝ a = ∫ t in (0 : ℝ)..1, exp (t • (-a)) := by
   let f (n : ℕ) : C(ℝ, A) :=

@@ -8,21 +8,26 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums controlled by the reciprocals of a lacunary sequence
 
-Let `a₀, …, a_{d-1}` be reals that are lacunary with ratio `K`, that is `K a_{i+1} ≤ aᵢ`, and
-let `b > 0` be a virtual next term, `K b ≤ a_{d-1}`. If the vectors `tᵢ` of a seminormed group
-satisfy `‖tᵢ‖ ≤ c / aᵢ` with `c ≥ 0`, then `(K - 1) ‖t₀ + ⋯ + t_{d-1}‖ ≤ c / b`: for `K > 1`
-the `aᵢ` are positive, the bounds `c / aᵢ` grow geometrically and the last one dominates.
+Let $`a_0, \ldots, a_{d-1}` be reals that are lacunary with ratio $`K`, that is
+$`K a_{i+1} \le a_i`, and let $`b > 0` be a virtual next term, $`K b \le a_{d-1}`. If the vectors
+$`t_i` of a seminormed group satisfy $`\|t_i\| \le c / a_i` with $`c \ge 0`, then
+$`(K - 1) \|t_0 + \cdots + t_{d-1}\| \le c / b`: for $`K > 1` the $`a_i` are positive, the bounds
+$`c / a_i` grow geometrically and the last one dominates.
 
 ## Main results
 
-* `TauCeti.lacunary_castSucc`: the first `d` terms of a lacunary family `a₀, …, a_d` are
-  lacunary, and `a_d` is a virtual next term for them.
-* `TauCeti.sub_one_mul_norm_sum_le_of_lacunary`: the bound
-  `(K - 1) ‖∑ᵢ tᵢ‖ ≤ c / b`; for `1 < K` it gives `‖∑ᵢ tᵢ‖ ≤ c / ((K - 1) b)`.
+* {forward}`TauCeti.lacunary_castSucc`: the first $`d` terms of a lacunary family
+  $`a_0, \ldots, a_d` are lacunary, and $`a_d` is a virtual next term for them.
+* {forward}`TauCeti.sub_one_mul_norm_sum_le_of_lacunary`: the bound
+  $`(K - 1) \left\|\sum_i t_i\right\| \le c / b`; for $`1 < K` it gives
+  $`\left\|\sum_i t_i\right\| \le c / ((K - 1) b)`.
 -/
 
 public section
@@ -31,9 +36,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The first `d` terms of a family `a₀, …, a_d` that is lacunary with ratio `K`, that is
-`K a_{i+1} ≤ aᵢ`, are lacunary with ratio `K`, and the last term is a virtual next term for them:
-`K a_d ≤ a_{d-1}`. -/
+/-- The first {lean}`d` terms of a family $`a_0, \ldots, a_d` that is lacunary with ratio {lean}`K`,
+that is $`K a_{i+1} \le a_i`, are lacunary with ratio {lean}`K`, and the last term is a virtual next
+term for them: $`K a_d \le a_{d-1}`. -/
 theorem lacunary_castSucc {α : Type*} [Mul α] [LE α] {K : α} {d : ℕ} {a : Fin (d + 1) → α}
     (hlac : ∀ i j : Fin (d + 1), (j : ℕ) = i + 1 → K * a j ≤ a i) :
     (∀ i j : Fin d, (j : ℕ) = i + 1 → K * a j.castSucc ≤ a i.castSucc) ∧
@@ -43,10 +48,10 @@ theorem lacunary_castSucc {α : Type*} [Mul α] [LE α] {K : α} {d : ℕ} {a : 
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- **Sums controlled by the reciprocals of a lacunary sequence.** Let `a₀, …, a_{d-1}` satisfy
-`K a_{i+1} ≤ aᵢ`, and let `b > 0` satisfy `K b ≤ a_{d-1}`. If `‖tᵢ‖ ≤ c / aᵢ` with `c ≥ 0`, then
-`(K - 1) ‖∑ᵢ tᵢ‖ ≤ c / b`. For `K ≤ 1` this is trivial; for `K > 1` the hypotheses force every
-`aᵢ` to be positive. -/
+/-- *Sums controlled by the reciprocals of a lacunary sequence.* Let $`a_0, \ldots, a_{d-1}` satisfy
+$`K a_{i+1} \le a_i`, and let $`b > 0` satisfy $`K b \le a_{d-1}`. If $`\|t_i\| \le c / a_i` with
+$`c \ge 0`, then $`(K - 1) \left\|\sum_i t_i\right\| \le c / b`. For $`K \le 1` this is trivial; for
+$`K > 1` the hypotheses force every $`a_i` to be positive. -/
 theorem sub_one_mul_norm_sum_le_of_lacunary {K c : ℝ} (hc : 0 ≤ c) {d : ℕ} (a : Fin d → ℝ)
     (b : ℝ) (t : Fin d → E) (hb : 0 < b) (hlac : ∀ i j : Fin d, (j : ℕ) = i + 1 → K * a j ≤ a i)
     (hlast : ∀ i : Fin d, (i : ℕ) + 1 = d → K * b ≤ a i) (ht : ∀ i, ‖t i‖ ≤ c / a i) :

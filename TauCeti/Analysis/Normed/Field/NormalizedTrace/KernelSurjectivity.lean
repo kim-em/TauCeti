@@ -7,39 +7,42 @@ module
 
 public import TauCeti.Analysis.Normed.Field.NormalizedTrace.Basic
 import TauCeti.Analysis.Normed.Operator.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity on normalized trace kernels and their completions
 
-Let `K` be a characteristic-zero field and `L/K` algebraic. Let `E`, `F` be intermediate fields
-and `σ` a `K`-automorphism of `L` fixing `E` pointwise. If `F` is a union of finite-dimensional
-invariant subfields, injectivity of `σ - 1` on the kernel of the normalized trace to `E` implies
-surjectivity on that kernel. Indeed the restriction to each finite-dimensional kernel is an
-injective endomorphism, hence surjective, by
-`IntermediateField.exists_sub_eq_of_mem_of_normalizedTrace_eq_zero_of_finiteDimensional_cover`.
+Let $`K` be a characteristic-zero field and $`L/K` algebraic. Let $`E`, $`F` be intermediate fields
+and $`\sigma` a $`K`-automorphism of $`L` fixing $`E` pointwise. If $`F` is a union of
+finite-dimensional invariant subfields, injectivity of $`\sigma - 1` on the kernel of the normalized
+trace to $`E` implies surjectivity on that kernel. Indeed the restriction to each finite-dimensional
+kernel is an injective endomorphism, hence surjective, by
+{name}`IntermediateField.exists_sub_eq_of_mem_of_normalizedTrace_eq_zero_of_finiteDimensional_cover`.
 
-For normed fields, a uniform inverse bound and nonexpansion of `σ` give a continuous linear
-equivalence of the algebraic trace kernel. When `E ≤ F`, `E` is complete and the normalized
-trace is bounded on `F`, the kernel of the completed trace is isometrically the completion of
+For normed fields, a uniform inverse bound and nonexpansion of $`\sigma` give a continuous linear
+equivalence of the algebraic trace kernel. When $`E \le F`, $`E` is complete and the normalized
+trace is bounded on $`F`, the kernel of the completed trace is isometrically the completion of
 the algebraic kernel. A continuous linear equivalence of the algebraic kernel therefore extends
 to one of the completed kernel, with the same bound on its inverse. The identification
-`IntermediateField.normalizedTraceKerCompletionEquiv` is imported from
-`TauCeti.Analysis.Normed.Field.NormalizedTrace.Basic`. This abstracts Tate's invertibility
-argument for `γ - 1` on the trace-zero part of the cyclotomic tower.
+{name}`IntermediateField.normalizedTraceKerCompletionEquiv` is imported from
+{module}`TauCeti.Analysis.Normed.Field.NormalizedTrace.Basic`. This abstracts Tate's invertibility
+argument for $`\gamma - 1` on the trace-zero part of the cyclotomic tower.
 
 ## Main results
 
-* `IntermediateField.exists_continuousLinearEquiv_normalizedTraceKer_sub`: the inverse bound gives
-  a continuous linear equivalence of the algebraic trace kernel.
-* `IntermediateField.exists_continuousLinearEquiv_normalizedTraceCompletion_ker`:
+* {forward}`IntermediateField.exists_continuousLinearEquiv_normalizedTraceKer_sub`: the inverse
+  bound gives a continuous linear equivalence of the algebraic trace kernel.
+* {forward}`IntermediateField.exists_continuousLinearEquiv_normalizedTraceCompletion_ker`:
   the continuous linear equivalence on the completed kernel with the same inverse bound.
 
 ## References
 
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (1967), §3.1, §3.3.
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), §14.3,
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (1967), §3.1, §3.3.
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), §14.3,
   Lemma 14.3.1 and Proposition 14.3.3.
-* J.-M. Fontaine and Y. Ouyang, *Theory of p-adic Galois representations*, Proposition 4.46.
+* J.-M. Fontaine and Y. Ouyang, _Theory of p-adic Galois representations_, Proposition 4.46.
 -/
 
 open UniformSpace

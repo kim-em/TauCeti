@@ -9,31 +9,35 @@ public import TauCeti.Analysis.NeuralNetwork.Conv2d.Gradient
 public import TauCeti.Basic.Real.Sign
 import Mathlib.Data.Fintype.Order
 import Mathlib.Tactic.Positivity.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sup-norm operator norm of a convolution layer
 
-Give images and output arrays the sup norm of Mathlib's function types, the largest absolute
-value of an entry. Each entry of `conv2d s p W x` in output channel `o` is a combination of at
-most `C kh kw` entries of the zero-extended input with the coefficients `W o c a b`, so the layer
-is bounded with constant the largest absolute row sum
+Give images and output arrays the sup norm of Mathlib's function types, the largest absolute value
+of an entry. Each entry of $`\operatorname{conv2d}(s, p, W, x)` in output channel $`o` is a
+combination of at most $`C \cdot kh \cdot kw` entries of the zero-extended input with the
+coefficients $`W(o, c, a, b)`, so the layer is bounded with constant the largest absolute row sum
 
-  `L = ⨆ o, ∑ c, ∑ a, ∑ b, |W o c a b|`,
+  $`L = \sup_o \sum_c \sum_a \sum_b |W(o, c, a, b)|`,
 
-the sup-norm (`ℓ∞`) operator norm of a matrix. This file proves that bound for every stride,
-padding, kernel size, image size and output size, and that `L` is attained when some output
+the sup-norm ($`\ell^\infty`) operator norm of a matrix. This file proves that bound for every
+stride, padding, kernel size, image size and output size, and that $`L` is attained when some output
 window lies inside the image: then the input which, on that window, is the sign pattern of the
-heaviest row of `W` has norm at most `1` and output norm `L`. So under that condition `L` is the
-operator norm of the layer for the sup norms. Without it the bound can be strict: a tap that
-reads outside the image always reads `0`.
+heaviest row of $`W` has norm at most $`1` and output norm $`L`. So under that condition $`L` is the
+operator norm of the layer for the sup norms. Without it the bound can be strict: a tap that reads
+outside the image always reads $`0`.
 
 ## Main results
 
-* `TauCeti.norm_conv2d_le`: `‖conv2d s p W x‖ ≤ (⨆ o, ∑ c, ∑ a, ∑ b, ‖W o c a b‖) * ‖x‖`, over any
-  seminormed ring.
-* `TauCeti.norm_conv2d_le_and_attained`: for real arrays, the bound with constant `L`, and an
-  input `x` with `‖x‖ ≤ 1` and `‖conv2d s p W x‖ = L` when the window of some output position
-  `(i, j)` lies inside the image.
+* {forward}`TauCeti.norm_conv2d_le`:
+  $`\|\operatorname{conv2d}(s, p, W, x)\| \le \left(\sup_o \sum_c \sum_a \sum_b \|W(o, c, a, b)\|\right) \|x\|`,
+  over any seminormed ring.
+* {forward}`TauCeti.norm_conv2d_le_and_attained`: for real arrays, the bound with constant $`L`, and
+  an input $`x` with $`\|x\| \le 1` and $`\|\operatorname{conv2d}(s, p, W, x)\| = L` when the window
+  of some output position $`(i, j)` lies inside the image.
 -/
 
 public section
@@ -44,9 +48,10 @@ namespace TauCeti
 
 variable {O C kh kw h w oh ow : ℕ}
 
-/-- **The sup-norm bound of a convolution layer.** In the sup norms on arrays, the convolution
-layer with stride `s` and padding `p` is bounded by the largest row sum
-`⨆ o, ∑ c, ∑ a, ∑ b, ‖W o c a b‖` of the norms of the kernel entries, for every output size. -/
+/-- *The sup-norm bound of a convolution layer.* In the sup norms on arrays, the convolution layer
+with stride {lean}`s` and padding {lean}`p` is bounded by the largest row sum
+{lean}`⨆ o, ∑ c, ∑ a, ∑ b, ‖W o c a b‖` of the norms of the kernel entries, for every output size.
+-/
 theorem norm_conv2d_le {R : Type*} [NonUnitalSeminormedRing R] (s p : ℕ)
     (W : Fin O → Fin C → Fin kh → Fin kw → R) (x : Fin C → Fin h → Fin w → R) :
     ‖(conv2d s p W x : Fin O → Fin oh → Fin ow → R)‖ ≤
@@ -67,9 +72,9 @@ theorem norm_conv2d_le {R : Type*} [NonUnitalSeminormedRing R] (s p : ℕ)
           (norm_nonneg x)
 
 /-- A row of the kernel is attained by its sign pattern: if the window of the output position
-`(i, j)` lies inside the image, the input equal to `Real.sign (W o c a b)` at the position
-`(s i + a - p, s j + b - p)` read by the tap `(c, a, b)`, and `0` elsewhere, has norm at most `1`,
-and the layer sends it to `∑ c, ∑ a, ∑ b, |W o c a b|` at `(o, i, j)`. -/
+$`(i, j)` lies inside the image, the input equal to {name}`Real.sign` of $`W(o, c, a, b)` at the
+position $`(s i + a - p, s j + b - p)` read by the tap $`(c, a, b)`, and $`0` elsewhere, has norm at
+most $`1`, and the layer sends it to {lean}`∑ c, ∑ a, ∑ b, |W o c a b|` at $`(o, i, j)`. -/
 private theorem exists_norm_le_one_conv2d_apply_eq (s p : ℕ)
     (W : Fin O → Fin C → Fin kh → Fin kw → ℝ) (o : Fin O) (i : Fin oh) (j : Fin ow)
     (hi : p ≤ s * (i : ℕ) ∧ s * (i : ℕ) + kh ≤ h + p)
@@ -97,13 +102,14 @@ private theorem exists_norm_le_one_conv2d_apply_eq (s p : ℕ)
     have hvb : (v : ℤ) + p - s * j = b := by rw [← hv]; ring
     rw [hu, hv, padRead_coe, hua, hvb, padRead_coe, Real.self_mul_sign]
 
-/-- **The sup-norm operator norm of a convolution layer.** Let
-`L = ⨆ o, ∑ c, ∑ a, ∑ b, |W o c a b|` be the largest absolute row sum of the real kernel `W`.
-For every stride `s`, padding `p` and output size, `‖conv2d s p W x‖ ≤ L ‖x‖` for every image `x`
-in the sup norms. If moreover some output row index `i` has `p ≤ s i` and `s i + kh ≤ h + p`, and
-some output column index `j` has `p ≤ s j` and `s j + kw ≤ w + p` (the window of `(i, j)` lies
-inside the image), then some `x` with `‖x‖ ≤ 1` has `‖conv2d s p W x‖ = L`, so `L` is the
-operator norm of the layer. -/
+/-- *The sup-norm operator norm of a convolution layer.* Let
+$`L = \sup_o \sum_c \sum_a \sum_b |W(o, c, a, b)|` be the largest absolute row sum of the real
+kernel {lean}`W`. For every stride {lean}`s`, padding {lean}`p` and output size,
+$`\|\operatorname{conv2d}(s, p, W, x)\| \le L \|x\|` for every image $`x` in the sup norms. If
+moreover some output row index $`i` has $`p \le s i` and $`s i + kh \le h + p`, and some output
+column index $`j` has $`p \le s j` and $`s j + kw \le w + p` (the window of $`(i, j)` lies inside
+the image), then some $`x` with $`\|x\| \le 1` has $`\|\operatorname{conv2d}(s, p, W, x)\| = L`, so
+$`L` is the operator norm of the layer. -/
 theorem norm_conv2d_le_and_attained (s p : ℕ) (W : Fin O → Fin C → Fin kh → Fin kw → ℝ) :
     (∀ x : Fin C → Fin h → Fin w → ℝ,
         ‖(conv2d s p W x : Fin O → Fin oh → Fin ow → ℝ)‖ ≤

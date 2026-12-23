@@ -12,31 +12,38 @@ import TauCeti.Analysis.Contour.VerticalLineShift
 import TauCeti.Analysis.Contour.Residue.VerticalLineShift
 import TauCeti.Analysis.MellinInversion
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifting the line of Mellin inversion (DLMF 2.5.6)
 
-Let `G` be continuous on the closed strip `d ≤ Re z ≤ c` except at finitely many points of the open
-strip, complex differentiable on the open strip off those points, integrable on both boundary lines,
-and with `G(σ + iT) → 0` as `|T| → ∞` uniformly for `σ ∈ [d, c]`. The excluded points are isolated
-singularities of `G` of any kind: removable, poles or essential. Then, for `x ≥ 0`,
+Let $`G` be continuous on the closed strip $`d \le \operatorname{Re} z \le c` except at finitely
+many points of the open strip, complex differentiable on the open strip off those points, integrable
+on both boundary lines, and with $`G(\sigma + iT) \to 0` as $`|T| \to \infty` uniformly for
+$`\sigma \in [d, c]`. The excluded points are isolated singularities of $`G` of any kind: removable,
+poles or essential. Then, for $`x \ge 0`,
 
-`(2πi)⁻¹ ∫_{(c)} x^{-z} G(z) dz = ∑ Res(x^{-z} G(z)) + (2πi)⁻¹ ∫_{(d)} x^{-z} G(z) dz`,
+$`(2\pi i)^{-1} \int_{(c)} x^{-z} G(z)\,dz = \sum \operatorname{Res}(x^{-z} G(z)) + (2\pi i)^{-1} \int_{(d)} x^{-z} G(z)\,dz`,
 
-in Mathlib's notation `mellinInv c G x = ∑_p Res(x^{-·} G, p) + mellinInv d G x`. By the
-Riemann–Lebesgue estimate `TauCeti.mellinInv_isLittleO_nhdsGT_zero` of
-`TauCeti.Analysis.MellinInversion` (DLMF 2.5.7), the remaining integral is `o(x^{-d})` as `x → 0+`.
+in Mathlib's notation
+$`\operatorname{mellinInv}(c, G, x) = \sum_p \operatorname{Res}(x^{-\cdot} G, p) + \operatorname{mellinInv}(d, G, x)`.
+By the Riemann–Lebesgue estimate {name}`TauCeti.mellinInv_isLittleO_nhdsGT_zero` of
+{module}`TauCeti.Analysis.MellinInversion` (DLMF 2.5.7), the remaining integral is $`o(x^{-d})` as
+$`x \to 0+`.
 
 ## Main results
 
-* `TauCeti.mellinInv_eq_sum_residue_add`: the shift of the line of Mellin inversion.
-* `TauCeti.mellinInv_eq_mellinInv_of_differentiableOn`: without singularities the line of Mellin
-  inversion can be shifted for functions with values in any complex normed space, by the vertical
-  line shift `TauCeti.Contour.integral_vertical_eq_of_differentiableOn`.
+* {forward}`TauCeti.mellinInv_eq_sum_residue_add`: the shift of the line of Mellin inversion.
+* {forward}`TauCeti.mellinInv_eq_mellinInv_of_differentiableOn`: without singularities the line of
+  Mellin inversion can be shifted for functions with values in any complex normed space, by the
+  vertical line shift {name}`TauCeti.Contour.integral_vertical_eq_of_differentiableOn`.
 
-The statement follows the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/AsymptoticApproximations/Mellin/Transforms.lean`. The line shift is proved here through Tau
-Ceti's rectangle residue theorem instead of lean-DLMF's own contour machinery.
+The statement follows the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/AsymptoticApproximations/Mellin/Transforms.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/AsymptoticApproximations/Mellin/Transforms.lean).
+The line shift is proved here through Tau Ceti's rectangle residue theorem instead of lean-DLMF's
+own contour machinery.
 -/
 
 public section
@@ -46,11 +53,13 @@ open scoped Topology Real Interval
 
 namespace TauCeti
 
-/-- **DLMF 2.5.6: shifting the line of Mellin inversion.** Let `G` be continuous on the closed
-strip `d ≤ Re z ≤ c` except at a finite set `P` of points of the open strip, complex differentiable
-on the open strip `d < Re z < c` off `P`, integrable on both lines, and with `G(σ + iT) → 0` as
-`|T| → ∞` uniformly for `σ ∈ [d, c]`. Then for `x ≥ 0`,
-`mellinInv c G x = ∑_{p ∈ P} Res(x^{-·} G, p) + mellinInv d G x`. -/
+/-- *DLMF 2.5.6: shifting the line of Mellin inversion.* Let {lean}`G` be continuous on the closed
+strip $`d \le \operatorname{Re} z \le c` except at a finite set {lean}`P` of points of the open
+strip, complex differentiable on the open strip $`d < \operatorname{Re} z < c` off {lean}`P`,
+integrable on both lines, and with $`G(\sigma + iT) \to 0` as $`|T| \to \infty` uniformly for
+$`\sigma \in [d, c]`. Then for $`x \ge 0`,
+$`\operatorname{mellinInv}(c, G, x) = \sum_{p \in P} \operatorname{Res}(x^{-\cdot} G, p) + \operatorname{mellinInv}(d, G, x)`.
+-/
 theorem mellinInv_eq_sum_residue_add {G : ℂ → ℂ} {c d x : ℝ} (hdc : d ≤ c) (hx : 0 ≤ x)
     (P : Finset ℂ) (hP : ∀ p ∈ P, d < p.re ∧ p.re < c)
     (hGc : ContinuousOn G ({z : ℂ | d ≤ z.re ∧ z.re ≤ c} \ (P : Set ℂ)))
@@ -99,11 +108,12 @@ theorem mellinInv_eq_sum_residue_add {G : ℂ → ℂ} {c d x : ℝ} (hdc : d �
   linear_combination ((1 / (2 * π) : ℝ) : ℂ) * hshift +
     (∑ p ∈ P, Contour.residue (fun z => (x : ℂ) ^ (-z) * G z) p) * e
 
-/-- **Shifting the line of Mellin inversion for vector-valued functions.** Let `G : ℂ → E` be
-continuous on the closed strip `d ≤ Re z ≤ c`, complex differentiable on the open strip, integrable
-on both boundary lines, and with `G(σ + iT) → 0` as `|T| → ∞` uniformly for `σ ∈ [d, c]`. Then for
-`x ≥ 0` the inverse Mellin transforms along the two lines agree:
-`mellinInv c G x = mellinInv d G x`. The values of `G` may lie in any complex normed space. -/
+/-- *Shifting the line of Mellin inversion for vector-valued functions.* Let $`G : \mathbb{C} \to E`
+be continuous on the closed strip $`d \le \operatorname{Re} z \le c`, complex differentiable on the
+open strip, integrable on both boundary lines, and with $`G(\sigma + iT) \to 0` as $`|T| \to \infty`
+uniformly for $`\sigma \in [d, c]`. Then for $`x \ge 0` the inverse Mellin transforms along the two
+lines agree: {lean}`mellinInv c G x = mellinInv d G x`. The values of {lean}`G` may lie in any
+complex normed space. -/
 theorem mellinInv_eq_mellinInv_of_differentiableOn {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {G : ℂ → E} {c d x : ℝ} (hdc : d ≤ c) (hx : 0 ≤ x)
     (hGc : ContinuousOn G {z : ℂ | d ≤ z.re ∧ z.re ≤ c})

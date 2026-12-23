@@ -12,18 +12,23 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Matrix.Hermitian.FrameProjector
 import TauCeti.Analysis.Normed.Algebra.IdempotentIntertwiner
 
+set_option doc.verso true
+
 /-!
 # Smooth local Witt extension for nondegenerate frames
 
-Near a frame `X` with invertible Gram matrix for a Hermitian form `J`, a smooth family of
-`J`-unitary matrices carries the column space of `X` onto each nearby column space. The
+Near a frame $`X` with invertible Gram matrix for a Hermitian form $`J`, a smooth family of
+$`J`-unitary matrices carries the column space of $`X` onto each nearby column space. The
 projectors of the two frames give an intertwiner, which is normalized by the square root near
-`1`, as in Kato's intertwining construction for nearby projections (*Perturbation Theory for
+$`1`, as in Kato's intertwining construction for nearby projections (*Perturbation Theory for
 Linear Operators*). This does not require the ambient form to be nondegenerate.
 
-This is the local Witt statement `New.Exchange.exists_contDiff_witt` in
-`grh/src/New/Determinant/Exchange/RealVectors.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`).
+This is the local Witt statement the source's auxiliary lemma in
+[grh/src/New/Determinant/Exchange/RealVectors.lean][RealVectors] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[RealVectors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/RealVectors.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -86,10 +91,10 @@ private theorem exists_local_frame_transport {J : Matrix n n 𝕜} (hJ : J.IsHer
   have hcomm := hP.intertwiner_mul_inverse_sqrtNearOne_mul hQY
   exact ⟨hKY, hunit, exists_eq_mul_mul_of_mul_frameProjector_eq hY hKY hcomm⟩
 
-/-- A nondegenerate frame `X` for a Hermitian form `J` can be moved to the column space of each
-nearby frame by `J`-unitary matrices depending smoothly on the new frame. The family is defined
-and smooth on the whole matrix space and takes the value `1` at `X`. No nonsingularity of `J`
-is required outside the column space of `X`. -/
+/-- A nondegenerate frame {lean}`X` for a Hermitian form {lean}`J` can be moved to the column space
+of each nearby frame by {lean}`J`-unitary matrices depending smoothly on the new frame. The family
+is defined and smooth on the whole matrix space and takes the value $`1` at {lean}`X`. No
+nonsingularity of {lean}`J` is required outside the column space of {lean}`X`. -/
 theorem IsHermitian.exists_contDiff_local_witt {J : Matrix n n 𝕜} (hJ : J.IsHermitian)
     {X : Matrix n m 𝕜} (hX : IsUnit (Xᴴ * J * X)) :
     ∃ g : Matrix n m 𝕜 → unitaryGroupOf J, g X = 1 ∧

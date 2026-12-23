@@ -22,81 +22,98 @@ public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 public import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.Topology.Sphere.Coord
 import Mathlib.Analysis.Normed.Module.RCLike.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial restriction to the Euclidean unit sphere and spherical-harmonic density
 
-Evaluation at the real coordinates of a unit vector defines an `R`-algebra homomorphism
-`MvPolynomial.sphereEval` from multivariate polynomials over a topological `ℝ`-algebra `R` to
-`C(S, R)`, where `S = Metric.sphere (0 : EuclideanSpace ℝ σ) 1`.
+Evaluation at the real coordinates of a unit vector defines an $`R`-algebra homomorphism
+{forward}`MvPolynomial.sphereEval` from multivariate polynomials over a topological
+$`\mathbb{R}`-algebra $`R` to $`C(S, R)`, where $`S` the unit sphere
+{forward_lean}`Metric.sphere (0 : EuclideanSpace ℝ σ) 1`.
 
-Although `sphereEval` is not injective on all polynomials (`r² - 1` vanishes identically on `S`), it
-is injective on each homogeneous degree `d` over any commutative topological `ℝ`-algebra: radial
-homogeneity recovers values on `ℝ^σ \ {0}` and `0` from values on `S` when `R = ℝ`, and linear
-functionals `R →ₗ[ℝ] ℝ` reduce the general case to `ℝ`. Restricting `sphereEval` to the harmonic
-homogeneous polynomials `harmonicSubmodule σ R d` therefore embeds `H_d` injectively into `C(S, R)`
-(`MvPolynomial.harmonicSphereRestriction`) without loss of dimension.
+Although {forward (full := MvPolynomial.sphereEval)}`sphereEval` is not injective on all polynomials
+($`r^2 - 1` vanishes identically on $`S`), it is injective on each homogeneous degree $`d` over any
+commutative topological $`\mathbb{R}`-algebra: radial homogeneity recovers values on
+$`\mathbb{R}^\sigma \setminus \{0\}` and $`0` from values on $`S` when $`R = \mathbb{R}`, and linear
+functionals ($`\mathbb{R}`-linear maps from $`R` to $`\mathbb{R}`) reduce the general case to
+$`\mathbb{R}`. Restricting {forward (full := MvPolynomial.sphereEval)}`sphereEval` to the harmonic
+homogeneous polynomials $`\operatorname{harmonicSubmodule}(\sigma, R, d)` therefore embeds $`H_d`
+injectively into $`C(S, R)` ({forward}`MvPolynomial.harmonicSphereRestriction`) without loss of
+dimension.
 
-Under the orthogonal group `Matrix.orthogonalGroup σ ℝ`, spherical restriction intertwines the
-algebraic representation `MvPolynomial.harmonicRep` with the geometric pullback `x ↦ g⁻¹ • x` on
-the unit sphere (`MvPolynomial.harmonicSphereRestriction_harmonicRep_apply`).
+Under the orthogonal group $`O(\sigma)`, spherical restriction intertwines the
+algebraic representation {name}`MvPolynomial.harmonicRep` with the geometric pullback
+$`x \mapsto g^{-1} \cdot x` on the unit sphere
+({forward}`MvPolynomial.harmonicSphereRestriction_harmonicRep_apply`).
 
-Over any commutative topological `ℝ`-algebra `R`, every polynomial function on `S` equals a finite
-sum of spherical harmonics
-(`MvPolynomial.range_sphereEval_eq_iSup_range_harmonicSphereRestriction`), and whenever `R` is
-nontrivial the range separates points of `S` (`MvPolynomial.separatesPoints_range_sphereEval`).
-Over `𝕜` with `[RCLike 𝕜]`, the range is closed under pointwise conjugation, so the
-Stone–Weierstrass theorem proves uniform density in `C(S, 𝕜)`
-(`MvPolynomial.topologicalClosure_iSup_range_harmonicSphereRestriction`), hence `Lᵖ(S, μ; 𝕜)`
-density for every `1 ≤ p < ∞` and finite Borel measure `μ`
-(`TauCeti.topologicalClosure_iSup_map_toLp_harmonicSphereRestriction`) and `L²(S, μ; 𝕜)` orthogonal
-completeness (`TauCeti.eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero`).
+Over any commutative topological $`\mathbb{R}`-algebra $`R`, every polynomial function on $`S`
+equals a finite sum of spherical harmonics
+({forward}`MvPolynomial.range_sphereEval_eq_iSup_range_harmonicSphereRestriction`), and whenever
+$`R` is nontrivial the range separates points of $`S`
+({forward}`MvPolynomial.separatesPoints_range_sphereEval`). Over $`\mathbb{k}` with
+{forward_lean}`[RCLike 𝕜]`, the range is closed under pointwise conjugation, so the
+Stone–Weierstrass theorem proves uniform density in $`C(S, \mathbb{k})`
+({forward}`MvPolynomial.topologicalClosure_iSup_range_harmonicSphereRestriction`), hence
+$`L^p(S, \mu; \mathbb{k})` density for every $`1 \le p < \infty` and finite Borel measure $`\mu`
+({forward}`TauCeti.topologicalClosure_iSup_map_toLp_harmonicSphereRestriction`) and
+$`L^2(S, \mu; \mathbb{k})` orthogonal completeness
+({forward}`TauCeti.eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero`).
 
 ## Main definitions
 
-* `MvPolynomial.sphereEval`: restriction `MvPolynomial σ R →ₐ[R] C(S, R)` of polynomials to the
-  Euclidean unit sphere `S`.
-* `MvPolynomial.harmonicSphereRestriction`: linear restriction
-  `harmonicSubmodule σ R d →ₗ[R] C(S, R)` of harmonic homogeneous polynomials of degree `d` to `S`.
+* {forward}`MvPolynomial.sphereEval`: restriction (an $`R`-algebra homomorphism from
+  $`\operatorname{MvPolynomial}(\sigma, R)` to $`C(S, R)`) of polynomials to the Euclidean unit
+  sphere $`S`.
+* {forward}`MvPolynomial.harmonicSphereRestriction`: linear restriction (an $`R`-linear map from
+  $`\operatorname{harmonicSubmodule}(\sigma, R, d)` to $`C(S, R)`) of harmonic homogeneous
+  polynomials of degree $`d` to $`S`.
 
 ## Main results
 
-* `MvPolynomial.sphereEval_addMonoidAlgebra_map_apply`,
-  `MvPolynomial.harmonicSphereRestriction_mapHarmonicSubmodule_apply`: coefficientwise `ℝ`-linear
-  maps intertwine with `sphereEval` and `harmonicSphereRestriction`.
-* `MvPolynomial.sphereEval_normSq`: `sphereEval (normSq σ R) = 1`.
-* `MvPolynomial.IsHomogeneous.norm_pow_smul_sphereExtend_sphereEval`: `‖x‖ ^ d` times the
-  `0`-homogeneous radial extension of `sphereEval p` recovers `p` on `ℝ^σ \ {0}`.
-* `MvPolynomial.harmonicSphereRestriction_harmonicRep_apply`: `O(σ)`-equivariance of spherical
-  harmonics under `Matrix.UnitaryGroup.toLinearIsometryEquiv`.
-* `MvPolynomial.IsHomogeneous.eq_zero_of_sphereEval_eq_zero`,
-  `MvPolynomial.harmonicSphereRestriction_injective`: injectivity of spherical restriction in a
-  fixed homogeneous degree (over any commutative topological `ℝ`-algebra, when `σ` is nonempty).
-* `MvPolynomial.finrank_range_harmonicSphereRestriction`,
-  `MvPolynomial.finrank_range_harmonicSphereRestriction_eq_choose_sub`: dimension of the space of
-  degree-`d` spherical harmonics.
-* `MvPolynomial.range_sphereEval_eq_iSup_range_harmonicSphereRestriction`: polynomial functions on
-  `S` coincide with the span of spherical harmonics of all degrees.
-* `MvPolynomial.topologicalClosure_range_sphereEval`,
-  `MvPolynomial.topologicalClosure_iSup_range_harmonicSphereRestriction`: uniform density of
-  spherical harmonics in `C(S, 𝕜)` for `[RCLike 𝕜]`.
-* `TauCeti.topologicalClosure_iSup_map_toLp_harmonicSphereRestriction`,
-  `TauCeti.eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero`: `Lᵖ` density
-  (`1 ≤ p < ∞`) and `L²` orthogonal completeness of spherical harmonics for any finite Borel
-  measure on `S`.
-* `MvPolynomial.map_restrictTotalDegree_sphereEval_le`,
-  `MvPolynomial.eq_zero_of_mem_sup_homogeneousSubmodule_of_sphereEval_eq_zero`: degree-`≤ t`
-  polynomials reduce on the unit sphere to sums of homogeneous parts of degrees `t` and `t - 1`,
-  on which `sphereEval` is injective for nonempty `σ`.
-* `TauCeti.finrank_map_funLeft_polynomialsOfDegreeLE`,
-  `TauCeti.finrank_map_funLeft_polynomialsOfDegreeLE_le`: dimension (and upper bound for all `t`)
-  of polynomial functions of degree at most `t` restricted to the unit sphere.
+* {forward}`MvPolynomial.sphereEval_addMonoidAlgebra_map_apply`,
+  {forward}`MvPolynomial.harmonicSphereRestriction_mapHarmonicSubmodule_apply`: coefficientwise
+  $`\mathbb{R}`-linear maps intertwine with {forward (full := MvPolynomial.sphereEval)}`sphereEval`
+  and {forward (full := MvPolynomial.harmonicSphereRestriction)}`harmonicSphereRestriction`.
+* {forward}`MvPolynomial.sphereEval_normSq`:
+  $`\operatorname{sphereEval}(\operatorname{normSq}(\sigma, R)) = 1`.
+* {forward}`MvPolynomial.IsHomogeneous.norm_pow_smul_sphereExtend_sphereEval`: $`\|x\|^d` times the
+  $`0`-homogeneous radial extension of $`\operatorname{sphereEval}(p)` recovers $`p` on
+  $`\mathbb{R}^\sigma \setminus \{0\}`.
+* {forward}`MvPolynomial.harmonicSphereRestriction_harmonicRep_apply`: $`O(\sigma)`-equivariance of
+  spherical harmonics under {name}`Matrix.UnitaryGroup.toLinearIsometryEquiv`.
+* {forward}`MvPolynomial.IsHomogeneous.eq_zero_of_sphereEval_eq_zero`,
+  {forward}`MvPolynomial.harmonicSphereRestriction_injective`: injectivity of spherical restriction
+  in a fixed homogeneous degree (over any commutative topological $`\mathbb{R}`-algebra, when
+  $`\sigma` is nonempty).
+* {forward}`MvPolynomial.finrank_range_harmonicSphereRestriction`,
+  {forward}`MvPolynomial.finrank_range_harmonicSphereRestriction_eq_choose_sub`: dimension of the
+  space of degree-$`d` spherical harmonics.
+* {forward}`MvPolynomial.range_sphereEval_eq_iSup_range_harmonicSphereRestriction`: polynomial
+  functions on $`S` coincide with the span of spherical harmonics of all degrees.
+* {forward}`MvPolynomial.topologicalClosure_range_sphereEval`,
+  {forward}`MvPolynomial.topologicalClosure_iSup_range_harmonicSphereRestriction`: uniform density
+  of spherical harmonics in $`C(S, \mathbb{k})` for {forward_lean}`[RCLike 𝕜]`.
+* {forward}`TauCeti.topologicalClosure_iSup_map_toLp_harmonicSphereRestriction`,
+  {forward}`TauCeti.eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero`: $`L^p` density
+  ($`1 \le p < \infty`) and $`L^2` orthogonal completeness of spherical harmonics for any finite
+  Borel measure on $`S`.
+* {forward}`MvPolynomial.map_restrictTotalDegree_sphereEval_le`,
+  {forward}`MvPolynomial.eq_zero_of_mem_sup_homogeneousSubmodule_of_sphereEval_eq_zero`:
+  degree-$`\le t` polynomials reduce on the unit sphere to sums of homogeneous parts of degrees $`t`
+  and $`t - 1`, on which {forward (full := MvPolynomial.sphereEval)}`sphereEval` is injective for
+  nonempty $`\sigma`.
+* {forward}`TauCeti.finrank_map_funLeft_polynomialsOfDegreeLE`,
+  {forward}`TauCeti.finrank_map_funLeft_polynomialsOfDegreeLE_le`: dimension (and upper bound for
+  all $`t`) of polynomial functions of degree at most $`t` restricted to the unit sphere.
 
 ## References
 
-* S. Axler, P. Bourdon and W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer GTM 137
+* S. Axler, P. Bourdon and W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer GTM 137
   (2001), Chapter 5 (homogeneous harmonic polynomials, spherical harmonics, and uniform density).
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Princeton
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Princeton
   University Press (1971), Chapter IV, Section 2.
 -/
 
@@ -111,8 +128,8 @@ section CommSemiring
 variable {σ R : Type*} [Fintype σ] [CommSemiring R] [Algebra ℝ R]
   [TopologicalSpace R] [IsTopologicalSemiring R] [ContinuousSMul ℝ R]
 
-/-- Restriction of a polynomial over an `ℝ`-algebra `R` to the Euclidean unit sphere, as an
-`R`-valued continuous function. -/
+/-- Restriction of a polynomial over an $`\mathbb{R}`-algebra {name}`R` to the Euclidean unit
+sphere, as an {name}`R`-valued continuous function. -/
 def sphereEval : MvPolynomial σ R →ₐ[R] C(Metric.sphere (0 : EuclideanSpace ℝ σ) 1, R) :=
   aeval (TauCeti.sphereCoord R)
 
@@ -123,8 +140,8 @@ theorem sphereEval_apply (p : MvPolynomial σ R)
   rw [sphereEval, ← ContinuousMap.evalAlgHom_apply R R x, comp_aeval_apply]
   simp only [ContinuousMap.evalAlgHom_apply, TauCeti.sphereCoord_apply, aeval_eq_eval]
 
-/-- Applying an `ℝ`-linear map coefficientwise to a polynomial intertwines with `sphereEval`,
-since the coordinates of points on the unit sphere are real. -/
+/-- Applying an $`\mathbb{R}`-linear map coefficientwise to a polynomial intertwines with
+{name}`sphereEval`, since the coordinates of points on the unit sphere are real. -/
 theorem sphereEval_addMonoidAlgebra_map_apply {S : Type*} [CommSemiring S] [Algebra ℝ S]
     [TopologicalSpace S] [IsTopologicalSemiring S] [ContinuousSMul ℝ S]
     (φ : R →ₗ[ℝ] S) (p : MvPolynomial σ R)
@@ -148,15 +165,15 @@ theorem sphereEval_addMonoidAlgebra_map_apply {S : Type*} [CommSemiring S] [Alge
   | add p q hp hq =>
     simp [AddMonoidAlgebra.map_add, hp, hq]
 
-/-- Restricting a real polynomial after extending scalars to `R` agrees with applying
-`algebraMap ℝ R` to its real restriction. -/
+/-- Restricting a real polynomial after extending scalars to {name}`R` agrees with applying
+{lean}`algebraMap ℝ R` to its real restriction. -/
 theorem sphereEval_map_algebraMap_apply (p : MvPolynomial σ ℝ)
     (x : Metric.sphere (0 : EuclideanSpace ℝ σ) 1) :
     sphereEval (map (algebraMap ℝ R) p) x = algebraMap ℝ R (sphereEval p x) := by
   simp only [sphereEval_apply, Algebra.algebraMap_self, RingHom.id_apply, map_eval]
   rfl
 
-/-- The squared-norm polynomial `∑ᵢ Xᵢ²` restricts to the constant function `1` on the unit
+/-- The squared-norm polynomial $`\sum_i X_i^2` restricts to the constant function $`1` on the unit
 sphere. -/
 @[simp]
 theorem sphereEval_normSq : sphereEval (normSq σ R) = 1 := by
@@ -166,8 +183,8 @@ theorem sphereEval_normSq : sphereEval (normSq σ R) = 1 := by
     ← EuclideanSpace.real_norm_sq_eq, mem_sphere_zero_iff_norm.1 x.property, one_pow, map_one,
     one_apply]
 
-/-- Radial homogeneity reconstructs the value of a degree-`d` homogeneous polynomial on `ℝ^σ \ {0}`
-from its restriction to the unit sphere. -/
+/-- Radial homogeneity reconstructs the value of a degree-{lean}`d` homogeneous polynomial on
+$`\mathbb{R}^\sigma \setminus \{0\}` from its restriction to the unit sphere. -/
 theorem IsHomogeneous.eval_algebraMap_eq_norm_pow_smul_sphereEval {p : MvPolynomial σ R} {d : ℕ}
     (hp : p.IsHomogeneous d) {x : EuclideanSpace ℝ σ} (hx : x ≠ 0) :
     eval (fun i ↦ algebraMap ℝ R (x i)) p = ‖x‖ ^ d • sphereEval p
@@ -179,9 +196,9 @@ theorem IsHomogeneous.eval_algebraMap_eq_norm_pow_smul_sphereEval {p : MvPolynom
   refine (congrArg (eval · p) (_root_.funext fun i ↦ ?_)).trans hscale
   simp [← map_mul, ← mul_assoc, mul_inv_cancel₀ hnorm]
 
-/-- Away from the origin, scaling the `0`-homogeneous radial extension `TauCeti.sphereExtend` of
-a degree-`d` homogeneous polynomial's unit-sphere restriction by `‖x‖ ^ d` recovers its evaluation
-at `x`. -/
+/-- Away from the origin, scaling the $`0`-homogeneous radial extension {name}`TauCeti.sphereExtend`
+of a degree-{lean}`d` homogeneous polynomial's unit-sphere restriction by $`\|x\|^d` recovers its
+evaluation at {lean}`x`. -/
 theorem IsHomogeneous.norm_pow_smul_sphereExtend_sphereEval {p : MvPolynomial σ R} {d : ℕ}
     (hp : p.IsHomogeneous d) {x : EuclideanSpace ℝ σ} (hx : x ≠ 0) :
     ‖x‖ ^ d • TauCeti.sphereExtend (sphereEval p) x = eval (fun i ↦ algebraMap ℝ R (x i)) p := by
@@ -189,8 +206,8 @@ theorem IsHomogeneous.norm_pow_smul_sphereExtend_sphereEval {p : MvPolynomial σ
   simpa only [NormedSpace.normalize] using
     (hp.eval_algebraMap_eq_norm_pow_smul_sphereEval hx).symm
 
-/-- The linear restriction of harmonic homogeneous polynomials of degree `d` over `R` to continuous
-functions on the Euclidean unit sphere. -/
+/-- The linear restriction of harmonic homogeneous polynomials of degree {lean}`d` over {name}`R` to
+continuous functions on the Euclidean unit sphere. -/
 def harmonicSphereRestriction (σ : Type*) [Fintype σ] {R : Type*} [CommSemiring R] [Algebra ℝ R]
     [TopologicalSpace R] [IsTopologicalSemiring R] [ContinuousSMul ℝ R] (d : ℕ) :
     harmonicSubmodule σ R d →ₗ[R] C(Metric.sphere (0 : EuclideanSpace ℝ σ) 1, R) :=
@@ -201,8 +218,8 @@ def harmonicSphereRestriction (σ : Type*) [Fintype σ] {R : Type*} [CommSemirin
 theorem harmonicSphereRestriction_coe (d : ℕ) (p : harmonicSubmodule σ R d) :
     harmonicSphereRestriction σ d p = sphereEval (p : MvPolynomial σ R) := (rfl)
 
-/-- Applying an `ℝ`-linear map coefficientwise to a harmonic homogeneous polynomial intertwines
-with `harmonicSphereRestriction`. -/
+/-- Applying an $`\mathbb{R}`-linear map coefficientwise to a harmonic homogeneous polynomial
+intertwines with {name}`harmonicSphereRestriction`. -/
 theorem harmonicSphereRestriction_mapHarmonicSubmodule_apply {S : Type*} [CommSemiring S]
     [Algebra ℝ S] [TopologicalSpace S] [IsTopologicalSemiring S] [ContinuousSMul ℝ S]
     (φ : R →ₗ[ℝ] S) {d : ℕ} (p : harmonicSubmodule σ R d)
@@ -212,7 +229,7 @@ theorem harmonicSphereRestriction_mapHarmonicSubmodule_apply {S : Type*} [CommSe
   rw [harmonicSphereRestriction_coe, harmonicSphereRestriction_coe,
     coe_mapHarmonicSubmodule_apply, sphereEval_addMonoidAlgebra_map_apply]
 
-/-- **Spherical Fischer decomposition**: the space of polynomial functions on the unit sphere equals
+/-- *Spherical Fischer decomposition*: the space of polynomial functions on the unit sphere equals
 the span of spherical harmonics of all degrees. -/
 theorem range_sphereEval_eq_iSup_range_harmonicSphereRestriction :
     (sphereEval (σ := σ) (R := R)).range.toSubmodule =
@@ -273,8 +290,8 @@ open Matrix
 
 variable {σ R : Type*} [Fintype σ] [DecidableEq σ]
 
-/-- Substituting the transpose of an orthogonal matrix `g ∈ O(σ)` before restricting to the unit
-sphere pulls back along the Euclidean isometry of `g⁻¹`. -/
+/-- Substituting the transpose of an orthogonal matrix $`g \in O(\sigma)` before restricting to the
+unit sphere pulls back along the Euclidean isometry of $`g^{-1}`. -/
 theorem sphereEval_linearSubst_transpose_orthogonal_apply [CommSemiring R] [Algebra ℝ R]
     [TopologicalSpace R] [IsTopologicalSemiring R] [ContinuousSMul ℝ R]
     (g : Matrix.orthogonalGroup σ ℝ) (p : MvPolynomial σ R)
@@ -290,9 +307,10 @@ theorem sphereEval_linearSubst_transpose_orthogonal_apply [CommSemiring R] [Alge
   rw [LinearIsometryEquiv.coe_smul_unitSphere, UnitaryGroup.toLinearIsometryEquiv_apply, hinv]
   simp [Matrix.mulVec, dotProduct]
 
-/-- **Orthogonal equivariance of spherical harmonics**: the algebraic `O(σ)`-action
-`MvPolynomial.harmonicRep` on `harmonicSubmodule σ ℝ d` intertwines under
-`harmonicSphereRestriction` with the geometric pullback `x ↦ g⁻¹ • x` on the unit sphere. -/
+/-- *Orthogonal equivariance of spherical harmonics*: the algebraic $`O(\sigma)`-action
+{name}`MvPolynomial.harmonicRep` on {lean}`harmonicSubmodule σ ℝ d` intertwines under
+{name}`harmonicSphereRestriction` with the geometric pullback $`x \mapsto g^{-1} \cdot x` on the
+unit sphere. -/
 theorem harmonicSphereRestriction_harmonicRep_apply {d : ℕ} (g : Matrix.orthogonalGroup σ ℝ)
     (p : harmonicSubmodule σ ℝ d) (x : Metric.sphere (0 : EuclideanSpace ℝ σ) 1) :
     harmonicSphereRestriction σ d (harmonicRep σ ℝ d g p) x =
@@ -350,9 +368,9 @@ private theorem eq_zero_of_sphereEval_eq_zero_real {p : MvPolynomial σ ℝ} {d 
 variable [CommRing R] [Algebra ℝ R] [TopologicalSpace R] [IsTopologicalSemiring R]
   [ContinuousSMul ℝ R]
 
-/-- A homogeneous polynomial over a commutative topological `ℝ`-algebra that vanishes on the unit
-sphere is zero, including in degree zero. The nonempty variable type ensures that the unit sphere
-is nonempty. -/
+/-- A homogeneous polynomial over a commutative topological $`\mathbb{R}`-algebra that vanishes on
+the unit sphere is zero, including in degree zero. The nonempty variable type ensures that the unit
+sphere is nonempty. -/
 theorem IsHomogeneous.eq_zero_of_sphereEval_eq_zero {p : MvPolynomial σ R} {d : ℕ}
     (hp : p.IsHomogeneous d) (h : sphereEval p = 0) : p = 0 := by
   ext m
@@ -365,8 +383,8 @@ theorem IsHomogeneous.eq_zero_of_sphereEval_eq_zero {p : MvPolynomial σ R} {d :
   have hq0 := eq_zero_of_sphereEval_eq_zero_real (hp.addMonoidAlgebra_map φ.toAddMonoidHom) hq_eval
   simpa using congrArg (fun f : MvPolynomial σ ℝ ↦ f.coeff m) hq0
 
-/-- Homogeneous polynomials of the same degree over a commutative topological `ℝ`-algebra are
-determined by their restrictions to the unit sphere. No harmonicity assumption is needed. -/
+/-- Homogeneous polynomials of the same degree over a commutative topological $`\mathbb{R}`-algebra
+are determined by their restrictions to the unit sphere. No harmonicity assumption is needed. -/
 theorem IsHomogeneous.sphereEval_inj {p q : MvPolynomial σ R} {d : ℕ}
     (hp : p.IsHomogeneous d) (hq : q.IsHomogeneous d) :
     sphereEval p = sphereEval q ↔ p = q := by
@@ -385,8 +403,8 @@ theorem harmonicSphereRestriction_injective (d : ℕ) :
     (mem_harmonicSubmodule_iff.1 q.property).1).1
     (by simpa only [harmonicSphereRestriction_coe] using h)
 
-/-- The space of degree-`d` spherical harmonics has the same dimension as the space of degree-`d`
-harmonic homogeneous polynomials. -/
+/-- The space of degree-{lean}`d` spherical harmonics has the same dimension as the space of
+degree-{lean}`d` harmonic homogeneous polynomials. -/
 theorem finrank_range_harmonicSphereRestriction (d : ℕ) :
     Module.finrank R (LinearMap.range (harmonicSphereRestriction (R := R) σ d)) =
       Module.finrank R (harmonicSubmodule σ R d) :=
@@ -405,8 +423,8 @@ section DegreeLE
 
 variable {σ : Type*} [Fintype σ]
 
-/-- On the unit sphere, a real polynomial of total degree at most `t` agrees with a sum of
-homogeneous polynomials of degrees `t` and `t - 1`. -/
+/-- On the unit sphere, a real polynomial of total degree at most {lean}`t` agrees with a sum of
+homogeneous polynomials of degrees {lean}`t` and $`t - 1`. -/
 theorem map_restrictTotalDegree_sphereEval_le (t : ℕ) :
     (restrictTotalDegree σ ℝ t).map (sphereEval (σ := σ) (R := ℝ)).toLinearMap ≤
       (homogeneousSubmodule σ ℝ t ⊔ homogeneousSubmodule σ ℝ (t - 1)).map
@@ -431,8 +449,8 @@ theorem map_restrictTotalDegree_sphereEval_le (t : ℕ) :
   · simp [sphereEval_normSq]
 
 /-- Restriction to the unit sphere is injective on the sums of homogeneous real polynomials of
-degrees `t` and `t - 1`: the parts of even and odd degree are recovered from the values at `u`
-and `-u`, and a homogeneous polynomial vanishing on the sphere is zero. -/
+degrees {lean}`t` and $`t - 1`: the parts of even and odd degree are recovered from the values at
+$`u` and $`-u`, and a homogeneous polynomial vanishing on the sphere is zero. -/
 theorem eq_zero_of_mem_sup_homogeneousSubmodule_of_sphereEval_eq_zero [Nonempty σ] {t : ℕ}
     {p : MvPolynomial σ ℝ}
     (hp : p ∈ homogeneousSubmodule σ ℝ t ⊔ homogeneousSubmodule σ ℝ (t - 1))
@@ -474,8 +492,8 @@ section Field
 variable {K : Type*} [Field K] [Algebra ℝ K] [TopologicalSpace K]
   [IsTopologicalSemiring K] [ContinuousSMul ℝ K]
 
-/-- The dimension of the space of spherical harmonics of degree `e + 2` in `n` variables is
-`n.multichoose (e + 2) - n.multichoose e`. -/
+/-- The dimension of the space of spherical harmonics of degree $`e + 2` in $`n` variables is
+$`\operatorname{multichoose}(n, e + 2) - \operatorname{multichoose}(n, e)`. -/
 theorem finrank_range_harmonicSphereRestriction_add_two (e : ℕ) :
     Module.finrank K (LinearMap.range (harmonicSphereRestriction (R := K) σ (e + 2))) =
       (Fintype.card σ).multichoose (e + 2) - (Fintype.card σ).multichoose e := by
@@ -492,9 +510,9 @@ theorem finrank_range_harmonicSphereRestriction_add_two (e : ℕ) :
     simp [Fintype.card_eq_zero]
   · rw [finrank_range_harmonicSphereRestriction, finrank_harmonicSubmodule_add_two]
 
-/-- **Dimension of spherical harmonics on `S^m ⊂ ℝ^(m+1)`**: when `|σ| = m + 1`, the space of
-spherical harmonics of degree `d` has dimension `C(m + d, d) - C(m + d - 2, d - 2)`, where the
-subtracted term is `0` for `d < 2`. -/
+/-- *Dimension of spherical harmonics on $`S^m \subset \mathbb{R}^{m+1}`*: when $`|\sigma| = m + 1`,
+the space of spherical harmonics of degree {lean}`d` has dimension
+$`C(m + d, d) - C(m + d - 2, d - 2)`, where the subtracted term is $`0` for $`d < 2`. -/
 theorem finrank_range_harmonicSphereRestriction_eq_choose_sub {m : ℕ}
     (hσ : Fintype.card σ = m + 1) (d : ℕ) :
     Module.finrank K (LinearMap.range (harmonicSphereRestriction (R := K) σ d)) =
@@ -534,8 +552,8 @@ private def sphereEvalStarSubalgebra (σ 𝕜 : Type*) [Fintype σ] [RCLike 𝕜
       rintro _ ⟨p, rfl⟩
       exact ⟨map (starRingEnd 𝕜) p, (star_sphereEval p).symm⟩ }
 
-/-- **Stone–Weierstrass density of polynomials on the unit sphere**: polynomial restrictions are
-uniformly dense in `C(S, 𝕜)` for `[RCLike 𝕜]`. -/
+/-- *Stone–Weierstrass density of polynomials on the unit sphere*: polynomial restrictions are
+uniformly dense in $`C(S, \mathbb{k})` for {lean}`[RCLike 𝕜]`. -/
 theorem topologicalClosure_range_sphereEval :
     (sphereEval (σ := σ) (R := 𝕜)).range.topologicalClosure = ⊤ := by
   have hstar : (sphereEvalStarSubalgebra σ 𝕜).topologicalClosure = ⊤ :=
@@ -544,8 +562,8 @@ theorem topologicalClosure_range_sphereEval :
   exact (StarSubalgebra.topologicalClosure_toSubalgebra_comm
     (sphereEvalStarSubalgebra σ 𝕜)).symm.trans (congrArg StarSubalgebra.toSubalgebra hstar)
 
-/-- **Uniform density of spherical harmonics**: finite sums of spherical harmonics are uniformly
-dense in `C(S, 𝕜)` for `[RCLike 𝕜]`. -/
+/-- *Uniform density of spherical harmonics*: finite sums of spherical harmonics are uniformly
+dense in $`C(S, \mathbb{k})` for {lean}`[RCLike 𝕜]`. -/
 theorem topologicalClosure_iSup_range_harmonicSphereRestriction :
     (⨆ d, LinearMap.range (harmonicSphereRestriction (R := 𝕜) σ d)).topologicalClosure = ⊤ := by
   rw [← range_sphereEval_eq_iSup_range_harmonicSphereRestriction]
@@ -568,9 +586,9 @@ section LpCompleteness
 open MeasureTheory
 open scoped ENNReal InnerProductSpace
 
-/-- **`Lᵖ` density of spherical harmonics on the unit sphere.** For `[RCLike 𝕜]`, `1 ≤ p < ∞`,
-and any finite Borel measure `μ` on the unit sphere `S`, the span of the images in `Lᵖ(S, μ; 𝕜)`
-of all harmonic sphere-restriction spaces is dense. -/
+/-- *$`L^p` density of spherical harmonics on the unit sphere.* For {lean}`[RCLike 𝕜]`,
+$`1 \le p < \infty`, and any finite Borel measure {lean}`μ` on the unit sphere $`S`, the span of the
+images in $`L^p(S, \mu; \mathbb{k})` of all harmonic sphere-restriction spaces is dense. -/
 theorem topologicalClosure_iSup_map_toLp_harmonicSphereRestriction {σ 𝕜 : Type*} [Fintype σ]
     [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ∞)
     (μ : Measure (Metric.sphere (0 : EuclideanSpace ℝ σ) 1)) [IsFiniteMeasure μ] :
@@ -581,8 +599,8 @@ theorem topologicalClosure_iSup_map_toLp_harmonicSphereRestriction {σ 𝕜 : Ty
   exact (ContinuousMap.toLp_denseRange (p := p) 𝕜 μ 𝕜 hp).topologicalClosure_map_submodule
     MvPolynomial.topologicalClosure_iSup_range_harmonicSphereRestriction
 
-/-- An element of `L²(S, μ; 𝕜)` (for any finite Borel measure `μ` on the unit sphere `S`)
-orthogonal to all spherical harmonics (of every degree `d : ℕ`) is zero. -/
+/-- An element of $`L^2(S, \mu; \mathbb{k})` (for any finite Borel measure {lean}`μ` on the unit
+sphere $`S`) orthogonal to all spherical harmonics (of every degree $`d : \mathbb{N}`) is zero. -/
 theorem eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero {σ 𝕜 : Type*} [Fintype σ]
     [RCLike 𝕜] {μ : Measure (Metric.sphere (0 : EuclideanSpace ℝ σ) 1)} [IsFiniteMeasure μ]
     {g : Lp 𝕜 2 μ}
@@ -636,7 +654,8 @@ private theorem map_polynomialsOfDegreeLE_eq {ι : Type*} [Fintype ι]
   rw [b.polynomialsOfDegreeLE_eq_map, polynomialsDegLE_def, ← Submodule.map_comp,
     ← Submodule.map_comp, sphereEvalₗ, LinearMap.comp_assoc]
 
-/-- Evaluating `sphereEval p` at `b.repr x` gives the basis-dependent restriction. -/
+/-- Evaluating $`\operatorname{sphereEval}(p)` at {lean}`b.repr x` gives the basis-dependent
+restriction. -/
 private theorem sphereEval_repr_eq_sphereEvalₗ {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (p : MvPolynomial ι ℝ) (x : Metric.sphere (0 : E) 1)
     (hx : b.repr x ∈ Metric.sphere (0 : EuclideanSpace ℝ ι) 1) :
@@ -644,7 +663,9 @@ private theorem sphereEval_repr_eq_sphereEvalₗ {ι : Type*} [Fintype ι]
   rw [sphereEvalₗ_apply, sphereEval_apply]
   simp
 
-/-- Evaluating `sphereEvalₗ b p` at `b.repr.symm u` gives `sphereEval p` at `u`. -/
+/-- Evaluating {lean}`sphereEvalₗ b p` at {lean}`b.repr.symm u` gives
+$`\operatorname{sphereEval}(p)` at {lean}`u`.
+-/
 private theorem sphereEvalₗ_repr_symm_eq_sphereEval {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (p : MvPolynomial ι ℝ)
     (u : Metric.sphere (0 : EuclideanSpace ℝ ι) 1)
@@ -653,8 +674,8 @@ private theorem sphereEvalₗ_repr_symm_eq_sphereEval {ι : Type*} [Fintype ι]
   rw [sphereEvalₗ_apply, sphereEval_apply]
   simp
 
-/-- On the unit sphere, a polynomial of total degree at most `t` agrees with a sum of
-homogeneous polynomials of degrees `t` and `t - 1`. -/
+/-- On the unit sphere, a polynomial of total degree at most {lean}`t` agrees with a sum of
+homogeneous polynomials of degrees {lean}`t` and $`t - 1`. -/
 private theorem map_restrictTotalDegree_le {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (t : ℕ) : (restrictTotalDegree ι ℝ t).map (sphereEvalₗ b) ≤
       (homogeneousSubmodule ι ℝ t ⊔ homogeneousSubmodule ι ℝ (t - 1)).map (sphereEvalₗ b) := by
@@ -669,7 +690,7 @@ private theorem map_restrictTotalDegree_le {ι : Type*} [Fintype ι] (b : Orthon
     (fun f : C(Metric.sphere (0 : EuclideanSpace ℝ ι) 1, ℝ) ↦ f ⟨b.repr x, hx⟩) hpq
 
 /-- Restriction to the unit sphere is injective on the sums of homogeneous polynomials of
-degrees `t` and `t - 1`. -/
+degrees {lean}`t` and $`t - 1`. -/
 private theorem eq_zero_of_sphereEvalₗ_eq_zero {ι : Type*} [Fintype ι] [Nonempty ι]
     (b : OrthonormalBasis ι ℝ E) {t : ℕ} {p : MvPolynomial ι ℝ}
     (hp : p ∈ homogeneousSubmodule ι ℝ t ⊔ homogeneousSubmodule ι ℝ (t - 1))
@@ -683,10 +704,11 @@ private theorem eq_zero_of_sphereEvalₗ_eq_zero {ι : Type*} [Fintype ι] [None
 
 variable [FiniteDimensional ℝ E]
 
-/-- The restrictions to the unit sphere of the polynomial functions of degree at most `t` on a
-real inner product space of dimension `n` span a space of dimension at most
-`multichoose n t + multichoose n (t - 1)`, with truncated subtraction. For `t ≥ 1` this is
-`C(n + t - 1, t) + C(n + t - 2, t - 1)`; for `t = 0` it is the bound `2`. -/
+/-- The restrictions to the unit sphere of the polynomial functions of degree at most {lean}`t` on a
+real inner product space of dimension $`n` span a space of dimension at most
+$`\operatorname{multichoose}(n, t) + \operatorname{multichoose}(n, t - 1)`, with truncated
+subtraction. For $`t \ge 1` this is $`C(n + t - 1, t) + C(n + t - 2, t - 1)`; for $`t = 0` it is the
+bound $`2`. -/
 theorem finrank_map_funLeft_polynomialsOfDegreeLE_le (t : ℕ) :
     finrank ℝ ((polynomialsOfDegreeLE E t).map
         (LinearMap.funLeft ℝ ℝ ((↑) : Metric.sphere (0 : E) 1 → E))) ≤
@@ -700,9 +722,9 @@ theorem finrank_map_funLeft_polynomialsOfDegreeLE_le (t : ℕ) :
     _ ≤ finrank ℝ ↥(H₁ ⊔ H₂) := Submodule.finrank_map_le _ _
     _ ≤ _ := (Submodule.finrank_add_le_finrank_add_finrank _ _).trans (by simp [H₁, H₂])
 
-/-- **Dimension of polynomial functions on the sphere.** For `t ≥ 1`, the restrictions to the
-unit sphere of the polynomial functions of degree at most `t` on a nonzero real inner product
-space of dimension `n` span a space of dimension `C(n + t - 1, t) + C(n + t - 2, t - 1)`. -/
+/-- *Dimension of polynomial functions on the sphere.* For $`t \ge 1`, the restrictions to the
+unit sphere of the polynomial functions of degree at most {lean}`t` on a nonzero real inner product
+space of dimension $`n` span a space of dimension $`C(n + t - 1, t) + C(n + t - 2, t - 1)`. -/
 theorem finrank_map_funLeft_polynomialsOfDegreeLE [Nontrivial E] {t : ℕ} (ht : 1 ≤ t) :
     finrank ℝ ((polynomialsOfDegreeLE E t).map
         (LinearMap.funLeft ℝ ℝ ((↑) : Metric.sphere (0 : E) 1 → E))) =

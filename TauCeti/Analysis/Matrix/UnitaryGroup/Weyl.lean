@@ -9,56 +9,61 @@ public import TauCeti.Algebra.GroupWithZero.Units.Basic
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Torus
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.PermutationGL
 import Mathlib.Data.Finite.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of the unitary group
 
-The **Weyl group** of `U(n) = Matrix.unitaryGroup (Fin n) ℂ` with respect to its diagonal torus
-`T = TauCeti.unitaryTorus (Fin n)` is the quotient `N(T) / T` of the normalizer of the torus by the
-torus. This file proves that it is the symmetric group on the `n` coordinates
-(`TauCeti.unitaryTorusNormalizerQuotientMulEquivPerm`), acting on the torus by permuting the
-diagonal entries (`TauCeti.unitaryTorusNormalizer_mul_unitaryTorusHom_mul_inv`). Since every
-unitary matrix is conjugate into `T` with its eigenvalues on the diagonal
-(`TauCeti.exists_isConj_unitaryTorusHom`), the Weyl group is the group that permutes those
+The *Weyl group* of $`U(n) =` {forward_lean}`Matrix.unitaryGroup (Fin n) ℂ` with respect to its
+diagonal torus $`T =` {forward_lean}`TauCeti.unitaryTorus (Fin n)` is the quotient $`N(T) / T` of
+the normalizer of the torus by the torus. This file proves that it is the symmetric group on the
+$`n` coordinates ({forward}`TauCeti.unitaryTorusNormalizerQuotientMulEquivPerm`), acting on the
+torus by permuting the diagonal entries
+({forward}`TauCeti.unitaryTorusNormalizer_mul_unitaryTorusHom_mul_inv`). Since every unitary matrix
+is conjugate into $`T` with its eigenvalues on the diagonal
+({name}`TauCeti.exists_isConj_unitaryTorusHom`), the Weyl group is the group that permutes those
 eigenvalues.
 
-The computation reduces to the one for the diagonal torus of `GL_n(ℂ)` in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer`. A unitary matrix normalizes
-the unitary diagonal torus exactly when, as an invertible matrix, it normalizes the diagonal torus
-of `GL_n(ℂ)` (`TauCeti.mem_normalizer_unitaryTorus_iff_toUnits_mem`): the unitary torus already
+The computation reduces to the one for the diagonal torus of $`\operatorname{GL}_n(\mathbb{C})` in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer`. A unitary matrix
+normalizes the unitary diagonal torus exactly when, as an invertible matrix, it normalizes the
+diagonal torus of $`\operatorname{GL}_n(\mathbb{C})`
+({forward}`TauCeti.mem_normalizer_unitaryTorus_iff_toUnits_mem`): the unitary torus already
 separates any two coordinates, which forces a normalizing matrix to be monomial. The coordinate
-permutation of a normalizing unitary matrix is then the one it has in `GL_n(ℂ)`, every permutation
-arises from a permutation matrix, which is unitary, and the permutation is trivial exactly on the
-torus.
+permutation of a normalizing unitary matrix is then the one it has in
+$`\operatorname{GL}_n(\mathbb{C})`, every permutation arises from a permutation matrix, which is
+unitary, and the permutation is trivial exactly on the torus.
 
 ## Main definitions
 
-* `TauCeti.unitaryTorusNormalizerPerm`: the coordinate permutation of a unitary matrix
+* {forward}`TauCeti.unitaryTorusNormalizerPerm`: the coordinate permutation of a unitary matrix
   normalizing the diagonal torus.
-* `TauCeti.unitaryTorusNormalizerQuotientMulEquivPerm`: the Weyl group `N(T) / T` of `U(n)` is the
-  symmetric group `Equiv.Perm (Fin n)`.
+* {forward}`TauCeti.unitaryTorusNormalizerQuotientMulEquivPerm`: the Weyl group $`N(T) / T` of
+  $`U(n)` is the symmetric group {forward_lean}`Equiv.Perm (Fin n)`.
 
 ## Main results
 
-* `TauCeti.mem_normalizer_unitaryTorus_iff`: normalizer elements are exactly products of a diagonal
-  unitary matrix and a permutation matrix.
-* `TauCeti.natCard_normalizerQuotient_unitaryTorus`: the Weyl group has `n!` elements.
+* {forward}`TauCeti.mem_normalizer_unitaryTorus_iff`: normalizer elements are exactly products of a
+  diagonal unitary matrix and a permutation matrix.
+* {forward}`TauCeti.natCard_normalizerQuotient_unitaryTorus`: the Weyl group has $`n!` elements.
 
-* `TauCeti.mem_normalizer_unitaryTorus_iff_toUnits_mem`: normalizing the unitary diagonal torus is
-  normalizing the diagonal torus of `GL_n(ℂ)`.
-* `TauCeti.unitaryTorusNormalizer_mul_unitaryTorusHom_mul_inv`: conjugation by a normalizer
+* {forward}`TauCeti.mem_normalizer_unitaryTorus_iff_toUnits_mem`: normalizing the unitary diagonal
+  torus is normalizing the diagonal torus of $`\operatorname{GL}_n(\mathbb{C})`.
+* {forward}`TauCeti.unitaryTorusNormalizer_mul_unitaryTorusHom_mul_inv`: conjugation by a normalizer
   element permutes the diagonal entries of a torus element by its coordinate permutation.
-* `TauCeti.unitaryTorusNormalizerPerm_eq_one_iff` and
-  `TauCeti.unitaryTorusNormalizerPerm_surjective`: the coordinate permutation has kernel the torus,
-  and every permutation arises.
-* `TauCeti.unitaryTorusNormalizerPerm_permutationUnitary`: the coordinate permutation of the
-  permutation matrix `Matrix.permutationUnitary σ` is `σ`.
-* `TauCeti.coe_unitaryTorusHom_mul_permutationUnitary_apply`: the entries of a monomial unitary
-  matrix `diag(z) P`.
+* {forward}`TauCeti.unitaryTorusNormalizerPerm_eq_one_iff` and
+  {forward}`TauCeti.unitaryTorusNormalizerPerm_surjective`: the coordinate permutation has kernel
+  the torus, and every permutation arises.
+* {forward}`TauCeti.unitaryTorusNormalizerPerm_permutationUnitary`: the coordinate permutation of
+  the permutation matrix {name}`Matrix.permutationUnitary` $`\sigma` is $`\sigma`.
+* {forward}`TauCeti.coe_unitaryTorusHom_mul_permutationUnitary_apply`: the entries of a monomial
+  unitary matrix $`\operatorname{diag}(z) P`.
 
 ## References
 
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, §3.
 -/
 
@@ -70,14 +75,14 @@ open Matrix
 
 variable {n : ℕ}
 
-/-- A unitary matrix lies in the diagonal torus of `U(n)` exactly when, as an invertible matrix,
-it lies in the diagonal torus of `GL_n(ℂ)`. -/
+/-- A unitary matrix lies in the diagonal torus of $`U(n)` exactly when, as an invertible matrix,
+it lies in the diagonal torus of $`\operatorname{GL}_n(\mathbb{C})`. -/
 theorem mem_unitaryTorus_iff_toUnits_mem {g : unitaryGroup (Fin n) ℂ} :
     g ∈ unitaryTorus (Fin n) ↔ Unitary.toUnits g ∈ diagonalTorus ℂ n := by
   rw [mem_unitaryTorus_iff, mem_diagonalTorus_iff, Unitary.val_toUnits_apply]
 
-/-- A unitary matrix normalizing the diagonal torus of `GL_n(ℂ)` normalizes the diagonal torus of
-`U(n)`. -/
+/-- A unitary matrix normalizing the diagonal torus of $`\operatorname{GL}_n(\mathbb{C})` normalizes
+the diagonal torus of $`U(n)`. -/
 private theorem mem_normalizer_unitaryTorus_of_toUnits_mem {g : unitaryGroup (Fin n) ℂ}
     (hg : Unitary.toUnits g ∈
       Subgroup.normalizer (diagonalTorus ℂ n : Set (GL (Fin n) ℂ))) :
@@ -87,8 +92,9 @@ private theorem mem_normalizer_unitaryTorus_of_toUnits_mem {g : unitaryGroup (Fi
   rw [hT]
   exact Subgroup.le_normalizer_comap _ (Subgroup.mem_comap.mpr hg)
 
-/-- **A unitary matrix normalizes the diagonal torus of `U(n)` exactly when it normalizes the
-diagonal torus of `GL_n(ℂ)`**, that is, exactly when it is a monomial matrix. -/
+/-- *A unitary matrix normalizes the diagonal torus of $`U(n)` exactly when it normalizes the
+diagonal torus of $`\operatorname{GL}_n(\mathbb{C})`*, that is, exactly when it is a monomial
+matrix. -/
 theorem mem_normalizer_unitaryTorus_iff_toUnits_mem {g : unitaryGroup (Fin n) ℂ} :
     g ∈ Subgroup.normalizer (unitaryTorus (Fin n) : Set (unitaryGroup (Fin n) ℂ)) ↔
       Unitary.toUnits g ∈ Subgroup.normalizer (diagonalTorus ℂ n : Set (GL (Fin n) ℂ)) := by
@@ -109,8 +115,8 @@ theorem mem_normalizer_unitaryTorus_iff_toUnits_mem {g : unitaryGroup (Fin n) �
     (Subgroup.le_normalizer (mem_diagonalTorus_iff_exists_diagGL.mpr ⟨d, rfl⟩))
     (permutationGL_mem_normalizer σ)
 
-/-- The coordinate permutation of a unitary matrix normalizing the diagonal torus of `U(n)`: the
-coordinate permutation of the same matrix in `GL_n(ℂ)`. -/
+/-- The coordinate permutation of a unitary matrix normalizing the diagonal torus of $`U(n)`: the
+coordinate permutation of the same matrix in $`\operatorname{GL}_n(\mathbb{C})`. -/
 noncomputable def unitaryTorusNormalizerPerm :
     Subgroup.normalizer (unitaryTorus (Fin n) : Set (unitaryGroup (Fin n) ℂ)) →*
       Equiv.Perm (Fin n) :=
@@ -119,7 +125,7 @@ noncomputable def unitaryTorusNormalizerPerm :
       mem_normalizer_unitaryTorus_iff_toUnits_mem.mp g.property
 
 /-- The coordinate permutation of a unitary normalizer element is the coordinate permutation of the
-same matrix in `GL_n(ℂ)`. -/
+same matrix in $`\operatorname{GL}_n(\mathbb{C})`. -/
 theorem unitaryTorusNormalizerPerm_apply
     (g : Subgroup.normalizer (unitaryTorus (Fin n) : Set (unitaryGroup (Fin n) ℂ))) :
     unitaryTorusNormalizerPerm g =
@@ -127,8 +133,8 @@ theorem unitaryTorusNormalizerPerm_apply
         mem_normalizer_unitaryTorus_iff_toUnits_mem.mp g.property⟩ :=
   (rfl)
 
-/-- **Conjugation by an element of the normalizer permutes the diagonal entries of a torus
-element**: the entry at `i` becomes the original entry at the inverse image of `i` under the
+/-- *Conjugation by an element of the normalizer permutes the diagonal entries of a torus
+element*: the entry at $`i` becomes the original entry at the inverse image of $`i` under the
 coordinate permutation. -/
 @[simp]
 theorem unitaryTorusNormalizer_mul_unitaryTorusHom_mul_inv
@@ -151,7 +157,7 @@ theorem unitaryTorusNormalizerPerm_eq_one_iff
   rw [unitaryTorusNormalizerPerm_apply, diagonalNormalizerPerm_eq_one_iff,
     mem_unitaryTorus_iff_toUnits_mem]
 
-/-- A permutation matrix normalizes the diagonal torus of `U(n)`. -/
+/-- A permutation matrix normalizes the diagonal torus of $`U(n)`. -/
 theorem permutationUnitary_mem_normalizer (σ : Equiv.Perm (Fin n)) :
     permutationUnitary σ ∈
       Subgroup.normalizer (unitaryTorus (Fin n) : Set (unitaryGroup (Fin n) ℂ)) :=
@@ -174,7 +180,7 @@ theorem unitaryTorusNormalizerPerm_surjective :
     Function.Surjective (unitaryTorusNormalizerPerm (n := n)) := fun σ =>
   ⟨_, unitaryTorusNormalizerPerm_permutationUnitary σ⟩
 
-/-- **The Weyl group of `U(n)`**: the normalizer of the diagonal torus modulo the torus is
+/-- *The Weyl group of $`U(n)`*: the normalizer of the diagonal torus modulo the torus is
 canonically the symmetric group on the coordinates. -/
 noncomputable def unitaryTorusNormalizerQuotientMulEquivPerm :
     Subgroup.normalizerQuotient (unitaryTorus (Fin n)) ≃* Equiv.Perm (Fin n) :=
@@ -206,7 +212,7 @@ theorem unitaryTorusNormalizerQuotientMulEquivPerm_symm_apply (σ : Equiv.Perm (
   apply unitaryTorusNormalizerQuotientMulEquivPerm.injective
   simp
 
-/-- **The normalizer of the diagonal torus of `U(n)` consists of the monomial unitary matrices**:
+/-- *The normalizer of the diagonal torus of $`U(n)` consists of the monomial unitary matrices*:
 the products of a diagonal unitary matrix and a permutation matrix. -/
 theorem mem_normalizer_unitaryTorus_iff {g : unitaryGroup (Fin n) ℂ} :
     g ∈ Subgroup.normalizer (unitaryTorus (Fin n) : Set (unitaryGroup (Fin n) ℂ)) ↔
@@ -226,8 +232,9 @@ theorem mem_normalizer_unitaryTorus_iff {g : unitaryGroup (Fin n) ℂ} :
     exact Subgroup.mul_mem _ (Subgroup.le_normalizer (unitaryTorusHom_mem_unitaryTorus z))
       (permutationUnitary_mem_normalizer σ)
 
-/-- The entries of the monomial unitary matrix `diag(z) P`, for `P` the permutation matrix of
-`σ⁻¹`: row `k` has the single nonzero entry `z k`, in column `σ⁻¹ k`. -/
+/-- The entries of the monomial unitary matrix $`\operatorname{diag}(z) P`, for $`P` the permutation
+matrix of $`\sigma^{-1}`: row {lean}`k` has the single nonzero entry {lean}`z k`, in column
+{lean}`σ⁻¹ k`. -/
 theorem coe_unitaryTorusHom_mul_permutationUnitary_apply {ι : Type*} [Fintype ι] [DecidableEq ι]
     (z : ι → Circle) (σ : Equiv.Perm ι) (k i : ι) :
     ((unitaryTorusHom ι z * permutationUnitary σ : unitaryGroup ι ℂ) : Matrix ι ι ℂ) k i =
@@ -249,7 +256,7 @@ theorem unitaryTorusNormalizerPerm_eq_of_eq_unitaryTorusHom_mul_permutationUnita
   change Unitary.toUnits (g : unitaryGroup (Fin n) ℂ) = _
   rw [h, map_mul, toUnits_unitaryTorusHom, toUnits_permutationUnitary]
 
-/-- The Weyl group of `U(n)` has `n!` elements. -/
+/-- The Weyl group of $`U(n)` has $`n!` elements. -/
 theorem natCard_normalizerQuotient_unitaryTorus :
     Nat.card (unitaryTorus (Fin n)).normalizerQuotient = n.factorial := by
   rw [Nat.card_congr unitaryTorusNormalizerQuotientMulEquivPerm.toEquiv, Nat.card_perm,

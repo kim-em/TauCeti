@@ -6,42 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.NeuralNetwork.Conv2d.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Same padding and the parity of the kernel
 
-A `k × k` convolution layer with stride `1` and padding `⌊(k - 1) / 2⌋` is said to use *same*
-padding: on an `h × w` image with the output size `h × w`, every output position is the centre
-(or, for even `k`, the position just above and to the left of the centre) of its window. A common
-shortcut computes the input gradient of such a layer as the same-padded convolution with the
-flipped, channel-transposed kernel `TauCeti.flipTranspose W`. This file shows that the shortcut is
-correct exactly for odd kernels.
+A $`k \times k` convolution layer with stride $`1` and padding $`\lfloor(k - 1) / 2\rfloor` is said
+to use _same_ padding: on an $`h \times w` image with the output size $`h \times w`, every output
+position is the centre (or, for even $`k`, the position just above and to the left of the centre) of
+its window. A common shortcut computes the input gradient of such a layer as the same-padded
+convolution with the flipped, channel-transposed kernel {forward_lean}`TauCeti.flipTranspose W`.
+This file shows that the shortcut is correct exactly for odd kernels.
 
 ## Main results
 
-* `TauCeti.convTranspose2d_one_of_odd`: for odd `k`, the transposed convolution with stride `1` and
-  padding `⌊(k - 1) / 2⌋` is the convolution with the same padding of `flipTranspose W`.
-* `TauCeti.conv2d_same_adjoint_of_odd`: hence, for odd `k`,
-  `⟨conv2d 1 p W x, y⟩ = ⟨x, conv2d 1 p (flipTranspose W) y⟩` with `p = ⌊(k - 1) / 2⌋`.
-* `TauCeti.conv2d_same_adjoint_iff_odd`: when the kernel size, the image and output sizes and both
-  channel numbers are positive, this identity holds for every kernel, image and array if and only
-  if `k` is odd. For even `k` the adjoint is the convolution with padding `p + 1`, which reads
-  one position further along each axis.
+* {forward}`TauCeti.convTranspose2d_one_of_odd`: for odd $`k`, the transposed convolution with
+  stride $`1` and padding $`\lfloor(k - 1) / 2\rfloor` is the convolution with the same padding of
+  {forward_lean (ns := TauCeti)}`flipTranspose W`.
+* {forward}`TauCeti.conv2d_same_adjoint_of_odd`: hence, for odd $`k`,
+  $`\langle\operatorname{conv2d}(1, p, W, x), y\rangle = \langle x, \operatorname{conv2d}(1, p, \operatorname{flipTranspose}(W), y)\rangle`
+  with $`p = \lfloor(k - 1) / 2\rfloor`.
+* {forward}`TauCeti.conv2d_same_adjoint_iff_odd`: when the kernel size, the image and output sizes
+  and both channel numbers are positive, this identity holds for every kernel, image and array if
+  and only if $`k` is odd. For even $`k` the adjoint is the convolution with padding $`p + 1`, which
+  reads one position further along each axis.
 
 ## References
 
-* V. Dumoulin and F. Visin, *A guide to convolution arithmetic for deep learning*,
-  arXiv:1603.07285v2 (2018), Relationship 10: for odd `k`, stride `1` and padding `⌊k / 2⌋`, the
-  transposed convolution is the convolution with the same padding.
+* V. Dumoulin and F. Visin, _A guide to convolution arithmetic for deep learning_,
+  arXiv:1603.07285v2 (2018), Relationship 10: for odd $`k`, stride $`1` and padding
+  $`\lfloor k / 2\rfloor`, the transposed convolution is the convolution with the same padding.
 
 ## Prior formalizations
 
-* B. Koonce, *Verified Deep Learning with Lean 4* (repository brettkoonce/lean4-mlir) proves on
-  `Fin` arrays that for odd kernel sides the flipped same-padded convolution is the input gradient
-  of the same-padded layer (`LeanMlir/Proofs/Architectures/ConvBackCertifiedTie.lean`,
-  `Proofs.convFlatBack_eq_vjp_backward`), and for even kernels repairs the shortcut by extending
-  the kernel by a zero row and column (`LeanMlir/Proofs/Architectures/EvenKernelConvBack.lean`,
-  `Proofs.conv2d_padOdd_eq`, `Proofs.convFlatBack_padOdd_eq_vjp_backward`).
+* B. Koonce, _Verified Deep Learning with Lean 4_ (repository brettkoonce/lean4-mlir) proves on
+  {name}`Fin` arrays that for odd kernel sides the flipped same-padded convolution is the input
+  gradient of the same-padded layer (the file
+  LeanMlir/Proofs/Architectures/ConvBackCertifiedTie.lean of that repository, the source's theorem
+  that the flattened convolution backward pass equals the VJP backward pass), and for even kernels
+  repairs the shortcut by extending the kernel by a zero row and column (the file
+  LeanMlir/Proofs/Architectures/EvenKernelConvBack.lean of that repository, the source's theorem
+  that padding an even kernel to odd size does not change the convolution, the source's theorem that
+  the flattened backward pass with the padded kernel equals the VJP backward pass).
 -/
 
 public section
@@ -52,9 +60,9 @@ namespace TauCeti
 
 variable {R : Type*} {O C h w oh ow : ℕ}
 
-/-- For an odd kernel size `k`, the transposed convolution with stride `1` and padding
-`⌊(k - 1) / 2⌋` is the convolution with the same padding of the flipped, channel-transposed
-kernel. -/
+/-- For an odd kernel size {lean}`k`, the transposed convolution with stride $`1` and padding
+$`\lfloor(k - 1) / 2\rfloor` is the convolution with the same padding of the flipped,
+channel-transposed kernel. -/
 theorem convTranspose2d_one_of_odd [NonUnitalNonAssocSemiring R] {k : ℕ} (hk : Odd k)
     (W : Fin O → Fin C → Fin k → Fin k → R) :
     (convTranspose2d 1 ((k - 1) / 2) W :
@@ -65,9 +73,9 @@ theorem convTranspose2d_one_of_odd [NonUnitalNonAssocSemiring R] {k : ℕ} (hk :
   congr 1
   omega
 
-/-- **Same padding with an odd kernel.** For an odd kernel size `k`, the adjoint of the
-convolution layer with stride `1` and padding `⌊(k - 1) / 2⌋` is the convolution with the same
-padding of the flipped, channel-transposed kernel, for every image and output size. -/
+/-- *Same padding with an odd kernel.* For an odd kernel size {lean}`k`, the adjoint of the
+convolution layer with stride $`1` and padding $`\lfloor(k - 1) / 2\rfloor` is the convolution with
+the same padding of the flipped, channel-transposed kernel, for every image and output size. -/
 theorem conv2d_same_adjoint_of_odd [NonUnitalCommSemiring R] {k : ℕ} (hk : Odd k)
     (W : Fin O → Fin C → Fin k → Fin k → R) (x : Fin C → Fin h → Fin w → R)
     (y : Fin O → Fin oh → Fin ow → R) :
@@ -75,11 +83,13 @@ theorem conv2d_same_adjoint_of_odd [NonUnitalCommSemiring R] {k : ℕ} (hk : Odd
       ∑ c, ∑ u, ∑ v, x c u v * conv2d 1 ((k - 1) / 2) (flipTranspose W) y c u v := by
   rw [conv2d_adjoint, convTranspose2d_one_of_odd hk]
 
-/-- **Same padding and the parity of the kernel.** Let the kernel size `k`, the image sizes
-`h, w`, the output sizes `oh, ow` and the channel numbers `O, C` be positive, and let
-`p = ⌊(k - 1) / 2⌋`. Then `⟨conv2d 1 p W x, y⟩ = ⟨x, conv2d 1 p (flipTranspose W) y⟩` holds for
-every `k × k` kernel `W`, image `x` and array `y` if and only if `k` is odd. With `oh = h` and
-`ow = w` these are the same-padded layers whose output has the size of the input. -/
+/-- *Same padding and the parity of the kernel.* Let the kernel size {lean}`k`, the image sizes
+$`h, w`, the output sizes {lean}`oh`, {lean}`ow` and the channel numbers $`O, C` be positive, and
+let $`p = \lfloor(k - 1) / 2\rfloor`. Then
+$`\langle\operatorname{conv2d}(1, p, W, x), y\rangle = \langle x, \operatorname{conv2d}(1, p, \operatorname{flipTranspose}(W), y)\rangle`
+holds for every $`k \times k` kernel $`W`, image $`x` and array $`y` if and only if {lean}`k` is
+odd. With {lean}`oh = h` and {lean}`ow = w` these are the same-padded layers whose output has the
+size of the input. -/
 theorem conv2d_same_adjoint_iff_odd [CommSemiring R] [Nontrivial R] {k : ℕ} (hk : 0 < k)
     (hh : 0 < h) (hw : 0 < w) (hoh : 0 < oh) (how : 0 < ow) (hO : 0 < O) (hC : 0 < C) :
     (∀ (W : Fin O → Fin C → Fin k → Fin k → R) (x : Fin C → Fin h → Fin w → R)

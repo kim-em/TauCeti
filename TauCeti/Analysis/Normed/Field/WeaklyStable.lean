@@ -16,6 +16,9 @@ import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.PurelyInseparable
 import TauCeti.FieldTheory.Normal.FixedField
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly stable fields
@@ -26,25 +29,32 @@ weak cartesianness.
 
 ## Main results
 
-* `TauCeti.IsWeaklyStable.exists_bound_spectralNorm`: the boundedness property of a weakly stable
-  field `K` extends to finite extensions of `K` in any universe.
-* `RingEquiv.isWeaklyStable_iff_of_norm_eq`: weak stability is invariant under norm-preserving
-  ring isomorphisms across universes.
-* `TauCeti.isWeaklyStable_iff_isPurelyInseparable`: an ultrametric normed field is weakly stable
-  if and only if every linear functional on each finite purely inseparable extension is bounded
-  by the spectral norm ([bosch-guntzer-remmert], §3.5.2, Proposition 2).
-* `TauCeti.isWeaklyStable_of_perfectField`: every perfect ultrametric normed field is weakly
-  stable, even when incomplete.
-* `TauCeti.isWeaklyStable_of_completeSpace`: every complete nontrivially normed ultrametric field
-  is weakly stable, including in positive characteristic.
+* {forward}`TauCeti.IsWeaklyStable.exists_bound_spectralNorm`: the boundedness property of a weakly
+  stable field $`K` extends to finite extensions of $`K` in any universe.
+* {forward}`RingEquiv.isWeaklyStable_iff_of_norm_eq`: weak stability is invariant under
+  norm-preserving ring isomorphisms across universes.
+* {forward}`TauCeti.isWeaklyStable_iff_isPurelyInseparable`: an ultrametric normed field is weakly
+  stable if and only if every linear functional on each finite purely inseparable extension is
+  bounded by the spectral norm (\[bosch-guntzer-remmert\], §3.5.2, Proposition 2).
+* {forward}`TauCeti.isWeaklyStable_of_perfectField`: every perfect ultrametric normed field is
+  weakly stable, even when incomplete.
+* {forward}`TauCeti.isWeaklyStable_of_completeSpace`: every complete nontrivially normed ultrametric
+  field is weakly stable, including in positive characteristic.
 
 ## Attribution and references
 
-`IsWeaklyStable`, `isWeaklyStable_of_perfectField`, and `isWeaklyStable_of_completeSpace` adapt
-William Coram's definitions and proofs in `PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean`
-at commit `eefb3d91f34b27d0bc7822140fa85fecae029884` of <https://github.com/WilliamCoram/PhD>.
-The mathematical references are Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*,
-§§2.3.1–2.3.2, §3.5.1, Proposition 4, and §3.5.2, Definition 1 and Proposition 2.
+{forward (full := TauCeti.IsWeaklyStable)}`IsWeaklyStable`,
+{forward (full := TauCeti.isWeaklyStable_of_perfectField)}`isWeaklyStable_of_perfectField`, and
+{forward (full := TauCeti.isWeaklyStable_of_completeSpace)}`isWeaklyStable_of_completeSpace` adapt
+William Coram's definitions and proofs in
+[PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean][WeaklyStable] at commit
+[eefb3d91f34b27d0bc7822140fa85fecae029884][PhD-eefb3d9] of
+{url}`https://github.com/WilliamCoram/PhD`. The mathematical references are Bosch–Güntzer–Remmert,
+_Non-Archimedean Analysis_, §§2.3.1–2.3.2, §3.5.1, Proposition 4, and §3.5.2, Definition 1 and
+Proposition 2.
+
+[WeaklyStable]: https://github.com/WilliamCoram/PhD/blob/eefb3d91f34b27d0bc7822140fa85fecae029884/PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean
+[PhD-eefb3d9]: https://github.com/WilliamCoram/PhD/tree/eefb3d91f34b27d0bc7822140fa85fecae029884
 -/
 
 public section
@@ -54,19 +64,19 @@ namespace TauCeti
 universe u v
 
 /-- Every functional on a finite extension is bounded with respect to the spectral norm.
-For an ultrametric normed field this is the bounded-functional formulation of **weak stability**. -/
+For an ultrametric normed field this is the bounded-functional formulation of *weak stability*. -/
 def IsWeaklyStable (K : Type u) [NormedField K] : Prop :=
   ∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
     (φ : Module.Dual K L), ∃ C : ℝ, ∀ y, ‖φ y‖ ≤ C * spectralNorm K L y
 
-/-- Unfolding lemma: `IsWeaklyStable K` says every functional on a finite extension is bounded
+/-- Unfolding lemma: {lean}`IsWeaklyStable K` says every functional on a finite extension is bounded
 by the spectral norm. -/
 theorem isWeaklyStable_iff (K : Type u) [NormedField K] :
     IsWeaklyStable K ↔ ∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
       (φ : Module.Dual K L), ∃ C : ℝ, ∀ y, ‖φ y‖ ≤ C * spectralNorm K L y := Iff.rfl
 
-/-- On a weakly stable field `K`, every `K`-linear functional on a finite extension `L` in any
-universe is bounded by the spectral norm. -/
+/-- On a weakly stable field {lean}`K`, every {lean}`K`-linear functional on a finite extension
+{lean}`L` in any universe is bounded by the spectral norm. -/
 theorem IsWeaklyStable.exists_bound_spectralNorm {K : Type u} [NormedField K]
     (hK : IsWeaklyStable K) {L : Type v} [Field L] [Algebra K L] [FiniteDimensional K L]
     (φ : Module.Dual K L) :
@@ -82,9 +92,10 @@ theorem IsWeaklyStable.exists_bound_spectralNorm {K : Type u} [NormedField K]
   rw [← hφ, ← hspec]
   exact hC (e.symm y)
 
-/-- **Purely inseparable criterion for weak stability.** An ultrametric normed field `K` is weakly
-stable as soon as every `K`-linear functional on each finite purely inseparable extension of `K` is
-bounded by the spectral norm ([bosch-guntzer-remmert], §3.5.2, Proposition 2). -/
+/-- *Purely inseparable criterion for weak stability.* An ultrametric normed field {lean}`K` is
+weakly stable as soon as every {lean}`K`-linear functional on each finite purely inseparable
+extension of {lean}`K` is bounded by the spectral norm (\[bosch-guntzer-remmert\], §3.5.2,
+Proposition 2). -/
 theorem IsWeaklyStable.of_isPurelyInseparable {K : Type u} [NormedField K] [IsUltrametricDist K]
     (h : ∀ (M : Type u) [Field M] [Algebra K M] [FiniteDimensional K M] [IsPurelyInseparable K M]
       (ψ : Module.Dual K M), ∃ C : ℝ, ∀ x, ‖ψ x‖ ≤ C * spectralNorm K M x) :
@@ -97,8 +108,9 @@ theorem IsWeaklyStable.of_isPurelyInseparable {K : Type u} [NormedField K] [IsUl
   exact φ.exists_bound_spectralNorm_of_tower N fun ψ ↦
     ψ.exists_bound_spectralNorm_of_isPurelyInseparable_of_isSeparable (h M)
 
-/-- An ultrametric normed field `K` is weakly stable if and only if every `K`-linear functional on
-each finite purely inseparable extension of `K` is bounded by the spectral norm. -/
+/-- An ultrametric normed field {lean}`K` is weakly stable if and only if every {lean}`K`-linear
+functional on each finite purely inseparable extension of {lean}`K` is bounded by the spectral norm.
+-/
 theorem isWeaklyStable_iff_isPurelyInseparable (K : Type u) [NormedField K] [IsUltrametricDist K] :
     IsWeaklyStable K ↔
       ∀ (M : Type u) [Field M] [Algebra K M] [FiniteDimensional K M] [IsPurelyInseparable K M]

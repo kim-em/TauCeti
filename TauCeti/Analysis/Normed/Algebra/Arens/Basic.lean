@@ -8,23 +8,27 @@ module
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import TauCeti.Analysis.Normed.Module.Dual.Bilinear
 public import TauCeti.Analysis.Normed.Module.Dual.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two Arens products
 
-The bidual of a nonunital normed algebra has two associative bounded products, obtained
-by extending multiplication in opposite orders. We keep these as explicit bounded
-bilinear maps `TauCeti.arensMul` and `TauCeti.arensMulRev`, rather than choosing a
-multiplication instance on the bidual. Both extend the original multiplication and
-agree whenever either argument belongs to the canonical image of the original algebra,
-where they coincide with the iterated dual actions `dualAction (dualAction (mul 𝕜 A))`
-and `dualAction (dualAction (mul 𝕜 A).flip)`.
+The bidual of a nonunital normed algebra has two associative bounded products, obtained by extending
+multiplication in opposite orders. We keep these as explicit bounded bilinear maps
+{forward}`TauCeti.arensMul` and {forward}`TauCeti.arensMulRev`, rather than choosing a
+multiplication instance on the bidual. Both extend the original multiplication and agree whenever
+either argument belongs to the canonical image of the original algebra, where they coincide with the
+iterated dual actions
+$`\operatorname{dualAction}(\operatorname{dualAction}(\operatorname{mul}(\mathbb{k}, A)))` and
+$`\operatorname{dualAction}(\operatorname{dualAction}(\operatorname{flip}(\operatorname{mul}(\mathbb{k}, A))))`.
 
 The first product is weak-star continuous in its first variable, and the second in
 its second variable. On the canonical image of the original algebra they are also
 weak-star continuous in the other variable. No completeness or identity is needed.
 
-See H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.6.
+See H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.6.
 -/
 
 public noncomputable section
@@ -41,12 +45,12 @@ attribute [local instance] ContinuousLinearMap.strongDualSeminormedAddCommGroup
   ContinuousLinearMap.strongDualNormedSpace
   ContinuousLinearMap.strongBidualSeminormedAddCommGroup ContinuousLinearMap.strongBidualNormedSpace
 
-/-- The first Arens product, with evaluation order `F (a ↦ G (b ↦ f (a * b)))`. -/
+/-- The first Arens product, with evaluation order $`F(a \mapsto G(b \mapsto f(a * b)))`. -/
 def arensMul : StrongDual 𝕜 (StrongDual 𝕜 A) →L[𝕜]
     StrongDual 𝕜 (StrongDual 𝕜 A) →L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 A) :=
   (ContinuousLinearMap.mul 𝕜 A).arensExtension
 
-/-- The second Arens product, with evaluation order `G (b ↦ F (a ↦ f (a * b)))`. -/
+/-- The second Arens product, with evaluation order $`G(b \mapsto F(a \mapsto f(a * b)))`. -/
 def arensMulRev : StrongDual 𝕜 (StrongDual 𝕜 A) →L[𝕜]
     StrongDual 𝕜 (StrongDual 𝕜 A) →L[𝕜] StrongDual 𝕜 (StrongDual 𝕜 A) :=
   (ContinuousLinearMap.mul 𝕜 A).flip.arensExtension.flip
@@ -113,8 +117,8 @@ theorem arensMul_inclusionInDoubleDual_right_eq_arensMulRev
       arensMulRev 𝕜 A F (inclusionInDoubleDual 𝕜 A b) := by
   exact (ContinuousLinearMap.mul 𝕜 A).arensExtension_inclusionInDoubleDual_right_eq_flip F b
 
-/-- Left multiplication by `J_A a` in the first Arens product is the iterated dual action of left
-multiplication by `a`. -/
+/-- Left multiplication by $`J_A a` in the first Arens product is the iterated dual action of left
+multiplication by {lean}`a`. -/
 theorem arensMul_inclusionInDoubleDual_left (a : A) (G : StrongDual 𝕜 (StrongDual 𝕜 A)) :
     arensMul 𝕜 A (inclusionInDoubleDual 𝕜 A a) G =
       dualAction (dualAction (ContinuousLinearMap.mul 𝕜 A)) a G := by
@@ -124,15 +128,15 @@ theorem arensMul_inclusionInDoubleDual_left (a : A) (G : StrongDual 𝕜 (Strong
   ext b
   simp
 
-/-- Left multiplication by `J_A a` in the second Arens product is the iterated dual action of left
-multiplication by `a`. -/
+/-- Left multiplication by $`J_A a` in the second Arens product is the iterated dual action of left
+multiplication by {lean}`a`. -/
 theorem arensMulRev_inclusionInDoubleDual_left (a : A) (G : StrongDual 𝕜 (StrongDual 𝕜 A)) :
     arensMulRev 𝕜 A (inclusionInDoubleDual 𝕜 A a) G =
       dualAction (dualAction (ContinuousLinearMap.mul 𝕜 A)) a G := by
   rw [← arensMul_inclusionInDoubleDual_left_eq_arensMulRev, arensMul_inclusionInDoubleDual_left]
 
-/-- Right multiplication by `J_A a` in the second Arens product is the iterated dual action of
-right multiplication by `a`. -/
+/-- Right multiplication by $`J_A a` in the second Arens product is the iterated dual action of
+right multiplication by {lean}`a`. -/
 theorem arensMulRev_inclusionInDoubleDual_right (G : StrongDual 𝕜 (StrongDual 𝕜 A)) (a : A) :
     arensMulRev 𝕜 A G (inclusionInDoubleDual 𝕜 A a) =
       dualAction (dualAction (ContinuousLinearMap.mul 𝕜 A).flip) a G := by
@@ -142,8 +146,8 @@ theorem arensMulRev_inclusionInDoubleDual_right (G : StrongDual 𝕜 (StrongDual
   ext b
   simp
 
-/-- Right multiplication by `J_A a` in the first Arens product is the iterated dual action of right
-multiplication by `a`. -/
+/-- Right multiplication by $`J_A a` in the first Arens product is the iterated dual action of right
+multiplication by {lean}`a`. -/
 theorem arensMul_inclusionInDoubleDual_right (G : StrongDual 𝕜 (StrongDual 𝕜 A)) (a : A) :
     arensMul 𝕜 A G (inclusionInDoubleDual 𝕜 A a) =
       dualAction (dualAction (ContinuousLinearMap.mul 𝕜 A).flip) a G := by

@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-/-!
-# Multivariate polynomials of `C^n` functions are `C^n`
+set_option doc.verso true
 
-If `f i` is `C^n` for every variable `i`, then so is `x ↦ p(f x)` for every multivariate polynomial
-`p`, with coefficients in any commutative semiring acting on the normed algebra of values: it is
-built from the `f i` and constants by sums and products. These are the `C^n` counterparts of
-Mathlib's `AnalyticAt.aeval_mvPolynomial`.
+/-!
+# Multivariate polynomials of $`C^n` functions are $`C^n`
+
+If $`f(i)` is $`C^n` for every variable $`i`, then so is $`x \mapsto p(f x)` for every multivariate
+polynomial $`p`, with coefficients in any commutative semiring acting on the normed algebra of
+values: it is built from the $`f(i)` and constants by sums and products. These are the $`C^n`
+counterparts of Mathlib's
+{name (scope := "Mathlib.Analysis.Analytic.Polynomial")}`AnalyticAt.aeval_mvPolynomial`.
 -/
 
 public section

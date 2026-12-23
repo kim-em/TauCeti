@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Analysis.Complex.JensenFormula
 public import TauCeti.Analysis.Meromorphic.Counting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jensen's bound for zero counts
 
-Let `f` be analytic on `closedBall c R` and bounded by `M ≥ 1` on `sphere c R`, and let
-`0 < r < R`. Jensen's formula bounds the number of zeros of `f` in `closedBall c r`, counted with
-multiplicity:
+Let $`f` be analytic on $`\operatorname{closedBall}(c, R)` and bounded by $`M \ge 1` on
+$`\operatorname{sphere}(c, R)`, and let $`0 < r < R`. Jensen's formula bounds the number of zeros of
+$`f` in $`\operatorname{closedBall}(c, r)`, counted with multiplicity:
 
-* by `log (M / ‖f c‖) / log (R / r)` when `f c ≠ 0`, and by `log A / log (R / r)` when
-  `‖f‖ ≤ A ‖f c‖` on the sphere with `A ≥ 1`;
-* by `m + (log (M / ‖a‖) - m log R) / log (R / r)` when `f` has finite order `m` at `c` with
-  trailing coefficient `a = meromorphicTrailingCoeffAt f c`.
+* by $`\log (M / \|f c\|) / \log (R / r)` when $`f c \ne 0`, and by $`\log A / \log (R / r)` when
+  $`\|f\| \le A \|f c\|` on the sphere with $`A \ge 1`;
+* by $`m + (\log (M / \|a\|) - m \log R) / \log (R / r)` when $`f` has finite order $`m` at $`c`
+  with trailing coefficient $`a = \operatorname{meromorphicTrailingCoeffAt}(f, c)`.
 
-Here both are stated for `TauCeti.zeroCount f U S`, for any region `S ⊆ closedBall c r` and any
-domain `U`: the count with respect to `U` never exceeds the count with respect to the disc
-(`AnalyticOnNhd.zeroCount_le_finsum_divisor`). Only upper bounds transfer from discs to smaller
-regions such as the rectangles that lie in the disc through their corners. These local counts
-bound the number of zeros of an entire function of finite order, and of a completed L-function in
-a disc of bounded radius.
+Here both are stated for {name}`TauCeti.zeroCount` of $`f`, $`U` and $`S`, for any region
+$`S \subseteq \operatorname{closedBall}(c, r)` and any domain $`U`: the count with respect to $`U`
+never exceeds the count with respect to the disc
+({name}`AnalyticOnNhd.zeroCount_le_finsum_divisor`). Only upper bounds transfer from discs to
+smaller regions such as the rectangles that lie in the disc through their corners. These local
+counts bound the number of zeros of an entire function of finite order, and of a completed
+L-function in a disc of bounded radius.
 
 ## Main results
 
-* `AnalyticOnNhd.zeroCount_le` — Jensen's bound when `f c ≠ 0`.
-* `AnalyticOnNhd.zeroCount_le_of_forall_norm_le_mul` — Jensen's bound when `‖f‖ ≤ A ‖f c‖` on
-  the sphere, for some `A ≥ 1`; only the ratio to the central value enters.
-* `AnalyticOnNhd.zeroCount_le_analyticOrderNatAt_add` — Jensen's bound in terms of the order and
-  the trailing coefficient of `f` at the centre.
+* {forward}`AnalyticOnNhd.zeroCount_le` — Jensen's bound when $`f c \ne 0`.
+* {forward}`AnalyticOnNhd.zeroCount_le_of_forall_norm_le_mul` — Jensen's bound when
+  $`\|f\| \le A \|f c\|` on the sphere, for some $`A \ge 1`; only the ratio to the central value
+  enters.
+* {forward}`AnalyticOnNhd.zeroCount_le_analyticOrderNatAt_add` — Jensen's bound in terms of the
+  order and the trailing coefficient of $`f` at the centre.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., GTM 74, §11.
-* E. C. Titchmarsh, *The Theory of Functions*, 2nd ed., §3.61.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., GTM 74, §11.
+* E. C. Titchmarsh, _The Theory of Functions_, 2nd ed., §3.61.
 -/
 
 public section
@@ -47,10 +52,11 @@ open Metric MeromorphicOn Real
 
 variable {c : ℂ} {r R M : ℝ} {f : ℂ → ℂ} {S : Set ℂ}
 
-/-- **Jensen's bound for a zero count.** Let `f` be analytic on `closedBall c R`, bounded by
-`M ≥ 1` on `sphere c R` and nonzero at `c`. For `0 < r < R`, the number of zeros of `f` in any
-`S ⊆ closedBall c r`, counted with multiplicity with respect to any domain `U`, is at most
-`log (M / ‖f c‖) / log (R / r)`. This is Mathlib's `AnalyticOnNhd.sum_divisor_le`. -/
+/-- *Jensen's bound for a zero count.* Let {lean}`f` be analytic on {lean}`closedBall c R`, bounded
+by $`M \ge 1` on {lean}`sphere c R` and nonzero at {lean}`c`. For $`0 < r < R`, the number of zeros
+of {lean}`f` in any {lean}`S ⊆ closedBall c r`, counted with multiplicity with respect to any domain
+{lean}`U`, is at most {lean}`log (M / ‖f c‖) / log (R / r)`. This is Mathlib's
+{name}`AnalyticOnNhd.sum_divisor_le`. -/
 theorem AnalyticOnNhd.zeroCount_le (hr : 0 < r) (hrR : r < R) (hM : 1 ≤ M)
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hfc : f c ≠ 0)
     (hbound : ∀ z ∈ sphere c R, ‖f z‖ ≤ M) (U : Set ℂ) (hS : S ⊆ closedBall c r) :
@@ -64,12 +70,13 @@ theorem AnalyticOnNhd.zeroCount_le (hr : 0 < r) (hrR : r < R) (hM : 1 ≤ M)
   rw [abs_of_pos hr] at hjensen
   exact (Int.cast_le.2 hle).trans hjensen
 
-/-- **Jensen's bound for a zero count, ratio form.** Let `f` be analytic on `closedBall c R`,
-nonzero at `c`, and satisfy `‖f z‖ ≤ A ‖f c‖` on `sphere c R` for some `A ≥ 1`. For `0 < r < R`,
-the number of zeros of `f` in any `S ⊆ closedBall c r`, counted with multiplicity with respect to
-any domain `U`, is at most `log A / log (R / r)`. Unlike `AnalyticOnNhd.zeroCount_le`, no lower
-bound on the sphere bound itself is needed: `f` is first divided by `f c`, which leaves its
-divisor unchanged. -/
+/-- *Jensen's bound for a zero count, ratio form.* Let {lean}`f` be analytic on
+{lean}`closedBall c R`, nonzero at {lean}`c`, and satisfy $`\|f z\| \le A \|f c\|` on
+{lean}`sphere c R` for some $`A \ge 1`. For $`0 < r < R`, the number of zeros of {lean}`f` in any
+{lean}`S ⊆ closedBall c r`, counted with multiplicity with respect to any domain {lean}`U`, is at
+most {lean}`log A / log (R / r)`. Unlike {name}`AnalyticOnNhd.zeroCount_le`, no lower bound on the
+sphere bound itself is needed: {lean}`f` is first divided by {lean}`f c`, which leaves its divisor
+unchanged. -/
 theorem AnalyticOnNhd.zeroCount_le_of_forall_norm_le_mul (hr : 0 < r) (hrR : r < R) {A : ℝ}
     (hA : 1 ≤ A) (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hfc : f c ≠ 0)
     (hbound : ∀ z ∈ sphere c R, ‖f z‖ ≤ A * ‖f c‖) (U : Set ℂ) (hS : S ⊆ closedBall c r) :
@@ -83,11 +90,11 @@ theorem AnalyticOnNhd.zeroCount_le_of_forall_norm_le_mul (hr : 0 < r) (hrR : r <
     rw [inv_mul_le_iff₀ (norm_pos_iff.2 hfc)]
     linarith [hbound z hz]
 
-/-- **Jensen's bound for a zero count, trailing-coefficient form.** Let `f` be analytic on
-`closedBall c R`, bounded by `M ≥ 1` on `sphere c R`, and of finite order `m` at `c` with
-trailing coefficient `a`. For `0 < r < R`, the number of zeros of `f` in any
-`S ⊆ closedBall c r`, counted with multiplicity with respect to any domain `U`, is at most
-`m + (log (M / ‖a‖) - m log R) / log (R / r)`. -/
+/-- *Jensen's bound for a zero count, trailing-coefficient form.* Let {lean}`f` be analytic on
+{lean}`closedBall c R`, bounded by $`M \ge 1` on {lean}`sphere c R`, and of finite order $`m` at
+{lean}`c` with trailing coefficient $`a`. For $`0 < r < R`, the number of zeros of {lean}`f` in any
+{lean}`S ⊆ closedBall c r`, counted with multiplicity with respect to any domain {lean}`U`, is at
+most $`m + (\log (M / \|a\|) - m \log R) / \log (R / r)`. -/
 theorem AnalyticOnNhd.zeroCount_le_analyticOrderNatAt_add (hr : 0 < r) (hrR : r < R)
     (hM : 1 ≤ M) (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hfc : analyticOrderAt f c ≠ ⊤)
     (hbound : ∀ z ∈ sphere c R, ‖f z‖ ≤ M) (U : Set ℂ) (hS : S ⊆ closedBall c r) :

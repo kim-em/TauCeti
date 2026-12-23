@@ -13,15 +13,17 @@ import TauCeti.Analysis.Normed.Algebra.Spectrum
 import TauCeti.RingTheory.Jacobson.Spectrum
 import TauCeti.Topology.Algebra.Ring.MaximalIdeals
 
+set_option doc.verso true
+
 /-!
 # Closedness and quasinilpotence of Jacobson radicals
 
-We compare membership in the nonunital Jacobson radical with membership in the
-Jacobson radical of the external unitization with its ℓ¹ norm; in particular one is
-semisimple exactly when the other is, so automatic-continuity theorems for unital semisimple
-targets transfer to nonunital ones. Pulling back
-`Ring.isClosed_jacobson_of_isOpen_isUnit` from `TauCeti.Topology.Algebra.Ring.MaximalIdeals` then
-proves closedness of the nonunital radical and its underlying scalar submodule.
+We compare membership in the nonunital Jacobson radical with membership in the Jacobson radical of
+the external unitization with its ℓ¹ norm; in particular one is semisimple exactly when the other
+is, so automatic-continuity theorems for unital semisimple targets transfer to nonunital ones.
+Pulling back {name}`Ring.isClosed_jacobson_of_isOpen_isUnit` from
+{module}`TauCeti.Topology.Algebra.Ring.MaximalIdeals` then proves closedness of the nonunital
+radical and its underlying scalar submodule.
 
 The statements use summability of geometric series instead of completeness wherever
 possible. No normalization of the norm of the identity is assumed.
@@ -29,15 +31,15 @@ possible. No normalization of the norm of the identity is assumed.
 The radical also consists of the elements all of whose left multiples are quasinilpotent.
 Over any normed field this is the vanishing of the spectral radius of every left multiple,
 in the unital and the nonunital setting. In a complex Banach algebra, Gelfand's formula
-turns it into the vanishing of every `gelfandRadius (b * a)`, the limit of
-`‖(b * a) ^ n‖ ^ (1 / n)`.
+turns it into the vanishing of every $`\operatorname{gelfandRadius}(b \cdot a)`, the limit of
+$`\|(b \cdot a)^n\|^{1 / n}`.
 
 ## References
 
-* Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5.
-* We use Mathlib's `WithLp.unitizationAlgEquiv` and
-  `Module.comap_jacobson_of_bijective`, and Gelfand's formula
-  `spectrum.spectralRadius_eq_gelfandRadius`.
+* Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5.
+* We use Mathlib's {name}`WithLp.unitizationAlgEquiv` and
+  {name}`Module.comap_jacobson_of_bijective`, and Gelfand's formula
+  {name}`spectrum.spectralRadius_eq_gelfandRadius`.
 -/
 
 public section
@@ -117,8 +119,8 @@ theorem mem_jacobson_iff_forall_spectralRadius_mul_eq_zero {B : Type*} [Ring B]
   simp_rw [mem_jacobson_iff_forall_spectrum_mul_subset_singleton_zero (𝕜 := 𝕜),
     spectralRadius_eq_zero_iff_spectrum_subset_singleton_zero]
 
-/-- An element of a complex Banach algebra lies in its Jacobson radical exactly when every
-left multiple `b * a` is quasinilpotent, that is, `‖(b * a) ^ n‖ ^ (1 / n)` tends to zero. -/
+/-- An element of a complex Banach algebra lies in its Jacobson radical exactly when every left
+multiple $`b \cdot a` is quasinilpotent, that is, $`\|(b \cdot a)^n\|^{1 / n}` tends to zero. -/
 theorem mem_jacobson_iff_forall_gelfandRadius_mul_eq_zero {B : Type*} [NormedRing B]
     [NormedAlgebra ℂ B] [CompleteSpace B] {a : B} :
     a ∈ Ring.jacobson B ↔ ∀ b : B, gelfandRadius (b * a) = 0 := by

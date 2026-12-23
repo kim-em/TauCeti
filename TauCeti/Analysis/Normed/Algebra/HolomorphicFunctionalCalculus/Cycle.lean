@@ -11,53 +11,61 @@ public import TauCeti.Analysis.Contour.Cycle.Circle
 public import TauCeti.Analysis.Contour.Cycle.Fubini
 public import TauCeti.Analysis.Contour.Cycle.Residue
 public import TauCeti.Analysis.Normed.Algebra.Resolvent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvent integrals over contour cycles
 
-Let `a` be an element of a complex Banach algebra `A`. The holomorphic functional calculus defines
+Let $`a` be an element of a complex Banach algebra $`A`. The holomorphic functional calculus defines
 
-`f(a) = (2πi)⁻¹ ∫_Γ f(z) (z1 - a)⁻¹ dz`
+$`f(a) = (2\pi i)^{-1} \int_\Gamma f(z) (z_1 - a)^{-1} \, dz`
 
-for `f` holomorphic on an open neighbourhood `U` of the spectrum `σ(a)` and `Γ` a cycle in
-`U \ σ(a)` that is null-homologous in `U` and winds once around every point of `σ(a)`. This file
-proves the basic properties of these resolvent integrals, written with Mathlib's
-`resolvent a z = (z1 - a)⁻¹` as `Cycle.integral (fun z ↦ f z • resolvent a z) Γ`.
+for $`f` holomorphic on an open neighbourhood $`U` of the spectrum $`\sigma(a)` and $`\Gamma` a
+cycle in $`U \setminus \sigma(a)` that is null-homologous in $`U` and winds once around every point
+of $`\sigma(a)`. This file proves the basic properties of these resolvent integrals, written with
+Mathlib's $`\operatorname{resolvent}(a, z) = (z_1 - a)^{-1}` as the
+{name (full := TauCeti.Contour.Cycle.integral)}`Cycle.integral` of
+$`z \mapsto f(z) \cdot \operatorname{resolvent}(a, z)` over $`\Gamma`.
 
-* The integral does not depend on `Γ`: by the homology Cauchy theorem, two such cycles give the
-  same value.
-* For a polynomial `p`, the integral of `p(z) (z1 - a)⁻¹` is `2πi · p(a)`. The case `p = 1` is
-  obtained by comparing `Γ` with a large circle, where `(z1 - a)⁻¹ - z⁻¹ 1` is small; the general
-  case then follows from `z (z1 - a)⁻¹ = 1 + a (z1 - a)⁻¹`, since the integrals of polynomials
-  vanish.
-* Every element commuting with `a` commutes with the integral.
-* The integrals are multiplicative: for cycles `Γ₁` and `Γ₂` with `Γ₂` winding once around `Γ₁`
-  and `Γ₁` not winding around `Γ₂`, the product of the integrals of `f(z) (z1 - a)⁻¹` over `Γ₁`
-  and of `g(z) (z1 - a)⁻¹` over `Γ₂` is `2πi` times the integral of `f(z) g(z) (z1 - a)⁻¹` over
-  `Γ₁`.
+* The integral does not depend on $`\Gamma`: by the homology Cauchy theorem, two such cycles give
+  the same value.
+* For a polynomial $`p`, the integral of $`p(z) (z_1 - a)^{-1}` is $`2\pi i \cdot p(a)`. The case
+  $`p = 1` is obtained by comparing $`\Gamma` with a large circle, where
+  $`(z_1 - a)^{-1} - z^{-1} 1` is small; the general case then follows from
+  $`z (z_1 - a)^{-1} = 1 + a (z_1 - a)^{-1}`, since the integrals of polynomials vanish.
+* Every element commuting with $`a` commutes with the integral.
+* The integrals are multiplicative: for cycles $`\Gamma_1` and $`\Gamma_2` with $`\Gamma_2` winding
+  once around $`\Gamma_1` and $`\Gamma_1` not winding around $`\Gamma_2`, the product of the
+  integrals of $`f(z) (z_1 - a)^{-1}` over $`\Gamma_1` and of $`g(z) (z_1 - a)^{-1}` over
+  $`\Gamma_2` is $`2\pi i` times the integral of $`f(z) g(z) (z_1 - a)^{-1}` over $`\Gamma_1`.
 
-No normalization `‖1‖ = 1` of the norm is assumed.
+No normalization $`\|1\| = 1` of the norm is assumed.
 
 ## Main results
 
-* `TauCeti.Contour.Cycle.integral_smul_resolvent_eq_of_windingNumber_eq`: independence of the
-  cycle.
-* `TauCeti.Contour.Cycle.integral_resolvent`: `∫_Γ (z1 - a)⁻¹ dz = 2πi · 1`.
-* `TauCeti.Contour.Cycle.integral_pow_smul_resolvent`: `∫_Γ zⁿ (z1 - a)⁻¹ dz = 2πi · aⁿ`.
-* `TauCeti.Contour.Cycle.integral_eval_smul_resolvent`: `∫_Γ p(z) (z1 - a)⁻¹ dz = 2πi · p(a)`.
-* `TauCeti.circleIntegral_pow_smul_resolvent` and
-  `TauCeti.circleIntegral_pow_succ_smul_resolvent_sq`: over a circle `|z| = R` enclosing the
-  spectrum, `∮ zⁿ (z1 - a)⁻¹ dz = 2πi · aⁿ` and, integrating by parts,
-  `∮ zⁿ⁺¹ (z1 - a)⁻² dz = 2πi (n + 1) · aⁿ`.
-* `TauCeti.Contour.Cycle.integral_smul_resolvent_mul_integral_smul_resolvent`: multiplicativity
-  over nested cycles.
-* `Commute.integral_smul_resolvent_right`: elements commuting with `a` commute with the resolvent
-  integral.
+* {forward}`TauCeti.Contour.Cycle.integral_smul_resolvent_eq_of_windingNumber_eq`: independence of
+  the cycle.
+* {forward}`TauCeti.Contour.Cycle.integral_resolvent`:
+  $`\int_\Gamma (z_1 - a)^{-1} \, dz = 2\pi i \cdot 1`.
+* {forward}`TauCeti.Contour.Cycle.integral_pow_smul_resolvent`:
+  $`\int_\Gamma z^n (z_1 - a)^{-1} \, dz = 2\pi i \cdot a^n`.
+* {forward}`TauCeti.Contour.Cycle.integral_eval_smul_resolvent`:
+  $`\int_\Gamma p(z) (z_1 - a)^{-1} \, dz = 2\pi i \cdot p(a)`.
+* {forward}`TauCeti.circleIntegral_pow_smul_resolvent` and
+  {forward}`TauCeti.circleIntegral_pow_succ_smul_resolvent_sq`: over a circle $`|z| = R` enclosing
+  the spectrum, $`\oint z^n (z_1 - a)^{-1} \, dz = 2\pi i \cdot a^n` and, integrating by parts,
+  $`\oint z^{n+1} (z_1 - a)^{-2} \, dz = 2\pi i (n + 1) \cdot a^n`.
+* {forward}`TauCeti.Contour.Cycle.integral_smul_resolvent_mul_integral_smul_resolvent`:
+  multiplicativity over nested cycles.
+* {forward}`Commute.integral_smul_resolvent_right`: elements commuting with $`a` commute with the
+  resolvent integral.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.4.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, VII.4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.4.
+* J. B. Conway, _A Course in Functional Analysis_, second edition, VII.4.
 -/
 
 public section
@@ -72,15 +80,15 @@ namespace TauCeti.Contour.Cycle
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {a : A} {Γ : Cycle}
 
-/-- The resolvent of `a` is continuous on the trace of a cycle avoiding the spectrum. -/
+/-- The resolvent of {lean}`a` is continuous on the trace of a cycle avoiding the spectrum. -/
 theorem continuousOn_resolvent (hΓ : IsIn Γ (resolventSet ℂ a)) :
     ContinuousOn (resolvent a) (trace Γ) :=
   (spectrum.differentiableOn_resolvent a).continuousOn.mono (isIn_iff.mp hΓ)
 
-/-- **Independence of the cycle.** Let `f` be holomorphic on an open set `U`, and let `Γ₁` and `Γ₂`
-be cycles in `U \ σ(a)` that are null-homologous in `U` and have the same winding number about each
-point of the spectrum `σ(a)`, typically `1`. Then `∫ f(z) (z1 - a)⁻¹ dz` is the same over `Γ₁` and
-over `Γ₂`. -/
+/-- *Independence of the cycle.* Let {lean}`f` be holomorphic on an open set {lean}`U`, and let
+{lean}`Γ₁` and {lean}`Γ₂` be cycles in $`U \setminus \sigma(a)` that are null-homologous in
+{lean}`U` and have the same winding number about each point of the spectrum $`\sigma(a)`, typically
+$`1`. Then $`\int f(z) (z_1 - a)^{-1} \, dz` is the same over {lean}`Γ₁` and over {lean}`Γ₂`. -/
 theorem integral_smul_resolvent_eq_of_windingNumber_eq {U : Set ℂ} (hU : IsOpen U) {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f U) {Γ₁ Γ₂ : Cycle} (h₁ : IsIn Γ₁ (U \ spectrum ℂ a))
     (h₂ : IsIn Γ₂ (U \ spectrum ℂ a)) (hU₁ : IsNullHomologous Γ₁ U)
@@ -91,9 +99,9 @@ theorem integral_smul_resolvent_eq_of_windingNumber_eq {U : Set ℂ} (hU : IsOpe
     ((hf.mono sdiff_subset).smul ((spectrum.differentiableOn_resolvent a).mono
       fun _ hz ↦ spectrum.notMem_iff.mp hz.2)) h₁ h₂ hU₁ hU₂ h
 
-/-- If the spectrum of `a` lies in the open disc of radius `R` about `0`, and a cycle `Γ` avoids
-the spectrum and winds once around each of its points, then the resolvent has the same integral
-over `Γ` as over the circle of radius `R`. -/
+/-- If the spectrum of {lean}`a` lies in the open disc of radius {lean}`R` about $`0`, and a cycle
+{lean}`Γ` avoids the spectrum and winds once around each of its points, then the resolvent has the
+same integral over {lean}`Γ` as over the circle of radius {lean}`R`. -/
 private theorem integral_resolvent_eq_circleIntegral (hΓ : IsIn Γ (resolventSet ℂ a))
     (hwind : ∀ z ∈ spectrum ℂ a, windingNumber z Γ = 1) {R : ℝ}
     (hR : spectrum ℂ a ⊆ ball 0 R) :
@@ -109,8 +117,9 @@ private theorem integral_resolvent_eq_circleIntegral (hΓ : IsIn Γ (resolventSe
       (spectrum.sphere_subset_resolventSet hR (le_abs_self R) hz))⟩
   · rw [hwind z hz, windingNumber_circleCycle_eq_one_of_dist_lt (hR hz)]
 
-/-- **The resolvent integral of the constant function `1`.** If a cycle `Γ` avoids the spectrum
-of `a` and winds once around each of its points, then `∫_Γ (z1 - a)⁻¹ dz = 2πi · 1`. -/
+/-- *The resolvent integral of the constant function $`1`.* If a cycle {lean}`Γ` avoids the spectrum
+of {lean}`a` and winds once around each of its points, then
+$`\int_\Gamma (z_1 - a)^{-1} \, dz = 2\pi i \cdot 1`. -/
 theorem integral_resolvent (hΓ : IsIn Γ (resolventSet ℂ a))
     (hwind : ∀ z ∈ spectrum ℂ a, windingNumber z Γ = 1) :
     integral (resolvent a) Γ = (2 * π * I) • (1 : A) := by
@@ -159,8 +168,9 @@ theorem integral_resolvent (hΓ : IsIn Γ (resolventSet ℂ a))
         rw [hc_def]
         linarith
 
-/-- **The resolvent integral of a power.** If a cycle `Γ` avoids the spectrum of `a` and winds
-once around each of its points, then `∫_Γ zⁿ (z1 - a)⁻¹ dz = 2πi · aⁿ`. -/
+/-- *The resolvent integral of a power.* If a cycle {lean}`Γ` avoids the spectrum of {lean}`a` and
+winds once around each of its points, then
+$`\int_\Gamma z^n (z_1 - a)^{-1} \, dz = 2\pi i \cdot a^n`. -/
 theorem integral_pow_smul_resolvent (hΓ : IsIn Γ (resolventSet ℂ a))
     (hwind : ∀ z ∈ spectrum ℂ a, windingNumber z Γ = 1) (n : ℕ) :
     integral (fun z ↦ z ^ n • resolvent a z) Γ = (2 * π * I) • a ^ n := by
@@ -189,9 +199,10 @@ theorem integral_pow_smul_resolvent (hΓ : IsIn Γ (resolventSet ℂ a))
             (isNullHomologous_univ _), zero_add, hshift, ih,
             mul_smul_comm, pow_succ']
 
-/-- **The resolvent integral of a polynomial.** If a cycle `Γ` avoids the spectrum of `a` and
-winds once around each of its points, then `∫_Γ p(z) (z1 - a)⁻¹ dz = 2πi · p(a)` for every complex
-polynomial `p`. -/
+/-- *The resolvent integral of a polynomial.* If a cycle {lean}`Γ` avoids the spectrum of {lean}`a`
+and winds once around each of its points, then
+$`\int_\Gamma p(z) (z_1 - a)^{-1} \, dz = 2\pi i \cdot p(a)` for every complex polynomial {lean}`p`.
+-/
 theorem integral_eval_smul_resolvent (hΓ : IsIn Γ (resolventSet ℂ a))
     (hwind : ∀ z ∈ spectrum ℂ a, windingNumber z Γ = 1) (p : Polynomial ℂ) :
     integral (fun z ↦ p.eval z • resolvent a z) Γ = (2 * π * I) • Polynomial.aeval a p := by
@@ -206,8 +217,8 @@ theorem integral_eval_smul_resolvent (hΓ : IsIn Γ (resolventSet ℂ a))
       ← Algebra.smul_def]
     rw [integral_smul, integral_pow_smul_resolvent hΓ hwind, smul_comm]
 
-/-- Integrating the resolvent identity over a cycle `Γ₂` that winds once around `z` evaluates the
-part of the double integrand carrying the resolvent at the point of `Γ₂`. -/
+/-- Integrating the resolvent identity over a cycle {lean}`Γ₂` that winds once around {lean}`z`
+evaluates the part of the double integrand carrying the resolvent at the point of {lean}`Γ₂`. -/
 private theorem integral_div_sub_smul_smul_resolvent {U : Set ℂ} (hU : IsOpen U) {g : ℂ → ℂ}
     (hg : DifferentiableOn ℂ g U) {Γ₂ : Cycle} (c : ℂ) {z : ℂ}
     (hzR : z ∈ resolventSet ℂ a) (hΓ₂U : IsIn Γ₂ U) (hR₂ : IsIn Γ₂ (resolventSet ℂ a))
@@ -242,8 +253,9 @@ private theorem integral_div_sub_smul_smul_resolvent {U : Set ℂ} (hU : IsOpen 
   rw [← hmul, hsplit, integral_smul_const,
     cauchyIntegralFormula_nullHomologous hU hg hΓ₂U hU₂ hz₂, hw₂, mul_one, sub_sub_cancel]
 
-/-- Integrating the part of the double integrand carrying the resolvent at the point of `Γ₂` over
-`Γ₂` first and `Γ₁` second gives zero, since `Γ₁` does not wind around any point of `Γ₂`. -/
+/-- Integrating the part of the double integrand carrying the resolvent at the point of {lean}`Γ₂`
+over {lean}`Γ₂` first and {lean}`Γ₁` second gives zero, since {lean}`Γ₁` does not wind around any
+point of {lean}`Γ₂`. -/
 private theorem integral_integral_div_sub_smul_smul_resolvent {U : Set ℂ} (hU : IsOpen U)
     {f g : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U) {Γ₁ Γ₂ : Cycle}
     (hΓ₁U : IsIn Γ₁ U) (hΓ₂U : IsIn Γ₂ U) (hR₂ : IsIn Γ₂ (resolventSet ℂ a))
@@ -275,14 +287,15 @@ private theorem integral_integral_div_sub_smul_smul_resolvent {U : Set ℂ} (hU 
     rw [← hcauchy, ← integral_smul_const]
   rw [integral_congr hzero, integral_smul, zero_smul]
 
-/-- **Multiplicativity of resolvent integrals over nested cycles.** Let `f` and `g` be holomorphic
-on an open set `U`, and let `Γ₁` and `Γ₂` be cycles in `U \ σ(a)` that are null-homologous in `U`,
-with disjoint traces, such that `Γ₂` winds once around each point of `Γ₁` and `Γ₁` does not wind
-around any point of `Γ₂`. Then
+/-- *Multiplicativity of resolvent integrals over nested cycles.* Let {lean}`f` and {lean}`g` be
+holomorphic on an open set {lean}`U`, and let {lean}`Γ₁` and {lean}`Γ₂` be cycles in
+$`U \setminus \sigma(a)` that are null-homologous in {lean}`U`, with disjoint traces, such that
+{lean}`Γ₂` winds once around each point of {lean}`Γ₁` and {lean}`Γ₁` does not wind around any point
+of {lean}`Γ₂`. Then
 
-`(∫_Γ₁ f(z) (z1 - a)⁻¹ dz) (∫_Γ₂ g(w) (w1 - a)⁻¹ dw) = 2πi ∫_Γ₁ f(z) g(z) (z1 - a)⁻¹ dz`.
+$`\left(\int_{\Gamma_1} f(z) (z_1 - a)^{-1} \, dz\right) \left(\int_{\Gamma_2} g(w) (w_1 - a)^{-1} \, dw\right) = 2\pi i \int_{\Gamma_1} f(z) g(z) (z_1 - a)^{-1} \, dz`.
 
-After normalization by `(2πi)⁻¹`, this is the multiplicativity of the holomorphic functional
+After normalization by $`(2\pi i)^{-1}`, this is the multiplicativity of the holomorphic functional
 calculus. No winding condition around the spectrum is needed for this identity. -/
 theorem integral_smul_resolvent_mul_integral_smul_resolvent {U : Set ℂ} (hU : IsOpen U)
     {f g : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U) {Γ₁ Γ₂ : Cycle}
@@ -332,8 +345,9 @@ end TauCeti.Contour.Cycle
 
 open TauCeti.Contour
 
-/-- Every element commuting with `a` commutes with the resolvent integral
-`∫_Γ f(z) (z1 - a)⁻¹ dz`, for `f` continuous on the trace of a cycle `Γ` avoiding the spectrum. -/
+/-- Every element commuting with {lean}`a` commutes with the resolvent integral
+$`\int_{\Gamma} f(z) (z_1 - a)^{-1} dz`, for {lean}`f` continuous on the trace of a cycle {lean}`Γ`
+avoiding the spectrum. -/
 theorem Commute.integral_smul_resolvent_right {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] {a b : A} (hb : Commute b a) {Γ : Cycle} {f : ℂ → ℂ}
     (hf : ContinuousOn f (Cycle.trace Γ)) (hΓ : Cycle.IsIn Γ (resolventSet ℂ a)) :
@@ -355,8 +369,9 @@ namespace TauCeti
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {a : A}
 
-/-- **The resolvent integral of a power over a circle.** If the spectrum of `a` lies in the open
-disc of radius `R` about `0`, then `∮_{|z| = R} zⁿ (z1 - a)⁻¹ dz = 2πi · aⁿ`. -/
+/-- *The resolvent integral of a power over a circle.* If the spectrum of {lean}`a` lies in the open
+disc of radius {lean}`R` about $`0`, then
+$`\oint_{|z| = R} z^n (z_1 - a)^{-1} \, dz = 2\pi i \cdot a^n`. -/
 theorem circleIntegral_pow_smul_resolvent {R : ℝ} (hR : spectrum ℂ a ⊆ ball 0 R) (n : ℕ) :
     (∮ z in C(0, R), z ^ n • resolvent a z) = (2 * π * I) • a ^ n := by
   rw [← Contour.Cycle.integral_circleCycle]
@@ -365,10 +380,11 @@ theorem circleIntegral_pow_smul_resolvent {R : ℝ} (hR : spectrum ℂ a ⊆ bal
     exact spectrum.sphere_subset_resolventSet hR (le_abs_self R)
   · exact Contour.Cycle.windingNumber_circleCycle_eq_one_of_dist_lt (hR hz)
 
-/-- **The squared-resolvent integral of a power over a circle.** If the spectrum of `a` lies in
-the open disc of radius `R` about `0`, then
-`∮_{|z| = R} zⁿ⁺¹ (z1 - a)⁻² dz = 2πi (n + 1) · aⁿ`. This is `circleIntegral_pow_smul_resolvent`
-integrated by parts, since `z ↦ -(z1 - a)⁻²` is the derivative of the resolvent. -/
+/-- *The squared-resolvent integral of a power over a circle.* If the spectrum of {lean}`a` lies in
+the open disc of radius {lean}`R` about $`0`, then
+$`\oint_{|z| = R} z^{n+1} (z_1 - a)^{-2} \, dz = 2\pi i (n + 1) \cdot a^n`. This is
+{name}`circleIntegral_pow_smul_resolvent` integrated by parts, since $`z \mapsto -(z_1 - a)^{-2}` is
+the derivative of the resolvent. -/
 theorem circleIntegral_pow_succ_smul_resolvent_sq {R : ℝ} (hR : spectrum ℂ a ⊆ ball 0 R)
     (n : ℕ) :
     (∮ z in C(0, R), z ^ (n + 1) • resolvent a z ^ 2) = (2 * π * I * (n + 1)) • a ^ n := by

@@ -8,27 +8,30 @@ module
 public import TauCeti.Analysis.Normed.Algebra.ApproximateDiagonal
 public import TauCeti.Analysis.Normed.Module.Unitization.Basic
 public import TauCeti.Analysis.Normed.Operator.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed universal one-forms
 
-For a unital Banach algebra `B`, the kernel of multiplication on `B ⊗̂π B` is a Banach
-bimodule for the outer actions. The bounded derivation `d b = 1 ⊗ b - b ⊗ 1` represents
-bounded derivations into unital Banach bimodules: every such derivation factors uniquely
-through a bounded bimodule map on this kernel, with norm at most `‖L‖ * ‖D‖`.
-Actions are bounded bilinear maps and need not be contractive. The identity norm need
-not be normalized.
+For a unital Banach algebra $`B`, the kernel of multiplication on $`B \hat{\otimes}_\pi B` is a
+Banach bimodule for the outer actions. The bounded derivation $`d b = 1 \otimes b - b \otimes 1`
+represents bounded derivations into unital Banach bimodules: every such derivation factors uniquely
+through a bounded bimodule map on this kernel, with norm at most $`\|L\| \cdot \|D\|`. Actions are
+bounded bilinear maps and need not be contractive. The identity norm need not be normalized.
 
-In particular, taking `B = WithLp 1 (Unitization 𝕜 A)` gives the completed universal
-one-forms of a possibly nonunital algebra `A`. The tensor formula underlying the lift
-is `x ⊗ y ↦ L x (D y)`. This is the completed analogue of
-`TauCeti.UniversalOneForms.tensorLift` and its universal property in
-`TauCeti.NoncommutativeGeometry.UniversalDifferential.OneForms`.
+In particular, taking {forward_lean}`B = WithLp 1 (Unitization 𝕜 A)` gives the completed universal
+one-forms of a possibly nonunital algebra $`A`. The tensor formula underlying the lift is
+$`x \otimes y \mapsto L(x)(D(y))`. This is the completed analogue of
+{name (scope := "TauCeti.NoncommutativeGeometry.UniversalDifferential.OneForms")}`TauCeti.UniversalOneForms.tensorLift`
+and its universal property in
+{module -checked}`TauCeti.NoncommutativeGeometry.UniversalDifferential.OneForms`.
 
 ## References
 
-* V. Runde, *Lectures on Amenability*, §2.2.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.8.
+* V. Runde, _Lectures on Amenability_, §2.2.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.8.
 -/
 
 public section
@@ -112,7 +115,7 @@ theorem rightAction_one (t : CompletedUniversalOneForms 𝕜 B) : rightAction �
 
 variable (𝕜 B)
 
-/-- The universal bounded derivation `b ↦ 1 ⊗ b - b ⊗ 1`. -/
+/-- The universal bounded derivation $`b \mapsto 1 \otimes b - b \otimes 1`. -/
 def d : B →L[𝕜] CompletedUniversalOneForms 𝕜 B :=
   (tmulL (1 : B) - tmulL.flip (1 : B)).codRestrict _ fun b ↦ by simp
 
@@ -145,7 +148,7 @@ theorem d_mul (a b : B) :
     mulLeft_apply_coe_tmul, mulRight_apply_coe_tmul, mul_one, one_mul]
   abel
 
-/-- Projection onto the multiplication kernel along the tensors `b ⊗ 1`. -/
+/-- Projection onto the multiplication kernel along the tensors $`b \otimes 1`. -/
 def projection : CompletedProjectiveTensor 𝕜 B B →L[𝕜] CompletedUniversalOneForms 𝕜 B :=
   (mul' 𝕜 B).projKerOfRightInverse (tmulL.flip (1 : B)) fun b ↦ by simp
 
@@ -155,7 +158,7 @@ theorem coe_projection (t : CompletedProjectiveTensor 𝕜 B B) :
     (projection t : CompletedProjectiveTensor 𝕜 B B) = t - tmulL (mul' 𝕜 B t) (1 : B) :=
   ContinuousLinearMap.coe_projKerOfRightInverse_apply ..
 
-/-- On a pure tensor, the projection is `x · d y`. -/
+/-- On a pure tensor, the projection is $`x \cdot d y`. -/
 @[simp]
 theorem projection_tmul (x y : B) :
     projection ((⟨x ⊗ₜ y⟩ : ProjectiveTensor 𝕜 B B) : CompletedProjectiveTensor 𝕜 B B) =
@@ -174,7 +177,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace 
   {L R : B →L[𝕜] E →L[𝕜] E}
 
 /-- The factor map on completed universal one-forms induced by the tensor formula
-`x ⊗ y ↦ L x (D y)`; the forward map of `lift`. -/
+$`x \otimes y \mapsto L(x)(D(y))`; the forward map of {forward}`lift`. -/
 private def liftAux (L : B →L[𝕜] E →L[𝕜] E) (D : B →L[𝕜] E) :
     CompletedUniversalOneForms 𝕜 B →L[𝕜] E :=
   (liftIsometry 𝕜 B B E (L.flip.comp D).flip).domRestrict _
@@ -207,10 +210,11 @@ private theorem liftAux_rightAction (hL : ∀ a b x, L (a * b) x = L a (L b x))
 variable (hL : ∀ a b x, L (a * b) x = L a (L b x))
   (hLR : ∀ a b x, L a (R b x) = R b (L a x)) (h1 : ∀ x, L 1 x = x)
 
-/-- Completed universal one-forms represent bounded derivations into a unital Banach
-bimodule: bounded derivations `D` (with `D 1 = 0`) correspond to bounded bimodule maps out of
-`CompletedUniversalOneForms 𝕜 B`, `D` corresponding to the unique map sending `d 𝕜 B b` to
-`D b`. The forward map is given on tensors by `x ⊗ y ↦ L x (D y)`. -/
+/-- Completed universal one-forms represent bounded derivations into a unital Banach bimodule:
+bounded derivations $`D` (with $`D(1) = 0`) correspond to bounded bimodule maps out of
+{lean}`CompletedUniversalOneForms 𝕜 B`, $`D` corresponding to the unique map sending
+$`d \mathbb{k} B b` to $`D(b)`. The forward map is given on tensors by
+$`x \otimes y \mapsto L(x)(D(y))`. -/
 def lift :
     {D : B →L[𝕜] E // D 1 = 0 ∧ ∀ a b, D (a * b) = L a (D b) + R b (D a)} ≃
       {f : CompletedUniversalOneForms 𝕜 B →L[𝕜] E //
@@ -227,7 +231,7 @@ def lift :
     refine Subtype.ext <| ContinuousLinearMap.ext fun t ↦ ?_
     simpa [liftAux] using (congrArg (fun g ↦ g t.val) h).symm
 
-/-- The lift is given by the bounded tensor lift of `x ⊗ y ↦ L x (D y)`. -/
+/-- The lift is given by the bounded tensor lift of $`x \otimes y \mapsto L(x)(D(y))`. -/
 theorem lift_apply (D) (t : CompletedUniversalOneForms 𝕜 B) :
     (lift hL hLR h1 D).val t = liftIsometry 𝕜 B B E (L.flip.comp D.val).flip t.val := (rfl)
 
@@ -301,7 +305,7 @@ variable {𝕜 A} {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Compl
 
 /-- A bounded derivation of a nonunital algebra into a unital bimodule over its external
 ℓ¹ unitization factors uniquely through completed universal one-forms. The factor is bounded
-by `‖L‖ * ‖D‖`; no contractivity of the module actions is required. -/
+by $`\|L\| \cdot \|D\|`; no contractivity of the module actions is required. -/
 theorem existsUnique_lift_nonUnital
     (L R : WithLp 1 (Unitization 𝕜 A) →L[𝕜] E →L[𝕜] E) (D : A →L[𝕜] E)
     (hL : ∀ a b x, L (a * b) x = L a (L b x))

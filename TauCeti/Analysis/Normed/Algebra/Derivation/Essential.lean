@@ -9,46 +9,52 @@ public import Mathlib.Topology.ApproximateUnit
 public import TauCeti.Analysis.Normed.Algebra.Derivation.Basic
 public import TauCeti.Analysis.Normed.Module.Essential
 import TauCeti.Topology.ApproximateUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential-module reductions for bounded derivations
 
-Let `A` be a normed algebra with a bounded approximate identity, and let `E` be a bounded
-`A`-bimodule with left action `L` and right action `R`. Write `E_L = L.essentialSubmodule` and
-`E_R = R.essentialSubmodule` for the one-sided essential submodules, and
-`E_ess = essentialBimoduleSubmodule L R` for the two-sided essential submodule (the closed linear
-span of `A · E · A`, which coincides with `E_L ⊓ E_R` in the presence of a bounded approximate
-identity).
+Let $`A` be a normed algebra with a bounded approximate identity, and let $`E` be a bounded
+$`A`-bimodule with left action $`L` and right action $`R`. Write
+$`E_L = \operatorname{essentialSubmodule}(L)` and $`E_R = \operatorname{essentialSubmodule}(R)` for
+the one-sided essential submodules, and
+$`E_{\mathrm{ess}} = \operatorname{essentialBimoduleSubmodule}(L, R)` for the two-sided essential
+submodule (the closed linear span of $`A \cdot E \cdot A`, which coincides with $`E_L \sqcap E_R` in
+the presence of a bounded approximate identity).
 
 Using the basic derivation restriction and Hahn–Banach residual lemmas from
-`TauCeti.Analysis.Normed.Algebra.Derivation.Basic`, this file proves the classical reductions of
-innerness for bounded derivations into dual bimodules to essential submodules (Runde, Proposition
-2.1.5):
+{module}`TauCeti.Analysis.Normed.Algebra.Derivation.Basic`, this file proves the classical
+reductions of innerness for bounded derivations into dual bimodules to essential submodules (Runde,
+Proposition 2.1.5):
 
-1. **Left-essential reduction.** Given a bounded right approximate identity, a bounded derivation
-   `D : A →L[𝕜] E*` is inner as soon as its restriction to `E_L` is inner. Extending the
-   implementing functional from `E_L` to `E` by Hahn–Banach leaves a residual derivation `D₁`
-   annihilating `E_L`, so `D₁ a · b = 0` and hence `D₁ (a * b) = a · D₁ b`; any weak-star limit of
-   `D₁ e` along an ultrafilter finer than the approximate identity implements `D₁`.
-2. **Right-essential reduction.** After the same Hahn–Banach reduction on `E_R`, transporting only
-   the residual derivation to the opposite algebra `Aᵐᵒᵖ` reduces directly to the weak-star
+1. *Left-essential reduction.* Given a bounded right approximate identity, a bounded derivation
+   $`D`, a continuous $`\Bbbk`-linear map from $`A` to $`E^*`, is inner as soon as its restriction
+   to $`E_L` is inner. Extending the implementing functional from $`E_L` to $`E` by Hahn–Banach
+   leaves a residual derivation $`D_1` annihilating $`E_L`, so $`D_1 a \cdot b = 0` and hence
+   $`D_1(a \cdot b) = a \cdot D_1(b)`; any weak-star limit of $`D_1 e` along an ultrafilter finer
+   than the approximate identity implements $`D_1`.
+2. *Right-essential reduction.* After the same Hahn–Banach reduction on $`E_R`, transporting only
+   the residual derivation to the opposite algebra $`A^{mop}` reduces directly to the weak-star
    residual innerness lemma.
-3. **Two-sided reduction.** Applying the left- and right-essential reductions successively shows
-   that in the presence of a bounded two-sided approximate identity, `D` is inner as soon as its
-   restriction to `E_ess = E_L ⊓ E_R` is inner.
+3. *Two-sided reduction.* Applying the left- and right-essential reductions successively shows
+   that in the presence of a bounded two-sided approximate identity, $`D` is inner as soon as its
+   restriction to $`E_{\mathrm{ess}} = E_L \sqcap E_R` is inner.
 
 ## Main results
 
-* `TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_leftEssential` and
-  `TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_rightEssential`: one-sided essential
-  reductions for bounded derivations into dual bimodules.
-* `TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_essential`: full reduction of a bounded
-  derivation into a dual bimodule to the essential part `essentialBimoduleSubmodule L R`.
+* {forward}`TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_leftEssential` and
+  {forward}`TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_rightEssential`: one-sided
+  essential reductions for bounded derivations into dual bimodules.
+* {forward}`TauCeti.exists_eq_dualAction_sub_dualAction_of_restrict_essential`: full reduction of a
+  bounded derivation into a dual bimodule to the essential part
+  $`\operatorname{essentialBimoduleSubmodule}(L, R)`.
 
 ## References
 
-* V. Runde, *Lectures on Amenability*, Springer, 2002, Proposition 2.1.5.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.8.
+* V. Runde, _Lectures on Amenability_, Springer, 2002, Proposition 2.1.5.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.8.
 -/
 
 public section
@@ -66,9 +72,9 @@ variable {𝕜 A E : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {L R : A →L[𝕜] E →L[𝕜] E}
 
-/-- **Left-essential reduction.** If `A` has a bounded right approximate identity, then a bounded
-derivation `D : A →L[𝕜] E*` is inner as soon as its restriction to the left-essential part
-`L.essentialSubmodule` is inner. -/
+/-- *Left-essential reduction.* If {lean}`A` has a bounded right approximate identity, then a
+bounded derivation $`D`, a continuous $`\Bbbk`-linear map from $`A` to $`E^*`, is inner as soon as
+its restriction to the left-essential part {lean}`L.essentialSubmodule` is inner. -/
 theorem exists_eq_dualAction_sub_dualAction_of_restrict_leftEssential
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))
     (hLR : ∀ a b x, L a (R b x) = R b (L a x))
@@ -100,9 +106,9 @@ theorem exists_eq_dualAction_sub_dualAction_of_restrict_leftEssential
   rw [hDa, hD₁a]
   ring
 
-/-- **Right-essential reduction.** If `A` has a bounded left approximate identity, then a bounded
-derivation `D : A →L[𝕜] E*` is inner as soon as its restriction to the right-essential part
-`R.essentialSubmodule` is inner. -/
+/-- *Right-essential reduction.* If {lean}`A` has a bounded left approximate identity, then a
+bounded derivation $`D`, a continuous $`\Bbbk`-linear map from $`A` to $`E^*`, is inner as soon as
+its restriction to the right-essential part {lean}`R.essentialSubmodule` is inner. -/
 theorem exists_eq_dualAction_sub_dualAction_of_restrict_rightEssential
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))
     (hLR : ∀ a b x, L a (R b x) = R b (L a x))
@@ -148,9 +154,10 @@ theorem exists_eq_dualAction_sub_dualAction_of_restrict_rightEssential
   rw [hDa, hD₁a]
   ring
 
-/-- **Essential-part reduction for a bounded derivation.** If `A` has a bounded two-sided
-approximate identity, then a bounded derivation `D : A →L[𝕜] E*` is inner as soon as its
-restriction to the essential part `essentialBimoduleSubmodule L R` is inner. -/
+/-- *Essential-part reduction for a bounded derivation.* If {lean}`A` has a bounded two-sided
+approximate identity, then a bounded derivation $`D`, a continuous $`\Bbbk`-linear map from $`A` to
+$`E^*`, is inner as soon as its restriction to the essential part
+{lean}`essentialBimoduleSubmodule L R` is inner. -/
 theorem exists_eq_dualAction_sub_dualAction_of_restrict_essential
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))
     (hLR : ∀ a b x, L a (R b x) = R b (L a x))

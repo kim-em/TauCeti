@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Analysis.Contour.Residue.Germ
 public import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local quotient of a point twist
 
-For every integer `n`, the coefficient of `(z-a)^n` identifies the quotient of meromorphic
-germs of order at least `n` by those of order at least `n+1` with `ℂ`. It is computed as the
-residue after multiplication by `(z-a)^(-n-1)`. This avoids choosing the value of a
-meromorphic representative at its centre.
+For every integer $`n`, the coefficient of $`(z-a)^n` identifies the quotient of meromorphic germs
+of order at least $`n` by those of order at least $`n+1` with $`\mathbb{C}`. It is computed as the
+residue after multiplication by $`(z-a)^{-n-1}`. This avoids choosing the value of a meromorphic
+representative at its centre.
 
-For divisor sheaves, take `n = -D(P)-1`: this is the local quotient in the point-twist sequence
-`0 → 𝒪_D → 𝒪_{D+P} → ℂ_P → 0`. The results here concern germs in a coordinate; they do not
-assert exactness or any cohomology statement for that sheaf sequence.
+For divisor sheaves, take $`n = -D(P)-1`: this is the local quotient in the point-twist sequence
+$`0 \to \mathcal{O}_D \to \mathcal{O}_{D+P} \to \mathbb{C}_P \to 0`. The results here concern germs
+in a coordinate; they do not assert exactness or any cohomology statement for that sheaf sequence.
 
 ## Main declarations
 
-* `TauCeti.meromorphicGerms.coeff`: coefficient extraction on an order-filtration step.
-* `TauCeti.meromorphicGerms.ker_coeff`: its kernel is the next step.
-* `TauCeti.meromorphicGerms.orderGEQuotientEquiv`: the quotient is one-dimensional, with
+* {forward}`TauCeti.meromorphicGerms.coeff`: coefficient extraction on an order-filtration step.
+* {forward}`TauCeti.meromorphicGerms.ker_coeff`: its kernel is the next step.
+* {forward}`TauCeti.meromorphicGerms.orderGEQuotientEquiv`: the quotient is one-dimensional, with
   inverse represented by coordinate monomials.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1 and 16.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1 and 16.
 -/
 
 public noncomputable section
@@ -38,7 +41,7 @@ namespace TauCeti.meromorphicGerms
 
 variable {a : ℂ}
 
-/-- The coefficient of `(z-a)^n`, read as the residue of `(z-a)^(-n-1) φ`. -/
+/-- The coefficient of $`(z-a)^n`, read as the residue of $`(z-a)^{-n-1} \varphi`. -/
 def coeff (a : ℂ) (n : ℤ) : orderGE a n →ₗ[ℂ] ℂ :=
   (residue a).comp ((LinearMap.mulLeft ℂ (coordinate a ^ (-n - 1))).comp (orderGE a n).subtype)
 
@@ -80,8 +83,8 @@ theorem ker_coeff (a : ℂ) (n : ℤ) :
   ext φ
   exact coeff_eq_zero_iff n φ
 
-/-- **The local point-twist quotient.** Consecutive order bounds on meromorphic germs differ by
-one complex parameter, the coefficient of `(z-a)^n`. -/
+/-- *The local point-twist quotient.* Consecutive order bounds on meromorphic germs differ by
+one complex parameter, the coefficient of $`(z-a)^n`. -/
 def orderGEQuotientEquiv (a : ℂ) (n : ℤ) :
     (orderGE a n ⧸ (orderGE a (n + 1)).comap (orderGE a n).subtype) ≃ₗ[ℂ] ℂ :=
   (Submodule.quotEquivOfEq _ _ (ker_coeff a n).symm).trans

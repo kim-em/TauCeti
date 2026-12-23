@@ -12,6 +12,8 @@ import TauCeti.Analysis.Polynomial.ContinuityOfRoots.Approximation
 import Mathlib.Algebra.Polynomial.Bivariate
 import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Approximating Lazard roots by roots of monomial deformations
 
@@ -39,7 +41,7 @@ namespace MvPolynomial
 
 /-- Every root of a Lazard evaluation is approached by ordinary roots along any monomial
 curve whose evaluator separates the removed base exponent. Nullified ordinary fibers
-at the center and degree drops in the divided deformation are allowed, and so is `p = 0`,
+at the center and degree drops in the divided deformation are allowed, and so is $`p = 0`,
 where every fiber vanishes. -/
 theorem eventually_exists_isRoot_monomialCurve_norm_sub_lt
     {K : Type*} [NormedField K] [IsAlgClosed K] {n : ℕ}

@@ -10,20 +10,23 @@ public import TauCeti.Analysis.Meromorphic.Rescale
 public import TauCeti.LinearAlgebra.Matrix.Resonance
 import TauCeti.Analysis.Normed.Field.ZPowers
 
+set_option doc.verso true
+
 /-!
 # Horizontal maps of constant difference systems
 
-A meromorphic germ matrix `H` from the constant system `A` to the constant system `B` is
-horizontal when `H(qz) A = B H(z)`. Its Laurent coefficient in degree `k` intertwines
-`q ^ k • A` and `B`. Over an algebraically closed field, if `q` has infinite multiplicative order
-and `A` is invertible, there are only finitely many resonant degrees. Taking Laurent coefficients
-gives a linear equivalence between horizontal germs and finite Laurent sums that satisfy the
-degreewise intertwining equations, including for rectangular morphisms and Jordan blocks.
+A meromorphic germ matrix $`H` from the constant system $`A` to the constant system $`B` is
+horizontal when $`H(qz) A = B H(z)`. Its Laurent coefficient in degree $`k` intertwines
+$`q^k \cdot A` and $`B`. Over an algebraically closed field, if $`q` has infinite multiplicative
+order and $`A` is invertible, there are only finitely many resonant degrees. Taking Laurent
+coefficients gives a linear equivalence between horizontal germs and finite Laurent sums that
+satisfy the degreewise intertwining equations, including for rectangular morphisms and Jordan
+blocks.
 
 ## References
 
-* J. Sauloy, *Galois theory of fuchsian q-difference equations*, Ann. Sci. Éc. Norm. Sup.
-  **36** (2003), 925–968, Lemma 2.1.3.2.
+* J. Sauloy, _Galois theory of fuchsian q-difference equations_, Ann. Sci. Éc. Norm. Sup.
+  *36* (2003), 925–968, Lemma 2.1.3.2.
 -/
 
 public noncomputable section
@@ -55,7 +58,7 @@ theorem horizontal_iff_forall_meromorphicLaurentCoeff (q : Kˣ) (A : Matrix n n 
     laurentSeries_rescale, LaurentSeries.coeff_rescale, Units.val_zpow_eq_zpow_val, smul_eq_mul,
     Finset.mul_sum, mul_assoc]
 
-/-- The submodule of horizontal germ matrices from the constant system `A` to `B`. -/
+/-- The submodule of horizontal germ matrices from the constant system {lean}`A` to {lean}`B`. -/
 def horizontalSubmodule (q : Kˣ) (A : Matrix n n K) (B : Matrix m m K) :
     Submodule K (Matrix m n (meromorphicGerms K 0)) where
   carrier := {H | H.map (rescale q) * A.map (algebraMap K _) = B.map (algebraMap K _) * H}
@@ -75,7 +78,7 @@ def horizontalSubmodule (q : Kˣ) (A : Matrix n n K) (B : Matrix m m K) :
       H.map (rescale q) * A.map (algebraMap K _) = B.map (algebraMap K _) * H := (Iff.rfl)
 
 /-- The submodule of finitely supported coefficients that intertwine the constant systems
-`A` and `B` in each degree. -/
+{lean}`A` and {lean}`B` in each degree. -/
 def horizontalLaurentSubmodule (q : Kˣ) (A : Matrix n n K) (B : Matrix m m K) :
     Submodule K (ℤ →₀ Matrix m n K) where
   carrier := {F | ∀ k : ℤ, (q : K) ^ k • (F k * A) = B * F k}
@@ -105,7 +108,7 @@ theorem exists_mul_mem_spectrum_of_meromorphicLaurentCoeff_ne_zero {q : Kˣ} {A 
   exact (Matrix.exists_ne_zero_smul_mul_eq_mul_iff (q ^ k) A B).mp
     ⟨meromorphicLaurentCoeff H k, hk, hcoeff⟩
 
-/-- **Laurent classification of horizontal maps.** Over an algebraically closed field, for an
+/-- *Laurent classification of horizontal maps.* Over an algebraically closed field, for an
 infinite-order dilation and an invertible constant source matrix, taking Laurent coefficients
 gives a linear equivalence between horizontal meromorphic germ matrices and finitely supported
 families satisfying the intertwining equation in each degree. The inverse evaluates a finite
@@ -142,7 +145,7 @@ def horizontalLaurentEquiv (q : Kˣ) (hq : ¬ IsOfFinOrder q) (A : Matrix n n K)
     ((horizontalLaurentEquiv q hq A hA B).symm F).val = matrixOfLaurentCoeffs F.val := (rfl)
 
 /-- Over an algebraically closed field, if both constant spectra lie in the fundamental annulus
-`‖q‖ < ‖a‖ ≤ 1`, every horizontal germ matrix is the scalar extension of a unique constant
+$`\|q\| < \|a\| \le 1`, every horizontal germ matrix is the scalar extension of a unique constant
 intertwiner. -/
 theorem horizontal_iff_existsUnique_constantMatrix (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (A : Matrix n n K) (B : Matrix m m K)

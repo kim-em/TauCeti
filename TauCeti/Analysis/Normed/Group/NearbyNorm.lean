@@ -8,39 +8,44 @@ module
 public import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of nearby points
 
-In a seminormed additive group, a point `w'` within `‖w‖ / 2` of `w` has norm at least `‖w‖ / 2`
-(`TauCeti.half_norm_le_norm_of_norm_sub_le_half`) and at most `2 ‖w‖`
-(`TauCeti.norm_le_two_mul_norm_of_norm_sub_le_half`). The inverse squares `‖w'‖⁻²` and `‖w‖⁻²`
-are therefore within the factor `4` of each other, with the convention `0⁻¹ = 0` when `‖w‖ = 0`
-(`TauCeti.inv_norm_sq_le_four_mul_inv_norm_sq_of_norm_sub_le_half`,
-`TauCeti.inv_four_mul_inv_norm_sq_le_inv_norm_sq_of_norm_sub_le_half`). Such comparisons show,
-for instance, that weights like `|w|⁻²` vary by a bounded factor on balls whose radius is a fixed
-fraction of the distance to the singularity.
+In a seminormed additive group, a point $`w'` within $`\|w\| / 2` of $`w` has norm at least
+$`\|w\| / 2` ({forward}`TauCeti.half_norm_le_norm_of_norm_sub_le_half`) and at most $`2 \|w\|`
+({forward}`TauCeti.norm_le_two_mul_norm_of_norm_sub_le_half`). The inverse squares $`\|w'\|^{-2}`
+and $`\|w\|^{-2}` are therefore within the factor $`4` of each other, with the convention
+$`0^{-1} = 0` when $`\|w\| = 0`
+({forward}`TauCeti.inv_norm_sq_le_four_mul_inv_norm_sq_of_norm_sub_le_half`,
+{forward}`TauCeti.inv_four_mul_inv_norm_sq_le_inv_norm_sq_of_norm_sub_le_half`). Such comparisons
+show, for instance, that weights like $`|w|^{-2}` vary by a bounded factor on balls whose radius is
+a fixed fraction of the distance to the singularity.
 
-Moving `w` by at most `(1 + ‖w‖) / 2` changes the weights `max(‖w‖², 1/4)⁻¹` and `(1 + ‖w‖²)⁻¹`,
-which stay bounded at the origin, by at most the factors `16` and `8`
-(`TauCeti.inv_max_norm_sq_le_sixteen_mul_inv_max_norm_sq_of_norm_sub_le`,
-`TauCeti.inv_sixteen_mul_inv_max_norm_sq_le_inv_max_norm_sq_of_norm_sub_le`,
-`TauCeti.inv_one_add_norm_sq_le_eight_mul_inv_one_add_norm_sq_of_norm_sub_le`,
-`TauCeti.inv_eight_mul_inv_one_add_norm_sq_le_inv_one_add_norm_sq_of_norm_sub_le`).
+Moving $`w` by at most $`(1 + \|w\|) / 2` changes the weights $`\max(\|w\|^2, 1/4)^{-1}` and
+$`(1 + \|w\|^2)^{-1}`, which stay bounded at the origin, by at most the factors $`16` and $`8`
+({forward}`TauCeti.inv_max_norm_sq_le_sixteen_mul_inv_max_norm_sq_of_norm_sub_le`,
+{forward}`TauCeti.inv_sixteen_mul_inv_max_norm_sq_le_inv_max_norm_sq_of_norm_sub_le`,
+{forward}`TauCeti.inv_one_add_norm_sq_le_eight_mul_inv_one_add_norm_sq_of_norm_sub_le`,
+{forward}`TauCeti.inv_eight_mul_inv_one_add_norm_sq_le_inv_one_add_norm_sq_of_norm_sub_le`).
 
-Outside the ball of radius `R > 0`, `‖w'‖ ≤ (R + ‖w' - w‖) / R * ‖w‖`
-(`TauCeti.norm_le_add_norm_sub_div_mul_norm`), so a fixed translation changes norms far out by at
-most a bounded factor.
+Outside the ball of radius $`R > 0`, $`\|w'\| \le (R + \|w' - w\|) / R \cdot \|w\|`
+({forward}`TauCeti.norm_le_add_norm_sub_div_mul_norm`), so a fixed translation changes norms far out
+by at most a bounded factor.
 
-* `TauCeti.norm_sub_mem_Icc_of_mem_closedBall`: on the closed disc of radius `c ‖a - z‖` about
-  `z`, `c ≤ 1 / 2`, the distance to `a` is between `‖a - z‖ / 2` and `2 ‖a - z‖`.
+* {forward}`TauCeti.norm_sub_mem_Icc_of_mem_closedBall`: on the closed disc of radius $`c \|a - z\|`
+  about $`z`, $`c \le 1 / 2`, the distance to $`a` is between $`\|a - z\| / 2` and $`2 \|a - z\|`.
 
 A norm bound that survives perturbation also passes from a dense range to the whole group
-(`DenseRange.norm_le_of_bound`). Let `B x c` be a bound condition on `x` that tolerates moving `x`
-by a vector of norm `δ` at the cost of replacing `c` by `c + δ`, such as `‖φ i x‖ ≤ c` for every map
-`φ i` in a family of contractive additive maps. If `B (g f) c` forces `‖g f‖ ≤ c` on the range of a
-map `g` with dense range, then `B x c` forces `‖x‖ ≤ c` for every `x`. This is how the norm of a
-completion in a universal seminorm is characterised by the representations defining it.
+({forward}`DenseRange.norm_le_of_bound`). Let $`B(x, c)` be a bound condition on $`x` that tolerates
+moving $`x` by a vector of norm $`\delta` at the cost of replacing $`c` by $`c + \delta`, such as
+$`\|\varphi i x\| \le c` for every map $`\varphi i` in a family of contractive additive maps. If
+$`B(g(f), c)` forces $`\|g f\| \le c` on the range of a map $`g` with dense range, then $`B(x, c)`
+forces $`\|x\| \le c` for every $`x`. This is how the norm of a completion in a universal seminorm
+is characterised by the representations defining it.
 -/
 
 public section
@@ -49,26 +54,26 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] {w w' : E}
 
-/-- A point within `‖w‖ / 2` of `w` has norm at least `‖w‖ / 2`. -/
+/-- A point within $`\|w\| / 2` of {lean}`w` has norm at least $`\|w\| / 2`. -/
 theorem half_norm_le_norm_of_norm_sub_le_half (h : ‖w' - w‖ ≤ ‖w‖ / 2) : ‖w‖ / 2 ≤ ‖w'‖ := by
   have := norm_sub_norm_le w w'
   rw [norm_sub_rev] at this
   linarith
 
-/-- A point within `‖w‖ / 2` of `w` has norm at most `2 ‖w‖`. -/
+/-- A point within $`\|w\| / 2` of {lean}`w` has norm at most $`2 \|w\|`. -/
 theorem norm_le_two_mul_norm_of_norm_sub_le_half (h : ‖w' - w‖ ≤ ‖w‖ / 2) : ‖w'‖ ≤ 2 * ‖w‖ := by
   linarith [norm_le_norm_add_norm_sub' w' w, norm_nonneg w]
 
-/-- Outside the ball of radius `R > 0`, moving a point changes its norm by at most a bounded
-factor: if `R ≤ ‖w‖`, then `‖w'‖ ≤ (R + ‖w' - w‖) / R * ‖w‖`. -/
+/-- Outside the ball of radius $`R > 0`, moving a point changes its norm by at most a bounded
+factor: if $`R \le \|w\|`, then $`\|w'\| \le (R + \|w' - w\|) / R \cdot \|w\|`. -/
 theorem norm_le_add_norm_sub_div_mul_norm {R : ℝ} (hR : 0 < R) (hw : R ≤ ‖w‖) :
     ‖w'‖ ≤ (R + ‖w' - w‖) / R * ‖w‖ := by
   have h : ‖w' - w‖ * R ≤ ‖w' - w‖ * ‖w‖ := mul_le_mul_of_nonneg_left hw (norm_nonneg _)
   rw [div_mul_eq_mul_div, le_div_iff₀ hR]
   nlinarith [norm_le_norm_add_norm_sub' w' w]
 
-/-- On the closed disc of radius `c ‖a - z‖` about `z`, with `c ≤ 1 / 2`, the distance to `a` lies
-between `‖a - z‖ / 2` and `2 ‖a - z‖`. -/
+/-- On the closed disc of radius $`c \|a - z\|` about {lean}`z`, with $`c \le 1 / 2`, the distance
+to {lean}`a` lies between $`\|a - z\| / 2` and $`2 \|a - z\|`. -/
 theorem norm_sub_mem_Icc_of_mem_closedBall {E : Type*} [SeminormedAddCommGroup E] {a z w : E}
     {c : ℝ} (hc : c ≤ 1 / 2) (hw : w ∈ Metric.closedBall z (c * ‖a - z‖)) :
     ‖a - w‖ ∈ Set.Icc (‖a - z‖ / 2) (2 * ‖a - z‖) := by
@@ -80,7 +85,7 @@ theorem norm_sub_mem_Icc_of_mem_closedBall {E : Type*} [SeminormedAddCommGroup E
     simpa only [sub_sub_sub_cancel_left, norm_sub_rev] using hw'
   exact ⟨half_norm_le_norm_of_norm_sub_le_half h, norm_le_two_mul_norm_of_norm_sub_le_half h⟩
 
-/-- If `w'` is within `‖w‖ / 2` of `w`, then `‖w'‖⁻² ≤ 4 ‖w‖⁻²`. -/
+/-- If {lean}`w'` is within $`\|w\| / 2` of {lean}`w`, then $`\|w'\|^{-2} \le 4 \|w\|^{-2}`. -/
 theorem inv_norm_sq_le_four_mul_inv_norm_sq_of_norm_sub_le_half (h : ‖w' - w‖ ≤ ‖w‖ / 2) :
     (‖w'‖ ^ 2)⁻¹ ≤ 4 * (‖w‖ ^ 2)⁻¹ := by
   rcases (norm_nonneg w).eq_or_lt with hw | hw
@@ -92,7 +97,7 @@ theorem inv_norm_sq_le_four_mul_inv_norm_sq_of_norm_sub_le_half (h : ‖w' - w�
         (pow_le_pow_left₀ (by positivity) (half_norm_le_norm_of_norm_sub_le_half h) 2)
     _ = 4 * (‖w‖ ^ 2)⁻¹ := by rw [div_pow, inv_div]; ring
 
-/-- If `w'` is within `‖w‖ / 2` of `w`, then `‖w‖⁻² / 4 ≤ ‖w'‖⁻²`. -/
+/-- If {lean}`w'` is within $`\|w\| / 2` of {lean}`w`, then $`\|w\|^{-2} / 4 \le \|w'\|^{-2}`. -/
 theorem inv_four_mul_inv_norm_sq_le_inv_norm_sq_of_norm_sub_le_half (h : ‖w' - w‖ ≤ ‖w‖ / 2) :
     4⁻¹ * (‖w‖ ^ 2)⁻¹ ≤ (‖w'‖ ^ 2)⁻¹ := by
   rcases (norm_nonneg w).eq_or_lt with hw | hw
@@ -104,9 +109,10 @@ theorem inv_four_mul_inv_norm_sq_le_inv_norm_sq_of_norm_sub_le_half (h : ‖w' -
     _ ≤ (‖w'‖ ^ 2)⁻¹ := inv_anti₀ (by positivity)
         (pow_le_pow_left₀ hw'.le (norm_le_two_mul_norm_of_norm_sub_le_half h) 2)
 
-/-! ### Weights bounded at the origin -/
+/-! ## Weights bounded at the origin -/
 
-/-- If `w'` is within `(1 + ‖w‖) / 2` of `w`, then `max(‖w'‖², 1/4)⁻¹ ≤ 16 max(‖w‖², 1/4)⁻¹`. -/
+/-- If {lean}`w'` is within $`(1 + \|w\|) / 2` of {lean}`w`, then
+$`\max(\|w'\|^2, 1/4)^{-1} \le 16 \max(\|w\|^2, 1/4)^{-1}`. -/
 theorem inv_max_norm_sq_le_sixteen_mul_inv_max_norm_sq_of_norm_sub_le
     (h : ‖w' - w‖ ≤ (1 + ‖w‖) / 2) :
     (max (‖w'‖ ^ 2) (1 / 4))⁻¹ ≤ 16 * (max (‖w‖ ^ 2) (1 / 4))⁻¹ := by
@@ -118,7 +124,8 @@ theorem inv_max_norm_sq_le_sixteen_mul_inv_max_norm_sq_of_norm_sub_le
   rw [← div_eq_mul_inv, inv_eq_one_div, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   exact max_le hm (by linarith [le_max_right (‖w'‖ ^ 2) (1 / 4)])
 
-/-- If `w'` is within `(1 + ‖w‖) / 2` of `w`, then `max(‖w‖², 1/4)⁻¹ / 16 ≤ max(‖w'‖², 1/4)⁻¹`. -/
+/-- If {lean}`w'` is within $`(1 + \|w\|) / 2` of {lean}`w`, then
+$`\max(\|w\|^2, 1/4)^{-1} / 16 \le \max(\|w'\|^2, 1/4)^{-1}`. -/
 theorem inv_sixteen_mul_inv_max_norm_sq_le_inv_max_norm_sq_of_norm_sub_le
     (h : ‖w' - w‖ ≤ (1 + ‖w‖) / 2) :
     16⁻¹ * (max (‖w‖ ^ 2) (1 / 4))⁻¹ ≤ (max (‖w'‖ ^ 2) (1 / 4))⁻¹ := by
@@ -131,7 +138,9 @@ theorem inv_sixteen_mul_inv_max_norm_sq_le_inv_max_norm_sq_of_norm_sub_le
   rw [← mul_inv, inv_le_inv₀ (by positivity) (by positivity)]
   exact max_le hm (by linarith [le_max_right (‖w‖ ^ 2) (1 / 4)])
 
-/-- If `w'` is within `(1 + ‖w‖) / 2` of `w`, then `(1 + ‖w'‖²)⁻¹ ≤ 8 (1 + ‖w‖²)⁻¹`. -/
+/-- If {lean}`w'` is within $`(1 + \|w\|) / 2` of {lean}`w`, then
+$`(1 + \|w'\|^2)^{-1} \le 8 (1 + \|w\|^2)^{-1}`.
+-/
 theorem inv_one_add_norm_sq_le_eight_mul_inv_one_add_norm_sq_of_norm_sub_le
     (h : ‖w' - w‖ ≤ (1 + ‖w‖) / 2) :
     (1 + ‖w'‖ ^ 2)⁻¹ ≤ 8 * (1 + ‖w‖ ^ 2)⁻¹ := by
@@ -140,7 +149,8 @@ theorem inv_one_add_norm_sq_le_eight_mul_inv_one_add_norm_sq_of_norm_sub_le
   rw [← div_eq_mul_inv, inv_eq_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [sq_nonneg (2 * ‖w'‖ - 1)]
 
-/-- If `w'` is within `(1 + ‖w‖) / 2` of `w`, then `(1 + ‖w‖²)⁻¹ / 8 ≤ (1 + ‖w'‖²)⁻¹`. -/
+/-- If {lean}`w'` is within $`(1 + \|w\|) / 2` of {lean}`w`, then
+$`(1 + \|w\|^2)^{-1} / 8 \le (1 + \|w'\|^2)^{-1}`. -/
 theorem inv_eight_mul_inv_one_add_norm_sq_le_inv_one_add_norm_sq_of_norm_sub_le
     (h : ‖w' - w‖ ≤ (1 + ‖w‖) / 2) :
     8⁻¹ * (1 + ‖w‖ ^ 2)⁻¹ ≤ (1 + ‖w'‖ ^ 2)⁻¹ := by
@@ -150,9 +160,10 @@ theorem inv_eight_mul_inv_one_add_norm_sq_le_inv_one_add_norm_sq_of_norm_sub_le
 
 end TauCeti
 
-/-- **A perturbation-stable norm bound passes from a dense range to the whole group.** Let
-`B x c` be a bound condition such that `B x c` implies `B y (c + ‖y - x‖)`. If `B (g f) c` implies
-`‖g f‖ ≤ c` on the dense range of `g`, then `B x c` implies `‖x‖ ≤ c` for every `x`. -/
+/-- *A perturbation-stable norm bound passes from a dense range to the whole group.* Let
+{lean}`B x c` be a bound condition such that {lean}`B x c` implies $`B y (c + \|y - x\|)`. If
+$`B(g(f), c)` implies $`\|g f\| \le c` on the dense range of {lean}`g`, then {lean}`B x c` implies
+$`\|x\| \le c` for every {lean}`x`. -/
 theorem DenseRange.norm_le_of_bound {E F : Type*} [SeminormedAddCommGroup E] {g : F → E}
     (hg : DenseRange g) {B : E → ℝ → Prop} (hB : ∀ x y c, B x c → B y (c + ‖y - x‖))
     (hBg : ∀ f c, B (g f) c → ‖g f‖ ≤ c) {x : E} {c : ℝ} (hx : B x c) : ‖x‖ ≤ c := by

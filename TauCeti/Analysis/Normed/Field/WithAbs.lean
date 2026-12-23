@@ -7,58 +7,73 @@ module
 
 public import Mathlib.Analysis.Normed.Field.WithAbs
 public import TauCeti.Analysis.Normed.Ring.WithAbs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion maps along extensions and isomorphisms of absolute values
 
-The image of a field `K` in its completion `v.Completion` at a real absolute value `v` is dense
-(`AbsoluteValue.Completion.denseRange_algebraMap`), and the norm restricts to `v` on it
-(`AbsoluteValue.Completion.norm_algebraMap`). So a ring homomorphism `ψ : K →+* L` into a complete
-normed field with `‖ψ x‖ = v x` extends uniquely to a continuous ring homomorphism
-`AbsoluteValue.Completion.lift ψ hψ : v.Completion →+* L`, which is an isometry.
+The image of a field $`K` in its completion {name}`AbsoluteValue.Completion` of $`v` at a real
+absolute value $`v` is dense ({forward}`AbsoluteValue.Completion.denseRange_algebraMap`), and the
+norm restricts to $`v` on it ({forward}`AbsoluteValue.Completion.norm_algebraMap`). So a ring
+homomorphism $`\psi` from $`K` to $`L` into a complete normed field with $`\|\psi x\| = v x` extends
+uniquely to a continuous ring homomorphism {forward}`AbsoluteValue.Completion.lift` from
+{name}`AbsoluteValue.Completion` of $`v` to $`L`, which is an isometry.
 
-If `w` is an absolute value on `L` lying over an absolute value `v` on `K`, the completion map
-`AbsoluteValue.Completion.map v w : v.Completion →+* w.Completion` is an isometry, so it preserves
-the norm (`AbsoluteValue.Completion.norm_map`).
+If $`w` is an absolute value on $`L` lying over an absolute value $`v` on $`K`, the completion map
+{name}`AbsoluteValue.Completion.map` of $`v` and $`w`, a ring homomorphism from
+{name}`AbsoluteValue.Completion` of $`v` to that of $`w` is an isometry, so it preserves the norm
+({forward}`AbsoluteValue.Completion.norm_map`).
 
-In addition, a field isomorphism `σ : K ≃+* L` carrying a real absolute value `v` on `K` to a
-real absolute value `w` on `L` (`w (σ x) = v x`) is an isometry `WithAbs v → WithAbs w`, so it
-extends by continuity to an isometric ring isomorphism of completions
-`AbsoluteValue.Completion.congr σ hσ : v.Completion ≃+* w.Completion`. This is the real-valued
-counterpart of `Valuation.Completion.congr`, and supplies both the action of field automorphisms on
-archimedean completions and the transport of archimedean completions along field isomorphisms across
-universes.
+In addition, a field isomorphism $`\sigma \colon K \simeq_{+*} L` carrying a real absolute value
+$`v` on $`K` to a real absolute value $`w` on $`L` ($`w(\sigma(x)) = v(x)`) is an isometry from
+{name}`WithAbs` $`v` to {name}`WithAbs` $`w`, so it extends by continuity to an isometric ring
+isomorphism of completions {forward}`AbsoluteValue.Completion.congr` from
+{name}`AbsoluteValue.Completion` of $`v` to that of $`w`.
+This is the real-valued counterpart of
+{name (scope := "TauCeti.Topology.Algebra.Valued.WithVal")}`Valuation.Completion.congr`, and
+supplies both the action of field automorphisms on archimedean completions and the transport of
+archimedean completions along field isomorphisms across universes.
 
 ## Main definitions
 
-* `AbsoluteValue.Completion.lift`: the isometric extension to `v.Completion` of a ring homomorphism
-  `ψ : K →+* L` into a complete normed field with `‖ψ x‖ = v x`.
-* `AbsoluteValue.Completion.normedAlgebraOfLiesOver`: the normed `v.Completion`-algebra structure
-  on `w.Completion` when `w` lies over `v`.
-* `AbsoluteValue.Completion.congr`: the ring isomorphism `v.Completion ≃+* w.Completion` extending
-  `σ : K ≃+* L` when `∀ x, w (σ x) = v x`.
-* `AbsoluteValue.Completion.isometryEquivCongr`: the same map bundled as an isometric equivalence
-  `v.Completion ≃ᵢ w.Completion`.
+* {forward}`AbsoluteValue.Completion.lift`: the isometric extension to
+  $`\operatorname{Completion}(v)` of a ring homomorphism $`\psi` from $`K` to $`L` into a complete
+  normed field with $`\|\psi x\| = v x`.
+* {forward}`AbsoluteValue.Completion.normedAlgebraOfLiesOver`: the normed
+  {name}`AbsoluteValue.Completion` of $`v`-algebra structure on {name}`AbsoluteValue.Completion` of
+  $`w` when $`w` lies over $`v`.
+* {forward}`AbsoluteValue.Completion.congr`: the ring isomorphism from
+  {name}`AbsoluteValue.Completion` of $`v` to that of $`w` extending
+  $`\sigma \colon K \simeq_{+*} L` when $`\forall x,\ w(\sigma(x)) = v(x)`.
+* {forward}`AbsoluteValue.Completion.isometryEquivCongr`: the same map bundled as an isometric
+  equivalence from {name}`AbsoluteValue.Completion` of $`v` to that of $`w`.
 
 ## Main results
 
-* `AbsoluteValue.Completion.lift_algebraMap`, `AbsoluteValue.Completion.isometry_lift`,
-  `AbsoluteValue.Completion.norm_lift`, `AbsoluteValue.Completion.eq_lift`: `lift ψ hψ` extends
-  `ψ`, is an isometry, and is the only continuous ring homomorphism extending `ψ`.
-* `AbsoluteValue.Completion.norm_map`: `AbsoluteValue.Completion.map` preserves the norm.
-* `AbsoluteValue.Completion.congr_coe`, `AbsoluteValue.Completion.congr_algebraMap`:
-  `AbsoluteValue.Completion.congr` extends `σ` on `WithAbs v` and on `K`.
-* `AbsoluteValue.Completion.isometry_congr`, `AbsoluteValue.Completion.norm_congr`,
-  `AbsoluteValue.Completion.continuous_congr`,
-  `AbsoluteValue.Completion.continuous_congr_symm`: `congr` is an isometry, preserves the norm, and
-  is continuous in both directions.
-* `AbsoluteValue.Completion.eq_congr_of_continuous`: `congr` is the unique continuous map
-  `v.Completion → w.Completion` extending `σ`.
-* `AbsoluteValue.Completion.congr_refl`, `AbsoluteValue.Completion.congr_trans`,
-  `AbsoluteValue.Completion.congr_trans_apply`, `AbsoluteValue.Completion.congr_symm`,
-  `AbsoluteValue.Completion.isometryEquivCongr_refl`,
-  `AbsoluteValue.Completion.isometryEquivCongr_trans`,
-  `AbsoluteValue.Completion.isometryEquivCongr_symm`: functoriality.
+* {forward}`AbsoluteValue.Completion.lift_algebraMap`,
+  {forward}`AbsoluteValue.Completion.isometry_lift`, {forward}`AbsoluteValue.Completion.norm_lift`,
+  {forward}`AbsoluteValue.Completion.eq_lift`: {forward}`AbsoluteValue.Completion.lift` extends
+  $`\psi`, is an isometry, and is the only continuous ring homomorphism extending $`\psi`.
+* {forward}`AbsoluteValue.Completion.norm_map`: {name}`AbsoluteValue.Completion.map` preserves the
+  norm.
+* {forward}`AbsoluteValue.Completion.congr_coe`,
+  {forward}`AbsoluteValue.Completion.congr_algebraMap`: {forward}`AbsoluteValue.Completion.congr`
+  extends $`\sigma` on {name}`WithAbs` $`v` and on $`K`.
+* {forward}`AbsoluteValue.Completion.isometry_congr`,
+  {forward}`AbsoluteValue.Completion.norm_congr`,
+  {forward}`AbsoluteValue.Completion.continuous_congr`,
+  {forward}`AbsoluteValue.Completion.continuous_congr_symm`: {name}`congr` is an isometry, preserves
+  the norm, and is continuous in both directions.
+* {forward}`AbsoluteValue.Completion.eq_congr_of_continuous`: {name}`congr` is the unique continuous
+  map from {name}`AbsoluteValue.Completion` of $`v` to that of $`w` extending $`\sigma`.
+* {forward}`AbsoluteValue.Completion.congr_refl`, {forward}`AbsoluteValue.Completion.congr_trans`,
+  {forward}`AbsoluteValue.Completion.congr_trans_apply`,
+  {forward}`AbsoluteValue.Completion.congr_symm`,
+  {forward}`AbsoluteValue.Completion.isometryEquivCongr_refl`,
+  {forward}`AbsoluteValue.Completion.isometryEquivCongr_trans`,
+  {forward}`AbsoluteValue.Completion.isometryEquivCongr_symm`: functoriality.
 -/
 
 public section
@@ -69,18 +84,19 @@ section Lift
 
 variable {K : Type*} [Field K] (v : AbsoluteValue K ℝ)
 
-/-- The canonical map `K → v.Completion` sends `WithAbs.ofAbs w` to the image of `w`. -/
+/-- The canonical map {lean}`K → v.Completion` sends {lean}`WithAbs.ofAbs w` to the image of
+{lean}`w`. -/
 theorem algebraMap_ofAbs (w : WithAbs v) :
     algebraMap K v.Completion w.ofAbs = (w : v.Completion) := by
   rw [algebraMap_def, WithAbs.algebraMap_right_apply, Algebra.algebraMap_self_apply,
     WithAbs.toAbs_ofAbs]
 
-/-- The norm of the image of `x : K` in `v.Completion` is `v x`. -/
+/-- The norm of the image of $`x : K` in {lean}`v.Completion` is {lean}`v x`. -/
 @[simp]
 theorem norm_algebraMap (x : K) : ‖algebraMap K v.Completion x‖ = v x := by
   rw [← WithAbs.ofAbs_toAbs v x, algebraMap_ofAbs, norm_coe, WithAbs.ofAbs_toAbs]
 
-/-- The image of `K` is dense in `v.Completion`. -/
+/-- The image of {lean}`K` is dense in {lean}`v.Completion`. -/
 theorem denseRange_algebraMap : DenseRange (algebraMap K v.Completion) :=
   Dense.mono (by rintro _ ⟨w, rfl⟩; exact ⟨_, algebraMap_ofAbs v w⟩) (denseRange_coe v)
 
@@ -94,10 +110,11 @@ private theorem isometry_comp_equiv : Isometry (ψ.comp (WithAbs.equiv v).toRing
 
 variable [CompleteSpace L]
 
-/-- A ring homomorphism `ψ : K →+* L` into a complete normed field with `‖ψ x‖ = v x` extends to a
-ring homomorphism `v.Completion →+* L` (`AbsoluteValue.Completion.lift_algebraMap`). The extension
-is isometric (`AbsoluteValue.Completion.isometry_lift`), and it is the only continuous ring
-homomorphism extending `ψ` (`AbsoluteValue.Completion.eq_lift`). -/
+/-- A ring homomorphism {lean}`ψ : K →+* L` into a complete normed field with $`\|\psi x\| = v x`
+extends to a ring homomorphism {lean}`v.Completion →+* L`
+({forward}`AbsoluteValue.Completion.lift_algebraMap`). The extension is isometric
+({forward}`AbsoluteValue.Completion.isometry_lift`), and it is the only continuous ring homomorphism
+extending {lean}`ψ` ({forward}`AbsoluteValue.Completion.eq_lift`). -/
 noncomputable def lift : v.Completion →+* L :=
   (UniformSpace.Completion.extensionHom (ψ.comp (WithAbs.equiv v).toRingHom)
     (isometry_comp_equiv ψ hψ).continuous).comp toCompletion
@@ -118,8 +135,8 @@ theorem isometry_lift : Isometry (lift ψ hψ) :=
 theorem norm_lift (x : v.Completion) : ‖lift ψ hψ x‖ = ‖x‖ :=
   (isometry_lift ψ hψ).norm_map_of_map_zero (map_zero _) x
 
-/-- A continuous ring homomorphism `v.Completion →+* L` extending `ψ` is
-`AbsoluteValue.Completion.lift ψ hψ`. -/
+/-- A continuous ring homomorphism {lean}`v.Completion →+* L` extending {lean}`ψ` is
+{lean}`AbsoluteValue.Completion.lift ψ hψ`. -/
 theorem eq_lift {g : v.Completion →+* L} (hg : Continuous g)
     (h : ∀ x, g (algebraMap K v.Completion x) = ψ x) : g = lift ψ hψ :=
   RingHom.ext <| congrFun <| (denseRange_algebraMap v).equalizer hg (isometry_lift ψ hψ).continuous
@@ -127,8 +144,8 @@ theorem eq_lift {g : v.Completion →+* L} (hg : Continuous g)
 
 end Lift
 
-/-- For a commutative ring `R` and an `R`-algebra `L`, the algebra structures of the completion
-`w.Completion` over `R` and over `L` form a scalar tower. -/
+/-- For a commutative ring {lean}`R` and an {lean}`R`-algebra {lean}`L`, the algebra structures of
+the completion {lean}`w.Completion` over {lean}`R` and over {lean}`L` form a scalar tower. -/
 instance {R L : Type*} [CommRing R] [Field L] [Algebra R L] {w : AbsoluteValue L ℝ} :
     IsScalarTower R L w.Completion :=
   .of_algebraMap_eq fun _ ↦ by simp [algebraMap_def, WithAbs.algebraMap_right_apply]
@@ -144,8 +161,8 @@ theorem norm_map (x : v.Completion) : ‖map v w x‖ = ‖x‖ :=
   (isometry_map v w).norm_map_of_map_zero (map_zero _) x
 
 variable (v w) in
-/-- The normed algebra structure on `w.Completion` over `v.Completion` given by
-`AbsoluteValue.Completion.algebraOfLiesOver`, for `w` lying over `v`. -/
+/-- The normed algebra structure on {lean}`w.Completion` over {lean}`v.Completion` given by
+{name}`AbsoluteValue.Completion.algebraOfLiesOver`, for {lean}`w` lying over {lean}`v`. -/
 @[expose, instance_reducible]
 noncomputable def normedAlgebraOfLiesOver : NormedAlgebra v.Completion w.Completion :=
   { algebraOfLiesOver v w with
@@ -160,8 +177,8 @@ section Congr
 variable {K L M : Type*} [Field K] [Field L] [Field M]
   {v : AbsoluteValue K ℝ} {w : AbsoluteValue L ℝ} {u : AbsoluteValue M ℝ}
 
-/-- The ring isomorphism of completions `v.Completion ≃+* w.Completion` extending a field
-isomorphism `σ : K ≃+* L` that carries `v` to `w`. -/
+/-- The ring isomorphism of completions {lean}`v.Completion ≃+* w.Completion` extending a field
+isomorphism {lean}`σ : K ≃+* L` that carries {lean}`v` to {lean}`w`. -/
 noncomputable def congr (σ : K ≃+* L) (hσ : ∀ x, w (σ x) = v x) :
     v.Completion ≃+* w.Completion :=
   (equiv v).trans <|
@@ -173,8 +190,8 @@ noncomputable def congr (σ : K ≃+* L) (hσ : ∀ x, w (σ x) = v x) :
 
 variable {σ : K ≃+* L} (hσ : ∀ x, w (σ x) = v x)
 
-/-- On the underlying uniform-space completions, `AbsoluteValue.Completion.congr` is
-`UniformSpace.Completion.map (WithAbs.congr v w σ)`. -/
+/-- On the underlying uniform-space completions, {name}`AbsoluteValue.Completion.congr` is
+{lean}`UniformSpace.Completion.map (WithAbs.congr v w σ)`. -/
 @[simp]
 theorem toCompletion_congr (x : v.Completion) :
     (congr σ hσ x).toCompletion =
@@ -182,7 +199,8 @@ theorem toCompletion_congr (x : v.Completion) :
   rw [congr, RingEquiv.trans_apply, RingEquiv.trans_apply, equiv_apply, equiv_symm_apply,
     toCompletion_ofCompletion, UniformSpace.Completion.mapRingEquiv_apply]
 
-/-- `AbsoluteValue.Completion.congr` extends `WithAbs.congr v w σ` on `WithAbs v`. -/
+/-- {name}`AbsoluteValue.Completion.congr` extends {lean}`WithAbs.congr v w σ` on {lean}`WithAbs v`.
+-/
 @[simp]
 theorem congr_coe (x : WithAbs v) :
     congr σ hσ (x : v.Completion) = (WithAbs.congr v w σ x : w.Completion) := by
@@ -190,7 +208,8 @@ theorem congr_coe (x : WithAbs v) :
   rw [toCompletion_congr, toCompletion_coe, toCompletion_coe,
     UniformSpace.Completion.map_coe (WithAbs.isometry_congr σ hσ).uniformContinuous]
 
-/-- `AbsoluteValue.Completion.congr` intertwines the canonical algebra maps from `K` and `L`. -/
+/-- {name}`AbsoluteValue.Completion.congr` intertwines the canonical algebra maps from {lean}`K` and
+{lean}`L`. -/
 @[simp]
 theorem congr_algebraMap (x : K) :
     congr σ hσ (algebraMap K v.Completion x) = algebraMap L w.Completion (σ x) := by
@@ -198,48 +217,48 @@ theorem congr_algebraMap (x : K) :
     WithAbs.algebraMap_right_apply, Algebra.algebraMap_self_apply, Algebra.algebraMap_self_apply,
     WithAbs.congr_apply, WithAbs.ofAbs_toAbs]
 
-/-- `AbsoluteValue.Completion.congr` is an isometry. -/
+/-- {name}`AbsoluteValue.Completion.congr` is an isometry. -/
 theorem isometry_congr : Isometry (congr σ hσ) :=
   AddMonoidHomClass.isometry_of_norm _ fun x ↦ by
     rw [← norm_toCompletion, toCompletion_congr, ← norm_toCompletion]
     exact (UniformSpace.Completion.isometry_mapRingHom (f := (WithAbs.congr v w σ).toRingHom)
       (WithAbs.isometry_congr σ hσ)).norm_map_of_map_zero (map_zero _) x.toCompletion
 
-/-- `AbsoluteValue.Completion.congr` bundled as an isometric equivalence
-`v.Completion ≃ᵢ w.Completion`. -/
+/-- {name}`AbsoluteValue.Completion.congr` bundled as an isometric equivalence
+{lean}`v.Completion ≃ᵢ w.Completion`. -/
 noncomputable def isometryEquivCongr (σ : K ≃+* L) (hσ : ∀ x, w (σ x) = v x) :
     v.Completion ≃ᵢ w.Completion where
   toEquiv := (congr σ hσ).toEquiv
   isometry_toFun := isometry_congr hσ
 
-/-- The underlying map of `isometryEquivCongr σ hσ` is `congr σ hσ`. -/
+/-- The underlying map of {lean}`isometryEquivCongr σ hσ` is {lean}`congr σ hσ`. -/
 @[simp]
 theorem coe_isometryEquivCongr : ⇑(isometryEquivCongr σ hσ) = congr σ hσ :=
   (rfl)
 
-/-- The bijection underlying `isometryEquivCongr σ hσ` is `(congr σ hσ).toEquiv`. -/
+/-- The bijection underlying {lean}`isometryEquivCongr σ hσ` is {lean}`(congr σ hσ).toEquiv`. -/
 @[simp]
 theorem toEquiv_isometryEquivCongr :
     (isometryEquivCongr σ hσ).toEquiv = (congr σ hσ).toEquiv :=
   (rfl)
 
-/-- `AbsoluteValue.Completion.congr` preserves the norm. -/
+/-- {name}`AbsoluteValue.Completion.congr` preserves the norm. -/
 @[simp]
 theorem norm_congr (x : v.Completion) : ‖congr σ hσ x‖ = ‖x‖ :=
   (isometry_congr hσ).norm_map_of_map_zero (map_zero _) x
 
-/-- `AbsoluteValue.Completion.congr` is continuous. -/
+/-- {name}`AbsoluteValue.Completion.congr` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_congr : Continuous (congr σ hσ) :=
   (isometry_congr hσ).continuous
 
-/-- The inverse of `AbsoluteValue.Completion.congr` is continuous. -/
+/-- The inverse of {name}`AbsoluteValue.Completion.congr` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_congr_symm : Continuous (congr σ hσ).symm :=
   (isometryEquivCongr σ hσ).symm.continuous
 
-/-- `AbsoluteValue.Completion.congr` is the only continuous map `v.Completion → w.Completion`
-extending `σ`. -/
+/-- {name}`AbsoluteValue.Completion.congr` is the only continuous map
+{lean}`v.Completion → w.Completion` extending {lean}`σ`. -/
 theorem eq_congr_of_continuous {f : v.Completion → w.Completion} (hf : Continuous f)
     (hfK : ∀ x : K, f (algebraMap K v.Completion x) = algebraMap L w.Completion (σ x)) :
     f = congr σ hσ :=
@@ -249,13 +268,13 @@ theorem eq_congr_of_continuous {f : v.Completion → w.Completion} (hf : Continu
         WithAbs.toAbs_ofAbs]
     rw [hx, hfK, congr_algebraMap]
 
-/-- `AbsoluteValue.Completion.congr` of the identity is the identity. -/
+/-- {name}`AbsoluteValue.Completion.congr` of the identity is the identity. -/
 @[simp]
 theorem congr_refl (h : ∀ x, v (RingEquiv.refl K x) = v x := fun _ ↦ rfl) :
     congr (RingEquiv.refl K) h = RingEquiv.refl v.Completion :=
   DFunLike.coe_injective (eq_congr_of_continuous h continuous_id fun _ ↦ rfl).symm
 
-/-- `AbsoluteValue.Completion.congr` is compatible with composition of field isomorphisms. -/
+/-- {name}`AbsoluteValue.Completion.congr` is compatible with composition of field isomorphisms. -/
 @[simp]
 theorem congr_trans {τ : L ≃+* M} (hτ : ∀ y, u (τ y) = w y) :
     (congr σ hσ).trans (congr τ hτ) =
@@ -265,15 +284,15 @@ theorem congr_trans {τ : L ≃+* M} (hτ : ∀ y, u (τ y) = w y) :
       rw [RingEquiv.coe_trans, Function.comp_apply, congr_algebraMap, congr_algebraMap,
         RingEquiv.trans_apply]
 
-/-- Pointwise composition of `AbsoluteValue.Completion.congr`. -/
+/-- Pointwise composition of {name}`AbsoluteValue.Completion.congr`. -/
 @[simp]
 theorem congr_trans_apply {τ : L ≃+* M} (hτ : ∀ y, u (τ y) = w y) (x : v.Completion) :
     congr τ hτ (congr σ hσ x) =
       congr (σ.trans τ) (fun a ↦ by rw [RingEquiv.trans_apply, hτ, hσ]) x :=
   DFunLike.congr_fun (congr_trans hσ hτ) x
 
-/-- The inverse of `AbsoluteValue.Completion.congr` is `AbsoluteValue.Completion.congr` of the
-inverse isomorphism. -/
+/-- The inverse of {name}`AbsoluteValue.Completion.congr` is {name}`AbsoluteValue.Completion.congr`
+of the inverse isomorphism. -/
 @[simp]
 theorem congr_symm :
     (congr σ hσ).symm = congr σ.symm (fun y ↦ by rw [← hσ, σ.apply_symm_apply]) :=
@@ -281,7 +300,7 @@ theorem congr_symm :
     (continuous_congr_symm hσ) fun y ↦ by
       rw [RingEquiv.symm_apply_eq, congr_algebraMap, σ.apply_symm_apply]
 
-/-- `AbsoluteValue.Completion.isometryEquivCongr` of the identity is the identity. -/
+/-- {name}`AbsoluteValue.Completion.isometryEquivCongr` of the identity is the identity. -/
 @[simp]
 theorem isometryEquivCongr_refl (h : ∀ x, v (RingEquiv.refl K x) = v x := fun _ ↦ rfl) :
     isometryEquivCongr (RingEquiv.refl K) h = IsometryEquiv.refl v.Completion :=
@@ -289,7 +308,7 @@ theorem isometryEquivCongr_refl (h : ∀ x, v (RingEquiv.refl K x) = v x := fun 
     rw [coe_isometryEquivCongr, congr_refl]
     rfl
 
-/-- `AbsoluteValue.Completion.isometryEquivCongr` is compatible with composition of field
+/-- {name}`AbsoluteValue.Completion.isometryEquivCongr` is compatible with composition of field
 isomorphisms. -/
 @[simp]
 theorem isometryEquivCongr_trans {τ : L ≃+* M} (hτ : ∀ y, u (τ y) = w y) :
@@ -299,7 +318,8 @@ theorem isometryEquivCongr_trans {τ : L ≃+* M} (hτ : ∀ y, u (τ y) = w y) 
     rw [IsometryEquiv.trans_apply, coe_isometryEquivCongr, coe_isometryEquivCongr,
       coe_isometryEquivCongr, congr_trans_apply]
 
-/-- The inverse of `isometryEquivCongr σ hσ` is `isometryEquivCongr` of `σ.symm`. -/
+/-- The inverse of {lean}`isometryEquivCongr σ hσ` is {name}`isometryEquivCongr` of {lean}`σ.symm`.
+-/
 @[simp]
 theorem isometryEquivCongr_symm :
     (isometryEquivCongr σ hσ).symm =

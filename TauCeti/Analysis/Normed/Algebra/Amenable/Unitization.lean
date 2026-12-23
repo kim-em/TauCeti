@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Analysis.Normed.Algebra.Amenable.Diagonal
 public import TauCeti.Analysis.Normed.Module.Unitization.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amenability of the unitization
 
-A normed algebra `A` is amenable if and only if its ℓ¹ unitization
-`A⁺ = WithLp 1 (Unitization 𝕜 A)` is amenable (Runde, §2.3). Neither direction needs
-`A` to have a bounded approximate identity.
+A normed algebra $`A` is amenable if and only if its ℓ¹ unitization
+$`A^+ = \operatorname{WithLp}(1, \operatorname{Unitization}(𝕜, A))` is amenable (Runde, §2.3).
+Neither direction needs $`A` to have a bounded approximate identity.
 
-**From `A⁺` to `A`.** A Banach `A`-bimodule `E` becomes a unital Banach `A⁺`-bimodule by letting
-`(λ, a)` act as `λ • id + a` on both sides (`ContinuousLinearMap.unitizationActionL`), and a bounded
-derivation `D : A → E*` extends to the bounded derivation `(λ, a) ↦ D a` of `A⁺`
-(`ContinuousLinearMap.comp_unitizationSndL_mul`). If this extension is inner, implemented by `φ`,
-then so is `D`.
+*From $`A^+` to $`A`.* A Banach $`A`-bimodule $`E` becomes a unital Banach $`A^+`-bimodule by
+letting $`(\lambda, a)` act as $`\lambda \cdot \operatorname{id} + a` on both sides
+({name}`ContinuousLinearMap.unitizationActionL`), and a bounded derivation $`D : A \to E^*` extends
+to the bounded derivation $`(\lambda, a) \mapsto D(a)` of $`A^+`
+({name}`ContinuousLinearMap.comp_unitizationSndL_mul`). If this extension is inner, implemented by
+$`\varphi`, then so is $`D`.
 
-**From `A` to `A⁺`.** Let `D : A⁺ → E*` be a bounded derivation into the dual of an arbitrary
-Banach `A⁺`-bimodule `E`, on which the unit of `A⁺` need not act as the identity. Restricting the
-actions and `D` to `A` gives a bounded derivation of `A`, so if `A` is amenable there is `φ ∈ E*`
-with `D a = a · φ - φ · a` for every `a ∈ A`. The difference `ψ = D 1 - (1 · φ - φ · 1)` then
-satisfies `ψ = 1 · ψ + ψ · 1` and `a · ψ = ψ · a = 0` for every `a ∈ A`, and `D` is implemented
-by `φ + 1 · ψ - ψ · 1`.
+*From $`A` to $`A^+`.* Let $`D : A^+ \to E^*` be a bounded derivation into the dual of an arbitrary
+Banach $`A^+`-bimodule $`E`, on which the unit of $`A^+` need not act as the identity. Restricting
+the actions and $`D` to $`A` gives a bounded derivation of $`A`, so if $`A` is amenable there is
+$`\varphi \in E^*` with $`D a = a \cdot \varphi - \varphi \cdot a` for every $`a \in A`. The
+difference $`\psi = D 1 - (1 \cdot \varphi - \varphi \cdot 1)` then satisfies
+$`\psi = 1 \cdot \psi + \psi \cdot 1` and $`a \cdot \psi = \psi \cdot a = 0` for every $`a \in A`,
+and $`D` is implemented by $`\varphi + 1 \cdot \psi - \psi \cdot 1`.
 
-The test bimodules in `TauCeti.IsAmenable` live in the universe of the algebra, so the equivalence
-`TauCeti.isAmenable_unitization_iff` is stated for `𝕜` and `A` in one universe. For Banach
-algebras over `ℝ` or `ℂ`, universe-polymorphic innerness
-(`TauCeti.IsAmenable.exists_eq_dualAction_sub_dualAction'`) removes this restriction
-(`TauCeti.isAmenable_unitization_iff'`).
+The test bimodules in {name}`TauCeti.IsAmenable` live in the universe of the algebra, so the
+equivalence {forward}`TauCeti.isAmenable_unitization_iff` is stated for $`\mathbb{k}` and $`A` in
+one universe. For Banach algebras over $`\mathbb{R}` or $`\mathbb{C}`, universe-polymorphic
+innerness ({name}`TauCeti.IsAmenable.exists_eq_dualAction_sub_dualAction'`) removes this restriction
+({forward}`TauCeti.isAmenable_unitization_iff'`).
 
 ## Main results
 
-* `TauCeti.IsAmenable.unitization`: the unitization of an amenable normed algebra is amenable.
-* `TauCeti.IsAmenable.of_unitization`: a normed algebra with amenable unitization is amenable.
-* `TauCeti.isAmenable_unitization_iff`: `A⁺` is amenable if and only if `A` is.
-* `TauCeti.IsAmenable.unitization'`, `TauCeti.IsAmenable.of_unitization'` and
-  `TauCeti.isAmenable_unitization_iff'`: the same for Banach algebras over `ℝ` or `ℂ` in arbitrary
-  universes.
+* {forward}`TauCeti.IsAmenable.unitization`: the unitization of an amenable normed algebra is
+  amenable.
+* {forward}`TauCeti.IsAmenable.of_unitization`: a normed algebra with amenable unitization is
+  amenable.
+* {forward}`TauCeti.isAmenable_unitization_iff`: $`A^+` is amenable if and only if $`A` is.
+* {forward}`TauCeti.IsAmenable.unitization'`, {forward}`TauCeti.IsAmenable.of_unitization'` and
+  {forward}`TauCeti.isAmenable_unitization_iff'`: the same for Banach algebras over $`\mathbb{R}` or
+  $`\mathbb{C}` in arbitrary universes.
 
 ## References
 
-* V. Runde, *Lectures on Amenability*, Springer, 2002, §2.3.
-* B. E. Johnson, *Cohomology in Banach algebras*, Mem. Amer. Math. Soc. 127 (1972).
+* V. Runde, _Lectures on Amenability_, Springer, 2002, §2.3.
+* B. E. Johnson, _Cohomology in Banach algebras_, Mem. Amer. Math. Soc. 127 (1972).
 -/
 
 public section
@@ -64,8 +71,9 @@ section Transfer
 variable {𝕜 A E : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- If every bounded derivation of `A` into `E*` is inner, then so is every bounded derivation of
-the unitization `A⁺` into `E*`, for any bounded `A⁺`-bimodule structure on `E`. -/
+/-- If every bounded derivation of {lean}`A` into $`E^*` is inner, then so is every bounded
+derivation of the unitization $`A^+` into $`E^*`, for any bounded $`A^+`-bimodule structure on
+{lean}`E`. -/
 private theorem exists_eq_dualAction_sub_dualAction_of_unitizationInrL
     {L R : WithLp 1 (Unitization 𝕜 A) →L[𝕜] E →L[𝕜] E}
     (hL : ∀ u v x, L (u * v) x = L u (L v x)) (hR : ∀ u v x, R (u * v) x = R v (R u x))
@@ -129,8 +137,8 @@ private theorem exists_eq_dualAction_sub_dualAction_of_unitizationInrL
     one_mul, hRψ, hLψ, hLRψ, hLRψ', map_zero, hD1]
   module
 
-/-- If every bounded derivation of the unitization `A⁺` into `E*` is inner for the unitized
-actions, then every bounded derivation of `A` into `E*` is inner. -/
+/-- If every bounded derivation of the unitization $`A^+` into $`E^*` is inner for the unitized
+actions, then every bounded derivation of {lean}`A` into $`E^*` is inner. -/
 private theorem exists_eq_dualAction_sub_dualAction_of_unitizationActionL
     {L R : A →L[𝕜] E →L[𝕜] E}
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))
@@ -162,25 +170,25 @@ section SameUniverse
 variable {𝕜 A : Type u} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- **Amenability of the unitization.** The ℓ¹ unitization of an amenable normed algebra is
-amenable. Here `𝕜` and `A` live in one universe; see `TauCeti.IsAmenable.unitization'` for Banach
-algebras over `ℝ` or `ℂ` in arbitrary universes. -/
+/-- *Amenability of the unitization.* The ℓ¹ unitization of an amenable normed algebra is amenable.
+Here {lean}`𝕜` and {lean}`A` live in one universe; see {forward}`TauCeti.IsAmenable.unitization'`
+for Banach algebras over $`\mathbb{R}` or $`\mathbb{C}` in arbitrary universes. -/
 theorem IsAmenable.unitization (h : IsAmenable 𝕜 A) :
     IsAmenable 𝕜 (WithLp 1 (Unitization 𝕜 A)) :=
   isAmenable_def.2 fun _ _ _ _ _ _ hL hR hLR D hD ↦
     exists_eq_dualAction_sub_dualAction_of_unitizationInrL hL hR hLR D hD
       fun _ _ hL' hR' hLR' D' hD' ↦ h.exists_eq_dualAction_sub_dualAction hL' hR' hLR' D' hD'
 
-/-- A normed algebra whose ℓ¹ unitization is amenable is itself amenable. Here `𝕜` and `A` live in
-one universe; see `TauCeti.IsAmenable.of_unitization'` for Banach algebras over `ℝ` or `ℂ` in
-arbitrary universes. -/
+/-- A normed algebra whose ℓ¹ unitization is amenable is itself amenable. Here {lean}`𝕜` and
+{lean}`A` live in one universe; see {forward}`TauCeti.IsAmenable.of_unitization'` for Banach
+algebras over $`\mathbb{R}` or $`\mathbb{C}` in arbitrary universes. -/
 theorem IsAmenable.of_unitization (h : IsAmenable 𝕜 (WithLp 1 (Unitization 𝕜 A))) :
     IsAmenable 𝕜 A :=
   isAmenable_def.2 fun _ _ _ _ _ _ hL hR hLR D hD ↦
     exists_eq_dualAction_sub_dualAction_of_unitizationActionL hL hR hLR D hD
       fun _ _ hL' hR' hLR' D' hD' ↦ h.exists_eq_dualAction_sub_dualAction hL' hR' hLR' D' hD'
 
-/-- **Amenability of the unitization.** A normed algebra is amenable if and only if its ℓ¹
+/-- *Amenability of the unitization.* A normed algebra is amenable if and only if its ℓ¹
 unitization is amenable. -/
 theorem isAmenable_unitization_iff :
     IsAmenable 𝕜 (WithLp 1 (Unitization 𝕜 A)) ↔ IsAmenable 𝕜 A :=
@@ -193,24 +201,24 @@ section RCLike
 variable {𝕜 A : Type*} [RCLike 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
 
-/-- **Amenability of the unitization**, for a Banach algebra over `ℝ` or `ℂ` in an arbitrary
-universe: the ℓ¹ unitization of an amenable Banach algebra is amenable. -/
+/-- *Amenability of the unitization*, for a Banach algebra over $`\mathbb{R}` or $`\mathbb{C}` in an
+arbitrary universe: the ℓ¹ unitization of an amenable Banach algebra is amenable. -/
 theorem IsAmenable.unitization' (h : IsAmenable 𝕜 A) :
     IsAmenable 𝕜 (WithLp 1 (Unitization 𝕜 A)) :=
   isAmenable_def.2 fun _ _ _ _ _ _ hL hR hLR D hD ↦
     exists_eq_dualAction_sub_dualAction_of_unitizationInrL hL hR hLR D hD
       fun _ _ hL' hR' hLR' D' hD' ↦ h.exists_eq_dualAction_sub_dualAction' hL' hR' hLR' D' hD'
 
-/-- A Banach algebra over `ℝ` or `ℂ`, in an arbitrary universe, whose ℓ¹ unitization is amenable
-is itself amenable. -/
+/-- A Banach algebra over $`\mathbb{R}` or $`\mathbb{C}`, in an arbitrary universe, whose ℓ¹
+unitization is amenable is itself amenable. -/
 theorem IsAmenable.of_unitization' (h : IsAmenable 𝕜 (WithLp 1 (Unitization 𝕜 A))) :
     IsAmenable 𝕜 A :=
   isAmenable_def.2 fun _ _ _ _ _ _ hL hR hLR D hD ↦
     exists_eq_dualAction_sub_dualAction_of_unitizationActionL hL hR hLR D hD
       fun _ _ hL' hR' hLR' D' hD' ↦ h.exists_eq_dualAction_sub_dualAction' hL' hR' hLR' D' hD'
 
-/-- **Amenability of the unitization**, for a Banach algebra over `ℝ` or `ℂ` in an arbitrary
-universe: it is amenable if and only if its ℓ¹ unitization is amenable. -/
+/-- *Amenability of the unitization*, for a Banach algebra over $`\mathbb{R}` or $`\mathbb{C}` in an
+arbitrary universe: it is amenable if and only if its ℓ¹ unitization is amenable. -/
 theorem isAmenable_unitization_iff' :
     IsAmenable 𝕜 (WithLp 1 (Unitization 𝕜 A)) ↔ IsAmenable 𝕜 A :=
   ⟨IsAmenable.of_unitization', IsAmenable.unitization'⟩

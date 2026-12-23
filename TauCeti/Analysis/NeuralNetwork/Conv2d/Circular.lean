@@ -11,61 +11,67 @@ public import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Algebra.Group.AddChar.Prod
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Block
 import TauCeti.LinearAlgebra.Matrix.Circulant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circular convolution layers and their spectrum
 
-A circular convolution layer acts on images on the discrete torus `ZMod n × ZMod n'` with `C`
-channels: output channel `o` at the point `(r, t)` is the sum over input channels `c` and offsets
-`(p, q)` of `K o c p q` times the input of channel `c` at `(r + p, t + q)`. This is the
-multi-channel cross-correlation with a kernel `K` that wraps around the torus. This file computes
-the singular values and the `ℓ²` operator norm of such a layer from the Fourier transform of its
-kernel.
+A circular convolution layer acts on images on the discrete torus {forward_lean}`ZMod n × ZMod n'`
+with $`C` channels: output channel $`o` at the point $`(r, t)` is the sum over input channels $`c`
+and offsets $`(p, q)` of $`K(o, c, p, q)` times the input of channel $`c` at $`(r + p, t + q)`. This
+is the multi-channel cross-correlation with a kernel $`K` that wraps around the torus. This file
+computes the singular values and the $`\mathcal{l}^2` operator norm of such a layer from the Fourier
+transform of its kernel.
 
-The two-dimensional Fourier basis diagonalizes every channel block of the layer at once. Its
-matrix is therefore block diagonal in the Fourier basis, with one `O × C` block for each of the
-`n n'` frequencies: the symbol `P(u, v)` of the kernel, its Fourier transform at `(u, v)`. Because
-the Fourier basis is orthogonal, `Mᵀ M` for the layer matrix `M` is similar to the block-diagonal
-matrix of the `P(u, v)ᴴ P(u, v)`, so the squared singular values of `M` are those of the symbols,
-and the `ℓ²` operator norm of `M` is the largest `ℓ²` operator norm of a symbol.
+The two-dimensional Fourier basis diagonalizes every channel block of the layer at once. Its matrix
+is therefore block diagonal in the Fourier basis, with one $`O \times C` block for each of the
+$`n n'` frequencies: the symbol $`P(u, v)` of the kernel, its Fourier transform at $`(u, v)`.
+Because the Fourier basis is orthogonal, $`M^T M` for the layer matrix $`M` is similar to the
+block-diagonal matrix of the $`P(u, v)^H P(u, v)`, so the squared singular values of $`M` are those
+of the symbols, and the $`\mathcal{l}^2` operator norm of $`M` is the largest $`\mathcal{l}^2`
+operator norm of a symbol.
 
 ## Main definitions
 
-* `TauCeti.circularConvMatrix K`: the matrix of the circular convolution with kernel `K`, with
-  rows indexed by (output channel, torus point) and columns by (input channel, torus point).
-* `TauCeti.convSymbol K u v`: the symbol of a real kernel at the frequency `(u, v)`, the complex
-  `O × C` matrix `∑_{p, q} K o c p q e(u p / n) e(v q / n')`, where `e(t) = exp(2πi t)`.
+* {forward_lean}`TauCeti.circularConvMatrix K`: the matrix of the circular convolution with kernel
+  $`K`, with rows indexed by (output channel, torus point) and columns by (input channel, torus
+  point).
+* {forward}`TauCeti.convSymbol` applied to $`K`, $`u` and $`v`: the symbol of a real kernel at the
+  frequency $`(u, v)`, the complex $`O \times C` matrix
+  $`\sum_{p, q} K o c p q e(u p / n) e(v q / n')`, where $`e(t) = \exp(2\pi i t)`.
 
 ## Main results
 
-* `TauCeti.circularConvMatrix_mulVec`: the matrix acts by circular cross-correlation.
-* `TauCeti.circularConvMatrix_mul_kronecker_fourier`: the block diagonalization
-  `M (1 ⊗ F) = (1 ⊗ F) diag(P(u, v))`, with `F = TauCeti.fourierMatrix2 n n'` the
-  two-dimensional Fourier matrix.
-* `TauCeti.conjTranspose_mul_circularConvMatrix_conj_kronecker_fourier`: conjugating `Mᴴ M` by
-  `1 ⊗ F` gives `n n' • diag(P(u, v)ᴴ P(u, v))`.
-* `TauCeti.charpoly_transpose_mul_circularConvMatrix`: the characteristic polynomial of `Mᵀ M` is
-  the product over all frequencies of the characteristic polynomials of `P(u, v)ᴴ P(u, v)`.
-* `TauCeti.l2_opNorm_circularConvMatrix`: the `ℓ²` operator norm of `M` is the largest `ℓ²`
-  operator norm of the symbols `P(u, v)`.
+* {forward}`TauCeti.circularConvMatrix_mulVec`: the matrix acts by circular cross-correlation.
+* {forward}`TauCeti.circularConvMatrix_mul_kronecker_fourier`: the block diagonalization
+  $`M (1 \otimes F) = (1 \otimes F) \operatorname{diag}(P(u, v))`, with $`F` =
+  {name}`TauCeti.fourierMatrix2` applied to $`n` and $`n'` the two-dimensional Fourier matrix.
+* {forward}`TauCeti.conjTranspose_mul_circularConvMatrix_conj_kronecker_fourier`: conjugating
+  $`M^H M` by $`1 \otimes F` gives $`n n' \cdot \operatorname{diag}(P(u, v)^H P(u, v))`.
+* {forward}`TauCeti.charpoly_transpose_mul_circularConvMatrix`: the characteristic polynomial of
+  $`M^T M` is the product over all frequencies of the characteristic polynomials of
+  $`P(u, v)^H P(u, v)`.
+* {forward}`TauCeti.l2_opNorm_circularConvMatrix`: the $`\mathcal{l}^2` operator norm of $`M` is the
+  largest $`\mathcal{l}^2` operator norm of the symbols $`P(u, v)`.
 
 ## References
 
-* H. Sedghi, V. Gupta and P. M. Long, *The singular values of convolutional layers*, ICLR 2019,
+* H. Sedghi, V. Gupta and P. M. Long, _The singular values of convolutional layers_, ICLR 2019,
   arXiv:1805.10408v2: Eq. (5) (p. 5) for the matrix of the layer; Theorems 2 and 5 (p. 4) for the
   eigenvectors and eigenvalues of a doubly circulant block, Theorem 6 (p. 5) for the singular
-  values, stated there for `O = C` on a square torus, and Theorem 8 (p. 6) for the regrouping of
+  values, stated there for $`O = C` on a square torus, and Theorem 8 (p. 6) for the regrouping of
   the diagonal entries by frequency; §2.1 (p. 5), after the proof of Theorem 5, for the operator
-  norm as the largest singular value. Their Fourier matrix carries a normalization `1 / n` that
-  `TauCeti.fourierMatrix2` omits.
+  norm as the largest singular value. Their Fourier matrix carries a normalization $`1 / n` that
+  {name}`TauCeti.fourierMatrix2` omits.
 
 ## Prior formalizations
 
-* facebookresearch/atlas-lean (commit f99a5a5dc),
-  `Atlas/StatisticalMechanics/Code/Onsager/BlockCirculant2D.lean`,
-  `StatMech.Onsager.ons_det_blockCirculant2D`, proves that the determinant of a complex block
-  circulant matrix on `ℤ/L × ℤ/L` with square blocks is the product of the determinants of its
-  symbols. Nothing of it is used here.
+* facebookresearch/atlas-lean (commit f99a5a5dc), in its statistical mechanics code for Onsager's
+  solution: its theorem on the determinant of two-dimensional block circulant matrices proves
+  that the determinant of a complex block circulant matrix on $`\mathbb{Z}/L \times \mathbb{Z}/L`
+  with square blocks is the product of the determinants of its symbols. Nothing of it is used here.
 -/
 
 public section
@@ -82,16 +88,16 @@ variable {R : Type*} {O C n n' : ℕ}
 section ConvMatrix
 
 /-- The matrix of the multi-channel circular convolution (cross-correlation) on the torus
-`ZMod n × ZMod n'` with kernel `K`. Rows are indexed by an output channel and a torus point,
-columns by an input channel and a torus point, and the entry in row `(o, (r, t))` and column
-`(c, (r', t'))` is `K o c (r' - r) (t' - t)`: the block of the channels `(o, c)` is the transpose
-of the circulant matrix of `K o c` on the torus. -/
+{lean}`ZMod n × ZMod n'` with kernel {lean}`K`. Rows are indexed by an output channel and a torus
+point, columns by an input channel and a torus point, and the entry in row $`(o, (r, t))` and column
+$`(c, (r', t'))` is $`K(o, c, r' - r, t' - t)`: the block of the channels $`(o, c)` is the transpose
+of the circulant matrix of $`K(o, c)` on the torus. -/
 def circularConvMatrix (K : Fin O → Fin C → ZMod n → ZMod n' → R) :
     Matrix (Fin O × (ZMod n × ZMod n')) (Fin C × (ZMod n × ZMod n')) R :=
   comp _ _ _ _ R (of fun o c ↦ (circulant fun x : ZMod n × ZMod n' ↦ K o c x.1 x.2)ᵀ)
 
-/-- The entry of the circular convolution matrix in row `(o, (r, t))` and column `(c, (r', t'))`
-is the kernel entry at the offset `(r' - r, t' - t)`. -/
+/-- The entry of the circular convolution matrix in row $`(o, (r, t))` and column $`(c, (r', t'))`
+is the kernel entry at the offset $`(r' - r, t' - t)`. -/
 @[simp]
 theorem circularConvMatrix_apply (K : Fin O → Fin C → ZMod n → ZMod n' → R) (o : Fin O)
     (c : Fin C) (r r' : ZMod n) (t t' : ZMod n') :
@@ -105,9 +111,9 @@ theorem map_circularConvMatrix {S : Type*} (K : Fin O → Fin C → ZMod n → Z
     (circularConvMatrix K).map f = circularConvMatrix fun o c p q ↦ f (K o c p q) :=
   (rfl)
 
-/-- The circular convolution matrix acts as the circular cross-correlation with its kernel:
-output channel `o` at the torus point `(r, t)` is the sum over input channels `c` and offsets
-`(p, q)` of `K o c p q` times the input of channel `c` at `(r + p, t + q)`. -/
+/-- The circular convolution matrix acts as the circular cross-correlation with its kernel: output
+channel {lean}`o` at the torus point $`(r, t)` is the sum over input channels $`c` and offsets
+$`(p, q)` of $`K(o, c, p, q)` times the input of channel $`c` at $`(r + p, t + q)`. -/
 theorem circularConvMatrix_mulVec [NeZero n] [NeZero n'] [NonUnitalNonAssocSemiring R]
     (K : Fin O → Fin C → ZMod n → ZMod n' → R) (x : Fin C × (ZMod n × ZMod n') → R) (o : Fin O)
     (r : ZMod n) (t : ZMod n') :
@@ -128,15 +134,15 @@ section Symbol
 
 variable [NeZero n] [NeZero n']
 
-/-- The symbol of a real kernel `K` at the frequency `(u, v)`: the complex `O × C` matrix with
-entries `∑_{p, q} K o c p q e(u p / n) e(v q / n')`, where `e(t) = exp(2πi t)`, so that
-`ZMod.stdAddChar (u * p) = e(u p / n)`. -/
+/-- The symbol of a real kernel {lean}`K` at the frequency $`(u, v)`: the complex $`O \times C`
+matrix with entries $`\sum_{p, q} K o c p q e(u p / n) e(v q / n')`, where $`e(t) = \exp(2\pi i t)`,
+so that {name}`ZMod.stdAddChar` of $`u * p` is $`e(u p / n)`. -/
 noncomputable def convSymbol (K : Fin O → Fin C → ZMod n → ZMod n' → ℝ) (u : ZMod n)
     (v : ZMod n') : Matrix (Fin O) (Fin C) ℂ :=
   of fun o c ↦ ∑ p, ∑ q, (K o c p q : ℂ) * ZMod.stdAddChar (u * p) * ZMod.stdAddChar (v * q)
 
-/-- The entry `(o, c)` of the symbol at `(u, v)` is the Fourier transform of `K o c` at
-`(u, v)`, with the characters `p ↦ e(u p / n)` and `q ↦ e(v q / n')`. -/
+/-- The entry $`(o, c)` of the symbol at $`(u, v)` is the Fourier transform of {lean}`K o c` at
+$`(u, v)`, with the characters $`p \mapsto e(u p / n)` and $`q \mapsto e(v q / n')`. -/
 @[simp]
 theorem convSymbol_apply (K : Fin O → Fin C → ZMod n → ZMod n' → ℝ) (u : ZMod n) (v : ZMod n')
     (o : Fin O) (c : Fin C) :
@@ -152,9 +158,9 @@ section Spectrum
 
 variable [NeZero n] [NeZero n']
 
-/-- The character of the frequency `(u, v)` is an eigenvector of each channel block of the
-circular convolution: the sum over `(r', t')` of `K o c (r' - r) (t' - t) e(u r' / n) e(v t' / n')`
-is `e(u r / n) e(v t / n')` times the entry `(o, c)` of the symbol at `(u, v)`. -/
+/-- The character of the frequency $`(u, v)` is an eigenvector of each channel block of the circular
+convolution: the sum over $`(r', t')` of $`K(o, c, r' - r, t' - t)\, e(u r' / n)\, e(v t' / n')` is
+$`e(u r / n)\, e(v t / n')` times the entry $`(o, c)` of the symbol at $`(u, v)`. -/
 theorem sum_mul_fourierMatrix2 (K : Fin O → Fin C → ZMod n → ZMod n' → ℝ) (o : Fin O) (c : Fin C)
     (r u : ZMod n) (t v : ZMod n') :
     ∑ r', ∑ t', (K o c (r' - r) (t' - t) : ℂ) * fourierMatrix2 n n' (r', t') (u, v) =
@@ -174,11 +180,12 @@ theorem sum_mul_fourierMatrix2 (K : Fin O → Fin C → ZMod n → ZMod n' → �
   refine sum_congr rfl fun q _ ↦ ?_
   simp [mul_assoc]
 
-/-- **Block diagonalization of the circular convolution** (Sedghi, Gupta and Long, the first step
-of the proof of Theorem 6). With `M` the circular convolution matrix of a real kernel `K`, viewed
-as a complex matrix, and `F` the two-dimensional Fourier matrix,
-`M (1 ⊗ F) = (1 ⊗ F) diag(P(u, v))`, where `diag` places the symbol `P(u, v) = convSymbol K u v`
-on the diagonal block of the frequency `(u, v)`. -/
+/-- *Block diagonalization of the circular convolution* (Sedghi, Gupta and Long, the first step of
+the proof of Theorem 6). With $`M` the circular convolution matrix of a real kernel {lean}`K`,
+viewed as a complex matrix, and $`F` the two-dimensional Fourier matrix,
+$`M (1 \otimes F) = (1 \otimes F) \operatorname{diag}(P(u, v))`, where $`\operatorname{diag}` places
+the symbol $`P(u, v) = \operatorname{convSymbol}(K, u, v)` on the diagonal block of the frequency
+$`(u, v)`. -/
 theorem circularConvMatrix_mul_kronecker_fourier (K : Fin O → Fin C → ZMod n → ZMod n' → ℝ) :
     (circularConvMatrix K).map (algebraMap ℝ ℂ) * ((1 : Matrix (Fin C) (Fin C) ℂ) ⊗ₖ
         fourierMatrix2 n n') =
@@ -191,10 +198,11 @@ theorem circularConvMatrix_mul_kronecker_fourier (K : Fin O → Fin C → ZMod n
     ite_true, Complex.coe_algebraMap]
   exact sum_mul_fourierMatrix2 K o c r u t v
 
-/-- **The Fourier basis block-diagonalizes the Gram matrix of a circular convolution.** With `M`
-the circular convolution matrix of a real kernel `K`, viewed as a complex matrix, and `F` the
-two-dimensional Fourier matrix, conjugating `Mᴴ M` by `1 ⊗ F` gives `n n'` times the
-block-diagonal matrix of the `P(u, v)ᴴ P(u, v)`, where `P(u, v) = convSymbol K u v`. -/
+/-- *The Fourier basis block-diagonalizes the Gram matrix of a circular convolution.* With $`M` the
+circular convolution matrix of a real kernel {lean}`K`, viewed as a complex matrix, and $`F` the
+two-dimensional Fourier matrix, conjugating $`M^H M` by $`1 \otimes F` gives $`n n'` times the
+block-diagonal matrix of the $`P(u, v)^H P(u, v)`, where
+$`P(u, v) = \operatorname{convSymbol}(K, u, v)`. -/
 theorem conjTranspose_mul_circularConvMatrix_conj_kronecker_fourier
     (K : Fin O → Fin C → ZMod n → ZMod n' → ℝ) :
     ((1 : Matrix (Fin C) (Fin C) ℂ) ⊗ₖ fourierMatrix2 n n')ᴴ *
@@ -216,12 +224,14 @@ theorem conjTranspose_mul_circularConvMatrix_conj_kronecker_fourier
           Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
     _ = _ := by rw [blockDiagonal_conjTranspose, ← blockDiagonal_mul]
 
-/-- **The singular values of the circular convolution** (Sedghi, Gupta and Long, Theorem 6). The
-characteristic polynomial of `Mᵀ M`, for the circular convolution matrix `M` of a real kernel `K`,
-mapped to `ℂ[X]`, is the product over all `n n'` frequencies `(u, v)` of the characteristic
-polynomials of `P(u, v)ᴴ P(u, v)`, where `P(u, v) = convSymbol K u v`. So the eigenvalues of
-`Mᵀ M` (the squared singular values of `M`) are, with multiplicity, those of the matrices
-`P(u, v)ᴴ P(u, v)` together. -/
+/-- *The singular values of the circular convolution* (Sedghi, Gupta and Long, Theorem 6). The
+characteristic polynomial of $`M^T M`, for the circular convolution matrix $`M` of a real kernel
+{lean}`K`, mapped to $`\mathbb{C}[X]`, is the product over all $`n n'` frequencies $`(u, v)` of the
+characteristic polynomials of $`P(u, v)^H P(u, v)`, where
+$`P(u, v) = \operatorname{convSymbol}(K, u, v)`. So the eigenvalues of $`M^T M` (the squared
+singular values of $`M`) are, with multiplicity, those of the matrices $`P(u, v)^H P(u, v)`
+together.
+-/
 theorem charpoly_transpose_mul_circularConvMatrix (K : Fin O → Fin C → ZMod n → ZMod n' → ℝ) :
     ((circularConvMatrix K)ᵀ * circularConvMatrix K).charpoly.map (algebraMap ℝ ℂ) =
       ∏ f : ZMod n × ZMod n', ((convSymbol K f.1 f.2)ᴴ * convSymbol K f.1 f.2).charpoly := by
@@ -247,10 +257,11 @@ theorem charpoly_transpose_mul_circularConvMatrix (K : Fin O → Fin C → ZMod 
         rw [conjTranspose_mul_circularConvMatrix_conj_kronecker_fourier, inv_smul_smul₀ hN,
           charpoly_blockDiagonal]
 
-/-- **The operator norm of the circular convolution** (Sedghi, Gupta and Long, §2.1 with
-Theorem 6). The `ℓ²` operator norm of the circular convolution matrix `M` of a real kernel `K` is
-the largest `ℓ²` operator norm of the complex symbols `P(u, v) = convSymbol K u v` over the `n n'`
-frequencies `(u, v)`: the right side is the sup norm of the family of symbols. -/
+/-- *The operator norm of the circular convolution* (Sedghi, Gupta and Long, §2.1 with Theorem 6).
+The $`\mathcal{l}^2` operator norm of the circular convolution matrix $`M` of a real kernel
+{lean}`K` is the largest $`\mathcal{l}^2` operator norm of the complex symbols
+$`P(u, v) = \operatorname{convSymbol}(K, u, v)` over the $`n n'` frequencies $`(u, v)`: the right
+side is the sup norm of the family of symbols. -/
 theorem l2_opNorm_circularConvMatrix (K : Fin O → Fin C → ZMod n → ZMod n' → ℝ) :
     ‖circularConvMatrix K‖ = ‖fun f : ZMod n × ZMod n' ↦ convSymbol K f.1 f.2‖ := by
   rw [← l2_opNorm_map_ofReal, ← Complex.coe_algebraMap, ← l2_opNorm_blockDiagonal]

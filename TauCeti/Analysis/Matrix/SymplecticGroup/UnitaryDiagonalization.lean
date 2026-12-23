@@ -20,30 +20,32 @@ set_option doc.verso true
 /-!
 # Diagonalizing unitary symplectic matrices by unitary symplectic matrices
 
-The compact symplectic group `Sp(m) = U(2m) ∩ Sp(2m, ℂ)` consists of the complex matrices of size
-$`2m` that are both unitary and symplectic. Its diagonal elements are the matrices
-$`\operatorname{diag}(u_1, \ldots, u_m, u_1^{-1}, \ldots, u_m^{-1})` with every $`u_i` on the unit
-circle, and they form a maximal torus. This file proves that every element of `Sp(m)` is conjugate
-into this torus by an element of `Sp(m)` itself: for every unitary symplectic matrix $`M` there are
-a unitary symplectic matrix $`W` and points $`u_1, \ldots, u_m` of the circle with
+The compact symplectic group $`\operatorname{Sp}(m) = U(2m) \cap \operatorname{Sp}(2m, \mathbb{C})`
+consists of the complex matrices of size $`2m` that are both unitary and symplectic. Its diagonal
+elements are the matrices $`\operatorname{diag}(u_1, \ldots, u_m, u_1^{-1}, \ldots, u_m^{-1})` with
+every $`u_i` on the unit circle, and they form a maximal torus. This file proves that every element
+of $`\operatorname{Sp}(m)` is conjugate into this torus by an element of $`\operatorname{Sp}(m)`
+itself: for every unitary symplectic matrix $`M` there are a unitary symplectic matrix $`W` and
+points $`u_1, \ldots, u_m` of the circle with
 
-`W⋆ M W = diag(u₁, …, uₘ, u₁⁻¹, …, uₘ⁻¹)`.
+$`W^\star M W = \operatorname{diag}(u_1, \ldots, u_m, u_1^{-1}, \ldots, u_m^{-1})`.
 
-This is the spectral theorem for `Sp(m)`, the symplectic analogue of the unitary diagonalization of
-a unitary matrix ({name}`Matrix.exists_mem_unitaryGroup_star_mul_mul_eq_diagonal`), and the
-statement that every element of the compact connected group `Sp(m)` lies in a conjugate of its
-maximal torus. The matrices are indexed by {forward_lean}`Fin m ⊕ Fin m`, the coordinates of
-Mathlib's {name}`Matrix.symplecticGroup`.
+This is the spectral theorem for $`\operatorname{Sp}(m)`, the symplectic analogue of the unitary
+diagonalization of a unitary matrix
+({name}`Matrix.exists_mem_unitaryGroup_star_mul_mul_eq_diagonal`), and the statement that every
+element of the compact connected group $`\operatorname{Sp}(m)` lies in a conjugate of its maximal
+torus. The matrices are indexed by {forward_lean}`Fin m ⊕ Fin m`, the coordinates of Mathlib's
+{name}`Matrix.symplecticGroup`.
 
 The argument has three steps. A unitary matrix is diagonalizable, so $`M` is diagonalized by some
 invertible matrix; since $`M` is symplectic, it is then diagonalized by a symplectic matrix $`P`,
-with paired eigenvalues `M P = P diag(u, u⁻¹)`
+with paired eigenvalues $`M P = P \operatorname{diag}(u, u^{-1})`
 ({name}`Matrix.exists_mem_symplecticGroup_mul_map_eq_map_mul_diagonal`). The columns of $`P` are
 eigenvectors of the unitary matrix $`M`, so the $`u_i` have modulus one and
 $`D = \operatorname{diag}(u, u^{-1})` is unitary. Finally, the unitary factor $`W` of the polar
 decomposition of $`P` is symplectic ({name}`SymplecticGroup.polarUnitary_mem`), and it still
 intertwines the unitaries $`D` and $`M`
-({name}`Units.polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary`), so `M W = W D`. This last step
+({name}`Units.polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary`), so $`M W = W D`. This last step
 holds for any two unitary matrices intertwined by a symplectic matrix
 ({name}`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_mul_eq_mul`).
 
@@ -56,9 +58,9 @@ holds for any two unitary matrices intertwined by a symplectic matrix
 
 ## References
 
-* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
-  in Mathematics 222, Springer, 2015, Section 11.7 (the maximal torus of `Sp(n)`) and Section 2.5
-  (polar decompositions of matrix groups closed under conjugate transpose).
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
+  Mathematics 222, Springer, 2015, Section 11.7 (the maximal torus of $`\operatorname{Sp}(n)`) and
+  Section 2.5 (polar decompositions of matrix groups closed under conjugate transpose).
 * T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, §1 and §3.
 -/
@@ -74,7 +76,7 @@ variable {m : ℕ}
 /-- *Unitary symplectic matrices are diagonalizable by unitary symplectic matrices.* For a unitary
 matrix {lean}`M` in Mathlib's symplectic group {lean}`Matrix.symplecticGroup (Fin m) ℂ`, there are a
 unitary symplectic matrix $`W` and points $`u_1, \ldots, u_m` of the unit circle with
-`W⋆ M W = diag(u₁, …, uₘ, u₁⁻¹, …, uₘ⁻¹)`. -/
+$`W^\star M W = \operatorname{diag}(u_1, \ldots, u_m, u_1^{-1}, \ldots, u_m^{-1})`. -/
 theorem exists_mem_unitaryGroup_mem_symplecticGroup_star_mul_mul_eq_diagonal
     {M : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) ℂ} (hMu : M ∈ unitaryGroup (Fin m ⊕ Fin m) ℂ)
     (hMs : M ∈ symplecticGroup (Fin m) ℂ) :

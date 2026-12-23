@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import TauCeti.Analysis.Complex.Taylor.WindowPoleComparison
 import TauCeti.Analysis.Meromorphic.ExpansionDisc
 
+set_option doc.verso true
+
 /-!
 # Rightmost poles from Taylor bounds on windows
 
@@ -19,8 +21,9 @@ and its leading Laurent coefficient cannot have positive real part. The bound is
 only at one sufficiently large Taylor degree per selected window, and for each centre the
 windows may be chosen separately.
 
-This extends the pole exclusion argument in Levent Alpöge's `Deduction.landau_window`
-(<https://github.com/leanprover-community/riemann-hypothesis>) to poles of arbitrary finite order.
+This extends the pole exclusion argument in Levent Alpöge's Landau window lemma (in the namespace
+Deduction) ({url}`https://github.com/leanprover-community/riemann-hypothesis`) to poles of arbitrary
+finite order.
 -/
 
 public section
@@ -28,12 +31,12 @@ public section
 open Complex Metric
 open scoped Nat
 
-/-- Suppose `F` is in meromorphic normal form on `re z > θ`, with all poles there to the left
-of `re z = σ`. At each centre `σ + γ * I`, assume a bound `C * exp (η * U) / (σ - θ)^k` on the sum
-of the absolute Taylor coefficient there and the real part of the reflected coefficient at
-`σ`, for every `η > 0` and arbitrarily large `U` at some degree `k ≥ U`. If the half-plane
-contains a pole, it contains a rightmost real pole whose leading Laurent coefficient has
-nonpositive real part. -/
+/-- Suppose {lean}`F` is in meromorphic normal form on $`re z > \theta`, with all poles there to the
+left of $`re z = \sigma`. At each centre $`\sigma + \gamma \cdot I`, assume a bound
+$`C \cdot \exp (\eta \cdot U) / (\sigma - \theta)^k` on the sum of the absolute Taylor coefficient
+there and the real part of the reflected coefficient at {lean}`σ`, for every $`\eta > 0` and
+arbitrarily large $`U` at some degree $`k \ge U`. If the half-plane contains a pole, it contains a
+rightmost real pole whose leading Laurent coefficient has nonpositive real part. -/
 theorem MeromorphicNFOn.exists_rightmost_real_pole_of_window_taylor_bound {F : ℂ → ℂ} {θ σ : ℝ}
     (hF : MeromorphicNFOn F {z | θ < z.re})
     (hσ : ∀ z : ℂ, θ < z.re → meromorphicOrderAt F z < 0 → z.re < σ)

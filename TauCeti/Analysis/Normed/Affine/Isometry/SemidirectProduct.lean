@@ -8,16 +8,19 @@ module
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.GroupTheory.SemidirectProduct
 public import TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semidirect product of translations and linear isometries
 
 The affine isometry group of a seminormed space is the semidirect product of its additive
 translation group and its linear isometry group. The action is the usual evaluation action,
-and the multiplication convention is `(v, L) (w, K) = (v + L w, L K)`. The pair `(v, L)`
-acts on a point `x` as `v + L x`.
+and the multiplication convention is $`(v, L) (w, K) = (v + L(w), L K)`. The pair $`(v, L)`
+acts on a point $`x` as $`v + L(x)`.
 
-`AffineIsometryEquiv.semidirectProductMulEquiv` extracts the image of zero and the linear
+{forward}`AffineIsometryEquiv.semidirectProductMulEquiv` extracts the image of zero and the linear
 part. Its inverse constructs the corresponding affine isometry. The two factor inclusions
 are respectively translations and linear isometries. Over a real inner product space this
 is the Euclidean group decomposition into translations and orthogonal transformations.
@@ -27,7 +30,7 @@ second rigid-motion group.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 3:
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 3:
   Euclidean isometries and the Euclidean group.
 -/
 
@@ -37,8 +40,8 @@ variable {𝕜 E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E] [NormedS
 
 namespace AffineIsometryEquiv
 
-/-- The affine isometry group is the semidirect product of translations and linear
-isometries. The coordinates of `f` are `(f 0, f.linearIsometryEquiv)`. -/
+/-- The affine isometry group is the semidirect product of translations and linear isometries. The
+coordinates of $`f` are $`f(0)` and {name}`AffineIsometryEquiv.linearIsometryEquiv` of $`f`. -/
 def semidirectProductMulEquiv :
     (E ≃ᵃⁱ[𝕜] E) ≃*
       Multiplicative E ⋊[LinearIsometryEquiv.multiplicativeAutHom] (E ≃ₗᵢ[𝕜] E) where
@@ -76,7 +79,7 @@ theorem semidirectProductMulEquiv_left (f : E ≃ᵃⁱ[𝕜] E) :
 theorem semidirectProductMulEquiv_right (f : E ≃ᵃⁱ[𝕜] E) :
     (semidirectProductMulEquiv f).right = f.linearIsometryEquiv := (rfl)
 
-/-- The rigid motion represented by `(v, L)` sends `x` to `v + L x`. -/
+/-- The rigid motion represented by $`(v, L)` sends {lean}`x` to $`v + L(x)`. -/
 @[simp]
 theorem semidirectProductMulEquiv_symm_apply
     (p : Multiplicative E ⋊[LinearIsometryEquiv.multiplicativeAutHom] (E ≃ₗᵢ[𝕜] E)) (x : E) :

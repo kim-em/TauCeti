@@ -13,34 +13,39 @@ import TauCeti.Analysis.Complex.VerticalStrip.Line.Basic
 import TauCeti.Analysis.MellinInversion
 import TauCeti.Analysis.Meromorphic.Identity
 import TauCeti.Analysis.Meromorphic.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-free half-planes from Mellin integrals
 
-Let `G` be analytic on a right half-plane and decay along vertical lines, and let
-`h = mellinInv σ₁ G` be its Mellin inverse on a line `re s = σ₁`. Moving the line to the right
-shows that `h` decays at `+∞`; if moreover `h(x) = O(x^{-θ})` as `x → 0+` with `θ < σ₁`, the Mellin
-transform of `h` converges on the strip `θ < re s < σ₂`, and by Mellin inversion
-(`TauCeti.mellin_mellinInv_eq`) it agrees with `G` on the line `re s = σ₁`. The identity theorem
-then continues `G` holomorphically to `θ < re s`.
+Let $`G` be analytic on a right half-plane and decay along vertical lines, and let
+$`h = \operatorname{mellinInv}(\sigma_1, G)` be its Mellin inverse on a line $`re s = \sigma_1`.
+Moving the line to the right shows that $`h` decays at $`+\infty`; if moreover
+$`h(x) = O(x^{-\theta})` as $`x \to 0+` with $`\theta < \sigma_1`, the Mellin transform of $`h`
+converges on the strip $`\theta < re s < \sigma_2`, and by Mellin inversion
+({name}`TauCeti.mellin_mellinInv_eq`) it agrees with $`G` on the line $`re s = \sigma_1`. The
+identity theorem then continues $`G` holomorphically to $`\theta < re s`.
 
-Applied to `G = W / L` with `W` analytic and nonzero, this continues `1 / L` and so excludes zeros
-of `L` right of `θ`. The continuation principle for families of `L`-functions, which applies this
-to a Mellin integral with a Gaussian factor, is in
-`TauCeti.NumberTheory.LFunctions.ContinuationPrinciple`.
+Applied to $`G = W / L` with $`W` analytic and nonzero, this continues $`1 / L` and so excludes
+zeros of $`L` right of $`\theta`. The continuation principle for families of $`L`-functions, which
+applies this to a Mellin integral with a Gaussian factor, is in
+{module -checked}`TauCeti.NumberTheory.LFunctions.ContinuationPrinciple`.
 
 ## Main results
 
-* `TauCeti.exists_analyticOnNhd_eqOn_of_mellinInv_isBigO`: holomorphic continuation of `G` to
-  `θ < re s` from the bound `mellinInv σ₁ G x = O(x^{-θ})` as `x → 0+`.
-* `TauCeti.zeroFreeRightOf_of_mellinInv_isBigO`: the resulting zero-free half-plane for `L` when
-  `L * G` is analytic and nonzero.
+* {forward}`TauCeti.exists_analyticOnNhd_eqOn_of_mellinInv_isBigO`: holomorphic continuation of $`G`
+  to $`\theta < re s` from the bound $`\operatorname{mellinInv}(\sigma_1, G, x) = O(x^{-\theta})` as
+  $`x \to 0+`.
+* {forward}`TauCeti.zeroFreeRightOf_of_mellinInv_isBigO`: the resulting zero-free half-plane for
+  $`L` when $`L \cdot G` is analytic and nonzero.
 
 ## References
 
-* OpenAI, *The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane `Re(s) > 7/8`*, preprint of
-  30 September 2026, Proposition 2.1, whose proof this file follows.
-* B. Liu, *Improved zero-free half-planes for the quasi-Riemann hypothesis*, arXiv:2610.12234,
+* OpenAI, _The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $`\operatorname{Re}(s) > 7/8`_,
+  preprint of 30 September 2026, Proposition 2.1, whose proof this file follows.
+* B. Liu, _Improved zero-free half-planes for the quasi-Riemann hypothesis_, arXiv:2610.12234,
   Proposition 3.1.
 -/
 
@@ -51,11 +56,12 @@ open scoped Topology Real
 
 namespace TauCeti
 
-/-- **Holomorphic continuation from the growth of a Mellin inverse.** Let `G` be analytic on
-`α < re s`, and dominated on the closed strip `σ₁ ≤ re s ≤ σ₂` by an integrable function `φ` of
-`im s` tending to `0` at infinity, where `α < σ₁ < σ₂`. If the Mellin inverse of `G` on the line
-`re s = σ₁` is `O(x^{-θ})` as `x → 0+`, then `G` continues holomorphically to `θ < re s`: some
-function analytic on `θ < re s` agrees with `G` on `max α θ < re s`. -/
+/-- *Holomorphic continuation from the growth of a Mellin inverse.* Let {lean}`G` be analytic on
+$`\alpha < re s`, and dominated on the closed strip $`\sigma_1 \le re s \le \sigma_2` by an
+integrable function {lean}`φ` of $`\operatorname{im} s` tending to $`0` at infinity, where
+$`\alpha < \sigma_1 < \sigma_2`. If the Mellin inverse of {lean}`G` on the line $`re s = \sigma_1`
+is $`O(x^{-\theta})` as $`x \to 0+`, then {lean}`G` continues holomorphically to $`\theta < re s`:
+some function analytic on $`\theta < re s` agrees with {lean}`G` on $`\max \alpha \theta < re s`. -/
 theorem exists_analyticOnNhd_eqOn_of_mellinInv_isBigO {G : ℂ → ℂ} {φ : ℝ → ℝ}
     {α θ σ₁ σ₂ : ℝ} (hα : α < σ₁) (hσ : σ₁ < σ₂)
     (hG : ∀ s : ℂ, α < s.re → AnalyticAt ℂ G s)
@@ -114,12 +120,14 @@ theorem exists_analyticOnNhd_eqOn_of_mellinInv_isBigO {G : ℂ → ℂ} {φ : �
       ⟨by simpa using max_lt hα hθ, by simpa using hσ⟩ hfreq
   exact exists_analyticOnNhd_glue ((max_lt hα hθ).trans hσ) hdiff hG fun s h1 h2 ↦ heq ⟨h1, h2⟩
 
-/-- **Zero-free half-planes from the growth of a Mellin inverse.** Let `L` be meromorphic on
-`θ < re s`, and let `G` be analytic on `α < re s` with `L * G = W` there, where `W` is analytic
-and nonzero on `θ < re s`: so `G` is `W / L` away from the zeros of `L`. Suppose `G` is dominated
-on the closed strip `σ₁ ≤ re s ≤ σ₂`, with `α < σ₁ < σ₂`, by an integrable function `φ` of `im s`
-tending to `0` at infinity, and the Mellin inverse of `G` on the line `re s = σ₁` is
-`O(x^{-θ})` as `x → 0+`. Then `L` is zero-free right of `θ`. -/
+/-- *Zero-free half-planes from the growth of a Mellin inverse.* Let {lean}`L` be meromorphic on
+{lean}`θ < re s`, and let {lean}`G` be analytic on {lean}`α < re s` with $`L \cdot G = W` there,
+where {lean}`W` is analytic and nonzero on {lean}`θ < re s`: so {lean}`G` is $`W / L` away from the
+zeros of {lean}`L`. Suppose {lean}`G` is dominated on the closed strip
+$`\sigma_1 \le re s \le \sigma_2`, with $`\alpha < \sigma_1 < \sigma_2`, by an integrable function
+{lean}`φ` of {lean}`im s` tending to $`0` at infinity, and the Mellin inverse of {lean}`G` on the
+line {lean}`re s = σ₁` is $`O(x^{-\theta})` as $`x \to 0+`. Then {lean}`L` is zero-free right of
+{lean}`θ`. -/
 theorem zeroFreeRightOf_of_mellinInv_isBigO {L G W : ℂ → ℂ} {φ : ℝ → ℝ} {α θ σ₁ σ₂ : ℝ}
     (hα : α < σ₁) (hσ : σ₁ < σ₂)
     (hL : ∀ s : ℂ, θ < s.re → MeromorphicAt L s)

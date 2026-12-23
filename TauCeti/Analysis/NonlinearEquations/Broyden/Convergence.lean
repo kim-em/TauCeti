@@ -10,43 +10,49 @@ public import TauCeti.Analysis.NonlinearEquations.Broyden.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.MeanValue.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded deterioration and local linear convergence of Broyden's method
 
-Let `E` be an inner product space over `𝕜 = ℝ` or `ℂ`, `F` a normed space, and `f : E → F` with
-derivative `f' x` at every point of the open ball `B(x⋆, κ)`, where
+Let $`E` be an inner product space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, $`F` a normed
+space, and $`f : E \to F` with derivative $`f'(x)` at every point of the open ball
+$`B(x^\star, \kappa)`, where
 
-`‖f' x - f' x⋆‖ ≤ γ ‖x - x⋆‖` for `x ∈ B(x⋆, κ)`.
+$`\|f'(x) - f'(x^\star)\| \le \gamma \|x - x^\star\|` for $`x \in B(x^\star, \kappa)`.
 
-This is implied by Kelley's standard assumption that `f'` is Lipschitz with constant `γ` on the
-ball. Writing `A = f' x⋆`, `e = x - x⋆` and `e₊ = x + s - x⋆`, the quadratic mean value
-inequality gives `‖f (x + s) - f x - A s‖ ≤ (γ / 2) (‖e‖ + ‖e₊‖) ‖s‖`. Since
-`B₊ - A` is Broyden's update of `B - A` for the step `s` and the difference `y - A s`
-(`TauCeti.broydenUpdate_sub`), and the update raises the operator norm by at most
-`‖y - A s‖ / ‖s‖` (`TauCeti.norm_broydenUpdate_le`), Broyden's update deteriorates as an
-approximation of `A` by at most `(γ / 2) (‖e‖ + ‖e₊‖)`. This needs no zero of `f`, no
+This is implied by Kelley's standard assumption that $`f'` is Lipschitz with constant $`\gamma` on
+the ball. Writing $`A = f'(x^\star)`, $`e = x - x^\star` and $`e_+ = x + s - x^\star`, the quadratic
+mean value inequality gives $`\|f (x + s) - f x - A s\| \le (\gamma / 2) (\|e\| + \|e_+\|) \|s\|`.
+Since $`B_+ - A` is Broyden's update of $`B - A` for the step $`s` and the difference $`y - A s`
+({name}`TauCeti.broydenUpdate_sub`), and the update raises the operator norm by at most
+$`\|y - A s\| / \|s\|` ({name}`TauCeti.norm_broydenUpdate_le`), Broyden's update deteriorates as an
+approximation of $`A` by at most $`(\gamma / 2) (\|e\| + \|e_+\|)`. This needs no zero of $`f`, no
 invertibility and no finite dimension.
 
-If moreover `f x⋆ = 0`, `E` is complete and `A` is a continuous linear equivalence, then for every
-`r > 0` there are `δ, δ_B > 0` such that the Broyden iterates from `x₀ ∈ B(x⋆, δ)` and
-`‖B₀ - A‖ < δ_B` have invertible maps `B_k`, errors that contract by the factor `r` at every
-step, and converge to `x⋆`. The proof keeps `‖B_k - A‖ + c ‖e_k‖` below `‖B₀ - A‖ + c ‖e₀‖` for
-a suitable `c`, so that the maps `B_k` stay uniformly close to `A`.
+If moreover $`f(x^\star) = 0`, $`E` is complete and $`A` is a continuous linear equivalence, then
+for every $`r > 0` there are $`\delta, \delta_B > 0` such that the Broyden iterates from
+$`x_0 \in B(x^\star, \delta)` and $`\|B_0 - A\| < \delta_B` have invertible maps $`B_k`, errors that
+contract by the factor $`r` at every step, and converge to $`x^\star`. The proof keeps
+$`\|B_k - A\| + c \|e_k\|` below $`\|B_0 - A\| + c \|e_0\|` for a suitable $`c`, so that the maps
+$`B_k` stay uniformly close to $`A`.
 
 ## Main results
 
-* `TauCeti.norm_broydenUpdate_sub_fderiv_le`: bounded deterioration,
-  `‖B₊ - f' x⋆‖ ≤ ‖B - f' x⋆‖ + (γ / 2) (‖x - x⋆‖ + ‖x + s - x⋆‖)` for an arbitrary step `s`
-  with `x, x + s ∈ B(x⋆, κ)`.
-* `TauCeti.norm_broydenStep_fst_sub_le`: the error after one step of Broyden's method from
-  `(x, B)` with `B` invertible is at most `‖B⁻¹‖ (‖B - f' x⋆‖ + (γ / 2) ‖x - x⋆‖) ‖x - x⋆‖`.
-* `TauCeti.broydenSeq_linear`: local q-linear convergence of Broyden's method with any prescribed
-  rate `r > 0`.
+* {forward}`TauCeti.norm_broydenUpdate_sub_fderiv_le`: bounded deterioration,
+  $`\|B_+ - f'(x^\star)\| \le \|B - f'(x^\star)\| + (\gamma / 2) (\|x - x^\star\| + \|x + s - x^\star\|)`
+  for an arbitrary step $`s` with $`x, x + s \in B(x^\star, \kappa)`.
+* {forward}`TauCeti.norm_broydenStep_fst_sub_le`: the error after one step of Broyden's method from
+  $`(x, B)` with $`B` invertible is at most
+  $`\|B^{-1}\| (\|B - f'(x^\star)\| + (\gamma / 2) \|x - x^\star\|) \|x - x^\star\|`.
+* {forward}`TauCeti.broydenSeq_linear`: local q-linear convergence of Broyden's method with any
+  prescribed rate $`r > 0`.
 
 ## References
 
-* C. T. Kelley, *Iterative Methods for Linear and Nonlinear Equations*, Frontiers in Applied
+* C. T. Kelley, _Iterative Methods for Linear and Nonlinear Equations_, Frontiers in Applied
   Mathematics 16, SIAM, 1995, Theorem 7.2.2 and (7.31), p. 121, and Theorem 7.2.3, p. 122.
 -/
 
@@ -61,7 +67,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {f' : E → E →L[𝕜] F} {xStar : E}
   {κ γ : ℝ}
 
-/-- The quadratic mean value inequality on the ball `B(x⋆, κ)`, for the real structure of `E`. -/
+/-- The quadratic mean value inequality on the ball $`B(x^\star, \kappa)`, for the real structure of
+{lean}`E`.
+-/
 private lemma norm_sub_sub_fderiv_le (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ‖f' x - f' xStar‖ ≤ γ * ‖x - xStar‖) {x y : E}
     (hx : x ∈ ball xStar κ) (hy : y ∈ ball xStar κ) :
@@ -70,10 +78,12 @@ private lemma norm_sub_sub_fderiv_le (hf : ∀ x ∈ ball xStar κ, HasFDerivAt 
   exact (convex_ball xStar κ).norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le
     (fun w hw ↦ (hf w hw).hasFDerivWithinAt) hLip hx hy
 
-/-- **Bounded deterioration of Broyden's update** (after Kelley, Theorem 7.2.2). Let `f` have
-derivative `f' x` at every `x` of the ball `B(x⋆, κ)`, with `‖f' x - f' x⋆‖ ≤ γ ‖x - x⋆‖` there.
-For `x, x + s` in the ball and `y = f (x + s) - f x`, Broyden's update `B₊` of any `B` satisfies
-`‖B₊ - f' x⋆‖ ≤ ‖B - f' x⋆‖ + (γ / 2) (‖x - x⋆‖ + ‖x + s - x⋆‖)`. -/
+/-- *Bounded deterioration of Broyden's update* (after Kelley, Theorem 7.2.2). Let {lean}`f` have
+derivative {lean}`f' x` at every {lean}`x` of the ball $`B(x^\star, \kappa)`, with
+$`\|f'(x) - f'(x^\star)\| \le \gamma \|x - x^\star\|` there. For $`x, x + s` in the ball and
+$`y = f(x + s) - f(x)`, Broyden's update $`B_+` of any {lean}`B` satisfies
+$`\|B_+ - f'(x^\star)\| \le \|B - f'(x^\star)\| + (\gamma / 2) (\|x - x^\star\| + \|x + s - x^\star\|)`.
+-/
 theorem norm_broydenUpdate_sub_fderiv_le (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ‖f' x - f' xStar‖ ≤ γ * ‖x - xStar‖) (B : E →L[𝕜] F)
     {x s : E} (hx : x ∈ ball xStar κ) (hxs : x + s ∈ ball xStar κ) :
@@ -90,10 +100,12 @@ theorem norm_broydenUpdate_sub_fderiv_le (hf : ∀ x ∈ ball xStar κ, HasFDeri
     linarith
   · exact (div_le_iff₀ (norm_pos_iff.2 hs)).2 h
 
-/-- **The error after one step of Broyden's method.** Let `f x⋆ = 0` and let `f` have derivative
-`f' x` on `B(x⋆, κ)` with `‖f' x - f' x⋆‖ ≤ γ ‖x - x⋆‖` there. For `x` in the ball and an
-invertible `B`, the new point `x₊ = x - B⁻¹ (f x)` satisfies
-`‖x₊ - x⋆‖ ≤ ‖B⁻¹‖ (‖B - f' x⋆‖ + (γ / 2) ‖x - x⋆‖) ‖x - x⋆‖`. -/
+/-- *The error after one step of Broyden's method.* Let $`f(x^\star) = 0` and let {lean}`f` have
+derivative $`f'(x)` on $`B(x^\star, \kappa)` with
+$`\|f'(x) - f'(x^\star)\| \le \gamma \|x - x^\star\|` there. For $`x` in the ball and an invertible
+$`B`, the new point $`x_+ = x - B^{-1}(f(x))` satisfies
+$`\|x_+ - x^\star\| \le \|B^{-1}\| (\|B - f'(x^\star)\| + (\gamma / 2) \|x - x^\star\|) \|x - x^\star\|`.
+-/
 theorem norm_broydenStep_fst_sub_le (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ‖f' x - f' xStar‖ ≤ γ * ‖x - xStar‖) (hzero : f xStar = 0)
     {p : E × (E →L[𝕜] F)} (hx : p.1 ∈ ball xStar κ) (hB : p.2.IsInvertible) :
@@ -115,10 +127,11 @@ theorem norm_broydenStep_fst_sub_le (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f
         exact norm_sub_le_of_le (le_opNorm _ _) hrem
     _ = _ := by ring
 
-/-- One step of Broyden's method from a pair `(x, B)` with `‖x - x⋆‖ < δ ≤ κ` and
-`‖B - f' x⋆‖ ≤ η`, when every such `B` is invertible with `‖B⁻¹‖ ≤ β` and
-`β (η + (γ⁺ / 2) δ) ≤ r ≤ 1` with `γ⁺ = max γ 0`: the map `B` is invertible, the error contracts
-by `r`, and the new map deteriorates by at most `(γ / 2) (‖e‖ + ‖e₊‖)`. -/
+/-- One step of Broyden's method from a pair $`(x, B)` with $`\|x - x^\star\| < \delta \le \kappa`
+and $`\|B - f'(x^\star)\| \le \eta`, when every such $`B` is invertible with $`\|B^{-1}\| \le \beta`
+and $`\beta (\eta + (\gamma^+ / 2) \delta) \le r \le 1` with {lean}`γ⁺ = max γ 0`: the map $`B` is
+invertible, the error contracts by {lean}`r`, and the new map deteriorates by at most
+$`(\gamma / 2) (\|e\| + \|e_+\|)`. -/
 private lemma broydenStep_contract (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ‖f' x - f' xStar‖ ≤ γ * ‖x - xStar‖) (hzero : f xStar = 0)
     {η β δ r : ℝ} (hδκ : δ ≤ κ) (hr1 : r ≤ 1)
@@ -152,10 +165,11 @@ private lemma broydenStep_contract (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f 
   rwa [← sub_eq_add_neg, ← broydenStep_snd, ← broydenStep_fst] at h
 
 /-- The invariant behind local linear convergence. Under the hypotheses of
-`broydenStep_contract`, with `0 ≤ r`, `0 ≤ c` and `γ + c r ≤ c`, the Broyden iterates from
-`‖x₀ - x⋆‖ < δ` with `‖B₀ - f' x⋆‖ + c ‖x₀ - x⋆‖ ≤ η` satisfy `‖e_k‖ ≤ r ^ k ‖e₀‖`, stay in
-`B(x⋆, δ)`, and keep `‖B_k - f' x⋆‖ ≤ η`, because `‖B_k - f' x⋆‖ + c r ^ k ‖e₀‖` never exceeds
-its initial value. -/
+{name}`broydenStep_contract`, with $`0 \le r`, $`0 \le c` and $`\gamma + c r \le c`, the Broyden
+iterates from $`\|x_0 - x^\star\| < \delta` with
+$`\|B_0 - f'(x^\star)\| + c \|x_0 - x^\star\| \le \eta` satisfy $`\|e_k\| \le r^k \|e_0\|`, stay in
+$`B(x^\star, \delta)`, and keep $`\|B_k - f'(x^\star)\| \le \eta`, because
+$`\|B_k - f'(x^\star)\| + c r^k \|e_0\|` never exceeds its initial value. -/
 private lemma broydenSeq_invariant (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ‖f' x - f' xStar‖ ≤ γ * ‖x - xStar‖) (hzero : f xStar = 0)
     {η β δ r c : ℝ} (hδκ : δ ≤ κ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
@@ -202,8 +216,9 @@ private lemma broydenSeq_invariant (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f 
           norm_nonneg ((broydenStep f (broydenSeq f x₀ B₀ k)).1 - xStar)]
   exact ⟨(key k).1, hball k (key k).1 (key k).2⟩
 
-/-- Under the hypotheses of `broydenSeq_invariant` with `r < 1`, every map `B_k` is invertible,
-the errors contract by `r` at every step, and the iterates converge to `x⋆`. -/
+/-- Under the hypotheses of {name}`broydenSeq_invariant` with $`r < 1`, every map $`B_k` is
+invertible, the errors contract by {lean}`r` at every step, and the iterates converge to $`x^\star`.
+-/
 private lemma broydenSeq_linear_of_le (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ‖f' x - f' xStar‖ ≤ γ * ‖x - xStar‖) (hzero : f xStar = 0)
     {η β δ r c : ℝ} (hδκ : δ ≤ κ) (hr0 : 0 ≤ r) (hr1 : r < 1)
@@ -223,12 +238,13 @@ private lemma broydenSeq_linear_of_le (hf : ∀ x ∈ ball xStar κ, HasFDerivAt
     refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun k ↦ (hinvar k).1) ?_
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).mul_const ‖x₀ - xStar‖
 
-/-- **Local q-linear convergence of Broyden's method** (after Kelley, Theorem 7.2.3). Let `E` be
-complete, `f x⋆ = 0`, and let `f` have derivative `f' x` at every point of `B(x⋆, κ)`, `κ > 0`,
-with `‖f' x - f' x⋆‖ ≤ γ ‖x - x⋆‖` there and `f' x⋆ = A` a continuous linear equivalence. For
-every `r > 0` there are `δ, δ_B > 0` such that from `x₀ ∈ B(x⋆, δ)` and `‖B₀ - A‖ < δ_B` every
-map `B_k` of the Broyden sequence is invertible, `‖x_{k+1} - x⋆‖ ≤ r ‖x_k - x⋆‖`, and
-`x_k → x⋆`. -/
+/-- *Local q-linear convergence of Broyden's method* (after Kelley, Theorem 7.2.3). Let {lean}`E` be
+complete, $`f(x^\star) = 0`, and let {lean}`f` have derivative $`f'(x)` at every point of
+$`B(x^\star, \kappa)`, $`\kappa > 0`, with $`\|f'(x) - f'(x^\star)\| \le \gamma \|x - x^\star\|`
+there and $`f'(x^\star) = A` a continuous linear equivalence. For every $`r > 0` there are
+$`\delta, \delta_B > 0` such that from $`x_0 \in B(x^\star, \delta)` and $`\|B_0 - A\| < \delta_B`
+every map $`B_k` of the Broyden sequence is invertible,
+$`\|x_{k+1} - x^\star\| \le r \|x_k - x^\star\|`, and $`x_k \to x^\star`. -/
 theorem broydenSeq_linear [CompleteSpace E] (A : E ≃L[𝕜] F) (hκ : 0 < κ)
     (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hLip : ∀ x ∈ ball xStar κ, ‖f' x - f' xStar‖ ≤ γ * ‖x - xStar‖) (hzero : f xStar = 0)

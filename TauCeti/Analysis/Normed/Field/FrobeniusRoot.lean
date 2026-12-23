@@ -13,41 +13,50 @@ public import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Analysis.Normed.Module.Bases.CountableType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius-root normed algebra of an ultrametric field
 
-For an ultrametric normed field `K` of exponential characteristic `p` and `e : ℕ`, adjoining
-`p ^ e`-th roots of all scalars in `K` produces a field isomorphic to `K` itself via the `e`-fold
-Frobenius `a ↦ a ^ p ^ e`. Equipping that copy of `K` with the norm `‖x‖ ^ (p ^ e)⁻¹` makes the
-`e`-fold Frobenius an isometric `K`-algebra structure: every `a : K` has `p ^ e`-th root `root a`
-of norm `‖a‖ ^ (p ^ e)⁻¹`, while `‖algebraMap K (FrobeniusRoot K p e) a‖ = ‖a‖`.
+For an ultrametric normed field $`K` of exponential characteristic $`p` and $`e : \mathbb{N}`,
+adjoining $`p^e`-th roots of all scalars in $`K` produces a field isomorphic to $`K` itself via the
+$`e`-fold Frobenius $`a \mapsto a^{p^e}`. Equipping that copy of $`K` with the norm
+$`\|x\|^{(p^e)^{-1}}` makes the $`e`-fold Frobenius an isometric $`K`-algebra structure: every
+$`a : K` has $`p^e`-th root {forward}`TauCeti.FrobeniusRoot.root` applied to $`a` of norm
+$`\|a\|^{(p^e)^{-1}}`, while
+$`\|\operatorname{algebraMap}(K, \operatorname{FrobeniusRoot}(K, p, e), a)\| = \|a\|`.
 
-Wrapping `WithAbs` in a dedicated one-field structure avoids an `Algebra K` diamond with the
-untwisted `K`-algebra structure that `WithAbs` inherits from `Algebra.id K`.
+Wrapping {name}`WithAbs` in a dedicated one-field structure avoids an {forward_lean}`Algebra K`
+diamond with the untwisted $`K`-algebra structure that {name}`WithAbs` inherits from
+{name}`Algebra.id` for $`K`.
 
 ## Main definitions and results
 
-* `TauCeti.FrobeniusRoot K p e`: a copy of `K` carrying the norm `‖x‖ ^ (p ^ e)⁻¹` and the
-  `K`-algebra structure given by `iterateFrobenius K p e`.
-* `TauCeti.FrobeniusRoot.ringEquiv`: the underlying ring isomorphism `FrobeniusRoot K p e ≃+* K`.
-* `TauCeti.FrobeniusRoot.root`: the inverse ring homomorphism `K →+* FrobeniusRoot K p e` sending
-  each scalar `a` to its `p ^ e`-th root over `K`.
-* `TauCeti.FrobeniusRoot.exists_dual_norm_le_and_ne_zero_span_of_countable`: over a complete
-  ultrametric normed field `K` (nontrivially or trivially normed), norm-bounded `K`-linear
-  functionals separate nonzero elements on the `K`-span of any countable subset of
-  `FrobeniusRoot K p e`.
+* {forward}`TauCeti.FrobeniusRoot` applied to $`K`, $`p`, $`e`: a copy of $`K` carrying the norm
+  $`\|x\|^{(p^e)^{-1}}` and the $`K`-algebra structure given by
+  $`\operatorname{iterateFrobenius}(K, p, e)`.
+* {forward}`TauCeti.FrobeniusRoot.ringEquiv`: the underlying ring isomorphism
+  $`\operatorname{FrobeniusRoot}(K, p, e) \simeq_{+*} K`.
+* {forward}`TauCeti.FrobeniusRoot.root`: the inverse ring homomorphism from $`K` to
+  $`\operatorname{FrobeniusRoot}(K, p, e)` sending each scalar $`a` to its $`p^e`-th root over $`K`.
+* {forward}`TauCeti.FrobeniusRoot.exists_dual_norm_le_and_ne_zero_span_of_countable`: over a
+  complete ultrametric normed field $`K` (nontrivially or trivially normed), norm-bounded
+  $`K`-linear functionals separate nonzero elements on the $`K`-span of any countable subset of
+  $`\operatorname{FrobeniusRoot}(K, p, e)`.
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §3.5.3.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §3.5.3.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The real absolute value `x ↦ ‖x‖ ^ (p ^ e)⁻¹` on an ultrametric normed field `K`. -/
+/-- The real absolute value $`x \mapsto \|x\|^{(p^e)^{-1}}` on an ultrametric normed field
+{lean}`K`. -/
 noncomputable def frobeniusRootAbs (K : Type*) [NormedField K] [IsUltrametricDist K]
     (p : ℕ) [ExpChar K p] (e : ℕ) : AbsoluteValue K ℝ :=
   (IsAbsoluteValue.toAbsoluteValue (norm : K → ℝ)).nonarchRpow
@@ -66,13 +75,15 @@ theorem isNonarchimedean_frobeniusRootAbs (K : Type*) [NormedField K] [IsUltrame
   unfold frobeniusRootAbs
   exact AbsoluteValue.isNonarchimedean_nonarchRpow _ _ _
 
-/-- A copy of an ultrametric normed field `K` of exponential characteristic `p`, equipped with
-the norm `‖x‖ ^ (p ^ e)⁻¹` and the `K`-algebra structure induced by `iterateFrobenius K p e`. -/
+/-- A copy of an ultrametric normed field {lean}`K` of exponential characteristic {lean}`p`,
+equipped with the norm $`\|x\|^{(p^e)^{-1}}` and the {lean}`K`-algebra structure induced by
+{lean}`iterateFrobenius K p e`. -/
 structure FrobeniusRoot (K : Type*) [NormedField K] [IsUltrametricDist K]
     (p : ℕ) [ExpChar K p] (e : ℕ) where
-  /-- Wraps an element of `WithAbs (frobeniusRootAbs K p e)` into `FrobeniusRoot K p e`. -/
+  /-- Wraps an element of {lean}`WithAbs (frobeniusRootAbs K p e)` into {lean}`FrobeniusRoot K p e`.
+-/
   ofWithAbs ::
-  /-- Unwraps `FrobeniusRoot K p e` into `WithAbs (frobeniusRootAbs K p e)`. -/
+  /-- Unwraps {lean}`FrobeniusRoot K p e` into {lean}`WithAbs (frobeniusRootAbs K p e)`. -/
   toWithAbs : WithAbs (frobeniusRootAbs K p e)
 
 namespace FrobeniusRoot
@@ -81,24 +92,25 @@ section NormedField
 
 variable (K : Type*) [NormedField K] [IsUltrametricDist K] (p : ℕ) [ExpChar K p] (e : ℕ)
 
-/-- The canonical bijection between `FrobeniusRoot K p e` and
-`WithAbs (frobeniusRootAbs K p e)`. -/
+/-- The canonical bijection between {lean}`FrobeniusRoot K p e` and
+{lean}`WithAbs (frobeniusRootAbs K p e)`. -/
 noncomputable def equivWithAbs : FrobeniusRoot K p e ≃ WithAbs (frobeniusRootAbs K p e) :=
   ⟨toWithAbs, ofWithAbs, fun _ ↦ rfl, fun _ ↦ rfl⟩
 
 noncomputable instance instNormedField : NormedField (FrobeniusRoot K p e) :=
   fast_instance% (equivWithAbs K p e).normedField
 
-/-- The underlying ring isomorphism `FrobeniusRoot K p e ≃+* K` forgetting the twisted
-`K`-algebra structure and rescaled norm. -/
+/-- The underlying ring isomorphism {lean}`FrobeniusRoot K p e ≃+* K` forgetting the twisted
+{lean}`K`-algebra structure and rescaled norm. -/
 noncomputable def ringEquiv : FrobeniusRoot K p e ≃+* K :=
   (equivWithAbs K p e).ringEquiv.trans (WithAbs.equiv (frobeniusRootAbs K p e))
 
-/-- The ring homomorphism `K →+* FrobeniusRoot K p e` sending `a` to its `p ^ e`-th root over
-`K`. -/
+/-- The ring homomorphism {lean}`K →+* FrobeniusRoot K p e` sending $`a` to its $`p^e`-th root over
+{lean}`K`. -/
 noncomputable def root : K →+* FrobeniusRoot K p e := (ringEquiv K p e).symm.toRingHom
 
-/-- The underlying element of `K`, as a ring homomorphism `FrobeniusRoot K p e →+* K`. -/
+/-- The underlying element of {lean}`K`, as a ring homomorphism {lean}`FrobeniusRoot K p e →+* K`.
+-/
 noncomputable def val : FrobeniusRoot K p e →+* K := (ringEquiv K p e).toRingHom
 
 variable {K p e}
@@ -141,12 +153,13 @@ instance : ExpChar (FrobeniusRoot K p e) p :=
 theorem algebraMap_apply (a : K) : algebraMap K (FrobeniusRoot K p e) a = root K p e (a ^ p ^ e) :=
   (rfl)
 
-/-- `root K p e a` is a `p ^ e`-th root of `algebraMap K (FrobeniusRoot K p e) a`. -/
+/-- {lean}`root K p e a` is a $`p^e`-th root of {lean}`algebraMap K (FrobeniusRoot K p e) a`. -/
 @[simp] theorem root_pow_expChar_pow (a : K) :
     root K p e a ^ p ^ e = algebraMap K (FrobeniusRoot K p e) a := by
   rw [algebraMap_apply, ← map_pow]
 
-/-- The `e`-fold Frobenius `K`-algebra map `K → FrobeniusRoot K p e` is norm-preserving. -/
+/-- The {lean}`e`-fold Frobenius {lean}`K`-algebra map {lean}`K → FrobeniusRoot K p e` is
+norm-preserving. -/
 theorem norm_algebraMap (a : K) :
     ‖algebraMap K (FrobeniusRoot K p e) a‖ = ‖a‖ := by
   have hq : ((p ^ e : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (pow_pos (expChar_pos K p) e).ne'
@@ -156,8 +169,8 @@ theorem norm_algebraMap (a : K) :
 noncomputable instance : NormedAlgebra K (FrobeniusRoot K p e) where
   norm_smul_le a x := by rw [Algebra.smul_def, norm_mul, norm_algebraMap]
 
-/-- `root K p e` is a uniform inducing map from `K` to `FrobeniusRoot K p e`, since distances are
-raised to the positive exponent `(p ^ e)⁻¹`. -/
+/-- {lean}`root K p e` is a uniform inducing map from {lean}`K` to {lean}`FrobeniusRoot K p e`,
+since distances are raised to the positive exponent $`(p^e)^{-1}`. -/
 theorem isUniformInducing_root : IsUniformInducing (root K p e) := by
   have hq : (0 : ℝ) < (p ^ e : ℕ) := Nat.cast_pos.mpr (pow_pos (expChar_pos K p) e)
   have hq_inv : (0 : ℝ) < ((p ^ e : ℕ) : ℝ)⁻¹ := inv_pos.mpr hq
@@ -176,9 +189,10 @@ instance [CompleteSpace K] : CompleteSpace (FrobeniusRoot K p e) :=
   ((isUniformInducing_root (K := K) (p := p) (e := e)).completeSpace_congr
     (ringEquiv K p e).symm.surjective).mp inferInstance
 
-/-- Over a complete ultrametric normed field `K` (nontrivially or trivially normed), norm-bounded
-`K`-linear functionals separate nonzero elements on the `K`-span of any countable subset of
-`FrobeniusRoot K p e` (Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §3.5.3). -/
+/-- Over a complete ultrametric normed field {lean}`K` (nontrivially or trivially normed),
+norm-bounded {lean}`K`-linear functionals separate nonzero elements on the {lean}`K`-span of any
+countable subset of {lean}`FrobeniusRoot K p e` (Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_,
+§3.5.3). -/
 theorem exists_dual_norm_le_and_ne_zero_span_of_countable [CompleteSpace K]
     {S : Set (FrobeniusRoot K p e)} (hS : S.Countable)
     {x : Submodule.span K S} (hx : x ≠ 0) :

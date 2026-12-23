@@ -11,49 +11,62 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 public import TauCeti.Algebra.Star.Basic
 public import TauCeti.Analysis.Normed.Operator.Mul
 import TauCeti.Algebra.Group.Action.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left and right actions of the minimal unitization
 
-The canonical left action of `Unitization 𝕜 A` on `A` is Mathlib's
-`Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A)`, sending `(z, a)` to `z • id + L_a`; symmetrically,
-`Unitization.rightAction 𝕜 A` is the `𝕜`-linear antimultiplicative map sending `(z, a)` to
-`z • id + R_a`. Whenever left multiplication on a seminormed algebra `A` is faithful
-(`FaithfulSMul A A`), the left action is injective if and only if `A` has no two-sided identity
-(without assuming completeness or an involution). If a complete normed algebra `A` has no left
-(respectively, right) identity—or has an antimultiplicative involution and no two-sided identity—
-the scalar coordinate is bounded by the operator norm of the corresponding action, with the
-right-handed statements deduced from `Aᵐᵒᵖ`. When `A` is a complete regular normed algebra, the
-left action embeds `Unitization 𝕜 A` isometrically when `A` has no identity, and has closed image in
-`A →L[𝕜] A` when `𝕜` is also complete (with the corresponding closed-range result for
-`Unitization.rightAction 𝕜 A` whenever `Aᵐᵒᵖ` is regular).
+The canonical left action of {forward_lean}`Unitization 𝕜 A` on $`A` is Mathlib's
+{name}`Unitization.lift` of {name}`NonUnitalAlgHom.Lmul` for 𝕜 and $`A`, sending $`(z, a)` to
+$`z \cdot id + L_a`; symmetrically, {forward}`Unitization.rightAction` for 𝕜 and $`A` is the
+$`\mathbb{k}`-linear antimultiplicative map sending $`(z, a)` to $`z \cdot id + R_a`. Whenever left
+multiplication on a seminormed algebra $`A` is faithful ({name}`FaithfulSMul` for A acting on A),
+the left action is injective if and only if $`A` has no two-sided identity (without assuming
+completeness or an involution). If a complete normed algebra $`A` has no left (respectively, right)
+identity—or has an antimultiplicative involution and no two-sided identity— the scalar coordinate is
+bounded by the operator norm of the corresponding action, with the right-handed statements deduced
+from $`A^{mop}`. When $`A` is a complete regular normed algebra, the left action embeds
+{forward_lean}`Unitization 𝕜 A` isometrically when $`A` has no identity, and has closed image in the
+space of continuous $`\mathbb{k}`-linear maps from $`A` to $`A` when $`\mathbb{k}` is also complete
+(with the corresponding closed-range result for {forward}`Unitization.rightAction` for 𝕜 and $`A`
+whenever $`A^{mop}` is regular).
 
 The absence of an identity is essential for faithfulness and isometry:
-* for an already unital algebra `A`, the external unitization acts through `(z, a) ↦ z • 1 + a`,
-  so its image is `(AlgHom.Lmul 𝕜 A).range` and its kernel is `{(z, -z • 1)}`;
-* for a subsingleton (zero) algebra `A`, `Unitization 𝕜 A` is isometrically isomorphic to `𝕜`
-  with norm `‖u‖ = ‖u.fst‖`, while the left-action image is `{0}`.
+* for an already unital algebra $`A`, the external unitization acts through
+  $`(z, a) \mapsto z \cdot 1 + a`, so its image is the range of {name}`AlgHom.Lmul` for 𝕜 and
+  $`A` and its kernel is $`\{(z, -z \cdot 1)\}`;
+* for a subsingleton (zero) algebra $`A`, {forward_lean}`Unitization 𝕜 A` is isometrically
+  isomorphic to $`\mathbb{k}` with norm $`\|u\| = \|\operatorname{fst}(u)\|`, while the left-action
+  image is $`\{0\}`.
 
-For any seminormed algebra `A`, `Unitization.LeftAction 𝕜 A` is the subtype of the unital
-subalgebra `(Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A)).range` of `A →L[𝕜] A`, inheriting its
-seminormed (or normed) algebra structure from `A →L[𝕜] A`, commutative when `A` is commutative, and
-complete when `𝕜` and `A` are complete and `A` is a regular normed algebra. Although `A →L[𝕜] A`
-carries no ambient adjoint in general, every operator `z • id + L_a` and its formal conjugate
-`star z • id + L_{star a}` satisfy the `A`-valued adjoint identity
-`star ((z • id + L_a) x) * y = star x * ((star z • id + L_{star a}) y)`. When right multiplication
-on `A` is faithful (`FaithfulSMul Aᵐᵒᵖ A`, in particular whenever `IsProperStar A`), this adjoint
-is uniquely determined by the operator itself—even when `A` is unital or zero—equipping
-`Unitization.LeftAction 𝕜 A` with `StarRing` and `StarModule` structures and the nonunital
-`⋆`-homomorphism `Unitization.LeftAction.Lmul` (which is isometric when `A` is regular). When `A`
-has no two-sided identity, `Unitization.starLift` of `Lmul` upgrades to
-`Unitization.starAlgEquivLeftAction 𝕜 hA : Unitization 𝕜 A ≃⋆ₐ[𝕜] Unitization.LeftAction 𝕜 A`,
-which is isometric when `A` is a complete regular normed algebra.
+For any seminormed algebra $`A`, {forward}`Unitization.LeftAction` for 𝕜 and $`A` is the subtype of
+the unital subalgebra given by the range of {name}`Unitization.lift` of {name}`NonUnitalAlgHom.Lmul`
+for 𝕜 and $`A` in the space of continuous $`\mathbb{k}`-linear maps from $`A` to $`A`, inheriting
+its seminormed (or normed) algebra structure from that space, commutative when $`A` is commutative,
+and complete when $`\mathbb{k}` and $`A` are complete and $`A` is a regular normed algebra. Although
+the space of continuous $`\mathbb{k}`-linear maps from $`A` to $`A` carries no ambient adjoint in
+general, every operator $`z \cdot id + L_a` and its formal conjugate
+$`\operatorname{star}(z) \cdot id + L_{\operatorname{star}(a)}` satisfy the $`A`-valued adjoint
+identity
+$`\operatorname{star}((z \cdot id + L_a)(x)) \cdot y = \operatorname{star}(x) \cdot ((\operatorname{star}(z) \cdot id + L_{\operatorname{star}(a)})(y))`.
+When right multiplication on $`A` is faithful (faithfulness ({name}`FaithfulSMul`) of the action of
+$`A^{mop}` on $`A`, in particular whenever {name}`IsProperStar` for A), this adjoint is uniquely
+determined by the operator itself—even when $`A` is unital or zero—equipping
+{forward}`Unitization.LeftAction` for 𝕜 and $`A` with {name}`StarRing` and {name}`StarModule`
+structures and the nonunital $`\star`-homomorphism {forward}`Unitization.LeftAction.Lmul` (which is
+isometric when $`A` is regular). When $`A` has no two-sided identity, {name}`Unitization.starLift`
+of {forward (full := Unitization.LeftAction.Lmul)}`Lmul` upgrades to
+{forward}`Unitization.starAlgEquivLeftAction`, a $`\mathbb{k}`-linear $`\star`-algebra equivalence
+from {forward_lean}`Unitization 𝕜 A` onto {forward}`Unitization.LeftAction` for 𝕜 and $`A`, which
+is isometric when $`A` is a complete regular normed algebra.
 
 ## References
 
-* B. Blackadar, *Operator Algebras*, Section II.1.2 (unitization).
-* The minimal norm and the algebra lifts used here are Mathlib's `Unitization.norm_eq_sup`,
-  `Unitization.lift`, and `Unitization.starLift`.
+* B. Blackadar, _Operator Algebras_, Section II.1.2 (unitization).
+* The minimal norm and the algebra lifts used here are Mathlib's {name}`Unitization.norm_eq_sup`,
+  {name}`Unitization.lift`, and {name}`Unitization.starLift`.
 -/
 
 public section
@@ -68,8 +81,9 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalSeminormedRin
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
 variable (𝕜 A) in
-/-- The right action of `Unitization 𝕜 A` on `A` by bounded linear operators, sending `(z, a)` to
-`z • id + R_a`. It is `𝕜`-linear and antimultiplicative (`Unitization.rightAction_mul`). -/
+/-- The right action of {lean}`Unitization 𝕜 A` on {lean}`A` by bounded linear operators, sending
+$`(z, a)` to $`z \cdot id + R_a`. It is {lean}`𝕜`-linear and antimultiplicative
+({forward}`Unitization.rightAction_mul`). -/
 noncomputable def rightAction : Unitization 𝕜 A →ₗ[𝕜] A →L[𝕜] A where
   toFun u := u.fst • ContinuousLinearMap.id 𝕜 A + (mul 𝕜 A).flip u.snd
   map_add' u v := by simp [add_smul, add_add_add_comm]
@@ -79,16 +93,17 @@ noncomputable def rightAction : Unitization 𝕜 A →ₗ[𝕜] A →L[𝕜] A w
 theorem rightAction_apply (u : Unitization 𝕜 A) :
     rightAction 𝕜 A u = u.fst • ContinuousLinearMap.id 𝕜 A + (mul 𝕜 A).flip u.snd := (rfl)
 
-/-- The right action of `Unitization 𝕜 A` reverses multiplication order:
-`rightAction 𝕜 A (u * v) = rightAction 𝕜 A v * rightAction 𝕜 A u`. -/
+/-- The right action of {lean}`Unitization 𝕜 A` reverses multiplication order:
+{lean}`rightAction 𝕜 A (u * v) = rightAction 𝕜 A v * rightAction 𝕜 A u`. -/
 theorem rightAction_mul (u v : Unitization 𝕜 A) :
     rightAction 𝕜 A (u * v) = rightAction 𝕜 A v * rightAction 𝕜 A u := by
   ext b
   simp [mul_smul, smul_add, mul_add, add_mul, mul_assoc]
   abel
 
-/-- When `A` has a left identity `e`, the scalar term `z • id` equals `L_{z • e}`, so the image
-of `Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A)` coincides with the range of left multiplication. -/
+/-- When {lean}`A` has a left identity {lean}`e`, the scalar term $`z \cdot id` equals
+$`L_{z \cdot e}`, so the image of {lean}`Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A)` coincides with
+the range of left multiplication. -/
 theorem range_lift_Lmul_of_left_identity {e : A} (he : ∀ b : A, e * b = b) :
     Set.range (lift (NonUnitalAlgHom.Lmul 𝕜 A)) = Set.range (mul 𝕜 A) := by
   ext T
@@ -100,8 +115,9 @@ theorem range_lift_Lmul_of_left_identity {e : A} (he : ∀ b : A, e * b = b) :
   · rintro ⟨a, rfl⟩
     exact ⟨a, by simp⟩
 
-/-- When `A` has a right identity `e`, the scalar term `z • id` equals `R_{z • e}`, so the image
-of `Unitization.rightAction 𝕜 A` coincides with the range of right multiplication. -/
+/-- When {lean}`A` has a right identity {lean}`e`, the scalar term $`z \cdot id` equals
+$`R_{z \cdot e}`, so the image of {lean}`Unitization.rightAction 𝕜 A` coincides with the range of
+right multiplication. -/
 theorem range_rightAction_of_right_identity {e : A} (he : ∀ b : A, b * e = b) :
     Set.range (rightAction 𝕜 A) = Set.range (mul 𝕜 A).flip := by
   ext T
@@ -113,8 +129,9 @@ theorem range_rightAction_of_right_identity {e : A} (he : ∀ b : A, b * e = b) 
   · rintro ⟨a, rfl⟩
     exact ⟨a, by simp⟩
 
-/-- When left multiplication on `A` is faithful, the left action of `Unitization 𝕜 A` is injective
-if and only if `A` has no two-sided identity; neither completeness nor an involution is needed. -/
+/-- When left multiplication on {lean}`A` is faithful, the left action of {lean}`Unitization 𝕜 A` is
+injective if and only if {lean}`A` has no two-sided identity; neither completeness nor an involution
+is needed. -/
 theorem injective_lift_Lmul_iff [FaithfulSMul A A] :
     Function.Injective (lift (NonUnitalAlgHom.Lmul 𝕜 A)) ↔
       ¬ ∃ e : A, ∀ b : A, e * b = b ∧ b * e = b := by
@@ -177,7 +194,7 @@ theorem norm_fst_le_norm_lift_Lmul [StarMul A]
   norm_fst_le_norm_lift_Lmul_of_no_left_identity (mt TauCeti.exists_left_identity_iff.mp hA) u
 
 /-- For a complete normed algebra without a right identity, the scalar coordinate is bounded by
-the operator norm of `Unitization.rightAction 𝕜 A u`. -/
+the operator norm of {lean}`Unitization.rightAction 𝕜 A u`. -/
 theorem norm_fst_le_norm_rightAction_of_no_right_identity
     (hA : ¬ ∃ e : A, ∀ b : A, b * e = b) (u : Unitization 𝕜 A) :
     ‖u.fst‖ ≤ ‖rightAction 𝕜 A u‖ := by
@@ -194,7 +211,7 @@ theorem norm_fst_le_norm_rightAction_of_no_right_identity
   simpa [MulOpposite.norm_unop] using (rightAction 𝕜 A u).le_opNorm y.unop
 
 /-- For a complete normed algebra with an antimultiplicative involution and no two-sided identity,
-the scalar coordinate is bounded by the operator norm of `Unitization.rightAction 𝕜 A u`. -/
+the scalar coordinate is bounded by the operator norm of {lean}`Unitization.rightAction 𝕜 A u`. -/
 theorem norm_fst_le_norm_rightAction [StarMul A]
     (hA : ¬ ∃ e : A, ∀ b : A, e * b = b ∧ b * e = b) (u : Unitization 𝕜 A) :
     ‖u.fst‖ ≤ ‖rightAction 𝕜 A u‖ :=
@@ -214,15 +231,15 @@ theorem norm_lift_Lmul
   exact (max_eq_right (norm_fst_le_norm_lift_Lmul_of_no_left_identity
     (mt FaithfulSMul.exists_left_identity_iff.mp hA) u)).symm
 
-/-- When `A` has no two-sided identity, the left action embeds the minimal unitization
-isometrically into the bounded operators on `A`. -/
+/-- When {lean}`A` has no two-sided identity, the left action embeds the minimal unitization
+isometrically into the bounded operators on {lean}`A`. -/
 theorem isometry_lift_Lmul
     (hA : ¬ ∃ e : A, ∀ b : A, e * b = b ∧ b * e = b) :
     Isometry (lift (NonUnitalAlgHom.Lmul 𝕜 A)) :=
   AddMonoidHomClass.isometry_of_norm _ (norm_lift_Lmul hA)
 
 /-- For any complete regular normed algebra over a complete field, the left-action image of
-`Unitization 𝕜 A` in `A →L[𝕜] A` is closed, whether or not `A` has an identity. -/
+{lean}`Unitization 𝕜 A` in {lean}`A →L[𝕜] A` is closed, whether or not {lean}`A` has an identity. -/
 theorem isClosed_range_lift_Lmul [CompleteSpace 𝕜] :
     IsClosed (Set.range (lift (NonUnitalAlgHom.Lmul 𝕜 A))) := by
   by_cases hA : ∃ e : A, ∀ b : A, e * b = b ∧ b * e = b
@@ -234,8 +251,8 @@ theorem isClosed_range_lift_Lmul [CompleteSpace 𝕜] :
 end Regular
 
 /-- For any complete normed algebra over a complete field whose opposite algebra is regular, the
-right-action image of `Unitization 𝕜 A` in `A →L[𝕜] A` is closed, whether or not `A` has an
-identity. -/
+right-action image of {lean}`Unitization 𝕜 A` in {lean}`A →L[𝕜] A` is closed, whether or not
+{lean}`A` has an identity. -/
 theorem isClosed_range_rightAction [CompleteSpace 𝕜] [RegularNormedAlgebra 𝕜 Aᵐᵒᵖ] :
     IsClosed (Set.range (rightAction 𝕜 A)) := by
   let e : (A →L[𝕜] A) ≃L[𝕜] (Aᵐᵒᵖ →L[𝕜] Aᵐᵒᵖ) :=
@@ -264,15 +281,15 @@ section Unital
 
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [SeminormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- On an already unital algebra `A`, the left action of `Unitization 𝕜 A` factors as the
-collapsing map `(z, a) ↦ z • 1 + a` followed by the unital left regular representation
-`AlgHom.Lmul 𝕜 A`. -/
+/-- On an already unital algebra {lean}`A`, the left action of {lean}`Unitization 𝕜 A` factors as
+the collapsing map $`(z, a) \mapsto z \cdot 1 + a` followed by the unital left regular
+representation {lean}`AlgHom.Lmul 𝕜 A`. -/
 theorem lift_Lmul_eq_Lmul_comp :
     lift (NonUnitalAlgHom.Lmul 𝕜 A) = (AlgHom.Lmul 𝕜 A).comp (lift (NonUnitalAlgHom.id 𝕜 A)) :=
   algHom_ext'' fun a ↦ by ext b; simp
 
-/-- On an already unital algebra `A`, the left-action subalgebra of `Unitization 𝕜 A` coincides
-with the left regular representation `(AlgHom.Lmul 𝕜 A).range`. -/
+/-- On an already unital algebra {lean}`A`, the left-action subalgebra of {lean}`Unitization 𝕜 A`
+coincides with the left regular representation {lean}`(AlgHom.Lmul 𝕜 A).range`. -/
 theorem range_lift_Lmul_eq_range_Lmul :
     (lift (NonUnitalAlgHom.Lmul 𝕜 A)).range = (AlgHom.Lmul 𝕜 A).range := by
   ext T
@@ -283,8 +300,8 @@ theorem range_lift_Lmul_eq_range_Lmul :
   · rintro ⟨a, rfl⟩
     exact ⟨a, by simp⟩
 
-/-- On an already unital algebra `A`, an element `(z, a)` of `Unitization 𝕜 A` acts as zero on the
-left if and only if `a = -algebraMap 𝕜 A z`. -/
+/-- On an already unital algebra {lean}`A`, an element $`(z, a)` of {lean}`Unitization 𝕜 A` acts as
+zero on the left if and only if $`a = -\operatorname{algebraMap}(\mathbb{k}, A, z)`. -/
 theorem mem_ker_lift_Lmul_iff (u : Unitization 𝕜 A) :
     u ∈ RingHom.ker (lift (NonUnitalAlgHom.Lmul 𝕜 A) : Unitization 𝕜 A →+* (A →L[𝕜] A)) ↔
       u.snd = -algebraMap 𝕜 A u.fst := by
@@ -292,8 +309,8 @@ theorem mem_ker_lift_Lmul_iff (u : Unitization 𝕜 A) :
     ← map_zero (AlgHom.Lmul 𝕜 A), (AlgHom.Lmul_injective 𝕜 A).eq_iff]
   exact ⟨fun h ↦ eq_neg_of_add_eq_zero_right (by simpa using h), fun h ↦ by simp [h]⟩
 
-/-- On an already unital algebra `A`, the kernel of the left action of `Unitization 𝕜 A` is
-`{(z, -z • 1) : z ∈ 𝕜}`. -/
+/-- On an already unital algebra {lean}`A`, the kernel of the left action of {lean}`Unitization 𝕜 A`
+is $`\{(z, -z \cdot 1) : z \in \mathbb{k}\}`. -/
 theorem ker_lift_Lmul_eq_range :
     (RingHom.ker (lift (NonUnitalAlgHom.Lmul 𝕜 A) : Unitization 𝕜 A →+* (A →L[𝕜] A)) :
         Set (Unitization 𝕜 A)) =
@@ -316,12 +333,13 @@ section SeminormedSubsingleton
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalSeminormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [Subsingleton A]
 
-/-- On a subsingleton algebra, every element of `Unitization 𝕜 A` acts as the zero operator. -/
+/-- On a subsingleton algebra, every element of {lean}`Unitization 𝕜 A` acts as the zero operator.
+-/
 theorem lift_Lmul_eq_zero_of_subsingleton (u : Unitization 𝕜 A) :
     lift (NonUnitalAlgHom.Lmul 𝕜 A) u = 0 :=
   Subsingleton.elim _ _
 
-/-- On a subsingleton algebra, the left-action image of `Unitization 𝕜 A` is `{0}`. -/
+/-- On a subsingleton algebra, the left-action image of {lean}`Unitization 𝕜 A` is $`\{0\}`. -/
 theorem range_lift_Lmul_eq_singleton_zero_of_subsingleton :
     Set.range (lift (NonUnitalAlgHom.Lmul 𝕜 A)) = {0} := by
   ext T
@@ -329,7 +347,7 @@ theorem range_lift_Lmul_eq_singleton_zero_of_subsingleton :
   exact ⟨fun _ ↦ trivial, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
 /-- On a subsingleton algebra over a nontrivially normed field, the left action of
-`Unitization 𝕜 A` is not injective. -/
+{lean}`Unitization 𝕜 A` is not injective. -/
 theorem not_injective_lift_Lmul_of_subsingleton :
     ¬ Function.Injective (lift (NonUnitalAlgHom.Lmul 𝕜 A)) := by
   intro hinj
@@ -351,7 +369,8 @@ theorem norm_eq_norm_fst_of_subsingleton (u : Unitization 𝕜 A) : ‖u‖ = �
   rw [norm_eq_sup, Subsingleton.elim (algebraMap 𝕜 (A →L[𝕜] A) u.fst + mul 𝕜 A u.snd) 0,
     norm_zero, max_eq_left (norm_nonneg _)]
 
-/-- On a subsingleton normed algebra, the scalar projection `fun u ↦ u.fst` is an isometry. -/
+/-- On a subsingleton normed algebra, the scalar projection {lean}`fun u : Unitization 𝕜 A ↦ u.fst`
+is an isometry. -/
 theorem isometry_fst_of_subsingleton : Isometry (fun u : Unitization 𝕜 A ↦ u.fst) :=
   isometry_iff_dist_eq.mpr fun u v ↦ by
     rw [dist_eq_norm, dist_eq_norm, sub_eq_add_neg, sub_eq_add_neg,
@@ -363,8 +382,8 @@ end Subsingleton
 
 section Adjoint
 
-/-- Every left-action operator `lift (NonUnitalAlgHom.Lmul 𝕜 A) u` and its formal conjugate at
-`star u` are mutually adjoint with respect to `(x, y) ↦ star x * y`. -/
+/-- Every left-action operator {lean}`lift (NonUnitalAlgHom.Lmul 𝕜 A) u` and its formal conjugate at
+{lean}`star u` are mutually adjoint with respect to {lean}`fun (x y : A) ↦ star x * y`. -/
 theorem star_lift_Lmul_apply_mul {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [Star 𝕜]
     [NonUnitalSeminormedRing A] [StarRing A] [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A]
     [SMulCommClass 𝕜 A A] [StarModule 𝕜 A] (u : Unitization 𝕜 A) (x y : A) :
@@ -373,9 +392,9 @@ theorem star_lift_Lmul_apply_mul {𝕜 A : Type*} [NontriviallyNormedField 𝕜]
   simp [Algebra.algebraMap_eq_smul_one, star_add, star_smul, star_mul, add_mul, mul_add,
     smul_mul_assoc, mul_smul_comm, mul_assoc]
 
-/-- When right multiplication on `A` is faithful (`FaithfulSMul Aᵐᵒᵖ A`), the left action of
-`star u` depends only on the operator `lift (NonUnitalAlgHom.Lmul 𝕜 A) u`, without assuming
-completeness or absence of an identity. -/
+/-- When right multiplication on {lean}`A` is faithful ({lean}`FaithfulSMul Aᵐᵒᵖ A`), the left
+action of {lean}`star u` depends only on the operator {lean}`lift (NonUnitalAlgHom.Lmul 𝕜 A) u`,
+without assuming completeness or absence of an identity. -/
 theorem lift_Lmul_star_eq_of_eq {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [Star 𝕜]
     [NonUnitalSeminormedRing A] [StarRing A] [FaithfulSMul Aᵐᵒᵖ A] [NormedSpace 𝕜 A]
     [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [StarModule 𝕜 A] {u v : Unitization 𝕜 A}
@@ -389,11 +408,11 @@ theorem lift_Lmul_star_eq_of_eq {𝕜 A : Type*} [NontriviallyNormedField 𝕜] 
 
 end Adjoint
 
-/-- The unital operator-norm subalgebra `{z • id + L_a : z ∈ 𝕜, a ∈ A}` of `A →L[𝕜] A` generated
-by the identity and left multiplications, realized as the subtype of
-`(Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A)).range`. Its `Ring`, `Module`, `Algebra`,
-`SeminormedRing` (and `NormedRing`), and `NormedAlgebra` structures are inherited from
-`Subalgebra`. -/
+/-- The unital operator-norm subalgebra $`\{z \cdot id + L_a : z \in \mathbb{k}, a \in A\}` of
+{lean}`A →L[𝕜] A` generated by the identity and left multiplications, realized as the subtype of
+{lean}`(Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A)).range`. Its {name}`Ring`, {name}`Module`,
+{name}`Algebra`, {name}`SeminormedRing` (and {name}`NormedRing`), and {name}`NormedAlgebra`
+structures are inherited from {name}`Subalgebra`. -/
 abbrev LeftAction (𝕜 A : Type*) [NontriviallyNormedField 𝕜] [NonUnitalSeminormedRing A]
     [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] : Type _ :=
   (lift (NonUnitalAlgHom.Lmul 𝕜 A)).range
@@ -405,8 +424,8 @@ section Normed
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- When `𝕜` and `A` are complete and `A` is regular, `LeftAction 𝕜 A` is complete in the
-inherited operator norm. -/
+/-- When {lean}`𝕜` and {lean}`A` are complete and {lean}`A` is regular, {lean}`LeftAction 𝕜 A` is
+complete in the inherited operator norm. -/
 instance instCompleteSpace [CompleteSpace 𝕜] [RegularNormedAlgebra 𝕜 A] [CompleteSpace A] :
     CompleteSpace (LeftAction 𝕜 A) :=
   ((AlgHom.coe_range (lift (NonUnitalAlgHom.Lmul 𝕜 A))).symm ▸
@@ -419,8 +438,8 @@ section CommSeminormed
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalSeminormedCommRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- When `A` is commutative, `LeftAction 𝕜 A` is a commutative seminormed ring even though the
-ambient endomorphism ring `A →L[𝕜] A` need not be commutative. -/
+/-- When {lean}`A` is commutative, {lean}`LeftAction 𝕜 A` is a commutative seminormed ring even
+though the ambient endomorphism ring {lean}`A →L[𝕜] A` need not be commutative. -/
 noncomputable instance instSeminormedCommRing : SeminormedCommRing (LeftAction 𝕜 A) :=
   { (inferInstance : SeminormedRing (LeftAction 𝕜 A)) with
     mul_comm := fun S T ↦ by
@@ -436,8 +455,8 @@ section CommNormed
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedCommRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- When `A` is a commutative normed ring, `LeftAction 𝕜 A` is a commutative normed ring even
-though the ambient endomorphism ring `A →L[𝕜] A` need not be commutative. -/
+/-- When {lean}`A` is a commutative normed ring, {lean}`LeftAction 𝕜 A` is a commutative normed ring
+even though the ambient endomorphism ring {lean}`A →L[𝕜] A` need not be commutative. -/
 noncomputable instance instNormedCommRing : NormedCommRing (LeftAction 𝕜 A) :=
   { (inferInstance : NormedRing (LeftAction 𝕜 A)) with
     mul_comm := instSeminormedCommRing.mul_comm }
@@ -454,22 +473,24 @@ section StarOp
 
 variable [Star 𝕜] [StarModule 𝕜 A]
 
-/-- On an algebra with faithful right multiplication, `star` on `LeftAction 𝕜 A` is transported
-along the surjection `lift (NonUnitalAlgHom.Lmul 𝕜 A)` (`lift_Lmul_star_eq_of_eq`). -/
+/-- On an algebra with faithful right multiplication, {name}`star` on {lean}`LeftAction 𝕜 A` is
+transported along the surjection {lean}`lift (NonUnitalAlgHom.Lmul 𝕜 A)`
+({name}`lift_Lmul_star_eq_of_eq`). -/
 noncomputable instance instStar : Star (LeftAction 𝕜 A) where
   star T := ⟨lift (NonUnitalAlgHom.Lmul 𝕜 A) (star ((AlgHom.mem_range _).mp T.property).choose),
     (lift (NonUnitalAlgHom.Lmul 𝕜 A)).mem_range_self _⟩
 
-/-- For any preimage `u` of `T` under `lift (NonUnitalAlgHom.Lmul 𝕜 A)`, the transported
-involution on `LeftAction 𝕜 A` evaluates in `A →L[𝕜] A` as the left action of `star u`. -/
+/-- For any preimage {lean}`u` of {lean}`T` under {lean}`lift (NonUnitalAlgHom.Lmul 𝕜 A)`, the
+transported involution on {lean}`LeftAction 𝕜 A` evaluates in {lean}`A →L[𝕜] A` as the left action
+of {lean}`star u`. -/
 theorem coe_star_of_eq {T : LeftAction 𝕜 A} {u : Unitization 𝕜 A}
     (hu : lift (NonUnitalAlgHom.Lmul 𝕜 A) u = (T : A →L[𝕜] A)) :
     ((star T : LeftAction 𝕜 A) : A →L[𝕜] A) = lift (NonUnitalAlgHom.Lmul 𝕜 A) (star u) :=
   -- `instStar` above defines `↑(star T)` as the left action of `star` of the chosen preimage.
   lift_Lmul_star_eq_of_eq (((AlgHom.mem_range _).mp T.property).choose_spec.trans hu.symm)
 
-/-- Every operator in `LeftAction 𝕜 A` and its involution are mutually adjoint for
-`(x, y) ↦ star x * y`. -/
+/-- Every operator in {lean}`LeftAction 𝕜 A` and its involution are mutually adjoint for
+{lean}`fun (x y : A) ↦ star x * y`. -/
 theorem star_apply_mul (T : LeftAction 𝕜 A) (x y : A) :
     star ((T : A →L[𝕜] A) x) * y = star x * ((star T : LeftAction 𝕜 A) : A →L[𝕜] A) y := by
   obtain ⟨u, hu⟩ := (AlgHom.mem_range _).mp T.property
@@ -517,7 +538,7 @@ instance instStarModule : StarModule 𝕜 (LeftAction 𝕜 A) where
     rw [coe_star_of_eq hcu, StarModule.star_smul, map_smul, SetLike.val_smul, coe_star_of_eq hu]
 
 variable (𝕜 A) in
-/-- Left multiplication as a nonunital `⋆`-algebra homomorphism into `LeftAction 𝕜 A`. -/
+/-- Left multiplication as a nonunital $`\star`-algebra homomorphism into {lean}`LeftAction 𝕜 A`. -/
 noncomputable def Lmul : A →⋆ₙₐ[𝕜] LeftAction 𝕜 A where
   toFun a := ⟨mul 𝕜 A a, (AlgHom.mem_range _).mpr ⟨a, by simp⟩⟩
   map_smul' c a := Subtype.ext (map_smul (NonUnitalAlgHom.Lmul 𝕜 A) c a)
@@ -533,34 +554,35 @@ noncomputable def Lmul : A →⋆ₙₐ[𝕜] LeftAction 𝕜 A where
 @[simp]
 theorem coe_Lmul (a : A) : ((Lmul 𝕜 A a : LeftAction 𝕜 A) : A →L[𝕜] A) = mul 𝕜 A a := (rfl)
 
-/-- Left multiplication into `LeftAction 𝕜 A` is an isometry in any regular seminormed algebra. -/
+/-- Left multiplication into {lean}`LeftAction 𝕜 A` is an isometry in any regular seminormed
+algebra. -/
 theorem isometry_Lmul [RegularNormedAlgebra 𝕜 A] :
     Isometry (Lmul 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm (Lmul 𝕜 A).toNonUnitalAlgHom fun _ ↦ by simp
 
-/-- The underlying algebra homomorphism of `Unitization.starLift (LeftAction.Lmul 𝕜 A)` equals
-`(lift (NonUnitalAlgHom.Lmul 𝕜 A)).rangeRestrict`. -/
+/-- The underlying algebra homomorphism of {lean}`Unitization.starLift (LeftAction.Lmul 𝕜 A)` equals
+{lean}`(lift (NonUnitalAlgHom.Lmul 𝕜 A)).rangeRestrict`. -/
 theorem toAlgHom_starLift_Lmul :
     (starLift (Lmul 𝕜 A)).toAlgHom = (lift (NonUnitalAlgHom.Lmul 𝕜 A)).rangeRestrict :=
   algHom_ext'' fun a ↦ Subtype.ext (by simp)
 
-/-- Coercing `Unitization.starLift (LeftAction.Lmul 𝕜 A) u` into `A →L[𝕜] A` agrees with the
-algebra lift `Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A) u`. -/
+/-- Coercing {lean}`Unitization.starLift (LeftAction.Lmul 𝕜 A) u` into {lean}`A →L[𝕜] A` agrees with
+the algebra lift {lean}`Unitization.lift (NonUnitalAlgHom.Lmul 𝕜 A) u`. -/
 theorem coe_starLift_Lmul_eq_lift_Lmul (u : Unitization 𝕜 A) :
     ((starLift (Lmul 𝕜 A) u : LeftAction 𝕜 A) : A →L[𝕜] A) =
       lift (NonUnitalAlgHom.Lmul 𝕜 A) u := by
   rw [← StarAlgHom.coe_toAlgHom, toAlgHom_starLift_Lmul, AlgHom.coe_codRestrict]
 
-/-- Evaluating `Unitization.starLift (LeftAction.Lmul 𝕜 A)` in `A →L[𝕜] A` produces
-`u.fst • id + L_{u.snd}`. -/
+/-- Evaluating {lean}`Unitization.starLift (LeftAction.Lmul 𝕜 A)` in {lean}`A →L[𝕜] A` produces
+$`\operatorname{fst}(u) \cdot id + L_{\operatorname{snd}(u)}`. -/
 theorem coe_starLift_Lmul (u : Unitization 𝕜 A) :
     ((starLift (Lmul 𝕜 A) u : LeftAction 𝕜 A) : A →L[𝕜] A) =
       u.fst • ContinuousLinearMap.id 𝕜 A + mul 𝕜 A u.snd := by
   rw [coe_starLift_Lmul_eq_lift_Lmul, lift_apply, NonUnitalAlgHom.toAlgHom_apply,
     Algebra.algebraMap_eq_smul_one, ContinuousLinearMap.one_def, NonUnitalAlgHom.coe_Lmul]
 
-/-- The `⋆`-lift of `LeftAction.Lmul 𝕜 A` maps `Unitization 𝕜 A` surjectively onto
-`LeftAction 𝕜 A`. -/
+/-- The $`\star`-lift of {lean}`LeftAction.Lmul 𝕜 A` maps {lean}`Unitization 𝕜 A` surjectively onto
+{lean}`LeftAction 𝕜 A`. -/
 theorem starLift_Lmul_surjective :
     Function.Surjective (starLift (Lmul 𝕜 A)) := by
   intro T
@@ -581,9 +603,9 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜] [NonUni
   [SMulCommClass 𝕜 A A] [StarModule 𝕜 A]
 
 variable (𝕜) in
-/-- When `A` is a seminormed star algebra with faithful right multiplication and no two-sided
-identity, `Unitization.starLift (LeftAction.Lmul 𝕜 A)` is a `⋆`-algebra equivalence onto
-`LeftAction 𝕜 A`. -/
+/-- When {lean}`A` is a seminormed star algebra with faithful right multiplication and no two-sided
+identity, {lean}`Unitization.starLift (LeftAction.Lmul 𝕜 A)` is a $`\star`-algebra equivalence onto
+{lean}`LeftAction 𝕜 A`. -/
 noncomputable def starAlgEquivLeftAction
     (hA : ¬ ∃ e : A, ∀ b : A, e * b = b ∧ b * e = b) :
     Unitization 𝕜 A ≃⋆ₐ[𝕜] LeftAction 𝕜 A :=
@@ -630,8 +652,8 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [StarRing 𝕜] [NonUni
   [StarRing A] [FaithfulSMul Aᵐᵒᵖ A] [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A]
   [SMulCommClass 𝕜 A A] [StarModule 𝕜 A] [RegularNormedAlgebra 𝕜 A] [CompleteSpace A]
 
-/-- When `A` is a complete regular normed star algebra with faithful right multiplication and no
-two-sided identity, `Unitization.starAlgEquivLeftAction` preserves norms. -/
+/-- When {lean}`A` is a complete regular normed star algebra with faithful right multiplication and
+no two-sided identity, {name}`Unitization.starAlgEquivLeftAction` preserves norms. -/
 theorem norm_starAlgEquivLeftAction
     (hA : ¬ ∃ e : A, ∀ b : A, e * b = b ∧ b * e = b) (u : Unitization 𝕜 A) :
     ‖starAlgEquivLeftAction 𝕜 hA u‖ = ‖u‖ := by
@@ -639,8 +661,8 @@ theorem norm_starAlgEquivLeftAction
     toStarAlgHom_starAlgEquivLeftAction, LeftAction.coe_starLift_Lmul_eq_lift_Lmul,
     norm_lift_Lmul hA u]
 
-/-- When `A` is a complete regular normed star algebra with faithful right multiplication and no
-two-sided identity, `Unitization.starAlgEquivLeftAction` is an isometry. -/
+/-- When {lean}`A` is a complete regular normed star algebra with faithful right multiplication and
+no two-sided identity, {name}`Unitization.starAlgEquivLeftAction` is an isometry. -/
 theorem isometry_starAlgEquivLeftAction
     (hA : ¬ ∃ e : A, ∀ b : A, e * b = b ∧ b * e = b) :
     Isometry (starAlgEquivLeftAction 𝕜 hA) :=

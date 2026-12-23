@@ -8,40 +8,45 @@ module
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 import Mathlib.Analysis.Convex.StrictConvexBetween
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries of a ball into a strictly convex space
 
-Let `A : V → W` be a map between real normed spaces, with `W` strictly convex. If `A` fixes the
-origin and preserves the distance between any two points of the ball of radius `ρ > 0` about the
-origin, then `A` agrees on that ball with a linear isometry `V →ₗᵢ[ℝ] W`
-(`TauCeti.exists_linearIsometry_eqOn_ball`). No surjectivity is assumed.
+Let $`A : V \to W` be a map between real normed spaces, with $`W` strictly convex. If $`A` fixes the
+origin and preserves the distance between any two points of the ball of radius $`\rho > 0` about the
+origin, then $`A` agrees on that ball with a linear isometry from $`V` to $`W`
+({forward}`TauCeti.exists_linearIsometry_eqOn_ball`). No surjectivity is assumed.
 
 This is the local form of the fact that an isometry into a strictly convex space is affine
-(`Isometry.affineIsometryOfStrictConvexSpace`). Strict convexity forces `A (t • v) = t • A v` for
-`t ∈ [0, 1]`, since `A (t • v)` lies metrically between `A 0 = 0` and `A v`. The map
-`v ↦ s⁻¹ • A (s • v)` therefore does not depend on the scale `s > 0` once `s • v` lies in the ball,
-and it is an isometry of all of `V`, to which the global theorem applies.
+({name}`Isometry.affineIsometryOfStrictConvexSpace`). Strict convexity forces
+$`A (t \cdot v) = t \cdot A v` for $`t \in [0, 1]`, since $`A (t \cdot v)` lies metrically between
+$`A(0) = 0` and $`A v`. The map $`v \mapsto s^{-1} \cdot A (s \cdot v)` therefore does not depend on
+the scale $`s > 0` once $`s \cdot v` lies in the ball, and it is an isometry of all of $`V`, to
+which the global theorem applies.
 
 It applies to a map defined only near the origin, such as a map between tangent spaces obtained
 from a distance-preserving map of Riemannian manifolds through normal coordinates. Such a map is
 first shown to preserve distances on a ball: one which scales along rays there and changes
 distances near the origin by factors arbitrarily close to one preserves them on the whole ball
-(`TauCeti.dist_eq_of_forall_norm_sub_bounds`, which needs no strict convexity).
+({forward}`TauCeti.dist_eq_of_forall_norm_sub_bounds`, which needs no strict convexity).
 
 ## Main results
 
-* `TauCeti.dist_eq_of_forall_norm_sub_bounds`: a map scaling along rays with distortion
+* {forward}`TauCeti.dist_eq_of_forall_norm_sub_bounds`: a map scaling along rays with distortion
   arbitrarily close to one near the origin preserves distances on the ball.
-* `TauCeti.apply_smul_of_forall_dist_eq`: a map fixing the origin and preserving distances on a
-  ball scales along rays, when the target is strictly convex.
-* `TauCeti.exists_linearIsometry_eqOn_ball`: such a map agrees on the ball with a linear isometry.
-* `TauCeti.exists_eventuallyEq_linearIsometry_add_of_mem_nhds`: a map preserving distances
+* {forward}`TauCeti.apply_smul_of_forall_dist_eq`: a map fixing the origin and preserving distances
+  on a ball scales along rays, when the target is strictly convex.
+* {forward}`TauCeti.exists_linearIsometry_eqOn_ball`: such a map agrees on the ball with a linear
+  isometry.
+* {forward}`TauCeti.exists_eventuallyEq_linearIsometry_add_of_mem_nhds`: a map preserving distances
   on a neighborhood agrees there locally with a translated linear isometry.
 
 ## References for the neighborhood version
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2 (Case 2).
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2 (Case 2).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -57,7 +62,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] {A : V → W} {ρ : ℝ}
 
 /-- A map between normed spaces which scales along rays on a ball, and which near the origin
-changes distances by at most any factor `c > 1` in either direction, preserves distances on that
+changes distances by at most any factor $`c > 1` in either direction, preserves distances on that
 ball. -/
 theorem dist_eq_of_forall_norm_sub_bounds
     (hsmul : ∀ v ∈ ball (0 : V) ρ, ∀ t ∈ Icc (0 : ℝ) 1, A (t • v) = t • A v)
@@ -91,7 +96,8 @@ theorem dist_eq_of_forall_norm_sub_bounds
 variable [StrictConvexSpace ℝ W]
 
 /-- A map fixing the origin and preserving distances on a ball about it scales along rays: in a
-strictly convex space, `A (t • v)` is the point between `0` and `A v` at the right distances. -/
+strictly convex space, {lean}`A (t • v)` is the point between $`0` and {lean}`A v` at the right
+distances. -/
 theorem apply_smul_of_forall_dist_eq (h0 : A 0 = 0)
     (hA : ∀ x ∈ ball (0 : V) ρ, ∀ y ∈ ball (0 : V) ρ,
       dist (A x) (A y) = dist x y) {v : V} (hv : v ∈ ball (0 : V) ρ) {t : ℝ}
@@ -106,8 +112,8 @@ theorem apply_smul_of_forall_dist_eq (h0 : A 0 = 0)
       Real.norm_of_nonneg (sub_nonneg.2 ht.2)])
   rw [h, h0, AffineMap.lineMap_apply_module, smul_zero, zero_add]
 
-/-- Under the hypotheses of `apply_smul_of_forall_dist_eq`, the rescaled value
-`s⁻¹ • A (s • v)` does not depend on the admissible scale `s`. -/
+/-- Under the hypotheses of {name}`apply_smul_of_forall_dist_eq`, the rescaled value
+{lean}`s⁻¹ • A (s • v)` does not depend on the admissible scale {lean}`s`. -/
 private theorem inv_smul_apply_smul_eq (h0 : A 0 = 0)
     (hA : ∀ x ∈ ball (0 : V) ρ, ∀ y ∈ ball (0 : V) ρ,
       dist (A x) (A y) = dist x y) {v : V} {s s' : ℝ} (hs : 0 < s)
@@ -120,9 +126,10 @@ private theorem inv_smul_apply_smul_eq (h0 : A 0 = 0)
     ⟨div_nonneg hs.le hs'.le, div_le_one_of_le₀ h hs'.le⟩, smul_smul, inv_mul_eq_div,
     div_div_cancel_left₀ hs.ne']
 
-/-- **A map preserving distances on a ball about the origin is linear there.** If `A : V → W`
-fixes the origin and preserves distances between points of the ball of radius `ρ > 0` about the
-origin, and `W` is strictly convex, then `A` agrees on that ball with a linear isometry. -/
+/-- *A map preserving distances on a ball about the origin is linear there.* If $`A : V \to W` fixes
+the origin and preserves distances between points of the ball of radius $`\rho > 0` about the
+origin, and {lean}`W` is strictly convex, then {lean}`A` agrees on that ball with a linear isometry.
+-/
 theorem exists_linearIsometry_eqOn_ball (hρ : 0 < ρ) (h0 : A 0 = 0)
     (hA : ∀ x ∈ ball (0 : V) ρ, ∀ y ∈ ball (0 : V) ρ,
       dist (A x) (A y) = dist x y) :

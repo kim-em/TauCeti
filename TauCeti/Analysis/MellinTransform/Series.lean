@@ -9,10 +9,12 @@ public import TauCeti.Analysis.MellinTransform
 
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 
+set_option doc.verso true
+
 /-!
 # Mellin transforms of series of dilates
 
-Absolute summability in the weighted `L¹` norm permits a Mellin transform to be taken term by
+Absolute summability in the weighted $`L^1` norm permits a Mellin transform to be taken term by
 term. For a sum of dilates of a single kernel, the integrability test then reduces to a series
 in the dilation parameters, as in Mellin representations of Dirichlet series.
 -/
@@ -27,7 +29,7 @@ namespace TauCeti
 variable {ι E : Type*} [Countable ι] [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
 /-- The Mellin transform of a series converges absolutely and equals the sum of the transforms
-if the individual Mellin integrands are integrable and their `L¹` norms are summable. -/
+if the individual Mellin integrands are integrable and their $`L^1` norms are summable. -/
 theorem hasMellin_tsum {f : ι → ℝ → E} {s : ℂ} (hf : ∀ i, MellinConvergent (f i) s)
     (hs : Summable fun i ↦ ∫ t : ℝ in Ioi 0, ‖(t : ℂ) ^ (s - 1) • f i t‖) :
     HasMellin (fun t ↦ ∑' i, f i t) s (∑' i, mellin (f i) s) := by
@@ -60,7 +62,7 @@ open TauCeti
 variable {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
 /-- Dilations of a common Mellin kernel can be integrated term by term if the norms of the
-scaled coefficients are summable. Each positive dilation `a i` contributes `(a i)^(-s)`. -/
+scaled coefficients are summable. Each positive dilation $`a(i)` contributes $`(a i)^{-s}`. -/
 theorem tsum_smul_comp_mul_right {f : ℝ → E} {s : ℂ} {m : E} (h : HasMellin f s m)
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) {c : ι → ℂ}
     (hc : Summable fun i ↦ ‖c i‖ * a i ^ (-s.re)) :

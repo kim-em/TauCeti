@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normed star subgroups
 
-Any additive subgroup closed under the involution of a `NormedStarGroup` inherits the restricted
-`NormedStarGroup` structure (`StarMemClass.instNormedStarGroup`).
+Any additive subgroup closed under the involution of a {name}`NormedStarGroup` inherits the
+restricted {name}`NormedStarGroup` structure ({forward}`StarMemClass.instNormedStarGroup`).
 -/
 
 public section
 
-/-- Any additive subgroup closed under the involution of a `NormedStarGroup` inherits the
-`NormedStarGroup` structure. -/
+/-- Any additive subgroup closed under the involution of a {name}`NormedStarGroup` inherits the
+{name}`NormedStarGroup` structure. -/
 instance StarMemClass.instNormedStarGroup {S E : Type*} [SeminormedAddCommGroup E]
     [StarAddMonoid E] [NormedStarGroup E] [SetLike S E] [AddSubgroupClass S E] [StarMemClass S E]
     (s : S) : NormedStarGroup s where

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.MellinTransform
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+
 /-!
 # Bounds for Mellin transforms on closed strips
 
@@ -47,8 +49,8 @@ theorem MellinConvergent.of_re_mem_Icc {E : Type*} [NormedAddCommGroup E]
   · filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioi] with u hu
     exact norm_mellinIntegrand_le_on_strip (f u) hu hs
 
-/-- Absolute convergence at `a` and `b` bounds the Mellin transform on the entire strip
-`a ≤ Re s ≤ b`. -/
+/-- Absolute convergence at {lean}`a` and {lean}`b` bounds the Mellin transform on the entire strip
+$`a \le \operatorname{Re} s \le b`. -/
 theorem MellinConvergent.exists_norm_mellin_le_on_strip {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℝ → E} {a b : ℝ}
     (ha : MellinConvergent f a) (hb : MellinConvergent f b) :

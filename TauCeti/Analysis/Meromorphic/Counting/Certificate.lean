@@ -7,34 +7,39 @@ module
 
 public import TauCeti.Analysis.Meromorphic.Counting.Basic
 public import TauCeti.Analysis.Complex.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Certified lists of zeros in a rectangle
 
-A numerical verification of the zeros of a meromorphic function in a rectangle `R` usually
-produces a finite list of small rectangles `B₁, …, Bₖ` inside `R` together with multiplicities
-`m₁, …, mₖ`, and checks by contour integration that `Bᵢ` contains exactly `mᵢ` zeros and `R`
-exactly `m₁ + ⋯ + mₖ`. `TauCeti.HasZerosInRects f U z w Bs ms` is the statement that such a
-certificate is correct for the closed rectangle `Complex.Rectangle z w`, with rectangles given by
-pairs of opposite corners. Nothing here proves a numerical fact: the predicate is the meaning
-of a certificate, and its consequences are what a numerical certificate buys.
+A numerical verification of the zeros of a meromorphic function in a rectangle $`R` usually produces
+a finite list of small rectangles $`B_1, \ldots, B_k` inside $`R` together with multiplicities
+$`m_1, \ldots, m_k`, and checks by contour integration that $`B_i` contains exactly $`m_i` zeros and
+$`R` exactly $`m_1 + \cdots + m_k`. {forward}`TauCeti.HasZerosInRects` applied to $`f`, $`U`, $`z`,
+$`w`, $`Bs` and $`ms` is the statement that such a certificate is correct for the closed rectangle
+{forward_lean}`Complex.Rectangle z w`, with rectangles given by pairs of opposite corners. Nothing
+here proves a numerical fact: the predicate is the meaning of a certificate, and its consequences
+are what a numerical certificate buys.
 
-Multiplicities are natural numbers, the function has no pole in `R`, and it has neither a zero
-nor a pole on the frontier of `R` or of any `Bᵢ`. These conditions are what make the certificate
+Multiplicities are natural numbers, the function has no pole in $`R`, and it has neither a zero
+nor a pole on the frontier of $`R` or of any $`B_i`. These conditions are what make the certificate
 informative: with signed counts an omitted zero could cancel an omitted pole, and a zero on a
 shared edge of two rectangles would be counted twice.
 
 ## Main results
 
-* `TauCeti.HasZerosInRects.exists_mem_interior`: every zero of `f` in `R` lies in the interior
-  of some rectangle of the certificate.
-* `TauCeti.HasZerosInRects.divisorCount_eq_sum`: the signed count of `R`, which a contour
+* {forward}`TauCeti.HasZerosInRects.exists_mem_interior`: every zero of $`f` in $`R` lies in the
+  interior of some rectangle of the certificate.
+* {forward}`TauCeti.HasZerosInRects.divisorCount_eq_sum`: the signed count of $`R`, which a contour
   integral computes, is the sum of the multiplicities.
-* `TauCeti.HasZerosInRects.of_rectangle_subset`, `TauCeti.HasZerosInRects.of_forall₂_subset`:
-  the outer rectangle may be shrunk, and each certified rectangle replaced by a smaller one with
-  the same count; `TauCeti.HasZerosInRects.meromorphicOrderAt_frontier_of_rectangle_subset`: `f`
-  has order `0` on the frontier of a shrunken outer rectangle.
-* `TauCeti.not_hasZerosInRects_of_meromorphicOrderAt_ne_zero`: no certificate exists for a
+* {forward}`TauCeti.HasZerosInRects.of_rectangle_subset`,
+  {forward}`TauCeti.HasZerosInRects.of_forall₂_subset`: the outer rectangle may be shrunk, and each
+  certified rectangle replaced by a smaller one with the same count;
+  {forward}`TauCeti.HasZerosInRects.meromorphicOrderAt_frontier_of_rectangle_subset`: $`f` has order
+  $`0` on the frontier of a shrunken outer rectangle.
+* {forward}`TauCeti.not_hasZerosInRects_of_meromorphicOrderAt_ne_zero`: no certificate exists for a
   rectangle with a zero or a pole on its frontier.
 -/
 
@@ -47,12 +52,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {f : ℂ → E} {U : Set ℂ} {z w z' w' ρ : ℂ} {Bs Bs' : List (ℂ × ℂ)} {ms : List ℕ}
 
-/-- The certified rectangles `Bs`, with multiplicities `ms`, account for all zeros of `f` in the
-closed rectangle `Rectangle z w`. Each rectangle is given by a pair of opposite corners. The
-conditions are: `f` is meromorphic on `U ⊇ Rectangle z w` without poles in the rectangle; each
-`Bᵢ` lies in the rectangle and their interiors are pairwise disjoint; `f` has order `0` on the
-frontier of the rectangle and of each `Bᵢ`; the zero count of `Bᵢ` is `mᵢ`; and the zero count of
-the rectangle is the sum of the `mᵢ`. -/
+/-- The certified rectangles {lean}`Bs`, with multiplicities {lean}`ms`, account for all zeros of
+{lean}`f` in the closed rectangle {lean}`Rectangle z w`. Each rectangle is given by a pair of
+opposite corners. The conditions are: {lean}`f` is meromorphic on {lean}`U ⊇ Rectangle z w` without
+poles in the rectangle; each $`B_i` lies in the rectangle and their interiors are pairwise disjoint;
+{lean}`f` has order $`0` on the frontier of the rectangle and of each $`B_i`; the zero count of
+$`B_i` is $`m_i`; and the zero count of the rectangle is the sum of the $`m_i`. -/
 structure HasZerosInRects (f : ℂ → E) (U : Set ℂ) (z w : ℂ) (Bs : List (ℂ × ℂ))
     (ms : List ℕ) : Prop where
   meromorphicOn : MeromorphicOn f U
@@ -77,7 +82,7 @@ namespace HasZerosInRects
 variable (h : HasZerosInRects f U z w Bs ms)
 include h
 
-/-- The divisor of `f` has finite support in a subset of the certified rectangle. -/
+/-- The divisor of {lean}`f` has finite support in a subset of the certified rectangle. -/
 private theorem finite_support {S : Set ℂ} (hS : S ⊆ Rectangle z w) :
     (S ∩ Function.support (fun s ↦ (MeromorphicOn.divisor f U s).toNat)).Finite :=
   zeroCount_support_finite <| MeromorphicOn.divisor_finite_inter_support_of_isCompact
@@ -99,7 +104,7 @@ private theorem sum_zeroCount_interior :
   congr 1
   exact List.map_congr_left fun B hB ↦ h.zeroCount_interior_of_mem hB
 
-/-- **Coverage.** Every zero of `f` in the rectangle lies in the interior of a certified
+/-- *Coverage.* Every zero of {lean}`f` in the rectangle lies in the interior of a certified
 rectangle. -/
 theorem exists_mem_interior (hρ : ρ ∈ Rectangle z w)
     (hpos : 0 < MeromorphicOn.divisor f U ρ) :
@@ -126,8 +131,8 @@ computes, is the sum of the certified multiplicities. -/
 theorem divisorCount_eq_sum : divisorCount f U (Rectangle z w) = ms.sum := by
   rw [divisorCount_eq_zeroCount h.divisor_nonneg, h.zeroCount_eq_sum]
 
-/-- **Order on the frontier of a smaller rectangle.** If a smaller rectangle contains all
-certified rectangles, then `f` has order `0` on its frontier. -/
+/-- *Order on the frontier of a smaller rectangle.* If a smaller rectangle contains all
+certified rectangles, then {lean}`f` has order $`0` on its frontier. -/
 theorem meromorphicOrderAt_frontier_of_rectangle_subset (hsub : Rectangle z' w' ⊆ Rectangle z w)
     (hBs : ∀ B ∈ Bs, Rectangle B.1 B.2 ⊆ Rectangle z' w') :
     ∀ s ∈ frontier (Rectangle z' w'), meromorphicOrderAt f s = 0 := by
@@ -157,7 +162,7 @@ theorem meromorphicOrderAt_frontier_of_rectangle_subset (hsub : Rectangle z' w' 
   obtain ⟨B, hB, hsB⟩ := h.exists_mem_interior hsR hpos
   exact hs.2 (interior_mono (hBs B hB) hsB)
 
-/-- **Stability under shrinking the rectangle.** The certificate remains valid on a smaller
+/-- *Stability under shrinking the rectangle.* The certificate remains valid on a smaller
 rectangle containing all certified rectangles. -/
 theorem of_rectangle_subset (hsub : Rectangle z' w' ⊆ Rectangle z w)
     (hBs : ∀ B ∈ Bs, Rectangle B.1 B.2 ⊆ Rectangle z' w') :
@@ -177,9 +182,9 @@ theorem of_rectangle_subset (hsub : Rectangle z' w' ⊆ Rectangle z w)
     obtain ⟨B, hB, hsB⟩ := h.exists_mem_interior hs.1 (by omega)
     exact hs.2 (hBs B hB (interior_subset hsB))
 
-/-- **Stability under shrinking the certified rectangles.** Each certified rectangle may be
-replaced by a smaller one with the same zero count, provided `f` has order `0` on the frontiers
-of the new rectangles. -/
+/-- *Stability under shrinking the certified rectangles.* Each certified rectangle may be replaced
+by a smaller one with the same zero count, provided {lean}`f` has order $`0` on the frontiers of the
+new rectangles. -/
 theorem of_forall₂_subset
     (hBs : List.Forall₂ (fun B' B ↦ Rectangle B'.1 B'.2 ⊆ Rectangle B.1 B.2) Bs' Bs)
     (hfr : ∀ B ∈ Bs', ∀ s ∈ frontier (Rectangle B.1 B.2), meromorphicOrderAt f s = 0)

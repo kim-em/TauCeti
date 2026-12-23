@@ -12,30 +12,37 @@ public import TauCeti.Topology.FilledHull
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of complementary components and filled hulls under inversion
 
-Inverting a closed set `K` in a normed division ring `𝕜` of real dimension greater than one via
-`z ↦ (z - a₀)⁻¹` about a point `a₀ ∉ filledHull K` carries the punctured component of `Kᶜ`
-containing `a₀` into the unbounded component of the inverted complement containing `0`
-(`IsClosed.image_inv_sub_sdiff_singleton_subset_connectedComponentIn_zero`), so `0` lies outside the
-filled hull of the inverted set (`IsClosed.zero_notMem_filledHull_image_inv_sub`). Consequently, any
-pole set meeting `connectedComponentIn Kᶜ x` for all `x ∈ filledHull K \ K` maps (after removing
-`a₀`) to a set meeting every bounded connected component of the inverted complement
-(`IsClosed.image_inv_sub_inter_connectedComponentIn_nonempty`).
+Inverting a closed set $`K` in a normed division ring $`\mathbb{k}` of real dimension greater than
+one via $`z \mapsto (z - a_0)^{-1}` about a point $`a_0 \notin \operatorname{filledHull}(K)` carries
+the punctured component of $`K^c` containing $`a_0` into the unbounded component of the inverted
+complement containing $`0`
+({forward}`IsClosed.image_inv_sub_sdiff_singleton_subset_connectedComponentIn_zero`), so $`0` lies
+outside the filled hull of the inverted set
+({forward}`IsClosed.zero_notMem_filledHull_image_inv_sub`). Consequently, any pole set meeting
+$`\operatorname{connectedComponentIn}(K^c, x)` for all
+$`x \in \operatorname{filledHull}(K) \setminus K` maps (after removing $`a_0`) to a set meeting
+every bounded connected component of the inverted complement
+({forward}`IsClosed.image_inv_sub_inter_connectedComponentIn_nonempty`).
 
 ## Main results
 
-* `IsClosed.image_inv_sub_sdiff_singleton_subset_connectedComponentIn_zero`: the punctured
-  component of `a₀ ∉ filledHull K` in `Kᶜ` maps into the complementary component of `0` under
-  inversion about `a₀`.
-* `IsClosed.zero_notMem_filledHull_image_inv_sub`: `0` lies outside the filled hull of the
-  inversion of a closed set `K` about a point `a₀ ∉ filledHull K`.
-* `IsClosed.image_inv_sub_inter_connectedComponentIn_nonempty`: if `A` meets
-  `connectedComponentIn Kᶜ x` for every `x ∈ filledHull K \ K` and `a₀ ∉ filledHull K`, then
-  `(fun z ↦ (z - a₀)⁻¹) '' (A \ {a₀})` meets every bounded complementary component of
-  `(fun z ↦ (z - a₀)⁻¹) '' K`.
+* {forward}`IsClosed.image_inv_sub_sdiff_singleton_subset_connectedComponentIn_zero`: the punctured
+  component of $`a_0 \notin \operatorname{filledHull}(K)` in $`K^c` maps into the complementary
+  component of $`0` under inversion about $`a_0`.
+* {forward}`IsClosed.zero_notMem_filledHull_image_inv_sub`: $`0` lies outside the filled hull of the
+  inversion of a closed set $`K` about a point $`a_0 \notin \operatorname{filledHull}(K)`.
+* {forward}`IsClosed.image_inv_sub_inter_connectedComponentIn_nonempty`: if $`A` meets
+  $`\operatorname{connectedComponentIn}(K^c, x)` for every
+  $`x \in \operatorname{filledHull}(K) \setminus K` and $`a_0 \notin \operatorname{filledHull}(K)`,
+  then $`\{(z - a_0)^{-1} \mid z \in A \setminus \{a_0\}\}` meets every bounded complementary
+  component of $`\{(z - a_0)^{-1} \mid z \in K\}`.
 -/
 
 public section
@@ -44,10 +51,10 @@ open Bornology Filter Metric Set Topology
 
 namespace TauCeti
 
-/-- Under inversion `z ↦ (z - a₀)⁻¹` about a point `a₀` in the unbounded complementary component of
-a closed set `K` in a normed division ring of real dimension greater than one, the image of
-`connectedComponentIn Kᶜ a₀ \ {a₀}` lies in the component of `0` in
-`((fun z ↦ (z - a₀)⁻¹) '' K)ᶜ`. -/
+/-- Under inversion $`z \mapsto (z - a_0)^{-1}` about a point {lean}`a₀` in the unbounded
+complementary component of a closed set {lean}`K` in a normed division ring of real dimension
+greater than one, the image of {lean}`connectedComponentIn Kᶜ a₀ \ {a₀}` lies in the component of
+$`0` in {lean}`((fun z ↦ (z - a₀)⁻¹) '' K)ᶜ`. -/
 theorem _root_.IsClosed.image_inv_sub_sdiff_singleton_subset_connectedComponentIn_zero {𝕜 : Type*}
     [NormedDivisionRing 𝕜] [NormedSpace ℝ 𝕜] (hrank : 1 < Module.rank ℝ 𝕜) {K : Set 𝕜} {a₀ : 𝕜}
     (hK : IsClosed K) (ha₀ : a₀ ∉ filledHull K) :
@@ -73,9 +80,9 @@ theorem _root_.IsClosed.image_inv_sub_sdiff_singleton_subset_connectedComponentI
     (sdiff_subset.trans (connectedComponentIn_subset Kᶜ a₀)) (fun h ↦ h.2 rfl)
     hD_sdiff_unbdd h0K'
 
-/-- Under inversion `z ↦ (z - a₀)⁻¹` about a point `a₀` in the unbounded complementary component of
-a closed set `K` in a normed division ring of real dimension greater than one, `0` lies outside the
-filled hull of `(fun z ↦ (z - a₀)⁻¹) '' K`. -/
+/-- Under inversion $`z \mapsto (z - a_0)^{-1}` about a point {lean}`a₀` in the unbounded
+complementary component of a closed set {lean}`K` in a normed division ring of real dimension
+greater than one, $`0` lies outside the filled hull of {lean}`(fun z ↦ (z - a₀)⁻¹) '' K`. -/
 theorem _root_.IsClosed.zero_notMem_filledHull_image_inv_sub {𝕜 : Type*} [NormedDivisionRing 𝕜]
     [NormedSpace ℝ 𝕜] (hrank : 1 < Module.rank ℝ 𝕜) {K : Set 𝕜} {a₀ : 𝕜} (hK : IsClosed K)
     (ha₀ : a₀ ∉ filledHull K) :
@@ -92,10 +99,11 @@ theorem _root_.IsClosed.zero_notMem_filledHull_image_inv_sub {𝕜 : Type*} [Nor
     fun hb ↦ (isBounded_image_inv_sub_iff (U := D \ {a₀}) fun h ↦ h.2 rfl).mp hb ha₀_cl
   exact mem_filledHull_iff.not.mpr fun hbd ↦ hImg_unbdd (hbd.subset hD_sub)
 
-/-- If `A` meets `connectedComponentIn Kᶜ x` for every `x ∈ filledHull K \ K` for a closed set `K`
-in a normed division ring of real dimension greater than one and `a₀ ∉ filledHull K`, then under
-the inversion `z ↦ (z - a₀)⁻¹` the set `(fun z ↦ (z - a₀)⁻¹) '' (A \ {a₀})` meets every bounded
-connected component of `((fun z ↦ (z - a₀)⁻¹) '' K)ᶜ`. -/
+/-- If {lean}`A` meets $`\operatorname{connectedComponentIn}(K^c, x)` for every
+$`x \in \operatorname{filledHull}(K) \setminus K` for a closed set {lean}`K` in a normed division
+ring of real dimension greater than one and {lean}`a₀ ∉ filledHull K`, then under the inversion
+$`z \mapsto (z - a_0)^{-1}` the set {lean}`(fun z ↦ (z - a₀)⁻¹) '' (A \ {a₀})` meets every bounded
+connected component of {lean}`((fun z ↦ (z - a₀)⁻¹) '' K)ᶜ`. -/
 theorem _root_.IsClosed.image_inv_sub_inter_connectedComponentIn_nonempty {𝕜 : Type*}
     [NormedDivisionRing 𝕜] [NormedSpace ℝ 𝕜] (hrank : 1 < Module.rank ℝ 𝕜)
     {K A : Set 𝕜} {a₀ : 𝕜} (hK : IsClosed K) (ha₀ : a₀ ∉ filledHull K)

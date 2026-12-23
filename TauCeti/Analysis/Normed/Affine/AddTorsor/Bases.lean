@@ -11,24 +11,29 @@ public import Mathlib.Topology.Algebra.ContinuousAffineMap
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.LinearAlgebra.AffineSpace.Basis
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous barycentric coordinates of an affinely independent family
 
-An affinely independent finite family `p` of points of a real normed space has continuous
-barycentric coordinates: continuous affine functions `f i` on the whole space which read off the
-weight of `p i` in every affine combination of `p`
-(`AffineIndependent.exists_continuousAffineMap_apply_affineCombination`).
+An affinely independent finite family $`p` of points of a real normed space has continuous
+barycentric coordinates: continuous affine functions $`f(i)` on the whole space which read off the
+weight of $`p(i)` in every affine combination of $`p`
+({forward}`AffineIndependent.exists_continuousAffineMap_apply_affineCombination`).
 
-Mathlib's `continuous_barycentric_coord` gives this when the ambient space is finite-dimensional,
-via an affine basis of the whole space. Here the ambient space is arbitrary: the algebraic
-coordinates of an affine basis extending `p` need not be continuous, but their linear parts are
-continuous on the finite-dimensional span of `p`, so the Hahn–Banach theorem
-(`exists_extension_norm_eq`) extends them to continuous functionals on the whole space.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Affine.AddTorsorBases")}`continuous_barycentric_coord`
+gives this when the ambient space is finite-dimensional, via an affine basis of the whole space.
+Here the ambient space is arbitrary: the algebraic coordinates of an affine basis extending $`p`
+need not be continuous, but their linear parts are continuous on the finite-dimensional span of
+$`p`, so the Hahn–Banach theorem ({name}`exists_extension_norm_eq`) extends them to continuous
+functionals on the whole space.
 
 ## Main results
 
-* `AffineIndependent.exists_continuousAffineMap_apply_affineCombination`: continuous affine
+* {forward}`AffineIndependent.exists_continuousAffineMap_apply_affineCombination`: continuous affine
   functions reading off the weights of affine combinations of an affinely independent finite
   family in a real normed space.
 -/
@@ -39,10 +44,10 @@ open Set Finset
 
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ι → E}
 
-/-- **Continuous barycentric coordinates.** An affinely independent finite family `p` in a real
-normed space has continuous affine coordinate functions `f i` on the whole space: `f i` reads off
-the weight of `p i` in every affine combination of `p`, and so takes the value `1` at `p i` and
-`0` at the other points of the family. -/
+/-- *Continuous barycentric coordinates.* An affinely independent finite family {lean}`p` in a real
+normed space has continuous affine coordinate functions $`f(i)` on the whole space: $`f(i)` reads
+off the weight of $`p(i)` in every affine combination of {lean}`p`, and so takes the value $`1` at
+$`p(i)` and $`0` at the other points of the family. -/
 theorem AffineIndependent.exists_continuousAffineMap_apply_affineCombination
     (hp : AffineIndependent ℝ p) :
     ∃ f : ι → E →ᴬ[ℝ] ℝ, (∀ w : ι → ℝ, ∑ j, w j = 1 → ∀ i,

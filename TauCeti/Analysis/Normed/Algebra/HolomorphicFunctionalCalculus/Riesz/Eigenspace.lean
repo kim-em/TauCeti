@@ -13,34 +13,38 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import TauCeti.LinearAlgebra.Dimension.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz idempotents and generalized eigenspaces
 
-Let `T` be a bounded operator on a complex Banach space and `K` a clopen part of its spectrum,
-with Riesz idempotent `P = rieszIdempotent T K`. A generalized eigenvector of `T` for a scalar `ν`
-lies in the range of `P` when `ν` belongs to `K` or is not a spectral value
-(`ContinuousLinearMap.maxGenEigenspace_le_range_rieszIdempotent`), and in its kernel when `ν` is
-a spectral value outside `K` (`ContinuousLinearMap.maxGenEigenspace_le_ker_rieszIdempotent`).
+Let $`T` be a bounded operator on a complex Banach space and $`K` a clopen part of its spectrum,
+with Riesz idempotent $`P = \operatorname{rieszIdempotent}(T, K)`. A generalized eigenvector of $`T`
+for a scalar $`\nu` lies in the range of $`P` when $`\nu` belongs to $`K` or is not a spectral value
+({forward}`ContinuousLinearMap.maxGenEigenspace_le_range_rieszIdempotent`), and in its kernel when
+$`\nu` is a spectral value outside $`K`
+({forward}`ContinuousLinearMap.maxGenEigenspace_le_ker_rieszIdempotent`).
 
-When the range of `P` is finite dimensional, much more is true. The range is invariant under `T`,
-and every point `ν` of `K` is an eigenvalue of the restriction of `T` to it: otherwise
-`(ν - T) P + (1 - P)` would be bijective, so `ν` could not lie in `K`. Hence `K` is finite
-(`ContinuousLinearMap.finite_of_finiteDimensional_range_rieszIdempotent`), the range of `P` is
-the sum of the generalized eigenspaces of `T` for the points of `K`
-(`ContinuousLinearMap.range_rieszIdempotent_eq_iSup_maxGenEigenspace`), and its dimension is the
-sum of their dimensions, the algebraic multiplicities of these eigenvalues
-(`ContinuousLinearMap.finrank_range_rieszIdempotent_eq_finsum_finrank_maxGenEigenspace`).
+When the range of $`P` is finite dimensional, much more is true. The range is invariant under $`T`,
+and every point $`\nu` of $`K` is an eigenvalue of the restriction of $`T` to it: otherwise
+$`(\nu - T) P + (1 - P)` would be bijective, so $`\nu` could not lie in $`K`. Hence $`K` is finite
+({forward}`ContinuousLinearMap.finite_of_finiteDimensional_range_rieszIdempotent`), the range of
+$`P` is the sum of the generalized eigenspaces of $`T` for the points of $`K`
+({forward}`ContinuousLinearMap.range_rieszIdempotent_eq_iSup_maxGenEigenspace`), and its dimension
+is the sum of their dimensions, the algebraic multiplicities of these eigenvalues
+({forward}`ContinuousLinearMap.finrank_range_rieszIdempotent_eq_finsum_finrank_maxGenEigenspace`).
 
-No compactness of `T` is assumed. These facts turn statements about the rank of Riesz
+No compactness of $`T` is assumed. These facts turn statements about the rank of Riesz
 idempotents into statements about eigenvalues counted with algebraic multiplicity: this is how
 the conservation of the rank of the spectral projection under norm perturbation gives the
 conservation of algebraic multiplicity in the spectral approximation of compact operators.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, second edition, III §6.4–6.5.
-* D. Boffi, *Finite element approximation of eigenvalue problems*, Acta Numerica 19 (2010),
+* T. Kato, _Perturbation Theory for Linear Operators_, second edition, III §6.4–6.5.
+* D. Boffi, _Finite element approximation of eigenvalue problems_, Acta Numerica 19 (2010),
   1–120, Theorem 9.1.
 -/
 
@@ -53,9 +57,10 @@ namespace ContinuousLinearMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   (T : E →L[ℂ] E) (K : Clopens (spectrum ℂ T))
 
-/-- **Generalized eigenvectors lie in the range of a Riesz idempotent.** If the scalar `ν`
-belongs to the part `K` of the spectrum of `T` whenever it is a spectral value, then every
-generalized eigenvector of `T` for `ν` lies in the range of the Riesz idempotent of `K`. -/
+/-- *Generalized eigenvectors lie in the range of a Riesz idempotent.* If the scalar {lean}`ν`
+belongs to the part {lean}`K` of the spectrum of {lean}`T` whenever it is a spectral value, then
+every generalized eigenvector of {lean}`T` for {lean}`ν` lies in the range of the Riesz idempotent
+of {lean}`K`. -/
 theorem maxGenEigenspace_le_range_rieszIdempotent {ν : ℂ}
     (hν : ∀ x : spectrum ℂ T, (x : ℂ) = ν → x ∈ K) :
     maxGenEigenspace (T : E →ₗ[ℂ] E) ν ≤ (rieszIdempotent T K).range := by
@@ -92,8 +97,8 @@ theorem maxGenEigenspace_le_range_rieszIdempotent {ν : ℂ}
   rw [_root_.sub_apply, one_apply_eq_self, sub_eq_zero] at h1
   exact ⟨x, h1.symm⟩
 
-/-- A generalized eigenvector of `T` for a spectral value outside the part `K` of the spectrum
-lies in the kernel of the Riesz idempotent of `K`. -/
+/-- A generalized eigenvector of {lean}`T` for a spectral value outside the part {lean}`K` of the
+spectrum lies in the kernel of the Riesz idempotent of {lean}`K`. -/
 theorem maxGenEigenspace_le_ker_rieszIdempotent {ν : ℂ}
     (hν : ν ∉ ((↑) '' (K : Set (spectrum ℂ T)) : Set ℂ)) :
     maxGenEigenspace (T : E →ₗ[ℂ] E) ν ≤ (rieszIdempotent T K).ker := by
@@ -102,7 +107,7 @@ theorem maxGenEigenspace_le_ker_rieszIdempotent {ν : ℂ}
 
 section FiniteDimensional
 
-/-- The range of a Riesz idempotent of `T` is invariant under `T`. -/
+/-- The range of a Riesz idempotent of {lean}`T` is invariant under {lean}`T`. -/
 private theorem mapsTo_range_rieszIdempotent :
     ∀ x ∈ (rieszIdempotent T K).range, T x ∈ (rieszIdempotent T K).range :=
   (mem_invtSubmodule_iff_forall_mem_of_mem _).mp
@@ -110,9 +115,10 @@ private theorem mapsTo_range_rieszIdempotent :
 
 variable [FiniteDimensional ℂ (rieszIdempotent T K).range]
 
-/-- On a finite-dimensional range of the Riesz idempotent of `K`, every point of `K` is an
-eigenvalue of `T`: otherwise `(x - T) P + (1 - P)` would be bijective, hence a unit, which by
-`TauCeti.isUnit_sub_mul_rieszIdempotent_add_iff` happens only for `x` outside `K`. -/
+/-- On a finite-dimensional range of the Riesz idempotent of {lean}`K`, every point of {lean}`K` is
+an eigenvalue of {lean}`T`: otherwise $`(x - T) P + (1 - P)` would be bijective, hence a unit, which
+by {name}`TauCeti.isUnit_sub_mul_rieszIdempotent_add_iff` happens only for {lean}`x` outside
+{lean}`K`. -/
 private theorem hasEigenvalue_restrict_range_rieszIdempotent {x : spectrum ℂ T} (hx : x ∈ K) :
     HasEigenvalue ((T : E →ₗ[ℂ] E).restrict (mapsTo_range_rieszIdempotent T K)) (x : ℂ) := by
   set P := rieszIdempotent T K
@@ -151,15 +157,16 @@ private theorem hasEigenvalue_restrict_range_rieszIdempotent {x : spectrum ℂ T
     simp only [map_add, map_sub, hPP, hPv, sub_self, add_zero, hv']
     abel
 
-/-- **A part of the spectrum with a finite-rank Riesz idempotent is finite.** If the Riesz
-idempotent of the part `K` of the spectrum of `T` has finite rank, then `K` is a finite set. -/
+/-- *A part of the spectrum with a finite-rank Riesz idempotent is finite.* If the Riesz idempotent
+of the part {lean}`K` of the spectrum of {lean}`T` has finite rank, then {lean}`K` is a finite set.
+-/
 theorem finite_of_finiteDimensional_range_rieszIdempotent : (K : Set (spectrum ℂ T)).Finite :=
   ((finite_hasEigenvalue _).preimage Subtype.val_injective.injOn).subset fun _ hx ↦
     hasEigenvalue_restrict_range_rieszIdempotent T K hx
 
-/-- **The range of a finite-rank Riesz idempotent is spanned by generalized eigenvectors.** If the
-Riesz idempotent of the part `K` of the spectrum of `T` has finite rank, its range is the sum of
-the generalized eigenspaces of `T` for the points of `K`. -/
+/-- *The range of a finite-rank Riesz idempotent is spanned by generalized eigenvectors.* If the
+Riesz idempotent of the part {lean}`K` of the spectrum of {lean}`T` has finite rank, its range is
+the sum of the generalized eigenspaces of {lean}`T` for the points of {lean}`K`. -/
 theorem range_rieszIdempotent_eq_iSup_maxGenEigenspace :
     (rieszIdempotent T K).range = ⨆ ν ∈ ((↑) '' (K : Set (spectrum ℂ T)) : Set ℂ),
       maxGenEigenspace (T : E →ₗ[ℂ] E) ν := by
@@ -179,9 +186,10 @@ theorem range_rieszIdempotent_eq_iSup_maxGenEigenspace :
   · rintro _ ⟨x, hx, rfl⟩
     exact maxGenEigenspace_le_range_rieszIdempotent T K fun y hy ↦ Subtype.ext hy ▸ hx
 
-/-- **The rank of a finite-rank Riesz idempotent is a sum of algebraic multiplicities.** If the
-Riesz idempotent of the part `K` of the spectrum of `T` has finite rank, this rank is the sum,
-over the points `ν` of `K`, of the dimensions of the generalized eigenspaces of `T` for `ν`. -/
+/-- *The rank of a finite-rank Riesz idempotent is a sum of algebraic multiplicities.* If the Riesz
+idempotent of the part {lean}`K` of the spectrum of {lean}`T` has finite rank, this rank is the sum,
+over the points $`\nu` of {lean}`K`, of the dimensions of the generalized eigenspaces of {lean}`T`
+for $`\nu`. -/
 theorem finrank_range_rieszIdempotent_eq_finsum_finrank_maxGenEigenspace :
     finrank ℂ (rieszIdempotent T K).range = ∑ᶠ ν ∈ ((↑) '' (K : Set (spectrum ℂ T)) : Set ℂ),
       finrank ℂ (maxGenEigenspace (T : E →ₗ[ℂ] E) ν) := by

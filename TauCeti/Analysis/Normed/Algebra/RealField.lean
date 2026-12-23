@@ -9,30 +9,36 @@ public import Mathlib.Analysis.Normed.Algebra.GelfandMazur
 
 import TauCeti.Analysis.AbsoluteValue.Complex
 import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric embeddings of real normed fields
 
-By the real Gelfand–Mazur theorem (`NormedAlgebra.Real.nonempty_algEquiv_or`), every field `F` that
-is a normed `ℝ`-algebra is isomorphic as an `ℝ`-algebra either to `ℝ` or to `ℂ`. Combining
-`AlgEquiv.norm_map` with the rigidity of absolute values on `ℂ` restricting to `|·|` on `ℝ`
-(`AbsoluteValue.eq_norm_of_apply_ofReal`) shows that every `ℝ`-algebra equivalence `F ≃ₐ[ℝ] ℝ`
-(from a seminormed `ℝ`-algebra with `‖1‖ = 1`) or `F ≃ₐ[ℝ] ℂ` (from a normed `ℝ`-algebra with
-multiplicative norm) preserves the norm (`AlgEquiv.abs_apply_of_real`,
-`AlgEquiv.norm_apply_of_complex`), and hence is an isometry (`AlgEquiv.isometry`,
-`AlgEquiv.isometry_of_complex`).
+By the real Gelfand–Mazur theorem ({name}`NormedAlgebra.Real.nonempty_algEquiv_or`), every field
+$`F` that is a normed $`\mathbb{R}`-algebra is isomorphic as an $`\mathbb{R}`-algebra either to
+$`\mathbb{R}` or to $`\mathbb{C}`. Combining {name}`AlgEquiv.norm_map` with the rigidity of absolute
+values on $`\mathbb{C}` restricting to $`|\cdot|` on $`\mathbb{R}`
+({name}`AbsoluteValue.eq_norm_of_apply_ofReal`) shows that every $`\mathbb{R}`-algebra equivalence
+$`F \simeq_{\mathbb{R}\text{-alg}} \mathbb{R}` (from a seminormed $`\mathbb{R}`-algebra with
+$`\|1\| = 1`) or $`F \simeq_{\mathbb{R}\text{-alg}} \mathbb{C}` (from a normed $`\mathbb{R}`-algebra
+with multiplicative norm) preserves the norm ({forward}`AlgEquiv.abs_apply_of_real`,
+{forward}`AlgEquiv.norm_apply_of_complex`), and hence is an isometry ({name}`AlgEquiv.isometry`,
+{forward}`AlgEquiv.isometry_of_complex`).
 
-Consequently every normed field `F` over `ℝ` admits a norm-preserving `ℝ`-algebra homomorphism
-`F →ₐ[ℝ] ℂ` (`NormedAlgebra.Real.exists_algHom_complex_norm_eq`). More generally, any normed field
-equipped with a norm-preserving ring homomorphism `ℝ →+* E` admits a norm-preserving ring
-homomorphism `E →+* ℂ` compatible with `ℝ →+* ℂ`
-(`RingHom.exists_comp_eq_ofRealHom_and_norm_eq`). Applied to the completion of a field at an
-absolute value lying over an infinite place, this produces a complex embedding realizing that
+Consequently every normed field $`F` over $`\mathbb{R}` admits a norm-preserving
+$`\mathbb{R}`-algebra homomorphism from $`F` to $`\mathbb{C}`
+({forward}`NormedAlgebra.Real.exists_algHom_complex_norm_eq`). More generally, any normed field
+equipped with a norm-preserving ring homomorphism from $`\mathbb{R}` to $`E` admits a
+norm-preserving ring homomorphism from $`E` to $`\mathbb{C}` compatible with {lean}`ℝ →+* ℂ`
+({forward}`RingHom.exists_comp_eq_ofRealHom_and_norm_eq`). Applied to the completion of a field at
+an absolute value lying over an infinite place, this produces a complex embedding realizing that
 absolute value.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press, 2006,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press, 2006,
   §1.2 (Theorem 1.2.4, Ostrowski's theorem).
 -/
 
@@ -40,15 +46,15 @@ public section
 
 namespace AlgEquiv
 
-/-- Every `ℝ`-algebra equivalence from a seminormed `ℝ`-algebra `F` with `‖1‖ = 1` to `ℝ` sends
-`x` to a real number of absolute value `‖x‖`. -/
+/-- Every $`\mathbb{R}`-algebra equivalence from a seminormed $`\mathbb{R}`-algebra {lean}`F` with
+$`\|1\| = 1` to $`\mathbb{R}` sends {lean}`x` to a real number of absolute value $`\|x\|`. -/
 @[simp]
 theorem abs_apply_of_real {F : Type*} [SeminormedRing F] [NormOneClass F] [NormedAlgebra ℝ F]
     (e : F ≃ₐ[ℝ] ℝ) (x : F) : |e x| = ‖x‖ :=
   (Real.norm_eq_abs _).symm.trans (e.norm_map x)
 
-/-- Every `ℝ`-algebra equivalence from a normed `ℝ`-algebra `F` with multiplicative norm to `ℂ`
-preserves the norm. -/
+/-- Every $`\mathbb{R}`-algebra equivalence from a normed $`\mathbb{R}`-algebra {lean}`F` with
+multiplicative norm to $`\mathbb{C}` preserves the norm. -/
 @[simp]
 theorem norm_apply_of_complex {F : Type*} [NormedRing F] [NormMulClass F] [NormedAlgebra ℝ F]
     (e : F ≃ₐ[ℝ] ℂ) (x : F) : ‖e x‖ = ‖x‖ := by
@@ -63,8 +69,8 @@ theorem norm_apply_of_complex {F : Type*} [NormedRing F] [NormMulClass F] [Norme
       rw [hr, e.symm.commutes, norm_algebraMap', Real.norm_eq_abs]) (e x)
   simpa using h.symm
 
-/-- Every `ℝ`-algebra equivalence from a normed `ℝ`-algebra `F` with multiplicative norm to `ℂ` is
-an isometry. -/
+/-- Every $`\mathbb{R}`-algebra equivalence from a normed $`\mathbb{R}`-algebra {lean}`F` with
+multiplicative norm to $`\mathbb{C}` is an isometry. -/
 theorem isometry_of_complex {F : Type*} [NormedRing F] [NormMulClass F] [NormedAlgebra ℝ F]
     (e : F ≃ₐ[ℝ] ℂ) : Isometry e :=
   AddMonoidHomClass.isometry_of_norm e e.norm_apply_of_complex
@@ -73,7 +79,8 @@ end AlgEquiv
 
 namespace NormedAlgebra.Real
 
-/-- Every normed field `ℝ`-algebra admits a norm-preserving `ℝ`-algebra homomorphism into `ℂ`. -/
+/-- Every normed field $`\mathbb{R}`-algebra admits a norm-preserving $`\mathbb{R}`-algebra
+homomorphism into $`\mathbb{C}`. -/
 theorem exists_algHom_complex_norm_eq (F : Type*) [NormedField F] [NormedAlgebra ℝ F] :
     ∃ φ : F →ₐ[ℝ] ℂ, ∀ x : F, ‖φ x‖ = ‖x‖ := by
   rcases nonempty_algEquiv_or F with h | h
@@ -89,8 +96,9 @@ end NormedAlgebra.Real
 
 namespace RingHom
 
-/-- Any normed field `E` equipped with a norm-preserving ring homomorphism `ι : ℝ →+* E` admits a
-norm-preserving ring homomorphism `φ : E →+* ℂ` extending `Complex.ofRealHom` along `ι`. -/
+/-- Any normed field {lean}`E` equipped with a norm-preserving ring homomorphism {lean}`ι : ℝ →+* E`
+admits a norm-preserving ring homomorphism $`\varphi` in {lean}`E →+* ℂ` extending
+{name}`Complex.ofRealHom` along {lean}`ι`. -/
 theorem exists_comp_eq_ofRealHom_and_norm_eq {E : Type*} [NormedField E] (ι : ℝ →+* E)
     (hι : ∀ r : ℝ, ‖ι r‖ = |r|) :
     ∃ φ : E →+* ℂ, φ.comp ι = Complex.ofRealHom ∧ ∀ x : E, ‖φ x‖ = ‖x‖ := by

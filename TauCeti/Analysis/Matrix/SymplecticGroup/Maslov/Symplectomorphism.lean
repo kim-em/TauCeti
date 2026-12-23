@@ -21,10 +21,10 @@ The Maslov index of a pair of paths of Lagrangians of $`\mathbb{C}^n`
 invariant under moving both paths by a path of symplectic matrices acting in real coordinates
 ({name}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin`). This file extends
 that naturality to every real-linear symplectomorphism $`g : \mathbb{C}^n \simeq \mathbb{C}^m` for
-the forms $`\operatorname{Im} \langle \cdot, \cdot \rangle`, between coordinate spaces indexed by possibly different types
-({forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_isSymplectomorphism`). This is what makes the
-index of a pair of paths of Lagrangians of an abstract symplectic vector space well defined: two
-symplectomorphisms of it onto coordinate spaces differ by such a $`g`.
+the forms $`\operatorname{Im} \langle \cdot, \cdot \rangle`, between coordinate spaces indexed by
+possibly different types ({forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_isSymplectomorphism`).
+This is what makes the index of a pair of paths of Lagrangians of an abstract symplectic vector
+space well defined: two symplectomorphisms of it onto coordinate spaces differ by such a $`g`.
 
 It rests on two facts: a real-linear symplectomorphism of $`\mathbb{C}^n` is a symplectic matrix
 acting in real coordinates ({name}`Matrix.exists_realCoordLin_eq_of_isSymplectomorphism`), and
@@ -58,9 +58,9 @@ namespace UnitaryGroup
 
 /-- *Naturality of the pair index under linear symplectomorphisms.* Let
 $`g : \mathbb{C}^n \simeq \mathbb{C}^m` be a real-linear symplectomorphism for the forms
-$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let {lean}`γ'` and {lean}`δ'` be paths of unitary frames of the images under
-{lean}`g` of the paths of Lagrangians framed by {lean}`γ` and {lean}`δ`. Then the pairs
-$`(\gamma', \delta')` and $`(\gamma, \delta)` have the same pair index:
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and let {lean}`γ'` and {lean}`δ'` be paths of
+unitary frames of the images under {lean}`g` of the paths of Lagrangians framed by {lean}`γ` and
+{lean}`δ`. Then the pairs $`(\gamma', \delta')` and $`(\gamma, \delta)` have the same pair index:
 $`\mu(g \Lambda, g \Lambda') = \mu(\Lambda, \Lambda')`. -/
 theorem pairMaslovIndex_eq_of_isSymplectomorphism
     (g : EuclideanSpace ℂ n ≃ₗ[ℝ] EuclideanSpace ℂ m)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Affine.Generic
 public import TauCeti.Topology.Algebra.Affine.Germ
 
+set_option doc.verso true
+
 /-!
 # Generic one-sided affine germs
 
@@ -23,13 +25,16 @@ Applying the result to a union of arrangements allows further finite refinements
 Empty exceptions impose no constraint, and zero functional evaluations are
 left unconstrained. No finite-dimensionality assumption is required.
 The general fixed-direction germ results are available from
-`TauCeti.Topology.Algebra.Affine.Germ`.
+{module}`TauCeti.Topology.Algebra.Affine.Germ`.
 
-Adapted from `Mei/Geometry/Affine/IncomingGerm.lean` in
+Adapted from [Mei/Geometry/Affine/IncomingGerm.lean][IncomingGerm] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f` (Apache 2.0).
-The point space `P` is a separate `AddTorsor V P` type carrying no topology, metric,
-or chosen origin.
+[7f1e4c7714fb020473694755ad8748c8f15d0e7f][Mei-7f1e4c7] (Apache 2.0). The point space $`P` is a
+separate {name}`AddTorsor` (of $`V` acting on $`P`) type carrying no topology, metric, or chosen
+origin.
+
+[IncomingGerm]: https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/Geometry/Affine/IncomingGerm.lean
+[Mei-7f1e4c7]: https://github.com/yuma-mizuno-lean/Mei/tree/7f1e4c7714fb020473694755ad8748c8f15d0e7f
 -/
 
 public section
@@ -74,11 +79,11 @@ theorem exists_mem_forall_eventually_isGeneric
   exact ⟨r, hrU, htrans, fun x => eventually_all.mpr fun i =>
     E.eventually_isGeneric_smul_vadd_nhdsGT (htrans i) x 0⟩
 
-/-- A single arbitrarily small perturbation preserves every nonzero evaluation sign
-under finitely many continuous linear functionals `m` and makes the one-sided germs
-`t ↦ t • (v i + r) +ᵥ x` eventually generic on `𝓝[>] 0` from every base point.
-The eventual bound is simultaneous in the velocities and may depend on the base
-point. Every perturbed velocity is transverse to each nonempty exception. -/
+/-- A single arbitrarily small perturbation preserves every nonzero evaluation sign under finitely
+many continuous linear functionals {lean}`m` and makes the one-sided germs
+$`t \mapsto t \bullet (v(i) + r) +_v x` eventually generic on $`\mathcal{N}[>] 0` from every base
+point. The eventual bound is simultaneous in the velocities and may depend on the base point. Every
+perturbed velocity is transverse to each nonempty exception. -/
 theorem exists_norm_lt_forall_eventually_isGeneric
     (E : ExceptionalArrangement ℝ P) {ι κ : Type*} [Finite ι] [Finite κ]
     (v : ι → V) (m : κ → V →L[ℝ] ℝ) {ε : ℝ} (hε : 0 < ε) :

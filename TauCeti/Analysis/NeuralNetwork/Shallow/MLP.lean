@@ -10,12 +10,15 @@ public import TauCeti.Geometry.Neuromanifold.MLP.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso true
+
 /-!
 # One-hidden-layer networks as depth-two multilayer perceptrons
 
-For Euclidean inputs a one-hidden-layer network is a depth-two `Neuromanifold.MLPSpec` with
-one output coordinate. Its first matrix stores the hidden weight vectors as rows and its second
-matrix has one row of output coefficients.
+For Euclidean inputs a one-hidden-layer network is a depth-two
+{name (full := TauCeti.Neuromanifold.MLPSpec)}`Neuromanifold.MLPSpec` with one output coordinate.
+Its first matrix stores the hidden weight vectors as rows and its second matrix has one row of
+output coefficients.
 -/
 
 public section
@@ -28,7 +31,8 @@ open Neuromanifold
 
 variable {n m : ℕ}
 
-/-- The depth-two perceptron with input width `n`, hidden width `m`, and one affine output. -/
+/-- The depth-two perceptron with input width {lean}`n`, hidden width {lean}`m`, and one affine
+output. -/
 abbrev mlpSpec (n m : ℕ) (σ : ℝ → ℝ) : MLPSpec ℝ 2 :=
   ⟨![n, m, 1], fun _ => σ⟩
 

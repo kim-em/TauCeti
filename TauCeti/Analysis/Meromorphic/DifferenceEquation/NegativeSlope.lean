@@ -12,14 +12,16 @@ import TauCeti.Analysis.Matrix.GeneralLinearGroup.ContinuousLinearEquiv
 import TauCeti.Analysis.Normed.Module.BackwardRecurrence
 import TauCeti.LinearAlgebra.LinearMap.Coprod
 
+set_option doc.verso true
+
 /-!
 # Negative integral slopes for analytic difference equations
 
-Over a complete nontrivially normed field, the operator `x ↦ x(qz) - z^d Cx(z)` on
+Over a complete nontrivially normed field, the operator $`x \mapsto x(qz) - z^d C x(z)` on
 meromorphic vector germs has a complement to its image consisting of the polynomials of
-degree less than `d` when the dilation is contracting and the constant matrix `C` is
+degree less than $`d` when the dilation is contracting and the constant matrix $`C` is
 invertible. Multiplication by the system
-matrix `z^d C` carries the difference differential `(z^d C)⁻¹ σ_q - 1` to this normalized
+matrix $`z^d C` carries the difference differential $`(z^d C)^{-1} \sigma_q - 1` to this normalized
 operator, so the kernel and cokernel compute the local difference cohomology. The finite
 principal part is solved
 from its lowest coefficient upwards. The Taylor tail is solved backwards on a space of
@@ -50,7 +52,7 @@ private theorem vectorLaurentCoeff_rescaleSubMonomial_eq_zero_iff (q : 𝕜ˣ) (
   rw [vectorLaurentCoeff_rescaleSubMonomial, h, Matrix.mulVec_zero, sub_zero, smul_eq_zero]
   simp [zpow_ne_zero _ (Units.ne_zero q)]
 
-/-- Embed the coefficient vectors of a polynomial of degree less than `d` as meromorphic
+/-- Embed the coefficient vectors of a polynomial of degree less than {lean}`d` as meromorphic
 germs at zero. -/
 def polynomialDegreeLTToGerm (d : ℕ) : (Fin d → ι → 𝕜) →ₗ[𝕜] (ι → K) :=
   LinearMap.pi fun i ↦ ∑ j : Fin d,
@@ -65,7 +67,7 @@ theorem polynomialDegreeLTToGerm_apply (d : ℕ) (a : Fin d → ι → 𝕜) (i 
   simp [polynomialDegreeLTToGerm]
 
 omit [Fintype ι] in
-/-- The Laurent coefficients are the input coefficients in degrees `0 ≤ m < d` and zero
+/-- The Laurent coefficients are the input coefficients in degrees $`0 \le m < d` and zero
 in every other degree. -/
 theorem coeff_laurentSeries_polynomialDegreeLTToGerm (d : ℕ) (a : Fin d → ι → 𝕜)
     (i : ι) (m : ℤ) :
@@ -105,7 +107,7 @@ theorem coeff_laurentSeries_polynomialDegreeLTToGerm_fin {d : ℕ} (a : Fin d �
   exact congrArg (fun k ↦ a k i) (Fin.ext (Int.toNat_natCast _))
 
 omit [Fintype ι] in
-/-- Outside degrees `0 ≤ m < d`, the Laurent coefficient is zero. -/
+/-- Outside degrees $`0 \le m < d`, the Laurent coefficient is zero. -/
 @[simp↓]
 theorem coeff_laurentSeries_polynomialDegreeLTToGerm_eq_zero {d : ℕ} (a : Fin d → ι → 𝕜)
     (i : ι) {m : ℤ} (hm : m < 0 ∨ d ≤ m) :
@@ -113,8 +115,8 @@ theorem coeff_laurentSeries_polynomialDegreeLTToGerm_eq_zero {d : ℕ} (a : Fin 
   rw [coeff_laurentSeries_polynomialDegreeLTToGerm, dite_eq_right (by omega)]
 
 omit [Fintype ι] in
-/-- A vector germ comes from a polynomial of degree less than `d` exactly when its
-Laurent coefficients vanish outside degrees `0 ≤ m < d`. -/
+/-- A vector germ comes from a polynomial of degree less than {lean}`d` exactly when its
+Laurent coefficients vanish outside degrees $`0 \le m < d`. -/
 theorem mem_range_polynomialDegreeLTToGerm_iff (d : ℕ) (y : ι → K) :
     y ∈ LinearMap.range (polynomialDegreeLTToGerm d) ↔
       ∀ (m : ℤ), (m < 0 ∨ d ≤ m) → ∀ i, (laurentSeries 0 (y i)).coeff m = 0 := by
@@ -168,7 +170,7 @@ private theorem vectorLaurentCoeff_neg_eq_zero_of_rescaleSubMonomial (q : 𝕜ˣ
     · exact (vectorLaurentCoeff_rescaleSubMonomial_eq_zero_iff q d C
         (hN (m - d) (by omega))).mp (hx m (by omega))
 
-/-- For positive `d`, the normalized difference operator has trivial kernel for every unit
+/-- For positive {lean}`d`, the normalized difference operator has trivial kernel for every unit
 dilation and every constant matrix. -/
 theorem rescaleSubMonomial_injective (q : 𝕜ˣ) {d : ℕ} (hd : 0 < d) (C : Matrix ι ι 𝕜) :
     Injective (rescaleSubMonomial q d C) := by
@@ -246,9 +248,9 @@ private theorem eq_zero_of_rescaleSubMonomial_coeff_zero (q : 𝕜ˣ) (hq : ‖(
       exact congrFun hz m.toNat
   exact h.trans (map_zero _).symm
 
-/-- For a contracting dilation, a positive degree bound `d` and an invertible constant matrix
-`C`, any vector germ `x` for which `rescaleSubMonomial q d C.val x` is a vector polynomial of
-degree less than `d` must be zero. -/
+/-- For a contracting dilation, a positive degree bound {lean}`d` and an invertible constant matrix
+{name}`C`, any vector germ {lean}`x` for which {lean}`rescaleSubMonomial q d C.val x` is a vector
+polynomial of degree less than {lean}`d` must be zero. -/
 theorem eq_zero_of_rescaleSubMonomial_mem_range (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (C : GL ι 𝕜) {x : ι → K}
     (hx : rescaleSubMonomial q d C.val x ∈ LinearMap.range (polynomialDegreeLTToGerm d)) :
@@ -262,7 +264,7 @@ theorem eq_zero_of_rescaleSubMonomial_mem_range (q : 𝕜ˣ) (hq : ‖(q : 𝕜)
 variable [CompleteSpace 𝕜]
 
 /-- Each meromorphic vector germ is the sum of an image under the normalized negative-slope
-difference map and a polynomial of degree less than `d`. -/
+difference map and a polynomial of degree less than {lean}`d`. -/
 private theorem rescaleSubMonomial_coprod_surjective (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (C : Matrix.GeneralLinearGroup ι 𝕜) :
     Surjective ((rescaleSubMonomial q d (C : Matrix ι ι 𝕜)).coprod
@@ -307,7 +309,7 @@ private theorem rescaleSubMonomial_coprod_bijective (q : 𝕜ˣ) (hq : ‖(q : �
     coeff_laurentSeries_polynomialDegreeLTToGerm_fin] using congrFun ha i
 
 /-- The normalized negative-slope equation splits meromorphic vector germs into an image
-and a polynomial of degree less than `d`. Both the solution and the polynomial are unique. -/
+and a polynomial of degree less than {lean}`d`. Both the solution and the polynomial are unique. -/
 def rescaleSubMonomialEquiv (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (C : Matrix.GeneralLinearGroup ι 𝕜) :
     ((ι → K) × (Fin d → ι → 𝕜)) ≃ₗ[𝕜] (ι → K) :=
@@ -334,7 +336,7 @@ theorem rescaleSubMonomialEquiv_symm_apply (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ <
         (x, a) := by
   rw [← rescaleSubMonomialEquiv_apply q hq hd C, LinearEquiv.symm_apply_apply]
 
-/-- Polynomials of degree less than `d` represent the cokernel of the normalized
+/-- Polynomials of degree less than {lean}`d` represent the cokernel of the normalized
 negative-slope difference map. -/
 def polynomialDegreeLTEquivQuotientRange (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (C : Matrix.GeneralLinearGroup ι 𝕜) :
@@ -376,7 +378,7 @@ theorem polynomialDegreeLTEquivQuotientRange_symm_apply_mk (q : 𝕜ˣ) (hq : �
     (rescaleSubMonomial q d (C : Matrix ι ι 𝕜)).range).2 ⟨x, rfl⟩
   rw [Submodule.mkQ_apply, hx, zero_add, Submodule.mkQ_apply]
 
-/-- The cokernel dimension for the normalized difference map for `z^d C` is `d` times
+/-- The cokernel dimension for the normalized difference map for $`z^d C` is {lean}`d` times
 the number of vector coordinates. -/
 theorem finrank_quotient_range_rescaleSubMonomial (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (C : Matrix.GeneralLinearGroup ι 𝕜) :

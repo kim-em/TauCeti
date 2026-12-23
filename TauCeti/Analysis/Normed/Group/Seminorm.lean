@@ -8,20 +8,24 @@ module
 public import Mathlib.Analysis.Normed.Group.Seminorm
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additional lemmas on group seminorms
 
-This file extends `Mathlib.Analysis.Normed.Group.Seminorm` with helper lemmas for additive group
-seminorms.
+This file extends {module}`Mathlib.Analysis.Normed.Group.Seminorm` with helper lemmas for additive
+group seminorms.
 
 ## Main results
 
-* `TauCeti.map_add_eq_left_of_map_eq_zero`: adding an element where an additive group seminorm
-  vanishes leaves the seminorm unchanged.
-* `TauCeti.map_tsum_le`: a group seminorm of the sum of a series is at most the sum of the
+* {forward}`TauCeti.map_add_eq_left_of_map_eq_zero`: adding an element where an additive group
+  seminorm vanishes leaves the seminorm unchanged.
+* {forward}`TauCeti.map_tsum_le`: a group seminorm of the sum of a series is at most the sum of the
   seminorms of its terms, when it is lower semicontinuous at the sum and the series of seminorms
-  converges; the analogue of `norm_tsum_le_tsum_norm`.
+  converges; the analogue of
+  {name (scope := "Mathlib.Analysis.Normed.Group.InfiniteSum")}`norm_tsum_le_tsum_norm`.
 -/
 
 public section
@@ -38,9 +42,11 @@ theorem map_add_eq_left_of_map_eq_zero {F α β : Type*} [AddGroup α] [AddCommM
     (by simpa [hy] using map_add_le_add p (x + y) (-y))
 
 /-- A group seminorm of the sum of a series is at most the sum of the seminorms of its terms,
-provided that the series of seminorms converges and the seminorm is lower semicontinuous at the
-sum (for instance, continuous). This is the analogue of `norm_tsum_le_tsum_norm`; compare
-`LowerSemicontinuous.le_tsum_of_hasSum` for subadditive functions with values in `ℝ≥0∞`. -/
+provided that the series of seminorms converges and the seminorm is lower semicontinuous at the sum
+(for instance, continuous). This is the analogue of
+{name (scope := "Mathlib.Analysis.Normed.Group.InfiniteSum")}`norm_tsum_le_tsum_norm`; compare
+{name (scope := "TauCeti.Topology.Semicontinuity.Basic")}`TauCeti.LowerSemicontinuous.le_tsum_of_hasSum`
+for subadditive functions with values in $`\mathbb{R}\ge0\infty`. -/
 theorem map_tsum_le {F E β : Type*} [AddCommGroup E] [TopologicalSpace E] [FunLike F E ℝ]
     [AddGroupSeminormClass F E ℝ] {q : F} {f : β → E}
     (hq : LowerSemicontinuousAt q (∑' b, f b)) (hqf : Summable fun b ↦ q (f b)) :

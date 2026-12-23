@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.Analysis.Matrix.Ultra.Mul
 
+set_option doc.verso true
+
 /-!
 # Sup norms and integral matrix changes of basis
 

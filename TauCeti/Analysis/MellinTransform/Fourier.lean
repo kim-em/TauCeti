@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.MellinInversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transforms on vertical lines as Fourier transforms
 
-On the vertical line `re s = σ`, the substitution `t = e ^ (-u)` turns the Mellin transform
-`mellin f (σ + s i)` into the Fourier transform, at `s / (2π)`, of
-`u ↦ (e ^ (-u)) ^ σ f(e ^ (-u))`. This is Mathlib's `mellin_eq_fourier` with the weight written
-as a real power and the frequency as a scalar multiple, the form in which Fourier-side `Lᵖ`
-bounds and rescalings apply directly.
+On the vertical line $`re s = \sigma`, the substitution $`t = e^{-u}` turns the Mellin transform
+$`\operatorname{mellin}(f, \sigma + s(i))` into the Fourier transform, at $`s / (2\pi)`, of
+$`u \mapsto (e^{-u})^{\sigma} f(e^{-u})`. This is Mathlib's {name}`mellin_eq_fourier` with the
+weight written as a real power and the frequency as a scalar multiple, the form in which
+Fourier-side $`L^p` bounds and rescalings apply directly.
 
 ## Main declarations
 
-* `TauCeti.mellin_eq_fourier_exp_neg`: on a vertical line, the Mellin transform is a Fourier
-  transform in the variable `u = -log t`.
+* {forward}`TauCeti.mellin_eq_fourier_exp_neg`: on a vertical line, the Mellin transform is a
+  Fourier transform in the variable $`u = -\log t`.
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace TauCeti
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- On the vertical line `re s = σ`, the Mellin transform is the Fourier transform, at
-`s / (2π)`, of `u ↦ (e ^ (-u)) ^ σ f(e ^ (-u))`. -/
+/-- On the vertical line {lean}`re s = σ`, the Mellin transform is the Fourier transform, at
+$`s / (2\pi)`, of $`u \mapsto (e^{-u})^{\sigma} f(e^{-u})`. -/
 theorem mellin_eq_fourier_exp_neg (f : ℝ → X) (σ s : ℝ) :
     mellin f (σ + s * I) =
       𝓕 (fun u : ℝ ↦ Real.exp (-u) ^ σ • f (Real.exp (-u))) ((2 * π)⁻¹ • s) := by

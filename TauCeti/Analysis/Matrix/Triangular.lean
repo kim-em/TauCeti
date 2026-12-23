@@ -10,26 +10,30 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Unitary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary triangular matrices
 
-The algebraic API for triangular matrices lives in `TauCeti.LinearAlgebra.Matrix.Triangular`. This
-file shows that a unitary upper triangular matrix over a nontrivial commutative normed ring with
-a `C⋆` star structure is diagonal with diagonal entries of norm `1`. Over `ℝ` or `ℂ`, such a matrix
-with positive diagonal is the identity. In Lie-theoretic language the unitary
-group meets the upper triangular matrices with positive diagonal only in `1`, the identity
-`K ∩ A N = 1` behind the uniqueness of the Iwasawa decomposition, the `QR` factorization and the
-Cholesky factorization.
+The algebraic API for triangular matrices lives in
+{module}`TauCeti.LinearAlgebra.Matrix.Triangular`. This file shows that a unitary upper triangular
+matrix over a nontrivial commutative normed ring with a $`C^\star` star structure is diagonal with
+diagonal entries of norm $`1`. Over $`\mathbb{R}` or $`\mathbb{C}`, such a matrix with positive
+diagonal is the identity. In Lie-theoretic language the unitary group meets the upper triangular
+matrices with positive diagonal only in $`1`, the identity $`K \cap A N = 1` behind the uniqueness
+of the Iwasawa decomposition, the $`QR` factorization and the Cholesky factorization.
 
 ## Main results
 
-* `TauCeti.diagonal_diag_eq_and_norm_eq_one_of_mem_unitary_of_isUpperTriangular`: a unitary upper
-  triangular matrix is diagonal with diagonal entries of norm `1`.
-* `Matrix.IsUpperTriangular.eq_one_of_mem_unitaryGroup`: a unitary upper triangular matrix with
-  positive diagonal is the identity.
-* `Matrix.IsUpperTriangular.eq_of_conjTranspose_mul_self_eq`: an upper triangular matrix `R` with
-  positive diagonal is determined by `Rᴴ * R` (uniqueness of the Cholesky factorization).
+* {forward}`TauCeti.diagonal_diag_eq_and_norm_eq_one_of_mem_unitary_of_isUpperTriangular`: a unitary
+  upper triangular matrix is diagonal with diagonal entries of norm $`1`.
+* {forward}`Matrix.IsUpperTriangular.eq_one_of_mem_unitaryGroup`: a unitary upper triangular matrix
+  with positive diagonal is the identity.
+* {forward}`Matrix.IsUpperTriangular.eq_of_conjTranspose_mul_self_eq`: an upper triangular matrix
+  $`R` with positive diagonal is determined by $`R^{\mathsf{H}} R` (uniqueness of the Cholesky
+  factorization).
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **A unitary upper triangular matrix with positive diagonal is the identity.** Over `ℝ` or `ℂ`,
-the unitary group meets the group of upper triangular matrices with positive diagonal only in the
-identity: this is `K ∩ A N = 1` in the Iwasawa decomposition. -/
+/-- *A unitary upper triangular matrix with positive diagonal is the identity.* Over $`\mathbb{R}`
+or $`\mathbb{C}`, the unitary group meets the group of upper triangular matrices with positive
+diagonal only in the identity: this is $`K \cap A N = 1` in the Iwasawa decomposition. -/
 theorem IsUpperTriangular.eq_one_of_mem_unitaryGroup {M : Matrix ι ι 𝕜}
     (hM : M.IsUpperTriangular) (hMU : M ∈ unitaryGroup ι 𝕜) (hpos : ∀ i, 0 < M i i) : M = 1 := by
   have hright : M * star M = 1 := mem_unitaryGroup_iff.1 hMU
@@ -66,8 +70,8 @@ theorem IsUpperTriangular.eq_one_of_mem_unitaryGroup {M : Matrix ι ι 𝕜}
     · linarith
   · rw [one_apply_ne hij.ne', hM hij]
 
-/-- **Uniqueness of the Cholesky factorization.** Over `ℝ` or `ℂ`, an upper triangular matrix with
-positive diagonal is determined by its Gram matrix `Rᴴ * R`. -/
+/-- *Uniqueness of the Cholesky factorization.* Over $`\mathbb{R}` or $`\mathbb{C}`, an upper
+triangular matrix with positive diagonal is determined by its Gram matrix {lean}`Rᴴ * R`. -/
 theorem IsUpperTriangular.eq_of_conjTranspose_mul_self_eq {R S : Matrix ι ι 𝕜}
     (hR : R.IsUpperTriangular) (hS : S.IsUpperTriangular) (hRpos : ∀ i, 0 < R i i)
     (hSpos : ∀ i, 0 < S i i) (h : Rᴴ * R = Sᴴ * S) : R = S := by
@@ -100,9 +104,9 @@ open Matrix
 
 namespace TauCeti
 
-/-- A unitary upper triangular matrix over a nontrivial commutative normed ring with a `C⋆` star
-structure (such as `ℝ` or `ℂ`) is a phase matrix: it is the diagonal matrix of its diagonal
-entries, and these have norm `1`. -/
+/-- A unitary upper triangular matrix over a nontrivial commutative normed ring with a $`C^\star`
+star structure (such as $`\mathbb{R}` or $`\mathbb{C}`) is a phase matrix: it is the diagonal matrix
+of its diagonal entries, and these have norm $`1`. -/
 theorem diagonal_diag_eq_and_norm_eq_one_of_mem_unitary_of_isUpperTriangular {𝕜 : Type*}
     [NormedCommRing 𝕜] [StarRing 𝕜] [CStarRing 𝕜] [Nontrivial 𝕜] {n : Type*} [Fintype n]
     [LinearOrder n] {W : Matrix n n 𝕜} (hWu : W ∈ unitary (Matrix n n 𝕜))

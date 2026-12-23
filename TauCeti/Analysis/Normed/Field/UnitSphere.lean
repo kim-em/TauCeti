@@ -8,19 +8,23 @@ module
 public import Mathlib.Analysis.Normed.Field.UnitBall
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 
+set_option doc.verso true
+
 /-!
 # The inclusion of the unit sphere as a continuous monoid homomorphism
 
-Mathlib makes the unit sphere `sphere (0 : 𝕜) 1` of a seminormed ring with multiplicative norm a
-submonoid (`Submonoid.unitSphere`), and for a normed division ring a topological group
-(`Metric.sphere.instIsTopologicalGroup`) mapping into the units of `𝕜` (`unitSphereToUnits`).
-This file records its inclusion into `𝕜` itself as a continuous monoid homomorphism, so that a
-continuous homomorphism into the unit sphere, for example one obtained from a universal property
-of profinite groups, can be read as a continuous homomorphism into `𝕜`.
+Mathlib makes the unit sphere $`\operatorname{sphere}(0 : \mathbb{k}, 1)` of a seminormed ring with
+multiplicative norm a submonoid ({name}`Submonoid.unitSphere`), and for a normed division ring a
+topological group ({name}`Metric.sphere.instIsTopologicalGroup`) mapping into the units of
+$`\mathbb{k}` ({name}`unitSphereToUnits`). This file records its inclusion into $`\mathbb{k}` itself
+as a continuous monoid homomorphism, so that a continuous homomorphism into the unit sphere, for
+example one obtained from a universal property of profinite groups, can be read as a continuous
+homomorphism into $`\mathbb{k}`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousMonoidHom.unitSphereSubtype 𝕜`: the inclusion `sphere (0 : 𝕜) 1 →ₜ* 𝕜`.
+* {forward}`TauCeti.ContinuousMonoidHom.unitSphereSubtype` (applied to $`\Bbbk`): the inclusion a
+  continuous monoid homomorphism from $`\operatorname{sphere}(0, 1) \subseteq \Bbbk` to $`\Bbbk`.
 -/
 
 public section

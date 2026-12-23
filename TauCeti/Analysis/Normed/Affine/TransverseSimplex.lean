@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Affine.Convex
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 public import Mathlib.Analysis.Convex.Intrinsic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small transverse simplices
@@ -16,25 +19,30 @@ At a point of a finite-codimensional affine subspace, a complementary simplex
 can be chosen inside any prescribed ball. Its filled support meets the affine
 subspace exactly at that point. These simplices provide local intersection tests.
 
-The construction uses Mathlib's `exists_mem_interior_convexHull_affineBasis`
+The construction uses Mathlib's {name}`exists_mem_interior_convexHull_affineBasis`
 in a linear complement and then translates the simplex to the chosen point.
 
 ## Main results
 
-* `AffineSubspace.exists_small_transverse_simplex`: at a point `p` of an affine subspace `A` whose
-  quotient direction has dimension `k`, there is a `k`-simplex inside any ball around `p` whose
-  vector span is complementary to the direction of `A`, whose filled support meets `A` exactly at
-  `p`, and which has `p` in its intrinsic interior.
+* {forward}`AffineSubspace.exists_small_transverse_simplex`: at a point $`p` of an affine subspace
+  $`A` whose quotient direction has dimension $`k`, there is a $`k`-simplex inside any ball around
+  $`p` whose vector span is complementary to the direction of $`A`, whose filled support meets $`A`
+  exactly at $`p`, and which has $`p` in its intrinsic interior.
 
 For a subspace of codimension two, this gives a small transverse triangle meeting the subspace
 exactly once, whose boundary is a small loop around it.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Affine/Simplex/Transverse.lean` in Mei at commit
-`68536122a97fed8e87bc6870b9427151971b9ab2`. Original copyright and author credit are retained.
+Adapted from [Mei/Geometry/Affine/Simplex/Transverse.lean][Transverse] in Mei at commit
+[68536122a97fed8e87bc6870b9427151971b9ab2][Mei-6853612]. Original copyright and author credit are
+retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Simplex/Transverse.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Simplex/Transverse.lean
+
+[Transverse]: https://github.com/yuma-mizuno-lean/Mei/blob/68536122a97fed8e87bc6870b9427151971b9ab2/Mei/Geometry/Affine/Simplex/Transverse.lean
+[Mei-6853612]: https://github.com/yuma-mizuno-lean/Mei/tree/68536122a97fed8e87bc6870b9427151971b9ab2
 -/
 
 public section

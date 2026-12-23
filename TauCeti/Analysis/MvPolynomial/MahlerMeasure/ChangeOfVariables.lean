@@ -10,30 +10,36 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import TauCeti.Analysis.MvPolynomial.MahlerMeasure
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of variables in the Mahler measure in several variables
 
-The logarithmic Mahler measure `m(P)` of `P ∈ ℂ[xᵢ : i ∈ σ]`, `σ` finite, is the mean of `log ‖P‖`
-over the unit torus. It is unchanged under the substitutions of the variables that correspond to
-measure-preserving maps of the torus. This file treats two of them: injective renamings of the
-variables, which correspond to forgetting coordinates, and the substitutions `xᵢ ↦ xᵢ^{aᵢ}` with
-every `aᵢ ≥ 1`, which correspond to multiplying the angles by positive integers.
+The logarithmic Mahler measure $`m(P)` of $`P \in \mathbb{C}[x_i : i \in \sigma]`, $`\sigma` finite,
+is the mean of $`\log \|P\|` over the unit torus. It is unchanged under the substitutions of the
+variables that correspond to measure-preserving maps of the torus. This file treats two of them:
+injective renamings of the variables, which correspond to forgetting coordinates, and the
+substitutions $`x_i \mapsto x_i^{a_i}` with every $`a_i \ge 1`, which correspond to multiplying the
+angles by positive integers.
 
-Both hypotheses are needed. The renaming `x, y ↦ x` carries `1 + x + y` to `1 + 2x`, and `aᵢ = 0`
-replaces a variable by `1`.
+Both hypotheses are needed. The renaming $`x, y \mapsto x` carries $`1 + x + y` to $`1 + 2x`, and
+$`a_i = 0` replaces a variable by $`1`.
 
 ## Main results
 
-* `MvPolynomial.logMahlerMeasure_eq_integral_unitAddTorus`: `m(P)` is the integral of `log ‖P‖` over
-  the torus `(ℝ / ℤ)^σ`, where `P` is evaluated at the points `e^{2πi uᵢ}`.
-* `MvPolynomial.logMahlerMeasure_rename`: `m` is unchanged under an injective renaming of the
-  variables; in particular it does not depend on variables that do not occur.
-* `MvPolynomial.logMahlerMeasure_aeval_X_pow`: `m` is unchanged under `xᵢ ↦ xᵢ^{aᵢ}`, `aᵢ ≥ 1`.
+* {forward}`MvPolynomial.logMahlerMeasure_eq_integral_unitAddTorus`: $`m(P)` is the integral of
+  $`\log \|P\|` over the torus $`(\mathbb{R} / \mathbb{Z})^{\sigma}`, where $`P` is evaluated at the
+  points $`e^{2\pi i u_i}`.
+* {forward}`MvPolynomial.logMahlerMeasure_rename`: $`m` is unchanged under an injective renaming of
+  the variables; in particular it does not depend on variables that do not occur.
+* {forward}`MvPolynomial.logMahlerMeasure_aeval_X_pow`: $`m` is unchanged under
+  $`x_i \mapsto x_i^{a_i}`, $`a_i \ge 1`.
 
 ## References
 
-* F. Brunault, W. Zudilin, *Many Variations of Mahler Measures*, Cambridge University Press,
+* F. Brunault, W. Zudilin, _Many Variations of Mahler Measures_, Cambridge University Press,
   2020, p. 35 (powers of the variables).
 -/
 
@@ -46,15 +52,16 @@ namespace MvPolynomial
 variable {σ τ : Type*} [Fintype σ] [Fintype τ]
 
 omit [Fintype σ] in
-/-- The function `u ↦ log ‖P(e^{2πi u})‖` on the torus `(ℝ / ℤ)^σ` is measurable. -/
+/-- The function $`u \mapsto \log \|P(e^{2\pi i u})\|` on the torus
+$`(\mathbb{R} / \mathbb{Z})^{\sigma}` is measurable. -/
 private theorem measurable_log_norm_eval_toCircle [Countable σ] (P : MvPolynomial σ ℂ) :
     Measurable fun u : UnitAddTorus σ ↦ Real.log ‖eval (fun i ↦ ((u i).toCircle : ℂ)) P‖ :=
   Real.measurable_log.comp ((continuous_eval P).comp (continuous_pi fun i ↦
     continuous_subtypeVal.comp (AddCircle.continuous_toCircle.comp
       (continuous_apply i)))).norm.measurable
 
-/-- The logarithmic Mahler measure `m(P)` is the integral of `log ‖P(e^{2πi u})‖` over the torus
-`(ℝ / ℤ)^σ` with its Haar measure of total mass `1`. -/
+/-- The logarithmic Mahler measure $`m(P)` is the integral of $`\log \|P(e^{2\pi i u})\|` over the
+torus $`(\mathbb{R} / \mathbb{Z})^{\sigma}` with its Haar measure of total mass $`1`. -/
 theorem logMahlerMeasure_eq_integral_unitAddTorus (P : MvPolynomial σ ℂ) :
     logMahlerMeasure P =
       ∫ u : UnitAddTorus σ, Real.log ‖eval (fun i ↦ ((u i).toCircle : ℂ)) P‖ := by
@@ -69,7 +76,8 @@ theorem logMahlerMeasure_eq_integral_unitAddTorus (P : MvPolynomial σ ℂ) :
   push_cast
   ring
 
-/-- If `φ` is a measure-preserving map of tori, then the mean of `log ‖P‖` along `φ` is `m(P)`. -/
+/-- If {lean}`φ` is a measure-preserving map of tori, then the mean of $`\log \|P\|` along {lean}`φ`
+is $`m(P)`. -/
 private theorem integral_log_norm_eval_toCircle_comp {φ : UnitAddTorus τ → UnitAddTorus σ}
     (hφ : MeasurePreserving φ) (P : MvPolynomial σ ℂ) :
     ∫ u, Real.log ‖eval (fun i ↦ ((φ u i).toCircle : ℂ)) P‖ = logMahlerMeasure P := by
@@ -77,9 +85,9 @@ private theorem integral_log_norm_eval_toCircle_comp {φ : UnitAddTorus τ → U
     integral_map hφ.measurable.aemeasurable
       (measurable_log_norm_eval_toCircle P).aestronglyMeasurable]
 
-/-- **Renaming variables**: an injective renaming of the variables does not change the logarithmic
-Mahler measure. In particular, adjoining variables that do not occur in `P` does not change
-`m(P)`. -/
+/-- *Renaming variables*: an injective renaming of the variables does not change the logarithmic
+Mahler measure. In particular, adjoining variables that do not occur in {lean}`P` does not change
+$`m(P)`. -/
 theorem logMahlerMeasure_rename {f : σ → τ} (hf : Function.Injective f) (P : MvPolynomial σ ℂ) :
     logMahlerMeasure (rename f P) = logMahlerMeasure P := by
   have hφ : MeasurePreserving (fun (u : UnitAddTorus τ) i ↦ u (f i)) :=
@@ -87,8 +95,8 @@ theorem logMahlerMeasure_rename {f : σ → τ} (hf : Function.Injective f) (P :
   rw [logMahlerMeasure_eq_integral_unitAddTorus, ← integral_log_norm_eval_toCircle_comp hφ P]
   simp only [eval_rename, Function.comp_def]
 
-/-- **Powers of the variables** (Brunault–Zudilin, p. 35): the substitution `xᵢ ↦ xᵢ^{aᵢ}` with
-every `aᵢ ≥ 1` does not change the logarithmic Mahler measure. -/
+/-- *Powers of the variables* (Brunault–Zudilin, p. 35): the substitution $`x_i \mapsto x_i^{a_i}`
+with every $`a_i \ge 1` does not change the logarithmic Mahler measure. -/
 theorem logMahlerMeasure_aeval_X_pow {a : σ → ℕ} (ha : ∀ i, 0 < a i) (P : MvPolynomial σ ℂ) :
     logMahlerMeasure (aeval (fun i ↦ (X i : MvPolynomial σ ℂ) ^ a i) P) = logMahlerMeasure P := by
   have hφ : MeasurePreserving (fun (u : UnitAddTorus σ) i ↦ (a i : ℤ) • u i) :=

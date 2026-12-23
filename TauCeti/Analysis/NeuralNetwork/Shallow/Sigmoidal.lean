@@ -12,39 +12,47 @@ import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sigmoidal activations and their convergence to steps
 
-An activation `σ : ℝ → ℝ` is *sigmoidal* when it is measurable and bounded, with limit `0` at
-`-∞` and limit `1` at `+∞`. Sharpened and shifted copies `s ↦ σ (l * s + √l)` of a sigmoidal
-activation converge, as `l → ∞`, to the step `1[s ≥ 0]`: the argument `l * s + √l` tends to `+∞`
-when `0 ≤ s` (the shift `√l` takes care of `s = 0`) and to `-∞` when `s < 0`. The convergence
-holds at every point and, composed with a measurable real function `g` on a finite measure
-space, in `L^p` for every `p ≠ ∞`. For `g x = ⟪w, x⟫ + b` these are the hidden units of a
-one-hidden-layer network converging to the indicator of a half-space.
+An activation $`\sigma : \mathbb{R} \to \mathbb{R}` is _sigmoidal_ when it is measurable and
+bounded, with limit $`0` at $`-\infty` and limit $`1` at $`+\infty`. Sharpened and shifted copies
+$`s \mapsto \sigma(l \cdot s + \sqrt{l})` of a sigmoidal activation converge, as $`l \to \infty`, to
+the step $`1[s \ge 0]`: the argument $`l \cdot s + \sqrt{l}` tends to $`+\infty` when $`0 \le s`
+(the shift $`\sqrt{l}` takes care of $`s = 0`) and to $`-\infty` when $`s < 0`. The convergence
+holds at every point and, composed with a measurable real function $`g` on a finite measure space,
+in $`L^p` for every $`p \ne \infty`. For $`g(x) = \langle w, x \rangle + b` these are the hidden
+units of a one-hidden-layer network converging to the indicator of a half-space.
 
 ## Main definitions
 
-* `TauCeti.IsSigmoidal`: the predicate, with `TauCeti.isSigmoidal_iff` and the projections
-  `IsSigmoidal.measurable`, `IsSigmoidal.exists_abs_le`, `IsSigmoidal.tendsto_atBot` and
-  `IsSigmoidal.tendsto_atTop`.
+* {forward}`TauCeti.IsSigmoidal`: the predicate, with {forward}`TauCeti.isSigmoidal_iff` and the
+  projections {forward (full := TauCeti.IsSigmoidal.measurable)}`IsSigmoidal.measurable`,
+  {forward (full := TauCeti.IsSigmoidal.exists_abs_le)}`IsSigmoidal.exists_abs_le`,
+  {forward (full := TauCeti.IsSigmoidal.tendsto_atBot)}`IsSigmoidal.tendsto_atBot` and
+  {forward (full := TauCeti.IsSigmoidal.tendsto_atTop)}`IsSigmoidal.tendsto_atTop`.
 
 ## Main results
 
-* `TauCeti.isSigmoidal_sigmoid`, `TauCeti.isSigmoidal_indicator_Ici`: the logistic function and
-  the Heaviside step are sigmoidal.
-* `TauCeti.IsSigmoidal.tendsto_comp_mul_add_sqrt`: pointwise convergence to the step.
-* `TauCeti.IsSigmoidal.tendsto_lintegral_enorm_rpow_sub_indicator`,
-  `TauCeti.IsSigmoidal.tendsto_eLpNorm_sub_indicator`: convergence in `L^p` of a finite measure.
-* `TauCeti.IsSigmoidal.tendsto_eLpNorm_unit_sub_step`: the hidden units
-  `x ↦ σ (l * (⟪w, x⟫ + b) + √l)` converge in `L^p` to the step `x ↦ 1[⟪w, x⟫ + b ≥ 0]`.
+* {forward}`TauCeti.isSigmoidal_sigmoid`, {forward}`TauCeti.isSigmoidal_indicator_Ici`: the logistic
+  function and the Heaviside step are sigmoidal.
+* {forward}`TauCeti.IsSigmoidal.tendsto_comp_mul_add_sqrt`: pointwise convergence to the step.
+* {forward}`TauCeti.IsSigmoidal.tendsto_lintegral_enorm_rpow_sub_indicator`,
+  {forward}`TauCeti.IsSigmoidal.tendsto_eLpNorm_sub_indicator`: convergence in $`L^p` of a finite
+  measure.
+* {forward}`TauCeti.IsSigmoidal.tendsto_eLpNorm_unit_sub_step`: the hidden units
+  $`x \mapsto \sigma(l \cdot (\langle w, x \rangle + b) + \sqrt{l})` converge in $`L^p` to the step
+  $`x \mapsto 1[\langle w, x \rangle + b \ge 0]`.
 
 ## References
 
-* A. Pinkus, *Approximation theory of the MLP model in neural networks*, Acta Numerica 8 (1999),
-  143–195: p. 150 for the limits at `±∞`, p. 179 for bounded measurable sigmoidal functions.
-* A. R. Barron, *Universal approximation bounds for superpositions of a sigmoidal function*,
+* A. Pinkus, _Approximation theory of the MLP model in neural networks_, Acta Numerica 8 (1999),
+  143–195: p. 150 for the limits at $`\pm\infty`, p. 179 for bounded measurable sigmoidal functions.
+* A. R. Barron, _Universal approximation bounds for superpositions of a sigmoidal function_,
   IEEE Trans. Inform. Theory 39 (1993), 930–945, for the approximation of steps by sigmoidal
   units.
 -/
@@ -58,23 +66,24 @@ namespace TauCeti
 
 variable {σ : ℝ → ℝ}
 
-/-- A sigmoidal activation: measurable, bounded, with limit `0` at `-∞` and limit `1` at `+∞`. -/
+/-- A sigmoidal activation: measurable, bounded, with limit $`0` at $`-\infty` and limit $`1` at
+$`+\infty`. -/
 def IsSigmoidal (σ : ℝ → ℝ) : Prop :=
   Measurable σ ∧ (∃ M, ∀ t, |σ t| ≤ M) ∧ Tendsto σ atBot (𝓝 0) ∧ Tendsto σ atTop (𝓝 1)
 
-/-- An activation is sigmoidal exactly when it is measurable and bounded and tends to `0` at `-∞`
-and to `1` at `+∞`. -/
+/-- An activation is sigmoidal exactly when it is measurable and bounded and tends to $`0` at
+$`-\infty` and to $`1` at $`+\infty`. -/
 theorem isSigmoidal_iff : IsSigmoidal σ ↔
     Measurable σ ∧ (∃ M, ∀ t, |σ t| ≤ M) ∧ Tendsto σ atBot (𝓝 0) ∧ Tendsto σ atTop (𝓝 1) :=
   Iff.rfl
 
-/-- The logistic function `t ↦ (1 + exp (-t))⁻¹` is sigmoidal. -/
+/-- The logistic function $`t \mapsto (1 + \exp (-t))^{-1}` is sigmoidal. -/
 theorem isSigmoidal_sigmoid : IsSigmoidal Real.sigmoid :=
   isSigmoidal_iff.2 ⟨continuous_sigmoid.measurable,
     ⟨1, fun t => by rw [abs_of_nonneg (Real.sigmoid_nonneg t)]; exact Real.sigmoid_le_one t⟩,
     Real.tendsto_sigmoid_atBot, Real.tendsto_sigmoid_atTop⟩
 
-/-- The Heaviside step `t ↦ 1[t ≥ 0]` is sigmoidal. -/
+/-- The Heaviside step $`t \mapsto 1[t \ge 0]` is sigmoidal. -/
 theorem isSigmoidal_indicator_Ici : IsSigmoidal ((Ici (0 : ℝ)).indicator 1) := by
   refine isSigmoidal_iff.2 ⟨measurable_one.indicator measurableSet_Ici, ⟨1, fun t => ?_⟩,
     (tendsto_const_nhds (x := (0 : ℝ))).congr' ?_, (tendsto_const_nhds (x := (1 : ℝ))).congr' ?_⟩
@@ -94,14 +103,15 @@ theorem measurable (hσ : IsSigmoidal σ) : Measurable σ := (isSigmoidal_iff.1 
 /-- A sigmoidal activation is bounded. -/
 theorem exists_abs_le (hσ : IsSigmoidal σ) : ∃ M, ∀ t, |σ t| ≤ M := (isSigmoidal_iff.1 hσ).2.1
 
-/-- A sigmoidal activation tends to `0` at `-∞`. -/
+/-- A sigmoidal activation tends to $`0` at $`-\infty`. -/
 theorem tendsto_atBot (hσ : IsSigmoidal σ) : Tendsto σ atBot (𝓝 0) := (isSigmoidal_iff.1 hσ).2.2.1
 
-/-- A sigmoidal activation tends to `1` at `+∞`. -/
+/-- A sigmoidal activation tends to $`1` at $`+\infty`. -/
 theorem tendsto_atTop (hσ : IsSigmoidal σ) : Tendsto σ atTop (𝓝 1) := (isSigmoidal_iff.1 hσ).2.2.2
 
-/-- For a sigmoidal activation `σ` and every real `s`, the values `σ (l * s + √l)` tend, as
-`l → ∞`, to the step `1[s ≥ 0]`: to `1` when `0 ≤ s` and to `0` when `s < 0`. -/
+/-- For a sigmoidal activation {lean}`σ` and every real {lean}`s`, the values
+$`\sigma(l \cdot s + \sqrt{l})` tend, as $`l \to \infty`, to the step $`1[s \ge 0]`: to $`1` when
+$`0 \le s` and to $`0` when $`s < 0`. -/
 theorem tendsto_comp_mul_add_sqrt (hσ : IsSigmoidal σ) (s : ℝ) :
     Tendsto (fun l : ℝ => σ (l * s + √l)) atTop (𝓝 ((Ici (0 : ℝ)).indicator 1 s)) := by
   rcases le_or_gt 0 s with hs | hs
@@ -120,9 +130,10 @@ theorem tendsto_comp_mul_add_sqrt (hσ : IsSigmoidal σ) (s : ℝ) :
 
 variable {α : Type*} {m : MeasurableSpace α}
 
-/-- For a sigmoidal activation `σ`, a finite measure `μ`, a real function `g` and an exponent
-`q > 0`, the integrals of `|σ (l * g x + √l) - 1[g x ≥ 0]| ^ q` tend to `0` as `l → ∞`. No
-measurability of `g` is assumed; the lower Lebesgue integral is used. -/
+/-- For a sigmoidal activation {lean}`σ`, a finite measure {lean}`μ`, a real function {lean}`g` and
+an exponent $`q > 0`, the integrals of $`|\sigma(l \cdot g(x) + \sqrt{l}) - 1[g(x) \ge 0]|^q` tend
+to $`0` as $`l \to \infty`. No measurability of {lean}`g` is assumed; the lower Lebesgue integral is
+used. -/
 theorem tendsto_lintegral_enorm_rpow_sub_indicator (hσ : IsSigmoidal σ) (μ : Measure α)
     [IsFiniteMeasure μ] (g : α → ℝ) {q : ℝ} (hq : 0 < q) :
     Tendsto (fun l : ℝ => ∫⁻ x, ‖σ (l * g x + √l) - (Ici (0 : ℝ)).indicator 1 (g x)‖ₑ ^ q ∂μ)
@@ -153,9 +164,10 @@ theorem tendsto_lintegral_enorm_rpow_sub_indicator (hσ : IsSigmoidal σ) (μ : 
     (.of_forall hmeas) (.of_forall fun l => .of_forall (hbound l)) hfin (.of_forall hlim)
   rwa [Pi.zero_def, lintegral_zero] at key
 
-/-- For a sigmoidal activation `σ`, a finite measure `μ`, a real function `g` and an exponent
-`p ≠ ∞`, the functions `x ↦ σ (l * g x + √l)` converge to the step `x ↦ 1[g x ≥ 0]` in the
-`L^p(μ)` seminorm as `l → ∞`, for every almost everywhere measurable real function `g`. -/
+/-- For a sigmoidal activation {lean}`σ`, a finite measure {lean}`μ`, a real function {lean}`g` and
+an exponent $`p \ne \infty`, the functions $`x \mapsto \sigma(l \cdot g(x) + \sqrt{l})` converge to
+the step $`x \mapsto 1[g x \ge 0]` in the $`L^p(\mu)` seminorm as $`l \to \infty`, for every almost
+everywhere measurable real function {lean}`g`. -/
 theorem tendsto_eLpNorm_sub_indicator (hσ : IsSigmoidal σ) (μ : Measure α) [IsFiniteMeasure μ]
     {g : α → ℝ} (hg : AEMeasurable g μ) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     Tendsto
@@ -173,10 +185,11 @@ theorem tendsto_eLpNorm_sub_indicator (hσ : IsSigmoidal σ) (μ : Measure α) [
     (hσ.tendsto_lintegral_enorm_rpow_sub_indicator μ g hq)
   rwa [ENNReal.zero_rpow_of_pos (one_div_pos.2 hq)] at key
 
-/-- For a sigmoidal activation `σ`, a finite measure `μ` on a real inner product space whose open
-sets are measurable, a weight `w`, a bias `b` and an exponent `p ≠ ∞` (for instance `p = 2`), the
-hidden units `x ↦ σ (l * (⟪w, x⟫ + b) + √l)` converge to the step `x ↦ 1[⟪w, x⟫ + b ≥ 0]` in the
-`L^p(μ)` seminorm as `l → ∞`. -/
+/-- For a sigmoidal activation {lean}`σ`, a finite measure {lean}`μ` on a real inner product space
+whose open sets are measurable, a weight {lean}`w`, a bias {lean}`b` and an exponent $`p \ne \infty`
+(for instance $`p = 2`), the hidden units
+$`x \mapsto \sigma(l \cdot (\langle w, x \rangle + b) + \sqrt{l})` converge to the step
+$`x \mapsto 1[\langle w, x \rangle + b \ge 0]` in the $`L^p(\mu)` seminorm as $`l \to \infty`. -/
 theorem tendsto_eLpNorm_unit_sub_step {E : Type*} [SeminormedAddCommGroup E]
     [InnerProductSpace ℝ E] [MeasurableSpace E] [OpensMeasurableSpace E] (hσ : IsSigmoidal σ)
     (μ : Measure E) [IsFiniteMeasure μ] (w : E) (b : ℝ) {p : ℝ≥0∞} (hp : p ≠ ∞) :

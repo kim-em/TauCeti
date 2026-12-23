@@ -12,75 +12,85 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Analysis.Normed.Field.Lemmas
 import Mathlib.Topology.Bornology.BoundedOperation
 import Mathlib.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of a set in a normed division ring
 
-In any division ring, `w ↦ q + w⁻¹` inverts the inversion `z ↦ (z - q)⁻¹` about `q`.
+In any division ring, $`w \mapsto q + w^{-1}` inverts the inversion $`z \mapsto (z - q)^{-1}` about
+$`q`.
 
-For a closed bounded set `K` and a centre `q` in a normed division ring, the inversion
-`z ↦ (z - q)⁻¹` maps `K \ {q}` onto the closed set `{w | w ≠ 0 ∧ q + w⁻¹ ∈ K}`: the image stays
-away from `0`, and away from `0` it is the preimage of `K` under the continuous map
-`w ↦ q + w⁻¹`. Inverting a set about a point outside its closure gives a bounded set; conversely,
-inverting a set about a point of its closure that it does not contain gives an unbounded set, and
-inverting an unbounded set adds `0`, the image of infinity, to the closure. Completing the
-inversion of a set by `0` commutes with closures, and turns an open set with bounded complement
-into an open set.
+For a closed bounded set $`K` and a centre $`q` in a normed division ring, the inversion
+$`z \mapsto (z - q)^{-1}` maps $`K \setminus \{q\}` onto the closed set
+$`\{w \mid w \ne 0 \land q + w^{-1} \in K\}`: the image stays away from $`0`, and away from $`0` it
+is the preimage of $`K` under the continuous map $`w \mapsto q + w^{-1}`. Inverting a set about a
+point outside its closure gives a bounded set; conversely, inverting a set about a point of its
+closure that it does not contain gives an unbounded set, and inverting an unbounded set adds $`0`,
+the image of infinity, to the closure. Completing the inversion of a set by $`0` commutes with
+closures, and turns an open set with bounded complement into an open set.
 
-On a closed ball `closedBall c r` not containing `w`, the inversion `z ↦ (w - z)⁻¹` about `w` is
-bounded by `(‖w - c‖ - r)⁻¹`, so its `n`-th power is bounded by `((‖w - c‖ - r) ^ n)⁻¹`, and
-it stays within `r / ((‖w - c‖ - r) ‖w - c‖)` of its value at the centre. These are the kernel
-estimates that describe a Cauchy-type integral far from its data. In a normed field, moving the
-pole changes the inversion to second order by a term quadratic in the displacement, which makes
-the Cauchy kernel differentiable in its pole.
+On a closed ball $`\operatorname{closedBall}(c, r)` not containing $`w`, the inversion
+$`z \mapsto (w - z)^{-1}` about $`w` is bounded by $`(\|w - c\| - r)^{-1}`, so its $`n`-th power is
+bounded by $`((\|w - c\| - r)^n)^{-1}`, and it stays within $`r / ((\|w - c\| - r) \|w - c\|)` of
+its value at the centre. These are the kernel estimates that describe a Cauchy-type integral far
+from its data. In a normed field, moving the pole changes the inversion to second order by a term
+quadratic in the displacement, which makes the Cauchy kernel differentiable in its pole.
 
 ## Main results
 
-* `TauCeti.inv_sub_injective` and `TauCeti.continuousOn_inv_sub_compl_singleton`: injectivity and
-  continuity of `z ↦ (z - q)⁻¹` on `{q}ᶜ`.
-* `IsCompact.image_inv_sub`: inverting a compact set about a point outside it preserves
+* {forward}`TauCeti.inv_sub_injective` and {forward}`TauCeti.continuousOn_inv_sub_compl_singleton`:
+  injectivity and continuity of $`z \mapsto (z - q)^{-1}` on $`\{q\}^c`.
+* {forward}`IsCompact.image_inv_sub`: inverting a compact set about a point outside it preserves
   compactness.
-* `TauCeti.bijOn_add_inv_image_inv_sub`: `w ↦ q + w⁻¹` inverts the inversion about `q`.
-* `TauCeti.image_inv_sub_eq_preimage_add_inv`: the inversion about `q` maps a set onto its
-  preimage under `w ↦ q + w⁻¹`.
-* `TauCeti.bijOn_inv_compl_ball_one`, `TauCeti.bijOn_inv_compl_closedBall_one` and
-  `TauCeti.bijOn_inv_sphere_one`: inversion exchanges the exterior of the unit ball, of the closed
-  unit ball, and the unit sphere with the punctured closed ball, the punctured ball and the sphere.
-* `TauCeti.isClosed_setOf_ne_zero_and_add_inv_mem`: the inversion of a closed bounded set about
-  any centre, with the centre removed, is closed.
-* `TauCeti.isBounded_image_inv_sub`: the inversion of a set about a point outside its closure is
-  bounded.
-* `TauCeti.isBounded_image_inv_sub_iff`: the inversion of a set about a point outside it is
+* {forward}`TauCeti.bijOn_add_inv_image_inv_sub`: $`w \mapsto q + w^{-1}` inverts the inversion
+  about $`q`.
+* {forward}`TauCeti.image_inv_sub_eq_preimage_add_inv`: the inversion about $`q` maps a set onto its
+  preimage under $`w \mapsto q + w^{-1}`.
+* {forward}`TauCeti.bijOn_inv_compl_ball_one`, {forward}`TauCeti.bijOn_inv_compl_closedBall_one` and
+  {forward}`TauCeti.bijOn_inv_sphere_one`: inversion exchanges the exterior of the unit ball, of the
+  closed unit ball, and the unit sphere with the punctured closed ball, the punctured ball and the
+  sphere.
+* {forward}`TauCeti.isClosed_setOf_ne_zero_and_add_inv_mem`: the inversion of a closed bounded set
+  about any centre, with the centre removed, is closed.
+* {forward}`TauCeti.isBounded_image_inv_sub`: the inversion of a set about a point outside its
+  closure is bounded.
+* {forward}`TauCeti.isBounded_image_inv_sub_iff`: the inversion of a set about a point outside it is
   bounded exactly when the point is outside its closure.
-* `TauCeti.closure_image_inv_sub`: the closure of the inversion of an unbounded set is the
-  inverted closure together with `0`.
-* `TauCeti.isOpen_image_inv_sub`, `TauCeti.interior_image_inv_sub` and
-  `TauCeti.frontier_image_inv_sub`: the inversion of an open set about a point outside it is open,
-  the interior of the inversion of a set is the inversion of its interior, and inverting an
-  unbounded set about a point outside it adds `0` to the inverted frontier.
-* `TauCeti.isOpen_insert_zero_image_inv_sub`, `TauCeti.closure_insert_zero_image_inv_sub`,
-  `TauCeti.isPreconnected_insert_zero_image_inv_sub`,
-  `TauCeti.image_inv_sub_subset_connectedComponentIn_zero`, and
-  `TauCeti.frontier_insert_zero_image_inv_sub`: an open set with bounded complement, inverted about
-  any point and completed by `0`, is open; the completed inversion of any set has the completed
-  inverted closure as closure; inverting an unbounded preconnected set maps it into the
-  complementary component of `0`; and for a set with bounded complement and a centre outside its
-  closure, the inverted frontier as frontier.
-* `TauCeti.mapsTo_inv_ball_diff_singleton_compl_closedBall` and
-  `TauCeti.mapsTo_inv_compl_closedBall_ball_diff_singleton`: the inversion maps the punctured ball
-  of radius `R⁻¹` about `0` outside the closed ball of radius `R`, and, for `R > 0`, back.
-* `TauCeti.setOf_le_norm_div_sub_one_subset_closedBall`: a closed ball containing the superlevel
-  set of `‖z / (z - 1)‖` at every threshold strictly above one.
-* `TauCeti.norm_inv_sub_le_of_mem_closedBall`, `TauCeti.norm_inv_sub_pow_le_of_mem_closedBall`
-  and `TauCeti.norm_inv_sub_sub_inv_sub_le_of_mem_closedBall`: on a closed ball `closedBall c r`
-  not containing `w`, `‖(w - z)⁻¹‖ ≤ (‖w - c‖ - r)⁻¹`,
-  `‖((w - z) ^ n)⁻¹‖ ≤ ((‖w - c‖ - r) ^ n)⁻¹` and
-  `‖(w - z)⁻¹ - (w - c)⁻¹‖ ≤ r / ((‖w - c‖ - r) ‖w - c‖)`.
-* `TauCeti.norm_inv_sub_le_inv_infDist`: for `w` outside the closure of a set `s` and `z ∈ s`,
-  `‖(w - z)⁻¹‖ ≤ (infDist w s)⁻¹`.
-* `TauCeti.norm_inv_sub_sub_inv_sub_add_le`: in a normed field, the second-order remainder
-  `(ζ - z)⁻¹ - (ζ₀ - z)⁻¹ + (ζ - ζ₀) (ζ₀ - z)⁻²` of the inversion about a moving point is at most
-  `‖ζ - ζ₀‖² / (r δ²)` when `r ≤ ‖ζ - z‖` and `δ ≤ ‖ζ₀ - z‖`.
+* {forward}`TauCeti.closure_image_inv_sub`: the closure of the inversion of an unbounded set is the
+  inverted closure together with $`0`.
+* {forward}`TauCeti.isOpen_image_inv_sub`, {forward}`TauCeti.interior_image_inv_sub` and
+  {forward}`TauCeti.frontier_image_inv_sub`: the inversion of an open set about a point outside it
+  is open, the interior of the inversion of a set is the inversion of its interior, and inverting an
+  unbounded set about a point outside it adds $`0` to the inverted frontier.
+* {forward}`TauCeti.isOpen_insert_zero_image_inv_sub`,
+  {forward}`TauCeti.closure_insert_zero_image_inv_sub`,
+  {forward}`TauCeti.isPreconnected_insert_zero_image_inv_sub`,
+  {forward}`TauCeti.image_inv_sub_subset_connectedComponentIn_zero`, and
+  {forward}`TauCeti.frontier_insert_zero_image_inv_sub`: an open set with bounded complement,
+  inverted about any point and completed by $`0`, is open; the completed inversion of any set has
+  the completed inverted closure as closure; inverting an unbounded preconnected set maps it into
+  the complementary component of $`0`; and for a set with bounded complement and a centre outside
+  its closure, the inverted frontier as frontier.
+* {forward}`TauCeti.mapsTo_inv_ball_diff_singleton_compl_closedBall` and
+  {forward}`TauCeti.mapsTo_inv_compl_closedBall_ball_diff_singleton`: the inversion maps the
+  punctured ball of radius $`R^{-1}` about $`0` outside the closed ball of radius $`R`, and, for
+  $`R > 0`, back.
+* {forward}`TauCeti.setOf_le_norm_div_sub_one_subset_closedBall`: a closed ball containing the
+  superlevel set of $`\|z / (z - 1)\|` at every threshold strictly above one.
+* {forward}`TauCeti.norm_inv_sub_le_of_mem_closedBall`,
+  {forward}`TauCeti.norm_inv_sub_pow_le_of_mem_closedBall` and
+  {forward}`TauCeti.norm_inv_sub_sub_inv_sub_le_of_mem_closedBall`: on a closed ball
+  $`\operatorname{closedBall}(c, r)` not containing $`w`,
+  $`\|(w - z)^{-1}\| \le (\|w - c\| - r)^{-1}`, $`\|((w - z)^n)^{-1}\| \le ((\|w - c\| - r)^n)^{-1}`
+  and $`\|(w - z)^{-1} - (w - c)^{-1}\| \le r / ((\|w - c\| - r) \|w - c\|)`.
+* {forward}`TauCeti.norm_inv_sub_le_inv_infDist`: for $`w` outside the closure of a set $`s` and
+  $`z \in s`, $`\|(w - z)^{-1}\| \le (\operatorname{infDist}(w, s))^{-1}`.
+* {forward}`TauCeti.norm_inv_sub_sub_inv_sub_add_le`: in a normed field, the second-order remainder
+  $`(\zeta - z)^{-1} - (\zeta_0 - z)^{-1} + (\zeta - \zeta_0) (\zeta_0 - z)^{-2}` of the inversion
+  about a moving point is at most $`\|\zeta - \zeta_0\|^2 / (r \delta^2)` when
+  $`r \le \|\zeta - z\|` and $`\delta \le \|\zeta_0 - z\|`.
 -/
 
 public section
@@ -93,19 +103,20 @@ section DivisionRing
 
 variable {𝕜 : Type*} [DivisionRing 𝕜] {q : 𝕜}
 
-/-- The inversion `z ↦ (z - q)⁻¹` is injective on `𝕜`. -/
+/-- The inversion $`z \mapsto (z - q)^{-1}` is injective on {lean}`𝕜`. -/
 theorem inv_sub_injective (q : 𝕜) : Function.Injective fun z : 𝕜 ↦ (z - q)⁻¹ :=
   inv_injective.comp (sub_left_injective (b := q))
 
-/-- The map `w ↦ q + w⁻¹` inverts the inversion `z ↦ (z - q)⁻¹`: it is a bijection from the
-inverted image of any set `S` back onto `S`. -/
+/-- The map $`w \mapsto q + w^{-1}` inverts the inversion $`z \mapsto (z - q)^{-1}`: it is a
+bijection from the inverted image of any set {lean}`S` back onto {lean}`S`. -/
 theorem bijOn_add_inv_image_inv_sub (S : Set 𝕜) :
     BijOn (fun w : 𝕜 => q + w⁻¹) ((fun z : 𝕜 => (z - q)⁻¹) '' S) S :=
   BijOn.symm ⟨fun _ _ => by simp, fun _ _ => by simp⟩
     (inv_sub_injective q).injOn.bijOn_image
 
-/-- The inversion `z ↦ (z - q)⁻¹` is a bijection of `𝕜` (sending `q` to `0⁻¹ = 0`) with inverse
-`w ↦ q + w⁻¹`, so it maps any set onto the preimage of that set under `w ↦ q + w⁻¹`. -/
+/-- The inversion $`z \mapsto (z - q)^{-1}` is a bijection of {lean}`𝕜` (sending {lean}`q` to
+$`0^{-1} = 0`) with inverse $`w \mapsto q + w^{-1}`, so it maps any set onto the preimage of that
+set under $`w \mapsto q + w^{-1}`. -/
 theorem image_inv_sub_eq_preimage_add_inv (S : Set 𝕜) :
     (fun z : 𝕜 => (z - q)⁻¹) '' S = (fun w : 𝕜 => q + w⁻¹) ⁻¹' S :=
   congrFun (image_eq_preimage_of_inverse (f := fun z : 𝕜 => (z - q)⁻¹)
@@ -117,12 +128,12 @@ section TopologicalDivisionRing
 
 variable {𝕜 : Type*} [DivisionRing 𝕜] [TopologicalSpace 𝕜] [ContinuousSub 𝕜] [ContinuousInv₀ 𝕜]
 
-/-- The inversion `z ↦ (z - q)⁻¹` is continuous on the punctured space `{q}ᶜ`. -/
+/-- The inversion $`z \mapsto (z - q)^{-1}` is continuous on the punctured space $`\{q\}^c`. -/
 theorem continuousOn_inv_sub_compl_singleton (q : 𝕜) :
     ContinuousOn (fun z : 𝕜 ↦ (z - q)⁻¹) {q}ᶜ :=
   (continuousOn_id.sub continuousOn_const).inv₀ fun _ hz h ↦ hz (sub_eq_zero.mp h)
 
-/-- Inverting a compact set `K` about a point `q ∉ K` yields a compact set. -/
+/-- Inverting a compact set {lean}`K` about a point $`q \notin K` yields a compact set. -/
 theorem _root_.IsCompact.image_inv_sub {K : Set 𝕜} (hK : IsCompact K) {q : 𝕜} (hq : q ∉ K) :
     IsCompact ((fun z : 𝕜 ↦ (z - q)⁻¹) '' K) :=
   hK.image_of_continuousOn
@@ -134,7 +145,7 @@ variable {𝕜 : Type*} [NormedDivisionRing 𝕜] {K : Set 𝕜}
 
 section UnitBall
 
-/-- Inversion is a bijection from the closed exterior `(ball 0 1)ᶜ` of the unit ball onto the
+/-- Inversion is a bijection from the closed exterior {lean}`(ball 0 1)ᶜ` of the unit ball onto the
 punctured closed unit ball. -/
 theorem bijOn_inv_compl_ball_one :
     BijOn (fun w : 𝕜 => w⁻¹) (ball 0 1)ᶜ (closedBall 0 1 \ {0}) :=
@@ -143,8 +154,8 @@ theorem bijOn_inv_compl_ball_one :
     · simp
     · simp [hw, inv_le_one₀ (norm_pos_iff.mpr hw)]
 
-/-- Inversion is a bijection from the exterior `(closedBall 0 1)ᶜ` of the closed unit ball onto
-the punctured open unit ball. -/
+/-- Inversion is a bijection from the exterior {lean}`(closedBall 0 1)ᶜ` of the closed unit ball
+onto the punctured open unit ball. -/
 theorem bijOn_inv_compl_closedBall_one :
     BijOn (fun w : 𝕜 => w⁻¹) (closedBall 0 1)ᶜ (ball 0 1 \ {0}) :=
   (Equiv.inv 𝕜).bijOn fun w => Iff.symm <| by
@@ -158,9 +169,10 @@ theorem bijOn_inv_sphere_one : BijOn (fun w : 𝕜 => w⁻¹) (sphere 0 1) (sphe
 
 end UnitBall
 
-/-- **The inversion of a closed bounded set is closed.** For closed bounded `K` and any `q`, the
-image `{w | w ≠ 0 ∧ q + w⁻¹ ∈ K}` of `K \ {q}` under `z ↦ (z - q)⁻¹` is closed: it stays away
-from `0`, and away from `0` it is the preimage of `K` under `w ↦ q + w⁻¹`. -/
+/-- *The inversion of a closed bounded set is closed.* For closed bounded {lean}`K` and any
+{lean}`q`, the image {lean}`{w | w ≠ 0 ∧ q + w⁻¹ ∈ K}` of {lean}`K \ {q}` under
+$`z \mapsto (z - q)^{-1}` is closed: it stays away from $`0`, and away from $`0` it is the preimage
+of {lean}`K` under $`w \mapsto q + w^{-1}`. -/
 theorem isClosed_setOf_ne_zero_and_add_inv_mem (hK : IsClosed K) (hKb : IsBounded K) (q : 𝕜) :
     IsClosed {w : 𝕜 | w ≠ 0 ∧ q + w⁻¹ ∈ K} := by
   -- `K` lies in a closed ball of some radius `R > 0` about `q`, so the set lies outside the open
@@ -181,8 +193,8 @@ theorem isClosed_setOf_ne_zero_and_add_inv_mem (hK : IsClosed K) (hKb : IsBounde
     (continuousOn_const.add (continuousOn_inv₀.mono hne))
     (isClosed_le continuous_const continuous_norm) hK
 
-/-- The inversion maps the punctured ball of radius `R⁻¹` about `0` into the exterior of the
-closed ball of radius `R`. -/
+/-- The inversion maps the punctured ball of radius $`R^{-1}` about $`0` into the exterior of the
+closed ball of radius {lean}`R`. -/
 theorem mapsTo_inv_ball_diff_singleton_compl_closedBall (R : ℝ) :
     MapsTo (·⁻¹) (ball (0 : 𝕜) R⁻¹ \ {0}) (closedBall 0 R)ᶜ := by
   rintro w ⟨hw, hw0⟩
@@ -190,8 +202,8 @@ theorem mapsTo_inv_ball_diff_singleton_compl_closedBall (R : ℝ) :
   have hR : 0 < R := inv_pos.1 ((norm_nonneg w).trans_lt hw)
   simpa [norm_inv] using (lt_inv_comm₀ (norm_pos_iff.2 hw0) hR).1 hw
 
-/-- The inversion maps the exterior of the closed ball of radius `R > 0` about `0` into the
-punctured ball of radius `R⁻¹`. -/
+/-- The inversion maps the exterior of the closed ball of radius $`R > 0` about $`0` into the
+punctured ball of radius $`R^{-1}`. -/
 theorem mapsTo_inv_compl_closedBall_ball_diff_singleton {R : ℝ} (hR : 0 < R) :
     MapsTo (·⁻¹) (closedBall (0 : 𝕜) R)ᶜ (ball 0 R⁻¹ \ {0}) := by
   intro w hw
@@ -199,8 +211,8 @@ theorem mapsTo_inv_compl_closedBall_ball_diff_singleton {R : ℝ} (hR : 0 < R) :
   have hw0 : w ≠ 0 := norm_pos_iff.1 (hR.trans hw)
   simpa [norm_inv, hw0] using inv_strictAnti₀ hR hw
 
-/-- If `a > 1` and `‖z / (z - 1)‖ ≥ a`, then `z` lies in the closed ball of radius
-`1 / (a - 1)` around `1`. -/
+/-- If $`a > 1` and $`\|z / (z - 1)\| \ge a`, then $`z` lies in the closed ball of radius
+$`1 / (a - 1)` around $`1`. -/
 theorem setOf_le_norm_div_sub_one_subset_closedBall {a : ℝ} (ha : 1 < a) :
     {z : 𝕜 | a ≤ ‖z / (z - 1)‖} ⊆ closedBall 1 (1 / (a - 1)) := by
   intro z hz
@@ -216,23 +228,23 @@ theorem setOf_le_norm_div_sub_one_subset_closedBall {a : ℝ} (ha : 1 < a) :
   rw [mem_closedBall, dist_eq_norm, le_div_iff₀ (sub_pos.mpr ha)]
   linarith
 
-/-- On a closed ball `closedBall c r` not containing `w`, the inversion about `w` is bounded:
-`‖(w - z)⁻¹‖ ≤ (‖w - c‖ - r)⁻¹`. -/
+/-- On a closed ball {lean}`closedBall c r` not containing {lean}`w`, the inversion about {lean}`w`
+is bounded: $`\|(w - z)^{-1}\| \le (\|w - c\| - r)^{-1}`. -/
 theorem norm_inv_sub_le_of_mem_closedBall {c w z : 𝕜} {r : ℝ} (hz : z ∈ closedBall c r)
     (hw : r < ‖w - c‖) : ‖(w - z)⁻¹‖ ≤ (‖w - c‖ - r)⁻¹ := by
   rw [norm_inv]
   exact inv_anti₀ (sub_pos.mpr hw)
     (by linarith [norm_sub_le_norm_sub_add_norm_sub w z c, mem_closedBall_iff_norm.mp hz])
 
-/-- On a closed ball `closedBall c r` not containing `w`, the powers of the inversion about `w`
-are bounded: `‖((w - z) ^ n)⁻¹‖ ≤ ((‖w - c‖ - r) ^ n)⁻¹`. -/
+/-- On a closed ball {lean}`closedBall c r` not containing {lean}`w`, the powers of the inversion
+about {lean}`w` are bounded: $`\|((w - z)^n)^{-1}\| \le ((\|w - c\| - r)^n)^{-1}`. -/
 theorem norm_inv_sub_pow_le_of_mem_closedBall {c w z : 𝕜} {r : ℝ} (hz : z ∈ closedBall c r)
     (hw : r < ‖w - c‖) (n : ℕ) : ‖((w - z) ^ n)⁻¹‖ ≤ ((‖w - c‖ - r) ^ n)⁻¹ := by
   rw [← inv_pow, norm_pow, ← inv_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_inv_sub_le_of_mem_closedBall hz hw) n
 
-/-- On a closed ball `closedBall c r` not containing `w`, the inversion about `w` differs from its
-value at the centre by at most `r / ((‖w - c‖ - r) ‖w - c‖)`. -/
+/-- On a closed ball {lean}`closedBall c r` not containing {lean}`w`, the inversion about {lean}`w`
+differs from its value at the centre by at most $`r / ((\|w - c\| - r) \|w - c\|)`. -/
 theorem norm_inv_sub_sub_inv_sub_le_of_mem_closedBall {c w z : 𝕜} {r : ℝ}
     (hz : z ∈ closedBall c r) (hw : r < ‖w - c‖) :
     ‖(w - z)⁻¹ - (w - c)⁻¹‖ ≤ r / ((‖w - c‖ - r) * ‖w - c‖) := by
@@ -246,16 +258,18 @@ theorem norm_inv_sub_sub_inv_sub_le_of_mem_closedBall {c w z : 𝕜} {r : ℝ}
         exact norm_inv_sub_le_of_mem_closedBall hz hw
     _ = r / ((‖w - c‖ - r) * ‖w - c‖) := by field_simp
 
-/-- For `w` outside the closure of a set `s`, the inversion about `w` is bounded on `s` by the
-inverse distance from `w` to `s`: `‖(w - z)⁻¹‖ ≤ (infDist w s)⁻¹`. -/
+/-- For {lean}`w` outside the closure of a set {lean}`s`, the inversion about {lean}`w` is bounded
+on {lean}`s` by the inverse distance from {lean}`w` to {lean}`s`:
+{lean}`‖(w - z)⁻¹‖ ≤ (infDist w s)⁻¹`. -/
 theorem norm_inv_sub_le_inv_infDist {s : Set 𝕜} {w z : 𝕜} (hw : w ∉ closure s) (hz : z ∈ s) :
     ‖(w - z)⁻¹‖ ≤ (infDist w s)⁻¹ := by
   rw [norm_inv, ← dist_eq_norm]
   exact inv_anti₀ ((infDist_pos_iff_notMem_closure ⟨z, hz⟩).1 hw) (infDist_le_dist_of_mem hz)
 
-/-- **Second-order remainder of the inversion about a moving point.** In a normed field, for
-`a = ζ - z` and `b = ζ₀ - z`, `a⁻¹ - b⁻¹ + (ζ - ζ₀) b⁻² = (ζ - ζ₀)² / (a b²)`, so it is bounded by
-`‖ζ - ζ₀‖² / (r δ²)` when `r ≤ ‖a‖` and `δ ≤ ‖b‖`. -/
+/-- *Second-order remainder of the inversion about a moving point.* In a normed field, for
+$`a = \zeta - z` and $`b = \zeta_0 - z`,
+$`a^{-1} - b^{-1} + (\zeta - \zeta_0) b^{-2} = (\zeta - \zeta_0)^2 / (a b^2)`, so it is bounded by
+$`\|\zeta - \zeta_0\|^2 / (r \delta^2)` when $`r \le \|a\|` and $`\delta \le \|b\|`. -/
 theorem norm_inv_sub_sub_inv_sub_add_le {𝕜 : Type*} [NormedField 𝕜] {ζ ζ₀ z : 𝕜} {r δ : ℝ}
     (hr : 0 < r) (hδ : 0 < δ) (ha : r ≤ ‖ζ - z‖) (hb : δ ≤ ‖ζ₀ - z‖) :
     ‖(ζ - z)⁻¹ - (ζ₀ - z)⁻¹ + (ζ - ζ₀) * ((ζ₀ - z) ^ 2)⁻¹‖ ≤
@@ -273,7 +287,7 @@ section Completion
 
 variable {q : 𝕜} {U : Set 𝕜}
 
-/-- Inverting a set `U` about a point `q` outside its closure gives a bounded set. -/
+/-- Inverting a set {lean}`U` about a point {lean}`q` outside its closure gives a bounded set. -/
 theorem isBounded_image_inv_sub (hq : q ∉ closure U) :
     IsBounded ((fun z : 𝕜 => (z - q)⁻¹) '' U) := by
   -- the points of `U` keep a distance `r > 0` from `q`, so the inversion is bounded by `r⁻¹`
@@ -284,9 +298,9 @@ theorem isBounded_image_inv_sub (hq : q ∉ closure U) :
   rw [norm_inv, ← dist_eq_norm, dist_comm]
   exact inv_anti₀ hr (hrU z hz)
 
-/-- **Inverting about a point outside a set gives a bounded set exactly when the point is outside
-the closure.** For `q ∉ U`, the image of `U` under `z ↦ (z - q)⁻¹` is bounded if and only if
-`q ∉ closure U`. -/
+/-- *Inverting about a point outside a set gives a bounded set exactly when the point is outside the
+closure.* For $`q \notin U`, the image of {lean}`U` under $`z \mapsto (z - q)^{-1}` is bounded if
+and only if {lean}`q ∉ closure U`. -/
 theorem isBounded_image_inv_sub_iff (hqU : q ∉ U) :
     IsBounded ((fun z : 𝕜 => (z - q)⁻¹) '' U) ↔ q ∉ closure U := by
   refine ⟨fun hb hq => ?_, isBounded_image_inv_sub⟩
@@ -299,9 +313,9 @@ theorem isBounded_image_inv_sub_iff (hqU : q ∉ U) :
   obtain ⟨z, hzb, hzU⟩ := ((hlim.eventually (isBounded_def.mp hb)).and self_mem_nhdsWithin).exists
   exact hzb (mem_image_of_mem _ hzU)
 
-/-- Inverting an open set `U` with bounded complement about any point `q`, and adding `0`, the
-image of infinity, gives an open set: `U` contains a neighbourhood of infinity, which the inversion
-carries onto a punctured neighbourhood of `0`. -/
+/-- Inverting an open set {lean}`U` with bounded complement about any point {lean}`q`, and adding
+$`0`, the image of infinity, gives an open set: {lean}`U` contains a neighbourhood of infinity,
+which the inversion carries onto a punctured neighbourhood of $`0`. -/
 theorem isOpen_insert_zero_image_inv_sub (hUo : IsOpen U) (hUc : IsBounded Uᶜ) :
     IsOpen (insert 0 ((fun z : 𝕜 => (z - q)⁻¹) '' U)) := by
   obtain ⟨R, hR, hRU⟩ := hUc.subset_ball_lt 0 q
@@ -323,8 +337,8 @@ theorem isOpen_insert_zero_image_inv_sub (hUo : IsOpen U) (hUc : IsBounded Uᶜ)
         (hUo.mem_nhds ((mem_insert_iff.mp hw).resolve_left hw0)))
       (subset_insert _ _)
 
-/-- Inverting any set `U` about any point `q` and adding `0`, the image of infinity, commutes with
-taking closures. -/
+/-- Inverting any set {lean}`U` about any point {lean}`q` and adding $`0`, the image of infinity,
+commutes with taking closures. -/
 theorem closure_insert_zero_image_inv_sub :
     closure (insert 0 ((fun z : 𝕜 => (z - q)⁻¹) '' U)) =
       insert 0 ((fun z : 𝕜 => (z - q)⁻¹) '' closure U) := by
@@ -346,8 +360,8 @@ theorem closure_insert_zero_image_inv_sub :
     exact mem_insert_of_mem _ (mem_closure_image
       ((continuousAt_id.sub continuousAt_const).inv₀ (sub_ne_zero.mpr hzq)) hz)
 
-/-- Inverting an unbounded set `U` about any point `q`, the closure of the image is the image of the
-closure together with `0`, the image of infinity. -/
+/-- Inverting an unbounded set {lean}`U` about any point {lean}`q`, the closure of the image is the
+image of the closure together with $`0`, the image of infinity. -/
 theorem closure_image_inv_sub (hUb : ¬IsBounded U) :
     closure ((fun z : 𝕜 => (z - q)⁻¹) '' U) = insert 0 ((fun z : 𝕜 => (z - q)⁻¹) '' closure U) := by
   -- `U` reaches infinity, where the inversion tends to `0`
@@ -361,8 +375,8 @@ theorem closure_image_inv_sub (hUb : ¬IsBounded U) :
   rw [← closure_insert_zero_image_inv_sub, insert_eq, closure_union, closure_singleton,
     ← insert_eq, insert_eq_of_mem h0]
 
-/-- Inverting an unbounded preconnected set `U` about a point `q ∉ U` and adding `0` gives a
-preconnected set. -/
+/-- Inverting an unbounded preconnected set {lean}`U` about a point $`q \notin U` and adding $`0`
+gives a preconnected set. -/
 theorem isPreconnected_insert_zero_image_inv_sub (hU : IsPreconnected U) (hqU : q ∉ U)
     (hUb : ¬IsBounded U) :
     IsPreconnected (insert (0 : 𝕜) ((fun z : 𝕜 ↦ (z - q)⁻¹) '' U)) := by
@@ -372,8 +386,8 @@ theorem isPreconnected_insert_zero_image_inv_sub (hU : IsPreconnected U) (hqU : 
   exact (hU.image _ ((continuousOn_inv_sub_compl_singleton q).mono fun _ hz h ↦
     hqU (h ▸ hz))).subset_closure (subset_insert _ _) (insert_subset h0 subset_closure)
 
-/-- Under `z ↦ (z - q)⁻¹`, the image of an unbounded preconnected set `S ⊆ Kᶜ \ {q}` lies in the
-complementary component of `0` whenever `0 ∉ (fun z ↦ (z - q)⁻¹) '' K`. -/
+/-- Under $`z \mapsto (z - q)^{-1}`, the image of an unbounded preconnected set {lean}`S ⊆ Kᶜ \ {q}`
+lies in the complementary component of $`0` whenever {lean}`0 ∉ (fun z ↦ (z - q)⁻¹) '' K`. -/
 theorem image_inv_sub_subset_connectedComponentIn_zero {K S : Set 𝕜}
     (hS : IsPreconnected S) (hSK : S ⊆ Kᶜ) (hSq : q ∉ S) (hSub : ¬IsBounded S)
     (h0 : (0 : 𝕜) ∉ (fun z : 𝕜 ↦ (z - q)⁻¹) '' K) :
@@ -383,7 +397,7 @@ theorem image_inv_sub_subset_connectedComponentIn_zero {K S : Set 𝕜}
       (mem_insert 0 _)
       (insert_subset h0 ((image_mono hSK).trans (Set.image_compl_subset (inv_sub_injective q))))
 
-/-- Inverting an open set `U` about a point `q` outside it, the image is open. -/
+/-- Inverting an open set {lean}`U` about a point {lean}`q` outside it, the image is open. -/
 theorem isOpen_image_inv_sub (hUo : IsOpen U) (hqU : q ∉ U) :
     IsOpen ((fun z : 𝕜 => (z - q)⁻¹) '' U) := by
   -- the image is the preimage of `U` under `w ↦ q + w⁻¹`, which is continuous away from `0`
@@ -394,8 +408,8 @@ theorem isOpen_image_inv_sub (hUo : IsOpen U) (hqU : q ∉ U) :
   rw [this]
   exact (continuousOn_const.add continuousOn_inv₀).isOpen_inter_preimage isOpen_compl_singleton hUo
 
-/-- Inverting a set `U` about a point `q` outside it, the interior of the image is the image of the
-interior. -/
+/-- Inverting a set {lean}`U` about a point {lean}`q` outside it, the interior of the image is the
+image of the interior. -/
 theorem interior_image_inv_sub (hq : q ∉ U) :
     interior ((fun z : 𝕜 => (z - q)⁻¹) '' U) = (fun z : 𝕜 => (z - q)⁻¹) '' interior U := by
   refine Subset.antisymm (fun w hw => ?_) (interior_maximal (image_mono interior_subset)
@@ -411,8 +425,8 @@ theorem interior_image_inv_sub (hq : q ∉ U) :
       exact (inv_sub_injective q hvz) ▸ hv
   exact ⟨u, hN.subset_interior_iff.mpr hNU ⟨fun h => hq (h ▸ hu), hw⟩, rfl⟩
 
-/-- Inverting an unbounded set `U` about a point `q` outside it, the frontier of the image is the
-image of the frontier together with `0`, the image of infinity. -/
+/-- Inverting an unbounded set {lean}`U` about a point {lean}`q` outside it, the frontier of the
+image is the image of the frontier together with $`0`, the image of infinity. -/
 theorem frontier_image_inv_sub (hq : q ∉ U) (hUb : ¬IsBounded U) :
     frontier ((fun z : 𝕜 => (z - q)⁻¹) '' U) =
       insert 0 ((fun z : 𝕜 => (z - q)⁻¹) '' frontier U) := by
@@ -421,8 +435,9 @@ theorem frontier_image_inv_sub (hq : q ∉ U) (hUb : ¬IsBounded U) :
   rw [frontier, closure_image_inv_sub hUb, interior_image_inv_sub hq,
     insert_sdiff_of_notMem _ hU0, frontier, image_sdiff (inv_sub_injective q)]
 
-/-- Inverting a set `U` with bounded complement about a point `q` outside its closure, and adding
-`0`, the image of infinity, the frontier of the resulting set is the inverted frontier of `U`. -/
+/-- Inverting a set {lean}`U` with bounded complement about a point {lean}`q` outside its closure,
+and adding $`0`, the image of infinity, the frontier of the resulting set is the inverted frontier
+of {lean}`U`. -/
 theorem frontier_insert_zero_image_inv_sub (hq : q ∉ closure U) (hUc : IsBounded Uᶜ) :
     frontier (insert 0 ((fun z : 𝕜 => (z - q)⁻¹) '' U)) =
       (fun z : 𝕜 => (z - q)⁻¹) '' frontier U := by

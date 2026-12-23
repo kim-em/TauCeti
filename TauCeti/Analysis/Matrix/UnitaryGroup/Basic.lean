@@ -15,47 +15,54 @@ public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Block
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `U(n) = Circle · SU(n)`
+# $`U(n) = \operatorname{Circle} \cdot SU(n)`
 
 The determinant of a complex unitary matrix has modulus one, and every point of the circle has a
-`card n`-th root there, so a unitary matrix can be rescaled by a scalar of modulus one until its
-determinant is one: the unitary group is the product of the scalars of modulus one with the special
-unitary group. Rescaling by a scalar of modulus one keeps a matrix unitary, so nothing is lost.
+$`\operatorname{card} n`-th root there, so a unitary matrix can be rescaled by a scalar of modulus
+one until its determinant is one: the unitary group is the product of the scalars of modulus one
+with the special unitary group. Rescaling by a scalar of modulus one keeps a matrix unitary, so
+nothing is lost.
 
 ## Main results
 
-* `Matrix.exists_circle_smul_mem_specialUnitaryGroup`: every complex unitary matrix becomes
+* {forward}`Matrix.exists_circle_smul_mem_specialUnitaryGroup`: every complex unitary matrix becomes
   special unitary after multiplication by a suitable scalar of modulus one.
-* `Matrix.circle_smul_one_mem_specialUnitaryGroup_iff`: the scalar matrix `ζ I`, for `ζ` on the
-  circle, is special unitary exactly when `ζ` is a `card n`-th root of unity.
-* `Matrix.mem_unitaryGroup_of_star_mul_self_eq_scalar`: over `ℝ` or `ℂ`, a matrix `A` for which
-  `Aᴴ A` is a scalar matrix and `‖det A‖ = 1` is unitary. This turns conditions that determine a
-  matrix only up to a scalar factor, such as those coming from its action on a projective space,
-  into unitarity.
-* `Matrix.inv_sqrt_smul_mem_unitaryGroup_of_mul_conjTranspose_eq`: a matrix `A` over `ℝ` or `ℂ`
-  with `A Aᴴ = r • 1` for a positive real number `r` becomes unitary after division by `√r`.
-* `Matrix.forall_sq_norm_add_sq_norm_eq_iff_mem_unitaryGroup`: a complex `2 × 2` matrix is
-  unitary exactly when it preserves the Hermitian norm of every vector `(z, 1)`.
-* `Matrix.mem_unitaryGroup_iff_of_unique`: a `1 × 1` matrix over `ℝ` or `ℂ` is unitary exactly
-  when its entry has norm one.
-* `Matrix.star_mul_self_eq_one_of_mem_unitaryGroup`: an eigenvalue `α` of a unitary matrix over
-  `ℝ` or `ℂ` has modulus one, `star α * α = 1`.
-* `Matrix.star_dotProduct_eq_zero_of_mem_unitaryGroup`: eigenvectors of a unitary matrix over
-  `ℝ` or `ℂ` for distinct eigenvalues are orthogonal for the Hermitian dot product.
-* `Matrix.UnitaryGroup.transpose_mul_map_star`: the inverse of the transpose of a unitary matrix
-  `U` is its entrywise conjugate, `Uᵀ conj(U) = 1`.
+* {forward}`Matrix.circle_smul_one_mem_specialUnitaryGroup_iff`: the scalar matrix $`\zeta I`, for
+  $`\zeta` on the circle, is special unitary exactly when $`\zeta` is a $`\operatorname{card} n`-th
+  root of unity.
+* {forward}`Matrix.mem_unitaryGroup_of_star_mul_self_eq_scalar`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, a matrix $`A` for which $`A^H A` is a scalar matrix and $`\|\det A\| = 1` is
+  unitary. This turns conditions that determine a matrix only up to a scalar factor, such as those
+  coming from its action on a projective space, into unitarity.
+* {forward}`Matrix.inv_sqrt_smul_mem_unitaryGroup_of_mul_conjTranspose_eq`: a matrix $`A` over
+  $`\mathbb{R}` or $`\mathbb{C}` with $`A A^H = r \cdot 1` for a positive real number $`r` becomes
+  unitary after division by $`\sqrt{r}`.
+* {forward}`Matrix.forall_sq_norm_add_sq_norm_eq_iff_mem_unitaryGroup`: a complex $`2 \times 2`
+  matrix is unitary exactly when it preserves the Hermitian norm of every vector $`(z, 1)`.
+* {forward}`Matrix.mem_unitaryGroup_iff_of_unique`: a $`1 \times 1` matrix over $`\mathbb{R}` or
+  $`\mathbb{C}` is unitary exactly when its entry has norm one.
+* {forward}`Matrix.star_mul_self_eq_one_of_mem_unitaryGroup`: an eigenvalue $`\alpha` of a unitary
+  matrix over $`\mathbb{R}` or $`\mathbb{C}` has modulus one, {forward_lean}`star α * α = 1`.
+* {forward}`Matrix.star_dotProduct_eq_zero_of_mem_unitaryGroup`: eigenvectors of a unitary matrix
+  over $`\mathbb{R}` or $`\mathbb{C}` for distinct eigenvalues are orthogonal for the Hermitian dot
+  product.
+* {forward}`Matrix.UnitaryGroup.transpose_mul_map_star`: the inverse of the transpose of a unitary
+  matrix $`U` is its entrywise conjugate, $`U^T \operatorname{conj}(U) = 1`.
 
 
 ## Main definitions
 
-* `Matrix.UnitaryGroup.detCircle`: the determinant of a complex unitary matrix, as a continuous
-  group morphism `U(n) →* Circle`. It is multiplicative on block-diagonal sums
-  (`Matrix.UnitaryGroup.detCircle_sum`) and inverted by complex conjugation of the entries
-  (`Matrix.UnitaryGroup.detCircle_map_star`). Its kernel is the special unitary group
-  (`Matrix.UnitaryGroup.mem_ker_detCircle_iff_mem_specialUnitaryGroup`), a closed subgroup of
-  `U(n)` (`Matrix.UnitaryGroup.isClosed_ker_detCircle`).
+* {forward}`Matrix.UnitaryGroup.detCircle`: the determinant of a complex unitary matrix, as a
+  continuous group morphism from $`U(n)` to {name}`Circle`. It is multiplicative on block-diagonal
+  sums ({forward}`Matrix.UnitaryGroup.detCircle_sum`) and inverted by complex conjugation of the
+  entries ({forward}`Matrix.UnitaryGroup.detCircle_map_star`). Its kernel is the special unitary
+  group ({forward}`Matrix.UnitaryGroup.mem_ker_detCircle_iff_mem_specialUnitaryGroup`), a closed
+  subgroup of $`U(n)` ({forward}`Matrix.UnitaryGroup.isClosed_ker_detCircle`).
 -/
 
 public section
@@ -64,9 +71,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Recognizing unitary matrices.** If `Aᴴ A` is a scalar matrix and the determinant of `A` has
-norm one, then `A` is unitary: the scalar is the squared norm of a column of `A`, a nonnegative
-real number whose `card n`-th power is `‖det A‖ ^ 2 = 1`. -/
+/-- *Recognizing unitary matrices.* If $`A^H A` is a scalar matrix and the determinant of {lean}`A`
+has norm one, then {lean}`A` is unitary: the scalar is the squared norm of a column of {lean}`A`, a
+nonnegative real number whose $`\operatorname{card} n`-th power is {lean}`‖det A‖ ^ 2 = 1`. -/
 theorem mem_unitaryGroup_of_star_mul_self_eq_scalar {𝕜 : Type*} [RCLike 𝕜] {A : Matrix n n 𝕜}
     {u : 𝕜} (hdet : ‖A.det‖ = 1) (h : star A * A = scalar n u) :
     A ∈ unitaryGroup n 𝕜 := by
@@ -94,8 +101,8 @@ theorem mem_unitaryGroup_of_star_mul_self_eq_scalar {𝕜 : Type*} [RCLike 𝕜]
     Fintype.card_ne_zero).mp hpow]
   simp
 
-/-- **Normalizing a matrix with orthogonal rows of a common length.** If `A Aᴴ = r • 1` for a
-positive real number `r`, then `A / √r` is unitary. -/
+/-- *Normalizing a matrix with orthogonal rows of a common length.* If $`A A^H = r \cdot 1` for a
+positive real number {lean}`r`, then $`A / \sqrt{r}` is unitary. -/
 theorem inv_sqrt_smul_mem_unitaryGroup_of_mul_conjTranspose_eq {𝕜 : Type*} [RCLike 𝕜]
     {A : Matrix n n 𝕜} {r : ℝ} (hr : 0 < r) (h : A * Aᴴ = (r : 𝕜) • 1) :
     ((√r : ℝ) : 𝕜)⁻¹ • A ∈ unitaryGroup n 𝕜 := by
@@ -107,9 +114,9 @@ theorem inv_sqrt_smul_mem_unitaryGroup_of_mul_conjTranspose_eq {𝕜 : Type*} [R
     smul_smul, hscalar, one_smul]
 
 open ComplexConjugate in
-/-- **Recognizing `2 × 2` unitary matrices.** A complex matrix `!![a, b; c, d]` is unitary exactly
-when `|a z + b|² + |c z + d|² = |z|² + 1` for every `z`, that is, when it preserves the Hermitian
-norm of every vector `(z, 1)`. -/
+/-- *Recognizing $`2 \times 2` unitary matrices.* A complex matrix {forward_lean}`!![a, b; c, d]` is
+unitary exactly when $`|a z + b|^2 + |c z + d|^2 = |z|^2 + 1` for every $`z`, that is, when it
+preserves the Hermitian norm of every vector $`(z, 1)`. -/
 theorem forall_sq_norm_add_sq_norm_eq_iff_mem_unitaryGroup (A : Matrix (Fin 2) (Fin 2) ℂ) :
     (∀ z : ℂ, ‖A 0 0 * z + A 0 1‖ ^ 2 + ‖A 1 0 * z + A 1 1‖ ^ 2 = ‖z‖ ^ 2 + 1) ↔
       A ∈ unitaryGroup (Fin 2) ℂ := by
@@ -148,8 +155,8 @@ theorem forall_sq_norm_add_sq_norm_eq_iff_mem_unitaryGroup (A : Matrix (Fin 2) (
   · rintro ⟨⟨h00, h01⟩, h10, h11⟩ z
     linear_combination (conj z * z) * h00 + conj z * h01 + z * h10 + h11
 
-/-- **Recognizing `1 × 1` unitary matrices.** A matrix with a single entry is unitary exactly when
-that entry has norm one. -/
+/-- *Recognizing $`1 \times 1` unitary matrices.* A matrix with a single entry is unitary exactly
+when that entry has norm one. -/
 theorem mem_unitaryGroup_iff_of_unique {𝕜 : Type*} [RCLike 𝕜] [Unique n] {A : Matrix n n 𝕜} :
     A ∈ unitaryGroup n 𝕜 ↔ ‖A default default‖ = 1 := by
   suffices (‖A default default‖ : 𝕜) ^ 2 = 1 ↔ ‖A default default‖ = 1 by
@@ -159,8 +166,8 @@ theorem mem_unitaryGroup_iff_of_unique {𝕜 : Type*} [RCLike 𝕜] [Unique n] {
   exact pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero
 
 open scoped ComplexOrder in
-/-- An eigenvalue of a unitary matrix over `ℝ` or `ℂ` has modulus one: if `A x = α x` for a
-nonzero vector `x`, then `star α * α = 1`. -/
+/-- An eigenvalue of a unitary matrix over $`\mathbb{R}` or $`\mathbb{C}` has modulus one: if
+$`A x = \alpha x` for a nonzero vector {lean}`x`, then {lean}`star α * α = 1`. -/
 theorem star_mul_self_eq_one_of_mem_unitaryGroup {𝕜 : Type*} [RCLike 𝕜] {A : Matrix n n 𝕜}
     (hA : A ∈ unitaryGroup n 𝕜) {x : n → 𝕜} {α : 𝕜} (hx : A *ᵥ x = α • x) (hx0 : x ≠ 0) :
     star α * α = 1 := by
@@ -186,9 +193,10 @@ theorem star_dotProduct_eq_zero_of_mem_unitaryGroup {𝕜 : Type*} [RCLike 𝕜]
     _ = (star α * α) * β := by ring
     _ = β := by rw [hαα, one_mul]
 
-/-- `U(n) = Circle · SU(n)`: every complex unitary matrix becomes special unitary after
-multiplication by a suitable scalar of modulus one. The scalar is a `card n`-th root of the inverse
-of the determinant, which has modulus one; the root is taken through `Circle.exp`. -/
+/-- $`U(n) = \operatorname{Circle} \cdot SU(n)`: every complex unitary matrix becomes special
+unitary after multiplication by a suitable scalar of modulus one. The scalar is a
+$`\operatorname{card} n`-th root of the inverse of the determinant, which has modulus one; the root
+is taken through {name}`Circle.exp`. -/
 theorem exists_circle_smul_mem_specialUnitaryGroup (U : unitaryGroup n ℂ) :
     ∃ c : Circle, (c : ℂ) • (U : Matrix n n ℂ) ∈ specialUnitaryGroup n ℂ := by
   -- Rescaling by a scalar of modulus one keeps the matrix unitary, whatever the scalar.
@@ -207,8 +215,9 @@ theorem exists_circle_smul_mem_specialUnitaryGroup (U : unitaryGroup n ℂ) :
     Circle.coe_inv, hθ]
   exact inv_mul_cancel₀ (Circle.coe_ne_zero _)
 
-/-- The scalar matrix `ζ I`, for `ζ` on the circle, is special unitary exactly when `ζ` is a
-`card n`-th root of unity: it is always unitary, and its determinant is `ζ ^ card n`. -/
+/-- The scalar matrix $`\zeta I`, for {lean}`ζ` on the circle, is special unitary exactly when
+{lean}`ζ` is a $`\operatorname{card} n`-th root of unity: it is always unitary, and its determinant
+is {lean}`ζ ^ Fintype.card n`. -/
 theorem circle_smul_one_mem_specialUnitaryGroup_iff {ζ : Circle} :
     (ζ : ℂ) • (1 : Matrix n n ℂ) ∈ specialUnitaryGroup n ℂ ↔ ζ ^ Fintype.card n = 1 := by
   rw [mem_specialUnitaryGroup_iff, det_smul, det_one, mul_one, ← Circle.coe_pow,
@@ -237,24 +246,25 @@ theorem coe_detCircle (U : unitaryGroup n ℂ) : (detCircle U : ℂ) = (U : Matr
 theorem continuous_detCircle : Continuous (detCircle : unitaryGroup n ℂ → Circle) :=
   Continuous.subtype_mk (continuous_subtypeVal.matrix_det) _
 
-/-- A unitary matrix lies in the kernel of the determinant exactly when its determinant is `1`. -/
+/-- A unitary matrix lies in the kernel of the determinant exactly when its determinant is $`1`. -/
 theorem mem_ker_detCircle_iff {U : unitaryGroup n ℂ} :
     U ∈ (detCircle : unitaryGroup n ℂ →* Circle).ker ↔ (U : Matrix n n ℂ).det = 1 := by
   rw [MonoidHom.mem_ker, ← Circle.coe_eq_one, coe_detCircle]
 
-/-- The kernel of the determinant of `U(n)` is the special unitary group `SU(n)`. -/
+/-- The kernel of the determinant of $`U(n)` is the special unitary group $`\operatorname{SU}(n)`.
+-/
 theorem mem_ker_detCircle_iff_mem_specialUnitaryGroup {U : unitaryGroup n ℂ} :
     U ∈ (detCircle : unitaryGroup n ℂ →* Circle).ker ↔
       (U : Matrix n n ℂ) ∈ specialUnitaryGroup n ℂ := by
   rw [mem_ker_detCircle_iff, mem_specialUnitaryGroup_iff, and_iff_right U.property]
 
-/-- The special unitary group, the kernel of the determinant, is closed in `U(n)`. -/
+/-- The special unitary group, the kernel of the determinant, is closed in $`U(n)`. -/
 theorem isClosed_ker_detCircle :
     IsClosed ((detCircle : unitaryGroup n ℂ →* Circle).ker : Set (unitaryGroup n ℂ)) :=
   isClosed_singleton.preimage continuous_detCircle
 
 /-- The transpose of a unitary matrix is unitary, with inverse its entrywise conjugate:
-`Uᵀ conj(U) = 1`. -/
+$`U^T \operatorname{conj}(U) = 1`. -/
 theorem transpose_mul_map_star {α : Type*} [CommRing α] [StarRing α] (U : unitaryGroup n α) :
     (U : Matrix n n α)ᵀ * (U : Matrix n n α).map star = 1 := by
   simpa [transpose_inv_eq_map_star] using
@@ -295,7 +305,8 @@ end Sum
 
 /-! ### Complex conjugation -/
 
-/-- Conjugating the entries of a unitary matrix (`Matrix.UnitaryGroup.map_star`) is continuous. -/
+/-- Conjugating the entries of a unitary matrix ({name}`Matrix.UnitaryGroup.map_star`) is
+continuous. -/
 theorem continuous_map_star {α : Type*} [CommRing α] [StarRing α] [TopologicalSpace α]
     [ContinuousStar α] : Continuous (map_star : unitaryGroup n α → unitaryGroup n α) :=
   Continuous.subtype_mk (continuous_subtypeVal.matrix_map continuous_star) _

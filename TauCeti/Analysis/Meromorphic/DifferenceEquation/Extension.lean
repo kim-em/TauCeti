@@ -10,23 +10,29 @@ public import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 public import TauCeti.Data.Matrix.Basic
 public import TauCeti.Analysis.Meromorphic.DifferenceEquation.Dilation
 import TauCeti.Order.Filter.Germ.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic extension of local horizontal q-difference maps
 
-For `0 < ‖q‖ < 1`, local germ solutions at `0` to `H₀(z) = L(z) H₀(qz) R(z)` extend uniquely to
-meromorphic maps on `ℂ` (`existsUnique_map_germAtZero_eq_and_eq_mul_map_rescalePlane_mul`),
-yielding unique extensions of
-local horizontal maps from `0` to `ℂ` (`extendHorizontalFromZero`) and from `∞` to `ℙ¹ \ {0}`
-(`extendHorizontalFromInfty`), compatibility with identities, compositions, inverses, and
-rational specializations and rational gluing
-(`existsUnique_ratFunc_of_extendHorizontal_restrict_eq`).
+For $`0 < \|q\| < 1`, local germ solutions at $`0` to $`H_0(z) = L(z) H_0(qz) R(z)` extend uniquely
+to meromorphic maps on $`\mathbb{C}`
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.existsUnique_map_germAtZero_eq_and_eq_mul_map_rescalePlane_mul)}`existsUnique_map_germAtZero_eq_and_eq_mul_map_rescalePlane_mul`),
+yielding unique extensions of local horizontal maps from $`0` to $`\mathbb{C}`
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.extendHorizontalFromZero)}`extendHorizontalFromZero`)
+and from $`\infty` to $`\mathbb{P}^1 \setminus \{0\}`
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.extendHorizontalFromInfty)}`extendHorizontalFromInfty`),
+compatibility with identities, compositions, inverses, and rational specializations and rational
+gluing
+({forward (full := TauCeti.RiemannSurface.MeromorphicFunction.existsUnique_ratFunc_of_extendHorizontal_restrict_eq)}`existsUnique_ratFunc_of_extendHorizontal_restrict_eq`).
 
 ## References
 
-* M. van der Put and M. Reversat, *Galois theory of q-difference equations*, Ann. Fac. Sci.
-  Toulouse Math. **16** (2007), §4, Lemma 4.2 and Theorem 4.3.
-* J. Sauloy, *Galois theory of Fuchsian q-difference equations*, Ann. Sci. Éc. Norm. Supér. **36**
+* M. van der Put and M. Reversat, _Galois theory of q-difference equations_, Ann. Fac. Sci.
+  Toulouse Math. *16* (2007), §4, Lemma 4.2 and Theorem 4.3.
+* J. Sauloy, _Galois theory of Fuchsian q-difference equations_, Ann. Sci. Éc. Norm. Supér. *36*
   (2003), §§1.1–1.2.
 -/
 
@@ -88,10 +94,11 @@ private theorem exists_germ_representative {ι κ : Type*} [Fintype ι] [Fintype
     rw [Matrix.map_mul, Matrix.map_mul] at hz
     exact hz
 
-/-! ### Global meromorphic continuation on `ℂ` -/
+/-! ### Global meromorphic continuation on $`\mathbb{C}` -/
 
-/-- A local germ solution `H₀` at `0` to `H₀(z) = L(z) H₀(qz) R(z)` with `0 < ‖q‖ < 1` extends
-uniquely to a matrix `H` of meromorphic functions on `ℂ` satisfying `H = L * (σ_q H) * R`. -/
+/-- A local germ solution {lean}`H₀` at $`0` to $`H_0(z) = L(z) H_0(qz) R(z)` with $`0 < \|q\| < 1`
+extends uniquely to a matrix $`H` of meromorphic functions on $`\mathbb{C}` satisfying
+$`H = L \cdot (\sigma_q(H)) \cdot R`. -/
 theorem existsUnique_map_germAtZero_eq_and_eq_mul_map_rescalePlane_mul
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1)
@@ -143,7 +150,7 @@ theorem map_rescale_mul_map_restrictRatFuncComplZero_map_germAtInfty_eq
   rwa [Matrix.map_map, Matrix.map_map, ← AlgHom.coe_comp,
     germAtInfty_comp_restrictRatFuncComplZero]
 
-/-! ### Horizontal extension from `0` to `ℂ` -/
+/-! ### Horizontal extension from $`0` to $`\mathbb{C}` -/
 
 section HorizontalPlane
 
@@ -158,8 +165,9 @@ variable [DecidableEq κ] (A : Matrix ι ι (MeromorphicFunction ℂ))
   (hH₀ : H₀.map (meromorphicGerms.rescale q) * A.map germAtZero = B.map germAtZero * H₀)
 include hB hH₀
 
-/-- A local horizontal meromorphic map at `0` from `A` to `B` (with `B` invertible over
-`MeromorphicFunction ℂ`) extends uniquely to a meromorphic horizontal map on `ℂ`. -/
+/-- A local horizontal meromorphic map at $`0` from {lean}`A` to {lean}`B` (with {lean}`B`
+invertible over {lean}`MeromorphicFunction ℂ`) extends uniquely to a meromorphic horizontal map on
+$`\mathbb{C}`. -/
 theorem existsUnique_horizontalOnPlane_of_map_germAtZero :
     ∃! H : Matrix κ ι (MeromorphicFunction ℂ),
       H.map germAtZero = H₀ ∧ H.map (rescalePlane q) * A = B * H := by
@@ -174,7 +182,8 @@ theorem existsUnique_horizontalOnPlane_of_map_germAtZero :
   · symm
     rw [Matrix.mul_assoc, h'2, Matrix.nonsing_inv_mul_cancel_left B _ hB]
 
-/-- The unique meromorphic horizontal extension on `ℂ` of a local horizontal map `H₀` at `0`. -/
+/-- The unique meromorphic horizontal extension on $`\mathbb{C}` of a local horizontal map
+{lean}`H₀` at $`0`. -/
 def extendHorizontalFromZero : Matrix κ ι (MeromorphicFunction ℂ) :=
   (existsUnique_horizontalOnPlane_of_map_germAtZero hq A B hB H₀ hH₀).exists.choose
 
@@ -189,7 +198,7 @@ theorem map_rescalePlane_extendHorizontalFromZero_mul :
       B * extendHorizontalFromZero hq A B hB H₀ hH₀ :=
   (existsUnique_horizontalOnPlane_of_map_germAtZero hq A B hB H₀ hH₀).exists.choose_spec.2
 
-/-- The extension satisfies `H(z) = B(z)⁻¹ H(qz) A(z)`, continuing it outward from zero. -/
+/-- The extension satisfies $`H(z) = B(z)^{-1} H(qz) A(z)`, continuing it outward from zero. -/
 theorem extendHorizontalFromZero_eq_inv_mul :
     extendHorizontalFromZero hq A B hB H₀ hH₀ =
       B⁻¹ * (extendHorizontalFromZero hq A B hB H₀ hH₀).map (rescalePlane q) * A := by
@@ -198,8 +207,8 @@ theorem extendHorizontalFromZero_eq_inv_mul :
 
 end Core
 
-/-- Any matrix of meromorphic functions on `ℂ` with germ `H₀` at zero equals the horizontal
-extension of `H₀`. -/
+/-- Any matrix of meromorphic functions on $`\mathbb{C}` with germ {lean}`H₀` at zero equals the
+horizontal extension of {lean}`H₀`. -/
 theorem eq_extendHorizontalFromZero_of_map_germAtZero [DecidableEq κ]
     {A : Matrix ι ι (MeromorphicFunction ℂ)} {B : Matrix κ κ (MeromorphicFunction ℂ)}
     (hB : IsUnit B.det) {H₀ : Matrix κ ι (meromorphicGerms ℂ 0)}
@@ -242,7 +251,7 @@ theorem isUnit_det_extendHorizontalFromZero_iff [DecidableEq ι]
   rw [← Matrix.isUnit_det_map_iff germAtZero, map_germAtZero_extendHorizontalFromZero]
 
 /-- For invertible systems and a horizontal germ at zero, extending the nonsingular inverse germ
-gives the nonsingular inverse of the extension (both sides are `0` when singular). -/
+gives the nonsingular inverse of the extension (both sides are $`0` when singular). -/
 theorem extendHorizontalFromZero_inv [DecidableEq ι]
     {A B : Matrix ι ι (MeromorphicFunction ℂ)} (hA : IsUnit A.det) (hB : IsUnit B.det)
     {H₀ : Matrix ι ι (meromorphicGerms ℂ 0)}
@@ -253,7 +262,7 @@ theorem extendHorizontalFromZero_inv [DecidableEq ι]
   (eq_extendHorizontalFromZero_of_map_germAtZero hq hA _
     (by rw [Matrix.map_nonsing_inv, map_germAtZero_extendHorizontalFromZero])).symm
 
-/-- Specialization of horizontal extension from `0` to `ℂ` for rational systems. -/
+/-- Specialization of horizontal extension from $`0` to $`\mathbb{C}` for rational systems. -/
 theorem existsUnique_horizontalOnPlane_of_ratFunc [DecidableEq κ]
     (A : Matrix ι ι (RatFunc ℂ)) (B : Matrix κ κ (RatFunc ℂ)) (hB : IsUnit B.det)
     (H₀ : Matrix κ ι (meromorphicGerms ℂ 0))
@@ -270,7 +279,7 @@ theorem existsUnique_horizontalOnPlane_of_ratFunc [DecidableEq κ]
 
 end HorizontalPlane
 
-/-! ### Horizontal extension from `∞` to `ℙ¹ \ {0}` -/
+/-! ### Horizontal extension from $`\infty` to $`\mathbb{P}^1 \setminus \{0\}` -/
 
 section HorizontalComplZero
 
@@ -285,9 +294,9 @@ variable [DecidableEq ι] (A : Matrix ι ι (MeromorphicFunction (complZero ℂ)
     B.map germAtInfty * HInfty)
 include hA hH
 
-/-- A local horizontal meromorphic map at `∞` from `A` to `B` (with `A` invertible over
-`MeromorphicFunction (complZero ℂ)`) extends uniquely to a meromorphic horizontal map on
-`ℙ¹ \ {0}` (`OnePoint.complZero ℂ`). -/
+/-- A local horizontal meromorphic map at $`\infty` from {lean}`A` to {lean}`B` (with {lean}`A`
+invertible over {lean}`MeromorphicFunction (complZero ℂ)`) extends uniquely to a meromorphic
+horizontal map on $`\mathbb{P}^1 \setminus \{0\}` ({lean}`OnePoint.complZero ℂ`). -/
 theorem existsUnique_horizontalOnComplZero_of_map_germAtInfty :
     ∃! H : Matrix κ ι (MeromorphicFunction (complZero ℂ)),
       H.map germAtInfty = HInfty ∧ H.map (rescaleComplZero q) * A = B * H := by
@@ -320,8 +329,8 @@ theorem existsUnique_horizontalOnComplZero_of_map_germAtInfty :
   exact ⟨H, ⟨hH_germ', hH_eq⟩, fun H' ⟨h'1, _⟩ ↦
     Matrix.map_injective germAtInfty.toRingHom.injective (h'1.trans hH_germ'.symm)⟩
 
-/-- The unique meromorphic horizontal extension on `ℙ¹ \ {0}` of a local horizontal map `HInfty`
-at `∞`. -/
+/-- The unique meromorphic horizontal extension on $`\mathbb{P}^1 \setminus \{0\}` of a local
+horizontal map {lean}`HInfty` at $`\infty`. -/
 def extendHorizontalFromInfty : Matrix κ ι (MeromorphicFunction (complZero ℂ)) :=
   (existsUnique_horizontalOnComplZero_of_map_germAtInfty hq A hA B HInfty hH).exists.choose
 
@@ -346,8 +355,8 @@ theorem map_rescaleComplZero_extendHorizontalFromInfty_eq :
 
 end Core
 
-/-- Any matrix of meromorphic functions on `ℙ¹ \ {0}` with germ `HInfty` at infinity equals the
-horizontal extension of `HInfty`. -/
+/-- Any matrix of meromorphic functions on $`\mathbb{P}^1 \setminus \{0\}` with germ {lean}`HInfty`
+at infinity equals the horizontal extension of {lean}`HInfty`. -/
 theorem eq_extendHorizontalFromInfty_of_map_germAtInfty [DecidableEq ι]
     {A : Matrix ι ι (MeromorphicFunction (complZero ℂ))} (hA : IsUnit A.det)
     {B : Matrix κ κ (MeromorphicFunction (complZero ℂ))}
@@ -395,7 +404,7 @@ theorem isUnit_det_extendHorizontalFromInfty_iff [DecidableEq ι]
   rw [← Matrix.isUnit_det_map_iff germAtInfty, map_germAtInfty_extendHorizontalFromInfty]
 
 /-- For invertible systems and a horizontal germ at infinity, extending the nonsingular inverse
-germ gives the nonsingular inverse of the extension (both sides are `0` when singular). -/
+germ gives the nonsingular inverse of the extension (both sides are $`0` when singular). -/
 theorem extendHorizontalFromInfty_inv [DecidableEq ι]
     {A B : Matrix ι ι (MeromorphicFunction (complZero ℂ))} (hA : IsUnit A.det) (hB : IsUnit B.det)
     {HInfty : Matrix ι ι (meromorphicGerms ℂ 0)}
@@ -407,7 +416,8 @@ theorem extendHorizontalFromInfty_inv [DecidableEq ι]
   (eq_extendHorizontalFromInfty_of_map_germAtInfty hq hB _
     (by rw [Matrix.map_nonsing_inv, map_germAtInfty_extendHorizontalFromInfty])).symm
 
-/-- Specialization of horizontal extension from `∞` to `ℙ¹ \ {0}` for rational systems. -/
+/-- Specialization of horizontal extension from $`\infty` to $`\mathbb{P}^1 \setminus \{0\}` for
+rational systems. -/
 theorem existsUnique_horizontalOnComplZero_of_ratFunc [DecidableEq ι]
     (A : Matrix ι ι (RatFunc ℂ)) (hA : IsUnit A.det) (B : Matrix κ κ (RatFunc ℂ))
     (HInfty : Matrix κ ι (meromorphicGerms ℂ 0))
@@ -424,10 +434,11 @@ theorem existsUnique_horizontalOnComplZero_of_ratFunc [DecidableEq ι]
 
 end HorizontalComplZero
 
-/-! ### Rational gluing over `ℂˣ` -/
+/-! ### Rational gluing over $`\mathbb{C}^x` -/
 
-/-- Two local horizontal meromorphic maps at `0` and `∞` between rational `q`-difference systems
-whose extensions to `ℂ` and `ℙ¹ \ {0}` match on `ℂˣ` glue to a unique rational horizontal map. -/
+/-- Two local horizontal meromorphic maps at $`0` and $`\infty` between rational
+{lean}`q`-difference systems whose extensions to $`\mathbb{C}` and $`\mathbb{P}^1 \setminus \{0\}`
+match on $`\mathbb{C}^x` glue to a unique rational horizontal map. -/
 theorem existsUnique_ratFunc_of_extendHorizontal_restrict_eq {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] {q : ℂˣ} (hq : ‖(q : ℂ)‖ < 1)
     (A : Matrix ι ι (RatFunc ℂ)) (hA : IsUnit A.det)

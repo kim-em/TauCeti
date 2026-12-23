@@ -7,33 +7,36 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.Convex
 public import TauCeti.LinearAlgebra.AffineSpace.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplex neighbourhoods in a closed half-space
 
-Mathlib's `exists_mem_interior_convexHull_affineBasis` intercalates a full-dimensional simplex
+Mathlib's {name}`exists_mem_interior_convexHull_affineBasis` intercalates a full-dimensional simplex
 between a point of a finite-dimensional real normed space and any of its neighbourhoods. This file
-proves the same inside a closed half-space `H = {y | c ≤ ℓ y}`, for a continuous linear functional
-`ℓ`: every point `x ∈ H` has, inside any prescribed neighbourhood, a full-dimensional simplex
-which lies in `H` and is a neighbourhood of `x` relative to `H`
-(`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`).
+proves the same inside a closed half-space $`H = \{y \mid c \le \ell(y)\}`, for a continuous linear
+functional $`\mathcal{l}`: every point $`x \in H` has, inside any prescribed neighbourhood, a
+full-dimensional simplex which lies in $`H` and is a neighbourhood of $`x` relative to $`H`
+({forward}`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`).
 
-At a point of the interior of `H` this is Mathlib's lemma. At a point `x` of the boundary
-hyperplane `ℓ = c`, the simplex is the cone, with apex `x + δ • v` for a vector `v` with
-`ℓ v = 1`, on a small simplex of the hyperplane containing `x` in its relative interior. A point
-`y ∈ H` near `x` is then the combination
-`y = (1 - t) • (x + w) + t • (x + δ • v)` with `t = (ℓ y - c) / δ` and `w` in the hyperplane
-direction, which tends to `0` as `y` tends to `x`.
+At a point of the interior of $`H` this is Mathlib's lemma. At a point $`x` of the boundary
+hyperplane $`\mathcal{l} = c`, the simplex is the cone, with apex $`x + \delta \cdot v` for a vector
+$`v` with $`\mathcal{l} v = 1`, on a small simplex of the hyperplane containing $`x` in its relative
+interior. A point $`y \in H` near $`x` is then the combination
+$`y = (1 - t) \cdot (x + w) + t \cdot (x + \delta \cdot v)` with $`t = (\mathcal{l} y - c) / \delta`
+and $`w` in the hyperplane direction, which tends to $`0` as $`y` tends to $`x`.
 
-The half-spaces include the models of manifolds with boundary, Mathlib's `𝓡∂ n`, whose range is
-`{y | 0 ≤ y 0}`. Simplices in a chart which are neighbourhoods relative to the range of the model
-are the local pieces of a smooth triangulation at a boundary point.
+The half-spaces include the models of manifolds with boundary, Mathlib's $`\mathcal{R}\partial n`,
+whose range is $`\{y \mid 0 \le y(0)\}`. Simplices in a chart which are neighbourhoods relative to
+the range of the model are the local pieces of a smooth triangulation at a boundary point.
 
 ## Main results
 
-* `TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`: every point of the closed
-  half-space `{y | c ≤ ℓ y}` has, inside any neighbourhood, a full-dimensional simplex contained
-  in the half-space which is a neighbourhood of the point within the half-space.
+* {forward}`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`: every point of the
+  closed half-space $`\{y \mid c \le \ell(y)\}` has, inside any neighbourhood, a full-dimensional
+  simplex contained in the half-space which is a neighbourhood of the point within the half-space.
 -/
 
 public section
@@ -45,10 +48,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- Let `x` lie on the boundary hyperplane `ℓ = c` of the closed half-space `{y | c ≤ ℓ y}`, and let
-`ℓ v = 1` and `0 < δ`. The convex hull of the apex `x + δ • v` and a base `x + B`, for a
-neighbourhood `B` of `0` in the hyperplane direction `ker ℓ`, is a neighbourhood of `x` within the
-half-space. -/
+/-- Let {lean}`x` lie on the boundary hyperplane $`\mathcal{l} = c` of the closed half-space
+{lean}`{y | c ≤ ℓ y}`, and let {lean}`ℓ v = 1` and $`0 < \delta`. The convex hull of the apex
+$`x + \delta \cdot v` and a base $`x + B`, for a neighbourhood {lean}`B` of $`0` in the hyperplane
+direction $`\ker \mathcal{l}`, is a neighbourhood of {lean}`x` within the half-space. -/
 private theorem convexHull_insert_mem_nhdsWithin {ℓ : E →L[ℝ] ℝ} {v : E} (hv : ℓ v = 1) {c : ℝ}
     {x : E} (hx : ℓ x = c) {δ : ℝ} (hδ : 0 < δ) {B : Set (LinearMap.ker (ℓ : E →ₗ[ℝ] ℝ))}
     (hB : B ∈ 𝓝 0) :
@@ -86,9 +89,9 @@ private theorem convexHull_insert_mem_nhdsWithin {ℓ : E →L[ℝ] ℝ} {v : E}
     (subset_convexHull ℝ _ (mem_insert _ _)) (a := 1 - t) (b := t) (by linarith) ht0 (by ring)
   rwa [← hy] at hmem
 
-/-- The boundary case of `TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`: at a
-point of the hyperplane `ℓ = c`, the simplex is the cone on a small simplex of the hyperplane
-around the point, with apex on the side of the half-space. -/
+/-- The boundary case of {forward}`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`:
+at a point of the hyperplane $`\mathcal{l} = c`, the simplex is the cone on a small simplex of the
+hyperplane around the point, with apex on the side of the half-space. -/
 private theorem exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le_of_eq {ℓ : E →L[ℝ] ℝ}
     (hℓ : ℓ ≠ 0) {c : ℝ} {x : E} (hx : ℓ x = c) {s : Set E} (hs : s ∈ 𝓝 x) :
     ∃ b : AffineBasis (Fin (finrank ℝ E + 1)) ℝ E,
@@ -133,11 +136,12 @@ private theorem exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le_of_eq {ℓ
     refine ⟨by simpa [dist_eq_norm] using hi, ?_⟩
     simp [hx]
 
-/-- **Simplex neighbourhoods in a closed half-space.** Let `ℓ` be a continuous linear functional
-on a finite-dimensional real normed space and `x` a point of the closed half-space
-`{y | c ≤ ℓ y}`. Inside any neighbourhood `s` of `x` there is a full-dimensional simplex, the
-convex hull of an affine basis, which lies in the half-space and is a neighbourhood of `x` within
-the half-space. This is the half-space form of `exists_mem_interior_convexHull_affineBasis`. -/
+/-- *Simplex neighbourhoods in a closed half-space.* Let {lean}`ℓ` be a continuous linear functional
+on a finite-dimensional real normed space and {lean}`x` a point of the closed half-space
+{lean}`{y | c ≤ ℓ y}`. Inside any neighbourhood {lean}`s` of {lean}`x` there is a full-dimensional
+simplex, the convex hull of an affine basis, which lies in the half-space and is a neighbourhood of
+{lean}`x` within the half-space. This is the half-space form of
+{name}`exists_mem_interior_convexHull_affineBasis`. -/
 theorem exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le {ℓ : E →L[ℝ] ℝ} {c : ℝ} {x : E}
     (hx : c ≤ ℓ x) {s : Set E} (hs : s ∈ 𝓝 x) :
     ∃ b : AffineBasis (Fin (finrank ℝ E + 1)) ℝ E,

@@ -10,23 +10,26 @@ public import TauCeti.RingTheory.MvPolynomial.Harmonic
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import Mathlib.Algebra.MvPolynomial.Funext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial evaluation and the Euclidean Laplacian
 
 The formal polynomial Laplacian agrees under evaluation with the differential Laplacian on
-`EuclideanSpace ℝ σ`. This connects the algebraic harmonic homogeneous submodules to actual
-harmonic functions, before restricting them to a sphere.
+{forward_lean}`EuclideanSpace ℝ σ`. This connects the algebraic harmonic homogeneous submodules to
+actual harmonic functions, before restricting them to a sphere.
 
-We use `MvPolynomial.hasFDerivAt_eval` for the derivative on the finite coordinate space and
-transport it through `EuclideanSpace.equiv`. The second coordinate derivatives are evaluated
+We use {name}`MvPolynomial.hasFDerivAt_eval` for the derivative on the finite coordinate space and
+transport it through {name}`EuclideanSpace.equiv`. The second coordinate derivatives are evaluated
 formal second partials; their trace in the standard orthonormal basis is the Laplacian.
 The differential Laplacian here is the ordinary sum of second partials, not its negative.
 No homogeneity or positive-dimension assumption is needed for this comparison.
 
 ## References
 
-* S. Axler, P. Bourdon and W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer (2001),
+* S. Axler, P. Bourdon and W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer (2001),
   Chapters 1 and 5 (harmonic polynomials and spherical harmonics).
 -/
 

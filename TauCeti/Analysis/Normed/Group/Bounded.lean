@@ -9,31 +9,38 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Normed.Group.Pointwise
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded sets and functions at infinity in a seminormed group
 
 A function into a seminormed additive group with bounded image on a set has a uniform norm bound
-there, recorded with a constant in `ℝ≥0`, the form in which Lipschitz and Hölder estimates take
-their bounds (`Bornology.IsBounded.exists_nnreal_forall_norm_le`). A function has bounded range
-exactly when its norms are bounded above (`TauCeti.isBounded_range_iff_bddAbove_norm`).
+there, recorded with a constant in $`\mathbb{R}\ge0`, the form in which Lipschitz and Hölder
+estimates take their bounds ({forward}`Bornology.IsBounded.exists_nnreal_forall_norm_le`). A
+function has bounded range exactly when its norms are bounded above
+({forward}`TauCeti.isBounded_range_iff_bddAbove_norm`).
 
-Along the filter `cobounded E` of complements of bounded sets, an eventual property is one that
-holds beyond some radius, `R ≤ ‖x‖` (`Filter.hasBasis_cobounded_norm`). This file records two
-consequences for a real-valued function `g` on a seminormed additive group `E`.
+Along the filter $`\operatorname{cobounded}(E)` of complements of bounded sets, an eventual property
+is one that holds beyond some radius, $`R \le \|x\|` ({name}`Filter.hasBasis_cobounded_norm`). This
+file records two consequences for a real-valued function $`g` on a seminormed additive group $`E`.
 
-* If `g` tends to `a < δ` along `cobounded E`, then `g x ≤ δ` once `‖x‖` exceeds some radius.
-* A power bound `g x ≤ K ‖x‖ ^ b` beyond some radius makes the weighted function
-  `‖x‖ ^ c g x` tend to zero along `cobounded E` when `g ≥ 0` and `c + b < 0`.
+* If $`g` tends to $`a < \delta` along $`\operatorname{cobounded}(E)`, then $`g x \le \delta` once
+  $`\|x\|` exceeds some radius.
+* A power bound $`g x \le K \|x\|^b` beyond some radius makes the weighted function
+  $`\|x\|^c g x` tend to zero along $`\operatorname{cobounded}(E)` when $`g \ge 0` and $`c + b < 0`.
 
-In a proper space, such as a finite-dimensional real vector space, `cobounded E` is the
-cocompact filter (`Metric.cobounded_eq_cocompact`), so both apply to limits at infinity there.
+In a proper space, such as a finite-dimensional real vector space, $`\operatorname{cobounded}(E)` is
+the cocompact filter ({name}`Metric.cobounded_eq_cocompact`), so both apply to limits at infinity
+there.
 -/
 
 public section
 
-/-- A function whose image of `s` is bounded has a uniform norm bound on `s`, with a constant in
-`ℝ≥0`. Compare Mathlib's `Bornology.IsBounded.exists_norm_le`, with a real constant. -/
+/-- A function whose image of {lean}`s` is bounded has a uniform norm bound on {lean}`s`, with a
+constant in $`\mathbb{R}\ge0`. Compare Mathlib's {name}`Bornology.IsBounded.exists_norm_le`, with a
+real constant. -/
 theorem Bornology.IsBounded.exists_nnreal_forall_norm_le {X E : Type*} [SeminormedAddGroup E]
     {f : X → E} {s : Set X} (h : Bornology.IsBounded (f '' s)) :
     ∃ M : NNReal, ∀ x ∈ s, ‖f x‖ ≤ M := by
@@ -46,7 +53,7 @@ namespace TauCeti
 open Bornology Filter Topology
 
 /-- A function into a seminormed group has bounded range exactly when its norms are bounded above.
-This is Mathlib's `bddAbove_image_norm_iff'` for the range of a function. -/
+This is Mathlib's {name}`bddAbove_image_norm_iff'` for the range of a function. -/
 @[to_additive isBounded_range_iff_bddAbove_norm
   /-- A function into a seminormed additive group has bounded range exactly when its norms are
   bounded above. This is Mathlib's `bddAbove_image_norm_iff` for the range of a function. -/]
@@ -57,15 +64,16 @@ theorem isBounded_range_iff_bddAbove_norm' {X E : Type*} [SeminormedGroup E] {f 
 
 variable {E : Type*} [SeminormedAddGroup E] {g : E → ℝ}
 
-/-- If `g` tends to `a < δ` along `cobounded E`, then `g x ≤ δ` for all `x` beyond some radius. -/
+/-- If {lean}`g` tends to $`a < \delta` along {lean}`cobounded E`, then $`g x \le \delta` for all
+$`x` beyond some radius. -/
 theorem exists_forall_le_of_tendsto_cobounded {a δ : ℝ} (hg : Tendsto g (cobounded E) (𝓝 a))
     (hδ : a < δ) : ∃ R, ∀ x : E, R ≤ ‖x‖ → g x ≤ δ := by
   obtain ⟨R, -, hR⟩ :=
     hasBasis_cobounded_norm.eventually_iff.1 (hg.eventually (ge_mem_nhds hδ))
   exact ⟨R, fun x hx => hR hx⟩
 
-/-- A power bound `g x ≤ K ‖x‖ ^ b` beyond some radius makes `‖x‖ ^ c g x` tend to zero along
-`cobounded E`, for nonnegative `g` and `c + b < 0`. -/
+/-- A power bound $`g x \le K \|x\|^b` beyond some radius makes $`\|x\|^c g x` tend to zero along
+{lean}`cobounded E`, for nonnegative {lean}`g` and $`c + b < 0`. -/
 theorem tendsto_norm_rpow_mul_cobounded_of_le {R K b c : ℝ} (hbc : c + b < 0)
     (hg0 : ∀ x, 0 ≤ g x) (hg : ∀ x : E, R ≤ ‖x‖ → g x ≤ K * ‖x‖ ^ b) :
     Tendsto (fun x => ‖x‖ ^ c * g x) (cobounded E) (𝓝 0) := by

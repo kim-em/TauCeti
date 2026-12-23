@@ -10,32 +10,40 @@ public import TauCeti.Analysis.Analytic.OfScalars
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.Analysis.Calculus.FDeriv.Pow
 import TauCeti.RingTheory.PowerSeries.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series in a Banach algebra
 
-For scalar coefficients `a : ℕ → 𝕜` and an element `x` of a normed `𝕜`-algebra `𝔸`, this file
-treats the power series `∑ₖ aₖ xᵏ`, for `‖x‖` below the radius of convergence of the scalar
-series `∑ₖ aₖ zᵏ` (the radius of `FormalMultilinearSeries.ofScalars 𝕜 a`).
+For scalar coefficients $`a : \mathbb{N} \to \mathbb{k}` and an element $`x` of a normed
+$`\mathbb{k}`-algebra $`\mathbb{A}`, this file treats the power series $`\sum_k a_k x^k`, for
+$`\|x\|` below the radius of convergence of the scalar series $`\sum_k a_k z^k` (the radius of
+{name}`FormalMultilinearSeries.ofScalars` applied to 𝕜 and a).
 
-If `‖1‖ = 1`, then `‖∑ₖ aₖ xᵏ‖ ≤ ∑ₖ ‖aₖ‖ ‖x‖ᵏ`. If `𝔸` is complete, the
-function `y ↦ ∑ₖ aₖ yᵏ` is differentiable at `x`, with derivative
-`E ↦ ∑ₖ aₖ₊₁ ∑_{j ≤ k} xʲ E xᵏ⁻ʲ` of norm at most `∑ₖ (k + 1) ‖aₖ₊₁‖ ‖x‖ᵏ`; this bound holds
-for every submultiplicative norm, also when `‖1‖ ≠ 1`. The algebra need not be commutative. For
-matrices, the derivative is the Frechet derivative of the matrix function `∑ₖ aₖ Aᵏ`.
+If $`\|1\| = 1`, then $`\|\sum_k a_k x^k\| \le \sum_k \|a_k\| \|x\|^k`. If $`\mathbb{A}` is
+complete, the function $`y \mapsto \sum_k a_k y^k` is differentiable at $`x`, with derivative
+$`E \mapsto \sum_k a_{k+1} \sum_{j \le k} x^j E x^{k-j}` of norm at most
+$`\sum_k (k + 1) \|a_{k+1}\| \|x\|^k`; this bound holds for every submultiplicative norm, also when
+$`\|1\| \ne 1`. The algebra need not be commutative. For matrices, the derivative is the Frechet
+derivative of the matrix function $`\sum_k a_k A^k`.
 
 ## Main results
 
-* `TauCeti.norm_tsum_smul_pow_le`: the value bound `‖∑ₖ aₖ xᵏ‖ ≤ ∑ₖ ‖aₖ‖ ‖x‖ᵏ` if `‖1‖ = 1`.
-* `TauCeti.differentiableAt_tsum_smul_pow`, `TauCeti.fderiv_tsum_smul_pow_apply`,
-  `TauCeti.norm_fderiv_tsum_smul_pow_le`: the power series is differentiable below the radius of
-  convergence, with the derivative and the norm bound above.
-* `TauCeti.hasFDerivAt_tsum_smul_pow_of_lt_radius`: the derivative as a convergent operator sum.
-* `TauCeti.hasFDerivAt_tsum_smul_pow`: these three statements together, for some derivative.
+* {forward}`TauCeti.norm_tsum_smul_pow_le`: the value bound
+  $`\|\sum_k a_k x^k\| \le \sum_k \|a_k\| \|x\|^k` if $`\|1\| = 1`.
+* {forward}`TauCeti.differentiableAt_tsum_smul_pow`, {forward}`TauCeti.fderiv_tsum_smul_pow_apply`,
+  {forward}`TauCeti.norm_fderiv_tsum_smul_pow_le`: the power series is differentiable below the
+  radius of convergence, with the derivative and the norm bound above.
+* {forward}`TauCeti.hasFDerivAt_tsum_smul_pow_of_lt_radius`: the derivative as a convergent operator
+  sum.
+* {forward}`TauCeti.hasFDerivAt_tsum_smul_pow`: these three statements together, for some
+  derivative.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008: Problem 3.6,
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008: Problem 3.6,
   p. 70, and Theorem 4.7, p. 76.
 -/
 
@@ -48,10 +56,10 @@ namespace TauCeti
 
 section Value
 
-/-- **The value bound for a power series**: in a seminormed ring with a bounded scalar action
-and `‖1‖ = 1`,
-`‖∑ₖ aₖ xᵏ‖ ≤ ∑ₖ ‖aₖ‖ ‖x‖ᵏ` if the series on the right converges. Completeness is not needed:
-if the series on the left does not converge, its sum is `0` by convention. -/
+/-- *The value bound for a power series*: in a seminormed ring with a bounded scalar action and
+$`\|1\| = 1`, $`\|\sum_k a_k x^k\| \le \sum_k \|a_k\| \|x\|^k` if the series on the right converges.
+Completeness is not needed: if the series on the left does not converge, its sum is $`0` by
+convention. -/
 theorem norm_tsum_smul_pow_le_of_summable {R 𝔸 : Type*} [SeminormedAddGroup R]
     [SeminormedRing 𝔸] [SMulZeroClass R 𝔸] [IsBoundedSMul R 𝔸] [NormOneClass 𝔸] (a : ℕ → R) {x : 𝔸}
     (hx : Summable fun k ↦ ‖a k‖ * ‖x‖ ^ k) :
@@ -63,10 +71,9 @@ theorem norm_tsum_smul_pow_le_of_summable {R 𝔸 : Type*} [SeminormedAddGroup R
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- **The value bound for a power series**: in a seminormed ring with a bounded scalar action
-and `‖1‖ = 1`,
-`‖∑ₖ aₖ xᵏ‖ ≤ ∑ₖ ‖aₖ‖ ‖x‖ᵏ` for `‖x‖` below the radius of convergence of the scalar series
-`∑ₖ aₖ zᵏ`. -/
+/-- *The value bound for a power series*: in a seminormed ring with a bounded scalar action and
+$`\|1\| = 1`, $`\|\sum_k a_k x^k\| \le \sum_k \|a_k\| \|x\|^k` for $`\|x\|` below the radius of
+convergence of the scalar series $`\sum_k a_k z^k`. -/
 theorem norm_tsum_smul_pow_le {𝔸 : Type*} [SeminormedRing 𝔸] [SMulZeroClass 𝕜 𝔸]
     [IsBoundedSMul 𝕜 𝔸] [NormOneClass 𝔸]
     (a : ℕ → 𝕜) {x : 𝔸} (hx : (‖x‖₊ : ℝ≥0∞) < (ofScalars 𝕜 a).radius) :
@@ -80,7 +87,7 @@ section Deriv
 
 variable {𝕜 𝔸 : Type*} [NontriviallyNormedField 𝕜] [NormedRing 𝔸] [NormedAlgebra 𝕜 𝔸]
 
-/-- The series of the derivatives of the terms `aₖ yᵏ` converges absolutely below the radius of
+/-- The series of the derivatives of the terms $`a_k y^k` converges absolutely below the radius of
 convergence. -/
 theorem summable_norm_smul_fderiv_pow (a : ℕ → 𝕜) {x : 𝔸}
     (hx : (‖x‖₊ : ℝ≥0∞) < (ofScalars 𝕜 a).radius) :
@@ -114,16 +121,17 @@ theorem hasFDerivAt_tsum_smul_pow_of_lt_radius (a : ℕ → 𝕜) {x : 𝔸}
   exact h.congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun y ↦ (ofScalars_sum_eq a y).symm)
 
-/-- In a Banach algebra over a nontrivially normed field, the power series `y ↦ ∑ₖ aₖ yᵏ` is
-differentiable at every `x` with `‖x‖` below the radius of convergence of the scalar series. -/
+/-- In a Banach algebra over a nontrivially normed field, the power series
+$`y \mapsto \sum_k a_k y^k` is differentiable at every {lean}`x` with $`\|x\|` below the radius of
+convergence of the scalar series. -/
 theorem differentiableAt_tsum_smul_pow (a : ℕ → 𝕜) {x : 𝔸}
     (hx : (‖x‖₊ : ℝ≥0∞) < (ofScalars 𝕜 a).radius) :
     DifferentiableAt 𝕜 (fun y : 𝔸 ↦ ∑' k, a k • y ^ k) x :=
   (hasFDerivAt_tsum_smul_pow_of_lt_radius a hx).differentiableAt
 
-/-- **The derivative of a power series** in a Banach algebra over a nontrivially normed field:
-for `‖x‖` below the radius of convergence, the derivative of `y ↦ ∑ₖ aₖ yᵏ` at `x` is
-`E ↦ ∑ₖ aₖ₊₁ ∑_{j ≤ k} xʲ E xᵏ⁻ʲ`. -/
+/-- *The derivative of a power series* in a Banach algebra over a nontrivially normed field: for
+$`\|x\|` below the radius of convergence, the derivative of $`y \mapsto \sum_k a_k y^k` at {lean}`x`
+is $`E \mapsto \sum_k a_{k+1} \sum_{j \le k} x^j E x^{k-j}`. -/
 theorem fderiv_tsum_smul_pow_apply (a : ℕ → 𝕜) {x : 𝔸}
     (hx : (‖x‖₊ : ℝ≥0∞) < (ofScalars 𝕜 a).radius) (v : 𝔸) :
     fderiv 𝕜 (fun y : 𝔸 ↦ ∑' k, a k • y ^ k) x v =
@@ -140,9 +148,10 @@ theorem fderiv_tsum_smul_pow_apply (a : ℕ → 𝕜) {x : 𝔸}
   simp only [_root_.smul_apply, fderiv_pow_ring_apply, range_zero, sum_empty, smul_zero, zero_add,
     add_tsub_cancel_right]
 
-/-- **The norm of the derivative of a power series** in a Banach algebra over a nontrivially
-normed field: for `‖x‖` below the radius of convergence, the derivative of `y ↦ ∑ₖ aₖ yᵏ` at `x`
-has norm at most `∑ₖ (k + 1) ‖aₖ₊₁‖ ‖x‖ᵏ`. The norm need not satisfy `‖1‖ = 1`. -/
+/-- *The norm of the derivative of a power series* in a Banach algebra over a nontrivially normed
+field: for $`\|x\|` below the radius of convergence, the derivative of $`y \mapsto \sum_k a_k y^k`
+at {lean}`x` has norm at most $`\sum_k (k + 1) \|a_{k+1}\| \|x\|^k`. The norm need not satisfy
+$`\|1\| = 1`. -/
 theorem norm_fderiv_tsum_smul_pow_le (a : ℕ → 𝕜) {x : 𝔸}
     (hx : (‖x‖₊ : ℝ≥0∞) < (ofScalars 𝕜 a).radius) :
     ‖fderiv 𝕜 (fun y : 𝔸 ↦ ∑' k, a k • y ^ k) x‖ ≤
@@ -156,11 +165,12 @@ theorem norm_fderiv_tsum_smul_pow_le (a : ℕ → 𝕜) {x : 𝔸}
   simpa only [hu.tsum_eq_zero_add, Nat.cast_zero, zero_mul, zero_add,
     add_tsub_cancel_right] using hle
 
-/-- **The derivative of a power series** in a Banach algebra over a nontrivially normed field:
-for `‖x‖` below the radius of convergence of the scalar series `∑ₖ aₖ zᵏ`, the map
-`y ↦ ∑ₖ aₖ yᵏ` has a derivative `L` at `x`, with `L E = ∑ₖ aₖ₊₁ ∑_{j ≤ k} xʲ E xᵏ⁻ʲ` and
-`‖L‖ ≤ ∑ₖ (k + 1) ‖aₖ₊₁‖ ‖x‖ᵏ`. The derivative is `fderiv`: see `fderiv_tsum_smul_pow_apply`
-and `norm_fderiv_tsum_smul_pow_le`. -/
+/-- *The derivative of a power series* in a Banach algebra over a nontrivially normed field: for
+$`\|x\|` below the radius of convergence of the scalar series $`\sum_k a_k z^k`, the map
+$`y \mapsto \sum_k a_k y^k` has a derivative $`L` at {lean}`x`, with
+$`L(E) = \sum_k a_{k+1} \sum_{j \le k} x^j E x^{k-j}` and
+$`\|L\| \le \sum_k (k + 1) \|a_{k+1}\| \|x\|^k`. The derivative is {name}`fderiv`: see
+{name}`fderiv_tsum_smul_pow_apply` and {name}`norm_fderiv_tsum_smul_pow_le`. -/
 theorem hasFDerivAt_tsum_smul_pow (a : ℕ → 𝕜) {x : 𝔸}
     (hx : (‖x‖₊ : ℝ≥0∞) < (ofScalars 𝕜 a).radius) :
     ∃ L : 𝔸 →L[𝕜] 𝔸, HasFDerivAt (fun y ↦ ∑' k, a k • y ^ k) L x ∧

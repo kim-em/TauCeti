@@ -7,42 +7,45 @@ module
 
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import TauCeti.Analysis.RCLike.NormSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic norm
 
-For an element `a` of a normed algebra `A` over `𝕜 = ℝ` or `ℂ`, the *logarithmic norm*
-(Dahlquist, Lozinskii) is
+For an element $`a` of a normed algebra $`A` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the
+_logarithmic norm_ (Dahlquist, Lozinskii) is
 
-`μ(a) = inf_{τ > 0} (‖1 + τ a‖ - 1) / τ`
+$`\mu(a) = \inf_{\tau > 0} (\|1 + \tau a\| - 1) / \tau`
 
-(`TauCeti.logNorm`). For a bounded operator `T` on a Banach space it is the best constant `w`
-in the growth bound `‖exp (t T)‖ ≤ exp (t w)`, `t ≥ 0` [Hundsdorfer–Verwer, Theorem I.2.4], so in
-the method of lines it measures the stability of the semi-discrete system `u' = T u` in a given
-norm; that characterization is not proved in this file. Unlike `‖a‖`, `μ(a)` may be negative.
-The scalar field `𝕜` only enters through the real multiples `τ a`.
+({forward}`TauCeti.logNorm`). For a bounded operator $`T` on a Banach space it is the best constant
+$`w` in the growth bound $`\|\exp (t T)\| \le \exp (t w)`, $`t \ge 0` \[Hundsdorfer–Verwer, Theorem
+I.2.4\], so in the method of lines it measures the stability of the semi-discrete system $`u' = T u`
+in a given norm; that characterization is not proved in this file. Unlike $`\|a\|`, $`\mu(a)` may be
+negative. The scalar field $`\mathbb{k}` only enters through the real multiples $`\tau a`.
 
-On a normed algebra with `‖1‖ = 1` we prove:
+On a normed algebra with $`\|1\| = 1` we prove:
 
-* the difference quotient `τ ↦ (‖1 + τ a‖ - 1) / τ` is monotone on `τ > 0`
-  (`TauCeti.monotoneOn_norm_one_add_smul_sub_one_div`), so it tends to `μ(a)` as `τ ↓ 0`
-  (`TauCeti.tendsto_logNorm`), and `-‖a‖ ≤ μ(a) ≤ ‖a‖` (`TauCeti.neg_norm_le_logNorm`,
-  `TauCeti.logNorm_le_norm`);
-* the calculus of the logarithmic norm: `μ(s + t a) = s + t μ(a)` for real `s` and `t ≥ 0`
-  (`TauCeti.logNorm_ofReal_smul_one_add_ofReal_smul`), subadditivity `μ(a + b) ≤ μ(a) + μ(b)`
-  (`TauCeti.logNorm_add_le`), and the Lipschitz bound `|μ(a) - μ(b)| ≤ ‖a - b‖`
-  (`TauCeti.abs_logNorm_sub_le`);
-* the lower bound `‖T v‖ ≥ -μ(T) ‖v‖` for a bounded operator `T`
-  (`ContinuousLinearMap.neg_logNorm_mul_norm_le`);
+* the difference quotient $`\tau \mapsto (\|1 + \tau a\| - 1) / \tau` is monotone on $`\tau > 0`
+  ({forward}`TauCeti.monotoneOn_norm_one_add_smul_sub_one_div`), so it tends to $`\mu(a)` as
+  $`\tau \downarrow 0` ({forward}`TauCeti.tendsto_logNorm`), and $`-\|a\| \le \mu(a) \le \|a\|`
+  ({forward}`TauCeti.neg_norm_le_logNorm`, {forward}`TauCeti.logNorm_le_norm`);
+* the calculus of the logarithmic norm: $`\mu(s + t a) = s + t \mu(a)` for real $`s` and $`t \ge 0`
+  ({forward}`TauCeti.logNorm_ofReal_smul_one_add_ofReal_smul`), subadditivity
+  $`\mu(a + b) \le \mu(a) + \mu(b)` ({forward}`TauCeti.logNorm_add_le`), and the Lipschitz bound
+  $`|\mu(a) - \mu(b)| \le \|a - b\|` ({forward}`TauCeti.abs_logNorm_sub_le`);
+* the lower bound $`\|T v\| \ge -\mu(T) \|v\|` for a bounded operator $`T`
+  ({forward}`ContinuousLinearMap.neg_logNorm_mul_norm_le`);
 * in a Banach algebra, or more generally when geometric series are summable, every point of the
-  spectrum has real part at most `μ(a)`
-  (`TauCeti.re_le_logNorm_of_mem_spectrum`), since `1 + τ z` lies in the spectrum of `1 + τ a`.
+  spectrum has real part at most $`\mu(a)` ({forward}`TauCeti.re_le_logNorm_of_mem_spectrum`), since
+  $`1 + \tau z` lies in the spectrum of $`1 + \tau a`.
 
 ## References
 
 * W. Hundsdorfer and J. G. Verwer, *Numerical Solution of Time-Dependent
   Advection-Diffusion-Reaction Equations*, Springer, 2003, §I.2.3, (2.25)–(2.29), pp. 32–33.
-* G. Söderlind, *The logarithmic norm. History and modern theory*, BIT **46** (2006), 631–652.
+* G. Söderlind, _The logarithmic norm. History and modern theory_, BIT *46* (2006), 631–652.
 -/
 
 public section
@@ -57,13 +60,14 @@ section Seminormed
 
 variable {A : Type*} [SeminormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- The *logarithmic norm* `μ(a) = inf_{τ > 0} (‖1 + τ a‖ - 1) / τ` of an element `a` of a normed
-algebra over `𝕜 = ℝ` or `ℂ`. On an algebra with `‖1‖ = 1` it is the limit of the quotient as
-`τ ↓ 0` (`TauCeti.tendsto_logNorm`) and lies between `-‖a‖` and `‖a‖`. -/
+/-- The _logarithmic norm_ $`\mu(a) = \inf_{\tau > 0} (\|1 + \tau a\| - 1) / \tau` of an element
+{lean}`a` of a normed algebra over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. On an algebra with
+$`\|1\| = 1` it is the limit of the quotient as $`\tau \downarrow 0`
+({forward}`TauCeti.tendsto_logNorm`) and lies between $`-\|a\|` and $`\|a\|`. -/
 noncomputable def logNorm (a : A) : ℝ :=
   ⨅ τ : Ioi (0 : ℝ), (‖1 + ((τ : ℝ) : 𝕜) • a‖ - 1) / τ
 
-/-- The definition of the logarithmic norm as an infimum, valid without `‖1‖ = 1`. -/
+/-- The definition of the logarithmic norm as an infimum, valid without $`\|1\| = 1`. -/
 theorem logNorm_eq_iInf (a : A) :
     logNorm 𝕜 a = ⨅ τ : Ioi (0 : ℝ), (‖1 + ((τ : ℝ) : 𝕜) • a‖ - 1) / τ := by
   rw [logNorm]
@@ -95,15 +99,16 @@ private lemma bddBelow_range_div :
 theorem logNorm_le_div (hτ : 0 < τ) : logNorm 𝕜 a ≤ (‖1 + (τ : 𝕜) • a‖ - 1) / τ :=
   ciInf_le (bddBelow_range_div a) (⟨τ, hτ⟩ : Ioi (0 : ℝ))
 
-/-- `w ≤ μ(a)` exactly when `w` is a lower bound for every quotient defining `μ(a)`. -/
+/-- $`w \le \mu(a)` exactly when {lean}`w` is a lower bound for every quotient defining $`\mu(a)`.
+-/
 theorem le_logNorm_iff {w : ℝ} :
     w ≤ logNorm 𝕜 a ↔ ∀ τ : ℝ, 0 < τ → w ≤ (‖1 + (τ : 𝕜) • a‖ - 1) / τ := by
   have : Nonempty (Ioi (0 : ℝ)) := ⟨⟨1, one_pos⟩⟩
   rw [logNorm, le_ciInf_iff (bddBelow_range_div a)]
   exact ⟨fun h τ hτ => h ⟨τ, hτ⟩, fun h τ => h τ τ.property⟩
 
-/-- The difference quotient `τ ↦ (‖1 + τ a‖ - 1) / τ` is monotone on `τ > 0`: it is the slope of
-the secant from `0` of the convex function `τ ↦ ‖1 + τ a‖`. -/
+/-- The difference quotient $`\tau \mapsto (\|1 + \tau a\| - 1) / \tau` is monotone on $`\tau > 0`:
+it is the slope of the secant from $`0` of the convex function $`\tau \mapsto \|1 + \tau a\|`. -/
 theorem monotoneOn_norm_one_add_smul_sub_one_div :
     MonotoneOn (fun τ : ℝ => (‖1 + (τ : 𝕜) • a‖ - 1) / τ) (Ioi 0) := by
   let _ : NormedSpace ℝ A := .restrictScalars ℝ 𝕜 A
@@ -119,24 +124,27 @@ theorem monotoneOn_norm_one_add_smul_sub_one_div :
   intro σ (hσ : 0 < σ) τ (hτ : 0 < τ) hστ
   simpa using hf.secant_mono (mem_univ 0) (mem_univ σ) (mem_univ τ) hσ.ne' hτ.ne' hστ
 
-/-- The difference quotient `(‖1 + τ a‖ - 1) / τ` tends to the logarithmic norm as `τ ↓ 0`. -/
+/-- The difference quotient $`(\|1 + \tau a\| - 1) / \tau` tends to the logarithmic norm as
+$`\tau \downarrow 0`.
+-/
 theorem tendsto_logNorm :
     Tendsto (fun τ : ℝ => (‖1 + (τ : 𝕜) • a‖ - 1) / τ) (𝓝[>] 0) (𝓝 (logNorm 𝕜 a)) := by
   have h := (monotoneOn_norm_one_add_smul_sub_one_div (𝕜 := 𝕜) a).tendsto_nhdsGT
     ⟨-‖a‖, by rintro _ ⟨τ, hτ, rfl⟩; exact neg_norm_le_div a hτ⟩
   rwa [sInf_image', ← logNorm_eq_iInf] at h
 
-/-- The logarithmic norm is bounded below by `-‖a‖`. -/
+/-- The logarithmic norm is bounded below by $`-\|a\|`. -/
 theorem neg_norm_le_logNorm : -‖a‖ ≤ logNorm 𝕜 a :=
   (le_logNorm_iff a).2 fun _ hτ => neg_norm_le_div a hτ
 
-/-- The logarithmic norm is bounded above by `‖a‖`. -/
+/-- The logarithmic norm is bounded above by $`\|a\|`. -/
 theorem logNorm_le_norm : logNorm 𝕜 a ≤ ‖a‖ :=
   (logNorm_le_div a one_pos).trans (div_le_norm a one_pos)
 
 end Quotient
 
-/-- **Calculus of the logarithmic norm.** For real `s` and `t ≥ 0`, `μ(s + t a) = s + t μ(a)`. -/
+/-- *Calculus of the logarithmic norm.* For real {lean}`s` and $`t \ge 0`,
+$`\mu(s + t a) = s + t \mu(a)`. -/
 theorem logNorm_ofReal_smul_one_add_ofReal_smul (a : A) (s : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     logNorm 𝕜 ((s : 𝕜) • (1 : A) + (t : 𝕜) • a) = s + t * logNorm 𝕜 a := by
   set b : A := (s : 𝕜) • (1 : A) + (t : 𝕜) • a
@@ -190,28 +198,29 @@ theorem logNorm_ofReal_smul_one_add_ofReal_smul (a : A) (s : ℝ) {t : ℝ} (ht 
 theorem logNorm_ofReal_smul_one (s : ℝ) : logNorm 𝕜 ((s : 𝕜) • (1 : A)) = s := by
   simpa using logNorm_ofReal_smul_one_add_ofReal_smul (𝕜 := 𝕜) (1 : A) s le_rfl
 
-/-- The logarithmic norm of `0` is `0`. -/
+/-- The logarithmic norm of $`0` is $`0`. -/
 @[simp]
 theorem logNorm_zero : logNorm 𝕜 (0 : A) = 0 := by
   simpa using logNorm_ofReal_smul_one (𝕜 := 𝕜) (A := A) 0
 
-/-- The logarithmic norm of the identity is `1`. -/
+/-- The logarithmic norm of the identity is $`1`. -/
 @[simp]
 theorem logNorm_one : logNorm 𝕜 (1 : A) = 1 := by
   simpa using logNorm_ofReal_smul_one (𝕜 := 𝕜) (A := A) 1
 
-/-- The logarithmic norm is positively homogeneous: `μ(t a) = t μ(a)` for `t ≥ 0`. -/
+/-- The logarithmic norm is positively homogeneous: $`\mu(t a) = t \mu(a)` for $`t \ge 0`. -/
 theorem logNorm_ofReal_smul (a : A) {t : ℝ} (ht : 0 ≤ t) :
     logNorm 𝕜 ((t : 𝕜) • a) = t * logNorm 𝕜 a := by
   simpa using logNorm_ofReal_smul_one_add_ofReal_smul (𝕜 := 𝕜) a 0 ht
 
-/-- Adding a real multiple of the identity shifts the logarithmic norm: `μ(a + s) = μ(a) + s`. -/
+/-- Adding a real multiple of the identity shifts the logarithmic norm: $`\mu(a + s) = \mu(a) + s`.
+-/
 @[simp]
 theorem logNorm_add_ofReal_smul_one (a : A) (s : ℝ) :
     logNorm 𝕜 (a + (s : 𝕜) • (1 : A)) = logNorm 𝕜 a + s := by
   simpa [add_comm] using logNorm_ofReal_smul_one_add_ofReal_smul (𝕜 := 𝕜) a s zero_le_one
 
-/-- **Subadditivity of the logarithmic norm**: `μ(a + b) ≤ μ(a) + μ(b)`. -/
+/-- *Subadditivity of the logarithmic norm*: $`\mu(a + b) \le \mu(a) + \mu(b)`. -/
 theorem logNorm_add_le (a b : A) : logNorm 𝕜 (a + b) ≤ logNorm 𝕜 a + logNorm 𝕜 b := by
   -- `2 (1 + τ (a + b)) = (1 + 2 τ a) + (1 + 2 τ b)` bounds the quotient of `a + b` at `τ` by the
   -- sum of the quotients of `a` and `b` at `2 τ`, which tends to `μ(a) + μ(b)`.
@@ -232,7 +241,7 @@ theorem logNorm_add_le (a b : A) : logNorm 𝕜 (a + b) ≤ logNorm 𝕜 a + log
   rw [← add_div, div_le_div_iff₀ hτ (by positivity)]
   nlinarith
 
-/-- The logarithmic norm is `1`-Lipschitz: `|μ(a) - μ(b)| ≤ ‖a - b‖`. -/
+/-- The logarithmic norm is $`1`-Lipschitz: $`|\mu(a) - \mu(b)| \le \|a - b\|`. -/
 theorem abs_logNorm_sub_le (a b : A) : |logNorm 𝕜 a - logNorm 𝕜 b| ≤ ‖a - b‖ := by
   have hab := logNorm_add_le (𝕜 := 𝕜) b (a - b)
   have hba := logNorm_add_le (𝕜 := 𝕜) a (b - a)
@@ -248,10 +257,10 @@ section Spectrum
 variable {𝕜} {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A] [NormOneClass A]
   [HasSummableGeomSeries A]
 
-/-- **Spectral abscissa.** In a normed algebra in which geometric series are summable (for
-instance a Banach algebra), every point `z` of the spectrum has real part at most the logarithmic
-norm: `1 + τ z` lies in the spectrum of `1 + τ a`, so
-`1 + τ re z ≤ ‖1 + τ z‖ ≤ ‖1 + τ a‖`. -/
+/-- *Spectral abscissa.* In a normed algebra in which geometric series are summable (for instance a
+Banach algebra), every point {lean}`z` of the spectrum has real part at most the logarithmic norm:
+$`1 + \tau z` lies in the spectrum of $`1 + \tau a`, so
+$`1 + \tau re z \le \|1 + \tau z\| \le \|1 + \tau a\|`. -/
 theorem re_le_logNorm_of_mem_spectrum {a : A} {z : 𝕜}
     (hz : z ∈ spectrum 𝕜 a) : RCLike.re z ≤ logNorm 𝕜 a := by
   refine (le_logNorm_iff a).2 fun τ hτ => ?_
@@ -274,8 +283,8 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 open TauCeti in
-/-- **Lower bound by the logarithmic norm.** For a bounded operator `T`,
-`‖T v‖ ≥ -μ(T) ‖v‖`. In particular `μ(T) < 0` makes `T` bounded below. -/
+/-- *Lower bound by the logarithmic norm.* For a bounded operator {lean}`T`,
+$`\|T v\| \ge -\mu(T) \|v\|`. In particular $`\mu(T) < 0` makes {lean}`T` bounded below. -/
 theorem neg_logNorm_mul_norm_le (T : E →L[𝕜] E) (v : E) : -logNorm 𝕜 T * ‖v‖ ≤ ‖T v‖ := by
   rcases subsingleton_or_nontrivial E with hE | hE
   · simp [Subsingleton.elim v 0]

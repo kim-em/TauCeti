@@ -11,38 +11,44 @@ public import TauCeti.Algebra.Quaternion.ComplexMatrix
 -- `TauCeti.Analysis.Matrix.UnitaryGroup.CircleCover` supplies the cover
 -- `TauCeti.circleProdSpecialUnitary : S¹ × SU(n) →* U(n)`, its surjectivity and its kernel.
 public import TauCeti.Analysis.Matrix.UnitaryGroup.CircleCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `U(2)` from unit quaternions and the circle
+# $`U(2)` from unit quaternions and the circle
 
-Through the embedding `Quaternion.toComplexMatrix : ℍ[ℝ] →⋆ₐ[ℝ] M₂(ℂ)`, the unit quaternions are
-`SU(2)` (`Quaternion.unitaryEquivSpecialUnitaryGroup`). Multiplying by scalars of modulus one then
-presents the whole unitary group: the homomorphism
-`Quaternion.unitaryProdCircleToUnitaryGroup : Sp(1) × U(1) → U(2)`, `(q, w) ↦ w • q`, is onto
-(`U(2) = Circle · SU(2)`) with kernel `{(1, 1), (-1, -1)}`, so
-`U(2) ≅ (Sp(1) × U(1)) / {±1}`.
+Through the embedding
+{lean}`(Quaternion.toComplexMatrix : Quaternion ℝ →⋆ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℂ)`, the unit
+quaternions are $`\operatorname{SU}(2)` ({name}`Quaternion.unitaryEquivSpecialUnitaryGroup`).
+Multiplying by scalars of modulus one then presents the whole unitary group: the homomorphism
+{forward}`Quaternion.unitaryProdCircleToUnitaryGroup`
+$`: \operatorname{Sp}(1) \times U(1) \to U(2)`, $`(q, w) \mapsto w \cdot q`, is onto
+($`U(2) = \operatorname{Circle} \cdot \operatorname{SU}(2)`) with kernel $`\{(1, 1), (-1, -1)\}`, so
+$`U(2) \cong (\operatorname{Sp}(1) \times U(1)) / \{\pm 1\}`.
 
-This is the quaternionic form, for `n = 2`, of the cover `TauCeti.circleProdSpecialUnitary :
-S¹ × SU(n) → U(n)` of `TauCeti/Analysis/Matrix/UnitaryGroup/CircleCover.lean`, with `SU(2)`
-replaced by the unit quaternions: the homomorphism is defined as that cover precomposed with
-`Quaternion.unitaryEquivSpecialUnitaryGroup`, and its surjectivity and kernel are read off from the
-cover's.
+This is the quaternionic form, for $`n = 2`, of the cover
+{name}`TauCeti.circleProdSpecialUnitary` $`: S^1 \times \operatorname{SU}(n) \to U(n)` of
+{module}`TauCeti.Analysis.Matrix.UnitaryGroup.CircleCover`, with $`\operatorname{SU}(2)` replaced by
+the unit quaternions: the homomorphism is defined as that cover precomposed with
+{name}`Quaternion.unitaryEquivSpecialUnitaryGroup`, and its surjectivity and kernel are read off
+from the cover's.
 
 ## Main definitions
 
-* `Quaternion.circleToUnitary`: the circle as the unit quaternions of the complex line.
-* `Quaternion.unitaryProdCircleToUnitaryGroup`: the homomorphism `Sp(1) × U(1) → U(2)`,
-  `(q, w) ↦ w • q`.
+* {forward}`Quaternion.circleToUnitary`: the circle as the unit quaternions of the complex line.
+* {forward}`Quaternion.unitaryProdCircleToUnitaryGroup`: the homomorphism
+  $`\operatorname{Sp}(1) \times U(1) \to U(2)`, $`(q, w) \mapsto w \cdot q`.
 
 ## Main results
 
-* `Quaternion.unitaryProdCircleToUnitaryGroup_surjective` and
-  `Quaternion.mem_ker_unitaryProdCircleToUnitaryGroup_iff`: `Sp(1) × U(1) → U(2)` is onto with
-  kernel `{1, -1}`.
+* {forward}`Quaternion.unitaryProdCircleToUnitaryGroup_surjective` and
+  {forward}`Quaternion.mem_ker_unitaryProdCircleToUnitaryGroup_iff`:
+  $`\operatorname{Sp}(1) \times U(1) \to U(2)` is onto with kernel $`\{1, -1\}`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
 -/
 
 public section
@@ -51,7 +57,7 @@ open scoped Matrix Quaternion
 
 namespace Quaternion
 
-/-- The circle as the unit quaternions of the complex line `ℝ ⊕ ℝ i`. -/
+/-- The circle as the unit quaternions of the complex line $`\mathbb{R} \oplus \mathbb{R} i`. -/
 noncomputable def circleToUnitary : Circle →* unitary ℍ[ℝ] where
   toFun w := ⟨((w : ℂ) : ℍ[ℝ]), by
     rw [mem_unitary_iff_normSq_eq_one, normSq_def']
@@ -59,24 +65,27 @@ noncomputable def circleToUnitary : Circle →* unitary ℍ[ℝ] where
   map_one' := Subtype.ext (by simp)
   map_mul' _ _ := Subtype.ext (by simp)
 
-/-- The unit quaternion `circleToUnitary w` is the complex number `w`. -/
+/-- The unit quaternion {lean}`circleToUnitary w` is the complex number {lean}`w`. -/
 @[simp]
 theorem coe_circleToUnitary (w : Circle) :
     (circleToUnitary w : ℍ[ℝ]) = ((w : ℂ) : ℍ[ℝ]) :=
   (rfl)
 
-/-! ### `U(2)` as a quotient of `Sp(1) × U(1)` -/
+/-! ### $`U(2)` as a quotient of $`\operatorname{Sp}(1) \times U(1)` -/
 
-/-- **`U(2)` from unit quaternions and the circle.** The homomorphism `Sp(1) × U(1) → U(2)`,
-`(q, w) ↦ w • toComplexMatrix q`. It is onto (`unitaryProdCircleToUnitaryGroup_surjective`) with
-kernel `{1, -1}` (`mem_ker_unitaryProdCircleToUnitaryGroup_iff`). -/
+/-- *$`U(2)` from unit quaternions and the circle.* The homomorphism
+$`\operatorname{Sp}(1) \times U(1) \to U(2)`,
+$`(q, w) \mapsto w \cdot \operatorname{toComplexMatrix}(q)`. It is onto
+({forward}`unitaryProdCircleToUnitaryGroup_surjective`) with kernel $`\{1, -1\}`
+({forward}`mem_ker_unitaryProdCircleToUnitaryGroup_iff`). -/
 noncomputable def unitaryProdCircleToUnitaryGroup :
     unitary ℍ[ℝ] × Circle →* Matrix.unitaryGroup (Fin 2) ℂ :=
   TauCeti.circleProdSpecialUnitary.comp
     ((MonoidHom.snd _ _).prod
       (unitaryEquivSpecialUnitaryGroup.toMonoidHom.comp (MonoidHom.fst _ _)))
 
-/-- The matrix of `unitaryProdCircleToUnitaryGroup (q, w)` is `w • toComplexMatrix q`. -/
+/-- The matrix of {forward_lean}`unitaryProdCircleToUnitaryGroup (q, w)` is
+$`w \cdot \operatorname{toComplexMatrix}(q)`. -/
 @[simp]
 theorem coe_unitaryProdCircleToUnitaryGroup_apply (p : unitary ℍ[ℝ] × Circle) :
     (unitaryProdCircleToUnitaryGroup p : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -84,16 +93,16 @@ theorem coe_unitaryProdCircleToUnitaryGroup_apply (p : unitary ℍ[ℝ] × Circl
   (TauCeti.coe_circleProdSpecialUnitary_apply _).trans
     (congrArg _ (coe_unitaryEquivSpecialUnitaryGroup_apply p.1))
 
-/-- **`U(2) = U(1) · Sp(1)`.** Every unitary matrix of degree two is a scalar of modulus one times
-the matrix of a unit quaternion. -/
+/-- *$`U(2) = U(1) \cdot \operatorname{Sp}(1)`.* Every unitary matrix of degree two is a scalar of
+modulus one times the matrix of a unit quaternion. -/
 theorem unitaryProdCircleToUnitaryGroup_surjective :
     Function.Surjective unitaryProdCircleToUnitaryGroup :=
   TauCeti.circleProdSpecialUnitary_surjective.comp fun p =>
     ⟨(unitaryEquivSpecialUnitaryGroup.symm p.2, p.1),
       Prod.ext rfl (unitaryEquivSpecialUnitaryGroup.apply_symm_apply p.2)⟩
 
-/-- **The kernel of `Sp(1) × U(1) → U(2)` is `{1, -1}`**: `w • q = 1` forces `q = w⁻¹` to be a real
-unit quaternion. -/
+/-- *The kernel of $`\operatorname{Sp}(1) \times U(1) \to U(2)` is $`\{1, -1\}`*: $`w \cdot q = 1`
+forces $`q = w^{-1}` to be a real unit quaternion. -/
 theorem mem_ker_unitaryProdCircleToUnitaryGroup_iff {p : unitary ℍ[ℝ] × Circle} :
     p ∈ unitaryProdCircleToUnitaryGroup.ker ↔ p = 1 ∨ p = -1 := by
   refine ⟨fun hp => ?_, ?_⟩

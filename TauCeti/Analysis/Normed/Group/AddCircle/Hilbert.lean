@@ -8,16 +8,18 @@ module
 public import Mathlib.Analysis.Normed.Group.AddCircle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
+set_option doc.verso true
+
 /-!
 # From the weighted cosecant form to the real-line Hilbert form
 
 Contract a finite frequency set into a short arc of the unit circle. Its circular distances
 then equal the scaled real-line distances, and the scaled cosecant kernel tends to the
 reciprocal difference. A uniform bound for the weighted cosecant form thus gives the
-weighted real-line bound with the same weights and the factor `π` in the constant.
+weighted real-line bound with the same weights and the factor $`\pi` in the constant.
 
 This is the passage from (1.3) to (1.7) in H. L. Montgomery and R. C. Vaughan,
-*Hilbert's inequality*, J. London Math. Soc. (2) 8 (1974), 73–82, §4.
+_Hilbert's inequality_, J. London Math. Soc. (2) 8 (1974), 73–82, §4.
 -/
 
 public section
@@ -55,8 +57,8 @@ theorem tendsto_pi_mul_sum_div_sin {ι : Type*} (s : Finset ι) (freq : ι → �
   simp only [harg, Complex.ofReal_div, div_div_eq_mul_div, mul_div_assoc,
     mul_comm (u i * star (u j))]
 
-/-- A bound with constant `C` for the cosecant form on frequency sets of diameter less than
-`1 / 2` gives the real-line Hilbert inequality with constant `π * C`. The positive weights
+/-- A bound with constant {lean}`C` for the cosecant form on frequency sets of diameter less than
+$`1 / 2` gives the real-line Hilbert inequality with constant $`\pi \cdot C`. The positive weights
 need only be lower bounds on the distances from each frequency to the other ones, and the
 same weights can be used after passage to the line. -/
 theorem norm_sum_div_sub_le_of_cosecant {ι : Type*} (s : Finset ι) {C : ℝ} (u : ι → ℂ)

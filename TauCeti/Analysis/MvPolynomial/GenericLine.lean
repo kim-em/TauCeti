@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.MvPolynomial.DirectionalOrder
 import TauCeti.Algebra.MvPolynomial.Fin.Two
 
+set_option doc.verso true
+
 /-!
 # Generic lines detecting the order of a plane polynomial
 

@@ -13,21 +13,26 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Normed.Field.Lemmas
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The powers are open in the units of a normed field
 
-Openness of the `n`-th powers, and in particular of the squares, in the units `Kˣ` of a complete
-normed field is what makes the square-class group `Kˣ ⧸ (Kˣ)²` discrete, so that invariants with
-values in it, such as the spinor norm, have open kernels. This is the `NormedField` counterpart of
-`TauCeti.isOpen_range_powMonoidHom`, which is stated for nonarchimedean local fields.
+Openness of the $`n`-th powers, and in particular of the squares, in the units $`K^x` of a complete
+normed field is what makes the square-class group $`K^x / (K^x)^2` discrete, so that invariants with
+values in it, such as the spinor norm, have open kernels. This is the {name}`NormedField`
+counterpart of
+{name (scope := "TauCeti.NumberTheory.LocalField.PowerSubgroup.Open")}`TauCeti.isOpen_range_powMonoidHom`,
+which is stated for nonarchimedean local fields.
 
 ## Main results
 
-* `TauCeti.isOpen_range_powMonoidHom_units`: the `n`-th powers are open in the units of a complete
-  normed field in which `n ≠ 0`.
-* `TauCeti.isOpen_square_units`: the squares are open in the units of a complete normed field in
-  which `2 ≠ 0`.
+* {forward}`TauCeti.isOpen_range_powMonoidHom_units`: the $`n`-th powers are open in the units of a
+  complete normed field in which $`n \ne 0`.
+* {forward}`TauCeti.isOpen_square_units`: the squares are open in the units of a complete normed
+  field in which $`2 \ne 0`.
 -/
 
 public section
@@ -35,7 +40,7 @@ public section
 namespace TauCeti
 
 open scoped Topology in
-/-- **The `n`-th powers are open in the units of a complete normed field** in which `n` is
+/-- *The {lean}`n`-th powers are open in the units of a complete normed field* in which {lean}`n` is
 nonzero. -/
 theorem isOpen_range_powMonoidHom_units {K : Type*} [NormedField K] [CompleteSpace K] {n : ℕ}
     (hn : (n : K) ≠ 0) : IsOpen ((powMonoidHom n : Kˣ →* Kˣ).range : Set Kˣ) := by
@@ -58,7 +63,7 @@ theorem isOpen_range_powMonoidHom_units {K : Type*} [NormedField K] [CompleteSpa
     (isUnit_pow_iff hn0).1 (by have h : x ^ n = u := hx; rw [h]; exact u.isUnit)
   exact ⟨w, Units.ext (by simpa using hx)⟩
 
-/-- **The squares are open in the units of a complete normed field** in which `2` is nonzero. -/
+/-- *The squares are open in the units of a complete normed field* in which $`2` is nonzero. -/
 theorem isOpen_square_units {K : Type*} [NormedField K] [CompleteSpace K]
     (h2 : (2 : K) ≠ 0) : IsOpen (Subgroup.square Kˣ : Set Kˣ) := by
   rw [square_eq_range_powMonoidHom]

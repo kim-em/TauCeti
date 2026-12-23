@@ -6,12 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Algebra.Unitization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of the unitization
 
-The unitization `Unitization 𝕜 A` of a normed algebra carries the product topology of `𝕜 × A`
-(`Unitization.uniformEquivProd`), so it is separable when `𝕜` and `A` are.
+The unitization {forward_lean}`Unitization 𝕜 A` of a normed algebra carries the product topology of
+$`\mathbb{k} \times A` ({name}`Unitization.uniformEquivProd`), so it is separable when $`\mathbb{k}`
+and $`A` are.
 -/
 
 public section

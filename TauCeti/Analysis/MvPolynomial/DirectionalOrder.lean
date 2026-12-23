@@ -9,6 +9,8 @@ public import TauCeti.Topology.Algebra.MvPolynomial.DirectionalOrder
 public import TauCeti.Analysis.Polynomial.Order
 public import TauCeti.Analysis.Analytic.ConstantOrder.Basic
 
+set_option doc.verso true
+
 /-!
 # Analytic preparation along a fixed direction
 
@@ -20,8 +22,8 @@ of discriminants. The direction and unit are constructed; no slice-order hypothe
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998),
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998),
   Sections 2–3.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, J. Symbolic Comput. 92 (2019), §4, Lemma 4.4.
@@ -110,9 +112,9 @@ theorem exists_analyticAt_eval_add_smul_eq_pow_mul [RCLike 𝕜]
   obtain ⟨u, hu, hu0, heq⟩ := hG.eventually_analyticOrderAt_eq_natCast_iff.1 hv
   exact ⟨v, u, hu, hu0, by simpa only [sub_zero, smul_eq_mul] using heq⟩
 
-/-- Along a direction `v` on which the lowest-degree Taylor component of `p` at `a` does not
-vanish, the line `t ↦ a + t • v` is analytic at `0` and detects the ambient order of `p`
-at `a`. -/
+/-- Along a direction {lean}`v` on which the lowest-degree Taylor component of {lean}`p` at
+{lean}`a` does not vanish, the line $`t \mapsto a + t \cdot v` is analytic at $`0` and detects the
+ambient order of {lean}`p` at {lean}`a`. -/
 theorem analyticAt_and_analyticOrderAt_eval_add_smul [NontriviallyNormedField 𝕜]
     (p : MvPolynomial σ 𝕜) (a v : σ → 𝕜) {m : ℕ} (hm : (m : ℕ∞) = p.orderAt a)
     (hv : eval v (homogeneousComponent m (taylor a p)) ≠ 0) :

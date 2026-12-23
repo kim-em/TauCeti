@@ -10,49 +10,55 @@ public import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
 public import TauCeti.Combinatorics.SimpleGraph.PathGraph.AdjSpectrum
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tridiagonal Toeplitz matrices and discrete sine vectors
 
-The symmetric tridiagonal Toeplitz matrix `tridiag(b, a, b)` of order `n` is the Jacobi matrix
-with constant coefficients. Its eigenvectors are the discrete sine vectors
-`ℓ ↦ sin (π (j + 1) (ℓ + 1) / (n + 1))`, `j < n`, with eigenvalues
-`a + 2 b cos (π (j + 1) / (n + 1))`, and these vectors are pairwise orthogonal with squared
-Euclidean norm `(n + 1) / 2`.
+The symmetric tridiagonal Toeplitz matrix $`\operatorname{tridiag}(b, a, b)` of order $`n` is the
+Jacobi matrix with constant coefficients. Its eigenvectors are the discrete sine vectors
+$`\mathcal{l} \mapsto \sin (\pi (j + 1) (\mathcal{l} + 1) / (n + 1))`, $`j < n`, with eigenvalues
+$`a + 2 b \cos (\pi (j + 1) / (n + 1))`, and these vectors are pairwise orthogonal with squared
+Euclidean norm $`(n + 1) / 2`.
 
 ## Main definitions
 
-* `TauCeti.tridiagonalToeplitz n a b`: the `n × n` matrix with `a` on the diagonal and `b` on the
-  two neighbouring diagonals.
-* `TauCeti.sineVector n j`: the discrete sine vector of frequency `j + 1` on `n` interior points.
+* {forward_lean}`TauCeti.tridiagonalToeplitz n a b`: the $`n \times n` matrix with $`a` on the
+  diagonal and $`b` on the two neighbouring diagonals.
+* {forward_lean}`TauCeti.sineVector n j`: the discrete sine vector of frequency $`j + 1` on $`n`
+  interior points.
 
 ## Main results
 
-* `TauCeti.tridiagonalToeplitz_add`, `TauCeti.tridiagonalToeplitz_sub`,
-  `TauCeti.smul_tridiagonalToeplitz`, `TauCeti.tridiagonalToeplitz_one_zero`: sums, differences,
-  scalar multiples and the identity stay tridiagonal Toeplitz, so `1 - c • T` is again of this
-  form.
-* `TauCeti.tridiagonalToeplitz_mulVec_of_zero_boundary`: the matrix acts on the interior values
-  of a sequence with zero boundary values by the three-point stencil
-  `a w_i + b w_{i-1} + b w_{i+1}`.
-* `TauCeti.sum_tridiagonalToeplitz_apply`: the row sums.
-* `TauCeti.tridiagonalToeplitz_mulVec_sineVector`: the sine vectors are nonzero eigenvectors of
-  every `tridiagonalToeplitz n a b`, with eigenvalue `a + 2 b cos (π (j + 1) / (n + 1))`; for the
-  discrete Dirichlet Laplacian `tridiag(-1, 2, -1)` the eigenvalue is
-  `4 sin² (π (j + 1) / (2 (n + 1)))`
-  (`TauCeti.tridiagonalToeplitz_two_neg_one_mulVec_sineVector`).
-* `TauCeti.sineVector_dotProduct`: the sine vectors are pairwise orthogonal with squared norm
-  `(n + 1) / 2`.
+* {forward}`TauCeti.tridiagonalToeplitz_add`, {forward}`TauCeti.tridiagonalToeplitz_sub`,
+  {forward}`TauCeti.smul_tridiagonalToeplitz`, {forward}`TauCeti.tridiagonalToeplitz_one_zero`:
+  sums, differences, scalar multiples and the identity stay tridiagonal Toeplitz, so
+  $`1 - c \cdot T` is again of this form.
+* {forward}`TauCeti.tridiagonalToeplitz_mulVec_of_zero_boundary`: the matrix acts on the interior
+  values of a sequence with zero boundary values by the three-point stencil
+  $`a w_i + b w_{i-1} + b w_{i+1}`.
+* {forward}`TauCeti.sum_tridiagonalToeplitz_apply`: the row sums.
+* {forward}`TauCeti.tridiagonalToeplitz_mulVec_sineVector`: the sine vectors are nonzero
+  eigenvectors of every {forward_lean (ns := TauCeti)}`tridiagonalToeplitz n a b`, with eigenvalue
+  $`a + 2 b \cos (\pi (j + 1) / (n + 1))`; for the discrete Dirichlet Laplacian
+  $`\operatorname{tridiag}(-1, 2, -1)` the eigenvalue is $`4 \sin^2 (\pi (j + 1) / (2 (n + 1)))`
+  ({forward}`TauCeti.tridiagonalToeplitz_two_neg_one_mulVec_sineVector`).
+* {forward}`TauCeti.sineVector_dotProduct`: the sine vectors are pairwise orthogonal with squared
+  norm $`(n + 1) / 2`.
 
 ## References
 
-* A. Iserles, *A First Course in the Numerical Analysis of Differential Equations*, 2nd ed.,
+* A. Iserles, _A First Course in the Numerical Analysis of Differential Equations_, 2nd ed.,
   Cambridge University Press, 2009, Lemma 12.5.
 
-The zero-boundary stencil is adapted from `NASC.tridiagonalToeplitz_mulVec_of_zero_boundary` in
-`NASC/FiniteDifferences/Stability.lean` of lean-NASC (https://github.com/bjbraams/lean-NASC).
-The eigenpair computation reuses `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` through
-`TauCeti.sineVector_eq_pathSinVec` and the decomposition into identity and path adjacency matrices.
+The zero-boundary stencil is adapted from the corresponding zero-boundary lemma in the
+finite-difference stability file (NASC/FiniteDifferences/Stability.lean) of lean-NASC
+(https://github.com/bjbraams/lean-NASC). The eigenpair computation reuses
+{name}`SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` through
+{forward}`TauCeti.sineVector_eq_pathSinVec` and the decomposition into identity and path adjacency
+matrices.
 -/
 
 public section
@@ -67,40 +73,40 @@ section Ring
 
 variable {R : Type*} [CommRing R]
 
-/-- The symmetric tridiagonal Toeplitz matrix of order `n` with `a` on the diagonal and `b` on the
-two neighbouring diagonals: the Jacobi matrix with constant coefficients. -/
+/-- The symmetric tridiagonal Toeplitz matrix of order {lean}`n` with {lean}`a` on the diagonal and
+{lean}`b` on the two neighbouring diagonals: the Jacobi matrix with constant coefficients. -/
 def tridiagonalToeplitz (n : ℕ) (a b : R) : Matrix (Fin n) (Fin n) R :=
   jacobiMatrix (fun _ ↦ b) (fun _ ↦ a) (fun _ ↦ b) n
 
-/-- `tridiagonalToeplitz n a b` is the Jacobi matrix with constant coefficients. -/
+/-- {lean}`tridiagonalToeplitz n a b` is the Jacobi matrix with constant coefficients. -/
 theorem tridiagonalToeplitz_def (n : ℕ) (a b : R) :
     tridiagonalToeplitz n a b = jacobiMatrix (fun _ ↦ b) (fun _ ↦ a) (fun _ ↦ b) n :=
   (rfl)
 
-/-- The entries of `tridiagonalToeplitz n a b`. -/
+/-- The entries of {lean}`tridiagonalToeplitz n a b`. -/
 theorem tridiagonalToeplitz_apply (n : ℕ) (a b : R) (i j : Fin n) :
     tridiagonalToeplitz n a b i j =
       if i = j then a else if i.val + 1 = j.val ∨ j.val + 1 = i.val then b else 0 := by
   rw [tridiagonalToeplitz_def, jacobiMatrix_apply]
   split_ifs <;> grind [Fin.ext_iff]
 
-/-- The diagonal entries of `tridiagonalToeplitz n a b` are `a`. -/
+/-- The diagonal entries of {lean}`tridiagonalToeplitz n a b` are {lean}`a`. -/
 @[simp]
 theorem tridiagonalToeplitz_apply_self (n : ℕ) (a b : R) (i : Fin n) :
     tridiagonalToeplitz n a b i i = a :=
   jacobiMatrix_apply_self _ _ _ i
 
-/-- The superdiagonal entries of `tridiagonalToeplitz n a b` are `b`. -/
+/-- The superdiagonal entries of {lean}`tridiagonalToeplitz n a b` are {lean}`b`. -/
 theorem tridiagonalToeplitz_apply_superdiag {n : ℕ} (a b : R) {i j : Fin n}
     (h : (j : ℕ) = i + 1) : tridiagonalToeplitz n a b i j = b :=
   jacobiMatrix_apply_superdiag _ _ _ h
 
-/-- The subdiagonal entries of `tridiagonalToeplitz n a b` are `b`. -/
+/-- The subdiagonal entries of {lean}`tridiagonalToeplitz n a b` are {lean}`b`. -/
 theorem tridiagonalToeplitz_apply_subdiag {n : ℕ} (a b : R) {i j : Fin n}
     (h : (i : ℕ) = j + 1) : tridiagonalToeplitz n a b i j = b :=
   jacobiMatrix_apply_subdiag _ _ _ h
 
-/-- The entries of `tridiagonalToeplitz n a b` off the three central diagonals vanish. -/
+/-- The entries of {lean}`tridiagonalToeplitz n a b` off the three central diagonals vanish. -/
 theorem tridiagonalToeplitz_apply_eq_zero {n : ℕ} (a b : R) {i j : Fin n}
     (h : (i : ℕ) + 1 < j ∨ (j : ℕ) + 1 < i) : tridiagonalToeplitz n a b i j = 0 :=
   jacobiMatrix_apply_eq_zero _ _ _ h
@@ -128,14 +134,14 @@ theorem smul_tridiagonalToeplitz (n : ℕ) (c a b : R) :
   simp only [Matrix.smul_apply, tridiagonalToeplitz_apply, smul_eq_mul]
   split_ifs <;> simp
 
-/-- The tridiagonal Toeplitz matrix with coefficients `1` and `0` is the identity. -/
+/-- The tridiagonal Toeplitz matrix with coefficients $`1` and $`0` is the identity. -/
 @[simp]
 theorem tridiagonalToeplitz_one_zero (n : ℕ) : tridiagonalToeplitz n (1 : R) 0 = 1 := by
   ext i j
   rw [tridiagonalToeplitz_apply, Matrix.one_apply]
   split_ifs <;> rfl
 
-/-- The tridiagonal Toeplitz matrix with coefficients `0` and `0` is zero. -/
+/-- The tridiagonal Toeplitz matrix with coefficients $`0` and $`0` is zero. -/
 @[simp]
 theorem tridiagonalToeplitz_zero_zero (n : ℕ) : tridiagonalToeplitz n (0 : R) 0 = 0 := by
   ext i j
@@ -155,8 +161,9 @@ theorem tridiagonalToeplitz_eq_smul_one_add_smul_adjMatrix (n : ℕ) (a b : R) :
     SimpleGraph.adjMatrix_apply, SimpleGraph.pathGraph_adj, smul_eq_mul]
   split_ifs <;> simp_all
 
-/-- A tridiagonal Toeplitz matrix acts on the interior values `w 1, …, w n` of a sequence with
-`w 0 = 0` and `w (n + 1) = 0` by the three-point stencil `a w_{i+1} + b w_i + b w_{i+2}`. -/
+/-- A tridiagonal Toeplitz matrix acts on the interior values $`w 1, \ldots, w n` of a sequence with
+{lean}`w 0 = 0` and {lean}`w (n + 1) = 0` by the three-point stencil
+$`a w_{i+1} + b w_i + b w_{i+2}`. -/
 theorem tridiagonalToeplitz_mulVec_of_zero_boundary {n : ℕ} (a b : R) {w : ℕ → R} (h₀ : w 0 = 0)
     (hₙ : w (n + 1) = 0) (i : Fin n) :
     (tridiagonalToeplitz n a b *ᵥ fun k : Fin n ↦ w (k + 1)) i =
@@ -169,8 +176,8 @@ theorem tridiagonalToeplitz_mulVec_of_zero_boundary {n : ℕ} (a b : R) {w : ℕ
   · rw [jacobiMatrix_mulVec_apply_succ (w := fun k ↦ w (k + 1)) _ _ _ hₙ hm]
     ring
 
-/-- The row sums of a tridiagonal Toeplitz matrix: the diagonal entry `a`, and one entry `b` for
-each of the neighbours `i - 1` and `i + 1` that lies in the index range. -/
+/-- The row sums of a tridiagonal Toeplitz matrix: the diagonal entry {lean}`a`, and one entry
+{lean}`b` for each of the neighbours $`i - 1` and $`i + 1` that lies in the index range. -/
 theorem sum_tridiagonalToeplitz_apply (n : ℕ) (a b : R) (i : Fin n) :
     ∑ j, tridiagonalToeplitz n a b i j =
       a + (if 0 < i.val then b else 0) + if i.val + 1 < n then b else 0 := by
@@ -181,12 +188,12 @@ theorem sum_tridiagonalToeplitz_apply (n : ℕ) (a b : R) (i : Fin n) :
 
 end Ring
 
-/-- The discrete sine vector of frequency `j + 1` on `n` interior points:
-`ℓ ↦ sin (π (j + 1) (ℓ + 1) / (n + 1))`. -/
+/-- The discrete sine vector of frequency $`j + 1` on {lean}`n` interior points:
+$`\mathcal{l} \mapsto \sin (\pi (j + 1) (\mathcal{l} + 1) / (n + 1))`. -/
 def sineVector (n : ℕ) (j : Fin n) : Fin n → ℝ :=
   fun l ↦ sin (π * ((j : ℝ) + 1) * ((l : ℝ) + 1) / (n + 1))
 
-/-- The entries of `sineVector n j`. -/
+/-- The entries of {lean}`sineVector n j`. -/
 theorem sineVector_apply (n : ℕ) (j l : Fin n) :
     sineVector n j l = sin (π * ((j : ℝ) + 1) * ((l : ℝ) + 1) / (n + 1)) :=
   (rfl)
@@ -200,22 +207,22 @@ theorem sineVector_eq_pathSinVec (n : ℕ) (j : Fin n) :
   push_cast
   ring
 
-/-- The frequency `π (j + 1) / (n + 1)` of the sine vector `sineVector n j` lies strictly between
-`0` and `π`. -/
+/-- The frequency $`\pi (j + 1) / (n + 1)` of the sine vector {lean}`sineVector n j` lies strictly
+between $`0` and $`\pi`. -/
 theorem pi_mul_succ_div_succ_mem_Ioo {n : ℕ} (j : Fin n) :
     π * ((j : ℝ) + 1) / (n + 1) ∈ Set.Ioo 0 π := by
   have hj : (j : ℝ) + 1 < n + 1 := by exact_mod_cast Nat.succ_lt_succ j.isLt
   refine ⟨by positivity, (div_lt_iff₀ (by positivity)).2 ?_⟩
   nlinarith [pi_pos]
 
-/-- The sine vectors are nonzero: their first entry is `sin (π (j + 1) / (n + 1)) > 0`. -/
+/-- The sine vectors are nonzero: their first entry is $`\sin (\pi (j + 1) / (n + 1)) > 0`. -/
 theorem sineVector_ne_zero (n : ℕ) (j : Fin n) : sineVector n j ≠ 0 := by
   rw [sineVector_eq_pathSinVec]
   exact pathSinVec_ne_zero (by omega) j.isLt
 
 /-- The sine vectors are nonzero eigenvectors of every symmetric tridiagonal Toeplitz matrix:
-the eigenvalue of `tridiagonalToeplitz n a b` at `sineVector n j` is
-`a + 2 b cos (π (j + 1) / (n + 1))`. -/
+the eigenvalue of {lean}`tridiagonalToeplitz n a b` at {lean}`sineVector n j` is
+$`a + 2 b \cos (\pi (j + 1) / (n + 1))`. -/
 theorem tridiagonalToeplitz_mulVec_sineVector (n : ℕ) (a b : ℝ) (j : Fin n) :
     sineVector n j ≠ 0 ∧
       tridiagonalToeplitz n a b *ᵥ sineVector n j =
@@ -228,9 +235,10 @@ theorem tridiagonalToeplitz_mulVec_sineVector (n : ℕ) (a b : ℝ) (j : Fin n) 
   push_cast
   ring
 
-/-- The sine vector `sineVector n j` is an eigenvector of the discrete Dirichlet Laplacian
-`tridiag(-1, 2, -1)` of order `n`, with the eigenvalue `2 - 2 cos (π (j + 1) / (n + 1))` in the
-half-angle form `4 sin² (π (j + 1) / (2 (n + 1)))`. -/
+/-- The sine vector {lean}`sineVector n j` is an eigenvector of the discrete Dirichlet Laplacian
+$`\operatorname{tridiag}(-1, 2, -1)` of order {lean}`n`, with the eigenvalue
+$`2 - 2 \cos (\pi (j + 1) / (n + 1))` in the half-angle form
+$`4 \sin^2 (\pi (j + 1) / (2 (n + 1)))`. -/
 theorem tridiagonalToeplitz_two_neg_one_mulVec_sineVector (n : ℕ) (j : Fin n) :
     tridiagonalToeplitz n 2 (-1) *ᵥ sineVector n j =
       (4 * sin (π * ((j : ℝ) + 1) / (2 * (n + 1))) ^ 2) • sineVector n j := by
@@ -261,7 +269,7 @@ theorem sineVector_dotProduct_of_ne {n : ℕ} {j k : Fin n} (hjk : j ≠ k) :
   · exact Module.End.mem_eigenspace_iff.2 (by simpa [Matrix.toLin'_apply'] using hT j)
   · exact Module.End.mem_eigenspace_iff.2 (by simpa [Matrix.toLin'_apply'] using hT k)
 
-/-- The squared Euclidean norm of every sine vector is `(n + 1) / 2`. -/
+/-- The squared Euclidean norm of every sine vector is $`(n + 1) / 2`. -/
 theorem sineVector_dotProduct_self (n : ℕ) (j : Fin n) :
     sineVector n j ⬝ᵥ sineVector n j = ((n : ℝ) + 1) / 2 := by
   set θ := π * ((j : ℝ) + 1) / (n + 1) with hθ
@@ -288,7 +296,7 @@ theorem sineVector_dotProduct_self (n : ℕ) (j : Fin n) :
   simp [sum_sub_distrib, ← Finset.sum_div, hsum]
   ring
 
-/-- The sine vectors are pairwise orthogonal, with squared Euclidean norm `(n + 1) / 2`. -/
+/-- The sine vectors are pairwise orthogonal, with squared Euclidean norm $`(n + 1) / 2`. -/
 theorem sineVector_dotProduct (n : ℕ) (j k : Fin n) :
     sineVector n j ⬝ᵥ sineVector n k = if j = k then ((n : ℝ) + 1) / 2 else 0 := by
   split_ifs with h

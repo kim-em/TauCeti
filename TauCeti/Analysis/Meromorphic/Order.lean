@@ -12,81 +12,89 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Meromorphic order from limits, bounds and connected sets
 
-A nonzero limit of `(z - c) • f z` at `c` detects an exact simple pole of `f`.
+A nonzero limit of $`(z - c) \cdot f z` at $`c` detects an exact simple pole of $`f`.
 A function bounded on a punctured neighbourhood has nonnegative meromorphic order.
 An analytic function on a connected set that is nonzero somewhere has finite meromorphic
 order throughout the set. Changing one value of a function preserves its order everywhere,
 and translating a periodic function by a period preserves its order.
 
-On a nonempty closed disc `closedBall c R` over `ℝ` or `ℂ` (`RCLike 𝕜`), the boundary point
-`c + R` lies on `sphere c R` and `closedBall c R` is convex, hence preconnected. Consequently,
-if a meromorphic function on `closedBall c R` has finite meromorphic order at every point of
-`sphere c R` — in particular, if an analytic function on `closedBall c R` does not vanish on
-`sphere c R` — then `MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected` propagates finite
-meromorphic order to every point of `closedBall c R`.
+On a nonempty closed disc $`\operatorname{closedBall}(c, R)` over $`\mathbb{R}` or $`\mathbb{C}`
+({forward_lean}`RCLike 𝕜`), the boundary point $`c + R` lies on $`\operatorname{sphere}(c, R)` and
+$`\operatorname{closedBall}(c, R)` is convex, hence preconnected. Consequently, if a meromorphic
+function on $`\operatorname{closedBall}(c, R)` has finite meromorphic order at every point of
+$`\operatorname{sphere}(c, R)` — in particular, if an analytic function on
+$`\operatorname{closedBall}(c, R)` does not vanish on $`\operatorname{sphere}(c, R)` — then
+{name}`MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected` propagates finite meromorphic
+order to every point of $`\operatorname{closedBall}(c, R)`.
 
 ## Main results
 
-* `TauCeti.meromorphicOrderAt_update`: changing a function at one point preserves its order
+* {forward}`TauCeti.meromorphicOrderAt_update`: changing a function at one point preserves its order
   at every point.
-* `Function.Periodic.meromorphicOrderAt_add`: the order of a periodic function is invariant under
-  translation by a period.
+* {forward}`Function.Periodic.meromorphicOrderAt_add`: the order of a periodic function is invariant
+  under translation by a period.
 
-* `MeromorphicAt.meromorphicOrderAt_eq_neg_one_of_tendsto_sub_smul`: a nonzero residue limit
-  forces meromorphic order exactly `-1`.
-* `Filter.BoundedAtFilter.meromorphicOrderAt_nonneg`: boundedness on a punctured neighbourhood
-  forces nonnegative meromorphic order.
-* `exists_meromorphicOrderAt_eq_neg_succ_of_lt_zero`: a negative meromorphic order is `-(m + 1)`
-  for some `m : ℕ`.
-* `TauCeti.not_analyticAt_of_meromorphicOrderAt_neg`: a function is not analytic at a pole.
-* `AnalyticOnNhd.meromorphicOrderAt_ne_top_of_exists_ne_zero`: a nonzero value on a connected
-  set rules out infinite order throughout the set.
-* `AnalyticAt.meromorphicOrderAt_pos_iff_eq_zero`: an analytic function at `x` has positive
-  meromorphic order at `x` if and only if `f x = 0`.
-* `MeromorphicAt.meromorphicOrderAt_eq_sub_of_lt`: subtracting a function meromorphic at `x` of
-  larger order than the difference leaves the order at `x` unchanged.
-* `AnalyticAt.meromorphicOrderAt_eq_sub_of_neg`: subtracting a function analytic at `x` leaves a
-  negative order at `x` unchanged.
-* `MeromorphicOn.meromorphicOrderAt_ne_top_of_forall_mem_sphere`: finite meromorphic order on the
-  bounding sphere propagates throughout the closed disc.
-* `AnalyticOnNhd.meromorphicOrderAt_ne_top_of_forall_mem_sphere_ne_zero`: an analytic function on
-  a closed disc that does not vanish on the bounding sphere has finite meromorphic order throughout
-  the closed disc.
-* `DifferentiableOn.neg_one_le_meromorphicOrderAt`: for a function differentiable off a closed
-  exceptional set, an order bound at a point need only be checked if the point is exceptional.
-* `AnalyticAt.meromorphicOrderAt_nonpos_iff`: at a point of analyticity the order is at most `0`
-  exactly when the value is nonzero.
-* `AnalyticAt.meromorphicOrderAt_fun_sub_nonneg_iff`: subtracting `F` from a function analytic at
-  `x` leaves `x` a pole exactly when it is a pole of `F`.
-* `MeromorphicAt.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top`: a meromorphic scalar factor
-  that does not vanish identically does not change whether a function is meromorphic.
-* `MeromorphicAt.meromorphicOrderAt_smul_nonpos`,
-  `MeromorphicAt.meromorphicOrderAt_smul_nonpos_iff`: when `g • f` has order at most `0`, in terms
-  of `g` and `f`.
-* `MeromorphicAt.meromorphicOrderAt_smul_of_meromorphicOrderAt_eq_zero`: a meromorphic scalar
-  factor of order `0` does not change the order.
-* `MeromorphicAt.meromorphicAt_mul_iff_of_meromorphicOrderAt_ne_top`,
-  `MeromorphicAt.meromorphicOrderAt_mul_nonpos`, `MeromorphicAt.meromorphicOrderAt_mul_nonpos_iff`,
-  `MeromorphicAt.meromorphicOrderAt_mul_of_meromorphicOrderAt_eq_zero`: the same for a product of
-  scalar functions.
-* `MeromorphicAt.meromorphicOrderAt_smul_nonneg`, `AnalyticAt.meromorphicOrderAt_mul_nonneg_of_le`:
-  a product of factors whose orders have a nonnegative sum has nonnegative order; for instance a
-  function of order at least `-m` times an analytic function vanishing to order at least `m`.
-* `MeromorphicAt.meromorphicOrderAt_nonpos_of_mul_eventuallyEq`: `f` has no zero at `x` when,
-  for some `g` analytic at `x`, the product `f * g` agrees near `x` with a function analytic and
-  nonzero at `x`.
-* `le_meromorphicOrderAt_sum`: a common lower bound on the orders of finitely many meromorphic
-  summands bounds the order of their sum.
-* `MeromorphicAt.exists_lt_meromorphicOrderAt_sub_mul`: subtracting a suitable multiple of a
-  function `g` of finite order at most that of `f` raises the order of `f` above that of `g`.
-* `TauCeti.exists_meromorphicOrderAt_sub_sum_mul_nonneg` and
-  `TauCeti.eq_zero_of_meromorphicOrderAt_sum_mul_nonneg`: given functions `g j` with a pole of
-  order exactly `j + 1` at `x`, the principal part at `x` of a function of order at least `-n` is
-  that of a combination `∑_{j < n} c j * g j`, whose coefficients it determines.
+* {forward}`MeromorphicAt.meromorphicOrderAt_eq_neg_one_of_tendsto_sub_smul`: a nonzero residue
+  limit forces meromorphic order exactly $`-1`.
+* {forward}`Filter.BoundedAtFilter.meromorphicOrderAt_nonneg`: boundedness on a punctured
+  neighbourhood forces nonnegative meromorphic order.
+* {forward}`exists_meromorphicOrderAt_eq_neg_succ_of_lt_zero`: a negative meromorphic order is
+  $`-(m + 1)` for some $`m : \mathbb{N}`.
+* {forward}`TauCeti.not_analyticAt_of_meromorphicOrderAt_neg`: a function is not analytic at a pole.
+* {forward}`AnalyticOnNhd.meromorphicOrderAt_ne_top_of_exists_ne_zero`: a nonzero value on a
+  connected set rules out infinite order throughout the set.
+* {forward}`AnalyticAt.meromorphicOrderAt_pos_iff_eq_zero`: an analytic function at $`x` has
+  positive meromorphic order at $`x` if and only if $`f(x) = 0`.
+* {forward}`MeromorphicAt.meromorphicOrderAt_eq_sub_of_lt`: subtracting a function meromorphic at
+  $`x` of larger order than the difference leaves the order at $`x` unchanged.
+* {forward}`AnalyticAt.meromorphicOrderAt_eq_sub_of_neg`: subtracting a function analytic at $`x`
+  leaves a negative order at $`x` unchanged.
+* {forward}`MeromorphicOn.meromorphicOrderAt_ne_top_of_forall_mem_sphere`: finite meromorphic order
+  on the bounding sphere propagates throughout the closed disc.
+* {forward}`AnalyticOnNhd.meromorphicOrderAt_ne_top_of_forall_mem_sphere_ne_zero`: an analytic
+  function on a closed disc that does not vanish on the bounding sphere has finite meromorphic order
+  throughout the closed disc.
+* {forward}`DifferentiableOn.neg_one_le_meromorphicOrderAt`: for a function differentiable off a
+  closed exceptional set, an order bound at a point need only be checked if the point is
+  exceptional.
+* {forward}`AnalyticAt.meromorphicOrderAt_nonpos_iff`: at a point of analyticity the order is at
+  most $`0` exactly when the value is nonzero.
+* {forward}`AnalyticAt.meromorphicOrderAt_fun_sub_nonneg_iff`: subtracting $`F` from a function
+  analytic at $`x` leaves $`x` a pole exactly when it is a pole of $`F`.
+* {forward}`MeromorphicAt.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top`: a meromorphic scalar
+  factor that does not vanish identically does not change whether a function is meromorphic.
+* {forward}`MeromorphicAt.meromorphicOrderAt_smul_nonpos`,
+  {forward}`MeromorphicAt.meromorphicOrderAt_smul_nonpos_iff`: when $`g \cdot f` has order at most
+  $`0`, in terms of $`g` and $`f`.
+* {forward}`MeromorphicAt.meromorphicOrderAt_smul_of_meromorphicOrderAt_eq_zero`: a meromorphic
+  scalar factor of order $`0` does not change the order.
+* {forward}`MeromorphicAt.meromorphicAt_mul_iff_of_meromorphicOrderAt_ne_top`,
+  {forward}`MeromorphicAt.meromorphicOrderAt_mul_nonpos`,
+  {forward}`MeromorphicAt.meromorphicOrderAt_mul_nonpos_iff`,
+  {forward}`MeromorphicAt.meromorphicOrderAt_mul_of_meromorphicOrderAt_eq_zero`: the same for a
+  product of scalar functions.
+* {forward}`MeromorphicAt.meromorphicOrderAt_smul_nonneg`,
+  {forward}`AnalyticAt.meromorphicOrderAt_mul_nonneg_of_le`: a product of factors whose orders have
+  a nonnegative sum has nonnegative order; for instance a function of order at least $`-m` times an
+  analytic function vanishing to order at least $`m`.
+* {forward}`MeromorphicAt.meromorphicOrderAt_nonpos_of_mul_eventuallyEq`: $`f` has no zero at $`x`
+  when, for some $`g` analytic at $`x`, the product $`f \cdot g` agrees near $`x` with a function
+  analytic and nonzero at $`x`.
+* {forward}`le_meromorphicOrderAt_sum`: a common lower bound on the orders of finitely many
+  meromorphic summands bounds the order of their sum.
+* {forward}`MeromorphicAt.exists_lt_meromorphicOrderAt_sub_mul`: subtracting a suitable multiple of
+  a function $`g` of finite order at most that of $`f` raises the order of $`f` above that of $`g`.
+* {forward}`TauCeti.exists_meromorphicOrderAt_sub_sum_mul_nonneg` and
+  {forward}`TauCeti.eq_zero_of_meromorphicOrderAt_sum_mul_nonneg`: given functions $`g(j)` with a
+  pole of order exactly $`j + 1` at $`x`, the principal part at $`x` of a function of order at least
+  $`-n` is that of a combination $`\sum_{j < n} c(j) \cdot g(j)`, whose coefficients it determines.
 -/
 
 public section
@@ -99,7 +107,7 @@ theorem TauCeti.meromorphicOrderAt_update
     meromorphicOrderAt (Function.update f c v) x = meromorphicOrderAt f x :=
   meromorphicOrderAt_congr (Function.update_eventuallyEq_nhdsNE f c x v)
 
-/-- The meromorphic order of a `c`-periodic function agrees at `x + c` and at `x`. -/
+/-- The meromorphic order of a {lean}`c`-periodic function agrees at $`x + c` and at {lean}`x`. -/
 theorem Function.Periodic.meromorphicOrderAt_add
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {f : 𝕜 → E} {c : 𝕜} (h : Function.Periodic f c) (x : 𝕜) :
@@ -121,8 +129,9 @@ theorem AnalyticOnNhd.meromorphicOrderAt_ne_top_of_exists_ne_zero
     simp
   exact hfin hex ⟨z, hz⟩
 
-/-- An analytic function at `x` has positive meromorphic order at `x` if and only if it vanishes
-at `x` (including when it vanishes identically near `x`, where the order is `⊤`). -/
+/-- An analytic function at {lean}`x` has positive meromorphic order at {lean}`x` if and only if it
+vanishes at {lean}`x` (including when it vanishes identically near {lean}`x`, where the order is
+{lean}`(⊤ : WithTop ℤ)`). -/
 @[simp]
 theorem AnalyticAt.meromorphicOrderAt_pos_iff_eq_zero
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -132,9 +141,9 @@ theorem AnalyticAt.meromorphicOrderAt_pos_iff_eq_zero
     hf.meromorphicOrderAt_eq, ← hf.analyticOrderAt_ne_zero]
   cases analyticOrderAt f x <;> simp
 
-/-- If `f - h` has smaller order at `x` than the function `h`, meromorphic at `x`, then `f` has the
-order of `f - h` there. This is the difference form of Mathlib's
-`meromorphicOrderAt_add_eq_left_of_lt`. -/
+/-- If $`f - h` has smaller order at {lean}`x` than the function {lean}`h`, meromorphic at
+{lean}`x`, then {lean}`f` has the order of $`f - h` there. This is the difference form of Mathlib's
+{name}`meromorphicOrderAt_add_eq_left_of_lt`. -/
 theorem MeromorphicAt.meromorphicOrderAt_eq_sub_of_lt
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {f h : 𝕜 → E} {x : 𝕜} (hh : MeromorphicAt h x)
@@ -146,8 +155,9 @@ theorem MeromorphicAt.meromorphicOrderAt_eq_sub_of_lt
   conv_lhs => rw [hsum]
   exact meromorphicOrderAt_add_eq_left_of_lt hh hlt
 
-/-- If `h` is analytic at `x` and `f - h` has negative order at `x`, then `f` has the order of
-`f - h` there: subtracting an analytic function leaves a pole in place. -/
+/-- If {lean}`h` is analytic at {lean}`x` and $`f - h` has negative order at {lean}`x`, then
+{lean}`f` has the order of $`f - h` there: subtracting an analytic function leaves a pole in place.
+-/
 theorem AnalyticAt.meromorphicOrderAt_eq_sub_of_neg
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {f h : 𝕜 → E} {x : 𝕜} (hh : AnalyticAt 𝕜 h x)
@@ -173,9 +183,9 @@ theorem MeromorphicAt.meromorphicOrderAt_eq_neg_one_of_tendsto_sub_smul
   exact (WithTop.add_left_inj (by simp : (1 : WithTop ℤ) ≠ ⊤)).mp
     (h.trans (by norm_num : (0 : WithTop ℤ) = 1 + (-1 : ℤ)))
 
-/-- If `f` is meromorphic on `closedBall c R` and has finite meromorphic order at every point of
-the bounding sphere `sphere c R`, then `f` has finite meromorphic order throughout
-`closedBall c R`. -/
+/-- If {lean}`f` is meromorphic on {lean}`closedBall c R` and has finite meromorphic order at every
+point of the bounding sphere {lean}`sphere c R`, then {lean}`f` has finite meromorphic order
+throughout {lean}`closedBall c R`. -/
 theorem MeromorphicOn.meromorphicOrderAt_ne_top_of_forall_mem_sphere
     (hf : MeromorphicOn f (closedBall c R))
     (hsphere : ∀ ζ ∈ sphere c R, meromorphicOrderAt f ζ ≠ ⊤)
@@ -185,8 +195,9 @@ theorem MeromorphicOn.meromorphicOrderAt_ne_top_of_forall_mem_sphere
   exact hf.meromorphicOrderAt_ne_top_of_isPreconnected
     (convex_closedBall c R).isPreconnected (sphere_subset_closedBall hmem) hz (hsphere _ hmem)
 
-/-- If `f` is analytic on `closedBall c R` and nonvanishing on the bounding sphere `sphere c R`,
-then `f` has finite meromorphic order throughout `closedBall c R`. -/
+/-- If {lean}`f` is analytic on {lean}`closedBall c R` and nonvanishing on the bounding sphere
+{lean}`sphere c R`, then {lean}`f` has finite meromorphic order throughout {lean}`closedBall c R`.
+-/
 theorem AnalyticOnNhd.meromorphicOrderAt_ne_top_of_forall_mem_sphere_ne_zero
     (hf : AnalyticOnNhd 𝕜 f (closedBall c R))
     (hsphere : ∀ ζ ∈ sphere c R, f ζ ≠ 0)
@@ -197,9 +208,9 @@ theorem AnalyticOnNhd.meromorphicOrderAt_ne_top_of_forall_mem_sphere_ne_zero
         (hf ζ (sphere_subset_closedBall hζ)).analyticOrderAt_eq_zero.2 (hsphere ζ hζ)]
       exact WithTop.zero_ne_top) hz
 
-/-- If `f` is complex differentiable on the complement of a closed set `S` in an open set `U`,
-then an order bound of `-1` at `w ∈ U` need only be checked when `w ∈ S`. At other points
-the bound follows from analyticity. -/
+/-- If {lean}`f` is complex differentiable on the complement of a closed set {lean}`S` in an open
+set {lean}`U`, then an order bound of $`-1` at $`w \in U` need only be checked when $`w \in S`. At
+other points the bound follows from analyticity. -/
 theorem DifferentiableOn.neg_one_le_meromorphicOrderAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {U S : Set ℂ} {w : ℂ} (hU : IsOpen U)
     (hS : IsClosed S) (hf : DifferentiableOn ℂ f (U \ S))
@@ -216,8 +227,8 @@ section Bounded
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {g : 𝕜 → E} {x : 𝕜}
 
-/-- A function which is bounded on a punctured neighbourhood of `x` has nonnegative meromorphic
-order at `x`. -/
+/-- A function which is bounded on a punctured neighbourhood of {lean}`x` has nonnegative
+meromorphic order at {lean}`x`. -/
 theorem _root_.Filter.BoundedAtFilter.meromorphicOrderAt_nonneg
     (hbdd : BoundedAtFilter (𝓝[≠] x) g) :
     0 ≤ meromorphicOrderAt g x := by
@@ -227,8 +238,10 @@ theorem _root_.Filter.BoundedAtFilter.meromorphicOrderAt_nonneg
       (tendsto_cobounded_of_meromorphicOrderAt_neg (not_le.mp hlt)))
     ((Asymptotics.isBigO_one_iff (F := ℝ)).mp hbdd)
 
-/-- A negative meromorphic order is `-(m + 1)` for some `m : ℕ`: this is the form of the pole
-order taken by `Contour.exists_laurent_data_of_meromorphicOrderAt_eq_neg_succ`. -/
+/-- A negative meromorphic order is $`-(m + 1)` for some $`m : \mathbb{N}`: this is the form of the
+pole order taken by
+{name (scope := "TauCeti.Analysis.Contour.MeromorphicLaurent")}`Contour.exists_laurent_data_of_meromorphicOrderAt_eq_neg_succ`.
+-/
 theorem exists_meromorphicOrderAt_eq_neg_succ_of_lt_zero (h : meromorphicOrderAt g x < 0) :
     ∃ m : ℕ, meromorphicOrderAt g x = (-(↑(m + 1) : ℤ) : WithTop ℤ) := by
   obtain ⟨n, hn⟩ := WithTop.ne_top_iff_exists.mp h.ne_top
@@ -236,7 +249,8 @@ theorem exists_meromorphicOrderAt_eq_neg_succ_of_lt_zero (h : meromorphicOrderAt
   obtain ⟨m, rfl⟩ := Int.eq_negSucc_of_lt_zero hn'
   exact ⟨m, by simpa [Int.negSucc_eq] using hn.symm⟩
 
-/-- A function with a pole at `x` (negative meromorphic order) is not analytic at `x`. -/
+/-- A function with a pole at {lean}`x` (negative meromorphic order) is not analytic at {lean}`x`.
+-/
 theorem TauCeti.not_analyticAt_of_meromorphicOrderAt_neg (h : meromorphicOrderAt g x < 0) :
     ¬ AnalyticAt 𝕜 g x := fun han ↦ han.meromorphicOrderAt_nonneg.not_gt h
 
@@ -247,8 +261,8 @@ section Mul
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {f : 𝕜 → E} {g : 𝕜 → 𝕜} {x : 𝕜}
 
-/-- At a point where `f` is analytic, the order of `f` is at most `0` exactly when `f` does not
-vanish there. -/
+/-- At a point where {lean}`f` is analytic, the order of {lean}`f` is at most $`0` exactly when
+{lean}`f` does not vanish there. -/
 theorem AnalyticAt.meromorphicOrderAt_nonpos_iff (hf : AnalyticAt 𝕜 f x) :
     meromorphicOrderAt f x ≤ 0 ↔ f x ≠ 0 := by
   rw [← hf.analyticOrderAt_eq_zero, hf.meromorphicOrderAt_eq]
@@ -256,8 +270,9 @@ theorem AnalyticAt.meromorphicOrderAt_nonpos_iff (hf : AnalyticAt 𝕜 f x) :
   | top => simp
   | coe n => simp
 
-/-- Subtracting `F` from a function analytic at `x` leaves `x` a pole exactly when it is a pole
-of `F`. If `F` is not meromorphic at `x`, both orders are the junk value `0`. -/
+/-- Subtracting {lean}`F` from a function analytic at {lean}`x` leaves {lean}`x` a pole exactly when
+it is a pole of {lean}`F`. If {lean}`F` is not meromorphic at {lean}`x`, both orders are the junk
+value $`0`. -/
 theorem AnalyticAt.meromorphicOrderAt_fun_sub_nonneg_iff {P F : 𝕜 → E} {x : 𝕜}
     (hP : AnalyticAt 𝕜 P x) :
     0 ≤ meromorphicOrderAt (fun z ↦ P z - F z) x ↔ 0 ≤ meromorphicOrderAt F x := by
@@ -282,9 +297,10 @@ theorem AnalyticAt.meromorphicOrderAt_fun_sub_nonneg_iff {P F : 𝕜 → E} {x :
       funext z
       simp
 
-/-- Multiplying by a scalar function `g` that is meromorphic at `x` and does not vanish identically
-near `x` does not change whether a function is meromorphic at `x`. For `g` analytic and nonzero at
-`x` this is Mathlib's `meromorphicAt_smul_iff_of_ne_zero`. -/
+/-- Multiplying by a scalar function {lean}`g` that is meromorphic at {lean}`x` and does not vanish
+identically near {lean}`x` does not change whether a function is meromorphic at {lean}`x`. For
+{lean}`g` analytic and nonzero at {lean}`x` this is Mathlib's
+{name}`meromorphicAt_smul_iff_of_ne_zero`. -/
 theorem MeromorphicAt.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top
     (hg : MeromorphicAt g x) (hg' : meromorphicOrderAt g x ≠ ⊤) :
     MeromorphicAt (g • f) x ↔ MeromorphicAt f x := by
@@ -293,18 +309,18 @@ theorem MeromorphicAt.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top
   rw [Pi.smul_apply', Pi.smul_apply', smul_smul, mul_comm]
   exact (congrArg (· • f y) hy).trans (one_smul 𝕜 (f y))
 
-/-- The case of `MeromorphicAt.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top` for a product
-of scalar functions. For `g` analytic and nonzero at `x` this is Mathlib's
-`meromorphicAt_mul_iff_of_ne_zero`. -/
+/-- The case of {name}`MeromorphicAt.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top` for a
+product of scalar functions. For {lean}`g` analytic and nonzero at {lean}`x` this is Mathlib's
+{name}`meromorphicAt_mul_iff_of_ne_zero`. -/
 theorem MeromorphicAt.meromorphicAt_mul_iff_of_meromorphicOrderAt_ne_top {f : 𝕜 → 𝕜}
     (hg : MeromorphicAt g x) (hg' : meromorphicOrderAt g x ≠ ⊤) :
     MeromorphicAt (g * f) x ↔ MeromorphicAt f x :=
   hg.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top hg'
 
-/-- Multiplying by a scalar function that is meromorphic of order `0` at `x` does not change the
-order at `x`, whether or not the other factor is meromorphic there. For `g` analytic and nonzero
-at `x` this is Mathlib's `meromorphicOrderAt_smul_of_ne_zero`; here the value of `g` at `x` is not
-read. -/
+/-- Multiplying by a scalar function that is meromorphic of order $`0` at {lean}`x` does not change
+the order at {lean}`x`, whether or not the other factor is meromorphic there. For {lean}`g` analytic
+and nonzero at {lean}`x` this is Mathlib's {name}`meromorphicOrderAt_smul_of_ne_zero`; here the
+value of {lean}`g` at {lean}`x` is not read. -/
 theorem MeromorphicAt.meromorphicOrderAt_smul_of_meromorphicOrderAt_eq_zero
     (hg : MeromorphicAt g x) (hg0 : meromorphicOrderAt g x = 0) :
     meromorphicOrderAt (g • f) x = meromorphicOrderAt f x := by
@@ -314,17 +330,18 @@ theorem MeromorphicAt.meromorphicOrderAt_smul_of_meromorphicOrderAt_eq_zero
       fun h => hf ((hg.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top
         (by rw [hg0]; exact WithTop.zero_ne_top)).1 h)]
 
-/-- The case of `MeromorphicAt.meromorphicOrderAt_smul_of_meromorphicOrderAt_eq_zero` for a product
-of scalar functions. For `g` analytic and nonzero at `x` this is Mathlib's
-`meromorphicOrderAt_mul_of_ne_zero`. -/
+/-- The case of {name}`MeromorphicAt.meromorphicOrderAt_smul_of_meromorphicOrderAt_eq_zero` for a
+product of scalar functions. For {lean}`g` analytic and nonzero at {lean}`x` this is Mathlib's
+{name}`meromorphicOrderAt_mul_of_ne_zero`. -/
 theorem MeromorphicAt.meromorphicOrderAt_mul_of_meromorphicOrderAt_eq_zero {f : 𝕜 → 𝕜}
     (hg : MeromorphicAt g x) (hg0 : meromorphicOrderAt g x = 0) :
     meromorphicOrderAt (g * f) x = meromorphicOrderAt f x :=
   hg.meromorphicOrderAt_smul_of_meromorphicOrderAt_eq_zero hg0
 
-/-- If the scalar function `g` is meromorphic of order at most `0` at `x` and `f` has order at
-most `0` at `x`, then `g • f` has order at most `0` at `x`. If `f` is not meromorphic at `x`,
-neither is `g • f`, and its order is the junk value `0`. -/
+/-- If the scalar function {lean}`g` is meromorphic of order at most $`0` at {lean}`x` and {lean}`f`
+has order at most $`0` at {lean}`x`, then $`g \cdot f` has order at most $`0` at {lean}`x`. If
+{lean}`f` is not meromorphic at {lean}`x`, neither is $`g \cdot f`, and its order is the junk value
+$`0`. -/
 theorem MeromorphicAt.meromorphicOrderAt_smul_nonpos (hg : MeromorphicAt g x)
     (hg0 : meromorphicOrderAt g x ≤ 0) (hf0 : meromorphicOrderAt f x ≤ 0) :
     meromorphicOrderAt (g • f) x ≤ 0 := by
@@ -335,17 +352,18 @@ theorem MeromorphicAt.meromorphicOrderAt_smul_nonpos (hg : MeromorphicAt g x)
       hf ((hg.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top
         (ne_top_of_le_ne_top WithTop.zero_ne_top hg0)).1 h)]
 
-/-- The product of two scalar functions of order at most `0` at `x`, one of which is meromorphic
-at `x`, has order at most `0` at `x`: the case of `MeromorphicAt.meromorphicOrderAt_smul_nonpos`
-for scalar functions. -/
+/-- The product of two scalar functions of order at most $`0` at {lean}`x`, one of which is
+meromorphic at {lean}`x`, has order at most $`0` at {lean}`x`: the case of
+{name}`MeromorphicAt.meromorphicOrderAt_smul_nonpos` for scalar functions. -/
 theorem MeromorphicAt.meromorphicOrderAt_mul_nonpos {f g : 𝕜 → 𝕜} (hf : MeromorphicAt f x)
     (hf0 : meromorphicOrderAt f x ≤ 0) (hg0 : meromorphicOrderAt g x ≤ 0) :
     meromorphicOrderAt (f * g) x ≤ 0 :=
   hf.meromorphicOrderAt_smul_nonpos hf0 hg0
 
-/-- If the scalar function `g` is meromorphic at `x` and the orders of `g` and `f` at `x` have a
-nonnegative sum, then `g • f` has nonnegative order at `x`. If `f` is not meromorphic at `x`, the
-product has order `⊤` when `g` vanishes near `x`, and the junk order `0` otherwise. -/
+/-- If the scalar function {lean}`g` is meromorphic at {lean}`x` and the orders of {lean}`g` and
+{lean}`f` at {lean}`x` have a nonnegative sum, then $`g \cdot f` has nonnegative order at {lean}`x`.
+If {lean}`f` is not meromorphic at {lean}`x`, the product has order {lean}`(⊤ : WithTop ℤ)` when
+{lean}`g` vanishes near {lean}`x`, and the junk order $`0` otherwise. -/
 theorem MeromorphicAt.meromorphicOrderAt_smul_nonneg (hg : MeromorphicAt g x)
     (h : 0 ≤ meromorphicOrderAt g x + meromorphicOrderAt f x) :
     0 ≤ meromorphicOrderAt (g • f) x := by
@@ -362,9 +380,9 @@ theorem MeromorphicAt.meromorphicOrderAt_smul_nonneg (hg : MeromorphicAt g x)
     exact (meromorphicOrderAt_of_not_meromorphicAt fun hgf ↦
       hf ((hg.meromorphicAt_smul_iff_of_meromorphicOrderAt_ne_top hg').1 hgf)).ge
 
-/-- A function of order at least `-m` at `x`, multiplied by a function analytic at `x` that
-vanishes to order at least `m` there, has nonnegative order at `x`: the case of
-`MeromorphicAt.meromorphicOrderAt_smul_nonneg` for an analytic factor. -/
+/-- A function of order at least $`-m` at {lean}`x`, multiplied by a function analytic at {lean}`x`
+that vanishes to order at least {lean}`m` there, has nonnegative order at {lean}`x`: the case of
+{name}`MeromorphicAt.meromorphicOrderAt_smul_nonneg` for an analytic factor. -/
 theorem AnalyticAt.meromorphicOrderAt_mul_nonneg_of_le {f g : 𝕜 → 𝕜} {m : ℕ}
     (hg : AnalyticAt 𝕜 g x) (hfm : ((-m : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt f x)
     (hgm : (m : ℕ∞) ≤ analyticOrderAt g x) : 0 ≤ meromorphicOrderAt (f * g) x := by
@@ -376,10 +394,10 @@ theorem AnalyticAt.meromorphicOrderAt_mul_nonneg_of_le {f g : 𝕜 → 𝕜} {m 
     ((add_le_add hgm' hfm).trans_eq' ?_)
   rw [← WithTop.coe_add, add_neg_cancel, WithTop.coe_zero]
 
-/-- For a scalar function `g` and a function `f` meromorphic at `x`, such that a pole of either at
-`x` is not a zero of the other, `g • f` has order at most `0` at `x` exactly when `g` and `f` both
-do. The two conditions exclude the cancellation of a zero against a pole, as in
-`(z - x)⁻¹ • (z - x)`. -/
+/-- For a scalar function {lean}`g` and a function {lean}`f` meromorphic at {lean}`x`, such that a
+pole of either at {lean}`x` is not a zero of the other, $`g \cdot f` has order at most $`0` at
+{lean}`x` exactly when {lean}`g` and {lean}`f` both do. The two conditions exclude the cancellation
+of a zero against a pole, as in $`(z - x)^{-1} \cdot (z - x)`. -/
 theorem MeromorphicAt.meromorphicOrderAt_smul_nonpos_iff (hg : MeromorphicAt g x)
     (hf : MeromorphicAt f x)
     (hgf : meromorphicOrderAt g x < 0 → meromorphicOrderAt f x ≤ 0)
@@ -394,9 +412,10 @@ theorem MeromorphicAt.meromorphicOrderAt_smul_nonpos_iff (hg : MeromorphicAt g x
   · exact ⟨hfg hf0, hf0.le⟩
   · exact ⟨(le_add_of_nonneg_right hf0).trans h, (le_add_of_nonneg_left hg0).trans h⟩
 
-/-- The case of `MeromorphicAt.meromorphicOrderAt_smul_nonpos_iff` for a product of scalar
-functions: for `f` and `g` meromorphic at `x`, such that a pole of either at `x` is not a zero of
-the other, `f * g` has order at most `0` at `x` exactly when `f` and `g` both do. -/
+/-- The case of {name}`MeromorphicAt.meromorphicOrderAt_smul_nonpos_iff` for a product of scalar
+functions: for {lean}`f` and {lean}`g` meromorphic at {lean}`x`, such that a pole of either at
+{lean}`x` is not a zero of the other, $`f \cdot g` has order at most $`0` at {lean}`x` exactly when
+{lean}`f` and {lean}`g` both do. -/
 theorem MeromorphicAt.meromorphicOrderAt_mul_nonpos_iff {f g : 𝕜 → 𝕜} (hf : MeromorphicAt f x)
     (hg : MeromorphicAt g x)
     (hfg : meromorphicOrderAt f x < 0 → meromorphicOrderAt g x ≤ 0)
@@ -405,8 +424,9 @@ theorem MeromorphicAt.meromorphicOrderAt_mul_nonpos_iff {f g : 𝕜 → 𝕜} (h
       meromorphicOrderAt f x ≤ 0 ∧ meromorphicOrderAt g x ≤ 0 :=
   hf.meromorphicOrderAt_smul_nonpos_iff hg hfg hgf
 
-/-- If `f * g` agrees on a punctured neighbourhood of `x` with a function analytic and nonzero at
-`x`, where `f` is meromorphic and `g` analytic at `x`, then `f` has no zero at `x`. -/
+/-- If $`f \cdot g` agrees on a punctured neighbourhood of {lean}`x` with a function analytic and
+nonzero at {lean}`x`, where {lean}`f` is meromorphic and {lean}`g` analytic at {lean}`x`, then
+{lean}`f` has no zero at {lean}`x`. -/
 theorem MeromorphicAt.meromorphicOrderAt_nonpos_of_mul_eventuallyEq {f g h : 𝕜 → 𝕜}
     (hf : MeromorphicAt f x) (hg : AnalyticAt 𝕜 g x) (hh : AnalyticAt 𝕜 h x) (hh0 : h x ≠ 0)
     (hfg : f * g =ᶠ[𝓝[≠] x] h) : meromorphicOrderAt f x ≤ 0 := by
@@ -446,8 +466,9 @@ section PrincipalPart
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {f g : 𝕜 → 𝕜} {x : 𝕜}
 
-/-- **Cancelling a leading term.** If `g` is meromorphic at `x`, of finite order at most the order
-of `f`, then `f - c * g` has larger order than `g` at `x` for a suitable constant `c`. -/
+/-- *Cancelling a leading term.* If {lean}`g` is meromorphic at {lean}`x`, of finite order at most
+the order of {lean}`f`, then $`f - c \cdot g` has larger order than {lean}`g` at {lean}`x` for a
+suitable constant $`c`. -/
 theorem MeromorphicAt.exists_lt_meromorphicOrderAt_sub_mul (hf : MeromorphicAt f x)
     (hg : MeromorphicAt g x) (hg' : meromorphicOrderAt g x ≠ ⊤)
     (hle : meromorphicOrderAt g x ≤ meromorphicOrderAt f x) :
@@ -469,9 +490,9 @@ theorem MeromorphicAt.exists_lt_meromorphicOrderAt_sub_mul (hf : MeromorphicAt f
     fun_meromorphicOrderAt_mul (hq.fun_sub analyticAt_const.meromorphicAt) hg]
   simpa only [zero_add] using WithTop.add_lt_add_right hg' hd
 
-/-- **Matching a principal part.** If `g j` has a pole of order exactly `j + 1` at `x` for every
-`j < n`, then every function of order at least `-n` at `x` differs from a combination
-`∑_{j < n} c j * g j` by a function of nonnegative order at `x`. -/
+/-- *Matching a principal part.* If $`g(j)` has a pole of order exactly $`j + 1` at {lean}`x` for
+every $`j < n`, then every function of order at least $`-n` at {lean}`x` differs from a combination
+$`\sum_{j < n} c(j) \cdot g(j)` by a function of nonnegative order at {lean}`x`. -/
 theorem TauCeti.exists_meromorphicOrderAt_sub_sum_mul_nonneg {g : ℕ → 𝕜 → 𝕜} {n : ℕ}
     (hg : ∀ j < n, meromorphicOrderAt (g j) x = ((-(j + 1) : ℤ) : WithTop ℤ))
     (hf : ((-n : ℤ) : WithTop ℤ) ≤ meromorphicOrderAt f x) :
@@ -515,9 +536,9 @@ theorem TauCeti.exists_meromorphicOrderAt_sub_sum_mul_nonneg {g : ℕ → 𝕜 �
       Finset.sum_congr rfl fun j hj ↦ by rw [Function.update_of_ne (Finset.mem_range.1 hj).ne]]
     ring
 
-/-- **Uniqueness of the matching.** If `g j` has a pole of order exactly `j + 1` at `x` for every
-`j < n`, and the combination `∑_{j < n} c j * g j` has nonnegative order at `x`, then every
-coefficient `c j` with `j < n` is `0`. -/
+/-- *Uniqueness of the matching.* If {lean}`g j` has a pole of order exactly $`j + 1` at {lean}`x`
+for every $`j < n`, and the combination $`\sum_{j < n} c(j) \cdot g(j)` has nonnegative order at
+{lean}`x`, then every coefficient {lean}`c j` with $`j < n` is $`0`. -/
 theorem TauCeti.eq_zero_of_meromorphicOrderAt_sum_mul_nonneg {g : ℕ → 𝕜 → 𝕜} {n : ℕ}
     {c : ℕ → 𝕜} (hg : ∀ j < n, meromorphicOrderAt (g j) x = ((-(j + 1) : ℤ) : WithTop ℤ))
     (h : 0 ≤ meromorphicOrderAt (fun z ↦ ∑ j ∈ Finset.range n, c j * g j z) x) :

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Normed.Field.Factorial
 public import TauCeti.RingTheory.DividedPowers.Associative
 public import TauCeti.Topology.Order.SequenceMinimum
 
+set_option doc.verso true
+
 /-!
 # Ultrametric bounds for nearly primitive elements
 
@@ -206,7 +208,7 @@ variable {C A B : Type*} [DenselyNormedField C] [CharZero C] [IsUltrametricDist 
   [Ring A] [CommRing B] [Algebra C A] [Algebra C B]
 
 /-- Over a densely normed field the divided-power estimate includes the boundary, in the
-power form `‖κ‖ ^ (p - 1) ≤ ‖p‖`. In particular this includes the prime `2`. -/
+power form $`\|\kappa\|^{p - 1} \le \|p\|`. In particular this includes the prime $`2`. -/
 theorem _root_.RingSeminorm.smul_le_one_of_bounded_powers
     (N : RingSeminorm A) (M : RingSeminorm B) (hM : IsNonarchimedean M)
     (hNsmul : ∀ (c : C) x, N (c • x) = ‖c‖ * N x)

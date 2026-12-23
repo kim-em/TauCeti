@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Normed.Group.Continuity
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended norms: limits and suprema over tails
 
-In a seminormed additive commutative group the extended norm satisfies `‖u‖ₑ ≤ ‖v‖ₑ + ‖u - v‖ₑ`
-(`TauCeti.eNorm_le_eNorm_add_eNorm_sub'`), the extended-norm form of Mathlib's
-`norm_le_norm_add_norm_sub'`. For families `u v : ι → E` the suprema of the extended norms satisfy
-the same triangle inequalities (`TauCeti.iSup_eNorm_sub_le`,
-`TauCeti.iSup_eNorm_le_iSup_eNorm_add_iSup_eNorm_sub` and its primed form). The extended norm of a
-limit is at most the supremum of the extended norms of the terms
-(`TauCeti.eNorm_le_iSup_eNorm_of_tendsto`).
+In a seminormed additive commutative group the extended norm satisfies
+$`\|u\|_e \le \|v\|_e + \|u - v\|_e` ({forward}`TauCeti.eNorm_le_eNorm_add_eNorm_sub'`), the
+extended-norm form of Mathlib's {name}`norm_le_norm_add_norm_sub'`. For families
+$`u v : \iota \to E` the suprema of the extended norms satisfy the same triangle inequalities
+({forward}`TauCeti.iSup_eNorm_sub_le`,
+{forward}`TauCeti.iSup_eNorm_le_iSup_eNorm_add_iSup_eNorm_sub` and its primed form). The extended
+norm of a limit is at most the supremum of the extended norms of the terms
+({forward}`TauCeti.eNorm_le_iSup_eNorm_of_tendsto`).
 
-For a family `g` indexed by an order, the suprema of extended norms over tails control
-convergence at the two ends. If `g j → y` as `j → -∞`, then `⨆ j ≤ a, ‖g j - y‖ₑ → 0` as
-`a → -∞` (`TauCeti.tendsto_iSup_eNorm_sub_const_atBot`). If `g` converges as `j → ∞`, its
-oscillation `⨆ j ≥ b, ‖g j - g b‖ₑ` after time `b` tends to zero as `b → ∞`
-(`TauCeti.tendsto_iSup_eNorm_sub_atTop`).
+For a family $`g` indexed by an order, the suprema of extended norms over tails control convergence
+at the two ends. If $`g j \to y` as $`j \to -\infty`, then $`\sup_{j \le a} \|g(j) - y\|_e \to 0` as
+$`a \to -\infty` ({forward}`TauCeti.tendsto_iSup_eNorm_sub_const_atBot`). If $`g` converges as
+$`j \to \infty`, its oscillation $`\sup_{j \ge b} \|g(j) - g(b)\|_e` after time $`b` tends to zero
+as $`b \to \infty` ({forward}`TauCeti.tendsto_iSup_eNorm_sub_atTop`).
 -/
 
 public section
@@ -37,26 +41,26 @@ namespace TauCeti
 
 variable {E ι : Type*} [SeminormedAddCommGroup E]
 
-/-- The extended norm of `u` is at most that of `v` plus that of `u - v`. -/
+/-- The extended norm of {lean}`u` is at most that of {lean}`v` plus that of $`u - v`. -/
 theorem eNorm_le_eNorm_add_eNorm_sub' (u v : E) : ‖u‖ₑ ≤ ‖v‖ₑ + ‖u - v‖ₑ := by
   simpa using eNorm_add_le v (u - v)
 
-/-- The supremum of the extended norms of `u - v` is at most the sum of the suprema of the extended
-norms of `u` and of `v`. -/
+/-- The supremum of the extended norms of $`u - v` is at most the sum of the suprema of the extended
+norms of {lean}`u` and of {lean}`v`. -/
 theorem iSup_eNorm_sub_le (u v : ι → E) :
     ⨆ n, ‖u n - v n‖ₑ ≤ (⨆ n, ‖u n‖ₑ) + ⨆ n, ‖v n‖ₑ :=
   iSup_le fun n ↦ eNorm_sub_le.trans (add_le_add (le_iSup (fun k ↦ ‖u k‖ₑ) n)
     (le_iSup (fun k ↦ ‖v k‖ₑ) n))
 
-/-- The supremum of the extended norms of `u` is at most that of `v` plus the supremum of the
-extended norms of `u - v`. -/
+/-- The supremum of the extended norms of {lean}`u` is at most that of {lean}`v` plus the supremum
+of the extended norms of $`u - v`. -/
 theorem iSup_eNorm_le_iSup_eNorm_add_iSup_eNorm_sub' (u v : ι → E) :
     ⨆ n, ‖u n‖ₑ ≤ (⨆ n, ‖v n‖ₑ) + ⨆ n, ‖u n - v n‖ₑ :=
   iSup_le fun n ↦ (eNorm_le_eNorm_add_eNorm_sub' (u n) (v n)).trans
     (add_le_add (le_iSup (fun k ↦ ‖v k‖ₑ) n) (le_iSup (fun k ↦ ‖u k - v k‖ₑ) n))
 
-/-- The supremum of the extended norms of `v` is at most that of `u` plus the supremum of the
-extended norms of `u - v`. -/
+/-- The supremum of the extended norms of {lean}`v` is at most that of {lean}`u` plus the supremum
+of the extended norms of $`u - v`. -/
 theorem iSup_eNorm_le_iSup_eNorm_add_iSup_eNorm_sub (u v : ι → E) :
     ⨆ n, ‖v n‖ₑ ≤ (⨆ n, ‖u n‖ₑ) + ⨆ n, ‖u n - v n‖ₑ := by
   simpa only [← eNorm_neg (u _ - v _), neg_sub] using
@@ -67,8 +71,8 @@ theorem eNorm_le_iSup_eNorm_of_tendsto {l : Filter ι} [l.NeBot] {g : ι → E} 
     (hg : Tendsto g l (𝓝 y)) : ‖y‖ₑ ≤ ⨆ n, ‖g n‖ₑ :=
   le_of_tendsto' hg.eNorm fun n ↦ le_iSup (fun k ↦ ‖g k‖ₑ) n
 
-/-- If `g j → y` as `j → -∞`, the distance of `g` from `y` up to time `a` tends to zero as
-`a → -∞`. -/
+/-- If $`g j \to y` as $`j \to -\infty`, the distance of {lean}`g` from {lean}`y` up to time $`a`
+tends to zero as $`a \to -\infty`. -/
 theorem tendsto_iSup_eNorm_sub_const_atBot [Preorder ι] {g : ι → E} {y : E}
     (hg : Tendsto g atBot (𝓝 y)) :
     Tendsto (fun a ↦ ⨆ (j) (_ : j ≤ a), ‖g j - y‖ₑ) atBot (𝓝 0) := by
@@ -78,8 +82,8 @@ theorem tendsto_iSup_eNorm_sub_const_atBot [Preorder ι] {g : ι → E} {y : E}
   exact (eventually_forall_le_atBot.2 (ENNReal.tendsto_nhds_zero.1 h0 ε hε)).mono
     fun _ ha ↦ iSup₂_le ha
 
-/-- If `g` converges as `j → ∞`, its oscillation `⨆ j ≥ b, ‖g j - g b‖ₑ` after time `b` tends to
-zero as `b → ∞`. -/
+/-- If {lean}`g` converges as $`j \to \infty`, its oscillation $`\sup_{j \ge b} \|g(j) - g(b)\|_e`
+after time $`b` tends to zero as $`b \to \infty`. -/
 theorem tendsto_iSup_eNorm_sub_atTop [Preorder ι] {g : ι → E} {y : E}
     (hg : Tendsto g atTop (𝓝 y)) :
     Tendsto (fun b ↦ ⨆ (j) (_ : b ≤ j), ‖g j - g b‖ₑ) atTop (𝓝 0) := by

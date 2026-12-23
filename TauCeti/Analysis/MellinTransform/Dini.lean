@@ -8,27 +8,33 @@ module
 public import Mathlib.Analysis.MellinTransform
 import TauCeti.Analysis.LaplaceTransform.Dini
 import TauCeti.Analysis.MellinTransform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal-value Mellin inversion at a Dini point
 
-If `f` is Mellin convergent on the line `Re s = σ` and satisfies Dini's condition at `x₀ > 0`, the
-symmetric truncations of its inverse Mellin integral converge to `f(x₀)`. The Mellin transform of
-`f` is the two-sided Laplace transform of `u ↦ f(e^{-u})`, and under the substitution `t = x₀e^v`
-Dini's condition at `x₀` for `f` gives Dini's condition for `u ↦ f(e^{-u})` at `-log x₀`, so this
-is `TauCeti.tendsto_truncated_laplaceInv_of_dini`. Neither continuity at `x₀` nor integrability
+If $`f` is Mellin convergent on the line $`\operatorname{Re} s = \sigma` and satisfies Dini's
+condition at $`x_0 > 0`, the symmetric truncations of its inverse Mellin integral converge to
+$`f(x_0)`. The Mellin transform of $`f` is the two-sided Laplace transform of
+$`u \mapsto f(e^{-u})`, and under the substitution $`t = x_0e^v` Dini's condition at $`x_0` for $`f`
+gives Dini's condition for $`u \mapsto f(e^{-u})` at $`-\log x_0`, so this is
+{name}`TauCeti.tendsto_truncated_laplaceInv_of_dini`. Neither continuity at $`x_0` nor integrability
 of the transform on the line is assumed.
 
 ## Main results
 
-* `TauCeti.tendsto_truncated_mellinInv_of_dini`: principal-value Mellin inversion at a Dini
+* {forward}`TauCeti.tendsto_truncated_mellinInv_of_dini`: principal-value Mellin inversion at a Dini
   point.
 
 ## References
 
 Adapted from Robby Sneiderman's bilateral Laplace inversion in the Prime Number Theorem and more
-project, `PrimeNumberTheoremAnd/LaplaceInversion.lean`
-(<https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>, revision `19a7a38`).
+project,
+[PrimeNumberTheoremAnd/LaplaceInversion.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/19a7a38/PrimeNumberTheoremAnd/LaplaceInversion.lean)
+({url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`, revision
+[19a7a38](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/commit/19a7a38)).
 -/
 
 public section
@@ -38,8 +44,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Under `t = x₀e^v`, Dini's condition at `x₀ > 0` for `f` gives Dini's condition at `0` for
-`v ↦ f(x₀e^v)`. -/
+/-- Under $`t = x_0e^v`, Dini's condition at $`x_0 > 0` for {lean}`f` gives Dini's condition at $`0`
+for $`v \mapsto f(x_0e^v)`. -/
 private theorem exists_intervalIntegrable_dini_comp_mul_exp {f : ℝ → ℂ} {x₀ δ : ℝ}
     (hx₀ : 0 < x₀) (hδ : δ ≠ 0)
     (hdini : IntervalIntegrable (fun t : ℝ ↦ (f t - f x₀) / ((t - x₀ : ℝ) : ℂ)) volume
@@ -95,10 +101,11 @@ private theorem exists_intervalIntegrable_dini_comp_mul_exp {f : ℝ → ℂ} {x
   field_simp
   ring
 
-/-- **Principal-value Mellin inversion at a Dini point.** Let `f : ℝ → ℂ` be Mellin convergent on
-the line `Re s = σ`, and let `x₀ > 0` and `δ ≠ 0` with `t ↦ (f(t) - f(x₀))/(t - x₀)` integrable
-on `[x₀ - δ, x₀ + δ]`. Then the inverse Mellin integral truncated at height `T` tends to `f(x₀)`.
-Neither Dini's condition nor local bounded variation implies the other. -/
+/-- *Principal-value Mellin inversion at a Dini point.* Let $`f : \mathbb{R} \to \mathbb{C}` be
+Mellin convergent on the line $`\operatorname{Re} s = \sigma`, and let $`x_0 > 0` and
+$`\delta \ne 0` with $`t \mapsto (f(t) - f(x_0))/(t - x_0)` integrable on
+$`[x_0 - \delta, x_0 + \delta]`. Then the inverse Mellin integral truncated at height $`T` tends to
+$`f(x_0)`. Neither Dini's condition nor local bounded variation implies the other. -/
 theorem tendsto_truncated_mellinInv_of_dini {f : ℝ → ℂ} {σ : ℝ} (hf : MellinConvergent f σ)
     {x₀ δ : ℝ} (hx₀ : 0 < x₀) (hδ : δ ≠ 0)
     (hdini : IntervalIntegrable (fun t : ℝ ↦ (f t - f x₀) / ((t - x₀ : ℝ) : ℂ)) volume

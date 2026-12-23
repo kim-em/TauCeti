@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 import TauCeti.Analysis.Normed.Affine.Generic
 import TauCeti.Topology.Frontier
 
+set_option doc.verso true
+
 /-!
 # Avoiding low-dimensional affine subspaces on frontiers
 
@@ -18,7 +20,7 @@ real normed space is the closure of the part of the frontier outside any countab
 of affine subspaces of codimension at least two. Such subspaces cannot separate the two
 sides of the frontier locally.
 
-The affine avoidance step uses `AffineSubspace.exists_mem_open_lineMaps_avoid_set`
+The affine avoidance step uses {name}`AffineSubspace.exists_mem_open_lineMaps_avoid_set`
 from the generic affine-arrangement API, adapted there from the Mei project.
 -/
 

@@ -8,21 +8,24 @@ module
 public import Mathlib.Analysis.Normed.Group.Completion
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely convergent series in the completion of a seminormed group
 
-Every point `u` of the completion of a seminormed group `V` is the sum of a series of points of
-`V` whose norms have sum less than any prescribed `c > ‖u‖`. The series is obtained from a
-sequence of successive approximations of `u` from the dense image of `V`, by taking consecutive
-differences, as provided by `controlled_sum_of_mem_closure_range`. Applied to the completion of an
-algebraic tensor product, this is the step that turns finite decompositions of algebraic tensors
-into series decompositions of completed tensors.
+Every point $`u` of the completion of a seminormed group $`V` is the sum of a series of points of
+$`V` whose norms have sum less than any prescribed $`c > \|u\|`. The series is obtained from a
+sequence of successive approximations of $`u` from the dense image of $`V`, by taking consecutive
+differences, as provided by {name}`controlled_sum_of_mem_closure_range`. Applied to the completion
+of an algebraic tensor product, this is the step that turns finite decompositions of algebraic
+tensors into series decompositions of completed tensors.
 
 ## Main results
 
-* `UniformSpace.Completion.exists_hasSum_coe_of_norm_lt`: if `‖u‖ < c`, then `u = ∑ n, v n` for
-  some `v : ℕ → V` with `∑ n, ‖v n‖ < c`.
+* {forward}`UniformSpace.Completion.exists_hasSum_coe_of_norm_lt`: if $`\|u\| < c`, then
+  $`u = \sum_{n} v(n)` for some $`v : \mathbb{N} \to V` with $`\sum_{n} \|v(n)\| < c`.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace UniformSpace.Completion
 
 variable {V : Type*} [SeminormedAddCommGroup V]
 
-/-- Every point `u` of the completion of a seminormed group `V` is the sum of a series of points
-of `V` whose norms have sum less than any prescribed bound `c > ‖u‖`. -/
+/-- Every point {lean}`u` of the completion of a seminormed group {lean}`V` is the sum of a series
+of points of {lean}`V` whose norms have sum less than any prescribed bound $`c > \|u\|`. -/
 theorem exists_hasSum_coe_of_norm_lt (u : Completion V) {c : ℝ} (hu : ‖u‖ < c) :
     ∃ v : ℕ → V, HasSum (fun n ↦ (v n : Completion V)) u ∧ Summable (fun n ↦ ‖v n‖) ∧
       ∑' n, ‖v n‖ < c := by

@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform exponential decay on a compact family of generators
 
 If each generator in a compact family has exponential tending to zero in norm, the
 whole family admits one exponential decay estimate. For bounded linear operators this
 supplies a uniform decay rate for the frozen fast equations in a slow-fast system,
-as in Verhulst, *Methods and Applications of Singular Perturbations*, Theorem 8.2.
+as in Verhulst, _Methods and Applications of Singular Perturbations_, Theorem 8.2.
 
 At dyadic times the open sets on which the exponential has norm less than a fixed
 threshold below one are increasing. Compactness gives a common contraction time.

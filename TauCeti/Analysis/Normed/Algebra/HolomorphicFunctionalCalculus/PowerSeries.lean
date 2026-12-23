@@ -8,27 +8,31 @@ module
 public import TauCeti.Analysis.Analytic.OfScalars
 public import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Basic
 import TauCeti.Analysis.Normed.Algebra.GelfandRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series expansions for the holomorphic functional calculus
 
-If a complex function `f` has power series `p` on an open extended ball `Metric.eball z₀ r`
-containing `spectrum ℂ a` for an element `a` of a complex Banach algebra `A`, then the
-Banach-algebra power series `∑ p.coeff k • (a - z₀ 1) ^ k` converges unconditionally in norm to the
-value of the holomorphic functional calculus at `f`.
+If a complex function $`f` has power series $`p` on an open extended ball
+{name}`Metric.eball` with centre $`z_0` and radius $`r` containing
+$`\operatorname{spectrum}(\mathbb{C}, a)` for an element $`a` of a complex Banach algebra $`A`, then
+the Banach-algebra power series $`\sum_k \operatorname{coeff}(p, k) \cdot (a - z_0 1)^k`
+converges unconditionally in norm to the value of the holomorphic functional calculus at $`f`.
 
 ## Main results
 
-* `TauCeti.hasSum_holomorphicCalculusOn_of_hasFPowerSeriesOnBall`: open-ball form.
-* `TauCeti.hasSum_holomorphicCalculus_of_hasFPowerSeriesOnBall` and
-  `TauCeti.holomorphicCalculus_eq_tsum_of_hasFPowerSeriesOnBall`: germ forms.
-* `TauCeti.holomorphicCalculus_ofScalarsSum`: evaluation on shifted scalar power series
-  `FormalMultilinearSeries.ofScalarsSum`.
+* {forward}`TauCeti.hasSum_holomorphicCalculusOn_of_hasFPowerSeriesOnBall`: open-ball form.
+* {forward}`TauCeti.hasSum_holomorphicCalculus_of_hasFPowerSeriesOnBall` and
+  {forward}`TauCeti.holomorphicCalculus_eq_tsum_of_hasFPowerSeriesOnBall`: germ forms.
+* {forward}`TauCeti.holomorphicCalculus_ofScalarsSum`: evaluation on shifted scalar power series
+  {name}`FormalMultilinearSeries.ofScalarsSum`.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.4, Theorem 2.4.4.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, VII.4, Theorem 4.7.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.4, Theorem 2.4.4.
+* J. B. Conway, _A Course in Functional Analysis_, second edition, VII.4, Theorem 4.7.
 -/
 
 public noncomputable section
@@ -69,10 +73,10 @@ private theorem tendsto_holomorphicCalculusOn_partialSum (a : A) {f : ℂ → �
   refine hmap.congr fun n ↦ ?_
   simp [S, P, Function.comp_apply, Algebra.smul_def]
 
-/-- **Power series expansion in the holomorphic calculus (open ball form).** If `f` has power
-series `p` on `Metric.eball z₀ r` and `spectrum ℂ a ⊆ Metric.eball z₀ r`, then the series
-`∑ p.coeff k • (a - z₀ 1) ^ k` converges unconditionally in norm to the calculus value of `f` on
-`Metric.eball z₀ r`. -/
+/-- *Power series expansion in the holomorphic calculus (open ball form).* If {lean}`f` has power
+series {lean}`p` on {lean}`Metric.eball z₀ r` and {lean}`spectrum ℂ a ⊆ Metric.eball z₀ r`, then the
+series $`\sum_k \operatorname{coeff}(p, k) \cdot (a - z_0 1)^k` converges unconditionally in norm to
+the calculus value of {lean}`f` on {lean}`Metric.eball z₀ r`. -/
 theorem hasSum_holomorphicCalculusOn_of_hasFPowerSeriesOnBall (a : A) {f : ℂ → ℂ}
     {p : FormalMultilinearSeries ℂ ℂ ℂ} {z₀ : ℂ} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p z₀ r) (ha : spectrum ℂ a ⊆ Metric.eball z₀ r) :
@@ -83,9 +87,10 @@ theorem hasSum_holomorphicCalculusOn_of_hasFPowerSeriesOnBall (a : A) {f : ℂ �
     (summable_norm_smul_sub_pow_of_le_radius a ha hf.r_le)).mpr
     (tendsto_holomorphicCalculusOn_partialSum a hf ha)
 
-/-- **Power series expansion in the holomorphic germ calculus.** If `f` has power series `p` on
-`Metric.eball z₀ r` and `spectrum ℂ a ⊆ Metric.eball z₀ r`, then `∑ p.coeff k • (a - z₀ 1) ^ k`
-converges unconditionally in norm to `holomorphicCalculus a` at the germ of `f`. -/
+/-- *Power series expansion in the holomorphic germ calculus.* If {lean}`f` has power series
+{lean}`p` on {lean}`Metric.eball z₀ r` and {lean}`spectrum ℂ a ⊆ Metric.eball z₀ r`, then
+$`\sum_k \operatorname{coeff}(p, k) \cdot (a - z_0 1)^k` converges unconditionally in norm to
+{lean}`holomorphicCalculus a` at the germ of {lean}`f`. -/
 theorem hasSum_holomorphicCalculus_of_hasFPowerSeriesOnBall (a : A) {f : ℂ → ℂ}
     {p : FormalMultilinearSeries ℂ ℂ ℂ} {z₀ : ℂ} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p z₀ r) (ha : spectrum ℂ a ⊆ Metric.eball z₀ r) :
@@ -94,7 +99,7 @@ theorem hasSum_holomorphicCalculus_of_hasFPowerSeriesOnBall (a : A) {f : ℂ →
   have h := hasSum_holomorphicCalculusOn_of_hasFPowerSeriesOnBall a hf ha
   rwa [← holomorphicCalculus_toGerm, toGerm_of] at h
 
-/-- Value of `holomorphicCalculus a` on a convergent power series as a `tsum`. -/
+/-- Value of {lean}`holomorphicCalculus a` on a convergent power series as a {name}`tsum`. -/
 theorem holomorphicCalculus_eq_tsum_of_hasFPowerSeriesOnBall (a : A) {f : ℂ → ℂ}
     {p : FormalMultilinearSeries ℂ ℂ ℂ} {z₀ : ℂ} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f p z₀ r) (ha : spectrum ℂ a ⊆ Metric.eball z₀ r) :
@@ -102,8 +107,9 @@ theorem holomorphicCalculus_eq_tsum_of_hasFPowerSeriesOnBall (a : A) {f : ℂ �
       ∑' k : ℕ, p.coeff k • (a - algebraMap ℂ A z₀) ^ k :=
   (hasSum_holomorphicCalculus_of_hasFPowerSeriesOnBall a hf ha).tsum_eq.symm
 
-/-- For a scalar power series `∑' n, c n * (z - z₀) ^ n` whose open disk of convergence contains
-`spectrum ℂ a`, the holomorphic germ calculus agrees with `FormalMultilinearSeries.ofScalarsSum`. -/
+/-- For a scalar power series $`\sum'_n c(n) \cdot (z - z_0)^n` whose open disk of convergence
+contains {lean}`spectrum ℂ a`, the holomorphic germ calculus agrees with
+{name}`FormalMultilinearSeries.ofScalarsSum`. -/
 theorem holomorphicCalculus_ofScalarsSum (c : ℕ → ℂ) (z₀ : ℂ) {a : A}
     (ha : spectrum ℂ a ⊆ Metric.eball z₀ (FormalMultilinearSeries.ofScalars ℂ c).radius) :
     holomorphicCalculus a (holomorphicGerms.ofFun

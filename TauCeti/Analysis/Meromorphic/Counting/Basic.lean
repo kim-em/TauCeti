@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Meromorphic.Divisor
 import TauCeti.Analysis.Analytic.IsolatedZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting zeros and poles in a region
 
-`TauCeti.divisorCount` sums the signed meromorphic divisor in a region, while
-`TauCeti.zeroCount` sums its positive multiplicities. The signed count is appropriate for
+{forward}`TauCeti.divisorCount` sums the signed meromorphic divisor in a region, while
+{forward}`TauCeti.zeroCount` sums its positive multiplicities. The signed count is appropriate for
 argument principles; the natural count records zeros without subtracting poles.
 
-`TauCeti.zeroCount_eq_finsum_posPart` expresses the cast zero count using the positive divisor.
-The sums use `finsum`, which returns zero on infinite support. The finite-support results
-below justify their use on bounded regions whose closures lie in a meromorphic domain.
-Infinite order contributes zero, following Mathlib's divisor convention, so these counts
-do not detect functions which vanish identically near a point.
+{forward}`TauCeti.zeroCount_eq_finsum_posPart` expresses the cast zero count using the positive
+divisor. The sums use {name}`finsum`, which returns zero on infinite support. The finite-support
+results below justify their use on bounded regions whose closures lie in a meromorphic domain.
+Infinite order contributes zero, following Mathlib's divisor convention, so these counts do not
+detect functions which vanish identically near a point.
 -/
 
 public section
@@ -33,13 +36,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace TauCeti
 
-/-- The sum of zero multiplicities minus pole multiplicities in `R`, using the divisor on `U`.
-On infinite support this takes the default value zero. -/
+/-- The sum of zero multiplicities minus pole multiplicities in {lean}`R`, using the divisor on
+{lean}`U`. On infinite support this takes the default value zero. -/
 noncomputable def divisorCount (f : 𝕜 → E) (U R : Set 𝕜) : ℤ :=
   ∑ᶠ z ∈ R, MeromorphicOn.divisor f U z
 
-/-- The sum of positive divisor multiplicities in `R`; poles and infinite order contribute zero.
-On infinite support this takes the default value zero. -/
+/-- The sum of positive divisor multiplicities in {lean}`R`; poles and infinite order contribute
+zero. On infinite support this takes the default value zero. -/
 noncomputable def zeroCount (f : 𝕜 → E) (U R : Set 𝕜) : ℕ :=
   ∑ᶠ z ∈ R, (MeromorphicOn.divisor f U z).toNat
 
@@ -52,8 +55,8 @@ theorem zeroCount_def (f : 𝕜 → E) (U R : Set 𝕜) :
     zeroCount f U R = ∑ᶠ z ∈ R, (MeromorphicOn.divisor f U z).toNat := (rfl)
 
 /-- After casting to a characteristic-zero additive group with one, the zero count is the
-`finsum` of the positive part of the meromorphic divisor. Injectivity of the cast preserves the
-infinite-support convention. -/
+{name}`finsum` of the positive part of the meromorphic divisor. Injectivity of the cast preserves
+the infinite-support convention. -/
 theorem zeroCount_eq_finsum_posPart {M : Type*} [AddCommGroupWithOne M] [CharZero M] :
     (zeroCount f U R : M) = ∑ᶠ z ∈ R, ((MeromorphicOn.divisor f U)⁺ z : M) := by
   have hcast := (Nat.castAddMonoidHom M).map_finsum_of_injective Nat.cast_injective
@@ -137,8 +140,9 @@ theorem zeroCount_mono (hRS : R ⊆ S)
   rw [← zeroCount_add_sdiff hRS hS]
   exact Nat.le_add_right _ _
 
-/-- If `f` is analytic and nonzero somewhere on a preconnected set `U`, its distinct zeros
-in a compact subset `S` of `U` are finite and number at most `TauCeti.zeroCount f U S`. -/
+/-- If {lean}`f` is analytic and nonzero somewhere on a preconnected set {lean}`U`, its distinct
+zeros in a compact subset {lean}`S` of {lean}`U` are finite and number at most
+{lean}`TauCeti.zeroCount f U S`. -/
 theorem _root_.AnalyticOnNhd.ncard_zeros_le_zeroCount (hf : AnalyticOnNhd 𝕜 f U)
     (hU : IsPreconnected U) (hne : ∃ z ∈ U, f z ≠ 0) (hS : IsCompact S) (hSU : S ⊆ U) :
     {z ∈ S | f z = 0}.Finite ∧ {z ∈ S | f z = 0}.ncard ≤ zeroCount f U S := by
@@ -159,9 +163,10 @@ theorem _root_.AnalyticOnNhd.ncard_zeros_le_zeroCount (hf : AnalyticOnNhd 𝕜 f
       have h := hf.one_le_divisor_of_eq_zero hU ⟨w, hw, hw0⟩ (hSU hzS) hz0'
       omega
 
-/-- The zero count over `S`, with respect to any domain `U`, is at most the count over a larger
-region `T` with respect to a domain `V ⊇ T` of meromorphy. The divisors on `U` and `V` agree on
-`U ∩ V` when `f` is meromorphic on both, and the divisor on `U` vanishes otherwise. -/
+/-- The zero count over {lean}`S`, with respect to any domain {lean}`U`, is at most the count over a
+larger region {lean}`T` with respect to a domain $`V \supseteq T` of meromorphy. The divisors on
+{lean}`U` and {lean}`V` agree on $`U \cap V` when {lean}`f` is meromorphic on both, and the divisor
+on {lean}`U` vanishes otherwise. -/
 theorem zeroCount_le_zeroCount_of_subset {V T : Set 𝕜} (hf : MeromorphicOn f V) (hST : S ⊆ T)
     (hTV : T ⊆ V)
     (hT : (T ∩ Function.support (fun z ↦ (MeromorphicOn.divisor f V z).toNat)).Finite) :
@@ -183,9 +188,9 @@ theorem zeroCount_le_zeroCount_of_subset {V T : Set 𝕜} (hf : MeromorphicOn f 
     finsum_mem_eq_sum_of_subset _ (t := hS.toFinset) (fun z hz ↦ hS.mem_toFinset.2 hz) hsub]
   exact Finset.sum_le_sum fun z hz ↦ hle z (hsub hz)
 
-/-- For `f` analytic on a compact set `K`, the zero count over any `S ⊆ K`, with respect to any
-domain `U`, is at most the total divisor of `f` on `K`. This is how bounds for divisor sums,
-such as Jensen's bound on a disc, become bounds for zero counts. -/
+/-- For {lean}`f` analytic on a compact set {lean}`K`, the zero count over any $`S \subseteq K`,
+with respect to any domain {lean}`U`, is at most the total divisor of {lean}`f` on {lean}`K`. This
+is how bounds for divisor sums, such as Jensen's bound on a disc, become bounds for zero counts. -/
 theorem _root_.AnalyticOnNhd.zeroCount_le_finsum_divisor {K : Set 𝕜}
     (hf : AnalyticOnNhd 𝕜 f K) (hK : IsCompact K) (U : Set 𝕜) (hS : S ⊆ K) :
     (zeroCount f U S : ℤ) ≤ ∑ᶠ z, MeromorphicOn.divisor f K z := by
@@ -247,8 +252,8 @@ theorem zeroCount_eq_iff_divisor_eq_zero (hRS : R ⊆ S)
     have := hnonneg z hz
     omega
 
-/-- The zero counts of pairwise disjoint subregions of `S` add up to at most the zero count of
-`S`, provided `S` has finitely many points of positive multiplicity. -/
+/-- The zero counts of pairwise disjoint subregions of {lean}`S` add up to at most the zero count of
+{lean}`S`, provided {lean}`S` has finitely many points of positive multiplicity. -/
 theorem sum_zeroCount_le {Rs : List (Set 𝕜)} (hdisj : Rs.Pairwise Disjoint)
     (hsub : ∀ R ∈ Rs, R ⊆ S)
     (hS : (S ∩ Function.support (fun z ↦ (MeromorphicOn.divisor f U z).toNat)).Finite) :
@@ -263,8 +268,8 @@ theorem sum_zeroCount_le {Rs : List (Set 𝕜)} (hdisj : Rs.Pairwise Disjoint)
     · exact subset_sdiff.2 ⟨hsub T (List.mem_cons_of_mem _ hT), (hdisj.1 T hT).symm⟩
     · exact hS.subset fun z hz ↦ ⟨hz.1.1, hz.2⟩
 
-/-- Intersecting `R` with a set `S` that contains every point of `R` of positive divisor leaves
-the zero count unchanged, without any finite-support hypothesis. -/
+/-- Intersecting {lean}`R` with a set {lean}`S` that contains every point of {lean}`R` of positive
+divisor leaves the zero count unchanged, without any finite-support hypothesis. -/
 theorem zeroCount_inter_eq_self (h : ∀ z ∈ R, 0 < MeromorphicOn.divisor f U z → z ∈ S) :
     zeroCount f U (R ∩ S) = zeroCount f U R := by
   rw [zeroCount_def, zeroCount_def]
@@ -279,7 +284,7 @@ theorem zeroCount_interior (hfr : ∀ z ∈ frontier R, MeromorphicOn.divisor f 
   exact zeroCount_inter_eq_self fun z hz hpos ↦ by_contra fun hint ↦
     hpos.ne' (hfr z ⟨subset_closure hz, hint⟩)
 
-/-- Equal divisor values on `R` give equal signed divisor counts on `R`. -/
+/-- Equal divisor values on {lean}`R` give equal signed divisor counts on {lean}`R`. -/
 theorem divisorCount_congr_divisor {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {g : 𝕜 → F} {V : Set 𝕜}
     (h : ∀ z ∈ R, MeromorphicOn.divisor f U z = MeromorphicOn.divisor g V z) :
@@ -287,7 +292,7 @@ theorem divisorCount_congr_divisor {F : Type*} [NormedAddCommGroup F] [NormedSpa
   rw [divisorCount_def, divisorCount_def]
   exact finsum_mem_congr rfl h
 
-/-- Equal positive divisor multiplicities on `R` give equal zero counts on `R`. -/
+/-- Equal positive divisor multiplicities on {lean}`R` give equal zero counts on {lean}`R`. -/
 theorem zeroCount_congr_divisor_toNat {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {g : 𝕜 → F} {V : Set 𝕜}
     (h : ∀ z ∈ R, (MeromorphicOn.divisor f U z).toNat = (MeromorphicOn.divisor g V z).toNat) :
@@ -295,14 +300,14 @@ theorem zeroCount_congr_divisor_toNat {F : Type*} [NormedAddCommGroup F] [Normed
   rw [zeroCount_def, zeroCount_def]
   exact finsum_mem_congr rfl h
 
-/-- Functions with equal punctured germs at every point of `U` have the same signed divisor count
-on every region `R`. -/
+/-- Functions with equal punctured germs at every point of {lean}`U` have the same signed divisor
+count on every region {lean}`R`. -/
 theorem divisorCount_congr_nhdsNE {g : 𝕜 → E} (h : ∀ z ∈ U, f =ᶠ[𝓝[≠] z] g) :
     divisorCount f U R = divisorCount g U R := by
   rw [divisorCount_def, divisorCount_def, MeromorphicOn.divisor_congr_nhdsNE h]
 
-/-- Functions with equal punctured germs at every point of `U` have the same zero count on every
-region `R`. -/
+/-- Functions with equal punctured germs at every point of {lean}`U` have the same zero count on
+every region {lean}`R`. -/
 theorem zeroCount_congr_nhdsNE {g : 𝕜 → E} (h : ∀ z ∈ U, f =ᶠ[𝓝[≠] z] g) :
     zeroCount f U R = zeroCount g U R := by
   rw [zeroCount_def, zeroCount_def, MeromorphicOn.divisor_congr_nhdsNE h]

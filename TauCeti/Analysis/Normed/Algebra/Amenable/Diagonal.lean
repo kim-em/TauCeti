@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Normed.Algebra.VirtualDiagonal
 import TauCeti.Analysis.Normed.Algebra.Amenable.ApproximateUnit
 import TauCeti.Analysis.Normed.Algebra.Amenable.Bidual
 import TauCeti.Analysis.Normed.Algebra.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Johnson's diagonal characterizations of amenable Banach algebras
@@ -17,49 +20,54 @@ import TauCeti.Analysis.Normed.Algebra.Derivation.Basic
 This file establishes B. E. Johnson's characterization of amenable Banach algebras in terms of
 virtual and bounded approximate diagonals:
 
-1. **Sufficiency of virtual and approximate diagonals.** By
-   `TauCeti.IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction` and
-   `TauCeti.IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction` (from
-   `TauCeti.Analysis.Normed.Algebra.VirtualDiagonal`), every Banach algebra with a virtual diagonal
-   (over a complete scalar field) or bounded approximate diagonal (over a proper scalar field) is
-   amenable (`TauCeti.IsVirtualDiagonal.isAmenable`, `TauCeti.IsApproximateDiagonal.isAmenable`).
-2. **Necessity of virtual and approximate diagonals.** Over `ℝ` or `ℂ`, given a bounded two-sided
-   approximate identity `(eᵢ)` of an amenable Banach algebra `A`
-   (`TauCeti.IsAmenable.exists_isApproximateUnit`),
-   `CompletedProjectiveTensor.exists_bidual_mul_comp_mul'_eq_of_isApproximateUnit` (from
-   `TauCeti.Analysis.Normed.Algebra.ApproximateDiagonal`) supplies a weak-star cluster point
-   `E₀ ∈ (A ⊗̂π A)**` satisfying `a · Δ** E₀ = J_A a = Δ** E₀ · a`, so `a ↦ a · E₀ - E₀ · a` is
-   a bounded derivation with values in `ker Δ**`. By Cohen–Hewitt factorization `Δ = mul' 𝕜 A` is
-   surjective, so `TauCeti.IsAmenable.exists_mem_ker_precomp_precomp_eq_dualAction_sub` (from
-   `TauCeti.Analysis.Normed.Algebra.Amenable.Bidual`) supplies `N ∈ ker Δ**` such that `M = E₀ - N`
-   is a virtual diagonal, and bidual norm approximation turns `M` into a bounded approximate
-   diagonal.
+1. *Sufficiency of virtual and approximate diagonals.* By
+   {name}`TauCeti.IsVirtualDiagonal.exists_eq_dualAction_sub_dualAction` and
+   {name}`TauCeti.IsApproximateDiagonal.exists_eq_dualAction_sub_dualAction` (from
+   {module}`TauCeti.Analysis.Normed.Algebra.VirtualDiagonal`), every Banach algebra with a virtual
+   diagonal (over a complete scalar field) or bounded approximate diagonal (over a proper scalar
+   field) is amenable ({forward}`TauCeti.IsVirtualDiagonal.isAmenable`,
+   {forward}`TauCeti.IsApproximateDiagonal.isAmenable`).
+2. *Necessity of virtual and approximate diagonals.* Over $`\mathbb{R}` or $`\mathbb{C}`, given a
+   bounded two-sided approximate identity $`(e_i)` of an amenable Banach algebra $`A`
+   ({name}`TauCeti.IsAmenable.exists_isApproximateUnit`),
+   {name (full := TauCeti.CompletedProjectiveTensor.exists_bidual_mul_comp_mul'_eq_of_isApproximateUnit)}`CompletedProjectiveTensor.exists_bidual_mul_comp_mul'_eq_of_isApproximateUnit`
+   (from {module}`TauCeti.Analysis.Normed.Algebra.ApproximateDiagonal`) supplies a weak-star cluster
+   point $`E_0 \in (A \hat{\otimes}_\pi A)^{**}` satisfying
+   $`a \cdot \Delta\cdot\cdot E_0 = J_A(a) = \Delta\cdot\cdot E_0 \cdot a`, so
+   $`a \mapsto a \cdot E_0 - E_0 \cdot a` is a bounded derivation with values in
+   $`\ker \Delta\cdot\cdot`. By Cohen–Hewitt factorization $`\Delta = \operatorname{mul}'(\Bbbk, A)`
+   is surjective, so {name}`TauCeti.IsAmenable.exists_mem_ker_precomp_precomp_eq_dualAction_sub`
+   (from {module}`TauCeti.Analysis.Normed.Algebra.Amenable.Bidual`) supplies
+   $`N \in \ker \Delta\cdot\cdot` such that $`M = E_0 - N` is a virtual diagonal, and bidual norm
+   approximation turns $`M` into a bounded approximate diagonal.
 
-Consequently, for a Banach algebra `A` over `ℝ` or `ℂ`, amenability is equivalent to the existence
-of a virtual diagonal and to the existence of a bounded approximate diagonal, and implies innerness
-of bounded derivations into `E*` for seminormed bimodules `E` in arbitrary universes (see also
-`TauCeti.Analysis.Normed.Algebra.Amenable.Cohomology` for `H¹(A, E*) = 0`).
+Consequently, for a Banach algebra $`A` over $`\mathbb{R}` or $`\mathbb{C}`, amenability is
+equivalent to the existence of a virtual diagonal and to the existence of a bounded approximate
+diagonal, and implies innerness of bounded derivations into $`E^*` for seminormed bimodules $`E` in
+arbitrary universes (see also {module -checked}`TauCeti.Analysis.Normed.Algebra.Amenable.Cohomology`
+for $`H^1(A, E^*) = 0`).
 
 ## Main results
 
-* `TauCeti.IsVirtualDiagonal.isAmenable` and `TauCeti.IsApproximateDiagonal.isAmenable`:
-  sufficiency of virtual and bounded approximate diagonals for amenability.
-* `TauCeti.IsAmenable.exists_isVirtualDiagonal` and
-  `TauCeti.IsAmenable.exists_isApproximateDiagonal`: every amenable Banach algebra over `ℝ` or `ℂ`
-  has a virtual diagonal and a bounded approximate diagonal.
-* `TauCeti.isAmenable_iff_exists_isVirtualDiagonal` and
-  `TauCeti.isAmenable_iff_exists_isApproximateDiagonal`: Johnson's diagonal characterizations of
-  amenable Banach algebras over `ℝ` or `ℂ`.
-* `TauCeti.IsAmenable.exists_eq_dualAction_sub_dualAction'`: universe-polymorphic innerness for
-  amenable Banach algebras over `ℝ` or `ℂ`.
+* {forward}`TauCeti.IsVirtualDiagonal.isAmenable` and
+  {forward}`TauCeti.IsApproximateDiagonal.isAmenable`: sufficiency of virtual and bounded
+  approximate diagonals for amenability.
+* {forward}`TauCeti.IsAmenable.exists_isVirtualDiagonal` and
+  {forward}`TauCeti.IsAmenable.exists_isApproximateDiagonal`: every amenable Banach algebra over
+  $`\mathbb{R}` or $`\mathbb{C}` has a virtual diagonal and a bounded approximate diagonal.
+* {forward}`TauCeti.isAmenable_iff_exists_isVirtualDiagonal` and
+  {forward}`TauCeti.isAmenable_iff_exists_isApproximateDiagonal`: Johnson's diagonal
+  characterizations of amenable Banach algebras over $`\mathbb{R}` or $`\mathbb{C}`.
+* {forward}`TauCeti.IsAmenable.exists_eq_dualAction_sub_dualAction'`: universe-polymorphic innerness
+  for amenable Banach algebras over $`\mathbb{R}` or $`\mathbb{C}`.
 
 ## References
 
-* B. E. Johnson, *Cohomology in Banach algebras*, Mem. Amer. Math. Soc. 127 (1972).
-* B. E. Johnson, *Approximate diagonals and cohomology of certain annihilator Banach algebras*,
+* B. E. Johnson, _Cohomology in Banach algebras_, Mem. Amer. Math. Soc. 127 (1972).
+* B. E. Johnson, _Approximate diagonals and cohomology of certain annihilator Banach algebras_,
   Amer. J. Math. 94 (1972), 685–698.
-* V. Runde, *Lectures on Amenability*, Springer, 2002, §2.2, Theorem 2.2.4.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §§2.8–2.9.
+* V. Runde, _Lectures on Amenability_, Springer, 2002, §2.2, Theorem 2.2.4.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §§2.8–2.9.
 -/
 
 public section
@@ -106,10 +114,12 @@ section DiagonalCharacterization
 variable {𝕜 : Type v} {A : Type u} [RCLike 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
 
-/-- In an amenable Banach algebra `A` over `ℝ` or `ℂ` with surjective multiplication map
-`Δ = mul' 𝕜 A`, if `E₀ ∈ (A ⊗̂π A)**` satisfies `E₀ (f ∘ Δ ∘ mulLeft a) = E₀ (f ∘ Δ ∘ mulRight a)`
-for all `a : A` and `f ∈ A*`, then there is `N ∈ (A ⊗̂π A)**` with `Δ** N = 0` and the same outer
-commutator as `E₀`. -/
+/-- In an amenable Banach algebra {lean}`A` over $`\mathbb{R}` or $`\mathbb{C}` with surjective
+multiplication map $`\Delta = \operatorname{mul}'(\Bbbk, A)`, if
+$`E_0 \in (A \hat{\otimes}_\pi A)^{**}` satisfies
+$`E_0(f \circ \Delta \circ \operatorname{mulLeft}(a)) = E_0(f \circ \Delta \circ \operatorname{mulRight}(a))`
+for all $`a : A` and $`f \in A^*`, then there is $`N \in (A \hat{\otimes}_\pi A)^{**}` with
+$`\Delta\cdot\cdot N = 0` and the same outer commutator as {lean}`E₀`. -/
 private theorem IsAmenable.exists_ker_mul'_eq_commutator
     (h : IsAmenable 𝕜 A) (hsurj : Function.Surjective (mul' 𝕜 A))
     (E₀ : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A)))
@@ -156,8 +166,8 @@ private theorem IsAmenable.exists_ker_mul'_eq_commutator
   exact ⟨N, LinearMap.mem_ker.mp hN_ker, fun a ↦ by
     simpa only [D₀, sub_apply, flip_apply] using (hN_comm a).symm⟩
 
-/-- **Amenability implies the existence of a virtual diagonal.** Every amenable Banach algebra over
-`ℝ` or `ℂ` has a virtual diagonal `M ∈ (A ⊗̂π A)**`. -/
+/-- *Amenability implies the existence of a virtual diagonal.* Every amenable Banach algebra over
+$`\mathbb{R}` or $`\mathbb{C}` has a virtual diagonal $`M \in (A \hat{\otimes}_\pi A)^{**}`. -/
 theorem IsAmenable.exists_isVirtualDiagonal (h : IsAmenable 𝕜 A) :
     ∃ M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A)),
       IsVirtualDiagonal 𝕜 M := by
@@ -179,24 +189,25 @@ theorem IsAmenable.exists_isVirtualDiagonal (h : IsAmenable 𝕜 A) :
     simpa only [dualAction_dualAction_apply_apply, precomp_apply, comp_apply, dual_def]
       using hE₀L a f
 
-/-- **Amenability implies the existence of a bounded approximate diagonal.** Every amenable Banach
-algebra over `ℝ` or `ℂ` has a bounded approximate diagonal. -/
+/-- *Amenability implies the existence of a bounded approximate diagonal.* Every amenable Banach
+algebra over $`\mathbb{R}` or $`\mathbb{C}` has a bounded approximate diagonal. -/
 theorem IsAmenable.exists_isApproximateDiagonal (h : IsAmenable 𝕜 A) :
     ∃ (C : ℝ) (l : Filter (CompletedProjectiveTensor 𝕜 A A)),
       IsApproximateDiagonal 𝕜 l ∧ ∀ᶠ m in l, ‖m‖ ≤ C :=
   let ⟨M, hM⟩ := h.exists_isVirtualDiagonal
   ⟨‖M‖, hM.exists_isApproximateDiagonal⟩
 
-/-- **Johnson's virtual-diagonal characterization of amenability.** A Banach algebra over `ℝ` or
-`ℂ` is amenable if and only if it has a virtual diagonal in `(A ⊗̂π A)**`. -/
+/-- *Johnson's virtual-diagonal characterization of amenability.* A Banach algebra over
+$`\mathbb{R}` or $`\mathbb{C}` is amenable if and only if it has a virtual diagonal in
+$`(A \hat{\otimes}_\pi A)^{**}`. -/
 theorem isAmenable_iff_exists_isVirtualDiagonal :
     IsAmenable 𝕜 A ↔
       ∃ M : StrongDual 𝕜 (StrongDual 𝕜 (CompletedProjectiveTensor 𝕜 A A)),
         IsVirtualDiagonal 𝕜 M :=
   ⟨fun h ↦ h.exists_isVirtualDiagonal, fun ⟨_, hM⟩ ↦ hM.isAmenable⟩
 
-/-- **Johnson's approximate-diagonal characterization of amenability.** A Banach algebra over `ℝ`
-or `ℂ` is amenable if and only if it has a bounded approximate diagonal. -/
+/-- *Johnson's approximate-diagonal characterization of amenability.* A Banach algebra over
+$`\mathbb{R}` or $`\mathbb{C}` is amenable if and only if it has a bounded approximate diagonal. -/
 theorem isAmenable_iff_exists_isApproximateDiagonal :
     IsAmenable 𝕜 A ↔
       ∃ (C : ℝ) (l : Filter (CompletedProjectiveTensor 𝕜 A A)),
@@ -204,9 +215,9 @@ theorem isAmenable_iff_exists_isApproximateDiagonal :
   isAmenable_iff_exists_isVirtualDiagonal.trans
     exists_isVirtualDiagonal_iff_exists_isApproximateDiagonal
 
-/-- Universe-polymorphic innerness for amenable Banach algebras over `ℝ` or `ℂ`: every bounded
-derivation into the dual `E*` of a seminormed `A`-bimodule `E` in *any* universe (without requiring
-completeness of `E`) is inner. -/
+/-- Universe-polymorphic innerness for amenable Banach algebras over $`\mathbb{R}` or $`\mathbb{C}`:
+every bounded derivation into the dual $`E^*` of a seminormed {lean}`A`-bimodule {lean}`E` in _any_
+universe (without requiring completeness of {lean}`E`) is inner. -/
 theorem IsAmenable.exists_eq_dualAction_sub_dualAction' (h : IsAmenable 𝕜 A) {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {L R : A →L[𝕜] E →L[𝕜] E}
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))

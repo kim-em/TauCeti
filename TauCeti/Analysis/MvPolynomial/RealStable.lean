@@ -22,60 +22,71 @@ import TauCeti.Analysis.Complex.Polynomial.LowerHalfPlane
 import TauCeti.Analysis.Polynomial.RootLocation
 import TauCeti.LinearAlgebra.Matrix.MvPolynomial.RankOne
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real stable polynomials
 
-A real multivariate polynomial `p` is *real stable* (`MvPolynomial.IsRealStable`) when it does not
-vanish at any complex point all of whose coordinates lie in the open upper half-plane. With this
-convention the zero polynomial is not real stable.
+A real multivariate polynomial $`p` is _real stable_ ({forward}`MvPolynomial.IsRealStable`) when it
+does not vanish at any complex point all of whose coordinates lie in the open upper half-plane. With
+this convention the zero polynomial is not real stable.
 
 This file proves the three closure properties of real stability and their consequence for expected
 characteristic polynomials of independent rank-one updates of a real symmetric matrix:
 
-* determinantal polynomials `det(x I + D + Σᵢ yᵢ aᵢ aᵢᵀ)`, with `D` real symmetric and `aᵢ` real
-  vectors, are real stable in the variables `x` and `yᵢ`;
-* if `p` is real stable and `α, β ≥ 0`, then so is `p + α ∂p/∂zⱼ + β ∂p/∂zₖ`;
-* if `p` is real stable and monic in a distinguished variable `x`, then specialising the other
-  variables to real numbers leaves a real-rooted polynomial in `x`;
-* for real symmetric `D`, real vectors `aᵢ, bᵢ`, and weights `pᵢ ∈ [0, 1]`, the weighted sum
-  `Σ_S (Π_{i ∈ S} pᵢ)(Π_{i ∉ S} (1 - pᵢ)) det(x I + D + Σ_{i ∈ S} aᵢ aᵢᵀ + Σ_{i ∉ S} bᵢ bᵢᵀ)`
-  splits over `ℝ`.
+* determinantal polynomials $`\det(x I + D + \Sigma_i y_i a_i a_i^T)`, with $`D` real symmetric and
+  $`a_i` real vectors, are real stable in the variables $`x` and $`y_i`;
+* if $`p` is real stable and $`\alpha, \beta \ge 0`, then so is
+  $`p + \alpha \partial p/\partial z_j + \beta \partial p/\partial z_k`;
+* if $`p` is real stable and monic in a distinguished variable $`x`, then specialising the other
+  variables to real numbers leaves a real-rooted polynomial in $`x`;
+* for real symmetric $`D`, real vectors $`a_i, b_i`, and weights $`p_i \in [0, 1]`, the weighted sum
+  $`\Sigma_S (\Pi_{i \in S} p_i)(\Pi_{i \notin S} (1 - p_i)) \det(x I + D + \Sigma_{i \in S} a_i a_i^T + \Sigma_{i \notin S} b_i b_i^T)`
+  splits over $`\mathbb{R}`.
 
 Marcus, Spielman and Srivastava derive the three closure properties from results of Borcea and
-Brändén (for `det(Σ zᵢ Aᵢ)` with positive semidefinite `Aᵢ`, and for linear stability preservers)
-and from Hurwitz's theorem. The forms here allow `D` to be any real symmetric matrix and avoid both
-of those theorems (see the implementation notes).
+Brändén (for $`\det(\Sigma z_i A_i)` with positive semidefinite $`A_i`, and for linear stability
+preservers) and from Hurwitz's theorem. The forms here allow $`D` to be any real symmetric matrix
+and avoid both of those theorems (see the implementation notes).
 
 ## Main definitions
 
-* `MvPolynomial.IsRealStable`: `p` does not vanish on the product of open upper half-planes.
+* {forward}`MvPolynomial.IsRealStable`: $`p` does not vanish on the product of open upper
+  half-planes.
 
 ## Main results
 
-* `Matrix.IsSymm.isRealStable_det`: determinantal polynomials are real stable.
-* `MvPolynomial.IsRealStable.add_pderiv`: real stability is preserved by
-  `p ↦ p + α ∂p/∂zⱼ + β ∂p/∂zₖ` for `α, β ≥ 0`.
-* `MvPolynomial.IsRealStable.splits_map_eval`: a real stable polynomial monic in `x` specialises
-  at real values of the other variables to a real-rooted polynomial in `x`.
-* `Matrix.IsSymm.splits_sum_prod_charpoly`: expected characteristic polynomials of independent
-  rank-one updates of a real symmetric matrix split over `ℝ`.
+* {forward}`Matrix.IsSymm.isRealStable_det`: determinantal polynomials are real stable.
+* {forward}`MvPolynomial.IsRealStable.add_pderiv`: real stability is preserved by
+  $`p \mapsto p + \alpha \partial p/\partial z_j + \beta \partial p/\partial z_k` for
+  $`\alpha, \beta \ge 0`.
+* {forward}`MvPolynomial.IsRealStable.splits_map_eval`: a real stable polynomial monic in $`x`
+  specialises at real values of the other variables to a real-rooted polynomial in $`x`.
+* {forward}`Matrix.IsSymm.splits_sum_prod_charpoly`: expected characteristic polynomials of
+  independent rank-one updates of a real symmetric matrix split over $`\mathbb{R}`.
 
 ## Implementation notes
 
-* At a point of the upper half-plane the determinantal matrix is `R + i S` with `R` and `S` real
-  symmetric and `S` positive definite, so `w* (R + i S) w` has positive imaginary part for `w ≠ 0`.
-* Restricted to the line `z + u (α eⱼ + β eₖ)`, the polynomial `p` becomes a one-variable
-  polynomial `h` with no root in the closed upper half-plane, and the new polynomial at `z` is
-  `h(0) + h'(0) = h(0) (1 + Σ_r 1 / (0 - r))`, where each `1 / (0 - r)` has negative imaginary part.
-* If every complex root of the monic polynomial `x ↦ p(x, c + iε)` lies in the closed lower
-  half-plane, its value at `x₀` has absolute value at least `(Im x₀)ᴺ`; letting `ε → 0` gives the
-  same bound for `x ↦ p(x, c)`, which therefore has only real roots.
-* By the adjugate matrix determinant lemma (`Matrix.det_add_smul_vecMulVec`), the determinantal
-  polynomial `det(x I + D + Σᵢ (uᵢ aᵢ aᵢᵀ + vᵢ bᵢ bᵢᵀ))` has degree at most `1` in each `uᵢ` and
-  `vᵢ`. Iterating `1 + pᵢ ∂/∂uᵢ + (1 - pᵢ) ∂/∂vᵢ` preserves real stability, degree at most `1` in
-  every update variable, and monicity in `x`; specialising all update variables to `0` yields the
-  expected characteristic polynomial.
+* At a point of the upper half-plane the determinantal matrix is $`R + i S` with $`R` and $`S` real
+  symmetric and $`S` positive definite, so $`w^* (R + i S) w` has positive imaginary part for
+  $`w \ne 0`.
+* Restricted to the line $`z + u (\alpha e_j + \beta e_k)`, the polynomial $`p` becomes a
+  one-variable polynomial $`h` with no root in the closed upper half-plane, and the new polynomial
+  at $`z` is $`h(0) + h'(0) = h(0) (1 + \Sigma_r 1 / (0 - r))`, where each $`1 / (0 - r)` has
+  negative imaginary part.
+* If every complex root of the monic polynomial $`x \mapsto p(x, c + i\varepsilon)` lies in the
+  closed lower half-plane, its value at $`x_0` has absolute value at least
+  $`(\operatorname{Im} x_0)^N`; letting $`\varepsilon \to 0` gives the same bound for
+  $`x \mapsto p(x, c)`, which therefore has only real roots.
+* By the adjugate matrix determinant lemma
+  ({name (scope := "TauCeti.LinearAlgebra.Matrix.Determinant.RankOne")}`Matrix.det_add_smul_vecMulVec`),
+  the determinantal polynomial $`\det(x I + D + \Sigma_i (u_i a_i a_i^T + v_i b_i b_i^T))` has
+  degree at most $`1` in each $`u_i` and $`v_i`. Iterating
+  $`1 + p_i \partial/\partial u_i + (1 - p_i) \partial/\partial v_i` preserves real stability,
+  degree at most $`1` in every update variable, and monicity in $`x`; specialising all update
+  variables to $`0` yields the expected characteristic polynomial.
 
 ## References
 
@@ -92,12 +103,12 @@ namespace MvPolynomial
 
 variable {σ : Type*} {p q : MvPolynomial σ ℝ}
 
-/-- A real multivariate polynomial is *real stable* if it does not vanish at any complex point
+/-- A real multivariate polynomial is _real stable_ if it does not vanish at any complex point
 whose coordinates all have positive imaginary part. The zero polynomial is not real stable. -/
 def IsRealStable (p : MvPolynomial σ ℝ) : Prop :=
   ∀ z : σ → ℂ, (∀ i, 0 < (z i).im) → aeval z p ≠ 0
 
-/-- Unfolding lemma for `MvPolynomial.IsRealStable`. -/
+/-- Unfolding lemma for {name}`MvPolynomial.IsRealStable`. -/
 theorem isRealStable_iff :
     p.IsRealStable ↔ ∀ z : σ → ℂ, (∀ i, 0 < (z i).im) → aeval z p ≠ 0 :=
   Iff.rfl
@@ -126,7 +137,9 @@ theorem isRealStable_X (i : σ) : (X i : MvPolynomial σ ℝ).IsRealStable :=
 theorem IsRealStable.mul (hp : p.IsRealStable) (hq : q.IsRealStable) : (p * q).IsRealStable :=
   fun z hz ↦ by simpa only [map_mul] using mul_ne_zero (hp z hz) (hq z hz)
 
-/-- Real stability is preserved by the operator `p ↦ p + α ∂p/∂zⱼ + β ∂p/∂zₖ` for `α, β ≥ 0`. -/
+/-- Real stability is preserved by the operator
+$`p \mapsto p + \alpha \partial p/\partial z_j + \beta \partial p/\partial z_k` for
+$`\alpha, \beta \ge 0`. -/
 theorem IsRealStable.add_pderiv (hp : p.IsRealStable) (j k : σ) {α β : ℝ} (hα : 0 ≤ α)
     (hβ : 0 ≤ β) :
     (p + C α * pderiv j p + C β * pderiv k p).IsRealStable := by
@@ -151,9 +164,9 @@ theorem IsRealStable.add_pderiv (hp : p.IsRealStable) (j k : σ) {α β : ℝ} (
   rw [hderiv, ← map_add, heval] at key
   simpa [add_assoc, smul_eq_C_mul] using key
 
-/-- Specialisation at real values: if `p` in the variables `x = X none` and `yₜ = X (some t)` is
-real stable and monic as a polynomial in `x`, then setting every `yₜ` to a real number `c t`
-leaves a real-rooted polynomial in `x`. -/
+/-- Specialisation at real values: if {lean}`p` in the variables $`x = X(\operatorname{none})` and
+$`y_t = X(\operatorname{some}(t))` is real stable and monic as a polynomial in $`x`, then setting
+every $`y_t` to a real number $`c(t)` leaves a real-rooted polynomial in $`x`. -/
 theorem IsRealStable.splits_map_eval {τ : Type*} {p : MvPolynomial (Option τ) ℝ}
     (hp : p.IsRealStable) (hmon : (optionEquivLeft ℝ τ p).Monic) (c : τ → ℝ) :
     ((optionEquivLeft ℝ τ p).map (eval c)).Splits := by
@@ -208,9 +221,9 @@ open MvPolynomial
 
 variable {n ι : Type*} [Fintype n] [DecidableEq n] [Fintype ι]
 
-/-- For a real symmetric matrix `D` and real vectors `aᵢ`, the determinantal polynomial
-`det(x I + D + Σᵢ yᵢ aᵢ aᵢᵀ)` in the variables `x = X none` and `yᵢ = X (some i)` is real
-stable. -/
+/-- For a real symmetric matrix {lean}`D` and real vectors $`a_i`, the determinantal polynomial
+$`\det(x I + D + \Sigma_i y_i a_i a_i^T)` in the variables $`x = X(\operatorname{none})` and
+$`y_i = X(\operatorname{some}(i))` is real stable. -/
 theorem IsSymm.isRealStable_det {D : Matrix n n ℝ} (hD : D.IsSymm) (a : ι → n → ℝ) :
     (det ((X none : MvPolynomial (Option ι) ℝ) • (1 : Matrix n n (MvPolynomial (Option ι) ℝ)) +
       D.map C + ∑ i, (X (some i) : MvPolynomial (Option ι) ℝ) •
@@ -346,11 +359,11 @@ private theorem exists_realStable_eval_powerset {κ : Type*} [DecidableEq κ]
     rw [hsplit, hP_eval _ (hz_upd _ (.inl rfl)), hP_eval _ (hz_upd _ (.inr rfl))]
     exact sum_powerset_insert_eval Q p hk hzk
 
-/-- **Expected characteristic polynomials of independent rank-one updates are real-rooted.** For a
-real symmetric matrix `D`, real vectors `a i` and `b i`, and probabilities `p i ∈ [0, 1]`, the
-weighted sum
-`∑ S, (∏ i ∈ S, p i) (∏ i ∈ Sᶜ, (1 - p i)) * (-(D + ∑ i ∈ S, aᵢ aᵢᵀ + ∑ i ∈ Sᶜ, bᵢ bᵢᵀ)).charpoly`
-splits over `ℝ`. -/
+/-- *Expected characteristic polynomials of independent rank-one updates are real-rooted.* For a
+real symmetric matrix {lean}`D`, real vectors $`a(i)` and $`b(i)`, and probabilities
+$`p i \in [0, 1]`, the weighted sum
+$`\sum_S \left(\prod_{i \in S} p(i)\right) \left(\prod_{i \in S^c} (1 - p(i))\right) \operatorname{charpoly}\left(-\left(D + \sum_{i \in S} a_i a_i^T + \sum_{i \in S^c} b_i b_i^T\right)\right)`
+splits over $`\mathbb{R}`. -/
 theorem IsSymm.splits_sum_prod_charpoly [DecidableEq ι] {D : Matrix n n ℝ} (hD : D.IsSymm)
     (a b : ι → n → ℝ) (p : ι → ℝ) (hp : ∀ i, p i ∈ Set.Icc (0 : ℝ) 1) :
     (∑ S : Finset ι, Polynomial.C ((∏ i ∈ S, p i) * ∏ i ∈ Sᶜ, (1 - p i)) *

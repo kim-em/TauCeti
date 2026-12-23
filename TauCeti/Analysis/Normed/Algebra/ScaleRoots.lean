@@ -9,29 +9,34 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling roots and coefficient norm bounds
 
-Over a normed algebra `R` over a nontrivially normed field `K`, rescaling the roots of a
+Over a normed algebra $`R` over a nontrivially normed field $`K`, rescaling the roots of a
 polynomial by a small nonzero scalar makes every coefficient below the degree have norm at most
 one. For a monic polynomial over a ring with a Gauss norm, this makes the rescaled polynomial
 distinguished at the unit radius, which is how a root of a monic polynomial is presented by
 Weierstrass division in Tate and Monsky–Washnitzer algebras.
 
-Over any seminormed ring `R`, rescaling the roots of two same-degree polynomials by `s` with
-`‖s‖ ≤ 1` does not increase the norm of any difference coefficient, and when the norm is
-multiplicative and `‖s‖ = 1` it preserves every difference coefficient norm exactly.
+Over any seminormed ring $`R`, rescaling the roots of two same-degree polynomials by $`s` with
+$`\|s\| \le 1` does not increase the norm of any difference coefficient, and when the norm is
+multiplicative and $`\|s\| = 1` it preserves every difference coefficient norm exactly.
 
 ## Main results
 
-* `Polynomial.exists_norm_coeff_scaleRoots_le_one`: there is a nonzero `c : K` such that all
-  coefficients of `P.scaleRoots (algebraMap K R c)` below the degree have norm at most one.
-* `Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_le`: for same-degree polynomials `p, q` and
-  `‖s‖ ≤ 1`, `‖(p.scaleRoots s - q.scaleRoots s).coeff i‖ ≤ ‖(p - q).coeff i‖`.
-* `Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_eq`: for same-degree polynomials `p, q` over a
-  seminormed ring with multiplicative norm and `‖s‖ = 1`,
-  `‖(p.scaleRoots s - q.scaleRoots s).coeff i‖ = ‖(p - q).coeff i‖`.
+* {forward}`Polynomial.exists_norm_coeff_scaleRoots_le_one`: there is a nonzero $`c : K` such that
+  all coefficients of $`\operatorname{scaleRoots}(P, \operatorname{algebraMap}(c))` below the degree
+  have norm at most one.
+* {forward}`Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_le`: for same-degree polynomials $`p, q`
+  and $`\|s\| \le 1`,
+  $`\|\operatorname{coeff}(\operatorname{scaleRoots}(p, s) - \operatorname{scaleRoots}(q, s), i)\| \le \|\operatorname{coeff}(p - q, i)\|`.
+* {forward}`Polynomial.norm_coeff_scaleRoots_sub_scaleRoots_eq`: for same-degree polynomials $`p, q`
+  over a seminormed ring with multiplicative norm and $`\|s\| = 1`,
+  $`\|\operatorname{coeff}(\operatorname{scaleRoots}(p, s) - \operatorname{scaleRoots}(q, s), i)\| = \|\operatorname{coeff}(p - q, i)\|`.
 -/
 
 public section
@@ -71,16 +76,16 @@ section SeminormedRing
 
 variable {R : Type*} [SeminormedRing R]
 
-/-- For polynomials of the same degree `n` over a seminormed ring, scaling roots by `s` with
-`‖s‖ ≤ 1` does not increase the norm of any difference coefficient. -/
+/-- For polynomials of the same degree {lean}`n` over a seminormed ring, scaling roots by {lean}`s`
+with $`\|s\| \le 1` does not increase the norm of any difference coefficient. -/
 theorem norm_coeff_scaleRoots_sub_scaleRoots_le {p q : R[X]} {n : ℕ}
     (hp : p.natDegree = n) (hq : q.natDegree = n) {s : R} (hs : ‖s‖ ≤ 1) (i : ℕ) :
     ‖(p.scaleRoots s - q.scaleRoots s).coeff i‖ ≤ ‖(p - q).coeff i‖ := by
   rw [coeff_scaleRoots_sub_scaleRoots hp hq s i]
   exact TauCeti.norm_mul_pow_le_of_norm_le_one _ hs _
 
-/-- For polynomials of the same degree `n` over a seminormed ring with multiplicative norm, scaling
-roots by `s` with `‖s‖ = 1` preserves the norm of every difference coefficient. -/
+/-- For polynomials of the same degree {lean}`n` over a seminormed ring with multiplicative norm,
+scaling roots by {lean}`s` with $`\|s\| = 1` preserves the norm of every difference coefficient. -/
 theorem norm_coeff_scaleRoots_sub_scaleRoots_eq [NormMulClass R] {p q : R[X]} {n : ℕ}
     (hp : p.natDegree = n) (hq : q.natDegree = n) {s : R} (hs : ‖s‖ = 1) (i : ℕ) :
     ‖(p.scaleRoots s - q.scaleRoots s).coeff i‖ = ‖(p - q).coeff i‖ := by

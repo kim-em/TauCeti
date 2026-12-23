@@ -11,54 +11,65 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import TauCeti.Analysis.Normed.Module.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible couples of normed spaces
 
-A *compatible couple* is a pair of normed spaces `X₀`, `X₁` together with continuous injective
-linear maps into a common Hausdorff topological vector space `V`. It is the basic object of
-interpolation theory: the intersection `X₀ ∩ X₁` and the sum `X₀ + X₁` are normed spaces, Banach
-when `X₀` and `X₁` are, and the interpolation functors (the complex method and the real
-`K`-method) produce spaces between them.
+A _compatible couple_ is a pair of normed spaces $`X_0`, $`X_1` together with continuous injective
+linear maps into a common Hausdorff topological vector space $`V`. It is the basic object of
+interpolation theory: the intersection $`X_0 \cap X_1` and the sum $`X_0 + X_1` are normed spaces,
+Banach when $`X_0` and $`X_1` are, and the interpolation functors (the complex method and the real
+$`K`-method) produce spaces between them.
 
-We realise both spaces without choosing a norm on `V`:
+We realise both spaces without choosing a norm on $`V`:
 
-* the intersection `CompatibleCouple.inter` is the closed submodule of `X₀ × X₁` of pairs with
-  equal images in `V`, normed by `max ‖x₀‖ ‖x₁‖`;
-* the sum `CompatibleCouple.SumSpace` is the quotient of the `ℓ¹` product `WithLp 1 (X₀ × X₁)`
-  by the closed kernel of `(x₀, x₁) ↦ x₀ + x₁`, so its norm is
-  `‖u‖ = inf {‖x₀‖ + ‖x₁‖ | u = x₀ + x₁}`. It embeds injectively into `V` by
-  `CompatibleCouple.sumSpaceEmbed`, with range `range embed₀ ⊔ range embed₁`.
+* the intersection {forward (full := TauCeti.CompatibleCouple.inter)}`CompatibleCouple.inter` is the
+  closed submodule of $`X_0 \times X_1` of pairs with equal images in $`V`, normed by
+  $`\max \|x_0\| \|x_1\|`;
+* the sum {forward (full := TauCeti.CompatibleCouple.SumSpace)}`CompatibleCouple.SumSpace` is the
+  quotient of the $`\mathcal{l}^1` product {forward_lean}`WithLp 1 (X₀ × X₁)` by the closed kernel
+  of $`(x_0, x_1) \mapsto x_0 + x_1`, so its norm is `‖u‖ = inf {‖x₀‖ + ‖x₁‖ | u = x₀ + x₁}`. It
+  embeds injectively into $`V` by
+  {forward (full := TauCeti.CompatibleCouple.sumSpaceEmbed)}`CompatibleCouple.sumSpaceEmbed`, with
+  range `range embed₀ ⊔ range embed₁`.
 
 ## Main declarations
 
-* `TauCeti.CompatibleCouple`: two continuous injective linear maps into a common space.
-* `TauCeti.CompatibleCouple.inter`: the intersection, with its two norm-nonincreasing
-  inclusions `interFst`, `interSnd`.
-* `TauCeti.CompatibleCouple.tendsto_of_norm_le_rpow_mul_rpow`: for an additive map `T` out of the
-  intersection with `‖T x‖ ≤ c ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ` and `0 ≤ θ < 1`, convergence in
-  `X₀` with bounded errors in `X₁` gives convergence of the images.
-* `TauCeti.CompatibleCouple.SumSpace`: the sum, with its norm-nonincreasing inclusions
-  `fstToSum`, `sndToSum` and the injective map `sumSpaceEmbed` into `V`.
-* `TauCeti.CompatibleCouple.toSum`: the factorisation through the sum space of a linear map into
-  `V` whose values have bounded preimages in the sum.
-* `TauCeti.CompatibleCouple.sumLift`: the extension to the sum of continuous linear maps on `X₀`
-  and `X₁` that agree on the intersection.
-* `TauCeti.CompatibleCouple.norm_sumSpace_lt_iff`, `TauCeti.CompatibleCouple.le_norm_sumSpace_iff`:
-  the infimum description of the sum norm.
-* `TauCeti.CompatibleCouple.refl`: the couple `(X, X)`, for which both norms are the norm of `X`.
-* `TauCeti.CompatibleCouple.swap`, `TauCeti.CompatibleCouple.interSwap`,
-  `TauCeti.CompatibleCouple.sumSwap`: reversal of the endpoints and the canonical isometric
+* {forward}`TauCeti.CompatibleCouple`: two continuous injective linear maps into a common space.
+* {forward}`TauCeti.CompatibleCouple.inter`: the intersection, with its two norm-nonincreasing
+  inclusions {forward (full := TauCeti.CompatibleCouple.interFst)}`interFst`,
+  {forward (full := TauCeti.CompatibleCouple.interSnd)}`interSnd`.
+* {forward}`TauCeti.CompatibleCouple.tendsto_of_norm_le_rpow_mul_rpow`: for an additive map $`T` out
+  of the intersection with `‖T x‖ ≤ c ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ` and $`0 \le \theta < 1`,
+  convergence in $`X_0` with bounded errors in $`X_1` gives convergence of the images.
+* {forward}`TauCeti.CompatibleCouple.SumSpace`: the sum, with its norm-nonincreasing inclusions
+  {forward (full := TauCeti.CompatibleCouple.fstToSum)}`fstToSum`,
+  {forward (full := TauCeti.CompatibleCouple.sndToSum)}`sndToSum` and the injective map
+  {forward (full := TauCeti.CompatibleCouple.sumSpaceEmbed)}`sumSpaceEmbed` into $`V`.
+* {forward}`TauCeti.CompatibleCouple.toSum`: the factorisation through the sum space of a linear map
+  into $`V` whose values have bounded preimages in the sum.
+* {forward}`TauCeti.CompatibleCouple.sumLift`: the extension to the sum of continuous linear maps on
+  $`X_0` and $`X_1` that agree on the intersection.
+* {forward}`TauCeti.CompatibleCouple.norm_sumSpace_lt_iff`,
+  {forward}`TauCeti.CompatibleCouple.le_norm_sumSpace_iff`: the infimum description of the sum norm.
+* {forward}`TauCeti.CompatibleCouple.refl`: the couple $`(X, X)`, for which both norms are the norm
+  of $`X`.
+* {forward}`TauCeti.CompatibleCouple.swap`, {forward}`TauCeti.CompatibleCouple.interSwap`,
+  {forward}`TauCeti.CompatibleCouple.sumSwap`: reversal of the endpoints and the canonical isometric
   identifications of their intersection and sum spaces.
-* `TauCeti.CompatibleCouple.smulSnd`: the couple with the norm of the second endpoint multiplied
-  by `‖c‖`, for a unit `c` of the scalars.
-* `TauCeti.CompatibleCouple.rescale`, `TauCeti.CompatibleCouple.rescaleSumEquiv`: the couple
-  `(a X₀, b X₁)` with endpoint norms multiplied by `‖a‖` and `‖b‖`, and the identification of its
-  sum space with that of `(X₀, X₁)`, sending `x₀ + x₁` to `a x₀ + b x₁`.
+* {forward}`TauCeti.CompatibleCouple.smulSnd`: the couple with the norm of the second endpoint
+  multiplied by $`\|c\|`, for a unit $`c` of the scalars.
+* {forward}`TauCeti.CompatibleCouple.rescale`, {forward}`TauCeti.CompatibleCouple.rescaleSumEquiv`:
+  the couple $`(a X_0, b X_1)` with endpoint norms multiplied by $`\|a\|` and $`\|b\|`, and the
+  identification of its sum space with that of $`(X_0, X_1)`, sending $`x_0 + x_1` to
+  $`a x_0 + b x_1`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223,
   Springer, 1976, §2.3 (Lemma 2.3.1).
 -/
 
@@ -68,10 +79,10 @@ open WithLp
 
 namespace TauCeti
 
-/-- A compatible couple: two topological modules `X₀`, `X₁` with continuous injective linear maps
-into a common topological module `V`. In interpolation theory `X₀`, `X₁` are normed (usually
-Banach) spaces and `V` is a Hausdorff topological vector space; these hypotheses are imposed by
-the constructions below rather than by the structure. -/
+/-- A compatible couple: two topological modules {lean}`X₀`, {lean}`X₁` with continuous injective
+linear maps into a common topological module {lean}`V`. In interpolation theory {lean}`X₀`,
+{lean}`X₁` are normed (usually Banach) spaces and {lean}`V` is a Hausdorff topological vector space;
+these hypotheses are imposed by the constructions below rather than by the structure. -/
 @[ext]
 structure CompatibleCouple (𝕜 : Type*) [Semiring 𝕜] (X₀ X₁ V : Type*)
     [AddCommMonoid X₀] [Module 𝕜 X₀] [TopologicalSpace X₀]
@@ -95,9 +106,9 @@ variable {𝕜 X₀ X₁ V : Type*} [NormedField 𝕜]
 
 section Inter
 
-/-- The intersection `X₀ ∩ X₁` of a compatible couple, realised as the submodule of `X₀ × X₁` of
-pairs with the same image in the ambient space. With the product norm its norm is
-`max ‖x₀‖ ‖x₁‖`. -/
+/-- The intersection $`X_0 \cap X_1` of a compatible couple, realised as the submodule of
+$`X_0 \times X_1` of pairs with the same image in the ambient space. With the product norm its norm
+is $`\max \|x_0\| \|x_1\|`. -/
 def inter : Submodule 𝕜 (X₀ × X₁) :=
   LinearMap.eqLocus (C.embed₀.toLinearMap ∘ₗ LinearMap.fst 𝕜 X₀ X₁)
     (C.embed₁.toLinearMap ∘ₗ LinearMap.snd 𝕜 X₀ X₁)
@@ -117,8 +128,8 @@ instance [T2Space V] : IsClosed (C.inter : Set (X₀ × X₁)) :=
 instance [T2Space V] [CompleteSpace X₀] [CompleteSpace X₁] : CompleteSpace C.inter :=
   IsClosed.completeSpace_coe
 
-/-- For a `T₁` ambient space with continuous addition the intersection is closed: it is the kernel
-of the continuous linear map `(x₀, x₁) ↦ x₀ - x₁` into the ambient space. -/
+/-- For a $`T_1` ambient space with continuous addition the intersection is closed: it is the kernel
+of the continuous linear map $`(x_0, x_1) \mapsto x_0 - x_1` into the ambient space. -/
 instance isClosed_inter_of_t1Space [ContinuousAdd V] [T1Space V] :
     IsClosed (C.inter : Set (X₀ × X₁)) := by
   convert (C.embed₀.comp (.fst 𝕜 X₀ X₁) + C.embed₁.comp (-.snd 𝕜 X₀ X₁)).isClosed_ker using 1
@@ -173,10 +184,10 @@ theorem norm_interSnd_le (x : C.inter) : ‖C.interSnd x‖ ≤ ‖x‖ :=
   norm_snd_le (x : X₀ × X₁)
 
 open Filter Topology in
-/-- **Convergence criterion for interpolation-type maps.** Let `T` be an additive map out of
-`X₀ ∩ X₁` satisfying an interpolation inequality `‖T x‖ ≤ c ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ`
-with `0 ≤ θ < 1`. Then convergence in `X₀` together with eventually bounded errors in `X₁` gives
-convergence of the images under `T`: the norm of the error is at most
+/-- *Convergence criterion for interpolation-type maps.* Let {lean}`T` be an additive map out of
+$`X_0 \cap X_1` satisfying an interpolation inequality `‖T x‖ ≤ c ‖x‖_{X₀} ^ (1 - θ) ‖x‖_{X₁} ^ θ`
+with $`0 \le \theta < 1`. Then convergence in {lean}`X₀` together with eventually bounded errors in
+{lean}`X₁` gives convergence of the images under {lean}`T`: the norm of the error is at most
 `|c| ‖x i - y‖_{X₀} ^ (1 - θ) M ^ θ`. -/
 theorem tendsto_of_norm_le_rpow_mul_rpow {E F : Type*} [SeminormedAddCommGroup E]
     [FunLike F C.inter E] [AddMonoidHomClass F C.inter E] (T : F) {θ c : ℝ}
@@ -216,7 +227,8 @@ section Sum
 
 variable [ContinuousAdd V]
 
-/-- The addition map `(x₀, x₁) ↦ x₀ + x₁` from the `ℓ¹` product to the ambient space. -/
+/-- The addition map $`(x_0, x_1) \mapsto x_0 + x_1` from the $`\mathcal{l}^1` product to the
+ambient space. -/
 def sumMap : WithLp 1 (X₀ × X₁) →L[𝕜] V :=
   C.embed₀.comp (WithLp.fstL 1 𝕜 X₀ X₁) + C.embed₁.comp (WithLp.sndL 1 𝕜 X₀ X₁)
 
@@ -224,7 +236,7 @@ def sumMap : WithLp 1 (X₀ × X₁) →L[𝕜] V :=
 theorem sumMap_apply (x : WithLp 1 (X₀ × X₁)) : C.sumMap x = C.embed₀ x.fst + C.embed₁ x.snd :=
   (rfl)
 
-/-- The pairs `(x₀, x₁)` with `x₀ + x₁ = 0` in the ambient space. -/
+/-- The pairs $`(x_0, x_1)` with $`x_0 + x_1 = 0` in the ambient space. -/
 def sumKer : Submodule 𝕜 (WithLp 1 (X₀ × X₁)) :=
   C.sumMap.ker
 
@@ -236,14 +248,15 @@ theorem mem_sumKer_iff {x : WithLp 1 (X₀ × X₁)} :
 instance [T1Space V] : IsClosed (C.sumKer : Set (WithLp 1 (X₀ × X₁))) :=
   C.sumMap.isClosed_ker
 
-/-- The sum `X₀ + X₁` of a compatible couple: the quotient of the `ℓ¹` product of `X₀` and `X₁`
-by the pairs adding to zero. Its norm is `‖u‖ = inf {‖x₀‖ + ‖x₁‖ | u = x₀ + x₁}`
-(`norm_sumSpace_lt_iff`, `le_norm_sumSpace_iff`). It is a normed space when `V` is `T₁` (for
-instance Hausdorff), and complete when `X₀` and `X₁` are. -/
+/-- The sum $`X_0 + X_1` of a compatible couple: the quotient of the $`\mathcal{l}^1` product of
+{lean}`X₀` and {lean}`X₁` by the pairs adding to zero. Its norm is
+`‖u‖ = inf {‖x₀‖ + ‖x₁‖ | u = x₀ + x₁}` ({forward}`norm_sumSpace_lt_iff`,
+{forward}`le_norm_sumSpace_iff`). It is a normed space when {lean}`V` is $`T_1` (for instance
+Hausdorff), and complete when {lean}`X₀` and {lean}`X₁` are. -/
 abbrev SumSpace : Type _ :=
   WithLp 1 (X₀ × X₁) ⧸ C.sumKer
 
-/-- The element `x₀ + x₁` of the sum space. -/
+/-- The element $`x_0 + x_1` of the sum space. -/
 def sumMk : WithLp 1 (X₀ × X₁) →L[𝕜] C.SumSpace :=
   C.sumKer.mkQL
 
@@ -272,7 +285,7 @@ theorem sumMk_apply (x : WithLp 1 (X₀ × X₁)) :
   rcases x with ⟨x₀, x₁⟩
   rw [toLp_fst, toLp_snd, fstToSum_add_sndToSum]
 
-/-- Every element of the sum space is a sum `x₀ + x₁`. -/
+/-- Every element of the sum space is a sum $`x_0 + x_1`. -/
 theorem exists_fstToSum_add_sndToSum_eq (u : C.SumSpace) :
     ∃ x₀ x₁, C.fstToSum x₀ + C.sndToSum x₁ = u := by
   obtain ⟨x, rfl⟩ := C.sumMk_surjective u
@@ -288,7 +301,7 @@ theorem norm_fstToSum_le (x : X₀) : ‖C.fstToSum x‖ ≤ ‖x‖ := by
 theorem norm_sndToSum_le (x : X₁) : ‖C.sndToSum x‖ ≤ ‖x‖ := by
   simpa using C.norm_fstToSum_add_sndToSum_le 0 x
 
-/-- The sum norm is the infimum of `‖x₀‖ + ‖x₁‖` over the decompositions `u = x₀ + x₁`:
+/-- The sum norm is the infimum of $`\|x_0\| + \|x_1\|` over the decompositions $`u = x_0 + x_1`:
 strict upper bounds. -/
 theorem norm_sumSpace_lt_iff {u : C.SumSpace} {r : ℝ} :
     ‖u‖ < r ↔ ∃ x₀ x₁, C.fstToSum x₀ + C.sndToSum x₁ = u ∧ ‖x₀‖ + ‖x₁‖ < r := by
@@ -300,13 +313,13 @@ theorem norm_sumSpace_lt_iff {u : C.SumSpace} {r : ℝ} :
   · rintro ⟨x₀, x₁, rfl, h⟩
     exact (C.norm_fstToSum_add_sndToSum_le x₀ x₁).trans_lt h
 
-/-- The sum norm is the infimum of `‖x₀‖ + ‖x₁‖` over the decompositions `u = x₀ + x₁`:
+/-- The sum norm is the infimum of $`\|x_0\| + \|x_1\|` over the decompositions $`u = x_0 + x_1`:
 lower bounds. -/
 theorem le_norm_sumSpace_iff {u : C.SumSpace} {r : ℝ} :
     r ≤ ‖u‖ ↔ ∀ x₀ x₁, C.fstToSum x₀ + C.sndToSum x₁ = u → r ≤ ‖x₀‖ + ‖x₁‖ := by
   simp only [← not_lt, norm_sumSpace_lt_iff, not_exists, not_and]
 
-/-- The injective map from the sum space to the ambient space, `x₀ + x₁ ↦ x₀ + x₁`. -/
+/-- The injective map from the sum space to the ambient space, $`x_0 + x_1 \mapsto x_0 + x_1`. -/
 def sumSpaceEmbed : C.SumSpace →L[𝕜] V :=
   C.sumKer.liftQL C.sumMap le_rfl
 
@@ -352,8 +365,8 @@ theorem sndToSum_injective : Function.Injective C.sndToSum := fun x y h =>
 theorem fstToSum_interFst (x : C.inter) : C.fstToSum (C.interFst x) = C.sndToSum (C.interSnd x) :=
   C.sumSpace_ext <| by simpa using C.embed₀_interFst x
 
-/-- Elements `x₀ ∈ X₀` and `x₁ ∈ X₁` have the same image in the sum exactly when they have the same
-image in the ambient space, that is, when `(x₀, x₁)` lies in the intersection. -/
+/-- Elements $`x_0 \in X_0` and $`x_1 \in X_1` have the same image in the sum exactly when they have
+the same image in the ambient space, that is, when $`(x_0, x_1)` lies in the intersection. -/
 @[simp]
 theorem fstToSum_eq_sndToSum_iff {x₀ : X₀} {x₁ : X₁} :
     C.fstToSum x₀ = C.sndToSum x₁ ↔ C.embed₀ x₀ = C.embed₁ x₁ :=
@@ -363,10 +376,10 @@ section ToSum
 
 variable {X : Type*} [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- A linear map `T : X → V` whose values `T x` are images of elements of the sum space of norm at
-most `c ‖x‖` factors through the sum space: this is the continuous linear map `X → X₀ + X₁` sending
-`x` to the unique `u` with `sumSpaceEmbed u = T x` (`sumSpaceEmbed_toSum`), of norm at most `c`
-(`norm_toSum_le`). -/
+/-- A linear map $`T : X \to V` whose values `T x` are images of elements of the sum space of norm
+at most $`c \|x\|` factors through the sum space: this is the continuous linear map
+$`X \to X_0 + X_1` sending $`x` to the unique $`u` with `sumSpaceEmbed u = T x`
+({forward}`sumSpaceEmbed_toSum`), of norm at most {lean}`c` ({forward}`norm_toSum_le`). -/
 def toSum (T : X →ₗ[𝕜] V) (c : ℝ) (hT : ∀ x, ∃ u, C.sumSpaceEmbed u = T x ∧ ‖u‖ ≤ c * ‖x‖) :
     X →L[𝕜] C.SumSpace :=
   LinearMap.mkContinuous
@@ -395,8 +408,8 @@ section Lift
 
 variable {W : Type*} [AddCommGroup W] [Module 𝕜 W] [TopologicalSpace W]
 
-/-- A continuous linear map out of the sum space is determined by its restrictions to `X₀` and
-`X₁`. -/
+/-- A continuous linear map out of the sum space is determined by its restrictions to {lean}`X₀` and
+{lean}`X₁`. -/
 @[ext]
 theorem sumSpace_hom_ext {f g : C.SumSpace →L[𝕜] W} (h₀ : f.comp C.fstToSum = g.comp C.fstToSum)
     (h₁ : f.comp C.sndToSum = g.comp C.sndToSum) : f = g := by
@@ -407,9 +420,10 @@ theorem sumSpace_hom_ext {f g : C.SumSpace →L[𝕜] W} (h₀ : f.comp C.fstToS
 
 variable [ContinuousAdd W]
 
-/-- The extension to the sum space of continuous linear maps `T₀ : X₀ →L W`, `T₁ : X₁ →L W` that
-agree on the intersection: `x₀ + x₁ ↦ T₀ x₀ + T₁ x₁`. This is the universal property of the sum
-(`sumLift_fstToSum`, `sumLift_sndToSum`, `sumLift_unique`). -/
+/-- The extension to the sum space of continuous linear maps $`T_0 : X_0 \to L W`,
+$`T_1 : X_1 \to L W` that agree on the intersection: $`x_0 + x_1 \mapsto T_0 x_0 + T_1 x_1`. This is
+the universal property of the sum ({forward}`sumLift_fstToSum`, {forward}`sumLift_sndToSum`,
+{forward}`sumLift_unique`). -/
 def sumLift (T₀ : X₀ →L[𝕜] W) (T₁ : X₁ →L[𝕜] W)
     (h : ∀ x : C.inter, T₀ (C.interFst x) = T₁ (C.interSnd x)) : C.SumSpace →L[𝕜] W :=
   C.sumKer.liftQL (T₀.comp (WithLp.fstL 1 𝕜 X₀ X₁) + T₁.comp (WithLp.sndL 1 𝕜 X₀ X₁))
@@ -445,15 +459,15 @@ theorem sumLift_comp_fstToSum : (C.sumLift T₀ T₁ h).comp C.fstToSum = T₀ :
 theorem sumLift_comp_sndToSum : (C.sumLift T₀ T₁ h).comp C.sndToSum = T₁ :=
   ContinuousLinearMap.ext <| C.sumLift_sndToSum T₀ T₁ h
 
-/-- `sumLift T₀ T₁ h` is the only continuous linear map out of the sum space restricting to `T₀`
-on `X₀` and to `T₁` on `X₁`. -/
+/-- `sumLift T₀ T₁ h` is the only continuous linear map out of the sum space restricting to
+{lean}`T₀` on {lean}`X₀` and to {lean}`T₁` on {lean}`X₁`. -/
 theorem sumLift_unique {f : C.SumSpace →L[𝕜] W} (h₀ : f.comp C.fstToSum = T₀)
     (h₁ : f.comp C.sndToSum = T₁) : f = C.sumLift T₀ T₁ h :=
   C.sumSpace_hom_ext (by rw [h₀, sumLift_comp_fstToSum]) (by rw [h₁, sumLift_comp_sndToSum])
 
 end Lift
 
-/-- `sumLift T₀ T₁ h` has operator norm at most `max ‖T₀‖ ‖T₁‖`. -/
+/-- `sumLift T₀ T₁ h` has operator norm at most $`\max \|T_0\| \|T_1\|`. -/
 theorem norm_sumLift_le {𝕜 X₀ X₁ V W : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup X₀] [NormedSpace 𝕜 X₀] [NormedAddCommGroup X₁] [NormedSpace 𝕜 X₁]
     [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V] [ContinuousAdd V]
@@ -476,7 +490,7 @@ variable {C} {Y₀ Y₁ W : Type*} [NormedAddCommGroup Y₀] [NormedSpace 𝕜 Y
   [NormedSpace 𝕜 Y₁] [AddCommGroup W] [Module 𝕜 W] [TopologicalSpace W] [ContinuousAdd W]
   {D : CompatibleCouple 𝕜 Y₀ Y₁ W}
 
-/-- A linear map `P` of sum spaces is a left inverse of another one `I` as soon as their
+/-- A linear map {lean}`P` of sum spaces is a left inverse of another one {lean}`I` as soon as their
 restrictions to the endpoints are left inverses of each other. -/
 theorem leftInverse_of_leftInverse {I : C.SumSpace →ₗ[𝕜] D.SumSpace}
     {P : D.SumSpace →ₗ[𝕜] C.SumSpace} {I₀ : X₀ → Y₀} {I₁ : X₁ → Y₁} {P₀ : Y₀ → X₀}
@@ -489,8 +503,8 @@ theorem leftInverse_of_leftInverse {I : C.SumSpace →ₗ[𝕜] D.SumSpace}
   obtain ⟨x₀, x₁, rfl⟩ := C.exists_fstToSum_add_sndToSum_eq u
   rw [map_add, map_add, hI₀, hI₁, hP₀, hP₁, h₀, h₁]
 
-/-- If `P₀`, `P₁` are left inverses of `I₀`, `I₁`, the map of sum spaces induced by `P₀`, `P₁`
-is a left inverse of the one induced by `I₀`, `I₁`. -/
+/-- If {lean}`P₀`, {lean}`P₁` are left inverses of {lean}`I₀`, {lean}`I₁`, the map of sum spaces
+induced by {lean}`P₀`, {lean}`P₁` is a left inverse of the one induced by {lean}`I₀`, {lean}`I₁`. -/
 theorem leftInverse_sumLift (I₀ : X₀ →L[𝕜] Y₀) (I₁ : X₁ →L[𝕜] Y₁)
     (hI : ∀ x : C.inter, D.fstToSum (I₀ (C.interFst x)) = D.sndToSum (I₁ (C.interSnd x)))
     (P₀ : Y₀ →L[𝕜] X₀) (P₁ : Y₁ →L[𝕜] X₁)
@@ -505,14 +519,14 @@ theorem leftInverse_sumLift (I₀ : X₀ →L[𝕜] Y₀) (I₁ : X₁ →L[𝕜
 
 variable {e : C.SumSpace ≃ₗ[𝕜] D.SumSpace} {e₀ : X₀ ≃L[𝕜] Y₀} {e₁ : X₁ ≃L[𝕜] Y₁}
 
-/-- If a linear equivalence of sum spaces restricts to an isomorphism `e₀` of the first
-endpoints, its inverse restricts to `e₀.symm`. -/
+/-- If a linear equivalence of sum spaces restricts to an isomorphism {lean}`e₀` of the first
+endpoints, its inverse restricts to {lean}`e₀.symm`. -/
 theorem symm_apply_fstToSum (he₀ : ∀ x, e (C.fstToSum x) = D.fstToSum (e₀ x)) (y : Y₀) :
     e.symm (D.fstToSum y) = C.fstToSum (e₀.symm y) :=
   e.symm_apply_eq.2 (by rw [he₀, ContinuousLinearEquiv.apply_symm_apply])
 
-/-- If a linear equivalence of sum spaces restricts to an isomorphism `e₁` of the second
-endpoints, its inverse restricts to `e₁.symm`. -/
+/-- If a linear equivalence of sum spaces restricts to an isomorphism {lean}`e₁` of the second
+endpoints, its inverse restricts to {lean}`e₁.symm`. -/
 theorem symm_apply_sndToSum (he₁ : ∀ x, e (C.sndToSum x) = D.sndToSum (e₁ x)) (y : Y₁) :
     e.symm (D.sndToSum y) = C.sndToSum (e₁.symm y) :=
   e.symm_apply_eq.2 (by rw [he₁, ContinuousLinearEquiv.apply_symm_apply])
@@ -628,10 +642,10 @@ section Rescale
 
 variable {a b : 𝕜} (ha : a ≠ 0) (hb : b ≠ 0)
 
-/-- The couple `(a X₀, b X₁)` for nonzero scalars `a`, `b`: the endpoints are `X₀` and `X₁`,
-embedded by `x ↦ C.embed₀ (a⁻¹ • x)` and `x ↦ C.embed₁ (b⁻¹ • x)`. An element `C.embed₀ x` of the
-ambient space is thus `(C.rescale ha hb).embed₀ (a • x)`, of norm `‖a‖ ‖x‖`: the first endpoint
-norm is multiplied by `‖a‖`, and the second by `‖b‖`. -/
+/-- The couple $`(a X_0, b X_1)` for nonzero scalars {lean}`a`, {lean}`b`: the endpoints are
+{lean}`X₀` and {lean}`X₁`, embedded by `x ↦ C.embed₀ (a⁻¹ • x)` and `x ↦ C.embed₁ (b⁻¹ • x)`. An
+element `C.embed₀ x` of the ambient space is thus `(C.rescale ha hb).embed₀ (a • x)`, of norm
+$`\|a\| \|x\|`: the first endpoint norm is multiplied by $`\|a\|`, and the second by $`\|b\|`. -/
 def rescale : CompatibleCouple 𝕜 X₀ X₁ V where
   embed₀ := C.embed₀.comp (a⁻¹ • ContinuousLinearMap.id 𝕜 X₀)
   embed₁ := C.embed₁.comp (b⁻¹ • ContinuousLinearMap.id 𝕜 X₁)
@@ -646,7 +660,7 @@ theorem rescale_embed₀_apply (x : X₀) : (C.rescale ha hb).embed₀ x = C.emb
 theorem rescale_embed₁_apply (x : X₁) : (C.rescale ha hb).embed₁ x = C.embed₁ (b⁻¹ • x) :=
   (rfl)
 
-/-- Rescaling by `1` and `1` does not change the couple. -/
+/-- Rescaling by $`1` and $`1` does not change the couple. -/
 @[simp]
 theorem rescale_one : C.rescale one_ne_zero one_ne_zero = C := by
   ext <;> simp
@@ -655,28 +669,29 @@ section RescaleSum
 
 variable [ContinuousAdd V]
 
-/-- An element `(x₀, x₁)` of the intersection of `(X₀, X₁)` gives the element `(a x₀, b x₁)` of
-the intersection of `(a X₀, b X₁)`. -/
+/-- An element $`(x_0, x_1)` of the intersection of $`(X_0, X_1)` gives the element
+$`(a x_0, b x_1)` of the intersection of $`(a X_0, b X_1)`. -/
 theorem rescale_fstToSum_smul_interFst (x : C.inter) :
     (C.rescale ha hb).fstToSum (a • C.interFst x) =
       (C.rescale ha hb).sndToSum (b • C.interSnd x) :=
   (C.rescale ha hb).sumSpace_ext (by simpa [ha, hb] using C.embed₀_interFst x)
 
-/-- An element `(y₀, y₁)` of the intersection of `(a X₀, b X₁)` gives the element
-`(a⁻¹ y₀, b⁻¹ y₁)` of the intersection of `(X₀, X₁)`. -/
+/-- An element $`(y_0, y_1)` of the intersection of $`(a X_0, b X_1)` gives the element
+$`(a^{-1} y_0, b^{-1} y_1)` of the intersection of $`(X_0, X_1)`. -/
 theorem fstToSum_inv_smul_interFst_rescale (y : (C.rescale ha hb).inter) :
     C.fstToSum (a⁻¹ • (C.rescale ha hb).interFst y) =
       C.sndToSum (b⁻¹ • (C.rescale ha hb).interSnd y) :=
   C.sumSpace_ext (by simpa using (C.rescale ha hb).embed₀_interFst y)
 
-/-- The map `x₀ + x₁ ↦ a x₀ + b x₁` from the sum space of `(X₀, X₁)` to that of `(a X₀, b X₁)`. -/
+/-- The map $`x_0 + x_1 \mapsto a x_0 + b x_1` from the sum space of $`(X_0, X_1)` to that of
+$`(a X_0, b X_1)`. -/
 private def rescaleSumMap : C.SumSpace →L[𝕜] (C.rescale ha hb).SumSpace :=
   C.sumLift ((C.rescale ha hb).fstToSum.comp (a • ContinuousLinearMap.id 𝕜 X₀))
     ((C.rescale ha hb).sndToSum.comp (b • ContinuousLinearMap.id 𝕜 X₁))
     (C.rescale_fstToSum_smul_interFst ha hb)
 
-/-- The map `y₀ + y₁ ↦ a⁻¹ y₀ + b⁻¹ y₁` from the sum space of `(a X₀, b X₁)` to that of
-`(X₀, X₁)`. -/
+/-- The map $`y_0 + y_1 \mapsto a^{-1} y_0 + b^{-1} y_1` from the sum space of $`(a X_0, b X_1)` to
+that of $`(X_0, X_1)`. -/
 private def rescaleSumMapInv : (C.rescale ha hb).SumSpace →L[𝕜] C.SumSpace :=
   (C.rescale ha hb).sumLift (C.fstToSum.comp (a⁻¹ • ContinuousLinearMap.id 𝕜 X₀))
     (C.sndToSum.comp (b⁻¹ • ContinuousLinearMap.id 𝕜 X₁))
@@ -692,9 +707,10 @@ private theorem sumSpaceEmbed_rescaleSumMapInv (v : (C.rescale ha hb).SumSpace) 
   obtain ⟨y₀, y₁, rfl⟩ := (C.rescale ha hb).exists_fstToSum_add_sndToSum_eq v
   simp [rescaleSumMapInv]
 
-/-- The sum spaces of `(X₀, X₁)` and `(a X₀, b X₁)` are the same subspace of the ambient space
-(`sumSpaceEmbed_rescaleSumEquiv`); in terms of the endpoints, this identification sends
-`x₀ + x₁` to `a x₀ + b x₁` (`rescaleSumEquiv_fstToSum`, `rescaleSumEquiv_sndToSum`). -/
+/-- The sum spaces of $`(X_0, X_1)` and $`(a X_0, b X_1)` are the same subspace of the ambient space
+({forward}`sumSpaceEmbed_rescaleSumEquiv`); in terms of the endpoints, this identification sends
+$`x_0 + x_1` to $`a x_0 + b x_1` ({forward}`rescaleSumEquiv_fstToSum`,
+{forward}`rescaleSumEquiv_sndToSum`). -/
 def rescaleSumEquiv : C.SumSpace ≃L[𝕜] (C.rescale ha hb).SumSpace :=
   ContinuousLinearEquiv.ofContinuousLinearMap (C.rescaleSumMap ha hb) (C.rescaleSumMapInv ha hb)
     (ContinuousLinearMap.ext fun v => (C.rescale ha hb).sumSpace_ext <| by
@@ -742,7 +758,7 @@ section Refl
 
 variable (𝕜 X : Type*) [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- The couple `(X, X)` with both embeddings the identity of `X`. -/
+/-- The couple $`(X, X)` with both embeddings the identity of {lean}`X`. -/
 def refl : CompatibleCouple 𝕜 X X X where
   embed₀ := ContinuousLinearMap.id 𝕜 X
   embed₁ := ContinuousLinearMap.id 𝕜 X
@@ -759,28 +775,28 @@ theorem refl_embed₁ : (refl 𝕜 X).embed₁ = ContinuousLinearMap.id 𝕜 X :
 
 variable {𝕜 X}
 
-/-- For the couple `(X, X)`, the inclusion of the first space into the sum inverts
-`sumSpaceEmbed`. -/
+/-- For the couple $`(X, X)`, the inclusion of the first space into the sum inverts
+{name}`sumSpaceEmbed`. -/
 @[simp]
 theorem refl_fstToSum_sumSpaceEmbed (u : (refl 𝕜 X).SumSpace) :
     (refl 𝕜 X).fstToSum ((refl 𝕜 X).sumSpaceEmbed u) = u :=
   (refl 𝕜 X).sumSpace_ext (by simp)
 
-/-- For the couple `(X, X)`, the inclusion of the second space into the sum inverts
-`sumSpaceEmbed`. -/
+/-- For the couple $`(X, X)`, the inclusion of the second space into the sum inverts
+{name}`sumSpaceEmbed`. -/
 @[simp]
 theorem refl_sndToSum_sumSpaceEmbed (u : (refl 𝕜 X).SumSpace) :
     (refl 𝕜 X).sndToSum ((refl 𝕜 X).sumSpaceEmbed u) = u :=
   (refl 𝕜 X).sumSpace_ext (by simp)
 
-/-- For the couple `(X, X)` the intersection norm is the norm of `X`. -/
+/-- For the couple $`(X, X)` the intersection norm is the norm of {lean}`X`. -/
 theorem norm_refl_inter (x : (refl 𝕜 X).inter) : ‖x‖ = ‖(refl 𝕜 X).interFst x‖ := by
   have h := (refl 𝕜 X).mem_inter_iff.1 x.property
   simp only [refl_embed₀, refl_embed₁, ContinuousLinearMap.id_apply] at h
   rw [norm_inter, interFst_apply, h, max_self]
 
-/-- For the couple `(X, X)` the sum norm is the norm of `X`: the map to the ambient space `X` is
-an isometry. -/
+/-- For the couple $`(X, X)` the sum norm is the norm of {lean}`X`: the map to the ambient space
+{lean}`X` is an isometry. -/
 theorem norm_refl_sumSpaceEmbed (u : (refl 𝕜 X).SumSpace) :
     ‖(refl 𝕜 X).sumSpaceEmbed u‖ = ‖u‖ := by
   apply le_antisymm
@@ -795,11 +811,11 @@ end Refl
 
 section SMulSnd
 
-/-- The couple `(X₀, X₁)` with the norm of the second endpoint multiplied by `‖c‖`, for a unit `c`
-of `𝕜`. Its second embedding is `x ↦ C.embed₁ (c⁻¹ • x)`, so the element `C.embed₁ x` of the
-ambient space is represented in the second endpoint by `c • x`, of norm `‖c‖ * ‖x‖`. For instance,
-with `c = 2`, `(refl ℂ ℂ).smulSnd c` is the couple `(ℂ, ℂ)` whose second endpoint norm is
-`2 |z|`. -/
+/-- The couple $`(X_0, X_1)` with the norm of the second endpoint multiplied by $`\|c\|`, for a unit
+{lean}`c` of {lean}`𝕜`. Its second embedding is `x ↦ C.embed₁ (c⁻¹ • x)`, so the element
+`C.embed₁ x` of the ambient space is represented in the second endpoint by $`c \cdot x`, of norm
+$`\|c\| \cdot \|x\|`. For instance, with $`c = 2`, {forward_lean}`(refl ℂ ℂ).smulSnd c` is the
+couple $`(\mathbb{C}, \mathbb{C})` whose second endpoint norm is `2 |z|`. -/
 def smulSnd (c : 𝕜ˣ) : CompatibleCouple 𝕜 X₀ X₁ V where
   embed₀ := C.embed₀
   embed₁ := C.embed₁.comp ((ContinuousLinearEquiv.smulLeft c⁻¹ : X₁ ≃L[𝕜] X₁) : X₁ →L[𝕜] X₁)

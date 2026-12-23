@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Analytic.Complexification.Basic
 public import TauCeti.Topology.Algebra.MvPolynomial.Nonvanishing
 import Mathlib.Topology.Algebra.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Complex preparation of constant real polynomial order
 
@@ -25,12 +27,12 @@ complex analytic root splitting; constant order on complex points is a conclusio
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998),
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998),
   Sections 2–3.
 * S. McCallum, A. Parusiński, L. Paunescu, *Validity proof of Lazard's method for CAD
   construction*, J. Symbolic Comput. 92 (2019), §4, Lemma 4.4 and Theorem 4.1.
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser (2002), Chapter 2.
 -/
 

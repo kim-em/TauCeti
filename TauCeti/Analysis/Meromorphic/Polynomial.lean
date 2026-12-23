@@ -10,21 +10,25 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.Algebra.Polynomial.Degree.Operations
 import Mathlib.Algebra.Polynomial.Inductions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials in a meromorphic function
 
-Let `g : 𝕜 → 𝕜'` be meromorphic at `x`, with values in a normed field extension `𝕜'` of `𝕜`, and
-let `P` be a polynomial over `𝕜'`. Then `z ↦ P (g z)` is meromorphic at `x`. If `g` has a pole at
-`x` and `P` is nonzero, the leading term of `P` dominates near `x`, so the order of `P (g z)` is
-the order of `g` times the degree of `P`.
+Let $`g : \mathbb{k} \to \mathbb{k}'` be meromorphic at $`x`, with values in a normed field
+extension $`\mathbb{k}'` of $`\mathbb{k}`, and let $`P` be a polynomial over $`\mathbb{k}'`. Then
+$`z \mapsto P(g(z))` is meromorphic at $`x`. If $`g` has a pole at $`x` and $`P` is nonzero, the
+leading term of $`P` dominates near $`x`, so the order of $`P(g(z))` is the order of $`g` times the
+degree of $`P`.
 
 ## Main results
 
-* `MeromorphicAt.polynomial_eval`: a polynomial in a function meromorphic at `x` is meromorphic
-  at `x`.
-* `TauCeti.meromorphicOrderAt_polynomial_eval`: if `g` has negative order `n` at `x`, a nonzero
-  polynomial `P` in `g` has order `n · deg P` at `x`.
+* {forward}`MeromorphicAt.polynomial_eval`: a polynomial in a function meromorphic at $`x` is
+  meromorphic at $`x`.
+* {forward}`TauCeti.meromorphicOrderAt_polynomial_eval`: if $`g` has negative order $`n` at $`x`, a
+  nonzero polynomial $`P` in $`g` has order $`n \cdot \deg P` at $`x`.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace TauCeti
 variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
   [NormedAlgebra 𝕜 𝕜'] {g : 𝕜 → 𝕜'} {x : 𝕜}
 
-/-- A polynomial in a function meromorphic at `x` is meromorphic at `x`. -/
+/-- A polynomial in a function meromorphic at {lean}`x` is meromorphic at {lean}`x`. -/
 theorem _root_.MeromorphicAt.polynomial_eval (hg : MeromorphicAt g x) (P : 𝕜'[X]) :
     MeromorphicAt (fun z ↦ P.eval (g z)) x := by
   induction P using Polynomial.induction_on' with
@@ -47,8 +51,8 @@ theorem _root_.MeromorphicAt.polynomial_eval (hg : MeromorphicAt g x) (P : 𝕜'
     simp only [eval_monomial]
     exact (MeromorphicAt.const c x).mul (hg.pow n)
 
-/-- If `g` has a pole at `x`, of negative order `n`, then a nonzero polynomial `P` in `g` has order
-`n · deg P` at `x`: the leading term dominates. -/
+/-- If {lean}`g` has a pole at {lean}`x`, of negative order {lean}`n`, then a nonzero polynomial
+{lean}`P` in {lean}`g` has order $`n \cdot \deg P` at {lean}`x`: the leading term dominates. -/
 theorem meromorphicOrderAt_polynomial_eval {n : ℤ} (hg : meromorphicOrderAt g x = n)
     (hn : n < 0) {P : 𝕜'[X]} (hP : P ≠ 0) :
     meromorphicOrderAt (fun z ↦ P.eval (g z)) x = ((n * P.natDegree : ℤ) : WithTop ℤ) := by

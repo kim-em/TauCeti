@@ -8,23 +8,26 @@ module
 public import Mathlib.Analysis.Meromorphic.IsolatedZeros
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 
+set_option doc.verso true
+
 /-!
 # Codiscrete logarithmic product splitting for meromorphic functions
 
-By `MeromorphicOn.codiscreteWithin_setOfPred_ne_zero`, two meromorphic functions `f, g : 𝕜 → 𝕜` of
-finite meromorphic order on `U` are nonzero (and finite) off a discrete subset of `U`. Outside that
-discrete subset, `Real.log ‖f z * g z‖ = Real.log ‖f z‖ + Real.log ‖g z‖`, so
-`Real.log ‖f z‖ + Real.posLog ‖g z‖` agrees along `codiscreteWithin U` with
-`max (Real.log ‖f z‖) (Real.log ‖f z * g z‖)`.
+By {name}`MeromorphicOn.codiscreteWithin_setOfPred_ne_zero`, two meromorphic functions
+$`f, g : \mathbb{k} \to \mathbb{k}` of finite meromorphic order on $`U` are nonzero (and finite) off
+a discrete subset of $`U`. Outside that discrete subset,
+{forward_lean}`∀ (f g : ℂ → ℂ) (z : ℂ), Real.log ‖f z * g z‖ = Real.log ‖f z‖ + Real.log ‖g z‖`, so
+$`\log \|f(z)\| + \log^+ \|g(z)\|` agrees along $`\operatorname{codiscreteWithin}(U)` with
+$`\max(\log \|f(z)\|, \log \|f(z) g(z)\|)`.
 -/
 
 public section
 
 open Filter
 
-/-- For meromorphic functions `f, g : 𝕜 → 𝕜` of finite meromorphic order on `U`, off a discrete
-subset of `U` (where neither vanishes nor has a pole), `log ‖f z‖ + log⁺ ‖g z‖` agrees with
-`max (log ‖f z‖) (log ‖f z * g z‖)`. -/
+/-- For meromorphic functions $`f, g : \mathbb{k} \to \mathbb{k}` of finite meromorphic order on
+{lean}`U`, off a discrete subset of {lean}`U` (where neither vanishes nor has a pole),
+$`\log \|f z\| + \log^+ \|g z\|` agrees with $`\max(\log \|f z\|, \log \|f z \cdot g z\|)`. -/
 theorem MeromorphicOn.eventuallyEq_codiscreteWithin_log_norm_add_posLog
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] {U : Set 𝕜} {f g : 𝕜 → 𝕜}
     (hf : MeromorphicOn f U) (hg : MeromorphicOn g U)

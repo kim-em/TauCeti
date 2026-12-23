@@ -10,26 +10,30 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.ReProdIm
 import TauCeti.Topology.Order.Interval.Basic
 import Mathlib.Topology.Algebra.Group.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Height additivity, monotonicity, and right-continuity of rectangle counts
 
 For height additivity, rectangles are closed in their real coordinate and half open in their
-imaginary coordinate. A splitting edge above the bottom height belongs to precisely one of the
-two pieces, so its divisor multiplicity is counted once, in the lower piece. The counts use
-`MeromorphicOn.divisor f U`, which is identically zero unless `f` is meromorphic on `U`: for a
-function that is not meromorphic on `U` every count is zero by convention, and no actual zeros are
-counted. The containing closed rectangle is compact, which supplies finite divisor support,
-including at its edges.
+imaginary coordinate. A splitting edge above the bottom height belongs to precisely one of the two
+pieces, so its divisor multiplicity is counted once, in the lower piece. The counts use
+{name}`MeromorphicOn.divisor` applied to $`f` and $`U`, which is identically zero unless $`f` is
+meromorphic on $`U`: for a function that is not meromorphic on $`U` every count is zero by
+convention, and no actual zeros are counted. The containing closed rectangle is compact, which
+supplies finite divisor support, including at its edges.
 
-As the upper height increases, the zero count is monotone and locally constant from the
-right, even at a height carrying zeros. The symmetric closed-rectangle count has the same
-properties as both height bounds expand. In particular both counts are right-continuous.
-These facts allow an asymptotic zero-counting formula to pass from heights avoiding zeros to
-all heights. The lemma `zeroCount_reProdIm_Icc_eq_add_of_zero` splits a product with a closed height
-interval at a zero-free height. The lemma `zeroCount_reProdIm_Ioc_eq_of_conj` uses
-`Complex.conj_bijOn_reProdIm_Ioc` to compare a product with its reflection when conjugation
-preserves the positive divisor multiplicities.
+As the upper height increases, the zero count is monotone and locally constant from the right, even
+at a height carrying zeros. The symmetric closed-rectangle count has the same properties as both
+height bounds expand. In particular both counts are right-continuous. These facts allow an
+asymptotic zero-counting formula to pass from heights avoiding zeros to all heights. The lemma
+{forward (full := TauCeti.zeroCount_reProdIm_Icc_eq_add_of_zero)}`zeroCount_reProdIm_Icc_eq_add_of_zero`
+splits a product with a closed height interval at a zero-free height. The lemma
+{forward (full := TauCeti.zeroCount_reProdIm_Ioc_eq_of_conj)}`zeroCount_reProdIm_Ioc_eq_of_conj`
+uses {name}`Complex.conj_bijOn_reProdIm_Ioc` to compare a product with its reflection when
+conjugation preserves the positive divisor multiplicities.
 -/
 
 public section
@@ -130,8 +134,8 @@ theorem divisorCount_reProdIm_Ioc_eq_add
 
 /-- Splitting a half-open rectangle in imaginary height adds the natural zero counts exactly.
 Positive divisor multiplicities on the splitting edge are assigned to the lower piece and counted
-only once. If `f` is not meromorphic on `U` the divisor vanishes, so all counts are zero by
-convention. -/
+only once. If {lean}`f` is not meromorphic on {lean}`U` the divisor vanishes, so all counts are zero
+by convention. -/
 theorem zeroCount_reProdIm_Ioc_eq_add
     (ht12 : t₁ ≤ t₂) (ht23 : t₂ ≤ t₃)
     (hU : Icc σ₁ σ₂ ×ℂ Icc t₁ t₃ ⊆ U) :
@@ -143,7 +147,7 @@ theorem zeroCount_reProdIm_Ioc_eq_add
   exact zeroCount_union hdisjoint (zeroCount_support_finite hfirst)
     (zeroCount_support_finite hsecond)
 
-/-- Split the `zeroCount` of a product with a closed height interval at a zero-free height.
+/-- Split the {name}`zeroCount` of a product with a closed height interval at a zero-free height.
 The slice at that height is omitted from both pieces. -/
 theorem zeroCount_reProdIm_Icc_eq_add_of_zero {S : Set ℝ}
     (ht12 : t₁ ≤ t₂) (ht23 : t₂ ≤ t₃)
@@ -172,9 +176,9 @@ theorem zeroCount_reProdIm_Icc_eq_add_of_zero {S : Set ℝ}
     (hfinite.subset (inter_subset_inter_left _ hupper))
 
 open scoped ComplexConjugate in
-/-- Conjugating the region `S ×ℂ Ioc a b` preserves its `zeroCount` if each point there has
-the same positive divisor multiplicity as its conjugate. No finiteness assumption is needed:
-the bijection preserves the support, so both infinite-support counts default to zero. -/
+/-- Conjugating the region {lean}`S ×ℂ Ioc a b` preserves its {name}`zeroCount` if each point there
+has the same positive divisor multiplicity as its conjugate. No finiteness assumption is needed: the
+bijection preserves the support, so both infinite-support counts default to zero. -/
 theorem zeroCount_reProdIm_Ioc_eq_of_conj {S : Set ℝ} {a b : ℝ}
     (hconj : ∀ z ∈ S ×ℂ Ioc a b, (MeromorphicOn.divisor f U (conj z)).toNat =
       (MeromorphicOn.divisor f U z).toNat) :
@@ -183,7 +187,7 @@ theorem zeroCount_reProdIm_Ioc_eq_of_conj {S : Set ℝ} {a b : ℝ}
   exact finsum_mem_eq_of_bijOn _ conj_bijOn_reProdIm_Ioc fun z hz ↦ (hconj z hz).symm
 
 /-- Increasing the upper height cannot decrease the zero count. Only inclusion of the
-closed rectangle up to the larger height in `U` is required. -/
+closed rectangle up to the larger height in {lean}`U` is required. -/
 theorem zeroCount_reProdIm_Ioc_le (ht : t₂ ≤ t₃)
     (hU : Icc σ₁ σ₂ ×ℂ Icc t₁ t₃ ⊆ U) :
     zeroCount f U (Icc σ₁ σ₂ ×ℂ Ioc t₁ t₂) ≤
@@ -194,8 +198,8 @@ theorem zeroCount_reProdIm_Ioc_le (ht : t₂ ≤ t₃)
     (fun z hz ↦ ⟨hz.1, hz.2.1.le, hz.2.2⟩)
 
 /-- A half-open rectangle's zero count is locally constant as its top edge moves to the
-right in height. Zeros at height `T` remain counted when `t₁ < T`, and remain excluded
-when `T ≤ t₁`. Only the closed rectangle up to `T` must lie in the divisor domain. -/
+right in height. Zeros at height {lean}`T` remain counted when $`t_1 < T`, and remain excluded
+when $`T \le t_1`. Only the closed rectangle up to {lean}`T` must lie in the divisor domain. -/
 theorem eventuallyEq_zeroCount_reProdIm_Ioc_nhdsGE (T : ℝ)
     (hU : Icc σ₁ σ₂ ×ℂ Icc t₁ T ⊆ U) :
     (fun t ↦ zeroCount f U (Icc σ₁ σ₂ ×ℂ Ioc t₁ t)) =ᶠ[𝓝[≥] T]
@@ -228,7 +232,7 @@ theorem zeroCount_reProdIm_Icc_le {s₁ s₂ : ℝ} (h₁ : s₁ ≤ t₁) (h₂
     (zeroCount_support_finite_of_subset_reProdIm_Icc hU Subset.rfl)
 
 /-- A closed rectangle's zero count stabilizes as its lower and upper height bounds move
-outward, with no ordering assumption on the heights. When `t₁ ≤ t₂`, zeros on the original
+outward, with no ordering assumption on the heights. When $`t_1 \le t_2`, zeros on the original
 bottom and top edges remain included. -/
 theorem eventuallyEq_zeroCount_reProdIm_Icc_nhdsLE_nhdsGE
     (hU : Icc σ₁ σ₂ ×ℂ Icc t₁ t₂ ⊆ U) :

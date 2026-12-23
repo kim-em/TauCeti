@@ -9,34 +9,43 @@ public import TauCeti.Analysis.NeuralNetwork.Shallow.Basic
 public import TauCeti.Topology.ContinuousMap.CompactConvergence.Dense
 public import Mathlib.Analysis.Convolution
 import TauCeti.MeasureTheory.Integral.RiemannSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolutions of the activation are approximated by networks
 
-Fix an activation `σ`. The functions approximated by networks with activation `σ` uniformly on
-every compact set, `closureOnCompacts (shallowNetFunctions σ E)`, form a linear subspace
-(`(shallowNetSubmodule σ E).closureOnCompacts`), contain every limit uniform on compact sets of
-their members (`mem_closureOnCompacts_of_tendstoUniformlyOn`), and are invariant under dilations
-and translations of the input (`compAffine_mem_closureOnCompacts_shallowNetFunctions`).
+Fix an activation $`\sigma`. The functions approximated by networks with activation $`\sigma`
+uniformly on every compact set,
+$`\operatorname{closureOnCompacts}(\operatorname{shallowNetFunctions}(\sigma, E))`, form a linear
+subspace (the closure on compacts of the submodule
+$`\operatorname{shallowNetSubmodule}(\sigma, E)`), contain every limit uniform on compact sets of
+their members
+({name (full := TauCeti.mem_closureOnCompacts_of_tendstoUniformlyOn)}`mem_closureOnCompacts_of_tendstoUniformlyOn`),
+and are invariant under dilations and translations of the input
+({forward (full := TauCeti.compAffine_mem_closureOnCompacts_shallowNetFunctions)}`compAffine_mem_closureOnCompacts_shallowNetFunctions`).
 
-The main result is that for a continuous activation `σ` on `ℝ` and an integrable `φ` with compact
-support, the convolution `(φ ⋆ σ) t = ∫ φ y * σ (t - y) dy` is approximated by univariate networks
-uniformly on compact sets. Riemann sums `∑ i, c i * σ (t - ζ i)` of the convolution integral over
-the support of `φ` are networks with unit weights, and they converge uniformly for `t` in a compact
-set because `σ` is uniformly continuous there. With the affine invariance, every rescaling
-`t ↦ (φ ⋆ σ) (a * t + θ)` is approximated as well. Smoothing `σ` in this way is the first step
-of the proof that a continuous activation which is not a polynomial function gives density.
+The main result is that for a continuous activation $`\sigma` on $`\mathbb{R}` and an integrable
+$`\varphi` with compact support, the convolution
+$`(\varphi \star \sigma)(t) = \int \varphi(y) \, \sigma(t - y) \, dy` is approximated by univariate
+networks uniformly on compact sets. Riemann sums $`\sum_i c(i) \, \sigma(t - \zeta(i))` of the
+convolution integral over the support of $`\varphi` are networks with unit weights, and they
+converge uniformly for $`t` in a compact set because $`\sigma` is uniformly continuous there. With
+the affine invariance, every rescaling $`t \mapsto (\varphi \star \sigma)(a t + \theta)` is
+approximated as well. Smoothing $`\sigma` in this way is the first step of the proof that a
+continuous activation which is not a polynomial function gives density.
 
 ## Main results
 
-* `TauCeti.compAffine_mem_closureOnCompacts_shallowNetFunctions`: the approximated functions are
-  invariant under `x ↦ a • x + v`.
-* `TauCeti.convolution_mem_closureOnCompacts_shallowNetFunctions`: `φ ⋆ σ` is approximated by
-  univariate networks uniformly on compact sets.
+* {forward}`TauCeti.compAffine_mem_closureOnCompacts_shallowNetFunctions`: the approximated
+  functions are invariant under $`x \mapsto a \cdot x + v`.
+* {forward}`TauCeti.convolution_mem_closureOnCompacts_shallowNetFunctions`: $`\varphi \star \sigma`
+  is approximated by univariate networks uniformly on compact sets.
 
 ## References
 
-* Allan Pinkus, *Approximation theory of the MLP model in neural networks*, Acta Numerica 8
+* Allan Pinkus, _Approximation theory of the MLP model in neural networks_, Acta Numerica 8
   (1999), proof of Proposition 3.7.
 -/
 
@@ -57,9 +66,10 @@ theorem compAffine_mem_closureOnCompacts_shallowNetFunctions {f : E → ℝ}
   comp_mem_closureOnCompacts (f := f) (e := fun x : E => a • x + v) (by fun_prop)
     (fun _ hg => compAffine_mem_shallowNetFunctions hg a v) hf
 
-/-- **Smoothing stays in the closure.** For a continuous activation `σ` and an integrable `φ` with
-compact support, the convolution `(φ ⋆ σ) t = ∫ φ y * σ (t - y) dy` is approximated by univariate
-networks with activation `σ` uniformly on every compact set. -/
+/-- *Smoothing stays in the closure.* For a continuous activation {lean}`σ` and an integrable
+{lean}`φ` with compact support, the convolution
+$`(\varphi \star \sigma)(t) = \int \varphi(y) \, \sigma(t - y) \, dy` is approximated by univariate
+networks with activation {lean}`σ` uniformly on every compact set. -/
 theorem convolution_mem_closureOnCompacts_shallowNetFunctions {φ : ℝ → ℝ} (hσ : Continuous σ)
     (hφ : Integrable φ) (hφc : HasCompactSupport φ) :
     φ ⋆ σ ∈ closureOnCompacts (shallowNetFunctions σ ℝ) := by

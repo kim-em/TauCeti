@@ -62,9 +62,10 @@ open TauCeti.GLSymplectic
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- *Symplectic naturality of the pair index.* Let {lean}`Ψ` be a path of symplectic matrices, and
-let {lean}`γ'` and {lean}`δ'` be paths of unitary frames of the images $`\Psi(t)(\gamma(t)(\mathbb{R}^n))` and
-$`\Psi(t)(\delta(t)(\mathbb{R}^n))` of the paths of Lagrangians framed by {lean}`γ` and {lean}`δ`. Then the pairs
-$`(\gamma', \delta')` and $`(\gamma, \delta)` have the same pair index:
+let {lean}`γ'` and {lean}`δ'` be paths of unitary frames of the images
+$`\Psi(t)(\gamma(t)(\mathbb{R}^n))` and $`\Psi(t)(\delta(t)(\mathbb{R}^n))` of the paths of
+Lagrangians framed by {lean}`γ` and {lean}`δ`. Then the pairs $`(\gamma', \delta')` and
+$`(\gamma, \delta)` have the same pair index:
 $`\mu(\Psi \Lambda, \Psi \Lambda') = \mu(\Lambda, \Lambda')`. -/
 theorem pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin {A B : GLSymplectic n ℝ}
     (Ψ : Path A B) {U V U' V' X Y X' Y' : unitaryGroup n ℂ} (γ : Path U V) (δ : Path U' V')

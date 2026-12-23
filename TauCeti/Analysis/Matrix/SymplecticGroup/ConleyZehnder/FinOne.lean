@@ -135,7 +135,8 @@ theorem continuous_hyperbolic : Continuous hyperbolic := by
         cons_val_fin_one] <;> fun_prop
   exact Continuous.subtype_mk ((Units.continuous_iff (f := hypUnit)).2 ⟨h, h.comp continuous_neg⟩) _
 
-/-- {lean}`(1 - ((hyperbolic x : GL (Fin 1 ⊕ Fin 1) ℝ) : Matrix _ _ ℝ)).det = 2 - 2 * Real.cosh x`, negative for $`x \ne 0`. -/
+/-- {lean}`(1 - ((hyperbolic x : GL (Fin 1 ⊕ Fin 1) ℝ) : Matrix (Fin 1 ⊕ Fin 1) _ ℝ)).det`
+equals {lean}`2 - 2 * Real.cosh x`, negative for $`x \ne 0`. -/
 theorem det_one_sub_coe_hyperbolic (x : ℝ) :
     (1 - ((hyperbolic x : GL (Fin 1 ⊕ Fin 1) ℝ) :
       Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)).det = 2 - 2 * Real.cosh x := by

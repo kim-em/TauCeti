@@ -9,45 +9,51 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 public import TauCeti.Analysis.MvPolynomial.Hyperbolic.Garding
 import TauCeti.Algebra.BigOperators.Perm
 import TauCeti.Analysis.MvPolynomial.Hyperbolic.Concave
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gårding cones in the direction `e = (1, …, 1)`
+# Gårding cones in the direction $`e = (1, \ldots, 1)`
 
-Let `p` be a real polynomial, hyperbolic of degree `m` in the direction `e = (1, …, 1)`, with
-Gårding cone `Γ = Γ(p, e)`.
+Let $`p` be a real polynomial, hyperbolic of degree $`m` in the direction $`e = (1, \ldots, 1)`,
+with Gårding cone $`\Gamma = \Gamma(p, e)`.
 
-If `p` is symmetric and `m ≥ 1`, then `Γ` lies in the half-space `σ_1 > 0`
-(`MvPolynomial.IsHyperbolic.sum_pos_of_mem_gardingCone`). The proof averages over permutations:
-for `x ∈ Γ`, the sum `∑_π x ∘ π` over all permutations `π` lies in the convex cone `Γ`, and all
-its coordinates are equal, to a multiple of `σ_1(x)` by a positive constant. If `σ_1(x) ≤ 0`, it
-is `-s • e` with `s ≥ 0`, which is not in `Γ` since `p(-s • e + s • e) = p(0) = 0`
-(`MvPolynomial.smul_notMem_gardingCone`).
+If $`p` is symmetric and $`m \ge 1`, then $`\Gamma` lies in the half-space $`\sigma_1 > 0`
+({forward}`MvPolynomial.IsHyperbolic.sum_pos_of_mem_gardingCone`). The proof averages over
+permutations: for $`x \in \Gamma`, the sum $`\sum_{\pi} x \circ \pi` over all permutations $`\pi`
+lies in the convex cone $`\Gamma`, and all its coordinates are equal, to a multiple of
+$`\sigma_1(x)` by a positive constant. If $`\sigma_1(x) \le 0`, it is $`-s \cdot e` with $`s \ge 0`,
+which is not in $`\Gamma` since $`p(-s \cdot e + s \cdot e) = p(0) = 0`
+({name}`MvPolynomial.smul_notMem_gardingCone`).
 
-If moreover `b` lies in the closure of the cone and `σ_1(b) > 0`, then the directional
-derivative `D_b p = ∑ᵢ bᵢ ∂p/∂Xᵢ` is positive on `Γ`
-(`MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure_of_sum_pos`). This follows
-from the general `MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure`, since
-`σ_1 ≥ 0` on the closure of `Γ` puts `-b` outside it. In particular, if the
-coordinate vector `eᵢ` lies in the closure of the cone, then `∂p/∂Xᵢ > 0` on `Γ`
-(`MvPolynomial.IsHyperbolic.eval_pderiv_pos_of_single_mem_closure`). By
-`MvPolynomial.IsHyperbolic.setOf_forall_pos_subset_iff`, this condition for every `i` says that
-`Γ` contains the positive orthant `Γ_n`. Symmetry alone does not give it: for
-`p = 2xy - 0.9(x² + y²)` on `ℝ²`, hyperbolic in `e`, the cone is a sector around the diagonal
-that contains `(1, 0.7)`, where `∂p/∂x = -0.4`.
+If moreover $`b` lies in the closure of the cone and $`\sigma_1(b) > 0`, then the directional
+derivative $`D_b p = \sum_i b_i \, \partial p/\partial X_i` is positive on $`\Gamma`
+({forward}`MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure_of_sum_pos`). This
+follows from the general {name}`MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure`,
+since $`\sigma_1 \ge 0` on the closure of $`\Gamma` puts $`-b` outside it. In particular, if the
+coordinate vector $`e_i` lies in the closure of the cone, then $`\partial p/\partial X_i > 0` on
+$`\Gamma` ({forward}`MvPolynomial.IsHyperbolic.eval_pderiv_pos_of_single_mem_closure`). By
+{name}`MvPolynomial.IsHyperbolic.setOf_forall_pos_subset_iff`, this condition for every $`i` says
+that $`\Gamma` contains the positive orthant $`\Gamma_n`. Symmetry alone does not give it: for
+$`p = 2xy - 0.9(x^2 + y^2)` on $`\mathbb{R}^2`, hyperbolic in $`e`, the cone is a sector around the
+diagonal that contains $`(1, 0.7)`, where $`\partial p/\partial x = -0.4`.
 
 ## Main results
 
-* `MvPolynomial.IsHyperbolic.sum_pos_of_mem_gardingCone`: for symmetric `p` of degree `m ≥ 1`,
-  `σ_1 > 0` on `Γ(p, e)`.
-* `MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure_of_sum_pos`: for symmetric
-  `p` of degree `m ≥ 1`, `b ∈ closure Γ(p, e)` and `σ_1(b) > 0`, `D_b p > 0` on `Γ(p, e)`.
-* `MvPolynomial.IsHyperbolic.eval_pderiv_pos_of_single_mem_closure`: for symmetric `p` of degree
-  `m ≥ 1` and `eᵢ ∈ closure Γ(p, e)`, `∂p/∂Xᵢ > 0` on `Γ(p, e)`.
+* {forward}`MvPolynomial.IsHyperbolic.sum_pos_of_mem_gardingCone`: for symmetric $`p` of degree
+  $`m \ge 1`, $`\sigma_1 > 0` on $`\Gamma(p, e)`.
+* {forward}`MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos_of_mem_closure_of_sum_pos`: for
+  symmetric $`p` of degree $`m \ge 1`, $`b \in \overline{\Gamma(p, e)}` and $`\sigma_1(b) > 0`,
+  $`D_b p > 0` on $`\Gamma(p, e)`.
+* {forward}`MvPolynomial.IsHyperbolic.eval_pderiv_pos_of_single_mem_closure`: for symmetric $`p` of
+  degree $`m \ge 1` and $`e_i \in \overline{\Gamma(p, e)}`, $`\partial p/\partial X_i > 0` on
+  $`\Gamma(p, e)`.
 
 ## References
 
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), §2.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), §2.
 -/
 
 public section
@@ -58,9 +64,9 @@ namespace MvPolynomial.IsHyperbolic
 
 variable {σ : Type*} [Fintype σ] {p : MvPolynomial σ ℝ} {m : ℕ}
 
-/-- **A symmetric Gårding cone lies in the half-space `σ_1 > 0`.** For a symmetric polynomial `p`
-of degree `m ≥ 1`, hyperbolic in the direction `e = (1, …, 1)`, every point of the Gårding cone
-`Γ(p, e)` has positive coordinate sum. -/
+/-- *A symmetric Gårding cone lies in the half-space $`\sigma_1 > 0`.* For a symmetric polynomial
+{lean}`p` of degree $`m \ge 1`, hyperbolic in the direction $`e = (1, \ldots, 1)`, every point of
+the Gårding cone $`\Gamma(p, e)` has positive coordinate sum. -/
 theorem sum_pos_of_mem_gardingCone (hp : IsHyperbolic p m 1) (hm : 1 ≤ m) (hsymm : p.IsSymmetric)
     {x : σ → ℝ} (hx : x ∈ gardingCone p 1) : 0 < ∑ i, x i := by
   classical
@@ -92,10 +98,11 @@ theorem sum_pos_of_mem_gardingCone (hp : IsHyperbolic p m 1) (hm : 1 ≤ m) (hsy
     nlinarith [show (0 : ℝ) < Fintype.card (Equiv.Perm σ) by exact_mod_cast Fintype.card_pos]
   exact smul_notMem_gardingCone hp.isHomogeneous (by omega) hy₀ (hyc ▸ hy)
 
-/-- **Positivity of the directional derivatives on a symmetric Gårding cone.** Let `p` be a
-symmetric polynomial, hyperbolic of degree `m ≥ 1` in the direction `e = (1, …, 1)`, and let `b`
-lie in the closure of the Gårding cone `Γ(p, e)` with `σ_1(b) > 0`. Then the directional
-derivative `D_b p = ∑ᵢ bᵢ ∂p/∂Xᵢ` is positive on `Γ(p, e)`. -/
+/-- *Positivity of the directional derivatives on a symmetric Gårding cone.* Let {lean}`p` be a
+symmetric polynomial, hyperbolic of degree $`m \ge 1` in the direction $`e = (1, \ldots, 1)`, and
+let {lean}`b` lie in the closure of the Gårding cone $`\Gamma(p, e)` with $`\sigma_1(b) > 0`. Then
+the directional derivative $`D_b p = \sum_i b_i \, \partial p/\partial X_i` is positive on
+$`\Gamma(p, e)`. -/
 theorem eval_sum_smul_pderiv_pos_of_mem_closure_of_sum_pos (hp : IsHyperbolic p m 1)
     (hm : 1 ≤ m) (hsymm : p.IsSymmetric) {b : σ → ℝ} (hb : b ∈ closure (gardingCone p 1))
     (hb0 : 0 < ∑ j, b j) {x : σ → ℝ} (hx : x ∈ gardingCone p 1) :
@@ -108,10 +115,10 @@ theorem eval_sum_smul_pderiv_pos_of_mem_closure_of_sum_pos (hp : IsHyperbolic p 
   linarith
 
 omit [Fintype σ] in
-/-- **Positivity of the partial derivatives on a symmetric Gårding cone.** Let `p` be a symmetric
-polynomial, hyperbolic of degree `m ≥ 1` in the direction `e = (1, …, 1)`, such that the
-coordinate vector `eᵢ` lies in the closure of the Gårding cone `Γ(p, e)`. Then `∂p/∂Xᵢ > 0` on
-`Γ(p, e)`. -/
+/-- *Positivity of the partial derivatives on a symmetric Gårding cone.* Let {lean}`p` be a
+symmetric polynomial, hyperbolic of degree $`m \ge 1` in the direction $`e = (1, \ldots, 1)`, such
+that the coordinate vector $`e_i` lies in the closure of the Gårding cone $`\Gamma(p, e)`. Then
+$`\partial p/\partial X_i > 0` on $`\Gamma(p, e)`. -/
 theorem eval_pderiv_pos_of_single_mem_closure [Finite σ] [DecidableEq σ] (hp : IsHyperbolic p m 1)
     (hm : 1 ≤ m) (hsymm : p.IsSymmetric) {i : σ}
     (hi : (Pi.single i 1 : σ → ℝ) ∈ closure (gardingCone p 1)) {x : σ → ℝ}

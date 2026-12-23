@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import TauCeti.Analysis.Normed.Affine.Isometry.StrictConvex
 
+set_option doc.verso true
+
 /-!
 # Smooth isometries on open subsets
 
@@ -19,7 +21,7 @@ reduces this to linearization on a ball.
 Two distance-preserving open parametrizations have analytic transitions on their
 overlap when the target model of the transition is strictly convex.
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2 (Case 2).
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2 (Case 2).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -43,9 +45,9 @@ theorem IsOpen.contDiffOn_of_dist_eq {E F : Type*}
     (L.contDiff.comp (contDiff_id.sub contDiff_const)).add contDiff_const
   exact (hd.contDiffAt.congr_of_eventuallyEq hlocal).contDiffWithinAt
 
-/-- For extended-distance-preserving open parametrizations `a` and `b`, the transition
-`b.symm ∘ a` is analytic on the overlap in the coordinates of `a` when the model of `b`
-is strictly convex. The two real normed models may be different. -/
+/-- For extended-distance-preserving open parametrizations {lean}`a` and {lean}`b`, the transition
+{lean}`b.symm ∘ a` is analytic on the overlap in the coordinates of {lean}`a` when the model of
+{lean}`b` is strictly convex. The two real normed models may be different. -/
 theorem OpenPartialHomeomorph.contDiffOn_trans_symm_of_edist_eq
     {X E F : Type*} [PseudoEMetricSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]

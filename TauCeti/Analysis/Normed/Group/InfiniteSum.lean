@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds and blocks for infinite sums
 
 Every unconditionally summable family has uniformly bounded finite subsums
-(`CauchySeq.exists_norm_sum_le`), without a completeness assumption. This supplies pointwise
-boundedness when applying the uniform boundedness principle to finite projection sums.
+({forward}`CauchySeq.exists_norm_sum_le`), without a completeness assumption. This supplies
+pointwise boundedness when applying the uniform boundedness principle to finite projection sums.
 
-If a family `u` in a seminormed group has at most one nonzero term, then every finite partial sum
-is either the whole sum or zero, so it differs from `∑' i, u i` by at most `‖∑' i, u i‖ₑ`
-(`Set.Subsingleton.enorm_sum_sub_tsum_le`). Such a uniform bound on the partial sums is what
-dominated convergence needs to pass from pointwise to `Lᵖ` convergence of a sum of functions with
-pairwise disjoint supports.
+If a family $`u` in a seminormed group has at most one nonzero term, then every finite partial sum
+is either the whole sum or zero, so it differs from $`\sum_i u(i)` by at most $`\|\sum_i u(i)\|_e`
+({forward}`Set.Subsingleton.enorm_sum_sub_tsum_le`). Such a uniform bound on the partial sums is
+what dominated convergence needs to pass from pointwise to $`L^p` convergence of a sum of functions
+with pairwise disjoint supports.
 
-For families `f` and `y` in seminormed groups with `∑ i, ‖f i‖ * ‖y i‖` summable, the extended sum
-`∑' i, ‖f i‖ₑ * ‖y i‖ₑ` is the extended real `ENNReal.ofReal (∑' i, ‖f i‖ * ‖y i‖)`
-(`TauCeti.tsum_enorm_mul_enorm_eq_ofReal`).
+For families $`f` and $`y` in seminormed groups with $`\sum_i \|f(i)\| \cdot \|y(i)\|` summable, the
+extended sum $`\sum_i \|f(i)\|_e \cdot \|y(i)\|_e` is the extended real {name}`ENNReal.ofReal` of
+$`\sum_i \|f(i)\| \cdot \|y(i)\|` ({forward}`TauCeti.tsum_enorm_mul_enorm_eq_ofReal`).
 
-For an absolutely summable sequence `r`, the sum of any injective subfamily `l ↦ r (φ l)` indexed
-at or beyond `N` is bounded in norm by the tail `∑' k, ‖r (k + N)‖`
-(`TauCeti.norm_tsum_comp_le_tsum_norm_add`).
+For an absolutely summable sequence $`r`, the sum of any injective subfamily
+$`l \mapsto r(\varphi(l))` indexed at or beyond $`N` is bounded in norm by the tail
+$`\sum_k \|r(k + N)\|` ({forward}`TauCeti.norm_tsum_comp_le_tsum_norm_add`).
 
 A family whose finite partial sums are not Cauchy, for instance a non-summable family in a complete
-space, has pairwise disjoint finite blocks whose sums all have norm at least some fixed `ε > 0`
-(`TauCeti.exists_pairwise_disjoint_le_norm_sum_of_not_cauchySeq`). Each block is chosen disjoint
-from the union of the previous ones, through Mathlib's `exists_seq_of_forall_finset_exists'`.
+space, has pairwise disjoint finite blocks whose sums all have norm at least some fixed
+$`\varepsilon > 0` ({forward}`TauCeti.exists_pairwise_disjoint_le_norm_sum_of_not_cauchySeq`). Each
+block is chosen disjoint from the union of the previous ones, through Mathlib's
+{name}`exists_seq_of_forall_finset_exists'`.
 
 When each finite subsum of an interval is bounded in norm by a fixed multiple of the interval
 sum, ordered convergence to a specified limit is equivalent to unconditional convergence
-(`TauCeti.hasSum_iff_tendsto_nat_of_norm_sum_Ico_le`), even in an incomplete group.
+({forward}`TauCeti.hasSum_iff_tendsto_nat_of_norm_sum_Ico_le`), even in an incomplete group.
 -/
 
 public section
@@ -103,16 +107,16 @@ theorem hasSum_iff_tendsto_nat_of_norm_sum_Ico_le {E : Type*} [SeminormedAddComm
     _ ≤ |C| * (ε / (|C| + 1)) := mul_le_mul_of_nonneg_left (hN n hNn).le (abs_nonneg C)
     _ < ε := by rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]; nlinarith [abs_nonneg C]
 
-/-- If `∑ i, ‖f i‖ * ‖y i‖` is summable, the extended sum `∑' i, ‖f i‖ₑ * ‖y i‖ₑ` is its real sum
-viewed as an extended real. -/
+/-- If $`\sum_i \|f(i)\| \cdot \|y(i)\|` is summable, the extended sum {lean}`∑' i, ‖f i‖ₑ * ‖y i‖ₑ`
+is its real sum viewed as an extended real. -/
 theorem tsum_enorm_mul_enorm_eq_ofReal {ι G H : Type*} [SeminormedAddGroup G]
     [SeminormedAddGroup H] {f : ι → G} {y : ι → H}
     (hfy : Summable fun i ↦ ‖f i‖ * ‖y i‖) :
     ∑' i, ‖f i‖ₑ * ‖y i‖ₑ = ENNReal.ofReal (∑' i, ‖f i‖ * ‖y i‖) := by
   simp [ENNReal.ofReal_tsum_of_nonneg (fun _ ↦ by positivity) hfy, ENNReal.ofReal_mul]
 
-/-- The sum of an injective subfamily of an absolutely summable sequence, indexed at or beyond `N`,
-is bounded in norm by the tail of the sequence from `N` on. -/
+/-- The sum of an injective subfamily of an absolutely summable sequence, indexed at or beyond
+{lean}`N`, is bounded in norm by the tail of the sequence from {lean}`N` on. -/
 theorem norm_tsum_comp_le_tsum_norm_add {E : Type*} [SeminormedAddCommGroup E] {r : ℕ → E}
     (hr : Summable fun k ↦ ‖r k‖) {φ : ℕ → ℕ} (hφ : Function.Injective φ) {N : ℕ}
     (hN : ∀ l, N ≤ φ l) :
@@ -126,7 +130,7 @@ theorem norm_tsum_comp_le_tsum_norm_add {E : Type*} [SeminormedAddCommGroup E] {
 
 open Function in
 /-- A family whose finite partial sums are not Cauchy has pairwise disjoint finite blocks whose
-sums all have norm at least some fixed `ε > 0`. -/
+sums all have norm at least some fixed $`\varepsilon > 0`. -/
 theorem exists_pairwise_disjoint_le_norm_sum_of_not_cauchySeq {ι E : Type*}
     [SeminormedAddCommGroup E] {x : ι → E} (hx : ¬CauchySeq fun s : Finset ι ↦ ∑ i ∈ s, x i) :
     ∃ ε > 0, ∃ t : ℕ → Finset ι, Pairwise (Disjoint on t) ∧ ∀ k, ε ≤ ‖∑ i ∈ t k, x i‖ := by

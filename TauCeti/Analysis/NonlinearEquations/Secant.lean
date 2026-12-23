@@ -12,46 +12,56 @@ import Mathlib.Algebra.Order.Interval.Set.Group
 import TauCeti.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.Polynomial.InterpolationError
 import TauCeti.Analysis.SpecialFunctions.Pow.GoldenRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The secant method
 
-The secant method finds a zero of `f : ℝ → ℝ` by replacing `f` with its secant line through the
-last two iterates: `secantStep f (x_{n-1}, x_n) = (x_n, x_{n+1})` with
-`x_{n+1} = x_n - f (x_n) (x_n - x_{n-1}) / (f (x_n) - f (x_{n-1}))`, and `secantSeq f x₀ x₁ n` is
-`x_n`.
+The secant method finds a zero of $`f : \mathbb{R} \to \mathbb{R}` by replacing $`f` with its secant
+line through the last two iterates: {forward}`TauCeti.secantStep` of $`f` sends $`(x_{n-1}, x_n)` to
+$`(x_n, x_{n+1})` with $`x_{n+1} = x_n - f (x_n) (x_n - x_{n-1}) / (f (x_n) - f (x_{n-1}))`, and
+{forward_lean (ns := TauCeti)}`secantSeq f x₀ x₁ n` is $`x_n`.
 
-Throughout, `α` is a simple zero of `f`, `f` is twice continuously differentiable on
-`I_ε = [α - ε, α + ε]`, and `M` bounds `|f'' (s) / (2 f' (t))|` for all `s, t ∈ I_ε`, the
-derivatives taken within `I_ε`. The quotient is Lean's, `0` where `f' (t) = 0`; the bound still
-forces `f' ≠ 0` on `I_ε` (`TauCeti.derivWithin_ne_zero_of_abs_div_le`). Under `ε M < 1` and from
-distinct starting points of `I_ε`, the iterates stay in `I_ε`, satisfy
-`|x_{n+1} - α| ≤ M |x_n - α| |x_{n-1} - α|` and converge to `α` with (R-)order at least the
-golden ratio `φ`: `M |x_n - α| ≤ E ^ (φ ^ n)` for some `E < 1`.
+Throughout, $`\alpha` is a simple zero of $`f`, $`f` is twice continuously differentiable on
+$`I_{\varepsilon} = [\alpha - \varepsilon, \alpha + \varepsilon]`, and $`M` bounds
+$`|f''(s) / (2 f'(t))|` for all $`s, t \in I_{\varepsilon}`, the derivatives taken within
+$`I_{\varepsilon}`. The quotient is Lean's, $`0` where $`f'(t) = 0`; the bound still forces
+$`f' \ne 0` on $`I_{\varepsilon}` ({name}`TauCeti.derivWithin_ne_zero_of_abs_div_le`). Under
+$`\varepsilon M < 1` and from distinct starting points of $`I_{\varepsilon}`, the iterates stay in
+$`I_{\varepsilon}`, satisfy $`|x_{n+1} - \alpha| \le M |x_n - \alpha| |x_{n-1} - \alpha|` and
+converge to $`\alpha` with (R-)order at least the golden ratio $`\varphi`:
+$`M |x_n - \alpha| \le E^{\varphi^n}` for some $`E < 1`.
 
-The error of one step (`TauCeti.abs_secantStep_snd_sub_le`) comes from the error formula of
-linear interpolation, `TauCeti.exists_sub_linear_interpolation_eq`.
+The error of one step ({forward}`TauCeti.abs_secantStep_snd_sub_le`) comes from the error formula of
+linear interpolation, {name}`TauCeti.exists_sub_linear_interpolation_eq`.
 
 ## Main results
 
-* `TauCeti.abs_secantStep_snd_sub_le`: the error of one secant step.
-* `TauCeti.secant_eq_of_mem_of_eq_zero`: `α` is the only zero of `f` in `I_ε`.
-* `TauCeti.secantSeq_mem_and_tendsto`: the iterates stay in `I_ε`, stop moving exactly when they
-  reach `α`, and converge to `α`.
-* `TauCeti.abs_secantSeq_sub_le`: the error recursion `|x_{n+1} - α| ≤ M |x_n - α| |x_{n-1} - α|`.
-* `TauCeti.secantSeq_error_le_rpow`: with `E = max (M |x₀ - α|) ((M |x₁ - α|) ^ (1 / φ))`,
-  `E < 1` and `M |x_n - α| ≤ E ^ (φ ^ n)`.
+* {forward}`TauCeti.abs_secantStep_snd_sub_le`: the error of one secant step.
+* {forward}`TauCeti.secant_eq_of_mem_of_eq_zero`: $`\alpha` is the only zero of $`f` in
+  $`I_{\varepsilon}`.
+* {forward}`TauCeti.secantSeq_mem_and_tendsto`: the iterates stay in $`I_{\varepsilon}`, stop moving
+  exactly when they reach $`\alpha`, and converge to $`\alpha`.
+* {forward}`TauCeti.abs_secantSeq_sub_le`: the error recursion
+  $`|x_{n+1} - \alpha| \le M |x_n - \alpha| |x_{n-1} - \alpha|`.
+* {forward}`TauCeti.secantSeq_error_le_rpow`: with
+  $`E = \max (M |x_0 - \alpha|) ((M |x_1 - \alpha|)^{1 / \varphi})`, $`E < 1` and
+  $`M |x_n - \alpha| \le E^{\varphi^n}`.
 
 ## References
 
-* W. Gautschi, *Numerical Analysis*, 2nd ed., Birkhäuser, 2012: Theorems 4.5.1 and 4.5.2 and
+* W. Gautschi, _Numerical Analysis_, 2nd ed., Birkhäuser, 2012: Theorems 4.5.1 and 4.5.2 and
   (4.49)–(4.54), pp. 270–272.
-* J. Stoer, R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002:
+* J. Stoer, R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002:
   (5.9.8)–(5.9.12), p. 341.
 
-The one-step error estimate and the convergence argument are adapted from the Lean project
-`lean-NASC` (https://github.com/bjbraams/lean-NASC), file `NASC/NonlinearEquations/Scalar.lean`
-(`abs_secantCorrection_sub_le`, `secant_error_le_rpow`).
+The one-step error estimate and the convergence argument are adapted from the Lean project lean-NASC
+(https://github.com/bjbraams/lean-NASC), file
+[NASC/NonlinearEquations/Scalar.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/NonlinearEquations/Scalar.lean)
+(the source's one-step secant correction error lemma, the source's error rate lemma for the secant
+iterates).
 -/
 
 public section
@@ -61,47 +71,48 @@ open scoped Topology goldenRatio
 
 namespace TauCeti
 
-/-- One step of the *secant method* on the pair `(x_{n-1}, x_n)`: the new pair is `(x_n, x_{n+1})`
-with `x_{n+1} = x_n - f (x_n) (x_n - x_{n-1}) / (f (x_n) - f (x_{n-1}))`, the zero of the secant
-line of `f` through `x_{n-1}` and `x_n`. The quotient is Lean's, `0` when
-`f (x_n) = f (x_{n-1})`. -/
+/-- One step of the _secant method_ on the pair $`(x_{n-1}, x_n)`: the new pair is $`(x_n, x_{n+1})`
+with $`x_{n+1} = x_n - f (x_n) (x_n - x_{n-1}) / (f (x_n) - f (x_{n-1}))`, the zero of the secant
+line of {lean}`f` through $`x_{n-1}` and $`x_n`. The quotient is Lean's, $`0` when
+$`f (x_n) = f (x_{n-1})`. -/
 noncomputable def secantStep (f : ℝ → ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
   (x.2, x.2 - f x.2 * (x.2 - x.1) / (f x.2 - f x.1))
 
-/-- The first component of a secant step is the last iterate `x_n`. -/
+/-- The first component of a secant step is the last iterate $`x_n`. -/
 @[simp]
 theorem secantStep_fst (f : ℝ → ℝ) (x : ℝ × ℝ) : (secantStep f x).1 = x.2 := by
   rw [secantStep]
 
 /-- The second component of a secant step is the new iterate
-`x_{n+1} = x_n - f (x_n) (x_n - x_{n-1}) / (f (x_n) - f (x_{n-1}))`. -/
+$`x_{n+1} = x_n - f (x_n) (x_n - x_{n-1}) / (f (x_n) - f (x_{n-1}))`. -/
 @[simp]
 theorem secantStep_snd (f : ℝ → ℝ) (x : ℝ × ℝ) :
     (secantStep f x).2 = x.2 - f x.2 * (x.2 - x.1) / (f x.2 - f x.1) := by
   rw [secantStep]
 
-/-- The iterates `x_n` of the secant method from the starting points `x₀` and `x₁`: the first
-component of the `n`-th iterate of `secantStep f` on `(x₀, x₁)`. -/
+/-- The iterates $`x_n` of the secant method from the starting points {lean}`x₀` and {lean}`x₁`: the
+first component of the {lean}`n`-th iterate of {lean}`secantStep f` on $`(x_0, x_1)`. -/
 noncomputable def secantSeq (f : ℝ → ℝ) (x₀ x₁ : ℝ) (n : ℕ) : ℝ :=
   ((secantStep f)^[n] (x₀, x₁)).1
 
-/-- The `n`-th iterate of `secantStep f` on `(x₀, x₁)` is the pair `(x_n, x_{n+1})`. -/
+/-- The {lean}`n`-th iterate of {lean}`secantStep f` on $`(x_0, x_1)` is the pair $`(x_n, x_{n+1})`.
+-/
 theorem secantStep_iterate (f : ℝ → ℝ) (x₀ x₁ : ℝ) (n : ℕ) :
     (secantStep f)^[n] (x₀, x₁) = (secantSeq f x₀ x₁ n, secantSeq f x₀ x₁ (n + 1)) := by
   simp only [secantSeq, Function.iterate_succ_apply', secantStep_fst, Prod.mk.eta]
 
-/-- The secant iterates start with `x₀`. -/
+/-- The secant iterates start with {lean}`x₀`. -/
 @[simp]
 theorem secantSeq_zero (f : ℝ → ℝ) (x₀ x₁ : ℝ) : secantSeq f x₀ x₁ 0 = x₀ := by
   rw [secantSeq, Function.iterate_zero_apply]
 
-/-- The secant iterates continue with `x₁`. -/
+/-- The secant iterates continue with {lean}`x₁`. -/
 @[simp]
 theorem secantSeq_one (f : ℝ → ℝ) (x₀ x₁ : ℝ) : secantSeq f x₀ x₁ 1 = x₁ := by
   rw [secantSeq, Function.iterate_one, secantStep_fst]
 
 /-- The recursion of the secant method:
-`x_{n+2} = x_{n+1} - f (x_{n+1}) (x_{n+1} - x_n) / (f (x_{n+1}) - f (x_n))`. -/
+$`x_{n+2} = x_{n+1} - f (x_{n+1}) (x_{n+1} - x_n) / (f (x_{n+1}) - f (x_n))`. -/
 theorem secantSeq_add_two (f : ℝ → ℝ) (x₀ x₁ : ℝ) (n : ℕ) :
     secantSeq f x₀ x₁ (n + 2) = secantSeq f x₀ x₁ (n + 1) -
       f (secantSeq f x₀ x₁ (n + 1)) * (secantSeq f x₀ x₁ (n + 1) - secantSeq f x₀ x₁ n) /
@@ -110,10 +121,12 @@ theorem secantSeq_add_two (f : ℝ → ℝ) (x₀ x₁ : ℝ) (n : ℕ) :
   rw [Function.iterate_succ_apply', secantStep_iterate, secantStep_snd] at h
   exact h.symm
 
-/-- **Uniqueness of a simple zero under a curvature bound.** Let `f` be twice continuously
-differentiable on `I_ε = [α - ε, α + ε]` with `f (α) = 0` and `f' (α) ≠ 0`, the derivatives taken
-within `I_ε`, and let `|f'' (s) / (2 f' (t))| ≤ M` for all `s, t ∈ I_ε`. Then `α` is the only zero
-of `f` in `I_ε`: the curvature bound keeps `f'` away from `0` on `I_ε`. -/
+/-- *Uniqueness of a simple zero under a curvature bound.* Let {lean}`f` be twice continuously
+differentiable on $`I_{\varepsilon} = [\alpha - \varepsilon, \alpha + \varepsilon]` with
+{lean}`f (α) = 0` and $`f' (\alpha) \ne 0`, the derivatives taken within $`I_{\varepsilon}`, and let
+$`|f'' (s) / (2 f' (t))| \le M` for all $`s, t \in I_{\varepsilon}`. Then {lean}`α` is the only zero
+of {lean}`f` in $`I_{\varepsilon}`: the curvature bound keeps $`f'` away from $`0` on
+$`I_{\varepsilon}`. -/
 theorem secant_eq_of_mem_of_eq_zero {f : ℝ → ℝ} {α ε M : ℝ}
     (hf : ContDiffOn ℝ 2 f (Icc (α - ε) (α + ε))) (hα : f α = 0)
     (hα' : derivWithin f (Icc (α - ε) (α + ε)) α ≠ 0)
@@ -128,11 +141,11 @@ theorem secant_eq_of_mem_of_eq_zero {f : ℝ → ℝ} {α ε M : ℝ}
   rw [hfx, hα, sub_self, zero_div] at h
   exact derivWithin_ne_zero_of_abs_div_le hf hα' hM ht h
 
-/-- **The error of one secant step.** Let `f` be twice continuously differentiable on `[l, r]`
-with a zero `α` such that `f' (α) ≠ 0` (so `α ∈ [l, r]`), and `|f'' (s) / (2 f' (t))| ≤ M` for
-all `s, t ∈ [l, r]`, the derivatives taken within `[l, r]`. For distinct `a, b ∈ [l, r]`,
-`f (a) ≠ f (b)` and the secant step from `(a, b)` lands at distance at most `M |a - α| |b - α|`
-from `α`. -/
+/-- *The error of one secant step.* Let {lean}`f` be twice continuously differentiable on $`[l, r]`
+with a zero {lean}`α` such that $`f' (\alpha) \ne 0` (so $`\alpha \in [l, r]`), and
+$`|f'' (s) / (2 f' (t))| \le M` for all $`s, t \in [l, r]`, the derivatives taken within $`[l, r]`.
+For distinct $`a, b \in [l, r]`, {lean}`f (a) ≠ f (b)` and the secant step from $`(a, b)` lands at
+distance at most $`M |a - \alpha| |b - \alpha|` from {lean}`α`. -/
 theorem abs_secantStep_snd_sub_le {f : ℝ → ℝ} {l r α M a b : ℝ}
     (hf : ContDiffOn ℝ 2 f (Icc l r)) (hα : f α = 0) (hα' : derivWithin f (Icc l r) α ≠ 0)
     (hM : ∀ s ∈ Icc l r, ∀ t ∈ Icc l r,
@@ -161,10 +174,11 @@ theorem abs_secantStep_snd_sub_le {f : ℝ → ℝ} {l r α M a b : ℝ}
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (hM u hu t ht) (abs_nonneg _))
     (abs_nonneg _)
 
-/-- The invariant of the secant iteration under the hypotheses of local convergence: `α ∈ I_ε`,
-`0 ≤ M`, and for every `n`, consecutive iterates lie in `I_ε = [α - ε, α + ε]` and are distinct
-unless the later one is `α`, and the error recursion `|x_{n+2} - α| ≤ M |x_{n+1} - α| |x_n - α|`
-holds. -/
+/-- The invariant of the secant iteration under the hypotheses of local convergence:
+$`\alpha \in I_{\varepsilon}`, $`0 \le M`, and for every $`n`, consecutive iterates lie in
+$`I_{\varepsilon} = [\alpha - \varepsilon, \alpha + \varepsilon]` and are distinct unless the later
+one is {lean}`α`, and the error recursion
+$`|x_{n+2} - \alpha| \le M |x_{n+1} - \alpha| |x_n - \alpha|` holds. -/
 private theorem secantSeq_invariant {f : ℝ → ℝ} {α ε M x₀ x₁ : ℝ}
     (hf : ContDiffOn ℝ 2 f (Icc (α - ε) (α + ε))) (hα : f α = 0)
     (hα' : derivWithin f (Icc (α - ε) (α + ε)) α ≠ 0)
@@ -221,12 +235,13 @@ private theorem secantSeq_invariant {f : ℝ → ℝ} {α ε M x₀ x₁ : ℝ}
     | succ n ih => exact (step n ih).1
   exact ⟨hαI, hM0, fun n ↦ ⟨hP n, (step n (hP n)).2⟩⟩
 
-/-- **Local convergence of the secant method.** Let `f` be twice continuously differentiable on
-`I_ε = [α - ε, α + ε]` with a simple zero `α` (`f (α) = 0`, `f' (α) ≠ 0`, the derivatives taken
-within `I_ε`), and let `|f'' (s) / (2 f' (t))| ≤ M` for all `s, t ∈ I_ε`, with `ε M < 1`. From
-distinct starting points `x₀, x₁ ∈ I_ε`, all secant iterates stay in `I_ε`, consecutive iterates
-from `x₁` on coincide exactly when the iteration has reached `α`, and the iterates converge
-to `α`. -/
+/-- *Local convergence of the secant method.* Let {lean}`f` be twice continuously differentiable on
+$`I_{\varepsilon} = [\alpha - \varepsilon, \alpha + \varepsilon]` with a simple zero {lean}`α`
+({lean}`f (α) = 0`, $`f' (\alpha) \ne 0`, the derivatives taken within $`I_{\varepsilon}`), and let
+$`|f'' (s) / (2 f' (t))| \le M` for all $`s, t \in I_{\varepsilon}`, with $`\varepsilon M < 1`. From
+distinct starting points $`x_0, x_1 \in I_{\varepsilon}`, all secant iterates stay in
+$`I_{\varepsilon}`, consecutive iterates from {lean}`x₁` on coincide exactly when the iteration has
+reached {lean}`α`, and the iterates converge to {lean}`α`. -/
 theorem secantSeq_mem_and_tendsto {f : ℝ → ℝ} {α ε M x₀ x₁ : ℝ}
     (hf : ContDiffOn ℝ 2 f (Icc (α - ε) (α + ε))) (hα : f α = 0)
     (hα' : derivWithin f (Icc (α - ε) (α + ε)) α ≠ 0)
@@ -266,8 +281,9 @@ theorem secantSeq_mem_and_tendsto {f : ℝ → ℝ} {α ε M x₀ x₁ : ℝ}
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) hεM).mul_const
     |secantSeq f x₀ x₁ 1 - α|
 
-/-- **The error recursion of the secant method.** Under the hypotheses of local convergence
-(`secantSeq_mem_and_tendsto`), `|x_{n+1} - α| ≤ M |x_n - α| |x_{n-1} - α|` for `n ≥ 1`. -/
+/-- *The error recursion of the secant method.* Under the hypotheses of local convergence
+({name}`secantSeq_mem_and_tendsto`), $`|x_{n+1} - \alpha| \le M |x_n - \alpha| |x_{n-1} - \alpha|`
+for $`n \ge 1`. -/
 theorem abs_secantSeq_sub_le {f : ℝ → ℝ} {α ε M x₀ x₁ : ℝ}
     (hf : ContDiffOn ℝ 2 f (Icc (α - ε) (α + ε))) (hα : f α = 0)
     (hα' : derivWithin f (Icc (α - ε) (α + ε)) α ≠ 0)
@@ -282,10 +298,10 @@ theorem abs_secantSeq_sub_le {f : ℝ → ℝ} {α ε M x₀ x₁ : ℝ}
   rw [Nat.add_sub_cancel]
   exact ((secantSeq_invariant hf hα hα' hM hεM hx₀ hx₁ h01).2.2 k).2
 
-/-- **The golden-ratio order of the secant method.** Under the hypotheses of local convergence
-(`secantSeq_mem_and_tendsto`), with `φ = (1 + √5) / 2` the golden ratio and
-`E = max (M |x₀ - α|) ((M |x₁ - α|) ^ (1 / φ))`, `E < 1` and every iterate satisfies
-`M |x_n - α| ≤ E ^ (φ ^ n)`. -/
+/-- *The golden-ratio order of the secant method.* Under the hypotheses of local convergence
+({name}`secantSeq_mem_and_tendsto`), with $`\varphi = (1 + \sqrt{5}) / 2` the golden ratio and
+$`E = \max (M |x_0 - \alpha|) ((M |x_1 - \alpha|)^{1 / \varphi})`, $`E < 1` and every iterate
+satisfies $`M |x_n - \alpha| \le E^{\varphi^n}`. -/
 theorem secantSeq_error_le_rpow {f : ℝ → ℝ} {α ε M x₀ x₁ : ℝ}
     (hf : ContDiffOn ℝ 2 f (Icc (α - ε) (α + ε))) (hα : f α = 0)
     (hα' : derivWithin f (Icc (α - ε) (α + ε)) α ≠ 0)

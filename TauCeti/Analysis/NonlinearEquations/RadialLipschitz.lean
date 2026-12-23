@@ -12,53 +12,62 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.MeanValue.Quadratic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local quadratic convergence of Newton's method under a radial Lipschitz condition
 
-Let `E` be a real Banach space, `F` a real normed space, `f : E → F` with derivative `f' x` at
-every point of the open ball `B(x⋆, κ)` about a zero `x⋆` of `f`, and suppose that the derivative
-`A = f' x⋆` is a continuous linear equivalence satisfying the radial Lipschitz condition
+Let $`E` be a real Banach space, $`F` a real normed space, $`f : E \to F` with derivative $`f'(x)`
+at every point of the open ball $`B(x^\star, \kappa)` about a zero $`x^\star` of $`f`, and suppose
+that the derivative $`A = f'(x^\star)` is a continuous linear equivalence satisfying the radial
+Lipschitz condition
 
-`‖A⁻¹ (f' x - f' (x⋆ + τ (x - x⋆)))‖ ≤ K (1 - τ) ‖x - x⋆‖` for `x ∈ B(x⋆, κ)`, `τ ∈ [0, 1]`.
+$`\|A^{-1} (f'(x) - f'(x^\star + \tau (x - x^\star)))\| \le K (1 - \tau) \|x - x^\star\|` for
+$`x \in B(x^\star, \kappa)`, $`\tau \in [0, 1]`.
 
-This is Ferreira's majorant condition for the quadratic majorant `t ↦ K t² / 2 - t`. The condition
-is stated for `A⁻¹ ∘ f'`, so it does not change when `f` is replaced by `T ∘ f` for an invertible
-`T`. Then, with `r = min κ (2 / (3 K))`, the Newton iterates from any `x₀ ∈ B(x⋆, r)` stay in
-`B(x⋆, r)`, converge to `x⋆`, and satisfy
+This is Ferreira's majorant condition for the quadratic majorant $`t \mapsto K t^2 / 2 - t`. The
+condition is stated for $`A^{-1} \circ f'`, so it does not change when $`f` is replaced by
+$`T \circ f` for an invertible $`T`. Then, with $`r = \min \kappa (2 / (3 K))`, the Newton iterates
+from any $`x_0 \in B(x^\star, r)` stay in $`B(x^\star, r)`, converge to $`x^\star`, and satisfy
 
-`‖x_(k+1) - x⋆‖ ≤ K ‖x_k - x⋆‖² / (2 (1 - K ‖x_k - x⋆‖))`;
+$`\|x_{k+1} - x^\star\| \le K \|x_k - x^\star\|^2 / (2 (1 - K \|x_k - x^\star\|))`;
 
-and `x⋆` is the only zero of `f` in `B(x⋆, min κ (2 / K))`. For `f x = x - (K / 2) x |x|` on `ℝ`
-the bound is an equality and the iterates from `2 / (3 K)` alternate in sign, so the radius
-`2 / (3 K)` cannot be enlarged.
+and $`x^\star` is the only zero of $`f` in $`B(x^\star, \min(\kappa, 2 / K))`. For
+$`f(x) = x - (K / 2) x |x|` on $`\mathbb{R}` the bound is an equality and the iterates from
+$`2 / (3 K)` alternate in sign, so the radius $`2 / (3 K)` cannot be enlarged.
 
-The one-step estimate writes `M = A⁻¹ ∘ f' x`. The case `τ = 0` of the condition gives
-`‖M - 1‖ ≤ K ‖x - x⋆‖ < 1`, so `M` is invertible with `‖M⁻¹‖ ≤ 1 / (1 - K ‖x - x⋆‖)` by the
-Neumann series (`ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt`). The Newton
-error is `M⁻¹ A⁻¹ (f' x (x - x⋆) - f x)`. On the segment from `x⋆` to `x` the condition reads
-`‖A⁻¹ (f' y - f' x)‖ ≤ K ‖y - x‖`, so the quadratic mean value inequality
-(`Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le`) bounds
-`‖A⁻¹ (f' x (x - x⋆) - f x)‖` by `K ‖x - x⋆‖² / 2`. No integral is used, so `f'` need not be
-continuous. Uniqueness of the zero follows from the same inequality, centred at `x⋆`.
+The one-step estimate writes $`M = A^{-1} \circ f' x`. The case $`\tau = 0` of the condition gives
+$`\|M - 1\| \le K \|x - x^\star\| < 1`, so $`M` is invertible with
+$`\|M^{-1}\| \le 1 / (1 - K \|x - x^\star\|)` by the Neumann series
+({name}`ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt`). The Newton error is
+$`M^{-1} A^{-1} (f'(x)(x - x^\star) - f(x))`. On the segment from $`x^\star` to $`x` the condition
+reads $`\|A^{-1} (f' y - f' x)\| \le K \|y - x\|`, so the quadratic mean value inequality
+({name}`Convex.norm_image_sub_sub_le_of_norm_hasFDerivWithin_sub_le`) bounds
+$`\|A^{-1} (f'(x)(x - x^\star) - f(x))\|` by $`K \|x - x^\star\|^2 / 2`. No integral is used, so
+$`f'` need not be continuous. Uniqueness of the zero follows from the same inequality, centred at
+$`x^\star`.
 
 ## Main results
 
-* `TauCeti.norm_newtonMap_sub_le_of_radialLipschitz`: the one-step estimate
-  `‖newtonMap f x - x⋆‖ ≤ K ‖x - x⋆‖² / (2 (1 - K ‖x - x⋆‖))`.
-* `TauCeti.norm_newtonSeq_sub_le_pow_of_radialLipschitz`: the errors decrease at least
-  geometrically, with ratio `K ‖x₀ - x⋆‖ / (2 (1 - K ‖x₀ - x⋆‖)) < 1`.
-* `TauCeti.newtonSeq_local_quadratic`: local quadratic convergence with the radius
-  `min κ (2 / (3 K))`.
-* `TauCeti.norm_newtonSeq_succ_sub_le_of_lipschitzOnWith`: the usual form, for `‖A⁻¹‖ ≤ β` and
-  an `L₀`-Lipschitz derivative, `‖x_(k+1) - x⋆‖ ≤ β L₀ ‖x_k - x⋆‖²` from
-  `‖x₀ - x⋆‖ < min κ (1 / (2 β L₀))`.
-* `TauCeti.eq_of_mem_ball_of_eq_zero`: `x⋆` is the only zero of `f` in `B(x⋆, min κ (2 / K))`.
+* {forward}`TauCeti.norm_newtonMap_sub_le_of_radialLipschitz`: the one-step estimate
+  $`\|\operatorname{newtonMap}(f, x) - x^\star\| \le K \|x - x^\star\|^2 / (2 (1 - K \|x - x^\star\|))`.
+* {forward}`TauCeti.norm_newtonSeq_sub_le_pow_of_radialLipschitz`: the errors decrease at least
+  geometrically, with ratio $`K \|x_0 - x^\star\| / (2 (1 - K \|x_0 - x^\star\|)) < 1`.
+* {forward}`TauCeti.newtonSeq_local_quadratic`: local quadratic convergence with the radius
+  $`\min \kappa (2 / (3 K))`.
+* {forward}`TauCeti.norm_newtonSeq_succ_sub_le_of_lipschitzOnWith`: the usual form, for
+  $`\|A^{-1}\| \le \beta` and an $`L_0`-Lipschitz derivative,
+  $`\|x_{k+1} - x^\star\| \le \beta L_0 \|x_k - x^\star\|^2` from
+  $`\|x_0 - x^\star\| < \min(\kappa, 1 / (2 \beta L_0))`.
+* {forward}`TauCeti.eq_of_mem_ball_of_eq_zero`: $`x^\star` is the only zero of $`f` in
+  $`B(x^\star, \min(\kappa, 2 / K))`.
 
 ## References
 
-* O. P. Ferreira, *Local convergence of Newton's method under majorant condition*,
-  arXiv:1002.4534, version 1 (2010): Theorem 13 with `p = 1` (p. 8), inequality (14) in the
+* O. P. Ferreira, _Local convergence of Newton's method under majorant condition_,
+  arXiv:1002.4534, version 1 (2010): Theorem 13 with $`p = 1` (p. 8), inequality (14) in the
   proof of Proposition 12 (p. 7), and Theorem 2 (pp. 2–3) for the uniqueness radius.
 -/
 
@@ -72,15 +81,17 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The segment from the centre `x⋆` to a point `x` of `B(x⋆, κ)` lies in the ball. -/
+/-- The segment from the centre $`x^\star` to a point {lean}`x` of $`B(x^\star, \kappa)` lies in the
+ball. -/
 private lemma segment_subset_ball_of_mem {κ : ℝ} {x xStar : E} (hx : x ∈ ball xStar κ) :
     segment ℝ xStar x ⊆ ball xStar κ :=
   (convex_ball xStar κ).segment_subset (mem_ball_self (dist_nonneg.trans_lt hx)) hx
 
-/-- The remainder of `f` at `x` along the segment to `x⋆`: under the radial Lipschitz condition at
-`x`, `‖A⁻¹ (f' x (x - x⋆) - (f x - f x⋆))‖ ≤ K ‖x - x⋆‖² / 2`. On the segment the condition reads
-`‖A⁻¹ (f' y - f' x)‖ ≤ K ‖y - x‖`, which is the hypothesis of the quadratic mean value
-inequality for `A⁻¹ ∘ f` centred at `x`. -/
+/-- The remainder of {lean}`f` at {lean}`x` along the segment to $`x^\star`: under the radial
+Lipschitz condition at {lean}`x`,
+$`\|A^{-1} (f'(x)(x - x^\star) - (f(x) - f(x^\star)))\| \le K \|x - x^\star\|^2 / 2`. On the segment
+the condition reads $`\|A^{-1} (f' y - f' x)\| \le K \|y - x\|`, which is the hypothesis of the
+quadratic mean value inequality for $`A^{-1} \circ f` centred at {lean}`x`. -/
 private lemma norm_symm_fderiv_sub_sub_le_of_radialLipschitz {f : E → F} {f' : E → E →L[ℝ] F}
     {A : E ≃L[ℝ] F} {K : ℝ} {x xStar : E}
     (hf : ∀ y ∈ segment ℝ xStar x, HasFDerivAt f (f' y) y)
@@ -105,12 +116,13 @@ private lemma norm_symm_fderiv_sub_sub_le_of_radialLipschitz {f : E → F} {f' :
     rw [norm_sub_rev, ← comp_sub, hy]
     simpa [norm_smul, abs_of_nonneg (sub_nonneg.2 hτ.2), mul_assoc] using hK τ hτ
 
-/-- **One Newton step under the radial Lipschitz condition.** Let `E` be complete, let `f` have
-derivative `f' y` at every point `y` of the segment from a zero `x⋆` of `f` to `x`, let
-`f' x⋆ = A` for a continuous linear equivalence `A`, and suppose
-`‖A⁻¹ (f' x - f' (x⋆ + τ (x - x⋆)))‖ ≤ K (1 - τ) ‖x - x⋆‖` for `τ ∈ [0, 1]`. If
-`K ‖x - x⋆‖ < 1`, then
-`‖newtonMap f x - x⋆‖ ≤ K ‖x - x⋆‖² / (2 (1 - K ‖x - x⋆‖))`. -/
+/-- *One Newton step under the radial Lipschitz condition.* Let {lean}`E` be complete, let {lean}`f`
+have derivative $`f'(y)` at every point $`y` of the segment from a zero $`x^\star` of {lean}`f` to
+{lean}`x`, let $`f'(x^\star) = A` for a continuous linear equivalence {lean}`A`, and suppose
+$`\|A^{-1} (f'(x) - f'(x^\star + \tau (x - x^\star)))\| \le K (1 - \tau) \|x - x^\star\|` for
+$`\tau \in [0, 1]`. If $`K \|x - x^\star\| < 1`, then
+$`\|\operatorname{newtonMap}(f, x) - x^\star\| \le K \|x - x^\star\|^2 / (2 (1 - K \|x - x^\star\|))`.
+-/
 theorem norm_newtonMap_sub_le_of_radialLipschitz [CompleteSpace E] {f : E → F}
     {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {K : ℝ} {x xStar : E}
     (hf : ∀ y ∈ segment ℝ xStar x, HasFDerivAt f (f' y) y) (hA : f' xStar = A)
@@ -157,8 +169,9 @@ theorem norm_newtonMap_sub_le_of_radialLipschitz [CompleteSpace E] {f : E → F}
     _ = K * ‖e‖ ^ 2 / (2 * (1 - K * ‖e‖)) := by
       field_simp
 
-/-- The one-step estimate of `TauCeti.norm_newtonMap_sub_le_of_radialLipschitz` at the iterate
-`x_k`, under the radial Lipschitz condition on `B(x⋆, κ)` and for `x_k ∈ B(x⋆, κ)`. -/
+/-- The one-step estimate of {name}`TauCeti.norm_newtonMap_sub_le_of_radialLipschitz` at the iterate
+$`x_k`, under the radial Lipschitz condition on $`B(x^\star, \kappa)` and for
+$`x_k \in B(x^\star, \kappa)`. -/
 private lemma norm_newtonSeq_succ_sub_le_of_mem_ball [CompleteSpace E] {f : E → F}
     {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {κ K : ℝ} {xStar x₀ : E}
     (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x) (hA : f' xStar = A)
@@ -173,7 +186,8 @@ private lemma norm_newtonSeq_succ_sub_le_of_mem_ball [CompleteSpace E] {f : E �
   exact norm_newtonMap_sub_le_of_radialLipschitz
     (fun y hy ↦ hf y (segment_subset_ball_of_mem hk hy)) hA (hK _ hk) hzero hKk
 
-/-- The ratio `q = K ρ / (2 (1 - K ρ))` of successive Newton errors from `ρ < 2 / (3 K)`. -/
+/-- The ratio $`q = K \rho / (2 (1 - K \rho))` of successive Newton errors from $`\rho < 2 / (3 K)`.
+-/
 private lemma radialLipschitz_rate {K ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 2 / (3 * K)) :
     0 < K ∧ K * ρ < 1 ∧ 0 ≤ K * ρ / (2 * (1 - K * ρ)) ∧ K * ρ / (2 * (1 - K * ρ)) < 1 := by
   have hK : 0 < K := by
@@ -187,15 +201,18 @@ private lemma radialLipschitz_rate {K ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 2 
   rw [div_lt_one hden]
   linarith
 
-/-- The geometric bound `q ^ k ρ` with `q = K ρ / (2 (1 - K ρ))` never exceeds `ρ`. -/
+/-- The geometric bound $`q^k \rho` with $`q = K \rho / (2 (1 - K \rho))` never exceeds {lean}`ρ`.
+-/
 private lemma radialLipschitz_rate_pow_mul_le {K ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < 2 / (3 * K))
     (k : ℕ) : (K * ρ / (2 * (1 - K * ρ))) ^ k * ρ ≤ ρ := by
   obtain ⟨-, -, hq0, hq1⟩ := radialLipschitz_rate hρ0 hρ
   exact mul_le_of_le_one_left hρ0 (pow_le_one₀ hq0 hq1.le)
 
-/-- **The Newton errors decrease geometrically.** Under the radial Lipschitz condition on
-`B(x⋆, κ)`, with `f' x⋆ = A`, the Newton iterates from `x₀ ∈ B(x⋆, min κ (2 / (3 K)))` satisfy
-`‖x_k - x⋆‖ ≤ q ^ k ‖x₀ - x⋆‖` with `q = K ‖x₀ - x⋆‖ / (2 (1 - K ‖x₀ - x⋆‖)) < 1`. -/
+/-- *The Newton errors decrease geometrically.* Under the radial Lipschitz condition on
+$`B(x^\star, \kappa)`, with $`f'(x^\star) = A`, the Newton iterates from
+$`x_0 \in B(x^\star, \min(\kappa, 2 / (3 K)))` satisfy
+$`\|x_k - x^\star\| \le q^k \|x_0 - x^\star\|` with
+$`q = K \|x_0 - x^\star\| / (2 (1 - K \|x_0 - x^\star\|)) < 1`. -/
 theorem norm_newtonSeq_sub_le_pow_of_radialLipschitz [CompleteSpace E] {f : E → F}
     {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {κ K : ℝ} {xStar x₀ : E}
     (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x) (hA : f' xStar = A)
@@ -230,8 +247,8 @@ theorem norm_newtonSeq_sub_le_pow_of_radialLipschitz [CompleteSpace E] {f : E �
       _ ≤ q * (q ^ k * ρ) := mul_le_mul_of_nonneg_left ih hq0
       _ = q ^ (k + 1) * ρ := by ring
 
-/-- Under the hypotheses of `TauCeti.norm_newtonSeq_sub_le_pow_of_radialLipschitz`, every Newton
-iterate is at least as close to `x⋆` as `x₀`. -/
+/-- Under the hypotheses of {name}`TauCeti.norm_newtonSeq_sub_le_pow_of_radialLipschitz`, every
+Newton iterate is at least as close to $`x^\star` as {lean}`x₀`. -/
 private lemma norm_newtonSeq_sub_le_of_radialLipschitz [CompleteSpace E] {f : E → F}
     {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {κ K : ℝ} {xStar x₀ : E}
     (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x) (hA : f' xStar = A)
@@ -244,13 +261,15 @@ private lemma norm_newtonSeq_sub_le_of_radialLipschitz [CompleteSpace E] {f : E 
     (radialLipschitz_rate_pow_mul_le (norm_nonneg _)
       (lt_min_iff.1 (mem_ball_iff_norm.1 hx₀)).2 k)
 
-/-- **Local quadratic convergence of Newton's method** (Ferreira, Theorem 13 with `p = 1`, and
-inequality (14)). Let `E` be complete, let `f` have derivative `f' x` at every `x ∈ B(x⋆, κ)`,
-`f x⋆ = 0`, `f' x⋆ = A` for a continuous linear equivalence `A`, and
-`‖A⁻¹ (f' x - f' (x⋆ + τ (x - x⋆)))‖ ≤ K (1 - τ) ‖x - x⋆‖` for `x ∈ B(x⋆, κ)` and `τ ∈ [0, 1]`.
-Then from every `x₀ ∈ B(x⋆, r)`, `r = min κ (2 / (3 K))`, the Newton iterates stay in
-`B(x⋆, r)`, satisfy `‖x_(k+1) - x⋆‖ ≤ K ‖x_k - x⋆‖² / (2 (1 - K ‖x_k - x⋆‖))`, and converge to
-`x⋆`. Neither `F` complete nor `f'` continuous is needed. -/
+/-- *Local quadratic convergence of Newton's method* (Ferreira, Theorem 13 with $`p = 1`, and
+inequality (14)). Let {lean}`E` be complete, let {lean}`f` have derivative $`f'(x)` at every
+$`x \in B(x^\star, \kappa)`, $`f(x^\star) = 0`, $`f'(x^\star) = A` for a continuous linear
+equivalence {lean}`A`, and
+$`\|A^{-1} (f'(x) - f'(x^\star + \tau (x - x^\star)))\| \le K (1 - \tau) \|x - x^\star\|` for
+$`x \in B(x^\star, \kappa)` and $`\tau \in [0, 1]`. Then from every $`x_0 \in B(x^\star, r)`,
+$`r = \min \kappa (2 / (3 K))`, the Newton iterates stay in $`B(x^\star, r)`, satisfy
+$`\|x_{k+1} - x^\star\| \le K \|x_k - x^\star\|^2 / (2 (1 - K \|x_k - x^\star\|))`, and converge to
+$`x^\star`. Neither {lean}`F` complete nor {lean}`f'` continuous is needed. -/
 theorem newtonSeq_local_quadratic [CompleteSpace E] {f : E → F} {f' : E → E →L[ℝ] F}
     {A : E ≃L[ℝ] F} {κ K : ℝ} {xStar x₀ : E}
     (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x) (hA : f' xStar = A)
@@ -281,9 +300,11 @@ theorem newtonSeq_local_quadratic [CompleteSpace E] {f : E → F} {f' : E → E 
       simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).mul_const ρ
     exact squeeze_zero (fun _ ↦ norm_nonneg _) H hlim
 
-/-- An `L₀`-Lipschitz derivative on `B(x⋆, κ)` together with `‖A⁻¹‖ ≤ β` gives the radial Lipschitz
-condition of `TauCeti.newtonSeq_local_quadratic` with `K = β L₀`: the point
-`x⋆ + τ (x - x⋆)` lies in the ball at distance `(1 - τ) ‖x - x⋆‖` from `x`. -/
+/-- An {lean}`L₀`-Lipschitz derivative on $`B(x^\star, \kappa)` together with
+$`\|A^{-1}\| \le \beta` gives the radial Lipschitz condition of
+{name}`TauCeti.newtonSeq_local_quadratic` with $`K = \beta L_0`: the point
+$`x^\star + \tau (x - x^\star)` lies in the ball at distance $`(1 - \tau) \|x - x^\star\|` from
+{lean}`x`. -/
 private lemma radialLipschitz_of_lipschitzOnWith {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {κ β : ℝ}
     {L₀ : ℝ≥0} {xStar : E} (hf' : LipschitzOnWith L₀ f' (ball xStar κ))
     (hβ : ‖(A.symm : F →L[ℝ] E)‖ ≤ β) :
@@ -301,11 +322,12 @@ private lemma radialLipschitz_of_lipschitzOnWith {f' : E → E →L[ℝ] F} {A :
     _ ≤ β * (L₀ * ((1 - τ) * ‖x - xStar‖)) := by gcongr; exact (norm_nonneg _).trans hβ
     _ = β * L₀ * (1 - τ) * ‖x - xStar‖ := by ring
 
-/-- **Local quadratic convergence for a Lipschitz derivative.** Let `E` be complete, let `f` have
-derivative `f' x` at every `x ∈ B(x⋆, κ)` with `f'` `L₀`-Lipschitz there, `f x⋆ = 0`, and
-`f' x⋆ = A` for a continuous linear equivalence `A` with `‖A⁻¹‖ ≤ β`. From every
-`x₀ ∈ B(x⋆, min κ (1 / (2 β L₀)))`, the Newton iterates satisfy
-`‖x_(k+1) - x⋆‖ ≤ β L₀ ‖x_k - x⋆‖²`. -/
+/-- *Local quadratic convergence for a Lipschitz derivative.* Let {lean}`E` be complete, let
+{lean}`f` have derivative $`f'(x)` at every $`x \in B(x^\star, \kappa)` with {lean}`f'`
+{lean}`L₀`-Lipschitz there, $`f(x^\star) = 0`, and $`f'(x^\star) = A` for a continuous linear
+equivalence {lean}`A` with $`\|A^{-1}\| \le \beta`. From every
+$`x_0 \in B(x^\star, \min(\kappa, 1 / (2 \beta L_0)))`, the Newton iterates satisfy
+$`\|x_{k+1} - x^\star\| \le \beta L_0 \|x_k - x^\star\|^2`. -/
 theorem norm_newtonSeq_succ_sub_le_of_lipschitzOnWith [CompleteSpace E] {f : E → F}
     {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {κ β : ℝ} {L₀ : ℝ≥0} {xStar x₀ : E}
     (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x) (hf' : LipschitzOnWith L₀ f' (ball xStar κ))
@@ -337,12 +359,13 @@ theorem norm_newtonSeq_succ_sub_le_of_lipschitzOnWith [CompleteSpace E] {f : E �
   have : 0 ≤ K * d ^ 2 := by positivity
   nlinarith
 
-/-- **Uniqueness of the zero** (Ferreira, Theorem 2 for the majorant `t ↦ K t² / 2 - t`). Let `f`
-have derivative `f' x` at every `x ∈ B(x⋆, κ)`, `f x⋆ = 0`, and let `A` be a continuous linear
-equivalence with `‖A⁻¹ (f' x - A)‖ ≤ K ‖x - x⋆‖` for `x ∈ B(x⋆, κ)`, which forces `f' x⋆ = A` when
-`κ > 0`. With `f' x⋆ = A` this is the case `τ = 0` of the radial Lipschitz condition of
-`TauCeti.newtonSeq_local_quadratic`. Then `x⋆` is the only zero of `f` in `B(x⋆, min κ (2 / K))`.
-Neither space needs to be complete. -/
+/-- *Uniqueness of the zero* (Ferreira, Theorem 2 for the majorant $`t \mapsto K t^2 / 2 - t`). Let
+{lean}`f` have derivative $`f'(x)` at every $`x \in B(x^\star, \kappa)`, $`f(x^\star) = 0`, and let
+{lean}`A` be a continuous linear equivalence with $`\|A^{-1} (f'(x) - A)\| \le K \|x - x^\star\|`
+for $`x \in B(x^\star, \kappa)`, which forces $`f'(x^\star) = A` when $`\kappa > 0`. With
+$`f'(x^\star) = A` this is the case $`\tau = 0` of the radial Lipschitz condition of
+{name}`TauCeti.newtonSeq_local_quadratic`. Then $`x^\star` is the only zero of {lean}`f` in
+$`B(x^\star, \min(\kappa, 2 / K))`. Neither space needs to be complete. -/
 theorem eq_of_mem_ball_of_eq_zero {f : E → F} {f' : E → E →L[ℝ] F} {A : E ≃L[ℝ] F} {κ K : ℝ}
     {xStar z : E} (hf : ∀ x ∈ ball xStar κ, HasFDerivAt f (f' x) x)
     (hK : ∀ x ∈ ball xStar κ, ‖(A.symm : F →L[ℝ] E) ∘L (f' x - (A : E →L[ℝ] F))‖ ≤

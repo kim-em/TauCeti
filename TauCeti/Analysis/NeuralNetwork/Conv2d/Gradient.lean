@@ -8,59 +8,67 @@ module
 public import TauCeti.Analysis.NeuralNetwork.Conv2d.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gradients of a convolution layer
 
-A convolution layer with bias sends a kernel `W`, a bias `β : Fin O → 𝕜` and an image `x` to the
-array `conv2d s p W x + β`, the bias added at every position of output channel `o`. Training by
-gradient descent needs the derivative of a loss through this layer: after pairing the output with
-a cotangent `g` (the gradient of the loss with respect to the output), the derivative is a sum of
-three gradients, one each for the kernel, the bias and the input. This file computes them for
-every stride, padding, kernel size, image size and output size.
+A convolution layer with bias sends a kernel $`W`, a bias $`\beta : \operatorname{Fin}(O) \to \Bbbk`
+and an image $`x` to the array $`\operatorname{conv2d}(s, p, W, x) + \beta`, the bias added at every
+position of output channel $`o`. Training by gradient descent needs the derivative of a loss through
+this layer: after pairing the output with a cotangent $`g` (the gradient of the loss with respect to
+the output), the derivative is a sum of three gradients, one each for the kernel, the bias and the
+input. This file computes them for every stride, padding, kernel size, image size and output size.
 
-* The kernel gradient `TauCeti.kernelGrad s p x g` is the cross-correlation of the zero-extended
-  input with the cotangent, read along the stride-`s` grid.
-* The bias gradient of output channel `o` is the spatial sum of `g o`.
-* The input gradient is the transposed convolution `TauCeti.convTranspose2d s p W g`.
+* The kernel gradient {forward}`TauCeti.kernelGrad` applied to $`s`, $`p`, $`x` and $`g` is the
+  cross-correlation of the zero-extended input with the cotangent, read along the stride-$`s` grid.
+* The bias gradient of output channel $`o` is the spatial sum of $`g(o)`.
+* The input gradient is the transposed convolution {name}`TauCeti.convTranspose2d` applied to $`s`,
+  $`p`, $`W` and $`g`.
 
 The arrays carry the sup norm of Mathlib's function types; the layer is a bounded bilinear map
 of the kernel and the image, which gives its Fréchet derivative.
 
 ## Main definitions
 
-* `TauCeti.kernelGrad s p x g`: the kernel gradient,
-  `(o, c, a, b) ↦ ∑ i j, g o i j * padRead x c (s i + a - p) (s j + b - p)`.
+* {forward}`TauCeti.kernelGrad` applied to $`s`, $`p`, $`x` and $`g`: the kernel gradient,
+  $`(o, c, a, b) \mapsto \sum_{i, j} g(o, i, j) \cdot \operatorname{padRead}(x, c, s i + a - p, s j + b - p)`.
 
 ## Main results
 
-* `TauCeti.norm_padRead_le`: the zero-extended read of an image is bounded by its sup norm.
-* `TauCeti.isBoundedBilinearMap_conv2d`: `(W, x) ↦ conv2d s p W x` is a bounded bilinear map.
-* `TauCeti.sum_conv2d_mul_eq_sum_mul_kernelGrad`:
-  `⟨conv2d s p V x, g⟩ = ⟨V, kernelGrad s p x g⟩`, the adjoint of the layer as a function of its
-  kernel.
-* `TauCeti.fderiv_conv2dLayer`: `(W, β, x) ↦ ⟨conv2d s p W x + β, g⟩` is differentiable, and its
-  derivative in the direction `(V, β', ξ)` is
-  `⟨V, kernelGrad s p x g⟩ + ∑ o, β' o * ∑ i j, g o i j + ⟨ξ, convTranspose2d s p W g⟩`.
+* {forward}`TauCeti.norm_padRead_le`: the zero-extended read of an image is bounded by its sup norm.
+* {forward}`TauCeti.isBoundedBilinearMap_conv2d`:
+  $`(W, x) \mapsto \operatorname{conv2d}(s, p, W, x)` is a bounded bilinear map.
+* {forward}`TauCeti.sum_conv2d_mul_eq_sum_mul_kernelGrad`:
+  $`\langle\operatorname{conv2d}(s, p, V, x), g\rangle = \langle V, \operatorname{kernelGrad}(s, p, x, g)\rangle`,
+  the adjoint of the layer as a function of its kernel.
+* {forward}`TauCeti.fderiv_conv2dLayer`:
+  $`(W, \beta, x) \mapsto \langle \operatorname{conv2d}(s, p, W, x) + \beta, g\rangle` is
+  differentiable, and its derivative in the direction $`(V, \beta', \xi)` is
+  $`\langle V, \operatorname{kernelGrad}(s, p, x, g)\rangle + \sum_{o} \beta'(o) \cdot \sum_{i, j} g(o, i, j) + \langle \xi, \operatorname{convTranspose2d}(s, p, W, g)\rangle`.
 
 ## References
 
-* I. Goodfellow, Y. Bengio and A. Courville, *Deep Learning*, MIT Press, 2016, §9.5,
+* I. Goodfellow, Y. Bengio and A. Courville, _Deep Learning_, MIT Press, 2016, §9.5,
   Eqs. (9.11) and (9.13): the kernel and input gradients of an unpadded strided layer.
 
 ## Prior formalizations
 
-* B. Koonce, *Verified Deep Learning with Lean 4* (repository brettkoonce/lean4-mlir), proves for
-  the same-padded stride-one layer on `Fin` arrays the kernel gradient as a spatial sum of padded
-  input times cotangent (`LeanMlir/Proofs/Architectures/ConvGrad.lean`,
-  `Proofs.convWeightGrad_eq_dot`) and the bias gradient as a spatial sum
-  (`Proofs.convBiasGrad_eq_sum`), and the kernel gradients of the stride-2 and stride-4 layers
-  by decimation (`LeanMlir/Proofs/Architectures/StridedConv.lean`).
-* TorchLean (repository lean-dojo/TorchLean, `TorchLean/NN/Op/Conv.lean`) proves the kernel
-  pairing identity `TorchLean.Tensor.inner_conv_eq_inner_convBackwardWeight` for its convolution
-  at the output size given by the size formula, and in
-  `TorchLean.Op.conv_prod_backward_eq_adjoint` that its backward map is the adjoint of the joint
-  derivative in kernel, bias and input.
+* B. Koonce, _Verified Deep Learning with Lean 4_ (repository brettkoonce/lean4-mlir), proves for
+  the same-padded stride-one layer on {name}`Fin` arrays the kernel gradient as a spatial sum of
+  padded input times cotangent
+  ([LeanMlir/Proofs/Architectures/ConvGrad.lean](https://github.com/brettkoonce/lean4-mlir/blob/HEAD/LeanMlir/Proofs/Architectures/ConvGrad.lean),
+  its lemma expressing the convolution weight gradient as a dot product) and the bias gradient as a
+  spatial sum (its lemma expressing the convolution bias gradient as a sum), and the kernel
+  gradients of the stride-2 and stride-4 layers by decimation
+  ([LeanMlir/Proofs/Architectures/StridedConv.lean](https://github.com/brettkoonce/lean4-mlir/blob/HEAD/LeanMlir/Proofs/Architectures/StridedConv.lean)).
+* TorchLean (repository lean-dojo/TorchLean, the file Conv.lean of that repository) proves the
+  kernel pairing identity (its lemma relating the inner product with the convolution to the inner
+  product with the backward weight map) for its convolution at the output size given by the size
+  formula, and in its lemma on the convolution product backward map that its backward map is the
+  adjoint of the joint derivative in kernel, bias and input.
 -/
 
 public section
@@ -77,9 +85,11 @@ section KernelGrad
 
 variable {R : Type*} [NonUnitalNonAssocSemiring R]
 
-/-- The kernel gradient of the convolution layer with stride `s` and padding `p` at the image `x`
-for the cotangent `g`: the cross-correlation of the zero-extended input with `g`,
-`(o, c, a, b) ↦ ∑ i j, g o i j * padRead x c (s i + a - p) (s j + b - p)`. -/
+/-- The kernel gradient of the convolution layer with stride {lean}`s` and padding {lean}`p` at the
+image {lean}`x` for the cotangent {lean}`g`: the cross-correlation of the zero-extended input with
+{lean}`g`,
+$`(o, c, a, b) \mapsto \sum_{i, j} g(o, i, j) \cdot \operatorname{padRead}(x, c, s i + a - p, s j + b - p)`.
+-/
 def kernelGrad (s p : ℕ) (x : Fin C → Fin h → Fin w → R) (g : Fin O → Fin oh → Fin ow → R) :
     Fin O → Fin C → Fin kh → Fin kw → R :=
   fun o c a b => ∑ i, ∑ j, g o i j * padRead x c ((s : ℤ) * i + a - p) ((s : ℤ) * j + b - p)
@@ -146,9 +156,10 @@ theorem kernelGrad_smul_right {M : Type*} [DistribSMul M R] [IsScalarTower M R R
 
 end KernelGrad
 
-/-- **The kernel gradient is the adjoint of the layer in its kernel.** For every stride, padding,
-kernel `V`, image `x` and cotangent `g`, `⟨conv2d s p V x, g⟩ = ⟨V, kernelGrad s p x g⟩` for the
-pairings that sum the products of entries. -/
+/-- *The kernel gradient is the adjoint of the layer in its kernel.* For every stride, padding,
+kernel {lean}`V`, image {lean}`x` and cotangent {lean}`g`,
+$`\langle\operatorname{conv2d}(s, p, V, x), g\rangle = \langle V, \operatorname{kernelGrad}(s, p, x, g)\rangle`
+for the pairings that sum the products of entries. -/
 theorem sum_conv2d_mul_eq_sum_mul_kernelGrad {R : Type*} [NonUnitalCommSemiring R] (s p : ℕ)
     (V : Fin O → Fin C → Fin kh → Fin kw → R) (x : Fin C → Fin h → Fin w → R)
     (g : Fin O → Fin oh → Fin ow → R) :
@@ -211,13 +222,14 @@ section Deriv
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-/-- **The gradients of a convolution layer.** Pair the output `conv2d s p W x + β` of the layer
-with bias, the bias `β o` added at every position of output channel `o`, with a cotangent `g`.
-The result is differentiable in the kernel, the bias and the image at every point `(W, β, x)`,
-and its derivative in the direction `(V, β', ξ)` is
-`⟨V, kernelGrad s p x g⟩ + ∑ o, β' o * ∑ i j, g o i j + ⟨ξ, convTranspose2d s p W g⟩`: the kernel
-gradient is `kernelGrad s p x g`, the bias gradient is the spatial sum of `g`, and the input
-gradient is the transposed convolution of `g`. -/
+/-- *The gradients of a convolution layer.* Pair the output
+$`\operatorname{conv2d}(s, p, W, x) + \beta` of the layer with bias, the bias $`\beta o` added at
+every position of output channel $`o`, with a cotangent {lean}`g`. The result is differentiable in
+the kernel, the bias and the image at every point $`(W, \beta, x)`, and its derivative in the
+direction $`(V, \beta', \xi)` is
+$`\langle V, \operatorname{kernelGrad}(s, p, x, g)\rangle + \sum_{o} \beta'(o) \cdot \sum_{i, j} g(o, i, j) + \langle \xi, \operatorname{convTranspose2d}(s, p, W, g)\rangle`:
+the kernel gradient is {lean}`kernelGrad s p x g`, the bias gradient is the spatial sum of
+{lean}`g`, and the input gradient is the transposed convolution of {lean}`g`. -/
 theorem fderiv_conv2dLayer (s p : ℕ) (g : Fin O → Fin oh → Fin ow → 𝕜)
     (W : Fin O → Fin C → Fin kh → Fin kw → 𝕜) (β : Fin O → 𝕜)
     (x : Fin C → Fin h → Fin w → 𝕜) :

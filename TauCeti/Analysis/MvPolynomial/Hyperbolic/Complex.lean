@@ -11,69 +11,77 @@ public import TauCeti.Analysis.MvPolynomial.Hyperbolic
 import Mathlib.Analysis.SpecificLimits.RCLike
 import TauCeti.Analysis.MvPolynomial.Homogeneous.Dilation
 import TauCeti.Analysis.Polynomial.RootLocation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic complex polynomials
 
-A complex polynomial `P` in the variables `ι` of total degree `m`, with principal part
-`P_m = homogeneousComponent m P`, is *hyperbolic with respect to* a real direction `θ`
-(`MvPolynomial.IsHyperbolicWrt`, Gårding 1951) if `P_m(θ) ≠ 0` and there is `τ₀` such that
-`P(ξ + iτθ) ≠ 0` for every real `ξ` and every `τ < -τ₀`. By Gårding's theorem, through `P(D)`,
-`D = -i∂`, these are the symbols of the constant-coefficient operators whose Cauchy problem with
-data on the hyperplanes orthogonal to `θ` is well-posed in `C^∞`. For instance the wave polynomial
-`-ξ₀² + |ξ'|²` is hyperbolic with respect to `(1, 0, …, 0)`, while the heat polynomial
-`iξ₀ + |ξ'|²` is not, since its principal part vanishes there.
+A complex polynomial $`P` in the variables $`\iota` of total degree $`m`, with principal part
+$`P_m = \operatorname{homogeneousComponent}(m, P)`, is _hyperbolic with respect to_ a real direction
+$`\theta` ({forward}`MvPolynomial.IsHyperbolicWrt`, Gårding 1951) if $`P_m(\theta) \ne 0` and there
+is $`\tau_0` such that $`P(\xi + i\tau\theta) \ne 0` for every real $`\xi` and every
+$`\tau < -\tau_0`. By Gårding's theorem, through $`P(D)`, $`D = -i\partial`, these are the symbols
+of the constant-coefficient operators whose Cauchy problem with data on the hyperplanes orthogonal
+to $`\theta` is well-posed in $`C^{\infty}`. For instance the wave polynomial $`-\xi_0^2 + |\xi'|^2`
+is hyperbolic with respect to $`(1, 0, \ldots, 0)`, while the heat polynomial $`i\xi_0 + |\xi'|^2`
+is not, since its principal part vanishes there.
 
-For real `ξ`, the restriction `z ↦ P(ξ + zθ)` is a polynomial of degree `m` with leading
-coefficient `P_m(θ)`. Since the real part of `z` only moves `ξ` along `θ`, the condition says
-that `P(ξ + zθ) ≠ 0` whenever `Im z < -τ₀` (`MvPolynomial.eval_add_mul_ne_zero_of_im_lt`,
-`MvPolynomial.IsHyperbolicWrt.exists_eval_add_mul_ne_zero`): the complex roots of the restriction
-have imaginary part at least `-τ₀`. Factoring the restriction over `ℂ` gives
-*Gårding's lower bound* (`MvPolynomial.norm_eval_homogeneousComponent_mul_pow_le`):
+For real $`\xi`, the restriction $`z \mapsto P(\xi + z\theta)` is a polynomial of degree $`m` with
+leading coefficient $`P_m(\theta)`. Since the real part of $`z` only moves $`\xi` along $`\theta`,
+the condition says that $`P(\xi + z\theta) \ne 0` whenever $`\operatorname{Im} z < -\tau_0`
+({forward}`MvPolynomial.eval_add_mul_ne_zero_of_im_lt`,
+{forward}`MvPolynomial.IsHyperbolicWrt.exists_eval_add_mul_ne_zero`): the complex roots of the
+restriction have imaginary part at least $`-\tau_0`. Factoring the restriction over $`\mathbb{C}`
+gives _Gårding's lower bound_ ({forward}`MvPolynomial.norm_eval_homogeneousComponent_mul_pow_le`):
 
-`|P_m(θ)| (-Im z - τ₀)^m ≤ |P(ξ + zθ)|` for `Im z < -τ₀`,
+$`|P_m(\theta)| (-\operatorname{Im} z - \tau_0)^m \le |P(\xi + z\theta)|` for
+$`\operatorname{Im} z < -\tau_0`,
 
-which at `z = iτ` is the bound `|P(ξ + iτθ)| ≥ |P_m(θ)| (-τ - τ₀)^m` behind the forward
-fundamental solution and the weighted `L²` estimates of the constant-coefficient Cauchy problem.
+which at $`z = i\tau` is the bound $`|P(\xi + i\tau\theta)| \ge |P_m(\theta)| (-\tau - \tau_0)^m`
+behind the forward fundamental solution and the weighted $`L^2` estimates of the
+constant-coefficient Cauchy problem.
 
-Applying the lower bound at the points `r(ξ + zθ)` and letting `r → ∞`, along which
-`P(r w) / r^m → P_m(w)` (`MvPolynomial.tendsto_eval_smul_div_pow`), shows that
-`|P_m(θ)| (-Im z)^m ≤ |P_m(ξ + zθ)|` for `Im z < 0`, so the principal part is itself hyperbolic,
-with `τ₀ = 0` (`MvPolynomial.IsHyperbolicWrt.homogeneousComponent_totalDegree`). Since
-`P_m(-w) = (-1)^m P_m(w)`, the roots of `z ↦ P_m(ξ + zθ)` are then real
-(`MvPolynomial.IsHyperbolicWrt.im_eq_zero_of_eval_homogeneousComponent_eq_zero`), so
-`P_m(ξ) / P_m(θ)`, the product of the negated roots, is real for real `ξ`
-(`MvPolynomial.IsHyperbolicWrt.exists_eval_homogeneousComponent_eq_ofReal_mul`). Hence `P_m` is
-`P_m(θ)` times the complexification of a real polynomial that is hyperbolic of degree `m` in the
-direction `θ` in the sense of `MvPolynomial.IsHyperbolic`
-(`MvPolynomial.IsHyperbolicWrt.exists_isHyperbolic`).
+Applying the lower bound at the points $`r(\xi + z\theta)` and letting $`r \to \infty`, along which
+$`P(r w) / r^m \to P_m(w)` ({name}`MvPolynomial.tendsto_eval_smul_div_pow`), shows that
+$`|P_m(\theta)| (-\operatorname{Im} z)^m \le |P_m(\xi + z\theta)|` for $`\operatorname{Im} z < 0`,
+so the principal part is itself hyperbolic, with $`\tau_0 = 0`
+({forward}`MvPolynomial.IsHyperbolicWrt.homogeneousComponent_totalDegree`). Since
+$`P_m(-w) = (-1)^m P_m(w)`, the roots of $`z \mapsto P_m(\xi + z\theta)` are then real
+({forward}`MvPolynomial.IsHyperbolicWrt.im_eq_zero_of_eval_homogeneousComponent_eq_zero`), so
+$`P_m(\xi) / P_m(\theta)`, the product of the negated roots, is real for real $`\xi`
+({forward}`MvPolynomial.IsHyperbolicWrt.exists_eval_homogeneousComponent_eq_ofReal_mul`). Hence
+$`P_m` is $`P_m(\theta)` times the complexification of a real polynomial that is hyperbolic of
+degree $`m` in the direction $`\theta` in the sense of {name}`MvPolynomial.IsHyperbolic`
+({forward}`MvPolynomial.IsHyperbolicWrt.exists_isHyperbolic`).
 
 ## Main definitions
 
-* `MvPolynomial.IsHyperbolicWrt P θ`: the complex polynomial `P` is hyperbolic with respect to
-  the real direction `θ`.
+* {forward_lean}`MvPolynomial.IsHyperbolicWrt P θ`: the complex polynomial $`P` is hyperbolic with
+  respect to the real direction $`\theta`.
 
 ## Main results
 
-* `MvPolynomial.IsHyperbolicWrt.exists_eval_add_mul_ne_zero`: a hyperbolic polynomial does not
-  vanish at `ξ + zθ` for real `ξ` and `Im z < -τ₀`.
-* `MvPolynomial.norm_eval_homogeneousComponent_mul_pow_le`: Gårding's lower bound.
-* `MvPolynomial.norm_eval_homogeneousComponent_mul_pow_le_norm_eval_homogeneousComponent`: the
-  lower bound for the principal part, with `τ₀ = 0`.
-* `MvPolynomial.IsHyperbolicWrt.homogeneousComponent_totalDegree`: the principal part of a
+* {forward}`MvPolynomial.IsHyperbolicWrt.exists_eval_add_mul_ne_zero`: a hyperbolic polynomial does
+  not vanish at $`\xi + z\theta` for real $`\xi` and $`\operatorname{Im} z < -\tau_0`.
+* {forward}`MvPolynomial.norm_eval_homogeneousComponent_mul_pow_le`: Gårding's lower bound.
+* {forward}`MvPolynomial.norm_eval_homogeneousComponent_mul_pow_le_norm_eval_homogeneousComponent`:
+  the lower bound for the principal part, with $`\tau_0 = 0`.
+* {forward}`MvPolynomial.IsHyperbolicWrt.homogeneousComponent_totalDegree`: the principal part of a
   hyperbolic polynomial is hyperbolic.
-* `MvPolynomial.IsHyperbolicWrt.im_eq_zero_of_eval_homogeneousComponent_eq_zero`: on real lines
-  in the direction `θ`, the principal part has only real roots.
-* `MvPolynomial.IsHyperbolicWrt.exists_isHyperbolic`: the principal part of a hyperbolic
-  polynomial is `P_m(θ)` times the complexification of a real hyperbolic polynomial.
-* `MvPolynomial.isHyperbolicWrt_X`: the symbol `ξᵢ` of `Dᵢ` is hyperbolic with respect to every
-  direction with nonzero `i`-th coordinate.
+* {forward}`MvPolynomial.IsHyperbolicWrt.im_eq_zero_of_eval_homogeneousComponent_eq_zero`: on real
+  lines in the direction $`\theta`, the principal part has only real roots.
+* {forward}`MvPolynomial.IsHyperbolicWrt.exists_isHyperbolic`: the principal part of a hyperbolic
+  polynomial is $`P_m(\theta)` times the complexification of a real hyperbolic polynomial.
+* {forward}`MvPolynomial.isHyperbolicWrt_X`: the symbol $`\xi_i` of $`D_i` is hyperbolic with
+  respect to every direction with nonzero $`i`-th coordinate.
 
 ## References
 
-* L. Gårding, *Linear hyperbolic partial differential equations with constant coefficients*,
+* L. Gårding, _Linear hyperbolic partial differential equations with constant coefficients_,
   Acta Math. 85 (1951), 1–62.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators II*, Springer, 1983,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators II_, Springer, 1983,
   §12.3.
 -/
 
@@ -85,22 +93,24 @@ namespace MvPolynomial
 
 variable {ι : Type*}
 
-/-- A complex polynomial `P` of total degree `m` is *hyperbolic with respect to* the real
-direction `θ` if its principal part `P_m = homogeneousComponent m P` does not vanish at `θ` and,
-for some `τ₀`, `P(ξ + iτθ) ≠ 0` for every real `ξ` and every `τ < -τ₀`. -/
+/-- A complex polynomial {lean}`P` of total degree $`m` is _hyperbolic with respect to_ the real
+direction {lean}`θ` if its principal part $`P_m = \operatorname{homogeneousComponent}(m, P)` does
+not vanish at {lean}`θ` and, for some $`\tau_0`, $`P(\xi + i\tau\theta) \ne 0` for every real $`\xi`
+and every $`\tau < -\tau_0`. -/
 structure IsHyperbolicWrt (P : MvPolynomial ι ℂ) (θ : ι → ℝ) : Prop where
   /-- The principal part of a hyperbolic polynomial does not vanish at the direction. -/
   eval_homogeneousComponent_ne_zero :
     eval (fun i ↦ (θ i : ℂ)) (homogeneousComponent P.totalDegree P) ≠ 0
-  /-- A hyperbolic polynomial does not vanish at `ξ + iτθ` for real `ξ` and `τ` below some
-  `-τ₀`. -/
+  /-- A hyperbolic polynomial does not vanish at $`\xi + i\tau\theta` for real $`\xi` and $`\tau`
+  below some $`-\tau_0`. -/
   exists_eval_ne_zero : ∃ τ₀ : ℝ, ∀ (ξ : ι → ℝ) (τ : ℝ), τ < -τ₀ →
     eval (fun i ↦ (ξ i : ℂ) + τ * Complex.I * θ i) P ≠ 0
 
 variable {P : MvPolynomial ι ℂ} {θ : ι → ℝ} {τ₀ : ℝ}
 
-/-- If `P(ξ + iτθ) ≠ 0` for all real `ξ` and `τ < -τ₀`, then `P(ξ + zθ) ≠ 0` for all real `ξ`
-and complex `z` with `Im z < -τ₀`: the real part of `z` moves `ξ` along `θ`. -/
+/-- If $`P(\xi + i\tau\theta) \ne 0` for all real {lean}`ξ` and $`\tau < -\tau_0`, then
+$`P(\xi + z\theta) \ne 0` for all real {lean}`ξ` and complex {lean}`z` with
+$`\operatorname{Im} z < -\tau_0`: the real part of {lean}`z` moves {lean}`ξ` along {lean}`θ`. -/
 theorem eval_add_mul_ne_zero_of_im_lt
     (h : ∀ (ξ : ι → ℝ) (τ : ℝ), τ < -τ₀ → eval (fun i ↦ (ξ i : ℂ) + τ * Complex.I * θ i) P ≠ 0)
     (ξ : ι → ℝ) {z : ℂ} (hz : z.im < -τ₀) : eval (fun i ↦ (ξ i : ℂ) + z * θ i) P ≠ 0 := by
@@ -111,10 +121,11 @@ theorem eval_add_mul_ne_zero_of_im_lt
   push_cast
   ring
 
-/-- **Gårding's lower bound.** If `P(ξ + iτθ) ≠ 0` for every real `ξ` and every `τ < -τ₀`, then
-`|P_m(θ)| (-Im z - τ₀)^m ≤ |P(ξ + zθ)|` for every real `ξ` and every complex `z` with
-`Im z < -τ₀`, where `m` is the total degree of `P` and `P_m` its principal part. At `z = iτ` this
-is `|P(ξ + iτθ)| ≥ |P_m(θ)| (-τ - τ₀)^m`. -/
+/-- *Gårding's lower bound.* If $`P(\xi + i\tau\theta) \ne 0` for every real {lean}`ξ` and every
+$`\tau < -\tau_0`, then $`|P_m(\theta)| (-\operatorname{Im} z - \tau_0)^m \le |P(\xi + z\theta)|`
+for every real {lean}`ξ` and every complex {lean}`z` with $`\operatorname{Im} z < -\tau_0`, where
+$`m` is the total degree of {lean}`P` and $`P_m` its principal part. At $`z = i\tau` this is
+$`|P(\xi + i\tau\theta)| \ge |P_m(\theta)| (-\tau - \tau_0)^m`. -/
 theorem norm_eval_homogeneousComponent_mul_pow_le
     (h : ∀ (ξ : ι → ℝ) (τ : ℝ), τ < -τ₀ → eval (fun i ↦ (ξ i : ℂ) + τ * Complex.I * θ i) P ≠ 0)
     (ξ : ι → ℝ) {z : ℂ} (hz : z.im < -τ₀) :
@@ -149,9 +160,11 @@ theorem norm_eval_homogeneousComponent_mul_pow_le
   rw [← eval_aeval_ofReal_add_mul_X, ← hcoeff, ← hdeg]
   exact (IsAlgClosed.splits Q).norm_leadingCoeff_mul_pow_le_norm_eval (by linarith) hroots
 
-/-- **Gårding's lower bound for the principal part.** If `P(ξ + iτθ) ≠ 0` for every real `ξ` and
-every `τ < -τ₀`, then `|P_m(θ)| (-Im z)^m ≤ |P_m(ξ + zθ)|` for every real `ξ` and every complex
-`z` with `Im z < 0`, where `m` is the total degree of `P` and `P_m` its principal part. -/
+/-- *Gårding's lower bound for the principal part.* If $`P(\xi + i\tau\theta) \ne 0` for every real
+{lean}`ξ` and every $`\tau < -\tau_0`, then
+$`|P_m(\theta)| (-\operatorname{Im} z)^m \le |P_m(\xi + z\theta)|` for every real {lean}`ξ` and
+every complex {lean}`z` with $`\operatorname{Im} z < 0`, where $`m` is the total degree of {lean}`P`
+and $`P_m` its principal part. -/
 theorem norm_eval_homogeneousComponent_mul_pow_le_norm_eval_homogeneousComponent
     (h : ∀ (ξ : ι → ℝ) (τ : ℝ), τ < -τ₀ → eval (fun i ↦ (ξ i : ℂ) + τ * Complex.I * θ i) P ≠ 0)
     (ξ : ι → ℝ) {z : ℂ} (hz : z.im < 0) :
@@ -197,15 +210,15 @@ theorem ne_zero (hP : IsHyperbolicWrt P θ) : P ≠ 0 := by
   rintro rfl
   exact hP.eval_homogeneousComponent_ne_zero (by simp)
 
-/-- A hyperbolic polynomial `P` does not vanish at `ξ + zθ` for real `ξ` and complex `z` with
-`Im z` below some `-τ₀`. -/
+/-- A hyperbolic polynomial {lean}`P` does not vanish at $`\xi + z\theta` for real $`\xi` and
+complex $`z` with $`\operatorname{Im} z` below some $`-\tau_0`. -/
 theorem exists_eval_add_mul_ne_zero (hP : IsHyperbolicWrt P θ) :
     ∃ τ₀ : ℝ, ∀ (ξ : ι → ℝ) (z : ℂ), z.im < -τ₀ → eval (fun i ↦ (ξ i : ℂ) + z * θ i) P ≠ 0 := by
   obtain ⟨τ₀, h⟩ := hP.exists_eval_ne_zero
   exact ⟨τ₀, fun ξ _ hz ↦ eval_add_mul_ne_zero_of_im_lt h ξ hz⟩
 
-/-- The principal part of a hyperbolic polynomial `P` does not vanish at `ξ + zθ` for real `ξ`
-and complex `z` with `Im z < 0`. -/
+/-- The principal part of a hyperbolic polynomial {lean}`P` does not vanish at $`\xi + z\theta` for
+real {lean}`ξ` and complex {lean}`z` with $`\operatorname{Im} z < 0`. -/
 theorem eval_homogeneousComponent_ne_zero_of_im_neg (hP : IsHyperbolicWrt P θ) (ξ : ι → ℝ)
     {z : ℂ} (hz : z.im < 0) :
     eval (fun i ↦ (ξ i : ℂ) + z * θ i) (homogeneousComponent P.totalDegree P) ≠ 0 := by
@@ -216,7 +229,7 @@ theorem eval_homogeneousComponent_ne_zero_of_im_neg (hP : IsHyperbolicWrt P θ) 
   exact (mul_pos (norm_pos_iff.2 hP.eval_homogeneousComponent_ne_zero)
     (pow_pos (neg_pos.2 hz) _)).not_ge hb
 
-/-- **The principal part of a hyperbolic polynomial is hyperbolic**, with `τ₀ = 0`. -/
+/-- *The principal part of a hyperbolic polynomial is hyperbolic*, with $`\tau_0 = 0`. -/
 theorem homogeneousComponent_totalDegree (hP : IsHyperbolicWrt P θ) :
     IsHyperbolicWrt (homogeneousComponent P.totalDegree P) θ := by
   have hdeg : (homogeneousComponent P.totalDegree P).totalDegree = P.totalDegree :=
@@ -227,7 +240,8 @@ theorem homogeneousComponent_totalDegree (hP : IsHyperbolicWrt P θ) :
   rw [hdeg, homogeneousComponent_eq_self (homogeneousComponent_isHomogeneous _ _)]
   exact hP.eval_homogeneousComponent_ne_zero
 
-/-- For a hyperbolic polynomial `P` and real `ξ`, the roots of `z ↦ P_m(ξ + zθ)` are real. -/
+/-- For a hyperbolic polynomial {lean}`P` and real {lean}`ξ`, the roots of
+$`z \mapsto P_m(\xi + z\theta)` are real. -/
 theorem im_eq_zero_of_eval_homogeneousComponent_eq_zero (hP : IsHyperbolicWrt P θ)
     (ξ : ι → ℝ) {z : ℂ}
     (hz : eval (fun i ↦ (ξ i : ℂ) + z * θ i) (homogeneousComponent P.totalDegree P) = 0) :
@@ -247,8 +261,8 @@ theorem im_eq_zero_of_eval_homogeneousComponent_eq_zero (hP : IsHyperbolicWrt P 
     simp only [Pi.neg_apply, Complex.ofReal_neg]
     ring
 
-/-- For a hyperbolic polynomial `P` and real `x`, the ratio `P_m(x) / P_m(θ)` is real: it is the
-product of the negated roots of `z ↦ P_m(x + zθ)`, which are real. -/
+/-- For a hyperbolic polynomial {lean}`P` and real {lean}`x`, the ratio $`P_m(x) / P_m(\theta)` is
+real: it is the product of the negated roots of $`z \mapsto P_m(x + z\theta)`, which are real. -/
 theorem exists_eval_homogeneousComponent_eq_ofReal_mul (hP : IsHyperbolicWrt P θ) (x : ι → ℝ) :
     ∃ r : ℝ, eval (fun i ↦ (x i : ℂ)) (homogeneousComponent P.totalDegree P) =
       r * eval (fun i ↦ (θ i : ℂ)) (homogeneousComponent P.totalDegree P) := by
@@ -266,10 +280,10 @@ theorem exists_eval_homogeneousComponent_eq_ofReal_mul (hP : IsHyperbolicWrt P �
     exact (Polynomial.mem_roots'.1 hr).2
   simp [Complex.ext_iff, this]
 
-/-- **The principal part of a hyperbolic polynomial is real hyperbolic.** If `P` of total
-degree `m` is hyperbolic with respect to `θ`, then its principal part `P_m` is `P_m(θ)` times the
-complexification of a real polynomial that is hyperbolic of degree `m` in the direction `θ` in the
-sense of `MvPolynomial.IsHyperbolic`. -/
+/-- *The principal part of a hyperbolic polynomial is real hyperbolic.* If {lean}`P` of total degree
+$`m` is hyperbolic with respect to {lean}`θ`, then its principal part $`P_m` is $`P_m(\theta)` times
+the complexification of a real polynomial that is hyperbolic of degree $`m` in the direction
+{lean}`θ` in the sense of {name}`MvPolynomial.IsHyperbolic`. -/
 theorem exists_isHyperbolic (hP : IsHyperbolicWrt P θ) :
     ∃ p : MvPolynomial ι ℝ, p.IsHyperbolic P.totalDegree θ ∧
       homogeneousComponent P.totalDegree P =
@@ -306,7 +320,8 @@ theorem exists_isHyperbolic (hP : IsHyperbolicWrt P θ) :
 
 end IsHyperbolicWrt
 
-/-- The symbol `ξᵢ` of `Dᵢ` is hyperbolic with respect to every direction `θ` with `θᵢ ≠ 0`. -/
+/-- The symbol $`\xi_i` of $`D_i` is hyperbolic with respect to every direction {lean}`θ` with
+$`\theta_i \ne 0`. -/
 theorem isHyperbolicWrt_X {i : ι} (hθ : θ i ≠ 0) :
     IsHyperbolicWrt (X i : MvPolynomial ι ℂ) θ where
   eval_homogeneousComponent_ne_zero := by

@@ -13,68 +13,86 @@ import TauCeti.Analysis.InnerProductSpace.Euclidean.Lipschitz
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # LipSDP for multilayer perceptrons
 
-Let `A : MLPSpec ℝ (L + 1)` be a multilayer perceptron with `L` hidden layers, whose hidden
-activations are slope-restricted in `[α, β]`, and let `W` be its weight matrices, `W i` mapping
-layer `i` to layer `i + 1`. The LipSDP certificate of Fazlyab et al. for `A` lives on the
-coordinates `A.StackedIndex` of the layers `0, …, L`, the input and the hidden layers: a vector
-`z` on them stacks one increment on each of these layers. With `E₀` and `E_L` the projections onto
-the input layer and the last hidden layer (`MLPSpec.layerProj`), `P z` the stacked hidden
-pre-activations `(W 0 z₀, …, W (L - 1) z_{L-1})` (`MLPSpec.preactMatrix`), `Q z` the stacked
-hidden blocks `(z₁, …, z_L)` (`MLPSpec.postactMatrix`), and `T = diagonal t` for multipliers
-`t : A.HiddenIndex → ℝ` on the hidden neurons, the LipSDP matrix is
+Let {forward_lean (ns := TauCeti.Neuromanifold)}`A : MLPSpec ℝ (L + 1)` be a multilayer perceptron
+with $`L` hidden layers, whose hidden activations are slope-restricted in $`[\alpha, \beta]`, and
+let $`W` be its weight matrices, $`W(i)` mapping layer $`i` to layer $`i + 1`. The LipSDP
+certificate of Fazlyab et al. for $`A` lives on the coordinates
+{forward (full := TauCeti.Neuromanifold.MLPSpec.StackedIndex)}`MLPSpec.StackedIndex` of $`A`, on
+the layers $`0, \ldots, L`, the input and the hidden layers: a vector $`z` on them stacks one
+increment on each of these layers. With $`E_0` and $`E_L` the projections onto the input layer and
+the last hidden layer
+({forward (full := TauCeti.Neuromanifold.MLPSpec.layerProj)}`MLPSpec.layerProj`), $`P(z)` the
+stacked hidden pre-activations $`(W 0 z_0, \ldots, W (L - 1) z_{L-1})`
+({forward (full := TauCeti.Neuromanifold.MLPSpec.preactMatrix)}`MLPSpec.preactMatrix`), $`Q(z)` the
+stacked hidden blocks $`(z_1, \ldots, z_L)`
+({forward (full := TauCeti.Neuromanifold.MLPSpec.postactMatrix)}`MLPSpec.postactMatrix`), and
+$`T = \operatorname{diagonal}(t)` for multipliers $`t`, a function from
+{forward}`TauCeti.Neuromanifold.MLPSpec.HiddenIndex` of $`A` to $`\mathbb{R}`, on the hidden
+neurons, the LipSDP matrix is
 
-`ρ • E₀ᵀ E₀ - (W_L E_L)ᵀ (W_L E_L) + 2 • [P; Q]ᵀ [[(α * β) • T, -((α + β) / 2) • T],
-[-((α + β) / 2) • T, T]] [P; Q]`,
+$`\rho \cdot E_0^\top E_0 - (W_L E_L)^\top (W_L E_L) + 2 \cdot \begin{bmatrix} P \\ Q \end{bmatrix}^\top \begin{bmatrix} (\alpha \beta) \cdot T & -\frac{\alpha + \beta}{2} \cdot T \\ -\frac{\alpha + \beta}{2} \cdot T & T \end{bmatrix} \begin{bmatrix} P \\ Q \end{bmatrix}`,
 
-with `W_L = W (Fin.last L)` the output weight matrix. Its quadratic form at `z` is
-`ρ ‖z₀‖₂² - ‖W_L z_L‖₂²` minus the weighted incremental quadratic term
-`∑ h, 2 * t h * (y h - α * u h) * (β * u h - y h)` at `u = P z` and `y = Q z`. Taking for `z` the
-increments of the prefixes of `A.realize θ` at two inputs, the slope restriction makes each term
-of the weighted sum nonnegative when `t ≥ 0`, and a positive semidefinite LipSDP matrix forces
-`t ≥ 0`. So a positive semidefinite LipSDP matrix gives
-`‖A.realize θ x - A.realize θ x'‖₂² ≤ ρ ‖x - x'‖₂²`, and `A.realize θ` is `√ρ`-Lipschitz in `ℓ²`.
-For one hidden layer, `A : MLPSpec ℝ 2`, the condition is that of
-`TauCeti.lipSDPMatrix`.
+with $`W_L = W(L)` the output weight matrix. Its quadratic form at $`z` is
+$`\rho \|z_0\|_2^2 - \|W_L z_L\|_2^2` minus the weighted incremental quadratic term
+$`\sum_h 2 \, t(h) \, (y(h) - \alpha u(h)) (\beta u(h) - y(h))` at $`u = P(z)` and $`y = Q(z)`.
+Taking for $`z` the increments of the prefixes of $`\operatorname{realize}(A, \theta)` at two
+inputs, the slope restriction makes each term of the weighted sum nonnegative when $`t \ge 0`, and a
+positive semidefinite LipSDP matrix forces $`t \ge 0`. So a positive semidefinite LipSDP matrix
+gives
+$`\|\operatorname{realize}(A, \theta, x) - \operatorname{realize}(A, \theta, x')\|_2^2 \le \rho \|x - x'\|_2^2`,
+and {name}`TauCeti.Neuromanifold.MLPSpec.realize` of $`A` at parameters θ is
+$`\sqrt{\rho}`-Lipschitz in $`\mathcal{l}^2`. For one hidden layer,
+{forward_lean (ns := TauCeti.Neuromanifold)}`A : MLPSpec ℝ 2`, the condition is that of
+{name}`TauCeti.lipSDPMatrix`.
 
-For slopes in `[0, β]`, `(β ^ 2) ^ L` times the product of the squared `ℓ²` operator norms of the
-weight matrices is always a feasible `ρ`. The multipliers `t` of this point telescope layer by
-layer, by `2 ‖y‖² - 2 β y ⬝ᵥ W x ≥ ‖y‖² - β ^ 2 ‖W‖² ‖x‖²` (`TauCeti.sum_two_mul_mul_mulVec_le`).
+For slopes in $`[0, \beta]`, $`(\beta^2)^L` times the product of the squared $`\mathcal{l}^2`
+operator norms of the weight matrices is always a feasible $`\rho`. The multipliers $`t` of this
+point telescope layer by layer, by
+$`2 \|y\|^2 - 2 \beta \, y \cdot W x \ge \|y\|^2 - \beta^2 \|W\|^2 \|x\|^2`
+({name}`TauCeti.sum_two_mul_mul_mulVec_le`).
 
 ## Main declarations
 
-* `TauCeti.Neuromanifold.MLPSpec.StackedIndex`, `TauCeti.Neuromanifold.MLPSpec.HiddenIndex`: the
-  coordinates of the input and hidden layers, and of the hidden layers.
-* `TauCeti.Neuromanifold.MLPSpec.layerProj`, `TauCeti.Neuromanifold.MLPSpec.preactMatrix`,
-  `TauCeti.Neuromanifold.MLPSpec.postactMatrix`: the projections `E_i`, `P` and `Q`, with their
-  action on stacked vectors.
-* `TauCeti.Neuromanifold.MLPSpec.lipSDPMatrix`: the LipSDP matrix of a multilayer perceptron, which
-  is symmetric (`TauCeti.Neuromanifold.MLPSpec.isSymm_lipSDPMatrix`,
-  `TauCeti.Neuromanifold.MLPSpec.transpose_lipSDPMatrix`) and vanishes at `ρ = 0`, `t = 0` when
-  the output weight matrix does
-  (`TauCeti.Neuromanifold.MLPSpec.lipSDPMatrix_eq_zero_of_last_eq_zero`).
-* `TauCeti.Neuromanifold.MLPSpec.dotProduct_mulVec_lipSDPMatrix`: its quadratic form.
-* `Matrix.PosSemidef.mlpSpec_lipSDPMatrix_multipliers_nonneg`: the multipliers `t` of a feasible
-  point are nonnegative.
-* `TauCeti.Neuromanifold.MLPSpec.sum_sub_sq_realize_le_of_posSemidef_lipSDPMatrix`: soundness,
-  `‖A.realize θ x - A.realize θ x'‖₂² ≤ ρ ‖x - x'‖₂²`.
-* `TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_of_posSemidef_lipSDPMatrix`: the
-  realization is then `√ρ`-Lipschitz between Euclidean spaces.
-* `TauCeti.Neuromanifold.MLPSpec.posSemidef_lipSDPMatrix_depth_two_iff`: for one hidden layer the
-  condition is that of the one-hidden-layer LipSDP matrix `TauCeti.lipSDPMatrix`.
-* `TauCeti.Neuromanifold.MLPSpec.posSemidef_lipSDPMatrix_product_bound`: for the matrix parameters
-  `α = 0` and `β`, the product point `ρ = (β ^ 2) ^ L * ∏ m, ‖W m‖ ^ 2` is feasible.
+* {forward}`TauCeti.Neuromanifold.MLPSpec.StackedIndex`,
+  {forward}`TauCeti.Neuromanifold.MLPSpec.HiddenIndex`: the coordinates of the input and hidden
+  layers, and of the hidden layers.
+* {forward}`TauCeti.Neuromanifold.MLPSpec.layerProj`,
+  {forward}`TauCeti.Neuromanifold.MLPSpec.preactMatrix`,
+  {forward}`TauCeti.Neuromanifold.MLPSpec.postactMatrix`: the projections $`E_i`, $`P` and $`Q`,
+  with their action on stacked vectors.
+* {forward}`TauCeti.Neuromanifold.MLPSpec.lipSDPMatrix`: the LipSDP matrix of a multilayer
+  perceptron, which is symmetric ({forward}`TauCeti.Neuromanifold.MLPSpec.isSymm_lipSDPMatrix`,
+  {forward}`TauCeti.Neuromanifold.MLPSpec.transpose_lipSDPMatrix`) and vanishes at $`\rho = 0`,
+  $`t = 0` when the output weight matrix does
+  ({forward}`TauCeti.Neuromanifold.MLPSpec.lipSDPMatrix_eq_zero_of_last_eq_zero`).
+* {forward}`TauCeti.Neuromanifold.MLPSpec.dotProduct_mulVec_lipSDPMatrix`: its quadratic form.
+* {forward}`Matrix.PosSemidef.mlpSpec_lipSDPMatrix_multipliers_nonneg`: the multipliers $`t` of a
+  feasible point are nonnegative.
+* {forward}`TauCeti.Neuromanifold.MLPSpec.sum_sub_sq_realize_le_of_posSemidef_lipSDPMatrix`:
+  soundness,
+  $`\|\operatorname{realize}(A, \theta, x) - \operatorname{realize}(A, \theta, x')\|_2^2 \le \rho \|x - x'\|_2^2`.
+* {forward}`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_of_posSemidef_lipSDPMatrix`: the
+  realization is then $`\sqrt{\rho}`-Lipschitz between Euclidean spaces.
+* {forward}`TauCeti.Neuromanifold.MLPSpec.posSemidef_lipSDPMatrix_depth_two_iff`: for one hidden
+  layer the condition is that of the one-hidden-layer LipSDP matrix {name}`TauCeti.lipSDPMatrix`.
+* {forward}`TauCeti.Neuromanifold.MLPSpec.posSemidef_lipSDPMatrix_product_bound`: for the matrix
+  parameters $`\alpha = 0` and $`\beta`, the product point $`\rho = (\beta^2)^L \prod_m \|W(m)\|^2`
+  is feasible.
 
 ## References
 
-* M. Fazlyab, A. Robey, H. Hassani, M. Morari and G. J. Pappas, *Efficient and accurate
-  estimation of Lipschitz constants for deep neural networks*, NeurIPS 2019, arXiv:1906.04893,
-  Theorem 2, eq. (14), p. 6. The source assumes `0 ≤ α < β` and `ρ > 0`; the soundness here holds
-  for all real `α`, `β` and `ρ`, by the same quadratic-form identity. The feasibility of the
-  product point is proved here.
+* M. Fazlyab, A. Robey, H. Hassani, M. Morari and G. J. Pappas, *Efficient and accurate estimation
+  of Lipschitz constants for deep neural networks*, NeurIPS 2019, arXiv:1906.04893, Theorem 2, eq.
+  (14), p. 6. The source assumes $`0 \le \alpha < \beta` and $`\rho > 0`; the soundness here holds
+  for all real $`\alpha`, $`\beta` and $`\rho`, by the same quadratic-form identity. The feasibility
+  of the product point is proved here.
 -/
 
 public section
@@ -85,21 +103,22 @@ namespace TauCeti.Neuromanifold.MLPSpec
 
 variable {L : ℕ} (A : MLPSpec ℝ (L + 1))
 
-/-- The coordinates of the layers `0, …, L` of `A : MLPSpec ℝ (L + 1)`, that is, of every layer
-except the output layer `L + 1`. A vector on these coordinates stacks one vector on each of these
-layers. -/
+/-- The coordinates of the layers $`0, \ldots, L` of {lean}`A : MLPSpec ℝ (L + 1)`, that is, of
+every layer except the output layer $`L + 1`. A vector on these coordinates stacks one vector on
+each of these layers. -/
 abbrev StackedIndex : Type := Σ i : Fin (L + 1), Fin (A.width i.castSucc)
 
-/-- The coordinates of the hidden layers `1, …, L` of `A : MLPSpec ℝ (L + 1)`: the coordinate
-`⟨j, a⟩` is neuron `a` of the hidden layer `j + 1`. -/
+/-- The coordinates of the hidden layers $`1, \ldots, L` of {lean}`A : MLPSpec ℝ (L + 1)`: the
+coordinate $`\langle j, a\rangle` is neuron $`a` of the hidden layer $`j + 1`. -/
 abbrev HiddenIndex : Type := Σ j : Fin L, Fin (A.width j.castSucc.succ)
 
-/-- The projection of a stacked vector onto its block at layer `i`. -/
+/-- The projection of a stacked vector onto its block at layer {lean}`i`. -/
 noncomputable def layerProj (i : Fin (L + 1)) :
     Matrix (Fin (A.width i.castSucc)) A.StackedIndex ℝ :=
   (1 : Matrix A.StackedIndex A.StackedIndex ℝ).submatrix (fun k ↦ ⟨i, k⟩) id
 
-/-- The projection onto layer `i` reads off the block of a stacked vector at layer `i`. -/
+/-- The projection onto layer {lean}`i` reads off the block of a stacked vector at layer {lean}`i`.
+-/
 @[simp]
 theorem layerProj_mulVec (i : Fin (L + 1)) (z : A.StackedIndex → ℝ) :
     A.layerProj i *ᵥ z = fun k ↦ z ⟨i, k⟩ := by
@@ -108,8 +127,9 @@ theorem layerProj_mulVec (i : Fin (L + 1)) (z : A.StackedIndex → ℝ) :
   simp only [submatrix_apply, id, Matrix.one_apply, ite_mul, one_mul, zero_mul]
   simp
 
-/-- The stacked pre-activations of the hidden layers: row `⟨j, a⟩` applies row `a` of the weight
-matrix `W j.castSucc` of hidden layer `j + 1` to the block at layer `j`. -/
+/-- The stacked pre-activations of the hidden layers: row $`\langle j, a\rangle` applies row $`a` of
+the weight matrix $`W(\operatorname{castSucc}(j))` of hidden layer $`j + 1` to the block at layer
+$`j`. -/
 noncomputable def preactMatrix (W : A.Weights) : Matrix A.HiddenIndex A.StackedIndex ℝ :=
   of fun h ↦ (W h.1.castSucc * A.layerProj h.1.castSucc) h.2
 
@@ -122,8 +142,8 @@ theorem preactMatrix_mulVec (W : A.Weights) (z : A.StackedIndex → ℝ) :
   -- Row `h` of `Matrix.of f` is `f h`, so both sides are the same dot product.
   rfl
 
-/-- The stacked hidden layers: row `⟨j, a⟩` reads off coordinate `a` of the block at the hidden
-layer `j + 1`. -/
+/-- The stacked hidden layers: row $`\langle j, a\rangle` reads off coordinate $`a` of the block at
+the hidden layer $`j + 1`. -/
 noncomputable def postactMatrix : Matrix A.HiddenIndex A.StackedIndex ℝ :=
   of fun h ↦ A.layerProj h.1.succ h.2
 
@@ -136,12 +156,12 @@ theorem postactMatrix_mulVec (z : A.StackedIndex → ℝ) :
 
 variable {A}
 
-/-- The LipSDP matrix of `A : MLPSpec ℝ (L + 1)` with weight matrices `W`, for hidden
-activations slope-restricted in `[α, β]`. With `E₀` and `E_L` the projections onto the input
-layer and the last hidden layer, `P = A.preactMatrix W`, `Q = A.postactMatrix` and
-`T = diagonal t`, it is
-`ρ • E₀ᵀ E₀ - (W_L E_L)ᵀ (W_L E_L) + 2 • [P; Q]ᵀ [[(α * β) • T, -((α + β) / 2) • T],
-[-((α + β) / 2) • T, T]] [P; Q]`, where `W_L = W (Fin.last L)` is the output weight matrix. -/
+/-- The LipSDP matrix of {lean}`A : MLPSpec ℝ (L + 1)` with weight matrices {lean}`W`, for hidden
+activations slope-restricted in $`[\alpha, \beta]`. With $`E_0` and $`E_L` the projections onto the
+input layer and the last hidden layer, $`P` = {lean}`A.preactMatrix W`, $`Q` =
+{lean}`A.postactMatrix` and $`T = \operatorname{diagonal}(t)`, it is
+$`\rho \cdot E_0^\top E_0 - (W_L E_L)^\top (W_L E_L) + 2 \cdot \begin{bmatrix} P \\ Q \end{bmatrix}^\top \begin{bmatrix} (\alpha \beta) \cdot T & -\frac{\alpha + \beta}{2} \cdot T \\ -\frac{\alpha + \beta}{2} \cdot T & T \end{bmatrix} \begin{bmatrix} P \\ Q \end{bmatrix}`,
+where $`W_L` = {lean}`W (Fin.last L)` is the output weight matrix. -/
 noncomputable def lipSDPMatrix (W : A.Weights) (α β ρ : ℝ) (t : A.HiddenIndex → ℝ) :
     Matrix A.StackedIndex A.StackedIndex ℝ :=
   ρ • ((A.layerProj 0)ᵀ * A.layerProj 0) -
@@ -169,17 +189,18 @@ theorem isSymm_lipSDPMatrix : (A.lipSDPMatrix W α β ρ t).IsSymm := by
 theorem transpose_lipSDPMatrix : (A.lipSDPMatrix W α β ρ t)ᵀ = A.lipSDPMatrix W α β ρ t :=
   isSymm_lipSDPMatrix.eq
 
-/-- When the output weight matrix vanishes, the LipSDP matrix at `ρ = 0` and `t = 0` is `0`. -/
+/-- When the output weight matrix vanishes, the LipSDP matrix at $`\rho = 0` and $`t = 0` is $`0`.
+-/
 @[simp]
 theorem lipSDPMatrix_eq_zero_of_last_eq_zero (hW : W (Fin.last L) = 0) :
     A.lipSDPMatrix W α β 0 0 = 0 := by
   simp [lipSDPMatrix, hW]
 
-/-- The quadratic form of the LipSDP matrix at a stacked vector `z` is `ρ ‖z₀‖₂²` minus
-`‖W_L z_L‖₂²` minus the weighted incremental quadratic term
-`∑ h, 2 * t h * (y h - α * u h) * (β * u h - y h)`, where `z₀` and `z_L` are the blocks of `z` at
-the input layer and the last hidden layer, `u = A.preactMatrix W *ᵥ z` and
-`y = A.postactMatrix *ᵥ z`. -/
+/-- The quadratic form of the LipSDP matrix at a stacked vector {lean}`z` is $`\rho \|z_0\|_2^2`
+minus $`\|W_L z_L\|_2^2` minus the weighted incremental quadratic term
+$`\sum_h 2 \, t(h) \, (y(h) - \alpha u(h)) (\beta u(h) - y(h))`, where $`z_0` and $`z_L` are the
+blocks of {lean}`z` at the input layer and the last hidden layer, $`u` =
+{lean}`A.preactMatrix W *ᵥ z` and $`y` = {lean}`A.postactMatrix *ᵥ z`. -/
 theorem dotProduct_mulVec_lipSDPMatrix (z : A.StackedIndex → ℝ) :
     z ⬝ᵥ (A.lipSDPMatrix W α β ρ t *ᵥ z) =
       ρ * ((fun k ↦ z ⟨0, k⟩) ⬝ᵥ fun k ↦ z ⟨0, k⟩) -
@@ -207,8 +228,8 @@ theorem dotProduct_mulVec_lipSDPMatrix (z : A.StackedIndex → ℝ) :
     dotProduct_smul, smul_eq_mul, layerProj_mulVec, ← mulVec_mulVec, u, y]
   ring
 
-/-- The multipliers `t` of a positive semidefinite LipSDP matrix of a multilayer perceptron are
-nonnegative. -/
+/-- The multipliers {lean}`t` of a positive semidefinite LipSDP matrix of a multilayer perceptron
+are nonnegative. -/
 theorem _root_.Matrix.PosSemidef.mlpSpec_lipSDPMatrix_multipliers_nonneg
     (hM : (A.lipSDPMatrix W α β ρ t).PosSemidef) : 0 ≤ t := by
   rintro ⟨j, a⟩
@@ -269,10 +290,11 @@ theorem _root_.Matrix.PosSemidef.mlpSpec_lipSDPMatrix_multipliers_nonneg
     · simp [hy, hu k hk.le, hk]
     · simp [hy, hk.not_gt, hk.ne']
 
-/-- **LipSDP soundness for multilayer perceptrons.** If every hidden activation of
-`A : MLPSpec ℝ (L + 1)` is slope-restricted in `[α, β]` and the LipSDP matrix of the weight
-matrices of `θ` is positive semidefinite, then
-`‖A.realize θ x - A.realize θ x'‖₂² ≤ ρ ‖x - x'‖₂²`, with `‖·‖₂` the Euclidean norm. -/
+/-- *LipSDP soundness for multilayer perceptrons.* If every hidden activation of
+{lean}`A : MLPSpec ℝ (L + 1)` is slope-restricted in $`[\alpha, \beta]` and the LipSDP matrix of the
+weight matrices of {lean}`θ` is positive semidefinite, then
+$`\|\operatorname{realize}(A, \theta, x) - \operatorname{realize}(A, \theta, x')\|_2^2 \le \rho \|x - x'\|_2^2`,
+with $`\|\cdot\|_2` the Euclidean norm. -/
 theorem sum_sub_sq_realize_le_of_posSemidef_lipSDPMatrix {θ : A.Parameters}
     (hσ : ∀ j, SlopeRestricted α β (A.activation j))
     (hM : (A.lipSDPMatrix (fun i ↦ (θ i).1) α β ρ t).PosSemidef) (x x' : Fin (A.width 0) → ℝ) :
@@ -332,10 +354,11 @@ theorem sum_sub_sq_realize_le_of_posSemidef_lipSDPMatrix {θ : A.Parameters}
   -- the type of the input coordinates.
   exact key
 
-/-- **LipSDP Lipschitz bound for multilayer perceptrons.** If every hidden activation of
-`A : MLPSpec ℝ (L + 1)` is slope-restricted in `[α, β]` and the LipSDP matrix of the weight
-matrices of `θ` is positive semidefinite, then `A.realize θ` is
-`√ρ`-Lipschitz between Euclidean spaces, with `√ρ = Real.sqrt ρ`, which is `0` for `ρ < 0`. -/
+/-- *LipSDP Lipschitz bound for multilayer perceptrons.* If every hidden activation of
+{lean}`A : MLPSpec ℝ (L + 1)` is slope-restricted in $`[\alpha, \beta]` and the LipSDP matrix of the
+weight matrices of {lean}`θ` is positive semidefinite, then {lean}`A.realize θ` is
+$`\sqrt{\rho}`-Lipschitz between Euclidean spaces, with {lean}`√ρ = Real.sqrt ρ`, which is $`0` for
+$`\rho < 0`. -/
 theorem lipschitzWith_realize_of_posSemidef_lipSDPMatrix {θ : A.Parameters}
     (hσ : ∀ j, SlopeRestricted α β (A.activation j))
     (hM : (A.lipSDPMatrix (fun i ↦ (θ i).1) α β ρ t).PosSemidef) :
@@ -344,9 +367,10 @@ theorem lipschitzWith_realize_of_posSemidef_lipSDPMatrix {θ : A.Parameters}
   EuclideanSpace.lipschitzWith_toLp_of_sum_sub_sq_le (f := A.realize θ)
     (sum_sub_sq_realize_le_of_posSemidef_lipSDPMatrix hσ hM)
 
-/-- For one hidden layer, the quadratic form of the LipSDP matrix of `A : MLPSpec ℝ 2` at `z` is
-that of the one-hidden-layer LipSDP matrix `TauCeti.lipSDPMatrix (W 0) (W 1) α β ρ t'` at the
-pair of blocks of `z`, where `t' k = t ⟨0, k⟩`. -/
+/-- For one hidden layer, the quadratic form of the LipSDP matrix of {lean}`A : MLPSpec ℝ 2` at
+{lean}`z` is that of the one-hidden-layer LipSDP matrix
+{lean}`TauCeti.lipSDPMatrix (W 0) (W 1) α β ρ` applied to $`t'` at the pair of blocks of {lean}`z`,
+where $`t' k = t \langle0, k\rangle`. -/
 theorem dotProduct_mulVec_lipSDPMatrix_depth_two (A : MLPSpec ℝ 2) (W : A.Weights)
     (α β ρ : ℝ) (t : A.HiddenIndex → ℝ) (z : A.StackedIndex → ℝ) :
     z ⬝ᵥ (A.lipSDPMatrix W α β ρ t *ᵥ z) =
@@ -359,17 +383,17 @@ theorem dotProduct_mulVec_lipSDPMatrix_depth_two (A : MLPSpec ℝ 2) (W : A.Weig
   -- `(0 : Fin 1).succ = 1` and `(0 : Fin 1).castSucc = 0` of the layer indices.
   rfl
 
-/-- The stacked vector of `A : MLPSpec ℝ 2` whose input and hidden blocks are the two blocks of
-`v`. -/
+/-- The stacked vector of {lean}`A : MLPSpec ℝ 2` whose input and hidden blocks are the two blocks
+of {lean}`v`. -/
 private def depthTwoStack (A : MLPSpec ℝ 2)
     (v : Fin (A.width 0) ⊕ Fin (A.width 1) → ℝ) : A.StackedIndex → ℝ
   | ⟨0, k⟩ => v (Sum.inl k)
   | ⟨1, k⟩ => v (Sum.inr k)
 
-/-- **LipSDP for one hidden layer as a special case.** For `A : MLPSpec ℝ 2`, which has one
-hidden layer, the LipSDP matrix of `A` is positive semidefinite if and only if the
-one-hidden-layer LipSDP matrix `TauCeti.lipSDPMatrix (W 0) (W 1) α β ρ t'` is, where
-`t' k = t ⟨0, k⟩`. -/
+/-- *LipSDP for one hidden layer as a special case.* For {lean}`A : MLPSpec ℝ 2`, which has one
+hidden layer, the LipSDP matrix of {lean}`A` is positive semidefinite if and only if the
+one-hidden-layer LipSDP matrix {lean}`TauCeti.lipSDPMatrix (W 0) (W 1) α β ρ` applied to $`t'` is,
+where $`t' k = t \langle0, k\rangle`. -/
 theorem posSemidef_lipSDPMatrix_depth_two_iff (A : MLPSpec ℝ 2) (W : A.Weights)
     (α β ρ : ℝ) (t : A.HiddenIndex → ℝ) :
     (A.lipSDPMatrix W α β ρ t).PosSemidef ↔
@@ -395,7 +419,8 @@ section L2Operator
 
 open scoped Matrix.Norms.L2Operator
 
-/-- The weight `(β ^ 2) ^ (L - i) * ∏ m ≥ i, ‖W m‖ ^ 2` of layer `i` at the product point. -/
+/-- The weight {lean}`(β ^ 2) ^ (L - i) * ∏ m ≥ i, ‖W m‖ ^ 2` of layer {lean}`i` at the product
+point. -/
 private noncomputable def productWeight (W : A.Weights) (β : ℝ) (i : Fin (L + 1)) : ℝ :=
   (β ^ 2) ^ (L - i) * ∏ m with i ≤ m, ‖W m‖ ^ 2
 
@@ -429,10 +454,12 @@ private theorem productWeight_nonneg (W : A.Weights) (β : ℝ) (i : Fin (L + 1)
   positivity
 
 variable (A) in
-/-- **LipSDP is never worse than the product bound.** For the matrix parameters `α = 0` and
-`β`, the point `ρ = (β ^ 2) ^ L * ∏ m, ‖W m‖ ^ 2`, with the weight
-`(β ^ 2) ^ (L - 1 - j) * ∏ m ≥ j + 1, ‖W m‖ ^ 2` on the hidden layer `j + 1`, is feasible for
-the LipSDP matrix of `A : MLPSpec ℝ (L + 1)`, where `‖·‖` is the `ℓ²` operator norm. -/
+/-- *LipSDP is never worse than the product bound.* For the matrix parameters $`\alpha = 0` and
+{lean}`β`, the point $`\rho = (\beta^2)^L \prod_m \|W(m)\|^2`, with the weight
+$`(\beta^2)^{L - 1 - j} \prod_{m \ge j + 1} \|W(m)\|^2` on the hidden layer $`j + 1`, is feasible
+for the LipSDP matrix of {lean}`A : MLPSpec ℝ (L + 1)`, where $`\|\cdot\|` is the $`\mathcal{l}^2`
+operator norm.
+-/
 theorem posSemidef_lipSDPMatrix_product_bound (W : A.Weights) (β : ℝ) :
     (A.lipSDPMatrix W 0 β ((β ^ 2) ^ L * ∏ m, ‖W m‖ ^ 2)
       fun h ↦ (β ^ 2) ^ (L - 1 - h.1) * ∏ m with h.1.succ ≤ m, ‖W m‖ ^ 2).PosSemidef := by
@@ -470,15 +497,15 @@ theorem posSemidef_lipSDPMatrix_product_bound (W : A.Weights) (β : ℝ) :
 
 /-! ### Examples -/
 
-/-- For the depth-three network with all widths `1`, all weights `1` and ReLU activations, the
-point `ρ = 1`, `t = (1, 1)` is feasible: it is the product point for `β = 1`. -/
+/-- For the depth-three network with all widths $`1`, all weights $`1` and ReLU activations, the
+point $`\rho = 1`, $`t = (1, 1)` is feasible: it is the product point for $`\beta = 1`. -/
 private theorem posSemidef_lipSDPMatrix_relu_ones :
     (lipSDPMatrix (A := (⟨fun _ ↦ 1, fun _ s ↦ max 0 s⟩ : MLPSpec ℝ 3)) (fun _ ↦ 1) 0 1
       1 1).PosSemidef := by
   convert posSemidef_lipSDPMatrix_product_bound (⟨fun _ ↦ 1, fun _ s ↦ max 0 s⟩ : MLPSpec ℝ 3)
     (fun _ ↦ 1) 1 using 2 <;> simp [Pi.one_def]
 
-/-- The depth-three ReLU network with all widths `1` and all weights `1` is `1`-Lipschitz, for
+/-- The depth-three ReLU network with all widths $`1` and all weights $`1` is $`1`-Lipschitz, for
 all biases. -/
 example (θ : (⟨fun _ ↦ 1, fun _ s ↦ max 0 s⟩ : MLPSpec ℝ 3).Parameters)
     (hθ : ∀ i, (θ i).1 = 1) :
@@ -492,8 +519,8 @@ example (θ : (⟨fun _ ↦ 1, fun _ s ↦ max 0 s⟩ : MLPSpec ℝ 3).Parameter
 
 end L2Operator
 
-/-- When the output weight matrix vanishes, the point `ρ = 0`, `t = 0` is feasible: the LipSDP
-matrix is then `0`. -/
+/-- When the output weight matrix vanishes, the point $`\rho = 0`, $`t = 0` is feasible: the LipSDP
+matrix is then $`0`. -/
 example (W : A.Weights) (hW : W (Fin.last L) = 0) (α β : ℝ) :
     (A.lipSDPMatrix W α β 0 0).PosSemidef := by
   rw [lipSDPMatrix_eq_zero_of_last_eq_zero hW]

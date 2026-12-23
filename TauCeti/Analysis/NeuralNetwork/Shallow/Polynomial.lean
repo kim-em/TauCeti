@@ -19,15 +19,17 @@ import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Polynomial
 import TauCeti.Algebra.Polynomial.Eval.OnSet
 
+set_option doc.verso true
+
 /-!
 # The obstruction from polynomial activations
 
-If the activation is polynomial of degree at most `d`, then every network restricts to a
-polynomial of degree at most `d` along each line, regardless of the width. On a unit segment the
-monomial `t ↦ t^(d+1)` stays a positive uniform distance from all such polynomials, giving the
+If the activation is polynomial of degree at most $`d`, then every network restricts to a polynomial
+of degree at most $`d` along each line, regardless of the width. On a unit segment the monomial
+$`t \mapsto t^{d+1}` stays a positive uniform distance from all such polynomials, giving the
 necessity of nonpolynomial activations for universal approximation in a nontrivial space.
 
-See Allan Pinkus, *Approximation theory of the MLP model in neural networks*, Acta Numerica 8
+See Allan Pinkus, _Approximation theory of the MLP model in neural networks_, Acta Numerica 8
 (1999), the necessity argument after Theorem 3.1.
 -/
 
@@ -40,8 +42,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- With a polynomial activation of degree at most `d`, the restriction of any network along
-`t ↦ t • v` is a polynomial of degree at most `d`. -/
+/-- With a polynomial activation of degree at most {lean}`d`, the restriction of any network along
+$`t \mapsto t \cdot v` is a polynomial of degree at most {lean}`d`. -/
 theorem ShallowNet.exists_polynomial_eval_smul {m d : ℕ} (N : ShallowNet E m)
     {p : ℝ[X]} (hp : p.natDegree ≤ d) (v : E) :
     ∃ q : ℝ[X], q.natDegree ≤ d ∧ ∀ t : ℝ, N.eval (fun u => p.eval u) (t • v) = q.eval t := by
@@ -59,8 +61,8 @@ theorem ShallowNet.exists_polynomial_eval_smul {m d : ℕ} (N : ShallowNet E m)
   · simp only [ShallowNet.eval_apply, q, a, eval_add, eval_finsetSum, eval_C, eval_mul, eval_comp,
       eval_X, real_inner_smul_right, mul_comm t]
 
-/-- The monomial of degree `d + 1` has a positive uniform gap from the restrictions to the
-unit interval of networks using a polynomial activation of degree at most `d`. -/
+/-- The monomial of degree $`d + 1` has a positive uniform gap from the restrictions to the
+unit interval of networks using a polynomial activation of degree at most {lean}`d`. -/
 theorem exists_pos_forall_exists_le_abs_sub_shallowNetFunctions_smul {p : ℝ[X]} {d : ℕ}
     (hp : p.natDegree ≤ d) (v : E) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ g ∈ shallowNetFunctions (fun u => p.eval u) E,

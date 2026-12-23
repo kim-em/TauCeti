@@ -12,6 +12,8 @@ public import TauCeti.LinearAlgebra.AffineSpace.Triangle.Basic
 import TauCeti.Analysis.Normed.Affine.Generic
 import Mathlib.Analysis.Normed.Module.Convex
 
+set_option doc.verso true
+
 /-!
 # Centered triangles avoiding linear arrangements
 
@@ -20,10 +22,13 @@ its centroid, with vertices outside a prescribed countable union of proper linea
 through the centroid. This lets a triangle in a transverse slice avoid wall incidences at
 its vertices.
 
-Adapted from `Mei/Geometry/Affine/Triangle/Basic.lean` in
+Adapted from [Mei/Geometry/Affine/Triangle/Basic.lean][Basic] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`b8e87a259d4a511370e5f8365cc9bc604614d979` (Apache 2.0).
+[b8e87a259d4a511370e5f8365cc9bc604614d979][Mei-b8e87a2] (Apache 2.0).
 Original copyright (c) 2026 Mei contributors. Original author: Codex.
+
+[Basic]: https://github.com/yuma-mizuno-lean/Mei/blob/b8e87a259d4a511370e5f8365cc9bc604614d979/Mei/Geometry/Affine/Triangle/Basic.lean
+[Mei-b8e87a2]: https://github.com/yuma-mizuno-lean/Mei/tree/b8e87a259d4a511370e5f8365cc9bc604614d979
 -/
 
 public section

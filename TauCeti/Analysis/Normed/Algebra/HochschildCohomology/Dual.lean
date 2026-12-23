@@ -10,18 +10,20 @@ public import TauCeti.Analysis.Normed.Module.Dual.Bimodule
 public import TauCeti.RingTheory.CyclicCohomology.Continuous.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuous scalar cochains and bounded dual coefficients
 
-Currying the initial argument identifies continuous scalar `(n + 1)`-cochains with bounded
-`n`-cochains taking values in the continuous dual. The identification uses Mathlib's
-`ContinuousMultilinearMap.curryLeft` followed by `ContinuousLinearMap.flipMultilinear`;
-its inverse is `ContinuousMultilinearMap.flipLinear` followed by
-`ContinuousLinearMap.uncurryLeft`. Both directions are continuous linear equivalences,
-by `continuousMultilinearCurryLeftEquiv` and `ContinuousLinearMap.flipMultilinearEquiv`.
+Currying the initial argument identifies continuous scalar $`(n + 1)`-cochains with bounded
+$`n`-cochains taking values in the continuous dual. The identification uses Mathlib's
+{name}`ContinuousMultilinearMap.curryLeft` followed by {name}`ContinuousLinearMap.flipMultilinear`;
+its inverse is {name}`ContinuousMultilinearMap.flipLinear` followed by
+{name}`ContinuousLinearMap.uncurryLeft`. Both directions are continuous linear equivalences,
+by {name}`continuousMultilinearCurryLeftEquiv` and {name}`ContinuousLinearMap.flipMultilinearEquiv`.
 
-The dual coefficients have actions `(a · f)(x) = f(xa)` and `(f · a)(x) = f(ax)`, given by
-`ContinuousLinearMap.dualAction` applied to right and left multiplication respectively.
+The dual coefficients have actions $`(a \cdot f)(x) = f(xa)` and $`(f \cdot a)(x) = f(ax)`, given by
+{name}`ContinuousLinearMap.dualAction` applied to right and left multiplication respectively.
 We prove that currying intertwines every coface and the Hochschild differentials, and
 therefore preserves and reflects cocycles and actual coboundaries. No closure of the
 coboundary range is taken.
@@ -32,12 +34,12 @@ completeness nor a norm-one unit.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Chapter III, §1.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.8.
+* A. Connes, _Noncommutative Geometry_, Chapter III, §1.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.8.
 
 The coface comparison follows the algebraic argument in
-`TauCeti.RingTheory.HochschildCohomology.Dual`, with bounded dual actions in place of
-algebraic dual actions.
+{module -checked}`TauCeti.RingTheory.HochschildCohomology.Dual`, with bounded dual actions in place
+of algebraic dual actions.
 -/
 
 public section

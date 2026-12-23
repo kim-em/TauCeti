@@ -12,39 +12,44 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.RingTheory.DividedPowers.NormalOrdering
 import TauCeti.Topology.Algebra.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baker–Campbell–Hausdorff for a central commutator
 
-Let `A` be a complete normed algebra over a normed field `𝕂` which is itself a normed
-algebra over `ℚ`. This includes real and complex Banach algebras. If `⁅x, y⁆ = x * y - y * x`
-commutes with both `x` and `y`, the BCH formula is exact through degree two for all norms:
+Let $`A` be a complete normed algebra over a normed field $`\mathbb{K}` which is itself a normed
+algebra over $`\mathbb{Q}`. This includes real and complex Banach algebras. If
+$`[x, y] = x y - y x` commutes with both $`x` and $`y`, the BCH formula is exact through degree
+two for all norms:
 
-`exp x * exp y = exp (x + y + (2 : 𝕂)⁻¹ • ⁅x, y⁆)`.
+$`\exp(x) \exp(y) = \exp(x + y + 2^{-1} [x, y])`.
 
-* `Commute.exp_mul_exp_eq_exp_add_half_lie` combines the factors into a single exponential.
-* `Commute.exp_add_eq_mul_exp_neg_half_lie` separates the exponential of the sum.
-* `Commute.exp_mul_exp_eq_exp_lie_mul` exchanges the factors (the Weyl relation), and
-  `Commute.exp_mul_exp_mul_exp_neg_mul_exp_neg` evaluates their group commutator.
+* {forward}`Commute.exp_mul_exp_eq_exp_add_half_lie` combines the factors into a single exponential.
+* {forward}`Commute.exp_add_eq_mul_exp_neg_half_lie` separates the exponential of the sum.
+* {forward}`Commute.exp_mul_exp_eq_exp_lie_mul` exchanges the factors (the Weyl relation), and
+  {forward}`Commute.exp_mul_exp_mul_exp_neg_mul_exp_neg` evaluates their group commutator.
 
-If just `x` commutes with the bracket, moving `y` past each divided power in the exponential
-series gives `exp x * y = (y + ⁅x, y⁆) * exp x` (`Commute.semiconjBy_exp_add_lie`).
-This holds in any Hausdorff topological ring with a rational algebra structure. In a complete
-normed rational algebra it gives the conjugation formula `Commute.exp_mul_mul_exp_neg_eq_add_lie`.
+If just $`x` commutes with the bracket, moving $`y` past each divided power in the exponential
+series gives $`\exp(x) y = (y + [x, y]) \exp(x)` ({forward}`Commute.semiconjBy_exp_add_lie`). This
+holds in any Hausdorff topological ring with a rational algebra structure. In a complete normed
+rational algebra it gives the conjugation formula {forward}`Commute.exp_mul_mul_exp_neg_eq_add_lie`.
 The Weyl relation and group commutator formula also use only rational scalars.
 
-For a complete normed algebra over a nontrivially normed field with continuous rational
-scalar multiplication, the same one-sided commutation gives the derivative of
-`t ↦ exp (t • x) * exp (t • y)` in `Commute.hasDerivAt_exp_smul_mul_exp_smul`.
+For a complete normed algebra over a nontrivially normed field with continuous rational scalar
+multiplication, the same one-sided commutation gives the derivative of
+$`t \mapsto \exp (t \cdot x) \cdot \exp (t \cdot y)` in
+{forward}`Commute.hasDerivAt_exp_smul_mul_exp_smul`.
 
 For the product formula we extend the rational scalars to real scalars and compare endpoints
 of a curve with zero derivative. This avoids taking a logarithm or summing the general BCH series.
 
 ## References
 
-* F. Hausdorff, *Die symbolische Exponentialformel in der Gruppentheorie* (1906),
+* F. Hausdorff, _Die symbolische Exponentialformel in der Gruppentheorie_ (1906),
   for the formal exponential formula.
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Theorem 3.34 in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Theorem 3.34 in
   the author's online edition, for the local BCH formula.
 -/
 
@@ -63,8 +68,8 @@ open TauCeti.Associative
 variable [Ring A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A] [Algebra ℚ A]
   {x y : A}
 
-/-- Moving `exp x` past `y` translates `y` by the bracket when `x` commutes with it.
-No summability assumption is needed, since both sides vanish if the series diverges. -/
+/-- Moving $`\exp x` past {lean}`y` translates {lean}`y` by the bracket when {lean}`x` commutes with
+it. No summability assumption is needed, since both sides vanish if the series diverges. -/
 theorem Commute.semiconjBy_exp_add_lie (hx : Commute x ⁅x, y⁆) :
     SemiconjBy (expA x) y (y + ⁅x, y⁆) := by
   simp only [NormedSpace.exp_eq_tsum_rat, ← dividedPower_def]
@@ -88,7 +93,8 @@ section Rat
 
 variable [NormedAlgebra ℚ A]
 
-/-- If `x` commutes with `⁅x, y⁆`, conjugation by `exp x` adds the bracket to `y`. -/
+/-- If {lean}`x` commutes with {lean}`⁅x, y⁆`, conjugation by $`\exp x` adds the bracket to
+{lean}`y`. -/
 theorem Commute.exp_mul_mul_exp_neg_eq_add_lie (hx : Commute x ⁅x, y⁆) :
     expA x * y * expA (-x) = y + ⁅x, y⁆ := by
   let := invertibleExp x
@@ -114,7 +120,7 @@ end Rat
 
 variable {𝕂 : Type*} [NontriviallyNormedField 𝕂] [ContinuousSMul ℚ 𝕂] [NormedAlgebra 𝕂 A] in
 attribute [local instance 100] LieRing.ofAssociativeRing in
-/-- The derivative of the product of two exponential curves when `x` commutes with
+/-- The derivative of the product of two exponential curves when {lean}`x` commutes with
 the bracket. The coefficient of the product is affine in time. -/
 theorem Commute.hasDerivAt_exp_smul_mul_exp_smul (hx : Commute x ⁅x, y⁆) (t : 𝕂) :
     HasDerivAt (fun s : 𝕂 ↦ expA (s • x) * expA (s • y))
@@ -131,7 +137,7 @@ theorem Commute.hasDerivAt_exp_smul_mul_exp_smul (hx : Commute x ⁅x, y⁆) (t 
 
 variable (𝕂 : Type*) [NormedField 𝕂] [NormedAlgebra ℚ 𝕂] [NormedAlgebra 𝕂 A]
 
-/-- **Baker–Campbell–Hausdorff** when the bracket commutes with both exponents.
+/-- *Baker–Campbell–Hausdorff* when the bracket commutes with both exponents.
 The formula holds for arbitrary norms. -/
 theorem Commute.exp_mul_exp_eq_exp_add_half_lie (hx : Commute x ⁅x, y⁆) (hy : Commute y ⁅x, y⁆) :
     expA x * expA y = expA (x + y + (2 : 𝕂)⁻¹ • ⁅x, y⁆) := by
@@ -158,7 +164,7 @@ theorem Commute.exp_mul_exp_eq_exp_add_half_lie (hx : Commute x ⁅x, y⁆) (hy 
   rw [exp_add_of_commute (hc.smul_right _)]
   simpa using TauCeti.is_const_of_hasDerivAt_zero hd 1 0
 
-/-- **Disentangling formula** for the exponential of a sum when the bracket commutes
+/-- *Disentangling formula* for the exponential of a sum when the bracket commutes
 with both summands. The correction has the opposite sign from the BCH product. -/
 theorem Commute.exp_add_eq_mul_exp_neg_half_lie (hx : Commute x ⁅x, y⁆) (hy : Commute y ⁅x, y⁆) :
     expA (x + y) = expA x * expA y * expA (-(2 : 𝕂)⁻¹ • ⁅x, y⁆) := by

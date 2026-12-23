@@ -13,26 +13,31 @@ import TauCeti.Analysis.LaplaceTransform.Elementary
 import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin integrals of powers and logarithms
 
-On `(1, ∞)`, the integral of `y ^ p * (log y) ^ k` converges absolutely exactly when
-`Re p < -1`, and is `k! / (-(p + 1)) ^ (k + 1)`. With `y = exp u` the integrand,
+On $`(1, \infty)`, the integral of $`y^p \cdot (\log y)^k` converges absolutely exactly when
+$`\operatorname{Re} p < -1`, and is $`k! / (-(p + 1))^{k + 1}`. With $`y = \exp u` the integrand,
 including the Jacobian, becomes an exponentially damped monomial. The affine-logarithm
-case evaluates the elementary terms in smoothed prime sums: `y * (c - log y)` at a pole at
-one and `a + b * log y` for the contribution at zero.
+case evaluates the elementary terms in smoothed prime sums: $`y \cdot (c - \log y)` at a pole at
+one and $`a + b \cdot \log y` for the contribution at zero.
 
-On `(0, 1]` the substitution `y ↦ y⁻¹` turns the same integral, for `-1 < Re p`, into
-`(-1) ^ k * k! / (p + 1) ^ (k + 1)`. For every `p ≠ -1`, the integral over `[ε, 1]` differs from
-this closed form by at most
-`ε ^ (Re p + 1) * k! * (1 + |log ε|) ^ k * max 1 ‖p + 1‖⁻¹ ^ k / ‖p + 1‖`, by integration by
-parts in `k`; the bound decays like `1 / ‖p + 1‖` as `‖p + 1‖ → ∞`. When `-1 < Re p` the closed
-form is the integral over `(0, 1]`, so this bounds the effect of the truncation.
+On $`(0, 1]` the substitution $`y \mapsto y^{-1}` turns the same integral, for
+$`-1 < \operatorname{Re} p`, into $`(-1)^k \cdot k! / (p + 1)^{k + 1}`. For every $`p \ne -1`, the
+integral over $`[\varepsilon, 1]` differs from this closed form by at most
+$`\varepsilon^{\operatorname{Re} p + 1} \cdot k! \cdot (1 + |\log \varepsilon|)^k \cdot \max(1, \|p + 1\|^{-1})^k / \|p + 1\|`,
+by integration by parts in $`k`; the bound decays like $`1 / \|p + 1\|` as $`\|p + 1\| \to \infty`.
+When $`-1 < \operatorname{Re} p` the closed form is the integral over $`(0, 1]`, so this bounds the
+effect of the truncation.
 
-The main-term application occurs in Levent Alpöge's `Deduction.mellin_Gchi_modOne`
-(<https://github.com/leanprover-community/riemann-hypothesis>). Here the evaluation uses the
-one-sided Laplace transform of a monomial, for arbitrary complex power and natural log degree.
+The main-term application occurs in Levent Alpöge's Mellin-transform lemma for $`G_\chi` modulo one
+in the Deduction namespace ({url}`https://github.com/leanprover-community/riemann-hypothesis`). Here
+the evaluation uses the one-sided Laplace transform of a monomial, for arbitrary complex power and
+natural log degree.
 -/
 
 public section
@@ -50,7 +55,7 @@ private theorem powerLog_exp_pullback (p : ℂ) (k : ℕ) (u : ℝ) :
   ring
 
 /-- The upper-tail logarithmic moment of a complex power is absolutely convergent exactly when
-its power has real part strictly below `-1`. -/
+its power has real part strictly below $`-1`. -/
 @[simp]
 theorem integrableOn_cpow_mul_log_pow_Ioi_one_iff (p : ℂ) (k : ℕ) :
     IntegrableOn (fun y : ℝ ↦ (y : ℂ) ^ p * (Real.log y : ℂ) ^ k) (Ioi 1) ↔
@@ -77,8 +82,8 @@ theorem integrableOn_cpow_mul_log_pow_Ioi_one_iff (p : ℂ) (k : ℕ) :
       linarith
     simpa only [neg_neg, smul_eq_mul] using (hasLaplace_pow k hs).integrableOn
 
-/-- For `Re p < -1`, the integral of `y ^ p * (log y) ^ k` over `(1, ∞)` is
-`k! / (-(p + 1)) ^ (k + 1)`. -/
+/-- For $`\operatorname{Re} p < -1`, the integral of $`y^p \cdot (\log y)^k` over $`(1, \infty)` is
+$`k! / (-(p + 1))^{k + 1}`. -/
 theorem integral_cpow_mul_log_pow_Ioi_one {p : ℂ} (hp : p.re < -1) (k : ℕ) :
     ∫ y in Ioi (1 : ℝ), (y : ℂ) ^ p * (Real.log y : ℂ) ^ k =
       (k.factorial : ℂ) / (-(p + 1)) ^ (k + 1) := by
@@ -95,8 +100,8 @@ private theorem cpow_mul_affine_log_eq (p a b : ℂ) (y : ℝ) :
   simp only [pow_zero, pow_one, mul_one]
   ring
 
-/-- An affine polynomial in `log y`, multiplied by a complex power with real part less than
-`-1`, is integrable over `(1, ∞)`. -/
+/-- An affine polynomial in $`\log y`, multiplied by a complex power with real part less than
+$`-1`, is integrable over $`(1, \infty)`. -/
 theorem integrableOn_cpow_mul_affine_log_Ioi_one (a b : ℂ) {p : ℂ} (hp : p.re < -1) :
     IntegrableOn (fun y : ℝ ↦ (y : ℂ) ^ p * (a + b * (Real.log y : ℂ))) (Ioi 1) := by
   have h0 := (integrableOn_cpow_mul_log_pow_Ioi_one_iff p 0).mpr hp
@@ -104,8 +109,8 @@ theorem integrableOn_cpow_mul_affine_log_Ioi_one (a b : ℂ) {p : ℂ} (hp : p.r
   exact ((h0.const_mul a).add (h1.const_mul b)).congr (.of_forall fun y ↦
     (cpow_mul_affine_log_eq p a b y).symm)
 
-/-- The upper-tail integral of a complex power times `a + b * log y` is the sum of a simple
-and a double reciprocal power at `p = -1`. -/
+/-- The upper-tail integral of a complex power times $`a + b \cdot \log y` is the sum of a simple
+and a double reciprocal power at $`p = -1`. -/
 theorem integral_cpow_mul_affine_log_Ioi_one (a b : ℂ) {p : ℂ} (hp : p.re < -1) :
     ∫ y in Ioi (1 : ℝ), (y : ℂ) ^ p * (a + b * (Real.log y : ℂ)) =
       a / (-(p + 1)) + b / (-(p + 1)) ^ 2 := by
@@ -116,7 +121,7 @@ theorem integral_cpow_mul_affine_log_Ioi_one (a b : ℂ) {p : ℂ} (hp : p.re < 
     integral_cpow_mul_log_pow_Ioi_one hp 0, integral_cpow_mul_log_pow_Ioi_one hp 1]
   simp [div_eq_mul_inv]
 
-/-! ### Lower integrals over `(0, 1]` and `[ε, 1]` -/
+/-! ## Lower integrals over $`(0, 1]` and $`[\varepsilon, 1]` -/
 
 private theorem cpow_mul_log_pow_comp_inv (p : ℂ) (k : ℕ) (y : ℝ) :
     (y : ℂ) ^ (-(p + 1) - 1) * (Real.log y⁻¹ : ℂ) ^ k =
@@ -124,7 +129,8 @@ private theorem cpow_mul_log_pow_comp_inv (p : ℂ) (k : ℕ) (y : ℝ) :
   rw [Real.log_inv, ofReal_neg, neg_pow, show -(p + 1) - 1 = -p - 2 by ring]
   ring
 
-/-- For `-1 < Re p`, `y ↦ y ^ p * (log y) ^ k` is integrable on `(0, 1]`. -/
+/-- For $`-1 < \operatorname{Re} p`, $`y \mapsto y^p \cdot (\log y)^k` is integrable on $`(0, 1]`.
+-/
 theorem integrableOn_cpow_mul_log_pow_Ioc_zero_one {p : ℂ} (hp : -1 < p.re) (k : ℕ) :
     IntegrableOn (fun y : ℝ ↦ (y : ℂ) ^ p * (Real.log y : ℂ) ^ k) (Ioc 0 1) := by
   have h := (integrableOn_Ioc_cpow_smul_iff_integrableOn_Ioi_comp_inv
@@ -135,8 +141,8 @@ theorem integrableOn_cpow_mul_log_pow_Ioc_zero_one {p : ℂ} (hp : -1 < p.re) (k
       linarith
   simpa only [add_sub_cancel_right, smul_eq_mul] using h
 
-/-- For `-1 < Re p`, the integral of `y ^ p * (log y) ^ k` over `(0, 1]` is
-`(-1) ^ k * k! / (p + 1) ^ (k + 1)`. -/
+/-- For $`-1 < \operatorname{Re} p`, the integral of $`y^p \cdot (\log y)^k` over $`(0, 1]` is
+$`(-1)^k \cdot k! / (p + 1)^{k + 1}`. -/
 theorem integral_cpow_mul_log_pow_Ioc_zero_one {p : ℂ} (hp : -1 < p.re) (k : ℕ) :
     ∫ y in Ioc (0 : ℝ) 1, (y : ℂ) ^ p * (Real.log y : ℂ) ^ k =
       (-1) ^ k * k.factorial / (p + 1) ^ (k + 1) := by
@@ -148,21 +154,22 @@ theorem integral_cpow_mul_log_pow_Ioc_zero_one {p : ℂ} (hp : -1 < p.re) (k : �
   congr 3
   ring
 
-/-- On a set avoiding `0`, `y ↦ y ^ p * (log y) ^ k` is continuous. -/
+/-- On a set avoiding $`0`, $`y \mapsto y^p \cdot (\log y)^k` is continuous. -/
 theorem continuousOn_cpow_mul_log_pow (p : ℂ) (k : ℕ) {s : Set ℝ} (h : (0 : ℝ) ∉ s) :
     ContinuousOn (fun y : ℝ ↦ (y : ℂ) ^ p * (Real.log y : ℂ) ^ k) s := fun _ hy ↦
   ((continuousAt_ofReal_cpow_const _ _ (Or.inr (ne_of_mem_of_not_mem hy h))).mul
     ((continuous_ofReal.continuousAt.comp
       (Real.continuousAt_log (ne_of_mem_of_not_mem hy h))).pow k)).continuousWithinAt
 
-/-- On an interval avoiding `0`, `y ↦ y ^ p * (log y) ^ k` is interval integrable. -/
+/-- On an interval avoiding $`0`, $`y \mapsto y^p \cdot (\log y)^k` is interval integrable. -/
 theorem intervalIntegrable_cpow_mul_log_pow (p : ℂ) (k : ℕ) {a b : ℝ}
     (h : (0 : ℝ) ∉ uIcc a b) :
     IntervalIntegrable (fun y : ℝ ↦ (y : ℂ) ^ p * (Real.log y : ℂ) ^ k) volume a b :=
   (continuousOn_cpow_mul_log_pow p k h).intervalIntegrable
 
-/-- Integration by parts on `[ε, 1]` lowers the power of the logarithm in
-`∫ y in ε..1, y ^ p * (log y) ^ (k + 1)` by one, at the cost of the boundary term at `ε`. -/
+/-- Integration by parts on $`[\varepsilon, 1]` lowers the power of the logarithm in
+{lean}`∫ y in ε..1, y ^ p * (log y) ^ (k + 1)` by one, at the cost of the boundary term at
+{lean}`ε`. -/
 theorem intervalIntegral_cpow_mul_log_pow_succ {p : ℂ} (hp : p ≠ -1) {ε : ℝ} (hε : 0 < ε)
     (k : ℕ) :
     ∫ y in ε..1, (y : ℂ) ^ p * (Real.log y : ℂ) ^ (k + 1) =
@@ -199,9 +206,10 @@ theorem intervalIntegral_cpow_mul_log_pow_succ {p : ℂ} (hp : p ≠ -1) {ε : �
   simp only [Real.log_one, ofReal_zero, zero_pow (Nat.succ_ne_zero k), zero_mul, zero_sub]
   ring
 
-/-- The arithmetic step of the induction in `Complex.norm_intervalIntegral_cpow_mul_log_pow_sub_le`:
-`x ^ (k + 1) a + (k + 1) m (a k! (1 + x) ^ k m ^ k) ≤ a (k + 1)! (1 + x) ^ (k + 1) m ^ (k + 1)`
-for `a, x ≥ 0` and `m ≥ 1`. -/
+/-- The arithmetic step of the induction in
+{forward}`Complex.norm_intervalIntegral_cpow_mul_log_pow_sub_le`:
+$`x^{k + 1} a + (k + 1) m (a k! (1 + x)^k m^k) \le a (k + 1)! (1 + x)^{k + 1} m^{k + 1}` for
+$`a, x \ge 0` and $`m \ge 1`. -/
 private theorem pow_succ_mul_add_le {a x m : ℝ} (ha : 0 ≤ a) (hx : 0 ≤ x) (hm : 1 ≤ m) (k : ℕ) :
     x ^ (k + 1) * a + (k + 1) * m * (a * k.factorial * (1 + x) ^ k * m ^ k) ≤
       a * (k + 1).factorial * (1 + x) ^ (k + 1) * m ^ (k + 1) := by
@@ -218,11 +226,12 @@ private theorem pow_succ_mul_add_le {a x m : ℝ} (ha : 0 ≤ a) (hx : 0 ≤ x) 
       push_cast [Nat.factorial_succ]
       ring
 
-/-- For every `ε > 0` and every `p ≠ -1`, the integral of `y ^ p * (log y) ^ k` over `[ε, 1]`
-differs from the closed form `(-1) ^ k * k! / (p + 1) ^ (k + 1)` by at most
-`ε ^ (Re p + 1) * k! * (1 + |log ε|) ^ k * max 1 ‖p + 1‖⁻¹ ^ k / ‖p + 1‖`. When `-1 < Re p` the
-closed form is the integral over `(0, 1]` (`Complex.integral_cpow_mul_log_pow_Ioc_zero_one`), so
-this bounds the error of truncating that integral to `[ε, 1]`. -/
+/-- For every $`\varepsilon > 0` and every $`p \ne -1`, the integral of $`y^p \cdot (\log y)^k` over
+$`[\varepsilon, 1]` differs from the closed form $`(-1)^k \cdot k! / (p + 1)^{k + 1}` by at most
+$`\varepsilon^{\operatorname{Re} p + 1} \cdot k! \cdot (1 + |\log \varepsilon|)^k \cdot \max(1, \|p + 1\|^{-1})^k / \|p + 1\|`.
+When $`-1 < \operatorname{Re} p` the closed form is the integral over $`(0, 1]`
+({name}`Complex.integral_cpow_mul_log_pow_Ioc_zero_one`), so this bounds the error of truncating
+that integral to $`[\varepsilon, 1]`. -/
 theorem norm_intervalIntegral_cpow_mul_log_pow_sub_le {p : ℂ} (hp : p ≠ -1) {ε : ℝ}
     (hε : 0 < ε) (k : ℕ) :
     ‖(∫ y in ε..1, (y : ℂ) ^ p * (Real.log y : ℂ) ^ k) -

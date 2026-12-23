@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Interpolation.CompatibleCouple
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport
 
+set_option doc.verso true
+
 /-!
 # Measurable functions valued in the intersection of a compatible couple
 

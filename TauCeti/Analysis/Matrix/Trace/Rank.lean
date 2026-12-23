@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Trace.OpNorm
 public import TauCeti.Analysis.Matrix.EuclideanLin
 
+set_option doc.verso true
+
 /-!
 # Rank-sensitive trace bounds for matrices
 
@@ -15,8 +17,8 @@ The absolute value of the trace of an arbitrary real or complex matrix is at mos
 times its Euclidean operator norm. No normality is required. This gives dimension-independent
 trace estimates for low-rank differences, in particular differences of Hermitian resolvents.
 
-The estimate is transported from
-`ContinuousLinearMap.norm_traceCLM_le_finrank_range_mul` through `Matrix.toEuclideanCLM`.
+The estimate is transported from {name}`ContinuousLinearMap.norm_traceCLM_le_finrank_range_mul`
+through {name}`Matrix.toEuclideanCLM`.
 -/
 
 public section

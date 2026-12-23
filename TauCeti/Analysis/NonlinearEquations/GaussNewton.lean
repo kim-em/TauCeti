@@ -14,50 +14,56 @@ import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Calculus.MeanValue.Quadratic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss–Newton method
 
-Let `E`, `F` be finite-dimensional real inner product spaces and `f : E → F`. The Gauss–Newton
-map `gaussNewtonMap f x = x - f'(x)⁺ f(x)` replaces the inverse of the derivative in the Newton
-map by the Moore–Penrose inverse `LinearMap.moorePenroseInverse`, and `gaussNewtonSeq` iterates it.
-At points where `f` is differentiable, its fixed points are the solutions of the normal equations
-`f'(x)* f(x) = 0`, the stationary points of `‖f‖²`.
+Let $`E`, $`F` be finite-dimensional real inner product spaces and $`f : E \to F`. The Gauss–Newton
+map $`\operatorname{gaussNewtonMap}(f, x) = x - f'(x)^+ f(x)` replaces the inverse of the derivative
+in the Newton map by the Moore–Penrose inverse {name}`LinearMap.moorePenroseInverse`, and
+{forward (full := TauCeti.gaussNewtonSeq)}`gaussNewtonSeq` iterates it. At points where $`f` is
+differentiable, its fixed points are the solutions of the normal equations $`f'(x)^* f(x) = 0`, the
+stationary points of $`\|f\|^2`.
 
-On a convex set `D` on which the derivative `f'` is injective and satisfies the affine-covariant
-condition `‖f'(x)⁺ (f'(y) - f'(x)) (y - x)‖ ≤ ω ‖y - x‖²`, and with the incompatibility condition
-`‖f'(x)⁺ f(x⋆)‖ ≤ κ ‖x - x⋆‖` at a point `x⋆ ∈ D`, one step satisfies
-`‖x₊ - x⋆‖ ≤ (ω / 2) ‖x - x⋆‖² + κ ‖x - x⋆‖`. If `x₀ ∈ D`,
-`ρ = ‖x₀ - x⋆‖ < 2 (1 - κ) / ω` and `B(x⋆, ρ) ⊆ D`, the iterates stay in `D` and converge
-to `x⋆` (for this, `D` need not be convex). Also, `x⋆` is the only fixed point in
-`D ∩ B(x⋆, 2 (1 - κ) / ω)`.
+On a convex set $`D` on which the derivative $`f'` is injective and satisfies the affine-covariant
+condition $`\|f'(x)^+ (f'(y) - f'(x)) (y - x)\| \le \omega \|y - x\|^2`, and with the
+incompatibility condition $`\|f'(x)^+ f(x^\star)\| \le \kappa \|x - x^\star\|` at a point
+$`x^\star \in D`, one step satisfies
+$`\|x_+ - x^\star\| \le (\omega / 2) \|x - x^\star\|^2 + \kappa \|x - x^\star\|`. If $`x_0 \in D`,
+$`\rho = \|x_0 - x^\star\| < 2 (1 - \kappa) / \omega` and $`B(x^\star, \rho) \subseteq D`, the
+iterates stay in $`D` and converge to $`x^\star` (for this, $`D` need not be convex). Also,
+$`x^\star` is the only fixed point in $`D \cap B(x^\star, 2 (1 - \kappa) / \omega)`.
 
 The one-step estimate applies the remainder estimate
-`ContinuousLinearMap.norm_apply_sub_sub_le_of_affineCovariant` with `A = f'(x)⁺`, using
-`f'(x)⁺ f'(x) = 1` for injective `f'(x)`.
+{name}`ContinuousLinearMap.norm_apply_sub_sub_le_of_affineCovariant` with $`A = f'(x)^+`, using
+$`f'(x)^+ f'(x) = 1` for injective $`f'(x)`.
 
 ## Main definitions
 
-* `TauCeti.gaussNewtonMap f`: the Gauss–Newton map `x ↦ x - f'(x)⁺ f(x)`.
-* `TauCeti.gaussNewtonSeq f x₀`: the Gauss–Newton iterates from `x₀`.
+* {forward}`TauCeti.gaussNewtonMap` $`f`: the Gauss–Newton map $`x \mapsto x - f'(x)^+ f(x)`.
+* {forward}`TauCeti.gaussNewtonSeq` $`f` $`x_0`: the Gauss–Newton iterates from $`x_0`.
 
 ## Main results
 
-* `TauCeti.gaussNewtonMap_eq_self_iff`: at a point where `f` has a derivative, the fixed-point
-  condition is equivalent to the normal equations.
-* `TauCeti.norm_gaussNewtonMap_sub_le`: the one-step estimate.
-* `TauCeti.gaussNewtonSeq_tendsto`: local convergence.
-* `TauCeti.eq_of_gaussNewtonMap_eq_self`: local uniqueness of the fixed point.
+* {forward}`TauCeti.gaussNewtonMap_eq_self_iff`: at a point where $`f` has a derivative, the
+  fixed-point condition is equivalent to the normal equations.
+* {forward}`TauCeti.norm_gaussNewtonMap_sub_le`: the one-step estimate.
+* {forward}`TauCeti.gaussNewtonSeq_tendsto`: local convergence.
+* {forward}`TauCeti.eq_of_gaussNewtonMap_eq_self`: local uniqueness of the fixed point.
 
 ## References
 
-* P. Deuflhard, A. Hohmann, *Numerical Analysis in Modern Scientific Computing: An Introduction*,
+* P. Deuflhard, A. Hohmann, _Numerical Analysis in Modern Scientific Computing: An Introduction_,
   2nd ed., Texts in Applied Mathematics 43, Springer, 2003, Section 4.3.2, (4.12)–(4.15) and
   Theorem 4.14, pp. 94–95.
 
-The one-step estimate follows `norm_gaussNewtonStep_sub_le` of B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>), file
-`NASC/NonlinearEquations/GaussNewtonAndContinuation.lean`, there with an abstract left inverse of a
+The one-step estimate follows the one-step lemma of B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), file
+NASC/NonlinearEquations/GaussNewtonAndContinuation.lean, there with an abstract left inverse of a
 globally differentiable map.
 -/
 
@@ -71,26 +77,27 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The **Gauss–Newton map** `x ↦ x - f'(x)⁺ f(x)`, with the Moore–Penrose inverse
-`LinearMap.moorePenroseInverse` of the derivative. -/
+/-- The *Gauss–Newton map* $`x \mapsto x - f'(x)^+ f(x)`, with the Moore–Penrose inverse
+{name}`LinearMap.moorePenroseInverse` of the derivative. -/
 noncomputable def gaussNewtonMap (f : E → F) (x : E) : E :=
   x - ((fderiv ℝ f x : E →L[ℝ] F) : E →ₗ[ℝ] F).moorePenroseInverse (f x)
 
-/-- The formula for one Gauss–Newton step at `x`. -/
+/-- The formula for one Gauss–Newton step at {lean}`x`. -/
 theorem gaussNewtonMap_def (f : E → F) (x : E) :
     gaussNewtonMap f x = x - ((fderiv ℝ f x : E →L[ℝ] F) : E →ₗ[ℝ] F).moorePenroseInverse (f x) :=
   gaussNewtonMap.eq_def f x
 
-/-- The **Gauss–Newton iterates** `x_k = G^k(x₀)` of the Gauss–Newton map `G`. -/
+/-- The *Gauss–Newton iterates* $`x_k = G^k(x_0)` of the Gauss–Newton map $`G`. -/
 noncomputable def gaussNewtonSeq (f : E → F) (x₀ : E) (k : ℕ) : E :=
   (gaussNewtonMap f)^[k] x₀
 
-/-- The Gauss–Newton iterate of index `k` is the `k`-th iterate of the Gauss–Newton map. -/
+/-- The Gauss–Newton iterate of index {lean}`k` is the {lean}`k`-th iterate of the Gauss–Newton map.
+-/
 theorem gaussNewtonSeq_def (f : E → F) (x₀ : E) (k : ℕ) :
     gaussNewtonSeq f x₀ k = (gaussNewtonMap f)^[k] x₀ :=
   gaussNewtonSeq.eq_def f x₀ k
 
-/-- The Gauss–Newton sequence starts at `x₀`. -/
+/-- The Gauss–Newton sequence starts at {lean}`x₀`. -/
 @[simp] theorem gaussNewtonSeq_zero (f : E → F) (x₀ : E) : gaussNewtonSeq f x₀ 0 = x₀ := by
   simp only [gaussNewtonSeq_def, Function.iterate_zero_apply]
 
@@ -99,9 +106,9 @@ theorem gaussNewtonSeq_def (f : E → F) (x₀ : E) (k : ℕ) :
     gaussNewtonSeq f x₀ (k + 1) = gaussNewtonMap f (gaussNewtonSeq f x₀ k) := by
   simp only [gaussNewtonSeq_def, Function.iterate_succ_apply']
 
-/-- **Fixed points of the Gauss–Newton map** (Deuflhard–Hohmann, p. 94). At a point where `f`
-has derivative `f'x`, the Gauss–Newton map fixes `x` if and only if the normal equations
-`f'x* f(x) = 0` hold. -/
+/-- *Fixed points of the Gauss–Newton map* (Deuflhard–Hohmann, p. 94). At a point where {lean}`f`
+has derivative {lean}`f'x`, the Gauss–Newton map fixes {lean}`x` if and only if the normal equations
+{lean}`ContinuousLinearMap.adjoint f'x (f x) = 0` hold. -/
 theorem gaussNewtonMap_eq_self_iff {f : E → F} {f'x : E →L[ℝ] F} {x : E}
     (hf : HasFDerivAt f f'x x) :
     gaussNewtonMap f x = x ↔ ContinuousLinearMap.adjoint f'x (f x) = 0 := by
@@ -109,11 +116,12 @@ theorem gaussNewtonMap_eq_self_iff {f : E → F} {f'x : E →L[ℝ] F} {x : E}
     ContinuousLinearMap.adjoint_toLinearMap]
   simp only [ContinuousLinearMap.coe_coe]
 
-/-- **The one-step estimate of Gauss–Newton** (Deuflhard–Hohmann, (4.15) in the proof of
-Theorem 4.14). Let `D` be convex, `f` have injective derivative `f' x` at every `x ∈ D`, with
-`‖f'(x)⁺ (f'(y) - f'(x)) (y - x)‖ ≤ ω ‖y - x‖²` and `‖f'(x)⁺ f(x⋆)‖ ≤ κ ‖x - x⋆‖` on `D`, where
-`x⋆ ∈ D`. Then `‖x₊ - x⋆‖ ≤ (ω / 2) ‖x - x⋆‖² + κ ‖x - x⋆‖` for the Gauss–Newton step
-`x₊` from `x ∈ D`. -/
+/-- *The one-step estimate of Gauss–Newton* (Deuflhard–Hohmann, (4.15) in the proof of Theorem
+4.14). Let {lean}`D` be convex, {lean}`f` have injective derivative {lean}`f' x` at every
+$`x \in D`, with $`\|f'(x)^+ (f'(y) - f'(x)) (y - x)\| \le \omega \|y - x\|^2` and
+$`\|f'(x)^+ f(x^\star)\| \le \kappa \|x - x^\star\|` on {lean}`D`, where $`x^\star \in D`. Then
+$`\|x_+ - x^\star\| \le (\omega / 2) \|x - x^\star\|^2 + \kappa \|x - x^\star\|` for the
+Gauss–Newton step $`x_+` from $`x \in D`. -/
 theorem norm_gaussNewtonMap_sub_le {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E} {ω κ : ℝ}
     {xStar : E} (hDc : Convex ℝ D) (hf : ∀ x ∈ D, HasFDerivAt f (f' x) x)
     (hinj : ∀ x ∈ D, Function.Injective (f' x))
@@ -140,8 +148,8 @@ theorem norm_gaussNewtonMap_sub_le {f : E → F} {f' : E → E →L[ℝ] F} {D :
   rw [h1]
   exact (norm_sub_le _ _).trans (add_le_add key (hκ x hx))
 
-/-- With a negative constant `ω`, the affine-covariant condition forces any two points of `D` to
-coincide. -/
+/-- With a negative constant {lean}`ω`, the affine-covariant condition forces any two points of
+{lean}`D` to coincide. -/
 private theorem eq_of_affineCovariant_of_neg {f' : E → E →L[ℝ] F} {D : Set E} {ω : ℝ}
     (hcov : ∀ x ∈ D, ∀ y ∈ D,
       ‖((f' x : E →L[ℝ] F) : E →ₗ[ℝ] F).moorePenroseInverse ((f' y - f' x) (y - x))‖ ≤
@@ -152,7 +160,7 @@ private theorem eq_of_affineCovariant_of_neg {f' : E → E →L[ℝ] F} {D : Set
   exact (sub_eq_zero.1 (norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1
     (le_antisymm this (sq_nonneg _))))).symm
 
-/-- `TauCeti.gaussNewtonSeq_tendsto` for a convex set `D` containing `x⋆`. -/
+/-- {forward}`TauCeti.gaussNewtonSeq_tendsto` for a convex set {lean}`D` containing $`x^\star`. -/
 private theorem gaussNewtonSeq_tendsto_of_convex {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E}
     {ω κ : ℝ} {xStar x₀ : E} (hDc : Convex ℝ D) (hf : ∀ x ∈ D, HasFDerivAt f (f' x) x)
     (hinj : ∀ x ∈ D, Function.Injective (f' x))
@@ -217,10 +225,11 @@ private theorem gaussNewtonSeq_tendsto_of_convex {f : E → F} {f' : E → E →
     (fun k ↦ (hseq k).2) ?_)
   simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hθ0 hθ1).mul_const ρ
 
-/-- **Local convergence of Gauss–Newton** (Deuflhard–Hohmann, Theorem 4.14). Under the
-hypotheses of `TauCeti.norm_gaussNewtonMap_sub_le` except the convexity of `D` and `x⋆ ∈ D`, let
-`x₀ ∈ D` with `ρ = ‖x₀ - x⋆‖ < 2 (1 - κ) / ω` and `B(x⋆, ρ) ⊆ D`. Then the Gauss–Newton iterates
-stay in `D`, lie in `B(x⋆, ρ)` from the first step on when `x₀ ≠ x⋆`, and converge to `x⋆`. -/
+/-- *Local convergence of Gauss–Newton* (Deuflhard–Hohmann, Theorem 4.14). Under the hypotheses of
+{name}`TauCeti.norm_gaussNewtonMap_sub_le` except the convexity of {lean}`D` and $`x^\star \in D`,
+let $`x_0 \in D` with $`\rho = \|x_0 - x^\star\| < 2 (1 - \kappa) / \omega` and
+$`B(x^\star, \rho) \subseteq D`. Then the Gauss–Newton iterates stay in {lean}`D`, lie in
+$`B(x^\star, \rho)` from the first step on when $`x_0 \ne x^\star`, and converge to $`x^\star`. -/
 theorem gaussNewtonSeq_tendsto {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E} {ω κ : ℝ}
     {xStar x₀ : E} (hf : ∀ x ∈ D, HasFDerivAt f (f' x) x)
     (hinj : ∀ x ∈ D, Function.Injective (f' x))
@@ -256,9 +265,9 @@ theorem gaussNewtonSeq_tendsto {f : E → F} {f' : E → E →L[ℝ] F} {D : Set
     (fun y hy ↦ hκ y (hD' hy)) hxStar (mem_insert _ _) hρ (subset_insert _ _)
   exact ⟨fun k ↦ hD' (h1 k), h2, h3⟩
 
-/-- **Local uniqueness of the Gauss–Newton fixed point** (Deuflhard–Hohmann, Theorem 4.14). Under
-the hypotheses of `TauCeti.norm_gaussNewtonMap_sub_le`, `x⋆` is the only fixed point of the
-Gauss–Newton map in `D ∩ B(x⋆, 2 (1 - κ) / ω)`. -/
+/-- *Local uniqueness of the Gauss–Newton fixed point* (Deuflhard–Hohmann, Theorem 4.14). Under the
+hypotheses of {name}`TauCeti.norm_gaussNewtonMap_sub_le`, $`x^\star` is the only fixed point of the
+Gauss–Newton map in $`D \cap B(x^\star, 2 (1 - \kappa) / \omega)`. -/
 theorem eq_of_gaussNewtonMap_eq_self {f : E → F} {f' : E → E →L[ℝ] F} {D : Set E} {ω κ : ℝ}
     {xStar : E} (hDc : Convex ℝ D) (hf : ∀ x ∈ D, HasFDerivAt f (f' x) x)
     (hinj : ∀ x ∈ D, Function.Injective (f' x))

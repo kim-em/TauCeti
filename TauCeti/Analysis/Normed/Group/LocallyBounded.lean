@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import TauCeti.Topology.ContinuousMap.CompactConvergence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local boundedness of families on compact sets
@@ -20,14 +23,14 @@ For seminormed group targets, total boundedness of the continuous restrictions, 
 uniformity of compact convergence (whose topology is the compact-open topology), implies local
 boundedness; in particular relative compactness does. This works on an arbitrary topological
 domain: on each compact subset, the values of a totally bounded family form a totally bounded,
-hence bounded, set (`TotallyBounded.biUnion_image`).
+hence bounded, set ({name}`TotallyBounded.biUnion_image`).
 
 ## Main results
 
-* `TauCeti.IsLocallyBoundedOn`: uniform boundedness on each compact subset.
-* `TauCeti.IsLocallyBoundedOn.mono` and `TauCeti.IsLocallyBoundedOn.comp`: stability under domain
-  restriction and reindexing.
-* `TauCeti.isLocallyBoundedOn_of_totallyBounded_range`: total boundedness, in particular
+* {forward}`TauCeti.IsLocallyBoundedOn`: uniform boundedness on each compact subset.
+* {forward}`TauCeti.IsLocallyBoundedOn.mono` and {forward}`TauCeti.IsLocallyBoundedOn.comp`:
+  stability under domain restriction and reindexing.
+* {forward}`TauCeti.isLocallyBoundedOn_of_totallyBounded_range`: total boundedness, in particular
   relative compactness, of continuous restrictions gives local boundedness.
 -/
 
@@ -43,9 +46,9 @@ section LocallyBounded
 
 variable {X : Type*} [TopologicalSpace X] [Norm E] {s t : Set X} {F : ι → X → E}
 
-/-- A family `F : ι → X → E` of maps from a topological space into a type with a norm is
-**locally bounded** on `s` if it is uniformly bounded — with a single constant, independent of
-the index — on every compact subset of `s`. -/
+/-- A family $`F : \iota \to X \to E` of maps from a topological space into a type with a norm is
+*locally bounded* on {lean}`s` if it is uniformly bounded — with a single constant, independent of
+the index — on every compact subset of {lean}`s`. -/
 def IsLocallyBoundedOn (F : ι → X → E) (s : Set X) : Prop :=
   ∀ K ⊆ s, IsCompact K → ∃ C, ∀ i, ∀ z ∈ K, ‖F i z‖ ≤ C
 
@@ -77,7 +80,7 @@ theorem IsLocallyBoundedOn.exists_forall_norm_le (hb : IsLocallyBoundedOn F s) {
   obtain ⟨C, hC⟩ := hb {z} (singleton_subset_iff.2 hz) isCompact_singleton
   exact ⟨C, fun i => hC i z (mem_singleton z)⟩
 
-/-- A family bounded by a single constant on all of `s` is locally bounded on `s`. -/
+/-- A family bounded by a single constant on all of {lean}`s` is locally bounded on {lean}`s`. -/
 theorem isLocallyBoundedOn_of_forall_norm_le {C : ℝ}
     (h : ∀ i, ∀ z ∈ s, ‖F i z‖ ≤ C) : IsLocallyBoundedOn F s :=
   fun _K hKs _hK => ⟨C, fun i z hz => h i z (hKs hz)⟩
@@ -89,8 +92,9 @@ section GeneralDomain
 variable [SeminormedAddGroup E] {X : Type*} [TopologicalSpace X] {Ω : Set X}
   {F : ι → X → E} {f : ι → C(Ω, E)}
 
-/-- A family of maps into a seminormed group whose continuous restrictions to `Ω` form a totally
-bounded set in `C(↥Ω, E)`, for the uniformity of compact convergence, is locally bounded on `Ω`.
+/-- A family of maps into a seminormed group whose continuous restrictions to {lean}`Ω` form a
+totally bounded set in {lean}`C(↥Ω, E)`, for the uniformity of compact convergence, is locally
+bounded on {lean}`Ω`.
 
 In particular this applies to a relatively compact family of restrictions. The domain is an
 arbitrary topological space; local compactness is not required. -/

@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Module.Dual.Bimodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amenable normed algebras
 
-A normed algebra `A` over `𝕜` is *amenable*, in the sense of B. E. Johnson, if for every Banach
-`A`-bimodule `E` in the universe of `A` every bounded derivation `D : A → E*` into the dual
-bimodule is inner. Here a bimodule is given by bounded bilinear actions `L R : A →L[𝕜] E →L[𝕜] E`,
-with `a · x = L a x` and `x · a = R a x`, and the dual `E*` carries the dual actions of
-`TauCeti.Analysis.Normed.Module.Dual.Bimodule`: the left action is `dualAction R` and the right
-action is `dualAction L`. A bounded derivation is a bounded operator `D` with
-`D (a * b) = a · D b + D a · b`, and it is inner when `D a = a · φ - φ · a` for some `φ ∈ E*`.
-Equivalently, the first bounded Hochschild cohomology `H¹(A, E*)` vanishes for every such `E` (see
-`TauCeti.Analysis.Normed.Algebra.Amenable.Cohomology`).
+A normed algebra $`A` over $`\mathbb{k}` is _amenable_, in the sense of B. E. Johnson, if for every
+Banach $`A`-bimodule $`E` in the universe of $`A` every bounded derivation $`D : A \to E^*` into the
+dual bimodule is inner. Here a bimodule is given by bounded bilinear actions $`L, R`, each a
+continuous $`\mathbb{k}`-linear map from $`A` to the continuous $`\mathbb{k}`-linear maps from $`E`
+to $`E`, with $`a \cdot x = L a x` and $`x \cdot a = R a x`, and the dual $`E^*` carries the dual
+actions of {module}`TauCeti.Analysis.Normed.Module.Dual.Bimodule`: the left action is
+$`\operatorname{dualAction}(R)` and the right action is $`\operatorname{dualAction}(L)`. A bounded
+derivation is a bounded operator $`D` with $`D(a \cdot b) = a \cdot D(b) + D(a) \cdot b`, and it is
+inner when $`D a = a \cdot \varphi - \varphi \cdot a` for some $`\varphi \in E^*`. Equivalently, the
+first bounded Hochschild cohomology $`H^1(A, E^*)` vanishes for every such $`E` (see
+{module -checked}`TauCeti.Analysis.Normed.Algebra.Amenable.Cohomology`).
 
-This file defines `TauCeti.IsAmenable` and proves basic examples (`TauCeti.isAmenable_self`,
-`TauCeti.isAmenable_of_subsingleton`).
+This file defines {forward}`TauCeti.IsAmenable` and proves basic examples
+({forward}`TauCeti.isAmenable_self`, {forward}`TauCeti.isAmenable_of_subsingleton`).
 
 For universe-polymorphic bidual innerness and innerness on invariant bidual kernels, see
-`TauCeti.Analysis.Normed.Algebra.Amenable.Bidual`; for the existence of bounded two-sided
-approximate identities, see `TauCeti.Analysis.Normed.Algebra.Amenable.ApproximateUnit`; and for
-Johnson's virtual and bounded approximate diagonal characterizations, see
-`TauCeti.Analysis.Normed.Algebra.Amenable.Diagonal`.
+{module -checked}`TauCeti.Analysis.Normed.Algebra.Amenable.Bidual`; for the existence of bounded
+two-sided approximate identities, see
+{module -checked}`TauCeti.Analysis.Normed.Algebra.Amenable.ApproximateUnit`; and for Johnson's
+virtual and bounded approximate diagonal characterizations, see
+{module -checked}`TauCeti.Analysis.Normed.Algebra.Amenable.Diagonal`.
 
 ## Main definitions
 
-* `TauCeti.IsAmenable`: amenability of a normed algebra.
+* {forward}`TauCeti.IsAmenable`: amenability of a normed algebra.
 
 ## Main results
 
-* `TauCeti.isAmenable_self` and `TauCeti.isAmenable_of_subsingleton`: the base field and the zero
-  algebra are amenable.
+* {forward}`TauCeti.isAmenable_self` and {forward}`TauCeti.isAmenable_of_subsingleton`: the base
+  field and the zero algebra are amenable.
 
 ## References
 
-* B. E. Johnson, *Cohomology in Banach algebras*, Mem. Amer. Math. Soc. 127 (1972).
-* V. Runde, *Lectures on Amenability*, Springer, 2002, §2.1 and §2.2.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §§2.8–2.9.
+* B. E. Johnson, _Cohomology in Banach algebras_, Mem. Amer. Math. Soc. 127 (1972).
+* V. Runde, _Lectures on Amenability_, Springer, 2002, §2.1 and §2.2.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §§2.8–2.9.
 -/
 
 public section
@@ -60,14 +66,17 @@ section Amenable
 variable (𝕜 : Type v) (A : Type u) [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
   [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- A normed algebra `A` over `𝕜` is *amenable* if, for every Banach `A`-bimodule `E` in the
-universe of `A`, every bounded derivation of `A` into the dual bimodule `E*` is inner.
+/-- A normed algebra {lean}`A` over {lean}`𝕜` is _amenable_ if, for every Banach {lean}`A`-bimodule
+$`E` in the universe of {lean}`A`, every bounded derivation of {lean}`A` into the dual bimodule
+$`E^*` is inner.
 
-The bimodule structure is given by bounded bilinear actions `L R : A →L[𝕜] E →L[𝕜] E`,
-`a · x = L a x` and `x · a = R a x`, which need not be unital or contractive. The dual `E*` has
-left action `dualAction R` and right action `dualAction L`. A bounded derivation is a bounded
-operator `D : A →L[𝕜] E*` with `D (a * b) = a · D b + D a · b`, and it is inner when
-`D a = a · φ - φ · a` for some `φ ∈ E*`. -/
+The bimodule structure is given by bounded bilinear actions $`L, R`, each a continuous
+$`\mathbb{k}`-linear map from $`A` to the continuous $`\mathbb{k}`-linear maps from $`E` to $`E`,
+$`a \cdot x = L a x` and $`x \cdot a = R a x`, which need not be unital or contractive. The dual
+$`E^*` has left action $`\operatorname{dualAction}(R)` and right action
+$`\operatorname{dualAction}(L)`. A bounded derivation is a bounded operator $`D`, a continuous
+$`\mathbb{k}`-linear map from $`A` to $`E^*` with $`D(a \cdot b) = a \cdot D(b) + D(a) \cdot b`, and
+it is inner when $`D a = a \cdot \varphi - \varphi \cdot a` for some $`\varphi \in E^*`. -/
 def IsAmenable : Prop :=
   ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
     (L R : A →L[𝕜] E →L[𝕜] E), (∀ a b x, L (a * b) x = L a (L b x)) →
@@ -79,8 +88,8 @@ def IsAmenable : Prop :=
 variable {𝕜 A}
 
 omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
-/-- The characteristic property of amenability: for every Banach `A`-bimodule `E` in the universe
-of `A`, every bounded derivation `D : A → E*` is inner. -/
+/-- The characteristic property of amenability: for every Banach {lean}`A`-bimodule $`E` in the
+universe of {lean}`A`, every bounded derivation $`D : A \to E^*` is inner. -/
 theorem isAmenable_def : IsAmenable 𝕜 A ↔
     ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
       (L R : A →L[𝕜] E →L[𝕜] E), (∀ a b x, L (a * b) x = L a (L b x)) →
@@ -91,9 +100,10 @@ theorem isAmenable_def : IsAmenable 𝕜 A ↔
   Iff.rfl
 
 omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
-/-- In an amenable normed algebra `A`, every bounded derivation `D` of `A` into the dual `E*` of a
-Banach `A`-bimodule `E` in the universe of `A` is inner: `D a = a · φ - φ · a` for some
-`φ ∈ E*`, where `E*` has left action `dualAction R` and right action `dualAction L`. -/
+/-- In an amenable normed algebra {lean}`A`, every bounded derivation {lean}`D` of {lean}`A` into
+the dual $`E^*` of a Banach {lean}`A`-bimodule {lean}`E` in the universe of {lean}`A` is inner:
+$`D a = a \cdot \varphi - \varphi \cdot a` for some $`\varphi \in E^*`, where $`E^*` has left action
+{lean}`dualAction R` and right action {lean}`dualAction L`. -/
 theorem IsAmenable.exists_eq_dualAction_sub_dualAction (h : IsAmenable 𝕜 A) {E : Type u}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] {L R : A →L[𝕜] E →L[𝕜] E}
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (hR : ∀ a b x, R (a * b) x = R b (R a x))

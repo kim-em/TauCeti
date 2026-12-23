@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Analysis.Normed.Algebra.HochschildCohomology.Coboundary
 
+set_option doc.verso true
+
 /-!
 # Change of coefficients for bounded Hochschild cochains
 
 Postcomposition by a bounded bimodule map commutes with every Hochschild coface and hence
 with the bounded Hochschild differential. The cochain map is Mathlib's existing
-`ContinuousLinearMap.compContinuousMultilinearMapL`; in particular its norm estimates,
+{name}`ContinuousLinearMap.compContinuousMultilinearMapL`; in particular its norm estimates,
 identity law and composition law require no new cochain construction.
 
 The pointwise and operator forms of naturality are provided here. An injective coefficient
@@ -26,8 +28,8 @@ needed for these identities. Neither the algebra nor the coefficient spaces need
 
 ## References
 
-* B. E. Johnson, *Cohomology in Banach algebras*, Mem. Amer. Math. Soc. 127 (1972).
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.8.
+* B. E. Johnson, _Cohomology in Banach algebras_, Mem. Amer. Math. Soc. 127 (1972).
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.8.
 -/
 
 public section

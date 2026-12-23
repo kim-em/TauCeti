@@ -9,85 +9,111 @@ public import TauCeti.Analysis.MellinTransform.CutoffKernel
 import TauCeti.Analysis.MellinTransform.Decay
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Delta spikes and smoothed cutoffs for the measure `dx/x`
+# Delta spikes and smoothed cutoffs for the measure $`dx/x`
 
-A *bump* is a function `ν : ℝ → ℝ` with `ν ≥ 0` on `(0, ∞)`, vanishing on `(0, ∞)` off
-`[1/2, 2]`, and with `∫_{(0,∞)} ν(x) dx/x = 1`; its values on `(-∞, 0]` never enter. For `ε > 0`
-its *delta spike* is `ν_ε(x) = ε⁻¹ ν(x^{1/ε})` for `x > 0` (and `0` for `x ≤ 0`): a function
-supported in `[2^{-ε}, 2^ε]`, of `dx/x`-mass `1`, whose Mellin transform at `s` is
-`mellin ν (εs)`.
+A _bump_ is a function $`\nu : \mathbb{R} \to \mathbb{R}` with $`\nu \ge 0` on $`(0, \infty)`,
+vanishing on $`(0, \infty)` off $`[1/2, 2]`, and with $`\int_{(0,\infty)} \nu(x) dx/x = 1`; its
+values on $`(-\infty, 0]` never enter. For $`\varepsilon > 0` its _delta spike_ is
+$`\nu_{\varepsilon}(x) = \varepsilon^{-1} \nu(x^{1/\varepsilon})` for $`x > 0` (and $`0` for
+$`x \le 0`): a function supported in $`[2^{-\varepsilon}, 2^{\varepsilon}]`, of $`dx/x`-mass $`1`,
+whose Mellin transform at $`s` is $`\operatorname{mellin}(\nu, \varepsilon s)`.
 
-As `ε → 0⁺` the spikes concentrate at `1`, and Mellin convolution with them is an approximate
-identity for `dx/x`. Let `ν ≥ 0` on `(0, ∞)` have `dx/x`-mass `1` and vanish on `(0, ∞)` off
-`[a, b]` with `0 < a`. If `f` is a.e. strongly measurable on `(0, ∞)` and continuous at `x > 0`,
-the convolution of `ν_ε` with `f` tends to `f x` at `x`; if `f` is continuous on `(0, ∞)`, the
-convergence is uniform on compact subsets of `(0, ∞)`. Both follow from a quantitative bound: for
-`ε > 0`, `x > 0`, `ε max(|log a|, |log b|) < R` and `f` a.e. strongly measurable on `(0, ∞)`
-with `‖f(x/y) - f(x)‖ ≤ M` whenever `y > 0` and `|log y| < R`, the convolution is within `M` of
-`f x` at `x`. This bound is Mathlib's `MeasureTheory.dist_convolution_le` in the coordinates
-`x = e^{-u}`.
+As $`\varepsilon \to 0^+` the spikes concentrate at $`1`, and Mellin convolution with them is an
+approximate identity for $`dx/x`. Let $`\nu \ge 0` on $`(0, \infty)` have $`dx/x`-mass $`1` and
+vanish on $`(0, \infty)` off $`[a, b]` with $`0 < a`. If $`f` is a.e. strongly measurable on
+$`(0, \infty)` and continuous at $`x > 0`, the convolution of $`\nu_{\varepsilon}` with $`f` tends
+to $`f(x)` at $`x`; if $`f` is continuous on $`(0, \infty)`, the convergence is uniform on compact
+subsets of $`(0, \infty)`. Both follow from a quantitative bound: for $`\varepsilon > 0`, $`x > 0`,
+$`\varepsilon \max(|\log a|, |\log b|) < R` and $`f` a.e. strongly measurable on $`(0, \infty)` with
+$`\|f(x/y) - f(x)\| \le M` whenever $`y > 0` and $`|\log y| < R`, the convolution is within $`M` of
+$`f(x)` at $`x`. This bound is Mathlib's {name}`MeasureTheory.dist_convolution_le` in the
+coordinates $`x = e^{-u}`.
 
-The *smoothed cutoff* `χ_ε(x) = ∫_{(x,∞)} ν_ε(z) dz/z` (for `x > 0`, and `0` for `x ≤ 0`) is,
-for `x > 0`, the Mellin convolution of the sharp cutoff `1_(0,1]` with `ν_ε`. For a bump `ν` and
-`ε > 0` it takes values in `[0, 1]`, equals `1` on `(0, 2^{-ε}]` and `0` on `[2^ε, ∞)`, is
-antitone on `(0, ∞)`, and takes the value `1/2` at `1` when also `ν(1/x) = ν(x)` for `x > 0`.
-Its Mellin transform is `mellin ν (εs) / s` on `Re s > 0`: the transform `1/s` of the sharp
-cutoff, times the factor `mellin ν (εs)`, whose value `mellin ν ε` at `s = 1` is within
-`2 log 2 · ε` of `mellin ν 0 = 1` for `0 < ε ≤ 1`. For `ν` of class `C^k` on `(0, ∞)` and
-vanishing there off `[1/2, 2]`, the transform decays like `|s|⁻¹ (1 + ε|s|)⁻ᵏ` on vertical strips
-`σ₁ ≤ Re s ≤ σ₂` with `σ₁ > 0`, uniformly in `ε ∈ (0, 1]`. For a `C¹` bump, weighting a sum
-`Σ a(n)` by `χ_ε(n/X)` therefore gives a smoothed summatory function whose Mellin–Perron integral
-converges absolutely, which is how such sums are compared with zero-free regions of their
+The _smoothed cutoff_ $`\chi_{\varepsilon}(x) = \int_{(x,\infty)} \nu_{\varepsilon}(z) dz/z` (for
+$`x > 0`, and $`0` for $`x \le 0`) is, for $`x > 0`, the Mellin convolution of the sharp cutoff
+$`1_{0,1}` with $`\nu_{\varepsilon}`. For a bump $`\nu` and $`\varepsilon > 0` it takes values in
+$`[0, 1]`, equals $`1` on $`(0, 2^{-\varepsilon}]` and $`0` on $`[2^{\varepsilon}, \infty)`, is
+antitone on $`(0, \infty)`, and takes the value $`1/2` at $`1` when also $`\nu(1/x) = \nu(x)` for
+$`x > 0`. Its Mellin transform is $`\operatorname{mellin}(\nu, \varepsilon s) / s` on
+$`\operatorname{Re} s > 0`: the transform $`1/s` of the sharp cutoff, times the factor
+$`\operatorname{mellin}(\nu, \varepsilon s)`, whose value $`\operatorname{mellin}(\nu, \varepsilon)`
+at $`s = 1` is within $`2 \log 2 \cdot \varepsilon` of $`\operatorname{mellin}(\nu, 0) = 1` for
+$`0 < \varepsilon \le 1`. For $`\nu` of class $`C^k` on $`(0, \infty)` and vanishing there off
+$`[1/2, 2]`, the transform decays like $`|s|^{-1} (1 + \varepsilon|s|)^{-k}` on vertical strips
+$`\sigma_1 \le \operatorname{Re} s \le \sigma_2` with $`\sigma_1 > 0`, uniformly in
+$`\varepsilon \in (0, 1]`. For a $`C^1` bump, weighting a sum $`\Sigma a(n)` by
+$`\chi_{\varepsilon}(n/X)` therefore gives a smoothed summatory function whose Mellin–Perron
+integral converges absolutely, which is how such sums are compared with zero-free regions of their
 Dirichlet series.
 
 ## Main definitions
 
-* `TauCeti.deltaSpike ν ε`: the delta spike `ν_ε`.
-* `TauCeti.smoothCutoff ν ε`: the smoothed cutoff `χ_ε`.
+* {forward_lean}`TauCeti.deltaSpike ν ε`: the delta spike $`\nu_{\varepsilon}`.
+* {forward_lean}`TauCeti.smoothCutoff ν ε`: the smoothed cutoff $`\chi_{\varepsilon}`.
 
 ## Main results
 
-* `TauCeti.support_deltaSpike_subset`: for `ε > 0` and `ν` vanishing on `(0, ∞)` off `[a, b]`
-  with `0 ≤ a`, the spike is supported in `[a^ε, b^ε]`.
-* `TauCeti.integral_deltaSpike_div`: for `ε > 0` the spike has the same `dx/x`-mass as `ν`.
-* `TauCeti.mellin_deltaSpike`: `mellin ν_ε s = mellin ν (εs)` for `ε > 0`.
-* `TauCeti.norm_mellin_sub_one_le`: `‖mellin ν ε - 1‖ ≤ 2 log 2 · ε` for a bump and `0 ≤ ε ≤ 1`.
-* `TauCeti.norm_mellinConv_deltaSpike_sub_le`, `TauCeti.tendsto_mellinConv_deltaSpike`,
-  `TauCeti.tendstoUniformlyOn_mellinConv_deltaSpike`: the approximate identity, quantitatively,
-  pointwise, and uniformly on compact subsets of `(0, ∞)`, under the hypotheses above.
-* `TauCeti.smoothCutoff_nonneg` (`ν ≥ 0` on `(0, ∞)`, `ε ≥ 0`), `TauCeti.smoothCutoff_le_one`
-  (`ν ≥ 0` on `(0, ∞)`, unit mass, `ε > 0`), `TauCeti.smoothCutoff_eq_one` (unit mass, support
-  on `(0, ∞)` in `[1/2, 2]`, `ε > 0`), `TauCeti.smoothCutoff_eq_zero` (support on `(0, ∞)` in
-  `[1/2, 2]`, `ε > 0`), `TauCeti.smoothCutoff_antitoneOn` (`ν ≥ 0` on `(0, ∞)`,
-  `x ↦ ν x / x` integrable on `(0, ∞)`, `ε > 0`): the shape of the cutoff.
-* `TauCeti.smoothCutoff_one_eq_half_of_symm`: the value `1/2` at `1` for `ε > 0` and `ν` of unit
-  mass invariant under `x ↦ x⁻¹` on `(0, ∞)`.
-* `TauCeti.smoothCutoff_eq_mellinCutoffKernel`, `TauCeti.smoothCutoff_eq_mellinConv`: for `x > 0`
-  the cutoff is the Mellin cutoff kernel `TauCeti.mellinCutoffKernel` of the spike, and the Mellin
-  convolution `TauCeti.mellinConv` of `1_(0,1]` with `ν_ε`.
-* `TauCeti.continuousOn_smoothCutoff`: for `ε > 0` and `x ↦ ν x / x` integrable on `(0, ∞)`,
-  the cutoff is continuous on `(0, ∞)`.
-* `TauCeti.mellin_smoothCutoff`, `TauCeti.hasMellin_smoothCutoff`: for `ν` vanishing on `(0, ∞)`
-  off `[1/2, 2]` with `x ↦ ν x / x` integrable on `(0, ∞)`, `ε > 0` and `Re s > 0`,
-  `mellin χ_ε s = mellin ν (εs) / s`, with absolute convergence.
-* `TauCeti.differentiableOn_mellin_smoothCutoff`: under the same hypotheses, `mellin χ_ε` is
-  complex differentiable on `Re s > 0`.
-* `TauCeti.exists_norm_mellin_smoothCutoff_le`: for `ν` of class `C^k` on `(0, ∞)` vanishing there
-  off `[1/2, 2]` and `0 < σ₁`, `‖mellin χ_ε s‖ ≤ C / (|s| (1 + ε|s|)^k)` for
-  `σ₁ ≤ Re s ≤ σ₂`, uniformly in `0 < ε ≤ 1`.
-* `TauCeti.verticalIntegrable_mellin_smoothCutoff`, `TauCeti.mellinInv_mellin_smoothCutoff`: for
-  `ν` of class `C¹` on `(0, ∞)` vanishing there off `[1/2, 2]`, `ε > 0` and `σ > 0`, the transform
-  is integrable on the vertical line `Re s = σ`, and Mellin inversion on that line recovers the
-  cutoff on `(0, ∞)`.
-* `TauCeti.norm_mellin_smoothCutoff_one_sub_one_le`: `‖mellin χ_ε 1 - 1‖ ≤ 2 log 2 · ε` for a bump
-  and `0 < ε ≤ 1`.
+* {forward}`TauCeti.support_deltaSpike_subset`: for $`\varepsilon > 0` and $`\nu` vanishing on
+  $`(0, \infty)` off $`[a, b]` with $`0 \le a`, the spike is supported in
+  $`[a^{\varepsilon}, b^{\varepsilon}]`.
+* {forward}`TauCeti.integral_deltaSpike_div`: for $`\varepsilon > 0` the spike has the same
+  $`dx/x`-mass as $`\nu`.
+* {forward}`TauCeti.mellin_deltaSpike`:
+  $`\operatorname{mellin}(\nu_{\varepsilon}, s) = \operatorname{mellin}(\nu, \varepsilon s)` for
+  $`\varepsilon > 0`.
+* {forward}`TauCeti.norm_mellin_sub_one_le`:
+  $`\|\operatorname{mellin}(\nu, \varepsilon) - 1\| \le 2 \log 2 \cdot \varepsilon` for a bump and
+  $`0 \le \varepsilon \le 1`.
+* {forward}`TauCeti.norm_mellinConv_deltaSpike_sub_le`,
+  {forward}`TauCeti.tendsto_mellinConv_deltaSpike`,
+  {forward}`TauCeti.tendstoUniformlyOn_mellinConv_deltaSpike`: the approximate identity,
+  quantitatively, pointwise, and uniformly on compact subsets of $`(0, \infty)`, under the
+  hypotheses above.
+* {forward}`TauCeti.smoothCutoff_nonneg` ($`\nu \ge 0` on $`(0, \infty)`, $`\varepsilon \ge 0`),
+  {forward}`TauCeti.smoothCutoff_le_one` ($`\nu \ge 0` on $`(0, \infty)`, unit mass,
+  $`\varepsilon > 0`), {forward}`TauCeti.smoothCutoff_eq_one` (unit mass, support on $`(0, \infty)`
+  in $`[1/2, 2]`, $`\varepsilon > 0`), {forward}`TauCeti.smoothCutoff_eq_zero` (support on
+  $`(0, \infty)` in $`[1/2, 2]`, $`\varepsilon > 0`), {forward}`TauCeti.smoothCutoff_antitoneOn`
+  ($`\nu \ge 0` on $`(0, \infty)`, $`x \mapsto \nu x / x` integrable on $`(0, \infty)`,
+  $`\varepsilon > 0`): the shape of the cutoff.
+* {forward}`TauCeti.smoothCutoff_one_eq_half_of_symm`: the value $`1/2` at $`1` for
+  $`\varepsilon > 0` and $`\nu` of unit mass invariant under $`x \mapsto x^{-1}` on $`(0, \infty)`.
+* {forward}`TauCeti.smoothCutoff_eq_mellinCutoffKernel`,
+  {forward}`TauCeti.smoothCutoff_eq_mellinConv`: for $`x > 0` the cutoff is the Mellin cutoff kernel
+  {name}`TauCeti.mellinCutoffKernel` of the spike, and the Mellin convolution
+  {name}`TauCeti.mellinConv` of $`1_{0,1}` with $`\nu_{\varepsilon}`.
+* {forward}`TauCeti.continuousOn_smoothCutoff`: for $`\varepsilon > 0` and $`x \mapsto \nu x / x`
+  integrable on $`(0, \infty)`, the cutoff is continuous on $`(0, \infty)`.
+* {forward}`TauCeti.mellin_smoothCutoff`, {forward}`TauCeti.hasMellin_smoothCutoff`: for $`\nu`
+  vanishing on $`(0, \infty)` off $`[1/2, 2]` with $`x \mapsto \nu x / x` integrable on
+  $`(0, \infty)`, $`\varepsilon > 0` and $`\operatorname{Re} s > 0`,
+  $`\operatorname{mellin}(\chi_{\varepsilon}, s) = \operatorname{mellin}(\nu, \varepsilon s) / s`,
+  with absolute convergence.
+* {forward}`TauCeti.differentiableOn_mellin_smoothCutoff`: under the same hypotheses,
+  $`\operatorname{mellin}(\chi_{\varepsilon})` is complex differentiable on
+  $`\operatorname{Re} s > 0`.
+* {forward}`TauCeti.exists_norm_mellin_smoothCutoff_le`: for $`\nu` of class $`C^k` on
+  $`(0, \infty)` vanishing there off $`[1/2, 2]` and $`0 < \sigma_1`,
+  $`\|\operatorname{mellin}(\chi_{\varepsilon}, s)\| \le C / (|s| (1 + \varepsilon|s|)^k)` for
+  $`\sigma_1 \le \operatorname{Re} s \le \sigma_2`, uniformly in $`0 < \varepsilon \le 1`.
+* {forward}`TauCeti.verticalIntegrable_mellin_smoothCutoff`,
+  {forward}`TauCeti.mellinInv_mellin_smoothCutoff`: for $`\nu` of class $`C^1` on $`(0, \infty)`
+  vanishing there off $`[1/2, 2]`, $`\varepsilon > 0` and $`\sigma > 0`, the transform is integrable
+  on the vertical line $`\operatorname{Re} s = \sigma`, and Mellin inversion on that line recovers
+  the cutoff on $`(0, \infty)`.
+* {forward}`TauCeti.norm_mellin_smoothCutoff_one_sub_one_le`:
+  $`\|\operatorname{mellin}(\chi_{\varepsilon}, 1) - 1\| \le 2 \log 2 \cdot \varepsilon` for a bump
+  and $`0 < \varepsilon \le 1`.
 
 ## References
 
-* A. Kontorovich, T. Tao et al., *PrimeNumberTheoremAnd* blueprint, §4.3 (Definitions 4.3.2 and
-  4.3.3, Lemmas 4.3.3–4.3.11), <https://github.com/AlexKontorovich/PrimeNumberTheoremAnd>.
+* A. Kontorovich, T. Tao et al., _PrimeNumberTheoremAnd_ blueprint, §4.3 (Definitions 4.3.2 and
+  4.3.3, Lemmas 4.3.3–4.3.11), {url}`https://github.com/AlexKontorovich/PrimeNumberTheoremAnd`.
 -/
 
 public section
@@ -99,8 +125,9 @@ namespace TauCeti
 
 /-! ### Delta spikes -/
 
-/-- The delta spike `ν_ε(x) = ε⁻¹ ν(x^{1/ε})` of `ν` for `x > 0`, and `0` for `x ≤ 0`. The
-explicit `0` on `x ≤ 0` avoids the junk values of real powers of negative numbers. -/
+/-- The delta spike $`\nu_{\varepsilon}(x) = \varepsilon^{-1} \nu(x^{1/\varepsilon})` of {lean}`ν`
+for $`x > 0`, and $`0` for $`x \le 0`. The explicit $`0` on $`x \le 0` avoids the junk values of
+real powers of negative numbers. -/
 noncomputable def deltaSpike (ν : ℝ → ℝ) (ε x : ℝ) : ℝ :=
   if 0 < x then ε⁻¹ * ν (x ^ ε⁻¹) else 0
 
@@ -114,11 +141,11 @@ theorem deltaSpike_of_pos (hx : 0 < x) : deltaSpike ν ε x = ε⁻¹ * ν (x ^ 
 theorem deltaSpike_of_nonpos (hx : x ≤ 0) : deltaSpike ν ε x = 0 := by
   simp [deltaSpike, hx.not_gt]
 
-/-- At `ε = 1` the spike is `ν` itself on `(0, ∞)`. -/
+/-- At $`\varepsilon = 1` the spike is {lean}`ν` itself on $`(0, \infty)`. -/
 theorem deltaSpike_one_of_pos (hx : 0 < x) : deltaSpike ν 1 x = ν x := by
   simp [hx]
 
-/-- If `ν ≥ 0` on `(0, ∞)` and `ε ≥ 0`, the spike is nonnegative. -/
+/-- If $`\nu \ge 0` on $`(0, \infty)` and $`\varepsilon \ge 0`, the spike is nonnegative. -/
 theorem deltaSpike_nonneg (hν : ∀ x > 0, 0 ≤ ν x) (hε : 0 ≤ ε) (x : ℝ) :
     0 ≤ deltaSpike ν ε x := by
   unfold deltaSpike
@@ -126,19 +153,21 @@ theorem deltaSpike_nonneg (hν : ∀ x > 0, 0 ≤ ν x) (hε : 0 ≤ ε) (x : �
   · exact mul_nonneg (inv_nonneg.mpr hε) (hν _ (Real.rpow_pos_of_pos hx _))
   · exact le_rfl
 
-/-- At scale `ε = 0` the spike is identically zero, because `0⁻¹ = 0` in `ℝ`. -/
+/-- At scale $`\varepsilon = 0` the spike is identically zero, because $`0^{-1} = 0` in
+$`\mathbb{R}`. -/
 @[simp]
 theorem deltaSpike_scale_zero (ν : ℝ → ℝ) (x : ℝ) : deltaSpike ν 0 x = 0 := by
   simp [deltaSpike]
 
-/-- The spike of a function invariant under `x ↦ x⁻¹` on `(0, ∞)` is invariant under it too. -/
+/-- The spike of a function invariant under $`x \mapsto x^{-1}` on $`(0, \infty)` is invariant under
+it too. -/
 theorem deltaSpike_inv_of_symm (hsym : ∀ x > 0, ν x⁻¹ = ν x) (hx : 0 < x) :
     deltaSpike ν ε x⁻¹ = deltaSpike ν ε x := by
   rw [deltaSpike_of_pos (inv_pos.mpr hx), deltaSpike_of_pos hx, Real.inv_rpow hx.le,
     hsym _ (Real.rpow_pos_of_pos hx _)]
 
-/-- If `ν` vanishes on `(0, ∞)` off `[a, b]` with `0 ≤ a`, then for `ε > 0` its spike is supported
-in `[a^ε, b^ε]`. -/
+/-- If {lean}`ν` vanishes on $`(0, \infty)` off $`[a, b]` with $`0 \le a`, then for
+$`\varepsilon > 0` its spike is supported in $`[a^{\varepsilon}, b^{\varepsilon}]`. -/
 theorem support_deltaSpike_subset {a b : ℝ} (ha : 0 ≤ a)
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc a b) (hε : 0 < ε) :
     Function.support (deltaSpike ν ε) ⊆ Icc (a ^ ε) (b ^ ε) := by
@@ -155,8 +184,8 @@ theorem support_deltaSpike_subset {a b : ℝ} (ha : 0 ≤ a)
   · calc x = (x ^ ε⁻¹) ^ ε := hxe.symm
       _ ≤ b ^ ε := Real.rpow_le_rpow (Real.rpow_nonneg hx0.le _) h2 hε.le
 
-/-- For `ε > 0`, the spike of a function vanishing on `(0, ∞)` off `[1/2, 2]` is supported in
-`[2^{-ε}, 2^ε]`. -/
+/-- For $`\varepsilon > 0`, the spike of a function vanishing on $`(0, \infty)` off $`[1/2, 2]` is
+supported in $`[2^{-\varepsilon}, 2^{\varepsilon}]`. -/
 private lemma support_deltaSpike_subset_two
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hε : 0 < ε) :
     Function.support (deltaSpike ν ε) ⊆ Icc (2 ^ (-ε)) (2 ^ ε) := by
@@ -167,8 +196,9 @@ private lemma ofReal_deltaSpike_of_pos (hx : 0 < x) :
     (deltaSpike ν ε x : ℂ) = ε⁻¹ • (ν (x ^ ε⁻¹) : ℂ) := by
   simp [deltaSpike_of_pos hx, real_smul]
 
-/-- For `ε > 0` the Mellin transform of the spike at `s` is the Mellin transform of `ν` at `εs`. No
-hypothesis on `ν` is needed: both sides are the junk value `0` together. -/
+/-- For $`\varepsilon > 0` the Mellin transform of the spike at {lean}`s` is the Mellin transform of
+{lean}`ν` at $`\varepsilon s`. No hypothesis on {lean}`ν` is needed: both sides are the junk value
+$`0` together. -/
 theorem mellin_deltaSpike (ν : ℝ → ℝ) (hε : 0 < ε) (s : ℂ) :
     mellin (fun x ↦ (deltaSpike ν ε x : ℂ)) s = mellin (fun x ↦ (ν x : ℂ)) (ε * s) := by
   have h : mellin (fun x ↦ (deltaSpike ν ε x : ℂ)) s =
@@ -178,8 +208,8 @@ theorem mellin_deltaSpike (ν : ℝ → ℝ) (hε : 0 < ε) (s : ℂ) :
   rw [h, mellin_const_smul, mellin_comp_rpow (fun y ↦ (ν y : ℂ))]
   simp [abs_of_pos hε, hε.ne', mul_comm]
 
-/-- For `ε > 0` the spike is Mellin convergent at `s` exactly when `ν` is Mellin convergent at
-`εs`. -/
+/-- For $`\varepsilon > 0` the spike is Mellin convergent at {lean}`s` exactly when {lean}`ν` is
+Mellin convergent at $`\varepsilon s`. -/
 theorem mellinConvergent_deltaSpike_iff (hε : 0 < ε) {s : ℂ} :
     MellinConvergent (fun x ↦ (deltaSpike ν ε x : ℂ)) s ↔
       MellinConvergent (fun x ↦ (ν x : ℂ)) (ε * s) := by
@@ -193,23 +223,25 @@ theorem mellinConvergent_deltaSpike_iff (hε : 0 < ε) {s : ℂ} :
   rw [hc, MellinConvergent.comp_rpow (f := fun y ↦ (ν y : ℂ)) (inv_ne_zero hε.ne'), ofReal_inv,
     div_inv_eq_mul, mul_comm]
 
-/-- For `ε > 0` the spike has the same `dx/x`-mass as `ν`; in particular the spike of a bump has
-`dx/x`-mass `1`. -/
+/-- For $`\varepsilon > 0` the spike has the same $`dx/x`-mass as {lean}`ν`; in particular the spike
+of a bump has $`dx/x`-mass $`1`. -/
 theorem integral_deltaSpike_div (ν : ℝ → ℝ) (hε : 0 < ε) :
     ∫ x in Ioi 0, deltaSpike ν ε x / x = ∫ x in Ioi 0, ν x / x := by
   have h := mellin_deltaSpike ν hε 0
   rwa [mul_zero, mellin_ofReal_zero, mellin_ofReal_zero, ofReal_inj] at h
 
-/-- For `ε > 0` the spike has integrable `dx/x`-density exactly when `ν` does. -/
+/-- For $`\varepsilon > 0` the spike has integrable $`dx/x`-density exactly when {lean}`ν` does. -/
 theorem integrableOn_deltaSpike_div_iff (hε : 0 < ε) :
     IntegrableOn (fun x ↦ deltaSpike ν ε x / x) (Ioi 0) ↔
       IntegrableOn (fun x ↦ ν x / x) (Ioi 0) := by
   rw [← mellinConvergent_ofReal_zero_iff, ← mellinConvergent_ofReal_zero_iff,
     mellinConvergent_deltaSpike_iff hε, mul_zero]
 
-/-- For a bump `ν` (`ν ≥ 0` on `(0, ∞)`, vanishing on `(0, ∞)` off `[1/2, 2]`, of `dx/x`-mass
-`1`) and `0 ≤ ε ≤ 1`, `‖mellin ν ε - 1‖ ≤ 2 log 2 · ε`. This is the distance between the Mellin
-transform of the spike `ν_ε` at `s = 1` and that of the sharp cutoff. -/
+/-- For a bump {lean}`ν` ($`\nu \ge 0` on $`(0, \infty)`, vanishing on $`(0, \infty)` off
+$`[1/2, 2]`, of $`dx/x`-mass $`1`) and $`0 \le \varepsilon \le 1`,
+$`\|\operatorname{mellin}(\nu, \varepsilon) - 1\| \le 2 \log 2 \cdot \varepsilon`. This is the
+distance between the Mellin transform of the spike $`\nu_{\varepsilon}` at $`s = 1` and that of the
+sharp cutoff. -/
 theorem norm_mellin_sub_one_le (hν0 : ∀ x > 0, 0 ≤ ν x)
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hνm : ∫ x in Ioi 0, ν x / x = 1)
     (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
@@ -246,9 +278,9 @@ theorem norm_mellin_sub_one_le (hν0 : ∀ x > 0, 0 ≤ ν x)
   rw [key, norm_real, Real.norm_eq_abs, abs_mul, abs_of_nonneg hq]
   gcongr
 
-/-! ### The approximate identity for `dx/x` -/
+/-! ### The approximate identity for $`dx/x` -/
 
-/-- A function of `dx/x`-mass `1` vanishing on `(0, ∞)` off `[a, b]` has `0 < b`. -/
+/-- A function of $`dx/x`-mass $`1` vanishing on $`(0, \infty)` off $`[a, b]` has $`0 < b`. -/
 private lemma pos_of_support_inter_Ioi_subset_Icc {a b : ℝ}
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc a b) (hνm : ∫ x in Ioi 0, ν x / x = 1) : 0 < b := by
   by_contra hb
@@ -257,13 +289,16 @@ private lemma pos_of_support_inter_Ioi_subset_Icc {a b : ℝ}
     (not_lt.mp hb).not_gt ((hx : 0 < x).trans_le (hνs ⟨h, hx⟩).2)
   rw [hνx, zero_div]
 
-/-- For every `r > 0`, `ε * max |log a| |log b| < r` for all small enough `ε > 0`. -/
+/-- For every $`r > 0`, $`\varepsilon \cdot \max |\log a| |\log b| < r` for all small enough
+$`\varepsilon > 0`. -/
 private lemma eventually_mul_max_abs_log_lt (a b : ℝ) {r : ℝ} (hr : 0 < r) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε * max |Real.log a| |Real.log b| < r :=
   (((continuous_id.mul (continuous_const (y := max |Real.log a| |Real.log b|))).tendsto' 0 0
     (zero_mul _)).mono_left nhdsWithin_le_nhds).eventually (gt_mem_nhds hr)
 
-/-- For `ε > 0`, in logarithmic coordinates the spike keeps the `dx/x`-mass of `ν`. -/
+/-- For $`\varepsilon > 0`, in logarithmic coordinates the spike keeps the $`dx/x`-mass of
+{lean}`ν`.
+-/
 private lemma integral_deltaSpike_exp_neg (ν : ℝ → ℝ) (hε : 0 < ε) :
     ∫ v, deltaSpike ν ε (Real.exp (-v)) = ∫ x in Ioi 0, ν x / x := by
   have h := mellin_eq_integral_exp_smul (fun x ↦ (deltaSpike ν ε x : ℂ)) 0
@@ -271,11 +306,12 @@ private lemma integral_deltaSpike_exp_neg (ν : ℝ → ℝ) (hε : 0 < ε) :
   simp only [neg_zero, zero_mul, Complex.exp_zero, one_smul, integral_complex_ofReal] at h
   exact_mod_cast h.symm
 
-/-- If `ν ≥ 0` on `(0, ∞)` vanishes there off `[a, b]` (`0 < a`) and has `dx/x`-mass `1`, `ε > 0`,
-`x > 0`, `f` is a.e. strongly measurable on `(0, ∞)`, `ε * max |log a| |log b| < R` (so that the
-spike is supported where `|log y| < R`), and `‖f (x / y) - f x‖ ≤ M` whenever `y > 0` and
-`|log y| < R`, then the Mellin convolution of the spike with `f` is within `M` of `f x` at `x`.
-This is Mathlib's `MeasureTheory.dist_convolution_le` in the coordinates `x = e^{-u}`. -/
+/-- If $`\nu \ge 0` on $`(0, \infty)` vanishes there off $`[a, b]` ($`0 < a`) and has $`dx/x`-mass
+$`1`, $`\varepsilon > 0`, $`x > 0`, {lean}`f` is a.e. strongly measurable on $`(0, \infty)`,
+$`\varepsilon \cdot \max |\log a| |\log b| < R` (so that the spike is supported where
+$`|\log y| < R`), and $`\|f (x / y) - f x\| \le M` whenever $`y > 0` and $`|\log y| < R`, then the
+Mellin convolution of the spike with {lean}`f` is within {lean}`M` of {lean}`f x` at {lean}`x`. This
+is Mathlib's {name}`MeasureTheory.dist_convolution_le` in the coordinates $`x = e^{-u}`. -/
 theorem norm_mellinConv_deltaSpike_sub_le {a b : ℝ} (ha : 0 < a) (hν0 : ∀ x > 0, 0 ≤ ν x)
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc a b) (hνm : ∫ x in Ioi 0, ν x / x = 1) {f : ℝ → ℂ}
     (hf : AEStronglyMeasurable f (volume.restrict (Ioi 0))) {R M : ℝ} (hε : 0 < ε) (hx : 0 < x)
@@ -326,10 +362,10 @@ theorem norm_mellinConv_deltaSpike_sub_le {a b : ℝ} (ha : 0 < a) (hν0 : ∀ x
   simp only [convolution_def, ContinuousLinearMap.mul_apply', ContinuousLinearMap.lsmul_apply,
     Complex.real_smul, φ, g]
 
-/-- **Approximate identity for `dx/x`, pointwise.** If `ν ≥ 0` on `(0, ∞)` vanishes there off
-`[a, b]` (`0 < a`) and has `dx/x`-mass `1`, and `f` is a.e. strongly measurable on `(0, ∞)` and
-continuous at `x > 0`, then the Mellin convolution of the spike `ν_ε` with `f` tends to `f x` at
-`x` as `ε → 0⁺`. -/
+/-- *Approximate identity for $`dx/x`, pointwise.* If $`\nu \ge 0` on $`(0, \infty)` vanishes there
+off $`[a, b]` ($`0 < a`) and has $`dx/x`-mass $`1`, and {lean}`f` is a.e. strongly measurable on
+$`(0, \infty)` and continuous at $`x > 0`, then the Mellin convolution of the spike
+$`\nu_{\varepsilon}` with {lean}`f` tends to {lean}`f x` at {lean}`x` as $`\varepsilon \to 0^+`. -/
 theorem tendsto_mellinConv_deltaSpike {a b : ℝ} (ha : 0 < a) (hν0 : ∀ x > 0, 0 ≤ ν x)
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc a b) (hνm : ∫ x in Ioi 0, ν x / x = 1) {f : ℝ → ℂ}
     (hf : AEStronglyMeasurable f (volume.restrict (Ioi 0))) (hx : 0 < x)
@@ -350,10 +386,10 @@ theorem tendsto_mellinConv_deltaSpike {a b : ℝ} (ha : 0 < a) (hν0 : ∀ x > 0
   have h := (hRf (by rwa [Real.dist_eq, sub_zero])).le
   rwa [Real.exp_log hy, Real.exp_zero, div_one, dist_eq_norm] at h
 
-/-- **Approximate identity for `dx/x`, uniformly on compact sets.** If `ν ≥ 0` on `(0, ∞)`
-vanishes there off `[a, b]` (`0 < a`) and has `dx/x`-mass `1`, and `f` is continuous on `(0, ∞)`,
-then the Mellin convolution of the spike `ν_ε` with `f` tends to `f` uniformly on every compact
-`K ⊆ (0, ∞)` as `ε → 0⁺`. -/
+/-- *Approximate identity for $`dx/x`, uniformly on compact sets.* If $`\nu \ge 0` on $`(0, \infty)`
+vanishes there off $`[a, b]` ($`0 < a`) and has $`dx/x`-mass $`1`, and {lean}`f` is continuous on
+$`(0, \infty)`, then the Mellin convolution of the spike $`\nu_{\varepsilon}` with {lean}`f` tends
+to {lean}`f` uniformly on every compact $`K \subseteq (0, \infty)` as $`\varepsilon \to 0^+`. -/
 theorem tendstoUniformlyOn_mellinConv_deltaSpike {a b : ℝ} (ha : 0 < a)
     (hν0 : ∀ x > 0, 0 ≤ ν x) (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc a b)
     (hνm : ∫ x in Ioi 0, ν x / x = 1) {f : ℝ → ℂ} (hf : ContinuousOn f (Ioi 0)) {K : Set ℝ}
@@ -382,9 +418,10 @@ theorem tendstoUniformlyOn_mellinConv_deltaSpike {a b : ℝ} (ha : 0 < a)
 
 /-! ### Smoothed cutoffs -/
 
-/-- The smoothed cutoff `χ_ε(x) = ∫_{(x,∞)} ν_ε(z) dz/z` for `x > 0`, and `0` for `x ≤ 0`, where
-`ν_ε = deltaSpike ν ε`. For `x > 0` it is the Mellin convolution of `1_(0,1]` with the spike
-(`TauCeti.smoothCutoff_eq_mellinConv`). -/
+/-- The smoothed cutoff $`\chi_{\varepsilon}(x) = \int_{(x,\infty)} \nu_{\varepsilon}(z) dz/z` for
+$`x > 0`, and $`0` for $`x \le 0`, where
+$`\nu_{\varepsilon} = \operatorname{deltaSpike}(\nu, \varepsilon)`. For $`x > 0` it is the Mellin
+convolution of $`1_{0,1}` with the spike ({forward}`TauCeti.smoothCutoff_eq_mellinConv`). -/
 noncomputable def smoothCutoff (ν : ℝ → ℝ) (ε x : ℝ) : ℝ :=
   if 0 < x then ∫ z in Ioi x, deltaSpike ν ε z / z else 0
 
@@ -396,7 +433,8 @@ theorem smoothCutoff_of_pos (hx : 0 < x) :
 theorem smoothCutoff_of_nonpos (hx : x ≤ 0) : smoothCutoff ν ε x = 0 := by
   simp [smoothCutoff, hx.not_gt]
 
-/-- If `ν ≥ 0` on `(0, ∞)` and `ε ≥ 0`, the smoothed cutoff is nonnegative. -/
+/-- If $`\nu \ge 0` on $`(0, \infty)` and $`\varepsilon \ge 0`, the smoothed cutoff is nonnegative.
+-/
 theorem smoothCutoff_nonneg (hν : ∀ x > 0, 0 ≤ ν x) (hε : 0 ≤ ε) (x : ℝ) :
     0 ≤ smoothCutoff ν ε x := by
   unfold smoothCutoff
@@ -405,7 +443,8 @@ theorem smoothCutoff_nonneg (hν : ∀ x > 0, 0 ≤ ν x) (hε : 0 ≤ ε) (x : 
       div_nonneg (deltaSpike_nonneg hν hε z) (hx.trans hz).le
   · exact le_rfl
 
-/-- If `ν ≥ 0` on `(0, ∞)` has `dx/x`-mass `1` and `ε > 0`, the smoothed cutoff is at most `1`. -/
+/-- If $`\nu \ge 0` on $`(0, \infty)` has $`dx/x`-mass $`1` and $`\varepsilon > 0`, the smoothed
+cutoff is at most $`1`. -/
 theorem smoothCutoff_le_one (hν : ∀ x > 0, 0 ≤ ν x) (hνm : ∫ x in Ioi 0, ν x / x = 1)
     (hε : 0 < ε) (x : ℝ) : smoothCutoff ν ε x ≤ 1 := by
   rcases le_or_gt x 0 with hx | hx
@@ -419,8 +458,8 @@ theorem smoothCutoff_le_one (hν : ∀ x > 0, 0 ≤ ν x) (hνm : ∫ x in Ioi 0
       div_nonneg (deltaSpike_nonneg hν hε.le z) (le_of_lt hz)))
     (Eventually.of_forall (Ioi_subset_Ioi hx.le))
 
-/-- If `ν` vanishes on `(0, ∞)` off `[1/2, 2]` and has `dx/x`-mass `1`, then for `ε > 0` the
-smoothed cutoff equals `1` on `(0, 2^{-ε}]`. -/
+/-- If {lean}`ν` vanishes on $`(0, \infty)` off $`[1/2, 2]` and has $`dx/x`-mass $`1`, then for
+$`\varepsilon > 0` the smoothed cutoff equals $`1` on $`(0, 2^{-\varepsilon}]`. -/
 theorem smoothCutoff_eq_one (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνm : ∫ x in Ioi 0, ν x / x = 1) (hε : 0 < ε) (hx0 : 0 < x) (hx : x ≤ 2 ^ (-ε)) :
     smoothCutoff ν ε x = 1 := by
@@ -432,8 +471,8 @@ theorem smoothCutoff_eq_one (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2
     hz (le_antisymm ((not_lt.mp hzm.2).trans hx) (support_deltaSpike_subset_two hνs hε h).1)
   rw [h0, zero_div]
 
-/-- If `ν` vanishes on `(0, ∞)` off `[1/2, 2]`, then for `ε > 0` the smoothed cutoff vanishes on
-`[2^ε, ∞)`. -/
+/-- If {lean}`ν` vanishes on $`(0, \infty)` off $`[1/2, 2]`, then for $`\varepsilon > 0` the
+smoothed cutoff vanishes on $`[2^{\varepsilon}, \infty)`. -/
 theorem smoothCutoff_eq_zero (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hε : 0 < ε)
     (hx : 2 ^ ε ≤ x) : smoothCutoff ν ε x = 0 := by
@@ -443,13 +482,13 @@ theorem smoothCutoff_eq_zero (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 
     (hx.trans_lt hz).not_ge (support_deltaSpike_subset_two hνs hε h).2
   rw [h0, zero_div]
 
-/-- At scale `ε = 0` the smoothed cutoff is identically zero, as the spike is. -/
+/-- At scale $`\varepsilon = 0` the smoothed cutoff is identically zero, as the spike is. -/
 @[simp]
 theorem smoothCutoff_scale_zero (ν : ℝ → ℝ) (x : ℝ) : smoothCutoff ν 0 x = 0 := by
   simp [smoothCutoff]
 
-/-- If `ν ≥ 0` on `(0, ∞)` with `x ↦ ν x / x` integrable there and `ε > 0`, the smoothed cutoff is
-antitone on `(0, ∞)`. -/
+/-- If $`\nu \ge 0` on $`(0, \infty)` with $`x \mapsto \nu x / x` integrable there and
+$`\varepsilon > 0`, the smoothed cutoff is antitone on $`(0, \infty)`. -/
 theorem smoothCutoff_antitoneOn (hν : ∀ x > 0, 0 ≤ ν x)
     (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi 0)) (hε : 0 < ε) :
     AntitoneOn (smoothCutoff ν ε) (Ioi 0) := by
@@ -461,9 +500,9 @@ theorem smoothCutoff_antitoneOn (hν : ∀ x > 0, 0 ≤ ν x)
       div_nonneg (deltaSpike_nonneg hν hε.le z) (hx.trans hz).le)
     (Eventually.of_forall (Ioi_subset_Ioi hxy))
 
-/-- If `ν` is invariant under `x ↦ x⁻¹` on `(0, ∞)` and has `dx/x`-mass `1`, then for `ε > 0` the
-smoothed cutoff takes the value `1/2` at `1`: the spike has the same mass on `(0, 1]` as on
-`(1, ∞)`. -/
+/-- If {lean}`ν` is invariant under $`x \mapsto x^{-1}` on $`(0, \infty)` and has $`dx/x`-mass $`1`,
+then for $`\varepsilon > 0` the smoothed cutoff takes the value $`1/2` at $`1`: the spike has the
+same mass on $`(0, 1]` as on $`(1, \infty)`. -/
 theorem smoothCutoff_one_eq_half_of_symm (hsym : ∀ x > 0, ν x⁻¹ = ν x)
     (hνm : ∫ x in Ioi 0, ν x / x = 1) (hε : 0 < ε) : smoothCutoff ν ε 1 = 1 / 2 := by
   have hint : IntegrableOn (fun z ↦ deltaSpike ν ε z / z) (Ioi 0) :=
@@ -497,15 +536,15 @@ theorem smoothCutoff_one_eq_half_of_symm (hsym : ∀ x > 0, ν x⁻¹ = ν x)
   rw [smoothCutoff_of_pos one_pos]
   linarith
 
-/-- For `x > 0` the smoothed cutoff is the Mellin cutoff kernel `∫_{(x,∞)} ν_ε(z) dz/z` of the
-delta spike. -/
+/-- For $`x > 0` the smoothed cutoff is the Mellin cutoff kernel
+$`\int_{(x,\infty)} \nu_{\varepsilon}(z) dz/z` of the delta spike. -/
 theorem smoothCutoff_eq_mellinCutoffKernel (ν : ℝ → ℝ) (ε : ℝ) (hx : 0 < x) :
     smoothCutoff ν ε x = mellinCutoffKernel (deltaSpike ν ε) x := by
   rw [smoothCutoff_of_pos hx, mellinCutoffKernel_def]
   simp only [smul_eq_mul, inv_mul_eq_div]
 
-/-- If `x ↦ ν x / x` is integrable on `(0, ∞)` (as for a bump) and `ε > 0`, the smoothed cutoff
-is continuous on `(0, ∞)`. -/
+/-- If $`x \mapsto \nu x / x` is integrable on $`(0, \infty)` (as for a bump) and
+$`\varepsilon > 0`, the smoothed cutoff is continuous on $`(0, \infty)`. -/
 theorem continuousOn_smoothCutoff (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi 0)) (hε : 0 < ε) :
     ContinuousOn (smoothCutoff ν ε) (Ioi 0) := by
   have hG : IntegrableOn (fun z ↦ z⁻¹ • deltaSpike ν ε z) (Ioi 0) := by
@@ -513,16 +552,18 @@ theorem continuousOn_smoothCutoff (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi
   exact (hG.continuousOn_mellinCutoffKernel.mono Ioi_subset_Ici_self).congr
     fun x hx ↦ smoothCutoff_eq_mellinCutoffKernel ν ε hx
 
-/-- For `x > 0` the smoothed cutoff is the Mellin convolution `(1_(0,1] ⋆ ν_ε)(x)`. -/
+/-- For $`x > 0` the smoothed cutoff is the Mellin convolution
+$`(1_{(0,1]} \star \nu_{\varepsilon})(x)`. -/
 theorem smoothCutoff_eq_mellinConv (ν : ℝ → ℝ) (ε : ℝ) (hx : 0 < x) :
     (smoothCutoff ν ε x : ℂ) =
       mellinConv ((Ioc 0 1).indicator fun _ ↦ (1 : ℂ)) (fun y ↦ (deltaSpike ν ε y : ℂ)) x := by
   rw [smoothCutoff_eq_mellinCutoffKernel ν ε hx, ← mellinCutoffKernel_ofReal,
     mellinCutoffKernel_eq_mellinConv _ hx]
 
-/-- For `ν` vanishing on `(0, ∞)` off `[1/2, 2]` with `x ↦ ν x / x` integrable on `(0, ∞)` (which
-a bump's mass condition forces), `ε > 0` and `Re s > 0`, the smoothed cutoff is Mellin convergent
-at `s` with transform `mellin ν (εs) / s`. -/
+/-- For {lean}`ν` vanishing on $`(0, \infty)` off $`[1/2, 2]` with $`x \mapsto \nu x / x` integrable
+on $`(0, \infty)` (which a bump's mass condition forces), $`\varepsilon > 0` and
+$`\operatorname{Re} s > 0`, the smoothed cutoff is Mellin convergent at {lean}`s` with transform
+$`\operatorname{mellin}(\nu, \varepsilon s) / s`. -/
 theorem hasMellin_smoothCutoff (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi 0)) (hε : 0 < ε) {s : ℂ} (hs : 0 < s.re) :
     HasMellin (fun x ↦ (smoothCutoff ν ε x : ℂ)) s (mellin (fun x ↦ (ν x : ℂ)) (ε * s) / s) := by
@@ -533,20 +574,21 @@ theorem hasMellin_smoothCutoff (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 
   exact (hasMellin_congr fun x hx ↦ by
     rw [smoothCutoff_eq_mellinCutoffKernel ν ε hx, ← mellinCutoffKernel_ofReal]).mpr h
 
-/-- For `ν` vanishing on `(0, ∞)` off `[1/2, 2]` with `x ↦ ν x / x` integrable on `(0, ∞)`,
-`ε > 0` and `Re s > 0`, the Mellin transform of the smoothed cutoff is
-`mellin χ_ε s = mellin ν (εs) / s`. -/
+/-- For {lean}`ν` vanishing on $`(0, \infty)` off $`[1/2, 2]` with $`x \mapsto \nu x / x` integrable
+on $`(0, \infty)`, $`\varepsilon > 0` and $`\operatorname{Re} s > 0`, the Mellin transform of the
+smoothed cutoff is
+$`\operatorname{mellin}(\chi_{\varepsilon}, s) = \operatorname{mellin}(\nu, \varepsilon s) / s`. -/
 theorem mellin_smoothCutoff (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi 0)) (hε : 0 < ε) {s : ℂ} (hs : 0 < s.re) :
     mellin (fun x ↦ (smoothCutoff ν ε x : ℂ)) s = mellin (fun x ↦ (ν x : ℂ)) (ε * s) / s :=
   (hasMellin_smoothCutoff hνs hνi hε hs).2
 
-/-- The window `[1/2, 2]` carrying the bumps `ν` lies in `(0, ∞)`. -/
+/-- The window $`[1/2, 2]` carrying the bumps $`\nu` lies in $`(0, \infty)`. -/
 theorem Icc_one_half_two_subset_Ioi : Icc (1 / 2 : ℝ) 2 ⊆ Ioi 0 :=
   fun _ hx ↦ lt_of_lt_of_le (by norm_num) hx.1
 
-/-- A function continuous on `[1/2, 2]` and vanishing on `(0, ∞)` off `[1/2, 2]` has
-`x ↦ ν x / x` integrable on `(0, ∞)`. -/
+/-- A function continuous on $`[1/2, 2]` and vanishing on $`(0, \infty)` off $`[1/2, 2]` has
+$`x \mapsto \nu x / x` integrable on $`(0, \infty)`. -/
 theorem integrableOn_div_of_continuousOn_of_support_subset (hν : ContinuousOn ν (Icc (1 / 2) 2))
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) :
     IntegrableOn (fun x ↦ ν x / x) (Ioi 0) := by
@@ -572,9 +614,9 @@ private lemma isCompact_tsupport_ofReal_inter_Ioi
   rw [heq]
   exact isCompact_Icc.inter_left (isClosed_tsupport _)
 
-/-- For `ν` vanishing on `(0, ∞)` off `[1/2, 2]` with `x ↦ ν x / x` integrable on `(0, ∞)`, and
-`ε > 0`, the Mellin transform of the smoothed cutoff is complex differentiable on the half-plane
-`Re s > 0`. -/
+/-- For {lean}`ν` vanishing on $`(0, \infty)` off $`[1/2, 2]` with $`x \mapsto \nu x / x` integrable
+on $`(0, \infty)`, and $`\varepsilon > 0`, the Mellin transform of the smoothed cutoff is complex
+differentiable on the half-plane $`\operatorname{Re} s > 0`. -/
 theorem differentiableOn_mellin_smoothCutoff (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2)
     (hνi : IntegrableOn (fun x ↦ ν x / x) (Ioi 0)) (hε : 0 < ε) :
     DifferentiableOn ℂ (mellin fun x ↦ (smoothCutoff ν ε x : ℂ)) {s : ℂ | 0 < s.re} := by
@@ -585,10 +627,12 @@ theorem differentiableOn_mellin_smoothCutoff (hνs : Function.support ν ∩ Ioi
   exact (((hd _).comp s (differentiableAt_id.const_mul _)).div differentiableAt_id
     hs0).differentiableWithinAt
 
-/-- For `ν` of class `C^k` on `(0, ∞)` and vanishing there off `[1/2, 2]`, and `0 < σ₁`, there is
-one constant `C` with `‖mellin χ_ε s‖ ≤ C / (|s| (1 + ε|s|)^k)` for every `0 < ε ≤ 1` and every
-`s` with `σ₁ ≤ Re s ≤ σ₂`: the decay of order `k` of `mellin ν` on vertical strips, read at
-`εs`, uniformly in the smoothing parameter. -/
+/-- For {lean}`ν` of class $`C^k` on $`(0, \infty)` and vanishing there off $`[1/2, 2]`, and
+$`0 < \sigma_1`, there is one constant $`C` with
+$`\|\operatorname{mellin}(\chi_{\varepsilon}, s)\| \le C / (|s| (1 + \varepsilon|s|)^k)` for every
+$`0 < \varepsilon \le 1` and every $`s` with $`\sigma_1 \le \operatorname{Re} s \le \sigma_2`: the
+decay of order {lean}`k` of $`\operatorname{mellin}(\nu)` on vertical strips, read at
+$`\varepsilon s`, uniformly in the smoothing parameter. -/
 theorem exists_norm_mellin_smoothCutoff_le {k : ℕ} (hν : ContDiffOn ℝ k ν (Ioi 0))
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) {σ₁ σ₂ : ℝ} (hσ₁ : 0 < σ₁) :
     ∃ C : ℝ, ∀ ε : ℝ, 0 < ε → ε ≤ 1 → ∀ s : ℂ, σ₁ ≤ s.re → s.re ≤ σ₂ →
@@ -628,10 +672,12 @@ theorem exists_norm_mellin_smoothCutoff_le {k : ℕ} (hν : ContDiffOn ℝ k ν 
     _ ≤ ‖s‖ * ((1 + σ₂) ^ k * C) := by gcongr
     _ = (1 + σ₂) ^ k * C * ‖s‖ := by ring
 
-/-- For `ν` of class `C¹` on `(0, ∞)` and vanishing there off `[1/2, 2]`, `ε > 0` and `σ > 0`,
-the Mellin transform of the smoothed cutoff is integrable on the vertical line `Re s = σ`: on that
-line it is `mellin ν (εs) / s = ε · mellin ν (εs) / (εs)`, the rescaling of the integrable
-`mellin ν w / w` on the line `Re w = εσ`. -/
+/-- For {lean}`ν` of class $`C^1` on $`(0, \infty)` and vanishing there off $`[1/2, 2]`,
+$`\varepsilon > 0` and $`\sigma > 0`, the Mellin transform of the smoothed cutoff is integrable on
+the vertical line $`\operatorname{Re} s = \sigma`: on that line it is
+$`\operatorname{mellin}(\nu, \varepsilon s) / s = \varepsilon \cdot \operatorname{mellin}(\nu, \varepsilon s) / (\varepsilon s)`,
+the rescaling of the integrable {forward_lean}`mellin ν w / w` on the line
+$`\operatorname{Re} w = \varepsilon \sigma`. -/
 theorem verticalIntegrable_mellin_smoothCutoff (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hε : 0 < ε) {σ : ℝ} (hσ : 0 < σ) :
     VerticalIntegrable (mellin fun x ↦ (smoothCutoff ν ε x : ℂ)) σ := by
@@ -649,9 +695,10 @@ theorem verticalIntegrable_mellin_smoothCutoff (hν : ContDiffOn ℝ 1 ν (Ioi 0
   rw [mellin_smoothCutoff hνs hνi hε (by simpa using hσ), hw, mul_div_assoc',
     mul_div_mul_left _ _ hε']
 
-/-- **Mellin inversion for the smoothed cutoff.** For `ν` of class `C¹` on `(0, ∞)` and vanishing
-there off `[1/2, 2]`, `ε > 0`, `σ > 0` and `x > 0`, the inverse Mellin integral of `mellin χ_ε`
-on the line `Re s = σ` recovers `χ_ε(x)`. -/
+/-- *Mellin inversion for the smoothed cutoff.* For {lean}`ν` of class $`C^1` on $`(0, \infty)` and
+vanishing there off $`[1/2, 2]`, $`\varepsilon > 0`, $`\sigma > 0` and $`x > 0`, the inverse Mellin
+integral of $`\operatorname{mellin}(\chi_{\varepsilon})` on the line $`\operatorname{Re} s = \sigma`
+recovers $`\chi_{\varepsilon}(x)`. -/
 theorem mellinInv_mellin_smoothCutoff (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hε : 0 < ε) {σ : ℝ} (hσ : 0 < σ)
     (hx : 0 < x) :
@@ -663,8 +710,9 @@ theorem mellinInv_mellin_smoothCutoff (hν : ContDiffOn ℝ 1 ν (Ioi 0))
     (continuous_ofReal.continuousAt.comp ((continuousOn_smoothCutoff hνi hε).continuousAt
       (Ioi_mem_nhds hx)))
 
-/-- For a bump `ν` and `0 < ε ≤ 1`, the Mellin transform of the smoothed cutoff at `1` is within
-`2 log 2 · ε` of `1`, the transform of the sharp cutoff `1_(0,1]` there. -/
+/-- For a bump {lean}`ν` and $`0 < \varepsilon \le 1`, the Mellin transform of the smoothed cutoff
+at $`1` is within $`2 \log 2 \cdot \varepsilon` of $`1`, the transform of the sharp cutoff
+$`1_{0,1}` there. -/
 theorem norm_mellin_smoothCutoff_one_sub_one_le (hν0 : ∀ x > 0, 0 ≤ ν x)
     (hνs : Function.support ν ∩ Ioi 0 ⊆ Icc (1 / 2) 2) (hνm : ∫ x in Ioi 0, ν x / x = 1)
     (hε : 0 < ε) (hε1 : ε ≤ 1) :

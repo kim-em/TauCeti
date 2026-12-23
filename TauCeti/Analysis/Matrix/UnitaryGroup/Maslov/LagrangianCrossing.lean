@@ -11,45 +11,52 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Crossing
 public import TauCeti.LinearAlgebra.TotallyReal.Euclidean
 
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Crossing forms of paths of Lagrangian graphs in `ℂⁿ`
+# Crossing forms of paths of Lagrangian graphs in $`\mathbb{C}^n`
 
-On `ℂⁿ` with the symplectic form `Im ⟪·, ·⟫`, a pair of real matrices `X` and `Y` gives the real
-linear map `x ↦ X x + i Y x` from `ℝⁿ` (`Matrix.complexFrame X Y`). A path of Lagrangian subspaces
-`Λ t` of `ℂⁿ` framed this way, by `Z t = X t + i Y t` with velocity `X' t + i Y' t`, has the
-crossing form `TauCeti.SymplecticForm.lagrangianCrossingForm` of Robbin and Salamon
+On $`\mathbb{C}^n` with the symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle`, a
+pair of real matrices $`X` and $`Y` gives the real linear map $`x \mapsto X x + i Y x` from
+$`\mathbb{R}^n` ({name}`Matrix.complexFrame` of $`X` and $`Y`). A path of Lagrangian subspaces
+$`\Lambda t` of $`\mathbb{C}^n` framed this way, by $`Z t = X t + i Y t` with velocity
+$`X' t + i Y' t`, has the crossing form {name}`TauCeti.SymplecticForm.lagrangianCrossingForm` of
+Robbin and Salamon
 
-`u ↦ Im ⟪X u + i Y u, X' u + i Y' u⟫ = ⟨X u, Y' u⟩ - ⟨Y u, X' u⟩`
+$`u \mapsto \operatorname{Im} \langle X u + i Y u, X' u + i Y' u \rangle = \langle X u, Y' u \rangle - \langle Y u, X' u \rangle`
 
-(`Matrix.im_inner_complexFrame`, with `ω = Im ⟪·, ·⟫` unfolded by
-`TauCeti.imInnerSymplecticForm_apply`), their formula for the crossing form in a frame.
+({name}`Matrix.im_inner_complexFrame`, with
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` unfolded by
+{name}`TauCeti.imInnerSymplecticForm_apply`), their formula for the crossing form in a frame.
 
-For the graph `{x + i A x}` of a real matrix `A`, framed by `x ↦ x + i A x` with velocity
-`x ↦ i A' x`, the frame sends exactly the kernel of `A` into the real subspace `ℝⁿ`
-(`Matrix.comap_complexFrame_realSubspace`), and the crossing form relative to `ℝⁿ` is the
-form `x ↦ x ⬝ᵥ A' x` on the kernel of `A`, the crossing form `Matrix.crossingForm A A'` of the path
-of matrices (`Matrix.lagrangianCrossingFormComplexFrameIsometryEquiv`). So the crossing form
-formula for the Maslov index of a path of graphs reads in terms of the crossing forms of the path of
+For the graph $`\{x + i A x\}` of a real matrix $`A`, framed by $`x \mapsto x + i A x` with velocity
+$`x \mapsto i A' x`, the frame sends exactly the kernel of $`A` into the real subspace
+$`\mathbb{R}^n` ({name}`Matrix.comap_complexFrame_realSubspace`), and the crossing form relative to
+$`\mathbb{R}^n` is the form $`x \mapsto x \cdot A' x` on the kernel of $`A`, the crossing form
+{name}`Matrix.crossingForm` of $`A` and $`A'`, of the path of matrices
+({forward}`Matrix.lagrangianCrossingFormComplexFrameIsometryEquiv`). So the crossing form formula
+for the Maslov index of a path of graphs reads in terms of the crossing forms of the path of
 Lagrangian subspaces
-(`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum_of_souriau_eq_cayley`): the
-crossing form `ω (Z u, Z' u)`, with the position first, computes the Maslov index
-`Matrix.UnitaryGroup.maslovIndex` with its standard sign.
+({forward}`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum_of_souriau_eq_cayley`):
+the crossing form $`\omega(Z u, Z' u)`, with the position first, computes the Maslov index
+{name}`Matrix.UnitaryGroup.maslovIndex` with its standard sign.
 
 ## Main definitions
 
-* `Matrix.lagrangianCrossingFormComplexFrameIsometryEquiv`: the crossing form of the graph
-  `{x + i A x}` relative to `ℝⁿ` is the crossing form of the matrices `A` and `A'`.
+* {forward}`Matrix.lagrangianCrossingFormComplexFrameIsometryEquiv`: the crossing form of the graph
+  $`\{x + i A x\}` relative to $`\mathbb{R}^n` is the crossing form of the matrices $`A` and $`A'`.
 
 ## Main results
 
-* `Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum_of_souriau_eq_cayley`:
+* {forward}`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum_of_souriau_eq_cayley`:
   the Maslov index of a path of graphs is the crossing count of the path of Lagrangian subspaces.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
-  Sections 1 and 2 (the crossing form in a frame `X + i Y`, and the Maslov index of a path with
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
+  Sections 1 and 2 (the crossing form in a frame $`X + i Y`, and the Maslov index of a path with
   regular crossings).
 -/
 
@@ -64,9 +71,11 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The crossing form of a path of graphs.** For `ω = Im ⟪·, ·⟫` on `ℂⁿ`, the crossing form of
-the frame `x ↦ x + i A x` with velocity `x ↦ i A' x`, relative to the real subspace `ℝⁿ`, is the
-crossing form `x ↦ x ⬝ᵥ A' x` of `A` and `A'` on the kernel of `A`. -/
+/-- *The crossing form of a path of graphs.* For
+$`\omega = \operatorname{Im} \langle \cdot, \cdot \rangle` on $`\mathbb{C}^n`, the crossing form of
+the frame $`x \mapsto x + i A x` with velocity $`x \mapsto i A' x`, relative to the real subspace
+$`\mathbb{R}^n`, is the crossing form $`x \mapsto x \cdot A' x` of {lean}`A` and {lean}`A'` on the
+kernel of {lean}`A`. -/
 def lagrangianCrossingFormComplexFrameIsometryEquiv (A A' : Matrix n n ℝ) :
     ((imInnerSymplecticForm (EuclideanSpace ℂ n)).lagrangianCrossingForm (realSubspace n)
       (complexFrame 1 A) (complexFrame 0 A')).IsometryEquiv (crossingForm A A') where
@@ -82,8 +91,8 @@ theorem coe_lagrangianCrossingFormComplexFrameIsometryEquiv_apply (A A' : Matrix
     (lagrangianCrossingFormComplexFrameIsometryEquiv A A' u : n → ℝ) = u :=
   (rfl)
 
-/-- The crossing form of the path of graphs relative to `ℝⁿ` and the crossing form of the matrices
-have the same signature. -/
+/-- The crossing form of the path of graphs relative to $`\mathbb{R}^n` and the crossing form of the
+matrices have the same signature. -/
 theorem sigPos_sub_sigNeg_lagrangianCrossingForm_complexFrame (A A' : Matrix n n ℝ) :
     (sigPos ((imInnerSymplecticForm (EuclideanSpace ℂ n)).lagrangianCrossingForm (realSubspace n)
         (complexFrame 1 A) (complexFrame 0 A')) : ℤ) -
@@ -95,14 +104,14 @@ theorem sigPos_sub_sigNeg_lagrangianCrossingForm_complexFrame (A A' : Matrix n n
 
 namespace UnitaryGroup
 
-/-- **The Maslov index is the crossing count of the path of Lagrangian graphs.** Let `t ↦ A t` be
-a path of real symmetric matrices on `[0, 1]`, and `γ` a path of unitary frames of the Lagrangian
-graphs `Λ t = {x + i A t x}`, so that the Souriau maps of `γ` are the Cayley transforms of `A`.
-Suppose that at every crossing `t ∈ [0, 1]`, where `A t` is singular, `A` has derivative `A' t`
-within `[0, 1]`, entry by entry, and the crossing form of `Λ` relative to `ℝⁿ`, read in the frame
-`x ↦ x + i A t x` with velocity `x ↦ i A' t x`, is nondegenerate. Then the Maslov index of `γ` is
-the sum of the signatures of these crossing forms, the crossings at the endpoints counting one
-half. -/
+/-- *The Maslov index is the crossing count of the path of Lagrangian graphs.* Let $`t \mapsto A t`
+be a path of real symmetric matrices on $`[0, 1]`, and {lean}`γ` a path of unitary frames of the
+Lagrangian graphs $`\Lambda t = \{x + i A t x\}`, so that the Souriau maps of {lean}`γ` are the
+Cayley transforms of {lean}`A`. Suppose that at every crossing $`t \in [0, 1]`, where $`A t` is
+singular, {lean}`A` has derivative $`A' t` within $`[0, 1]`, entry by entry, and the crossing form
+of $`\Lambda` relative to $`\mathbb{R}^n`, read in the frame $`x \mapsto x + i A t x` with velocity
+$`x \mapsto i A' t x`, is nondegenerate. Then the Maslov index of {lean}`γ` is the sum of the
+signatures of these crossing forms, the crossings at the endpoints counting one half. -/
 theorem maslovIndex_eq_lagrangianCrossingForm_add_finsum_of_souriau_eq_cayley
     {U V : unitaryGroup n ℂ} (γ : Path U V) {A A' : ℝ → Matrix n n ℝ}
     (hAc : ContinuousOn A (Icc 0 1)) (hA : ∀ t ∈ Icc (0 : ℝ) 1, (A t).IsHermitian)

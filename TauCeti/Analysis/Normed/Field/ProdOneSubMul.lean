@@ -9,21 +9,27 @@ public import Mathlib.Analysis.Normed.Field.Basic
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Normed.Ring.ProdSubProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounds for reciprocals of finite products of `1 - α i * z`
+# Bounds for reciprocals of finite products of $`1 - \alpha(i) \cdot z`
 
-`prod_one_sub_mul_ne_zero` gives nonvanishing on the open unit ball.
-`norm_inv_prod_one_sub_mul_le` gives a uniform bound on the reciprocal for at most `d`
-factors on each closed ball of radius `θ < 1`, and
-`norm_inv_prod_one_sub_mul_sub_one_le` bounds its deviation from `1` by a constant times
-`‖z‖` on the same ball. These bounds assume `‖α i‖ ≤ 1` for every factor.
-Its single-factor case `norm_inv_one_sub_sub_one_le` says `‖(1 - z)⁻¹ - 1‖ ≤ 2 * ‖z‖`
-for `‖z‖ ≤ 1 / 2`.
+{forward (full := TauCeti.prod_one_sub_mul_ne_zero)}`prod_one_sub_mul_ne_zero` gives nonvanishing on
+the open unit ball.
+{forward (full := TauCeti.norm_inv_prod_one_sub_mul_le)}`norm_inv_prod_one_sub_mul_le` gives a
+uniform bound on the reciprocal for at most $`d` factors on each closed ball of radius
+$`\theta < 1`, and
+{forward (full := TauCeti.norm_inv_prod_one_sub_mul_sub_one_le)}`norm_inv_prod_one_sub_mul_sub_one_le`
+bounds its deviation from $`1` by a constant times $`\|z\|` on the same ball. These bounds assume
+$`\|\alpha i\| \le 1` for every factor. Its single-factor case
+{forward (full := TauCeti.norm_inv_one_sub_sub_one_le)}`norm_inv_one_sub_sub_one_le` says
+$`\|(1 - z)^{-1} - 1\| \le 2 \cdot \|z\|` for $`\|z\| \le 1 / 2`.
 
-For reciprocal Artin local factors at `z = Nv⁻ˢ`, this is the local
-`1 + O(‖z‖)` estimate used to prove absolute convergence of the Euler product for
-`Re(s) > 1` (Kedlaya, *Notes on analytic number theory*, §22.2).
+For reciprocal Artin local factors at $`z = \operatorname{N}v^{-s}`, this is the local
+$`1 + O(\|z\|)` estimate used to prove absolute convergence of the Euler product for
+$`\operatorname{Re}(s) > 1` (Kedlaya, _Notes on analytic number theory_, §22.2).
 -/
 
 public section
@@ -33,8 +39,8 @@ open Metric
 
 namespace TauCeti
 
-/-- In a nontrivial normed commutative ring, if `‖α i‖ ≤ 1` for every `i ∈ s` and
-`‖z‖ < 1`, the product of `1 - α i * z` over `s` is nonzero. -/
+/-- In a nontrivial normed commutative ring, if $`\|\alpha i\| \le 1` for every $`i \in s` and
+$`\|z\| < 1`, the product of $`1 - \alpha(i) \cdot z` over {lean}`s` is nonzero. -/
 theorem prod_one_sub_mul_ne_zero {ι R : Type*} [NormedCommRing R] [Nontrivial R]
     (α : ι → R) (s : Finset ι) (hα : ∀ i ∈ s, ‖α i‖ ≤ 1) {z : R} (hz : ‖z‖ < 1) :
     (∏ i ∈ s, (1 - α i * z)) ≠ 0 := by
@@ -52,8 +58,9 @@ theorem prod_one_sub_mul_ne_zero {ι R : Type*} [NormedCommRing R] [Nontrivial R
       (norm_mul_le _ _).trans_lt (mul_lt_of_lt_one_left hp hi')
     exact hlt.ne (congrArg norm (sub_eq_zero.mp heq).symm)
 
-/-- For at most `d` factors with coefficients of norm at most `1`, the inverse of the
-product of `1 - α i * z` has norm at most `(1 - θ)⁻¹ ^ d` when `‖z‖ ≤ θ < 1`. -/
+/-- For at most {lean}`d` factors with coefficients of norm at most $`1`, the inverse of the product
+of $`1 - \alpha(i) \cdot z` has norm at most $`(1 - \theta{)^{-1}}^d` when $`\|z\| \le \theta < 1`.
+-/
 theorem norm_inv_prod_one_sub_mul_le {ι K : Type*} [NormedField K]
     (α : ι → K) (s : Finset ι) {d : ℕ} (hd : s.card ≤ d)
     (hα : ∀ i ∈ s, ‖α i‖ ≤ 1) {z : K} {θ : ℝ} (hz : ‖z‖ ≤ θ) (hθ : θ < 1) :
@@ -70,9 +77,9 @@ theorem norm_inv_prod_one_sub_mul_le {ι K : Type*} [NormedField K]
     _ ≤ ∏ _i ∈ s, (1 - θ)⁻¹ := Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) hf
     _ ≤ (1 - θ)⁻¹ ^ d := by rw [Finset.prod_const]; exact pow_le_pow_right₀ hB hd
 
-/-- For at most `d` factors with coefficients of norm at most `1` and `‖z‖ ≤ θ < 1`, the
-reciprocal of the product of `1 - α i * z` differs from `1` by at most
-`d * ‖z‖ * (1 - θ)⁻¹ ^ d` in norm. -/
+/-- For at most {lean}`d` factors with coefficients of norm at most $`1` and
+$`\|z\| \le \theta < 1`, the reciprocal of the product of $`1 - \alpha(i) \cdot z` differs from $`1`
+by at most $`d \cdot \|z\| \cdot (1 - \theta{)^{-1}}^d` in norm. -/
 theorem norm_inv_prod_one_sub_mul_sub_one_le {ι K : Type*} [NormedField K]
     (α : ι → K) (s : Finset ι) {d : ℕ} (hd : s.card ≤ d)
     (hα : ∀ i ∈ s, ‖α i‖ ≤ 1) {z : K} {θ : ℝ} (hz : ‖z‖ ≤ θ) (hθ : θ < 1) :
@@ -107,8 +114,9 @@ theorem norm_inv_prod_one_sub_mul_sub_one_le {ι K : Type*} [NormedField K]
       cases s.card <;> simp only [Nat.cast_zero, Nat.succ_sub_one, pow_succ] <;> ring
     _ ≤ d * ‖z‖ * B ^ d := by gcongr
 
-/-- In a normed field, if `‖z‖ ≤ 1 / 2` then `(1 - z)⁻¹` differs from `1` by at most `2 * ‖z‖`.
-This is the single-factor case of `norm_inv_prod_one_sub_mul_sub_one_le` with `θ = 1 / 2`. -/
+/-- In a normed field, if $`\|z\| \le 1 / 2` then $`(1 - z)^{-1}` differs from $`1` by at most
+$`2 \cdot \|z\|`. This is the single-factor case of {name}`norm_inv_prod_one_sub_mul_sub_one_le`
+with $`\theta = 1 / 2`. -/
 theorem norm_inv_one_sub_sub_one_le {K : Type*} [NormedField K] {z : K} (hz : ‖z‖ ≤ 1 / 2) :
     ‖(1 - z)⁻¹ - 1‖ ≤ 2 * ‖z‖ := by
   have h := norm_inv_prod_one_sub_mul_sub_one_le (fun _ : Unit ↦ (1 : K)) {()} le_rfl

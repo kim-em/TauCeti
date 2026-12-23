@@ -11,74 +11,89 @@ public import Mathlib.Geometry.Convex.Cone.Basic
 public import TauCeti.Analysis.MvPolynomial.Hyperbolic
 import TauCeti.Analysis.Convex.Cone.Orthant
 import TauCeti.Analysis.Polynomial.RootLocation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gårding's theorem: hyperbolicity in the directions of the cone
 
-Let `p` be a real polynomial, hyperbolic of degree `m` in the direction `a`
-(`MvPolynomial.IsHyperbolic`), with Gårding cone `Γ = Γ(p, a)` (`MvPolynomial.gardingCone`).
-Gårding's theorem says that `p` is then hyperbolic in every direction `b ∈ Γ`, with the same cone
-`Γ(p, b) = Γ`. Consequently `Γ` is convex: for `y ∈ Γ` it is the cone `Γ(p, y)`, which is
-star-convex with respect to `y`. With the derivative rule of `MvPolynomial.IsHyperbolic` it also
-gives that the directional derivative `D_b p = ∑ᵢ bᵢ ∂p/∂Xᵢ` is positive on `Γ` for every `b ∈ Γ`
-when `m ≥ 1`. The concavity of `p^{1/m}` on `Γ`, the remaining part of Gårding's theorem, is in
-`TauCeti.Analysis.MvPolynomial.Hyperbolic.Concave` (`MvPolynomial.IsHyperbolic.concaveOn_rpow`).
+Let $`p` be a real polynomial, hyperbolic of degree $`m` in the direction $`a`
+({name}`MvPolynomial.IsHyperbolic`), with Gårding cone $`\Gamma = \Gamma(p, a)`
+({name}`MvPolynomial.gardingCone`). Gårding's theorem says that $`p` is then hyperbolic in every
+direction $`b \in \Gamma`, with the same cone $`\Gamma(p, b) = \Gamma`. Consequently $`\Gamma` is
+convex: for $`y \in \Gamma` it is the cone $`\Gamma(p, y)`, which is star-convex with respect to
+$`y`. With the derivative rule of {name}`MvPolynomial.IsHyperbolic` it also gives that the
+directional derivative $`D_b p = \sum_i b_i \, \partial p / \partial X_i` is positive on $`\Gamma`
+for every $`b \in \Gamma` when $`m \ge 1`. The concavity of $`p^{1/m}` on $`\Gamma`, the remaining
+part of Gårding's theorem, is in {module -checked}`TauCeti.Analysis.MvPolynomial.Hyperbolic.Concave`
+({name (scope := "TauCeti.Analysis.MvPolynomial.Hyperbolic.Concave")}`MvPolynomial.IsHyperbolic.concaveOn_rpow`).
 
-The model case is that of the elementary symmetric polynomials `σ_k`, hyperbolic in the direction
-`e = (1, …, 1)` with Gårding cones the cones `Γ_k` (`MvPolynomial.gardingCone_esymm`): for them
-these results say that `Γ_k` is a convex cone and that `D_b σ_k > 0` on `Γ_k` for `b ∈ Γ_k`, as
-fully nonlinear elliptic equations such as the complex Hessian equations require.
+The model case is that of the elementary symmetric polynomials $`\sigma_k`, hyperbolic in the
+direction $`e = (1, \ldots, 1)` with Gårding cones the cones $`\Gamma_k`
+({name (scope := "TauCeti.Analysis.MvPolynomial.Hyperbolic.Esymm")}`MvPolynomial.gardingCone_esymm`):
+for them these results say that $`\Gamma_k` is a convex cone and that $`D_b \sigma_k > 0` on
+$`\Gamma_k` for $`b \in \Gamma_k`, as fully nonlinear elliptic equations such as the complex Hessian
+equations require.
 
 ## Main results
 
-* `MvPolynomial.IsHyperbolic.eval_map_ofReal_add_smul_ne_zero`: a hyperbolic polynomial has no
-  complex zero off the real axis on a line in its direction.
-* `MvPolynomial.IsHyperbolic.of_mem_gardingCone`: `p` is hyperbolic in every direction `b ∈ Γ`.
-* `MvPolynomial.IsHyperbolic.mem_gardingCone_of_mem_closure`: a point of the closure of `Γ` where
-  `p` does not vanish lies in `Γ`.
-* `MvPolynomial.IsHyperbolic.gardingCone_eq_of_mem`: `Γ(p, b) = Γ(p, a)` for `b ∈ Γ(p, a)`.
-* `MvPolynomial.IsHyperbolic.convex_gardingCone`, `MvPolynomial.IsHyperbolic.add_mem_gardingCone`:
-  `Γ` is a convex cone.
-* `MvPolynomial.IsHyperbolic.gardingConvexCone`: `Γ` as a `ConvexCone`.
-* `MvPolynomial.IsHyperbolic.setOf_forall_pos_subset_iff`: `Γ` contains the positive orthant if
-  and only if every coordinate vector `eᵢ` lies in its closure.
-* `MvPolynomial.IsHyperbolic.add_mem_gardingCone_of_mem_closure`: `Γ + closure Γ ⊆ Γ`.
-* `MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos`: `D_b p > 0` on `Γ` for `b ∈ Γ`, `m ≥ 1`.
+* {forward}`MvPolynomial.IsHyperbolic.eval_map_ofReal_add_smul_ne_zero`: a hyperbolic polynomial has
+  no complex zero off the real axis on a line in its direction.
+* {forward}`MvPolynomial.IsHyperbolic.of_mem_gardingCone`: $`p` is hyperbolic in every direction
+  $`b \in \Gamma`.
+* {forward}`MvPolynomial.IsHyperbolic.mem_gardingCone_of_mem_closure`: a point of the closure of
+  $`\Gamma` where $`p` does not vanish lies in $`\Gamma`.
+* {forward}`MvPolynomial.IsHyperbolic.gardingCone_eq_of_mem`: $`\Gamma(p, b) = \Gamma(p, a)` for
+  $`b \in \Gamma(p, a)`.
+* {forward}`MvPolynomial.IsHyperbolic.convex_gardingCone`,
+  {forward}`MvPolynomial.IsHyperbolic.add_mem_gardingCone`: $`\Gamma` is a convex cone.
+* {forward}`MvPolynomial.IsHyperbolic.gardingConvexCone`: $`\Gamma` as a {name}`ConvexCone`.
+* {forward}`MvPolynomial.IsHyperbolic.setOf_forall_pos_subset_iff`: $`\Gamma` contains the positive
+  orthant if and only if every coordinate vector $`e_i` lies in its closure.
+* {forward}`MvPolynomial.IsHyperbolic.add_mem_gardingCone_of_mem_closure`:
+  $`\Gamma + \operatorname{closure}(\Gamma) \subseteq \Gamma`.
+* {forward}`MvPolynomial.IsHyperbolic.eval_sum_smul_pderiv_pos`: $`D_b p > 0` on $`\Gamma` for
+  $`b \in \Gamma`, $`m \ge 1`.
 
 ## Implementation notes
 
-Fix `b ∈ Γ`, a real point `x` and `α > 0`, and consider the complex polynomials
-`ψ_s(τ) = p(s • x + α i • a + τ • b)` for `s ∈ [0, 1]`, all of degree `m` with leading coefficient
-`p(b) > 0`. None has a real root, since `t ↦ p(y + t • a)` has only real roots for real `y`. For
-`s = 0` all roots lie in the open lower half-plane, because the roots of `t ↦ p(b + t • a)` are
-negative. A continuity argument on `[0, 1]` keeps them there up to `s = 1`. On one side, the roots
-of the `ψ_s` with `s ∈ [0, 1]` are uniformly bounded, by homogeneity, so the set of `s` for which
-`ψ_s` has a root in the closed upper half-plane is closed. On the other side, if every root of
-`ψ_s` lies in the lower half-plane then `|ψ_s(τ)| ≥ p(b) (Im τ)^m` for `Im τ ≥ 0`, a closed
-condition in `s`. Letting `α → 0` in this inequality for `s = 1` shows that `τ ↦ p(x + τ • b)` has
-no root in the open upper half-plane, and by conjugation none in the lower one.
+Fix $`b \in \Gamma`, a real point $`x` and $`\alpha > 0`, and consider the complex polynomials
+$`\psi_s(\tau) = p(s \cdot x + \alpha i \cdot a + \tau \cdot b)` for $`s \in [0, 1]`, all of degree
+$`m` with leading coefficient $`p(b) > 0`. None has a real root, since $`t \mapsto p(y + t \cdot a)`
+has only real roots for real $`y`. For $`s = 0` all roots lie in the open lower half-plane, because
+the roots of $`t \mapsto p(b + t \cdot a)` are negative. A continuity argument on $`[0, 1]` keeps
+them there up to $`s = 1`. On one side, the roots of the $`\psi_s` with $`s \in [0, 1]` are
+uniformly bounded, by homogeneity, so the set of $`s` for which $`\psi_s` has a root in the closed
+upper half-plane is closed. On the other side, if every root of $`\psi_s` lies in the lower
+half-plane then $`|\psi_s(\tau)| \ge p(b) (\operatorname{Im} \tau)^m` for
+$`\operatorname{Im} \tau \ge 0`, a closed condition in $`s`. Letting $`\alpha \to 0` in this
+inequality for $`s = 1` shows that $`\tau \mapsto p(x + \tau \cdot b)` has no root in the open upper
+half-plane, and by conjugation none in the lower one.
 
-The equality of the cones follows because `Γ(p, a)` is closed in the open set `{p ≠ 0}`: the
-restriction `t ↦ p(y + t • a)` for `y ∈ Γ` has only negative roots, so `|p(y + t • a)| ≥ p(a) t^m`
-for `t ≥ 0`, and this inequality passes to the closure. The star-convex, hence connected, cone
-`Γ(p, b)` meets `Γ(p, a)` at `b`, so it lies in `Γ(p, a)`, and symmetrically.
+The equality of the cones follows because $`\Gamma(p, a)` is closed in the open set $`\{p \ne 0\}`:
+the restriction $`t \mapsto p(y + t \cdot a)` for $`y \in \Gamma` has only negative roots, so
+$`|p(y + t \cdot a)| \ge p(a) t^m` for $`t \ge 0`, and this inequality passes to the closure. The
+star-convex, hence connected, cone $`\Gamma(p, b)` meets $`\Gamma(p, a)` at $`b`, so it lies in
+$`\Gamma(p, a)`, and symmetrically.
 
 ## References
 
-* L. Gårding, *An inequality for hyperbolic polynomials*, J. Math. Mech. 8 (1959), 957–965.
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), Theorem 2.2.
+* L. Gårding, _An inequality for hyperbolic polynomials_, J. Math. Mech. 8 (1959), 957–965.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), Theorem 2.2.
 -/
 
 public section
 
 open Complex ComplexConjugate Set Topology
 
-/-- **Zeros do not cross the real axis.** Let `F (s, τ)` be continuous in `s ∈ ℝ` and `τ ∈ ℂ`,
-with no zero `τ` on the real axis for `s ∈ [0, 1]`, and with the zeros for `s ∈ [0, 1]` uniformly
-bounded. Suppose that whenever `F (s, ·)` has no zero in the closed upper half-plane, it satisfies
-`|F (s, τ)| ≥ c (Im τ)^m` there, for a fixed `c > 0`. If `F (0, ·)` has no zero in the closed
-upper half-plane, neither has `F (1, ·)`. -/
+/-- *Zeros do not cross the real axis.* Let $`F (s, \tau)` be continuous in $`s \in \mathbb{R}` and
+$`\tau \in \mathbb{C}`, with no zero {lean}`τ` on the real axis for $`s \in [0, 1]`, and with the
+zeros for $`s \in [0, 1]` uniformly bounded. Suppose that whenever $`F (s, \cdot)` has no zero in
+the closed upper half-plane, it satisfies $`|F (s, \tau)| \ge c (\operatorname{Im} \tau)^m` there,
+for a fixed $`c > 0`. If $`F (0, \cdot)` has no zero in the closed upper half-plane, neither has
+$`F (1, \cdot)`. -/
 private theorem ne_zero_of_forall_ne_zero_of_isPreconnected {F : ℝ × ℂ → ℂ} (hF : Continuous F)
     {c : ℝ} (hc : 0 < c) {m : ℕ} (hreal : ∀ s ∈ Icc (0 : ℝ) 1, ∀ τ : ℂ, τ.im = 0 → F (s, τ) ≠ 0)
     {R : ℝ} (hR : ∀ s ∈ Icc (0 : ℝ) 1, ∀ τ : ℂ, R < ‖τ‖ → F (s, τ) ≠ 0)
@@ -125,8 +140,8 @@ namespace MvPolynomial
 
 variable {σ : Type*} {p : MvPolynomial σ ℝ} {m : ℕ} {a b x : σ → ℝ}
 
-/-- For `p` hyperbolic in the direction `a` and a real point `y`, the complexified `p` vanishes at
-`y + l • a` only for real `l`. -/
+/-- For {lean}`p` hyperbolic in the direction {lean}`a` and a real point {lean}`y`, the complexified
+{lean}`p` vanishes at $`y + l \cdot a` only for real {lean}`l`. -/
 private theorem IsHyperbolic.im_eq_zero_of_eval_eq_zero (hp : IsHyperbolic p m a) (y : σ → ℝ)
     {l : ℂ} (hl : eval (ofReal ∘ y + l • ofReal ∘ a) (map ofRealHom p) = 0) : l.im = 0 := by
   obtain ⟨r, rfl⟩ := (hp.splits y).mem_range_of_isRoot
@@ -135,22 +150,26 @@ private theorem IsHyperbolic.im_eq_zero_of_eval_eq_zero (hp : IsHyperbolic p m a
     (by rwa [Polynomial.IsRoot.def, eval_map_aeval_C_add_C_mul_X ofRealHom])
   simp
 
-/-- **No complex roots off the real axis.** If `p` is hyperbolic in the direction `a`, then for a
-real point `y` and a non-real `t`, the complexification of `p` does not vanish at `y + t • a`. -/
+/-- *No complex roots off the real axis.* If {lean}`p` is hyperbolic in the direction {lean}`a`,
+then for a real point {lean}`y` and a non-real {lean}`t`, the complexification of {lean}`p` does not
+vanish at $`y + t \cdot a`. -/
 theorem IsHyperbolic.eval_map_ofReal_add_smul_ne_zero (hp : IsHyperbolic p m a) (y : σ → ℝ)
     {t : ℂ} (ht : t.im ≠ 0) :
     eval ((fun j ↦ (y j : ℂ)) + t • fun j ↦ (a j : ℂ)) (p.map ofRealHom) ≠ 0 :=
   fun h ↦ ht (hp.im_eq_zero_of_eval_eq_zero y h)
 
-/-- The point `y + r • v` of the complexification, for real `y`, `v` and `r`, is real. -/
+/-- The point $`y + r \cdot v` of the complexification, for real {lean}`y`, {lean}`v` and {lean}`r`,
+is real. -/
 private theorem ofReal_comp_add_ofReal_smul (y v : σ → ℝ) (r : ℝ) :
     ofReal ∘ y + (r : ℂ) • ofReal ∘ v = ofReal ∘ (y + r • v) := by
   ext i
   simp
 
-/-- If the complexification of a homogeneous `p` with `p(b) ≠ 0` has no zero on the closed upper
-half-line `{w + τ • b | Im τ ≥ 0}`, then `|p(w + τ • b)| ≥ |p(b)| (Im τ)^m` there: the roots of
-`τ ↦ p(w + τ • b)` lie in the lower half-plane, at distance at least `Im τ` from `τ`. -/
+/-- If the complexification of a homogeneous {lean}`p` with $`p(b) \ne 0` has no zero on the closed
+upper half-line $`\{w + \tau \cdot b \mid \operatorname{Im} \tau \ge 0\}`, then
+$`|p(w + \tau \cdot b)| \ge |p(b)| (\operatorname{Im} \tau)^m` there: the roots of
+$`\tau \mapsto p(w + \tau \cdot b)` lie in the lower half-plane, at distance at least
+$`\operatorname{Im} \tau` from {lean}`τ`. -/
 private theorem norm_mul_im_pow_le_norm_eval (hp : p.IsHomogeneous m) (hb : eval b p ≠ 0)
     (w : σ → ℂ) (h : ∀ τ : ℂ, 0 ≤ τ.im → eval (w + τ • ofReal ∘ b) (map ofRealHom p) ≠ 0)
     {τ : ℂ} (hτ : 0 ≤ τ.im) :
@@ -171,9 +190,10 @@ private theorem norm_mul_im_pow_le_norm_eval (hp : p.IsHomogeneous m) (hb : eval
   calc τ.im ≤ (τ - r).im := by rw [sub_im]; linarith
     _ ≤ ‖τ - r‖ := (le_abs_self _).trans (abs_im_le_norm _)
 
-/-- For `p` hyperbolic in the direction `a`, `b ∈ Γ(p, a)` and `α > 0`, the complexified `p` does
-not vanish at `α i • a + τ • b` when `Im τ ≥ 0`, since the roots of `t ↦ p(b + t • a)` are real
-and negative. -/
+/-- For {lean}`p` hyperbolic in the direction {lean}`a`, $`b \in \Gamma(p, a)` and $`\alpha > 0`,
+the complexified {lean}`p` does not vanish at $`\alpha i \cdot a + \tau \cdot b` when
+$`\operatorname{Im} \tau \ge 0`, since the roots of $`t \mapsto p(b + t \cdot a)` are real and
+negative. -/
 private theorem IsHyperbolic.eval_I_smul_add_smul_ne_zero (hp : IsHyperbolic p m a)
     (hb : b ∈ gardingCone p a) {α : ℝ} (hα : 0 < α) {τ : ℂ} (hτ : 0 ≤ τ.im) :
     eval ((α * I) • ofReal ∘ a + τ • ofReal ∘ b) (map ofRealHom p) ≠ 0 := by
@@ -198,8 +218,8 @@ private theorem IsHyperbolic.eval_I_smul_add_smul_ne_zero (hp : IsHyperbolic p m
       rw [← hl, div_mul_cancel₀ _ hτ0])
   nlinarith
 
-/-- By homogeneity, for `p(b) ≠ 0` the zeros `τ` of `p(s • x + α i • a + τ • b)` are bounded
-uniformly in `s ∈ [0, 1]`. -/
+/-- By homogeneity, for $`p(b) \ne 0` the zeros $`\tau` of
+$`p(s \cdot x + \alpha i \cdot a + \tau \cdot b)` are bounded uniformly in $`s \in [0, 1]`. -/
 private theorem exists_forall_eval_add_smul_ne_zero (hp : p.IsHomogeneous m)
     (hb : eval b p ≠ 0) (x a : σ → ℝ) (α : ℝ) :
     ∃ R : ℝ, ∀ s ∈ Icc (0 : ℝ) 1, ∀ τ : ℂ, R < ‖τ‖ →
@@ -227,10 +247,11 @@ private theorem exists_forall_eval_add_smul_ne_zero (hp : p.IsHomogeneous m)
   rw [dist_zero_right, norm_inv]
   exact inv_lt_of_inv_lt₀ hε hτ
 
-/-- **The key step of Gårding's theorem.** For `p` hyperbolic in the direction `a`, `b ∈ Γ(p, a)`,
-a real point `x` and `α > 0`, the complexified `p` does not vanish at `x + α i • a + τ • b` when
-`Im τ ≥ 0`. The family `s ↦ p(s • x + α i • a + τ • b)`, `s ∈ [0, 1]`, has no real zero, and its
-zeros for `s = 0` lie in the open lower half-plane. -/
+/-- *The key step of Gårding's theorem.* For {lean}`p` hyperbolic in the direction {lean}`a`,
+$`b \in \Gamma(p, a)`, a real point {lean}`x` and $`\alpha > 0`, the complexified {lean}`p` does not
+vanish at $`x + \alpha i \cdot a + \tau \cdot b` when $`\operatorname{Im} \tau \ge 0`. The family
+$`s \mapsto p(s \cdot x + \alpha i \cdot a + \tau \cdot b)`, $`s \in [0, 1]`, has no real zero, and
+its zeros for $`s = 0` lie in the open lower half-plane. -/
 private theorem IsHyperbolic.eval_add_smul_ne_zero_of_mem_gardingCone (hp : IsHyperbolic p m a)
     (hb : b ∈ gardingCone p a) (x : σ → ℝ) {α : ℝ} (hα : 0 < α) {τ : ℂ} (hτ : 0 ≤ τ.im) :
     eval ((ofReal ∘ x + (α * I) • ofReal ∘ a) + τ • ofReal ∘ b) (map ofRealHom p) ≠ 0 := by
@@ -264,8 +285,8 @@ private theorem IsHyperbolic.eval_add_smul_ne_zero_of_mem_gardingCone (hp : IsHy
 
 namespace IsHyperbolic
 
-/-- **Gårding's theorem, hyperbolicity.** A polynomial hyperbolic in the direction `a` is
-hyperbolic, of the same degree, in every direction `b` of its Gårding cone `Γ(p, a)`. -/
+/-- *Gårding's theorem, hyperbolicity.* A polynomial hyperbolic in the direction {lean}`a` is
+hyperbolic, of the same degree, in every direction {lean}`b` of its Gårding cone $`\Gamma(p, a)`. -/
 theorem of_mem_gardingCone (hp : IsHyperbolic p m a) (hb : b ∈ gardingCone p a) :
     IsHyperbolic p m b where
   isHomogeneous := hp.isHomogeneous
@@ -306,8 +327,8 @@ theorem of_mem_gardingCone (hp : IsHyperbolic p m a) (hb : b ∈ gardingCone p a
       · exact (hup z h (by rwa [← hev])).elim
     exact ⟨z.re, Complex.ext (by simp) (by simp [him])⟩
 
-/-- A point of the closure of the Gårding cone `Γ(p, a)` of a hyperbolic polynomial at which `p`
-does not vanish lies in `Γ(p, a)`. -/
+/-- A point of the closure of the Gårding cone $`\Gamma(p, a)` of a hyperbolic polynomial at which
+{lean}`p` does not vanish lies in $`\Gamma(p, a)`. -/
 theorem mem_gardingCone_of_mem_closure (hp : IsHyperbolic p m a)
     (hx : x ∈ closure (gardingCone p a)) (hx0 : eval x p ≠ 0) : x ∈ gardingCone p a := by
   refine mem_gardingCone.2 fun t ht ↦ ?_
@@ -330,8 +351,9 @@ theorem mem_gardingCone_of_mem_closure (hp : IsHyperbolic p m a)
   rw [mem_ofPred_eq, h, norm_zero] at hx'
   exact (mul_pos (norm_pos_iff.2 hp.eval_pos.ne') (pow_pos ht m)).not_ge hx'
 
-/-- For a polynomial hyperbolic in two directions `a` and `c` whose Gårding cones meet, the cone
-`Γ(p, c)` lies in `Γ(p, a)`: it is connected, and `Γ(p, a)` is open and closed in `{p ≠ 0}`. -/
+/-- For a polynomial hyperbolic in two directions {lean}`a` and {lean}`c` whose Gårding cones meet,
+the cone $`\Gamma(p, c)` lies in $`\Gamma(p, a)`: it is connected, and $`\Gamma(p, a)` is open and
+closed in $`\{p \ne 0\}`. -/
 private theorem gardingCone_subset (ha : IsHyperbolic p m a) {c y : σ → ℝ}
     (hc : IsHyperbolic p m c) (hya : y ∈ gardingCone p a) (hyc : y ∈ gardingCone p c) :
     gardingCone p c ⊆ gardingCone p a :=
@@ -341,15 +363,16 @@ private theorem gardingCone_subset (ha : IsHyperbolic p m a) {c y : σ → ℝ}
       ⟨y, hyc, hya⟩ fun z ⟨hz, hzc⟩ ↦
         ha.mem_gardingCone_of_mem_closure hz (by simpa using mem_gardingCone.1 hzc 0 le_rfl)
 
-/-- **Gårding's theorem, independence of the direction.** For `p` hyperbolic in the direction
-`a` and `b ∈ Γ(p, a)`, the Gårding cones in the directions `a` and `b` coincide. -/
+/-- *Gårding's theorem, independence of the direction.* For {lean}`p` hyperbolic in the direction
+{lean}`a` and $`b \in \Gamma(p, a)`, the Gårding cones in the directions {lean}`a` and {lean}`b`
+coincide. -/
 theorem gardingCone_eq_of_mem (hp : IsHyperbolic p m a) (hb : b ∈ gardingCone p a) :
     gardingCone p b = gardingCone p a := by
   have hb' := hp.of_mem_gardingCone hb
   have hbb := self_mem_gardingCone hb'.isHomogeneous hb'.eval_pos.ne'
   exact (hp.gardingCone_subset hb' hb hbb).antisymm (hb'.gardingCone_subset hp hbb hb)
 
-/-- **Gårding's theorem, convexity.** The Gårding cone of a hyperbolic polynomial is convex. -/
+/-- *Gårding's theorem, convexity.* The Gårding cone of a hyperbolic polynomial is convex. -/
 theorem convex_gardingCone (hp : IsHyperbolic p m a) : Convex ℝ (gardingCone p a) := fun y hy ↦ by
   have hy' := hp.of_mem_gardingCone hy
   rw [← hp.gardingCone_eq_of_mem hy]
@@ -364,27 +387,27 @@ theorem add_mem_gardingCone (hp : IsHyperbolic p m a) {y : σ → ℝ} (hx : x �
   rwa [smul_add, smul_smul, smul_smul, show (2 : ℝ) * (1 / 2) = 1 by norm_num, one_smul,
     one_smul] at h
 
-/-- The Gårding cone `Γ(p, a)` of a hyperbolic polynomial, as a convex cone. -/
+/-- The Gårding cone $`\Gamma(p, a)` of a hyperbolic polynomial, as a convex cone. -/
 def gardingConvexCone (hp : IsHyperbolic p m a) : ConvexCone ℝ (σ → ℝ) where
   carrier := gardingCone p a
   smul_mem' _ hc _ hx := smul_mem_gardingCone hp.isHomogeneous hx hc
   add_mem' _ hx _ hy := hp.add_mem_gardingCone hx hy
 
-/-- The underlying set of `IsHyperbolic.gardingConvexCone` is the Gårding cone. -/
+/-- The underlying set of {name}`IsHyperbolic.gardingConvexCone` is the Gårding cone. -/
 @[simp]
 theorem coe_gardingConvexCone (hp : IsHyperbolic p m a) :
     (hp.gardingConvexCone : Set (σ → ℝ)) = gardingCone p a :=
   (rfl)
 
-/-- Membership in `IsHyperbolic.gardingConvexCone` is membership in the Gårding cone. -/
+/-- Membership in {name}`IsHyperbolic.gardingConvexCone` is membership in the Gårding cone. -/
 @[simp]
 theorem mem_gardingConvexCone (hp : IsHyperbolic p m a) {x : σ → ℝ} :
     x ∈ hp.gardingConvexCone ↔ x ∈ gardingCone p a :=
   .rfl
 
-/-- **The positive orthant and the Gårding cone.** For `p` hyperbolic in the direction `a`, the
-Gårding cone `Γ(p, a)` contains the positive orthant `Γ_n` if and only if every coordinate
-vector `eᵢ` lies in its closure. -/
+/-- *The positive orthant and the Gårding cone.* For {lean}`p` hyperbolic in the direction
+{lean}`a`, the Gårding cone $`\Gamma(p, a)` contains the positive orthant $`\Gamma_n` if and only if
+every coordinate vector $`e_i` lies in its closure. -/
 theorem setOf_forall_pos_subset_iff [Finite σ] [DecidableEq σ] (hp : IsHyperbolic p m a) :
     {x : σ → ℝ | ∀ i, 0 < x i} ⊆ gardingCone p a ↔
       ∀ i, (Pi.single i 1 : σ → ℝ) ∈ closure (gardingCone p a) :=
@@ -393,7 +416,8 @@ theorem setOf_forall_pos_subset_iff [Finite σ] [DecidableEq σ] (hp : IsHyperbo
     (hp.coe_gardingConvexCone ▸ ⟨a, self_mem_gardingCone hp.isHomogeneous hp.eval_pos.ne'⟩)
 
 /-- The Gårding cone of a hyperbolic polynomial absorbs its closure under addition:
-`Γ(p, a) + closure Γ(p, a) ⊆ Γ(p, a)`, since `Γ(p, a)` is an open convex cone. -/
+$`\Gamma(p, a) + \overline{\Gamma(p, a)} \subseteq \Gamma(p, a)`, since $`\Gamma(p, a)` is an open
+convex cone. -/
 theorem add_mem_gardingCone_of_mem_closure (hp : IsHyperbolic p m a) {y : σ → ℝ}
     (hx : x ∈ gardingCone p a) (hy : y ∈ closure (gardingCone p a)) :
     x + y ∈ gardingCone p a := by
@@ -406,9 +430,9 @@ theorem add_mem_gardingCone_of_mem_closure (hp : IsHyperbolic p m a) {y : σ →
   convert smul_mem_gardingCone hp.isHomogeneous h two_pos using 1
   module
 
-/-- **Gårding's theorem, positivity of the derivatives.** For `p` hyperbolic of degree `m ≥ 1` in
-the direction `a` and `b ∈ Γ(p, a)`, the directional derivative `D_b p = ∑ᵢ bᵢ ∂p/∂Xᵢ` is positive
-on `Γ(p, a)`. -/
+/-- *Gårding's theorem, positivity of the derivatives.* For {lean}`p` hyperbolic of degree
+$`m \ge 1` in the direction {lean}`a` and $`b \in \Gamma(p, a)`, the directional derivative
+$`D_b p = \sum_i b_i \, \partial p / \partial X_i` is positive on $`\Gamma(p, a)`. -/
 theorem eval_sum_smul_pderiv_pos [Fintype σ] (hp : IsHyperbolic p m a) (hm : 1 ≤ m)
     (hb : b ∈ gardingCone p a) (hx : x ∈ gardingCone p a) :
     0 < eval x (∑ i, b i • pderiv i p) := by

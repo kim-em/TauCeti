@@ -9,60 +9,70 @@ public import Mathlib.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 public import Mathlib.Analysis.Normed.Algebra.UnitizationL1
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gelfand radius: topological nilpotence, idempotents, nonunital elements, power series
 
-The Gelfand radius `gelfandRadius a` of an element of a normed ring is the limit of
-`‖a ^ k‖ ^ (1 / k)`. A nonzero idempotent has Gelfand radius one, whatever its norm, since all
-of its positive powers coincide with it. The powers of `a` tend to zero exactly when
-`gelfandRadius a < 1`, and so, by Gelfand's formula, in a complex Banach algebra exactly when the
-spectral radius of `a` is less than one.
+The Gelfand radius $`\operatorname{gelfandRadius}(a)` of an element of a normed ring is the limit of
+$`\|a^k\|^{1 / k}`. A nonzero idempotent has Gelfand radius one, whatever its norm, since all of its
+positive powers coincide with it. The powers of $`a` tend to zero exactly when
+$`\operatorname{gelfandRadius}(a) < 1`, and so, by Gelfand's formula, in a complex Banach algebra
+exactly when the spectral radius of $`a` is less than one.
 
 In a unital complex Banach algebra, Gelfand's spectral radius formula implies that if
-`spectrum ℂ a` lies inside an open extended ball `Metric.eball z₀ r` of radius at most the
-convergence radius of a scalar formal power series `p`, then `∑ ‖p.coeff n • (a - z₀)^n‖`
-converges.
+$`\operatorname{spectrum}(\mathbb{C}, a)` lies inside an open extended ball
+$`\operatorname{eball}(z_0, r)` of radius at most the convergence radius of a scalar formal power
+series $`p`, then
+$`\sum_n \|\operatorname{coeff}(p, n) \cdot (a - z_0)^n\|` converges.
 
-A nonunital algebra has no powers `a ^ 0`, so its Gelfand radius is computed in the ℓ¹
-unitization `WithLp 1 (Unitization ℂ A)`, into which `A` embeds isometrically. Gelfand's formula
-holds there: the spectral radius of `a`, the supremum of the moduli of its quasispectrum, is the
-Gelfand radius of its image in the unitization. Together these give a lower bound on spectral
-radii of elements of nonunital Banach algebras near a nonzero idempotent, which is how
-idempotents obstruct the separating spaces of algebra homomorphisms.
+A nonunital algebra has no powers $`a^0`, so its Gelfand radius is computed in the ℓ¹ unitization
+{forward_lean}`WithLp 1 (Unitization ℂ A)`, into which $`A` embeds isometrically. Gelfand's formula
+holds there: the spectral radius of $`a`, the supremum of the moduli of its quasispectrum, is the
+Gelfand radius of its image in the unitization. Together these give a lower bound on spectral radii
+of elements of nonunital Banach algebras near a nonzero idempotent, which is how idempotents
+obstruct the separating spaces of algebra homomorphisms.
 
-Finally, whenever `ENNReal.ofReal (gelfandRadius a) < p.radius`, the power series
-`∑ p.coeff k • a ^ k` is absolutely summable in norm, with no completeness assumption on the
-ring. In a complex Banach algebra, `∑ p.coeff k • (a - z₀ 1) ^ k` is absolutely summable in norm
-whenever `spectrum ℂ a ⊆ Metric.eball z₀ r` for some `r ≤ p.radius`.
+Finally, whenever
+$`\operatorname{ofReal}(\operatorname{gelfandRadius}(a)) < \operatorname{radius}(p)`, the power
+series $`\sum_k \operatorname{coeff}(p, k) \cdot a^k` is absolutely summable in norm, with no
+completeness assumption on the ring. In a complex Banach algebra,
+$`\sum_k \operatorname{coeff}(p, k) \cdot (a - z_0 1)^k` is absolutely summable in norm whenever
+$`\operatorname{spectrum}(\mathbb{C}, a) \subseteq \operatorname{eball}(z_0, r)` for some
+$`r \le \operatorname{radius}(p)`.
 
 ## Main results
 
-* `IsIdempotentElem.gelfandRadius_eq_one`: a nonzero idempotent has Gelfand radius one.
-* `IsIdempotentElem.one_le_gelfandRadius_mul_norm_inverse`: a lower bound on the Gelfand radius
-  of elements of the corner `p R p`.
-* `IsNilpotent.gelfandRadius_eq_zero`: a nilpotent element has Gelfand radius zero.
-* `IsIdempotentElem.mul_eq_zero_of_isUnit_of_gelfandRadius_eq_zero`: commuting idempotents `f`
-  and `g` are orthogonal when an element commuting with both is invertible on the range of `f`
-  and quasinilpotent on the range of `g`.
-* `TauCeti.spectralRadius_eq_zero_iff_gelfandRadius_eq_zero`: in a complex Banach algebra, the
-  spectral radius vanishes exactly when the Gelfand radius does.
-* `TauCeti.isTopologicallyNilpotent_iff_gelfandRadius_lt_one`: the powers of `a` tend to zero
-  exactly when its Gelfand radius is less than one.
-* `TauCeti.isTopologicallyNilpotent_iff_spectralRadius_lt_one`: in a complex Banach algebra, the
-  powers of `a` tend to zero exactly when its spectral radius is less than one.
-* `TauCeti.eventually_norm_pow_one_div_lt_of_spectralRadius_lt`,
-  `TauCeti.eventually_norm_pow_one_div_lt_of_forall_norm_le`: in a complex Banach algebra,
-  eventually `‖a ^ m‖ ^ (1 / m) < r` once the spectral radius of `a`, or a bound on the moduli of
-  its spectrum, is less than `r`.
-* `TauCeti.min_mul_norm_le_gelfandRadius_of_mul_norm_sq_le`: a square bound
-  `c * ‖y‖ ^ 2 ≤ ‖y ^ 2‖` gives `min c 1 * ‖x‖ ≤ gelfandRadius x`.
-* `TauCeti.summable_norm_smul_sub_pow_of_le_radius`: absolute convergence of a formal power series
-  evaluated at `a - z₀` whenever `spectrum ℂ a` lies in `Metric.eball z₀ r` with `r ≤ p.radius`.
-* `TauCeti.spectralRadius_eq_gelfandRadius_toLp_inr`: Gelfand's formula for a nonunital complex
-  Banach algebra, through its ℓ¹ unitization.
-* `FormalMultilinearSeries.summable_norm_coeff_smul_pow_of_gelfandRadius_lt`: absolute convergence
-  of `∑ p.coeff k • a ^ k` when `ENNReal.ofReal (gelfandRadius a) < p.radius`.
+* {forward}`IsIdempotentElem.gelfandRadius_eq_one`: a nonzero idempotent has Gelfand radius one.
+* {forward}`IsIdempotentElem.one_le_gelfandRadius_mul_norm_inverse`: a lower bound on the Gelfand
+  radius of elements of the corner $`p R p`.
+* {forward}`IsNilpotent.gelfandRadius_eq_zero`: a nilpotent element has Gelfand radius zero.
+* {forward}`IsIdempotentElem.mul_eq_zero_of_isUnit_of_gelfandRadius_eq_zero`: commuting idempotents
+  $`f` and $`g` are orthogonal when an element commuting with both is invertible on the range of
+  $`f` and quasinilpotent on the range of $`g`.
+* {forward}`TauCeti.spectralRadius_eq_zero_iff_gelfandRadius_eq_zero`: in a complex Banach algebra,
+  the spectral radius vanishes exactly when the Gelfand radius does.
+* {forward}`TauCeti.isTopologicallyNilpotent_iff_gelfandRadius_lt_one`: the powers of $`a` tend to
+  zero exactly when its Gelfand radius is less than one.
+* {forward}`TauCeti.isTopologicallyNilpotent_iff_spectralRadius_lt_one`: in a complex Banach
+  algebra, the powers of $`a` tend to zero exactly when its spectral radius is less than one.
+* {forward}`TauCeti.eventually_norm_pow_one_div_lt_of_spectralRadius_lt`,
+  {forward}`TauCeti.eventually_norm_pow_one_div_lt_of_forall_norm_le`: in a complex Banach algebra,
+  eventually $`\|a^m\|^{1 / m} < r` once the spectral radius of $`a`, or a bound on the moduli of
+  its spectrum, is less than $`r`.
+* {forward}`TauCeti.min_mul_norm_le_gelfandRadius_of_mul_norm_sq_le`: a square bound
+  $`c \cdot \|y\|^2 \le \|y^2\|` gives
+  $`\min(c, 1) \cdot \|x\| \le \operatorname{gelfandRadius}(x)`.
+* {forward}`TauCeti.summable_norm_smul_sub_pow_of_le_radius`: absolute convergence of a formal power
+  series evaluated at $`a - z_0` whenever $`\operatorname{spectrum}(\mathbb{C}, a)` lies in
+  $`\operatorname{eball}(z_0, r)` with $`r \le \operatorname{radius}(p)`.
+* {forward}`TauCeti.spectralRadius_eq_gelfandRadius_toLp_inr`: Gelfand's formula for a nonunital
+  complex Banach algebra, through its ℓ¹ unitization.
+* {forward}`FormalMultilinearSeries.summable_norm_coeff_smul_pow_of_gelfandRadius_lt`: absolute
+  convergence of $`\sum_k \operatorname{coeff}(p, k) \cdot a^k` when
+  $`\operatorname{ofReal}(\operatorname{gelfandRadius}(a)) < \operatorname{radius}(p)`.
 -/
 
 public section
@@ -71,7 +81,7 @@ open Filter Topology
 open scoped ENNReal NNReal
 
 /-- A nonzero idempotent has Gelfand radius one: all its positive powers are equal to it, so
-`‖p ^ k‖ ^ (1 / k) = ‖p‖ ^ (1 / k)` tends to one. No normalization of the norm is needed. -/
+$`\|p^k\|^{1 / k} = \|p\|^{1 / k}` tends to one. No normalization of the norm is needed. -/
 theorem IsIdempotentElem.gelfandRadius_eq_one {A : Type*} [NormedRing A] {p : A}
     (hp : IsIdempotentElem p) (h0 : p ≠ 0) : gelfandRadius p = 1 := by
   refine tendsto_nhds_unique (tendsto_gelfandRadius p) ?_
@@ -82,10 +92,11 @@ theorem IsIdempotentElem.gelfandRadius_eq_one {A : Type*} [NormedRing A] {p : A}
   filter_upwards [eventually_ne_atTop 0] with k hk
   rw [hp.pow_eq hk]
 
-/-- Elements of the corner `p R p` of a nonzero idempotent `p` are bounded away from
-quasinilpotence near `p`. If `p * y = y = y * p` and `1 - p + y` is a unit, then `y` is
-`p * (1 - p + y)`, and the Gelfand radius of `y` is at least `‖(1 - p + y)⁻¹‖⁻¹`. As `y`
-tends to `p`, this lower bound tends to `‖1‖⁻¹`. -/
+/-- Elements of the corner $`p R p` of a nonzero idempotent {lean}`p` are bounded away from
+quasinilpotence near {lean}`p`. If $`p \cdot y = y = y \cdot p` and $`1 - p + y` is a unit, then
+{lean}`y` is $`p \cdot (1 - p + y)`, and the Gelfand radius of {lean}`y` is at least
+$`\|(1 - p + y)^{-1}\|^{-1}`. As {lean}`y` tends to {lean}`p`, this lower bound tends to
+{lean}`‖(1 : R)‖⁻¹`. -/
 theorem IsIdempotentElem.one_le_gelfandRadius_mul_norm_inverse {R : Type*} [NormedRing R]
     {p y : R} (hp : IsIdempotentElem p) (h0 : p ≠ 0) (hpy : p * y = y) (hyp : y * p = y)
     (hu : IsUnit (1 - p + y)) : 1 ≤ gelfandRadius y * ‖Ring.inverse (1 - p + y)‖ := by
@@ -102,7 +113,7 @@ theorem IsIdempotentElem.one_le_gelfandRadius_mul_norm_inverse {R : Type*} [Norm
     _ ≤ gelfandRadius y * ‖((w⁻¹ : Rˣ) : R)‖ := by grw [gelfandRadius_le_norm ((w⁻¹ : Rˣ) : R)]
 
 /-- A nilpotent element has Gelfand radius zero: a positive power of it vanishes, and the Gelfand
-radius of `a ^ n` is the `n`-th power of that of `a`. -/
+radius of $`a^n` is the $`n`-th power of that of {lean}`a`. -/
 theorem IsNilpotent.gelfandRadius_eq_zero {R : Type*} [SeminormedRing R] {a : R}
     (ha : IsNilpotent a) : gelfandRadius a = 0 := by
   obtain ⟨n, hn⟩ := ha
@@ -112,9 +123,10 @@ theorem IsNilpotent.gelfandRadius_eq_zero {R : Type*} [SeminormedRing R] {a : R}
     have h := gelfandRadius_pow_of_ne_zero a n.succ_ne_zero
     rwa [hn, gelfandRadius_zero, eq_comm, pow_eq_zero_iff n.succ_ne_zero] at h
 
-/-- Let `f` and `g` be commuting idempotents commuting with `c`. If `c` is invertible on the range
-of `f`, in the sense that `c f + (1 - f)` is a unit, and quasinilpotent on the range of `g`, in the
-sense that `c g` has Gelfand radius zero, then `f g = 0`. -/
+/-- Let {lean}`f` and {lean}`g` be commuting idempotents commuting with {lean}`c`. If {lean}`c` is
+invertible on the range of {lean}`f`, in the sense that {lean}`c * f + (1 - f)` is a unit, and
+quasinilpotent on the range of {lean}`g`, in the sense that {lean}`c * g` has Gelfand radius zero,
+then {lean}`f * g = 0`. -/
 theorem IsIdempotentElem.mul_eq_zero_of_isUnit_of_gelfandRadius_eq_zero {R : Type*} [NormedRing R]
     {c f g : R} (hf : IsIdempotentElem f) (hg : IsIdempotentElem g) (hfg : Commute f g)
     (hcf : Commute c f) (hcg : Commute c g) (hunit : IsUnit (c * f + (1 - f)))
@@ -139,8 +151,9 @@ theorem IsIdempotentElem.mul_eq_zero_of_isUnit_of_gelfandRadius_eq_zero {R : Typ
 
 namespace FormalMultilinearSeries
 
-/-- If `ENNReal.ofReal (gelfandRadius a) < p.radius`, then `∑ p.coeff k • a ^ k` is absolutely
-summable in norm, with no completeness assumption on `A`. -/
+/-- If {lean}`ENNReal.ofReal (gelfandRadius a) < p.radius`, then
+$`\sum_k \operatorname{coeff}(p, k) \cdot a^k` is absolutely summable in norm, with no completeness
+assumption on {lean}`A`. -/
 theorem summable_norm_coeff_smul_pow_of_gelfandRadius_lt {𝕜 A : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedRing A] [SMulZeroClass 𝕜 A] [IsBoundedSMul 𝕜 A]
     (p : FormalMultilinearSeries 𝕜 𝕜 𝕜) {a : A}
@@ -161,9 +174,10 @@ end FormalMultilinearSeries
 
 namespace TauCeti
 
-/-- If `spectrum ℂ a` lies in the open extended ball `Metric.eball z₀ r` and `r` does not exceed
-the convergence radius of a formal power series `p : FormalMultilinearSeries ℂ ℂ ℂ`, then
-`∑ ‖p.coeff n • (a - z₀)^n‖` converges. -/
+/-- If {lean}`spectrum ℂ a` lies in the open extended ball {lean}`Metric.eball z₀ r` and {lean}`r`
+does not exceed the convergence radius of a formal power series
+{lean}`p : FormalMultilinearSeries ℂ ℂ ℂ`, then
+$`\sum_n \|\operatorname{coeff}(p, n) \cdot (a - z_0)^n\|` converges. -/
 theorem summable_norm_smul_sub_pow_of_le_radius {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     [CompleteSpace A] (a : A) {p : FormalMultilinearSeries ℂ ℂ ℂ}
     {z₀ : ℂ} {r : ℝ≥0∞} (ha : spectrum ℂ a ⊆ Metric.eball z₀ r) (hr : r ≤ p.radius) :
@@ -200,8 +214,9 @@ theorem spectralRadius_eq_zero_iff_gelfandRadius_eq_zero {A : Type*} [NormedRing
   rw [spectrum.spectralRadius_eq_gelfandRadius, ENNReal.ofReal_eq_zero,
     (gelfandRadius_nonneg a).ge_iff_eq']
 
-/-- In a seminormed ring, the powers of `a` tend to zero exactly when the Gelfand radius of `a`,
-the limit of `‖a ^ k‖ ^ (1 / k)`, is less than one. No norm of `a` itself need be below one. -/
+/-- In a seminormed ring, the powers of {lean}`a` tend to zero exactly when the Gelfand radius of
+{lean}`a`, the limit of $`\|a^k\|^{1 / k}`, is less than one. No norm of {lean}`a` itself need be
+below one. -/
 theorem isTopologicallyNilpotent_iff_gelfandRadius_lt_one {A : Type*} [SeminormedRing A]
     {a : A} : IsTopologicallyNilpotent a ↔ gelfandRadius a < 1 := by
   rw [IsTopologicallyNilpotent, tendsto_zero_iff_norm_tendsto_zero]
@@ -215,16 +230,16 @@ theorem isTopologicallyNilpotent_iff_gelfandRadius_lt_one {A : Type*} [Seminorme
     refine squeeze_zero (fun _ ↦ norm_nonneg _) hC ?_
     simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (by linarith)).const_mul C
 
-/-- In a complex Banach algebra, the powers of `a` tend to zero exactly when its spectral radius
-is less than one. -/
+/-- In a complex Banach algebra, the powers of {lean}`a` tend to zero exactly when its spectral
+radius is less than one. -/
 theorem isTopologicallyNilpotent_iff_spectralRadius_lt_one {A : Type*} [NormedRing A]
     [NormedAlgebra ℂ A] [CompleteSpace A] {a : A} :
     IsTopologicallyNilpotent a ↔ spectralRadius ℂ a < 1 := by
   rw [isTopologicallyNilpotent_iff_gelfandRadius_lt_one, spectrum.spectralRadius_eq_gelfandRadius,
     ENNReal.ofReal_lt_one]
 
-/-- **Gelfand's formula** through a strict upper bound: in a complex Banach algebra, if the
-spectral radius of `a` is less than `r`, then eventually `‖a ^ m‖ ^ (1 / m) < r`. -/
+/-- *Gelfand's formula* through a strict upper bound: in a complex Banach algebra, if the
+spectral radius of {lean}`a` is less than {lean}`r`, then eventually $`\|a^m\|^{1 / m} < r`. -/
 theorem eventually_norm_pow_one_div_lt_of_spectralRadius_lt {A : Type*} [NormedRing A]
     [NormedAlgebra ℂ A] [CompleteSpace A] (a : A) {r : ℝ}
     (hr : spectralRadius ℂ a < ENNReal.ofReal r) :
@@ -232,9 +247,9 @@ theorem eventually_norm_pow_one_div_lt_of_spectralRadius_lt {A : Type*} [NormedR
   ((spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius a).eventually
     (gt_mem_nhds hr)).mono fun _ hm ↦ (ENNReal.ofReal_lt_ofReal_iff'.1 hm).1
 
-/-- **Gelfand's formula** through a bound on the spectrum: in a complex Banach algebra, if every
-element of the spectrum of `a` has modulus at most `b ≥ 0` and `b < r`, then eventually
-`‖a ^ m‖ ^ (1 / m) < r`. -/
+/-- *Gelfand's formula* through a bound on the spectrum: in a complex Banach algebra, if every
+element of the spectrum of {lean}`a` has modulus at most $`b \ge 0` and $`b < r`, then eventually
+$`\|a^m\|^{1 / m} < r`. -/
 theorem eventually_norm_pow_one_div_lt_of_forall_norm_le {A : Type*} [NormedRing A]
     [NormedAlgebra ℂ A] [CompleteSpace A] (a : A) {b r : ℝ} (hb : 0 ≤ b)
     (h : ∀ z ∈ spectrum ℂ a, ‖z‖ ≤ b) (hbr : b < r) :
@@ -246,8 +261,8 @@ theorem eventually_norm_pow_one_div_lt_of_forall_norm_le {A : Type*} [NormedRing
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (h z hz)
 
-/-- Iterating the square bound `c * ‖y‖ ^ 2 ≤ ‖y ^ 2‖` along `x, x ^ 2, x ^ 4, …` gives
-`(c * ‖x‖) ^ 2 ^ k ≤ c * ‖x ^ 2 ^ k‖`. -/
+/-- Iterating the square bound $`c \cdot \|y\|^2 \le \|y^2\|` along $`x, x^2, x^4, \ldots` gives
+$`(c \cdot \|x\|)^{2^k} \le c \cdot \|x^{2^k}\|`. -/
 private theorem mul_norm_pow_two_pow_le {A : Type*} [SeminormedRing A] {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ y : A, c * ‖y‖ ^ 2 ≤ ‖y ^ 2‖) (x : A) (k : ℕ) :
     (c * ‖x‖) ^ 2 ^ k ≤ c * ‖x ^ 2 ^ k‖ := by
@@ -260,8 +275,8 @@ private theorem mul_norm_pow_two_pow_le {A : Type*} [SeminormedRing A] {c : ℝ}
       _ ≤ c * ‖(x ^ 2 ^ k) ^ 2‖ := by gcongr; exact h _
       _ = c * ‖x ^ 2 ^ (k + 1)‖ := by rw [← pow_mul, ← pow_succ]
 
-/-- A square bound `c * ‖y‖ ^ 2 ≤ ‖y ^ 2‖` bounds the norm by the Gelfand radius:
-`min c 1 * ‖x‖ ≤ gelfandRadius x`. The bound is iterated along the powers `x ^ 2 ^ k`, whose
+/-- A square bound $`c \cdot \|y\|^2 \le \|y^2\|` bounds the norm by the Gelfand radius:
+{lean}`min c 1 * ‖x‖ ≤ gelfandRadius x`. The bound is iterated along the powers $`x^{2^k}`, whose
 norms compute the Gelfand radius in the limit. -/
 theorem min_mul_norm_le_gelfandRadius_of_mul_norm_sq_le {A : Type*} [SeminormedRing A] {c : ℝ}
     (h : ∀ y : A, c * ‖y‖ ^ 2 ≤ ‖y ^ 2‖) (x : A) : min c 1 * ‖x‖ ≤ gelfandRadius x := by
@@ -284,7 +299,7 @@ theorem min_mul_norm_le_gelfandRadius_of_mul_norm_sq_le {A : Type*} [SeminormedR
 variable {A : Type*} [NonUnitalNormedRing A] [NormedSpace ℂ A] [IsScalarTower ℂ A A]
   [SMulCommClass ℂ A A] [CompleteSpace A]
 
-/-- **Gelfand's formula** in a nonunital complex Banach algebra: the spectral radius of `a`,
+/-- *Gelfand's formula* in a nonunital complex Banach algebra: the spectral radius of {lean}`a`,
 computed from its quasispectrum, is the Gelfand radius of its image in the ℓ¹ unitization. -/
 theorem spectralRadius_eq_gelfandRadius_toLp_inr (a : A) :
     spectralRadius ℂ a = ENNReal.ofReal (gelfandRadius (WithLp.toLp 1 (a : Unitization ℂ A))) := by

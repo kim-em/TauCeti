@@ -14,66 +14,74 @@ import TauCeti.Analysis.Polynomial.MahlerMeasure.Circle
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mahler measure of a polynomial in several variables
 
-For `P ∈ ℂ[xᵢ : i ∈ σ]` with `σ` finite, the logarithmic Mahler measure is
-`m(P) = ∫_{[0,1]^σ} log ‖P(e^{2πi t})‖ dt`, where `e^{2πi t}` is the point of the unit torus with
-coordinates `e^{2πi tᵢ}`, and the Mahler measure is `M(P) = e^{m(P)}` for `P ≠ 0`, with
-`M(0) = 0` as in Mathlib's one-variable `Polynomial.mahlerMeasure`. The logarithmic measure of
-`0` is the junk value `0`, since the integrand is `log 0 = 0`.
+For $`P \in \mathbb{C}[x_i : i \in \sigma]` with $`\sigma` finite, the logarithmic Mahler measure is
+$`m(P) = \int_{[0,1]^{\sigma}} \log \|P(e^{2\pi i t})\| \, dt`, where $`e^{2\pi i t}` is the point
+of the unit torus with coordinates $`e^{2\pi i t_i}`, and the Mahler measure is $`M(P) = e^{m(P)}`
+for $`P \ne 0`, with $`M(0) = 0` as in Mathlib's one-variable {name}`Polynomial.mahlerMeasure`. The
+logarithmic measure of $`0` is the junk value $`0`, since the integrand is $`\log 0 = 0`.
 
 ## Main definitions
 
-* `MvPolynomial.torusPoint t`: the point `(e^{2πi tᵢ})ᵢ` of the unit torus.
-* `MvPolynomial.logMahlerMeasure P`: the integral `m(P)`.
-* `MvPolynomial.mahlerMeasure P`: `M(P) = e^{m(P)}` for `P ≠ 0`, and `M(0) = 0`.
+* {forward_lean}`MvPolynomial.torusPoint t`: the point $`(e^{2\pi i t_i})_i` of the unit torus.
+* {forward}`MvPolynomial.logMahlerMeasure` applied to $`P`: the integral $`m(P)`.
+* {forward}`MvPolynomial.mahlerMeasure` applied to $`P`: $`M(P) = e^{m(P)}` for $`P \ne 0`, and
+  $`M(0) = 0`.
 
 ## Main results
 
-* `MvPolynomial.torusPoint_comp`, `MvPolynomial.torusPoint_update_add_intCast`,
-  `MvPolynomial.torusPoint_update_add_one`, `MvPolynomial.torusPoint_natCast_mul_apply`: the torus
-  point commutes with reindexing, has period `1` in each angle, and scaling an angle by `k ∈ ℕ`
-  raises the coordinate to the power `k`.
-* `MvPolynomial.norm_torusPoint_apply`, `MvPolynomial.continuous_torusPoint`: the torus point has
-  coordinates of norm `1` and depends continuously on `t`;
-  `MvPolynomial.norm_eval_torusPoint_le`: on the torus, `‖P‖` is at most the sum of the norms of
-  the coefficients.
-* `MvPolynomial.volume_setOf_eval_torusPoint_eq_zero`: for `P ≠ 0`, the set of `t : σ → ℝ` with
-  `P(e^{2πi t}) = 0` is a Lebesgue null set.
-* `MvPolynomial.integrableOn_log_norm_eval_torusPoint`: `t ↦ log ‖P(e^{2πi t})‖` is integrable on
-  `[0,1]^σ`, so the integral defining `m(P)` converges.
-* `MvPolynomial.logMahlerMeasure_C`, `MvPolynomial.mahlerMeasure_C`: `m(a) = log ‖a‖` and
-  `M(a) = ‖a‖` for a constant `a`; `MvPolynomial.logMahlerMeasure_monomial`,
-  `MvPolynomial.mahlerMeasure_monomial`, `MvPolynomial.logMahlerMeasure_X`,
-  `MvPolynomial.mahlerMeasure_X`: `m(a xˢ) = log ‖a‖`, `M(a xˢ) = ‖a‖`, `m(xᵢ) = 0` and
-  `M(xᵢ) = 1`; `MvPolynomial.logMahlerMeasure_eq_log_mahlerMeasure`: `m(P) = log M(P)`;
-  `MvPolynomial.mahlerMeasure_nonneg`,
-  `MvPolynomial.mahlerMeasure_eq_zero_iff`: `M(P) ≥ 0`, with equality exactly for `P = 0`.
-* `MvPolynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure`, `MvPolynomial.mahlerMeasure_mul`,
-  `MvPolynomial.mahlerMeasure_pow`: `m(PQ) = m(P) + m(Q)` for `PQ ≠ 0`, `M(PQ) = M(P) M(Q)` for
-  all `P, Q`, and `M(Pⁿ) = M(P)ⁿ`.
-* `MvPolynomial.logMahlerMeasure_eq_polynomial`: in one variable, `m` and `M` are Mathlib's
-  `Polynomial.logMahlerMeasure` and `Polynomial.mahlerMeasure`.
+* {forward}`MvPolynomial.torusPoint_comp`, {forward}`MvPolynomial.torusPoint_update_add_intCast`,
+  {forward}`MvPolynomial.torusPoint_update_add_one`,
+  {forward}`MvPolynomial.torusPoint_natCast_mul_apply`: the torus point commutes with reindexing,
+  has period $`1` in each angle, and scaling an angle by $`k \in \mathbb{N}` raises the coordinate
+  to the power $`k`.
+* {forward}`MvPolynomial.norm_torusPoint_apply`, {forward}`MvPolynomial.continuous_torusPoint`: the
+  torus point has coordinates of norm $`1` and depends continuously on $`t`;
+  {forward}`MvPolynomial.norm_eval_torusPoint_le`: on the torus, $`\|P\|` is at most the sum of the
+  norms of the coefficients.
+* {forward}`MvPolynomial.volume_setOf_eval_torusPoint_eq_zero`: for $`P \ne 0`, the set of
+  $`t : \sigma \to \mathbb{R}` with $`P(e^{2\pi i t}) = 0` is a Lebesgue null set.
+* {forward}`MvPolynomial.integrableOn_log_norm_eval_torusPoint`:
+  $`t \mapsto \log \|P(e^{2\pi i t})\|` is integrable on $`[0,1]^{\sigma}`, so the integral defining
+  $`m(P)` converges.
+* {forward}`MvPolynomial.logMahlerMeasure_C`, {forward}`MvPolynomial.mahlerMeasure_C`:
+  $`m(a) = \log \|a\|` and $`M(a) = \|a\|` for a constant $`a`;
+  {forward}`MvPolynomial.logMahlerMeasure_monomial`, {forward}`MvPolynomial.mahlerMeasure_monomial`,
+  {forward}`MvPolynomial.logMahlerMeasure_X`, {forward}`MvPolynomial.mahlerMeasure_X`:
+  $`m(a x^s) = \log \|a\|`, $`M(a x^s) = \|a\|`, $`m(x_i) = 0` and $`M(x_i) = 1`;
+  {forward}`MvPolynomial.logMahlerMeasure_eq_log_mahlerMeasure`: $`m(P) = \log M(P)`;
+  {forward}`MvPolynomial.mahlerMeasure_nonneg`, {forward}`MvPolynomial.mahlerMeasure_eq_zero_iff`:
+  $`M(P) \ge 0`, with equality exactly for $`P = 0`.
+* {forward}`MvPolynomial.logMahlerMeasure_mul_eq_add_logMahlerMeasure`,
+  {forward}`MvPolynomial.mahlerMeasure_mul`, {forward}`MvPolynomial.mahlerMeasure_pow`:
+  $`m(PQ) = m(P) + m(Q)` for $`PQ \ne 0`, $`M(PQ) = M(P) M(Q)` for all $`P, Q`, and
+  $`M(P^n) = M(P)^n`.
+* {forward}`MvPolynomial.logMahlerMeasure_eq_polynomial`: in one variable, $`m` and $`M` are
+  Mathlib's {name}`Polynomial.logMahlerMeasure` and {name}`Polynomial.mahlerMeasure`.
 
 ## Implementation notes
 
 The null set and the integrability are proved together by induction on the number of variables:
-splitting off the first variable, a slice of `P` at a torus point where the leading coefficient
-`c` does not vanish is a nonzero one-variable polynomial, with countably many zeros on the circle
-and with logarithmic Mahler measure at least `log ‖c‖` by Jensen's formula
-(`Polynomial.logMahlerMeasure_eq_log_leadingCoeff_add_sum_log_roots`), through the one-variable
-integral form of `TauCeti.Analysis.Polynomial.MahlerMeasure.Circle`; from above, `‖P‖` is at
-most the sum of the norms of its coefficients on the torus.
+splitting off the first variable, a slice of $`P` at a torus point where the leading coefficient
+$`c` does not vanish is a nonzero one-variable polynomial, with countably many zeros on the circle
+and with logarithmic Mahler measure at least $`\log \|c\|` by Jensen's formula
+({name}`Polynomial.logMahlerMeasure_eq_log_leadingCoeff_add_sum_log_roots`), through the
+one-variable integral form of {module}`TauCeti.Analysis.Polynomial.MahlerMeasure.Circle`; from
+above, $`\|P\|` is at most the sum of the norms of its coefficients on the torus.
 
 ## References
 
-* F. Brunault, W. Zudilin, *Many Variations of Mahler Measures*, Cambridge University Press,
+* F. Brunault, W. Zudilin, _Many Variations of Mahler Measures_, Cambridge University Press,
   2020, §3.1, (3.1), p. 30, and Proposition 3.1, p. 31.
 
-The proofs are adapted from B. Braams, `lean-POLY` (<https://github.com/bjbraams/lean-POLY>),
-file `POLY/IntegerPolynomial/SeveralVariables.lean`.
+The proofs are adapted from B. Braams, [bjbraams/lean-POLY](https://github.com/bjbraams/lean-POLY)
+({url}`https://github.com/bjbraams/lean-POLY`), file POLY/IntegerPolynomial/SeveralVariables.lean.
 -/
 
 public section
@@ -86,17 +94,17 @@ namespace MvPolynomial
 
 variable {σ : Type*}
 
-/-- The point `(e^{2πi tᵢ})_{i ∈ σ}` of the unit torus in `ℂ^σ`. -/
+/-- The point $`(e^{2\pi i t_i})_{i \in \sigma}` of the unit torus in $`\mathbb{C}^{\sigma}`. -/
 noncomputable def torusPoint (t : σ → ℝ) : σ → ℂ :=
   fun i ↦ Complex.exp (2 * Real.pi * Complex.I * t i)
 
-/-- The coordinates of `torusPoint t` are `e^{2πi tᵢ}`. -/
+/-- The coordinates of {lean}`torusPoint t` are $`e^{2\pi i t_i}`. -/
 theorem torusPoint_apply (t : σ → ℝ) (i : σ) :
     torusPoint t i = Complex.exp (2 * Real.pi * Complex.I * t i) :=
   (rfl)
 
-/-- For `σ = Fin n`, `torusPoint t` is Mathlib's `torusMap` with centre `0` and radii `1` at the
-angles `2π tᵢ`. -/
+/-- For {forward_lean}`σ = Fin n`, {lean}`torusPoint t` is Mathlib's {name}`torusMap` with centre
+$`0` and radii $`1` at the angles $`2\pi t_i`. -/
 theorem torusPoint_eq_torusMap {n : ℕ} (t : Fin n → ℝ) :
     torusPoint t = torusMap 0 (fun _ ↦ 1) (fun i ↦ 2 * Real.pi * t i) := by
   ext i
@@ -105,8 +113,8 @@ theorem torusPoint_eq_torusMap {n : ℕ} (t : Fin n → ℝ) :
   push_cast
   ring
 
-/-- Reindexing the angles reindexes the torus point: `torusPoint (t ∘ f) = torusPoint t ∘ f` for
-any map `f` of index types. -/
+/-- Reindexing the angles reindexes the torus point: {lean}`torusPoint (t ∘ f) = torusPoint t ∘ f`
+for any map {lean}`f` of index types. -/
 theorem torusPoint_comp {τ : Type*} (t : τ → ℝ) (f : σ → τ) :
     torusPoint (t ∘ f) = torusPoint t ∘ f :=
   (rfl)
@@ -120,31 +128,31 @@ theorem torusPoint_update_add_intCast [DecidableEq σ] (t : σ → ℝ) (i : σ)
       Complex.ofReal_intCast, Complex.exp_two_pi_mul_I_mul_add_intCast]
   · rw [torusPoint_apply, torusPoint_apply, Function.update_of_ne hj]
 
-/-- The torus point has period `1` in each angle. -/
+/-- The torus point has period $`1` in each angle. -/
 theorem torusPoint_update_add_one [DecidableEq σ] (t : σ → ℝ) (i : σ) :
     torusPoint (Function.update t i (t i + 1)) = torusPoint t := by
   simpa using torusPoint_update_add_intCast t i 1
 
-/-- Scaling the angles by natural numbers `kⱼ` raises the coordinates of the torus point to the
-powers `kⱼ`. -/
+/-- Scaling the angles by natural numbers $`k_j` raises the coordinates of the torus point to the
+powers $`k_j`. -/
 theorem torusPoint_natCast_mul_apply (k : σ → ℕ) (t : σ → ℝ) (i : σ) :
     torusPoint (fun j ↦ k j * t j) i = torusPoint t i ^ k i := by
   rw [torusPoint_apply, torusPoint_apply, Complex.exp_two_pi_mul_I_mul_pow]
   push_cast
   ring_nf
 
-/-- Every coordinate of `torusPoint t` lies on the unit circle. -/
+/-- Every coordinate of {lean}`torusPoint t` lies on the unit circle. -/
 @[simp]
 theorem norm_torusPoint_apply (t : σ → ℝ) (i : σ) : ‖torusPoint t i‖ = 1 := by
   rw [torusPoint_apply]
   exact Complex.norm_exp_two_pi_mul_I_mul_ofReal (t i)
 
-/-- The torus point depends continuously on `t`. -/
+/-- The torus point depends continuously on $`t`. -/
 theorem continuous_torusPoint : Continuous (torusPoint : (σ → ℝ) → σ → ℂ) :=
   continuous_pi fun _ ↦ Complex.continuous_exp.comp
     (continuous_const.mul (Complex.continuous_ofReal.comp (continuous_apply _)))
 
-/-- On the unit torus, `‖P‖` is at most the sum of the norms of the coefficients of `P`. -/
+/-- On the unit torus, $`\|P\|` is at most the sum of the norms of the coefficients of {lean}`P`. -/
 theorem norm_eval_torusPoint_le (P : MvPolynomial σ ℂ) (t : σ → ℝ) :
     ‖eval (torusPoint t) P‖ ≤ ∑ d ∈ P.support, ‖P.coeff d‖ := by
   rw [eval_eq]
@@ -152,7 +160,7 @@ theorem norm_eval_torusPoint_le (P : MvPolynomial σ ℂ) (t : σ → ℝ) :
   rw [norm_mul, norm_prod]
   simp [norm_pow]
 
-/-- Evaluation of `P` on the torus depends continuously on the angles. -/
+/-- Evaluation of {lean}`P` on the torus depends continuously on the angles. -/
 theorem continuous_eval_torusPoint (P : MvPolynomial σ ℂ) :
     Continuous fun t : σ → ℝ ↦ eval (torusPoint t) P :=
   (continuous_eval P).comp continuous_torusPoint
@@ -171,8 +179,8 @@ private theorem torusPoint_cons {n : ℕ} (s : ℝ) (t : Fin n → ℝ) :
 
 /-! ### Null set and integrability -/
 
-/-- Evaluating `P` at the torus point of `(s, y)` evaluates the one-variable slice of `P` at
-`y` at the circle point of `s`. -/
+/-- Evaluating {lean}`P` at the torus point of $`(s, y)` evaluates the one-variable slice of
+{lean}`P` at {lean}`y` at the circle point of {lean}`s`. -/
 private theorem eval_torusPoint_cons {n : ℕ} (P : MvPolynomial (Fin (n + 1)) ℂ) (s : ℝ)
     (y : Fin n → ℝ) :
     eval (torusPoint (Fin.cons s y : Fin (n + 1) → ℝ)) P =
@@ -180,8 +188,8 @@ private theorem eval_torusPoint_cons {n : ℕ} (P : MvPolynomial (Fin (n + 1)) �
         (Complex.exp (2 * Real.pi * Complex.I * s)) := by
   rw [torusPoint_cons, eval_eq_eval_mv_eval']
 
-/-- Where the leading coefficient `a` of `P` in the first variable does not vanish, the slice of
-`P` is nonzero with leading coefficient the value of `a`. -/
+/-- Where the leading coefficient $`a` of {lean}`P` in the first variable does not vanish, the slice
+of {lean}`P` is nonzero with leading coefficient the value of $`a`. -/
 private theorem leadingCoeff_map_eval_torusPoint {n : ℕ} (P : MvPolynomial (Fin (n + 1)) ℂ)
     {y : Fin n → ℝ} (hy : eval (torusPoint y) (finSuccEquiv ℂ n P).leadingCoeff ≠ 0) :
     ((finSuccEquiv ℂ n P).map (eval (torusPoint y))).leadingCoeff =
@@ -191,8 +199,8 @@ private theorem leadingCoeff_map_eval_torusPoint {n : ℕ} (P : MvPolynomial (Fi
   refine ⟨h, fun h0 ↦ hy ?_⟩
   rw [← h, h0, Polynomial.leadingCoeff_zero]
 
-/-- The induction step for the null set: if the leading coefficient of `P` in the first variable
-vanishes only on a null set of the torus, so does `P`. -/
+/-- The induction step for the null set: if the leading coefficient of {lean}`P` in the first
+variable vanishes only on a null set of the torus, so does {lean}`P`. -/
 private theorem volume_setOf_eval_eq_zero_succ {n : ℕ} (P : MvPolynomial (Fin (n + 1)) ℂ)
     (ih_b : volume {t : Fin n → ℝ |
       eval (torusPoint t) (finSuccEquiv ℂ n P).leadingCoeff = 0} = 0) :
@@ -214,8 +222,8 @@ private theorem volume_setOf_eval_eq_zero_succ {n : ℕ} (P : MvPolynomial (Fin 
   exact (Polynomial.countable_setOf_eval_exp_two_pi_I_mul_eq_zero
     (leadingCoeff_map_eval_torusPoint P hy).2).measure_zero _
 
-/-- The induction step for integrability: if the leading coefficient `a` of `P` in the first
-variable has a null zero set on the torus and integrable `log ‖a‖`, then `log ‖P‖` is
+/-- The induction step for integrability: if the leading coefficient $`a` of {lean}`P` in the first
+variable has a null zero set on the torus and integrable $`\log \|a\|`, then $`\log \|P\|` is
 integrable. -/
 private theorem integrableOn_log_norm_eval_succ {n : ℕ} (P : MvPolynomial (Fin (n + 1)) ℂ)
     (ih_b : volume {t : Fin n → ℝ |
@@ -259,8 +267,9 @@ private theorem integrableOn_log_norm_eval_succ {n : ℕ} (P : MvPolynomial (Fin
       have h := norm_eval_torusPoint_le P (Fin.cons s y)
       rwa [eval_torusPoint_cons] at h
 
-/-- For nonzero `P ∈ ℂ[x_0, …, x_{n-1}]`, the zero set of `t ↦ P(e^{2πi t})` is a null set and
-`t ↦ log ‖P(e^{2πi t})‖` is integrable on `[0,1]^n`. -/
+/-- For nonzero $`P \in \mathbb{C}[x_0, \ldots, x_{n-1}]`, the zero set of
+$`t \mapsto P(e^{2\pi i t})` is a null set and $`t \mapsto \log \|P(e^{2\pi i t})\|` is integrable
+on $`[0,1]^n`. -/
 private theorem volume_setOf_eval_eq_zero_and_integrableOn_fin (n : ℕ)
     (P : MvPolynomial (Fin n) ℂ) (hP : P ≠ 0) :
     volume {t : Fin n → ℝ | eval (torusPoint t) P = 0} = 0 ∧
@@ -282,8 +291,9 @@ private theorem volume_setOf_eval_eq_zero_and_integrableOn_fin (n : ℕ)
 
 variable [Fintype σ]
 
-/-- For nonzero `P ∈ ℂ[xᵢ : i ∈ σ]`, the zero set of `t ↦ P(e^{2πi t})` is a null set and
-`t ↦ log ‖P(e^{2πi t})‖` is integrable on `[0,1]^σ`. -/
+/-- For nonzero $`P \in \mathbb{C}[x_i : i \in \sigma]`, the zero set of
+$`t \mapsto P(e^{2\pi i t})` is a null set and $`t \mapsto \log \|P(e^{2\pi i t})\|` is integrable
+on $`[0,1]^{\sigma}`. -/
 private theorem volume_setOf_eval_eq_zero_and_integrableOn {P : MvPolynomial σ ℂ} (hP : P ≠ 0) :
     volume {t : σ → ℝ | eval (torusPoint t) P = 0} = 0 ∧
     IntegrableOn (fun t ↦ Real.log ‖eval (torusPoint t) P‖)
@@ -316,15 +326,15 @@ private theorem volume_setOf_eval_eq_zero_and_integrableOn {P : MvPolynomial σ 
     rw [← hφm.integrableOn_comp_preimage φ.measurableEmbedding, hpre] at ha
     simpa only [Function.comp_def, heval] using ha
 
-/-- **Zeros on the torus**: for `P ≠ 0`, the set of `t : σ → ℝ` with `P(e^{2πi t}) = 0` is a
-Lebesgue null set. -/
+/-- *Zeros on the torus*: for $`P \ne 0`, the set of $`t : \sigma \to \mathbb{R}` with
+$`P(e^{2\pi i t}) = 0` is a Lebesgue null set. -/
 theorem volume_setOf_eval_torusPoint_eq_zero {P : MvPolynomial σ ℂ} (hP : P ≠ 0) :
     volume {t : σ → ℝ | eval (torusPoint t) P = 0} = 0 :=
   (volume_setOf_eval_eq_zero_and_integrableOn hP).1
 
-/-- **Convergence of the Mahler integral** (Brunault–Zudilin, Proposition 3.1): for every
-`P ∈ ℂ[xᵢ : i ∈ σ]`, `t ↦ log ‖P(e^{2πi t})‖` is integrable on `[0,1]^σ`. For `P = 0` the
-integrand is the constant `log 0 = 0`. -/
+/-- *Convergence of the Mahler integral* (Brunault–Zudilin, Proposition 3.1): for every
+$`P \in \mathbb{C}[x_i : i \in \sigma]`, $`t \mapsto \log \|P(e^{2\pi i t})\|` is integrable on
+$`[0,1]^{\sigma}`. For $`P = 0` the integrand is the constant $`\log 0 = 0`. -/
 theorem integrableOn_log_norm_eval_torusPoint (P : MvPolynomial σ ℂ) :
     IntegrableOn (fun t : σ → ℝ ↦ Real.log ‖eval (torusPoint t) P‖)
       (Set.univ.pi fun _ : σ ↦ Set.Icc (0 : ℝ) 1) := by
@@ -335,57 +345,57 @@ theorem integrableOn_log_norm_eval_torusPoint (P : MvPolynomial σ ℂ) :
 
 /-! ### The Mahler measure -/
 
-/-- The **logarithmic Mahler measure** `m(P) = ∫_{[0,1]^σ} log ‖P(e^{2πi t})‖ dt` of
-`P ∈ ℂ[xᵢ : i ∈ σ]` (Brunault–Zudilin, (3.1)); `m(0) = 0`. -/
+/-- The *logarithmic Mahler measure* $`m(P) = \int_{[0,1]^{\sigma}} \log \|P(e^{2\pi i t})\| \, dt`
+of $`P \in \mathbb{C}[x_i : i \in \sigma]` (Brunault–Zudilin, (3.1)); $`m(0) = 0`. -/
 noncomputable def logMahlerMeasure (P : MvPolynomial σ ℂ) : ℝ :=
   ∫ t in Set.univ.pi fun _ : σ ↦ Set.Icc (0 : ℝ) 1, Real.log ‖eval (torusPoint t) P‖
 
-/-- The defining integral of `logMahlerMeasure`. -/
+/-- The defining integral of {name}`logMahlerMeasure`. -/
 theorem logMahlerMeasure_def (P : MvPolynomial σ ℂ) :
     logMahlerMeasure P =
       ∫ t in Set.univ.pi fun _ : σ ↦ Set.Icc (0 : ℝ) 1, Real.log ‖eval (torusPoint t) P‖ :=
   (rfl)
 
-/-- The logarithmic Mahler measure of the zero polynomial is `0`. -/
+/-- The logarithmic Mahler measure of the zero polynomial is $`0`. -/
 @[simp]
 theorem logMahlerMeasure_zero : logMahlerMeasure (0 : MvPolynomial σ ℂ) = 0 := by
   simp [logMahlerMeasure_def]
 
-/-- The **Mahler measure** `M(P) = e^{m(P)}` of a nonzero `P ∈ ℂ[xᵢ : i ∈ σ]`, with `M(0) = 0`
-(Brunault–Zudilin, p. 30). -/
+/-- The *Mahler measure* $`M(P) = e^{m(P)}` of a nonzero $`P \in \mathbb{C}[x_i : i \in \sigma]`,
+with $`M(0) = 0` (Brunault–Zudilin, p. 30). -/
 noncomputable def mahlerMeasure (P : MvPolynomial σ ℂ) : ℝ :=
   open scoped Classical in if P ≠ 0 then Real.exp (logMahlerMeasure P) else 0
 
-/-- The Mahler measure of a nonzero polynomial is `e^{m(P)}`. -/
+/-- The Mahler measure of a nonzero polynomial is $`e^{m(P)}`. -/
 theorem mahlerMeasure_of_ne_zero {P : MvPolynomial σ ℂ} (hP : P ≠ 0) :
     mahlerMeasure P = Real.exp (logMahlerMeasure P) := by
   simp [mahlerMeasure, hP]
 
-/-- The Mahler measure of the zero polynomial is `0`. -/
+/-- The Mahler measure of the zero polynomial is $`0`. -/
 @[simp]
 theorem mahlerMeasure_zero : mahlerMeasure (0 : MvPolynomial σ ℂ) = 0 := by
   simp [mahlerMeasure]
 
-/-- The logarithmic Mahler measure is the logarithm of the Mahler measure, also at `P = 0`, where
-both sides are `0`. -/
+/-- The logarithmic Mahler measure is the logarithm of the Mahler measure, also at $`P = 0`, where
+both sides are $`0`. -/
 theorem logMahlerMeasure_eq_log_mahlerMeasure (P : MvPolynomial σ ℂ) :
     logMahlerMeasure P = Real.log (mahlerMeasure P) := by
   rcases eq_or_ne P 0 with rfl | hP
   · simp
   · rw [mahlerMeasure_of_ne_zero hP, Real.log_exp]
 
-/-- The logarithmic Mahler measure of a constant `a` is `log ‖a‖`: the cube `[0,1]^σ` has
-volume `1`. -/
+/-- The logarithmic Mahler measure of a constant {lean}`a` is $`\log \|a\|`: the cube
+$`[0,1]^{\sigma}` has volume $`1`. -/
 @[simp]
 theorem logMahlerMeasure_C (a : ℂ) : logMahlerMeasure (C a : MvPolynomial σ ℂ) = Real.log ‖a‖ := by
   simp [logMahlerMeasure_def, measureReal_def, Real.volume_Icc_pi]
 
-/-- The logarithmic Mahler measure of `1` is `0`. -/
+/-- The logarithmic Mahler measure of $`1` is $`0`. -/
 @[simp]
 theorem logMahlerMeasure_one : logMahlerMeasure (1 : MvPolynomial σ ℂ) = 0 := by
   rw [← C_1, logMahlerMeasure_C, norm_one, Real.log_one]
 
-/-- The Mahler measure of a constant `a` is `‖a‖`. -/
+/-- The Mahler measure of a constant {lean}`a` is $`\|a\|`. -/
 @[simp]
 theorem mahlerMeasure_C (a : ℂ) : mahlerMeasure (C a : MvPolynomial σ ℂ) = ‖a‖ := by
   rcases eq_or_ne a 0 with rfl | ha
@@ -393,13 +403,13 @@ theorem mahlerMeasure_C (a : ℂ) : mahlerMeasure (C a : MvPolynomial σ ℂ) = 
   rw [mahlerMeasure_of_ne_zero (C_ne_zero.mpr ha), logMahlerMeasure_C,
     Real.exp_log (norm_pos_iff.mpr ha)]
 
-/-- The Mahler measure of `1` is `1`. -/
+/-- The Mahler measure of $`1` is $`1`. -/
 @[simp]
 theorem mahlerMeasure_one : mahlerMeasure (1 : MvPolynomial σ ℂ) = 1 := by
   rw [← C_1, mahlerMeasure_C, norm_one]
 
-/-- The logarithmic Mahler measure of a monomial `a xˢ` is `log ‖a‖`: on the torus its norm is
-`‖a‖`. -/
+/-- The logarithmic Mahler measure of a monomial $`a x^s` is $`\log \|a\|`: on the torus its norm is
+$`\|a\|`. -/
 @[simp]
 theorem logMahlerMeasure_monomial (s : σ →₀ ℕ) (a : ℂ) :
     logMahlerMeasure (monomial s a) = Real.log ‖a‖ := by
@@ -408,7 +418,7 @@ theorem logMahlerMeasure_monomial (s : σ →₀ ℕ) (a : ℂ) :
   funext t
   simp [eval_monomial, Finsupp.prod]
 
-/-- The Mahler measure of a monomial `a xˢ` is `‖a‖`. -/
+/-- The Mahler measure of a monomial $`a x^s` is $`\|a\|`. -/
 @[simp]
 theorem mahlerMeasure_monomial (s : σ →₀ ℕ) (a : ℂ) :
     mahlerMeasure (monomial s a) = ‖a‖ := by
@@ -417,12 +427,12 @@ theorem mahlerMeasure_monomial (s : σ →₀ ℕ) (a : ℂ) :
   rw [mahlerMeasure_of_ne_zero (mt monomial_eq_zero.mp ha), logMahlerMeasure_monomial,
     Real.exp_log (norm_pos_iff.mpr ha)]
 
-/-- The logarithmic Mahler measure of a variable is `0`. -/
+/-- The logarithmic Mahler measure of a variable is $`0`. -/
 @[simp]
 theorem logMahlerMeasure_X (i : σ) : logMahlerMeasure (X i : MvPolynomial σ ℂ) = 0 := by
   rw [X, logMahlerMeasure_monomial, norm_one, Real.log_one]
 
-/-- The Mahler measure of a variable is `1`. -/
+/-- The Mahler measure of a variable is $`1`. -/
 @[simp]
 theorem mahlerMeasure_X (i : σ) : mahlerMeasure (X i : MvPolynomial σ ℂ) = 1 := by
   rw [X, mahlerMeasure_monomial, norm_one]
@@ -446,7 +456,7 @@ theorem mahlerMeasure_eq_zero_iff {P : MvPolynomial σ ℂ} : mahlerMeasure P = 
   ⟨fun h ↦ by_contra fun hP ↦ (mahlerMeasure_pos_of_ne_zero hP).ne' h,
     fun h ↦ h ▸ mahlerMeasure_zero⟩
 
-/-- **Additivity of `m`** (Brunault–Zudilin, p. 30): `m(PQ) = m(P) + m(Q)` for `PQ ≠ 0`. -/
+/-- *Additivity of $`m`* (Brunault–Zudilin, p. 30): $`m(PQ) = m(P) + m(Q)` for $`PQ \ne 0`. -/
 theorem logMahlerMeasure_mul_eq_add_logMahlerMeasure {P Q : MvPolynomial σ ℂ}
     (hPQ : P * Q ≠ 0) :
     logMahlerMeasure (P * Q) = logMahlerMeasure P + logMahlerMeasure Q := by
@@ -458,8 +468,8 @@ theorem logMahlerMeasure_mul_eq_add_logMahlerMeasure {P Q : MvPolynomial σ ℂ}
     with t hPt hQt
   rw [map_mul, norm_mul, Real.log_mul (norm_ne_zero_iff.mpr hPt) (norm_ne_zero_iff.mpr hQt)]
 
-/-- **Multiplicativity of `M`** (Brunault–Zudilin, p. 30): `M(PQ) = M(P) M(Q)` for all
-`P, Q ∈ ℂ[xᵢ : i ∈ σ]`. -/
+/-- *Multiplicativity of $`M`* (Brunault–Zudilin, p. 30): $`M(PQ) = M(P) M(Q)` for all
+$`P, Q \in \mathbb{C}[x_i : i \in \sigma]`. -/
 theorem mahlerMeasure_mul (P Q : MvPolynomial σ ℂ) :
     mahlerMeasure (P * Q) = mahlerMeasure P * mahlerMeasure Q := by
   rcases eq_or_ne P 0 with rfl | hP
@@ -478,8 +488,9 @@ theorem mahlerMeasure_pow (P : MvPolynomial σ ℂ) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [pow_succ, mahlerMeasure_mul, ih, pow_succ]
 
-/-- **One variable**, logarithmic form: for `σ` with a single element, `m(P)` is Mathlib's
-`Polynomial.logMahlerMeasure` of `P` read through `MvPolynomial.uniqueAlgEquiv`. -/
+/-- *One variable*, logarithmic form: for {lean}`σ` with a single element, $`m(P)` is Mathlib's
+{name}`Polynomial.logMahlerMeasure` of {lean}`P` read through {name}`MvPolynomial.uniqueAlgEquiv`.
+-/
 private theorem logMahlerMeasure_eq_polynomial_logMahlerMeasure [Unique σ]
     (P : MvPolynomial σ ℂ) :
     logMahlerMeasure P = (uniqueAlgEquiv ℂ σ P).logMahlerMeasure := by
@@ -500,9 +511,9 @@ private theorem logMahlerMeasure_eq_polynomial_logMahlerMeasure [Unique σ]
   rw [logMahlerMeasure_def, ← Polynomial.integral_log_norm_eval_exp_two_pi_I_mul, ← this]
   simp only [heval, MeasurableEquiv.funUnique_apply]
 
-/-- **One variable** (Brunault–Zudilin, p. 30): for `σ` with a single element, `m` and `M` are
-Mathlib's `Polynomial.logMahlerMeasure` and `Polynomial.mahlerMeasure` of `P` read through
-`MvPolynomial.uniqueAlgEquiv`. -/
+/-- *One variable* (Brunault–Zudilin, p. 30): for {lean}`σ` with a single element, $`m` and $`M` are
+Mathlib's {name}`Polynomial.logMahlerMeasure` and {name}`Polynomial.mahlerMeasure` of {lean}`P` read
+through {name}`MvPolynomial.uniqueAlgEquiv`. -/
 theorem logMahlerMeasure_eq_polynomial [Unique σ] (P : MvPolynomial σ ℂ) :
     logMahlerMeasure P = (uniqueAlgEquiv ℂ σ P).logMahlerMeasure ∧
       mahlerMeasure P = (uniqueAlgEquiv ℂ σ P).mahlerMeasure := by

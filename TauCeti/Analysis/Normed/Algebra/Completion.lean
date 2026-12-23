@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Completion
 
+set_option doc.verso true
+
 /-!
 # Algebraic comparison with a metric completion
 
@@ -16,7 +18,7 @@ and preserves distances. This allows completion comparisons for dense subalgebra
 presentation quotients to share the same construction.
 
 The construction factors the one used for the Monsky–Washnitzer algebra in
-`TauCeti.RingTheory.Dagger.Completion`.
+{module -checked}`TauCeti.RingTheory.Dagger.Completion`.
 -/
 
 public section

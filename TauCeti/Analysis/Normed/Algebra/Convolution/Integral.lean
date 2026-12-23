@@ -16,6 +16,8 @@ public import TauCeti.RingTheory.IntegralClosure.AlgHom
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
+set_option doc.verso true
+
 /-!
 # Integral nearly primitive functionals
 
@@ -80,7 +82,7 @@ variable {A : Type*} [Ring A] [Bialgebra O(C) A] [Coalgebra.IsCocomm O(C) A]
   [Module.Finite O(C) A] [Module.Free O(C) A]
 
 /-- A nearly primitive functional integral at group-like elements becomes integral after
-scaling by any scalar in the closed factorial radius, at every prime including `2`. -/
+scaling by any scalar in the closed factorial radius, at every prime including $`2`. -/
 theorem mul_apply_mem_valuationSubring_of_groupLike [IsAlgClosed C]
     (p : ℕ) (hp : p.Prime) (hpC : ‖(p : C)‖ < 1) (y : WithConv (A →ₗ[O(C)] C))
     (hy : ∀ u : GroupLike O(C) A, y.ofConv u.val ∈ O(C))
@@ -137,8 +139,9 @@ theorem mul_apply_mem_valuationSubring_of_groupLike [IsAlgClosed C]
   exact (LinearMap.supNorm_le_one_iff _).mp
     (by simpa only [N, supNormRingSeminorm_apply] using hbound) a
 
-/-- A linear functional which is divisible by `q` on group-like elements and satisfies the
-Leibniz rule modulo `q` is divisible by `q` everywhere after scaling in the factorial radius. -/
+/-- A linear functional which is divisible by {lean}`q` on group-like elements and satisfies the
+Leibniz rule modulo {lean}`q` is divisible by {lean}`q` everywhere after scaling in the factorial
+radius. -/
 theorem _root_.TauCeti.dvd_mul_apply_of_groupLike [IsAlgClosed C]
     (p : ℕ) (hp : p.Prime) (hpC : ‖(p : C)‖ < 1)
     (D : A →ₗ[O(C)] O(C)) {q : O(C)} (hq : q ≠ 0)

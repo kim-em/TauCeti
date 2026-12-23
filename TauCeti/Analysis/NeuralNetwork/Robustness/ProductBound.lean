@@ -11,40 +11,44 @@ public import TauCeti.Geometry.Neuromanifold.MLP.Lipschitz
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Geometry.Neuromanifold.Activation.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product bound on the Lipschitz constant of a multilayer perceptron
 
-Let `A : MLPSpec 𝕜 L` be a multilayer perceptron whose hidden activations `σ_j` are
-`K_j`-Lipschitz, with parameters `θ` made of weight matrices `W_i` and biases `b_i`. Each layer
-`h ↦ σ (W_i h + b_i)` is the coordinatewise activation after an affine map, so it is Lipschitz
-with constant the operator norm of `W_i` times the Lipschitz constant of its activation, which is
-`1` for the output layer since it applies the identity.
-Composing the layers, the realization `A.realize θ` is Lipschitz with constant
-`∏ i, ‖W_i‖ * ∏ j, K_j`, whatever the biases. This holds in two norms:
+Let $`A`, a {name}`TauCeti.Neuromanifold.MLPSpec` over $`\Bbbk` of depth $`L` be a multilayer
+perceptron whose hidden activations $`\sigma_j` are $`K_j`-Lipschitz, with parameters $`\theta` made
+of weight matrices $`W_i` and biases $`b_i`. Each layer $`h \mapsto \sigma(W_i h + b_i)` is the
+coordinatewise activation after an affine map, so it is Lipschitz with constant the operator norm of
+$`W_i` times the Lipschitz constant of its activation, which is $`1` for the output layer since it
+applies the identity. Composing the layers, the realization $`A` evaluated at $`\theta`
+({name}`TauCeti.Neuromanifold.MLPSpec.realize`) is Lipschitz with constant
+$`\prod_i \|W_i\| \cdot \prod_j K_j`, whatever the biases. This holds in two norms:
 
-* between Euclidean spaces over `ℝ` or `ℂ`, with the `ℓ²` operator norms `‖W_i‖₂`
-  (`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_toLp_realize_prod`);
-* between function types with their sup norms, with the `ℓ∞` operator norms
-  `‖W_i‖_∞ = sup_p ∑_q ‖W_i p q‖`, the supremum of the row sums, which is `0` for a matrix with no
-  rows (`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_prod`).
+* between Euclidean spaces over $`\mathbb{R}` or $`\mathbb{C}`, with the $`\mathcal{l}^2` operator
+  norms $`\|W_i\|_2` ({forward}`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_toLp_realize_prod`);
+* between function types with their sup norms, with the $`\ell^\infty` operator norms
+  $`\|W_i\|_{\infty} = \sup_p \sum_q \|W_i p q\|`, the supremum of the row sums, which is $`0` for a
+  matrix with no rows ({forward}`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_prod`).
 
-Both are instances of `TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_of_layer`, which
+Both are instances of {name}`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_of_layer`, which
 multiplies Lipschitz constants of the individual layers. There an extended pseudometric is chosen
 once for each width and transported along an equivalence with the coordinate space of that width.
 
 The product is not the least constant in general. For identity activations the realization is
-affine, with linear part the weight product `W_L ⋯ W_1`, and its least Lipschitz constant is the
-operator norm of that product
-(`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_toLp_realize_iff_of_activation_eq_id` and
-`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_iff_of_activation_eq_id`). In depth two with
-`W_2 = W_1ᴴ`, the conjugate transpose (the transpose for real weights), the two agree in `ℓ²`,
-since `‖W_1ᴴ W_1‖₂ = ‖W_1‖₂²`.
+affine, with linear part the weight product $`W_L \cdots W_1`, and its least Lipschitz constant is
+the operator norm of that product
+({forward}`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_toLp_realize_iff_of_activation_eq_id` and
+{forward}`TauCeti.Neuromanifold.MLPSpec.lipschitzWith_realize_iff_of_activation_eq_id`). In depth
+two with $`W_2 = W_1^{\mathsf{H}}`, the conjugate transpose (the transpose for real weights), the
+two agree in $`\mathcal{l}^2`, since $`\|W_1^{\mathsf{H}} W_1\|_2 = \|W_1\|_2^2`.
 
 ## References
 
 * C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Goodfellow and R. Fergus,
-  *Intriguing properties of neural networks*, ICLR 2014, arXiv:1312.6199, §4.3, pp. 8–9, and
+  _Intriguing properties of neural networks_, ICLR 2014, arXiv:1312.6199, §4.3, pp. 8–9, and
   Table 5, p. 9: the upper bound on the Lipschitz constant of a network by the product of the
   operator norms of its layers.
 -/
@@ -60,9 +64,9 @@ variable {L : ℕ}
 
 section Activation
 
-/-- If every hidden activation of `A` is `K j`-Lipschitz, the activation of layer `i` is
-`C i`-Lipschitz for constants with `∏ i, C i = ∏ j, K j`: `C` extends `K` by `1` for the output
-layer, which applies the identity. -/
+/-- If every hidden activation of {lean}`A` is $`K(j)`-Lipschitz, the activation of layer $`i` is
+$`C(i)`-Lipschitz for constants with $`\prod_i C(i) = \prod_j K(j)`: $`C` extends {lean}`K` by $`1`
+for the output layer, which applies the identity. -/
 private theorem exists_lipschitzWith_layerActivation {𝕜 : Type*} [PseudoEMetricSpace 𝕜]
     {A : MLPSpec 𝕜 L} {K : Fin (L - 1) → ℝ≥0} (hK : ∀ j, LipschitzWith (K j) (A.activation j)) :
     ∃ C : Fin L → ℝ≥0, (∀ i, LipschitzWith (C i) (A.layerActivation i)) ∧
@@ -87,10 +91,10 @@ open scoped Matrix.Norms.L2Operator
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Product bound in `ℓ²`.** If every hidden activation `σ_j` of `A` is `K j`-Lipschitz, then
-the realization of `A` between Euclidean spaces is Lipschitz with constant the product of the
-`ℓ²` operator norms of the weight matrices times `∏ j, K j`. The constant does not depend on the
-biases. -/
+/-- *Product bound in $`\mathcal{l}^2`.* If every hidden activation $`\sigma_j` of {lean}`A` is
+$`K(j)`-Lipschitz, then the realization of {lean}`A` between Euclidean spaces is Lipschitz with
+constant the product of the $`\mathcal{l}^2` operator norms of the weight matrices times
+{lean}`∏ j, K j`. The constant does not depend on the biases. -/
 theorem lipschitzWith_toLp_realize_prod (A : MLPSpec 𝕜 L) (θ : A.Parameters)
     {K : Fin (L - 1) → ℝ≥0} (hK : ∀ j, LipschitzWith (K j) (A.activation j)) :
     LipschitzWith ((∏ i, ‖(θ i).1‖₊) * ∏ j, K j)
@@ -108,9 +112,10 @@ theorem lipschitzWith_toLp_realize_prod (A : MLPSpec 𝕜 L) (θ : A.Parameters)
   simpa using lipschitzWith_realize_of_layer (E := fun d ↦ EuclideanSpace 𝕜 (Fin d))
     (fun d ↦ (WithLp.equiv 2 (Fin d → 𝕜)).symm) A θ hlayer
 
-/-- **Least constant for identity activations, in `ℓ²`.** If every hidden activation of `A` is
-the identity, then the realization of `A` between Euclidean spaces is `K`-Lipschitz exactly when
-the `ℓ²` operator norm of the weight product `W_L ⋯ W_1` is at most `K`. -/
+/-- *Least constant for identity activations, in $`\mathcal{l}^2`.* If every hidden activation of
+{lean}`A` is the identity, then the realization of {lean}`A` between Euclidean spaces is
+{lean}`K`-Lipschitz exactly when the $`\mathcal{l}^2` operator norm of the weight product
+$`W_L \cdots W_1` is at most {lean}`K`. -/
 theorem lipschitzWith_toLp_realize_iff_of_activation_eq_id (A : MLPSpec 𝕜 L)
     (h : ∀ j, A.activation j = id) (θ : A.Parameters) {K : ℝ≥0} :
     LipschitzWith K
@@ -126,11 +131,12 @@ section Linfty
 
 open scoped Matrix.Norms.Operator
 
-/-- **Product bound in `ℓ∞`.** If every hidden activation `σ_j` of `A` is `K j`-Lipschitz, then
-the realization of `A`, between function types with their sup norms, is Lipschitz with constant
-the product of the `ℓ∞` operator norms of the weight matrices times `∏ j, K j`. The `ℓ∞` operator
-norm of `W` is the supremum `sup_p ∑_q ‖W p q‖` of its row sums, which is `0` when `W` has no
-rows. The constant does not depend on the biases. -/
+/-- *Product bound in $`\ell^\infty`.* If every hidden activation $`\sigma_j` of {lean}`A` is
+$`K(j)`-Lipschitz, then the realization of {lean}`A`, between function types with their sup norms,
+is Lipschitz with constant the product of the $`\ell^\infty` operator norms of the weight matrices
+times {lean}`∏ j, K j`. The $`\ell^\infty` operator norm of $`W` is the supremum
+$`\sup_p \sum_q \|W p q\|` of its row sums, which is $`0` when $`W` has no rows. The constant does
+not depend on the biases. -/
 theorem lipschitzWith_realize_prod {𝕜 : Type*} [NonUnitalSeminormedRing 𝕜] (A : MLPSpec 𝕜 L)
     (θ : A.Parameters) {K : Fin (L - 1) → ℝ≥0} (hK : ∀ j, LipschitzWith (K j) (A.activation j)) :
     LipschitzWith ((∏ i, ‖(θ i).1‖₊) * ∏ j, K j) (A.realize θ) := by
@@ -148,10 +154,10 @@ theorem lipschitzWith_realize_prod {𝕜 : Type*} [NonUnitalSeminormedRing 𝕜]
       (C := fun i ↦ ‖(θ i).1‖₊ * C i)
       (by simpa only [Equiv.refl_symm, Equiv.refl_apply] using hlayer)
 
-/-- **Least constant for identity activations, in `ℓ∞`.** If every hidden activation of `A` is
-the identity, then the realization of `A`, between function types with their sup norms, is
-`K`-Lipschitz exactly when the `ℓ∞` operator norm of the weight product `W_L ⋯ W_1` is at most
-`K`. -/
+/-- *Least constant for identity activations, in $`\ell^\infty`.* If every hidden activation of
+{lean}`A` is the identity, then the realization of {lean}`A`, between function types with their sup
+norms, is {lean}`K`-Lipschitz exactly when the $`\ell^\infty` operator norm of the weight product
+$`W_L \cdots W_1` is at most {lean}`K`. -/
 theorem lipschitzWith_realize_iff_of_activation_eq_id {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] (A : MLPSpec 𝕜 L) (h : ∀ j, A.activation j = id) (θ : A.Parameters)
     {K : ℝ≥0} :

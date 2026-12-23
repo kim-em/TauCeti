@@ -11,17 +11,20 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.Decay
 
+set_option doc.verso true
+
 /-!
 # Uniform Mellin decay for short-interval tests
 
-For a fixed `C^N` test supported in `[0, 1]`, place a copy on `[X, X + hX]`. Its
-Mellin transform has size `O(h X ^ σ (1 + h |t|)⁻ᴺ)` at `σ + it`, uniformly as
-`h` tends to zero and `σ` ranges over a compact set. This is the decay needed
+For a fixed $`C^N` test supported in $`[0, 1]`, place a copy on $`[X, X + hX]`. Its
+Mellin transform has size $`O(h X^{\sigma} (1 + h |t|)^{-N})` at $`\sigma + it`, uniformly as
+$`h` tends to zero and $`\sigma` ranges over a compact set. This is the decay needed
 when summing the zero terms of an explicit formula with a short-interval test.
 
-As in `TauCeti.exists_one_add_abs_im_pow_mul_norm_mellin_le`, use Mathlib's
-`mellin_eq_fourier`. Here the logarithmic coordinates are additionally rescaled
-by `h`, so the test profiles have common support and are smooth even at `h = 0`.
+As in
+{name (scope := "TauCeti.Analysis.MellinTransform.Decay")}`TauCeti.exists_one_add_abs_im_pow_mul_norm_mellin_le`,
+use Mathlib's {name}`mellin_eq_fourier`. Here the logarithmic coordinates are additionally rescaled
+by $`h`, so the test profiles have common support and are smooth even at $`h = 0`.
 -/
 
 public section
@@ -135,9 +138,10 @@ private theorem exists_norm_fourier_shortIntervalLogProfile_le {N : ℕ} {f : �
   rw [mul_comm]
   exact hnorm.trans (le_add_of_nonneg_right zero_le_one)
 
-/-- The Mellin transform of a `C^N` test rescaled to `[X, X + hX]` decays on vertical strips
-with order `N` in the scaled frequency `h |Im s|`. The constant is independent of both
-`X` and the relative width `h ∈ [0, 1]`. At `h * X = 0` the test in the formula is zero. -/
+/-- The Mellin transform of a $`C^N` test rescaled to $`[X, X + hX]` decays on vertical strips with
+order {lean}`N` in the scaled frequency $`h |\operatorname{Im} s|`. The constant is independent of
+both $`X` and the relative width $`h \in [0, 1]`. At $`h \cdot X = 0` the test in the formula is
+zero. -/
 theorem exists_norm_mellin_shortInterval_le {N : ℕ} {f : ℝ → E}
     (hf : ContDiff ℝ N f) (hsupp : Function.support f ⊆ Icc (0 : ℝ) 1)
     {K : Set ℝ} (hK : IsCompact K) :

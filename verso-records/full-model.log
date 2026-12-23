@@ -3507,3 +3507,5 @@
 2026-12-23 16:02:17 chunk 16: 500 files from TauCeti/Analysis/InnerProductSpace/Sphere/Hersch/Stereographic.lean to TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Cayley.lean
 2026-12-23 16:51:43 chunk 16 done in 2966s: 500 files, chunk cost $45.80, escalated 123, errors 0; total 21107 files, $1366.61
 2026-12-23 16:51:43 chunk 17: 500 files from TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/CoefficientSlice.lean to TauCeti/Analysis/NeuralNetwork/Robustness/Crown.lean
+2026-12-23 17:25:13 chunk 17 done in 2010s: 500 files, chunk cost $31.08, escalated 82, errors 0; total 21607 files, $1397.69
+2026-12-23 17:25:14 chunk 18: 500 files from TauCeti/Analysis/NeuralNetwork/Robustness/IntervalBound.lean to TauCeti/Analysis/Normed/Module/Dual/BishopPhelps.lean

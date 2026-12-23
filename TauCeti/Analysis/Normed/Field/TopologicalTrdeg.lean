@@ -9,50 +9,54 @@ public import TauCeti.Analysis.Normed.Field.IsAlgClosed
 public import TauCeti.RingTheory.AlgebraicIndependent.Topological
 import Mathlib.FieldTheory.AlgebraicClosure
 import TauCeti.Topology.Algebra.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological generators of complete algebraically closed fields
 
-Let `L` be a complete algebraically closed nonarchimedean normed field and `K → L` a field
-extension. A set `s ⊆ L` *topologically generates* `L` over `K` if `L` is the smallest complete
-algebraically closed subfield of `L` containing the image of `K` and `s`. This holds exactly when
-the elements of `L` algebraic over `K(s)` are dense: their closure is a complete subfield, and it
-is algebraically closed because it has a dense algebraically closed subfield
-(`Subfield.isAlgClosed_topologicalClosure`, which holds in every characteristic).
+Let $`L` be a complete algebraically closed nonarchimedean normed field and $`K \to L` a field
+extension. A set $`s \subseteq L` _topologically generates_ $`L` over $`K` if $`L` is the smallest
+complete algebraically closed subfield of $`L` containing the image of $`K` and $`s`. This holds
+exactly when the elements of $`L` algebraic over $`K(s)` are dense: their closure is a complete
+subfield, and it is algebraically closed because it has a dense algebraically closed subfield
+({name}`Subfield.isAlgClosed_topologicalClosure`, which holds in every characteristic).
 
-Consequently the topological transcendence degree of `L` over `K` is at most `m` if and only if
-`L` is topologically generated over `K` by a set of at most `m` elements. This is how Scholze
-phrases finiteness of the topological transcendence degree after *Étale cohomology of diamonds*,
+Consequently the topological transcendence degree of $`L` over $`K` is at most $`m` if and only if
+$`L` is topologically generated over $`K` by a set of at most $`m` elements. This is how Scholze
+phrases finiteness of the topological transcendence degree after _Étale cohomology of diamonds_,
 Definition 21.2, and it is the form used to bound the degree in towers of complete algebraically
 closed fields.
 
-Consider a tower `K → L → M` with `L → M` continuous, a set `s ⊆ L` such that the elements of
-`L` algebraic over `K(s)` are dense, and a set `t` topologically generating `M` over `L`. Then the
-image of `s` together with `t` topologically generates `M` over `K`, because a complete
-algebraically closed subfield of `M` containing the image of `s` contains the image of `L`
-(`AlgHom.fieldRange_le_of_dense_setOf_isAlgebraic_adjoin`). This gives the subadditivity of
-the topological transcendence degree in towers, and the same argument bounds the degree of a
-field generated topologically by a compositum. These are Scholze's Lemma 21.3, used to bound
-the geometric transcendence dimension of compositions and base changes of maps of diamonds.
+Consider a tower $`K \to L \to M` with $`L \to M` continuous, a set $`s \subseteq L` such that the
+elements of $`L` algebraic over $`K(s)` are dense, and a set $`t` topologically generating $`M` over
+$`L`. Then the image of $`s` together with $`t` topologically generates $`M` over $`K`, because a
+complete algebraically closed subfield of $`M` containing the image of $`s` contains the image of
+$`L` ({name}`AlgHom.fieldRange_le_of_dense_setOf_isAlgebraic_adjoin`). This gives the subadditivity
+of the topological transcendence degree in towers, and the same argument bounds the degree of a
+field generated topologically by a compositum. These are Scholze's Lemma 21.3, used to bound the
+geometric transcendence dimension of compositions and base changes of maps of diamonds.
 
 ## Main results
 
-* `TauCeti.dense_setOf_isAlgebraic_adjoin_iff`: the elements of `L` algebraic over `K(s)` are
-  dense if and only if every complete algebraically closed intermediate field containing `s` is
-  all of `L`.
-* `TauCeti.topologicalTrdeg_le_iff_exists_encard_le_forall_eq_top`: `topologicalTrdeg K L ≤ m`
-  if and only if some set of at most `m` elements lies in no proper complete algebraically closed
-  intermediate field.
-* `TauCeti.topologicalTrdeg_le_add`: in a tower `K → L → M`,
-  `topologicalTrdeg K M ≤ topologicalTrdeg K L + topologicalTrdeg L M`.
-* `TauCeti.topologicalTrdeg_le_of_continuous_of_dense_setOf_isAlgebraic`: for a commutative square
-  `K → K' → L'`, `K → L → L'` in which the elements algebraic over the compositum `L(K')` are
-  dense in `L'`, `topologicalTrdeg L L' ≤ topologicalTrdeg K K'`.
+* {forward}`TauCeti.dense_setOf_isAlgebraic_adjoin_iff`: the elements of $`L` algebraic over $`K(s)`
+  are dense if and only if every complete algebraically closed intermediate field containing $`s` is
+  all of $`L`.
+* {forward}`TauCeti.topologicalTrdeg_le_iff_exists_encard_le_forall_eq_top`:
+  $`\operatorname{topologicalTrdeg}(K, L) \le m` if and only if some set of at most $`m` elements
+  lies in no proper complete algebraically closed intermediate field.
+* {forward}`TauCeti.topologicalTrdeg_le_add`: in a tower $`K \to L \to M`,
+  $`\operatorname{topologicalTrdeg}(K, M) \le \operatorname{topologicalTrdeg}(K, L) + \operatorname{topologicalTrdeg}(L, M)`.
+* {forward}`TauCeti.topologicalTrdeg_le_of_continuous_of_dense_setOf_isAlgebraic`: for a commutative
+  square $`K \to K' \to L'`, $`K \to L \to L'` in which the elements algebraic over the compositum
+  $`L(K')` are dense in $`L'`,
+  $`\operatorname{topologicalTrdeg}(L, L') \le \operatorname{topologicalTrdeg}(K, K')`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Definition 21.2 and Lemma 21.3 with its proof.
-* B. Conrad, *Math 248A. Completion of algebraic closure*, Theorem 1.1.
+* P. Scholze, _Étale cohomology of diamonds_, Definition 21.2 and Lemma 21.3 with its proof.
+* B. Conrad, _Math 248A. Completion of algebraic closure_, Theorem 1.1.
 -/
 
 public section
@@ -64,9 +68,9 @@ namespace TauCeti
 variable {K L : Type*} [Field K] [NormedField L] [CompleteSpace L] [IsUltrametricDist L]
   [IsAlgClosed L] [Algebra K L]
 
-/-- In a complete algebraically closed nonarchimedean field `L`, the elements algebraic over the
-field `K(s)` generated by a set `s` are dense if and only if `L` is the only complete
-algebraically closed intermediate field containing `s`. -/
+/-- In a complete algebraically closed nonarchimedean field {lean}`L`, the elements algebraic over
+the field $`K(s)` generated by a set {lean}`s` are dense if and only if {lean}`L` is the only
+complete algebraically closed intermediate field containing {lean}`s`. -/
 theorem dense_setOf_isAlgebraic_adjoin_iff {s : Set L} :
     Dense {y : L | IsAlgebraic (adjoin K s) y} ↔
       ∀ F : IntermediateField K L, s ⊆ F → IsComplete (F : Set L) → IsAlgClosed F → F = ⊤ := by
@@ -93,11 +97,11 @@ theorem dense_setOf_isAlgebraic_adjoin_iff {s : Set L} :
     rw [dense_iff_closure_eq, ← hA]
     simpa using congrArg (fun F : IntermediateField K L ↦ (F : Set L)) hC
 
-/-- **Finite topological generators.** In a complete algebraically closed nonarchimedean field `L`,
-the topological transcendence degree over `K` is at most `m` if and only if some set `s` of at
-most `m` elements of `L` is contained in no proper complete algebraically closed intermediate
-field, that is, `L` is the smallest complete algebraically closed subfield containing `K` and
-`s`. -/
+/-- *Finite topological generators.* In a complete algebraically closed nonarchimedean field
+{lean}`L`, the topological transcendence degree over {lean}`K` is at most {lean}`m` if and only if
+some set $`s` of at most {lean}`m` elements of {lean}`L` is contained in no proper complete
+algebraically closed intermediate field, that is, {lean}`L` is the smallest complete algebraically
+closed subfield containing {lean}`K` and $`s`. -/
 theorem topologicalTrdeg_le_iff_exists_encard_le_forall_eq_top {m : ℕ∞} :
     topologicalTrdeg K L ≤ m ↔ ∃ s : Set L, s.encard ≤ m ∧
       ∀ F : IntermediateField K L, s ⊆ F → IsComplete (F : Set L) → IsAlgClosed F → F = ⊤ := by
@@ -109,10 +113,10 @@ variable {K L M : Type*} [Field K] [Field L] [TopologicalSpace L] [NormedField M
   [IsUltrametricDist M] [IsAlgClosed M] [Algebra K L] [Algebra K M] [Algebra L M]
   [IsScalarTower K L M]
 
-/-- **Topological transcendence degree in a tower.** For a tower `K → L → M` with `M` complete
-algebraically closed nonarchimedean and `L → M` continuous,
-`topologicalTrdeg K M ≤ topologicalTrdeg K L + topologicalTrdeg L M`. The field `L` may carry
-any topology, and need not be complete or algebraically closed. -/
+/-- *Topological transcendence degree in a tower.* For a tower $`K \to L \to M` with {lean}`M`
+complete algebraically closed nonarchimedean and $`L \to M` continuous,
+{lean}`topologicalTrdeg K M ≤ topologicalTrdeg K L + topologicalTrdeg L M`. The field {lean}`L` may
+carry any topology, and need not be complete or algebraically closed. -/
 theorem topologicalTrdeg_le_add (hc : Continuous (algebraMap L M)) :
     topologicalTrdeg K M ≤ topologicalTrdeg K L + topologicalTrdeg L M := by
   obtain ⟨s, hs, hsd⟩ := (topologicalTrdeg_le_iff_exists_encard_le (K := K) (L := L)).mp le_rfl
@@ -140,11 +144,12 @@ variable {K K' L L' : Type*} [Field K] [Field K'] [TopologicalSpace K'] [Field L
   [Algebra K K'] [Algebra K L] [Algebra K L'] [Algebra K' L'] [Algebra L L']
   [IsScalarTower K K' L'] [IsScalarTower K L L']
 
-/-- **Topological transcendence degree after a dense compositum.** Consider a commutative square
-of field extensions `K → K' → L'` and `K → L → L'`, with `L'` complete algebraically closed
-nonarchimedean and `K' → L'` continuous. If the elements of `L'` algebraic over the compositum
-`L(K')` are dense in `L'`, then `topologicalTrdeg L L' ≤ topologicalTrdeg K K'`. The fields `K'`
-and `L` need not be complete or algebraically closed, and `L` carries no topology. -/
+/-- *Topological transcendence degree after a dense compositum.* Consider a commutative square of
+field extensions $`K \to K' \to L'` and $`K \to L \to L'`, with {lean}`L'` complete algebraically
+closed nonarchimedean and $`K' \to L'` continuous. If the elements of {lean}`L'` algebraic over the
+compositum $`L(K')` are dense in {lean}`L'`, then
+{lean}`topologicalTrdeg L L' ≤ topologicalTrdeg K K'`. The fields {lean}`K'` and {lean}`L` need not
+be complete or algebraically closed, and {lean}`L` carries no topology. -/
 theorem topologicalTrdeg_le_of_continuous_of_dense_setOf_isAlgebraic
     (hc : Continuous (algebraMap K' L'))
     (hd : Dense {y : L' | IsAlgebraic (adjoin L (Set.range (algebraMap K' L'))) y}) :

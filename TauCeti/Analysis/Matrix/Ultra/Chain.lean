@@ -8,31 +8,40 @@ module
 public import TauCeti.Analysis.Matrix.Ultra.Mul
 public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.LinearAlgebra.Matrix.MulVec.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric bounds along finite chains of matrix kernels
 
-Let `A j : Matrix (I (j + 1)) (I j) R` be a chain of rectangular matrices over a possibly
-non-unital, non-associative semiring, with finite index types that may change from stage to stage.
-The first `n` stages are composed using `LinearMap.compUpTo` with `Matrix.mulVecBilin ℕ ℕ`.
-After applying a coefficient homomorphism `f : R →ₙ+* S` to an ultrametric ring, entry bounds
-`‖f (A j i k)‖ ≤ B j` multiply along the chain, with no factor for the sizes of the intermediate
-index types (`IsUltrametricDist.norm_comp_compUpTo_mulVecBilin_le`). The source `R` need not
-carry a norm.
+Let $`A(j) : \operatorname{Matrix}(I(j + 1), I(j), R)` be a chain of rectangular matrices over a
+possibly non-unital, non-associative semiring, with finite index types that may change from stage to
+stage. The first $`n` stages are composed using {name}`LinearMap.compUpTo` with
+{name}`Matrix.mulVecBilin` taken over {lean}`ℕ`. After applying a coefficient homomorphism $`f`
+(a non-unital ring homomorphism from $`R`) to an ultrametric ring $`S`, entry bounds
+$`\|f (A j i k)\| \le B j` multiply along the chain, with no factor for the sizes of
+the intermediate index types ({forward}`IsUltrametricDist.norm_comp_compUpTo_mulVecBilin_le`).
+The source $`R` need not carry a norm.
 
 A finite combination of such chains with coefficients of norm at most one obeys the same bound as
-its summands (`IsUltrametricDist.norm_map_sum_mul_compUpTo_mulVecBilin_apply_le`). If moreover the
-input coordinates have norm at most one and the kernel entries are bounded by `p ^ r j`, the
-combination is bounded by `p ^ ∑ j < n, r j`
-(`IsUltrametricDist.norm_map_sum_mul_compUpTo_mulVecBilin_apply_le_rpow`). For a chain of class
-sums, the indices at each stage are pairs of a class representative and a coefficient coordinate.
+its summands ({forward}`IsUltrametricDist.norm_map_sum_mul_compUpTo_mulVecBilin_apply_le`). If
+moreover the input coordinates have norm at most one and the kernel entries are bounded by $`p^r j`,
+the combination is bounded by $`p^{\sum_{j < n} r(j)}`
+({forward}`IsUltrametricDist.norm_map_sum_mul_compUpTo_mulVecBilin_apply_le_rpow`). For a chain of
+class sums, the indices at each stage are pairs of a class representative and a coefficient
+coordinate.
 
 ## Provenance
 
 Adapted from Tau Ceti PR #49183 by sqrt-of-2. The class-sum application is
-`New.Data.gaugeLe_chainCombination` in `New/UpperBound/Divisibility/ChainValuation.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1` (Apache 2.0, Copyright 2026
-Anthropic, PBC).
+the source's chain-combination gauge lemma in
+[New/UpperBound/Divisibility/ChainValuation.lean][ChainValuation] of
+[grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1] (Apache 2.0,
+Copyright 2026 Anthropic, PBC).
+
+[ChainValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/ChainValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,10 +54,10 @@ namespace IsUltrametricDist
 variable {R S : Type*} [NonUnitalNonAssocSemiring R] [NonUnitalSeminormedRing S]
   [IsUltrametricDist S] {I : ℕ → Type*} [∀ j, Fintype (I j)]
 
-/-- **Ultrametric bound along a matrix chain.** If the input coordinates have norm at most `C`
-and the entries of the `j`-th matrix have norm at most `B j` after `f`, then the output of the
-first `n` stages has sup norm at most `(∏ j < n, B j) * C` after `f`. Only the matrices before
-stage `n` are constrained. -/
+/-- *Ultrametric bound along a matrix chain.* If the input coordinates have norm at most {lean}`C`
+and the entries of the $`j`-th matrix have norm at most $`B(j)` after {lean}`f`, then the output of
+the first {lean}`n` stages has sup norm at most {lean}`(∏ j < n, B j) * C` after {lean}`f`. Only the
+matrices before stage {lean}`n` are constrained. -/
 theorem norm_comp_compUpTo_mulVecBilin_le (f : R →ₙ+* S) (A : ∀ j, Matrix (I (j + 1)) (I j) R)
     {v : I 0 → R} {C : ℝ} (hC : 0 ≤ C) (hv : ∀ i, ‖f (v i)‖ ≤ C) {B : ℕ → ℝ}
     {n : ℕ} (hB : ∀ j < n, 0 ≤ B j) (hA : ∀ j < n, ∀ i k, ‖f (A j i k)‖ ≤ B j) :
@@ -67,8 +76,8 @@ theorem norm_comp_compUpTo_mulVecBilin_le (f : R →ₙ+* S) (A : ∀ j, Matrix 
         fun j hj ↦ hA j (Nat.lt_succ_of_lt hj)) (hB n n.lt_succ_self))
     simpa only [Matrix.map_apply] using hA n n.lt_succ_self i k
 
-/-- A combination of matrix chains with coefficients of norm at most one after `f` has the
-same coordinate bound `(∏ j < n, B j) * C` as its summands. The chains may differ from summand
+/-- A combination of matrix chains with coefficients of norm at most one after {lean}`f` has the
+same coordinate bound {lean}`(∏ j < n, B j) * C` as its summands. The chains may differ from summand
 to summand, as long as they share the index types and the bounds. -/
 theorem norm_map_sum_mul_compUpTo_mulVecBilin_apply_le {X : Type*} (f : R →ₙ+* S)
     (A : X → ∀ j, Matrix (I (j + 1)) (I j) R) (t : Finset X) {c : X → R}
@@ -85,8 +94,8 @@ theorem norm_map_sum_mul_compUpTo_mulVecBilin_apply_le {X : Type*} (f : R →ₙ
   rw [map_mul, ← one_mul ((∏ j ∈ range n, B j) * C)]
   exact norm_mul_le_of_le (hc x hx) hchain
 
-/-- For coefficients and input coordinates of norm at most one after `f`, entry bounds
-`p ^ r j` on the kernels give the bound `p ^ ∑ j < n, r j` on the combined chain. The
+/-- For coefficients and input coordinates of norm at most one after {lean}`f`, entry bounds
+$`p^r j` on the kernels give the bound {lean}`p ^ ∑ j < n, r j` on the combined chain. The
 exponents may have either sign. -/
 theorem norm_map_sum_mul_compUpTo_mulVecBilin_apply_le_rpow {X : Type*} (f : R →ₙ+* S)
     (A : X → ∀ j, Matrix (I (j + 1)) (I j) R) (t : Finset X) {c : X → R}

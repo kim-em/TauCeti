@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.MvPolynomial.Lazard.PreparedRoots
 import TauCeti.Analysis.Polynomial.Puiseux.Nonmonic.RealRoots
 
+set_option doc.verso true
+
 /-!
 # Constructing ordered analytic roots of Lazard evaluations
 

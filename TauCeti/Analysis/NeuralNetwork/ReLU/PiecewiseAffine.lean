@@ -9,16 +9,19 @@ public import TauCeti.Analysis.NeuralNetwork.ReLU.Basic
 public import TauCeti.Geometry.Neuromanifold.Activation.PiecewiseAffine
 import TauCeti.Geometry.Neuromanifold.MLP.PiecewiseAffine
 
+set_option doc.verso true
+
 /-!
 # ReLU networks compute piecewise affine functions
 
-On each closed coordinate orthant, the rectifier is a linear projection. Composing its
-finite polyhedral cover with the affine layers gives a finite cover for every prefix of a
-network, including the vector-valued output. In particular, every scalar function computed
-by the network is piecewise affine and hence continuous by `IsPiecewiseAffineOn.continuousOn`.
+On each closed coordinate orthant, the rectifier is a linear projection. Composing its finite
+polyhedral cover with the affine layers gives a finite cover for every prefix of a network,
+including the vector-valued output. In particular, every scalar function computed by the network is
+piecewise affine and hence continuous by
+{name (full := TauCeti.IsPiecewiseAffineOn.continuousOn)}`IsPiecewiseAffineOn.continuousOn`.
 
 This is the forward direction of Theorem 2.1 of Arora, Basu, Mianjy and Mukherjee,
-*Understanding Deep Neural Networks with Rectified Linear Units*.
+_Understanding Deep Neural Networks with Rectified Linear Units_.
 -/
 
 public section

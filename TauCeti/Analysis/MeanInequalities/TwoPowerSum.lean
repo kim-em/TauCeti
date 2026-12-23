@@ -9,38 +9,41 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Bounds.Basic
 import Mathlib.Analysis.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infimum of a sum of two powers
 
-For exponents `u < 0 < v` and coefficients `P, Q ≥ 0`, the function
+For exponents $`u < 0 < v` and coefficients $`P, Q \ge 0`, the function
 
-`c ↦ P c ^ u + Q c ^ v`
+$`c \mapsto P c^u + Q c^v`
 
-on `(0, ∞)` balances a decreasing and an increasing power. Its infimum is
+on $`(0, \infty)` balances a decreasing and an increasing power. Its infimum is
 
-`M = (v - u) (P / v) ^ (v / (v - u)) (Q / -u) ^ (-u / (v - u))`,
+$`M = (v - u) (P / v)^{v / (v - u)} (Q / -u)^{-u / (v - u)}`,
 
-attained when `P` and `Q` are positive (`TauCeti.isLeast_mul_rpow_add_mul_rpow`) and approached
-as `c → 0` or `c → ∞` when one coefficient vanishes, in which case `M = 0`
-(`TauCeti.isGLB_mul_rpow_add_mul_rpow`).
+attained when $`P` and $`Q` are positive ({forward}`TauCeti.isLeast_mul_rpow_add_mul_rpow`) and
+approached as $`c \to 0` or $`c \to \infty` when one coefficient vanishes, in which case $`M = 0`
+({forward}`TauCeti.isGLB_mul_rpow_add_mul_rpow`).
 
-With the weights `w₁ = v / (v - u)` and `w₂ = -u / (v - u)`, which sum to `1`, the sum is the
-weighted arithmetic mean `w₁ z₁ + w₂ z₂` of `z₁ = P c ^ u / w₁` and `z₂ = Q c ^ v / w₂`, while
-their weighted geometric mean `z₁ ^ w₁ z₂ ^ w₂` equals `M` for every `c`, because the powers of
-`c` cancel: `u w₁ + v w₂ = 0`. The inequality of arithmetic and geometric means
-(`Real.geom_mean_le_arith_mean2_weighted`) gives `M ≤ P c ^ u + Q c ^ v`, with equality at the
-scale `c` where `z₁ = z₂` (`Real.geom_mean_eq_arith_mean2_weighted_iff_of_pos`).
+With the weights $`w_1 = v / (v - u)` and $`w_2 = -u / (v - u)`, which sum to $`1`, the sum is the
+weighted arithmetic mean $`w_1 z_1 + w_2 z_2` of $`z_1 = P c^u / w_1` and $`z_2 = Q c^v / w_2`,
+while their weighted geometric mean $`z_1^{w_1} z_2^{w_2}` equals $`M` for every $`c`, because the
+powers of $`c` cancel: $`u w_1 + v w_2 = 0`. The inequality of arithmetic and geometric means
+({name}`Real.geom_mean_le_arith_mean2_weighted`) gives $`M \le P c^u + Q c^v`, with equality at the
+scale $`c` where $`z_1 = z_2` ({name}`Real.geom_mean_eq_arith_mean2_weighted_iff_of_pos`).
 
-Such sums arise when an estimate holds at every scale with a constant of this form, for instance
-in Marcinkiewicz interpolation between two finite exponents
-(`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_of_memLp_of_ne_top`).
+Such sums arise when an estimate holds at every scale with a constant of this form, for instance in
+Marcinkiewicz interpolation between two finite exponents
+({name (scope := "TauCeti.MeasureTheory.Integral.Marcinkiewicz.Quantitative")}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_of_memLp_of_ne_top`).
 
 ## Main results
 
-* `TauCeti.le_mul_rpow_add_mul_rpow`: `M ≤ P c ^ u + Q c ^ v` for every `c > 0`.
-* `TauCeti.isLeast_mul_rpow_add_mul_rpow`: for `P, Q > 0` the value `M` is attained.
-* `TauCeti.isGLB_mul_rpow_add_mul_rpow`: for `P, Q ≥ 0` the value `M` is the infimum.
+* {forward}`TauCeti.le_mul_rpow_add_mul_rpow`: $`M \le P c^u + Q c^v` for every $`c > 0`.
+* {forward}`TauCeti.isLeast_mul_rpow_add_mul_rpow`: for $`P, Q > 0` the value $`M` is attained.
+* {forward}`TauCeti.isGLB_mul_rpow_add_mul_rpow`: for $`P, Q \ge 0` the value $`M` is the infimum.
 -/
 
 public section
@@ -51,19 +54,19 @@ namespace TauCeti
 
 variable {u v P Q c : ℝ}
 
-/-- The weights `w₁ = v / (v - u)` and `w₂ = -u / (v - u)` sum to `1`. -/
+/-- The weights $`w_1 = v / (v - u)` and $`w_2 = -u / (v - u)` sum to $`1`. -/
 private theorem div_sub_add_neg_div_sub (hu : u < 0) (hv : 0 < v) :
     v / (v - u) + -u / (v - u) = 1 := by
   rw [← add_div, div_eq_one_iff_eq (by linarith)]
   ring
 
-/-- The powers of the scale cancel in the weighted geometric mean: `u w₁ + v w₂ = 0`. -/
+/-- The powers of the scale cancel in the weighted geometric mean: $`u w_1 + v w_2 = 0`. -/
 private theorem mul_div_sub_add_mul_neg_div_sub (u v : ℝ) :
     u * (v / (v - u)) + v * (-u / (v - u)) = 0 := by
   rw [← mul_div_assoc, ← mul_div_assoc, ← add_div, show u * v + v * -u = 0 by ring, zero_div]
 
-/-- The weighted geometric mean of `z₁ = P c ^ u / w₁` and `z₂ = Q c ^ v / w₂`, with the weights
-`w₁ = v / (v - u)` and `w₂ = -u / (v - u)`, does not depend on `c`. -/
+/-- The weighted geometric mean of $`z_1 = P c^u / w_1` and $`z_2 = Q c^v / w_2`, with the weights
+$`w_1 = v / (v - u)` and $`w_2 = -u / (v - u)`, does not depend on {lean}`c`. -/
 private theorem rpow_mul_rpow_eq (hu : u < 0) (hv : 0 < v) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
     (hc : 0 < c) :
     ((v - u) / v * P * c ^ u) ^ (v / (v - u)) * ((v - u) / -u * Q * c ^ v) ^ (-u / (v - u)) =
@@ -83,9 +86,9 @@ private theorem rpow_mul_rpow_eq (hu : u < 0) (hv : 0 < v) (hP : 0 ≤ P) (hQ : 
     _ = (v - u) * (P / v) ^ (v / (v - u)) * (Q / -u) ^ (-u / (v - u)) := by
         rw [mul_div_sub_add_mul_neg_div_sub, rpow_zero, mul_one]
 
-/-- **The sum of two powers is bounded below.** For `u < 0 < v`, `P, Q ≥ 0` and `c > 0`,
+/-- *The sum of two powers is bounded below.* For $`u < 0 < v`, $`P, Q \ge 0` and $`c > 0`,
 
-`(v - u) (P / v) ^ (v / (v - u)) (Q / -u) ^ (-u / (v - u)) ≤ P c ^ u + Q c ^ v`. -/
+$`(v - u) (P / v)^{v / (v - u)} (Q / -u)^{-u / (v - u)} \le P c^u + Q c^v`. -/
 theorem le_mul_rpow_add_mul_rpow (hu : u < 0) (hv : 0 < v) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
     (hc : 0 < c) :
     (v - u) * (P / v) ^ (v / (v - u)) * (Q / -u) ^ (-u / (v - u)) ≤ P * c ^ u + Q * c ^ v := by
@@ -100,9 +103,9 @@ theorem le_mul_rpow_add_mul_rpow (hu : u < 0) (hv : 0 < v) (hP : 0 ≤ P) (hQ : 
     (div_sub_add_neg_div_sub hu hv)).trans_eq ?_
   field_simp
 
-/-- **The infimum of a sum of two powers is attained.** For `u < 0 < v` and `P, Q > 0`, the least
-value of `c ↦ P c ^ u + Q c ^ v` on `(0, ∞)` is
-`(v - u) (P / v) ^ (v / (v - u)) (Q / -u) ^ (-u / (v - u))`. -/
+/-- *The infimum of a sum of two powers is attained.* For $`u < 0 < v` and $`P, Q > 0`, the least
+value of $`c \mapsto P c^u + Q c^v` on $`(0, \infty)` is
+$`(v - u) (P / v)^{v / (v - u)} (Q / -u)^{-u / (v - u)}`. -/
 theorem isLeast_mul_rpow_add_mul_rpow (hu : u < 0) (hv : 0 < v) (hP : 0 < P) (hQ : 0 < Q) :
     IsLeast ((fun c ↦ P * c ^ u + Q * c ^ v) '' Ioi 0)
       ((v - u) * (P / v) ^ (v / (v - u)) * (Q / -u) ^ (-u / (v - u))) := by
@@ -134,10 +137,10 @@ theorem isLeast_mul_rpow_add_mul_rpow (hu : u < 0) (hv : 0 < v) (hP : 0 < P) (hQ
   · rintro _ ⟨c, hc, rfl⟩
     exact le_mul_rpow_add_mul_rpow hu hv hP.le hQ.le hc
 
-/-- **The infimum of a sum of two powers.** For `u < 0 < v` and `P, Q ≥ 0`, the infimum of
-`c ↦ P c ^ u + Q c ^ v` on `(0, ∞)` is
-`(v - u) (P / v) ^ (v / (v - u)) (Q / -u) ^ (-u / (v - u))`. It is attained when `P, Q > 0`
-(`TauCeti.isLeast_mul_rpow_add_mul_rpow`), and it is `0` when `P = 0` or `Q = 0`. -/
+/-- *The infimum of a sum of two powers.* For $`u < 0 < v` and $`P, Q \ge 0`, the infimum of
+$`c \mapsto P c^u + Q c^v` on $`(0, \infty)` is
+$`(v - u) (P / v)^{v / (v - u)} (Q / -u)^{-u / (v - u)}`. It is attained when $`P, Q > 0`
+({name}`TauCeti.isLeast_mul_rpow_add_mul_rpow`), and it is $`0` when $`P = 0` or $`Q = 0`. -/
 theorem isGLB_mul_rpow_add_mul_rpow (hu : u < 0) (hv : 0 < v) (hP : 0 ≤ P) (hQ : 0 ≤ Q) :
     IsGLB ((fun c ↦ P * c ^ u + Q * c ^ v) '' Ioi 0)
       ((v - u) * (P / v) ^ (v / (v - u)) * (Q / -u) ^ (-u / (v - u))) := by

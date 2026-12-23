@@ -8,17 +8,20 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Uniform
 public import TauCeti.Topology.Algebra.Polynomial.Basic
 public import Mathlib.Analysis.Normed.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of roots along Lazard monomial curves
 
-Let `p` be a polynomial in variables `Fin n` with coefficients in `𝕜[T]`, and let `a` be a
-point in `𝕜ⁿ`. Restricting the outer variables to the monomial curve `a + y ^ c` gives a
-polynomial in `T` for each `y`. When `c` is a Lazard evaluator for the Lazard exponent of `p` at
-`a` (`TauCeti.IsLazardEvaluator`), if `r y` is a root in `T` for all nonzero `y` near zero and
-`r y` tends to `z`, then `z` is a root of the Lazard evaluation at `a`. Along an evaluator curve,
-the Lazard evaluation is the lowest-order coefficient in `y`, after factoring out the corresponding
-power of `y`.
+Let $`p` be a polynomial in variables {forward_lean}`Fin n` with coefficients in $`\mathbb{k}[T]`,
+and let $`a` be a point in $`\mathbb{k}^n`. Restricting the outer variables to the monomial curve
+$`a + y^c` gives a polynomial in $`T` for each $`y`. When $`c` is a Lazard evaluator for the Lazard
+exponent of $`p` at $`a` ({name}`TauCeti.IsLazardEvaluator`), if $`r(y)` is a root in $`T` for all
+nonzero $`y` near zero and $`r(y)` tends to $`z`, then $`z` is a root of the Lazard evaluation at
+$`a`. Along an evaluator curve, the Lazard evaluation is the lowest-order coefficient in $`y`, after
+factoring out the corresponding power of $`y`.
 
 ## References
 
@@ -36,7 +39,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
 
 namespace MvPolynomial
 
-/-- A finite limit of roots in `T` of the polynomial restricted to a monomial curve is a root
+/-- A finite limit of roots in $`T` of the polynomial restricted to a monomial curve is a root
 of the Lazard evaluation at the center. The weights must separate the removed exponent from
 every higher Taylor exponent; no constancy of ordinary specializations is required. -/
 theorem isRoot_lazardEval_of_tendsto_monomialCurve

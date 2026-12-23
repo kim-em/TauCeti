@@ -8,48 +8,54 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentials of operators satisfying a bilinear Leibniz rule
 
-Let `β : E × F → G` be a continuous bilinear map between Banach spaces over `𝕜 = ℝ` or `ℂ`, and
-let `D₁`, `D₂`, `D₃` be bounded operators on `E`, `F`, `G` satisfying the Leibniz rule
+Let $`\beta : E \times F \to G` be a continuous bilinear map between Banach spaces over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and let $`D_1`, $`D_2`, $`D_3` be bounded operators on
+$`E`, $`F`, $`G` satisfying the Leibniz rule
 
-`D₃ (β x y) = β (D₁ x) y + β x (D₂ y)`.
+$`D_3(\beta(x, y)) = \beta(D_1(x), y) + \beta(x, D_2(y))`.
 
-Then the operator exponentials `exp Dᵢ = ∑ Dᵢⁿ / n!`, computed in the Banach algebras of bounded
-operators, satisfy
+Then the operator exponentials $`\exp D_i = \sum_n D_i^n / n!`, computed in the Banach algebras of
+bounded operators, satisfy
 
-`exp D₃ (β x y) = β (exp D₁ x) (exp D₂ y)`
+$`\exp(D_3)(\beta(x, y)) = \beta(\exp(D_1)(x), \exp(D_2)(y))`
 
-(`ContinuousLinearMap.exp_apply_apply_of_leibniz`). Two special cases are used in Tau Ceti.
+({forward}`ContinuousLinearMap.exp_apply_apply_of_leibniz`). Two special cases are used in Tau Ceti.
 
-* For the multiplication of a Banach algebra `B`, not necessarily unital or commutative, and a
-  bounded derivation `D` of `B`, `D (x * y) = x * D y + D x * y`, this says that `exp D` is
-  multiplicative (`ContinuousLinearMap.exp_apply_mul_of_derivation`). Since `exp D` is invertible
-  in the operator algebra, with inverse `exp (-D)` (`NormedSpace.invertibleExp`), it is then an
-  automorphism of `B`. Applied to the derivations `t • D`, this makes every `exp (t • D)` an
-  automorphism; the Singer–Wermer theorem composes characters with these automorphisms.
-* For the bracket of a finite-dimensional real Lie algebra and a derivation `D = ad X`, it says
-  that `exp (ad X)` is a Lie algebra automorphism. These are the inner automorphisms
-  `exp (s ad X)` of `TauCeti.Algebra.Lie.InvariantForm.Exponential`, which realize the root
+* For the multiplication of a Banach algebra $`B`, not necessarily unital or commutative, and a
+  bounded derivation $`D` of $`B`, $`D(x \cdot y) = x \cdot D(y) + D(x) \cdot y`, this says that
+  $`\exp D` is multiplicative ({forward}`ContinuousLinearMap.exp_apply_mul_of_derivation`). Since
+  $`\exp D` is invertible in the operator algebra, with inverse $`\exp (-D)`
+  ({name}`NormedSpace.invertibleExp`), it is then an automorphism of $`B`. Applied to the
+  derivations $`t \cdot D`, this makes every $`\exp (t \cdot D)` an automorphism; the Singer–Wermer
+  theorem composes characters with these automorphisms.
+* For the bracket of a finite-dimensional real Lie algebra and a derivation
+  $`D = \operatorname{ad}(X)`, it says that $`\exp(\operatorname{ad}(X))` is a Lie algebra
+  automorphism. These are the inner automorphisms $`\exp(s \operatorname{ad}(X))` of
+  {module -checked}`TauCeti.Algebra.Lie.InvariantForm.Exponential`, which realize the root
   reflections of a compact Lie algebra.
 
-The proof differentiates `t ↦ exp (-t D₃) (β (exp (t D₁) x) (exp (t D₂) y))`, whose derivative
-vanishes by the Leibniz rule, so that it is constant.
+The proof differentiates $`t \mapsto \exp(-t D_3)(\beta(\exp(t D_1)(x), \exp(t D_2)(y)))`, whose
+derivative vanishes by the Leibniz rule, so that it is constant.
 
 ## Main results
 
-* `ContinuousLinearMap.exp_apply_apply_of_leibniz`: the exponentials of operators satisfying the
-  Leibniz rule for a bilinear map are compatible with it.
-* `ContinuousLinearMap.exp_apply_mul_of_derivation`: the exponential of a bounded derivation is
-  multiplicative.
+* {forward}`ContinuousLinearMap.exp_apply_apply_of_leibniz`: the exponentials of operators
+  satisfying the Leibniz rule for a bilinear map are compatible with it.
+* {forward}`ContinuousLinearMap.exp_apply_mul_of_derivation`: the exponential of a bounded
+  derivation is multiplicative.
 
 ## References
 
-* I. M. Singer and J. Wermer, *Derivations on commutative normed algebras*, Math. Ann. 129
+* I. M. Singer and J. Wermer, _Derivations on commutative normed algebras_, Math. Ann. 129
   (1955), 260–264.
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.7, for exponentials of bounded
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.7, for exponentials of bounded
   derivations.
 -/
 
@@ -67,9 +73,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSp
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G]
 
-/-- **Exponentials of operators satisfying the Leibniz rule for a bilinear map.** If a continuous
-bilinear map `β` and bounded operators `D₁`, `D₂`, `D₃` satisfy
-`D₃ (β x y) = β (D₁ x) y + β x (D₂ y)`, then `exp D₃ (β x y) = β (exp D₁ x) (exp D₂ y)`. -/
+/-- *Exponentials of operators satisfying the Leibniz rule for a bilinear map.* If a continuous
+bilinear map {lean}`β` and bounded operators {lean}`D₁`, {lean}`D₂`, {lean}`D₃` satisfy
+{lean}`D₃ (β x y) = β (D₁ x) y + β x (D₂ y)`, then {lean}`exp D₃ (β x y) = β (exp D₁ x) (exp D₂ y)`.
+-/
 theorem exp_apply_apply_of_leibniz (β : E →L[𝕜] F →L[𝕜] G) {D₁ : E →L[𝕜] E} {D₂ : F →L[𝕜] F}
     {D₃ : G →L[𝕜] G} (hD : ∀ x y, D₃ (β x y) = β (D₁ x) y + β x (D₂ y)) (x : E) (y : F) :
     exp D₃ (β x y) = β (exp D₁ x) (exp D₂ y) := by
@@ -102,9 +109,9 @@ end Bilinear
 variable {B : Type*} [NonUnitalNormedRing B] [NormedSpace 𝕜 B]
   [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B]
 
-/-- **The exponential of a bounded derivation is multiplicative.** If a continuous linear map
-`D : B → B` on a Banach algebra satisfies `D (x * y) = x * D y + D x * y`, then
-`exp D (x * y) = exp D x * exp D y`. -/
+/-- *The exponential of a bounded derivation is multiplicative.* If a continuous linear map
+$`D : B \to B` on a Banach algebra satisfies {lean}`D (x * y) = x * D y + D x * y`, then
+{lean}`exp D (x * y) = exp D x * exp D y`. -/
 theorem exp_apply_mul_of_derivation (D : B →L[𝕜] B) (hD : ∀ x y, D (x * y) = x * D y + D x * y)
     (x y : B) : exp D (x * y) = exp D x * exp D y :=
   (mul 𝕜 B).exp_apply_apply_of_leibniz (fun x y ↦ by simp [hD, add_comm]) x y

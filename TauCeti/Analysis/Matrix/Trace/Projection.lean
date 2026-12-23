@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 
+set_option doc.verso true
+
 /-!
 # Trace estimates for changes of orthogonal projection
 
@@ -17,11 +19,17 @@ displacement times the contributing blocks. These dimension-free bounds control 
 of a compressed determinant when the projection moves.
 
 The estimates follow the conjugated-minor argument of
-`New.DiscreteSeries.exists_principalMinor_conj_reducedExp_eq_cexp` in
-`New/Appendix/DiscreteSeries/OneMinor.lean` of grh-lean (https://github.com/lsernau/grh-lean, at
-commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-Adapted from [Tau Ceti PR #50374](https://github.com/TauCetiProject/TauCeti/pull/50374) by
-@sqrt-of-2, at commit `3b96e8da672318d62adcdf5fcd27ec0d5d784083`.
+[`New.DiscreteSeries.exists_principalMinor_conj_reducedExp_eq_cexp`][OneMinor-573] in
+[New/Appendix/DiscreteSeries/OneMinor.lean][OneMinor] of grh-lean
+(https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). Adapted from [Tau Ceti PR #50374](https://github.com/TauCetiProject/TauCeti/pull/50374) by
+@sqrt-of-2, at commit [3b96e8da672318d62adcdf5fcd27ec0d5d784083][TauCeti-3b96e8d].
+
+[OneMinor]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/OneMinor.lean
+[OneMinor-573]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/OneMinor.lean#L573
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TauCeti-3b96e8d]: https://github.com/TauCetiProject/TauCeti/tree/3b96e8da672318d62adcdf5fcd27ec0d5d784083
 -/
 
 public section
@@ -32,8 +40,9 @@ namespace Matrix
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n]
 
-/-- If `D` commutes with the reference projection `P`, moving `P` to an idempotent
-`Q` changes `tr(PD)` by at most `‖D‖ ‖Q - P‖²`, in the Frobenius norm. -/
+/-- If {lean}`D` commutes with the reference projection {lean}`P`, moving {lean}`P` to an idempotent
+{lean}`Q` changes $`\operatorname{tr}(PD)` by at most $`\|D\| \, \|Q - P\|^2`, in the Frobenius
+norm. -/
 theorem norm_trace_sub_mul_le_of_commute (P Q D : Matrix n n 𝕜)
     (hP : IsStarProjection P) (hQ : IsIdempotentElem Q) (hD : Commute P D) :
     ‖((Q - P) * D).trace‖ ≤ ‖D‖ * ‖Q - P‖ ^ 2 := by
@@ -79,8 +88,9 @@ theorem norm_trace_sub_mul_le_of_commute (P Q D : Matrix n n 𝕜)
 
 variable [DecidableEq n]
 
-/-- For star projections `P` and `Q`, `tr(Q A (1 - Q) B) - tr(P A (1 - P) B)` has norm at most
-`2 ‖Q - P‖ (‖A‖ ‖⁅Q, B⁆‖ + ‖⁅P, A⁆‖ ‖B‖)`, all matrix norms being Frobenius norms. -/
+/-- For star projections {lean}`P` and {lean}`Q`,
+$`\operatorname{tr}(Q A (1 - Q) B) - \operatorname{tr}(P A (1 - P) B)` has norm at most
+{lean}`2 * ‖Q - P‖ * (‖A‖ * ‖⁅Q, B⁆‖ + ‖⁅P, A⁆‖ * ‖B‖)`, all matrix norms being Frobenius norms. -/
 theorem norm_trace_mul_mul_one_sub_mul_sub_le (P Q A B : Matrix n n 𝕜)
     (hP : IsStarProjection P) (hQ : IsStarProjection Q) :
     ‖(Q * A * (1 - Q) * B).trace - (P * A * (1 - P) * B).trace‖ ≤
@@ -117,9 +127,9 @@ theorem norm_trace_mul_mul_one_sub_mul_sub_le (P Q A B : Matrix n n 𝕜)
         frobenius_norm_mul_one_sub_le_norm_lie P A hP]
     _ = _ := by ring
 
-/-- If both matrices have Frobenius norm at most `δ` and their commutators with `P`
-have norm at most `ζ`, the change of a crossing trace is at most
-`4δ‖Q - P‖(ζ + δ‖Q - P‖)`. -/
+/-- If both matrices have Frobenius norm at most {lean}`δ` and their commutators with {lean}`P`
+have norm at most {lean}`ζ`, the change of a crossing trace is at most
+$`4\delta\|Q - P\|(\zeta + \delta\|Q - P\|)`. -/
 theorem norm_trace_mul_mul_one_sub_mul_sub_le_of_le (P Q A B : Matrix n n 𝕜)
     (hP : IsStarProjection P) (hQ : IsStarProjection Q) {δ ζ : ℝ}
     (hA : ‖A‖ ≤ δ) (hB : ‖B‖ ≤ δ) (hPA : ‖⁅P, A⁆‖ ≤ ζ) (hPB : ‖⁅P, B⁆‖ ≤ ζ) :

@@ -11,26 +11,29 @@ import Mathlib.Analysis.Normed.Group.Int
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Analysis.Real.Pi.Wallis
 import TauCeti.Data.Nat.Choose.Unimodal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reusken's lemma
 
-In a normed ring with `‖1‖ = 1`, every `B` with `‖B‖ ≤ 1` satisfies
-`‖(1 - B) (1 + B) ^ n‖ ≤ 2 C(n, n / 2)` (`TauCeti.norm_one_sub_mul_one_add_pow_le`): expanding,
-`(1 - B) (1 + B) ^ n = 1 - B ^ (n + 1) + ∑_{k < n} (C(n, k + 1) - C(n, k)) B ^ (k + 1)`, and the
-coefficients have total variation `2 C(n, n / 2) - 2`.
+In a normed ring with $`\|1\| = 1`, every $`B` with $`\|B\| \le 1` satisfies
+$`\|(1 - B) (1 + B)^n\| \le 2 C(n, n / 2)` ({forward}`TauCeti.norm_one_sub_mul_one_add_pow_le`):
+expanding, $`(1 - B) (1 + B)^n = 1 - B^{n + 1} + \sum_{k < n} (C(n, k + 1) - C(n, k)) B^{k + 1}`,
+and the coefficients have total variation $`2 C(n, n / 2) - 2`.
 
-Substituting `B = 1 - 2 X` gives **Reusken's lemma** in a normed real algebra: if
-`‖1 - 2 X‖ ≤ 1`, then `‖X (1 - X) ^ n‖ ≤ √(2 / (π n))` for `n ≠ 0`
-(`TauCeti.norm_mul_one_sub_pow_le_of_norm_one_sub_two_mul_le`). With `X = W⁻¹ A` this is the
-smoothing property of the damped iteration `I - W⁻¹ A`, used for nonsymmetric smoothers in the
-convergence theory of multigrid methods.
+Substituting $`B = 1 - 2 X` gives *Reusken's lemma* in a normed real algebra: if
+$`\|1 - 2 X\| \le 1`, then $`\|X (1 - X)^n\| \le \sqrt{2 / (\pi n)}` for $`n \ne 0`
+({forward}`TauCeti.norm_mul_one_sub_pow_le_of_norm_one_sub_two_mul_le`). With $`X = W^{-1} A` this
+is the smoothing property of the damped iteration $`I - W^{-1} A`, used for nonsymmetric smoothers
+in the convergence theory of multigrid methods.
 
 ## References
 
-* A. Reusken, *A new lemma in multigrid convergence theory*, Report RANA 91-07, Eindhoven
+* A. Reusken, _A new lemma in multigrid convergence theory_, Report RANA 91-07, Eindhoven
   University of Technology, 1991.
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed., Springer,
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed., Springer,
   2016, Theorem 11.30.
 -/
 
@@ -40,9 +43,9 @@ open Finset Real
 
 namespace TauCeti
 
-/-- The expansion of `(1 - B) (1 + B) ^ n` in powers of `B`, with the constant term `1` and the
-top term `-B ^ (n + 1)` split off and the remaining coefficients the differences
-`C(n, k + 1) - C(n, k)`. -/
+/-- The expansion of $`(1 - B) (1 + B)^n` in powers of {lean}`B`, with the constant term $`1` and
+the top term $`-B^{n + 1}` split off and the remaining coefficients the differences
+$`C(n, k + 1) - C(n, k)`. -/
 theorem one_sub_mul_one_add_pow_eq {R : Type*} [Ring R] (B : R) (n : ℕ) :
     (1 - B) * (1 + B) ^ n =
       1 - B ^ (n + 1) + ∑ k ∈ range n, ((n.choose (k + 1) : ℤ) - n.choose k) • B ^ (k + 1) := by
@@ -61,8 +64,8 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [NormOneClass R]
 
-/-- **The polynomial bound behind Reusken's lemma**: in a normed ring with `‖1‖ = 1`, every `B`
-with `‖B‖ ≤ 1` satisfies `‖(1 - B) (1 + B) ^ n‖ ≤ 2 C(n, n / 2)`. -/
+/-- *The polynomial bound behind Reusken's lemma*: in a normed ring with $`\|1\| = 1`, every
+{lean}`B` with $`\|B\| \le 1` satisfies $`\|(1 - B) (1 + B)^n\| \le 2 C(n, n / 2)`. -/
 theorem norm_one_sub_mul_one_add_pow_le {B : R} (hB : ‖B‖ ≤ 1) (n : ℕ) :
     ‖(1 - B) * (1 + B) ^ n‖ ≤ 2 * n.choose (n / 2) := by
   have hpow : ∀ k, ‖B ^ k‖ ≤ 1 := fun k =>
@@ -85,8 +88,8 @@ theorem norm_one_sub_mul_one_add_pow_le {B : R} (hB : ‖B‖ ≤ 1) (n : ℕ) :
 
 end NormedRing
 
-/-- **Reusken's lemma**: in a normed real algebra with `‖1‖ = 1`, if `‖1 - 2 X‖ ≤ 1`, then
-`‖X (1 - X) ^ n‖ ≤ √(2 / (π n))` for every `n ≠ 0`. -/
+/-- *Reusken's lemma*: in a normed real algebra with $`\|1\| = 1`, if $`\|1 - 2 X\| \le 1`, then
+$`\|X (1 - X)^n\| \le \sqrt{2 / (\pi n)}` for every $`n \ne 0`. -/
 theorem norm_mul_one_sub_pow_le_of_norm_one_sub_two_mul_le {R : Type*} [NormedRing R]
     [NormedAlgebra ℝ R] [NormOneClass R] {X : R} (hX : ‖1 - 2 * X‖ ≤ 1) {n : ℕ} (hn : n ≠ 0) :
     ‖X * (1 - X) ^ n‖ ≤ √(2 / (π * n)) := by

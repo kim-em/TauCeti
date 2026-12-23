@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.MvPolynomial.DirectionalOrder
 public import TauCeti.Analysis.Analytic.Order
 
+set_option doc.verso true
+
 /-!
 # Ambient polynomial order along analytic curves
 
@@ -101,7 +103,7 @@ theorem orderAt_le_of_analyticAt_mul_eq [Fintype σ]
 
 /-- Rescaling the distinguished coordinate by an analytic factor, together with multiplication
 by an analytic function, cannot lower ambient order. The identity is required only for base
-points near `a`. -/
+points near {lean}`a`. -/
 theorem orderAt_le_of_eval_cons_mul_mul_eq {n : ℕ}
     (f g : MvPolynomial (Fin (n + 1)) 𝕜) {l μ : (Fin n → 𝕜) → 𝕜} {a : Fin n → 𝕜} (z : 𝕜)
     (hl : AnalyticAt 𝕜 l a) (hμ : AnalyticAt 𝕜 μ a)

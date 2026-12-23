@@ -18,25 +18,28 @@ import TauCeti.Data.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 public import TauCeti.Analysis.Calculus.ContDiff.Matrix
 
+set_option doc.verso true
+
 /-!
 # The integral-slope Stokes sheaf
 
-Over an open of the quotient of the punctured plane by powers of `q`, sections are
+Over an open of the quotient of the punctured plane by powers of $`q`, sections are
 holomorphic block unitriangular automorphisms of a fixed model upstairs.
-The equation `S(qz) B(z) = B(z) S(z)` is local on the quotient because each lifted
-open is invariant under multiplication by `q`.
+The equation $`S(qz) B(z) = B(z) S(z)` is local on the quotient because each lifted
+open is invariant under multiplication by $`q`.
 
-For contracting `q`, the direction open `stokesOpen hq c` excludes the class of `-c`.
-Two pole-bounded gauges intertwining the same systems determine a transition section
-on their overlap. These sections satisfy the cocycle identity on triple overlaps.
+For contracting $`q`, the direction open {forward}`stokesOpen` applied to the contraction hypothesis
+$`hq` and $`c` excludes the class of $`-c`. Two pole-bounded gauges intertwining the same systems
+determine a transition section on their overlap. These sections satisfy the cocycle identity on
+triple overlaps.
 
 ## References
 
 * J. Sauloy, *Classification analytique locale des équations aux q-différences de pentes
-  arbitraires*, Ann. Fac. Sci. Toulouse **33** (2024), 647–679, after Corollary 3.4.
+  arbitraires*, Ann. Fac. Sci. Toulouse *33* (2024), 647–679, after Corollary 3.4.
   https://doi.org/10.5802/afst.1784
-* J.-P. Ramis, J. Sauloy, C. Zhang, *Local analytic classification of q-difference equations*,
-  Astérisque **355** (2013), §4.4.
+* J.-P. Ramis, J. Sauloy, C. Zhang, _Local analytic classification of q-difference equations_,
+  Astérisque *355* (2013), §4.4.
 -/
 
 public noncomputable section
@@ -281,8 +284,8 @@ theorem stokesPresheaf_isSheaf (q : ℂˣ) (μ : ι → α) (B : ℂ → Matrix 
     exact (val_restrict (le_iSup W i) T hi).symm.trans <|
       (congrArg (fun P ↦ P.val z) e).trans ((val_ofLocal F ht ha hh hz).trans (he i z hi)).symm
 
-/-- The group sheaf of holomorphic `B`-horizontal matrices on lifted opens, block
-unitriangular with respect to `μ`. -/
+/-- The group sheaf of holomorphic {lean}`B`-horizontal matrices on lifted opens, block
+unitriangular with respect to {lean}`μ`. -/
 def stokesSheaf (q : ℂˣ) (μ : ι → α) (B : ℂ → Matrix ι ι ℂ) :
     TopCat.Sheaf GrpCat (TopCat.of (ℂˣ ⧸ Subgroup.zpowers q)) :=
   ⟨stokesPresheaf q μ B, stokesPresheaf_isSheaf q μ B⟩
@@ -292,7 +295,7 @@ def stokesSheaf (q : ℂˣ) (μ : ι → α) (B : ℂ → Matrix ι ι ℂ) :
 
 end OrderedSlopes
 
-/-- Complement of the forbidden class `[-c]` in the multiplicative quotient. -/
+/-- Complement of the forbidden class $`[-c]` in the multiplicative quotient. -/
 def stokesOpen (hq : ‖(q : ℂ)‖ < 1) (c : ℂˣ) : Opens (ℂˣ ⧸ Subgroup.zpowers q) where
   carrier := {x | x ≠ QuotientGroup.mk (-c)}
   is_open' := by
@@ -400,8 +403,8 @@ open Matrix
 variable {κ : Type*} [Fintype κ] [DecidableEq κ] {r : κ → Type*}
   [∀ i, Fintype (r i)] [∀ i, DecidableEq (r i)]
 
-/-- For the integral model the shifted `(i,j)` block equals
-`z^(μ j - μ i) • (Cᵢ * Sᵢⱼ(z) * Cⱼ⁻¹)`. -/
+/-- For the integral model the shifted $`(i,j)` block equals
+$`z^{\mu j - \mu i} \cdot (C_i \cdot S_{ij}(z) \cdot C_j^{-1})`. -/
 theorem StokesSection.submatrix_val_mul_eq_zpow_smul (μ : κ → ℤ) (C : ∀ i, GL (r i) ℂ)
     (S : StokesSection (fun a : Σ i, r i ↦ μ a.1)
       (fun z ↦ blockDiagonal' fun i ↦ z ^ (-μ i) • (C i).val) U)

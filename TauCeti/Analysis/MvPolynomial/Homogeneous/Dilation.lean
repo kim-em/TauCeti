@@ -10,16 +10,21 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Algebra.Polynomial.Reverse
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilations of a multivariate polynomial
 
-Let `P` be a multivariate polynomial over a normed field `𝕜` of total degree at most `m`. Along
-the dilations `r • w` of a point `w`, the top component dominates:
-`P(r • w) / r ^ m → P_m(w)` as `r → ∞`, where `P_m = homogeneousComponent m P`
-(`MvPolynomial.tendsto_eval_smul_div_pow`). Indeed `r ↦ P(r • w)` is a polynomial of degree at
-most `m` whose `k`-th coefficient is `P_k(w)`, so `P(r • w) / r ^ m` is its reflection in degree
-`m` evaluated at `r⁻¹`, which tends to `P_m(w)` as `r⁻¹ → 0`.
+Let $`P` be a multivariate polynomial over a normed field $`\mathbb{k}` of total degree at most
+$`m`. Along the dilations $`r \cdot w` of a point $`w`, the top component dominates:
+$`P(r \cdot w) / r^m \to P_m(w)` as $`r \to \infty`, where
+$`P_m = \operatorname{homogeneousComponent}(m, P)`
+({forward}`MvPolynomial.tendsto_eval_smul_div_pow`). Indeed $`r \mapsto P(r \cdot w)` is a
+polynomial of degree at most $`m` whose $`k`-th coefficient is $`P_k(w)`, so $`P(r \cdot w) / r^m`
+is its reflection in degree $`m` evaluated at $`r^{-1}`, which tends to $`P_m(w)` as
+$`r^{-1} \to 0`.
 -/
 
 public section
@@ -30,8 +35,8 @@ namespace MvPolynomial
 
 variable {ι 𝕜 : Type*} [NormedField 𝕜]
 
-/-- If `P` has total degree at most `m`, then `P(r • w) / r ^ m` tends to the degree-`m`
-component `P_m(w)` as `r → ∞`. -/
+/-- If {lean}`P` has total degree at most {lean}`m`, then $`P(r \cdot w) / r^m` tends to the
+degree-{lean}`m` component $`P_m(w)` as $`r \to \infty`. -/
 theorem tendsto_eval_smul_div_pow {P : MvPolynomial ι 𝕜} {m : ℕ} (hm : P.totalDegree ≤ m)
     (w : ι → 𝕜) :
     Tendsto (fun r : 𝕜 ↦ eval (r • w) P / r ^ m) (cobounded 𝕜)

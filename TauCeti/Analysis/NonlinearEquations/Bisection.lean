@@ -10,19 +10,28 @@ public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar bisection
 
-`bisectStep` chooses a half interval using the sign at Mathlib's `midpoint`, and
-`bisectSeq` iterates the step. The result `bisectSeq_invariant` gives sign preservation,
-the exact width, and nesting without a continuity hypothesis. For a real function continuous
-on the starting interval, `exists_bisection_root` gives a zero lying in every bisection interval,
-the error bound `(b - a) / 2 ^ (k + 1)` of the midpoints, and the convergence of both endpoint
-sequences to that zero.
+{forward (full := TauCeti.NewtonTypeMethodsAndAlgorithmicDifferentiation.bisectStep)}`bisectStep`
+chooses a half interval using the sign at Mathlib's {name}`midpoint`, and
+{forward (full := TauCeti.NewtonTypeMethodsAndAlgorithmicDifferentiation.bisectSeq)}`bisectSeq`
+iterates the step. The result
+{forward (full := TauCeti.NewtonTypeMethodsAndAlgorithmicDifferentiation.bisectSeq_invariant)}`bisectSeq_invariant`
+gives sign preservation, the exact width, and nesting without a continuity hypothesis. For a real
+function continuous on the starting interval,
+{forward (full := TauCeti.NewtonTypeMethodsAndAlgorithmicDifferentiation.exists_bisection_root)}`exists_bisection_root`
+gives a zero lying in every bisection interval, the error bound $`(b - a) / 2^{k + 1}` of the
+midpoints, and the convergence of both endpoint sequences to that zero.
 
-The convergence proof follows `NASC.exists_bisection_root` in `NASC/NonlinearEquations/Scalar.lean`
-of [lean-NASC](https://github.com/bjbraams/lean-NASC).
+The convergence proof follows the source's bisection root-existence theorem in
+[NASC/NonlinearEquations/Scalar.lean][lean-NASC-scalar] of [lean-NASC](https://github.com/bjbraams/lean-NASC).
+
+[lean-NASC-scalar]: https://github.com/bjbraams/lean-NASC/blob/e3d2bb762f29fb8e5e385a4442b55f0983e73661/NASC/NonlinearEquations/Scalar.lean
 -/
 
 public section
@@ -36,23 +45,24 @@ section Iteration
 
 variable [Ring K] [Invertible (2 : K)] [Zero β] [LT β] [DecidableLT β]
 
-/-- Take the right half if the value at the midpoint is negative, and the left half otherwise.
-When `<` is irreflexive, a midpoint where `f` is exactly zero becomes the right endpoint. -/
+/-- Take the right half if the value at the midpoint is negative, and the left half otherwise. When
+{lean}`(· < · : β → β → Prop)` is irreflexive, a midpoint where {lean}`f` is exactly zero becomes
+the right endpoint. -/
 def bisectStep (f : K → β) (p : K × K) : K × K :=
   let m := midpoint K p.1 p.2
   if f m < 0 then (m, p.2) else (p.1, m)
 
-/-- Apply `bisectStep f` exactly `n` times to the starting endpoints `(a, b)`. -/
+/-- Apply {lean}`bisectStep f` exactly {lean}`n` times to the starting endpoints $`(a, b)`. -/
 def bisectSeq (f : K → β) (a b : K) (n : ℕ) : K × K :=
   (bisectStep f)^[n] (a, b)
 
-/-- A negative value at the midpoint makes `bisectStep` keep the right half. -/
+/-- A negative value at the midpoint makes {name}`bisectStep` keep the right half. -/
 @[simp]
 theorem bisectStep_of_neg (f : K → β) {p : K × K} (h : f (midpoint K p.1 p.2) < 0) :
     bisectStep f p = (midpoint K p.1 p.2, p.2) :=
   ite_eq_left h
 
-/-- If the midpoint value is not negative, `bisectStep` keeps the left half. -/
+/-- If the midpoint value is not negative, {name}`bisectStep` keeps the left half. -/
 @[simp]
 theorem bisectStep_of_not_neg (f : K → β) {p : K × K} (h : ¬ f (midpoint K p.1 p.2) < 0) :
     bisectStep f p = (p.1, midpoint K p.1 p.2) :=
@@ -74,7 +84,7 @@ variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [Zero β] [Preorder β] [@Std.Total β (· ≤ ·)] [DecidableLT β]
 
 /-- On ordered endpoints with a negative left value and a nonnegative right value,
-`bisectStep` preserves the sign bracket, moves both endpoints inward, and halves the width. -/
+{name}`bisectStep` preserves the sign bracket, moves both endpoints inward, and halves the width. -/
 theorem bisectStep_invariant (f : K → β) {p : K × K} (hab : p.1 ≤ p.2)
     (ha : f p.1 < 0) (hb : 0 ≤ f p.2) :
     p.1 ≤ (bisectStep f p).1 ∧ (bisectStep f p).2 ≤ p.2 ∧
@@ -91,8 +101,8 @@ theorem bisectStep_invariant (f : K → β) {p : K × K} (hab : p.1 ≤ p.2)
     refine ⟨le_rfl, midpoint_le_right.mpr hab, ha, hm₀, ?_⟩
     simp only [midpoint_sub_left, invOf_eq_inv, smul_eq_mul, mul_comm, div_eq_mul_inv]
 
-/-- The `n`th bisection bracket has ordered endpoints within the original endpoints, preserves
-the strict left and weak right sign conditions, has width `(b - a) / 2 ^ n`, and contains the
+/-- The {lean}`n`th bisection bracket has ordered endpoints within the original endpoints, preserves
+the strict left and weak right sign conditions, has width $`(b - a) / 2^n`, and contains the
 next bracket. No continuity is required (Gautschi, §4.3.1, (4.30)–(4.31)). -/
 theorem bisectSeq_invariant (f : K → β) {a b : K} (hab : a ≤ b) (ha : f a < 0)
     (hb : 0 ≤ f b) (n : ℕ) :
@@ -125,10 +135,10 @@ theorem bisectSeq_invariant (f : K → β) {a b : K} (hab : a ≤ b) (ha : f a <
   exact Set.Icc_subset_Icc hleft hright
 
 open Filter Topology in
-/-- **Convergence of bisection** (Gautschi, §4.3.1, (4.31)). Let `f` be continuous on `[a, b]`
-with `a ≤ b`, `f a < 0` and `0 ≤ f b`. Then there is a zero `α ∈ [a, b]` of `f` that lies in
-every bisection interval, the `k`th midpoint satisfies `|x_k - α| ≤ (b - a) / 2 ^ (k + 1)`, and
-both endpoint sequences converge to `α`. -/
+/-- *Convergence of bisection* (Gautschi, §4.3.1, (4.31)). Let {lean}`f` be continuous on $`[a, b]`
+with $`a \le b`, {lean}`f a < 0` and {lean}`0 ≤ f b`. Then there is a zero $`\alpha \in [a, b]` of
+{lean}`f` that lies in every bisection interval, the $`k`th midpoint satisfies
+$`|x_k - \alpha| \le (b - a) / 2^{k + 1}`, and both endpoint sequences converge to $`\alpha`. -/
 theorem exists_bisection_root {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hf : ContinuousOn f (Set.Icc a b)) (ha : f a < 0) (hb : 0 ≤ f b) :
     ∃ α ∈ Set.Icc a b, f α = 0 ∧

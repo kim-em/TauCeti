@@ -9,21 +9,26 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Matrix.Normed
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Householder.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the Householder special unitary matrix
 
-The special unitary matrix `Matrix.householderSpecialUnitary i j y` with `i`-th column `y` depends
-smoothly on `y` on the open set `yᵢ ≠ 0`: its entries are built from the coordinates of `y`, their
-conjugates, the phase `yᵢ / |yᵢ|` and `(1 + |yᵢ|)⁻¹`. As in `TauCeti.Analysis.Matrix.ContDiff`,
-matrices carry the elementwise norm, so no matrix algebra norm is chosen.
+The special unitary matrix {name}`Matrix.householderSpecialUnitary` applied to $`i`, $`j` and $`y`
+with $`i`-th column $`y` depends smoothly on $`y` on the open set $`y_i \ne 0`: its entries are
+built from the coordinates of $`y`, their conjugates, the phase $`y_i / |y_i|` and
+$`(1 + |y_i|)^{-1}`. As in {module -checked}`TauCeti.Analysis.Matrix.ContDiff`, matrices carry the
+elementwise norm, so no matrix algebra norm is chosen.
 
 ## Main results
 
-* `Matrix.contDiffOn_householderSpecialUnitary`: `y ↦ householderSpecialUnitary i j y` is smooth
-  on `{y | y i ≠ 0}`.
-* `Matrix.contDiffOn_householderSpecialUnitary_apply`: the same for each entry, a form that does
-  not depend on a choice of norm on matrices.
+* {forward}`Matrix.contDiffOn_householderSpecialUnitary`:
+  $`y \mapsto \operatorname{householderSpecialUnitary}(i, j, y)` is smooth on
+  $`\{y \mid y(i) \ne 0\}`.
+* {forward}`Matrix.contDiffOn_householderSpecialUnitary_apply`: the same for each entry, a form that
+  does not depend on a choice of norm on matrices.
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace Matrix
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] {k : ℕ∞ω}
 
-/-- Each entry of the special unitary matrix `Matrix.householderSpecialUnitary i j y` with `i`-th
-column `y` depends smoothly on `y` where `yᵢ ≠ 0`. -/
+/-- Each entry of the special unitary matrix {name}`Matrix.householderSpecialUnitary` applied to
+$`i`, $`j` and $`y` with {lean}`i`-th column $`y` depends smoothly on $`y` where $`y_i \ne 0`. -/
 theorem contDiffOn_householderSpecialUnitary_apply (i j l m : ι) :
     ContDiffOn ℝ k (fun y : ι → 𝕜 ↦ householderSpecialUnitary i j y l m) {y | y i ≠ 0} := by
   set s : Set (ι → 𝕜) := {y | y i ≠ 0}
@@ -60,8 +65,8 @@ theorem contDiffOn_householderSpecialUnitary_apply (i j l m : ι) :
   simp only [householderSpecialUnitary_apply]
   exact (contDiffOn_const.sub (hc.smul ((haxis l).mul (hstar (haxis m))))).mul (hdiag m)
 
-/-- The special unitary matrix `Matrix.householderSpecialUnitary i j y` with `i`-th column `y`
-depends smoothly on `y` where `yᵢ ≠ 0`. -/
+/-- The special unitary matrix {name}`Matrix.householderSpecialUnitary` applied to $`i`, $`j` and
+$`y` with {lean}`i`-th column $`y` depends smoothly on $`y` where $`y_i \ne 0`. -/
 theorem contDiffOn_householderSpecialUnitary (i j : ι) :
     ContDiffOn ℝ k (householderSpecialUnitary (𝕜 := 𝕜) i j) {y | y i ≠ 0} :=
   contDiffOn_pi.2 fun l ↦ contDiffOn_pi.2 fun m ↦ contDiffOn_householderSpecialUnitary_apply i j l m

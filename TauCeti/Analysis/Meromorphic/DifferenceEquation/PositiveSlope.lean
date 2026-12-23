@@ -9,14 +9,16 @@ public import TauCeti.Analysis.Meromorphic.DifferenceEquation.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Matrix.MaxAbsRowSum
 
+set_option doc.verso true
+
 /-!
 # Positive integral slopes for analytic difference equations
 
-Over a complete nontrivially normed field, the operator `x ↦ z^d D x(qz) - x(z)` on meromorphic
-vector germs is bijective when `d > 0` and `‖q‖ < 1`, for every constant matrix `D`. Injectivity
-and the Laurent-coefficient solution hold by forward recurrence from the lowest Laurent degree. When
-`‖q‖ < 1`, the factor `q^(n - d)` contracts the recurrence step, giving a geometric bound on the
-nonnegative coefficients and therefore a meromorphic germ solution.
+Over a complete nontrivially normed field, the operator $`x \mapsto z^d D x(qz) - x(z)` on
+meromorphic vector germs is bijective when $`d > 0` and $`\|q\| < 1`, for every constant matrix
+$`D`. Injectivity and the Laurent-coefficient solution hold by forward recurrence from the lowest
+Laurent degree. When $`\|q\| < 1`, the factor $`q^{n - d}` contracts the recurrence step, giving a
+geometric bound on the nonnegative coefficients and therefore a meromorphic germ solution.
 
 ## References
 
@@ -35,7 +37,7 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 
 local notation "K" => meromorphicGerms 𝕜 0
 
-/-- For positive `d`, the normalized positive-slope difference operator is injective for every
+/-- For positive {lean}`d`, the normalized positive-slope difference operator is injective for every
 unit dilation and every constant matrix. -/
 theorem monomialMulRescaleSub_injective (q : 𝕜ˣ) {d : ℕ} (hd : 0 < d) (D : Matrix ι ι 𝕜) :
     Injective (monomialMulRescaleSub q d D) := by
@@ -155,7 +157,7 @@ section Complete
 
 variable [CompleteSpace 𝕜]
 
-/-- For positive `d` and a contracting dilation `‖q‖ < 1`, the normalized positive-slope
+/-- For positive {lean}`d` and a contracting dilation $`\|q\| < 1`, the normalized positive-slope
 difference operator is surjective over a complete field. -/
 theorem monomialMulRescaleSub_surjective (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (D : Matrix ι ι 𝕜) :
@@ -171,14 +173,14 @@ theorem monomialMulRescaleSub_surjective (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1
   rw [vectorLaurentCoeff_monomialMulRescaleSub, hx (m - d), hx m]
   exact forwardRecurrence_eq q d hd D N hN m
 
-/-- For positive `d` and a contracting dilation `‖q‖ < 1`, the normalized positive-slope
+/-- For positive {lean}`d` and a contracting dilation $`\|q\| < 1`, the normalized positive-slope
 difference operator is bijective over a complete field. -/
 theorem monomialMulRescaleSub_bijective (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (D : Matrix ι ι 𝕜) :
     Bijective (monomialMulRescaleSub q d D) :=
   ⟨monomialMulRescaleSub_injective q hd D, monomialMulRescaleSub_surjective q hq hd D⟩
 
-/-- For positive `d` and a contracting dilation `‖q‖ < 1`, the normalized positive-slope
+/-- For positive {lean}`d` and a contracting dilation $`\|q\| < 1`, the normalized positive-slope
 difference operator is a linear equivalence over a complete field. -/
 def monomialMulRescaleSubEquiv (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (D : Matrix ι ι 𝕜) :
@@ -186,7 +188,7 @@ def monomialMulRescaleSubEquiv (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
   LinearEquiv.ofBijective (monomialMulRescaleSub q d D)
     (monomialMulRescaleSub_bijective q hq hd D)
 
-/-- Applying `monomialMulRescaleSubEquiv` agrees with `monomialMulRescaleSub`. -/
+/-- Applying {name}`monomialMulRescaleSubEquiv` agrees with {name}`monomialMulRescaleSub`. -/
 @[simp]
 theorem monomialMulRescaleSubEquiv_apply (q : 𝕜ˣ) (hq : ‖(q : 𝕜)‖ < 1)
     {d : ℕ} (hd : 0 < d) (D : Matrix ι ι 𝕜) (x : ι → K) :

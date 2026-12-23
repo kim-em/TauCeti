@@ -12,46 +12,53 @@ public import Mathlib.Topology.MetricSpace.Holder
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine isometries
 
-For a scalar `c` and an affine isometry `e : V ≃ᵃⁱ[𝕜] V₂` between normed spaces, the affine
-isometry `TauCeti.dilateConj c e` has the linear part of `e` and translation part `c • e 0`. For
-`c ≠ 0` it is the conjugate `y ↦ c • e (c⁻¹ • y)` of `e` by the dilations by `c`.
+For a scalar $`c` and an affine isometry equivalence $`e` between normed $`\Bbbk`-spaces $`V`
+and $`V_2`, the affine isometry {forward}`TauCeti.dilateConj` $`c` $`e` has the linear part of
+$`e` and translation part $`c \cdot e 0`. For $`c \ne 0` it is the conjugate
+$`y \mapsto c \cdot e (c^{-1} \cdot y)` of $`e` by the dilations by $`c`.
 
 The derivative of an affine isometry equivalence has norm at most one. Composing a function with
 an affine isometry equivalence preserves the norms of its iterated derivatives: on the right in
 every order, and on the left in every positive order, since the translation part only shifts
 the values. These are the affine forms of Mathlib's
-`LinearIsometryEquiv.norm_iteratedFDeriv_comp_right` and
-`LinearIsometryEquiv.norm_iteratedFDeriv_comp_left`. Likewise, composing a map with affine
+{name}`LinearIsometryEquiv.norm_iteratedFDeriv_comp_right` and
+{name}`LinearIsometryEquiv.norm_iteratedFDeriv_comp_left`. Likewise, composing a map with affine
 isometries on both sides keeps the Hölder constant of its derivative.
 
 ## Main declarations
 
-* `LinearIsometryEquiv.coe_toAffineIsometryEquiv_symm`: the inverse of a linear isometry
+* {forward}`LinearIsometryEquiv.coe_toAffineIsometryEquiv_symm`: the inverse of a linear isometry
   equivalence, seen as an affine isometry equivalence, is its inverse as a linear isometry.
-* `TauCeti.dilateConj`: the dilation conjugate of an affine isometry.
-* `TauCeti.dilateConj_smul`: `dilateConj c e (c • y) = c • e y`.
-* `TauCeti.dilateConj_symm_apply`: the inverse of `dilateConj c e`, written out pointwise.
-* `AffineIsometryEquiv.linearIsometryEquiv_symm`: the linear part of the inverse of an affine
-  isometry equivalence is the inverse of its linear part.
-* `AffineIsometryEquiv.symm_refl`, `AffineIsometryEquiv.linearIsometryEquiv_refl`: the inverse
-  and the linear part of the identity are the identity.
-* `AffineIsometryEquiv.linearIsometryEquiv_constVAdd`: the linear part of a translation is the
-  identity.
-* `AffineIsometryEquiv.norm_fderiv_le`: the derivative of an affine isometry equivalence has norm
-  at most one.
-* `AffineIsometryEquiv.image_frontier`: an affine isometry equivalence maps frontiers to frontiers.
-* `AffineIsometryEquiv.image_add_closedBall_zero`: an affine isometry equivalence between normed
-  spaces maps outer parallel sets `s + closedBall 0 r` to outer parallel sets.
-* `AffineIsometryEquiv.norm_iteratedFDeriv_comp_left`,
-  `AffineIsometryEquiv.norm_iteratedFDeriv_comp_right`: composition with an affine isometry
+* {forward}`TauCeti.dilateConj`: the dilation conjugate of an affine isometry.
+* {forward}`TauCeti.dilateConj_smul`: $`\operatorname{dilateConj}(c, e)(c \cdot y) = c \cdot e(y)`.
+* {forward}`TauCeti.dilateConj_symm_apply`: the inverse of $`\operatorname{dilateConj}(c, e)`,
+  written out pointwise.
+* {forward}`AffineIsometryEquiv.linearIsometryEquiv_symm`: the linear part of the inverse of an
+  affine isometry equivalence is the inverse of its linear part.
+* {forward}`AffineIsometryEquiv.symm_refl`, {forward}`AffineIsometryEquiv.linearIsometryEquiv_refl`:
+  the inverse and the linear part of the identity are the identity.
+* {forward}`AffineIsometryEquiv.linearIsometryEquiv_constVAdd`: the linear part of a translation is
+  the identity.
+* {forward}`AffineIsometryEquiv.norm_fderiv_le`: the derivative of an affine isometry equivalence
+  has norm at most one.
+* {forward}`AffineIsometryEquiv.image_frontier`: an affine isometry equivalence maps frontiers to
+  frontiers.
+* {forward}`AffineIsometryEquiv.image_add_closedBall_zero`: an affine isometry equivalence between
+  normed spaces maps outer parallel sets $`s + \operatorname{closedBall}(0, r)` to outer parallel
+  sets.
+* {forward}`AffineIsometryEquiv.norm_iteratedFDeriv_comp_left`,
+  {forward}`AffineIsometryEquiv.norm_iteratedFDeriv_comp_right`: composition with an affine isometry
   equivalence preserves the norms of iterated derivatives.
-* `AffineIsometry.holderOnWith_fderiv_comp_comp`, `AffineIsometry.holderWith_fderiv_comp_comp`:
-  composing a map with affine isometries on both sides keeps the Hölder constant of its
-  derivative, on a set and on the whole space.
+* {forward}`AffineIsometry.holderOnWith_fderiv_comp_comp`,
+  {forward}`AffineIsometry.holderWith_fderiv_comp_comp`: composing a map with affine isometries on
+  both sides keeps the Hölder constant of its derivative, on a set and on the whole space.
 -/
 
 public section
@@ -74,7 +81,7 @@ end LinearIsometryEquiv
 namespace AffineIsometryEquiv
 
 /-- The linear part of the inverse of an affine isometry equivalence is the inverse of its linear
-part. This holds by definition of `AffineIsometryEquiv.symm`. -/
+part. This holds by definition of {name}`AffineIsometryEquiv.symm`. -/
 @[simp]
 theorem linearIsometryEquiv_symm {𝕜 V V₂ P P₂ : Type*} [NormedField 𝕜] [SeminormedAddCommGroup V]
     [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] [SeminormedAddCommGroup V₂]
@@ -129,7 +136,8 @@ theorem apply_mem_frontier_symm_preimage
 open Set Metric in
 open scoped Pointwise in
 /-- An affine isometry equivalence between normed spaces carries the outer parallel set
-`s + closedBall 0 r` onto the outer parallel set `e '' s + closedBall 0 r` of the image. -/
+{lean}`s + closedBall 0 r` onto the outer parallel set {lean}`e '' s + closedBall 0 r` of the image.
+-/
 @[simp]
 theorem image_add_closedBall_zero {𝕜 V V₂ : Type*} [NormedField 𝕜] [SeminormedAddCommGroup V]
     [NormedSpace 𝕜 V] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] (e : V ≃ᵃⁱ[𝕜] V₂)
@@ -186,11 +194,13 @@ variable {𝕜 E F G H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGro
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G]
   [NormedSpace 𝕜 G] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- Composing a map with affine isometries on both sides keeps the Hölder constant of its
-derivative on a set: if `e` maps `s` into `t`, `f` is differentiable at the points of `t` and
-`Df` is `α`-Hölder on `t` with constant `K`, then `D(g ∘ f ∘ e)` is `α`-Hölder on `s` with constant
-`K`, since `D(g ∘ f ∘ e)(x)` is `Df(e x)` composed on both sides with linear maps of norm at most
-one. -/
+/-- Composing a map with affine isometries on both sides keeps the Hölder constant of its derivative
+on a set: if {lean}`e` maps {lean}`s` into {lean}`t`, {lean}`f` is differentiable at the points of
+{lean}`t` and $`Df` is {lean}`α`-Hölder on {lean}`t` with constant {lean}`K`, then
+$`D(g \circ f \circ e)` is {lean}`α`-Hölder on {lean}`s` with constant {lean}`K`, since
+$`D(g \circ f \circ e)(x)` is $`Df(e(x))` composed on both sides with linear maps of norm at most
+one.
+-/
 theorem holderOnWith_fderiv_comp_comp (e : E →ᵃⁱ[𝕜] F) (g : G →ᵃⁱ[𝕜] H) {f : F → G} {s : Set E}
     {t : Set F} (hst : Set.MapsTo e s t) (hf : ∀ y ∈ t, DifferentiableAt 𝕜 f y) {K α : ℝ≥0}
     (hK : HolderOnWith K α (fderiv 𝕜 f) t) :
@@ -222,8 +232,9 @@ theorem holderOnWith_fderiv_comp_comp (e : E →ᵃⁱ[𝕜] F) (g : G →ᵃⁱ
     _ ≤ K * dist (e x) (e y) ^ (α : ℝ) := hK.dist_le (hst hx) (hst hy)
     _ = K * dist x y ^ (α : ℝ) := by rw [e.dist_map]
 
-/-- Composing a differentiable map with affine isometries on both sides keeps the Hölder constant
-of its derivative: if `Df` is `α`-Hölder with constant `K`, so is `D(g ∘ f ∘ e)`. -/
+/-- Composing a differentiable map with affine isometries on both sides keeps the Hölder constant of
+its derivative: if $`Df` is {lean}`α`-Hölder with constant {lean}`K`, so is $`D(g \circ f \circ e)`.
+-/
 theorem holderWith_fderiv_comp_comp (e : E →ᵃⁱ[𝕜] F) (g : G →ᵃⁱ[𝕜] H) {f : F → G}
     (hf : Differentiable 𝕜 f) {K α : ℝ≥0} (hK : HolderWith K α (fderiv 𝕜 f)) :
     HolderWith K α (fderiv 𝕜 (g ∘ f ∘ e)) :=
@@ -239,21 +250,21 @@ namespace TauCeti
 variable {𝕜 V V₂ : Type*} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂]
 
-/-- The affine isometry with the linear part of `e` and translation part `c • e 0`. For `c ≠ 0`
-it is the conjugate `y ↦ c • e (c⁻¹ • y)` of `e` by the dilation by `c`; for `c = 0` it is the
-linear part of `e`. -/
+/-- The affine isometry with the linear part of {lean}`e` and translation part {lean}`c • e 0`. For
+$`c \ne 0` it is the conjugate $`y \mapsto c \cdot e (c^{-1} \cdot y)` of {lean}`e` by the dilation
+by {lean}`c`; for $`c = 0` it is the linear part of {lean}`e`. -/
 def dilateConj (c : 𝕜) (e : V ≃ᵃⁱ[𝕜] V₂) : V ≃ᵃⁱ[𝕜] V₂ :=
   e.linearIsometryEquiv.toAffineIsometryEquiv.trans (AffineIsometryEquiv.constVAdd 𝕜 V₂ (c • e 0))
 
-/-- The dilation conjugate of `e` sends `c • y` to `c • e y`. -/
+/-- The dilation conjugate of {lean}`e` sends $`c \cdot y` to {lean}`c • e y`. -/
 @[simp]
 theorem dilateConj_smul (c : 𝕜) (e : V ≃ᵃⁱ[𝕜] V₂) (y : V) :
     dilateConj c e (c • y) = c • e y := by
   have he : e y = e.linearIsometryEquiv y + e 0 := by simpa using e.map_vadd 0 y
   simp [dilateConj, he, smul_add, add_comm]
 
-/-- The inverse of the dilation conjugate of `e` by `c ≠ 0` is the dilation conjugate of
-`e.symm`, written out pointwise. -/
+/-- The inverse of the dilation conjugate of {lean}`e` by $`c \ne 0` is the dilation conjugate of
+{lean}`e.symm`, written out pointwise. -/
 theorem dilateConj_symm_apply {c : 𝕜} (hc : c ≠ 0) (e : V ≃ᵃⁱ[𝕜] V₂) (z : V₂) :
     (dilateConj c e).symm z = c • e.symm (c⁻¹ • z) := by
   rw [AffineIsometryEquiv.symm_apply_eq, dilateConj_smul, AffineIsometryEquiv.apply_symm_apply,

@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Analysis.Meromorphic.Pullback
 public import Mathlib.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiation of meromorphic germs
 
-Differentiation makes the field of meromorphic germs at a point a differential algebra over
-the scalar field, acting by constant functions. The derivative uses only values on a punctured
+Differentiation makes the field of meromorphic germs at a point a differential algebra over the
+scalar field, acting by constant functions. The derivative uses only values on a punctured
 neighbourhood, never the value assigned to a representative at its centre. It is constructed using
-`Filter.Germ.map'` and Mathlib's `Filter.EventuallyEq.nhdsNE_deriv` and `MeromorphicAt.deriv`.
+{name}`Filter.Germ.map'` and Mathlib's {name}`Filter.EventuallyEq.nhdsNE_deriv` and
+{name}`MeromorphicAt.deriv`.
 
-The bundled `TauCeti.meromorphicGerms.derivation` supplies linearity, the Leibniz rule, and
+The bundled {forward}`TauCeti.meromorphicGerms.derivation` supplies linearity, the Leibniz rule, and
 Mathlib's inverse, quotient and integer-power rules for derivations. Its representative
 formula identifies this algebraic derivative with the usual analytic derivative, and
-`TauCeti.meromorphicGerms.derivation_pullback` gives the chain rule for analytic changes of
+{forward}`TauCeti.meromorphicGerms.derivation_pullback` gives the chain rule for analytic changes of
 coordinate preserving punctured neighbourhoods.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §1.
+* Otto Forster, _Lectures on Riemann Surfaces_, §1.
 -/
 
 public noncomputable section
@@ -53,7 +57,7 @@ private theorem differentiate_mk {f : 𝕜 → 𝕜} (hf : MeromorphicAt f a) :
     differentiate (mk f hf) = mk (deriv f) hf.deriv :=
   Subtype.ext ((coe_differentiate (coe_mk f hf)).trans (coe_mk (deriv f) hf.deriv).symm)
 
-/-- Differentiation of meromorphic germs, as a `𝕜`-derivation, where scalars act by
+/-- Differentiation of meromorphic germs, as a {lean}`𝕜`-derivation, where scalars act by
 constant functions. -/
 def derivation : Derivation 𝕜 (meromorphicGerms 𝕜 a) (meromorphicGerms 𝕜 a) where
   toFun := differentiate

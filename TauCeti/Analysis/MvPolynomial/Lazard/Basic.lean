@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.Lazard.Uniform
 public import TauCeti.Analysis.Analytic.ConstantOrder.Basic
 import Mathlib.Analysis.Analytic.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Analytic preparation along Lazard monomial curves
 
@@ -23,7 +25,7 @@ units for the discriminant, leading coefficient, and trailing coefficient on the
 curve used to deform Lazard evaluations. Centers need only have constant valuations
 locally; no openness of their image or nonvanishing of ordinary specialization is required.
 
-The construction uses `MvPolynomial.exists_aeval_monomialCurve_eq_pow_mul`: the
+The construction uses {name}`MvPolynomial.exists_aeval_monomialCurve_eq_pow_mul`: the
 remainder and leading Taylor coefficient are polynomial in the center, so their
 composition with analytic parameters is jointly analytic.
 

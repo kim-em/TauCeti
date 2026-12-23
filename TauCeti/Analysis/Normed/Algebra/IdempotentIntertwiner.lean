@@ -11,12 +11,14 @@ import Mathlib.Algebra.Ring.Semiconj
 import TauCeti.Algebra.Ring.Invertible
 import TauCeti.Algebra.Star.Projection.Pair
 
+set_option doc.verso true
+
 /-!
 # Normalizing the intertwiner of idempotents
 
 Kato's intertwiner of two idempotents still intertwines them after right multiplication by the
-inverse square root of `1 - (p - q) ^ 2`. If the idempotents are close and self-adjoint relative
-to `J`, the resulting element preserves `J`, with no nonsingularity assumption on `J`.
+inverse square root of $`1 - (p - q)^2`. If the idempotents are close and self-adjoint relative
+to $`J`, the resulting element preserves $`J`, with no nonsingularity assumption on $`J`.
 -/
 
 public section
@@ -25,8 +27,8 @@ open TauCeti
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] {p q J : A}
 
-/-- The intertwiner carries `p` to `q` even after normalizing on the right by the inverse square
-root of `1 - (p - q) ^ 2`. This identity holds without a smallness assumption. -/
+/-- The intertwiner carries {lean}`p` to {lean}`q` even after normalizing on the right by the
+inverse square root of $`1 - (p - q)^2`. This identity holds without a smallness assumption. -/
 theorem IsIdempotentElem.intertwiner_mul_inverse_sqrtNearOne_mul (hp : IsIdempotentElem p)
     (hq : IsIdempotentElem q) :
     (intertwiner p q * Ring.inverse (sqrtNearOne A (1 - (p - q) ^ 2))) * p =
@@ -38,8 +40,8 @@ theorem IsIdempotentElem.intertwiner_mul_inverse_sqrtNearOne_mul (hp : IsIdempot
       simp only [mul_assoc, hinv.eq.symm]
     _ = _ := by rw [hp.intertwiner_mul hq, mul_assoc]
 
-/-- The normalized intertwiner of nearby idempotents self-adjoint relative to `J` preserves `J`,
-which need not be invertible. -/
+/-- The normalized intertwiner of nearby idempotents self-adjoint relative to {lean}`J` preserves
+{lean}`J`, which need not be invertible. -/
 theorem IsIdempotentElem.star_intertwiner_mul_inverse_sqrtNearOne_mul_mul
     [CompleteSpace A] [StarRing A] [ContinuousStar A]
     (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)

@@ -9,17 +9,19 @@ public import TauCeti.Analysis.Meromorphic.Germ
 public import Mathlib.Analysis.Meromorphic.Order
 public import Mathlib.LinearAlgebra.Quotient.Defs
 
+set_option doc.verso true
+
 /-!
 # The order filtration of meromorphic germs
 
-The germs at `a` of order at least `n` form a vector space `orderGE a n`, for every integer
-`n`, including negative integers (which allow poles). Multiplication by a power of the local
-coordinate shifts this filtration. These are the local spaces underlying divisor sheaves;
+The germs at $`a` of order at least $`n` form a vector space $`\operatorname{orderGE}(a, n)`, for
+every integer $`n`, including negative integers (which allow poles). Multiplication by a power of
+the local coordinate shifts this filtration. These are the local spaces underlying divisor sheaves;
 increasing a pole bound by one compares consecutive steps of this filtration.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, §§1 and 16.
+* Otto Forster, _Lectures on Riemann Surfaces_, §§1 and 16.
 -/
 
 public noncomputable section
@@ -30,7 +32,7 @@ namespace TauCeti.meromorphicGerms
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {a : 𝕜}
 
-/-- The order of a meromorphic germ, with order `⊤` for the zero germ. -/
+/-- The order of a meromorphic germ, with order {lean}`(⊤ : WithTop ℤ)` for the zero germ. -/
 def order (φ : meromorphicGerms 𝕜 a) : WithTop ℤ :=
   Germ.liftOn φ.val (fun f ↦ meromorphicOrderAt f a) fun _ _ h ↦ meromorphicOrderAt_congr h
 
@@ -59,7 +61,7 @@ theorem order_mul (φ ψ : meromorphicGerms 𝕜 a) : order (φ * ψ) = order φ
   obtain ⟨g, hg, rfl⟩ := exists_mk ψ
   rw [← mk_mul, order_mk, order_mk, order_mk, meromorphicOrderAt_mul hf hg]
 
-/-- The unit germ `1` has order zero. -/
+/-- The unit germ $`1` has order zero. -/
 @[simp]
 theorem order_one : order (1 : meromorphicGerms 𝕜 a) = 0 := by
   classical
@@ -94,7 +96,7 @@ theorem order_smul_of_ne_zero {c : 𝕜} (hc : c ≠ 0) (φ : meromorphicGerms �
   obtain ⟨f, hf, rfl⟩ := exists_mk φ
   rw [← mk_smul, order_mk, order_mk, meromorphicOrderAt_const_smul_eq_meromorphicOrderAt hc]
 
-/-- The vector space of meromorphic germs of order at least `n`. -/
+/-- The vector space of meromorphic germs of order at least {lean}`n`. -/
 def orderGE (a : 𝕜) (n : ℤ) : Submodule 𝕜 (meromorphicGerms 𝕜 a) where
   carrier := {φ | (n : WithTop ℤ) ≤ order φ}
   zero_mem' := by simp
@@ -113,7 +115,7 @@ theorem orderGE_antitone (a : 𝕜) : Antitone (orderGE a : ℤ → Submodule �
   fun _ _ h _ hφ ↦ le_trans (WithTop.coe_le_coe.mpr h) hφ
 
 /-- The quotient of two order bounds, with the denominator viewed in the numerator.
-For `n ≤ m` it consists of the coefficients of orders `n, …, m - 1`. -/
+For $`n \le m` it consists of the coefficients of orders $`n, \ldots, m - 1`. -/
 abbrev OrderWindow (a : 𝕜) (n m : ℤ) :=
   orderGE a n ⧸ (orderGE a m).comap (orderGE a n).subtype
 
@@ -144,7 +146,7 @@ theorem coordinate_zpow_mul_mem_orderGE_iff (φ : meromorphicGerms 𝕜 a) (m n 
   | top => simp
   | coe j => simp only [← WithTop.coe_add, WithTop.coe_le_coe, add_le_add_iff_left]
 
-/-- A scalar multiple of a coordinate monomial, as a germ of order at least `n`. -/
+/-- A scalar multiple of a coordinate monomial, as a germ of order at least {lean}`n`. -/
 def monomial (a : 𝕜) (n : ℤ) (c : 𝕜) : orderGE a n :=
   ⟨c • coordinate a ^ n, by
     by_cases hc : c = 0

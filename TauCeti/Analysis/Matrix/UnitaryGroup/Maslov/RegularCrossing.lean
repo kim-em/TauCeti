@@ -11,53 +11,59 @@ import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Analysis.Calculus.Deriv.Matrix
 import TauCeti.LinearAlgebra.Matrix.Symmetric
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crossing form formula for the Maslov index of a path of unitary frames
 
-Let `γ` be a path of unitary frames `γ t = X t + i Y t` of the Lagrangians `Λ t = γ t ℝⁿ` of `ℂⁿ`,
-with `X t` and `Y t` real matrices. The path meets `ℝⁿ` at the parameters where `Y t` is singular,
-its *crossings*, and at a crossing its crossing form relative to `ℝⁿ` is Robbin and Salamon's
-quadratic form `u ↦ Im ⟪X u + i Y u, X' u + i Y' u⟫ = ⟨X u, Y' u⟩ - ⟨Y u, X' u⟩` on the vectors `u`
-that the frame sends into `ℝⁿ`, the kernel of `Y t`
-(`TauCeti.SymplecticForm.lagrangianCrossingForm`, `Matrix.im_inner_complexFrame`). If every crossing
-is regular, the Maslov index of `γ` relative to `ℝⁿ` is the sum of the signatures of the crossing
-forms, those at the endpoints counting one half
-(`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`):
+Let $`\gamma` be a path of unitary frames $`\gamma t = X t + i Y t` of the Lagrangians
+$`\Lambda t = \gamma t \mathbb{R}^n` of $`\mathbb{C}^n`, with $`X t` and $`Y t` real matrices. The
+path meets $`\mathbb{R}^n` at the parameters where $`Y t` is singular, its _crossings_, and at a
+crossing its crossing form relative to $`\mathbb{R}^n` is Robbin and Salamon's quadratic form
+$`u \mapsto \operatorname{Im} \langle\!\langle X u + i Y u, X' u + i Y' u \rangle\!\rangle = \langle X u, Y' u \rangle - \langle Y u, X' u \rangle`
+on the vectors $`u` that the frame sends into $`\mathbb{R}^n`, the kernel of $`Y t`
+({name}`TauCeti.SymplecticForm.lagrangianCrossingForm`, {name}`Matrix.im_inner_complexFrame`). If
+every crossing is regular, the Maslov index of $`\gamma` relative to $`\mathbb{R}^n` is the sum of
+the signatures of the crossing forms, those at the endpoints counting one half
+({forward}`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`):
 
-`μ(γ) = (sign Γ(0) + sign Γ(1)) / 2 + ∑ᶠ t ∈ (0, 1), sign Γ(t)`.
+$`\mu(\gamma) = (\operatorname{sign} \Gamma(0) + \operatorname{sign} \Gamma(1)) / 2 + \sum_{t \in (0, 1)} \operatorname{sign} \Gamma(t)`.
 
-This extends the formula for paths of graphs `{x + i A x}` over `ℝⁿ`
-(`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum_of_souriau_eq_cayley`) to
-arbitrary paths of frames, which need not be transverse to `i ℝⁿ`.
+This extends the formula for paths of graphs $`\{x + i A x\}` over $`\mathbb{R}^n`
+({name}`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum_of_souriau_eq_cayley`)
+to arbitrary paths of frames, which need not be transverse to $`i \mathbb{R}^n`.
 
-* **Rotated graph charts.** Rotating by a unit complex number `a - i b`, a unitary hence symplectic
-  map, takes the frame `X + i Y` to `(a X + b Y) + i (a Y - b X)`. Where `a X + b Y` is invertible
-  this frames the graph of the symmetric matrix `Ã = (a Y - b X) (a X + b Y)⁻¹`, and for `a ≠ 0` the
-  rotated `ℝⁿ` is the graph of `B = -(b / a) • 1`. By naturality of the index of a pair, the index
-  of `γ` relative to `ℝⁿ` is the index of the pair of paths of graphs of `Ã` and `B`, which is
-  computed by `Matrix.UnitaryGroup.pairMaslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley`.
-  The matrix `a X + b Y` carries the kernel of `Y` onto that of `Ã - B` and the crossing form of
-  the frame onto the crossing form of `Ã - B` and the derivative of `Ã`.
-* **Every frame lies in such a chart.** For a unitary frame `X + i Y`, `det (X + s Y)` is a
-  polynomial in `s` which does not vanish at `s = i`, so `X + s Y` is invertible for some real `s`,
-  and so is `a X + b Y` for `(a, b)` proportional to `(1, s)`.
-* **Subdivision.** By compactness one rotation serves on each piece of a fine enough subdivision
-  of `[0, 1]`. The index is additive over the pieces
-  (`Matrix.UnitaryGroup.maslovIndex_subpath_eq_add`), and so are the crossing sums, because
+* *Rotated graph charts.* Rotating by a unit complex number $`a - i b`, a unitary hence symplectic
+  map, takes the frame $`X + i Y` to $`(a X + b Y) + i (a Y - b X)`. Where $`a X + b Y` is
+  invertible this frames the graph of the symmetric matrix
+  $`\tilde{A} = (a Y - b X) (a X + b Y)^{-1}`, and for $`a \ne 0` the rotated $`\mathbb{R}^n` is the
+  graph of $`B = -(b / a) \cdot 1`. By naturality of the index of a pair, the index of $`\gamma`
+  relative to $`\mathbb{R}^n` is the index of the pair of paths of graphs of {forward_lean}`Ã` and
+  $`B`, which is computed by
+  {name}`Matrix.UnitaryGroup.pairMaslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley`. The
+  matrix $`a X + b Y` carries the kernel of $`Y` onto that of $`\tilde{A} - B` and the crossing form
+  of the frame onto the crossing form of $`\tilde{A} - B` and the derivative of {forward_lean}`Ã`.
+* *Every frame lies in such a chart.* For a unitary frame $`X + i Y`, $`\det(X + s(Y))` is a
+  polynomial in $`s` which does not vanish at $`s = i`, so $`X + s Y` is invertible for some real
+  $`s`, and so is $`a X + b Y` for $`(a, b)` proportional to $`(1, s)`.
+* *Subdivision.* By compactness one rotation serves on each piece of a fine enough subdivision of
+  $`[0, 1]`. The index is additive over the pieces
+  ({name}`Matrix.UnitaryGroup.maslovIndex_subpath_eq_add`), and so are the crossing sums, because
   regular crossings are isolated
-  (`ContinuousLinearMap.eventually_nhdsWithin_Icc_diff_nondegenerate_of_crossingForm_nondegenerate`)
+  ({name}`ContinuousLinearMap.eventually_nhdsWithin_Icc_diff_nondegenerate_of_crossingForm_nondegenerate`)
   and hence finite in number.
 
 ## Main results
 
-* `Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`: the crossing form
+* {forward}`Matrix.UnitaryGroup.maslovIndex_eq_lagrangianCrossingForm_add_finsum`: the crossing form
   formula for a path of unitary frames with regular crossings.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
-  Sections 1 and 2 (the crossing form of a path of Lagrangians in a frame `X + i Y`, its
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
+  Sections 1 and 2 (the crossing form of a path of Lagrangians in a frame $`X + i Y`, its
   computation in a graph chart, and the Maslov index of a path with regular crossings as the sum of
   the signatures of its crossing forms, with half weights at the endpoints).
 -/
@@ -75,12 +81,14 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 variable {X Y X' Y' : Matrix n n ℝ} {a b : ℝ}
 
-/-- Rotating the frame `X + i Y` by `a - i b` gives the frame `(a X + b Y) + i (a Y - b X)`. When
-`a X + b Y` is invertible its image is the graph of this symmetric matrix. -/
+/-- Rotating the frame $`X + i Y` by $`a - i b` gives the frame $`(a X + b Y) + i (a Y - b X)`. When
+$`a X + b Y` is invertible its image is the graph of this symmetric matrix. -/
 private noncomputable def rotatedGraph (a b : ℝ) (X Y : Matrix n n ℝ) : Matrix n n ℝ :=
   (a • Y - b • X) * (a • X + b • Y)⁻¹
 
-/-- The velocity of `rotatedGraph` along a path of frames `X + i Y` with velocity `X' + i Y'`. -/
+/-- The velocity of {name}`rotatedGraph` along a path of frames $`X + i Y` with velocity
+$`X' + i Y'`.
+-/
 private noncomputable def rotatedGraphVelocity (a b : ℝ) (X Y X' Y' : Matrix n n ℝ) :
     Matrix n n ℝ :=
   ((a • Y' - b • X') - rotatedGraph a b X Y * (a • X' + b • Y')) * (a • X + b • Y)⁻¹
@@ -94,8 +102,8 @@ private theorem rotatedGraphVelocity_mul (hdet : IsUnit (a • X + b • Y).det)
       (a • Y' - b • X') - rotatedGraph a b X Y * (a • X' + b • Y') := by
   rw [rotatedGraphVelocity, nonsing_inv_mul_cancel_right _ _ hdet]
 
-/-- The rotated graph differs from the graph `-(b / a) • 1` of the rotated `ℝⁿ` by `a⁻¹ Y`, read in
-the rotated frame. -/
+/-- The rotated graph differs from the graph $`-(b / a) \cdot 1` of the rotated $`\mathbb{R}^n` by
+$`a^{-1} Y`, read in the rotated frame. -/
 private theorem rotatedGraph_sub_mul (hab : a ^ 2 + b ^ 2 = 1) (ha : a ≠ 0)
     (hdet : IsUnit (a • X + b • Y).det) :
     (rotatedGraph a b X Y - (-(b / a)) • (1 : Matrix n n ℝ)) * (a • X + b • Y) = a⁻¹ • Y := by
@@ -113,9 +121,9 @@ private theorem isSymm_rotatedGraph (a b : ℝ) (hXY : Xᵀ * Y = Yᵀ * X) :
     Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, hYX]
   module
 
-/-- **The crossing form in a rotated chart.** For a Lagrangian frame `X + i Y` with velocity
-`X' + i Y'`, the map `u ↦ (a X + b Y) u` carries the crossing form of the frame relative to `ℝⁿ`
-isometrically onto the crossing form of the pair of graphs of the rotated chart. -/
+/-- *The crossing form in a rotated chart.* For a Lagrangian frame $`X + i Y` with velocity
+$`X' + i Y'`, the map $`u \mapsto (a X + b Y) u` carries the crossing form of the frame relative to
+$`\mathbb{R}^n` isometrically onto the crossing form of the pair of graphs of the rotated chart. -/
 private noncomputable def rotatedGraphIsometryEquiv (hXY : Xᵀ * Y = Yᵀ * X)
     (hab : a ^ 2 + b ^ 2 = 1) (ha : a ≠ 0) (hdet : IsUnit (a • X + b • Y).det) :
     ((imInnerSymplecticForm (EuclideanSpace ℂ n)).lagrangianCrossingForm (realSubspace n)
@@ -156,8 +164,8 @@ private noncomputable def rotatedGraphIsometryEquiv (hXY : Xᵀ * Y = Yᵀ * X)
       sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul]
     linear_combination (X *ᵥ u ⬝ᵥ Y' *ᵥ u - Y *ᵥ u ⬝ᵥ X' *ᵥ u) * hab
 
-/-- The signature of the crossing form relative to `ℝⁿ` of the frame `X + i Y` with velocity
-`X' + i Y'`. -/
+/-- The signature of the crossing form relative to $`\mathbb{R}^n` of the frame $`X + i Y` with
+velocity $`X' + i Y'`. -/
 private noncomputable def frameSig (X Y X' Y' : Matrix n n ℝ) : ℤ :=
   (sigPos ((imInnerSymplecticForm (EuclideanSpace ℂ n)).lagrangianCrossingForm (realSubspace n)
       (complexFrame X Y) (complexFrame X' Y')) : ℤ) -
@@ -182,7 +190,7 @@ private theorem frameSig_smul {c : ℝ} (hc : 0 < c) :
   rw [frameSig, frameSig, complexFrame_smul, SymplecticForm.lagrangianCrossingForm_smul,
     QuadraticForm.sigPos_smul_of_pos _ hc, QuadraticForm.sigNeg_smul_of_pos _ hc]
 
-/-- Away from the crossings, where `Y` is invertible, the crossing form lives on `0`. -/
+/-- Away from the crossings, where {lean}`Y` is invertible, the crossing form lives on $`0`. -/
 private theorem frameSig_eq_zero (h : Y.det ≠ 0) : frameSig X Y X' Y' = 0 := by
   have hfin : finrank ℝ ((realSubspace n).comap (complexFrame X Y)) = 0 := by
     rw [Submodule.finrank_eq_zero, comap_complexFrame_realSubspace, ker_mulVecLin_eq_bot_iff]
@@ -190,8 +198,8 @@ private theorem frameSig_eq_zero (h : Y.det ≠ 0) : frameSig X Y X' Y' = 0 := b
   rw [frameSig, QuadraticForm.sigPos_eq_zero_of_finrank_eq_zero _ hfin,
     QuadraticForm.sigNeg_eq_zero_of_finrank_eq_zero _ hfin, sub_self]
 
-/-- The crossings of the rotated chart are those of the frame: `Ã - B` is singular exactly when
-`Y` is. -/
+/-- The crossings of the rotated chart are those of the frame: $`\tilde{A} - B` is singular exactly
+when {lean}`Y` is. -/
 private theorem det_rotatedGraph_sub_eq_zero_iff (hab : a ^ 2 + b ^ 2 = 1) (ha : a ≠ 0)
     (hdet : IsUnit (a • X + b • Y).det) :
     (rotatedGraph a b X Y - (-(b / a)) • (1 : Matrix n n ℝ)).det = 0 ↔ Y.det = 0 := by
@@ -226,8 +234,8 @@ private theorem hasDerivWithinAt_rotatedGraph {X Y : ℝ → Matrix n n ℝ} {X'
   simp only [rotatedGraph, hv]
   exact hasDerivWithinAt_mul_of_entries hYr (hasDerivWithinAt_inv_of_entries hXr hdet) i j
 
-/-- Entrywise derivatives of the rotated graph, shifted by the graph `-(b / a) • 1` of the rotated
-`ℝⁿ`. -/
+/-- Entrywise derivatives of the rotated graph, shifted by the graph $`-(b / a) \cdot 1` of the
+rotated $`\mathbb{R}^n`. -/
 private theorem hasDerivWithinAt_rotatedGraph_sub {X Y : ℝ → Matrix n n ℝ}
     {X' Y' : Matrix n n ℝ} {s : Set ℝ} {t : ℝ}
     (hX : ∀ i j, HasDerivWithinAt (fun r ↦ X r i j) (X' i j) s t)
@@ -248,7 +256,7 @@ private theorem nondegenerate_crossingForm_rotatedGraph_sub (hXY : Xᵀ * Y = Y�
       (rotatedGraphVelocity a b X Y X' Y')).Nondegenerate :=
   (rotatedGraphIsometryEquiv hXY hab ha hdet).nondegenerate_iff.1 hreg
 
-/-- The unitary scalar matrix `(a - i b) • 1`, for `a ^ 2 + b ^ 2 = 1`. -/
+/-- The unitary scalar matrix $`(a - i b) \cdot 1`, for $`a^2 + b^2 = 1`. -/
 private noncomputable def rotation (hab : a ^ 2 + b ^ 2 = 1) : unitaryGroup n ℂ :=
   ⟨(⟨a, -b⟩ : ℂ) • 1, by
     rw [mem_unitaryGroup_iff, star_smul, star_one, smul_mul_smul_comm, Matrix.one_mul]
@@ -265,7 +273,7 @@ private theorem coe_rotation (hab : a ^ 2 + b ^ 2 = 1) :
     (rotation (n := n) hab : Matrix n n ℂ) = (⟨a, -b⟩ : ℂ) • 1 :=
   (rfl)
 
-/-- The rotated frame `(a - i b) (X + i Y)` frames the graph of `rotatedGraph a b X Y`. -/
+/-- The rotated frame $`(a - i b) (X + i Y)` frames the graph of {lean}`rotatedGraph a b X Y`. -/
 private theorem souriau_rotation_mul_eq_cayley (hab : a ^ 2 + b ^ 2 = 1) {U : unitaryGroup n ℂ}
     (hU : (U : Matrix n n ℂ) = X.map (↑) + Complex.I • Y.map (↑)) (hXY : Xᵀ * Y = Yᵀ * X)
     (hdet : IsUnit (a • X + b • Y).det) :
@@ -288,7 +296,7 @@ private theorem souriau_rotation_mul_eq_cayley (hab : a ^ 2 + b ^ 2 = 1) {U : un
       ofReal_sub, sub_im, sub_re, sub_zero]
     ring
 
-/-- The rotated `ℝⁿ`, framed by `a - i b`, is the graph of `-(b / a) • 1`. -/
+/-- The rotated $`\mathbb{R}^n`, framed by $`a - i b`, is the graph of $`-(b / a) \cdot 1`. -/
 private theorem souriau_rotation_eq_cayley (hab : a ^ 2 + b ^ 2 = 1) (ha : a ≠ 0) :
     (UnitaryGroup.souriau (rotation (n := n) hab) : Matrix n n ℂ) =
       cayley (((-(b / a)) • (1 : Matrix n n ℝ)).map (↑)) := by
@@ -311,8 +319,8 @@ private theorem souriau_rotation_eq_cayley (hab : a ^ 2 + b ^ 2 = 1) (ha : a ≠
       field_simp
   · simp [hij]
 
-/-- The real and imaginary parts `X` and `Y` of a path of unitary frames are continuous on
-`[0, 1]`. -/
+/-- The real and imaginary parts {lean}`X` and {lean}`Y` of a path of unitary frames are continuous
+on $`[0, 1]`. -/
 private theorem continuousOn_of_coe_eq {U V : unitaryGroup n ℂ} (γ : Path U V)
     {X Y : ℝ → Matrix n n ℝ}
     (hγ : ∀ t : I, (γ t : Matrix n n ℂ) = (X t).map (↑) + Complex.I • (Y t).map (↑)) :
@@ -328,8 +336,8 @@ private theorem continuousOn_of_coe_eq {U V : unitaryGroup n ℂ} (γ : Path U V
   · ext i j
     simp [hext t ht]
 
-/-- Along a path of unitary frames `X t + i Y t`, each frame is unitary, and so spans a Lagrangian:
-`(X t)ᵀ Y t = (Y t)ᵀ X t`. -/
+/-- Along a path of unitary frames $`X t + i Y t`, each frame is unitary, and so spans a Lagrangian:
+$`(X t)^T Y t = (Y t)^T X t`. -/
 private theorem mem_unitaryGroup_and_transpose_mul_eq_of_coe_eq {U V : unitaryGroup n ℂ}
     (γ : Path U V) {X Y : ℝ → Matrix n n ℝ}
     (hγ : ∀ t : I, (γ t : Matrix n n ℂ) = (X t).map (↑) + Complex.I • (Y t).map (↑)) {t : ℝ}
@@ -339,8 +347,8 @@ private theorem mem_unitaryGroup_and_transpose_mul_eq_of_coe_eq {U V : unitaryGr
   have hU := hγ ⟨t, ht⟩ ▸ (γ ⟨t, ht⟩).property
   ⟨hU, transpose_mul_eq_transpose_mul_of_mem_unitaryGroup hU⟩
 
-/-- **Normalizing a rotation.** If `X + s Y` is invertible, so is `a X + b Y` for the unit vector
-`(a, b)` proportional to `(1, s)`, which has `a ≠ 0`. -/
+/-- *Normalizing a rotation.* If $`X + s Y` is invertible, so is $`a X + b Y` for the unit vector
+$`(a, b)` proportional to $`(1, s)`, which has $`a \ne 0`. -/
 private theorem exists_sq_add_sq_eq_one_isUnit_det (s : ℝ) :
     ∃ a b : ℝ, a ^ 2 + b ^ 2 = 1 ∧ a ≠ 0 ∧
       ∀ X Y : Matrix n n ℝ, (X + s • Y).det ≠ 0 → IsUnit (a • X + b • Y).det := by
@@ -351,10 +359,10 @@ private theorem exists_sq_add_sq_eq_one_isUnit_det (s : ℝ) :
   · rw [mul_comm, ← smul_smul, ← smul_add, det_smul]
     exact isUnit_iff_ne_zero.2 (mul_ne_zero (pow_ne_zero _ (inv_ne_zero hpos.ne')) h)
 
-/-- **Rotated charts along a subdivision.** `[0, 1]` subdivides into intervals on each of which one
-rotation `a - i b` makes all the frames `X t + i Y t` graphs over `ℝⁿ`: by
-`Matrix.exists_det_add_smul_ne_zero`, the open sets of parameters at which `X + s Y` is invertible,
-one for each `s`, cover `[0, 1]`. -/
+/-- *Rotated charts along a subdivision.* $`[0, 1]` subdivides into intervals on each of which one
+rotation $`a - i b` makes all the frames $`X t + i Y t` graphs over $`\mathbb{R}^n`: by
+{name}`Matrix.exists_det_add_smul_ne_zero`, the open sets of parameters at which $`X + s Y` is
+invertible, one for each $`s`, cover $`[0, 1]`. -/
 private theorem exists_monotone_forall_isUnit_det {U V : unitaryGroup n ℂ} (γ : Path U V)
     {X Y : ℝ → Matrix n n ℝ}
     (hγ : ∀ t : I, (γ t : Matrix n n ℂ) = (X t).map (↑) + Complex.I • (Y t).map (↑)) :
@@ -427,10 +435,10 @@ private theorem finite_setOf_det_eq_zero {U V : unitaryGroup n ℂ} (γ : Path U
   exact (nondegenerate_toBilinForm_toContinuousLinearMap₂'_iff_det_ne_zero _).1 (h₁ ⟨htI, hne⟩)
     ((det_rotatedGraph_sub_eq_zero_iff hab ha (h₂ htI)).2 hYt)
 
-/-- **The crossing form formula in one rotated chart.** If the rotated frames
-`(a - i b) (X t + i Y t)` are graphs over `ℝⁿ` for all `t ∈ [0, 1]`, that is `a X t + b Y t` is
-invertible, the crossing form formula follows from the formula for pairs of paths of graphs,
-applied to the rotated path and the rotated `ℝⁿ`. -/
+/-- *The crossing form formula in one rotated chart.* If the rotated frames
+$`(a - i b) (X t + i Y t)` are graphs over $`\mathbb{R}^n` for all $`t \in [0, 1]`, that is
+$`a X t + b Y t` is invertible, the crossing form formula follows from the formula for pairs of
+paths of graphs, applied to the rotated path and the rotated $`\mathbb{R}^n`. -/
 private theorem maslovIndex_eq_frameSig_of_isUnit_det {U V : unitaryGroup n ℂ} (γ : Path U V)
     {X Y X' Y' : ℝ → Matrix n n ℝ}
     (hγ : ∀ t : I, (γ t : Matrix n n ℂ) = (X t).map (↑) + Complex.I • (Y t).map (↑))
@@ -489,9 +497,9 @@ private theorem maslovIndex_eq_frameSig_of_isUnit_det {U V : unitaryGroup n ℂ}
     exact nondegenerate_crossingForm_rotatedGraph_sub (hXY t ht) hab ha (hchart t ht)
       (hreg t ht hY0)
 
-/-- **The crossing form formula on a subinterval in one chart.** On a subinterval `[p, q]` of
-`[0, 1]` on which `a X + b Y` stays invertible, the subpath of `γ` from `p` to `q` satisfies the
-crossing form formula, with the crossings of `γ` in `[p, q]`. -/
+/-- *The crossing form formula on a subinterval in one chart.* On a subinterval $`[p, q]` of
+$`[0, 1]` on which $`a X + b Y` stays invertible, the subpath of {lean}`γ` from {lean}`p` to
+{lean}`q` satisfies the crossing form formula, with the crossings of {lean}`γ` in $`[p, q]`. -/
 private theorem maslovIndex_subpath_eq_frameSig {U V : unitaryGroup n ℂ} (γ : Path U V)
     {X Y X' Y' : ℝ → Matrix n n ℝ}
     (hγ : ∀ t : I, (γ t : Matrix n n ℂ) = (X t).map (↑) + Complex.I • (Y t).map (↑))
@@ -539,11 +547,11 @@ private theorem maslovIndex_subpath_eq_frameSig {U V : unitaryGroup n ℂ} (γ :
       QuadraticMap.nondegenerate_smul_iff (isUnit_iff_ne_zero.2 (sub_pos.2 hpq').ne')]
     exact hreg (φ r) (hpqI (hφI hr)) h0
 
-/-- **Assembling the pieces.** Let `F` vanish at all but finitely many points of `[0, 1]`, and let
-`τ` be a monotone subdivision of `[0, 1]`. If
-`μ(γ|[τ k, τ (k + 1)]) = (F (τ k) + F (τ (k + 1))) / 2 + ∑ᶠ t ∈ (τ k, τ (k + 1)), F t` on every
-nondegenerate piece, then the same formula holds for `γ` on `[0, 1]`: both sides are additive under
-subdivision. -/
+/-- *Assembling the pieces.* Let {lean}`F` vanish at all but finitely many points of $`[0, 1]`, and
+let {lean}`τ` be a monotone subdivision of $`[0, 1]`. If
+$`\mu(\gamma|_{[\tau k, \tau (k + 1)]}) = (F(\tau k) + F(\tau (k + 1))) / 2 + \sum_{t \in (\tau k, \tau (k + 1))} F(t)`
+on every nondegenerate piece, then the same formula holds for {lean}`γ` on $`[0, 1]`: both sides are
+additive under subdivision. -/
 private theorem maslovIndex_eq_of_monotone {U V : unitaryGroup n ℂ} (γ : Path U V) {F : ℝ → ℤ}
     (hfin : (Icc (0 : ℝ) 1 ∩ Function.support F).Finite) {τ : ℕ → I} (hτ0 : τ 0 = 0)
     (hτ : Monotone τ) {N : ℕ} (hN : τ N = 1)
@@ -575,8 +583,8 @@ private theorem maslovIndex_eq_of_monotone {U V : unitaryGroup n ℂ} (γ : Path
   rw [← h]
   exact maslovIndex_eq_of_souriau_eq _ _ fun t ↦ by rw [Path.cast_coe]
 
-/-- **The crossing form formula**, with the signatures written through `frameSig`. The path is cut
-into finitely many pieces, each inside one rotated chart, and the formulas on the pieces add up,
+/-- *The crossing form formula*, with the signatures written through {name}`frameSig`. The path is
+cut into finitely many pieces, each inside one rotated chart, and the formulas on the pieces add up,
 since the crossings are finite in number. -/
 private theorem maslovIndex_eq_frameSig {U V : unitaryGroup n ℂ} (γ : Path U V)
     {X Y X' Y' : ℝ → Matrix n n ℝ}
@@ -600,15 +608,17 @@ private theorem maslovIndex_eq_frameSig {U V : unitaryGroup n ℂ} (γ : Path U 
   obtain ⟨a, b, hab, ha, hunit⟩ := hchart k
   exact maslovIndex_subpath_eq_frameSig γ hγ hd hreg hlt hab ha hunit
 
-/-- **The crossing form formula for the Maslov index of a path of unitary frames.** Let `γ` be a
-path of unitary frames `γ t = X t + i Y t`, with `X t` and `Y t` real matrices, of the Lagrangians
-`Λ t = γ t ℝⁿ`. The crossings of `Λ` relative to `ℝⁿ` are the parameters `t ∈ [0, 1]` at which
-`Λ t` meets `ℝⁿ`, that is, at which `Y t` is singular. Suppose that at each crossing `X` and `Y`
-have entrywise derivatives `X' t` and `Y' t` within `[0, 1]`, and the crossing form
-`u ↦ Im ⟪X t u + i Y t u, X' t u + i Y' t u⟫` of Robbin and Salamon, on the vectors `u` that the
-frame sends into `ℝⁿ`, is nondegenerate. Then the Maslov index of `γ` is the sum of the signatures
-of the crossing forms, the crossings at the endpoints counting one half. Parameters that are not
-crossings contribute zero. -/
+/-- *The crossing form formula for the Maslov index of a path of unitary frames.* Let {lean}`γ` be a
+path of unitary frames $`\gamma t = X t + i Y t`, with $`X t` and $`Y t` real matrices, of the
+Lagrangians $`\Lambda t = \gamma t \mathbb{R}^n`. The crossings of $`\Lambda` relative to
+$`\mathbb{R}^n` are the parameters $`t \in [0, 1]` at which $`\Lambda t` meets $`\mathbb{R}^n`, that
+is, at which $`Y t` is singular. Suppose that at each crossing {lean}`X` and {lean}`Y` have
+entrywise derivatives $`X' t` and $`Y' t` within $`[0, 1]`, and the crossing form
+$`u \mapsto \operatorname{Im} \langle\!\langle X t u + i Y t u, X' t u + i Y' t u \rangle\!\rangle`
+of Robbin and Salamon, on the vectors $`u` that the frame sends into $`\mathbb{R}^n`, is
+nondegenerate. Then the Maslov index of {lean}`γ` is the sum of the signatures of the crossing
+forms, the crossings at the endpoints counting one half. Parameters that are not crossings
+contribute zero. -/
 theorem maslovIndex_eq_lagrangianCrossingForm_add_finsum {U V : unitaryGroup n ℂ} (γ : Path U V)
     {X Y X' Y' : ℝ → Matrix n n ℝ}
     (hγ : ∀ t : I, (γ t : Matrix n n ℂ) = (X t).map (↑) + Complex.I • (Y t).map (↑))

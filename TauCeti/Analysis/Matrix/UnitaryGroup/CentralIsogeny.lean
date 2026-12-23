@@ -8,41 +8,51 @@ module
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Torus
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Analysis.Complex.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The central isogeny of the torus of `U(2)`
+# The central isogeny of the torus of $`U(2)`
 
-The diagonal torus `T ≅ S¹ × S¹` of `U(2)`, `diag(z₁, z₂) ↦ (z₁, z₂)` (`TauCeti.unitaryTorusHom`),
-contains the identity component of the centre `Z = {diag(a, a)}` and the torus
-`T_ss = {diag(b, b⁻¹)}` of `SU(2)`. Their product map `Z × T_ss → T` is `(a, b) ↦ (a b, a b⁻¹)`
-(`TauCeti.unitaryTorusCentralIsogeny`, `TauCeti.unitaryTorusHom_unitaryTorusCentralIsogeny`),
-whose kernel is `{(1, 1), (-1, -1)}`. Its effect on period lattices is computed in
-`TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Isogeny.UnitaryTorus`.
+The diagonal torus $`T \cong S^1 \times S^1` of $`U(2)`,
+$`\operatorname{diag}(z_1, z_2) \mapsto (z_1, z_2)` ({name}`TauCeti.unitaryTorusHom`), contains the
+identity component of the centre $`Z = \{\operatorname{diag}(a, a)\}` and the torus
+$`T_{ss} = \{\operatorname{diag}(b, b^{-1})\}` of $`\operatorname{SU}(2)`. Their product map
+$`Z \times T_{ss} \to T` is $`(a, b) \mapsto (a b, a b^{-1})`
+({forward}`TauCeti.unitaryTorusCentralIsogeny`,
+{forward}`TauCeti.unitaryTorusHom_unitaryTorusCentralIsogeny`), whose kernel is
+$`\{(1, 1), (-1, -1)\}`. Its effect on period lattices is computed in
+{module -checked}`TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Isogeny.UnitaryTorus`.
 
 ## Main definitions
 
-* `TauCeti.unitaryTorusCentralIsogeny`: the map `(a, b) ↦ (a b, a b⁻¹)` of `S¹ × S¹`.
+* {forward}`TauCeti.unitaryTorusCentralIsogeny`: the map $`(a, b) \mapsto (a b, a b^{-1})` of
+  $`S^1 \times S^1`.
 
 ## Main results
 
-* `TauCeti.unitaryTorusHom_unitaryTorusCentralIsogeny`: in `U(2)`, the image of `(a, b)` is the
-  product of the central matrix `diag(a, a)` and the matrix `diag(b, b⁻¹)` of `SU(2)`.
-* `TauCeti.mem_ker_unitaryTorusCentralIsogeny_iff`, `TauCeti.card_ker_unitaryTorusCentralIsogeny`:
-  the kernel is `{(1, 1), (-1, -1)}`, of order two.
+* {forward}`TauCeti.unitaryTorusHom_unitaryTorusCentralIsogeny`: in $`U(2)`, the image of $`(a, b)`
+  is the product of the central matrix $`\operatorname{diag}(a, a)` and the matrix
+  $`\operatorname{diag}(b, b^{-1})` of $`\operatorname{SU}(2)`.
+* {forward}`TauCeti.mem_ker_unitaryTorusCentralIsogeny_iff`,
+  {forward}`TauCeti.card_ker_unitaryTorusCentralIsogeny`: the kernel is $`\{(1, 1), (-1, -1)\}`, of
+  order two.
 
 ## References
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The **central isogeny of the torus of `U(2)`**, `(a, b) ↦ (a b, a b⁻¹)`. In the coordinates
-`diag(z₁, z₂) ↦ (z₁, z₂)` of the diagonal torus `T` of `U(2)`, it is the multiplication map
-`Z × T_ss → T` from the product of the identity component `Z = {diag(a, a)}` of the centre and
-the torus `T_ss = {diag(b, b⁻¹)}` of `SU(2)`. -/
+/-- The *central isogeny of the torus of $`U(2)`*, $`(a, b) \mapsto (a b, a b^{-1})`. In the
+coordinates $`\operatorname{diag}(z_1, z_2) \mapsto (z_1, z_2)` of the diagonal torus $`T` of
+$`U(2)`, it is the multiplication map $`Z \times T_{ss} \to T` from the product of the identity
+component $`Z = \{\operatorname{diag}(a, a)\}` of the centre and the torus
+$`T_{ss} = \{\operatorname{diag}(b, b^{-1})\}` of $`\operatorname{SU}(2)`. -/
 noncomputable def unitaryTorusCentralIsogeny : Circle × Circle →ₜ* Circle × Circle :=
   (ContinuousMonoidHom.mul Circle).prod
     ((ContinuousMonoidHom.mul Circle).comp
@@ -53,9 +63,10 @@ theorem unitaryTorusCentralIsogeny_apply (p : Circle × Circle) :
     unitaryTorusCentralIsogeny p = (p.1 * p.2, p.1 * p.2⁻¹) :=
   (rfl)
 
-/-- **The central isogeny inside `U(2)`.** The diagonal matrix `diag(a b, a b⁻¹)` of the image of
-`(a, b)` is the product of the central matrix `diag(a, a)` (`TauCeti.coe_unitaryTorusHom_const`)
-and `diag(b, b⁻¹)`. -/
+/-- *The central isogeny inside $`U(2)`.* The diagonal matrix
+$`\operatorname{diag}(a(b), a(b^{-1}))` of the image of $`(a, b)` is the product of the central
+matrix $`\operatorname{diag}(a, a)` ({name}`TauCeti.coe_unitaryTorusHom_const`) and
+$`\operatorname{diag}(b, b^{-1})`. -/
 theorem unitaryTorusHom_unitaryTorusCentralIsogeny (a b : Circle) :
     unitaryTorusHom (Fin 2)
         ![(unitaryTorusCentralIsogeny (a, b)).1, (unitaryTorusCentralIsogeny (a, b)).2] =
@@ -65,13 +76,14 @@ theorem unitaryTorusHom_unitaryTorusCentralIsogeny (a b : Circle) :
   ext i
   fin_cases i <;> simp
 
-/-- The second factor `diag(b, b⁻¹)` has determinant one, so it lies in `SU(2)`. -/
+/-- The second factor $`\operatorname{diag}(b, b^{-1})` has determinant one, so it lies in
+$`\operatorname{SU}(2)`. -/
 theorem det_unitaryTorusHom_inv (b : Circle) :
     (unitaryTorusHom (Fin 2) ![b, b⁻¹] : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
   rw [coe_unitaryTorusHom, Matrix.det_diagonal, Fin.prod_univ_two]
   simp
 
-/-- The kernel of the central isogeny of the torus of `U(2)` is `{(1, 1), (-1, -1)}`. -/
+/-- The kernel of the central isogeny of the torus of $`U(2)` is $`\{(1, 1), (-1, -1)\}`. -/
 theorem mem_ker_unitaryTorusCentralIsogeny_iff {p : Circle × Circle} :
     p ∈ unitaryTorusCentralIsogeny.ker ↔ p = 1 ∨ p = (-1, -1) := by
   obtain ⟨a, b⟩ := p
@@ -95,7 +107,7 @@ theorem mem_ker_unitaryTorusCentralIsogeny_iff {p : Circle × Circle} :
     · obtain ⟨rfl, rfl⟩ := h
       simp
 
-/-- The kernel of the central isogeny of the torus of `U(2)` has two elements. -/
+/-- The kernel of the central isogeny of the torus of $`U(2)` has two elements. -/
 theorem card_ker_unitaryTorusCentralIsogeny : Nat.card unitaryTorusCentralIsogeny.ker = 2 := by
   have h : (unitaryTorusCentralIsogeny.ker : Set (Circle × Circle)) = {1, (-1, -1)} := by
     ext p

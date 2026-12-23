@@ -13,43 +13,49 @@ import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.PowerSeries
 import TauCeti.Analysis.Normed.Algebra.HolomorphicFunctionalCalculus.Spectrum
 import TauCeti.Analysis.Normed.Algebra.LeftRegularNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of the exponential and exponential decay in a complex Banach algebra
 
-In a complex Banach algebra the spectrum of `exp a` is the image of the spectrum of `a` under
-the exponential (`spectrum.map_exp`), by the spectral mapping theorem of the holomorphic
+In a complex Banach algebra the spectrum of $`\exp a` is the image of the spectrum of $`a` under
+the exponential ({forward}`spectrum.map_exp`), by the spectral mapping theorem of the holomorphic
 functional calculus applied to the exponential series.
 
-Consequently, if every point of the spectrum of `a` has real part below `c`, then
-`‖exp (t a)‖ ≤ K * exp ((c - α) t)` for all `t ≥ 0`, with constants `K, α > 0`
-(`TauCeti.exists_norm_exp_smul_le_of_re_lt`); the case `c = 0` is the exponential decay of a
-stable element (`TauCeti.exists_norm_exp_smul_le_of_re_neg`). The spectrum is compact, so its
-real parts stay below `-β` for some `β > 0`; the spectrum of `exp (a + β)` then lies in the open
-unit disc, Gelfand's formula bounds its powers, and `exp (t a) = exp (-β t) exp (t (a + β))`.
-The norm of the unit is normalized by passing to the left regular renorming
-`TauCeti.LeftRegularNorm`.
+Consequently, if every point of the spectrum of $`a` has real part below $`c`, then
+$`\|\exp(t a)\| \le K \exp((c - \alpha) t)` for all $`t \ge 0`, with constants $`K, \alpha > 0`
+({forward}`TauCeti.exists_norm_exp_smul_le_of_re_lt`); the case $`c = 0` is the exponential decay of
+a stable element ({forward}`TauCeti.exists_norm_exp_smul_le_of_re_neg`). The spectrum is compact, so
+its real parts stay below $`-\beta` for some $`\beta > 0`; the spectrum of $`\exp (a + \beta)` then
+lies in the open unit disc, Gelfand's formula bounds its powers, and
+$`\exp(t a) = \exp(-\beta t) \exp(t (a + \beta))`. The norm of the unit is normalized by passing to
+the left regular renorming {name}`TauCeti.LeftRegularNorm`.
 
 ## Main results
 
-* `spectrum.map_exp`: `spectrum ℂ (exp a) = exp '' spectrum ℂ a`.
-* `TauCeti.norm_exp_add_algebraMap`: `‖exp (x + z)‖ = exp (re z) * ‖exp x‖` for a scalar `z`.
-* `TauCeti.exists_norm_exp_smul_le_of_re_neg`: if `re μ < 0` on the spectrum of `a`, then
-  `‖exp (t a)‖ ≤ K * exp (-α t)` for `t ≥ 0`, with `K, α > 0`.
-* `TauCeti.tendsto_exp_smul_iff_forall_re_neg`: `exp (t a) → 0` as `t → +∞` if and only if
-  every spectral value of `a` has negative real part.
-* `TauCeti.exists_norm_exp_smul_le_of_re_lt`: if `re μ < c` on the spectrum of `a`, then
-  `‖exp (t a)‖ ≤ K * exp ((c - α) t)` for `t ≥ 0`, with `K, α > 0`.
+* {forward}`spectrum.map_exp`:
+  $`\operatorname{spectrum}(\mathbb{C}, \exp a) = \exp '' \operatorname{spectrum}(\mathbb{C}, a)`.
+* {forward}`TauCeti.norm_exp_add_algebraMap`:
+  $`\|\exp(x + z)\| = \exp(\operatorname{re} z) \, \|\exp(x)\|` for a scalar $`z`.
+* {forward}`TauCeti.exists_norm_exp_smul_le_of_re_neg`: if $`re \mu < 0` on the spectrum of $`a`,
+  then $`\|\exp(t a)\| \le K \exp(-\alpha t)` for $`t \ge 0`, with $`K, \alpha > 0`.
+* {forward}`TauCeti.tendsto_exp_smul_iff_forall_re_neg`: $`\exp(t(a)) \to 0` as $`t \to +\infty` if
+  and only if every spectral value of $`a` has negative real part.
+* {forward}`TauCeti.exists_norm_exp_smul_le_of_re_lt`: if $`re \mu < c` on the spectrum of $`a`,
+  then $`\|\exp(t a)\| \le K \exp((c - \alpha) t)` for $`t \ge 0`, with $`K, \alpha > 0`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, second edition, VII.4, Theorem 4.10
+* J. B. Conway, _A Course in Functional Analysis_, second edition, VII.4, Theorem 4.10
   (spectral mapping theorem).
 
-The decay bound is adapted from B. Braams, `lean-NASC` (<https://github.com/bjbraams/lean-NASC>),
-file `NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean`
-(`exists_norm_exp_smul_le_of_spectrum_re_neg`), generalized from matrices to complex Banach
-algebras.
+The decay bound is adapted from B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC)
+({url}`https://github.com/bjbraams/lean-NASC`), file
+NASC/MatrixFunctions/FunctionalCalculusAndEquations.lean (the source's spectral decay lemma for
+matrix exponentials), generalized from matrices to complex Banach algebras.
 -/
 
 public section
@@ -58,8 +64,8 @@ open NormedSpace Set
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℂ 𝔸] [CompleteSpace 𝔸]
 
-/-- **Spectral mapping theorem for the exponential.** In a complex Banach algebra the spectrum of
-`exp a` is the image of the spectrum of `a` under the exponential. -/
+/-- *Spectral mapping theorem for the exponential.* In a complex Banach algebra the spectrum of
+{lean}`exp a` is the image of the spectrum of {lean}`a` under the exponential. -/
 theorem spectrum.map_exp (a : 𝔸) : spectrum ℂ (exp a) = exp '' spectrum ℂ a := by
   have hr : spectrum ℂ a ⊆ Metric.eball 0
       (FormalMultilinearSeries.ofScalars ℂ fun n ↦ ((n.factorial : ℂ)⁻¹)).radius := by
@@ -74,8 +80,8 @@ theorem spectrum.map_exp (a : 𝔸) : spectrum ℂ (exp a) = exp '' spectrum ℂ
 
 namespace TauCeti
 
-/-- **Shifting by a scalar.** Adding the scalar `z` to `x` multiplies the norm of `exp x` by
-`exp (re z)`. -/
+/-- *Shifting by a scalar.* Adding the scalar {lean}`z` to {lean}`x` multiplies the norm of
+{lean}`exp x` by {lean}`Real.exp z.re`. -/
 theorem norm_exp_add_algebraMap (x : 𝔸) (z : ℂ) :
     ‖exp (x + algebraMap ℂ 𝔸 z)‖ = Real.exp z.re * ‖exp x‖ := by
   let +nondep : NormedAlgebra ℚ 𝔸 := .restrictScalars ℚ ℂ _
@@ -117,9 +123,9 @@ private theorem exists_norm_exp_smul_le_of_re_neg_of_norm_one_le [Nontrivial �
   gcongr
   exact norm_exp_smul_le_mul_exp_norm_of_norm_exp_pow_le h_one hC ht
 
-/-- **Exponential decay of a stable element.** If every point of the spectrum of an element `a`
-of a complex Banach algebra has negative real part, then `‖exp (t a)‖ ≤ K * exp (-α t)` for all
-`t ≥ 0`, with constants `K, α > 0`. -/
+/-- *Exponential decay of a stable element.* If every point of the spectrum of an element {lean}`a`
+of a complex Banach algebra has negative real part, then $`\|\exp(t a)\| \le K \exp(-\alpha t)` for
+all $`t \ge 0`, with constants $`K, \alpha > 0`. -/
 theorem exists_norm_exp_smul_le_of_re_neg (a : 𝔸) (ha : ∀ μ ∈ spectrum ℂ a, μ.re < 0) :
     ∃ K α : ℝ, 0 < K ∧ 0 < α ∧ ∀ t : ℝ, 0 ≤ t → ‖exp ((t : ℂ) • a)‖ ≤ K * Real.exp (-α * t) := by
   rcases subsingleton_or_nontrivial 𝔸 with h𝔸 | h𝔸
@@ -146,8 +152,8 @@ theorem exists_norm_exp_smul_le_of_re_neg (a : 𝔸) (ha : ∀ μ ∈ spectrum �
     _ = K * ‖(1 : 𝔸)‖ * Real.exp (-α * t) := by ring
 
 open Filter Topology in
-/-- In a complex Banach algebra, `exp (t a)` tends to zero as `t → +∞` if and only if the
-spectrum of `a` lies in the open left half-plane. -/
+/-- In a complex Banach algebra, $`\exp(t(a))` tends to zero as $`t \to +\infty` if and only if the
+spectrum of {lean}`a` lies in the open left half-plane. -/
 theorem tendsto_exp_smul_iff_forall_re_neg (a : 𝔸) :
     Tendsto (fun t : ℝ ↦ exp ((t : ℂ) • a)) atTop (𝓝 0) ↔ ∀ μ ∈ spectrum ℂ a, μ.re < 0 := by
   rw [tendsto_zero_iff_norm_tendsto_zero]
@@ -174,9 +180,9 @@ theorem tendsto_exp_smul_iff_forall_re_neg (a : 𝔸) :
       (Real.tendsto_exp_atBot.comp
         (tendsto_id.const_mul_atTop_of_neg (neg_lt_zero.mpr hα))).const_mul K
 
-/-- **Exponential bound from a spectral half-plane.** If every point of the spectrum of an
-element `a` of a complex Banach algebra has real part less than `c`, then
-`‖exp (t a)‖ ≤ K * exp ((c - α) t)` for all `t ≥ 0`, with constants `K, α > 0`. -/
+/-- *Exponential bound from a spectral half-plane.* If every point of the spectrum of an
+element {lean}`a` of a complex Banach algebra has real part less than {lean}`c`, then
+$`\|\exp(t a)\| \le K \exp((c - \alpha) t)` for all $`t \ge 0`, with constants $`K, \alpha > 0`. -/
 theorem exists_norm_exp_smul_le_of_re_lt (a : 𝔸) {c : ℝ} (ha : ∀ μ ∈ spectrum ℂ a, μ.re < c) :
     ∃ K α : ℝ, 0 < K ∧ 0 < α ∧ ∀ t : ℝ, 0 ≤ t →
       ‖exp ((t : ℂ) • a)‖ ≤ K * Real.exp ((c - α) * t) := by

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # One-hidden-layer networks on real inner product spaces
 
@@ -27,7 +29,7 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- A scalar-output network with one hidden layer of width `m` and input space `E`. -/
+/-- A scalar-output network with one hidden layer of width {lean}`m` and input space {lean}`E`. -/
 @[ext]
 structure ShallowNet (E : Type*) (m : ℕ) where
   /-- The weight vector of each hidden unit. -/
@@ -68,8 +70,8 @@ def scaleOutput (N : ShallowNet E m) (c : ℝ) : ShallowNet E m :=
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Evaluate the hidden units with activation `σ` and combine them with the output coefficients
-and output bias. -/
+/-- Evaluate the hidden units with activation {lean}`σ` and combine them with the output
+coefficients and output bias. -/
 noncomputable def eval (N : ShallowNet E m) (σ : ℝ → ℝ) (x : E) : ℝ :=
   (∑ i, N.coeff i * σ (⟪N.weight i, x⟫ + N.bias i)) + N.outBias
 
@@ -98,7 +100,7 @@ theorem eval_apply (N : ShallowNet E m) (σ : ℝ → ℝ) (x : E) :
     (N.scaleOutput c).eval σ x = c * N.eval σ x := by
   simp only [eval_apply, scaleOutput, mul_add, Finset.mul_sum, mul_assoc]
 
-/-- Precompose a network with the input map `x ↦ a • x + v`. -/
+/-- Precompose a network with the input map $`x \mapsto a \cdot x + v`. -/
 noncomputable def compAffine (N : ShallowNet E m) (a : ℝ) (v : E) : ShallowNet E m :=
   { N with weight := fun i => a • N.weight i, bias := fun i => ⟪N.weight i, v⟫ + N.bias i }
 
@@ -108,14 +110,14 @@ noncomputable def compAffine (N : ShallowNet E m) (a : ℝ) (v : E) : ShallowNet
   simp only [eval_apply, compAffine, real_inner_smul_left, inner_add_right, real_inner_smul_right,
     add_assoc]
 
-/-- Pull back a univariate network along the inner product with `v`. -/
+/-- Pull back a univariate network along the inner product with {lean}`v`. -/
 noncomputable def compInner (N : ShallowNet ℝ m) (v : E) : ShallowNet E m where
   weight i := N.weight i • v
   bias := N.bias
   coeff := N.coeff
   outBias := N.outBias
 
-/-- The pulled-back network evaluates the original network at the inner product with `v`. -/
+/-- The pulled-back network evaluates the original network at the inner product with {lean}`v`. -/
 @[simp] theorem eval_compInner (N : ShallowNet ℝ m) (v : E) (σ : ℝ → ℝ) (x : E) :
     (N.compInner v).eval σ x = N.eval σ ⟪v, x⟫ := by
   simp [eval_apply, compInner, real_inner_smul_left, mul_comm]
@@ -142,7 +144,8 @@ end ShallowNet
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {σ : ℝ → ℝ}
 
-/-- Functions realized by a one-hidden-layer network of any finite width with activation `σ`. -/
+/-- Functions realized by a one-hidden-layer network of any finite width with activation {lean}`σ`.
+-/
 def shallowNetFunctions (σ : ℝ → ℝ) (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
     Set (E → ℝ) :=
   {f | ∃ (m : ℕ) (N : ShallowNet E m), N.eval σ = f}

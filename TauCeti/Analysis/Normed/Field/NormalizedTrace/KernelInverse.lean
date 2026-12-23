@@ -14,43 +14,47 @@ import TauCeti.Analysis.Normed.Field.NormalizedTrace.Bound
 import TauCeti.Analysis.Normed.Field.Ultra
 import TauCeti.FieldTheory.Galois.Trace
 import TauCeti.FieldTheory.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse bounds on normalized-trace kernels along a tower
 
-Let `K` be a characteristic-zero field, `L/K` an algebraic extension with `L` carrying an
-ultrametric norm, `E₀ ≤ E₁ ≤ ⋯` intermediate fields stable under a `K`-automorphism `σ`.
-The normalized trace from `L` to an invariant intermediate field commutes with `σ`. In
-particular, writing `x = y + w` with `w` the trace of `x` to `Eₙ` puts `y` in the kernel of
-that trace. If a bound for the inverse of `σ - 1` is available on both the trace kernel of
-`Eₙ₊₁/Eₙ` and the kernel of the trace from `Eₙ` to `E₀`, it propagates to `Eₙ₊₁` at the
-cost of the bound for the normalized trace at that step.
+Let $`K` be a characteristic-zero field, $`L/K` an algebraic extension with $`L` carrying an
+ultrametric norm, $`E_0 \le E_1 \le \cdots` intermediate fields stable under a $`K`-automorphism
+$`\sigma`. The normalized trace from $`L` to an invariant intermediate field commutes with
+$`\sigma`. In particular, writing $`x = y + w` with $`w` the trace of $`x` to $`E_n` puts $`y` in
+the kernel of that trace. If a bound for the inverse of $`\sigma - 1` is available on both the trace
+kernel of $`E_{n+1}/E_n` and the kernel of the trace from $`E_n` to $`E_0`, it propagates to
+$`E_{n+1}` at the cost of the bound for the normalized trace at that step.
 
-With uniform inverse bound `c` on the successive kernels, the product of the one-step norm
-bounds after the first level multiplied by `c` controls the inverse on the whole trace kernel.
+With uniform inverse bound $`c` on the successive kernels, the product of the one-step norm
+bounds after the first level multiplied by $`c` controls the inverse on the whole trace kernel.
 A summable sequence of logarithmic trace losses gives a uniform bound as the levels increase.
 The cyclic finite Galois case supplies the step inverse bound by summing the powers of a
 nonexpanding generator. The coefficient uses the norm of the degree in the extension field.
 
 ## Main results
 
-* `AlgEquiv.norm_le_inv_norm_finrank_mul_norm_apply_sub_of_normalizedTrace_eq_zero`:
+* {forward}`AlgEquiv.norm_le_inv_norm_finrank_mul_norm_apply_sub_of_normalizedTrace_eq_zero`:
   the inverse bound in a cyclic finite Galois extension.
-* `IntermediateField.norm_le_mul_norm_apply_sub_of_normalizedTrace_eq_zero`:
+* {forward}`IntermediateField.norm_le_mul_norm_apply_sub_of_normalizedTrace_eq_zero`:
   the one-step propagation under forward stability.
-* `TauCeti.norm_le_mul_prod_mul_norm_apply_sub_of_normalizedTrace_eq_zero` and
-  `TauCeti.norm_le_mul_rpow_mul_norm_apply_sub_of_normalizedTrace_eq_zero_of_summable`:
+* {forward}`TauCeti.norm_le_mul_prod_mul_norm_apply_sub_of_normalizedTrace_eq_zero` and
+  {forward}`TauCeti.norm_le_mul_rpow_mul_norm_apply_sub_of_normalizedTrace_eq_zero_of_summable`:
   propagation of the inverse bound along a tower.
 
-The equivariance of normalized trace is developed in `TauCeti.FieldTheory.Trace`. The tower
-propagation follows Tate’s proof of the bounded inverse of `γ - 1`, generalizing the cyclotomic
-estimate over `ℚ_p` in `TauCeti.NumberTheory.Cyclotomic.PadicTower.NormalizedTrace.Level`.
+The equivariance of normalized trace is developed in {module}`TauCeti.FieldTheory.Trace`. The tower
+propagation follows Tate’s proof of the bounded inverse of $`\gamma - 1`, generalizing the
+cyclotomic estimate over $`\mathbb{Q}_p` in
+{module -checked}`TauCeti.NumberTheory.Cyclotomic.PadicTower.NormalizedTrace.Level`.
 
 ## References
 
-* J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (1967), §3.
+* J. Tate, _p-divisible groups_, Proceedings of a Conference on Local Fields (1967), §3.
   [DOI](https://doi.org/10.1007/978-3-642-87942-5_12).
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), §14.1,
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), §14.1,
   Proposition 14.1.7.
   [Notes](https://math.uchicago.edu/~drinfeld/p-adic_periods/Brinon%2BBrian_Conrad.pdf).
 -/
@@ -197,7 +201,7 @@ theorem norm_le_mul_norm_apply_sub_of_normalizedTrace_eq_zero_of_prod_le
 
 /-- Summable logarithmic trace losses after the first level give a uniformly bounded inverse
 on the trace kernel, provided the step inverse bounds are uniformly bounded. For a base greater
-than `1`, the trace norm bounds force all loss exponents to be nonnegative. -/
+than $`1`, the trace norm bounds force all loss exponents to be nonnegative. -/
 theorem norm_le_mul_rpow_mul_norm_apply_sub_of_normalizedTrace_eq_zero_of_summable
     (E : ℕ → IntermediateField K L) (hmono : Monotone E)
     (σ : L ≃ₐ[K] L) (hE : ∀ n, (E n).map σ.toAlgHom ≤ E n)

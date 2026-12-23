@@ -16,31 +16,34 @@ public import Mathlib.Topology.Algebra.Algebra.Equiv
 import TauCeti.Algebra.Algebra.Unitization
 import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitizations of closed nonunital subalgebras
 
-For a closed nonunital subalgebra `B` of a Banach algebra `A` which does not contain `1`,
-the map `(r, b) ↦ r • 1 + b` identifies its external ℓ¹ unitization with the closed unital
-subalgebra `Algebra.adjoin 𝕜 (B : Set A) = B + 𝕜 1` inside `A`. The identification and its
-inverse are bounded; the inherited norm need not equal the ℓ¹ norm.
+For a closed nonunital subalgebra $`B` of a Banach algebra $`A` which does not contain $`1`, the map
+$`(r, b) \mapsto r \cdot 1 + b` identifies its external ℓ¹ unitization with the closed unital
+subalgebra $`\operatorname{adjoin}_{\Bbbk}(B) = B + \Bbbk 1` ({name}`Algebra.adjoin`) inside $`A`.
+The identification and its inverse are bounded; the inherited norm need not equal the ℓ¹ norm.
 
 The ℓ¹ unitization of a commutative normed algebra is moreover a commutative normed ring
-(`WithLp.instUnitizationNormedCommRing`).
+({forward}`WithLp.instUnitizationNormedCommRing`).
 
 The canonical inclusion and nonunital coordinate projection of the ℓ¹ unitization are
 also bundled as bounded linear maps, the scalar augmentation is bundled as a continuous unital
-algebra homomorphism (`WithLp.unitizationFstA`), and the spectrum in the ℓ¹ unitization is
-identified with the quasispectrum (`WithLp.spectrum_unitizationInrL`).
+algebra homomorphism ({forward}`WithLp.unitizationFstA`), and the spectrum in the ℓ¹ unitization is
+identified with the quasispectrum ({forward}`WithLp.spectrum_unitizationInrL`).
 
 No normalization of the norm of the identity is assumed. The forward map is bounded by
-`max ‖(1 : A)‖ 1`, so the results apply to any complete nontrivially normed scalar field.
+$`\max \|(1 : A)\| 1`, so the results apply to any complete nontrivially normed scalar field.
 
 ## References
 
-* Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5.
-* The algebraic identification is Mathlib's `NonUnitalSubalgebra.unitizationAlgEquiv`;
-  the ℓ¹ norm is Mathlib's `WithLp.unitization_norm_def`.
+* Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5.
+* The algebraic identification is Mathlib's {name}`NonUnitalSubalgebra.unitizationAlgEquiv`;
+  the ℓ¹ norm is Mathlib's {name}`WithLp.unitization_norm_def`.
 -/
 
 public section
@@ -52,7 +55,7 @@ section NormedField
 variable {𝕜 A : Type*} [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
   (B : NonUnitalSubalgebra 𝕜 A)
 
-/-- The natural unitization map is bounded for the ℓ¹ norm, without normalizing `‖1‖`. -/
+/-- The natural unitization map is bounded for the ℓ¹ norm, without normalizing $`\|1\|`. -/
 theorem norm_unitization_le (x : WithLp 1 (Unitization 𝕜 B)) :
     ‖unitization B (WithLp.ofLp x)‖ ≤ max ‖(1 : A)‖ 1 * ‖x‖ := by
   rw [unitization_apply, Algebra.algebraMap_eq_smul_one, WithLp.unitization_norm_def, mul_add]
@@ -85,7 +88,7 @@ variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [ContinuousSMul 𝕜 A] (B : NonUnitalSubalgebra 𝕜 A)
 
 /-- Adjoining the identity to a closed nonunital subalgebra gives a closed subalgebra.
-Its underlying vector subspace is `B.toSubmodule ⊔ 𝕜 ∙ (1 : A)`. -/
+Its underlying vector subspace is {lean}`B.toSubmodule ⊔ 𝕜 ∙ (1 : A)`. -/
 theorem isClosed_adjoin (hB : IsClosed (B : Set A)) :
     IsClosed (Algebra.adjoin 𝕜 (B : Set A) : Set A) := by
   rw [← Subalgebra.coe_toSubmodule, B.adjoin_eq_span_one_sup, sup_comm]
@@ -129,7 +132,7 @@ theorem unitizationContinuousAlgEquiv_toAlgEquiv (hB : IsClosed (B : Set A))
     (B.unitizationContinuousAlgEquiv hB h1).toAlgEquiv =
       (WithLp.unitizationAlgEquiv 𝕜).trans (unitizationAlgEquiv B h1) := (rfl)
 
-/-- The bounded identification sends the two unitization coordinates to their sum in `A`. -/
+/-- The bounded identification sends the two unitization coordinates to their sum in {lean}`A`. -/
 @[simp]
 theorem unitizationContinuousAlgEquiv_apply_coe (hB : IsClosed (B : Set A))
     (h1 : (1 : A) ∉ B) (x : WithLp 1 (Unitization 𝕜 B)) :
@@ -285,8 +288,8 @@ namespace TauCeti
 variable {𝕜 A : Type*} [NormedField 𝕜] [NonUnitalNormedRing A] [NormedSpace 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
-/-- The spectrum of `WithLp.toLp 1 (a : Unitization 𝕜 A)` in the ℓ¹ unitization equals
-`quasispectrum 𝕜 a`. -/
+/-- The spectrum of {lean}`WithLp.toLp 1 (a : Unitization 𝕜 A)` in the ℓ¹ unitization equals
+{lean}`quasispectrum 𝕜 a`. -/
 @[simp]
 theorem spectrum_unitization_toLp_inr (a : A) :
     spectrum 𝕜 (WithLp.toLp 1 (a : Unitization 𝕜 A)) = quasispectrum 𝕜 a := by
@@ -294,21 +297,21 @@ theorem spectrum_unitization_toLp_inr (a : A) :
     WithLp.unitizationAlgEquiv_apply, WithLp.ofLp_toLp,
     ← Unitization.quasispectrum_eq_spectrum_inr]
 
-/-- Zero lies in the spectrum of `WithLp.toLp 1 (a : Unitization 𝕜 A)` for every element `a` of a
-nonunital normed algebra over a normed field `𝕜`. -/
+/-- Zero lies in the spectrum of {lean}`WithLp.toLp 1 (a : Unitization 𝕜 A)` for every element
+{lean}`a` of a nonunital normed algebra over a normed field {lean}`𝕜`. -/
 theorem zero_mem_spectrum_unitization_toLp_inr (a : A) :
     (0 : 𝕜) ∈ spectrum 𝕜 (WithLp.toLp 1 (a : Unitization 𝕜 A)) := by
   rw [spectrum_unitization_toLp_inr]
   exact quasispectrum.zero_mem 𝕜 a
 
-/-- The spectrum of `WithLp.unitizationInrL 𝕜 A a` in the ℓ¹ unitization equals
-`quasispectrum 𝕜 a`. -/
+/-- The spectrum of {lean}`WithLp.unitizationInrL 𝕜 A a` in the ℓ¹ unitization equals
+{lean}`quasispectrum 𝕜 a`. -/
 theorem _root_.WithLp.spectrum_unitizationInrL (a : A) :
     spectrum 𝕜 (WithLp.unitizationInrL 𝕜 A a) = quasispectrum 𝕜 a := by
   rw [WithLp.unitizationInrL_apply, spectrum_unitization_toLp_inr]
 
-/-- Zero lies in the spectrum of `WithLp.unitizationInrL 𝕜 A a` for every element `a` of a
-nonunital normed algebra over a normed field `𝕜`. -/
+/-- Zero lies in the spectrum of {lean}`WithLp.unitizationInrL 𝕜 A a` for every element {lean}`a` of
+a nonunital normed algebra over a normed field {lean}`𝕜`. -/
 theorem _root_.WithLp.zero_mem_spectrum_unitizationInrL (a : A) :
     (0 : 𝕜) ∈ spectrum 𝕜 (WithLp.unitizationInrL 𝕜 A a) := by
   rw [WithLp.spectrum_unitizationInrL]

@@ -11,53 +11,58 @@ import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularization of `∫₀^∞ f(t) h(xt) dt` (DLMF 2.6.54–2.6.62)
+# Regularization of $`\int_0^\infty f(t) h(xt)\, dt` (DLMF 2.6.54–2.6.62)
 
-Let `f` be locally integrable and `h` continuous on `(0, ∞)`, and fix `n`. Assume the expansions
-of order `n`: `f(t) = ∑_{s<n} a_s t^{s+α-1} + f_n(t)` with `f_n(t) = O(t^{n+α-1})` as `t → 0+`,
-and `h(t) = ∑_{s<n} b_s t^{-s-β} + h_n(t)` with `h_n(t) = O(t^{-n-β})` as `t → +∞`. Asymptotic
-expansions `f(t) ∼ ∑ a_s t^{s+α-1}` and `h(t) ∼ ∑ b_s t^{-s-β}`
-(`Asymptotics.HasAsymptoticExpansion`) give these for every `n`, through
-`Asymptotics.HasAsymptoticExpansion.isBigO`. Assume moreover
-`h(t) = O(t^{-c})` as `t → 0+` with `c < α`, and `f(t) = O(t^{-ρ})` as `t → +∞` with `1 < ρ + β`,
-and `0 < |α - β| < 1` (DLMF takes `0 < α, β ≤ 1` and `α ≠ β`). Then for every `x > 0`, the
-remainder integral below converges absolutely and
+Let $`f` be locally integrable and $`h` continuous on $`(0, \infty)`, and fix $`n`. Assume the
+expansions of order $`n`: $`f(t) = \sum_{s<n} a_s t^{s+\alpha-1} + f_n(t)` with
+$`f_n(t) = O(t^{n+\alpha-1})` as $`t \to 0+`, and $`h(t) = \sum_{s<n} b_s t^{-s-\beta} + h_n(t)`
+with $`h_n(t) = O(t^{-n-\beta})` as $`t \to +\infty`. Asymptotic expansions
+$`f(t) \sim \sum a_s t^{s+\alpha-1}` and $`h(t) \sim \sum b_s t^{-s-\beta}`
+({name}`Asymptotics.HasAsymptoticExpansion`) give these for every $`n`, through
+{name}`Asymptotics.HasAsymptoticExpansion.isBigO`. Assume moreover $`h(t) = O(t^{-c})` as
+$`t \to 0+` with $`c < \alpha`, and $`f(t) = O(t^{-\rho})` as $`t \to +\infty` with
+$`1 < \rho + \beta`, and $`0 < |\alpha - \beta| < 1` (DLMF takes $`0 < \alpha, \beta \le 1` and
+$`\alpha \ne \beta`). Then for every $`x > 0`, the remainder integral below converges absolutely and
 
-`∫₀^∞ f(t) h(xt) dt = ∑_{j<n} a_j 𝓜h(j + α) x^{-j-α} + ∑_{k<n} b_k 𝓜f(1 - k - β) x^{-k-β}
-  + ∫₀^∞ f_n(t) h_n(xt) dt`,
+$`\int_0^\infty f(t) h(xt)\, dt = \sum_{j<n} a_j \mathcal{M}h(j + \alpha) x^{-j-\alpha} + \sum_{k<n} b_k \mathcal{M}f(1 - k - \beta) x^{-k-\beta} + \int_0^\infty f_n(t) h_n(xt)\, dt`,
 
-where `𝓜h = mellinContAtTop h b (k ↦ k + β) n` and `𝓜f = mellinContAtZero f a (k ↦ k + α - 1) n`
-are the Mellin transforms continued through the expansions; and the last integral is
-`O(x^{-n-min(α, β)})` as `x → +∞`. For full expansions of `f` and `h`, these give the asymptotic
-expansion of
-`∫₀^∞ f(t) h(xt) dt` as `x → +∞` in the two interleaved scales `x^{-j-α}` and `x^{-k-β}`,
-with coefficients the continued Mellin transforms.
+where $`\mathcal{M}h = \operatorname{mellinContAtTop}(h, b, k \mapsto k + \beta, n)` and
+$`\mathcal{M}f = \operatorname{mellinContAtZero}(f, a, k \mapsto k + \alpha - 1, n)` are the Mellin
+transforms continued through the expansions; and the last integral is
+$`O(x^{-n-\min(\alpha, \beta)})` as $`x \to +\infty`. For full expansions of $`f` and $`h`, these
+give the asymptotic expansion of $`\int_0^\infty f(t) h(xt)\, dt` as $`x \to +\infty` in the two
+interleaved scales $`x^{-j-\alpha}` and $`x^{-k-\beta}`, with coefficients the continued Mellin
+transforms.
 
-The identity is elementary. On `(0, 1]` the difference `f(t) h(xt) - f_n(t) h_n(xt)` is
-`∑ a_j t^{j+α-1} h(xt) + ∑ b_k (xt)^{-k-β} f_n(t)`, and on `(1, ∞)` it is
-`∑ a_j t^{j+α-1} h_n(xt) + ∑ b_k (xt)^{-k-β} f(t)`. Each piece is a partial Mellin integral, and the
-two brackets they form are the continued transforms of `h(x ·)` and of `f` up to their principal
-parts, which cancel against each other. The continued transform of `h(x ·)` is `x^{-z}` times that
-of `h` (`TauCeti.mellinContAtTop_comp_mul_left`). For the bound, `(0, ∞)` is split at `x⁻¹` and at
-a fixed small `δ`, and on each piece the integrand is dominated by explicit powers.
+The identity is elementary. On $`(0, 1]` the difference $`f(t) h(xt) - f_n(t) h_n(xt)` is
+$`\sum a_j t^{j+\alpha-1} h(xt) + \sum b_k (xt)^{-k-\beta} f_n(t)`, and on $`(1, \infty)` it is
+$`\sum a_j t^{j+\alpha-1} h_n(xt) + \sum b_k (xt)^{-k-\beta} f(t)`. Each piece is a partial Mellin
+integral, and the two brackets they form are the continued transforms of $`h(x \cdot)` and of $`f`
+up to their principal parts, which cancel against each other. The continued transform of
+$`h(x \cdot)` is $`x^{-z}` times that of $`h` ({name}`TauCeti.mellinContAtTop_comp_mul_left`). For
+the bound, $`(0, \infty)` is split at $`x^{-1}` and at a fixed small $`\delta`, and on each piece
+the integrand is dominated by explicit powers.
 
 ## Main results
 
-* `TauCeti.integral_mul_comp_mul_eq_sum_mellinCont_add_integral`: the exact identity above.
-* `TauCeti.integrableOn_mul_comp_mul_sub_sum`: the remainder integrand `f_n(t) h_n(xt)` is
-  integrable on `(0, ∞)`; for `n = 0` this is the integrability of `t ↦ f(t) h(xt)`.
-* `TauCeti.isBigO_integral_mul_comp_mul_sub_sum`: the remainder integral is
-  `O(x^{-n-min(α, β)})` as `x → +∞`.
+* {forward}`TauCeti.integral_mul_comp_mul_eq_sum_mellinCont_add_integral`: the exact identity above.
+* {forward}`TauCeti.integrableOn_mul_comp_mul_sub_sum`: the remainder integrand $`f_n(t) h_n(xt)` is
+  integrable on $`(0, \infty)`; for $`n = 0` this is the integrability of $`t \mapsto f(t) h(xt)`.
+* {forward}`TauCeti.isBigO_integral_mul_comp_mul_sub_sum`: the remainder integral is
+  $`O(x^{-n-\min(\alpha, \beta)})` as $`x \to +\infty`.
 
 ## References
 
-* [DLMF] *NIST Digital Library of Mathematical Functions*, §2.6(iv),
-  <https://dlmf.nist.gov/2.6.iv>.
-* N. Bleistein and R. A. Handelsman, *Asymptotic Expansions of Integrals*, Dover, 1986,
+* \[DLMF\] _NIST Digital Library of Mathematical Functions_, §2.6(iv),
+  {url}`https://dlmf.nist.gov/2.6.iv`.
+* N. Bleistein and R. A. Handelsman, _Asymptotic Expansions of Integrals_, Dover, 1986,
   Chapter 4.
-* R. Wong, *Asymptotic Approximations of Integrals*, Academic Press, 1989, Chapter VI.
+* R. Wong, _Asymptotic Approximations of Integrals_, Academic Press, 1989, Chapter VI.
 -/
 
 public section
@@ -82,10 +87,11 @@ private theorem sum_mul_add_sum_mul_sub_cancel (u v X Y : ℕ → ℂ) (d : ℕ 
   rw [Finset.sum_congr rfl this]
   ring
 
-/-- The algebra of regularization. If `f = ∑_{j<n} u_j P_j + F` and `g = ∑_{k<n} v_k Q_k + H`, then
-on `(0, 1]` the product `f g - F H` is `∑ u_j P_j g + ∑ v_k Q_k F`, and on `(1, ∞)` it is
-`∑ u_j P_j H + ∑ v_k Q_k f`. When these pieces are integrable, so are `f g` and `F H`, and the
-integral of `f g` over `(0, ∞)` is the sum of the pieces plus that of `F H`. -/
+/-- The algebra of regularization. If $`f = \sum_{j<n} u_j P_j + F` and
+$`g = \sum_{k<n} v_k Q_k + H`, then on $`(0, 1]` the product $`f g - F H` is
+$`\sum u_j P_j g + \sum v_k Q_k F`, and on $`(1, \infty)` it is $`\sum u_j P_j H + \sum v_k Q_k f`.
+When these pieces are integrable, so are $`f g` and $`F H`, and the integral of $`f g` over
+$`(0, \infty)` is the sum of the pieces plus that of $`F H`. -/
 private theorem integral_mul_eq_sum_add_integral {f g F H : ℝ → ℂ} {P Q : ℕ → ℝ → ℂ}
     {u v : ℕ → ℂ} {n : ℕ}
     (hf : ∀ t, f t = ∑ j ∈ Finset.range n, u j * P j t + F t)
@@ -146,10 +152,10 @@ private theorem integral_mul_eq_sum_add_integral {f g F H : ℝ → ℂ} {P Q : 
   ring
 
 /-- The regularization identity in terms of partial Mellin integrals. If
-`f = ∑_{j<n} u_j t^{z_j-1} + F` and `g = ∑_{k<n} v_k t^{w_k-1} + H`, with the power bounds below,
-then `∫₀^∞ f g` is `∑ u_j (∫₀¹ t^{z_j-1} g + ∫₁^∞ t^{z_j-1} H) + ∑ v_k (∫₀¹ t^{w_k-1} F +
-∫₁^∞ t^{w_k-1} f) + ∫₀^∞ F H`, every integral converging absolutely; in particular `F H` is
-integrable on `(0, ∞)`. -/
+$`f = \sum_{j<n} u_j t^{z_j-1} + F` and $`g = \sum_{k<n} v_k t^{w_k-1} + H`, with the power bounds
+below, then $`\int_0^\infty f g` is
+$`\sum u_j \left(\int_0^1 t^{z_j-1} g + \int_1^\infty t^{z_j-1} H\right) + \sum v_k \left(\int_0^1 t^{w_k-1} F + \int_1^\infty t^{w_k-1} f\right) + \int_0^\infty F H`,
+every integral converging absolutely; in particular $`F H` is integrable on $`(0, \infty)`. -/
 private theorem integral_mul_eq_sum_partialMellin {f g F H : ℝ → ℂ} {u v z w : ℕ → ℂ} {n : ℕ}
     {b c ρ r : ℝ} (hf : ∀ t, f t = ∑ j ∈ Finset.range n, u j * (t : ℂ) ^ (z j - 1) + F t)
     (hg : ∀ t, g t = ∑ k ∈ Finset.range n, v k * (t : ℂ) ^ (w k - 1) + H t)
@@ -189,7 +195,8 @@ private theorem integral_mul_eq_sum_partialMellin {f g F H : ℝ → ℂ} {u v z
 
 /-! ### The exact identity -/
 
-/-- For `|α - β| < 1` and `α ≠ β`, no `j + α` with `j : ℕ` equals any `k + β` with `k : ℕ`. -/
+/-- For $`|\alpha - \beta| < 1` and $`\alpha \ne \beta`, no $`j + \alpha` with $`j : \mathbb{N}`
+equals any $`k + \beta` with $`k : \mathbb{N}`. -/
 private theorem natCast_add_ne_natCast_add {α β : ℝ} (hαβ : α < β + 1) (hβα : β < α + 1)
     (hne : α ≠ β) (j k : ℕ) : (j : ℂ) + α ≠ (k : ℂ) + β := by
   intro h
@@ -203,9 +210,9 @@ private theorem natCast_add_ne_natCast_add {α β : ℝ} (hαβ : α < β + 1) (
 
 variable {f h : ℝ → ℂ} {a b : ℕ → ℂ} {α β c ρ : ℝ}
 
-/-- The partial Mellin integrals of `h (x ·)` at `z`, with the expansion of `h (x ·)` at `+∞`
-subtracted on `(1, ∞)`, are `x^{-z}` times the continued transform of `h` plus the principal
-parts of the continued transform of `h (x ·)`. -/
+/-- The partial Mellin integrals of $`h (x \cdot)` at {lean}`z`, with the expansion of
+$`h (x \cdot)` at $`+\infty` subtracted on $`(1, \infty)`, are $`x^{-z}` times the continued
+transform of {lean}`h` plus the principal parts of the continued transform of $`h (x \cdot)`. -/
 private theorem integral_Ioc_add_integral_Ioi_comp_mul_left (hh : ContinuousOn h (Ioi 0))
     {n : ℕ} (hhn : (fun t ↦ h t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + β)) • b k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-((n : ℂ) + β)))
@@ -227,8 +234,9 @@ private theorem integral_Ioc_add_integral_Ioi_comp_mul_left (hh : ContinuousOn h
   simp only [smul_eq_mul] at hsc ⊢
   linear_combination hsc
 
-/-- The partial Mellin integrals of `f` at `1 - (k + β)`, with the expansion of `f` at `0+`
-subtracted on `(0, 1]`, are the continued transform of `f` minus its principal parts. -/
+/-- The partial Mellin integrals of {lean}`f` at $`1 - (k + \beta)`, with the expansion of {lean}`f`
+at $`0+` subtracted on $`(0, 1]`, are the continued transform of {lean}`f` minus its principal
+parts. -/
 private theorem integral_Ioc_add_integral_Ioi_eq_mellinContAtZero {n : ℕ} (k : ℕ) :
     (∫ t : ℝ in Ioc 0 1, (t : ℂ) ^ (1 - ((k : ℂ) + β) - 1) *
         (f t - ∑ j ∈ Finset.range n, (t : ℂ) ^ ((j : ℂ) + α - 1) • a j)) +
@@ -243,8 +251,8 @@ private theorem integral_Ioc_add_integral_Ioi_eq_mellinContAtZero {n : ℕ} (k :
   ring
 
 /-- The common first stage of the regularization theorems: under their hypotheses, the remainder
-integrand is integrable on `(0, ∞)`, and `∫₀^∞ f(t) h(xt) dt` is the sum of the partial Mellin
-brackets of `h (x ·)` and of `f` plus the remainder integral. -/
+integrand is integrable on $`(0, \infty)`, and $`\int_0^\infty f(t) h(xt)\, dt` is the sum of the
+partial Mellin brackets of $`h (x \cdot)` and of {lean}`f` plus the remainder integral. -/
 private theorem integrableOn_and_integral_eq_sum_brackets
     (hf : LocallyIntegrableOn f (Ioi 0)) (hh : ContinuousOn h (Ioi 0)) {n : ℕ}
     (hfn : (fun t ↦ f t - ∑ j ∈ Finset.range n, (t : ℂ) ^ ((j : ℂ) + α - 1) • a j) =O[𝓝[>] 0]
@@ -304,11 +312,12 @@ private theorem integrableOn_and_integral_eq_sum_brackets
     (fun j hj ↦ by simp only [add_re, natCast_re, ofReal_re]; linarith [hlt j hj])
     (by linarith) (by linarith)
 
-/-- **Absolute convergence of the regularization remainder.** Under the hypotheses of
-`TauCeti.integral_mul_comp_mul_eq_sum_mellinCont_add_integral` (except `α ≠ β`), for every `x > 0`
-the remainder integrand `f_n(t) h_n(xt)` is integrable on `(0, ∞)`, where `f_n` and `h_n` are the
-remainders of the expansions of order `n` of `f` at `0+` and of `h` at `+∞`. For `n = 0` this is
-the integrability of `t ↦ f(t) h(xt)`. -/
+/-- *Absolute convergence of the regularization remainder.* Under the hypotheses of
+{forward}`TauCeti.integral_mul_comp_mul_eq_sum_mellinCont_add_integral` (except
+$`\alpha \ne \beta`), for every $`x > 0` the remainder integrand $`f_n(t) h_n(xt)` is integrable on
+$`(0, \infty)`, where $`f_n` and $`h_n` are the remainders of the expansions of order {lean}`n` of
+{lean}`f` at $`0+` and of {lean}`h` at $`+\infty`. For $`n = 0` this is the integrability of
+$`t \mapsto f(t) h(xt)`. -/
 theorem integrableOn_mul_comp_mul_sub_sum
     (hf : LocallyIntegrableOn f (Ioi 0)) (hh : ContinuousOn h (Ioi 0)) {n : ℕ}
     (hfn : (fun t ↦ f t - ∑ j ∈ Finset.range n, (t : ℂ) ^ ((j : ℂ) + α - 1) • a j) =O[𝓝[>] 0]
@@ -321,19 +330,21 @@ theorem integrableOn_mul_comp_mul_sub_sum
       (h (x * t) - ∑ k ∈ Finset.range n, ((x * t : ℝ) : ℂ) ^ (-((k : ℂ) + β)) • b k)) (Ioi 0) :=
   (integrableOn_and_integral_eq_sum_brackets hf hh hfn hhn hh0 hc hf1 hρ hαβ hβα hx).1
 
-/-- **Regularization of `∫₀^∞ f(t) h(xt) dt`** (DLMF 2.6.54–2.6.61). Let `f` be locally integrable
-and `h` continuous on `(0, ∞)`, with expansions of order `n`:
-`f_n(t) = f(t) - ∑_{j<n} a_j t^{j+α-1} = O(t^{n+α-1})` as `t → 0+` and
-`h_n(t) = h(t) - ∑_{k<n} b_k t^{-k-β} = O(t^{-n-β})` as `t → +∞` (for asymptotic expansions `hfa`,
-`hhb` of `f` and `h`, take `hfa.isBigO n` and `hhb.isBigO n`). Assume `h(t) = O(t^{-c})` as
-`t → 0+` with `c < α`, and `f(t) = O(t^{-ρ})` as `t → +∞` with `1 < ρ + β`, where
-`0 < |α - β| < 1`. Then for every `x > 0`,
-`∫₀^∞ f(t) h(xt) dt = ∑_{j<n} x^{-j-α} a_j 𝓜h(j + α) + ∑_{k<n} x^{-k-β} b_k 𝓜f(1 - k - β)
-  + ∫₀^∞ f_n(t) h_n(xt) dt`,
-with `𝓜h`, `𝓜f` the continued Mellin transforms of `h` at `+∞` and of `f` at `0+`. The remainder
-integrand `f_n(t) h_n(xt)` is integrable on `(0, ∞)` (`TauCeti.integrableOn_mul_comp_mul_sub_sum`);
-its `n = 0` case gives the integrability of `t ↦ f(t) h(xt)` under the order-`0` bounds
-`f(t) = O(t^{α-1})` as `t → 0+` and `h(t) = O(t^{-β})` as `t → +∞`. -/
+/-- *Regularization of $`\int_0^\infty f(t) h(xt)\, dt`* (DLMF 2.6.54–2.6.61). Let {lean}`f` be
+locally integrable and {lean}`h` continuous on $`(0, \infty)`, with expansions of order {lean}`n`:
+$`f_n(t) = f(t) - \sum_{j<n} a_j t^{j+\alpha-1} = O(t^{n+\alpha-1})` as $`t \to 0+` and
+$`h_n(t) = h(t) - \sum_{k<n} b_k t^{-k-\beta} = O(t^{-n-\beta})` as $`t \to +\infty` (for asymptotic
+expansions hfa, hhb of {lean}`f` and {lean}`h`, take
+{name}`Asymptotics.HasAsymptoticExpansion.isBigO` of hfa at {lean}`n` and
+{name}`Asymptotics.HasAsymptoticExpansion.isBigO` of hhb at {lean}`n`). Assume $`h(t) = O(t^{-c})`
+as $`t \to 0+` with $`c < \alpha`, and $`f(t) = O(t^{-\rho})` as $`t \to +\infty` with
+$`1 < \rho + \beta`, where $`0 < |\alpha - \beta| < 1`. Then for every $`x > 0`,
+$`\int_0^\infty f(t) h(xt)\, dt = \sum_{j<n} x^{-j-\alpha} a_j \mathcal{M}h(j + \alpha) + \sum_{k<n} x^{-k-\beta} b_k \mathcal{M}f(1 - k - \beta) + \int_0^\infty f_n(t) h_n(xt)\, dt`,
+with $`\mathcal{M}h`, $`\mathcal{M}f` the continued Mellin transforms of {lean}`h` at $`+\infty` and
+of {lean}`f` at $`0+`. The remainder integrand $`f_n(t) h_n(xt)` is integrable on $`(0, \infty)`
+({name}`TauCeti.integrableOn_mul_comp_mul_sub_sum`); its $`n = 0` case gives the integrability of
+$`t \mapsto f(t) h(xt)` under the order-$`0` bounds $`f(t) = O(t^{\alpha-1})` as $`t \to 0+` and
+$`h(t) = O(t^{-\beta})` as $`t \to +\infty`. -/
 theorem integral_mul_comp_mul_eq_sum_mellinCont_add_integral
     (hf : LocallyIntegrableOn f (Ioi 0)) (hh : ContinuousOn h (Ioi 0)) {n : ℕ}
     (hfn : (fun t ↦ f t - ∑ j ∈ Finset.range n, (t : ℂ) ^ ((j : ℂ) + α - 1) • a j) =O[𝓝[>] 0]
@@ -367,8 +378,8 @@ theorem integral_mul_comp_mul_eq_sum_mellinCont_add_integral
 
 /-! ### The remainder bound -/
 
-/-- If `‖F t‖ ≤ C₁ t^p` and `‖H (x t)‖ ≤ C (x t)^{-s}`, then
-`‖F t H (x t)‖ ≤ C₁ C x^{-s} t^{p-s}`. -/
+/-- If $`\|F t\| \le C_1 t^p` and $`\|H (x t)\| \le C (x t)^{-s}`, then
+$`\|F t H (x t)\| \le C_1 C x^{-s} t^{p-s}`. -/
 private theorem norm_mul_comp_mul_le_rpow {F H : ℝ → ℂ} {C₁ C p s x t : ℝ}
     (hF : ‖F t‖ ≤ C₁ * t ^ p) (hH : ‖H (x * t)‖ ≤ C * (x * t) ^ (-s)) (hC₁ : 0 ≤ C₁)
     (hx : 0 < x) (ht : 0 < t) : ‖F t * H (x * t)‖ ≤ C₁ * C * x ^ (-s) * t ^ (p - s) := by
@@ -379,10 +390,11 @@ private theorem norm_mul_comp_mul_le_rpow {F H : ℝ → ℂ} {C₁ C p s x t : 
       simp only [Real.mul_rpow hx.le ht.le, Real.rpow_sub ht, Real.rpow_neg ht.le]
       field_simp
 
-/-- The three-piece estimate behind the remainder bound. Split `(0, ∞)` at `x⁻¹ ≤ δ` and at `δ`.
-On `(0, x⁻¹]` use `‖F t‖ ≤ C₁ t^p` and the bound `‖H u‖ ≤ C₃ u^{-e}` on `(0, 1]`. On `(x⁻¹, δ]` use
-`‖F t‖ ≤ C₁ t^p` and the bound `‖H u‖ ≤ C₂ u^{-r}` on `[1, ∞)`. On `(δ, ∞)` use that bound on
-`H` and the integrability of `t^{-r} ‖F t‖`. -/
+/-- The three-piece estimate behind the remainder bound. Split $`(0, \infty)` at
+$`x^{-1} \le \delta` and at {lean}`δ`. On $`(0, x^{-1}]` use $`\|F t\| \le C_1 t^p` and the bound
+$`\|H u\| \le C_3 u^{-e}` on $`(0, 1]`. On $`(x^{-1}, \delta]` use $`\|F t\| \le C_1 t^p` and the
+bound $`\|H u\| \le C_2 u^{-r}` on $`[1, \infty)`. On $`(\delta, \infty)` use that bound on
+{lean}`H` and the integrability of $`t^{-r} \|F t\|`. -/
 private theorem norm_integral_mul_comp_mul_le {F H : ℝ → ℂ} {C₁ C₂ C₃ δ e p r x : ℝ}
     (hF : LocallyIntegrableOn F (Ioi 0)) (hH : ContinuousOn H (Ioi 0))
     (hF₀ : ∀ t ∈ Ioc 0 δ, ‖F t‖ ≤ C₁ * t ^ p) (hH₀ : ∀ u ∈ Ioc 0 1, ‖H u‖ ≤ C₃ * u ^ (-e))
@@ -425,8 +437,8 @@ private theorem norm_integral_mul_comp_mul_le {F H : ℝ → ℂ} {C₁ C₂ C�
     Real.zero_rpow (by linarith), sub_zero, ← intervalIntegral.integral_of_le hxδ,
     integral_rpow (Or.inr ⟨hpr, notMem_uIcc_of_lt hxi hδ⟩)]
 
-/-- The majorant of `norm_integral_mul_comp_mul_le`, as a function of `x`, is
-`O(x^{-m})` whenever `m ≤ p + 1` and `m ≤ r`. -/
+/-- The majorant of {name}`norm_integral_mul_comp_mul_le`, as a function of $`x`, is
+$`O(x^{-m})` whenever $`m \le p + 1` and $`m \le r`. -/
 private theorem isBigO_majorant {A₁ A₂ A₃ δ e p r m : ℝ} (hm₁ : m ≤ p + 1) (hm₂ : m ≤ r) :
     (fun x : ℝ ↦ A₁ * x ^ (-e) * ((x⁻¹) ^ (p - e + 1) / (p - e + 1)) +
       A₂ * x ^ (-r) * ((δ ^ (p - r + 1) - (x⁻¹) ^ (p - r + 1)) / (p - r + 1)) +
@@ -445,7 +457,8 @@ private theorem isBigO_majorant {A₁ A₂ A₃ δ e p r m : ℝ} (hm₁ : m ≤
       linear_combination (A₁ / (p - e + 1)) * hpow e - (A₂ / (p - r + 1)) * hpow r
   exact (((h₁.const_mul_left _).add (h₂.const_mul_left _))).congr' heq.symm EventuallyEq.rfl
 
-/-- Near `0+`, the remainder of `f` after `n` terms is bounded by `C t^{n+α-1}` on some `(0, δ]`. -/
+/-- Near $`0+`, the remainder of {lean}`f` after {lean}`n` terms is bounded by $`C t^{n+\alpha-1}`
+on some $`(0, \delta]`. -/
 private theorem exists_norm_sub_sum_le_rpow_Ioc_nhdsGT {n : ℕ}
     (hfn : (fun t ↦ f t - ∑ j ∈ Finset.range n, (t : ℂ) ^ ((j : ℂ) + α - 1) • a j) =O[𝓝[>] 0]
       fun t ↦ (t : ℂ) ^ ((n : ℂ) + α - 1)) : ∃ C ≥ 0, ∃ δ > 0, ∀ t ∈ Ioc 0 δ,
@@ -460,8 +473,8 @@ private theorem exists_norm_sub_sum_le_rpow_Ioc_nhdsGT {n : ℕ}
       C * ‖t ^ ((n : ℝ) + α - 1)‖ := hsub ⟨ht.1, ht.2.trans_lt (half_lt_self hε)⟩
   rwa [Real.norm_of_nonneg (Real.rpow_nonneg ht.1.le _)] at this
 
-/-- On `(0, 1]`, the remainder of `h` after `n` terms is bounded by `C u^{-e}` with
-`e = max c (n - 1 + β)`. -/
+/-- On $`(0, 1]`, the remainder of {lean}`h` after {lean}`n` terms is bounded by $`C u^{-e}` with
+$`e = \max c (n - 1 + \beta)`. -/
 private theorem exists_norm_sub_sum_le_rpow_Ioc (hh : ContinuousOn h (Ioi 0))
     (hh0 : h =O[𝓝[>] 0] (· ^ (-c))) (n : ℕ) : ∃ C ≥ 0, ∀ u ∈ Ioc 0 1,
       ‖h u - ∑ k ∈ Finset.range n, (u : ℂ) ^ (-((k : ℂ) + β)) • b k‖ ≤
@@ -488,7 +501,8 @@ private theorem exists_norm_sub_sum_le_rpow_Ioc (hh : ContinuousOn h (Ioi 0))
   have := isBigOWith_principal.mp hw u hu
   rwa [Real.norm_of_nonneg (Real.rpow_nonneg hu.1.le _)] at this
 
-/-- On `[1, ∞)`, the remainder of `h` after `n` terms is bounded by `C u^{-n-β}`. -/
+/-- On $`[1, \infty)`, the remainder of {lean}`h` after {lean}`n` terms is bounded by
+$`C u^{-n-\beta}`. -/
 private theorem exists_norm_sub_sum_le_rpow_Ici (hh : ContinuousOn h (Ioi 0)) {n : ℕ}
     (hhn : (fun t ↦ h t - ∑ k ∈ Finset.range n, (t : ℂ) ^ (-((k : ℂ) + β)) • b k) =O[atTop]
       fun t ↦ (t : ℂ) ^ (-((n : ℂ) + β))) : ∃ C ≥ 0, ∀ u ∈ Ici 1,
@@ -505,7 +519,8 @@ private theorem exists_norm_sub_sum_le_rpow_Ici (hh : ContinuousOn h (Ioi 0)) {n
   have := isBigOWith_principal.mp hw u hu
   rwa [Real.norm_of_nonneg (Real.rpow_nonneg (zero_le_one.trans hu) _)] at this
 
-/-- On `(δ, ∞)`, `t^{-n-β}` times the remainder of `f` after `n` terms is integrable. -/
+/-- On $`(\delta, \infty)`, $`t^{-n-\beta}` times the remainder of {lean}`f` after {lean}`n` terms
+is integrable. -/
 private theorem integrableOn_rpow_mul_norm_sub_sum (hf : LocallyIntegrableOn f (Ioi 0))
     (hf1 : f =O[atTop] (· ^ (-ρ))) (hρ : 1 < ρ + β) (hαβ : α < β + 1) (n : ℕ) {δ : ℝ}
     (hδ : 0 < δ) : IntegrableOn (fun t ↦ t ^ (-((n : ℝ) + β)) *
@@ -539,10 +554,11 @@ private theorem integrableOn_rpow_mul_norm_sub_sum (hf : LocallyIntegrableOn f (
   rw [norm_smul, norm_cpow_eq_rpow_re_of_pos (hδ.trans ht), sub_sub_cancel_left, neg_re, add_re,
     natCast_re, ofReal_re]
 
-/-- **The remainder of the regularization is small** (DLMF 2.6.62). Under the hypotheses of
-`TauCeti.integral_mul_comp_mul_eq_sum_mellinCont_add_integral`, the remainder integral
-`∫₀^∞ f_n(t) h_n(xt) dt` is `O(x^{-n-min(α, β)})` as `x → +∞`, where `f_n` and `h_n` are the
-remainders of the expansions of order `n` of `f` at `0+` and of `h` at `+∞`. -/
+/-- *The remainder of the regularization is small* (DLMF 2.6.62). Under the hypotheses of
+{name}`TauCeti.integral_mul_comp_mul_eq_sum_mellinCont_add_integral`, the remainder integral
+$`\int_0^\infty f_n(t) h_n(xt)\, dt` is $`O(x^{-n-\min(\alpha, \beta)})` as $`x \to +\infty`, where
+$`f_n` and $`h_n` are the remainders of the expansions of order {lean}`n` of {lean}`f` at $`0+` and
+of {lean}`h` at $`+\infty`. -/
 theorem isBigO_integral_mul_comp_mul_sub_sum
     (hf : LocallyIntegrableOn f (Ioi 0)) (hh : ContinuousOn h (Ioi 0)) {n : ℕ}
     (hfn : (fun t ↦ f t - ∑ j ∈ Finset.range n, (t : ℂ) ^ ((j : ℂ) + α - 1) • a j) =O[𝓝[>] 0]

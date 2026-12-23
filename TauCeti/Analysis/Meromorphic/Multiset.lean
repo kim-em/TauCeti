@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Meromorphic.Order
 public import Mathlib.Algebra.BigOperators.Pi
 
+set_option doc.verso true
+
 /-!
 # Meromorphic multiset products and their orders
 

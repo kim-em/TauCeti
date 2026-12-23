@@ -15,69 +15,77 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import TauCeti.FieldTheory.RealClosure.AbstractRolle
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 public import TauCeti.RingTheory.MvPolynomial.LineRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic polynomials and their Gårding cones
 
-A real polynomial `p` in the variables `σ` is *hyperbolic of degree `m` in the direction `a`*
-(`MvPolynomial.IsHyperbolic`) if it is homogeneous of degree `m`, `p(a) > 0`, and for every `x`
-the one-variable polynomial `t ↦ p(x + t • a)` has only real roots. Its *Gårding cone*
-(`MvPolynomial.gardingCone`) is
+A real polynomial $`p` in the variables $`\sigma` is _hyperbolic of degree $`m` in the direction
+$`a`_ ({forward}`MvPolynomial.IsHyperbolic`) if it is homogeneous of degree $`m`, $`p(a) > 0`, and
+for every $`x` the one-variable polynomial $`t \mapsto p(x + t \cdot a)` has only real roots. Its
+_Gårding cone_ ({forward}`MvPolynomial.gardingCone`) is
 
-`Γ(p, a) = {x | p(x + t • a) ≠ 0 for all t ≥ 0}`.
+$`\Gamma(p, a) = \{x \mid p(x + t \cdot a) \ne 0 \text{ for all } t \ge 0\}`.
 
-The model example is the product `σ_n = X₁ ⋯ X_n` of the variables, hyperbolic in the direction
-`e = (1, …, 1)`, whose Gårding cone is the open positive orthant. Gårding's theory of hyperbolic
-polynomials shows that `Γ(p, a)` is a convex cone on which `p^{1/m}` is concave; applied to the
-elementary symmetric polynomials `σ_k`, this gives the cones `Γ_k` and the concave operators
-`σ_k^{1/k}` of fully nonlinear elliptic equations such as the complex Hessian equations.
+The model example is the product $`\sigma_n = X_1 \cdots X_n` of the variables, hyperbolic in the
+direction $`e = (1, \ldots, 1)`, whose Gårding cone is the open positive orthant. Gårding's theory
+of hyperbolic polynomials shows that $`\Gamma(p, a)` is a convex cone on which $`p^{1/m}` is
+concave; applied to the elementary symmetric polynomials $`\sigma_k`, this gives the cones
+$`\Gamma_k` and the concave operators $`\sigma_k^{1/k}` of fully nonlinear elliptic equations such
+as the complex Hessian equations.
 
-This file develops the elementary part of the theory. For a homogeneous `p` with `p(a) ≠ 0`, the
-point `x` lies in `Γ(p, a)` exactly when `p` does not vanish on the closed segment from `a` to `x`
-(`MvPolynomial.mem_gardingCone_iff_forall_mem_segment`), since the points `x + t • a`, `t ≥ 0`,
-are positive multiples of the points of that segment other than `a`. Consequently `Γ(p, a)` is an
-open set, star-convex with respect to `a`, invariant under positive dilations and under adding
-nonnegative multiples of `a`, and `p > 0` on it when `p(a) > 0`. It is invariant under every
-permutation of the variables fixing both `p` and `a`, for instance under all permutations when `p`
-is symmetric and `a = e`. For a hyperbolic `p`, the line
-restriction has exactly `m` real roots, and `x ∈ Γ(p, a)` exactly when all of them are negative.
-Finally, if `p` is hyperbolic of degree `m ≥ 1` in the direction `a`, then so is its directional
-derivative `D_a p = ∑ᵢ aᵢ ∂p/∂Xᵢ`, of degree `m - 1`, and `Γ(p, a) ⊆ Γ(D_a p, a)`: the line
-restriction of `D_a p` is the derivative of that of `p`, whose roots are real by Rolle's theorem,
-and at a point `t ≥ 0` beyond all the (negative) roots `rⱼ` of `q(t) = p(x + t • a)` the
-logarithmic derivative `q'(t) / q(t) = ∑ⱼ 1 / (t - rⱼ)` is positive.
+This file develops the elementary part of the theory. For a homogeneous $`p` with $`p(a) \ne 0`, the
+point $`x` lies in $`\Gamma(p, a)` exactly when $`p` does not vanish on the closed segment from $`a`
+to $`x` ({forward}`MvPolynomial.mem_gardingCone_iff_forall_mem_segment`), since the points
+$`x + t \cdot a`, $`t \ge 0`, are positive multiples of the points of that segment other than $`a`.
+Consequently $`\Gamma(p, a)` is an open set, star-convex with respect to $`a`, invariant under
+positive dilations and under adding nonnegative multiples of $`a`, and $`p > 0` on it when
+$`p(a) > 0`. It is invariant under every permutation of the variables fixing both $`p` and $`a`, for
+instance under all permutations when $`p` is symmetric and $`a = e`. For a hyperbolic $`p`, the line
+restriction has exactly $`m` real roots, and $`x \in \Gamma(p, a)` exactly when all of them are
+negative. Finally, if $`p` is hyperbolic of degree $`m \ge 1` in the direction $`a`, then so is its
+directional derivative $`D_a p = \sum_i a_i \, \partial p / \partial X_i`, of degree $`m - 1`, and
+$`\Gamma(p, a) \subseteq \Gamma(D_a p, a)`: the line restriction of $`D_a p` is the derivative of
+that of $`p`, whose roots are real by Rolle's theorem, and at a point $`t \ge 0` beyond all the
+(negative) roots $`r_j` of $`q(t) = p(x + t \cdot a)` the logarithmic derivative
+$`q'(t) / q(t) = \sum_j 1 / (t - r_j)` is positive.
 
 ## Main definitions
 
-* `MvPolynomial.IsHyperbolic p m a`: `p` is hyperbolic of degree `m` in the direction `a`.
-* `MvPolynomial.gardingCone p a`: the Gårding cone `Γ(p, a)`.
+* {forward_lean}`MvPolynomial.IsHyperbolic p m a`: $`p` is hyperbolic of degree $`m` in the
+  direction $`a`.
+* {forward_lean}`MvPolynomial.gardingCone p a`: the Gårding cone $`\Gamma(p, a)`.
 
 ## Main results
 
-* `MvPolynomial.isOpen_gardingCone`, `MvPolynomial.starConvex_gardingCone`,
-  `MvPolynomial.smul_mem_gardingCone`: `Γ(p, a)` is an open cone, star-convex with respect to `a`.
-* `MvPolynomial.smul_notMem_gardingCone`: for `p` of positive degree, `Γ(p, a)` contains no
-  nonpositive multiple of `a`.
-* `MvPolynomial.comp_mem_gardingCone`: `Γ(p, a)` is invariant under the permutations of the
-  variables that fix both `p` and `a`.
-* `MvPolynomial.eval_pos_of_mem_gardingCone`: `p > 0` on `Γ(p, a)`.
-* `MvPolynomial.mem_gardingCone_iff_forall_mem_roots`: `x ∈ Γ(p, a)` exactly when the roots of
-  `t ↦ p(x + t • a)` are negative.
-* `MvPolynomial.IsHyperbolic.card_roots`: a hyperbolic polynomial of degree `m` has `m` real roots
-  on each line in its direction.
-* `MvPolynomial.IsHyperbolic.sum_smul_pderiv`,
-  `MvPolynomial.IsHyperbolic.gardingCone_subset_sum_smul_pderiv`: the directional derivative
-  `D_a p` is hyperbolic in the direction `a`, with a larger Gårding cone.
-* `MvPolynomial.isHyperbolic_smul_left_iff`: hyperbolicity is unchanged by a positive scalar.
+* {forward}`MvPolynomial.isOpen_gardingCone`, {forward}`MvPolynomial.starConvex_gardingCone`,
+  {forward}`MvPolynomial.smul_mem_gardingCone`: $`\Gamma(p, a)` is an open cone, star-convex with
+  respect to $`a`.
+* {forward}`MvPolynomial.smul_notMem_gardingCone`: for $`p` of positive degree, $`\Gamma(p, a)`
+  contains no nonpositive multiple of $`a`.
+* {forward}`MvPolynomial.comp_mem_gardingCone`: $`\Gamma(p, a)` is invariant under the permutations
+  of the variables that fix both $`p` and $`a`.
+* {forward}`MvPolynomial.eval_pos_of_mem_gardingCone`: $`p > 0` on $`\Gamma(p, a)`.
+* {forward}`MvPolynomial.mem_gardingCone_iff_forall_mem_roots`: $`x \in \Gamma(p, a)` exactly when
+  the roots of $`t \mapsto p(x + t \cdot a)` are negative.
+* {forward}`MvPolynomial.IsHyperbolic.card_roots`: a hyperbolic polynomial of degree $`m` has $`m`
+  real roots on each line in its direction.
+* {forward}`MvPolynomial.IsHyperbolic.sum_smul_pderiv`,
+  {forward}`MvPolynomial.IsHyperbolic.gardingCone_subset_sum_smul_pderiv`: the directional
+  derivative $`D_a p` is hyperbolic in the direction $`a`, with a larger Gårding cone.
+* {forward}`MvPolynomial.isHyperbolic_smul_left_iff`: hyperbolicity is unchanged by a positive
+  scalar.
 
-The elementary symmetric polynomials `σ_k` and their cones `Γ_k` are treated in
-`TauCeti.Analysis.MvPolynomial.Hyperbolic.Esymm`.
+The elementary symmetric polynomials $`\sigma_k` and their cones $`\Gamma_k` are treated in
+{module -checked}`TauCeti.Analysis.MvPolynomial.Hyperbolic.Esymm`.
 
 ## References
 
-* L. Gårding, *An inequality for hyperbolic polynomials*, J. Math. Mech. 8 (1959), 957–965.
-* J. Spruck, *Geometric aspects of the theory of fully nonlinear elliptic equations*, in
-  *Global theory of minimal surfaces*, Clay Math. Proc. 2 (2005), §2.
+* L. Gårding, _An inequality for hyperbolic polynomials_, J. Math. Mech. 8 (1959), 957–965.
+* J. Spruck, _Geometric aspects of the theory of fully nonlinear elliptic equations_, in
+  _Global theory of minimal surfaces_, Clay Math. Proc. 2 (2005), §2.
 -/
 
 public section
@@ -86,38 +94,40 @@ namespace MvPolynomial
 
 variable {σ : Type*}
 
-/-- A real polynomial `p` is *hyperbolic of degree `m` in the direction `a`* if it is homogeneous
-of degree `m`, `p(a) > 0`, and for every `x` its restriction `t ↦ p(x + t • a)` to the line
-through `x` in the direction `a` has only real roots. -/
+/-- A real polynomial {lean}`p` is _hyperbolic of degree {lean}`m` in the direction {lean}`a`_ if it
+is homogeneous of degree {lean}`m`, $`p(a) > 0`, and for every $`x` its restriction
+$`t \mapsto p(x + t \cdot a)` to the line through $`x` in the direction {lean}`a` has only real
+roots. -/
 structure IsHyperbolic (p : MvPolynomial σ ℝ) (m : ℕ) (a : σ → ℝ) : Prop where
   /-- A hyperbolic polynomial is homogeneous. -/
   isHomogeneous : p.IsHomogeneous m
   /-- A hyperbolic polynomial is positive at its direction. -/
   eval_pos : 0 < eval a p
-  /-- Every restriction of a hyperbolic polynomial to a line in its direction splits over `ℝ`. -/
+  /-- Every restriction of a hyperbolic polynomial to a line in its direction splits over
+  $`\mathbb{R}`. -/
   splits (x : σ → ℝ) :
     (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).Splits
 
-/-- The *Gårding cone* `Γ(p, a)` of a real polynomial `p` in the direction `a`: the points `x`
-such that `p(x + t • a) ≠ 0` for every `t ≥ 0`. -/
+/-- The _Gårding cone_ $`\Gamma(p, a)` of a real polynomial {lean}`p` in the direction {lean}`a`:
+the points $`x` such that $`p(x + t \cdot a) \ne 0` for every $`t \ge 0`. -/
 def gardingCone (p : MvPolynomial σ ℝ) (a : σ → ℝ) : Set (σ → ℝ) :=
   {x | ∀ t : ℝ, 0 ≤ t → eval (x + t • a) p ≠ 0}
 
 variable {p : MvPolynomial σ ℝ} {m : ℕ} {a x : σ → ℝ}
 
-/-- Membership in the Gårding cone `Γ(p, a)`. -/
+/-- Membership in the Gårding cone $`\Gamma(p, a)`. -/
 @[simp]
 theorem mem_gardingCone : x ∈ gardingCone p a ↔ ∀ t : ℝ, 0 ≤ t → eval (x + t • a) p ≠ 0 :=
   Iff.rfl
 
-/-- For a homogeneous polynomial and `s ≠ 0`, `p(s • x + t • a)` vanishes exactly when
-`p(x + (t / s) • a)` does, since the first point is `s` times the second. -/
+/-- For a homogeneous polynomial and $`s \ne 0`, $`p(s \cdot x + t \cdot a)` vanishes exactly when
+$`p(x + (t / s) \cdot a)` does, since the first point is {lean}`s` times the second. -/
 private theorem eval_smul_add_smul_ne_zero_iff (hp : p.IsHomogeneous m) {s : ℝ} (hs : s ≠ 0)
     (t : ℝ) : eval (s • x + t • a) p ≠ 0 ↔ eval (x + (t / s) • a) p ≠ 0 := by
   have : s • x + t • a = s • (x + (t / s) • a) := by match_scalars <;> field_simp
   rw [this, hp.eval_smul_ne_zero_iff hs]
 
-/-- The Gårding cone is invariant under moving in the direction `a`. -/
+/-- The Gårding cone is invariant under moving in the direction {lean}`a`. -/
 theorem add_smul_mem_gardingCone (hx : x ∈ gardingCone p a) {s : ℝ} (hs : 0 ≤ s) :
     x + s • a ∈ gardingCone p a := fun t ht ↦ by
   rw [add_assoc, ← add_smul]
@@ -129,13 +139,13 @@ theorem smul_mem_gardingCone (hp : p.IsHomogeneous m) (hx : x ∈ gardingCone p 
   (eval_smul_add_smul_ne_zero_iff hp hs.ne' t).2 (hx _ (div_nonneg ht hs.le))
 
 /-- The Gårding cone of a homogeneous polynomial of positive degree contains no nonpositive
-multiple `s • a` of the direction, since `p(s • a + (-s) • a) = p(0) = 0`. -/
+multiple $`s \cdot a` of the direction, since $`p(s \cdot a + (-s) \cdot a) = p(0) = 0`. -/
 theorem smul_notMem_gardingCone (hp : p.IsHomogeneous m) (hm : m ≠ 0) {s : ℝ} (hs : s ≤ 0) :
     s • a ∉ gardingCone p a := fun h ↦
   h (-s) (neg_nonneg.2 hs) (by simpa [zero_pow hm] using hp.eval_smul (0 : ℝ) a)
 
-/-- The Gårding cone of a polynomial invariant under a permutation `e` of the variables, in a
-direction fixed by `e`, is invariant under `e`. -/
+/-- The Gårding cone of a polynomial invariant under a permutation {lean}`e` of the variables, in a
+direction fixed by {lean}`e`, is invariant under {lean}`e`. -/
 theorem comp_mem_gardingCone {e : Equiv.Perm σ} (hp : rename e p = p) (ha : a ∘ e = a)
     (hx : x ∈ gardingCone p a) : x ∘ e ∈ gardingCone p a := fun t ht ↦ by
   have : x ∘ e + t • a = (x + t • a) ∘ e := by
@@ -144,8 +154,8 @@ theorem comp_mem_gardingCone {e : Equiv.Perm σ} (hp : rename e p = p) (ha : a �
   rw [this, ← eval_rename, hp]
   exact hx t ht
 
-/-- The direction `a` lies in the Gårding cone `Γ(p, a)` of a homogeneous polynomial with
-`p(a) ≠ 0`. -/
+/-- The direction {lean}`a` lies in the Gårding cone $`\Gamma(p, a)` of a homogeneous polynomial
+with $`p(a) \ne 0`. -/
 theorem self_mem_gardingCone (hp : p.IsHomogeneous m) (ha : eval a p ≠ 0) :
     a ∈ gardingCone p a := fun t ht ↦ by
   rw [show a + t • a = (1 + t) • a by rw [add_smul, one_smul],
@@ -172,21 +182,22 @@ theorem gardingCone_C {c : ℝ} (hc : c ≠ 0) (a : σ → ℝ) :
   ext x
   simpa [mem_gardingCone] using fun _ _ ↦ hc
 
-/-- The Gårding cone of `1` is the whole space. -/
+/-- The Gårding cone of $`1` is the whole space. -/
 @[simp]
 theorem gardingCone_one (a : σ → ℝ) : gardingCone (1 : MvPolynomial σ ℝ) a = Set.univ := by
   rw [← C_1]
   exact gardingCone_C one_ne_zero a
 
-/-- The Gårding cone of a numeral `n ≥ 2` is the whole space. -/
+/-- The Gårding cone of a numeral $`n \ge 2` is the whole space. -/
 @[simp]
 theorem gardingCone_ofNat (n : ℕ) [n.AtLeastTwo] (a : σ → ℝ) :
     gardingCone (ofNat(n) : MvPolynomial σ ℝ) a = Set.univ := by
   rw [← map_ofNat C n]
   exact gardingCone_C (OfNat.ofNat_ne_zero n) a
 
-/-- For a homogeneous polynomial with `p(a) ≠ 0`, a point `x` lies in the Gårding cone `Γ(p, a)`
-if and only if `p` does not vanish on the closed segment from `a` to `x`. -/
+/-- For a homogeneous polynomial with $`p(a) \ne 0`, a point {lean}`x` lies in the Gårding cone
+$`\Gamma(p, a)` if and only if {lean}`p` does not vanish on the closed segment from {lean}`a` to
+{lean}`x`. -/
 theorem mem_gardingCone_iff_forall_mem_segment (hp : p.IsHomogeneous m) (ha : eval a p ≠ 0) :
     x ∈ gardingCone p a ↔ ∀ y ∈ segment ℝ a x, eval y p ≠ 0 := by
   refine ⟨?_, fun h t ht ↦ ?_⟩
@@ -200,20 +211,20 @@ theorem mem_gardingCone_iff_forall_mem_segment (hp : p.IsHomogeneous m) (ha : ev
     exact h _ ⟨t / (1 + t), (1 + t)⁻¹, div_nonneg ht h1.le, inv_nonneg.2 h1.le,
       by field_simp; ring, add_comm _ _⟩
 
-/-- The same criterion, with the segment parametrized by `θ ∈ [0, 1]`. -/
+/-- The same criterion, with the segment parametrized by $`\theta \in [0, 1]`. -/
 private theorem mem_gardingCone_iff_forall_mem_Icc (hp : p.IsHomogeneous m) (ha : eval a p ≠ 0) :
     x ∈ gardingCone p a ↔ ∀ θ ∈ Set.Icc (0 : ℝ) 1, eval ((1 - θ) • a + θ • x) p ≠ 0 := by
   rw [mem_gardingCone_iff_forall_mem_segment hp ha, segment_eq_image, Set.forall_mem_image]
 
-/-- The Gårding cone `Γ(p, a)` of a homogeneous polynomial with `p(a) ≠ 0` is star-convex with
-respect to `a`. -/
+/-- The Gårding cone $`\Gamma(p, a)` of a homogeneous polynomial with $`p(a) \ne 0` is star-convex
+with respect to {lean}`a`. -/
 theorem starConvex_gardingCone (hp : p.IsHomogeneous m) (ha : eval a p ≠ 0) :
     StarConvex ℝ a (gardingCone p a) := by
   refine starConvex_iff_segment_subset.2 fun x hx y hy ↦ ?_
   rw [mem_gardingCone_iff_forall_mem_segment hp ha] at hx ⊢
   exact fun z hz ↦ hx z ((convex_segment a x).segment_subset (left_mem_segment ℝ a x) hy hz)
 
-/-- The Gårding cone `Γ(p, a)` of a homogeneous polynomial with `p(a) ≠ 0` is open. -/
+/-- The Gårding cone $`\Gamma(p, a)` of a homogeneous polynomial with $`p(a) \ne 0` is open. -/
 theorem isOpen_gardingCone (hp : p.IsHomogeneous m) (ha : eval a p ≠ 0) :
     IsOpen (gardingCone p a) := by
   refine isOpen_iff_mem_nhds.2 fun x₀ hx₀ ↦ ?_
@@ -224,7 +235,7 @@ theorem isOpen_gardingCone (hp : p.IsHomogeneous m) (ha : eval a p ≠ 0) :
       hF.continuousAt.eventually_ne ((mem_gardingCone_iff_forall_mem_Icc hp ha).1 hx₀ θ hθ)
   filter_upwards [this] with x hx using (mem_gardingCone_iff_forall_mem_Icc hp ha).2 hx
 
-/-- A homogeneous polynomial with `p(a) > 0` is positive on its Gårding cone `Γ(p, a)`. -/
+/-- A homogeneous polynomial with $`p(a) > 0` is positive on its Gårding cone $`\Gamma(p, a)`. -/
 theorem eval_pos_of_mem_gardingCone (hp : p.IsHomogeneous m) (ha : 0 < eval a p)
     (hx : x ∈ gardingCone p a) : 0 < eval x p := by
   rw [mem_gardingCone_iff_forall_mem_Icc hp ha.ne'] at hx
@@ -235,8 +246,9 @@ theorem eval_pos_of_mem_gardingCone (hp : p.IsHomogeneous m) (ha : 0 < eval a p)
     (show (0 : ℝ) ∈ Set.Icc _ _ by simp [hneg, ha.le])
   exact hx θ hθ hθ0
 
-/-- For a homogeneous polynomial of degree `m` with `p(a) ≠ 0`, a point `x` lies in the Gårding
-cone `Γ(p, a)` if and only if every real root of `t ↦ p(x + t • a)` is negative. -/
+/-- For a homogeneous polynomial of degree {lean}`m` with $`p(a) \ne 0`, a point {lean}`x` lies in
+the Gårding cone $`\Gamma(p, a)` if and only if every real root of $`t \mapsto p(x + t \cdot a)` is
+negative. -/
 theorem mem_gardingCone_iff_forall_mem_roots (hp : p.IsHomogeneous m) (ha : eval a p ≠ 0) :
     x ∈ gardingCone p a ↔ ∀ t ∈
       (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).roots, t < 0 := by
@@ -245,7 +257,7 @@ theorem mem_gardingCone_iff_forall_mem_roots (hp : p.IsHomogeneous m) (ha : eval
     Polynomial.IsRoot.def, eval_aeval_C_add_C_mul_X]
   exact ⟨fun h t ht ↦ not_le.1 fun ht' ↦ h t ht' ht, fun h t ht h0 ↦ (h t h0).not_ge ht⟩
 
-/-- A positive constant is hyperbolic of degree `0` in every direction. -/
+/-- A positive constant is hyperbolic of degree $`0` in every direction. -/
 theorem isHyperbolic_C {c : ℝ} (hc : 0 < c) (a : σ → ℝ) :
     IsHyperbolic (C c : MvPolynomial σ ℝ) 0 a where
   isHomogeneous := isHomogeneous_C σ c
@@ -259,8 +271,8 @@ theorem ne_zero (hp : IsHyperbolic p m a) : p ≠ 0 := by
   rintro rfl
   simpa using hp.eval_pos
 
-/-- The restriction of a hyperbolic polynomial of degree `m` to a line in its direction has
-exactly `m` real roots, counted with multiplicity. -/
+/-- The restriction of a hyperbolic polynomial of degree {lean}`m` to a line in its direction has
+exactly {lean}`m` real roots, counted with multiplicity. -/
 theorem card_roots (hp : IsHyperbolic p m a) (x : σ → ℝ) :
     Multiset.card
       (aeval (fun i ↦ Polynomial.C (x i) + Polynomial.C (a i) * Polynomial.X) p).roots = m := by
@@ -291,8 +303,9 @@ theorem smul_right (hp : IsHyperbolic p m a) {s : ℝ} (hs : 0 < s) : IsHyperbol
       (Polynomial.natDegree_C_mul_X s hs.ne').le ?_
     exact invertibleOfNonzero (by rw [Polynomial.leadingCoeff_C_mul_X]; exact hs.ne')
 
-/-- If `p` is hyperbolic of degree `m ≥ 1` in the direction `a`, then so is its derivative
-`D_a p = ∑ᵢ aᵢ ∂p/∂Xᵢ` in the direction `a`, with degree `m - 1`. -/
+/-- If {lean}`p` is hyperbolic of degree $`m \ge 1` in the direction {lean}`a`, then so is its
+derivative $`D_a p = \sum_i a_i \, \partial p / \partial X_i` in the direction {lean}`a`, with
+degree $`m - 1`. -/
 theorem sum_smul_pderiv [Fintype σ] (hp : IsHyperbolic p m a) (hm : 1 ≤ m) :
     IsHyperbolic (∑ i, a i • pderiv i p) (m - 1) a where
   isHomogeneous :=
@@ -308,8 +321,9 @@ theorem sum_smul_pderiv [Fintype σ] (hp : IsHyperbolic p m a) (hm : 1 ≤ m) :
     rw [← derivative_aeval_C_add_C_mul_X]
     exact TauCeti.RealClosure.polynomialRolle_of_isRealClosed.splits_derivative (hp.splits x)
 
-/-- The Gårding cone of a hyperbolic polynomial of degree `m ≥ 1` in the direction `a` lies in the
-Gårding cone of its derivative `D_a p = ∑ᵢ aᵢ ∂p/∂Xᵢ` in the same direction. -/
+/-- The Gårding cone of a hyperbolic polynomial of degree $`m \ge 1` in the direction {lean}`a` lies
+in the Gårding cone of its derivative $`D_a p = \sum_i a_i \, \partial p / \partial X_i` in the same
+direction. -/
 theorem gardingCone_subset_sum_smul_pderiv [Fintype σ] (hp : IsHyperbolic p m a) (hm : 1 ≤ m) :
     gardingCone p a ⊆ gardingCone (∑ i, a i • pderiv i p) a := by
   intro x hx t ht

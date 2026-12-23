@@ -13,64 +13,76 @@ public import TauCeti.Analysis.Calculus.DSlope.Basic
 public import TauCeti.Analysis.Meromorphic.Germ
 import TauCeti.Analysis.Meromorphic.Polynomial
 import Mathlib.Topology.Algebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal part of a meromorphic germ
 
-Let `𝕜` be a nontrivially normed field and `a : 𝕜`. A meromorphic germ `φ` at `a` splits uniquely
-as `φ = P((z - a)⁻¹) + g`, where `P` is a polynomial without constant term and `g` is the germ of a
-function analytic at `a`. The polynomial `P` is the *principal part*
-`TauCeti.meromorphicGerms.principalPart φ`; writing `P = Σ_{k ≥ 1} P_k X ^ k`, the germ `φ` has the
-finite principal part `Σ_k P_k (z - a) ^ (-k)` and a regular remainder.
+Let $`\mathbb{k}` be a nontrivially normed field and $`a : \mathbb{k}`. A meromorphic germ
+$`\varphi` at $`a` splits uniquely as $`\varphi = P((z - a)^{-1}) + g`, where $`P` is a polynomial
+without constant term and $`g` is the germ of a function analytic at $`a`. The polynomial $`P` is
+the _principal part_ $`\operatorname{principalPart}(\varphi)`; writing
+$`P = \Sigma_{k \ge 1} P_k X^k`, the germ $`\varphi` has the finite principal part
+$`\Sigma_k P_k (z - a)^{-k}` and a regular remainder.
 
-Concretely, if `φ` is represented by `(z - a)⁻ᴺ h z` with `h` analytic at `a`, Taylor's formula
-with divided-difference remainder `TauCeti.sum_add_pow_sub_smul_iterate_dslope` splits
-`h z = Σ_{j<N} c_j (z - a) ^ j + (z - a) ^ N q z`, where `c_j` are the Taylor coefficients of `h` at
-`a` and `q = (swap dslope a)^[N] h` is analytic at `a`. Dividing by `(z - a) ^ N` gives the
-principal part `Σ_{j<N} c_j X ^ (N - j)` and the regular remainder `q`
-(`TauCeti.meromorphicGerms.principalPart_eq_sum_coeff` and
-`TauCeti.meromorphicGerms.coe_sub_evalInvSub_principalPart`).
+Concretely, if $`\varphi` is represented by $`(z - a)^{-N} h(z)` with $`h` analytic at $`a`,
+Taylor's formula with divided-difference remainder
+{name}`TauCeti.sum_add_pow_sub_smul_iterate_dslope` splits
+$`h z = \Sigma_{j<N} c_j (z - a)^j + (z - a)^N q z`, where $`c_j` are the Taylor coefficients of
+$`h` at $`a` and $`q = (\operatorname{swap}(\operatorname{dslope}, a))^{[N]}(h)` is analytic at
+$`a`. Dividing by $`(z - a)^N` gives the principal part $`\Sigma_{j<N} c_j X^{N - j}` and the
+regular remainder $`q` ({forward}`TauCeti.meromorphicGerms.principalPart_eq_sum_coeff` and
+{forward}`TauCeti.meromorphicGerms.coe_sub_evalInvSub_principalPart`).
 
-Uniqueness rests on the order computation `TauCeti.meromorphicOrderAt_eval_inv_sub`: a nonzero
-polynomial `P` in `(z - a)⁻¹` has order `-P.natDegree` at `a`, so when `P` has no constant term it
-has a pole at `a` and is not the germ of an analytic function. Hence the principal part depends
-only on the germ, not on the exponent `N`, the representative or the neighbourhood used to compute
-it, and it is linear over `𝕜`.
+Uniqueness rests on the order computation {forward}`TauCeti.meromorphicOrderAt_eval_inv_sub`: a
+nonzero polynomial $`P` in $`(z - a)^{-1}` has order $`-\operatorname{natDegree}(P)` at $`a`, so
+when $`P` has no constant term it has a pole at $`a` and is not the germ of an analytic function.
+Hence the principal part depends only on the germ, not on the exponent $`N`, the representative or
+the neighbourhood used to compute it, and it is linear over $`\mathbb{k}`.
 
-Over `ℂ` the regular remainder is a germ of the holomorphic structure sheaf; that version of the
-splitting is `TauCeti.holomorphicStructureSheaf.regularPart` in
-`TauCeti.Geometry.Manifold.Complex.StructureSheaf.MeromorphicGerm`.
+Over $`\mathbb{C}` the regular remainder is a germ of the holomorphic structure sheaf; that version
+of the splitting is
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.MeromorphicGerm")}`TauCeti.holomorphicStructureSheaf.regularPart`
+in {module -checked}`TauCeti.Geometry.Manifold.Complex.StructureSheaf.MeromorphicGerm`.
 
 ## Main declarations
 
-* `Polynomial.meromorphicAt_eval_inv_sub`: a polynomial in `(z - a)⁻¹` is meromorphic at `a`.
-* `TauCeti.meromorphicOrderAt_eval_inv_sub`: the order at `a` of `z ↦ P((z - a)⁻¹)`.
-* `TauCeti.eq_zero_of_eval_inv_sub_eventuallyEq`: a polynomial without constant term in
-  `(z - a)⁻¹` that agrees near `a` with a function continuous at `a` is zero.
-* `TauCeti.eq_zero_of_sum_div_sub_pow_eq`: polar terms `c / (z - a) ^ (j + 1)` at the points of
-  a multiset whose sum agrees off those points with a function continuous there have zero
+* {forward}`Polynomial.meromorphicAt_eval_inv_sub`: a polynomial in $`(z - a)^{-1}` is meromorphic
+  at $`a`.
+* {forward}`TauCeti.meromorphicOrderAt_eval_inv_sub`: the order at $`a` of
+  $`z \mapsto P((z - a)^{-1})`.
+* {forward}`TauCeti.eq_zero_of_eval_inv_sub_eventuallyEq`: a polynomial without constant term in
+  $`(z - a)^{-1}` that agrees near $`a` with a function continuous at $`a` is zero.
+* {forward}`TauCeti.eq_zero_of_sum_div_sub_pow_eq`: polar terms $`c / (z - a)^{j + 1}` at the points
+  of a multiset whose sum agrees off those points with a function continuous there have zero
   coefficients.
-* `TauCeti.multiset_prod_X_sub_C_dvd_of_forall_eval_eq_mul`: a polynomial that is
-  `∏_{a ∈ D} (X - a)` times a function continuous at the points of `D` is divisible by that
+* {forward}`TauCeti.multiset_prod_X_sub_C_dvd_of_forall_eval_eq_mul`: a polynomial that is
+  $`\prod_{a \in D} (X - a)` times a function continuous at the points of $`D` is divisible by that
   product.
-* `TauCeti.meromorphicGerms.evalInvSub`: the ring homomorphism `P ↦ P((z - a)⁻¹)` into the
-  meromorphic germs at `a`; it is injective (`evalInvSub_injective`).
-* `TauCeti.meromorphicGerms.principalPart`: the principal part, a `𝕜`-linear map to polynomials.
-* `TauCeti.meromorphicGerms.principalPart_eq_iff`: its characterization: `principalPart φ = P`
-  exactly when `P` has no constant term and `φ - P((z - a)⁻¹)` has an analytic representative.
-* `TauCeti.meromorphicGerms.principalPart_eq_zero_iff`,
-  `TauCeti.meromorphicGerms.principalPart_eq_principalPart_iff`, and
-  `TauCeti.meromorphicGerms.principalPart_mk_eq_principalPart_mk_iff`: the principal part vanishes
-  exactly on the germs of analytic functions, so two meromorphic germs or functions have equal
-  principal parts exactly when their difference agrees on `𝓝[≠] a` with an analytic function.
-* `TauCeti.meromorphicGerms.natDegree_principalPart_mk_le`: a pole bound bounds the degree of the
-  principal part.
-* `TauCeti.meromorphicGerms.principalPart_eq_sum_coeff`: the principal part of
-  `(z - a)⁻ᴺ h z` through the Taylor coefficients of `h`.
+* {forward}`TauCeti.meromorphicGerms.evalInvSub`: the ring homomorphism $`P \mapsto P((z - a)^{-1})`
+  into the meromorphic germs at $`a`; it is injective
+  ({forward (full := TauCeti.meromorphicGerms.evalInvSub_injective)}`evalInvSub_injective`).
+* {forward}`TauCeti.meromorphicGerms.principalPart`: the principal part, a $`\mathbb{k}`-linear map
+  to polynomials.
+* {forward}`TauCeti.meromorphicGerms.principalPart_eq_iff`: its characterization:
+  $`\operatorname{principalPart}(\varphi) = P` exactly when $`P` has no constant term and
+  $`\varphi - P((z - a)^{-1})` has an analytic representative.
+* {forward}`TauCeti.meromorphicGerms.principalPart_eq_zero_iff`,
+  {forward}`TauCeti.meromorphicGerms.principalPart_eq_principalPart_iff`, and
+  {forward}`TauCeti.meromorphicGerms.principalPart_mk_eq_principalPart_mk_iff`: the principal part
+  vanishes exactly on the germs of analytic functions, so two meromorphic germs or functions have
+  equal principal parts exactly when their difference agrees on $`\mathcal{N}[\ne] a` with an
+  analytic function.
+* {forward}`TauCeti.meromorphicGerms.natDegree_principalPart_mk_le`: a pole bound bounds the degree
+  of the principal part.
+* {forward}`TauCeti.meromorphicGerms.principalPart_eq_sum_coeff`: the principal part of
+  $`(z - a)^{-N} h(z)` through the Taylor coefficients of $`h`.
 
 ## References
 
-* Lars V. Ahlfors, *Complex Analysis*, 3rd edition, McGraw-Hill, 1979, Chapter 4, Section 3.
+* Lars V. Ahlfors, _Complex Analysis_, 3rd edition, McGraw-Hill, 1979, Chapter 4, Section 3.
 -/
 
 public noncomputable section
@@ -83,22 +95,22 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {a : 𝕜}
 
 /-! ### Polynomials in the inverse coordinate -/
 
-/-- A polynomial in the inverse coordinate `(z - a)⁻¹` is meromorphic at `a`. -/
+/-- A polynomial in the inverse coordinate $`(z - a)^{-1}` is meromorphic at {lean}`a`. -/
 theorem _root_.Polynomial.meromorphicAt_eval_inv_sub (P : 𝕜[X]) (a : 𝕜) :
     MeromorphicAt (fun z ↦ P.eval (z - a)⁻¹) a :=
   ((MeromorphicAt.id a).sub (.const a a)).inv.polynomial_eval P
 
-/-- A nonzero polynomial `P` in the inverse coordinate has order `-P.natDegree` at `a`, since
-`(z - a)⁻¹` has order `-1` there. -/
+/-- A nonzero polynomial {lean}`P` in the inverse coordinate has order {lean}`-(P.natDegree : ℤ)` at
+{lean}`a`, since $`(z - a)^{-1}` has order $`-1` there. -/
 theorem meromorphicOrderAt_eval_inv_sub {P : 𝕜[X]} (hP : P ≠ 0) (a : 𝕜) :
     meromorphicOrderAt (fun z ↦ P.eval (z - a)⁻¹) a = ((-P.natDegree : ℤ) : WithTop ℤ) := by
   rw [meromorphicOrderAt_polynomial_eval (n := -1) ?_ (by norm_num) hP, neg_one_mul]
   rw [fun_meromorphicOrderAt_inv, meromorphicOrderAt_id_sub_const]
   norm_cast
 
-/-- A polynomial without constant term in the inverse coordinate `(z - a)⁻¹` agrees with a function
-continuous at `a` on a punctured neighbourhood of `a` only if it is zero: otherwise it has a pole at
-`a`, so it tends to infinity there. -/
+/-- A polynomial without constant term in the inverse coordinate $`(z - a)^{-1}` agrees with a
+function continuous at {lean}`a` on a punctured neighbourhood of {lean}`a` only if it is zero:
+otherwise it has a pole at {lean}`a`, so it tends to infinity there. -/
 theorem eq_zero_of_eval_inv_sub_eventuallyEq {P : 𝕜[X]} (hP : P.coeff 0 = 0) {g : 𝕜 → 𝕜}
     (hg : ContinuousAt g a) (h : (fun z ↦ P.eval (z - a)⁻¹) =ᶠ[𝓝[≠] a] g) : P = 0 := by
   by_contra hP0
@@ -109,10 +121,11 @@ theorem eq_zero_of_eval_inv_sub_eventuallyEq {P : 𝕜[X]} (hP : P.coeff 0 = 0) 
   exact ((tendsto_cobounded_of_meromorphicOrderAt_neg hord).congr' h).not_tendsto
     (Metric.disjoint_cobounded_nhds (g a)) (hg.tendsto.mono_left nhdsWithin_le_nhds)
 
-/-- **Polar terms are independent modulo continuous functions.** Let `D` be a multiset of points of
-`𝕜` and let `c` assign a coefficient to each point `⟨a, j⟩` of `D`, `j` below the multiplicity of
-`a` in `D`. If the sum of the polar terms `c ⟨a, j⟩ / (z - a) ^ (j + 1)` agrees off the points of
-`D` with a function continuous at the points of `D`, then every coefficient vanishes. -/
+/-- *Polar terms are independent modulo continuous functions.* Let {lean}`D` be a multiset of points
+of {lean}`𝕜` and let {lean}`c` assign a coefficient to each point $`\langle a, j\rangle` of
+{lean}`D`, $`j` below the multiplicity of $`a` in {lean}`D`. If the sum of the polar terms
+$`c \langle a, j\rangle / (z - a)^{j + 1}` agrees off the points of {lean}`D` with a function
+continuous at the points of {lean}`D`, then every coefficient vanishes. -/
 theorem eq_zero_of_sum_div_sub_pow_eq [DecidableEq 𝕜] {D : Multiset 𝕜} {c : D.ToType → 𝕜}
     {g : 𝕜 → 𝕜} (hg : ∀ a ∈ D, ContinuousAt g a)
     (h : ∀ z ∉ D, ∑ i : D.ToType, c i / (z - i.1) ^ ((i.2 : ℕ) + 1) = g z) : c = 0 := by
@@ -155,9 +168,10 @@ theorem eq_zero_of_sum_div_sub_pow_eq [DecidableEq 𝕜] {D : Multiset 𝕜} {c 
 
 /-! ### Divisibility by a split polynomial -/
 
-/-- **A continuous quotient by a split polynomial is a polynomial.** Let `P = ∏_{a ∈ D} (X - a)`
-for a multiset `D` of points of `𝕜`. If a polynomial `Q` equals `P g` on all of `𝕜`, for a function
-`g` continuous at the points of `D`, then `P` divides `Q`. -/
+/-- *A continuous quotient by a split polynomial is a polynomial.* Let
+$`P = \prod_{a \in D} (X - a)` for a multiset {lean}`D` of points of {lean}`𝕜`. If a polynomial
+{lean}`Q` equals $`P g` on all of {lean}`𝕜`, for a function {lean}`g` continuous at the points of
+{lean}`D`, then $`P` divides {lean}`Q`. -/
 theorem multiset_prod_X_sub_C_dvd_of_forall_eval_eq_mul {D : Multiset 𝕜} {Q : 𝕜[X]} {g : 𝕜 → 𝕜}
     (hg : ∀ a ∈ D, ContinuousAt g a)
     (h : ∀ z, Q.eval z = (D.map fun a ↦ X - C a).prod.eval z * g z) :
@@ -186,9 +200,11 @@ theorem multiset_prod_X_sub_C_dvd_of_forall_eval_eq_mul {D : Multiset 𝕜} {Q :
             (hne w (Set.mem_compl_singleton_iff.1 hw)).symm))
     · exact hne z hz
 
-/-- **Principal part splitting of `(z - a)⁻ᴺ h`.** For every function `h` and every `N`, off `a`,
-`(z - a)⁻ᴺ h z = P((z - a)⁻¹) + q z` with `P = Σ_{j<N} c_j X ^ (N - j)`, where
-`c_j = (swap dslope a)^[j] h a` and `q = (swap dslope a)^[N] h`. -/
+/-- *Principal part splitting of $`(z - a)^{-N} h`.* For every function {lean}`h` and every
+{lean}`N`, off {lean}`a`, $`(z - a)^{-N} h(z) = P((z - a)^{-1}) + q(z)` with
+$`P = \Sigma_{j<N} c_j X^{N - j}`, where
+$`c_j = (\operatorname{swap}(\operatorname{dslope}, a))^{[j]}(h)(a)` and
+$`q = (\operatorname{swap}(\operatorname{dslope}, a))^{[N]}(h)`. -/
 theorem inv_pow_sub_mul_eq_eval_inv_sub_add (h : 𝕜 → 𝕜) (N : ℕ) {z : 𝕜} (hz : z ≠ a) :
     ((z - a) ^ N)⁻¹ * h z =
       (∑ j ∈ Finset.range N, C ((swap dslope a)^[j] h a) * X ^ (N - j)).eval (z - a)⁻¹ +
@@ -209,8 +225,8 @@ namespace meromorphicGerms
 /-! ### Evaluation at the inverse coordinate -/
 
 variable (a) in
-/-- Evaluation at the inverse coordinate: the polynomial `P` gives the meromorphic germ of
-`z ↦ P((z - a)⁻¹)` at `a`. -/
+/-- Evaluation at the inverse coordinate: the polynomial $`P` gives the meromorphic germ of
+$`z \mapsto P((z - a)^{-1})` at {lean}`a`. -/
 def evalInvSub : 𝕜[X] →+* meromorphicGerms 𝕜 a :=
   ((Germ.coeRingHom (𝓝[≠] a)).comp (RingHom.pi fun z ↦ evalRingHom (z - a)⁻¹)).codRestrict _
     fun P ↦ coe_mem_meromorphicGerms.2 (meromorphicAt_eval_inv_sub P a)
@@ -220,7 +236,7 @@ theorem _root_.Polynomial.coe_evalInvSub (P : 𝕜[X]) :
     (evalInvSub a P : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ P.eval (z - a)⁻¹ : 𝕜 → 𝕜) :=
   (rfl)
 
-/-- Distinct polynomials in the inverse coordinate have distinct germs at `a`. -/
+/-- Distinct polynomials in the inverse coordinate have distinct germs at {lean}`a`. -/
 theorem evalInvSub_injective : Injective (evalInvSub (𝕜 := 𝕜) a) := by
   refine (injective_iff_map_eq_zero _).2 fun P hP ↦ ?_
   by_contra hP0
@@ -232,8 +248,8 @@ theorem evalInvSub_injective : Injective (evalInvSub (𝕜 := 𝕜) a) := by
 
 /-! ### The principal part -/
 
-/-- Every meromorphic germ is a polynomial without constant term in `(z - a)⁻¹` plus the germ of
-a function analytic at `a`. -/
+/-- Every meromorphic germ is a polynomial without constant term in $`(z - a)^{-1}` plus the germ of
+a function analytic at {lean}`a`. -/
 private theorem exists_principalPart (φ : meromorphicGerms 𝕜 a) :
     ∃ P : 𝕜[X], P.coeff 0 = 0 ∧ ∃ g : 𝕜 → 𝕜, AnalyticAt 𝕜 g a ∧
       ((φ - evalInvSub a P : meromorphicGerms 𝕜 a) : Germ (𝓝[≠] a) 𝕜) = g := by
@@ -258,9 +274,9 @@ private theorem eq_of_coe_sub_evalInvSub_eq {φ : meromorphicGerms 𝕜 a} {P Q 
   congr 1
   abel
 
-/-- The principal part of a meromorphic germ `φ` at `a`: the unique polynomial `P` without
-constant term such that `φ - P((z - a)⁻¹)` is the germ of a function analytic at `a`. It is
-linear over `𝕜`. -/
+/-- The principal part of a meromorphic germ $`\varphi` at {lean}`a`: the unique polynomial $`P`
+without constant term such that $`\varphi - P((z - a)^{-1})` is the germ of a function analytic at
+{lean}`a`. It is linear over {lean}`𝕜`. -/
 def principalPart : meromorphicGerms 𝕜 a →ₗ[𝕜] 𝕜[X] where
   toFun φ := (exists_principalPart φ).choose
   map_add' φ ψ := by
@@ -298,8 +314,9 @@ theorem exists_analyticAt_coe_sub_evalInvSub_principalPart (φ : meromorphicGerm
       ((φ - evalInvSub a (principalPart φ) : meromorphicGerms 𝕜 a) : Germ (𝓝[≠] a) 𝕜) = g :=
   (exists_principalPart φ).choose_spec.2
 
-/-- **Characterization of the principal part.** `principalPart φ = P` exactly when `P` has no
-constant term and `φ - P((z - a)⁻¹)` is the germ of a function analytic at `a`. -/
+/-- *Characterization of the principal part.* {lean}`principalPart φ = P` exactly when {lean}`P` has
+no constant term and $`\varphi - P((z - a)^{-1})` is the germ of a function analytic at {lean}`a`.
+-/
 theorem principalPart_eq_iff {φ : meromorphicGerms 𝕜 a} {P : 𝕜[X]} :
     principalPart φ = P ↔ P.coeff 0 = 0 ∧ ∃ g : 𝕜 → 𝕜, AnalyticAt 𝕜 g a ∧
       ((φ - evalInvSub a P : meromorphicGerms 𝕜 a) : Germ (𝓝[≠] a) 𝕜) = g := by
@@ -324,20 +341,20 @@ theorem principalPart_evalInvSub_of_coeff_zero {P : 𝕜[X]} (hP : P.coeff 0 = 0
   rw [principalPart_evalInvSub, hP, C_0, sub_zero]
 
 /-- The principal part of a meromorphic germ vanishes exactly when the germ is that of a function
-analytic at `a`. -/
+analytic at {lean}`a`. -/
 theorem principalPart_eq_zero_iff {φ : meromorphicGerms 𝕜 a} :
     principalPart φ = 0 ↔ ∃ g : 𝕜 → 𝕜, AnalyticAt 𝕜 g a ∧ (φ : Germ (𝓝[≠] a) 𝕜) = g := by
   simp [principalPart_eq_iff]
 
-/-- Two meromorphic germs at `a` have equal principal parts if and only if their difference is the
-germ of a function analytic at `a`. -/
+/-- Two meromorphic germs at {lean}`a` have equal principal parts if and only if their difference is
+the germ of a function analytic at {lean}`a`. -/
 theorem principalPart_eq_principalPart_iff {φ ψ : meromorphicGerms 𝕜 a} :
     principalPart φ = principalPart ψ ↔
       ∃ g : 𝕜 → 𝕜, AnalyticAt 𝕜 g a ∧ ((φ - ψ : meromorphicGerms 𝕜 a) : Germ (𝓝[≠] a) 𝕜) = g := by
   rw [← sub_eq_zero, ← map_sub, principalPart_eq_zero_iff]
 
-/-- Two functions meromorphic at `a` have equal principal parts at `a` if and only if their
-difference agrees on `𝓝[≠] a` with a function analytic at `a`. -/
+/-- Two functions meromorphic at {lean}`a` have equal principal parts at {lean}`a` if and only if
+their difference agrees on $`\mathcal{N}[\ne] a` with a function analytic at {lean}`a`. -/
 theorem principalPart_mk_eq_principalPart_mk_iff {f₁ f₂ : 𝕜 → 𝕜}
     (hf₁ : MeromorphicAt f₁ a) (hf₂ : MeromorphicAt f₂ a) :
     principalPart (mk f₁ hf₁) = principalPart (mk f₂ hf₂) ↔
@@ -345,8 +362,8 @@ theorem principalPart_mk_eq_principalPart_mk_iff {f₁ f₂ : 𝕜 → 𝕜}
   simp_rw [principalPart_eq_principalPart_iff, AddSubgroupClass.coe_sub, coe_mk,
     ← Germ.coe_sub, Germ.coe_eq]
 
-/-- The principal part of the germ of a function meromorphic at `a` vanishes exactly when the
-function has nonnegative order at `a`. -/
+/-- The principal part of the germ of a function meromorphic at {lean}`a` vanishes exactly when the
+function has nonnegative order at {lean}`a`. -/
 theorem principalPart_mk_eq_zero_iff {f : 𝕜 → 𝕜} (hf : MeromorphicAt f a) :
     principalPart (mk f hf) = 0 ↔
       0 ≤ meromorphicOrderAt f a := by
@@ -379,9 +396,11 @@ theorem natDegree_principalPart_mk_le {f : 𝕜 → 𝕜} (hf : MeromorphicAt f 
   rw [hord, WithTop.coe_le_coe] at hN
   exact_mod_cast neg_le_neg_iff.mp hN
 
-/-- **The principal part through Taylor coefficients.** If `φ` is the germ of `(z - a)⁻ᴺ h z`,
-where `h` has the power series `p` at `a`, then the principal part of `φ` is
-`Σ_{j<N} p.coeff j • X ^ (N - j)`: the Taylor coefficients of `h` of degree below `N`. -/
+/-- *The principal part through Taylor coefficients.* If {lean}`φ` is the germ of
+$`(z - a)^{-N} h(z)`, where {lean}`h` has the power series {lean}`p` at {lean}`a`, then the
+principal part of {lean}`φ` is $`\Sigma_{j<N} \operatorname{coeff}(p, j) \cdot X^{N - j}`: the
+Taylor coefficients of {lean}`h` of degree below {lean}`N`.
+-/
 theorem principalPart_eq_sum_coeff {φ : meromorphicGerms 𝕜 a} {h : 𝕜 → 𝕜}
     {p : FormalMultilinearSeries 𝕜 𝕜 𝕜} (hp : HasFPowerSeriesAt h p a) {N : ℕ}
     (hφ : (φ : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ ((z - a) ^ N)⁻¹ * h z : 𝕜 → 𝕜)) :
@@ -393,10 +412,12 @@ theorem principalPart_eq_sum_coeff {φ : meromorphicGerms 𝕜 a} {h : 𝕜 → 
   filter_upwards [self_mem_nhdsWithin] with z (hz : z ≠ a)
   rw [Pi.sub_apply, inv_pow_sub_mul_eq_eval_inv_sub_add _ N hz, add_sub_cancel_left]
 
-/-- **The regular remainder through divided differences.** If `φ` is the germ of `(z - a)⁻ᴺ h z`
-with `h` analytic at `a`, then `φ` minus its principal part is the germ of the analytic function
-`(swap dslope a)^[N] h`, the remainder in Taylor's formula
-`h z = Σ_{j<N} c_j (z - a) ^ j + (z - a) ^ N (swap dslope a)^[N] h z`. -/
+/-- *The regular remainder through divided differences.* If {lean}`φ` is the germ of
+$`(z - a)^{-N} h(z)` with {lean}`h` analytic at {lean}`a`, then {lean}`φ` minus its principal part
+is the germ of the analytic function {lean}`(swap dslope a)^[N] h`, the remainder in Taylor's
+formula
+$`h(z) = \Sigma_{j<N} c_j (z - a)^j + (z - a)^N (\operatorname{swap}(\operatorname{dslope}, a))^{[N]}(h)(z)`.
+-/
 theorem coe_sub_evalInvSub_principalPart {φ : meromorphicGerms 𝕜 a} {h : 𝕜 → 𝕜}
     (hh : AnalyticAt 𝕜 h a) {N : ℕ}
     (hφ : (φ : Germ (𝓝[≠] a) 𝕜) = (fun z ↦ ((z - a) ^ N)⁻¹ * h z : 𝕜 → 𝕜)) :

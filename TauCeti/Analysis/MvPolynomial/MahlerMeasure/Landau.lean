@@ -9,28 +9,33 @@ public import TauCeti.Analysis.MvPolynomial.MahlerMeasure
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.Analysis.SpecialFunctions.Integrals.FourierCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Landau's inequality in several variables
 
-For `P = ∑_ν a_ν xᵛ ∈ ℂ[xᵢ : i ∈ σ]` with `σ` finite, the monomials are orthonormal on the unit
-torus, which gives Parseval's identity `∫_{[0,1]^σ} ‖P(e^{2πi t})‖² dt = ∑_ν ‖a_ν‖²`. With
-Jensen's inequality for the exponential on the probability space `[0,1]^σ`, it gives Landau's
-inequality `M(P) ≤ (∑_ν ‖a_ν‖²)^{1/2}` for the Mahler measure, also at `P = 0`, where both sides
-are `0`.
+For $`P = \sum_{\nu} a_{\nu} x^v \in \mathbb{C}[x_i : i \in \sigma]` with $`\sigma` finite, the
+monomials are orthonormal on the unit torus, which gives Parseval's identity
+$`\int_{[0,1]^{\sigma}} \|P(e^{2\pi i t})\|^2 \, dt = \sum_{\nu} \|a_{\nu}\|^2`. With Jensen's
+inequality for the exponential on the probability space $`[0,1]^{\sigma}`, it gives Landau's
+inequality $`M(P) \le \left(\sum_{\nu} \|a_{\nu}\|^2\right)^{1/2}` for the Mahler measure, also at
+$`P = 0`, where both sides are $`0`.
 
 ## Main results
 
-* `MvPolynomial.integral_prod_torusPoint_pow_mul_conj_pow`: orthogonality of the monomials on the
-  torus, `∫_{[0,1]^σ} xᵛ conj(xᵘ) = 1` if `ν = μ` and `0` otherwise, at `x = e^{2πi t}`.
-* `MvPolynomial.integral_norm_eval_torusPoint_sq`: Parseval's identity
-  `∫_{[0,1]^σ} ‖P(e^{2πi t})‖² dt = ∑_ν ‖a_ν‖²`.
-* `MvPolynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff`: **Landau's inequality**
-  `M(P) ≤ (∑_ν ‖a_ν‖²)^{1/2}`.
+* {forward}`MvPolynomial.integral_prod_torusPoint_pow_mul_conj_pow`: orthogonality of the monomials
+  on the torus, $`\int_{[0,1]^{\sigma}} x^{\nu} \operatorname{conj}(x^{\mu}) = 1` if $`\nu = \mu`
+  and $`0` otherwise, at $`x = e^{2\pi i t}`.
+* {forward}`MvPolynomial.integral_norm_eval_torusPoint_sq`: Parseval's identity
+  $`\int_{[0,1]^{\sigma}} \|P(e^{2\pi i t})\|^2 \, dt = \sum_{\nu} \|a_{\nu}\|^2`.
+* {forward}`MvPolynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff`: *Landau's inequality*
+  $`M(P) \le \left(\sum_{\nu} \|a_{\nu}\|^2\right)^{1/2}`.
 
 ## References
 
-* F. Brunault, W. Zudilin, *Many Variations of Mahler Measures*, Cambridge University Press,
+* F. Brunault, W. Zudilin, _Many Variations of Mahler Measures_, Cambridge University Press,
   2020, Exercise 3.2(c) and its hint, pp. 32–33.
 -/
 
@@ -42,8 +47,8 @@ namespace MvPolynomial
 
 variable {σ : Type*}
 
-/-- On the unit torus the conjugate of a coordinate is its inverse, so `x^n conj(x)^m` is the
-character `e^{2πi (n - m) t}` at `x = e^{2πi t}`. -/
+/-- On the unit torus the conjugate of a coordinate is its inverse, so
+$`x^n \operatorname{conj}(x)^m` is the character $`e^{2\pi i (n - m) t}` at $`x = e^{2\pi i t}`. -/
 theorem torusPoint_pow_mul_conj_pow (t : σ → ℝ) (i : σ) (n m : ℕ) :
     torusPoint t i ^ n * conj (torusPoint t i) ^ m =
       Complex.exp (2 * Real.pi * Complex.I * ((n : ℤ) - m : ℤ) * t i) := by
@@ -56,8 +61,9 @@ theorem torusPoint_pow_mul_conj_pow (t : σ → ℝ) (i : σ) (n m : ℕ) :
 
 variable [Fintype σ]
 
-/-- **Orthogonality of the monomials on the torus**: at `x = e^{2πi t}`, the integral of
-`xᵛ conj(xᵘ)` over `[0,1]^σ` is `1` if `ν = μ` and `0` otherwise. -/
+/-- *Orthogonality of the monomials on the torus*: at $`x = e^{2\pi i t}`, the integral of
+$`x^{\nu} \operatorname{conj}(x^{\mu})` over $`[0,1]^{\sigma}` is $`1` if $`\nu = \mu` and $`0`
+otherwise. -/
 theorem integral_prod_torusPoint_pow_mul_conj_pow [DecidableEq σ] (ν μ : σ →₀ ℕ) :
     ∫ t in Set.univ.pi fun _ : σ ↦ Set.Icc (0 : ℝ) 1,
         ∏ i, torusPoint t i ^ ν i * conj (torusPoint t i) ^ μ i =
@@ -71,8 +77,8 @@ theorem integral_prod_torusPoint_pow_mul_conj_pow [DecidableEq σ] (ν μ : σ �
     (f := fun i (s : ℝ) ↦ Complex.exp (2 * Real.pi * Complex.I * ((ν i : ℤ) - μ i : ℤ) * s))]
   simp only [h1, Finset.prod_boole, Finset.mem_univ, true_imp_iff, DFunLike.ext_iff]
 
-/-- **Parseval's identity on the torus**: for `P = ∑_ν a_ν xᵛ`,
-`∫_{[0,1]^σ} ‖P(e^{2πi t})‖² dt = ∑_ν ‖a_ν‖²`. -/
+/-- *Parseval's identity on the torus*: for $`P = \sum_{\nu} a_{\nu} x^v`,
+$`\int_{[0,1]^{\sigma}} \|P(e^{2\pi i t})\|^2 \, dt = \sum_{\nu} \|a_{\nu}\|^2`. -/
 theorem integral_norm_eval_torusPoint_sq (P : MvPolynomial σ ℂ) :
     ∫ t in Set.univ.pi fun _ : σ ↦ Set.Icc (0 : ℝ) 1, ‖eval (torusPoint t) P‖ ^ 2 =
       ∑ ν ∈ P.support, ‖P.coeff ν‖ ^ 2 := by
@@ -101,8 +107,9 @@ theorem integral_norm_eval_torusPoint_sq (P : MvPolynomial σ ℂ) :
   push_cast
   rw [Finset.sum_ite_mem, Finset.inter_self]
 
-/-- **Landau's inequality in several variables** (Brunault–Zudilin, Exercise 3.2(c)): the
-Mahler measure of `P = ∑_ν a_ν xᵛ` is at most `(∑_ν ‖a_ν‖²)^{1/2}`. -/
+/-- *Landau's inequality in several variables* (Brunault–Zudilin, Exercise 3.2(c)): the Mahler
+measure of $`P = \sum_{\nu} a_{\nu} x^v` is at most $`\left(\sum_{\nu} \|a_{\nu}\|^2\right)^{1/2}`.
+-/
 theorem mahlerMeasure_le_sqrt_sum_sq_norm_coeff (P : MvPolynomial σ ℂ) :
     mahlerMeasure P ≤ Real.sqrt (∑ ν ∈ P.support, ‖P.coeff ν‖ ^ 2) := by
   rcases eq_or_ne P 0 with rfl | hP
